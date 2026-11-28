@@ -1,0 +1,43 @@
+# Music beds for the stations' jingles (tools/jingles/beds.py): searches the Internet Archive for
+# public-domain candidates and, once tools/jingles/picks.json names some, cuts each into a bed and mixes
+# the station's legal ID over it. Puts the results on the bed-audition branch, which holds nothing but the
+# latest run, for the audition page.
+name: Jingle beds
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [beds]
+    paths: [tools/jingles/**, .github/workflows/beds.yml]
+
+jobs:
+  beds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ffmpeg and the loudness meter
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q numpy pyloudnorm
+      - name: Search the Archive
+        run: python tools/jingles/beds.py search out
+      - name: Cut and mix the picks
+        if: hashFiles('tools/jingles/picks.json') != ''
+        run: python tools/jingles/beds.py render out
+      - name: Replace the bed-audition branch with this run
+        working-directory: out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b bed-audition
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -q -m "Jingle beds, run ${{ github.run_id }} from ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" bed-audition
