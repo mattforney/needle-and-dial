@@ -109,9 +109,10 @@ def search(out):
         found[station] = []
         lines.append(f'== {station}')
         for q in queries:
-            url = 'https://archive.org/services/search/v1/scrape?' + urllib.parse.urlencode({'q': q, 'fields': FIELDS, 'count': 200})
+            # advancedsearch, not the scrape API: on 28 Nov the scrape API answered every query with the same items
+            url = 'https://archive.org/advancedsearch.php?' + urllib.parse.urlencode([('q', q)] + [('fl[]', f) for f in FIELDS.split(',')] + [('rows', 200), ('output', 'json'), ('sort[]', 'year asc')])
             try:
-                items = json.loads(get(url)).get('items', [])
+                items = json.loads(get(url)).get('response', {}).get('docs', [])
             except Exception as e:
                 lines.append(f'-- {q}: search failed: {e}')
                 continue
