@@ -7,8 +7,11 @@ archive.org; the results go to the bed-audition branch.
                                             OUT/search.json and OUT/search.txt: each item's title, creator,
                                             date, licence and audio files
   python tools/jingles/beds.py render OUT   for each pick in tools/jingles/picks.json, cuts a bed from its
-                                            recording and mixes the station's first legal ID over it, two
-                                            ways, and writes OUT/<station>/*.mp3 and OUT/manifest.json
+                                            recording (or from range [start, end] s of it, for a record of
+                                            several sides) and mixes the station's first legal ID over it,
+                                            two ways, and writes OUT/<station>/*.mp3 and OUT/manifest.json;
+                                            a pick marked "analyze" only gets its silences and loudness
+                                            second by second, in OUT/analysis/, to choose a range from
 
 A bed has to be public domain in the US, both the recording and the music on it: a recording published in
 1925 or earlier (its year on the Archive, checked against the label where the Archive has none), music
@@ -238,6 +241,27 @@ def write_mp3(x, path):
     os.remove(raw)
 
 
+def analyze(x, c, out):
+    """A long recording's silences (the gaps between a set's sides) and its loudness second by second."""
+    import numpy as np
+    db, w = envelope_db(x, 1.0)
+    fine, w2 = envelope_db(x, 0.1)
+    loud = float(np.percentile(fine, 95))
+    gaps, run = [], 0
+    for i, v in enumerate(fine):
+        if v < loud - 30:
+            run += 1
+        else:
+            if run >= 8:
+                gaps.append([round((i - run) * 0.1, 1), round(i * 0.1, 1)])
+            run = 0
+    os.makedirs(os.path.join(out, 'analysis'), exist_ok=True)
+    with open(os.path.join(out, 'analysis', c['id'] + '.json'), 'w') as f:
+        json.dump({'identifier': c['identifier'], 'file': c['file'], 'seconds': round(len(x) / SR, 1), 'loud_db': round(loud, 1),
+                   'gaps_over_0.8s': gaps, 'db_per_second': [round(float(v - loud), 1) for v in db]}, f)
+    print('analyzed', c['id'], round(len(x) / SR), 's;', len(gaps), 'gaps:', gaps[:40])
+
+
 def render(out):
     import numpy as np
     picks = json.load(open(os.path.join(ROOT, 'tools', 'jingles', 'picks.json'), encoding='utf-8'))
@@ -257,9 +281,14 @@ def render(out):
                 with open(src, 'wb') as f:
                     f.write(get('https://archive.org/download/' + urllib.parse.quote(c['identifier']) + '/' + urllib.parse.quote(c['file'])))
             x = decode(src, band=(60, 7000) if c.get('band78', True) else None)
+            if c.get('analyze'):
+                analyze(x, c, out)
+                continue
+            if c.get('range'):
+                x = x[int(c['range'][0] * SR):int(c['range'][1] * SR)]
             a, b, loud, tail = music_span(x)
             x = x[int(a * SR):int(b * SR)]
-            rec = {**{k: c[k] for k in c if k not in ('band78',)}, 'seconds': round(len(x) / SR, 1), 'runout_db': None if tail is None else round(tail, 1), 'ways': []}
+            rec = {**{k: c[k] for k in c if k not in ('band78', 'analyze')}, 'seconds': round(len(x) / SR, 1), 'runout_db': None if tail is None else round(tail, 1), 'ways': []}
             for kind in ('ending', 'opening'):
                 n = int(8 * SR)
                 part = x[-n:] if kind == 'ending' else x[:n]
@@ -273,7 +302,8 @@ def render(out):
                                     'lufs': round(lufs(jingle), 1), 'bed_lufs_before': round(level, 1)})
             entry['beds'].append(rec)
             print(key, c['id'], c['title'], rec['seconds'], 's', [(w['kind'], w['seconds'], w['lufs']) for w in rec['ways']])
-        man['stations'].append(entry)
+        if entry['beds']:
+            man['stations'].append(entry)
     with open(os.path.join(out, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(man, f, ensure_ascii=False, indent=1)
 
