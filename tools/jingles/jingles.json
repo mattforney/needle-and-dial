@@ -35,5 +35,91 @@
   "bed": "b3",
   "way": "ending",
   "picked": "2026-11-28"
+ },
+ "midnight": {
+  "identifier": "loc-jukebox-651962-danse-macabre",
+  "file": "jukebox-651962_danse-macabre.mp3",
+  "title": "Danse macabre (Saint-Saëns)",
+  "creator": "Prince's Orchestra",
+  "year": 1915,
+  "label": "recorded 10 Aug 1915",
+  "rights": "Recording published 1915; music 1874. National Jukebox item marked public domain.",
+  "bed": "b1",
+  "way": "ending",
+  "picked": "2026-11-28"
+ },
+ "saddle": {
+  "identifier": "loc-jukebox-654006-arkansas-traveler",
+  "file": "jukebox-654006_arkansas-traveler.mp3",
+  "title": "Arkansas Traveler",
+  "creator": "Don Richardson, fiddle; Samuel Jospe, piano",
+  "year": 1916,
+  "label": "recorded 8 May 1916",
+  "rights": "Recording published 1916; music traditional, published 1847. National Jukebox item marked public domain.",
+  "bed": "b3",
+  "way": "ending",
+  "picked": "2026-11-28"
+ },
+ "laugh": {
+  "identifier": "loc-jukebox-61618-kitten-on-the-keys",
+  "file": "jukebox-61618_kitten-on-the-keys.mp3",
+  "title": "Kitten on the Keys (Confrey)",
+  "creator": "Zez Confrey Orchestra",
+  "year": 1922,
+  "label": "recorded 4 May 1922",
+  "rights": "Recording published 1922; music 1921. National Jukebox item marked public domain.",
+  "bed": "b2",
+  "way": "ending",
+  "picked": "2026-11-28"
+ },
+ "storytime": {
+  "identifier": "1915-to-a-wild-rose-mac-dowell-felix-arndt-celesta-vic-17691-a",
+  "file": "1915 To a Wild Rose - MacDowell - Felix Arndt - Celesta - VIC 17691 A.mp3",
+  "title": "To a Wild Rose (MacDowell)",
+  "creator": "Felix Arndt, celesta",
+  "year": 1915,
+  "label": "Victor 17691, 1915",
+  "rights": "Recording published 1915; music 1896. The Archive item is marked public domain.",
+  "bed": "b2",
+  "way": "ending",
+  "picked": "2026-11-28"
+ },
+ "nocturne": {
+  "identifier": "MusopenCollectionAsFlac",
+  "file": "Mozart_MarriageOfFigaro/WolfgangAmadeusMozart-MarriageOfFigaro.mp3",
+  "title": "The Marriage of Figaro overture (Mozart)",
+  "creator": "Czech National Symphony Orchestra",
+  "year": null,
+  "label": "Musopen recording, already on Nocturne",
+  "rights": "Musopen recording marked public domain; music 1786.",
+  "band78": false,
+  "bed": "b2",
+  "way": "ending",
+  "picked": "2026-11-28"
+ },
+ "freeform": {
+  "identifier": "ascent",
+  "file": "01-ascent.mp3",
+  "title": "Ascent",
+  "creator": "Scrap Heap",
+  "year": 2006,
+  "label": "from the album Ascent, 2006",
+  "rights": "Released into the public domain (Archive item marked public domain).",
+  "band78": false,
+  "bed": "b3",
+  "way": "ending",
+  "picked": "2026-11-28"
+ },
+ "tapers": {
+  "identifier": "loc-jukebox-28588-tiger-rag",
+  "file": "jukebox-28588_tiger-rag.mp3",
+  "title": "Tiger Rag",
+  "creator": "Original Dixieland Jazz Band",
+  "year": 1918,
+  "label": "recorded 25 Mar 1918",
+  "rights": "Recording published 1918; music 1917. National Jukebox item marked public domain.",
+  "bed": "b1",
+  "way": "ending",
+  "picked": "2026-11-28"
  }
 }

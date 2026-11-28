@@ -383,10 +383,15 @@ def make(x, voice, vspan, kind):
 
 
 def jingles(out):
-    """Every legal ID of each station in tools/jingles/jingles.json over its picked bed."""
+    """Every legal ID of each station in tools/jingles/jingles.json over its picked bed, but for a station
+    whose jingles are already in audio/jingles. A line too long to keep its bed's last chord inside a
+    jingle's MAX_LEN gets none: the station airs it as the voice alone, in its turn (tools/build.py)."""
     picks = json.load(open(os.path.join(ROOT, 'tools', 'jingles', 'jingles.json'), encoding='utf-8'))
     ann = json.load(open(os.path.join(ROOT, 'audio', 'announcements', 'manifest.json'), encoding='utf-8'))
     stations = {s['key']: s for s in ann['stations']}
+    jm = os.path.join(ROOT, 'audio', 'jingles', 'manifest.json')
+    stored = {s['key'] for s in json.load(open(jm, encoding='utf-8'))['stations']} if os.path.exists(jm) else set()
+    picks = {k: v for k, v in picks.items() if k not in stored}
     cache = os.path.join(tempfile.gettempdir(), 'beds-src')
     os.makedirs(cache, exist_ok=True)
     man = {'note': 'Each station\'s legal IDs over its music bed, made by tools/jingles/beds.py jingles; approved: the day a take was heard and kept.', 'stations': []}
@@ -395,6 +400,12 @@ def jingles(out):
         x, _ = music_of(c, fetch(c, cache))
         entry = {'key': key, 'call': st['call'], 'name': st['name'], 'bed': {k: c[k] for k in c if k != 'band78'}, 'clips': []}
         for legal in [k for k in st['clips'] if k['kind'] == 'legal']:
+            P, L, _, _ = plan(c['way'], legal['voice'])
+            whole = P + legal['voice'][1] + (OUTRO if c['way'] == 'ending' else FADE_OUT + 0.2)
+            if whole > MAX_LEN + 0.005:
+                entry.setdefault('voice_only', []).append({'legal': legal['id'], 'why': f"{whole:.2f} s with its bed, over the {MAX_LEN} s a jingle may run"})
+                print(key, legal['id'], 'too long for a bed:', round(whole, 2), 's')
+                continue
             voice = decode(os.path.join(ROOT, 'audio', 'announcements', legal['file']))
             jingle, _ = make(x, voice, legal['voice'], c['way'])
             n = legal['id'].split('-')[1]
