@@ -71,10 +71,13 @@ def announcements():
     bare = [st['call'] for st in json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['stations'] if not out.get(st['key'], {}).get('legal')]
     print('announcements:', sum(len(v) for k in out.values() for v in k.values()), 'approved takes for', len(out), 'stations'
           + (f"; waiting for approval: {', '.join(waiting)}" if waiting else '') + (f"; no legal ID yet, so the chime alone at the top of the hour: {', '.join(bare)}" if bare else ''))
-    # Jingles: a station's legal IDs over its music bed, played at the top of the hour in their place.
-    jsrc, jn, jwait = ROOT / 'audio' / 'jingles', 0, []
+    # Jingles: a station's legal IDs over its music bed. A station with any approved jingle airs its legal
+    # IDs in turn at the top of the hour (top), each as its jingle where it has an approved one and as the
+    # voice alone where it doesn't: a line too long for its bed (voice_only), or a jingle awaiting approval.
+    jsrc, jn, jwait, plain = ROOT / 'audio' / 'jingles', 0, [], []
     if (jsrc / 'manifest.json').exists():
         for st in json.loads((jsrc / 'manifest.json').read_text(encoding='utf-8'))['stations']:
+            got = {}
             for c in st['clips']:
                 if not c.get('approved'):
                     jwait.append(f"{st['call']} {c['id']}")
@@ -83,13 +86,17 @@ def announcements():
                 dst = ROOT / 'dist' / 'audio' / 'jingles' / c['file']
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 dst.write_bytes(body)
-                out.setdefault(st['key'], {}).setdefault('jingle', []).append(
-                    {'id': c['id'], 'file': f"audio/jingles/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['seconds'], 'jingle': True})
+                got[c['legal']] = {'id': c['id'], 'file': f"audio/jingles/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['seconds'], 'jingle': True}
                 jn += 1
-            if out.get(st['key'], {}).get('jingle'):
+            a = out.get(st['key'], {})
+            if got and a.get('legal'):
+                a['top'] = [got.get(x['id'], x) for x in a['legal']]
+                plain += [f"{st['call']} {x['id']}" for x in a['legal'] if x['id'] not in got]
                 bd = st['bed']  # credited on the page, under the rights
-                out[st['key']]['bed'] = ', '.join(str(x) for x in (bd['title'], bd['creator'], bd.get('year')) if x)
-        print('jingles:', jn, 'approved for', sum(1 for k in out.values() if k.get('jingle')), 'stations' + (f"; waiting for approval: {', '.join(jwait)}" if jwait else ''))
+                a['bed'] = ', '.join(str(x) for x in (bd['title'], bd['creator'], bd.get('year')) if x)
+        print('jingles:', jn, 'approved for', sum(1 for k in out.values() if k.get('top')), 'stations'
+              + (f"; waiting for approval: {', '.join(jwait)}" if jwait else '')
+              + (f"; the voice alone in its turn at the top of the hour: {', '.join(plain)}" if plain else ''))
     return out
 
 

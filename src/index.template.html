@@ -315,16 +315,17 @@ const SEGUE = />\s*$/; // a live track that runs straight into the next
 // top of the hour, a sweeper (name and dial) at every other break. A recording fits a break when its voice
 // ends (end: seconds into its file) ANN_TAIL before the break does, and the station's chime follows it,
 // CHIME_GAP after the voice, when the break has room for all of the chime (CHIME_LEN) too. A station with
-// jingles (audio/jingles: its legal IDs over a music bed) plays one for its legal ID instead, when one fits:
-// a jingle is music to its last chord, so it needs its whole length (end), and no chime follows it. Each
-// break takes the station's recordings of its kind in turn, by its place in the week's run of them (n),
-// from the first that fits.
+// jingles (audio/jingles: its legal IDs over a music bed) takes its top of the hour from top instead: each
+// legal ID in turn as its jingle, or as the voice alone where the line has none (too long for its bed, or
+// awaiting approval). A jingle is music to its last chord, so it needs its whole length (end), and no chime
+// follows it. Each break takes the station's recordings of its kind in turn, by its place in the week's run
+// of them (n), from the first that fits.
 const ANN_TAIL = 0.3, CHIME_GAP = 0.35, CHIME_LEN = 2.25;
 const annFits = (c, room) => (c.jingle ? c.end : c.end + ANN_TAIL) <= room;
 const annChime = (c, room) => !c.jingle && c.end + CHIME_GAP + CHIME_LEN <= room;
 function annPick(list, seg, room) { for (let j = 0; j < list.length; j++) { const c = list[((seg.n || 0) + j) % list.length]; if (annFits(c, room)) return c; } return null; }
-// For a break: a, the station's recordings by kind (legal, jingle, sweeper).
-const annChoose = (a, seg, room) => (seg.k === 'id' ? annPick(a.jingle || [], seg, room) || annPick(a.legal || [], seg, room) : annPick(a.sweeper || [], seg, room));
+// For a break: a, the station's recordings by kind (legal, sweeper, and top where it has jingles).
+const annChoose = (a, seg, room) => (seg.k === 'id' ? annPick(a.top || [], seg, room) || annPick(a.legal || [], seg, room) : annPick(a.sweeper || [], seg, room));
 // The first allowed break at or after t for program b. A gap too long for interval signal (a minute)
 // and too short for the station's shortest filler (`least`) can't be filled, so skip a break that
 // would leave one before it, or a program end that would leave one before the top of the hour.
@@ -712,7 +713,7 @@ const ANN = JSON.parse(document.getElementById('announcements').textContent); //
 const ANN_SR = 24000; // the recordings' own rate
 const ANNS = new Map(); // readied breaks, by station, recording and break length, newest last
 let ANN_CTX = null;
-const annHas = (S, seg) => { const a = ANN[S.key] || {}; return (seg.k === 'id' ? (a.jingle || []).length + (a.legal || []).length : (a.sweeper || []).length) > 0; };
+const annHas = (S, seg) => { const a = ANN[S.key] || {}; return (seg.k === 'id' ? (a.top || []).length + (a.legal || []).length : (a.sweeper || []).length) > 0; };
 const annKey = (S, c, room) => S.key + '/' + c.id + '/' + room.toFixed(1);
 function annDecode(buf) {
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;

@@ -214,10 +214,13 @@ for (const n of snaps) {
   if (a.brk || b.brk || c.brk !== PB || d.brk !== PB || a.P.brk || b.P.brk || c.P.brk !== PB || d.P.brk !== PB || d.gap !== 2) bad(`loadSnapshots: breaks ${a.brk}, ${b.brk}, ${c.brk}, ${d.brk}; expected none, none, ${PB} and ${PB}, a partial snapshot keeping the one before's`);
   const MAN = JSON.parse(fs.readFileSync(__dirname + '/../audio/announcements/manifest.json', 'utf8'));
   const recs = Object.fromEntries(MAN.stations.map((st) => [st.key, { legal: st.clips.filter((x) => x.kind === 'legal').map((x) => ({ id: x.id, end: x.voice[1] })), sweeper: st.clips.filter((x) => x.kind !== 'legal').map((x) => ({ id: x.id, end: x.voice[1] })) }]));
-  // and the jingles, every take, approved or not: each must fit too
+  // and the jingles, every take, approved or not: each must fit too. The top of the hour takes the legal IDs
+  // in turn, each as its jingle, or as the voice alone for a line without one (as tools/build.py lays it out)
   const JMAN = JSON.parse(fs.readFileSync(__dirname + '/../audio/jingles/manifest.json', 'utf8'));
   for (const st of JMAN.stations) {
-    recs[st.key].jingle = st.clips.map((x) => ({ id: x.id, end: x.seconds, jingle: true }));
+    const jg = Object.fromEntries(st.clips.map((x) => [x.legal, { id: x.id, end: x.seconds, jingle: true }]));
+    recs[st.key].top = recs[st.key].legal.map((x) => jg[x.id] || x);
+    for (const v of st.voice_only || []) if (jg[v.legal] || !recs[st.key].legal.some((x) => x.id === v.legal)) bad(`${st.call} ${v.legal}: listed as voice only, so it should be one of its legal IDs, without a jingle`);
     for (const x of st.clips) if (!(x.seconds > x.voice[1] && x.voice[0] > 0 && x.legal === 'legal-' + x.id.split('-')[1])) bad(`${st.call} ${x.id}: its voice (${JSON.stringify(x.voice)}) should end inside its ${x.seconds} s, and it should be ${'legal-' + x.id.split('-')[1]} over the bed`);
   }
   for (const st of MAN.stations) for (const x of st.clips) if (!(Array.isArray(x.voice) && x.voice[0] > 0 && x.voice[0] < x.voice[1] && x.voice[1] <= x.seconds + 0.1)) bad(`${st.call} ${x.id}: where its voice is (${JSON.stringify(x.voice)}) should lie inside its ${x.seconds} s`);
@@ -226,7 +229,7 @@ for (const n of snaps) {
     const st = { breaks: 0, chime: 0, jingle: 0, none: 0, skipped: 0, tight: Infinity }, a = recs[S.key];
     for (const g of segs) {
       if (g.k !== 'id' && g.k !== 'imaging') continue;
-      const list = g.k === 'imaging' ? a.sweeper : a.jingle && a.jingle.length ? a.jingle : a.legal, pick = annChoose(a, g, g.d);
+      const list = g.k === 'imaging' ? a.sweeper : a.top && a.top.length ? a.top : a.legal, pick = annChoose(a, g, g.d);
       st.breaks++;
       if (!pick) { st.none++; continue; }
       if (pick !== list[g.n % list.length]) st.skipped++;
@@ -288,11 +291,14 @@ for (const n of snaps) {
   const pk = (n, room) => (annPick(L, { n }, room) || {}).id;
   if (pk(0, 10) !== 'a' || pk(1, 10) !== 'b' || pk(5, 10) !== 'c' || pk(0, 8) !== 'b' || pk(2, 6.2) !== 'b' || pk(0, 4) !== undefined || annPick([], { n: 0 }, 10) !== null) bad('annPick: should take each in turn, from the next that fits');
   if (!annFits({ end: 7.7 }, 8) || annFits({ end: 7.71 }, 8) || !annChime({ end: 7.4 }, 10) || annChime({ end: 7.41 }, 10)) bad('annFits, annChime: the margins moved');
-  // A jingle needs its whole length and takes no chime; a legal ID takes the jingle next in turn that fits, else the spoken one.
+  // A jingle needs its whole length and takes no chime; a legal ID takes the top-of-hour line next in turn that fits (a
+  // jingle, or the voice of a line without one), else the spoken one.
   if (!annFits({ end: 10, jingle: true }, 10) || annFits({ end: 10.01, jingle: true }, 10) || annChime({ end: 3, jingle: true }, 10)) bad('annFits, annChime: a jingle should fit by its whole length, with no chime');
-  const J = { legal: [{ id: 'legal-1', end: 3 }, { id: 'legal-2', end: 3 }], jingle: [{ id: 'jingle-1', end: 6, jingle: true }, { id: 'jingle-2', end: 9, jingle: true }], sweeper: [{ id: 'sweeper-1', end: 3 }] };
+  const J = { legal: [{ id: 'legal-1', end: 3 }, { id: 'legal-2', end: 3 }], top: [{ id: 'jingle-1', end: 6, jingle: true }, { id: 'jingle-2', end: 9, jingle: true }], sweeper: [{ id: 'sweeper-1', end: 3 }] };
   const ch = (k, n, room) => (annChoose(J, { k, n }, room) || {}).id;
   if (ch('id', 1, 10) !== 'jingle-2' || ch('id', 1, 8) !== 'jingle-1' || ch('id', 0, 5) !== 'legal-1' || ch('id', 1, 5) !== 'legal-2' || ch('imaging', 4, 10) !== 'sweeper-1' || ch('id', 0, 3) !== undefined || annChoose({}, { k: 'id', n: 0 }, 10) !== null) bad('annChoose: a jingle in turn if one fits, else the spoken legal ID in turn');
+  const V = { legal: [{ id: 'legal-1', end: 3 }, { id: 'legal-2', end: 9 }], top: [{ id: 'jingle-1', end: 6, jingle: true }, { id: 'legal-2', end: 9 }] };
+  if ((annChoose(V, { k: 'id', n: 1 }, 10) || {}).id !== 'legal-2' || (annChoose(V, { k: 'id', n: 1 }, 9) || {}).id !== 'jingle-1' || (annChoose(V, { k: 'id', n: 2 }, 10) || {}).id !== 'jingle-1') bad('annChoose: a line without a jingle should air as its voice in its turn at the top of the hour');
 }
 // The page's own sounds (the ID chime, the interval tune) play at the programs' loudness, -20 LUFS, for
 // every station, without clipping. The meter (tools/lufs.js) first checks itself against BS.1770's
