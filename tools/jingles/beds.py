@@ -196,27 +196,42 @@ def ramp(n, a, b):
     return np.linspace(a, b, max(1, n), dtype=np.float32)
 
 
-def mix(voice, vspan, bed, kind):
-    """The jingle and the bed alone, as float32 arrays, for one way of using the bed."""
-    import numpy as np
-    duck = 10 ** (DUCK_DB / 20)
+def plan(kind, vspan):
+    """Where things go in a jingle, in seconds: the voice file's start P, the length L, the intro, and the
+    stretch where the bed plays at full level, by which it is levelled."""
     vs, ve = vspan
     if kind == 'ending':
         P = P_VOICE - vs
         L = min(MAX_LEN, P + ve + OUTRO)
-        n = int(L * SR)
-        b = bed[-n:] if len(bed) >= n else np.pad(bed, (n - len(bed), 0))
+        return P, L, 0.0, (P + ve + 0.45, L)
+    intro = max(1.0, min(INTRO, MAX_LEN - (ve - vs) - FADE_OUT - 0.3))
+    P = intro + 0.15 - vs
+    return P, min(MAX_LEN, P + ve + FADE_OUT + 0.2), intro, (0.0, intro - 0.25)
+
+
+def excerpt(bed, kind, L):
+    import numpy as np
+    n = int(L * SR)
+    if kind == 'ending':
+        return bed[-n:] if len(bed) >= n else np.pad(bed, (n - len(bed), 0))
+    return bed[:n] if len(bed) >= n else np.pad(bed, (0, n - len(bed)))
+
+
+def mix(voice, vspan, b, kind):
+    """The jingle and the bed alone, as float32 arrays, for one way of using the bed: b is the bed's
+    excerpt (excerpt()), already levelled."""
+    import numpy as np
+    duck = 10 ** (DUCK_DB / 20)
+    vs, ve = vspan
+    P, L, intro, _ = plan(kind, vspan)
+    n = len(b)
+    if kind == 'ending':
         g = np.full(n, duck, dtype=np.float32)
         i0 = int(0.4 * SR); g[:i0] = ramp(i0, 0, duck)  # in under the voice, never mid-phrase at full level
         r0, r1 = int((P + ve + 0.1) * SR), int((P + ve + 0.45) * SR)
         g[r0:r1] = ramp(r1 - r0, duck, 1.0); g[r1:] = 1.0
         alone = b * np.concatenate([ramp(i0, 0, 1), np.ones(n - i0, dtype=np.float32)])
     else:
-        intro = max(1.0, min(INTRO, MAX_LEN - (ve - vs) - FADE_OUT - 0.3))
-        P = intro + 0.15 - vs
-        L = min(MAX_LEN, P + ve + FADE_OUT + 0.2)
-        n = int(L * SR)
-        b = bed[:n] if len(bed) >= n else np.pad(bed, (0, n - len(bed)))
         g = np.ones(n, dtype=np.float32)
         d0, d1 = int((intro - 0.25) * SR), int(intro * SR)
         g[d0:d1] = ramp(d1 - d0, 1.0, duck); g[d1:] = duck
@@ -288,13 +303,12 @@ def render(out):
                 x = x[int(c['range'][0] * SR):int(c['range'][1] * SR)]
             a, b, loud, tail = music_span(x)
             x = x[int(a * SR):int(b * SR)]
-            rec = {**{k: c[k] for k in c if k not in ('band78', 'analyze')}, 'seconds': round(len(x) / SR, 1), 'runout_db': None if tail is None else round(tail, 1), 'ways': []}
-            for kind in ('ending', 'opening'):
-                n = int(8 * SR)
-                part = x[-n:] if kind == 'ending' else x[:n]
-                level = lufs(part[-3 * SR:] if kind == 'ending' else part[:3 * SR])
-                bed = x * (10 ** ((-20 - level) / 20))
-                jingle, alone = mix(voice, legal['voice'], bed, kind)
+            rec = {**{k: c[k] for k in c if k not in ('band78', 'analyze', 'ways')}, 'seconds': round(len(x) / SR, 1), 'runout_db': None if tail is None else round(tail, 1), 'ways': []}
+            for kind in c.get('ways', ('ending', 'opening')):
+                P, L, intro, (w0, w1) = plan(kind, legal['voice'])
+                part = excerpt(x, kind, L)
+                level = lufs(part[int(w0 * SR):int(w1 * SR)])  # the stretch it plays alone, at the programs' -20 LUFS
+                jingle, alone = mix(voice, legal['voice'], part * (10 ** ((-20 - level) / 20)), kind)
                 base = f"{key}/{c['id']}-{kind}"
                 write_mp3(jingle, os.path.join(out, base + '.mp3'))
                 write_mp3(alone, os.path.join(out, base + '-bed.mp3'))

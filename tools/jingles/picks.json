@@ -1,17 +1,106 @@
 {
  "whodunit": [
-  {"id": "b1", "identifier": "loc-jukebox-17764-fifth-symphony-first-movement-allegro-con-brio", "file": "jukebox-17764_fifth-symphony-first-movement-allegro-con-brio.mp3", "title": "Fifth Symphony, first movement (Beethoven)", "creator": "Victor Concert Orchestra", "year": 1916, "label": "Victor, recorded 28 Jul 1916", "rights": "Recording published 1916; music 1808. National Jukebox item marked public domain."},
-  {"id": "b2", "identifier": "78_peer-gynt-suite-no-4-in-the-hall-of-the-mountain-king_the-band-of-h-m-scots-guar_gbia0122889b", "file": "PEER GYNT SUITE No. 4 In  - The Band of H. M. Scots Guards.mp3", "title": "In the Hall of the Mountain King (Grieg)", "creator": "The Band of H. M. Scots Guards", "year": 1922, "label": "Aco, 1922", "rights": "Recording published 1922; music 1875."},
-  {"id": "b3", "identifier": "loc-jukebox-62411-funeral-march-of-a-marionette", "file": "jukebox-62411_funeral-march-of-a-marionette.mp3", "title": "Funeral March of a Marionette (Gounod)", "creator": "Victor Concert Orchestra, Josef Pasternack", "year": 1922, "label": "Victor, recorded 8 Jun 1922", "rights": "Recording published 1922; music 1872. National Jukebox item marked public domain."}
+  {
+   "id": "b1",
+   "identifier": "loc-jukebox-17764-fifth-symphony-first-movement-allegro-con-brio",
+   "file": "jukebox-17764_fifth-symphony-first-movement-allegro-con-brio.mp3",
+   "title": "Fifth Symphony, first movement (Beethoven)",
+   "creator": "Victor Concert Orchestra",
+   "year": 1916,
+   "label": "Victor, recorded 28 Jul 1916",
+   "rights": "Recording published 1916; music 1808. National Jukebox item marked public domain."
+  },
+  {
+   "id": "b2",
+   "identifier": "78_peer-gynt-suite-no-4-in-the-hall-of-the-mountain-king_the-band-of-h-m-scots-guar_gbia0122889b",
+   "file": "PEER GYNT SUITE No. 4 In  - The Band of H. M. Scots Guards.mp3",
+   "title": "In the Hall of the Mountain King (Grieg)",
+   "creator": "The Band of H. M. Scots Guards",
+   "year": 1922,
+   "label": "Aco, 1922",
+   "rights": "Recording published 1922; music 1875."
+  },
+  {
+   "id": "b3",
+   "identifier": "loc-jukebox-62411-funeral-march-of-a-marionette",
+   "file": "jukebox-62411_funeral-march-of-a-marionette.mp3",
+   "title": "Funeral March of a Marionette (Gounod)",
+   "creator": "Victor Concert Orchestra, Josef Pasternack",
+   "year": 1922,
+   "label": "Victor, recorded 8 Jun 1922",
+   "rights": "Recording published 1922; music 1872. National Jukebox item marked public domain."
+  }
  ],
  "rocket": [
-  {"id": "b1", "identifier": "V1JupBowshock", "file": "v1-jup-bowshock.mp3", "title": "Voyager 1 crossing Jupiter's bow shock", "creator": "NASA", "year": 1979, "label": "NASA, Voyager 1 plasma wave data played as sound", "rights": "A NASA recording: a work of the US government, so public domain; the item is marked public domain.", "band78": false},
-  {"id": "planets", "analyze": true, "identifier": "1923-the-planets-holst-acoustic-vresion-with-marching-song-holst-conducting-uk-c", "file": "1923 The Planets - Holst - acoustic vresion - with Marching Song - Holst Conducting - UK Columbia L 1543 - 14 sides.mp3", "title": "The Planets (Holst), acoustic recording, Holst conducting", "creator": "London Symphony Orchestra, Gustav Holst", "year": 1923, "label": "Columbia (UK), 1922-23"}
+  {
+   "id": "b1",
+   "identifier": "V1JupBowshock",
+   "file": "v1-jup-bowshock.mp3",
+   "title": "Voyager 1 crossing Jupiter's bow shock",
+   "creator": "NASA",
+   "year": 1979,
+   "label": "NASA, Voyager 1 plasma wave data played as sound",
+   "rights": "A NASA recording: a work of the US government, so public domain; the item is marked public domain.",
+   "band78": false
+  },
+  {
+   "id": "b2",
+   "identifier": "1923-the-planets-holst-acoustic-vresion-with-marching-song-holst-conducting-uk-c",
+   "file": "1923 The Planets - Holst - acoustic vresion - with Marching Song - Holst Conducting - UK Columbia L 1543 - 14 sides.mp3",
+   "range": [
+    0,
+    386
+   ],
+   "ways": [
+    "ending"
+   ],
+   "title": "Mars, the Bringer of War (Holst), its last chords",
+   "creator": "London Symphony Orchestra, Gustav Holst conducting",
+   "year": 1923,
+   "label": "Columbia (UK), 1922-23: the acoustic recording of The Planets",
+   "rights": "Recording published 1923; music 1918 (published 1921). The item is marked public domain."
+  }
  ],
  "gramophone": [
-  {"id": "b1", "identifier": "loc-jukebox-190459-the-stars-and-stripes-forever", "file": "jukebox-190459_the-stars-and-stripes-forever.mp3", "title": "The Stars and Stripes Forever (Sousa)", "creator": "Arthur Pryor's Band", "year": 1914, "label": "Victor, recorded 12 Jun 1914", "rights": "Recording published 1914; music 1897. National Jukebox item marked public domain."},
-  {"id": "b2", "identifier": "78_entry-of-the-gladiators-march_julius-fucik_gbia0083119a", "file": "Entry of the Gladiators March - Julius Fucik.mp3", "title": "Entry of the Gladiators (Fučík)", "creator": "a band on a 1914 78 (already on The Gramophone)", "year": 1914, "label": "1914", "rights": "Recording published 1914; music 1897."},
-  {"id": "b3", "identifier": "78_triumphal-march-from-aida_music-lovers-operatic-band_gbia0130423a", "file": "TRIUMPHAL MARCH FROM \"AIDA\" - Music Lovers Operatic Band.mp3", "title": "Triumphal March from Aida (Verdi)", "creator": "Music Lovers Operatic Band", "year": 1919, "label": "1919 (already on The Gramophone)", "rights": "Recording published 1919; music 1871."},
-  {"id": "b4", "identifier": "78_orys-creole-trombone_kid-orys-sunshine-orchestra-papa-mutt-carey-kid-ory-dink-joh_gbia0215087a", "file": "ORY'S CREOLE TROMBONE - KID ORY'S SUNSHINE ORCHESTRA.mp3", "title": "Ory's Creole Trombone (Ory)", "creator": "Kid Ory's Sunshine Orchestra", "year": 1922, "label": "Nordskog / Sunshine, 1922 (already on The Gramophone)", "rights": "Recording published 1922; music 1922."}
+  {
+   "id": "b1",
+   "identifier": "loc-jukebox-190459-the-stars-and-stripes-forever",
+   "file": "jukebox-190459_the-stars-and-stripes-forever.mp3",
+   "title": "The Stars and Stripes Forever (Sousa)",
+   "creator": "Arthur Pryor's Band",
+   "year": 1914,
+   "label": "Victor, recorded 12 Jun 1914",
+   "rights": "Recording published 1914; music 1897. National Jukebox item marked public domain."
+  },
+  {
+   "id": "b2",
+   "identifier": "78_entry-of-the-gladiators-march_julius-fucik_gbia0083119a",
+   "file": "Entry of the Gladiators March - Julius Fucik.mp3",
+   "title": "Entry of the Gladiators (Fučík)",
+   "creator": "a band on a 1914 78 (already on The Gramophone)",
+   "year": 1914,
+   "label": "1914",
+   "rights": "Recording published 1914; music 1897."
+  },
+  {
+   "id": "b3",
+   "identifier": "78_triumphal-march-from-aida_music-lovers-operatic-band_gbia0130423a",
+   "file": "TRIUMPHAL MARCH FROM \"AIDA\" - Music Lovers Operatic Band.mp3",
+   "title": "Triumphal March from Aida (Verdi)",
+   "creator": "Music Lovers Operatic Band",
+   "year": 1919,
+   "label": "1919 (already on The Gramophone)",
+   "rights": "Recording published 1919; music 1871."
+  },
+  {
+   "id": "b4",
+   "identifier": "78_orys-creole-trombone_kid-orys-sunshine-orchestra-papa-mutt-carey-kid-ory-dink-joh_gbia0215087a",
+   "file": "ORY'S CREOLE TROMBONE - KID ORY'S SUNSHINE ORCHESTRA.mp3",
+   "title": "Ory's Creole Trombone (Ory)",
+   "creator": "Kid Ory's Sunshine Orchestra",
+   "year": 1922,
+   "label": "Nordskog / Sunshine, 1922 (already on The Gramophone)",
+   "rights": "Recording published 1922; music 1922."
+  }
  ]
 }
