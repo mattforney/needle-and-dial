@@ -1,0 +1,24 @@
+12:54:14.010 page loaded · build 69944f1 2026-11-28 18:54Z · Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36
+12:54:14.012 schedule: this week has a 2 s load gap before each recording, 12 s station breaks
+12:54:14.562 audio through Web Audio, limiter on, with keep-alive
+12:54:14.570 → silence (power on)
+12:54:14.570 power on
+12:54:14.589 audio engine running
+12:54:14.662 playing silence
+12:54:15.570 tuned to WGPN 1340 AM
+12:54:15.574 → WGPN music “Tango” at 106 of 133 s, aiming 3.0 s ahead
+12:54:15.693 buffering
+12:54:15.753 couldn't ready WGPN sweeper-5 for its break: HTTP 404
+12:54:15.805 playing media after 0.2 s, 2.8 s ahead of the schedule
+12:54:40.170 file ended in the gap before the next item
+12:54:40.171 → silence
+12:54:40.177 playing silence
+12:54:42.970 → WGPN imaging at 0 of 10 s: sweeper-5, straight from its file
+12:54:42.979 couldn't ready WGPN sweeper-1 for its break: HTTP 404
+12:54:42.983 load error 4: MEDIA_ELEMENT_ERROR: Format error (imaging)
+12:54:42.985 → WGPN imaging: the chime instead
+12:54:43.008 playing imaging
+12:54:43.370 still here: imaging at 0.4 s, playing, ready 4, keep-alive on, engine running, ticks 143/0
+12:54:52.971 → WGPN music “Fantasia” at 0 of 190 s
+12:54:52.976 buffering
+12:54:53.005 playing media from 0.0 s (start point 0.0 s), 1.9 s ahead of the schedule

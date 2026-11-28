@@ -10,7 +10,9 @@
 // recovery may take, --wake the longest the screen may light up (a notification, a glance) without
 // ending the locked run; each wake is listed. Prints what happened while locked and a verdict; exit
 // code 0 pass, 1 fail, 2 when the file has no log lines. Logs from builds of 27 Nov on also get a
-// verdict on record timing: start points missed, or records running well behind the schedule. A log pasted through a chat app, with a
+// verdict on record timing: start points missed, or records running well behind the schedule. Logs from
+// builds that play the stations' recorded announcements (28 Nov on) get one on the station breaks: what
+// each played, and any the page couldn't ready in time. A log pasted through a chat app, with a
 // "[11/26/2026 2:31 PM] Name: " header on each message and lines cut between messages, is fine.
 'use strict';
 const fs = require('fs');
@@ -134,6 +136,58 @@ function recordTiming(seg, lines, out) {
   return { timing, starts, lagged, timed: starts.length > 0 || lagged.length > 0 || timing.length > 0 };
 }
 
+// Station breaks in the station's recorded voice (builds from 28 Nov on), from the line that starts each
+// ("→ WGPN imaging at 0 of 10 s: sweeper-2 and the chime"): the recording and the chime, the recording
+// alone where the break has no room for the chime, the recording straight from its file where the page
+// hadn't readied the break in time (no chime), or the chime alone where the station has no recording that
+// fits. Not ready in time is expected only just after a tune-in; anywhere else it means readying failed or
+// fell behind. A recording that won't load plays the chime instead. Over the log from the first power on;
+// report lines go into out. Null for a log from an earlier build, where the device's own voice read them.
+const BREAK = /^→ (\S+) (id|imaging) at (\d+) of (\d+) s(?:: (.+))?$/;
+function stationBreaks(lines, out) {
+  const on = lines.findIndex((L) => L.msg === 'power on'), seg = on >= 0 ? lines.slice(on) : lines;
+  const breaks = [], unready = new Map();
+  let tuned = null, first = false, finishing = false;
+  for (const L of seg) {
+    if (/^tuned to /.test(L.msg)) { tuned = L; first = true; continue; }
+    if (/^letting it finish/.test(L.msg)) { finishing = true; continue; }
+    const u = /^couldn't ready (\S+) (\S+) for its break: (.*)$/.exec(L.msg);
+    if (u) { const k = u[1] + ' ' + u[2]; if (!unready.has(k)) unready.set(k, { at: L.at, why: u[3], times: 0 }); unready.get(k).times++; continue; }
+    const x = /^→ (\S+) (id|imaging): the chime instead$/.exec(L.msg), b0 = breaks[breaks.length - 1];
+    if (x) { if (b0 && b0.call === x[1]) b0.instead = true; continue; }
+    if (!L.msg.startsWith('→ ') || /^→ silence/.test(L.msg)) continue;
+    const m = BREAK.exec(L.msg);
+    if (m) {
+      const how = m[5] || '', clip = (/^((?:legal|sweeper)-\d+)\b/.exec(how) || [])[1] || null;
+      breaks.push({ L, call: m[1], kind: m[2], off: +m[3], clip, name: `${m[1]} ${clip || (m[2] === 'id' ? 'legal ID' : 'station break')}`,
+        how: !how ? 'old' : / and the chime$/.test(how) ? 'chime' : /, straight from its file$/.test(how) ? 'file' : how === 'the chime' ? 'none' : /^no recording fits/.test(how) ? 'squeezed' : /^(legal|sweeper)-\d+$/.test(how) ? 'alone' : 'other',
+        grace: !!tuned && L.t - tuned.t < 15, joined: first && +m[3] > 0, late: finishing && +m[3] > 0 });
+    }
+    first = false; finishing = false;
+  }
+  const rec = breaks.filter((b) => b.how !== 'old');
+  if (!rec.length && !unready.size) return null;
+  for (const b of rec) if (b.instead) b.how = 'instead';
+  const k = (h) => rec.filter((b) => b.how === h).length, ids = rec.filter((b) => b.kind === 'id').length;
+  const played = [[k('chime'), 'the recording and the chime'], [k('alone'), 'the recording alone (no room for the chime)'], [k('file'), 'the recording straight from its file'],
+    [k('instead'), 'the chime instead of a recording that wouldn’t load'], [k('none') + k('squeezed'), 'the chime alone'], [k('other'), 'something this checker doesn’t know']].filter(([x]) => x);
+  const bg = rec.filter((b) => b.L.bg).length, kinds = [ids && n(ids, 'legal ID', 'legal IDs'), rec.length - ids && n(rec.length - ids, 'sweeper', 'sweepers')].filter(Boolean).join(', ');
+  out.push(`  Station breaks   ${rec.length}${rec.length ? ` (${kinds}; ${bg === rec.length ? 'all' : bg || 'none'} while locked)` : ''}${played.length ? ': ' + played.map(([x, say]) => `${x} ${say}`).join(', ') : ''}`);
+  if (unready.size) out.push(`  Not readied      ${[...unready].map(([c, u]) => `${c}: ${u.why}${u.times > 1 ? ` (${u.times} times from ${u.at})` : ` (${u.at})`}`).join('; ')}`);
+  const joined = rec.filter((b) => b.joined), late = rec.filter((b) => b.late), squeezed = rec.filter((b) => b.how === 'squeezed');
+  if (joined.length) out.push(`  Joined           ${n(joined.length, 'break', 'breaks')} already under way at a tune-in`);
+  if (late.length) out.push(`  Started late     ${n(late.length, 'break', 'breaks')} after a record that ran long, up to ${Math.max(...late.map((b) => b.off))} s into ${late.length === 1 ? 'its' : 'their'} slot${squeezed.length ? `; ${squeezed.length} with too little left for any recording` : ''}`);
+  const problems = [];
+  for (const b of rec) {
+    if (b.how === 'file' && !b.grace) problems.push(`${b.L.at} ${b.name} wasn't ready in time, so it played straight from its file, without the chime`);
+    if (b.how === 'instead') problems.push(`${b.L.at} ${b.name} wouldn't load, so the chime played instead`);
+    if (b.how === 'none') problems.push(`${b.L.at} ${b.call} has no recorded ${b.kind === 'id' ? 'legal IDs' : 'sweepers'} on this page, so its break was the chime alone`);
+    if (b.how === 'other') problems.push(`${b.L.at} ${b.call} ${b.kind}: “${(BREAK.exec(b.L.msg) || [])[5]}” isn’t a break this checker knows`);
+  }
+  for (const [c, u] of unready) problems.push(`${c} couldn't be readied for its break: ${u.why}`);
+  return { ok: !problems.length, problems, count: rec.length };
+}
+
 function check(text, opt = {}) {
   const need = (opt.hours ?? 2) * 3600, slow = opt.start ?? 10, quiet = opt.quiet ?? 75, wake = opt.wake ?? 60;
   const { header, lines } = parse(text);
@@ -175,10 +229,11 @@ function check(text, opt = {}) {
   if (!stretches.length) {
     // A desktop run, or a phone that stayed awake: nothing for Gate B, but the record timing still counts.
     out.push('The screen was never locked with the radio on, so this log says nothing about Gate B.');
-    const on = lines.findIndex((L) => L.msg === 'power on'), T = recordTiming(on >= 0 ? lines.slice(on) : lines, lines, out);
+    const on = lines.findIndex((L) => L.msg === 'power on'), T = recordTiming(on >= 0 ? lines.slice(on) : lines, lines, out), B = stationBreaks(lines, out);
     out.push('', 'Gate B, locked phone: not tested');
     if (T.timed) out.push('', `Record timing: ${T.timing.length ? 'FAIL' : 'PASS'}`, ...T.timing.map((p) => '  - ' + p));
-    return { ok: false, report: out.join('\n'), problems: ['never locked'], timing: T.timed ? { ok: !T.timing.length, problems: T.timing, starts: T.starts.length } : null };
+    if (B) out.push('', `Station breaks: ${B.ok ? 'PASS' : 'FAIL'}`, ...B.problems.map((p) => '  - ' + p));
+    return { ok: false, report: out.join('\n'), problems: ['never locked'], timing: T.timed ? { ok: !T.timing.length, problems: T.timing, starts: T.starts.length } : null, breaks: B };
   }
   const S = runs.reduce((a, b) => (b.to - b.from > a.to - a.from ? b : a));
   const dur = S.to - S.from, inS = lines.slice(S.i0, S.i1), end = lines[S.i1];
@@ -248,7 +303,7 @@ function check(text, opt = {}) {
     else if (/keep-alive PAUSED/.test(L.msg)) notes.push(`${L.at} the heartbeat found the keep-alive paused`);
   }
 
-  const { timing, starts, lagged, timed } = recordTiming(inS, lines, out);
+  const { timing, starts, lagged, timed } = recordTiming(inS, lines, out), B = stationBreaks(lines, out);
 
   const count = (re) => inS.filter((L) => re.test(L.msg)).length;
   const other = [[/^network stalled/, 'network stall', 'network stalls'], [/^file (ended before|is shorter than) its slot/, 'file ran short of its slot (filled)', 'files ran short of their slot (filled)'], [/^file reported ended at /, 'file reported ended early (loaded again)', 'files reported ended early (loaded again)'], [/^resync/, 'resync', 'resyncs'], [/^scheduler was asleep/, 'scheduler nap', 'scheduler naps'], [/^trying the recording again/, 'retry', 'retries']].map(([re, one, many]) => [count(re), one, many]).filter(([k]) => k).map(([k, one, many]) => n(k, one, many));
@@ -259,7 +314,8 @@ function check(text, opt = {}) {
   const ok = !problems.length;
   out.push('', `Gate B, locked phone: ${ok ? 'PASS' : 'FAIL'}`, ...problems.map((p) => '  - ' + p));
   if (timed) out.push('', `Record timing: ${timing.length ? 'FAIL' : 'PASS'}`, ...timing.map((p) => '  - ' + p));
-  return { ok, report: out.join('\n'), problems, timing: timed ? { ok: !timing.length, problems: timing, starts: starts.length } : null, stretch: { from: S.from, to: S.to, dur, wakes: S.wakes.length, longest: S.longest }, changes: changes.length, stops: stops.length };
+  if (B) out.push('', `Station breaks: ${B.ok ? 'PASS' : 'FAIL'}`, ...B.problems.map((p) => '  - ' + p));
+  return { ok, report: out.join('\n'), problems, timing: timed ? { ok: !timing.length, problems: timing, starts: starts.length } : null, breaks: B, stretch: { from: S.from, to: S.to, dur, wakes: S.wakes.length, longest: S.longest }, changes: changes.length, stops: stops.length };
 }
 
 module.exports = { parse, check };
@@ -270,5 +326,5 @@ if (require.main === module) {
   const text = opt.file ? fs.readFileSync(opt.file, 'utf8') : fs.readFileSync(0, 'utf8');
   const r = check(text, opt);
   console.log(r.report);
-  process.exitCode = r.unreadable ? 2 : r.ok && (!r.timing || r.timing.ok) ? 0 : 1;
+  process.exitCode = r.unreadable ? 2 : r.ok && (!r.timing || r.timing.ok) && (!r.breaks || r.breaks.ok) ? 0 : 1;
 }
