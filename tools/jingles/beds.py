@@ -183,18 +183,20 @@ def envelope_db(x, win=0.05):
 def music_span(x):
     """Where the music is, past the run-in and run-out grooves, whose surface noise on an old record can sit
     only 13 dB under the music: from the first to the last 50 ms within 12 dB of the loud passages (the 95th
-    percentile), widened through the attack before (up to 1 s) and the last chord's decay after (up to 3 s)
-    until the level is down 30 dB or within 4 dB of that groove's noise. Also returns the run-out's noise
-    relative to the music, when there is a run-out."""
+    percentile), widened through the attack before (up to 0.3 s) and the last chord's decay after (up to
+    3 s) until the level is down 30 dB or within 4 dB of that groove's noise. The level is a running median
+    over 250 ms, so a click in the run-out isn't music. Also returns the run-out's noise relative to the
+    music, when there is a run-out."""
     import numpy as np
-    db, w = envelope_db(x)
+    raw, w = envelope_db(x)
+    db = np.array([np.median(raw[max(0, k - 2):k + 3]) for k in range(len(raw))])
     loud = float(np.percentile(db, 95))
     on = np.nonzero(db >= loud - 12)[0]
     i, j = int(on[0]), int(on[-1])
     head = float(np.median(db[:i])) if i > 4 else loud - 40
     tail = float(np.median(db[j + 1:])) if len(db) - j > 5 else None
     lim = max(loud - 30, head + 4)
-    while i > 0 and db[i - 1] > lim and (on[0] - i + 1) * w / SR < 1.0:
+    while i > 0 and db[i - 1] > lim and (on[0] - i + 1) * w / SR < 0.3:
         i -= 1
     lim = max(loud - 30, (tail if tail is not None else loud - 40) + 4)
     while j + 1 < len(db) and db[j + 1] > lim and (j + 1 - on[-1]) * w / SR < 3.0:
