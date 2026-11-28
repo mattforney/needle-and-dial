@@ -1,6 +1,7 @@
 # Music beds for the stations' jingles (tools/jingles/beds.py): searches the Internet Archive for
 # public-domain candidates and, once tools/jingles/picks.json names some, cuts each into a bed and mixes
-# the station's legal ID over it. Puts the results on the bed-audition branch, which holds nothing but the
+# the station's legal ID over it; and, for each station in tools/jingles/jingles.json, mixes all its legal
+# IDs over the bed picked for it. Puts the results on the bed-audition branch, which holds nothing but the
 # latest run, for the audition page.
 name: Jingle beds
 
@@ -30,6 +31,9 @@ jobs:
       - name: Cut and mix the picks
         if: hashFiles('tools/jingles/picks.json') != ''
         run: python tools/jingles/beds.py render out
+      - name: Mix every legal ID over each station's picked bed
+        if: hashFiles('tools/jingles/jingles.json') != ''
+        run: python tools/jingles/beds.py jingles out
       - name: Replace the bed-audition branch with this run
         working-directory: out
         env:

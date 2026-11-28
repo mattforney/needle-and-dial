@@ -1,0 +1,39 @@
+{
+ "whodunit": {
+  "identifier": "loc-jukebox-62411-funeral-march-of-a-marionette",
+  "file": "jukebox-62411_funeral-march-of-a-marionette.mp3",
+  "title": "Funeral March of a Marionette (Gounod)",
+  "creator": "Victor Concert Orchestra, Josef Pasternack",
+  "year": 1922,
+  "label": "Victor, recorded 8 Jun 1922",
+  "rights": "Recording published 1922; music 1872. National Jukebox item marked public domain.",
+  "bed": "b3",
+  "way": "ending",
+  "picked": "2026-11-28"
+ },
+ "rocket": {
+  "identifier": "V1JupBowshock",
+  "file": "v1-jup-bowshock.mp3",
+  "title": "Voyager 1 crossing Jupiter's bow shock",
+  "creator": "NASA",
+  "year": 1979,
+  "label": "NASA, Voyager 1 plasma wave data played as sound",
+  "rights": "A NASA recording: a work of the US government, so public domain; the item is marked public domain.",
+  "band78": false,
+  "bed": "b1",
+  "way": "ending",
+  "picked": "2026-11-28"
+ },
+ "gramophone": {
+  "identifier": "78_triumphal-march-from-aida_music-lovers-operatic-band_gbia0130423a",
+  "file": "TRIUMPHAL MARCH FROM \"AIDA\" - Music Lovers Operatic Band.mp3",
+  "title": "Triumphal March from Aida (Verdi)",
+  "creator": "Music Lovers Operatic Band",
+  "year": 1919,
+  "label": "1919 (already on The Gramophone)",
+  "rights": "Recording published 1919; music 1871.",
+  "bed": "b3",
+  "way": "ending",
+  "picked": "2026-11-28"
+ }
+}

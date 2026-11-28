@@ -12,6 +12,10 @@ archive.org; the results go to the bed-audition branch.
                                             two ways, and writes OUT/<station>/*.mp3 and OUT/manifest.json;
                                             a pick marked "analyze" only gets its silences and loudness
                                             second by second, in OUT/analysis/, to choose a range from
+  python tools/jingles/beds.py jingles OUT  for each station in tools/jingles/jingles.json (the bed picked
+                                            for it, and which way), mixes every legal ID of the station over
+                                            that bed: OUT/jingles/<station>/jingle-N.mp3 for legal-N, and
+                                            OUT/jingles/manifest.json, to copy into audio/jingles once heard
 
 A bed has to be public domain in the US, both the recording and the music on it: a recording published in
 1925 or earlier (its year on the Archive, checked against the label where the Archive has none), music
@@ -290,6 +294,58 @@ def analyze(x, c, out):
     print('analyzed', c['id'], round(len(x) / SR), 's;', len(gaps), 'gaps:', gaps[:40])
 
 
+def fetch(c, cache):
+    src = os.path.join(cache, re.sub(r'[^\w.-]+', '_', c['identifier'] + '__' + c['file']))
+    if not os.path.exists(src):
+        with open(src, 'wb') as f:
+            f.write(get('https://archive.org/download/' + urllib.parse.quote(c['identifier']) + '/' + urllib.parse.quote(c['file'])))
+    return src
+
+
+def music_of(c, src):
+    """The pick's music, from its first to its last sound (its range of a longer recording, if it has one)."""
+    x = decode(src, band=(60, 7000) if c.get('band78', True) else None)
+    if c.get('range'):
+        x = x[int(c['range'][0] * SR):int(c['range'][1] * SR)]
+    a, b, loud, tail = music_span(x)
+    return x[int(a * SR):int(b * SR)], tail
+
+
+def make(x, voice, vspan, kind):
+    """A jingle and its bed alone: the voice over x cut the given way and levelled (see the top)."""
+    P, L, intro, (w0, w1) = plan(kind, vspan)
+    part = excerpt(x, kind, L)
+    level = max(lufs(part[int(w0 * SR):int(w1 * SR)]), lufs(part))  # where it plays alone, and all of it: -20 LUFS at most
+    return mix(voice, vspan, part * (10 ** ((-20 - level) / 20)), kind)
+
+
+def jingles(out):
+    """Every legal ID of each station in tools/jingles/jingles.json over its picked bed."""
+    picks = json.load(open(os.path.join(ROOT, 'tools', 'jingles', 'jingles.json'), encoding='utf-8'))
+    ann = json.load(open(os.path.join(ROOT, 'audio', 'announcements', 'manifest.json'), encoding='utf-8'))
+    stations = {s['key']: s for s in ann['stations']}
+    cache = os.path.join(tempfile.gettempdir(), 'beds-src')
+    os.makedirs(cache, exist_ok=True)
+    man = {'note': 'Each station\'s legal IDs over its music bed, made by tools/jingles/beds.py jingles; approved: the day a take was heard and kept.', 'stations': []}
+    for key, c in picks.items():
+        st = stations[key]
+        x, _ = music_of(c, fetch(c, cache))
+        entry = {'key': key, 'call': st['call'], 'name': st['name'], 'bed': {k: c[k] for k in c if k != 'band78'}, 'clips': []}
+        for legal in [k for k in st['clips'] if k['kind'] == 'legal']:
+            voice = decode(os.path.join(ROOT, 'audio', 'announcements', legal['file']))
+            jingle, _ = make(x, voice, legal['voice'], c['way'])
+            n = legal['id'].split('-')[1]
+            rel = f'{key}/jingle-{n}.mp3'
+            write_mp3(jingle, os.path.join(out, 'jingles', rel))
+            P = plan(c['way'], legal['voice'])[0]
+            entry['clips'].append({'id': f'jingle-{n}', 'legal': legal['id'], 'text': legal['text'], 'file': rel, 'seconds': round(len(jingle) / SR, 2),
+                                   'voice': [round(P + legal['voice'][0], 2), round(P + legal['voice'][1], 2)], 'lufs': round(float(lufs(jingle)), 1), 'approved': None})
+            print(key, f'jingle-{n}', round(len(jingle) / SR, 2), 's')
+        man['stations'].append(entry)
+    with open(os.path.join(out, 'jingles', 'manifest.json'), 'w', encoding='utf-8') as f:
+        json.dump(man, f, ensure_ascii=False, indent=1)
+
+
 def render(out):
     import numpy as np
     picks = json.load(open(os.path.join(ROOT, 'tools', 'jingles', 'picks.json'), encoding='utf-8'))
@@ -304,29 +360,18 @@ def render(out):
         voice = decode(os.path.join(ROOT, 'audio', 'announcements', legal['file']))
         entry = {'key': key, 'call': st['call'], 'name': st['name'], 'voice': st['voice'], 'legal': {'id': legal['id'], 'text': legal['text']}, 'beds': []}
         for c in cands:
-            src = os.path.join(cache, re.sub(r'[^\w.-]+', '_', c['identifier'] + '__' + c['file']))
-            if not os.path.exists(src):
-                with open(src, 'wb') as f:
-                    f.write(get('https://archive.org/download/' + urllib.parse.quote(c['identifier']) + '/' + urllib.parse.quote(c['file'])))
-            x = decode(src, band=(60, 7000) if c.get('band78', True) else None)
+            src = fetch(c, cache)
             if c.get('analyze'):
-                analyze(x, c, out)
+                analyze(decode(src, band=(60, 7000) if c.get('band78', True) else None), c, out)
                 continue
-            if c.get('range'):
-                x = x[int(c['range'][0] * SR):int(c['range'][1] * SR)]
-            a, b, loud, tail = music_span(x)
-            x = x[int(a * SR):int(b * SR)]
+            x, tail = music_of(c, src)
             rec = {**{k: c[k] for k in c if k not in ('band78', 'analyze', 'ways')}, 'seconds': round(len(x) / SR, 1), 'runout_db': None if tail is None else round(tail, 1), 'ways': []}
             for kind in c.get('ways', ('ending', 'opening')):
-                P, L, intro, (w0, w1) = plan(kind, legal['voice'])
-                part = excerpt(x, kind, L)
-                level = max(lufs(part[int(w0 * SR):int(w1 * SR)]), lufs(part))  # where it plays alone, and all of it: -20 LUFS at most
-                jingle, alone = mix(voice, legal['voice'], part * (10 ** ((-20 - level) / 20)), kind)
+                jingle, alone = make(x, voice, legal['voice'], kind)
                 base = f"{key}/{c['id']}-{kind}"
                 write_mp3(jingle, os.path.join(out, base + '.mp3'))
                 write_mp3(alone, os.path.join(out, base + '-bed.mp3'))
-                rec['ways'].append({'kind': kind, 'file': base + '.mp3', 'bed': base + '-bed.mp3', 'seconds': round(len(jingle) / SR, 2),
-                                    'lufs': round(lufs(jingle), 1), 'bed_lufs_before': round(level, 1)})
+                rec['ways'].append({'kind': kind, 'file': base + '.mp3', 'bed': base + '-bed.mp3', 'seconds': round(len(jingle) / SR, 2), 'lufs': round(float(lufs(jingle)), 1)})
             entry['beds'].append(rec)
             print(key, c['id'], c['title'], rec['seconds'], 's', [(w['kind'], w['seconds'], w['lufs']) for w in rec['ways']])
         if entry['beds']:
@@ -337,4 +382,4 @@ def render(out):
 
 if __name__ == '__main__':
     mode, out = sys.argv[1], sys.argv[2]
-    search(out) if mode == 'search' else render(out)
+    {'search': search, 'render': render, 'jingles': jingles}[mode](out)
