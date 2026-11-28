@@ -2,8 +2,8 @@ const fs = require('fs');
 const html = fs.readFileSync(__dirname + '/../src/index.template.html', 'utf8');
 const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));
-const api = new Function('CAT', code + '\nreturn { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, ANN_TAIL, CHIME_GAP, CHIME_LEN };')(CAT);
-const { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, ANN_TAIL, CHIME_GAP, CHIME_LEN } = api;
+const api = new Function('CAT', code + '\nreturn { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN };')(CAT);
+const { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN } = api;
 const P = parseCatalog(CAT);
 let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); };
 // The page script runs in sloppy mode, where a second function with the same name silently replaces
@@ -213,19 +213,26 @@ for (const n of snaps) {
   const [a, b, c, d] = loadSnapshots([{ from: '2026-11-23', exclude: [], catalog: CAT }, { from: '2026-11-30', exclude: [], gap: 2, catalog: CAT }, { from: '2026-12-07', exclude: [], partial: true, brk: PB, catalog: {} }, { from: '2026-12-14', exclude: [], partial: true, catalog: {} }]);
   if (a.brk || b.brk || c.brk !== PB || d.brk !== PB || a.P.brk || b.P.brk || c.P.brk !== PB || d.P.brk !== PB || d.gap !== 2) bad(`loadSnapshots: breaks ${a.brk}, ${b.brk}, ${c.brk}, ${d.brk}; expected none, none, ${PB} and ${PB}, a partial snapshot keeping the one before's`);
   const MAN = JSON.parse(fs.readFileSync(__dirname + '/../audio/announcements/manifest.json', 'utf8'));
-  const recs = Object.fromEntries(MAN.stations.map((st) => [st.key, { id: st.clips.filter((x) => x.kind === 'legal').map((x) => ({ id: x.id, end: x.voice[1] })), imaging: st.clips.filter((x) => x.kind !== 'legal').map((x) => ({ id: x.id, end: x.voice[1] })) }]));
+  const recs = Object.fromEntries(MAN.stations.map((st) => [st.key, { legal: st.clips.filter((x) => x.kind === 'legal').map((x) => ({ id: x.id, end: x.voice[1] })), sweeper: st.clips.filter((x) => x.kind !== 'legal').map((x) => ({ id: x.id, end: x.voice[1] })) }]));
+  // and the jingles, every take, approved or not: each must fit too
+  const JMAN = JSON.parse(fs.readFileSync(__dirname + '/../audio/jingles/manifest.json', 'utf8'));
+  for (const st of JMAN.stations) {
+    recs[st.key].jingle = st.clips.map((x) => ({ id: x.id, end: x.seconds, jingle: true }));
+    for (const x of st.clips) if (!(x.seconds > x.voice[1] && x.voice[0] > 0 && x.legal === 'legal-' + x.id.split('-')[1])) bad(`${st.call} ${x.id}: its voice (${JSON.stringify(x.voice)}) should end inside its ${x.seconds} s, and it should be ${'legal-' + x.id.split('-')[1]} over the bed`);
+  }
   for (const st of MAN.stations) for (const x of st.clips) if (!(Array.isArray(x.voice) && x.voice[0] > 0 && x.voice[0] < x.voice[1] && x.voice[1] <= x.seconds + 0.1)) bad(`${st.call} ${x.id}: where its voice is (${JSON.stringify(x.voice)}) should lie inside its ${x.seconds} s`);
-  for (const S of STATIONS) if (!recs[S.key] || !recs[S.key].id.length || !recs[S.key].imaging.length) bad(`${S.call}: no recorded legal IDs or sweepers in audio/announcements`);
+  for (const S of STATIONS) if (!recs[S.key] || !recs[S.key].legal.length || !recs[S.key].sweeper.length) bad(`${S.call}: no recorded legal IDs or sweepers in audio/announcements`);
   const fitStats = (S, segs) => {
-    const st = { breaks: 0, chime: 0, none: 0, skipped: 0, tight: Infinity };
+    const st = { breaks: 0, chime: 0, jingle: 0, none: 0, skipped: 0, tight: Infinity }, a = recs[S.key];
     for (const g of segs) {
       if (g.k !== 'id' && g.k !== 'imaging') continue;
-      const list = recs[S.key][g.k], pick = annPick(list, g, g.d);
+      const list = g.k === 'imaging' ? a.sweeper : a.jingle && a.jingle.length ? a.jingle : a.legal, pick = annChoose(a, g, g.d);
       st.breaks++;
       if (!pick) { st.none++; continue; }
       if (pick !== list[g.n % list.length]) st.skipped++;
+      if (pick.jingle) st.jingle++;
       if (annChime(pick, g.d)) st.chime++;
-      st.tight = Math.min(st.tight, ...list.map((x) => g.d - x.end - ANN_TAIL));
+      st.tight = Math.min(st.tight, ...list.map((x) => g.d - x.end - (x.jingle ? 0 : ANN_TAIL)));
     }
     return st;
   };
@@ -246,7 +253,7 @@ for (const n of snaps) {
     const st = fitStats(S, segs);
     if (st.none) bad(`${label}: ${st.none} breaks too short for any recording`);
     if (st.skipped && w === 0) console.log(`${PB} s breaks ${S.call}: ${st.skipped} of ${st.breaks} breaks too short for the recording next in turn, so the next one that fits`);
-    if (w === 0) console.log(`${PB} s breaks ${S.call}: ${st.breaks} breaks, ${st.tight >= 0 ? `every recording fits every one of its kind (${st.tight.toFixed(2)} s to spare at the tightest)` : 'some too short for a recording'}, the chime after ${Math.round(st.chime / st.breaks * 100)}%${ck.kept ? `; ${ck.kept} programs keep their slot with ${ID} s` : ''}`);
+    if (w === 0) console.log(`${PB} s breaks ${S.call}: ${st.breaks} breaks, ${st.tight >= 0 ? `every recording fits every one of its kind (${st.tight.toFixed(2)} s to spare at the tightest)` : 'some too short for a recording'}, the chime after ${Math.round(st.chime / st.breaks * 100)}%${st.jingle ? `, a jingle at ${st.jingle}` : ''}${ck.kept ? `; ${ck.kept} programs keep their slot with ${ID} s` : ''}`);
     if (S.type === 'music') {
       // one sweeper before the first record at or after :15, :30 and :45, the k-th never before k quarter hours
       const per = new Map();
@@ -281,6 +288,11 @@ for (const n of snaps) {
   const pk = (n, room) => (annPick(L, { n }, room) || {}).id;
   if (pk(0, 10) !== 'a' || pk(1, 10) !== 'b' || pk(5, 10) !== 'c' || pk(0, 8) !== 'b' || pk(2, 6.2) !== 'b' || pk(0, 4) !== undefined || annPick([], { n: 0 }, 10) !== null) bad('annPick: should take each in turn, from the next that fits');
   if (!annFits({ end: 7.7 }, 8) || annFits({ end: 7.71 }, 8) || !annChime({ end: 7.4 }, 10) || annChime({ end: 7.41 }, 10)) bad('annFits, annChime: the margins moved');
+  // A jingle needs its whole length and takes no chime; a legal ID takes the jingle next in turn that fits, else the spoken one.
+  if (!annFits({ end: 10, jingle: true }, 10) || annFits({ end: 10.01, jingle: true }, 10) || annChime({ end: 3, jingle: true }, 10)) bad('annFits, annChime: a jingle should fit by its whole length, with no chime');
+  const J = { legal: [{ id: 'legal-1', end: 3 }, { id: 'legal-2', end: 3 }], jingle: [{ id: 'jingle-1', end: 6, jingle: true }, { id: 'jingle-2', end: 9, jingle: true }], sweeper: [{ id: 'sweeper-1', end: 3 }] };
+  const ch = (k, n, room) => (annChoose(J, { k, n }, room) || {}).id;
+  if (ch('id', 1, 10) !== 'jingle-2' || ch('id', 1, 8) !== 'jingle-1' || ch('id', 0, 5) !== 'legal-1' || ch('id', 1, 5) !== 'legal-2' || ch('imaging', 4, 10) !== 'sweeper-1' || ch('id', 0, 3) !== undefined || annChoose({}, { k: 'id', n: 0 }, 10) !== null) bad('annChoose: a jingle in turn if one fits, else the spoken legal ID in turn');
 }
 // The page's own sounds (the ID chime, the interval tune) play at the programs' loudness, -20 LUFS, for
 // every station, without clipping. The meter (tools/lufs.js) first checks itself against BS.1770's

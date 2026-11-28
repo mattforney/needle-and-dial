@@ -222,7 +222,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
   <h2>How it works</h2>
   <div>
     <p>Every station runs on a fixed weekly schedule that your browser computes from the same starting moment, so anyone tuned to a station hears the same program at the same second. Dramas start on the hour or half hour; station IDs, vintage commercials and musical interludes fill the gaps, the way a real station hit its marks.</p>
-    <p>The programs aren't hosted here: every one streams straight from the Internet Archive's servers, which is why the dial goes quiet if archive.org is down. Only the stations' announcements, voiced for this site, come from here. If you use this, <a href="https://archive.org/donate" target="_blank" rel="noopener">donate to the Archive</a>.</p>
+    <p>The programs aren't hosted here: every one streams straight from the Internet Archive's servers, which is why the dial goes quiet if archive.org is down. Only the stations' announcements and jingles, made for this site, come from here. If you use this, <a href="https://archive.org/donate" target="_blank" rel="noopener">donate to the Archive</a>.</p>
   </div>
   <div>
     <p><b>Rights, station by station</b></p>
@@ -314,13 +314,17 @@ const SEGUE = />\s*$/; // a live track that runs straight into the next
 // Station breaks are read in the station's own recorded voice (audio/announcements): a legal ID at each
 // top of the hour, a sweeper (name and dial) at every other break. A recording fits a break when its voice
 // ends (end: seconds into its file) ANN_TAIL before the break does, and the station's chime follows it,
-// CHIME_GAP after the voice, when the break has room for all of the chime (CHIME_LEN) too. Each break takes
-// the station's recordings of its kind in turn, by its place in the week's run of them (n), from the
-// first that fits.
+// CHIME_GAP after the voice, when the break has room for all of the chime (CHIME_LEN) too. A station with
+// jingles (audio/jingles: its legal IDs over a music bed) plays one for its legal ID instead, when one fits:
+// a jingle is music to its last chord, so it needs its whole length (end), and no chime follows it. Each
+// break takes the station's recordings of its kind in turn, by its place in the week's run of them (n),
+// from the first that fits.
 const ANN_TAIL = 0.3, CHIME_GAP = 0.35, CHIME_LEN = 2.25;
-const annFits = (c, room) => c.end + ANN_TAIL <= room;
-const annChime = (c, room) => c.end + CHIME_GAP + CHIME_LEN <= room;
+const annFits = (c, room) => (c.jingle ? c.end : c.end + ANN_TAIL) <= room;
+const annChime = (c, room) => !c.jingle && c.end + CHIME_GAP + CHIME_LEN <= room;
 function annPick(list, seg, room) { for (let j = 0; j < list.length; j++) { const c = list[((seg.n || 0) + j) % list.length]; if (annFits(c, room)) return c; } return null; }
+// For a break: a, the station's recordings by kind (legal, jingle, sweeper).
+const annChoose = (a, seg, room) => (seg.k === 'id' ? annPick(a.jingle || [], seg, room) || annPick(a.legal || [], seg, room) : annPick(a.sweeper || [], seg, room));
 // The first allowed break at or after t for program b. A gap too long for interval signal (a minute)
 // and too short for the station's shortest filler (`least`) can't be filled, so skip a break that
 // would leave one before it, or a program end that would leave one before the top of the hour.
@@ -704,11 +708,11 @@ function clip(kind, S) {
    has nothing new to start in the middle of it. Each break is readied while what comes before it plays.
    One that isn't ready yet (tuned in just before it) plays its recording straight from its file, without
    the chime; a station with no recording that fits plays the chime alone. */
-const ANN = JSON.parse(document.getElementById('announcements').textContent); // tools/build.py: approved takes, by station and kind
+const ANN = JSON.parse(document.getElementById('announcements').textContent); // tools/build.py: approved takes and jingles, by station and kind
 const ANN_SR = 24000; // the recordings' own rate
 const ANNS = new Map(); // readied breaks, by station, recording and break length, newest last
 let ANN_CTX = null;
-const annList = (S, seg) => (ANN[S.key] || {})[seg.k === 'id' ? 'legal' : 'sweeper'] || [];
+const annHas = (S, seg) => { const a = ANN[S.key] || {}; return (seg.k === 'id' ? (a.jingle || []).length + (a.legal || []).length : (a.sweeper || []).length) > 0; };
 const annKey = (S, c, room) => S.key + '/' + c.id + '/' + room.toFixed(1);
 function annDecode(buf) {
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
@@ -728,9 +732,9 @@ function annPrep(S, c, room) {
     let last = x.length - 1; while (last > 0 && Math.abs(x[last]) < 0.00316) last--; // -50 dBFS: where the voice ends in this decoding
     const end = Math.max(c.end, (last + 1) / sr), out = new Float32Array(Math.round(e.len * sr));
     out.set(x.subarray(0, Math.min(x.length, out.length, Math.round((end + ANN_TAIL) * sr))));
-    e.chime = annChime({ end }, room);
+    e.chime = annChime({ end, jingle: c.jingle }, room);
     if (e.chime) { const k = idPCM(S, CHIME_LEN + 0.05, sr), at = Math.round((end + CHIME_GAP) * sr); for (let i = 0; i < k.length && at + i < out.length; i++) out[at + i] += k[i]; }
-    e.used = e.chime ? end + CHIME_GAP + CHIME_LEN : end + ANN_TAIL;
+    e.used = e.chime ? end + CHIME_GAP + CHIME_LEN : end + (c.jingle ? 0 : ANN_TAIL);
     if (ANNS.get(key) !== e) return; // put aside meanwhile
     e.url = wavURL(out, sr); e.ready = true;
   }).catch((err) => { e.failed = performance.now(); dlog(`couldn't ready ${S.call} ${c.id} for its break: ${(err && err.message) || err}`); });
@@ -741,15 +745,15 @@ function annAhead(S, c) {
   for (let j = c.i + 1; j < Math.min(c.segs.length, c.i + 16); j++) {
     const g = c.segs[j];
     if (g.k !== 'id' && g.k !== 'imaging') continue;
-    const pick = annPick(annList(S, g), g, g.d);
+    const pick = annChoose(ANN[S.key] || {}, g, g.d);
     if (pick) annPrep(S, pick, g.d);
     return;
   }
 }
 // late: a recording that ran into the break finished just now, so the break starts here, that much shorter.
 function annStart(S, seg, c, late, what) {
-  const room = late ? seg.d - c.off : seg.d, t0 = late ? nowS() : c.start, list = annList(S, seg), pick = annPick(list, seg, room);
-  if (!pick) { const k = clip('id', S); carry(k.url, seg.k, t0, k.len, false, what + (list.length ? ': no recording fits, the chime' : ': the chime')); return; }
+  const room = late ? seg.d - c.off : seg.d, t0 = late ? nowS() : c.start, pick = annChoose(ANN[S.key] || {}, seg, room);
+  if (!pick) { const k = clip('id', S); carry(k.url, seg.k, t0, k.len, false, what + (annHas(S, seg) ? ': no recording fits, the chime' : ': the chime')); return; }
   const e = ANNS.get(annKey(S, pick, seg.d));
   if (e && e.ready && e.used <= room + 0.05) carry(e.url, seg.k, t0, e.len, false, `${what}: ${pick.id}${e.chime ? ' and the chime' : ''}`);
   else { carry(pick.file, seg.k, t0, 0, false, `${what}: ${pick.id}, straight from its file`); annPrep(S, pick, seg.d); }
@@ -1289,7 +1293,8 @@ function updateRadioLog() {
   const now = nowS();
   for (const li of $('#rlBody').querySelectorAll('li')) { const at = +li.dataset.at, end = +li.dataset.end; li.classList.toggle('now', at <= now && now < end); li.classList.toggle('past', end <= now); if (at <= now && now < end) li.setAttribute('aria-current', 'time'); else li.removeAttribute('aria-current'); }
 }
-$('#rightsList').innerHTML = STATIONS.map(S => `<li><b>${S.call} ${esc(S.name)}:</b> ${esc(S.rights)}${S.note ? ' ' + esc(S.note) : ''}</li>`).join('') + '<li><b>Commercials:</b> from the Archive’s Old Time Radio Advertisements collection.</li>';
+$('#rightsList').innerHTML = STATIONS.map(S => `<li><b>${S.call} ${esc(S.name)}:</b> ${esc(S.rights)}${S.note ? ' ' + esc(S.note) : ''}</li>`).join('') + '<li><b>Commercials:</b> from the Archive’s Old Time Radio Advertisements collection.</li>'
+  + (STATIONS.some((S) => ANN[S.key] && ANN[S.key].bed) ? `<li><b>Jingles:</b> station IDs over public-domain recordings: ${STATIONS.filter((S) => ANN[S.key] && ANN[S.key].bed).map((S) => `${S.call}, ${esc(ANN[S.key].bed)}`).join('; ')}.</li>` : '');
 
 /* ---------- Events ---------- */
 $('#power').addEventListener('click', () => power());

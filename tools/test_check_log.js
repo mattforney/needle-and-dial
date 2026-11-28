@@ -221,6 +221,10 @@ const fine = [brk(2, 'legal-1 and the chime', 'id'), brk(4, 'sweeper-1 and the c
   expect('breaks: late starts are listed, not failed', r.breaks.ok && /Started late     2 breaks after a record that ran long, up to 4 s into their slot; 1 with too little left for any recording/.test(r.report) && /1 the chime alone/.test(r.report), r);
 }
 {
+  const r = check(synth({ edit: breaks(brk(2, 'jingle-1', 'id'), brk(4, 'sweeper-1 and the chime'), brk(6, 'jingle-2, straight from its file', 'id')) }));
+  expect('breaks: jingles', !r.breaks.ok && /Station breaks   3 \(2 legal IDs, 1 sweeper; all while locked\): 1 a jingle, 1 the recording and the chime, 1 the recording straight from its file$/m.test(r.report) && /WGPN jingle-2 wasn't ready in time/.test(r.report), r);
+}
+{
   const r = check(synth({ edit: breaks(brk(4, 'the chime', 'id')) }));
   expect('breaks: no recordings on the page fails', !r.breaks.ok && /WGPN has no recorded legal IDs on this page, so its break was the chime alone/.test(r.report), r);
 }

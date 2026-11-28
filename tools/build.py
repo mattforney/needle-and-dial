@@ -5,6 +5,7 @@ dist/index.html  the page, with the schedule snapshots it needs inlined: the one
 dist/catalog.json the catalog as it stands in catalog/, which the tools and checks read
 dist/audio/announcements/  the stations' approved announcements (audio/announcements, from tools/voices),
                  listed on the page by station and kind with where each one's voice ends
+dist/audio/jingles/  the approved jingles (audio/jingles, from tools/jingles): legal IDs over a music bed
 
 ND_NOW=2026-12-01T12:00Z overrides the build's idea of now, for testing week changes.
 --debug also writes dist/index-debug.html, with the event log on unless the address says
@@ -70,6 +71,25 @@ def announcements():
     bare = [st['call'] for st in json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['stations'] if not out.get(st['key'], {}).get('legal')]
     print('announcements:', sum(len(v) for k in out.values() for v in k.values()), 'approved takes for', len(out), 'stations'
           + (f"; waiting for approval: {', '.join(waiting)}" if waiting else '') + (f"; no legal ID yet, so the chime alone at the top of the hour: {', '.join(bare)}" if bare else ''))
+    # Jingles: a station's legal IDs over its music bed, played at the top of the hour in their place.
+    jsrc, jn, jwait = ROOT / 'audio' / 'jingles', 0, []
+    if (jsrc / 'manifest.json').exists():
+        for st in json.loads((jsrc / 'manifest.json').read_text(encoding='utf-8'))['stations']:
+            for c in st['clips']:
+                if not c.get('approved'):
+                    jwait.append(f"{st['call']} {c['id']}")
+                    continue
+                body = (jsrc / c['file']).read_bytes()
+                dst = ROOT / 'dist' / 'audio' / 'jingles' / c['file']
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(body)
+                out.setdefault(st['key'], {}).setdefault('jingle', []).append(
+                    {'id': c['id'], 'file': f"audio/jingles/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['seconds'], 'jingle': True})
+                jn += 1
+            if out.get(st['key'], {}).get('jingle'):
+                bd = st['bed']  # credited on the page, under the rights
+                out[st['key']]['bed'] = f"{bd['title']}, {bd['creator']}, {bd['year']}"
+        print('jingles:', jn, 'approved for', sum(1 for k in out.values() if k.get('jingle')), 'stations' + (f"; waiting for approval: {', '.join(jwait)}" if jwait else ''))
     return out
 
 

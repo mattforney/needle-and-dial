@@ -138,9 +138,9 @@ function recordTiming(seg, lines, out) {
 
 // Station breaks in the station's recorded voice (builds from 28 Nov on), from the line that starts each
 // ("→ WGPN imaging at 0 of 10 s: sweeper-2 and the chime"): the recording and the chime, the recording
-// alone where the break has no room for the chime, the recording straight from its file where the page
-// hadn't readied the break in time (no chime), or the chime alone where the station has no recording that
-// fits. Not ready in time is expected only just after a tune-in; anywhere else it means readying failed or
+// alone where the break has no room for the chime, a jingle (a legal ID over music, never a chime after
+// it), the recording straight from its file where the page hadn't readied the break in time (no chime),
+// or the chime alone where the station has no recording that fits. Not ready in time is expected only just after a tune-in; anywhere else it means readying failed or
 // fell behind. A recording that won't load plays the chime instead. Over the log from the first power on;
 // report lines go into out. Null for a log from an earlier build, where the device's own voice read them.
 const BREAK = /^→ (\S+) (id|imaging) at (\d+) of (\d+) s(?:: (.+))?$/;
@@ -158,9 +158,9 @@ function stationBreaks(lines, out) {
     if (!L.msg.startsWith('→ ') || /^→ silence/.test(L.msg)) continue;
     const m = BREAK.exec(L.msg);
     if (m) {
-      const how = m[5] || '', clip = (/^((?:legal|sweeper)-\d+)\b/.exec(how) || [])[1] || null;
+      const how = m[5] || '', clip = (/^((?:legal|sweeper|jingle)-\d+)\b/.exec(how) || [])[1] || null;
       breaks.push({ L, call: m[1], kind: m[2], off: +m[3], clip, name: `${m[1]} ${clip || (m[2] === 'id' ? 'legal ID' : 'station break')}`,
-        how: !how ? 'old' : / and the chime$/.test(how) ? 'chime' : /, straight from its file$/.test(how) ? 'file' : how === 'the chime' ? 'none' : /^no recording fits/.test(how) ? 'squeezed' : /^(legal|sweeper)-\d+$/.test(how) ? 'alone' : 'other',
+        how: !how ? 'old' : / and the chime$/.test(how) ? 'chime' : /, straight from its file$/.test(how) ? 'file' : how === 'the chime' ? 'none' : /^no recording fits/.test(how) ? 'squeezed' : /^jingle-\d+$/.test(how) ? 'jingle' : /^(legal|sweeper)-\d+$/.test(how) ? 'alone' : 'other',
         grace: !!tuned && L.t - tuned.t < 15, joined: first && +m[3] > 0, late: finishing && +m[3] > 0 });
     }
     first = false; finishing = false;
@@ -169,7 +169,7 @@ function stationBreaks(lines, out) {
   if (!rec.length && !unready.size) return null;
   for (const b of rec) if (b.instead) b.how = 'instead';
   const k = (h) => rec.filter((b) => b.how === h).length, ids = rec.filter((b) => b.kind === 'id').length;
-  const played = [[k('chime'), 'the recording and the chime'], [k('alone'), 'the recording alone (no room for the chime)'], [k('file'), 'the recording straight from its file'],
+  const played = [[k('jingle'), 'a jingle'], [k('chime'), 'the recording and the chime'], [k('alone'), 'the recording alone (no room for the chime)'], [k('file'), 'the recording straight from its file'],
     [k('instead'), 'the chime instead of a recording that wouldn’t load'], [k('none') + k('squeezed'), 'the chime alone'], [k('other'), 'something this checker doesn’t know']].filter(([x]) => x);
   const bg = rec.filter((b) => b.L.bg).length, kinds = [ids && n(ids, 'legal ID', 'legal IDs'), rec.length - ids && n(rec.length - ids, 'sweeper', 'sweepers')].filter(Boolean).join(', ');
   out.push(`  Station breaks   ${rec.length}${rec.length ? ` (${kinds}; ${bg === rec.length ? 'all' : bg || 'none'} while locked)` : ''}${played.length ? ': ' + played.map(([x, say]) => `${x} ${say}`).join(', ') : ''}`);
