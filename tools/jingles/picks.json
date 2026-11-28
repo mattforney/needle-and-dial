@@ -1,1 +1,321 @@
-{}
+{
+ "midnight": [
+  {
+   "id": "b1",
+   "identifier": "loc-jukebox-651962-danse-macabre",
+   "file": "jukebox-651962_danse-macabre.mp3",
+   "title": "Danse macabre (Saint-Saëns)",
+   "creator": "Prince's Orchestra",
+   "year": 1915,
+   "label": "recorded 10 Aug 1915",
+   "rights": "Recording published 1915; music 1874. National Jukebox item marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  },
+  {
+   "id": "b2",
+   "identifier": "loc-jukebox-12029-valse-triste",
+   "file": "jukebox-12029_valse-triste.mp3",
+   "title": "Valse triste (Sibelius)",
+   "creator": "Victor Concert Orchestra, Walter B. Rogers",
+   "year": 1915,
+   "label": "recorded 11 Jan 1915",
+   "rights": "Recording published 1915; music 1904. National Jukebox item marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  },
+  {
+   "id": "b3",
+   "identifier": "loc-jukebox-733632-toccata",
+   "file": "jukebox-733632_toccata.mp3",
+   "title": "Toccata (Bach)",
+   "creator": "J. J. McClellan, organ",
+   "year": 1910,
+   "label": "Columbia, 2 Sep 1910",
+   "rights": "Recording published 1910; music of the 1700s. National Jukebox item marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  },
+  {
+   "id": "b4",
+   "identifier": "78_peer-gynt-suite-no-4-in-the-hall-of-the-mountain-king_the-band-of-h-m-scots-guar_gbia0122889b",
+   "file": "PEER GYNT SUITE No. 4 In  - The Band of H. M. Scots Guards.mp3",
+   "title": "In the Hall of the Mountain King (Grieg)",
+   "creator": "The Band of H. M. Scots Guards",
+   "year": 1922,
+   "label": "Aco, 1922",
+   "rights": "Recording published 1922; music 1875.",
+   "ways": [
+    "ending"
+   ]
+  }
+ ],
+ "saddle": [
+  {
+   "id": "b1",
+   "identifier": "loc-jukebox-119734-william-tell-overture",
+   "file": "jukebox-119734_william-tell-overture.mp3",
+   "title": "William Tell overture (Rossini)",
+   "creator": "Arthur Pryor's Band",
+   "year": 1909,
+   "label": "recorded 4 May 1909",
+   "rights": "Recording published 1909; music 1829. National Jukebox item marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  },
+  {
+   "id": "b2",
+   "identifier": "loc-jukebox-750552-light-cavalry-overture",
+   "file": "jukebox-750552_light-cavalry-overture.mp3",
+   "title": "Light Cavalry overture (Suppé)",
+   "creator": "Prince's Orchestra",
+   "year": 1912,
+   "label": "recorded 30 Aug 1912",
+   "rights": "Recording published 1912; music 1866. National Jukebox item marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  },
+  {
+   "id": "b3",
+   "identifier": "loc-jukebox-654006-arkansas-traveler",
+   "file": "jukebox-654006_arkansas-traveler.mp3",
+   "title": "Arkansas Traveler",
+   "creator": "Don Richardson, fiddle; Samuel Jospe, piano",
+   "year": 1916,
+   "label": "recorded 8 May 1916",
+   "rights": "Recording published 1916; music traditional, published 1847. National Jukebox item marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  }
+ ],
+ "laugh": [
+  {
+   "id": "b1",
+   "identifier": "loc-jukebox-658270-the-whistler-and-his-dog",
+   "file": "jukebox-658270_the-whistler-and-his-dog.mp3",
+   "title": "The Whistler and His Dog (Pryor)",
+   "creator": "Prince's Band, whistling by Sibyl Sanderson Fagan",
+   "year": 1917,
+   "label": "recorded 13 Dec 1917",
+   "rights": "Recording published 1917; music 1905. National Jukebox item marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  },
+  {
+   "id": "b2",
+   "identifier": "loc-jukebox-61618-kitten-on-the-keys",
+   "file": "jukebox-61618_kitten-on-the-keys.mp3",
+   "title": "Kitten on the Keys (Confrey)",
+   "creator": "Zez Confrey Orchestra",
+   "year": 1922,
+   "label": "recorded 4 May 1922",
+   "rights": "Recording published 1922; music 1921. National Jukebox item marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  },
+  {
+   "id": "b3",
+   "identifier": "loc-jukebox-186254-livery-stable-blues",
+   "file": "jukebox-186254_livery-stable-blues.mp3",
+   "title": "Livery Stable Blues",
+   "creator": "Original Dixieland Jazz Band",
+   "year": 1917,
+   "label": "recorded 26 Feb 1917",
+   "rights": "Recording published 1917; music 1917. National Jukebox item marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  },
+  {
+   "id": "b4",
+   "identifier": "78_the-okeh-laughing-record_gbia0046783a",
+   "file": "The Okeh Laughing Record.mp3",
+   "title": "The Okeh Laughing Record",
+   "creator": "Okeh",
+   "year": 1922,
+   "label": "Okeh, 1922",
+   "rights": "Recording published 1922; music by 1922.",
+   "ways": [
+    "ending"
+   ]
+  }
+ ],
+ "storytime": [
+  {
+   "id": "b1",
+   "identifier": "1909-traumerei-schumann-pablo-casals-col-5679",
+   "file": "1909 Traumerei - Schumann - Pablo Casals - COL 5679.mp3",
+   "title": "Träumerei (Schumann)",
+   "creator": "Pablo Casals, cello",
+   "year": 1909,
+   "label": "Columbia 5679 (dated 1909 on the Archive)",
+   "rights": "Recording published 1909; music 1838. The Archive item is marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  },
+  {
+   "id": "b2",
+   "identifier": "1915-to-a-wild-rose-mac-dowell-felix-arndt-celesta-vic-17691-a",
+   "file": "1915 To a Wild Rose - MacDowell - Felix Arndt - Celesta - VIC 17691 A.mp3",
+   "title": "To a Wild Rose (MacDowell)",
+   "creator": "Felix Arndt, celesta",
+   "year": 1915,
+   "label": "Victor 17691, 1915",
+   "rights": "Recording published 1915; music 1896. The Archive item is marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  },
+  {
+   "id": "b3",
+   "identifier": "loc-jukebox-133394-narcissus",
+   "file": "jukebox-133394_narcissus.mp3",
+   "title": "Narcissus (Nevin)",
+   "creator": "Victor Herbert's Orchestra",
+   "year": 1913,
+   "label": "recorded 27 May 1913",
+   "rights": "Recording published 1913; music 1891. National Jukebox item marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  }
+ ],
+ "nocturne": [
+  {
+   "id": "b1",
+   "identifier": "musopen-chopin",
+   "file": "Nocturne Op. 9 no. 2 in E flat major.mp3",
+   "title": "Nocturne in E flat, Op. 9 No. 2 (Chopin)",
+   "creator": "Musopen",
+   "year": null,
+   "label": "Musopen's Complete Chopin Collection",
+   "rights": "Released into the public domain (CC0) by Musopen; music 1832.",
+   "ways": [
+    "ending"
+   ],
+   "band78": false
+  },
+  {
+   "id": "b2",
+   "identifier": "MusopenCollectionAsFlac",
+   "file": "Mozart_MarriageOfFigaro/WolfgangAmadeusMozart-MarriageOfFigaro.mp3",
+   "title": "The Marriage of Figaro overture (Mozart)",
+   "creator": "Czech National Symphony Orchestra",
+   "year": null,
+   "label": "Musopen recording, already on Nocturne",
+   "rights": "Musopen recording marked public domain; music 1786.",
+   "ways": [
+    "ending"
+   ],
+   "band78": false
+  },
+  {
+   "id": "b3",
+   "identifier": "MusopenCollectionAsFlac",
+   "file": "Smetana_Vltava/BedichSmetana-MVlast-Vltava.mp3",
+   "title": "Vltava, from Má vlast (Smetana)",
+   "creator": "Czech National Symphony Orchestra",
+   "year": null,
+   "label": "Musopen recording, already on Nocturne",
+   "rights": "Musopen recording marked public domain; music 1874.",
+   "ways": [
+    "ending"
+   ],
+   "band78": false
+  }
+ ],
+ "freeform": [
+  {
+   "id": "b1",
+   "identifier": "krypto002",
+   "file": "01_Mission_Bucharest.mp3",
+   "title": "Mission Bucharest",
+   "creator": "The Pharaos",
+   "year": 2005,
+   "label": "Kryptonit netlabel (krypto002), 2005",
+   "rights": "Released into the public domain by the netlabel (Archive item marked public domain).",
+   "ways": [
+    "ending"
+   ],
+   "band78": false
+  },
+  {
+   "id": "b2",
+   "identifier": "ocean3_uninspired",
+   "file": "01-sand.mp3",
+   "title": "Sand",
+   "creator": "Ashrilyn",
+   "year": 2006,
+   "label": "from the album Uninspired, 2006",
+   "rights": "Released into the public domain (Archive item marked public domain).",
+   "ways": [
+    "ending"
+   ],
+   "band78": false
+  },
+  {
+   "id": "b3",
+   "identifier": "ascent",
+   "file": "01-ascent.mp3",
+   "title": "Ascent",
+   "creator": "Scrap Heap",
+   "year": 2006,
+   "label": "from the album Ascent, 2006",
+   "rights": "Released into the public domain (Archive item marked public domain).",
+   "ways": [
+    "ending"
+   ],
+   "band78": false
+  }
+ ],
+ "tapers": [
+  {
+   "id": "b1",
+   "identifier": "loc-jukebox-28588-tiger-rag",
+   "file": "jukebox-28588_tiger-rag.mp3",
+   "title": "Tiger Rag",
+   "creator": "Original Dixieland Jazz Band",
+   "year": 1918,
+   "label": "recorded 25 Mar 1918",
+   "rights": "Recording published 1918; music 1917. National Jukebox item marked public domain.",
+   "ways": [
+    "ending"
+   ]
+  },
+  {
+   "id": "b2",
+   "identifier": "1923-USA-Archives-1923-04-06-King-Olivers-Creole-Jazz-Band-Snake-Rag-",
+   "file": "1923 (USA) Archives 1923 04 06 King Oliver's Creole Jazz Band - Snake Rag .mp3",
+   "title": "Snake Rag",
+   "creator": "King Oliver's Creole Jazz Band",
+   "year": 1923,
+   "label": "Gennett, recorded 6 Apr 1923",
+   "rights": "Recording published 1923; music 1923.",
+   "ways": [
+    "ending"
+   ]
+  },
+  {
+   "id": "b3",
+   "identifier": "78_the-st-louis-blues_ferera-and-paaluhi-w-c-handy_gbia0264780a",
+   "file": "THE ST. LOUIS BLUES - FERERA AND PAALUHI.mp3",
+   "title": "St. Louis Blues (Handy), on Hawaiian guitars",
+   "creator": "Frank Ferera and Anthony Paaluhi",
+   "year": 1925,
+   "label": "Edison, 1925",
+   "rights": "Recording published 1925; music 1914.",
+   "ways": [
+    "ending"
+   ]
+  }
+ ]
+}

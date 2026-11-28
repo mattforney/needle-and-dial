@@ -38,7 +38,7 @@ UA = 'needle-and-dial-beds/1 (+https://github.com/mattforney/needle-and-dial)'
 
 # What to look for, by station: the 78 rpm collection for music recorded in 1925 or earlier, and items
 # released into the public domain (Musopen's recordings, NASA's sounds, CC0 netlabel releases). A station
-# with its bed picked (tools/jingles/jingles.json) isn't searched again.
+# with its bed picked (tools/jingles/jingles.json) or its candidates chosen (picks.json) isn't searched.
 QUERIES = {
     'whodunit': [
         'collection:78rpm AND title:("mountain king")',
@@ -162,10 +162,14 @@ def audio_files(files):
 def search(out):
     os.makedirs(out, exist_ok=True)
     found, lines, seen = {}, [], set()
-    jp = os.path.join(ROOT, 'tools', 'jingles', 'jingles.json')
-    picked = set(json.load(open(jp, encoding='utf-8'))) if os.path.exists(jp) else set()
+    # a station with its bed picked (jingles.json) or candidates chosen (picks.json) needs no search
+    done = set()
+    for name in ('jingles.json', 'picks.json'):
+        jp = os.path.join(ROOT, 'tools', 'jingles', name)
+        if os.path.exists(jp):
+            done |= set(json.load(open(jp, encoding='utf-8')))
     for station, queries in QUERIES.items():
-        if station in picked:
+        if station in done:
             continue
         found[station] = []
         lines.append(f'== {station}')

@@ -88,7 +88,7 @@ def announcements():
                 jn += 1
             if out.get(st['key'], {}).get('jingle'):
                 bd = st['bed']  # credited on the page, under the rights
-                out[st['key']]['bed'] = f"{bd['title']}, {bd['creator']}, {bd['year']}"
+                out[st['key']]['bed'] = ', '.join(str(x) for x in (bd['title'], bd['creator'], bd.get('year')) if x)
         print('jingles:', jn, 'approved for', sum(1 for k in out.values() if k.get('jingle')), 'stations' + (f"; waiting for approval: {', '.join(jwait)}" if jwait else ''))
     return out
 
