@@ -1,0 +1,179 @@
+{
+ "note": "Each station's legal IDs over its music bed, made by tools/jingles/beds.py jingles; approved: the day a take was heard and kept.",
+ "stations": [
+  {
+   "key": "whodunit",
+   "call": "WHOX",
+   "name": "Whodunit",
+   "bed": {
+    "identifier": "loc-jukebox-62411-funeral-march-of-a-marionette",
+    "file": "jukebox-62411_funeral-march-of-a-marionette.mp3",
+    "title": "Funeral March of a Marionette (Gounod)",
+    "creator": "Victor Concert Orchestra, Josef Pasternack",
+    "year": 1922,
+    "label": "Victor, recorded 8 Jun 1922",
+    "rights": "Recording published 1922; music 1872. National Jukebox item marked public domain.",
+    "bed": "b3",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "WHOX New York. Whodunit, six-forty.",
+     "file": "whodunit/jingle-1.mp3",
+     "seconds": 5.53,
+     "voice": [
+      0.5,
+      3.53
+     ],
+     "lufs": -20.4,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "Whodunit, six-forty. WHOX New York.",
+     "file": "whodunit/jingle-2.mp3",
+     "seconds": 5.53,
+     "voice": [
+      0.5,
+      3.53
+     ],
+     "lufs": -20.1,
+     "approved": null
+    },
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "This is WHOX New York, Whodunit, six-forty. The night is young, and nobody's innocent.",
+     "file": "whodunit/jingle-3.mp3",
+     "seconds": 8.16,
+     "voice": [
+      0.5,
+      6.16
+     ],
+     "lufs": -20.3,
+     "approved": null
+    }
+   ]
+  },
+  {
+   "key": "rocket",
+   "call": "KRCT",
+   "name": "Rocket",
+   "bed": {
+    "identifier": "V1JupBowshock",
+    "file": "v1-jup-bowshock.mp3",
+    "title": "Voyager 1 crossing Jupiter's bow shock",
+    "creator": "NASA",
+    "year": 1979,
+    "label": "NASA, Voyager 1 plasma wave data played as sound",
+    "rights": "A NASA recording: a work of the US government, so public domain; the item is marked public domain.",
+    "bed": "b1",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "KRCT Los Angeles. Rocket, nine hundred.",
+     "file": "rocket/jingle-1.mp3",
+     "seconds": 5.7,
+     "voice": [
+      0.5,
+      3.7
+     ],
+     "lufs": -20.3,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "Rocket, nine hundred. KRCT Los Angeles.",
+     "file": "rocket/jingle-2.mp3",
+     "seconds": 5.5,
+     "voice": [
+      0.5,
+      3.5
+     ],
+     "lufs": -20.3,
+     "approved": null
+    },
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "This is KRCT Los Angeles, Rocket, nine hundred, broadcasting to Earth and points beyond.",
+     "file": "rocket/jingle-3.mp3",
+     "seconds": 8.0,
+     "voice": [
+      0.5,
+      6.0
+     ],
+     "lufs": -20.5,
+     "approved": null
+    }
+   ]
+  },
+  {
+   "key": "gramophone",
+   "call": "WGPN",
+   "name": "The Gramophone",
+   "bed": {
+    "identifier": "78_triumphal-march-from-aida_music-lovers-operatic-band_gbia0130423a",
+    "file": "TRIUMPHAL MARCH FROM \"AIDA\" - Music Lovers Operatic Band.mp3",
+    "title": "Triumphal March from Aida (Verdi)",
+    "creator": "Music Lovers Operatic Band",
+    "year": 1919,
+    "label": "1919 (already on The Gramophone)",
+    "rights": "Recording published 1919; music 1871.",
+    "bed": "b3",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "WGPN New York. The Gramophone, thirteen-forty.",
+     "file": "gramophone/jingle-1.mp3",
+     "seconds": 6.18,
+     "voice": [
+      0.5,
+      4.18
+     ],
+     "lufs": -20.8,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "The Gramophone, thirteen-forty. WGPN New York.",
+     "file": "gramophone/jingle-2.mp3",
+     "seconds": 6.12,
+     "voice": [
+      0.5,
+      4.12
+     ],
+     "lufs": -20.8,
+     "approved": null
+    },
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "You're listening to WGPN New York, The Gramophone, thirteen-forty, where the records still turn at seventy-eight.",
+     "file": "gramophone/jingle-3.mp3",
+     "seconds": 9.26,
+     "voice": [
+      0.5,
+      7.26
+     ],
+     "lufs": -20.6,
+     "approved": null
+    }
+   ]
+  }
+ ]
+}
