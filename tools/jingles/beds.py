@@ -217,6 +217,8 @@ def search(out):
 
 # ---- rendering ---------------------------------------------------------------------------------------
 DUCK_DB, P_VOICE, OUTRO, INTRO, FADE_OUT, MAX_LEN = -18.0, 0.5, 2.0, 2.0, 1.2, 9.6
+END_FADE = 0.3  # the ending way's last chord is let go over this, not cut: on a noisy record the music's end is
+                # where its decay meets the groove noise, and a piano or a held chord is still sounding there
 
 
 def decode(path, band=None):
@@ -304,7 +306,9 @@ def mix(voice, vspan, b, kind):
         i0 = int(0.4 * SR); g[:i0] = ramp(i0, 0, duck)  # in under the voice, never mid-phrase at full level
         r0, r1 = int((P + ve + 0.1) * SR), int((P + ve + 0.45) * SR)
         g[r0:r1] = ramp(r1 - r0, duck, 1.0); g[r1:] = 1.0
-        alone = b * np.concatenate([ramp(i0, 0, 1), np.ones(n - i0, dtype=np.float32)])
+        fe = int(END_FADE * SR)
+        g[-fe:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fe))).astype(np.float32)
+        alone = b * np.concatenate([ramp(i0, 0, 1), np.ones(n - i0, dtype=np.float32)]) * np.concatenate([np.ones(n - fe, dtype=np.float32), g[-fe:]])
     else:
         g = np.ones(n, dtype=np.float32)
         d0, d1 = int((intro - 0.25) * SR), int(intro * SR)
