@@ -37,7 +37,8 @@ SR = 24000  # the announcements' own rate
 UA = 'needle-and-dial-beds/1 (+https://github.com/mattforney/needle-and-dial)'
 
 # What to look for, by station: the 78 rpm collection for music recorded in 1925 or earlier, and items
-# released into the public domain (Musopen's recordings, NASA's sounds).
+# released into the public domain (Musopen's recordings, NASA's sounds, CC0 netlabel releases). A station
+# with its bed picked (tools/jingles/jingles.json) isn't searched again.
 QUERIES = {
     'whodunit': [
         'collection:78rpm AND title:("mountain king")',
@@ -62,6 +63,54 @@ QUERIES = {
         'collection:78rpm AND title:("washington post")',
         'collection:78rpm AND title:("el capitan" OR "semper fidelis" OR "liberty bell" OR "thunderer")',
         'collection:78rpm AND title:("national emblem" OR "double eagle" OR "colonel bogey")',
+    ],
+    'midnight': [
+        'collection:78rpm AND title:("danse macabre")',
+        'collection:78rpm AND title:("mountain king")',
+        'collection:78rpm AND title:("valse triste")',
+        'collection:78rpm AND title:("bald mountain" OR "bare mountain")',
+        'collection:78rpm AND title:(toccata) AND (creator:(bach) OR title:(bach))',
+        'collection:78rpm AND title:(witches OR "witch\'s" OR ghost OR ghosts OR spook OR spooks)',
+    ],
+    'saddle': [
+        'collection:78rpm AND title:("william tell")',
+        'collection:78rpm AND title:("light cavalry")',
+        'collection:78rpm AND title:("poet and peasant")',
+        'collection:78rpm AND title:("arkansaw traveler" OR "arkansas traveler" OR "arkansaw traveller" OR "arkansas traveller")',
+        'collection:78rpm AND title:("turkey in the straw")',
+        'collection:78rpm AND title:("red river valley" OR "home on the range" OR cowboy OR cowboys)',
+    ],
+    'laugh': [
+        'collection:78rpm AND title:("whistler and his dog")',
+        'collection:78rpm AND title:("kitten on the keys" OR "dizzy fingers" OR "nickel in the slot")',
+        'collection:78rpm AND title:("laughing record")',
+        'collection:78rpm AND title:("wooden soldiers")',
+        'collection:78rpm AND title:("teddy bears picnic" OR "teddy bears\' picnic")',
+        'collection:78rpm AND title:("livery stable")',
+        'collection:78rpm AND title:(humoresque)',
+    ],
+    'storytime': [
+        'collection:78rpm AND title:(traumerei OR träumerei)',
+        'collection:78rpm AND title:("to a wild rose")',
+        'collection:78rpm AND title:("spring song")',
+        'collection:78rpm AND title:(narcissus)',
+        'collection:78rpm AND title:("clair de lune")',
+        'collection:78rpm AND title:(berceuse)',
+    ],
+    'nocturne': [
+        'identifier:(musopen-chopin OR MusopenCollectionAsFlac OR musopen-mozart-marriage-of-figaro-compressed OR musopen-mozart-magic-flute-overture-compressed)',
+        'collection:78rpm AND title:(nocturne) AND (creator:(chopin) OR title:(chopin))',
+    ],
+    'freeform': [
+        'collection:netlabels AND licenseurl:*publicdomain*',
+        'collection:netlabels AND licenseurl:*publicdomain* AND subject:(electronic OR ambient OR electronica OR downtempo)',
+        'collection:netlabels AND licenseurl:*publicdomain* AND subject:(indie OR rock OR pop OR folk OR jazz)',
+    ],
+    'tapers': [
+        'collection:etree AND licenseurl:*publicdomain*',
+        'collection:78rpm AND title:("dippermouth" OR "snake rag" OR "tiger rag" OR "royal garden blues")',
+        'collection:78rpm AND title:("st. louis blues" OR "saint louis blues" OR "st louis blues")',
+        'collection:78rpm AND title:("livery stable" OR "original dixieland")',
     ],
 }
 FIELDS = 'identifier,title,year,date,creator,licenseurl'
@@ -113,7 +162,11 @@ def audio_files(files):
 def search(out):
     os.makedirs(out, exist_ok=True)
     found, lines, seen = {}, [], set()
+    jp = os.path.join(ROOT, 'tools', 'jingles', 'jingles.json')
+    picked = set(json.load(open(jp, encoding='utf-8'))) if os.path.exists(jp) else set()
     for station, queries in QUERIES.items():
+        if station in picked:
+            continue
         found[station] = []
         lines.append(f'== {station}')
         for q in queries:
