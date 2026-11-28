@@ -22,8 +22,9 @@ The two ways, each about 6 s, inside the 10 s a station break gives its recordin
   ending   backtimed: the bed ends where the recording does, on its last chord, rising to full level once
            the voice has finished; it comes in under the voice, so it never starts mid-phrase at full level
   opening  the recording's first bars at full level, then under the voice, then faded out
-Every mix is the voice at the programs' -20 LUFS, the bed at -20 LUFS where it plays alone and 15 dB under
-the voice, and a -2 dBTP ceiling.
+Every mix is the voice at the programs' -20 LUFS and the bed 18 dB under it, at most -20 LUFS where it
+plays alone (and no louder than -20 LUFS over the whole excerpt, so a quiet last chord doesn't lift
+everything before it), with a -2 dBTP ceiling.
 """
 import json, math, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 
@@ -154,7 +155,7 @@ def search(out):
 
 
 # ---- rendering ---------------------------------------------------------------------------------------
-DUCK_DB, P_VOICE, OUTRO, INTRO, FADE_OUT, MAX_LEN = -15.0, 0.5, 2.0, 2.0, 1.2, 9.6
+DUCK_DB, P_VOICE, OUTRO, INTRO, FADE_OUT, MAX_LEN = -18.0, 0.5, 2.0, 2.0, 1.2, 9.6
 
 
 def decode(path, band=None):
@@ -307,7 +308,7 @@ def render(out):
             for kind in c.get('ways', ('ending', 'opening')):
                 P, L, intro, (w0, w1) = plan(kind, legal['voice'])
                 part = excerpt(x, kind, L)
-                level = lufs(part[int(w0 * SR):int(w1 * SR)])  # the stretch it plays alone, at the programs' -20 LUFS
+                level = max(lufs(part[int(w0 * SR):int(w1 * SR)]), lufs(part))  # where it plays alone, and all of it: -20 LUFS at most
                 jingle, alone = mix(voice, legal['voice'], part * (10 ** ((-20 - level) / 20)), kind)
                 base = f"{key}/{c['id']}-{kind}"
                 write_mp3(jingle, os.path.join(out, base + '.mp3'))
