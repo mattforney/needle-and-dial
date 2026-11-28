@@ -314,8 +314,10 @@ def mix(voice, vspan, b, kind):
         fo = int(FADE_OUT * SR)
         alone = b * np.concatenate([np.ones(n - fo, dtype=np.float32), ramp(fo, 1, 0)])
     out = b * g
-    v0 = int(P * SR)
-    vv = voice[: max(0, n - v0)]
+    v0, vv = int(P * SR), voice
+    if v0 < 0:  # a take whose voice starts after P_VOICE: its first moments of silence go
+        vv, v0 = voice[-v0:], 0
+    vv = vv[: max(0, n - v0)]
     out[v0:v0 + len(vv)] += vv
     return out, alone
 
