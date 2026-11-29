@@ -1,0 +1,553 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-11-29T02:42:24Z",
+ "title": "Design System: Needle & Dial",
+ "extensions": {
+  "colorMeta": {
+   "night": {
+    "role": "neutral",
+    "displayName": "Unlit Room",
+    "canonical": "oklch(14.9% 0.008 50)",
+    "tonalRamp": [
+     "#0c0b0a",
+     "#272423",
+     "#45413f",
+     "#65605e",
+     "#87817e",
+     "#a9a4a1",
+     "#ccc8c6",
+     "#f1eeec"
+    ]
+   },
+   "night2": {
+    "role": "neutral",
+    "displayName": "Shelf Shadow",
+    "canonical": "oklch(18.5% 0.014 51)",
+    "tonalRamp": [
+     "#0d0a09",
+     "#282422",
+     "#47413d",
+     "#675f5b",
+     "#8a807b",
+     "#aba39e",
+     "#cfc7c3",
+     "#f3edea"
+    ]
+   },
+   "ink": {
+    "role": "neutral",
+    "displayName": "Lamplit Ivory",
+    "canonical": "oklch(93.7% 0.025 81)",
+    "tonalRamp": [
+     "#0d0b07",
+     "#29241e",
+     "#474138",
+     "#686054",
+     "#8a8172",
+     "#aca497",
+     "#cfc8bd",
+     "#f3eee5"
+    ]
+   },
+   "muted": {
+    "role": "neutral",
+    "displayName": "Dusk Tan",
+    "canonical": "oklch(73.3% 0.041 78)",
+    "tonalRamp": [
+     "#0f0a04",
+     "#2b2418",
+     "#4b4031",
+     "#6c5f4b",
+     "#908067",
+     "#b1a38d",
+     "#d3c7b5",
+     "#f7eddf"
+    ]
+   },
+   "faint": {
+    "role": "neutral",
+    "displayName": "Ash",
+    "canonical": "oklch(55.0% 0.032 74)",
+    "tonalRamp": [
+     "#0e0a06",
+     "#2a241c",
+     "#494035",
+     "#6b5f50",
+     "#8e806e",
+     "#afa393",
+     "#d2c7ba",
+     "#f6ede2"
+    ]
+   },
+   "walnut": {
+    "role": "neutral",
+    "displayName": "Walnut",
+    "canonical": "oklch(32.7% 0.056 54)",
+    "tonalRamp": [
+     "#130804",
+     "#312116",
+     "#533c2e",
+     "#775a47",
+     "#9e7a63",
+     "#be9e8a",
+     "#dec3b2",
+     "#ffeadd"
+    ]
+   },
+   "walnut-d": {
+    "role": "neutral",
+    "displayName": "Walnut Shadow",
+    "canonical": "oklch(21.6% 0.034 53)",
+    "tonalRamp": [
+     "#100a06",
+     "#2d231d",
+     "#4d3f36",
+     "#6f5d52",
+     "#937d70",
+     "#b4a195",
+     "#d6c5bb",
+     "#f9ebe3"
+    ]
+   },
+   "walnut-l": {
+    "role": "neutral",
+    "displayName": "Walnut Highlight",
+    "canonical": "oklch(44.0% 0.076 53)",
+    "tonalRamp": [
+     "#150702",
+     "#351f11",
+     "#583a26",
+     "#7f573e",
+     "#a67657",
+     "#c69b80",
+     "#e5c1aa",
+     "#ffeadd"
+    ]
+   },
+   "brass": {
+    "role": "secondary",
+    "displayName": "Polished Brass",
+    "canonical": "oklch(75.9% 0.104 82)",
+    "tonalRamp": [
+     "#120900",
+     "#322201",
+     "#553d08",
+     "#7b5b1b",
+     "#a17b30",
+     "#c1a064",
+     "#e1c594",
+     "#ffeccb"
+    ]
+   },
+   "brass-d": {
+    "role": "secondary",
+    "displayName": "Tarnished Brass",
+    "canonical": "oklch(53.6% 0.085 75)",
+    "tonalRamp": [
+     "#130900",
+     "#322107",
+     "#543d1a",
+     "#795b2f",
+     "#a07b46",
+     "#bf9f73",
+     "#e0c5a0",
+     "#feebd2"
+    ]
+   },
+   "glass": {
+    "role": "primary",
+    "displayName": "Dial Glass",
+    "canonical": "oklch(92.5% 0.062 89)",
+    "tonalRamp": [
+     "#0f0b02",
+     "#2c2411",
+     "#4b4126",
+     "#6d603e",
+     "#918157",
+     "#b2a480",
+     "#d4c8ab",
+     "#f7eed6"
+    ]
+   },
+   "glass-hot": {
+    "role": "primary",
+    "displayName": "Filament Amber",
+    "canonical": "oklch(88.5% 0.118 83)",
+    "tonalRamp": [
+     "#110a00",
+     "#312201",
+     "#563d01",
+     "#7d5b01",
+     "#a47b1a",
+     "#c39f59",
+     "#e3c58c",
+     "#ffecca"
+    ]
+   },
+   "needle": {
+    "role": "tertiary",
+    "displayName": "Signal Red",
+    "canonical": "oklch(60.9% 0.201 31)",
+    "tonalRamp": [
+     "#1f0000",
+     "#4b0400",
+     "#7c1204",
+     "#ae2817",
+     "#e0412c",
+     "#fd7660",
+     "#feb4a6",
+     "#fee9e5"
+    ]
+   },
+   "eye": {
+    "role": "tertiary",
+    "displayName": "Magic-Eye Green",
+    "canonical": "oklch(85.3% 0.194 153)",
+    "tonalRamp": [
+     "#001004",
+     "#012e14",
+     "#035027",
+     "#04753c",
+     "#059c52",
+     "#3dc172",
+     "#80e29f",
+     "#c7ffd5"
+    ]
+   },
+   "line": {
+    "role": "neutral",
+    "displayName": "Cabinet Seam",
+    "canonical": "oklch(30.0% 0.030 56)",
+    "tonalRamp": [
+     "#0f0a07",
+     "#2c231d",
+     "#4b3f37",
+     "#6d5e53",
+     "#917e71",
+     "#b2a196",
+     "#d4c6bc",
+     "#f8ece4"
+    ]
+   },
+   "paper": {
+    "role": "neutral",
+    "displayName": "Newsprint",
+    "canonical": "oklch(92.6% 0.030 88)",
+    "tonalRamp": [
+     "#0d0b06",
+     "#28251c",
+     "#474236",
+     "#676151",
+     "#8a826f",
+     "#aca494",
+     "#cfc9bb",
+     "#f3eee3"
+    ]
+   },
+   "paper-ink": {
+    "role": "neutral",
+    "displayName": "Press Ink",
+    "canonical": "oklch(25.3% 0.021 60)",
+    "tonalRamp": [
+     "#0e0a08",
+     "#29241f",
+     "#48403a",
+     "#695f57",
+     "#8c8076",
+     "#aea39a",
+     "#d1c7c0",
+     "#f4ede7"
+    ]
+   },
+   "paper-rule": {
+    "role": "neutral",
+    "displayName": "Column Rule",
+    "canonical": "oklch(80.1% 0.047 88)",
+    "tonalRamp": [
+     "#0e0b03",
+     "#2a2416",
+     "#49412d",
+     "#6b6047",
+     "#8e8162",
+     "#afa489",
+     "#d2c8b2",
+     "#f6eedc"
+    ]
+   },
+   "key": {
+    "role": "neutral",
+    "displayName": "Ivory Key",
+    "canonical": "oklch(95.7% 0.036 88)",
+    "tonalRamp": [
+     "#0e0b05",
+     "#29251a",
+     "#484133",
+     "#69604d",
+     "#8b816a",
+     "#ada490",
+     "#d0c9b7",
+     "#f4eee0"
+    ]
+   },
+   "key-ink": {
+    "role": "neutral",
+    "displayName": "Key Lettering",
+    "canonical": "oklch(24.6% 0.035 65)",
+    "tonalRamp": [
+     "#0f0a06",
+     "#2c231b",
+     "#4b4035",
+     "#6d5e50",
+     "#917f6d",
+     "#b2a293",
+     "#d4c6b9",
+     "#f8ece2"
+    ]
+   },
+   "trouble": {
+    "role": "neutral",
+    "displayName": "Static Coral",
+    "canonical": "oklch(78.5% 0.129 39)",
+    "tonalRamp": [
+     "#1b0300",
+     "#411607",
+     "#692e1a",
+     "#95482e",
+     "#c16445",
+     "#df8d72",
+     "#fcb69f",
+     "#fee9e3"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "nameplate": {
+    "displayName": "Nameplate",
+    "purpose": "The grille badge only."
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "Section heads below the cabinet."
+   },
+   "title": {
+    "displayName": "Program Title",
+    "purpose": "The program title on the card; balanced."
+   },
+   "call": {
+    "displayName": "Call Letters",
+    "purpose": "Call letters on the card (22px), in rows (18px) and on keys (16px)."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Reading text on the dark page."
+   },
+   "label": {
+    "displayName": "Engraving",
+    "purpose": "Labels under controls, the clock (20px)."
+   },
+   "dial": {
+    "displayName": "Dial Printing",
+    "purpose": "Numerals, band letters and call letters on the dial glass (SVG)."
+   },
+   "print": {
+    "displayName": "Newsprint",
+    "purpose": "The Radio Log sheet."
+   }
+  },
+  "shadows": [
+   {
+    "name": "cabinet-stand",
+    "value": "0 30px 60px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.12), inset 0 -6px 14px rgba(0,0,0,.45)",
+    "purpose": "The cabinet standing in the room."
+   },
+   {
+    "name": "glass-bezel",
+    "value": "inset 0 0 0 3px var(--brass), inset 0 0 0 6px #1a120a, inset 0 10px 22px rgba(0,0,0,.7)",
+    "purpose": "The grille and the dial set into the cabinet behind a brass ring."
+   },
+   {
+    "name": "panel-bezel",
+    "value": "inset 0 0 0 2px var(--brass-d)",
+    "purpose": "Inner panels: tuning eye, program card (plus inset 0 6px 16px rgba(0,0,0,.6)), controls."
+   },
+   {
+    "name": "dome-cast",
+    "value": "0 6px 12px rgba(0,0,0,.55), inset 0 -3px 6px rgba(0,0,0,.4)",
+    "purpose": "Knobs and the power button."
+   },
+   {
+    "name": "key-skirt",
+    "value": "0 5px 0 #8c7350, 0 8px 12px rgba(0,0,0,.4)",
+    "purpose": "A preset key standing up; pressed: 0 1px 0 #8c7350, 0 3px 6px rgba(0,0,0,.4) with translateY(4px)."
+   },
+   {
+    "name": "lamp",
+    "value": "0 0 12px rgba(226,65,43,.45)",
+    "purpose": "Emitted light of the lit power face; the needle uses 0 0 6px rgba(226,65,43,.7)."
+   }
+  ],
+  "motion": [
+   {
+    "name": "warm-up",
+    "value": "background .8s",
+    "purpose": "The dial glass lighting at power-on."
+   },
+   {
+    "name": "invite",
+    "value": "pulse 2.2s ease-in-out infinite",
+    "purpose": "An amber ring around the power button while it is off; off under reduced motion."
+   },
+   {
+    "name": "key-travel",
+    "value": "transform .08s, box-shadow .08s",
+    "purpose": "A preset key going down."
+   },
+   {
+    "name": "key-saved",
+    "value": "presetSaved .7s ease-out",
+    "purpose": "A ring of light when a key saves a frequency."
+   },
+   {
+    "name": "needle-sweep",
+    "value": "500 to 1600ms, ease-in-out (quadratic)",
+    "purpose": "The needle sweeping to a seek or preset target; 220ms when settling onto a station."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "cabinet-compact",
+    "value": "860px"
+   },
+   {
+    "name": "phone",
+    "value": "600px"
+   },
+   {
+    "name": "dial-narrow",
+    "value": "560px (dial width, drawn in script)"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Power Button",
+   "kind": "button",
+   "refersTo": "power-button",
+   "description": "The bakelite power dome; pulses amber when off, its face lights signal red when on.",
+   "html": "<button class=\"ds-power\" aria-pressed=\"false\">POWER</button> <button class=\"ds-power ds-on\" aria-pressed=\"true\">POWER</button>",
+   "css": ".ds-power{width:70px;height:70px;border-radius:50%;border:0;cursor:pointer;font:14px Oswald,sans-serif;color:#22160a;position:relative;isolation:isolate;margin:8px;background:radial-gradient(circle at 35% 30%, #f2d9a0, #b98d43 45%, #5d4018 100%);box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4)}.ds-power::before{content:'';position:absolute;inset:8px;border-radius:50%;z-index:-1;background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(180deg,#dcb468,#b8893d);box-shadow:0 0 0 1px rgba(40,24,8,.55),inset 0 1px 1px rgba(255,240,205,.55),inset 0 -1px 2px rgba(0,0,0,.25)}.ds-power:active::before{box-shadow:0 0 0 1px rgba(40,24,8,.55),inset 0 3px 5px rgba(0,0,0,.4)}.ds-power:focus-visible{outline:2px solid var(--glass-hot,#ffd27a);outline-offset:2px}.ds-power.ds-on{color:#fff}.ds-power.ds-on::before{background:radial-gradient(circle,#ff9a7e 0%,#e2412b 55%,#a8240f 100%);box-shadow:0 0 0 1px rgba(40,10,4,.6),inset 0 2px 4px rgba(0,0,0,.35),0 0 12px rgba(226,65,43,.45)}"
+  },
+  {
+   "name": "Preset Key",
+   "kind": "button",
+   "refersTo": "preset-key",
+   "description": "An ivory push-button key: call letters over the frequency; the playing station stays pressed.",
+   "html": "<div class=\"ds-keys\"><button class=\"ds-key\" aria-pressed=\"true\"><b>WHOX</b><span>640</span></button><button class=\"ds-key\" aria-pressed=\"false\"><b>KRIE</b><span>1070</span></button><button class=\"ds-key ds-empty\"><b>3</b><span>Empty</span></button></div>",
+   "css": ".ds-keys{display:grid;grid-template-columns:repeat(3,72px);gap:8px;padding:8px}.ds-key{min-height:54px;border:0;border-radius:8px 8px 12px 12px;cursor:pointer;padding:6px 4px;font-family:Oswald,sans-serif;line-height:1.1;background:linear-gradient(#fbf0d6,#d8c39a);color:#2c1d0e;box-shadow:0 5px 0 #8c7350,0 8px 12px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}.ds-key b{display:block;font-size:16px}.ds-key span{font-size:12px;color:#5a4428}.ds-key[aria-pressed=true]{transform:translateY(4px);box-shadow:0 1px 0 #8c7350,0 3px 6px rgba(0,0,0,.4);background:linear-gradient(#ffe7a6,#e9c574)}.ds-key:focus-visible{outline:2px solid var(--glass-hot,#ffd27a);outline-offset:2px}.ds-key.ds-empty{background:transparent;box-shadow:inset 0 0 0 1px var(--brass-d,#8a6630);color:var(--muted,#b7a68c)}.ds-key.ds-empty span{color:var(--faint,#7d6f5d)}"
+  },
+  {
+   "name": "Band Switch",
+   "kind": "chip",
+   "refersTo": "switch",
+   "description": "A pill of two segments; the chosen one fills with polished brass.",
+   "html": "<div class=\"ds-sw\" role=\"group\" aria-label=\"Band\"><button aria-pressed=\"true\">AM</button><button aria-pressed=\"false\">FM</button></div>",
+   "css": ".ds-sw{display:inline-flex;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--brass-d,#8a6630);margin:8px}.ds-sw button{border:0;background:transparent;white-space:nowrap;padding:8px 12px;min-height:40px;font:14px Oswald,sans-serif;color:var(--muted,#b7a68c);cursor:pointer}.ds-sw button:hover{color:var(--ink,#f3e9d8)}.ds-sw button[aria-pressed=true]{background:var(--brass,#d2aa60);color:#22160a}.ds-sw button:focus-visible{outline:2px solid var(--glass-hot,#ffd27a);outline-offset:-4px}"
+  },
+  {
+   "name": "Knob",
+   "kind": "input",
+   "refersTo": "knob",
+   "description": "A brass dome with a knurled ring and a pointer; turned by drag, wheel or arrow keys.",
+   "html": "<div class=\"ds-kcol\"><div class=\"ds-knob\" role=\"slider\" tabindex=\"0\" aria-label=\"Volume\" aria-valuenow=\"75\"><i></i></div><span>Volume</span></div>",
+   "css": ".ds-kcol{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin:8px;font:13px Oswald,sans-serif;color:var(--muted,#b7a68c)}.ds-knob{width:70px;height:70px;border-radius:50%;position:relative;cursor:grab;background:radial-gradient(circle at 35% 30%, #f2d9a0, #b98d43 45%, #5d4018 100%);box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4)}.ds-knob::before{content:'';position:absolute;inset:9px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#7a5a28 0 6deg,#a47c3a 6deg 12deg);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}.ds-knob i{position:absolute;left:50%;top:50%;width:4px;height:26px;margin:-26px 0 0 -2px;transform-origin:50% 100%;transform:rotate(67deg);border-radius:2px;background:#2a1a08}.ds-knob:focus-visible{outline:2px solid var(--glass-hot,#ffd27a);outline-offset:2px}"
+  },
+  {
+   "name": "Program Card",
+   "kind": "card",
+   "refersTo": "program-card",
+   "description": "What's on: amber call letters, station, format, a green kicker, the title, a line and the progress bar.",
+   "html": "<div class=\"ds-card\"><div class=\"ds-st\"><span class=\"ds-call\">WHOX</span><span class=\"ds-name\">640 AM · Whodunit</span><span class=\"ds-fmt\">Mystery and detective drama</span></div><div class=\"ds-kick\">Now playing</div><div class=\"ds-title\">The Shadow: The Silent Avenger</div><div class=\"ds-line\">Mutual, 1938</div><div class=\"ds-prog\"><span>12:04</span><span class=\"ds-bar\"><i></i></span><span>29:31</span></div></div>",
+   "css": ".ds-card{max-width:520px;border-radius:12px;padding:14px 16px;background:linear-gradient(#18120c,#0f0b07);box-shadow:inset 0 0 0 2px var(--brass-d,#8a6630),inset 0 6px 16px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:4px;color:var(--ink,#f3e9d8);font:16px/1.55 Inter,system-ui,sans-serif}.ds-st{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:Oswald,sans-serif}.ds-call{font-size:22px;font-weight:600;color:var(--glass-hot,#ffd27a)}.ds-name{font-size:17px}.ds-fmt{font:14px Inter,sans-serif;color:var(--muted,#b7a68c)}.ds-kick{font:14px Oswald,sans-serif;color:var(--eye,#4cf28f);margin-top:6px}.ds-title{font-size:24px;line-height:1.15;font-weight:600;text-wrap:balance}.ds-line{color:var(--muted,#b7a68c);font-size:15px}.ds-prog{display:flex;align-items:center;gap:10px;padding-top:8px;font:14px Oswald,sans-serif;color:var(--muted,#b7a68c)}.ds-bar{flex:1;height:6px;border-radius:3px;background:#2e231a;overflow:hidden}.ds-bar i{display:block;height:100%;width:41%;background:linear-gradient(90deg,var(--brass,#d2aa60),var(--glass-hot,#ffd27a))}"
+  },
+  {
+   "name": "Station Row",
+   "kind": "nav",
+   "refersTo": "station-row",
+   "description": "An On the dial row: call letters and station, what's on and what's next; the current station gets a brass ring.",
+   "html": "<button class=\"ds-row\" aria-current=\"true\"><span class=\"ds-rc\"><b>WHOX</b> 640 AM<span>Whodunit · Mystery and detective drama</span></span><span class=\"ds-slot\"><small>On now · since 8:00 PM</small>The Shadow: The Silent Avenger</span><span class=\"ds-slot\"><small>8:30 PM</small>Box 13: Short Assignment</span></button>",
+   "css": ".ds-row{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--night2,#18110d);box-shadow:inset 0 0 0 1px var(--line,#3a2a1f);cursor:pointer;text-align:left;border:0;width:100%;max-width:760px;color:var(--ink,#f3e9d8);font:15px/1.3 Inter,system-ui,sans-serif}.ds-row:hover{box-shadow:inset 0 0 0 1px var(--brass-d,#8a6630)}.ds-row[aria-current=true]{box-shadow:inset 0 0 0 2px var(--brass,#d2aa60);background:#21170f}.ds-row:focus-visible{outline:2px solid var(--glass-hot,#ffd27a);outline-offset:2px}.ds-rc{font-family:Oswald,sans-serif}.ds-rc b{font-size:18px;color:var(--glass-hot,#ffd27a);font-weight:600}.ds-rc span{display:block;font-size:13px;color:var(--muted,#b7a68c)}.ds-slot small{display:block;font:13px Oswald,sans-serif;color:var(--muted,#b7a68c)}"
+  },
+  {
+   "name": "Radio Log Day Tab",
+   "kind": "nav",
+   "refersTo": "log-day",
+   "description": "A day on the newsprint log: outlined, inverting to press ink when chosen.",
+   "html": "<div class=\"ds-paper\"><button class=\"ds-day\" aria-pressed=\"true\">Today<small>Nov 28</small></button><button class=\"ds-day\" aria-pressed=\"false\">Tomorrow<small>Nov 29</small></button><button class=\"ds-day\" aria-pressed=\"false\">Monday<small>Nov 30</small></button></div>",
+   "css": ".ds-paper{display:flex;gap:6px;flex-wrap:wrap;background:#efe6d1;color:#2a2018;border-radius:12px;padding:14px 18px;box-shadow:inset 0 0 0 1px #cbbd9c;font-family:Georgia,'Times New Roman',serif}.ds-day{font:inherit;font-size:14px;line-height:1.1;min-height:44px;padding:4px 10px;border:1px solid #8c7a5a;border-radius:6px;background:transparent;color:#2a2018;cursor:pointer;text-align:left}.ds-day small{display:block;font-size:12px;color:#5d4e38}.ds-day:hover{background:#e3d6b8}.ds-day[aria-pressed=true]{background:#2a2018;color:#efe6d1;border-color:#2a2018}.ds-day[aria-pressed=true] small{color:#d8cbb0}.ds-day:focus-visible{outline:2px solid #2a2018;outline-offset:2px}"
+  },
+  {
+   "name": "Nameplate",
+   "kind": "custom",
+   "refersTo": "nameplate",
+   "description": "The Limelight badge on the grille cloth; the only use of the display face.",
+   "html": "<div class=\"ds-grille\"><div class=\"ds-badge\">Needle &amp; Dial</div></div>",
+   "css": ".ds-grille{height:96px;border-radius:12px;position:relative;overflow:hidden;max-width:560px;background:repeating-linear-gradient(90deg,#2b2017 0 3px,#4a3a2c 3px 5px,#2b2017 5px 7px),linear-gradient(#3b2e22,#2a2018);box-shadow:inset 0 0 0 3px var(--brass,#d2aa60),inset 0 0 0 6px #1a120a,inset 0 8px 18px rgba(0,0,0,.6)}.ds-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font:34px Limelight,Georgia,serif;color:#f3d38a;padding:2px 18px;border-radius:999px;background:#4f3519;box-shadow:0 0 0 2px var(--brass,#d2aa60),0 6px 14px rgba(0,0,0,.5)}"
+  }
+ ],
+ "narrative": {
+  "northStar": "A Radio Left On in a Dark Room",
+  "overview": "The page is one object: a 1950s walnut table radio with a slide-rule dial, seen from the front at night. Its light comes from where a real receiver's light comes from. The dial glass glows amber once the tubes warm up, the red needle rides over printed numerals, the magic eye closes its green fan on a strong signal, and the pilot lamp in the power button turns red. Everything else is material and stays unlit: walnut veneer with grain and shading, brass trim rings, bakelite knobs, ivory push-button keys, grille cloth behind a nameplate.\n\nThe page is dark because of where it is used (a radio left on in a dark room, a phone in a pocket with the screen locked), and the darkness is warm: a brown-black room under a soft falloff of lamplight. Below the cabinet the world turns to paper. The Radio Log is a newspaper radio column on cream newsprint, with a double rule under its masthead, small-capital hour heads and a serif text face.\n\nDensity follows the object. The cabinet is crowded with controls, but each one is a physical thing with one job (a knob turns, a key presses, a switch slides, the dial drags), its label is a short engraving, and the program card speaks in the station's voice. The one confirmed rejection so far: generic dark app cards below the radio, where the spell used to break (the 28 Nov critique; Matt chose to extend the world under the cabinet).",
+  "keyCharacteristics": [
+   "Walnut, brass, amber glass, signal red and phosphor green on a warm near-black.",
+   "Light only from things that are lit in a real radio; off means dim.",
+   "Condensed gothic printing on the radio, a text face for reading, a serif on newsprint.",
+   "State shown physically: keys travel, switches fill with brass, the needle sweeps.",
+   "Radio first and widest; printed matter below it."
+  ],
+  "rules": [
+   {
+    "name": "The Lit-Things Rule",
+    "body": "Only what is lit in a real receiver glows: the dial glass while the power is on, the needle, the pilot lamp, the magic eye, and the amber call letters. Wood, brass, bakelite and paper never glow.",
+    "section": "colors"
+   },
+   {
+    "name": "The Off-Is-Dim Rule",
+    "body": "With the power off the dial glass is dark, its printing a grey-brown, the eye at 15 percent and the station dots grey. Power on lights all of them together over 0.8 s, the way a radio warms up.",
+    "section": "colors"
+   },
+   {
+    "name": "The Printed-On-The-Radio Rule",
+    "body": "Anything printed on the receiver (dial numerals, band letters, call letters, control engravings, the clock) is Oswald. Reading text is never Oswald.",
+    "section": "typography"
+   },
+   {
+    "name": "The One-Nameplate Rule",
+    "body": "Limelight appears once, on the grille nameplate. It is never a heading.",
+    "section": "typography"
+   },
+   {
+    "name": "The Radio-First Rule",
+    "body": "The cabinet comes first and runs the full width. Nothing sits beside it, and only the one-line header sits above it.",
+    "section": "layout"
+   },
+   {
+    "name": "The Travel Rule",
+    "body": "A pressed control moves. Keys drop 4px and lose their skirt; the power dome's face sinks under shade from the top. Hover never lifts anything.",
+    "section": "elevation"
+   }
+  ],
+  "dos": [
+   "Do keep light physical: only the dial glass, needle, pilot lamp, magic eye and amber call letters glow (the Lit-Things Rule).",
+   "Do print everything on the receiver in Oswald and keep Limelight to the nameplate.",
+   "Do show state with travel and light: keys drop 4px, switches fill with brass, the needle sweeps, the dial lights over 0.8 s.",
+   "Do keep the cabinet first and full width, with bezels and panels nested at 26px and 12px.",
+   "Do carry the radio's materials, or printed matter in the Radio Log's manner, onto everything below the cabinet."
+  ],
+  "donts": [
+   "Don't put generic dark app cards below the radio; that is where the 28 Nov critique found the spell breaking.",
+   "Don't add glows, halos or light to wood, brass, bakelite or paper.",
+   "Don't use Limelight for headings or anywhere but the nameplate.",
+   "Don't let hover lift or move a control; pressing moves it."
+  ]
+ }
+}

@@ -1,0 +1,293 @@
+---
+name: Needle & Dial
+description: A 1950s walnut table radio, lit in a dark room, whose stations play the Internet Archive.
+colors:
+  night: "#0e0a08"
+  night2: "#18110d"
+  ink: "#f3e9d8"
+  muted: "#b7a68c"
+  faint: "#7d6f5d"
+  walnut: "#4b2c17"
+  walnut-d: "#26150a"
+  walnut-l: "#734628"
+  brass: "#d2aa60"
+  brass-d: "#8a6630"
+  glass: "#f7e5b8"
+  glass-hot: "#ffd27a"
+  needle: "#e2412b"
+  eye: "#4cf28f"
+  line: "#3a2a1f"
+  paper: "#efe6d1"
+  paper-ink: "#2a2018"
+  paper-rule: "#cbbd9c"
+  key: "#fbf0d6"
+  key-ink: "#2c1d0e"
+  trouble: "#ff9b7a"
+typography:
+  nameplate:
+    fontFamily: "Limelight, Georgia, serif"
+    fontSize: "clamp(20px, 3.4vw, 34px)"
+    fontWeight: 400
+  headline:
+    fontFamily: "Oswald, sans-serif"
+    fontSize: "clamp(24px, 3vw, 32px)"
+    fontWeight: 500
+    lineHeight: 1.05
+  title:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "clamp(20px, 2.6vw, 28px)"
+    fontWeight: 600
+    lineHeight: 1.15
+  call:
+    fontFamily: "Oswald, sans-serif"
+    fontSize: "22px"
+    fontWeight: 600
+  body:
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.55
+  label:
+    fontFamily: "Oswald, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+  dial:
+    fontFamily: "Oswald, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+  print:
+    fontFamily: "Georgia, 'Times New Roman', serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.3
+rounded:
+  cabinet: "26px"
+  panel: "12px"
+  key: "8px 8px 12px 12px"
+  seek: "10px"
+  tab: "6px"
+  pill: "999px"
+  round: "50%"
+spacing:
+  hair: "4px"
+  tight: "8px"
+  panel: "12px"
+  card: "14px"
+  cabinet: "clamp(12px, 2vw, 22px)"
+  section: "34px"
+components:
+  power-button:
+    backgroundColor: "{colors.brass}"
+    textColor: "#22160a"
+    rounded: "{rounded.round}"
+    size: "70px"
+    typography: "{typography.label}"
+  power-button-on:
+    backgroundColor: "{colors.needle}"
+    textColor: "#ffffff"
+  knob:
+    backgroundColor: "{colors.brass}"
+    rounded: "{rounded.round}"
+    size: "70px"
+  preset-key:
+    backgroundColor: "{colors.key}"
+    textColor: "{colors.key-ink}"
+    rounded: "{rounded.key}"
+    height: "54px"
+    padding: "6px 4px"
+  preset-key-pressed:
+    backgroundColor: "#ffe7a6"
+  switch:
+    textColor: "{colors.muted}"
+    rounded: "{rounded.pill}"
+    height: "40px"
+    padding: "8px 12px"
+  switch-on:
+    backgroundColor: "{colors.brass}"
+    textColor: "#22160a"
+  program-card:
+    backgroundColor: "#18120c"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+    padding: "14px 16px"
+  station-row:
+    backgroundColor: "{colors.night2}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+    padding: "12px 14px"
+  station-row-current:
+    backgroundColor: "#21170f"
+  log-paper:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.paper-ink}"
+    rounded: "{rounded.panel}"
+    padding: "14px 18px 18px"
+    typography: "{typography.print}"
+  log-day:
+    textColor: "{colors.paper-ink}"
+    rounded: "{rounded.tab}"
+    height: "44px"
+    padding: "4px 10px"
+  log-day-on:
+    backgroundColor: "{colors.paper-ink}"
+    textColor: "{colors.paper}"
+---
+
+# Design System: Needle & Dial
+
+## Overview
+
+**Creative North Star: "A Radio Left On in a Dark Room"**
+
+The page is one object: a 1950s walnut table radio with a slide-rule dial, seen from the front at night. Its light comes from where a real receiver's light comes from. The dial glass glows amber once the tubes warm up, the red needle rides over printed numerals, the magic eye closes its green fan on a strong signal, and the pilot lamp in the power button turns red. Everything else is material and stays unlit: walnut veneer with grain and shading, brass trim rings, bakelite knobs, ivory push-button keys, grille cloth behind a nameplate.
+
+The page is dark because of where it is used (a radio left on in a dark room, a phone in a pocket with the screen locked), and the darkness is warm: a brown-black room under a soft falloff of lamplight. Below the cabinet the world turns to paper. The Radio Log is a newspaper radio column on cream newsprint, with a double rule under its masthead, small-capital hour heads and a serif text face.
+
+Density follows the object. The cabinet is crowded with controls, but each one is a physical thing with one job (a knob turns, a key presses, a switch slides, the dial drags), its label is a short engraving, and the program card speaks in the station's voice. The one confirmed rejection so far: generic dark app cards below the radio, where the spell used to break (the 28 Nov critique; Matt chose to extend the world under the cabinet).
+
+**Key Characteristics:**
+- Walnut, brass, amber glass, signal red and phosphor green on a warm near-black.
+- Light only from things that are lit in a real radio; off means dim.
+- Condensed gothic printing on the radio, a text face for reading, a serif on newsprint.
+- State shown physically: keys travel, switches fill with brass, the needle sweeps.
+- Radio first and widest; printed matter below it.
+
+## Colors
+
+Wood, brass and lit glass on a dark warm room, with two signal colors used only where a radio lights up.
+
+### Primary
+- **Filament Amber** (glass-hot): the lit color. Call letters on the program card and in station rows, the hot center of the dial glass, the hover color of links, the focus ring, the end of the progress fill. It means lit, on, here.
+- **Dial Glass** (glass): the body of the lit dial, behind the scales.
+
+### Secondary
+- **Polished Brass** (brass): the trim rings around the grille and the dial, the filled segment of a switch, link text on the dark page, the ring around the current station's row, the start of the progress fill.
+- **Tarnished Brass** (brass-d): the quieter ring around inner panels (tuning eye, program card, controls), switch outlines and empty preset outlines.
+
+### Tertiary
+- **Signal Red** (needle): the needle and the lit power lamp, and a darker red for station dots on the lit active band. Nothing else.
+- **Magic-Eye Green** (eye): the tuning eye's phosphor and the kicker line on the program card that says what kind of thing is on.
+
+### Neutral
+- **Unlit Room** (night): the page background, under a radial falloff that warms to #2b1c12 at the top.
+- **Shelf Shadow** (night2): the background of station rows.
+- **Lamplit Ivory** (ink): reading text on the dark page.
+- **Dusk Tan** (muted): secondary text: engraved labels, program lines, notes, the clock.
+- **Ash** (faint): the least important text: the footer and rights notes.
+- **Walnut**, **Walnut Shadow** (walnut-d) and **Walnut Highlight** (walnut-l): the cabinet's veneer, always used together as a gradient lit from the middle, with fine grain over it.
+- **Cabinet Seam** (line): hairline outlines on dark rows.
+- **Newsprint** (paper), **Press Ink** (paper-ink) and **Column Rule** (paper-rule): the Radio Log's sheet, its type and its rules.
+- **Ivory Key** (key) and **Key Lettering** (key-ink): the preset key caps and what is printed on them.
+- **Static Coral** (trouble): the technical-difficulties line on the program card.
+
+### Named Rules
+**The Lit-Things Rule.** Only what is lit in a real receiver glows: the dial glass while the power is on, the needle, the pilot lamp, the magic eye, and the amber call letters. Wood, brass, bakelite and paper never glow.
+
+**The Off-Is-Dim Rule.** With the power off the dial glass is dark, its printing a grey-brown, the eye at 15 percent and the station dots grey. Power on lights all of them together over 0.8 s, the way a radio warms up.
+
+## Typography
+
+**Nameplate Font:** Limelight (with Georgia)
+**Printing Font:** Oswald (with the platform sans), a reworking of Alternate Gothic
+**Text Font:** Inter (with system-ui)
+**Print Font:** Georgia (with Times New Roman), on the Radio Log's newsprint
+
+**Character:** the radio's printing is a condensed American gothic, like numerals screened onto dial glass and labels engraved under the knobs; the nameplate is a deco display face used once. Reading text sits in a neutral sans, and the newsprint in a serif.
+
+### Hierarchy
+- **Nameplate** (Limelight 400, clamp(20px, 3.4vw, 34px)): the grille badge only.
+- **Headline** (Oswald 500, clamp(24px, 3vw, 32px), 1.05): section heads: On the dial, Radio Log, How it works.
+- **Title** (Inter 600, clamp(20px, 2.6vw, 28px), 1.15, balanced): the program title on the card.
+- **Call** (Oswald 600, 22px on the card, 18px in station rows, 16px on preset keys): call letters.
+- **Body** (Inter 400, 16px, 1.55; 15 to 15.5px in notes and How it works): reading text.
+- **Label** (Oswald 400, 13px, Dusk Tan): engravings under controls (Tuning eye, Tuning, Volume, Band, Tone, Seek); the clock is Oswald at 20px.
+- **Dial** (Oswald 400, 14px numerals, 12px under 560px wide; 13px band letters; 12px 600 call letters): the printing on the dial glass, drawn in SVG.
+- **Print** (Georgia 15px, 1.3; hour heads 13px bold small capitals tracked 0.08em; tabular numerals for times): the Radio Log.
+
+### Named Rules
+**The Printed-On-The-Radio Rule.** Anything printed on the receiver (dial numerals, band letters, call letters, control engravings, the clock) is Oswald. Reading text is never Oswald.
+
+**The One-Nameplate Rule.** Limelight appears once, on the grille nameplate. It is never a heading.
+
+## Layout
+
+One column, at most 1180px wide, with clamp(14px, 3vw, 32px) above and max(4vw, 14px) at the sides. A one-line header carries the tagline and the clock on a shared baseline; the cabinet follows at full width.
+
+Inside the cabinet: the grille (54 to 96px tall), the dial (120 to 150px), then the face row, which is the tuning eye (120px wide), the program card (fluid, at least 150px tall) and the controls (a three-by-two grid of Power, Tuning, Volume, Band, Tone and Seek), then six preset keys in a six-column grid. Gaps between panels run clamp(12px, 2vw, 22px); inside panels, 8 to 14px.
+
+At 860px and below the eye narrows to 96px and the controls drop to a full-width row of three columns under the card. At 600px and below everything stacks: the eye box turns horizontal, knobs and the power button shrink to 60px, and the presets stay six across with 6px gaps.
+
+Below the cabinet, in order: a one-line hint, On the dial (a row per station: call column, now, next, later; three columns at 860px, one at 600px), the Radio Log (a newsprint sheet with day tabs and a station picker over 300px newspaper columns with column rules), How it works (two columns, one under 600px) and the footer. Sections are 34 to 38px apart.
+
+**The Radio-First Rule.** The cabinet comes first and runs the full width. Nothing sits beside it, and only the one-line header sits above it.
+
+## Elevation & Depth
+
+Depth is built the way the object is built: the cabinet stands on a long soft shadow, and every panel is set into it behind a bezel (a brass ring, a dark gap, then shade falling from the top edge). Knobs and the power button are bakelite domes lit from the upper left, casting a shadow below. Preset keys show their skirt, a 5px darker band under the cap, which collapses as the key goes down. The only light sources are the lit things in the Lit-Things Rule.
+
+### Shadow Vocabulary
+- **Cabinet stand** (`box-shadow: 0 30px 60px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.12), inset 0 -6px 14px rgba(0,0,0,.45)`): the cabinet alone.
+- **Glass bezel** (`box-shadow: inset 0 0 0 3px var(--brass), inset 0 0 0 6px #1a120a, inset 0 10px 22px rgba(0,0,0,.7)`): the grille and the dial.
+- **Panel bezel** (`box-shadow: inset 0 0 0 2px var(--brass-d)`, plus `inset 0 6px 16px rgba(0,0,0,.6)` on the program card): the tuning eye, card and controls.
+- **Dome cast** (`box-shadow: 0 6px 12px rgba(0,0,0,.55), inset 0 -3px 6px rgba(0,0,0,.4)`): knobs and the power button.
+- **Key skirt** (`box-shadow: 0 5px 0 #8c7350, 0 8px 12px rgba(0,0,0,.4)`; pressed `0 1px 0 #8c7350, 0 3px 6px rgba(0,0,0,.4)`): preset keys.
+- **Lamp** (`box-shadow: 0 0 12px rgba(226,65,43,.45)` on the lit power face; `0 0 6px rgba(226,65,43,.7)` on the needle): emitted light, not depth.
+
+**The Travel Rule.** A pressed control moves. Keys drop 4px and lose their skirt; the power dome's face sinks under shade from the top. Hover never lifts anything.
+
+## Shapes
+
+Rounded rectangles nest concentrically: the cabinet at 26px, panels inside it at 12px. Key caps are 8px at the top and 12px at the bottom, the rolled front edge of a push-button. Seek buttons are 10px, paper controls 6px (printed matter is sharper than the cabinet), switches and the nameplate are pills, and knobs and the power button are circles. On the cabinet, edges are drawn as inset rings rather than borders; on paper they are real 1px rules, with a 3px double rule under the Radio Log's masthead.
+
+## Components
+
+### Buttons
+Tactile and literal: every button on the cabinet is a part of the radio.
+- **Power:** a bakelite dome, 70px (60px on phones), POWER engraved in Oswald 14px. Off, a slow amber ring pulses around it every 2.2 s to invite the first press. On, its face turns signal red with a lamp gradient and a soft red glow, and the engraving turns white. Pressing sinks the face.
+- **Seek:** two dark 44 by 40px buttons with a tarnished-brass hairline, carrying ◀◀ and ▶▶.
+- **Preset keys:** six ivory keys, 54px tall, call letters (Oswald 16px) over the frequency (12px). The station being played stays pressed: 4px lower, with a warmer amber cap. Holding a key for 0.65 s saves the dial's frequency to it, with a brief ring of light. Empty keys are outlined, not filled.
+
+### Switches
+- **Style:** pill-shaped segment pairs (AM / FM for Band, Hi-Fi / Vintage for Tone) with a tarnished-brass outline and Dusk Tan Oswald 14px lettering, 40px tall.
+- **State:** the chosen segment fills with polished brass and dark lettering.
+
+### Cards / Containers
+- **Corner Style:** 12px panels inside the 26px cabinet.
+- **Background:** the program card is a near-black gradient (#18120c to #0f0b07); station rows use Shelf Shadow; the Radio Log uses Newsprint.
+- **Shadow Strategy:** panel bezels on the cabinet; see Elevation & Depth.
+- **Border:** inset rings (tarnished brass on the cabinet, Cabinet Seam on rows, Column Rule on paper).
+- **Internal Padding:** 14 by 16px on the program card, 12 by 14px on rows, 14 to 18px on the paper.
+
+### Inputs / Fields
+- **Knobs:** Tuning and Volume, 70px brass domes with a knurled ring and a dark pointer. They turn by vertical or horizontal drag, wheel or arrow keys; the tuning knob makes three full turns across a band.
+- **Radio Log station picker:** a native select on paper: 1px rule outline, 6px corners, a lighter paper fill.
+
+### Navigation
+- **Radio Log day tabs:** outlined paper buttons, 44px tall, the day over its date in small type; the chosen day inverts to Press Ink on Newsprint. Today opens at what is on now, with the hours already over folded behind a "Show earlier today" button.
+
+### The Dial (signature)
+Lit glass behind a brass bezel with two printed scales, AM above and FM below a centre rule. The active band prints darker; station positions are dots, labelled with call letters where the dial is wider than 560px. A red needle with a dark cap rides over both scales. Drag anywhere on the glass; arrow keys nudge it (Shift for ten steps); on release it settles onto a strong nearby station, and seeks and presets sweep it over 0.5 to 1.6 s.
+
+### The Tuning Eye (signature)
+A drawn magic-eye tube: a green fan around a dark cap that closes as the signal strengthens, with a dark wedge for what is missing. Dim at 15 percent with the power off.
+
+### The Program Card
+The radio's one modern liberty, kept in the radio's light: call letters in Filament Amber, the frequency and station name in ivory, the format in tan, a green kicker, the program title, a line about it, a progress bar from brass to amber with the elapsed and total time, and small links (the Archive item, Report) with the next program's time.
+
+### The Radio Log
+A newspaper radio column: a sheet of newsprint with day tabs and the station picker over a double rule, then hour sections in 300px columns with column rules, each hour under a small-capital head. Each listing is a time, call letters (dotted underline; pressing tunes the radio) and the program title (a link to its Archive item) with its length. The program on now sits on a darker paper tint.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** keep light physical: only the dial glass, needle, pilot lamp, magic eye and amber call letters glow (the Lit-Things Rule).
+- **Do** print everything on the receiver in Oswald and keep Limelight to the nameplate.
+- **Do** show state with travel and light: keys drop 4px, switches fill with brass, the needle sweeps, the dial lights over 0.8 s.
+- **Do** keep the cabinet first and full width, with bezels and panels nested at 26px and 12px.
+- **Do** carry the radio's materials, or printed matter in the Radio Log's manner, onto everything below the cabinet.
+
+### Don't:
+- **Don't** put generic dark app cards below the radio; that is where the 28 Nov critique found the spell breaking.
+- **Don't** add glows, halos or light to wood, brass, bakelite or paper.
+- **Don't** use Limelight for headings or anywhere but the nameplate.
+- **Don't** let hover lift or move a control; pressing moves it.
