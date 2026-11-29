@@ -6,7 +6,7 @@ colors:
   night2: "#18110d"
   ink: "#f3e9d8"
   muted: "#b7a68c"
-  faint: "#7d6f5d"
+  faint: "#958774"
   walnut: "#4b2c17"
   walnut-d: "#26150a"
   walnut-l: "#734628"
@@ -173,15 +173,17 @@ Wood, brass and lit glass on a dark warm room, with two signal colors used only 
 - **Shelf Shadow** (night2): the background of station rows.
 - **Lamplit Ivory** (ink): reading text on the dark page.
 - **Dusk Tan** (muted): secondary text: engraved labels, program lines, notes, the clock.
-- **Ash** (faint): the least important text: the footer and rights notes.
+- **Ash** (faint): the least important text: the footer, rights notes and the card's next-program line. It is the quietest text color that still reads at 4.5:1 on the lamplit top of the page; nothing on the dark page goes quieter.
 - **Walnut**, **Walnut Shadow** (walnut-d) and **Walnut Highlight** (walnut-l): the cabinet's veneer, always used together as a gradient lit from the middle, with fine grain over it.
 - **Cabinet Seam** (line): hairline outlines on dark rows.
 - **Newsprint** (paper), **Press Ink** (paper-ink) and **Column Rule** (paper-rule): the Radio Log's sheet, its type and its rules.
-- **Ivory Key** (key) and **Key Lettering** (key-ink): the preset key caps and what is printed on them.
+- **Ivory Key** (key) and **Key Lettering** (key-ink): the preset key caps and what is printed on them. A key with no station saved looks the same, lettered lighter (#5a4428), like a blank station tab.
 - **Static Coral** (trouble): the technical-difficulties line on the program card.
 
 ### Named Rules
 **The Lit-Things Rule.** Only what is lit in a real receiver glows: the dial glass while the power is on, the needle, the pilot lamp, the magic eye, and the amber call letters. Wood, brass, bakelite and paper never glow.
+
+**The Readable-Quiet Rule.** Quiet text is quiet by color, never by opacity, and never below 4.5:1 on what is actually behind it (measured against the rendered pixels, not the nearest flat color): the footer's Ash, a key's blank tab, an ended program in the Radio Log.
 
 **The Off-Is-Dim Rule.** With the power off the dial glass is dark, its printing a grey-brown, the eye at 15 percent and the station dots grey. Power on lights all of them together over 0.8 s, the way a radio warms up.
 
@@ -245,12 +247,12 @@ Rounded rectangles nest concentrically: the cabinet at 26px, panels inside it at
 
 ### Buttons
 Tactile and literal: every button on the cabinet is a part of the radio.
-- **Power:** a bakelite dome, 70px (60px on phones), POWER engraved in Oswald 14px. Off, a slow amber ring pulses around it every 2.2 s to invite the first press. On, its face turns signal red with a lamp gradient and a soft red glow, and the engraving turns white. Pressing sinks the face.
-- **Seek:** two dark 44 by 40px buttons with a tarnished-brass hairline, carrying ◀◀ and ▶▶.
+- **Power:** a bakelite dome, 70px (56px on phones), POWER engraved in Oswald 14px (13px on phones) on its brass face. Off, a slow amber ring pulses around it every 2.2 s to invite the first press. On, its face becomes a red lamp (#d93a22 at the centre to #8c1d0b at the rim, deep enough for the white legend at 4.6:1) with a soft red glow. Pressing sinks the face.
+- **Seek:** two dark 44px square buttons with a tarnished-brass hairline, carrying ◀◀ and ▶▶.
 - **Preset keys:** six ivory keys, 54px tall, call letters (Oswald 16px) over the frequency (12px). The station being played stays pressed: 4px lower, with a warmer amber cap. Holding a key for 0.65 s saves the dial's frequency to it, with a brief ring of light. Empty keys are outlined, not filled.
 
 ### Switches
-- **Style:** pill-shaped segment pairs (AM / FM for Band, Hi-Fi / Vintage for Tone) with a tarnished-brass outline and Dusk Tan Oswald 14px lettering, 40px tall.
+- **Style:** pill-shaped segment pairs (AM / FM for Band, Hi-Fi / Vintage for Tone) with a tarnished-brass outline and Dusk Tan Oswald 14px lettering, 44px tall and at least 44px wide.
 - **State:** the chosen segment fills with polished brass and dark lettering.
 
 ### Cards / Containers
@@ -276,10 +278,10 @@ On a dial too narrow to print call letters (under 560px), a **station flag** rid
 A drawn magic-eye tube: a green fan around a dark cap that closes as the signal strengthens, with a dark wedge for what is missing. Dim at 15 percent with the power off. On phones it is a 32px lamp beside the call letters on the program card.
 
 ### The Program Card
-The radio's one modern liberty, kept in the radio's light: call letters in Filament Amber, the frequency and station name in ivory, the format in tan, a green kicker, the program title, a line about it, a progress bar from brass to amber with the elapsed and total time, and small links (the Archive item, Report) with the next program's time.
+The radio's one modern liberty, kept in the radio's light: call letters in Filament Amber, the frequency and station name in ivory, the format in tan, a green kicker, the program title, a line about it, a progress bar from brass to amber with the elapsed and total time, and small links (the Archive item, Report) with the next program's time. The links are 22px lines with 44px hit areas.
 
 ### The Radio Log
-A newspaper radio column: a sheet of newsprint with day tabs and the station picker over a double rule, then hour sections in 300px columns with column rules, each hour under a small-capital head. Each listing is a time, call letters (dotted underline; pressing tunes the radio) and the program title (a link to its Archive item) with its length. The program on now sits on a darker paper tint.
+A newspaper radio column: a sheet of newsprint with day tabs and the station picker over a double rule, then hour sections in 300px columns with column rules, each hour under a small-capital head. Each listing is a time, call letters (dotted underline; pressing tunes the radio) and the program title (a link to its Archive item) with its length. The program on now sits on a darker paper tint and says "On now"; programs that have ended keep full ink in the secondary press ink (#5d4e38) and say "Ended". Focus rings on paper are press ink, not amber.
 
 ## Do's and Don'ts
 
