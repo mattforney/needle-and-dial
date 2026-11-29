@@ -16,6 +16,9 @@
    LAYOUT: radio first and widest; the log below it; rights and how-it-works last. Stacks under 700px. */
 /* impeccable-disable nested-cards, repeating-stripes-gradient, dark-glow -- the radio's panels are set into its cabinet, the
    stripes are its grille cloth, and the one glow is its lit pilot lamp: the world in DESIGN.md, not decoration. */
+/* impeccable-disable flat-type-hierarchy -- the scan weighs the h3s and the screen-reader-only h1 against the body; the
+   page's heads are the h2s (24 to 32 px against 17 px text), and its h3s are printed labels in gothic capitals, set
+   smaller than the text on purpose, as a newspaper sets its standing heads. */
 /* Fonts, served from beside the page (fonts/, SIL Open Font License). The fallbacks are sized to the web fonts' metrics,
    so the swap from Georgia or Arial Narrow barely moves anything. */
 @font-face{font-family:Limelight;font-weight:400;font-display:swap;src:url(fonts/limelight-latin-400-normal.woff2) format('woff2')}
@@ -126,7 +129,9 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .engrave .sr{text-transform:none} /* read in sentence case, not shouted */
 .engrave.undoing #presetHelp{display:none}
 .undo{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--glass-hot);background:none;border:0;padding:15px 6px;margin:-15px -6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px} /* a 44-px target on a 16-px line */
-.presets button[aria-pressed="true"]{transform:translateY(4px);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.presets button[aria-pressed="true"],.presets button.holding{transform:translateY(4px);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.presets button.holding,.presets button.holding::after{transition-duration:var(--hold,.65s);transition-timing-function:linear} /* sinks as a hold runs; springs back if let go early */
+.presets button.holding::after{transform:translateY(1px)}
 .presets button[aria-pressed="true"]::before{background:linear-gradient(var(--key-on),var(--key-on-lo))}.presets button[aria-pressed="true"]::after{transform:translateY(1px)}
 .hint{margin:12px 2px 0;color:var(--muted);font-size:15px;text-wrap:pretty}
 
@@ -215,7 +220,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
   .st-name{flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card[data-state="tuned"] .st-line{height:auto}.card[data-state="tuned"] .st-fmt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .call{font-size:20px}.st-name{font-size:15px}
-  .kicker{font-size:13px;margin-top:2px}.ptitle{font-size:22px}.pline,.trouble{font-size:15px;line-height:1.4}.links{font-size:14px}.nextup{font-size:13px}
+  .kicker{font-size:13px;margin-top:2px}.ptitle{font-size:22px}.pline,.trouble{font-size:15px;line-height:1.4}.links{font-size:14px}.links .nextup{display:none} /* no room beside the links; the station guide has what's next */
   .prog{padding-top:6px}
   /* A denser control panel, to make room for two rows of keys: the knobs' names beside them rather than under,
      and no names under the band, tone and seek switches, which say what they are (their groups keep their names
@@ -310,6 +315,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
   <div>
     <p>Every station runs on a fixed weekly schedule that your browser computes from the same starting moment, so anyone tuned to a station hears the same program at the same second. Dramas start on the hour or half hour; station IDs, vintage commercials and musical interludes fill the gaps, the way a real station hit its marks.</p>
     <p>The programs aren't hosted here: every one streams straight from the Internet Archive's servers, which is why the dial goes quiet if archive.org is down. Only the stations' announcements and jingles, made for this site, come from here. If you use this, <a href="https://archive.org/donate" target="_blank" rel="noopener">donate to the Archive</a>.</p>
+    <p>If something sounds wrong (a broken recording, a wrong title, a long silence), press Report on GitHub on the radio's card. It opens a form on GitHub with what's playing already filled in; sending it needs a free GitHub account.</p>
     <h3 id="jinglesh" hidden>Jingles</h3>
     <p class="fine" id="jingleNote" hidden>Each station's jingle sets its ID over a public-domain recording:</p>
     <ul class="credits" id="jingleList" aria-labelledby="jinglesh"></ul>
@@ -1407,7 +1413,7 @@ function render() {
   if (card.dataset.key !== key) {
     card.dataset.key = key; card.dataset.state = 'tuned';
     const link = isMedia(seg) ? `<a href="${details(seg.id)}" target="_blank" rel="noopener">Archive item &#8599;</a>` : '';
-    const report = `<a class="report" href="${esc(reportURL())}" target="_blank" rel="noopener" title="Flag this for review: opens a form on GitHub (it needs a GitHub account) with what’s playing filled in">Report &#8599;</a>`;
+    const report = `<a class="report" href="${esc(reportURL())}" target="_blank" rel="noopener" title="Flag this for review: opens a form on GitHub (it needs a GitHub account) with what’s playing filled in">Report on GitHub &#8599;</a>`;
     card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(TUNED.name)}</span><span class="st-fmt">${esc(TUNED.fmt)}</span></div>
     <div class="kicker">${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</div><div class="ptitle">${esc(d.title)}</div><div class="pline">${esc(d.line)}</div>
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
@@ -1488,10 +1494,19 @@ $('#tAm').addEventListener('click', () => setTone('am'));
 $('#seekUp').addEventListener('click', () => seek(1));
 $('#seekDn').addEventListener('click', () => seek(-1));
 $('#undo').addEventListener('click', undoPreset);
-// A press tunes; a hold of 0.65 s saves (and the click that ends it doesn't tune).
-const HOLD = { timer: 0, saved: false, at: 0 };
-$('#presets').addEventListener('pointerdown', (e) => { const b = e.target.closest('button[data-slot]'); if (!b) return; HOLD.saved = false; clearTimeout(HOLD.timer); HOLD.timer = setTimeout(() => { HOLD.saved = true; HOLD.at = performance.now(); savePreset(+b.dataset.slot); }, 650); });
-for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) $('#presets').addEventListener(ev, () => clearTimeout(HOLD.timer));
+// A press tunes; a hold saves (and the click that ends it doesn't tune). The hold is 0.9 s on a touch screen, long
+// enough that a thumb resting on a key doesn't save over it, and 0.65 s with a mouse; the key sinks as it runs, and
+// a scroll that starts on a key cancels it.
+const HOLD = { timer: 0, saved: false, at: 0, key: null };
+function holdEnd() { clearTimeout(HOLD.timer); if (HOLD.key) HOLD.key.classList.remove('holding'); HOLD.key = null; }
+$('#presets').addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('button[data-slot]'); if (!b) return;
+  holdEnd(); HOLD.saved = false;
+  const ms = e.pointerType === 'mouse' ? 650 : 900;
+  b.style.setProperty('--hold', ms + 'ms'); b.classList.add('holding'); HOLD.key = b;
+  HOLD.timer = setTimeout(() => { holdEnd(); HOLD.saved = true; HOLD.at = performance.now(); savePreset(+b.dataset.slot); }, ms);
+});
+for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) $('#presets').addEventListener(ev, holdEnd);
 $('#presets').addEventListener('contextmenu', (e) => { if (e.target.closest('button[data-slot]')) e.preventDefault(); });
 // The click that ends a hold doesn't tune; any other does. A hold re-draws the keys, so that click may land on the bank
 // rather than a key, or (after a long touch) never come: the flag lasts 1.5 s, so it can't swallow a later press.

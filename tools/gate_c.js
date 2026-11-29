@@ -196,7 +196,23 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       const keys = [...document.querySelectorAll('#presets button')].map((k) => { const n = k.querySelector('.kl'); return { x: k.offsetLeft, y: k.offsetTop, w: Math.round(k.getBoundingClientRect().width), bottom: Math.round(k.getBoundingClientRect().bottom), name: n && n.offsetWidth && n.scrollWidth <= n.clientWidth ? n.textContent : '' }; });
       return { rows: new Set(keys.map((k) => k.y)).size, cols: new Set(keys.map((k) => k.x)).size, widths: keys.map((k) => k.w), names: keys.map((k) => k.name), bottom: Math.max(...keys.map((k) => k.bottom)), scrollW: document.documentElement.scrollWidth };
     });
-    if (w === 360) check('on a phone the presets are two rows of three keys, each about 100 px wide and naming its station in full, on the first screen', L.rows === 2 && L.cols === 3 && L.widths.every((x) => x >= 90) && L.names.every(Boolean) && L.bottom <= h, JSON.stringify(L));
+    if (w === 360) {
+      check('on a phone the presets are two rows of three keys, each about 100 px wide and naming its station in full, on the first screen', L.rows === 2 && L.cols === 3 && L.widths.every((x) => x >= 90) && L.names.every(Boolean) && L.bottom <= h, JSON.stringify(L));
+      // Touch holds: a key sinks as it's held; 0.7 s doesn't save, 0.9 s does.
+      const cdp = await pctx.newCDPSession(pp);
+      const bank = () => pp.evaluate(() => [...document.querySelectorAll('#presets button')].map((b) => b.querySelector('b').textContent));
+      const touchHold = async (slot, ms, mid) => {
+        const p = await pp.evaluate((s) => { const r = document.querySelector(`#presets button[data-slot="${s}"]`).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, slot);
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] }); await sleep(mid);
+        const m = await pp.evaluate(() => { const b = document.querySelector('#presets button.holding'); return b ? { slot: +b.dataset.slot, dy: Math.round(new DOMMatrix(getComputedStyle(b).transform).m42 * 10) / 10 } : null; });
+        await sleep(ms - mid); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(400);
+        return m;
+      };
+      const b0 = await bank(), m1 = await touchHold(3, 700, 450), b1 = await bank();
+      check('on a phone, a key sinks as it\'s held, and a 0.7 s touch doesn\'t save over it', m1 && m1.slot === 3 && m1.dy > 0.5 && b1.join() === b0.join(), JSON.stringify({ m1, b0, b1 }));
+      await touchHold(5, 1200, 600); const b2 = await bank();
+      check('on a phone, holding a key 0.9 s saves the station to it', b2[5] !== b0[5] && !(await pp.evaluate(() => document.querySelector('.undo-box').hidden)), JSON.stringify({ b0, b2 }));
+    }
     check(`nothing scrolls sideways at ${w} px wide`, L.scrollW <= w && !perr.length, `page ${L.scrollW} px wide ${perr.join(' | ')}`);
     await pctx.close();
   }
