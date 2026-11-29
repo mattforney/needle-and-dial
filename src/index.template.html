@@ -107,7 +107,10 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 @keyframes presetSaved{0%{box-shadow:0 0 0 0 rgba(255,214,120,.9)}100%{box-shadow:0 0 0 14px rgba(255,214,120,0)}}
 .presets button{min-height:54px;border:0;border-radius:8px 8px 12px 12px;cursor:pointer;padding:6px 4px;font-family:var(--gothic);line-height:1.1;
   background:linear-gradient(#fbf0d6,#d8c39a);color:#2c1d0e;box-shadow:0 5px 0 #8c7350,0 8px 12px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
-.presets button b{display:block;font-size:16px}.presets button span{font-size:12px;color:#5a4428}
+.presets button b{display:block;font-size:16px}.presets button span{font-size:12px;color:#5a4428;white-space:nowrap}
+.presets button{container-type:inline-size}.presets button i{display:none;font-style:normal}
+@container (min-width:100px){.presets button i{display:inline}.presets button span{font-size:13px}}
+.engrave{margin:10px 0 0;text-align:center;font:500 12px/1.3 var(--gothic);letter-spacing:.08em;text-transform:uppercase;color:#ead8b4} /* engraved in the walnut under the keys */
 .presets button[aria-pressed="true"]{transform:translateY(4px);box-shadow:0 1px 0 #8c7350,0 3px 6px rgba(0,0,0,.4);background:linear-gradient(#ffe7a6,#e9c574)}
 .hint{margin:12px 2px 0;color:var(--muted);font-size:15px;text-wrap:pretty}
 
@@ -253,9 +256,10 @@ body.has-dbg .wrap{padding-bottom:42vh}
       <div class="kcol"><div class="fine"><button id="seekDn" aria-label="Seek down">&#9664;&#9664;</button><button id="seekUp" aria-label="Seek up">&#9654;&#9654;</button></div><div class="lbl">Seek</div></div>
     </div>
   </div>
-  <div class="presets" id="presets" aria-label="Station presets"></div>
+  <div class="presets" id="presets" role="group" aria-label="Station presets" aria-describedby="presetHelp"></div>
+  <p class="engrave" id="presetHelp"><span aria-hidden="true">Press to tune · Hold to save this station</span><span class="sr">Press a preset key to tune its station; hold one to save the station you’re on.</span></p>
 </section>
-<p class="hint">Drag the dial or the tuning knob, or press a preset; hold one to save the station you’re on.<span class="keys"> On a keyboard: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>–<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span></p>
+<p class="hint">Drag the dial, or turn the tuning knob, to move between stations.<span class="keys"> On a keyboard: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span></p>
 
 <section class="log" aria-labelledby="logh">
   <h2 id="logh">On the dial</h2>
@@ -1245,9 +1249,9 @@ const stationAt = (band, f) => bandStations(band).find((S) => signalOf(S, f) > 0
 function renderPresets() {
   const f = R.f[R.band], near = R.band === 'AM' ? 3 : 0.05;
   $('#presets').innerHTML = PRESETS[R.band].map((pf, k) => {
-    if (pf == null) return `<button type="button" class="empty" data-slot="${k}" aria-label="Preset ${k + 1}, empty: hold to save the frequency the dial is on"><b>${k + 1}</b><span>Empty</span></button>`;
-    const S = stationAt(R.band, pf);
-    return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${Math.abs(f - pf) <= near}" title="${S ? esc(S.name) + ' — ' + esc(S.fmt) : 'Between stations'}. Hold to save the dial’s frequency here instead." aria-label="Preset ${k + 1}: ${S ? S.call + ', ' : ''}${fLabelOf(R.band, pf)}"><b>${S ? S.call : k + 1}</b><span>${R.band === 'AM' ? Math.round(pf) : pf.toFixed(1)}</span></button>`;
+    if (pf == null) return `<button type="button" class="empty" data-slot="${k}" aria-label="Preset ${k + 1}, empty: hold to save the frequency the dial is on"><b>${k + 1}</b><span>Empty<i> · hold to save</i></span></button>`;
+    const S = stationAt(R.band, pf), fq = R.band === 'AM' ? Math.round(pf) : pf.toFixed(1);
+    return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${Math.abs(f - pf) <= near}" title="${S ? esc(S.name) + ' — ' + esc(S.fmt) : 'Between stations'}. Hold to save the dial’s frequency here instead." aria-label="Preset ${k + 1}: ${S ? S.call + ' ' + esc(S.name) + ', ' : ''}${fLabelOf(R.band, pf)}"><b>${S ? S.call : k + 1}</b><span>${S ? `<i>${esc(S.name)} · </i>` : ''}${fq}</span></button>`;
   }).join('');
 }
 function savePreset(k) {
@@ -1313,7 +1317,7 @@ function render() {
   if (card.dataset.key !== key) {
     card.dataset.key = key; card.dataset.state = 'tuned';
     const link = isMedia(seg) ? `<a href="${details(seg.id)}" target="_blank" rel="noopener">Archive item &#8599;</a>` : '';
-    const report = `<a class="report" href="${esc(reportURL())}" target="_blank" rel="noopener" title="Flag this for review: opens a form on GitHub with what’s playing filled in">Report &#8599;</a>`;
+    const report = `<a class="report" href="${esc(reportURL())}" target="_blank" rel="noopener" title="Flag this for review: opens a form on GitHub (it needs a GitHub account) with what’s playing filled in">Report &#8599;</a>`;
     card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(TUNED.name)}</span><span class="st-fmt">${esc(TUNED.fmt)}</span></div>
     <div class="kicker">${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</div><div class="ptitle">${esc(d.title)}</div><div class="pline">${esc(d.line)}</div>
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
