@@ -111,6 +111,9 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .presets button{container-type:inline-size}.presets button i{display:none;font-style:normal}
 @container (min-width:100px){.presets button i{display:inline}.presets button span{font-size:13px}}
 .engrave{margin:10px 0 0;text-align:center;font:500 12px/1.3 var(--gothic);letter-spacing:.08em;text-transform:uppercase;color:#ead8b4} /* engraved in the walnut under the keys */
+.engrave .sr{text-transform:none} /* read in sentence case, not shouted */
+.engrave.undoing #presetHelp{display:none}
+.undo{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--glass-hot);background:none;border:0;padding:15px 6px;margin:-15px -6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px} /* a 44-px target on a 16-px line */
 .presets button[aria-pressed="true"]{transform:translateY(4px);box-shadow:0 1px 0 #8c7350,0 3px 6px rgba(0,0,0,.4);background:linear-gradient(#ffe7a6,#e9c574)}
 .hint{margin:12px 2px 0;color:var(--muted);font-size:15px;text-wrap:pretty}
 
@@ -129,7 +132,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .row[aria-current="true"]{background:#e0cc9c}.row[aria-current="true"] .rc b{color:#9c2a16} /* the station the radio is on, marked in red ink */
 .row .rc{font:400 16px/1.3 var(--gothic)}.row .rc b{font-size:18px;font-weight:600}.row .rc span{display:block;margin-top:2px;font:15px/1.3 var(--serif);color:var(--paper-ink2)}
 .slot small{display:block;font:13px/1.4 var(--gothic);color:var(--paper-ink2);white-space:nowrap}
-.slot div{font-size:16px;line-height:1.3}
+.slot .t{display:block;font-size:16px;line-height:1.3}
 .radiolog{margin-top:34px}
 .radiolog h2{font-family:var(--gothic);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
 .radiolog .note{color:var(--muted);font-size:16px;margin:0 0 14px;text-wrap:pretty}
@@ -257,7 +260,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
     </div>
   </div>
   <div class="presets" id="presets" role="group" aria-label="Station presets" aria-describedby="presetHelp"></div>
-  <p class="engrave" id="presetHelp"><span aria-hidden="true">Press to tune · Hold to save this station</span><span class="sr">Press a preset key to tune its station; hold one to save the station you’re on.</span></p>
+  <p class="engrave"><span id="presetHelp"><span aria-hidden="true">Press to tune · Hold to save this station</span><span class="sr">Press a preset key to tune its station; hold one to save the station you’re on.</span></span><span class="undo-box" hidden><span id="undoSay"></span> · <button type="button" class="undo" id="undo">Undo</button></span></p>
 </section>
 <p class="hint">Drag the dial, or turn the tuning knob, to move between stations.<span class="keys"> On a keyboard: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span></p>
 
@@ -861,7 +864,7 @@ function initAudio() {
     let note = '';
     if (A.seekAt) { const s = (performance.now() - A.seekAt) / 1000, lag = wantPos() - el.currentTime; A.seekAt = 0; noteLoad(s); note = ` after ${s.toFixed(1)} s, ${Math.abs(lag).toFixed(1)} s ${lag >= 0 ? 'behind' : 'ahead of'} the schedule`; }
     else if (A.kind === 'media' && A.shown !== A.src) note = ` from ${el.currentTime.toFixed(1)} s (start point ${A.skip.toFixed(1)} s), ${sched(el.currentTime)}`;
-    if (A.kind === 'media' && A.shown !== A.src) fadeIn();
+    if (A.kind === 'media' && A.shown !== A.src) { fadeIn(); archiveAnswered(A.src); }
     if (A.shown !== A.src) { A.shown = A.src; dlog('playing ' + A.kind + note); }
     else if (A.waitAt) dlog(`back after ${((performance.now() - A.waitAt) / 1000).toFixed(1)} s of buffering`); // for tools/check_log.js
     A.waitAt = 0;
@@ -1044,11 +1047,40 @@ function onPause() {
   }
   A.held = true; A.seekAt = 0; setPlaybackState(); dlog('paused by the phone or browser'); render();
 }
+// The Archive out of reach. A recording that won't load may be one bad file, or the Archive (or this device's
+// connection) being down: three different recordings failing within three minutes with none loading in between, a
+// quick check that can't reach the Archive, or the device being offline all mean the latter. Then the card says so,
+// the station's own sounds carry on, and the radio tries the program again every 30 s (and as soon as the device is
+// back online) instead of giving up on the file, until one loads.
+const OUTAGE = { fails: [], since: 0, why: '', probing: false };
+const archiveDown = () => OUTAGE.since > 0;
+const fromArchive = (src) => /^https:\/\/archive\.org\//.test(src || '');
+function outage(why) { if (OUTAGE.since) return; OUTAGE.since = nowS(); OUTAGE.why = why; dlog('the Archive looks out of reach: ' + why); render(); }
+function archiveFailed(src) {
+  if (!fromArchive(src)) return;
+  if (navigator.onLine === false) return outage('this device is offline');
+  const now = nowS(); OUTAGE.fails = OUTAGE.fails.filter((x) => now - x.at < 180 && x.src !== src).concat({ src, at: now });
+  if (OUTAGE.fails.length >= 3) return outage('3 recordings failed within 3 minutes');
+  if (OUTAGE.probing) return;
+  OUTAGE.probing = true; const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000);
+  // An opaque request: it fails only if the Archive can't be reached at all, whatever it answers.
+  fetch('https://archive.org/metadata/' + src.split('/')[4] + '/metadata/identifier', { mode: 'no-cors', cache: 'no-store', signal: ac.signal })
+    .then(() => {}, () => outage('a check could not reach the Archive'))
+    .finally(() => { clearTimeout(t); OUTAGE.probing = false; });
+}
+function archiveAnswered(src) {
+  if (!fromArchive(src)) return;
+  OUTAGE.fails = [];
+  if (OUTAGE.since) { OUTAGE.since = 0; BAD.clear(); dlog('the Archive is answering again'); render(); } // files that failed meanwhile weren't bad
+}
+window.addEventListener('online', () => { if (archiveDown() && R.on && PLAY.key) { dlog('back online: trying the recording again'); PLAY.key = ''; } });
 function onError() {
   const err = A.el.error;
   if (!R.on || !err) return;
   dlog(`load error ${err.code}${err.message ? ': ' + err.message : ''} (${A.kind})`);
   if (A.kind === 'silence') return;
+  if (A.kind === 'media') archiveFailed(A.src);
+  if (A.kind === 'media' && archiveDown()) { A.retryKey = PLAY.key; A.retryAt = nowS() + 30; FILL = null; return bridge(); } // not this file's fault: try again in 30 s
   if ((A.kind === 'id' || A.kind === 'imaging') && PLAY.S) { const k = clip('id', PLAY.S); if (A.src !== k.url) return carry(k.url, A.kind, nowS(), k.len, false, `${PLAY.S.call} ${A.kind}: the chime instead`); } // a recording that won't load
   if (filling() && A.src === ia(FILL.cur.it.id, FILL.cur.it.f)) { BAD.add(A.src); return startFiller(FILL.why, FILL.done); } // plan the rest again without it
   if (A.kind === 'media' && isMedia(PLAY.seg) && A.src === ia(PLAY.seg.id, PLAY.seg.f)) {
@@ -1195,7 +1227,13 @@ function drawFlag() {
   if (show) { const x = fx(R.band, R.f[R.band], W); if (fl.textContent !== S.call) fl.textContent = S.call; fl.style.left = x + 'px'; fl.classList.toggle('left', x > W - 64); }
   fl.classList.toggle('show', show);
 }
-function drawNeedle() { const svg = $('#dialSvg'), W = svg.clientWidth; $('#needle').style.left = fx(R.band, R.f[R.band], W) + 'px'; drawFlag(); const d = $('#dial'); d.setAttribute('aria-valuemin', RANGE[R.band][0]); d.setAttribute('aria-valuemax', RANGE[R.band][1]); d.setAttribute('aria-valuenow', R.f[R.band].toFixed(R.band === 'AM' ? 0 : 1)); d.setAttribute('aria-valuetext', R.band === 'AM' ? Math.round(R.f.AM) + ' kilohertz AM' : R.f.FM.toFixed(1) + ' megahertz FM'); $('#tuneKnob .ind').style.transform = `rotate(${(R.f[R.band] - RANGE[R.band][0]) / (RANGE[R.band][1] - RANGE[R.band][0]) * 1080}deg)`; }
+function drawNeedle() {
+  const svg = $('#dialSvg'), W = svg.clientWidth, b = R.band, f = R.f[b]; $('#needle').style.left = fx(b, f, W) + 'px'; drawFlag();
+  // The dial and the tuning knob are one control in two places: both give the frequency and the station there.
+  const at = stationAt(b, f), vt = (b === 'AM' ? Math.round(f) + ' kilohertz AM' : f.toFixed(1) + ' megahertz FM') + (at ? ', ' + at.call + ' ' + at.name : '');
+  for (const el of [$('#dial'), $('#tuneKnob')]) { el.setAttribute('aria-valuemin', RANGE[b][0]); el.setAttribute('aria-valuemax', RANGE[b][1]); el.setAttribute('aria-valuenow', f.toFixed(b === 'AM' ? 0 : 1)); if (el.getAttribute('aria-valuetext') !== vt) el.setAttribute('aria-valuetext', vt); }
+  $('#tuneKnob .ind').style.transform = `rotate(${(f - RANGE[b][0]) / (RANGE[b][1] - RANGE[b][0]) * 1080}deg)`;
+}
 function drawEye(s) { const h = (1 - s) * 75 + 6, r = 44, a1 = (-90 - h) * Math.PI / 180, a2 = (-90 + h) * Math.PI / 180; const glow = R.on ? 1 : 0.15; $('#eye').innerHTML = `<defs><radialGradient id="eg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d9ffe6" stop-opacity="${glow}"/><stop offset=".55" stop-color="#4cf28f" stop-opacity="${glow}"/><stop offset="1" stop-color="#0d4a27" stop-opacity="${glow}"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="#120d08"/><circle cx="50" cy="50" r="${r}" fill="url(#eg)"/><path d="M50 50 L${50 + r * Math.cos(a1)} ${50 + r * Math.sin(a1)} A${r} ${r} 0 ${h > 90 ? 1 : 0} 1 ${50 + r * Math.cos(a2)} ${50 + r * Math.sin(a2)} Z" fill="#06130b"/><circle cx="50" cy="50" r="12" fill="#1c140c"/>`; }
 
 /* ---------- Controls ---------- */
@@ -1226,7 +1264,7 @@ function power(on) {
   }
   setPlaybackState(); drawDial(); drawEye(0); render();
 }
-function knobDrag(el, onDelta) { let y0 = 0, x0 = 0, dragging = false; el.addEventListener('pointerdown', e => { dragging = true; y0 = e.clientY; x0 = e.clientX; el.setPointerCapture(e.pointerId); el.style.cursor = 'grabbing'; }); el.addEventListener('pointermove', e => { if (!dragging) return; const d = (y0 - e.clientY) + (e.clientX - x0); y0 = e.clientY; x0 = e.clientX; onDelta(d); }); const end = () => { if (dragging) { dragging = false; el.style.cursor = ''; onDelta(0, true); } }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); }
+function knobDrag(el, onDelta) { let y0 = 0, x0 = 0, dragging = false; el.addEventListener('pointerdown', e => { dragging = true; y0 = e.clientY; x0 = e.clientX; el.setPointerCapture(e.pointerId); el.style.cursor = 'grabbing'; }); el.addEventListener('pointermove', e => { if (!dragging) return; const d = (y0 - e.clientY) + (e.clientX - x0); y0 = e.clientY; x0 = e.clientX; onDelta(d); }); const end = () => { if (dragging) { dragging = false; el.style.cursor = ''; onDelta(0, true); } }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); el.addEventListener('lostpointercapture', end); window.addEventListener('blur', end); }
 // On iPhone and iPad the carrier plays directly (Web Audio stops there when the screen locks), and a page
 // can't set the volume of audio played that way: the phone's buttons do. The dial stays, at its default
 // (which also sets the static between stations), dimmed; a tap says to use the phone's buttons.
@@ -1254,13 +1292,33 @@ function renderPresets() {
     return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${Math.abs(f - pf) <= near}" title="${S ? esc(S.name) + ' — ' + esc(S.fmt) : 'Between stations'}. Hold to save the dial’s frequency here instead." aria-label="Preset ${k + 1}: ${S ? S.call + ' ' + esc(S.name) + ', ' : ''}${fLabelOf(R.band, pf)}"><b>${S ? S.call : k + 1}</b><span>${S ? `<i>${esc(S.name)} · </i>` : ''}${fq}</span></button>`;
   }).join('');
 }
+// Holding a key saves the station to it; if that replaced a different one, the engraving under the keys offers Undo
+// for 10 s (and Ctrl+Z or Cmd+Z does the same).
+const UNDO = { t: 0, b: '', k: -1, prev: null };
 function savePreset(k) {
-  const b = R.band, f = TUNED && TUNED.band === b ? TUNED.f : b === 'AM' ? Math.round(R.f[b]) : Math.round(R.f[b] * 10) / 10, S = stationAt(b, f);
+  const b = R.band, f = TUNED && TUNED.band === b ? TUNED.f : b === 'AM' ? Math.round(R.f[b]) : Math.round(R.f[b] * 10) / 10, S = stationAt(b, f), prev = PRESETS[b][k];
   PRESETS[b][k] = f;
   try { localStorage.setItem('needle-dial.presets', JSON.stringify(PRESETS)); } catch (e) {}
   renderPresets();
   const btn = $(`#presets button[data-slot="${k}"]`); if (btn) { btn.classList.add('saved'); setTimeout(() => btn.classList.remove('saved'), 700); }
-  $('#sr').textContent = `Saved ${S ? S.call + ' ' : ''}${fLabelOf(b, f)} to preset ${k + 1}.`;
+  const was = prev != null && Math.abs(prev - f) > 1e-6 ? prev : null, P = was != null ? stationAt(b, was) : null, name = (x, F) => (F ? F.call + ' ' : '') + fLabelOf(b, x);
+  $('#sr').textContent = `Saved ${name(f, S)} to preset ${k + 1}.` + (was != null ? ` It held ${name(was, P)}; Undo, under the presets, puts it back.` : '');
+  clearTimeout(UNDO.t);
+  if (was == null) return undoDone();
+  Object.assign(UNDO, { b, k, prev: was });
+  $('#undoSay').textContent = `Saved ${S ? S.call : fLabelOf(b, f)} to key ${k + 1}`;
+  $('.engrave').classList.add('undoing'); $('.undo-box').hidden = false;
+  UNDO.t = setTimeout(undoDone, 10000);
+}
+function undoDone() { clearTimeout(UNDO.t); UNDO.k = -1; $('.engrave').classList.remove('undoing'); $('.undo-box').hidden = true; }
+function undoPreset() {
+  if (UNDO.k < 0) return;
+  const { b, k, prev } = UNDO, P = stationAt(b, prev), back = document.activeElement === $('#undo');
+  PRESETS[b][k] = prev;
+  try { localStorage.setItem('needle-dial.presets', JSON.stringify(PRESETS)); } catch (e) {}
+  undoDone(); if (b === R.band) renderPresets();
+  $('#sr').textContent = `Preset ${k + 1} is ${P ? P.call + ' ' : ''}${fLabelOf(b, prev)} again.`;
+  if (back) { const kb = $(`#presets button[data-slot="${k}"]`); if (kb) kb.focus(); }
 }
 function pressPreset(k) {
   const pf = PRESETS[R.band][k];
@@ -1300,17 +1358,21 @@ function reportURL() {
 }
 
 /* ---------- Rendering ---------- */
+// The tab's title: what's playing and where, or the site's name with the radio off.
+const BASE_TITLE = document.title;
+function setTitle(t) { const full = (PREVIEW ? 'Preview · ' : '') + (t ? t + ' — Needle & Dial' : BASE_TITLE); if (document.title !== full) document.title = full; }
 function render() {
   const now = nowS(); $('#clock').textContent = new Date(now * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   drawFlag(); if (markRow.k !== TUNED) markRow(); const card = $('#card');
-  if (!R.on) { card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">Ten stations are on the air right now.</span></div><div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>`; return; }
+  if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">Ten stations are on the air right now.</span></div><div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>`; return; }
   const dialAt = R.band + ' ' + (R.band === 'AM' ? Math.round(R.f.AM) : R.f.FM.toFixed(1));
-  if (nowS() - warmT < 1.2) { card.dataset.key = ''; card.dataset.state = 'warm'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span></div><div class="ptitle">Warming up…</div>`; return; }
+  if (nowS() - warmT < 1.2) { setTitle(dialAt); card.dataset.key = ''; card.dataset.state = 'warm'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span></div><div class="ptitle">Warming up…</div>`; return; }
   const { S, s } = strongest();
-  const warn = TROUBLE || (A.blocked ? 'Your browser stopped the radio. Tap anywhere on the page to start it again.' : A.held ? 'Paused by your phone or browser. Tap anywhere on the page to resume.' : '');
-  if (!TUNED || !S || S !== TUNED) { const near = S && s > 0 ? `Getting closer to ${S.call} ${S.fLabel}.` : 'Nothing on this frequency. Keep turning, or press SEEK.'; card.dataset.key = ''; card.dataset.state = 'static'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span><span class="st-fmt">Static</span></div><div class="ptitle">${near}</div>${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}`; drawEye(s); return; }
+  const warn = (archiveDown() ? (OUTAGE.why === 'this device is offline' ? 'This device is offline, so nothing can play; the radio picks up when it’s back.' : 'The Internet Archive isn’t answering, so nothing can play; the radio keeps trying.') : TROUBLE) || (A.blocked ? 'Your browser stopped the radio. Tap anywhere on the page to start it again.' : A.held ? 'Paused by your phone or browser. Tap anywhere on the page to resume.' : '');
+  if (!TUNED || !S || S !== TUNED) { const near = S && s > 0 ? `Getting closer to ${S.call} ${S.fLabel}.` : 'Nothing on this frequency. Keep turning, or press SEEK.'; setTitle(dialAt + ' · Static'); card.dataset.key = ''; card.dataset.state = 'static'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span><span class="st-fmt">Static</span></div><div class="ptitle">${near}</div>${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}`; drawEye(s); return; }
   const c = SCH.at(TUNED, now), F = filling() && PLAY.S === TUNED ? FILL.cur : null, seg = F ? F.it : c.seg, off = F ? now - F.at : c.off;
   const d = describe(TUNED, seg), el = A.kind === 'media' && isMedia(seg) ? A.el : null;
+  setTitle(TUNED.call + ' · ' + d.title);
   const nxt = SCH.upcoming(TUNED, now, 1)[0];
   const buffering = !!(el && (el.readyState < 3 || el.seeking) && !warn);
   const key = [TUNED.key, c.week, c.i, F ? 'filler ' + FILL.i : '', warn, buffering, nxt ? nxt.at : 0].join('|');
@@ -1330,14 +1392,14 @@ function render() {
 // On the dial: each station's row is a button that stays put while its text updates, so keyboard focus survives the refresh.
 function renderLog() {
   const now = nowS(), box = $('#rows');
-  if (!box.querySelector('.row')) box.innerHTML = ['AM', 'FM'].map((b) => `<h3 class="band-h">${b} band</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}"></button>`).join('')).join('');
+  if (!box.querySelector('.row')) box.innerHTML = ['AM', 'FM'].map((b) => `<h3 class="band-h">${b} band</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}" aria-label="${S.call} ${esc(S.fLabel)}, ${esc(S.name)}" aria-describedby="on-${S.key}-0 on-${S.key}-1"></button>`).join('')).join('');
   for (const el of box.querySelectorAll('.row')) {
     const S = STATIONS.find((x) => x.key === el.dataset.key), cur = SCH.current(S, now), up = SCH.upcoming(S, now, 2);
     const nowTxt = S.type === 'music' ? progLabel(S, cur.seg.k === 'music' ? cur.seg : null) || 'Station break' : (cur.inProg ? progLabel(S, cur.head) : 'Between programs');
     const sinceTxt = S.type === 'music' ? 'Now playing' : (cur.inProg ? 'On now · since ' + fmtTime(cur.at) : 'On now');
     const html = `<span class="rc"><b>${S.call}</b> ${esc(S.fLabel)}<span>${esc(S.name)} · ${esc(S.fmt)}</span></span>
-      <span class="slot"><small>${sinceTxt}</small><div>${esc(nowTxt)}</div></span>
-      ${up.map((u, i) => `<span class="slot${i ? ' later' : ''}"><small>${fmtTime(u.at)}</small><div>${esc(progLabel(S, u.seg))}</div></span>`).join('')}`;
+      <span class="slot" id="on-${S.key}-0"><small>${sinceTxt}</small><span class="sr">: </span><span class="t">${esc(nowTxt)}</span></span>
+      ${up.map((u, i) => `<span class="slot${i ? ' later' : ''}" id="on-${S.key}-${i + 1}"><small>${i ? '' : 'Next at '}${fmtTime(u.at)}</small><span class="sr">: </span><span class="t">${esc(progLabel(S, u.seg))}</span></span>`).join('')}`;
     if (el._html !== html) { el._html = html; el.innerHTML = html; }
   }
   markRow();
@@ -1383,12 +1445,15 @@ $('#tHi').addEventListener('click', () => setTone('hifi'));
 $('#tAm').addEventListener('click', () => setTone('am'));
 $('#seekUp').addEventListener('click', () => seek(1));
 $('#seekDn').addEventListener('click', () => seek(-1));
+$('#undo').addEventListener('click', undoPreset);
 // A press tunes; a hold of 0.65 s saves (and the click that ends it doesn't tune).
-const HOLD = { timer: 0, saved: false };
-$('#presets').addEventListener('pointerdown', (e) => { const b = e.target.closest('button[data-slot]'); if (!b) return; HOLD.saved = false; clearTimeout(HOLD.timer); HOLD.timer = setTimeout(() => { HOLD.saved = true; savePreset(+b.dataset.slot); }, 650); });
+const HOLD = { timer: 0, saved: false, at: 0 };
+$('#presets').addEventListener('pointerdown', (e) => { const b = e.target.closest('button[data-slot]'); if (!b) return; HOLD.saved = false; clearTimeout(HOLD.timer); HOLD.timer = setTimeout(() => { HOLD.saved = true; HOLD.at = performance.now(); savePreset(+b.dataset.slot); }, 650); });
 for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) $('#presets').addEventListener(ev, () => clearTimeout(HOLD.timer));
 $('#presets').addEventListener('contextmenu', (e) => { if (e.target.closest('button[data-slot]')) e.preventDefault(); });
-$('#presets').addEventListener('click', (e) => { const b = e.target.closest('button[data-slot]'); if (!b) return; if (HOLD.saved) { HOLD.saved = false; return; } pressPreset(+b.dataset.slot); });
+// The click that ends a hold doesn't tune; any other does. A hold re-draws the keys, so that click may land on the bank
+// rather than a key, or (after a long touch) never come: the flag lasts 1.5 s, so it can't swallow a later press.
+$('#presets').addEventListener('click', (e) => { const b = e.target.closest('button[data-slot]'), held = HOLD.saved && performance.now() - HOLD.at < 1500; HOLD.saved = false; if (!b || held) return; pressPreset(+b.dataset.slot); });
 $('#rlDays').addEventListener('click', (e) => { const b = e.target.closest('button[data-day]'); if (!b) return; RL.day = +b.dataset.day; RL.early = false; renderRadioLog(); $(`#rlDays button[data-day="${RL.day}"]`).focus(); });
 $('#rlStation').addEventListener('change', (e) => { RL.key = e.target.value; renderRadioLog(); });
 $('#rlBody').addEventListener('click', (e) => { if (e.target.closest('.rl-early')) { RL.early = !RL.early; renderRadioLog(); $('#rlBody .rl-early').focus(); return; } const b = e.target.closest('.rl-call'); if (!b) return; const S = STATIONS.find((x) => x.key === b.dataset.tune); if (!R.on) power(true); sweepTo(S.band, S.f, S.band === R.band ? 700 : 1); $('#radio').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -1401,7 +1466,8 @@ $('#rows').addEventListener('click', e => { const b = e.target.closest('.row'); 
   dial.addEventListener('pointerdown', e => { x0 = e.clientX; if (e.pointerType === 'touch') { drag = 1; return; } drag = 2; dial.setPointerCapture(e.pointerId); set(e); });
   dial.addEventListener('pointermove', e => { if (drag === 1 && Math.abs(e.clientX - x0) > 6) { drag = 2; try { dial.setPointerCapture(e.pointerId); } catch (err) {} } if (drag === 2) set(e); });
   dial.addEventListener('pointerup', e => { if (drag === 1) set(e); if (drag) { drag = 0; afc(); renderPresets(); } });
-  dial.addEventListener('pointercancel', () => { if (drag === 2) { afc(); renderPresets(); } drag = 0; }); dial.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { nudge(tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { nudge(-tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } }); })();
+  const lost = () => { if (drag === 2) { afc(); renderPresets(); } drag = 0; };
+  dial.addEventListener('pointercancel', lost); dial.addEventListener('lostpointercapture', lost); window.addEventListener('blur', lost); dial.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { nudge(tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { nudge(-tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } }); })();
 knobDrag($('#tuneKnob'), (d, done) => { if (done) { afc(); return; } nudge(d * tuneStep()); });
 $('#tuneKnob').addEventListener('wheel', e => { e.preventDefault(); nudge(Math.sign(e.deltaY) * -tuneStep() * (e.shiftKey ? 10 : 2)); clearTimeout(afc.t); afc.t = setTimeout(afc, 350); }, { passive: false });
 knobDrag($('#volKnob'), (d) => setVol(R.vol + d / 200));
@@ -1409,6 +1475,7 @@ $('#volKnob').addEventListener('wheel', e => { e.preventDefault(); setVol(R.vol 
 $('#volKnob').addEventListener('keydown', e => { if (/Arrow(Up|Right)/.test(e.key)) { setVol(R.vol + 0.05); e.preventDefault(); } if (/Arrow(Down|Left)/.test(e.key)) { setVol(R.vol - 0.05); e.preventDefault(); } });
 $('#tuneKnob').addEventListener('keydown', e => { if (/Arrow(Up|Right)/.test(e.key)) { nudge(tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } if (/Arrow(Down|Left)/.test(e.key)) { nudge(-tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } });
 document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'z' && UNDO.k >= 0 && !e.target.closest('input,textarea,select')) { undoPreset(); e.preventDefault(); return; }
   if (e.target.closest('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
   const onCtl = e.target.closest('.knob,#dial');
   if (e.key === ' ' && !e.target.closest('button')) { power(); e.preventDefault(); }
@@ -1473,7 +1540,7 @@ if (DBG.on) {
 if (PREVIEW) {
   const pv = $('#pv'), btns = pv.querySelectorAll('[data-lim]'), f = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1) + ' dB';
   const show = () => btns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.lim === '1') === LIM.on)));
-  pv.hidden = false; document.title = 'Preview · ' + document.title; $('#pvNote').textContent = PREVIEW.note + (ROUTE ? '' : ' This browser plays the audio directly, so it has no limiter to switch.');
+  pv.hidden = false; setTitle(''); render(); $('#pvNote').textContent = PREVIEW.note + (ROUTE ? '' : ' This browser plays the audio directly, so it has no limiter to switch.');
   btns.forEach((b) => { b.disabled = !ROUTE; b.addEventListener('click', () => { setLimiter(b.dataset.lim === '1'); show(); }); });
   show();
   setInterval(() => {
