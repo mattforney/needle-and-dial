@@ -35,17 +35,26 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
   box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 0 6px #1a120a,inset 0 8px 18px rgba(0,0,0,.6)}
 .badge{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Limelight,Georgia,serif;font-size:clamp(20px,3.4vw,34px);color:#f3d38a;padding:2px 18px;border-radius:999px;
   background:#4f3519;box-shadow:0 0 0 2px var(--brass),0 6px 14px rgba(0,0,0,.5);white-space:nowrap}
-.dial{position:relative;margin-top:12px;height:clamp(120px,15vw,150px);border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:none;
+.dial{position:relative;margin-top:12px;height:clamp(140px,15vw,150px);border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;
   background:linear-gradient(180deg,#2a241c,#1d1913);box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 0 6px #1a120a,inset 0 10px 22px rgba(0,0,0,.7);transition:background .8s}
 .radio[data-on="true"] .dial{background:radial-gradient(120% 140% at 50% 50%,var(--glass-hot) 0%,var(--glass) 45%,#d9b878 100%)}
 .dial svg{position:absolute;inset:0;width:100%;height:100%}
 .needle{position:absolute;top:6px;bottom:6px;width:3px;margin-left:-1.5px;background:var(--needle);box-shadow:0 0 6px rgba(226,65,43,.7);border-radius:2px;pointer-events:none}
 .needle::after{content:"";position:absolute;left:-5px;top:-2px;width:13px;height:6px;border-radius:3px;background:#2a1c10}
+.flag{position:absolute;top:50%;left:0;margin-top:-10px;height:20px;padding:0 7px;border-radius:0 4px 4px 0;background:#2a1c10;color:var(--glass-hot);font:600 12px/20px Oswald,sans-serif;letter-spacing:.05em;white-space:nowrap;pointer-events:none;transform:translateX(1px);opacity:0;transition:opacity .25s}
+.flag.show{opacity:1}.flag.left{border-radius:4px 0 0 4px;transform:translateX(calc(-100% - 1px))}
 .face{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:clamp(12px,2vw,22px);align-items:stretch;margin-top:14px}
 .eyebox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:10px;background:linear-gradient(#2d1d10,#1d1209);box-shadow:inset 0 0 0 2px var(--brass-d)}
 .eyebox svg{width:78px;height:78px}
 .lbl{font-family:Oswald,sans-serif;font-size:13px;color:var(--muted)}
-.card{border-radius:12px;padding:14px 16px;background:linear-gradient(#18120c,#0f0b07);box-shadow:inset 0 0 0 2px var(--brass-d),inset 0 6px 16px rgba(0,0,0,.6);min-height:150px;display:flex;flex-direction:column;gap:4px}
+.card{border-radius:12px;padding:14px 16px;background:linear-gradient(#18120c,#0f0b07);box-shadow:inset 0 0 0 2px var(--brass-d),inset 0 6px 16px rgba(0,0,0,.6);height:var(--card-h);overflow:hidden;display:flex;flex-direction:column;gap:4px}
+/* One height for the card in every state (off, warming, static, tuned, trouble), so Power and the presets never move:
+   what's on is clamped to the lines the height allows, and the progress and links sit at the bottom. */
+.face{--card-h:252px}.card>*{flex-shrink:0}
+.card[data-state="tuned"] .st-line{height:34px;overflow:hidden} /* the format shows whole beside the name, or not at all */
+.card[data-state="tuned"] .kicker,.card[data-state="tuned"] .pline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card[data-state="tuned"] .ptitle,.trouble{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.card[data-state="tuned"]:has(.trouble) .ptitle{-webkit-line-clamp:1}.card[data-state="tuned"]:has(.trouble) .pline{display:none}
 .st-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:Oswald,sans-serif}
 .call{font-size:22px;font-weight:600;color:var(--glass-hot)}
 .st-name{font-size:17px;color:var(--ink)}
@@ -55,7 +64,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .pline{color:var(--muted);font-size:15px}
 .prog{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px;font-family:Oswald,sans-serif;font-size:14px;color:var(--muted);white-space:nowrap}
 .bar{flex:1;height:6px;border-radius:3px;background:#2e231a;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--glass-hot))}
-.links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.links{display:flex;gap:14px;align-items:baseline;font-size:14px;white-space:nowrap}.links a{flex:none}.links .rights{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .rights{font-size:13px;color:var(--faint)}
 .links .report{color:var(--muted)}.links .report:hover,.links .report:focus-visible{color:var(--glass-hot)}
 .trouble{color:#ff9b7a}
@@ -153,7 +162,30 @@ footer{margin-top:34px;color:var(--faint);font-size:14px}
 .dbg pre{margin:0;padding:0 10px 10px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 body.has-dbg .wrap{padding-bottom:42vh}
 @media(max-width:860px){.face{grid-template-columns:96px minmax(0,1fr)}.controls{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}.row{grid-template-columns:130px minmax(0,1fr) minmax(0,1fr)}.row .later{display:none}}
-@media(max-width:600px){.face{grid-template-columns:1fr}.eyebox{flex-direction:row}.eyebox svg{width:56px;height:56px}.presets{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.presets button b{font-size:15px}.presets button span{font-size:11px}.row{grid-template-columns:1fr;gap:6px}.about{grid-template-columns:1fr}.knob,.power{width:60px;height:60px}.sw button{padding:8px 9px}.clock{margin-left:0}}
+/* Phones: the whole radio on the first screen, with nothing on it moving when it turns on. The tuning eye
+   becomes a lamp beside the station's call letters, the dial flags the station under the needle, and the
+   presets sit at the bottom, under the thumb. The phone's own status bar keeps the time. */
+@media(max-width:600px){
+  header.top{margin-bottom:12px}.sub{font-size:14px;line-height:1.45}.clock{display:none}
+  .grille{height:42px}.badge{line-height:1.2;padding:3px 16px}
+  .dial{margin-top:10px;height:120px}
+  .face{grid-template-columns:minmax(0,1fr);position:relative;margin-top:10px;gap:10px;--card-h:230px}
+  .eyebox{position:absolute;z-index:1;top:12px;left:14px;width:32px;height:32px;padding:0;background:none;box-shadow:none}
+  .eyebox svg{width:32px;height:32px}.eyebox .lbl{display:none}
+  .card{padding:12px 14px}
+  .st-line{padding-left:42px;gap:0 8px}.st-line .st-fmt{flex-basis:calc(100% + 42px);margin-left:-42px;font-size:13px;line-height:1.5}
+  .st-name{flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card[data-state="tuned"] .st-line{height:auto}.card[data-state="tuned"] .st-fmt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .call{font-size:20px}.st-name{font-size:15px}
+  .kicker{font-size:13px;margin-top:2px}.ptitle{font-size:19px}.pline,.trouble{font-size:14px;line-height:1.45}
+  .prog{padding-top:6px}
+  .controls{gap:8px 10px;padding:10px 12px}.kcol{gap:4px}
+  .knob,.power{width:56px;height:56px}.knob .ind{height:24px;margin-top:-24px}.lbl{font-size:12px}
+  .sw button{padding:8px 9px}
+  .presets{gap:6px;margin-top:10px}.presets button b{font-size:15px}.presets button span{font-size:11px}
+  .row{grid-template-columns:1fr;gap:6px}.about{grid-template-columns:1fr}
+}
+@media(max-width:380px){.sub{font-size:13px}}
 /* Touch screens: no keyboard instructions. */
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
 @media(prefers-reduced-motion:reduce){.radio[data-on="false"] .power{animation:none}.presets button{transition:none}}
@@ -183,6 +215,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
   <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Tuning dial" aria-valuemin="530" aria-valuemax="1700" aria-valuenow="640">
     <svg id="dialSvg" aria-hidden="true"></svg>
     <div class="needle" id="needle"></div>
+    <div class="flag" id="flag" aria-hidden="true"></div>
   </div>
   <div class="face">
     <div class="eyebox"><svg id="eye" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="lbl">Tuning eye</div></div>
@@ -1125,7 +1158,12 @@ function drawDial() {
   svg.innerHTML = out.join('');
   drawNeedle();
 }
-function drawNeedle() { const svg = $('#dialSvg'), W = svg.clientWidth; $('#needle').style.left = fx(R.band, R.f[R.band], W) + 'px'; const d = $('#dial'); d.setAttribute('aria-valuemin', RANGE[R.band][0]); d.setAttribute('aria-valuemax', RANGE[R.band][1]); d.setAttribute('aria-valuenow', R.f[R.band].toFixed(R.band === 'AM' ? 0 : 1)); d.setAttribute('aria-valuetext', R.band === 'AM' ? Math.round(R.f.AM) + ' kilohertz AM' : R.f.FM.toFixed(1) + ' megahertz FM'); $('#tuneKnob .ind').style.transform = `rotate(${(R.f[R.band] - RANGE[R.band][0]) / (RANGE[R.band][1] - RANGE[R.band][0]) * 1080}deg)`; }
+function drawFlag() {
+  const fl = $('#flag'), W = $('#dialSvg').clientWidth, { S } = strongest(), show = R.on && W > 0 && W < 560 && !!TUNED && S === TUNED;
+  if (show) { const x = fx(R.band, R.f[R.band], W); if (fl.textContent !== S.call) fl.textContent = S.call; fl.style.left = x + 'px'; fl.classList.toggle('left', x > W - 64); }
+  fl.classList.toggle('show', show);
+}
+function drawNeedle() { const svg = $('#dialSvg'), W = svg.clientWidth; $('#needle').style.left = fx(R.band, R.f[R.band], W) + 'px'; drawFlag(); const d = $('#dial'); d.setAttribute('aria-valuemin', RANGE[R.band][0]); d.setAttribute('aria-valuemax', RANGE[R.band][1]); d.setAttribute('aria-valuenow', R.f[R.band].toFixed(R.band === 'AM' ? 0 : 1)); d.setAttribute('aria-valuetext', R.band === 'AM' ? Math.round(R.f.AM) + ' kilohertz AM' : R.f.FM.toFixed(1) + ' megahertz FM'); $('#tuneKnob .ind').style.transform = `rotate(${(R.f[R.band] - RANGE[R.band][0]) / (RANGE[R.band][1] - RANGE[R.band][0]) * 1080}deg)`; }
 function drawEye(s) { const h = (1 - s) * 75 + 6, r = 44, a1 = (-90 - h) * Math.PI / 180, a2 = (-90 + h) * Math.PI / 180; const glow = R.on ? 1 : 0.15; $('#eye').innerHTML = `<defs><radialGradient id="eg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d9ffe6" stop-opacity="${glow}"/><stop offset=".55" stop-color="#4cf28f" stop-opacity="${glow}"/><stop offset="1" stop-color="#0d4a27" stop-opacity="${glow}"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="#120d08"/><circle cx="50" cy="50" r="${r}" fill="url(#eg)"/><path d="M50 50 L${50 + r * Math.cos(a1)} ${50 + r * Math.sin(a1)} A${r} ${r} 0 ${h > 90 ? 1 : 0} 1 ${50 + r * Math.cos(a2)} ${50 + r * Math.sin(a2)} Z" fill="#06130b"/><circle cx="50" cy="50" r="12" fill="#1c140c"/>`; }
 
 /* ---------- Controls ---------- */
@@ -1232,19 +1270,20 @@ function reportURL() {
 /* ---------- Rendering ---------- */
 function render() {
   const now = nowS(); $('#clock').textContent = new Date(now * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-  const card = $('#card');
-  if (!R.on) { card.dataset.key = ''; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">Ten stations are on the air right now.</span></div><div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>`; return; }
-  if (nowS() - warmT < 1.2) { card.dataset.key = ''; card.innerHTML = `<div class="ptitle">Warming up…</div>`; return; }
+  drawFlag(); const card = $('#card');
+  if (!R.on) { card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">Ten stations are on the air right now.</span></div><div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>`; return; }
+  const dialAt = R.band + ' ' + (R.band === 'AM' ? Math.round(R.f.AM) : R.f.FM.toFixed(1));
+  if (nowS() - warmT < 1.2) { card.dataset.key = ''; card.dataset.state = 'warm'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span></div><div class="ptitle">Warming up…</div>`; return; }
   const { S, s } = strongest();
   const warn = TROUBLE || (A.blocked ? 'Your browser stopped the radio. Tap anywhere on the page to start it again.' : A.held ? 'Paused by your phone or browser. Tap anywhere on the page to resume.' : '');
-  if (!TUNED || !S || S !== TUNED) { const near = S && s > 0 ? `Getting closer to ${S.call} ${S.fLabel}.` : 'Nothing on this frequency. Keep turning, or press SEEK.'; card.dataset.key = ''; card.innerHTML = `<div class="st-line"><span class="call">${R.band} ${R.band === 'AM' ? Math.round(R.f.AM) : R.f.FM.toFixed(1)}</span><span class="st-fmt">Static</span></div><div class="ptitle">${near}</div>${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}`; drawEye(s); return; }
+  if (!TUNED || !S || S !== TUNED) { const near = S && s > 0 ? `Getting closer to ${S.call} ${S.fLabel}.` : 'Nothing on this frequency. Keep turning, or press SEEK.'; card.dataset.key = ''; card.dataset.state = 'static'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span><span class="st-fmt">Static</span></div><div class="ptitle">${near}</div>${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}`; drawEye(s); return; }
   const c = SCH.at(TUNED, now), F = filling() && PLAY.S === TUNED ? FILL.cur : null, seg = F ? F.it : c.seg, off = F ? now - F.at : c.off;
   const d = describe(TUNED, seg), el = A.kind === 'media' && isMedia(seg) ? A.el : null;
   const nxt = SCH.upcoming(TUNED, now, 1)[0];
   const buffering = !!(el && (el.readyState < 3 || el.seeking) && !warn);
   const key = [TUNED.key, c.week, c.i, F ? 'filler ' + FILL.i : '', warn, buffering, nxt ? nxt.at : 0].join('|');
   if (card.dataset.key !== key) {
-    card.dataset.key = key;
+    card.dataset.key = key; card.dataset.state = 'tuned';
     const link = isMedia(seg) ? `<a href="${details(seg.id)}" target="_blank" rel="noopener">Archive item &#8599;</a>` : '';
     const report = `<a class="report" href="${esc(reportURL())}" target="_blank" rel="noopener" title="Flag this for review: opens a form on GitHub with what’s playing filled in">Report &#8599;</a>`;
     card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(TUNED.name)}</span><span class="st-fmt">${esc(TUNED.fmt)}</span></div>
@@ -1317,7 +1356,13 @@ $('#rlBody').addEventListener('click', (e) => { if (e.target.closest('.rl-early'
 // The Report link reports what's playing when it's pressed, not when the card was drawn.
 for (const ev of ['pointerdown', 'focusin', 'click']) $('#card').addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest('a.report'); if (a) a.href = reportURL(); }, true);
 $('#rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; const S = STATIONS.find(x => x.key === b.dataset.key); if (!R.on) power(true); sweepTo(S.band, S.f, S.band === R.band ? 700 : 1); $('#radio').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-(() => { const dial = $('#dial'); let drag = false; const set = (e) => { const r = dial.getBoundingClientRect(); cancelAnimationFrame(SWEEP); R.f[R.band] = clampF(R.band, xf(R.band, e.clientX - r.left, r.width)); drawNeedle(); }; dial.addEventListener('pointerdown', e => { drag = true; dial.setPointerCapture(e.pointerId); set(e); }); dial.addEventListener('pointermove', e => { if (drag) set(e); }); const end = () => { if (drag) { drag = false; afc(); renderPresets(); } }; dial.addEventListener('pointerup', end); dial.addEventListener('pointercancel', end); dial.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { nudge(tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { nudge(-tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } }); })();
+// The dial: a mouse or pen tunes from the press. A finger tunes once it moves sideways, or where it taps, so a
+// swipe up or down that starts on the glass scrolls the page (touch-action: pan-y) without retuning the radio.
+(() => { const dial = $('#dial'); let drag = 0, x0 = 0; const set = (e) => { const r = dial.getBoundingClientRect(); cancelAnimationFrame(SWEEP); R.f[R.band] = clampF(R.band, xf(R.band, e.clientX - r.left, r.width)); drawNeedle(); };
+  dial.addEventListener('pointerdown', e => { x0 = e.clientX; if (e.pointerType === 'touch') { drag = 1; return; } drag = 2; dial.setPointerCapture(e.pointerId); set(e); });
+  dial.addEventListener('pointermove', e => { if (drag === 1 && Math.abs(e.clientX - x0) > 6) { drag = 2; try { dial.setPointerCapture(e.pointerId); } catch (err) {} } if (drag === 2) set(e); });
+  dial.addEventListener('pointerup', e => { if (drag === 1) set(e); if (drag) { drag = 0; afc(); renderPresets(); } });
+  dial.addEventListener('pointercancel', () => { if (drag === 2) { afc(); renderPresets(); } drag = 0; }); dial.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { nudge(tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { nudge(-tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } }); })();
 knobDrag($('#tuneKnob'), (d, done) => { if (done) { afc(); return; } nudge(d * tuneStep()); });
 $('#tuneKnob').addEventListener('wheel', e => { e.preventDefault(); nudge(Math.sign(e.deltaY) * -tuneStep() * (e.shiftKey ? 10 : 2)); clearTimeout(afc.t); afc.t = setTimeout(afc, 350); }, { passive: false });
 knobDrag($('#volKnob'), (d) => setVol(R.vol + d / 200));

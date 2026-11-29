@@ -213,9 +213,11 @@ Wood, brass and lit glass on a dark warm room, with two signal colors used only 
 
 One column, at most 1180px wide, with clamp(14px, 3vw, 32px) above and max(4vw, 14px) at the sides. A one-line header carries the tagline and the clock on a shared baseline; the cabinet follows at full width.
 
-Inside the cabinet: the grille (54 to 96px tall), the dial (120 to 150px), then the face row, which is the tuning eye (120px wide), the program card (fluid, at least 150px tall) and the controls (a three-by-two grid of Power, Tuning, Volume, Band, Tone and Seek), then six preset keys in a six-column grid. Gaps between panels run clamp(12px, 2vw, 22px); inside panels, 8 to 14px.
+Inside the cabinet: the grille (54 to 96px tall), the dial (140 to 150px), then the face row, which is the tuning eye (120px wide), the program card and the controls (a three-by-two grid of Power, Tuning, Volume, Band, Tone and Seek), then six preset keys in a six-column grid. Gaps between panels run clamp(12px, 2vw, 22px); inside panels, 8 to 14px.
 
-At 860px and below the eye narrows to 96px and the controls drop to a full-width row of three columns under the card. At 600px and below everything stacks: the eye box turns horizontal, knobs and the power button shrink to 60px, and the presets stay six across with 6px gaps.
+The program card has one fixed height in every state (252px; 230px on phones), so nothing below or beside it moves when the radio turns on, warms up, finds static, tunes a station or reports trouble. Inside it, the program title is held to two lines and the other lines to one; the progress bar and links sit at the bottom.
+
+At 860px and below the eye narrows to 96px and the controls drop to a full-width row of three columns under the card. At 600px and below the radio is laid out for the phone and fits the first screen at 360 by 740: the tagline takes the full width (the phone's status bar keeps the time, so the clock goes), the grille slims to 42px and the dial to 120px, the tuning eye becomes a 32px lamp beside the call letters on the card, knobs and the power button are 56px, and the six presets sit at the bottom, under the thumb.
 
 Below the cabinet, in order: a one-line hint, On the dial (a row per station: call column, now, next, later; three columns at 860px, one at 600px), the Radio Log (a newsprint sheet with day tabs and a station picker over 300px newspaper columns with column rules), How it works (two columns, one under 600px) and the footer. Sections are 34 to 38px apart.
 
@@ -268,8 +270,10 @@ Tactile and literal: every button on the cabinet is a part of the radio.
 ### The Dial (signature)
 Lit glass behind a brass bezel with two printed scales, AM above and FM below a centre rule. The active band prints darker; station positions are dots, labelled with call letters where the dial is wider than 560px. A red needle with a dark cap rides over both scales. Drag anywhere on the glass; arrow keys nudge it (Shift for ten steps); on release it settles onto a strong nearby station, and seeks and presets sweep it over 0.5 to 1.6 s.
 
+On a dial too narrow to print call letters (under 560px), a **station flag** rides the needle while a station is tuned: a dark tab the color of the needle's cap with the call letters in Filament Amber (Oswald 600, 12px), on the right of the needle, or its left near the end of the scale. A finger tunes by sliding sideways or tapping; a swipe up or down that starts on the glass scrolls the page.
+
 ### The Tuning Eye (signature)
-A drawn magic-eye tube: a green fan around a dark cap that closes as the signal strengthens, with a dark wedge for what is missing. Dim at 15 percent with the power off.
+A drawn magic-eye tube: a green fan around a dark cap that closes as the signal strengthens, with a dark wedge for what is missing. Dim at 15 percent with the power off. On phones it is a 32px lamp beside the call letters on the program card.
 
 ### The Program Card
 The radio's one modern liberty, kept in the radio's light: call letters in Filament Amber, the frequency and station name in ivory, the format in tan, a green kicker, the program title, a line about it, a progress bar from brass to amber with the elapsed and total time, and small links (the Archive item, Report) with the next program's time.
