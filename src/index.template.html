@@ -120,7 +120,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .presets button::before{z-index:-1;background:linear-gradient(var(--key),var(--key-lo))} /* the cap */
 .presets button::after{z-index:-2;transform:translateY(5px);background:linear-gradient(var(--key-skirt),var(--key-skirt-d))} /* the key's front face, under the cap */
 .presets button b{display:block;font-size:16px}.presets button span{font-size:12px;color:var(--key-ink2);white-space:nowrap}
-.presets button{container-type:inline-size}.presets button i{display:none;font-style:normal}
+.presets button{container-type:inline-size}.presets button i{display:none;font-style:normal}.presets button .kf1{display:none}
 @container (min-width:100px){.presets button i{display:inline}.presets button span{font-size:13px}}
 .engrave{margin:10px 0 0;text-align:center;font:500 12px/1.3 var(--gothic);letter-spacing:.08em;text-transform:uppercase;color:var(--inlay)} /* engraved in the walnut under the keys */
 .engrave .sr{text-transform:none} /* read in sentence case, not shouted */
@@ -217,15 +217,25 @@ body.has-dbg .wrap{padding-bottom:42vh}
   .call{font-size:20px}.st-name{font-size:15px}
   .kicker{font-size:13px;margin-top:2px}.ptitle{font-size:22px}.pline,.trouble{font-size:15px;line-height:1.4}.links{font-size:14px}.nextup{font-size:13px}
   .prog{padding-top:6px}
-  .controls{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 6px;padding:10px 10px}.kcol{gap:4px}
-  .knob,.power{width:56px;height:56px}.power{font-size:13px}.knob .ind{height:24px;margin-top:-24px}.lbl{font-size:12px}
+  /* A denser control panel, to make room for two rows of keys: the knobs' names beside them rather than under,
+     and no names under the band, tone and seek switches, which say what they are (their groups keep their names
+     for screen readers). */
+  .controls{grid-template-columns:repeat(3,auto);justify-content:space-between;align-items:center;gap:8px 6px;padding:8px 10px}.kcol{gap:4px}
+  .kcol.kn{flex-direction:row;gap:6px}.controls .kcol:nth-child(n+4) .lbl{display:none}
+  .knob,.power{width:52px;height:52px}.power{font-size:12px}.knob::before{inset:8px}.knob .ind{height:22px;margin-top:-22px}.lbl{font-size:12px}
   .sw button{padding:6px 7px;font-size:13px}.fine{gap:4px}
-  .presets{gap:6px;margin-top:10px}.presets button b{font-size:15px}.presets button span{font-size:12px}
+  /* Six keys in two rows of three, each about 100 px wide: call letters and frequency, the station's name under them. */
+  .presets{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin-top:10px}
+  .presets button{min-height:46px;padding:5px 4px}.presets button b{display:inline;font-size:15px}
+  .presets button span{font-size:13px}.presets button .kf1{display:inline;margin-left:5px}
+  .presets button i{display:inline}.presets button .kf2,.presets button .kh{display:none}
+  .presets button .kl{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis} /* The Taper’s Section fits from 360 px up */
   .row{grid-template-columns:1fr;gap:4px}.guide{padding:4px 16px 12px}.about{grid-template-columns:1fr;padding:18px 20px 10px}footer{padding:10px 20px 20px}
 }
 @media(max-width:380px){.sub{font-size:14px}}
-/* The smallest phones: six switch segments and two seek buttons share one row. */
-@media(max-width:340px){.sw button{min-width:38px;padding:5px 4px;font-size:12px}.fine button{min-width:38px}.fine{gap:2px}.controls{padding:10px 6px}}
+/* The smallest phones: six switch segments and two seek buttons share one row, and the knobs and their names one more. */
+@media(max-width:340px){.sw button{min-width:38px;padding:5px 4px;font-size:12px}.fine button{min-width:38px}.fine{gap:2px}.controls{padding:8px 6px}
+  .knob,.power{width:48px;height:48px}.knob::before{inset:7px}.power::before{inset:6px}.knob .ind{height:20px;margin-top:-20px}.kcol.kn{gap:4px}}
 /* Touch screens: no keyboard instructions. */
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
 @media(prefers-reduced-motion:reduce){.radio[data-on="false"] .power{animation:none}.presets button,.presets button::before,.presets button::after{transition:none}}
@@ -264,8 +274,8 @@ body.has-dbg .wrap{padding-bottom:42vh}
     <div class="controls">
       <!-- impeccable-disable-next-line low-contrast -- the legend sits on the brass face drawn by ::before: 6.5:1 unlit, 4.6:1 lit, measured on the pixels under its glyphs -->
       <div class="kcol"><button class="power" id="power" aria-pressed="false" aria-label="Power">POWER</button></div>
-      <div class="kcol"><div class="knob" id="tuneKnob" role="slider" tabindex="0" aria-label="Tuning knob"><div class="ind"></div></div><div class="lbl">Tuning</div></div>
-      <div class="kcol"><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><div class="ind"></div></div><div class="lbl">Volume</div></div>
+      <div class="kcol kn"><div class="knob" id="tuneKnob" role="slider" tabindex="0" aria-label="Tuning knob"><div class="ind"></div></div><div class="lbl">Tuning</div></div>
+      <div class="kcol kn"><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><div class="ind"></div></div><div class="lbl">Volume</div></div>
       <div class="kcol"><div class="sw" role="group" aria-label="Band"><button id="bAM">AM</button><button id="bFM">FM</button></div><div class="lbl">Band</div></div>
       <div class="kcol"><div class="sw" role="group" aria-label="Tone"><button id="tHi">Hi-Fi</button><button id="tAm">Vintage</button></div><div class="lbl">Tone</div></div>
       <div class="kcol"><div class="fine"><button id="seekDn" aria-label="Seek down">&#9664;&#9664;</button><button id="seekUp" aria-label="Seek up">&#9654;&#9654;</button></div><div class="lbl">Seek</div></div>
@@ -1305,9 +1315,9 @@ const stationAt = (band, f) => bandStations(band).find((S) => signalOf(S, f) > 0
 function renderPresets() {
   const f = R.f[R.band], near = R.band === 'AM' ? 3 : 0.05;
   $('#presets').innerHTML = PRESETS[R.band].map((pf, k) => {
-    if (pf == null) return `<button type="button" class="empty" data-slot="${k}" aria-label="Preset ${k + 1}, empty: hold to save the frequency the dial is on"><b>${k + 1}</b><span>Empty<i> · hold to save</i></span></button>`;
+    if (pf == null) return `<button type="button" class="empty" data-slot="${k}" aria-label="Preset ${k + 1}, empty: hold to save the frequency the dial is on"><b>${k + 1}</b><span class="kl">Empty<i class="kh"> · hold to save</i></span></button>`;
     const S = stationAt(R.band, pf), fq = R.band === 'AM' ? Math.round(pf) : pf.toFixed(1);
-    return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${Math.abs(f - pf) <= near}" title="${S ? esc(S.name) + ' — ' + esc(S.fmt) : 'Between stations'}. Hold to save the dial’s frequency here instead." aria-label="Preset ${k + 1}: ${S ? S.call + ' ' + esc(S.name) + ', ' : ''}${fLabelOf(R.band, pf)}"><b>${S ? S.call : k + 1}</b><span>${S ? `<i>${esc(S.name)} · </i>` : ''}${fq}</span></button>`;
+    return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${Math.abs(f - pf) <= near}" title="${S ? esc(S.name) + ' — ' + esc(S.fmt) : 'Between stations'}. Hold to save the dial’s frequency here instead." aria-label="Preset ${k + 1}: ${S ? S.call + ' ' + esc(S.name) + ', ' : ''}${fLabelOf(R.band, pf)}">${S ? `<b>${S.call}</b><span class="kf1">${fq}</span><span class="kl"><i>${esc(S.name)}</i><span class="kf2"><i> · </i>${fq}</span></span>` : `<b>${k + 1}</b><span class="kl">${fq}</span>`}</button>`;
   }).join('');
 }
 // Holding a key saves the station to it; if that replaced a different one, the engraving under the keys offers Undo
@@ -1425,7 +1435,9 @@ function renderLog() {
 function markRow() { for (const el of document.querySelectorAll('#rows .row')) el.setAttribute('aria-current', String(!!TUNED && el.dataset.key === TUNED.key)); markRow.k = TUNED; }
 /* ---------- Radio Log: the week ahead, by day and hour, like a newspaper's radio column ---------- */
 const RL = { day: 0, key: '', today: 0, early: false, later: false, turn: Infinity };
-const LOG_SOON = 40; // Today shows about this many listings from now on before folding the rest of the day away
+// About this many listings show at once: Today's from what's on now, another day's from the evening. A day with no
+// more than LOG_WHOLE (one talk station's) prints whole.
+const LOG_SOON = 40, LOG_WHOLE = 60, LOG_EVENING = 19;
 function dayStart(k) { const d = new Date(nowS() * 1000); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + k); return d.getTime() / 1000; }
 function renderRadioLog() {
   RL.today = dayStart(0);
@@ -1438,17 +1450,21 @@ function renderRadioLog() {
   for (const u of shows) { const h = new Date(u.at * 1000).getHours(); if (!hours.has(h)) hours.set(h, []); hours.get(h).push(u); }
   const music = sel ? '' : `<p class="rl-music">Records around the clock on ${STATIONS.filter((S) => S.type === 'music').map((S) => `<b>${S.call} ${esc(S.fLabel)}</b>, ${esc(S.name)} (${esc(S.fmt.charAt(0).toLowerCase() + S.fmt.slice(1))})`).join(' and ')}; choose one above for its playlist.</p>`;
   const item = (u) => `<li data-at="${u.at}" data-end="${u.end}"><time datetime="${new Date(u.at * 1000).toISOString()}">${fmtTime(u.at).replace(/\s?[AP]M$/i, '')}</time><button type="button" class="rl-call" data-tune="${u.S.key}" aria-label="Tune to ${u.S.call} ${esc(u.S.fLabel)}">${u.S.call}</button><span class="rl-t"><a href="${details(u.seg.id)}" target="_blank" rel="noopener">${esc(progLabel(u.S, u.seg))}</a><span class="rl-len">${Math.max(1, Math.round((u.end - u.at) / 60))} min</span></span></li>`;
-  // Today starts at what's on now: the hours already over fold away behind one button, and once about forty listings
-  // are showing, the rest of the day folds behind another (a whole day is some 360 listings, two tab stops each).
-  const now = nowS(), groups = [...hours].map(([h, list]) => ({ list, over: RL.day === 0 && list.every((u) => u.end <= now), later: false }));
-  let shown = 0;
-  if (RL.day === 0) for (const g of groups) if (!g.over) { g.later = shown >= LOG_SOON; shown += g.list.length; }
-  const first = groups.find((g) => !g.over);
-  RL.turn = RL.day === 0 && first ? Math.max(...first.list.map((u) => u.end)) : Infinity; // when the folds move on
-  const over = groups.filter((g) => g.over), later = groups.filter((g) => g.later), hourOf = (u) => new Date(u.at * 1000).toLocaleTimeString([], { hour: 'numeric' });
-  const fold = (k, word, gs) => gs.length ? `<button type="button" class="rl-fold rl-${k}" aria-expanded="${RL[k]}">${RL[k] ? 'Hide' : 'Show'} ${word} today (${hourOf(gs[0].list[0])} to ${hourOf(gs[gs.length - 1].list[0])})</button>` : '';
-  const sec = (g) => `<section class="rl-hour"${(g.over && !RL.early) || (g.later && !RL.later) ? ' hidden' : ''}><h3>${hourOf(g.list[0])}</h3><ul>${g.list.map(item).join('')}</ul></section>`;
-  $('#rlBody').innerHTML = music + (groups.length ? fold('early', 'earlier', over) + groups.filter((g) => !g.later).map(sec).join('') + fold('later', 'later', later) + later.map(sec).join('') : '<p class="rl-empty">Nothing listed.</p>');
+  // Today starts at what's on now, another day at 7 PM; about forty listings show, and the hours before and after
+  // fold behind a button each (a whole day is some 360 listings, two tab stops each).
+  const now = nowS(), groups = [...hours].map(([h, list]) => ({ h, list, early: false, later: false }));
+  if (RL.day === 0 || shows.length > LOG_WHOLE) {
+    let i = RL.day === 0 ? groups.findIndex((g) => g.list.some((u) => u.end > now)) : groups.findIndex((g) => g.h >= LOG_EVENING), shown = 0;
+    if (i < 0) i = RL.day === 0 ? groups.length : 0;
+    groups.forEach((g, k) => { if (k < i) g.early = true; else { g.later = shown >= LOG_SOON; shown += g.list.length; } });
+  }
+  const first = RL.day === 0 && groups.find((g) => !g.early);
+  RL.turn = first ? Math.max(...first.list.map((u) => u.end)) : Infinity; // when Today's folds move on
+  const early = groups.filter((g) => g.early), later = groups.filter((g) => g.later), hourOf = (u) => new Date(u.at * 1000).toLocaleTimeString([], { hour: 'numeric' });
+  const when = RL.day === 0 ? 'today' : RL.day === 1 ? 'tomorrow' : 'on ' + new Date(from * 1000).toLocaleDateString([], { weekday: 'long' });
+  const fold = (k, word, gs) => gs.length ? `<button type="button" class="rl-fold rl-${k}" aria-expanded="${RL[k]}">${RL[k] ? 'Hide' : 'Show'} ${word} ${when} (${hourOf(gs[0].list[0])} to ${hourOf(gs[gs.length - 1].list[0])})</button>` : '';
+  const sec = (g) => `<section class="rl-hour"${(g.early && !RL.early) || (g.later && !RL.later) ? ' hidden' : ''}><h3>${hourOf(g.list[0])}</h3><ul>${g.list.map(item).join('')}</ul></section>`;
+  $('#rlBody').innerHTML = music + (groups.length ? fold('early', 'earlier', early) + groups.filter((g) => !g.later).map(sec).join('') + fold('later', 'later', later) + later.map(sec).join('') : '<p class="rl-empty">Nothing listed.</p>');
   updateRadioLog();
 }
 // Marks what's over and what's on now, without redrawing (so keyboard focus stays put).

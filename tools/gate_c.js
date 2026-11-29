@@ -3,8 +3,8 @@
 // Keyboard: tabs through every stop from the top, checking that each shows a focus ring and that the ring stands
 // out from what is behind it (3:1, WCAG 1.4.11, measured on the pixels: the stop shot with and without focus);
 // then works the radio from the keyboard alone: power, presets, saving and undoing, the band, the dial, the knobs,
-// a station row, the Radio Log's day tabs and tune buttons; and, in a time zone where it is morning, the fold that
-// keeps Today's Radio Log to about forty listings.
+// a station row, the Radio Log's day tabs, folds and tune buttons; and, in a time zone where it is morning, the fold
+// that keeps Today's Radio Log to about forty listings.
 // Screen reader: from Chrome's accessibility tree, every control's name, role, value and state; the landmarks and
 // headings; nothing focusable hidden from assistive technology; and what the page announces as it is used.
 //
@@ -124,8 +124,19 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   check('Enter on a station row tunes it', (await until(async () => (await tuned()) === rowCall, 6000)), 'tuned to ' + (await tuned()));
   await page.focus('#rlDays button[data-day="2"]'); await page.keyboard.press('Enter'); await sleep(300);
   check('Enter on a Radio Log day shows that day and keeps focus on it', await page.evaluate(() => document.activeElement.matches('#rlDays button[data-day="2"]') && document.activeElement.getAttribute('aria-pressed') === 'true'), await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80)));
-  const tune = await page.evaluate(() => { const b = document.querySelector('#rlBody .rl-call'); return b ? { key: b.dataset.tune } : null; });
-  if (tune) { await page.focus(`#rlBody .rl-call[data-tune="${tune.key}"]`); await page.keyboard.press('Enter'); }
+  // Another day opens at 7 PM with about forty listings, the hours before and after folded; one talk station's day,
+  // short enough to read whole, isn't folded.
+  const dayLog = () => page.evaluate(() => { const vis = (e) => e.getClientRects().length > 0, q = (s) => document.querySelector(s), first = [...document.querySelectorAll('#rlBody .rl-hour')].find(vis);
+    return { early: q('#rlBody .rl-early') ? q('#rlBody .rl-early').textContent : '', later: q('#rlBody .rl-later') ? q('#rlBody .rl-later').textContent : '', first: first ? first.querySelector('h3').textContent : '',
+      shown: [...document.querySelectorAll('#rlBody li')].filter(vis).length, all: document.querySelectorAll('#rlBody li').length, folds: document.querySelectorAll('#rlBody .rl-fold').length }; });
+  const d2 = await dayLog();
+  check('another day opens at 7 PM with about forty listings, the hours before and after folded', /^Show earlier on \w+ \(12 AM to 6 PM\)$/.test(d2.early) && d2.first === '7 PM' && d2.shown >= 30 && d2.shown <= 80 && /^Show later on \w+ \(\d+ PM to 11 PM\)$/.test(d2.later), JSON.stringify(d2));
+  await page.selectOption('#rlStation', 'whodunit'); await sleep(200);
+  const d2s = await dayLog();
+  check('one talk station\'s day prints whole', !d2s.folds && d2s.all > 20 && d2s.shown === d2s.all, JSON.stringify(d2s));
+  await page.selectOption('#rlStation', ''); await sleep(200);
+  const tune = await page.evaluate(() => { const b = [...document.querySelectorAll('#rlBody .rl-call')].find((e) => e.getClientRects().length); if (!b) return null; b.focus(); return { key: b.dataset.tune }; });
+  if (tune) await page.keyboard.press('Enter');
   const tcall = tune && await page.evaluate((k) => window.SKY.STATIONS.find((S) => S.key === k).call, tune.key);
   check('Enter on a Radio Log call letters tunes that station', tune && (await until(async () => (await tuned()) === tcall, 6000)), 'tuned to ' + (await tuned()));
 
@@ -171,6 +182,23 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     check('Enter on "Show later today" shows the whole day and keeps focus on the button', b.open === 'true' && b.focused && /^Hide later today/.test(b.btn) && b.shown > 200, JSON.stringify(b));
     check('no script errors in the morning', !merr.length, merr.join(' | '));
     await mctx.close();
+  }
+
+  // ---- Phones: at 360 by 740 the whole radio is on the first screen, its presets two rows of three keys that name
+  // their stations; nothing scrolls sideways down to 320 px.
+  for (const [w, h] of [[360, 740], [320, 568]]) {
+    const pctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    await pctx.route(/archive\.org/, (r) => r.fulfill({ status: 200, body: '{}' }));
+    const pp = await pctx.newPage(), perr = [];
+    pp.on('pageerror', (e) => perr.push(String(e)));
+    await pp.goto(base); await pp.evaluate(() => document.fonts.ready); await sleep(400);
+    const L = await pp.evaluate(() => {
+      const keys = [...document.querySelectorAll('#presets button')].map((k) => { const n = k.querySelector('.kl'); return { x: k.offsetLeft, y: k.offsetTop, w: Math.round(k.getBoundingClientRect().width), bottom: Math.round(k.getBoundingClientRect().bottom), name: n && n.offsetWidth && n.scrollWidth <= n.clientWidth ? n.textContent : '' }; });
+      return { rows: new Set(keys.map((k) => k.y)).size, cols: new Set(keys.map((k) => k.x)).size, widths: keys.map((k) => k.w), names: keys.map((k) => k.name), bottom: Math.max(...keys.map((k) => k.bottom)), scrollW: document.documentElement.scrollWidth };
+    });
+    if (w === 360) check('on a phone the presets are two rows of three keys, each about 100 px wide and naming its station in full, on the first screen', L.rows === 2 && L.cols === 3 && L.widths.every((x) => x >= 90) && L.names.every(Boolean) && L.bottom <= h, JSON.stringify(L));
+    check(`nothing scrolls sideways at ${w} px wide`, L.scrollW <= w && !perr.length, `page ${L.scrollW} px wide ${perr.join(' | ')}`);
+    await pctx.close();
   }
 
   await browser.close(); server.close();

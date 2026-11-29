@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-11-29T04:07:46Z",
+ "generatedAt": "2026-11-29T05:03:56Z",
  "title": "Design System: Needle & Dial",
  "extensions": {
   "colorMeta": {
@@ -1273,7 +1273,7 @@
    "name": "Preset Key",
    "kind": "button",
    "refersTo": "preset-key",
-   "description": "An ivory push-button key: call letters over the station's name and frequency; the playing station stays pressed, its front face drawn under the cap.",
+   "description": "An ivory push-button key: call letters over the station's name and frequency (on phones, two rows of three: call letters and frequency over the name); the playing station stays pressed, its front face drawn under the cap.",
    "html": "<div class=\"ds-keys\"><button class=\"ds-key\" aria-pressed=\"true\"><b>KRIE</b><span>Prairie · 1070</span></button><button class=\"ds-key\" aria-pressed=\"false\"><b>WHOX</b><span>Whodunit · 640</span></button><button class=\"ds-key ds-empty\"><b>3</b><span>Empty</span></button></div>",
    "css": ".ds-keys{display:grid;grid-template-columns:repeat(3,120px);gap:8px;padding:8px 8px 14px}.ds-key{position:relative;isolation:isolate;min-height:54px;border:0;border-radius:8px 8px 12px 12px;cursor:pointer;padding:6px 4px;font-family:Oswald,'Oswald Fallback','Arial Narrow',sans-serif;line-height:1.1;background:none;color:var(--key-ink,#2c1d0e);box-shadow:0 8px 12px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}.ds-key::before,.ds-key::after{content:'';position:absolute;inset:0;border-radius:inherit;transition:transform .08s}.ds-key::before{z-index:-1;background:linear-gradient(var(--key,#fbf0d6),var(--key-lo,#d8c39a))}.ds-key::after{z-index:-2;transform:translateY(5px);background:linear-gradient(var(--key-skirt,#8c7350),var(--key-skirt-d,#76603f))}.ds-key b{display:block;font-size:16px}.ds-key span{font-size:13px;color:var(--key-ink2,#5a4428);white-space:nowrap}.ds-key[aria-pressed=true]{transform:translateY(4px);box-shadow:0 3px 6px rgba(0,0,0,.4)}.ds-key[aria-pressed=true]::before{background:linear-gradient(var(--key-on,#ffe7a6),var(--key-on-lo,#e9c574))}.ds-key[aria-pressed=true]::after{transform:translateY(1px)}.ds-key:focus-visible{outline:2px solid var(--glass-hot,#ffd27a);outline-offset:2px}.ds-key.ds-empty{color:var(--key-ink2,#5a4428)}"
   },
