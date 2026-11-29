@@ -4,25 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Needle &amp; Dial — radio from the Internet Archive</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/limelight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE: warm, nocturnal, tactile; a radio left on in a dark room.
    IDEA: a 1950s slide-rule dial receiver, plus the newspaper radio log beside it.
    PICTURE: the cabinet itself: grille, lit dial glass, red needle, magic eye, knobs, push-button presets.
-   COLOUR and TYPE: walnut and brass, amber-lit glass, signal-red needle, phosphor-green eye; Limelight badge, Oswald dial type, Inter text.
+   COLOUR and TYPE: walnut and brass, amber-lit glass, signal-red needle, phosphor-green eye; Limelight badge, Oswald for whatever is
+   printed on the radio, Newsreader for reading, on the card and on paper (see DESIGN.md).
    LAYOUT: radio first and widest; the log below it; rights and how-it-works last. Stacks under 700px. */
+/* Fonts, served from beside the page (fonts/, SIL Open Font License). The fallbacks are sized to the web fonts' metrics,
+   so the swap from Georgia or Arial Narrow barely moves anything. */
+@font-face{font-family:Limelight;font-weight:400;font-display:swap;src:url(fonts/limelight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Newsreader;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-ext-opsz-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader Fallback';src:local('Georgia');size-adjust:89%;ascent-override:82.6%;descent-override:29.8%;line-gap-override:0%}
+@font-face{font-family:'Oswald Fallback';src:local('Arial Narrow'),local('ArialNarrow');size-adjust:97%;ascent-override:123%;descent-override:29.8%;line-gap-override:0%}
+:root{--serif:Newsreader,'Newsreader Fallback',Georgia,serif;--gothic:Oswald,'Oswald Fallback','Arial Narrow',sans-serif}
 :root{color-scheme:dark;--night:#0e0a08;--night2:#18110d;--ink:#f3e9d8;--muted:#b7a68c;--faint:#958774;--walnut:#4b2c17;--walnut-d:#26150a;--walnut-l:#734628;--brass:#d2aa60;--brass-d:#8a6630;--glass:#f7e5b8;--glass-hot:#ffd27a;--needle:#e2412b;--eye:#4cf28f;--line:#3a2a1f}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#2b1c12 0%,var(--night) 60%);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip;min-height:100%}
+html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#2b1c12 0%,var(--night) 60%);color:var(--ink);font:17px/1.5 var(--serif);overflow-x:clip;min-height:100%}
 a{color:var(--brass)}a:hover{color:var(--glass-hot)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--glass-hot);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,14px) 48px}
 header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.sub{flex:1 1 16em;color:var(--muted);font-size:15px}
-.clock{margin-left:auto;font-family:Oswald,sans-serif;font-size:20px;color:var(--muted);white-space:nowrap}
+.sub{flex:1 1 16em;color:var(--muted);font-size:16px;text-wrap:pretty}
+.clock{margin-left:auto;font-family:var(--gothic);font-size:20px;color:var(--muted);white-space:nowrap}
 
 /* Cabinet */
 .radio{position:relative;border-radius:26px;padding:clamp(12px,2vw,22px);background:
@@ -33,7 +43,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .grille{height:clamp(54px,9vw,96px);border-radius:12px;position:relative;overflow:hidden;
   background:repeating-linear-gradient(90deg,#2b2017 0 3px,#4a3a2c 3px 5px,#2b2017 5px 7px),linear-gradient(#3b2e22,#2a2018);
   box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 0 6px #1a120a,inset 0 8px 18px rgba(0,0,0,.6)}
-.badge{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Limelight,Georgia,serif;font-size:clamp(20px,3.4vw,34px);color:#f3d38a;padding:2px 18px;border-radius:999px;
+.badge{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Limelight,var(--serif);font-size:clamp(20px,3.4vw,34px);color:#f3d38a;padding:2px 18px;border-radius:999px;
   background:#4f3519;box-shadow:0 0 0 2px var(--brass),0 6px 14px rgba(0,0,0,.5);white-space:nowrap}
 .dial{position:relative;margin-top:12px;height:clamp(140px,15vw,150px);border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;
   background:linear-gradient(180deg,#2a241c,#1d1913);box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 0 6px #1a120a,inset 0 10px 22px rgba(0,0,0,.7);transition:background .8s}
@@ -41,33 +51,33 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .dial svg{position:absolute;inset:0;width:100%;height:100%}
 .needle{position:absolute;top:6px;bottom:6px;width:3px;margin-left:-1.5px;background:var(--needle);box-shadow:0 0 6px rgba(226,65,43,.7);border-radius:2px;pointer-events:none}
 .needle::after{content:"";position:absolute;left:-5px;top:-2px;width:13px;height:6px;border-radius:3px;background:#2a1c10}
-.flag{position:absolute;top:50%;left:0;margin-top:-10px;height:20px;padding:0 7px;border-radius:0 4px 4px 0;background:#2a1c10;color:var(--glass-hot);font:600 12px/20px Oswald,sans-serif;letter-spacing:.05em;white-space:nowrap;pointer-events:none;transform:translateX(1px);opacity:0;transition:opacity .25s}
+.flag{position:absolute;top:50%;left:0;margin-top:-10px;height:20px;padding:0 7px;border-radius:0 4px 4px 0;background:#2a1c10;color:var(--glass-hot);font:600 12px/20px var(--gothic);letter-spacing:.05em;white-space:nowrap;pointer-events:none;transform:translateX(1px);opacity:0;transition:opacity .25s}
 .flag.show{opacity:1}.flag.left{border-radius:4px 0 0 4px;transform:translateX(calc(-100% - 1px))}
 .face{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:clamp(12px,2vw,22px);align-items:stretch;margin-top:14px}
 .eyebox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:10px;background:linear-gradient(#2d1d10,#1d1209);box-shadow:inset 0 0 0 2px var(--brass-d)}
 .eyebox svg{width:78px;height:78px}
-.lbl{font-family:Oswald,sans-serif;font-size:13px;color:var(--muted)}
+.lbl{font-family:var(--gothic);font-size:13px;color:var(--muted)}
 .card{border-radius:12px;padding:14px 16px;background:linear-gradient(#18120c,#0f0b07);box-shadow:inset 0 0 0 2px var(--brass-d),inset 0 6px 16px rgba(0,0,0,.6);min-height:var(--card-h);display:flex;flex-direction:column;gap:4px}
 /* One height for the card in every state (off, warming, static, tuned, trouble), so Power and the presets never move:
    what's on is clamped to the lines the height allows, and the progress and links sit at the bottom. */
-.face{--card-h:252px}.card>*{flex-shrink:0}
+.face{--card-h:254px}.card>*{flex-shrink:0}
 .card[data-state="tuned"] .st-line{height:34px;overflow:hidden} /* the format shows whole beside the name, or not at all */
 .card[data-state="tuned"] .kicker,.card[data-state="tuned"] .pline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card[data-state="tuned"] .ptitle,.trouble{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .card[data-state="tuned"]:has(.trouble) .ptitle{-webkit-line-clamp:1}.card[data-state="tuned"]:has(.trouble) .pline{display:none}
-.st-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:Oswald,sans-serif}
+.st-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:var(--gothic)}
 .call{font-size:22px;font-weight:600;color:var(--glass-hot)}
 .st-name{font-size:17px;color:var(--ink)}
-.st-fmt{font-size:14px;color:var(--muted);font-family:Inter,sans-serif}
-.kicker{font-family:Oswald,sans-serif;font-size:14px;color:var(--eye);margin-top:6px}
-.ptitle{font-size:clamp(20px,2.6vw,28px);line-height:1.15;font-weight:600;text-wrap:balance}
-.pline{color:var(--muted);font-size:15px}
-.prog{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px;font-family:Oswald,sans-serif;font-size:14px;color:var(--muted);white-space:nowrap}
+.st-fmt{font-size:15px;color:var(--muted);font-family:var(--serif)}
+.kicker{font-family:var(--gothic);font-size:14px;color:var(--eye);margin-top:6px}
+.ptitle{font-size:clamp(22px,2.8vw,30px);line-height:1.12;font-weight:600;text-wrap:balance}
+.pline{color:var(--muted);font-size:16px}
+.prog{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px;font-family:var(--gothic);font-size:14px;color:var(--muted);white-space:nowrap}
 .bar{flex:1;height:6px;border-radius:3px;background:#2e231a;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--glass-hot))}
-.links{display:flex;gap:14px;align-items:baseline;font-size:14px;white-space:nowrap}.links a{flex:none;padding:11px 0;margin:-11px 0} /* 44-px targets on a 22-px line */.links .rights{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.rights{font-size:13px;color:var(--faint)}
+.links{display:flex;gap:14px;align-items:baseline;font-size:15px;white-space:nowrap}.links a{flex:none;padding:11px 0;margin:-11px 0} /* 44-px targets on a 22-px line */.links .rights{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rights{font-size:14px;color:var(--faint)}
 .links .report{color:var(--muted)}.links .report:hover,.links .report:focus-visible{color:var(--glass-hot)}
-.trouble{color:#ff9b7a}
+.trouble{color:#ff9b7a;font-size:16px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .controls{display:grid;grid-template-columns:repeat(3,auto);gap:10px 16px;align-items:start;justify-items:center;border-radius:12px;padding:12px 14px;background:linear-gradient(#2d1d10,#1d1209);box-shadow:inset 0 0 0 2px var(--brass-d)}
 .knob{width:70px;height:70px;border-radius:50%;position:relative;cursor:grab;touch-action:none;border:0;padding:0;
@@ -77,9 +87,9 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .kcol{display:flex;flex-direction:column;align-items:center;gap:6px}
 .knob.fixed{opacity:.6;cursor:default}
 .sw{display:flex;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--brass-d)}
-.sw button{border:0;background:transparent;white-space:nowrap;padding:8px 12px;min-height:44px;min-width:44px;font-family:Oswald,sans-serif;font-size:14px;color:var(--muted);cursor:pointer}
+.sw button{border:0;background:transparent;white-space:nowrap;padding:8px 12px;min-height:44px;min-width:44px;font-family:var(--gothic);font-size:14px;color:var(--muted);cursor:pointer}
 .sw button[aria-pressed="true"]{background:var(--brass);color:#22160a}
-.power{width:70px;height:70px;border-radius:50%;border:0;cursor:pointer;font-family:Oswald,sans-serif;font-size:14px;color:#22160a;position:relative;isolation:isolate;
+.power{width:70px;height:70px;border-radius:50%;border:0;cursor:pointer;font-family:var(--gothic);font-size:14px;color:#22160a;position:relative;isolation:isolate;
   background:radial-gradient(circle at 35% 30%,#f2d9a0,#b98d43 45%,#5d4018 100%);box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4)}
 .power::before{content:"";position:absolute;inset:8px;border-radius:50%;z-index:-1;
   background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(180deg,#dcb468,#b8893d);
@@ -95,70 +105,70 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .presets button.empty{color:#5a4428}
 .presets button.saved{animation:presetSaved .7s ease-out}
 @keyframes presetSaved{0%{box-shadow:0 0 0 0 rgba(255,214,120,.9)}100%{box-shadow:0 0 0 14px rgba(255,214,120,0)}}
-.presets button{min-height:54px;border:0;border-radius:8px 8px 12px 12px;cursor:pointer;padding:6px 4px;font-family:Oswald,sans-serif;line-height:1.1;
+.presets button{min-height:54px;border:0;border-radius:8px 8px 12px 12px;cursor:pointer;padding:6px 4px;font-family:var(--gothic);line-height:1.1;
   background:linear-gradient(#fbf0d6,#d8c39a);color:#2c1d0e;box-shadow:0 5px 0 #8c7350,0 8px 12px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
 .presets button b{display:block;font-size:16px}.presets button span{font-size:12px;color:#5a4428}
 .presets button[aria-pressed="true"]{transform:translateY(4px);box-shadow:0 1px 0 #8c7350,0 3px 6px rgba(0,0,0,.4);background:linear-gradient(#ffe7a6,#e9c574)}
-.hint{margin:12px 2px 0;color:var(--muted);font-size:14px}
+.hint{margin:12px 2px 0;color:var(--muted);font-size:15px;text-wrap:pretty}
 
 /* Radio log */
 .log{margin-top:34px}
-.log h2,.about h2{font-family:Oswald,sans-serif;font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.05;margin:0 0 4px}
-.log .note{color:var(--muted);font-size:15px;margin:0 0 14px}
+.log h2,.about h2{font-family:var(--gothic);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
+.log .note{color:var(--muted);font-size:16px;margin:0 0 14px;text-wrap:pretty}
 .rows{display:grid;gap:8px}
 .row{display:grid;grid-template-columns:170px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--night2);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;text-align:left;border:0;width:100%}
 .row:hover{box-shadow:inset 0 0 0 1px var(--brass-d)}
 .row[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--brass);background:#21170f}
-.row .rc{font-family:Oswald,sans-serif}.row .rc b{font-size:18px;color:var(--glass-hot);font-weight:600}.row .rc span{display:block;font-size:13px;color:var(--muted)}
-.slot small{display:block;font-family:Oswald,sans-serif;font-size:13px;color:var(--muted);white-space:nowrap}
-.slot div{font-size:15px;line-height:1.3}
+.row .rc{font-family:var(--gothic)}.row .rc b{font-size:18px;color:var(--glass-hot);font-weight:600}.row .rc span{display:block;font-size:13px;color:var(--muted)}
+.slot small{display:block;font-family:var(--gothic);font-size:13px;color:var(--muted);white-space:nowrap}
+.slot div{font-size:16px;line-height:1.3}
 .radiolog{margin-top:34px}
-.radiolog h2{font-family:Oswald,sans-serif;font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.05;margin:0 0 4px}
-.radiolog .note{color:var(--muted);font-size:15px;margin:0 0 14px}
-.paper{background:#efe6d1;color:#2a2018;border-radius:12px;padding:14px 18px 18px;font-family:Georgia,'Times New Roman',serif;box-shadow:inset 0 0 0 1px #cbbd9c}
+.radiolog h2{font-family:var(--gothic);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
+.radiolog .note{color:var(--muted);font-size:16px;margin:0 0 14px;text-wrap:pretty}
+.paper{background:#efe6d1;color:#2a2018;border-radius:12px;padding:14px 18px 18px;font-family:var(--serif);box-shadow:inset 0 0 0 1px #cbbd9c}
 .rl-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-bottom:3px double #2a2018;padding-bottom:10px;margin-bottom:10px}
 .rl-days{display:flex;flex-wrap:wrap;gap:6px}
-.rl-days button{font:inherit;font-size:14px;line-height:1.1;min-height:44px;padding:4px 10px;border:1px solid #8c7a5a;border-radius:6px;background:transparent;color:#2a2018;cursor:pointer;text-align:left}
-.rl-days button small{display:block;font-size:12px;color:#5d4e38}
+.rl-days button{font:inherit;font-size:15px;line-height:1.1;min-height:44px;padding:4px 10px;border:1px solid #8c7a5a;border-radius:6px;background:transparent;color:#2a2018;cursor:pointer;text-align:left}
+.rl-days button small{display:block;font-size:13px;color:#5d4e38}
 .rl-days button[aria-pressed="true"]{background:#2a2018;color:#efe6d1;border-color:#2a2018}.rl-days button[aria-pressed="true"] small{color:#d8cbb0}
-.rl-pick{font-size:14px;display:flex;gap:8px;align-items:center}
-.rl-pick select{font:inherit;font-size:15px;min-height:44px;padding:4px 8px;border:1px solid #8c7a5a;border-radius:6px;background:#f7f0e0;color:#2a2018}
+.rl-pick{font-size:15px;display:flex;gap:8px;align-items:center}
+.rl-pick select{font:inherit;font-size:16px;min-height:44px;padding:4px 8px;border:1px solid #8c7a5a;border-radius:6px;background:#f7f0e0;color:#2a2018}
 .rl-body{column-width:300px;column-gap:28px;column-rule:1px solid #cbbd9c}
 .rl-hour{break-inside:avoid;margin:0 0 12px}
-.rl-hour h3{font-size:13px;font-variant:small-caps;letter-spacing:.08em;font-weight:700;border-bottom:1px solid #2a2018;margin:0 0 4px;padding-bottom:2px}
+.rl-hour h3{font:500 14px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #2a2018;margin:0 0 4px;padding-bottom:2px}
 .rl-hour ul{list-style:none;margin:0;padding:0}
-.rl-hour li{display:grid;grid-template-columns:3.3em 3.5em minmax(0,1fr);gap:0 6px;align-items:baseline;margin:0 -6px;padding:3px 6px;border-radius:3px;font-size:15px;line-height:1.3}
+.rl-hour li{display:grid;grid-template-columns:3.3em 3.5em minmax(0,1fr);gap:0 6px;align-items:baseline;margin:0 -6px;padding:3px 6px;border-radius:3px;font-size:16px;line-height:1.3}
 .rl-hour time{font-variant-numeric:tabular-nums;color:#5d4e38}
-.rl-call{font:inherit;font-weight:700;font-size:13px;letter-spacing:.04em;border:0;background:none;color:#2a2018;padding:0;min-height:24px;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.rl-call{font:600 14px/1.3 var(--gothic);letter-spacing:.04em;border:0;background:none;color:#2a2018;padding:0;min-height:24px;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .rl-hour a{color:#2a2018;text-decoration:none}.rl-hour a:hover,.rl-hour a:focus-visible{text-decoration:underline}
-.rl-hour .rl-t{display:block;min-width:0}.rl-hour .rl-len{display:block;font-size:12px;color:#6b5b42}
-.rl-early{font:inherit;font-size:14px;min-height:44px;padding:4px 12px;margin:0 0 10px;border:1px solid #8c7a5a;border-radius:6px;background:transparent;color:#2a2018;cursor:pointer;column-span:all}
+.rl-hour .rl-t{display:block;min-width:0}.rl-hour .rl-len{display:block;font-size:13px;color:#6b5b42}
+.rl-early{font:inherit;font-size:15px;min-height:44px;padding:4px 12px;margin:0 0 10px;border:1px solid #8c7a5a;border-radius:6px;background:transparent;color:#2a2018;cursor:pointer;column-span:all}
 .rl-hour li.past,.rl-hour li.past time,.rl-hour li.past a,.rl-hour li.past .rl-call,.rl-hour li.past .rl-len{color:#5d4e38}
 .rl-hour li.past .rl-len::before{content:'Ended · '}
 .rl-hour li.now{background:#e3d6b8}
 .rl-hour li.now .rl-len::before{content:'On now · '}
 .paper :focus-visible{outline-color:#2a2018}
-.rl-music{font-size:14px;margin:0 0 10px;color:#4a3d2b}
-.rl-empty{font-style:italic;color:#5d4e38}
-.band-h{font-family:Oswald,sans-serif;color:var(--muted);font-size:15px;margin:14px 2px 2px}
+.rl-music{font-size:15px;margin:0 0 10px;color:#4a3d2b;text-wrap:pretty}
+.rl-empty{color:#5d4e38}
+.band-h{font-family:var(--gothic);color:var(--muted);font-size:15px;margin:14px 2px 2px}
 .about{margin-top:38px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
 .about h2{grid-column:1/-1}
-.about p,.about li{color:#d9cbb4;font-size:15.5px}
+.about p,.about li{color:#d9cbb4;font-size:17px;text-wrap:pretty}
 .about ul{padding-left:18px;margin:6px 0}
-kbd{font-family:Oswald,sans-serif;font-size:13px;padding:1px 6px;border-radius:5px;background:#2c2016;box-shadow:inset 0 0 0 1px var(--brass-d)}
-footer{margin-top:34px;color:var(--faint);font-size:14px}
+kbd{font-family:var(--gothic);font-size:13px;padding:1px 6px;border-radius:5px;background:#2c2016;box-shadow:inset 0 0 0 1px var(--brass-d)}
+footer{margin-top:34px;color:var(--faint);font-size:15px;text-wrap:pretty}
 .dbg{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:38vh;display:flex;flex-direction:column;background:rgba(8,6,4,.96);box-shadow:0 -1px 0 var(--brass-d);font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe9d6}
 .dbg[hidden]{display:none}
-.dbg-h{display:flex;gap:8px;align-items:center;padding:6px 10px;font-family:Oswald,sans-serif;font-size:13px;color:var(--muted)}
+.dbg-h{display:flex;gap:8px;align-items:center;padding:6px 10px;font-family:var(--gothic);font-size:13px;color:var(--muted)}
 .dbg-h b{font-weight:500;margin-right:auto}
-.selftest{max-width:760px;margin:16px auto;padding:16px 18px;background:var(--night2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:15px/1.5 Inter,sans-serif}
-.selftest h2{font:500 20px/1.2 Oswald,sans-serif;margin:0 0 6px}
+.selftest{max-width:760px;margin:16px auto;padding:16px 18px;background:var(--night2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:16px/1.5 var(--serif)}
+.selftest h2{font:500 20px/1.2 var(--gothic);margin:0 0 6px}
 .selftest p{margin:0 0 10px;color:var(--muted)}
 .selftest ul{list-style:none;margin:0 0 12px;padding:0}
 .selftest li{padding:6px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px}
-.selftest li b{font:600 13px/1.6 Oswald,sans-serif;letter-spacing:.04em}
+.selftest li b{font:600 13px/1.6 var(--gothic);letter-spacing:.04em}
 .selftest li.pass b{color:var(--eye)}.selftest li.fail b{color:#ff8a76}
-.selftest button{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;background:#3a2615;color:var(--ink);font:500 15px Oswald,sans-serif;cursor:pointer}
+.selftest button{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;background:#3a2615;color:var(--ink);font:500 15px var(--gothic);cursor:pointer}
 .selftest textarea{display:none;width:100%;margin-top:8px;background:var(--night);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:13px/1.4 monospace}
 .dbg-h button{border:0;border-radius:6px;min-height:30px;padding:4px 12px;background:#3a2615;color:var(--ink);cursor:pointer}
 .dbg pre{margin:0;padding:0 10px 10px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -168,33 +178,35 @@ body.has-dbg .wrap{padding-bottom:42vh}
    becomes a lamp beside the station's call letters, the dial flags the station under the needle, and the
    presets sit at the bottom, under the thumb. The phone's own status bar keeps the time. */
 @media(max-width:600px){
-  header.top{margin-bottom:12px}.sub{font-size:14px;line-height:1.45}.clock{display:none}
+  header.top{margin-bottom:12px}.sub{font-size:15px;line-height:1.4}.clock{display:none}
   .grille{height:42px}.badge{line-height:1.2;padding:3px 16px}
   .dial{margin-top:10px;height:120px}
-  .face{grid-template-columns:minmax(0,1fr);position:relative;margin-top:10px;gap:10px;--card-h:230px}
+  .face{grid-template-columns:minmax(0,1fr);position:relative;margin-top:10px;gap:10px;--card-h:234px}
   .eyebox{position:absolute;z-index:1;top:12px;left:14px;width:32px;height:32px;padding:0;background:none;box-shadow:none}
   .eyebox svg{width:32px;height:32px}.eyebox .lbl{display:none}
   .card{padding:12px 14px}
-  .st-line{padding-left:42px;gap:0 8px}.st-line .st-fmt{flex-basis:calc(100% + 42px);margin-left:-42px;font-size:13px;line-height:1.5}
+  .st-line{padding-left:42px;gap:0 8px}.st-line .st-fmt{flex-basis:calc(100% + 42px);margin-left:-42px;font-size:14px;line-height:1.4}
   .st-name{flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card[data-state="tuned"] .st-line{height:auto}.card[data-state="tuned"] .st-fmt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .call{font-size:20px}.st-name{font-size:15px}
-  .kicker{font-size:13px;margin-top:2px}.ptitle{font-size:19px}.pline,.trouble{font-size:14px;line-height:1.45}
+  .kicker{font-size:13px;margin-top:2px}.ptitle{font-size:22px}.pline,.trouble{font-size:15px;line-height:1.4}.links{font-size:14px}.rights{font-size:13px}
   .prog{padding-top:6px}
-  .controls{gap:8px 10px;padding:10px 12px}.kcol{gap:4px}
+  .controls{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 6px;padding:10px 10px}.kcol{gap:4px}
   .knob,.power{width:56px;height:56px}.power{font-size:13px}.knob .ind{height:24px;margin-top:-24px}.lbl{font-size:12px}
-  .sw button{padding:8px 9px}
-  .presets{gap:6px;margin-top:10px}.presets button b{font-size:15px}.presets button span{font-size:11px}
+  .sw button{padding:6px 7px;font-size:13px}.fine{gap:4px}
+  .presets{gap:6px;margin-top:10px}.presets button b{font-size:15px}.presets button span{font-size:12px}
   .row{grid-template-columns:1fr;gap:6px}.about{grid-template-columns:1fr}
 }
-@media(max-width:380px){.sub{font-size:13px}}
+@media(max-width:380px){.sub{font-size:14px}}
+/* The smallest phones: six switch segments and two seek buttons share one row. */
+@media(max-width:340px){.sw button{min-width:38px;padding:5px 4px;font-size:12px}.fine button{min-width:38px}.fine{gap:2px}.controls{padding:10px 6px}}
 /* Touch screens: no keyboard instructions. */
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
 @media(prefers-reduced-motion:reduce){.radio[data-on="false"] .power{animation:none}.presets button{transition:none}}
 /* The preview build only (tools/build.py --preview): levels not yet on air, and a switch for the limiter. */
 .pv{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px max(4vw,14px);background:#2a1a0f;border-bottom:1px solid var(--brass-d);font-size:14px;line-height:1.4;color:var(--muted)}
 .pv[hidden]{display:none}
-.pv b{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--glass-hot)}
+.pv b{font-family:var(--gothic);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--glass-hot)}
 .pv-note{flex:1 1 320px}
 .pv-sw{display:inline-flex;gap:4px;align-items:center}.pv-sw>span{margin-right:4px;color:var(--ink)}
 .pv-sw button{border:0;border-radius:6px;min-height:32px;min-width:52px;padding:3px 12px;background:#3a2615;color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--brass-d)}
@@ -1149,12 +1161,12 @@ function drawDial() {
   const mid = H / 2, out = [];
   const row = (band, y0, up) => {
     const act = R.band === band, col = act ? ink : dim, [a, b] = RANGE[band];
-    out.push(`<text x="10" y="${up ? y0 + 20 : y0 + 30}" font-family="Oswald" font-size="13" fill="${col}">${band}</text>`);
+    out.push(`<text x="10" y="${up ? y0 + 20 : y0 + 30}" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="13" fill="${col}">${band}</text>`);
     const minor = band === 'AM' ? 10 : 0.5, labels = band === 'AM' ? (narrow ? [600, 800, 1000, 1200, 1400, 1600] : [550, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700]) : (narrow ? [88, 92, 96, 100, 104, 108] : [88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108]);
     const base = up ? y0 + 34 : y0 + 12;
     for (let f = Math.ceil(a / minor) * minor; f <= b + 1e-9; f += minor) { const x = fx(band, f, W); const major = labels.some(L => Math.abs(L - f) < minor / 2); const len = major ? 10 : 5; out.push(`<line x1="${x}" x2="${x}" y1="${up ? base - len : base}" y2="${up ? base : base + len}" stroke="${col}" stroke-width="${major ? 1.4 : .8}"/>`); }
-    labels.forEach(L => { const x = fx(band, L, W); const lab = band === 'AM' ? String(L / 10) : String(L); out.push(`<text x="${x}" y="${up ? base - 14 : base + 26}" text-anchor="middle" font-family="Oswald" font-size="${narrow ? 12 : 14}" fill="${col}">${lab}</text>`); });
-    bandStations(band).forEach(S => { const x = fx(band, S.f, W); out.push(`<circle cx="${x}" cy="${base}" r="3" fill="${act && on ? '#b8341f' : col}"/>` + (narrow ? '' : `<text x="${x}" y="${up ? base + 16 : base - 8}" text-anchor="middle" font-family="Oswald" font-size="12" font-weight="600" fill="${act && on ? '#7a2414' : col}">${S.call}</text>`)); });
+    labels.forEach(L => { const x = fx(band, L, W); const lab = band === 'AM' ? String(L / 10) : String(L); out.push(`<text x="${x}" y="${up ? base - 14 : base + 26}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="${narrow ? 12 : 14}" fill="${col}">${lab}</text>`); });
+    bandStations(band).forEach(S => { const x = fx(band, S.f, W); out.push(`<circle cx="${x}" cy="${base}" r="3" fill="${act && on ? '#b8341f' : col}"/>` + (narrow ? '' : `<text x="${x}" y="${up ? base + 16 : base - 8}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="12" font-weight="600" fill="${act && on ? '#7a2414' : col}">${S.call}</text>`)); });
   };
   row('AM', 4, true); row('FM', mid + 2, false);
   out.push(`<line x1="${PAD}" x2="${W - PAD}" y1="${mid}" y2="${mid}" stroke="${dim}" stroke-width="1"/>`);

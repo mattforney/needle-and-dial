@@ -25,39 +25,60 @@ colors:
   trouble: "#ff9b7a"
 typography:
   nameplate:
-    fontFamily: "Limelight, Georgia, serif"
+    fontFamily: "Limelight, Newsreader, 'Newsreader Fallback', Georgia, serif"
     fontSize: "clamp(20px, 3.4vw, 34px)"
     fontWeight: 400
   headline:
-    fontFamily: "Oswald, sans-serif"
+    fontFamily: "Oswald, 'Oswald Fallback', 'Arial Narrow', sans-serif"
     fontSize: "clamp(24px, 3vw, 32px)"
     fontWeight: 500
     lineHeight: 1.05
   title:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(20px, 2.6vw, 28px)"
+    fontFamily: "Newsreader, 'Newsreader Fallback', Georgia, serif"
+    fontSize: "clamp(22px, 2.8vw, 30px)"
     fontWeight: 600
-    lineHeight: 1.15
+    lineHeight: 1.12
   call:
-    fontFamily: "Oswald, sans-serif"
+    fontFamily: "Oswald, 'Oswald Fallback', 'Arial Narrow', sans-serif"
     fontSize: "22px"
     fontWeight: 600
+  clock:
+    fontFamily: "Oswald, 'Oswald Fallback', 'Arial Narrow', sans-serif"
+    fontSize: "20px"
+    fontWeight: 400
+  list-call:
+    fontFamily: "Oswald, 'Oswald Fallback', 'Arial Narrow', sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
   body:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Newsreader, 'Newsreader Fallback', Georgia, serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.5
+  note:
+    fontFamily: "Newsreader, 'Newsreader Fallback', Georgia, serif"
     fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.55
-  label:
-    fontFamily: "Oswald, sans-serif"
-    fontSize: "13px"
+    lineHeight: 1.3
+  small:
+    fontFamily: "Newsreader, 'Newsreader Fallback', Georgia, serif"
+    fontSize: "15px"
     fontWeight: 400
   dial:
-    fontFamily: "Oswald, sans-serif"
+    fontFamily: "Oswald, 'Oswald Fallback', 'Arial Narrow', sans-serif"
     fontSize: "14px"
     fontWeight: 400
+  label:
+    fontFamily: "Oswald, 'Oswald Fallback', 'Arial Narrow', sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+  caption:
+    fontFamily: "Oswald, 'Oswald Fallback', 'Arial Narrow', sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
   print:
-    fontFamily: "Georgia, 'Times New Roman', serif"
-    fontSize: "15px"
+    fontFamily: "Newsreader, 'Newsreader Fallback', Georgia, serif"
+    fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.3
 rounded:
@@ -81,7 +102,7 @@ components:
     textColor: "#22160a"
     rounded: "{rounded.round}"
     size: "70px"
-    typography: "{typography.label}"
+    typography: "{typography.dial}"
   power-button-on:
     backgroundColor: "{colors.needle}"
     textColor: "#ffffff"
@@ -148,7 +169,7 @@ Density follows the object. The cabinet is crowded with controls, but each one i
 **Key Characteristics:**
 - Walnut, brass, amber glass, signal red and phosphor green on a warm near-black.
 - Light only from things that are lit in a real radio; off means dim.
-- Condensed gothic printing on the radio, a text face for reading, a serif on newsprint.
+- Condensed gothic printing on the radio and serif reading text, a newspaper's pairing.
 - State shown physically: keys travel, switches fill with brass, the needle sweeps.
 - Radio first and widest; printed matter below it.
 
@@ -189,27 +210,35 @@ Wood, brass and lit glass on a dark warm room, with two signal colors used only 
 
 ## Typography
 
-**Nameplate Font:** Limelight (with Georgia)
-**Printing Font:** Oswald (with the platform sans), a reworking of Alternate Gothic
-**Text Font:** Inter (with system-ui)
-**Print Font:** Georgia (with Times New Roman), on the Radio Log's newsprint
+**Nameplate Font:** Limelight, used once
+**Printing Font:** Oswald (a reworking of Alternate Gothic), with an Arial Narrow fallback sized to it
+**Reading Font:** Newsreader, with a Georgia fallback sized to it
 
-**Character:** the radio's printing is a condensed American gothic, like numerals screened onto dial glass and labels engraved under the knobs; the nameplate is a deco display face used once. Reading text sits in a neutral sans, and the newsprint in a serif.
+All three are served from beside the page (fonts/, SIL Open Font License); nothing loads from a font service. Newsreader is a variable font with an optical-size axis, so its 13px notes are sturdier and its 30px titles finer than one master would draw them.
+
+**Character:** a newspaper's pairing of a condensed American gothic and a text serif. The gothic is everything printed on the radio, screened onto the dial glass or engraved under the knobs, and the heads and call letters of printed matter. The serif is everything read: the program on the card, the notes, the Radio Log, How it works. Because Newsreader's x-height is small (0.43 em against Inter's 0.55), reading sizes run a step larger than a sans would need.
 
 ### Hierarchy
 - **Nameplate** (Limelight 400, clamp(20px, 3.4vw, 34px)): the grille badge only.
-- **Headline** (Oswald 500, clamp(24px, 3vw, 32px), 1.05): section heads: On the dial, Radio Log, How it works.
-- **Title** (Inter 600, clamp(20px, 2.6vw, 28px), 1.15, balanced): the program title on the card.
-- **Call** (Oswald 600, 22px on the card, 18px in station rows, 16px on preset keys): call letters.
-- **Body** (Inter 400, 16px, 1.55; 15 to 15.5px in notes and How it works): reading text.
-- **Label** (Oswald 400, 13px, Dusk Tan): engravings under controls (Tuning eye, Tuning, Volume, Band, Tone, Seek); the clock is Oswald at 20px.
-- **Dial** (Oswald 400, 14px numerals, 12px under 560px wide; 13px band letters; 12px 600 call letters): the printing on the dial glass, drawn in SVG.
-- **Print** (Georgia 15px, 1.3; hour heads 13px bold small capitals tracked 0.08em; tabular numerals for times): the Radio Log.
+- **Headline** (Oswald 500, clamp(24px, 3vw, 32px), 1.05, balanced): section heads: On the dial, Radio Log, How it works.
+- **Title** (Newsreader 600, clamp(22px, 2.8vw, 30px), 1.12, balanced, two lines at most): the program on the card.
+- **Call** (Oswald 600: 22px on the card, 20px on phones; 18px in station rows; 16px on preset keys; 14px in the Radio Log): call letters, wherever they appear.
+- **Body** (Newsreader 400, 17px, 1.5): How it works and other reading on the dark page.
+- **Note** (Newsreader 400, 16px): the card's program line, notes under headlines, station-row programs, Radio Log listings.
+- **Small** (Newsreader 400, 15px): the card's format line and links, the hint, the footer; 14px for the card's next-program line.
+- **Dial** (Oswald 400, 14px; 12px on dials under 560px): the dial's numerals and band letters (drawn in SVG), progress times, the kicker, switch lettering, the POWER legend.
+- **Label** (Oswald 400, 13px, Dusk Tan; 12px on phones): engravings under controls, the small labels over station-row slots.
+- **Caption** (Oswald 600, 12px): the station flag; a preset key's frequency.
+- **Print** (Newsreader 400, 16px, 1.3; hour heads in Oswald 500 14px capitals tracked 0.06em; call letters in Oswald 600): the Radio Log.
 
 ### Named Rules
-**The Printed-On-The-Radio Rule.** Anything printed on the receiver (dial numerals, band letters, call letters, control engravings, the clock) is Oswald. Reading text is never Oswald.
+**The Printed-On-The-Radio Rule.** Anything printed on the receiver (dial numerals, band letters, call letters, control engravings, the clock) is Oswald, and so are the heads and call letters of printed matter. Reading text is never Oswald.
+
+**The Two-Voices Rule.** The page speaks in two voices, gothic and serif, plus the nameplate. A third family needs a role neither can play.
 
 **The One-Nameplate Rule.** Limelight appears once, on the grille nameplate. It is never a heading.
+
+**The Straggler Rule.** Paragraphs and list items wrap with `text-wrap: pretty` and headings and titles with `balance`, so no line ends on a lone word ("Archive.", "checked.") where a wider column could avoid it.
 
 ## Layout
 
@@ -287,7 +316,7 @@ A newspaper radio column: a sheet of newsprint with day tabs and the station pic
 
 ### Do:
 - **Do** keep light physical: only the dial glass, needle, pilot lamp, magic eye and amber call letters glow (the Lit-Things Rule).
-- **Do** print everything on the receiver in Oswald and keep Limelight to the nameplate.
+- **Do** print everything on the receiver in Oswald, set everything read in Newsreader, and keep Limelight to the nameplate.
 - **Do** show state with travel and light: keys drop 4px, switches fill with brass, the needle sweeps, the dial lights over 0.8 s.
 - **Do** keep the cabinet first and full width, with bezels and panels nested at 26px and 12px.
 - **Do** carry the radio's materials, or printed matter in the Radio Log's manner, onto everything below the cabinet.

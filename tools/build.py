@@ -6,6 +6,7 @@ dist/catalog.json the catalog as it stands in catalog/, which the tools and chec
 dist/audio/announcements/  the stations' approved announcements (audio/announcements, from tools/voices),
                  listed on the page by station and kind with where each one's voice ends
 dist/audio/jingles/  the approved jingles (audio/jingles, from tools/jingles): legal IDs over a music bed
+dist/fonts/       the page's fonts (fonts/), self-hosted
 
 ND_NOW=2026-12-01T12:00Z overrides the build's idea of now, for testing week changes.
 --debug also writes dist/index-debug.html, with the event log on unless the address says
@@ -101,6 +102,9 @@ def announcements():
 
 
 shutil.rmtree(ROOT / 'dist' / 'audio', ignore_errors=True)
+# The page's fonts, served from beside it (fonts/: Limelight, Oswald and Newsreader under the SIL Open Font License).
+shutil.rmtree(ROOT / 'dist' / 'fonts', ignore_errors=True)
+shutil.copytree(ROOT / 'fonts', ROOT / 'dist' / 'fonts')
 ann = json.dumps(announcements(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 tpl = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
 assert all(tpl.count(k) == 1 for k in ('__CATALOG__', '__ANNOUNCE__', '__BUILD__', '__DEBUG__', '__PREVIEW__'))
