@@ -20,6 +20,12 @@ colors:
   paper: "#efe6d1"
   paper-ink: "#2a2018"
   paper-rule: "#cbbd9c"
+  paper-ink2: "#5d4e38"
+  card: "#ece0c2"
+  kraft: "#d4bf95"
+  kraft-ink: "#2e2214"
+  kraft-ink2: "#5a4428"
+  frame: "#8a6a3f"
   key: "#fbf0d6"
   key-ink: "#2c1d0e"
   trouble: "#ff9b7a"
@@ -197,7 +203,9 @@ Wood, brass and lit glass on a dark warm room, with two signal colors used only 
 - **Ash** (faint): the least important text: the footer, rights notes and the card's next-program line. It is the quietest text color that still reads at 4.5:1 on the lamplit top of the page; nothing on the dark page goes quieter.
 - **Walnut**, **Walnut Shadow** (walnut-d) and **Walnut Highlight** (walnut-l): the cabinet's veneer, always used together as a gradient lit from the middle, with fine grain over it.
 - **Cabinet Seam** (line): hairline outlines on dark rows.
-- **Newsprint** (paper), **Press Ink** (paper-ink) and **Column Rule** (paper-rule): the Radio Log's sheet, its type and its rules.
+- **Newsprint** (paper), **Press Ink** (paper-ink), **Second Ink** (paper-ink2) and **Column Rule** (paper-rule): the Radio Log's sheet, its type, its quieter type (times, lengths, ended programs) and its rules.
+- **Card Stock** (card) and **Printed Frame** (frame): the station guide card under On the dial, a shade dimmer than newsprint, with a fine brown rule printed 6px inside its edge. The station the radio is on is marked in red ink (#9c2a16) on a deeper tint (#e0cc9c).
+- **Kraft** (kraft), **Kraft Ink** (kraft-ink) and **Kraft Second Ink** (kraft-ink2): the label on the back of the set, which carries How it works, the credits and the fine print.
 - **Ivory Key** (key) and **Key Lettering** (key-ink): the preset key caps and what is printed on them. A key with no station saved looks the same, lettered lighter (#5a4428), like a blank station tab.
 - **Static Coral** (trouble): the technical-difficulties line on the program card.
 
@@ -250,7 +258,7 @@ The program card has one fixed height in every state (252px; 230px on phones), s
 
 At 860px and below the eye narrows to 96px and the controls drop to a full-width row of three columns under the card. At 600px and below the radio is laid out for the phone and fits the first screen at 360 by 740: the tagline takes the full width (the phone's status bar keeps the time, so the clock goes), the grille slims to 42px and the dial to 120px, the tuning eye becomes a 32px lamp beside the call letters on the card, knobs and the power button are 56px, and the six presets sit at the bottom, under the thumb.
 
-Below the cabinet, in order: a one-line hint, On the dial (a row per station: call column, now, next, later; three columns at 860px, one at 600px), the Radio Log (a newsprint sheet with day tabs and a station picker over 300px newspaper columns with column rules), How it works (two columns, one under 600px) and the footer. Sections are 34 to 38px apart.
+Below the cabinet, in order: a one-line hint (its keyboard half hidden on touch screens), then three pieces of printed matter lying on the dark table, each a different stock so they never blur together. On the dial is a **station guide card** (a row per station: call column, now, next, later; three columns at 860px, one at 600px). The **Radio Log** is a newspaper sheet with day tabs and a station picker over 300px newspaper columns with column rules. **How it works** is the **label on the back of the set**, kraft paper in two columns (the explanation and the jingle credits; the rights, station by station), and the page footer is that label's fine print, under the same printed frame. Section heads for the guide and the Radio Log sit on the dark page above their paper; the label carries its own title. Sections are 34 to 38px apart.
 
 **The Radio-First Rule.** The cabinet comes first and runs the full width. Nothing sits beside it, and only the one-line header sits above it.
 
@@ -309,8 +317,14 @@ A drawn magic-eye tube: a green fan around a dark cap that closes as the signal 
 ### The Program Card
 The radio's one modern liberty, kept in the radio's light: call letters in Filament Amber, the frequency and station name in ivory, the format in tan, a green kicker, the program title, a line about it, a progress bar from brass to amber with the elapsed and total time, and small links (the Archive item, Report) with the next program's time. The links are 22px lines with 44px hit areas.
 
+### The Station Guide
+On the dial, printed as the card that came with the set: card stock with a printed frame, an "AM band" and an "FM band" head in Oswald capitals over a 2px rule, and a row per station divided by hairline rules. Each row is one button: the call letters (Oswald 600, 18px) and frequency, the station's name and format in the serif, then what is on now and the next two programs, each under a small Oswald time. Hover tints the row; the station the radio is on gets a deeper tint and red call letters. Rows update their text in place every 15 s, so focus stays where it is.
+
+### The Back Label
+How it works, set on kraft paper as the label inside a radio's back: the title in Oswald, two paragraphs, the jingle credits (one line per station: the recording under its ID) and the rights, station by station, as ruled lists with call letters in Oswald. The page footer continues it as fine print below a hairline, inside one printed frame drawn round both.
+
 ### The Radio Log
-A newspaper radio column: a sheet of newsprint with day tabs and the station picker over a double rule, then hour sections in 300px columns with column rules, each hour under a small-capital head. Each listing is a time, call letters (dotted underline; pressing tunes the radio) and the program title (a link to its Archive item) with its length. The program on now sits on a darker paper tint and says "On now"; programs that have ended keep full ink in the secondary press ink (#5d4e38) and say "Ended". Focus rings on paper are press ink, not amber.
+A newspaper radio column: a sheet of newsprint with day tabs and the station picker over a double rule, then hour sections in 300px columns with column rules, each hour under a small-capital head. Each listing is a time, call letters (Oswald, dotted underline; pressing tunes the radio, and the button fills the listing's height, 44px or more) and the program title (a link to its Archive item) with its length. The program on now sits on a darker paper tint and says "On now"; programs that have ended keep full ink in the secondary press ink (#5d4e38) and say "Ended". Focus rings on paper are press ink, not amber.
 
 ## Do's and Don'ts
 
@@ -319,7 +333,7 @@ A newspaper radio column: a sheet of newsprint with day tabs and the station pic
 - **Do** print everything on the receiver in Oswald, set everything read in Newsreader, and keep Limelight to the nameplate.
 - **Do** show state with travel and light: keys drop 4px, switches fill with brass, the needle sweeps, the dial lights over 0.8 s.
 - **Do** keep the cabinet first and full width, with bezels and panels nested at 26px and 12px.
-- **Do** carry the radio's materials, or printed matter in the Radio Log's manner, onto everything below the cabinet.
+- **Do** carry the radio's materials, or printed matter, onto everything below the cabinet: each piece a different stock (card, newsprint, kraft) in ink, never lit.
 
 ### Don't:
 - **Don't** put generic dark app cards below the radio; that is where the 28 Nov critique found the spell breaking.

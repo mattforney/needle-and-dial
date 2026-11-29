@@ -23,7 +23,7 @@
 @font-face{font-family:'Newsreader Fallback';src:local('Georgia');size-adjust:89%;ascent-override:82.6%;descent-override:29.8%;line-gap-override:0%}
 @font-face{font-family:'Oswald Fallback';src:local('Arial Narrow'),local('ArialNarrow');size-adjust:97%;ascent-override:123%;descent-override:29.8%;line-gap-override:0%}
 :root{--serif:Newsreader,'Newsreader Fallback',Georgia,serif;--gothic:Oswald,'Oswald Fallback','Arial Narrow',sans-serif}
-:root{color-scheme:dark;--night:#0e0a08;--night2:#18110d;--ink:#f3e9d8;--muted:#b7a68c;--faint:#958774;--walnut:#4b2c17;--walnut-d:#26150a;--walnut-l:#734628;--brass:#d2aa60;--brass-d:#8a6630;--glass:#f7e5b8;--glass-hot:#ffd27a;--needle:#e2412b;--eye:#4cf28f;--line:#3a2a1f}
+:root{color-scheme:dark;--night:#0e0a08;--night2:#18110d;--ink:#f3e9d8;--muted:#b7a68c;--faint:#958774;--walnut:#4b2c17;--walnut-d:#26150a;--walnut-l:#734628;--brass:#d2aa60;--brass-d:#8a6630;--glass:#f7e5b8;--glass-hot:#ffd27a;--needle:#e2412b;--eye:#4cf28f;--line:#3a2a1f;--paper:#efe6d1;--paper-ink:#2a2018;--paper-ink2:#5d4e38;--paper-rule:#cbbd9c;--card:#ece0c2;--kraft:#d4bf95;--kraft-ink:#2e2214;--kraft-ink2:#5a4428;--frame:#8a6a3f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#2b1c12 0%,var(--night) 60%);color:var(--ink);font:17px/1.5 var(--serif);overflow-x:clip;min-height:100%}
 a{color:var(--brass)}a:hover{color:var(--glass-hot)}
@@ -111,21 +111,26 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .presets button[aria-pressed="true"]{transform:translateY(4px);box-shadow:0 1px 0 #8c7350,0 3px 6px rgba(0,0,0,.4);background:linear-gradient(#ffe7a6,#e9c574)}
 .hint{margin:12px 2px 0;color:var(--muted);font-size:15px;text-wrap:pretty}
 
-/* Radio log */
+/* Below the cabinet, printed matter on a dark table: the station guide card, the newspaper's Radio Log, and the
+   label on the back of the set. Ink on paper, never light; paper focus rings are ink too. */
 .log{margin-top:34px}
 .log h2,.about h2{font-family:var(--gothic);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
 .log .note{color:var(--muted);font-size:16px;margin:0 0 14px;text-wrap:pretty}
-.rows{display:grid;gap:8px}
-.row{display:grid;grid-template-columns:170px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--night2);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;text-align:left;border:0;width:100%}
-.row:hover{box-shadow:inset 0 0 0 1px var(--brass-d)}
-.row[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--brass);background:#21170f}
-.row .rc{font-family:var(--gothic)}.row .rc b{font-size:18px;color:var(--glass-hot);font-weight:600}.row .rc span{display:block;font-size:13px;color:var(--muted)}
-.slot small{display:block;font-family:var(--gothic);font-size:13px;color:var(--muted);white-space:nowrap}
+.guide{position:relative;background:var(--card);color:var(--paper-ink);border-radius:8px;padding:6px 22px 14px}
+.guide::before{content:"";position:absolute;inset:6px;border:1px solid var(--frame);border-radius:4px;pointer-events:none} /* the card's printed frame */
+.guide :focus-visible,.paper :focus-visible,.about :focus-visible,footer :focus-visible{outline-color:var(--paper-ink)}
+.rows{display:grid}
+.guide .band-h{font:500 14px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;color:var(--paper-ink2);margin:14px 0 0;padding:0 0 3px;border-bottom:2px solid var(--paper-ink)}
+.row{display:grid;grid-template-columns:190px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding:10px 8px;margin:0 -8px;width:calc(100% + 16px);border:0;border-bottom:1px solid var(--paper-rule);border-radius:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.row:hover{background:#e4d5b2}
+.row[aria-current="true"]{background:#e0cc9c}.row[aria-current="true"] .rc b{color:#9c2a16} /* the station the radio is on, marked in red ink */
+.row .rc{font:400 16px/1.3 var(--gothic)}.row .rc b{font-size:18px;font-weight:600}.row .rc span{display:block;margin-top:2px;font:15px/1.3 var(--serif);color:var(--paper-ink2)}
+.slot small{display:block;font:13px/1.4 var(--gothic);color:var(--paper-ink2);white-space:nowrap}
 .slot div{font-size:16px;line-height:1.3}
 .radiolog{margin-top:34px}
 .radiolog h2{font-family:var(--gothic);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
 .radiolog .note{color:var(--muted);font-size:16px;margin:0 0 14px;text-wrap:pretty}
-.paper{background:#efe6d1;color:#2a2018;border-radius:12px;padding:14px 18px 18px;font-family:var(--serif);box-shadow:inset 0 0 0 1px #cbbd9c}
+.paper{background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:14px 18px 18px;font-family:var(--serif);box-shadow:inset 0 0 0 1px #cbbd9c}
 .rl-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-bottom:3px double #2a2018;padding-bottom:10px;margin-bottom:10px}
 .rl-days{display:flex;flex-wrap:wrap;gap:6px}
 .rl-days button{font:inherit;font-size:15px;line-height:1.1;min-height:44px;padding:4px 10px;border:1px solid #8c7a5a;border-radius:6px;background:transparent;color:#2a2018;cursor:pointer;text-align:left}
@@ -139,7 +144,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .rl-hour ul{list-style:none;margin:0;padding:0}
 .rl-hour li{display:grid;grid-template-columns:3.3em 3.5em minmax(0,1fr);gap:0 6px;align-items:baseline;margin:0 -6px;padding:3px 6px;border-radius:3px;font-size:16px;line-height:1.3}
 .rl-hour time{font-variant-numeric:tabular-nums;color:#5d4e38}
-.rl-call{font:600 14px/1.3 var(--gothic);letter-spacing:.04em;border:0;background:none;color:#2a2018;padding:0;min-height:24px;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.rl-call{font:600 14px/1.3 var(--gothic);letter-spacing:.04em;border:0;background:none;color:#2a2018;padding:2px 0 0;margin:-3px 0;align-self:stretch;display:flex;align-items:flex-start;min-height:24px;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .rl-hour a{color:#2a2018;text-decoration:none}.rl-hour a:hover,.rl-hour a:focus-visible{text-decoration:underline}
 .rl-hour .rl-t{display:block;min-width:0}.rl-hour .rl-len{display:block;font-size:13px;color:#6b5b42}
 .rl-early{font:inherit;font-size:15px;min-height:44px;padding:4px 12px;margin:0 0 10px;border:1px solid #8c7a5a;border-radius:6px;background:transparent;color:#2a2018;cursor:pointer;column-span:all}
@@ -150,13 +155,18 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .paper :focus-visible{outline-color:#2a2018}
 .rl-music{font-size:15px;margin:0 0 10px;color:#4a3d2b;text-wrap:pretty}
 .rl-empty{color:#5d4e38}
-.band-h{font-family:var(--gothic);color:var(--muted);font-size:15px;margin:14px 2px 2px}
-.about{margin-top:38px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
-.about h2{grid-column:1/-1}
-.about p,.about li{color:#d9cbb4;font-size:17px;text-wrap:pretty}
-.about ul{padding-left:18px;margin:6px 0}
+.about{position:relative;margin-top:38px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 40px;padding:20px 28px 12px;border-radius:6px 6px 0 0;background:var(--kraft);color:var(--kraft-ink)}
+.about::before,footer::before{content:"";position:absolute;inset:7px 7px 0;border:1px solid var(--frame);border-bottom:0;border-radius:3px 3px 0 0;pointer-events:none} /* one printed frame round the label and its fine print */
+.about h2{grid-column:1/-1;color:var(--kraft-ink)}
+.about h3{font:500 15px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;margin:14px 0 4px}.about div>h3:first-child{margin-top:4px}
+.about p,.about li{font-size:17px;text-wrap:pretty}
+.about p{margin:0 0 12px}.about .fine{font-size:15px;margin:0 0 6px;color:var(--kraft-ink2)}
+.about a{color:var(--kraft-ink);text-decoration-thickness:1px;text-underline-offset:3px}.about a:hover{color:#000}
+.credits{list-style:none;margin:0;padding:0}.credits li{padding:5px 0;border-top:1px solid #b69f74;font-size:16px;line-height:1.4}
+.credits b{font:600 15px/1.4 var(--gothic);letter-spacing:.03em}
 kbd{font-family:var(--gothic);font-size:13px;padding:1px 6px;border-radius:5px;background:#2c2016;box-shadow:inset 0 0 0 1px var(--brass-d)}
-footer{margin-top:34px;color:var(--faint);font-size:15px;text-wrap:pretty}
+footer{position:relative;margin-top:0;padding:12px 28px 22px;border-radius:0 0 6px 6px;background:var(--kraft);color:var(--kraft-ink2);font-size:15px;line-height:1.45;text-wrap:pretty}
+footer::before{inset:0 7px 7px;border:1px solid var(--frame);border-top:1px solid #b69f74;border-radius:0 0 3px 3px}
 .dbg{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:38vh;display:flex;flex-direction:column;background:rgba(8,6,4,.96);box-shadow:0 -1px 0 var(--brass-d);font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe9d6}
 .dbg[hidden]{display:none}
 .dbg-h{display:flex;gap:8px;align-items:center;padding:6px 10px;font-family:var(--gothic);font-size:13px;color:var(--muted)}
@@ -173,7 +183,7 @@ footer{margin-top:34px;color:var(--faint);font-size:15px;text-wrap:pretty}
 .dbg-h button{border:0;border-radius:6px;min-height:30px;padding:4px 12px;background:#3a2615;color:var(--ink);cursor:pointer}
 .dbg pre{margin:0;padding:0 10px 10px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 body.has-dbg .wrap{padding-bottom:42vh}
-@media(max-width:860px){.face{grid-template-columns:96px minmax(0,1fr)}.controls{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}.row{grid-template-columns:130px minmax(0,1fr) minmax(0,1fr)}.row .later{display:none}}
+@media(max-width:860px){.face{grid-template-columns:96px minmax(0,1fr)}.controls{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}.row{grid-template-columns:140px minmax(0,1fr) minmax(0,1fr)}.row .later{display:none}}
 /* Phones: the whole radio on the first screen, with nothing on it moving when it turns on. The tuning eye
    becomes a lamp beside the station's call letters, the dial flags the station under the needle, and the
    presets sit at the bottom, under the thumb. The phone's own status bar keeps the time. */
@@ -195,7 +205,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
   .knob,.power{width:56px;height:56px}.power{font-size:13px}.knob .ind{height:24px;margin-top:-24px}.lbl{font-size:12px}
   .sw button{padding:6px 7px;font-size:13px}.fine{gap:4px}
   .presets{gap:6px;margin-top:10px}.presets button b{font-size:15px}.presets button span{font-size:12px}
-  .row{grid-template-columns:1fr;gap:6px}.about{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:4px}.guide{padding:4px 16px 12px}.about{grid-template-columns:1fr;padding:18px 20px 10px}footer{padding:10px 20px 20px}
 }
 @media(max-width:380px){.sub{font-size:14px}}
 /* The smallest phones: six switch segments and two seek buttons share one row. */
@@ -250,7 +260,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
 <section class="log" aria-labelledby="logh">
   <h2 id="logh">On the dial</h2>
   <p class="note" id="lognote">Times are in your time zone. Choose a station to tune in.</p>
-  <div class="rows" id="rows"></div>
+  <div class="guide"><div class="rows" id="rows"></div></div>
 </section>
 
 <section class="radiolog" aria-labelledby="rlh">
@@ -265,15 +275,18 @@ body.has-dbg .wrap{padding-bottom:42vh}
   </div>
 </section>
 
-<section class="about">
-  <h2>How it works</h2>
+<section class="about" aria-labelledby="abouth">
+  <h2 id="abouth">How it works</h2>
   <div>
     <p>Every station runs on a fixed weekly schedule that your browser computes from the same starting moment, so anyone tuned to a station hears the same program at the same second. Dramas start on the hour or half hour; station IDs, vintage commercials and musical interludes fill the gaps, the way a real station hit its marks.</p>
     <p>The programs aren't hosted here: every one streams straight from the Internet Archive's servers, which is why the dial goes quiet if archive.org is down. Only the stations' announcements and jingles, made for this site, come from here. If you use this, <a href="https://archive.org/donate" target="_blank" rel="noopener">donate to the Archive</a>.</p>
+    <h3 id="jinglesh" hidden>Jingles</h3>
+    <p class="fine" id="jingleNote" hidden>Each station's jingle sets its ID over a public-domain recording:</p>
+    <ul class="credits" id="jingleList" aria-labelledby="jinglesh"></ul>
   </div>
   <div>
-    <p><b>Rights, station by station</b></p>
-    <ul id="rightsList"></ul>
+    <h3 id="rightsh">Rights, station by station</h3>
+    <ul class="credits" id="rightsList" aria-labelledby="rightsh"></ul>
   </div>
 </section>
 </main>
@@ -1313,7 +1326,7 @@ function render() {
 // On the dial: each station's row is a button that stays put while its text updates, so keyboard focus survives the refresh.
 function renderLog() {
   const now = nowS(), box = $('#rows');
-  if (!box.querySelector('.row')) box.innerHTML = ['AM', 'FM'].map((b) => `<div class="band-h">${b}</div>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}"></button>`).join('')).join('');
+  if (!box.querySelector('.row')) box.innerHTML = ['AM', 'FM'].map((b) => `<h3 class="band-h">${b} band</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}"></button>`).join('')).join('');
   for (const el of box.querySelectorAll('.row')) {
     const S = STATIONS.find((x) => x.key === el.dataset.key), cur = SCH.current(S, now), up = SCH.upcoming(S, now, 2);
     const nowTxt = S.type === 'music' ? progLabel(S, cur.seg.k === 'music' ? cur.seg : null) || 'Station break' : (cur.inProg ? progLabel(S, cur.head) : 'Between programs');
@@ -1353,8 +1366,10 @@ function updateRadioLog() {
   const now = nowS();
   for (const li of $('#rlBody').querySelectorAll('li')) { const at = +li.dataset.at, end = +li.dataset.end; li.classList.toggle('now', at <= now && now < end); li.classList.toggle('past', end <= now); if (at <= now && now < end) li.setAttribute('aria-current', 'time'); else li.removeAttribute('aria-current'); }
 }
-$('#rightsList').innerHTML = STATIONS.map(S => `<li><b>${S.call} ${esc(S.name)}:</b> ${esc(S.rights)}${S.note ? ' ' + esc(S.note) : ''}</li>`).join('') + '<li><b>Commercials:</b> from the Archive’s Old Time Radio Advertisements collection.</li>'
-  + (STATIONS.some((S) => ANN[S.key] && ANN[S.key].bed) ? `<li><b>Jingles:</b> station IDs over public-domain recordings: ${STATIONS.filter((S) => ANN[S.key] && ANN[S.key].bed).map((S) => `${S.call}, ${esc(ANN[S.key].bed)}`).join('; ')}.</li>` : '');
+$('#rightsList').innerHTML = STATIONS.map(S => `<li><b>${S.call} ${esc(S.name)}:</b> ${esc(S.rights)}${S.note ? ' ' + esc(S.note) : ''}</li>`).join('') + '<li><b>Commercials:</b> from the Archive’s Old Time Radio Advertisements collection.</li>';
+{ const beds = STATIONS.filter((S) => ANN[S.key] && ANN[S.key].bed); // the jingles' music, credited station by station
+  $('#jingleList').innerHTML = beds.map((S) => `<li><b>${S.call}:</b> ${esc(ANN[S.key].bed)}</li>`).join('');
+  $('#jinglesh').hidden = $('#jingleNote').hidden = !beds.length; }
 
 /* ---------- Events ---------- */
 $('#power').addEventListener('click', () => power());
