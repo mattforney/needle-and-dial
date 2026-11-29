@@ -1462,6 +1462,30 @@ async function selftest() {
     const raw = await thump(false), faded = await thump(true);
     add(raw > -5 && faded < -20, 'the fade takes out the thump where a recording off zero starts and stops', `${raw.toFixed(1)} dBFS without the fade, ${faded.toFixed(1)} with it`, 'under -20 dBFS with the fade');
   }
+  // Station breaks in the stations' recorded voices, readied as the page readies them, by this browser's own
+  // decoder: a legal ID with the chime after it, and every jingle within the shortest break it should fit
+  // (8 s, a station of shows' top of the hour until 7 Dec). A decoder that left an MP3's padding on would
+  // lengthen a jingle, and one too long for its break would play straight from its file instead.
+  if (STATIONS.some((S) => ANN[S.key])) {
+    const ready = (S, c, room) => new Promise((ok) => { const e = annPrep(S, c, room), t0 = performance.now(); (function poll() { if (e.ready || e.failed || performance.now() - t0 > 20000) ok(e); else setTimeout(poll, 50); })(); });
+    const LS = STATIONS.find((S) => ((ANN[S.key] || {}).legal || []).length), lc = LS && ANN[LS.key].legal[0];
+    if (lc) {
+      const e = await ready(LS, lc, ID);
+      add(e.ready && e.chime && e.used <= ID + 0.05, 'a recorded legal ID readies, with the chime after it', e.ready ? `${LS.call} ${lc.id}: ${e.used.toFixed(2)} s of a ${ID} s break, ${e.chime ? 'the chime after the voice' : 'no chime'}` : `${LS.call} ${lc.id}: not ready`, `ready, the chime after the voice, within ${ID} s`);
+    }
+    let n = 0, over = 0, tight = null; const bad = [];
+    for (const S of STATIONS) for (const j of ((ANN[S.key] || {}).top || []).filter((x) => x.jingle)) {
+      const room = [8, ID].find((r) => annFits(j, r));
+      if (!room) continue;
+      const e = await ready(S, j, room); n++;
+      if (!e.ready) { bad.push(`${S.call} ${j.id} not ready`); continue; }
+      over = Math.max(over, e.used - j.end);
+      const spare = room + 0.05 - e.used;
+      if (!tight || spare < tight.spare) tight = { spare, what: `${S.call} ${j.id} in ${room} s` };
+      if (spare < 0 || e.chime) bad.push(`${S.call} ${j.id}: ${e.used.toFixed(3)} s in ${room} s${e.chime ? ', with the chime' : ''}`);
+    }
+    if (n) add(!bad.length, 'every jingle readies whole within its shortest break, with no chime', bad.length ? bad.join('; ') : `${n} jingles, decoding added ${Math.round(over * 1000)} ms at most; the tightest, ${tight.what}, has ${tight.spare.toFixed(3)} s to spare`, 'each ready, within its break');
+  }
   return { checks: out };
 }
 function runSelftest() {

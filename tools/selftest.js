@@ -10,10 +10,15 @@ const html = fs.readFileSync(file, 'utf8');
   const browser = await pw[engine].launch(), ctx = await browser.newContext();
   await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
   await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
+  // the stations' recordings (audio/announcements, audio/jingles), from the build beside the page
+  await ctx.route('http://nd.test/audio/**', (r) => {
+    const f = path.join(path.dirname(file), decodeURIComponent(new URL(r.request().url()).pathname));
+    return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'audio/mpeg', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
+  });
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('http://nd.test/?selftest=1');
-  await page.waitForSelector('#selftest li, #stRun:has-text("could not run")', { timeout: 60000 });
+  await page.waitForSelector('#selftest li, #stRun:has-text("could not run")', { timeout: 120000 });
   const lines = await page.$$eval('#selftest li', (x) => x.map((l) => l.textContent.replace(/^(PASS|FAIL)/, '$1  ')));
   console.log(`${engine} ${browser.version()}: ${await page.textContent('#stRun')}`);
   for (const l of lines) console.log('  ' + l);

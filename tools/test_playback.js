@@ -604,9 +604,14 @@ async function limiterSettings(browser) {
   const ctx = await browser.newContext();
   await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
   await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: HTML }));
+  await ctx.route('http://nd.test/audio/**', (r) => {
+    const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
+    return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'audio/mpeg', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
+  });
   const page = await ctx.newPage();
   await page.goto('http://nd.test/');
-  // The page's own self-test (?selftest=1 shows it): the limiter, the high-pass and the fade, rendered offline.
+  // The page's own self-test (?selftest=1 shows it): the limiter, the high-pass and the fade, rendered offline,
+  // and station breaks readied from the stations' recordings by the browser's decoder.
   const r = await page.evaluate(() => window.SKY.selftest());
   await ctx.close();
   const problems = r.checks.filter((c) => !c.ok).map((c) => `${c.name}: ${c.value} (wanted ${c.want})`);
