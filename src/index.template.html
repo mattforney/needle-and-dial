@@ -152,7 +152,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .rl-days{display:flex;flex-wrap:wrap;gap:6px}
 .rl-days button{font:inherit;font-size:15px;line-height:1.1;min-height:44px;padding:4px 10px;border:1px solid var(--paper-line);border-radius:6px;background:transparent;color:var(--paper-ink);cursor:pointer;text-align:left}
 .rl-days button small{display:block;font-size:13px;color:var(--paper-ink2)}
-.rl-days button:hover,.rl-early:hover{background:var(--paper-tint)}.rl-days button[aria-pressed="true"]{background:var(--paper-ink);color:var(--paper);border-color:var(--paper-ink)}.rl-days button[aria-pressed="true"] small{color:var(--paper-rule)}
+.rl-days button:hover,.rl-fold:hover{background:var(--paper-tint)}.rl-days button[aria-pressed="true"]{background:var(--paper-ink);color:var(--paper);border-color:var(--paper-ink)}.rl-days button[aria-pressed="true"] small{color:var(--paper-rule)}
 .rl-pick{font-size:15px;display:flex;gap:8px;align-items:center}
 .rl-pick select{font:inherit;font-size:16px;min-height:44px;padding:4px 8px;border:1px solid var(--paper-line);border-radius:6px;background:var(--paper-hi);color:var(--paper-ink)}
 .rl-body{column-width:300px;column-gap:28px;column-rule:1px solid var(--paper-rule)}
@@ -164,7 +164,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .rl-call{font:600 14px/1.3 var(--gothic);letter-spacing:.04em;border:0;background:none;color:var(--paper-ink);padding:2px 0 0;margin:-3px 0;align-self:stretch;display:flex;align-items:flex-start;min-height:44px;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .rl-hour a{color:var(--paper-ink);text-decoration:none}.rl-hour a:hover,.rl-hour a:focus-visible{text-decoration:underline}
 .rl-hour .rl-t{display:block;min-width:0}.rl-hour .rl-len{display:block;font-size:13px;color:var(--paper-ink3)}
-.rl-early{font:inherit;font-size:15px;min-height:44px;padding:4px 12px;margin:0 0 10px;border:1px solid var(--paper-line);border-radius:6px;background:transparent;color:var(--paper-ink);cursor:pointer;column-span:all}
+.rl-fold{font:inherit;font-size:15px;min-height:44px;padding:4px 12px;margin:0 0 10px;border:1px solid var(--paper-line);border-radius:6px;background:transparent;color:var(--paper-ink);cursor:pointer;column-span:all}
 .rl-hour li.past,.rl-hour li.past time,.rl-hour li.past a,.rl-hour li.past .rl-call,.rl-hour li.past .rl-len{color:var(--paper-ink2)}
 .rl-hour li.past .rl-len::before{content:'Ended · '}
 .rl-hour li.now{background:var(--paper-tint)}
@@ -1424,7 +1424,8 @@ function renderLog() {
 }
 function markRow() { for (const el of document.querySelectorAll('#rows .row')) el.setAttribute('aria-current', String(!!TUNED && el.dataset.key === TUNED.key)); markRow.k = TUNED; }
 /* ---------- Radio Log: the week ahead, by day and hour, like a newspaper's radio column ---------- */
-const RL = { day: 0, key: '', today: 0, early: false };
+const RL = { day: 0, key: '', today: 0, early: false, later: false, turn: Infinity };
+const LOG_SOON = 40; // Today shows about this many listings from now on before folding the rest of the day away
 function dayStart(k) { const d = new Date(nowS() * 1000); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + k); return d.getTime() / 1000; }
 function renderRadioLog() {
   RL.today = dayStart(0);
@@ -1437,16 +1438,23 @@ function renderRadioLog() {
   for (const u of shows) { const h = new Date(u.at * 1000).getHours(); if (!hours.has(h)) hours.set(h, []); hours.get(h).push(u); }
   const music = sel ? '' : `<p class="rl-music">Records around the clock on ${STATIONS.filter((S) => S.type === 'music').map((S) => `<b>${S.call} ${esc(S.fLabel)}</b>, ${esc(S.name)} (${esc(S.fmt.charAt(0).toLowerCase() + S.fmt.slice(1))})`).join(' and ')}; choose one above for its playlist.</p>`;
   const item = (u) => `<li data-at="${u.at}" data-end="${u.end}"><time datetime="${new Date(u.at * 1000).toISOString()}">${fmtTime(u.at).replace(/\s?[AP]M$/i, '')}</time><button type="button" class="rl-call" data-tune="${u.S.key}" aria-label="Tune to ${u.S.call} ${esc(u.S.fLabel)}">${u.S.call}</button><span class="rl-t"><a href="${details(u.seg.id)}" target="_blank" rel="noopener">${esc(progLabel(u.S, u.seg))}</a><span class="rl-len">${Math.max(1, Math.round((u.end - u.at) / 60))} min</span></span></li>`;
-  // Today starts at what's on now; the hours already over fold away behind a button.
-  const now = nowS(), groups = [...hours].map(([h, list]) => ({ list, over: RL.day === 0 && list.every((u) => u.end <= now) }));
-  const over = groups.filter((g) => g.over), hourOf = (u) => new Date(u.at * 1000).toLocaleTimeString([], { hour: 'numeric' });
-  const early = over.length ? `<button type="button" class="rl-early" aria-expanded="${RL.early}">${RL.early ? 'Hide' : 'Show'} earlier today (${hourOf(over[0].list[0])} to ${hourOf(over[over.length - 1].list[0])})</button>` : '';
-  $('#rlBody').innerHTML = music + early + (groups.map((g) => `<section class="rl-hour"${g.over && !RL.early ? ' hidden' : ''}><h3>${hourOf(g.list[0])}</h3><ul>${g.list.map(item).join('')}</ul></section>`).join('') || '<p class="rl-empty">Nothing listed.</p>');
+  // Today starts at what's on now: the hours already over fold away behind one button, and once about forty listings
+  // are showing, the rest of the day folds behind another (a whole day is some 360 listings, two tab stops each).
+  const now = nowS(), groups = [...hours].map(([h, list]) => ({ list, over: RL.day === 0 && list.every((u) => u.end <= now), later: false }));
+  let shown = 0;
+  if (RL.day === 0) for (const g of groups) if (!g.over) { g.later = shown >= LOG_SOON; shown += g.list.length; }
+  const first = groups.find((g) => !g.over);
+  RL.turn = RL.day === 0 && first ? Math.max(...first.list.map((u) => u.end)) : Infinity; // when the folds move on
+  const over = groups.filter((g) => g.over), later = groups.filter((g) => g.later), hourOf = (u) => new Date(u.at * 1000).toLocaleTimeString([], { hour: 'numeric' });
+  const fold = (k, word, gs) => gs.length ? `<button type="button" class="rl-fold rl-${k}" aria-expanded="${RL[k]}">${RL[k] ? 'Hide' : 'Show'} ${word} today (${hourOf(gs[0].list[0])} to ${hourOf(gs[gs.length - 1].list[0])})</button>` : '';
+  const sec = (g) => `<section class="rl-hour"${(g.over && !RL.early) || (g.later && !RL.later) ? ' hidden' : ''}><h3>${hourOf(g.list[0])}</h3><ul>${g.list.map(item).join('')}</ul></section>`;
+  $('#rlBody').innerHTML = music + (groups.length ? fold('early', 'earlier', over) + groups.filter((g) => !g.later).map(sec).join('') + fold('later', 'later', later) + later.map(sec).join('') : '<p class="rl-empty">Nothing listed.</p>');
   updateRadioLog();
 }
 // Marks what's over and what's on now, without redrawing (so keyboard focus stays put).
 function updateRadioLog() {
   if (dayStart(0) !== RL.today) return renderRadioLog(); // past midnight: Today is a new day
+  if (nowS() >= RL.turn && !document.querySelector('.radiolog').contains(document.activeElement)) return renderRadioLog(); // an hour is over
   const now = nowS();
   for (const li of $('#rlBody').querySelectorAll('li')) { const at = +li.dataset.at, end = +li.dataset.end; li.classList.toggle('now', at <= now && now < end); li.classList.toggle('past', end <= now); if (at <= now && now < end) li.setAttribute('aria-current', 'time'); else li.removeAttribute('aria-current'); }
 }
@@ -1472,9 +1480,9 @@ $('#presets').addEventListener('contextmenu', (e) => { if (e.target.closest('but
 // The click that ends a hold doesn't tune; any other does. A hold re-draws the keys, so that click may land on the bank
 // rather than a key, or (after a long touch) never come: the flag lasts 1.5 s, so it can't swallow a later press.
 $('#presets').addEventListener('click', (e) => { const b = e.target.closest('button[data-slot]'), held = HOLD.saved && performance.now() - HOLD.at < 1500; HOLD.saved = false; if (!b || held) return; pressPreset(+b.dataset.slot); });
-$('#rlDays').addEventListener('click', (e) => { const b = e.target.closest('button[data-day]'); if (!b) return; RL.day = +b.dataset.day; RL.early = false; renderRadioLog(); $(`#rlDays button[data-day="${RL.day}"]`).focus(); });
+$('#rlDays').addEventListener('click', (e) => { const b = e.target.closest('button[data-day]'); if (!b) return; RL.day = +b.dataset.day; RL.early = RL.later = false; renderRadioLog(); $(`#rlDays button[data-day="${RL.day}"]`).focus(); });
 $('#rlStation').addEventListener('change', (e) => { RL.key = e.target.value; renderRadioLog(); });
-$('#rlBody').addEventListener('click', (e) => { if (e.target.closest('.rl-early')) { RL.early = !RL.early; renderRadioLog(); $('#rlBody .rl-early').focus(); return; } const b = e.target.closest('.rl-call'); if (!b) return; const S = STATIONS.find((x) => x.key === b.dataset.tune); if (!R.on) power(true); sweepTo(S.band, S.f, S.band === R.band ? 700 : 1); $('#radio').scrollIntoView({ behavior: CALM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#rlBody').addEventListener('click', (e) => { const f = e.target.closest('.rl-fold'); if (f) { const k = f.classList.contains('rl-later') ? 'later' : 'early'; RL[k] = !RL[k]; renderRadioLog(); $('#rlBody .rl-' + k).focus(); return; } const b = e.target.closest('.rl-call'); if (!b) return; const S = STATIONS.find((x) => x.key === b.dataset.tune); if (!R.on) power(true); sweepTo(S.band, S.f, S.band === R.band ? 700 : 1); $('#radio').scrollIntoView({ behavior: CALM.matches ? 'auto' : 'smooth', block: 'start' }); });
 // The Report link reports what's playing when it's pressed, not when the card was drawn.
 for (const ev of ['pointerdown', 'focusin', 'click']) $('#card').addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest('a.report'); if (a) a.href = reportURL(); }, true);
 $('#rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; const S = STATIONS.find(x => x.key === b.dataset.key); if (!R.on) power(true); sweepTo(S.band, S.f, S.band === R.band ? 700 : 1); $('#radio').scrollIntoView({ behavior: CALM.matches ? 'auto' : 'smooth', block: 'start' }); });

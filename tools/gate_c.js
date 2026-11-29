@@ -3,7 +3,8 @@
 // Keyboard: tabs through every stop from the top, checking that each shows a focus ring and that the ring stands
 // out from what is behind it (3:1, WCAG 1.4.11, measured on the pixels: the stop shot with and without focus);
 // then works the radio from the keyboard alone: power, presets, saving and undoing, the band, the dial, the knobs,
-// a station row, the Radio Log's day tabs and tune buttons.
+// a station row, the Radio Log's day tabs and tune buttons; and, in a time zone where it is morning, the fold that
+// keeps Today's Radio Log to about forty listings.
 // Screen reader: from Chrome's accessibility tree, every control's name, role, value and state; the landmarks and
 // headings; nothing focusable hidden from assistive technology; and what the page announces as it is used.
 //
@@ -42,9 +43,12 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail: ok ? '' : detail });
 
   // ---- Keyboard: every stop, its ring, and the ring's contrast with what is behind it.
-  const stops = [];
+  // The count depends on the hour (the Radio Log lists what is still to come today), so the walk goes until focus
+  // leaves the page or comes back to the first stop; the cap only stops a runaway.
+  const stops = [], CAP = 600;
+  let walked = false;
   await page.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
-  for (let i = 0; i < 160; i++) {
+  for (let i = 0; i < CAP; i++) {
     await page.keyboard.press('Tab');
     const st = await page.evaluate(() => {
       const e = document.activeElement; if (!e || e === document.body) return null;
@@ -52,7 +56,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       const name = e.getAttribute('aria-label') || (e.labels && e.labels[0] ? e.labels[0].textContent : '') || e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40);
       return { id: e.id || '', tag: e.tagName.toLowerCase(), role: e.getAttribute('role') || '', name, outline: cs.outlineStyle, width: parseFloat(cs.outlineWidth), offset: parseFloat(cs.outlineOffset) || 0, rect: [r.left, r.top, r.width, r.height], key: e.tagName + (e.id || '') + name };
     });
-    if (!st || (stops.length && st.key === stops[0].key)) break;
+    if (!st || (stops.length && st.key === stops[0].key)) { walked = true; break; }
     if (PNG && st.outline !== 'none' && st.width > 0) {
       const pad = Math.ceil(st.width + Math.max(0, st.offset) + 2), [x, y, w, h] = st.rect;
       const clip = { x: Math.max(0, x - pad), y: Math.max(0, y - pad), width: Math.min(1440, w + 2 * pad), height: h + 2 * pad };
@@ -70,14 +74,15 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     stops.push(st);
   }
   const noRing = stops.filter((s) => s.outline === 'none' || !(s.width > 0));
-  check(`every one of ${stops.length} tab stops shows a focus ring`, stops.length > 30 && !noRing.length, noRing.map((s) => s.tag + ' ' + s.name).join('; '));
+  check(`every one of ${stops.length} tab stops shows a focus ring`, walked && stops.length > 30 && !noRing.length, walked ? noRing.map((s) => s.tag + ' ' + s.name).join('; ') : `still going after ${CAP} stops`);
   const faint = stops.filter((s) => s.ring != null && s.ring < 3);
   check(`focus rings stand out 3:1 from what is behind them (${stops.filter((s) => s.ring != null).length} measured in view)`, !faint.length, faint.map((s) => `${s.tag} “${s.name}” ${s.ring.toFixed(1)}:1`).join('; '));
   const order = stops.map((s) => s.id).filter(Boolean);
   check('the radio comes first in the tab order: dial, power, knobs, band, tone, seek', order.slice(0, 10).join(',') === 'dial,power,tuneKnob,volKnob,bAM,bFM,tHi,tAm,seekDn,seekUp', order.slice(0, 10).join(','));
-  // Back from the twelfth stop to the first with Shift+Tab, through the same stops in reverse.
-  await page.evaluate(() => document.activeElement && document.activeElement.blur());
-  for (let i = 0; i < 12; i++) await page.keyboard.press('Tab');
+  // Back from the twelfth stop to the first with Shift+Tab, through the same stops in reverse. It starts on the first
+  // stop itself: after a blur, Chrome carries on tabbing from wherever the walk above left off.
+  if (stops[0] && stops[0].id) await page.focus('#' + stops[0].id);
+  for (let i = 0; i < 11; i++) await page.keyboard.press('Tab');
   const back = [];
   for (let i = 0; i < 11; i++) { await page.keyboard.press('Shift+Tab'); back.push(await page.evaluate(() => { const e = document.activeElement; return e.tagName + (e.id || '') + (e.getAttribute('aria-label') || e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)); })); }
   const fwd = stops.slice(0, 11).map((s) => s.key).reverse();
@@ -146,6 +151,27 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   const hiddenFocusable = await page.evaluate(() => [...document.querySelectorAll('[aria-hidden="true"]')].flatMap((h) => [h, ...h.querySelectorAll('*')]).filter((e) => e.matches('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')).length);
   check('nothing focusable is hidden from assistive technology', !hiddenFocusable, hiddenFocusable + ' elements');
   check('no script errors along the way', !errors.length, errors.join(' | '));
+
+  // ---- Morning: Today's Radio Log shows about forty listings, then folds the rest of the day behind one button,
+  // so a keyboard doesn't face some 700 stops. Run in a time zone where it is 7 AM now, whatever the hour here.
+  {
+    const off = ((7 - new Date().getUTCHours()) % 24 + 24) % 24, z = off > 12 ? off - 24 : off;
+    const mctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: z ? `Etc/GMT${z > 0 ? '-' : '+'}${Math.abs(z)}` : 'UTC' });
+    await mctx.route(/archive\.org/, (r) => r.fulfill({ status: 200, body: '{}' }));
+    const mp = await mctx.newPage(), merr = [];
+    mp.on('pageerror', (e) => merr.push(String(e)));
+    await mp.goto(base); await sleep(600);
+    const log = () => mp.evaluate(() => { const b = document.querySelector('#rlBody .rl-later');
+      return { hour: new Date().getHours(), btn: b ? b.textContent : '', open: b && b.getAttribute('aria-expanded'), focused: !!b && document.activeElement === b,
+        shown: [...document.querySelectorAll('#rlBody li')].filter((li) => li.getClientRects().length).length, all: document.querySelectorAll('#rlBody li').length }; });
+    const a = await log();
+    check('in the morning, Today\'s Radio Log shows about forty listings and folds the rest of the day', (a.hour === 7 || a.hour === 8) && /^Show later today \(\d+ [AP]M to 11 PM\)$/.test(a.btn) && a.open === 'false' && a.shown >= 30 && a.shown <= 80 && a.all > 200, JSON.stringify(a));
+    await mp.focus('#rlBody .rl-later'); await mp.keyboard.press('Enter'); await sleep(200);
+    const b = await log();
+    check('Enter on "Show later today" shows the whole day and keeps focus on the button', b.open === 'true' && b.focused && /^Hide later today/.test(b.btn) && b.shown > 200, JSON.stringify(b));
+    check('no script errors in the morning', !merr.length, merr.join(' | '));
+    await mctx.close();
+  }
 
   await browser.close(); server.close();
   let fail = 0;

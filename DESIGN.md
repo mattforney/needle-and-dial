@@ -361,7 +361,7 @@ Tactile and literal: every button on the cabinet is a part of the radio.
 - **Radio Log station picker:** a native select on paper: 1px rule outline, 6px corners, a lighter paper fill.
 
 ### Navigation
-- **Radio Log day tabs:** outlined paper buttons, 44px tall, the day over its date in small type; the chosen day inverts to Press Ink on Newsprint. Today opens at what is on now, with the hours already over folded behind a "Show earlier today" button.
+- **Radio Log day tabs:** outlined paper buttons, 44px tall, the day over its date in small type; the chosen day inverts to Press Ink on Newsprint. Today opens at what is on now: the hours already over fold behind a "Show earlier today" button, and after about forty listings the rest of the day folds behind "Show later today", so a morning visit isn't a 700-stop list. Both are the same outlined paper button, and the folds move on as the hours pass (never while focus is inside the log).
 
 ### The Dial (signature)
 Lit glass behind a brass bezel with two printed scales, AM above and FM below a centre rule. The active band prints darker; station positions are dots, labelled with call letters where the dial is wider than 560px. A red needle with a dark cap rides over both scales. Drag anywhere on the glass; arrow keys nudge it (Shift for ten steps); on release it settles onto a strong nearby station, and seeks and presets sweep it over 0.5 to 1.6 s.
