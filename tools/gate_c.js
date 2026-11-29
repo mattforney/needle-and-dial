@@ -1,0 +1,155 @@
+// Gate C's keyboard and screen-reader check, on the built page in headless Chrome.
+//
+// Keyboard: tabs through every stop from the top, checking that each shows a focus ring and that the ring stands
+// out from what is behind it (3:1, WCAG 1.4.11, measured on the pixels: the stop shot with and without focus);
+// then works the radio from the keyboard alone: power, presets, saving and undoing, the band, the dial, the knobs,
+// a station row, the Radio Log's day tabs and tune buttons.
+// Screen reader: from Chrome's accessibility tree, every control's name, role, value and state; the landmarks and
+// headings; nothing focusable hidden from assistive technology; and what the page announces as it is used.
+//
+//   node tools/gate_c.js [path/to/index.html]     (default dist/index.html; build first with tools/build.py)
+//
+// Archive audio is answered with silence, so it runs offline. Needs Chrome (CHROME_PATH, or /usr/bin/google-chrome)
+// and playwright-core. It prints each check and exits 1 if any fails.
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+let pw;
+try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
+let PNG;
+try { ({ PNG } = require('pngjs')); } catch (e) { PNG = null; }
+
+const htmlPath = process.argv[2] || path.join(__dirname, '..', 'dist', 'index.html');
+const root = path.dirname(htmlPath);
+const lum = (r, g, b) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// A second of silence, for every recording the page asks the Archive for.
+const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); return b; })();
+
+(async () => {
+  const types = { '.html': 'text/html', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.json': 'application/json' };
+  const server = http.createServer((req, res) => { const f = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname === '/' ? '/' + path.basename(htmlPath) : new URL(req.url, 'http://x').pathname)); if (!f.startsWith(root) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res); }).listen(0);
+  const base = `http://localhost:${server.address().port}/`;
+  const browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.route(/archive\.org\/metadata/, (r) => r.fulfill({ status: 200, body: '{}' }));
+  await ctx.route(/archive\.org\/download/, (r) => r.fulfill({ status: 200, contentType: 'audio/wav', body: SILENCE }));
+  const page = await ctx.newPage(), errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(base); await page.evaluate(() => document.fonts.ready); await sleep(600);
+  const results = [];
+  const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail: ok ? '' : detail });
+
+  // ---- Keyboard: every stop, its ring, and the ring's contrast with what is behind it.
+  const stops = [];
+  await page.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
+  for (let i = 0; i < 160; i++) {
+    await page.keyboard.press('Tab');
+    const st = await page.evaluate(() => {
+      const e = document.activeElement; if (!e || e === document.body) return null;
+      const cs = getComputedStyle(e), r = e.getBoundingClientRect();
+      const name = e.getAttribute('aria-label') || (e.labels && e.labels[0] ? e.labels[0].textContent : '') || e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40);
+      return { id: e.id || '', tag: e.tagName.toLowerCase(), role: e.getAttribute('role') || '', name, outline: cs.outlineStyle, width: parseFloat(cs.outlineWidth), offset: parseFloat(cs.outlineOffset) || 0, rect: [r.left, r.top, r.width, r.height], key: e.tagName + (e.id || '') + name };
+    });
+    if (!st || (stops.length && st.key === stops[0].key)) break;
+    if (PNG && st.outline !== 'none' && st.width > 0) {
+      const pad = Math.ceil(st.width + Math.max(0, st.offset) + 2), [x, y, w, h] = st.rect;
+      const clip = { x: Math.max(0, x - pad), y: Math.max(0, y - pad), width: Math.min(1440, w + 2 * pad), height: h + 2 * pad };
+      if (clip.y >= 0 && clip.y + clip.height <= 900 && clip.width > 0) {
+        const on = PNG.sync.read(await page.screenshot({ clip }));
+        await page.evaluate(() => { const e = document.activeElement; e.dataset.gc = '1'; }); await page.addStyleTag({ content: '[data-gc]{outline-color:transparent!important}' });
+        const off = PNG.sync.read(await page.screenshot({ clip }));
+        await page.evaluate(() => { const e = document.querySelector('[data-gc]'); if (e) delete e.dataset.gc; [...document.querySelectorAll('style')].pop().remove(); });
+        const rs = [];
+        for (let k = 0; k < on.data.length; k += 4) { const a = [on.data[k], on.data[k + 1], on.data[k + 2]], b = [off.data[k], off.data[k + 1], off.data[k + 2]]; if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) > 60) rs.push(ratio(lum(...a), lum(...b))); }
+        rs.sort((p, q) => p - q);
+        st.ring = rs.length ? rs[Math.floor(rs.length / 2)] : null;
+      }
+    }
+    stops.push(st);
+  }
+  const noRing = stops.filter((s) => s.outline === 'none' || !(s.width > 0));
+  check(`every one of ${stops.length} tab stops shows a focus ring`, stops.length > 30 && !noRing.length, noRing.map((s) => s.tag + ' ' + s.name).join('; '));
+  const faint = stops.filter((s) => s.ring != null && s.ring < 3);
+  check(`focus rings stand out 3:1 from what is behind them (${stops.filter((s) => s.ring != null).length} measured in view)`, !faint.length, faint.map((s) => `${s.tag} “${s.name}” ${s.ring.toFixed(1)}:1`).join('; '));
+  const order = stops.map((s) => s.id).filter(Boolean);
+  check('the radio comes first in the tab order: dial, power, knobs, band, tone, seek', order.slice(0, 10).join(',') === 'dial,power,tuneKnob,volKnob,bAM,bFM,tHi,tAm,seekDn,seekUp', order.slice(0, 10).join(','));
+  // Back from the twelfth stop to the first with Shift+Tab, through the same stops in reverse.
+  await page.evaluate(() => document.activeElement && document.activeElement.blur());
+  for (let i = 0; i < 12; i++) await page.keyboard.press('Tab');
+  const back = [];
+  for (let i = 0; i < 11; i++) { await page.keyboard.press('Shift+Tab'); back.push(await page.evaluate(() => { const e = document.activeElement; return e.tagName + (e.id || '') + (e.getAttribute('aria-label') || e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)); })); }
+  const fwd = stops.slice(0, 11).map((s) => s.key).reverse();
+  check('Shift+Tab goes back through the same stops', back.join('|') === fwd.join('|'), back.slice(0, 4).join(' / '));
+
+  // ---- Keyboard: working the radio.
+  const val = (sel, a = 'aria-valuenow') => page.evaluate(([s, x]) => document.querySelector(s).getAttribute(x), [sel, a]);
+  const sr = () => page.evaluate(() => document.querySelector('#sr').textContent);
+  const tuned = () => page.evaluate(() => window.SKY.TUNED && window.SKY.TUNED.call);
+  const until = async (fn, ms = 4000) => { const t = Date.now(); for (;;) { const v = await fn(); if (v || Date.now() - t > ms) return v; await sleep(150); } };
+  await page.evaluate(() => { document.activeElement.blur(); });
+  await page.keyboard.press('Space');
+  check('Space turns the radio on', await until(() => page.evaluate(() => document.querySelector('#radio').dataset.on === 'true')), 'still off');
+  await page.keyboard.press('3');
+  const call3 = await page.evaluate(() => window.SKY.STATIONS.find((S) => S.key === 'rocket').call);
+  check('3 tunes the third preset', (await until(tuned, 5000)) === call3 || (await until(async () => (await tuned()) === call3, 4000)), 'tuned to ' + (await tuned()));
+  check('tuning from a key is announced with what is on', await until(async () => (await sr()).includes(call3), 3000), 'announced: ' + (await sr()));
+  const bank = () => page.evaluate(() => [...document.querySelectorAll('#presets button')].map((b) => b.querySelector('b').textContent));
+  const before = await bank();
+  await page.keyboard.press('Shift+Digit4'); await sleep(300);
+  check('Shift+4 saves the station to key 4, saying what it held', (await bank())[3] === call3 && (await sr()).includes(before[3]), `${(await bank())[3]} · ${await sr()}`);
+  const undoReach = await page.evaluate(() => !document.querySelector('.undo-box').hidden);
+  await page.keyboard.press('Control+z'); await sleep(300);
+  check('Ctrl+Z undoes it, and says so', undoReach && (await bank())[3] === before[3] && /again/.test(await sr()), `${(await bank())[3]} · ${await sr()}`);
+  await page.focus('#dial'); const d0 = +(await val('#dial'));
+  for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
+  check('arrow keys move the dial, and its value names the station', +(await val('#dial')) === d0 + 5 && /kilohertz AM/.test(await val('#dial', 'aria-valuetext')), `${d0} → ${await val('#dial')} · ${await val('#dial', 'aria-valuetext')}`);
+  await page.focus('#tuneKnob'); const k0 = +(await val('#tuneKnob'));
+  await page.keyboard.press('ArrowUp');
+  check('the tuning knob turns from the keyboard and gives the same value as the dial', +(await val('#tuneKnob')) === k0 + 1 && (await val('#tuneKnob', 'aria-valuetext')) === (await val('#dial', 'aria-valuetext')), `${k0} → ${await val('#tuneKnob')}`);
+  await page.focus('#volKnob'); const v0 = +(await val('#volKnob'));
+  await page.keyboard.press('ArrowDown');
+  check('the volume knob turns from the keyboard', +(await val('#volKnob')) === v0 - 5, `${v0} → ${await val('#volKnob')}`);
+  await page.evaluate(() => document.activeElement.blur()); await page.keyboard.press('b'); await sleep(300);
+  check('B switches bands', await page.evaluate(() => document.querySelector('#bFM').getAttribute('aria-pressed') === 'true'), 'FM not pressed');
+  await page.keyboard.press('b'); await sleep(300);
+  const rowKey = 'midnight', rowCall = await page.evaluate((k) => window.SKY.STATIONS.find((S) => S.key === k).call, rowKey);
+  await page.focus(`#rows .row[data-key="${rowKey}"]`); await page.keyboard.press('Enter');
+  check('Enter on a station row tunes it', (await until(async () => (await tuned()) === rowCall, 6000)), 'tuned to ' + (await tuned()));
+  await page.focus('#rlDays button[data-day="2"]'); await page.keyboard.press('Enter'); await sleep(300);
+  check('Enter on a Radio Log day shows that day and keeps focus on it', await page.evaluate(() => document.activeElement.matches('#rlDays button[data-day="2"]') && document.activeElement.getAttribute('aria-pressed') === 'true'), await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80)));
+  const tune = await page.evaluate(() => { const b = document.querySelector('#rlBody .rl-call'); return b ? { key: b.dataset.tune } : null; });
+  if (tune) { await page.focus(`#rlBody .rl-call[data-tune="${tune.key}"]`); await page.keyboard.press('Enter'); }
+  const tcall = tune && await page.evaluate((k) => window.SKY.STATIONS.find((S) => S.key === k).call, tune.key);
+  check('Enter on a Radio Log call letters tunes that station', tune && (await until(async () => (await tuned()) === tcall, 6000)), 'tuned to ' + (await tuned()));
+
+  // ---- Screen reader: the accessibility tree.
+  const cdp = await ctx.newCDPSession(page); await cdp.send('Accessibility.enable');
+  const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+  const prop = (n, k) => { const p = (n.properties || []).find((x) => x.name === k); return p ? p.value.value : undefined; };
+  const live = nodes.filter((n) => !n.ignored);
+  const controls = live.filter((n) => ['button', 'slider', 'link', 'combobox', 'checkbox', 'textbox'].includes(n.role && n.role.value));
+  const unnamed = controls.filter((n) => !(n.name && n.name.value && n.name.value.trim()));
+  check(`every one of ${controls.length} controls has a name`, !unnamed.length, unnamed.map((n) => n.role.value).join(', '));
+  const sliders = controls.filter((n) => n.role.value === 'slider');
+  check('every slider gives a value in words', sliders.length >= 3 && sliders.every((n) => n.value && n.value.value) && sliders.every((n) => /AM|FM|\d/.test(String(n.value.value))), sliders.map((n) => `${n.name.value}=${n.value ? n.value.value : '—'}`).join('; '));
+  const toggles = await page.evaluate(() => ['#power', '#bAM', '#bFM', '#tHi', '#tAm'].map((s) => document.querySelector(s).getAttribute('aria-pressed')));
+  check('power, band and tone say whether they are pressed', toggles.every((t) => t === 'true' || t === 'false'), toggles.join(','));
+  const rows = controls.filter((n) => n.role.value === 'button' && / [AF]M, /.test(n.name.value));
+  check('station rows have short names (8 words or fewer) and say what is on in their description', rows.length === 10 && rows.every((n) => n.name.value.split(/\s+/).length <= 8 && /On now|Now playing/.test(n.description ? n.description.value : '')), rows.map((n) => n.name.value).join('; '));
+  const grp = live.find((n) => n.role && n.role.value === 'group' && n.name && /presets/i.test(n.name.value));
+  check('the presets are a named group that says how they work', grp && /hold/i.test(grp.description ? grp.description.value : ''), grp ? grp.description && grp.description.value : 'no group');
+  const marks = await page.evaluate(() => ({ banner: !!document.querySelector('body > .wrap > header, body > header'), main: document.querySelectorAll('main').length, footer: !!document.querySelector('footer'), radio: !!document.querySelector('section[aria-label="Radio"]'), h1: [...document.querySelectorAll('h1')].map((h) => h.textContent), h2: [...document.querySelectorAll('h2')].map((h) => h.textContent) }));
+  check('landmarks: a header, one main with the radio region in it, a footer', marks.banner && marks.main === 1 && marks.footer && marks.radio, JSON.stringify(marks));
+  check('headings: the site, then On the dial, Radio Log and How it works', marks.h1.join() === 'Needle & Dial' && ['On the dial', 'Radio Log', 'How it works'].every((h) => marks.h2.includes(h)), JSON.stringify([marks.h1, marks.h2]));
+  const hiddenFocusable = await page.evaluate(() => [...document.querySelectorAll('[aria-hidden="true"]')].flatMap((h) => [h, ...h.querySelectorAll('*')]).filter((e) => e.matches('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')).length);
+  check('nothing focusable is hidden from assistive technology', !hiddenFocusable, hiddenFocusable + ' elements');
+  check('no script errors along the way', !errors.length, errors.join(' | '));
+
+  await browser.close(); server.close();
+  let fail = 0;
+  for (const r of results) { if (!r.ok) fail++; console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.ok ? '' : '\n      ' + r.detail}`); }
+  console.log(fail ? `${fail} of ${results.length} Gate C checks failed` : `all ${results.length} Gate C checks passed`);
+  process.exitCode = fail ? 1 : 0;
+})().catch((e) => { console.error(e); process.exitCode = 1; });

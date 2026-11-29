@@ -14,6 +14,8 @@
    COLOUR and TYPE: walnut and brass, amber-lit glass, signal-red needle, phosphor-green eye; Limelight badge, Oswald for whatever is
    printed on the radio, Newsreader for reading, on the card and on paper (see DESIGN.md).
    LAYOUT: radio first and widest; the log below it; rights and how-it-works last. Stacks under 700px. */
+/* impeccable-disable nested-cards, repeating-stripes-gradient, dark-glow -- the radio's panels are set into its cabinet, the
+   stripes are its grille cloth, and the one glow is its lit pilot lamp: the world in DESIGN.md, not decoration. */
 /* Fonts, served from beside the page (fonts/, SIL Open Font License). The fallbacks are sized to the web fonts' metrics,
    so the swap from Georgia or Arial Narrow barely moves anything. */
 @font-face{font-family:Limelight;font-weight:400;font-display:swap;src:url(fonts/limelight-latin-400-normal.woff2) format('woff2')}
@@ -23,9 +25,15 @@
 @font-face{font-family:'Newsreader Fallback';src:local('Georgia');size-adjust:89%;ascent-override:82.6%;descent-override:29.8%;line-gap-override:0%}
 @font-face{font-family:'Oswald Fallback';src:local('Arial Narrow'),local('ArialNarrow');size-adjust:97%;ascent-override:123%;descent-override:29.8%;line-gap-override:0%}
 :root{--serif:Newsreader,'Newsreader Fallback',Georgia,serif;--gothic:Oswald,'Oswald Fallback','Arial Narrow',sans-serif}
-:root{color-scheme:dark;--night:#0e0a08;--night2:#18110d;--ink:#f3e9d8;--muted:#b7a68c;--faint:#958774;--walnut:#4b2c17;--walnut-d:#26150a;--walnut-l:#734628;--brass:#d2aa60;--brass-d:#8a6630;--glass:#f7e5b8;--glass-hot:#ffd27a;--needle:#e2412b;--eye:#4cf28f;--line:#3a2a1f;--paper:#efe6d1;--paper-ink:#2a2018;--paper-ink2:#5d4e38;--paper-rule:#cbbd9c;--card:#ece0c2;--kraft:#d4bf95;--kraft-ink:#2e2214;--kraft-ink2:#5a4428;--frame:#8a6a3f}
+:root{color-scheme:dark;--night:#0e0a08;--night2:#18110d;--ink:#f3e9d8;--muted:#b7a68c;--faint:#958774;--walnut:#4b2c17;--walnut-d:#26150a;--walnut-l:#734628;--brass:#d2aa60;--brass-d:#8a6630;--glass:#f7e5b8;--glass-hot:#ffd27a;--needle:#e2412b;--eye:#4cf28f;--line:#3a2a1f;--paper:#efe6d1;--paper-ink:#2a2018;--paper-ink2:#5d4e38;--paper-rule:#cbbd9c;--card:#ece0c2;--kraft:#d4bf95;--kraft-ink:#2e2214;--kraft-ink2:#5a4428;--frame:#8a6a3f;
+  --room-glow:#2b1c12;--bezel-gap:#1a120a;--panel:#2d1d10;--panel-d:#1d1209;--screen:#18120c;--screen-d:#0f0b07;--track:#2e231a;--cap:#2a1c10;--button:#3a2615;--kbd:#2c2016;
+  --cloth:#3b2e22;--cloth-d:#2b2017;--cloth-l:#4a3a2c;--cloth-lo:#2a2018;--badge:#4f3519;--badge-ink:#f3d38a;--dial-off:#2a241c;--dial-off-d:#1d1913;--glass-rim:#d9b878;
+  --dome-hi:#f2d9a0;--dome:#b98d43;--dome-lo:#5d4018;--knurl:#a47c3a;--knurl-d:#7a5a28;--pointer:#2a1a08;--face-hi:#dcb468;--face-lo:#b8893d;--engrave-ink:#22160a;
+  --lamp-hi:#d93a22;--lamp:#b52c16;--lamp-lo:#8c1d0b;--lamp-ink:#ffffff;--inlay:#ead8b4;--trouble:#ff9b7a;
+  --key:#fbf0d6;--key-lo:#d8c39a;--key-on:#ffe7a6;--key-on-lo:#e9c574;--key-skirt:#8c7350;--key-skirt-d:#76603f;--key-ink:#2c1d0e;--key-ink2:#5a4428;
+  --paper-line:#8c7a5a;--paper-tint:#e3d6b8;--paper-hi:#f7f0e0;--paper-ink3:#6b5b42;--card-hover:#e4d5b2;--card-on:#e0cc9c;--mark:#9c2a16;--kraft-rule:#b69f74}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#2b1c12 0%,var(--night) 60%);color:var(--ink);font:17px/1.5 var(--serif);overflow-x:clip;min-height:100%}
+html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,var(--room-glow) 0%,var(--night) 60%);color:var(--ink);font:17px/1.5 var(--serif);overflow-x:clip;min-height:100%}
 a{color:var(--brass)}a:hover{color:var(--glass-hot)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--glass-hot);outline-offset:2px}
@@ -37,27 +45,27 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 /* Cabinet */
 .radio{position:relative;border-radius:26px;padding:clamp(12px,2vw,22px);background:
   linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.25)),
-  repeating-linear-gradient(92deg,rgba(0,0,0,.10) 0 2px,rgba(255,255,255,.025) 2px 5px,rgba(0,0,0,.06) 5px 9px),
+  repeating-linear-gradient(92deg,rgba(0,0,0,.10) 0 2px,rgba(255,255,255,.025) 2px 5px,rgba(0,0,0,.06) 5px 9px), /* impeccable-disable-line design-system-color -- the walnut's grain: shade, not a color */
   linear-gradient(90deg,var(--walnut-d),var(--walnut) 18%,var(--walnut-l) 50%,var(--walnut) 82%,var(--walnut-d));
   box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.12),inset 0 -6px 14px rgba(0,0,0,.45)}
 .grille{height:clamp(54px,9vw,96px);border-radius:12px;position:relative;overflow:hidden;
-  background:repeating-linear-gradient(90deg,#2b2017 0 3px,#4a3a2c 3px 5px,#2b2017 5px 7px),linear-gradient(#3b2e22,#2a2018);
-  box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 0 6px #1a120a,inset 0 8px 18px rgba(0,0,0,.6)}
-.badge{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Limelight,var(--serif);font-size:clamp(20px,3.4vw,34px);color:#f3d38a;padding:2px 18px;border-radius:999px;
-  background:#4f3519;box-shadow:0 0 0 2px var(--brass),0 6px 14px rgba(0,0,0,.5);white-space:nowrap}
+  background:repeating-linear-gradient(90deg,var(--cloth-d) 0 3px,var(--cloth-l) 3px 5px,var(--cloth-d) 5px 7px),linear-gradient(var(--cloth),var(--cloth-lo));
+  box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 0 6px var(--bezel-gap),inset 0 8px 18px rgba(0,0,0,.6)}
+.badge{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Limelight,var(--serif);font-size:clamp(20px,3.4vw,34px);color:var(--badge-ink);padding:2px 18px;border-radius:999px;
+  background:var(--badge);box-shadow:0 0 0 2px var(--brass),0 6px 14px rgba(0,0,0,.5);white-space:nowrap}
 .dial{position:relative;margin-top:12px;height:clamp(140px,15vw,150px);border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;
-  background:linear-gradient(180deg,#2a241c,#1d1913);box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 0 6px #1a120a,inset 0 10px 22px rgba(0,0,0,.7);transition:background .8s}
-.radio[data-on="true"] .dial{background:radial-gradient(120% 140% at 50% 50%,var(--glass-hot) 0%,var(--glass) 45%,#d9b878 100%)}
+  background:linear-gradient(180deg,var(--dial-off),var(--dial-off-d));box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 0 6px var(--bezel-gap),inset 0 10px 22px rgba(0,0,0,.7);transition:background .8s}
+.radio[data-on="true"] .dial{background:radial-gradient(120% 140% at 50% 50%,var(--glass-hot) 0%,var(--glass) 45%,var(--glass-rim) 100%)}
 .dial svg{position:absolute;inset:0;width:100%;height:100%}
-.needle{position:absolute;top:6px;bottom:6px;width:3px;margin-left:-1.5px;background:var(--needle);box-shadow:0 0 6px rgba(226,65,43,.7);border-radius:2px;pointer-events:none}
-.needle::after{content:"";position:absolute;left:-5px;top:-2px;width:13px;height:6px;border-radius:3px;background:#2a1c10}
-.flag{position:absolute;top:50%;left:0;margin-top:-10px;height:20px;padding:0 7px;border-radius:0 4px 4px 0;background:#2a1c10;color:var(--glass-hot);font:600 12px/20px var(--gothic);letter-spacing:.05em;white-space:nowrap;pointer-events:none;transform:translateX(1px);opacity:0;transition:opacity .25s}
+.needle{position:absolute;top:6px;bottom:6px;width:3px;margin-left:-1.5px;background:var(--needle);box-shadow:2px 1px 3px rgba(40,16,8,.35);border-radius:3px;pointer-events:none}
+.needle::after{content:"";position:absolute;left:-5px;top:-2px;width:13px;height:6px;border-radius:3px;background:var(--cap)}
+.flag{position:absolute;top:50%;left:0;margin-top:-10px;height:20px;padding:0 7px;border-radius:0 4px 4px 0;background:var(--cap);color:var(--glass-hot);font:600 12px/20px var(--gothic);letter-spacing:.05em;white-space:nowrap;pointer-events:none;transform:translateX(1px);opacity:0;transition:opacity .25s}
 .flag.show{opacity:1}.flag.left{border-radius:4px 0 0 4px;transform:translateX(calc(-100% - 1px))}
 .face{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:clamp(12px,2vw,22px);align-items:stretch;margin-top:14px}
-.eyebox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:10px;background:linear-gradient(#2d1d10,#1d1209);box-shadow:inset 0 0 0 2px var(--brass-d)}
+.eyebox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:10px;background:linear-gradient(var(--panel),var(--panel-d));box-shadow:inset 0 0 0 2px var(--brass-d)}
 .eyebox svg{width:78px;height:78px}
 .lbl{font-family:var(--gothic);font-size:13px;color:var(--muted)}
-.card{border-radius:12px;padding:14px 16px;background:linear-gradient(#18120c,#0f0b07);box-shadow:inset 0 0 0 2px var(--brass-d),inset 0 6px 16px rgba(0,0,0,.6);min-height:var(--card-h);display:flex;flex-direction:column;gap:4px}
+.card{border-radius:12px;padding:14px 16px;background:linear-gradient(var(--screen),var(--screen-d));box-shadow:inset 0 0 0 2px var(--brass-d),inset 0 6px 16px rgba(0,0,0,.6);min-height:var(--card-h);display:flex;flex-direction:column;gap:4px}
 /* One height for the card in every state (off, warming, static, tuned, trouble), so Power and the presets never move:
    what's on is clamped to the lines the height allows, and the progress and links sit at the bottom. */
 .face{--card-h:254px}.card>*{flex-shrink:0}
@@ -73,107 +81,109 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .ptitle{font-size:clamp(22px,2.8vw,30px);line-height:1.12;font-weight:600;text-wrap:balance}
 .pline{color:var(--muted);font-size:16px}
 .prog{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px;font-family:var(--gothic);font-size:14px;color:var(--muted);white-space:nowrap}
-.bar{flex:1;height:6px;border-radius:3px;background:#2e231a;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--glass-hot))}
-.links{display:flex;gap:14px;align-items:baseline;font-size:15px;white-space:nowrap}.links a{flex:none;padding:11px 0;margin:-11px 0} /* 44-px targets on a 22-px line */.links .rights{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.rights{font-size:14px;color:var(--faint)}
+.bar{flex:1;height:6px;border-radius:3px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--glass-hot))}
+.links{display:flex;gap:14px;align-items:baseline;font-size:15px;white-space:nowrap}.links a{flex:none;padding:12px 0;margin:-12px 0} /* 44-px targets on a 21-to-23-px line */.links .nextup{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nextup{font-size:14px;color:var(--faint)}
 .links .report{color:var(--muted)}.links .report:hover,.links .report:focus-visible{color:var(--glass-hot)}
-.trouble{color:#ff9b7a;font-size:16px}
+.trouble{color:var(--trouble);font-size:16px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.controls{display:grid;grid-template-columns:repeat(3,auto);gap:10px 16px;align-items:start;justify-items:center;border-radius:12px;padding:12px 14px;background:linear-gradient(#2d1d10,#1d1209);box-shadow:inset 0 0 0 2px var(--brass-d)}
+.controls{display:grid;grid-template-columns:repeat(3,auto);gap:10px 16px;align-items:start;justify-items:center;border-radius:12px;padding:12px 14px;background:linear-gradient(var(--panel),var(--panel-d));box-shadow:inset 0 0 0 2px var(--brass-d)}
 .knob{width:70px;height:70px;border-radius:50%;position:relative;cursor:grab;touch-action:none;border:0;padding:0;
-  background:radial-gradient(circle at 35% 30%,#f2d9a0,#b98d43 45%,#5d4018 100%);box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4)}
-.knob::before{content:"";position:absolute;inset:9px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#7a5a28 0 6deg,#a47c3a 6deg 12deg);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
-.knob .ind{position:absolute;left:50%;top:50%;width:4px;height:26px;margin:-26px 0 0 -2px;transform-origin:50% 100%;border-radius:2px;background:#2a1a08}
+  background:radial-gradient(circle at 35% 30%,var(--dome-hi),var(--dome) 45%,var(--dome-lo) 100%);box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4)}
+.knob::before{content:"";position:absolute;inset:9px;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--knurl-d) 0 6deg,var(--knurl) 6deg 12deg);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.knob .ind{position:absolute;left:50%;top:50%;width:4px;height:26px;margin:-26px 0 0 -2px;transform-origin:50% 100%;border-radius:2px;background:var(--pointer)}
 .kcol{display:flex;flex-direction:column;align-items:center;gap:6px}
 .knob.fixed{opacity:.6;cursor:default}
 .sw{display:flex;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--brass-d)}
 .sw button{border:0;background:transparent;white-space:nowrap;padding:8px 12px;min-height:44px;min-width:44px;font-family:var(--gothic);font-size:14px;color:var(--muted);cursor:pointer}
-.sw button[aria-pressed="true"]{background:var(--brass);color:#22160a}
-.power{width:70px;height:70px;border-radius:50%;border:0;cursor:pointer;font-family:var(--gothic);font-size:14px;color:#22160a;position:relative;isolation:isolate;
-  background:radial-gradient(circle at 35% 30%,#f2d9a0,#b98d43 45%,#5d4018 100%);box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4)}
+.sw button:hover{color:var(--ink)}.sw button:focus-visible{outline-offset:-4px}.sw button[aria-pressed="true"]:focus-visible{outline-color:var(--engrave-ink)} /* inside the pill, which clips anything outside it; dark on brass */.sw button[aria-pressed="true"]{background:var(--brass);color:var(--engrave-ink)}
+.power{width:70px;height:70px;border-radius:50%;border:0;cursor:pointer;font-family:var(--gothic);font-size:14px;color:var(--engrave-ink);position:relative;isolation:isolate;
+  background:radial-gradient(circle at 35% 30%,var(--dome-hi),var(--dome) 45%,var(--dome-lo) 100%);box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4)}
 .power::before{content:"";position:absolute;inset:8px;border-radius:50%;z-index:-1;
-  background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(180deg,#dcb468,#b8893d);
+  background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(180deg,var(--face-hi),var(--face-lo));
   box-shadow:0 0 0 1px rgba(40,24,8,.55),inset 0 1px 1px rgba(255,240,205,.55),inset 0 -1px 2px rgba(0,0,0,.25)}
 .power:active::before{box-shadow:0 0 0 1px rgba(40,24,8,.55),inset 0 3px 5px rgba(0,0,0,.4)}
 .radio[data-on="false"] .power{animation:pulse 2.2s ease-in-out infinite}
-.radio[data-on="true"] .power{color:#fff}
-.radio[data-on="true"] .power::before{background:radial-gradient(circle,#d93a22 0%,#b52c16 55%,#8c1d0b 100%);box-shadow:0 0 0 1px rgba(40,10,4,.6),inset 0 2px 4px rgba(0,0,0,.35),0 0 12px rgba(226,65,43,.45)}
+.radio[data-on="true"] .power{color:var(--lamp-ink)}
+.radio[data-on="true"] .power::before{background:radial-gradient(circle,var(--lamp-hi) 0%,var(--lamp) 55%,var(--lamp-lo) 100%);box-shadow:0 0 0 1px rgba(40,10,4,.6),inset 0 2px 4px rgba(0,0,0,.35),0 0 12px rgba(226,65,43,.45)} /* impeccable-disable-line design-system-color -- the lamp's rim, in shade */
 @keyframes pulse{0%,100%{box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4),0 0 0 0 rgba(255,210,122,0)}50%{box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4),0 0 0 10px rgba(255,210,122,.22)}}
-.fine{display:flex;gap:6px}.fine button{min-width:44px;min-height:44px;border-radius:10px;border:0;background:#3a2615;color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--brass-d)}
+.fine{display:flex;gap:6px}.fine button{min-width:44px;min-height:44px;border-radius:10px;border:0;background:var(--button);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--brass-d)}
+.fine button:hover{box-shadow:inset 0 0 0 1px var(--brass)}.fine button:active{transform:translateY(1px);box-shadow:inset 0 0 0 1px var(--brass-d),inset 0 2px 3px rgba(0,0,0,.45)}
 .presets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
 .presets button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.presets button span{white-space:nowrap}
-.presets button.empty{color:#5a4428}
+.presets button.empty{color:var(--key-ink2)}
 .presets button.saved{animation:presetSaved .7s ease-out}
 @keyframes presetSaved{0%{box-shadow:0 0 0 0 rgba(255,214,120,.9)}100%{box-shadow:0 0 0 14px rgba(255,214,120,0)}}
-.presets button{min-height:54px;border:0;border-radius:8px 8px 12px 12px;cursor:pointer;padding:6px 4px;font-family:var(--gothic);line-height:1.1;
-  background:linear-gradient(#fbf0d6,#d8c39a);color:#2c1d0e;box-shadow:0 5px 0 #8c7350,0 8px 12px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
-.presets button b{display:block;font-size:16px}.presets button span{font-size:12px;color:#5a4428;white-space:nowrap}
+.presets button{position:relative;isolation:isolate;min-height:54px;border:0;border-radius:8px 8px 12px 12px;cursor:pointer;padding:6px 4px;font-family:var(--gothic);line-height:1.1;
+  background:none;color:var(--key-ink);box-shadow:0 8px 12px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
+.presets button::before,.presets button::after{content:"";position:absolute;inset:0;border-radius:inherit;transition:transform .08s}
+.presets button::before{z-index:-1;background:linear-gradient(var(--key),var(--key-lo))} /* the cap */
+.presets button::after{z-index:-2;transform:translateY(5px);background:linear-gradient(var(--key-skirt),var(--key-skirt-d))} /* the key's front face, under the cap */
+.presets button b{display:block;font-size:16px}.presets button span{font-size:12px;color:var(--key-ink2);white-space:nowrap}
 .presets button{container-type:inline-size}.presets button i{display:none;font-style:normal}
 @container (min-width:100px){.presets button i{display:inline}.presets button span{font-size:13px}}
-.engrave{margin:10px 0 0;text-align:center;font:500 12px/1.3 var(--gothic);letter-spacing:.08em;text-transform:uppercase;color:#ead8b4} /* engraved in the walnut under the keys */
+.engrave{margin:10px 0 0;text-align:center;font:500 12px/1.3 var(--gothic);letter-spacing:.08em;text-transform:uppercase;color:var(--inlay)} /* engraved in the walnut under the keys */
 .engrave .sr{text-transform:none} /* read in sentence case, not shouted */
 .engrave.undoing #presetHelp{display:none}
 .undo{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--glass-hot);background:none;border:0;padding:15px 6px;margin:-15px -6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px} /* a 44-px target on a 16-px line */
-.presets button[aria-pressed="true"]{transform:translateY(4px);box-shadow:0 1px 0 #8c7350,0 3px 6px rgba(0,0,0,.4);background:linear-gradient(#ffe7a6,#e9c574)}
+.presets button[aria-pressed="true"]{transform:translateY(4px);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.presets button[aria-pressed="true"]::before{background:linear-gradient(var(--key-on),var(--key-on-lo))}.presets button[aria-pressed="true"]::after{transform:translateY(1px)}
 .hint{margin:12px 2px 0;color:var(--muted);font-size:15px;text-wrap:pretty}
 
 /* Below the cabinet, printed matter on a dark table: the station guide card, the newspaper's Radio Log, and the
    label on the back of the set. Ink on paper, never light; paper focus rings are ink too. */
 .log{margin-top:34px}
-.log h2,.about h2{font-family:var(--gothic);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
-.log .note{color:var(--muted);font-size:16px;margin:0 0 14px;text-wrap:pretty}
+.log h2,.radiolog h2,.about h2{font-family:var(--gothic);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
+.log .note,.radiolog .note{color:var(--muted);font-size:16px;margin:0 0 14px;text-wrap:pretty}
 .guide{position:relative;background:var(--card);color:var(--paper-ink);border-radius:8px;padding:6px 22px 14px}
 .guide::before{content:"";position:absolute;inset:6px;border:1px solid var(--frame);border-radius:4px;pointer-events:none} /* the card's printed frame */
 .guide :focus-visible,.paper :focus-visible,.about :focus-visible,footer :focus-visible{outline-color:var(--paper-ink)}
 .rows{display:grid}
 .guide .band-h{font:500 14px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;color:var(--paper-ink2);margin:14px 0 0;padding:0 0 3px;border-bottom:2px solid var(--paper-ink)}
 .row{display:grid;grid-template-columns:190px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding:10px 8px;margin:0 -8px;width:calc(100% + 16px);border:0;border-bottom:1px solid var(--paper-rule);border-radius:0;background:none;color:inherit;text-align:left;cursor:pointer}
-.row:hover{background:#e4d5b2}
-.row[aria-current="true"]{background:#e0cc9c}.row[aria-current="true"] .rc b{color:#9c2a16} /* the station the radio is on, marked in red ink */
+.row:hover{background:var(--card-hover)}
+.row[aria-current="true"]{background:var(--card-on)}.row[aria-current="true"] .rc b{color:var(--mark)} /* the station the radio is on, marked in red ink */
 .row .rc{font:400 16px/1.3 var(--gothic)}.row .rc b{font-size:18px;font-weight:600}.row .rc span{display:block;margin-top:2px;font:15px/1.3 var(--serif);color:var(--paper-ink2)}
 .slot small{display:block;font:13px/1.4 var(--gothic);color:var(--paper-ink2);white-space:nowrap}
 .slot .t{display:block;font-size:16px;line-height:1.3}
 .radiolog{margin-top:34px}
-.radiolog h2{font-family:var(--gothic);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
-.radiolog .note{color:var(--muted);font-size:16px;margin:0 0 14px;text-wrap:pretty}
-.paper{background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:14px 18px 18px;font-family:var(--serif);box-shadow:inset 0 0 0 1px #cbbd9c}
-.rl-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-bottom:3px double #2a2018;padding-bottom:10px;margin-bottom:10px}
+.paper{background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:14px 18px 18px;font-family:var(--serif);box-shadow:inset 0 0 0 1px var(--paper-rule)}
+.rl-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-bottom:3px double var(--paper-ink);padding-bottom:10px;margin-bottom:10px}
 .rl-days{display:flex;flex-wrap:wrap;gap:6px}
-.rl-days button{font:inherit;font-size:15px;line-height:1.1;min-height:44px;padding:4px 10px;border:1px solid #8c7a5a;border-radius:6px;background:transparent;color:#2a2018;cursor:pointer;text-align:left}
-.rl-days button small{display:block;font-size:13px;color:#5d4e38}
-.rl-days button[aria-pressed="true"]{background:#2a2018;color:#efe6d1;border-color:#2a2018}.rl-days button[aria-pressed="true"] small{color:#d8cbb0}
+.rl-days button{font:inherit;font-size:15px;line-height:1.1;min-height:44px;padding:4px 10px;border:1px solid var(--paper-line);border-radius:6px;background:transparent;color:var(--paper-ink);cursor:pointer;text-align:left}
+.rl-days button small{display:block;font-size:13px;color:var(--paper-ink2)}
+.rl-days button:hover,.rl-early:hover{background:var(--paper-tint)}.rl-days button[aria-pressed="true"]{background:var(--paper-ink);color:var(--paper);border-color:var(--paper-ink)}.rl-days button[aria-pressed="true"] small{color:var(--paper-rule)}
 .rl-pick{font-size:15px;display:flex;gap:8px;align-items:center}
-.rl-pick select{font:inherit;font-size:16px;min-height:44px;padding:4px 8px;border:1px solid #8c7a5a;border-radius:6px;background:#f7f0e0;color:#2a2018}
-.rl-body{column-width:300px;column-gap:28px;column-rule:1px solid #cbbd9c}
+.rl-pick select{font:inherit;font-size:16px;min-height:44px;padding:4px 8px;border:1px solid var(--paper-line);border-radius:6px;background:var(--paper-hi);color:var(--paper-ink)}
+.rl-body{column-width:300px;column-gap:28px;column-rule:1px solid var(--paper-rule)}
 .rl-hour{break-inside:avoid;margin:0 0 12px}
-.rl-hour h3{font:500 14px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #2a2018;margin:0 0 4px;padding-bottom:2px}
+.rl-hour h3{font:500 14px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--paper-ink);margin:0 0 4px;padding-bottom:2px}
 .rl-hour ul{list-style:none;margin:0;padding:0}
 .rl-hour li{display:grid;grid-template-columns:3.3em 3.5em minmax(0,1fr);gap:0 6px;align-items:baseline;margin:0 -6px;padding:3px 6px;border-radius:3px;font-size:16px;line-height:1.3}
-.rl-hour time{font-variant-numeric:tabular-nums;color:#5d4e38}
-.rl-call{font:600 14px/1.3 var(--gothic);letter-spacing:.04em;border:0;background:none;color:#2a2018;padding:2px 0 0;margin:-3px 0;align-self:stretch;display:flex;align-items:flex-start;min-height:24px;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
-.rl-hour a{color:#2a2018;text-decoration:none}.rl-hour a:hover,.rl-hour a:focus-visible{text-decoration:underline}
-.rl-hour .rl-t{display:block;min-width:0}.rl-hour .rl-len{display:block;font-size:13px;color:#6b5b42}
-.rl-early{font:inherit;font-size:15px;min-height:44px;padding:4px 12px;margin:0 0 10px;border:1px solid #8c7a5a;border-radius:6px;background:transparent;color:#2a2018;cursor:pointer;column-span:all}
-.rl-hour li.past,.rl-hour li.past time,.rl-hour li.past a,.rl-hour li.past .rl-call,.rl-hour li.past .rl-len{color:#5d4e38}
+.rl-hour time{font-variant-numeric:tabular-nums;color:var(--paper-ink2)}
+.rl-call{font:600 14px/1.3 var(--gothic);letter-spacing:.04em;border:0;background:none;color:var(--paper-ink);padding:2px 0 0;margin:-3px 0;align-self:stretch;display:flex;align-items:flex-start;min-height:44px;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.rl-hour a{color:var(--paper-ink);text-decoration:none}.rl-hour a:hover,.rl-hour a:focus-visible{text-decoration:underline}
+.rl-hour .rl-t{display:block;min-width:0}.rl-hour .rl-len{display:block;font-size:13px;color:var(--paper-ink3)}
+.rl-early{font:inherit;font-size:15px;min-height:44px;padding:4px 12px;margin:0 0 10px;border:1px solid var(--paper-line);border-radius:6px;background:transparent;color:var(--paper-ink);cursor:pointer;column-span:all}
+.rl-hour li.past,.rl-hour li.past time,.rl-hour li.past a,.rl-hour li.past .rl-call,.rl-hour li.past .rl-len{color:var(--paper-ink2)}
 .rl-hour li.past .rl-len::before{content:'Ended · '}
-.rl-hour li.now{background:#e3d6b8}
+.rl-hour li.now{background:var(--paper-tint)}
 .rl-hour li.now .rl-len::before{content:'On now · '}
-.paper :focus-visible{outline-color:#2a2018}
-.rl-music{font-size:15px;margin:0 0 10px;color:#4a3d2b;text-wrap:pretty}
-.rl-empty{color:#5d4e38}
+.rl-music{font-size:15px;margin:0 0 10px;color:var(--paper-ink2);text-wrap:pretty}
+.rl-empty{color:var(--paper-ink2)}
 .about{position:relative;margin-top:38px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 40px;padding:20px 28px 12px;border-radius:6px 6px 0 0;background:var(--kraft);color:var(--kraft-ink)}
 .about::before,footer::before{content:"";position:absolute;inset:7px 7px 0;border:1px solid var(--frame);border-bottom:0;border-radius:3px 3px 0 0;pointer-events:none} /* one printed frame round the label and its fine print */
 .about h2{grid-column:1/-1;color:var(--kraft-ink)}
 .about h3{font:500 15px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;margin:14px 0 4px}.about div>h3:first-child{margin-top:4px}
 .about p,.about li{font-size:17px;text-wrap:pretty}
 .about p{margin:0 0 12px}.about .fine{font-size:15px;margin:0 0 6px;color:var(--kraft-ink2)}
-.about a{color:var(--kraft-ink);text-decoration-thickness:1px;text-underline-offset:3px}.about a:hover{color:#000}
-.credits{list-style:none;margin:0;padding:0}.credits li{padding:5px 0;border-top:1px solid #b69f74;font-size:16px;line-height:1.4}
+.about a{color:var(--kraft-ink);text-decoration-thickness:1px;text-underline-offset:3px}.about a:hover{text-decoration-thickness:2px}
+.credits{list-style:none;margin:0;padding:0}.credits li{padding:5px 0;border-top:1px solid var(--kraft-rule);font-size:16px;line-height:1.4}
 .credits b{font:600 15px/1.4 var(--gothic);letter-spacing:.03em}
-kbd{font-family:var(--gothic);font-size:13px;padding:1px 6px;border-radius:5px;background:#2c2016;box-shadow:inset 0 0 0 1px var(--brass-d)}
+kbd{font-family:var(--gothic);font-size:13px;padding:1px 6px;border-radius:4px;background:var(--kbd);box-shadow:inset 0 0 0 1px var(--brass-d)}
 footer{position:relative;margin-top:0;padding:12px 28px 22px;border-radius:0 0 6px 6px;background:var(--kraft);color:var(--kraft-ink2);font-size:15px;line-height:1.45;text-wrap:pretty}
-footer::before{inset:0 7px 7px;border:1px solid var(--frame);border-top:1px solid #b69f74;border-radius:0 0 3px 3px}
-.dbg{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:38vh;display:flex;flex-direction:column;background:rgba(8,6,4,.96);box-shadow:0 -1px 0 var(--brass-d);font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe9d6}
+footer::before{inset:0 7px 7px;border:1px solid var(--frame);border-top:1px solid var(--kraft-rule);border-radius:0 0 3px 3px}
+.dbg{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:38vh;display:flex;flex-direction:column;background:rgba(8,6,4,.96);box-shadow:0 -1px 0 var(--brass-d);font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
 .dbg[hidden]{display:none}
 .dbg-h{display:flex;gap:8px;align-items:center;padding:6px 10px;font-family:var(--gothic);font-size:13px;color:var(--muted)}
 .dbg-h b{font-weight:500;margin-right:auto}
@@ -183,10 +193,10 @@ footer::before{inset:0 7px 7px;border:1px solid var(--frame);border-top:1px soli
 .selftest ul{list-style:none;margin:0 0 12px;padding:0}
 .selftest li{padding:6px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px}
 .selftest li b{font:600 13px/1.6 var(--gothic);letter-spacing:.04em}
-.selftest li.pass b{color:var(--eye)}.selftest li.fail b{color:#ff8a76}
-.selftest button{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;background:#3a2615;color:var(--ink);font:500 15px var(--gothic);cursor:pointer}
+.selftest li.pass b{color:var(--eye)}.selftest li.fail b{color:var(--trouble)}
+.selftest button{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;background:var(--button);color:var(--ink);font:500 15px var(--gothic);cursor:pointer}
 .selftest textarea{display:none;width:100%;margin-top:8px;background:var(--night);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:13px/1.4 monospace}
-.dbg-h button{border:0;border-radius:6px;min-height:30px;padding:4px 12px;background:#3a2615;color:var(--ink);cursor:pointer}
+.dbg-h button{border:0;border-radius:6px;min-height:30px;padding:4px 12px;background:var(--button);color:var(--ink);cursor:pointer}
 .dbg pre{margin:0;padding:0 10px 10px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 body.has-dbg .wrap{padding-bottom:42vh}
 @media(max-width:860px){.face{grid-template-columns:96px minmax(0,1fr)}.controls{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}.row{grid-template-columns:140px minmax(0,1fr) minmax(0,1fr)}.row .later{display:none}}
@@ -205,7 +215,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
   .st-name{flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card[data-state="tuned"] .st-line{height:auto}.card[data-state="tuned"] .st-fmt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .call{font-size:20px}.st-name{font-size:15px}
-  .kicker{font-size:13px;margin-top:2px}.ptitle{font-size:22px}.pline,.trouble{font-size:15px;line-height:1.4}.links{font-size:14px}.rights{font-size:13px}
+  .kicker{font-size:13px;margin-top:2px}.ptitle{font-size:22px}.pline,.trouble{font-size:15px;line-height:1.4}.links{font-size:14px}.nextup{font-size:13px}
   .prog{padding-top:6px}
   .controls{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 6px;padding:10px 10px}.kcol{gap:4px}
   .knob,.power{width:56px;height:56px}.power{font-size:13px}.knob .ind{height:24px;margin-top:-24px}.lbl{font-size:12px}
@@ -218,14 +228,14 @@ body.has-dbg .wrap{padding-bottom:42vh}
 @media(max-width:340px){.sw button{min-width:38px;padding:5px 4px;font-size:12px}.fine button{min-width:38px}.fine{gap:2px}.controls{padding:10px 6px}}
 /* Touch screens: no keyboard instructions. */
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
-@media(prefers-reduced-motion:reduce){.radio[data-on="false"] .power{animation:none}.presets button{transition:none}}
+@media(prefers-reduced-motion:reduce){.radio[data-on="false"] .power{animation:none}.presets button,.presets button::before,.presets button::after{transition:none}}
 /* The preview build only (tools/build.py --preview): levels not yet on air, and a switch for the limiter. */
-.pv{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px max(4vw,14px);background:#2a1a0f;border-bottom:1px solid var(--brass-d);font-size:14px;line-height:1.4;color:var(--muted)}
+.pv{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px max(4vw,14px);background:var(--panel-d);border-bottom:1px solid var(--brass-d);font-size:14px;line-height:1.4;color:var(--muted)}
 .pv[hidden]{display:none}
 .pv b{font-family:var(--gothic);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--glass-hot)}
 .pv-note{flex:1 1 320px}
 .pv-sw{display:inline-flex;gap:4px;align-items:center}.pv-sw>span{margin-right:4px;color:var(--ink)}
-.pv-sw button{border:0;border-radius:6px;min-height:32px;min-width:52px;padding:3px 12px;background:#3a2615;color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--brass-d)}
+.pv-sw button{border:0;border-radius:6px;min-height:32px;min-width:52px;padding:3px 12px;background:var(--button);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--brass-d)}
 .pv-sw button[aria-pressed="true"]{background:var(--brass);color:var(--night);font-weight:600}
 .pv-sw button:disabled{opacity:.5;cursor:default}
 .pv-now{flex:1 1 100%;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -248,9 +258,11 @@ body.has-dbg .wrap{padding-bottom:42vh}
     <div class="flag" id="flag" aria-hidden="true"></div>
   </div>
   <div class="face">
+    <!-- impeccable-disable-next-line low-contrast -- the label sits on the eye's own dark panel (8:1), not the walnut the source scan assumes -->
     <div class="eyebox"><svg id="eye" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="lbl">Tuning eye</div></div>
     <div class="card" id="card"></div>
     <div class="controls">
+      <!-- impeccable-disable-next-line low-contrast -- the legend sits on the brass face drawn by ::before: 6.5:1 unlit, 4.6:1 lit, measured on the pixels under its glyphs -->
       <div class="kcol"><button class="power" id="power" aria-pressed="false" aria-label="Power">POWER</button></div>
       <div class="kcol"><div class="knob" id="tuneKnob" role="slider" tabindex="0" aria-label="Tuning knob"><div class="ind"></div></div><div class="lbl">Tuning</div></div>
       <div class="kcol"><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><div class="ind"></div></div><div class="lbl">Volume</div></div>
@@ -260,6 +272,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
     </div>
   </div>
   <div class="presets" id="presets" role="group" aria-label="Station presets" aria-describedby="presetHelp"></div>
+  <!-- impeccable-disable-next-line wide-tracking -- an engraving set in capitals, tracked as capitals are -->
   <p class="engrave"><span id="presetHelp"><span aria-hidden="true">Press to tune · Hold to save this station</span><span class="sr">Press a preset key to tune its station; hold one to save the station you’re on.</span></span><span class="undo-box" hidden><span id="undoSay"></span> · <button type="button" class="undo" id="undo">Undo</button></span></p>
 </section>
 <p class="hint">Drag the dial, or turn the tuning knob, to move between stations.<span class="keys"> On a keyboard: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span></p>
@@ -1164,7 +1177,7 @@ function tick(src) {
   const now = nowS(); const { S, s } = strongest();
   if (S && s > 0.15) {
     DETUNE = 0;
-    if (TUNED !== S) { if (!PEND || PEND.S !== S) PEND = { S, at: now + 0.2 }; else if (now >= PEND.at) { TUNED = S; PEND = null; PLAY = { key: '' }; dlog('tuned to ' + S.call + ' ' + S.fLabel); } }
+    if (TUNED !== S) { if (!PEND || PEND.S !== S) PEND = { S, at: now + 0.2 }; else if (now >= PEND.at) { TUNED = S; PEND = null; PLAY = { key: '' }; dlog('tuned to ' + S.call + ' ' + S.fLabel); sayTuned(S, now); } }
   } else { PEND = null; if (TUNED) { if (!DETUNE) DETUNE = now; else if (now - DETUNE > 1.2) { TUNED = null; PLAY = { key: '' }; dlog('off station'); } } }
   if (A.retryAt && now >= A.retryAt) { A.retryAt = 0; if (PLAY.key === A.retryKey) { dlog('trying the recording again'); PLAY.key = ''; } }
   if (TUNED) { const c = SCH.at(TUNED, now); if (PLAY.key !== segKey(TUNED, c)) { if (!finishing(now)) startSeg(TUNED, c, !!PLAY.key && PLAY.S === TUNED && gapFor(c.week) > 0); } else maintain(TUNED, c); }
@@ -1240,7 +1253,12 @@ function drawEye(s) { const h = (1 - s) * 75 + 6, r = 44, a1 = (-90 - h) * Math.
 function setBand(b, force) { if (R.band === b && !force) return; R.band = b; $('#bAM').setAttribute('aria-pressed', b === 'AM'); $('#bFM').setAttribute('aria-pressed', b === 'FM'); applyBandNoise(); drawDial(); save(); renderPresets(); }
 function setTone(t) { R.tone = t; $('#tHi').setAttribute('aria-pressed', t === 'hifi'); $('#tAm').setAttribute('aria-pressed', t === 'am'); applyTone(); save(); }
 let SWEEP = 0;
-function sweepTo(band, f, ms) { setBand(band); cancelAnimationFrame(SWEEP); const f0 = R.f[band], t0 = performance.now(); ms = ms || 650; const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; R.f[band] = f0 + (f - f0) * e; drawNeedle(); if (k < 1) SWEEP = requestAnimationFrame(step); else { save(); renderPresets(); } }; SWEEP = requestAnimationFrame(step); }
+const CALM = matchMedia('(prefers-reduced-motion: reduce)'); // asked for less motion
+// A station reached from a button (a preset, seek, a list, the band switch, power) is announced with what's on, for
+// screen readers; on the dial or the knob their value already says where they are.
+let TUNE_SAY = 0;
+function sayTuned(S, now) { if (performance.now() - TUNE_SAY > 4000) return; TUNE_SAY = 0; const d = describe(S, SCH.at(S, now).seg); $('#sr').textContent = `${S.call} ${S.fLabel}, ${S.name}. ${d.kick ? d.kick + ': ' : ''}${d.title}`; }
+function sweepTo(band, f, ms) { TUNE_SAY = performance.now(); setBand(band); cancelAnimationFrame(SWEEP); const f0 = R.f[band], t0 = performance.now(); ms = CALM.matches ? 1 : ms || 650; const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; R.f[band] = f0 + (f - f0) * e; drawNeedle(); if (k < 1) SWEEP = requestAnimationFrame(step); else { save(); renderPresets(); } }; SWEEP = requestAnimationFrame(step); }
 function seek(dir) { const list = bandStations(R.band).sort((a, b) => a.f - b.f), f = R.f[R.band]; const tgt = dir > 0 ? (list.find(S => S.f > f + 0.05) || list[0]) : ([...list].reverse().find(S => S.f < f - 0.05) || list[list.length - 1]); sweepTo(R.band, tgt.f, 500 + Math.min(1100, Math.abs(tgt.f - f) / (RANGE[R.band][1] - RANGE[R.band][0]) * 2400)); }
 function nudge(df) { cancelAnimationFrame(SWEEP); R.f[R.band] = clampF(R.band, R.f[R.band] + df); drawNeedle(); renderPresets(); }
 function afc() { const { S, s } = strongest(); if (S && s > 0.3) sweepTo(R.band, S.f, 220); else save(); }
@@ -1250,7 +1268,7 @@ function power(on) {
   if (on && !A.ctx) { try { initAudio(); } catch (e) { $('#card').innerHTML = '<div class="trouble">This browser could not start audio.</div>'; dlog('audio failed to start: ' + e); return; } }
   R.on = on; $('#radio').dataset.on = on; $('#power').setAttribute('aria-pressed', on);
   if (on) {
-    wake(); applyBandNoise(); warmT = nowS(); TUNED = null; PEND = null; PLAY = { key: '' }; A.held = A.blocked = false;
+    wake(); applyBandNoise(); warmT = nowS(); TUNE_SAY = performance.now() + 1200; TUNED = null; PEND = null; PLAY = { key: '' }; A.held = A.blocked = false;
     // Both players start inside the tap. Browsers that are strict about background audio
     // remember which players a tap started, and later let only those carry on.
     const k = clip('silence'); carry(k.url, 'silence', nowS(), k.len, true, 'silence (power on)');
@@ -1384,7 +1402,7 @@ function render() {
     <div class="kicker">${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</div><div class="ptitle">${esc(d.title)}</div><div class="pline">${esc(d.line)}</div>
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
     <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(seg.d - (seg.lead || 0))}</span></div>
-    <div class="links">${link}${report}${nxt ? `<span class="rights">Next at ${fmtTime(nxt.at)}: ${esc(progLabel(TUNED, nxt.seg))}</span>` : ''}</div>`;
+    <div class="links">${link}${report}${nxt ? `<span class="nextup">Next at ${fmtTime(nxt.at)}: ${esc(progLabel(TUNED, nxt.seg))}</span>` : ''}</div>`;
   }
   const pl = seg.lead || 0, po = Math.max(0, off - pl); $('#pEl').textContent = fmtDur(po); $('#pBar').style.width = Math.min(100, po / (seg.d - pl) * 100).toFixed(1) + '%';
   drawEye(s);
@@ -1456,10 +1474,10 @@ $('#presets').addEventListener('contextmenu', (e) => { if (e.target.closest('but
 $('#presets').addEventListener('click', (e) => { const b = e.target.closest('button[data-slot]'), held = HOLD.saved && performance.now() - HOLD.at < 1500; HOLD.saved = false; if (!b || held) return; pressPreset(+b.dataset.slot); });
 $('#rlDays').addEventListener('click', (e) => { const b = e.target.closest('button[data-day]'); if (!b) return; RL.day = +b.dataset.day; RL.early = false; renderRadioLog(); $(`#rlDays button[data-day="${RL.day}"]`).focus(); });
 $('#rlStation').addEventListener('change', (e) => { RL.key = e.target.value; renderRadioLog(); });
-$('#rlBody').addEventListener('click', (e) => { if (e.target.closest('.rl-early')) { RL.early = !RL.early; renderRadioLog(); $('#rlBody .rl-early').focus(); return; } const b = e.target.closest('.rl-call'); if (!b) return; const S = STATIONS.find((x) => x.key === b.dataset.tune); if (!R.on) power(true); sweepTo(S.band, S.f, S.band === R.band ? 700 : 1); $('#radio').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('#rlBody').addEventListener('click', (e) => { if (e.target.closest('.rl-early')) { RL.early = !RL.early; renderRadioLog(); $('#rlBody .rl-early').focus(); return; } const b = e.target.closest('.rl-call'); if (!b) return; const S = STATIONS.find((x) => x.key === b.dataset.tune); if (!R.on) power(true); sweepTo(S.band, S.f, S.band === R.band ? 700 : 1); $('#radio').scrollIntoView({ behavior: CALM.matches ? 'auto' : 'smooth', block: 'start' }); });
 // The Report link reports what's playing when it's pressed, not when the card was drawn.
 for (const ev of ['pointerdown', 'focusin', 'click']) $('#card').addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest('a.report'); if (a) a.href = reportURL(); }, true);
-$('#rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; const S = STATIONS.find(x => x.key === b.dataset.key); if (!R.on) power(true); sweepTo(S.band, S.f, S.band === R.band ? 700 : 1); $('#radio').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('#rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; const S = STATIONS.find(x => x.key === b.dataset.key); if (!R.on) power(true); sweepTo(S.band, S.f, S.band === R.band ? 700 : 1); $('#radio').scrollIntoView({ behavior: CALM.matches ? 'auto' : 'smooth', block: 'start' }); });
 // The dial: a mouse or pen tunes from the press. A finger tunes once it moves sideways, or where it taps, so a
 // swipe up or down that starts on the glass scrolls the page (touch-action: pan-y) without retuning the radio.
 (() => { const dial = $('#dial'); let drag = 0, x0 = 0; const set = (e) => { const r = dial.getBoundingClientRect(); cancelAnimationFrame(SWEEP); R.f[R.band] = clampF(R.band, xf(R.band, e.clientX - r.left, r.width)); drawNeedle(); };

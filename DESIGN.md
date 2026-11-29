@@ -4,6 +4,7 @@ description: A 1950s walnut table radio, lit in a dark room, whose stations play
 colors:
   night: "#0e0a08"
   night2: "#18110d"
+  room-glow: "#2b1c12"
   ink: "#f3e9d8"
   muted: "#b7a68c"
   faint: "#958774"
@@ -14,21 +15,67 @@ colors:
   brass-d: "#8a6630"
   glass: "#f7e5b8"
   glass-hot: "#ffd27a"
+  glass-rim: "#d9b878"
+  dial-off: "#2a241c"
+  dial-off-d: "#1d1913"
   needle: "#e2412b"
+  cap: "#2a1c10"
   eye: "#4cf28f"
   line: "#3a2a1f"
+  bezel-gap: "#1a120a"
+  panel: "#2d1d10"
+  panel-d: "#1d1209"
+  screen: "#18120c"
+  screen-d: "#0f0b07"
+  track: "#2e231a"
+  button: "#3a2615"
+  kbd: "#2c2016"
+  cloth: "#3b2e22"
+  cloth-d: "#2b2017"
+  cloth-l: "#4a3a2c"
+  cloth-lo: "#2a2018"
+  badge: "#4f3519"
+  badge-ink: "#f3d38a"
+  dome-hi: "#f2d9a0"
+  dome: "#b98d43"
+  dome-lo: "#5d4018"
+  knurl: "#a47c3a"
+  knurl-d: "#7a5a28"
+  pointer: "#2a1a08"
+  face-hi: "#dcb468"
+  face-lo: "#b8893d"
+  engrave-ink: "#22160a"
+  lamp-hi: "#d93a22"
+  lamp: "#b52c16"
+  lamp-lo: "#8c1d0b"
+  lamp-ink: "#ffffff"
+  inlay: "#ead8b4"
+  trouble: "#ff9b7a"
+  key: "#fbf0d6"
+  key-lo: "#d8c39a"
+  key-on: "#ffe7a6"
+  key-on-lo: "#e9c574"
+  key-skirt: "#8c7350"
+  key-skirt-d: "#76603f"
+  key-ink: "#2c1d0e"
+  key-ink2: "#5a4428"
   paper: "#efe6d1"
   paper-ink: "#2a2018"
-  paper-rule: "#cbbd9c"
   paper-ink2: "#5d4e38"
+  paper-ink3: "#6b5b42"
+  paper-rule: "#cbbd9c"
+  paper-line: "#8c7a5a"
+  paper-tint: "#e3d6b8"
+  paper-hi: "#f7f0e0"
   card: "#ece0c2"
+  card-hover: "#e4d5b2"
+  card-on: "#e0cc9c"
+  mark: "#9c2a16"
+  frame: "#8a6a3f"
   kraft: "#d4bf95"
   kraft-ink: "#2e2214"
   kraft-ink2: "#5a4428"
-  frame: "#8a6a3f"
-  key: "#fbf0d6"
-  key-ink: "#2c1d0e"
-  trouble: "#ff9b7a"
+  kraft-rule: "#b69f74"
 typography:
   nameplate:
     fontFamily: "Limelight, Newsreader, 'Newsreader Fallback', Georgia, serif"
@@ -93,6 +140,9 @@ rounded:
   key: "8px 8px 12px 12px"
   seek: "10px"
   tab: "6px"
+  tag: "4px"
+  bar: "3px"
+  pointer: "2px"
   pill: "999px"
   round: "50%"
 spacing:
@@ -104,16 +154,16 @@ spacing:
   section: "34px"
 components:
   power-button:
-    backgroundColor: "{colors.brass}"
-    textColor: "#22160a"
+    backgroundColor: "{colors.face-hi}"
+    textColor: "{colors.engrave-ink}"
     rounded: "{rounded.round}"
     size: "70px"
     typography: "{typography.dial}"
   power-button-on:
-    backgroundColor: "{colors.needle}"
-    textColor: "#ffffff"
+    backgroundColor: "{colors.lamp}"
+    textColor: "{colors.lamp-ink}"
   knob:
-    backgroundColor: "{colors.brass}"
+    backgroundColor: "{colors.dome}"
     rounded: "{rounded.round}"
     size: "70px"
   preset-key:
@@ -123,27 +173,27 @@ components:
     height: "54px"
     padding: "6px 4px"
   preset-key-pressed:
-    backgroundColor: "#ffe7a6"
+    backgroundColor: "{colors.key-on}"
   switch:
     textColor: "{colors.muted}"
     rounded: "{rounded.pill}"
-    height: "40px"
+    height: "44px"
     padding: "8px 12px"
   switch-on:
     backgroundColor: "{colors.brass}"
-    textColor: "#22160a"
+    textColor: "{colors.engrave-ink}"
   program-card:
-    backgroundColor: "#18120c"
+    backgroundColor: "{colors.screen}"
     textColor: "{colors.ink}"
     rounded: "{rounded.panel}"
     padding: "14px 16px"
   station-row:
-    backgroundColor: "{colors.night2}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.panel}"
-    padding: "12px 14px"
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.paper-ink}"
+    padding: "10px 8px"
   station-row-current:
-    backgroundColor: "#21170f"
+    backgroundColor: "{colors.card-on}"
+    textColor: "{colors.mark}"
   log-paper:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.paper-ink}"
@@ -209,6 +259,12 @@ Wood, brass and lit glass on a dark warm room, with two signal colors used only 
 - **Ivory Key** (key) and **Key Lettering** (key-ink): the preset key caps and what is printed on them. A key with no station saved looks the same, lettered lighter (#5a4428), like a blank station tab.
 - **Static Coral** (trouble): the technical-difficulties line on the program card.
 
+### Materials
+The cabinet's parts each have their own small family of tokens, named for what they are, so a change to a part changes it everywhere it appears: the grille cloth (cloth, cloth-d, cloth-l, cloth-lo), the nameplate (badge, badge-ink), the dial glass unlit (dial-off, dial-off-d) and lit at its rim (glass-rim), bezels and inner panels (bezel-gap, panel, panel-d), the program card's dark glass (screen, screen-d) and its progress track (track), bakelite domes for the knobs and the power button (dome-hi, dome, dome-lo), the knobs' knurled rings and pointers (knurl, knurl-d, pointer), the power button's brass face and its legend (face-hi, face-lo, engrave-ink), its lit lamp (lamp-hi, lamp, lamp-lo, lamp-ink), the needle's cap and the station flag (cap), the preset keys' caps, pressed caps, front faces and lettering (key, key-lo, key-on, key-on-lo, key-skirt, key-skirt-d, key-ink, key-ink2), the engraving in the walnut (inlay), dark buttons and keyboard keys (button, kbd), and the lamplit top of the room (room-glow). Printed matter has its own: newsprint's inks, rules and tints (paper-ink2, paper-ink3, paper-line, paper-tint, paper-hi), the station guide's hover and marked rows and red ink (card-hover, card-on, mark), and the kraft label's rules (kraft-rule). Only black and white at partial opacity, used for shade and highlight inside these materials, stay as raw values.
+
+### Focus
+Every stop shows a 2px ring 2px outside it, in Filament Amber on the dark page and the cabinet, in press ink on paper and kraft, and inside the pill on the switches; each stands out at least 3:1 from what is behind it (measured by tools/gate_c.js).
+
 ### Named Rules
 **The Lit-Things Rule.** Only what is lit in a real receiver glows: the dial glass while the power is on, the needle, the pilot lamp, the magic eye, and the amber call letters. Wood, brass, bakelite and paper never glow.
 
@@ -264,15 +320,16 @@ Below the cabinet, in order: a one-line hint (its keyboard half hidden on touch 
 
 ## Elevation & Depth
 
-Depth is built the way the object is built: the cabinet stands on a long soft shadow, and every panel is set into it behind a bezel (a brass ring, a dark gap, then shade falling from the top edge). Knobs and the power button are bakelite domes lit from the upper left, casting a shadow below. Preset keys show their skirt, a 5px darker band under the cap, which collapses as the key goes down. The only light sources are the lit things in the Lit-Things Rule.
+Depth is built the way the object is built: the cabinet stands on a long soft shadow, and every panel is set into it behind a bezel (a brass ring, a dark gap, then shade falling from the top edge). Knobs and the power button are bakelite domes lit from the upper left, casting a shadow below. Preset keys show their front face, a 5px band under the cap drawn as part of the key, which shrinks to 1px as the key goes down. The only light sources are the lit things in the Lit-Things Rule.
 
 ### Shadow Vocabulary
 - **Cabinet stand** (`box-shadow: 0 30px 60px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.12), inset 0 -6px 14px rgba(0,0,0,.45)`): the cabinet alone.
 - **Glass bezel** (`box-shadow: inset 0 0 0 3px var(--brass), inset 0 0 0 6px #1a120a, inset 0 10px 22px rgba(0,0,0,.7)`): the grille and the dial.
 - **Panel bezel** (`box-shadow: inset 0 0 0 2px var(--brass-d)`, plus `inset 0 6px 16px rgba(0,0,0,.6)` on the program card): the tuning eye, card and controls.
 - **Dome cast** (`box-shadow: 0 6px 12px rgba(0,0,0,.55), inset 0 -3px 6px rgba(0,0,0,.4)`): knobs and the power button.
-- **Key skirt** (`box-shadow: 0 5px 0 #8c7350, 0 8px 12px rgba(0,0,0,.4)`; pressed `0 1px 0 #8c7350, 0 3px 6px rgba(0,0,0,.4)`): preset keys.
-- **Lamp** (`box-shadow: 0 0 12px rgba(226,65,43,.45)` on the lit power face; `0 0 6px rgba(226,65,43,.7)` on the needle): emitted light, not depth.
+- **Key** (`box-shadow: 0 8px 12px rgba(0,0,0,.4)`, pressed `0 3px 6px rgba(0,0,0,.4)`): preset keys. Their front face is not a shadow but a part: a key-shaped layer under the cap in key-skirt colors, showing 5px below it, 1px when pressed.
+- **Needle** (`box-shadow: 2px 1px 3px rgba(40,16,8,.35)`): the needle's shadow on the glass. It is painted, not lit.
+- **Lamp** (`box-shadow: 0 0 12px rgba(226,65,43,.45)` on the lit power face): emitted light, not depth, and the one glow on the page apart from the lit glass and the eye.
 
 **The Travel Rule.** A pressed control moves. Keys drop 4px and lose their skirt; the power dome's face sinks under shade from the top. Hover never lifts anything.
 
@@ -285,12 +342,12 @@ Rounded rectangles nest concentrically: the cabinet at 26px, panels inside it at
 ### Buttons
 Tactile and literal: every button on the cabinet is a part of the radio.
 - **Power:** a bakelite dome, 70px (56px on phones), POWER engraved in Oswald 14px (13px on phones) on its brass face. Off, a slow amber ring pulses around it every 2.2 s to invite the first press. On, its face becomes a red lamp (#d93a22 at the centre to #8c1d0b at the rim, deep enough for the white legend at 4.6:1) with a soft red glow. Pressing sinks the face.
-- **Seek:** two dark 44px square buttons with a tarnished-brass hairline, carrying ◀◀ and ▶▶.
+- **Seek:** two dark 44px square buttons with a tarnished-brass hairline, carrying ◀◀ and ▶▶. Hover turns the hairline to polished brass; a press moves the button 1px down with shade from the top.
 - **Preset keys:** six ivory keys, 54px tall: the call letters (Oswald 16px) over the station's name and frequency ("Prairie · 1070") on any key at least 100px wide, or the frequency alone on narrower keys (a container query on each key; phones). The station being played stays pressed: 4px lower, with a warmer amber cap. Holding a key for 0.65 s saves the dial's frequency to it, with a brief ring of light. A key with nothing saved reads "Empty", with "· hold to save" where it fits, lettered lighter. Under the row, an engraving in the walnut (Oswald 500, 12px capitals, tracked 0.08em, #ead8b4) says how they work: "Press to tune · Hold to save this station"; it is also the key group's description for screen readers. When a hold saves over a key that held another station, the engraving says so for 10 s with an Undo in Filament Amber ("Saved KRCT to key 2 · Undo"; Ctrl+Z or Cmd+Z works too), then returns.
 
 ### Switches
 - **Style:** pill-shaped segment pairs (AM / FM for Band, Hi-Fi / Vintage for Tone) with a tarnished-brass outline and Dusk Tan Oswald 14px lettering, 44px tall and at least 44px wide.
-- **State:** the chosen segment fills with polished brass and dark lettering.
+- **State:** the chosen segment fills with polished brass and dark lettering; hover lifts an unchosen segment's lettering to ivory. Focus rings sit inside the pill (which clips anything outside it): amber on the dark segments, engraving ink on the brass one.
 
 ### Cards / Containers
 - **Corner Style:** 12px panels inside the 26px cabinet.
@@ -340,3 +397,5 @@ A newspaper radio column: a sheet of newsprint with day tabs and the station pic
 - **Don't** add glows, halos or light to wood, brass, bakelite or paper.
 - **Don't** use Limelight for headings or anywhere but the nameplate.
 - **Don't** let hover lift or move a control; pressing moves it.
+- **Don't** write a raw color into the stylesheet: name it as a token for its material first (only black and white at partial opacity, for shade, are exempt).
+- **Don't** draw depth with a zero-blur offset shadow; draw the part that would be seen (a key's front face) or a soft shadow with an offset.
