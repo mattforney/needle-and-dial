@@ -14,6 +14,7 @@ and commit what they find.
 | `texts.json` | The text files each mission item carries |
 | `tapelog.py` | Parses the tape log and matches each Apollo mission's Mission Commentary tapes to the Archive's files |
 | `commentary.json` | Its result: each mission's commentary tapes, in order, with their mission elapsed times and files |
+| `tracks.py`, `tracks.json` | Apollo 13's tracks, and samples of other tapes: speech by WebRTC's voice-activity detector, and the pure tones each holds (the Quindar tones show whether a file plays at the right speed). Workflow: `mission-tracks.yml` |
 
 What it shows:
 
@@ -38,3 +39,17 @@ A first try at measuring how much of each tape is talk (`talk.json`, since remov
 with the file's noise floor. It undercounted talk badly on noisy tapes, where speech sits only a few dB above the
 hiss (it scored a produced NASA radio program as 0% talk), so its numbers weren't used. Finding the pauses for
 station breaks needs a proper speech detector, which comes with the build.
+
+From the track check (`tracks.json`):
+
+- Apollo 11's tapes play at the right speed: their Quindar tones sit at 2,480 and 2,530 Hz (to the nearest 10 Hz).
+- They carry strong 60 Hz mains hum: in 160-AAA and 180-AAA it makes up most of the sound in about 80% of
+  tenth-of-a-second frames. A high-pass filter around 150 Hz takes it out; the page could apply one on desktop and
+  Android, but on iPhone, where it plays files straight, the hum would stay. Phone speakers barely reproduce 60 Hz;
+  headphones do.
+- Apollo 13's seven-track tapes don't follow one layout: on 405-AAA, track 4 is a 1 kHz control tone, tracks 2 and
+  7 are near silent, and no track shows the Quindar tones where they belong (track 6 has a tone near 1,720 Hz,
+  which would fit the tones played at about two-thirds speed). Finding the commentary track needs a listen.
+- WebRTC's detector hears hum and tones as speech (it scored 180-AAA, mostly hum, at 100% and the 1 kHz tone track
+  at 95%), so the break finder needs the hum filtered out first, or a detector that copes with noise.
+
