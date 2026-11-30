@@ -232,6 +232,22 @@ const fine = [brk(2, 'legal-1 and the chime', 'id'), brk(4, 'sweeper-1 and the c
   const r = check(synth({ edit: breaks(brk(4, ''), brk(6, '', 'id')) }));
   expect('breaks: older builds have no verdict', r.ok && r.breaks === null && !/Station breaks/.test(r.report), r);
 }
+// A stall retry (from 30 Nov): the page asks for the recording again, and the change is timed from its
+// first "→" to the sound, not taken for one that never started.
+const stallRetry = (k, sound) => (ev) => {
+  const c = changeAt(ev, k), t = c.t, out = ev.filter((e) => e !== lineAfter(ev, c, /^playing media$/));
+  out.push({ t: t + 3.2, msg: 'network stalled', bg: true }, { t: t + 6.2, msg: 'retry 1: stalled 6.2 s, asking for the recording again', bg: true },
+    { t: t + 6.21, msg: `→ WGPN music “Song ${k}” at 6 of 180 s, aiming 3.0 s ahead`, bg: true }, { t: t + 6.25, msg: 'buffering', bg: true }, { t: t + sound, msg: 'playing media after 1.0 s, 0.2 s ahead of the schedule', bg: true });
+  return out;
+};
+{
+  const r = check(synth({ edit: stallRetry(5, 7.2) }));
+  expect('stall retry: one change, started, and counted', r.ok && !/never started/.test(r.report) && /1 stall retry \(asked for the recording again\)/.test(r.report) && /slowest 7\.2 s/.test(r.report), r);
+}
+{
+  const r = check(synth({ edit: stallRetry(5, 14) }));
+  expect('stall retry: timed across the retry', !r.ok && /Song 5.* took 14\.0 s to start/.test(r.report) && !/never started/.test(r.report), r);
+}
 // Nothing to read.
 {
   const r = check('hello\nthere');

@@ -745,7 +745,7 @@ const progLabel = (S, seg) => { if (!seg) return ''; if (S.key === 'tapers') ret
 const QS = new URLSearchParams(location.search);
 const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const ROUTE = QS.get('audio') === 'direct' ? false : QS.get('audio') === 'webaudio' ? true : !IOS;
-const A = { ctx: null, el: null, keep: null, g: null, src: '', kind: '', t0: 0, len: 0, loop: false, fade: 1, skip: 0, lead: 0, cont: false, over: false, pre: null, fadedOut: false, it: null, lvl: 1, held: false, blocked: false, swapAt: 0, nudgeAt: 0, aim: 0, seekAt: 0, waitAt: 0, retryAt: 0, retryKey: '', retries: {} };
+const A = { ctx: null, el: null, keep: null, g: null, src: '', kind: '', t0: 0, len: 0, loop: false, fade: 1, skip: 0, lead: 0, cont: false, over: false, pre: null, fadedOut: false, it: null, lvl: 1, held: false, blocked: false, swapAt: 0, nudgeAt: 0, aim: 0, seekAt: 0, waitAt: 0, progAt: 0, stalls: {}, retryAt: 0, retryKey: '', retries: {} };
 
 /* Debug log: add ?debug=1 to the address. Kept in localStorage so it survives a reload. */
 const BUILD = '__BUILD__';
@@ -902,6 +902,7 @@ function initAudio() {
   });
   el.addEventListener('waiting', () => { if (A.kind === 'media') { dlog('buffering'); A.waitAt = performance.now(); } });
   el.addEventListener('stalled', () => dlog('network stalled'));
+  el.addEventListener('progress', () => { A.progAt = performance.now(); }); // data came: see stallCheck()
   el.addEventListener('ended', onEnded);
   el.addEventListener('error', onError);
   el.addEventListener('pause', onPause);
@@ -984,7 +985,7 @@ function carry(src, kind, t0, len, loop, label, it, cont) {
   Object.assign(A, { src, kind, t0: t0 + lead - skip, len: len || 0, loop: !!loop, skip, lead, cont: !!(cont && lead), it: it || null, lvl: gainOf(it) });
   el.loop = !!loop;
   if (fresh) {
-    A.swapAt = performance.now(); A.lockRetry = 0; A.lockTries = 0; A.aim = 0; A.seekAt = 0; A.over = false;
+    A.swapAt = performance.now(); A.lockRetry = 0; A.lockTries = 0; A.aim = 0; A.seekAt = 0; A.over = false; A.waitAt = 0; A.progAt = 0;
     if (A.pre) { const p = A.pre.gain, t = A.ctx.currentTime; p.cancelScheduledValues(t); p.setValueAtTime(kind === 'media' ? 0 : 1, t); A.fadedOut = false; }
     A.shown = ''; // not started yet, even when it is the same file loaded again
     if (A.g) ramp(A.g.gain, A.fade * A.lvl, 0.03);
@@ -1198,9 +1199,29 @@ function tick(src) {
     if (TUNED !== S) { if (!PEND || PEND.S !== S) PEND = { S, at: now + 0.2 }; else if (now >= PEND.at) { TUNED = S; PEND = null; PLAY = { key: '' }; dlog('tuned to ' + S.call + ' ' + S.fLabel); sayTuned(S, now); } }
   } else { PEND = null; if (TUNED) { if (!DETUNE) DETUNE = now; else if (now - DETUNE > 1.2) { TUNED = null; PLAY = { key: '' }; dlog('off station'); } } }
   if (A.retryAt && now >= A.retryAt) { A.retryAt = 0; if (PLAY.key === A.retryKey) { dlog('trying the recording again'); PLAY.key = ''; } }
+  stallCheck(t);
   if (TUNED) { const c = SCH.at(TUNED, now); if (PLAY.key !== segKey(TUNED, c)) { if (!finishing(now)) startSeg(TUNED, c, !!PLAY.key && PLAY.S === TUNED && gapFor(c.week) > 0); } else maintain(TUNED, c); }
   else if (A.el.paused && !A.held && !A.blocked && !A.el.ended) restartCarrier();
   levels(S, s);
+}
+
+// A recording that has been waiting for data for STALL_S, loading or mid-play, with none arriving for the last
+// 3 s, is asked for again from where the schedule has reached: a fresh request often gets past a stalled
+// connection (30 Nov: an Android phone sat 15.2 s on one record before it started). The quiet is measured
+// from the element's progress events, not its 'stalled' event, which Chrome doesn't fire for a request that
+// gets no answer at all. A slow download that is still arriving is left to finish. Twice a record at most;
+// after that it waits, as before. tools/check_log.js counts the retries.
+const STALL_S = 6;
+function stallCheck(t) {
+  if (!(A.waitAt && A.kind === 'media' && !A.el.paused && !A.held && t - A.waitAt > STALL_S * 1000 && t - Math.max(A.waitAt, A.progAt) > 3000)) return;
+  const sched = PLAY.seg && isMedia(PLAY.seg) && A.src === ia(PLAY.seg.id, PLAY.seg.f), fill = filling() && FILL.cur && A.src === ia(FILL.cur.it.id, FILL.cur.it.f);
+  if (!sched && !fill) return; // the scheduled recording, or the filler standing in for it
+  const key = fill ? PLAY.key + '|' + A.src : PLAY.key, n = A.stalls[key] = (A.stalls[key] || 0) + 1, waited = (t - A.waitAt) / 1000;
+  A.waitAt = 0;
+  if (n > 2) return;
+  dlog(`retry ${n}: stalled ${waited.toFixed(1)} s, asking for the recording again`);
+  if (fill) { const { it, at } = FILL.cur, src = A.src; A.src = ''; return carry(src, 'media', at, 0, false, `${PLAY.S.call} filler ${it.k}${it.t ? ' “' + it.t + '”' : ''} again`, it); }
+  A.src = ''; PLAY.key = ''; // the next lines of tick() start it again, from the schedule's position
 }
 
 // In a week with a load gap, a recording that started late finishes before the next item starts, up to
@@ -1211,6 +1232,7 @@ function finishing(now) {
   const it = A.it, el = A.el;
   if (!(it && it.lead) || A.kind !== 'media' || it !== PLAY.seg || A.held) return false;
   const over = now - (PLAY.start + PLAY.seg.d), left = fileEnd(it, A.skip) - el.currentTime;
+  if (over < 0) return false; // still inside its slot: a recording being asked for again, not one running late
   if (left < 0.05 || el.ended) return false;
   if (over > 4 || el.paused) { if (left > 0.3) dlog(`cut ${PLAY.S.call} ${it.k}${it.t ? ' “' + it.t + '”' : ''} with ${left.toFixed(1)} s of it unplayed`); return false; }
   if (!A.over) { A.over = true; dlog(`letting it finish: ${left.toFixed(1)} s to go, past its slot`); }
