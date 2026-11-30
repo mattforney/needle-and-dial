@@ -1,5 +1,5 @@
 # Mission Control survey: runs research/mission/survey.py on GitHub's servers, which can reach the Archive,
-# and commits its results (survey.json, survey.md) back to the mission-control branch.
+# and commits its results (survey.json, silence.json, survey.md) back to the mission-control branch.
 name: Mission Control survey
 
 on:
@@ -14,14 +14,16 @@ permissions:
 jobs:
   survey:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
       - run: python3 research/mission/survey.py
       - name: Commit the results
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add research/mission/survey.json research/mission/survey.md
+          git add research/mission/survey.json research/mission/survey.md research/mission/silence.json
           git commit -m 'Mission Control survey results' || exit 0
           git push
