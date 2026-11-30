@@ -1,0 +1,6828 @@
+{
+ "Apollo7": [],
+ "Apollo8": [
+  {
+   "tape": "001-AAA",
+   "desc": "Air to Ground and Mission Commentary contains TLI",
+   "date": "1968-12-21",
+   "met": [
+    4020,
+    15360
+   ],
+   "files": [
+    {
+     "name": "001-AAA.mp3",
+     "secs": 11334.0
+    }
+   ]
+  },
+  {
+   "tape": "002-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-21",
+   "met": [
+    15360,
+    27060
+   ],
+   "files": [
+    {
+     "name": "002-AAA.mp3",
+     "secs": 11710.0
+    }
+   ]
+  },
+  {
+   "tape": "003-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-21",
+   "met": [
+    27060,
+    38400
+   ],
+   "files": [
+    {
+     "name": "003-AAA.mp3",
+     "secs": 11308.0
+    }
+   ]
+  },
+  {
+   "tape": "004-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-21",
+   "met": [
+    38400,
+    49800
+   ],
+   "files": [
+    {
+     "name": "004-AAA.mp3",
+     "secs": 11345.0
+    }
+   ]
+  },
+  {
+   "tape": "005-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-22",
+   "met": [
+    49800,
+    61440
+   ],
+   "files": [
+    {
+     "name": "005-AAA.mp3",
+     "secs": 11831.0
+    }
+   ]
+  },
+  {
+   "tape": "006-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-22",
+   "met": [
+    61440,
+    72960
+   ],
+   "files": [
+    {
+     "name": "006-AAA.mp3",
+     "secs": 11277.0
+    }
+   ]
+  },
+  {
+   "tape": "007-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-22",
+   "met": [
+    72960,
+    83880
+   ],
+   "files": [
+    {
+     "name": "007-AAA.mp3",
+     "secs": 11214.0
+    }
+   ]
+  },
+  {
+   "tape": "008-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-22",
+   "met": [
+    83880,
+    95760
+   ],
+   "files": [
+    {
+     "name": "008-AAA.mp3",
+     "secs": 11674.0
+    }
+   ]
+  },
+  {
+   "tape": "009-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-22",
+   "met": [
+    95760,
+    106620
+   ],
+   "files": [
+    {
+     "name": "009-AAA.mp3",
+     "secs": 11278.0
+    }
+   ]
+  },
+  {
+   "tape": "010-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-22",
+   "met": [
+    106620,
+    118440
+   ],
+   "files": [
+    {
+     "name": "010-AAA.mp3",
+     "secs": 11529.0
+    }
+   ]
+  },
+  {
+   "tape": "OU-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-22",
+   "met": [
+    118440,
+    129900
+   ],
+   "files": []
+  },
+  {
+   "tape": "012-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-23",
+   "met": [
+    129900,
+    141600
+   ],
+   "files": [
+    {
+     "name": "012-AAA.mp3",
+     "secs": 11865.0
+    }
+   ]
+  },
+  {
+   "tape": "013-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-23",
+   "met": [
+    141600,
+    153660
+   ],
+   "files": [
+    {
+     "name": "013-AAA.mp3",
+     "secs": 11345.0
+    }
+   ]
+  },
+  {
+   "tape": "014-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-23",
+   "met": [
+    153660,
+    164700
+   ],
+   "files": [
+    {
+     "name": "014-AAA.mp3",
+     "secs": 11769.0
+    }
+   ]
+  },
+  {
+   "tape": "015-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-23",
+   "met": [
+    164700,
+    175920
+   ],
+   "files": [
+    {
+     "name": "015-AAA.mp3",
+     "secs": 11315.0
+    }
+   ]
+  },
+  {
+   "tape": "016-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-23",
+   "met": [
+    175920,
+    187620
+   ],
+   "files": [
+    {
+     "name": "016-AAA.mp3",
+     "secs": 11711.0
+    }
+   ]
+  },
+  {
+   "tape": "011-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-23",
+   "met": [
+    187620,
+    198840
+   ],
+   "files": [
+    {
+     "name": "011-AAA.mp3",
+     "secs": 11691.0
+    }
+   ]
+  },
+  {
+   "tape": "018-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-23",
+   "met": [
+    198840,
+    210360
+   ],
+   "files": [
+    {
+     "name": "018-AAA.mp3",
+     "secs": 11718.0
+    }
+   ]
+  },
+  {
+   "tape": "019-AAA",
+   "desc": "Air to Ground and Mission Commentary replaces #23",
+   "date": "1968-12-23",
+   "met": [
+    210360,
+    222060
+   ],
+   "files": [
+    {
+     "name": "019-AAA.mp3",
+     "secs": 11786.0
+    }
+   ]
+  },
+  {
+   "tape": "056-AAA",
+   "desc": "Mission Commentary 10\" 194-225",
+   "date": "1968-12-24",
+   "met": [
+    233100,
+    255840
+   ],
+   "files": [
+    {
+     "name": "056-AAA.mp3",
+     "secs": 10836.0
+    }
+   ]
+  },
+  {
+   "tape": "020-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-24",
+   "met": [
+    222060,
+    233100
+   ],
+   "files": [
+    {
+     "name": "020-AAA.mp3",
+     "secs": 10991.0
+    }
+   ]
+  },
+  {
+   "tape": "021-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-24",
+   "met": [
+    233100,
+    244500
+   ],
+   "files": [
+    {
+     "name": "021-AAA.mp3",
+     "secs": 11463.0
+    }
+   ]
+  },
+  {
+   "tape": "023-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-24",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "023-AAA.mp3",
+     "secs": 11287.0
+    }
+   ]
+  },
+  {
+   "tape": "024-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\" contains St. John's Church Prayer with Frank",
+   "date": "1968-12-24",
+   "met": [
+    265260,
+    276840
+   ],
+   "files": [
+    {
+     "name": "024-AAA.mp3",
+     "secs": 11184.0
+    }
+   ]
+  },
+  {
+   "tape": "025-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-24",
+   "met": [
+    276840,
+    288540
+   ],
+   "files": [
+    {
+     "name": "025-AAA.mp3",
+     "secs": 11785.0
+    }
+   ]
+  },
+  {
+   "tape": "026-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-24",
+   "met": [
+    288540,
+    300000
+   ],
+   "files": [
+    {
+     "name": "026-AAA.mp3",
+     "secs": 11463.0
+    }
+   ]
+  },
+  {
+   "tape": "027-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-25",
+   "met": [
+    300000,
+    312300
+   ],
+   "files": [
+    {
+     "name": "027-AAA.mp3",
+     "secs": 11761.0
+    }
+   ]
+  },
+  {
+   "tape": "028-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-25",
+   "met": [
+    312300,
+    323460
+   ],
+   "files": [
+    {
+     "name": "028-AAA.mp3",
+     "secs": 11694.0
+    }
+   ]
+  },
+  {
+   "tape": "029-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-25",
+   "met": [
+    323460,
+    334680
+   ],
+   "files": [
+    {
+     "name": "029-AAA.mp3",
+     "secs": 11348.0
+    }
+   ]
+  },
+  {
+   "tape": "030-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-25",
+   "met": [
+    334680,
+    346020
+   ],
+   "files": [
+    {
+     "name": "030-AAA.mp3",
+     "secs": 11364.0
+    }
+   ]
+  },
+  {
+   "tape": "031-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-25",
+   "met": [
+    346020,
+    357420
+   ],
+   "files": [
+    {
+     "name": "031-AAA.mp3",
+     "secs": 11496.0
+    }
+   ]
+  },
+  {
+   "tape": "032-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-25",
+   "met": [
+    357420,
+    369120
+   ],
+   "files": [
+    {
+     "name": "032-AAA.mp3",
+     "secs": 11761.0
+    }
+   ]
+  },
+  {
+   "tape": "033-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-25",
+   "met": [
+    369120,
+    380940
+   ],
+   "files": [
+    {
+     "name": "033-AAA.mp3",
+     "secs": 10970.0
+    }
+   ]
+  },
+  {
+   "tape": "034-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-25",
+   "met": [
+    380940,
+    393000
+   ],
+   "files": [
+    {
+     "name": "034-AAA.mp3",
+     "secs": 11761.0
+    }
+   ]
+  },
+  {
+   "tape": "035-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-26",
+   "met": [
+    393000,
+    404820
+   ],
+   "files": [
+    {
+     "name": "035-AAA.mp3",
+     "secs": 11727.0
+    }
+   ]
+  },
+  {
+   "tape": "036-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-26",
+   "met": [
+    404820,
+    406680
+   ],
+   "files": [
+    {
+     "name": "036-AAA.mp3",
+     "secs": 2455.0
+    }
+   ]
+  },
+  {
+   "tape": "037-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-26",
+   "met": [
+    406680,
+    416760
+   ],
+   "files": [
+    {
+     "name": "037-AAA.mp3",
+     "secs": 9862.0
+    }
+   ]
+  },
+  {
+   "tape": "038-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-26",
+   "met": [
+    416760,
+    425820
+   ],
+   "files": [
+    {
+     "name": "038-AAA.mp3",
+     "secs": 9068.0
+    }
+   ]
+  },
+  {
+   "tape": "039-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-26",
+   "met": [
+    425820,
+    436860
+   ],
+   "files": [
+    {
+     "name": "039-AAA.mp3",
+     "secs": 11060.0
+    }
+   ]
+  },
+  {
+   "tape": "040-AAA",
+   "desc": "Air to Ground and Mission Commentary",
+   "date": "1968-12-26",
+   "met": [
+    436860,
+    448020
+   ],
+   "files": [
+    {
+     "name": "040-AAA.mp3",
+     "secs": 11180.0
+    }
+   ]
+  },
+  {
+   "tape": "041-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-26",
+   "met": [
+    448020,
+    459000
+   ],
+   "files": [
+    {
+     "name": "041-AAA.mp3",
+     "secs": 11047.0
+    }
+   ]
+  },
+  {
+   "tape": "042-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-26",
+   "met": [
+    459000,
+    470340
+   ],
+   "files": [
+    {
+     "name": "042-AAA.mp3",
+     "secs": 11509.0
+    }
+   ]
+  },
+  {
+   "tape": "043-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-26",
+   "met": [
+    470340,
+    481680
+   ],
+   "files": [
+    {
+     "name": "043-AAA.mp3",
+     "secs": 11320.0
+    }
+   ]
+  },
+  {
+   "tape": "044-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-27",
+   "met": [
+    481680,
+    493020
+   ],
+   "files": [
+    {
+     "name": "044-AAA.mp3",
+     "secs": 11315.0
+    }
+   ]
+  },
+  {
+   "tape": "045-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-27",
+   "met": [
+    493020,
+    504600
+   ],
+   "files": [
+    {
+     "name": "045-AAA.mp3",
+     "secs": 11620.0
+    }
+   ]
+  },
+  {
+   "tape": "046-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-27",
+   "met": [
+    504600,
+    516300
+   ],
+   "files": [
+    {
+     "name": "046-AAA.mp3",
+     "secs": 11612.0
+    }
+   ]
+  },
+  {
+   "tape": "047-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\"",
+   "date": "1968-12-27",
+   "met": [
+    516300,
+    527700
+   ],
+   "files": [
+    {
+     "name": "047-AAA.mp3",
+     "secs": 11342.0
+    }
+   ]
+  },
+  {
+   "tape": "048-AAA",
+   "desc": "Air to Ground and Mission Commentary 10\" contains \"not made of green cheese, made of",
+   "date": "1968-12-27",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "048-AAA.mp3",
+     "secs": 9524.0
+    }
+   ]
+  }
+ ],
+ "Apollo9": [
+  {
+   "tape": "065-AAA",
+   "desc": "Mission Commentary 1-30 10\"",
+   "date": "1969-03-03",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "065-AAA.mp3",
+     "secs": 11469.0
+    }
+   ]
+  },
+  {
+   "tape": "066-AAA",
+   "desc": "Mission Commentary 31-63 10\"",
+   "date": "1969-03-03",
+   "met": [
+    15240,
+    69420
+   ],
+   "files": [
+    {
+     "name": "066-AAA.mp3",
+     "secs": 11469.0
+    }
+   ]
+  },
+  {
+   "tape": "067-AAA",
+   "desc": "Mission Commentary 64-82 10\"",
+   "date": "1969-03-04",
+   "met": [
+    69420,
+    90180
+   ],
+   "files": [
+    {
+     "name": "067-AAA.mp3",
+     "secs": 11449.0
+    }
+   ]
+  },
+  {
+   "tape": "068-AAA",
+   "desc": "Mission Commentary 83-100 10\"",
+   "date": "1969-03-05",
+   "met": [
+    100980,
+    103380
+   ],
+   "files": []
+  },
+  {
+   "tape": "069-AAA",
+   "desc": "Mission Commentary 101-132 10\"",
+   "date": "1969-03-05",
+   "met": [
+    103380,
+    157260
+   ],
+   "files": []
+  },
+  {
+   "tape": "070-AAA",
+   "desc": "Mission Commentary 133-156 10\"",
+   "date": "1969-03-05",
+   "met": [
+    157260,
+    177900
+   ],
+   "files": [
+    {
+     "name": "070-AAA.mp3",
+     "secs": 11848.0
+    }
+   ]
+  },
+  {
+   "tape": "071-AAA",
+   "desc": "Mission Commentary 156-179 10\"",
+   "date": "1969-03-05",
+   "met": [
+    177900,
+    191520
+   ],
+   "files": [
+    {
+     "name": "071-AAA.mp3",
+     "secs": 11103.0
+    }
+   ]
+  },
+  {
+   "tape": "072-AAA",
+   "desc": "Mission Commentary 180-209 10\"",
+   "date": "1969-03-05",
+   "met": [
+    195060,
+    249480
+   ],
+   "files": [
+    {
+     "name": "072-AAA.mp3",
+     "secs": 10703.0
+    }
+   ]
+  },
+  {
+   "tape": "073-AAA",
+   "desc": "Mission Commentary 210-227 10\"",
+   "date": "1969-03-06",
+   "met": [
+    249480,
+    268500
+   ],
+   "files": [
+    {
+     "name": "073-AAA.mp3",
+     "secs": 10580.0
+    }
+   ]
+  },
+  {
+   "tape": "074-AAA",
+   "desc": "Mission Commentary 228-251 10\"",
+   "date": "1969-03-06",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "074-AAA.mp3",
+     "secs": 11072.0
+    }
+   ]
+  },
+  {
+   "tape": "075-AAA",
+   "desc": "Mission Commentary 252-275 10\"",
+   "date": "1969-03-06",
+   "met": [
+    308160,
+    336660
+   ],
+   "files": [
+    {
+     "name": "075-AAA.mp3",
+     "secs": 11825.0
+    }
+   ]
+  },
+  {
+   "tape": "076-AAA",
+   "desc": "Mission Commentary 275-294 10\"",
+   "date": "1969-03-07",
+   "met": [
+    336660,
+    351900
+   ],
+   "files": [
+    {
+     "name": "076-AAA.mp3",
+     "secs": 11819.0
+    }
+   ]
+  },
+  {
+   "tape": "077-AAA",
+   "desc": "Mission Commentary 295-314 10\"",
+   "date": "1969-03-07",
+   "met": [
+    351960,
+    367140
+   ],
+   "files": [
+    {
+     "name": "077-AAA.mp3",
+     "secs": 8096.0
+    }
+   ]
+  },
+  {
+   "tape": "078-AAA",
+   "desc": "Mission Commentary 315-347 10\"",
+   "date": "1969-03-07",
+   "met": [
+    368160,
+    430800
+   ],
+   "files": []
+  },
+  {
+   "tape": "079-AAA",
+   "desc": "Mission Commentary 348-364 10\"",
+   "date": "1969-03-08",
+   "met": [
+    430800,
+    446400
+   ],
+   "files": [
+    {
+     "name": "079-AAA.mp3",
+     "secs": 0.0
+    }
+   ]
+  },
+  {
+   "tape": "080-AAA",
+   "desc": "Mission Commentary 365-395 10\"",
+   "date": "1969-03-08",
+   "met": [
+    446400,
+    509880
+   ],
+   "files": [
+    {
+     "name": "080-AAA.mp3",
+     "secs": 3495.0
+    }
+   ]
+  },
+  {
+   "tape": "081-AAA",
+   "desc": "Mission Commentary 396-410 10\"",
+   "date": "1969-03-09",
+   "met": [
+    509880,
+    524820
+   ],
+   "files": [
+    {
+     "name": "081-AAA.mp3",
+     "secs": 11272.0
+    }
+   ]
+  },
+  {
+   "tape": "082-AAA",
+   "desc": "Mission Commentary 411-433 10\"",
+   "date": "1969-03-09",
+   "met": [
+    524880,
+    553860
+   ],
+   "files": [
+    {
+     "name": "082-AAA.mp3",
+     "secs": 8948.0
+    }
+   ]
+  },
+  {
+   "tape": "083-AAA",
+   "desc": "Mission Commentary 434-456 10\"",
+   "date": "1969-03-09",
+   "met": [
+    553860,
+    604920
+   ],
+   "files": [
+    {
+     "name": "083-AAA.mp3",
+     "secs": 11945.0
+    }
+   ]
+  },
+  {
+   "tape": "084-AAA",
+   "desc": "Mission Commentary 457-478 10\"",
+   "date": "1969-03-10",
+   "met": [
+    604920,
+    622080
+   ],
+   "files": [
+    {
+     "name": "084-AAA.mp3",
+     "secs": 11945.0
+    }
+   ]
+  },
+  {
+   "tape": "085-AAA",
+   "desc": "Mission Commentary 479-506 10\"",
+   "date": "1969-03-10",
+   "met": [
+    622080,
+    678900
+   ],
+   "files": [
+    {
+     "name": "085-AAA.mp3",
+     "secs": 11827.0
+    }
+   ]
+  },
+  {
+   "tape": "086-AAA",
+   "desc": "Mission Commentary 507-522 10\"",
+   "date": "1969-03-11",
+   "met": [
+    678900,
+    692400
+   ],
+   "files": []
+  },
+  {
+   "tape": "887-AAA",
+   "desc": "Mission Commentary 522-539 10\"",
+   "date": "1969-03-11",
+   "met": [
+    692400,
+    708720
+   ],
+   "files": []
+  },
+  {
+   "tape": "088-AAA",
+   "desc": "Mission Commentary 540-589 10\"",
+   "date": "1969-03-11",
+   "met": [
+    708720,
+    765900
+   ],
+   "files": []
+  },
+  {
+   "tape": "089-AAA",
+   "desc": "Mission Commentary 589 10\"",
+   "date": "1969-03-12",
+   "met": [
+    765900,
+    781320
+   ],
+   "files": []
+  },
+  {
+   "tape": "090-AAA",
+   "desc": "Mission Commentary 590-605 10\"",
+   "date": "1969-03-12",
+   "met": [
+    781620,
+    799620
+   ],
+   "files": []
+  },
+  {
+   "tape": "091-AAA",
+   "desc": "Mission Commentary 591-650 10\"",
+   "date": "1969-03-12",
+   "met": [
+    799620,
+    865740
+   ],
+   "files": []
+  },
+  {
+   "tape": "092-AAA",
+   "desc": "Mission Commentary 650-657 10\"",
+   "date": "1969-03-13",
+   "met": [
+    865740,
+    null
+   ],
+   "files": []
+  }
+ ],
+ "Apollo10": [
+  {
+   "tape": "094-AAA",
+   "desc": "Historical Return of Lunar Module Air to Ground and PAO Commentary",
+   "date": "1969-05-00",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "094-AAA.mp3",
+     "secs": 11527.0
+    }
+   ]
+  },
+  {
+   "tape": "910-AAC",
+   "desc": "Mission Commentary contains launch",
+   "date": "1969-05-18",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "910-AAC.mp3",
+     "secs": 8373.0
+    }
+   ]
+  },
+  {
+   "tape": "911-AAC",
+   "desc": "Mission Commentary contains launch",
+   "date": "1969-05-18",
+   "met": [
+    null,
+    6960
+   ],
+   "files": [
+    {
+     "name": "911-AAC.mp3",
+     "secs": 10933.0
+    }
+   ]
+  },
+  {
+   "tape": "095-AAA",
+   "desc": "Historical Air to Ground and PAO Commentary",
+   "date": "1969-05-18",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "095-AAA.mp3",
+     "secs": 11516.0
+    }
+   ]
+  },
+  {
+   "tape": "912-AAC",
+   "desc": "Mission Commentary MC-41",
+   "date": "1969-05-18",
+   "met": [
+    6300,
+    19380
+   ],
+   "files": [
+    {
+     "name": "912-AAC.mp3",
+     "secs": 10933.0
+    }
+   ]
+  },
+  {
+   "tape": "096-AAA",
+   "desc": "Historical Air to Ground and PAO Commentary",
+   "date": "1969-05-18",
+   "met": [
+    33600,
+    45720
+   ],
+   "files": []
+  },
+  {
+   "tape": "097-AAA",
+   "desc": "Historical Air to Ground and PAO Commentary",
+   "date": "1969-05-18",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "913-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-19",
+   "met": [
+    19380,
+    0
+   ],
+   "files": [
+    {
+     "name": "913-AAC.mp3",
+     "secs": 11787.0
+    }
+   ]
+  },
+  {
+   "tape": "914-AAC",
+   "desc": "Mission Commentary MC-98",
+   "date": "1969-05-19",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "914-AAC.mp3",
+     "secs": 5969.0
+    }
+   ]
+  },
+  {
+   "tape": "098-AAA",
+   "desc": "Historical Air to Ground and PAO Commentary",
+   "date": "1969-05-19",
+   "met": [
+    31200,
+    57060
+   ],
+   "files": []
+  },
+  {
+   "tape": "915-AAC",
+   "desc": "Mission Commentary MC-20",
+   "date": "1969-05-19",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "915-AAC.mp3",
+     "secs": 11787.0
+    }
+   ]
+  },
+  {
+   "tape": "916-AAC",
+   "desc": "Mission Commentary MC-159",
+   "date": "1969-05-20",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "916-AAC.mp3",
+     "secs": 11743.0
+    }
+   ]
+  },
+  {
+   "tape": "917-AAC",
+   "desc": "Mission Commentary MC-181",
+   "date": "1969-05-20",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "917-AAC.mp3",
+     "secs": 11842.0
+    }
+   ]
+  },
+  {
+   "tape": "918-AAC",
+   "desc": "Mission Commentary MC-199",
+   "date": "1969-05-20",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "918-AAC.mp3",
+     "secs": 11787.0
+    }
+   ]
+  },
+  {
+   "tape": "919-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-20",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "919-AAC.mp3",
+     "secs": 6703.0
+    }
+   ]
+  },
+  {
+   "tape": "920-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-21",
+   "met": [
+    215640,
+    261420
+   ],
+   "files": [
+    {
+     "name": "920-AAC.mp3",
+     "secs": 11390.0
+    }
+   ]
+  },
+  {
+   "tape": "921-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-21",
+   "met": [
+    261420,
+    271920
+   ],
+   "files": [
+    {
+     "name": "921-AAC.mp3",
+     "secs": 8116.0
+    }
+   ]
+  },
+  {
+   "tape": "922-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-21",
+   "met": [
+    271920,
+    286320
+   ],
+   "files": [
+    {
+     "name": "922-AAC.mp3",
+     "secs": 11370.0
+    }
+   ]
+  },
+  {
+   "tape": "923-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-21",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "923-AAC.mp3",
+     "secs": 11370.0
+    }
+   ]
+  },
+  {
+   "tape": "924-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-22",
+   "met": [
+    300060,
+    336060
+   ],
+   "files": [
+    {
+     "name": "924-AAC.mp3",
+     "secs": 11370.0
+    }
+   ]
+  },
+  {
+   "tape": "925-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-22",
+   "met": [
+    336060,
+    351900
+   ],
+   "files": [
+    {
+     "name": "925-AAC.mp3",
+     "secs": 11557.0
+    }
+   ]
+  },
+  {
+   "tape": "926-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-22",
+   "met": [
+    351900,
+    369360
+   ],
+   "files": [
+    {
+     "name": "926-AAC.mp3",
+     "secs": 11818.0
+    }
+   ]
+  },
+  {
+   "tape": "927-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-22",
+   "met": [
+    369360,
+    385020
+   ],
+   "files": [
+    {
+     "name": "927-AAC.mp3",
+     "secs": 11084.0
+    }
+   ]
+  },
+  {
+   "tape": "928-AAC",
+   "desc": "Mission Commentary MC-397",
+   "date": "1969-05-23",
+   "met": [
+    385020,
+    399300
+   ],
+   "files": [
+    {
+     "name": "928-AAC.mp3",
+     "secs": 8398.0
+    }
+   ]
+  },
+  {
+   "tape": "929-AAC",
+   "desc": "Mission Commentary MC-417",
+   "date": "1969-05-23",
+   "met": [
+    399300,
+    432000
+   ],
+   "files": [
+    {
+     "name": "929-AAC.mp3",
+     "secs": 11159.0
+    }
+   ]
+  },
+  {
+   "tape": "848-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-23",
+   "met": [
+    432000,
+    450420
+   ],
+   "files": [
+    {
+     "name": "848-AAC.mp3",
+     "secs": 11107.0
+    }
+   ]
+  },
+  {
+   "tape": "849-AAC",
+   "desc": "Mission Commentary MC-451",
+   "date": "1969-05-24",
+   "met": [
+    451920,
+    475800
+   ],
+   "files": [
+    {
+     "name": "849-AAC.mp3",
+     "secs": 11291.0
+    }
+   ]
+  },
+  {
+   "tape": "850-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-24",
+   "met": [
+    475800,
+    490020
+   ],
+   "files": [
+    {
+     "name": "850-AAC.mp3",
+     "secs": 3506.0
+    }
+   ]
+  },
+  {
+   "tape": "851-AAC",
+   "desc": "Mission Commentary MC-470",
+   "date": "1969-05-24",
+   "met": [
+    490020,
+    497460
+   ],
+   "files": [
+    {
+     "name": "851-AAC.mp3",
+     "secs": 11588.0
+    }
+   ]
+  },
+  {
+   "tape": "852-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-24",
+   "met": [
+    497460,
+    530760
+   ],
+   "files": [
+    {
+     "name": "852-AAC.mp3",
+     "secs": 11904.0
+    }
+   ]
+  },
+  {
+   "tape": "855-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-25",
+   "met": [
+    530760,
+    543540
+   ],
+   "files": [
+    {
+     "name": "855-AAC.mp3",
+     "secs": 11588.0
+    }
+   ]
+  },
+  {
+   "tape": "853-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-25",
+   "met": [
+    543540,
+    595860
+   ],
+   "files": [
+    {
+     "name": "853-AAC.mp3",
+     "secs": 11826.0
+    }
+   ]
+  },
+  {
+   "tape": "856-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-25",
+   "met": [
+    595860,
+    608400
+   ],
+   "files": [
+    {
+     "name": "856-AAC.mp3",
+     "secs": 11826.0
+    }
+   ]
+  },
+  {
+   "tape": "857-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-25",
+   "met": [
+    608400,
+    623640
+   ],
+   "files": [
+    {
+     "name": "857-AAC.mp3",
+     "secs": 11826.0
+    }
+   ]
+  },
+  {
+   "tape": "859-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-25",
+   "met": [
+    623640,
+    642420
+   ],
+   "files": [
+    {
+     "name": "859-AAC.mp3",
+     "secs": 4661.0
+    }
+   ]
+  },
+  {
+   "tape": "858-AAC",
+   "desc": "Mission Commentary MC-613",
+   "date": "1969-05-25",
+   "met": [
+    635220,
+    669960
+   ],
+   "files": [
+    {
+     "name": "858-AAC.mp3",
+     "secs": 11826.0
+    }
+   ]
+  },
+  {
+   "tape": "862-AAC",
+   "desc": "Mission Commentary MC-619",
+   "date": "1969-05-26",
+   "met": [
+    669960,
+    675360
+   ],
+   "files": [
+    {
+     "name": "862-AAC.mp3",
+     "secs": 3677.0
+    }
+   ]
+  },
+  {
+   "tape": "860-AAC",
+   "desc": "Mission Commentary",
+   "date": "1969-05-26",
+   "met": [
+    675360,
+    685260
+   ],
+   "files": [
+    {
+     "name": "860-AAC.mp3",
+     "secs": 11445.0
+    }
+   ]
+  },
+  {
+   "tape": "861-AAC",
+   "desc": "Mission Commentary thru splashdown",
+   "date": "1969-05-26",
+   "met": [
+    685260,
+    0
+   ],
+   "files": [
+    {
+     "name": "861-AAC.mp3",
+     "secs": 9028.0
+    }
+   ]
+  }
+ ],
+ "Apollo11Audio": [
+  {
+   "tape": "155-AAA",
+   "desc": "Mission Commentary 1-26 contains launch",
+   "date": "1969-07-14",
+   "met": [
+    null,
+    10320
+   ],
+   "files": [
+    {
+     "name": "155-AAA.mp3",
+     "secs": 11534.0
+    }
+   ]
+  },
+  {
+   "tape": "156-AAA",
+   "desc": "Mission Commentary 27-43",
+   "date": "1969-07-16",
+   "met": [
+    10380,
+    23100
+   ],
+   "files": [
+    {
+     "name": "156-AAA.mp3",
+     "secs": 10432.5
+    }
+   ]
+  },
+  {
+   "tape": "157-AAA",
+   "desc": "Mission Commentary 44-59",
+   "date": "1969-07-16",
+   "met": [
+    23100,
+    36960
+   ],
+   "files": [
+    {
+     "name": "157-AAA.mp3",
+     "secs": 11515.5
+    }
+   ]
+  },
+  {
+   "tape": "158-AAA",
+   "desc": "Mission Commentary 60-87",
+   "date": "1969-07-17",
+   "met": [
+    36960,
+    85860
+   ],
+   "files": [
+    {
+     "name": "158-AAA.mp3",
+     "secs": 11543.0
+    }
+   ]
+  },
+  {
+   "tape": "159-AAA",
+   "desc": "Mission Commentary 88-99",
+   "date": "1969-07-17",
+   "met": [
+    85860,
+    97680
+   ],
+   "files": [
+    {
+     "name": "159-AAA.mp3",
+     "secs": 11875.4
+    }
+   ]
+  },
+  {
+   "tape": "160-AAA",
+   "desc": "Mission Commentary 100-111",
+   "date": "1969-07-17",
+   "met": [
+    97680,
+    108840
+   ],
+   "files": [
+    {
+     "name": "160-AAA.mp3",
+     "secs": 11668.0
+    }
+   ]
+  },
+  {
+   "tape": "161-AAA",
+   "desc": "Mission Commentary 112-126",
+   "date": "1969-07-17",
+   "met": [
+    108840,
+    124560
+   ],
+   "files": [
+    {
+     "name": "161-AAA.mp3",
+     "secs": 11790.0
+    }
+   ]
+  },
+  {
+   "tape": "162-AAA",
+   "desc": "Mission Commentary 127-154",
+   "date": "1969-07-18",
+   "met": [
+    124560,
+    175740
+   ],
+   "files": [
+    {
+     "name": "162-AAA.mp3",
+     "secs": 11155.8
+    }
+   ]
+  },
+  {
+   "tape": "163-AAA",
+   "desc": "Mission Commentary 155-163",
+   "date": "1969-07-18",
+   "met": [
+    175740,
+    191100
+   ],
+   "files": [
+    {
+     "name": "163-AAA.mp3",
+     "secs": 10615.5
+    }
+   ]
+  },
+  {
+   "tape": "164-AAA",
+   "desc": "Mission Commentary 164-172",
+   "date": "1969-07-18",
+   "met": [
+    191100,
+    126000
+   ],
+   "files": [
+    {
+     "name": "164-AAA.mp3",
+     "secs": 11466.8
+    }
+   ]
+  },
+  {
+   "tape": "165-AAA",
+   "desc": "Mission Commentary 173-187",
+   "date": "1969-07-18",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "165-AAA.mp3",
+     "secs": 9673.1
+    }
+   ]
+  },
+  {
+   "tape": "166-AAA",
+   "desc": "Mission Commentary 188-201 crew plays music. ..\"Who's on horns. ..Whats the music for. ..3rd",
+   "date": "1969-07-18",
+   "met": [
+    208860,
+    221940
+   ],
+   "files": [
+    {
+     "name": "166-AAA.mp3",
+     "secs": 11480.5
+    }
+   ]
+  },
+  {
+   "tape": "167-AAA",
+   "desc": "Mission Commentary 202-223",
+   "date": "1969-07-18",
+   "met": [
+    221940,
+    266100
+   ],
+   "files": [
+    {
+     "name": "167-AAA.mp3",
+     "secs": 11538.5
+    }
+   ]
+  },
+  {
+   "tape": "168-AAA",
+   "desc": "Mission Commentary 224-236",
+   "date": "1969-07-19",
+   "met": [
+    266100,
+    279240
+   ],
+   "files": [
+    {
+     "name": "168-AAA.mp3",
+     "secs": 11879.9
+    }
+   ]
+  },
+  {
+   "tape": "169-AAA",
+   "desc": "Mission Commentary 237-253",
+   "date": "1969-07-19",
+   "met": [
+    279240,
+    297000
+   ],
+   "files": [
+    {
+     "name": "169-AAA.mp3",
+     "secs": 11821.1
+    }
+   ]
+  },
+  {
+   "tape": "170-AAA",
+   "desc": "Mission Commentary 254-266",
+   "date": "1969-07-19",
+   "met": [
+    297000,
+    307380
+   ],
+   "files": [
+    {
+     "name": "170-AAA.mp3",
+     "secs": 8323.3
+    }
+   ]
+  },
+  {
+   "tape": "171-AAA",
+   "desc": "Mission Commentary 267-285",
+   "date": "1969-07-19",
+   "met": [
+    307380,
+    353760
+   ],
+   "files": [
+    {
+     "name": "171-AAA.mp3",
+     "secs": 11859.9
+    }
+   ]
+  },
+  {
+   "tape": "172-AAA",
+   "desc": "Mission Commentary 286-303 contains undocking and \"Eagle has wings\"\"fine lookin' flying",
+   "date": "1969-07-20",
+   "met": [
+    353760,
+    367920
+   ],
+   "files": [
+    {
+     "name": "172-AAA.mp3",
+     "secs": 10308.1
+    }
+   ]
+  },
+  {
+   "tape": "173-AAA",
+   "desc": "Mission Commentary 304-322",
+   "date": "1969-07-20",
+   "met": [
+    367920,
+    382620
+   ],
+   "files": [
+    {
+     "name": "173-AAA.mp3",
+     "secs": 11456.6
+    }
+   ]
+  },
+  {
+   "tape": "174-AAA",
+   "desc": "Mission Commentary 323-339 contains beginning of EVA",
+   "date": "1969-07-20",
+   "met": [
+    382620,
+    393660
+   ],
+   "files": [
+    {
+     "name": "174-AAA.mp3",
+     "secs": 11176.0
+    }
+   ]
+  },
+  {
+   "tape": "175-AAA",
+   "desc": "Mission Commentary contains \"I want to back up and partially close the hatch...\" also",
+   "date": "1969-07-21",
+   "met": [
+    393660,
+    401820
+   ],
+   "files": [
+    {
+     "name": "175-AAA.mp3",
+     "secs": 8077.6
+    }
+   ]
+  },
+  {
+   "tape": "176-AAA",
+   "desc": "Mission Commentary 352-381",
+   "date": "1969-07-21",
+   "met": [
+    401820,
+    408660
+   ],
+   "files": [
+    {
+     "name": "176-AAA.mp3",
+     "secs": 6813.2
+    }
+   ]
+  },
+  {
+   "tape": "177-AAA",
+   "desc": "Mission Commentary 381-401",
+   "date": "1969-07-21",
+   "met": [
+    408660,
+    443100
+   ],
+   "files": [
+    {
+     "name": "177-AAA.mp3",
+     "secs": 9904.7
+    }
+   ]
+  },
+  {
+   "tape": "178-AAA",
+   "desc": "Mission Commentary 402-418",
+   "date": "1969-07-21",
+   "met": [
+    443100,
+    456900
+   ],
+   "files": [
+    {
+     "name": "178-AAA.mp3",
+     "secs": 11480.9
+    }
+   ]
+  },
+  {
+   "tape": "179-AAA",
+   "desc": "Mission Commentary 419-433",
+   "date": "1969-07-21",
+   "met": [
+    456900,
+    477480
+   ],
+   "files": [
+    {
+     "name": "179-AAA.mp3",
+     "secs": 11251.2
+    }
+   ]
+  },
+  {
+   "tape": "180-AAA",
+   "desc": "Mission Commentary 434-444",
+   "date": "1969-07-21",
+   "met": [
+    477480,
+    487920
+   ],
+   "files": [
+    {
+     "name": "180-AAA.mp3",
+     "secs": 7778.8
+    }
+   ]
+  },
+  {
+   "tape": "181-AAA",
+   "desc": "Mission Commentary 445-470",
+   "date": "1969-07-22",
+   "met": [
+    487920,
+    536340
+   ],
+   "files": [
+    {
+     "name": "181-AAA.mp3",
+     "secs": 11637.2
+    }
+   ]
+  },
+  {
+   "tape": "182-AAA",
+   "desc": "Mission Commentary 470-476",
+   "date": "1969-07-22",
+   "met": [
+    536340,
+    545220
+   ],
+   "files": [
+    {
+     "name": "182-AAA.mp3",
+     "secs": 8817.3
+    }
+   ]
+  },
+  {
+   "tape": "183-AAA",
+   "desc": "Mission Commentary 477-492",
+   "date": "1969-07-22",
+   "met": [
+    545220,
+    563640
+   ],
+   "files": [
+    {
+     "name": "183-AAA.mp3",
+     "secs": 11269.6
+    }
+   ]
+  },
+  {
+   "tape": "184-AAA",
+   "desc": "Mission Commentary 493-513",
+   "date": "1969-07-23",
+   "met": [
+    563640,
+    622800
+   ],
+   "files": [
+    {
+     "name": "184-AAA.mp3",
+     "secs": 9566.8
+    }
+   ]
+  },
+  {
+   "tape": "185-AAA",
+   "desc": "Mission Commentary 514-525",
+   "date": "1969-07-23",
+   "met": [
+    622800,
+    637920
+   ],
+   "files": [
+    {
+     "name": "185-AAA.mp3",
+     "secs": 11128.6
+    }
+   ]
+  },
+  {
+   "tape": "186-AAA",
+   "desc": "Mission Commentary 526-534",
+   "date": "1969-07-23",
+   "met": [
+    637920,
+    647400
+   ],
+   "files": [
+    {
+     "name": "186-AAA.mp3",
+     "secs": 7340.4
+    }
+   ]
+  },
+  {
+   "tape": "187-AAA",
+   "desc": "Mission Commentary 535-550",
+   "date": "1969-07-24",
+   "met": [
+    647400,
+    684660
+   ],
+   "files": [
+    {
+     "name": "187-AAA.mp3",
+     "secs": 10012.9
+    }
+   ]
+  },
+  {
+   "tape": "188-AAA",
+   "desc": "Mission Commentary 551-561",
+   "date": "1969-07-24",
+   "met": [
+    684660,
+    696180
+   ],
+   "files": [
+    {
+     "name": "188-AAA.mp3",
+     "secs": 11488.5
+    }
+   ]
+  }
+ ],
+ "Apollo12Audio": [
+  {
+   "tape": "358-AAA",
+   "desc": "Mission Commentary",
+   "date": "1969-11-14",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "358-AAA.mp3",
+     "secs": 11556.5
+    }
+   ]
+  },
+  {
+   "tape": "359-AAA",
+   "desc": "Mission Commentary",
+   "date": "1969-11-14",
+   "met": [
+    6480,
+    20580
+   ],
+   "files": [
+    {
+     "name": "359-AAA.mp3",
+     "secs": 11674.1
+    }
+   ]
+  },
+  {
+   "tape": "360-AAA",
+   "desc": "Mission Commentary 41-61",
+   "date": "1969-11-14",
+   "met": [
+    20580,
+    33600
+   ],
+   "files": [
+    {
+     "name": "360-AAA.mp3",
+     "secs": 11703.5
+    }
+   ]
+  },
+  {
+   "tape": "361-AAA",
+   "desc": "Mission Commentary 62-91",
+   "date": "1969-11-14",
+   "met": [
+    33600,
+    102000
+   ],
+   "files": [
+    {
+     "name": "361-AAA.mp3",
+     "secs": 10994.1
+    }
+   ]
+  },
+  {
+   "tape": "362-AAA",
+   "desc": "Mission Commentary 91-106",
+   "date": "1969-11-15",
+   "met": [
+    102000,
+    115800
+   ],
+   "files": [
+    {
+     "name": "362-AAA.mp3",
+     "secs": 11578.5
+    }
+   ]
+  },
+  {
+   "tape": "363-AAA",
+   "desc": "Mission Commentary 107-137",
+   "date": "1969-11-15",
+   "met": [
+    null,
+    null
+   ],
+   "files": []
+  },
+  {
+   "tape": "364-AAA",
+   "desc": "Mission Commentary 136-169",
+   "date": "1969-11-16",
+   "met": [
+    192660,
+    230400
+   ],
+   "files": [
+    {
+     "name": "364-AAA.mp3",
+     "secs": 11473.8
+    }
+   ]
+  },
+  {
+   "tape": "365-AAA",
+   "desc": "Mission Commentary 169-194",
+   "date": "1969-11-17",
+   "met": [
+    230400,
+    285660
+   ],
+   "files": [
+    {
+     "name": "365-AAA.mp3",
+     "secs": 11652.0
+    }
+   ]
+  },
+  {
+   "tape": "366-AAA",
+   "desc": "Mission Commentary 195-207",
+   "date": "1969-11-17",
+   "met": [
+    285660,
+    295260
+   ],
+   "files": [
+    {
+     "name": "366-AAA.mp3",
+     "secs": 10696.4
+    }
+   ]
+  },
+  {
+   "tape": "367-AAA",
+   "desc": "Mission Commentary 207-221",
+   "date": "1969-11-17",
+   "met": [
+    295260,
+    312840
+   ],
+   "files": [
+    {
+     "name": "367-AAA.mp3",
+     "secs": 11707.2
+    }
+   ]
+  },
+  {
+   "tape": "368-AAA",
+   "desc": "Mission Commentary 222-237",
+   "date": "1969-11-18",
+   "met": [
+    312840,
+    328320
+   ],
+   "files": [
+    {
+     "name": "368-AAA.mp3",
+     "secs": 10569.6
+    }
+   ]
+  },
+  {
+   "tape": "369-AAA",
+   "desc": "Mission Commentary 238-247",
+   "date": "1969-11-18",
+   "met": [
+    328320,
+    347580
+   ],
+   "files": [
+    {
+     "name": "369-AAA.mp3",
+     "secs": 11291.8
+    }
+   ]
+  },
+  {
+   "tape": "370-AAA",
+   "desc": "Mission Commentary 248-254",
+   "date": "1969-11-18",
+   "met": [
+    347580,
+    364200
+   ],
+   "files": [
+    {
+     "name": "370-AAA.mp3",
+     "secs": 11732.9
+    }
+   ]
+  },
+  {
+   "tape": "371-AAA",
+   "desc": "Mission Commentary 255-270",
+   "date": "1969-11-18",
+   "met": [
+    364200,
+    383820
+   ],
+   "files": [
+    {
+     "name": "371-AAA.mp3",
+     "secs": 11657.6
+    }
+   ]
+  },
+  {
+   "tape": "372-AAA",
+   "desc": "Mission Commentary 271-287 lunar descent/PDI at 110:20:38",
+   "date": "1969-11-18",
+   "met": [
+    383820,
+    400260
+   ],
+   "files": [
+    {
+     "name": "372-AAA.mp3",
+     "secs": 11626.3
+    }
+   ]
+  },
+  {
+   "tape": "373-AAA",
+   "desc": "Mission Commentary 288-305",
+   "date": "1969-11-19",
+   "met": [
+    400260,
+    414180
+   ],
+   "files": [
+    {
+     "name": "373-AAA.mp3",
+     "secs": 11676.2
+    }
+   ]
+  },
+  {
+   "tape": "374-AAA",
+   "desc": "Mission Commentary 306-325 EVA-1 tape lof 2",
+   "date": "1969-11-19",
+   "met": [
+    414180,
+    425340
+   ],
+   "files": [
+    {
+     "name": "374-AAA.mp3",
+     "secs": 11184.8
+    }
+   ]
+  },
+  {
+   "tape": "375-AAA",
+   "desc": "Mission Commentary 326-341 EVA-1 tape 2of2",
+   "date": "1969-11-19",
+   "met": [
+    425340,
+    438060
+   ],
+   "files": [
+    {
+     "name": "375-AAA.mp3",
+     "secs": 11016.6
+    }
+   ]
+  },
+  {
+   "tape": "376-AAA",
+   "desc": "Mission Commentary 342-348",
+   "date": "1969-11-19",
+   "met": [
+    438060,
+    452760
+   ],
+   "files": [
+    {
+     "name": "376-AAA.mp3",
+     "secs": 11510.5
+    }
+   ]
+  },
+  {
+   "tape": "377-AAA",
+   "desc": "Mission Commentary 349-361",
+   "date": "1969-11-19",
+   "met": [
+    452760,
+    466980
+   ],
+   "files": [
+    {
+     "name": "377-AAA.mp3",
+     "secs": 11657.6
+    }
+   ]
+  },
+  {
+   "tape": "378-AAA",
+   "desc": "Mission Commentary 362-388 EVA-1 Roll lof 2",
+   "date": "1969-11-19",
+   "met": [
+    466980,
+    478500
+   ],
+   "files": [
+    {
+     "name": "378-AAA.mp3",
+     "secs": 11407.6
+    }
+   ]
+  },
+  {
+   "tape": "382-AAA",
+   "desc": "Mission Commentary 454-470",
+   "date": "1969-11-20",
+   "met": [
+    517200,
+    533700
+   ],
+   "files": [
+    {
+     "name": "382-AAA.mp3",
+     "secs": 11438.9
+    }
+   ]
+  },
+  {
+   "tape": "383-AAA",
+   "desc": "Mission Commentary 471-488",
+   "date": "1969-11-20",
+   "met": [
+    533700,
+    568560
+   ],
+   "files": [
+    {
+     "name": "383-AAA.mp3",
+     "secs": 11587.7
+    }
+   ]
+  },
+  {
+   "tape": "384-AAA",
+   "desc": "Mission Commentary 489-503",
+   "date": "1969-11-20",
+   "met": [
+    568560,
+    587340
+   ],
+   "files": [
+    {
+     "name": "384-AAA.mp3",
+     "secs": 10951.8
+    }
+   ]
+  },
+  {
+   "tape": "385-AAA",
+   "desc": "Mission Commentary 503-515",
+   "date": "1969-11-21",
+   "met": [
+    587340,
+    604320
+   ],
+   "files": [
+    {
+     "name": "385-AAA.mp3",
+     "secs": 11527.1
+    }
+   ]
+  },
+  {
+   "tape": "386-AAA",
+   "desc": "Mission Commentary 516-526",
+   "date": "1969-11-21",
+   "met": [
+    604320,
+    619860
+   ],
+   "files": [
+    {
+     "name": "386-AAA.mp3",
+     "secs": 10100.9
+    }
+   ]
+  },
+  {
+   "tape": "387-AAA",
+   "desc": "Mission Commentary 527-548",
+   "date": "1969-11-21",
+   "met": [
+    619860,
+    675060
+   ],
+   "files": [
+    {
+     "name": "387-AAA.mp3",
+     "secs": 11494.0
+    }
+   ]
+  },
+  {
+   "tape": "388-AAA",
+   "desc": "Mission Commentary 548-560",
+   "date": "1969-11-22",
+   "met": [
+    675060,
+    686760
+   ],
+   "files": [
+    {
+     "name": "388-AAA.mp3",
+     "secs": 11269.8
+    }
+   ]
+  },
+  {
+   "tape": "389-AAA",
+   "desc": "Mission Commentary 561-576",
+   "date": "1969-11-22",
+   "met": [
+    686760,
+    700260
+   ],
+   "files": [
+    {
+     "name": "389-AAA.mp3",
+     "secs": 10689.0
+    }
+   ]
+  },
+  {
+   "tape": "390-AAA",
+   "desc": "Mission Commentary 577-599",
+   "date": "1969-11-22",
+   "met": [
+    700260,
+    720240
+   ],
+   "files": [
+    {
+     "name": "390-AAA.mp3",
+     "secs": 11416.7
+    }
+   ]
+  },
+  {
+   "tape": "391-AAA",
+   "desc": "Mission Commentary 600-614",
+   "date": "1969-11-22",
+   "met": [
+    720240,
+    758520
+   ],
+   "files": [
+    {
+     "name": "391-AAA.mp3",
+     "secs": 11416.7
+    }
+   ]
+  },
+  {
+   "tape": "392-AAA",
+   "desc": "Mission Commentary 614-624",
+   "date": "1969-11-23",
+   "met": [
+    758520,
+    769740
+   ],
+   "files": [
+    {
+     "name": "392-AAA.mp3",
+     "secs": 11416.7
+    }
+   ]
+  },
+  {
+   "tape": "393-AAA",
+   "desc": "Mission Commentary 625-636",
+   "date": "1969-11-23",
+   "met": [
+    769740,
+    774000
+   ],
+   "files": [
+    {
+     "name": "393-AAA.mp3",
+     "secs": 11662.4
+    }
+   ]
+  },
+  {
+   "tape": "394-AAA",
+   "desc": "Mission Commentary 637-653",
+   "date": "1969-11-23",
+   "met": [
+    774000,
+    793200
+   ],
+   "files": [
+    {
+     "name": "394-AAA.mp3",
+     "secs": 11614.1
+    }
+   ]
+  },
+  {
+   "tape": "395-AAA",
+   "desc": "Mission Commentary 654-662",
+   "date": "1969-11-23",
+   "met": [
+    793200,
+    804900
+   ],
+   "files": [
+    {
+     "name": "395-AAA.mp3",
+     "secs": 11612.3
+    }
+   ]
+  },
+  {
+   "tape": "396-AAA",
+   "desc": "Mission Commentary 663-690",
+   "date": "1969-11-23",
+   "met": [
+    804900,
+    847140
+   ],
+   "files": [
+    {
+     "name": "396-AAA.mp3",
+     "secs": 11674.1
+    }
+   ]
+  },
+  {
+   "tape": "397-AAA",
+   "desc": "Mission Commentary 691-705",
+   "date": "1969-11-24",
+   "met": [
+    847140,
+    858720
+   ],
+   "files": [
+    {
+     "name": "397-AAA.mp3",
+     "secs": 11762.3
+    }
+   ]
+  },
+  {
+   "tape": "398-AAA",
+   "desc": "Mission Commentary 706-723",
+   "date": "1969-11-24",
+   "met": [
+    858720,
+    870360
+   ],
+   "files": [
+    {
+     "name": "398-AAA.mp3",
+     "secs": 11703.5
+    }
+   ]
+  },
+  {
+   "tape": "399-AAA",
+   "desc": "Mission Commentary 724-EOM contains President Nixon's Phone Call",
+   "date": "1969-11-24",
+   "met": [
+    870360,
+    null
+   ],
+   "files": [
+    {
+     "name": "399-AAA.mp3",
+     "secs": 11310.0
+    }
+   ]
+  },
+  {
+   "tape": "400-AAA",
+   "desc": "Mission Commentary through President Nixon's Phone Call",
+   "date": "1969-11-24",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "400-AAA.mp3",
+     "secs": 5617.6
+    }
+   ]
+  }
+ ],
+ "Apollo13Audio": [
+  {
+   "tape": "405-AAA",
+   "desc": "Historical MC 1-39 7TRK",
+   "date": "1970-04-11",
+   "met": [
+    5400,
+    16500
+   ],
+   "files": [
+    {
+     "name": "405-AAA_TRACK-1.mp3",
+     "secs": 23813.0
+    },
+    {
+     "name": "405-AAA_TRACK-2.mp3",
+     "secs": 23813.0
+    },
+    {
+     "name": "405-AAA_TRACK-3.mp3",
+     "secs": 23813.0
+    },
+    {
+     "name": "405-AAA_TRACK-4.mp3",
+     "secs": 23813.0
+    },
+    {
+     "name": "405-AAA_TRACK-5.mp3",
+     "secs": 23813.0
+    },
+    {
+     "name": "405-AAA_TRACK-6.mp3",
+     "secs": 23813.0
+    },
+    {
+     "name": "405-AAA_TRACK-7.mp3",
+     "secs": 23813.0
+    }
+   ]
+  },
+  {
+   "tape": "406-AAA",
+   "desc": "Historical MC 39-52 7TRK",
+   "date": "1970-04-11",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "406-AAA_TRACK-1.mp3",
+     "secs": 23971.0
+    },
+    {
+     "name": "406-AAA_TRACK-2.mp3",
+     "secs": 23971.0
+    },
+    {
+     "name": "406-AAA_TRACK-3.mp3",
+     "secs": 23971.0
+    },
+    {
+     "name": "406-AAA_TRACK-4.mp3",
+     "secs": 23971.0
+    },
+    {
+     "name": "406-AAA_TRACK-5.mp3",
+     "secs": 23971.0
+    },
+    {
+     "name": "406-AAA_TRACK-6.mp3",
+     "secs": 23971.0
+    },
+    {
+     "name": "406-AAA_TRACK-7.mp3",
+     "secs": 23971.0
+    }
+   ]
+  },
+  {
+   "tape": "407-AAA",
+   "desc": "Historical MC 53-60 7TRK",
+   "date": "1970-04-12",
+   "met": [
+    39000,
+    60600
+   ],
+   "files": [
+    {
+     "name": "407-AAA_TRACK-1.mp3",
+     "secs": 22307.0
+    },
+    {
+     "name": "407-AAA_TRACK-2.mp3",
+     "secs": 22307.0
+    },
+    {
+     "name": "407-AAA_TRACK-3.mp3",
+     "secs": 22307.0
+    },
+    {
+     "name": "407-AAA_TRACK-4.mp3",
+     "secs": 22307.0
+    },
+    {
+     "name": "407-AAA_TRACK-5.mp3",
+     "secs": 22307.0
+    },
+    {
+     "name": "407-AAA_TRACK-6.mp3",
+     "secs": 22307.0
+    },
+    {
+     "name": "407-AAA_TRACK-7.mp3",
+     "secs": 22307.0
+    }
+   ]
+  },
+  {
+   "tape": "408-AAA",
+   "desc": "Historical MC 61-67 7TRK",
+   "date": "1970-04-12",
+   "met": [
+    60600,
+    82200
+   ],
+   "files": [
+    {
+     "name": "408-AAA_TRACK-1.mp3",
+     "secs": 23758.0
+    },
+    {
+     "name": "408-AAA_TRACK-2.mp3",
+     "secs": 23758.0
+    },
+    {
+     "name": "408-AAA_TRACK-3.mp3",
+     "secs": 23758.0
+    },
+    {
+     "name": "408-AAA_TRACK-4.mp3",
+     "secs": 23758.0
+    },
+    {
+     "name": "408-AAA_TRACK-5.mp3",
+     "secs": 23758.0
+    },
+    {
+     "name": "408-AAA_TRACK-6.mp3",
+     "secs": 23758.0
+    },
+    {
+     "name": "408-AAA_TRACK-7.mp3",
+     "secs": 23758.0
+    }
+   ]
+  },
+  {
+   "tape": "409-AAA",
+   "desc": "Historical MC 68-87 contains news of the day/Jack forgetting to file his income tax return",
+   "date": "1970-04-12",
+   "met": [
+    82200,
+    85620
+   ],
+   "files": [
+    {
+     "name": "409-AAA_TRACK-1.mp3",
+     "secs": 25682.0
+    },
+    {
+     "name": "409-AAA_TRACK-2.mp3",
+     "secs": 25682.0
+    },
+    {
+     "name": "409-AAA_TRACK-3.mp3",
+     "secs": 25682.0
+    },
+    {
+     "name": "409-AAA_TRACK-4.mp3",
+     "secs": 25682.0
+    },
+    {
+     "name": "409-AAA_TRACK-5.mp3",
+     "secs": 25682.0
+    },
+    {
+     "name": "409-AAA_TRACK-6.mp3",
+     "secs": 25682.0
+    },
+    {
+     "name": "409-AAA_TRACK-7.mp3",
+     "secs": 25682.0
+    }
+   ]
+  },
+  {
+   "tape": "410-AAA",
+   "desc": "Historical MC 88-111 response to Jacks income tax extension. ..can have 60 days if he is out of",
+   "date": "1970-04-12",
+   "met": [
+    85620,
+    127440
+   ],
+   "files": [
+    {
+     "name": "410-AAA_TRACK-1.mp3",
+     "secs": 24209.0
+    },
+    {
+     "name": "410-AAA_TRACK-2.mp3",
+     "secs": 24209.0
+    },
+    {
+     "name": "410-AAA_TRACK-3.mp3",
+     "secs": 24209.0
+    },
+    {
+     "name": "410-AAA_TRACK-4.mp3",
+     "secs": 24209.0
+    },
+    {
+     "name": "410-AAA_TRACK-5.mp3",
+     "secs": 24209.0
+    },
+    {
+     "name": "410-AAA_TRACK-6.mp3",
+     "secs": 24209.0
+    },
+    {
+     "name": "410-AAA_TRACK-7.mp3",
+     "secs": 24209.0
+    }
+   ]
+  },
+  {
+   "tape": "411-AAA",
+   "desc": "Historical MC 112-117 7TRK",
+   "date": "1970-04-13",
+   "met": [
+    127440,
+    146820
+   ],
+   "files": [
+    {
+     "name": "411-AAA_TRACK-1.mp3",
+     "secs": 20603.0
+    },
+    {
+     "name": "411-AAA_TRACK-2.mp3",
+     "secs": 20603.0
+    },
+    {
+     "name": "411-AAA_TRACK-3.mp3",
+     "secs": 20603.0
+    },
+    {
+     "name": "411-AAA_TRACK-4.mp3",
+     "secs": 20603.0
+    },
+    {
+     "name": "411-AAA_TRACK-5.mp3",
+     "secs": 20603.0
+    },
+    {
+     "name": "411-AAA_TRACK-6.mp3",
+     "secs": 20603.0
+    },
+    {
+     "name": "411-AAA_TRACK-7.mp3",
+     "secs": 20603.0
+    }
+   ]
+  },
+  {
+   "tape": "412-AAA",
+   "desc": "Historical MC 118-125 A&B 7TRK",
+   "date": "1970-04-13",
+   "met": [
+    146820,
+    168420
+   ],
+   "files": [
+    {
+     "name": "412-AAA_TRACK-1.mp3",
+     "secs": 25068.0
+    },
+    {
+     "name": "412-AAA_TRACK-2.mp3",
+     "secs": 25068.0
+    },
+    {
+     "name": "412-AAA_TRACK-3.mp3",
+     "secs": 25068.0
+    },
+    {
+     "name": "412-AAA_TRACK-4.mp3",
+     "secs": 25068.0
+    },
+    {
+     "name": "412-AAA_TRACK-5.mp3",
+     "secs": 25068.0
+    },
+    {
+     "name": "412-AAA_TRACK-6.mp3",
+     "secs": 25068.0
+    },
+    {
+     "name": "412-AAA_TRACK-7.mp3",
+     "secs": 25068.0
+    }
+   ]
+  },
+  {
+   "tape": "414-AAA",
+   "desc": "Historical MC 156-173 contains \"It's still going to zero and we're starting to think about the",
+   "date": "1970-04-13",
+   "met": [
+    190020,
+    204420
+   ],
+   "files": [
+    {
+     "name": "414-AAA_TRACK-1.mp3",
+     "secs": 23328.0
+    },
+    {
+     "name": "414-AAA_TRACK-2.mp3",
+     "secs": 23328.0
+    },
+    {
+     "name": "414-AAA_TRACK-3.mp3",
+     "secs": 23328.0
+    },
+    {
+     "name": "414-AAA_TRACK-5.mp3",
+     "secs": 23328.0
+    },
+    {
+     "name": "414-AAA_TRACK-6.mp3",
+     "secs": 23328.0
+    },
+    {
+     "name": "414-AAA_TRACK-7.mp3",
+     "secs": 23328.0
+    }
+   ]
+  },
+  {
+   "tape": "415-AAA",
+   "desc": "Historical MC 174-217 7TRK",
+   "date": "1970-04-14",
+   "met": [
+    204420,
+    233220
+   ],
+   "files": [
+    {
+     "name": "415-AAA_TRACK-1.mp3",
+     "secs": 23032.0
+    },
+    {
+     "name": "415-AAA_TRACK-2.mp3",
+     "secs": 23032.0
+    },
+    {
+     "name": "415-AAA_TRACK-3.mp3",
+     "secs": 23032.0
+    },
+    {
+     "name": "415-AAA_TRACK-4.mp3",
+     "secs": 23032.0
+    },
+    {
+     "name": "415-AAA_TRACK-5.mp3",
+     "secs": 23032.0
+    },
+    {
+     "name": "415-AAA_TRACK-6.mp3",
+     "secs": 23032.0
+    },
+    {
+     "name": "415-AAA_TRACK-7.mp3",
+     "secs": 23032.0
+    }
+   ]
+  },
+  {
+   "tape": "416-AAA",
+   "desc": "Historical MC 218-237 7TRK",
+   "date": "1970-04-14",
+   "met": [
+    233220,
+    254820
+   ],
+   "files": [
+    {
+     "name": "416-AAA_TRACK-1.mp3",
+     "secs": 22601.0
+    },
+    {
+     "name": "416-AAA_TRACK-2.mp3",
+     "secs": 22601.0
+    },
+    {
+     "name": "416-AAA_TRACK-3.mp3",
+     "secs": 22601.0
+    },
+    {
+     "name": "416-AAA_TRACK-4.mp3",
+     "secs": 22601.0
+    },
+    {
+     "name": "416-AAA_TRACK-5.mp3",
+     "secs": 22601.0
+    },
+    {
+     "name": "416-AAA_TRACK-6.mp3",
+     "secs": 22601.0
+    },
+    {
+     "name": "416-AAA_TRACK-7.mp3",
+     "secs": 22601.0
+    }
+   ]
+  },
+  {
+   "tape": "417-AAA",
+   "desc": "Historical MC 238-291 7TRK",
+   "date": "1970-04-14",
+   "met": [
+    254820,
+    285000
+   ],
+   "files": [
+    {
+     "name": "417-AAA_TRACK-1.mp3",
+     "secs": 23516.0
+    },
+    {
+     "name": "417-AAA_TRACK-2.mp3",
+     "secs": 23516.0
+    },
+    {
+     "name": "417-AAA_TRACK-3.mp3",
+     "secs": 23516.0
+    },
+    {
+     "name": "417-AAA_TRACK-4.mp3",
+     "secs": 23516.0
+    },
+    {
+     "name": "417-AAA_TRACK-5.mp3",
+     "secs": 23516.0
+    },
+    {
+     "name": "417-AAA_TRACK-6.mp3",
+     "secs": 23516.0
+    },
+    {
+     "name": "417-AAA_TRACK-7.mp3",
+     "secs": 23516.0
+    }
+   ]
+  },
+  {
+   "tape": "418-AAA",
+   "desc": "Historical MC 292-331 7TRK",
+   "date": "1970-04-15",
+   "met": [
+    285000,
+    298020
+   ],
+   "files": [
+    {
+     "name": "418-AAA_TRACK-1.mp3",
+     "secs": 24011.0
+    },
+    {
+     "name": "418-AAA_TRACK-2.mp3",
+     "secs": 24011.0
+    },
+    {
+     "name": "418-AAA_TRACK-3.mp3",
+     "secs": 24011.0
+    },
+    {
+     "name": "418-AAA_TRACK-4.mp3",
+     "secs": 24011.0
+    },
+    {
+     "name": "418-AAA_TRACK-5.mp3",
+     "secs": 24011.0
+    },
+    {
+     "name": "418-AAA_TRACK-6.mp3",
+     "secs": 24011.0
+    },
+    {
+     "name": "418-AAA_TRACK-7.mp3",
+     "secs": 24011.0
+    }
+   ]
+  },
+  {
+   "tape": "419-AAA",
+   "desc": "Historical MC 332-364 7TRK",
+   "date": "1970-04-15",
+   "met": [
+    298020,
+    319620
+   ],
+   "files": [
+    {
+     "name": "419-AAA_TRACK-1.mp3",
+     "secs": 23552.0
+    },
+    {
+     "name": "419-AAA_TRACK-2.mp3",
+     "secs": 23552.0
+    },
+    {
+     "name": "419-AAA_TRACK-3.mp3",
+     "secs": 23552.0
+    },
+    {
+     "name": "419-AAA_TRACK-4.mp3",
+     "secs": 23552.0
+    },
+    {
+     "name": "419-AAA_TRACK-5.mp3",
+     "secs": 23552.0
+    },
+    {
+     "name": "419-AAA_TRACK-6.mp3",
+     "secs": 23552.0
+    },
+    {
+     "name": "419-AAA_TRACK-7.mp3",
+     "secs": 23552.0
+    }
+   ]
+  },
+  {
+   "tape": "420-AAA",
+   "desc": "Historical MC 365-401 7TRK",
+   "date": "1970-04-15",
+   "met": [
+    319620,
+    341220
+   ],
+   "files": [
+    {
+     "name": "420-AAA_TRACK-1.mp3",
+     "secs": 23075.0
+    },
+    {
+     "name": "420-AAA_TRACK-2.mp3",
+     "secs": 23075.0
+    },
+    {
+     "name": "420-AAA_TRACK-3.mp3",
+     "secs": 23075.0
+    },
+    {
+     "name": "420-AAA_TRACK-4.mp3",
+     "secs": 23075.0
+    },
+    {
+     "name": "420-AAA_TRACK-5.mp3",
+     "secs": 23075.0
+    },
+    {
+     "name": "420-AAA_TRACK-6.mp3",
+     "secs": 23075.0
+    },
+    {
+     "name": "420-AAA_TRACK-7.mp3",
+     "secs": 23075.0
+    }
+   ]
+  },
+  {
+   "tape": "421-AAA",
+   "desc": "Historical MC 402-433 7TRK",
+   "date": "1970-04-15",
+   "met": [
+    341220,
+    362820
+   ],
+   "files": [
+    {
+     "name": "421-AAA_TRACK-1.mp3",
+     "secs": 23636.0
+    },
+    {
+     "name": "421-AAA_TRACK-2.mp3",
+     "secs": 23636.0
+    },
+    {
+     "name": "421-AAA_TRACK-3.mp3",
+     "secs": 23636.0
+    },
+    {
+     "name": "421-AAA_TRACK-4.mp3",
+     "secs": 23636.0
+    },
+    {
+     "name": "421-AAA_TRACK-5.mp3",
+     "secs": 23636.0
+    },
+    {
+     "name": "421-AAA_TRACK-6.mp3",
+     "secs": 23636.0
+    },
+    {
+     "name": "421-AAA_TRACK-7.mp3",
+     "secs": 23636.0
+    }
+   ]
+  },
+  {
+   "tape": "422-AAA",
+   "desc": "Historical MC 434-459 7TRK",
+   "date": "1970-04-15",
+   "met": [
+    362820,
+    384420
+   ],
+   "files": [
+    {
+     "name": "422-AAA_TRACK-1.mp3",
+     "secs": 23808.0
+    },
+    {
+     "name": "422-AAA_TRACK-2.mp3",
+     "secs": 23808.0
+    },
+    {
+     "name": "422-AAA_TRACK-3.mp3",
+     "secs": 23808.0
+    },
+    {
+     "name": "422-AAA_TRACK-4.mp3",
+     "secs": 23808.0
+    },
+    {
+     "name": "422-AAA_TRACK-5.mp3",
+     "secs": 23808.0
+    },
+    {
+     "name": "422-AAA_TRACK-6.mp3",
+     "secs": 23808.0
+    },
+    {
+     "name": "422-AAA_TRACK-7.mp3",
+     "secs": 23808.0
+    }
+   ]
+  },
+  {
+   "tape": "424-AAA",
+   "desc": "Historical MC 489-529 contains \"...extra clothes. ..nip of Jack Frost/. ..two pairs of",
+   "date": "1970-04-16",
+   "met": [
+    406020,
+    427740
+   ],
+   "files": [
+    {
+     "name": "424-AAA_TRACK-1.mp3",
+     "secs": 23722.0
+    },
+    {
+     "name": "424-AAA_TRACK-2.mp3",
+     "secs": 23722.0
+    },
+    {
+     "name": "424-AAA_TRACK-3.mp3",
+     "secs": 23722.0
+    },
+    {
+     "name": "424-AAA_TRACK-4.mp3",
+     "secs": 23722.0
+    },
+    {
+     "name": "424-AAA_TRACK-5.mp3",
+     "secs": 23722.0
+    },
+    {
+     "name": "424-AAA_TRACK-6.mp3",
+     "secs": 23722.0
+    },
+    {
+     "name": "424-AAA_TRACK-7.mp3",
+     "secs": 23722.0
+    }
+   ]
+  },
+  {
+   "tape": "425-AAA",
+   "desc": "Historical MC 522-551 Day 6 7TRK",
+   "date": "1970-04-16",
+   "met": [
+    427740,
+    448380
+   ],
+   "files": [
+    {
+     "name": "425-AAA_TRACK-1.mp3",
+     "secs": 21338.0
+    },
+    {
+     "name": "425-AAA_TRACK-2.mp3",
+     "secs": 21338.0
+    },
+    {
+     "name": "425-AAA_TRACK-3.mp3",
+     "secs": 21338.0
+    },
+    {
+     "name": "425-AAA_TRACK-4.mp3",
+     "secs": 21338.0
+    },
+    {
+     "name": "425-AAA_TRACK-5.mp3",
+     "secs": 21338.0
+    },
+    {
+     "name": "425-AAA_TRACK-6.mp3",
+     "secs": 21338.0
+    },
+    {
+     "name": "425-AAA_TRACK-7.mp3",
+     "secs": 21338.0
+    }
+   ]
+  },
+  {
+   "tape": "426-AAA",
+   "desc": "Historical MC 552-582 Day 7 7TRK",
+   "date": "1970-04-16",
+   "met": [
+    448380,
+    471600
+   ],
+   "files": [
+    {
+     "name": "426-AAA_TRACK-1.mp3",
+     "secs": 23634.0
+    },
+    {
+     "name": "426-AAA_TRACK-2.mp3",
+     "secs": 23634.0
+    },
+    {
+     "name": "426-AAA_TRACK-3.mp3",
+     "secs": 23634.0
+    },
+    {
+     "name": "426-AAA_TRACK-4.mp3",
+     "secs": 23634.0
+    },
+    {
+     "name": "426-AAA_TRACK-5.mp3",
+     "secs": 23634.0
+    },
+    {
+     "name": "426-AAA_TRACK-6.mp3",
+     "secs": 23634.0
+    },
+    {
+     "name": "426-AAA_TRACK-7.mp3",
+     "secs": 23634.0
+    }
+   ]
+  },
+  {
+   "tape": "421-AAA",
+   "desc": "Historical MC 583-597 Day 7 7TRK",
+   "date": "1970-04-17",
+   "met": [
+    471600,
+    493320
+   ],
+   "files": [
+    {
+     "name": "421-AAA_TRACK-1.mp3",
+     "secs": 23636.0
+    },
+    {
+     "name": "421-AAA_TRACK-2.mp3",
+     "secs": 23636.0
+    },
+    {
+     "name": "421-AAA_TRACK-3.mp3",
+     "secs": 23636.0
+    },
+    {
+     "name": "421-AAA_TRACK-4.mp3",
+     "secs": 23636.0
+    },
+    {
+     "name": "421-AAA_TRACK-5.mp3",
+     "secs": 23636.0
+    },
+    {
+     "name": "421-AAA_TRACK-6.mp3",
+     "secs": 23636.0
+    },
+    {
+     "name": "421-AAA_TRACK-7.mp3",
+     "secs": 23636.0
+    }
+   ]
+  },
+  {
+   "tape": "428-AAA",
+   "desc": "Historical MC 598-629 Day 7 7TRK",
+   "date": "1970-04-17",
+   "met": [
+    493320,
+    514080
+   ],
+   "files": [
+    {
+     "name": "428-AAA_TRACK-1.mp3",
+     "secs": 22948.0
+    },
+    {
+     "name": "428-AAA_TRACK-2.mp3",
+     "secs": 22948.0
+    },
+    {
+     "name": "428-AAA_TRACK-3.mp3",
+     "secs": 22948.0
+    },
+    {
+     "name": "428-AAA_TRACK-4.mp3",
+     "secs": 1654.0
+    },
+    {
+     "name": "428-AAA_TRACK-6.mp3",
+     "secs": 22948.0
+    },
+    {
+     "name": "428-AAA_TRACK-7.mp3",
+     "secs": 22948.0
+    }
+   ]
+  }
+ ],
+ "Apollo14": [
+  {
+   "tape": "441-AAA",
+   "desc": "Mission Commentary 1-43",
+   "date": "1971-01-31",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "441-AAA.mp3",
+     "secs": 11691.0
+    }
+   ]
+  },
+  {
+   "tape": "442-AAA",
+   "desc": "Mission Commentary 44-62",
+   "date": "1971-01-31",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "442-AAA.mp3",
+     "secs": 11691.0
+    }
+   ]
+  },
+  {
+   "tape": "443-AAA",
+   "desc": "Mission Commentary 63-68",
+   "date": "1971-01-31",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "443-AAA.mp3",
+     "secs": 11691.0
+    }
+   ]
+  },
+  {
+   "tape": "444-AAA",
+   "desc": "Mission Commentary 69-81",
+   "date": "1971-02-01",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "444-AAA.mp3",
+     "secs": 11400.0
+    }
+   ]
+  },
+  {
+   "tape": "445-AAA",
+   "desc": "Mission Commentary 82-102",
+   "date": "1971-02-01",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "445-AAA.mp3",
+     "secs": 11582.0
+    }
+   ]
+  },
+  {
+   "tape": "446-AAA",
+   "desc": "Mission Commentary 103-111",
+   "date": "1971-02-01",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "446-AAA.mp3",
+     "secs": 11563.0
+    }
+   ]
+  },
+  {
+   "tape": "447-AAA",
+   "desc": "Mission Commentary 112-117",
+   "date": "1971-02-01",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "447-AAA.mp3",
+     "secs": 11452.0
+    }
+   ]
+  },
+  {
+   "tape": "448-AAA",
+   "desc": "Mission Commentary 118-127",
+   "date": "1971-02-02",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "448-AAA.mp3",
+     "secs": 11361.0
+    }
+   ]
+  },
+  {
+   "tape": "449-AAA",
+   "desc": "Mission Commentary 128-137",
+   "date": "1971-02-02",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "449-AAA.mp3",
+     "secs": 11174.0
+    }
+   ]
+  },
+  {
+   "tape": "450-AAA",
+   "desc": "Mission Commentary 138-153",
+   "date": "1971-02-02",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "450-AAA.mp3",
+     "secs": 11764.0
+    }
+   ]
+  },
+  {
+   "tape": "451-AAA",
+   "desc": "Mission Commentary 154-169",
+   "date": "1971-02-02",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "451-AAA.mp3",
+     "secs": 11764.0
+    }
+   ]
+  },
+  {
+   "tape": "452-AAA",
+   "desc": "Mission Commentary 170-177",
+   "date": "1971-02-02",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "452-AAA.mp3",
+     "secs": 11764.0
+    }
+   ]
+  },
+  {
+   "tape": "453-AAA",
+   "desc": "Mission Commentary 178-194",
+   "date": "1971-02-03",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "453-AAA.mp3",
+     "secs": 11939.0
+    }
+   ]
+  },
+  {
+   "tape": "454-AAA",
+   "desc": "Mission Commentary 195-205",
+   "date": "1971-02-03",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "454-AAA.mp3",
+     "secs": 11939.0
+    }
+   ]
+  },
+  {
+   "tape": "455-AAA",
+   "desc": "Mission Commentary 206-215",
+   "date": "1971-02-03",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "455-AAA.mp3",
+     "secs": 11939.0
+    }
+   ]
+  },
+  {
+   "tape": "456-AAA",
+   "desc": "Mission Commentary 216-228",
+   "date": "1971-02-03",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "456-AAA.mp3",
+     "secs": 11838.0
+    }
+   ]
+  },
+  {
+   "tape": "457-AAA",
+   "desc": "Mission Commentary 229-238",
+   "date": "1971-02-03",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "457-AAA.mp3",
+     "secs": 11838.0
+    }
+   ]
+  },
+  {
+   "tape": "458-AAA",
+   "desc": "Mission Commentary 239-243",
+   "date": "1971-02-03",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "458-AAA.mp3",
+     "secs": 11838.0
+    }
+   ]
+  },
+  {
+   "tape": "459-AAA",
+   "desc": "Mission Commentary 244-255",
+   "date": "1971-02-04",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "459-AAA.mp3",
+     "secs": 11771.0
+    }
+   ]
+  },
+  {
+   "tape": "460-AAA",
+   "desc": "Mission Commentary 256-267",
+   "date": "1971-02-04",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "460-AAA.mp3",
+     "secs": 11771.0
+    }
+   ]
+  },
+  {
+   "tape": "461-AAA",
+   "desc": "Mission Commentary 268-277",
+   "date": "1971-02-04",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "461-AAA.mp3",
+     "secs": 11771.0
+    }
+   ]
+  },
+  {
+   "tape": "462-AAA",
+   "desc": "Mission Commentary 278-290",
+   "date": "1971-02-04",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "462-AAA.mp3",
+     "secs": 11872.0
+    }
+   ]
+  },
+  {
+   "tape": "463-AAA",
+   "desc": "Mission Commentary 291-304",
+   "date": "1971-02-05",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "463-AAA.mp3",
+     "secs": 11872.0
+    }
+   ]
+  },
+  {
+   "tape": "464-AAA",
+   "desc": "Mission Commentary 305-321 Touchdown",
+   "date": "1971-02-05",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "464-AAA.mp3",
+     "secs": 11872.0
+    }
+   ]
+  },
+  {
+   "tape": "465-AAA",
+   "desc": "Mission Commentary 322-338",
+   "date": "1971-02-05",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "465-AAA.mp3",
+     "secs": 11717.0
+    }
+   ]
+  },
+  {
+   "tape": "466-AAA",
+   "desc": "Mission Commentary 339-376",
+   "date": "1971-02-05",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "466-AAA.mp3",
+     "secs": 11694.0
+    }
+   ]
+  },
+  {
+   "tape": "461-AAA",
+   "desc": "Mission Commentary 377-394",
+   "date": "1971-02-05",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "461-AAA.mp3",
+     "secs": 11771.0
+    }
+   ]
+  },
+  {
+   "tape": "468-AAA",
+   "desc": "Mission Commentary 395-399",
+   "date": "1971-02-05",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "468-AAA.mp3",
+     "secs": 11680.0
+    }
+   ]
+  },
+  {
+   "tape": "469-AAA",
+   "desc": "Mission Commentary 400-401",
+   "date": "1971-02-05",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "469-AAA.mp3",
+     "secs": 11680.0
+    }
+   ]
+  },
+  {
+   "tape": "470-AAA",
+   "desc": "Mission Commentary 402-404",
+   "date": "1971-02-05",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "470-AAA.mp3",
+     "secs": 11671.0
+    }
+   ]
+  },
+  {
+   "tape": "471-AAA",
+   "desc": "Mission Commentary 405-436 EVA-2",
+   "date": "1971-02-05",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "471-AAA.mp3",
+     "secs": 12341.0
+    }
+   ]
+  },
+  {
+   "tape": "472-AAA",
+   "desc": "Mission Commentary 437-456 EVA-2 contains Shepards golf playing at \u00a9135:45 SET/448-459",
+   "date": "1971-02-06",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "472-AAA.mp3",
+     "secs": 12341.0
+    }
+   ]
+  },
+  {
+   "tape": "473-AAA",
+   "desc": "Mission Commentary 457-464 EVA-2",
+   "date": "1971-02-06",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "473-AAA.mp3",
+     "secs": 12341.0
+    }
+   ]
+  },
+  {
+   "tape": "474-AAA",
+   "desc": "Mission Commentary 465-478",
+   "date": "1971-02-06",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "474-AAA.mp3",
+     "secs": 11704.0
+    }
+   ]
+  },
+  {
+   "tape": "475-AAA",
+   "desc": "Mission Commentary 479-487",
+   "date": "1971-02-06",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "475-AAA.mp3",
+     "secs": 11704.0
+    }
+   ]
+  },
+  {
+   "tape": "476-AAA",
+   "desc": "Mission Commentary 488-501",
+   "date": "1971-02-06",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "476-AAA.mp3",
+     "secs": 11704.0
+    }
+   ]
+  },
+  {
+   "tape": "477-AAA",
+   "desc": "Mission Commentary 502-512",
+   "date": "1971-02-06",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "477-AAA.mp3",
+     "secs": 11754.0
+    }
+   ]
+  },
+  {
+   "tape": "478-AAA",
+   "desc": "Mission Commentary 513-520",
+   "date": "1971-02-07",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "478-AAA.mp3",
+     "secs": 11754.0
+    }
+   ]
+  },
+  {
+   "tape": "479-AAA",
+   "desc": "Mission Commentary 521-528",
+   "date": "1971-02-07",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "479-AAA.mp3",
+     "secs": 11754.0
+    }
+   ]
+  },
+  {
+   "tape": "480-AAA",
+   "desc": "Mission Commentary 529-534",
+   "date": "1971-02-07",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "480-AAA.mp3",
+     "secs": 11915.0
+    }
+   ]
+  },
+  {
+   "tape": "481-AAA",
+   "desc": "Mission Commentary 534-554",
+   "date": "1971-02-07",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "481-AAA.mp3",
+     "secs": 11975.0
+    }
+   ]
+  },
+  {
+   "tape": "482-AAA",
+   "desc": "Mission Commentary 555-563",
+   "date": "1971-02-08",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "482-AAA.mp3",
+     "secs": 11977.0
+    }
+   ]
+  },
+  {
+   "tape": "483-AAA",
+   "desc": "Mission Commentary 564-575",
+   "date": "1971-02-08",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "483-AAA.mp3",
+     "secs": 11604.0
+    }
+   ]
+  },
+  {
+   "tape": "484-AAA",
+   "desc": "Mission Commentary 576-578",
+   "date": "1971-02-08",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "484-AAA.mp3",
+     "secs": 11604.0
+    }
+   ]
+  },
+  {
+   "tape": "485-AAA",
+   "desc": "Mission Commentary 579-591",
+   "date": "1971-02-08",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "485-AAA.mp3",
+     "secs": 11604.0
+    }
+   ]
+  },
+  {
+   "tape": "486-AAA",
+   "desc": "Mission Commentary 592-599",
+   "date": "1971-02-08",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "486-AAA.mp3",
+     "secs": 11843.0
+    }
+   ]
+  },
+  {
+   "tape": "481-AAA",
+   "desc": "Mission Commentary 600-606",
+   "date": "1971-02-09",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "481-AAA.mp3",
+     "secs": 11975.0
+    }
+   ]
+  },
+  {
+   "tape": "488-AAA",
+   "desc": "Mission Commentary 607-EOM",
+   "date": "1971-02-09",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "488-AAA.mp3",
+     "secs": 7680.0
+    }
+   ]
+  }
+ ],
+ "Apollo15": [
+  {
+   "tape": "540-AAA",
+   "desc": "Mission Commentary 1-40",
+   "date": "1971-07-26",
+   "met": [
+    null,
+    15000
+   ],
+   "files": [
+    {
+     "name": "540-AAA.mp3",
+     "secs": 11365.0
+    }
+   ]
+  },
+  {
+   "tape": "541-AAA",
+   "desc": "Mission Commentary 41-45",
+   "date": "1971-07-26",
+   "met": [
+    15000,
+    25680
+   ],
+   "files": [
+    {
+     "name": "541-AAA.mp3",
+     "secs": 10678.0
+    }
+   ]
+  },
+  {
+   "tape": "542-AAA",
+   "desc": "Mission Commentary 46-53",
+   "date": "1971-07-26",
+   "met": [
+    25680,
+    38880
+   ],
+   "files": [
+    {
+     "name": "542-AAA.mp3",
+     "secs": 11397.0
+    }
+   ]
+  },
+  {
+   "tape": "543-AAA",
+   "desc": "Mission Commentary 54-59",
+   "date": "1971-07-26",
+   "met": [
+    38880,
+    50220
+   ],
+   "files": [
+    {
+     "name": "543-AAA.mp3",
+     "secs": 11278.0
+    }
+   ]
+  },
+  {
+   "tape": "544-AAA",
+   "desc": "Mission Commentary 60-85",
+   "date": "1971-07-26",
+   "met": [
+    50220,
+    0
+   ],
+   "files": [
+    {
+     "name": "544-AAA.mp3",
+     "secs": 11397.0
+    }
+   ]
+  },
+  {
+   "tape": "545-AAA",
+   "desc": "Mission Commentary 86-92",
+   "date": "1971-07-26",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "545-AAA.mp3",
+     "secs": 10849.0
+    }
+   ]
+  },
+  {
+   "tape": "546-AAA",
+   "desc": "Mission Commentary 93-98",
+   "date": "1971-07-26",
+   "met": [
+    106560,
+    122940
+   ],
+   "files": [
+    {
+     "name": "546-AAA.mp3",
+     "secs": 11654.0
+    }
+   ]
+  },
+  {
+   "tape": "547-AAA",
+   "desc": "Mission Commentary 99-106",
+   "date": "1971-07-27",
+   "met": [
+    122940,
+    134340
+   ],
+   "files": [
+    {
+     "name": "547-AAA.mp3",
+     "secs": 11654.0
+    }
+   ]
+  },
+  {
+   "tape": "548-AAA",
+   "desc": "Mission Commentary 107-119",
+   "date": "1971-07-28",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "548-AAA.mp3",
+     "secs": 11654.0
+    }
+   ]
+  },
+  {
+   "tape": "549-AAA",
+   "desc": "Mission Commentary 120-141",
+   "date": "1971-07-28",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "549-AAA.mp3",
+     "secs": 11563.0
+    }
+   ]
+  },
+  {
+   "tape": "550-AAA",
+   "desc": "Mission Commentary 142-159",
+   "date": "1971-07-28",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "550-AAA.mp3",
+     "secs": 10380.0
+    }
+   ]
+  },
+  {
+   "tape": "551-AAA",
+   "desc": "Mission Commentary 160-163",
+   "date": "1971-07-28",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "551-AAA.mp3",
+     "secs": 11750.0
+    }
+   ]
+  },
+  {
+   "tape": "552-AAA",
+   "desc": "Mission Commentary 164-174",
+   "date": "1971-07-28",
+   "met": [
+    175560,
+    222720
+   ],
+   "files": [
+    {
+     "name": "552-AAA.mp3",
+     "secs": 11563.0
+    }
+   ]
+  },
+  {
+   "tape": "553-AAA",
+   "desc": "Mission Commentary 175-194",
+   "date": "1971-07-28",
+   "met": [
+    222720,
+    262020
+   ],
+   "files": [
+    {
+     "name": "553-AAA.mp3",
+     "secs": 11563.0
+    }
+   ]
+  },
+  {
+   "tape": "554-AAA",
+   "desc": "Mission Commentary 195-201",
+   "date": "1971-07-29",
+   "met": [
+    222720,
+    0
+   ],
+   "files": [
+    {
+     "name": "554-AAA.mp3",
+     "secs": 11636.0
+    }
+   ]
+  },
+  {
+   "tape": "555-AAA",
+   "desc": "Mission Commentary 202-210",
+   "date": "1971-07-29",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "555-AAA.mp3",
+     "secs": 11636.0
+    }
+   ]
+  },
+  {
+   "tape": "556-AAA",
+   "desc": "Mission Commentary 211-224",
+   "date": "1971-07-29",
+   "met": [
+    285300,
+    301440
+   ],
+   "files": [
+    {
+     "name": "556-AAA.mp3",
+     "secs": 11636.0
+    }
+   ]
+  },
+  {
+   "tape": "557-AAA",
+   "desc": "Mission Commentary 225-244",
+   "date": "1971-07-29",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "557-AAA.mp3",
+     "secs": 10726.0
+    }
+   ]
+  },
+  {
+   "tape": "558-AAA",
+   "desc": "Mission Commentary 245-264",
+   "date": "1971-07-29",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "558-AAA.mp3",
+     "secs": 8886.0
+    }
+   ]
+  },
+  {
+   "tape": "559-AAA",
+   "desc": "Mission Commentary 265-280",
+   "date": "1971-07-29",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "559-AAA.mp3",
+     "secs": 8886.0
+    }
+   ]
+  },
+  {
+   "tape": "560-AAA",
+   "desc": "Mission Commentary 281-296",
+   "date": "1971-07-30",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "560-AAA.mp3",
+     "secs": 11369.9
+    }
+   ]
+  },
+  {
+   "tape": "561-AAA",
+   "desc": "Mission Commentary 297-317",
+   "date": "1971-07-31",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "561-AAA.mp3",
+     "secs": 11127.9
+    }
+   ]
+  },
+  {
+   "tape": "562-AAA",
+   "desc": "Mission Commentary 318-322",
+   "date": "1971-07-31",
+   "met": [
+    385860,
+    418020
+   ],
+   "files": [
+    {
+     "name": "562-AAA.mp3",
+     "secs": 11727.0
+    }
+   ]
+  },
+  {
+   "tape": "563-AAA",
+   "desc": "Mission Commentary 323-340 Part lof3",
+   "date": "1971-07-31",
+   "met": [
+    418020,
+    426720
+   ],
+   "files": [
+    {
+     "name": "563-AAA.mp3",
+     "secs": 11400.0
+    }
+   ]
+  },
+  {
+   "tape": "564-AAA",
+   "desc": "Mission Commentary 341-359 Part 2of 3",
+   "date": "1971-07-31",
+   "met": [
+    426720,
+    437880
+   ],
+   "files": [
+    {
+     "name": "564-AAA.mp3",
+     "secs": 11212.3
+    }
+   ]
+  },
+  {
+   "tape": "565-AAA",
+   "desc": "Mission Commentary 360-372 Part 3of 3",
+   "date": "1971-07-31",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "565-AAA.mp3",
+     "secs": 11400.0
+    }
+   ]
+  },
+  {
+   "tape": "566-AAA",
+   "desc": "Mission Commentary 373-384",
+   "date": "1971-07-31",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "566-AAA.mp3",
+     "secs": 11691.0
+    }
+   ]
+  },
+  {
+   "tape": "567-AAA",
+   "desc": "Mission Commentary 385-387",
+   "date": "1971-07-31",
+   "met": [
+    474240,
+    485340
+   ],
+   "files": [
+    {
+     "name": "567-AAA.mp3",
+     "secs": 11691.0
+    }
+   ]
+  },
+  {
+   "tape": "568-AAA",
+   "desc": "Mission Commentary 388-390",
+   "date": "1971-08-01",
+   "met": [
+    485340,
+    496440
+   ],
+   "files": [
+    {
+     "name": "568-AAA.mp3",
+     "secs": 11691.0
+    }
+   ]
+  },
+  {
+   "tape": "569-AAA",
+   "desc": "Mission Commentary 391-399",
+   "date": "1971-08-01",
+   "met": [
+    496440,
+    507960
+   ],
+   "files": [
+    {
+     "name": "569-AAA.mp3",
+     "secs": 11950.0
+    }
+   ]
+  },
+  {
+   "tape": "570-AAA",
+   "desc": "Mission Commentary 400-406",
+   "date": "1971-08-01",
+   "met": [
+    507960,
+    512340
+   ],
+   "files": [
+    {
+     "name": "570-AAA.mp3",
+     "secs": 4607.0
+    }
+   ]
+  },
+  {
+   "tape": "571-AAA",
+   "desc": "Mission Commentary 407-426 Second Lunar EVA (roll lof 3) EVA-2",
+   "date": "1971-08-01",
+   "met": [
+    512340,
+    523380
+   ],
+   "files": [
+    {
+     "name": "571-AAA.mp3",
+     "secs": 11418.0
+    }
+   ]
+  },
+  {
+   "tape": "572-AAA",
+   "desc": "Mission Commentary 427-445 Second Lunar EVA (roll 2of 3) EVA-2",
+   "date": "1971-08-01",
+   "met": [
+    523380,
+    534960
+   ],
+   "files": [
+    {
+     "name": "572-AAA.mp3",
+     "secs": 11699.0
+    }
+   ]
+  },
+  {
+   "tape": "573-AAA",
+   "desc": "Mission Commentary 446-450 Second Lunar EVA (roll 3of 3) EVA-2",
+   "date": "1971-08-01",
+   "met": [
+    534960,
+    538140
+   ],
+   "files": [
+    {
+     "name": "573-AAA.mp3",
+     "secs": 3077.0
+    }
+   ]
+  },
+  {
+   "tape": "574-AAA",
+   "desc": "Mission Commentary 451-457",
+   "date": "1971-08-01",
+   "met": [
+    538140,
+    551520
+   ],
+   "files": [
+    {
+     "name": "574-AAA.mp3",
+     "secs": 11691.0
+    }
+   ]
+  },
+  {
+   "tape": "575-AAA",
+   "desc": "Mission Commentary 458-467",
+   "date": "1971-08-02",
+   "met": [
+    551520,
+    582240
+   ],
+   "files": [
+    {
+     "name": "575-AAA.mp3",
+     "secs": 11290.0
+    }
+   ]
+  },
+  {
+   "tape": "576-AAA",
+   "desc": "Mission Commentary 468-470",
+   "date": "1971-08-02",
+   "met": [
+    582240,
+    588120
+   ],
+   "files": [
+    {
+     "name": "576-AAA.mp3",
+     "secs": 6264.0
+    }
+   ]
+  },
+  {
+   "tape": "577-AAA",
+   "desc": "Mission Commentary 471-488",
+   "date": "1971-08-02",
+   "met": [
+    588120,
+    598980
+   ],
+   "files": [
+    {
+     "name": "577-AAA.mp3",
+     "secs": 11290.0
+    }
+   ]
+  },
+  {
+   "tape": "578-AAA",
+   "desc": "Mission Commentary 489-498",
+   "date": "1971-08-02",
+   "met": [
+    598980,
+    605160
+   ],
+   "files": [
+    {
+     "name": "578-AAA.mp3",
+     "secs": 6373.0
+    }
+   ]
+  },
+  {
+   "tape": "579-AAA",
+   "desc": "Mission Commentary 499-513",
+   "date": "1971-08-02",
+   "met": [
+    605160,
+    0
+   ],
+   "files": [
+    {
+     "name": "579-AAA.mp3",
+     "secs": 11764.0
+    }
+   ]
+  },
+  {
+   "tape": "580-AAA",
+   "desc": "Mission Commentary 514-534",
+   "date": "1971-08-02",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "580-AAA.mp3",
+     "secs": 11764.0
+    }
+   ]
+  },
+  {
+   "tape": "581-AAA",
+   "desc": "Mission Commentary 535-546",
+   "date": "1971-08-02",
+   "met": [
+    639060,
+    654960
+   ],
+   "files": [
+    {
+     "name": "581-AAA.mp3",
+     "secs": 11491.0
+    }
+   ]
+  },
+  {
+   "tape": "582-AAA",
+   "desc": "Mission Commentary 547-564",
+   "date": "1971-08-02",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "582-AAA.mp3",
+     "secs": 11491.0
+    }
+   ]
+  },
+  {
+   "tape": "583-AAA",
+   "desc": "Mission Commentary 565-575",
+   "date": "1971-08-02",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "583-AAA.mp3",
+     "secs": 11491.0
+    }
+   ]
+  },
+  {
+   "tape": "584-AAA",
+   "desc": "Mission Commentary 576-587",
+   "date": "1971-08-02",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "585-AAA",
+   "desc": "Mission Commentary 588-602",
+   "date": "1971-08-04",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "586-AAA",
+   "desc": "Mission Commentary 603-618",
+   "date": "1971-08-04",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "587-AAA",
+   "desc": "Mission Commentary 619-632",
+   "date": "1971-08-04",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "588-AAA",
+   "desc": "Mission Commentary 633-641",
+   "date": "1971-08-05",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "589-AAA",
+   "desc": "Mission Commentary 641-651",
+   "date": "1971-08-05",
+   "met": [
+    836880,
+    847140
+   ],
+   "files": []
+  },
+  {
+   "tape": "590-AAA",
+   "desc": "Mission Commentary 652-660",
+   "date": "1971-08-05",
+   "met": [
+    858720,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "591-AAA",
+   "desc": "Mission Commentary 661-671",
+   "date": "1971-08-05",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "592-AAA",
+   "desc": "Mission Commentary 672-680",
+   "date": "1971-08-05",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "593-AAA",
+   "desc": "Mission Commentary 681-689",
+   "date": "1971-08-06",
+   "met": [
+    895200,
+    930480
+   ],
+   "files": []
+  },
+  {
+   "tape": "594-AAA",
+   "desc": "Mission Commentary 690-698",
+   "date": "1971-08-06",
+   "met": [
+    930480,
+    930480
+   ],
+   "files": []
+  },
+  {
+   "tape": "595-AAA",
+   "desc": "Mission Commentary 699-704",
+   "date": "1971-08-06",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "596-AAA",
+   "desc": "Mission Commentary 705-720",
+   "date": "1971-08-06",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "597-AAA",
+   "desc": "Mission Commentary 721-725",
+   "date": "1971-08-06",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "598-AAA",
+   "desc": "Mission Commentary 726-734",
+   "date": "1971-08-07",
+   "met": [
+    957420,
+    1034040
+   ],
+   "files": []
+  },
+  {
+   "tape": "599-AAA",
+   "desc": "Mission Commentary 735-740",
+   "date": "1971-08-07",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "600-AAA",
+   "desc": "Mission Commentary 741-747",
+   "date": "1971-08-07",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "601-AAA",
+   "desc": "Mission Commentary 748-EOM",
+   "date": "1971-08-07",
+   "met": [
+    0,
+    0
+   ],
+   "files": []
+  }
+ ],
+ "Apollo16": [
+  {
+   "tape": "657-AAA",
+   "desc": "Mission Commentary 1-28",
+   "date": "1972-04-16",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "657-AAA.mp3",
+     "secs": 11569.0
+    }
+   ]
+  },
+  {
+   "tape": "658-AAA",
+   "desc": "Mission Commentary 29-47",
+   "date": "1972-04-16",
+   "met": [
+    10140,
+    22020
+   ],
+   "files": [
+    {
+     "name": "658-AAA.mp3",
+     "secs": 11569.0
+    }
+   ]
+  },
+  {
+   "tape": "659-AAA",
+   "desc": "Mission Commentary 48-65",
+   "date": "1972-04-16",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "659-AAA.mp3",
+     "secs": 11767.0
+    }
+   ]
+  },
+  {
+   "tape": "660-AAA",
+   "desc": "Mission Commentary 66-72",
+   "date": "1972-04-16",
+   "met": [
+    34800,
+    45840
+   ],
+   "files": [
+    {
+     "name": "660-AAA.mp3",
+     "secs": 11569.0
+    }
+   ]
+  },
+  {
+   "tape": "661-AAA",
+   "desc": "Mission Commentary 73-89",
+   "date": "1972-04-17",
+   "met": [
+    45840,
+    85980
+   ],
+   "files": [
+    {
+     "name": "661-AAA.mp3",
+     "secs": 11807.0
+    }
+   ]
+  },
+  {
+   "tape": "662-AAA",
+   "desc": "Mission Commentary 90-96",
+   "date": "1972-04-17",
+   "met": [
+    85980,
+    96540
+   ],
+   "files": [
+    {
+     "name": "662-AAA.mp3",
+     "secs": 11332.0
+    }
+   ]
+  },
+  {
+   "tape": "663-AAA",
+   "desc": "Mission Commentary 97-108",
+   "date": "1972-04-17",
+   "met": [
+    96540,
+    109380
+   ],
+   "files": [
+    {
+     "name": "663-AAA.mp3",
+     "secs": 11809.0
+    }
+   ]
+  },
+  {
+   "tape": "664-AAA",
+   "desc": "Mission Commentary 109-115",
+   "date": "1972-04-17",
+   "met": [
+    109380,
+    121560
+   ],
+   "files": [
+    {
+     "name": "664-AAA.mp3",
+     "secs": 11661.0
+    }
+   ]
+  },
+  {
+   "tape": "665-AAA",
+   "desc": "Mission Commentary 116-123",
+   "date": "1972-04-17",
+   "met": [
+    121560,
+    131340
+   ],
+   "files": [
+    {
+     "name": "665-AAA.mp3",
+     "secs": 11811.0
+    }
+   ]
+  },
+  {
+   "tape": "666-AAA",
+   "desc": "Mission Commentary 124-136",
+   "date": "1972-04-18",
+   "met": [
+    130800,
+    142560
+   ],
+   "files": [
+    {
+     "name": "666-AAA.mp3",
+     "secs": 11767.0
+    }
+   ]
+  },
+  {
+   "tape": "661-AAA",
+   "desc": "Mission Commentary 137-150",
+   "date": "1972-04-18",
+   "met": [
+    142560,
+    175260
+   ],
+   "files": [
+    {
+     "name": "661-AAA.mp3",
+     "secs": 11807.0
+    }
+   ]
+  },
+  {
+   "tape": "668-AAA",
+   "desc": "Mission Commentary 151-165",
+   "date": "1972-04-18",
+   "met": [
+    175260,
+    186720
+   ],
+   "files": [
+    {
+     "name": "668-AAA.mp3",
+     "secs": 10737.0
+    }
+   ]
+  },
+  {
+   "tape": "669-AAA",
+   "desc": "Mission Commentary 166-184",
+   "date": "1972-04-18",
+   "met": [
+    186720,
+    198780
+   ],
+   "files": [
+    {
+     "name": "669-AAA.mp3",
+     "secs": 11252.0
+    }
+   ]
+  },
+  {
+   "tape": "670-AAA",
+   "desc": "Mission Commentary 185-201",
+   "date": "1972-04-18",
+   "met": [
+    198780,
+    209220
+   ],
+   "files": [
+    {
+     "name": "670-AAA.mp3",
+     "secs": 10816.0
+    }
+   ]
+  },
+  {
+   "tape": "61\\-AAA",
+   "desc": "Mission Commentary 202-219",
+   "date": "1972-04-19",
+   "met": [
+    209220,
+    241620
+   ],
+   "files": []
+  },
+  {
+   "tape": "672-AAA",
+   "desc": "Mission Commentary 220-233",
+   "date": "1972-04-19",
+   "met": [
+    241620,
+    252780
+   ],
+   "files": [
+    {
+     "name": "672-AAA.mp3",
+     "secs": 11550.0
+    }
+   ]
+  },
+  {
+   "tape": "673-AAA",
+   "desc": "Mission Commentary 234-243",
+   "date": "1972-04-19",
+   "met": [
+    252780,
+    274680
+   ],
+   "files": [
+    {
+     "name": "673-AAA.mp3",
+     "secs": 11592.0
+    }
+   ]
+  },
+  {
+   "tape": "674-AAA",
+   "desc": "Mission Commentary 244-258",
+   "date": "1972-04-19",
+   "met": [
+    274680,
+    279300
+   ],
+   "files": [
+    {
+     "name": "674-AAA.mp3",
+     "secs": 11460.0
+    }
+   ]
+  },
+  {
+   "tape": "6T0-AAA",
+   "desc": "Mission Commentary 259-276",
+   "date": "1972-04-19",
+   "met": [
+    279300,
+    295440
+   ],
+   "files": []
+  },
+  {
+   "tape": "616-AAA",
+   "desc": "Mission Commentary 277-297",
+   "date": "1972-04-20",
+   "met": [
+    295440,
+    335040
+   ],
+   "files": []
+  },
+  {
+   "tape": "611-AAA",
+   "desc": "Mission Commentary 298-328",
+   "date": "1972-04-20",
+   "met": [
+    335040,
+    355200
+   ],
+   "files": []
+  },
+  {
+   "tape": "678-AAA",
+   "desc": "Mission Commentary 329-362",
+   "date": "1972-04-20",
+   "met": [
+    355200,
+    370140
+   ],
+   "files": [
+    {
+     "name": "678-AAA.mp3",
+     "secs": 11766.0
+    }
+   ]
+  },
+  {
+   "tape": "679-AAA",
+   "desc": "Mission Commentary contains PDI & landing 363-396",
+   "date": "1972-04-20",
+   "met": [
+    370140,
+    389160
+   ],
+   "files": [
+    {
+     "name": "679-AAA.mp3",
+     "secs": 11645.0
+    }
+   ]
+  },
+  {
+   "tape": "680-AAA",
+   "desc": "Mission Commentary 397-411",
+   "date": "1972-04-21",
+   "met": [
+    389160,
+    405960
+   ],
+   "files": [
+    {
+     "name": "680-AAA.mp3",
+     "secs": 11645.0
+    }
+   ]
+  },
+  {
+   "tape": "681-AAA",
+   "desc": "Mission Commentary 412-426",
+   "date": "1972-04-21",
+   "met": [
+    422400,
+    429600
+   ],
+   "files": [
+    {
+     "name": "681-AAA.mp3",
+     "secs": 11645.0
+    }
+   ]
+  },
+  {
+   "tape": "683-AAA",
+   "desc": "Mission Commentary contains \"Tang\" comment also planting of flag on the moon-\"come on out",
+   "date": "1972-04-21",
+   "met": [
+    466740,
+    478800
+   ],
+   "files": [
+    {
+     "name": "683-AAA.mp3",
+     "secs": 11568.0
+    }
+   ]
+  },
+  {
+   "tape": "688-AAA",
+   "desc": "Mission Commentary 505-526",
+   "date": "1972-04-22",
+   "met": [
+    478800,
+    512520
+   ],
+   "files": [
+    {
+     "name": "688-AAA.mp3",
+     "secs": 11640.0
+    }
+   ]
+  },
+  {
+   "tape": "689-AAA",
+   "desc": "Mission Commentary 527-529",
+   "date": "1972-04-22",
+   "met": [
+    512520,
+    514440
+   ],
+   "files": [
+    {
+     "name": "689-AAA.mp3",
+     "secs": 2165.0
+    }
+   ]
+  },
+  {
+   "tape": "690-AAA",
+   "desc": "Mission Commentary 530-548",
+   "date": "1972-04-22",
+   "met": [
+    514440,
+    525840
+   ],
+   "files": [
+    {
+     "name": "690-AAA.mp3",
+     "secs": 11521.0
+    }
+   ]
+  },
+  {
+   "tape": "69\\-AAA",
+   "desc": "Mission Commentary 549-567",
+   "date": "1972-04-22",
+   "met": [
+    525840,
+    537120
+   ],
+   "files": []
+  },
+  {
+   "tape": "692-AAA",
+   "desc": "Mission Commentary 568-573",
+   "date": "1972-04-22",
+   "met": [
+    537120,
+    540900
+   ],
+   "files": [
+    {
+     "name": "692-AAA.mp3",
+     "secs": 3852.0
+    }
+   ]
+  },
+  {
+   "tape": "693-AAA",
+   "desc": "Mission Commentary 574-590",
+   "date": "1972-04-22",
+   "met": [
+    540900,
+    555420
+   ],
+   "files": [
+    {
+     "name": "693-AAA.mp3",
+     "secs": 11476.0
+    }
+   ]
+  },
+  {
+   "tape": "694-AAA",
+   "desc": "Mission Commentary 591-609",
+   "date": "1972-04-23",
+   "met": [
+    555420,
+    597000
+   ],
+   "files": [
+    {
+     "name": "694-AAA.mp3",
+     "secs": 11514.0
+    }
+   ]
+  },
+  {
+   "tape": "695-AAA",
+   "desc": "Mission Commentary",
+   "date": "1972-04-23",
+   "met": [
+    597000,
+    608400
+   ],
+   "files": [
+    {
+     "name": "695-AAA.mp3",
+     "secs": 6671.0
+    }
+   ]
+  },
+  {
+   "tape": "696-AAA",
+   "desc": "Mission Commentary contains EVA 3 (tape lof 2)",
+   "date": "1972-04-23",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "696-AAA.mp3",
+     "secs": 11393.0
+    }
+   ]
+  },
+  {
+   "tape": "697-AAA",
+   "desc": "Mission Commentary 638-652 contains EVA 3 (tape 2of 2)",
+   "date": "1972-04-23",
+   "met": [
+    617160,
+    630600
+   ],
+   "files": [
+    {
+     "name": "697-AAA.mp3",
+     "secs": 8863.0
+    }
+   ]
+  },
+  {
+   "tape": "698-AAA",
+   "desc": "Mission Commentary 653-669",
+   "date": "1972-04-23",
+   "met": [
+    0,
+    0
+   ],
+   "files": [
+    {
+     "name": "698-AAA.mp3",
+     "secs": 11481.0
+    }
+   ]
+  },
+  {
+   "tape": "699-AAA",
+   "desc": "Mission Commentary 670-689",
+   "date": "1972-04-23",
+   "met": [
+    630600,
+    647160
+   ],
+   "files": [
+    {
+     "name": "699-AAA.mp3",
+     "secs": 11663.0
+    }
+   ]
+  },
+  {
+   "tape": "700-AAA",
+   "desc": "Mission Commentary 690-714",
+   "date": "1972-04-24",
+   "met": [
+    647160,
+    647160
+   ],
+   "files": [
+    {
+     "name": "700-AAA.mp3",
+     "secs": 11658.0
+    }
+   ]
+  },
+  {
+   "tape": "701-AAA",
+   "desc": "Mission Commentary 715-737",
+   "date": "1972-04-24",
+   "met": [
+    690960,
+    690960
+   ],
+   "files": [
+    {
+     "name": "701-AAA.mp3",
+     "secs": 11705.0
+    }
+   ]
+  },
+  {
+   "tape": "702-AAA",
+   "desc": "Mission Commentary 738-759",
+   "date": "1972-04-24",
+   "met": [
+    710400,
+    710400
+   ],
+   "files": [
+    {
+     "name": "702-AAA.mp3",
+     "secs": 10041.0
+    }
+   ]
+  },
+  {
+   "tape": "703-AAA",
+   "desc": "Mission Commentary 760-778",
+   "date": "1972-04-25",
+   "met": [
+    819240,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "704-AAA",
+   "desc": "Mission Commentary 779-787",
+   "date": "1972-04-25",
+   "met": [
+    858060,
+    858060
+   ],
+   "files": []
+  },
+  {
+   "tape": "705-AAA",
+   "desc": "Mission Commentary 788-811",
+   "date": "1972-04-26",
+   "met": [
+    869880,
+    0
+   ],
+   "files": []
+  },
+  {
+   "tape": "706-AAA",
+   "desc": "Mission Commentary 812-834",
+   "date": "1972-04-26",
+   "met": [
+    881220,
+    881220
+   ],
+   "files": []
+  },
+  {
+   "tape": "707-AAA",
+   "desc": "Mission Commentary 835-864",
+   "date": "1972-04-26",
+   "met": [
+    900420,
+    900420
+   ],
+   "files": []
+  },
+  {
+   "tape": "708-AAA",
+   "desc": "Mission Commentary 865-884",
+   "date": "1972-04-26",
+   "met": [
+    954900,
+    954900
+   ],
+   "files": []
+  },
+  {
+   "tape": "709-AAA",
+   "desc": "Mission Commentary 885-911",
+   "date": "1972-04-27",
+   "met": [
+    975660,
+    1029900
+   ],
+   "files": []
+  },
+  {
+   "tape": "710-AAA",
+   "desc": "Mission Commentary 912-935 contains Splashdown",
+   "date": "1972-04-27",
+   "met": [
+    1029900,
+    1048560
+   ],
+   "files": []
+  }
+ ],
+ "Apollo17": [
+  {
+   "tape": "765-AAA",
+   "desc": "Mission Commentary 1-54",
+   "date": "1972-12-06",
+   "met": [
+    4980,
+    9300
+   ],
+   "files": [
+    {
+     "name": "765-AAA.mp3",
+     "secs": 10988.0
+    }
+   ]
+  },
+  {
+   "tape": "766-AAA",
+   "desc": "Mission Commentary 55-73",
+   "date": "1972-12-07",
+   "met": [
+    9300,
+    21600
+   ],
+   "files": [
+    {
+     "name": "766-AAA.mp3",
+     "secs": 11405.0
+    }
+   ]
+  },
+  {
+   "tape": "767-AAA",
+   "desc": "Mission Commentary 74-87",
+   "date": "1972-12-07",
+   "met": [
+    21600,
+    31020
+   ],
+   "files": [
+    {
+     "name": "767-AAA.mp3",
+     "secs": 9372.0
+    }
+   ]
+  },
+  {
+   "tape": "768-AAA",
+   "desc": "Mission Commentary 88-96",
+   "date": "1972-12-07",
+   "met": [
+    31020,
+    42060
+   ],
+   "files": [
+    {
+     "name": "768-AAA.mp3",
+     "secs": 10401.0
+    }
+   ]
+  },
+  {
+   "tape": "769-AAA",
+   "desc": "Mission Commentary 97-114",
+   "date": "1972-12-07",
+   "met": [
+    42060,
+    64800
+   ],
+   "files": [
+    {
+     "name": "769-AAA.mp3",
+     "secs": 11090.0
+    }
+   ]
+  },
+  {
+   "tape": "770-AAA",
+   "desc": "Mission Commentary 115-130",
+   "date": "1972-12-07",
+   "met": [
+    64800,
+    78060
+   ],
+   "files": [
+    {
+     "name": "770-AAA.mp3",
+     "secs": 11481.0
+    }
+   ]
+  },
+  {
+   "tape": "771-AAA",
+   "desc": "Mission Commentary 131-142",
+   "date": "1972-12-07",
+   "met": [
+    78060,
+    89280
+   ],
+   "files": [
+    {
+     "name": "771-AAA.mp3",
+     "secs": 11242.0
+    }
+   ]
+  },
+  {
+   "tape": "772-AAA",
+   "desc": "Mission Commentary 143-162",
+   "date": "1972-12-08",
+   "met": [
+    89280,
+    126420
+   ],
+   "files": [
+    {
+     "name": "772-AAA.mp3",
+     "secs": 10959.0
+    }
+   ]
+  },
+  {
+   "tape": "773-AAA",
+   "desc": "Mission Commentary 163-173",
+   "date": "1972-12-08",
+   "met": [
+    126420,
+    136620
+   ],
+   "files": [
+    {
+     "name": "773-AAA.mp3",
+     "secs": 10124.0
+    }
+   ]
+  },
+  {
+   "tape": "774-AAA",
+   "desc": "Mission Commentary 174-185",
+   "date": "1972-12-08",
+   "met": [
+    136620,
+    148320
+   ],
+   "files": [
+    {
+     "name": "774-AAA.mp3",
+     "secs": 11650.0
+    }
+   ]
+  },
+  {
+   "tape": "775-AAA",
+   "desc": "Mission Commentary 186-204",
+   "date": "1972-12-08",
+   "met": [
+    148320,
+    154320
+   ],
+   "files": [
+    {
+     "name": "775-AAA.mp3",
+     "secs": 11447.0
+    }
+   ]
+  },
+  {
+   "tape": "776-AAA",
+   "desc": "Mission Commentary 205-220",
+   "date": "1972-12-08",
+   "met": [
+    161520,
+    172860
+   ],
+   "files": [
+    {
+     "name": "776-AAA.mp3",
+     "secs": 11473.0
+    }
+   ]
+  },
+  {
+   "tape": "777-AAA",
+   "desc": "Mission Commentary 221-238",
+   "date": "1972-12-09",
+   "met": [
+    172860,
+    207360
+   ],
+   "files": [
+    {
+     "name": "777-AAA.mp3",
+     "secs": 11304.0
+    }
+   ]
+  },
+  {
+   "tape": "778-AAA",
+   "desc": "Mission Commentary 239-253",
+   "date": "1972-12-09",
+   "met": [
+    207360,
+    219300
+   ],
+   "files": [
+    {
+     "name": "778-AAA.mp3",
+     "secs": 11099.0
+    }
+   ]
+  },
+  {
+   "tape": "779-AAA",
+   "desc": "Mission Commentary 254-264",
+   "date": "1972-12-09",
+   "met": [
+    219300,
+    230460
+   ],
+   "files": [
+    {
+     "name": "779-AAA.mp3",
+     "secs": 11099.0
+    }
+   ]
+  },
+  {
+   "tape": "780-AAA",
+   "desc": "Mission Commentary 265-279",
+   "date": "1972-12-09",
+   "met": [
+    230460,
+    252540
+   ],
+   "files": [
+    {
+     "name": "780-AAA.mp3",
+     "secs": 11166.0
+    }
+   ]
+  },
+  {
+   "tape": "781-AAA",
+   "desc": "Mission Commentary 280-289",
+   "date": "1972-12-09",
+   "met": [
+    252540,
+    263820
+   ],
+   "files": [
+    {
+     "name": "781-AAA.mp3",
+     "secs": 11248.0
+    }
+   ]
+  },
+  {
+   "tape": "782-AAA",
+   "desc": "Mission Commentary 290-310",
+   "date": "1972-12-10",
+   "met": [
+    263820,
+    299820
+   ],
+   "files": [
+    {
+     "name": "782-AAA.mp3",
+     "secs": 10980.0
+    }
+   ]
+  },
+  {
+   "tape": "783-AAA",
+   "desc": "Mission Commentary 311-321",
+   "date": "1972-12-10",
+   "met": [
+    299820,
+    311220
+   ],
+   "files": [
+    {
+     "name": "783-AAA.mp3",
+     "secs": 11468.0
+    }
+   ]
+  },
+  {
+   "tape": "784-AAA",
+   "desc": "Mission Commentary 322-334",
+   "date": "1972-12-10",
+   "met": [
+    311220,
+    324300
+   ],
+   "files": [
+    {
+     "name": "784-AAA.mp3",
+     "secs": 11468.0
+    }
+   ]
+  },
+  {
+   "tape": "785-AAA",
+   "desc": "Mission Commentary 335-354",
+   "date": "1972-12-10",
+   "met": [
+    324300,
+    340200
+   ],
+   "files": [
+    {
+     "name": "785-AAA.mp3",
+     "secs": 11468.0
+    }
+   ]
+  },
+  {
+   "tape": "786-AAA",
+   "desc": "Mission Commentary 355-380",
+   "date": "1972-12-10",
+   "met": [
+    340200,
+    385500
+   ],
+   "files": [
+    {
+     "name": "786-AAA.mp3",
+     "secs": 11112.0
+    }
+   ]
+  },
+  {
+   "tape": "787-AAA",
+   "desc": "Mission Commentary 381-398",
+   "date": "1972-12-11",
+   "met": [
+    385500,
+    401820
+   ],
+   "files": [
+    {
+     "name": "787-AAA.mp3",
+     "secs": 11402.0
+    }
+   ]
+  },
+  {
+   "tape": "788-AAA",
+   "desc": "Mission Commentary 399-422 EVA-1 tape lof 3",
+   "date": "1972-12-11",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "788-AAA.mp3",
+     "secs": 11219.0
+    }
+   ]
+  },
+  {
+   "tape": "789-AAA",
+   "desc": "Mission Commentary 423-458 EVA-1 tape 2of 3 contains \"who's been tracking up my lunar",
+   "date": "1972-12-11",
+   "met": [
+    417120,
+    428940
+   ],
+   "files": [
+    {
+     "name": "789-AAA.mp3",
+     "secs": 11608.0
+    }
+   ]
+  },
+  {
+   "tape": "790-AAA",
+   "desc": "Mission Commentary 459-478 EVA-1 tape 3of 3",
+   "date": "1972-12-11",
+   "met": [
+    428940,
+    439620
+   ],
+   "files": [
+    {
+     "name": "790-AAA.mp3",
+     "secs": 11132.0
+    }
+   ]
+  },
+  {
+   "tape": "791-AAA",
+   "desc": "Mission Commentary 479-495",
+   "date": "1972-12-11",
+   "met": [
+    439620,
+    452640
+   ],
+   "files": [
+    {
+     "name": "791-AAA.mp3",
+     "secs": 11608.0
+    }
+   ]
+  },
+  {
+   "tape": "792-AAA",
+   "desc": "Mission Commentary 496-506",
+   "date": "1972-12-12",
+   "met": [
+    452640,
+    464220
+   ],
+   "files": [
+    {
+     "name": "792-AAA.mp3",
+     "secs": 11270.0
+    }
+   ]
+  },
+  {
+   "tape": "793-AAA",
+   "desc": "Mission Commentary 507-527",
+   "date": "1972-12-12",
+   "met": [
+    464220,
+    490500
+   ],
+   "files": []
+  },
+  {
+   "tape": "794-AAA",
+   "desc": "Mission Commentary 528-542 EVA-2 tape lof4",
+   "date": "1972-12-12",
+   "met": [
+    490500,
+    502260
+   ],
+   "files": [
+    {
+     "name": "794-AAA.mp3",
+     "secs": 11089.0
+    }
+   ]
+  },
+  {
+   "tape": "795-AAA",
+   "desc": "Mission Commentary 543-547 EVA-2 tape 2of4",
+   "date": "1972-12-12",
+   "met": [
+    502260,
+    506460
+   ],
+   "files": [
+    {
+     "name": "795-AAA.mp3",
+     "secs": 4355.0
+    }
+   ]
+  },
+  {
+   "tape": "796-AAA",
+   "desc": "Mission Commentary 548-568 EVA-2 tape 3of4",
+   "date": "1972-12-12",
+   "met": [
+    506460,
+    517920
+   ],
+   "files": [
+    {
+     "name": "796-AAA.mp3",
+     "secs": 11665.0
+    }
+   ]
+  },
+  {
+   "tape": "797-AAA",
+   "desc": "Mission Commentary EVA-2 roll 4of4",
+   "date": "1972-12-12",
+   "met": [
+    517920,
+    529440
+   ],
+   "files": [
+    {
+     "name": "797-AAA.mp3",
+     "secs": 11618.0
+    }
+   ]
+  },
+  {
+   "tape": "798-AAA",
+   "desc": "Mission Commentary 589-603",
+   "date": "1972-12-12",
+   "met": [
+    529440,
+    542280
+   ],
+   "files": [
+    {
+     "name": "798-AAA.mp3",
+     "secs": 11568.0
+    }
+   ]
+  },
+  {
+   "tape": "799-AAA",
+   "desc": "Mission Commentary 604-613",
+   "date": "1972-12-13",
+   "met": [
+    542280,
+    563280
+   ],
+   "files": [
+    {
+     "name": "799-AAA.mp3",
+     "secs": 11519.0
+    }
+   ]
+  },
+  {
+   "tape": "800-AAA",
+   "desc": "Mission Commentary 614-636",
+   "date": "1972-12-13",
+   "met": [
+    563280,
+    579420
+   ],
+   "files": [
+    {
+     "name": "800-AAA.mp3",
+     "secs": 11529.0
+    }
+   ]
+  },
+  {
+   "tape": "801-AAA",
+   "desc": "Mission Commentary 637-651 EVA-3 tape lof4",
+   "date": "1972-12-13",
+   "met": [
+    579420,
+    589320
+   ],
+   "files": [
+    {
+     "name": "801-AAA.mp3",
+     "secs": 1785.0
+    }
+   ]
+  },
+  {
+   "tape": "802-AAA",
+   "desc": "Mission Commentary 652-671 EVA-3 tape lof 3",
+   "date": "1972-12-13",
+   "met": [
+    589320,
+    600900
+   ],
+   "files": [
+    {
+     "name": "802-AAA.mp3",
+     "secs": 11576.0
+    }
+   ]
+  },
+  {
+   "tape": "803-AAA",
+   "desc": "Mission Commentary 672-691 contains EVA (tape 2of 3) contains \"Children of the World Rock\"",
+   "date": "1972-12-13",
+   "met": [
+    600900,
+    612060
+   ],
+   "files": [
+    {
+     "name": "803-AAA.mp3",
+     "secs": 11392.0
+    }
+   ]
+  },
+  {
+   "tape": "804-AAA",
+   "desc": "Mission Commentary 692-696 contains EVA (tape 3of 3)",
+   "date": "1972-12-13",
+   "met": [
+    612060,
+    614400
+   ],
+   "files": [
+    {
+     "name": "804-AAA.mp3",
+     "secs": 11645.0
+    }
+   ]
+  },
+  {
+   "tape": "805-AAA",
+   "desc": "Mission Commentary 697-709",
+   "date": "1972-12-13",
+   "met": [
+    614400,
+    627840
+   ],
+   "files": [
+    {
+     "name": "805-AAA.mp3",
+     "secs": 11476.0
+    }
+   ]
+  },
+  {
+   "tape": "806-AAA",
+   "desc": "Mission Commentary 710-726",
+   "date": "1972-12-14",
+   "met": [
+    627840,
+    656820
+   ],
+   "files": [
+    {
+     "name": "806-AAA.mp3",
+     "secs": 11503.0
+    }
+   ]
+  },
+  {
+   "tape": "807-AAA",
+   "desc": "Mission Commentary 727-739",
+   "date": "1972-12-14",
+   "met": [
+    656820,
+    669120
+   ],
+   "files": [
+    {
+     "name": "807-AAA.mp3",
+     "secs": 4621.0
+    }
+   ]
+  },
+  {
+   "tape": "809-AAA",
+   "desc": "Mission Commentary 761-781",
+   "date": "1972-12-14",
+   "met": [
+    682380,
+    0
+   ],
+   "files": [
+    {
+     "name": "809-AAA.mp3",
+     "secs": 11560.0
+    }
+   ]
+  },
+  {
+   "tape": "810-AAA",
+   "desc": "Mission Commentary 782-797",
+   "date": "1972-12-14",
+   "met": [
+    698340,
+    714960
+   ],
+   "files": [
+    {
+     "name": "810-AAA.mp3",
+     "secs": 6556.0
+    }
+   ]
+  },
+  {
+   "tape": "8U-AAA",
+   "desc": "Mission Commentary 798-817",
+   "date": "1972-12-15",
+   "met": [
+    714960,
+    755640
+   ],
+   "files": []
+  },
+  {
+   "tape": "812-AAA",
+   "desc": "Mission Commentary 818-836",
+   "date": "1972-12-15",
+   "met": [
+    755640,
+    770220
+   ],
+   "files": [
+    {
+     "name": "812-AAA.mp3",
+     "secs": 10934.0
+    }
+   ]
+  },
+  {
+   "tape": "813-AAA",
+   "desc": "Mission Commentary 837-854",
+   "date": "1972-12-15",
+   "met": [
+    770220,
+    785160
+   ],
+   "files": [
+    {
+     "name": "813-AAA.mp3",
+     "secs": 11320.0
+    }
+   ]
+  },
+  {
+   "tape": "814-AAA",
+   "desc": "Mission Commentary 855-875",
+   "date": "1972-12-15",
+   "met": [
+    785160,
+    833400
+   ],
+   "files": [
+    {
+     "name": "814-AAA.mp3",
+     "secs": 11866.0
+    }
+   ]
+  },
+  {
+   "tape": "815-AAA",
+   "desc": "Mission Commentary 876-897",
+   "date": "1972-12-15",
+   "met": [
+    833400,
+    851400
+   ],
+   "files": [
+    {
+     "name": "815-AAA.mp3",
+     "secs": 11509.0
+    }
+   ]
+  },
+  {
+   "tape": "816-AAA",
+   "desc": "Mission Commentary 898-910",
+   "date": "1972-12-16",
+   "met": [
+    849660,
+    862380
+   ],
+   "files": [
+    {
+     "name": "816-AAA.mp3",
+     "secs": 11419.0
+    }
+   ]
+  },
+  {
+   "tape": "817-AAA",
+   "desc": "Mission Commentary 911-917",
+   "date": "1972-12-16",
+   "met": [
+    862380,
+    873720
+   ],
+   "files": [
+    {
+     "name": "817-AAA.mp3",
+     "secs": 11380.0
+    }
+   ]
+  },
+  {
+   "tape": "818-AAA",
+   "desc": "Mission Commentary 918-932",
+   "date": "1972-12-16",
+   "met": [
+    873720,
+    910740
+   ],
+   "files": [
+    {
+     "name": "818-AAA.mp3",
+     "secs": 11499.0
+    }
+   ]
+  },
+  {
+   "tape": "819-AAA",
+   "desc": "Mission Commentary contains Trans Earth EVA 933-945",
+   "date": "1972-12-17",
+   "met": [
+    910740,
+    922080
+   ],
+   "files": [
+    {
+     "name": "819-AAA.mp3",
+     "secs": 11472.0
+    }
+   ]
+  },
+  {
+   "tape": "820-AAA",
+   "desc": "Mission Commentary 946-964",
+   "date": "1972-12-17",
+   "met": [
+    922080,
+    939060
+   ],
+   "files": [
+    {
+     "name": "820-AAA.mp3",
+     "secs": 11783.0
+    }
+   ]
+  },
+  {
+   "tape": "821-AAA",
+   "desc": "Mission Commentary 965-972",
+   "date": "1972-12-17",
+   "met": [
+    939060,
+    950520
+   ],
+   "files": [
+    {
+     "name": "821-AAA.mp3",
+     "secs": 11613.0
+    }
+   ]
+  },
+  {
+   "tape": "822-AAA",
+   "desc": "Mission Commentary 973-980",
+   "date": "1972-12-17",
+   "met": [
+    950520,
+    961740
+   ],
+   "files": [
+    {
+     "name": "822-AAA.mp3",
+     "secs": 11477.0
+    }
+   ]
+  },
+  {
+   "tape": "823-AAA",
+   "desc": "Mission Commentary 981-1000",
+   "date": "1972-12-17",
+   "met": [
+    961740,
+    997980
+   ],
+   "files": [
+    {
+     "name": "823-AAA.mp3",
+     "secs": 11274.0
+    }
+   ]
+  },
+  {
+   "tape": "824-AAA",
+   "desc": "Mission Commentary 1001-1011",
+   "date": "1972-12-18",
+   "met": [
+    997980,
+    1009380
+   ],
+   "files": [
+    {
+     "name": "824-AAA.mp3",
+     "secs": 11647.0
+    }
+   ]
+  },
+  {
+   "tape": "825-AAA",
+   "desc": "Mission Commentary 1011-1022",
+   "date": "1972-12-18",
+   "met": [
+    null,
+    null
+   ],
+   "files": [
+    {
+     "name": "825-AAA.mp3",
+     "secs": 11342.0
+    }
+   ]
+  },
+  {
+   "tape": "826-AAA",
+   "desc": "Mission Commentary 1023-1031",
+   "date": "1972-12-18",
+   "met": [
+    1020600,
+    1031520
+   ],
+   "files": [
+    {
+     "name": "826-AAA.mp3",
+     "secs": 11211.0
+    }
+   ]
+  },
+  {
+   "tape": "827-AAA",
+   "desc": "Mission Commentary 1031-1037",
+   "date": "1972-12-18",
+   "met": [
+    1031520,
+    1042560
+   ],
+   "files": [
+    {
+     "name": "827-AAA.mp3",
+     "secs": 10993.0
+    }
+   ]
+  },
+  {
+   "tape": "828-AAA",
+   "desc": "Mission Commentary 1038-1052",
+   "date": "1972-12-18",
+   "met": [
+    1042560,
+    1078080
+   ],
+   "files": [
+    {
+     "name": "828-AAA.mp3",
+     "secs": 6.0
+    }
+   ]
+  },
+  {
+   "tape": "829-AAA",
+   "desc": "Mission Commentary 1053-1067",
+   "date": "1972-12-18",
+   "met": [
+    1078080,
+    1089420
+   ],
+   "files": [
+    {
+     "name": "829-AAA.mp3",
+     "secs": 11460.0
+    }
+   ]
+  },
+  {
+   "tape": "830-AAA",
+   "desc": "Mission Commentary 1067-1084/EOM",
+   "date": "1972-12-19",
+   "met": [
+    1089420,
+    1100160
+   ],
+   "files": [
+    {
+     "name": "830-AAA.mp3",
+     "secs": 7270.0
+    }
+   ]
+  }
+ ]
+}
