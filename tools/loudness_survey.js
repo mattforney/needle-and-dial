@@ -46,10 +46,14 @@ function probe(file) {
   const s = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=codec_name,channels,sample_rate,bit_rate', '-of', 'json', file]).toString()).streams[0] || {};
   return { codec: s.codec_name || null, channels: +s.channels || null, rate: +s.sample_rate || null, kbps: s.bit_rate ? Math.round(s.bit_rate / 1000) : null };
 }
-function measure(file) {
+// opt.hp: a file the page plays through its hum filter (a fourth-order high-pass at that many Hz, as two
+// biquads) is measured through the same filter. opt.cm: a long recording the schedule may stop for a station
+// break, whose pauses in the talk are listed (pauses()).
+function measure(file, opt = {}) {
   return new Promise((resolve, reject) => {
     const info = probe(file), CH = info.channels === 1 ? 1 : 2, BLOCK = (RATE / 10) * CH; // mono stays mono: ffmpeg's upmix would lower each channel 3 dB
-    const ff = spawn('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-filter_complex', `[0:a:0]highpass=f=${HP}:poles=2,asplit=2[a][b];[a]ebur128=peak=true:framelog=quiet[x]`,
+    const hp = opt.hp > HP ? opt.hp : HP, filt = hp > HP ? `highpass=f=${hp}:poles=2:width_type=q:width=0.5412,highpass=f=${hp}:poles=2:width_type=q:width=1.3066` : `highpass=f=${HP}:poles=2`;
+    const ff = spawn('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-filter_complex', `[0:a:0]${filt},asplit=2[a][b];[a]ebur128=peak=true:framelog=quiet[x]`,
       '-map', '[x]', '-f', 'null', '-', '-map', '[b]', '-ac', String(CH), '-ar', String(RATE), '-f', 's16le', 'pipe:1'], { stdio: ['ignore', 'pipe', 'pipe'] });
     const ms = []; let acc = 0, n = 0, carry = null, err = '';
     ff.stdout.on('data', (buf) => {
@@ -66,7 +70,7 @@ function measure(file) {
       if (n >= BLOCK / 2) ms.push(acc / n);
       const sum = err.slice(at), num = (re) => { const m = re.exec(sum); return m && m[1] !== '-inf' ? +m[1] : null; };
       const db = ms.map((x) => (x > 0 ? 10 * Math.log10(x / 32768 / 32768) : -120));
-      resolve(Object.assign(info, { I: num(/\bI:\s+(-inf|-?[\d.]+) LUFS/), LRA: num(/\bLRA:\s+(-inf|-?[\d.]+) LU\b/), TP: num(/\bPeak:\s+(-inf|-?[\d.]+) dBFS/) }, ends(db), { hp: HP }));
+      resolve(Object.assign(info, { I: num(/\bI:\s+(-inf|-?[\d.]+) LUFS/), LRA: num(/\bLRA:\s+(-inf|-?[\d.]+) LU\b/), TP: num(/\bPeak:\s+(-inf|-?[\d.]+) dBFS/) }, ends(db), { hp }, opt.cm ? { pz: pauses(db, opt.cm) } : {}));
     });
   });
 }
@@ -92,6 +96,33 @@ function ends(db) {
   };
 }
 
+// Pauses in the talk, where a station break can stop a long recording (Mission Control's tapes and programs):
+// from the 100 ms block levels, runs of at least PAUSE_MIN blocks within PAUSE_DB of the file's floor (its 2nd
+// percentile, the hiss between words) and at least 3 dB under its median (the talk), as the time of each
+// run's middle in seconds. Not all are kept: 'grid'
+// (a tape, which always starts on the hour or half hour) keeps the four nearest each half hour into the file,
+// within 5.5 minutes of it, where the tops of the hour fall; 'spread' (a program, which can start anywhere)
+// keeps the longest in each 90 seconds.
+const PAUSE_MIN = 10, PAUSE_DB = 6;
+function pauses(db, cm) {
+  const lv = db.filter((x) => x > -110).sort((a, b) => a - b);
+  if (!lv.length) return [];
+  const th = Math.min(lv[Math.floor(lv.length * 0.02)] + PAUSE_DB, lv[Math.floor(lv.length / 2)] - 3), runs = [];
+  for (let i = 0, a = -1; i <= db.length; i++) {
+    const q = i < db.length && db[i] < th;
+    if (q && a < 0) a = i;
+    if (!q && a >= 0) { if (i - a >= PAUSE_MIN) runs.push({ t: (a + i) / 20, n: i - a }); a = -1; }
+  }
+  const keep = new Set(), dur = db.length / 10;
+  if (cm === 'grid') {
+    for (let k = 1; k * 1800 < dur; k++) runs.filter((r) => Math.abs(r.t - k * 1800) <= 330).sort((x, y) => Math.abs(x.t - k * 1800) - Math.abs(y.t - k * 1800)).slice(0, 4).forEach((r) => keep.add(r));
+  } else {
+    const best = new Map(); for (const r of runs) { const w = Math.floor(r.t / 90), b = best.get(w); if (!b || r.n > b.n) best.set(w, r); }
+    best.forEach((r) => keep.add(r));
+  }
+  return [...keep].sort((x, y) => x.t - y.t).map((r) => r1(r.t));
+}
+
 // ---- the sample: about ten files a pool, spread over the pool's Archive items, the same every time
 const PER = { ads: 8, g78: 12, poems: 6, chopin: 6, shows: 11, vault: 11 };
 function pick(all, dest) {
@@ -109,7 +140,7 @@ function pick(all, dest) {
     for (const o of [...seen.values()].sort((x, y) => (x.id + '/' + x.f < y.id + '/' + y.f ? -1 : 1))) { if (!byItem.has(o.id)) byItem.set(o.id, []); byItem.get(o.id).push(o); }
     if (all) { // every file, once, under the first pool it appears in
       let n = 0;
-      for (const o of [...byItem.values()].flat()) if (!files.some((x) => x.id === o.id && x.f === o.f)) { files.push({ pool, id: o.id, f: o.f, d: o.d, t: o.t || '' }); n++; }
+      for (const o of [...byItem.values()].flat()) if (!files.some((x) => x.id === o.id && x.f === o.f)) { files.push(Object.assign({ pool, id: o.id, f: o.f, d: o.d, t: o.t || '' }, o.hp ? { hp: o.hp } : {}, o.cm ? { cm: o.cm } : {})); n++; }
       pools[pool] = { files: seen.size, items: byItem.size, listed: n };
       continue;
     }
@@ -164,7 +195,7 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
     try {
       rec.bytes = await download(ia(s.id, s.f), file);
       rec.secs_download = r1((Date.now() - t0) / 1000);
-      Object.assign(rec, await measure(file));
+      Object.assign(rec, await measure(file, { hp: s.hp, cm: s.cm }));
     } catch (e) { rec.error = String((e && e.message) || e).slice(0, 300); }
     fs.rmSync(file, { force: true });
     out.files.push(rec);
@@ -222,7 +253,7 @@ async function selftest() {
   process.exitCode = bad ? 1 : 0;
 }
 
-module.exports = { measure, ends, ia, prune, download };
+module.exports = { measure, ends, pauses, ia, prune, download };
 if (require.main !== module) return;
 const [cmd, ...args] = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };

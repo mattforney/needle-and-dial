@@ -7,6 +7,8 @@
 //          which the page uses when the limiter is off (?limiter=0, or direct audio).
 //   skip   seconds of silence (below -50 dBFS) cut from the start, keeping 0.3 s of it
 //   out    where the file ends on air, cutting all but 0.3 s of trailing silence
+//   pauses for a long recording a station break may stop (Mission Control's), a fifth number: the pauses in
+//          its talk, seconds into the file (tools/loudness_survey.js), after the gain without the limiter
 //
 // Only silence is cut, not merely quiet passages, so a soft intro or a pianissimo opening is never
 // trimmed. A program in parts (a work's movements, a concert's tracks, played in order) keeps its own
@@ -39,7 +41,9 @@ function derive(m, part) {
   const skip = head ? Math.floor(Math.max(0, m.lead_silent - PAD) * 10) / 10 : 0;
   const out = tail ? Math.min(m.dur, Math.ceil((m.dur - Math.max(0, m.tail_silent - PAD)) * 10) / 10) : r1(m.dur);
   if (out - skip < 5) return null; // all but silent: leave it alone and list it
-  return part ? entry(part.gain, part.gain0, skip, out) : entry(gainFor(m.I, m.TP), gainFor(m.I, m.TP, 0), skip, out);
+  const e = part ? entry(part.gain, part.gain0, skip, out) : entry(gainFor(m.I, m.TP), gainFor(m.I, m.TP, 0), skip, out);
+  if (Array.isArray(m.pz)) { if (e.length === 3) e.push(e[0]); e.push(m.pz.filter((t) => t > skip && t < out)); } // pauses for station breaks: a fifth number, after the gain without the limiter
+  return e;
 }
 // Programs in parts, from the catalog: each work's movements (Nocturne) and each concert's tracks (the Taper's Section).
 function programs(meas) {

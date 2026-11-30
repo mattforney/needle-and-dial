@@ -1,0 +1,47 @@
+# Mission Control: measures its files on GitHub's servers, which can reach the Archive: the loudness of each
+# (raw control-room tapes through the page's hum filter) and the pauses in the talk where a station break can
+# stop a tape or a program (tools/loudness_survey.js), then derives their levels (tools/levels.js) and commits
+# catalog/measurements.json and catalog/levels.json back to the mission-control branch. Files already measured
+# are skipped, so it resumes; the weekly Archive check measures new files the same way once this is on main.
+name: Mission Control measure
+
+on:
+  push:
+    branches: [mission-control]
+    paths: [catalog/mission.json, tools/loudness_survey.js, .github/workflows/mission-measure.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mission-measure
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+      - name: Measure
+        run: |
+          python3 tools/build.py
+          node tools/loudness_survey.js selftest
+          node tools/loudness_survey.js pick all dist/all.json
+          node tools/loudness_survey.js measure dist/all.json catalog/measurements.json --retry-errors
+      - name: Levels
+        if: always()
+        run: node tools/levels.js catalog/measurements.json catalog/levels.json
+      - name: Commit the results
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add catalog/measurements.json catalog/levels.json
+          git commit -m 'Mission Control: measure its files (loudness, hum filter, pauses) [skip ci]' || exit 0
+          git pull --rebase -q && git push
