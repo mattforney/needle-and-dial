@@ -134,7 +134,7 @@ async function open(browser, sc, opt) {
     // about as long however many range requests the browser makes for it (two or three, as it chooses).
     if (sc.slow && route.request().method() === 'GET' && !slowed.has(ru) && (sc.slow instanceof Set ? sc.slow.has(ru) : sc.slow.test(ru))) { slowed.add(ru); await sleep(2500); }
     const req = route.request(), u = req.url(), h = { 'content-type': 'audio/wav', 'accept-ranges': 'bytes', 'access-control-allow-origin': '*' };
-    if (sc.failAlways && sc.failAlways.includes(u)) return route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: 'not found' });
+    if (sc.failAll || (sc.failAlways && sc.failAlways.includes(u))) return route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: 'not found' });
     if (req.method() === 'GET' && sc.failOnce && sc.failOnce.includes(u) && !failed.has(u)) { failed.add(u); return route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: 'not found' }); }
     const buf = wavFor(sc, u);
     if (req.method() === 'HEAD') return route.fulfill({ status: 200, headers: { ...h, 'content-length': String(buf.length) }, body: '' });
@@ -145,6 +145,9 @@ async function open(browser, sc, opt) {
     const s = m[1] ? +m[1] : 0, e = Math.min(m[2] ? +m[2] : Infinity, buf.length - 1, s + 524287);
     return route.fulfill({ status: 206, headers: { ...h, 'content-range': `bytes ${s}-${e}/${buf.length}` }, body: buf.subarray(s, e + 1) });
   });
+  // The page's check that the Archive can be reached at all, when a recording won't load: it can, unless the
+  // check has the whole Archive down.
+  await ctx.route('https://archive.org/metadata/**', (r) => (sc.failAll ? r.abort('connectionrefused') : r.fulfill({ status: 200, contentType: 'application/json', body: '{}' })));
   // The stations' announcements, from the build beside the page (dist/audio/announcements), or, for a check
   // of a recording that won't load, not found. After the page's own route, so it comes first.
   await ctx.route('http://nd.test/audio/**', (r) => {
@@ -240,6 +243,81 @@ async function presetBanks(browser) {
   const after = await bank();
   if (after.join() !== [CALL.nocturne, CALL.freeform, CALL.tapers, CALL.freeform, CALL.freeform, 6].join()) problems.push('after a reload the FM bank is ' + after.join());
   return finish(t, 'preset banks: press, hold, keys, reload', problems);
+}
+
+// Holding a key that held another station saves over it; Undo under the keys, or Ctrl+Z, puts it back.
+async function presetUndo(browser) {
+  const sc = { at: end(a.c), first: a.c, lead: 40 };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  const bank = () => page.evaluate(() => [...document.querySelectorAll('#presets button')].map((b) => b.querySelector('b').textContent));
+  const hold = async (slot) => {
+    await page.evaluate(() => document.querySelector('#presets').scrollIntoView({ block: 'start' })); await sleep(100);
+    const box = await page.locator(`#presets button[data-slot="${slot}"]`).boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down(); await sleep(900); await page.mouse.up(); await sleep(250);
+  };
+  const before = await bank();
+  await hold(1);
+  const saved = await bank(), say = await page.evaluate(() => ({ shown: !document.querySelector('.undo-box').hidden, text: document.querySelector('#undoSay').textContent, sr: document.querySelector('#sr').textContent }));
+  if (saved[1] !== CALL.gramophone) problems.push('holding key 2 saved ' + saved[1]);
+  if (!say.shown || !say.text.includes(CALL.gramophone)) problems.push(`no Undo offered after saving over key 2 (“${say.text}”)`);
+  if (!say.sr.includes(before[1])) problems.push('the announcement does not say what key 2 held: ' + say.sr);
+  await page.click('#undo'); await sleep(250);
+  const after = await bank(), st = await page.evaluate(() => ({ sr: document.querySelector('#sr').textContent, hidden: document.querySelector('.undo-box').hidden }));
+  if (after[1] !== before[1]) problems.push('Undo left key 2 as ' + after[1]);
+  if (!st.hidden) problems.push('the Undo offer stayed after it was used');
+  if (!/again/.test(st.sr)) problems.push('Undo was not announced: ' + st.sr);
+  await hold(2); await page.keyboard.press('Control+z'); await sleep(250);
+  if ((await bank())[2] !== before[2]) problems.push('Ctrl+Z did not undo the save over key 3');
+  await sleep(1600); await page.click('#presets button[data-slot="0"]'); await sleep(1500); // a press after a hold tunes
+  if ((await page.evaluate(() => window.SKY.TUNED && window.SKY.TUNED.call)) !== before[0]) problems.push('a press after a hold did not tune key 1');
+  await page.reload(); await sleep(600);
+  const reloaded = await bank();
+  if (reloaded.join() !== before.join()) problems.push('after a reload the bank is ' + reloaded.join());
+  return finish(t, 'preset saved over another: Undo and Ctrl+Z', problems);
+}
+
+// The whole Archive out of reach: the card says so instead of blaming one file after another, and a station that
+// loads again clears it.
+async function archiveOutage(browser) {
+  const sc = { at: end(a.c), first: a.c, lead: 40, failAll: true };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  t.started = true; // nothing can start: that is the point
+  const { page } = t, problems = [], card = () => page.evaluate(() => document.querySelector('#card').textContent);
+  let saw = false;
+  for (let i = 0; i < 40 && !saw; i++) { saw = /Internet Archive isn’t answering/.test(await card()); if (!saw) await sleep(500); }
+  if (!saw) problems.push('no outage message after 20 s of failures: ' + (await card()).slice(0, 120));
+  sc.failAll = false;
+  await page.click('#presets button[data-slot="0"]');
+  let clear = false;
+  for (let i = 0; i < 40 && !clear; i++) { await sleep(500); clear = !/Internet Archive isn’t answering/.test(await card()) && (await players(page)).some((p) => p.carrier && !isClip(p) && p.t > 0.5); }
+  if (!clear) problems.push('the outage message stayed, or nothing played, after a station loaded again');
+  return finish(t, 'the Archive out of reach: said so, then cleared', problems);
+}
+
+// What assistive technology and the browser tab are told: the tab's title, the tuning knob's value, and the
+// station rows' names and descriptions.
+async function labelsCheck(browser) {
+  const sc = { at: end(a.c), first: a.c, lead: 40 };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  await sleep(1200);
+  const st = await page.evaluate(() => ({
+    title: document.title, dial: document.querySelector('#dial').getAttribute('aria-valuetext'),
+    knob: document.querySelector('#tuneKnob').getAttribute('aria-valuetext'), knobNow: document.querySelector('#tuneKnob').getAttribute('aria-valuenow'),
+    rows: [...document.querySelectorAll('#rows .row')].map((r) => ({ name: r.getAttribute('aria-label'), cur: r.getAttribute('aria-current'), desc: (r.getAttribute('aria-describedby') || '').split(' ').map((id) => (document.getElementById(id) || {}).textContent || '').join(' ') })),
+  }));
+  if (!st.title.startsWith(CALL.gramophone + ' · ') || !/ — Needle & Dial$/.test(st.title)) problems.push('the tab title while tuned: ' + st.title);
+  if (!st.knobNow || st.knob !== st.dial || !st.knob.includes(CALL.gramophone)) problems.push(`the tuning knob says “${st.knob}”, the dial “${st.dial}”`);
+  const long = st.rows.filter((r) => !r.name || r.name.split(/\s+/).length > 8);
+  if (long.length) problems.push(`${long.length} station rows with a long or missing name: ${long.map((r) => r.name).join('; ')}`);
+  const bare = st.rows.filter((r) => !/On now|Now playing/.test(r.desc));
+  if (bare.length) problems.push(`${bare.length} station rows without what's on in their description`);
+  if (st.rows.filter((r) => r.cur === 'true').length !== 1) problems.push('station rows marked current: ' + st.rows.filter((r) => r.cur === 'true').length);
+  await page.click('#power'); await sleep(600);
+  const off = await page.evaluate(() => document.title);
+  if (!/^Needle & Dial — /.test(off)) problems.push('the tab title with the radio off: ' + off);
+  return finish(t, 'labels: tab title, tuning knob value, station rows', problems);
 }
 
 // iPhone pauses a station that is still loading when the screen locks (seen 25 and 26 Nov). With
@@ -681,7 +759,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push(() => run(browser, sc, opt));
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push(f);
   // A few checks at a time: they keep real time, and a crowded machine makes players start late.
