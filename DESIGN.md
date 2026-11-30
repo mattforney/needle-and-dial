@@ -397,6 +397,7 @@ A newspaper radio column: a sheet of newsprint with day tabs and the station pic
 - **Don't** add glows, halos or light to wood, brass, bakelite or paper.
 - **Don't** use Limelight for headings or anywhere but the nameplate.
 - **Don't** let hover lift or move a control; pressing moves it.
+- **Do** put a push button's name on its face (Power, the preset keys, the switch segments, the seek arrows) and a knob's or a switch group's name on the panel beside or below it: a knob's face turns, and a group's name covers both its choices. Power keeps POWER on its face; it is also the pilot lamp, and it answers the card's first instruction, "Press power".
 - **Do** keep hover tints to devices that can hover (`@media (hover: hover)`): on a touch screen a tap leaves `:hover` stuck, and a row or a title stays tinted after the finger has gone.
 - **Don't** write a raw color into the stylesheet: name it as a token for its material first (only black and white at partial opacity, for shade, are exempt).
 - **Don't** draw depth with a zero-blur offset shadow; draw the part that would be seen (a key's front face) or a soft shadow with an offset.
