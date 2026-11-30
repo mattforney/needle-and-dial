@@ -1,0 +1,578 @@
+{
+ "note": "Each station's legal IDs over its music bed, made by tools/jingles/beds.py jingles; approved: the day a take was heard and kept.",
+ "stations": [
+  {
+   "key": "whodunit",
+   "call": "WHOX",
+   "name": "Whodunit",
+   "bed": {
+    "identifier": "loc-jukebox-62411-funeral-march-of-a-marionette",
+    "file": "jukebox-62411_funeral-march-of-a-marionette.mp3",
+    "title": "Funeral March of a Marionette (Gounod)",
+    "creator": "Victor Concert Orchestra, Josef Pasternack",
+    "year": 1922,
+    "label": "Victor, recorded 8 Jun 1922",
+    "rights": "Recording published 1922; music 1872. National Jukebox item marked public domain.",
+    "bed": "b3",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "WHOX New York. Whodunit, six-forty.",
+     "file": "whodunit/jingle-1.mp3",
+     "seconds": 5.53,
+     "voice": [
+      0.5,
+      3.53
+     ],
+     "lufs": -20.4,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "Whodunit, six-forty. WHOX New York.",
+     "file": "whodunit/jingle-2.mp3",
+     "seconds": 5.53,
+     "voice": [
+      0.5,
+      3.53
+     ],
+     "lufs": -20.1,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "This is WHOX New York, Whodunit, six-forty. The night is young, and nobody's innocent.",
+     "file": "whodunit/jingle-3.mp3",
+     "seconds": 8.16,
+     "voice": [
+      0.5,
+      6.16
+     ],
+     "lufs": -20.3,
+     "approved": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "key": "rocket",
+   "call": "KRCT",
+   "name": "Rocket",
+   "bed": {
+    "identifier": "V1JupBowshock",
+    "file": "v1-jup-bowshock.mp3",
+    "title": "Voyager 1 crossing Jupiter's bow shock",
+    "creator": "NASA",
+    "year": 1979,
+    "label": "NASA, Voyager 1 plasma wave data played as sound",
+    "rights": "A NASA recording: a work of the US government, so public domain; the item is marked public domain.",
+    "bed": "b1",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "KRCT Los Angeles. Rocket, nine hundred.",
+     "file": "rocket/jingle-1.mp3",
+     "seconds": 5.7,
+     "voice": [
+      0.5,
+      3.7
+     ],
+     "lufs": -20.3,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "Rocket, nine hundred. KRCT Los Angeles.",
+     "file": "rocket/jingle-2.mp3",
+     "seconds": 5.5,
+     "voice": [
+      0.5,
+      3.5
+     ],
+     "lufs": -20.3,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "This is KRCT Los Angeles, Rocket, nine hundred, broadcasting to Earth and points beyond.",
+     "file": "rocket/jingle-3.mp3",
+     "seconds": 8.0,
+     "voice": [
+      0.5,
+      6.0
+     ],
+     "lufs": -20.5,
+     "approved": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "key": "gramophone",
+   "call": "WGPN",
+   "name": "The Gramophone",
+   "bed": {
+    "identifier": "78_triumphal-march-from-aida_music-lovers-operatic-band_gbia0130423a",
+    "file": "TRIUMPHAL MARCH FROM \"AIDA\" - Music Lovers Operatic Band.mp3",
+    "title": "Triumphal March from Aida (Verdi)",
+    "creator": "Music Lovers Operatic Band",
+    "year": 1919,
+    "label": "1919 (already on The Gramophone)",
+    "rights": "Recording published 1919; music 1871.",
+    "bed": "b3",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "WGPN New York. The Gramophone, thirteen-forty.",
+     "file": "gramophone/jingle-1.mp3",
+     "seconds": 6.18,
+     "voice": [
+      0.5,
+      4.18
+     ],
+     "lufs": -20.8,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "The Gramophone, thirteen-forty. WGPN New York.",
+     "file": "gramophone/jingle-2.mp3",
+     "seconds": 6.12,
+     "voice": [
+      0.5,
+      4.12
+     ],
+     "lufs": -20.8,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "You're listening to WGPN New York, The Gramophone, thirteen-forty, where the records still turn at seventy-eight.",
+     "file": "gramophone/jingle-3.mp3",
+     "seconds": 9.26,
+     "voice": [
+      0.5,
+      7.26
+     ],
+     "lufs": -20.6,
+     "approved": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "key": "midnight",
+   "call": "WGHO",
+   "name": "Midnight",
+   "bed": {
+    "identifier": "loc-jukebox-651962-danse-macabre",
+    "file": "jukebox-651962_danse-macabre.mp3",
+    "title": "Danse macabre (Saint-Saëns)",
+    "creator": "Prince's Orchestra",
+    "year": 1915,
+    "label": "recorded 10 Aug 1915",
+    "rights": "Recording published 1915; music 1874. National Jukebox item marked public domain.",
+    "bed": "b1",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "WGHO New York. Midnight, seven-sixty.",
+     "file": "midnight/jingle-1.mp3",
+     "seconds": 7.5,
+     "voice": [
+      0.5,
+      5.5
+     ],
+     "lufs": -20.6,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "Midnight, seven-sixty. WGHO New York.",
+     "file": "midnight/jingle-2.mp3",
+     "seconds": 7.4,
+     "voice": [
+      0.5,
+      5.4
+     ],
+     "lufs": -20.5,
+     "approved": "2026-11-28"
+    }
+   ],
+   "voice_only": [
+    {
+     "legal": "legal-3",
+     "why": "11.06 s with its bed, over the 9.6 s a jingle may run"
+    }
+   ]
+  },
+  {
+   "key": "saddle",
+   "call": "KRIE",
+   "name": "Prairie",
+   "bed": {
+    "identifier": "loc-jukebox-654006-arkansas-traveler",
+    "file": "jukebox-654006_arkansas-traveler.mp3",
+    "title": "Arkansas Traveler",
+    "creator": "Don Richardson, fiddle; Samuel Jospe, piano",
+    "year": 1916,
+    "label": "recorded 8 May 1916",
+    "rights": "Recording published 1916; music traditional, published 1847. National Jukebox item marked public domain.",
+    "bed": "b3",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "KRIE Los Angeles. Prairie, ten-seventy.",
+     "file": "saddle/jingle-1.mp3",
+     "seconds": 5.88,
+     "voice": [
+      0.5,
+      3.88
+     ],
+     "lufs": -21.5,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "Prairie, ten-seventy. KRIE Los Angeles.",
+     "file": "saddle/jingle-2.mp3",
+     "seconds": 5.84,
+     "voice": [
+      0.5,
+      3.84
+     ],
+     "lufs": -21.5,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "This is KRIE Los Angeles, Prairie, ten-seventy. Tie up your horse and stay a spell.",
+     "file": "saddle/jingle-3.mp3",
+     "seconds": 8.31,
+     "voice": [
+      0.5,
+      6.31
+     ],
+     "lufs": -21.2,
+     "approved": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "key": "laugh",
+   "call": "WHAH",
+   "name": "Laugh Line",
+   "bed": {
+    "identifier": "loc-jukebox-61618-kitten-on-the-keys",
+    "file": "jukebox-61618_kitten-on-the-keys.mp3",
+    "title": "Kitten on the Keys (Confrey)",
+    "creator": "Zez Confrey Orchestra",
+    "year": 1922,
+    "label": "recorded 4 May 1922",
+    "rights": "Recording published 1922; music 1921. National Jukebox item marked public domain.",
+    "bed": "b2",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "WHAH New York. Laugh Line, twelve-forty.",
+     "file": "laugh/jingle-1.mp3",
+     "seconds": 5.91,
+     "voice": [
+      0.5,
+      3.91
+     ],
+     "lufs": -20.8,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "Laugh Line, twelve-forty. WHAH New York.",
+     "file": "laugh/jingle-2.mp3",
+     "seconds": 5.88,
+     "voice": [
+      0.5,
+      3.88
+     ],
+     "lufs": -20.8,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "This is WHAH New York, Laugh Line, twelve-forty. Even our call letters end in a laugh.",
+     "file": "laugh/jingle-3.mp3",
+     "seconds": 8.72,
+     "voice": [
+      0.5,
+      6.72
+     ],
+     "lufs": -21.0,
+     "approved": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "key": "storytime",
+   "call": "WPGE",
+   "name": "Story Hour",
+   "bed": {
+    "identifier": "1915-to-a-wild-rose-mac-dowell-felix-arndt-celesta-vic-17691-a",
+    "file": "1915 To a Wild Rose - MacDowell - Felix Arndt - Celesta - VIC 17691 A.mp3",
+    "title": "To a Wild Rose (MacDowell)",
+    "creator": "Felix Arndt, celesta",
+    "year": 1915,
+    "label": "Victor 17691, 1915",
+    "rights": "Recording published 1915; music 1896. The Archive item is marked public domain.",
+    "bed": "b2",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "WPGE New York. Story Hour, fifteen hundred.",
+     "file": "storytime/jingle-1.mp3",
+     "seconds": 5.92,
+     "voice": [
+      0.5,
+      3.92
+     ],
+     "lufs": -20.3,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "Story Hour, fifteen hundred. WPGE New York.",
+     "file": "storytime/jingle-2.mp3",
+     "seconds": 5.98,
+     "voice": [
+      0.5,
+      3.98
+     ],
+     "lufs": -20.2,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "This is WPGE New York, Story Hour, fifteen hundred, where every hour turns a page.",
+     "file": "storytime/jingle-3.mp3",
+     "seconds": 7.87,
+     "voice": [
+      0.5,
+      5.87
+     ],
+     "lufs": -20.4,
+     "approved": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "key": "nocturne",
+   "call": "WNOT",
+   "name": "Nocturne",
+   "bed": {
+    "identifier": "MusopenCollectionAsFlac",
+    "file": "Mozart_MarriageOfFigaro/WolfgangAmadeusMozart-MarriageOfFigaro.mp3",
+    "title": "The Marriage of Figaro overture (Mozart)",
+    "creator": "Czech National Symphony Orchestra",
+    "year": null,
+    "label": "Musopen recording, already on Nocturne",
+    "rights": "Musopen recording marked public domain; music 1786.",
+    "bed": "b2",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "WNOT New York. Nocturne, eighty-nine point five.",
+     "file": "nocturne/jingle-1.mp3",
+     "seconds": 6.75,
+     "voice": [
+      0.5,
+      4.75
+     ],
+     "lufs": -20.3,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "Nocturne, eighty-nine point five. WNOT New York.",
+     "file": "nocturne/jingle-2.mp3",
+     "seconds": 6.66,
+     "voice": [
+      0.5,
+      4.66
+     ],
+     "lufs": -20.4,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "This is WNOT New York, Nocturne, eighty-nine point five. Every work, played whole.",
+     "file": "nocturne/jingle-3.mp3",
+     "seconds": 8.6,
+     "voice": [
+      0.5,
+      6.6
+     ],
+     "lufs": -20.4,
+     "approved": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "key": "freeform",
+   "call": "KFRF",
+   "name": "Free Form",
+   "bed": {
+    "identifier": "ascent",
+    "file": "01-ascent.mp3",
+    "title": "Ascent",
+    "creator": "Scrap Heap",
+    "year": 2006,
+    "label": "from the album Ascent, 2006",
+    "rights": "Released into the public domain (Archive item marked public domain).",
+    "bed": "b3",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "KFRF Los Angeles. Free Form, ninety-three point three.",
+     "file": "freeform/jingle-1.mp3",
+     "seconds": 6.74,
+     "voice": [
+      0.5,
+      4.74
+     ],
+     "lufs": -20.8,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "Free Form, ninety-three point three. KFRF Los Angeles.",
+     "file": "freeform/jingle-2.mp3",
+     "seconds": 6.59,
+     "voice": [
+      0.5,
+      4.59
+     ],
+     "lufs": -20.8,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "This is KFRF Los Angeles, Free Form, ninety-three point three. Free to hear, free to share.",
+     "file": "freeform/jingle-3.mp3",
+     "seconds": 8.69,
+     "voice": [
+      0.5,
+      6.69
+     ],
+     "lufs": -20.7,
+     "approved": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "key": "tapers",
+   "call": "KTPA",
+   "name": "The Taper’s Section",
+   "bed": {
+    "identifier": "loc-jukebox-28588-tiger-rag",
+    "file": "jukebox-28588_tiger-rag.mp3",
+    "title": "Tiger Rag",
+    "creator": "Original Dixieland Jazz Band",
+    "year": 1918,
+    "label": "recorded 25 Mar 1918",
+    "rights": "Recording published 1918; music 1917. National Jukebox item marked public domain.",
+    "bed": "b1",
+    "way": "ending",
+    "picked": "2026-11-28"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "KTPA Los Angeles. The Taper's Section, one-oh-one point nine.",
+     "file": "tapers/jingle-1.mp3",
+     "seconds": 6.87,
+     "voice": [
+      0.5,
+      4.87
+     ],
+     "lufs": -21.2,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "The Taper's Section, one-oh-one point nine. KTPA Los Angeles.",
+     "file": "tapers/jingle-2.mp3",
+     "seconds": 6.76,
+     "voice": [
+      0.5,
+      4.76
+     ],
+     "lufs": -21.2,
+     "approved": "2026-11-28"
+    },
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "KTPA Los Angeles, The Taper's Section, one-oh-one point nine. Mics up, levels set, here we go.",
+     "file": "tapers/jingle-3.mp3",
+     "seconds": 8.5,
+     "voice": [
+      0.5,
+      6.5
+     ],
+     "lufs": -21.0,
+     "approved": "2026-11-28"
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,5 @@
-// Tests for tools/check_log.js on a real iPhone log and on made-up two-hour logs, good and bad.
+// Tests for tools/check_log.js on real logs (a friend's iPhone, desktop browsers, headless Chrome) and on
+// made-up two-hour logs, good and bad.
 const fs = require('fs');
 const path = require('path');
 const { check } = require('./check_log');
@@ -179,6 +180,57 @@ const timed = (from, lag = 0.1, beat = lag) => (ev) => {
   expect('long wake: ends the run', !q.ok && /short of 2 h/.test(q.report), q);
   const w = check(blip(9.5, ['page loaded · build 44a2955 2026-11-26 08:05Z · x', 'power on']));
   expect('reload during a wake: ends the run', !w.ok && /short of 2 h/.test(w.report), w);
+}
+// Station breaks in the station's recorded voice (builds from 28 Nov on). Real logs from headless Chrome on
+// build 69944f1: a sweeper readied and played with the chime; and the same with its recordings not found.
+{
+  const r = check(fs.readFileSync(path.join(__dirname, 'fixtures', 'chrome-break.log'), 'utf8'));
+  expect('break log: played with the chime', r.breaks && r.breaks.ok && /Station breaks   1 \(1 sweeper; none while locked\): 1 the recording and the chime$/m.test(r.report) && /Station breaks: PASS/.test(r.report), r);
+  const f = check(fs.readFileSync(path.join(__dirname, 'fixtures', 'chrome-break-fails.log'), 'utf8'));
+  expect('break log: a recording that won’t load', f.breaks && !f.breaks.ok && /1 the chime instead of a recording that wouldn’t load/.test(f.report) && /Not readied      WGPN sweeper-5: HTTP 404 \(12:54:15\); WGPN sweeper-1: HTTP 404 \(12:54:42\)/.test(f.report), f);
+  expect('break log: what failed', /Station breaks: FAIL\n  - 12:54:42 WGPN sweeper-5 wouldn't load, so the chime played instead\n  - WGPN sweeper-5 couldn't be readied for its break: HTTP 404/.test(f.report), f);
+}
+// Made up: breaks 10 s before some of the records, while locked.
+const brk = (k, how, kind = 'imaging', off = 0, also = []) => (ev) => {
+  const c = changeAt(ev, k), t = c.t - 10 + off;
+  ev.push({ t, msg: `→ WGPN ${kind} at ${off} of 10 s${how ? ': ' + how : ''}`, bg: true }, { t: t + 0.03, msg: `playing ${kind}`, bg: true });
+  also.forEach(([dt, msg]) => ev.push({ t: t + dt, msg, bg: true }));
+};
+const breaks = (...fs) => (ev) => { for (const f of fs) f(ev); };
+const fine = [brk(2, 'legal-1 and the chime', 'id'), brk(4, 'sweeper-1 and the chime'), brk(6, 'sweeper-2'), brk(8, 'legal-3', 'id'), brk(10, 'sweeper-3 and the chime')];
+{
+  const r = check(synth({ edit: breaks(...fine) }));
+  expect('breaks: clean', r.ok && r.breaks && r.breaks.ok && r.breaks.count === 5 && /Station breaks: PASS/.test(r.report), r);
+  expect('breaks: what played', /Station breaks   5 \(2 legal IDs, 3 sweepers; all while locked\): 3 the recording and the chime, 2 the recording alone \(no room for the chime\)$/m.test(r.report), r);
+}
+{
+  const r = check(synth({ edit: breaks(...fine, brk(12, 'sweeper-4, straight from its file', 'imaging', 0, [[6.2, '→ silence to the end of the break'], [6.21, 'playing silence']])) }));
+  expect('breaks: not ready in time fails', r.ok && !r.breaks.ok && /1 the recording straight from its file/.test(r.report) && /- \d\d:\d\d:\d\d WGPN sweeper-4 wasn't ready in time, so it played straight from its file, without the chime/.test(r.report), r);
+}
+{
+  const r = check(synth({ edit: breaks(...fine, brk(12, 'sweeper-4, straight from its file', 'imaging', 0, [[-90, "couldn't ready WGPN sweeper-4 for its break: EncodingError: Unable to decode audio data"], [0.02, 'load error 4: MEDIA_ELEMENT_ERROR: Format error (imaging)'], [0.025, '→ WGPN imaging: the chime instead']])) }));
+  expect('breaks: readying failed, then the chime instead', !r.breaks.ok && /Not readied      WGPN sweeper-4: EncodingError: Unable to decode audio data/.test(r.report) && /sweeper-4 wouldn't load, so the chime played instead/.test(r.report) && /WGPN sweeper-4 couldn't be readied for its break: EncodingError/.test(r.report), r);
+}
+{
+  const tuneIn = (ev) => { const c = changeAt(ev, 12); ev.push({ t: c.t - 12, msg: 'tuned to WGPN 1340 AM', bg: true }); };
+  const r = check(synth({ edit: breaks(...fine, tuneIn, brk(12, 'sweeper-4, straight from its file', 'imaging', 4)) }));
+  expect('breaks: just after a tune-in, from its file is fine', r.breaks.ok && /Joined           1 break already under way at a tune-in/.test(r.report), r);
+}
+{
+  const r = check(synth({ edit: breaks(...fine, brk(12, 'sweeper-4 and the chime', 'imaging', 2, [[-1.5, 'letting it finish: 1.8 s to go, past its slot']]), brk(14, 'no recording fits, the chime', 'imaging', 4, [[-3.5, 'letting it finish: 3.9 s to go, past its slot']])) }));
+  expect('breaks: late starts are listed, not failed', r.breaks.ok && /Started late     2 breaks after a record that ran long, up to 4 s into their slot; 1 with too little left for any recording/.test(r.report) && /1 the chime alone/.test(r.report), r);
+}
+{
+  const r = check(synth({ edit: breaks(brk(2, 'jingle-1', 'id'), brk(4, 'sweeper-1 and the chime'), brk(6, 'jingle-2, straight from its file', 'id')) }));
+  expect('breaks: jingles', !r.breaks.ok && /Station breaks   3 \(2 legal IDs, 1 sweeper; all while locked\): 1 a jingle, 1 the recording and the chime, 1 the recording straight from its file$/m.test(r.report) && /WGPN jingle-2 wasn't ready in time/.test(r.report), r);
+}
+{
+  const r = check(synth({ edit: breaks(brk(4, 'the chime', 'id')) }));
+  expect('breaks: no recordings on the page fails', !r.breaks.ok && /WGPN has no recorded legal IDs on this page, so its break was the chime alone/.test(r.report), r);
+}
+{
+  const r = check(synth({ edit: breaks(brk(4, ''), brk(6, '', 'id')) }));
+  expect('breaks: older builds have no verdict', r.ok && r.breaks === null && !/Station breaks/.test(r.report), r);
 }
 // Nothing to read.
 {
