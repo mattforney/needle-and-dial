@@ -186,7 +186,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
 
   // ---- Phones: at 360 by 740 the whole radio is on the first screen, its presets two rows of three keys that name
   // their stations; nothing scrolls sideways down to 320 px.
-  for (const [w, h] of [[360, 740], [320, 568]]) {
+  for (const [w, h] of [[360, 740], [393, 852], [320, 568]]) {
     const pctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     await pctx.route(/archive\.org/, (r) => r.fulfill({ status: 200, body: '{}' }));
     const pp = await pctx.newPage(), perr = [];
@@ -215,6 +215,9 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       await touchHold(5, 1200, 600); const b2 = await bank();
       check('on a phone, holding a key 0.9 s saves the station to it', b2[5] !== b0[5] && !(await pp.evaluate(() => document.querySelector('.undo-box').hidden)), JSON.stringify({ b0, b2 }));
     }
+    // An iPhone 15 or 16 in Safari: the page starts below the status bar (about 52 px) and the floating bottom bar
+    // begins about 81 px above the screen's foot, so the keys (and their 5 px skirts) must end by 712 px down the page.
+    if (w === 393) check('on an iPhone (393 by 852) the keys end clear of Safari\'s floating bottom bar', L.bottom <= 712, `keys end at ${L.bottom} px`);
     check(`nothing scrolls sideways at ${w} px wide`, L.scrollW <= w && !perr.length, `page ${L.scrollW} px wide ${perr.join(' | ')}`);
     await pctx.close();
   }

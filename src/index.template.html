@@ -211,7 +211,8 @@ body.has-dbg .wrap{padding-bottom:42vh}
 @media(max-width:600px){
   header.top{margin-bottom:12px}.sub{font-size:15px;line-height:1.4}.clock{display:none}
   .grille{height:42px}.badge{line-height:1.2;padding:3px 16px}
-  .dial{margin-top:10px;height:120px}
+  .dial{margin-top:6px;height:92px} /* short enough that on an iPhone the keys clear Safari's floating bottom bar */
+  .flag{margin-top:-9px;height:18px;line-height:18px}
   .face{grid-template-columns:minmax(0,1fr);position:relative;margin-top:10px;gap:10px;--card-h:234px}
   .eyebox{position:absolute;z-index:1;top:12px;left:14px;width:32px;height:32px;padding:0;background:none;box-shadow:none}
   .eyebox svg{width:32px;height:32px}.eyebox .lbl{display:none}
@@ -1237,17 +1238,17 @@ const clampF = (band, f) => Math.min(RANGE[band][1], Math.max(RANGE[band][0], f)
 function drawDial() {
   const svg = $('#dialSvg'), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
   const on = R.on, ink = on ? '#3a2410' : '#6b5c48', dim = on ? 'rgba(58,36,16,.38)' : 'rgba(107,92,72,.4)', narrow = W < 560;
-  const mid = H / 2, out = [];
+  const mid = H / 2, out = [], short = H < 110; // the phone's 92 px dial: the scales close in on the centre line
   const row = (band, y0, up) => {
     const act = R.band === band, col = act ? ink : dim, [a, b] = RANGE[band];
-    out.push(`<text x="10" y="${up ? y0 + 20 : y0 + 30}" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="13" fill="${col}">${band}</text>`);
+    out.push(`<text x="10" y="${up ? y0 + 20 : y0 + (short ? 26 : 30)}" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="13" fill="${col}">${band}</text>`);
     const minor = band === 'AM' ? 10 : 0.5, labels = band === 'AM' ? (narrow ? [600, 800, 1000, 1200, 1400, 1600] : [550, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700]) : (narrow ? [88, 92, 96, 100, 104, 108] : [88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108]);
-    const base = up ? y0 + 34 : y0 + 12;
+    const base = up ? y0 + 34 : y0 + (short ? 10 : 12);
     for (let f = Math.ceil(a / minor) * minor; f <= b + 1e-9; f += minor) { const x = fx(band, f, W); const major = labels.some(L => Math.abs(L - f) < minor / 2); const len = major ? 10 : 5; out.push(`<line x1="${x}" x2="${x}" y1="${up ? base - len : base}" y2="${up ? base : base + len}" stroke="${col}" stroke-width="${major ? 1.4 : .8}"/>`); }
-    labels.forEach(L => { const x = fx(band, L, W); const lab = band === 'AM' ? String(L / 10) : String(L); out.push(`<text x="${x}" y="${up ? base - 14 : base + 26}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="${narrow ? 12 : 14}" fill="${col}">${lab}</text>`); });
+    labels.forEach(L => { const x = fx(band, L, W); const lab = band === 'AM' ? String(L / 10) : String(L); out.push(`<text x="${x}" y="${up ? base - 14 : base + (short ? 22 : 26)}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="${narrow ? 12 : 14}" fill="${col}">${lab}</text>`); });
     bandStations(band).forEach(S => { const x = fx(band, S.f, W); out.push(`<circle cx="${x}" cy="${base}" r="3" fill="${act && on ? '#b8341f' : col}"/>` + (narrow ? '' : `<text x="${x}" y="${up ? base + 16 : base - 8}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="12" font-weight="600" fill="${act && on ? '#7a2414' : col}">${S.call}</text>`)); });
   };
-  row('AM', 4, true); row('FM', mid + 2, false);
+  row('AM', short ? 0 : 4, true); row('FM', mid + 2, false);
   out.push(`<line x1="${PAD}" x2="${W - PAD}" y1="${mid}" y2="${mid}" stroke="${dim}" stroke-width="1"/>`);
   svg.innerHTML = out.join('');
   drawNeedle();
