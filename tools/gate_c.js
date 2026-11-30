@@ -198,6 +198,8 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     });
     if (w === 360) {
       check('on a phone the presets are two rows of three keys, each about 100 px wide and naming its station in full, on the first screen', L.rows === 2 && L.cols === 3 && L.widths.every((x) => x >= 90) && L.names.every(Boolean) && L.bottom <= h, JSON.stringify(L));
+      const E = await pp.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return { power: Math.round(r('#power').left), band: Math.round(r('.controls .sw').left), volume: Math.round(document.querySelector('#volKnob').closest('.kcol').getBoundingClientRect().right), seek: Math.round(r('.controls .fine').right) }; });
+      check('on a phone, Power lines up with the band switch and Volume with Seek, at the panel\'s edges', Math.abs(E.power - E.band) <= 1 && Math.abs(E.volume - E.seek) <= 1, JSON.stringify(E));
       // Touch holds: a key sinks as it's held; 0.7 s doesn't save, 0.9 s does.
       const cdp = await pctx.newCDPSession(pp);
       const bank = () => pp.evaluate(() => [...document.querySelectorAll('#presets button')].map((b) => b.querySelector('b').textContent));
@@ -222,4 +224,4 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   for (const r of results) { if (!r.ok) fail++; console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.ok ? '' : '\n      ' + r.detail}`); }
   console.log(fail ? `${fail} of ${results.length} Gate C checks failed` : `all ${results.length} Gate C checks passed`);
   process.exitCode = fail ? 1 : 0;
-})().catch((e) => { console.error(e); process.exitCode = 1; });
+})().catch((e) => { console.error(e); process.exit(1); }); // an error leaves the browser and server open: don't hang

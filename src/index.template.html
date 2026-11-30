@@ -37,7 +37,7 @@
   --paper-line:#8c7a5a;--paper-tint:#e3d6b8;--paper-hi:#f7f0e0;--paper-ink3:#6b5b42;--card-hover:#e4d5b2;--card-on:#e0cc9c;--mark:#9c2a16;--kraft-rule:#b69f74}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,var(--room-glow) 0%,var(--night) 60%);color:var(--ink);font:17px/1.5 var(--serif);overflow-x:clip;min-height:100%}
-a{color:var(--brass)}a:hover{color:var(--glass-hot)}
+a{color:var(--brass)}@media(hover:hover){a:hover{color:var(--glass-hot)}}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--glass-hot);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,14px) 48px}
@@ -87,7 +87,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .bar{flex:1;height:6px;border-radius:3px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--glass-hot))}
 .links{display:flex;gap:14px;align-items:baseline;font-size:15px;white-space:nowrap}.links a{flex:none;padding:12px 0;margin:-12px 0} /* 44-px targets on a 21-to-23-px line */.links .nextup{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .nextup{font-size:14px;color:var(--faint)}
-.links .report{color:var(--muted)}.links .report:hover,.links .report:focus-visible{color:var(--glass-hot)}
+.links .report{color:var(--muted)}.links .report:focus-visible{color:var(--glass-hot)}@media(hover:hover){.links .report:hover{color:var(--glass-hot)}}
 .trouble{color:var(--trouble);font-size:16px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .controls{display:grid;grid-template-columns:repeat(3,auto);gap:10px 16px;align-items:start;justify-items:center;border-radius:12px;padding:12px 14px;background:linear-gradient(var(--panel),var(--panel-d));box-shadow:inset 0 0 0 2px var(--brass-d)}
@@ -99,7 +99,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .knob.fixed{opacity:.6;cursor:default}
 .sw{display:flex;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--brass-d)}
 .sw button{border:0;background:transparent;white-space:nowrap;padding:8px 12px;min-height:44px;min-width:44px;font-family:var(--gothic);font-size:14px;color:var(--muted);cursor:pointer}
-.sw button:hover{color:var(--ink)}.sw button:focus-visible{outline-offset:-4px}.sw button[aria-pressed="true"]:focus-visible{outline-color:var(--engrave-ink)} /* inside the pill, which clips anything outside it; dark on brass */.sw button[aria-pressed="true"]{background:var(--brass);color:var(--engrave-ink)}
+@media(hover:hover){.sw button:hover{color:var(--ink)}}.sw button:focus-visible{outline-offset:-4px}.sw button[aria-pressed="true"]:focus-visible{outline-color:var(--engrave-ink)} /* inside the pill, which clips anything outside it; dark on brass */.sw button[aria-pressed="true"]{background:var(--brass);color:var(--engrave-ink)}
 .power{width:70px;height:70px;border-radius:50%;border:0;cursor:pointer;font-family:var(--gothic);font-size:14px;color:var(--engrave-ink);position:relative;isolation:isolate;
   background:radial-gradient(circle at 35% 30%,var(--dome-hi),var(--dome) 45%,var(--dome-lo) 100%);box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4)}
 .power::before{content:"";position:absolute;inset:8px;border-radius:50%;z-index:-1;
@@ -111,7 +111,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .radio[data-on="true"] .power::before{background:radial-gradient(circle,var(--lamp-hi) 0%,var(--lamp) 55%,var(--lamp-lo) 100%);box-shadow:0 0 0 1px rgba(40,10,4,.6),inset 0 2px 4px rgba(0,0,0,.35),0 0 12px rgba(226,65,43,.45)} /* impeccable-disable-line design-system-color -- the lamp's rim, in shade */
 @keyframes pulse{0%,100%{box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4),0 0 0 0 rgba(255,210,122,0)}50%{box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4),0 0 0 10px rgba(255,210,122,.22)}}
 .fine{display:flex;gap:6px}.fine button{min-width:44px;min-height:44px;border-radius:10px;border:0;background:var(--button);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--brass-d)}
-.fine button:hover{box-shadow:inset 0 0 0 1px var(--brass)}.fine button:active{transform:translateY(1px);box-shadow:inset 0 0 0 1px var(--brass-d),inset 0 2px 3px rgba(0,0,0,.45)}
+@media(hover:hover){.fine button:hover{box-shadow:inset 0 0 0 1px var(--brass)}}.fine button:active{transform:translateY(1px);box-shadow:inset 0 0 0 1px var(--brass-d),inset 0 2px 3px rgba(0,0,0,.45)}
 .presets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
 .presets button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.presets button span{white-space:nowrap}
 .presets button.empty{color:var(--key-ink2)}
@@ -146,7 +146,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .rows{display:grid}
 .guide .band-h{font:500 14px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;color:var(--paper-ink2);margin:14px 0 0;padding:0 0 3px;border-bottom:2px solid var(--paper-ink)}
 .row{display:grid;grid-template-columns:190px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding:10px 8px;margin:0 -8px;width:calc(100% + 16px);border:0;border-bottom:1px solid var(--paper-rule);border-radius:0;background:none;color:inherit;text-align:left;cursor:pointer}
-.row:hover{background:var(--card-hover)}
+@media(hover:hover){.row:hover{background:var(--card-hover)}}
 .row[aria-current="true"]{background:var(--card-on)}.row[aria-current="true"] .rc b{color:var(--mark)} /* the station the radio is on, marked in red ink */
 .row .rc{font:400 16px/1.3 var(--gothic)}.row .rc b{font-size:18px;font-weight:600}.row .rc span{display:block;margin-top:2px;font:15px/1.3 var(--serif);color:var(--paper-ink2)}
 .slot small{display:block;font:13px/1.4 var(--gothic);color:var(--paper-ink2);white-space:nowrap}
@@ -157,7 +157,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .rl-days{display:flex;flex-wrap:wrap;gap:6px}
 .rl-days button{font:inherit;font-size:15px;line-height:1.1;min-height:44px;padding:4px 10px;border:1px solid var(--paper-line);border-radius:6px;background:transparent;color:var(--paper-ink);cursor:pointer;text-align:left}
 .rl-days button small{display:block;font-size:13px;color:var(--paper-ink2)}
-.rl-days button:hover,.rl-fold:hover{background:var(--paper-tint)}.rl-days button[aria-pressed="true"]{background:var(--paper-ink);color:var(--paper);border-color:var(--paper-ink)}.rl-days button[aria-pressed="true"] small{color:var(--paper-rule)}
+@media(hover:hover){.rl-days button:hover,.rl-fold:hover{background:var(--paper-tint)}}.rl-days button[aria-pressed="true"]{background:var(--paper-ink);color:var(--paper);border-color:var(--paper-ink)}.rl-days button[aria-pressed="true"] small{color:var(--paper-rule)}
 .rl-pick{font-size:15px;display:flex;gap:8px;align-items:center}
 .rl-pick select{font:inherit;font-size:16px;min-height:44px;padding:4px 8px;border:1px solid var(--paper-line);border-radius:6px;background:var(--paper-hi);color:var(--paper-ink)}
 .rl-body{column-width:300px;column-gap:28px;column-rule:1px solid var(--paper-rule)}
@@ -167,7 +167,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .rl-hour li{display:grid;grid-template-columns:3.3em 3.5em minmax(0,1fr);gap:0 6px;align-items:baseline;margin:0 -6px;padding:3px 6px;border-radius:3px;font-size:16px;line-height:1.3}
 .rl-hour time{font-variant-numeric:tabular-nums;color:var(--paper-ink2)}
 .rl-call{font:600 14px/1.3 var(--gothic);letter-spacing:.04em;border:0;background:none;color:var(--paper-ink);padding:2px 0 0;margin:-3px 0;align-self:stretch;display:flex;align-items:flex-start;min-height:44px;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
-.rl-hour a{color:var(--paper-ink);text-decoration:none}.rl-hour a:hover,.rl-hour a:focus-visible{text-decoration:underline}
+.rl-hour a{color:var(--paper-ink);text-decoration:none}.rl-hour a:focus-visible{text-decoration:underline}@media(hover:hover){.rl-hour a:hover{text-decoration:underline}}
 .rl-hour .rl-t{display:block;min-width:0}.rl-hour .rl-len{display:block;font-size:13px;color:var(--paper-ink3)}
 .rl-fold{font:inherit;font-size:15px;min-height:44px;padding:4px 12px;margin:0 0 10px;border:1px solid var(--paper-line);border-radius:6px;background:transparent;color:var(--paper-ink);cursor:pointer;column-span:all}
 .rl-hour li.past,.rl-hour li.past time,.rl-hour li.past a,.rl-hour li.past .rl-call,.rl-hour li.past .rl-len{color:var(--paper-ink2)}
@@ -182,7 +182,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .about h3{font:500 15px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;margin:14px 0 4px}.about div>h3:first-child{margin-top:4px}
 .about p,.about li{font-size:17px;text-wrap:pretty}
 .about p{margin:0 0 12px}.about .fine{font-size:15px;margin:0 0 6px;color:var(--kraft-ink2)}
-.about a{color:var(--kraft-ink);text-decoration-thickness:1px;text-underline-offset:3px}.about a:hover{text-decoration-thickness:2px}
+.about a{color:var(--kraft-ink);text-decoration-thickness:1px;text-underline-offset:3px}@media(hover:hover){.about a:hover{text-decoration-thickness:2px}}
 .credits{list-style:none;margin:0;padding:0}.credits li{padding:5px 0;border-top:1px solid var(--kraft-rule);font-size:16px;line-height:1.4}
 .credits b{font:600 15px/1.4 var(--gothic);letter-spacing:.03em}
 kbd{font-family:var(--gothic);font-size:13px;padding:1px 6px;border-radius:4px;background:var(--kbd);box-shadow:inset 0 0 0 1px var(--brass-d)}
@@ -227,6 +227,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
      for screen readers). */
   .controls{grid-template-columns:repeat(3,auto);justify-content:space-between;align-items:center;gap:8px 6px;padding:8px 10px}.kcol{gap:4px}
   .kcol.kn{flex-direction:row;gap:6px}.controls .kcol:nth-child(n+4) .lbl{display:none}
+  .controls .kcol:nth-child(3n+1){justify-self:start}.controls .kcol:nth-child(3n){justify-self:end} /* flush with the panel: Power over the band switch, Volume over Seek */
   .knob,.power{width:52px;height:52px}.power{font-size:12px}.knob::before{inset:8px}.knob .ind{height:22px;margin-top:-22px}.lbl{font-size:12px}
   .sw button{padding:6px 7px;font-size:13px}.fine{gap:4px}
   /* Six keys in two rows of three, each about 100 px wide: call letters and frequency, the station's name under them. */
