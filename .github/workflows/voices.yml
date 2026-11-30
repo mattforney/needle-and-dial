@@ -1,5 +1,6 @@
 # Voice audition: every English Kokoro voice reads every station's legal ID and a program introduction
-# (tools/voices/audition.py). Kokoro's weights come from Hugging Face, which a runner can reach. Four jobs
+# (tools/voices/audition.py), or, given a file of a new station's draft lines, those. Kokoro's weights
+# come from Hugging Face, which a runner can reach. Four jobs
 # share the voices; a fifth gathers their MP3s, manifests and phonemes onto the voice-audition branch,
 # which holds nothing but the latest render (each run replaces it), for the audition page to be built from.
 name: Voice audition
@@ -11,6 +12,14 @@ on:
         description: Only these voices, comma-separated (blank renders every English voice)
         required: false
         default: ''
+      lines:
+        description: A new station's draft lines to read instead (a JSON file in the repo, such as tools/voices/mission-draft.json)
+        required: false
+        default: ''
+      quindar:
+        description: Frame each line with the Quindar tones, as Mission Control airs them
+        type: boolean
+        default: false
   push:
     branches: [voices]
     paths: [tools/voices/audition.py]
@@ -37,7 +46,9 @@ jobs:
       - name: Render
         env:
           VOICES: ${{ inputs.voices }}
-        run: python tools/voices/audition.py out --voices "$VOICES" --shard ${{ matrix.shard }}/4
+          LINES: ${{ inputs.lines }}
+          QUINDAR: ${{ inputs.quindar }}
+        run: python tools/voices/audition.py out --voices "$VOICES" --shard ${{ matrix.shard }}/4 ${LINES:+--lines "$LINES"} $([ "$QUINDAR" = true ] && echo --quindar)
       - uses: actions/upload-artifact@v4
         with:
           name: voice-audition-${{ matrix.shard }}

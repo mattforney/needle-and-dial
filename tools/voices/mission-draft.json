@@ -1,0 +1,15 @@
+{
+ "note": "Mission Control's draft lines, for the voice audition (tools/voices/audition.py --lines). Once the voice and the lines are approved they move to scripts.txt.",
+ "station": {"key": "mission", "band": "AM", "f": "1200", "call": "KAPO", "name": "Mission Control", "fmt": "NASA's mission feed, launch to splashdown", "say": "KAPO Houston. Mission Control, twelve hundred.", "city": "Houston"},
+ "lines": [
+  {"id": "legal-1", "kind": "legal", "text": "KAPO Houston. Mission Control, twelve hundred."},
+  {"id": "legal-2", "kind": "legal", "text": "Mission Control, twelve hundred. KAPO Houston."},
+  {"id": "legal-3", "kind": "legal", "text": "This is KAPO Houston, Mission Control, twelve hundred. The space program, as it happened."},
+  {"id": "sweeper-1", "kind": "sweeper", "text": "All systems are go. Mission Control, twelve hundred."},
+  {"id": "sweeper-2", "kind": "sweeper", "text": "From the launch pad to the Sea of Tranquility. Mission Control, twelve hundred."},
+  {"id": "sweeper-3", "kind": "sweeper", "text": "We read you loud and clear. Mission Control, twelve hundred."},
+  {"id": "sweeper-4", "kind": "sweeper", "text": "The voice of Apollo Control, around the clock. Mission Control, twelve hundred."},
+  {"id": "sweeper-5", "kind": "sweeper", "text": "Houston, standing by. Mission Control, twelve hundred."},
+  {"id": "intro", "kind": "intro", "text": "Next: Apollo Eleven, day five. The landing."}
+ ]
+}
