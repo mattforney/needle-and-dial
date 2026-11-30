@@ -37,6 +37,7 @@ INTROS = {
     'nocturne': "Next, Bach's Goldberg Variations, played by Shelley Katz.",
     'freeform': 'Coming up, Riding Alone for Thousands of Miles, with Brick City Love Song.',
     'tapers': 'From the Live Music Archive: the Grateful Dead, at Barton Hall, Cornell University, May eighth, nineteen seventy-seven.',
+    'mission': 'Next: Apollo Eleven, day five. The landing.',
 }
 # English voices in Kokoro v1.0, used if VOICES.md can't be read.
 FALLBACK = ('af_heart af_alloy af_aoede af_bella af_jessica af_kore af_nicole af_nova af_river af_sarah af_sky '
@@ -54,8 +55,8 @@ def stations():
     for m in re.finditer(r"\{ key: '(\w+)', band: '(AM|FM)', f: ([\d.]+), call: '([A-Z]{4})', name: '([^']+)', fmt: '([^']+)'.*?say: '([^']+)'", src):
         key, band, f, call, name, fmt, say = m.groups()
         out.append({'key': key, 'band': band, 'f': f, 'call': call, 'name': name, 'fmt': fmt, 'say': say})
-    if len(out) != 10:
-        sys.exit(f'expected 10 stations on the page, found {len(out)}')
+    if len(out) < 10:
+        sys.exit(f"expected the page's stations, found only {len(out)}")
     return out
 
 

@@ -11,8 +11,11 @@ dist/fonts/       the page's fonts (fonts/), self-hosted
 ND_NOW=2026-12-01T12:00Z overrides the build's idea of now, for testing week changes.
 --debug also writes dist/index-debug.html, with the event log on unless the address says
 ?debug=0, for testing on a phone, where adding ?debug=1 to the address is awkward.
+--next also writes dist/next.html: the live page with any station the catalog has and the snapshots
+don't yet (a new station, before its first week), and its levels, for trying it before it goes on air.
 --preview also writes dist/preview.html: the same weeks with catalog/levels.json applied to all of
-them, as it stands, the load gap and the longer station breaks (ndlib.GAP, ndlib.BREAK), and a banner
+them, as it stands, the load gap and the longer station breaks (ndlib.GAP, ndlib.BREAK), any station
+the catalog has and the snapshots don't yet (a new station, before its first week), and a banner
 with a switch for the limiter, for listening to levels before they go on air (they do so only with a
 new week's snapshot; see tools/snapshot.py).
 """
@@ -127,7 +130,9 @@ if '--debug' in sys.argv[1:]:
     (ROOT / 'dist' / 'index-debug.html').write_text(html.replace('__DEBUG__', 'true').replace('__PREVIEW__', 'null'), encoding='utf-8')
 if '--preview' in sys.argv[1:]:
     lv_path = ROOT / 'catalog' / 'levels.json'
-    weeks = [dict(s, levels=catalog_levels(s['catalog']), gap=GAP, brk=BREAK) for s in page]
+    # and any station the catalog has that the snapshots don't yet (a new one, before its first week), so it can be heard
+    weeks = [dict(s, catalog=dict(s['catalog'], **{k: v for k, v in cat.items() if k not in s['catalog']}), gap=GAP, brk=BREAK) for s in page]
+    weeks = [dict(s, levels=catalog_levels(s['catalog'])) for s in weeks]
     made = json.loads(lv_path.read_text(encoding='utf-8')).get('made') or ''
     when = datetime.date.fromisoformat(made).strftime('%-d %b') if made else ''
     note = (f"The new levels (catalog/levels.json{' of ' + when if when else ''}), a {GAP} s load gap before each recording and {BREAK} s station breaks, on this week's schedule. "
@@ -135,6 +140,18 @@ if '--preview' in sys.argv[1:]:
     pv = tpl.replace('__CATALOG__', inline_for(weeks)).replace('__BUILD__', build_id() + ' preview').replace('__DEBUG__', 'false')
     (ROOT / 'dist' / 'preview.html').write_text(pv.replace('__PREVIEW__', json.dumps({'note': note}, ensure_ascii=False).replace('</', '<\\/')), encoding='utf-8')
     print('preview: levels for', sum(len(v) for s in weeks for v in (s.get('levels') or {}).values()), 'files in', ', '.join(s['from'] for s in weeks))
+if '--next' in sys.argv[1:]:
+    # dist/next.html: the live page with the station the catalog has and the snapshots don't yet (a new station,
+    # before its first week) on the dial, with its levels, for trying it on a phone before it goes on the air.
+    new = [k for k in cat if all(k not in s['catalog'] for s in page)]
+    extra = catalog_levels({k: cat[k] for k in new})
+    weeks = [dict(s, catalog=dict(s['catalog'], **{k: cat[k] for k in new}), levels=dict(s.get('levels') or {}, **extra)) for s in page]
+    names = {'mission': 'Mission Control (KAPO, 1200 AM)'}
+    note = (f"{', '.join(names.get(k, k) for k in new) or 'Nothing new'} isn't on the live site yet: this copy adds it to this week's schedule. "
+            "Everything else is the live schedule.")
+    nx = tpl.replace('__CATALOG__', inline_for(weeks)).replace('__BUILD__', build_id() + ' next').replace('__DEBUG__', 'false')
+    (ROOT / 'dist' / 'next.html').write_text(nx.replace('__PREVIEW__', json.dumps({'note': note, 'limiter': False}, ensure_ascii=False).replace('</', '<\\/')), encoding='utf-8')
+    print('next: adds', ', '.join(new) or 'nothing', 'with levels for', sum(len(v) for v in extra.values()), 'files')
 print('catalog bytes', len(blob.encode()), 'sha256', hashlib.sha256(blob.encode()).hexdigest()[:16])
 print('week', k, '(' + week_date(k) + '); snapshots on the page:', ', '.join(s['from'] for s in page))
 print('html bytes', len(html.encode()))

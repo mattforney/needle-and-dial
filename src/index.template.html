@@ -474,7 +474,7 @@ const STATIONS = [
   { key: 'midnight', band: 'AM', f: 760, call: 'WGHO', name: 'Midnight', fmt: 'Suspense and the supernatural', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'W G H O. Midnight. Seven sixty.', motif: [440, 415.3, 349.2], tune: [440, 523.3, 415.3, 349.2, 440, 329.6, 0, 0], rights: 'Old-time radio, 1940s–60s. Rights not individually checked.' },
   { key: 'rocket', band: 'AM', f: 900, call: 'KRCT', name: 'Rocket', fmt: 'Science fiction from radio’s golden age', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'K R C T. Rocket. Nine hundred.', motif: [523.3, 784, 1046.5], tune: [784, 1046.5, 987.8, 784, 659.3, 784, 523.3, 0], rights: 'Old-time radio, 1950s. Rights not individually checked.' },
   { key: 'saddle', band: 'AM', f: 1070, call: 'KRIE', name: 'Prairie', fmt: 'Westerns and frontier drama', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'K R I E. Prairie. Ten seventy.', motif: [392, 493.9, 587.3], tune: [392, 440, 493.9, 587.3, 493.9, 440, 392, 0], rights: 'Old-time radio, 1949–61. Rights not individually checked.' },
-  { key: 'mission', band: 'AM', f: 1200, call: 'KAPO', city: 'Houston', name: 'Mission Control', fmt: 'NASA’s mission feed, launch to splashdown', type: 'feed', quindar: true, fill: [['mprog', 2], ['mshort', 12]], say: 'K A P O. Mission Control. Twelve hundred.', motif: [2525, 2475, 2525], tune: [2525, 0, 2475, 0, 0, 0, 0, 0], rights: 'NASA recordings: works of the US government, in the public domain.' },
+  { key: 'mission', band: 'AM', f: 1200, call: 'KAPO', name: 'Mission Control', fmt: 'NASA’s mission feed, launch to splashdown', type: 'feed', quindar: true, fill: [['mprog', 2], ['mshort', 12]], say: 'K A P O. Mission Control. Twelve hundred.', motif: [2525, 2475, 2525], tune: [2525, 0, 2475, 0, 0, 0, 0, 0], rights: 'NASA recordings: works of the US government, in the public domain.', city: 'Houston' },
   { key: 'laugh', band: 'AM', f: 1240, call: 'WHAH', name: 'Laugh Line', fmt: 'Comedy from radio’s golden age', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'W H A H. Laugh Line. Twelve forty.', motif: [587.3, 740, 880], tune: [587.3, 659.3, 740, 880, 740, 659.3, 587.3, 0], note: 'Period comedy; some humor reflects its era.', rights: 'Old-time radio, 1940s–50s. Rights not individually checked.' },
   { key: 'gramophone', band: 'AM', f: 1340, call: 'WGPN', name: 'The Gramophone', fmt: '78 rpm records, 1898–1925', type: 'music', songs: 'g78', say: 'W G P N. The Gramophone. Thirteen forty.', motif: [698.5, 587.3, 466.2], tune: [698.5, 880, 1046.5, 880, 698.5, 587.3, 523.3, 0], rights: 'Public domain in the US: every record here was published in 1925 or earlier.' },
   { key: 'storytime', band: 'AM', f: 1500, call: 'WPGE', name: 'Story Hour', fmt: 'Short stories and poems, read aloud', type: 'prog', clock: 5, fill: [['poems', 9]], say: 'W P G E. Story Hour. Fifteen hundred.', motif: [523.3, 587.3, 659.3], tune: [659.3, 587.3, 523.3, 587.3, 659.3, 659.3, 659.3, 0], rights: 'Public domain: LibriVox volunteer recordings of public-domain texts.' },
@@ -618,16 +618,16 @@ function feedSlot(S, P, it, T, L, pools) {
   // A recording that may run through the top of the hour, in pieces: each a stretch of the file from `from`,
   // with its load gap before it, and the legal ID between them in the pause nearest the hour.
   const through = (x) => {
-    const lead = x.lead || 0, end = x.out != null ? x.out : (x.skip || 0) + x.d - lead;
-    let from = x.skip || 0, pi = 0;
+    const lead = x.lead || 0, end = x.out != null ? x.out : (x.skip || 0) + x.d - lead, s0 = x.skip || 0; // s0, e0: the whole recording, for the card
+    let from = s0, pi = 0;
     for (;;) {
       const top = (Math.floor(t / HOUR) + 1) * HOUR, first = t + lead, at = from + (top - first);
-      if (first + (end - from) <= top || at > end - 60) { push(Object.assign({}, x, { skip: from, out: end, lead, pi }), lead + Math.ceil(end - from)); if (t > top) brk('id', ID); return; } // the hour turned in its last minute: the ID right after
+      if (first + (end - from) <= top || at > end - 60) { push(Object.assign({}, x, { skip: from, out: end, lead, pi, s0, e0: end }), lead + Math.ceil(end - from)); if (t > top) brk('id', ID); return; } // the hour turned in its last minute: the ID right after
       let cut = at;
       const near = (x.pz || []).filter((y) => y > from + 60 && y < end - 60).reduce((b, y) => (b == null || Math.abs(y - at) < Math.abs(b - at) ? y : b), null);
       if (near != null && Math.abs(near - at) <= FEED_CUT) cut = near;
       cut = from + Math.max(60, Math.round(cut - from));
-      push(Object.assign({}, x, { skip: from, out: cut, lead, pi }), lead + (cut - from));
+      push(Object.assign({}, x, { skip: from, out: cut, lead, pi, s0, e0: end }), lead + (cut - from));
       brk('id', ID, { pi: -1 });
       from = cut; pi++;
     }
@@ -796,6 +796,9 @@ function makeScheduler(P) {
 
 const SNAPS = loadSnapshots(JSON.parse(document.getElementById('catalog').textContent));
 const SCH = schedulerFor(SNAPS);
+// A new station whose catalog this week's snapshot doesn't carry yet (Mission Control, before its first week)
+// isn't on the air: it stays off the dial until a week that has it.
+{ const w = Math.floor((Date.now() / 1000 - EPOCH) / WEEK), P0 = SNAPS.reduce((p, s) => (s.week <= w ? s.P : p), SNAPS[0].P); for (let i = STATIONS.length - 1; i >= 0; i--) if (STATIONS[i].type === 'feed' && !(P0.tapes || []).length) STATIONS.splice(i, 1); }
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const RANGE = { AM: [530, 1700], FM: [87.5, 108] };
@@ -1412,7 +1415,10 @@ function drawDial() {
     const base = up ? y0 + 34 : y0 + (short ? 10 : 12);
     for (let f = Math.ceil(a / minor) * minor; f <= b + 1e-9; f += minor) { const x = fx(band, f, W); const major = labels.some(L => Math.abs(L - f) < minor / 2); const len = major ? 10 : 5; out.push(`<line x1="${x}" x2="${x}" y1="${up ? base - len : base}" y2="${up ? base : base + len}" stroke="${col}" stroke-width="${major ? 1.4 : .8}"/>`); }
     labels.forEach(L => { const x = fx(band, L, W); const lab = band === 'AM' ? String(L / 10) : String(L); out.push(`<text x="${x}" y="${up ? base - 14 : base + (short ? 22 : 26)}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="${narrow ? 12 : 14}" fill="${col}">${lab}</text>`); });
-    bandStations(band).forEach(S => { const x = fx(band, S.f, W); out.push(`<circle cx="${x}" cy="${base}" r="3" fill="${act && on ? '#b8341f' : col}"/>` + (narrow ? '' : `<text x="${x}" y="${up ? base + 16 : base - 8}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="12" font-weight="600" fill="${act && on ? '#7a2414' : col}">${S.call}</text>`)); });
+    // call letters of stations close together (KAPO and WHAH, 40 kHz apart) move apart, their dots staying put
+    const st = bandStations(band).map((S) => ({ S, x: fx(band, S.f, W) })).sort((p, q) => p.x - q.x).map((o) => Object.assign(o, { lx: o.x })), GAP = 40;
+    for (let i = 1; i < st.length; i++) if (st[i].lx - st[i - 1].lx < GAP) { const m = (st[i].x + st[i - 1].x) / 2; st[i - 1].lx = m - GAP / 2; st[i].lx = m + GAP / 2; }
+    st.forEach(({ S, x, lx }) => { out.push(`<circle cx="${x}" cy="${base}" r="3" fill="${act && on ? '#b8341f' : col}"/>` + (narrow ? '' : `<text x="${lx}" y="${up ? base + 16 : base - 8}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="12" font-weight="600" fill="${act && on ? '#7a2414' : col}">${S.call}</text>`)); });
   };
   row('AM', short ? 0 : 4, true); row('FM', mid + 2, false);
   out.push(`<line x1="${PAD}" x2="${W - PAD}" y1="${mid}" y2="${mid}" stroke="${dim}" stroke-width="1"/>`);
@@ -1585,10 +1591,12 @@ function render() {
     card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(TUNED.name)}</span><span class="st-fmt">${esc(TUNED.fmt)}</span></div>
     <div class="kicker">${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</div><div class="ptitle">${esc(d.title)}</div><div class="pline">${esc(d.line)}</div>
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
-    <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(seg.d - (seg.lead || 0))}</span></div>
+    <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(seg.e0 != null ? seg.e0 - seg.s0 : seg.d - (seg.lead || 0))}</span></div>
     <div class="links">${link}${report}${nxt ? `<span class="nextup">Next at ${fmtTime(nxt.at)}: ${esc(progLabel(TUNED, nxt.seg))}</span>` : ''}</div>`;
   }
-  const pl = seg.lead || 0, po = Math.max(0, off - pl); $('#pEl').textContent = fmtDur(po); $('#pBar').style.width = Math.min(100, po / (seg.d - pl) * 100).toFixed(1) + '%';
+  // a piece of a recording the station stopped for a break (Mission Control's): where it is in the whole recording
+  const pl = seg.lead || 0, po = Math.max(0, off - pl), into = seg.e0 != null ? seg.skip - seg.s0 + po : po, len = seg.e0 != null ? seg.e0 - seg.s0 : seg.d - pl;
+  $('#pEl').textContent = fmtDur(into); $('#pBar').style.width = Math.min(100, into / len * 100).toFixed(1) + '%';
   drawEye(s);
 }
 // On the dial: each station's row is a button that stays put while its text updates, so keyboard focus survives the refresh.
@@ -1765,10 +1773,12 @@ if (DBG.on) {
 if (PREVIEW) {
   const pv = $('#pv'), btns = pv.querySelectorAll('[data-lim]'), f = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1) + ' dB';
   const show = () => btns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.lim === '1') === LIM.on)));
-  pv.hidden = false; setTitle(''); render(); $('#pvNote').textContent = PREVIEW.note + (ROUTE ? '' : ' This browser plays the audio directly, so it has no limiter to switch.');
+  pv.hidden = false; setTitle(''); render();
+  if (PREVIEW.limiter === false) { pv.querySelector('.pv-sw').hidden = true; $('#pvNote').textContent = PREVIEW.note; } // a preview of a new station (tools/build.py --next), not of levels
+  else $('#pvNote').textContent = PREVIEW.note + (ROUTE ? '' : ' This browser plays the audio directly, so it has no limiter to switch.');
   btns.forEach((b) => { b.disabled = !ROUTE; b.addEventListener('click', () => { setLimiter(b.dataset.lim === '1'); show(); }); });
   show();
-  setInterval(() => {
+  if (PREVIEW.limiter !== false) setInterval(() => {
     const it = A.it, other = it && it.gain0 != null && it.gain0 !== it.gain ? (LIM.on ? it.gain0 : it.gain) : null;
     $('#pvNow').textContent = !R.on ? 'Turn the radio on and tune in a station to listen.' : !TUNED || !A.src || A.kind !== 'media' ? 'Nothing from the Archive playing just now.'
       : (it && it.gain != null ? `This recording plays at ${f(dbOf(it))}` + (other != null ? ` (${f(other)} with the limiter ${LIM.on ? 'off' : 'on'})` : ', the same either way') : 'This recording has no levels yet, so plays as it is')

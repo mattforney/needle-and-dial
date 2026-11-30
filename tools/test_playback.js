@@ -40,7 +40,6 @@ function thisWeek(extra) {
   return [Object.assign({ from: new Date((api.EPOCH + w * api.WEEK) * 1000).toISOString().slice(0, 10), exclude: ex, catalog: JSON.parse(JSON.stringify(cat)) }, extra)];
 }
 const inlined = (snaps) => HTML.split('<script id="catalog" type="application/json">')[0] + '<script id="catalog" type="application/json">' + JSON.stringify(snaps).replace(/<\//g, '<\\/') + '</script>' + HTML.split('<script id="catalog" type="application/json">')[1].split('</script>').slice(1).join('</script>');
-const PRESET = api.STATIONS.indexOf(S);
 const url = (seg) => api.ia(seg.id, seg.f);
 
 // ---- the moments to test
@@ -162,7 +161,7 @@ async function open(browser, sc, opt) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('http://nd.test/?debug=1' + (sc.qs ? '&' + sc.qs : '') + (process.env.ND_QS ? '&' + process.env.ND_QS : ''));
-  await page.click(`#presets button[data-i="${PRESET}"]`);
+  await page.click(`#presets button[data-i="${await page.evaluate((k) => window.SKY.STATIONS.findIndex((x) => x.key === k), S.key)}"]`); // the page's own list: a station not yet on the air isn't in it
   const firstUrl = url(sc.first.seg);
   let started = false;
   for (let i = 0; i < 40 && !started; i++) { started = (await players(page)).some((p) => p.src === firstUrl && p.t > 0.2); if (!started) await sleep(200); }
