@@ -1,0 +1,30 @@
+# Mission Control, second pass: runs research/mission/feed.py on GitHub's servers, which can reach the Archive,
+# and commits NASA's tape log and the talk measurements back to the mission-control branch.
+name: Mission Control feed check
+
+on:
+  push:
+    branches: [mission-control]
+    paths: [research/mission/feed.py, .github/workflows/mission-feed.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+      - run: python3 research/mission/feed.py
+      - name: Commit the results
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research/mission/tapelog_djvu.txt research/mission/texts.json research/mission/talk.json || true
+          git commit -m 'Mission Control: tape log and talk measurements' || exit 0
+          git pull --rebase -q && git push
