@@ -243,11 +243,15 @@ function check(text, opt = {}) {
   const problems = [], notes = [];
   const nextSound = (i, until) => { for (let j = i + 1; j < S.i1 && lines[j].t <= until; j++) if (SOUND.test(lines[j].msg)) return lines[j]; return null; };
 
-  // Program changes: each "→" should reach "playing" before the next one.
+  // Program changes: each "→" should reach "playing" before the next one. A "→" just after a stall retry (from
+  // 30 Nov, "retry 1: stalled 6.2 s, asking for the recording again") asks for the same recording again: it is
+  // part of the change before it, which is timed from its first "→" to the sound.
+  const RETRY = /^retry \d+: stalled/, retried = (k) => k > 0 && RETRY.test(lines[k - 1].msg);
   const changes = [];
   for (let i = S.i0; i < S.i1; i++) {
-    if (!lines[i].msg.startsWith('→ ')) continue;
-    let j = i + 1; while (j < S.i1 && !lines[j].msg.startsWith('→ ') && !SOUND.test(lines[j].msg)) j++;
+    if (!lines[i].msg.startsWith('→ ') || retried(i)) continue;
+    let j = i + 1;
+    for (;;) { while (j < S.i1 && !lines[j].msg.startsWith('→ ') && !SOUND.test(lines[j].msg)) j++; if (j < S.i1 && retried(j)) { j++; continue; } break; }
     const L = lines[i], got = j < S.i1 && SOUND.test(lines[j].msg) ? lines[j] : null;
     if (got) changes.push({ L, wait: got.t - L.t });
     else if (j < S.i1 && lines[j].t - L.t < 3) continue; // passed straight on to the next one
@@ -306,7 +310,7 @@ function check(text, opt = {}) {
   const { timing, starts, lagged, timed } = recordTiming(inS, lines, out), B = stationBreaks(lines, out);
 
   const count = (re) => inS.filter((L) => re.test(L.msg)).length;
-  const other = [[/^network stalled/, 'network stall', 'network stalls'], [/^file (ended before|is shorter than) its slot/, 'file ran short of its slot (filled)', 'files ran short of their slot (filled)'], [/^file reported ended at /, 'file reported ended early (loaded again)', 'files reported ended early (loaded again)'], [/^resync/, 'resync', 'resyncs'], [/^scheduler was asleep/, 'scheduler nap', 'scheduler naps'], [/^trying the recording again/, 'retry', 'retries']].map(([re, one, many]) => [count(re), one, many]).filter(([k]) => k).map(([k, one, many]) => n(k, one, many));
+  const other = [[/^network stalled/, 'network stall', 'network stalls'], [/^file (ended before|is shorter than) its slot/, 'file ran short of its slot (filled)', 'files ran short of their slot (filled)'], [/^file reported ended at /, 'file reported ended early (loaded again)', 'files reported ended early (loaded again)'], [/^resync/, 'resync', 'resyncs'], [/^scheduler was asleep/, 'scheduler nap', 'scheduler naps'], [/^trying the recording again/, 'retry', 'retries'], [/^retry \d+: stalled/, 'stall retry (asked for the recording again)', 'stall retries (asked for the recording again)']].map(([re, one, many]) => [count(re), one, many]).filter(([k]) => k).map(([k, one, many]) => n(k, one, many));
   if (other.length) out.push(`  Also             ${other.join(', ')}`);
   for (const n of notes) out.push(`  Note             ${n}`);
 

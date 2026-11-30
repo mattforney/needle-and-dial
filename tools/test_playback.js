@@ -125,7 +125,7 @@ const players = (page) => page.evaluate(() => [...window.__T.players].filter((m)
 
 async function open(browser, sc, opt) {
   const ctx = await browser.newContext(opt.ua ? { userAgent: opt.ua } : {});
-  const failed = new Set(), slowed = new Set();
+  const failed = new Set(), slowed = new Set(), stalled = new Set();
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: sc.html || HTML }));
   await ctx.route('https://archive.org/download/**', async (route) => {
@@ -136,6 +136,8 @@ async function open(browser, sc, opt) {
     const req = route.request(), u = req.url(), h = { 'content-type': 'audio/wav', 'accept-ranges': 'bytes', 'access-control-allow-origin': '*' };
     if (sc.failAll || (sc.failAlways && sc.failAlways.includes(u))) return route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: 'not found' });
     if (req.method() === 'GET' && sc.failOnce && sc.failOnce.includes(u) && !failed.has(u)) { failed.add(u); return route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: 'not found' }); }
+    // A stalled connection: the file's first request gets no answer at all (until the check is over).
+    if (req.method() === 'GET' && sc.stallFirst && sc.stallFirst.includes(u) && !stalled.has(u)) { stalled.add(u); await sleep(60000); try { await route.abort(); } catch (e) {} return; }
     const buf = wavFor(sc, u);
     if (req.method() === 'HEAD') return route.fulfill({ status: 200, headers: { ...h, 'content-length': String(buf.length) }, body: '' });
     const m = /bytes=(\d*)-(\d*)/.exec(req.headers()['range'] || '');
@@ -293,6 +295,28 @@ async function archiveOutage(browser) {
   for (let i = 0; i < 40 && !clear; i++) { await sleep(500); clear = !/Internet Archive isn’t answering/.test(await card()) && (await players(page)).some((p) => p.carrier && !isClip(p) && p.t > 0.5); }
   if (!clear) problems.push('the outage message stayed, or nothing played, after a station loaded again');
   return finish(t, 'the Archive out of reach: said so, then cleared', problems);
+}
+
+// A recording whose first request hangs, as on 30 Nov when one took 15.2 s to start: the browser reports the
+// stall, the page asks for the file again about 6 s after it began waiting, and the record plays, once.
+async function stallRetry(browser) {
+  const u = url(a.c.seg), sc = { at: end(a.c), first: a.c, lead: 40, stallFirst: [u] };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  // Its position says nothing while it waits (it reads the seek target), so: the log, then the clock moving.
+  let log = '';
+  for (let i = 0; i < 80; i++) { log = await page.evaluate(() => window.SKY.log()); if (/retry 1:[\s\S]*playing media/.test(log)) break; await sleep(250); }
+  const at = async () => ((await players(page)).find((p) => p.src === u) || { t: -1 }).t, t1 = await at();
+  await sleep(1500);
+  const playing = (await at()) > t1 + 1;
+  t.started = playing;
+  const m = /retry 1: stalled (\d+\.\d) s/.exec(log);
+  if (!m) problems.push('no retry in the log');
+  else if (+m[1] < 5.9 || +m[1] > 9) problems.push(`asked again after ${m[1]} s of waiting, not about 6`);
+  if (!/network stalled/.test(log)) problems.push("the browser's stall wasn't logged");
+  if (/retry 2:/.test(log)) problems.push('asked a second time, though the first retry answered');
+  if (!playing) problems.push('the record never played after the retry');
+  return finish(t, 'a stalled first request: asked again after 6 s, then played', problems);
 }
 
 // What assistive technology and the browser tab are told: the tab's title, the tuning knob's value, and the
@@ -759,7 +783,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push(() => run(browser, sc, opt));
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push(f);
   // A few checks at a time: they keep real time, and a crowded machine makes players start late.
