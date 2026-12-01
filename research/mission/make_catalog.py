@@ -84,7 +84,9 @@ programs = [
     group('NASA224', [('NASA 224 cleaned-levelated.mp3', 'NASA Special Report 224: Sally Ride, with The Space Story 1022 to 1025', '')], 'NASA radio'),
     group('NASA225', [('NASA 225 cleaned-levelated.mp3', 'NASA Special Report 225, with The Space Story 1026 to 1029', '1983')], 'NASA radio'),
     group('NASA227', [('NASA 227 cleaned-levelated.mp3', 'NASA Special Report 227, with The Space Story 1034 to 1037', '1983')], 'NASA radio'),
-    group('NASA230', [('NASA 230 cleaned-levelated.mp3', 'NASA Special Report 230, with The Space Story 1046 to 1049', '1983')], 'NASA radio'),
+    # NASA230 (Special Report 230, with The Space Story 1046 to 1049, 1983) is out for now: on 30 Nov 2026 its
+    # file stalled on the Archive's servers in six tries over two measuring runs, so a listener's phone would stall
+    # on it too. Put it back once it downloads.
     group('NASA231', [('NASA 231 cleaned-levelated.mp3', 'NASA Special Report 231, with The Space Story 1050 to 1053', '1984')], 'NASA radio'),
     group('NASA232', [('NASA 232 cleaned-levelated.mp3', 'NASA Special Report 232, with The Space Story 1056 to 1059', '1984')], 'NASA radio'),
     group('NASA233', [('NASA 233 cleaned-levelated.mp3', 'NASA Special Report 233, with The Space Story 1060 to 1063', '1984')], 'NASA radio'),
