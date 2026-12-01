@@ -1288,6 +1288,418 @@
      "approved": "2026-11-30"
     }
    ]
+  },
+  {
+   "key": "jukebox",
+   "call": "WJBX",
+   "name": "The Jukebox",
+   "band": "AM",
+   "f": "1170",
+   "fmt": "Records from 1900 to 1925, a year a week",
+   "voice": "af_aoede",
+   "freq": "eleven seventy",
+   "city": "Camden",
+   "clips": [
+    {
+     "kind": "legal",
+     "text": "WJBX Camden. The Jukebox, eleven seventy.",
+     "id": "legal-1",
+     "spoken": "W J B X Camden. The Jukebox, eleven seventy.",
+     "file": "jukebox/legal-1.mp3",
+     "seconds": 4.8,
+     "voice": [
+      0.38,
+      3.95
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "legal",
+     "text": "The Jukebox, eleven seventy. WJBX Camden.",
+     "id": "legal-2",
+     "spoken": "The Jukebox, eleven seventy. W J B X Camden.",
+     "file": "jukebox/legal-2.mp3",
+     "seconds": 4.7,
+     "voice": [
+      0.37,
+      3.86
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "legal",
+     "text": "This is WJBX Camden, The Jukebox, eleven seventy. Records from the century's first quarter, a year at a time.",
+     "id": "legal-3",
+     "spoken": "This is W J B X Camden, The Jukebox, eleven seventy. Records from the century's first quarter, a year at a time.",
+     "file": "jukebox/legal-3.mp3",
+     "seconds": 8.97,
+     "voice": [
+      0.37,
+      8.05
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Wind it up and drop the needle. The Jukebox, eleven seventy.",
+     "id": "sweeper-1",
+     "spoken": "Wind it up and drop the needle. The Jukebox, eleven seventy.",
+     "file": "jukebox/sweeper-1.mp3",
+     "seconds": 4.65,
+     "voice": [
+      0.37,
+      3.81
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "The century's first records, a year a week. The Jukebox, eleven seventy.",
+     "id": "sweeper-2",
+     "spoken": "The century's first records, a year a week. The Jukebox, eleven seventy.",
+     "file": "jukebox/sweeper-2.mp3",
+     "seconds": 5.6,
+     "voice": [
+      0.37,
+      4.76
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Brand new at the record shop, a hundred years ago. The Jukebox, eleven seventy.",
+     "id": "sweeper-3",
+     "spoken": "Brand new at the record shop, a hundred years ago. The Jukebox, eleven seventy.",
+     "file": "jukebox/sweeper-3.mp3",
+     "seconds": 5.92,
+     "voice": [
+      0.38,
+      5.06
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Straight from the recording horn. The Jukebox, eleven seventy.",
+     "id": "sweeper-4",
+     "spoken": "Straight from the recording horn. The Jukebox, eleven seventy.",
+     "file": "jukebox/sweeper-4.mp3",
+     "seconds": 4.6,
+     "voice": [
+      0.35,
+      3.76
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1900-03",
+     "text": "This week on the Jukebox, eleven seventy: nineteen hundred to nineteen oh three.",
+     "id": "year-1900-03",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen hundred to nineteen oh three.",
+     "file": "jukebox/year-1900-03.mp3",
+     "seconds": 5.78,
+     "voice": [
+      0.38,
+      4.89
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1904",
+     "text": "This week on the Jukebox, eleven seventy: nineteen oh four.",
+     "id": "year-1904",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh four.",
+     "file": "jukebox/year-1904.mp3",
+     "seconds": 4.45,
+     "voice": [
+      0.38,
+      3.62
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1905",
+     "text": "This week on the Jukebox, eleven seventy: nineteen oh five.",
+     "id": "year-1905",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh five.",
+     "file": "jukebox/year-1905.mp3",
+     "seconds": 4.55,
+     "voice": [
+      0.38,
+      3.71
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1906",
+     "text": "This week on the Jukebox, eleven seventy: nineteen oh six.",
+     "id": "year-1906",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh six.",
+     "file": "jukebox/year-1906.mp3",
+     "seconds": 4.5,
+     "voice": [
+      0.38,
+      3.68
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1907",
+     "text": "This week on the Jukebox, eleven seventy: nineteen oh seven.",
+     "id": "year-1907",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh seven.",
+     "file": "jukebox/year-1907.mp3",
+     "seconds": 4.6,
+     "voice": [
+      0.38,
+      3.74
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1908",
+     "text": "This week on the Jukebox, eleven seventy: nineteen oh eight.",
+     "id": "year-1908",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh eight.",
+     "file": "jukebox/year-1908.mp3",
+     "seconds": 4.5,
+     "voice": [
+      0.38,
+      3.68
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1909",
+     "text": "This week on the Jukebox, eleven seventy: nineteen oh nine.",
+     "id": "year-1909",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh nine.",
+     "file": "jukebox/year-1909.mp3",
+     "seconds": 4.5,
+     "voice": [
+      0.38,
+      3.65
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1910",
+     "text": "This week on the Jukebox, eleven seventy: nineteen ten.",
+     "id": "year-1910",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen ten.",
+     "file": "jukebox/year-1910.mp3",
+     "seconds": 4.3,
+     "voice": [
+      0.38,
+      3.45
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1911",
+     "text": "This week on the Jukebox, eleven seventy: nineteen eleven.",
+     "id": "year-1911",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen eleven.",
+     "file": "jukebox/year-1911.mp3",
+     "seconds": 4.55,
+     "voice": [
+      0.38,
+      3.71
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1912",
+     "text": "This week on the Jukebox, eleven seventy: nineteen twelve.",
+     "id": "year-1912",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen twelve.",
+     "file": "jukebox/year-1912.mp3",
+     "seconds": 4.42,
+     "voice": [
+      0.38,
+      3.59
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1913",
+     "text": "This week on the Jukebox, eleven seventy: nineteen thirteen.",
+     "id": "year-1913",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen thirteen.",
+     "file": "jukebox/year-1913.mp3",
+     "seconds": 4.58,
+     "voice": [
+      0.38,
+      3.73
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1914",
+     "text": "This week on the Jukebox, eleven seventy: nineteen fourteen.",
+     "id": "year-1914",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen fourteen.",
+     "file": "jukebox/year-1914.mp3",
+     "seconds": 4.58,
+     "voice": [
+      0.38,
+      3.72
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1915",
+     "text": "This week on the Jukebox, eleven seventy: nineteen fifteen.",
+     "id": "year-1915",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen fifteen.",
+     "file": "jukebox/year-1915.mp3",
+     "seconds": 4.62,
+     "voice": [
+      0.38,
+      3.77
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1916",
+     "text": "This week on the Jukebox, eleven seventy: nineteen sixteen.",
+     "id": "year-1916",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen sixteen.",
+     "file": "jukebox/year-1916.mp3",
+     "seconds": 4.55,
+     "voice": [
+      0.37,
+      3.71
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1917",
+     "text": "This week on the Jukebox, eleven seventy: nineteen seventeen.",
+     "id": "year-1917",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen seventeen.",
+     "file": "jukebox/year-1917.mp3",
+     "seconds": 4.8,
+     "voice": [
+      0.38,
+      3.96
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1918",
+     "text": "This week on the Jukebox, eleven seventy: nineteen eighteen.",
+     "id": "year-1918",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen eighteen.",
+     "file": "jukebox/year-1918.mp3",
+     "seconds": 4.47,
+     "voice": [
+      0.38,
+      3.63
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1919",
+     "text": "This week on the Jukebox, eleven seventy: nineteen nineteen.",
+     "id": "year-1919",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen nineteen.",
+     "file": "jukebox/year-1919.mp3",
+     "seconds": 4.55,
+     "voice": [
+      0.38,
+      3.7
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1920",
+     "text": "This week on the Jukebox, eleven seventy: nineteen twenty.",
+     "id": "year-1920",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen twenty.",
+     "file": "jukebox/year-1920.mp3",
+     "seconds": 4.47,
+     "voice": [
+      0.38,
+      3.62
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1921",
+     "text": "This week on the Jukebox, eleven seventy: nineteen twenty-one.",
+     "id": "year-1921",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen twenty-one.",
+     "file": "jukebox/year-1921.mp3",
+     "seconds": 4.7,
+     "voice": [
+      0.38,
+      3.84
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1922",
+     "text": "This week on the Jukebox, eleven seventy: nineteen twenty-two.",
+     "id": "year-1922",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen twenty-two.",
+     "file": "jukebox/year-1922.mp3",
+     "seconds": 4.6,
+     "voice": [
+      0.38,
+      3.76
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1923",
+     "text": "This week on the Jukebox, eleven seventy: nineteen twenty-three.",
+     "id": "year-1923",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen twenty-three.",
+     "file": "jukebox/year-1923.mp3",
+     "seconds": 4.67,
+     "voice": [
+      0.38,
+      3.82
+     ],
+     "approved": "2026-12-01"
+    },
+    {
+     "kind": "sweeper",
+     "year": "1924-25",
+     "text": "This week on the Jukebox, eleven seventy: nineteen twenty-four and nineteen twenty-five.",
+     "id": "year-1924-25",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen twenty-four and nineteen twenty-five.",
+     "file": "jukebox/year-1924-25.mp3",
+     "seconds": 6.17,
+     "voice": [
+      0.38,
+      5.31
+     ],
+     "approved": "2026-12-01"
+    }
+   ]
   }
  ]
 }
