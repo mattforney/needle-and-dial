@@ -59,8 +59,11 @@ def read_scripts(path=os.path.join(HERE, 'scripts.txt')):
         elif cur and re.match(r'(legal|sweeper):', line):
             kind, text = (x.strip() for x in line.split(':', 1))
             cur['lines'].append({'kind': kind, 'text': text})
+        elif cur and re.match(r'year [\w-]+:', line):  # a sweeper for one year's week only (the Jukebox plays a year a week)
+            head, text = (x.strip() for x in line.split(':', 1))
+            cur['lines'].append({'kind': 'sweeper', 'year': head.split()[1], 'text': text})
         else:
-            problems.append(f'line {n}: not a station, a legal ID or a sweeper: "{line}"')
+            problems.append(f'line {n}: not a station, a legal ID, a sweeper or a year\'s line: "{line}"')
     if not city:
         problems.append('no "city:" line')
     for b in out:
@@ -68,12 +71,15 @@ def read_scripts(path=os.path.join(HERE, 'scripts.txt')):
         S, k = b['station'], {'legal': 0, 'sweeper': 0}
         name = S['name'].replace('\u2019', "'")
         for L in b['lines']:
-            k[L['kind']] += 1
-            L['id'] = f"{L['kind']}-{k[L['kind']]}"
+            if L.get('year'):
+                L['id'] = f"year-{L['year']}"
+            else:
+                k[L['kind']] += 1
+                L['id'] = f"{L['kind']}-{k[L['kind']]}"
             where = f"{S['key']} {L['id']}"
             if L['kind'] == 'legal' and not re.search(rf"\b{S['call']} {re.escape(b['city'] or '')}\b", L['text']):
                 problems.append(f"{where}: a legal ID needs \"{S['call']} {b['city']}\", the call letters followed by the city")
-            if name not in L['text'].replace('\u2019', "'"):
+            if name.lower() not in L['text'].replace('\u2019', "'").lower():  # "on the Jukebox" names The Jukebox
                 problems.append(f"{where}: no station name (\"{name}\")")
             if b['freq'].lower() not in L['text'].lower():
                 problems.append(f"{where}: no frequency (\"{b['freq']}\")")

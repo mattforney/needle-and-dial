@@ -71,7 +71,7 @@ def announcements():
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(body)
             out.setdefault(st['key'], {}).setdefault('legal' if c['kind'] == 'legal' else 'sweeper', []).append(
-                {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1]})
+                {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1], **({'yr': c['year']} if c.get('year') else {})})
     bare = [st['call'] for st in json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['stations'] if not out.get(st['key'], {}).get('legal')]
     print('announcements:', sum(len(v) for k in out.values() for v in k.values()), 'approved takes for', len(out), 'stations'
           + (f"; waiting for approval: {', '.join(waiting)}" if waiting else '') + (f"; no legal ID yet, so the chime alone at the top of the hour: {', '.join(bare)}" if bare else ''))

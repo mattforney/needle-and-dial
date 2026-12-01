@@ -10,7 +10,7 @@ import argparse, datetime, json, os, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEST = os.path.join(ROOT, 'audio', 'announcements')
-KEEP = ('id', 'kind', 'text', 'file', 'seconds', 'voice', 'approved', 'spoken')
+KEEP = ('id', 'kind', 'year', 'text', 'file', 'seconds', 'voice', 'approved', 'spoken')
 
 
 def main():

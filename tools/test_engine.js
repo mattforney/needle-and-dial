@@ -5,6 +5,8 @@ const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf
 const api = new Function('CAT', code + '\nreturn { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST };')(CAT);
 const { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN } = api;
 const P = parseCatalog(CAT);
+// A station whose records this catalog doesn't carry (the Jukebox, before its first week) is off the dial, as on the page.
+for (let i = STATIONS.length - 1; i >= 0; i--) if (STATIONS[i].songs && !(P[STATIONS[i].songs] || []).length) STATIONS.splice(i, 1);
 let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); };
 // The page script runs in sloppy mode, where a second function with the same name silently replaces
 // the first. Parsing it as strict code turns that, and other strict-mode slips, into a failure.

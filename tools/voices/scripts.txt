@@ -137,3 +137,37 @@ sweeper: From the launch pad to the Sea of Tranquility. Mission Control, twelve 
 sweeper: We read you loud and clear. Mission Control, twelve hundred.
 sweeper: The voice of Apollo Control, around the clock. Mission Control, twelve hundred.
 sweeper: Houston, standing by. Mission Control, twelve hundred.
+
+== jukebox af_aoede eleven seventy
+city: Camden
+# Cast and approved 1 Dec: af_aoede, all the audition's lines as written, and a line for each week's year
+# (the station plays a year a week: 1900 to 1903 in one week, then a year at a time, 1924 with 1925).
+legal: WJBX Camden. The Jukebox, eleven seventy.
+legal: The Jukebox, eleven seventy. WJBX Camden.
+legal: This is WJBX Camden, The Jukebox, eleven seventy. Records from the century's first quarter, a year at a time.
+sweeper: Wind it up and drop the needle. The Jukebox, eleven seventy.
+sweeper: The century's first records, a year a week. The Jukebox, eleven seventy.
+sweeper: Brand new at the record shop, a hundred years ago. The Jukebox, eleven seventy.
+sweeper: Straight from the recording horn. The Jukebox, eleven seventy.
+year 1900-03: This week on the Jukebox, eleven seventy: nineteen hundred to nineteen oh three.
+year 1904: This week on the Jukebox, eleven seventy: nineteen oh four.
+year 1905: This week on the Jukebox, eleven seventy: nineteen oh five.
+year 1906: This week on the Jukebox, eleven seventy: nineteen oh six.
+year 1907: This week on the Jukebox, eleven seventy: nineteen oh seven.
+year 1908: This week on the Jukebox, eleven seventy: nineteen oh eight.
+year 1909: This week on the Jukebox, eleven seventy: nineteen oh nine.
+year 1910: This week on the Jukebox, eleven seventy: nineteen ten.
+year 1911: This week on the Jukebox, eleven seventy: nineteen eleven.
+year 1912: This week on the Jukebox, eleven seventy: nineteen twelve.
+year 1913: This week on the Jukebox, eleven seventy: nineteen thirteen.
+year 1914: This week on the Jukebox, eleven seventy: nineteen fourteen.
+year 1915: This week on the Jukebox, eleven seventy: nineteen fifteen.
+year 1916: This week on the Jukebox, eleven seventy: nineteen sixteen.
+year 1917: This week on the Jukebox, eleven seventy: nineteen seventeen.
+year 1918: This week on the Jukebox, eleven seventy: nineteen eighteen.
+year 1919: This week on the Jukebox, eleven seventy: nineteen nineteen.
+year 1920: This week on the Jukebox, eleven seventy: nineteen twenty.
+year 1921: This week on the Jukebox, eleven seventy: nineteen twenty-one.
+year 1922: This week on the Jukebox, eleven seventy: nineteen twenty-two.
+year 1923: This week on the Jukebox, eleven seventy: nineteen twenty-three.
+year 1924-25: This week on the Jukebox, eleven seventy: nineteen twenty-four and nineteen twenty-five.
