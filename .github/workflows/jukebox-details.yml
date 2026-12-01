@@ -1,0 +1,22 @@
+# The Jukebox's record details: runs research/jukebox/details.py on GitHub's servers, which can reach the Library
+# of Congress. For now a probe of the sources (its output is in the run's log).
+name: Jukebox details
+
+on:
+  push:
+    branches: [jukebox]
+    paths: [research/jukebox/details.py, .github/workflows/jukebox-details.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  details:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - run: python3 research/jukebox/details.py --probe
