@@ -3,7 +3,8 @@
 # stop a tape or a program (tools/loudness_survey.js). Twenty machines share the files still to measure (about
 # 1,100 hours of tapes once Apollo 8 to 17 were in, 1 Dec 2026); a last
 # job joins their results, derives the levels (tools/levels.js) and commits catalog/measurements.json and
-# catalog/levels.json back to the mission-control branch. Files already measured are skipped, so it resumes;
+# catalog/levels.json back to the mission-control branch. Files already measured are skipped, so it resumes,
+# and a file whose download failed is tried again (--retry-errors: on 1 Dec, Apollo 12's 359-AAA timed out);
 # the weekly Archive check measures new files the same way once this is on main.
 name: Mission Control measure
 
