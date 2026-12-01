@@ -1,0 +1,33 @@
+# National Jukebox survey: runs research/jukebox/survey.py on GitHub's servers, which can reach the Archive, and
+# commits its results (items.json.gz, sample.json, survey.md) back to the jukebox branch.
+name: National Jukebox survey
+
+on:
+  push:
+    branches: [jukebox]
+    paths: [research/jukebox/survey.py, .github/workflows/jukebox-survey.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jukebox-survey
+  cancel-in-progress: false
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - run: python3 research/jukebox/survey.py
+      - name: Commit the results
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research/jukebox/items.json.gz research/jukebox/sample.json research/jukebox/survey.md
+          git commit -m 'National Jukebox survey results [skip ci]' || exit 0
+          git pull --rebase -q && git push
