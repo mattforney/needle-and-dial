@@ -15,6 +15,10 @@ and commit what they find.
 | `tapelog.py` | Parses the tape log and matches each Apollo mission's Mission Commentary tapes to the Archive's files |
 | `commentary.json` | Its result: each mission's commentary tapes, in order, with their mission elapsed times and files |
 | `tracks.py`, `tracks.json` | Apollo 13's tracks, and samples of other tapes: speech by WebRTC's voice-activity detector, and the pure tones each holds (the Quindar tones show whether a file plays at the right speed). Workflow: `mission-tracks.yml` |
+| `missions.py`, `texts/`, `hum.json` | For Apollo 8 to 17 (1 Dec 2026): each mission's Mission Commentary transcripts as the Archive's OCR read them, and three stretches of each mission's tapes checked for mains hum and the Quindar tones' pitch. Workflow: `mission-missions.yml` |
+| `tapetimes.py`, `tapetimes.json` | Each tape's mission time from the transcripts: every page is headed with the commentary number, the date, the Houston time and the mission time; the headers whose two times agree place the commentary numbers the tape log gives each tape |
+| `timelines.py` | What happens when on each mission, from NASA's timelines in Apollo by the Numbers (SP-2000-4029), with the launch times and the mission clock updates |
+| `tapes.py`, `tapes.json` | Each mission's tapes in the order they air: files, mission times, and what the tape log's OCR got wrong put right |
 
 What it shows:
 
@@ -52,4 +56,21 @@ From the track check (`tracks.json`):
   which would fit the tones played at about two-thirds speed). Finding the commentary track needs a listen.
 - WebRTC's detector hears hum and tones as speech (it scored 180-AAA, mostly hum, at 100% and the 1 kHz tone track
   at 95%), so the break finder needs the hum filtered out first, or a detector that copes with noise.
+
+Adding Apollo 8 to 17 (1 December 2026):
+
+- 384 tapes, 1,164 hours: Apollo 8, 10, 11, 12, 14, 16 and 17 from launch to splashdown; Apollo 9 to day 8 and
+  Apollo 15 to its last day in lunar orbit, their later tapes not being on the Archive. Apollo 13 is left for later.
+- Mains hum: Apollo 9, 10, 11 and 12's tapes carry it, varying tape to tape (it makes up most of the sound in
+  1 to 91% of tenth-of-a-second frames); 8 and 14 to 17's have none. The Quindar tones sit at 2,480 to 2,550 Hz on every mission sampled: the
+  files play at the right speed.
+- The tape log's OCR misread tape numbers (Apollo 8's "011" at 52:07 is 017; Apollo 14's second "461" and "481"
+  are 467 and 487; Apollo 16's "61\\", "6T0", "616", "611", "69\\" are 671, 675, 676, 677, 691; Apollo 17's "8U" is
+  811), and Apollo 16's 703 to 710 are on the Archive under longer names. Apollo 8's launch tape (000), Apollo
+  12's 379 to 381 (the second moonwalk and liftoff) and Apollo 17's 808 (liftoff) aren't in the log at all.
+- The transcripts place 2,700 commentary numbers; on Apollo 11 they put the tapes within minutes of the times set
+  by hand. Apollo 9 and 12 have no transcript text on the Archive, and Apollo 10's tape log gives only one
+  commentary number a tape (its last), so those three missions go by the tape log's own times.
+- Apollo 14, 16 and 17 moved their mission clocks forward in flight (40 minutes; 11 minutes 48 seconds and then
+  24 hours 34 minutes; 2 hours 40 minutes): the commentary, and so the card, gives the clock as it read.
 
