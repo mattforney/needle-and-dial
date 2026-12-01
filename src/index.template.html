@@ -612,34 +612,37 @@ const FEED_REST = 25 * 60, FEED_PAD = 300, FEED_CUT = 600;
 const feedSlots = (P) => P.tapes.map((x) => Math.ceil((x.d0 + FEED_PAD + FEED_REST) / (2 * QH)) * 2 * QH);
 function feedSlot(S, P, it, T, L, pools) {
   const segs = [], PB = P.brk || ID, gap = it.lead || 0, used = new Set();
-  let t = T;
+  let t = T, done = Math.floor(T / HOUR) * HOUR; // done: the last top of the hour that has had its legal ID (the slot before saw to any before T)
   const push = (o, d) => { segs.push(Object.assign({}, o, { s: t, d })); t += d; };
   const brk = (k, d, o) => push(Object.assign({ k }, o), d);
+  const owed = () => done + HOUR; // the next top of the hour due its ID: they come in order, none skipped
   // A recording that may run through the top of the hour, in pieces: each a stretch of the file from `from`,
-  // with its load gap before it, and the legal ID between them in the pause nearest the hour.
+  // with its load gap before it, and the legal ID between them in the pause nearest the hour. A pause before
+  // the hour gives the ID early, and the hour is then done: the recording plays on through it, and whatever
+  // follows doesn't give that hour a second ID.
   const through = (x) => {
     const lead = x.lead || 0, end = x.out != null ? x.out : (x.skip || 0) + x.d - lead, s0 = x.skip || 0; // s0, e0: the whole recording, for the card
     let from = s0, pi = 0;
     for (;;) {
-      const top = (Math.floor(t / HOUR) + 1) * HOUR, first = t + lead, at = from + (top - first);
-      if (first + (end - from) <= top || at > end - 60) { push(Object.assign({}, x, { skip: from, out: end, lead, pi, s0, e0: end }), lead + Math.ceil(end - from)); if (t > top) brk('id', ID); return; } // the hour turned in its last minute: the ID right after
+      const top = owed(), first = t + lead, at = from + (top - first);
+      if (first + (end - from) <= top || at > end - 60) { push(Object.assign({}, x, { skip: from, out: end, lead, pi, s0, e0: end }), lead + Math.ceil(end - from)); if (t > top) { brk('id', ID); done = top; } return; } // the hour turned in its last minute: the ID right after
       let cut = at;
       const near = (x.pz || []).filter((y) => y > from + 60 && y < end - 60).reduce((b, y) => (b == null || Math.abs(y - at) < Math.abs(b - at) ? y : b), null);
       if (near != null && Math.abs(near - at) <= FEED_CUT) cut = near;
       cut = from + Math.max(60, Math.round(cut - from));
       push(Object.assign({}, x, { skip: from, out: cut, lead, pi, s0, e0: end }), lead + (cut - from));
-      brk('id', ID, { pi: -1 });
+      brk('id', ID, { pi: -1 }); done = top;
       from = cut; pi++;
     }
   };
-  brk(T % HOUR ? 'imaging' : 'id', PB - gap);
+  if (T % HOUR) brk('imaging', PB - gap); else { brk('id', PB - gap); done = T; }
   through(it);
   // The rest of the slot: a sweeper, then programs while there's room for one (10 minutes), each the best fit
   // among the next few in their rotation, or when none of those fits, the one that has waited longest of any
   // that does, playing through the hour as the tape does; then short pieces, as close to each break as they
   // come, the legal ID at each top of the hour between them; then the interval signal for what's left.
   const E = T + L, [pg, sh] = pools, room = () => E - t - ID - gap; // a program may need one ID inside it
-  if (E - t > PB + 60) brk('imaging', PB - gap);
+  if (E - t > PB + 60) { if (owed() < t + PB - gap) { brk('id', PB - gap); done = owed(); } else brk('imaging', PB - gap); } // the hour turning in the sweeper: the legal ID in its place
   for (let k = 0; k < 6 && room() >= 600; k++) {
     const idx = pg.pool.fit(room(), pg.look, used);
     const xs = idx.length ? pg.pool.use(idx) : [pg.pool.take(room(), pg.pool.a.length, used)].filter(Boolean);
@@ -655,7 +658,7 @@ function feedSlot(S, P, it, T, L, pools) {
     }
     if (U - t > 0) push({ k: 'interval' }, U - t);
   };
-  for (let top = (Math.floor(t / HOUR) + 1) * HOUR; top < E; top += HOUR) { shorts(top); brk('id', ID); }
+  for (let top = owed(); top < E; top = owed()) { shorts(top); brk('id', ID); done = top; }
   shorts(E);
   return segs;
 }

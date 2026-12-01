@@ -40,8 +40,9 @@ for (const S of STATIONS) {
 // break before a program (ID, or a snapshot's brk), its load gap included; a program its extra seconds
 // would push out of its clock slot keeps ID (breakFor).
 const fmtT = (s) => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = Math.round(s % 60); return `${'MTWTFSS'[d]} ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
-function clockAudit(label, S, segs, stats, pb = ID) {
-  if (S.type === 'feed') return feedAudit(label, S, segs, stats);
+// prev: for a feed, the week before's schedule (the hour a week opens with may have had its ID just before it)
+function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
+  if (S.type === 'feed') return feedAudit(label, S, segs, stats, prev);
   const fails = [], progs = [];
   for (let i = 0; i < segs.length; i++) {
     if (segs[i].k !== 'prog' || segs[i].pi !== 0) continue;
@@ -89,16 +90,19 @@ function clockAudit(label, S, segs, stats, pb = ID) {
   if (fails.length > 5) bad(`${label}: ${fails.length - 5} more`);
   return fails.length;
 }
-// Mission Control's clock (a 'feed'): every top of the hour has the legal ID, at :00 exactly or, inside a tape or
-// a program, in the pause nearest the hour (within FEED_CUT of it), and there are none anywhere else; nothing
-// runs through the hour, except a recording the hour turns in during its last minute, with the ID right after
-// it; every tape starts after a station break, its pieces meet where it stopped, and the tapes come in order.
-function feedAudit(label, S, segs, stats) {
-  const fails = [], near = (x) => Math.abs(x - Math.round(x / HOUR) * HOUR) <= api.FEED_CUT + 60;
-  for (let h = 0; h < WEEK / HOUR; h++) if (!segs.some((g) => g.k === 'id' && Math.abs(g.s - h * HOUR) <= api.FEED_CUT + 60)) fails.push(`no legal ID near ${fmtT(h * HOUR)}`);
+// Mission Control's clock (a 'feed'): every top of the hour has one legal ID, at :00 exactly or, inside a tape or
+// a program, in the pause nearest the hour (within FEED_CUT of it), and there are none anywhere else; a
+// recording runs through the hour only beside that hour's ID (stopped for it in a pause just before the hour,
+// or after, or the hour turning in its last minute); every tape starts after a station break, its pieces meet
+// where it stopped, and the tapes come in order.
+function feedAudit(label, S, segs, stats, prev) {
+  const fails = [], W = api.FEED_CUT + 60, near = (x) => Math.abs(x - Math.round(x / HOUR) * HOUR) <= W;
+  const last = prev && prev[prev.length - 1], astride = last && last.k === 'id' && last.s + last.d > WEEK - 1e-6 && segs[0] && segs[0].k === 'id' && segs[0].s === 0;
+  const ids = segs.filter((g, i) => g.k === 'id' && !(i === 0 && astride)).map((g) => g.s).concat((prev || []).filter((g) => g.k === 'id' && g.s > WEEK - W).map((g) => g.s - WEEK)); // an ID astride the week's start counts once, from the week before
+  for (let h = 0; h < WEEK / HOUR; h++) { const k = ids.filter((x) => Math.abs(x - h * HOUR) <= W).length; if (k !== 1) fails.push(k ? `${k} legal IDs near ${fmtT(h * HOUR)}` : `no legal ID near ${fmtT(h * HOUR)}`); }
   segs.forEach((g, i) => {
     if (g.k === 'id' && !near(g.s)) fails.push(`legal ID away from the top of the hour at ${fmtT(g.s)}`);
-    if (g.f) { const e = g.s + g.d, top = Math.floor((e - 1e-6) / HOUR) * HOUR; if (top > g.s && !(e - top <= 60 && segs[i + 1] && segs[i + 1].k === 'id')) fails.push(`${g.k} at ${fmtT(g.s)} runs through the top of the hour`); }
+    if (g.f || g.k === 'imaging') for (let h = Math.floor(g.s / HOUR) + 1; h * HOUR < g.s + g.d - 1e-6; h++) if (!(g.f && [segs[i - 1], segs[i + 1]].some((x) => x && x.k === 'id' && Math.abs(x.s - h * HOUR) <= W))) fails.push(`${g.k} at ${fmtT(g.s)} runs through the top of the hour`);
     if (g.tape && g.pi === 0 && i > 0 && !['id', 'imaging'].includes(segs[i - 1].k)) fails.push(`tape at ${fmtT(g.s)} has no station break before it`);
     if (g.pi > 0) { let j = i - 1; while (j >= 0 && segs[j].pi === -1) j--; const prev = segs[j]; if (j >= 0 && !(prev.f === g.f && prev.pi === g.pi - 1 && Math.abs(prev.out - g.skip) < 1e-6)) fails.push(`${g.f} at ${fmtT(g.s)} doesn't pick up where it stopped`); }
   });
@@ -112,7 +116,7 @@ function feedAudit(label, S, segs, stats) {
 for (const S of STATIONS) {
   const st = {};
   clockAudit(`${S.key} week 0`, S, all[S.key], st);
-  clockAudit(`${S.key} week 1`, S, buildStation(S, 1, P));
+  clockAudit(`${S.key} week 1`, S, buildStation(S, 1, P), undefined, ID, all[S.key]);
   console.log(`clock ${S.call}: ${String(st.programs).padStart(4)} programs${st.long ? ` (${st.long} through the hour; legal ID at most ${Math.round(st.worstID.dev / 60)} min from the hour)` : ''}, filler ${(st.filler * 100).toFixed(1)}% of the week, longest filler run ${Math.round(st.longest / 60)} min, ${st.imaging} station breaks, interval signal ${st.intervals}× (longest ${Math.round(st.maxInterval)} s)`);
 }
 // No filler runs past a minute: the interval signal is a station's dead air.
@@ -151,7 +155,7 @@ for (const n of snaps) {
   if (n !== s.from + '.json') bad(`${n} says it starts ${s.from}`);
   if (!Number.isInteger(w)) { bad(`${n}: ${s.from} is not a schedule Monday`); continue; }
   const Ps = withBreak(excludeFiles(applyGap(applyLevels(parseCatalog(s.catalog), s.levels || {}), s.gap || 0), s.exclude), s.brk || 0);
-  for (const S of STATIONS) { if (S.type === 'feed' && !Ps.tapes.length) continue; const segs = buildStation(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID); } // a feed with no catalog that week isn't on the air
+  for (const S of STATIONS) { if (S.type === 'feed' && !Ps.tapes.length) continue; const segs = buildStation(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? buildStation(S, w - 1, Ps) : null); } // a feed with no catalog that week isn't on the air
   console.log(`snapshot ${s.from} (week ${w}): ${s.exclude.length} files held out, levels for ${Object.values(s.levels || {}).reduce((k, o) => k + Object.keys(o || {}).length, 0)} files, ${s.gap ? s.gap + ' s load gap' : 'no load gap'}, ${s.brk ? s.brk + ' s station breaks' : 'station breaks of ' + ID + ' s'}`);
 }
 // The load gap: every recording's slot opens with it (lead), its length grows by it, station sounds and
@@ -214,10 +218,11 @@ for (const n of snaps) {
   if (fs.existsSync(lvPath)) {
     const T = JSON.parse(fs.readFileSync(lvPath, 'utf8')), PL = applyLevels(parseCatalog(CAT), T.items);
     let n = 0, cut = 0;
-    for (const S of STATIONS) for (const w of [0, 1, 2]) { const segs = buildStation(S, w, PL); audit(`levels ${S.key} week ${w}`, S, segs); clockAudit(`levels ${S.key} week ${w}`, S, segs); }
+    const before = (S, w, Px) => (S.type === 'feed' && w ? buildStation(S, w - 1, Px) : null);
+    for (const S of STATIONS) for (const w of [0, 1, 2]) { const segs = buildStation(S, w, PL); audit(`levels ${S.key} week ${w}`, S, segs); clockAudit(`levels ${S.key} week ${w}`, S, segs, undefined, ID, before(S, w, PL)); }
     // and with the load gap, as weeks from 30 Nov have it
     const PG = applyGap(applyLevels(parseCatalog(CAT), T.items), 2);
-    for (const S of STATIONS) for (const w of [0, 1, 2, 3]) { const segs = buildStation(S, w, PG); audit(`levels and gap ${S.key} week ${w}`, S, segs); clockAudit(`levels and gap ${S.key} week ${w}`, S, segs); }
+    for (const S of STATIONS) for (const w of [0, 1, 2, 3]) { const segs = buildStation(S, w, PG); audit(`levels and gap ${S.key} week ${w}`, S, segs); clockAudit(`levels and gap ${S.key} week ${w}`, S, segs, undefined, ID, before(S, w, PG)); }
     const vis = new Set(), seen = new Set(); const walk = (o) => { if (!o || typeof o !== 'object' || vis.has(o)) return; vis.add(o); if (Array.isArray(o)) return o.forEach(walk); if (o.f && o.skip !== undefined && !seen.has(o.id + '/' + o.f)) { seen.add(o.id + '/' + o.f); n++; cut += o.skip; } for (const k of ['eps', 'items']) if (o[k]) walk(o[k]); };
     Object.values(PL).forEach(walk);
     console.log(`levels: ${T.files} files in catalog/levels.json, ${n} in this catalog; every station audits clean over weeks 0–2`);
@@ -272,7 +277,7 @@ for (const n of snaps) {
   const sweeps = { gramophone: [], freeform: [] };
   for (const S of STATIONS) for (const w of [0, 1, 2, 3]) {
     const segs = buildStation(S, w, PB12), label = `${PB} s breaks ${S.key} week ${w}`;
-    const ck = {}; audit(label, S, segs); clockAudit(label, S, segs, ck, PB);
+    const ck = {}; audit(label, S, segs); clockAudit(label, S, segs, ck, PB, S.type === 'feed' && w ? buildStation(S, w - 1, PB12) : null);
     const n = { id: 0, imaging: 0 };
     for (const g of segs) if (g.k === 'id' || g.k === 'imaging') { if (g.n !== n[g.k]++) { bad(`${label}: ${g.k} at ${fmtT(g.s)} is number ${g.n} in the week, not ${n[g.k] - 1}`); break; } }
     for (let i = 0; i < segs.length; i++) {
