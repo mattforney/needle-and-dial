@@ -134,10 +134,22 @@ const PAUSE_MIN = 4;
 // tools/test_engine.js checks the two agree): of a stretch longer than CLOSE_MIN only CLOSE_KEEP at each end plays.
 // TAPE_V: the rule a tape was measured by, in its record; 2 from 1 Dec 2026, when the grid moved onto the
 // blocks that play. --redo-tapes measures again any tape measured by an earlier one.
-const CLOSE_MIN = 15, CLOSE_KEEP = 1, TAPE_V = 2;
+// Two such stretches with less than CLOSE_RUN of sound between them close up as one (shutOf, as the page's). A
+// tape measured before CLOSE_RUN (1 Dec 2026) has its half hours a few seconds off at most: the grid's 5.5 minutes
+// either side take that up, so TAPE_V stays.
+const CLOSE_MIN = 15, CLOSE_KEEP = 1, CLOSE_RUN = 10, TAPE_V = 2;
+function shutOf(gaps) {
+  const out = [];
+  for (const [a, b] of gaps || []) {
+    if (b - a <= CLOSE_MIN) continue;
+    const p = out[out.length - 1];
+    if (p && a - p[1] < CLOSE_RUN) p[1] = b; else out.push([a, b]);
+  }
+  return out;
+}
 function pauses(db, cm, gp) {
   const W = PAUSE_MIN, keep = []; // keep: the blocks that play, in order
-  const shut = cm === 'grid' ? (gp || []).filter(([a, b]) => b - a > CLOSE_MIN).map(([a, b]) => [Math.round((a + CLOSE_KEEP) * 10), Math.round((b - CLOSE_KEEP) * 10)]) : [];
+  const shut = cm === 'grid' ? shutOf(gp).map(([a, b]) => [Math.round((a + CLOSE_KEEP) * 10), Math.round((b - CLOSE_KEEP) * 10)]) : [];
   for (let i = 0, g = 0; i < db.length; i++) { while (g < shut.length && i >= shut[g][1]) g++; if (!(g < shut.length && i >= shut[g][0])) keep.push(i); }
   const peak = [];
   for (let i = 0; i + W <= keep.length; i++) { let m = -Infinity; for (let k = i; k < i + W; k++) if (db[keep[k]] > m) m = db[keep[k]]; peak.push(m); }
@@ -307,7 +319,7 @@ async function selftest() {
   process.exitCode = bad ? 1 : 0;
 }
 
-module.exports = { measure, ends, pauses, gaps, ia, prune, merge, download, CLOSE_MIN, CLOSE_KEEP, TAPE_V };
+module.exports = { measure, ends, pauses, gaps, shutOf, ia, prune, merge, download, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, TAPE_V };
 if (require.main !== module) return;
 const [cmd, ...args] = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };

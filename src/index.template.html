@@ -612,9 +612,21 @@ function buildStation(S, week, P) {
 const FEED_REST = 25 * 60, FEED_PAD = 300, FEED_CUT = 600;
 // A tape's dead air (its gaps, measured with its levels): a stretch longer than CLOSE_MIN plays only CLOSE_KEEP
 // at each end, so with the load gap of the jump between them the listener hears about four seconds of quiet
-// where the feed went quiet for minutes, and doesn't take it for a fault (Matt's call, 30 Nov). Measuring lays
-// the tapes' pauses on the same rule (tools/loudness_survey.js).
-const CLOSE_MIN = 15, CLOSE_KEEP = 1;
+// where the feed went quiet for minutes, and doesn't take it for a fault (Matt's call, 30 Nov). Two such stretches
+// with less than CLOSE_RUN of sound between them (a click, a burst of static, a lone word) close up as one, so the
+// page doesn't load the file again for a few seconds of it: Apollo 8's tapes, which ran through the crew's
+// sleep, are full of them. Measuring lays the tapes' pauses on the same rule (tools/loudness_survey.js).
+const CLOSE_MIN = 15, CLOSE_KEEP = 1, CLOSE_RUN = 10;
+// The dead air a tape closes up, [from, to] in its file: the stretches over CLOSE_MIN, joined across short sound.
+function shutOf(gaps) {
+  const out = [];
+  for (const [a, b] of gaps || []) {
+    if (b - a <= CLOSE_MIN) continue;
+    const p = out[out.length - 1];
+    if (p && a - p[1] < CLOSE_RUN) p[1] = b; else out.push([a, b]);
+  }
+  return out;
+}
 const feedSlots = (P) => P.tapes.map((x) => Math.ceil((x.d0 + FEED_PAD + FEED_REST) / (2 * QH)) * 2 * QH);
 function feedSlot(S, P, it, T, L, pools) {
   const segs = [], PB = P.brk || ID, gap = it.lead || 0, used = new Set();
@@ -633,14 +645,18 @@ function feedSlot(S, P, it, T, L, pools) {
   const through = (x) => {
     const lead = x.lead || 0, end = x.out != null ? x.out : (x.skip || 0) + x.d - lead, s0 = x.skip || 0; // s0, e0: the whole recording, for the card
     const runs = [];
-    let a0 = s0;
-    for (const [a, b] of x.gaps || []) if (b - a > CLOSE_MIN && a + CLOSE_KEEP > a0 + 1 && b - CLOSE_KEEP < end - 1) { runs.push([a0, a + CLOSE_KEEP]); a0 = b - CLOSE_KEEP; }
-    runs.push([a0, end]);
+    let a0 = s0, e1 = end;
+    for (const [a, b] of shutOf(x.gaps)) {
+      if (a <= a0 + CLOSE_KEEP) { a0 = Math.max(a0, b - CLOSE_KEEP); continue; } // dead air it opens with: it starts after it
+      if (b >= e1 - CLOSE_KEEP) { e1 = a + CLOSE_KEEP; break; } // dead air it ends with: it ends in it
+      runs.push([a0, a + CLOSE_KEEP]); a0 = b - CLOSE_KEEP;
+    }
+    runs.push([a0, e1]);
     const last = runs.length - 1;
-    let r = 0, from = s0, pi = 0, jump = false; // where it stands: run r, from file position `from`; jump: the next piece follows the last with no break between
+    let r = 0, from = runs[0][0], pi = 0, jump = false; // where it stands: run r, from file position `from`; jump: the next piece follows the last with no break between
     const start = (k) => (k === r ? from : runs[k][0]);
     const when = (k, p) => { let w = t; for (let j = r; j < k; j++) w += lead + Math.ceil(runs[j][1] - start(j)); return w + lead + (p - start(k)); }; // when position p of run k plays, if nothing stops before it
-    const piece = (b) => { push(Object.assign({}, x, { skip: from, out: b, lead, pi: pi++, s0, e0: end }, jump ? { jump: true } : {}), lead + Math.ceil(b - from)); jump = true; };
+    const piece = (b) => { push(Object.assign({}, x, { skip: from, out: b, lead, pi: pi++, s0: runs[0][0], e0: e1 }, jump ? { jump: true } : {}), lead + Math.ceil(b - from)); jump = true; };
     const emit = (k, p) => { // play on to position p of run k
       while (r < k) { piece(runs[r][1]); r++; from = runs[r][0]; }
       piece(p);
@@ -648,7 +664,7 @@ function feedSlot(S, P, it, T, L, pools) {
     };
     for (;;) {
       const top = owed();
-      if (when(last, end) - top < 60) { emit(last, end); if (t > top) { brk('id', ID); done = top; } return; } // all of it before the hour, or the hour turning in its last minute: the ID right after
+      if (when(last, e1) - top < 60) { emit(last, e1); if (t > top) { brk('id', ID); done = top; } return; } // all of it before the hour, or the hour turning in its last minute: the ID right after
       let best = null;
       const consider = (k, p) => { const d = Math.abs(when(k, p) - top); if (d <= FEED_CUT && (!best || d < best.d)) best = { k, p, d }; };
       for (let k = r; k <= last && when(k, start(k)) - top <= FEED_CUT; k++) {
@@ -656,10 +672,10 @@ function feedSlot(S, P, it, T, L, pools) {
         for (const y of x.pz || []) if (y > a + 60 && y < b - 60) consider(k, y);
         if (k < last && b - a >= 5) consider(k, b);
       }
-      if (!best) { // nowhere quiet near it: the hour itself, in the run it falls in, clear of the run's ends
+      if (!best) { // nowhere quiet near it: the hour itself, in the run it falls in, clear of the run's ends (a short run: its end, the jump)
         let k = r; while (k < last && when(k, runs[k][1]) <= top) k++;
         const a = start(k), b = runs[k][1], m = Math.min(60, (b - a) / 2);
-        best = { k, p: Math.min(b - m, Math.max(a + m, a + (top - when(k, a)))) };
+        best = { k, p: b - a < 120 && k < last ? b : Math.min(b - m, Math.max(a + m, a + (top - when(k, a)))) };
       }
       emit(best.k, best.p);
       brk('id', ID, { pi: -1 }); done = top; jump = false;
