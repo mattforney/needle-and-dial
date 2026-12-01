@@ -27,7 +27,7 @@ import shutil
 import subprocess
 import sys
 
-from ndlib import BREAK, GAP, ROOT, catalog_levels, head_catalog, in_effect, load_snapshots, week_date, week_index
+from ndlib import BREAK, GAP, ROOT, catalog_levels, date_week, head_catalog, in_effect, load_snapshots, week_date, week_index
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -119,7 +119,27 @@ def changed_levels(a, b):
     return {k: lb.get(k) for k in sorted(set(la) | set(lb)) if la.get(k) != lb.get(k)}
 
 
+# Mission Control's tapes air by the clock alone (tools/feed_airing.js), so a page needs the levels of only the
+# tapes that air in its weeks, and two weeks more in case a weekly rebuild is missed; the others' (most of 384
+# tapes, about 300 bytes each) stay in the snapshots. Programs and short pieces air any week: theirs all stay.
+def airing_only(weeks):
+    out, step = [], 7 * 86400
+    for i, s in enumerate(weeks):
+        mc = (s.get('catalog') or {}).get('mission')
+        if not mc or not s.get('levels'):
+            out.append(s); continue
+        t0 = date_week(s['from']) * step
+        t1 = date_week(weeks[i + 1]['from']) * step if i + 1 < len(weeks) else t0 + 3 * step
+        r = subprocess.run(['node', str(ROOT / 'tools' / 'feed_airing.js')], input=json.dumps({'catalog': s['catalog'], 'windows': [[t0, t1]]}),
+                           capture_output=True, text=True, check=True)
+        keep = {tuple(x) for x in json.loads(r.stdout)[0]}
+        tapes = {(m['i'], t.split('|')[0]) for m in mc.get('m', []) for t in m['t']}
+        out.append(dict(s, levels={item: {f: v for f, v in files.items() if (item, f) not in tapes or (item, f) in keep} for item, files in s['levels'].items()}))
+    return out
+
+
 def inline_for(weeks):
+    weeks = airing_only(weeks)
     slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': {k: v for k, v in b['catalog'].items() if a['catalog'].get(k) != v}}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in zip(weeks, weeks[1:])]
     return json.dumps(slim, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 

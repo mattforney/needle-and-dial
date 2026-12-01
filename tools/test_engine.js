@@ -128,6 +128,18 @@ for (const S of STATIONS) {
   clockAudit(`${S.key} week 1`, S, buildStation(S, 1, P), undefined, ID, all[S.key]);
   console.log(`clock ${S.call}: ${String(st.programs).padStart(4)} programs${st.long ? ` (${st.long} through the hour; legal ID at most ${Math.round(st.worstID.dev / 60)} min from the hour)` : ''}, filler ${(st.filler * 100).toFixed(1)}% of the week, longest filler run ${Math.round(st.longest / 60)} min, ${st.imaging} station breaks, interval signal ${st.intervals}× (longest ${Math.round(st.maxInterval)} s)`);
 }
+// The page carries the levels of only the tapes that air in its weeks (tools/feed_airing.js, for tools/build.py):
+// every tape the schedule plays in a week is among them, and few others are.
+{
+  const { airing } = require('./feed_airing.js'), K = STATIONS.find((x) => x.key === 'mission');
+  if (K && P.tapes.length) for (const w of [0, 1, 5]) {
+    const [got] = airing(CAT, [[w * WEEK, (w + 1) * WEEK]]), keep = new Set(got.map(([i, f]) => i + '/' + f));
+    const played = new Set(buildStation(K, w, P).filter((g) => g.tape).map((g) => g.id + '/' + g.f));
+    const missing = [...played].filter((x) => !keep.has(x));
+    if (missing.length) bad(`feed_airing week ${w}: ${missing.length} tapes play without their levels on the page: ${missing.slice(0, 3).join(', ')}`);
+    if (keep.size > played.size + 2) bad(`feed_airing week ${w}: ${keep.size} tapes kept for ${played.size} that play`);
+  }
+}
 // No filler runs past a minute: the interval signal is a station's dead air.
 const MAX_FILLER = 60;
 for (const S of STATIONS) for (const w of [0, 1]) for (const g of w ? buildStation(S, 1, P) : all[S.key]) if (g.k === 'interval' && g.d > MAX_FILLER) bad(`${S.key} week ${w}: ${Math.round(g.d)} s of interval signal at ${Math.round(g.s)} s (limit ${MAX_FILLER} s)`);
