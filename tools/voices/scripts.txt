@@ -13,7 +13,9 @@
 # words ("six-forty"). The renderer checks every line against these rules before recording anything.
 #
 # "pron:" sets how words are said, in Kokoro's phonemes, where its own guess is wrong ("Bach" as "batch",
-# "Los Angeles" as "Lows Angels"): one set for every voice, or an American set then a British one.
+# "Los Angeles" as "Lows Angels"): one set for every voice, or an American set then a British one. Before the
+# first station it holds for every station; in a station's block, for that station alone ("read" said "reed"
+# where only that station's line has it in the present tense).
 
 city: New York
 pron: Bach /bˈɑːk/
@@ -123,3 +125,15 @@ sweeper: Recorded by fans, from the crowd, and shared for free. The Taper's Sect
 sweeper: Somewhere behind the soundboard, there's a microphone on a very tall pole. This is The Taper's Section, one-oh-one point nine.
 sweeper: No singles. No edits. Just the night, the way it happened. The Taper's Section, one-oh-one point nine.
 sweeper: Find your spot. The band's tuning up. The Taper's Section, one-oh-one point nine.
+
+== mission am_eric twelve hundred
+city: Houston
+pron: read /ɹˈid/
+legal: KAPO Houston. Mission Control, twelve hundred.
+legal: Mission Control, twelve hundred. KAPO Houston.
+legal: This is KAPO Houston, Mission Control, twelve hundred. The space program, as it happened.
+sweeper: All systems are go. Mission Control, twelve hundred.
+sweeper: From the launch pad to the Sea of Tranquility. Mission Control, twelve hundred.
+sweeper: We read you loud and clear. Mission Control, twelve hundred.
+sweeper: The voice of Apollo Control, around the clock. Mission Control, twelve hundred.
+sweeper: Houston, standing by. Mission Control, twelve hundred.

@@ -41,10 +41,11 @@ def read_scripts(path=os.path.join(HERE, 'scripts.txt')):
             else:
                 city = line.split(':', 1)[1].strip()
         elif line.startswith('pron:'):
-            # "pron: Los Angeles /American/ /British/": the second is optional, for British voices
+            # "pron: Los Angeles /American/ /British/": the second is optional, for British voices. Before the
+            # first station, for every station; in a station's block, for that station alone
             m = re.fullmatch(r"pron:\s*([\w'\u2019 -]+?)\s+/([^/]+)/(?:\s+/([^/]+)/)?", line)
             if m:
-                pron[m.group(1)] = {'a': m.group(2), 'b': m.group(3) or m.group(2)}
+                (cur.setdefault('pron', {}) if cur else pron)[m.group(1)] = {'a': m.group(2), 'b': m.group(3) or m.group(2)}
             else:
                 problems.append(f'line {n}: "{line}" should be "pron: Words /phonemes/" or "pron: Words /American/ /British/"')
         elif line.startswith('== '):
@@ -152,7 +153,7 @@ def main():
         os.makedirs(os.path.join(a.out, S['key']), exist_ok=True)
         clips = []
         for L in b['lines']:
-            L['spoken'] = say(L['text'], S['call'], read_scripts.pron, lang)
+            L['spoken'] = say(L['text'], S['call'], {**read_scripts.pron, **b.get('pron', {})}, lang)
             kept = takes.get((S['key'], v, L['id'], L['spoken']))
             if kept and a.speed == 1.0:
                 rel = f"{S['key']}/{L['id']}.mp3"
