@@ -1,0 +1,8489 @@
+{
+ "Apollo 8": {
+  "item": "Apollo8",
+  "headers": 282,
+  "tapes": [
+   {
+    "tape": "001-AAA",
+    "files": [
+     {
+      "name": "001-AAA.mp3",
+      "secs": 11334.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary contains TLI",
+    "log": [
+     4020,
+     15360
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "002-AAA",
+    "files": [
+     {
+      "name": "002-AAA.mp3",
+      "secs": 11710.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     15360,
+     27060
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "003-AAA",
+    "files": [
+     {
+      "name": "003-AAA.mp3",
+      "secs": 11308.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     27060,
+     38400
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "004-AAA",
+    "files": [
+     {
+      "name": "004-AAA.mp3",
+      "secs": 11345.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     38400,
+     49800
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "005-AAA",
+    "files": [
+     {
+      "name": "005-AAA.mp3",
+      "secs": 11831.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     49800,
+     61440
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "006-AAA",
+    "files": [
+     {
+      "name": "006-AAA.mp3",
+      "secs": 11277.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     61440,
+     72960
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "007-AAA",
+    "files": [
+     {
+      "name": "007-AAA.mp3",
+      "secs": 11214.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     72960,
+     83880
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "008-AAA",
+    "files": [
+     {
+      "name": "008-AAA.mp3",
+      "secs": 11674.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     83880,
+     95760
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "009-AAA",
+    "files": [
+     {
+      "name": "009-AAA.mp3",
+      "secs": 11278.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     95760,
+     106620
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "010-AAA",
+    "files": [
+     {
+      "name": "010-AAA.mp3",
+      "secs": 11529.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     106620,
+     118440
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "OU-AAA",
+    "files": [],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     118440,
+     129900
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "012-AAA",
+    "files": [
+     {
+      "name": "012-AAA.mp3",
+      "secs": 11865.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     129900,
+     141600
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "013-AAA",
+    "files": [
+     {
+      "name": "013-AAA.mp3",
+      "secs": 11345.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     141600,
+     153660
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "014-AAA",
+    "files": [
+     {
+      "name": "014-AAA.mp3",
+      "secs": 11769.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     153660,
+     164700
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "015-AAA",
+    "files": [
+     {
+      "name": "015-AAA.mp3",
+      "secs": 11315.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     164700,
+     175920
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "016-AAA",
+    "files": [
+     {
+      "name": "016-AAA.mp3",
+      "secs": 11711.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     175920,
+     187620
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "011-AAA",
+    "files": [
+     {
+      "name": "011-AAA.mp3",
+      "secs": 11691.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     187620,
+     198840
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "018-AAA",
+    "files": [
+     {
+      "name": "018-AAA.mp3",
+      "secs": 11718.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     198840,
+     210360
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "019-AAA",
+    "files": [
+     {
+      "name": "019-AAA.mp3",
+      "secs": 11786.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary replaces #23",
+    "log": [
+     210360,
+     222060
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 235936
+   },
+   {
+    "tape": "056-AAA",
+    "files": [
+     {
+      "name": "056-AAA.mp3",
+      "secs": 10836.0
+     }
+    ],
+    "desc": "Mission Commentary 10\" 194-225",
+    "log": [
+     233100,
+     255840
+    ],
+    "mc": [
+     194,
+     225
+    ],
+    "start": 235936,
+    "src": "between",
+    "end": 255387
+   },
+   {
+    "tape": "020-AAA",
+    "files": [
+     {
+      "name": "020-AAA.mp3",
+      "secs": 10991.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     222060,
+     233100
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "021-AAA",
+    "files": [
+     {
+      "name": "021-AAA.mp3",
+      "secs": 11463.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     233100,
+     244500
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "023-AAA",
+    "files": [
+     {
+      "name": "023-AAA.mp3",
+      "secs": 11287.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "024-AAA",
+    "files": [
+     {
+      "name": "024-AAA.mp3",
+      "secs": 11184.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\" contains St. John's Church Prayer with Frank",
+    "log": [
+     265260,
+     276840
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "025-AAA",
+    "files": [
+     {
+      "name": "025-AAA.mp3",
+      "secs": 11785.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     276840,
+     288540
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "026-AAA",
+    "files": [
+     {
+      "name": "026-AAA.mp3",
+      "secs": 11463.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     288540,
+     300000
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "027-AAA",
+    "files": [
+     {
+      "name": "027-AAA.mp3",
+      "secs": 11761.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     300000,
+     312300
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "028-AAA",
+    "files": [
+     {
+      "name": "028-AAA.mp3",
+      "secs": 11694.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     312300,
+     323460
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "029-AAA",
+    "files": [
+     {
+      "name": "029-AAA.mp3",
+      "secs": 11348.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     323460,
+     334680
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "030-AAA",
+    "files": [
+     {
+      "name": "030-AAA.mp3",
+      "secs": 11364.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     334680,
+     346020
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "031-AAA",
+    "files": [
+     {
+      "name": "031-AAA.mp3",
+      "secs": 11496.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     346020,
+     357420
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "032-AAA",
+    "files": [
+     {
+      "name": "032-AAA.mp3",
+      "secs": 11761.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     357420,
+     369120
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "033-AAA",
+    "files": [
+     {
+      "name": "033-AAA.mp3",
+      "secs": 10970.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     369120,
+     380940
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "034-AAA",
+    "files": [
+     {
+      "name": "034-AAA.mp3",
+      "secs": 11761.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     380940,
+     393000
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "035-AAA",
+    "files": [
+     {
+      "name": "035-AAA.mp3",
+      "secs": 11727.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     393000,
+     404820
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "036-AAA",
+    "files": [
+     {
+      "name": "036-AAA.mp3",
+      "secs": 2455.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     404820,
+     406680
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "037-AAA",
+    "files": [
+     {
+      "name": "037-AAA.mp3",
+      "secs": 9862.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     406680,
+     416760
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "038-AAA",
+    "files": [
+     {
+      "name": "038-AAA.mp3",
+      "secs": 9068.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     416760,
+     425820
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "039-AAA",
+    "files": [
+     {
+      "name": "039-AAA.mp3",
+      "secs": 11060.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     425820,
+     436860
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "040-AAA",
+    "files": [
+     {
+      "name": "040-AAA.mp3",
+      "secs": 11180.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary",
+    "log": [
+     436860,
+     448020
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "041-AAA",
+    "files": [
+     {
+      "name": "041-AAA.mp3",
+      "secs": 11047.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     448020,
+     459000
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "042-AAA",
+    "files": [
+     {
+      "name": "042-AAA.mp3",
+      "secs": 11509.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     459000,
+     470340
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "043-AAA",
+    "files": [
+     {
+      "name": "043-AAA.mp3",
+      "secs": 11320.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     470340,
+     481680
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "044-AAA",
+    "files": [
+     {
+      "name": "044-AAA.mp3",
+      "secs": 11315.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     481680,
+     493020
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "045-AAA",
+    "files": [
+     {
+      "name": "045-AAA.mp3",
+      "secs": 11620.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     493020,
+     504600
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "046-AAA",
+    "files": [
+     {
+      "name": "046-AAA.mp3",
+      "secs": 11612.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     504600,
+     516300
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "047-AAA",
+    "files": [
+     {
+      "name": "047-AAA.mp3",
+      "secs": 11342.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\"",
+    "log": [
+     516300,
+     527700
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "048-AAA",
+    "files": [
+     {
+      "name": "048-AAA.mp3",
+      "secs": 9524.0
+     }
+    ],
+    "desc": "Air to Ground and Mission Commentary 10\" contains \"not made of green cheese, made of",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   }
+  ]
+ },
+ "Apollo 9": {
+  "item": "Apollo9",
+  "headers": 0,
+  "tapes": [
+   {
+    "tape": "065-AAA",
+    "files": [
+     {
+      "name": "065-AAA.mp3",
+      "secs": 11469.0
+     }
+    ],
+    "desc": "Mission Commentary 1-30 10\"",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     1,
+     30
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "066-AAA",
+    "files": [
+     {
+      "name": "066-AAA.mp3",
+      "secs": 11469.0
+     }
+    ],
+    "desc": "Mission Commentary 31-63 10\"",
+    "log": [
+     15240,
+     69420
+    ],
+    "mc": [
+     31,
+     63
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "067-AAA",
+    "files": [
+     {
+      "name": "067-AAA.mp3",
+      "secs": 11449.0
+     }
+    ],
+    "desc": "Mission Commentary 64-82 10\"",
+    "log": [
+     69420,
+     90180
+    ],
+    "mc": [
+     64,
+     82
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "068-AAA",
+    "files": [],
+    "desc": "Mission Commentary 83-100 10\"",
+    "log": [
+     100980,
+     103380
+    ],
+    "mc": [
+     83,
+     100
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "069-AAA",
+    "files": [],
+    "desc": "Mission Commentary 101-132 10\"",
+    "log": [
+     103380,
+     157260
+    ],
+    "mc": [
+     101,
+     132
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "070-AAA",
+    "files": [
+     {
+      "name": "070-AAA.mp3",
+      "secs": 11848.0
+     }
+    ],
+    "desc": "Mission Commentary 133-156 10\"",
+    "log": [
+     157260,
+     177900
+    ],
+    "mc": [
+     133,
+     156
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "071-AAA",
+    "files": [
+     {
+      "name": "071-AAA.mp3",
+      "secs": 11103.0
+     }
+    ],
+    "desc": "Mission Commentary 156-179 10\"",
+    "log": [
+     177900,
+     191520
+    ],
+    "mc": [
+     156,
+     179
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "072-AAA",
+    "files": [
+     {
+      "name": "072-AAA.mp3",
+      "secs": 10703.0
+     }
+    ],
+    "desc": "Mission Commentary 180-209 10\"",
+    "log": [
+     195060,
+     249480
+    ],
+    "mc": [
+     180,
+     209
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "073-AAA",
+    "files": [
+     {
+      "name": "073-AAA.mp3",
+      "secs": 10580.0
+     }
+    ],
+    "desc": "Mission Commentary 210-227 10\"",
+    "log": [
+     249480,
+     268500
+    ],
+    "mc": [
+     210,
+     227
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "074-AAA",
+    "files": [
+     {
+      "name": "074-AAA.mp3",
+      "secs": 11072.0
+     }
+    ],
+    "desc": "Mission Commentary 228-251 10\"",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     228,
+     251
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "075-AAA",
+    "files": [
+     {
+      "name": "075-AAA.mp3",
+      "secs": 11825.0
+     }
+    ],
+    "desc": "Mission Commentary 252-275 10\"",
+    "log": [
+     308160,
+     336660
+    ],
+    "mc": [
+     252,
+     275
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "076-AAA",
+    "files": [
+     {
+      "name": "076-AAA.mp3",
+      "secs": 11819.0
+     }
+    ],
+    "desc": "Mission Commentary 275-294 10\"",
+    "log": [
+     336660,
+     351900
+    ],
+    "mc": [
+     275,
+     294
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "077-AAA",
+    "files": [
+     {
+      "name": "077-AAA.mp3",
+      "secs": 8096.0
+     }
+    ],
+    "desc": "Mission Commentary 295-314 10\"",
+    "log": [
+     351960,
+     367140
+    ],
+    "mc": [
+     295,
+     314
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "078-AAA",
+    "files": [],
+    "desc": "Mission Commentary 315-347 10\"",
+    "log": [
+     368160,
+     430800
+    ],
+    "mc": [
+     315,
+     347
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "079-AAA",
+    "files": [
+     {
+      "name": "079-AAA.mp3",
+      "secs": 0.0
+     }
+    ],
+    "desc": "Mission Commentary 348-364 10\"",
+    "log": [
+     430800,
+     446400
+    ],
+    "mc": [
+     348,
+     364
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "080-AAA",
+    "files": [
+     {
+      "name": "080-AAA.mp3",
+      "secs": 3495.0
+     }
+    ],
+    "desc": "Mission Commentary 365-395 10\"",
+    "log": [
+     446400,
+     509880
+    ],
+    "mc": [
+     365,
+     395
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "081-AAA",
+    "files": [
+     {
+      "name": "081-AAA.mp3",
+      "secs": 11272.0
+     }
+    ],
+    "desc": "Mission Commentary 396-410 10\"",
+    "log": [
+     509880,
+     524820
+    ],
+    "mc": [
+     396,
+     410
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "082-AAA",
+    "files": [
+     {
+      "name": "082-AAA.mp3",
+      "secs": 8948.0
+     }
+    ],
+    "desc": "Mission Commentary 411-433 10\"",
+    "log": [
+     524880,
+     553860
+    ],
+    "mc": [
+     411,
+     433
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "083-AAA",
+    "files": [
+     {
+      "name": "083-AAA.mp3",
+      "secs": 11945.0
+     }
+    ],
+    "desc": "Mission Commentary 434-456 10\"",
+    "log": [
+     553860,
+     604920
+    ],
+    "mc": [
+     434,
+     456
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "084-AAA",
+    "files": [
+     {
+      "name": "084-AAA.mp3",
+      "secs": 11945.0
+     }
+    ],
+    "desc": "Mission Commentary 457-478 10\"",
+    "log": [
+     604920,
+     622080
+    ],
+    "mc": [
+     457,
+     478
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "085-AAA",
+    "files": [
+     {
+      "name": "085-AAA.mp3",
+      "secs": 11827.0
+     }
+    ],
+    "desc": "Mission Commentary 479-506 10\"",
+    "log": [
+     622080,
+     678900
+    ],
+    "mc": [
+     479,
+     506
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "086-AAA",
+    "files": [],
+    "desc": "Mission Commentary 507-522 10\"",
+    "log": [
+     678900,
+     692400
+    ],
+    "mc": [
+     507,
+     522
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "887-AAA",
+    "files": [],
+    "desc": "Mission Commentary 522-539 10\"",
+    "log": [
+     692400,
+     708720
+    ],
+    "mc": [
+     522,
+     539
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "088-AAA",
+    "files": [],
+    "desc": "Mission Commentary 540-589 10\"",
+    "log": [
+     708720,
+     765900
+    ],
+    "mc": [
+     540,
+     589
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "089-AAA",
+    "files": [],
+    "desc": "Mission Commentary 589 10\"",
+    "log": [
+     765900,
+     781320
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "090-AAA",
+    "files": [],
+    "desc": "Mission Commentary 590-605 10\"",
+    "log": [
+     781620,
+     799620
+    ],
+    "mc": [
+     590,
+     605
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "091-AAA",
+    "files": [],
+    "desc": "Mission Commentary 591-650 10\"",
+    "log": [
+     799620,
+     865740
+    ],
+    "mc": [
+     591,
+     650
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "092-AAA",
+    "files": [],
+    "desc": "Mission Commentary 650-657 10\"",
+    "log": [
+     865740,
+     null
+    ],
+    "mc": [
+     650,
+     657
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   }
+  ]
+ },
+ "Apollo 10": {
+  "item": "Apollo10",
+  "headers": 404,
+  "tapes": [
+   {
+    "tape": "094-AAA",
+    "files": [
+     {
+      "name": "094-AAA.mp3",
+      "secs": 11527.0
+     }
+    ],
+    "desc": "Historical Return of Lunar Module Air to Ground and PAO Commentary",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 21845
+   },
+   {
+    "tape": "910-AAC",
+    "files": [
+     {
+      "name": "910-AAC.mp3",
+      "secs": 8373.0
+     }
+    ],
+    "desc": "Mission Commentary contains launch",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 21845
+   },
+   {
+    "tape": "911-AAC",
+    "files": [
+     {
+      "name": "911-AAC.mp3",
+      "secs": 10933.0
+     }
+    ],
+    "desc": "Mission Commentary contains launch",
+    "log": [
+     null,
+     6960
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 21845
+   },
+   {
+    "tape": "095-AAA",
+    "files": [
+     {
+      "name": "095-AAA.mp3",
+      "secs": 11516.0
+     }
+    ],
+    "desc": "Historical Air to Ground and PAO Commentary",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 21845
+   },
+   {
+    "tape": "912-AAC",
+    "files": [
+     {
+      "name": "912-AAC.mp3",
+      "secs": 10933.0
+     }
+    ],
+    "desc": "Mission Commentary MC-41",
+    "log": [
+     6300,
+     19380
+    ],
+    "mc": [
+     41,
+     null
+    ],
+    "start": 21845,
+    "src": "between",
+    "end": 95400
+   },
+   {
+    "tape": "096-AAA",
+    "files": [],
+    "desc": "Historical Air to Ground and PAO Commentary",
+    "log": [
+     33600,
+     45720
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 95400
+   },
+   {
+    "tape": "097-AAA",
+    "files": [],
+    "desc": "Historical Air to Ground and PAO Commentary",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 95400
+   },
+   {
+    "tape": "913-AAC",
+    "files": [
+     {
+      "name": "913-AAC.mp3",
+      "secs": 11787.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     19380,
+     0
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 95400
+   },
+   {
+    "tape": "914-AAC",
+    "files": [
+     {
+      "name": "914-AAC.mp3",
+      "secs": 5969.0
+     }
+    ],
+    "desc": "Mission Commentary MC-98",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     98,
+     null
+    ],
+    "start": 95400,
+    "src": "transcript",
+    "end": 5863
+   },
+   {
+    "tape": "098-AAA",
+    "files": [],
+    "desc": "Historical Air to Ground and PAO Commentary",
+    "log": [
+     31200,
+     57060
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 5863
+   },
+   {
+    "tape": "915-AAC",
+    "files": [
+     {
+      "name": "915-AAC.mp3",
+      "secs": 11787.0
+     }
+    ],
+    "desc": "Mission Commentary MC-20",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     20,
+     null
+    ],
+    "start": 5863,
+    "src": "between",
+    "end": 164220
+   },
+   {
+    "tape": "916-AAC",
+    "files": [
+     {
+      "name": "916-AAC.mp3",
+      "secs": 11743.0
+     }
+    ],
+    "desc": "Mission Commentary MC-159",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     159,
+     null
+    ],
+    "start": 164220,
+    "src": "transcript",
+    "end": 177020
+   },
+   {
+    "tape": "917-AAC",
+    "files": [
+     {
+      "name": "917-AAC.mp3",
+      "secs": 11842.0
+     }
+    ],
+    "desc": "Mission Commentary MC-181",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     181,
+     null
+    ],
+    "start": 177020,
+    "src": "between",
+    "end": 189570
+   },
+   {
+    "tape": "918-AAC",
+    "files": [
+     {
+      "name": "918-AAC.mp3",
+      "secs": 11787.0
+     }
+    ],
+    "desc": "Mission Commentary MC-199",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     199,
+     null
+    ],
+    "start": 189570,
+    "src": "between",
+    "end": 398640
+   },
+   {
+    "tape": "919-AAC",
+    "files": [
+     {
+      "name": "919-AAC.mp3",
+      "secs": 6703.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 398640
+   },
+   {
+    "tape": "920-AAC",
+    "files": [
+     {
+      "name": "920-AAC.mp3",
+      "secs": 11390.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     215640,
+     261420
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 398640
+   },
+   {
+    "tape": "921-AAC",
+    "files": [
+     {
+      "name": "921-AAC.mp3",
+      "secs": 8116.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     261420,
+     271920
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 398640
+   },
+   {
+    "tape": "922-AAC",
+    "files": [
+     {
+      "name": "922-AAC.mp3",
+      "secs": 11370.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     271920,
+     286320
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 398640
+   },
+   {
+    "tape": "923-AAC",
+    "files": [
+     {
+      "name": "923-AAC.mp3",
+      "secs": 11370.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 398640
+   },
+   {
+    "tape": "924-AAC",
+    "files": [
+     {
+      "name": "924-AAC.mp3",
+      "secs": 11370.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     300060,
+     336060
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 398640
+   },
+   {
+    "tape": "925-AAC",
+    "files": [
+     {
+      "name": "925-AAC.mp3",
+      "secs": 11557.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     336060,
+     351900
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 398640
+   },
+   {
+    "tape": "926-AAC",
+    "files": [
+     {
+      "name": "926-AAC.mp3",
+      "secs": 11818.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     351900,
+     369360
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 398640
+   },
+   {
+    "tape": "927-AAC",
+    "files": [
+     {
+      "name": "927-AAC.mp3",
+      "secs": 11084.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     369360,
+     385020
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 398640
+   },
+   {
+    "tape": "928-AAC",
+    "files": [
+     {
+      "name": "928-AAC.mp3",
+      "secs": 8398.0
+     }
+    ],
+    "desc": "Mission Commentary MC-397",
+    "log": [
+     385020,
+     399300
+    ],
+    "mc": [
+     397,
+     null
+    ],
+    "start": 398640,
+    "src": "transcript",
+    "end": 429480
+   },
+   {
+    "tape": "929-AAC",
+    "files": [
+     {
+      "name": "929-AAC.mp3",
+      "secs": 11159.0
+     }
+    ],
+    "desc": "Mission Commentary MC-417",
+    "log": [
+     399300,
+     432000
+    ],
+    "mc": [
+     417,
+     null
+    ],
+    "start": 429480,
+    "src": "transcript",
+    "end": 476160
+   },
+   {
+    "tape": "848-AAC",
+    "files": [
+     {
+      "name": "848-AAC.mp3",
+      "secs": 11107.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     432000,
+     450420
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 476160
+   },
+   {
+    "tape": "849-AAC",
+    "files": [
+     {
+      "name": "849-AAC.mp3",
+      "secs": 11291.0
+     }
+    ],
+    "desc": "Mission Commentary MC-451",
+    "log": [
+     451920,
+     475800
+    ],
+    "mc": [
+     451,
+     null
+    ],
+    "start": 476160,
+    "src": "transcript",
+    "end": 496800
+   },
+   {
+    "tape": "850-AAC",
+    "files": [
+     {
+      "name": "850-AAC.mp3",
+      "secs": 3506.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     475800,
+     490020
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 496800
+   },
+   {
+    "tape": "851-AAC",
+    "files": [
+     {
+      "name": "851-AAC.mp3",
+      "secs": 11588.0
+     }
+    ],
+    "desc": "Mission Commentary MC-470",
+    "log": [
+     490020,
+     497460
+    ],
+    "mc": [
+     470,
+     null
+    ],
+    "start": 496800,
+    "src": "transcript",
+    "end": 669680
+   },
+   {
+    "tape": "852-AAC",
+    "files": [
+     {
+      "name": "852-AAC.mp3",
+      "secs": 11904.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     497460,
+     530760
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 669680
+   },
+   {
+    "tape": "855-AAC",
+    "files": [
+     {
+      "name": "855-AAC.mp3",
+      "secs": 11588.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     530760,
+     543540
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 669680
+   },
+   {
+    "tape": "853-AAC",
+    "files": [
+     {
+      "name": "853-AAC.mp3",
+      "secs": 11826.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     543540,
+     595860
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 669680
+   },
+   {
+    "tape": "856-AAC",
+    "files": [
+     {
+      "name": "856-AAC.mp3",
+      "secs": 11826.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     595860,
+     608400
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 669680
+   },
+   {
+    "tape": "857-AAC",
+    "files": [
+     {
+      "name": "857-AAC.mp3",
+      "secs": 11826.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     608400,
+     623640
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 669680
+   },
+   {
+    "tape": "859-AAC",
+    "files": [
+     {
+      "name": "859-AAC.mp3",
+      "secs": 4661.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     623640,
+     642420
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 669680
+   },
+   {
+    "tape": "858-AAC",
+    "files": [
+     {
+      "name": "858-AAC.mp3",
+      "secs": 11826.0
+     }
+    ],
+    "desc": "Mission Commentary MC-613",
+    "log": [
+     635220,
+     669960
+    ],
+    "mc": [
+     613,
+     null
+    ],
+    "start": 669680,
+    "src": "between",
+    "end": 673260
+   },
+   {
+    "tape": "862-AAC",
+    "files": [
+     {
+      "name": "862-AAC.mp3",
+      "secs": 3677.0
+     }
+    ],
+    "desc": "Mission Commentary MC-619",
+    "log": [
+     669960,
+     675360
+    ],
+    "mc": [
+     619,
+     null
+    ],
+    "start": 673260,
+    "src": "transcript",
+    "end": null
+   },
+   {
+    "tape": "860-AAC",
+    "files": [
+     {
+      "name": "860-AAC.mp3",
+      "secs": 11445.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     675360,
+     685260
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "861-AAC",
+    "files": [
+     {
+      "name": "861-AAC.mp3",
+      "secs": 9028.0
+     }
+    ],
+    "desc": "Mission Commentary thru splashdown",
+    "log": [
+     685260,
+     0
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   }
+  ]
+ },
+ "Apollo 11": {
+  "item": "Apollo11Audio",
+  "headers": 458,
+  "tapes": [
+   {
+    "tape": "155-AAA",
+    "files": [
+     {
+      "name": "155-AAA.mp3",
+      "secs": 11534.0
+     }
+    ],
+    "desc": "Mission Commentary 1-26 contains launch",
+    "log": [
+     null,
+     10320
+    ],
+    "mc": [
+     1,
+     26
+    ],
+    "start": -5400,
+    "src": "transcript",
+    "end": 10380
+   },
+   {
+    "tape": "156-AAA",
+    "files": [
+     {
+      "name": "156-AAA.mp3",
+      "secs": 10432.5
+     }
+    ],
+    "desc": "Mission Commentary 27-43",
+    "log": [
+     10380,
+     23100
+    ],
+    "mc": [
+     27,
+     43
+    ],
+    "start": 10380,
+    "src": "transcript",
+    "end": 23100
+   },
+   {
+    "tape": "157-AAA",
+    "files": [
+     {
+      "name": "157-AAA.mp3",
+      "secs": 11515.5
+     }
+    ],
+    "desc": "Mission Commentary 44-59",
+    "log": [
+     23100,
+     36960
+    ],
+    "mc": [
+     44,
+     59
+    ],
+    "start": 23100,
+    "src": "transcript",
+    "end": 37110
+   },
+   {
+    "tape": "158-AAA",
+    "files": [
+     {
+      "name": "158-AAA.mp3",
+      "secs": 11543.0
+     }
+    ],
+    "desc": "Mission Commentary 60-87",
+    "log": [
+     36960,
+     85860
+    ],
+    "mc": [
+     60,
+     87
+    ],
+    "start": 37110,
+    "src": "between",
+    "end": 86340
+   },
+   {
+    "tape": "159-AAA",
+    "files": [
+     {
+      "name": "159-AAA.mp3",
+      "secs": 11875.4
+     }
+    ],
+    "desc": "Mission Commentary 88-99",
+    "log": [
+     85860,
+     97680
+    ],
+    "mc": [
+     88,
+     99
+    ],
+    "start": 86340,
+    "src": "transcript",
+    "end": 97680
+   },
+   {
+    "tape": "160-AAA",
+    "files": [
+     {
+      "name": "160-AAA.mp3",
+      "secs": 11668.0
+     }
+    ],
+    "desc": "Mission Commentary 100-111",
+    "log": [
+     97680,
+     108840
+    ],
+    "mc": [
+     100,
+     111
+    ],
+    "start": 97680,
+    "src": "transcript",
+    "end": 108840
+   },
+   {
+    "tape": "161-AAA",
+    "files": [
+     {
+      "name": "161-AAA.mp3",
+      "secs": 11790.0
+     }
+    ],
+    "desc": "Mission Commentary 112-126",
+    "log": [
+     108840,
+     124560
+    ],
+    "mc": [
+     112,
+     126
+    ],
+    "start": 108840,
+    "src": "transcript",
+    "end": 124560
+   },
+   {
+    "tape": "162-AAA",
+    "files": [
+     {
+      "name": "162-AAA.mp3",
+      "secs": 11155.8
+     }
+    ],
+    "desc": "Mission Commentary 127-154",
+    "log": [
+     124560,
+     175740
+    ],
+    "mc": [
+     127,
+     154
+    ],
+    "start": 124560,
+    "src": "transcript",
+    "end": 175740
+   },
+   {
+    "tape": "163-AAA",
+    "files": [
+     {
+      "name": "163-AAA.mp3",
+      "secs": 10615.5
+     }
+    ],
+    "desc": "Mission Commentary 155-163",
+    "log": [
+     175740,
+     191100
+    ],
+    "mc": [
+     155,
+     163
+    ],
+    "start": 175740,
+    "src": "transcript",
+    "end": 186270
+   },
+   {
+    "tape": "164-AAA",
+    "files": [
+     {
+      "name": "164-AAA.mp3",
+      "secs": 11466.8
+     }
+    ],
+    "desc": "Mission Commentary 164-172",
+    "log": [
+     191100,
+     126000
+    ],
+    "mc": [
+     164,
+     172
+    ],
+    "start": 186270,
+    "src": "between",
+    "end": 198100
+   },
+   {
+    "tape": "165-AAA",
+    "files": [
+     {
+      "name": "165-AAA.mp3",
+      "secs": 9673.1
+     }
+    ],
+    "desc": "Mission Commentary 173-187",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     173,
+     187
+    ],
+    "start": 198100,
+    "src": "between",
+    "end": 208860
+   },
+   {
+    "tape": "166-AAA",
+    "files": [
+     {
+      "name": "166-AAA.mp3",
+      "secs": 11480.5
+     }
+    ],
+    "desc": "Mission Commentary 188-201 crew plays music. ..\"Who's on horns. ..Whats the music for. ..3rd",
+    "log": [
+     208860,
+     221940
+    ],
+    "mc": [
+     188,
+     201
+    ],
+    "start": 208860,
+    "src": "transcript",
+    "end": 221940
+   },
+   {
+    "tape": "167-AAA",
+    "files": [
+     {
+      "name": "167-AAA.mp3",
+      "secs": 11538.5
+     }
+    ],
+    "desc": "Mission Commentary 202-223",
+    "log": [
+     221940,
+     266100
+    ],
+    "mc": [
+     202,
+     223
+    ],
+    "start": 221940,
+    "src": "transcript",
+    "end": 266100
+   },
+   {
+    "tape": "168-AAA",
+    "files": [
+     {
+      "name": "168-AAA.mp3",
+      "secs": 11879.9
+     }
+    ],
+    "desc": "Mission Commentary 224-236",
+    "log": [
+     266100,
+     279240
+    ],
+    "mc": [
+     224,
+     236
+    ],
+    "start": 266100,
+    "src": "transcript",
+    "end": 279240
+   },
+   {
+    "tape": "169-AAA",
+    "files": [
+     {
+      "name": "169-AAA.mp3",
+      "secs": 11821.1
+     }
+    ],
+    "desc": "Mission Commentary 237-253",
+    "log": [
+     279240,
+     297000
+    ],
+    "mc": [
+     237,
+     253
+    ],
+    "start": 279240,
+    "src": "transcript",
+    "end": 297000
+   },
+   {
+    "tape": "170-AAA",
+    "files": [
+     {
+      "name": "170-AAA.mp3",
+      "secs": 8323.3
+     }
+    ],
+    "desc": "Mission Commentary 254-266",
+    "log": [
+     297000,
+     307380
+    ],
+    "mc": [
+     254,
+     266
+    ],
+    "start": 297000,
+    "src": "transcript",
+    "end": 307380
+   },
+   {
+    "tape": "171-AAA",
+    "files": [
+     {
+      "name": "171-AAA.mp3",
+      "secs": 11859.9
+     }
+    ],
+    "desc": "Mission Commentary 267-285",
+    "log": [
+     307380,
+     353760
+    ],
+    "mc": [
+     267,
+     285
+    ],
+    "start": 307380,
+    "src": "transcript",
+    "end": 353760
+   },
+   {
+    "tape": "172-AAA",
+    "files": [
+     {
+      "name": "172-AAA.mp3",
+      "secs": 10308.1
+     }
+    ],
+    "desc": "Mission Commentary 286-303 contains undocking and \"Eagle has wings\"\"fine lookin' flying",
+    "log": [
+     353760,
+     367920
+    ],
+    "mc": [
+     286,
+     303
+    ],
+    "start": 353760,
+    "src": "transcript",
+    "end": 367920
+   },
+   {
+    "tape": "173-AAA",
+    "files": [
+     {
+      "name": "173-AAA.mp3",
+      "secs": 11456.6
+     }
+    ],
+    "desc": "Mission Commentary 304-322",
+    "log": [
+     367920,
+     382620
+    ],
+    "mc": [
+     304,
+     322
+    ],
+    "start": 367920,
+    "src": "transcript",
+    "end": 382500
+   },
+   {
+    "tape": "174-AAA",
+    "files": [
+     {
+      "name": "174-AAA.mp3",
+      "secs": 11176.0
+     }
+    ],
+    "desc": "Mission Commentary 323-339 contains beginning of EVA",
+    "log": [
+     382620,
+     393660
+    ],
+    "mc": [
+     323,
+     339
+    ],
+    "start": 382500,
+    "src": "transcript",
+    "end": 398040
+   },
+   {
+    "tape": "175-AAA",
+    "files": [
+     {
+      "name": "175-AAA.mp3",
+      "secs": 8077.6
+     }
+    ],
+    "desc": "Mission Commentary contains \"I want to back up and partially close the hatch...\" also",
+    "log": [
+     393660,
+     401820
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 398040
+   },
+   {
+    "tape": "176-AAA",
+    "files": [
+     {
+      "name": "176-AAA.mp3",
+      "secs": 6813.2
+     }
+    ],
+    "desc": "Mission Commentary 352-381",
+    "log": [
+     401820,
+     408660
+    ],
+    "mc": [
+     352,
+     381
+    ],
+    "start": 398040,
+    "src": "transcript",
+    "end": 409515
+   },
+   {
+    "tape": "177-AAA",
+    "files": [
+     {
+      "name": "177-AAA.mp3",
+      "secs": 9904.7
+     }
+    ],
+    "desc": "Mission Commentary 381-401",
+    "log": [
+     408660,
+     443100
+    ],
+    "mc": [
+     381,
+     401
+    ],
+    "start": 409515,
+    "src": "between",
+    "end": 442720
+   },
+   {
+    "tape": "178-AAA",
+    "files": [
+     {
+      "name": "178-AAA.mp3",
+      "secs": 11480.9
+     }
+    ],
+    "desc": "Mission Commentary 402-418",
+    "log": [
+     443100,
+     456900
+    ],
+    "mc": [
+     402,
+     418
+    ],
+    "start": 442720,
+    "src": "transcript",
+    "end": 457140
+   },
+   {
+    "tape": "179-AAA",
+    "files": [
+     {
+      "name": "179-AAA.mp3",
+      "secs": 11251.2
+     }
+    ],
+    "desc": "Mission Commentary 419-433",
+    "log": [
+     456900,
+     477480
+    ],
+    "mc": [
+     419,
+     433
+    ],
+    "start": 457140,
+    "src": "transcript",
+    "end": 479070
+   },
+   {
+    "tape": "180-AAA",
+    "files": [
+     {
+      "name": "180-AAA.mp3",
+      "secs": 7778.8
+     }
+    ],
+    "desc": "Mission Commentary 434-444",
+    "log": [
+     477480,
+     487920
+    ],
+    "mc": [
+     434,
+     444
+    ],
+    "start": 479070,
+    "src": "between",
+    "end": 488760
+   },
+   {
+    "tape": "181-AAA",
+    "files": [
+     {
+      "name": "181-AAA.mp3",
+      "secs": 11637.2
+     }
+    ],
+    "desc": "Mission Commentary 445-470",
+    "log": [
+     487920,
+     536340
+    ],
+    "mc": [
+     445,
+     470
+    ],
+    "start": 488760,
+    "src": "transcript",
+    "end": 535740
+   },
+   {
+    "tape": "182-AAA",
+    "files": [
+     {
+      "name": "182-AAA.mp3",
+      "secs": 8817.3
+     }
+    ],
+    "desc": "Mission Commentary 470-476",
+    "log": [
+     536340,
+     545220
+    ],
+    "mc": [
+     470,
+     476
+    ],
+    "start": 535740,
+    "src": "transcript",
+    "end": 545100
+   },
+   {
+    "tape": "183-AAA",
+    "files": [
+     {
+      "name": "183-AAA.mp3",
+      "secs": 11269.6
+     }
+    ],
+    "desc": "Mission Commentary 477-492",
+    "log": [
+     545220,
+     563640
+    ],
+    "mc": [
+     477,
+     492
+    ],
+    "start": 545100,
+    "src": "transcript",
+    "end": 564900
+   },
+   {
+    "tape": "184-AAA",
+    "files": [
+     {
+      "name": "184-AAA.mp3",
+      "secs": 9566.8
+     }
+    ],
+    "desc": "Mission Commentary 493-513",
+    "log": [
+     563640,
+     622800
+    ],
+    "mc": [
+     493,
+     513
+    ],
+    "start": 564900,
+    "src": "transcript",
+    "end": 622860
+   },
+   {
+    "tape": "185-AAA",
+    "files": [
+     {
+      "name": "185-AAA.mp3",
+      "secs": 11128.6
+     }
+    ],
+    "desc": "Mission Commentary 514-525",
+    "log": [
+     622800,
+     637920
+    ],
+    "mc": [
+     514,
+     525
+    ],
+    "start": 622860,
+    "src": "transcript",
+    "end": 638220
+   },
+   {
+    "tape": "186-AAA",
+    "files": [
+     {
+      "name": "186-AAA.mp3",
+      "secs": 7340.4
+     }
+    ],
+    "desc": "Mission Commentary 526-534",
+    "log": [
+     637920,
+     647400
+    ],
+    "mc": [
+     526,
+     534
+    ],
+    "start": 638220,
+    "src": "transcript",
+    "end": 649500
+   },
+   {
+    "tape": "187-AAA",
+    "files": [
+     {
+      "name": "187-AAA.mp3",
+      "secs": 10012.9
+     }
+    ],
+    "desc": "Mission Commentary 535-550",
+    "log": [
+     647400,
+     684660
+    ],
+    "mc": [
+     535,
+     550
+    ],
+    "start": 649500,
+    "src": "transcript",
+    "end": 684720
+   },
+   {
+    "tape": "188-AAA",
+    "files": [
+     {
+      "name": "188-AAA.mp3",
+      "secs": 11488.5
+     }
+    ],
+    "desc": "Mission Commentary 551-561",
+    "log": [
+     684660,
+     696180
+    ],
+    "mc": [
+     551,
+     561
+    ],
+    "start": 684720,
+    "src": "transcript",
+    "end": 695880
+   }
+  ]
+ },
+ "Apollo 12": {
+  "item": "Apollo12Audio",
+  "headers": 0,
+  "tapes": [
+   {
+    "tape": "358-AAA",
+    "files": [
+     {
+      "name": "358-AAA.mp3",
+      "secs": 11556.5
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "359-AAA",
+    "files": [
+     {
+      "name": "359-AAA.mp3",
+      "secs": 11674.1
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     6480,
+     20580
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "360-AAA",
+    "files": [
+     {
+      "name": "360-AAA.mp3",
+      "secs": 11703.5
+     }
+    ],
+    "desc": "Mission Commentary 41-61",
+    "log": [
+     20580,
+     33600
+    ],
+    "mc": [
+     41,
+     61
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "361-AAA",
+    "files": [
+     {
+      "name": "361-AAA.mp3",
+      "secs": 10994.1
+     }
+    ],
+    "desc": "Mission Commentary 62-91",
+    "log": [
+     33600,
+     102000
+    ],
+    "mc": [
+     62,
+     91
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "362-AAA",
+    "files": [
+     {
+      "name": "362-AAA.mp3",
+      "secs": 11578.5
+     }
+    ],
+    "desc": "Mission Commentary 91-106",
+    "log": [
+     102000,
+     115800
+    ],
+    "mc": [
+     91,
+     106
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "363-AAA",
+    "files": [],
+    "desc": "Mission Commentary 107-137",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     107,
+     137
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "364-AAA",
+    "files": [
+     {
+      "name": "364-AAA.mp3",
+      "secs": 11473.8
+     }
+    ],
+    "desc": "Mission Commentary 136-169",
+    "log": [
+     192660,
+     230400
+    ],
+    "mc": [
+     136,
+     169
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "365-AAA",
+    "files": [
+     {
+      "name": "365-AAA.mp3",
+      "secs": 11652.0
+     }
+    ],
+    "desc": "Mission Commentary 169-194",
+    "log": [
+     230400,
+     285660
+    ],
+    "mc": [
+     169,
+     194
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "366-AAA",
+    "files": [
+     {
+      "name": "366-AAA.mp3",
+      "secs": 10696.4
+     }
+    ],
+    "desc": "Mission Commentary 195-207",
+    "log": [
+     285660,
+     295260
+    ],
+    "mc": [
+     195,
+     207
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "367-AAA",
+    "files": [
+     {
+      "name": "367-AAA.mp3",
+      "secs": 11707.2
+     }
+    ],
+    "desc": "Mission Commentary 207-221",
+    "log": [
+     295260,
+     312840
+    ],
+    "mc": [
+     207,
+     221
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "368-AAA",
+    "files": [
+     {
+      "name": "368-AAA.mp3",
+      "secs": 10569.6
+     }
+    ],
+    "desc": "Mission Commentary 222-237",
+    "log": [
+     312840,
+     328320
+    ],
+    "mc": [
+     222,
+     237
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "369-AAA",
+    "files": [
+     {
+      "name": "369-AAA.mp3",
+      "secs": 11291.8
+     }
+    ],
+    "desc": "Mission Commentary 238-247",
+    "log": [
+     328320,
+     347580
+    ],
+    "mc": [
+     238,
+     247
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "370-AAA",
+    "files": [
+     {
+      "name": "370-AAA.mp3",
+      "secs": 11732.9
+     }
+    ],
+    "desc": "Mission Commentary 248-254",
+    "log": [
+     347580,
+     364200
+    ],
+    "mc": [
+     248,
+     254
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "371-AAA",
+    "files": [
+     {
+      "name": "371-AAA.mp3",
+      "secs": 11657.6
+     }
+    ],
+    "desc": "Mission Commentary 255-270",
+    "log": [
+     364200,
+     383820
+    ],
+    "mc": [
+     255,
+     270
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "372-AAA",
+    "files": [
+     {
+      "name": "372-AAA.mp3",
+      "secs": 11626.3
+     }
+    ],
+    "desc": "Mission Commentary 271-287 lunar descent/PDI at 110:20:38",
+    "log": [
+     383820,
+     400260
+    ],
+    "mc": [
+     271,
+     287
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "373-AAA",
+    "files": [
+     {
+      "name": "373-AAA.mp3",
+      "secs": 11676.2
+     }
+    ],
+    "desc": "Mission Commentary 288-305",
+    "log": [
+     400260,
+     414180
+    ],
+    "mc": [
+     288,
+     305
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "374-AAA",
+    "files": [
+     {
+      "name": "374-AAA.mp3",
+      "secs": 11184.8
+     }
+    ],
+    "desc": "Mission Commentary 306-325 EVA-1 tape lof 2",
+    "log": [
+     414180,
+     425340
+    ],
+    "mc": [
+     306,
+     325
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "375-AAA",
+    "files": [
+     {
+      "name": "375-AAA.mp3",
+      "secs": 11016.6
+     }
+    ],
+    "desc": "Mission Commentary 326-341 EVA-1 tape 2of2",
+    "log": [
+     425340,
+     438060
+    ],
+    "mc": [
+     326,
+     341
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "376-AAA",
+    "files": [
+     {
+      "name": "376-AAA.mp3",
+      "secs": 11510.5
+     }
+    ],
+    "desc": "Mission Commentary 342-348",
+    "log": [
+     438060,
+     452760
+    ],
+    "mc": [
+     342,
+     348
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "377-AAA",
+    "files": [
+     {
+      "name": "377-AAA.mp3",
+      "secs": 11657.6
+     }
+    ],
+    "desc": "Mission Commentary 349-361",
+    "log": [
+     452760,
+     466980
+    ],
+    "mc": [
+     349,
+     361
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "378-AAA",
+    "files": [
+     {
+      "name": "378-AAA.mp3",
+      "secs": 11407.6
+     }
+    ],
+    "desc": "Mission Commentary 362-388 EVA-1 Roll lof 2",
+    "log": [
+     466980,
+     478500
+    ],
+    "mc": [
+     362,
+     388
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "382-AAA",
+    "files": [
+     {
+      "name": "382-AAA.mp3",
+      "secs": 11438.9
+     }
+    ],
+    "desc": "Mission Commentary 454-470",
+    "log": [
+     517200,
+     533700
+    ],
+    "mc": [
+     454,
+     470
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "383-AAA",
+    "files": [
+     {
+      "name": "383-AAA.mp3",
+      "secs": 11587.7
+     }
+    ],
+    "desc": "Mission Commentary 471-488",
+    "log": [
+     533700,
+     568560
+    ],
+    "mc": [
+     471,
+     488
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "384-AAA",
+    "files": [
+     {
+      "name": "384-AAA.mp3",
+      "secs": 10951.8
+     }
+    ],
+    "desc": "Mission Commentary 489-503",
+    "log": [
+     568560,
+     587340
+    ],
+    "mc": [
+     489,
+     503
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "385-AAA",
+    "files": [
+     {
+      "name": "385-AAA.mp3",
+      "secs": 11527.1
+     }
+    ],
+    "desc": "Mission Commentary 503-515",
+    "log": [
+     587340,
+     604320
+    ],
+    "mc": [
+     503,
+     515
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "386-AAA",
+    "files": [
+     {
+      "name": "386-AAA.mp3",
+      "secs": 10100.9
+     }
+    ],
+    "desc": "Mission Commentary 516-526",
+    "log": [
+     604320,
+     619860
+    ],
+    "mc": [
+     516,
+     526
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "387-AAA",
+    "files": [
+     {
+      "name": "387-AAA.mp3",
+      "secs": 11494.0
+     }
+    ],
+    "desc": "Mission Commentary 527-548",
+    "log": [
+     619860,
+     675060
+    ],
+    "mc": [
+     527,
+     548
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "388-AAA",
+    "files": [
+     {
+      "name": "388-AAA.mp3",
+      "secs": 11269.8
+     }
+    ],
+    "desc": "Mission Commentary 548-560",
+    "log": [
+     675060,
+     686760
+    ],
+    "mc": [
+     548,
+     560
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "389-AAA",
+    "files": [
+     {
+      "name": "389-AAA.mp3",
+      "secs": 10689.0
+     }
+    ],
+    "desc": "Mission Commentary 561-576",
+    "log": [
+     686760,
+     700260
+    ],
+    "mc": [
+     561,
+     576
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "390-AAA",
+    "files": [
+     {
+      "name": "390-AAA.mp3",
+      "secs": 11416.7
+     }
+    ],
+    "desc": "Mission Commentary 577-599",
+    "log": [
+     700260,
+     720240
+    ],
+    "mc": [
+     577,
+     599
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "391-AAA",
+    "files": [
+     {
+      "name": "391-AAA.mp3",
+      "secs": 11416.7
+     }
+    ],
+    "desc": "Mission Commentary 600-614",
+    "log": [
+     720240,
+     758520
+    ],
+    "mc": [
+     600,
+     614
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "392-AAA",
+    "files": [
+     {
+      "name": "392-AAA.mp3",
+      "secs": 11416.7
+     }
+    ],
+    "desc": "Mission Commentary 614-624",
+    "log": [
+     758520,
+     769740
+    ],
+    "mc": [
+     614,
+     624
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "393-AAA",
+    "files": [
+     {
+      "name": "393-AAA.mp3",
+      "secs": 11662.4
+     }
+    ],
+    "desc": "Mission Commentary 625-636",
+    "log": [
+     769740,
+     774000
+    ],
+    "mc": [
+     625,
+     636
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "394-AAA",
+    "files": [
+     {
+      "name": "394-AAA.mp3",
+      "secs": 11614.1
+     }
+    ],
+    "desc": "Mission Commentary 637-653",
+    "log": [
+     774000,
+     793200
+    ],
+    "mc": [
+     637,
+     653
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "395-AAA",
+    "files": [
+     {
+      "name": "395-AAA.mp3",
+      "secs": 11612.3
+     }
+    ],
+    "desc": "Mission Commentary 654-662",
+    "log": [
+     793200,
+     804900
+    ],
+    "mc": [
+     654,
+     662
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "396-AAA",
+    "files": [
+     {
+      "name": "396-AAA.mp3",
+      "secs": 11674.1
+     }
+    ],
+    "desc": "Mission Commentary 663-690",
+    "log": [
+     804900,
+     847140
+    ],
+    "mc": [
+     663,
+     690
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "397-AAA",
+    "files": [
+     {
+      "name": "397-AAA.mp3",
+      "secs": 11762.3
+     }
+    ],
+    "desc": "Mission Commentary 691-705",
+    "log": [
+     847140,
+     858720
+    ],
+    "mc": [
+     691,
+     705
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "398-AAA",
+    "files": [
+     {
+      "name": "398-AAA.mp3",
+      "secs": 11703.5
+     }
+    ],
+    "desc": "Mission Commentary 706-723",
+    "log": [
+     858720,
+     870360
+    ],
+    "mc": [
+     706,
+     723
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "399-AAA",
+    "files": [
+     {
+      "name": "399-AAA.mp3",
+      "secs": 11310.0
+     }
+    ],
+    "desc": "Mission Commentary 724-EOM contains President Nixon's Phone Call",
+    "log": [
+     870360,
+     null
+    ],
+    "mc": [
+     724,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   },
+   {
+    "tape": "400-AAA",
+    "files": [
+     {
+      "name": "400-AAA.mp3",
+      "secs": 5617.6
+     }
+    ],
+    "desc": "Mission Commentary through President Nixon's Phone Call",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": null
+   }
+  ]
+ },
+ "Apollo 14": {
+  "item": "Apollo14",
+  "headers": 418,
+  "tapes": [
+   {
+    "tape": "441-AAA",
+    "files": [
+     {
+      "name": "441-AAA.mp3",
+      "secs": 11691.0
+     }
+    ],
+    "desc": "Mission Commentary 1-43",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     1,
+     43
+    ],
+    "start": null,
+    "src": null,
+    "end": 12684
+   },
+   {
+    "tape": "442-AAA",
+    "files": [
+     {
+      "name": "442-AAA.mp3",
+      "secs": 11691.0
+     }
+    ],
+    "desc": "Mission Commentary 44-62",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     44,
+     62
+    ],
+    "start": 12684,
+    "src": "between",
+    "end": 26698
+   },
+   {
+    "tape": "443-AAA",
+    "files": [
+     {
+      "name": "443-AAA.mp3",
+      "secs": 11691.0
+     }
+    ],
+    "desc": "Mission Commentary 63-68",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     63,
+     68
+    ],
+    "start": 26698,
+    "src": "transcript",
+    "end": 38278
+   },
+   {
+    "tape": "444-AAA",
+    "files": [
+     {
+      "name": "444-AAA.mp3",
+      "secs": 11400.0
+     }
+    ],
+    "desc": "Mission Commentary 69-81",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     69,
+     81
+    ],
+    "start": 38278,
+    "src": "transcript",
+    "end": 49498
+   },
+   {
+    "tape": "445-AAA",
+    "files": [
+     {
+      "name": "445-AAA.mp3",
+      "secs": 11582.0
+     }
+    ],
+    "desc": "Mission Commentary 82-102",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     82,
+     102
+    ],
+    "start": 49498,
+    "src": "transcript",
+    "end": 95573
+   },
+   {
+    "tape": "446-AAA",
+    "files": [
+     {
+      "name": "446-AAA.mp3",
+      "secs": 11563.0
+     }
+    ],
+    "desc": "Mission Commentary 103-111",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     103,
+     111
+    ],
+    "start": 95573,
+    "src": "between",
+    "end": 107408
+   },
+   {
+    "tape": "447-AAA",
+    "files": [
+     {
+      "name": "447-AAA.mp3",
+      "secs": 11452.0
+     }
+    ],
+    "desc": "Mission Commentary 112-117",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     112,
+     117
+    ],
+    "start": 107408,
+    "src": "between",
+    "end": 117046
+   },
+   {
+    "tape": "448-AAA",
+    "files": [
+     {
+      "name": "448-AAA.mp3",
+      "secs": 11361.0
+     }
+    ],
+    "desc": "Mission Commentary 118-127",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     118,
+     127
+    ],
+    "start": 117046,
+    "src": "between",
+    "end": 130918
+   },
+   {
+    "tape": "449-AAA",
+    "files": [
+     {
+      "name": "449-AAA.mp3",
+      "secs": 11174.0
+     }
+    ],
+    "desc": "Mission Commentary 128-137",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     128,
+     137
+    ],
+    "start": 130918,
+    "src": "transcript",
+    "end": 141960
+   },
+   {
+    "tape": "450-AAA",
+    "files": [
+     {
+      "name": "450-AAA.mp3",
+      "secs": 11764.0
+     }
+    ],
+    "desc": "Mission Commentary 138-153",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     138,
+     153
+    ],
+    "start": 141960,
+    "src": "transcript",
+    "end": 157470
+   },
+   {
+    "tape": "451-AAA",
+    "files": [
+     {
+      "name": "451-AAA.mp3",
+      "secs": 11764.0
+     }
+    ],
+    "desc": "Mission Commentary 154-169",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     154,
+     169
+    ],
+    "start": 157470,
+    "src": "between",
+    "end": 193920
+   },
+   {
+    "tape": "452-AAA",
+    "files": [
+     {
+      "name": "452-AAA.mp3",
+      "secs": 11764.0
+     }
+    ],
+    "desc": "Mission Commentary 170-177",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     170,
+     177
+    ],
+    "start": 193920,
+    "src": "transcript",
+    "end": 207900
+   },
+   {
+    "tape": "453-AAA",
+    "files": [
+     {
+      "name": "453-AAA.mp3",
+      "secs": 11939.0
+     }
+    ],
+    "desc": "Mission Commentary 178-194",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     178,
+     194
+    ],
+    "start": 207900,
+    "src": "between",
+    "end": 219600
+   },
+   {
+    "tape": "454-AAA",
+    "files": [
+     {
+      "name": "454-AAA.mp3",
+      "secs": 11939.0
+     }
+    ],
+    "desc": "Mission Commentary 195-205",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     195,
+     205
+    ],
+    "start": 219600,
+    "src": "transcript",
+    "end": 231060
+   },
+   {
+    "tape": "455-AAA",
+    "files": [
+     {
+      "name": "455-AAA.mp3",
+      "secs": 11939.0
+     }
+    ],
+    "desc": "Mission Commentary 206-215",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     206,
+     215
+    ],
+    "start": 231060,
+    "src": "transcript",
+    "end": 242220
+   },
+   {
+    "tape": "456-AAA",
+    "files": [
+     {
+      "name": "456-AAA.mp3",
+      "secs": 11838.0
+     }
+    ],
+    "desc": "Mission Commentary 216-228",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     216,
+     228
+    ],
+    "start": 242220,
+    "src": "between",
+    "end": 273841
+   },
+   {
+    "tape": "457-AAA",
+    "files": [
+     {
+      "name": "457-AAA.mp3",
+      "secs": 11838.0
+     }
+    ],
+    "desc": "Mission Commentary 229-238",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     229,
+     238
+    ],
+    "start": 273841,
+    "src": "transcript",
+    "end": 287160
+   },
+   {
+    "tape": "458-AAA",
+    "files": [
+     {
+      "name": "458-AAA.mp3",
+      "secs": 11838.0
+     }
+    ],
+    "desc": "Mission Commentary 239-243",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     239,
+     243
+    ],
+    "start": 287160,
+    "src": "transcript",
+    "end": 298110
+   },
+   {
+    "tape": "459-AAA",
+    "files": [
+     {
+      "name": "459-AAA.mp3",
+      "secs": 11771.0
+     }
+    ],
+    "desc": "Mission Commentary 244-255",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     244,
+     255
+    ],
+    "start": 298110,
+    "src": "between",
+    "end": 312600
+   },
+   {
+    "tape": "460-AAA",
+    "files": [
+     {
+      "name": "460-AAA.mp3",
+      "secs": 11771.0
+     }
+    ],
+    "desc": "Mission Commentary 256-267",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     256,
+     267
+    ],
+    "start": 312600,
+    "src": "transcript",
+    "end": 329280
+   },
+   {
+    "tape": "461-AAA",
+    "files": [
+     {
+      "name": "461-AAA.mp3",
+      "secs": 11771.0
+     }
+    ],
+    "desc": "Mission Commentary 268-277",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     268,
+     277
+    ],
+    "start": 329280,
+    "src": "between",
+    "end": 350940
+   },
+   {
+    "tape": "462-AAA",
+    "files": [
+     {
+      "name": "462-AAA.mp3",
+      "secs": 11872.0
+     }
+    ],
+    "desc": "Mission Commentary 278-290",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     278,
+     290
+    ],
+    "start": 350940,
+    "src": "transcript",
+    "end": 370510
+   },
+   {
+    "tape": "463-AAA",
+    "files": [
+     {
+      "name": "463-AAA.mp3",
+      "secs": 11872.0
+     }
+    ],
+    "desc": "Mission Commentary 291-304",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     291,
+     304
+    ],
+    "start": 370510,
+    "src": "between",
+    "end": 387570
+   },
+   {
+    "tape": "464-AAA",
+    "files": [
+     {
+      "name": "464-AAA.mp3",
+      "secs": 11872.0
+     }
+    ],
+    "desc": "Mission Commentary 305-321 Touchdown",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     305,
+     321
+    ],
+    "start": 387570,
+    "src": "between",
+    "end": 401700
+   },
+   {
+    "tape": "465-AAA",
+    "files": [
+     {
+      "name": "465-AAA.mp3",
+      "secs": 11717.0
+     }
+    ],
+    "desc": "Mission Commentary 322-338",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     322,
+     338
+    ],
+    "start": 401700,
+    "src": "transcript",
+    "end": 414480
+   },
+   {
+    "tape": "466-AAA",
+    "files": [
+     {
+      "name": "466-AAA.mp3",
+      "secs": 11694.0
+     }
+    ],
+    "desc": "Mission Commentary 339-376",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     339,
+     376
+    ],
+    "start": 414480,
+    "src": "transcript",
+    "end": 425820
+   },
+   {
+    "tape": "461-AAA",
+    "files": [
+     {
+      "name": "461-AAA.mp3",
+      "secs": 11771.0
+     }
+    ],
+    "desc": "Mission Commentary 377-394",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     377,
+     394
+    ],
+    "start": 425820,
+    "src": "transcript",
+    "end": 438090
+   },
+   {
+    "tape": "468-AAA",
+    "files": [
+     {
+      "name": "468-AAA.mp3",
+      "secs": 11680.0
+     }
+    ],
+    "desc": "Mission Commentary 395-399",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     395,
+     399
+    ],
+    "start": 438090,
+    "src": "between",
+    "end": 452130
+   },
+   {
+    "tape": "469-AAA",
+    "files": [
+     {
+      "name": "469-AAA.mp3",
+      "secs": 11680.0
+     }
+    ],
+    "desc": "Mission Commentary 400-401",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     400,
+     401
+    ],
+    "start": 452130,
+    "src": "between",
+    "end": 466020
+   },
+   {
+    "tape": "470-AAA",
+    "files": [
+     {
+      "name": "470-AAA.mp3",
+      "secs": 11671.0
+     }
+    ],
+    "desc": "Mission Commentary 402-404",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     402,
+     404
+    ],
+    "start": 466020,
+    "src": "transcript",
+    "end": 473040
+   },
+   {
+    "tape": "471-AAA",
+    "files": [
+     {
+      "name": "471-AAA.mp3",
+      "secs": 12341.0
+     }
+    ],
+    "desc": "Mission Commentary 405-436 EVA-2",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     405,
+     436
+    ],
+    "start": 473040,
+    "src": "transcript",
+    "end": 485340
+   },
+   {
+    "tape": "472-AAA",
+    "files": [
+     {
+      "name": "472-AAA.mp3",
+      "secs": 12341.0
+     }
+    ],
+    "desc": "Mission Commentary 437-456 EVA-2 contains Shepards golf playing at \u00a9135:45 SET/448-459",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     437,
+     456
+    ],
+    "start": 485340,
+    "src": "transcript",
+    "end": 496200
+   },
+   {
+    "tape": "473-AAA",
+    "files": [
+     {
+      "name": "473-AAA.mp3",
+      "secs": 12341.0
+     }
+    ],
+    "desc": "Mission Commentary 457-464 EVA-2",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     457,
+     464
+    ],
+    "start": 496200,
+    "src": "transcript",
+    "end": 511380
+   },
+   {
+    "tape": "474-AAA",
+    "files": [
+     {
+      "name": "474-AAA.mp3",
+      "secs": 11704.0
+     }
+    ],
+    "desc": "Mission Commentary 465-478",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     465,
+     478
+    ],
+    "start": 511380,
+    "src": "transcript",
+    "end": 528220
+   },
+   {
+    "tape": "475-AAA",
+    "files": [
+     {
+      "name": "475-AAA.mp3",
+      "secs": 11704.0
+     }
+    ],
+    "desc": "Mission Commentary 479-487",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     479,
+     487
+    ],
+    "start": 528220,
+    "src": "between",
+    "end": 542640
+   },
+   {
+    "tape": "476-AAA",
+    "files": [
+     {
+      "name": "476-AAA.mp3",
+      "secs": 11704.0
+     }
+    ],
+    "desc": "Mission Commentary 488-501",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     488,
+     501
+    ],
+    "start": 542640,
+    "src": "transcript",
+    "end": 589380
+   },
+   {
+    "tape": "477-AAA",
+    "files": [
+     {
+      "name": "477-AAA.mp3",
+      "secs": 11754.0
+     }
+    ],
+    "desc": "Mission Commentary 502-512",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     502,
+     512
+    ],
+    "start": 589380,
+    "src": "transcript",
+    "end": 600900
+   },
+   {
+    "tape": "478-AAA",
+    "files": [
+     {
+      "name": "478-AAA.mp3",
+      "secs": 11754.0
+     }
+    ],
+    "desc": "Mission Commentary 513-520",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     513,
+     520
+    ],
+    "start": 600900,
+    "src": "transcript",
+    "end": 612240
+   },
+   {
+    "tape": "479-AAA",
+    "files": [
+     {
+      "name": "479-AAA.mp3",
+      "secs": 11754.0
+     }
+    ],
+    "desc": "Mission Commentary 521-528",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     521,
+     528
+    ],
+    "start": 612240,
+    "src": "transcript",
+    "end": 624060
+   },
+   {
+    "tape": "480-AAA",
+    "files": [
+     {
+      "name": "480-AAA.mp3",
+      "secs": 11915.0
+     }
+    ],
+    "desc": "Mission Commentary 529-534",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     529,
+     534
+    ],
+    "start": 624060,
+    "src": "transcript",
+    "end": 637440
+   },
+   {
+    "tape": "481-AAA",
+    "files": [
+     {
+      "name": "481-AAA.mp3",
+      "secs": 11975.0
+     }
+    ],
+    "desc": "Mission Commentary 534-554",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     534,
+     554
+    ],
+    "start": 637440,
+    "src": "transcript",
+    "end": 679860
+   },
+   {
+    "tape": "482-AAA",
+    "files": [
+     {
+      "name": "482-AAA.mp3",
+      "secs": 11977.0
+     }
+    ],
+    "desc": "Mission Commentary 555-563",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     555,
+     563
+    ],
+    "start": 679860,
+    "src": "transcript",
+    "end": 691440
+   },
+   {
+    "tape": "483-AAA",
+    "files": [
+     {
+      "name": "483-AAA.mp3",
+      "secs": 11604.0
+     }
+    ],
+    "desc": "Mission Commentary 564-575",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     564,
+     575
+    ],
+    "start": 691440,
+    "src": "transcript",
+    "end": 706320
+   },
+   {
+    "tape": "484-AAA",
+    "files": [
+     {
+      "name": "484-AAA.mp3",
+      "secs": 11604.0
+     }
+    ],
+    "desc": "Mission Commentary 576-578",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     576,
+     578
+    ],
+    "start": 706320,
+    "src": "transcript",
+    "end": 714900
+   },
+   {
+    "tape": "485-AAA",
+    "files": [
+     {
+      "name": "485-AAA.mp3",
+      "secs": 11604.0
+     }
+    ],
+    "desc": "Mission Commentary 579-591",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     579,
+     591
+    ],
+    "start": 714900,
+    "src": "transcript",
+    "end": 755010
+   },
+   {
+    "tape": "486-AAA",
+    "files": [
+     {
+      "name": "486-AAA.mp3",
+      "secs": 11843.0
+     }
+    ],
+    "desc": "Mission Commentary 592-599",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     592,
+     599
+    ],
+    "start": 755010,
+    "src": "between",
+    "end": 766320
+   },
+   {
+    "tape": "481-AAA",
+    "files": [
+     {
+      "name": "481-AAA.mp3",
+      "secs": 11975.0
+     }
+    ],
+    "desc": "Mission Commentary 600-606",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     600,
+     606
+    ],
+    "start": 766320,
+    "src": "transcript",
+    "end": 777840
+   },
+   {
+    "tape": "488-AAA",
+    "files": [
+     {
+      "name": "488-AAA.mp3",
+      "secs": 7680.0
+     }
+    ],
+    "desc": "Mission Commentary 607-EOM",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     607,
+     null
+    ],
+    "start": 777840,
+    "src": "transcript",
+    "end": null
+   }
+  ]
+ },
+ "Apollo 15": {
+  "item": "Apollo15",
+  "headers": 546,
+  "tapes": [
+   {
+    "tape": "540-AAA",
+    "files": [
+     {
+      "name": "540-AAA.mp3",
+      "secs": 11365.0
+     }
+    ],
+    "desc": "Mission Commentary 1-40",
+    "log": [
+     null,
+     15000
+    ],
+    "mc": [
+     1,
+     40
+    ],
+    "start": null,
+    "src": null,
+    "end": 15060
+   },
+   {
+    "tape": "541-AAA",
+    "files": [
+     {
+      "name": "541-AAA.mp3",
+      "secs": 10678.0
+     }
+    ],
+    "desc": "Mission Commentary 41-45",
+    "log": [
+     15000,
+     25680
+    ],
+    "mc": [
+     41,
+     45
+    ],
+    "start": 15060,
+    "src": "transcript",
+    "end": 23580
+   },
+   {
+    "tape": "542-AAA",
+    "files": [
+     {
+      "name": "542-AAA.mp3",
+      "secs": 11397.0
+     }
+    ],
+    "desc": "Mission Commentary 46-53",
+    "log": [
+     25680,
+     38880
+    ],
+    "mc": [
+     46,
+     53
+    ],
+    "start": 23580,
+    "src": "transcript",
+    "end": 38880
+   },
+   {
+    "tape": "543-AAA",
+    "files": [
+     {
+      "name": "543-AAA.mp3",
+      "secs": 11278.0
+     }
+    ],
+    "desc": "Mission Commentary 54-59",
+    "log": [
+     38880,
+     50220
+    ],
+    "mc": [
+     54,
+     59
+    ],
+    "start": 38880,
+    "src": "between",
+    "end": 49500
+   },
+   {
+    "tape": "544-AAA",
+    "files": [
+     {
+      "name": "544-AAA.mp3",
+      "secs": 11397.0
+     }
+    ],
+    "desc": "Mission Commentary 60-85",
+    "log": [
+     50220,
+     0
+    ],
+    "mc": [
+     60,
+     85
+    ],
+    "start": 49500,
+    "src": "transcript",
+    "end": 99720
+   },
+   {
+    "tape": "545-AAA",
+    "files": [
+     {
+      "name": "545-AAA.mp3",
+      "secs": 10849.0
+     }
+    ],
+    "desc": "Mission Commentary 86-92",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     86,
+     92
+    ],
+    "start": 99720,
+    "src": "transcript",
+    "end": 108750
+   },
+   {
+    "tape": "546-AAA",
+    "files": [
+     {
+      "name": "546-AAA.mp3",
+      "secs": 11654.0
+     }
+    ],
+    "desc": "Mission Commentary 93-98",
+    "log": [
+     106560,
+     122940
+    ],
+    "mc": [
+     93,
+     98
+    ],
+    "start": 108750,
+    "src": "between",
+    "end": 122820
+   },
+   {
+    "tape": "547-AAA",
+    "files": [
+     {
+      "name": "547-AAA.mp3",
+      "secs": 11654.0
+     }
+    ],
+    "desc": "Mission Commentary 99-106",
+    "log": [
+     122940,
+     134340
+    ],
+    "mc": [
+     99,
+     106
+    ],
+    "start": 122820,
+    "src": "transcript",
+    "end": 133800
+   },
+   {
+    "tape": "548-AAA",
+    "files": [
+     {
+      "name": "548-AAA.mp3",
+      "secs": 11654.0
+     }
+    ],
+    "desc": "Mission Commentary 107-119",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     107,
+     119
+    ],
+    "start": 133800,
+    "src": "transcript",
+    "end": 169200
+   },
+   {
+    "tape": "549-AAA",
+    "files": [
+     {
+      "name": "549-AAA.mp3",
+      "secs": 11563.0
+     }
+    ],
+    "desc": "Mission Commentary 120-141",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     120,
+     141
+    ],
+    "start": 169200,
+    "src": "transcript",
+    "end": 187620
+   },
+   {
+    "tape": "550-AAA",
+    "files": [
+     {
+      "name": "550-AAA.mp3",
+      "secs": 10380.0
+     }
+    ],
+    "desc": "Mission Commentary 142-159",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     142,
+     159
+    ],
+    "start": 187620,
+    "src": "transcript",
+    "end": 202680
+   },
+   {
+    "tape": "551-AAA",
+    "files": [
+     {
+      "name": "551-AAA.mp3",
+      "secs": 11750.0
+     }
+    ],
+    "desc": "Mission Commentary 160-163",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     160,
+     163
+    ],
+    "start": 202680,
+    "src": "transcript",
+    "end": 209700
+   },
+   {
+    "tape": "552-AAA",
+    "files": [
+     {
+      "name": "552-AAA.mp3",
+      "secs": 11563.0
+     }
+    ],
+    "desc": "Mission Commentary 164-174",
+    "log": [
+     175560,
+     222720
+    ],
+    "mc": [
+     164,
+     174
+    ],
+    "start": 209700,
+    "src": "transcript",
+    "end": 222466
+   },
+   {
+    "tape": "553-AAA",
+    "files": [
+     {
+      "name": "553-AAA.mp3",
+      "secs": 11563.0
+     }
+    ],
+    "desc": "Mission Commentary 175-194",
+    "log": [
+     222720,
+     262020
+    ],
+    "mc": [
+     175,
+     194
+    ],
+    "start": 222466,
+    "src": "between",
+    "end": 260040
+   },
+   {
+    "tape": "554-AAA",
+    "files": [
+     {
+      "name": "554-AAA.mp3",
+      "secs": 11636.0
+     }
+    ],
+    "desc": "Mission Commentary 195-201",
+    "log": [
+     222720,
+     0
+    ],
+    "mc": [
+     195,
+     201
+    ],
+    "start": 260040,
+    "src": "transcript",
+    "end": 271380
+   },
+   {
+    "tape": "555-AAA",
+    "files": [
+     {
+      "name": "555-AAA.mp3",
+      "secs": 11636.0
+     }
+    ],
+    "desc": "Mission Commentary 202-210",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     202,
+     210
+    ],
+    "start": 271380,
+    "src": "between",
+    "end": 284340
+   },
+   {
+    "tape": "556-AAA",
+    "files": [
+     {
+      "name": "556-AAA.mp3",
+      "secs": 11636.0
+     }
+    ],
+    "desc": "Mission Commentary 211-224",
+    "log": [
+     285300,
+     301440
+    ],
+    "mc": [
+     211,
+     224
+    ],
+    "start": 284340,
+    "src": "transcript",
+    "end": 301380
+   },
+   {
+    "tape": "557-AAA",
+    "files": [
+     {
+      "name": "557-AAA.mp3",
+      "secs": 10726.0
+     }
+    ],
+    "desc": "Mission Commentary 225-244",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     225,
+     244
+    ],
+    "start": 301380,
+    "src": "transcript",
+    "end": 342960
+   },
+   {
+    "tape": "558-AAA",
+    "files": [
+     {
+      "name": "558-AAA.mp3",
+      "secs": 8886.0
+     }
+    ],
+    "desc": "Mission Commentary 245-264",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     245,
+     264
+    ],
+    "start": 342960,
+    "src": "transcript",
+    "end": 360900
+   },
+   {
+    "tape": "559-AAA",
+    "files": [
+     {
+      "name": "559-AAA.mp3",
+      "secs": 8886.0
+     }
+    ],
+    "desc": "Mission Commentary 265-280",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     265,
+     280
+    ],
+    "start": 360900,
+    "src": "transcript",
+    "end": 373125
+   },
+   {
+    "tape": "560-AAA",
+    "files": [
+     {
+      "name": "560-AAA.mp3",
+      "secs": 11369.9
+     }
+    ],
+    "desc": "Mission Commentary 281-296",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     281,
+     296
+    ],
+    "start": 373125,
+    "src": "between",
+    "end": 385740
+   },
+   {
+    "tape": "561-AAA",
+    "files": [
+     {
+      "name": "561-AAA.mp3",
+      "secs": 11127.9
+     }
+    ],
+    "desc": "Mission Commentary 297-317",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     297,
+     317
+    ],
+    "start": 385740,
+    "src": "transcript",
+    "end": 418180
+   },
+   {
+    "tape": "562-AAA",
+    "files": [
+     {
+      "name": "562-AAA.mp3",
+      "secs": 11727.0
+     }
+    ],
+    "desc": "Mission Commentary 318-322",
+    "log": [
+     385860,
+     418020
+    ],
+    "mc": [
+     318,
+     322
+    ],
+    "start": 418180,
+    "src": "between",
+    "end": 425400
+   },
+   {
+    "tape": "563-AAA",
+    "files": [
+     {
+      "name": "563-AAA.mp3",
+      "secs": 11400.0
+     }
+    ],
+    "desc": "Mission Commentary 323-340 Part lof3",
+    "log": [
+     418020,
+     426720
+    ],
+    "mc": [
+     323,
+     340
+    ],
+    "start": 425400,
+    "src": "transcript",
+    "end": 437640
+   },
+   {
+    "tape": "564-AAA",
+    "files": [
+     {
+      "name": "564-AAA.mp3",
+      "secs": 11212.3
+     }
+    ],
+    "desc": "Mission Commentary 341-359 Part 2of 3",
+    "log": [
+     426720,
+     437880
+    ],
+    "mc": [
+     341,
+     359
+    ],
+    "start": 437640,
+    "src": "transcript",
+    "end": 449040
+   },
+   {
+    "tape": "565-AAA",
+    "files": [
+     {
+      "name": "565-AAA.mp3",
+      "secs": 11400.0
+     }
+    ],
+    "desc": "Mission Commentary 360-372 Part 3of 3",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     360,
+     372
+    ],
+    "start": 449040,
+    "src": "transcript",
+    "end": 459240
+   },
+   {
+    "tape": "566-AAA",
+    "files": [
+     {
+      "name": "566-AAA.mp3",
+      "secs": 11691.0
+     }
+    ],
+    "desc": "Mission Commentary 373-384",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     373,
+     384
+    ],
+    "start": 459240,
+    "src": "transcript",
+    "end": 478380
+   },
+   {
+    "tape": "567-AAA",
+    "files": [
+     {
+      "name": "567-AAA.mp3",
+      "secs": 11691.0
+     }
+    ],
+    "desc": "Mission Commentary 385-387",
+    "log": [
+     474240,
+     485340
+    ],
+    "mc": [
+     385,
+     387
+    ],
+    "start": 478380,
+    "src": "transcript",
+    "end": 485640
+   },
+   {
+    "tape": "568-AAA",
+    "files": [
+     {
+      "name": "568-AAA.mp3",
+      "secs": 11691.0
+     }
+    ],
+    "desc": "Mission Commentary 388-390",
+    "log": [
+     485340,
+     496440
+    ],
+    "mc": [
+     388,
+     390
+    ],
+    "start": 485640,
+    "src": "transcript",
+    "end": 493200
+   },
+   {
+    "tape": "569-AAA",
+    "files": [
+     {
+      "name": "569-AAA.mp3",
+      "secs": 11950.0
+     }
+    ],
+    "desc": "Mission Commentary 391-399",
+    "log": [
+     496440,
+     507960
+    ],
+    "mc": [
+     391,
+     399
+    ],
+    "start": 493200,
+    "src": "transcript",
+    "end": 507360
+   },
+   {
+    "tape": "570-AAA",
+    "files": [
+     {
+      "name": "570-AAA.mp3",
+      "secs": 4607.0
+     }
+    ],
+    "desc": "Mission Commentary 400-406",
+    "log": [
+     507960,
+     512340
+    ],
+    "mc": [
+     400,
+     406
+    ],
+    "start": 507360,
+    "src": "transcript",
+    "end": 512160
+   },
+   {
+    "tape": "571-AAA",
+    "files": [
+     {
+      "name": "571-AAA.mp3",
+      "secs": 11418.0
+     }
+    ],
+    "desc": "Mission Commentary 407-426 Second Lunar EVA (roll lof 3) EVA-2",
+    "log": [
+     512340,
+     523380
+    ],
+    "mc": [
+     407,
+     426
+    ],
+    "start": 512160,
+    "src": "transcript",
+    "end": 523440
+   },
+   {
+    "tape": "572-AAA",
+    "files": [
+     {
+      "name": "572-AAA.mp3",
+      "secs": 11699.0
+     }
+    ],
+    "desc": "Mission Commentary 427-445 Second Lunar EVA (roll 2of 3) EVA-2",
+    "log": [
+     523380,
+     534960
+    ],
+    "mc": [
+     427,
+     445
+    ],
+    "start": 523440,
+    "src": "transcript",
+    "end": 534660
+   },
+   {
+    "tape": "573-AAA",
+    "files": [
+     {
+      "name": "573-AAA.mp3",
+      "secs": 3077.0
+     }
+    ],
+    "desc": "Mission Commentary 446-450 Second Lunar EVA (roll 3of 3) EVA-2",
+    "log": [
+     534960,
+     538140
+    ],
+    "mc": [
+     446,
+     450
+    ],
+    "start": 534660,
+    "src": "transcript",
+    "end": 537540
+   },
+   {
+    "tape": "574-AAA",
+    "files": [
+     {
+      "name": "574-AAA.mp3",
+      "secs": 11691.0
+     }
+    ],
+    "desc": "Mission Commentary 451-457",
+    "log": [
+     538140,
+     551520
+    ],
+    "mc": [
+     451,
+     457
+    ],
+    "start": 537540,
+    "src": "transcript",
+    "end": 552096
+   },
+   {
+    "tape": "575-AAA",
+    "files": [
+     {
+      "name": "575-AAA.mp3",
+      "secs": 11290.0
+     }
+    ],
+    "desc": "Mission Commentary 458-467",
+    "log": [
+     551520,
+     582240
+    ],
+    "mc": [
+     458,
+     467
+    ],
+    "start": 552096,
+    "src": "between",
+    "end": 582300
+   },
+   {
+    "tape": "576-AAA",
+    "files": [
+     {
+      "name": "576-AAA.mp3",
+      "secs": 6264.0
+     }
+    ],
+    "desc": "Mission Commentary 468-470",
+    "log": [
+     582240,
+     588120
+    ],
+    "mc": [
+     468,
+     470
+    ],
+    "start": 582300,
+    "src": "transcript",
+    "end": 587920
+   },
+   {
+    "tape": "577-AAA",
+    "files": [
+     {
+      "name": "577-AAA.mp3",
+      "secs": 11290.0
+     }
+    ],
+    "desc": "Mission Commentary 471-488",
+    "log": [
+     588120,
+     598980
+    ],
+    "mc": [
+     471,
+     488
+    ],
+    "start": 587920,
+    "src": "between",
+    "end": 598980
+   },
+   {
+    "tape": "578-AAA",
+    "files": [
+     {
+      "name": "578-AAA.mp3",
+      "secs": 6373.0
+     }
+    ],
+    "desc": "Mission Commentary 489-498",
+    "log": [
+     598980,
+     605160
+    ],
+    "mc": [
+     489,
+     498
+    ],
+    "start": 598980,
+    "src": "transcript",
+    "end": 604980
+   },
+   {
+    "tape": "579-AAA",
+    "files": [
+     {
+      "name": "579-AAA.mp3",
+      "secs": 11764.0
+     }
+    ],
+    "desc": "Mission Commentary 499-513",
+    "log": [
+     605160,
+     0
+    ],
+    "mc": [
+     499,
+     513
+    ],
+    "start": 604980,
+    "src": "transcript",
+    "end": 622800
+   },
+   {
+    "tape": "580-AAA",
+    "files": [
+     {
+      "name": "580-AAA.mp3",
+      "secs": 11764.0
+     }
+    ],
+    "desc": "Mission Commentary 514-534",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     514,
+     534
+    ],
+    "start": 622800,
+    "src": "transcript",
+    "end": 638700
+   },
+   {
+    "tape": "581-AAA",
+    "files": [
+     {
+      "name": "581-AAA.mp3",
+      "secs": 11491.0
+     }
+    ],
+    "desc": "Mission Commentary 535-546",
+    "log": [
+     639060,
+     654960
+    ],
+    "mc": [
+     535,
+     546
+    ],
+    "start": 638700,
+    "src": "between",
+    "end": 654720
+   },
+   {
+    "tape": "582-AAA",
+    "files": [
+     {
+      "name": "582-AAA.mp3",
+      "secs": 11491.0
+     }
+    ],
+    "desc": "Mission Commentary 547-564",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     547,
+     564
+    ],
+    "start": 654720,
+    "src": "transcript",
+    "end": 703860
+   },
+   {
+    "tape": "583-AAA",
+    "files": [
+     {
+      "name": "583-AAA.mp3",
+      "secs": 11491.0
+     }
+    ],
+    "desc": "Mission Commentary 565-575",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     565,
+     575
+    ],
+    "start": 703860,
+    "src": "transcript",
+    "end": 717420
+   },
+   {
+    "tape": "584-AAA",
+    "files": [],
+    "desc": "Mission Commentary 576-587",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     576,
+     587
+    ],
+    "start": 717420,
+    "src": "between",
+    "end": 743400
+   },
+   {
+    "tape": "585-AAA",
+    "files": [],
+    "desc": "Mission Commentary 588-602",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     588,
+     602
+    ],
+    "start": 743400,
+    "src": "transcript",
+    "end": 777450
+   },
+   {
+    "tape": "586-AAA",
+    "files": [],
+    "desc": "Mission Commentary 603-618",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     603,
+     618
+    ],
+    "start": 777450,
+    "src": "between",
+    "end": 800100
+   },
+   {
+    "tape": "587-AAA",
+    "files": [],
+    "desc": "Mission Commentary 619-632",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     619,
+     632
+    ],
+    "start": 800100,
+    "src": "transcript",
+    "end": 813360
+   },
+   {
+    "tape": "588-AAA",
+    "files": [],
+    "desc": "Mission Commentary 633-641",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     633,
+     641
+    ],
+    "start": 813360,
+    "src": "transcript",
+    "end": 840360
+   },
+   {
+    "tape": "589-AAA",
+    "files": [],
+    "desc": "Mission Commentary 641-651",
+    "log": [
+     836880,
+     847140
+    ],
+    "mc": [
+     641,
+     651
+    ],
+    "start": 840360,
+    "src": "transcript",
+    "end": 858720
+   },
+   {
+    "tape": "590-AAA",
+    "files": [],
+    "desc": "Mission Commentary 652-660",
+    "log": [
+     858720,
+     0
+    ],
+    "mc": [
+     652,
+     660
+    ],
+    "start": 858720,
+    "src": "transcript",
+    "end": 871440
+   },
+   {
+    "tape": "591-AAA",
+    "files": [],
+    "desc": "Mission Commentary 661-671",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     661,
+     671
+    ],
+    "start": 871440,
+    "src": "transcript",
+    "end": 882960
+   },
+   {
+    "tape": "592-AAA",
+    "files": [],
+    "desc": "Mission Commentary 672-680",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     672,
+     680
+    ],
+    "start": 882960,
+    "src": "transcript",
+    "end": 893760
+   },
+   {
+    "tape": "593-AAA",
+    "files": [],
+    "desc": "Mission Commentary 681-689",
+    "log": [
+     895200,
+     930480
+    ],
+    "mc": [
+     681,
+     689
+    ],
+    "start": 893760,
+    "src": "transcript",
+    "end": 941340
+   },
+   {
+    "tape": "594-AAA",
+    "files": [],
+    "desc": "Mission Commentary 690-698",
+    "log": [
+     930480,
+     930480
+    ],
+    "mc": [
+     690,
+     698
+    ],
+    "start": 941340,
+    "src": "transcript",
+    "end": 952860
+   },
+   {
+    "tape": "595-AAA",
+    "files": [],
+    "desc": "Mission Commentary 699-704",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     699,
+     704
+    ],
+    "start": 952860,
+    "src": "transcript",
+    "end": 966600
+   },
+   {
+    "tape": "596-AAA",
+    "files": [],
+    "desc": "Mission Commentary 705-720",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     705,
+     720
+    ],
+    "start": 966600,
+    "src": "transcript",
+    "end": 976500
+   },
+   {
+    "tape": "597-AAA",
+    "files": [],
+    "desc": "Mission Commentary 721-725",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     721,
+     725
+    ],
+    "start": 976500,
+    "src": "transcript",
+    "end": 989060
+   },
+   {
+    "tape": "598-AAA",
+    "files": [],
+    "desc": "Mission Commentary 726-734",
+    "log": [
+     957420,
+     1034040
+    ],
+    "mc": [
+     726,
+     734
+    ],
+    "start": 989060,
+    "src": "between",
+    "end": 1034040
+   },
+   {
+    "tape": "599-AAA",
+    "files": [],
+    "desc": "Mission Commentary 735-740",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     735,
+     740
+    ],
+    "start": 1034040,
+    "src": "transcript",
+    "end": 1045620
+   },
+   {
+    "tape": "600-AAA",
+    "files": [],
+    "desc": "Mission Commentary 741-747",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     741,
+     747
+    ],
+    "start": 1045620,
+    "src": "transcript",
+    "end": 1056180
+   },
+   {
+    "tape": "601-AAA",
+    "files": [],
+    "desc": "Mission Commentary 748-EOM",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     748,
+     null
+    ],
+    "start": 1056180,
+    "src": "transcript",
+    "end": null
+   }
+  ]
+ },
+ "Apollo 16": {
+  "item": "Apollo16",
+  "headers": 706,
+  "tapes": [
+   {
+    "tape": "657-AAA",
+    "files": [
+     {
+      "name": "657-AAA.mp3",
+      "secs": 11569.0
+     }
+    ],
+    "desc": "Mission Commentary 1-28",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     1,
+     28
+    ],
+    "start": null,
+    "src": null,
+    "end": 10226
+   },
+   {
+    "tape": "658-AAA",
+    "files": [
+     {
+      "name": "658-AAA.mp3",
+      "secs": 11569.0
+     }
+    ],
+    "desc": "Mission Commentary 29-47",
+    "log": [
+     10140,
+     22020
+    ],
+    "mc": [
+     29,
+     47
+    ],
+    "start": 10226,
+    "src": "between",
+    "end": 21420
+   },
+   {
+    "tape": "659-AAA",
+    "files": [
+     {
+      "name": "659-AAA.mp3",
+      "secs": 11767.0
+     }
+    ],
+    "desc": "Mission Commentary 48-65",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     48,
+     65
+    ],
+    "start": 21420,
+    "src": "transcript",
+    "end": 34800
+   },
+   {
+    "tape": "660-AAA",
+    "files": [
+     {
+      "name": "660-AAA.mp3",
+      "secs": 11569.0
+     }
+    ],
+    "desc": "Mission Commentary 66-72",
+    "log": [
+     34800,
+     45840
+    ],
+    "mc": [
+     66,
+     72
+    ],
+    "start": 34800,
+    "src": "transcript",
+    "end": 45840
+   },
+   {
+    "tape": "661-AAA",
+    "files": [
+     {
+      "name": "661-AAA.mp3",
+      "secs": 11807.0
+     }
+    ],
+    "desc": "Mission Commentary 73-89",
+    "log": [
+     45840,
+     85980
+    ],
+    "mc": [
+     73,
+     89
+    ],
+    "start": 45840,
+    "src": "transcript",
+    "end": 84540
+   },
+   {
+    "tape": "662-AAA",
+    "files": [
+     {
+      "name": "662-AAA.mp3",
+      "secs": 11332.0
+     }
+    ],
+    "desc": "Mission Commentary 90-96",
+    "log": [
+     85980,
+     96540
+    ],
+    "mc": [
+     90,
+     96
+    ],
+    "start": 84540,
+    "src": "transcript",
+    "end": 95970
+   },
+   {
+    "tape": "663-AAA",
+    "files": [
+     {
+      "name": "663-AAA.mp3",
+      "secs": 11809.0
+     }
+    ],
+    "desc": "Mission Commentary 97-108",
+    "log": [
+     96540,
+     109380
+    ],
+    "mc": [
+     97,
+     108
+    ],
+    "start": 95970,
+    "src": "between",
+    "end": 111240
+   },
+   {
+    "tape": "664-AAA",
+    "files": [
+     {
+      "name": "664-AAA.mp3",
+      "secs": 11661.0
+     }
+    ],
+    "desc": "Mission Commentary 109-115",
+    "log": [
+     109380,
+     121560
+    ],
+    "mc": [
+     109,
+     115
+    ],
+    "start": 111240,
+    "src": "transcript",
+    "end": 121560
+   },
+   {
+    "tape": "665-AAA",
+    "files": [
+     {
+      "name": "665-AAA.mp3",
+      "secs": 11811.0
+     }
+    ],
+    "desc": "Mission Commentary 116-123",
+    "log": [
+     121560,
+     131340
+    ],
+    "mc": [
+     116,
+     123
+    ],
+    "start": 121560,
+    "src": "transcript",
+    "end": 131340
+   },
+   {
+    "tape": "666-AAA",
+    "files": [
+     {
+      "name": "666-AAA.mp3",
+      "secs": 11767.0
+     }
+    ],
+    "desc": "Mission Commentary 124-136",
+    "log": [
+     130800,
+     142560
+    ],
+    "mc": [
+     124,
+     136
+    ],
+    "start": 131340,
+    "src": "transcript",
+    "end": 142560
+   },
+   {
+    "tape": "661-AAA",
+    "files": [
+     {
+      "name": "661-AAA.mp3",
+      "secs": 11807.0
+     }
+    ],
+    "desc": "Mission Commentary 137-150",
+    "log": [
+     142560,
+     175260
+    ],
+    "mc": [
+     137,
+     150
+    ],
+    "start": 142560,
+    "src": "transcript",
+    "end": 174960
+   },
+   {
+    "tape": "668-AAA",
+    "files": [
+     {
+      "name": "668-AAA.mp3",
+      "secs": 10737.0
+     }
+    ],
+    "desc": "Mission Commentary 151-165",
+    "log": [
+     175260,
+     186720
+    ],
+    "mc": [
+     151,
+     165
+    ],
+    "start": 174960,
+    "src": "transcript",
+    "end": 185370
+   },
+   {
+    "tape": "669-AAA",
+    "files": [
+     {
+      "name": "669-AAA.mp3",
+      "secs": 11252.0
+     }
+    ],
+    "desc": "Mission Commentary 166-184",
+    "log": [
+     186720,
+     198780
+    ],
+    "mc": [
+     166,
+     184
+    ],
+    "start": 185370,
+    "src": "between",
+    "end": 197640
+   },
+   {
+    "tape": "670-AAA",
+    "files": [
+     {
+      "name": "670-AAA.mp3",
+      "secs": 10816.0
+     }
+    ],
+    "desc": "Mission Commentary 185-201",
+    "log": [
+     198780,
+     209220
+    ],
+    "mc": [
+     185,
+     201
+    ],
+    "start": 197640,
+    "src": "transcript",
+    "end": 209220
+   },
+   {
+    "tape": "61\\-AAA",
+    "files": [],
+    "desc": "Mission Commentary 202-219",
+    "log": [
+     209220,
+     241620
+    ],
+    "mc": [
+     202,
+     219
+    ],
+    "start": 209220,
+    "src": "transcript",
+    "end": 241320
+   },
+   {
+    "tape": "672-AAA",
+    "files": [
+     {
+      "name": "672-AAA.mp3",
+      "secs": 11550.0
+     }
+    ],
+    "desc": "Mission Commentary 220-233",
+    "log": [
+     241620,
+     252780
+    ],
+    "mc": [
+     220,
+     233
+    ],
+    "start": 241320,
+    "src": "transcript",
+    "end": 252060
+   },
+   {
+    "tape": "673-AAA",
+    "files": [
+     {
+      "name": "673-AAA.mp3",
+      "secs": 11592.0
+     }
+    ],
+    "desc": "Mission Commentary 234-243",
+    "log": [
+     252780,
+     274680
+    ],
+    "mc": [
+     234,
+     243
+    ],
+    "start": 252060,
+    "src": "transcript",
+    "end": 264300
+   },
+   {
+    "tape": "674-AAA",
+    "files": [
+     {
+      "name": "674-AAA.mp3",
+      "secs": 11460.0
+     }
+    ],
+    "desc": "Mission Commentary 244-258",
+    "log": [
+     274680,
+     279300
+    ],
+    "mc": [
+     244,
+     258
+    ],
+    "start": 264300,
+    "src": "transcript",
+    "end": 278640
+   },
+   {
+    "tape": "6T0-AAA",
+    "files": [],
+    "desc": "Mission Commentary 259-276",
+    "log": [
+     279300,
+     295440
+    ],
+    "mc": [
+     259,
+     276
+    ],
+    "start": 278640,
+    "src": "transcript",
+    "end": 295440
+   },
+   {
+    "tape": "616-AAA",
+    "files": [],
+    "desc": "Mission Commentary 277-297",
+    "log": [
+     295440,
+     335040
+    ],
+    "mc": [
+     277,
+     297
+    ],
+    "start": 295440,
+    "src": "transcript",
+    "end": 339660
+   },
+   {
+    "tape": "611-AAA",
+    "files": [],
+    "desc": "Mission Commentary 298-328",
+    "log": [
+     335040,
+     355200
+    ],
+    "mc": [
+     298,
+     328
+    ],
+    "start": 339660,
+    "src": "transcript",
+    "end": 354600
+   },
+   {
+    "tape": "678-AAA",
+    "files": [
+     {
+      "name": "678-AAA.mp3",
+      "secs": 11766.0
+     }
+    ],
+    "desc": "Mission Commentary 329-362",
+    "log": [
+     355200,
+     370140
+    ],
+    "mc": [
+     329,
+     362
+    ],
+    "start": 354600,
+    "src": "transcript",
+    "end": 369960
+   },
+   {
+    "tape": "679-AAA",
+    "files": [
+     {
+      "name": "679-AAA.mp3",
+      "secs": 11645.0
+     }
+    ],
+    "desc": "Mission Commentary contains PDI & landing 363-396",
+    "log": [
+     370140,
+     389160
+    ],
+    "mc": [
+     363,
+     396
+    ],
+    "start": 369960,
+    "src": "transcript",
+    "end": 389160
+   },
+   {
+    "tape": "680-AAA",
+    "files": [
+     {
+      "name": "680-AAA.mp3",
+      "secs": 11645.0
+     }
+    ],
+    "desc": "Mission Commentary 397-411",
+    "log": [
+     389160,
+     405960
+    ],
+    "mc": [
+     397,
+     411
+    ],
+    "start": 389160,
+    "src": "transcript",
+    "end": 404520
+   },
+   {
+    "tape": "681-AAA",
+    "files": [
+     {
+      "name": "681-AAA.mp3",
+      "secs": 11645.0
+     }
+    ],
+    "desc": "Mission Commentary 412-426",
+    "log": [
+     422400,
+     429600
+    ],
+    "mc": [
+     412,
+     426
+    ],
+    "start": 404520,
+    "src": "between",
+    "end": 421830
+   },
+   {
+    "tape": "683-AAA",
+    "files": [
+     {
+      "name": "683-AAA.mp3",
+      "secs": 11568.0
+     }
+    ],
+    "desc": "Mission Commentary contains \"Tang\" comment also planting of flag on the moon-\"come on out",
+    "log": [
+     466740,
+     478800
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 482700
+   },
+   {
+    "tape": "688-AAA",
+    "files": [
+     {
+      "name": "688-AAA.mp3",
+      "secs": 11640.0
+     }
+    ],
+    "desc": "Mission Commentary 505-526",
+    "log": [
+     478800,
+     512520
+    ],
+    "mc": [
+     505,
+     526
+    ],
+    "start": 482700,
+    "src": "between",
+    "end": 512580
+   },
+   {
+    "tape": "689-AAA",
+    "files": [
+     {
+      "name": "689-AAA.mp3",
+      "secs": 2165.0
+     }
+    ],
+    "desc": "Mission Commentary 527-529",
+    "log": [
+     512520,
+     514440
+    ],
+    "mc": [
+     527,
+     529
+    ],
+    "start": 512580,
+    "src": "transcript",
+    "end": 514320
+   },
+   {
+    "tape": "690-AAA",
+    "files": [
+     {
+      "name": "690-AAA.mp3",
+      "secs": 11521.0
+     }
+    ],
+    "desc": "Mission Commentary 530-548",
+    "log": [
+     514440,
+     525840
+    ],
+    "mc": [
+     530,
+     548
+    ],
+    "start": 514320,
+    "src": "transcript",
+    "end": 525675
+   },
+   {
+    "tape": "69\\-AAA",
+    "files": [],
+    "desc": "Mission Commentary 549-567",
+    "log": [
+     525840,
+     537120
+    ],
+    "mc": [
+     549,
+     567
+    ],
+    "start": 525675,
+    "src": "between",
+    "end": 536940
+   },
+   {
+    "tape": "692-AAA",
+    "files": [
+     {
+      "name": "692-AAA.mp3",
+      "secs": 3852.0
+     }
+    ],
+    "desc": "Mission Commentary 568-573",
+    "log": [
+     537120,
+     540900
+    ],
+    "mc": [
+     568,
+     573
+    ],
+    "start": 536940,
+    "src": "transcript",
+    "end": 540720
+   },
+   {
+    "tape": "693-AAA",
+    "files": [
+     {
+      "name": "693-AAA.mp3",
+      "secs": 11476.0
+     }
+    ],
+    "desc": "Mission Commentary 574-590",
+    "log": [
+     540900,
+     555420
+    ],
+    "mc": [
+     574,
+     590
+    ],
+    "start": 540720,
+    "src": "transcript",
+    "end": 555420
+   },
+   {
+    "tape": "694-AAA",
+    "files": [
+     {
+      "name": "694-AAA.mp3",
+      "secs": 11514.0
+     }
+    ],
+    "desc": "Mission Commentary 591-609",
+    "log": [
+     555420,
+     597000
+    ],
+    "mc": [
+     591,
+     609
+    ],
+    "start": 555420,
+    "src": "transcript",
+    "end": 590220
+   },
+   {
+    "tape": "695-AAA",
+    "files": [
+     {
+      "name": "695-AAA.mp3",
+      "secs": 6671.0
+     }
+    ],
+    "desc": "Mission Commentary",
+    "log": [
+     597000,
+     608400
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 608220
+   },
+   {
+    "tape": "696-AAA",
+    "files": [
+     {
+      "name": "696-AAA.mp3",
+      "secs": 11393.0
+     }
+    ],
+    "desc": "Mission Commentary contains EVA 3 (tape lof 2)",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 608220
+   },
+   {
+    "tape": "697-AAA",
+    "files": [
+     {
+      "name": "697-AAA.mp3",
+      "secs": 8863.0
+     }
+    ],
+    "desc": "Mission Commentary 638-652 contains EVA 3 (tape 2of 2)",
+    "log": [
+     617160,
+     630600
+    ],
+    "mc": [
+     638,
+     652
+    ],
+    "start": 608220,
+    "src": "transcript",
+    "end": 617280
+   },
+   {
+    "tape": "698-AAA",
+    "files": [
+     {
+      "name": "698-AAA.mp3",
+      "secs": 11481.0
+     }
+    ],
+    "desc": "Mission Commentary 653-669",
+    "log": [
+     0,
+     0
+    ],
+    "mc": [
+     653,
+     669
+    ],
+    "start": 617280,
+    "src": "between",
+    "end": 630180
+   },
+   {
+    "tape": "699-AAA",
+    "files": [
+     {
+      "name": "699-AAA.mp3",
+      "secs": 11663.0
+     }
+    ],
+    "desc": "Mission Commentary 670-689",
+    "log": [
+     630600,
+     647160
+    ],
+    "mc": [
+     670,
+     689
+    ],
+    "start": 630180,
+    "src": "between",
+    "end": 647160
+   },
+   {
+    "tape": "700-AAA",
+    "files": [
+     {
+      "name": "700-AAA.mp3",
+      "secs": 11658.0
+     }
+    ],
+    "desc": "Mission Commentary 690-714",
+    "log": [
+     647160,
+     647160
+    ],
+    "mc": [
+     690,
+     714
+    ],
+    "start": 647160,
+    "src": "transcript",
+    "end": 690720
+   },
+   {
+    "tape": "701-AAA",
+    "files": [
+     {
+      "name": "701-AAA.mp3",
+      "secs": 11705.0
+     }
+    ],
+    "desc": "Mission Commentary 715-737",
+    "log": [
+     690960,
+     690960
+    ],
+    "mc": [
+     715,
+     737
+    ],
+    "start": 690720,
+    "src": "transcript",
+    "end": 710400
+   },
+   {
+    "tape": "702-AAA",
+    "files": [
+     {
+      "name": "702-AAA.mp3",
+      "secs": 10041.0
+     }
+    ],
+    "desc": "Mission Commentary 738-759",
+    "log": [
+     710400,
+     710400
+    ],
+    "mc": [
+     738,
+     759
+    ],
+    "start": 710400,
+    "src": "transcript",
+    "end": 758900
+   },
+   {
+    "tape": "703-AAA",
+    "files": [],
+    "desc": "Mission Commentary 760-778",
+    "log": [
+     819240,
+     0
+    ],
+    "mc": [
+     760,
+     778
+    ],
+    "start": 789400,
+    "src": "between",
+    "end": 858060
+   },
+   {
+    "tape": "704-AAA",
+    "files": [],
+    "desc": "Mission Commentary 779-787",
+    "log": [
+     858060,
+     858060
+    ],
+    "mc": [
+     779,
+     787
+    ],
+    "start": 858060,
+    "src": "transcript",
+    "end": 869220
+   },
+   {
+    "tape": "705-AAA",
+    "files": [],
+    "desc": "Mission Commentary 788-811",
+    "log": [
+     869880,
+     0
+    ],
+    "mc": [
+     788,
+     811
+    ],
+    "start": 869220,
+    "src": "transcript",
+    "end": 880860
+   },
+   {
+    "tape": "706-AAA",
+    "files": [],
+    "desc": "Mission Commentary 812-834",
+    "log": [
+     881220,
+     881220
+    ],
+    "mc": [
+     812,
+     834
+    ],
+    "start": 880860,
+    "src": "transcript",
+    "end": 900420
+   },
+   {
+    "tape": "707-AAA",
+    "files": [],
+    "desc": "Mission Commentary 835-864",
+    "log": [
+     900420,
+     900420
+    ],
+    "mc": [
+     835,
+     864
+    ],
+    "start": 900420,
+    "src": "transcript",
+    "end": 954120
+   },
+   {
+    "tape": "708-AAA",
+    "files": [],
+    "desc": "Mission Commentary 865-884",
+    "log": [
+     954900,
+     954900
+    ],
+    "mc": [
+     865,
+     884
+    ],
+    "start": 954120,
+    "src": "transcript",
+    "end": 974740
+   },
+   {
+    "tape": "709-AAA",
+    "files": [],
+    "desc": "Mission Commentary 885-911",
+    "log": [
+     975660,
+     1029900
+    ],
+    "mc": [
+     885,
+     911
+    ],
+    "start": 974740,
+    "src": "between",
+    "end": 1029900
+   },
+   {
+    "tape": "710-AAA",
+    "files": [],
+    "desc": "Mission Commentary 912-935 contains Splashdown",
+    "log": [
+     1029900,
+     1048560
+    ],
+    "mc": [
+     912,
+     935
+    ],
+    "start": 1029900,
+    "src": "transcript",
+    "end": 1048560
+   }
+  ]
+ },
+ "Apollo 17": {
+  "item": "Apollo17",
+  "headers": 837,
+  "tapes": [
+   {
+    "tape": "765-AAA",
+    "files": [
+     {
+      "name": "765-AAA.mp3",
+      "secs": 10988.0
+     }
+    ],
+    "desc": "Mission Commentary 1-54",
+    "log": [
+     4980,
+     9300
+    ],
+    "mc": [
+     1,
+     54
+    ],
+    "start": null,
+    "src": null,
+    "end": 9580
+   },
+   {
+    "tape": "766-AAA",
+    "files": [
+     {
+      "name": "766-AAA.mp3",
+      "secs": 11405.0
+     }
+    ],
+    "desc": "Mission Commentary 55-73",
+    "log": [
+     9300,
+     21600
+    ],
+    "mc": [
+     55,
+     73
+    ],
+    "start": 9580,
+    "src": "between",
+    "end": 21780
+   },
+   {
+    "tape": "767-AAA",
+    "files": [
+     {
+      "name": "767-AAA.mp3",
+      "secs": 9372.0
+     }
+    ],
+    "desc": "Mission Commentary 74-87",
+    "log": [
+     21600,
+     31020
+    ],
+    "mc": [
+     74,
+     87
+    ],
+    "start": 21780,
+    "src": "between",
+    "end": 31020
+   },
+   {
+    "tape": "768-AAA",
+    "files": [
+     {
+      "name": "768-AAA.mp3",
+      "secs": 10401.0
+     }
+    ],
+    "desc": "Mission Commentary 88-96",
+    "log": [
+     31020,
+     42060
+    ],
+    "mc": [
+     88,
+     96
+    ],
+    "start": 31020,
+    "src": "between",
+    "end": 44820
+   },
+   {
+    "tape": "769-AAA",
+    "files": [
+     {
+      "name": "769-AAA.mp3",
+      "secs": 11090.0
+     }
+    ],
+    "desc": "Mission Commentary 97-114",
+    "log": [
+     42060,
+     64800
+    ],
+    "mc": [
+     97,
+     114
+    ],
+    "start": 44820,
+    "src": "transcript",
+    "end": 66480
+   },
+   {
+    "tape": "770-AAA",
+    "files": [
+     {
+      "name": "770-AAA.mp3",
+      "secs": 11481.0
+     }
+    ],
+    "desc": "Mission Commentary 115-130",
+    "log": [
+     64800,
+     78060
+    ],
+    "mc": [
+     115,
+     130
+    ],
+    "start": 66480,
+    "src": "transcript",
+    "end": 77400
+   },
+   {
+    "tape": "771-AAA",
+    "files": [
+     {
+      "name": "771-AAA.mp3",
+      "secs": 11242.0
+     }
+    ],
+    "desc": "Mission Commentary 131-142",
+    "log": [
+     78060,
+     89280
+    ],
+    "mc": [
+     131,
+     142
+    ],
+    "start": 77400,
+    "src": "transcript",
+    "end": 89280
+   },
+   {
+    "tape": "772-AAA",
+    "files": [
+     {
+      "name": "772-AAA.mp3",
+      "secs": 10959.0
+     }
+    ],
+    "desc": "Mission Commentary 143-162",
+    "log": [
+     89280,
+     126420
+    ],
+    "mc": [
+     143,
+     162
+    ],
+    "start": 89280,
+    "src": "transcript",
+    "end": 126540
+   },
+   {
+    "tape": "773-AAA",
+    "files": [
+     {
+      "name": "773-AAA.mp3",
+      "secs": 10124.0
+     }
+    ],
+    "desc": "Mission Commentary 163-173",
+    "log": [
+     126420,
+     136620
+    ],
+    "mc": [
+     163,
+     173
+    ],
+    "start": 126540,
+    "src": "transcript",
+    "end": 136140
+   },
+   {
+    "tape": "774-AAA",
+    "files": [
+     {
+      "name": "774-AAA.mp3",
+      "secs": 11650.0
+     }
+    ],
+    "desc": "Mission Commentary 174-185",
+    "log": [
+     136620,
+     148320
+    ],
+    "mc": [
+     174,
+     185
+    ],
+    "start": 136140,
+    "src": "between",
+    "end": 147960
+   },
+   {
+    "tape": "775-AAA",
+    "files": [
+     {
+      "name": "775-AAA.mp3",
+      "secs": 11447.0
+     }
+    ],
+    "desc": "Mission Commentary 186-204",
+    "log": [
+     148320,
+     154320
+    ],
+    "mc": [
+     186,
+     204
+    ],
+    "start": 147960,
+    "src": "transcript",
+    "end": 161160
+   },
+   {
+    "tape": "776-AAA",
+    "files": [
+     {
+      "name": "776-AAA.mp3",
+      "secs": 11473.0
+     }
+    ],
+    "desc": "Mission Commentary 205-220",
+    "log": [
+     161520,
+     172860
+    ],
+    "mc": [
+     205,
+     220
+    ],
+    "start": 161160,
+    "src": "transcript",
+    "end": 172980
+   },
+   {
+    "tape": "777-AAA",
+    "files": [
+     {
+      "name": "777-AAA.mp3",
+      "secs": 11304.0
+     }
+    ],
+    "desc": "Mission Commentary 221-238",
+    "log": [
+     172860,
+     207360
+    ],
+    "mc": [
+     221,
+     238
+    ],
+    "start": 172980,
+    "src": "transcript",
+    "end": 208140
+   },
+   {
+    "tape": "778-AAA",
+    "files": [
+     {
+      "name": "778-AAA.mp3",
+      "secs": 11099.0
+     }
+    ],
+    "desc": "Mission Commentary 239-253",
+    "log": [
+     207360,
+     219300
+    ],
+    "mc": [
+     239,
+     253
+    ],
+    "start": 208140,
+    "src": "transcript",
+    "end": 219300
+   },
+   {
+    "tape": "779-AAA",
+    "files": [
+     {
+      "name": "779-AAA.mp3",
+      "secs": 11099.0
+     }
+    ],
+    "desc": "Mission Commentary 254-264",
+    "log": [
+     219300,
+     230460
+    ],
+    "mc": [
+     254,
+     264
+    ],
+    "start": 219300,
+    "src": "transcript",
+    "end": 230460
+   },
+   {
+    "tape": "780-AAA",
+    "files": [
+     {
+      "name": "780-AAA.mp3",
+      "secs": 11166.0
+     }
+    ],
+    "desc": "Mission Commentary 265-279",
+    "log": [
+     230460,
+     252540
+    ],
+    "mc": [
+     265,
+     279
+    ],
+    "start": 230460,
+    "src": "transcript",
+    "end": 252600
+   },
+   {
+    "tape": "781-AAA",
+    "files": [
+     {
+      "name": "781-AAA.mp3",
+      "secs": 11248.0
+     }
+    ],
+    "desc": "Mission Commentary 280-289",
+    "log": [
+     252540,
+     263820
+    ],
+    "mc": [
+     280,
+     289
+    ],
+    "start": 252600,
+    "src": "transcript",
+    "end": 262800
+   },
+   {
+    "tape": "782-AAA",
+    "files": [
+     {
+      "name": "782-AAA.mp3",
+      "secs": 10980.0
+     }
+    ],
+    "desc": "Mission Commentary 290-310",
+    "log": [
+     263820,
+     299820
+    ],
+    "mc": [
+     290,
+     310
+    ],
+    "start": 262800,
+    "src": "transcript",
+    "end": 300420
+   },
+   {
+    "tape": "783-AAA",
+    "files": [
+     {
+      "name": "783-AAA.mp3",
+      "secs": 11468.0
+     }
+    ],
+    "desc": "Mission Commentary 311-321",
+    "log": [
+     299820,
+     311220
+    ],
+    "mc": [
+     311,
+     321
+    ],
+    "start": 300420,
+    "src": "transcript",
+    "end": 311220
+   },
+   {
+    "tape": "784-AAA",
+    "files": [
+     {
+      "name": "784-AAA.mp3",
+      "secs": 11468.0
+     }
+    ],
+    "desc": "Mission Commentary 322-334",
+    "log": [
+     311220,
+     324300
+    ],
+    "mc": [
+     322,
+     334
+    ],
+    "start": 311220,
+    "src": "transcript",
+    "end": 324300
+   },
+   {
+    "tape": "785-AAA",
+    "files": [
+     {
+      "name": "785-AAA.mp3",
+      "secs": 11468.0
+     }
+    ],
+    "desc": "Mission Commentary 335-354",
+    "log": [
+     324300,
+     340200
+    ],
+    "mc": [
+     335,
+     354
+    ],
+    "start": 324300,
+    "src": "transcript",
+    "end": 340260
+   },
+   {
+    "tape": "786-AAA",
+    "files": [
+     {
+      "name": "786-AAA.mp3",
+      "secs": 11112.0
+     }
+    ],
+    "desc": "Mission Commentary 355-380",
+    "log": [
+     340200,
+     385500
+    ],
+    "mc": [
+     355,
+     380
+    ],
+    "start": 340260,
+    "src": "transcript",
+    "end": 385500
+   },
+   {
+    "tape": "787-AAA",
+    "files": [
+     {
+      "name": "787-AAA.mp3",
+      "secs": 11402.0
+     }
+    ],
+    "desc": "Mission Commentary 381-398",
+    "log": [
+     385500,
+     401820
+    ],
+    "mc": [
+     381,
+     398
+    ],
+    "start": 385500,
+    "src": "transcript",
+    "end": 401820
+   },
+   {
+    "tape": "788-AAA",
+    "files": [
+     {
+      "name": "788-AAA.mp3",
+      "secs": 11219.0
+     }
+    ],
+    "desc": "Mission Commentary 399-422 EVA-1 tape lof 3",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     399,
+     422
+    ],
+    "start": 401820,
+    "src": "transcript",
+    "end": 417180
+   },
+   {
+    "tape": "789-AAA",
+    "files": [
+     {
+      "name": "789-AAA.mp3",
+      "secs": 11608.0
+     }
+    ],
+    "desc": "Mission Commentary 423-458 EVA-1 tape 2of 3 contains \"who's been tracking up my lunar",
+    "log": [
+     417120,
+     428940
+    ],
+    "mc": [
+     423,
+     458
+    ],
+    "start": 417180,
+    "src": "transcript",
+    "end": 428760
+   },
+   {
+    "tape": "790-AAA",
+    "files": [
+     {
+      "name": "790-AAA.mp3",
+      "secs": 11132.0
+     }
+    ],
+    "desc": "Mission Commentary 459-478 EVA-1 tape 3of 3",
+    "log": [
+     428940,
+     439620
+    ],
+    "mc": [
+     459,
+     478
+    ],
+    "start": 428760,
+    "src": "transcript",
+    "end": 439620
+   },
+   {
+    "tape": "791-AAA",
+    "files": [
+     {
+      "name": "791-AAA.mp3",
+      "secs": 11608.0
+     }
+    ],
+    "desc": "Mission Commentary 479-495",
+    "log": [
+     439620,
+     452640
+    ],
+    "mc": [
+     479,
+     495
+    ],
+    "start": 439620,
+    "src": "transcript",
+    "end": 452700
+   },
+   {
+    "tape": "792-AAA",
+    "files": [
+     {
+      "name": "792-AAA.mp3",
+      "secs": 11270.0
+     }
+    ],
+    "desc": "Mission Commentary 496-506",
+    "log": [
+     452640,
+     464220
+    ],
+    "mc": [
+     496,
+     506
+    ],
+    "start": 452700,
+    "src": "between",
+    "end": 466900
+   },
+   {
+    "tape": "793-AAA",
+    "files": [],
+    "desc": "Mission Commentary 507-527",
+    "log": [
+     464220,
+     490500
+    ],
+    "mc": [
+     507,
+     527
+    ],
+    "start": 466900,
+    "src": "between",
+    "end": 491130
+   },
+   {
+    "tape": "794-AAA",
+    "files": [
+     {
+      "name": "794-AAA.mp3",
+      "secs": 11089.0
+     }
+    ],
+    "desc": "Mission Commentary 528-542 EVA-2 tape lof4",
+    "log": [
+     490500,
+     502260
+    ],
+    "mc": [
+     528,
+     542
+    ],
+    "start": 491130,
+    "src": "between",
+    "end": 502185
+   },
+   {
+    "tape": "795-AAA",
+    "files": [
+     {
+      "name": "795-AAA.mp3",
+      "secs": 4355.0
+     }
+    ],
+    "desc": "Mission Commentary 543-547 EVA-2 tape 2of4",
+    "log": [
+     502260,
+     506460
+    ],
+    "mc": [
+     543,
+     547
+    ],
+    "start": 502185,
+    "src": "between",
+    "end": 506520
+   },
+   {
+    "tape": "796-AAA",
+    "files": [
+     {
+      "name": "796-AAA.mp3",
+      "secs": 11665.0
+     }
+    ],
+    "desc": "Mission Commentary 548-568 EVA-2 tape 3of4",
+    "log": [
+     506460,
+     517920
+    ],
+    "mc": [
+     548,
+     568
+    ],
+    "start": 506520,
+    "src": "transcript",
+    "end": 517500
+   },
+   {
+    "tape": "797-AAA",
+    "files": [
+     {
+      "name": "797-AAA.mp3",
+      "secs": 11618.0
+     }
+    ],
+    "desc": "Mission Commentary EVA-2 roll 4of4",
+    "log": [
+     517920,
+     529440
+    ],
+    "mc": [
+     null,
+     null
+    ],
+    "start": null,
+    "src": null,
+    "end": 529440
+   },
+   {
+    "tape": "798-AAA",
+    "files": [
+     {
+      "name": "798-AAA.mp3",
+      "secs": 11568.0
+     }
+    ],
+    "desc": "Mission Commentary 589-603",
+    "log": [
+     529440,
+     542280
+    ],
+    "mc": [
+     589,
+     603
+    ],
+    "start": 529440,
+    "src": "transcript",
+    "end": 542280
+   },
+   {
+    "tape": "799-AAA",
+    "files": [
+     {
+      "name": "799-AAA.mp3",
+      "secs": 11519.0
+     }
+    ],
+    "desc": "Mission Commentary 604-613",
+    "log": [
+     542280,
+     563280
+    ],
+    "mc": [
+     604,
+     613
+    ],
+    "start": 542280,
+    "src": "transcript",
+    "end": 560130
+   },
+   {
+    "tape": "800-AAA",
+    "files": [
+     {
+      "name": "800-AAA.mp3",
+      "secs": 11529.0
+     }
+    ],
+    "desc": "Mission Commentary 614-636",
+    "log": [
+     563280,
+     579420
+    ],
+    "mc": [
+     614,
+     636
+    ],
+    "start": 560130,
+    "src": "between",
+    "end": 580440
+   },
+   {
+    "tape": "801-AAA",
+    "files": [
+     {
+      "name": "801-AAA.mp3",
+      "secs": 1785.0
+     }
+    ],
+    "desc": "Mission Commentary 637-651 EVA-3 tape lof4",
+    "log": [
+     579420,
+     589320
+    ],
+    "mc": [
+     637,
+     651
+    ],
+    "start": 580440,
+    "src": "transcript",
+    "end": 589380
+   },
+   {
+    "tape": "802-AAA",
+    "files": [
+     {
+      "name": "802-AAA.mp3",
+      "secs": 11576.0
+     }
+    ],
+    "desc": "Mission Commentary 652-671 EVA-3 tape lof 3",
+    "log": [
+     589320,
+     600900
+    ],
+    "mc": [
+     652,
+     671
+    ],
+    "start": 589380,
+    "src": "transcript",
+    "end": 600840
+   },
+   {
+    "tape": "803-AAA",
+    "files": [
+     {
+      "name": "803-AAA.mp3",
+      "secs": 11392.0
+     }
+    ],
+    "desc": "Mission Commentary 672-691 contains EVA (tape 2of 3) contains \"Children of the World Rock\"",
+    "log": [
+     600900,
+     612060
+    ],
+    "mc": [
+     672,
+     691
+    ],
+    "start": 600840,
+    "src": "between",
+    "end": 612060
+   },
+   {
+    "tape": "804-AAA",
+    "files": [
+     {
+      "name": "804-AAA.mp3",
+      "secs": 11645.0
+     }
+    ],
+    "desc": "Mission Commentary 692-696 contains EVA (tape 3of 3)",
+    "log": [
+     612060,
+     614400
+    ],
+    "mc": [
+     692,
+     696
+    ],
+    "start": 612060,
+    "src": "transcript",
+    "end": 614700
+   },
+   {
+    "tape": "805-AAA",
+    "files": [
+     {
+      "name": "805-AAA.mp3",
+      "secs": 11476.0
+     }
+    ],
+    "desc": "Mission Commentary 697-709",
+    "log": [
+     614400,
+     627840
+    ],
+    "mc": [
+     697,
+     709
+    ],
+    "start": 614700,
+    "src": "transcript",
+    "end": 627840
+   },
+   {
+    "tape": "806-AAA",
+    "files": [
+     {
+      "name": "806-AAA.mp3",
+      "secs": 11503.0
+     }
+    ],
+    "desc": "Mission Commentary 710-726",
+    "log": [
+     627840,
+     656820
+    ],
+    "mc": [
+     710,
+     726
+    ],
+    "start": 627840,
+    "src": "transcript",
+    "end": 656820
+   },
+   {
+    "tape": "807-AAA",
+    "files": [
+     {
+      "name": "807-AAA.mp3",
+      "secs": 4621.0
+     }
+    ],
+    "desc": "Mission Commentary 727-739",
+    "log": [
+     656820,
+     669120
+    ],
+    "mc": [
+     727,
+     739
+    ],
+    "start": 656820,
+    "src": "transcript",
+    "end": 668520
+   },
+   {
+    "tape": "809-AAA",
+    "files": [
+     {
+      "name": "809-AAA.mp3",
+      "secs": 11560.0
+     }
+    ],
+    "desc": "Mission Commentary 761-781",
+    "log": [
+     682380,
+     0
+    ],
+    "mc": [
+     761,
+     781
+    ],
+    "start": 682380,
+    "src": "transcript",
+    "end": 698340
+   },
+   {
+    "tape": "810-AAA",
+    "files": [
+     {
+      "name": "810-AAA.mp3",
+      "secs": 6556.0
+     }
+    ],
+    "desc": "Mission Commentary 782-797",
+    "log": [
+     698340,
+     714960
+    ],
+    "mc": [
+     782,
+     797
+    ],
+    "start": 698340,
+    "src": "transcript",
+    "end": 714960
+   },
+   {
+    "tape": "8U-AAA",
+    "files": [],
+    "desc": "Mission Commentary 798-817",
+    "log": [
+     714960,
+     755640
+    ],
+    "mc": [
+     798,
+     817
+    ],
+    "start": 714960,
+    "src": "transcript",
+    "end": 755520
+   },
+   {
+    "tape": "812-AAA",
+    "files": [
+     {
+      "name": "812-AAA.mp3",
+      "secs": 10934.0
+     }
+    ],
+    "desc": "Mission Commentary 818-836",
+    "log": [
+     755640,
+     770220
+    ],
+    "mc": [
+     818,
+     836
+    ],
+    "start": 755520,
+    "src": "transcript",
+    "end": 770220
+   },
+   {
+    "tape": "813-AAA",
+    "files": [
+     {
+      "name": "813-AAA.mp3",
+      "secs": 11320.0
+     }
+    ],
+    "desc": "Mission Commentary 837-854",
+    "log": [
+     770220,
+     785160
+    ],
+    "mc": [
+     837,
+     854
+    ],
+    "start": 770220,
+    "src": "transcript",
+    "end": 785340
+   },
+   {
+    "tape": "814-AAA",
+    "files": [
+     {
+      "name": "814-AAA.mp3",
+      "secs": 11866.0
+     }
+    ],
+    "desc": "Mission Commentary 855-875",
+    "log": [
+     785160,
+     833400
+    ],
+    "mc": [
+     855,
+     875
+    ],
+    "start": 785340,
+    "src": "transcript",
+    "end": 833400
+   },
+   {
+    "tape": "815-AAA",
+    "files": [
+     {
+      "name": "815-AAA.mp3",
+      "secs": 11509.0
+     }
+    ],
+    "desc": "Mission Commentary 876-897",
+    "log": [
+     833400,
+     851400
+    ],
+    "mc": [
+     876,
+     897
+    ],
+    "start": 833400,
+    "src": "transcript",
+    "end": 849720
+   },
+   {
+    "tape": "816-AAA",
+    "files": [
+     {
+      "name": "816-AAA.mp3",
+      "secs": 11419.0
+     }
+    ],
+    "desc": "Mission Commentary 898-910",
+    "log": [
+     849660,
+     862380
+    ],
+    "mc": [
+     898,
+     910
+    ],
+    "start": 849720,
+    "src": "transcript",
+    "end": 862440
+   },
+   {
+    "tape": "817-AAA",
+    "files": [
+     {
+      "name": "817-AAA.mp3",
+      "secs": 11380.0
+     }
+    ],
+    "desc": "Mission Commentary 911-917",
+    "log": [
+     862380,
+     873720
+    ],
+    "mc": [
+     911,
+     917
+    ],
+    "start": 862440,
+    "src": "transcript",
+    "end": 873840
+   },
+   {
+    "tape": "818-AAA",
+    "files": [
+     {
+      "name": "818-AAA.mp3",
+      "secs": 11499.0
+     }
+    ],
+    "desc": "Mission Commentary 918-932",
+    "log": [
+     873720,
+     910740
+    ],
+    "mc": [
+     918,
+     932
+    ],
+    "start": 873840,
+    "src": "transcript",
+    "end": 910880
+   },
+   {
+    "tape": "819-AAA",
+    "files": [
+     {
+      "name": "819-AAA.mp3",
+      "secs": 11472.0
+     }
+    ],
+    "desc": "Mission Commentary contains Trans Earth EVA 933-945",
+    "log": [
+     910740,
+     922080
+    ],
+    "mc": [
+     933,
+     945
+    ],
+    "start": 910880,
+    "src": "between",
+    "end": 922080
+   },
+   {
+    "tape": "820-AAA",
+    "files": [
+     {
+      "name": "820-AAA.mp3",
+      "secs": 11783.0
+     }
+    ],
+    "desc": "Mission Commentary 946-964",
+    "log": [
+     922080,
+     939060
+    ],
+    "mc": [
+     946,
+     964
+    ],
+    "start": 922080,
+    "src": "transcript",
+    "end": 939000
+   },
+   {
+    "tape": "821-AAA",
+    "files": [
+     {
+      "name": "821-AAA.mp3",
+      "secs": 11613.0
+     }
+    ],
+    "desc": "Mission Commentary 965-972",
+    "log": [
+     939060,
+     950520
+    ],
+    "mc": [
+     965,
+     972
+    ],
+    "start": 939000,
+    "src": "transcript",
+    "end": 950520
+   },
+   {
+    "tape": "822-AAA",
+    "files": [
+     {
+      "name": "822-AAA.mp3",
+      "secs": 11477.0
+     }
+    ],
+    "desc": "Mission Commentary 973-980",
+    "log": [
+     950520,
+     961740
+    ],
+    "mc": [
+     973,
+     980
+    ],
+    "start": 950520,
+    "src": "transcript",
+    "end": 960180
+   },
+   {
+    "tape": "823-AAA",
+    "files": [
+     {
+      "name": "823-AAA.mp3",
+      "secs": 11274.0
+     }
+    ],
+    "desc": "Mission Commentary 981-1000",
+    "log": [
+     961740,
+     997980
+    ],
+    "mc": [
+     981,
+     1000
+    ],
+    "start": 960180,
+    "src": "transcript",
+    "end": 998280
+   },
+   {
+    "tape": "824-AAA",
+    "files": [
+     {
+      "name": "824-AAA.mp3",
+      "secs": 11647.0
+     }
+    ],
+    "desc": "Mission Commentary 1001-1011",
+    "log": [
+     997980,
+     1009380
+    ],
+    "mc": [
+     1001,
+     1011
+    ],
+    "start": 998280,
+    "src": "between",
+    "end": 1008180
+   },
+   {
+    "tape": "825-AAA",
+    "files": [
+     {
+      "name": "825-AAA.mp3",
+      "secs": 11342.0
+     }
+    ],
+    "desc": "Mission Commentary 1011-1022",
+    "log": [
+     null,
+     null
+    ],
+    "mc": [
+     1011,
+     1022
+    ],
+    "start": 1008180,
+    "src": "transcript",
+    "end": 1020480
+   },
+   {
+    "tape": "826-AAA",
+    "files": [
+     {
+      "name": "826-AAA.mp3",
+      "secs": 11211.0
+     }
+    ],
+    "desc": "Mission Commentary 1023-1031",
+    "log": [
+     1020600,
+     1031520
+    ],
+    "mc": [
+     1023,
+     1031
+    ],
+    "start": 1020480,
+    "src": "transcript",
+    "end": 1030560
+   },
+   {
+    "tape": "827-AAA",
+    "files": [
+     {
+      "name": "827-AAA.mp3",
+      "secs": 10993.0
+     }
+    ],
+    "desc": "Mission Commentary 1031-1037",
+    "log": [
+     1031520,
+     1042560
+    ],
+    "mc": [
+     1031,
+     1037
+    ],
+    "start": 1030560,
+    "src": "transcript",
+    "end": 1042560
+   },
+   {
+    "tape": "828-AAA",
+    "files": [
+     {
+      "name": "828-AAA.mp3",
+      "secs": 6.0
+     }
+    ],
+    "desc": "Mission Commentary 1038-1052",
+    "log": [
+     1042560,
+     1078080
+    ],
+    "mc": [
+     1038,
+     1052
+    ],
+    "start": 1042560,
+    "src": "transcript",
+    "end": 1078080
+   },
+   {
+    "tape": "829-AAA",
+    "files": [
+     {
+      "name": "829-AAA.mp3",
+      "secs": 11460.0
+     }
+    ],
+    "desc": "Mission Commentary 1053-1067",
+    "log": [
+     1078080,
+     1089420
+    ],
+    "mc": [
+     1053,
+     1067
+    ],
+    "start": 1078080,
+    "src": "transcript",
+    "end": 1088580
+   },
+   {
+    "tape": "830-AAA",
+    "files": [
+     {
+      "name": "830-AAA.mp3",
+      "secs": 7270.0
+     }
+    ],
+    "desc": "Mission Commentary 1067-1084/EOM",
+    "log": [
+     1089420,
+     1100160
+    ],
+    "mc": [
+     1067,
+     1084
+    ],
+    "start": 1088580,
+    "src": "transcript",
+    "end": 1099680
+   }
+  ]
+ }
+}

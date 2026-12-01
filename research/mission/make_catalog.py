@@ -9,10 +9,11 @@ NASA's tape log (commentary.json: each commentary tape's mission elapsed time) a
   s  short pieces for the last minutes before the next tape (under 10 minutes), the same way
   h  Archive items whose files are raw control-room recordings, played through the hum filter
 
-Titles name what happens on each tape, from NASA's Apollo 11 timeline (SP-4029) and the tape log's notes.
+Titles name what happens on each tape: Apollo 11's by hand, from NASA's Apollo 11 timeline (SP-4029) and the tape
+log's notes; the other missions' from timelines.py (the same source for each), as title() below sets out.
 Dates are left out where the Archive's own disagree with the series' numbering.
 """
-import json, math, os
+import json, math, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -135,7 +136,45 @@ shorts = [
     group('Apollo11Audio', [('Apollo11OnboardAudioHighlightClip1.mp3', 'Apollo 11 onboard recording 1', '1969'), ('Apollo11OnboardAudioHighlightClip4.mp3', 'Apollo 11 onboard recording 4', '1969'),
                             ('3172.mp3', 'Apollo 11: go, no-go for lunar orbit, the landing and liftoff', '1969')], 'Apollo 11 recordings'),
 ]
-cat = {'k': 'mission', 'm': [apollo11], 'p': programs, 's': shorts, 'h': ['Apollo11Audio']}
+# The other missions' tapes (tapes.py: files and mission clock), each titled by what happens in it
+# (timelines.py, NASA's mission timelines): a turning point of the mission that happens in the tape (two, if
+# there are two, "A, then B"), else a long one (a moonwalk) it is still in, else a TV broadcast or docking, else a
+# lesser moment or routine burn, else where the mission is ("Translunar coast"). NOTES puts what the tape log
+# says a tape holds before all of that.
+sys.path.insert(0, HERE)
+import timelines as TL
+hms = lambda s: (-1 if s.startswith('-') else 1) * sum(int(x) * k for x, k in zip(s.strip('-').split(':'), (3600, 60, 1)))
+clock = lambda mission, real: real + sum(add for at, add in TL.CLOCK.get(mission, []) if real >= hms(at))
+NOTES = {'400-AAA.mp3': 'President Nixon calls the crew'}  # Apollo 12: "Mission Commentary through President Nixon's Phone Call"
+KEEP = ('Snoopy', 'Spider', 'Schweickart', 'Scott', 'Casper', 'Mattingly', 'Worden', 'Evans', 'Intrepid', 'Falcon', 'Orion', 'Challenger',
+        'Antares', 'Charlie', 'TV', 'Color')
+
+def lower(label):
+    return label if label.startswith(KEEP) else label[0].lower() + label[1:]
+
+def title(mission, a, b, f):
+    if f in NOTES: return NOTES[f]
+    ev = sorted((clock(mission, hms(e[0])), e[1], e[2], clock(mission, hms(e[3])) if len(e) > 3 else None) for e in TL.EVENTS[mission])
+    inside = [e for e in ev if a <= e[0] < b]
+    top = [e for e in inside if e[1] == 1]
+    if top:
+        first, *more = top
+        if more and len(first[2]) + len(more[-1][2]) < 56: return first[2] + ', then ' + lower(more[-1][2])
+        return first[2]
+    going = [e for e in ev if e[3] and e[0] < a and e[3] - a >= 600]  # a moonwalk still going, for 10 minutes or more of the tape
+    if going: return going[-1][2] + ', continued'
+    if inside: return min(inside, key=lambda e: (e[1], e[0]))[2]
+    mid = (a + b) / 2
+    return [name for t, name in sorted((clock(mission, hms(t)), name) for t, name in TL.PHASES[mission]) if t <= mid][-1]
+
+def mission(name):
+    t = json.load(open(os.path.join(HERE, 'tapes.json')))[name]
+    return {'n': name, 'i': t['item'], 'L': TL.LAUNCH[name], 't': [f"{f}|{math.ceil(secs)}|{a}|{b}|{title(name, a, b, f)}" for f, secs, a, b, how in t['tapes']]}
+
+missions = [mission('Apollo 8'), mission('Apollo 9'), mission('Apollo 10'), apollo11, mission('Apollo 12'), mission('Apollo 14'), mission('Apollo 15'),
+            mission('Apollo 16'), mission('Apollo 17')]
+# The hum filter: the missions whose tapes carry 60 Hz mains hum (hum.json: Apollo 9, 10, 11 and 12; not 8 or 14 to 17)
+cat = {'k': 'mission', 'm': missions, 'p': programs, 's': shorts, 'h': ['Apollo9', 'Apollo10', 'Apollo11Audio', 'Apollo12Audio']}
 # checks: every file is on the Archive and plays; programs fit between tapes; shorts are short
 for g in programs:
     for e in g['e']:
@@ -152,5 +191,5 @@ with open(out, 'w', encoding='utf-8') as f:
 json.load(open(out))
 n = lambda gs: sum(len(g['e']) for g in gs)
 hours = lambda gs, k: sum(int(e.split('|')[1]) for g in gs for e in g['e']) / 3600
-print(f"{len(apollo11['t'])} Apollo 11 tapes, {sum(int(t.split('|')[1]) for t in apollo11['t']) / 3600:.1f} h; "
+print(', '.join(f"{m['n']} {len(m['t'])} tapes" for m in missions) + f"; {sum(int(t.split('|')[1]) for m in missions for t in m['t']) / 3600:.0f} h of tapes; "
       f"{n(programs)} programs, {hours(programs, 0):.1f} h; {n(shorts)} short pieces, {hours(shorts, 0) * 60:.0f} min → {os.path.relpath(out, ROOT)}")

@@ -464,7 +464,7 @@ function parseCatalog(C) {
   // slot (buildFeed); cm: how its pauses are measured (tools/loudness_survey.js); hp: the hum filter, for raw
   // control-room recordings.
   const M = C.mission || { m: [], p: [], s: [] }, H = new Set(M.h || []), hum = (id) => (H.has(id) ? { hp: HUM } : {});
-  P.tapes = M.m.flatMap((m) => m.t.map((e, i) => { const [f, d, ms, me, t] = sp(e); return Object.assign({ k: 'prog', id: m.i, f, d: +d, d0: +d, t, m: m.n, L: m.L, ms: +ms, me: +me, n: i + 1, of: m.t.length, tape: true, cm: 'grid' }, hum(m.i)); }));
+  P.tapes = M.m.flatMap((m) => m.t.map((e, i) => { const [f, d, ms, me, t] = sp(e); return Object.assign({ k: 'prog', id: m.i, f, d: +d, d0: +d, t, m: m.n, L: m.L, ms: +ms, me: +me, n: i + 1, of: m.t.length, tape: true, cm: 'grid' }, hum(m.i)); })).map((x, gi) => Object.assign(x, { gi })); // gi: its place among all the missions' tapes
   const pieces = (gs, k, cm) => gs.flatMap((g) => g.e.map((e) => { const [f, d, t, y] = sp(e); return Object.assign({ k, id: g.i, f, d: +d, t, y, x: g.x || '' }, cm ? { cm } : {}, hum(g.i)); }));
   P.mprog = pieces(M.p, 'prog', 'spread'); P.mshort = pieces(M.s, 'clip');
   return P;

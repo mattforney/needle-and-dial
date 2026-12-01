@@ -1,6 +1,7 @@
 # Mission Control: measures its files on GitHub's servers, which can reach the Archive: the loudness of each
 # (raw control-room tapes through the page's hum filter) and the pauses in the talk where a station break can
-# stop a tape or a program (tools/loudness_survey.js). Six machines share the files still to measure; a last
+# stop a tape or a program (tools/loudness_survey.js). Twenty machines share the files still to measure (about
+# 1,100 hours of tapes once Apollo 8 to 17 were in, 1 Dec 2026); a last
 # job joins their results, derives the levels (tools/levels.js) and commits catalog/measurements.json and
 # catalog/levels.json back to the mission-control branch. Files already measured are skipped, so it resumes;
 # the weekly Archive check measures new files the same way once this is on main.
@@ -23,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -38,7 +39,7 @@ jobs:
           python3 tools/build.py
           node tools/loudness_survey.js pick all dist/all.json
           cp catalog/measurements.json dist/part.json
-          node tools/loudness_survey.js measure dist/all.json dist/part.json --retry-errors --redo-tapes --shard ${{ matrix.shard }}/6
+          node tools/loudness_survey.js measure dist/all.json dist/part.json --retry-errors --redo-tapes --shard ${{ matrix.shard }}/20
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -115,8 +115,8 @@ function feedAudit(label, S, segs, stats, prev) {
     if (g.jump && !(segs[i - 1] && segs[i - 1].f === g.f)) fails.push(`${g.f} at ${fmtT(g.s)} loads its file again for no jump`);
     if (g.tape) for (const [a, b] of shut(g)) if (g.skip < b - 0.05 && g.out > a + 0.05) fails.push(`${g.f} at ${fmtT(g.s)} plays ${Math.round(Math.min(g.out, b) - Math.max(g.skip, a))} s of dead air it should close up (${a}–${b} s)`);
   });
-  const starts = segs.filter((g) => g.tape && g.pi === 0).map((g) => g.n);
-  starts.forEach((n, i) => { if (i && n !== (starts[i - 1] % segs.find((g) => g.tape).of) + 1) fails.push(`tape ${n} follows tape ${starts[i - 1]}`); });
+  const starts = segs.filter((g) => g.tape && g.pi === 0), all = P.tapes.length; // each mission's tapes in order, the missions in order, round again
+  starts.forEach((g, i) => { if (i && g.gi !== (starts[i - 1].gi + 1) % all) fails.push(`${g.m} tape ${g.n} follows ${starts[i - 1].m} tape ${starts[i - 1].n}`); });
   if (stats) Object.assign(stats, { programs: segs.filter((g) => g.k === 'prog' && !g.pi).length, long: starts.length, filler: segs.filter((g) => g.k === 'clip' || g.k === 'interval').reduce((a, g) => a + g.d, 0) / WEEK, longest: 0, worstID: { dev: Math.max(0, ...segs.filter((g) => g.k === 'id').map((g) => Math.abs(g.s - Math.round(g.s / HOUR) * HOUR))) }, intervals: 0, maxInterval: 0, imaging: 0 });
   for (const f of fails.slice(0, 5)) bad(`${label}: ${f}`);
   if (fails.length > 5) bad(`${label}: ${fails.length - 5} more`);
