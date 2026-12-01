@@ -16,6 +16,9 @@ on:
 permissions:
   contents: write
 
+# One run at a time, each from the branch as it stands when it starts (not the commit that queued it), so a run
+# queued behind another sees its results: on 1 Dec two runs both measured Apollo 12's 359-AAA, and the second
+# couldn't commit over the first.
 concurrency:
   group: mission-measure
   cancel-in-progress: false
@@ -30,6 +33,8 @@ jobs:
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -54,6 +59,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v5
         with:
           node-version: 24
