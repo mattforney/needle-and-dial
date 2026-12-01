@@ -9,7 +9,7 @@ languages play; left out are the Library's "ethnic characterizations" genre (dia
 and the sides whose titles carry a slur or a minstrel-show word (held.json); comedy plays, with a note.
 
 One take of each recording: a matrix the Jukebox has more than once (the same performance recorded again) keeps
-its most played take. Each side: "Archive item|file|seconds|year|title|performer", the performer as the Library
+its most played take. A file under 25 seconds (cut short) or over 10 minutes is left out. Each side: "Archive item|file|seconds|year|title|performer", the performer as the Library
 names the side's primary performers ("Nora Bayes"), or nothing where it doesn't.
 
   python3 research/jukebox/catalog.py [--start 2026-12-07]
@@ -80,7 +80,7 @@ def main():
     items = [x for x in json.load(gzip.open(os.path.join(HERE, 'items.json.gz'), 'rt'))['items'] if x['identifier'].startswith('loc-jukebox-')]
     rows = json.load(gzip.open(os.path.join(HERE, 'details.json.gz'), 'rt'))['rows']
     held = set(json.load(open(os.path.join(HERE, 'held.json')))['ids'])
-    why = {'caricature': 0, 'title': 0, 'no file': 0, 'year': 0, 'another take': 0}
+    why = {'caricature': 0, 'title': 0, 'no file': 0, 'length': 0, 'year': 0, 'another take': 0}
     best = {}
     for x in items:
         d = rows.get(x['identifier']) or {}
@@ -90,6 +90,8 @@ def main():
             why['title'] += 1; continue
         if not d.get('f') or not d.get('secs') or d.get('dark') or 'error' in d:
             why['no file'] += 1; continue
+        if not 25 <= d['secs'] <= 600:  # a file cut short (2 s of an oratorio, 16 s of a cakewalk), or one 15 minutes long
+            why['length'] += 1; continue
         y = year_of(x)
         if not 1900 <= y <= 1925:
             why['year'] += 1; continue

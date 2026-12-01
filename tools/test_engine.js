@@ -317,7 +317,7 @@ for (const n of snaps) {
     const st = { breaks: 0, chime: 0, jingle: 0, none: 0, skipped: 0, tight: Infinity }, a = recs[S.key];
     for (const g of segs) {
       if (g.k !== 'id' && g.k !== 'imaging') continue;
-      const list = g.k === 'imaging' ? a.sweeper : a.top && a.top.length ? a.top : a.legal, pick = annChoose(a, g, g.d);
+      const list = g.k === 'imaging' ? a.sweeper.filter((c) => !c.yr || c.yr === g.yr) : a.top && a.top.length ? a.top : a.legal, pick = annChoose(a, g, g.d); // a year's line only in its week (the Jukebox)
       st.breaks++;
       if (!pick) { st.none++; continue; }
       if (pick !== list[g.n % list.length]) st.skipped++;

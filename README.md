@@ -94,7 +94,7 @@ Add `?debug=1` to the address to show an event log at the bottom of the page. It
 
 ## Credits
 
-Audio and metadata come from Internet Archive contributors, the Old Time Radio Researchers, LibriVox, the Great 78 Project, the Live Music Archive tapers, Musopen, NASA (Mission Control's mission commentary and programs) and the netlabels credited on air. The jingles' beds are public-domain recordings: 78s from the Library of Congress's National Jukebox, the Great 78 Project and other Archive uploads, a Musopen recording, a netlabel release and NASA's Voyager data. Rights notes for each station are in the app's About section.
+Audio and metadata come from Internet Archive contributors, the Old Time Radio Researchers, LibriVox, the Great 78 Project, the Live Music Archive tapers, Musopen, NASA (Mission Control's mission commentary and programs), the Library of Congress's National Jukebox (the Jukebox's records, from the Archive's copies) and the netlabels credited on air. The jingles' beds are public-domain recordings: 78s from the Library of Congress's National Jukebox, the Great 78 Project and other Archive uploads, a Musopen recording, a netlabel release and NASA's Voyager data. Rights notes for each station are in the app's About section.
 
 ## License
 
