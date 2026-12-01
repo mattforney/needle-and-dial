@@ -9,7 +9,7 @@ name: Mission Control measure
 on:
   push:
     branches: [mission-control]
-    paths: [catalog/mission.json, tools/loudness_survey.js, .github/workflows/mission-measure.yml]
+    paths: [catalog/mission.json, tools/loudness_survey.js, tools/levels.js, .github/workflows/mission-measure.yml]
 
 permissions:
   contents: write
