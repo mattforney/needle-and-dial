@@ -247,12 +247,14 @@ for (const n of snaps) {
   for (const st of MAN.stations) for (const x of st.clips) if (!(Array.isArray(x.voice) && x.voice[0] > 0 && x.voice[0] < x.voice[1] && x.voice[1] <= x.seconds + 0.1)) bad(`${st.call} ${x.id}: where its voice is (${JSON.stringify(x.voice)}) should lie inside its ${x.seconds} s`);
   // A new station waits for its announcer: until its takes are approved its breaks play its own sound (Mission
   // Control's, the Quindar tones alone). Once it has takes it comes off this list, or the test says so.
-  const AWAITING = { mission: 'voice audition from 30 Nov 2026' };
+  const AWAITING = {};
   for (const S of STATIONS) {
     const has = !!(recs[S.key] && recs[S.key].legal.length && recs[S.key].sweeper.length);
     if (AWAITING[S.key]) { if (has) bad(`${S.call} has recorded announcements now: take it off AWAITING`); else console.log(`NOTE ${S.call}: no recorded announcements yet (${AWAITING[S.key]}), so its breaks play its own sound`); }
     else if (!has) bad(`${S.call}: no recorded legal IDs or sweepers in audio/announcements`);
   }
+  // A Quindar station's takes go between the tones, as the page has them (it marks them q when it loads).
+  for (const S of STATIONS) if (S.quindar && recs[S.key]) for (const list of Object.values(recs[S.key])) for (const c of list) c.q = true;
   const fitStats = (S, segs) => {
     const st = { breaks: 0, chime: 0, jingle: 0, none: 0, skipped: 0, tight: Infinity }, a = recs[S.key];
     for (const g of segs) {
@@ -263,7 +265,7 @@ for (const n of snaps) {
       if (pick !== list[g.n % list.length]) st.skipped++;
       if (pick.jingle) st.jingle++;
       if (annChime(pick, g.d)) st.chime++;
-      st.tight = Math.min(st.tight, ...list.map((x) => g.d - x.end - (x.jingle ? 0 : ANN_TAIL)));
+      st.tight = Math.min(st.tight, ...list.map((x) => g.d - x.end - (x.q ? api.Q_PRE + api.Q_POST : x.jingle ? 0 : ANN_TAIL)));
     }
     return st;
   };
@@ -285,7 +287,7 @@ for (const n of snaps) {
     const st = fitStats(S, segs);
     if (st.none) bad(`${label}: ${st.none} breaks too short for any recording`);
     if (st.skipped && w === 0) console.log(`${PB} s breaks ${S.call}: ${st.skipped} of ${st.breaks} breaks too short for the recording next in turn, so the next one that fits`);
-    if (w === 0) console.log(`${PB} s breaks ${S.call}: ${st.breaks} breaks, ${st.tight >= 0 ? `every recording fits every one of its kind (${st.tight.toFixed(2)} s to spare at the tightest)` : 'some too short for a recording'}, the chime after ${Math.round(st.chime / st.breaks * 100)}%${st.jingle ? `, a jingle at ${st.jingle}` : ''}${ck.kept ? `; ${ck.kept} programs keep their slot with ${ID} s` : ''}`);
+    if (w === 0) console.log(`${PB} s breaks ${S.call}: ${st.breaks} breaks, ${st.tight >= 0 ? `every recording fits every one of its kind (${st.tight.toFixed(2)} s to spare at the tightest${S.quindar ? ', between the Quindar tones' : ''})` : 'some too short for a recording'}, the chime after ${Math.round(st.chime / st.breaks * 100)}%${st.jingle ? `, a jingle at ${st.jingle}` : ''}${ck.kept ? `; ${ck.kept} programs keep their slot with ${ID} s` : ''}`);
     if (S.type === 'music') {
       // one sweeper before the first record at or after :15, :30 and :45, the k-th never before k quarter hours
       const per = new Map();
