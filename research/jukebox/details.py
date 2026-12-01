@@ -40,38 +40,42 @@ def fetch(url, tries=6, wait=120):
 
 def loc():
     """Every item in the Library's collection: id, title, date, primary performers, contributors with roles,
-    genre, language and the description (which names the issue: "Victor 18615. Matrix/Take: B-23205/1.")."""
-    out, page, per = {}, 1, 1000
-    t0 = time.time()
-    while True:
-        u = LOC + '?' + urllib.parse.urlencode({'fo': 'json', 'c': per, 'sp': page, 'at': 'results,pagination'})
-        try:
-            d = fetch(u)
-        except urllib.error.HTTPError as e:
-            if per > 150 and e.code in (400, 413, 500):  # too many a page for the API: smaller pages
-                per, page = 150, len(out) // 150 + 1
-                print('pages of 150 from page', page, flush=True)
-                continue
-            raise
-        for r in d.get('results', []):
-            m = re.search(r'jukebox-(\d+)', r.get('id') or r.get('url') or '')
-            if not m: continue
-            it = r.get('item') or {}
-            out['jukebox-' + m.group(1)] = {
-                'title': r.get('title'), 'date': r.get('date'),
-                'primary': r.get('contributor_primary') or [],
-                'contributors': it.get('contributors') or [],
-                'genre': r.get('subject_genre') or [], 'language': r.get('language') or [],
-                'description': r.get('description') or [],
-            }
-        pg = d.get('pagination') or {}
-        print(f'page {page}: {len(out)} of {pg.get("of")} items, {time.time() - t0:.0f} s', flush=True)
-        if not pg.get('next'): break
-        page += 1
-        time.sleep(12)
+    genre, language and the description (which names the issue: "Victor 18615. Matrix/Take: B-23205/1.").
+    The search pages no further than about 8,000 results (page 9 of 1,000 is a 404, 1 Dec 2026), so it asks a
+    year at a time, none of which holds more than about 1,700."""
+    out, t0, total = {}, time.time(), None
+    for year in list(range(1900, 1926)) + [None]:  # None: the whole collection once more, for anything undated
+        page = 1
+        while True:
+            q = {'fo': 'json', 'c': 1000, 'sp': page, 'at': 'results,pagination'}
+            if year: q['dates'] = f'{year}/{year}'
+            try:
+                d = fetch(LOC + '?' + urllib.parse.urlencode(q))
+            except urllib.error.HTTPError as e:
+                if e.code == 404: break  # past the last page the search will give
+                raise
+            new = 0
+            for r in d.get('results', []):
+                m = re.search(r'jukebox-(\d+)', r.get('id') or r.get('url') or '')
+                if not m or 'jukebox-' + m.group(1) in out: continue
+                it = r.get('item') or {}
+                out['jukebox-' + m.group(1)] = {
+                    'title': r.get('title'), 'date': r.get('date'),
+                    'primary': r.get('contributor_primary') or [],
+                    'contributors': it.get('contributors') or [],
+                    'genre': r.get('subject_genre') or [], 'language': r.get('language') or [],
+                    'description': r.get('description') or [],
+                }
+                new += 1
+            pg = d.get('pagination') or {}
+            if year is None: total = pg.get('of')
+            print(f'{year or "all"} page {page}: {new} new, {len(out)} in all, {time.time() - t0:.0f} s', flush=True)
+            time.sleep(12)
+            if not pg.get('next') or (year is None and page >= 8): break  # the undated pass stops at the search's limit
+            page += 1
     with gzip.open(os.path.join(HERE, 'loc.json.gz'), 'wt', encoding='utf-8') as f:
-        json.dump({'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'items': out}, f, separators=(',', ':'))
-    print('done:', len(out), 'items;', sum(1 for x in out.values() if x['primary']), 'with a primary performer')
+        json.dump({'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'total': total, 'items': out}, f, separators=(',', ':'))
+    print('done:', len(out), 'items of', total, ';', sum(1 for x in out.values() if x['primary']), 'with a primary performer')
 
 
 def secs_of(v):
