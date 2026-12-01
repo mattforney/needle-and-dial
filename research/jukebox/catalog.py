@@ -9,8 +9,8 @@ languages play; left out are the Library's "ethnic characterizations" genre (dia
 and the sides whose titles carry a slur or a minstrel-show word (held.json); comedy plays, with a note.
 
 One take of each recording: a matrix the Jukebox has more than once (the same performance recorded again) keeps
-its most played take. A file under 25 seconds (cut short) or over 10 minutes is left out, and so is one the
-measuring run found no sound in (catalog/measurements.json). Each side: "Archive item|file|seconds|year|title|performer", the performer as the Library
+its most played take. A file under 25 seconds (cut short) or over 10 minutes is left out, and so is one the measuring
+run (catalog/measurements.json) found no sound in, or found cut off: shorter than 95% of its listed length. Each side: "Archive item|file|seconds|year|title|performer", the performer as the Library
 names the side's primary performers ("Nora Bayes"), or nothing where it doesn't.
 
   python3 research/jukebox/catalog.py [--start 2026-12-07]
@@ -83,8 +83,10 @@ def main():
     held = set(json.load(open(os.path.join(HERE, 'held.json')))['ids'])
     # A file the measuring run (.github/workflows/jukebox-measure.yml) found no sound in: not a recording we can play.
     mp = os.path.join(ROOT, 'catalog', 'measurements.json')
-    dead = {(m['id'], m['f']) for m in (json.load(open(mp))['files'] if os.path.exists(mp) else []) if m.get('pool') == 'juke' and m.get('error')}
-    why = {'caricature': 0, 'title': 0, 'no file': 0, 'no sound': 0, 'length': 0, 'year': 0, 'another take': 0}
+    # Its length as measured, where it has been: a file can be far shorter than the Archive lists it (1.5 s of silence).
+    meas = {(m['id'], m['f']): m for m in (json.load(open(mp))['files'] if os.path.exists(mp) else []) if m.get('pool') == 'juke'}
+    dead = {k for k, m in meas.items() if m.get('error')}
+    why = {'caricature': 0, 'title': 0, 'no file': 0, 'no sound': 0, 'length': 0, 'cut off': 0, 'year': 0, 'another take': 0}
     best = {}
     for x in items:
         d = rows.get(x['identifier']) or {}
@@ -98,6 +100,11 @@ def main():
             why['no sound'] += 1; continue
         if not 25 <= d['secs'] <= 600:  # a file cut short (2 s of an oratorio, 16 s of a cakewalk), or one 15 minutes long
             why['length'] += 1; continue
+        # A file the Archive has only the start of: shorter as measured than as listed, and nearly always cut at a
+        # 4 KB boundary, with no run-out (970 of the measured files; a whole file measures within 5% of its listing).
+        m = meas.get((x['identifier'], d['f']))
+        if m and m.get('dur') and m['dur'] < 0.95 * d['secs']:
+            why['cut off'] += 1; continue
         y = year_of(x)
         if not 1900 <= y <= 1925:
             why['year'] += 1; continue
