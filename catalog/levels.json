@@ -1,4 +1,4 @@
-{"made":"2026-12-01","target":-20,"peak":-1,"limit":6,"pad":0.3,"files":20164,"items":{
+{"made":"2026-12-01","target":-20,"peak":-1,"limit":6,"pad":0.3,"files":20165,"items":{
 "001netlabel-jazz-01-recorcholis":{"01-recorcholis.mp3":[-4.7,0.2,434.5],"02-flujo.mp3":[-7.5,0,393],"03-linea.mp3":[-7.3,0.3,499],"04-telonio.mp3":[-5.9,3.1,552.9],"05-siametico.mp3":[-6.6,0.2,436],"06-adoradores-del-sol.mp3":[-4.7,0.8,587.9],"07-el-inutil.mp3":[-3.5,0.3,403.1]},
 "14NewAstronautsPressConference":{"492-AAI.mp3":[-0.8,0,2958.1,-0.8,[78.4,115.2,186.5,340,384.8,491.3,594.7,717.7,755.5,875.5,971.4,1000.2,1126,1244.9,1263.5,1422.7,1473.4,1605.8,1636.3,1783.1,1808.1,1912.3,2043.4,2157.1,2189.5,2258.6,2352.1,2497.4,2605.5,2627,2709.3,2876.5]]},
 "78_a-peruvian-triste-b-pan-american-waltz_carlos-valderrama_gbia0001886a":{"(a) Peruvian Triste (b) Pan-American Waltz - Carlos Valderrama-restored.mp3":[-2.7,0,280.5]},
@@ -13050,6 +13050,7 @@
 "loc-jukebox-652740-i-m-gone":{"jukebox-652740_i-m-gone.mp3":[-3.5,0,174]},
 "loc-jukebox-652741-p-s-mr-johnson-sends-best-regards":{"jukebox-652741_p-s-mr-johnson-sends-best-regards.mp3":[-3.3,0,190.6]},
 "loc-jukebox-652748-song-without-words":{"jukebox-652748_song-without-words.mp3":[8.7,0,2,4.7]},
+"loc-jukebox-652779-when-you-and-i-were-young-maggie":{"jukebox-652779_when-you-and-i-were-young-maggie.mp3":[2,0.5,195.8,0]},
 "loc-jukebox-652784-the-gypsy-s-warning":{"jukebox-652784_the-gypsy-s-warning.mp3":[2.1,0,216.4,0]},
 "loc-jukebox-652790-second-regiment-connecticut-national-guard-march":{"jukebox-652790_second-regiment-connecticut-national-guard-march.mp3":[-3.2,0,212.5]},
 "loc-jukebox-652792-a-little-bit-of-heaven":{"jukebox-652792_a-little-bit-of-heaven.mp3":[-1.2,0,185.9]},

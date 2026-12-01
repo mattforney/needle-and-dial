@@ -488609,6 +488609,29 @@
    "tail_quiet": 0,
    "gap_silent": 0,
    "hp": 20
+  },
+  {
+   "pool": "juke",
+   "id": "loc-jukebox-652779-when-you-and-i-were-young-maggie",
+   "f": "jukebox-652779_when-you-and-i-were-young-maggie.mp3",
+   "d": 196,
+   "bytes": 6288658,
+   "secs_download": 3.9,
+   "codec": "mp3",
+   "channels": 2,
+   "rate": 44100,
+   "kbps": 256,
+   "I": -22,
+   "LRA": 8.3,
+   "TP": 0.6,
+   "dur": 196.5,
+   "prog": -27.6,
+   "lead_silent": 0.8,
+   "tail_silent": 1,
+   "lead_quiet": 0.8,
+   "tail_quiet": 1,
+   "gap_silent": 0,
+   "hp": 20
   }
  ],
  "finished": "2026-11-27T00:35:56.325Z"
