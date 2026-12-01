@@ -9,6 +9,11 @@ on:
     branches: [jukebox]
     paths: [research/jukebox/details.py, .github/workflows/jukebox-details.yml]
   workflow_dispatch:
+    inputs:
+      archive_run:
+        description: An earlier run whose Archive part to use instead of reading the Archive again (its run id)
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -20,18 +25,20 @@ concurrency:
 jobs:
   loc:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.ref }}
       - run: python3 research/jukebox/details.py loc
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: jukebox-loc
           path: research/jukebox/loc.json.gz
 
   archive:
+    if: ${{ !inputs.archive_run }}
     strategy:
       fail-fast: false
       matrix:
@@ -50,6 +57,7 @@ jobs:
 
   collect:
     needs: [loc, archive]
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -60,6 +68,14 @@ jobs:
           pattern: jukebox-*
           path: research/jukebox
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.archive_run }}
+        with:
+          pattern: jukebox-archive-*
+          path: research/jukebox
+          merge-multiple: true
+          run-id: ${{ inputs.archive_run }}
+          github-token: ${{ github.token }}
       - run: python3 research/jukebox/details.py merge
       - name: Commit the results
         run: |

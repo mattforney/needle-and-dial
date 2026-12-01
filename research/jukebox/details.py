@@ -70,12 +70,17 @@ def loc():
             pg = d.get('pagination') or {}
             if year is None: total = pg.get('of')
             print(f'{year or "all"} page {page}: {new} new, {len(out)} in all, {time.time() - t0:.0f} s', flush=True)
+            save(out, total)  # what it has so far, should the run stop
             time.sleep(12)
             if not pg.get('next') or (year is None and page >= 8): break  # the undated pass stops at the search's limit
             page += 1
+    save(out, total)
+    print('done:', len(out), 'items of', total, ';', sum(1 for x in out.values() if x['primary']), 'with a primary performer')
+
+
+def save(out, total):
     with gzip.open(os.path.join(HERE, 'loc.json.gz'), 'wt', encoding='utf-8') as f:
         json.dump({'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'total': total, 'items': out}, f, separators=(',', ':'))
-    print('done:', len(out), 'items of', total, ';', sum(1 for x in out.values() if x['primary']), 'with a primary performer')
 
 
 def secs_of(v):
@@ -108,7 +113,8 @@ def archive(shard):
 
 
 def merge():
-    loc_items = json.load(gzip.open(os.path.join(HERE, 'loc.json.gz'), 'rt'))['items']
+    lp = os.path.join(HERE, 'loc.json.gz')
+    loc_items = json.load(gzip.open(lp, 'rt'))['items'] if os.path.exists(lp) else {}
     arc = {}
     for p in sorted(glob.glob(os.path.join(HERE, 'archive-*.json'))): arc.update(json.load(open(p)))
     rows = {}
