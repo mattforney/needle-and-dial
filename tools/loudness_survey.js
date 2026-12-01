@@ -4,7 +4,8 @@
 //   node tools/loudness_survey.js pick              writes research/loudness/sample.json (needs dist/catalog.json)
 //   node tools/loudness_survey.js pick all [OUT]    every file in the catalog (default research/loudness/all.json)
 //   node tools/loudness_survey.js selftest          measures synthetic files whose answers are known
-//   node tools/loudness_survey.js measure LIST OUT [--max N] [--retry-errors] [--redo-from CHECK.json]
+//   node tools/loudness_survey.js measure LIST OUT [--max N] [--retry-errors] [--redo-from CHECK.json] [--shard i/n]
+//   node tools/loudness_survey.js merge OUT PART...  joins shards' results into OUT
 //       downloads each listed file once, one at a time, and measures it; files already in OUT are skipped,
 //       so it resumes. --retry-errors measures again the ones that failed; --redo-from, the ones an Archive
 //       check (dist/archive-check.json) found changed in length. OUT is rewritten only if something changed.
@@ -97,30 +98,26 @@ function ends(db) {
 }
 
 // Pauses in the talk, where a station break can stop a long recording (Mission Control's tapes and programs):
-// from the 100 ms block levels, runs of at least PAUSE_MIN blocks within PAUSE_DB of the file's floor (its 2nd
-// percentile, the hiss between words) and at least 3 dB under its median (the talk), as the time of each
-// run's middle in seconds. Not all are kept: 'grid'
-// (a tape, which always starts on the hour or half hour) keeps the four nearest each half hour into the file,
-// within 5.5 minutes of it, where the tops of the hour fall; 'spread' (a program, which can start anywhere)
-// keeps the longest in each 90 seconds.
-const PAUSE_MIN = 10, PAUSE_DB = 6;
+// from the 100 ms block levels, the quietest stretches of PAUSE_MIN blocks, 0.4 s (the ones whose loudest block is
+// lowest), as the time of each stretch's middle in seconds. The quietest, not those under some threshold: on a
+// hissing, talk-dense control-room tape a full second's silence is rare, but there is always a gap between
+// sentences somewhere near the hour, and that is where a break should go. 'grid' (a tape, which always starts
+// on the hour or half hour) keeps the three quietest within 5.5 minutes of each half hour into the file, where
+// the tops of the hour fall; 'spread' (a program, which can start anywhere) the quietest in each 90 seconds.
+const PAUSE_MIN = 4;
 function pauses(db, cm) {
-  const lv = db.filter((x) => x > -110).sort((a, b) => a - b);
-  if (!lv.length) return [];
-  const th = Math.min(lv[Math.floor(lv.length * 0.02)] + PAUSE_DB, lv[Math.floor(lv.length / 2)] - 3), runs = [];
-  for (let i = 0, a = -1; i <= db.length; i++) {
-    const q = i < db.length && db[i] < th;
-    if (q && a < 0) a = i;
-    if (!q && a >= 0) { if (i - a >= PAUSE_MIN) runs.push({ t: (a + i) / 20, n: i - a }); a = -1; }
-  }
-  const keep = new Set(), dur = db.length / 10;
-  if (cm === 'grid') {
-    for (let k = 1; k * 1800 < dur; k++) runs.filter((r) => Math.abs(r.t - k * 1800) <= 330).sort((x, y) => Math.abs(x.t - k * 1800) - Math.abs(y.t - k * 1800)).slice(0, 4).forEach((r) => keep.add(r));
-  } else {
-    const best = new Map(); for (const r of runs) { const w = Math.floor(r.t / 90), b = best.get(w); if (!b || r.n > b.n) best.set(w, r); }
-    best.forEach((r) => keep.add(r));
-  }
-  return [...keep].sort((x, y) => x.t - y.t).map((r) => r1(r.t));
+  const W = PAUSE_MIN, peak = [];
+  for (let i = 0; i + W <= db.length; i++) { let m = -Infinity; for (let k = i; k < i + W; k++) if (db[k] > m) m = db[k]; peak.push(m); }
+  const quietest = (a, b, count) => {
+    const idx = []; for (let i = Math.max(0, a); i < Math.min(peak.length, b); i++) idx.push(i);
+    idx.sort((x, y) => peak[x] - peak[y]);
+    const got = []; for (const i of idx) { if (got.every((j) => Math.abs(j - i) >= 2 * W)) got.push(i); if (got.length === count) break; }
+    return got.map((i) => r1((i + W / 2) / 10));
+  };
+  const out = [], dur = db.length / 10;
+  if (cm === 'grid') for (let k = 1; k * 1800 < dur; k++) out.push(...quietest((k * 1800 - 330) * 10, (k * 1800 + 330) * 10, 3));
+  else for (let w = 0; w * 90 < dur; w++) out.push(...quietest(w * 900, (w + 1) * 900, 1));
+  return [...new Set(out)].sort((x, y) => x - y);
 }
 
 // ---- the sample: about ten files a pool, spread over the pool's Archive items, the same every time
@@ -178,13 +175,16 @@ function prune(out, { retryErrors, redo } = {}) {
   return before - out.files.length;
 }
 const changedLength = (checkPath) => new Set(JSON.parse(fs.readFileSync(checkPath, 'utf8')).results.filter((r) => r.status === 'length').map((r) => r.id + '/' + r.f));
-async function survey(samplePath, outPath, { max = Infinity, retryErrors = false, redoFrom = null } = {}) {
+// shard "i/n": of the files still to measure, every nth from the ith, so n machines can share them (merge joins
+// their results after).
+async function survey(samplePath, outPath, { max = Infinity, retryErrors = false, redoFrom = null, shard = null } = {}) {
   const sample = JSON.parse(fs.readFileSync(samplePath, 'utf8')), existed = fs.existsSync(outPath);
   const out = existed ? JSON.parse(fs.readFileSync(outPath, 'utf8'))
     : { started: new Date().toISOString(), ffmpeg: execFileSync('ffmpeg', ['-version']).toString().split('\n')[0], method: { block_ms: 100, rate: RATE, silent_dbfs: SILENT, quiet_db_below_program: QUIET, highpass_hz: HP }, files: [] };
   const dropped = prune(out, { retryErrors, redo: redoFrom ? changedLength(redoFrom) : null });
   if (dropped) console.log(`measuring ${dropped} again`);
   const done = new Set(out.files.map((x) => x.id + '/' + x.f));
+  if (shard) { const [i, n] = shard.split('/').map(Number), todo = sample.files.filter((s) => !done.has(s.id + '/' + s.f)); sample.files = todo.filter((_, k) => k % n === i); console.log(`shard ${i} of ${n}: ${sample.files.length} of the ${todo.length} files still to measure`); }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nd-loud-'));
   let k = 0, n = 0;
   for (const s of sample.files) {
@@ -206,6 +206,19 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
   const have = new Set(out.files.map((x) => x.id + '/' + x.f)), left = sample.files.filter((s) => !have.has(s.id + '/' + s.f)).length;
   if (n || dropped || !existed) { if (!left) out.finished = new Date().toISOString(); fs.writeFileSync(outPath, JSON.stringify(out, null, 1) + '\n'); }
   console.log(`${Math.min(n, sample.files.length)} measured this run; ${out.files.length} in all (${out.files.filter((x) => x.error).length} failed), ${left} left`);
+}
+
+// ---- join the results of shards: each file's record from the first file that has one without an error
+function merge(outPath, parts) {
+  const out = JSON.parse(fs.readFileSync(outPath, 'utf8')), have = new Map(out.files.map((x, k) => [x.id + '/' + x.f, k]));
+  let added = 0;
+  for (const p of parts) for (const x of JSON.parse(fs.readFileSync(p, 'utf8')).files) {
+    const key = x.id + '/' + x.f, k = have.get(key);
+    if (k == null) { have.set(key, out.files.length); out.files.push(x); added++; }
+    else if (out.files[k].error && !x.error) { out.files[k] = x; added++; }
+  }
+  if (added) fs.writeFileSync(outPath, JSON.stringify(out, null, 1) + '\n');
+  console.log(`merged ${parts.length} parts: ${added} records new or mended, ${out.files.length} in all`);
 }
 
 // ---- summary by pool
@@ -258,6 +271,7 @@ if (require.main !== module) return;
 const [cmd, ...args] = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const run = { pick: () => pick(args[0] === 'all', args[0] === 'all' ? args[1] : args[0]), selftest: () => selftest(), report: () => report(args[0]),
-  measure: () => survey(args[0], args[1], { max: opt('--max') ? +opt('--max') : Infinity, retryErrors: args.includes('--retry-errors'), redoFrom: opt('--redo-from') }) }[cmd];
+  measure: () => survey(args[0], args[1], { max: opt('--max') ? +opt('--max') : Infinity, retryErrors: args.includes('--retry-errors'), redoFrom: opt('--redo-from'), shard: opt('--shard') }),
+  merge: () => merge(args[0], args.slice(1)) }[cmd];
 if (!run) { console.error('usage: node tools/loudness_survey.js pick | selftest | measure SAMPLE OUT | report OUT'); process.exitCode = 2; }
 else Promise.resolve(run()).catch((e) => { console.error(e); process.exitCode = 1; });
