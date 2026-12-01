@@ -162,6 +162,7 @@ async function open(browser, sc, opt) {
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('http://nd.test/?debug=1' + (sc.qs ? '&' + sc.qs : '') + (process.env.ND_QS ? '&' + process.env.ND_QS : ''));
   await page.click(`#presets button[data-i="${await page.evaluate((k) => window.SKY.STATIONS.findIndex((x) => x.key === k), S.key)}"]`); // the page's own list: a station not yet on the air isn't in it
+  if (sc.tune) await page.evaluate(([b, f]) => window.SKY.sweepTo(b, f, 1), sc.tune); // on from the preset (a tap), then over to the station the check is about
   const firstUrl = url(sc.first.seg);
   let started = false;
   for (let i = 0; i < 40 && !started; i++) { started = (await players(page)).some((p) => p.src === firstUrl && p.t > 0.2); if (!started) await sleep(200); }
@@ -330,6 +331,7 @@ async function labelsCheck(browser) {
     knob: document.querySelector('#tuneKnob').getAttribute('aria-valuetext'), knobNow: document.querySelector('#tuneKnob').getAttribute('aria-valuenow'),
     rows: [...document.querySelectorAll('#rows .row')].map((r) => ({ name: r.getAttribute('aria-label'), cur: r.getAttribute('aria-current'), desc: (r.getAttribute('aria-describedby') || '').split(' ').map((id) => (document.getElementById(id) || {}).textContent || '').join(' ') })),
   }));
+  st.title = st.title.replace(/^Preview · /, ''); // a preview copy (build.py --preview or --next) says so first
   if (!st.title.startsWith(CALL.gramophone + ' · ') || !/ — Needle & Dial$/.test(st.title)) problems.push('the tab title while tuned: ' + st.title);
   if (!st.knobNow || st.knob !== st.dial || !st.knob.includes(CALL.gramophone)) problems.push(`the tuning knob says “${st.knob}”, the dial “${st.dial}”`);
   const long = st.rows.filter((r) => !r.name || r.name.split(/\s+/).length > 8);
@@ -338,7 +340,7 @@ async function labelsCheck(browser) {
   if (bare.length) problems.push(`${bare.length} station rows without what's on in their description`);
   if (st.rows.filter((r) => r.cur === 'true').length !== 1) problems.push('station rows marked current: ' + st.rows.filter((r) => r.cur === 'true').length);
   await page.click('#power'); await sleep(600);
-  const off = await page.evaluate(() => document.title);
+  const off = (await page.evaluate(() => document.title)).replace(/^Preview · /, '');
   if (!/^Needle & Dial — /.test(off)) problems.push('the tab title with the radio off: ' + off);
   return finish(t, 'labels: tab title, tuning knob value, station rows', problems);
 }
@@ -755,6 +757,64 @@ async function previewPlay(browser) {
 
 // Clock sync: the page should adopt the server's time when the device is clearly off, and not otherwise.
 // slowMs holds the page's time check that long before the server stamps its answer: a slow uplink, or a busy server.
+// Mission Control (a 'feed': on a page whose snapshots carry it, as tools/build.py --next makes before its first
+// week). Tuned in to a tape with the screen locked on a strict browser: at the hour the tape stops in its pause
+// for the legal ID between the Quindar tones (CAPCOM's key-down tone, 2525 Hz, before the voice; the release
+// tone, 2475 Hz, after it; nothing after that), then picks up where it stopped.
+async function feedPlay(browser) {
+  const name = 'Mission Control: a tape stops for the legal ID between the Quindar tones, then picks up where it stopped';
+  const K = api.STATIONS.find((x) => x.key === 'mission'), nx = (c) => SCH.at(K, c.start + c.seg.d + 0.01);
+  let c = K ? SCH.at(K, tnow() + 120) : null, n1 = c && nx(c), n2 = n1 && nx(n1);
+  const fits = () => c.seg.tape && c.seg.d > 90 && n1.seg.k === 'id' && n2.seg.f === c.seg.f && n2.seg.pi === c.seg.pi + 1;
+  for (let k = 0; c && k < 3000 && !fits(); k++) { c = n1; n1 = n2; n2 = nx(n2); }
+  if (!c || !fits()) return { name: name + ' (not on this page)', ok: true, problems: [], log: '' };
+  const takes = JSON.parse(JSON.stringify((ANN && ANN.mission) || {}));
+  for (const list of Object.values(takes)) for (const x of list) x.q = true; // as the page marks them
+  const pick = api.annChoose(takes, n1.seg, n1.seg.d);
+  if (!pick) return { name, ok: false, problems: ['no take of KAPO\'s fits its legal ID'], log: '' };
+  const sc = { at: end(c), first: c, lead: 30, tune: ['AM', K.f], len: { [url(c.seg)]: c.seg.e0 + 5 } };
+  wavFor(sc, url(c.seg)); // the tape's stand-in runs hours: made now, so the fake server isn't slow with its first answer
+  const t = await open(browser, sc, { strict: true, timers: 'slow' });
+  const { page } = t, problems = [];
+  await page.evaluate(() => window.__lock());
+  await until(page, n1.start + 2);
+  const ps = await players(page);
+  if (!ps.some((p) => p.carrier && isClip(p) && !p.loop)) problems.push('expected the ID clip on the carrier: ' + JSON.stringify(ps.map((p) => p.src.slice(-40))));
+  else {
+    const w = await page.evaluate(async ([Q_LEN, Q_PRE, Q_POST, e]) => {
+      const b = new DataView(await (await fetch(window.SKY.A.src)).arrayBuffer()), sr = b.getUint32(24, true), n = (b.byteLength - 44) / 2, x = (i) => b.getInt16(44 + 2 * i, true) / 32768;
+      const span = (t0, t1) => [Math.max(0, Math.round(t0 * sr)), Math.min(n, Math.round(t1 * sr))];
+      const peak = (t0, t1) => { const [a, z] = span(t0, t1); let m = 0; for (let i = a; i < z; i++) m = Math.max(m, Math.abs(x(i))); return m; };
+      const rms = (t0, t1) => { const [a, z] = span(t0, t1); let s = 0; for (let i = a; i < z; i++) s += x(i) * x(i); return 10 * Math.log10(s / Math.max(1, z - a) + 1e-12); };
+      const tone = (t0, t1) => { const [a, z] = span(t0, t1), pow = (hz) => { const w = 2 * Math.cos((2 * Math.PI * hz) / sr); let s1 = 0, s2 = 0; for (let i = a; i < z; i++) { const s0 = x(i) + w * s1 - s2; s2 = s1; s1 = s0; } return s1 * s1 + s2 * s2 - w * s1 * s2; }; return pow(2525) > pow(2475) ? 2525 : 2475; };
+      // The release tone is the last sound in the clip: it ends at its last sample over -50 dBFS (its 5 ms ramp
+      // goes below that only in its final millisecond), so it starts Q_LEN before. Before it, the open line.
+      let last = n - 1; while (last > 0 && Math.abs(x(last)) < 0.00316) last--;
+      const rel = (last + 1) / sr - Q_LEN;
+      return { sr, len: n / sr, k: [tone(0.02, Q_LEN - 0.02), rms(0.02, Q_LEN - 0.02)], hush: peak(Q_LEN + 0.02, Q_PRE - 0.02), voice: peak(Q_PRE, Q_PRE + e), gap: rel - (Q_PRE + e), open: peak(rel - (Q_POST - Q_LEN) + 0.02, rel - 0.01), r: [tone(rel + 0.02, rel + Q_LEN - 0.02), rms(rel + 0.02, rel + Q_LEN - 0.02)] };
+    }, [0.25, 0.5, 0.55, pick.end]).catch((e) => ({ err: String(e) }));
+    if (w.err) problems.push('could not read the clip: ' + w.err);
+    else {
+      if (Math.abs(w.len - (n1.seg.d + 2)) > 0.01) problems.push(`the clip runs ${w.len.toFixed(2)} s; expected ${n1.seg.d + 2}`);
+      if (w.k[0] !== 2525 || Math.abs(w.k[1] + 27) > 1.5) problems.push(`the key-down tone: ${w.k[0]} Hz at ${w.k[1].toFixed(1)} dBFS RMS; expected 2525 Hz at -27`);
+      if (!(w.hush < 0.01)) problems.push(`sound between the key-down tone and the voice: peak ${w.hush.toFixed(3)}`);
+      if (!(w.voice > 0.1)) problems.push('no voice after the key-down tone: peak ' + w.voice.toFixed(3));
+      if (w.r[0] !== 2475 || Math.abs(w.r[1] + 27) > 1.5) problems.push(`the last sound, the release tone: ${w.r[0]} Hz at ${w.r[1].toFixed(1)} dBFS RMS; expected 2475 Hz at -27`);
+      if (!(w.gap > 0.28 && w.gap < 0.8)) problems.push(`the release tone ${w.gap.toFixed(2)} s after the voice's end; expected ${(0.55 - 0.25).toFixed(2)} s, a little more where the voice runs on in this decoding`);
+      if (!(w.open < 0.01)) problems.push(`sound just before the release tone: peak ${w.open.toFixed(3)}`);
+    }
+  }
+  await until(page, n2.start + 6);
+  const after = await players(page), want = n2.seg.skip + Math.max(0, 6 - (n2.seg.lead || 0)), tp = after.find((p) => p.carrier && p.src === url(n2.seg));
+  if (!tp) problems.push('after the ID: expected the tape again: ' + JSON.stringify(after.map((p) => p.src.slice(-40))));
+  else if (!(tp.t - want > -1.5 && tp.t - want < 4.5)) problems.push(`the tape picked up at ${tp.t.toFixed(1)} s; it stopped at ${n2.seg.skip} s, so ${want.toFixed(1)} s now`);
+  const log = await page.evaluate(() => window.SKY.log());
+  const line = new RegExp(`→ ${K.call} id at 0 of ${n1.seg.d} s: (.*)`).exec(log);
+  if (!line || line[1] !== pick.id + ' between the Quindar tones') problems.push(`the ID should be ${pick.id} between the Quindar tones: ${line ? line[0] : 'no line for it'}`);
+  if (/couldn't ready|straight from its file|interval signal/.test(log)) problems.push('unexpected: ' + /.*(couldn't ready|straight from its file|interval signal).*/.exec(log)[0]);
+  return finish(t, name, problems);
+}
+
 async function clockSync(browser, skewMs, slowMs = 0) {
   const ctx = await browser.newContext();
   await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
@@ -783,6 +843,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push(() => run(browser, sc, opt));
   const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+    ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push(f);
   // A few checks at a time: they keep real time, and a crowded machine makes players start late.

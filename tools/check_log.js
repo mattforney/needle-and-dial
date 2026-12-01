@@ -137,7 +137,8 @@ function recordTiming(seg, lines, out) {
 }
 
 // Station breaks in the station's recorded voice (builds from 28 Nov on), from the line that starts each
-// ("→ WGPN imaging at 0 of 10 s: sweeper-2 and the chime"): the recording and the chime, the recording
+// ("→ WGPN imaging at 0 of 10 s: sweeper-2 and the chime"; Mission Control's "legal-1 between the Quindar
+// tones", its tones in place of a chime, counted the same): the recording and the chime, the recording
 // alone where the break has no room for the chime, a jingle (a legal ID over music, never a chime after
 // it), the recording straight from its file where the page hadn't readied the break in time (no chime),
 // or the chime alone where the station has no recording that fits. Not ready in time is expected only just after a tune-in; anywhere else it means readying failed or
@@ -160,7 +161,7 @@ function stationBreaks(lines, out) {
     if (m) {
       const how = m[5] || '', clip = (/^((?:legal|sweeper|jingle)-\d+)\b/.exec(how) || [])[1] || null;
       breaks.push({ L, call: m[1], kind: m[2], off: +m[3], clip, name: `${m[1]} ${clip || (m[2] === 'id' ? 'legal ID' : 'station break')}`,
-        how: !how ? 'old' : / and the chime$/.test(how) ? 'chime' : /, straight from its file$/.test(how) ? 'file' : how === 'the chime' ? 'none' : /^no recording fits/.test(how) ? 'squeezed' : /^jingle-\d+$/.test(how) ? 'jingle' : /^(legal|sweeper)-\d+$/.test(how) ? 'alone' : 'other',
+        how: !how ? 'old' : / (and the chime|between the Quindar tones)$/.test(how) ? 'chime' : /, straight from its file$/.test(how) ? 'file' : how === 'the chime' ? 'none' : /^no recording fits/.test(how) ? 'squeezed' : /^jingle-\d+$/.test(how) ? 'jingle' : /^(legal|sweeper)-\d+$/.test(how) ? 'alone' : 'other',
         grace: !!tuned && L.t - tuned.t < 15, joined: first && +m[3] > 0, late: finishing && +m[3] > 0 });
     }
     first = false; finishing = false;

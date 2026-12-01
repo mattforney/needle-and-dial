@@ -125,6 +125,7 @@ def inline_for(weeks):
 
 
 html = tpl.replace('__CATALOG__', inline_for(page)).replace('__BUILD__', build_id())
+noindex = lambda h: h.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)  # a preview copy stays out of search results
 (ROOT / 'dist' / 'index.html').write_text(html.replace('__DEBUG__', 'false').replace('__PREVIEW__', 'null'), encoding='utf-8')
 if '--debug' in sys.argv[1:]:
     (ROOT / 'dist' / 'index-debug.html').write_text(html.replace('__DEBUG__', 'true').replace('__PREVIEW__', 'null'), encoding='utf-8')
@@ -137,7 +138,7 @@ if '--preview' in sys.argv[1:]:
     when = datetime.date.fromisoformat(made).strftime('%-d %b') if made else ''
     note = (f"The new levels (catalog/levels.json{' of ' + when if when else ''}), a {GAP} s load gap before each recording and {BREAK} s station breaks, on this week's schedule. "
             "Trims and gaps change some lengths, so it won't match the live site minute for minute. Use Chrome or Firefox on a computer: an iPhone can't set levels.")
-    pv = tpl.replace('__CATALOG__', inline_for(weeks)).replace('__BUILD__', build_id() + ' preview').replace('__DEBUG__', 'false')
+    pv = noindex(tpl.replace('__CATALOG__', inline_for(weeks)).replace('__BUILD__', build_id() + ' preview').replace('__DEBUG__', 'false'))
     (ROOT / 'dist' / 'preview.html').write_text(pv.replace('__PREVIEW__', json.dumps({'note': note}, ensure_ascii=False).replace('</', '<\\/')), encoding='utf-8')
     print('preview: levels for', sum(len(v) for s in weeks for v in (s.get('levels') or {}).values()), 'files in', ', '.join(s['from'] for s in weeks))
 if '--next' in sys.argv[1:]:
@@ -149,7 +150,7 @@ if '--next' in sys.argv[1:]:
     names = {'mission': 'Mission Control (KAPO, 1200 AM)'}
     note = (f"{', '.join(names.get(k, k) for k in new) or 'Nothing new'} isn't on the live site yet: this copy adds it to this week's schedule. "
             "Everything else is the live schedule.")
-    nx = tpl.replace('__CATALOG__', inline_for(weeks)).replace('__BUILD__', build_id() + ' next').replace('__DEBUG__', 'false')
+    nx = noindex(tpl.replace('__CATALOG__', inline_for(weeks)).replace('__BUILD__', build_id() + ' next').replace('__DEBUG__', 'false'))
     (ROOT / 'dist' / 'next.html').write_text(nx.replace('__PREVIEW__', json.dumps({'note': note, 'limiter': False}, ensure_ascii=False).replace('</', '<\\/')), encoding='utf-8')
     print('next: adds', ', '.join(new) or 'nothing', 'with levels for', sum(len(v) for v in extra.values()), 'files')
 print('catalog bytes', len(blob.encode()), 'sha256', hashlib.sha256(blob.encode()).hexdigest()[:16])
