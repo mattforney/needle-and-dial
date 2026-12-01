@@ -1171,6 +1171,123 @@
      "spoken": "Find your spot. The band's tuning up. The Taper's Section, one-oh-one point nine."
     }
    ]
+  },
+  {
+   "key": "mission",
+   "call": "KAPO",
+   "name": "Mission Control",
+   "band": "AM",
+   "f": "1200",
+   "fmt": "NASA’s mission feed, launch to splashdown",
+   "voice": "am_eric",
+   "freq": "twelve hundred",
+   "city": "Houston",
+   "clips": [
+    {
+     "kind": "legal",
+     "text": "KAPO Houston. Mission Control, twelve hundred.",
+     "id": "legal-1",
+     "spoken": "K [A](/ˈA/) P O Houston. Mission Control, twelve hundred.",
+     "file": "mission/legal-1.mp3",
+     "seconds": 4.03,
+     "voice": [
+      0.41,
+      3.31
+     ],
+     "approved": "2026-11-30"
+    },
+    {
+     "kind": "legal",
+     "text": "Mission Control, twelve hundred. KAPO Houston.",
+     "id": "legal-2",
+     "spoken": "Mission Control, twelve hundred. K [A](/ˈA/) P O Houston.",
+     "file": "mission/legal-2.mp3",
+     "seconds": 4.05,
+     "voice": [
+      0.41,
+      3.34
+     ],
+     "approved": "2026-11-30"
+    },
+    {
+     "kind": "legal",
+     "text": "This is KAPO Houston, Mission Control, twelve hundred. The space program, as it happened.",
+     "id": "legal-3",
+     "spoken": "This is K [A](/ˈA/) P O Houston, Mission Control, twelve hundred. The space program, as it happened.",
+     "file": "mission/legal-3.mp3",
+     "seconds": 6.22,
+     "voice": [
+      0.42,
+      5.52
+     ],
+     "approved": "2026-11-30"
+    },
+    {
+     "kind": "sweeper",
+     "text": "All systems are go. Mission Control, twelve hundred.",
+     "id": "sweeper-1",
+     "spoken": "All systems are go. Mission Control, twelve hundred.",
+     "file": "mission/sweeper-1.mp3",
+     "seconds": 3.8,
+     "voice": [
+      0.42,
+      3.08
+     ],
+     "approved": "2026-11-30"
+    },
+    {
+     "kind": "sweeper",
+     "text": "From the launch pad to the Sea of Tranquility. Mission Control, twelve hundred.",
+     "id": "sweeper-2",
+     "spoken": "From the launch pad to the Sea of Tranquility. Mission Control, twelve hundred.",
+     "file": "mission/sweeper-2.mp3",
+     "seconds": 5.05,
+     "voice": [
+      0.4,
+      4.37
+     ],
+     "approved": "2026-11-30"
+    },
+    {
+     "kind": "sweeper",
+     "text": "We read you loud and clear. Mission Control, twelve hundred.",
+     "id": "sweeper-3",
+     "spoken": "We [read](/ɹˈid/) you loud and clear. Mission Control, twelve hundred.",
+     "file": "mission/sweeper-3.mp3",
+     "seconds": 4.0,
+     "voice": [
+      0.42,
+      3.29
+     ],
+     "approved": "2026-11-30"
+    },
+    {
+     "kind": "sweeper",
+     "text": "The voice of Apollo Control, around the clock. Mission Control, twelve hundred.",
+     "id": "sweeper-4",
+     "spoken": "The voice of Apollo Control, around the clock. Mission Control, twelve hundred.",
+     "file": "mission/sweeper-4.mp3",
+     "seconds": 5.22,
+     "voice": [
+      0.42,
+      4.53
+     ],
+     "approved": "2026-11-30"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Houston, standing by. Mission Control, twelve hundred.",
+     "id": "sweeper-5",
+     "spoken": "Houston, standing by. Mission Control, twelve hundred.",
+     "file": "mission/sweeper-5.mp3",
+     "seconds": 3.92,
+     "voice": [
+      0.4,
+      3.21
+     ],
+     "approved": "2026-11-30"
+    }
+   ]
   }
  ]
 }

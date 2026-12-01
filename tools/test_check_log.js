@@ -186,6 +186,9 @@ const timed = (from, lag = 0.1, beat = lag) => (ev) => {
 {
   const r = check(fs.readFileSync(path.join(__dirname, 'fixtures', 'chrome-break.log'), 'utf8'));
   expect('break log: played with the chime', r.breaks && r.breaks.ok && /Station breaks   1 \(1 sweeper; none while locked\): 1 the recording and the chime$/m.test(r.report) && /Station breaks: PASS/.test(r.report), r);
+  // Mission Control frames its voice with the Quindar tones instead of a chime: the same break, played whole.
+  const qd = check(fs.readFileSync(path.join(__dirname, 'fixtures', 'chrome-break.log'), 'utf8').replace('sweeper-5 and the chime', 'sweeper-5 between the Quindar tones'));
+  expect('break log: between the Quindar tones', qd.breaks && qd.breaks.ok && /: 1 the recording and the chime$/m.test(qd.report), qd);
   const f = check(fs.readFileSync(path.join(__dirname, 'fixtures', 'chrome-break-fails.log'), 'utf8'));
   expect('break log: a recording that won’t load', f.breaks && !f.breaks.ok && /1 the chime instead of a recording that wouldn’t load/.test(f.report) && /Not readied      WGPN sweeper-5: HTTP 404 \(12:54:15\); WGPN sweeper-1: HTTP 404 \(12:54:42\)/.test(f.report), f);
   expect('break log: what failed', /Station breaks: FAIL\n  - 12:54:42 WGPN sweeper-5 wouldn't load, so the chime played instead\n  - WGPN sweeper-5 couldn't be readied for its break: HTTP 404/.test(f.report), f);

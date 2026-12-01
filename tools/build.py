@@ -11,8 +11,11 @@ dist/fonts/       the page's fonts (fonts/), self-hosted
 ND_NOW=2026-12-01T12:00Z overrides the build's idea of now, for testing week changes.
 --debug also writes dist/index-debug.html, with the event log on unless the address says
 ?debug=0, for testing on a phone, where adding ?debug=1 to the address is awkward.
+--next also writes dist/next.html: the live page with any station the catalog has and the snapshots
+don't yet (a new station, before its first week), and its levels, for trying it before it goes on air.
 --preview also writes dist/preview.html: the same weeks with catalog/levels.json applied to all of
-them, as it stands, the load gap and the longer station breaks (ndlib.GAP, ndlib.BREAK), and a banner
+them, as it stands, the load gap and the longer station breaks (ndlib.GAP, ndlib.BREAK), any station
+the catalog has and the snapshots don't yet (a new station, before its first week), and a banner
 with a switch for the limiter, for listening to levels before they go on air (they do so only with a
 new week's snapshot; see tools/snapshot.py).
 """
@@ -24,7 +27,7 @@ import shutil
 import subprocess
 import sys
 
-from ndlib import BREAK, GAP, ROOT, catalog_levels, head_catalog, in_effect, load_snapshots, week_date, week_index
+from ndlib import BREAK, GAP, ROOT, catalog_levels, date_week, head_catalog, in_effect, load_snapshots, week_date, week_index
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -116,25 +119,60 @@ def changed_levels(a, b):
     return {k: lb.get(k) for k in sorted(set(la) | set(lb)) if la.get(k) != lb.get(k)}
 
 
+# Mission Control's tapes air by the clock alone (tools/feed_airing.js), so a page needs the levels of only the
+# tapes that air in its weeks, and two weeks more in case a weekly rebuild is missed; the others' (most of 384
+# tapes, about 300 bytes each) stay in the snapshots. Programs and short pieces air any week: theirs all stay.
+def airing_only(weeks):
+    out, step = [], 7 * 86400
+    for i, s in enumerate(weeks):
+        mc = (s.get('catalog') or {}).get('mission')
+        if not mc or not s.get('levels'):
+            out.append(s); continue
+        t0 = date_week(s['from']) * step
+        t1 = date_week(weeks[i + 1]['from']) * step if i + 1 < len(weeks) else t0 + 3 * step
+        r = subprocess.run(['node', str(ROOT / 'tools' / 'feed_airing.js')], input=json.dumps({'catalog': s['catalog'], 'windows': [[t0, t1]]}),
+                           capture_output=True, text=True, check=True)
+        keep = {tuple(x) for x in json.loads(r.stdout)[0]}
+        tapes = {(m['i'], t.split('|')[0]) for m in mc.get('m', []) for t in m['t']}
+        out.append(dict(s, levels={item: {f: v for f, v in files.items() if (item, f) not in tapes or (item, f) in keep} for item, files in s['levels'].items()}))
+    return out
+
+
 def inline_for(weeks):
+    weeks = airing_only(weeks)
     slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': {k: v for k, v in b['catalog'].items() if a['catalog'].get(k) != v}}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in zip(weeks, weeks[1:])]
     return json.dumps(slim, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
 html = tpl.replace('__CATALOG__', inline_for(page)).replace('__BUILD__', build_id())
+noindex = lambda h: h.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)  # a preview copy stays out of search results
 (ROOT / 'dist' / 'index.html').write_text(html.replace('__DEBUG__', 'false').replace('__PREVIEW__', 'null'), encoding='utf-8')
 if '--debug' in sys.argv[1:]:
     (ROOT / 'dist' / 'index-debug.html').write_text(html.replace('__DEBUG__', 'true').replace('__PREVIEW__', 'null'), encoding='utf-8')
 if '--preview' in sys.argv[1:]:
     lv_path = ROOT / 'catalog' / 'levels.json'
-    weeks = [dict(s, levels=catalog_levels(s['catalog']), gap=GAP, brk=BREAK) for s in page]
+    # and any station the catalog has that the snapshots don't yet (a new one, before its first week), so it can be heard
+    weeks = [dict(s, catalog=dict(s['catalog'], **{k: v for k, v in cat.items() if k not in s['catalog']}), gap=GAP, brk=BREAK) for s in page]
+    weeks = [dict(s, levels=catalog_levels(s['catalog'])) for s in weeks]
     made = json.loads(lv_path.read_text(encoding='utf-8')).get('made') or ''
     when = datetime.date.fromisoformat(made).strftime('%-d %b') if made else ''
     note = (f"The new levels (catalog/levels.json{' of ' + when if when else ''}), a {GAP} s load gap before each recording and {BREAK} s station breaks, on this week's schedule. "
             "Trims and gaps change some lengths, so it won't match the live site minute for minute. Use Chrome or Firefox on a computer: an iPhone can't set levels.")
-    pv = tpl.replace('__CATALOG__', inline_for(weeks)).replace('__BUILD__', build_id() + ' preview').replace('__DEBUG__', 'false')
+    pv = noindex(tpl.replace('__CATALOG__', inline_for(weeks)).replace('__BUILD__', build_id() + ' preview').replace('__DEBUG__', 'false'))
     (ROOT / 'dist' / 'preview.html').write_text(pv.replace('__PREVIEW__', json.dumps({'note': note}, ensure_ascii=False).replace('</', '<\\/')), encoding='utf-8')
     print('preview: levels for', sum(len(v) for s in weeks for v in (s.get('levels') or {}).values()), 'files in', ', '.join(s['from'] for s in weeks))
+if '--next' in sys.argv[1:]:
+    # dist/next.html: the live page with the station the catalog has and the snapshots don't yet (a new station,
+    # before its first week) on the dial, with its levels, for trying it on a phone before it goes on the air.
+    new = [k for k in cat if all(k not in s['catalog'] for s in page)]
+    extra = catalog_levels({k: cat[k] for k in new})
+    weeks = [dict(s, catalog=dict(s['catalog'], **{k: cat[k] for k in new}), levels=dict(s.get('levels') or {}, **extra)) for s in page]
+    names = {'mission': 'Mission Control (KAPO, 1200 AM)'}
+    note = (f"{', '.join(names.get(k, k) for k in new) or 'Nothing new'} isn't on the live site yet: this copy adds it to this week's schedule. "
+            "Everything else is the live schedule.")
+    nx = noindex(tpl.replace('__CATALOG__', inline_for(weeks)).replace('__BUILD__', build_id() + ' next').replace('__DEBUG__', 'false'))
+    (ROOT / 'dist' / 'next.html').write_text(nx.replace('__PREVIEW__', json.dumps({'note': note, 'limiter': False}, ensure_ascii=False).replace('</', '<\\/')), encoding='utf-8')
+    print('next: adds', ', '.join(new) or 'nothing', 'with levels for', sum(len(v) for v in extra.values()), 'files')
 print('catalog bytes', len(blob.encode()), 'sha256', hashlib.sha256(blob.encode()).hexdigest()[:16])
 print('week', k, '(' + week_date(k) + '); snapshots on the page:', ', '.join(s['from'] for s in page))
 print('html bytes', len(html.encode()))

@@ -12,6 +12,12 @@ and writes one MP3 per voice, a manifest with where each line sits in it, and th
 read each line as, so the call letters' pronunciation can be checked without listening.
 
   python3 tools/voices/audition.py OUT_DIR [--voices af_heart,am_michael] [--shard 0/4] [--speed 1.0]
+
+With --lines FILE it renders a new station's draft lines instead (a JSON file: "station", as the page would
+list it, and "lines", each an id, a kind and its text, call letters written as they look), every voice levelled
+to the recorder's loudness. With --quindar each line sits between the Quindar tones, as Mission Control airs
+them: CAPCOM's key-down tone (2,525 Hz) before the voice and the release tone (2,475 Hz) after, a quarter
+second each.
 """
 import argparse, json, os, re, subprocess, sys, time
 
@@ -31,6 +37,7 @@ INTROS = {
     'nocturne': "Next, Bach's Goldberg Variations, played by Shelley Katz.",
     'freeform': 'Coming up, Riding Alone for Thousands of Miles, with Brick City Love Song.',
     'tapers': 'From the Live Music Archive: the Grateful Dead, at Barton Hall, Cornell University, May eighth, nineteen seventy-seven.',
+    'mission': 'Next: Apollo Eleven, day five. The landing.',
 }
 # English voices in Kokoro v1.0, used if VOICES.md can't be read.
 FALLBACK = ('af_heart af_alloy af_aoede af_bella af_jessica af_kore af_nicole af_nova af_river af_sarah af_sky '
@@ -48,8 +55,8 @@ def stations():
     for m in re.finditer(r"\{ key: '(\w+)', band: '(AM|FM)', f: ([\d.]+), call: '([A-Z]{4})', name: '([^']+)', fmt: '([^']+)'.*?say: '([^']+)'", src):
         key, band, f, call, name, fmt, say = m.groups()
         out.append({'key': key, 'band': band, 'f': f, 'call': call, 'name': name, 'fmt': fmt, 'say': say})
-    if len(out) != 10:
-        sys.exit(f'expected 10 stations on the page, found {len(out)}')
+    if len(out) < 10:
+        sys.exit(f"expected the page's stations, found only {len(out)}")
     return out
 
 
@@ -62,6 +69,35 @@ def spoken(text):
         letters = ' '.join('[A](/\u02c8A/)' if c == 'A' else c for c in m.group(1).split())
         return letters + (' .' if m.group(2) else '')
     return re.sub(r'\b([A-Z](?: [A-Z])+)\b(\.)?', say, text)
+
+
+LUFS = -20.0  # the recorder's loudness (tools/voices/package.py)
+Q_LEAD, Q_TAIL, Q_LEN, Q_DB = 0.25, 0.3, 0.25, -27.0  # Quindar: gaps around the voice, tone length, tone level (dBFS RMS)
+
+
+def trim(x, np):
+    """The voice without the silence Kokoro leaves at its ends: from the first to the last 5 ms above -50 dBFS."""
+    w = SR // 200
+    on = np.nonzero(np.abs(x[:len(x) // w * w]).reshape(-1, w).max(axis=1) > 10 ** (-50 / 20))[0]
+    return x[on[0] * w:(on[-1] + 1) * w] if len(on) else x
+
+
+def tone(hz, np):
+    """A Quindar tone: a quarter second of sine, with 5 ms ramps so it starts and stops without a click."""
+    n, r = int(Q_LEN * SR), int(0.005 * SR)
+    x = np.sin(2 * np.pi * hz * np.arange(n) / SR) * (10 ** (Q_DB / 20) * np.sqrt(2))
+    ramp = 0.5 - 0.5 * np.cos(np.pi * np.arange(r) / r)
+    x[:r] *= ramp; x[-r:] *= ramp[::-1]
+    return x.astype(np.float32)
+
+
+def lufs(x, np, sf):
+    """Integrated loudness of the voice, by ffmpeg's ebur128 meter."""
+    import tempfile
+    with tempfile.NamedTemporaryFile(suffix='.wav') as f:
+        sf.write(f.name, x, SR)
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f.name, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True)
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr)[-1])
 
 
 def grades():
@@ -91,17 +127,25 @@ def main():
     ap.add_argument('--voices', default='')
     ap.add_argument('--speed', type=float, default=1.0)
     ap.add_argument('--shard', default='0/1', help='render every nth voice from the ith: 1/4 is the 2nd, 6th, ...')
+    ap.add_argument('--lines', default='', help="a new station's draft lines (JSON), instead of the page's stations")
+    ap.add_argument('--quindar', action='store_true', help='frame each line with the Quindar tones')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     import numpy as np
     import soundfile as sf
     from kokoro import KPipeline
 
-    st = stations()
-    lines = [{'id': 'lineup', 'station': None, 'kind': 'lineup', 'text': LINEUP}]
-    for S in st:
-        lines.append({'id': S['key'] + ':id', 'station': S['key'], 'kind': 'id', 'text': S['say']})
-        lines.append({'id': S['key'] + ':intro', 'station': S['key'], 'kind': 'intro', 'text': INTROS[S['key']]})
+    if a.lines:
+        d = json.load(open(os.path.join(ROOT, a.lines), encoding='utf-8'))
+        S0 = d['station']; st = [S0]
+        lines = [{'id': S0['key'] + ':' + L['id'], 'station': S0['key'], 'kind': L['kind'],
+                  'text': re.sub(rf"\b{S0['call']}\b", ' '.join(S0['call']), L['text'])} for L in d['lines']]
+    else:
+        st = stations()
+        lines = [{'id': 'lineup', 'station': None, 'kind': 'lineup', 'text': LINEUP}]
+        for S in st:
+            lines.append({'id': S['key'] + ':id', 'station': S['key'], 'kind': 'id', 'text': S['say']})
+            lines.append({'id': S['key'] + ':intro', 'station': S['key'], 'kind': 'intro', 'text': INTROS[S['key']]})
     notes = grades()
     voices = [v for v in (a.voices.split(',') if a.voices else sorted(set(notes) | set(FALLBACK))) if v]
     i, n = (int(x) for x in a.shard.split('/'))
@@ -110,7 +154,7 @@ def main():
     for L in lines[:3]:
         log(f"  {L['id']}: {spoken(L['text'])}")
 
-    pipes, phon, manifest = {}, {}, {'stations': st, 'lines': lines, 'voices': [], 'gap': GAP, 'speed': a.speed}
+    pipes, phon, manifest = {}, {}, {'stations': st, 'lines': lines, 'voices': [], 'gap': GAP, 'speed': a.speed, 'quindar': a.quindar, 'levelled': bool(a.lines)}
     t0 = time.time()
     for v in voices:
         try:
@@ -126,18 +170,27 @@ def render(v, lines, pipes, phon, manifest, notes, a, KPipeline, np, sf):
     if lang not in pipes:
         pipes[lang] = KPipeline(lang_code=lang, repo_id='hexgrad/Kokoro-82M')
     pipe, chunks, segs, t, tv = pipes[lang], [], [], 0.0, time.time()
+    voices = []
     for L in lines:
         parts, ps = [], []
         for r in pipe(spoken(L['text']), voice=v, speed=a.speed):
             if r.audio is not None:
                 parts.append(r.audio.detach().cpu().numpy() if hasattr(r.audio, 'detach') else np.asarray(r.audio))
             ps.append(r.phonemes)
-        audio = np.concatenate(parts) if parts else np.zeros(1, dtype=np.float32)
+        voices.append(trim(np.concatenate(parts), np) if parts else np.zeros(1, dtype=np.float32))
+        if L['kind'] != 'intro':
+            phon.setdefault(L['id'], {})[v] = ' '.join(ps)
+    if a.lines:  # a new station's lines: every voice at the recorder's loudness, so they compare fairly
+        k = 10 ** ((LUFS - lufs(np.concatenate(voices), np, sf)) / 20)
+        voices = [x * k for x in voices]
+    for audio in voices:
+        if a.quindar:
+            audio = np.concatenate([tone(2525, np), np.zeros(int(Q_LEAD * SR), dtype=np.float32), audio,
+                                    np.zeros(int(Q_TAIL * SR), dtype=np.float32), tone(2475, np)])
+        audio = np.clip(audio, -0.98, 0.98).astype(np.float32)
         segs.append([round(t, 3), round(t + len(audio) / SR, 3)])
         chunks += [audio, np.zeros(int(GAP * SR), dtype=np.float32)]
         t += len(audio) / SR + GAP
-        if L['kind'] != 'intro':
-            phon.setdefault(L['id'], {})[v] = ' '.join(ps)
     wav = os.path.join(a.out, v + '.wav')
     sf.write(wav, np.concatenate([np.zeros(int(0.3 * SR), dtype=np.float32)] + chunks), SR)
     segs = [[round(s + 0.3, 3), round(e + 0.3, 3)] for s, e in segs]

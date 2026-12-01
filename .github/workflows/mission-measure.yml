@@ -1,0 +1,82 @@
+# Mission Control: measures its files on GitHub's servers, which can reach the Archive: the loudness of each
+# (raw control-room tapes through the page's hum filter) and the pauses in the talk where a station break can
+# stop a tape or a program (tools/loudness_survey.js). Twenty machines share the files still to measure (about
+# 1,100 hours of tapes once Apollo 8 to 17 were in, 1 Dec 2026); a last
+# job joins their results, derives the levels (tools/levels.js) and commits catalog/measurements.json and
+# catalog/levels.json back to the mission-control branch. Files already measured are skipped, so it resumes,
+# and a file whose download failed is tried again (--retry-errors: on 1 Dec, Apollo 12's 359-AAA timed out);
+# the weekly Archive check measures new files the same way once this is on main.
+name: Mission Control measure
+
+on:
+  push:
+    branches: [mission-control]
+    paths: [catalog/mission.json, tools/loudness_survey.js, tools/levels.js, .github/workflows/mission-measure.yml]
+
+permissions:
+  contents: write
+
+# One run at a time, each from the branch as it stands when it starts (not the commit that queued it), so a run
+# queued behind another sees its results: on 1 Dec two runs both measured Apollo 12's 359-AAA, and the second
+# couldn't commit over the first.
+concurrency:
+  group: mission-measure
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+      - name: Measure this machine's share
+        run: |
+          python3 tools/build.py
+          node tools/loudness_survey.js pick all dist/all.json
+          cp catalog/measurements.json dist/part.json
+          node tools/loudness_survey.js measure dist/all.json dist/part.json --retry-errors --redo-tapes --shard ${{ matrix.shard }}/20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measurements-${{ matrix.shard }}
+          path: dist/part.json
+          if-no-files-found: ignore
+
+  collect:
+    needs: measure
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: measurements-*
+          path: parts
+      - name: Join the shares, and the levels
+        run: |
+          node tools/loudness_survey.js merge catalog/measurements.json parts/*/part.json
+          python3 tools/build.py
+          node tools/levels.js catalog/measurements.json catalog/levels.json
+      - name: Commit the results
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add catalog/measurements.json catalog/levels.json
+          git commit -m 'Mission Control: measure its files (loudness, hum filter, pauses) [skip ci]' || exit 0
+          git pull --rebase -q && git push

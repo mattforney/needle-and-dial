@@ -8,7 +8,7 @@ import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne']
+ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission']
 EPOCH = datetime.datetime(2026, 11, 23, 6, tzinfo=datetime.timezone.utc)
 WEEK = datetime.timedelta(days=7)
 SNAPSHOTS = ROOT / 'snapshots'

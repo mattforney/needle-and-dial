@@ -248,6 +248,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
 @media(prefers-reduced-motion:reduce){.radio[data-on="false"] .power{animation:none}.presets button,.presets button::before,.presets button::after{transition:none}}
 /* The preview build only (tools/build.py --preview): levels not yet on air, and a switch for the limiter. */
 .pv{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px max(4vw,14px);background:var(--panel-d);border-bottom:1px solid var(--brass-d);font-size:14px;line-height:1.4;color:var(--muted)}
+.pv.low{position:static;margin-top:24px;border-bottom:0;border-top:1px solid var(--brass-d)}
 .pv[hidden]{display:none}
 .pv b{font-family:var(--gothic);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--glass-hot)}
 .pv-note{flex:1 1 320px}
@@ -410,6 +411,7 @@ function canStart(S, d, B, pb = ID) {
 // the program itself starts where it always would, 10 s after its break, and keeps to the same clock.
 function endOf(B, items, pb = ID) { let t = B + pb - (items[0].lead || 0), top = (Math.floor(t / HOUR) + 1) * HOUR; for (const it of items) { if (t + it.d > top) { t += ID; top += HOUR; } t += it.d; } return t; }
 const SEGUE = />\s*$/; // a live track that runs straight into the next
+const HUM = 150; // Hz: the hum filter's cutoff, for raw control-room recordings (Mission Control's tapes carry 60 Hz mains hum)
 // Station breaks are read in the station's own recorded voice (audio/announcements): a legal ID at each
 // top of the hour, a sweeper (name and dial) at every other break. A recording fits a break when its voice
 // ends (end: seconds into its file) ANN_TAIL before the break does, and the station's chime follows it,
@@ -420,8 +422,13 @@ const SEGUE = />\s*$/; // a live track that runs straight into the next
 // follows it. Each break takes the station's recordings of its kind in turn, by its place in the week's run
 // of them (n), from the first that fits.
 const ANN_TAIL = 0.3, CHIME_GAP = 0.35, CHIME_LEN = 2.25;
-const annFits = (c, room) => (c.jingle ? c.end : c.end + ANN_TAIL) <= room;
-const annChime = (c, room) => !c.jingle && c.end + CHIME_GAP + CHIME_LEN <= room;
+// Mission Control frames its voice with the Quindar tones instead of a chime after it: CAPCOM's key-down tone
+// (2,525 Hz) before the voice and the release tone (2,475 Hz) after, a quarter second each, as on NASA's feed.
+// A take marked q needs room for both: Q_PRE from the break's start to the voice, Q_POST from the voice's end
+// to the end of the release tone.
+const Q_LEN = 0.25, Q_PRE = 0.5, Q_POST = 0.55;
+const annFits = (c, room) => (c.q ? Q_PRE + c.end + Q_POST : c.jingle ? c.end : c.end + ANN_TAIL) <= room;
+const annChime = (c, room) => !c.jingle && !c.q && c.end + CHIME_GAP + CHIME_LEN <= room;
 function annPick(list, seg, room) { for (let j = 0; j < list.length; j++) { const c = list[((seg.n || 0) + j) % list.length]; if (annFits(c, room)) return c; } return null; }
 // For a break: a, the station's recordings by kind (legal, sweeper, and top where it has jingles).
 const annChoose = (a, seg, room) => (seg.k === 'id' ? annPick(a.top || [], seg, room) || annPick(a.legal || [], seg, room) : annPick(a.sweeper || [], seg, room));
@@ -452,6 +459,14 @@ function parseCatalog(C) {
   P.works = C.nocturne.w.map(w => ({ meta: { w: w.n, a: w.c, p: w.p }, items: w.t.map((e, i) => { const [f, d, mv] = sp(e); return { k: 'prog', id: C.nocturne.i, f, d: +d, t: mv, w: w.n, a: w.c, x: w.p, n: i + 1, of: w.t.length }; }) }));
   P.chopin = C.nocturne.f.map(e => { const [f, d, t, p] = sp(e); return { k: 'music', id: C.nocturne.fi, f, d: +d, t, a: 'Frédéric Chopin', x: p || 'Musopen' }; });
   P.free = C.freeform.s.flatMap(al => al.t.map(e => { const [f, d, t, ta] = sp(e); return { k: 'music', id: al.i, f, d: +d, t, a: ta || al.a, al: al.al, l: al.l }; }));
+  // Mission Control: each mission's commentary tapes in order (mission time at each end, from NASA's tape log),
+  // and the programs and short pieces that go between them. d0: a tape's length in the catalog, which sizes its
+  // slot (buildFeed); cm: how its pauses are measured (tools/loudness_survey.js); hp: the hum filter, for raw
+  // control-room recordings.
+  const M = C.mission || { m: [], p: [], s: [] }, H = new Set(M.h || []), hum = (id) => (H.has(id) ? { hp: HUM } : {});
+  P.tapes = M.m.flatMap((m) => m.t.map((e, i) => { const [f, d, ms, me, t] = sp(e); return Object.assign({ k: 'prog', id: m.i, f, d: +d, d0: +d, t, m: m.n, L: m.L, ms: +ms, me: +me, n: i + 1, of: m.t.length, tape: true, cm: 'grid' }, hum(m.i)); })).map((x, gi) => Object.assign(x, { gi })); // gi: its place among all the missions' tapes
+  const pieces = (gs, k, cm) => gs.flatMap((g) => g.e.map((e) => { const [f, d, t, y] = sp(e); return Object.assign({ k, id: g.i, f, d: +d, t, y, x: g.x || '' }, cm ? { cm } : {}, hum(g.i)); }));
+  P.mprog = pieces(M.p, 'prog', 'spread'); P.mshort = pieces(M.s, 'clip');
   return P;
 }
 
@@ -460,6 +475,7 @@ const STATIONS = [
   { key: 'midnight', band: 'AM', f: 760, call: 'WGHO', name: 'Midnight', fmt: 'Suspense and the supernatural', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'W G H O. Midnight. Seven sixty.', motif: [440, 415.3, 349.2], tune: [440, 523.3, 415.3, 349.2, 440, 329.6, 0, 0], rights: 'Old-time radio, 1940s–60s. Rights not individually checked.' },
   { key: 'rocket', band: 'AM', f: 900, call: 'KRCT', name: 'Rocket', fmt: 'Science fiction from radio’s golden age', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'K R C T. Rocket. Nine hundred.', motif: [523.3, 784, 1046.5], tune: [784, 1046.5, 987.8, 784, 659.3, 784, 523.3, 0], rights: 'Old-time radio, 1950s. Rights not individually checked.' },
   { key: 'saddle', band: 'AM', f: 1070, call: 'KRIE', name: 'Prairie', fmt: 'Westerns and frontier drama', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'K R I E. Prairie. Ten seventy.', motif: [392, 493.9, 587.3], tune: [392, 440, 493.9, 587.3, 493.9, 440, 392, 0], rights: 'Old-time radio, 1949–61. Rights not individually checked.' },
+  { key: 'mission', band: 'AM', f: 1200, call: 'KAPO', name: 'Mission Control', fmt: 'NASA’s mission feed, launch to splashdown', type: 'feed', quindar: true, fill: [['mprog', 2], ['mshort', 12]], say: 'K A P O. Mission Control. Twelve hundred.', motif: [2525, 2475, 2525], tune: [2525, 0, 2475, 0, 0, 0, 0, 0], rights: 'NASA recordings: works of the US government, in the public domain.', city: 'Houston' },
   { key: 'laugh', band: 'AM', f: 1240, call: 'WHAH', name: 'Laugh Line', fmt: 'Comedy from radio’s golden age', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'W H A H. Laugh Line. Twelve forty.', motif: [587.3, 740, 880], tune: [587.3, 659.3, 740, 880, 740, 659.3, 587.3, 0], note: 'Period comedy; some humor reflects its era.', rights: 'Old-time radio, 1940s–50s. Rights not individually checked.' },
   { key: 'gramophone', band: 'AM', f: 1340, call: 'WGPN', name: 'The Gramophone', fmt: '78 rpm records, 1898–1925', type: 'music', songs: 'g78', say: 'W G P N. The Gramophone. Thirteen forty.', motif: [698.5, 587.3, 466.2], tune: [698.5, 880, 1046.5, 880, 698.5, 587.3, 523.3, 0], rights: 'Public domain in the US: every record here was published in 1925 or earlier.' },
   { key: 'storytime', band: 'AM', f: 1500, call: 'WPGE', name: 'Story Hour', fmt: 'Short stories and poems, read aloud', type: 'prog', clock: 5, fill: [['poems', 9]], say: 'W P G E. Story Hour. Fifteen hundred.', motif: [523.3, 587.3, 659.3], tune: [659.3, 587.3, 523.3, 587.3, 659.3, 659.3, 659.3, 0], rights: 'Public domain: LibriVox volunteer recordings of public-domain texts.' },
@@ -480,6 +496,7 @@ function programStream(S, P, r) {
 }
 
 function buildStation(S, week, P) {
+  if (S.type === 'feed') return buildFeed(S, week, P);
   const r = rng(hash(S.key) ^ Math.imul(week + 7, 2654435761));
   const segs = []; let t = 0;
   const push = (o, d) => { const dur = d === undefined ? o.d : d; segs.push(Object.assign({}, o, { s: t, d: dur })); t += dur; };
@@ -582,6 +599,153 @@ function buildStation(S, week, P) {
   return segs;
 }
 
+// Mission Control (type 'feed'): NASA's commentary tapes back to back, a mission at a time, in mission order.
+// Each tape has a slot of its own, a whole number of half hours: its catalog length, a margin for the breaks
+// inside it, and at least FEED_REST for programs after it. The cycle of slots has a fixed length from EPOCH, so
+// where it stands is a matter of the clock alone and no week depends on the one before: a slot that runs over
+// a week's end is built the same way by both weeks, each keeping its own part. A slot opens with a station
+// break (the legal ID on the hour). The tape plays through, stopping for the legal ID at each top of the hour
+// where it is quietest nearest the hour (below), and picking up where it stopped, its load gap after the break;
+// its long dead air is closed up. A sweeper follows the tape, then programs and
+// short pieces fill the slot, with the legal ID at each top of the hour between them. They come in rotation
+// through each pass of the cycle, so a program airs again only once most of the others have.
+const FEED_REST = 25 * 60, FEED_PAD = 300, FEED_CUT = 600;
+// A tape's dead air (its gaps, measured with its levels): a stretch longer than CLOSE_MIN plays only CLOSE_KEEP
+// at each end, so with the load gap of the jump between them the listener hears about four seconds of quiet
+// where the feed went quiet for minutes, and doesn't take it for a fault (Matt's call, 30 Nov). Two such stretches
+// with less than CLOSE_RUN of sound between them close up as one, so the page doesn't load the file again for a
+// click or a burst of static: Apollo 8's tapes, which ran through the crew's sleep, are full of them. Of the 333
+// such bits of sound under 10 s in all the tapes (1 Dec), 186 are under a second, most of them 0.3 s; the rest
+// spread evenly from 1 to 10 s, where a word or a radio check could be, so those still play. Measuring lays the
+// tapes' pauses on the same rule (tools/loudness_survey.js).
+const CLOSE_MIN = 15, CLOSE_KEEP = 1, CLOSE_RUN = 1;
+// The dead air a tape closes up, [from, to] in its file: the stretches over CLOSE_MIN, joined across short sound.
+function shutOf(gaps) {
+  const out = [];
+  for (const [a, b] of gaps || []) {
+    if (b - a <= CLOSE_MIN) continue;
+    const p = out[out.length - 1];
+    if (p && a - p[1] < CLOSE_RUN) p[1] = b; else out.push([a, b]);
+  }
+  return out;
+}
+const feedSlots = (P) => P.tapes.map((x) => Math.ceil((x.d0 + FEED_PAD + FEED_REST) / (2 * QH)) * 2 * QH);
+function feedSlot(S, P, it, T, L, pools) {
+  const segs = [], PB = P.brk || ID, gap = it.lead || 0, used = new Set();
+  let t = T, done = Math.floor(T / HOUR) * HOUR; // done: the last top of the hour that has had its legal ID (the slot before saw to any before T)
+  const push = (o, d) => { segs.push(Object.assign({}, o, { s: t, d })); t += d; };
+  const brk = (k, d, o) => push(Object.assign({ k }, o), d);
+  const owed = () => done + HOUR; // the next top of the hour due its ID: they come in order, none skipped
+  // A recording that may run through the top of the hour, in pieces: each a stretch of the file with its load
+  // gap before it, and the legal ID between them where the recording is quietest nearest the hour. A pause
+  // before the hour gives the ID early, and the hour is then done: the recording plays on through it, and
+  // whatever follows doesn't give that hour a second ID. A tape's long dead air is closed up: it plays in runs,
+  // each stretch of dead air longer than CLOSE_MIN cut to CLOSE_KEEP at each end, and the jump over the rest is
+  // a piece of its own (jump: the page loads the file again from there), its load gap in the quiet. A jump near
+  // the hour is where the ID goes, in the dead air; failing that, the pause in the talk nearest the hour (pz,
+  // measured with its levels on the tape as it plays); failing both, the hour itself.
+  const through = (x) => {
+    const lead = x.lead || 0, end = x.out != null ? x.out : (x.skip || 0) + x.d - lead, s0 = x.skip || 0; // s0, e0: the whole recording, for the card
+    const runs = [];
+    let a0 = s0, e1 = end;
+    for (const [a, b] of shutOf(x.gaps)) {
+      if (a <= a0 + CLOSE_KEEP) { a0 = Math.max(a0, b - CLOSE_KEEP); continue; } // dead air it opens with: it starts after it
+      if (b >= e1 - CLOSE_KEEP) { e1 = a + CLOSE_KEEP; break; } // dead air it ends with: it ends in it
+      runs.push([a0, a + CLOSE_KEEP]); a0 = b - CLOSE_KEEP;
+    }
+    runs.push([a0, e1]);
+    const last = runs.length - 1;
+    let r = 0, from = runs[0][0], pi = 0, jump = false; // where it stands: run r, from file position `from`; jump: the next piece follows the last with no break between
+    const start = (k) => (k === r ? from : runs[k][0]);
+    const when = (k, p) => { let w = t; for (let j = r; j < k; j++) w += lead + Math.ceil(runs[j][1] - start(j)); return w + lead + (p - start(k)); }; // when position p of run k plays, if nothing stops before it
+    const piece = (b) => { push(Object.assign({}, x, { skip: from, out: b, lead, pi: pi++, s0: runs[0][0], e0: e1 }, jump ? { jump: true } : {}), lead + Math.ceil(b - from)); jump = true; };
+    const emit = (k, p) => { // play on to position p of run k
+      while (r < k) { piece(runs[r][1]); r++; from = runs[r][0]; }
+      piece(p);
+      if (p === runs[r][1] && r < last) { r++; from = runs[r][0]; } else from = p;
+    };
+    for (;;) {
+      const top = owed();
+      if (when(last, e1) - top < 60) { emit(last, e1); if (t > top) { brk('id', ID); done = top; } return; } // all of it before the hour, or the hour turning in its last minute: the ID right after
+      let best = null;
+      const consider = (k, p) => { const d = Math.abs(when(k, p) - top); if (d <= FEED_CUT && (!best || d < best.d)) best = { k, p, d }; };
+      for (let k = r; k <= last && when(k, start(k)) - top <= FEED_CUT; k++) {
+        const a = start(k), b = runs[k][1];
+        for (const y of x.pz || []) if (y > a + 60 && y < b - 60) consider(k, y);
+        if (k < last && b - a >= 5) consider(k, b);
+      }
+      if (!best) { // nowhere quiet near it: the hour itself, in the run it falls in, clear of the run's ends (a short run: its end, the jump)
+        let k = r; while (k < last && when(k, runs[k][1]) <= top) k++;
+        const a = start(k), b = runs[k][1], m = Math.min(60, (b - a) / 2);
+        best = { k, p: b - a < 120 && k < last ? b : Math.min(b - m, Math.max(a + m, a + (top - when(k, a)))) };
+      }
+      emit(best.k, best.p);
+      brk('id', ID, { pi: -1 }); done = top; jump = false;
+    }
+  };
+  if (T % HOUR) brk('imaging', PB - gap); else { brk('id', PB - gap); done = T; }
+  through(it);
+  // The rest of the slot: a sweeper, then programs while there's room for one (10 minutes), each the best fit
+  // among the next few in their rotation, or when none of those fits, the one that has waited longest of any
+  // that does, playing through the hour as the tape does; then short pieces, as close to each break as they
+  // come, the legal ID at each top of the hour between them; then the interval signal for what's left.
+  const E = T + L, [pg, sh] = pools, room = () => E - t - ID - gap - 1; // a program may need one ID inside it, and its two pieces round up to whole seconds
+  if (E - t > PB + 60) { if (owed() < t + PB - gap) { brk('id', PB - gap); done = owed(); } else brk('imaging', PB - gap); } // the hour turning in the sweeper: the legal ID in its place
+  for (let k = 0; k < 6 && room() >= 600; k++) {
+    const idx = pg.pool.fit(room(), pg.look, used);
+    const xs = idx.length ? pg.pool.use(idx) : [pg.pool.take(room(), pg.pool.a.length, used)].filter(Boolean);
+    if (!xs.length) break;
+    for (const x of xs) { used.add(x.t); through(x); }
+  }
+  const shorts = (U) => {
+    for (let k = 0; k < 3 && U - t >= 15; k++) {
+      const R = U - t; let idx = sh.pool.fit(R, sh.look, used);
+      if (R - sh.pool.span(idx) > 20) { const more = sh.pool.most(R, sh.pool.a.length, used); if (sh.pool.span(more) >= sh.pool.span(idx)) idx = more; }
+      if (!idx.length) break;
+      sh.pool.use(idx).forEach((x) => { used.add(x.t); push(x, x.d); });
+    }
+    if (U - t > 0) push({ k: 'interval' }, U - t);
+  };
+  for (let top = owed(); top < E; top = owed()) { shorts(top); brk('id', ID); done = top; }
+  shorts(E);
+  return segs;
+}
+// Pass c of the cycle, slot by slot, its programs and short pieces in a rotation of their own (a short look
+// ahead in it, so the rotation and not the best fit decides). Kept for the few passes a page asks about.
+const FEED = new WeakMap();
+function feedPass(S, P, c) {
+  let m = FEED.get(P); if (!m) FEED.set(P, (m = new Map()));
+  if (m.has(c)) return m.get(c);
+  const slots = feedSlots(P), cycle = slots.reduce((a, b) => a + b, 0), r = rng(hash('mission') ^ Math.imul(c + 1, 2654435761));
+  const pools = S.fill.map(([name], i) => ({ pool: new Pool(P[name] || [], r), look: i ? 16 : 8 }));
+  const out = []; let T = c * cycle;
+  slots.forEach((L, j) => { out.push(feedSlot(S, P, P.tapes[j], T, L, pools)); T += L; });
+  m.set(c, out); if (m.size > 6) m.delete(m.keys().next().value);
+  return out;
+}
+function buildFeed(S, week, P) {
+  if (!P.tapes || !P.tapes.length) return [{ k: 'interval', s: 0, d: WEEK }];
+  const slots = feedSlots(P), N = slots.length, cycle = slots.reduce((a, b) => a + b, 0), at = [];
+  slots.reduce((a, d) => (at.push(a), a + d), 0);
+  const W0 = week * WEEK, W1 = W0 + WEEK;
+  let c = Math.floor(W0 / cycle), j = 0;
+  while (j + 1 < N && c * cycle + at[j + 1] <= W0) j++;
+  const out = [], ann = { id: 0, imaging: 0 };
+  for (let T = c * cycle + at[j]; T < W1; ) {
+    for (const g of feedPass(S, P, c)[j]) {
+      const s0 = Math.max(g.s, W0), s1 = Math.min(g.s + g.d, W1);
+      if (s1 <= s0) continue;
+      const x = Object.assign({}, g, { s: s0 - W0, d: s1 - s0 }), into = s0 - g.s;
+      if (into > 0 && g.f) { const lead = g.lead || 0; if (into <= lead) x.lead = lead - into; else { x.lead = 0; x.skip = (g.skip || 0) + into - lead; } }
+      if (x.k === 'id' || x.k === 'imaging') x.n = ann[x.k]++;
+      out.push(x);
+    }
+    T += slots[j];
+    if (++j === N) { j = 0; c++; }
+  }
+  return out;
+}
+
 // Weekly snapshots: each week schedules from a frozen copy of the catalog (snapshots/ in the
 // repo). A snapshot names the Monday it starts and any files to hold out of it.
 const weekOf = (ymd) => (Date.UTC(+ymd.slice(0, 4), +ymd.slice(5, 7) - 1, +ymd.slice(8, 10), 6) / 1000 - EPOCH) / WEEK;
@@ -592,7 +756,9 @@ function excludeFiles(P, ex) {
   return P;
 }
 // Per-file levels a snapshot carries (catalog/levels.json, from tools/levels.js), by Archive item:
-// [gain dB toward one loudness, seconds of silence to skip at the start, where the file ends on air].
+// [gain dB toward one loudness, seconds of silence to skip at the start, where the file ends on air], and for
+// a long recording that takes station breaks inside it, the gain without the limiter and the pauses in its
+// talk (seconds into the file), where a break can go.
 // The schedule uses the trimmed length, rounded up to a whole second; the player starts each file at
 // its skip point and applies the gain. A file with no entry plays whole, as before.
 function applyLevels(P, LV) {
@@ -601,7 +767,7 @@ function applyLevels(P, LV) {
   const walk = (o) => {
     if (!o || typeof o !== 'object' || vis.has(o)) return; vis.add(o);
     if (Array.isArray(o)) return o.forEach(walk);
-    if (typeof o.id === 'string' && typeof o.f === 'string') { const v = LV[o.id] && LV[o.id][o.f]; if (v && v[2] > v[1]) Object.assign(o, { gain: v[0], gain0: v.length > 3 ? v[3] : v[0], skip: v[1], out: v[2], d: Math.max(1, Math.ceil(v[2] - v[1])) }); return; }
+    if (typeof o.id === 'string' && typeof o.f === 'string') { const v = LV[o.id] && LV[o.id][o.f]; if (v && v[2] > v[1]) Object.assign(o, { gain: v[0], gain0: v.length > 3 ? v[3] : v[0], skip: v[1], out: v[2], d: Math.max(1, Math.ceil(v[2] - v[1])) }, Array.isArray(v[4]) ? { pz: v[4] } : {}, Array.isArray(v[5]) ? { gaps: v[5] } : {}); return; }
     for (const k of ['eps', 'items']) if (o[k]) walk(o[k]);
   };
   for (const k of Object.keys(P)) walk(P[k]);
@@ -681,6 +847,9 @@ function makeScheduler(P) {
 
 const SNAPS = loadSnapshots(JSON.parse(document.getElementById('catalog').textContent));
 const SCH = schedulerFor(SNAPS);
+// A new station whose catalog this week's snapshot doesn't carry yet (Mission Control, before its first week)
+// isn't on the air: it stays off the dial until a week that has it.
+{ const w = Math.floor((Date.now() / 1000 - EPOCH) / WEEK), P0 = SNAPS.reduce((p, s) => (s.week <= w ? s.P : p), SNAPS[0].P); for (let i = STATIONS.length - 1; i >= 0; i--) if (STATIONS[i].type === 'feed' && !(P0.tapes || []).length) STATIONS.splice(i, 1); }
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const RANGE = { AM: [530, 1700], FM: [87.5, 108] };
@@ -715,12 +884,15 @@ function describe(S, seg) {
   if (!seg) return { title: S.name, line: '' };
   switch (seg.k) {
     case 'prog':
+      if (seg.tape) return { kick: seg.m + ' · Mission Commentary', title: 'Day ' + feedDay(seg) + ': ' + seg.t, line: 'Mission time ' + fmtMET(seg.ms) + ' to ' + fmtMET(seg.me) + ' · tape ' + seg.n + ' of ' + seg.of + ' · NASA' };
+      if (S.key === 'mission') return { kick: seg.x || 'From NASA', title: seg.t, line: seg.y ? yearsOf(seg.y) + ' · NASA' : 'NASA' };
       if (S.key === 'tapers') return { kick: 'Live · track ' + seg.n + ' of ' + seg.of, title: seg.t, line: seg.a + ' · ' + fmtDate(seg.y) + ' · ' + seg.x };
       if (S.key === 'nocturne') return { kick: seg.of > 1 ? 'Movement ' + seg.n + ' of ' + seg.of : 'Now playing', title: seg.w + (seg.t ? ' — ' + seg.t : ''), line: seg.a + ' · ' + seg.x };
       if (S.key === 'storytime') return { kick: 'Story', title: seg.t, line: 'by ' + seg.a + ' · read by a LibriVox volunteer' };
       return { kick: seg.a, title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' };
     case 'ad': return { kick: 'A word from our sponsor', title: seg.t, line: 'Vintage radio commercial' };
     case 'poem': return { kick: 'Poetry interlude', title: seg.t, line: 'by ' + seg.a };
+    case 'clip': return { kick: 'From the NASA archive', title: seg.t, line: [seg.x, yearsOf(seg.y)].filter(Boolean).join(' · ') };
     case 'music':
       if (S.type === 'music' && S.key === 'freeform') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now playing', title: seg.t, line: [seg.a, seg.al, seg.l].filter(Boolean).join(' · ') };
       if (S.type === 'music') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now spinning', title: seg.t, line: [seg.a, seg.y].filter(Boolean).join(' · ') + ' · 78 rpm' };
@@ -732,7 +904,13 @@ function describe(S, seg) {
     default: return { kick: 'Stand by', title: S.name, line: 'Interval signal' };
   }
 }
-const progLabel = (S, seg) => { if (!seg) return ''; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') return seg.t + ' (' + seg.a + ')'; return seg.a + ': ' + seg.t; };
+// A date, or a span of years as a catalog gives it ("1961–1963").
+const yearsOf = (y) => (/^\d{4}–\d{4}$/.test(y || '') ? y : fmtDate(y));
+// Mission time as NASA wrote it, hours and minutes from liftoff (T minus before it).
+const fmtMET = (x) => { const a = Math.abs(x), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60); return (x < 0 ? 'T−' : '') + h + ':' + String(m).padStart(2, '0'); };
+// The mission's day a tape starts on, counted from liftoff.
+const feedDay = (seg) => Math.floor(Math.max(0, seg.ms) / 86400) + 1;
+const progLabel = (S, seg) => { if (!seg) return ''; if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') return seg.t + ' (' + seg.a + ')'; return seg.a + ': ' + seg.t; };
 
 /* ---------- Audio ---------- */
 // One <audio> element, the carrier, plays everything a station sends: programs, station IDs,
@@ -788,10 +966,20 @@ function synth(sec, notes, sr = SR) {
 // (tools/test_engine.js measures every station's). Built into the sound, so it holds on iPhone too.
 const SOUND_DB = { id: 6, interval: 15.2 };
 const louder = (pcm, db) => { const k = Math.pow(10, db / 20); for (let i = 0; i < pcm.length; i++) pcm[i] *= k; return pcm; };
-// The station's chime: its three notes, sounding for CHIME_LEN. As a clip of its own it runs ID + 2 s.
-const idPCM = (S, sec = ID + 2, sr = SR) => louder(synth(sec, S.motif.flatMap((hz, i) => [[0.05 + i * 0.33, hz, 1.5, 0, 0.3], [0.05 + i * 0.33, hz * 2, 0.5, 0, 0.05]]), sr), SOUND_DB.id);
+// The station's chime: its three notes, sounding for CHIME_LEN. As a clip of its own it runs ID + 2 s. A Quindar
+// station's is the two tones with an open line between, as when CAPCOM keyed the mike and said nothing.
+const idPCM = (S, sec = ID + 2, sr = SR) => (S.quindar ? quindar(new Float32Array(Math.round(sec * sr)), sr, [[0.05, 2525], [1.6, 2475]])
+  : louder(synth(sec, S.motif.flatMap((hz, i) => [[0.05 + i * 0.33, hz, 1.5, 0, 0.3], [0.05 + i * 0.33, hz * 2, 0.5, 0, 0.05]]), sr), SOUND_DB.id));
+// Quindar tones into pcm: [start s, Hz] each, a quarter second of sine at -27 dBFS RMS (the voice's takes sit at
+// -20 LUFS), with 5 ms ramps so they start and stop without a click.
+const Q_AMP = Math.pow(10, -27 / 20) * Math.SQRT2;
+function quindar(pcm, sr, tones) {
+  const n = Math.round(Q_LEN * sr), r = Math.round(0.005 * sr);
+  for (const [at, hz] of tones) { const i0 = Math.round(at * sr); for (let k = 0; k < n && i0 + k < pcm.length; k++) { const e = k < r ? 0.5 - 0.5 * Math.cos(Math.PI * k / r) : k >= n - r ? 0.5 - 0.5 * Math.cos(Math.PI * (n - 1 - k) / r) : 1; pcm[i0 + k] += Q_AMP * e * Math.sin(2 * Math.PI * hz * k / sr); } }
+  return pcm;
+}
 // The interval tune repeats to at least 6 s: phones treat very short sounds as one-off effects, not playback.
-function intervalPCM(S) { const step = 0.4, loop = S.tune.length * step + 0.6, reps = Math.ceil(6 / loop), notes = []; for (let r = 0; r < reps; r++) S.tune.forEach((hz, i) => { if (hz) notes.push([r * loop + 0.1 + i * step, hz, 0.9, 1, 0.16]); }); return { pcm: louder(synth(reps * loop, notes), SOUND_DB.interval), len: reps * loop }; }
+function intervalPCM(S) { if (S.quindar) { const len = 6, pcm = quindar(new Float32Array(len * SR), SR, [[0.4, 2525], [1.9, 2475], [3.4, 2525], [4.9, 2475]]); return { pcm, len }; } const step = 0.4, loop = S.tune.length * step + 0.6, reps = Math.ceil(6 / loop), notes = []; for (let r = 0; r < reps; r++) S.tune.forEach((hz, i) => { if (hz) notes.push([r * loop + 0.1 + i * step, hz, 0.9, 1, 0.16]); }); return { pcm: louder(synth(reps * loop, notes), SOUND_DB.interval), len: reps * loop }; }
 const CLIPS = {};
 function clip(kind, S) {
   const key = kind + (S ? ':' + S.key : '');
@@ -809,6 +997,7 @@ function clip(kind, S) {
    One that isn't ready yet (tuned in just before it) plays its recording straight from its file, without
    the chime; a station with no recording that fits plays the chime alone. */
 const ANN = JSON.parse(document.getElementById('announcements').textContent); // tools/build.py: approved takes and jingles, by station and kind
+for (const S of STATIONS) if (S.quindar && ANN[S.key]) for (const list of Object.values(ANN[S.key])) for (const c of list) c.q = true; // framed by the Quindar tones
 const ANN_SR = 24000; // the recordings' own rate
 const ANNS = new Map(); // readied breaks, by station, recording and break length, newest last
 let ANN_CTX = null;
@@ -831,6 +1020,13 @@ function annPrep(S, c, room) {
     const x = b.getChannelData(0), sr = b.sampleRate;
     let last = x.length - 1; while (last > 0 && Math.abs(x[last]) < 0.00316) last--; // -50 dBFS: where the voice ends in this decoding
     const end = Math.max(c.end, (last + 1) / sr), out = new Float32Array(Math.round(e.len * sr));
+    if (c.q) { // between the Quindar tones: the key-down tone, the voice from Q_PRE, the release tone after it
+      out.set(x.subarray(0, Math.min(x.length, Math.round((end + ANN_TAIL) * sr), out.length - Math.round(Q_PRE * sr))), Math.round(Q_PRE * sr));
+      quindar(out, sr, [[0, 2525], [Q_PRE + end + Q_POST - Q_LEN, 2475]]);
+      e.chime = true; e.used = Q_PRE + end + Q_POST;
+      if (ANNS.get(key) !== e) return;
+      e.url = wavURL(out, sr); e.ready = true; return;
+    }
     out.set(x.subarray(0, Math.min(x.length, out.length, Math.round((end + ANN_TAIL) * sr))));
     e.chime = annChime({ end, jingle: c.jingle }, room);
     if (e.chime) { const k = idPCM(S, CHIME_LEN + 0.05, sr), at = Math.round((end + CHIME_GAP) * sr); for (let i = 0; i < k.length && at + i < out.length; i++) out[at + i] += k[i]; }
@@ -855,7 +1051,7 @@ function annStart(S, seg, c, late, what) {
   const room = late ? seg.d - c.off : seg.d, t0 = late ? nowS() : c.start, pick = annChoose(ANN[S.key] || {}, seg, room);
   if (!pick) { const k = clip('id', S); carry(k.url, seg.k, t0, k.len, false, what + (annHas(S, seg) ? ': no recording fits, the chime' : ': the chime')); return; }
   const e = ANNS.get(annKey(S, pick, seg.d));
-  if (e && e.ready && e.used <= room + 0.05) carry(e.url, seg.k, t0, e.len, false, `${what}: ${pick.id}${e.chime ? ' and the chime' : ''}`);
+  if (e && e.ready && e.used <= room + 0.05) carry(e.url, seg.k, t0, e.len, false, `${what}: ${pick.id}${e.chime ? (pick.q ? ' between the Quindar tones' : ' and the chime') : ''}`);
   else { carry(pick.file, seg.k, t0, 0, false, `${what}: ${pick.id}, straight from its file`); annPrep(S, pick, seg.d); }
 }
 
@@ -876,18 +1072,19 @@ function initAudio() {
   const ng = ctx.createGain(); ng.gain.value = 0; ns.connect(nf); nf.connect(ng); ng.connect(master); ns.start();
   const wo = ctx.createOscillator(); wo.frequency.value = 600; const wg = ctx.createGain(); wg.gain.value = 0; wo.connect(wg); wg.connect(master); wo.start();
   const el = new Audio(); el.preload = 'auto';
-  let g = null, lim = null, wet = null, dry = null, dcb = null, pre = null;
+  let g = null, lim = null, wet = null, dry = null, dcb = null, pre = null, hum = null;
   if (ROUTE) {
     el.crossOrigin = 'anonymous'; g = ctx.createGain(); pre = ctx.createGain();
     const media = ctx.createMediaElementSource(el); media.connect(pre);
-    try { const [b, a] = hpCoeffs(ctx.sampleRate); dcb = ctx.createIIRFilter(b, a); pre.connect(dcb); dcb.connect(g); } catch (e) { dcb = null; pre.connect(g); }
+    hum = [0.5412, 1.3066].map((q) => { const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 10; f.Q.value = q; return f; }); hum[0].connect(hum[1]); hum[1].connect(g);
+    try { const [b, a] = hpCoeffs(ctx.sampleRate); dcb = ctx.createIIRFilter(b, a); pre.connect(dcb); dcb.connect(hum[0]); } catch (e) { dcb = null; pre.connect(hum[0]); }
     lim = ctx.createDynamicsCompressor(); for (const k of Object.keys(LIMITER)) lim[k].value = LIMITER[k];
     wet = ctx.createGain(); dry = ctx.createGain(); g.connect(lim); lim.connect(wet); wet.connect(toneIn); g.connect(dry); dry.connect(toneIn);
     wet.gain.value = LIM.on ? Math.pow(10, -makeupDb(LIMITER) / 20) : 0; dry.gain.value = LIM.on ? 0 : 1;
   }
   const keep = QS.get('keepalive') === '0' ? null : new Audio(); // on everywhere since 26 Nov; ?keepalive=0 turns it off for testing
   if (keep) { keep.loop = true; keep.preload = 'auto'; keep.addEventListener('timeupdate', () => { if (document.hidden) tick('media'); }); keep.addEventListener('pause', () => { if (R.on) dlog('keep-alive paused from outside'); }); }
-  Object.assign(A, { ctx, master, sig, toneIn, hifi, am, nf, ng, wo, wg, el, g, dcb, pre, lim, wet, dry, keep });
+  Object.assign(A, { ctx, master, sig, toneIn, hifi, am, nf, ng, wo, wg, el, g, dcb, pre, hum, lim, wet, dry, keep });
   el.addEventListener('timeupdate', () => { if (document.hidden) tick('media'); });
   el.addEventListener('loadedmetadata', onMeta);
   el.addEventListener('playing', () => {
@@ -981,7 +1178,7 @@ const gainOf = (it) => (dbOf(it) ? Math.pow(10, dbOf(it) / 20) : 1);
 const fileEnd = (it, skip) => (it.out != null ? it.out : skip + it.d - (it.lead || 0));
 // cont: the next item of the station being heard, started at its slot, in a week with a load gap.
 function carry(src, kind, t0, len, loop, label, it, cont) {
-  const el = A.el, fresh = src !== A.src || !!el.error, skip = (it && it.skip) || 0, lead = (it && it.lead) || 0;
+  const el = A.el, fresh = src !== A.src || !!el.error || !!(it && it.jump && it !== A.it), skip = (it && it.skip) || 0, lead = (it && it.lead) || 0; // a jump over a tape's dead air loads its file again from there
   Object.assign(A, { src, kind, t0: t0 + lead - skip, len: len || 0, loop: !!loop, skip, lead, cont: !!(cont && lead), it: it || null, lvl: gainOf(it) });
   el.loop = !!loop;
   if (fresh) {
@@ -989,6 +1186,7 @@ function carry(src, kind, t0, len, loop, label, it, cont) {
     if (A.pre) { const p = A.pre.gain, t = A.ctx.currentTime; p.cancelScheduledValues(t); p.setValueAtTime(kind === 'media' ? 0 : 1, t); A.fadedOut = false; }
     A.shown = ''; // not started yet, even when it is the same file loaded again
     if (A.g) ramp(A.g.gain, A.fade * A.lvl, 0.03);
+    if (A.hum) { const f = (it && it.hp) || 10; for (const b of A.hum) b.frequency.setValueAtTime(f, A.ctx.currentTime); } // HUM for raw control-room tapes, out of the way otherwise
     el.src = src;
     const want = wantPos(), into = want - skip; // into: how far into the recording (below 0 in its lead)
     if (into > 0.5 && kind === 'media' && !A.cont) { A.aim = Math.max(want, Math.min(want + loadLead(), it ? fileEnd(it, skip) - 1 : Infinity)); A.seekAt = A.swapAt; }
@@ -1268,7 +1466,10 @@ function drawDial() {
     const base = up ? y0 + 34 : y0 + (short ? 10 : 12);
     for (let f = Math.ceil(a / minor) * minor; f <= b + 1e-9; f += minor) { const x = fx(band, f, W); const major = labels.some(L => Math.abs(L - f) < minor / 2); const len = major ? 10 : 5; out.push(`<line x1="${x}" x2="${x}" y1="${up ? base - len : base}" y2="${up ? base : base + len}" stroke="${col}" stroke-width="${major ? 1.4 : .8}"/>`); }
     labels.forEach(L => { const x = fx(band, L, W); const lab = band === 'AM' ? String(L / 10) : String(L); out.push(`<text x="${x}" y="${up ? base - 14 : base + (short ? 22 : 26)}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="${narrow ? 12 : 14}" fill="${col}">${lab}</text>`); });
-    bandStations(band).forEach(S => { const x = fx(band, S.f, W); out.push(`<circle cx="${x}" cy="${base}" r="3" fill="${act && on ? '#b8341f' : col}"/>` + (narrow ? '' : `<text x="${x}" y="${up ? base + 16 : base - 8}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="12" font-weight="600" fill="${act && on ? '#7a2414' : col}">${S.call}</text>`)); });
+    // call letters of stations close together (KAPO and WHAH, 40 kHz apart) move apart, their dots staying put
+    const st = bandStations(band).map((S) => ({ S, x: fx(band, S.f, W) })).sort((p, q) => p.x - q.x).map((o) => Object.assign(o, { lx: o.x })), GAP = 40;
+    for (let i = 1; i < st.length; i++) if (st[i].lx - st[i - 1].lx < GAP) { const m = (st[i].x + st[i - 1].x) / 2; st[i - 1].lx = m - GAP / 2; st[i].lx = m + GAP / 2; }
+    st.forEach(({ S, x, lx }) => { out.push(`<circle cx="${x}" cy="${base}" r="3" fill="${act && on ? '#b8341f' : col}"/>` + (narrow ? '' : `<text x="${lx}" y="${up ? base + 16 : base - 8}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="12" font-weight="600" fill="${act && on ? '#7a2414' : col}">${S.call}</text>`)); });
   };
   row('AM', short ? 0 : 4, true); row('FM', mid + 2, false);
   out.push(`<line x1="${PAD}" x2="${W - PAD}" y1="${mid}" y2="${mid}" stroke="${dim}" stroke-width="1"/>`);
@@ -1441,10 +1642,12 @@ function render() {
     card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(TUNED.name)}</span><span class="st-fmt">${esc(TUNED.fmt)}</span></div>
     <div class="kicker">${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</div><div class="ptitle">${esc(d.title)}</div><div class="pline">${esc(d.line)}</div>
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
-    <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(seg.d - (seg.lead || 0))}</span></div>
+    <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(seg.e0 != null ? seg.e0 - seg.s0 : seg.d - (seg.lead || 0))}</span></div>
     <div class="links">${link}${report}${nxt ? `<span class="nextup">Next at ${fmtTime(nxt.at)}: ${esc(progLabel(TUNED, nxt.seg))}</span>` : ''}</div>`;
   }
-  const pl = seg.lead || 0, po = Math.max(0, off - pl); $('#pEl').textContent = fmtDur(po); $('#pBar').style.width = Math.min(100, po / (seg.d - pl) * 100).toFixed(1) + '%';
+  // a piece of a recording the station stopped for a break (Mission Control's): where it is in the whole recording
+  const pl = seg.lead || 0, po = Math.max(0, off - pl), into = seg.e0 != null ? seg.skip - seg.s0 + po : po, len = seg.e0 != null ? seg.e0 - seg.s0 : seg.d - pl;
+  $('#pEl').textContent = fmtDur(into); $('#pBar').style.width = Math.min(100, into / len * 100).toFixed(1) + '%';
   drawEye(s);
 }
 // On the dial: each station's row is a button that stays put while its text updates, so keyboard focus survives the refresh.
@@ -1621,10 +1824,12 @@ if (DBG.on) {
 if (PREVIEW) {
   const pv = $('#pv'), btns = pv.querySelectorAll('[data-lim]'), f = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1) + ' dB';
   const show = () => btns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.lim === '1') === LIM.on)));
-  pv.hidden = false; setTitle(''); render(); $('#pvNote').textContent = PREVIEW.note + (ROUTE ? '' : ' This browser plays the audio directly, so it has no limiter to switch.');
+  pv.hidden = false; setTitle(''); render();
+  if (PREVIEW.limiter === false) { pv.querySelector('.pv-sw').hidden = true; $('#pvNote').textContent = PREVIEW.note; pv.classList.add('low'); $('footer').before(pv); } // a preview of a new station (tools/build.py --next), not of levels: its note at the foot of the page, so the radio sits where it does on the live site
+  else $('#pvNote').textContent = PREVIEW.note + (ROUTE ? '' : ' This browser plays the audio directly, so it has no limiter to switch.');
   btns.forEach((b) => { b.disabled = !ROUTE; b.addEventListener('click', () => { setLimiter(b.dataset.lim === '1'); show(); }); });
   show();
-  setInterval(() => {
+  if (PREVIEW.limiter !== false) setInterval(() => {
     const it = A.it, other = it && it.gain0 != null && it.gain0 !== it.gain ? (LIM.on ? it.gain0 : it.gain) : null;
     $('#pvNow').textContent = !R.on ? 'Turn the radio on and tune in a station to listen.' : !TUNED || !A.src || A.kind !== 'media' ? 'Nothing from the Archive playing just now.'
       : (it && it.gain != null ? `This recording plays at ${f(dbOf(it))}` + (other != null ? ` (${f(other)} with the limiter ${LIM.on ? 'off' : 'on'})` : ', the same either way') : 'This recording has no levels yet, so plays as it is')

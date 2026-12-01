@@ -1,0 +1,35 @@
+# Mission Control, third pass: runs research/mission/tracks.py on GitHub's servers, which can reach the Archive,
+# and commits its results (tracks.json) back to the mission-control branch.
+name: Mission Control track check
+
+on:
+  push:
+    branches: [mission-control]
+    paths: [research/mission/tracks.py, .github/workflows/mission-tracks.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tracks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ffmpeg and the detectors
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+          python -m pip install -q numpy webrtcvad-wheels
+      - run: python research/mission/tracks.py
+      - name: Commit the results
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research/mission/tracks.json || true
+          git commit -m 'Mission Control: Apollo 13 tracks and the speech detector' || exit 0
+          git pull --rebase -q && git push

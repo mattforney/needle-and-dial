@@ -7,6 +7,10 @@
 //          which the page uses when the limiter is off (?limiter=0, or direct audio).
 //   skip   seconds of silence (below -50 dBFS) cut from the start, keeping 0.3 s of it
 //   out    where the file ends on air, cutting all but 0.3 s of trailing silence
+//   pauses for a long recording a station break may stop (Mission Control's), a fifth number: the pauses in
+//          its talk, seconds into the file (tools/loudness_survey.js), after the gain without the limiter
+//   gaps   for a tape (Mission Control's), a sixth: its stretches of dead air of 5 s or more between skip
+//          and out, [start, end] seconds into the file
 //
 // Only silence is cut, not merely quiet passages, so a soft intro or a pianissimo opening is never
 // trimmed. A program in parts (a work's movements, a concert's tracks, played in order) keeps its own
@@ -21,6 +25,7 @@ const fs = require('fs');
 const path = require('path');
 
 const TARGET = -20, PEAK = -1, PAD = 0.3, LIMIT = 6;
+const GAP_MIN = 5; // the shortest dead air worth listing, as tools/loudness_survey.js measures it
 const r1 = (x) => Math.round(x * 10) / 10;
 
 // The gain to bring loudness I toward the target, turning up only until true peak TP passes PEAK by
@@ -38,8 +43,11 @@ function derive(m, part) {
   const head = !part || part.first, tail = !part || part.last;
   const skip = head ? Math.floor(Math.max(0, m.lead_silent - PAD) * 10) / 10 : 0;
   const out = tail ? Math.min(m.dur, Math.ceil((m.dur - Math.max(0, m.tail_silent - PAD)) * 10) / 10) : r1(m.dur);
-  if (out - skip < 5) return null; // all but silent: leave it alone and list it
-  return part ? entry(part.gain, part.gain0, skip, out) : entry(gainFor(m.I, m.TP), gainFor(m.I, m.TP, 0), skip, out);
+  if (out - skip < Math.min(5, m.dur - 1)) return null; // all but silent (a sound bite of a few seconds isn't): leave it alone and list it
+  const e = part ? entry(part.gain, part.gain0, skip, out) : entry(gainFor(m.I, m.TP), gainFor(m.I, m.TP, 0), skip, out);
+  if (Array.isArray(m.pz) || Array.isArray(m.gaps)) { if (e.length === 3) e.push(e[0]); e.push((m.pz || []).filter((t) => t > skip && t < out)); } // pauses for station breaks: a fifth number, after the gain without the limiter
+  if (Array.isArray(m.gaps)) e.push(m.gaps.map(([a, b]) => [Math.max(a, skip), Math.min(b, out)]).filter(([a, b]) => b - a >= GAP_MIN)); // dead air on a tape: a sixth
+  return e;
 }
 // Programs in parts, from the catalog: each work's movements (Nocturne) and each concert's tracks (the Taper's Section).
 function programs(meas) {

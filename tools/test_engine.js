@@ -2,7 +2,7 @@ const fs = require('fs');
 const html = fs.readFileSync(__dirname + '/../src/index.template.html', 'utf8');
 const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));
-const api = new Function('CAT', code + '\nreturn { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN };')(CAT);
+const api = new Function('CAT', code + '\nreturn { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST };')(CAT);
 const { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN } = api;
 const P = parseCatalog(CAT);
 let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); };
@@ -40,7 +40,9 @@ for (const S of STATIONS) {
 // break before a program (ID, or a snapshot's brk), its load gap included; a program its extra seconds
 // would push out of its clock slot keeps ID (breakFor).
 const fmtT = (s) => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = Math.round(s % 60); return `${'MTWTFSS'[d]} ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
-function clockAudit(label, S, segs, stats, pb = ID) {
+// prev: for a feed, the week before's schedule (the hour a week opens with may have had its ID just before it)
+function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
+  if (S.type === 'feed') return feedAudit(label, S, segs, stats, prev);
   const fails = [], progs = [];
   for (let i = 0; i < segs.length; i++) {
     if (segs[i].k !== 'prog' || segs[i].pi !== 0) continue;
@@ -88,11 +90,57 @@ function clockAudit(label, S, segs, stats, pb = ID) {
   if (fails.length > 5) bad(`${label}: ${fails.length - 5} more`);
   return fails.length;
 }
+// Mission Control's clock (a 'feed'): every top of the hour has one legal ID, at :00 exactly or, inside a tape or
+// a program, in the pause nearest the hour (within FEED_CUT of it), and there are none anywhere else; a
+// recording runs through the hour only beside that hour's ID (stopped for it in a pause just before the hour,
+// or after, or the hour turning in its last minute); every tape starts after a station break, its pieces meet
+// where it stopped, and the tapes come in order.
+// A tape's dead air that the page closes up: the stretch it jumps over, [from, to] in the file.
+const shut = (g) => api.shutOf(g.gaps).map(([a, b]) => [a + api.CLOSE_KEEP, b - api.CLOSE_KEEP]);
+function feedAudit(label, S, segs, stats, prev) {
+  const fails = [], W = api.FEED_CUT + 60, near = (x) => Math.abs(x - Math.round(x / HOUR) * HOUR) <= W;
+  const last = prev && prev[prev.length - 1], astride = last && last.k === 'id' && last.s + last.d > WEEK - 1e-6 && segs[0] && segs[0].k === 'id' && segs[0].s === 0;
+  const ids = segs.filter((g, i) => g.k === 'id' && !(i === 0 && astride)).map((g) => g.s).concat((prev || []).filter((g) => g.k === 'id' && g.s > WEEK - W).map((g) => g.s - WEEK)); // an ID astride the week's start counts once, from the week before
+  for (let h = 0; h < WEEK / HOUR; h++) { const k = ids.filter((x) => Math.abs(x - h * HOUR) <= W).length; if (k !== 1) fails.push(k ? `${k} legal IDs near ${fmtT(h * HOUR)}` : `no legal ID near ${fmtT(h * HOUR)}`); }
+  segs.forEach((g, i) => {
+    if (g.k === 'id' && !near(g.s)) fails.push(`legal ID away from the top of the hour at ${fmtT(g.s)}`);
+    // beside the hour's ID: the segment before the recording's run of pieces (a jump over dead air is no break), or after
+    const beside = (j, step) => { while (segs[j] && segs[j].f === g.f && (step < 0 ? segs[j + 1].jump : segs[j].jump)) j += step; return segs[j]; };
+    if (g.f || g.k === 'imaging') for (let h = Math.floor(g.s / HOUR) + 1; h * HOUR < g.s + g.d - 1e-6; h++) if (!(g.f && [beside(i - 1, -1), beside(i + 1, 1)].some((x) => x && x.k === 'id' && Math.abs(x.s - h * HOUR) <= W))) fails.push(`${g.k} at ${fmtT(g.s)} runs through the top of the hour`);
+    if (g.tape && g.pi === 0 && i > 0 && !['id', 'imaging'].includes(segs[i - 1].k)) fails.push(`tape at ${fmtT(g.s)} has no station break before it`);
+    if (g.pi > 0) {
+      let j = i - 1; while (j >= 0 && segs[j].pi === -1) j--; const prev = segs[j];
+      const across = j >= 0 && shut(g).some(([a, b]) => Math.abs(prev.out - a) < 1e-6 && Math.abs(g.skip - b) < 1e-6); // over dead air, closed up
+      if (j >= 0 && !(prev.f === g.f && prev.pi === g.pi - 1 && (Math.abs(prev.out - g.skip) < 1e-6 || across))) fails.push(`${g.f} at ${fmtT(g.s)} doesn't pick up where it stopped`);
+      if (across && segs[i - 1].pi !== -1 && !g.jump) fails.push(`${g.f} at ${fmtT(g.s)} jumps over dead air without loading its file again`);
+    }
+    if (g.jump && !(segs[i - 1] && segs[i - 1].f === g.f)) fails.push(`${g.f} at ${fmtT(g.s)} loads its file again for no jump`);
+    if (g.tape) for (const [a, b] of shut(g)) if (g.skip < b - 0.05 && g.out > a + 0.05) fails.push(`${g.f} at ${fmtT(g.s)} plays ${Math.round(Math.min(g.out, b) - Math.max(g.skip, a))} s of dead air it should close up (${a}–${b} s)`);
+  });
+  const starts = segs.filter((g) => g.tape && g.pi === 0), all = P.tapes.length; // each mission's tapes in order, the missions in order, round again
+  starts.forEach((g, i) => { if (i && g.gi !== (starts[i - 1].gi + 1) % all) fails.push(`${g.m} tape ${g.n} follows ${starts[i - 1].m} tape ${starts[i - 1].n}`); });
+  if (stats) Object.assign(stats, { programs: segs.filter((g) => g.k === 'prog' && !g.pi).length, long: starts.length, filler: segs.filter((g) => g.k === 'clip' || g.k === 'interval').reduce((a, g) => a + g.d, 0) / WEEK, longest: 0, worstID: { dev: Math.max(0, ...segs.filter((g) => g.k === 'id').map((g) => Math.abs(g.s - Math.round(g.s / HOUR) * HOUR))) }, intervals: 0, maxInterval: 0, imaging: 0 });
+  for (const f of fails.slice(0, 5)) bad(`${label}: ${f}`);
+  if (fails.length > 5) bad(`${label}: ${fails.length - 5} more`);
+  return fails.length;
+}
 for (const S of STATIONS) {
   const st = {};
   clockAudit(`${S.key} week 0`, S, all[S.key], st);
-  clockAudit(`${S.key} week 1`, S, buildStation(S, 1, P));
+  clockAudit(`${S.key} week 1`, S, buildStation(S, 1, P), undefined, ID, all[S.key]);
   console.log(`clock ${S.call}: ${String(st.programs).padStart(4)} programs${st.long ? ` (${st.long} through the hour; legal ID at most ${Math.round(st.worstID.dev / 60)} min from the hour)` : ''}, filler ${(st.filler * 100).toFixed(1)}% of the week, longest filler run ${Math.round(st.longest / 60)} min, ${st.imaging} station breaks, interval signal ${st.intervals}× (longest ${Math.round(st.maxInterval)} s)`);
+}
+// The page carries the levels of only the tapes that air in its weeks (tools/feed_airing.js, for tools/build.py):
+// every tape the schedule plays in a week is among them, and few others are.
+{
+  const { airing } = require('./feed_airing.js'), K = STATIONS.find((x) => x.key === 'mission');
+  if (K && P.tapes.length) for (const w of [0, 1, 5]) {
+    const [got] = airing(CAT, [[w * WEEK, (w + 1) * WEEK]]), keep = new Set(got.map(([i, f]) => i + '/' + f));
+    const played = new Set(buildStation(K, w, P).filter((g) => g.tape).map((g) => g.id + '/' + g.f));
+    const missing = [...played].filter((x) => !keep.has(x));
+    if (missing.length) bad(`feed_airing week ${w}: ${missing.length} tapes play without their levels on the page: ${missing.slice(0, 3).join(', ')}`);
+    if (keep.size > played.size + 2) bad(`feed_airing week ${w}: ${keep.size} tapes kept for ${played.size} that play`);
+  }
 }
 // No filler runs past a minute: the interval signal is a station's dead air.
 const MAX_FILLER = 60;
@@ -130,7 +178,7 @@ for (const n of snaps) {
   if (n !== s.from + '.json') bad(`${n} says it starts ${s.from}`);
   if (!Number.isInteger(w)) { bad(`${n}: ${s.from} is not a schedule Monday`); continue; }
   const Ps = withBreak(excludeFiles(applyGap(applyLevels(parseCatalog(s.catalog), s.levels || {}), s.gap || 0), s.exclude), s.brk || 0);
-  for (const S of STATIONS) { const segs = buildStation(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID); }
+  for (const S of STATIONS) { if (S.type === 'feed' && !Ps.tapes.length) continue; const segs = buildStation(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? buildStation(S, w - 1, Ps) : null); } // a feed with no catalog that week isn't on the air
   console.log(`snapshot ${s.from} (week ${w}): ${s.exclude.length} files held out, levels for ${Object.values(s.levels || {}).reduce((k, o) => k + Object.keys(o || {}).length, 0)} files, ${s.gap ? s.gap + ' s load gap' : 'no load gap'}, ${s.brk ? s.brk + ' s station breaks' : 'station breaks of ' + ID + ' s'}`);
 }
 // The load gap: every recording's slot opens with it (lead), its length grows by it, station sounds and
@@ -193,10 +241,30 @@ for (const n of snaps) {
   if (fs.existsSync(lvPath)) {
     const T = JSON.parse(fs.readFileSync(lvPath, 'utf8')), PL = applyLevels(parseCatalog(CAT), T.items);
     let n = 0, cut = 0;
-    for (const S of STATIONS) for (const w of [0, 1, 2]) { const segs = buildStation(S, w, PL); audit(`levels ${S.key} week ${w}`, S, segs); clockAudit(`levels ${S.key} week ${w}`, S, segs); }
+    const before = (S, w, Px) => (S.type === 'feed' && w ? buildStation(S, w - 1, Px) : null);
+    for (const S of STATIONS) for (const w of [0, 1, 2]) { const segs = buildStation(S, w, PL); audit(`levels ${S.key} week ${w}`, S, segs); clockAudit(`levels ${S.key} week ${w}`, S, segs, undefined, ID, before(S, w, PL)); }
     // and with the load gap, as weeks from 30 Nov have it
     const PG = applyGap(applyLevels(parseCatalog(CAT), T.items), 2);
-    for (const S of STATIONS) for (const w of [0, 1, 2, 3]) { const segs = buildStation(S, w, PG); audit(`levels and gap ${S.key} week ${w}`, S, segs); clockAudit(`levels and gap ${S.key} week ${w}`, S, segs); }
+    for (const S of STATIONS) for (const w of [0, 1, 2, 3]) { const segs = buildStation(S, w, PG); audit(`levels and gap ${S.key} week ${w}`, S, segs); clockAudit(`levels and gap ${S.key} week ${w}`, S, segs, undefined, ID, before(S, w, PG)); }
+    // Mission Control with its levels: how much dead air the tapes lose, and where the hourly IDs go.
+    const K = STATIONS.find((x) => x.key === 'mission');
+    if (K && PG.tapes.some((x) => x.gaps)) {
+      const ls = require('./loudness_survey.js');
+      if (ls.CLOSE_MIN !== api.CLOSE_MIN || ls.CLOSE_KEEP !== api.CLOSE_KEEP || ls.CLOSE_RUN !== api.CLOSE_RUN) bad(`the page closes up dead air over ${api.CLOSE_MIN} s to ${api.CLOSE_KEEP} s at each end, joined across ${api.CLOSE_RUN} s; the measuring lays the pauses for ${ls.CLOSE_MIN}, ${ls.CLOSE_KEEP} and ${ls.CLOSE_RUN} s`);
+      for (const gp of [[[0, 20], [25, 50], [70, 71], [75, 99], [100, 101], [105, 130]], [[3, 30]], []]) if (JSON.stringify(ls.shutOf(gp)) !== JSON.stringify(api.shutOf(gp))) bad(`the page and the measuring close up ${JSON.stringify(gp)} differently: ${JSON.stringify(api.shutOf(gp))} and ${JSON.stringify(ls.shutOf(gp))}`);
+      let jumps = 0, saved = 0, tapeIDs = 0, inQuiet = 0; const dev = [];
+      for (const w of [0, 1, 2, 3]) {
+        const segs = buildStation(K, w, PG);
+        segs.forEach((g, i) => {
+          if (g.jump) { jumps++; saved += g.skip - segs[i - 1].out; }
+          if (g.k !== 'id') return;
+          const a = segs[i - 1], b = segs[i + 1];
+          if (a && b && a.tape && b.f === a.f) { tapeIDs++; dev.push(Math.abs(g.s - Math.round(g.s / HOUR) * HOUR)); if (shut(a).some(([x]) => Math.abs(a.out - x) < 1e-6)) inQuiet++; }
+        });
+      }
+      dev.sort((x, y) => x - y);
+      console.log(`KAPO dead air, four weeks with levels: ${jumps} stretches over ${api.CLOSE_MIN} s closed up (${Math.round(saved / 60)} min the listener doesn't sit through); ${tapeIDs} IDs inside tapes, ${inQuiet} of them in dead air, a median ${Math.round(dev[dev.length >> 1] || 0)} s from the hour (at most ${Math.round(dev[dev.length - 1] || 0)} s)`);
+    }
     const vis = new Set(), seen = new Set(); const walk = (o) => { if (!o || typeof o !== 'object' || vis.has(o)) return; vis.add(o); if (Array.isArray(o)) return o.forEach(walk); if (o.f && o.skip !== undefined && !seen.has(o.id + '/' + o.f)) { seen.add(o.id + '/' + o.f); n++; cut += o.skip; } for (const k of ['eps', 'items']) if (o[k]) walk(o[k]); };
     Object.values(PL).forEach(walk);
     console.log(`levels: ${T.files} files in catalog/levels.json, ${n} in this catalog; every station audits clean over weeks 0–2`);
@@ -224,7 +292,16 @@ for (const n of snaps) {
     for (const x of st.clips) if (!(x.seconds > x.voice[1] && x.voice[0] > 0 && x.legal === 'legal-' + x.id.split('-')[1])) bad(`${st.call} ${x.id}: its voice (${JSON.stringify(x.voice)}) should end inside its ${x.seconds} s, and it should be ${'legal-' + x.id.split('-')[1]} over the bed`);
   }
   for (const st of MAN.stations) for (const x of st.clips) if (!(Array.isArray(x.voice) && x.voice[0] > 0 && x.voice[0] < x.voice[1] && x.voice[1] <= x.seconds + 0.1)) bad(`${st.call} ${x.id}: where its voice is (${JSON.stringify(x.voice)}) should lie inside its ${x.seconds} s`);
-  for (const S of STATIONS) if (!recs[S.key] || !recs[S.key].legal.length || !recs[S.key].sweeper.length) bad(`${S.call}: no recorded legal IDs or sweepers in audio/announcements`);
+  // A new station waits for its announcer: until its takes are approved its breaks play its own sound (Mission
+  // Control's, the Quindar tones alone). Once it has takes it comes off this list, or the test says so.
+  const AWAITING = {};
+  for (const S of STATIONS) {
+    const has = !!(recs[S.key] && recs[S.key].legal.length && recs[S.key].sweeper.length);
+    if (AWAITING[S.key]) { if (has) bad(`${S.call} has recorded announcements now: take it off AWAITING`); else console.log(`NOTE ${S.call}: no recorded announcements yet (${AWAITING[S.key]}), so its breaks play its own sound`); }
+    else if (!has) bad(`${S.call}: no recorded legal IDs or sweepers in audio/announcements`);
+  }
+  // A Quindar station's takes go between the tones, as the page has them (it marks them q when it loads).
+  for (const S of STATIONS) if (S.quindar && recs[S.key]) for (const list of Object.values(recs[S.key])) for (const c of list) c.q = true;
   const fitStats = (S, segs) => {
     const st = { breaks: 0, chime: 0, jingle: 0, none: 0, skipped: 0, tight: Infinity }, a = recs[S.key];
     for (const g of segs) {
@@ -235,28 +312,30 @@ for (const n of snaps) {
       if (pick !== list[g.n % list.length]) st.skipped++;
       if (pick.jingle) st.jingle++;
       if (annChime(pick, g.d)) st.chime++;
-      st.tight = Math.min(st.tight, ...list.map((x) => g.d - x.end - (x.jingle ? 0 : ANN_TAIL)));
+      st.tight = Math.min(st.tight, ...list.map((x) => g.d - x.end - (x.q ? api.Q_PRE + api.Q_POST : x.jingle ? 0 : ANN_TAIL)));
     }
     return st;
   };
   const sweeps = { gramophone: [], freeform: [] };
   for (const S of STATIONS) for (const w of [0, 1, 2, 3]) {
     const segs = buildStation(S, w, PB12), label = `${PB} s breaks ${S.key} week ${w}`;
-    const ck = {}; audit(label, S, segs); clockAudit(label, S, segs, ck, PB);
+    const ck = {}; audit(label, S, segs); clockAudit(label, S, segs, ck, PB, S.type === 'feed' && w ? buildStation(S, w - 1, PB12) : null);
     const n = { id: 0, imaging: 0 };
     for (const g of segs) if (g.k === 'id' || g.k === 'imaging') { if (g.n !== n[g.k]++) { bad(`${label}: ${g.k} at ${fmtT(g.s)} is number ${g.n} in the week, not ${n[g.k] - 1}`); break; } }
     for (let i = 0; i < segs.length; i++) {
       const g = segs[i], nx = segs[i + 1];
       if (g.k !== 'id' && g.k !== 'imaging') continue;
+      if ((i === 0 && g.s === 0) || g.s + g.d > WEEK - 1e-6) continue; // astride the week's start or end: the week keeps its own part
       // a legal ID inside a program or atop a music station's hour: ID; a break before a program or a record: the
       // week's, less the load gap after it (or ID's, where clockAudit finds the program needed it: breakFor)
       const lead = (nx && nx.lead) || 0, want = g.pi === -1 || (S.type === 'music' && g.k === 'id') ? [ID] : [PB - lead, ID - lead];
       if (!want.includes(g.d)) { bad(`${label}: ${g.k} at ${fmtT(g.s)} lasts ${g.d} s, not ${want.join(' or ')}`); break; }
     }
+    if (!recs[S.key]) continue; // waiting for its announcer
     const st = fitStats(S, segs);
     if (st.none) bad(`${label}: ${st.none} breaks too short for any recording`);
     if (st.skipped && w === 0) console.log(`${PB} s breaks ${S.call}: ${st.skipped} of ${st.breaks} breaks too short for the recording next in turn, so the next one that fits`);
-    if (w === 0) console.log(`${PB} s breaks ${S.call}: ${st.breaks} breaks, ${st.tight >= 0 ? `every recording fits every one of its kind (${st.tight.toFixed(2)} s to spare at the tightest)` : 'some too short for a recording'}, the chime after ${Math.round(st.chime / st.breaks * 100)}%${st.jingle ? `, a jingle at ${st.jingle}` : ''}${ck.kept ? `; ${ck.kept} programs keep their slot with ${ID} s` : ''}`);
+    if (w === 0) console.log(`${PB} s breaks ${S.call}: ${st.breaks} breaks, ${st.tight >= 0 ? `every recording fits every one of its kind (${st.tight.toFixed(2)} s to spare at the tightest${S.quindar ? ', between the Quindar tones' : ''})` : 'some too short for a recording'}, the chime after ${Math.round(st.chime / st.breaks * 100)}%${st.jingle ? `, a jingle at ${st.jingle}` : ''}${ck.kept ? `; ${ck.kept} programs keep their slot with ${ID} s` : ''}`);
     if (S.type === 'music') {
       // one sweeper before the first record at or after :15, :30 and :45, the k-th never before k quarter hours
       const per = new Map();
@@ -282,6 +361,7 @@ for (const n of snaps) {
   // A week without brk: no sweepers on the music stations, and the program break as before.
   for (const S of STATIONS.filter((x) => x.type === 'music')) if (buildStation(S, 1, PG).some((g) => g.k === 'imaging')) bad(`${S.key}: sweepers in a week without the longer break`);
   for (const S of STATIONS) {
+    if (!recs[S.key]) continue; // waiting for its announcer
     const st = fitStats(S, buildStation(S, 1, PG));
     if (st.none) bad(`${S.key} week 1, breaks of ${ID} s: ${st.none} breaks with no recording that fits`);
     console.log(`${ID} s breaks ${S.call}: the chime after ${Math.round(st.chime / st.breaks * 100)}%` + (st.skipped ? `; ${st.skipped} of ${st.breaks} breaks too short for the recording next in turn, so the next one that fits` : ''));
@@ -291,6 +371,8 @@ for (const n of snaps) {
   const pk = (n, room) => (annPick(L, { n }, room) || {}).id;
   if (pk(0, 10) !== 'a' || pk(1, 10) !== 'b' || pk(5, 10) !== 'c' || pk(0, 8) !== 'b' || pk(2, 6.2) !== 'b' || pk(0, 4) !== undefined || annPick([], { n: 0 }, 10) !== null) bad('annPick: should take each in turn, from the next that fits');
   if (!annFits({ end: 7.7 }, 8) || annFits({ end: 7.71 }, 8) || !annChime({ end: 7.4 }, 10) || annChime({ end: 7.41 }, 10)) bad('annFits, annChime: the margins moved');
+  // A take between the Quindar tones (Mission Control's) needs room for both, and takes no chime after.
+  if (!annFits({ end: 8.95, q: true }, 10) || annFits({ end: 8.96, q: true }, 10) || annChime({ end: 3, q: true }, 10) || Math.abs(api.Q_PRE + api.Q_POST - 1.05) > 1e-9) bad('annFits, annChime: a take between the Quindar tones should fit with room for both, and take no chime');
   // A jingle needs its whole length and takes no chime; a legal ID takes the top-of-hour line next in turn that fits (a
   // jingle, or the voice of a line without one), else the spoken one.
   if (!annFits({ end: 10, jingle: true }, 10) || annFits({ end: 10.01, jingle: true }, 10) || annChime({ end: 3, jingle: true }, 10)) bad('annFits, annChime: a jingle should fit by its whole length, with no chime');
@@ -301,7 +383,7 @@ for (const n of snaps) {
   if ((annChoose(V, { k: 'id', n: 1 }, 10) || {}).id !== 'legal-2' || (annChoose(V, { k: 'id', n: 1 }, 9) || {}).id !== 'jingle-1' || (annChoose(V, { k: 'id', n: 2 }, 10) || {}).id !== 'jingle-1') bad('annChoose: a line without a jingle should air as its voice in its turn at the top of the hour');
 }
 // The page's own sounds (the ID chime, the interval tune) play at the programs' loudness, -20 LUFS, for
-// every station, without clipping. The meter (tools/lufs.js) first checks itself against BS.1770's
+// every station but Mission Control (its Quindar tones), without clipping. The meter (tools/lufs.js) first checks itself against BS.1770's
 // reference: a 997 Hz tone at -20 dBFS peak in one channel reads -23.0 LUFS.
 {
   const { lufs } = require('./lufs.js');
@@ -313,7 +395,10 @@ for (const n of snaps) {
   for (const S of STATIONS) for (const [kind, pcm] of [['ID chime', sounds.idPCM(S)], ['interval tune', sounds.intervalPCM(S).pcm]]) {
     const m = lufs(Float64Array.from(pcm), sounds.SR);
     worst.push(m.I);
-    if (Math.abs(m.I + 20) > 1) bad(`${S.call} ${kind}: ${m.I.toFixed(1)} LUFS, not within 1 LU of -20`);
+    // Mission Control's are the Quindar tones, set against its voice as auditioned (-27 dBFS RMS under -20 LUFS
+    // takes), not to the programs' loudness: alone they read about -28 LUFS.
+    const want = S.quindar ? -28 : -20;
+    if (Math.abs(m.I - want) > 1) bad(`${S.call} ${kind}: ${m.I.toFixed(1)} LUFS, not within 1 LU of ${want}`);
     if (m.peak > -1) bad(`${S.call} ${kind}: peaks at ${m.peak.toFixed(1)} dBFS`);
   }
   console.log(`station sounds: ${STATIONS.length * 2} measured, ${Math.min(...worst).toFixed(1)} to ${Math.max(...worst).toFixed(1)} LUFS`);
@@ -326,7 +411,7 @@ for (const S of STATIONS) {
     if (total > secs) bad(`fillerFor ${S.key} ${secs} s: ${Math.round(total)} s of filler`);
     if (secs >= 300 && secs - total > 60) bad(`fillerFor ${S.key} ${secs} s: ${Math.round(secs - total)} s left over`);
     if (JSON.stringify(a) !== JSON.stringify(fillerFor(S, P, secs, 7))) bad(`fillerFor ${S.key}: not the same for the same seed`);
-    if (a.some((it) => !it.f || it.k === 'prog')) bad(`fillerFor ${S.key}: something other than filler`);
+    if (a.some((it) => !it.f || (it.k === 'prog' && S.type !== 'feed'))) bad(`fillerFor ${S.key}: something other than filler`); // a tape runs hours: Mission Control fills with its programs too
     const skip = new Set(a.map((it) => ia(it.id, it.f)));
     if (fillerFor(S, P, secs, 7, skip).some((it) => skip.has(ia(it.id, it.f)))) bad(`fillerFor ${S.key}: played a file it was told to skip`);
   }

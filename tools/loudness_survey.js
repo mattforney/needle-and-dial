@@ -4,10 +4,12 @@
 //   node tools/loudness_survey.js pick              writes research/loudness/sample.json (needs dist/catalog.json)
 //   node tools/loudness_survey.js pick all [OUT]    every file in the catalog (default research/loudness/all.json)
 //   node tools/loudness_survey.js selftest          measures synthetic files whose answers are known
-//   node tools/loudness_survey.js measure LIST OUT [--max N] [--retry-errors] [--redo-from CHECK.json]
+//   node tools/loudness_survey.js measure LIST OUT [--max N] [--retry-errors] [--redo-from CHECK.json] [--redo-tapes] [--shard i/n]
+//   node tools/loudness_survey.js merge OUT PART...  joins shards' results into OUT
 //       downloads each listed file once, one at a time, and measures it; files already in OUT are skipped,
 //       so it resumes. --retry-errors measures again the ones that failed; --redo-from, the ones an Archive
-//       check (dist/archive-check.json) found changed in length. OUT is rewritten only if something changed.
+//       check (dist/archive-check.json) found changed in length; --redo-tapes, tapes measured by an earlier
+//       rule (TAPE_V). OUT is rewritten only if something changed.
 //   node tools/loudness_survey.js report OUT        prints a summary by pool, as Markdown
 //
 // archive.org can't be reached from every machine, so the weekly Archive check workflow runs measure on
@@ -46,10 +48,14 @@ function probe(file) {
   const s = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=codec_name,channels,sample_rate,bit_rate', '-of', 'json', file]).toString()).streams[0] || {};
   return { codec: s.codec_name || null, channels: +s.channels || null, rate: +s.sample_rate || null, kbps: s.bit_rate ? Math.round(s.bit_rate / 1000) : null };
 }
-function measure(file) {
+// opt.hp: a file the page plays through its hum filter (a fourth-order high-pass at that many Hz, as two
+// biquads) is measured through the same filter. opt.cm: a long recording the schedule may stop for a station
+// break, whose pauses in the talk are listed (pauses()).
+function measure(file, opt = {}) {
   return new Promise((resolve, reject) => {
     const info = probe(file), CH = info.channels === 1 ? 1 : 2, BLOCK = (RATE / 10) * CH; // mono stays mono: ffmpeg's upmix would lower each channel 3 dB
-    const ff = spawn('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-filter_complex', `[0:a:0]highpass=f=${HP}:poles=2,asplit=2[a][b];[a]ebur128=peak=true:framelog=quiet[x]`,
+    const hp = opt.hp > HP ? opt.hp : HP, filt = hp > HP ? `highpass=f=${hp}:poles=2:width_type=q:width=0.5412,highpass=f=${hp}:poles=2:width_type=q:width=1.3066` : `highpass=f=${HP}:poles=2`;
+    const ff = spawn('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-filter_complex', `[0:a:0]${filt},asplit=2[a][b];[a]ebur128=peak=true:framelog=quiet[x]`,
       '-map', '[x]', '-f', 'null', '-', '-map', '[b]', '-ac', String(CH), '-ar', String(RATE), '-f', 's16le', 'pipe:1'], { stdio: ['ignore', 'pipe', 'pipe'] });
     const ms = []; let acc = 0, n = 0, carry = null, err = '';
     ff.stdout.on('data', (buf) => {
@@ -66,9 +72,31 @@ function measure(file) {
       if (n >= BLOCK / 2) ms.push(acc / n);
       const sum = err.slice(at), num = (re) => { const m = re.exec(sum); return m && m[1] !== '-inf' ? +m[1] : null; };
       const db = ms.map((x) => (x > 0 ? 10 * Math.log10(x / 32768 / 32768) : -120));
-      resolve(Object.assign(info, { I: num(/\bI:\s+(-inf|-?[\d.]+) LUFS/), LRA: num(/\bLRA:\s+(-inf|-?[\d.]+) LU\b/), TP: num(/\bPeak:\s+(-inf|-?[\d.]+) dBFS/) }, ends(db), { hp: HP }));
+      const e = ends(db), gp = opt.cm === 'grid' ? gaps(db, e.prog) : null;
+      resolve(Object.assign(info, { I: num(/\bI:\s+(-inf|-?[\d.]+) LUFS/), LRA: num(/\bLRA:\s+(-inf|-?[\d.]+) LU\b/), TP: num(/\bPeak:\s+(-inf|-?[\d.]+) dBFS/) }, e, { hp }, opt.cm ? { pz: pauses(db, opt.cm, gp) } : {}, gp ? { gaps: gp, tv: TAPE_V } : {}));
     });
   });
+}
+
+// Dead air in a long recording (Mission Control's tapes, where the feed goes quiet for minutes at a time):
+// stretches of at least GAP_MIN seconds in which every 100 ms block is quiet, as quiet is at the ends below
+// (QUIET dB under the file's program level, never stricter than silent). A click of up to 0.2 s inside one
+// doesn't end it. [start, end] in seconds into the file.
+const GAP_MIN = 5;
+function gaps(db, prog) {
+  const th = prog == null ? SILENT : Math.max(SILENT, prog - QUIET), out = [];
+  for (let i = 0; i < db.length; ) {
+    if (db[i] > th) { i++; continue; }
+    let j = i, last = i;
+    while (j < db.length) {
+      if (db[j] <= th) { last = ++j; continue; }
+      if (j - last < 2) { j++; continue; }
+      break;
+    }
+    if (last - i >= GAP_MIN * 10) out.push([r1(i / 10), r1(last / 10)]);
+    i = Math.max(last, i + 1);
+  }
+  return out;
 }
 
 // Quiet at each end of a file, from its 100 ms block levels in dBFS.
@@ -92,6 +120,51 @@ function ends(db) {
   };
 }
 
+// Pauses in the talk, where a station break can stop a long recording (Mission Control's tapes and programs):
+// from the 100 ms block levels, the quietest stretches of PAUSE_MIN blocks, 0.4 s (the ones whose loudest block is
+// lowest), as the time of each stretch's middle in seconds. The quietest, not those under some threshold: on a
+// hissing, talk-dense control-room tape a full second's silence is rare, but there is always a gap between
+// sentences somewhere near the hour, and that is where a break should go. 'grid' (a tape, which always starts
+// on the hour or half hour) keeps the three quietest within 5.5 minutes of each half hour into the tape as it
+// plays, where the tops of the hour fall: the page closes up its long dead air (gaps, below), so the half hours
+// are counted on the blocks that play, not the file's. 'spread' (a program, which can start anywhere) keeps the
+// quietest in each 90 seconds.
+const PAUSE_MIN = 4;
+// The closing up of a tape's dead air, as the page does it (CLOSE_MIN, CLOSE_KEEP in src/index.template.html;
+// tools/test_engine.js checks the two agree): of a stretch longer than CLOSE_MIN only CLOSE_KEEP at each end plays.
+// TAPE_V: the rule a tape was measured by, in its record; 2 from 1 Dec 2026, when the grid moved onto the
+// blocks that play. --redo-tapes measures again any tape measured by an earlier one.
+// Two such stretches with less than CLOSE_RUN of sound between them close up as one (shutOf, as the page's). The
+// tapes measured before CLOSE_RUN (1 Dec 2026) have their half hours a little off, by 56 s at most (Apollo 8's
+// 008-AAA; 4 tapes over half a minute): the grid's 5.5 minutes either side take that up, so TAPE_V stays.
+const CLOSE_MIN = 15, CLOSE_KEEP = 1, CLOSE_RUN = 1, TAPE_V = 2;
+function shutOf(gaps) {
+  const out = [];
+  for (const [a, b] of gaps || []) {
+    if (b - a <= CLOSE_MIN) continue;
+    const p = out[out.length - 1];
+    if (p && a - p[1] < CLOSE_RUN) p[1] = b; else out.push([a, b]);
+  }
+  return out;
+}
+function pauses(db, cm, gp) {
+  const W = PAUSE_MIN, keep = []; // keep: the blocks that play, in order
+  const shut = cm === 'grid' ? shutOf(gp).map(([a, b]) => [Math.round((a + CLOSE_KEEP) * 10), Math.round((b - CLOSE_KEEP) * 10)]) : [];
+  for (let i = 0, g = 0; i < db.length; i++) { while (g < shut.length && i >= shut[g][1]) g++; if (!(g < shut.length && i >= shut[g][0])) keep.push(i); }
+  const peak = [];
+  for (let i = 0; i + W <= keep.length; i++) { let m = -Infinity; for (let k = i; k < i + W; k++) if (db[keep[k]] > m) m = db[keep[k]]; peak.push(m); }
+  const quietest = (a, b, count) => {
+    const idx = []; for (let i = Math.max(0, a); i < Math.min(peak.length, b); i++) idx.push(i);
+    idx.sort((x, y) => peak[x] - peak[y]);
+    const got = []; for (const i of idx) { if (got.every((j) => Math.abs(j - i) >= 2 * W)) got.push(i); if (got.length === count) break; }
+    return got.map((i) => r1(keep[i + W / 2] / 10)); // the middle of the stretch, in the file
+  };
+  const out = [], dur = keep.length / 10;
+  if (cm === 'grid') for (let k = 1; k * 1800 < dur; k++) out.push(...quietest((k * 1800 - 330) * 10, (k * 1800 + 330) * 10, 3));
+  else for (let w = 0; w * 90 < dur; w++) out.push(...quietest(w * 900, (w + 1) * 900, 1));
+  return [...new Set(out)].sort((x, y) => x - y);
+}
+
 // ---- the sample: about ten files a pool, spread over the pool's Archive items, the same every time
 const PER = { ads: 8, g78: 12, poems: 6, chopin: 6, shows: 11, vault: 11 };
 function pick(all, dest) {
@@ -109,7 +182,7 @@ function pick(all, dest) {
     for (const o of [...seen.values()].sort((x, y) => (x.id + '/' + x.f < y.id + '/' + y.f ? -1 : 1))) { if (!byItem.has(o.id)) byItem.set(o.id, []); byItem.get(o.id).push(o); }
     if (all) { // every file, once, under the first pool it appears in
       let n = 0;
-      for (const o of [...byItem.values()].flat()) if (!files.some((x) => x.id === o.id && x.f === o.f)) { files.push({ pool, id: o.id, f: o.f, d: o.d, t: o.t || '' }); n++; }
+      for (const o of [...byItem.values()].flat()) if (!files.some((x) => x.id === o.id && x.f === o.f)) { files.push(Object.assign({ pool, id: o.id, f: o.f, d: o.d, t: o.t || '' }, o.hp ? { hp: o.hp } : {}, o.cm ? { cm: o.cm } : {})); n++; }
       pools[pool] = { files: seen.size, items: byItem.size, listed: n };
       continue;
     }
@@ -139,21 +212,26 @@ async function download(url, to) {
   }
 }
 
-// Records to measure again: failed ones (retryErrors) and files whose Archive copy changed length (redo, a
-// Set of "item/file"). Within one run a file that fails stays failed: no endless retries.
-function prune(out, { retryErrors, redo } = {}) {
+// Records to measure again: failed ones (retryErrors), files whose Archive copy changed length (redo, a
+// Set of "item/file") and tapes measured by an earlier rule than TAPE_V (tapes, a Set of "item/file": the
+// files with pauses on the hour grid). Within one run a file that fails stays failed: no endless retries.
+function prune(out, { retryErrors, redo, tapes } = {}) {
   const before = out.files.length;
-  out.files = out.files.filter((x) => !(retryErrors && x.error) && !(redo && redo.has(x.id + '/' + x.f)));
+  out.files = out.files.filter((x) => !(retryErrors && x.error) && !(redo && redo.has(x.id + '/' + x.f)) && !(tapes && !x.error && (x.tv || 1) < TAPE_V && tapes.has(x.id + '/' + x.f)));
   return before - out.files.length;
 }
 const changedLength = (checkPath) => new Set(JSON.parse(fs.readFileSync(checkPath, 'utf8')).results.filter((r) => r.status === 'length').map((r) => r.id + '/' + r.f));
-async function survey(samplePath, outPath, { max = Infinity, retryErrors = false, redoFrom = null } = {}) {
+// shard "i/n": of the files still to measure, every nth from the ith, so n machines can share them (merge joins
+// their results after).
+async function survey(samplePath, outPath, { max = Infinity, retryErrors = false, redoFrom = null, redoTapes = false, shard = null } = {}) {
   const sample = JSON.parse(fs.readFileSync(samplePath, 'utf8')), existed = fs.existsSync(outPath);
   const out = existed ? JSON.parse(fs.readFileSync(outPath, 'utf8'))
     : { started: new Date().toISOString(), ffmpeg: execFileSync('ffmpeg', ['-version']).toString().split('\n')[0], method: { block_ms: 100, rate: RATE, silent_dbfs: SILENT, quiet_db_below_program: QUIET, highpass_hz: HP }, files: [] };
-  const dropped = prune(out, { retryErrors, redo: redoFrom ? changedLength(redoFrom) : null });
+  const tapes = redoTapes ? new Set(sample.files.filter((s) => s.cm === 'grid').map((s) => s.id + '/' + s.f)) : null;
+  const dropped = prune(out, { retryErrors, redo: redoFrom ? changedLength(redoFrom) : null, tapes });
   if (dropped) console.log(`measuring ${dropped} again`);
   const done = new Set(out.files.map((x) => x.id + '/' + x.f));
+  if (shard) { const [i, n] = shard.split('/').map(Number), todo = sample.files.filter((s) => !done.has(s.id + '/' + s.f)); sample.files = todo.filter((_, k) => k % n === i); console.log(`shard ${i} of ${n}: ${sample.files.length} of the ${todo.length} files still to measure`); }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nd-loud-'));
   let k = 0, n = 0;
   for (const s of sample.files) {
@@ -164,7 +242,7 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
     try {
       rec.bytes = await download(ia(s.id, s.f), file);
       rec.secs_download = r1((Date.now() - t0) / 1000);
-      Object.assign(rec, await measure(file));
+      Object.assign(rec, await measure(file, { hp: s.hp, cm: s.cm }));
     } catch (e) { rec.error = String((e && e.message) || e).slice(0, 300); }
     fs.rmSync(file, { force: true });
     out.files.push(rec);
@@ -175,6 +253,21 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
   const have = new Set(out.files.map((x) => x.id + '/' + x.f)), left = sample.files.filter((s) => !have.has(s.id + '/' + s.f)).length;
   if (n || dropped || !existed) { if (!left) out.finished = new Date().toISOString(); fs.writeFileSync(outPath, JSON.stringify(out, null, 1) + '\n'); }
   console.log(`${Math.min(n, sample.files.length)} measured this run; ${out.files.length} in all (${out.files.filter((x) => x.error).length} failed), ${left} left`);
+}
+
+// ---- join the results of shards into OUT, the record they all started from: a part's record that differs
+// from OUT's was measured again (or for the first time) and replaces it, unless it failed where OUT's didn't
+function merge(outPath, parts) {
+  const out = JSON.parse(fs.readFileSync(outPath, 'utf8')), have = new Map(out.files.map((x, k) => [x.id + '/' + x.f, k]));
+  const base = new Map(out.files.map((x) => [x.id + '/' + x.f, JSON.stringify(x)]));
+  let added = 0;
+  for (const p of parts) for (const x of JSON.parse(fs.readFileSync(p, 'utf8')).files) {
+    const key = x.id + '/' + x.f, k = have.get(key);
+    if (k == null) { have.set(key, out.files.length); out.files.push(x); added++; }
+    else if (JSON.stringify(x) !== base.get(key) && !(x.error && !out.files[k].error)) { out.files[k] = x; added++; }
+  }
+  if (added) fs.writeFileSync(outPath, JSON.stringify(out, null, 1) + '\n');
+  console.log(`merged ${parts.length} parts: ${added} records new or mended, ${out.files.length} in all`);
 }
 
 // ---- summary by pool
@@ -209,24 +302,29 @@ async function selftest() {
     // A third of full scale below zero (faded in over 1 s, so the high-pass makes no click), then a tone: the
     // peak, the program level and the silent lead-in are the tone's and the lead-in's, not the offset's.
     ['a tone riding a DC offset', `-0.33*min(t,1)+if(gte(t,4),${tone(0.1)},0)`, 14, { TP: [-20.0, 0.3], prog: [-23.0, 0.3], lead_silent: [4, 0.15] }],
+    // A tape's dead air: eight seconds of it, seven with a click inside (one stretch, not two), and three
+    // (too short to count).
+    ['dead air on a tape', `if(between(t,5,13)+between(t,20,27)*not(between(t,23,23.05))+between(t,31,34),0,${tone(0.1)})`, 38, { gaps: [[[5, 13], [20, 27]], 0.15] }, null, { cm: 'grid' }],
   ];
   let bad = 0;
-  for (const [name, expr, d, want, codec] of cases) {
+  const near = (a, b, tol) => (Array.isArray(b) ? Array.isArray(a) && a.length === b.length && b.every((x, i) => near(a[i], x, tol)) : Math.abs(a - b) <= tol);
+  for (const [name, expr, d, want, codec, mopt] of cases) {
     const file = path.join(tmp, codec === 'mp3' ? 'case.mp3' : 'case.wav'), src = codec === 'stereo' ? `${expr}|${expr}` : expr;
     execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', `aevalsrc='${src}':s=44100:d=${d}`, ...(codec === 'mp3' ? ['-c:a', 'libmp3lame', '-b:a', '128k'] : ['-c:a', 'pcm_s16le']), file]);
-    const r = await measure(file), miss = Object.entries(want).filter(([k, [v, tol]]) => !(Math.abs(r[k] - v) <= tol));
+    const r = await measure(file, mopt), miss = Object.entries(want).filter(([k, [v, tol]]) => !near(r[k], v, tol));
     if (miss.length) bad++;
-    console.log(`${miss.length ? 'FAIL' : 'PASS'}  ${name}${miss.length ? ': ' + miss.map(([k, [v]]) => `${k} ${r[k]}, expected ${v}`).join('; ') : ''}`);
+    console.log(`${miss.length ? 'FAIL' : 'PASS'}  ${name}${miss.length ? ': ' + miss.map(([k, [v]]) => `${k} ${JSON.stringify(r[k])}, expected ${JSON.stringify(v)}`).join('; ') : ''}`);
   }
   console.log(bad ? `${bad} of ${cases.length} self-tests failed` : `all ${cases.length} self-tests passed`);
   process.exitCode = bad ? 1 : 0;
 }
 
-module.exports = { measure, ends, ia, prune, download };
+module.exports = { measure, ends, pauses, gaps, shutOf, ia, prune, merge, download, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, TAPE_V };
 if (require.main !== module) return;
 const [cmd, ...args] = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const run = { pick: () => pick(args[0] === 'all', args[0] === 'all' ? args[1] : args[0]), selftest: () => selftest(), report: () => report(args[0]),
-  measure: () => survey(args[0], args[1], { max: opt('--max') ? +opt('--max') : Infinity, retryErrors: args.includes('--retry-errors'), redoFrom: opt('--redo-from') }) }[cmd];
+  measure: () => survey(args[0], args[1], { max: opt('--max') ? +opt('--max') : Infinity, retryErrors: args.includes('--retry-errors'), redoFrom: opt('--redo-from'), redoTapes: args.includes('--redo-tapes'), shard: opt('--shard') }),
+  merge: () => merge(args[0], args.slice(1)) }[cmd];
 if (!run) { console.error('usage: node tools/loudness_survey.js pick | selftest | measure SAMPLE OUT | report OUT'); process.exitCode = 2; }
 else Promise.resolve(run()).catch((e) => { console.error(e); process.exitCode = 1; });
