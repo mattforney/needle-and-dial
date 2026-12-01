@@ -174,7 +174,9 @@ async function open(browser, sc, opt) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('http://nd.test/?debug=1' + (sc.qs ? '&' + sc.qs : '') + (process.env.ND_QS ? '&' + process.env.ND_QS : ''));
-  await page.click(`#presets button[data-i="${await page.evaluate((k) => window.SKY.STATIONS.findIndex((x) => x.key === k), S.key)}"]`); // the page's own list: a station not yet on the air isn't in it
+  // The preset key with the station's call letters on it: the keys are drawn again when a station comes on the
+  // dial after the page is up (WJBX, once its week's records are in), which moves the stations' places in the list.
+  await page.click(`#presets button[aria-label*=": ${CALL[S.key]} "]`);
   if (sc.tune) await page.evaluate(([b, f]) => window.SKY.sweepTo(b, f, 1), sc.tune); // on from the preset (a tap), then over to the station the check is about
   const firstUrl = url(sc.first.seg);
   let started = false;

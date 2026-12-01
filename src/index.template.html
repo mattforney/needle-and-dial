@@ -893,11 +893,12 @@ async function loadCrates() {
   }
   stationsBack();
 }
-// A station waiting for its records (LATE) comes on the dial, in its place, once this week's are in.
+// A station waiting (LATE) comes on the dial, in its place, once this week has it: its records in (the Jukebox's),
+// or a new week begun that carries it.
 function stationsBack() {
   const s0 = snapFor(Math.floor((nowS() - EPOCH) / WEEK));
   let back = 0;
-  for (const [key, S] of LATE) if ((s0.P[S.songs] || []).length) { LATE.delete(key); SCH.forget(S); back++; dlog(`${S.call} is on the dial`); }
+  for (const [key, S] of LATE) if (onAir(S, s0.P)) { LATE.delete(key); SCH.forget(S); back++; dlog(`${S.call} is on the dial`); }
   if (!back) return;
   STATIONS.splice(0, STATIONS.length, ...STATIONS_ALL.filter((S) => !OFF.has(S.key) && !LATE.has(S.key)));
   const box = $('#rows'), had = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.key : '';
@@ -905,10 +906,16 @@ function stationsBack() {
   drawDial(); renderPresets(); renderLog(); renderRadioLog(); renderRights(); render();
   if (had) { const el = box.querySelector(`.row[data-key="${had}"]`); if (el) el.focus(); }
 }
-{ const s0 = snapFor(Math.floor((Date.now() / 1000 - EPOCH) / WEEK)), P0 = s0.P;
+// A station a later week on the page brings (a page left open into Monday) waits off the dial too, and comes on
+// with that week (stationsBack, every 15 s).
+const onAir = (S, P) => (S.type === 'feed' ? (P.tapes || []).length : S.songs ? (P[S.songs] || []).length : 1) > 0;
+{ const w0 = Math.floor((Date.now() / 1000 - EPOCH) / WEEK), s0 = snapFor(w0);
+  const coming = (S, s) => onAir(S, s.P) || (S.songs === 'juke' && !!s.juke); // its records on the page, or in a file to fetch
   for (let i = STATIONS.length - 1; i >= 0; i--) {
     const S = STATIONS[i];
-    if ((S.type === 'feed' && !(P0.tapes || []).length) || (S.songs && !(P0[S.songs] || []).length)) { if (S.songs === 'juke' && s0.juke) LATE.set(S.key, S); else OFF.add(S.key); STATIONS.splice(i, 1); }
+    if (onAir(S, s0.P)) continue;
+    if (SNAPS.some((s) => (s === s0 || s.week > w0) && coming(S, s))) LATE.set(S.key, S); else OFF.add(S.key);
+    STATIONS.splice(i, 1);
   } }
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
