@@ -2,7 +2,7 @@ const fs = require('fs');
 const html = fs.readFileSync(__dirname + '/../src/index.template.html', 'utf8');
 const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));
-const api = new Function('CAT', code + '\nreturn { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, Q_PRE, Q_POST };')(CAT);
+const api = new Function('CAT', code + '\nreturn { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, CLOSE_MIN, CLOSE_KEEP, Q_PRE, Q_POST };')(CAT);
 const { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN } = api;
 const P = parseCatalog(CAT);
 let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); };
@@ -95,6 +95,8 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
 // recording runs through the hour only beside that hour's ID (stopped for it in a pause just before the hour,
 // or after, or the hour turning in its last minute); every tape starts after a station break, its pieces meet
 // where it stopped, and the tapes come in order.
+// A tape's dead air that the page closes up: the stretch it jumps over, [from, to] in the file.
+const shut = (g) => (g.gaps || []).filter(([a, b]) => b - a > api.CLOSE_MIN).map(([a, b]) => [a + api.CLOSE_KEEP, b - api.CLOSE_KEEP]);
 function feedAudit(label, S, segs, stats, prev) {
   const fails = [], W = api.FEED_CUT + 60, near = (x) => Math.abs(x - Math.round(x / HOUR) * HOUR) <= W;
   const last = prev && prev[prev.length - 1], astride = last && last.k === 'id' && last.s + last.d > WEEK - 1e-6 && segs[0] && segs[0].k === 'id' && segs[0].s === 0;
@@ -104,7 +106,14 @@ function feedAudit(label, S, segs, stats, prev) {
     if (g.k === 'id' && !near(g.s)) fails.push(`legal ID away from the top of the hour at ${fmtT(g.s)}`);
     if (g.f || g.k === 'imaging') for (let h = Math.floor(g.s / HOUR) + 1; h * HOUR < g.s + g.d - 1e-6; h++) if (!(g.f && [segs[i - 1], segs[i + 1]].some((x) => x && x.k === 'id' && Math.abs(x.s - h * HOUR) <= W))) fails.push(`${g.k} at ${fmtT(g.s)} runs through the top of the hour`);
     if (g.tape && g.pi === 0 && i > 0 && !['id', 'imaging'].includes(segs[i - 1].k)) fails.push(`tape at ${fmtT(g.s)} has no station break before it`);
-    if (g.pi > 0) { let j = i - 1; while (j >= 0 && segs[j].pi === -1) j--; const prev = segs[j]; if (j >= 0 && !(prev.f === g.f && prev.pi === g.pi - 1 && Math.abs(prev.out - g.skip) < 1e-6)) fails.push(`${g.f} at ${fmtT(g.s)} doesn't pick up where it stopped`); }
+    if (g.pi > 0) {
+      let j = i - 1; while (j >= 0 && segs[j].pi === -1) j--; const prev = segs[j];
+      const across = j >= 0 && shut(g).some(([a, b]) => Math.abs(prev.out - a) < 1e-6 && Math.abs(g.skip - b) < 1e-6); // over dead air, closed up
+      if (j >= 0 && !(prev.f === g.f && prev.pi === g.pi - 1 && (Math.abs(prev.out - g.skip) < 1e-6 || across))) fails.push(`${g.f} at ${fmtT(g.s)} doesn't pick up where it stopped`);
+      if (across && segs[i - 1].pi !== -1 && !g.jump) fails.push(`${g.f} at ${fmtT(g.s)} jumps over dead air without loading its file again`);
+    }
+    if (g.jump && !(segs[i - 1] && segs[i - 1].f === g.f)) fails.push(`${g.f} at ${fmtT(g.s)} loads its file again for no jump`);
+    if (g.tape) for (const [a, b] of shut(g)) if (g.skip < b - 0.05 && g.out > a + 0.05) fails.push(`${g.f} at ${fmtT(g.s)} plays ${Math.round(Math.min(g.out, b) - Math.max(g.skip, a))} s of dead air it should close up (${a}–${b} s)`);
   });
   const starts = segs.filter((g) => g.tape && g.pi === 0).map((g) => g.n);
   starts.forEach((n, i) => { if (i && n !== (starts[i - 1] % segs.find((g) => g.tape).of) + 1) fails.push(`tape ${n} follows tape ${starts[i - 1]}`); });
@@ -223,6 +232,24 @@ for (const n of snaps) {
     // and with the load gap, as weeks from 30 Nov have it
     const PG = applyGap(applyLevels(parseCatalog(CAT), T.items), 2);
     for (const S of STATIONS) for (const w of [0, 1, 2, 3]) { const segs = buildStation(S, w, PG); audit(`levels and gap ${S.key} week ${w}`, S, segs); clockAudit(`levels and gap ${S.key} week ${w}`, S, segs, undefined, ID, before(S, w, PG)); }
+    // Mission Control with its levels: how much dead air the tapes lose, and where the hourly IDs go.
+    const K = STATIONS.find((x) => x.key === 'mission');
+    if (K && PG.tapes.some((x) => x.gaps)) {
+      const ls = require('./loudness_survey.js');
+      if (ls.CLOSE_MIN !== api.CLOSE_MIN || ls.CLOSE_KEEP !== api.CLOSE_KEEP) bad(`the page closes up dead air over ${api.CLOSE_MIN} s to ${api.CLOSE_KEEP} s at each end; the measuring lays the pauses for ${ls.CLOSE_MIN} s and ${ls.CLOSE_KEEP} s`);
+      let jumps = 0, saved = 0, tapeIDs = 0, inQuiet = 0; const dev = [];
+      for (const w of [0, 1, 2, 3]) {
+        const segs = buildStation(K, w, PG);
+        segs.forEach((g, i) => {
+          if (g.jump) { jumps++; saved += g.skip - segs[i - 1].out; }
+          if (g.k !== 'id') return;
+          const a = segs[i - 1], b = segs[i + 1];
+          if (a && b && a.tape && b.f === a.f) { tapeIDs++; dev.push(Math.abs(g.s - Math.round(g.s / HOUR) * HOUR)); if (shut(a).some(([x]) => Math.abs(a.out - x) < 1e-6)) inQuiet++; }
+        });
+      }
+      dev.sort((x, y) => x - y);
+      console.log(`KAPO dead air, four weeks with levels: ${jumps} stretches over ${api.CLOSE_MIN} s closed up (${Math.round(saved / 60)} min the listener doesn't sit through); ${tapeIDs} IDs inside tapes, ${inQuiet} of them in dead air, a median ${Math.round(dev[dev.length >> 1] || 0)} s from the hour (at most ${Math.round(dev[dev.length - 1] || 0)} s)`);
+    }
     const vis = new Set(), seen = new Set(); const walk = (o) => { if (!o || typeof o !== 'object' || vis.has(o)) return; vis.add(o); if (Array.isArray(o)) return o.forEach(walk); if (o.f && o.skip !== undefined && !seen.has(o.id + '/' + o.f)) { seen.add(o.id + '/' + o.f); n++; cut += o.skip; } for (const k of ['eps', 'items']) if (o[k]) walk(o[k]); };
     Object.values(PL).forEach(walk);
     console.log(`levels: ${T.files} files in catalog/levels.json, ${n} in this catalog; every station audits clean over weeks 0–2`);

@@ -605,11 +605,16 @@ function buildStation(S, week, P) {
 // where it stands is a matter of the clock alone and no week depends on the one before: a slot that runs over
 // a week's end is built the same way by both weeks, each keeping its own part. A slot opens with a station
 // break (the legal ID on the hour). The tape plays through, stopping for the legal ID at each top of the hour
-// in the pause in its talk nearest the hour (pz, measured with its levels; without them, at the hour itself),
-// and picking up where it stopped, its load gap after the break. A sweeper follows the tape, then programs and
+// where it is quietest nearest the hour (below), and picking up where it stopped, its load gap after the break;
+// its long dead air is closed up. A sweeper follows the tape, then programs and
 // short pieces fill the slot, with the legal ID at each top of the hour between them. They come in rotation
 // through each pass of the cycle, so a program airs again only once most of the others have.
 const FEED_REST = 25 * 60, FEED_PAD = 300, FEED_CUT = 600;
+// A tape's dead air (its gaps, measured with its levels): a stretch longer than CLOSE_MIN plays only CLOSE_KEEP
+// at each end, so with the load gap of the jump between them the listener hears about four seconds of quiet
+// where the feed went quiet for minutes, and doesn't take it for a fault (Matt's call, 30 Nov). Measuring lays
+// the tapes' pauses on the same rule (tools/loudness_survey.js).
+const CLOSE_MIN = 15, CLOSE_KEEP = 1;
 const feedSlots = (P) => P.tapes.map((x) => Math.ceil((x.d0 + FEED_PAD + FEED_REST) / (2 * QH)) * 2 * QH);
 function feedSlot(S, P, it, T, L, pools) {
   const segs = [], PB = P.brk || ID, gap = it.lead || 0, used = new Set();
@@ -617,23 +622,47 @@ function feedSlot(S, P, it, T, L, pools) {
   const push = (o, d) => { segs.push(Object.assign({}, o, { s: t, d })); t += d; };
   const brk = (k, d, o) => push(Object.assign({ k }, o), d);
   const owed = () => done + HOUR; // the next top of the hour due its ID: they come in order, none skipped
-  // A recording that may run through the top of the hour, in pieces: each a stretch of the file from `from`,
-  // with its load gap before it, and the legal ID between them in the pause nearest the hour. A pause before
-  // the hour gives the ID early, and the hour is then done: the recording plays on through it, and whatever
-  // follows doesn't give that hour a second ID.
+  // A recording that may run through the top of the hour, in pieces: each a stretch of the file with its load
+  // gap before it, and the legal ID between them where the recording is quietest nearest the hour. A pause
+  // before the hour gives the ID early, and the hour is then done: the recording plays on through it, and
+  // whatever follows doesn't give that hour a second ID. A tape's long dead air is closed up: it plays in runs,
+  // each stretch of dead air longer than CLOSE_MIN cut to CLOSE_KEEP at each end, and the jump over the rest is
+  // a piece of its own (jump: the page loads the file again from there), its load gap in the quiet. A jump near
+  // the hour is where the ID goes, in the dead air; failing that, the pause in the talk nearest the hour (pz,
+  // measured with its levels on the tape as it plays); failing both, the hour itself.
   const through = (x) => {
     const lead = x.lead || 0, end = x.out != null ? x.out : (x.skip || 0) + x.d - lead, s0 = x.skip || 0; // s0, e0: the whole recording, for the card
-    let from = s0, pi = 0;
+    const runs = [];
+    let a0 = s0;
+    for (const [a, b] of x.gaps || []) if (b - a > CLOSE_MIN && a + CLOSE_KEEP > a0 + 1 && b - CLOSE_KEEP < end - 1) { runs.push([a0, a + CLOSE_KEEP]); a0 = b - CLOSE_KEEP; }
+    runs.push([a0, end]);
+    const last = runs.length - 1;
+    let r = 0, from = s0, pi = 0, jump = false; // where it stands: run r, from file position `from`; jump: the next piece follows the last with no break between
+    const start = (k) => (k === r ? from : runs[k][0]);
+    const when = (k, p) => { let w = t; for (let j = r; j < k; j++) w += lead + Math.ceil(runs[j][1] - start(j)); return w + lead + (p - start(k)); }; // when position p of run k plays, if nothing stops before it
+    const piece = (b) => { push(Object.assign({}, x, { skip: from, out: b, lead, pi: pi++, s0, e0: end }, jump ? { jump: true } : {}), lead + Math.ceil(b - from)); jump = true; };
+    const emit = (k, p) => { // play on to position p of run k
+      while (r < k) { piece(runs[r][1]); r++; from = runs[r][0]; }
+      piece(p);
+      if (p === runs[r][1] && r < last) { r++; from = runs[r][0]; } else from = p;
+    };
     for (;;) {
-      const top = owed(), first = t + lead, at = from + (top - first);
-      if (first + (end - from) <= top || at > end - 60) { push(Object.assign({}, x, { skip: from, out: end, lead, pi, s0, e0: end }), lead + Math.ceil(end - from)); if (t > top) { brk('id', ID); done = top; } return; } // the hour turned in its last minute: the ID right after
-      let cut = at;
-      const near = (x.pz || []).filter((y) => y > from + 60 && y < end - 60).reduce((b, y) => (b == null || Math.abs(y - at) < Math.abs(b - at) ? y : b), null);
-      if (near != null && Math.abs(near - at) <= FEED_CUT) cut = near;
-      cut = from + Math.max(60, Math.round(cut - from));
-      push(Object.assign({}, x, { skip: from, out: cut, lead, pi, s0, e0: end }), lead + (cut - from));
-      brk('id', ID, { pi: -1 }); done = top;
-      from = cut; pi++;
+      const top = owed();
+      if (when(last, end) - top < 60) { emit(last, end); if (t > top) { brk('id', ID); done = top; } return; } // all of it before the hour, or the hour turning in its last minute: the ID right after
+      let best = null;
+      const consider = (k, p) => { const d = Math.abs(when(k, p) - top); if (d <= FEED_CUT && (!best || d < best.d)) best = { k, p, d }; };
+      for (let k = r; k <= last && when(k, start(k)) - top <= FEED_CUT; k++) {
+        const a = start(k), b = runs[k][1];
+        for (const y of x.pz || []) if (y > a + 60 && y < b - 60) consider(k, y);
+        if (k < last && b - a >= 5) consider(k, b);
+      }
+      if (!best) { // nowhere quiet near it: the hour itself, in the run it falls in, clear of the run's ends
+        let k = r; while (k < last && when(k, runs[k][1]) <= top) k++;
+        const a = start(k), b = runs[k][1], m = Math.min(60, (b - a) / 2);
+        best = { k, p: Math.min(b - m, Math.max(a + m, a + (top - when(k, a)))) };
+      }
+      emit(best.k, best.p);
+      brk('id', ID, { pi: -1 }); done = top; jump = false;
     }
   };
   if (T % HOUR) brk('imaging', PB - gap); else { brk('id', PB - gap); done = T; }
@@ -642,7 +671,7 @@ function feedSlot(S, P, it, T, L, pools) {
   // among the next few in their rotation, or when none of those fits, the one that has waited longest of any
   // that does, playing through the hour as the tape does; then short pieces, as close to each break as they
   // come, the legal ID at each top of the hour between them; then the interval signal for what's left.
-  const E = T + L, [pg, sh] = pools, room = () => E - t - ID - gap; // a program may need one ID inside it
+  const E = T + L, [pg, sh] = pools, room = () => E - t - ID - gap - 1; // a program may need one ID inside it, and its two pieces round up to whole seconds
   if (E - t > PB + 60) { if (owed() < t + PB - gap) { brk('id', PB - gap); done = owed(); } else brk('imaging', PB - gap); } // the hour turning in the sweeper: the legal ID in its place
   for (let k = 0; k < 6 && room() >= 600; k++) {
     const idx = pg.pool.fit(room(), pg.look, used);
@@ -720,7 +749,7 @@ function applyLevels(P, LV) {
   const walk = (o) => {
     if (!o || typeof o !== 'object' || vis.has(o)) return; vis.add(o);
     if (Array.isArray(o)) return o.forEach(walk);
-    if (typeof o.id === 'string' && typeof o.f === 'string') { const v = LV[o.id] && LV[o.id][o.f]; if (v && v[2] > v[1]) Object.assign(o, { gain: v[0], gain0: v.length > 3 ? v[3] : v[0], skip: v[1], out: v[2], d: Math.max(1, Math.ceil(v[2] - v[1])) }, Array.isArray(v[4]) ? { pz: v[4] } : {}); return; }
+    if (typeof o.id === 'string' && typeof o.f === 'string') { const v = LV[o.id] && LV[o.id][o.f]; if (v && v[2] > v[1]) Object.assign(o, { gain: v[0], gain0: v.length > 3 ? v[3] : v[0], skip: v[1], out: v[2], d: Math.max(1, Math.ceil(v[2] - v[1])) }, Array.isArray(v[4]) ? { pz: v[4] } : {}, Array.isArray(v[5]) ? { gaps: v[5] } : {}); return; }
     for (const k of ['eps', 'items']) if (o[k]) walk(o[k]);
   };
   for (const k of Object.keys(P)) walk(P[k]);
@@ -1131,7 +1160,7 @@ const gainOf = (it) => (dbOf(it) ? Math.pow(10, dbOf(it) / 20) : 1);
 const fileEnd = (it, skip) => (it.out != null ? it.out : skip + it.d - (it.lead || 0));
 // cont: the next item of the station being heard, started at its slot, in a week with a load gap.
 function carry(src, kind, t0, len, loop, label, it, cont) {
-  const el = A.el, fresh = src !== A.src || !!el.error, skip = (it && it.skip) || 0, lead = (it && it.lead) || 0;
+  const el = A.el, fresh = src !== A.src || !!el.error || !!(it && it.jump && it !== A.it), skip = (it && it.skip) || 0, lead = (it && it.lead) || 0; // a jump over a tape's dead air loads its file again from there
   Object.assign(A, { src, kind, t0: t0 + lead - skip, len: len || 0, loop: !!loop, skip, lead, cont: !!(cont && lead), it: it || null, lvl: gainOf(it) });
   el.loop = !!loop;
   if (fresh) {
