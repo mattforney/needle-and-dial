@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Builds catalog/jukebox.json, the Jukebox's library: every side it can play, from the survey of the Archive's
+copies of the Library of Congress's National Jukebox (items.json.gz) and their details (details.json.gz: the
+Archive file and its length, the Library's primary performer and the issue).
+
+Matt's calls (1 Dec 2026): it plays a year a week, 1900 to 1903 in one week and then a year at a time to 1924,
+with 1925 in 1924's week (the station's weekly records are tools/ndlib.jukebox_crate); records in other
+languages play; left out are the Library's "ethnic characterizations" genre (dialect and blackface caricature)
+and the sides whose titles carry a slur or a minstrel-show word (held.json); comedy plays, with a note.
+
+One take of each recording: a matrix the Jukebox has more than once (the same performance recorded again) keeps
+its most played take. Each side: "Archive item|file|seconds|year|title|performer", the performer as the Library
+names the side's primary performers ("Nora Bayes"), or nothing where it doesn't.
+
+  python3 research/jukebox/catalog.py [--start 2026-12-07]
+"""
+import argparse, gzip, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+GROUPS = [('1900-03', 1900, 1903)] + [(str(y), y, y) for y in range(1904, 1924)] + [('1924-25', 1924, 1925)]
+
+
+def subjects(x):
+    v = x.get('subject')
+    return [s.lower() for s in (v if isinstance(v, list) else [v or ''])]
+
+
+def year_of(x):
+    try:
+        return int(str(x.get('year') or str(x.get('date') or '')[:4]))
+    except ValueError:
+        return 0
+
+
+def label(x):
+    s = subjects(x)
+    return 'victor' if 'victor' in s else 'columbia' if 'columbia' in s else 'other'
+
+
+def matrix(x, d):
+    m = re.search(r'MATRIX/TAKE: (.*?) GENRE', x.get('description') or '') or ([None, d.get('matrix')] if d.get('matrix') else None)
+    raw = (m[1] if m else '') or ''
+    return (label(x), re.sub(r'/\d+\.?\s*$', '', raw.strip()).rstrip('.')) if raw else (label(x), x['identifier'])
+
+
+def person(name):
+    """"Bayes, Nora" as "Nora Bayes"; a group ("Victor Military Band") as it is."""
+    name = re.sub(r'\s*\([^)]*\)\s*$', '', name.strip())
+    if name.count(',') == 1 and not re.search(r'\b(band|orchestra|quartet|quartette|trio|chorus|company|ensemble|choir|sextet|duo)\b', name, re.I):
+        last, first = (p.strip() for p in name.split(','))
+        return f'{first} {last}'
+    return name
+
+
+def performers(d):
+    """The side's primary performers, in the Library's spelling and capitals (its contributors list), joined."""
+    if not d.get('primary'):
+        return ''
+    names = {}
+    for c in d.get('contributors') or []:
+        n = c.split(' -- ')[0].strip()
+        names.setdefault(n.lower(), n)
+    out = []
+    for p in d['primary']:
+        n = person(names.get(p.strip().lower(), p.strip().title()))
+        if n and n not in out:
+            out.append(n)
+    return ' and '.join(out) if len(out) < 3 else ', '.join(out[:-1]) + ' and ' + out[-1]
+
+
+def clean(t):
+    return re.sub(r'\s+', ' ', str(t or '').replace('|', '/')).strip()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--start', default='2026-12-07', help="the Monday of the Jukebox's first week (its first year group)")
+    a = ap.parse_args()
+    items = [x for x in json.load(gzip.open(os.path.join(HERE, 'items.json.gz'), 'rt'))['items'] if x['identifier'].startswith('loc-jukebox-')]
+    rows = json.load(gzip.open(os.path.join(HERE, 'details.json.gz'), 'rt'))['rows']
+    held = set(json.load(open(os.path.join(HERE, 'held.json')))['ids'])
+    why = {'caricature': 0, 'title': 0, 'no file': 0, 'year': 0, 'another take': 0}
+    best = {}
+    for x in items:
+        d = rows.get(x['identifier']) or {}
+        if 'ethnic characterizations' in subjects(x):
+            why['caricature'] += 1; continue
+        if x['identifier'] in held:
+            why['title'] += 1; continue
+        if not d.get('f') or not d.get('secs') or d.get('dark') or 'error' in d:
+            why['no file'] += 1; continue
+        y = year_of(x)
+        if not 1900 <= y <= 1925:
+            why['year'] += 1; continue
+        k = matrix(x, d)
+        if k in best:
+            why['another take'] += 1
+            o = best[k][0]
+            if ((x.get('downloads') or 0), -int(re.match(r'loc-jukebox-(\d+)', x['identifier'])[1])) <= ((o.get('downloads') or 0), -int(re.match(r'loc-jukebox-(\d+)', o['identifier'])[1])):
+                continue
+        best[k] = (x, d, y)
+    e = sorted((y, x['identifier'], f"{x['identifier']}|{d['f']}|{round(d['secs'])}|{y}|{clean(d.get('loc_title') or x.get('title'))}|{clean(performers(d))}") for x, d, y in best.values())
+    lib = {'k': 'jukebox', 'start': a.start,
+           'note': "The Jukebox's library (research/jukebox/catalog.py): a year a week, from start; tools/ndlib.jukebox_crate gives a week's records.",
+           'groups': [{'y': g, 'from': f, 'to': t} for g, f, t in GROUPS],
+           'e': [row for _, _, row in e]}
+    with open(os.path.join(ROOT, 'catalog', 'jukebox.json'), 'w', encoding='utf-8') as f:
+        f.write('{' + ','.join(f'"{k}":' + json.dumps(lib[k], ensure_ascii=False, separators=(',', ':')) for k in ('k', 'start', 'note', 'groups')))
+        f.write(',"e":[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in lib['e']) + '\n]}\n')
+    by = {}
+    for y, _, _ in e:
+        g = next(g for g, f, t in GROUPS if f <= y <= t)
+        by[g] = by.get(g, 0) + 1
+    print(f"{len(lib['e'])} sides of {len(items)}; left out: " + ', '.join(f'{k} {v}' for k, v in why.items()))
+    print('with a performer:', sum(1 for r in lib['e'] if r.split('|')[5]), '; by week: ' + ' '.join(f'{g}:{n}' for g, n in by.items()))
+
+
+if __name__ == '__main__':
+    main()

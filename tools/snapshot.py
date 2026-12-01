@@ -46,7 +46,7 @@ def main(argv):
     k = date_week(a.week) if a.week else now + 1
     if k <= now:
         sys.exit(f'{week_date(k)} has started; a snapshot on air is fixed.')
-    cat = head_catalog()
+    cat = head_catalog(k)  # the Jukebox's records for week k
     draft = {'from': week_date(k), 'exclude': sorted(set(exclusions(a.exclude_from) if a.exclude_from else []) | set(held())), 'gap': GAP, 'brk': break_for(k), 'catalog': cat, 'levels': catalog_levels(cat)}
     snaps = load_snapshots()
     prior = in_effect([(w, s) for w, s in snaps if w < k], k)  # what week k gets without a file of its own

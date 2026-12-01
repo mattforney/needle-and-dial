@@ -27,7 +27,15 @@ const snapshotted = Array.isArray(INLINE); // pages built before weekly snapshot
 const api = new Function('CAT', code + `\nreturn { STATIONS, parseCatalog, makeScheduler, ia${snapshotted ? ', loadSnapshots, schedulerFor, EPOCH, WEEK, weekOf' : ''}${/function annPick/.test(code) ? ', annPick, annChime' : ''}${/const annChoose/.test(code) ? ', annChoose' : ''} };`)(null);
 // The stations' recorded announcements the page carries (tools/build.py), served from beside it.
 const ANN = HTML.includes('<script id="announcements"') ? JSON.parse(HTML.split('<script id="announcements" type="application/json">')[1].split('</script>')[0]) : null;
-const SCH = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE)) : api.makeScheduler(api.parseCatalog(INLINE));
+// The Jukebox's records come in files beside the page (dist/jukebox/), which the page fetches once it's up: the
+// checks schedule with them in, as the page does once they've arrived.
+const withCrates = (snaps) => snaps.map((s) => {
+  const jb = s.catalog && s.catalog.jukebox, f = jb && jb.src && path.join(path.dirname(htmlPath), jb.src);
+  if (!f || !fs.existsSync(f)) return s;
+  const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+  return Object.assign({}, s, { catalog: Object.assign({}, s.catalog, { jukebox: { k: 'jukebox', y: d.y, e: d.e } }), levels: Object.assign({}, s.levels, d.levels) });
+});
+const SCH = snapshotted ? api.schedulerFor(api.loadSnapshots(withCrates(INLINE))) : api.makeScheduler(api.parseCatalog(INLINE));
 const S = api.STATIONS.find((s) => s.key === 'gramophone');
 const CALL = Object.fromEntries(api.STATIONS.map((x) => [x.key, x.call])); // tests name stations by key, so call letters can change
 // This week's snapshot on its own and whole (the page carries this week's and later weeks' drafts, the
@@ -155,6 +163,11 @@ async function open(browser, sc, opt) {
     const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
     if (sc.annFail || !fs.existsSync(f)) return r.fulfill({ status: 404, body: 'not found' });
     return r.fulfill({ status: 200, contentType: 'audio/mpeg', body: fs.readFileSync(f) });
+  });
+  // The Jukebox's weekly records, from beside the page (dist/jukebox/).
+  await ctx.route('http://nd.test/jukebox/**', (r) => {
+    const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
+    return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
   });
   await ctx.addInitScript(init, { offset: Math.round((sc.at - (sc.lead || 14)) * 1000 - Date.now()), strict: opt.strict, timers: opt.timers, unmute: !!sc.unmute });
   const page = await ctx.newPage();
@@ -761,6 +774,26 @@ async function previewPlay(browser) {
 // week). Tuned in to a tape with the screen locked on a strict browser: at the hour the tape stops in its pause
 // for the legal ID between the Quindar tones (CAPCOM's key-down tone, 2525 Hz, before the voice; the release
 // tone, 2475 Hz, after it; nothing after that), then picks up where it stopped.
+// The Jukebox: its week's records come in a file beside the page, fetched once the page is up; WJBX comes on the
+// dial when they're in, and plays the record its schedule has, with its year on the card.
+async function jukeboxPlay(browser) {
+  const name = 'the Jukebox: its records arrive after the page, then WJBX plays from them';
+  const J = api.STATIONS.find((x) => x.key === 'jukebox');
+  const c0 = J && SCH.at(J, tnow() + 120);
+  if (!c0 || !c0.segs.some((g) => g.k === 'music')) return { name: name + ' (not on this page)', ok: true, problems: [], log: '' };
+  const nx = (c) => SCH.at(J, c.start + c.seg.d + 0.01);
+  let c = c0;
+  for (let k = 0; k < 500 && !(media(c) && c.seg.d > 90); k++) c = nx(c);
+  const sc = { at: c.start + 40, first: c, lead: 30, tune: ['AM', J.f], len: { [url(c.seg)]: (c.seg.skip || 0) + c.seg.d + 3 } };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  await sleep(1500);
+  const st = await page.evaluate(() => ({ log: window.SKY.log(), card: (document.querySelector('#card .st-fmt') || {}).textContent || '', calls: window.SKY.STATIONS.map((x) => x.call) }));
+  if (!/the Jukebox's records for the week of \d{4}-\d\d-\d\d: \d+/.test(st.log)) problems.push('no line in the log for its records arriving');
+  if (!/WJBX is on the dial/.test(st.log) || !st.calls.includes('WJBX')) problems.push('WJBX never came on the dial: ' + st.calls.join(' '));
+  if (!/this week, \d{4}/.test(st.card)) problems.push(`the card's format line says “${st.card}”, with no year`);
+  return finish(t, name, problems);
+}
 async function feedPlay(browser) {
   const name = 'Mission Control: a tape stops for the legal ID between the Quindar tones, then picks up where it stopped';
   const K = api.STATIONS.find((x) => x.key === 'mission'), nx = (c) => SCH.at(K, c.start + c.seg.d + 0.01);
@@ -870,6 +903,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push(() => run(browser, sc, opt));
   const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
+    ['the Jukebox: its records arrive after the page, then WJBX plays from them', () => jukeboxPlay(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push(f);

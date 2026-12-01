@@ -447,6 +447,9 @@ function startFor(S, b, t, least, pb = ID) {
 }
 const NO_FILL = /intro|tuning|tunin|break|crowd|outro|dead air|fade|improv|happy birthday|tease/i;
 
+// The Jukebox's records: "Archive item|file|seconds|year|title|performer", as The Gramophone's. The page gets a week's
+// in a file of their own (see loadCrates); the tools read them in the week's catalog.
+const jukeItems = (e) => (e || []).map((x) => { const [id, f, d, y, t, a] = x.split('|'); return { k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }; });
 function parseCatalog(C) {
   const P = {};
   const sp = (e) => e.split('|');
@@ -463,7 +466,7 @@ function parseCatalog(C) {
   // The Jukebox: the week's records from the Library of Congress's National Jukebox. It plays a year a week, so a
   // week's snapshot carries that year's records (e) and the year as the station bills it (y, "1916").
   const J = C.jukebox || {};
-  P.juke = (J.e || []).map(e => { const [id, f, d, y, t, a] = sp(e); return { k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }; });
+  P.juke = jukeItems(J.e);
   Object.defineProperty(P, 'jukeYear', { value: J.y || '', enumerable: false }); // out of the way of what walks the lists, as brk is
   // Mission Control: each mission's commentary tapes in order (mission time at each end, from NASA's tape log),
   // and the programs and short pieces that go between them. d0: a tape's length in the catalog, which sizes its
@@ -805,7 +808,8 @@ function loadSnapshots(raw) {
     const cat = s.partial ? Object.assign({}, prev, s.catalog) : s.catalog, lv = s.partial ? Object.assign({}, prevLv, s.levels) : (s.levels || {});
     const gap = s.gap != null ? s.gap : s.partial ? prevGap : 0, brk = s.brk != null ? s.brk : s.partial ? prevBrk : 0;
     prev = cat; prevLv = lv; prevGap = gap; prevBrk = brk;
-    return { from: s.from, week: weekOf(s.from), gap, brk, P: withBreak(excludeFiles(applyGap(applyLevels(parseCatalog(cat), lv), gap), s.exclude), brk) };
+    const jb = cat.jukebox && cat.jukebox.src ? { src: cat.jukebox.src, y: cat.jukebox.y, n: cat.jukebox.n || 0 } : null; // fetched after the page loads
+    return { from: s.from, week: weekOf(s.from), gap, brk, exclude: s.exclude || [], juke: jb, P: withBreak(excludeFiles(applyGap(applyLevels(parseCatalog(cat), lv), gap), s.exclude), brk) };
   }).sort((a, b) => a.week - b.week);
 }
 const schedulerFor = (snaps) => makeScheduler((w) => snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P));
@@ -848,15 +852,64 @@ function makeScheduler(P) {
     }
     return out;
   };
-  return { at, upcoming, current, between, forWeek, catalog: Pfor };
+  const forget = (S) => { for (const k of [...cache.keys()]) if (k.startsWith(S.key + ':')) cache.delete(k); }; // its records came in: build its weeks again
+  return { at, upcoming, current, between, forWeek, forget, catalog: Pfor };
 }
 // ==/ENGINE==
 
 const SNAPS = loadSnapshots(JSON.parse(document.getElementById('catalog').textContent));
 const SCH = schedulerFor(SNAPS);
 // A new station whose catalog this week's snapshot doesn't carry yet (Mission Control or the Jukebox, before its
-// first week) isn't on the air: it stays off the dial until a week that has it.
-{ const w = Math.floor((Date.now() / 1000 - EPOCH) / WEEK), P0 = SNAPS.reduce((p, s) => (s.week <= w ? s.P : p), SNAPS[0].P); for (let i = STATIONS.length - 1; i >= 0; i--) if ((STATIONS[i].type === 'feed' && !(P0.tapes || []).length) || (STATIONS[i].songs && !(P0[STATIONS[i].songs] || []).length)) STATIONS.splice(i, 1); }
+// first week) isn't on the air: it stays off the dial until a week that has it. The Jukebox's records come in a
+// file of their own for each week (loadCrates): until this week's arrive, it waits off the dial (LATE).
+const STATIONS_ALL = STATIONS.slice(), LATE = new Map(), OFF = new Set();
+const snapFor = (w) => SNAPS.reduce((p, s) => (s.week <= w ? s : p), SNAPS[0]);
+const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'];
+const andList = (a) => (a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+// A station's format line, with the year the Jukebox plays in week w ("this week, 1916").
+const fmtOf = (S, w) => { const y = S.songs && snapFor(w).P[S.songs + 'Year']; return y ? `${S.fmt} · this week, ${String(y).replace('-', '–')}` : S.fmt; };
+// The Jukebox's records: a file for each week beside the page (the build's crates), fetched once the page is up, so
+// the page stays as light as it was. Each goes into its week's catalog as the snapshot's own lists did (levels,
+// load gap, files held out); when this week's are in, the station comes on the dial.
+async function loadCrates() {
+  for (const s of SNAPS) {
+    if (!s.juke || s.juke.done) continue;
+    for (let k = 0; ; k++) {
+      try {
+        const r = await fetch(s.juke.src);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json(), mini = { juke: jukeItems(d.e) };
+        excludeFiles(applyGap(applyLevels(mini, d.levels || {}), s.gap), s.exclude);
+        s.P.juke = mini.juke; s.juke.done = true;
+        for (const S of STATIONS) if (S.songs === 'juke') SCH.forget(S);
+        dlog(`the Jukebox's records for the week of ${s.from}: ${mini.juke.length}, ${String(s.juke.y).replace('-', '–')}`);
+        break;
+      } catch (e) {
+        if (k >= 3) { dlog(`the Jukebox's records for the week of ${s.from} didn't load: ${e.message || e}`); break; }
+        await new Promise((ok) => setTimeout(ok, [2, 10, 60][k] * 1000));
+      }
+    }
+  }
+  stationsBack();
+}
+// A station waiting for its records (LATE) comes on the dial, in its place, once this week's are in.
+function stationsBack() {
+  const s0 = snapFor(Math.floor((nowS() - EPOCH) / WEEK));
+  let back = 0;
+  for (const [key, S] of LATE) if ((s0.P[S.songs] || []).length) { LATE.delete(key); SCH.forget(S); back++; dlog(`${S.call} is on the dial`); }
+  if (!back) return;
+  STATIONS.splice(0, STATIONS.length, ...STATIONS_ALL.filter((S) => !OFF.has(S.key) && !LATE.has(S.key)));
+  const box = $('#rows'), had = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.key : '';
+  box.innerHTML = ''; // the rows again, the station in its place among them, and focus back where it was
+  drawDial(); renderPresets(); renderLog(); renderRadioLog(); renderRights(); render();
+  if (had) { const el = box.querySelector(`.row[data-key="${had}"]`); if (el) el.focus(); }
+}
+{ const s0 = snapFor(Math.floor((Date.now() / 1000 - EPOCH) / WEEK)), P0 = s0.P;
+  for (let i = STATIONS.length - 1; i >= 0; i--) {
+    const S = STATIONS[i];
+    if ((S.type === 'feed' && !(P0.tapes || []).length) || (S.songs && !(P0[S.songs] || []).length)) { if (S.songs === 'juke' && s0.juke) LATE.set(S.key, S); else OFF.add(S.key); STATIONS.splice(i, 1); }
+  } }
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const RANGE = { AM: [530, 1700], FM: [87.5, 108] };
@@ -1630,7 +1683,7 @@ function setTitle(t) { const full = (PREVIEW ? 'Preview · ' : '') + (t ? t + ' 
 function render() {
   const now = nowS(); $('#clock').textContent = new Date(now * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   drawFlag(); if (markRow.k !== TUNED) markRow(); const card = $('#card');
-  if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">Ten stations are on the air right now.</span></div><div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>`; return; }
+  if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${COUNT[STATIONS.length] || STATIONS.length} stations are on the air right now.</span></div><div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>`; return; }
   const dialAt = R.band + ' ' + (R.band === 'AM' ? Math.round(R.f.AM) : R.f.FM.toFixed(1));
   if (nowS() - warmT < 1.2) { setTitle(dialAt); card.dataset.key = ''; card.dataset.state = 'warm'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span></div><div class="ptitle">Warming up…</div>`; return; }
   const { S, s } = strongest();
@@ -1646,7 +1699,7 @@ function render() {
     card.dataset.key = key; card.dataset.state = 'tuned';
     const link = isMedia(seg) ? `<a href="${details(seg.id)}" target="_blank" rel="noopener">Archive item &#8599;</a>` : '';
     const report = `<a class="report" href="${esc(reportURL())}" target="_blank" rel="noopener" title="Flag this for review: opens a form on GitHub (it needs a GitHub account) with what’s playing filled in">Report on GitHub &#8599;</a>`;
-    card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(TUNED.name)}</span><span class="st-fmt">${esc(TUNED.fmt)}</span></div>
+    card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(TUNED.name)}</span><span class="st-fmt">${esc(fmtOf(TUNED, c.week))}</span></div>
     <div class="kicker">${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</div><div class="ptitle">${esc(d.title)}</div><div class="pline">${esc(d.line)}</div>
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
     <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(seg.e0 != null ? seg.e0 - seg.s0 : seg.d - (seg.lead || 0))}</span></div>
@@ -1665,7 +1718,7 @@ function renderLog() {
     const S = STATIONS.find((x) => x.key === el.dataset.key), cur = SCH.current(S, now), up = SCH.upcoming(S, now, 2);
     const nowTxt = S.type === 'music' ? progLabel(S, cur.seg.k === 'music' ? cur.seg : null) || 'Station break' : (cur.inProg ? progLabel(S, cur.head) : 'Between programs');
     const sinceTxt = S.type === 'music' ? 'Now playing' : (cur.inProg ? 'On now · since ' + fmtTime(cur.at) : 'On now');
-    const html = `<span class="rc"><b>${S.call}</b> ${esc(S.fLabel)}<span>${esc(S.name)} · ${esc(S.fmt)}</span></span>
+    const html = `<span class="rc"><b>${S.call}</b> ${esc(S.fLabel)}<span>${esc(S.name)} · ${esc(fmtOf(S, Math.floor((now - EPOCH) / WEEK)))}</span></span>
       <span class="slot" id="on-${S.key}-0"><small>${sinceTxt}</small><span class="sr">: </span><span class="t">${esc(nowTxt)}</span></span>
       ${up.map((u, i) => `<span class="slot${i ? ' later' : ''}" id="on-${S.key}-${i + 1}"><small>${i ? '' : 'Next at '}${fmtTime(u.at)}</small><span class="sr">: </span><span class="t">${esc(progLabel(S, u.seg))}</span></span>`).join('')}`;
     if (el._html !== html) { el._html = html; el.innerHTML = html; }
@@ -1688,7 +1741,7 @@ function renderRadioLog() {
     .sort((a, b) => a.at - b.at || STATIONS.indexOf(a.S) - STATIONS.indexOf(b.S));
   const hours = new Map();
   for (const u of shows) { const h = new Date(u.at * 1000).getHours(); if (!hours.has(h)) hours.set(h, []); hours.get(h).push(u); }
-  const music = sel ? '' : `<p class="rl-music">Records around the clock on ${STATIONS.filter((S) => S.type === 'music').map((S) => `<b>${S.call} ${esc(S.fLabel)}</b>, ${esc(S.name)} (${esc(S.fmt.charAt(0).toLowerCase() + S.fmt.slice(1))})`).join(' and ')}; choose one above for its playlist.</p>`;
+  const music = sel ? '' : `<p class="rl-music">Records around the clock on ${andList(STATIONS.filter((S) => S.type === 'music').map((S) => `<b>${S.call} ${esc(S.fLabel)}</b>, ${esc(S.name)} (${esc(lc1(fmtOf(S, Math.floor((from - EPOCH) / WEEK))))})`))}; choose one above for its playlist.</p>`;
   const item = (u) => `<li data-at="${u.at}" data-end="${u.end}"><time datetime="${new Date(u.at * 1000).toISOString()}">${fmtTime(u.at).replace(/\s?[AP]M$/i, '')}</time><button type="button" class="rl-call" data-tune="${u.S.key}" aria-label="Tune to ${u.S.call} ${esc(u.S.fLabel)}">${u.S.call}</button><span class="rl-t"><a href="${details(u.seg.id)}" target="_blank" rel="noopener">${esc(progLabel(u.S, u.seg))}</a><span class="rl-len">${Math.max(1, Math.round((u.end - u.at) / 60))} min</span></span></li>`;
   // Today starts at what's on now, another day at 7 PM; about forty listings show, and the hours before and after
   // fold behind a button each (a whole day is some 360 listings, two tab stops each).
@@ -1714,7 +1767,8 @@ function updateRadioLog() {
   const now = nowS();
   for (const li of $('#rlBody').querySelectorAll('li')) { const at = +li.dataset.at, end = +li.dataset.end; li.classList.toggle('now', at <= now && now < end); li.classList.toggle('past', end <= now); if (at <= now && now < end) li.setAttribute('aria-current', 'time'); else li.removeAttribute('aria-current'); }
 }
-$('#rightsList').innerHTML = STATIONS.map(S => `<li><b>${S.call} ${esc(S.name)}:</b> ${esc(S.rights)}${S.note ? ' ' + esc(S.note) : ''}</li>`).join('') + '<li><b>Commercials:</b> from the Archive’s Old Time Radio Advertisements collection.</li>';
+function renderRights() { $('#rightsList').innerHTML = STATIONS.map(S => `<li><b>${S.call} ${esc(S.name)}:</b> ${esc(S.rights)}${S.note ? ' ' + esc(S.note) : ''}</li>`).join('') + '<li><b>Commercials:</b> from the Archive’s Old Time Radio Advertisements collection.</li>'; }
+renderRights();
 { const beds = STATIONS.filter((S) => ANN[S.key] && ANN[S.key].bed); // the jingles' music, credited station by station
   $('#jingleList').innerHTML = beds.map((S) => `<li><b>${S.call}:</b> ${esc(ANN[S.key].bed)}</li>`).join('');
   $('#jinglesh').hidden = $('#jingleNote').hidden = !beds.length; }
@@ -1803,7 +1857,8 @@ if (FIXED_VOL) {
 setBand(R.band === 'FM' ? 'FM' : 'AM', true);
 setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
 renderRadioLog();
-setInterval(render, 500); setInterval(renderLog, 15000); setInterval(updateRadioLog, 30000);
+setInterval(render, 500); setInterval(() => { renderLog(); if (LATE.size) stationsBack(); }, 15000); setInterval(updateRadioLog, 30000);
+if (SNAPS.some((s) => s.juke)) loadCrates();
 if (DBG.on) {
   $('#dbg').hidden = false; document.body.classList.add('has-dbg');
   const report = () => 'Needle & Dial ' + BUILD + '\n' + navigator.userAgent + '\n' + DBG.lines.join('\n');

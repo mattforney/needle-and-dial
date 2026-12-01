@@ -180,7 +180,7 @@ for (const n of snaps) {
   if (n !== s.from + '.json') bad(`${n} says it starts ${s.from}`);
   if (!Number.isInteger(w)) { bad(`${n}: ${s.from} is not a schedule Monday`); continue; }
   const Ps = withBreak(excludeFiles(applyGap(applyLevels(parseCatalog(s.catalog), s.levels || {}), s.gap || 0), s.exclude), s.brk || 0);
-  for (const S of STATIONS) { if (S.type === 'feed' && !Ps.tapes.length) continue; const segs = buildStation(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? buildStation(S, w - 1, Ps) : null); } // a feed with no catalog that week isn't on the air
+  for (const S of STATIONS) { if ((S.type === 'feed' && !Ps.tapes.length) || (S.songs && !(Ps[S.songs] || []).length)) continue; const segs = buildStation(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? buildStation(S, w - 1, Ps) : null); } // a feed or a music station with no records that week isn't on the air
   console.log(`snapshot ${s.from} (week ${w}): ${s.exclude.length} files held out, levels for ${Object.values(s.levels || {}).reduce((k, o) => k + Object.keys(o || {}).length, 0)} files, ${s.gap ? s.gap + ' s load gap' : 'no load gap'}, ${s.brk ? s.brk + ' s station breaks' : 'station breaks of ' + ID + ' s'}`);
 }
 // The load gap: every recording's slot opens with it (lead), its length grows by it, station sounds and
@@ -283,7 +283,16 @@ for (const n of snaps) {
   const [a, b, c, d] = loadSnapshots([{ from: '2026-11-23', exclude: [], catalog: CAT }, { from: '2026-11-30', exclude: [], gap: 2, catalog: CAT }, { from: '2026-12-07', exclude: [], partial: true, brk: PB, catalog: {} }, { from: '2026-12-14', exclude: [], partial: true, catalog: {} }]);
   if (a.brk || b.brk || c.brk !== PB || d.brk !== PB || a.P.brk || b.P.brk || c.P.brk !== PB || d.P.brk !== PB || d.gap !== 2) bad(`loadSnapshots: breaks ${a.brk}, ${b.brk}, ${c.brk}, ${d.brk}; expected none, none, ${PB} and ${PB}, a partial snapshot keeping the one before's`);
   const MAN = JSON.parse(fs.readFileSync(__dirname + '/../audio/announcements/manifest.json', 'utf8'));
-  const recs = Object.fromEntries(MAN.stations.map((st) => [st.key, { legal: st.clips.filter((x) => x.kind === 'legal').map((x) => ({ id: x.id, end: x.voice[1] })), sweeper: st.clips.filter((x) => x.kind !== 'legal').map((x) => ({ id: x.id, end: x.voice[1] })) }]));
+  const recs = Object.fromEntries(MAN.stations.map((st) => [st.key, { legal: st.clips.filter((x) => x.kind === 'legal').map((x) => ({ id: x.id, end: x.voice[1] })), sweeper: st.clips.filter((x) => x.kind !== 'legal').map((x) => Object.assign({ id: x.id, end: x.voice[1] }, x.year ? { yr: x.year } : {})) }]));
+  // The Jukebox names its week's year among its sweepers, and no other year: each break carries the week's year.
+  { const J = STATIONS.find((x) => x.key === 'jukebox');
+    if (J && recs.jukebox) {
+      const segs = buildStation(J, 2, PB12), yr = PB12.jukeYear, brks = segs.filter((g) => g.k === 'imaging'), picks = brks.map((g) => annChoose(recs.jukebox, g, g.d)).filter(Boolean);
+      const years = new Set(picks.filter((c) => c.yr).map((c) => c.yr));
+      if (!yr || !brks.length || brks.some((g) => g.yr !== yr)) bad(`jukebox: its breaks should carry the week's year (${yr})`);
+      else if (years.size !== 1 || !years.has(yr)) bad(`jukebox: the year lines its breaks play: ${[...years].join(', ') || 'none'}; expected ${yr} alone`);
+      else console.log(`the Jukebox's week of ${yr}: ${picks.filter((c) => c.yr).length} of its ${picks.length} sweepers name the year`);
+    } }
   // and the jingles, every take, approved or not: each must fit too. The top of the hour takes the legal IDs
   // in turn, each as its jingle, or as the voice alone for a line without one (as tools/build.py lays it out)
   const JMAN = JSON.parse(fs.readFileSync(__dirname + '/../audio/jingles/manifest.json', 'utf8'));
@@ -318,7 +327,7 @@ for (const n of snaps) {
     }
     return st;
   };
-  const sweeps = { gramophone: [], freeform: [] };
+  const sweeps = Object.fromEntries(STATIONS.filter((x) => x.type === 'music').map((x) => [x.key, []]));
   for (const S of STATIONS) for (const w of [0, 1, 2, 3]) {
     const segs = buildStation(S, w, PB12), label = `${PB} s breaks ${S.key} week ${w}`;
     const ck = {}; audit(label, S, segs); clockAudit(label, S, segs, ck, PB, S.type === 'feed' && w ? buildStation(S, w - 1, PB12) : null);

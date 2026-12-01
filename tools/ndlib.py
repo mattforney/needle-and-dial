@@ -5,10 +5,11 @@ EPOCH; keep EPOCH and WEEK in step with the engine in src/index.template.html.
 """
 import datetime
 import json
+import os
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission']
+ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox']
 EPOCH = datetime.datetime(2026, 11, 23, 6, tzinfo=datetime.timezone.utc)
 WEEK = datetime.timedelta(days=7)
 SNAPSHOTS = ROOT / 'snapshots'
@@ -21,9 +22,34 @@ GAP = 2
 BREAK, BREAK_FROM = 12, '2026-12-07'
 
 
-def head_catalog():
-    """The catalog as it stands in catalog/, one entry per station file."""
-    return {k: json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8')) for k in ORDER}
+def now():
+    """The time now, or ND_NOW (for tests: 2026-12-01T12:00Z)."""
+    env = os.environ.get('ND_NOW')
+    return datetime.datetime.fromisoformat(env.replace('Z', '+00:00')) if env else datetime.datetime.now(datetime.timezone.utc)
+
+
+def head_catalog(week=None):
+    """The catalog as it stands in catalog/, one entry per station file. The Jukebox's library is far too big
+    for a page, and it plays a year a week, so it stands as the records of schedule week `week` (by default next
+    week, the one a snapshot drafted now is for): see jukebox_crate."""
+    out = {k: json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8')) for k in ORDER if (ROOT / 'catalog' / f'{k}.json').exists()}
+    if 'jukebox' in out:
+        out['jukebox'] = jukebox_crate(out['jukebox'], week_index(now()) + 1 if week is None else week)
+    return out
+
+
+def jukebox_crate(lib, k):
+    """The Jukebox's records for schedule week k: the year group the week falls on, a group a week from its first
+    week (lib['start']), and none before that. A side recorded in year Y plays only from 1 January of Y+102: one
+    first issued the year after it was recorded (late in 1925, say, for 1926) is in the US public domain from
+    the 1 January 101 years after it was issued."""
+    k0 = date_week(lib['start'])
+    if k < k0:
+        return {'k': 'jukebox', 'y': '', 'e': []}
+    g = lib['groups'][(k - k0) % len(lib['groups'])]
+    year = int(week_date(k)[:4])
+    yr = lambda e: int(e.split('|')[3])
+    return {'k': 'jukebox', 'y': g['y'], 'e': [e for e in lib['e'] if g['from'] <= yr(e) <= g['to'] and year >= yr(e) + 102]}
 
 
 def week_index(when):
