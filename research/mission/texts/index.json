@@ -1,0 +1,62 @@
+{
+ "Apollo8": [
+  {
+   "file": "AS08_PAO_djvu.txt",
+   "bytes": 1204833
+  }
+ ],
+ "Apollo9": [],
+ "Apollo10": [
+  {
+   "file": "AS10_PAO_djvu.txt",
+   "bytes": 1552750
+  }
+ ],
+ "Apollo11Audio": [
+  {
+   "file": "AS11_PAO_djvu.txt",
+   "bytes": 1155841
+  }
+ ],
+ "Apollo12Audio": [],
+ "Apollo14": [
+  {
+   "file": "AS14_PAC_djvu.txt",
+   "bytes": 132412
+  },
+  {
+   "file": "AS14_PAO_djvu.txt",
+   "bytes": 1645889
+  }
+ ],
+ "Apollo15": [
+  {
+   "file": "AS15_PAC_djvu.txt",
+   "bytes": 219794
+  },
+  {
+   "file": "AS15_PAO_djvu.txt",
+   "bytes": 2027515
+  }
+ ],
+ "Apollo16": [
+  {
+   "file": "AS16_PAC_djvu.txt",
+   "bytes": 608514
+  },
+  {
+   "file": "AS16_PAO_djvu.txt",
+   "bytes": 3762954
+  }
+ ],
+ "Apollo17": [
+  {
+   "file": "AS17_PAC_djvu.txt",
+   "bytes": 433849
+  },
+  {
+   "file": "AS17_PAO_djvu.txt",
+   "bytes": 4163215
+  }
+ ]
+}
