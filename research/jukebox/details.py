@@ -38,6 +38,32 @@ def people(o, path='', out=None):
     return out
 
 
+def probe2():
+    # The collection's search results, many items a request, if they carry the roles; and the data package's size
+    u = 'https://www.loc.gov/collections/national-jukebox/?fo=json&c=5&at=results,pagination'
+    st, ct, body = fetch(u)
+    print(f'== {u}: HTTP {st} {ct} {len(body)} bytes')
+    if st == 200 and 'json' in ct:
+        d = json.loads(body)
+        print('   pagination:', json.dumps(d.get('pagination', {}))[:300])
+        r = (d.get('results') or [{}])[0]
+        print('   result keys:', sorted(r))
+        for p, v in people(r)[:30]: print('  ', p, '=', v)
+    else:
+        print('  ', body[:300])
+    for u in ['https://data.labs.loc.gov/jukebox/metadata.csv', 'https://data.labs.loc.gov/jukebox/metadata.json']:
+        req = urllib.request.Request(u, headers={'User-Agent': UA}, method='HEAD')
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r: print(f'== {u}: HTTP {r.status}, {r.headers.get("content-length")} bytes')
+        except Exception as e: print(f'== {u}: {e}')
+    st, ct, body = fetch('https://data.labs.loc.gov/jukebox/sample-data/metadata.json')
+    print(f'== sample-data/metadata.json: HTTP {st} {len(body)} bytes')
+    if st == 200:
+        d = json.loads(body)
+        x = d[0] if isinstance(d, list) else d
+        print('   first record:', json.dumps(x, ensure_ascii=False)[:1500])
+
+
 def probe():
     for n in ['jukebox-24786', 'jukebox-29837', 'jukebox-1051']:  # Over There (Nora Bayes; Caruso), The Village Choir
         st, ct, body = fetch(f'https://www.loc.gov/item/{n}/?fo=json')
@@ -58,5 +84,6 @@ def probe():
 
 
 if __name__ == '__main__':
-    if '--probe' in sys.argv: probe()
+    if '--probe2' in sys.argv: probe2()
+    elif '--probe' in sys.argv: probe()
     else: sys.exit('only --probe so far')
