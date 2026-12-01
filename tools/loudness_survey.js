@@ -134,9 +134,9 @@ const PAUSE_MIN = 4;
 // tools/test_engine.js checks the two agree): of a stretch longer than CLOSE_MIN only CLOSE_KEEP at each end plays.
 // TAPE_V: the rule a tape was measured by, in its record; 2 from 1 Dec 2026, when the grid moved onto the
 // blocks that play. --redo-tapes measures again any tape measured by an earlier one.
-// Two such stretches with less than CLOSE_RUN of sound between them close up as one (shutOf, as the page's). A
-// tape measured before CLOSE_RUN (1 Dec 2026) has its half hours a few seconds off at most: the grid's 5.5 minutes
-// either side take that up, so TAPE_V stays.
+// Two such stretches with less than CLOSE_RUN of sound between them close up as one (shutOf, as the page's). The
+// tapes measured before CLOSE_RUN (1 Dec 2026) have their half hours up to two minutes off (111 s on Apollo 8's
+// 034-AAA, the most; 5 tapes over a minute): the grid's 5.5 minutes either side take that up, so TAPE_V stays.
 const CLOSE_MIN = 15, CLOSE_KEEP = 1, CLOSE_RUN = 10, TAPE_V = 2;
 function shutOf(gaps) {
   const out = [];
