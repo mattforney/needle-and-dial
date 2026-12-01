@@ -61,6 +61,16 @@ Adding Apollo 8 to 17 (1 December 2026):
 
 - 384 tapes, 1,164 hours: Apollo 8, 10, 11, 12, 14, 16 and 17 from launch to splashdown; Apollo 9 to day 8 and
   Apollo 15 to its last day in lunar orbit, their later tapes not being on the Archive. Apollo 13 is left for later.
+- Inside those, tapes missing from the Archive, or there as empty files, leave holes (mission clock): Apollo 9's
+  068 and 069 (25:03 to 43:41) and 078 and 079 (101:59 to 124:00; 079's file is empty), Apollo 12's 363 (32:10
+  to 53:31, the coast out), Apollo 16's 684 and 685 (122:23 to 126:30: the end of the first moonwalk, with the
+  rover's "Grand Prix", which so no tape carries) and Apollo 17's 793 (129:42 to 136:26, a rest period on the
+  Moon) and 828 (289:36 to 299:28, the last day coming home; its file runs 6 seconds).
+- Dead air: the measuring (tools/loudness_survey.js) finds 1,349 stretches of over 15 seconds in the tapes, 32
+  hours of 1,164, which the page closes up (13 hours of it on Apollo 8's tapes, which run through the crew's
+  sleep; the longest, 77 minutes, on Apollo 16's 703). The ten sample tapes in `silence.json` had none under
+  -45 dBFS: a stretch counts as quiet against the tape's own talk (more than 25 dB under it, or under -50 dBFS,
+  whichever is higher).
 - Mains hum: Apollo 9, 10, 11 and 12's tapes carry it, varying tape to tape (it makes up most of the sound in
   1 to 91% of tenth-of-a-second frames); 8 and 14 to 17's have none. The Quindar tones sit at 2,480 to 2,550 Hz on every mission sampled: the
   files play at the right speed.
