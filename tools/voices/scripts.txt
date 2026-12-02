@@ -171,3 +171,17 @@ year 1921: This week on the Jukebox, eleven seventy: nineteen twenty-one.
 year 1922: This week on the Jukebox, eleven seventy: nineteen twenty-two.
 year 1923: This week on the Jukebox, eleven seventy: nineteen twenty-three.
 year 1924-25: This week on the Jukebox, eleven seventy: nineteen twenty-four and nineteen twenty-five.
+
+== numbers bf_isabella sixty-nine twenty-five
+# Cast and approved 2 Dec: bf_isabella, all the audition's lines as written. A pirate named for its frequency: no
+# call letters or city of license, so its legal IDs give the name, which is the frequency.
+city:
+legal: Sixty-nine twenty-five. Sixty-nine twenty-five.
+legal: This is sixty-nine twenty-five, transmitting from an undisclosed location.
+legal: You are listening to sixty-nine twenty-five. Nobody gave us this frequency. We took it.
+sweeper: No license. No schedule. Sixty-nine twenty-five.
+sweeper: Free radio, heard off the air. Sixty-nine twenty-five.
+sweeper: Somewhere between the static and the signal: sixty-nine twenty-five.
+sweeper: If you can hear this, you're tuned to sixty-nine twenty-five.
+sweeper: Reception reports welcome. Return address unknown. Sixty-nine twenty-five.
+sweeper: Pirates, spies, and whatever else is out there. Sixty-nine twenty-five.
