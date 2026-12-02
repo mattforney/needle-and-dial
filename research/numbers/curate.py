@@ -19,7 +19,7 @@ mode, date and time it was heard). A fill's is "file|seconds|title|line".
 Held (held.json): stations and recordings that don't air. Matt's rule (2 Dec): offensive content airs, for
 authenticity, under a warning; what's held is decided case by case, by Matt, once he has listened, and what he clears
 is listed under "cleared". A screen of names and titles for slurs runs on a private term list (SCREEN, outside the
-repository: ~/screen/terms.txt, or ND_SCREEN); what it holds is listed in held.json by identifier and file only, until
+repository: ~/screen/6925.txt, or ND_SCREEN); what it holds is listed in held.json by identifier and file only, until
 Matt decides. Without the list the script stops, unless it is run with --no-screen, which builds without screening
 (what held.json already holds stays held); curate.md says which it was.
 
@@ -38,7 +38,7 @@ MIN, MAX = 15 * 60, 3 * 3600  # a program
 FMIN, FMAX = 8, 600           # a fill
 SW = (2300, 30000)            # kHz
 PIRATE_BAND = (6800, 7000)    # the North American pirates' home, 43 meters
-SCREEN = os.environ.get('ND_SCREEN', os.path.expanduser('~/screen/terms.txt'))
+SCREEN = os.environ.get('ND_SCREEN', os.path.expanduser('~/screen/6925.txt'))
 START = '2026-12-07'          # the station's first schedule week (tools/ndlib.py numbers_crate)
 
 # Listeners whose uploads are shortwave pirates heard off the air (their other uploads are sorted by what each file is)

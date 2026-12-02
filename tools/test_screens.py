@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""The catalog builders' slur screens fail closed (audit S3, 2 Dec 2026): with their private term list missing, 6925's
+"""The slur screens fail closed (audit S3, 2 Dec 2026): with their private term list missing, 6925's
 research/numbers/curate.py and the Jukebox's research/jukebox/catalog.py stop with an error that names --no-screen,
-before they write anything. (Their lists stay outside the repository, so this runs without them.)
+before they write anything, and so does tools/screen.py, the check of every screened catalog, which also flags what a
+list names without printing the word. (The lists stay outside the repository, so this runs without them.)
 
   python3 tools/test_screens.py
 """
-import os, subprocess, sys
+import os, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 fails = []
@@ -21,6 +22,23 @@ for script, env, outs in [('research/numbers/curate.py', 'ND_SCREEN', ['catalog/
     touched = [f for f in outs if os.stat(os.path.join(ROOT, f)).st_mtime_ns != before[f]]
     if touched:
         fails.append(f'{script} wrote {", ".join(touched)} before stopping')
+
+# tools/screen.py, the check of the screened catalogs: without its lists it stops (2) and says how to go on; with
+# --no-screen it reports them as not screened; with a list it flags what the list names and blots the word out.
+none = {k: os.path.join(ROOT, 'no-such-dir', 'x.txt') for k in ('ND_SCREEN', 'ND_JUKEBOX_SCREEN', 'ND_GRAMOPHONE_SCREEN', 'ND_COMMERCIALS_SCREEN')}
+r = subprocess.run([sys.executable, 'tools/screen.py'], cwd=ROOT, capture_output=True, text=True, env={**os.environ, **none}, timeout=300)
+if r.returncode != 2 or '--no-screen' not in r.stderr:
+    fails.append(f'screen.py without its lists: exit {r.returncode}, {r.stderr.strip()[-200:]}')
+r = subprocess.run([sys.executable, 'tools/screen.py', '--no-screen'], cwd=ROOT, capture_output=True, text=True, env={**os.environ, **none}, timeout=300)
+if r.returncode != 0 or r.stdout.count('NOT SCREENED') != 4:
+    fails.append(f'screen.py --no-screen without its lists: exit {r.returncode}, {r.stdout.strip()[-300:]}')
+with tempfile.TemporaryDirectory() as d:
+    lst = os.path.join(d, 'gramophone.txt')
+    open(lst, 'w').write('# match: anywhere\nargyle\n')  # in the Gramophone's first record, "Mary of Argyle"
+    r = subprocess.run([sys.executable, 'tools/screen.py', 'gramophone'], cwd=ROOT, capture_output=True, text=True,
+                       env={**os.environ, 'ND_GRAMOPHONE_SCREEN': lst}, timeout=300)
+    if r.returncode != 1 or 'FLAGGED' not in r.stdout or 'argyle' in r.stdout.lower():
+        fails.append(f'screen.py with a list naming one record: exit {r.returncode}, {r.stdout.strip()[-300:]}')
 for f in fails:
     print('FAIL', f)
 print('SCREEN TESTS FAILED' if fails else 'ALL SCREEN TESTS PASSED')

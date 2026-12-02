@@ -29,10 +29,12 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 | `tools/jingles/` | The jingle beds. `beds.py search` finds public-domain music on the Archive for each station; `render` mixes the candidates in `picks.json` under the station's first legal ID for an audition; `jingles` mixes each station's legal IDs over the bed picked in `jingles.json`. The Jingle beds workflow runs it on GitHub's servers (archive.org is out of reach elsewhere) and pushes what it made to the `bed-audition` branch |
 | `audio/jingles/` | The jingles, one MP3 per legal ID, and `manifest.json`: the bed (the record, its rights, how it sits under the voice), each jingle's text, length, where its voice starts and ends, and the day it was approved. `tools/build.py` puts the approved ones on the page and in `dist/audio/` |
 | `tools/analyze.js` | Lists every media URL in the catalog (`dist/urls.txt`) and prints break statistics |
+| `tools/screen.py` | Checks the four catalogs built with a word screen (6925, the Jukebox, the Gramophone, the commercials) against their private lists; see "Screens" |
+| `research/prototype/` | How the first stations' catalogs were made on 25 Nov, in the browser, and which were screened |
 | `requirements/` | The Python packages GitHub's runners install, each `.txt` a lock compiled from its `.in` with every file pinned by hash |
 | `tools/hashcheck.py` | Prints a size and hash for each station catalog |
 | `research/ia-survey/` | The survey of Internet Archive audio that future stations draw on |
-| `research/numbers/` | 6925's library: `survey.py` and `details.py` (what the Archive holds of numbers stations, shortwave pirates and the 1960s offshore stations, run on GitHub's servers), `airchecks.py` (the station, frequency, mode and time in a recording's name) and `curate.py`, which writes `catalog/numbers.json` and `curate.md`, the list for review: what's in, what's held and what Matt has cleared (`held.json`), and why the rest was left out. Its slur screen reads a private term list kept outside the repository (`~/screen/terms.txt`, or `ND_SCREEN`); without one it stops, unless run with `--no-screen`, and `curate.md` says whether it was screened |
+| `research/numbers/` | 6925's library: `survey.py` and `details.py` (what the Archive holds of numbers stations, shortwave pirates and the 1960s offshore stations, run on GitHub's servers), `airchecks.py` (the station, frequency, mode and time in a recording's name) and `curate.py`, which writes `catalog/numbers.json` and `curate.md`, the list for review: what's in, what's held and what Matt has cleared (`held.json`), and why the rest was left out. Its slur screen reads a private term list kept outside the repository (`~/screen/6925.txt`, or `ND_SCREEN`); without one it stops, unless run with `--no-screen`, and `curate.md` says whether it was screened |
 
 ## Build and test
 
@@ -54,6 +56,7 @@ node tools/gate_c.js         # Gate C: keyboard, screen reader and axe-core chec
 python3 tools/test_screens.py     # the catalog builders stop when their private slur screen is missing
 python3 tools/test_site_check.py  # the live-site check, against saved pages
 python3 tools/site_check.py       # is next week's schedule on the live site?
+python3 tools/screen.py           # the screened catalogs against their private word lists (needs the lists)
 ND_ONLY='lock time' node tools/test_playback.js  # just the checks whose names match
 ```
 
@@ -78,6 +81,10 @@ Each week's schedule comes from a frozen copy of the catalog, so the program gui
 After the Sunday Archive check, the same workflow drafts next week's snapshot from `catalog/`, holding out files the check found broken and stream-only items not yet approved (files that only changed length, or couldn't be checked, stay in). If that differs from what the week would otherwise use, it commits the file and republishes the site. To draft one by hand: `python3 tools/snapshot.py`. A snapshot is fixed once its week starts; to change what is on air this week anyway, edit that week's file directly, knowing it reshuffles that station from that moment.
 
 Each snapshot also carries the levels (`catalog/levels.json`) for the Archive items it plays, frozen with it, and holds out everything in `catalog/review/held.json`. The levels come from measuring each file once (`tools/loudness_survey.js`, run on GitHub's servers by the weekly Archive check; the 26 Nov survey is in `research/loudness/`), then `node tools/levels.js`, which also lists files worth a listen: peaks far over full scale, a length far from the catalog's, long dead air inside.
+
+## Screens
+
+Four catalogs were built with a word screen that keeps slurs, caricature and minstrel-show words off the air: 6925's, the Jukebox's, the Gramophone's and the commercials'. The lists are kept outside the repository. Matt has them; they go in `~/screen/` (`6925.txt`, `jukebox.txt`, `gramophone.txt`, `commercials.txt`) or wherever `ND_SCREEN`, `ND_JUKEBOX_SCREEN`, `ND_GRAMOPHONE_SCREEN` and `ND_COMMERCIALS_SCREEN` point. 6925's and the Jukebox's builders (`research/numbers/curate.py`, `research/jukebox/catalog.py`) screen what they add and stop without their list unless run with `--no-screen`. The Gramophone and the commercials were made once, in the browser (`research/prototype/`). `python3 tools/screen.py` checks all four catalogs, their holiday records included, against the lists. Run it when one of them changes, and in the monthly audit. It stops without the lists, names what it flags by item and file with the word blotted out, and lets stand what Matt has heard and cleared. CI can't run it, since the lists aren't in the repository.
 
 ## Workflows and the token
 
