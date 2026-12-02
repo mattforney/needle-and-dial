@@ -1,8 +1,8 @@
 # 6925: the library
 
-## North American pirates, off the air: 3126 recordings, 2601 hours, 1108 Archive items
+## North American pirates, off the air: 3124 recordings, 2600 hours, 1108 Archive items
 
-904 stations. Most: Wolverine Radio 180 · Unidentified pirate 91 · B Side Radio 84 · Radio Free Whatever 69 · Sycko Radio 61 · Captain Morgan Shortwave 56 · Thunder Chicken Radio 56 · Outhouse Radio 51 · 77LJS 51 · WEAK Radio 51 · Undercover Radio 49 · Radio GA GA 49 · Red Mercury Labs 47 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 36 · Sternradio 34 · Renegade Radio 31 · Yeah Man Radio 30 · Two Dog Radio 29 · Radio Ronin Shortwave 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WTCR 23 · Northwoods Radio 21 · MAC 20 · WHYP 19 · Mix Radio International 19 · WBNY 17 · Turtle Head Radio 17 · Liquid Radio 16 · Pirate Radio Boston 15 · KAOS 15 · ION Radio 15 · WMPR 14 · Radio Mushroom 14 · WPOD 14 · Thinking Man Radio 14 · KIPM 13
+902 stations. Most: Wolverine Radio 180 · Unidentified pirate 91 · B Side Radio 84 · Radio Free Whatever 69 · Sycko Radio 61 · Captain Morgan Shortwave 56 · Thunder Chicken Radio 56 · Outhouse Radio 51 · 77LJS 51 · WEAK Radio 51 · Undercover Radio 49 · Radio GA GA 49 · Red Mercury Labs 47 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 36 · Sternradio 34 · Renegade Radio 31 · Yeah Man Radio 30 · Two Dog Radio 29 · Radio Ronin Shortwave 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WTCR 23 · Northwoods Radio 21 · MAC 20 · WHYP 19 · Mix Radio International 19 · WBNY 17 · Turtle Head Radio 17 · Liquid Radio 16 · Pirate Radio Boston 15 · KAOS 15 · ION Radio 15 · WMPR 14 · Radio Mushroom 14 · WPOD 14 · Thinking Man Radio 14 · KIPM 13
 
 ## Studio tapes (Sealord): 130 recordings, 96 hours, 1 Archive items
 
@@ -997,7 +997,7 @@
 - mike-a-14.4.67 | Mike A 14.4.67.mp3 | 188
 - radio-270-1 | Radio 270 1.mp3 | 251
 
-## Not used: held (70)
+## Not used: held (72)
 
 - ShortwavePirateRadio | BustANutRadio6940Am0334z-0442z10-10-10.mp3 | Bust A Nut Radio | sexual name (Matt, 1 Dec) | 68
 - ShortwavePirateRadio | BustANutRadio6940Am_usb0522z-0602z02-27-11.mp3 | Bust A Nut Radio | sexual name (Matt, 1 Dec) | 20
@@ -1032,6 +1032,8 @@
 - Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0359z-0439z09-14-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 41
 - Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0403z-0502z06-12-14.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 59
 - Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6930Usb0327z-035409-29-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 27
+- 2006OffAirPirates | UMPB123006.mp3 | United Militia Patriot Bingo | political name, content not checked: held until Matt listens | 24
+- 2006OffAirPirates | UPMB102006.mp3 | United Patriot Militia Bingo | political name, content not checked: held until Matt listens | 25
 - 2010OffAirPirateRecordings | 03111KTIT.mp3 | KTIT | sexual name (Matt, 1 Dec) | 76
 - Pirate_Radio_Recordings_2007 | WBNY022107.mp3 | WBNY Sex Show | sexual name (Matt, 1 Dec) | 26
 - naspv3 | BIG JOHNSON  RADIO #1-1995.mp3 | BIG Johnson Radio | sexual name (Matt, 1 Dec) | 45
