@@ -129,6 +129,14 @@ def main():
     measure_list(H)
 
 
+def drop_cut(H, meas):
+    """After measuring: a 78 whose file measures under 95% of its listed length is one the Archive has only the
+    start of (as the Jukebox's 971), and is left out."""
+    M = {(m['id'], m['f']): m for m in meas['files']}
+    H['gramophone']['e'] = [e for e in H['gramophone']['e'] if not ((M.get(tuple(e.split('|')[:2])) or {}).get('dur', 1e9) < 0.95 * int(e.split('|')[2]))]
+    return H
+
+
 def measure_list(H):
     files = []
     for key in ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh'):
