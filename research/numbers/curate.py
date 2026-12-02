@@ -31,6 +31,7 @@ FMIN, FMAX = 8, 600           # a fill
 SW = (2300, 30000)            # kHz
 PIRATE_BAND = (6800, 7000)    # the North American pirates' home, 43 meters
 SCREEN = os.environ.get('ND_SCREEN', os.path.expanduser('~/screen/terms.txt'))
+START = '2026-12-07'          # the station's first schedule week (tools/ndlib.py numbers_crate)
 
 # Listeners whose uploads are shortwave pirates heard off the air (their other uploads are sorted by what each file is)
 SEALORD = ['ShortwavePirateRadio', 'ShortwavePirateRadioCont', 'Httparchive.orgdetailsShortwavePirateRadioCont2']
@@ -360,7 +361,7 @@ def main():
     cat = {'k': 'numbers', 'p': [{'i': i, 'g': g, 'e': e} for (g, i), e in sorted(progs.items(), key=lambda x: (x[0][0], x[0][1]))],
            'f': [{'i': i, 'k': k, 'e': e} for (k, i), e in sorted(fills.items())]}
     with open(os.path.join(ROOT, 'catalog', 'numbers.json'), 'w', encoding='utf-8') as fh:
-        fh.write('{"k":"numbers",\n"p":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in cat['p']) + '],\n"f":[\n'
+        fh.write('{"k":"numbers","start":"' + START + '",\n"p":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in cat['p']) + '],\n"f":[\n'
                  + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in cat['f']) + ']}\n')
     json.dump({'stations': held['stations'], 'files': dict(sorted(held['files'].items()))}, open(held_path, 'w'), indent=1, ensure_ascii=False)
     if hate:  # no screened name in the committed report

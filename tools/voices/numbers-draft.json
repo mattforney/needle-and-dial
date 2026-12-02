@@ -1,0 +1,65 @@
+{
+ "note": "6925's draft lines, for the voice audition (tools/voices/audition.py --lines). The station is named for its frequency and identifies itself the way pirates do (Matt, 1 Dec): no call letters or city of license, so its top-of-hour IDs (legal) give the name, which is the frequency. Once the voice and the lines are approved they move to scripts.txt.",
+ "station": {
+  "key": "numbers",
+  "band": "SW",
+  "f": "6925",
+  "call": "6925",
+  "name": "6925",
+  "fmt": "Pirate radio, and the numbers stations between the shows",
+  "say": "Sixty-nine twenty-five.",
+  "city": ""
+ },
+ "lines": [
+  {
+   "id": "legal-1",
+   "kind": "legal",
+   "text": "Sixty-nine twenty-five. Sixty-nine twenty-five."
+  },
+  {
+   "id": "legal-2",
+   "kind": "legal",
+   "text": "This is sixty-nine twenty-five, transmitting from an undisclosed location."
+  },
+  {
+   "id": "legal-3",
+   "kind": "legal",
+   "text": "You are listening to sixty-nine twenty-five. Nobody gave us this frequency. We took it."
+  },
+  {
+   "id": "sweeper-1",
+   "kind": "sweeper",
+   "text": "No license. No schedule. Sixty-nine twenty-five."
+  },
+  {
+   "id": "sweeper-2",
+   "kind": "sweeper",
+   "text": "Free radio, heard off the air. Sixty-nine twenty-five."
+  },
+  {
+   "id": "sweeper-3",
+   "kind": "sweeper",
+   "text": "Somewhere between the static and the signal: sixty-nine twenty-five."
+  },
+  {
+   "id": "sweeper-4",
+   "kind": "sweeper",
+   "text": "If you can hear this, you're tuned to sixty-nine twenty-five."
+  },
+  {
+   "id": "sweeper-5",
+   "kind": "sweeper",
+   "text": "Reception reports welcome. Return address unknown. Sixty-nine twenty-five."
+  },
+  {
+   "id": "sweeper-6",
+   "kind": "sweeper",
+   "text": "Pirates, spies, and whatever else is out there. Sixty-nine twenty-five."
+  },
+  {
+   "id": "intro",
+   "kind": "intro",
+   "text": "Next, Wolverine Radio, heard on sixty-nine twenty-five in October, twenty thirteen."
+  }
+ ]
+}

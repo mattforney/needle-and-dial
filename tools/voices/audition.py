@@ -52,7 +52,7 @@ def log(*a):
 def stations():
     src = open(os.path.join(ROOT, 'src', 'index.template.html'), encoding='utf-8').read()
     out = []
-    for m in re.finditer(r"\{ key: '(\w+)', band: '(AM|FM)', f: ([\d.]+), call: '([A-Z]{4})', name: '([^']+)', fmt: '([^']+)'.*?say: '([^']+)'", src):
+    for m in re.finditer(r"\{ key: '(\w+)', band: '(AM|FM|SW)', f: ([\d.]+), call: '([A-Z0-9]{4})', name: '([^']+)',(?: tag: '[^']+',)? fmt: '([^']+)'.*?say: '([^']+)'", src):
         key, band, f, call, name, fmt, say = m.groups()
         out.append({'key': key, 'band': band, 'f': f, 'call': call, 'name': name, 'fmt': fmt, 'say': say})
     if len(out) < 10:
