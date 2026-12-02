@@ -151,7 +151,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .row{display:grid;grid-template-columns:190px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding:10px 8px;margin:0 -8px;width:calc(100% + 16px);border:0;border-bottom:1px solid var(--paper-rule);border-radius:0;background:none;color:inherit;text-align:left;cursor:pointer}
 @media(hover:hover){.row:hover{background:var(--card-hover)}}
 .row[aria-current="true"]{background:var(--card-on)}.row[aria-current="true"] .rc b{color:var(--mark)} /* the station the radio is on, marked in red ink */
-.row .rc{font:400 16px/1.3 var(--gothic)}.row .rc b{font-size:18px;font-weight:600}.row .rc span{display:block;margin-top:2px;font:15px/1.3 var(--serif);color:var(--paper-ink2)}
+.row .rc{font:400 16px/1.3 var(--gothic)}.row .rc b{font-size:18px;font-weight:600}.row .rc .rn{display:block;margin-top:2px;font:15px/1.3 var(--serif);color:var(--paper-ink2)}
 .slot small{display:block;font:13px/1.4 var(--gothic);color:var(--paper-ink2);white-space:nowrap}
 .slot .t{display:block;font-size:16px;line-height:1.3}
 .radiolog{margin-top:34px}
@@ -229,22 +229,27 @@ body.has-dbg .wrap{padding-bottom:42vh}
   /* A denser control panel, to make room for two rows of keys: the knobs' names beside them rather than under,
      and no names under the band, tone and seek switches, which say what they are (their groups keep their names
      for screen readers). */
-  .controls{grid-template-columns:repeat(3,auto);justify-content:space-between;align-items:center;gap:8px 6px;padding:8px 10px}.kcol{gap:4px}
+  /* Two rows, each spread from edge to edge, so Power sits over the band switch and Volume over Seek, flush with the
+     panel; and each row as wide as its own controls need, not as a grid's columns would make it. The five switch
+     segments and two seek buttons take 44 px each where they fit, from about 420 px up; narrower, they share the row
+     (--seg, from the panel's width), to no less than 30 px (WCAG 2.5.8 asks 24), and stay 44 px tall. In a grid,
+     the knobs above set the columns, and the tone switch slid over SW (Gate C's axe-core run, 2 Dec). */
+  .controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 6px;padding:8px 10px;container-type:inline-size;--seg:clamp(30px,calc((100cqw - 76px) / 6),44px)}.kcol{gap:4px}
+  .controls::after{content:"";flex-basis:100%;order:1}.controls .kcol:nth-child(n+4){order:2;margin-top:8px} /* the break between the rows */
   .kcol.kn{flex-direction:row;gap:6px}.controls .kcol:nth-child(n+4) .lbl{display:none}
-  .controls .kcol:nth-child(3n+1){justify-self:start}.controls .kcol:nth-child(3n){justify-self:end} /* flush with the panel: Power over the band switch, Volume over Seek */
   .knob,.power{width:52px;height:52px}.power{font-size:12px}.knob::before{inset:8px}.knob .ind{height:22px;margin-top:-22px}.lbl{font-size:12px}
-  .sw button{padding:6px 7px;font-size:13px}.fine{gap:4px}
+  .sw button{min-width:var(--seg);padding:6px 5px;font-size:13px}.fine{gap:4px}.fine button{min-width:min(44px,calc(var(--seg) + 4px));padding:0 2px}
   /* Six keys in two rows of three, each about 100 px wide: call letters and frequency, the station's name under them. */
   .presets{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin-top:10px}
   .presets button{min-height:46px;padding:5px 4px}.presets button b{display:inline;font-size:15px}
-  .presets button span{font-size:13px}.presets button .kf1{display:inline;margin-left:5px}
+  .presets button span{font-size:13px}.presets button .kf1{display:inline;margin-left:2px} /* with the space before the figure, about 5 px */
   .presets button i{display:inline}.presets button .kf2,.presets button .kh{display:none}
   .presets button .kl{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis} /* The Taper’s Section fits from 360 px up */
   .row{grid-template-columns:1fr;gap:4px}.guide{padding:4px 16px 12px}.about{grid-template-columns:1fr;padding:18px 20px 10px}footer{padding:10px 20px 20px}
 }
 @media(max-width:380px){.sub{font-size:14px}}
-/* The smallest phones: six switch segments and two seek buttons share one row, and the knobs and their names one more. */
-@media(max-width:340px){.sw button{min-width:38px;padding:5px 4px;font-size:12px}.fine button{min-width:38px}.fine{gap:2px}.controls{padding:8px 6px}
+/* The smallest phones: smaller knobs and lettering. */
+@media(max-width:340px){.sw button{padding:5px 4px;font-size:12px}.fine{gap:2px}.controls{padding:8px 6px}
   .knob,.power{width:48px;height:48px}.knob::before{inset:7px}.power::before{inset:6px}.knob .ind{height:20px;margin-top:-20px}.kcol.kn{gap:4px}}
 /* Touch screens: no keyboard instructions. */
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
@@ -287,7 +292,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
       <div class="kcol"><button class="power" id="power" aria-pressed="false" aria-label="Power">POWER</button></div>
       <div class="kcol kn"><div class="knob" id="tuneKnob" role="slider" tabindex="0" aria-label="Tuning knob"><div class="ind"></div></div><div class="lbl">Tuning</div></div>
       <div class="kcol kn"><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><div class="ind"></div></div><div class="lbl">Volume</div></div>
-      <div class="kcol"><div class="sw" role="group" aria-label="Band"><button id="bAM">AM</button><button id="bFM">FM</button><button id="bSW" aria-label="Shortwave">SW</button></div><div class="lbl">Band</div></div>
+      <div class="kcol"><div class="sw" role="group" aria-label="Band"><button id="bAM">AM</button><button id="bFM">FM</button><button id="bSW" aria-label="SW, shortwave">SW</button></div><div class="lbl">Band</div></div>
       <div class="kcol"><div class="sw" role="group" aria-label="Tone"><button id="tHi">Hi-Fi</button><button id="tAm">Vintage</button></div><div class="lbl">Tone</div></div>
       <div class="kcol"><div class="fine"><button id="seekDn" aria-label="Seek down">&#9664;&#9664;</button><button id="seekUp" aria-label="Seek up">&#9654;&#9654;</button></div><div class="lbl">Seek</div></div>
     </div>
@@ -1831,9 +1836,12 @@ const stationAt = (band, f) => bandStations(band).find((S) => signalOf(S, f) > 0
 function renderPresets() {
   const f = R.f[R.band], near = R.band === 'AM' ? 3 : R.band === 'SW' ? 6 : 0.05;
   $('#presets').innerHTML = PRESETS[R.band].map((pf, k) => {
-    if (pf == null) return `<button type="button" class="empty" data-slot="${k}" aria-label="Preset ${k + 1}, empty: hold to save the frequency the dial is on"><b>${k + 1}</b><span class="kl">Empty<i class="kh"> · hold to save</i></span></button>`;
+    // A key is named by what it shows (audit C1: a name must hold the visible label, so a voice user can say what they
+    // see), and a station's key then says which preset it is, the number it doesn't show. How to save is the group's
+    // description.
+    if (pf == null) return `<button type="button" class="empty" data-slot="${k}"><b>${k + 1}</b><span class="kl">Empty<i class="kh"> · hold to save</i></span></button>`;
     const S = stationAt(R.band, pf), fq = fqOf(R.band, pf);
-    return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${Math.abs(f - pf) <= near}" title="${S ? esc(nameOf(S)) + ' — ' + esc(S.fmt) : 'Between stations'}. Hold to save the dial’s frequency here instead." aria-label="Preset ${k + 1}: ${S ? S.call + ' ' + esc(nameOf(S)) + ', ' : ''}${fLabelOf(R.band, pf)}">${S ? `<b>${S.call}</b><span class="kf1">${fq}</span><span class="kl"><i>${esc(nameOf(S))}</i><span class="kf2"><i> · </i>${fq}</span></span>` : `<b>${k + 1}</b><span class="kl">${fq}</span>`}</button>`;
+    return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${Math.abs(f - pf) <= near}" title="${S ? esc(nameOf(S)) + ' — ' + esc(S.fmt) : 'Between stations'}. Hold to save the dial’s frequency here instead."${S ? ` data-key="${S.key}"` : ''}>${S ? `<b>${S.call}</b><span class="kf1"> ${fq}</span><span class="kl"><i>${esc(nameOf(S))}</i><span class="kf2"><i> · </i>${fq}</span></span><span class="sr">, preset ${k + 1}</span>` : `<b>${k + 1}</b><span class="kl">${fq}</span><span class="sr">${fLabelOf(R.band, pf).slice(fq.length)}, between stations</span>`}</button>`;
   }).join('');
 }
 // Holding a key saves the station to it; if that replaced a different one, the engraving under the keys offers Undo
@@ -1938,14 +1946,17 @@ function render() {
 // On the dial: each station's row is a button that stays put while its text updates, so keyboard focus survives the refresh.
 function renderLog() {
   const now = nowS(), box = $('#rows');
-  if (!box.querySelector('.row')) box.innerHTML = BANDS.map((b) => `<h3 class="band-h">${b === 'SW' ? 'Shortwave' : b + ' band'}</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}" aria-label="${S.call} ${esc(S.fLabel)}, ${esc(nameOf(S))}" aria-describedby="on-${S.key}-0 on-${S.key}-1"></button>`).join('')).join('');
+  if (!box.querySelector('.row')) box.innerHTML = BANDS.map((b) => `<h3 class="band-h">${b === 'SW' ? 'Shortwave' : b + ' band'}</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}" aria-describedby="fm-${S.key} on-${S.key}-0 on-${S.key}-1"></button>`).join('')).join('');
   for (const el of box.querySelectorAll('.row')) {
     const S = STATIONS.find((x) => x.key === el.dataset.key), cur = SCH.current(S, now), up = SCH.upcoming(S, now, 2);
     const nowTxt = S.type === 'music' ? progLabel(S, cur.seg.k === 'music' ? cur.seg : null) || 'Station break' : (cur.inProg ? progLabel(S, cur.head) : 'Between programs');
     const sinceTxt = S.type === 'music' ? 'Now playing' : (cur.inProg ? 'On now · since ' + fmtTime(cur.at) : 'On now');
-    const html = `<span class="rc"><b>${S.call}</b> ${esc(S.fLabel)}<span>${esc(nameOf(S))} · ${esc(fmtOf(S, Math.floor((now - EPOCH) / WEEK)))}</span></span>
-      <span class="slot" id="on-${S.key}-0"><small>${sinceTxt}</small><span class="sr">: </span><span class="t">${esc(nowTxt)}</span></span>
-      ${up.map((u, i) => `<span class="slot${i ? ' later' : ''}" id="on-${S.key}-${i + 1}"><small>${i ? '' : 'Next at '}${fmtTime(u.at)}</small><span class="sr">: </span><span class="t">${esc(progLabel(S, u.seg))}</span></span>`).join('')}`;
+    // A row is named by its label as shown, call letters, frequency and name, from its own text (audit C1: a name must
+    // hold the visible label, so a voice user can say what they see). The format and what's on are its description:
+    // hidden from the name, which stays short, and read from aria-describedby.
+    const html = `<span class="rc"><b>${S.call}</b> ${esc(S.fLabel)}<span class="sr">, </span><span class="rn">${esc(nameOf(S))}<span aria-hidden="true"> · </span><span id="fm-${S.key}" aria-hidden="true">${esc(fmtOf(S, Math.floor((now - EPOCH) / WEEK)))}<span class="sr">.</span></span></span></span>
+      <span class="slot" id="on-${S.key}-0" aria-hidden="true"><small>${sinceTxt}</small><span class="sr">: </span><span class="t">${esc(nowTxt)}</span></span>
+      ${up.map((u, i) => `<span class="slot${i ? ' later' : ''}" id="on-${S.key}-${i + 1}" aria-hidden="true"><small>${i ? '' : 'Next at '}${fmtTime(u.at)}</small><span class="sr">: </span><span class="t">${esc(progLabel(S, u.seg))}</span></span>`).join('')}`;
     if (el._html !== html) { el._html = html; el.innerHTML = html; }
   }
   markRow();

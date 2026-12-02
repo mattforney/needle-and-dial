@@ -5,8 +5,11 @@
 // then works the radio from the keyboard alone: power, presets, saving and undoing, the band, the dial, the knobs,
 // a station row, the Radio Log's day tabs, folds and tune buttons; and, in a time zone where it is morning, the fold
 // that keeps Today's Radio Log to about forty listings.
-// Screen reader: from Chrome's accessibility tree, every control's name, role, value and state; the landmarks and
-// headings; nothing focusable hidden from assistive technology; and what the page announces as it is used.
+// Screen reader: from Chrome's accessibility tree, every control's name, role, value and state; that a preset key's
+// or station row's name holds the label it shows; the landmarks and headings; nothing focusable hidden from assistive
+// technology; and what the page announces as it is used.
+// axe-core: its whole WCAG 2.2 A and AA rule set and best practices, on a desktop and a phone, light and dark, with
+// the radio off and playing. Any violation fails.
 //
 //   node tools/gate_c.js [path/to/index.html]     (default dist/index.html; build first with tools/build.py)
 //
@@ -19,12 +22,53 @@ let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
 let PNG;
 try { ({ PNG } = require('pngjs')); } catch (e) { PNG = null; }
+const AXE = fs.readFileSync(path.join(path.dirname(require.resolve('axe-core/package.json')), 'axe.min.js'), 'utf8');
 
 const htmlPath = process.argv[2] || path.join(__dirname, '..', 'dist', 'index.html');
 const root = path.dirname(htmlPath);
 const lum = (r, g, b) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Words in a name, not counting a lone comma or dot; and a name reduced to its letters and figures, the way axe-core
+// compares a name with the text shown.
+const words = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+const letters = (s) => s.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+// Chrome's name and description, for assistive technology, of each element a selector finds, in page order.
+async function axOf(cdp, selector) {
+  await cdp.send('DOM.enable'); await cdp.send('Accessibility.enable');
+  const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
+  const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector });
+  const out = [];
+  for (const nodeId of nodeIds) {
+    const n = (await cdp.send('Accessibility.getPartialAXTree', { nodeId, fetchRelatives: false })).nodes[0];
+    out.push({ name: n.name ? n.name.value : '', desc: n.description ? n.description.value : '' });
+  }
+  return out;
+}
+// The text each element shows: its rendered text, less what is only for screen readers (.sr) and, if asked, less
+// what is hidden from them.
+const shown = (page, selector, lessHidden) => page.evaluate(([sel, less]) => [...document.querySelectorAll(sel)].map((el) => {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let s = '', t;
+  while ((t = w.nextNode())) {
+    const e = t.parentElement;
+    if (e.closest('.sr') || !e.getClientRects().length || (less && e.closest('[aria-hidden="true"]'))) continue;
+    s += ' ' + t.data;
+  }
+  return s.replace(/\s+/g, ' ').trim();
+}), [selector, lessHidden]);
+// WCAG 2.5.3, label in name: a voice user says what a control shows. axe-core checks the controls named by
+// aria-label. The preset keys and station rows are named from their own text, part of it hidden from the name (a
+// station key's preset number, added; a row's format and what's on, which are its description), so this checks that
+// the label is never what's hidden: a key's name starts with all it shows, a row's is its call letters, frequency
+// and name as shown. Returns what fails.
+async function labelInName(page, cdp) {
+  const bad = [];
+  const keys = await axOf(cdp, '#presets button'), keyText = await shown(page, '#presets button', false);
+  keys.forEach((k, i) => { if (!keyText[i] || !letters(k.name).startsWith(letters(keyText[i]))) bad.push(`key “${keyText[i]}” is named “${k.name}”`); });
+  const rows = await axOf(cdp, '#rows .row'), rowText = await shown(page, '#rows .row .rc', true);
+  rows.forEach((r, i) => { if (!rowText[i] || letters(r.name) !== letters(rowText[i])) bad.push(`row “${rowText[i]}” is named “${r.name}”`); });
+  return bad;
+}
 // A second of silence, for every recording the page asks the Archive for.
 const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); return b; })();
 
@@ -152,8 +196,10 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   check('every slider gives a value in words', sliders.length >= 3 && sliders.every((n) => n.value && n.value.value) && sliders.every((n) => /AM|FM|\d/.test(String(n.value.value))), sliders.map((n) => `${n.name.value}=${n.value ? n.value.value : '—'}`).join('; '));
   const toggles = await page.evaluate(() => ['#power', '#bAM', '#bFM', '#tHi', '#tAm'].map((s) => document.querySelector(s).getAttribute('aria-pressed')));
   check('power, band and tone say whether they are pressed', toggles.every((t) => t === 'true' || t === 'false'), toggles.join(','));
-  const rows = controls.filter((n) => n.role.value === 'button' && / [AF]M, /.test(n.name.value));
-  check('station rows have short names (8 words or fewer) and say what is on in their description', rows.length === await page.evaluate(() => window.SKY.STATIONS.length) && rows.every((n) => n.name.value.split(/\s+/).length <= 8 && /On now|Now playing/.test(n.description ? n.description.value : '')), rows.map((n) => n.name.value).join('; '));
+  const rows = await axOf(cdp, '#rows .row');
+  check('station rows have short names (8 words or fewer) and say what is on in their description', rows.length === await page.evaluate(() => window.SKY.STATIONS.length) && rows.every((n) => words(n.name) <= 8 && /On now|Now playing/.test(n.desc)), rows.map((n) => `${n.name} (${n.desc.slice(0, 40)})`).join('; '));
+  const misnamed = await labelInName(page, cdp);
+  check('each preset key\'s name starts with what it shows, and each station row\'s is its label as shown', !misnamed.length, misnamed.join('; '));
   const grp = live.find((n) => n.role && n.role.value === 'group' && n.name && /presets/i.test(n.name.value));
   check('the presets are a named group that says how they work', grp && /hold/i.test(grp.description ? grp.description.value : ''), grp ? grp.description && grp.description.value : 'no group');
   const marks = await page.evaluate(() => ({ banner: !!document.querySelector('body > .wrap > header, body > header'), main: document.querySelectorAll('main').length, footer: !!document.querySelector('footer'), radio: !!document.querySelector('section[aria-label="Radio"]'), h1: [...document.querySelectorAll('h1')].map((h) => h.textContent), h2: [...document.querySelectorAll('h2')].map((h) => h.textContent) }));
@@ -198,6 +244,8 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     });
     if (w === 360) {
       check('on a phone the presets are two rows of three keys, each about 100 px wide and naming its station in full, on the first screen', L.rows === 2 && L.cols === 3 && L.widths.every((x) => x >= 90) && L.names.every(Boolean) && L.bottom <= h, JSON.stringify(L));
+      const misnamedPhone = await labelInName(pp, await pctx.newCDPSession(pp));
+      check('on a phone too, each preset key\'s name starts with what it shows', !misnamedPhone.length, misnamedPhone.join('; '));
       const E = await pp.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return { power: Math.round(r('#power').left), band: Math.round(r('.controls .sw').left), volume: Math.round(document.querySelector('#volKnob').closest('.kcol').getBoundingClientRect().right), seek: Math.round(r('.controls .fine').right) }; });
       check('on a phone, Power lines up with the band switch and Volume with Seek, at the panel\'s edges', Math.abs(E.power - E.band) <= 1 && Math.abs(E.volume - E.seek) <= 1, JSON.stringify(E));
       // Touch holds: a key sinks as it's held; 0.7 s doesn't save, 0.9 s does.
@@ -218,8 +266,40 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     // An iPhone 15 or 16 in Safari: the page starts below the status bar (about 52 px) and the floating bottom bar
     // begins about 81 px above the screen's foot, so the keys (and their 5 px skirts) must end by 712 px down the page.
     if (w === 393) check('on an iPhone (393 by 852) the keys end clear of Safari\'s floating bottom bar', L.bottom <= 712, `keys end at ${L.bottom} px`);
+    // No control on the panel covers another: with SW added, the tone switch slid over it under about 400 px.
+    const over = await pp.evaluate(() => {
+      const els = [...document.querySelectorAll('.controls button, .controls [role="slider"], .controls .lbl')].filter((e) => e.getClientRects().length), hits = [];
+      for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
+        const a = els[i].getBoundingClientRect(), c = els[j].getBoundingClientRect();
+        const ox = Math.min(a.right, c.right) - Math.max(a.left, c.left), oy = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top);
+        if (ox > 0.5 && oy > 0.5) hits.push(`${els[i].id || els[i].textContent} under ${els[j].id || els[j].textContent} by ${ox.toFixed(1)} px`);
+      }
+      return hits;
+    });
+    check(`nothing on the control panel covers anything else at ${w} px wide`, !over.length, over.join('; '));
     check(`nothing scrolls sideways at ${w} px wide`, L.scrollW <= w && !perr.length, `page ${L.scrollW} px wide ${perr.join(' | ')}`);
     await pctx.close();
+  }
+
+  // ---- axe-core: its WCAG 2.2 A and AA rules and best practices, on a desktop and a phone, light and dark, with the
+  // radio off and then playing. Any violation fails; what axe can't decide by itself ("needs review") isn't counted.
+  for (const [w, h] of [[1440, 900], [360, 740]]) {
+    for (const scheme of ['light', 'dark']) {
+      const actx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, ...(w < 500 ? { isMobile: true, hasTouch: true } : {}) });
+      await actx.route(/archive\.org\/metadata/, (r) => r.fulfill({ status: 200, body: '{}' }));
+      await actx.route(/archive\.org\/download/, (r) => r.fulfill({ status: 200, contentType: 'audio/wav', body: SILENCE }));
+      const ap = await actx.newPage(), aerr = [];
+      ap.on('pageerror', (e) => aerr.push(String(e)));
+      await ap.goto(base); await ap.evaluate(() => document.fonts.ready); await sleep(600);
+      await ap.addScriptTag({ content: AXE });
+      for (const state of ['off', 'playing']) {
+        if (state === 'playing') { await ap.click('#power'); await sleep(500); await ap.click('#presets button[data-slot="1"]'); await sleep(2500); }
+        const v = await ap.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, resultTypes: ['violations'] }))
+          .violations.map((x) => `${x.id} (${x.impact}, ${x.nodes.length}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')})`));
+        check(`axe-core finds nothing wrong at ${w} px, ${scheme}, radio ${state}`, !v.length && !aerr.length, v.concat(aerr).join('; '));
+      }
+      await actx.close();
+    }
   }
 
   await browser.close(); server.close();

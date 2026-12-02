@@ -34,7 +34,7 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 
 ## Build and test
 
-Needs Python 3 and Node 18 or later. The playback test also needs Google Chrome, and it and the report form check need `npm install` (two dev packages, `playwright-core` and `yaml`).
+Needs Python 3 and Node 18 or later. The playback test and Gate C also need Google Chrome, and they and the report form check need `npm install` (four dev packages: `playwright-core`, `pngjs`, `yaml` and `axe-core`, which Gate C runs over the page).
 
 ```
 python3 tools/build.py       # writes dist/index.html, dist/catalog.json and the approved announcements and jingles in dist/audio/
@@ -48,6 +48,7 @@ node tools/test_levels.js         # the rules for per-file levels
 node tools/limiter_check.js selftest  # the limiter check, on synthetic recordings (needs ffmpeg and Chrome)
 node tools/test_report_form.js    # the Report link's issue form
 node tools/test_playback.js  # playback checks in headless Chrome (set CHROME_PATH if Chrome is elsewhere)
+node tools/gate_c.js         # Gate C: keyboard, screen reader and axe-core checks in headless Chrome
 ND_ONLY='lock time' node tools/test_playback.js  # just the checks whose names match
 ```
 

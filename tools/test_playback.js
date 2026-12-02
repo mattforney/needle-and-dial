@@ -176,7 +176,7 @@ async function open(browser, sc, opt) {
   await page.goto('http://nd.test/?debug=1' + (sc.qs ? '&' + sc.qs : '') + (process.env.ND_QS ? '&' + process.env.ND_QS : ''));
   // The preset key with the station's call letters on it: the keys are drawn again when a station comes on the
   // dial after the page is up (WJBX, once its week's records are in), which moves the stations' places in the list.
-  await page.click(`#presets button[aria-label*=": ${CALL[S.key]} "]`);
+  await page.click(`#presets button[data-key="${S.key}"]`);
   if (sc.tune) await page.evaluate(([b, f]) => window.SKY.sweepTo(b, f, 1), sc.tune); // on from the preset (a tap), then over to the station the check is about
   const firstUrl = url(sc.first.seg);
   let started = false;
@@ -344,12 +344,21 @@ async function labelsCheck(browser) {
   const st = await page.evaluate(() => ({
     title: document.title, dial: document.querySelector('#dial').getAttribute('aria-valuetext'),
     knob: document.querySelector('#tuneKnob').getAttribute('aria-valuetext'), knobNow: document.querySelector('#tuneKnob').getAttribute('aria-valuenow'),
-    rows: [...document.querySelectorAll('#rows .row')].map((r) => ({ name: r.getAttribute('aria-label'), cur: r.getAttribute('aria-current'), desc: (r.getAttribute('aria-describedby') || '').split(' ').map((id) => (document.getElementById(id) || {}).textContent || '').join(' ') })),
+    rows: [...document.querySelectorAll('#rows .row')].map((r) => ({ cur: r.getAttribute('aria-current') })),
   }));
+  // A row is named from its own text, so its name and description are read as Chrome gives them to assistive technology.
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('DOM.enable'); await cdp.send('Accessibility.enable');
+  const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
+  const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '#rows .row' });
+  for (const [i, nodeId] of nodeIds.entries()) {
+    const n = (await cdp.send('Accessibility.getPartialAXTree', { nodeId, fetchRelatives: false })).nodes[0];
+    Object.assign(st.rows[i], { name: n.name ? n.name.value : '', desc: n.description ? n.description.value : '' });
+  }
   st.title = st.title.replace(/^Preview · /, ''); // a preview copy (build.py --preview or --next) says so first
   if (!st.title.startsWith(CALL.gramophone + ' · ') || !/ — Needle & Dial$/.test(st.title)) problems.push('the tab title while tuned: ' + st.title);
   if (!st.knobNow || st.knob !== st.dial || !st.knob.includes(CALL.gramophone)) problems.push(`the tuning knob says “${st.knob}”, the dial “${st.dial}”`);
-  const long = st.rows.filter((r) => !r.name || r.name.split(/\s+/).length > 8);
+  const long = st.rows.filter((r) => !r.name || r.name.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length > 8);
   if (long.length) problems.push(`${long.length} station rows with a long or missing name: ${long.map((r) => r.name).join('; ')}`);
   const bare = st.rows.filter((r) => !/On now|Now playing/.test(r.desc));
   if (bare.length) problems.push(`${bare.length} station rows without what's on in their description`);
