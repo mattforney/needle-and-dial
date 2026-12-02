@@ -96,6 +96,19 @@ ODDS = {'USAFEAMVoiceTransmission8.992MHz27June20160452UTC': 'US Air Force, HFGC
         'thealarmairhornrusmil': '“The Alarm”, Russian military', 'carrier.-recording-in-lsb.-wed.-2025-10-29-t-09-27-25-z-5715.7k-hz': None,
         '11435kHzoddity': None}
 CONET = 'ird059'
+# Christmas and New Year's shows (heard on the 24th or 25th of December, or the 31st or the 1st of January, the
+# evening before UTC's midnight counting as the day before, or naming the holiday) wait for the holiday: they air on
+# its days (catalog/holiday.json's window, as the other stations' holiday programs), not in a week in June.
+XMAS = re.compile(r'christmas|xmas|x-mas|\bnoel\b|santa claus|\bsanta\b(?!\s+(cruz|fe|monica|barbara|ana|rosa|clara))|yule', re.I)
+NEWYEAR = re.compile(r'new ?years?\b|\bnye\b|hogmanay', re.I)
+
+
+def holiday_kind(text, date=None, utc=None):
+    md = (date or '')[5:]
+    early = bool(utc) and utc < '06:00'  # before 06:00 UTC: the evening before, in North America
+    if XMAS.search(text) or md in ('12-24', '12-25') or (md == '12-26' and early): return 'xm'
+    if NEWYEAR.search(text) or md in ('12-31', '01-01') or (md == '01-02' and early): return 'ny'
+    return None
 ACRONYM = {'cia', 'nato', 'mi5', 'mi6', 'dfd', 'dfc', 'nnn', 'yt', 'olx', 'm1', 'm1b', 'm2', 'm3', 'm3a', 'm3b', 'g3', 'iom', 'ys', 'el', 'rk', 'nu', 'md',
            'kg', 'pn', 'vo', 'hk', 'dm', 'xpb'}
 
@@ -198,7 +211,7 @@ def main():
     held = json.load(open(held_path)) if os.path.exists(held_path) else {'stations': {}, 'files': {}}
     hold_st = {k.lower(): v for k, v in held['stations'].items()}
     hate = screen_terms()
-    progs, fills, report = defaultdict(list), defaultdict(list), defaultdict(list)
+    progs, fills, hols, report = defaultdict(list), defaultdict(list), defaultdict(list), defaultdict(list)
     seen = set()
 
     def screened(ident, f, *names):
@@ -210,7 +223,7 @@ def main():
             return True
         return False
 
-    def add_prog(g, ident, f, st, line, why=''):
+    def add_prog(g, ident, f, st, line, hk=None):
         key = (re.sub(r'\W', '', st.lower()), line.split(' · ')[-1])
         if screened(ident, f, st, line): return
         if hold_st.get(st.lower()) or held['files'].get(ident + '/' + f['name']):
@@ -219,7 +232,9 @@ def main():
         if g == 'n' and ',' in key[1] and key in seen:
             report['duplicate'].append((ident, f['name'], st, line)); return
         seen.add(key)
-        progs[(g, ident)].append(f"{f['name']}|{round(f['secs'])}|{st}|{line}")
+        entry = f"{f['name']}|{round(f['secs'])}|{st}|{line}"
+        if hk: hols[(g, ident, hk)].append(entry)
+        else: progs[(g, ident)].append(entry)
 
     def add_fill(k, ident, f, title, line):
         if FMIN <= f['secs'] <= FMAX and not screened(ident, f, title, line) and not hold_st.get(title.lower()):
@@ -274,7 +289,7 @@ def main():
         if not MIN <= f['secs'] <= MAX:
             (report['short'] if f['secs'] < MIN else report['long']).append((ident, f['name'], round(f['secs'] / 60))); continue
         line = heard(a) if ident not in NASP else ' · '.join(x for x in ['Heard ' + date_text(a['date']) if a.get('date') else '', 'North American Shortwave Pirates'] if x)
-        add_prog('n', ident, f, st, line)
+        add_prog('n', ident, f, st, line, holiday_kind(' '.join([st, name, f['name']]), a.get('date'), a.get('utc')))
 
     # --- Sealord's studio recordings
     for f in files(items[SEALORD_STUDIO]):
@@ -284,7 +299,7 @@ def main():
         y = re.search(r'\b(19[89]\d|20[0-2]\d)\b', base)
         show = re.sub(r'\b(19[89]\d|20[0-2]\d)\b', '', show).strip(' -,')
         add_prog('s', SEALORD_STUDIO, f, tidy_station(st) if st.isupper() and len(st) > 5 else st.strip(),
-                 ' · '.join(x for x in ['Studio tape', show, y.group(1) if y else ''] if x))
+                 ' · '.join(x for x in ['Studio tape', show, y.group(1) if y else ''] if x), holiday_kind(base))
 
     # --- 1960s British offshore stations
     offs = set(groups['offshore']) | {i for i in groups['pirates'] if items[i]['metadata'].get('uploader') in OFFSHORE_FROM}
@@ -310,7 +325,7 @@ def main():
             k = (stn, when, who.lower(), round(f['secs'] / 60))
             if k in uk_seen: report['duplicate'].append((ident, f['name'], stn, when)); continue
             uk_seen.add(k)
-            add_prog('u', ident, f, stn, ' · '.join(x for x in [date_text(when), who] if x))
+            add_prog('u', ident, f, stn, ' · '.join(x for x in [date_text(when), who] if x), holiday_kind(name, when))
 
     # --- Numbers stations
     for f in files(items[CONET]):
@@ -353,16 +368,20 @@ def main():
         if bad: report['measured: ' + why].append((i, e.split('|')[0], bad))
         return not bad
     for key in list(progs): progs[key] = [e for e in progs[key] if playable(key[1], e, 'program')]
+    for key in list(hols): hols[key] = [e for e in hols[key] if playable(key[1], e, 'program')]
+    hols = {k: v for k, v in hols.items() if v}
     for key in list(fills): fills[key] = [e for e in fills[key] if playable(key[1], e, 'fill')]
     progs = {k: v for k, v in progs.items() if v}
     fills = {k: v for k, v in fills.items() if v}
 
     # --- Write
     cat = {'k': 'numbers', 'p': [{'i': i, 'g': g, 'e': e} for (g, i), e in sorted(progs.items(), key=lambda x: (x[0][0], x[0][1]))],
-           'f': [{'i': i, 'k': k, 'e': e} for (k, i), e in sorted(fills.items())]}
+           'f': [{'i': i, 'k': k, 'e': e} for (k, i), e in sorted(fills.items())],
+           'h': [{'i': i, 'g': g, 'k': k, 'e': e} for (g, i, k), e in sorted(hols.items(), key=lambda x: (x[0][2], x[0][0], x[0][1]))]}
     with open(os.path.join(ROOT, 'catalog', 'numbers.json'), 'w', encoding='utf-8') as fh:
         fh.write('{"k":"numbers","start":"' + START + '",\n"p":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in cat['p']) + '],\n"f":[\n'
-                 + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in cat['f']) + ']}\n')
+                 + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in cat['f']) + '],\n"h":[\n'
+                 + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in cat['h']) + ']}\n')
     json.dump({'stations': held['stations'], 'files': dict(sorted(held['files'].items()))}, open(held_path, 'w'), indent=1, ensure_ascii=False)
     if hate:  # no screened name in the committed report
         for k, rows in report.items():
@@ -385,6 +404,13 @@ def write_report(cat, report):
             for p in ps:
                 for e in p['e']: w(f"- {e.split('|')[2]} — {e.split('|')[3]} ({float(e.split('|')[1]) / 60:.0f} min) `{p['i']}`")
             w('')
+    for k, label in [('xm', 'Christmas shows, for the holiday'), ('ny', "New Year's shows, for the holiday")]:
+        hs = [p for p in cat['h'] if p['k'] == k]
+        es = [e for p in hs for e in p['e']]
+        w(f'## {label}: {len(es)} recordings, {hrs(es):.0f} hours\n')
+        for p in hs:
+            for e in p['e']: w(f"- {e.split('|')[2]} — {e.split('|')[3]} ({float(e.split('|')[1]) / 60:.0f} min) `{p['i']}`")
+        w('')
     for k, label in [('num', 'Numbers stations'), ('odd', 'Other signals')]:
         fs = [x for x in cat['f'] if x['k'] == k]
         es = [e for x in fs for e in x['e']]
@@ -407,6 +433,7 @@ def measure_list():
     pool = {'n': 'pirates', 's': 'studio', 'u': 'offshore'}
     files = [{'pool': pool[p['g']], 'id': p['i'], 'f': e.split('|')[0], 'd': round(float(e.split('|')[1])), 't': e.split('|')[2]} for p in cat['p'] for e in p['e']]
     files += [{'pool': x['k'], 'id': x['i'], 'f': e.split('|')[0], 'd': round(float(e.split('|')[1])), 't': e.split('|')[2]} for x in cat['f'] for e in x['e']]
+    files += [{'pool': 'holiday', 'id': p['i'], 'f': e.split('|')[0], 'd': round(float(e.split('|')[1])), 't': e.split('|')[2]} for p in cat.get('h', []) for e in p['e']]
     os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)
     json.dump({'made': 'numbers', 'seed': 0, 'pools': {}, 'files': files}, open(os.path.join(ROOT, 'dist', 'numbers-all.json'), 'w'))
     print(len(files), 'files,', round(sum(x['d'] for x in files) / 3600), 'hours', flush=True)

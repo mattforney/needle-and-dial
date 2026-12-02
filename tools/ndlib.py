@@ -37,10 +37,13 @@ def head_catalog(week=None):
     k = week_index(now()) + 1 if week is None else week
     if 'jukebox' in out:
         out['jukebox'] = jukebox_crate(out['jukebox'], k)
-    if 'numbers' in out:
-        out['numbers'] = numbers_crate(out['numbers'], k)
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
+    if 'numbers' in out:
+        lib = out['numbers']
+        out['numbers'] = numbers_crate(lib, k)
+        if 'holiday' in out and lib.get('h') and out['numbers']['p']:
+            out['numbers']['h'] = lib['h']  # its Christmas and New Year's shows, with the other stations' holiday programs
     return out
 
 
@@ -160,7 +163,7 @@ def catalog_levels(cat, path=None):
     if cat.get('numbers'):
         others = json.dumps({k: v for k, v in cat.items() if k != 'numbers'}, ensure_ascii=False)
         files = {}
-        for x in cat['numbers']['p'] + cat['numbers']['f']:
+        for x in cat['numbers']['p'] + cat['numbers']['f'] + cat['numbers'].get('h', []):
             files.setdefault(x['i'], set()).update(e.split('|')[0] for e in x['e'])
         for i, fs in files.items():
             if i in out and json.dumps(i, ensure_ascii=False)[1:-1] not in others:

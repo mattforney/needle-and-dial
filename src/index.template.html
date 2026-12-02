@@ -211,7 +211,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
 @media(max-width:600px){
   header.top{margin-bottom:12px}.sub{font-size:15px;line-height:1.4}.clock{display:none}
   .grille{height:42px}.badge{line-height:1.2;padding:3px 16px}
-  .dial{margin-top:6px;height:118px} /* three scales, and still short enough that on an iPhone the keys clear Safari's floating bottom bar (to check) */
+  .dial{margin-top:6px;height:98px} /* three scales, close together, so on an iPhone the keys still clear Safari's floating bottom bar */
   .flag{margin-top:-9px;height:18px;line-height:18px}
   .face{grid-template-columns:minmax(0,1fr);position:relative;margin-top:10px;gap:10px;--card-h:234px}
   .eyebox{position:absolute;z-index:1;top:12px;left:14px;width:32px;height:32px;padding:0;background:none;box-shadow:none}
@@ -485,6 +485,8 @@ function parseCatalog(C) {
   P.pirates = N.p.flatMap((p) => p.e.map((e) => { const [f, d, a, x] = sp(e); return { k: 'prog', id: p.i, f, d: +d, t: a, a, x, g: p.g }; }));
   const fillsOf = (k) => N.f.filter((x) => x.k === k).flatMap((x) => x.e.map((e) => { const [f, d, t, l] = sp(e); return { k, id: x.i, f, d: +d, t, x: l }; }));
   P.nums = fillsOf('num'); P.odds = fillsOf('odd'); // a gap takes up to two numbers stations first, then one other signal
+  // Its Christmas and New Year's shows (h, kind k: xm or ny), in the weeks of the holiday: holTargets says when they play.
+  if (N.h && N.h.length) P.hol_numbers = N.h.flatMap((p) => p.e.map((e) => { const [f, d, a, x] = sp(e); return { k: 'prog', id: p.i, f, d: +d, t: a, a, x, g: p.g, hk: p.k }; }));
   // Christmas and New Year's (catalog/holiday.json, in the snapshots of the weeks it covers): each station's holiday
   // programs in its own pools' form, hk the kind: xm Christmas, ny New Year's. holTargets says when they play.
   const Hc = C.holiday;
@@ -1730,23 +1732,23 @@ const clampF = (band, f) => Math.min(RANGE[band][1], Math.max(RANGE[band][0], f)
 function drawDial() {
   const svg = $('#dialSvg'), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
   const on = R.on, ink = on ? '#3a2410' : '#6b5c48', dim = on ? 'rgba(58,36,16,.38)' : 'rgba(107,92,72,.4)', narrow = W < 560;
-  const out = [], short = H < 140; // the phone's dial: the scales close in
-  const row = (band, y0, up) => {
-    const act = R.band === band, col = act ? ink : dim, [a, b] = RANGE[band];
-    out.push(`<text x="10" y="${up ? y0 + 20 : y0 + (short ? 26 : 30)}" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="13" fill="${col}">${band}</text>`);
+  const out = [], short = H < 140; // the phone's dial: the scales close in, so the keys still clear Safari's bottom bar
+  // A scale on its baseline: its figures over its ticks (up), or under them; the band's name level with the figures.
+  const row = (band, base, up) => {
+    const act = R.band === band, col = act ? ink : dim, [a, b] = RANGE[band], labY = up ? base - (short ? 12 : 14) : base + (short ? 20 : 26);
+    out.push(`<text x="10" y="${labY}" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="${short ? 12 : 13}" fill="${col}">${band}</text>`);
     const minor = band === 'AM' ? 10 : band === 'SW' ? 100 : 0.5, labels = band === 'AM' ? (narrow ? [600, 800, 1000, 1200, 1400, 1600] : [550, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700])
       : band === 'SW' ? (narrow ? [6000, 7000, 8000, 9000, 10000] : [6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000]) : (narrow ? [88, 92, 96, 100, 104, 108] : [88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108]);
-    const base = up ? y0 + 34 : y0 + (short ? 10 : 12);
-    for (let f = Math.ceil(a / minor) * minor; f <= b + 1e-9; f += minor) { const x = fx(band, f, W); const major = labels.some(L => Math.abs(L - f) < minor / 2); const len = major ? 10 : 5; out.push(`<line x1="${x}" x2="${x}" y1="${up ? base - len : base}" y2="${up ? base : base + len}" stroke="${col}" stroke-width="${major ? 1.4 : .8}"/>`); }
-    labels.forEach(L => { const x = fx(band, L, W); const lab = band === 'AM' ? String(L / 10) : band === 'SW' ? String(L / 1000) : String(L); out.push(`<text x="${x}" y="${up ? base - 14 : base + (short ? 22 : 26)}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="${narrow ? 12 : 14}" fill="${col}">${lab}</text>`); });
+    for (let f = Math.ceil(a / minor) * minor; f <= b + 1e-9; f += minor) { const x = fx(band, f, W); const major = labels.some(L => Math.abs(L - f) < minor / 2); const len = major ? (short ? 8 : 10) : (short ? 4 : 5); out.push(`<line x1="${x}" x2="${x}" y1="${up ? base - len : base}" y2="${up ? base : base + len}" stroke="${col}" stroke-width="${major ? 1.4 : .8}"/>`); }
+    labels.forEach(L => { const x = fx(band, L, W); const lab = band === 'AM' ? String(L / 10) : band === 'SW' ? String(L / 1000) : String(L); out.push(`<text x="${x}" y="${labY}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="${narrow ? 12 : 14}" fill="${col}">${lab}</text>`); });
     // call letters of stations close together (KAPO and WHAH, 40 kHz apart) move apart, their dots staying put
     const st = bandStations(band).map((S) => ({ S, x: fx(band, S.f, W) })).sort((p, q) => p.x - q.x).map((o) => Object.assign(o, { lx: o.x })), GAP = 40;
     for (let i = 1; i < st.length; i++) if (st[i].lx - st[i - 1].lx < GAP) { const m = (st[i].x + st[i - 1].x) / 2; st[i - 1].lx = m - GAP / 2; st[i].lx = m + GAP / 2; }
     st.forEach(({ S, x, lx }) => { out.push(`<circle cx="${x}" cy="${base}" r="3" fill="${act && on ? '#b8341f' : col}"/>` + (narrow ? '' : `<text x="${lx}" y="${up ? base + 16 : base - 8}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="12" font-weight="600" fill="${act && on ? '#7a2414' : col}">${S.call}</text>`)); });
   };
   // AM at the top and shortwave under it, each with its figures over its ticks; a rule; FM under it, figures below
-  const swY = short ? 38 : 60, ruleY = short ? 78 : 116;
-  row('AM', short ? 0 : 4, true); row('SW', swY, true); row('FM', ruleY + 2, false);
+  const ruleY = short ? 61 : 116;
+  row('AM', short ? 25 : 38, true); row('SW', short ? 54 : 96, true); row('FM', short ? 67 : 130, false);
   out.push(`<line x1="${PAD}" x2="${W - PAD}" y1="${ruleY}" y2="${ruleY}" stroke="${dim}" stroke-width="1"/>`);
   svg.innerHTML = out.join('');
   drawNeedle();

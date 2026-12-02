@@ -1,12 +1,12 @@
 # 6925: the library
 
-## North American pirates, off the air: 3240 recordings, 2689 hours, 1151 Archive items
+## North American pirates, off the air: 3130 recordings, 2605 hours, 1109 Archive items
 
-930 stations. Most: Wolverine Radio 186 · Unidentified pirate 92 · B Side Radio 88 · Radio Free Whatever 69 · Sycko Radio 63 · Captain Morgan Shortwave 58 · Undercover Radio 57 · Thunder Chicken Radio 57 · Outhouse Radio 54 · 77LJS 52 · Radio GA GA 51 · WEAK Radio 51 · Red Mercury Labs 47 · Rave on Radio 42 · Dead Cat Radio 38 · WDOG 37 · Sternradio 34 · Renegade Radio 33 · Two Dog Radio 30 · Yeah Man Radio 30 · Radio Ronin Shortwave 29 · WTCR 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WHYP 23 · Mix Radio International 22 · Northwoods Radio 22 · MAC 20 · WBNY 17 · WPOD 17 · Turtle Head Radio 17 · Pirate Radio Boston 16 · Liquid Radio 16 · WMPR 15 · KAOS 15 · ION Radio 15 · Radio Mushroom 14 · Thinking Man Radio 14 · KIPM 13
+905 stations. Most: Wolverine Radio 180 · Unidentified pirate 91 · B Side Radio 84 · Radio Free Whatever 69 · Sycko Radio 61 · Captain Morgan Shortwave 56 · Thunder Chicken Radio 56 · Outhouse Radio 51 · 77LJS 51 · WEAK Radio 51 · Undercover Radio 50 · Radio GA GA 49 · Red Mercury Labs 47 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 36 · Sternradio 34 · Renegade Radio 31 · Yeah Man Radio 30 · Two Dog Radio 29 · Radio Ronin Shortwave 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WTCR 23 · Northwoods Radio 21 · MAC 20 · WHYP 19 · Mix Radio International 19 · WBNY 17 · Turtle Head Radio 17 · Liquid Radio 16 · Pirate Radio Boston 15 · KAOS 15 · ION Radio 15 · WMPR 14 · Radio Mushroom 14 · WPOD 14 · Thinking Man Radio 14 · KIPM 13
 
-## Studio tapes (Sealord): 131 recordings, 96 hours, 1 Archive items
+## Studio tapes (Sealord): 130 recordings, 96 hours, 1 Archive items
 
-55 stations. Most: KIPM 36 · Radio Doomsday 14 · Radio Airplane 4 · Anarchy 1 3 · KTVI 3 · Quantum State Labratory 3 · Radio Esoterica 3 · Radio Ice Cream 3 · Satan Radio 3 · The Crystal Ship 3 · Freedom 40 2 · Radio Deadman 2 · Radio Garbanzo 2 · Radio Xanax 2 · Tangerine Radio 2 · The Asylum 2 · The Free Hope Experience 2 · Up Against The Wall Radio 2 · Voice Of The Daleks 2 · WEED 2 · WREC 2 · 6YVOS 1 · Altered States Radio 1 · Amiga Computer Generated Radio 1 · Art Bell Rants 1 1 · Art Bell Rants 2 1 · Art Bell Rants 3 1 · Art Bell Rants 4 1 · Bob Dylan Radio 1 · CSIC 1 · Caribbean Sound System 1 · High Times Radio 1 · Midnite Radio 1 · NAPRS 3rd Anniv Show 1 · Pan Global Wireless 1 · RBCN 1 · RFS_Peanut_Butter_Files 1 · Radio 43 1 · Radio 69 1 · Radio Airplane Radio Doomsday 1
+55 stations. Most: KIPM 36 · Radio Doomsday 14 · Radio Airplane 4 · Anarchy 1 3 · KTVI 3 · Quantum State Labratory 3 · Radio Esoterica 3 · Radio Ice Cream 3 · Satan Radio 3 · The Crystal Ship 3 · Freedom 40 2 · Radio Deadman 2 · Radio Garbanzo 2 · Radio Xanax 2 · Tangerine Radio 2 · The Asylum 2 · The Free Hope Experience 2 · Voice Of The Daleks 2 · WEED 2 · WREC 2 · 6YVOS 1 · Altered States Radio 1 · Amiga Computer Generated Radio 1 · Art Bell Rants 1 1 · Art Bell Rants 2 1 · Art Bell Rants 3 1 · Art Bell Rants 4 1 · Bob Dylan Radio 1 · CSIC 1 · Caribbean Sound System 1 · High Times Radio 1 · Midnite Radio 1 · NAPRS 3rd Anniv Show 1 · Pan Global Wireless 1 · RBCN 1 · RFS_Peanut_Butter_Files 1 · Radio 43 1 · Radio 69 1 · Radio Airplane Radio Doomsday 1 · Radio Azteka 1
 
 - 6YVOS — Studio tape · Voice Of Smoke · 1994 (34 min) `shortwave-pirate-radio-studio-recordings`
 - Altered States Radio — Studio tape · Labor Day · 1995 (44 min) `shortwave-pirate-radio-studio-recordings`
@@ -123,7 +123,6 @@
 - The Crystal Ship — Studio tape · Relay Show 1a (62 min) `shortwave-pirate-radio-studio-recordings`
 - The Free Hope Experience — Studio tape · 1st show (24 min) `shortwave-pirate-radio-studio-recordings`
 - The Free Hope Experience — Studio tape · 2nd show (28 min) `shortwave-pirate-radio-studio-recordings`
-- Up Against The Wall Radio — Studio tape · Christmas show  Part 1 · 1995 (42 min) `shortwave-pirate-radio-studio-recordings`
 - Up Against The Wall Radio — Studio tape · Thanksgiving · 1994 (30 min) `shortwave-pirate-radio-studio-recordings`
 - Up Against the Wall Radio — Studio tape · 17th show The Blues Show Part 1 (42 min) `shortwave-pirate-radio-studio-recordings`
 - Voice Of The Daleks — Studio tape · 1st show (38 min) `shortwave-pirate-radio-studio-recordings`
@@ -140,9 +139,9 @@
 - WREC — Studio tape · 11th show · 1994 (53 min) `shortwave-pirate-radio-studio-recordings`
 - WREC — Studio tape · 5th show · 1994 (25 min) `shortwave-pirate-radio-studio-recordings`
 
-## 1960s British offshore stations: 186 recordings, 196 hours, 153 Archive items
+## 1960s British offshore stations: 180 recordings, 187 hours, 147 Archive items
 
-17 stations. Most: Radio London 51 · Radio Caroline 32 · Radio 390 21 · Radio Caroline South 16 · Swinging Radio England 15 · Radio Caroline North 11 · Radio 270 7 · Radio Atlanta 7 · Radio City 6 · Radio Caroline International 5 · Britain Radio 3 · Radio Scotland 3 · Radio Sutch 2 · Radio 355 2 · KING Radio 2 · Radio Essex 2 · Radio Invicta 1
+17 stations. Most: Radio London 50 · Radio Caroline 27 · Radio 390 21 · Radio Caroline South 16 · Swinging Radio England 15 · Radio Caroline North 11 · Radio 270 7 · Radio Atlanta 7 · Radio City 6 · Radio Caroline International 5 · Britain Radio 3 · Radio Scotland 3 · Radio Sutch 2 · Radio 355 2 · KING Radio 2 · Radio Essex 2 · Radio Invicta 1
 
 - Radio London — 18 Jul 1967 · John Peel Perfumed Garden (99 min) `003-john-peel-perfumed-garden-radio-london-18.07.67-11.22.23`
 - Radio London — 11 Aug 1967 · John Peel Show (39 min) `006-john-peel-show-radio-london-11-08-67`
@@ -165,7 +164,6 @@
 - Radio London — 14 Aug 1967 · Final Perfumed Garden (74 min) `06.2-london-final-perfumed-garden-14-08-67-part-2`
 - Radio London — 14 Aug 1967 · Final Perfumed Garden (72 min) `06.3-london-final-perfumed-garden-14-08-67-part-3`
 - Radio London — 14 Aug 1967 · Final Perfumed Garden (47 min) `06.5-london-final-perfumed-garden-14-08-67-part-5`
-- Radio London — 24 Dec 1964 · Earl Richmond (20 min) `07-earl-richmond-radio-london-24-12-64`
 - Radio 270 — 1967 · Vince ' Rusty' Allen (88 min) `08.1-vince-rusty-allen-radio-270-1967-part-1`
 - Radio 270 — 1967 · Vince ' Rusty' Allen (87 min) `08.2-vince-rusty-allen-radio-270-1967-part-2`
 - Britain Radio — 6 Nov 1966 · Ron O' Quinn, Johnnie Walker (46 min) `09-ron-o-quinn-johnnie-walker-britain-radio-06-11-66`
@@ -180,8 +178,6 @@
 - Radio London — 25 Jun 1966 · Dave Dennis (131 min) `1966-06-25-big-l-dave-dennis-12.00-15.00-1966-06-25`
 - Radio London — 4 Feb 1967 · Kenny Everett (27 min) `1967-02-04-radio-london-uk-pirate-kenny-everett-u-1`
 - Radio London — 14 Aug 1967 · The Closing (17 min) `1967-08-14-aircheck-pirate-radio-offshore-radio-london-shutdown-14-08-1967`
-- Radio Caroline — 25 Dec 1966 · Christmas Day on pt1 (142 min) `25.12.66-mike-a-and-dlt-part-1`
-- Radio Caroline — 1966 · Christmas Day (168 min) `25.12.66-mike-a-and-dlt-part-2`
 - Radio 270 — 3 Aug 1966 · Peter Bowman (59 min) `270-1966-08-03-1018-1117-peter-bowman`
 - Radio 270 — 14 Aug 1967 · Ross Randel Rusty Allen Final (169 min) `270-1967-08-14-2100-0000-169min-ross-randel-rusty-allen-final`
 - Radio 270 — 25 Jun 1967 · 78min Bob Snyder Mike Hayes Paul Burnett Stormy Weather Larg (78 min) `270-25-06-1967-78min-bob-snyder-mike-hayes-paul-burnett-stormy-weather-large-parts`
@@ -236,8 +232,6 @@
 - Radio City — 8 Feb 1967 · Final Hour With All DJ's (61 min) `84-1967-02-08-wed-2300-2400-r-city-299m-final-hour-with-all-djs`
 - Radio Caroline South — 13 Dec 1967 · Andy Archer (153 min) `aa-13.12.67`
 - Radio Caroline South — 14 Dec 1967 (103 min) `aa-14.12.67`
-- Radio Caroline — 24 Dec 1967 · Christmas (71 min) `aa-22-and-24.12.67`
-- Radio Caroline — 25 Dec 1967 · Christmas (70 min) `aa-25.12.67`
 - Radio Atlanta — Jun 1964 · Tony Withers Mike Raven (66 min) `atlanta-1964-06-00-1700-1820-66min-tony-withers-mike-raven`
 - Radio Atlanta — May 1964 · Test tx (136 min) `atlanta-test-tx`
 - Radio Atlanta — 1964 (124 min) `atlanta-thur`
@@ -252,7 +246,6 @@
 - Radio Caroline — 4 Jan 1968 · Steve Merike (29 min) `car-44-b-steve-merike-4.1.68`
 - Radio Caroline — 2 Jan 1968 · Andy Archer (58 min) `car-45-a-andy-archer-2.1.68`
 - Radio Caroline — 21 Dec 1967 · Steve Merike (31 min) `car-45-b-steve-merike-21.12.67`
-- Radio Caroline — 1967 · Xmas Andy Archer (93 min) `car-59-xmas-1967-andy-archer`
 - Radio Caroline — 15 Mar 1967 · Ian Macrae (25 min) `car-76-c-ian-macrae-15.3.67`
 - Radio Caroline — Apr 1964 · Simon Dee & Carl Conway (58 min) `caroline-00-04-1964-1044-1144-simon-dee-carl-conway`
 - Radio Caroline International — 3 Sep 1967 · Johnnie Walker Roger Day Robbie Dale Show (58 min) `caroline-international-01-10-1967-0903-1000-johnnie-walker-roger-day-robbie-dale-show`
@@ -330,6 +323,126 @@
 - Radio Sutch — 23 Aug 1964 · Screaming Lord (69 min) `sutch-23-08-1964-screaming-lord-sutch`
 - Radio Caroline — 1965 · Tony Blackburn (48 min) `tony-blackburn-1965-radio-caroline-uk`
 - Radio Caroline — 1965 · TONY BLACKBURN 60s (54 min) `tony-blackburn-1965-radio-caroline-uk`
+
+## Christmas shows, for the holiday: 59 recordings, 50 hours
+
+- Iron Man Radio — 6925 kHz USB · 24 Dec 2006 (30 min) `2006OffAirPirates`
+- Radio Free Euphoria — 22 Dec 2010 (25 min) `2010OffAirPirateRecordings`
+- WTCR — 25 Dec 2010 (55 min) `2010OffAirPirateRecordings`
+- 77LJS — 6950 kHz USB · 24 Dec 2024, 22:29 UTC (29 min) `77-ljs-6950-usb-2229.45-utc-24-dec-2024-k-3-fef`
+- WHYP — 24 Dec 2011, 14:30 UTC (31 min) `CanklecatsShortwavePirateRadioCollection`
+- Damn Skippy Radio — 6955 kHz USB · 24 Dec 2023, 03:01 UTC (44 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
+- WHYP — 6880 kHz AM · 24 Dec 2014, 22:59 UTC (109 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
+- Wolverine Radio — 6950 kHz USB · 24 Dec 2023, 00:56 UTC (69 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
+- Wolverine Radio — 6940 kHz USB · 25 Dec 2014, 01:25 UTC (41 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
+- Captain Morgan Shortwave — 6925 kHz AM · 24 Dec 2010, 22:08 UTC (20 min) `ShortwavePirateRadio`
+- Eccentric Shortwave — 6925 kHz USB · 24 Dec 2010, 17:45 UTC (39 min) `ShortwavePirateRadio`
+- Grasscutter and Sunshine Radio — 6925 kHz USB · 24 Dec 2006, 16:37 UTC (40 min) `ShortwavePirateRadio`
+- WTCR — 3433 kHz USB · 25 Dec 2010, 03:03 UTC (41 min) `ShortwavePirateRadio`
+- WTCR — 6925 kHz USB · 25 Dec 2008, 01:00 UTC (78 min) `ShortwavePirateRadio`
+- WTCR — 6925 kHz USB · 25 Dec 2008, 04:20 UTC (36 min) `ShortwavePirateRadio`
+- All Along The Watchtower Radio — 6925 kHz USB · 25 Dec 2012, 20:01 UTC (22 min) `ShortwavePirateRadioCont`
+- All Along The Watchtower Radio — 6925 kHz USB · 25 Dec 2012, 23:30 UTC (22 min) `ShortwavePirateRadioCont`
+- Ann Hoffer — 6925 kHz USB · 24 Dec 2012, 22:25 UTC (32 min) `ShortwavePirateRadioCont`
+- Dit Dah Radio — 6925 kHz USB · 24 Dec 2012, 00:18 UTC (61 min) `ShortwavePirateRadioCont`
+- Northwoods Radio — 6925 kHz USB · 24 Dec 2012, 12:00 UTC (98 min) `ShortwavePirateRadioCont`
+- Radio Ronin Shortwave AM USB — 25 Dec 2012, 01:42 UTC (52 min) `ShortwavePirateRadioCont`
+- Rave on Radio — 6925 kHz USB · 24 Dec 2012, 01:27 UTC (81 min) `ShortwavePirateRadioCont`
+- Undercover Radio — 6925 kHz USB · 26 Dec 2012, 01:55 UTC (50 min) `ShortwavePirateRadioCont`
+- Undercover Radio — 6925 kHz USB · 26 Dec 2012, 04:01 UTC (66 min) `ShortwavePirateRadioCont`
+- Wolverine Radfio — 6925 kHz USB · 26 Dec 2012, 01:26 UTC (28 min) `ShortwavePirateRadioCont`
+- X FM — 6925 kHz AM-USB · 25 Dec 2012, 00:03 UTC (93 min) `ShortwavePirateRadioCont`
+- All Vinyl Radio — 6925 kHz AM · 25 Dec 2022, 23:06 UTC (33 min) `all-vinyl-radio-6924.89-am-2306-utc-25-dec-2022`
+- B Side Radio — 6935 kHz AM · 24 Dec 2022, 01:23 UTC (64 min) `b-side-radio-6935-am-0123-utc-24-dec-2022`
+- Captain Morgan Shortwave — 6949.59 kHz AM · 26 Dec 2022, 01:32 UTC (21 min) `captain-morgan-shortwave-6949.59-am-0132-utc-26-dec-2022`
+- Crapola Radio — 6905 kHz USB · 25 Dec 2023, 00:04 UTC (48 min) `crapola-radio-6905-usb-0004.53-utc-25-dec-2023-uno`
+- Fruitcake Station — 6923.64 kHz AM · 25 Dec 2022, 21:51 UTC (15 min) `fruitcake-station-6923.64-am-2151-utc-25-dec-2022`
+- Good Times Radio — 6920 kHz AM · 25 Dec 2023, 20:54 UTC (37 min) `good-times-radio-6920-am-2054.45-utc-25-dec-2023-w-3-hfu`
+- Good Times Radio — 6925 kHz AM · 25 Dec 2024, 20:58 UTC (30 min) `good-times-radio-6925-am-2058.40-utc-25-dec-2024-n-1-nte`
+- Mix Radio International — 6870 kHz AM · 24 Dec 2023, 19:14 UTC (128 min) `mix-radio-international-6870-am-1914.06-utc-24-dec-2023-w-3-hfu`
+- Mix Radio International — 6875 kHz USB · 24 Dec 2023, 02:07 UTC (79 min) `mix-radio-international-6875-usb-0207.07-utc-24-dec-2023-uno`
+- Mix Radio International — 6880 kHz AM · 25 Dec 2023, 21:32 UTC (81 min) `mix-radio-international-6880-am-2131.59-utc-25-dec-2023-w-3-hfu`
+- UATWR — Heard 1995 · North American Shortwave Pirates (42 min) `naspv3`
+- Voice of Christmas — Heard 1995 · North American Shortwave Pirates (46 min) `naspv3`
+- Pirate Radio Boston — 6935 kHz AM · 24 Dec 2023, 23:26 UTC (34 min) `pirate-radio-boston-6935-am-2326.47-utc-24-dec-2023-kx-4-az`
+- Radio Garbanzo via UNID — 6925 kHz USB · 24 Dec 2022, 17:41 UTC (28 min) `radio-garbanzo-via-unid-6925-usb-1741-utc-24-dec-2022-kz-4-az`
+- Santa Claus Radio — 4185 kHz USB · 14 Dec 2024, 02:59 UTC (29 min) `santa-claus-radio-4185-usb-am-0258.59-utc-14-dec-2024-kx-4-az`
+- Thunder Chicken Radio — 6225 kHz USB · 24 Dec 2024, 23:22 UTC (41 min) `thunder-chicken-radio-6225-usb-2322.10-utc-24-dec-2024-k-3-fef`
+- Two Dog Radio — 6935 kHz USB · 25 Dec 2024, 01:40 UTC (63 min) `two-dog-radio-6935-usb-0140.27-utc-25-dec-2024-thetis`
+- Unidentified pirate — 6925 kHz USB · 24 Dec 2023, 21:22 UTC (34 min) `unid-6925-usb-2122.32-utc-24-dec-2023-w-3-hfu`
+- Unidentified Santa — 6955 kHz USB · 24 Dec 2022, 20:06 UTC (26 min) `unid-santa-6955-usb-2006-utc-24-dec-2022`
+- Voice of Christmas — 6935 kHz AM · 26 Dec 2023, 00:04 UTC (34 min) `voice-of-christmas-6935-am-0004-02-utc-26-dec-2023-w-3-hfu`
+- WDJT — 6940 kHz USB · 25 Dec 2024, 05:00 UTC (44 min) `wdjt-6940-usb-0459.59-utc-25-dec-2024-thetis`
+- WFDR — 6920 kHz USB · 24 Dec 2024, 23:00 UTC (21 min) `wfdr-6920-usb-2300.03-utc-24-dec-2024-k-3-fef`
+- Wolverine Radio — 4015 kHz USB · 25 Dec 2023, 01:02 UTC (46 min) `wolverine-radio-4015-usb-0102.53-utc-25-dec-2023-k-1-vl`
+- WOW then UNID — 6925 kHz AM · 25 Dec 2022, 20:32 UTC (19 min) `wow-and-unid-6925-am-2032-utc-25-dec-2022`
+- Christmas Shortwave Pirate Radio - Ion Radio — 6925 kHz · Dec 2022 (50 min) `xmas-radio-ion-2022-12-16-t-21-38-37-z-6925.00-am`
+- Xmas Voice of Laryngitis Relay 22 Dec 2022 0035 0055 UTC — 6925 kHz USB · 22 Dec 2022, 00:55 UTC (22 min) `xmas-voice-of-laryngitis-relay-22-dec-2022-0035-0055-utc-6925usb`
+- Up Against The Wall Radio — Studio tape · Christmas show  Part 1 · 1995 (42 min) `shortwave-pirate-radio-studio-recordings`
+- Radio London — 24 Dec 1964 · Earl Richmond (20 min) `07-earl-richmond-radio-london-24-12-64`
+- Radio Caroline — 25 Dec 1966 · Christmas Day on pt1 (142 min) `25.12.66-mike-a-and-dlt-part-1`
+- Radio Caroline — 1966 · Christmas Day (168 min) `25.12.66-mike-a-and-dlt-part-2`
+- Radio Caroline — 24 Dec 1967 · Christmas (71 min) `aa-22-and-24.12.67`
+- Radio Caroline — 25 Dec 1967 · Christmas (70 min) `aa-25.12.67`
+- Radio Caroline — 1967 · Xmas Andy Archer (93 min) `car-59-xmas-1967-andy-archer`
+
+## New Year's shows, for the holiday: 55 recordings, 43 hours
+
+- Grasscutter Radio — 6925 kHz USB · 1 Jan 2007 (33 min) `2006OffAirPirates`
+- Lazer Hot Hits — 6925 kHz USB · 31 Dec 2006 (43 min) `2006OffAirPirates`
+- WNKR — 1 Jan 2010 (15 min) `2010OffAirPirateRecordings`
+- WHYP — 1 Jan 2011 (16 min) `2010OffAirPirateRecordings`
+- WHYP — 1 Jan 2011 (23 min) `2010OffAirPirateRecordings`
+- KDST — 6925 kHz USB · 31 Dec 2024, 00:42 UTC (69 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
+- Outhouse Radio — 6950 kHz USB · 1 Jan 2025, 00:08 UTC (58 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
+- Radio Free Whatever (Zeke Relay) — 6925 kHz USB · 1 Jan 2023, 22:59 UTC (96 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
+- Radio ADD — 6925 kHz USB · 1 Jan 2015, 01:55 UTC (47 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
+- Radio ADD — 6925 kHz USB · 1 Jan 2015, 03:32 UTC (72 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
+- Sycko Radio — 6955 kHz USB · 1 Jan 2025, 05:48 UTC (29 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
+- Grasscutter Radio — 6925 kHz · 1 Jan 2007 (46 min) `Pirate_Radio_Recordings_2007`
+- Sunshine Radio — 6925 kHz USB · 1 Jan 2007 (51 min) `Pirate_Radio_Recordings_2007`
+- Undercover Radio — 1 Jan 2007 (36 min) `Pirate_Radio_Recordings_2007`
+- Black Rider Radio via KDED — 6955 kHz LSB · 1 Jan 1995, 01:58 UTC (33 min) `ShortwavePirateRadio`
+- Renegade Radio — 6925 kHz USB · 1 Jan 2011, 06:07 UTC (32 min) `ShortwavePirateRadio`
+- Undercover Radio — 6925 kHz USB · 1 Jan 2010, 00:16 UTC (60 min) `ShortwavePirateRadio`
+- Undercover Radio — 6925 kHz USB · 1 Jan 2009, 03:11 UTC (121 min) `ShortwavePirateRadio`
+- Undercover Radio — 6925 kHz USB · 1 Jan 2007, 23:30 UTC (88 min) `ShortwavePirateRadio`
+- Undercover Radio Pre 2009 New Years Show — 6925 kHz USB · 2 Jan 2009 (22 min) `ShortwavePirateRadio`
+- Wolverine Radio — 6930 kHz USB · 1 Jan 2010, 06:37 UTC (45 min) `ShortwavePirateRadio`
+- WTCR — 6925 kHz USB · 1 Jan 2009, 01:55 UTC (30 min) `ShortwavePirateRadio`
+- Crazy Wave Int — 6300 kHz AM · 31 Dec 2011, 22:33 UTC (31 min) `ShortwavePirateRadioCont`
+- Fruitcake Radio — 6924.8 kHz AM · 31 Dec 2011, 18:24 UTC (16 min) `ShortwavePirateRadioCont`
+- Radio First Termer Promo Relay — 6925 kHz AM-USB · 31 Dec 2012, 00:29 UTC (24 min) `ShortwavePirateRadioCont`
+- Radio GA GA — 6925 kHz USB · 1 Jan 2012, 06:19 UTC (39 min) `ShortwavePirateRadioCont`
+- Radio GA GA — 6925 kHz USB · 1 Jan 2012, 12:00 UTC (52 min) `ShortwavePirateRadioCont`
+- Radio Ronin Shortwave — 6925 kHz AM-USB · 1 Jan 2013, 02:43 UTC (88 min) `ShortwavePirateRadioCont`
+- Radio True North — 6925 kHz AM-USB · 2 Jan 2013, 00:48 UTC (57 min) `ShortwavePirateRadioCont`
+- Radio True North — 6925 kHz AM-USB · 1 Jan 2013, 04:13 UTC (48 min) `ShortwavePirateRadioCont`
+- Rave on Radio — 6925 kHz USB · 1 Jan 2012, 00:00 UTC (39 min) `ShortwavePirateRadioCont`
+- Renegade Radio — 6925 kHz USB · 31 Dec 2012, 01:34 UTC (41 min) `ShortwavePirateRadioCont`
+- Undercover Radio — 1 Jan 2013, 05:11 UTC (73 min) `ShortwavePirateRadioCont`
+- WMPR — 6925 kHz AM-USB · 1 Jan 2013, 23:17 UTC (18 min) `ShortwavePirateRadioCont`
+- Wolverine Radio — 6925 kHz USB · 1 Jan 2013, 01:29 UTC (63 min) `ShortwavePirateRadioCont`
+- Wolverine Radio — 6950 kHz USB · 1 Jan 2012, 02:01 UTC (103 min) `ShortwavePirateRadioCont`
+- WPOD — 6925 kHz USB · 1 Jan 2012, 00:51 UTC (30 min) `ShortwavePirateRadioCont`
+- WPOD — 6925 kHz USB · 31 Dec 2011, 01:32 UTC (23 min) `ShortwavePirateRadioCont`
+- WPOD — 6925 kHz USB · 1 Jan 2013, 02:00 UTC (34 min) `ShortwavePirateRadioCont`
+- X FM Radio — 6940 kHz AM · 1 Jan 2012, 04:24 UTC (112 min) `ShortwavePirateRadioCont`
+- Unidentified Pirate — 6955 kHz · 31 Dec 2013, 22:00 UTC (51 min) `UNIDPirate6.955MHz31DEC132200Z`
+- B Side Radio — 6935 kHz AM · 2 Jan 2023, 02:11 UTC (28 min) `b-side-radio-6935-am-0211-utc-2-jan-2023`
+- B Side Radio — 6935 kHz AM · 1 Jan 2024 (48 min) `b-side-radio-6935-am-0221.32-utc-1-jan-2024-ve-6-ars`
+- B Side Radio — 6935 kHz AM · 1 Jan 2024, 02:02 UTC (18 min) `b-side-radio-tent.-6935-am-0202.52-utc-1-jan-2024-ve-6-ars`
+- Cloudsplitter Radio — 6930 kHz USB · 31 Dec 2022, 22:05 UTC (23 min) `cloudsplitter-radio-6930-usb-2205-utc-31-dec-2022`
+- KOLD — Heard 1996 · North American Shortwave Pirates (32 min) `naspv3`
+- Outhouse Radio — 6930 kHz USB · 31 Dec 2022, 00:30 UTC (19 min) `outhouse-radio-6930-usb-0030-utc-31-dec-2022`
+- Outhouse Radio — 6955 kHz USB · 31 Dec 2022, 23:17 UTC (42 min) `outhouse-radio-6955-usb-2317-utc-31-dec-2022`
+- Radio Comedy Club International via UNID — 6925 kHz USB · 31 Dec 2022, 21:02 UTC (18 min) `radio-comedy-club-international-via-unid-6925-usb-2102-utc-31-dec-2022`
+- Solar Centric — 6949.6 kHz AM · 31 Dec 2022, 00:55 UTC (51 min) `solar-centric-6949.6-am-0055-utc-31-dec-2022-kfs`
+- Sycko Radio — 6925 kHz USB · 1 Jan 2023, 00:25 UTC (37 min) `sycko-radio-6925-usb-0025-utc-1-jan-2023`
+- Undercover Radio via Cloudsplitter Radio — 6925 kHz USB · 31 Dec 2022, 20:13 UTC (22 min) `undercover-radio-via-cloudsplitter-radio-6925-usb-2013-utc-31-dec-2022`
+- Unidentified Tones & Radio Free Whatever — 6950 kHz USB · 31 Dec 2022, 21:21 UTC (43 min) `unid-tones-radio-free-whatever-6950-usb-2121-utc-31-dec-2022`
+- WBLR — 6925 kHz AM · 1 Jan 2023, 18:52 UTC (41 min) `wblr-6925-am-1852-utc-1-jan-2023`
+- WDOG — 6925 kHz USB · 1 Jan 2023, 20:08 UTC (137 min) `wdog-6925-usb-2008-utc-1-jan-2023`
 
 ## Numbers stations: 306 recordings, 13.1 hours
 
@@ -884,7 +997,7 @@
 - mike-a-14.4.67 | Mike A 14.4.67.mp3 | 188
 - radio-270-1 | Radio 270 1.mp3 | 251
 
-## Not used: held (67)
+## Not used: held (70)
 
 - ShortwavePirateRadio | BustANutRadio6940Am0334z-0442z10-10-10.mp3 | Bust A Nut Radio | sexual name (Matt, 1 Dec) | 68
 - ShortwavePirateRadio | BustANutRadio6940Am_usb0522z-0602z02-27-11.mp3 | Bust A Nut Radio | sexual name (Matt, 1 Dec) | 20
@@ -951,6 +1064,9 @@
 - voice-of-the-sons-of-liberty-6955-am-2130.00-utc-4-jan-2025-k-3-fef | Voice of the Sons of Liberty 6955 AM 2130.00 UTC 4 JAN 2025 (K3FEF).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 19
 - voice-of-the-sons-of-liberty-6955-usb-2346.47-utc-2-dec-2024-k-3-fef | Voice of the Sons of Liberty 6955 USB 2346.47 UTC 2 DEC 2024 (K3FEF).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 25
 - voice-of-the-sons-of-liberty-7355-am-2146.31-utc-25-may-2024-k-1-vl | Voice of the Sons of Liberty 7355 AM 2146.31 UTC 25 MAY 2024 (K1VL).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 27
+- wank-4030-usb-0014-utc-24-dec-2022 | WANK 4030 USB 0014 UTC 24 DEC 2022.mp3 | WANK | sexual name (Matt, 1 Dec) | 28
+- wank-6925-usb-0106.57-utc-26-jun-2023 | WANK 6925 USB 0106.57 UTC 26 JUN 2023.mp3 | WANK | sexual name (Matt, 1 Dec) | 41
+- wank-6925-usb-0208-utc-20-feb-2024 | WANK 6925 USB 0208 UTC 20 FEB 2024.mp3 | WANK | sexual name (Matt, 1 Dec) | 16
 - wbpr-black-panther-radio-6925-usb-1445-utc-8-nov-2020 | WBPR Black Panther Radio 6925 USB 1445 UTC 8 NOV 2020.mp3 | WBPR Black Panther Radio | political name, content not checked: held until Matt listens | 18
 - wdog-then-ballsmacker-radio-6960-am-2332.44-utc-3-nov-2023-k-3-fef | WDOG then Ballsmacker Radio 6960 AM 2332.44 UTC 3 NOV 2023 (K3FEF).mp3 | WDOG then Ballsmacker Radio | sexual name (Matt, 1 Dec) | 109
 

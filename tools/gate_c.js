@@ -78,7 +78,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   const faint = stops.filter((s) => s.ring != null && s.ring < 3);
   check(`focus rings stand out 3:1 from what is behind them (${stops.filter((s) => s.ring != null).length} measured in view)`, !faint.length, faint.map((s) => `${s.tag} “${s.name}” ${s.ring.toFixed(1)}:1`).join('; '));
   const order = stops.map((s) => s.id).filter(Boolean);
-  check('the radio comes first in the tab order: dial, power, knobs, band, tone, seek', order.slice(0, 10).join(',') === 'dial,power,tuneKnob,volKnob,bAM,bFM,tHi,tAm,seekDn,seekUp', order.slice(0, 10).join(','));
+  check('the radio comes first in the tab order: dial, power, knobs, band, tone, seek', order.slice(0, 11).join(',') === 'dial,power,tuneKnob,volKnob,bAM,bFM,bSW,tHi,tAm,seekDn,seekUp', order.slice(0, 11).join(','));
   // Back from the twelfth stop to the first with Shift+Tab, through the same stops in reverse. It starts on the first
   // stop itself: after a blur, Chrome carries on tabbing from wherever the walk above left off.
   if (stops[0] && stops[0].id) await page.focus('#' + stops[0].id);
