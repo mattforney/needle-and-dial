@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Christmas details: turns the picks (picks.json, from curate.py) into catalog/holiday.json, what each station plays
+from 14 Dec to New Year's Day, and lists its new files for measuring (dist/holiday-all.json).
+
+Runs on GitHub's servers (christmas-measure.yml), which can reach the Archive: the 78s' files and the concerts' tracks
+are looked up there.
+  gramophone  each record's MP3 (the item's first, as The Gramophone's), its year as the Archive has it (1925 or
+              earlier, else left out) and its length (one to seven minutes)
+  tapers      New Year's Eve concerts by the station's bands that the Archive lets anyone download (no stream-only
+              or restricted items), two to four hours long, the ten most played; with the track where midnight falls
+              when its title says so ("Auld Lang Syne", "Countdown")
+  the rest    as picked: episodes, LibriVox readings and the Jukebox's Christmas sides; KAPO's Apollo 8 tape is in its
+              own catalog already
+catalog/holiday.json: from, to (the window); per station, lines in the station's own catalog form.
+"""
+import json, os, re, sys, time, urllib.parse, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+UA = 'needle-and-dial Christmas details (https://github.com/mattforney/needle-and-dial)'
+MIDNIGHT = re.compile(r'auld lang|countdown|midnight|new year', re.I)
+
+
+def get(url, tries=4):
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=90) as r:
+                return json.load(r)
+        except Exception:
+            if k == tries - 1: raise
+            time.sleep(3 * (k + 1))
+
+
+def secs_of(v):
+    try: return float(v or 0)
+    except ValueError:
+        m = re.match(r'(?:(\d+):)?(\d+):(\d+(?:\.\d+)?)', v or '')
+        return (int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + float(m.group(3))) if m else 0
+
+
+def first(v):
+    return (v[0] if isinstance(v, list) and v else v) or ''
+
+
+def year_of(md):
+    for k in ('year', 'date'):
+        m = re.match(r'\s*(\d{4})', str(first(md.get(k))))
+        if m: return int(m.group(1))
+    return None
+
+
+def records(picks):
+    out = []
+    for p in picks:
+        try: meta = get('https://archive.org/metadata/' + urllib.parse.quote(p['item']))
+        except Exception as e:
+            print('record', p['item'], 'unreadable', e); continue
+        md, files = meta.get('metadata', {}), meta.get('files', [])
+        y = year_of(md)
+        mp3 = sorted((f for f in files if f.get('name', '').lower().endswith('.mp3') and not f['name'].startswith('_')), key=lambda f: (len(f['name']), f['name']))
+        if not mp3 or not y or y > 1925: continue
+        f = mp3[0]
+        d = round(secs_of(f.get('length')))
+        if not 60 <= d <= 420: continue
+        t = re.sub(r'\s+', ' ', str(first(md.get('title')) or p.get('title') or '')).strip()
+        a = re.sub(r'\s+', ' ', str(first(md.get('creator')) or p.get('creator') or '')).strip()
+        out.append(f"{p['item']}|{f['name']}|{d}|{y}|{t}|{a}")
+        time.sleep(0.2)
+    print('gramophone', len(out), 'of', len(picks), 'records kept', flush=True)
+    return out
+
+
+def concerts(picks):
+    shows = []
+    for p in sorted(picks, key=lambda p: -(p.get('downloads') or 0)):
+        if len(shows) >= 10: break
+        try: meta = get('https://archive.org/metadata/' + urllib.parse.quote(p['item']))
+        except Exception: continue
+        md, files = meta.get('metadata', {}), meta.get('files', [])
+        if md.get('access-restricted-item') or any(f.get('private') for f in files) or 'stream_only' in str(md.get('collection')): continue
+        mp3 = [f for f in files if f.get('name', '').lower().endswith('.mp3') and f.get('source') == 'derivative' and not f.get('name', '').lower().endswith('_64kb.mp3')]
+        mp3 = mp3 or [f for f in files if f.get('name', '').lower().endswith('.mp3')]
+        mp3.sort(key=lambda f: f['name'])
+        tracks = [f"{f['name']}|{round(secs_of(f.get('length')))}|{re.sub(r'\s+', ' ', str(f.get('title') or f['name'].rsplit('.', 1)[0])).strip()}" for f in mp3 if secs_of(f.get('length')) > 20]
+        total = sum(int(t.split('|')[1]) for t in tracks)
+        if not tracks or not 2 * 3600 <= total <= 4 * 3600: continue
+        nye = next((i for i, t in enumerate(tracks) if MIDNIGHT.search(t.split('|')[2])), None)
+        shows.append({'i': p['item'], 'a': p['band'], 'd': str(first(md.get('date')))[:10], 'v': str(first(md.get('venue')) or ''), 'c': str(first(md.get('coverage')) or ''),
+                      't': tracks, **({'nye': nye} if nye is not None else {})})
+        print('tapers', p['band'], shows[-1]['d'], len(tracks), 'tracks', round(total / 3600, 1), 'h', 'midnight at track', nye, flush=True)
+        time.sleep(0.3)
+    return shows
+
+
+def main():
+    picks = json.load(open(os.path.join(HERE, 'picks.json')))
+    H = {'from': '2026-12-14', 'to': '2027-01-01',
+         'note': "What the stations play from 14 Dec to New Year's Day (research/christmas). Episodes: file|seconds|title|date|kind, kind xm (Christmas) or ny (New Year's)."}
+    for key, series in picks['otr'].items():
+        if series: H[key] = {'s': series}
+    st = picks['storytime']
+    H['storytime'] = {'s': [{'i': x['i'], 'n': x['n'], 'a': x['a'], 'e': x['stories']} for x in st if x['stories']],
+                      'p': [{'i': x['i'], 'e': x['poems']} for x in st if x['poems']]}
+    H['gramophone'] = {'e': records(picks['gramophone'])}
+    H['tapers'] = {'s': concerts(picks['tapers'])}
+    H['jukebox'] = {'e': picks['jukebox']}
+    os.makedirs(os.path.join(ROOT, 'catalog'), exist_ok=True)
+    json.dump(H, open(os.path.join(ROOT, 'catalog', 'holiday.json'), 'w'), ensure_ascii=False, indent=1)
+    measure_list(H)
+
+
+def measure_list(H):
+    files = []
+    for key in ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh'):
+        for s in H.get(key, {}).get('s', []):
+            files += [{'pool': key, 'id': s['i'], 'f': e.split('|')[0], 'd': int(e.split('|')[1]), 't': e.split('|')[2]} for e in s['e']]
+    for kind, pool in (('s', 'stories'), ('p', 'poems')):
+        for s in H['storytime'][kind]:
+            files += [{'pool': pool, 'id': s['i'], 'f': e.split('|')[0], 'd': int(e.split('|')[1]), 't': e.split('|')[2]} for e in s['e']]
+    files += [{'pool': 'g78', 'id': e.split('|')[0], 'f': e.split('|')[1], 'd': int(e.split('|')[2]), 't': e.split('|')[4]} for e in H['gramophone']['e']]
+    for s in H['tapers']['s']:
+        files += [{'pool': 'shows', 'id': s['i'], 'f': t.split('|')[0], 'd': int(t.split('|')[1]), 't': t.split('|')[2]} for t in s['t']]
+    os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)
+    json.dump({'made': 'holiday', 'seed': 0, 'pools': {}, 'files': files}, open(os.path.join(ROOT, 'dist', 'holiday-all.json'), 'w'))
+    print(len(files), 'files to measure', flush=True)
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['--list']:  # the measuring machines: the list from catalog/holiday.json as committed
+        measure_list(json.load(open(os.path.join(ROOT, 'catalog', 'holiday.json'))))
+    else:
+        main()
