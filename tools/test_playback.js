@@ -405,7 +405,10 @@ const WHODUNIT = api.STATIONS.find((s) => s.key === 'whodunit');
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1';
 async function lockWhileLoading(browser, ua) {
   const name = 'paused while loading at lock time, restarted' + (ua ? ' · iPhone' : '');
-  const sc = { at: end(a.c), first: a.c, lead: 40, len: {} };
+  // A moment when Whodunit plays from a file through the whole stretch this check can tune it in: in a station
+  // break or a load gap it loads nothing, and the check failed when CI's moment fell in one (2 Dec).
+  const w = find(from, (c) => media(c) && c.seg.d > 60 && Array.from({ length: 51 }, (_, i) => SCH.at(WHODUNIT, end(c) - 45 + i)).every(media));
+  const sc = { at: end(w.c), first: w.c, lead: 40, len: {} };
   for (let t = sc.at - 45; t < sc.at + 5; t++) { const c = SCH.at(WHODUNIT, t); if (media(c)) sc.len[url(c.seg)] = c.seg.nd || c.seg.d; }
   sc.slow = new Set(Object.keys(sc.len)); // whatever Whodunit is playing then, program or filler, loads slowly
   const t = await open(browser, sc, { strict: true, timers: 'slow', ua });
