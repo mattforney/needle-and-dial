@@ -1,0 +1,1700 @@
+# 6925: the library
+
+## North American pirates, off the air: 3240 recordings, 2689 hours, 1151 Archive items
+
+930 stations. Most: Wolverine Radio 186 · Unidentified pirate 92 · B Side Radio 88 · Radio Free Whatever 69 · Sycko Radio 63 · Captain Morgan Shortwave 58 · Undercover Radio 57 · Thunder Chicken Radio 57 · Outhouse Radio 54 · 77LJS 52 · Radio GA GA 51 · WEAK Radio 51 · Red Mercury Labs 47 · Rave on Radio 42 · Dead Cat Radio 38 · WDOG 37 · Sternradio 34 · Renegade Radio 33 · Two Dog Radio 30 · Yeah Man Radio 30 · Radio Ronin Shortwave 29 · WTCR 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WHYP 23 · Mix Radio International 22 · Northwoods Radio 22 · MAC 20 · WBNY 17 · WPOD 17 · Turtle Head Radio 17 · Pirate Radio Boston 16 · Liquid Radio 16 · WMPR 15 · KAOS 15 · ION Radio 15 · Radio Mushroom 14 · Thinking Man Radio 14 · KIPM 13
+
+## Studio tapes (Sealord): 131 recordings, 96 hours, 1 Archive items
+
+55 stations. Most: KIPM 36 · Radio Doomsday 14 · Radio Airplane 4 · Anarchy 1 3 · KTVI 3 · Quantum State Labratory 3 · Radio Esoterica 3 · Radio Ice Cream 3 · Satan Radio 3 · The Crystal Ship 3 · Freedom 40 2 · Radio Deadman 2 · Radio Garbanzo 2 · Radio Xanax 2 · Tangerine Radio 2 · The Asylum 2 · The Free Hope Experience 2 · Up Against The Wall Radio 2 · Voice Of The Daleks 2 · WEED 2 · WREC 2 · 6YVOS 1 · Altered States Radio 1 · Amiga Computer Generated Radio 1 · Art Bell Rants 1 1 · Art Bell Rants 2 1 · Art Bell Rants 3 1 · Art Bell Rants 4 1 · Bob Dylan Radio 1 · CSIC 1 · Caribbean Sound System 1 · High Times Radio 1 · Midnite Radio 1 · NAPRS 3rd Anniv Show 1 · Pan Global Wireless 1 · RBCN 1 · RFS_Peanut_Butter_Files 1 · Radio 43 1 · Radio 69 1 · Radio Airplane Radio Doomsday 1
+
+- 6YVOS — Studio tape · Voice Of Smoke · 1994 (34 min) `shortwave-pirate-radio-studio-recordings`
+- Altered States Radio — Studio tape · Labor Day · 1995 (44 min) `shortwave-pirate-radio-studio-recordings`
+- Amiga Computer Generated Radio — Studio tape · 1st show 18 June · 1994 (38 min) `shortwave-pirate-radio-studio-recordings`
+- Anarchy 1 — Studio tape · Hemp (26 min) `shortwave-pirate-radio-studio-recordings`
+- Anarchy 1 — Studio tape · Noam Chomsky (30 min) `shortwave-pirate-radio-studio-recordings`
+- Anarchy 1 — Studio tape · Rock & Roll (29 min) `shortwave-pirate-radio-studio-recordings`
+- Art Bell Rants 1 — Studio tape (39 min) `shortwave-pirate-radio-studio-recordings`
+- Art Bell Rants 2 — Studio tape (60 min) `shortwave-pirate-radio-studio-recordings`
+- Art Bell Rants 3 — Studio tape (34 min) `shortwave-pirate-radio-studio-recordings`
+- Art Bell Rants 4 — Studio tape (43 min) `shortwave-pirate-radio-studio-recordings`
+- Bob Dylan Radio — Studio tape (22 min) `shortwave-pirate-radio-studio-recordings`
+- CSIC — Studio tape · 2nd Anniv Show · 1992 (61 min) `shortwave-pirate-radio-studio-recordings`
+- Caribbean Sound System — Studio tape (34 min) `shortwave-pirate-radio-studio-recordings`
+- Freedom 40 — Studio tape · Final Fling (45 min) `shortwave-pirate-radio-studio-recordings`
+- Freedom 40 — Studio tape (37 min) `shortwave-pirate-radio-studio-recordings`
+- High Times Radio — Studio tape · 12 show · 1994 (35 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 01 Traffic Report Obscura (72 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 02 God Illuminator Of Our Lives (70 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 03 Primordial Time Journey (56 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 04 Ramblings From The Heart Of Darkness (49 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 05 Entropy (62 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 06 Electromagnetic Madness (56 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 07 Arecibo Alpha 1 (25 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 08 Reverend Maxwell's High Frequency Church (59 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 09 The Saga Of Wally Hymen (60 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 10 The Truth (57 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 11 Strange Cargo (55 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 12 Secret Bonus Show (60 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 13 The Dead Zone (56 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 14 The War Hounds (51 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 15 Questions (53 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 16 The Hollow Earth (61 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 17 The Hollow Earth Bonus Show (52 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 18 The Adversary (Titled as Pirate Jesus) (57 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 19 The HAARP Show (Tesla) (58 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 20 He Who Shrank Part I (58 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 21 He Who Shrank Part II (44 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 22 Monsters Of The Mind (57 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 23 The Clockwork (58 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 24 He Who Evolved (59 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 25 The Accursed Galaxy (58 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 26 Pirate Jesus (57 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 27 The Twin Poles of Eternity (49 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 28 The Final Descent Into Madness (56 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 29 Alan Maxwell's Talking Mushroom (58 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 30 The Evil Show (54 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 31 The Existential Show (59 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 32 The Serpant Princess (The Legend Of Tiamat) Part I (60 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 33 The Serpant Princess (The Legend Of Tiamat) Part II (60 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 34 Nine Audio Signals From Space (64 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 35 The Seeds From Outside (54 min) `shortwave-pirate-radio-studio-recordings`
+- KIPM — Studio tape · 36 The Twin Poles of Eternity (57 min) `shortwave-pirate-radio-studio-recordings`
+- KTVI — Studio tape · 1st show Pink Floyd (43 min) `shortwave-pirate-radio-studio-recordings`
+- KTVI — Studio tape · 2nd show Sick Of The Sixties (46 min) `shortwave-pirate-radio-studio-recordings`
+- KTVI — Studio tape · 3rd show Euro-test (46 min) `shortwave-pirate-radio-studio-recordings`
+- Midnite Radio — Studio tape · 5th show (29 min) `shortwave-pirate-radio-studio-recordings`
+- NAPRS 3rd Anniv Show — Studio tape · 1995 (69 min) `shortwave-pirate-radio-studio-recordings`
+- Pan Global Wireless — Studio tape · 1st show The Sloppy Sex Episode (23 min) `shortwave-pirate-radio-studio-recordings`
+- Quantum State Labratory — Studio tape · 1st show Mind Control Experiment (44 min) `shortwave-pirate-radio-studio-recordings`
+- Quantum State Labratory — Studio tape · 2nd show (42 min) `shortwave-pirate-radio-studio-recordings`
+- Quantum State Labratory — Studio tape · 3rd show Halloween (29 min) `shortwave-pirate-radio-studio-recordings`
+- RBCN — Studio tape · 12th show CB Flynn Nov · 1995 (47 min) `shortwave-pirate-radio-studio-recordings`
+- RFS_Peanut_Butter_Files — Studio tape (60 min) `shortwave-pirate-radio-studio-recordings`
+- Radio 43 — Studio tape (41 min) `shortwave-pirate-radio-studio-recordings`
+- Radio 69 — Studio tape · 1995 (47 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Airplane — Studio tape · 1st Maiden Voyage (22 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Airplane — Studio tape · 2nd (42 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Airplane — Studio tape · Dec 25th · 1992 (44 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Airplane — Studio tape · Pirate Radio Insanity 2nd show (43 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Airplane Radio Doomsday — Studio tape · Joint Halloween  Show · 1994 (44 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Azteka — Studio tape · 16th show Nov · 1995 (39 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Deadman — Studio tape · Halloween · 1985 (43 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Deadman — Studio tape · Halloween · 1986 (43 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · 1st Anniversary Show (110 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · 1st show First Broadcast (46 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · 2nd show (44 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · 3rd show South Pacific Test (42 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · 4 Years To Life (24 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · 4th show Ross Perot (45 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · 5th show AIDS Awareness (45 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · 6th show 19 March Short Program (16 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · 7th show (45 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · 9th show Suicide (43 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · Pirate Radio Insanity Three Take A Walk One (25 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · Pirate Radio Insanity Three Take A Walk Two (44 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · RF Shock Therapy Air Play Version (45 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · RF Shock Therapy Show Extended Version (53 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Esoterica — Studio tape · 1st show · 1995 (17 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Esoterica — Studio tape · 6th show (30 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Esoterica — Studio tape · 7th show (30 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Free Uphoria — Studio tape · 5th show Oct · 1993 (46 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Garbanzo — Studio tape · 11th show Road Trip (40 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Garbanzo — Studio tape · 12th show Fun on the Farm (45 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Halloween — Studio tape · 1993 (25 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Ice Cream — Studio tape · 1st show (60 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Ice Cream — Studio tape · 2nd show (60 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Ice Cream — Studio tape · 3rd show (60 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Nonsense — Studio tape · Return from Ulisville (44 min) `shortwave-pirate-radio-studio-recordings`
+- Radio USA — Studio tape · All Shortwave Show (45 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Xanax — Studio tape · 3rd show The Dangers of Xanax (38 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Xanax — Studio tape · 4th show William Burroughs (40 min) `shortwave-pirate-radio-studio-recordings`
+- Satan Radio — Studio tape · 1st show Celtic Frost (24 min) `shortwave-pirate-radio-studio-recordings`
+- Satan Radio — Studio tape · 2nd show Slayer (20 min) `shortwave-pirate-radio-studio-recordings`
+- Satan Radio — Studio tape · 3rd show Megadeth (23 min) `shortwave-pirate-radio-studio-recordings`
+- Spam Radio — Studio tape · 4th show (47 min) `shortwave-pirate-radio-studio-recordings`
+- Tangerine Radio — Studio tape · Anti-Religion Show (36 min) `shortwave-pirate-radio-studio-recordings`
+- Tangerine Radio — Studio tape · Electronic Sheep (23 min) `shortwave-pirate-radio-studio-recordings`
+- The Asylum — Studio tape · Act 1 (35 min) `shortwave-pirate-radio-studio-recordings`
+- The Asylum — Studio tape · Act 2 (26 min) `shortwave-pirate-radio-studio-recordings`
+- The Crooked Man — Studio tape (35 min) `shortwave-pirate-radio-studio-recordings`
+- The Crystal Ship — Studio tape · Part 3 · 2011 (18 min) `shortwave-pirate-radio-studio-recordings`
+- The Crystal Ship — Studio tape · Part 4 · 2011 (19 min) `shortwave-pirate-radio-studio-recordings`
+- The Crystal Ship — Studio tape · Relay Show 1a (62 min) `shortwave-pirate-radio-studio-recordings`
+- The Free Hope Experience — Studio tape · 1st show (24 min) `shortwave-pirate-radio-studio-recordings`
+- The Free Hope Experience — Studio tape · 2nd show (28 min) `shortwave-pirate-radio-studio-recordings`
+- Up Against The Wall Radio — Studio tape · Christmas show  Part 1 · 1995 (42 min) `shortwave-pirate-radio-studio-recordings`
+- Up Against The Wall Radio — Studio tape · Thanksgiving · 1994 (30 min) `shortwave-pirate-radio-studio-recordings`
+- Up Against the Wall Radio — Studio tape · 17th show The Blues Show Part 1 (42 min) `shortwave-pirate-radio-studio-recordings`
+- Voice Of The Daleks — Studio tape · 1st show (38 min) `shortwave-pirate-radio-studio-recordings`
+- Voice Of The Daleks — Studio tape · 2nd show (41 min) `shortwave-pirate-radio-studio-recordings`
+- Voice Of The Dead — Studio tape (28 min) `shortwave-pirate-radio-studio-recordings`
+- Voice Of The Runaway Maharishi — Studio tape · 1993 (44 min) `shortwave-pirate-radio-studio-recordings`
+- Voice of Hell — Studio tape (36 min) `shortwave-pirate-radio-studio-recordings`
+- Voice of the Real World — Studio tape (25 min) `shortwave-pirate-radio-studio-recordings`
+- WEAK — Studio tape · 2011 (30 min) `shortwave-pirate-radio-studio-recordings`
+- WEED — Studio tape · All Good Children Are Starving In Somalia (61 min) `shortwave-pirate-radio-studio-recordings`
+- WEED — Studio tape · All Good People Are Asleep & Dreaming · 1993 (62 min) `shortwave-pirate-radio-studio-recordings`
+- WKND — Studio tape · Dec · 1995 (48 min) `shortwave-pirate-radio-studio-recordings`
+- WRDM — Studio tape (23 min) `shortwave-pirate-radio-studio-recordings`
+- WREC — Studio tape · 11th show · 1994 (53 min) `shortwave-pirate-radio-studio-recordings`
+- WREC — Studio tape · 5th show · 1994 (25 min) `shortwave-pirate-radio-studio-recordings`
+
+## 1960s British offshore stations: 186 recordings, 196 hours, 153 Archive items
+
+17 stations. Most: Radio London 51 · Radio Caroline 32 · Radio 390 21 · Radio Caroline South 16 · Swinging Radio England 15 · Radio Caroline North 11 · Radio 270 7 · Radio Atlanta 7 · Radio City 6 · Radio Caroline International 5 · Britain Radio 3 · Radio Scotland 3 · Radio Sutch 2 · Radio 355 2 · KING Radio 2 · Radio Essex 2 · Radio Invicta 1
+
+- Radio London — 18 Jul 1967 · John Peel Perfumed Garden (99 min) `003-john-peel-perfumed-garden-radio-london-18.07.67-11.22.23`
+- Radio London — 11 Aug 1967 · John Peel Show (39 min) `006-john-peel-show-radio-london-11-08-67`
+- Radio London — 16 Jul 1967 · John Peel Perfumed Garden (77 min) `01-john-peel-perfumed-garden-radio-london-16.07.67`
+- Radio London — 6 Aug 1967 · John Peel Perfumed Garden (121 min) `03-john-peel-perfumed-garden-radio-london-06-08-67`
+- Radio London — 30 Jun 1966 · Kenny Everett (24 min) `03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club`
+- Radio London — 3 Jul 1966 · Kenny Everett (61 min) `03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club`
+- Radio London — 2 Sep 1965 · Kenny And Cash (61 min) `03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club`
+- Radio London — Jul 1965 · Kenny And Cash (47 min) `03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club`
+- Radio London — 4 Feb 1967 · Kenny Everett (32 min) `03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club`
+- Radio London — 4 Feb 1967 · Kenny Everett (29 min) `03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club`
+- Radio London — 4 Feb 1967 · Kenny Everett (30 min) `03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club`
+- Radio London — 12 Apr 1966 · Top Deck with Kenny Everett (15 min) `03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club`
+- Radio London — 15 Mar 1967 · Kenny Everett (23 min) `03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club`
+- Radio London — 19 Mar 1967 · Kenny Everett (31 min) `03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club`
+- Radio London — 2 Sep 1965 · to . Kenny Cash LiveAtTheMarqeeClub (61 min) `03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club`
+- Radio London — 4 Feb 1967 · to . Kenny Everett (30 min) `03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club`
+- Radio Caroline — 1968 · Johnnie Walker Show (41 min) `04-johnnie-walker-show-radio-caroline-1968`
+- Radio London — 14 Aug 1967 · Final Perfumed Garden (73 min) `06.1-london-final-perfumed-garden-14-08-67-part-1`
+- Radio London — 14 Aug 1967 · Final Perfumed Garden (74 min) `06.2-london-final-perfumed-garden-14-08-67-part-2`
+- Radio London — 14 Aug 1967 · Final Perfumed Garden (72 min) `06.3-london-final-perfumed-garden-14-08-67-part-3`
+- Radio London — 14 Aug 1967 · Final Perfumed Garden (47 min) `06.5-london-final-perfumed-garden-14-08-67-part-5`
+- Radio London — 24 Dec 1964 · Earl Richmond (20 min) `07-earl-richmond-radio-london-24-12-64`
+- Radio 270 — 1967 · Vince ' Rusty' Allen (88 min) `08.1-vince-rusty-allen-radio-270-1967-part-1`
+- Radio 270 — 1967 · Vince ' Rusty' Allen (87 min) `08.2-vince-rusty-allen-radio-270-1967-part-2`
+- Britain Radio — 6 Nov 1966 · Ron O' Quinn, Johnnie Walker (46 min) `09-ron-o-quinn-johnnie-walker-britain-radio-06-11-66`
+- Radio Sutch — 1964 · Screaming Lord (67 min) `10-radio-sutch-screaming-lord-sutch-1964`
+- Radio Caroline North — 1964 · Sailing To The IOM Tom Lodge Late Late Show (80 min) `11-caroline-north-sailing-to-the-iom-tom-lodge-late-late-show-1964`
+- Radio Atlanta — 13 May 1964 · Bob Scott (61 min) `12-r-atlanta-1964-05-13-wed-bob-scott`
+- Radio Scotland — 14 Aug 1967 · Tony Allan & Mark West Last Live Show (52 min) `14-r-scotland-1967-08-14-mon-2100-2150-tony-allan-mark-west-last-live-show`
+- Swinging Radio England — 15 Oct 1966 · Johnnie Walker Last Show (67 min) `15-1966-10-15-sat-0113-0220-swinging-r-england-227m-johnnie-walker-last-show`
+- Radio Caroline South — 6 Aug 1967 · Close (87 min) `16-radio-355-close-big-l-caroline-south-tune-around-1967-08-06`
+- Radio London — 2 Aug 1966 · Kenny Everett (112 min) `17-1966-08-02-r-london-266m-kenny-everett`
+- Radio London — 1964 · with Kenny Everett (30 min) `1964-00-00-aircheck-pirate-radio-offshore-radio-londonwith-kenny-everett-1964-1967`
+- Radio London — 25 Jun 1966 · Dave Dennis (131 min) `1966-06-25-big-l-dave-dennis-12.00-15.00-1966-06-25`
+- Radio London — 4 Feb 1967 · Kenny Everett (27 min) `1967-02-04-radio-london-uk-pirate-kenny-everett-u-1`
+- Radio London — 14 Aug 1967 · The Closing (17 min) `1967-08-14-aircheck-pirate-radio-offshore-radio-london-shutdown-14-08-1967`
+- Radio Caroline — 25 Dec 1966 · Christmas Day on pt1 (142 min) `25.12.66-mike-a-and-dlt-part-1`
+- Radio Caroline — 1966 · Christmas Day (168 min) `25.12.66-mike-a-and-dlt-part-2`
+- Radio 270 — 3 Aug 1966 · Peter Bowman (59 min) `270-1966-08-03-1018-1117-peter-bowman`
+- Radio 270 — 14 Aug 1967 · Ross Randel Rusty Allen Final (169 min) `270-1967-08-14-2100-0000-169min-ross-randel-rusty-allen-final`
+- Radio 270 — 25 Jun 1967 · 78min Bob Snyder Mike Hayes Paul Burnett Stormy Weather Larg (78 min) `270-25-06-1967-78min-bob-snyder-mike-hayes-paul-burnett-stormy-weather-large-parts`
+- Radio 270 — 9 Jan 1967 · Dave Sinclair David Sinclair (62 min) `270-dave-sinclair-19670109-r-270-david-sinclair-00.00-01.00`
+- Radio 355 — 29 Jul 1967 · Tony Manson Request And Coffee (81 min) `355-29-07-1967-0957-1117-tony-manson-request-and-coffee`
+- Radio Invicta — 5 Jan 1965 · Bruce Holland Noon Show (120 min) `36-1965-01-05-tue-1200-1400-r-invicta-306m-bruce-holland-noon-show-44k`
+- Radio London — 2 Sep 1965 · Kenny & Cash Extracts From Live At The Marquee Club (63 min) `37-1965-09-02-thu-1705-1806-r-london-266m-kenny-cash-feat.-extracts-from-live-at-the-marquee-club`
+- Radio 390 — Jun 1967 · Lee Gilbert Melody Faire Edward Cole Stateside Special Lee G (45 min) `390-00-06-1967-1500-1545-lee-gilbert-melody-faire-edward-cole-stateside-special-`
+- Radio 390 — Jun 1967 · Unknown Edward Cole Stephen West Spotlight Masters Of Organ  (38 min) `390-00061967-0900-0937-unknown-edward-cole-stephen-west-spotlight-masters-of-org`
+- Radio 390 — 3 Jun 1967 · David Sin Clair From Me To You (61 min) `390-03-06-1967-1300-1400-david-sin-clair-from-me-to-you`
+- Radio 390 — 3 Jun 1967 · Lee Gilbert-Jonathan Hall Dinner At8-Continental (53 min) `390-03061967-2138-2247-edward-cole-saturday-night-at-9`
+- Radio 390 — 3 Jun 1967 · Edward Cole Saturday Night (27 min) `390-03061967-2138-2247-edward-cole-saturday-night-at-9`
+- Radio 390 — 3 Jun 1967 · Edward Cole Saturday Night (70 min) `390-03061967-2138-2247-edward-cole-saturday-night-at-9`
+- Radio 390 — 4 Jun 1967 · Christopher Clarke Melody Fair (62 min) `390-04-06-1967-1415-1515-christopher-clarke-melody-fair`
+- Radio 390 — 11 Jun 1967 · David Sinclair Swing Session Tommy Dorsey Special (27 min) `390-11-06-1967-1630-1700-david-sinclair-swing-session-tommy-dorsey-special-studio`
+- Radio 390 — 12 Jun 1966 · Gary Courtney Jim Reeves Show (30 min) `390-12-06-1966-1233-1259-gary-courtney-jim-reeves-show`
+- Radio 390 — Sep 1967 · Christopher Clarke, Mury Simone (62 min) `390-13-06-1967-0900-1000-christopher-clarke-mury-simone`
+- Radio 390 — 14 Jun 1967 · David Sinclair Swing Session (28 min) `390-14-06-1967-1630-1730-david-sinclair-swing-session`
+- Radio 390 — 16 Jul 1967 · David Sinclair Swing Session (30 min) `390-16-07-1967-1630-1700-david-sinclair-swing-session-studio`
+- Radio 390 — 17 Jun 1967 · David Sinclair Memory Lane (28 min) `390-17-06-1967-1600-1630-david-sinclair-memory-lane`
+- Radio 390 — 27 Jun 1967 · David Sinclair Serenade (64 min) `390-1967-06-27-tue-2057-2201-r-390-david-sinclair-serenade`
+- Radio 390 — 28 Jun 1967 · David Sinclair Lunchbreak (63 min) `390-1967-06-28-wed-1159-1302-r-390-david-sinclair-lunchbreak`
+- Radio 390 — 28 Jul 1967 · LGilbert ECole GGill Last Broadcasting (97 min) `390-19670728-1530-1708-lgilbert-ecole-ggill-last-broadcasting`
+- Radio 390 — 27 Jun 1967 · Edward Cole My Kind Of Music Guest Lew Stone (30 min) `390-27-06-1967-1600-1630-edward-cole-my-kind-of-music-guest-lew-stone`
+- Radio 390 — 28 Jun 1967 · David Sinclair Lunchbreak (64 min) `390-28-06-1967-1159-1202-david-sinclair-lunchbreak`
+- Radio 390 — 29 Jul 1967 · David Sinclair Swing Session (30 min) `390-29071967-david-sinclair-1630-1700-swing-session-niet-uitgezondenstudio`
+- Radio 390 — 30 Jul 1967 · David Sinclair Swing Session (31 min) `390-30-07-1967-david-sinclair-1630-1700-swing-session-niet-uitgezondenstudio`
+- Radio 390 — 1967 (124 min) `390_20240203`
+- Radio Caroline South — 28 Aug 1966 · Emperor Rosko (87 min) `45-emperor-rosko-1966-08-28-sun-0825-0853-1966-12-17-sat-0010-0110-r-caroline-south-259m`
+- KING Radio — Apr 1965 · Xxx Bruce Holland All That Jazz (61 min) `46.1-1965-04-00-xxx-1200-1300-king-r-236m-bruce-holland-all-that-jazz`
+- KING Radio — Aug 1965 · Xxx Roger Gomez Lucky Numbers (62 min) `46.2-1965-08-00-xxx-1530-1630-king-r-236m-roger-gomez-lucky-numbers-studio`
+- Radio Caroline South — 14 Aug 1967 · Johnnie Walker (87 min) `52.1-1967-08-14-mon-r-caroline-south-johnnie-walker`
+- Radio Caroline South — 14 Aug 1967 · Johnnie Walker (97 min) `52.2-1967-08-14-mon-r-caroline-south-johnnie-walker`
+- Radio Caroline — 29 Mar 1964 · Chris Moore & Simon Dee (79 min) `53-1964-03-29-sun-1630-1800-r-caroline-199m-chris-moore-simon-dee-some-edits`
+- Radio Caroline — 5 Apr 1964 · Carl Conway (53 min) `54-1964-04-05-sun-1100-1200-r-caroline-199m-carl-conway`
+- Radio Caroline — 11 Apr 1964 · Christopher Moore Big Line Up (48 min) `55-1964-04-11-sat-1640-1740-r-caroline-199m-christopher-moore-big-line-up-gaps`
+- Radio London — 12 Feb 1967 · Tony Blackburn Fab 40 (46 min) `56.1-1967-02-12-sun-1100-1200-r-london-tony-blackburn-fab-40`
+- Radio London — 12 Feb 1967 · Tony Blackburn Fab 40 (63 min) `56.2-1967-02-12-sun-1200-1300-r-london-tony-blackburn-fab-40`
+- Radio London — 12 Feb 1967 · Tony Blackburn Fab 40 (67 min) `56.3-1967-02-12-sun-1300-1400-r-london-tony-blackburn-fab-40-reconstruction`
+- Radio London — 6 Aug 1967 · Tommy Vance The Final Fab 40 (58 min) `57.1-1967-08-06-sun-1200-1300-r-london-266m-tommy-vance-the-final-fab-40-remastered`
+- Radio London — 6 Aug 1967 · Tommy Vance The Final Fab 40 (64 min) `57.2-1967-08-06-sun-1300-1400-r-london-266m-tommy-vance-the-final-fab-40-remastered`
+- Radio London — 6 Aug 1967 · Tommy Vance The Final Fab 40 (84 min) `57.3-1967-08-06-sun-1400-1500-r-london-266m-tommy-vance-the-final-fab-40-remastered`
+- Radio London — 14 Aug 1967 · Chuck Blair (61 min) `58.1-1967-08-14-mon-0600-0700-r-london-266m-chuck-blair-remastered`
+- Radio London — 14 Aug 1967 · Chuck Blair (62 min) `58.2-1967-08-14-mon-0700-0800-r-london-266m-chuck-blair-remastered`
+- Radio London — 14 Aug 1967 · Chuck Blair (57 min) `58.3-1967-08-14-mon-0800-0900-r-london-266m-chuck-blair-remastered`
+- Swinging Radio England — 19 Jun 1966 · Larry Dean Lunchtime Show (61 min) `63-1966-06-19-sun-1230-1330-swinging-radio-england-larry-dean-lunchtime-show`
+- Swinging Radio England — 8 Aug 1966 · Gary Stevens (61 min) `64-1966-08-08-mon-1700-1800-swinging-r-england-227m-gary-stevens`
+- Swinging Radio England — 13 Oct 1966 · Roger Day (68 min) `65-1966-10-13-thu-1935-2040-swinging-r-england-227m-roger-day-ed-moreno-news`
+- Radio Atlanta — 13 May 1964 · Johnny Jackson (59 min) `79-1964-05-13-wed-1900-2000-r-atlanta-200m-johnny-jackson`
+- Radio 270 — 9 Aug 1967 · Roger Keene (84 min) `81-1967-08-09-wed-2200-2317-r-270-roger-keene`
+- Radio City — 8 Mar 1965 · Chris Cross By Show Edition (54 min) `83-1965-11-early-1700-1755-r-city-299m-chris-cross-5-by-4-show-200th-edition`
+- Radio City — 8 Feb 1967 · Final Hour With All DJ's (61 min) `84-1967-02-08-wed-2300-2400-r-city-299m-final-hour-with-all-djs`
+- Radio Caroline South — 13 Dec 1967 · Andy Archer (153 min) `aa-13.12.67`
+- Radio Caroline South — 14 Dec 1967 (103 min) `aa-14.12.67`
+- Radio Caroline — 24 Dec 1967 · Christmas (71 min) `aa-22-and-24.12.67`
+- Radio Caroline — 25 Dec 1967 · Christmas (70 min) `aa-25.12.67`
+- Radio Atlanta — Jun 1964 · Tony Withers Mike Raven (66 min) `atlanta-1964-06-00-1700-1820-66min-tony-withers-mike-raven`
+- Radio Atlanta — May 1964 · Test tx (136 min) `atlanta-test-tx`
+- Radio Atlanta — 1964 (124 min) `atlanta-thur`
+- Radio Atlanta — 20 May 1964 (122 min) `atlanta-wed`
+- Radio Atlanta — 25 May 1964 (126 min) `atlanta-whit-monday`
+- Britain Radio — 1966 · 18Min Johnny Dark Roger Day (18 min) `britain-00-06-1966-18min-johnny-dark-roger-day`
+- Radio 355 — 11 Jun 1966 · Test On Mtr (43 min) `britain-00-06-1966-18min-johnny-dark-roger-day`
+- Britain Radio — 29 Jul 1966 · Graham Gill Greg Warden (59 min) `britain-1966-07-29-0810-0911-graham-gill-greg-warden`
+- Swinging Radio England — 13 Jul 1966 · Jerry Smithwick (18 min) `britain-radio-england-1966-07-13-1449-1505-jerry-smithwick`
+- Radio Caroline — 1966 · Johnny Walker (43 min) `car-122-johnny-walker-1966-eap-production`
+- Radio Caroline — 5 Jul 1964 · Tom Lodge Sailing Along Channel (45 min) `car-123-a-tom-lodge-5.7.64-sailing-along-channel`
+- Radio Caroline — 4 Jan 1968 · Steve Merike (29 min) `car-44-b-steve-merike-4.1.68`
+- Radio Caroline — 2 Jan 1968 · Andy Archer (58 min) `car-45-a-andy-archer-2.1.68`
+- Radio Caroline — 21 Dec 1967 · Steve Merike (31 min) `car-45-b-steve-merike-21.12.67`
+- Radio Caroline — 1967 · Xmas Andy Archer (93 min) `car-59-xmas-1967-andy-archer`
+- Radio Caroline — 15 Mar 1967 · Ian Macrae (25 min) `car-76-c-ian-macrae-15.3.67`
+- Radio Caroline — Apr 1964 · Simon Dee & Carl Conway (58 min) `caroline-00-04-1964-1044-1144-simon-dee-carl-conway`
+- Radio Caroline International — 3 Sep 1967 · Johnnie Walker Roger Day Robbie Dale Show (58 min) `caroline-international-01-10-1967-0903-1000-johnnie-walker-roger-day-robbie-dale-show`
+- Radio Caroline International — 4 Nov 1967 · Robbie Dale (28 min) `caroline-international-25-11-1967-1100-1225-glenn-adams-carl-mitchel`
+- Radio Caroline International — 5 Nov 1967 · Bud Ballou-Robbie Dale (42 min) `caroline-international-25-11-1967-1100-1225-glenn-adams-carl-mitchel`
+- Radio Caroline International — 25 Nov 1967 · Glenn Adams-Carl Mitchel (80 min) `caroline-international-25-11-1967-1100-1225-glenn-adams-carl-mitchel`
+- Radio Caroline North — 30 Jun 1965 · Bob Stewart Club Request (62 min) `caroline-north-1965-06-30-1800-1900-bob-stewart-club-request`
+- Radio Caroline North — 12 Jul 1965 · Jim Murphy Midnight Surf Party (57 min) `caroline-north-1965-07-12-0100-0200-jim-murphy-midnight-surf-party`
+- Radio Caroline North — 12 Jul 1965 · Jim Murphy Midnight Surf Party (61 min) `caroline-north-1965-07-12-0100-0200-jim-murphy-midnight-surf-party`
+- Radio Caroline North — 12 Jul 1965 · Tom Lodge (58 min) `caroline-north-1965-07-12-0800-0858-tom-lodge`
+- Radio Caroline North — 14 Jul 1965 · Mike Ahern (45 min) `caroline-north-1965-07-14-1015-1100-mike-ahern`
+- Radio Caroline South — Nov 1965 · Tony Blackburn (57 min) `caroline-north-1965-11-00-1600-1700-tony-blackburn`
+- Radio Caroline North — 14 Jul 1966 · Don Allen Graham Webb (62 min) `caroline-north-1966-07-14-1803-1908-don-allen-graham-webb`
+- Radio Caroline North — 17 Sep 1966 · Graham Webb Countdown Of Sound (91 min) `caroline-north-1966-09-17-1200-1330-graham-webb-countdown-of-sound`
+- Radio Caroline North — 6 Nov 1966 · Jerry Leighton & Don Allen (94 min) `caroline-north-1966-11-06-0857-1030-jerry-leighton-don-allen`
+- Radio Caroline South — May 1965 · Keith Skues (22 min) `caroline-south-1965-05-00-1617-1639-keith-skues`
+- Radio Caroline South — 13 Jul 1966 · Emperor Rosko (16 min) `caroline-south-1966-07-13-1605-1625-emperor-rosko`
+- Radio Caroline South — 16 Jul 1966 · Emperor Rosko (103 min) `caroline-south-19660716-1620-1800-emperor-rosko`
+- Radio Caroline South — 22 Jul 1966 · Emperor Rosko (103 min) `caroline-south-19660722-1617-1800-emperor-rosko`
+- Radio Caroline South — 12 Jun 1967 · Ian Mac Rae Sit In For Steve Young (89 min) `caroline-south-1967-06-12-0110-0240-ian-mac-rae-sit-in-for-steve-young`
+- Radio Caroline South — 13 Jul 1967 · Rick Dane Lucky Birthday Bonanza (32 min) `caroline-south-1967-07-13-1630-1700-rick-dane-lucky-birthday-bonanza`
+- Radio Caroline South — 2 Aug 1967 · Tom Edwards (85 min) `caroline-south-1967-08-02-1323-1500-tom-edwards`
+- Radio Caroline South — 20 Oct 1967 · Robbie Dale (60 min) `caroline-south-29-07-1967-1020-1120-robbie-dale`
+- Radio City — 19 Jun 1966 · Ian Macrae (16 min) `city-19-06-1966-16-min-ian-macrae`
+- Radio City — 31 Aug 1965 · Johnny Flux & Alexander Dee Afternoon Spot (60 min) `city-1965-08-31-1258-1400-johnny-flux-alexander-dee-afternoon-spot`
+- Radio City — Oct 1965 · Chris Cross Basildon Request Show (66 min) `city-1965-10-00-65-min-chris-clark-basildon-request-show`
+- Swinging Radio England — 10 Jul 1966 · Larry Dean Jerry Smithwick (75 min) `england-10-07-1966-1340-1449-larry-dean-jerry-smithwick`
+- Swinging Radio England — 5 Oct 1966 · GaryStevens (60 min) `england-19661005-1700-1800-gary-stevens`
+- Swinging Radio England — 15 Oct 1966 · GaryStevens (57 min) `england-19661005-1700-1800-gary-stevens`
+- Swinging Radio England — 27 Oct 1966 · GaryStevens (55 min) `england-19661005-1700-1800-gary-stevens`
+- Radio Essex — 11 Aug 1966 · David Sinclair Big Band Show (60 min) `essex-11081966-david-sinclair-1800-1900-big-band-showstudio_202608`
+- Radio Essex — Aug 1966 · Guy Hamilton (55 min) `essex-1966-08-00-1900-2000-guy-hamilton`
+- Radio Caroline — 13 Dec 1965 · Spector121365 (23 min) `jack-spector-on-radio-caroline-1965-and-1966`
+- Radio Caroline — Jan 1966 · Spector0166 (53 min) `jack-spector-on-radio-caroline-1965-and-1966`
+- Radio Caroline — 10 Feb 1966 · Jack Spector (55 min) `jack-spector-on-radio-caroline-1965-and-1966`
+- Radio Caroline — 15 Feb 1966 · Jack Spector with Bryan Vaughan from NYC (60 min) `jack-spector-on-radio-caroline-1965-and-1966`
+- Radio Caroline — 3 Jun 1966 · Spector060366 (58 min) `jack-spector-on-radio-caroline-1965-and-1966`
+- Radio Caroline — 8 Jun 1966 · Jack Spector (35 min) `jack-spector-on-radio-caroline-1965-and-1966`
+- Radio Caroline — 10 Jun 1966 · Jack Spector (59 min) `jack-spector-on-radio-caroline-1965-and-1966`
+- Radio Caroline — 15 Jun 1966 · Spector061566 (60 min) `jack-spector-on-radio-caroline-1965-and-1966`
+- Radio London — 1969 · Star-Spangled Banner (16 min) `jimi-hendrix-1969-royal-albert-hall-london-q-102`
+- Radio London — 1967 · John Peel Perfumed Garden (109 min) `john-peel-radio-london-final-show-aug.-1967`
+- Radio London — 1967 · John Peel Perfumed Garden (110 min) `john-peel-radio-london-final-show-aug.-1967`
+- Radio London — 1967 · John Peel Perfumed Garden (112 min) `john-peel-radio-london-final-show-aug.-1967`
+- Radio London — 1967 · John Peel Perfumed Garden (74 min) `london-16-07-1967-0014-0128-john-peel-perfumed-garden`
+- Radio London — 16 Jul 1967 · Chuck Blair Fab 40 (114 min) `london-1967-07-16-1200-1354-chuck-blair-fab-40-restore-version`
+- Radio London — 14 Aug 1967 · Chuckblair Hisfinalshow (145 min) `london-19670814-1015-1500-pete-drummond-ed-stewart-jim-peeters-finalhours`
+- Radio Caroline — 14 Aug 1967 · Robbiedale Rossbrown Mixdivbronnen (69 min) `london-19670814-1015-1500-pete-drummond-ed-stewart-jim-peeters-finalhours`
+- Radio London — 19 Jul 1967 · PERFUMED GARDEN Plus extracts (114 min) `perfumed-garden-19.7.67-plus-2`
+- Radio London — 22 Jul 1967 · Perfumed Garden (96 min) `perfumed-garden-22-jul-67`
+- Radio London — 12 Jul 1967 · Perfumed Garden (86 min) `pg-12-july`
+- Radio London — 14 Jul 1967 · Perfumed Garden (50 min) `pg-14-july`
+- Radio London — 16 Jul 1967 · Perfumed Garden (77 min) `pg-16-july`
+- Radio London — 18 Jul 1967 · Perfumed Garden (101 min) `pg-18-july`
+- Radio Caroline — 1966 · and Various DeeJays (59 min) `radio-caroline-1966-and-1967-various-dee-jays`
+- Radio Caroline — 1964 · MOR Carl Conway (16 min) `radio-caroline-1966-and-1967-various-dee-jays`
+- Radio Caroline — 1966 · Tony Blackbrn (60 min) `radio-caroline-1966-tony-blackburn-unscoped-copy`
+- Radio Caroline — 1966 · Tony Blackburn (30 min) `radio-caroline-1966-tony-blackburn-unscoped-copy`
+- Radio Caroline — 24 May 1964 (46 min) `radio-caroline-5-24-64`
+- Radio Caroline North — 13 Aug 1967 · Tony Prince Final Show (30 min) `radio-caroline-north-tony-prince-8-13-67-final-show`
+- Radio Caroline North — 13 Aug 1967 · Keith Hampshire (30 min) `radio-caroline-north-tony-prince-8-13-67-final-show`
+- Radio London — 22 Jul 1967 · Ed Stewart (19 min) `radio-london-7-22-67-ed-stewart-unscoped`
+- Radio London — 4 Aug 1967 · Paul Kaye (36 min) `rni-257-b-paul-kaye-on-radio-london-4.8.67`
+- Radio Caroline International — 14 Aug 1967 · Into Illegality (22 min) `rni-266-b-caroline-into-illegality-14.8.67`
+- Radio City — 11 Aug 1966 (16 min) `rni-68-b-radio-city-11.8.66`
+- Radio Scotland — 8 Aug 1967 · Richard Park (62 min) `scotland-1967-08-08-1226-1327-richard-park`
+- Radio Scotland — 1967 · A Sound Memorial (29 min) `scotland-1986-01-20-1200-1300-tony-meehan-radio-scotland-story`
+- Swinging Radio England — 24 Aug 1966 · Gary Stevens (58 min) `sre-14.8.66`
+- Swinging Radio England — 15 Oct 1966 · Gary Stevens (59 min) `sre-15.10.66`
+- Swinging Radio England — 27 Oct 1966 · Gary Stevens (56 min) `sre-27.10.66`
+- Swinging Radio England — 5 Oct 1966 · Gary Stevens (61 min) `sre-5.10.66`
+- Swinging Radio England — 5 Sep 1966 · Gary Stevens (58 min) `sre-5.9.66`
+- Swinging Radio England — 8 Sep 1966 · Gary Stevens SRE (57 min) `sre-8.9.66`
+- Radio Caroline South — 25 Feb 1967 (161 min) `steve-young-25.2.67`
+- Radio Sutch — 23 Aug 1964 · Screaming Lord (69 min) `sutch-23-08-1964-screaming-lord-sutch`
+- Radio Caroline — 1965 · Tony Blackburn (48 min) `tony-blackburn-1965-radio-caroline-uk`
+- Radio Caroline — 1965 · TONY BLACKBURN 60s (54 min) `tony-blackburn-1965-radio-caroline-uk`
+
+## Numbers stations: 306 recordings, 13.1 hours
+
+- `2002-10-12SpanishNumbersStation5880Khz0521Utc`: 1, Spanish Language Numbers Station
+- `2006OffAirPirates`: 4, Numbers (3), Brother Stair Numbers
+- `201302031816zUVB76AM`: 1, UVB-76, “The Buzzer”
+- `20220920-t-142759-z-4625000-am`: 1, UVB-76, “The Buzzer”
+- `3756.0khz-the-pip-2022220-voice-message`: 1, “The Pip”
+- `AUDIO10112KHzUSBNumbersStation14Feb20191404UTC`: 1, AUDIO
+- `BuzzerMorse6102010`: 1, UVB-76, “The Buzzer”
+- `CanklecatsShortwavePirateRadioCollection`: 1, Numbers
+- `E062130z200520115731KhzUSB`: 5, E06, “English Man” (5)
+- `EnglishManShortwaveNumbersStation27May2012`: 1, E07, “English Man”
+- `GermanNumberStation`: 1, German Number Station
+- `HM0111.530014MHz31Dec151730Z`: 1, HM01, Cuba
+- `HM0111.530033MHz`: 1, HM01, Cuba
+- `Httparchive.orgdetailsShortwavePirateRadioCont2`: 1, Hawaiian Numbers Station
+- `MDZhB`: 1, UVB-76, “The Buzzer”
+- `NumberStationE07942kHz28Dec20141646UTC`: 1, E07, “English Man”
+- `NumbersStation--6949Khz`: 1, Numbers Station
+- `Pirate_Radio_Recordings_2007`: 2, BRO (2)
+- `S06s202009156464`: 1, S06s, “Russian Lady”
+- `S06s202009157242`: 1, S06s, “Russian Lady”
+- `ShortwavePirateRadioCont`: 1, Brother Stair Numbers Station
+- `TheLincolnshirePoacher`: 1, “The Lincolnshire Poacher”
+- `UVB76TheBuzzerBreakdown25July2016`: 1, UVB-76, “The Buzzer”
+- `UVB76TheBuzzerWebsdrRecordingSt`: 1, UVB-76, “The Buzzer”
+- `UVB76activity`: 79, UVB-76, “The Buzzer” (79)
+- `V2aAttencion96135855KHzV2`: 2, V02a, “Atención” (2)
+- `cuban-numbers-station-and-sw-fax.-2019-07-24-t-09-03-00-z-9240.0k-hz`: 1, HM01, Cuba
+- `e0720231`: 1, E07, “English Man”
+- `e25_9450_1315_1320_20110428`: 1, E25
+- `e25_9450_1316_1319_20110618`: 1, E25
+- `e25_9450_1345_1350_20110427`: 1, E25
+- `e25_9450_1345_1350_20110521`: 1, E25
+- `first-swedish-rhapsody`: 1, “The Swedish Rhapsody”
+- `g-11-strich-6433khz-22-nov-2013-1325-utc`: 1, G11, “Strich”
+- `hawaiian-numbers-station-6950-usb-1829.06-utc-1-sep-2025-k-1-vl`: 1, “Hawaiian Numbers”
+- `hawaiian-numbers-station-6950-usb-1909.41-utc-29-oct-2023-ab-1-kw`: 1, “Hawaiian Numbers”
+- `ird059`: 150, M3 (6), Phonetic alphabet NATO (4), High pitch polytone (4), 5 dashes (3), English man (3), Counting control (2), English lady 00000 ending (2), NNN english (2), YT (2), German lady (2), Russian man (2), Cherta (2)
+- `jammer-vs-the-buzzer-4625-usb-2126.55-utc-12-mar-2023-g-4-szm`: 1, UVB-76, “The Buzzer”
+- `jan292020e07`: 1, E07, “English Man”
+- `m12_dec_21_2020`: 1, M12
+- `m22numberstationjan22`: 1, M12
+- `output_202611`: 1, UVB-76, “The Buzzer”
+- `radio4all-49488`: 1, Taiwan
+- `radio4all-50140`: 1, Taiwan military
+- `radio4all-54589`: 1, PCJ Media - PCJ Media - Odd Number Station Recorded Sept 25, 11
+- `s-11a-cherta-6433khz-13-nov-2013-1020-utc`: 1, S11a, “Cherta”
+- `s06s-13565khz-14nov13-0910utc`: 1, S06s, “Russian Lady”
+- `s06s-2020-01-21`: 1, S06s, “Russian Lady”
+- `shortwave-numbers-stations`: 3, E11 Oblique Polish Intelligence Services, M12-Morse Code - Russian Numbers Station - 220915, US Air Force - High Frequency Global Communications System - Offutt AFB Nebraska
+- `spanish-numbers-station-hm-01.-sat.-2023-01-28-t-23-06-07-z-11635.0k-hz`: 1, HM01, Cuba
+- `unid-7.31-mhz-28-may-2025-2040-utc`: 1, UVB-76, “The Buzzer”
+- `uvb-76-rc48`: 1, UVB-76, “The Buzzer”
+- `uvb76`: 8, UVB-76, “The Buzzer” (8)
+- `v-32-farsi-numbers-station-94.159.134.215-2026-03-13-t-02-26-57-z-7841.90-usb`: 3, V32, Farsi (3)
+- `vc-01-chinese-robot-4978-usb-1549-utc-11-jan-2023`: 1, VC01, “Chinese Robot”
+- `websdr-recording-start-2026-07-09-t-19-00-56-z-7600.0k-hz-oblique-number-station`: 1, E11, “Oblique”
+- `xbp_sep1_1940`: 1, XPB
+- `xing-xing-guangbo-diantai-ve-3hls.proxy.kiwisdr.com-2026-03-16-t-23-58-26-z-19052.00-usb`: 1, V13, Star Star Broadcasting
+- `xpb_sep1`: 1, XPB
+
+## Other signals: 232 recordings, 11.9 hours
+
+- `11435kHzoddity`: 1, Odd Sound on HM01's Frequency Post HM01
+- `2006OffAirPirates`: 2, WBNY (2)
+- `2008offairpiraterecordings`: 2, CW (2)
+- `6930-usb-jammer-0310ish-utc-27-aug-2023`: 1, Jammer
+- `Httparchive.orgdetailsShortwavePirateRadioCont2`: 1, NRUI
+- `Pirate_Radio_Recordings_2007`: 1, WBMR
+- `ShortwaveOddsSodsTransmissions`: 110, UNID (24), UNID CW (20), UNID Data (8), Unidentified (3), Fisherman (3), 4 Square Antenna Test (2), Beacon (2), Fishermen (2), UNID Beacon (2), UNID Sstv (2), 11 Meter Madness, 20 Meter Madness
+- `ShortwaveOddsSodsTransmissions2`: 43, UNID (22), Echo of Hope (3), 9216 Buzzer (2), UNID Ua/ru (2), UNID CW (2), Unidentified, Afmars, BZT, BZT QSO, L Beacon, Mizzima Radio, Rádio Saturno
+- `ShortwavePirateRadio`: 7, Pirate Beacon 47 Dasher, Pirate Beacon Blinky, Pirate Beacon CO, Pirate Beacon CZ 10, Pirate Beacon Pike Dasher, Pirate Beacon UFO, XYZ (Digital Pirate)
+- `ShortwavePirateRadioCont`: 19, EAM (9), CZ Beacon (3), NEMO (3), Phonetics Station (3), Phonetics Station & SSTV
+- `USAFEAMVoiceTransmission8.992MHz27June20160452UTC`: 1, US Air Force, HFGCS
+- `brazilian-peskies-playing-music-6970-lsb-2052-utc-24-dec-2022`: 1, Brazilian Peskies Playing Music
+- `buzzer-jammer-4620-4625-usb-1858.41-utc-26-jul-2023`: 1, Buzzer Jammer
+- `carrier.-recording-in-lsb.-wed.-2025-10-29-t-09-27-25-z-5715.7k-hz`: 1, Carrier. Recording in LSB. Wed. 2025 10 29 T 09.27.25 Z
+- `hex-y-2-k-6700.5-cw-1959.46-utc-11-mar-2023`: 1, Hex Y2K
+- `mephitis-radio-dump`: 26, XM (2), UNID FSK (2), UNID (2), Fruity EAM, Bad OP, Fishermen Peskies, RNI God, Weird Croaking, 4011khz Oddity, WWVH Echo, 6254 Fishermen, CQWW
+- `mexican-peskies-6950-usb-0130.29-utc-18-jan-2025-raleigh`: 1, Mexican Peskies
+- `peskie-playing-music-6997.5-lsb-1645-utc-23-dec-2022`: 1, Peskie Playing Music
+- `peskies-playing-music-6900-lsb-0224.29-utc-9-feb-2024-uno`: 1, Peskies Playing Music
+- `russian-channel-marker-7032-usb-0608.31-utc-22-nov-2024-oh-5-liz`: 1, Russian Channel Marker
+- `russian-music-beacon-7032-usb-0411.27-utc-14-oct-2023`: 1, Russian Music Beacon
+- `thealarmairhornrusmil`: 2, “The Alarm”, Russian military (2)
+- `unid-6931.5-cw-2001.52-utc-17-mar-2024-k-1-vl`: 1, Unidentified
+- `unid-7.31-mhz-28-may-2025-2040-utc`: 1, “The Alarm”, Russian military
+- `unid-spanish-utility-net-6890-usb-2346.44-utc-28-nov-2024-raleigh`: 1, Unidentified Spanish Utility Net
+- `unid-tones-6950-usb-2027-10-utc-10-nov-2023-ab-1-kw`: 1, Unidentified Tones
+- `us-fishermen-6144.5-usb-2054.20-utc-29-jan-2023`: 1, US Fishermen
+- `us-fishermen-6959-usb-2349.19-utc-17-feb-2023`: 1, US Fishermen
+- `usaf-message-from-chokerod.-partial.-sun.-2026-01-11-t-23-53-59-z-4724.0k-hz`: 1, US Air Force, HFGCS
+
+## Not used: short (1249)
+
+- ShortwavePirateRadio | 1977Station6925Usb0145z-0152z11-22-09.mp3 | 7
+- ShortwavePirateRadio | 1980sRadio6925Usb2357z-0001z09-19_20-09.mp3 | 5
+- ShortwavePirateRadio | 9-12Radio6904_9Usb0121z-0132z09-09-09.mp3 | 11
+- ShortwavePirateRadio | AdmiralWombat6925Usb0035z-0041z09-11-09.mp3 | 7
+- ShortwavePirateRadio | AlfaLimaInternational15070Am2001.mp3 | 14
+- ShortwavePirateRadio | AllAboardRadio6925Usb2334z-2340z07-12-09.mp3 | 6
+- ShortwavePirateRadio | AllAboardStation6925Usb0514z-0519z06-21-09.mp3 | 6
+- ShortwavePirateRadio | AlphaHotel7Hotel6925Usb0307z-0313z12-31-10.mp3 | 7
+- ShortwavePirateRadio | AmeliaEarhardt6925Usb0205z-0219z07-03-11.mp3 | 15
+- ShortwavePirateRadio | AnarchyOne7415Usb2329z-2341z11-06-94.mp3 | 12
+- ShortwavePirateRadio | AnnHofferRadio6925Usb0417z-0419z02-01-09.mp3 | 2
+- ShortwavePirateRadio | AuPairRadio6925Usb2313z-2325z09-19-09.mp3 | 12
+- ShortwavePirateRadio | BarnyardRadio6924_9Usb2303z-2313z09-01-09.mp3 | 10
+- ShortwavePirateRadio | BigThunderRadio00s.mp3 | 7
+- ShortwavePirateRadio | BlueRidgeRadio6925Usb0014z-0026z04-25-09.mp3 | 12
+- ShortwavePirateRadio | BugleCallStationRandomRadio6925Usb11-10-09.mp3 | 4
+- ShortwavePirateRadio | CaptainMorganShortwave6923_7Usb2215z-2220z11-15-08.mp3 | 5
+- ShortwavePirateRadio | CaptainMorganShortwave6924_5Am2145z-2159z05-15-11.mp3 | 14
+- ShortwavePirateRadio | CaptainMorganShortwave6925_2Usb0115z-0118z04-27-09.mp3 | 3
+- ShortwavePirateRadio | CaptainMorganShortwave6925_8Usb2356z-2359z07-19-09.mp3 | 3
+- ShortwavePirateRadio | CaptainMorganShortwave6950_9Am0017z-0020z08-23-11.mp3 | 4
+- ShortwavePirateRadio | CaptainRonShortwave6900Usb0022z-0036z11-30-10.mp3 | 15
+- ShortwavePirateRadio | CatButtRadio6925Usb0123z-0131z06-13-09.mp3 | 8
+- ShortwavePirateRadio | CatButtRadio6925Usb0203z-0208z06-13-09.mp3 | 6
+- ShortwavePirateRadio | Ce3kExperimentalRadio6925Usb0001z-0011z08-05-09.mp3 | 10
+- ShortwavePirateRadio | ChannelZRadio02-14-09.mp3 | 1
+- ShortwavePirateRadio | ChannelZRadio12-13-08.mp3 | 5
+- ShortwavePirateRadio | ChannelZRadio6925Am0204z-0207z12-18-09.mp3 | 3
+- ShortwavePirateRadio | ChannelZRadio6925Am2308z-2312z03-12-09.mp3 | 4
+- ShortwavePirateRadio | ChannelZRadioGrenadeTest6965_7Am1352z-1400z11-26-09.mp3 | 8
+- ShortwavePirateRadio | ChannelZRadioGuerillaTest.mp3 | 1
+- ShortwavePirateRadio | ChristmasWarning6926_2Usb2116z-2122z11-29-09.mp3 | 6
+- ShortwavePirateRadio | ConelradRadio6924_5Usb2332z-2342z09-19-09.mp3 | 10
+- ShortwavePirateRadio | CupidRadio15070_5Am1350z-1524z10-03-09Edited.mp3 | 11
+- ShortwavePirateRadio | Cyot6950_4Am0138z-0147z05-02-10.mp3 | 9
+- ShortwavePirateRadio | DeadCatRadio6925Usb0102z-0116z05-25-09.mp3 | 14
+- ShortwavePirateRadio | DeadCatRadio6925Usb0109z-0119z06-18-09.mp3 | 12
+- ShortwavePirateRadio | DeadCatRadio6925Usb0110z-0125z07-11-09.mp3 | 15
+- ShortwavePirateRadio | DeadCatRadio6925Usb0224z-0230z05-31-09.mp3 | 7
+- ShortwavePirateRadio | DeadCatRadio6925Usb0338z-0342z06-21-09.mp3 | 4
+- ShortwavePirateRadio | DeadCatRadio6925Usb0346z-0351z06-21-09.mp3 | 4
+- ShortwavePirateRadio | DeadCatRadio6925Usb0400z-0414z07-16-09.mp3 | 14
+- ShortwavePirateRadio | DeadCatRadio6925Usb0453z-0506z05-24-09.mp3 | 13
+- ShortwavePirateRadio | DeerCampRadio6930Usb2259z-2309z11-21-09.mp3 | 11
+- ShortwavePirateRadio | DeerCampRadio6950Usb0059z-0106z11-22-09.mp3 | 8
+- ShortwavePirateRadio | DitDahRadio6925Usb1343z-1348z11-27-08.mp3 | 5
+- ShortwavePirateRadio | EarthWarning6924_8Am0133z-0136z04-01-09.mp3 | 2
+- ShortwavePirateRadio | EarthWarning6925Usb0026z-0031z03-19-09.mp3 | 6
+- ShortwavePirateRadio | EastCoastBeerDrinkers-Wfu26955Usb0139z-0149z05-26-96.mp3 | 10
+- ShortwavePirateRadio | EastCoastMusicRadio6956Am01-07-96.mp3 | 2
+- ShortwavePirateRadio | EastCoastRadio6925Usb0026z-0030z02-14-08.mp3 | 4
+- ShortwavePirateRadio | EccentricShortwave1135z-1139z10-22-10.mp3 | 3
+- ShortwavePirateRadio | EccentricShortwave6925Usb0706z-0716z12-12-10.mp3 | 10
+- ShortwavePirateRadio | FiredrakeRadio6925Usb1107z-1115z09-24-10.mp3 | 8
+- ShortwavePirateRadio | GumbyRadio6925Usb2037z-2045z01-30-10.mp3 | 9
+- ShortwavePirateRadio | ILovePieStation6925Usb2149z-2155z11-15-09.mp3 | 6
+- ShortwavePirateRadio | IpodRadio6925Usb0245z-0258z02-03-10.mp3 | 13
+- ShortwavePirateRadio | IronManRadio69250443z-0450z02-21-04.mp3 | 7
+- ShortwavePirateRadio | Kaos6925Usb0213z-0224z07-03-09.mp3 | 11
+- ShortwavePirateRadio | Kaos6925Usb2331z-2336z03-08-09.mp3 | 5
+- ShortwavePirateRadio | KentState40thAnivStation6926_3Usb0132z-0145z05-04-10.mp3 | 14
+- ShortwavePirateRadio | Kiwi7475Usb0649z-0702z08-24-97.mp3 | 14
+- ShortwavePirateRadio | Kpr6923_5Usb0120z-0122z04-01-09.mp3 | 2
+- ShortwavePirateRadio | Kprx6925Am2247z-2256z12-06-07.mp3 | 9
+- ShortwavePirateRadio | Krmi0343z-0349z02-20-04.mp3 | 6
+- ShortwavePirateRadio | Kusa6925Usb0116z-0128z09-20-09.mp3 | 12
+- ShortwavePirateRadio | LimaSixNineBravo6925Usb0300z-0307z01-11-11.mp3 | 7
+- ShortwavePirateRadio | LongRangeRadio6925Usb0254z-0304z05-24-09.mp3 | 11
+- ShortwavePirateRadio | LongRangeRadio6925Usb0310z-0324z06-20-09.mp3 | 14
+- ShortwavePirateRadio | Mac6924_7Am2348z-2352z05-16-09.mp3 | 4
+- ShortwavePirateRadio | Mac6924_8Am2345z-2348z02-28-09.mp3 | 3
+- ShortwavePirateRadio | Mac6950_6Am0010z-0018z02-11-08.mp3 | 9
+- ShortwavePirateRadio | MapleLeafRadio02-11-08.mp3 | 11
+- ShortwavePirateRadio | MapleLeafRadio6925Usb0113z-0124z07-06-07.mp3 | 9
+- ShortwavePirateRadio | MapleLeafRadio6925Usb0252z-0301z-04-24-11.mp3 | 10
+- ShortwavePirateRadio | MapleLeafRadio6925Usb2324z-2335z03-08-08.mp3 | 11
+- ShortwavePirateRadio | MaryanneCalling6925Usb0030z-0039z07-29-04.mp3 | 9
+- ShortwavePirateRadio | MashUpRadio6925Usb2308z-2311z02-14-08.mp3 | 3
+- ShortwavePirateRadio | MysteryRadio00s.mp3 | 13
+- ShortwavePirateRadio | MysteryRadio6220Am2248z-2250z02-21-09.mp3 | 2
+- ShortwavePirateRadio | NorthwoodsRadio6ba6Qso_toynbeeRadio6925Usb0157z-0208z05-25-09.mp3 | 9
+- ShortwavePirateRadio | OrbitalMindControlSatellite6924Usb0021z-0025z05-17-08.mp3 | 4
+- ShortwavePirateRadio | OsmRadio-TheVoiceOfTheComputerRevolution6925Usb0107z-0119z05-08-10.mp3 | 12
+- ShortwavePirateRadio | OuthouseRadio6924_92Am0243z-0253z02-12-10.mp3 | 10
+- ShortwavePirateRadio | OuthouseRadio6939_9Am0119z-0127z09-27-09.mp3 | 8
+- ShortwavePirateRadio | Playback6880Am0325z-0330z02-28-09.mp3 | 5
+- ShortwavePirateRadio | Radio Paisano & UNID 6925 AM-USB 2259z-2304z 10-12-09.mp3 | 5
+- ShortwavePirateRadio | RadioAmicaitalianPirate7610Am0020z-0158z11-15-09Edited.mp3 | 13
+- ShortwavePirateRadio | RadioAnarchy7000AmTxTest0008z-0015z02-14-11.mp3 | 7
+- ShortwavePirateRadio | RadioAppalachia6930Am0124z-0137z_edited04-11-09.mp3 | 3
+- ShortwavePirateRadio | RadioAppalachia6934_5Am0134z-0148z08-22-11.mp3 | 15
+- ShortwavePirateRadio | RadioAzteca.mp3 | 8
+- ShortwavePirateRadio | RadioBingo6950Usb1414z-1416z04-12-09.mp3 | 2
+- ShortwavePirateRadio | RadioBorderhunter15259_9Am1736z-1743z02-20-11.mp3 | 8
+- ShortwavePirateRadio | RadioForTheCommonMan6925Usb2214z-2217z02-26-08.mp3 | 3
+- ShortwavePirateRadio | RadioFreeMars6925Am_ssb0110z-0112z04-24-11.mp3 | 2
+- ShortwavePirateRadio | RadioGa-ga6925Usb0000z-0014z07-11-09.mp3 | 14
+- ShortwavePirateRadio | RadioGa-ga6925Usb0018z-0028z09-11-09.mp3 | 10
+- ShortwavePirateRadio | RadioGa-ga6925Usb0111z-0114z06-03-11.mp3 | 3
+- ShortwavePirateRadio | RadioGa-ga6925Usb0111z-0124z10-09-09.mp3 | 14
+- ShortwavePirateRadio | RadioGa-ga6925Usb0135z-0146z06-06-09.mp3 | 10
+- ShortwavePirateRadio | RadioGa-ga6925Usb0200z-0213z10-08-10.mp3 | 14
+- ShortwavePirateRadio | RadioGa-ga6925Usb0255z-0257z06-20-11.mp3 | 2
+- ShortwavePirateRadio | RadioGa-ga6925Usb0255z-0309z11-28-09.mp3 | 14
+- ShortwavePirateRadio | RadioGa-ga6925Usb0426z-0431z02-26_27-11.mp3 | 5
+- ShortwavePirateRadio | RadioGa-ga6930Usb0016z-0029z09-30-09.mp3 | 14
+- ShortwavePirateRadio | RadioGa-gaTest6925Usb2234z02-06-10.mp3 | 2
+- ShortwavePirateRadio | RadioGypsy6925Usb2319z-2332z03-31-09.mp3 | 13
+- ShortwavePirateRadio | RadioIsNotRadioLoop-90s.mp3 | 2
+- ShortwavePirateRadio | RadioJosephine6925Usb0035z-0040z04-26-09.mp3 | 5
+- ShortwavePirateRadio | RadioMarlene6925Usb0101z-0110z06-27-09.mp3 | 10
+- ShortwavePirateRadio | RadioMushroom6925Usb0034z-0045z03-26-11.mp3 | 11
+- ShortwavePirateRadio | RadioPigmeatInternational6925_4Am0109z-0113z03-31-08.mp3 | 4
+- ShortwavePirateRadio | RadioPikachu6925Usb2313z-2317z03-27-10.mp3 | 4
+- ShortwavePirateRadio | RadioPikachu6925Usb2321z-2325z03-27-10.mp3 | 4
+- ShortwavePirateRadio | RadioPikachu6925Usb2330z-2333z03-27-10.mp3 | 3
+- ShortwavePirateRadio | RadioPowerlinerdutchPirate6300Am_usb0005z-0008z09-24-11.mp3 | 3
+- ShortwavePirateRadio | RadioX-ray6924_9Am0414z-0422z11-28-09.mp3 | 9
+- ShortwavePirateRadio | RadioXxpSaintHelenaSpecial6925Usb2252z-2305z10-23-10.mp3 | 13
+- ShortwavePirateRadio | RandomRadio0052z-0054z01-06-07.mp3 | 2
+- ShortwavePirateRadio | RandomRadio6924_9Usb0200z-0214z03-22-09.mp3 | 14
+- ShortwavePirateRadio | RandomRadio6925Usb0103z-0110z03-26-11.mp3 | 8
+- ShortwavePirateRadio | RandomRadio6925Usb0118z-0138z01-01-10Edited.mp3 | 12
+- ShortwavePirateRadio | RandomRadio6925Usb0140z-0142z02-12-11.mp3 | 3
+- ShortwavePirateRadio | RandomRadio6925Usb0209z-0217z09-26-09.mp3 | 9
+- ShortwavePirateRadio | RandomRadio6925Usb0242z-0256z11-01-10.mp3 | 14
+- ShortwavePirateRadio | RandomRadio6925Usb0314z-0323z02-24-10.mp3 | 10
+- ShortwavePirateRadio | RandomRadio6925Usb0316z-0328z11-01-10.mp3 | 12
+- ShortwavePirateRadio | RandomRadio6925Usb2356z-0005z10-29_30-10.mp3 | 9
+- ShortwavePirateRadio | RealPirateRadio6924_9Usb2324z-2332z01-10-09.mp3 | 8
+- ShortwavePirateRadio | RenegadeRadio6925Usb0340z-0345z06-09-11.mp3 | 5
+- ShortwavePirateRadio | RhinoRadioBlue6925Usb0025z-0032z04-10-09.mp3 | 7
+- ShortwavePirateRadio | RhinoRadioBlue6925Usb0144z-0150z04-11-09.mp3 | 7
+- ShortwavePirateRadio | RobotRadio6925Usb1513z-1517z03-22-09.mp3 | 3
+- ShortwavePirateRadio | RoxyRadio6924_9Usb0007z-0013z03-29-09.mp3 | 6
+- ShortwavePirateRadio | RoxyRadio6925Usb0134z-0141z03-29-09.mp3 | 7
+- ShortwavePirateRadio | SharonRadio6950Usb2030z-2041z01-16-11.mp3 | 12
+- ShortwavePirateRadio | ShortyLongwirerelayedByWmoe6950Usb0330z-0348z04-20-03Edited.mp3 | 8
+- ShortwavePirateRadio | SnowballRadio6925Usb0055z-0106z02-14-11.mp3 | 11
+- ShortwavePirateRadio | SwineFluRadio6925Usb0118z-0124z04-26-09.mp3 | 6
+- ShortwavePirateRadio | SwineFluRadio6925Usb0221z-0227z04-26-09.mp3 | 6
+- ShortwavePirateRadio | SwrsTestLoop11478khz-90s.mp3 | 12
+- ShortwavePirateRadio | Sycko12-12-07.mp3 | 15
+- ShortwavePirateRadio | SyckoRadio.mp3 | 6
+- ShortwavePirateRadio | SyckoRadio6923_2Usb2255z-2308z09-16-09.mp3 | 13
+- ShortwavePirateRadio | SyckoRadio6925Usb0157z-0203z03-04-09.mp3 | 7
+- ShortwavePirateRadio | SyckoRadio6925_38Usb0036z-0040z03-16-09.mp3 | 3
+- ShortwavePirateRadio | SyckoRadioSatAm.mp3 | 5
+- ShortwavePirateRadio | TangerineRadio12-07-08.mp3 | 1
+- ShortwavePirateRadio | TheCrystalShip6815_6Am0058z-0059z04-22-11.mp3 | 2
+- ShortwavePirateRadio | TheCrystalShip6876Am0124z-0132z02-14-11.mp3 | 9
+- ShortwavePirateRadio | TheWave6925Usb2251z-2258z04-10-08.mp3 | 7
+- ShortwavePirateRadio | ThinkingManRadio6925Usb2301z-2315z11-06-10.mp3 | 15
+- ShortwavePirateRadio | ToynbeeRadio.mp3 | 1
+- ShortwavePirateRadio | ToynbeeRadio6925Usb0155z-0156z05-25-09.mp3 | 1
+- ShortwavePirateRadio | ToynbeeRadio6925Usb0211z-0213z05-25-09.mp3 | 2
+- ShortwavePirateRadio | ToynbeeRadio6925Usb0237z-0239z04-20-10.mp3 | 1
+- ShortwavePirateRadio | ToynbeeRadio6925Usb0248z-0250z04-14-10.mp3 | 2
+- ShortwavePirateRadio | ToynbeeRadioCalling6925Usb2237z12-31-09.mp3 | 0
+- ShortwavePirateRadio | UndercoverRadio6925Usb0218z-0232z04-24-10.mp3 | 14
+- ShortwavePirateRadio | UndercoverRadio6925Usb0316z-0334z01-01-10NewYearsEdited.mp3 | 13
+- ShortwavePirateRadio | UndercoverRadio6925Usb0514z-0520z01-01-11.mp3 | 7
+- ShortwavePirateRadio | UndercoverRadioAudioTest6925Usb2334z-2340z01-25-09.mp3 | 6
+- ShortwavePirateRadio | UndercoverRadioFmTest6925Fm0255z-0257z12-31-08.mp3 | 2
+- ShortwavePirateRadio | UndercoverRadioRandomRadioQso6925Usb0331z-0345z12-06-08.mp3 | 14
+- ShortwavePirateRadio | UndercoverRadioUsbTest6925Usb0257z-0258z12-31-08.mp3 | 1
+- ShortwavePirateRadio | VictoryRadio6924_9Usb0209z-0220z10-18-10.mp3 | 11
+- ShortwavePirateRadio | VoiceOfDoomPromo6925Usb2330z-2333z10-30-09.mp3 | 3
+- ShortwavePirateRadio | VoiceOfTheAbnormal12-07-08.mp3 | 3
+- ShortwavePirateRadio | VoiceOfTheDaleks.mp3 | 3
+- ShortwavePirateRadio | VoiceOfTheDeadlyLampshade90s.mp3 | 4
+- ShortwavePirateRadio | WBST 6950 AM 0210z-0222z 07-04-04.mp3 | 12
+- ShortwavePirateRadio | WackRadio.mp3 | 11
+- ShortwavePirateRadio | Wafr0330z-0338z02-10-08.mp3 | 8
+- ShortwavePirateRadio | Wahr6925Usb0014z-0027z10-31-09.mp3 | 13
+- ShortwavePirateRadio | Wahr6925Usb0218z-0231z10-22-10.mp3 | 13
+- ShortwavePirateRadio | Wahr6925Usb2210z-2222z10-28-10.mp3 | 13
+- ShortwavePirateRadio | Weak-Chicago-LeonardLongwire-00s.mp3 | 11
+- ShortwavePirateRadio | WeakRadio6924_9Usb1011z-1024z10-22-09.mp3 | 14
+- ShortwavePirateRadio | WeakRadio6924_9Usb2059z-2106z09-25-09.mp3 | 7
+- ShortwavePirateRadio | WeakRadio6925Am0013z-0016z03-04-09.mp3 | 3
+- ShortwavePirateRadio | WeakRadio6925Usb0001z-0005z05-05-10.mp3 | 4
+- ShortwavePirateRadio | WeakRadio6925Usb0035z-0038z03-16-09.mp3 | 3
+- ShortwavePirateRadio | WeakRadio6925Usb0053z-0101z03-25-09.mp3 | 8
+- ShortwavePirateRadio | WeakRadio6925Usb0200z-0214z04-04-09.mp3 | 14
+- ShortwavePirateRadio | WeakRadio6925Usb1925z-1938z01-01-11.mp3 | 14
+- ShortwavePirateRadio | WeakRadio6925Usb2018z-2029z03-28-09.mp3 | 11
+- ShortwavePirateRadio | WeakRadio6925Usb2320z-2321z02-06-10.mp3 | 1
+- ShortwavePirateRadio | WeakRadio6925Usb2329z-2342z12-24-08.mp3 | 13
+- ShortwavePirateRadio | WeakRadio6928Usb0045z-0055z04-22-09.mp3 | 10
+- ShortwavePirateRadio | WeakRadio6930Usb0715z-0717z05-04-10.mp3 | 2
+- ShortwavePirateRadio | WeakRadio7883Usb0413z-0417z01-11-09.mp3 | 5
+- ShortwavePirateRadio | WeedRadio.mp3 | 2
+- ShortwavePirateRadio | Wfur6932Lsb0034z-0041z04-13-09.mp3 | 7
+- ShortwavePirateRadio | WindupRadio6926_4Usb0059z-0103z05-19-09.mp3 | 4
+- ShortwavePirateRadio | Wkndanimal_unid-90s.mp3 | 7
+- ShortwavePirateRadio | Wldj6925Usb2250z10-11-10.mp3 | 3
+- ShortwavePirateRadio | Wliq6955Usb0323z-0326z12-02-00.mp3 | 4
+- ShortwavePirateRadio | Wlis6955Usb2054z-2059z12-30-95.mp3 | 5
+- ShortwavePirateRadio | Wmoe6950Usb0112z-0123z02-16-03.mp3 | 11
+- ShortwavePirateRadio | Wmoe6950Usb0126z-0131z02-16-03.mp3 | 6
+- ShortwavePirateRadio | Wmpr6924_9Amlsb2318z-2324z11-22-09.mp3 | 7
+- ShortwavePirateRadio | Wmpr6925Am0007z-0020z01-23-04.mp3 | 14
+- ShortwavePirateRadio | Wmpr6925Am2330z-2331z02-11-08.mp3 | 2
+- ShortwavePirateRadio | WolverineRadio6925Usb0122z-0130z06-18-09.mp3 | 8
+- ShortwavePirateRadio | WolverineRadio6925Usb0242z-0244z05-22-11.mp3 | 3
+- ShortwavePirateRadio | WolverineRadio6925Usb0253z-0257z08-23-09.mp3 | 4
+- ShortwavePirateRadio | WolverineRadio6925Usb0542z-0552z05-25-09.mp3 | 10
+- ShortwavePirateRadio | WolverineRadio6935_3Usb0542z-0554z11-21-10.mp3 | 13
+- ShortwavePirateRadio | WolverineRadio6940Usb0317z-0321z12-05-09.mp3 | 4
+- ShortwavePirateRadio | WolverineRadioEdited6925Usb0026z-0055z03-02-10.mp3 | 12
+- ShortwavePirateRadio | Yrtk6952_9Lsb2337z-2348z07-26-09.mp3 | 9
+- ShortwavePirateRadio | ZexChettelAlienBroadcast6925Usb0209z-0214z11-08-08.mp3 | 5
+- ShortwavePirateRadioCont | 10ya6925Am-usb0104z-0115z01-21-13.mp3 | 11
+- ShortwavePirateRadioCont | 10yaStation6925Am-usb0154z-0158z07-24-12.mp3 | 4
+- ShortwavePirateRadioCont | 10yaStation6925Usb0448z-0453z07-21-12.mp3 | 5
+- ShortwavePirateRadioCont | AI Pirate 6925 USB 0143z-0152z 03-08-26.mp3 | 10
+- ShortwavePirateRadioCont | AllAboardStation6925Am-usb0001z-0008z05-27-13.mp3 | 7
+- ShortwavePirateRadioCont | AllAlongTheWatchtowerRadio6925Usb0445z-0453z12-06-12.mp3 | 8
+- ShortwavePirateRadioCont | AllAlongTheWatchtowerRadio6925Usb0615z-0623z12-08-12.mp3 | 8
+- ShortwavePirateRadioCont | AnnHoffer6925Usb2240z-2243z10-31-11.mp3 | 3
+- ShortwavePirateRadioCont | AnnHoffer6925Usb2344z-2354z08-04-12.mp3 | 11
+- ShortwavePirateRadioCont | BigBoobsRadio6924Am0342z-0354z05-28-12.mp3 | 12
+- ShortwavePirateRadioCont | BigBoobsRadio6924_1Am0212z-0214z02-11-12.mp3 | 3
+- ShortwavePirateRadioCont | BigBoobsRadio6925Am-usb0056z-0102z12-01-12.mp3 | 5
+- ShortwavePirateRadioCont | BigBoobsRadio6925Am-usb0134z-0138z07-19-12.mp3 | 4
+- ShortwavePirateRadioCont | BigBoobsRadio6925Am0010z-0020z03-06-12.mp3 | 10
+- ShortwavePirateRadioCont | BigBoobsRadio6925Am2310z02-17-12.mp3 | 0
+- ShortwavePirateRadioCont | BigBoobsRadio6925Usb0110z-0123z07-19-12.mp3 | 12
+- ShortwavePirateRadioCont | BlueOceanRadio-RedMercuryLabsQso6925Usb0602z-0605z02-06-13.mp3 | 2
+- ShortwavePirateRadioCont | BoomBoxRadio6975_8Am2338z-2341z08-23-13.mp3 | 3
+- ShortwavePirateRadioCont | CaptainMorganShortwave6924_6Am1409z-1414z01-15-12.mp3 | 4
+- ShortwavePirateRadioCont | CaptainMorganShortwave6925Am-usb0002z-0011z05-21-12.mp3 | 9
+- ShortwavePirateRadioCont | CaptainMorganShortwave6925Am-usb0301z-0308z05-25-12.mp3 | 6
+- ShortwavePirateRadioCont | CaptainMorganShortwave6925Am-usb1305z-1319z06-08-13.mp3 | 14
+- ShortwavePirateRadioCont | CaptainMorganShortwave6925Am-usb2341z-2353z01-28-13.mp3 | 12
+- ShortwavePirateRadioCont | CaptainMorganShortwave6925Am0016z-0021z02-12-12.mp3 | 4
+- ShortwavePirateRadioCont | CaptainMorganShortwave6925Am0055z-0105z01-23-12.mp3 | 10
+- ShortwavePirateRadioCont | CaptainMorganShortwave6925Am0228z-0238z01-08-12.mp3 | 10
+- ShortwavePirateRadioCont | ChamberPotRadio6925Usb0813z-0816z03-04-12.mp3 | 3
+- ShortwavePirateRadioCont | ChannelZ6925Am0434z-0441z12-24-12.mp3 | 7
+- ShortwavePirateRadioCont | ChannelZ6925Am2337z-2349z02-08-13.mp3 | 11
+- ShortwavePirateRadioCont | ChildishRadio6925_6Am0010z-0017z12-26-11.mp3 | 7
+- ShortwavePirateRadioCont | CurrentTimeRadio6925Usb0426z-0428z07-27-12.mp3 | 3
+- ShortwavePirateRadioCont | CurrentTimeRadio6925Usb0554z-0556z08-04-12.mp3 | 2
+- ShortwavePirateRadioCont | CurrentTimeRadio6925Usb0558z-0601z07-20-12.mp3 | 3
+- ShortwavePirateRadioCont | DrBenwayUnidAm-usb0532z-0541z12-07-12.mp3 | 8
+- ShortwavePirateRadioCont | Eam_female6925Usb0043z-0046z12-09-12.mp3 | 2
+- ShortwavePirateRadioCont | Eam_female6925Usb2207z-2209z12-08-12.mp3 | 2
+- ShortwavePirateRadioCont | Eam_femaleMale6925Usb2310z-2312z12-08-12.mp3 | 2
+- ShortwavePirateRadioCont | EccentricShortwave6925Usb0359z--0402z06-18-12.mp3 | 3
+- ShortwavePirateRadioCont | EccentricShortwave6925Usb0645z-0700z05-20-12.mp3 | 15
+- ShortwavePirateRadioCont | EchoZuluIndia6925Usb0126z-0131z03-29-12.mp3 | 5
+- ShortwavePirateRadioCont | EchoZuluIndia6925Usb0131z-0136z03-29-12.mp3 | 5
+- ShortwavePirateRadioCont | EziUnid6925Usb0106z-0116z04-15-12.mp3 | 10
+- ShortwavePirateRadioCont | GrizzlyBearShortwaveCw0712z-0714z09-27-12.mp3 | 2
+- ShortwavePirateRadioCont | HappyGroundhogDay6925Am-usb0244z-0257z02-02-12.mp3 | 13
+- ShortwavePirateRadioCont | InsaneRadio6925Am2249z-2257z11-11-12.mp3 | 8
+- ShortwavePirateRadioCont | Kaos6925Usb0000z-0004z03-10-12.mp3 | 5
+- ShortwavePirateRadioCont | KosmoRadioId_emailAddy.mp3 | 0
+- ShortwavePirateRadioCont | MagicShortwaveRadio6925Usb0143z-0152z03-27-12.mp3 | 9
+- ShortwavePirateRadioCont | ManCaveRadio6925Am0128z-0139z07-14-13.mp3 | 11
+- ShortwavePirateRadioCont | NightTrain6925Usb0220z-0223_0240z-0244z02-18-12Edited.mp3 | 8
+- ShortwavePirateRadioCont | NorthernRelayService6925Am0211z-0220z01-20-12.mp3 | 9
+- ShortwavePirateRadioCont | NorthernRelayService6930_2Am0139z-0152z12-27-11.mp3 | 13
+- ShortwavePirateRadioCont | OffshoreHistoryRadio6925Am-usb0222z-0230z01-04-12.mp3 | 9
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0151z-0202z07-30-13.mp3 | 12
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0241z-0249z07-13-13.mp3 | 7
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0308z-0315z07-13-13.mp3 | 7
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0408z-0422z07-24-13.mp3 | 14
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0434z-0442z07-16-13.mp3 | 8
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0438z-0446z07-31-13.mp3 | 7
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0444z-0450z08-08-13.mp3 | 6
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0457z-0509z07-31-13.mp3 | 12
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0515z-0523z06-22-12.mp3 | 9
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0557z-0606z07-13-13.mp3 | 10
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0701z-0711z07-31-13.mp3 | 10
+- ShortwavePirateRadioCont | Ppvr6925Usb0346z-0351z11-03-12.mp3 | 5
+- ShortwavePirateRadioCont | Ppvr6925Usb0449z-0452z11-04-12.mp3 | 3
+- ShortwavePirateRadioCont | PseudoRadio6919_5Am-lsb0034z-0041z06-04-13.mp3 | 7
+- ShortwavePirateRadioCont | RadioBalaklavaCwTest6925Usb0349z-0401z06-08-12.mp3 | 3
+- ShortwavePirateRadioCont | RadioBlahBlah6924Am-usb0111z-0112z05-17-12.mp3 | 2
+- ShortwavePirateRadioCont | RadioBlahBlah6924_1Am2323z-2325z01-17-12.mp3 | 3
+- ShortwavePirateRadioCont | RadioBlahBlah6950Am0150z-0202z01-21-12.mp3 | 12
+- ShortwavePirateRadioCont | RadioBorderhunter15480Am2101z-2106z06-24-12Edited.mp3 | 3
+- ShortwavePirateRadioCont | RadioBorderhunter6290Am2324z-2333z10-01-11.mp3 | 9
+- ShortwavePirateRadioCont | RadioFluffernutCalling6925Usb2351z-2352z05-25-12.mp3 | 0
+- ShortwavePirateRadioCont | RadioFreeMars6924Am2228z-2230z03-25-12.mp3 | 2
+- ShortwavePirateRadioCont | RadioFreeMars6924_1Am2138z-2153z06-24-12.mp3 | 15
+- ShortwavePirateRadioCont | RadioFreeMars6924_2Am0007z-0022z07-11-12.mp3 | 15
+- ShortwavePirateRadioCont | RadioFreeWhatever6925Am-usb0452z-0507z06-08-13.mp3 | 15
+- ShortwavePirateRadioCont | RadioGa-ga6925Usb0019z-0033z01-06-12.mp3 | 14
+- ShortwavePirateRadioCont | RadioGa-ga6925Usb0029z-0042z02-26-12.mp3 | 13
+- ShortwavePirateRadioCont | RadioGa-ga6925Usb0145z-0200z08-13-12.mp3 | 15
+- ShortwavePirateRadioCont | RadioGa-ga6925Usb0525z-0528z01-21-12Edited.mp3 | 6
+- ShortwavePirateRadioCont | RadioGa-ga6925Usb0538z-0550z02-10-13.mp3 | 12
+- ShortwavePirateRadioCont | RadioGa-ga6925Usb1312z-1324z02-23-13.mp3 | 12
+- ShortwavePirateRadioCont | RadioGa-ga6925Usb1348z-1353z02-17-13.mp3 | 5
+- ShortwavePirateRadioCont | RadioKen6925_1Am2247z-2258z01-25-12.mp3 | 12
+- ShortwavePirateRadioCont | RadioMarlene6930Usb0014z-0026z08-27-13.mp3 | 11
+- ShortwavePirateRadioCont | RadioPowerliner6300Am-usb0141z-0143z12-29-11.mp3 | 2
+- ShortwavePirateRadioCont | RadioRoninShortwave0133z-0146z11-10-12.mp3 | 13
+- ShortwavePirateRadioCont | RadioRoninShortwave6925Am-usb0124z-0131z12-20-12.mp3 | 6
+- ShortwavePirateRadioCont | RadioRoninShortwave6925Am-usb0215z-0227z02-25-12.mp3 | 12
+- ShortwavePirateRadioCont | RadioRoninShortwave6935_6Am0107z-0118z06-29-12.mp3 | 11
+- ShortwavePirateRadioCont | RadioRoninShortwave6975_8Am0036z-0048z08-22-13.mp3 | 12
+- ShortwavePirateRadioCont | RadioRoninShortwaveSstv6925Usb2229z-2231z06-09-13.mp3 | 3
+- ShortwavePirateRadioCont | RadioStrangeOutpost76925Usb1219z-1224z04-22-12.mp3 | 5
+- ShortwavePirateRadioCont | RadioTotse6925Usb0957z-1005z08-06-13.mp3 | 8
+- ShortwavePirateRadioCont | RadioTotse6925Usb1029z-1040z08-06-13.mp3 | 11
+- ShortwavePirateRadioCont | RadioTotse6925Usb1153z-1203z08-11-13.mp3 | 10
+- ShortwavePirateRadioCont | RadioTrueNorth6935Am-usb0448z-0459z09-03-12.mp3 | 11
+- ShortwavePirateRadioCont | RadioTrueNorth6940Am-usb0607z-0613z06-03-12.mp3 | 6
+- ShortwavePirateRadioCont | RadioTrueNorth6945Am0505z-0511z10-20-12.mp3 | 6
+- ShortwavePirateRadioCont | RadioTrueNorthAm0300z-0314z10-13-12.mp3 | 14
+- ShortwavePirateRadioCont | RadioTrueNorthUnid6925Am-usb0501z-0504z07-12-12.mp3 | 3
+- ShortwavePirateRadioCont | RadioVixenInternational6925Am-usb0100z-0109z03-22-12.mp3 | 9
+- ShortwavePirateRadioCont | RadioVixenInternational6925Am2305z-2313z03-14-12.mp3 | 9
+- ShortwavePirateRadioCont | RaveOnRadio6925Usb0140z-0150z06-19-12.mp3 | 10
+- ShortwavePirateRadioCont | RaveOnRadio6925Usb0226z-0231z07-11-13.mp3 | 5
+- ShortwavePirateRadioCont | RaveOnRadio6925Usb0246z-0252z01-24-12.mp3 | 6
+- ShortwavePirateRadioCont | RaveOnRadio6925Usb0309z-0321z06-25-12.mp3 | 12
+- ShortwavePirateRadioCont | RaveOnRadio6925Usb0318z-0321z01-21-12.mp3 | 4
+- ShortwavePirateRadioCont | RaveOnRadio6925Usb1347z-1350z02-11-12.mp3 | 4
+- ShortwavePirateRadioCont | RedMercuryLabs69250116z-0128z01-03-13.mp3 | 11
+- ShortwavePirateRadioCont | RedMercuryLabs6925Am-usb0244z-0247z08-30-12.mp3 | 3
+- ShortwavePirateRadioCont | RedMercuryLabs6925Am-usb0329z-0336z08-30-12.mp3 | 7
+- ShortwavePirateRadioCont | RedMercuryLabs6925Am-usb0514z-0515z07-15-12.mp3 | 1
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0045z-0050z01-28-13.mp3 | 5
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0052z-0058z02-11-13.mp3 | 6
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0104z02-08-13.mp3 | 0
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0112z-0120z01-07-13.mp3 | 8
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0112z01-20-13.mp3 | 1
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0125z-0129z01-07-13.mp3 | 4
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0139z-0159z02-12-13Edited.mp3 | 11
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0156z-0205z05-01-13.mp3 | 9
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0157z-0201z01-07-13.mp3 | 5
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0226z-0228z02-11-13.mp3 | 3
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0226z-0228z11-17-12.mp3 | 2
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0234z-0236z08-04-12.mp3 | 3
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0256z-0302z02-02-13.mp3 | 6
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0302z-0306z08-10-12.mp3 | 4
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0309z-0311z02-08-13.mp3 | 2
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0333z-0342z02-15-13.mp3 | 8
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0339z10-17-12.mp3 | 0
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0341z-0344z10-17-12.mp3 | 3
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0345z-0347z07-15-12.mp3 | 2
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0354z-0407z07-24-12.mp3 | 13
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0400z-0410z08-17-12.mp3 | 10
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0413z-0418z08-17-12.mp3 | 5
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0425z-0436z12-06-12.mp3 | 12
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0427z08-17-12.mp3 | 1
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0437z-0448z04-27-13.mp3 | 12
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0438z-0442z01-24-13.mp3 | 4
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0447z05-05-13.mp3 | 0
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0457z-0458z12-06-12.mp3 | 1
+- ShortwavePirateRadioCont | RedMercuryLabs6925Usb0655z-0659z05-28-12.mp3 | 3
+- ShortwavePirateRadioCont | RedMercuryLabs6935Usb0041z-0052z02-09-13.mp3 | 11
+- ShortwavePirateRadioCont | RedMercuryLabsBlueOceanRadio6925Usb0153z-0155z02-07-13.mp3 | 2
+- ShortwavePirateRadioCont | RedMercuryLabsBlueOceanRadio6925Usb0427z-0437z07-24-12.mp3 | 10
+- ShortwavePirateRadioCont | RedMercuryLabsQso6925Usb0339z-0341z07-15-12.mp3 | 2
+- ShortwavePirateRadioCont | RedMercuryLabsScottie1Sstv_voiceId6925Usb0315z-0317z08-17-12.mp3 | 2
+- ShortwavePirateRadioCont | SharonRadio6925Usb0146z-0156z09-26-12.mp3 | 9
+- ShortwavePirateRadioCont | SoutwestDaveMichiganShow69250107z-0119z04-23-12Edited.mp3 | 8
+- ShortwavePirateRadioCont | StoneCirclesRadio6930Usb0217z-0226z06-28-12.mp3 | 9
+- ShortwavePirateRadioCont | TeaPartyRadio6925Usb0131z-0139z05-27-13.mp3 | 7
+- ShortwavePirateRadioCont | TeaPartyRadioCw6925Usb0059z-0105z06-08_09-13.mp3 | 6
+- ShortwavePirateRadioCont | TeaPartyRadioCw6925Usb0141z-0147z06-10-13.mp3 | 6
+- ShortwavePirateRadioCont | TheCrystalShipnrsRelay6930_2Am0306z-0316z10-27-11.mp3 | 11
+- ShortwavePirateRadioCont | TheGhostOfPirateRadio6925Usb0236z-0248z11-06-12.mp3 | 11
+- ShortwavePirateRadioCont | TheMachine6925Usb0118z-0131z10-19-12.mp3 | 14
+- ShortwavePirateRadioCont | TheMachine6925Usb0438z-0443z07-19-12.mp3 | 5
+- ShortwavePirateRadioCont | ThinkingManRadio6925Usb0257z-0302z02-21-12.mp3 | 5
+- ShortwavePirateRadioCont | ToynbeeRadio6925Am-usb0315z-0318z01-27-13.mp3 | 3
+- ShortwavePirateRadioCont | ToynbeeRadio6925Am0343z-0352z08-12-12.mp3 | 9
+- ShortwavePirateRadioCont | TurtleHeadRadio6925Lsb0137z-0150z01-17-12.mp3 | 14
+- ShortwavePirateRadioCont | TurtleHeadRadio6925Usb0325z-0335z07-09-13.mp3 | 10
+- ShortwavePirateRadioCont | TurtleHeadRadio6925Usb0404z-0443z06-25-12Edited.mp3 | 7
+- ShortwavePirateRadioCont | TurtleHeadRadio6925Usb0600z-0604z12-28-11.mp3 | 4
+- ShortwavePirateRadioCont | TurtleHeadRadio6925Usb0729z-0740z04-21-12.mp3 | 11
+- ShortwavePirateRadioCont | UndercoverRadio6925Am-ub0302z-0313z11-27-12.mp3 | 11
+- ShortwavePirateRadioCont | UndercoverRadio6925Am-usb0212z-0220z11-02-12.mp3 | 8
+- ShortwavePirateRadioCont | UndercoverRadio6925Am-usb0227z-0229z11-02-12.mp3 | 2
+- ShortwavePirateRadioCont | UndercoverRadio6925Am-usb0444z-0450z11-01-12.mp3 | 6
+- ShortwavePirateRadioCont | UndercoverRadio6925Am-usb2224z-2235z12-31-12.mp3 | 11
+- ShortwavePirateRadioCont | UndercoverRadio6925Usb0156z-0206z08-05-13.mp3 | 10
+- ShortwavePirateRadioCont | UndercoverRadio6940Am-usb0123z-0135z11-03-12.mp3 | 12
+- ShortwavePirateRadioCont | UndercoverRadioDrBenwayTesting6925Usb0307z05-19-12.mp3 | 0
+- ShortwavePirateRadioCont | UndercoverRadioDrBenwayTesting6925Usb0327z-0329z05-19-12.mp3 | 2
+- ShortwavePirateRadioCont | UndercoverRadioDrBenwayTestingUnid6925Am-usb0417z-0439z05-26-12Edited.mp3 | 12
+- ShortwavePirateRadioCont | UndercoverRadioRml6925Am-usb0326z-0336z08-11-12.mp3 | 10
+- ShortwavePirateRadioCont | UndercoverRadioTesting6925Usb0212z01-15-12.mp3 | 0
+- ShortwavePirateRadioCont | UndercoverRadio_unid_eam6925Usb0425z-0433z12-08-12.mp3 | 8
+- ShortwavePirateRadioCont | Voice Of Zion 9180 USB 1644z-1651z 08-13-26.mp3 | 8
+- ShortwavePirateRadioCont | VoiceOfBacon6945Am0119z-0122z08-24-13.mp3 | 3
+- ShortwavePirateRadioCont | VoiceOfBacon6975_8Am0000z-0014z08-23-13.mp3 | 15
+- ShortwavePirateRadioCont | VoiceOfBacon6975_8Am2323z-2329z08-21-13.mp3 | 6
+- ShortwavePirateRadioCont | VoiceOfTheAmericanIndian6925Usb0548z-0549z02-23-13.mp3 | 1
+- ShortwavePirateRadioCont | WDOG 6925 USB 0122z-0133z 03-07-26.mp3 | 11
+- ShortwavePirateRadioCont | WDOG_WTF Worldwide 9290 USB 2129z-2138z 03-08-26.mp3 | 10
+
+## Not used: long (53)
+
+- ShortwavePirateRadio | BarnyardRadio6925Usb0418z-0724z05-31-09.mp3 | 185
+- ShortwavePirateRadio | RedMercuryLabsRadio6925Usb2257z-0158z09-27_28-11.mp3 | 180
+- ShortwavePirateRadio | TakeItEasyRadio_radioFirstTermerMarathon6925Usb2332z-0324z05-27-07.mp3 | 233
+- ShortwavePirateRadio | VoiceOfTheRunawayMaharishiMarathon6930Usb1926z-0037z02-12_13-11.mp3 | 312
+- ShortwavePirateRadio | WeakRadio6925Usb0749z-1054z06-20-09.mp3 | 185
+- ShortwavePirateRadio | WeakRadio6940Usb2238z-0245z08-03_04-09.mp3 | 241
+- ShortwavePirateRadio | WolverineRadio6925Usb0116z-0423z04-04-10.mp3 | 188
+- ShortwavePirateRadio | WolverineRadio6925Usb2359z-0305z01-29_30-11.mp3 | 187
+- ShortwavePirateRadioCont | CaptainRonShortwave6930_2Usb0128-0440z10-11-11.mp3 | 191
+- ShortwavePirateRadioCont | GrizzlyBearShortwave6925Usb0333z-0654z10-02-12.mp3 | 200
+- ShortwavePirateRadioCont | RadioFreeWhatever6925Am-usb0202z-0540z06-09-13.mp3 | 218
+- ShortwavePirateRadioCont | UndercoverRadio-KipmRelayMarathon6925Usb0350z-0712z04-08-12.mp3 | 201
+- ShortwavePirateRadioCont | UndercoverRadio6925Usb0314z-0615z04-07-12.mp3 | 181
+- ShortwavePirateRadioCont | WDDR 6980 USB 0056z-0407z 08-09-26.mp3 | 191
+- ShortwavePirateRadioCont | WolverineRadio6925Usb0008z-0314z10-20-12.mp3 | 186
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Radio 69 (Crap Radio simulcast) 6920 LSB 0153z-0642z 11-03-25.mp3 | 289
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Radio Free Whatever 6950 USB 2318z-0224z 05-06_07-23.mp3 | 186
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Radio Free Whatever 6955 USB 2249z-0203z 09-28_29-22.mp3 | 194
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | RedMercuryLabs6935Usb0241z-0559z10-05-13.mp3 | 198
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | WDDR 6950 USB 0114z-0537z 04-09-23.mp3 | 263
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | WDDR 6955 USB 0055z-0406z 08-11-24.mp3 | 191
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | WDDR 6960 USB 0056z-0505z 01-18-26.mp3 | 249
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | WDEF 6910 USB 0142z-0448z 05-20-25.mp3 | 186
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Wolverine Radio_WDDR 4030 USB 0108z-0653z 01-01-23.mp3 | 346
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Wolverine Radio_WDDR 6960_6970 USB 0123z-0515z 01-01-25.mp3 | 232
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Xlr86925Usb0654z-1000z06-02-14.mp3 | 186
+- GrizzlyBearRadio-6.925Mhz-06October2012 | GrizzlyBearRadio-6.925MHz-06OCT2012.mp3 | 273
+- X-fm6.925KhzSep172012ShortwaveRadioPirateStation | X-FM-6.925MHz-091712.mp3 | 192
+- XFM6.95MHz9Mar130200Z | XFM-6.95MHz-9Mar13-0200Z.mp3 | 186
+- kipm-via-undercover-radio-then-outhouse-radio-maybe-6925-usb-0027.54-utc-16-apr-2023-ab-1-kw | KIPM via Undercover Radio then Outhouse Radio (maybe) 6925 USB 0027.54 UTC 16 APR 2023 (AB1KW).mp3 | 326
+- mix-radio-international-25695-usb-1822.07-utc-11-nov-2023-uno | Mix Radio International 25695 USB 1822.07 UTC 11 NOV 2023 (uno).mp3 | 186
+- mix-radio-international-6865-then-6855-am-1858-utc-16-dec-2023 | Mix Radio International 6865 then 6855 AM 1858 UTC 16 DEC 2023.mp3 | 244
+- radio-48-via-mix-radio-intermational-6866-usb-0032.26-utc-20-aug-2023 | Radio 48 via Mix Radio Intermational 6866 USB 0032.26 UTC 20 AUG 2023.mp3 | 239
+- radio-free-whatever-6950-usb-2227-utc-25-feb-2024 | Radio Free Whatever 6950 USB 2227 UTC 25 FEB 2024.mp3 | 186
+- radio-free-whatever-then-wtf-radio-worldwide-6950-usb-0013.29-utc-26-feb-2024-k-3-fef | Radio Free Whatever then WTF Radio Worldwide 6950 USB 0013.29 UTC 26 FEB 2024 (K3FEF).mp3 | 194
+- sycko-radio-6925-4185-usb-0108.53-utc-23-feb-2023-ab-1-kw-then-kx-4-az | Sycko Radio 6925-4185 USB 0108.53 UTC 23 FEB 2023 (AB1KW then KX4AZ).mp3 | 233
+- wddr-drunken-dj-radio-6955-usb-0037.22-utc-11-aug-2024-k-1-vl | WDDR Drunken DJ Radio 6955 USB 0037.22 UTC 11 AUG 2024 (K1VL).mp3 | 221
+- wolverine-radio-wddr-6950-4030-usb-0102-utc-1-jan-2023 | Wolverine Radio & WDDR 6950 & 4030 USB 0102 UTC 1 JAN 2023.mp3 | 348
+- x-fm-4185-c-quam-0151.16-utc-19-feb-2023 | X-FM 4185 C-QUAM 0151.16 UTC 19 FEB 2023.mp3 | 220
+- x-fm-4185-c-quam-0252.47-utc-15-jan-2023-kfs | X-FM 4185 C-QUAM 0252.47 UTC 15 JAN 2023 (KFS).mp3 | 263
+- 270-1967-08-09-1900-2317-rusty-allen-phil-hayton-roger-keene | 270 - 1967-08-09 - 1900-2317- Rusty Allen-Phil Hayton-Roger Keene.mp3 | 255
+- 270-final-1 | 270 final 1.mp3 | 248
+- 270-final-2 | 270 final2.mp3 | 231
+- caroline-6-hrs | Caroline 6 hrs.mp3 | 370
+- caroline-johnnie-walker-fiasco-17-18-mar.-1967-with-paul-kramer-then-steve-young | Caroline Johnnie Walker Fiasco 17-18 Mar. 1967 with Paul Kramer, then Steve Young.MP3 | 254
+- final-perfumed-garden | FINAL PERFUMED GARDEN .mp3 | 327
+- glc1967 | glc1967.mp3 | 371
+- london-19670814-1015-1500-pete-drummond-ed-stewart-jim-peeters-finalhours | London-19670814-0000-0300-JohnPeel-PerfumedGarden(matig).mp3 | 192
+- london-19670814-1015-1500-pete-drummond-ed-stewart-jim-peeters-finalhours | London-19670814-0800-1100-ChuckBlair-PeteDrummond-HisFinalShow.mp3 | 183
+- london-19670814-1015-1500-pete-drummond-ed-stewart-jim-peeters-finalhours | London-19670814-1015-1500-PeteDrummond-EdStewart-JimPeeters-Finalhours.mp3 | 288
+- london-25-06-1965-1310-1957-dave-dennis-tony-windsor-paul-kayne | London - 25-06-1965 - 1310-1957 - Dave Dennis-Tony Windsor-Paul Kayne.mp3 | 408
+- mike-a-14.4.67 | Mike A 14.4.67.mp3 | 188
+- radio-270-1 | Radio 270 1.mp3 | 251
+
+## Not used: held (67)
+
+- ShortwavePirateRadio | BustANutRadio6940Am0334z-0442z10-10-10.mp3 | Bust A Nut Radio | sexual name (Matt, 1 Dec) | 68
+- ShortwavePirateRadio | BustANutRadio6940Am_usb0522z-0602z02-27-11.mp3 | Bust A Nut Radio | sexual name (Matt, 1 Dec) | 20
+- ShortwavePirateRadioCont | Alex Jones 6920 AM 0415z-0457z 07-02-26.mp3 | Alex Jones | political name, content not checked: held until Matt listens | 42
+- ShortwavePirateRadioCont | BigBoobsRadio6924_9Am2356z-0020z02-17_18-12.mp3 | Big Boobs Radio | sexual name (Matt, 1 Dec) | 24
+- ShortwavePirateRadioCont | BigBoobsRadio6925Am-usb0136z-0159z03-06-12.mp3 | Big Boobs Radio | sexual name (Matt, 1 Dec) | 24
+- ShortwavePirateRadioCont | BigBoobsRadio6925Am-usb0212z-0236z08-04-13.mp3 | Big Boobs Radio | sexual name (Matt, 1 Dec) | 24
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0127z-0235z07-15-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 68
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0211z-0246z07-30-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 36
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0229z-0246z04-20-12.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 17
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0237z-0301z08-06-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 24
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0317z-0348z07-21-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 32
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0400z-0418z07-18-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 18
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0442z-0504z08-06-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 22
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0514z-0530z07-21-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 16
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0557z-0635z07-12-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 38
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0632z-0712z07-22-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 39
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0807z-0839z07-12-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 31
+- ShortwavePirateRadioCont | PepeeVaginaRadio6925Usb0358z-0417z07-20-12.mp3 | Pepee Vagina Radio | sexual name (Matt, 1 Dec) | 19
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ball Smacker Radio 6960 AM 0244z-0354z 12-16-23.mp3 | Ball Smacker Radio | sexual name (Matt, 1 Dec) | 71
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | BallSmacker Radio 6960 AM 0311z-0344z 02-10-24.mp3 | Ball Smacker Radio | sexual name (Matt, 1 Dec) | 33
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ballsmacker Radio 6960 AM 0103z-0150z 06-26-22.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 47
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ballsmacker Radio 6960 AM 0305z-0338z 11-11-23.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 34
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ballsmaker Radio 6960 LSB 0207z-0242z 09-11-22.mp3 | Ballsmaker Radio | sexual name (Matt, 1 Dec) | 35
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Chocolate Covered Goat Balls (Zeke) 6933 USB 2351z-0010z 04-01-21.mp3 | Chocolate Covered Goat Balls (Zeke) | sexual name (Matt, 1 Dec) | 20
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0107z-0132z10-12-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 25
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0113z-0147z10-06-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 34
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0121z-0158z09-16-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 37
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0234z-0255z09-24-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 21
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0237z-0324z10-14-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 47
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0341z-0357z10-13-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 16
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0359z-0439z09-14-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 41
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0403z-0502z06-12-14.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 59
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6930Usb0327z-035409-29-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 27
+- 2010OffAirPirateRecordings | 03111KTIT.mp3 | KTIT | sexual name (Matt, 1 Dec) | 76
+- Pirate_Radio_Recordings_2007 | WBNY022107.mp3 | WBNY Sex Show | sexual name (Matt, 1 Dec) | 26
+- naspv3 | BIG JOHNSON  RADIO #1-1995.mp3 | BIG Johnson Radio | sexual name (Matt, 1 Dec) | 45
+- CanklecatsShortwavePirateRadioCollection | Pee-Pee-Vagina-Radio_6925USB_4-20-12_0230z.mp3 | Pee Pee Vagina Radio | sexual name (Matt, 1 Dec) | 17
+- CanklecatsShortwavePirateRadioCollection | CanklecatsShortwavePirateRadioCollection#78c91679776e | (screened) | hateful (screened) | 67
+- BustANutRadio-6.94Mhz-0545Utc-02Feb2013 | BustANutRadio-6.94MHz-0545UTC-2Feb13.mp3 | Bust A Nut Radio | sexual name (Matt, 1 Dec) | 59
+- ballsmacker-radio-3480-am-0155-utc-7-nov-2020 | Ballsmacker Radio 3480 AM 0155 UTC 7 NOV 2020.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 90
+- ballsmacker-radio-4030-am-0058-utc-6-nov-2021 | Ballsmacker Radio 4030 AM 0058 UTC 6 NOV 2021.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 99
+- ballsmacker-radio-4030-am-0100-utc-30-oct-2021 | Ballsmacker Radio 4030 AM 0100 UTC 30 Oct 2021.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 72
+- ballsmacker-radio-6960-4030-am-0250.39-utc-25-feb-2023 | Ballsmacker Radio 6960 & 4030 AM 0250.39 UTC 25 FEB 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 52
+- ballsmacker-radio-6960-am-0102.07-utc-25-mar-2023 | Ballsmacker Radio 6960 AM 0102.07 UTC 25 MAR 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 30
+- ballsmacker-radio-6960-am-0107.08-utc-22-jul-2023 | Ballsmacker Radio 6960 AM 0107.08 UTC 22 JUL 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 108
+- ballsmacker-radio-6960-am-0121-utc-31-oct-2020 | Ballsmacker Radio 6960 AM 0121 UTC 31 OCT 2020.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 74
+- ballsmacker-radio-6960-am-0128.17-utc-18-mar-2023 | Ballsmacker Radio 6960 AM 0128.17 UTC 18 MAR 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 55
+- ballsmacker-radio-6960-am-0144.46-utc-22-apr-2023 | Ballsmacker Radio 6960 AM 0144.46 UTC 22 APR 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 56
+- ballsmacker-radio-6960-am-0153.08-utc-23-sep-2023 | Ballsmacker Radio 6960 AM 0153.08 UTC 23 SEP 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 49
+- ballsmacker-radio-6960-am-0200-utc-2-mar-2024 | Ballsmacker Radio 6960 AM 0200 UTC 2 MAR 2024.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 108
+- ballsmacker-radio-6960-am-0201-utc-13-jan-2024 | Ballsmacker Radio 6960 AM 0201 UTC 13 JAN 2024.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 72
+- ballsmacker-radiuo-6960-am-0208.13-utc-13-may-2023 | Ballsmacker Radiuo 6960 AM 0208.13 UTC 13 MAY 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 45
+- big-johnson-radio-via-unid-6950-am-2226.51-utc-19-feb-2023 | Big Johnson Radio via UNID 6950 AM 2226.51 UTC 19 FEB 2023.mp3 | Big Johnson Radio via UNID | sexual name (Matt, 1 Dec) | 19
+- voice-of-the-sons-of-liberty-3310-am-2346.09-utc-18-jan-2025-w-3-hfu | Voice of the Sons of Liberty 3310 AM 2346.09 UTC 18 JAN 2025 (W3HFU).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 40
+- voice-of-the-sons-of-liberty-3315-am-2251.05-utc-26-jan-2025-k-1-vl | Voice of the Sons of Liberty 3315 AM 2251.05 UTC 26 JAN 2025 (K1VL).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 76
+- voice-of-the-sons-of-liberty-6940-am-0115.06-utc-4-may-2024-k-1-vl | Voice of the Sons of Liberty 6940 AM 0115.06 UTC 4 MAY 2024 (K1VL).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 54
+- voice-of-the-sons-of-liberty-6940-am-0115.06-utc-4-may-2024-k-1-vl_202405 | Voice of the Sons of Liberty 6940 AM 0115.06 UTC 4 MAY 2024 (K1VL).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 54
+- voice-of-the-sons-of-liberty-6940-am-2039.58-utc-2-mar-2024-n-1-nte | Voice of the Sons of Liberty 6940 AM 2039.58 UTC 2 MAR 2024 (N1NTE).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 101
+- voice-of-the-sons-of-liberty-6950-am-2250-utc-3-mar-2024 | Voice of the Sons of Liberty 6950 AM 2250 UTC 3 MAR 2024.mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 105
+- voice-of-the-sons-of-liberty-6955-am-1559.17-utc-8-jan-2025-k-3-fef | Voice of the Sons of Liberty 6955 AM 1559.17 UTC 8 JAN 2025 (K3FEF).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 49
+- voice-of-the-sons-of-liberty-6955-am-1859.44-utc-7-apr-2024-k-1-vl | Voice of the Sons of Liberty 6955 AM 1859.44 UTC 7 APR 2024 (K1VL).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 52
+- voice-of-the-sons-of-liberty-6955-am-2100.52-utc-26-jan-2025-btd | Voice of the Sons of Liberty 6955 AM 2100.52 UTC 26 JAN 2025 (BTD).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 77
+- voice-of-the-sons-of-liberty-6955-am-2130.00-utc-4-jan-2025-k-3-fef | Voice of the Sons of Liberty 6955 AM 2130.00 UTC 4 JAN 2025 (K3FEF).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 19
+- voice-of-the-sons-of-liberty-6955-usb-2346.47-utc-2-dec-2024-k-3-fef | Voice of the Sons of Liberty 6955 USB 2346.47 UTC 2 DEC 2024 (K3FEF).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 25
+- voice-of-the-sons-of-liberty-7355-am-2146.31-utc-25-may-2024-k-1-vl | Voice of the Sons of Liberty 7355 AM 2146.31 UTC 25 MAY 2024 (K1VL).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 27
+- wbpr-black-panther-radio-6925-usb-1445-utc-8-nov-2020 | WBPR Black Panther Radio 6925 USB 1445 UTC 8 NOV 2020.mp3 | WBPR Black Panther Radio | political name, content not checked: held until Matt listens | 18
+- wdog-then-ballsmacker-radio-6960-am-2332.44-utc-3-nov-2023-k-3-fef | WDOG then Ballsmacker Radio 6960 AM 2332.44 UTC 3 NOV 2023 (K3FEF).mp3 | WDOG then Ballsmacker Radio | sexual name (Matt, 1 Dec) | 109
+
+## Not used: not a pirate (35)
+
+- ShortwavePirateRadio | RadioClandestine90s.mp3 | Radio Clandestine 90's
+- ShortwavePirateRadioCont | Wwv6925Usb0505z-0506z03-03-13.mp3 | WWV
+- ShortwavePirateRadioCont | Wwv6925Usb0508z03-03-13.mp3 | WWV
+- ShortwavePirateRadioCont | Wwv6925Usb0519z03-03-13.mp3 | WWV
+- CanklecatsShortwavePirateRadioCollection | WBCQ_overlapping-religion-programs_7415_12-29-10_0112z.mp3 | WBCQ
+- WBCQWHVW7.49MHz17JUL142100Z | WBCQ-WHVW-7.49MHz-17JUL14-2100Z.mp3 | WBCQ WHVW
+- china-radio-international-via-radio-havana-cuba-9790-am-0315.51-utc-5-jun-2024-uno | China Radio International via Radio Havana Cuba 9790 AM 0315.51 UTC 5 JUN 2024 (uno).mp3 | China Radio International via Radio Havana Cuba
+- golden-instrumentals-6145.24-am-0445-utc-10-jan-2023 | Golden Instrumentals 6145.24 AM 0445 UTC 10 JAN 2023.mp3 | Golden Instrumentals
+- golden-instrumentals-6145.26-am-2017.10-utc-6-jul-2023 | Golden Instrumentals 6145.26 AM 2017.10 UTC 6 JUL 2023.mp3 | Golden Instrumentals
+- hobby-broadcasting-radio-via-wbcq-5130-am-0400-utc-16-dec-2022 | Hobby Broadcasting Radio via WBCQ 5130 AM 0400 UTC 16 DEC 2022.mp3 | Hobby Broadcasting Radio via WBCQ
+- mighty-kbc-via-wrmi-9455-am-0105.03-utc-29-oct-2023-uno | Mighty KBC via WRMI 9455 AM 0105.03 UTC 29 OCT 2023 (uno).mp3 | Mighty KBC via WRMI
+- music-and-religious-speech-3725-am-0539.22-utc-30-mar-2023 | Music and Religious Speech 3725 AM 0539.22 UTC 30 MAR 2023.mp3 | Music and Religious Speech
+- organizacion-radial-el-prado-6016.6-am-0525.36-utc-22-nov-2024-raleigh | Organización Radial El Prado 6016.6 AM 0525.36 UTC 22 NOV 2024 (Raleigh).mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6016.63-am-0125.37-utc-15-jul-2023 | Organización Radial El Prado 6016.63 AM 0125.37 UTC 15 JUL 2023.mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6016.68-am-0000.47-utc-3-mar-2024-bonaire | Organización Radial El Prado 6016.68 AM 0000.47 UTC 3 MAR 2024 (Bonaire).mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6016.68-am-2211.38-utc-30-apr-2023 | Organización Radial El Prado 6016.68 AM 2211.38 UTC 30 APR 2023.mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6016.68-am-2312.37-utc-10-apr-2023 | Organización Radial El Prado 6016.68 AM 2312.37 UTC 10 APR 2023.mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6016.68-am-2316.03-utc-29-apr-2023 | Organización Radial El Prado 6016.68 AM 2316.03 UTC 29 APR 2023.mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6016.69-am-0137.23-utc-3-jun-2023 | Organización Radial El Prado 6016.69 AM 0137.23 UTC 3 JUN 2023.mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6016.7-am-0002.00-utc-12-jan-2025-boanire | Organización Radial El Prado 6016.7 AM 0002.00 UTC 12 JAN 2025 (Boanire).mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6016.7-am-0320.58-utc-16-oct-2023 | Organización Radial El Prado 6016.7 AM 0320.58 UTC 16 OCT 2023.mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6016.71-am-2313.40-utc-24-apr-2023 | Organización Radial El Prado 6016.71 AM 2313.40 UTC 24 APR 2023.mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6016.75-am-2346.24-utc-28-may-2023 | Organización Radial El Prado 6016.75 AM 2346.24 UTC 28 MAY 2023.mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6016.78-am-0125.41-utc-13-jun-2024-bonaire | Organización Radial El Prado 6016.78 AM 0125.41 UTC 13 JUN 2024 (Bonaire).mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6017-am-2310.03-utc-15-jan-2023 | Organización Radial El Prado 6017 AM 2310.03 UTC 15 JAN 2023.mp3 | Organización Radial el Prado
+- organizacion-radial-el-prado-6017.24-am-31-may-2022-part-2 | Organización Radial El Prado 6017.24 AM 31 May 2022 part 2.mp3 | Organización Radial el Prado
+- radio-clandestine-11835-mhz-23-november-1980-1720-utc | RadioClandestine-11835MHz-23November1980-1720UTC.mp3 | Radio Clandestine
+- radio-clandestine-via-truth-radio-international-6925-am-2309.42-utc-17-may-2023 | Radio Clandestine via Truth Radio International 6925 AM 2309.42 UTC 17 MAY 2023.mp3 | Radio Clandestine via Truth Radio International
+- radio-clandestine-via-wbcq-6160-am-0036.14-utc-4-dec-2023-k-3-fef | Radio Clandestine via WBCQ 6160 AM 0036.14 UTC 4 DEC 2023 (K3FEF).mp3 | Radio Clandestine via WBCQ
+- radio-havana-cuba-9600-am-0430.06-utc-15-oct-2023 | Radio Havana Cuba 9600 AM 0430.06 UTC 15 OCT 2023.mp3 | Radio Havana Cuba
+- radio-romania-international-6015-drm-0245.49-utc-4-aug-2023 | Radio Romania International 6015 DRM 0245.49 UTC 4 AUG 2023.mp3 | Radio France International (TDF)
+- radio-timtron-worldwide-via-wbcq-6159.93-am-2305.21-utc-11-jun-2023 | Radio Timtron Worldwide via WBCQ 6159.93 AM 2305.21 UTC 11 JUN 2023.mp3 | Radio Timtron Worldwide via WBCQ
+- radio-timtron-worldwide-via-wbcq-6160-am-0006-utc-2-jan-2023 | Radio Timtron Worldwide via WBCQ 6160 AM 0006 UTC 2 JAN 2023.mp3 | Radio Timtron Worldwide via WBCQ
+- voice-of-korea-9435-am-1503.47-utc-13-oct-2023 | Voice of Korea 9435 AM 1503.47 UTC 13 OCT 2023.mp3 | Voice of Korea
+- wbcq-3265.13-am-0101.14-utc-31-dec-2022 | WBCQ 3265.13 AM 0101.14 UTC 31 DEC 2022.mp3 | WBCQ
+
+## Not used: duplicate (22)
+
+- ShortwavePirateRadio | Radiomarlene6925Usb0028z-0053z04-12-10.mp3 | Radio Marlene | 6925 kHz USB · 12 Apr 2010, 00:28 UTC
+- ShortwavePirateRadio | UndercoverRadio6925Usb0411z-0532z10-31-09HalloweenSpecial.mp3 | Undercover Radio | 6925 kHz USB · 31 Oct 2009, 04:11 UTC
+- ShortwavePirateRadio | WeakRadio6948Usb2235z-2314z12-29-10.mp3 | WEAK Radio | 6948 kHz USB · 29 Dec 2010, 22:35 UTC
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Wolverine Radiio 6945 USB 0039z-0214z 01-15-23.mp3 | Wolverine Radiio | 6945 kHz USB · 15 Jan 2023, 00:39 UTC
+- CanklecatsShortwavePirateRadioCollection | XFM_6960USB_9-3-11_0450z-0515z.mp3 | XFM | 6960 kHz USB · 3 Sep 2011, 04:50 UTC
+- 77-ljs-6930-usb-2125.09-utc-4-sep-2023_202309 | 77LJS 6930 USB 2125.09 UTC 4 SEP 2023.mp3 | 77LJS | 6930 kHz USB · 4 Sep 2023, 21:25 UTC
+- b-side-radio-6935-am-0135.07-utc-24-nov-2024-uno_202412 | B Side Radio 6935 AM 0135.07 UTC 24 NOV 2024 (uno).mp3 | B Side Radio | 6935 kHz AM · 24 Nov 2024, 01:35 UTC
+- good-times-radio-6925-am-1920.59-utc-26-mar-2023_202303 | Good Times Radio 6925 AM 1920.59 UTC 26 MAR 2023.mp3 | Good Times Radio | 6925 kHz AM · 26 Mar 2023, 19:21 UTC
+- kipm-via-undercover-radio-6935-am-2314.22-utc-8-apr-2023_202305 | KIPM via Undercover Radio 6935 AM 2314.22 UTC 8 APR 2023.mp3 | KIPM via Undercover Radio | 6935 kHz AM · 8 Apr 2023, 23:14 UTC
+- radio-48-via-mix-radio-international-6880-am-2257.31-utc-7-oct-2023_202310 | Radio 48 via Mix Radio International 6880 AM 2257.31 UTC 7 OCT 2023.mp3 | Radio 48 via Mix Radio International | 6880 kHz AM · 7 Oct 2023, 22:57 UTC
+- radio-time-machine-6935-usb-2205.55-utc-20-feb-2023_202302 | Radio Time Machine 6935 USB 2205.55 UTC 20 FEB 2023.mp3 | Radio Time Machine | 6935 kHz USB · 20 Feb 2023, 22:06 UTC
+- unid-6880-am-2301.26-utc-21-dec-2024-k-9-dxi_202412 | UNID 6880 AM 2301.26 UTC 21 DEC 2024 (K9DXI).mp3 | Unidentified pirate | 6880 kHz AM · 21 Dec 2024, 23:01 UTC
+- wdog-6905-usb-0035.15-utc-24-nov-2024-k-8-bmz | WDOG 6905 USB 0035.15 UTC 24 NOV 2024 (K8BMZ).mp3 | WDOG | 6905 kHz USB · 24 Nov 2024, 00:35 UTC
+- wdog-6925-usb-2232-utc-6-nov-2021_202111 | WDOG 6925 USB 2232 UTC 6 NOV 2021.mp3 | WDOG | 6925 kHz USB · 6 Nov 2021, 22:32 UTC
+- 02-john-peel-perfumed-garden-radio-london-18.07.67 | #02 John Peel Perfumed Garden Radio London 18.07.67.mp3 | Radio London | 1967-07-18
+- 03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club | London 00 07 1965 1742-1828 Kenny And Cash {Some Edits}.mp3 | Radio London | 1965-07
+- 03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club | London 29 07 1966 0703-0803 Kenny Everett  .mp3 | Radio London | 1966-07-03
+- 03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club | London 30 06 1966 1823-1843 Kenny Everett.mp3 | Radio London | 1966-06-30
+- 04-johnnie-walker-show-radio-caroline-1968_202101 | #04 Johnnie Walker Show Radio Caroline 1968.mp3 | Radio Caroline | 1968
+- 05-john-peel-show-radio-london-11-08-67 | #05 John Peel Show Radio London 11 08 67.mp3 | Radio London | 1967-08-11
+- 06.4-london-final-perfumed-garden-14-08-67-part-4 | #06.4 London Final Perfumed Garden 14 08 67 Part 4.mp3 | Radio London | 1967-08-14
+- 390-27-06-1967-2057-2201-david-sinclair-serenade | 390 - 27-06-1967 - 2057-2201 - David Sinclair - Serenade.mp3 | Radio 390 | 1967-06-27
+
+## Not used: not shortwave (104)
+
+- ShortwavePirateRadioCont | UndercoverRadio1720Am-usb0516z-0547z02-19-12.mp3 | Undercover Radio 1720 AM-USB 0516z-0547z 02-19-12
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Thunder Chicken Radio 12230 USB 1801z-1955z 04-01-23.mp3 | Thunder Chicken Radio 2230 USB 1801z-1955z 04-01-23
+- 1610-am-transmitter-hi-fi-demo | 1610 AM transmitter Hi-Fi Demo.mp3 | 1610 AM Transmitter Hi Fi Demo
+- CaptainMorganShortwave-PirateRadio-13May2012 | CaptainMorgan.MP3 | Captain Morgan Shortwave - Pirate Radio - 13 May 2012
+- GenerationWild100 | Generation Wild 100.mp3 | Generation Wild 100
+- Kblu-ShortwavePirateRadio5-1-08 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232.mp3 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232
+- Kblu-ShortwavePirateRadio5-1-08 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232_64kb.mp3 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232
+- Kblu-ShortwavePirateRadio5-1-08 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232_vbr.mp3 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232
+- NewYearsEvePirateRadio-CrazyWaveAndXfm-swling.com | CrazyWaveRadioNYE.mp3 | New Years Eve Pirate Radio - Crazy Wave and XFM -SWLing.com
+- NorthWoodsRadio-ShortwavePirateRadio-May2012 | NorthWoodsRadio.MP3 | North Woods Radio - Shortwave Pirate Radio - May 2012
+- ReggaePirateRadioBrooklynDec.93 | reggae pirate radio brooklyn dec.93.mp3 | Reggae Pirate Radio Brooklyn Dec. 93
+- Swling.comsPirateRadioRecordingsOnShortwave | 6925USBWolverineRadio00UTC24DEC2012.mp3 | 6925USBWolverineRadio00UTC24DEC2012
+- SwlingPostRecordingRadioStrangeOutpost721April2012 | RadioStrangeOutpost704232012.MP3 | SWLing Post Recording: Radio Strange Outpost #7 21 April 2012
+- WkndPirate | WKND.mp3 | WKND Pirate
+- bingo-genghis-khan-tornado-qso-sb-hr-1695-am-1717-utc-23-dec-2022 | Bingo, Genghis Khan, & Tornado QSO (SB HR) 1695 AM 1717 UTC 23 DEC 2022.mp3 | Bingo, Genghis Khan, & Tornado QSO (SB/HR) 1695 AM 1717 UTC 23 DEC 202
+- commumity-radio-network-1710-am-0110-utc-20-dec-2020 | Commumity Radio Network 1710 AM 0110 UTC 20 DEC 2020.mp3 | Community Radio Network 1710 AM 0110 UTC 20 DEC 2020
+- community-radio-network-1710-am-0039.13-utc-28-jan-2025-k-4-jk | Community Radio Network 1710 AM 0039.13 UTC 28 JAN 2025 (K4JK).mp3 | Community Radio Network 1710 AM 0039 UTC 28 JAN 2025
+- community-radio-network-1710-am-0048.24-utc-11-apr-2023 | Community Radio Network 1710 AM 0048.24 UTC 11 APR 2023.mp3 | Community Radio Network 1710 AM 0048 UTC 11 APR 2023
+- community-radio-network-1710-am-0159-utc-27-dec-2022 | Community Radio Network 1710 AM 0159 UTC 27 DEC 2022.mp3 | Community Radio Network 1710 AM 0159 UTC 27 DEC 2022
+- discradio1215201901150215z | Disc Radio 12-15-2019 0115-0215z.mp3 | Disc Radio 12-15-2019 0123-0215z
+- good-times-radio-1720-am-0322-utc-31-dec-2022 | Good Times Radio 1720 AM 0322 UTC 31 DEC 2022.mp3 | Good Times Radio 1720 AM 0322 UTC 31 DEC 2022
+- jonny-tobacco-radio-20180505-2359 | jonny-tobacco-radio-20180505-2359.mp3 | jonny-tobacco-radio-20180505-2359
+- khmb-1709.985-am-1942.58-utc-24-mar-2023-kfs | KHMB 1709.985 AM 1942.58 UTC 24 MAR 2023 (KFS).mp3 | KHMB 1709.985 AM 1943 UTC 24 MAR 2023
+- kmud-mojave-phone-booth-broadcast | KMUD Mojave Phone Booth Broadcast.mp3 | KMUD Mojave Phone Booth Broadcast
+- kristal-sb-1695-am-1838.55-utc-15-jan-2023 | Kristal (SB) 1695 AM 1838.55 UTC 15 JAN 2023.mp3 | Kristal (SB) 1695 AM 1838 UTC 15 JAN 2023
+- misc-shortwave-pirate-radio | MISC SHORTWAVE PIRATE RADIO.mp3 | MISC SHORTWAVE PIRATE RADIO Dec. 2022
+- music-radio-1620-am-via-unid-6955.11-am-0136.40-utc-9-jun-2023 | Music Radio 1620 AM via UNID 6955.11 AM 0136.40 UTC 9 JUN 2023.mp3 | Music Radio 1620 AM via UNID 6955.11 AM 0136 UTC 9 JUN 2023
+- pirate-radio-20180520-0435-6310 | pirate-radio-20180520-0435-6310.mp3 | pirate-radio-20180520-0435-6310
+- pirate-radio-20180520-0525-6310 | pirate-radio-20180520-0525-6310.mp3 | pirate-radio-20180520-0525-6310
+- pirate-radio-wfdr-6920-mhz-usb-24-dec-2020-2259-utc | Pirate Radio - WFDR - 6920Mhz USB - 24-Dec-2020 2259UTC.mp3 | - WFDR - 6920Mhz USB - 24-Dec-2020 2259UTC
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | (FAKE) COMMERCIAL - THE CONDOM HACK PACK.mp3 | FAKE COMMERCIAL - CONDOOM HACK PACK
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | (Playtime= 60 minutes) #OHR - Story of - Capital Radio - Radio Free America - Radio Atlantis.mp3 | (Playtime= 60 minutes) #OHR - Story of - Capital Radio - Radio Free Am
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | (Playtime=60 minutes) #OHR - Bob LeRoi - Golden Offshore Days.mp3 | (Playtime=60 minutes) #OHR - Bob LeRoi - Golden Offshore Days.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | (Playtime=60 minutes)#OHR RADIO - OFFSHORE HISTORY RADIO - THE EARLY YEARS - OFFSHORE HISTORY RADIO (APRIL03).mp3 | (Playtime=60 minutes)©2021 - #OHR - THE EARLY YEARS - OFFSHORE HISTORY
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | 2022 - COOLAMRADIO - PROGRAM - 60s + 70s Classics.mp3 | 2022 - COOLAMRADIO - PROGRAM - 60s + 70s Classics.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | COOLAM RADIO  -  SOUL SHOW.mp3 | COOLAM RADIO  -  SOUL SHOW.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | COOLAMRADIO - ROLLING STONES - THE FOOTTAPPERS + WHEEL SHUNTERS CLUB GIG - Live in Paradiso-Amsterdam (May 1995).mp3 | COOLAMRADIO - ROLLING STONES - THE FOOTTAPPERS + WHEEL SHUNTERS CLUB G
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | FINAL PIRATING WITH CUMBRE SHOW (2014-03-04).mp3 | FINAL PIRATING WITH CUMBRE SHOW (2014-03-04).mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | HIGH TIMES (FAKE COMMERCIAL) + EVERYBODY MUST GET STONED.mp3 | PROMO - HIGHTIMES MAGAZINE + EVERYBODY MUST GET STONED
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | HOT RADIO - PROGRAM NON-STOP.mp3 | HOT RADIO - PROGRAM NON-STOP.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | PIRATING WITH CUMBRE 01242012 - RADIO BLAHBLAHBLAH.mp3 | @2012 - TUNE - CHRISLOBDELL - YOU ARE LISTENING TO + Simon Dupree - Br
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | PIRATING WITH CUMBRE 03072012 - BIG BOOBS RADIO.mp3 | @2012 - TUNE - CHRISLOBDELL - YOU ARE LISTENING TO + Simon Dupree - Br
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | PIRATING WITH CUMBRE 08292012 - PIRATESFORPEACE PROMO.mp3 | @2012 - IN & OUTRO FOR PWC SHOWS - CHRIS LOBDELL
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | PROGRAM - OHR - THE STORY OF THE RAID ON THE ROSS REVENGE.mp3 | PROGRAM - OHR - THE STORY OF THE RAID ON THE ROSS REVENGE.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | Program - CoolAMRadio 09.mp3 | ©2021 - PROGRAM - COOLAM RADIO (02 -February)
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | Program - CoolAMRadio 10.mp3 | Program - CoolAMRadio 10.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | Program - CoolAMRadio 11.mp3 | Program - CoolAMRadio 11.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | Promo-Radio-Related-Database.mp3 | ©2021 - PROMO - DATABASE (male)X01a
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2012 - INTRO - Spotlight - the Show about the North American Pirate Radio Hall of Fame.mp3 | ©2012 - INTRO - "SPOTLIGHT" - the Show About the North American Pirate
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2013(Re-Edit 2018) - REMEMBRANCE PROGRAM - OHR RADIO _OFFSHORE HISTORY RADIO - WHEN [ OFFSHORE ] PIRATES RULED THE (AIR-) WAVES.mp3 | ©2013 - REMEMBRANCE PROGRAM - OHR RADIO 'OFFSHORE HISTORY RADIO - WHEN
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2016 - PROMO - SWL WINTERFEST2016(USA).mp3 | ©2016 - PROMO - SWL WINTERFEST2016(USA).mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2016 - SHOW - CoolAM Radio - DeeJay Samantha Jones.mp3 | ©2016 - PROGRAM - COOLAM RADIO - SAMANTHA JONES
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2017 - JINGLE - RADIO CAROLINE648 - MEDIUMWAVE - THIS IS CAROLINE (male) 01+A.mp3 | ©2017 - JINGLE - RADIO CAROLINE - 6 4 8 MEDIUMWAVE - THIS IS CAROLINE 
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2017 - JINGLE - RADIO CAROLINE648 - THIS IS CAROLINE - 6 4 8 + BELL.mp3 | ©2017 - JINGLE - RADIO CAROLINE648 - THIS IS CAROLINE - 6 4 8 + BELL
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2017 - JINGLE - RADIO CAROLINE648 - THIS IS CAROLINE - IF YOU NEED - 648 IS THE ANSWERE (female + male) 05+A.mp3 | ©2017 - JINGLE - CAROLINE 648 - THIS IS CAROLINE - IF YOU NEED / 648 I
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2017 - SPECIAL PROMO - RADIO CAROLINE - 648 LAUNCH ANNOUNCEMENT 01AA.mp3 | ©2017 - SPECIAL PROMO -
+- radio-barones-1629-am-1702-utc-11-dec-2022 | Radio Barones 1629 AM 1702 UTC 11 DEC 2022.mp3 | Radio Barones 1629 AM 1702 UTC 11 DEC 2022
+- radio-free-whatever-shortwave-pirate-radio-december-2022 | RADIO FREE WHATEVER shortwave pirate radio December 2022.mp3 | RADIO FREE WHATEVER Shortwave Pirate Radio - December 2022
+- sdr.hfunderground.com_2023-09-03T04_39_17Z_6950.000_usb_Moscow-Coup-Attempt_Zoidberg-Radio | sdr.hfunderground.com_2023-09-03T04_36_38Z_6950.000_usb_Moscow-Coup-Attempt_Zoidberg-Radio.mp3 | sdr.hfunderground.com_2023-09-03T04_36_38Z_6950.000_usb_Moscow-Coup-At
+- sdr.hfunderground.com_2023-09-03T04_39_17Z_6950.000_usb_Moscow-Coup-Attempt_Zoidberg-Radio | sdr.hfunderground.com_2023-09-03T04_39_17Z_6950.000_usb_Moscow-Coup-Attempt_Zoidberg-Radio.mp3 | sdr.hfunderground.com_2023-09-03T04_39_17Z_6950.000_usb_Moscow-Coup-At
+- sdr.k1vl.com_2023-01-29T21_00_29Z_6955.00_usb | radio-free-whatever-shortwave-pirate.mp3 | sdr.k1vl.com_2023-01-29T21_00_29Z_6955.00_usb
+- sycko-radio-pa-sdr-21-nov-2022-0200-0230-utc-6925-usb | UNID-electronica_2022-11-21T03_13_51Z_6925.mp3 | UNID-electronica_2022-11-21T03_13_51Z_6925.mp3
+- undercover-radio-1720-am-0013.02-utc-3-apr-2023 | Undercover Radio 1720 AM 0013.02 UTC 3 APR 2023.mp3 | Undercover Radio 1720 AM 0013 UTC 3 APR 2023
+- undercover-radio-1730-am-0043-utc-13-dec-2022 | Undercover Radio 1730 AM 0043 UTC 13 DEC 2022.mp3 | Undercover Radio 1730 AM 0043 UTC 13 DEC 2022
+- unid-1710-am-0246-utc-25-dec-2022 | UNID 1710 AM 0246 UTC 25 DEC 2022.mp3 | UNID 1710 AM 0246 UTC 25 DEC 2022
+- unid-gr-1640-am-0523.46-utc-28-jan-2023 | UNID (GR) 1640 AM 0523.46 UTC 28 JAN 2023.mp3 | UNID (GR) 1640 AM 0523 UTC 28 JAN 2023
+- unid-gr-1715-am-1658-utc-23-dec-2022 | UNID (GR) 1715 AM 1658 UTC 23 DEC 2022.mp3 | UNID (GR) 1715 AM 1658 UTC 23 DEC 2022
+- unid-gr-1755-am-1728.43-utc-21-jan-2023 | UNID (GR) 1755 AM 1728.43 UTC 21 JAN 2023.mp3 | UNID (GR?) 1755 AM 1728 UTC 21 JAN 2023
+- unid-nl-1620-am-2106.00-utc-11-feb-2023 | UNID (NL) 1620 AM 2106.00 UTC 11 FEB 2023.mp3 | UNID (NL) 1620 AM 2106 UTC 11 FEB 2023
+- unid-nl-1636-am-1857.21-utc-5-feb-2023 | UNID (NL) 1636 AM 1857.21 UTC 5 FEB 2023.mp3 | UNID (NL) 1636 AM 1857 UTC 5 FEB 2023
+- unid-nl-1655-am-1957.56-utc-11-feb-2023 | UNID (NL) 1655 AM 1957.56 UTC 11 FEB 2023.mp3 | UNID (NL) 1655 AM 1958 UTC 11 FEB 2023
+- unid-ru-1611v-am-1530.34-utc-11-dec-2023-tambov | UNID (RU) 1611v AM 1530.34 UTC 11 DEC 2023 (Tambov).mp3 | UNID (RU) 1611v AM 1530 UTC 11 DEC 2023
+- unid-ru-1615v-am-0425.13-utc-31-jan-2023 | UNID (RU) 1615v AM 0425.13 UTC 31 JAN 2023.mp3 | UNID (RU) 1615v AM 0425 UTC 31 JAN 2023
+- unid-ru-1616-am-1533.39-utc-20-jan-2023 | UNID (RU) 1616 AM 1533.39 UTC 20 JAN 2023.mp3 | UNID (RU) 1616 AM 1533 UTC 20 JAN 2023
+- unid-ru-1616-am-1605.04-utc-27-jan-2023 | UNID (RU) 1616 AM 1605.04 UTC 27 JAN 2023.mp3 | UNID (RU) 1616 AM 1605 UTC 27 JAN 2023
+- unid-ru-1616v-am-0413.05-utc-3-feb-2023 | UNID (RU) 1616v AM 0413.05 UTC 3 FEB 2023.mp3 | UNID (RU) 1616v AM 0413 UTC 3 FEB 2023
+- unid-ru-1625v-am-1538-utc-6-dec-2022 | UNID (RU) 1625v AM 1538 UTC 6 DEC 2022.mp3 | UNID (RU) 1625v AM 1538 UTC 6 DEC 2022
+- unid-ru-1629v-am-1729.48-utc-26-feb-2023 | UNID (RU) 1629v AM 1729.48 UTC 26 FEB 2023.mp3 | UNID (RU) 1629v AM 1729 UTC 26 FEB 2023
+- unid-ru-1630v-am-0521-utc-7-jan-2023-oh-5-liz | UNID (RU) 1630v AM 0521 UTC 7 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1630v AM 0521 UTC 7 JAN 2023
+- unid-ru-1639v-am-1532-utc-6-jan-2023 | UNID (RU) 1639v AM 1532 UTC 6 JAN 2023.mp3 | UNID (RU) 1639v AM 1532 UTC 6 JAN 2023
+- unid-ru-1645.6-am-1636.00-utc-4-mar-2023 | UNID (RU) 1645.6 AM 1636.00 UTC 4 MAR 2023.mp3 | UNID (RU) 1645.6 AM 1636 UTC 4 MAR 2023
+- unid-ru-1651.5v-am-1550.56-utc-3-feb-2023 | UNID (RU) 1651.5v AM 1550.56 UTC 3 FEB 2023.mp3 | UNID (RU) 1651.5v AM 1551 UTC 3 FEB 2023
+- unid-ru-1658.5v-am-1527-utc-4-jan-2023 | UNID (RU) 1658.5v AM 1527 UTC 4 JAN 2023.mp3 | UNID (RU) 1658.5v AM 1527 UTC 4 JAN 2023
+- unid-ru-1658v-am-0720.20-utc-26-feb-2023 | UNID (RU) 1658v AM 0720.20 UTC 26 FEB 2023.mp3 | UNID (RU) 1658v AM 0720 UTC 26 FEB 2023
+- unid-ru-1669.5v-am-0517-utc-5-jan-2023-oh-5-liz | UNID (RU) 1669.5v AM 0517 UTC 5 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1669.5v AM 0517 UTC 5 JAN 2023
+- unid-ru-1669v-am-1543-utc-5-jan-2023-oh-5-liz | UNID (RU) 1669v AM 1543 UTC 5 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1669v AM 1543 UTC 5 JAN 2023
+- unid-ru-1676v-am-0501-utc-7-jan-2023-oh-5-liz | UNID (RU) 1676v AM 0501 UTC 7 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1675v AM 0501 UTC 7 JAN 2023
+- unid-ru-1710.5v-am-0547-utc-4-jan-2023-oh-5-liz | UNID (RU) 1710.5v AM 0547 UTC 4 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1710v AM 0547 UTC 4 JAN 2023
+- unid-ru-1719v-am-0730.27-utc-26-feb-2023 | UNID (RU) 1719v AM 0730.27 UTC 26 FEB 2023.mp3 | UNID (RU) 1719v AM 0730 UTC 26 FEB 2023
+- unid-sb-1649-was-1644-was-1645.5-fm-0017-utc-21-dec-2022 | UNID (SB) 1649 was 1644 was 1645.5 FM 0017 UTC 21 DEC 2022.mp3 | UNID (SB) 1649 was 1644/1645.5 FM 0017 UTC 21 DEC 2022
+- unid-sb-1690-am-1556-utc-5-dec-2022 | UNID (SB) 1690 AM 1556 UTC 5 DEC 2022.mp3 | UNID (SB) 1690 AM 1556 UTC 5 DEC 2022
+- unid_2016_05_30_0312 | unid_2016_05_30_0312.mp3 | unid_2016_05_30_0312
+- voice-of-the-sons-of-liberty-1720-am-2327.36-utc-20-apr-2024-w-2-rjo | Voice of the Sons of Liberty 1720 AM 2327.36 UTC 20 APR 2024 (W2RJO).mp3 | Voice Of The Sons Of Liberty 1720 AM 2327 UTC 20 APR 2024
+- wa-1-zms-485.8-am-2350-utc-25-dec-2022 | WA1ZMS 485.8 AM 2350 UTC 25 DEC 2022.mp3 | WA1ZMS 486 AM 2350 UTC 25 DEC 2022
+- wblr-1740-am-0125.44-utc-23-apr-2023 | WBLR 1740 AM 0125.44 UTC 23 APR 2023.mp3 | WBLR 1740 AM 0125 UTC 23 APR 2023
+- wfzy-various-usb-0226.23-utc-2-jun-2024-k-3-fef | WFZY Various USB 0226.23 UTC 2 JUN 2024 (K3FEF).mp3 | WFZY Fuzzy Radio various freq USB 0226 UTC 2 JUN 2024
+- wi-2-xlq-486v-am-0356.56-utc-25-dec-2023-kt-4-rs | WI2XLQ 486v AM 0356.56 UTC 25 DEC 2023 (KT4RS).mp3 | WI2XLQ 486v AM 0357 UTC 25 DEC 2023
+- witte-tornado-and-lady-1647-am-1903.06-utc-15-jan-2023 | Witte Tornado and Lady 1647 AM 1903.06 UTC 15 JAN 2023.mp3 | Witte Tornado And Lady 1647 AM 1903 UTC 15 JAN 2023
+- wtf-radio-worldwide-1720-am-usb-0204.40-utc-12-feb-2023 | WTF Radio Worldwide 1720 AM & USB 0204.40 UTC 12 FEB 2023.mp3 | WTF Radio Worldwide 1720 AM/USB 0204 UTC 12 FEB 2023
+- xfm-4185-am-2022-12-17-20-05-10 | XFM_SomeVelvetMorning-PrimalScream_2022_12_17_20_01_26.mp3 | XFM_SomeVelvetMorning-PrimalScream_2022_12_17_20_01_26.mp3
+- xfm-4185-am-2022-12-17-20-05-10 | XFM_SomeVelvetMorning_Hazelwood-Sinatra_2022_12_17_19_55_05.mp3 | XFM_SomeVelvetMorning_Hazelwood-Sinatra_2022_12_17_19_55_05.mp3
+- xmas-music-22-dec-2022-0013-0030-utc-6975-sam | Xmas-music_22Dec2022_0013-0030UTC_6975-SAM.mp3 | Xmas-music_22Dec2022_0013-0030UTC_6975-SAM.mp3
+- xmas-music-22-dec-2022-0013-0030-utc-6975-sam | Xmas-music_22Dec2022_0110UTC_6975-SAM.mp3 | Xmas-music_22Dec2022_0110UTC_6975-SAM.mp3
+- yeah-man-radio-2022-12-17 | YEAH MAN RADIO 2022-12-17.mp3 | YEAH MAN RADIO shortwave pirate 2022 12 17
+
+## Not used: off the pirate band (212)
+
+- 6.27-mhz-smokey-dog-radio-october-16-2023 | 6.27 MHz Smokey Dog Radio - October 16, 2023.mp3 | 6.27 MHz Smoky Dog Radio October 16, 2023
+- BorderhunterRadio15.5MHz22SEP1321 | BorderhunterRadio-15.5MHz-22SEP13-21.mp3 | Borderhunter Radio 15.5 MHz 22 SEP 13 21
+- RadioSpaceshuttleIntl20Sept151900Z13600KHzFinalBroadcastJimClaryRotaSpain | Radio Spaceshuttle Int'l - 20Sept15-1900Z - 13600 kHz - Final Broadcast - Jim Clary - Rota Spain.mp3 | Radio Spaceshuttle Int'l 20 Sept 15 1900 Z 13600 K Hz Final Broadcast 
+- XfmShortwavePirateRadio-NewYearsEve | 6540kHzXFM0410UTC01Jan12.MP3 | 6540kHzXFM0410UTC01Jan12.MP3
+- XfmShortwavePirateRadio-NewYearsEve | 6540kHzXFM0515UTC01Jan12trim.mp3 | 6540kHzXFM0515UTC01Jan12trim.mp3
+- akenzo-5780-am-1845-utc-8-jan-2023 | Akenzo 5780 AM 1845 UTC 8 JAN 2023.mp3 | Zender Akenzo 5780 AM 1845 UTC 8 JAN 2023
+- anthony-radio-6295-am-2110.20-utc-29-aug-2023 | Anthony Radio 6295 AM 2110.20 UTC 29 AUG 2023.mp3 | Anthony Radio 6295 AM 2110 UTC 29 AUG 2023
+- anthony-radio-poland-6300-k-hz-c-quam-am-1934-utc-5-aug-2022-lublin-poland | Anthony Radio Poland 6300 kHz C-QUAM AM 1934 UTC 5 Aug 2022 Lublin Poland.mp3 | Anthony Radio (PL) 6300 C-QUAM 1934 UTC 5 Aug 2022
+- bbc-world-service-25700-am-1402.58-utc-5-oct-2023 | BBC World Service 25700 AM 1402.58 UTC 5 OCT 2023.mp3 | BBC World Service 25700 AM 1403 UTC 5 OCT 2023
+- bbc-world-service-25900-am-1624.16-utc-4-nov-2023-uno | BBC World Service 25900 AM 1624.16 UTC 4 NOV 2023 (uno).mp3 | BBC World Service 25900 AM 1624 UTC 4 NOV 2023
+- blue-moon-radio-6206.5-am-1643.34-utc-29-jan-2023 | Blue Moon Radio 6206.5 AM 1643.34 UTC 29 JAN 2023.mp3 | Blue Moon Radio 6206.5 AM 1643 UTC 29 JAN 2023
+- borderhunter-radio-21455-mhz-27-december-2013-1617-utc | BorderhunterRadio-21455MHz-27December2013-1617UTC.mp3 | Borderhunter Radio 21455 MHz 27 December 2013 1617 UTC
+- crazy-wave-radio-6300-am-0235-utc-01-jan-2012 | Crazy Wave Radio 6300 AM 0235 UTC 01 JAN 2012.mp3 | Crazy Wave Radio 6300 AM 0235 UTC 1 JAN 2012
+- cupid-radio-21460-am-1641.21-utc-22-jan-2023 | Cupid Radio 21460 AM 1641.21 UTC 22 JAN 2023.mp3 | Cupid Radio 21460 AM 1641 UTC 22 JAN 2023
+- cupid-radio-21460-am-1745.00-utc-29-jan-2023 | Cupid Radio 21460 AM 1745.00 UTC 29 JAN 2023.mp3 | Cupid Radio 21460 AM 1745 UTC 29 JAN 2023
+- demo-radio-then-cqew-radio-5050-5060-am-0025.21-utc-6-aug-2023 | Demo Radio then CQEW Radio 5050-5060 AM 0025.21 UTC 6 AUG 2023.mp3 | Demo Radio Then CQEW Radio 5050 5060 AM 0025 UTC 6 AUG 2023
+- dr.-detroit-radiogram-via-radio-illuminati-5185-am-0005.56-utc-18-mar-2023 | Dr. Detroit Radiogram via Radio Illuminati 5185 AM 0005.56 UTC 18 MAR 2023.mp3 | Dr. Detroit Radiogram via Radio Illuminati 5185 AM 0006 UTC 18 MAR 202
+- dutch-qso-6285-am-1718.30-utc-25-feb-2023 | Dutch QSO 6285 AM 1718.30 UTC 25 FEB 2023.mp3 | Dutch QSO 6285 AM 1718 UTC 25 FEB 2023
+- echo-charlie-3470-lsb-0121.17-utc-21-jan-2024-k-1-vl | Echo Charlie 3470 LSB 0121.17 UTC 21 JAN 2024 (K1VL).mp3 | Echo Charlie 3470 LSB 0121 UTC 21 JAN 2024
+- free-radio-bahia-15625-am-1624-utc-18-dec-2022 | Free Radio Bahia 15625 AM 1624 UTC 18 DEC 2022.mp3 | Free Radio Bahia 15625 AM 1624 UTC 18 DEC 2022
+- hambone-radio-7285-am-0547.58-utc-29-mar-2023-raleigh | Hambone Radio 7285 AM 0547.58 UTC 29 MAR 2023 (Raleigh).mp3 | Hambone Radio 7285 AM 0548 UTC 29 MAR 2023
+- harmony-5775-am-2322-utc-10-dec-2022 | Harmony 5775 AM 2322 UTC 10 DEC 2022.mp3 | Harmony 5775 AM 2322 UTC 10 DEC 2022
+- harmony-5780-am-0505.36-utc-22-nov-2024-ea-8-bfk | Harmony 5780 AM 0505.36 UTC 22 NOV 2024 (EA8BFK).mp3 | Harmony 5780 AM 0505 UTC 22 NOV 2024
+- hikari-fm-11289.4-am-0145.39-utc-18-dec-2023-kfs | Hikari FM 11289.4 AM 0145.39 UTC 18 DEC 2023 (KFS).mp3 | Hikari FM 11289.4 AM 0145 UTC 18 DEC 2023
+- hikari-fm-11515-am-1632.17-utc-28-sep-2024-kfs | Hikari FM 11515 AM 1632.17 UTC 28 SEP 2024 (KFS).mp3 | Hikari FM 11515 AM 1632 UTC 28 SEP 2024
+- hikari-fm-6200-am-0511.11-utc-6-nov-2023-utah | Hikari FM 6200 AM 0511.11 UTC 6 NOV 2023 (Utah).mp3 | Hikari FM 6200 AM 0511 UTC 6 NOV 2023
+- hikari-fm-6200-am-0743.50-utc-10-nov-2023-uno | Hikari FM 6200 AM 0743.50 UTC 10 NOV 2023 (uno).mp3 | Hikari FM 6200 AM 0743 UTC 10 NOV 2023
+- ikaros-radio-24997.25-am-1510.54-utc-4-may-2023 | Ikaros Radio 24997.25 AM 1510.54 UTC 4 MAY 2023.mp3 | Ikaros Radio 24997.25 AM 1511 UTC 4 MAY 2023
+- jazz-for-the-end-of-the-world-7305-am-0347.26-utc-14-mar-2023 | Jazz for the End of the World 7305 AM 0347.26 UTC 14 MAR 2023.mp3 | Jazz For The End Of The World 7305 AM 0347 UTC 14 MAR 2023
+- johnny-tobacco-6285-am-1747.52-utc-25-mar-2023 | Johnny Tobacco 6285 AM 1747.52 UTC 25 MAR 2023.mp3 | Johnny Tobacco 6285 AM 1747 UTC 25 MAR 2023
+- johnny-tobacco-6303-am-1621.51-utc-4-feb-2023 | Johnny Tobacco 6303 AM 1621.51 UTC 4 FEB 2023.mp3 | Johnny Tobacco 6303 AM 1621 UTC 4 FEB 2023
+- johnny-tobbaco-6280-6285-am-1749.49-utc-27-jan-2024-nw-ireland | Johnny Tobbaco 6280-6285 AM 1749.49 UTC 27 JAN 2024 (NW Ireland).mp3 | Johnny Tobbaco 6280 6285 AM 1749 UTC 27 JAN 2024
+- jolly-roger-radio-6210-mhz-9-november-1980-2300-utc | JollyRogerRadio-6210MHz-9November1980-2300UTC.mp3 | Jolly Roger Radio 6210 MHz 9 November 1980 2300 UTC
+- kbj-kick-back-jack-26845-am-2325.44-utc-11-mar-2023 | KBJ Kick Back Jack 26845 AM 2325.44 UTC 11 MAR 2023.mp3 | KBJ Kick Back Jack 26845 AM 2325 UTC 11 MAR 2023
+- kbj-kick-back-jack-26845-am-2344.18-utc-11-mar-2023 | KBJ Kick Back Jack 26845 AM 2344.18 UTC 11 MAR 2023.mp3 | KBJ Kick Back Jack 26845 AM 2344 UTC 11 MAR 2023
+- key-channel-radio-6670-6672-am-1653.45-utc-8-apr-2023 | Key Channel Radio 6670-6672 AM 1653.45 UTC 8 APR 2023.mp3 | Key Channel Radio 6670-6672 AM 1653 UTC 8 APR 2023
+- king-shortwave-6210-am-1656-utc-24-dec-2022 | King Shortwave 6210 AM 1656 UTC 24 DEC 2022.mp3 | King Shortwave 6210 AM 1656 UTC 24 DEC 2022
+- kvhf-6420-mhz-9-november-1980-0615-utc | KVHF-6420MHz-9November1980-0615UTC.mp3 | KVHF 6420 MHz 9 November 1980 0615 UTC
+- la-voz-de-tu-conciencia-6010-am-0502.18-utc-11-apr-2023 | La Voz de tu Conciencia 6010 AM 0502.18 UTC 11 APR 2023.mp3 | La Voz de tu Conciencia 6010 AM 0502 UTC 11 APR 2023
+- los-santos-rock-radio-via-unid-brazil-7575.16-am-1543.49-utc-3-mar-2023 | Los Santos Rock Radio via UNID (Brazil) 7575.16 AM 1543.49 UTC 3 MAR 2023.mp3 | Los Santos Rock Radio via UNID (BR) 7575.16 AM 1543 UTC 3 MAR 2023
+- music-and-political-speech-3689.94-am-0607-utc-21-mar-2023 | Music and Political Speech 3689.94 AM 0607 UTC 21 MAR 2023.mp3 | Music And Political Speech 3689.94 AM 0607 UTC 21 MAR 2023
+- music-in-the-am-window-3870-am-0802.07-utc-26-feb-2023 | Music in the AM Window 3870 AM 0802.07 UTC 26 FEB 2023.mp3 | Music in the AM Window 3870 AM 0802 UTC 26 FEB 2023
+- music-in-the-am-window-3874-am-0711.48-utc-12-mar-2023 | Music in the AM Window 3874 AM 0711.48 UTC 12 MAR 2023.mp3 | Music in the AM Window 3874 AM 0711 UTC 12 MAR 2023
+- music-in-the-am-window-3875-am-1939.12-utc-4-mar-2023 | Music in the AM Window 3875 AM 1939.12 UTC 4 MAR 2023.mp3 | Music in the AM Window 3875 AM 1939 UTC 4 MAR 2023
+- music-in-the-am-window-3880-am-0626.45-utc-30-jan-2023 | Music in the AM Window 3880 AM 0626.45 UTC 30 JAN 2023.mp3 | Music in the AM Window 3880 AM 0626 UTC 30 JAN 2023
+- music-in-the-am-window-3880-am-0713.55-utc-20-feb-2023 | Music in the AM Window 3880 AM 0713.55 UTC 20 FEB 2023.mp3 | Music In The AM Window 3880 AM 0714 UTC 20 FEB 2023
+- music-in-the-am-window-3880-am-0727.01-utc-11-feb-2023 | Music in the AM Window 3880 AM 0727.01 UTC 11 FEB 2023.mp3 | Music In The AM Window 3880 AM 0727 UTC 11 FEB 2023
+- music-in-the-am-window-3885-am-0749.43-utc-4-feb-2023 | Music in the AM Window 3885 AM 0749.43 UTC 4 FEB 2023.mp3 | Music in the AM Window 3885 AM 0749 UTC 4 FEB 2023
+- music-in-the-am-window-3885v-am-0653.10-utc-17-jul-2023 | Music in the AM Window 3885v AM 0653.10 UTC 17 JUL 2023.mp3 | Music In The AM Window 3885v AM 0653 UTC 17 JUL 2023
+- music-waves-radio-3940-am-2027.06-utc-17-aug-2024-plonsk | Music Waves Radio 3940 AM 2027.06 UTC 17 AUG 2024 (Plonsk).mp3 | Music Wave Radio 3940 AM 2027 UTC 17 AUG 2024
+- myanmar-radio-5985-am-1503.30-utc-9-may-2023 | Myanmar Radio 5985 AM 1503.30 UTC 9 MAY 2023.mp3 | Myanmar Radio 5985 AM 1503 UTC 9 MAY 2023
+- myanmar-radio-5985-am-1529.48-utc-28-mar-2023 | Myanmar Radio 5985 AM 1529.48 UTC 28 MAR 2023.mp3 | Myanmar Radio 5985 AM 1529 UTC 28 MAR 2023
+- oldies-radio-br-15010v-am-1701.35-utc-28-jan-2023 | Oldies Radio (BR) 15010v AM 1701.35 UTC 28 JAN 2023.mp3 | Oldies Radio (BR) 15010v AM 1701 UTC 28 JAN 2023
+- oldies-radio-br-21485v-am-2127.04-utc-11-jan-2023-py-2-gn | Oldies Radio (BR) 21485v AM 2127.04 UTC 11 JAN 2023 (PY2GN).mp3 | Oldies Radio (BR) 21485v AM 2127 UTC 11 JAN 2023
+- political-speech-3725v-am-0613.19-utc-20-mar-2023 | Political Speech 3725v AM 0613.19 UTC 20 MAR 2023.mp3 | Political Speech 3725v AM 0613 UTC 20 MAR 2023
+- progzilla-radio-3975-am-1638.36-utc-15-jan-2024-twente | Progzilla Radio 3975 AM 1638.36 UTC 15 JAN 2024 (Twente).mp3 | Progzilla Radio via Shortwave Radio 3975 AM 1638 UTC 15 JAN 2024
+- progzilla-radio-3975-am-2127.07-utc-11-nov-2024-g-4-szm | Progzilla Radio 3975 AM 2127.07 UTC 11 NOV 2024 (G4SZM).mp3 | Progzilla Radio 3975 AM 2127 UTC 11 NOV 2024
+- qso-w-7-wrx-w-0-vmc-14330-am-0011.15-utc-23-may-2023 | QSO W7WRX W0VMC 14330 AM 0011.15 UTC 23 MAY 2023.mp3 | QSO W7WRX W0VMC 14330 AM 0011 UTC 23 MAY 2023
+- radio-antares-7400-am-0443.37-utc-10-feb-2023-brasilia | Radio Antares 7400 AM 0443.37 UTC 10 FEB 2023 (Brasilia).mp3 | Radio Antares 7400 AM 0443 UTC 10 FEB 2023
+- radio-antares-7400-am-0533.51-utc-16-feb-2023 | Radio Antares 7400 AM 0533.51 UTC 16 FEB 2023.mp3 | Radio Antares 7400 AM 0533 UTC 16 FEB 2023
+- radio-antares-7400.07-am-2155.32-utc-29-jan-2023-brasilia | Radio Antares 7400.07 AM 2155.32 UTC 29 JAN 2023 (Brasilia).mp3 | Radio Antares 7400.07 AM 2155 UTC 29 JAN 2023
+- radio-azteca-relay-5190-am-1704-utc-31-oct-2020 | Radio Azteca (Relay) 5190 AM 1704 UTC 31 OCT 2020.mp3 | Radio Azteca (relay) 5190 AM 1704 UTC 31 OCT 2020
+- radio-azteca-relay-5190-am-1913-utc-8-nov-2020 | Radio Azteca (Relay) 5190 AM 1913 UTC 8 NOV 2020.mp3 | Radio Azteca (relay) 5190 AM 1913 UTC 8 NOV 2020
+- radio-bretania-6306v-am-1836.45-utc-25-dec-2023-g-4-szm | Radio Bretania 6306v AM 1836.45 UTC 25 DEC 2023 (G4SZM).mp3 | Radio Bretania 6306v AM 1836 UTC 25 DEC 2023
+- radio-cidade-oldies-br-10230-am-0008-utc-29-mar-2022 | Radio Cidade Oldies (BR) 10230 AM 0008 UTC 29 MAR 2022.mp3 | Radio Cidade Oldies (BR) 10230 AM 0008 UTC 29 MAR 2022
+- radio-confusion-13992-mhz-20-october-1980-0100-utc | RadioConfusion-13992MHz-20October1980-0100UTC.mp3 | Radio Confusion 13992 MHz 20 October 1980 0100 UTC
+- radio-continental-7585-am-0218.55-utc-15-jul-2023 | Radio Continental 7585 AM 0218.55 UTC 15 JUL 2023.mp3 | Radio Continental 7585 AM 0219 UTC 15 JUL 2023
+- radio-continental-7585-am-2212.19-utc-23-mar-2023 | Radio Continental 7585 AM 2212.19 UTC 23 MAR 2023.mp3 | Radio Continental 7585 AM 2212 UTC 23 MAR 2023
+- radio-cuckoo-6280-am-1709-utc-24-dec-2022 | Radio Cuckoo 6280 AM 1709 UTC 24 DEC 2022.mp3 | Radio Cuckoo 6280 AM 1709 UTC 24 DEC 2022
+- radio-dx-5045-am-0827.09-utc-24-dec-2023-vk-2-ggc | Radio DX 5045 AM 0827.09 UTC 24 DEC 2023 (VK2GGC).mp3 | Radio DX 5045 AM 0827 UTC 24 DEC 2023
+- radio-eldorado-7825-usb-1952.55-utc-8-fe-2025-g-4-szm | Radio Eldorado 7825 USB 1952.55 UTC 8 FE 2025 (G4SZM).mp3 | Radio Eldorado 7825 USB 1953 UTC 8 FEB 2025
+- radio-eldorado-7945v-usb-2346.26-utc-13-feb-2023 | Radio Eldorado 7945v USB 2346.26 UTC 13 FEB 2023.mp3 | Radio Eldorado 7945v USB 2346 UTC 13 FEB 2023
+- radio-eldorado-9370-usb-0122.31-utc-3-feb-2025-k-3-fef | Radio Eldorado 9370 USB 0122.31 UTC 3 FEB 2025 (K3FEF).mp3 | Radio Eldorado 9370 USB 0122 UTC 3 FEB 2025
+- radio-europa-5835-am-1700.17-utc-11-jun-2023 | Radio Europa 5835 AM 1700.17 UTC 11 JUN 2023.mp3 | Radio Europa 5835 AM 1700 UTC 11 JUN 2023
+- radio-europa-5835-am-1736.38-utc-1-apr-2024-romania | Radio Europa 5835 AM 1736.38 UTC 1 APR 2024 (Romania).mp3 | Radio Europa 5835 AM 1736 UTC 1 APR 2024
+- radio-europa-5835.2-am-1530.11-utc-10-feb-2023 | Radio Europa 5835.2 AM 1530.11 UTC 10 FEB 2023.mp3 | Radio Europa 5835.2 AM 1530 UTC 10 FEB 2023
+- radio-europa-5835.2-am-1533.16-utc-8-feb-2023 | Radio Europa 5835.2 AM 1533.16 UTC 8 FEB 2023.mp3 | Radio Europa 5835.2 AM 1533 UTC 8 FEB 2023
+- radio-europa-5835.2-am-1901.22-utc-31-jan-2023 | Radio Europa 5835.2 AM 1901.22 UTC 31 JAN 2023.mp3 | Radio Europa 5835.2 AM 1901 UTC 31 JAN 2023
+- radio-europa-5835.2-am-1905.30-utc-11-nov-2024-oe-3-kdc | Radio Europa 5835.2 AM 1905.30 UTC 11 NOV 2024 (OE3KDC).mp3 | Radio Europa 5835.2 AM 1905 UTC 11 NOV 2024
+- radio-europa-5835.20-am-1532.16-utc-7-feb-2023 | Radio Europa 5835.20 AM 1532.16 UTC 7 FEB 2023.mp3 | Radio Europa 5835.20 AM 1532 UTC 7 FEB 2023
+- radio-europa-5835.20-am-1622.53-utc-8-jan-2023 | Radio Europa 5835.20 AM 1622.53 UTC 8 JAN 2023.mp3 | Radio Europa 5835.20 AM 1623 UTC 8 JAN 2023
+- radio-europa-5835.20-am-1623.24-utc-28-jan-2023 | Radio Europa 5835.20 AM 1623.24 UTC 28 JAN 2023.mp3 | Radio Europa 5835.20 AM 1623 UTC 28 JAN 2023
+- radio-free-gospel-do-ceara-12005.94-am-2157.00-utc-25-mar-2023 | Radio Free Gospel do Ceará 12005.94 AM 2157.00 UTC 25 MAR 2023.mp3 | Radio Free Gospel Do Ceará 12005.94 AM 2157 UTC 25 MAR 2023
+- radio-gtp-via-unid-br-7575.16-am-1905.14-utc-5-mar-2023 | Radio GTP via UNID (BR) 7575.16 AM 1905.14 UTC 5 MAR 2023.mp3 | Radio GTP via UNID (BR) 7575.16 AM 1905 UTC 5 MAR 2023
+- radio-inconfidencia-6010-am-2342.38-utc-11-jan-2025-22235 | Rádio Inconfidência 6010 AM 2342.38 UTC 11 JAN 2025 (22235).mp3 | Rádio Inconfidência 6010 AM 2342 UTC 11 JAN 2025
+- radio-mali-5995-am-0551.15-utc-21-aug-2024-uno | Radio Mali 5995 AM 0551.15 UTC 21 AUG 2024 (uno).mp3 | Radio Mali 5995 AM 0551 UTC 21 AUG 2024
+- radio-nacional-da-amazonia-6180-am-0812.45-utc-5-feb-2024-uno | Rádio Nacional da Amazônia 6180 AM 0812.45 UTC 5 FEB 2024 (uno).mp3 | Rádio Nacional Da Amazônia 6180 AM 0812 UTC 5 FEB 2024
+- radio-parade-international-8485-am-1825.43-utc-18-feb-2023 | Radio Parade International 8485 AM 1825.43 UTC 18 FEB 2023.mp3 | Radio Parade International 8485 AM 1825 UTC 18 FEB 2023
+- radio-rock-revolution-5880-am-1744-utc-15-jan-2023 | Radio Rock Revolution 5880 AM 1744 UTC 15 JAN 2023.mp3 | Radio Rock Revolution 5880 AM 1744 UTC 15 JAN 2023
+- radio-saturno-6150-am-0247.20-utc-12-jan-2023 | Radio Saturno 6150 AM 0247.20 UTC 12 JAN 2023.mp3 | Radio Saturno 6150 AM 0247 UTC 12 JAN 2023
+- radio-saturno-6150-am-1928.09-utc-15-dec-2024-py-2-81502 | Radio Saturno 6150 AM 1928.09 UTC 15 DEC 2024 (PY2-81502).mp3 | Radio Saturno 6150 AM 1928 UTC 15 DEC 2024
+- radio-transglobe-12000.3-am-2353.29-utc-16-jan-2023-bonaire | Radio Transglobe 12000.3 AM 2353.29 UTC 16 JAN 2023 (Bonaire).mp3 | Rádio Transglobe 12000.3 AM 2353 UTC 16 JAN 2023
+- radio-triple-l-6300-am-1852.53-utc-18-mar-2023 | Radio Triple L 6300 AM 1852.53 UTC 18 MAR 2023.mp3 | Radio Triple L 6300 AM 1852 UTC 18 MAR 2023
+- radio-vostochnaya-zvezda-6200-am-0617.50-utc-16-aug-2023 | Radio Vostochnaya Zvezda 6200 AM 0617.50 UTC 16 AUG 2023.mp3 | Radio Vostochnaya Zvezda 6200 AM 0617 UTC 16 AUG 2023
+- radio-vostochnaya-zvezda-6200-am-0617.58-utc-16-jul-2023 | Radio Vostochnaya Zvezda 6200 AM 0617.58 UTC 16 JUL 2023.mp3 | Radio Vostochnaya Zvezda 6200 AM 0618 UTC 16 JUL 2023
+- radio-vostochnaya-zvezda-7320-am-0109.44-utc-11-apr-2023 | Radio Vostochnaya Zvezda 7320 AM 0109.44 UTC 11 APR 2023.mp3 | Radio Vostochnaya Zvezda 7320 AM 0109 UTC 11 APR 2023
+- radio-vostochnaya-zvezda-7320-am-0329.14-utc-3-apr-2023 | Radio Vostochnaya Zvezda 7320 AM 0329.14 UTC 3 APR 2023.mp3 | Radio Vostochnaya Zvezda 7320 AM 0329 UTC 3 APR 2023
+- radio-vostochnaya-zvezda-7320-am-0403.54-utc-17-apr-2023 | Radio Vostochnaya Zvezda 7320 AM 0403.54 UTC 17 APR 2023.mp3 | Radio Vostochnaya Zvezda 7320 AM 0404 UTC 17 APR 2023
+- radio-vostochnaya-zvezda-7325-fm-0557.43-utc-29-mar-2023 | Radio Vostochnaya Zvezda 7325 FM 0557.43 UTC 29 MAR 2023.mp3 | Radio Vostochnaya Zvezda 7325 FM 0557 UTC 29 MAR 2023
+- radio-vostochnaya-zvezda-7400-am-0352.31-utc-26-jun-2023 | Radio Vostochnaya Zvezda 7400 AM 0352.31 UTC 26 JUN 2023.mp3 | Radio Vostochnaya Zvezda 7400 AM 0352 UTC 26 JUN 2023
+- radio-vostochnaya-zvezda-7400-am-0401.39-utc-21-jun-2023 | Radio Vostochnaya Zvezda 7400 AM 0401.39 UTC 21 JUN 2023.mp3 | Radio Vostochnaya Zvezda 7400 AM 0401 UTC 21 JUN 2023
+- radio-vostochnaya-zvezda-7400-am-0707.45-utc-19-jun-2023 | Radio Vostochnaya Zvezda 7400 AM 0707.45 UTC 19 JUN 2023.mp3 | Radio Vostochnaya Zvezda 7400 AM 0707 UTC 19 JUN 2023
+- rock-165-6285.04-am-0420-utc-26-dec-2022 | Rock 165 6285.04 AM 0420 UTC 26 DEC 2022.mp3 | Rock 165 6285 AM 0420 UTC 26 DEC 2022
+- rock-165-6285.04-am-0708-utc-25-dec-2022 | Rock 165 6285.04 AM 0708 UTC 25 DEC 2022.mp3 | Rock 165 6285 AM 0708 UTC 25 DEC 2022
+- stoned-pony-radio-4070-usb-2227-utc-18-nov-2021 | Stoned Pony Radio 4070 USB 2227 UTC 18 NOV 2021.mp3 | Stoned Pony Radio 4070 USB 2227 UTC 18 NOV 2021
+- stoned-pony-radio-4070-usb-2253-utc-14-nov-2021 | Stoned Pony Radio 4070 USB 2253 UTC 14 NOV 2021.mp3 | Stoned Pony Radio 4070 USB 2253 UTC 14 NOV 2021
+- sycko-radio-6950-then-4185-am-0058.25-utc-12-sep-2023 | Sycko Radio 6950 then 4185 AM 0058.25 UTC 12 SEP 2023.mp3 | Sycko Radio 6950 then 4185 AM 0058 UTC 12 SEP 2023
+- sycko-radio-jammed-by-zeke-4070-usb-0107-utc-14-nov-2021 | Sycko Radio (jammed by Zeke) 4070 USB 0107 UTC 14 NOV 2021.mp3 | Sycko Radio (jammed by Zeke) 4070 USB 0107 UTC 14 NOV 2021
+- sycko-radio-via-pa-sdr-18-nov-2022-end-0415-utc-4185-usb | Sycko-Radio_via-PA-SDR_18Nov2022_end0415UTC_4185USB.mp3 | Sycko Radio Via PA SDR 18 Nov 2022 End 0415 UTC 4185 USB
+- technical-man-3911.5-am-1921-utc-8-jan-2023 | Technical Man 3911.5 AM 1921 UTC 8 JAN 2023.mp3 | Technical Man 3911.5 AM 1921 UTC 8 JAN 2023
+- thunder-chciken-radio-4180-usb-0219-utc-30-dec-2022 | Thunder Chciken Radio 4180 USB 0219 UTC 30 DEC 2022.mp3 | Thunder Chciken Radio 4180 USB 0219 UTC 30 DEC 2022
+- thunder-chicken-broadcasting-system-12230-usb-1549.38-utc-19-mar-2023 | Thunder Chicken Broadcasting System 12230 USB 1549.38 UTC 19 MAR 2023.mp3 | Thunder Chicken Broadcasting System 12230 USB 1549 UTC 19 MAR 2023
+- thunder-chicken-radio-thanksgiving-2022-hfunderground-com-25-nov-2022-0414-utc-4185-usb-trimmed | Thunder-Chicken-Radio_Thanksgiving-2022_hfunderground-com_25Nov2022_0414UTC_4185USB_trimmed.mp3 | Thunder Chicken Radio Thanksgiving 2022 Hfunderground Com 25 Nov 2022 
+- two-unids-indonesia-4150-am-1508.43-utc-27-apr-2023 | Two UNIDs (Indonesia) 4150 AM 1508.43 UTC 27 APR 2023.mp3 | Two UNIDs (Indonesia) 4150 AM 1508 UTC 27 APR 2023
+- ukrainian-war-instruction-5013-usb-1940-utc-12-feb-2023 | Ukrainian war instruction 5013 USB 1940 UTC 12 FEB 2023.mp3 | Ukrainian War Instruction 5013 USB 1940 UTC 12 FEB 2023
+- unid-17975-fm-1758.42-utc-4-oct-2023 | UNID 17975 FM 1758.42 UTC 4 OCT 2023.mp3 | UNID 17975 FM 1758 UTC 4 OCT 2023
+- unid-26685-fm-1756.21-utc-17-feb-2023-k-3-fef | UNID 26685 FM 1756.21 UTC 17 FEB 2023 (K3FEF).mp3 | UNID 26685 FM 1756 UTC 17 FEB 2023
+- unid-26885-am-2142.41-utc-4-oct-2023 | UNID 26885 AM 2142.41 UTC 4 OCT 2023.mp3 | UNID 26885 AM 2142 UTC 4 OCT 2023
+- unid-26895-am-2047.43-utc-28-oct-2023-kfs | UNID 26895 AM 2047.43 UTC 28 OCT 2023 (KFS).mp3 | UNID 26895 AM 2047 UTC 28 OCT 2023
+- unid-27800v-fm-0108.03-utc-10-jun-2024-kfs | UNID 27800v FM 0108.03 UTC 10 JUN 2024 (KFS).mp3 | UNID 27800v FM 0108 UTC 10 JUN 2024
+- unid-3870-lsb-0630.11-utc-12-jan-2025-w-3-hfu | UNID 3870 LSB 0630.11 UTC 12 JAN 2025 (W3HFU).mp3 | UNID 3870 LSB 0630 UTC 12 JAN 2025
+- unid-4015-usb-0219.32-utc-9-mar-2023 | UNID 4015 USB 0219.32 UTC 9 MAR 2023.mp3 | UNID 4015 USB 0219 UTC 9 MAR 2023
+- unid-4940-am-0258.02-utc-22-jan-2023 | UNID 4940 AM 0258.02 UTC 22 JAN 2023.mp3 | UNID 4940 AM 0258 UTC 22 JAN 2023
+- unid-5529-usb-2026.40-utc-14-jan-2023 | UNID 5529 USB 2026.40 UTC 14 JAN 2023.mp3 | UNID 5529 USB 2026 UTC 14 JAN 2023
+- unid-5860-usb-0143.31-utc-24-dec-2024-kx-4-az | UNID 5860 USB 0143.31 UTC 24 DEC 2024 (KX4AZ).mp3 | UNID 5860 USB 0143 UTC 24 DEC 2024
+- unid-6139.86-am-1549.23-utc-2-feb-2023 | UNID 6139.86 AM 1549.23 UTC 2 FEB 2023.mp3 | UNID 6139.86 AM 1549 UTC 2 FEB 2023
+- unid-6145-am-0142.59-utc-16-aug-2024-raleigh | UNID 6145 AM 0142.59 UTC 16 AUG 2024 (Raleigh).mp3 | UNID 6145 AM 0143 UTC 16 AUG 2024
+- unid-6274.54-am-1720.50-utc-11-feb-2023 | UNID 6274.54 AM 1720.50 UTC 11 FEB 2023.mp3 | UNID 6274.54 AM 1720 UTC 11 FEB 2023
+- unid-6285-am-0311.43-utc-1-jan-2024-raleigh | UNID 6285 AM 0311.43 UTC 1 JAN 2024 (Raleigh).mp3 | UNID 6285 AM 0311 UTC 1 JAN 2024
+- unid-6290-am-0729.03-utc-29-jan-2023 | UNID 6290 AM 0729.03 UTC 29 JAN 2023.mp3 | UNID 6290 AM 0729 UTC 29 JAN 2023
+- unid-6300-am-1815.24-utc-25-feb-2023 | UNID 6300 AM 1815.24 UTC 25 FEB 2023.mp3 | UNID 6300 AM 1815 UTC 25 FEB 2023
+- unid-6320-am-1714.38-utc-25-feb-2023 | UNID 6320 AM 1714.38 UTC 25 FEB 2023.mp3 | UNID 6320 AM 1714 UTC 25 FEB 2023
+- unid-7000-lsb-0130.02-utc-20-mar-2024-uno | UNID 7000 LSB 0130.02 UTC 20 MAR 2024 (uno).mp3 | UNID 7000 LSB 0130 UTC 20 MAR 2024
+- unid-7285-am-0426.50-utc-9-jul-2023 | UNID 7285 AM 0426.50 UTC 9 JUL 2023.mp3 | UNID 7285 AM 0426 UTC 9 JUL 2023
+- unid-7300v-am-0355.04-utc-24-sep-2023 | UNID 7300v AM 0355.04 UTC 24 SEP 2023.mp3 | UNID 7300v AM 0355 UTC 24 SEP 2023
+- unid-7300v-am-0451.00-utc-17-sep-2023 | UNID 7300v AM 0451.00 UTC 17 SEP 2023.mp3 | UNID 7300v AM 0451 UTC 17 SEP 2023
+- unid-7300v-am-0452.19-utc-4-oct-2023 | UNID 7300v AM 0452.19 UTC 4 OCT 2023.mp3 | UNID 7300v AM 0452 UTC 4 OCT 2023
+- unid-7300v-am-0626.26-utc-18-sep-2023 | UNID 7300v AM 0626.26 UTC18 SEP 2023.mp3 | UNID 7300v AM 0626 UTC 18 SEP 2023
+- unid-7305-am-0108.43-utc-21-nov-2023-uno | UNID 7305 AM 0108.43 UTC 21 NOV 2023 (uno).mp3 | UNID 7305 AM 0108 UTC 21 NOV 2023
+- unid-7305-am-0211.06-utc-18-jan-2024-uno | UNID 7305 AM 0211.06 UTC 18 JAN 2024 (uno).mp3 | UNID 7305 AM 0211 UTC 18 JAN 2024
+- unid-7305-am-0230.20-utc-10-jan-2024-uno | UNID 7305 AM 0230.20 UTC 10 JAN 2024 (uno).mp3 | UNID 7305 AM 0230 UTC 10 JAN 2024
+- unid-7305-am-0310.01-utc-6-nov-2023-uno | UNID 7305 AM 0310.01 UTC 6 NOV 2023 (uno).mp3 | UNID 7305 AM 031 UTC 6 NOV 2023
+- unid-7305-am-0323.55-utc-28-nov-2024-uno | UNID 7305 AM 0323.55 UTC 28 NOV 2024 (uno).mp3 | UNID 7305 AM 0324 UTC 28 NOV 2024
+- unid-7320-am-0125.28-utc-4-nov-2023-uno | UNID 7320 AM 0125.28 UTC 4 NOV 2023 (uno).mp3 | UNID 7320 AM 0125 UTC 4 NOV 2023
+- unid-7320-am-0139.13-utc-11-oct-2023 | UNID 7320 AM 0139.13 UTC 11 OCT 2023.mp3 | UNID 7320 AM 0139 UTC 11 OCT 2023
+- unid-7320-am-0225.56-utc-27-oct-2023-uno | UNID 7320 AM 0225.56 UTC 27 OCT 2023 (uno).mp3 | UNID 7320 AM 0226 UTC 27 OCT 2023
+- unid-7320-am-0227.33-utc-3-nov-2023-uno | UNID 7320 AM 0227.33 UTC 3 NOV 2023 (uno).mp3 | UNID 7320 AM 0227 UTC 3 NOV 2023
+- unid-7320-am-0311.38-utc-1-nov-2023-uno | UNID 7320 AM 0311.38 UTC 1 NOV 2023 (uno).mp3 | UNID 7320 AM 0311 UTC 1 NOV 2023
+- unid-7320-am-0317.38-utc-13-oct-2023 | UNID 7320 AM 0317.38 UTC 13 OCT 2023.mp3 | UNID 7320 AM 0317 UTC 13 OCT 2023
+- unid-7320v-am-1837.34-utc-23-sep-2023 | UNID 7320v AM 1837.34 UTC 23 SEP 2023.mp3 | UNID 7320v AM 1837 UTC 23 SEP 2023
+- unid-7320v-am-2315.48-utc-23-sep-2023 | UNID 7320v AM 2315.48 UTC 23 SEP 2023.mp3 | UNID 7320v AM 2315 UTC 23 SEP 2023
+- unid-7330v-am-1943.28-utc-2-dec-2023-ve-7-av | UNID 7330v AM 1943.28 UTC 2 DEC 2023 (VE7AV).mp3 | UNID 7330v AM 1943 UTC 2 DEC 2023
+- unid-7539-am-0544.39-utc-17-feb-2024-kfs | UNID 7539 AM 0544.39 UTC 17 FEB 2024 (KFS).mp3 | UNID 7539 AM 0544 UTC 17 FEB 2024
+- unid-9700-am-0240.37-utc-14-jan-2024-uno | UNID 9700 AM 0240.37 UTC 14 JAN 2024 (uno).mp3 | UNID 9700 AM 0240 UTC 14 JAN 2024
+- unid-br-12000.3-am-2030.28-utc-15-jan-2023 | UNID (BR) 12000.3 AM 2030.28 UTC 15 JAN 2023.mp3 | Rádio Transglobe (tent.) 12000.3 AM 2030 UTC 15 JAN 2023
+- unid-br-7560-am-2307-utc-22-dec-2022 | UNID (BR) 7560 AM 2307 UTC 22 DEC 2022.mp3 | UNID (BR) 7560 AM 2307 UTC 22 DEC 2022
+- unid-br-7628.6-am-2355-utc-18-dec-2022 | UNID (BR) 7628.6 AM 2355 UTC 18 DEC 2022.mp3 | UNID (BR) 7628.6 AM 2355 UTC 18 DEC 2022
+- unid-brazil-7350-am-1910.02-utc-15-dec-2024-vinhedo | UNID (Brazil) 7350 AM 1910.02 UTC 15 DEC 2024 (Vinhedo).mp3 | UNID (Brazil) 7350 AM 1910 UTC 15 DEC 2024
+- unid-brazil-7670-am-2004.59-utc-19-jan-2025-py-2-81502 | UNID (Brazil) 7670 AM 2004.59 UTC 19 JAN 2025 (PY2-81502).mp3 | UNID ( Brazil) 7670 AM 2005 UTC 19 JAN 2025
+- unid-christmas-music-16-dec-2022-0036-0110-utc-4185-usb | Unid-Christmas-music_16Dec2022_0036-0110UTC_4185USB.mp3 | Unid Christmas Music 16 Dec 2022 0036 0110 UTC 4185 USB
+- unid-gr-6710-lsb-1703.37-utc-14-jan-2023 | UNID (GR) 6710 LSB 1703.37 UTC 14 JAN 2023.mp3 | UNID (GR) 6710 LSB 1703 UTC 14 JAN 2023
+- unid-idn-4059v-am-1753-utc-7-jan-2023 | UNID (IDN) 4059v AM 1753 UTC 7 JAN 2023.mp3 | UNID (IDN) 4059v AM 1753 UTC 7 JAN 2023
+- unid-ind-7000-lsb-1547.54-utc-16-jan-2023 | UNID (IND) 7000 LSB 1547.54 UTC 16 JAN 2023.mp3 | UNID (IND) 7000 LSB 1547 UTC 16 JAN 2023
+- unid-ind-7100-lsb-1554.38-utc-27-feb-2023 | UNID (IND) 7100 LSB 1554.38 UTC 27 FEB 2023.mp3 | UNID (IND) 7100 LSB 1554 UTC 27 FEB 2023
+- unid-ind-8323.45-usb-1543.40-utc-27-feb-2023 | UNID (IND) 8323.45 USB 1543.40 UTC 27 FEB 2023.mp3 | UNID (IND) 8323.45 USB 1543 UTC 27 FEB 2023
+- unid-indonesia-4125-am-1502.01-utc-24-apr-2023 | UNID (Indonesia) 4125 AM 1502.01 UTC 24 APR 2023.mp3 | UNID (Indonesia) 4125 AM 1502 UTC 24 APR 2023
+- unid-ru-2980v-am-1856.10-utc-12-jul-2023 | UNID (RU) 2980v AM 1856.10 UTC 12 JUL 2023.mp3 | UNID (RU) 2980v AM 1856 UTC 12 JUL 2023
+- unid-ru-3012v-am-2110.49-utc-11-jul-2023 | UNID (RU) 3012v AM 2110.49 UTC 11 JUL 2023.mp3 | UNID (RU) 3012v AM 2110 UTC 11 JUL 2023
+- unid-ru-3070v-am-0706.54-utc-5-dec-2023-tambov | UNID (RU) 3070v AM 0706.54 UTC 5 DEC 2023 (Tambov).mp3 | UNID (RU/UA) 3080v AM 0706 UTC 5 DEC 2023
+- unid-ru-3202v-am-1651.30-utc-6-dec-2023-tambov | UNID (RU) 3202v AM 1651.30 UTC 6 DEC 2023 (Tambov).mp3 | UNID (RU/UA) 3202v AM 1651 UTC 6 DEC 2023
+- unid-tango-6589.96-am-2012.42-utc-7-apr-2023 | UNID Tango 6589.96 AM 2012.42 UTC 7 APR 2023.mp3 | UNID Tango 6589.96 AM 2012 UTC 7 APR 2023
+- unid-tango-6589.96-am-2147.22-utc-6-may-2023 | UNID tango 6589.96 AM 2147.22 UTC 6 MAY 2023.mp3 | UNID Tango 6589.96 AM 2147 UTC 6 MAY 2023
+- us-preppers-7000-lsb-0003.54-utc-20-nov-2024-raleigh-2 | US Preppers 7000 LSB 0003.54 UTC 20 NOV 2024 (Raleigh2).mp3 | US Preppers 7000 LSB 0004 UTC 20 NOV 2024
+- voice-of-pancho-villa-via-x-fm-4080-am-0459.39-utc-5-mar-2023 | Voice of Pancho Villa via X-FM 4080 AM 0459.39 UTC 5 MAR 2023.mp3 | Voice Of Pancho Villa via X-FM 4080 AM 0459 UTC 5 MAR 2023
+- voice-of-the-voyager-5.850-mhz-20-august-1978-0400-utc_202111 | Voice_of_the_Voyager-5.850MHz-20August1978-0400UTC.mp3 | Voice_of_the_Voyager-5.850MHz-20August1978-0400UTC.mp3
+- vostochnaya-zvezda-4015-usb-0135.57-utc-21-mar-2023 | Vostochnaya Zvezda 4015 USB 0135.57 UTC 21 MAR 2023.mp3 | Vostochnaya Zvezda 4015 USB 0135 UTC 21 MAR 2023
+- vostochnaya-zvezda-4015-usb-0331.09-utc-22-mar-2023 | Vostochnaya Zvezda 4015 USB 0331.09 UTC 22 MAR 2023.mp3 | Vostochnaya Zvezda 4015 USB 0331 UTC 22 MAR 2023
+- vostochnaya-zvezda-7325-usb-0245.03-utc-28-mar-2023 | Vostochnaya Zvezda 7325 USB 0245.03 UTC 28 MAR 2023.mp3 | Vostochnaya Zvezda 7325 USB 0245 UTC 28 MAR 2023
+- vostochnaya-zvezda-7325-usb-0245.03-utc-28-mar-2023_202304 | Vostochnaya Zvezda 7325 USB 0245.03 UTC 28 MAR 2023.mp3 | Radio Vostochnaya Zvezda 7325 USB 0245 UTC 28 MAR 2023
+- who-radio-9500-am-2104.15-utc-23-sep-2023 | WHO Radio 9500 AM 2104.15 UTC 23 SEP 2023.mp3 | WHO Radio 9500 AM 2104 UTC 23 SEP 2023
+- witte-reus-6388-am-1707.36-utc-4-feb-2023 | Witte Reus 6388 AM 1707.36 UTC 4 FEB 2023.mp3 | Witte Reus 6388 AM 1707 UTC 4 FEB 2023
+- world-music-radio-25799.93-am-1815.44-utc-12-mar-2023 | World Music Radio 25799.93 AM 1815.44 UTC 12 MAR 2023.mp3 | World Music Radio 25799.93 AM 1815 UTC 12 MAR 2023
+- yhwh-15410-am-1627.58-utc-16-mar-2024-uno | YHWH 15410 AM 1627.58 UTC 16 MAR 2024 (uno).mp3 | YHWH 15410 AM 1628 UTC 16 MAR 2024
+- yhwh-7475-am-0211.56-utc-15-mar-2023 | YHWH 7475 AM 0211.56 UTC 15 MAR 2023.mp3 | YHWH 7475 AM 0212 UTC 15 MAR 2023
+- yhwh-7475-am-0242.09-utc-14-mar-2023 | YHWH 7475 AM 0242.09 UTC 14 MAR 2023.mp3 | YHWH 7475 AM 0242 UTC 14 MAR 2023
+- yhwh-7475-am-0246.19-utc-5-apr-2023 | YHWH 7475 AM 0246.19 UTC 5 APR 2023.mp3 | YHWH 7475 AM 0246 UTC 5 APR 2023
+- yhwh-7475-am-0247.19-utc-2-dec-2023-uno | YHWH 7475 AM 0247.19 UTC 2 DEC 2023 (uno).mp3 | YHWH 7475 AM 0247 UTC 2 DEC 2023
+- yhwh-7475-am-0302-20-utc-4-dec-2023-uno | YHWH 7475 AM 0302,20 UTC 4 DEC 2023 (uno).mp3 | YHWH 7475 AM 0302 UTC 4 DEC 2023
+- yhwh-7475-am-0314.12-utc-30-may-2023 | YHWH 7475 AM 0314.12 UTC 30 MAY 2023.mp3 | YHWH 7475 AM 0314 UTC 30 MAY 2023
+- yhwh-7475-am-0318.13-utc-23-jun-2023 | YHWH 7475 AM 0318.13 UTC 23 JUN 2023.mp3 | YHWH 7475 AM 0318 UTC 23 JUN 2023
+- yhwh-7475-am-0323.45-utc-8-jul-2023 | YHWH 7475 AM 0323.45 UTC 8 JUL 2023.mp3 | YHWH 7475 AM 0323 UTC 8 JUL 2023
+- yhwh-7475-am-0327.27-utc-11-jun-2023 | YHWH 7475 AM 0327.27 UTC 11 JUN 2023.mp3 | YHWH 7475 AM 0327 UTC 11 JUN 2023
+- yhwh-7475-am-0331.24-utc-10-jun-2023 | YHWH 7475 AM 0331.24 UTC 10 JUN 2023.mp3 | YHWH 7475 AM 0331 UTC 10 JUN 2023
+- yhwh-7475-am-0332.06-utc-10-mar-2024-uno | YHWH 7475 AM 0332.06 UTC 10 MAR 2024 (uno).mp3 | YHWH 7475 AM 0332 UTC 10 MAR 2024
+- yhwh-7475-am-0333.33-utc-22-jul-2023 | YHWH 7475 AM 0333.33 UTC 22 JUL 2023.mp3 | YHWH 7475 AM 0333 UTC 22 JUL 2023
+- yhwh-7475-am-0336.01-utc-29-aug-2024-uno | YHWH 7475 AM 0336.01 UTC 29 AUG 2024 (uno).mp3 | YHWH 7475 AM 0336 UTC 29 AUG 2024
+- yhwh-7475-am-0347.32-utc-15-mar-2024-kb-6-c | YHWH 7475 AM 0347.32 UTC 15 MAR 2024 (KB6C).mp3 | YHWH 7475 AM 0347 UTC 15 MAR 2024
+- yhwh-7475-am-0347.58-utc-25-may-2023 | YHWH 7475 AM 0347.58 UTC 25 MAY 2023.mp3 | YHWH 7475 AM 0348 UTC 25 MAY 2023
+- yhwh-7475-am-0348.07-utc-12-jun-2023 | YHWH 7475 AM 0348.07 UTC 12 JUN 2023.mp3 | YHWH 7475 AM 0348 UTC 12 JUN 2023
+- yhwh-7475-am-0351.10-utc-13-jun-2023 | YHWH 7475 AM 0351.10 UTC 13 JUN 2023.mp3 | YHWH 7475 AM 0351 UTC 13 JUN 2023
+- yhwh-7475-am-0351.33-utc-7-aug-2023 | YHWH 7475 AM 0351.33 UTC 7 AUG 2023.mp3 | YHWH 7475 AM 0351 UTC 7 AUG 2023
+- yhwh-7475-am-0355.53-utc-28-nov-2023-utah | YHWH 7475 AM 0355.53 UTC 28 NOV 2023 (Utah).mp3 | YHWH 7475 AM 0355 UTC 28 NOV 2023
+- yhwh-7475-am-0356.48-utc-27-may-2023 | YHWH 7475 AM 0356.48 UTC 27 MAY 2023.mp3 | YHWH 7475 AM 0356 UTC 27 MAY 2023
+- yhwh-7475-am-0400.46-utc-18-nov-2024-uno | YHWH 7475 AM 0400.46 UTC 18 NOV 2024 (uno).mp3 | YHWH 7475 AM 0400 UTC 18 NOV 2024
+- yhwh-7475-am-0402.06-utc-10-aug-2023 | YHWH 7475 AM 0402.06 UTC 10 AUG 2023.mp3 | YHWH 7475 AM 0402 UTC 10 AUG 2023
+- yhwh-7475-am-0404.10-utc-19-may-2023 | YHWH 7475 AM 0404.10 UTC 19 MAY 2023.mp3 | YHWH 7475 AM 0404 UTC 19 MAY 2023
+- yhwh-7475-am-0412.09-utc-13-mar-2023 | YHWH 7475 AM 0412.09 UTC 13 MAR 2023.mp3 | YHWH 7475 AM 0412 UTC 13 MAR 2023
+- yhwh-7475-am-0417.56-utc-5-dec-2023-uno | YHWH 7475 AM 0417.56 UTC 5 DEC 2023 (uno).mp3 | YHWH 7475 AM 0418 UTC 5 DEC 2023
+- yhwh-7475-am-0417.59-utc-11-mar-2023 | YHWH 7475 AM 0417.59 UTC 11 MAR 2023.mp3 | YHWH 7475 AM 0418 UTC 11 MAR 2023
+- yhwh-7475-am-0426.47-utc-20-feb-2025-thetis | YHWH 7475 AM 0426.47 UTC 20 FEB 2025 (Thetis).mp3 | YHWH 7475 AM 0426 UTC 20 FEB 2025
+- yhwh-7475-am-0451.09-utc-4-jul-2023 | YHWH 7475 AM 0451.09 UTC 4 JUL 2023.mp3 | YHWH 7475 AM 0451 UTC 4 JUL 2023
+- yhwh-7475-am-0519.12-utc-11-nov-2024-utah | YHWH 7475 AM 0519.12 UTC 11 NOV 2024 (Utah).mp3 | YHWH 7475 AM 0519 UTC 11 NOV 2024
+
+## Not used: offshore: no 1960s date (63)
+
+- 00-john-peel-perfumed-garden-radio-london | # 00 John Peel Perfumed Garden Radio London
+- 002-radio-london-john-peel | # 002 Radio London John Peel
+- 010-london-part-4 | 010 London Last Perfumed Garden Part 4
+- 19-barry-everitt-seagull-259-august-1973 | # 19 Barry Everitt Seagull 259 August 1973
+- 1974-02-24-andy-archer | 1974 02 24 Andy Archer
+- 20-dick-lawson-radio-geronimo-november-1970 | # 20 Dick Lawson Radio Geronimo November 1970
+- 24-geronimo-guest-show-from-caroline-south-seborga-italy-mark-dezzani-july-2001 | # 24 Geronimo Guest Show From Caroline South Seborga Italy Mark Dezzan
+- 34.3-seagull-chris-b-october-2003-9290-khz-shortwave | # 34.3 Seagull Chris B October 2003 9290 Khz Shortwave
+- 38-kenny-and-cash-22-02-17 | # 38 Kenny And Cash 22 02 17
+- 41-radio-390 | # 41 Radio 390
+- 42-radio-caroline-1976-12-04-sat-2240-2340-stuart-russel-and-marc-jacobs-motown-special | # 42 Radio Caroline 1976 12 04 Sat 2240 2340 Stuart Russel And Marc Ja
+- 43-mike-raven-24-03-17 | # 43 Mike Raven 24 03 17
+- 44-r-caroline-south-tommy-vance-shows-with-tv-and-keith-hampshire | # 44 R Caroline South Tommy Vance Shows (with TV And Keith Hampshire)
+- 47-790415-caroline-319-1930-2013-tom-hardy | # 47 790415 Caroline 319 1930 2013 Tom Hardy +
+- 48-kenny-everett-so-lent-so-borrowed-1971 | # 48 Kenny Everett So Lent So Borrowed! 1971
+- 50-radio-london-mix | # 50 Radio London Mix
+- 59-caroline-aaf-imported | #59 790415_caroline_319_tom_anderson_tony_allan
+- 60-atlantis-1197-sunxxfeb-90-1000-1045 | # 60 Atlantis 1197 Sunxxfeb 90 1000 1045
+- 61-atlantis-936-mon-09jul-84-1530-1640-rickdane | #61 Atlantis 936 Mon 09jul 84 1530 1640 Rickdane
+- 62-790826-caroline-319-2128-2200-stuart-russell-stephen-bishop-ships-tour-bonnie-71 | # 62 790826 Caroline 319 2128 2200 Stuart Russell Stephen Bishop Ships
+- 71-two-clips-from-radio-819-recorded-in-1989 | # 71 Two Clips From Radio 819 Recorded In 1989
+- 72-dolfjin | # 72 Dolfjin
+- 73.2-dolfjin | # 73.2 Dolfjin
+- 75-two-clips-from-radio-laois-1982-republic-of-ireland | # 75 Two Clips From Radio Laois 1982 Republic Of Ireland
+- 76-radio-nova-1984-07-11-wed-declan-meehan-bob-gallico | # 76 Radio Nova 1984 07 11 Wed Declan Meehan Bob Gallico
+- 77-lost-discs-radio-show-256-07-03-10-44k | # 77 Lost Discs Radio Show 256 07 03 10 44k
+- 82.1-1989-09-01-fri-0705-0800-atlantic-252-continuous-music-before-official-opening | # 82.1 1989 09 01 Fri 0705 0800 Atlantic 252 Continuous Music Before O
+- 82.5-atlantic-252-opening-day-1400-1600 | # 82.5 Atlantic 252 Opening Day 1400-1600
+- 82.6-atlantic-252-opening-day-1600-1800 | # 82.6 Atlantic 252 Opening Day 1600-1800
+- 85-1977-08-14-sun-1400-1500-r-jackie-227m-1331k-hz-phil-hazleton-shifted | # 85 1977 08 14 Sun 1400 1500 R Jackie ( 227m, 1331k Hz) Phil Hazleton
+- 86-1983-01-23-sun-andromeda-r-manchester-88-fm-james-stannage-55-mins | # 86 1983 01 23 Sun Andromeda R, Manchester ( 88 FM) James Stannage ( 
+- 87-1985-06-16-sun-1200-1300-south-east-sound-benny-james-vop-special | # 87 1985 06 16 Sun 1200 1300 South East Sound Benny James VOP Special
+- 88.1-19870723-thu-new-york-intl-ivan-jeffries-al-weiner-first-evening-part-1 | # 88.1 19870723 Thu New York Intl Ivan Jeffries& Al Weiner First Eveni
+- 88.2-19870723-thu-new-york-intl-ivan-jeffries-al-weiner-first-evening-part-2 | # 88.2 19870723 Thu New York Intl Ivan Jeffries& Al Weiner First Eveni
+- 89-771113-sun-6214-frbc-6kw-0910-1040-jamesharding-80 | # 89 771113 Sun 6214 Frbc 6kw 0910 1040 Jamesharding 80
+- KYGTPaulPetersTalkingWithGregMarkleAboutPirateRadioInTheU.K.090214 | KYGT Paul Peters Talking With Greg Markle About Pirate Radio In The U.
+- PaulPetersMeetsBobGrahamOf60sPirateStationRadioInvictaRec.Spring2012 | Paul Peters Meets Bob Graham Of 60's Pirate Station Radio Invicta ( Re
+- RadioNelsonAdrianWhiteShowSundays12Till12.30W.London197172 | Radio Nelson Adrian White Show Sundays 12 Till 12.30 ( W. London 1971 
+- admiral_202402 | Caroline South. Robbie Dale
+- car-105-b-assy-caroline-plus-everett-pirate-show-on-capital | Radio Caroline CAR 105 B ASSY CAROLINE PLUS EVERETT PIRATE SHOW ON CAP
+- car-173-28.7.80 | Radio Caroline Dutch Pirate CAR 173 28.7.80
+- caroline-dutch-moa | Radio Caroline 31.8.74
+- caroline-xtracts | Radio Caroline Extracts June-Oct 66
+- christmas-caroline | Radio Caroline South
+- jw-67 | Johnnie Walker. Caroline South.
+- radio-rwi-nonstopmusic | 1993 00 00  Radio RWI Non Stop Music
+- radiopacman1994 | radiopacman1994
+- rni-57-b-big-l | RNI 57 B BIG L
+- rni-75-a-radio-390-graham-gill-6.67 | RNI 75 A RADIO 390 GRAHAM GILL 6.67
+- squarehead-radio-caroline-3 | Radio Caroline
+- squarehead-radio-caroline-3 | Radio Caroline
+- squarehead-radio-caroline-3 | Radio Caroline
+- squarehead-radio-caroline-3 | Radio Caroline
+- squarehead-radio-caroline-3 | Radio Caroline
+- squarehead-radio-caroline-3 | Radio Caroline
+- squarehead-radio-caroline-3 | Radio Caroline
+- squarehead-radio-caroline-3 | Radio Caroline
+- squarehead-radio-caroline-3 | Radio Caroline
+- squarehead-radio-caroline-3 | Radio Caroline
+- squarehead-radio-caroline-3 | Radio Caroline
+- squarehead-radio-caroline-3 | Radio Caroline
+- tape-caroline-05-09-2023 | Tape from 05:09:2023
+- wcs-1988 | 1988 00 00 Pirate Radio Station wcs-1988
+
+## Not used: offshore: left out (247)
+
+- 03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club | London 02 02 1965 1730-1800 Kenny Everett-Duncan Johnson{Beatles Show}
+- 18.1-1974-r-noordzee-top-50-fe-310874-1 | # 18.1 1974 R Noordzee Top 50 FE 310874 ( 1)
+- 18.2-1974-r-noordzee-top-50-fe-310874-2 | # 18.2 1974 R Noordzee Top 50 FE 310874 ( 2)
+- 18.3-1974-r-noordzee-top-50-fe-310874-3 | # 18.3 1974 R Noordzee Top 50 FE 310874 ( 3)
+- 227-03-06-1967-40-min-lex-harding-openings-party | 227 03 06 1967 40 Min Lex Harding Openings Party
+- 227-17-06-1967-1240-1325-look-boden-hitparade | 227 17 06 1967 1240 1325 Look Boden Hitparade
+- 227-17-06-1967-1808-1858-look-bodem-nigh-beat-show | 227 17 06 1967 1808 1858 Look Bodem Nigh Beat Show
+- 227-18-06-1967-1902-1924-lex-harding-and-tom-collins-eerste-beatles-show | 227 18 06 1967 1902 1924 Lex Harding And Tom Collins Eerste Beatles Sh
+- 227-20-06-1967-2030-2046-john-van-doorn | 227 20 06 1967 2030 2046 John Van Doorn
+- 35.1-1973-09-10-mon-2100-2200-r-seagull-259m-norman-barrington-beatles-special-part-1 | # 35.1 1973 09 10 Mon 2100 2200 R Seagull ( 259m) Norman Barrington Be
+- 35.2-1973-09-10-mon-2200-2256-r-seagull-259m-norman-barrington-beatles-special-part-2 | # 35.2 1973 09 10 Mon 2200 2256 R Seagull ( 259m) Norman Barrington Be
+- 35.3-1966-03-31-thu-1300-1400-r-caroline-north-199m-bob-stewart-incl-beatles-interview | # 35.3 1966 03 31 Thu 1300 1400 R Caroline North ( 199m) Bob Stewart (
+- 35.4-1965-07-07-wed-1741-1827-r-london-266m-kenny-cash-beatles-help-album | # 35.4 1965 07 07 Wed 1741 1827 R London ( 266m) Kenny & Cash Beatles 
+- 35.5-1964-06-12-fri-r-sutch-197m-reg-calvert-beatles-28-mins | # 35.5 1964 06 12 Fri R Sutch ( 197m) Reg Calvert Beatles ( 28 Mins)
+- 35.6-offshore-beatles-compilation | # 35.6 Offshore Beatles Compilation
+- 39-851013-laser-558-craig-novak-0900-0945 | # 39 851013 Laser 558 Craig Novak 0900 0945
+- 390-14-06-1967-1134-1405-128min-david-sinclair-graham-gill-jonathan-hall-burl-iv | 390 14 06 1967 1134 1405( 128min) David Sinclair Graham Gill Jonathan 
+- 49.1-laser-558-part-1 | # 49.1 Laser 558 Part 1
+- 49.2-laser-558-part-2 | # 49.2 Laser 558 Part 2
+- 66.1-1986-11-07-fri-1605-1700-voice-of-peace-1540k-hz-mike-darby-intl-top-40 | # 66.1 1986 11 07 Fri 1605 1700 Voice Of Peace ( 1540k Hz) Mike Darby 
+- 66.2-1986-11-07-fri-1700-1736-voice-of-peace-1540k-hz-mike-darby-intl-top-40 | # 66.2 1986 11 07 Fri 1700 1736 Voice Of Peace ( 1540k Hz) Mike Darby 
+- 67.1-1987-06-13-sat-1005-1100-voice-of-peace-1540k-hz-mike-darby-disco-show | # 67.1 1987 06 13 Sat 1005 1100 Voice Of Peace ( 1540k Hz) Mike Darby 
+- 67.2-1987-06-13-sat-1100-1136-voice-of-peace-1540k-hz-mike-darby-disco-show | # 67.2 1987 06 13 Sat 1100 1136 Voice Of Peace ( 1540k Hz) Mike Darby 
+- 70-three-clips-from-radio-227-recorded-in-1967 | # 70 Three Clips From Radio 227 Recorded In 1967
+- 90.1-7valleri-dublin-story-74-pt-1-90pc-ts-1 | # 90.1 7valleri Dublin Story 74 Pt 1 ( 90pc) TS 1
+- 90.2-7valleri-dublin-story-74-pt-2-90pc-ts | # 90.2 7valleri Dublin Story 74 Pt 2 ( 90pc) TS
+- EdMorenosTributeToTomPepperChairmanRadioInvictaAutum1964 | Radio Invicta & KING Radio - History & Clips (Cleaned Copy)
+- PirateYearsNo.175090913 | Pirate Years with Paul Peters No. 175 (First Broadcast 10th Sept 2013)
+- PirateYearsNo.6130.12.10 | Pirate Years No. 61 ( 30.12.10)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 186 (First Broadcast 31st Dec 2013
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 187 (First Broadcast 7th Jan 2014)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 188 (14th Jan 2014)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 189 (First broadcast 21st Jan 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 190 (First Broadcast 28th Jan 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 191 (First Broadcast 4th Feb 2014)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 194 (First Broadcast 25th Feb 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 195 (First Broadcast 11th Mar 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 196 (First Broadcast 18th Mar 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 197 (First Broadcast 25th Mar 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 198 (First Broadcast 1st Apr 2014)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 199 (First Broadcast 8th Apr 2014)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 200 (First Broadcast 13th May 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 201 (First Broadcast 20th May 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 202 (First Broadcast 27th May 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 203 (First Broadcast 3rd Jun 2014)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 204 (First Broadcast 10th Jun 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 205 (First Broadcast 17th Jun 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 207 (First Broadcast 1st Jul 2014)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 208 (First Broadcst 8th Jul 2014)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 209 (First Broadcast 15th Jul 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 210 (First Broadcast 22nd Jul 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 211 (First Broadcast 29th Jul 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 212 (First Broadcast 5th Aug 2014)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 213 (First Broadcast 12th Aug 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 214 (First Broadcast 19th Aug 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 215 (First Broadcast 26th Aug 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No.216 (First Broadcast 2nd Sep 2014)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 217 (First Broadcast 9th Sep 2014)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters - No. 218 (First Broadcast 16th Sep 2014
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters No. 192 (First Broadcast 11th Feb 2014)
+- PirateYearsRadioShowWithPaulPeters | Pirate Years with Paul Peters No. 193 (First Broadcast 18th feb 2014)
+- PirateYearsWithPaulPetersNo.160FirstBroadcast7thMay2013 | Pirate Years With Paul Peters No. 160 ( First Broadcast 7th May 2013)
+- PirateYearsWithPaulPetersNo.161FirstBroadcast14thyMay2013 | Pirate Years With Paul Peters No. 161 ( First Broadcast 14thy May 2013
+- PirateYearsWithPaulPetersNo.162FirstBroadcast21stMay2013 | Pirate Years With Paul Peters No. 162 ( First Broadcast 21st May 2013)
+- PirateYearsWithPaulPetersNo.163FirstBroadcast28thMay2013 | Pirate Years With Paul Peters No. 163 ( First Broadcast 28th May 2013)
+- PirateYearsWithPaulPetersNo.164FirstBroadcast25thJune2013 | Pirate Years With Paul Peters No. 164 ( First Broadcast 25th June 2013
+- PirateYearsWithPaulPetersNo.165FirstBroadcast2ndJuly2013 | Pirate Years With Paul Peters No. 165 ( First Broadcast 2nd July 2013)
+- PirateYearsWithPaulPetersNo.166FirstBroadcast9thJuly2013 | Pirate Years With Paul Peters No. 166 ( First Broadcast 9th July 2013)
+- PirateYearsWithPaulPetersNo.167FirstBroadcast16thJuly2013 | Pirate Years With Paul Peters No. 167 ( First Broadcast 16th July 2013
+- PirateYearsWithPaulPetersNo.168FirstBroadcast23rdJuly2013 | Pirate Years With Paul Peters No. 168 ( First Broadcast 23rd July 2013
+- PirateYearsWithPaulPetersNo.169FirstBroadcast30thJuly2013 | Pirate Years With Paul Peters No. 169 ( First Broadcast 30th July 2013
+- PirateYearsWithPaulPetersNo.170FirstBroadcast6thAugust2013 | Pirate Years With Paul Peters No. 170 ( First Broadcast 6th August 201
+- PirateYearsWithPaulPetersNo.171FirstBroadcast13thAugust2013 | Pirate Years With Paul Peters No. 171 ( First Broadcast 13th August 20
+- PirateYearsWithPaulPetersNo.172FirstBroadcast20thAug2013 | Pirate Years With Paul Peters No. 172 ( First Broadcast 20th Aug 2013)
+- PirateYearsWithPaulPetersNo.173FirstBroadcast27thAug2013 | Pirate Years With Paul Peters No. 173 ( First Broadcast 27th Aug 2013)
+- PirateYearsWithPaulPetersNo.174FirstBroadcast3rdSep2013 | Pirate Years With Paul Peters No. 174 ( First Broadcast 3rd Sep 2013)
+- PirateYearsWithPaulPetersNo.176FirstBroadcast1stOct2013 | Pirate Years With Paul Peters No. 176 ( First Broadcast 1st Oct 2013)
+- PirateYearsWithPaulPetersNo.177FirstBroadcast15thOct2013 | Pirate Years With Paul Peters No. 177 ( First Broadcast 15th Oct 2013)
+- PirateYearsWithPaulPetersNo.178FirstBroadcast22ndOct2013 | Pirate Years With Paul Peters No. 178 ( First Broadcast 22nd Oct 2013)
+- PirateYearsWithPaulPetersNo.179FirstBroadcast29thOct2013 | Pirate Years With Paul Peters No. 179 ( First Broadcast 29th Oct 2013)
+- PirateYearsWithPaulPetersNo.180FirstBroadcast5thNov2013 | Pirate Years With Paul Peters No. 180 ( First Broadcast 5th Nov 2013)
+- PirateYearsWithPaulPetersNo.181FirstBroadcast12thNov2013 | Pirate Years With Paul Peters No. 181 ( First Broadcast 12th Nov 2013)
+- PirateYearsWithPaulPetersNo.182FirstBroadcast19thNov2013 | Pirate Years With Paul Peters No. 182 ( First Broadcast 19th Nov 2013)
+- PirateYearsWithPaulPetersNo.183FirstBroadcast3rdDec2013 | Pirate Years With Paul Peters No. 183 ( First Broadcast 3rd Dec 2013)
+- PirateYearsWithPaulPetersNo.184FirstBroadcast10thDec2013 | Pirate Years With Paul Peters No. 184 ( First Broadcast 10th Dec 2013)
+- PirateYearsWithPaulPetersNo.185FirstBroadcast17thDec2013 | Pirate Years With Paul Peters No. 185 ( First Broadcast 17th Dec 2013)
+- PirateYearsWithPaulPetersNo.57FirstBroadcastNov2010 | Pirate Years With Paul Peters No. 57 ( First Broadcast Nov 2010)
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 219 (First Broadcast 23rd Sep 2014
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 220 (First Broadcast 30th Sep 2014
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 221 (First Broadcast 7th Oct 2014)
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 222 (First Broadcast 14th Oct 2014
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 223 (First Broadcast 21st Oct 2014
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 224 (First Broadcast 28th Oct 2014
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 225 (First Broadcast 4th Nov 2014)
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 226 (First Broadcast 11th Nov 2014
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 227 (First Broadcast 18th Nov 2014
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 228 (First Broadcast 25th Nov 2014
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 229 (First Broadcast 2nd Dec 2014)
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 230 (First Broadcast 9th Dec 2014)
+- PirateYearsWithPaulPetersWeeklyRadioShowPAGE2 | Pirate Years with Paul Peters - No. 231 (First Broadcast 16th Dec 2014
+- Swinging60sNo.303FirstBroadcast14thApril2013 | Swinging 60's No. 303 ( First Broadcast 14th April 2013)
+- Swinging60sNo.304FirstBroadcast21stApril2013 | Swinging 60's No. 304 ( First Broadcast 21st April 2013)
+- Swinging60sNo.305FirstBroadcast28thApril2013 | Swinging 60's No. 305 ( First Broadcast 28th April 2013)
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 338 (First Broadcast 31st Dec 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 339 (First Broadcast 7th Jan 2014
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 340 (First Broadcast 14th Jan 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 341 (First Broadcast 21st Jan 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 342 (First Broadcast 28th Jan 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 343 (First Broadcast 4th Feb 2014
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 346 (First Broadcast 25th Feb 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 347 (First Broadcast 4th Mar 2014
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 348 (First Broadcast 11th Mar 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 349 (First Broadcast 18th Mar 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 350 (First Broadcast 25th Mar 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 351 (First Broadcast 1st Apr 2014
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 352 (First Broadcast 9th Apr 2014
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 353 (First Broadcast 15th Apr 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 354 (First Broadcast 6th May 2014
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 355 (First Broadcast 13th May 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 356 (First Broadcast 20th May 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 357 (First Broadcast 27th May 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 358 (First Broadcast 3rd Jun 2014
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 359 (First Broadcast 10th Jun 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 360 (First Broadcast 17th Jun 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 361 (First Broadcast 24th Jun 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 362 (First Broadcast 1st Jul 2014
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 363 (First Broasdcast 8th Jul 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 364 (First Broadcast 15th Jul 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 365 (First Broadcast 22nd Jul 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 366 (First Broadcast 29th Jul 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 367 (First Broadcast 5th Aug 2014
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 368 (First Broadcast 12th Aug 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 369 (First Broadcast 19th Aug 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 370 (First Broadcast 26th Aug 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 371 (First Broadcast 2nd Sep 2014
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 372 (First Broadcast 9th Sep 2014
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 373 (First Broadcast 16th Sep 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters - No. 374 (First Broadcast 23rd Sep 201
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters No. 344 (First Broadcast 11th Feb 2014)
+- Swinging60sRadioShowwithPaulPeters | Swinging 60's with Paul Peters No. 345 (First Broadcast 18th Feb 2014)
+- Swinging60sShowWithPaulPetersNo.317FirstBroadcast6thAugust2013 | Swinging 60's Show With Paul Peters No. 317 ( First Broadcast 6th Augu
+- Swinging60sShowWithPaulPetersNo.331FirstBroadcast12thNov2013 | Swinging 60's Show With Paul Peters No. 331 ( First Broadcast 12th Nov
+- Swinging60sWirhPaulPetersNo.320FirstBroadcast27thAug2013 | Swinging 60's Wirh Paul Peters No. 320 ( First Broadcast 27th Aug 2013
+- Swinging60sWithPaulPetersNo.306FirstBroadcast30thApril2013 | Swinging 60's With Paul Peters No. 306 ( First Broadcast 30th April 20
+- Swinging60sWithPaulPetersNo.307FirstBroadcast7thMay2013 | Swinging 60's With Paul Peters No. 307 ( First Broadcast 7th May 2013)
+- Swinging60sWithPaulPetersNo.308FirstBroadcast14thMay2013 | Swinging 60's With Paul Peters No. 308 ( First Broadcast 14th May 2013
+- Swinging60sWithPaulPetersNo.309FirstBroadcast21stMay2013 | Swinging 60's With Paul Peters No. 309 ( First Broadcast 21st May 2013
+- Swinging60sWithPaulPetersNo.310FirstBroadcast28thMay2013 | Swinging 60's With Paul Peters No. 310 ( First Broadcast 28th May 2013
+- Swinging60sWithPaulPetersNo.311FirstBroadcast25thJine2013 | Swinging 60's With Paul Peters No. 311 ( First Broadcast 25th Jine 201
+- Swinging60sWithPaulPetersNo.312FirstBroadcast2ndJuly2013 | Swinging 60's With Paul Peters No. 312 ( First Broadcast 2nd July 2013
+- Swinging60sWithPaulPetersNo.313FirstBroadcast9thJuly2013 | Swinging 60's With Paul Peters No. 313 ( First Broadcast 9th July 2013
+- Swinging60sWithPaulPetersNo.314FirstBroadcast16thJuly2013 | Swinging 60's With Paul Peters No. 314 ( First Broadcast 16th July 201
+- Swinging60sWithPaulPetersNo.315FirstBroadcast23rdJuly2013 | Swinging 60's With Paul Peters No. 315 ( First Broadcast 23rd July 201
+- Swinging60sWithPaulPetersNo.316FirstBroadcast30thJuly2013 | Swinging 60's With Paul Peters No. 316 ( First Broadcast 30th July 201
+- Swinging60sWithPaulPetersNo.318FirstBroadcast13thAug2013 | Swinging 60's With Paul Peters No. 318 ( First Broadcast 13th Aug 2013
+- Swinging60sWithPaulPetersNo.319FirstBroadcast20thAug2013 | Swinging 60's With Paul Peters No. 319 ( First Broadcast 20th Aug 2013
+- Swinging60sWithPaulPetersNo.321FirstBroadcast3rdSep2013 | Swinging 60's With Paul Peters No. 321 ( First Broadcast 3rd Sep 2013)
+- Swinging60sWithPaulPetersNo.322FirstBroadcast10thSept2013 | Swinging 60's With Paul Peters No. 322 ( First Broadcast 10th Sept 201
+- Swinging60sWithPaulPetersNo.323FirstBroadcast17thSep2013 | Swinging 60's With Paul Peters No. 323 ( First Broadcast 17th Sep 2013
+- Swinging60sWithPaulPetersNo.324FirstBroadcast24thSep2013 | Swinging 60's With Paul Peters No. 324 ( First Broadcast 24th Sep 2013
+- Swinging60sWithPaulPetersNo.325FirstBroadcast1stOct2013 | Swinging 60's With Paul Peters No. 325 ( First Broadcast 1st Oct 2013)
+- Swinging60sWithPaulPetersNo.326FirstBroadcast8thOct2013 | Swinging 60's With Paul Peters No. 326 ( First Broadcast 8th Oct 2013)
+- Swinging60sWithPaulPetersNo.327FirstBroadcast15thOct2013 | Swinging 60's With Paul Peters No. 327 ( First Broadcast 15th Oct 2013
+- Swinging60sWithPaulPetersNo.328FirstBroadcast22ndOct2013 | Swinging 60's With Paul Peters No. 328 ( First Broadcast 22nd Oct 2013
+- Swinging60sWithPaulPetersNo.329FirstBroadcast29thOct2013 | Swinging 60's With Paul Peters No. 329 ( First Broadcast 29th Oct 2013
+- Swinging60sWithPaulPetersNo.330FirstBroadcast5thNov2013 | Swinging 60's With Paul Peters No. 330 ( First Broadcast 5th Nov 2013)
+- Swinging60sWithPaulPetersNo.332FirstBroadcast19thNov2013 | Swinging 60's With Paul Peters No. 332 ( First Broadcast 19th Nov 2013
+- Swinging60sWithPaulPetersNo.333FirstBroadcast26thNov2013 | Swinging 60's With Paul Peters No. 333 ( First Broadcast 26th Nov 2013
+- Swinging60sWithPaulPetersNo.334FirstBroadcast3rdDec2013 | Swinging 60's With Paul Peters No. 334 ( First Broadcast 3rd Dec 2013)
+- Swinging60sWithPaulPetersNo.335FirstBroadcast10thDec2013 | Swinging 60's With Paul Peters No. 335 ( First Broadcast 10th Dec 2013
+- Swinging60sWithPaulPetersNo.336FirstBroadcast17thDec2013 | Swinging 60's With Paul Peters No. 336 ( First Broadcast 17th Dec 2013
+- Swinging60sWithPaulPetersNo.337FirstBroadcast24thDec2013 | Swinging 60's With Paul Peters No. 337 ( First Broadcast 24th Dec 2013
+- Swinging60sWithPaulPetersNo.412FirstBroadcast30thJune2015 | Swinging 60's With Paul Peters No. 412 ( First Broadcast 30th June 201
+- Swinging60sWithPaulPetersNo.413FirstBroadcast7thJuly2015 | Swinging 60's With Paul Peters No. 413 ( First Broadcast 7th July 2015
+- Swinging60sWithPaulPetersNo.414FirstBroadcast14thJuly2015 | Swinging 60's With Paul Peters No. 414 ( First Broadcast 14th July 201
+- Swinging60sWithPaulPetersNo.415FirstBroadcast21stJuly2015 | Swinging 60's With Paul Peters No. 415 ( First Broadcast 21st July 201
+- Swinging60sWithPaulPetersNo.416FirstBroadcast28thJuly2015 | Swinging 60's With Paul Peters No. 416 ( First Broadcast 28th July 201
+- Swinging60sWithPaulPetersNo.417FirstBroadcast4thAug2015 | Swinging 60's With Paul Peters No. 417 ( First Broadcast 4th Aug 2015)
+- Swinging60sWithPaulPetersNo.418FirstBroadcast11thAug2015 | Swinging 60's With Paul Peters No. 418 ( First Broadcast 11th Aug 2015
+- Swinging60sWithPaulPetersNo.419FirstBroadcast18thAug2015 | Swinging 60's With Paul Peters No. 419 ( First Broadcast 18th Aug 2015
+- Swinging60sWithPaulPetersNo.420FirstBroadcast25thAug2015 | Swinging 60's With Paul Peters No. 420 ( First Broadcast 25th Aug 2015
+- Swinging60sWithPaulPetersNo.421FirstBroadcast1stSep2015 | Swinging 60's With Paul Peters No. 421 ( First Broadcast 1st Sep 2015)
+- Swinging60sWithPaulPetersNo.422FirstBroadcast8thSep2015 | Swinging 60's With Paul Peters No. 422 ( First Broadcast 8th Sep 2015)
+- Swinging60sWithPaulPetersNo.423FirstBroadcast29thSep2015 | Swinging 60's With Paul Peters No. 423 ( First Broadcast 29th Sep 2015
+- Swinging60sWithPaulPetersPage4 | Swinging 60's with Paul Peters - No. 410 (First Broadcast 16th June 20
+- Swinging60sWithPaulPetersPage4 | Swinging 60's with Paul Peters - No. 411 (First Broadcast 23rd June 20
+- Swinging60sWithPaulPetersPage4 | Swinging 60's with Paul Peters - No. 412 (First Broadcast 30th June 20
+- Swinging60sWithPaulPetersWeeklyShowPage3 | Swinging 60's with Paul Peters - No. 402 (First Broadcast 7th Apr 2015
+- Swinging60sWithPaulPetersWeeklyShowPage3 | Swinging 60's with Paul Peters - No. 403 (First Broadcast 14th Apr 201
+- Swinging60sWithPaulPetersWeeklyShowPage3 | Swinging 60's with Paul Peters - No. 404 (First Broadcast 21st Apr 201
+- Swinging60sWithPaulPetersWeeklyShowPage3 | Swinging 60's with Paul Peters - No. 405 (First Broadcast 12th May 201
+- Swinging60sWithPaulPetersWeeklyShowPage3 | Swinging 60's with Paul Peters - No. 406 (First Broadcast 19th May 201
+- Swinging60sWithPaulPetersWeeklyShowPage3 | Swinging 60's with Paul Peters - No. 407 (First Broadcast 26th May 201
+- Swinging60sWithPaulPetersWeeklyShowPage3 | Swinging 60's with Paul Peters - No. 408 (First Broadcast 2nd June 201
+- Swinging60sWithPaulPetersWeeklyShowPage3 | Swinging 60's with Paul Peters - No. 409 (First Broadcast 9th June 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 374 (First Broadcast 23rd Sep 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 375 (First Broadcast 30th Sep 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 376 (First Broadcast 7th Oct 2014
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 377 (First Broadcast 14th Oct 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 378 (First Broadcast 21st Oct 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 379 (First Broadcast 28th Oct 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 380 (First Broadcast 4th Nov 2014
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 381 (First Broadcast 11th Nov 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 382 (First Broadcast 18th Nov 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No.383 (First Broadcast 25th Nov 2014
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 384 (First Broadcast 2nd Dec 2014
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 385 (First Broadcast 9th Dec 2014
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 386 (First Broadcast 16th Dec 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 387 (First Broadcast 22nd Dec 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 388 (First Broadcast 30th Dec 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 389 (First Broadcast 6th Jan 2015
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 390 (First Broadcast 13th Jan 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 391 (First Broadcast 20th Jan 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 392 (First Broadcast 27th Jan 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 393 (First Broadcast 3rd Feb 2015
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 394 (First Broadcast 10th Feb 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 395 (First Broadcast 17th Feb 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 396 (First Broadcast 24th Feb 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 397 (First Broadcast 3rd Mar 2015
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 398 (First Broadcast 10th Mar 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 399 (First Broadcast 17th Mar 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 400 (First Broadcast 24th Mar 201
+- Swinging60swithPaulPetersWeeklyRadioShowPAGE2 | Swinging 60's with Paul Peters - No. 401 (First Broadcast 31st Mar 201
+- ads_20250314 | Radio Caroline Promos and Ads 1964-67
+- bbc-1966-06-00-7min-talking-about-boarding-party-on-radio-city | BBC 1966 06 00 7min Talking About Boarding Party On Radio City
+- car-12-flashback-1967...14.8.77 | Radio Caroline CAR 12 FLASHBACK 1967...14.8.77 Radio Caroline
+- car-227-b-caroline-from-1966 | Radio Caroline CAR 227 B CAROLINE FROM 1966
+- car-232-a-radio-city-1966-ads-and-promos-inc-religious-program-clips | Radio City CAR 232 A RADIO CITY 1966 ADS AND PROMOS INC RELIGIOUS PROG
+- dolfijn-1966-11-14-10-min-persconferencie-start-radio-dolfijn | Dolfijn - 1966-11-14 - 10 Min - Persconferencie Start Radio Dolfijn
+- dolfijn-1966-11-14-10-min-persconferencie-start-radio-dolfijn | Dolfijn - 1966-11-14 - 10 Min - Peter Van Der Hoven - Opening
+- jimi-hendrix-1969-royal-albert-hall-london-q-102 | 15 Hendrix Talks to Audience
+- noordzee-rem-eiland-29-07-1964-1000-1105-div-eerste-uitzending | Noordzee REM Eiland 29 07 1964 1000 1105 Div Eerste Uitzending
+- radio-caroline-5-24-64 | Radio Veronica Nederland 10-68 Unscoped
+- radio-caroline-commercial-cash-casino-promos-for-1966-10-24-tape | Radio Caroline Commercial Cash Casino Promos For 1966 10 24 Tape
+- radio-london-final-1965-1968-music-montage-tightly-scoped | Radio London Final 1965 1968 Music Montage Tightly Scoped
+- radio-veronica-50-jaar-deel-1 | #78.1 Radio Veronica 50 Jaar Deel 1
+- radio-veronica-50-jaar-deel-2 | #78.2 Radio Veronica 50 Jaar Deel 2
+- radio-veronica-50-jaar-deel-3 | #78.3 Radio Veronica 50 Jaar Deel 3
+- radio-veronica-50-jaar-deel-4 | #78.4 Radio Veronica 50 Jaar Deel 4
+- radio-veronica-50-jaar-deel-5 | #78.5 Radio Veronica 50 Jaar Deel 5
+- scotland-1986-01-20-1200-1300-tony-meehan-radio-scotland-story | Scotland - 1986-01-20 - 1200-1300 - Tony Meehan - Radio Scotland Story
+- syd-1965-10-10-1500-1530-karl-gustav-thure-alfe-sunday-portrait-count-basie | Syd 1965 10 10 1500 1530 Karl Gustav Thure Alfe Sunday Portrait Count 
+- veronica-1964-08-02-1530-1630-tineke-joost-den-draaier-uit-de-koers | Veronica 1964 08 02 1530 1630 Tineke & Joost Den Draaier Uit De Koers
+- veronica-1965-07-09-2003-2100-gerard-de-vries-trees-gerards-jos-smulders-uit-ein | Veronica 1965 07 09 2003 2100 Gerard De Vries Trees Gerards Jos Smulde
+- veronica-1965-07-17-1400-1500-joost-den-draaijer-top-40 | Veronica 1965 07 17 1400 1500 Joost Den Draaijer Top 40
+- veronica-1967-11-11-1500-1600-rob-out-top-40-lex-harding-nieuws | Veronica 1967 11 11 1500 1600 Rob Out Top 40 Lex Harding Nieuws
+- veronica-20-07-1969-2300-0000-robbie-dale | Veronica 20 07 1969 2300 0000 Robbie Dale
+
+## Not used: offshore: no station (5)
+
+- 13-cnbc-1960-11-23-wed-test-broadcast-first-day-1961 | # 13 CNBC 1960 11 23 Wed Test Broadcast prior to First Day 1961
+- 30-radio-428-geronimo-from-andorra-hugh-nolan-terry-yason-1969 | # 30 Radio 428 ( Geronimo) From Andorra Hugh Nolan Terry Yason 1969
+- 40-1966-12-04-sun-1100-1139-r-hauraki-1480k-hz-introducing-r-hauraki-and-1966-12 | # 40 1966 12 04 Sun 1100 1139 R Hauraki ( 1480k Hz) Introducing R Haur
+- 51-1962-06-27-wed-r-nord-495m-larsan-srenson-anita-bystrm-top-20 | # 51 1962 06 27 Wed R Nord ( 495m) Larsan S”renson & Anita Bystr”m Top
+- 73.1-radio-dolfjin-1966-67 | # 73.1 Radio Dolfjin 1966 67
+
+## Not used: offshore: not from a listed collector (32)
+
+- 1d908cf2-de79-466a-aa24-ecad1d063693 | The Jack Spector Show 1966-02 For Pirate Station Radio Caroline
+- 660819f-radio-london-kenny-everett | 660819f Radio London
+- 660823b-radio-london-w-kenny-everett | 660823b Radio London
+- 661206a-radio-london-radio-caroline-speech | 661206a Radio London Radio Caroline Speech
+- 670731-radio-london-close-down-message | 670731 Radio London
+- 78_radio-city_london-studio-orchestra-john-reids-hugh-granville_gbia3017103b | RADIO CITY
+- BBC_Radio_2_20170929_160500_Simon_Mayo_Drivetime | Simon Mayo Drivetime : BBC Radio 2 : September 29, 2017 05:05PM-07:00P
+- BBC_Radio_Scotland_FM_20170101_140000_Lulus_Back_in_Town | Lulu's Back in Town : BBC Radio Scotland FM : January 01, 2017 02:00PM
+- BBC_Radio_Scotland_MW_20170101_140000_Lulus_Back_in_Town | Lulu's Back in Town : BBC Radio Scotland MW : January 01, 2017 02:00PM
+- Devlin01 | Devlin's Pirate Radio Show (Ep. 01)
+- JimsDinerPresents-RadioCarolineSpecialWithAlanRich | Jim's Diner presents - Radio Caroline Special with Alan Rich
+- a2ee7ded-8e53-4c37-a47a-cc86751536f9 | The Beatles 1966 Radio Caroline Interview
+- aliens-register-now-firesign-theater | Aliens Register Now PSA - Firesign Theater
+- bear-whiz-beer-firesign | Bear Whiz Beer Ad - Firesign Theater
+- dick-leibert-hits-to-keep-forever-rca-lsp-2910 | Radio City Music Hall Organ - Dick Leibert "Hits To Keep Forever." RCA
+- elsdllx9hgfnr01jagtunrqia2qfwcuvajb8vvdc | Radio City Playhouse and Theater Five
+- free-mexican-airforce-firesign | Free Mexican Airforce Ad - Firesign Theater
+- jaime-brockett-legend-of-the-uss-titanic-full_202104 | Legend Of The USS Titanic ( FULL 13 min)
+- kill-the-pharaoh-bbc-1968-victor-pemberton | Kill The Pharaoh! (BBC Radio) - Victor Pemberton
+- offshore-1584-khz-1992 | Offshore 1584 KHz (14th August 1992)
+- radio-daze-1 | Radio Daze (1)
+- radio-daze-10 | Radio Daze ( 10)
+- radio-daze-11 | Radio Daze ( 11)
+- radio-daze-13 | Radio Daze ( 13)
+- radio-daze-3_202603 | Radio Daze ( 3)
+- radio-daze-4_202603 | Radio Daze ( 4)
+- radio-daze-6 | Radio Daze ( 6)
+- radio-daze-7 | Radio Daze ( 7)
+- radio-daze-8 | Radio Daze ( 8)
+- radio-daze-9 | Radio Daze ( 9)
+- retro-radio-radio-caroline-1967 | RetroRadio (Radio Caroline) 1967
+- snakealley06 | Snake Alley #6
+
