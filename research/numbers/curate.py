@@ -358,13 +358,15 @@ def main():
          else add_fill('odd', 'unid-7.31-mhz-28-may-2025-2040-utc', f, '“The Alarm”, Russian military', heard(a)))
 
     # --- After measuring: a file the Archive has only the start of (it measures under 95% of its listed length), or
-    # that wouldn't play, is left out (as the Jukebox's 971 cut-off sides and the Christmas 78s)
+    # that wouldn't play, is left out (as the Jukebox's 971 cut-off sides and the Christmas 78s), and a fill too quiet
+    # for the levels to bring up (under -40 LUFS: a faint signal in the noise)
     mp = os.path.join(ROOT, 'catalog', 'measurements.json')
     M = {(m['id'], m['f']): m for m in json.load(open(mp))['files']} if os.path.exists(mp) else {}
     def playable(i, e, why):
         m = M.get((i, e.split('|')[0]))
         if not m: return True
-        bad = 'no sound: ' + str(m['error'])[:60] if m.get('error') else 'cut off: plays %d s of %d' % (m['dur'], float(e.split('|')[1])) if m.get('dur', 1e9) < 0.95 * float(e.split('|')[1]) else ''
+        bad = ('no sound: ' + str(m['error'])[:60] if m.get('error') else 'cut off: plays %d s of %d' % (m['dur'], float(e.split('|')[1])) if m.get('dur', 1e9) < 0.95 * float(e.split('|')[1])
+               else 'too quiet to bring up: %.1f LUFS' % m['I'] if why == 'fill' and m.get('I') is not None and m['I'] < -40 else '')
         if bad: report['measured: ' + why].append((i, e.split('|')[0], bad))
         return not bad
     for key in list(progs): progs[key] = [e for e in progs[key] if playable(key[1], e, 'program')]

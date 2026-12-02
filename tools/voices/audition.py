@@ -38,6 +38,7 @@ INTROS = {
     'freeform': 'Coming up, Riding Alone for Thousands of Miles, with Brick City Love Song.',
     'tapers': 'From the Live Music Archive: the Grateful Dead, at Barton Hall, Cornell University, May eighth, nineteen seventy-seven.',
     'mission': 'Next: Apollo Eleven, day five. The landing.',
+    'numbers': 'Next, Wolverine Radio, heard on sixty-nine twenty-five in October, twenty thirteen.',
 }
 # English voices in Kokoro v1.0, used if VOICES.md can't be read.
 FALLBACK = ('af_heart af_alloy af_aoede af_bella af_jessica af_kore af_nicole af_nova af_river af_sarah af_sky '

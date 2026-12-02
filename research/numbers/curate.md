@@ -1,8 +1,8 @@
 # 6925: the library
 
-## North American pirates, off the air: 3130 recordings, 2605 hours, 1109 Archive items
+## North American pirates, off the air: 3126 recordings, 2601 hours, 1108 Archive items
 
-905 stations. Most: Wolverine Radio 180 · Unidentified pirate 91 · B Side Radio 84 · Radio Free Whatever 69 · Sycko Radio 61 · Captain Morgan Shortwave 56 · Thunder Chicken Radio 56 · Outhouse Radio 51 · 77LJS 51 · WEAK Radio 51 · Undercover Radio 50 · Radio GA GA 49 · Red Mercury Labs 47 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 36 · Sternradio 34 · Renegade Radio 31 · Yeah Man Radio 30 · Two Dog Radio 29 · Radio Ronin Shortwave 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WTCR 23 · Northwoods Radio 21 · MAC 20 · WHYP 19 · Mix Radio International 19 · WBNY 17 · Turtle Head Radio 17 · Liquid Radio 16 · Pirate Radio Boston 15 · KAOS 15 · ION Radio 15 · WMPR 14 · Radio Mushroom 14 · WPOD 14 · Thinking Man Radio 14 · KIPM 13
+904 stations. Most: Wolverine Radio 180 · Unidentified pirate 91 · B Side Radio 84 · Radio Free Whatever 69 · Sycko Radio 61 · Captain Morgan Shortwave 56 · Thunder Chicken Radio 56 · Outhouse Radio 51 · 77LJS 51 · WEAK Radio 51 · Undercover Radio 49 · Radio GA GA 49 · Red Mercury Labs 47 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 36 · Sternradio 34 · Renegade Radio 31 · Yeah Man Radio 30 · Two Dog Radio 29 · Radio Ronin Shortwave 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WTCR 23 · Northwoods Radio 21 · MAC 20 · WHYP 19 · Mix Radio International 19 · WBNY 17 · Turtle Head Radio 17 · Liquid Radio 16 · Pirate Radio Boston 15 · KAOS 15 · ION Radio 15 · WMPR 14 · Radio Mushroom 14 · WPOD 14 · Thinking Man Radio 14 · KIPM 13
 
 ## Studio tapes (Sealord): 130 recordings, 96 hours, 1 Archive items
 
@@ -444,7 +444,7 @@
 - WBLR — 6925 kHz AM · 1 Jan 2023, 18:52 UTC (41 min) `wblr-6925-am-1852-utc-1-jan-2023`
 - WDOG — 6925 kHz USB · 1 Jan 2023, 20:08 UTC (137 min) `wdog-6925-usb-2008-utc-1-jan-2023`
 
-## Numbers stations: 306 recordings, 13.1 hours
+## Numbers stations: 297 recordings, 13.0 hours
 
 - `2002-10-12SpanishNumbersStation5880Khz0521Utc`: 1, Spanish Language Numbers Station
 - `2006OffAirPirates`: 4, Numbers (3), Brother Stair Numbers
@@ -470,7 +470,7 @@
 - `TheLincolnshirePoacher`: 1, “The Lincolnshire Poacher”
 - `UVB76TheBuzzerBreakdown25July2016`: 1, UVB-76, “The Buzzer”
 - `UVB76TheBuzzerWebsdrRecordingSt`: 1, UVB-76, “The Buzzer”
-- `UVB76activity`: 79, UVB-76, “The Buzzer” (79)
+- `UVB76activity`: 70, UVB-76, “The Buzzer” (70)
 - `V2aAttencion96135855KHzV2`: 2, V02a, “Atención” (2)
 - `cuban-numbers-station-and-sw-fax.-2019-07-24-t-09-03-00-z-9240.0k-hz`: 1, HM01, Cuba
 - `e0720231`: 1, E07, “English Man”
@@ -1813,4 +1813,23 @@
 - radio-daze-9 | Radio Daze ( 9)
 - retro-radio-radio-caroline-1967 | RetroRadio (Radio Caroline) 1967
 - snakealley06 | Snake Alley #6
+
+## Not used: measured: program (4)
+
+- CanklecatsShortwavePirateRadioCollection | Undercover-Radio_Dr-Benway_6920USB_4-21-12_0333z.mp3 | cut off: plays 1181 s of 1470
+- CanklecatsShortwavePirateRadioCollection | Voice-of-Captain-Ron_6930USB_4-21-12_0256z.mp3 | cut off: plays 1321 s of 1644
+- OTA_Pirate_Radio | COOL AM Radio via MRI _ Radio 48 6880usb 09Apr2020 2310-0028.mp3 | cut off: plays 4682 s of 5009
+- wrko-shortwave-6937-am-2227.41-utc-25-feb-2023 | WRKO Shortwave 6937 AM 2227.41 UTC 25 FEB 2023.mp3 | no sound: The operation was aborted due to timeout
+
+## Not used: measured: fill (9)
+
+- UVB76activity | UVB-76_2010-09-09_18.52_UTC_Allo.mp3 | too quiet to bring up: -52.6 LUFS
+- UVB76activity | UVB-76_2010-09-09_21.06_UTC_Male_Allo.mp3 | too quiet to bring up: -52.0 LUFS
+- UVB76activity | UVB-76_2010-09-09_21.18_UTC_Female_Allo.mp3 | too quiet to bring up: -51.6 LUFS
+- UVB76activity | UVB-76_2010-09-11_7.20_UTC.mp3 | too quiet to bring up: -41.6 LUFS
+- UVB76activity | UVB-76_2010-09-12_13.04_UTC.mp3 | too quiet to bring up: -43.7 LUFS
+- UVB76activity | UVB-76_2010-09-23_17.28_UTC_Tapping_CW.mp3 | too quiet to bring up: -40.6 LUFS
+- UVB76activity | UVB-76_2010-09-26_22.54_UTC_Packet.mp3 | too quiet to bring up: -40.2 LUFS
+- UVB76activity | UVB-76_2010-09-27_3.50_UTC_Packet.mp3 | too quiet to bring up: -42.6 LUFS
+- UVB76activity | UVB-76_2010-09-27_6.42_UTC_Interference.mp3 | too quiet to bring up: -48.0 LUFS
 
