@@ -7,13 +7,17 @@ Two of them were screened by a word list: The Gramophone and the commercials. Th
 ## The Gramophone (WGPN)
 
 - **Candidates:** the first 600 results of `collection:georgeblood AND date:[1890-01-01 TO 1925-12-31] AND mediatype:audio` (the Great 78 Project, 1925 and earlier), with each item's title, performers, date and subjects.
-- **The screen:** a candidate was left out if its title, performers or subjects carried any of the 49 words in the Gramophone's list (`~/screen/gramophone.txt`). Each word was matched anywhere in the lower-cased text, so "coon" also matched "cocoon". The words cover slurs, caricature, dialect and minstrel-show words, plus comedy and talking records, which the station leaves out as not music.
+- **The screen:** a candidate was left out if its title, performers or subjects carried any of the 49 words in the Gramophone's list as it was then (kept in `~/screen/archive/`). Each word was matched anywhere in the lower-cased text, so a listed word inside a longer one counted too. The words cover slurs, caricature, dialect and minstrel-show words, plus comedy and talking records, which the station leaves out as not music.
 - **Skipped:** items with no title, or with "None legible" in the identifier. No performer could have more than three items. Collection stopped at 170 candidates.
 - **Left out by hand:** titles containing "i'se gwine", "dixie", "wigwam", "africa", "folk music of the united states", "daily dozen", "midsummer night", "bugle calls", "swingin' for a swiss miss", "walkin' the streets", "arkansaw traveler", "hello ma baby", "marseillaise", "god save", "christmas", "o holy night", "jesus", "hosanna", "holy, holy", "nearer my god" and "phedre"; records by Frankie Masters; any title already taken.
 - **Files:** each item's VBR MP3s of 100 to 330 seconds, the restored copy where there was one, at most two per item. Two items were then dropped: `78_carmen-volumes-i-and-ii_enrico-caruso-rossini_gbia8006672` and `78_easter-fantasia_peerless-orchestra-m-l-lake_gbia0083299b`.
 - **Result:** 135 records, from 1898 to 1925.
 
 Its Christmas and New Year's records (`catalog/holiday.json`, from `research/christmas/`) were picked by hand, without the screen. Checked against it on 2 Dec, none carries a listed word.
+
+**Replayed on 2 Dec.** The same search, run again, still holds every one of the catalog's 132 items in its first 600 results, and 130 of the 133 candidates it keeps are in the catalog, so the replay shows what the screen did. Before collection stopped (around the 200th result), the list left out eight records: one for a slur in its title, and seven comedy and talking records (a recitation, a laughing record, comic songs and sketches; one, Marion Harris's "It Had to Be You", only because its subjects say "Comedy"). Further down the 600 it would have caught 24 more, never reached; among them were records it should not have caught: words inside longer ones, band names, and Jewish art music. The hand exclusions above took out 37 of the 170 candidates. Matt has the replay as a listening page.
+
+**One list with the Jukebox, from 2 Dec.** The Gramophone and the Jukebox now share one list (`~/screen/gramophone.txt` is `~/screen/jukebox.txt` plus a last section for comedy and talking records), matched at the start of a word, against titles only: a group's own name is not a slur. Minstrel troupes and blackface acts are left out by their performer name instead (`TROUPE` in `research/jukebox/catalog.py` and `tools/screen.py`). None of the Gramophone's 389 records, holiday records included, is caught by the shared list or the rule, so its catalog is unchanged; a rebuild would use them.
 
 ## The commercials (`catalog/ads.json`)
 

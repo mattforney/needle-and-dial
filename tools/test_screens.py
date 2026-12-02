@@ -2,7 +2,9 @@
 """The slur screens fail closed (audit S3, 2 Dec 2026): with their private term list missing, 6925's
 research/numbers/curate.py and the Jukebox's research/jukebox/catalog.py stop with an error that names --no-screen,
 before they write anything, and so does tools/screen.py, the check of every screened catalog, which also flags what a
-list names without printing the word. (The lists stay outside the repository, so this runs without them.)
+list names without printing the word, and warns when the Jukebox's and the Gramophone's shared list differ. The troupe
+rule is the same in the Jukebox's builder and in the check. (The lists stay outside the repository, so this runs
+without them.)
 
   python3 tools/test_screens.py
 """
@@ -39,6 +41,29 @@ with tempfile.TemporaryDirectory() as d:
                        env={**os.environ, 'ND_GRAMOPHONE_SCREEN': lst}, timeout=300)
     if r.returncode != 1 or 'FLAGGED' not in r.stdout or 'argyle' in r.stdout.lower():
         fails.append(f'screen.py with a list naming one record: exit {r.returncode}, {r.stdout.strip()[-300:]}')
+    # The Jukebox and the Gramophone share a list (2 Dec): the check warns when the two files differ above the
+    # Gramophone's own last section, and not when they agree.
+    jl, gl = os.path.join(d, 'jukebox.txt'), os.path.join(d, 'gramophone.txt')
+    for juke, gram, warn in [('# shared\nzzqx\n', '# shared\nzzqx\n# Gramophone only: comedy\nqqzx\n', False),
+                             ('# shared\nzzqx\n', '# shared\nzzqy\n# Gramophone only: comedy\nqqzx\n', True)]:
+        open(jl, 'w').write(juke); open(gl, 'w').write(gram)
+        r = subprocess.run([sys.executable, 'tools/screen.py', 'jukebox', 'gramophone'], cwd=ROOT, capture_output=True, text=True,
+                           env={**os.environ, 'ND_JUKEBOX_SCREEN': jl, 'ND_GRAMOPHONE_SCREEN': gl}, timeout=300)
+        if ('WARNING' in r.stdout) != warn:
+            fails.append(f'screen.py {"missed" if warn else "warned of"} a difference between the shared lists: {r.stdout.strip()[:300]}')
+
+# The troupe rule (minstrel troupes and blackface acts, by performer) is the same in the builder and in the check.
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import importlib.util
+spec = importlib.util.spec_from_file_location('jcat', os.path.join(ROOT, 'research', 'jukebox', 'catalog.py'))
+jcat = importlib.util.module_from_spec(spec); spec.loader.exec_module(jcat)
+import screen
+if jcat.TROUPE.pattern != screen.TROUPE.pattern or jcat.TROUPE.flags != screen.TROUPE.flags:
+    fails.append('research/jukebox/catalog.py and tools/screen.py have different troupe rules')
+for who, want in [('Minstrels [Victor Records group]', True), ('Imperial Minstrels', True), ('Black Face Eddie Ross', True),
+                  ('Dinwiddie Colored Quartet', False), ('Coon-Sanders Original Nighthawk Orchestra', False)]:
+    if bool(screen.TROUPE.search(who)) != want:
+        fails.append(f'the troupe rule {"missed" if want else "caught"} {who}')
 for f in fails:
     print('FAIL', f)
 print('SCREEN TESTS FAILED' if fails else 'ALL SCREEN TESTS PASSED')

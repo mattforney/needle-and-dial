@@ -10,9 +10,15 @@
 with their Christmas and New Year's records (catalog/holiday.json) for the Jukebox and the Gramophone. The other
 stations' catalogs were never screened by a word list. The lists stay outside the repository; Matt keeps them.
 
+The Jukebox and the Gramophone share one list since 2 Dec (the Gramophone's adds a last section, "# Gramophone only",
+for comedy and talking records); this warns when the two files differ above it. That list reads titles, not
+performers, since a group's own name is no slur; minstrel troupes and blackface acts are caught by their performer
+name instead (TROUPE, as research/jukebox/catalog.py has it).
+
 A builder screens what it adds; this checks what is in the catalogs now, whoever put it there: a record added by
 hand, a list that changed, a station rebuilt without its screen. Run it when a screened catalog changes, and in the
-monthly audit. 6925's recordings that Matt has heard and cleared (research/numbers/held.json, "cleared") may stay.
+monthly audit. What Matt has heard and cleared may stay: 6925's recordings (research/numbers/held.json, "cleared")
+and the Jukebox's sides (research/jukebox/held.json, "cleared").
 
   python3 tools/screen.py [station ...] [--no-screen] [--show]
 
@@ -30,6 +36,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOME = pathlib.Path(os.path.expanduser('~/screen'))
+TROUPE = re.compile(r'\b(minstrel|black ?face)', re.I)
 STATIONS = {
     '6925': ('ND_SCREEN', '6925.txt'),
     'jukebox': ('ND_JUKEBOX_SCREEN', 'jukebox.txt'),
@@ -68,31 +75,44 @@ class Screen:
         return [m.span() for m in self.rx.finditer(text)]
 
     def blot(self, text):
+        """`text` with what the list flags in it blotted out, read with hyphens and underscores as spaces, as file
+        and item names join their words (one character for one, so the stretches line up)."""
         out = list(text)
-        for a, b in self.find(text):
+        for a, b in self.find(re.sub(r'[-_]', ' ', text)):
             for k in range(a, b):
                 if not out[k].isspace():
                     out[k] = '▒'
         return ''.join(out)
 
 
+def shared(path):
+    """A list's patterns above its "# Gramophone only" line: the part the Jukebox and the Gramophone share."""
+    out = []
+    for x in path.read_text(encoding='utf-8').splitlines():
+        if x.strip().lower().startswith('# gramophone only'):
+            break
+        if x.strip() and not x.strip().startswith('#'):
+            out.append(x.strip())
+    return out
+
+
 def entries(station):
-    """(item, file, text to screen, key) for each recording in a station's catalogs. The text is what that station's
-    own screen read when its catalog was built: 6925's, a recording's station or title, its card line and its file
-    name; the Jukebox's, a side's title (its file and item are named from the title too), not its performers; the
-    Gramophone's, a record's title and performers; the commercials', the file name."""
+    """(item, file, text to screen, key, performers) for each recording in a station's catalogs. The text is what that
+    station's own screen reads: 6925's, a recording's station or title, its card line and its file name; the
+    Jukebox's and the Gramophone's, a record's title (its file and item are named from it too), not its performers,
+    who are checked against TROUPE; the commercials', the file name."""
     if station == '6925':
         cat = json.loads((ROOT / 'catalog' / 'numbers.json').read_text(encoding='utf-8'))
         for group in ('p', 'f', 'h'):
             for x in cat.get(group, []):
                 for e in x['e']:
                     f, _, name, line = (e.split('|') + ['', '', '', ''])[:4]
-                    yield x['i'], f, ' '.join([name, line, f]), x['i'] + '#' + hashlib.sha1((x['i'] + '/' + f).encode()).hexdigest()[:12]
+                    yield x['i'], f, ' '.join([name, line, f]), x['i'] + '#' + hashlib.sha1((x['i'] + '/' + f).encode()).hexdigest()[:12], ''
     elif station == 'commercials':
         cat = json.loads((ROOT / 'catalog' / 'ads.json').read_text(encoding='utf-8'))
         for e in cat['e']:
             f = e.split('|')[0]
-            yield cat['i'], f, f.replace('_', ' ').replace('--', ' '), None
+            yield cat['i'], f, f.replace('_', ' ').replace('--', ' '), None, ''
     else:
         sources = [json.loads((ROOT / 'catalog' / f'{station}.json').read_text(encoding='utf-8'))['e']]
         holiday = json.loads((ROOT / 'catalog' / 'holiday.json').read_text(encoding='utf-8'))
@@ -101,7 +121,7 @@ def entries(station):
             for e in es:
                 p = (e.split('|') + [''] * 6)[:6]
                 item, f, title, who = p[0], p[1], p[4], p[5]
-                yield item, f, ' '.join([title] + ([who] if station == 'gramophone' else []) + [f, re.sub(r'[-_]', ' ', item)]), None
+                yield item, f, ' '.join([title, f, re.sub(r'[-_]', ' ', item)]), item, who
 
 
 def main(argv):
@@ -127,22 +147,24 @@ def main(argv):
         print('screen.py: no word list for ' + '; '.join(missing) + '. Run with --no-screen to check the rest and report '
               'these as not screened.', file=sys.stderr)
         return 2
-    cleared = set(json.loads((ROOT / 'research' / 'numbers' / 'held.json').read_text(encoding='utf-8')).get('cleared', {}))
+    juke = json.loads((ROOT / 'research' / 'jukebox' / 'held.json').read_text(encoding='utf-8'))
+    cleared = set(json.loads((ROOT / 'research' / 'numbers' / 'held.json').read_text(encoding='utf-8')).get('cleared', {})) | set(juke.get('cleared', {}))
     bad = 0
+    if 'jukebox' in screens and 'gramophone' in screens and shared(screens['jukebox'][0]) != shared(screens['gramophone'][0]):
+        print('WARNING: the Jukebox\'s and the Gramophone\'s lists differ above "# Gramophone only"; they are meant to be one list')
     for s in names:
         if s not in screens:
             print(f'{s}: NOT SCREENED (--no-screen): no list, so nothing in its catalogs was checked')
             continue
         path, sc = screens[s]
         n, flagged = 0, []
-        for item, f, text, key in entries(s):
+        for item, f, text, key, who in entries(s):
             n += 1
-            if sc.find(text):
+            if sc.find(text) or TROUPE.search(who):
                 flagged.append((item, f, key in cleared))
         held = []
-        if s == 'jukebox':  # a side held for its title must not be in the library
-            ids = set(json.loads((ROOT / 'research' / 'jukebox' / 'held.json').read_text(encoding='utf-8'))['ids'])
-            held = sorted({item for item, _, _, _ in entries(s) if item in ids})
+        if s == 'jukebox':  # a side held for its title must not be in the library, unless Matt has cleared it
+            held = sorted({item for item, _, _, _, _ in entries(s) if item in set(juke['ids']) - cleared})
         uncleared = [x for x in flagged if not x[2]]
         bad += len(uncleared) + len(held)
         print(f'{s}: screened with {path} ({sc.n} {"words" if sc.anywhere else "patterns"}): {n} recordings, '
