@@ -77,9 +77,12 @@ def read_scripts(path=os.path.join(HERE, 'scripts.txt')):
                 k[L['kind']] += 1
                 L['id'] = f"{L['kind']}-{k[L['kind']]}"
             where = f"{S['key']} {L['id']}"
-            if L['kind'] == 'legal' and not re.search(rf"\b{S['call']} {re.escape(b['city'] or '')}\b", L['text']):
+            # A station named for its frequency (6925, a pirate) has no call letters or city of license: its top-of-hour
+            # ID gives the name, which is the frequency, the way pirates identify; the frequency rule below covers both.
+            pirate = S['name'] == S['call']
+            if L['kind'] == 'legal' and not pirate and not re.search(rf"\b{S['call']} {re.escape(b['city'] or '')}\b", L['text']):
                 problems.append(f"{where}: a legal ID needs \"{S['call']} {b['city']}\", the call letters followed by the city")
-            if name.lower() not in L['text'].replace('\u2019', "'").lower():  # "on the Jukebox" names The Jukebox
+            if not pirate and name.lower() not in L['text'].replace('\u2019', "'").lower():  # "on the Jukebox" names The Jukebox
                 problems.append(f"{where}: no station name (\"{name}\")")
             if b['freq'].lower() not in L['text'].lower():
                 problems.append(f"{where}: no frequency (\"{b['freq']}\")")

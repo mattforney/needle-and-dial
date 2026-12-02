@@ -1700,6 +1700,136 @@
      "approved": "2026-12-01"
     }
    ]
+  },
+  {
+   "key": "numbers",
+   "call": "6925",
+   "name": "6925",
+   "band": "SW",
+   "f": "6925",
+   "fmt": "Pirate radio, and the numbers stations between the shows",
+   "voice": "bf_isabella",
+   "freq": "sixty-nine twenty-five",
+   "city": "",
+   "clips": [
+    {
+     "kind": "legal",
+     "text": "Sixty-nine twenty-five. Sixty-nine twenty-five.",
+     "id": "legal-1",
+     "spoken": "Sixty-nine twenty-five. Sixty-nine twenty-five.",
+     "file": "numbers/legal-1.mp3",
+     "seconds": 4.25,
+     "voice": [
+      0.39,
+      3.42
+     ],
+     "approved": "2026-12-02"
+    },
+    {
+     "kind": "legal",
+     "text": "This is sixty-nine twenty-five, transmitting from an undisclosed location.",
+     "id": "legal-2",
+     "spoken": "This is sixty-nine twenty-five, transmitting from an undisclosed location.",
+     "file": "numbers/legal-2.mp3",
+     "seconds": 5.58,
+     "voice": [
+      0.43,
+      4.7
+     ],
+     "approved": "2026-12-02"
+    },
+    {
+     "kind": "legal",
+     "text": "You are listening to sixty-nine twenty-five. Nobody gave us this frequency. We took it.",
+     "id": "legal-3",
+     "spoken": "You are listening to sixty-nine twenty-five. Nobody gave us this frequency. We took it.",
+     "file": "numbers/legal-3.mp3",
+     "seconds": 6.35,
+     "voice": [
+      0.42,
+      5.52
+     ],
+     "approved": "2026-12-02"
+    },
+    {
+     "kind": "sweeper",
+     "text": "No license. No schedule. Sixty-nine twenty-five.",
+     "id": "sweeper-1",
+     "spoken": "No license. No schedule. Sixty-nine twenty-five.",
+     "file": "numbers/sweeper-1.mp3",
+     "seconds": 4.33,
+     "voice": [
+      0.4,
+      3.48
+     ],
+     "approved": "2026-12-02"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Free radio, heard off the air. Sixty-nine twenty-five.",
+     "id": "sweeper-2",
+     "spoken": "Free radio, heard off the air. Sixty-nine twenty-five.",
+     "file": "numbers/sweeper-2.mp3",
+     "seconds": 4.5,
+     "voice": [
+      0.39,
+      3.66
+     ],
+     "approved": "2026-12-02"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Somewhere between the static and the signal: sixty-nine twenty-five.",
+     "id": "sweeper-3",
+     "spoken": "Somewhere between the static and the signal: sixty-nine twenty-five.",
+     "file": "numbers/sweeper-3.mp3",
+     "seconds": 5.03,
+     "voice": [
+      0.4,
+      4.18
+     ],
+     "approved": "2026-12-02"
+    },
+    {
+     "kind": "sweeper",
+     "text": "If you can hear this, you're tuned to sixty-nine twenty-five.",
+     "id": "sweeper-4",
+     "spoken": "If you can hear this, you're tuned to sixty-nine twenty-five.",
+     "file": "numbers/sweeper-4.mp3",
+     "seconds": 4.33,
+     "voice": [
+      0.4,
+      3.45
+     ],
+     "approved": "2026-12-02"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Reception reports welcome. Return address unknown. Sixty-nine twenty-five.",
+     "id": "sweeper-5",
+     "spoken": "Reception reports welcome. Return address unknown. Sixty-nine twenty-five.",
+     "file": "numbers/sweeper-5.mp3",
+     "seconds": 6.12,
+     "voice": [
+      0.42,
+      5.27
+     ],
+     "approved": "2026-12-02"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Pirates, spies, and whatever else is out there. Sixty-nine twenty-five.",
+     "id": "sweeper-6",
+     "spoken": "Pirates, spies, and whatever else is out there. Sixty-nine twenty-five.",
+     "file": "numbers/sweeper-6.mp3",
+     "seconds": 5.3,
+     "voice": [
+      0.41,
+      4.46
+     ],
+     "approved": "2026-12-02"
+    }
+   ]
   }
  ]
 }

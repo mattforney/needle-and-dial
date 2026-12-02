@@ -47,7 +47,7 @@ for (const st of api.STATIONS) for (const w of W) {
 ok('every station\'s weeks run end to end');
 
 // Holiday programs by station and day.
-const PLAN = { whodunit: 'prog', midnight: 'prog', saddle: 'prog', laugh: 'prog', storytime: 'prog', gramophone: 'music', jukebox: 'music', tapers: 'prog' };
+const PLAN = { whodunit: 'prog', midnight: 'prog', saddle: 'prog', laugh: 'prog', storytime: 'prog', gramophone: 'music', jukebox: 'music', tapers: 'prog', numbers: 'prog' };
 const per = {};
 for (const [key, kind] of Object.entries(PLAN)) {
   const st = S(key), days = (per[key] = {});
@@ -67,7 +67,7 @@ for (const [key, kind] of Object.entries(PLAN)) {
 }
 const n = (key, d) => (per[key][d] ? per[key][d].n : 0);
 ok('holiday programs only in the holiday, each at most once a day, Christmas ones to the 30th and New Year\'s on the 31st and the 1st');
-for (const key of ['whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'gramophone']) {
+for (const key of ['whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'gramophone', 'numbers']) {
   const st = S(key), lim = st.type === 'music' ? 12 : 3;
   for (const d of ['2026-12-14', '2026-12-18', '2026-12-22', '2026-12-28']) if (n(key, d) < 1 || n(key, d) > lim) bad(`${st.call} ${d}: ${n(key, d)} holiday programs, not 1 to ${lim}`);
   if (!(n(key, '2026-12-25') > n(key, '2026-12-22') && n(key, '2026-12-24') > n(key, '2026-12-22'))) bad(`${st.call}: Christmas Eve ${n(key, '2026-12-24')} and Day ${n(key, '2026-12-25')} not the most (22nd: ${n(key, '2026-12-22')})`);

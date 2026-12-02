@@ -7,9 +7,10 @@ import datetime
 import json
 import os
 import pathlib
+import random
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'holiday']
+ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'holiday']
 EPOCH = datetime.datetime(2026, 11, 23, 6, tzinfo=datetime.timezone.utc)
 WEEK = datetime.timedelta(days=7)
 SNAPSHOTS = ROOT / 'snapshots'
@@ -38,6 +39,11 @@ def head_catalog(week=None):
         out['jukebox'] = jukebox_crate(out['jukebox'], k)
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
+    if 'numbers' in out:
+        lib = out['numbers']
+        out['numbers'] = numbers_crate(lib, k)
+        if 'holiday' in out and lib.get('h') and out['numbers']['p']:
+            out['numbers']['h'] = lib['h']  # its Christmas and New Year's shows, with the other stations' holiday programs
     return out
 
 
@@ -58,6 +64,37 @@ def jukebox_crate(lib, k):
     year = int(week_date(k)[:4])
     yr = lambda e: int(e.split('|')[3])
     return {'k': 'jukebox', 'y': g['y'], 'e': [e for e in lib['e'] if g['from'] <= yr(e) <= g['to'] and year >= yr(e) + 102]}
+
+
+# 6925's shows a week: its library (about 3,000 hours) far outlasts a week, so each week takes the next CRATE_HOURS of
+# it, in an order fixed by the library alone, the same for every listener; a week's worth with room to spare. All of
+# the fills ride every week.
+CRATE_HOURS = 180
+
+
+def numbers_crate(lib, k):
+    """6925's shows for schedule week k, from its first week (lib['start']), none before it."""
+    k0 = date_week(lib.get('start', '2026-12-07'))
+    if k < k0:
+        return {'k': 'numbers', 'p': [], 'f': []}
+    shows = [(n, e) for n, p in enumerate(lib['p']) for e in p['e']]
+    random.Random(6925).shuffle(shows)
+    total = sum(float(e.split('|')[1]) for _, e in shows)
+    want = CRATE_HOURS * 3600
+    start = ((k - k0) * want) % total
+    pick, t, cum = [], 0.0, 0.0
+    for n, e in shows + shows:  # round the end of the library to its start
+        d = float(e.split('|')[1])
+        if cum + d > start and t < want:
+            pick.append((n, e))
+            t += d
+        cum += d
+        if t >= want:
+            break
+    by = {}
+    for n, e in pick:
+        by.setdefault(n, []).append(e)
+    return {'k': 'numbers', 'p': [{'i': lib['p'][n]['i'], 'g': lib['p'][n]['g'], 'e': sorted(set(es), key=lib['p'][n]['e'].index)} for n, es in sorted(by.items())], 'f': lib['f']}
 
 
 def week_index(when):
@@ -121,7 +158,17 @@ def catalog_levels(cat, path=None):
         return {}
     items = json.loads(p.read_text(encoding='utf-8'))['items']
     text = json.dumps(cat, ensure_ascii=False)
-    return {i: items[i] for i in sorted(items) if json.dumps(i, ensure_ascii=False)[1:-1] in text}
+    out = {i: items[i] for i in sorted(items) if json.dumps(i, ensure_ascii=False)[1:-1] in text}
+    # 6925's items can hold hundreds of a listener's recordings, a few of them in a week's crate: their levels only
+    if cat.get('numbers'):
+        others = json.dumps({k: v for k, v in cat.items() if k != 'numbers'}, ensure_ascii=False)
+        files = {}
+        for x in cat['numbers']['p'] + cat['numbers']['f'] + cat['numbers'].get('h', []):
+            files.setdefault(x['i'], set()).update(e.split('|')[0] for e in x['e'])
+        for i, fs in files.items():
+            if i in out and json.dumps(i, ensure_ascii=False)[1:-1] not in others:
+                out[i] = {f: v for f, v in out[i].items() if f in fs}
+    return out
 
 
 def held(path=None):

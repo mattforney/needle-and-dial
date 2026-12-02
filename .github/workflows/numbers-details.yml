@@ -1,0 +1,33 @@
+# 6925's library, step 1: runs research/numbers/details.py on GitHub's servers, which can reach the Archive,
+# and commits what it found (research/numbers/details.json.gz) back to the numbers branch.
+name: Numbers and Pirates details
+
+on:
+  push:
+    branches: [numbers]
+    paths: [research/numbers/details.py, .github/workflows/numbers-details.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: numbers-details
+  cancel-in-progress: false
+
+jobs:
+  details:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - run: python3 research/numbers/details.py
+      - name: Commit the results
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research/numbers/details.json.gz
+          git commit -m '6925: every candidate recording'"'"'s files, looked up on the Archive [skip ci]' || exit 0
+          git pull --rebase -q && git push

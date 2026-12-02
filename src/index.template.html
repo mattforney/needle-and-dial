@@ -56,7 +56,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
   box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 0 6px var(--bezel-gap),inset 0 8px 18px rgba(0,0,0,.6)}
 .badge{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Limelight,var(--serif);font-size:clamp(20px,3.4vw,34px);color:var(--badge-ink);padding:2px 18px;border-radius:999px;
   background:var(--badge);box-shadow:0 0 0 2px var(--brass),0 6px 14px rgba(0,0,0,.5);white-space:nowrap}
-.dial{position:relative;margin-top:12px;height:clamp(140px,15vw,150px);border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;
+.dial{position:relative;margin-top:12px;height:clamp(176px,18vw,186px);border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;
   background:linear-gradient(180deg,var(--dial-off),var(--dial-off-d));box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 0 6px var(--bezel-gap),inset 0 10px 22px rgba(0,0,0,.7);transition:background .8s}
 .radio[data-on="true"] .dial{background:radial-gradient(120% 140% at 50% 50%,var(--glass-hot) 0%,var(--glass) 45%,var(--glass-rim) 100%)}
 .dial svg{position:absolute;inset:0;width:100%;height:100%}
@@ -211,7 +211,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
 @media(max-width:600px){
   header.top{margin-bottom:12px}.sub{font-size:15px;line-height:1.4}.clock{display:none}
   .grille{height:42px}.badge{line-height:1.2;padding:3px 16px}
-  .dial{margin-top:6px;height:92px} /* short enough that on an iPhone the keys clear Safari's floating bottom bar */
+  .dial{margin-top:6px;height:98px} /* three scales, close together, so on an iPhone the keys still clear Safari's floating bottom bar */
   .flag{margin-top:-9px;height:18px;line-height:18px}
   .face{grid-template-columns:minmax(0,1fr);position:relative;margin-top:10px;gap:10px;--card-h:234px}
   .eyebox{position:absolute;z-index:1;top:12px;left:14px;width:32px;height:32px;padding:0;background:none;box-shadow:none}
@@ -284,7 +284,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
       <div class="kcol"><button class="power" id="power" aria-pressed="false" aria-label="Power">POWER</button></div>
       <div class="kcol kn"><div class="knob" id="tuneKnob" role="slider" tabindex="0" aria-label="Tuning knob"><div class="ind"></div></div><div class="lbl">Tuning</div></div>
       <div class="kcol kn"><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><div class="ind"></div></div><div class="lbl">Volume</div></div>
-      <div class="kcol"><div class="sw" role="group" aria-label="Band"><button id="bAM">AM</button><button id="bFM">FM</button></div><div class="lbl">Band</div></div>
+      <div class="kcol"><div class="sw" role="group" aria-label="Band"><button id="bAM">AM</button><button id="bFM">FM</button><button id="bSW" aria-label="Shortwave">SW</button></div><div class="lbl">Band</div></div>
       <div class="kcol"><div class="sw" role="group" aria-label="Tone"><button id="tHi">Hi-Fi</button><button id="tAm">Vintage</button></div><div class="lbl">Tone</div></div>
       <div class="kcol"><div class="fine"><button id="seekDn" aria-label="Seek down">&#9664;&#9664;</button><button id="seekUp" aria-label="Seek up">&#9654;&#9654;</button></div><div class="lbl">Seek</div></div>
     </div>
@@ -319,6 +319,8 @@ body.has-dbg .wrap{padding-bottom:42vh}
     <p>Every station runs on a fixed weekly schedule that your browser computes from the same starting moment, so anyone tuned to a station hears the same program at the same second. Dramas start on the hour or half hour; station IDs, vintage commercials and musical interludes fill the gaps, the way a real station hit its marks.</p>
     <p>The programs aren't hosted here: every one streams straight from the Internet Archive's servers, which is why the dial goes quiet if archive.org is down. Only the stations' announcements and jingles, made for this site, come from here. If you use this, <a href="https://archive.org/donate" target="_blank" rel="noopener">donate to the Archive</a>.</p>
     <p>If something sounds wrong (a broken recording, a wrong title, a long silence), press Report on GitHub on the radio's card. It opens a form on GitHub with what's playing already filled in; sending it needs a free GitHub account.</p>
+    <h3 id="warnh">A warning about 6925</h3>
+    <p>6925 plays pirate radio the way it went out: unlicensed broadcasts, recorded off the air by listeners or kept by the pirates themselves, with numbers stations and other signals heard between the shows. Some of it is crude or offensive, and so are some of the stations' names. Nothing is rated, edited or filtered by age. It's here as a record of what was on the air: Needle &amp; Dial doesn't endorse any of it, and none of it reflects the site's views. If you think a recording shouldn't be here, report it the same way.</p>
     <h3 id="jinglesh" hidden>Jingles</h3>
     <p class="fine" id="jingleNote" hidden>Each station's jingle sets its ID over a public-domain recording:</p>
     <ul class="credits" id="jingleList" aria-labelledby="jinglesh"></ul>
@@ -403,6 +405,7 @@ const breakFor = (S, d, pb) => (pb > ID && !S.clock && !S.longForm && stepFor(d,
 // such mark from which it ends before the top of the hour.
 function canStart(S, d, B, pb = ID) {
   if (S.longForm) return B % (2 * QH) === 0; // concerts: on the hour or half hour, through the hour if need be
+  if (S.free) return B % (S.clock * 60) === 0; // a pirate keeps no clock: any five-minute mark, through the hour if need be
   if (!S.clock) return B % QH === 0 && B % stepFor(d, pb) === 0;
   return B % (S.clock * 60) === 0 && (d > HOUR - pb || B + pb + d <= (Math.floor(B / HOUR) + 1) * HOUR);
 }
@@ -440,6 +443,7 @@ function startFor(S, b, t, least, pb = ID) {
   const bad = (g) => g > 60 && g < least, first = Math.ceil(t / 300) * 300;
   for (let B = first; B < first + 12 * HOUR; B += 300) {
     if (!canStart(S, b.d, B, pb) || bad(B - t)) continue;
+    if (S.free) return B; // no top of the hour to reach
     const E = endOf(B, b.pg.items, pb);
     if (!bad(Math.ceil(E / HOUR) * HOUR - E)) return B;
   }
@@ -476,6 +480,16 @@ function parseCatalog(C) {
   P.tapes = M.m.flatMap((m) => m.t.map((e, i) => { const [f, d, ms, me, t] = sp(e); return Object.assign({ k: 'prog', id: m.i, f, d: +d, d0: +d, t, m: m.n, L: m.L, ms: +ms, me: +me, n: i + 1, of: m.t.length, tape: true, cm: 'grid' }, hum(m.i)); })).map((x, gi) => Object.assign(x, { gi })); // gi: its place among all the missions' tapes
   const pieces = (gs, k, cm) => gs.flatMap((g) => g.e.map((e) => { const [f, d, t, y] = sp(e); return Object.assign({ k, id: g.i, f, d: +d, t, y, x: g.x || '' }, cm ? { cm } : {}, hum(g.i)); }));
   P.mprog = pieces(M.p, 'prog', 'spread'); P.mshort = pieces(M.s, 'clip');
+  // 6925: pirate radio, each recording "file|seconds|station|line" (line: when and where it was heard), by group g:
+  // n North American pirates off the air, s pirates' studio tapes, o the pirates' own recordings of their shows, u the
+  // 1960s British offshore stations. Between
+  // the shows, numbers stations (nums) and other signals on the band (odds), "file|seconds|title|line".
+  const N = C.numbers || { p: [], f: [] };
+  P.pirates = N.p.flatMap((p) => p.e.map((e) => { const [f, d, a, x] = sp(e); return { k: 'prog', id: p.i, f, d: +d, t: a, a, x, g: p.g }; }));
+  const fillsOf = (k) => N.f.filter((x) => x.k === k).flatMap((x) => x.e.map((e) => { const [f, d, t, l] = sp(e); return { k, id: x.i, f, d: +d, t, x: l }; }));
+  P.nums = fillsOf('num'); P.odds = fillsOf('odd'); // a gap takes up to two numbers stations first, then one other signal
+  // Its Christmas and New Year's shows (h, kind k: xm or ny), in the weeks of the holiday: holTargets says when they play.
+  if (N.h && N.h.length) P.hol_numbers = N.h.flatMap((p) => p.e.map((e) => { const [f, d, a, x] = sp(e); return { k: 'prog', id: p.i, f, d: +d, t: a, a, x, g: p.g, hk: p.k }; }));
   // Christmas and New Year's (catalog/holiday.json, in the snapshots of the weeks it covers): each station's holiday
   // programs in its own pools' form, hk the kind: xm Christmas, ny New Year's. holTargets says when they play.
   const Hc = C.holiday;
@@ -558,15 +572,23 @@ const STATIONS = [
   { key: 'storytime', band: 'AM', f: 1500, call: 'WPGE', name: 'Story Hour', fmt: 'Short stories and poems, read aloud', type: 'prog', clock: 5, fill: [['poems', 9]], say: 'W P G E. Story Hour. Fifteen hundred.', motif: [523.3, 587.3, 659.3], tune: [659.3, 587.3, 523.3, 587.3, 659.3, 659.3, 659.3, 0], rights: 'Public domain: LibriVox volunteer recordings of public-domain texts.' },
   { key: 'nocturne', band: 'FM', f: 89.5, call: 'WNOT', name: 'Nocturne', fmt: 'Classical, complete works', type: 'prog', clock: 5, fill: [['chopin', 9]], say: 'W N O T. Nocturne. Eighty-nine point five F M.', motif: [349.2, 440, 523.3], tune: [349.2, 440, 523.3, 698.5, 523.3, 440, 0, 0], rights: 'Public domain and CC0 recordings from Musopen.' },
   { key: 'freeform', band: 'FM', f: 93.3, call: 'KFRF', name: 'Free Form', fmt: 'Netlabel music under Creative Commons', type: 'music', songs: 'free', say: 'K F R F. Free Form. Ninety-three point three.', motif: [659.3, 784, 987.8], tune: [659.3, 784, 987.8, 784, 659.3, 587.3, 0, 0], rights: 'Creative Commons. Each track shows its license; all are non-commercial or more permissive.' },
+  { key: 'numbers', band: 'SW', f: 6925, call: '6925', name: '6925', tag: 'Pirate radio', fmt: 'Pirate radio, and the numbers stations between the shows', type: 'prog', clock: 5, free: true, pool: 'pirates', fill: [['nums', 2], ['odds', 1]], mix: 0.3, say: 'Sixty-nine twenty-five.', cw: '6925', motif: [750, 750, 750], tune: [587.3, 0, 587.3, 523.3, 0, 440, 392, 0], note: 'Unlicensed broadcasts, as they went out; some are crude or offensive, and none is endorsed by Needle & Dial.', rights: 'Pirate radio as listeners recorded it off the air and shared it on the Internet Archive, and as the pirates kept it: studio tapes, and the stations’ own archives (Kracker Radio, Radio Azteca, The Captain’s Bags, Kirk Trummel’s collections and others; CC BY-ND 4.0 where so marked). The music in the shows belongs to its owners. Numbers stations from The Conet Project, which its label, Irdial-Discs, gives away, and from listeners’ recordings. Rights not individually checked.' },
   { key: 'tapers', band: 'FM', f: 101.9, call: 'KTPA', name: 'The Taper’s Section', fmt: 'Full concerts from the Live Music Archive', type: 'prog', longForm: true, fill: [['vault', 40]], say: 'K T P A. The Taper’s Section. One oh one point nine.', motif: [392, 587.3, 784], tune: [392, 493.9, 587.3, 784, 587.3, 493.9, 0, 0], rights: 'Live Music Archive: fan recordings by artists who allow taping and free streaming.' }
 ];
-STATIONS.forEach(S => { S.fLabel = S.band === 'AM' ? String(S.f) + ' AM' : S.f.toFixed(1) + ' FM'; });
+STATIONS.forEach(S => { S.fLabel = S.band === 'AM' ? String(S.f) + ' AM' : S.band === 'SW' ? (S.f / 1000).toFixed(3) + ' MHz' : S.f.toFixed(1) + ' FM'; });
+// A station named for its frequency (6925) has no call letters of its own to show beside it: where the page would
+// give call letters and a name, it gives the name and what kind of station it is (tag).
+const nameOf = (S) => (S.name === S.call ? S.tag : S.name);
+// Whether a week's catalog gives a station anything to play: Mission Control's tapes, a music station's records,
+// 6925's shows (pool); the old-time radio stations always have theirs.
+const onAir = (S, P) => (S.type === 'feed' ? (P.tapes || []).length : S.songs ? (P[S.songs] || []).length : S.pool ? (P[S.pool] || []).length : 1) > 0;
 
 function programStream(S, P, r) {
   let q = [];
   if (S.key === 'tapers') return () => { if (!q.length) q = shuffle(P.shows, r); return q.shift(); };
   if (S.key === 'nocturne') return () => { if (!q.length) q = shuffle(P.works, r); return q.shift(); };
   if (S.key === 'storytime') return () => { if (!q.length) q = shuffle(P.stories, r); return { items: [q.shift()], meta: null }; };
+  if (S.key === 'numbers') return () => { if (!q.length) q = shuffle(P.pirates, r); return { items: [q.shift()], meta: null }; };
   const series = P[S.key]; let last = -1;
   const refill = () => { const qs = series.map(s => s.serial ? s.eps.slice() : shuffle(s.eps, r)); const out = []; while (qs.some(x => x.length)) { const order = shuffle(qs.map((x, i) => i).filter(i => qs[i].length), r); if (order.length > 1 && order[0] === last) order.push(order.shift()); for (const i of order) { out.push(qs[i].shift()); last = i; } } return out; };
   return () => { if (!q.length) q = refill(); return { items: [q.shift()], meta: null }; };
@@ -574,6 +596,7 @@ function programStream(S, P, r) {
 
 function buildStation(S, week, P) {
   if (S.type === 'feed') return buildFeed(S, week, P);
+  if (!onAir(S, P)) return [{ k: 'interval', s: 0, d: WEEK }];
   const r = rng(hash(S.key) ^ Math.imul(week + 7, 2654435761));
   const segs = []; let t = 0;
   const push = (o, d) => { const dur = d === undefined ? o.d : d; segs.push(Object.assign({}, o, { s: t, d: dur })); t += dur; };
@@ -695,12 +718,14 @@ function buildStation(S, week, P) {
     }
     if (!b) { b = waiting.splice(pick, 1)[0]; waiting.forEach((x) => x.passed++); }
     const pb = breakFor(S, b.d, PB), B = b.at != null ? Math.max(Math.ceil(t), b.at - pb) : startFor(S, b, t, least, pb);
-    packTo(B, fillsAt(t));
+    const pl = fillsAt(t);
+    packTo(B, S.mix && pl.length > 1 && r() < S.mix ? [pl[1], pl[0], ...pl.slice(2)] : pl); // mix: the share of gaps that open with the second pool
     brk(B % HOUR ? 'imaging' : 'id', pb - (b.pg.items[0].lead || 0));
     // Through each top of the hour, the legal ID goes into the nearest natural break: between two
     // items, but not where one track runs straight into the next (a '>' after its title).
     const items = b.pg.items, flows = (i) => SEGUE.test(items[i].t || '');
-    let top = (Math.floor(t / HOUR) + 1) * HOUR, owed = false;
+    // (A pirate keeps no clock and gives no legal ID: 6925 identifies itself only in the breaks that fall on the hour.)
+    let top = S.free ? Infinity : (Math.floor(t / HOUR) + 1) * HOUR, owed = false;
     items.forEach((it, i) => {
       const natural = i === 0 || !flows(i - 1);
       if (owed && natural) { brk('id', ID, { pi: -1 }); owed = false; }
@@ -1046,7 +1071,6 @@ function stationsBack() {
 }
 // A station a later week on the page brings (a page left open into Monday) waits off the dial too, and comes on
 // with that week (stationsBack, every 15 s).
-const onAir = (S, P) => (S.type === 'feed' ? (P.tapes || []).length : S.songs ? (P[S.songs] || []).length : 1) > 0;
 { const w0 = Math.floor((Date.now() / 1000 - EPOCH) / WEEK), s0 = snapFor(w0);
   const coming = (S, s) => onAir(S, s.P) || (S.songs === 'juke' && !!s.juke); // its records on the page, or in a file to fetch
   for (let i = STATIONS.length - 1; i >= 0; i--) {
@@ -1057,9 +1081,15 @@ const onAir = (S, P) => (S.type === 'feed' ? (P.tapes || []).length : S.songs ? 
   } }
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const RANGE = { AM: [530, 1700], FM: [87.5, 108] };
-const R = { on: false, band: 'AM', f: { AM: 640, FM: 93.3 }, vol: 0.75, tone: 'hifi' };
+// The bands: AM and SW in kHz, FM in MHz. Shortwave runs from the 49-meter band to 10 MHz, past the pirates' 43
+// meters, 40 and 41 (the hams, more broadcasters) and 31 (the world's broadcasters).
+const BANDS = ['AM', 'FM', 'SW'];
+const RANGE = { AM: [530, 1700], FM: [87.5, 108], SW: [5800, 10000] };
+const R = { on: false, band: 'AM', f: { AM: 640, FM: 93.3, SW: 6925 }, vol: 0.75, tone: 'hifi' };
 try { Object.assign(R, JSON.parse(localStorage.getItem('needle-dial.v1') || '{}'), { on: false }); } catch (e) {}
+R.f = Object.assign({ AM: 640, FM: 93.3, SW: 6925 }, R.f); // a dial saved before the shortwave band came
+for (const b of BANDS) if (!(typeof R.f[b] === 'number' && R.f[b] >= RANGE[b][0] && R.f[b] <= RANGE[b][1])) R.f[b] = { AM: 640, FM: 93.3, SW: 6925 }[b];
+if (!BANDS.includes(R.band)) R.band = 'AM';
 const save = () => { try { localStorage.setItem('needle-dial.v1', JSON.stringify({ band: R.band, f: R.f, vol: R.vol, tone: R.tone })); } catch (e) {} };
 const MUTE = !!window.__SKY_TEST_MUTE__;
 const fmtTime = (sec) => new Date(sec * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -1094,18 +1124,21 @@ function describe(S, seg) {
       if (S.key === 'tapers') return { kick: 'Live · track ' + seg.n + ' of ' + seg.of, title: seg.t, line: seg.a + ' · ' + fmtDate(seg.y) + ' · ' + seg.x };
       if (S.key === 'nocturne') return { kick: seg.of > 1 ? 'Movement ' + seg.n + ' of ' + seg.of : 'Now playing', title: seg.w + (seg.t ? ' — ' + seg.t : ''), line: seg.a + ' · ' + seg.x };
       if (S.key === 'storytime') return { kick: 'Story', title: seg.t, line: 'by ' + seg.a + ' · read by a LibriVox volunteer' };
+      if (S.key === 'numbers') return { kick: seg.g === 'u' ? 'Offshore radio, the 1960s' : seg.g === 's' ? 'Pirate radio · a studio tape' : seg.g === 'o' ? 'Pirate radio · the station’s own recording' : 'Pirate radio · heard off the air', title: seg.t, line: seg.x || '' };
       return { kick: seg.a, title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' };
     case 'ad': return { kick: 'A word from our sponsor', title: seg.t, line: 'Vintage radio commercial' };
     case 'poem': return { kick: 'Poetry interlude', title: seg.t, line: 'by ' + seg.a };
     case 'clip': return { kick: 'From the NASA archive', title: seg.t, line: [seg.x, yearsOf(seg.y)].filter(Boolean).join(' · ') };
+    case 'num': return { kick: 'Numbers station', title: seg.t, line: seg.x || '' };
+    case 'odd': return { kick: 'Also on the band', title: seg.t, line: seg.x || '' };
     case 'music':
       if (S.type === 'music' && S.key === 'freeform') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now playing', title: seg.t, line: [seg.a, seg.al, seg.l].filter(Boolean).join(' · ') };
       if (S.type === 'music') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now spinning', title: seg.t, line: [seg.a, seg.y].filter(Boolean).join(' · ') + ' · 78 rpm' };
       if (seg.vault) return { kick: seg.cut ? 'From the vault · playing us into the next show' : 'From the vault', title: seg.t, line: seg.a + ' · ' + fmtDate(seg.y) };
       if (seg.id === 'musopen-chopin') return { kick: 'Interlude', title: seg.t, line: seg.a + ' · ' + seg.x };
       return { kick: 'Musical interlude', title: seg.t, line: [seg.a, seg.y].filter(Boolean).join(' · ') + ' · from a 78 rpm record' };
-    case 'id': return { kick: 'Station identification', title: S.call + ' · ' + S.fLabel, line: S.name + ' — ' + S.fmt };
-    case 'imaging': return { kick: 'You’re listening to', title: S.name + ' · ' + S.fLabel, line: S.fmt };
+    case 'id': return { kick: 'Station identification', title: S.call + ' · ' + S.fLabel, line: nameOf(S) + ' — ' + S.fmt };
+    case 'imaging': return { kick: 'You’re listening to', title: (S.name === S.call ? S.tag : S.name) + ' · ' + S.fLabel, line: S.fmt };
     default: return { kick: 'Stand by', title: S.name, line: 'Interval signal' };
   }
 }
@@ -1115,7 +1148,7 @@ const yearsOf = (y) => (/^\d{4}–\d{4}$/.test(y || '') ? y : fmtDate(y));
 const fmtMET = (x) => { const a = Math.abs(x), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60); return (x < 0 ? 'T−' : '') + h + ':' + String(m).padStart(2, '0'); };
 // The mission's day a tape starts on, counted from liftoff.
 const feedDay = (seg) => Math.floor(Math.max(0, seg.ms) / 86400) + 1;
-const progLabel = (S, seg) => { if (!seg) return ''; if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') return seg.t + ' (' + seg.a + ')'; return seg.a + ': ' + seg.t; };
+const progLabel = (S, seg) => { if (!seg) return ''; if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') return seg.t + ' (' + seg.a + ')'; if (S.key === 'numbers') { const when = (seg.x || '').split(' · ').find((x) => /\b(19|20)\d\d\b/.test(x)); return seg.t + (when ? ', ' + when.replace(/^Heard /, '').replace(/, \d\d:\d\d UTC$/, '') : ''); } return seg.a + ': ' + seg.t; };
 
 /* ---------- Audio ---------- */
 // One <audio> element, the carrier, plays everything a station sends: programs, station IDs,
@@ -1176,7 +1209,25 @@ const louder = (pcm, db) => { const k = Math.pow(10, db / 20); for (let i = 0; i
 // The station's chime: its three notes, sounding for CHIME_LEN. As a clip of its own it runs ID + 2 s. A Quindar
 // station's is the two tones with an open line between, as when CAPCOM keyed the mike and said nothing.
 const idPCM = (S, sec = ID + 2, sr = SR) => (S.quindar ? quindar(new Float32Array(Math.round(sec * sr)), sr, [[0.05, 2525], [1.6, 2475]])
+  : S.cw ? morse(new Float32Array(Math.round(sec * sr)), sr, S.cw)
   : louder(synth(sec, S.motif.flatMap((hz, i) => [[0.05 + i * 0.33, hz, 1.5, 0, 0.3], [0.05 + i * 0.33, hz * 2, 0.5, 0, 0.05]]), sr), SOUND_DB.id));
+// A station that signs in Morse (6925, as a pirate or a numbers station might): its name keyed on a 750 Hz tone at 33
+// words a minute, which fits the chime's time (CHIME_LEN), each element with 4 ms ramps so it doesn't click.
+const MORSE = { 0: '-----', 1: '.----', 2: '..---', 3: '...--', 4: '....-', 5: '.....', 6: '-....', 7: '--...', 8: '---..', 9: '----.' };
+const CW_AMP = Math.pow(10, -16.5 / 20) * Math.SQRT2;
+function morse(pcm, sr, text, hz = 750, unit = 0.036) {
+  let t = 0.05;
+  const r = Math.round(0.004 * sr);
+  for (const ch of String(text)) {
+    for (const el of MORSE[ch] || '') {
+      const i0 = Math.round(t * sr), n = Math.round((el === '-' ? 3 : 1) * unit * sr);
+      for (let k = 0; k < n && i0 + k < pcm.length; k++) { const e = k < r ? 0.5 - 0.5 * Math.cos(Math.PI * k / r) : k >= n - r ? 0.5 - 0.5 * Math.cos(Math.PI * (n - 1 - k) / r) : 1; pcm[i0 + k] += CW_AMP * e * Math.sin(2 * Math.PI * hz * k / sr); }
+      t += (el === '-' ? 3 : 1) * unit + unit;
+    }
+    t += 2 * unit;
+  }
+  return pcm;
+}
 // Quindar tones into pcm: [start s, Hz] each, a quarter second of sine at -27 dBFS RMS (the voice's takes sit at
 // -20 LUFS), with 5 ms ramps so they start and stop without a click.
 const Q_AMP = Math.pow(10, -27 / 20) * Math.SQRT2;
@@ -1278,6 +1329,9 @@ function initAudio() {
   const nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 1400; nf.Q.value = 0.5;
   const ng = ctx.createGain(); ng.gain.value = 0; ns.connect(nf); nf.connect(ng); ng.connect(master); ns.start();
   const wo = ctx.createOscillator(); wo.frequency.value = 600; const wg = ctx.createGain(); wg.gain.value = 0; wo.connect(wg); wg.connect(master); wo.start();
+  const cs = ctx.createBufferSource(); cs.buffer = ns.buffer; cs.loop = true; cs.loopStart = 0.37; // shortwave's crashes: the same noise, from another point
+  const cf = ctx.createBiquadFilter(); cf.type = 'bandpass'; cf.frequency.value = 900; cf.Q.value = 0.6;
+  const cg = ctx.createGain(); cg.gain.value = 0; cs.connect(cf); cf.connect(cg); cg.connect(master); cs.start(0, 0.37);
   const el = new Audio(); el.preload = 'auto';
   let g = null, lim = null, wet = null, dry = null, dcb = null, pre = null, hum = null;
   if (ROUTE) {
@@ -1291,7 +1345,7 @@ function initAudio() {
   }
   const keep = QS.get('keepalive') === '0' ? null : new Audio(); // on everywhere since 26 Nov; ?keepalive=0 turns it off for testing
   if (keep) { keep.loop = true; keep.preload = 'auto'; keep.addEventListener('timeupdate', () => { if (document.hidden) tick('media'); }); keep.addEventListener('pause', () => { if (R.on) dlog('keep-alive paused from outside'); }); }
-  Object.assign(A, { ctx, master, sig, toneIn, hifi, am, nf, ng, wo, wg, el, g, dcb, pre, hum, lim, wet, dry, keep });
+  Object.assign(A, { ctx, master, sig, toneIn, hifi, am, nf, ng, wo, wg, cg, el, g, dcb, pre, hum, lim, wet, dry, keep });
   el.addEventListener('timeupdate', () => { if (document.hidden) tick('media'); });
   el.addEventListener('loadedmetadata', onMeta);
   el.addEventListener('playing', () => {
@@ -1327,7 +1381,21 @@ function setLimiter(on) {
 const ramp = (param, v, tc = 0.06) => param.setTargetAtTime(v, A.ctx.currentTime, tc);
 function wake() { try { const p = A.ctx && A.ctx.state !== 'running' && A.ctx.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 function applyTone() { if (!A.ctx) return; ramp(A.hifi.gain, R.tone === 'hifi' ? 1 : 0, 0.05); ramp(A.am.gain, R.tone === 'hifi' ? 0 : 1.3, 0.05); }
-function applyBandNoise() { if (!A.ctx) return; if (R.band === 'AM') { A.nf.type = 'bandpass'; A.nf.frequency.value = 1400; A.nf.Q.value = 0.5; } else { A.nf.type = 'highpass'; A.nf.frequency.value = 1800; A.nf.Q.value = 0.4; } }
+function applyBandNoise() { if (!A.ctx) return; if (R.band === 'AM') { A.nf.type = 'bandpass'; A.nf.frequency.value = 1400; A.nf.Q.value = 0.5; } else if (R.band === 'SW') { A.nf.type = 'bandpass'; A.nf.frequency.value = 1700; A.nf.Q.value = 0.3; } else { A.nf.type = 'highpass'; A.nf.frequency.value = 1800; A.nf.Q.value = 0.4; } }
+// Shortwave's static: crashes of noise at random, a few a second, some longer, between stations and dying away as
+// one comes in (A.swAmt, set by levels). Nothing is laid over a station tuned in: the recordings, made off the air,
+// carry their own. Scheduled up to a second ahead on the crash gain.
+function swCrashes() {
+  if (!A.cg) return;
+  const t = A.ctx.currentTime, amt = R.on && R.band === 'SW' ? A.swAmt || 0 : 0;
+  if (amt < 0.02) { if (A.cNext > t + 0.05) { A.cg.gain.cancelScheduledValues(t); A.cg.gain.setTargetAtTime(0, t, 0.02); } A.cNext = t; return; }
+  if (!(A.cNext > t)) A.cNext = t + 0.05;
+  while (A.cNext < t + 1) {
+    const at = A.cNext, long = Math.random() < 0.15, len = long ? 0.25 + Math.random() * 0.4 : 0.015 + Math.random() * 0.1, p = amt * (0.3 + 0.7 * Math.random()) * (long ? 0.6 : 1);
+    A.cg.gain.setValueAtTime(0.0001, at); A.cg.gain.exponentialRampToValueAtTime(p, at + 0.004); A.cg.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    A.cNext = at + len + 0.05 - Math.log(1 - Math.random()) * 0.55;
+  }
+}
 
 /* The carrier */
 const wantPos = () => { const p = nowS() - A.t0; return A.loop && A.len ? ((p % A.len) + A.len) % A.len : Math.max(0, p); };
@@ -1571,16 +1639,18 @@ function maintain(S, c) {
   if (left < 25 && !PLAY.warm) { PLAY.warm = true; warmNext(c); }
 }
 function levels(S, s) {
-  const am = R.band === 'AM', locked = !!(TUNED && S === TUNED), on = locked ? Math.pow(s, 1.5) : 0;
+  const am = R.band === 'AM', sw = R.band === 'SW', locked = !!(TUNED && S === TUNED), on = locked ? Math.pow(s, 1.5) : 0;
   if (A.g) { ramp(A.sig.gain, on, 0.05); ramp(A.g.gain, A.fade * A.lvl, A.fade ? 0.05 : 1.2); }
   else { const v = MUTE ? 0 : Math.min(1, on * A.fade * A.lvl * R.vol * R.vol), mu = MUTE || !locked; if (Math.abs(A.el.volume - v) > 0.005) A.el.volume = v; if (A.el.muted !== mu) A.el.muted = mu; }
-  const n = (am ? (R.tone === 'am' ? 0.035 : 0) : 0) + (am ? 0.4 : 0.28) * Math.pow(1 - s, 1.7);
+  const n = (am ? (R.tone === 'am' ? 0.035 : 0) : 0) + (am ? 0.4 : sw ? 0.3 : 0.28) * Math.pow(1 - s, 1.7);
   ramp(A.ng.gain, n, 0.05);
-  if (am && S && s > 0.03 && s < 0.97) { ramp(A.wo.frequency, 140 + Math.abs(R.f.AM - S.f) * 150, 0.05); ramp(A.wg.gain, 0.1 * s * (1 - s), 0.05); } else ramp(A.wg.gain, 0, 0.05);
+  // Off a station's frequency, its whistle: higher the further off, loudest halfway in. Shortwave's crashes die away as it comes in.
+  if ((am || sw) && S && s > 0.03 && s < 0.97) { ramp(A.wo.frequency, am ? 140 + Math.abs(R.f.AM - S.f) * 150 : 180 + Math.abs(R.f.SW - S.f) * 110, 0.05); ramp(A.wg.gain, (sw ? 0.08 : 0.1) * s * (1 - s), 0.05); } else ramp(A.wg.gain, 0, 0.05);
+  A.swAmt = sw ? 0.55 * Math.pow(1 - s, 1.5) : 0; swCrashes();
   ramp(A.master.gain, MUTE ? 0 : R.vol * R.vol, 0.08);
 }
 function bandStations(b) { return STATIONS.filter(S => S.band === b); }
-function signalOf(S, f) { const W = S.band === 'AM' ? 14 : 0.32; const x = Math.abs(f - S.f) / W; return x >= 1 ? 0 : 1 - x * x; }
+function signalOf(S, f) { const W = S.band === 'AM' ? 14 : S.band === 'SW' ? 25 : 0.32; const x = Math.abs(f - S.f) / W; return x >= 1 ? 0 : 1 - x * x; }
 function strongest() { const f = R.f[R.band]; let best = null, s = 0; for (const S of bandStations(R.band)) { const v = signalOf(S, f); if (v > s) { s = v; best = S; } } return { S: best, s }; }
 // Runs every 200 ms from a timer and, while the page is hidden, from the players' own progress
 // events, which keep coming when a locked phone slows timers down or stops them.
@@ -1646,7 +1716,7 @@ function finishing(now) {
 }
 
 /* ---------- Media Session ---------- */
-function setMediaSession(S, seg) { if (!('mediaSession' in navigator)) return; try { const d = describe(S, seg); navigator.mediaSession.metadata = new MediaMetadata({ title: d.title, artist: S.call + ' ' + S.fLabel + ' · ' + S.name, album: d.line }); } catch (e) {} }
+function setMediaSession(S, seg) { if (!('mediaSession' in navigator)) return; try { const d = describe(S, seg); navigator.mediaSession.metadata = new MediaMetadata({ title: d.title, artist: S.call + ' ' + S.fLabel + ' · ' + nameOf(S), album: d.line }); } catch (e) {} }
 function setPlaybackState() { if (!('mediaSession' in navigator)) return; try { navigator.mediaSession.playbackState = R.on && !A.held ? 'playing' : 'paused'; } catch (e) {} }
 if ('mediaSession' in navigator) {
   const act = (a, fn) => { try { navigator.mediaSession.setActionHandler(a, fn); } catch (e) {} };
@@ -1665,21 +1735,25 @@ const clampF = (band, f) => Math.min(RANGE[band][1], Math.max(RANGE[band][0], f)
 function drawDial() {
   const svg = $('#dialSvg'), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
   const on = R.on, ink = on ? '#3a2410' : '#6b5c48', dim = on ? 'rgba(58,36,16,.38)' : 'rgba(107,92,72,.4)', narrow = W < 560;
-  const mid = H / 2, out = [], short = H < 110; // the phone's 92 px dial: the scales close in on the centre line
-  const row = (band, y0, up) => {
-    const act = R.band === band, col = act ? ink : dim, [a, b] = RANGE[band];
-    out.push(`<text x="10" y="${up ? y0 + 20 : y0 + (short ? 26 : 30)}" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="13" fill="${col}">${band}</text>`);
-    const minor = band === 'AM' ? 10 : 0.5, labels = band === 'AM' ? (narrow ? [600, 800, 1000, 1200, 1400, 1600] : [550, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700]) : (narrow ? [88, 92, 96, 100, 104, 108] : [88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108]);
-    const base = up ? y0 + 34 : y0 + (short ? 10 : 12);
-    for (let f = Math.ceil(a / minor) * minor; f <= b + 1e-9; f += minor) { const x = fx(band, f, W); const major = labels.some(L => Math.abs(L - f) < minor / 2); const len = major ? 10 : 5; out.push(`<line x1="${x}" x2="${x}" y1="${up ? base - len : base}" y2="${up ? base : base + len}" stroke="${col}" stroke-width="${major ? 1.4 : .8}"/>`); }
-    labels.forEach(L => { const x = fx(band, L, W); const lab = band === 'AM' ? String(L / 10) : String(L); out.push(`<text x="${x}" y="${up ? base - 14 : base + (short ? 22 : 26)}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="${narrow ? 12 : 14}" fill="${col}">${lab}</text>`); });
+  const out = [], short = H < 140; // the phone's dial: the scales close in, so the keys still clear Safari's bottom bar
+  // A scale on its baseline: its figures over its ticks (up), or under them; the band's name level with the figures.
+  const row = (band, base, up) => {
+    const act = R.band === band, col = act ? ink : dim, [a, b] = RANGE[band], labY = up ? base - (short ? 12 : 14) : base + (short ? 20 : 26);
+    out.push(`<text x="10" y="${labY}" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="${short ? 12 : 13}" fill="${col}">${band}</text>`);
+    const minor = band === 'AM' ? 10 : band === 'SW' ? 100 : 0.5, labels = band === 'AM' ? (narrow ? [600, 800, 1000, 1200, 1400, 1600] : [550, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700])
+      : band === 'SW' ? (narrow ? [6000, 7000, 8000, 9000, 10000] : [6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000]) : (narrow ? [88, 92, 96, 100, 104, 108] : [88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108]);
+    for (let f = Math.ceil(a / minor) * minor; f <= b + 1e-9; f += minor) { const x = fx(band, f, W); const major = labels.some(L => Math.abs(L - f) < minor / 2); const len = major ? (short ? 8 : 10) : (short ? 4 : 5); out.push(`<line x1="${x}" x2="${x}" y1="${up ? base - len : base}" y2="${up ? base : base + len}" stroke="${col}" stroke-width="${major ? 1.4 : .8}"/>`); }
+    labels.forEach(L => { const x = fx(band, L, W); const lab = band === 'AM' ? String(L / 10) : band === 'SW' ? String(L / 1000) : String(L); out.push(`<text x="${x}" y="${labY}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="${narrow ? 12 : 14}" fill="${col}">${lab}</text>`); });
     // call letters of stations close together (KAPO and WHAH, 40 kHz apart) move apart, their dots staying put
     const st = bandStations(band).map((S) => ({ S, x: fx(band, S.f, W) })).sort((p, q) => p.x - q.x).map((o) => Object.assign(o, { lx: o.x })), GAP = 40;
     for (let i = 1; i < st.length; i++) if (st[i].lx - st[i - 1].lx < GAP) { const m = (st[i].x + st[i - 1].x) / 2; st[i - 1].lx = m - GAP / 2; st[i].lx = m + GAP / 2; }
     st.forEach(({ S, x, lx }) => { out.push(`<circle cx="${x}" cy="${base}" r="3" fill="${act && on ? '#b8341f' : col}"/>` + (narrow ? '' : `<text x="${lx}" y="${up ? base + 16 : base - 8}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="12" font-weight="600" fill="${act && on ? '#7a2414' : col}">${S.call}</text>`)); });
   };
-  row('AM', short ? 0 : 4, true); row('FM', mid + 2, false);
-  out.push(`<line x1="${PAD}" x2="${W - PAD}" y1="${mid}" y2="${mid}" stroke="${dim}" stroke-width="1"/>`);
+  // AM at the top, its figures over its ticks; shortwave under it and, past a rule, FM, their figures under their ticks
+  // and their stations' call letters over them, so no two scales' letters meet
+  const ruleY = short ? 65 : 114;
+  row('AM', short ? 25 : 38, true); row('SW', short ? 40 : 78, false); row('FM', short ? 72 : 130, false);
+  out.push(`<line x1="${PAD}" x2="${W - PAD}" y1="${ruleY}" y2="${ruleY}" stroke="${dim}" stroke-width="1"/>`);
   svg.innerHTML = out.join('');
   drawNeedle();
 }
@@ -1691,21 +1765,21 @@ function drawFlag() {
 function drawNeedle() {
   const svg = $('#dialSvg'), W = svg.clientWidth, b = R.band, f = R.f[b]; $('#needle').style.left = fx(b, f, W) + 'px'; drawFlag();
   // The dial and the tuning knob are one control in two places: both give the frequency and the station there.
-  const at = stationAt(b, f), vt = (b === 'AM' ? Math.round(f) + ' kilohertz AM' : f.toFixed(1) + ' megahertz FM') + (at ? ', ' + at.call + ' ' + at.name : '');
-  for (const el of [$('#dial'), $('#tuneKnob')]) { el.setAttribute('aria-valuemin', RANGE[b][0]); el.setAttribute('aria-valuemax', RANGE[b][1]); el.setAttribute('aria-valuenow', f.toFixed(b === 'AM' ? 0 : 1)); if (el.getAttribute('aria-valuetext') !== vt) el.setAttribute('aria-valuetext', vt); }
+  const at = stationAt(b, f), vt = (b === 'AM' ? Math.round(f) + ' kilohertz AM' : b === 'SW' ? (f / 1000).toFixed(3) + ' megahertz shortwave' : f.toFixed(1) + ' megahertz FM') + (at ? ', ' + at.call + (at.name === at.call ? '' : ' ' + at.name) : '');
+  for (const el of [$('#dial'), $('#tuneKnob')]) { el.setAttribute('aria-valuemin', RANGE[b][0]); el.setAttribute('aria-valuemax', RANGE[b][1]); el.setAttribute('aria-valuenow', f.toFixed(b === 'FM' ? 1 : 0)); if (el.getAttribute('aria-valuetext') !== vt) el.setAttribute('aria-valuetext', vt); }
   $('#tuneKnob .ind').style.transform = `rotate(${(f - RANGE[b][0]) / (RANGE[b][1] - RANGE[b][0]) * 1080}deg)`;
 }
 function drawEye(s) { const h = (1 - s) * 75 + 6, r = 44, a1 = (-90 - h) * Math.PI / 180, a2 = (-90 + h) * Math.PI / 180; const glow = R.on ? 1 : 0.15; $('#eye').innerHTML = `<defs><radialGradient id="eg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d9ffe6" stop-opacity="${glow}"/><stop offset=".55" stop-color="#4cf28f" stop-opacity="${glow}"/><stop offset="1" stop-color="#0d4a27" stop-opacity="${glow}"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="#120d08"/><circle cx="50" cy="50" r="${r}" fill="url(#eg)"/><path d="M50 50 L${50 + r * Math.cos(a1)} ${50 + r * Math.sin(a1)} A${r} ${r} 0 ${h > 90 ? 1 : 0} 1 ${50 + r * Math.cos(a2)} ${50 + r * Math.sin(a2)} Z" fill="#06130b"/><circle cx="50" cy="50" r="12" fill="#1c140c"/>`; }
 
 /* ---------- Controls ---------- */
-function setBand(b, force) { if (R.band === b && !force) return; R.band = b; $('#bAM').setAttribute('aria-pressed', b === 'AM'); $('#bFM').setAttribute('aria-pressed', b === 'FM'); applyBandNoise(); drawDial(); save(); renderPresets(); }
+function setBand(b, force) { if (R.band === b && !force) return; R.band = b; for (const x of BANDS) $('#b' + x).setAttribute('aria-pressed', b === x); applyBandNoise(); drawDial(); save(); renderPresets(); }
 function setTone(t) { R.tone = t; $('#tHi').setAttribute('aria-pressed', t === 'hifi'); $('#tAm').setAttribute('aria-pressed', t === 'am'); applyTone(); save(); }
 let SWEEP = 0;
 const CALM = matchMedia('(prefers-reduced-motion: reduce)'); // asked for less motion
 // A station reached from a button (a preset, seek, a list, the band switch, power) is announced with what's on, for
 // screen readers; on the dial or the knob their value already says where they are.
 let TUNE_SAY = 0;
-function sayTuned(S, now) { if (performance.now() - TUNE_SAY > 4000) return; TUNE_SAY = 0; const d = describe(S, SCH.at(S, now).seg); $('#sr').textContent = `${S.call} ${S.fLabel}, ${S.name}. ${d.kick ? d.kick + ': ' : ''}${d.title}`; }
+function sayTuned(S, now) { if (performance.now() - TUNE_SAY > 4000) return; TUNE_SAY = 0; const d = describe(S, SCH.at(S, now).seg); $('#sr').textContent = `${S.call} ${S.fLabel}, ${nameOf(S)}. ${d.kick ? d.kick + ': ' : ''}${d.title}`; }
 function sweepTo(band, f, ms) { TUNE_SAY = performance.now(); setBand(band); cancelAnimationFrame(SWEEP); const f0 = R.f[band], t0 = performance.now(); ms = CALM.matches ? 1 : ms || 650; const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; R.f[band] = f0 + (f - f0) * e; drawNeedle(); if (k < 1) SWEEP = requestAnimationFrame(step); else { save(); renderPresets(); } }; SWEEP = requestAnimationFrame(step); }
 function seek(dir) { const list = bandStations(R.band).sort((a, b) => a.f - b.f), f = R.f[R.band]; const tgt = dir > 0 ? (list.find(S => S.f > f + 0.05) || list[0]) : ([...list].reverse().find(S => S.f < f - 0.05) || list[list.length - 1]); sweepTo(R.band, tgt.f, 500 + Math.min(1100, Math.abs(tgt.f - f) / (RANGE[R.band][1] - RANGE[R.band][0]) * 2400)); }
 function nudge(df) { cancelAnimationFrame(SWEEP); R.f[R.band] = clampF(R.band, R.f[R.band] + df); drawNeedle(); renderPresets(); }
@@ -1736,33 +1810,34 @@ function knobDrag(el, onDelta) { let y0 = 0, x0 = 0, dragging = false; el.addEve
 // (which also sets the static between stations), dimmed; a tap says to use the phone's buttons.
 const FIXED_VOL = IOS && !ROUTE;
 function setVol(v) { if (FIXED_VOL) v = 0.75; R.vol = Math.min(1, Math.max(0, v)); $('#volKnob .ind').style.transform = `rotate(${-135 + R.vol * 270}deg)`; $('#volKnob').setAttribute('aria-valuenow', Math.round(R.vol * 100)); save(); }
-const tuneStep = () => R.band === 'AM' ? 1 : 0.025;
+const tuneStep = () => R.band === 'AM' ? 1 : R.band === 'SW' ? 5 : 0.025;
 
 /* ---------- Presets: a bank of six per band, as on a car radio ---------- */
 // A press tunes to the frequency a button holds; holding it (or Shift with its number key) stores the
 // frequency the dial is on. By default the AM bank runs WHOX to WGPN and leaves out WPGE.
-const BANK = 6, PRESET_KEYS = { AM: ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'gramophone'], FM: ['nocturne', 'freeform', 'tapers'] };
-const fLabelOf = (band, f) => (band === 'AM' ? Math.round(f) + ' AM' : f.toFixed(1) + ' FM');
+const BANK = 6, PRESET_KEYS = { AM: ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'gramophone'], FM: ['nocturne', 'freeform', 'tapers'], SW: ['numbers'] };
+const fLabelOf = (band, f) => (band === 'AM' ? Math.round(f) + ' AM' : band === 'SW' ? (f / 1000).toFixed(3) + ' MHz' : f.toFixed(1) + ' FM');
+const fqOf = (band, f) => (band === 'AM' ? String(Math.round(f)) : band === 'SW' ? (f / 1000).toFixed(3) : f.toFixed(1)); // a preset key's figure
 const PRESETS = (() => {
   const d = {};
-  for (const b of ['AM', 'FM']) d[b] = Array.from({ length: BANK }, (_, k) => { const S = STATIONS.find((x) => x.key === PRESET_KEYS[b][k]); return S ? S.f : null; });
-  try { const s = JSON.parse(localStorage.getItem('needle-dial.presets') || 'null'); if (s) for (const b of ['AM', 'FM']) if (Array.isArray(s[b]) && s[b].length === BANK) d[b] = s[b].map((f) => (typeof f === 'number' && isFinite(f) ? clampF(b, f) : null)); } catch (e) {}
+  for (const b of BANDS) d[b] = Array.from({ length: BANK }, (_, k) => { const S = STATIONS.find((x) => x.key === PRESET_KEYS[b][k]); return S ? S.f : null; });
+  try { const s = JSON.parse(localStorage.getItem('needle-dial.presets') || 'null'); if (s) for (const b of BANDS) if (Array.isArray(s[b]) && s[b].length === BANK) d[b] = s[b].map((f) => (typeof f === 'number' && isFinite(f) ? clampF(b, f) : null)); } catch (e) {}
   return d;
 })();
 const stationAt = (band, f) => bandStations(band).find((S) => signalOf(S, f) > 0.9) || null;
 function renderPresets() {
-  const f = R.f[R.band], near = R.band === 'AM' ? 3 : 0.05;
+  const f = R.f[R.band], near = R.band === 'AM' ? 3 : R.band === 'SW' ? 6 : 0.05;
   $('#presets').innerHTML = PRESETS[R.band].map((pf, k) => {
     if (pf == null) return `<button type="button" class="empty" data-slot="${k}" aria-label="Preset ${k + 1}, empty: hold to save the frequency the dial is on"><b>${k + 1}</b><span class="kl">Empty<i class="kh"> · hold to save</i></span></button>`;
-    const S = stationAt(R.band, pf), fq = R.band === 'AM' ? Math.round(pf) : pf.toFixed(1);
-    return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${Math.abs(f - pf) <= near}" title="${S ? esc(S.name) + ' — ' + esc(S.fmt) : 'Between stations'}. Hold to save the dial’s frequency here instead." aria-label="Preset ${k + 1}: ${S ? S.call + ' ' + esc(S.name) + ', ' : ''}${fLabelOf(R.band, pf)}">${S ? `<b>${S.call}</b><span class="kf1">${fq}</span><span class="kl"><i>${esc(S.name)}</i><span class="kf2"><i> · </i>${fq}</span></span>` : `<b>${k + 1}</b><span class="kl">${fq}</span>`}</button>`;
+    const S = stationAt(R.band, pf), fq = fqOf(R.band, pf);
+    return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${Math.abs(f - pf) <= near}" title="${S ? esc(nameOf(S)) + ' — ' + esc(S.fmt) : 'Between stations'}. Hold to save the dial’s frequency here instead." aria-label="Preset ${k + 1}: ${S ? S.call + ' ' + esc(nameOf(S)) + ', ' : ''}${fLabelOf(R.band, pf)}">${S ? `<b>${S.call}</b><span class="kf1">${fq}</span><span class="kl"><i>${esc(nameOf(S))}</i><span class="kf2"><i> · </i>${fq}</span></span>` : `<b>${k + 1}</b><span class="kl">${fq}</span>`}</button>`;
   }).join('');
 }
 // Holding a key saves the station to it; if that replaced a different one, the engraving under the keys offers Undo
 // for 10 s (and Ctrl+Z or Cmd+Z does the same).
 const UNDO = { t: 0, b: '', k: -1, prev: null };
 function savePreset(k) {
-  const b = R.band, f = TUNED && TUNED.band === b ? TUNED.f : b === 'AM' ? Math.round(R.f[b]) : Math.round(R.f[b] * 10) / 10, S = stationAt(b, f), prev = PRESETS[b][k];
+  const b = R.band, f = TUNED && TUNED.band === b ? TUNED.f : b === 'FM' ? Math.round(R.f[b] * 10) / 10 : Math.round(R.f[b]), S = stationAt(b, f), prev = PRESETS[b][k];
   PRESETS[b][k] = f;
   try { localStorage.setItem('needle-dial.presets', JSON.stringify(PRESETS)); } catch (e) {}
   renderPresets();
@@ -1811,7 +1886,7 @@ function reportURL() {
     const prev = F && FILL.i >= 2 ? { seg: FILL.items[FILL.i - 2], end: F.at } : lastRecording(S, c.start);
     Object.assign(q, {
       title: ('Report: ' + S.call + ' · ' + (isMedia(seg) ? d.title : d.kick || d.title)).slice(0, 120),
-      station: `${S.call} ${S.fLabel} · ${S.name}`,
+      station: `${S.call} ${S.fLabel} · ${nameOf(S)}`,
       playing: said(S, seg) + (F ? ` (filler, in place of “${c.seg.t || 'the scheduled recording'}”, which wouldn’t play)` : ''),
       recording: isMedia(seg) ? ia(seg.id, seg.f) : 'None: a station sound the page makes itself',
       position: fmtDur((seg.skip || 0) + Math.max(0, off - (seg.lead || 0))) + ' of ' + fmtDur((seg.skip || 0) + seg.d - (seg.lead || 0)), // time in the Archive file
@@ -1831,7 +1906,7 @@ function render() {
   const now = nowS(); $('#clock').textContent = new Date(now * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   drawFlag(); if (markRow.k !== TUNED) markRow(); const card = $('#card');
   if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${COUNT[STATIONS.length] || STATIONS.length} stations are on the air right now.</span></div><div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>`; return; }
-  const dialAt = R.band + ' ' + (R.band === 'AM' ? Math.round(R.f.AM) : R.f.FM.toFixed(1));
+  const dialAt = R.band + ' ' + fqOf(R.band, R.f[R.band]);
   if (nowS() - warmT < 1.2) { setTitle(dialAt); card.dataset.key = ''; card.dataset.state = 'warm'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span></div><div class="ptitle">Warming up…</div>`; return; }
   const { S, s } = strongest();
   const warn = (archiveDown() ? (OUTAGE.why === 'this device is offline' ? 'This device is offline, so nothing can play; the radio picks up when it’s back.' : 'The Internet Archive isn’t answering, so nothing can play; the radio keeps trying.') : TROUBLE) || (A.blocked ? 'Your browser stopped the radio. Tap anywhere on the page to start it again.' : A.held ? 'Paused by your phone or browser. Tap anywhere on the page to resume.' : '');
@@ -1846,7 +1921,7 @@ function render() {
     card.dataset.key = key; card.dataset.state = 'tuned';
     const link = isMedia(seg) ? `<a href="${details(seg.id)}" target="_blank" rel="noopener">Archive item &#8599;</a>` : '';
     const report = `<a class="report" href="${esc(reportURL())}" target="_blank" rel="noopener" title="Flag this for review: opens a form on GitHub (it needs a GitHub account) with what’s playing filled in">Report on GitHub &#8599;</a>`;
-    card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(TUNED.name)}</span><span class="st-fmt">${esc(fmtOf(TUNED, c.week))}</span></div>
+    card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(nameOf(TUNED))}</span><span class="st-fmt">${esc(fmtOf(TUNED, c.week))}</span></div>
     <div class="kicker">${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</div><div class="ptitle">${esc(d.title)}</div><div class="pline">${esc(d.line)}</div>
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
     <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(seg.e0 != null ? seg.e0 - seg.s0 : seg.d - (seg.lead || 0))}</span></div>
@@ -1860,12 +1935,12 @@ function render() {
 // On the dial: each station's row is a button that stays put while its text updates, so keyboard focus survives the refresh.
 function renderLog() {
   const now = nowS(), box = $('#rows');
-  if (!box.querySelector('.row')) box.innerHTML = ['AM', 'FM'].map((b) => `<h3 class="band-h">${b} band</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}" aria-label="${S.call} ${esc(S.fLabel)}, ${esc(S.name)}" aria-describedby="on-${S.key}-0 on-${S.key}-1"></button>`).join('')).join('');
+  if (!box.querySelector('.row')) box.innerHTML = BANDS.map((b) => `<h3 class="band-h">${b === 'SW' ? 'Shortwave' : b + ' band'}</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}" aria-label="${S.call} ${esc(S.fLabel)}, ${esc(nameOf(S))}" aria-describedby="on-${S.key}-0 on-${S.key}-1"></button>`).join('')).join('');
   for (const el of box.querySelectorAll('.row')) {
     const S = STATIONS.find((x) => x.key === el.dataset.key), cur = SCH.current(S, now), up = SCH.upcoming(S, now, 2);
     const nowTxt = S.type === 'music' ? progLabel(S, cur.seg.k === 'music' ? cur.seg : null) || 'Station break' : (cur.inProg ? progLabel(S, cur.head) : 'Between programs');
     const sinceTxt = S.type === 'music' ? 'Now playing' : (cur.inProg ? 'On now · since ' + fmtTime(cur.at) : 'On now');
-    const html = `<span class="rc"><b>${S.call}</b> ${esc(S.fLabel)}<span>${esc(S.name)} · ${esc(fmtOf(S, Math.floor((now - EPOCH) / WEEK)))}</span></span>
+    const html = `<span class="rc"><b>${S.call}</b> ${esc(S.fLabel)}<span>${esc(nameOf(S))} · ${esc(fmtOf(S, Math.floor((now - EPOCH) / WEEK)))}</span></span>
       <span class="slot" id="on-${S.key}-0"><small>${sinceTxt}</small><span class="sr">: </span><span class="t">${esc(nowTxt)}</span></span>
       ${up.map((u, i) => `<span class="slot${i ? ' later' : ''}" id="on-${S.key}-${i + 1}"><small>${i ? '' : 'Next at '}${fmtTime(u.at)}</small><span class="sr">: </span><span class="t">${esc(progLabel(S, u.seg))}</span></span>`).join('')}`;
     if (el._html !== html) { el._html = html; el.innerHTML = html; }
@@ -1883,7 +1958,7 @@ function renderRadioLog() {
   RL.today = dayStart(0);
   const from = dayStart(RL.day), to = dayStart(RL.day + 1), sel = RL.key ? STATIONS.find((S) => S.key === RL.key) : null;
   $('#rlDays').innerHTML = [0, 1, 2, 3, 4, 5, 6].map((k) => { const d = new Date(dayStart(k) * 1000); return `<button type="button" data-day="${k}" aria-pressed="${RL.day === k}">${k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : d.toLocaleDateString([], { weekday: 'long' })}<small>${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}</small></button>`; }).join('');
-  $('#rlStation').innerHTML = `<option value="">All stations</option>` + STATIONS.map((S) => `<option value="${S.key}"${S.key === RL.key ? ' selected' : ''}>${S.call} ${esc(S.fLabel)} · ${esc(S.name)}</option>`).join('');
+  $('#rlStation').innerHTML = `<option value="">All stations</option>` + STATIONS.map((S) => `<option value="${S.key}"${S.key === RL.key ? ' selected' : ''}>${S.call} ${esc(S.fLabel)} · ${esc(nameOf(S))}</option>`).join('');
   const shows = (sel ? [sel] : STATIONS.filter((S) => S.type !== 'music')).flatMap((S) => SCH.between(S, from, to).map((u) => Object.assign(u, { S })))
     .sort((a, b) => a.at - b.at || STATIONS.indexOf(a.S) - STATIONS.indexOf(b.S));
   const hours = new Map();
@@ -1914,7 +1989,7 @@ function updateRadioLog() {
   const now = nowS();
   for (const li of $('#rlBody').querySelectorAll('li')) { const at = +li.dataset.at, end = +li.dataset.end; li.classList.toggle('now', at <= now && now < end); li.classList.toggle('past', end <= now); if (at <= now && now < end) li.setAttribute('aria-current', 'time'); else li.removeAttribute('aria-current'); }
 }
-function renderRights() { $('#rightsList').innerHTML = STATIONS.map(S => `<li><b>${S.call} ${esc(S.name)}:</b> ${esc(S.rights)}${S.note ? ' ' + esc(S.note) : ''}</li>`).join('') + '<li><b>Commercials:</b> from the Archive’s Old Time Radio Advertisements collection.</li>'; }
+function renderRights() { $('#rightsList').innerHTML = STATIONS.map(S => `<li><b>${S.call}${S.name === S.call ? '' : ' ' + esc(S.name)}:</b> ${esc(S.rights)}${S.note ? ' ' + esc(S.note) : ''}</li>`).join('') + '<li><b>Commercials:</b> from the Archive’s Old Time Radio Advertisements collection.</li>'; }
 renderRights();
 { const beds = STATIONS.filter((S) => ANN[S.key] && ANN[S.key].bed); // the jingles' music, credited station by station
   $('#jingleList').innerHTML = beds.map((S) => `<li><b>${S.call}:</b> ${esc(ANN[S.key].bed)}</li>`).join('');
@@ -1924,6 +1999,7 @@ renderRights();
 $('#power').addEventListener('click', () => power());
 $('#bAM').addEventListener('click', () => sweepTo('AM', R.f.AM, 1));
 $('#bFM').addEventListener('click', () => sweepTo('FM', R.f.FM, 1));
+$('#bSW').addEventListener('click', () => sweepTo('SW', R.f.SW, 1));
 $('#tHi').addEventListener('click', () => setTone('hifi'));
 $('#tAm').addEventListener('click', () => setTone('am'));
 $('#seekUp').addEventListener('click', () => seek(1));
@@ -1972,7 +2048,7 @@ document.addEventListener('keydown', e => {
   const onCtl = e.target.closest('.knob,#dial');
   if (e.key === ' ' && !e.target.closest('button')) { power(); e.preventDefault(); }
   else if (!onCtl && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const dir = e.key === 'ArrowRight' ? 1 : -1; if (e.shiftKey) seek(dir); else nudge(dir * tuneStep()); e.preventDefault(); }
-  else if (e.key === 'b' || e.key === 'B') sweepTo(R.band === 'AM' ? 'FM' : 'AM', R.f[R.band === 'AM' ? 'FM' : 'AM'], 1);
+  else if (e.key === 'b' || e.key === 'B') { const nb = BANDS[(BANDS.indexOf(R.band) + 1) % BANDS.length]; sweepTo(nb, R.f[nb], 1); }
   else if (/^(Digit|Numpad)[1-6]$/.test(e.code)) { const k = +e.code.slice(-1) - 1; if (e.shiftKey) savePreset(k); else pressPreset(k); e.preventDefault(); }
 });
 // A tap anywhere restarts a radio the browser or phone paused.
@@ -2001,7 +2077,7 @@ if (FIXED_VOL) {
   k.classList.add('fixed'); k.setAttribute('aria-disabled', 'true'); k.setAttribute('aria-valuetext', 'Set with the phone’s volume buttons'); k.tabIndex = -1;
   k.addEventListener('pointerdown', () => { lbl.textContent = 'Phone buttons'; $('#sr').textContent = 'Use the phone’s volume buttons.'; clearTimeout(t); t = setTimeout(() => { lbl.textContent = 'Volume'; }, 2500); });
 }
-setBand(R.band === 'FM' ? 'FM' : 'AM', true);
+setBand(R.band, true);
 setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
 renderRadioLog();
 setInterval(render, 500); setInterval(() => { renderLog(); if (LATE.size) stationsBack(); }, 15000); setInterval(updateRadioLog, 30000);

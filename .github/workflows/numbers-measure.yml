@@ -1,0 +1,95 @@
+# 6925: measures every file in catalog/numbers.json not yet measured (tools/loudness_survey.js), on twenty
+# machines, joins their results and derives the levels (tools/levels.js), committing both back to the numbers
+# branch. Files already measured are skipped, so it resumes; with nothing new it stops after the plan.
+name: Numbers and Pirates measure
+
+on:
+  push:
+    branches: [numbers]
+    paths: [catalog/numbers.json, .github/workflows/numbers-measure.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: numbers-measure
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      todo: ${{ steps.count.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - id: count
+        run: |
+          python3 research/numbers/curate.py --list
+          node -e '
+            const fs = require("fs");
+            const all = JSON.parse(fs.readFileSync("dist/numbers-all.json")).files;
+            const done = new Set(JSON.parse(fs.readFileSync("catalog/measurements.json")).files.filter((m) => !m.error).map((m) => m.id + "/" + m.f));
+            const todo = all.filter((x) => !done.has(x.id + "/" + x.f));
+            console.log(todo.length + " of " + all.length + " files to measure, " + Math.round(todo.reduce((s, x) => s + x.d, 0) / 3600) + " hours");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "todo=" + todo.length + "\n");'
+
+  measure:
+    needs: plan
+    if: needs.plan.outputs.todo != '0'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+      - name: Measure this machine's share
+        run: |
+          python3 research/numbers/curate.py --list
+          cp catalog/measurements.json dist/part.json
+          node tools/loudness_survey.js measure dist/numbers-all.json dist/part.json --retry-errors --shard ${{ matrix.shard }}/20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: numbers-measurements-${{ matrix.shard }}
+          path: dist/part.json
+          if-no-files-found: ignore
+
+  collect:
+    needs: [plan, measure]
+    if: always() && needs.plan.outputs.todo != '0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: numbers-measurements-*
+          path: parts
+      - name: Join the shares, and the levels
+        run: |
+          node tools/loudness_survey.js merge catalog/measurements.json parts/*/part.json
+          python3 tools/build.py
+          node tools/levels.js catalog/measurements.json catalog/levels.json
+      - name: Commit the results
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add catalog/measurements.json catalog/levels.json
+          git commit -m '6925: measure the library (loudness, silence at the ends) [skip ci]' || exit 0
+          git pull --rebase -q && git push

@@ -2,11 +2,11 @@ const fs = require('fs');
 const html = fs.readFileSync(__dirname + '/../src/index.template.html', 'utf8');
 const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));
-const api = new Function('CAT', code + '\nreturn { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST };')(CAT);
-const { WEEK, EPOCH, STATIONS, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN } = api;
+const api = new Function('CAT', code + '\nreturn { WEEK, EPOCH, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST };')(CAT);
+const { WEEK, EPOCH, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN } = api;
 const P = parseCatalog(CAT);
 // A station whose records this catalog doesn't carry (the Jukebox, before its first week) is off the dial, as on the page.
-for (let i = STATIONS.length - 1; i >= 0; i--) if (STATIONS[i].songs && !(P[STATIONS[i].songs] || []).length) STATIONS.splice(i, 1);
+for (let i = STATIONS.length - 1; i >= 0; i--) if ((STATIONS[i].songs || STATIONS[i].pool) && !onAir(STATIONS[i], P)) STATIONS.splice(i, 1);
 let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); };
 // The page script runs in sloppy mode, where a second function with the same name silently replaces
 // the first. Parsing it as strict code turns that, and other strict-mode slips, into a failure.
@@ -54,9 +54,12 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
     for (; j < segs.length && (j === i || segs[j].pi > 0 || segs[j].pi === -1); j++) { if (segs[j].pi === -1) p.ids.push(j); else { p.d += segs[j].d; if (j > i && !/>\s*$/.test(prev.t || '')) p.bounds.push(segs[j].s); prev = segs[j]; } }
     p.i1 = j; p.end = segs[j - 1].s + segs[j - 1].d; p.long = p.d > HOUR - breakFor(S, p.d, pb) || !!S.longForm; p.through = Math.floor((p.start - breakFor(S, p.d, pb)) / HOUR) !== Math.floor((p.end - 1) / HOUR); progs.push(p); i = j - 1;
   }
-  const inLong = (s) => progs.find((p) => p.long && p.start < s && s < p.end);
+  // A pirate (6925, S.free) keeps no clock: a program may run through any top of the hour, and it gives no legal ID
+  // but in a break that falls on the hour. Every other rule holds.
+  const inLong = (s) => progs.find((p) => (p.long || S.free) && p.start < s && s < p.end);
   const legal = new Set(), worst = { dev: 0, at: 0 };
-  for (let h = 0; h < WEEK / HOUR; h++) {
+  if (S.free) segs.forEach((g, i) => { if (g.k === 'id' && g.s % HOUR === 0) legal.add(i); });
+  for (let h = 0; h < (S.free ? 0 : WEEK / HOUR); h++) {
     const H = h * HOUR, exact = segs.findIndex((g) => g.k === 'id' && g.s === H);
     if (exact >= 0) { legal.add(exact); continue; }
     const p = inLong(H);
@@ -73,7 +76,7 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
     const br = segs[p.i0 - 1], bp = breakFor(S, p.d, pb);
     if (!br || (br.k !== 'id' && br.k !== 'imaging') || br.d !== bp - p.lead) fails.push(`program at ${fmtT(p.start)} has no station break before it`);
     if (!canStart(S, p.d, p.start - bp, bp)) fails.push(`${Math.round(p.d / 60)}-minute program starts at ${fmtT(p.start)}`);
-    if (!p.long && Math.floor((p.start - bp) / HOUR) !== Math.floor((p.end - 1) / HOUR)) fails.push(`program at ${fmtT(p.start)} runs through the top of the hour`);
+    if (!p.long && !S.free && Math.floor((p.start - bp) / HOUR) !== Math.floor((p.end - 1) / HOUR)) fails.push(`program at ${fmtT(p.start)} runs through the top of the hour`);
     if (bp < pb && stats) stats.kept = (stats.kept || 0) + 1;
   }
   segs.forEach((g, i) => {
@@ -180,7 +183,7 @@ for (const n of snaps) {
   if (n !== s.from + '.json') bad(`${n} says it starts ${s.from}`);
   if (!Number.isInteger(w)) { bad(`${n}: ${s.from} is not a schedule Monday`); continue; }
   const Ps = withBreak(excludeFiles(applyGap(applyLevels(parseCatalog(s.catalog), s.levels || {}), s.gap || 0), s.exclude), s.brk || 0);
-  for (const S of STATIONS) { if ((S.type === 'feed' && !Ps.tapes.length) || (S.songs && !(Ps[S.songs] || []).length)) continue; const segs = buildStation(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? buildStation(S, w - 1, Ps) : null); } // a feed or a music station with no records that week isn't on the air
+  for (const S of STATIONS) { if (!onAir(S, Ps)) continue; const segs = buildStation(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? buildStation(S, w - 1, Ps) : null); } // a feed or a music station with no records that week isn't on the air
   console.log(`snapshot ${s.from} (week ${w}): ${s.exclude.length} files held out, levels for ${Object.values(s.levels || {}).reduce((k, o) => k + Object.keys(o || {}).length, 0)} files, ${s.gap ? s.gap + ' s load gap' : 'no load gap'}, ${s.brk ? s.brk + ' s station breaks' : 'station breaks of ' + ID + ' s'}`);
 }
 // The load gap: every recording's slot opens with it (lead), its length grows by it, station sounds and
