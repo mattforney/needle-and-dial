@@ -1,8 +1,8 @@
 # Compiles each requirements/*.in into a lock file, requirements/*.txt, with every package pinned to a version
 # and its files' hashes (audit S1, 2 Dec 2026), for Python 3.12 on Linux, as the workflows that install them run.
-# It runs on a runner because PyTorch's own index (for its CPU build) can't be reached from everywhere, and it
-# commits nothing: it installs each lock to see that it works, then uploads the locks; download them from the run
-# (gh run download <run> -n locks -D requirements) and commit the ones you want.
+# It runs on a runner, which can reach PyTorch's own index (for its CPU build), with a token that can only read,
+# and installs each lock to see that it works; a last job (save-results.yml) commits the locks to the branch the
+# .in file was pushed to, where a pull request shows what changed.
 name: Lock the Python packages
 
 on:
@@ -43,7 +43,19 @@ jobs:
             echo "$f installs"
           done
           /tmp/v-voices/bin/python -c "import kokoro, spacy, torch; spacy.load('en_core_web_sm'); print('kokoro', kokoro.__version__ if hasattr(kokoro, '__version__') else '', 'torch', torch.__version__, 'cuda' if torch.version.cuda else 'cpu')"
+      - name: Gather the locks
+        run: mkdir -p results && cp --parents requirements/*.txt results/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: locks
-          path: requirements/*.txt
+          path: results/
+
+  save:
+    needs: lock
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: locks
+      files: requirements/*.txt
+      message: 'Python package locks, compiled from requirements/*.in on a runner'
