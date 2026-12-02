@@ -582,7 +582,7 @@ const HTML_BRK = snapshotted ? inlined(INLINE_BRK) : HTML;
 const SCH_BRK = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_BRK)) : null;
 // kind 'id': the legal ID at the top of the hour instead, which on a station with jingles is a jingle: the
 // voice over music to its last chord, and no chime after it.
-async function annPlay(browser, fail, qs, kind = 'imaging') {
+async function annPlay(browser, fail, qs, kind = 'imaging', attempt = 1) {
   const name = (kind === 'id' ? 'legal ID at the top of the hour' : 'station break in the station’s voice') + (fail ? ': a recording that won’t load' : '') + (qs ? ' · ' + qs : '');
   if (!SCH_BRK || !ANN || !api.annPick || (kind === 'id' && !api.annChoose)) return { name, ok: !snapshotted, problems: snapshotted ? ['the page carries no announcements'] : [], log: '' };
   const nx = (c) => SCH_BRK.at(S, c.start + c.seg.d + 0.01);
@@ -595,6 +595,9 @@ async function annPlay(browser, fail, qs, kind = 'imaging') {
   const { page } = t, problems = [];
   await until(page, n1.start + 2);
   const ps = await players(page);
+  // A crowded machine can get round to looking only once the break is over: that look shows nothing about it, so the
+  // check runs again, once.
+  if ((await pageNow(page)) > n1.start + n1.seg.d - 0.5 && attempt < 2) { await t.ctx.close(); return annPlay(browser, fail, qs, kind, attempt + 1); }
   if (!ps.some((p) => p.carrier && isClip(p) && !p.loop)) problems.push('expected one clip on the carrier for the break: ' + JSON.stringify(ps.map((p) => p.src.slice(-40))));
   if (!fail && pick.jingle) {
     // the clip: the jingle, its music still sounding into its last second, then quiet to past the break's end
