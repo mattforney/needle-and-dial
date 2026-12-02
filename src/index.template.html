@@ -1746,9 +1746,10 @@ function drawDial() {
     for (let i = 1; i < st.length; i++) if (st[i].lx - st[i - 1].lx < GAP) { const m = (st[i].x + st[i - 1].x) / 2; st[i - 1].lx = m - GAP / 2; st[i].lx = m + GAP / 2; }
     st.forEach(({ S, x, lx }) => { out.push(`<circle cx="${x}" cy="${base}" r="3" fill="${act && on ? '#b8341f' : col}"/>` + (narrow ? '' : `<text x="${lx}" y="${up ? base + 16 : base - 8}" text-anchor="middle" font-family="Oswald, 'Oswald Fallback', sans-serif" font-size="12" font-weight="600" fill="${act && on ? '#7a2414' : col}">${S.call}</text>`)); });
   };
-  // AM at the top and shortwave under it, each with its figures over its ticks; a rule; FM under it, figures below
-  const ruleY = short ? 61 : 116;
-  row('AM', short ? 25 : 38, true); row('SW', short ? 54 : 96, true); row('FM', short ? 67 : 130, false);
+  // AM at the top, its figures over its ticks; shortwave under it and, past a rule, FM, their figures under their ticks
+  // and their stations' call letters over them, so no two scales' letters meet
+  const ruleY = short ? 65 : 114;
+  row('AM', short ? 25 : 38, true); row('SW', short ? 40 : 78, false); row('FM', short ? 72 : 130, false);
   out.push(`<line x1="${PAD}" x2="${W - PAD}" y1="${ruleY}" y2="${ruleY}" stroke="${dim}" stroke-width="1"/>`);
   svg.innerHTML = out.join('');
   drawNeedle();
@@ -1917,7 +1918,7 @@ function render() {
     card.dataset.key = key; card.dataset.state = 'tuned';
     const link = isMedia(seg) ? `<a href="${details(seg.id)}" target="_blank" rel="noopener">Archive item &#8599;</a>` : '';
     const report = `<a class="report" href="${esc(reportURL())}" target="_blank" rel="noopener" title="Flag this for review: opens a form on GitHub (it needs a GitHub account) with what’s playing filled in">Report on GitHub &#8599;</a>`;
-    card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(TUNED.name)}</span><span class="st-fmt">${esc(fmtOf(TUNED, c.week))}</span></div>
+    card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(nameOf(TUNED))}</span><span class="st-fmt">${esc(fmtOf(TUNED, c.week))}</span></div>
     <div class="kicker">${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</div><div class="ptitle">${esc(d.title)}</div><div class="pline">${esc(d.line)}</div>
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
     <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(seg.e0 != null ? seg.e0 - seg.s0 : seg.d - (seg.lead || 0))}</span></div>
