@@ -1134,7 +1134,7 @@ const A = { ctx: null, el: null, keep: null, g: null, src: '', kind: '', t0: 0, 
 const BUILD = '__BUILD__';
 const PREVIEW = __PREVIEW__; // the preview build's note (tools/build.py --preview), or null
 const DBG = { on: QS.get('debug') === '1' || (__DEBUG__ && QS.get('debug') !== '0'), lines: [], hb: 0, paint: 0 };
-if (DBG.on && QS.get('days')) CLOCK.shift = Math.max(-14, Math.min(14, +QS.get('days') || 0)) * 86400000;
+if (DBG.on && QS.get('days')) CLOCK.shift = Math.max(-60, Math.min(60, +QS.get('days') || 0)) * 86400000; // far enough to hear Christmas from a preview built weeks before
 if (DBG.on) { try { DBG.lines = JSON.parse(localStorage.getItem('needle-dial.debug') || '[]'); } catch (e) {} }
 function dlog(msg) {
   const d = new Date();
