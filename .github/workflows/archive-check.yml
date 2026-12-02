@@ -1,8 +1,18 @@
 name: Weekly Archive check
 
+# Checks every Archive file the stations play, measures new ones, drafts next week's snapshot and republishes the
+# site with it. Three jobs (audit S1 and O1, 2 Dec 2026): plan decides what this run has to do; check reads the
+# Archive and runs ffmpeg on its files, with a token that can only read; save, the one job that can write, takes
+# check's results (the snapshots and the two catalog files, nothing else, each checked to be JSON), files the
+# report, commits, starts CI, waits for it and reads the live page to see that next week is on it.
+
 on:
   schedule:
     - cron: '17 14 * * 0' # Sundays 14:17 UTC (8:17 AM Central), the day before each new schedule week
+    # Backstops, for a run GitHub delays or drops (it has started this one 7½ hours late). Each does only what is
+    # still undone: nothing once next week is drafted and on the site.
+    - cron: '47 19 * * 0' # Sundays 19:47 UTC (1:47 PM Central)
+    - cron: '17 1 * * 1'  # Mondays 01:17 UTC (Sunday 7:17 PM Central)
   workflow_dispatch:
     inputs:
       items:
@@ -15,21 +25,55 @@ on:
         default: true
 
 permissions:
-  contents: write # commits next week's snapshot
-  issues: write
-  actions: write # starts CI, which republishes the site
+  contents: read
 
 concurrency:
   group: archive-check
   cancel-in-progress: false
 
 jobs:
+  # Everything, for Sunday's first run and one started by hand. A backstop runs the whole check only if next week
+  # has no snapshot on main, only the republishing if the live page lacks one main has, and nothing otherwise.
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      todo: ${{ steps.plan.outputs.todo }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: What is still to do
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT" != schedule ] || [ "$CRON" = '17 14 * * 0' ]; then todo=all
+          else
+            status=$(python3 tools/site_check.py --report dist/site-check.md > /dev/null; grep -o 'site-check:[a-z]*' dist/site-check.md | cut -d: -f2)
+            case "$status" in ok) todo=none ;; undrafted) todo=all ;; *) todo=publish ;; esac
+          fi
+          echo "todo=$todo" >> "$GITHUB_OUTPUT"
+          echo "This run: $todo"
+
   check:
+    needs: plan
+    if: needs.plan.outputs.todo == 'all'
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      checked: ${{ steps.check.outcome }}
+      drafted: ${{ steps.snap.outcome }}
+      problems: ${{ steps.check.outputs.problems }}
+      hash: ${{ steps.check.outputs.hash }}
+      title: ${{ steps.check.outputs.title }}
+      files: ${{ steps.check.outputs.files }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
       - name: Build the catalog
@@ -39,15 +83,6 @@ jobs:
         env:
           ITEMS: ${{ inputs.items }}
         run: node tools/archive_check.js --items "$ITEMS"
-      - name: File the results in an issue
-        if: steps.check.outcome == 'success' && !inputs.items && (github.event_name == 'schedule' || inputs.report)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PROBLEMS: ${{ steps.check.outputs.problems }}
-          HASH: ${{ steps.check.outputs.hash }}
-          TITLE: ${{ steps.check.outputs.title }}
-          FILES: ${{ steps.check.outputs.files }}
-        run: bash tools/archive_check_issue.sh
       # New catalog files, files whose length changed, and any that failed last time get measured, one at
       # a time; the levels table is rebuilt from the measurements, and the snapshot below carries it.
       - name: Measure new and changed files, and rebuild the levels
@@ -62,11 +97,67 @@ jobs:
         id: snap
         if: always() && steps.check.outcome == 'success' && !inputs.items
         run: python3 tools/snapshot.py --exclude-from dist/archive-check.json
-      - name: Save the snapshot and republish
-        if: always() && steps.snap.outcome == 'success'
+      - name: Hand the results to the job that saves them
+        if: always() && steps.check.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: archive-check
+          path: |
+            dist/archive-check.json
+            dist/archive-check.md
+            snapshots/
+            catalog/measurements.json
+            catalog/levels.json
+          retention-days: 7
+
+  save:
+    needs: [plan, check]
+    if: always() && (needs.plan.outputs.todo == 'publish' || (needs.plan.outputs.todo == 'all' && needs.check.outputs.checked == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: write # commits next week's snapshot, the measurements and the levels
+      issues: write   # the Archive check's issue, and the site check's
+      actions: write  # starts CI, which republishes the site, and follows it
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Fetch the check's results
+        id: fetch
+        if: needs.plan.outputs.todo == 'all'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: archive-check
+          path: ${{ runner.temp }}/results
+      - name: File the results in an issue
+        if: needs.plan.outputs.todo == 'all' && !inputs.items && (github.event_name == 'schedule' || inputs.report)
         env:
           GH_TOKEN: ${{ github.token }}
+          PROBLEMS: ${{ needs.check.outputs.problems }}
+          HASH: ${{ needs.check.outputs.hash }}
+          TITLE: ${{ needs.check.outputs.title }}
+          FILES: ${{ needs.check.outputs.files }}
         run: |
+          mkdir -p dist && cp "$RUNNER_TEMP/results/dist/archive-check.md" dist/archive-check.md
+          bash tools/archive_check_issue.sh
+      - name: Save the snapshot, the measurements and the levels
+        id: save
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' && needs.check.outputs.drafted == 'success' }}
+        run: |
+          # From the job that read the Archive, only these files, each as JSON, and snapshots only for weeks that
+          # haven't started (a week on the air is fixed).
+          python3 - <<'EOF'
+          import datetime, json, os, pathlib, shutil, sys
+          sys.path.insert(0, 'tools')
+          from ndlib import week_date, week_index
+          r = pathlib.Path(os.environ['RUNNER_TEMP']) / 'results'
+          first = week_date(week_index(datetime.datetime.now(datetime.timezone.utc)) + 1)
+          take = [pathlib.Path('catalog/measurements.json'), pathlib.Path('catalog/levels.json')]
+          take += [p.relative_to(r) for p in sorted((r / 'snapshots').glob('*.json')) if len(p.stem) == 10 and p.stem >= first]
+          for rel in take:
+              json.loads((r / rel).read_text(encoding='utf-8'))
+              shutil.copyfile(r / rel, rel)
+          print('taken:', ', '.join(map(str, take)))
+          EOF
           if [ -z "$(git status --porcelain -- snapshots catalog/measurements.json catalog/levels.json)" ]; then echo "Next week schedules from the snapshot already in place."; exit 0; fi
           week=$(cd tools && python3 -c 'import datetime, ndlib; print(ndlib.week_date(ndlib.week_index(datetime.datetime.now(datetime.timezone.utc)) + 1))')
           snap=$(git status --porcelain -- snapshots)
@@ -74,8 +165,40 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A snapshots catalog/measurements.json catalog/levels.json
           git commit -m "$([ -n "$snap" ] && echo "Snapshot for the week of $week" || echo "Levels for new and changed catalog files")"
-          git pull --rebase -q origin main
-          git push origin HEAD:main
-          # The page carries the snapshots, so a new one means republishing. A push made with this workflow's
-          # token starts no other workflow, so start CI by hand.
-          if [ -n "$snap" ]; then gh workflow run ci.yml --ref main; fi
+          # To the branch this run is on: main, on Sundays.
+          git pull --rebase -q origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          if [ -n "$snap" ]; then echo "snapshot=new" >> "$GITHUB_OUTPUT"; fi
+      # The page carries the snapshots, so a new one means republishing. A push made with this workflow's token
+      # starts no other workflow, so start CI by hand, and follow it to the end.
+      - name: Republish, and wait for it
+        id: publish
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.plan.outputs.todo == 'publish' || steps.save.outputs.snapshot == 'new') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run ci.yml --ref main
+          id=
+          for _ in $(seq 30); do
+            sleep 10
+            id=$(gh run list --workflow ci.yml --branch main --event workflow_dispatch --limit 10 --json databaseId,createdAt --jq "map(select(.createdAt >= \"$since\")) | last | .databaseId // empty")
+            [ -n "$id" ] && break
+          done
+          [ -n "$id" ] || { echo "CI never started"; exit 1; }
+          echo "run=$id" >> "$GITHUB_OUTPUT"
+          echo "CI: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$id"
+          gh run watch "$id" --exit-status --interval 60 > /dev/null
+      - name: Is next week on the live site?
+        id: site
+        if: ${{ !cancelled() && steps.publish.outcome != 'skipped' }}
+        run: python3 tools/site_check.py --tries 10 --wait 60
+      - name: Open an issue if it isn't, or close the one open
+        if: ${{ !cancelled() && steps.site.outputs.status != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.site.outputs.status }}
+          TITLE: ${{ steps.site.outputs.title }}
+          CI_RUN: ${{ steps.publish.outputs.run }}
+          CI_RESULT: ${{ steps.publish.outcome }}
+        run: bash tools/site_check_issue.sh

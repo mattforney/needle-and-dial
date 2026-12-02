@@ -50,6 +50,8 @@ node tools/test_report_form.js    # the Report link's issue form
 node tools/test_playback.js  # playback checks in headless Chrome (set CHROME_PATH if Chrome is elsewhere)
 node tools/gate_c.js         # Gate C: keyboard, screen reader and axe-core checks in headless Chrome
 python3 tools/test_screens.py     # the catalog builders stop when their private slur screen is missing
+python3 tools/test_site_check.py  # the live-site check, against saved pages
+python3 tools/site_check.py       # is next week's schedule on the live site?
 ND_ONLY='lock time' node tools/test_playback.js  # just the checks whose names match
 ```
 
@@ -62,6 +64,10 @@ Every Sunday at 14:17 UTC (8:17 AM Central), the day before each new schedule we
 Then it measures any file that is new to the catalog, changed length or failed to measure last time (ffmpeg's loudness meter and silence at each end, one file at a time) into `catalog/measurements.json`, and rebuilds `catalog/levels.json` from it, before drafting next week's snapshot. Results go to a single GitHub issue labelled `archive-check`. The issue always shows the latest report, and the full report is also posted as a comment, which emails you, only when the list of problems changes. When everything passes, the issue closes. Timeouts and Archive errors are listed as "couldn't check" and don't count as problems; if more than a quarter of files can't be checked, the run fails instead of reporting.
 
 To run it by hand: Actions, then Weekly Archive check, then Run workflow. Give it identifiers to check only those items (those runs don't touch the issue). To keep a stream-only item, add its identifier and a one-line reason to `catalog/review/stream-only.json`. GitHub turns scheduled workflows off in a public repository after 60 days without activity; Actions then offers a button to turn it back on.
+
+GitHub can start a scheduled run hours late, or drop it, so the workflow also runs at 19:47 UTC on Sunday and 01:17 UTC on Monday. Those backstops do only what is still undone: the whole check if next week has no snapshot on main, just the republishing if the live site lacks one main has, and otherwise nothing. Once the workflow has republished, it waits for that CI run to finish and then reads the live page (`tools/site_check.py`); if next week isn't on it, or CI failed, it opens an issue labelled `site-check`. A separate workflow, Live site check, reads the page again at 04:37 UTC on Monday (10:37 PM Central on Sunday), whatever happened earlier, opens that issue if next week isn't drafted and published, and closes it once it is.
+
+The workflow runs as three jobs. `plan` decides what this run has to do. `check` reads the Archive, measures with ffmpeg and drafts the snapshot with a token that can only read. `save`, the only job that can write, takes from it the snapshots for weeks not yet begun and the two catalog files (each checked to be JSON), files the report, commits to the branch the run is on, and starts CI.
 
 ## Weekly snapshots
 
