@@ -122,11 +122,39 @@ def main():
     H['storytime'] = {'s': [dict({'i': x['i'], 'n': x['n'], 'a': x['a'], 'e': x['stories']}, **({'serial': True} if x['i'] in SERIALS else {})) for x in st if x['stories']],
                       'p': [{'i': x['i'], 'e': x['poems']} for x in st if x['poems']]}
     H['gramophone'] = {'e': records(picks['gramophone'])}
+    tidy_stories(H)
     H['tapers'] = {'s': concerts(picks['tapers'])}
     H['jukebox'] = {'e': picks['jukebox']}
     os.makedirs(os.path.join(ROOT, 'catalog'), exist_ok=True)
     json.dump(H, open(os.path.join(ROOT, 'catalog', 'holiday.json'), 'w'), ensure_ascii=False, indent=1)
     measure_list(H)
+
+
+def tidy_stories(H):
+    """Story Hour's holiday readings: a reading titled only by its file name takes its book's name (and its part, of
+    several); and one poem of each title, the same poem read by many being kept once."""
+    st = H['storytime']
+    name = {s['i']: s.get('n') for s in st['s']}
+    stem = re.compile(r'^[\w\-]+$')
+    for kind in ('s', 'p'):
+        for s in st[kind]:
+            book = s.get('n') or name.get(s['i']) or s['i']
+            book = re.sub(r',\s*by .*$', '', str(book)).strip()
+            for i, e in enumerate(s['e']):
+                p = e.split('|')
+                if stem.match(p[2]) and ('_' in p[2] or p[2].lower() == p[2]):
+                    p[2] = book if len(s['e']) == 1 or kind == 'p' else f'{book}, part {i + 1} of {len(s["e"])}'
+                    s['e'][i] = '|'.join(p)
+    seen = set()
+    for s in st['p']:
+        keep = []
+        for e in s['e']:
+            k = re.sub(r'\W+', ' ', re.sub(r'^\d+\s*-\s*|\s*-\s*read by.*$', '', e.split('|')[2].lower())).strip()
+            if k in seen: continue
+            seen.add(k); keep.append(e)
+        s['e'] = keep
+    st['p'] = [s for s in st['p'] if s['e']]
+    return H
 
 
 def drop_cut(H, meas):

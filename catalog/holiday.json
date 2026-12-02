@@ -249,7 +249,7 @@
     "n": "The Gift of the Magi",
     "a": "O. Henry",
     "e": [
-     "gift_of_the_magi_henry_blb_64kb.mp3|802|gift_of_the_magi|"
+     "gift_of_the_magi_henry_blb_64kb.mp3|802|The Gift of the Magi|"
     ]
    },
    {
@@ -257,11 +257,11 @@
     "n": "Old Christmas, by Washington Irving",
     "a": "Washington Irving",
     "e": [
-     "oldchristmas_1_irving_64kb.mp3|705|old_christmas_ch1|",
-     "oldchristmas_2_irving_64kb.mp3|1107|old_christmas_ch2|",
-     "oldchristmas_3_irving_64kb.mp3|1265|old_christmas_ch3|",
-     "oldchristmas_4_irving_64kb.mp3|1729|old_christmas_ch4|",
-     "oldchristmas_5_irving_64kb.mp3|1920|old_christmas_ch5|"
+     "oldchristmas_1_irving_64kb.mp3|705|Old Christmas, part 1 of 5|",
+     "oldchristmas_2_irving_64kb.mp3|1107|Old Christmas, part 2 of 5|",
+     "oldchristmas_3_irving_64kb.mp3|1265|Old Christmas, part 3 of 5|",
+     "oldchristmas_4_irving_64kb.mp3|1729|Old Christmas, part 4 of 5|",
+     "oldchristmas_5_irving_64kb.mp3|1920|Old Christmas, part 5 of 5|"
     ]
    },
    {
@@ -593,23 +593,15 @@
      "childs_song_of_christmas_pickthall_dda_64kb.mp3|100|A Child's Song Of Christmas|",
      "christmas_at_melrose_hill_dda_64kb.mp3|136|Christmas At Melrose|",
      "christmas_carol_burke_dda_64kb.mp3|141|A Christmas Carol|",
-     "christmas_carol_chesterton_dda_64kb.mp3|76|A Christmas Carol|",
-     "christmas_carol_coleridge_dda_64kb.mp3|202|A Christmas Carol|",
-     "christmas_carol_devere_dda_64kb.mp3|92|A Christmas Carol|",
-     "christmas_carol_longfellow_dda_64kb.mp3|140|A Christmas Carol|",
-     "christmas_carol_lowell_dda_64kb.mp3|124|A Christmas Carol|",
      "christmas_carol_luther_dda_64kb.mp3|122|A Christmas Carol For Children|",
      "christmas_carol_neopolitan_dda_64kb.mp3|84|Christmas Carol|",
      "christmas_carol_pickwick_dickens_dda_64kb.mp3|163|A Christmas Carol - From The Pickwick Papers|",
      "christmas_fires_field_dda_64kb.mp3|81|The Christmas Fires|",
      "christmas_hymn_anonymous_dda_64kb.mp3|166|A Christmas Hymn|",
-     "christmas_hymn_dommett_dda_64kb.mp3|169|A Christmas Hymn|",
-     "christmas_hymn_gilder_dda_64kb.mp3|101|A Christmas Hymn|",
      "christmas_insurrection_field_dda_64kb.mp3|214|A Christmas Insurrection|",
      "christmas_letter_australia_sladen_dda_64kb.mp3|230|A Christmas Letter From Australia|",
      "christmas_lullaby_symonds_dda_64kb.mp3|107|A Christmas Lullaby|",
      "christmas_song_bennett_dda_64kb.mp3|73|A Christmas Song|",
-     "christmas_song_jenks_dda_64kb.mp3|93|A Christmas Song|",
      "disputation_housman_dda_64kb.mp3|237|A Disputation Between Christ And The Human Form|",
      "from_heaven_above_luther_winkworth_dda_64kb.mp3|225|From Heaven Above To Earth I Come|",
      "he_came_all_so_still_anonymous_dda_64kb.mp3|63|He Came All So Still|",
@@ -640,9 +632,7 @@
      "offerings_of_wise_men_drb_sdm_64kb.mp3|144|The Offerings of the Wise Men|",
      "speakin_o_christmas_dunbar_dnw_64kb.mp3|173|Speakin O Christmas|",
      "twas_the_night_before_christmas_moore_hrs_64kb.mp3|169|Twas the Night Before Christmas|",
-     "twas_the_night_before_christmas_moore_jb_64kb.mp3|219|Twas the Night Before Christmas|",
-     "yes_virginia_there_is_a_santa_claus_church_jb_ek_64kb.mp3|249|Yes, Virginia, There is a Santa Claus|",
-     "yes_virginia_there_is_a_santa_claus_church_tb_64kb.mp3|223|Yes, Virginia, There is a Santa Claus|"
+     "yes_virginia_there_is_a_santa_claus_church_jb_ek_64kb.mp3|249|Yes, Virginia, There is a Santa Claus|"
     ]
    },
    {
@@ -650,7 +640,6 @@
     "e": [
      "cswc2022_advent_warfield_64kb.mp3|81|01 - The Advent|",
      "cswc2022_christmasbells_longfellow_64kb.mp3|133|06 - Christmas Bells|",
-     "cswc2022_christmascarol_rossetti_64kb.mp3|79|07 - A Christmas Carol|",
      "cswc2022_christmasinindia_kipling_64kb.mp3|233|10 - Christmas In India|",
      "cswc2022_christmassymbol_monroe_64kb.mp3|202|12 - The Christmas Symbol|",
      "cswc2022_cubistchristmas_masterson_64kb.mp3|143|13 - A Cubist Christmas|",
@@ -677,21 +666,12 @@
    {
     "i": "nightbeforechristmas_librivox",
     "e": [
-     "night_before_christmas_moore_ac_64kb.mp3|249|night_before_christmas_ac|",
-     "night_before_christmas_moore_blb_64kb.mp3|235|night_before_christmas_blb|",
-     "night_before_christmas_moore_cmg_64kb.mp3|177|night_before_christmas_cmg|",
-     "night_before_christmas_moore_geb_64kb.mp3|226|night_before_christmas_geb|",
-     "night_before_christmas_moore_ks_64kb.mp3|221|night_before_christmas_ks|",
-     "night_before_christmas_moore_py_64kb.mp3|230|night_before_christmas_py|",
-     "night_before_christmas_moore_s_64kb.mp3|211|night_before_christmas_s|",
-     "night_before_christmas_moore_sl_64kb.mp3|199|night_before_christmas_sl|",
-     "night_before_christmas_moore_sr_64kb.mp3|196|night_before_christmas_sr|"
+     "night_before_christmas_moore_ac_64kb.mp3|249|nightbeforechristmas_librivox|"
     ]
    },
    {
     "i": "christmas_short_works_collection_2021_2112_librivox",
     "e": [
-     "cswc2021_christmas_wither_r_64kb.mp3|256|01 - Christmas|",
      "cswc2021_christmaslegend_sidgwick_tp_64kb.mp3|217|04 - A Christmas Legend|",
      "cswc2021_christmastrees_butts_tp_64kb.mp3|106|08 - The Christmas Trees|",
      "cswc2021_kingcole_macdonald_da_64kb.mp3|226|13 - King Cole|",
@@ -699,8 +679,7 @@
      "cswc2021_lukas2_luther_loa_64kb.mp3|180|15 - Lukas 2, Vers 1 - 14|",
      "cswc2021_noel_gautier_ss_64kb.mp3|78|19 - Noël|",
      "cswc2021_oldstory_macdonald_da_64kb.mp3|182|20 - An Old Story|",
-     "cswc2021_thenightafterchristmas_various_ms_64kb.mp3|161|25 - The Night After Christmas|",
-     "cswc2021_twasthenightbeforechristmasavisitfromsaintnicholas_moore_cc_64kb.mp3|232|26 - Twas the Night Before Christmas|"
+     "cswc2021_thenightafterchristmas_various_ms_64kb.mp3|161|25 - The Night After Christmas|"
     ]
    },
    {
@@ -732,7 +711,6 @@
      "cswc20_mistletoe_bough_bayly_paula_messina_64kb.mp3|172|20 - The Mistletoe Bough|",
      "cswc20_mrs._k_williams_messina_64kb.mp3|123|21 - Mrs K____, On Her Sending Me an English Christmas Plum-Cake at Paris|",
      "cswc20_mysisterssleep_rossetti_nlb_64kb.mp3|240|22 - My Sister's Sleep|",
-     "cswc20_nightbeforechristmas_moore_mr_64kb.mp3|225|23 - Twas the Night Before Christmas|",
      "cswc20_poorsantaclaus_lewis_vc_64kb.mp3|242|24 - Poor Santa Claus|",
      "cswc20_thelegendofthechristmastree_wheelock_dn_64kb.mp3|123|32 - The Legend of the Christmas Tree|",
      "cswc20_undermistletoe_cook_nlb_64kb.mp3|123|34 - Under the Mistletoe|",
@@ -755,47 +733,17 @@
     ]
    },
    {
-    "i": "yes_virginia_librivox",
-    "e": [
-     "yes_virginia_church_ar_64kb.mp3|192|Yes, Virginia, There is a Santa Claus - Read by AR|",
-     "yes_virginia_church_bl_ge_64kb.mp3|267|Yes, Virginia, There is a Santa Claus - Read by BL|",
-     "yes_virginia_church_cs_64kb.mp3|246|Yes, Virginia, There is a Santa Claus - Read by CS|",
-     "yes_virginia_church_ge_64kb.mp3|265|Yes, Virginia, There is a Santa Claus - Read by GE|",
-     "yes_virginia_church_jb_ek_64kb.mp3|249|Yes, Virginia, There is a Santa Claus - Read by JB, EK|",
-     "yes_virginia_church_ks_64kb.mp3|222|Yes, Virginia, There is a Santa Claus - Read by KS|",
-     "yes_virginia_church_mfs_64kb.mp3|235|Yes, Virginia, There is a Santa Claus - Read by MFS|",
-     "yes_virginia_church_sk_64kb.mp3|261|Yes, Virginia, There is a Santa Claus - Read by SK|"
-    ]
-   },
-   {
     "i": "cswc_2023_2312_librivox",
     "e": [
      "cswc2023_axmasghoststory_hardy_64kb.mp3|89|02 - A Christmas Ghost Story|",
      "cswc2023_carol_canton_64kb.mp3|60|03 - Carol|",
      "cswc2023_christbaum_baumbach_64kb.mp3|100|04 - Christbaum|",
-     "cswc2023_christmascarol_rossetti_64kb.mp3|86|06 - A Christmas Carol|",
      "cswc2023_christmasfolksong_reese_64kb.mp3|85|09 - Christmas Folksong|",
      "cswc2023_christmashymn_domett_64kb.mp3|180|11 - A Christmas Hymn, 1837|",
      "cswc2023_christmasletter_leacock_64kb.mp3|167|12 - A Christmas Letter|",
      "cswc2023_cradlehymn_luther_64kb.mp3|64|14 - Cradle Hymn|",
      "cswc2023_houseofchristmas_chesterton_64kb.mp3|140|20 - The House of Christmas|",
-     "cswc2023_noel_desbordesvalmore_64kb.mp3|126|25 - Noël|",
-     "cswc2023_threekings_longfellow_64kb.mp3|237|29 - The Three Kings|",
-     "cswc2023_twasthenight_moore_64kb.mp3|224|30 - 'Twas the Night Before Christmas|"
-    ]
-   },
-   {
-    "i": "christmas_bells_librivox",
-    "e": [
-     "christmasbells_longfellow_apc_64kb.mp3|118|Christmas Bells - Read by APC|",
-     "christmasbells_longfellow_ce_64kb.mp3|119|Christmas Bells - Read by CE|",
-     "christmasbells_longfellow_cg_64kb.mp3|84|Christmas Bells - Read by CG|",
-     "christmasbells_longfellow_dda_64kb.mp3|126|Christmas Bells - Read by DDA|",
-     "christmasbells_longfellow_jb_64kb.mp3|93|Christmas Bells - Read by JB|",
-     "christmasbells_longfellow_klh_64kb.mp3|118|Christmas Bells - Read by KLH|",
-     "christmasbells_longfellow_ks_64kb.mp3|112|Christmas Bells - Read by KS|",
-     "christmasbells_longfellow_rad_64kb.mp3|111|Christmas Bells - Read by RAD|",
-     "christmasbells_longfellow_wh_64kb.mp3|106|Christmas Bells - Read by WH|"
+     "cswc2023_threekings_longfellow_64kb.mp3|237|29 - The Three Kings|"
     ]
    },
    {
@@ -808,10 +756,8 @@
      "karma_robinson_add_64kb.mp3|71|Karma|",
      "little_tree_cummings_add_64kb.mp3|94|Little tree|",
      "magi_yeats_add_64kb.mp3|59|The Magi|",
-     "night_after_christmas_field_jmm_64kb.mp3|238|The Night After Christmas|",
      "rhyme_for_christmas_challing_add_64kb.mp3|163|A Rhyme for Christmas|",
      "to_old_fogey_seaman_cs_64kb.mp3|148|To An Old Fogey|",
-     "twas_the_night_before_christmas_moore_jb_64kb.mp3|231|Twas the Night Before Christmas|",
      "visit_from_saint_nicholas_add_64kb.mp3|246|A Visit From Saint Nicholas|"
     ]
    },
@@ -820,7 +766,6 @@
     "e": [
      "csw17_amargaritadebayle_dario_pdg_64kb.mp3|250|01 - A Margarita Debayle|",
      "csw17_atthesign_smith_tp_64kb.mp3|188|03 - At the Sign of the Jolly Jack|",
-     "csw17_christmascarol_dunbar_mk_64kb.mp3|119|06 - Christmas Carol|",
      "csw17_christmasonce_brooks_tp_64kb.mp3|205|08 - Christmas Once Is Christmas Still|",
      "csw17_christmasontheofftrail_rice_ps_64kb.mp3|138|09 - Christmas on the Off-Trail|",
      "csw17_eddisservice_kipling_alp_el_64kb.mp3|161|11 - Eddi's Service|",
@@ -828,8 +773,6 @@
      "csw17_outlanderswhencecomeyelast_morris_alp_el_64kb.mp3|204|21 - Outlanders, Whence Come Ye Last?|",
      "csw17_oxen_hardy_ik_64kb.mp3|72|22 - The Oxen|",
      "csw17_pace_goga_lf_64kb.mp3|107|23 - Pace|",
-     "csw17_visitstnicholas_moore_rd_128kb_64kb.mp3|222|28 - A Visit from St. Nicholas|",
-     "csw17_visitstnicholas_moore_rd_64kb.mp3|222|28 - A Visit from St. Nicholas|",
      "csw17_wizardpeople_scollard_el_64kb.mp3|109|29 - The Wizard People|"
     ]
    },
@@ -868,20 +811,15 @@
     "e": [
      "christmas2024_02_various_64kb.mp3|152|02 - A Christmas Catch|",
      "christmas2024_06_various_64kb.mp3|133|06 - Angels Appearing to the Shepherds|",
-     "christmas2024_07_various_64kb.mp3|279|07 - The Legend of Babouscka|",
-     "christmas2024_10_various_64kb.mp3|224|10 - Christmas At Sea|",
-     "christmas2024_11_various_64kb.mp3|87|11 - A Christmas Carol|",
      "christmas2024_13_various_64kb.mp3|158|13 - Christmas Day|",
      "christmas2024_15_various_64kb.mp3|99|15 - Christmas Prophecy|",
      "christmas2024_16_various_64kb.mp3|255|16 - Christmas Trees|",
      "christmas2024_18_various_64kb.mp3|245|18 - Colonial Christmases|",
-     "christmas2024_19_various_64kb.mp3|83|19 - Cradle Hymn|",
      "christmas2024_20_various_64kb.mp3|96|20 - Glory, Glory, Now We Sing|",
      "christmas2024_21_various_64kb.mp3|199|21 - Keeping Christmas|",
      "christmas2024_22_various_64kb.mp3|52|22 - The Lamb Child|",
      "christmas2024_24_various_64kb.mp3|168|24 - Mid-December|",
      "christmas2024_25_various_64kb.mp3|114|25 - New Prince, New Pomp|",
-     "christmas2024_26_various_64kb.mp3|223|26 - 'Twas the Night Before Christmas|",
      "christmas2024_30_various_64kb.mp3|122|30 - They Tell Us Only Rustic Shepherds Heard|",
      "christmas2024_32_various_64kb.mp3|62|32 - A Christmas snowflake: a rhyme for children|",
      "christmas2024_36_various_64kb.mp3|176|36 - The Trapper's Christmas Eve|",
