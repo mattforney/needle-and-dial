@@ -9,7 +9,7 @@ import os
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox']
+ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'holiday']
 EPOCH = datetime.datetime(2026, 11, 23, 6, tzinfo=datetime.timezone.utc)
 WEEK = datetime.timedelta(days=7)
 SNAPSHOTS = ROOT / 'snapshots'
@@ -33,9 +33,17 @@ def head_catalog(week=None):
     for a page, and it plays a year a week, so it stands as the records of schedule week `week` (by default next
     week, the one a snapshot drafted now is for): see jukebox_crate."""
     out = {k: json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8')) for k in ORDER if (ROOT / 'catalog' / f'{k}.json').exists()}
+    k = week_index(now()) + 1 if week is None else week
     if 'jukebox' in out:
-        out['jukebox'] = jukebox_crate(out['jukebox'], week_index(now()) + 1 if week is None else week)
+        out['jukebox'] = jukebox_crate(out['jukebox'], k)
+    if 'holiday' in out and not holiday_in(out['holiday'], k):
+        del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
     return out
+
+
+def holiday_in(h, k):
+    """Whether schedule week k meets the holiday's days (catalog/holiday.json: from, to)."""
+    return week_date(k) <= h['to'] and week_date(k + 1) > h['from']
 
 
 def jukebox_crate(lib, k):

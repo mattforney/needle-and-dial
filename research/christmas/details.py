@@ -18,7 +18,26 @@ import json, os, re, sys, time, urllib.parse, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 UA = 'needle-and-dial Christmas details (https://github.com/mattforney/needle-and-dial)'
-MIDNIGHT = re.compile(r'auld lang|countdown|midnight|new year', re.I)
+MIDNIGHT = re.compile(r'auld lang|countdown|midnight celebration|happy new year|new year', re.I)  # not "After Midnight", a song
+# The Gramophone plays music: talking records (recitations, sketches) by their performers, and an item that's a
+# compilation of many records, are left out of its Christmas ones.
+TALKERS = re.compile(r'harry e\.? humphrey|edna bailey|len spencer|steve porter|cal stewart|beckenbaugh|uncle fritz', re.I)
+SERIALS = {'A_Christmas_Carol'}  # read in parts that play whole and in order (on Christmas Eve)
+
+
+def keep_records(lines):
+    out, seen = [], set()
+    for e in lines:
+        p = e.split('|')
+        if TALKERS.search(p[5]) or TALKERS.search(p[4]) or re.search(r'\d{4} to \d{4}|collection|compilation', p[4], re.I): continue
+        k = (re.sub(r'\W+', ' ', re.sub(r'\(.*?\)', '', p[4].lower())).strip(), re.sub(r'\W+', ' ', p[5].lower()).strip())
+        if k in seen: continue
+        seen.add(k); out.append(e)
+    return out
+
+
+def nye_of(tracks):
+    return next((i for i, t in enumerate(tracks) if MIDNIGHT.search(t.split('|')[2]) and not re.search(r'after midnight', t.split('|')[2], re.I)), None)
 
 
 def get(url, tries=4):
@@ -66,6 +85,7 @@ def records(picks):
         a = re.sub(r'\s+', ' ', str(first(md.get('creator')) or p.get('creator') or '')).strip()
         out.append(f"{p['item']}|{f['name']}|{d}|{y}|{t}|{a}")
         time.sleep(0.2)
+    out = keep_records(out)
     print('gramophone', len(out), 'of', len(picks), 'records kept', flush=True)
     return out
 
@@ -84,7 +104,7 @@ def concerts(picks):
         tracks = [f"{f['name']}|{round(secs_of(f.get('length')))}|{re.sub(r'\s+', ' ', str(f.get('title') or f['name'].rsplit('.', 1)[0])).strip()}" for f in mp3 if secs_of(f.get('length')) > 20]
         total = sum(int(t.split('|')[1]) for t in tracks)
         if not tracks or not 2 * 3600 <= total <= 4 * 3600: continue
-        nye = next((i for i, t in enumerate(tracks) if MIDNIGHT.search(t.split('|')[2])), None)
+        nye = nye_of(tracks)
         shows.append({'i': p['item'], 'a': p['band'], 'd': str(first(md.get('date')))[:10], 'v': str(first(md.get('venue')) or ''), 'c': str(first(md.get('coverage')) or ''),
                       't': tracks, **({'nye': nye} if nye is not None else {})})
         print('tapers', p['band'], shows[-1]['d'], len(tracks), 'tracks', round(total / 3600, 1), 'h', 'midnight at track', nye, flush=True)
@@ -99,7 +119,7 @@ def main():
     for key, series in picks['otr'].items():
         if series: H[key] = {'s': series}
     st = picks['storytime']
-    H['storytime'] = {'s': [{'i': x['i'], 'n': x['n'], 'a': x['a'], 'e': x['stories']} for x in st if x['stories']],
+    H['storytime'] = {'s': [dict({'i': x['i'], 'n': x['n'], 'a': x['a'], 'e': x['stories']}, **({'serial': True} if x['i'] in SERIALS else {})) for x in st if x['stories']],
                       'p': [{'i': x['i'], 'e': x['poems']} for x in st if x['poems']]}
     H['gramophone'] = {'e': records(picks['gramophone'])}
     H['tapers'] = {'s': concerts(picks['tapers'])}

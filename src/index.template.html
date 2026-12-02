@@ -476,7 +476,74 @@ function parseCatalog(C) {
   P.tapes = M.m.flatMap((m) => m.t.map((e, i) => { const [f, d, ms, me, t] = sp(e); return Object.assign({ k: 'prog', id: m.i, f, d: +d, d0: +d, t, m: m.n, L: m.L, ms: +ms, me: +me, n: i + 1, of: m.t.length, tape: true, cm: 'grid' }, hum(m.i)); })).map((x, gi) => Object.assign(x, { gi })); // gi: its place among all the missions' tapes
   const pieces = (gs, k, cm) => gs.flatMap((g) => g.e.map((e) => { const [f, d, t, y] = sp(e); return Object.assign({ k, id: g.i, f, d: +d, t, y, x: g.x || '' }, cm ? { cm } : {}, hum(g.i)); }));
   P.mprog = pieces(M.p, 'prog', 'spread'); P.mshort = pieces(M.s, 'clip');
+  // Christmas and New Year's (catalog/holiday.json, in the snapshots of the weeks it covers): each station's holiday
+  // programs in its own pools' form, hk the kind: xm Christmas, ny New Year's. holTargets says when they play.
+  const Hc = C.holiday;
+  if (Hc) {
+    for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) if (Hc[key]) P['hol_' + key] = Hc[key].s.flatMap((s) => s.e.map((e) => { const [f, d, t, y, k] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.n, y, hk: k === 'ny' ? 'ny' : 'xm' }; }));
+    if (Hc.storytime) {
+      // A story read in parts (ser: A Christmas Carol) plays whole and in order, on Christmas Eve.
+      P.hol_stories = Hc.storytime.s.flatMap((s) => s.e.map((e, i) => { const [f, d, t, a] = sp(e); return Object.assign({ k: 'prog', id: s.i, f, d: +d, t, a: a || s.a || '', x: 'LibriVox', hk: 'xm' }, s.serial ? { ser: s.i, n: i + 1, of: s.e.length } : {}); }));
+      P.hol_poems = Hc.storytime.p.flatMap((s) => s.e.map((e) => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a, hk: 'xm' }; }));
+    }
+    if (Hc.gramophone) P.hol_g78 = Hc.gramophone.e.map((e) => { const [id, f, d, y, t, a] = sp(e); return { k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record', hk: 'xm' }; });
+    if (Hc.jukebox) P.hol_juke = jukeItems(Hc.jukebox.e).map((x) => Object.assign(x, { hk: 'xm' }));
+    if (Hc.tapers) P.hol_shows = Hc.tapers.s.map((s) => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, nye: s.nye, hk: 'ny', items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length, hk: 'ny' }; }) }));
+    Object.defineProperty(P, 'holWin', { value: { from: Hc.from, to: Hc.to }, enumerable: false }); // out of the way of what walks the lists
+  }
   return P;
+}
+
+// Christmas and New Year's (Matt's calls, 1 Dec 2026). From the holiday's first day to its last (holWin), a station
+// with holiday programs plays some each day, more in the days before Christmas, and on Christmas Eve from noon and
+// all Christmas Day as many as fit, each at most once a day; New Year's ones from 6 PM on New Year's Eve and through
+// New Year's Day. A day's row: its first and last date (MM-DD), the kind it plays, how many at most (0: as many as fit
+// in its hours, each once) and the hours, Central, they're spread over. A music station plays four records for each
+// program, a record being short. The Jukebox keeps to its year a week but on Christmas Eve and Christmas Day, when
+// its Christmas records from every year are mixed in all day.
+const HOL_DAYS = [['12-14', '12-20', 'xm', 2, 17, 23], ['12-21', '12-23', 'xm', 3, 16, 23], ['12-24', '12-24', 'xm', 0, 12, 24], ['12-25', '12-25', 'xm', 0, 6, 24],
+  ['12-26', '12-30', 'xm', 2, 17, 23], ['12-31', '12-31', 'ny', 0, 18, 24], ['01-01', '01-01', 'ny', 0, 9, 24]];
+const HOL_ONLY = { jukebox: [['12-24', '12-25', 'xm', 0, 0, 24]] };
+const holPoolOf = (S, P) => (S.key === 'storytime' ? P.hol_stories : S.key === 'gramophone' ? P.hol_g78 : S.key === 'jukebox' ? P.hol_juke : S.key === 'tapers' ? P.hol_shows : P['hol_' + S.key]);
+const dayOf = (week, d) => new Date((EPOCH + week * WEEK + d * 86400) * 1000).toISOString().slice(0, 10); // a schedule day starts at 00:00 Central, 06:00 UTC: its UTC date is its date
+function holDay(S, P, ymd) {
+  const W = P.holWin;
+  if (!W || ymd < W.from || ymd > W.to) return null;
+  const md = ymd.slice(5), row = (HOL_ONLY[S.key] || HOL_DAYS).find(([a, b]) => md >= a && md <= b);
+  return row ? { k: row[2], n: row[3], h0: row[4], h1: row[5] } : null;
+}
+// A station's holiday programs in a week: when each is due (seconds into the week) and what it is (item, or pg for
+// a concert), exact when it starts at that time to the minute. The day's choice and order are the same for every
+// listener: they come from the station and the date.
+function holTargets(S, week, P) {
+  const pool = holPoolOf(S, P);
+  if (!pool || !pool.length) return [];
+  const out = [], music = S.type === 'music';
+  for (let d = 0; d < 7; d++) {
+    const ymd = dayOf(week, d), day = holDay(S, P, ymd);
+    if (!day) continue;
+    const r = rng(hash(S.key + ymd)), D = d * 86400, md = ymd.slice(5);
+    if (S.key === 'tapers') { // a New Year's Eve concert: on the 31st, timed so the track with midnight in it starts a minute before
+      const show = shuffle(pool.filter((x) => x.hk === day.k && (md !== '12-31' || x.nye != null)), r)[0];
+      if (!show) continue;
+      const before = show.nye != null ? show.items.slice(0, show.nye).reduce((a, x) => a + x.d, 0) : null;
+      const at = md === '12-31' ? (before != null ? D + 24 * HOUR - before - 60 : D + 21.5 * HOUR) : D + 20 * HOUR;
+      out.push({ at: Math.round(at / 60) * 60, pg: { meta: show.meta, items: show.items }, exact: true, end: D + 30 * HOUR });
+      continue;
+    }
+    const end = D + day.h1 * HOUR; // a program that can't start by the end of its day's hours waits for another day
+    if (md === '12-24') { // a story read in parts: one program, its parts in order, from 6 PM on the dot
+      const parts = pool.filter((x) => x.ser).sort((a, b) => (a.ser < b.ser ? -1 : a.ser > b.ser ? 1 : a.n - b.n));
+      if (parts.length) out.push({ at: D + 18 * HOUR, pg: { items: parts, meta: null }, exact: true, end });
+    }
+    // As many as fit in the day's hours, each with a station break and a fill beside it (a record, with less).
+    const list = shuffle(pool.filter((x) => x.hk === day.k && !x.ser), r), span = (day.h1 - day.h0) * HOUR, extra = music ? 20 : 150;
+    let n = day.n ? Math.min(day.n * (music ? 4 : 1), Math.max(1, Math.floor(list.length / 3))) : list.length, fit = 0;
+    for (let i = 0, s = 0; i < list.length && (s += list[i].d + extra) <= span; i++) fit = i + 1;
+    n = Math.min(n, Math.max(1, fit));
+    for (let i = 0; i < n && i < list.length; i++) out.push({ at: D + day.h0 * HOUR + Math.floor((i * span) / n), item: list[i], end });
+  }
+  return out.sort((a, b) => a.at - b.at);
 }
 
 const STATIONS = [
@@ -541,7 +608,20 @@ function buildStation(S, week, P) {
   };
   const poolOf = (name, max, look) => ({ pool: new Pool(P[name], r), max, look, long: P[name].reduce((m, x) => Math.max(m, x.d), 0) });
   if (S.type === 'music') {
-    const songs = [poolOf(S.songs, 1e9, 90)];
+    const songs = [poolOf(S.songs, 1e9, 90)], hol = holTargets(S, week, P);
+    let hi = 0;
+    // Holiday records (holTargets) due before `end`, each at its time between records; one with no room left in
+    // the hour waits for the next.
+    const holHour = (end) => {
+      while (hi < hol.length && hol[hi].at < end) {
+        const x = hol[hi], it = x.item;
+        if (t >= x.end) { hi++; continue; } // its day is over
+        if (t + it.d > end - 30) return;
+        hi++;
+        while (t < x.at) { const s = songs[0].pool.take(Math.min(x.at - t + 240, end - t - it.d - 30), 90); if (!s) break; push(s); }
+        if (t + it.d <= end) push(it);
+      }
+    };
     // In a week with its own break (brk), a music station also airs a sweeper between records about every
     // quarter hour: before the first record to start at or after :15, :30 and :45. The hour is packed
     // short by their length, so it still ends on the hour; a sweeper gets the break less the next
@@ -549,8 +629,9 @@ function buildStation(S, week, P) {
     const lead = (P[S.songs][0] && P[S.songs][0].lead) || 0, sweep = P.brk ? PB - lead : 0;
     for (let h = 0; h < WEEK / HOUR; h++) {
       brk('id', ID);
-      if (!sweep) { packTo((h + 1) * HOUR, songs); continue; }
+      if (!sweep) { holHour((h + 1) * HOUR); packTo((h + 1) * HOUR, songs); continue; }
       const i0 = segs.length, t0 = t;
+      holHour((h + 1) * HOUR - 3 * sweep);
       packTo((h + 1) * HOUR - 3 * sweep, songs);
       const hour = segs.splice(i0); t = t0;
       let q = 1;
@@ -564,6 +645,11 @@ function buildStation(S, week, P) {
   }
   const pools = S.fill.map(([name, max]) => poolOf(name, max, 48));
   const next = programStream(S, P, r), who = (b) => b.pg.items[0].a, waiting = [];
+  const hq = holTargets(S, week, P).map((h) => (h.pg ? h : { at: h.at, end: h.end, pg: { items: [h.item], meta: null }, exact: h.exact }));
+  // From noon on Christmas Eve to the end of Christmas Day the fills between programs are Christmas ones where the
+  // station has them (78s, poems).
+  const xfill = S.fill.some(([name]) => P['hol_' + name] && P['hol_' + name].length) ? S.fill.map(([name, max], i) => (P['hol_' + name] && P['hol_' + name].length ? poolOf('hol_' + name, max, 48) : pools[i])) : null;
+  const fillsAt = (x) => { if (!xfill) return pools; const d = Math.floor(x / 86400), ymd = dayOf(week, d), md = ymd.slice(5); return holDay(S, P, ymd) && (md === '12-25' || (md === '12-24' && x - d * 86400 >= 12 * HOUR)) ? xfill : pools; };
   // the shortest gap a fill can count on: the 20th-percentile item of its finest pool
   const least = Math.min(...pools.map((pl) => pl.pool.a.map((x) => x.d).sort((x, y) => x - y)[Math.floor(pl.pool.a.length / 5)]));
   let last = null;
@@ -580,14 +666,36 @@ function buildStation(S, week, P) {
       const cost = B - t + (who(b) === last && !b.pg.items[0].sr ? 600 : 0) - 120 * b.passed;
       if (cost < best) { best = cost; pick = i; }
     });
-    if (pick < 0) { // nothing fits before the week ends: filler, hour by hour
+    // A holiday program that's due goes next instead, once the regular pick would start within 15 minutes of its time
+    // or end 15 after; and one with an exact time (a concert timed to midnight, the first part of a story read in
+    // parts) goes in at that time to the minute whenever the next would run into it, fills taking the air until then.
+    // One that would start after the end of its day's hours waits for another day.
+    let b = null;
+    const span = (h) => h.pg.items.reduce((a, x) => a + x.d, 0) - (h.pg.items[0].lead || 0);
+    const holStart = (h, hd, hpb) => (h.exact ? Math.max(Math.ceil(t), h.at - hpb) : startFor(S, { pg: h.pg, d: hd }, t, least, hpb));
+    for (let i = 0; i < hq.length; ) { const h = hq[i], hd = span(h); if (holStart(h, hd, breakFor(S, hd, PB)) < h.end) i++; else hq.splice(i, 1); }
+    if (hq.length) {
+      const ex = hq.find((x) => x.exact), exB = ex ? ex.at - breakFor(S, span(ex), PB) : Infinity;
+      let next = null, nextE = Infinity; // what plays next by the other rules, and when it would end
+      if (!hq[0].exact) {
+        const h = hq[0], hd = span(h), hpb = breakFor(S, hd, PB), hB = holStart(h, hd, hpb);
+        let due;
+        if (pick < 0) due = hB + hpb + hd + ID * (Math.ceil((hd + hpb) / HOUR) + 1) <= WEEK;
+        else { const w = waiting[pick], wpb = breakFor(S, w.d, PB), WB = startFor(S, w, t, least, wpb), WE = WB + wpb + w.d; due = WB >= h.at - 900 || WE > h.at + 900; if (!due) nextE = WE; }
+        if (due) { next = h; nextE = hB + hpb + hd; }
+      } else if (pick >= 0) { const w = waiting[pick], wpb = breakFor(S, w.d, PB); nextE = startFor(S, w, t, least, wpb) + wpb + w.d; }
+      if (ex && nextE > exB) { hq.splice(hq.indexOf(ex), 1); b = { pg: ex.pg, d: span(ex), passed: 0, at: ex.at }; }
+      else if (next) { hq.shift(); b = { pg: next.pg, d: span(next), passed: 0, at: null }; }
+      else if (pick < 0) hq.length = 0; // none of the rest fit before the week ends
+    }
+    if (!b && pick < 0) { // nothing fits before the week ends: filler, hour by hour
       if (t < WEEK && t % HOUR === 0) brk('id', ID);
-      for (let top = (Math.floor(t / HOUR) + 1) * HOUR; top <= WEEK; top += HOUR) { packTo(top, pools); if (top < WEEK) brk('id', ID); }
+      for (let top = (Math.floor(t / HOUR) + 1) * HOUR; top <= WEEK; top += HOUR) { packTo(top, fillsAt(top - 1)); if (top < WEEK) brk('id', ID); }
       break;
     }
-    const b = waiting.splice(pick, 1)[0]; waiting.forEach((x) => x.passed++);
-    const pb = breakFor(S, b.d, PB), B = startFor(S, b, t, least, pb);
-    packTo(B, pools);
+    if (!b) { b = waiting.splice(pick, 1)[0]; waiting.forEach((x) => x.passed++); }
+    const pb = breakFor(S, b.d, PB), B = b.at != null ? Math.max(Math.ceil(t), b.at - pb) : startFor(S, b, t, least, pb);
+    packTo(B, fillsAt(t));
     brk(B % HOUR ? 'imaging' : 'id', pb - (b.pg.items[0].lead || 0));
     // Through each top of the hour, the legal ID goes into the nearest natural break: between two
     // items, but not where one track runs straight into the next (a '>' after its title).
@@ -733,25 +841,55 @@ function feedPass(S, P, c) {
   m.set(c, out); if (m.size > 6) m.delete(m.keys().next().value);
   return out;
 }
-function buildFeed(S, week, P) {
-  if (!P.tapes || !P.tapes.length) return [{ k: 'interval', s: 0, d: WEEK }];
+// Times the feed breaks from the missions' order for a tape at its own hour (seconds since EPOCH), and how long it
+// keeps the air (whole hours, so the feed's tops of the hour stay on the hour): the missions then pick up where they
+// left off, that much later, from then on. Christmas Eve 2026 (Matt's call, 1 Dec): Apollo 8's tape of 24 Dec 1968
+// from 6:11 PM Central, when it began, through the broadcast from lunar orbit at about 8:30.
+const FEED_BREAKS = [{ at: Date.UTC(2026, 11, 25, 0, 11) / 1000 - EPOCH, m: 'Apollo8', f: '027-AAA.mp3', d: 4 * HOUR }];
+// The feed's segments in feed time [A, B): each slot overlapping it, whole.
+function feedRange(S, P, A, B) {
   const slots = feedSlots(P), N = slots.length, cycle = slots.reduce((a, b) => a + b, 0), at = [];
   slots.reduce((a, d) => (at.push(a), a + d), 0);
-  const W0 = week * WEEK, W1 = W0 + WEEK;
-  let c = Math.floor(W0 / cycle), j = 0;
-  while (j + 1 < N && c * cycle + at[j + 1] <= W0) j++;
-  const out = [], ann = { id: 0, imaging: 0 };
-  for (let T = c * cycle + at[j]; T < W1; ) {
-    for (const g of feedPass(S, P, c)[j]) {
-      const s0 = Math.max(g.s, W0), s1 = Math.min(g.s + g.d, W1);
+  let c = Math.floor(A / cycle), j = 0;
+  while (j + 1 < N && c * cycle + at[j + 1] <= A) j++;
+  const out = [];
+  for (let T = c * cycle + at[j]; T < B; ) {
+    out.push(...feedPass(S, P, c)[j]);
+    T += slots[j];
+    if (++j === N) { j = 0; c++; }
+  }
+  return out;
+}
+function buildFeed(S, week, P) {
+  if (!P.tapes || !P.tapes.length) return [{ k: 'interval', s: 0, d: WEEK }];
+  const W0 = week * WEEK, W1 = W0 + WEEK, out = [], ann = { id: 0, imaging: 0 };
+  // The week in pieces of real time: the feed, shifted by the breaks before it, and any break's own slot.
+  const pieces = [];
+  let shift = 0, a = W0;
+  for (const ev of FEED_BREAKS) {
+    if (ev.at + ev.d <= W0) { shift += ev.d; continue; }
+    if (ev.at >= W1) break;
+    if (ev.at > a) pieces.push({ from: a, to: ev.at, shift });
+    pieces.push({ ev, from: Math.max(ev.at, W0), to: Math.min(ev.at + ev.d, W1), shift: 0 });
+    a = Math.min(ev.at + ev.d, W1); shift += ev.d;
+  }
+  if (a < W1) pieces.push({ from: a, to: W1, shift });
+  for (const pc of pieces) {
+    let segs;
+    if (pc.ev) {
+      const tape = P.tapes.find((x) => x.id === pc.ev.m && x.f === pc.ev.f), r = rng(hash('mission') ^ Math.imul(pc.ev.at, 2654435761));
+      const pools = S.fill.map(([name], i) => ({ pool: new Pool(P[name] || [], r), look: i ? 16 : 8 }));
+      segs = tape ? feedSlot(S, P, tape, pc.ev.at, pc.ev.d, pools) : [{ k: 'interval', s: pc.ev.at, d: pc.ev.d }];
+    } else segs = feedRange(S, P, pc.from - pc.shift, pc.to - pc.shift);
+    for (const g0 of segs) {
+      const g = pc.shift ? Object.assign({}, g0, { s: g0.s + pc.shift }) : g0;
+      const s0 = Math.max(g.s, pc.from), s1 = Math.min(g.s + g.d, pc.to);
       if (s1 <= s0) continue;
       const x = Object.assign({}, g, { s: s0 - W0, d: s1 - s0 }), into = s0 - g.s;
       if (into > 0 && g.f) { const lead = g.lead || 0; if (into <= lead) x.lead = lead - into; else { x.lead = 0; x.skip = (g.skip || 0) + into - lead; } }
       if (x.k === 'id' || x.k === 'imaging') x.n = ann[x.k]++;
       out.push(x);
     }
-    T += slots[j];
-    if (++j === N) { j = 0; c++; }
   }
   return out;
 }

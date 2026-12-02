@@ -18,6 +18,8 @@ jobs:
         run: python3 tools/build.py --preview
       - name: Schedule checks
         run: node tools/test_engine.js
+      - name: Christmas and New Year's schedule
+        run: node tools/test_holiday.js
       - name: Archive check logic
         run: node tools/test_archive_check.js
       - name: Snapshot tool
