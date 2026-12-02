@@ -132,10 +132,17 @@ def main():
     found['gramophone'] = {'kind': '78rpm', 'items': [{'item': d['identifier'], 'title': d.get('title'), 'creator': d.get('creator'), 'year': d.get('year'), 'downloads': d.get('downloads')} for d in g78]}
     print('gramophone', len(g78), 'Christmas 78s to 1925', flush=True)
 
-    # Nocturne: Musopen's Christmas music.
-    mus = search('collection:musopen AND (title:(nutcracker OR messiah OR christmas OR weihnacht OR noel OR pastorale OR "christmas oratorio" OR "christmas concerto") OR subject:(christmas))', rows=200)
-    found['nocturne'] = {'kind': 'musopen', 'items': [{'item': d['identifier'], 'title': d.get('title'), 'creator': d.get('creator'), 'license': d.get('licenseurl'), 'downloads': d.get('downloads')} for d in mus]}
-    print('nocturne', len(mus), 'Musopen items', flush=True)
+    # Nocturne: Christmas music in the Musopen items the station draws on (catalog i and fi), by file name.
+    noc = json.load(open(os.path.join(ROOT, 'catalog', 'nocturne.json')))
+    XMUS = re.compile(r'christmas|weihnacht|natale|noel|nativity|messiah|nutcracker|casse|pastoral|advent|carol|magnificat|in dulci|sleigh|winter', re.I)
+    files = []
+    for ident in [noc.get('i'), noc.get('fi')]:
+        if not ident: continue
+        try: _, fl = mp3s(ident)
+        except Exception: continue
+        files += [{'item': ident, 'file': f['name'], 'secs': f['secs'], 'title': f['title']} for f in fl if XMUS.search(f['name']) or XMUS.search(f['title'])]
+    found['nocturne'] = {'kind': 'musopen', 'items': files}
+    print('nocturne', len(files), 'Christmas files in its Musopen items', flush=True)
 
     # Free Form: public-domain netlabel releases with a Christmas or winter title.
     ff = search('collection:netlabels AND licenseurl:*publicdomain* AND (title:(christmas OR xmas OR yule OR holiday OR winter OR snow OR december) OR subject:(christmas OR xmas OR holiday))', rows=300)
@@ -153,10 +160,13 @@ def main():
         if c: bands[c] = s['i']
         time.sleep(0.2)
     for band in bands:
-        q = f'collection:etree AND creator:"{band}" AND (date:*-12-24 OR date:*-12-25 OR date:*-12-31 OR title:("new year" OR christmas OR NYE))'
-        try: docs = search(q, fields='identifier,title,creator,date,downloads,collection', rows=100)
+        try: docs = search(f'collection:etree AND creator:"{band}"', fields='identifier,title,creator,date,downloads,collection', rows=5000)
         except Exception: docs = []
-        shows += [{'band': band, 'item': d['identifier'], 'title': d.get('title'), 'date': d.get('date'), 'downloads': d.get('downloads'), 'collection': d.get('collection')} for d in docs]
+        for d in docs:
+            md_ = str(d.get('date') or '')[5:10]
+            if md_ in ('12-24', '12-25', '12-31') or re.search(r'new year|christmas|\bnye\b', str(d.get('title') or ''), re.I):
+                shows.append({'band': band, 'item': d['identifier'], 'title': d.get('title'), 'date': d.get('date'), 'downloads': d.get('downloads'), 'collection': d.get('collection')})
+        print('tapers', band, len(docs), 'shows', flush=True)
         time.sleep(0.3)
     found['tapers'] = {'kind': 'etree', 'bands': sorted(bands), 'items': shows}
     print('tapers', len(shows), 'shows from', len(bands), 'bands', flush=True)
@@ -191,9 +201,10 @@ def write_md(found):
     L += [f"## WGPN The Gramophone: {len(g)} Christmas 78s issued 1925 or earlier", '']
     L += [f"- {d.get('year')} {d.get('title')} — {d.get('creator')}" for d in g[:80]]
     L.append('')
-    for key, nm in (('nocturne', 'WNOT Nocturne (Musopen)'), ('freeform', 'KFRF Free Form (public-domain netlabels)')):
-        it = found[key]['items']
-        L += [f'## {nm}: {len(it)} items', ''] + [f"- {d.get('title')} — {d.get('creator')} ({d.get('license') or 'no licence'})" for d in it[:60]] + ['']
+    it = found['nocturne']['items']
+    L += [f'## WNOT Nocturne: {len(it)} Christmas files in its Musopen items', ''] + [f"- {d['file']} ({round(d['secs'] / 60)} min)" for d in it[:80]] + ['']
+    it = found['freeform']['items']
+    L += [f'## KFRF Free Form (public-domain netlabels): {len(it)} items', ''] + [f"- {d.get('title')} — {d.get('creator')} ({d.get('license') or 'no licence'})" for d in it[:60]] + ['']
     tp = found['tapers']
     L += [f"## KTPA The Taper's Section: {len(tp['items'])} shows on 24, 25 or 31 Dec, from {len(tp['bands'])} bands", '']
     L += [f"- {d.get('date', '')[:10]} {d.get('title')}" for d in tp['items'][:60]] + ['']
