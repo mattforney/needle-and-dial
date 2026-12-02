@@ -30,7 +30,7 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 | `tools/analyze.js` | Lists every media URL in the catalog (`dist/urls.txt`) and prints break statistics |
 | `tools/hashcheck.py` | Prints a size and hash for each station catalog |
 | `research/ia-survey/` | The survey of Internet Archive audio that future stations draw on |
-| `research/numbers/` | 6925's library: `survey.py` and `details.py` (what the Archive holds of numbers stations, shortwave pirates and the 1960s offshore stations, run on GitHub's servers), `airchecks.py` (the station, frequency, mode and time in a recording's name) and `curate.py`, which writes `catalog/numbers.json` and `curate.md`, the list for review: what's in, what's held (`held.json`) and why the rest was left out |
+| `research/numbers/` | 6925's library: `survey.py` and `details.py` (what the Archive holds of numbers stations, shortwave pirates and the 1960s offshore stations, run on GitHub's servers), `airchecks.py` (the station, frequency, mode and time in a recording's name) and `curate.py`, which writes `catalog/numbers.json` and `curate.md`, the list for review: what's in, what's held and what Matt has cleared (`held.json`), and why the rest was left out |
 
 ## Build and test
 
