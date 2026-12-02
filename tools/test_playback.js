@@ -360,6 +360,35 @@ async function labelsCheck(browser) {
   return finish(t, 'labels: tab title, tuning knob value, station rows', problems);
 }
 
+// With the radio off, the page should rest (audit P1, 2 Dec): its power glow animates only opacity, which the browser
+// runs off the main thread. The old box-shadow pulse restyled the page every frame, about 60 times a second; the
+// page's own clock, guide and Radio Log come to a few.
+async function idleRestyle(browser) {
+  const name = 'an idle page restyles a few times a second, not every frame';
+  const ctx = await browser.newContext(), problems = [], errors = [];
+  await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: HTML }));
+  await ctx.route('http://nd.test/jukebox/**', (r) => {
+    const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
+    return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
+  });
+  await ctx.route('https://archive.org/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('http://nd.test/');
+  await sleep(1500);
+  if (!(await page.evaluate(() => document.getAnimations().some((a) => a.animationName === 'pulse' && a.playState === 'running')))) problems.push("the power key's glow isn't running, so this check proves nothing");
+  const cdp = await ctx.newCDPSession(page);
+  await cdp.send('Performance.enable');
+  const restyles = async () => (await cdp.send('Performance.getMetrics')).metrics.find((m) => m.name === 'RecalcStyleCount').value;
+  const before = await restyles();
+  await sleep(10000);
+  const n = (await restyles()) - before;
+  if (n > 200) problems.push(`${n} style recalculations in 10 s with the radio off: something animates on the main thread every frame`);
+  for (const e of errors) problems.push('page error: ' + e);
+  await ctx.close();
+  return { name: name + ` (${n} in 10 s)`, ok: !problems.length, problems, log: '' };
+}
+
 // iPhone pauses a station that is still loading when the screen locks (seen 25 and 26 Nov). With
 // the keep-alive still playing, the page should start it again by itself, without an unlock.
 const WHODUNIT = api.STATIONS.find((s) => s.key === 'whodunit');
@@ -909,6 +938,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['the Jukebox: its records arrive after the page, then WJBX plays from them', () => jukeboxPlay(browser)],
+    ['an idle page restyles a few times a second, not every frame', () => idleRestyle(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push(f);

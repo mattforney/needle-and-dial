@@ -106,10 +106,13 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
   background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(180deg,var(--face-hi),var(--face-lo));
   box-shadow:0 0 0 1px rgba(40,24,8,.55),inset 0 1px 1px rgba(255,240,205,.55),inset 0 -1px 2px rgba(0,0,0,.25)}
 .power:active::before{box-shadow:0 0 0 1px rgba(40,24,8,.55),inset 0 3px 5px rgba(0,0,0,.4)}
-.radio[data-on="false"] .power{animation:pulse 2.2s ease-in-out infinite}
+/* The glow that asks for a press while the radio is off: a ring drawn once on ::after, its opacity animated, which the
+   browser runs off the main thread. Animating box-shadow restyled the page every frame (audit P1, 2 Dec). */
+.power::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:-2;pointer-events:none;box-shadow:0 0 0 10px rgba(255,210,122,.22);opacity:0}
+.radio[data-on="false"] .power::after{animation:pulse 2.2s ease-in-out infinite}
 .radio[data-on="true"] .power{color:var(--lamp-ink)}
 .radio[data-on="true"] .power::before{background:radial-gradient(circle,var(--lamp-hi) 0%,var(--lamp) 55%,var(--lamp-lo) 100%);box-shadow:0 0 0 1px rgba(40,10,4,.6),inset 0 2px 4px rgba(0,0,0,.35),0 0 12px rgba(226,65,43,.45)} /* impeccable-disable-line design-system-color -- the lamp's rim, in shade */
-@keyframes pulse{0%,100%{box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4),0 0 0 0 rgba(255,210,122,0)}50%{box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4),0 0 0 10px rgba(255,210,122,.22)}}
+@keyframes pulse{0%,100%{opacity:0}50%{opacity:1}}
 .fine{display:flex;gap:6px}.fine button{min-width:44px;min-height:44px;border-radius:10px;border:0;background:var(--button);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--brass-d)}
 @media(hover:hover){.fine button:hover{box-shadow:inset 0 0 0 1px var(--brass)}}.fine button:active{transform:translateY(1px);box-shadow:inset 0 0 0 1px var(--brass-d),inset 0 2px 3px rgba(0,0,0,.45)}
 .presets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
@@ -245,7 +248,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
   .knob,.power{width:48px;height:48px}.knob::before{inset:7px}.power::before{inset:6px}.knob .ind{height:20px;margin-top:-20px}.kcol.kn{gap:4px}}
 /* Touch screens: no keyboard instructions. */
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
-@media(prefers-reduced-motion:reduce){.radio[data-on="false"] .power{animation:none}.presets button,.presets button::before,.presets button::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.radio[data-on="false"] .power::after{animation:none}.presets button,.presets button::before,.presets button::after{transition:none}}
 /* The preview build only (tools/build.py --preview): levels not yet on air, and a switch for the limiter. */
 .pv{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px max(4vw,14px);background:var(--panel-d);border-bottom:1px solid var(--brass-d);font-size:14px;line-height:1.4;color:var(--muted)}
 .pv.low{position:static;margin-top:24px;border-bottom:0;border-top:1px solid var(--brass-d)}
