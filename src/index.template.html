@@ -1068,7 +1068,7 @@ const fmtDate = (d) => { if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d) || /-00/.test(
 // Clock sync: the schedule assumes every listener's clock agrees. The page reads the time from
 // the server it came from (the Date header, to the second) and corrects the device clock when it
 // is clearly off. Within 2 s the device, usually set by the network, is the better clock.
-const CLOCK = { off: 0, checked: 0, rtt: 0, shift: 0 }; // shift: ?debug=1&days=n plays the schedule n days on, for testing
+const CLOCK = { off: 0, checked: 0, rtt: 0, shift: 0 }; // shift: ?debug=1&days=n plays the schedule n days on, &at=… from a given moment, for testing
 const nowS = () => (Date.now() + CLOCK.off + CLOCK.shift) / 1000;
 async function syncClock() {
   if (!/^https?:$/.test(location.protocol)) return;
@@ -1135,6 +1135,8 @@ const BUILD = '__BUILD__';
 const PREVIEW = __PREVIEW__; // the preview build's note (tools/build.py --preview), or null
 const DBG = { on: QS.get('debug') === '1' || (__DEBUG__ && QS.get('debug') !== '0'), lines: [], hb: 0, paint: 0 };
 if (DBG.on && QS.get('days')) CLOCK.shift = Math.max(-60, Math.min(60, +QS.get('days') || 0)) * 86400000; // far enough to hear Christmas from a preview built weeks before
+// ?debug=1&at=2026-12-24T20:20-06:00 plays the schedule from that moment instead, within 60 days either way.
+if (DBG.on && QS.get('at') && Math.abs(Date.parse(QS.get('at')) - Date.now()) <= 60 * 86400000) CLOCK.shift = Date.parse(QS.get('at')) - Date.now();
 if (DBG.on) { try { DBG.lines = JSON.parse(localStorage.getItem('needle-dial.debug') || '[]'); } catch (e) {} }
 function dlog(msg) {
   const d = new Date();
