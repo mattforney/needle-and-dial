@@ -14,7 +14,7 @@ fails = []
 
 def page(weeks, catalog=True):
     body = json.dumps([{'from': w, 'catalog': {}} for w in weeks]) if catalog else ''
-    return f'<!DOCTYPE html><title>Needle &amp; Dial</title>' + (f'<script id="catalog" type="application/json">{body}</script>' if catalog else '') + '<script>/* engine */</script>'
+    return '<!DOCTYPE html><title>Needle &amp; Dial</title>' + (f'<script id="catalog" type="application/json">{body}</script>' if catalog else '') + '<script>/* engine */</script>'
 
 
 def run(snaps, html, now=SUNDAY):
