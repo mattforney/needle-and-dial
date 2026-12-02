@@ -1,0 +1,155 @@
+{
+ "city": "New York",
+ "lufs": -20.0,
+ "speed": 1.0,
+ "stations": [
+  {
+   "key": "numbers",
+   "call": "6925",
+   "name": "6925",
+   "band": "SW",
+   "f": "6925",
+   "fmt": "Pirate radio, and the numbers stations between the shows",
+   "voice": "bf_isabella",
+   "freq": "sixty-nine twenty-five",
+   "city": "",
+   "clips": [
+    {
+     "kind": "legal",
+     "text": "Sixty-nine twenty-five. Sixty-nine twenty-five.",
+     "id": "legal-1",
+     "spoken": "Sixty-nine twenty-five. Sixty-nine twenty-five.",
+     "file": "numbers/legal-1.mp3",
+     "seconds": 4.25,
+     "voice": [
+      0.39,
+      3.42
+     ],
+     "raw_lufs": -21.0,
+     "phonemes": "sˈɪkstinˌIn twˈɛntifˌIv. sˈɪkstinˌIn twˈɛntifˌIv.",
+     "take": "new"
+    },
+    {
+     "kind": "legal",
+     "text": "This is sixty-nine twenty-five, transmitting from an undisclosed location.",
+     "id": "legal-2",
+     "spoken": "This is sixty-nine twenty-five, transmitting from an undisclosed location.",
+     "file": "numbers/legal-2.mp3",
+     "seconds": 5.58,
+     "voice": [
+      0.43,
+      4.7
+     ],
+     "raw_lufs": -20.7,
+     "phonemes": "ðˌɪs ɪz sˈɪkstinˌIn twˈɛntifˌIv, tɹansmˈɪtɪŋ fɹɒm ɐn ˌʌndɪsklˈQzd lQkˈAʃᵊn.",
+     "take": "new"
+    },
+    {
+     "kind": "legal",
+     "text": "You are listening to sixty-nine twenty-five. Nobody gave us this frequency. We took it.",
+     "id": "legal-3",
+     "spoken": "You are listening to sixty-nine twenty-five. Nobody gave us this frequency. We took it.",
+     "file": "numbers/legal-3.mp3",
+     "seconds": 6.35,
+     "voice": [
+      0.42,
+      5.52
+     ],
+     "raw_lufs": -21.4,
+     "phonemes": "jˌuː ɑː lˈɪsənɪŋ tə sˈɪkstinˌIn twˈɛntifˌIv. nˈQbədi ɡˈAv ˌʌs ðɪs fɹˈiːkwᵊnsi. wˌiː tˈʊk ɪt.",
+     "take": "new"
+    },
+    {
+     "kind": "sweeper",
+     "text": "No license. No schedule. Sixty-nine twenty-five.",
+     "id": "sweeper-1",
+     "spoken": "No license. No schedule. Sixty-nine twenty-five.",
+     "file": "numbers/sweeper-1.mp3",
+     "seconds": 4.33,
+     "voice": [
+      0.4,
+      3.48
+     ],
+     "raw_lufs": -21.1,
+     "phonemes": "nˈQ lˈIsᵊns. nˈQ ʃˈɛdjuːl. sˈɪkstinˌIn twˈɛntifˌIv.",
+     "take": "new"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Free radio, heard off the air. Sixty-nine twenty-five.",
+     "id": "sweeper-2",
+     "spoken": "Free radio, heard off the air. Sixty-nine twenty-five.",
+     "file": "numbers/sweeper-2.mp3",
+     "seconds": 4.5,
+     "voice": [
+      0.39,
+      3.66
+     ],
+     "raw_lufs": -20.8,
+     "phonemes": "fɹˈiː ɹˈAdɪQ, hˈɜːd ˈɒf ði ˈɛː. sˈɪkstinˌIn twˈɛntifˌIv.",
+     "take": "new"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Somewhere between the static and the signal: sixty-nine twenty-five.",
+     "id": "sweeper-3",
+     "spoken": "Somewhere between the static and the signal: sixty-nine twenty-five.",
+     "file": "numbers/sweeper-3.mp3",
+     "seconds": 5.03,
+     "voice": [
+      0.4,
+      4.18
+     ],
+     "raw_lufs": -20.9,
+     "phonemes": "sˈʌmwɛː bɪtwˈiːn ðə stˈatɪk and ðə sˈɪɡnᵊl: sˈɪkstinˌIn twˈɛntifˌIv.",
+     "take": "new"
+    },
+    {
+     "kind": "sweeper",
+     "text": "If you can hear this, you're tuned to sixty-nine twenty-five.",
+     "id": "sweeper-4",
+     "spoken": "If you can hear this, you're tuned to sixty-nine twenty-five.",
+     "file": "numbers/sweeper-4.mp3",
+     "seconds": 4.33,
+     "voice": [
+      0.4,
+      3.45
+     ],
+     "raw_lufs": -21.1,
+     "phonemes": "ˌɪf juː kan hˈɪə ðˈɪs, jɔː tjˈuːnd tə sˈɪkstinˌIn twˈɛntifˌIv.",
+     "take": "new"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Reception reports welcome. Return address unknown. Sixty-nine twenty-five.",
+     "id": "sweeper-5",
+     "spoken": "Reception reports welcome. Return address unknown. Sixty-nine twenty-five.",
+     "file": "numbers/sweeper-5.mp3",
+     "seconds": 6.12,
+     "voice": [
+      0.42,
+      5.27
+     ],
+     "raw_lufs": -21.2,
+     "phonemes": "ɹɪsˈɛpʃᵊn ɹɪpˈɔːts wˈɛlkəm. ɹɪtˈɜːn ədɹˈɛs ʌnnˈQn. sˈɪkstinˌIn twˈɛntifˌIv.",
+     "take": "new"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Pirates, spies, and whatever else is out there. Sixty-nine twenty-five.",
+     "id": "sweeper-6",
+     "spoken": "Pirates, spies, and whatever else is out there. Sixty-nine twenty-five.",
+     "file": "numbers/sweeper-6.mp3",
+     "seconds": 5.3,
+     "voice": [
+      0.41,
+      4.46
+     ],
+     "raw_lufs": -21.1,
+     "phonemes": "pˈIɹəts, spˈIz, and wɒtˈɛvə ˈɛls ɪz ˈWt ðˈɛː. sˈɪkstinˌIn twˈɛntifˌIv.",
+     "take": "new"
+    }
+   ]
+  }
+ ]
+}
