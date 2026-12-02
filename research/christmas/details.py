@@ -125,6 +125,8 @@ def main():
     tidy_stories(H)
     H['tapers'] = {'s': concerts(picks['tapers'])}
     H['jukebox'] = {'e': picks['jukebox']}
+    mp = os.path.join(ROOT, 'catalog', 'measurements.json')
+    if os.path.exists(mp): drop_cut(H, json.load(open(mp)))  # a 78 already measured and found cut off stays out
     os.makedirs(os.path.join(ROOT, 'catalog'), exist_ok=True)
     json.dump(H, open(os.path.join(ROOT, 'catalog', 'holiday.json'), 'w'), ensure_ascii=False, indent=1)
     measure_list(H)
