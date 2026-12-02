@@ -1,0 +1,122 @@
+#!/usr/bin/env node
+// Checks of the Christmas and New Year's schedule (catalog/holiday.json; Matt's calls, 1 Dec 2026), by the page's
+// engine, on the weeks the holiday covers as tools/snapshot.py would draft them (14, 21 and 28 Dec), and the week
+// after it (4 Jan):
+//   - holiday programs only on the holiday's days, Christmas ones to 30 Dec and New Year's on the 31st and the 1st
+//   - each at most once a day on a station; a few a day before Christmas, the most on Christmas Eve and Day
+//   - Christmas fills (78s, poems) between programs from noon on Christmas Eve to the end of Christmas Day
+//   - WJBX: its Christmas records only on Christmas Eve and Christmas Day, every one of them each day
+//   - Story Hour: A Christmas Carol whole and in order from 6 PM on Christmas Eve
+//   - The Taper's Section: a New Year's Eve concert with the track that has midnight in it starting just before
+//   - KAPO: Apollo 8's Christmas Eve tape at 6:11 PM on the 24th, the missions resuming where they stopped
+//   - every station's weeks whole: segments end to end from Monday 00:00 to the next
+//     node tools/test_holiday.js
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const ROOT = path.join(__dirname, '..');
+if (!fs.existsSync(path.join(ROOT, 'catalog', 'holiday.json'))) { console.log('no catalog/holiday.json: nothing to check'); process.exit(0); }
+
+const html = fs.readFileSync(path.join(ROOT, 'src', 'index.template.html'), 'utf8'), code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
+const api = new Function('CAT', code + '\nreturn { STATIONS, loadSnapshots, schedulerFor, EPOCH, WEEK, HOUR };')(null);
+const W = [3, 4, 5, 6]; // the weeks of 14, 21 and 28 Dec 2026, and of 4 Jan 2027
+const raw = JSON.parse(execFileSync('python3', ['-c', `
+import json, sys
+sys.path.insert(0, 'tools')
+import ndlib
+out = []
+for k in ${JSON.stringify(W)}:
+    cat = ndlib.head_catalog(k)
+    out.append({'from': ndlib.week_date(k), 'exclude': ndlib.held(), 'gap': ndlib.GAP, 'brk': ndlib.break_for(k), 'catalog': cat, 'levels': ndlib.catalog_levels(cat)})
+json.dump(out, sys.stdout)`], { cwd: ROOT, maxBuffer: 1 << 28 }).toString());
+const snaps = api.loadSnapshots(raw), SCH = api.schedulerFor(snaps), H = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalog', 'holiday.json'), 'utf8'));
+let fail = 0;
+const bad = (m) => { fail++; console.log('FAIL ' + m); };
+const ok = (m) => console.log('ok   ' + m);
+const day = (t) => new Date((t - 6 * 3600) * 1000).toISOString().slice(0, 10), clock = (t) => new Date((t - 6 * 3600) * 1000).toISOString().slice(11, 19);
+const inWin = (d) => d >= H.from && d <= H.to, kindOf = (d) => (d.slice(5) === '12-31' || d.slice(5) === '01-01' ? 'ny' : 'xm');
+const S = (key) => api.STATIONS.find((x) => x.key === key);
+// every segment of a station in the weeks, with its time
+const all = (st) => W.flatMap((w) => SCH.forWeek(st, w).map((g) => Object.assign({}, g, { at: api.EPOCH + w * api.WEEK + g.s })));
+
+// Whole weeks, end to end.
+for (const st of api.STATIONS) for (const w of W) {
+  const segs = SCH.forWeek(st, w);
+  let t = 0, broken = null;
+  for (const g of segs) { if (Math.abs(g.s - t) > 0.01 || !(g.d > 0)) { broken = `${clock(api.EPOCH + w * api.WEEK + g.s)} (${g.k}, ${g.d} s)`; break; } t = g.s + g.d; }
+  if (broken || Math.abs(t - api.WEEK) > 0.01) bad(`${st.call} week of ${day(api.EPOCH + w * api.WEEK)}: segments not end to end at ${broken || 'the end'}`);
+}
+ok('every station\'s weeks run end to end');
+
+// Holiday programs by station and day.
+const PLAN = { whodunit: 'prog', midnight: 'prog', saddle: 'prog', laugh: 'prog', storytime: 'prog', gramophone: 'music', jukebox: 'music', tapers: 'prog' };
+const per = {};
+for (const [key, kind] of Object.entries(PLAN)) {
+  const st = S(key), days = (per[key] = {});
+  for (const g of all(st)) {
+    if (!g.hk) continue;
+    const start = kind === 'music' ? g.k === 'music' : g.k === 'prog' && !g.pi;
+    if (!start) continue;
+    const d = day(g.at), r = days[d] || (days[d] = { n: 0, ids: new Set(), dup: [], kinds: new Set(), first: g.at });
+    const id = g.id + '/' + g.f;
+    if (r.ids.has(id)) r.dup.push(g.t); r.ids.add(id); r.n++; r.kinds.add(g.hk);
+  }
+  for (const [d, r] of Object.entries(days)) {
+    if (!inWin(d)) bad(`${st.call} ${d}: ${r.n} holiday programs outside the holiday`);
+    if (r.dup.length) bad(`${st.call} ${d}: played twice in a day: ${r.dup.slice(0, 3).join('; ')}`);
+    if ([...r.kinds].some((k) => k !== kindOf(d))) bad(`${st.call} ${d}: ${[...r.kinds].join('+')} programs on a ${kindOf(d)} day`);
+  }
+}
+const n = (key, d) => (per[key][d] ? per[key][d].n : 0);
+ok('holiday programs only in the holiday, each at most once a day, Christmas ones to the 30th and New Year\'s on the 31st and the 1st');
+for (const key of ['whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'gramophone']) {
+  const st = S(key), lim = st.type === 'music' ? 12 : 3;
+  for (const d of ['2026-12-14', '2026-12-18', '2026-12-22', '2026-12-28']) if (n(key, d) < 1 || n(key, d) > lim) bad(`${st.call} ${d}: ${n(key, d)} holiday programs, not 1 to ${lim}`);
+  if (!(n(key, '2026-12-25') > n(key, '2026-12-22') && n(key, '2026-12-24') > n(key, '2026-12-22'))) bad(`${st.call}: Christmas Eve ${n(key, '2026-12-24')} and Day ${n(key, '2026-12-25')} not the most (22nd: ${n(key, '2026-12-22')})`);
+}
+if (n('laugh', '2026-12-25') < 25) bad(`WHAH Christmas Day: ${n('laugh', '2026-12-25')} holiday programs, under 25`);
+if (n('gramophone', '2026-12-24') < 150) bad(`WGPN Christmas Eve: ${n('gramophone', '2026-12-24')} Christmas records, under 150`);
+if (n('laugh', '2026-12-31') < 5 || n('laugh', '2027-01-01') < 10) bad(`WHAH New Year's: ${n('laugh', '2026-12-31')} on the Eve, ${n('laugh', '2027-01-01')} on the Day`);
+ok('a few a day before Christmas, the most on Christmas Eve and Christmas Day');
+
+// WJBX: every Christmas record on the 24th and on the 25th, none other days.
+const jx = H.jukebox.e.length;
+for (const [d, r] of Object.entries(per.jukebox)) if (!['2026-12-24', '2026-12-25'].includes(d)) bad(`WJBX ${d}: ${r.n} Christmas records`);
+for (const d of ['2026-12-24', '2026-12-25']) if (n('jukebox', d) !== jx) bad(`WJBX ${d}: ${n('jukebox', d)} of its ${jx} Christmas records`);
+ok(`WJBX: its ${jx} Christmas records on Christmas Eve and on Christmas Day, none on other days`);
+
+// Fills: Christmas ones from noon on the 24th to the end of the 25th on a station of shows, none otherwise.
+for (const key of ['whodunit', 'laugh']) {
+  const st = S(key);
+  for (const g of all(st)) {
+    if (g.k !== 'music' && g.k !== 'poem') continue;
+    const d = day(g.at), xmas = d === '2026-12-25' || (d === '2026-12-24' && clock(g.at) >= '12:00:00');
+    if (xmas && !g.hk && g.k === 'music') { bad(`${st.call} ${d} ${clock(g.at)}: a fill that isn't a Christmas one: ${g.t}`); break; }
+    if (!xmas && g.hk) { bad(`${st.call} ${d} ${clock(g.at)}: a Christmas fill outside Christmas Eve and Day: ${g.t}`); break; }
+  }
+}
+ok('Christmas fills between programs from noon on Christmas Eve to the end of Christmas Day');
+
+// Story Hour: A Christmas Carol whole and in order from 6 PM on Christmas Eve.
+const carol = all(S('storytime')).filter((g) => g.k === 'prog' && g.id === 'A_Christmas_Carol');
+const eve = carol.filter((g) => day(g.at) === '2026-12-24');
+if (eve.length !== 5 || eve.some((g, i) => g.n !== i + 1) || !(clock(eve[0].at) >= '18:00:00' && clock(eve[0].at) <= '18:00:30')) bad(`WPGE: A Christmas Carol on Christmas Eve: ${eve.map((g) => clock(g.at) + ' ' + g.n).join(', ')}`);
+if (carol.length !== eve.length) bad(`WPGE: A Christmas Carol's parts on other days: ${carol.filter((g) => day(g.at) !== '2026-12-24').length}`);
+ok(`WPGE: A Christmas Carol, its five parts in order from ${eve[0] ? clock(eve[0].at) : '?'} on Christmas Eve`);
+
+// The Taper's Section: New Year's Eve, the track with midnight in it starting in the two minutes before.
+const show = H.tapers.s, ktpa = all(S('tapers'));
+const mid = ktpa.find((g) => g.hk === 'ny' && day(g.at) === '2026-12-31' && show.some((s) => s.i === g.id && s.nye != null && g.n === s.nye + 1));
+if (!mid || !(clock(mid.at) >= '23:58:00' && clock(mid.at) <= '23:59:59')) bad(`KTPA: New Year's Eve's midnight track starts ${mid ? clock(mid.at) : 'nowhere'}`);
+if (!ktpa.some((g) => g.hk === 'ny' && day(g.at) === '2027-01-01' && g.n === 1)) bad('KTPA: no New Year\'s Eve concert on New Year\'s Day');
+ok(`KTPA: New Year's Eve concert, "${mid ? mid.t : '?'}" from ${mid ? clock(mid.at) : '?'}`);
+
+// KAPO: Apollo 8's Christmas Eve tape from 6:11 PM, and the tape it broke into resuming where it stopped.
+const kapo = all(S('mission')), at = Date.UTC(2026, 11, 25, 0, 11) / 1000;
+const before = kapo.filter((g) => g.f && g.at < at && g.at + g.d > at - 2).pop(), first = kapo.find((g) => g.at >= at - 1 && g.f);
+const after = kapo.find((g) => g.at >= at + 4 * api.HOUR - 2 && g.f && before && g.id === before.id && g.f === before.f);
+if (!first || first.id !== 'Apollo8' || first.f !== '027-AAA.mp3' || Math.abs(first.at - at) > 30) bad(`KAPO: at 6:11 PM on the 24th: ${first ? first.id + ' ' + first.f + ' at ' + clock(first.at) : 'nothing'}`);
+const stop = before ? (before.skip || 0) + (at - before.at) - (before.lead || 0) : null;
+if (!after || Math.abs((after.skip || 0) - stop) > 5) bad(`KAPO: the tape it broke into (${before ? before.f : '?'}, stopped at ${stop}) resumes ${after ? 'at ' + after.skip + ' from ' + clock(after.at) : 'never'}`);
+ok(`KAPO: Apollo 8's Christmas Eve tape from ${first ? clock(first.at) : '?'}; ${before ? before.id + ' ' + before.f : '?'} picks up at ${after ? clock(after.at) : '?'} where it stopped`);
+
+console.log(fail ? `${fail} HOLIDAY CHECKS FAILED` : 'ALL HOLIDAY CHECKS PASSED');
+process.exitCode = fail ? 1 : 0;

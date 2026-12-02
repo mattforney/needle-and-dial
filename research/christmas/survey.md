@@ -1,0 +1,506 @@
+# Christmas survey
+
+What each station could play in December (research/christmas/survey.py; details in found.json).
+
+## WHOX Whodunit: 50 holiday episodes
+
+- **Yours Truly, Johnny Dollar** (721 episodes in the run, 10 in the catalog): 23
+  - 1949-12-24 491224 030 The Department Store Swindle Matter (How I Played Santa Claus And Almost Got Left Holding The Bag) (30 min; title, date)
+  - 1951-12-22 511222 124 The Maynard Collins Matter [Partial] (26 min; date)
+  - 1951-12-29 511229 125 The Alma Scott Matter (28 min; date)
+  - 1952-12-26 521226 142 The Walter Patterson Matter (27 min; date)
+  - 1953-12-29 531229 195 The Ben Bryson Matter [AFRTS] (26 min; date)
+  - 1955-12-19 551219 286 The Nick Shurn Matter - Ep 1 (15 min; date)
+  - 1955-12-20 551220 287 The Nick Shurn Matter - Ep 2 (15 min; date)
+  - 1955-12-21 551221 288 The Nick Shurn Matter - Ep 3 (15 min; date)
+  - 1955-12-22 551222 289 The Nick Shurn Matter - Ep 4 (15 min; date)
+  - 1955-12-23 551223 290 The Nick Shurn Matter - Ep 5 (15 min; date)
+  - 1955-12-26 551226 291 The Forbes Matter - Ep 1 (15 min; date)
+  - 1955-12-27 551227 292 The Forbes Matter - Ep 2 (15 min; date)
+  - 1955-12-28 551228 293 The Forbes Matter - Ep 3 (15 min; date)
+  - 1955-12-29 551229 294 The Forbes Matter - Ep 4 (15 min; date)
+  - 1955-12-30 551230 295 The Forbes Matter - Ep 5 (15 min; date)
+  - 1956-12-23 561223 516 The Missing Mouse Matter (30 min; date)
+  - 1956-12-30 561230 517 The Squared Circle Matter (25 min; date)
+  - 1957-12-22 571222 566 The Carmen Kringle Matter (19 min; date)
+  - 1957-12-29 571229 567 The Latin Lovely Matter (24 min; date)
+  - 1959-12-20 591220 668 The Red Mystery Matter (25 min; date)
+  - 1959-12-27 591227 669 The Burning Desire Matter (25 min; date)
+  - 1960-12-18 601218 717 The Wayward Kilocycles Matter (22 min; date)
+  - 1961-12-31 611231 770 The One Too Many Matter (24 min; date)
+- **Richard Diamond, Private Detective** (106 episodes in the run, 8 in the catalog): 4
+  - 1949-12-24 A Christmas Carol (30 min; title, date)
+  - 1949-12-31 Thomas Jason Case (30 min; date)
+  - 1951-12-21 Christmas Show (30 min; title, date)
+  - 1951-12-28 The Plaid Overcoat Case (30 min; date)
+- **Box 13** (104 episodes in the run, 8 in the catalog): 2
+  - no date The Dowager and Dan Holiday (27 min; title)
+  - no date The Dowager and Dan Holiday (27 min; title)
+- **Broadway Is My Beat** (153 episodes in the run, 8 in the catalog): 5
+  - 1949-12-24 Nick Norman and Santa Claus (30 min; title, date)
+  - 1949-12-31 The John Lomax Murder Case (29 min; date)
+  - 1951-12-22 Buddy Malpaugh and the Jeweled Scimitar (30 min; date)
+  - 1951-12-29 The Ted Ebberly Murder Case (23 min; date)
+  - 1952-12-20 The Charles Ralston Murder Case (27 min; date)
+- **Let George Do It** (433 episodes in the run, 7 in the catalog): 14
+  - 1948-12-27 Death In Fancy Dress (29 min; date)
+  - 1948-12-27 Death in Fancy Dress (29 min; date)
+  - 1949-12-19 Follow That Train (28 min; date)
+  - 1949-12-19 Follow That Train! (29 min; date)
+  - 1949-12-26 Snow Blind (28 min; date)
+  - 1949-12-26 Snow Blind (28 min; date)
+  - 1950-12-18 Opportunity Knocks Twice (31 min; date)
+  - 1950-12-18 Opportunity Knocks Twice (30 min; date)
+  - 1950-12-25 Santa Claus in Glass (31 min; title, date)
+  - 1950-12-25 Santa Claus in Glass (30 min; title, date)
+  - 1951-01-29 Christmas in January (31 min; title)
+  - 1951-01-29 Christmas in January (30 min; title)
+  - 1951-12-24 Christmas Letter (29 min; title, date)
+  - 1951-12-24 Christmas Letter (29 min; title, date)
+- **Crime Classics** (66 episodes in the run, 7 in the catalog): 2
+  - 1953-12-30 Crime Classics (026) 1953-12-30 (AFRTS) (29 min; date)
+  - 1953-12-30 Crime Classics (026) 1953-12-30 (30 min; date)
+
+## WGHO Midnight: 53 holiday episodes
+
+- **Suspense** (911 episodes in the run, 10 in the catalog): 10
+  - no date Suspense 431223 071 Back for Christmas (128-44) 28057 29m12s (29 min; title)
+  - no date Suspense 450719 150 Bank Holiday (128-44) 28279 29m29s (30 min; title)
+  - no date Suspense 481223 320 Holiday Story (128-44) 28517 30m04s (30 min; title)
+  - no date Suspense 501221 408 Christmas for Carole (136-44) 29616 29m40s (30 min; title)
+  - no date Suspense 531221 531 'Twas The Night Before Christmas (132-44) 29051 29m53s (30 min; title)
+  - no date Suspense 561223 679 Back for Christmas (64-44) 14640 29m52s (31 min; title)
+  - no date Suspense 570113 681 Russian New Year (128-44) 26503 27m56s (28 min; title)
+  - no date Suspense 581221 782 Out for Christmas (128-44) 23617 24m30s (25 min; title)
+  - no date Suspense 591220 832 A Korean Christmas Carol (128-44) 18766 19m40s (19 min; title)
+  - no date Suspense 611217 905 Yuletide Miracle (128-44) 22503 23m18s (24 min; title)
+- **Escape** (250 episodes in the run, 9 in the catalog): 9
+  - 1947-12-24 Back for Christmas (30 min; title, date)
+  - 1947-12-31 Confession (29 min; date)
+  - 1949-12-20 Figure a Dame (30 min; date)
+  - 1949-12-27 Seeds of Greed (30 min; date)
+  - 1950-12-24 The Cave (30 min; date)
+  - 1950-12-31 The Man Who Could Work Miracles (30 min; date)
+  - 1950-12-31 The Man Who Could Work Miracles (29 min; date)
+  - 1952-12-21 The Man Who Liked Dickens (29 min; date)
+  - 1953-09-13 The Abominable Snowman (29 min; title)
+- **The Whistler** (502 episodes in the run, 8 in the catalog): 22
+  - 1942-12-27 Double-Cross (30 min; date)
+  - 1943-12-19 Death Demands a Payment (30 min; date)
+  - 1944-12-18 Windfall (29 min; date)
+  - 1944-12-25 Christmas Bonus (30 min; title, date)
+  - 1945-01-01 Two for the Money (30 min; date)
+  - 1945-12-31 Miracle on 49th Street (30 min; date)
+  - 1946-12-23 Next Year Is Mine (30 min; date)
+  - 1946-12-30 Murder on Rourke Island (30 min; date)
+  - 1947-12-24 Decision (30 min; date)
+  - 1947-12-31 The First Year (30 min; date)
+  - 1948-12-19 The Hangtree Affair (30 min; date)
+  - 1948-12-26 Delayed Christmas Present (30 min; title, date)
+  - 1949-12-18 Patroness of Murder (30 min; date)
+  - 1949-12-25 Letter from Cynthia (30 min; date)
+  - 1950-01-01 Evening Stroll (29 min; date)
+  - 1950-12-24 Three Wise Guys (29 min; date)
+  - 1950-12-31 The Big Jump (30 min; date)
+  - 1951-12-23 Christmas Gift (30 min; title, date)
+  - 1951-12-30 Fatal Step (30 min; date)
+  - 1952-12-21 Christmas Bonus (24 min; title, date)
+  - 1953-12-20 The Huntress (24 min; date)
+  - 1953-12-27 Lonely Highway (22 min; date)
+- **Inner Sanctum Mysteries** (155 episodes in the run, 7 in the catalog): 9
+  - 1941-12-21 The Man from Yesterday (29 min; date)
+  - 1941-12-28 Death Has Claws (31 min; date)
+  - 1945-06-19 Dead Man's Holiday (30 min; title)
+  - 1945-12-18 The Undead (29 min; date)
+  - 1945-12-18 The Undead (30 min; date)
+  - 1947-12-29 Death out of Mind (24 min; date)
+  - 1948-12-20 Between Two Worlds (24 min; date)
+  - 1949-12-19 Beyond the Grave (25 min; date)
+  - 1949-12-26 The Enchanted Ghost (22 min; date)
+- **The Mysterious Traveler** (70 episodes in the run, 7 in the catalog): 3
+  - 1946-12-29 If You Believe (30 min; date)
+  - 1947-01-05 New Year's Nightmare (29 min; title)
+  - 1951-12-25 Christmas Story (29 min; title, date)
+- **The Weird Circle** (78 episodes in the run, 6 in the catalog): 0
+
+## KRCT Rocket: 7 holiday episodes
+
+- **X Minus One** (122 episodes in the run, 14 in the catalog): 0
+- **Dimension X** (50 episodes in the run, 12 in the catalog): 1
+  - 1950-12-24 32_TheGreenHillsOfEarth (30 min; date)
+- **Space Patrol** (112 episodes in the run, 10 in the catalog): 6
+  - 1952-12-20 The Lady from Venus (28 min; date)
+  - 1952-12-27 The Last Voyage of the Lonesome Lena (29 min; date)
+  - 1953-12-19 The Venus Tulanium Mystery (29 min; date)
+  - 1953-12-26 The Lost Dimension (29 min; date)
+  - 1954-12-18 Escape from Neptune (29 min; date)
+  - 1955-01-01 Ambush in Space (28 min; date)
+- **Planet Man** (77 episodes in the run, 12 in the catalog): 0
+
+## KRIE Prairie: 34 holiday episodes
+
+- **Gunsmoke** (487 episodes in the run, 11 in the catalog): 23
+  - 1952-07-19 Doc Holiday (30 min; title)
+  - 1952-12-20 Xmas Story (30 min; title, date)
+  - 1952-12-27 The Cabin (30 min; date)
+  - 1953-12-19 Big Girl Lost (25 min; date)
+  - 1953-12-26 The Guitar (25 min; date)
+  - 1954-12-18 Magnus (26 min; date)
+  - 1954-12-25 Kitty Lost (30 min; date)
+  - 1955-01-01 The Bottle Man (30 min; date)
+  - 1955-12-18 Scared Kid (25 min; date)
+  - 1955-12-25 Twelfth Night (Helen Kleeb)(reused script) (25 min; date)
+  - 1956-01-01 Pucket's New Year (James Nusser) (25 min; title, date)
+  - 1956-12-23 Beeker's Barn (Ralph Moody) (25 min; date)
+  - 1956-12-30 Hound Dog (24 min; date)
+  - 1957-12-28 Twelfth Night (December 22 broadcast pre-empted) (Virginia Gregg)(reused script) (25 min; date)
+  - 1957-12-29 Where'd They Go? (19 min; date)
+  - 1958-01-05 Pucket's New Year (reused script) (20 min; title)
+  - 1958-12-21 Where'd They Go? (reused script) (22 min; date)
+  - 1958-12-28 The Choice (reused script) (23 min; date)
+  - 1959-12-20 Beeker's Barn (Joseph Kearns)(reused script) (25 min; date)
+  - 1959-12-27 Pucket's New Year (reused script) (23 min; title, date)
+  - 1960-12-18 Hero's Departure (23 min; date)
+  - 1960-12-25 Minnie (19 min; date)
+  - 1961-01-01 Spring Term (22 min; date)
+- **Have Gun – Will Travel** (116 episodes in the run, 9 in the catalog): 4
+  - 1958-12-21 The Hanging Cross (24 min; date)
+  - 1958-12-28 No Visitors (24 min; date)
+  - 1959-12-20 Ranse Carnival (24 min; date)
+  - 1959-12-27 About Face (24 min; date)
+- **Tales of the Texas Rangers** (94 episodes in the run, 8 in the catalog): 4
+  - 1950-12-24 Tales of the Texas Rangers (024) 1950-12-24 (30 min; title, date)
+  - 1950-12-31 Tales of the Texas Rangers (025) 1950-12-31 (29 min; date)
+  - 1951-12-23 Tales of the Texas Rangers (058) 1951-12-23 (30 min; title, date)
+  - 1951-12-30 Tales of the Texas Rangers (059) 1951-12-30 (30 min; date)
+- **The Six Shooter** (45 episodes in the run, 7 in the catalog): 2
+  - 1953-12-20 Britt Poncett's Christmas Caro (29 min; title, date)
+  - 1953-12-27 Cora Plummer Quincy (29 min; date)
+- **Fort Laramie** (41 episodes in the run, 7 in the catalog): 0
+- **Frontier Town** (47 episodes in the run, 6 in the catalog): 1
+  - no date South of Santa Fe (28 min; title)
+
+## WHAH Laugh Line: 86 holiday episodes
+
+- **The Great Gildersleeve** (543 episodes in the run, 9 in the catalog): 36
+  - 1941-12-21 Christmas Gift for Fibber McGee (30 min; title, date)
+  - 1941-12-28 Leroy's New Dog (30 min; date)
+  - 1942-12-20 Christmas Program (30 min; title, date)
+  - 1942-12-27 Leroy's Chemistry Set (30 min; date)
+  - 1944-02-06 Sleigh Ride (29 min; title)
+  - 1944-12-24 Twas the Night Before Christmas (30 min; title, date)
+  - 1944-12-31 Big New Year's Eve Party (30 min; title, date)
+  - 1945-12-23 Christmas Eve at Home (30 min; title, date)
+  - 1945-12-30 New Year's Eve at Home (30 min; title, date)
+  - 1946-12-18 Leroy Wants a Motor Scooter (30 min; date)
+  - 1946-12-25 Christmas Caroling at Gildersleeve's (30 min; title, date)
+  - 1947-01-01 Big New Year's Costume Ball (30 min; title, date)
+  - 1947-01-15 Jolly Boy's Sleigh Ride - Judge Hooker (news from 87-04-20) (31 min; title)
+  - 1947-01-15 Jolly Boy's Sleigh Ride - Judge Hooker (30 min; title)
+  - 1947-12-10 Christmas Shopping (30 min; title)
+  - 1947-12-24 Leroy's Christmas Dog (28 min; title, date)
+  - 1947-12-31 New Year's Eve Parties (30 min; title, date)
+  - 1948-12-01 Leroy's Holiday Job (30 min; title)
+  - 1948-12-08 Disappearing Christmas Presents (30 min; title)
+  - 1948-12-15 Christmas Shopping (30 min; title)
+  - 1948-12-22 Christmas Eve at Gildersleeve's (30 min; title, date)
+  - 1948-12-29 A Wedding Is Imminent (30 min; date)
+  - 1949-12-14 The Christmas Spirit (29 min; title)
+  - 1949-12-21 Marjorie and Bronco Are Engaged (30 min; date)
+  - 1949-12-28 Hayride (29 min; date)
+  - 1950-12-20 Christmas Show - A Present for Kathryn (30 min; title, date)
+  - 1950-12-27 Gildy-Bullard Double Date New Year's Eve (30 min; title, date)
+  - 1951-12-12 Leroy Selling Christmas Trees (30 min; title)
+  - 1951-12-19 Christmas Show (30 min; title, date)
+  - 1951-12-26 Opening Last Christmas Presents (60 min; title, date)
+  - 1952-12-24 Gildy and Leroy Alone for Christmas (30 min; title, date)
+  - 1952-12-31 New Year's Eve with Peavey (30 min; title, date)
+  - 1953-12-02 Gildy Earns Christmas Money Selling Insurance (30 min; title)
+  - 1953-12-16 Gildy and Hooker Feud at Christmas (30 min; title)
+  - 1953-12-23 Selling Trees for Needy Children's Party (29 min; date)
+  - 1953-12-30 New Year's Eve at Home with Leroy (30 min; title, date)
+- **The Jack Benny Program** (38 episodes in the run, 9 in the catalog): 3
+  - 1949-12-18 Guests Fletcher Markle and Jack Warner - Mary buys Jack a pencil sharpener for Christmas (29 min; title, date)
+  - 1949-12-25 Rochester is shocked by an electric alarm clock (29 min; date)
+  - 1950-01-01 JB 1950-01-01 Jack's broken New Years date - again (30 min; title, date)
+- **Our Miss Brooks** (193 episodes in the run, 8 in the catalog): 10
+  - 1949-12-18 Department Store Contest (30 min; date)
+  - 1949-12-25 The Magic Christmas Tree (29 min; title, date)
+  - 1950-01-01 Babysitting on New Year's Eve (30 min; title, date)
+  - 1950-12-24 The Magic Christmas Tree (30 min; title, date)
+  - 1950-12-31 Christmas Gift Returns (29 min; title, date)
+  - 1953-12-20 Christmas Gift Mix-Up (AFRS) (26 min; title, date)
+  - 1953-12-27 Miss Brooks Writes About a Hobo (26 min; date)
+  - 1955-12-18 Christmas Clothing Drive (Incomplete) (19 min; title, date)
+  - 1955-12-25 The Magic Christmas Tree (25 min; title, date)
+  - 1956-01-01 Winter Outing (20 min; date)
+- **The Phil Harris–Alice Faye Show** (253 episodes in the run, 8 in the catalog): 16
+  - no date Phil Harris 46-12-29 (014) New Year's Resolution (29 min; title)
+  - no date Phil Harris 47-12-21 (048) Annual Christmas Show (29 min; title)
+  - no date Phil Harris 48-12-19 (082) Hiring a Santa Claus (30 min; title)
+  - no date Phil Harris 48-12-26 (083) The Christmas Present (30 min; title)
+  - no date Phil Harris 49-12-18 (123) Getting a Christmas Tree in the Mountains (29 min; title)
+  - no date Phil Harris 49-12-25 (124) Annual Christmas Show (30 min; title)
+  - no date Phil Harris 50-12-17 (159) Buying Alice A Christmas Present (30 min; title)
+  - no date Phil Harris 50-12-24 (160) Annual Christmas Show With Andy Devine (30 min; title)
+  - no date Phil Harris 50-12-31 (161) Sponsor's New Year's Eve Party (30 min; title)
+  - no date Phil Harris 51-12-23 (195) Stolen Christmas Presents (30 min; title)
+  - no date Phil Harris 52-12-21 (229) Alice Volunteers to Play Santa Claus (30 min; title)
+  - no date Phil Harris 52-12-28 (230) New Year's Eve Party At The Harrises (30 min; title)
+  - no date Phil Harris 53-10-02 (258) A Day at Santa Anita (30 min; title)
+  - no date Phil Harris 53-12-25 (270) Hosting French Refugee Kids for Christmas (30 min; title)
+  - no date Phil Harris 54-01-01 (271) Phil Gives Up Smoking For the New Year (30 min; title)
+  - no date Phil Harris 54-01-08 (272) An English Dinner for a New Year (29 min; title)
+- **The Abbott and Costello Show** (168 episodes in the run, 7 in the catalog): 11
+  - 1943-11-18 Nylon Stockings with Lucille Ball (30 min; title)
+  - 1943-12-30 Abbott and Costello 43-12-30 The Lawyer with Bert Gordon (29 min; date)
+  - 1944-12-14 Abbott and Costello 44-12-14 Christmas Shopping for Lou's Girlfriend (29 min; title)
+  - 1944-12-21 Abbott and Costello 44-12-21 Christmas Party (30 min; title, date)
+  - 1945-12-20 Abbott and Costello 45-12-20 Lou's Christmas Party (30 min; title, date)
+  - 1945-12-27 Abbott and Costello 45-12-27 Costello's Beauty Shop (30 min; date)
+  - 1947-12-24 Abbott and Costello 47-12-24 Christmas Program (29 min; title, date)
+  - 1947-12-31 Abbott and Costello 47-12-31 New Year's Eve (28 min; title, date)
+  - 1948-12-18 Abbott And Costello Kids Show 48-12-18 Guest - Lillian Roth (29 min; date)
+  - 1948-12-23 Abbott and Costello 48-12-23 Sam Shovel - I'm All Yours in Buttons and Bows (29 min; date)
+  - 1948-12-30 Abbott and Costello 48-12-30 Sam Shovel - The Murder at the Radio Quiz Show (30 min; date)
+- **Father Knows Best** (156 episodes in the run, 7 in the catalog): 10
+  - 1948-12-20 Audition (31 min; date)
+  - 1949-12-29 New Year's Eve (30 min; title, date)
+  - 1950-12-21 A Hans Christian Andersen Christmas (30 min; title, date)
+  - 1950-12-28 Party Preparations (30 min; date)
+  - 1951-12-13 Planning a Christmas Party (29 min; title)
+  - 1952-12-18 The Kids Revolt (29 min; date)
+  - 1952-12-25 Shared Christmas Gifts (29 min; title, date)
+  - 1953-01-01 Southern Manners (29 min; date)
+  - 1953-12-24 An Old Fashioned Christmas (30 min; title, date)
+  - 1953-12-31 New Year's Sitter (30 min; title, date)
+
+## WPGE Story Hour: 60 LibriVox Christmas items
+
+- A Christmas Carol (3.2 h, 5 sections, 1347247 downloads)
+- Christmas Poetry and Hymn Collection (1.5 h, 40 sections, 1252456 downloads)
+- A Christmas Carol (2.7 h, 5 sections, 1173552 downloads)
+- Christmas Short Works Collection 2006 (3.4 h, 26 sections, 1007577 downloads)
+- Christmas Carol Collection 2006 (0.5 h, 12 sections, 651531 downloads)
+- A Christmas Carol (3.2 h, 5 sections, 502055 downloads)
+- A Christmas Carol (dramatic reading) (3.0 h, 5 sections, 496849 downloads)
+- Christmas Carol Collection 2009 (1.4 h, 30 sections, 494301 downloads)
+- A bunch of keys, where they were found and what they might have unlocked - A Christmas book (7.4 h, 18 sections, 428144 downloads)
+- The Dead (1.5 h, 3 sections, 371257 downloads)
+- Christmas Short Works Collection 2022 (7.5 h, 34 sections, 359023 downloads)
+- When Christmas Comes (0.3 h, 9 sections, 289621 downloads)
+- Christmas Carol Collection 2018 (1.2 h, 23 sections, 278086 downloads)
+- Wigilja Bożego Narodzenia (2.3 h, 6 sections, 275677 downloads)
+- Christmas, A Story (4.0 h, 13 sections, 268444 downloads)
+- The Gift of the Magi (0.2 h, 1 sections, 253729 downloads)
+- Old Christmas, by Washington Irving (1.9 h, 5 sections, 245190 downloads)
+- To The Next Christmas (0.6 h, 11 sections, 225417 downloads)
+- 'Twas the Night Before Christmas, by Clement C. Moore (0.5 h, 9 sections, 217332 downloads)
+- The Cricket on the Hearth (3.9 h, 8 sections, 213944 downloads)
+- Davy and the Goblin (3.2 h, 14 sections, 191672 downloads)
+- Christmas Outside Of Eden (1.1 h, 2 sections, 174611 downloads)
+- Ben Pepper (8.9 h, 29 sections, 174605 downloads)
+- La Bohème (1.6 h, 5 sections, 174317 downloads)
+- A Christmas Miscellany 2020 (4.0 h, 9 sections, 168506 downloads)
+- Christmas Short Works Collection 2021 (7.9 h, 27 sections, 166887 downloads)
+- Christmas Eve, and other Poems (0.8 h, 17 sections, 163486 downloads)
+- Christmas Short Works Collection 2020 (7.6 h, 36 sections, 160960 downloads)
+- A Christmas Carol (3.5 h, 5 sections, 160740 downloads)
+- Christmas Carol Collection 2020 (1.1 h, 23 sections, 157046 downloads)
+- The Children's Book of Christmas Stories (7.7 h, 35 sections, 155455 downloads)
+- Christmas With Lucy Maud Montgomery: A Selection Of Stories (5.5 h, 23 sections, 148031 downloads)
+- A Christmas Carol (Version 11) (3.3 h, 5 sections, 136165 downloads)
+- An Easter Lily (1.2 h, 5 sections, 128554 downloads)
+- A Christmas Carol (version 6) (3.1 h, 5 sections, 128541 downloads)
+- The Little Colonel's Christmas Vacation (7.8 h, 16 sections, 127811 downloads)
+- Christmas at Thompson Hall (1.8 h, 5 sections, 121578 downloads)
+- Yes, Virginia, There Is A Santa Claus (0.5 h, 8 sections, 120152 downloads)
+- The Christmas Angel (1.9 h, 5 sections, 112341 downloads)
+- Christmas Short Works Collection 2023 (7.2 h, 32 sections, 111260 downloads)
+- Святочные рассказы (4.9 h, 15 sections, 109226 downloads)
+- Christmas Bells (0.3 h, 9 sections, 107701 downloads)
+- No Thoroughfare (5.9 h, 13 sections, 106374 downloads)
+- Christmas Carol Collection 2010 (0.7 h, 16 sections, 104609 downloads)
+- Peace On Earth, Good-Will To Dogs (1.9 h, 3 sections, 104553 downloads)
+- A Christmas Miscellany 2019 (9.1 h, 15 sections, 103051 downloads)
+- Christmas Short Works Collection 2007 (5.5 h, 30 sections, 95047 downloads)
+- A Christmas Miscellany 2021 (2.9 h, 9 sections, 94882 downloads)
+- Christmas Short Works Collection 2017 (4.3 h, 30 sections, 94046 downloads)
+- Christmas Carol Collection 2011 (1.1 h, 25 sections, 89119 downloads)
+- Святочные рассказы, том 2 (7.1 h, 18 sections, 84634 downloads)
+- Harper's Young People, Vol. 01, Issue 07, Dec. 16, 1879 (1.3 h, 9 sections, 84052 downloads)
+- Christie's Christmas (7.7 h, 22 sections, 83562 downloads)
+- Short Stories (9.4 h, 15 sections, 81897 downloads)
+- Christmas Conversion (0.4 h, 11 sections, 81032 downloads)
+- Over The Plum Pudding (4.5 h, 13 sections, 80006 downloads)
+- The Christmas Book (1.9 h, 17 sections, 79293 downloads)
+- Christmas Short Works Collection 2024 (7.2 h, 40 sections, 78271 downloads)
+- Little Dramas for Primary Grades (1.9 h, 37 sections, 76485 downloads)
+- A Christmas Miscellany 2022 (2.3 h, 7 sections, 76419 downloads)
+
+## WGPN The Gramophone: 368 Christmas 78s issued 1925 or earlier
+
+- 1919 Christmas Bells — Robert Gayler
+- 1922 Voices of Christmas Past - 1898 to 1922 — Dawn of Sound - Vintage Audio on the Net
+- 1906 Christmas Morning at Flannigan's — Steve Porter with Columbia Quartet
+- 1912 Silent Night — Elizabeth Spencer, Harry Anthony and James F. Harrison
+- 1904 Hail Smiling Morn (Christmas Carol) — Edison Quartette
+- 1922 Santa Claus Hides In Your Phonograph — Harry E. Humphrey
+- 1910 Weihnachtslieder-Potpourri (Christmas Carol Medley) — Nebe-Quartett
+- 1923 MUSIC FOR CHRISTMAS — The St. Joseph's Convent Choir
+- 1916 Christmas Eve — Robert Gayler
+- 1917 Christmas, Christmas, Blessed, Blessed Day — ['Metropolitan Quartette', 'John H. Densmore']
+- 1896 Sale of toys, dolls and so forth on Christmas Eve Night — W.O. Beckenbaugh
+- 1914 O Holy Night — Adolphe Adam
+- 1917 Christmas Memories (A Fantasie on well-known Christmas Hymns) — Robert Gayler
+- 1915 Der Tannenbaum (The Christmas Tree) — ['Alma Gluck', 'Paul Reimers', 'Volkslied']
+- 1922 Christmas Bells — ['Betsy Lane Shephard', 'S. Liddle']
+- 1924 Der Tannenbaum (The Christmas Tree) — Ernestine Schumann-Heink
+- 1920 Christmas Bells — ROBERT GAYLEE
+- 1920 Christmas Chimes — Chris Chapman
+- 1911 Stille Nacht, heilige Nacht (Silent Night, Holy Night) — ['Ernestine Schumann-Heink', 'Victor Orchestra', 'Gruber']
+- 1913 Christmas Symphony — ["Uncle Fritz and the Children's Orchestra", 'F. X. Chwatal']
+- 1915 Der Tannenbaum (The Christmas Tree) — ['Alma Gluck', 'Paul Reimers', 'Volkslied']
+- 1922 Silent Night, Holy Night — ['Hackel Berge Trio', 'Franz Gruber']
+- 1910 Christmas Bells — Salnow and Shutt
+- 1922 O! COME ALL YE FAITHFUL — None
+- 1923 Christmas Eve at Grandma's — Peerless Male Quartet
+- 1920 Christmas Bells — Robert Gayler
+- 1908 Hark! The Herald Angels Sing — None
+- 1923 The Night Before Christmas - Part 1; The Night Before Christmas - Part 2 — ['Van Vollenhoven', 'Lewis James', 'Moore']
+- 1916 Cantique de Noël (Holy Night) — ['Enrico Caruso', 'Adolphe Adam']
+- 1922 Christmas Eve At Grandma's — ['Holy Trinity Male Quartette', 'Franz Gruber']
+- 1922 Holy Night — ['Hackel Berge Trio', 'Adams']
+- 1922 Silent Night - Hark! The Herald Angels Sing — Aeolian Mixed Quartet
+- 1912 "Silent Night" — Franz Gruber
+- 1918 CHRISTMAS CHIMES — ['YULETIDE ORCHESTRA', 'Vandersloot']
+- 1917 God Rest Ye Merry, Gentlemen — The Carol Singers
+- 1920 How Santa Claus Distributes His Toys — ['Gilbert Gerard and Russell Hunting', 'Gerard', 'Hunting']
+- 1918 Christmas Bells are Ringing — ['Metropolitan Quartet', 'T. Edwin Solly']
+- 1908 Holy Night (Cartique de Noël) (Christmas Song) — ['Evan Williams', 'Adolphe Adam', 'Louis Heine']
+- 1919 Oh Holy Night — ['Charles Hilton and Harmony Quartet', 'Adam']
+- 1910 Christmas Bells — Salnow and Shutt
+- 1924 Adeste Fideles (Oh Come, All Ye Faithful) — ['Choir of Monsignor Rella Perpetual Maestro of the Sistine Chapel Choir of the Vatican, Rome', 'Portugal']
+- 1922 O Christmas Tree (O Tannebaum) — ['Taylor Trio', 'Anschütz']
+- 1911 Adeste Fideles — Adolph Mides
+- 1920 How Santa Claus Makes His Toys — ['Gilbert Gerard and Russell Hunting', 'Gerard', 'Hunting']
+- 1922 Adeste Fideles (O Come, All Ye Faithful) — ['Strand Male Quartette', 'J. Reading']
+- 1923 CHRISTMAS EVE AT GRANDMA'S — HOLY TRINITY MALE QUARTETTE
+- 1913 AROUND THE CHRISTMAS TREE — Standard Orchestra
+- 1917 Old Jim's Christmas Hymn — ['Edward Allen', 'W. B. Gray']
+- 1922 It Came Upon the Midnight Clear — ['Aeolian Mixed Quartet', 'H. S. Willis']
+- 1915 Adeste Fideles (Oh, Come, All Ye Faithful) — ['John McCormack', 'Marcas Portugal']
+- 1923 SILENT NIGHT — The St. Joseph's Convent Choir
+- 1916 Cantique de Noël (Holy Night) — ['Enrico Caruso', 'Adolphe Adam']
+- 1924 SANTA CLAUS PROVES THERE IS A SANTA CLAUS — ['ERNEST HARE', 'Arthur A. Penn']
+- 1922 RING OUT CHRISTMAS BELLS — ["COLIN O'MORE", 'DAVID STEVENS']
+- 1915 Adeste Fideles (Oh, Come, All Ye Faithful) — ['John McCormack', 'Marcas Portugal']
+- 1911 Stille Nacht, heilige Nacht (Silent Night, Holy Night) — ['Ernestine Schumann-Heink', 'Victor Orchestra', 'Gruber']
+- 1919 Silent Night, Hallowed Night — ['Charles Hilton', 'Gruber']
+- 1923 JOY TO THE WORLD — The St. Joseph's Convent Choir
+- 1917 Silent Night, Holy Night — ['Alma Gluck', 'Paul Reimers', 'Franz Gruber']
+- 1916 Joy to the World — The Carol Singers
+- 1923 Adeste Fideles — Basilica-Chor, Regens chori: Pius KALT
+- 1917 Joy To The World, Our Lord Is Born To-day — ['Metropolitan Quartet', 'I. H. Meredith']
+- 1906 Noël (Christmas Song) — ['Pol Plançon', 'Victor Orchestra', 'Adolphe Adam']
+- 1911 Stille Nacht, heilige Nacht (Silent night) — ['Ernestine Schumann-Heink', 'Gruber']
+- 1908 Ring the Bells for Christmas Morn — Harmony Mixed Quartette
+- 1920 CHRISTMAS HYMNS — ['CROXTON TRIO', 'Barbour', 'Burr', 'Croxton', 'Hager']
+- 1919 O Holy Night — ['Frieda Hempel', 'Adolph Adam']
+- 1921 Santa Claus Hides In Your Phonograph — ['Harry E. Humphrey', 'Arthur A. Penn']
+- 1919 Adeste Fideles (Come, All Ye Faithful) — ['Shannon Four', 'J. Reading']
+- 1911 Stille Nacht, heilige Nacht (Silent Night, Holy Night) — ['Ernestine Schumann-Heink', 'Gruber']
+- 1921 O HOLY NIGHT-CHRISTMAS SONG — ['FRIEDA HEMPEL', 'Adolphe Adams']
+- 1911 Adeste Fideles — Adolph Miles
+- 1924 A Talk With Santa Claus — ['Ernest Hare and Company', 'Harry B. Smith']
+- 1907 Hark! The Herald Angels Sing — Henry Burr (Mendelssohn)
+- 1916 The First Nowell — The Carol Singers
+- 1920 God Rest Ye, Merrie Gentlemen — ['Shannon Four', 'Traditional Melody']
+- 1922 Holy Night! Peaceful Night — ['Strand Male Quartette', 'Franz Gruber']
+- 1922 Oh Come, All Ye Faithful (Adeste Fideles) — ['Ernestine Schumann-Heink', 'Marcos Portugal']
+- 1914 Holy Night — ['Evan Williams', 'Louis Heine', 'Adolphe Adam']
+- 1913 Christmas Gems — ['The Black Diamonds Band', 'Mr. Eli Hudson', 'PARTRIDGE']
+
+## WNOT Nocturne: 0 Christmas files in its Musopen items
+
+
+## KFRF Free Form (public-domain netlabels): 10 items
+
+- xmarx - The Last Christmas tape [hr035] — xmarx (http://creativecommons.org/licenses/publicdomain/)
+- Fitted Kitchens Of The Living Damned - No.3 (Winter 2000) — Irish Metal Archive (http://creativecommons.org/publicdomain/mark/1.0/)
+- High Speed Death - No.2 (December 1990) — Irish Metal Archive (http://creativecommons.org/publicdomain/mark/1.0/)
+- High Speed Death / Skeletal Dance - No.4 (December 1991) — Irish Metal Archive (http://creativecommons.org/publicdomain/mark/1.0/)
+- Fitted Kitchens Of The Living Damned - No.1 (Winter 1998) — Irish Metal Archive (http://creativecommons.org/publicdomain/mark/1.0/)
+- [GT584] Steam flow - Winter Night — Mad God (http://creativecommons.org/publicdomain/zero/1.0/)
+- The Winter, 2012 — the Maravines (http://creativecommons.org/publicdomain/mark/1.0/)
+- Prospector, Late Winter 2015 — the Maravines (http://creativecommons.org/publicdomain/mark/1.0/)
+- Xmas Sessions 2012 — Stikleader (http://creativecommons.org/publicdomain/zero/1.0/)
+- Thomas Park- Rest For The Lion Rest For The Gazelle Christmas Version [treetrunk 811] — Thomas Park (https://creativecommons.org/publicdomain/mark/1.0/)
+
+## KTPA The Taper's Section: 190 shows on 24, 25 or 31 Dec, from 11 bands
+
+- 1981-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1981-12-31
+- 1972-12-31 Grateful Dead Live at Winterland Arena on 1972-12-31
+- 1971-12-31 Grateful Dead Live at Winterland Arena on 1971-12-31
+- 1978-12-31 Grateful Dead Live at Winterland Arena on 1978-12-31
+- 1990-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1990-12-31
+- 1979-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1979-12-31
+- 1976-12-31 Grateful Dead Live at Cow Palace on 1976-12-31
+- 1969-12-31 Grateful Dead Live at Boston Tea Party on 1969-12-31
+- 1989-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1989-12-31
+- 1984-12-31 Grateful Dead Live at San Francisco Civic Auditorium on 1984-12-31
+- 1977-12-31 Grateful Dead Live at Winterland Arena on 1977-12-31
+- 1969-12-31 Grateful Dead Live at AoxomoxoA Outtakes on 1969-12-31
+- 1987-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1987-12-31
+- 1968-12-31 Grateful Dead Live at Unknown or Various on 1968-12-31
+- 1980-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1980-12-31
+- 1978-12-31 Grateful Dead Live at Winterland Arena on 1978-12-31
+- 1988-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1988-12-31
+- 1969-12-31 Grateful Dead Live at Boston Tea Party on 1969-12-31
+- 1982-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1982-12-31
+- 1977-12-31 Grateful Dead Live at Winterland Arena on 1977-12-31
+- 1986-12-31 Grateful Dead Live at Henry J. Kaiser Convention Center on 1986-12-31
+- 1970-12-31 Grateful Dead Live at Winterland Arena on 1970-12-31
+- 1982-12-31 Grateful Dead Live at Oakland Auditorium on 1982-12-31
+- 1980-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1980-12-31
+- 1976-12-31 Grateful Dead Live at Cow Palace on 1976-12-31
+- 1985-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1985-12-31
+- 1985-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1985-12-31
+- 1969-12-31 Grateful Dead Live at Home Recordings on 1969-12-31
+- 1991-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1991-12-31
+- 1983-12-31 Grateful Dead Live at San Francisco Civic Auditorium on 1983-12-31
+- 1984-12-31 Grateful Dead Live at San Francisco Civic Center on 1984-12-31
+- 1989-12-31 Grateful Dead Live at Oakland Coliseum Arena on 1989-12-31
+- 1987-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1987-12-31
+- 1972-12-31 Grateful Dead Live at Winterland Arena on 1972-12-31
+- 1978-12-31 Grateful Dead Live at Winterland Arena on 1978-12-31
+- 1988-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1988-12-31
+- 1983-12-31 Grateful Dead Live at Civic Auditorium on 1983-12-31
+- 1983-12-31 Grateful Dead Live at San Francisco Civic Auditorium on 1983-12-31
+- 1976-12-31 Grateful Dead Live at Cow Palace on 1976-12-31
+- 1989-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1989-12-31
+- 1979-12-31 Grateful Dead Live at Oakland Auditorium on 1979-12-31
+- 1971-12-31 Grateful Dead Live at Winterland Arena on 1971-12-31
+- 1987-12-31 Grateful Dead Live at Oakland Coliseum Arena on 1987-12-31
+- 1988-12-31 Grateful Dead Live at Oakland Coliseum Arena on 1988-12-31
+- 1979-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1979-12-31
+- 1978-12-31 Grateful Dead Live at Winterland Arena on 1978-12-31
+- 1980-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1980-12-31
+- 1983-12-31 Grateful Dead Live at San Francisco Civic Auditorium on 1983-12-31
+- 1981-12-31 Grateful Dead Live at Oakland Auditorium on 1981-12-31
+- 1990-12-31 Grateful Dead Live at Coliseum Arena on 1990-12-31
+- 1984-12-31 Grateful Dead Live at San Francisco Civic Auditorium on 1984-12-31
+- 1972-12-31 Grateful Dead Live at Winterland Arena on 1972-12-31
+- 1976-12-31 Grateful Dead Live at Cow Palace on 1976-12-31
+- 1985-12-31 Grateful Dead Live at Oakland Coliseum on 1985-12-31
+- 1970-12-31 Grateful Dead Live at Winterland Arena on 1970-12-31
+- 1977-12-31 Grateful Dead Live at Winterland Arena on 1977-12-31
+- 1979-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1979-12-31
+- 1969-12-31 Grateful Dead Live at Boston Tea Party on 1969-12-31
+- 1991-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum Stadium on 1991-12-31
+- 1985-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1985-12-31
+
+## WJBX The Jukebox: 73 Christmas sides
+
+By year: 1901 4, 1904 7, 1905 1, 1907 2, 1908 1, 1909 1, 1910 3, 1911 2, 1912 7, 1913 7, 1914 5, 1915 2, 1916 7, 1917 9, 1918 6, 1919 1, 1921 2, 1922 3, 1923 2, 1925 1
+
