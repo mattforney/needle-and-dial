@@ -1,23 +1,6 @@
 {
- "note": "What 6925 holds back, and what Matt has cleared. His rule (2 Dec): offensive content airs, for authenticity, under the warning on the About page; anything held is decided case by case once he has listened. Screened recordings are listed by a hash of their name (research/numbers/curate.py).",
- "stations": {
-  "Peepee Vagina Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "Pepee Vagina Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "PPVR": "sexual name: held until Matt listens (case by case, 2 Dec): Peepee Vagina Radio's initials",
-  "Big Boobs Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "Ballsmacker Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "Ball Smacker Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "Ballsmaker Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "WDOG then Ballsmacker Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "Big Johnson Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "BIG Johnson Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "Big Johnson Radio via UNID": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "KTIT": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "WBNY Sex Show": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "Chocolate Covered Goat Balls (Zeke)": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "Pee Pee Vagina Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
-  "WANK": "sexual name: held until Matt listens (case by case, 2 Dec)"
- },
+ "note": "What 6925 holds back, and what Matt has cleared. His rule (2 Dec): offensive content airs, for authenticity, under the warning on the About page; anything held is decided case by case once he has listened. Recordings the private screen flags are listed by a hash of their name (research/numbers/curate.py); one he clears is listed under \"cleared\" by that hash.",
+ "stations": {},
  "cleared": {
   "Bust A Nut Radio": "Matt listened, 2 Dec: a parody of the old Bud Light salute ads, then music; nothing offensive but the name",
   "Voice of the Sons of Liberty": "Matt, 2 Dec: Christian conservative talk",
@@ -26,9 +9,24 @@
   "WBPR Black Panther Radio": "Matt, 2 Dec: what it says on the label",
   "Alex Jones": "Matt, 2 Dec: a pirate relay of Alex Jones",
   "United Patriot Militia Bingo": "Matt, 2 Dec: a parody of militia broadcasting",
-  "United Militia Patriot Bingo": "Matt, 2 Dec: a parody of militia broadcasting"
+  "United Militia Patriot Bingo": "Matt, 2 Dec: a parody of militia broadcasting",
+  "Peepee Vagina Radio": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "Pepee Vagina Radio": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "PPVR": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name (Peepee Vagina Radio's initials)",
+  "Big Boobs Radio": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "Ballsmacker Radio": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "Ball Smacker Radio": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "Ballsmaker Radio": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "WDOG then Ballsmacker Radio": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "Big Johnson Radio": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "BIG Johnson Radio": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "Big Johnson Radio via UNID": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "KTIT": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "WBNY Sex Show": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "Chocolate Covered Goat Balls (Zeke)": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "Pee Pee Vagina Radio": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "WANK": "Matt listened, 2 Dec: like Bust A Nut Radio, nothing offensive but the name",
+  "CanklecatsShortwavePirateRadioCollection#78c91679776e": "Matt listened, 2 Dec: screened for a slur in its name, which is the only offensive thing in it"
  },
- "files": {
-  "CanklecatsShortwavePirateRadioCollection#78c91679776e": "screened: a slur in its name; held until Matt listens"
- }
+ "files": {}
 }

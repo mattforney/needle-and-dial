@@ -368,7 +368,8 @@ def main():
         if r['metadata'].get('uploader') == 'm_a_todd@comcast.net':
             names = [re.sub(r'(?i)^pr?ir?ate radio:?\s*', '', x) for x in names]
         if ident in RAGNAR: names = [x for x in [f.get('title'), f['name']] if x]
-        score = lambda a: sum(1 for k in ('khz', 'date', 'utc', 'mode') if a.get(k)) + (0.5 if a.get('st') else 0)
+        # a name that identifies the station beats one that calls it unidentified (a listener's later rename: Unid_... to Turtlehead-Radio_...)
+        score = lambda a: sum(1 for k in ('khz', 'date', 'utc', 'mode') if a.get(k)) + (0.5 if a.get('st') and not re.match(r'(?i)unid', a['st']) else 0)
         name = max(names, key=lambda x: score(parse(x)))
         if ident in NASP:
             base = re.sub(r'(\.mp3)+$', '', f['name'], flags=re.I)

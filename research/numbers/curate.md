@@ -1,8 +1,8 @@
 # 6925: the library
 
-## North American pirates, off the air: 3142 recordings, 2615 hours, 1121 Archive items
+## North American pirates, off the air: 3194 recordings, 2653 hours, 1138 Archive items
 
-908 stations. Most: Wolverine Radio 180 · Unidentified pirate 91 · B Side Radio 84 · Radio Free Whatever 69 · Sycko Radio 61 · Captain Morgan Shortwave 56 · Thunder Chicken Radio 56 · Outhouse Radio 51 · 77LJS 51 · WEAK Radio 51 · Undercover Radio 49 · Radio GA GA 49 · Red Mercury Labs 47 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 36 · Sternradio 34 · Renegade Radio 31 · Yeah Man Radio 30 · Two Dog Radio 29 · Radio Ronin Shortwave 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WTCR 23 · Northwoods Radio 21 · MAC 20 · WHYP 19 · Mix Radio International 19 · WBNY 17 · Turtle Head Radio 17 · Liquid Radio 16 · Pirate Radio Boston 15 · KAOS 15 · ION Radio 15 · WMPR 14 · Radio Mushroom 14 · WPOD 14 · Thinking Man Radio 14 · KIPM 13
+922 stations. Most: Wolverine Radio 180 · Unidentified pirate 91 · B Side Radio 84 · Radio Free Whatever 69 · Sycko Radio 61 · Captain Morgan Shortwave 56 · Thunder Chicken Radio 56 · Outhouse Radio 51 · 77LJS 51 · WEAK Radio 51 · Undercover Radio 49 · Radio GA GA 49 · Red Mercury Labs 47 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 36 · Sternradio 34 · Renegade Radio 31 · Yeah Man Radio 30 · Two Dog Radio 29 · Radio Ronin Shortwave 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WTCR 23 · Northwoods Radio 21 · MAC 20 · Peepee Vagina Radio 20 · WHYP 19 · Mix Radio International 19 · WBNY 17 · Turtle Head Radio 17 · Liquid Radio 16 · Pirate Radio Boston 15 · KAOS 15 · Ballsmacker Radio 15 · ION Radio 15 · WMPR 14 · Radio Mushroom 14 · WPOD 14
 
 ## Studio tapes (Sealord): 130 recordings, 96 hours, 1 Archive items
 
@@ -736,7 +736,7 @@
 - Radio Caroline — 1965 · Tony Blackburn (48 min) `tony-blackburn-1965-radio-caroline-uk`
 - Radio Caroline — 1965 · TONY BLACKBURN 60s (54 min) `tony-blackburn-1965-radio-caroline-uk`
 
-## Christmas shows, for the holiday: 66 recordings, 56 hours
+## Christmas shows, for the holiday: 67 recordings, 56 hours
 
 - Iron Man Radio — 6925 kHz USB · 24 Dec 2006 (30 min) `2006OffAirPirates`
 - Radio Free Euphoria — 22 Dec 2010 (25 min) `2010OffAirPirateRecordings`
@@ -784,6 +784,7 @@
 - Unidentified pirate — 6925 kHz USB · 24 Dec 2023, 21:22 UTC (34 min) `unid-6925-usb-2122.32-utc-24-dec-2023-w-3-hfu`
 - Unidentified Santa — 6955 kHz USB · 24 Dec 2022, 20:06 UTC (26 min) `unid-santa-6955-usb-2006-utc-24-dec-2022`
 - Voice of Christmas — 6935 kHz AM · 26 Dec 2023, 00:04 UTC (34 min) `voice-of-christmas-6935-am-0004-02-utc-26-dec-2023-w-3-hfu`
+- WANK — 4030 kHz USB · 24 Dec 2022, 00:14 UTC (28 min) `wank-4030-usb-0014-utc-24-dec-2022`
 - WDJT — 6940 kHz USB · 25 Dec 2024, 05:00 UTC (44 min) `wdjt-6940-usb-0459.59-utc-25-dec-2024-thetis`
 - WFDR — 6920 kHz USB · 24 Dec 2024, 23:00 UTC (21 min) `wfdr-6920-usb-2300.03-utc-24-dec-2024-k-3-fef`
 - Wolverine Radio — 4015 kHz USB · 25 Dec 2023, 01:02 UTC (46 min) `wolverine-radio-4015-usb-0102.53-utc-25-dec-2023-k-1-vl`
@@ -1597,62 +1598,6 @@
 - 05-john-peel-show-radio-london-11-08-67 | #05 John Peel Show Radio London 11 08 67.mp3 | Radio London | 1967-08-11
 - 06.4-london-final-perfumed-garden-14-08-67-part-4 | #06.4 London Final Perfumed Garden 14 08 67 Part 4.mp3 | Radio London | 1967-08-14
 - 390-27-06-1967-2057-2201-david-sinclair-serenade | 390 - 27-06-1967 - 2057-2201 - David Sinclair - Serenade.mp3 | Radio 390 | 1967-06-27
-
-## Not used: held (53)
-
-- ShortwavePirateRadioCont | BigBoobsRadio6924_9Am2356z-0020z02-17_18-12.mp3 | Big Boobs Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 24
-- ShortwavePirateRadioCont | BigBoobsRadio6925Am-usb0136z-0159z03-06-12.mp3 | Big Boobs Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 24
-- ShortwavePirateRadioCont | BigBoobsRadio6925Am-usb0212z-0236z08-04-13.mp3 | Big Boobs Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 24
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0127z-0235z07-15-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 68
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0211z-0246z07-30-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 36
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0229z-0246z04-20-12.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 17
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0237z-0301z08-06-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 24
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0317z-0348z07-21-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 32
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0400z-0418z07-18-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 18
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0442z-0504z08-06-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 22
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0514z-0530z07-21-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 16
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0557z-0635z07-12-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 38
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0632z-0712z07-22-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 39
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0807z-0839z07-12-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 31
-- ShortwavePirateRadioCont | PepeeVaginaRadio6925Usb0358z-0417z07-20-12.mp3 | Pepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 19
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ball Smacker Radio 6960 AM 0244z-0354z 12-16-23.mp3 | Ball Smacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 71
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | BallSmacker Radio 6960 AM 0311z-0344z 02-10-24.mp3 | Ball Smacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 33
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ballsmacker Radio 6960 AM 0103z-0150z 06-26-22.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 47
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ballsmacker Radio 6960 AM 0305z-0338z 11-11-23.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 34
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ballsmaker Radio 6960 LSB 0207z-0242z 09-11-22.mp3 | Ballsmaker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 35
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Chocolate Covered Goat Balls (Zeke) 6933 USB 2351z-0010z 04-01-21.mp3 | Chocolate Covered Goat Balls (Zeke) | sexual name: held until Matt listens (case by case, 2 Dec) | 20
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0107z-0132z10-12-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 25
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0113z-0147z10-06-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 34
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0121z-0158z09-16-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 37
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0234z-0255z09-24-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 21
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0237z-0324z10-14-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 47
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0341z-0357z10-13-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 16
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0359z-0439z09-14-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 41
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0403z-0502z06-12-14.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 59
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6930Usb0327z-035409-29-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 27
-- 2010OffAirPirateRecordings | 03111KTIT.mp3 | KTIT | sexual name: held until Matt listens (case by case, 2 Dec) | 76
-- Pirate_Radio_Recordings_2007 | WBNY022107.mp3 | WBNY Sex Show | sexual name: held until Matt listens (case by case, 2 Dec) | 26
-- naspv3 | BIG JOHNSON  RADIO #1-1995.mp3 | BIG Johnson Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 45
-- CanklecatsShortwavePirateRadioCollection | Pee-Pee-Vagina-Radio_6925USB_4-20-12_0230z.mp3 | Pee Pee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 17
-- CanklecatsShortwavePirateRadioCollection | CanklecatsShortwavePirateRadioCollection#78c91679776e | (screened) | screened: a slur in its name; held until Matt listens | 67
-- ballsmacker-radio-3480-am-0155-utc-7-nov-2020 | Ballsmacker Radio 3480 AM 0155 UTC 7 NOV 2020.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 90
-- ballsmacker-radio-4030-am-0058-utc-6-nov-2021 | Ballsmacker Radio 4030 AM 0058 UTC 6 NOV 2021.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 99
-- ballsmacker-radio-4030-am-0100-utc-30-oct-2021 | Ballsmacker Radio 4030 AM 0100 UTC 30 Oct 2021.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 72
-- ballsmacker-radio-6960-4030-am-0250.39-utc-25-feb-2023 | Ballsmacker Radio 6960 & 4030 AM 0250.39 UTC 25 FEB 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 52
-- ballsmacker-radio-6960-am-0102.07-utc-25-mar-2023 | Ballsmacker Radio 6960 AM 0102.07 UTC 25 MAR 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 30
-- ballsmacker-radio-6960-am-0107.08-utc-22-jul-2023 | Ballsmacker Radio 6960 AM 0107.08 UTC 22 JUL 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 108
-- ballsmacker-radio-6960-am-0121-utc-31-oct-2020 | Ballsmacker Radio 6960 AM 0121 UTC 31 OCT 2020.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 74
-- ballsmacker-radio-6960-am-0128.17-utc-18-mar-2023 | Ballsmacker Radio 6960 AM 0128.17 UTC 18 MAR 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 55
-- ballsmacker-radio-6960-am-0144.46-utc-22-apr-2023 | Ballsmacker Radio 6960 AM 0144.46 UTC 22 APR 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 56
-- ballsmacker-radio-6960-am-0153.08-utc-23-sep-2023 | Ballsmacker Radio 6960 AM 0153.08 UTC 23 SEP 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 49
-- ballsmacker-radio-6960-am-0200-utc-2-mar-2024 | Ballsmacker Radio 6960 AM 0200 UTC 2 MAR 2024.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 108
-- ballsmacker-radio-6960-am-0201-utc-13-jan-2024 | Ballsmacker Radio 6960 AM 0201 UTC 13 JAN 2024.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 72
-- ballsmacker-radiuo-6960-am-0208.13-utc-13-may-2023 | Ballsmacker Radiuo 6960 AM 0208.13 UTC 13 MAY 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 45
-- big-johnson-radio-via-unid-6950-am-2226.51-utc-19-feb-2023 | Big Johnson Radio via UNID 6950 AM 2226.51 UTC 19 FEB 2023.mp3 | Big Johnson Radio via UNID | sexual name: held until Matt listens (case by case, 2 Dec) | 19
-- wank-4030-usb-0014-utc-24-dec-2022 | WANK 4030 USB 0014 UTC 24 DEC 2022.mp3 | WANK | sexual name: held until Matt listens (case by case, 2 Dec) | 28
-- wank-6925-usb-0106.57-utc-26-jun-2023 | WANK 6925 USB 0106.57 UTC 26 JUN 2023.mp3 | WANK | sexual name: held until Matt listens (case by case, 2 Dec) | 41
-- wank-6925-usb-0208-utc-20-feb-2024 | WANK 6925 USB 0208 UTC 20 FEB 2024.mp3 | WANK | sexual name: held until Matt listens (case by case, 2 Dec) | 16
-- wdog-then-ballsmacker-radio-6960-am-2332.44-utc-3-nov-2023-k-3-fef | WDOG then Ballsmacker Radio 6960 AM 2332.44 UTC 3 NOV 2023 (K3FEF).mp3 | WDOG then Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 109
 
 ## Not used: not shortwave (104)
 
