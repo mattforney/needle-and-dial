@@ -1,0 +1,15 @@
+{
+ "note": "The Jukebox's draft lines, for the voice audition (tools/voices/audition.py --lines). Once the voice and the lines are approved they move to scripts.txt. sweeper-5 is a sample of a line for each year the station plays (it plays a year a week).",
+ "station": {"key": "jukebox", "band": "AM", "f": "1170", "call": "WJBX", "name": "The Jukebox", "fmt": "Records from 1900 to 1924, a year a week", "say": "WJBX Camden. The Jukebox, eleven seventy.", "city": "Camden"},
+ "lines": [
+  {"id": "legal-1", "kind": "legal", "text": "WJBX Camden. The Jukebox, eleven seventy."},
+  {"id": "legal-2", "kind": "legal", "text": "The Jukebox, eleven seventy. WJBX Camden."},
+  {"id": "legal-3", "kind": "legal", "text": "This is WJBX Camden, The Jukebox, eleven seventy. Records from the century's first quarter, a year at a time."},
+  {"id": "sweeper-1", "kind": "sweeper", "text": "Wind it up and drop the needle. The Jukebox, eleven seventy."},
+  {"id": "sweeper-2", "kind": "sweeper", "text": "The century's first records, a year a week. The Jukebox, eleven seventy."},
+  {"id": "sweeper-3", "kind": "sweeper", "text": "Brand new at the record shop, a hundred years ago. The Jukebox, eleven seventy."},
+  {"id": "sweeper-4", "kind": "sweeper", "text": "Straight from the recording horn. The Jukebox, eleven seventy."},
+  {"id": "sweeper-5", "kind": "sweeper", "text": "This week on the Jukebox, eleven seventy: nineteen sixteen."},
+  {"id": "intro", "kind": "intro", "text": "Here's Nora Bayes, with Over There, from nineteen seventeen."}
+ ]
+}

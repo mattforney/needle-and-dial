@@ -1,0 +1,86 @@
+# The Jukebox's record details: runs research/jukebox/details.py on GitHub's servers, which can reach the Library
+# of Congress and the Archive: the Library's collection for who performs on each side (one machine, paging
+# politely), each Archive item's MP3 and length (six machines), then one file, research/jukebox/details.json.gz,
+# committed back to the jukebox branch.
+name: Jukebox details
+
+on:
+  push:
+    branches: [jukebox]
+    paths: [research/jukebox/details.py, .github/workflows/jukebox-details.yml]
+  workflow_dispatch:
+    inputs:
+      archive_run:
+        description: An earlier run whose Archive part to use instead of reading the Archive again (its run id)
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jukebox-details
+  cancel-in-progress: false
+
+jobs:
+  loc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - run: python3 research/jukebox/details.py loc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jukebox-loc
+          path: research/jukebox/loc.json.gz
+
+  archive:
+    if: ${{ !inputs.archive_run }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - run: python3 research/jukebox/details.py archive --shard ${{ matrix.shard }}/6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jukebox-archive-${{ matrix.shard }}
+          path: research/jukebox/archive-${{ matrix.shard }}.json
+
+  collect:
+    needs: [loc, archive]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: jukebox-*
+          path: research/jukebox
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.archive_run }}
+        with:
+          pattern: jukebox-archive-*
+          path: research/jukebox
+          merge-multiple: true
+          run-id: ${{ inputs.archive_run }}
+          github-token: ${{ github.token }}
+      - run: python3 research/jukebox/details.py merge
+      - name: Commit the results
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research/jukebox/details.json.gz research/jukebox/loc.json.gz
+          git commit -m 'Jukebox details: performers, issues, files and lengths [skip ci]' || exit 0
+          git pull --rebase -q && git push

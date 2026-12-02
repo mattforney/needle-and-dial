@@ -392,6 +392,9 @@ def jingles(out):
     jm = os.path.join(ROOT, 'audio', 'jingles', 'manifest.json')
     stored = {s['key'] for s in json.load(open(jm, encoding='utf-8'))['stations']} if os.path.exists(jm) else set()
     picks = {k: v for k, v in picks.items() if k not in stored}
+    if not picks:  # every picked bed already has its jingles: nothing to mix, and no manifest to write
+        print('jingles: every station in jingles.json has its jingles in audio/jingles')
+        return
     cache = os.path.join(tempfile.gettempdir(), 'beds-src')
     os.makedirs(cache, exist_ok=True)
     man = {'note': 'Each station\'s legal IDs over its music bed, made by tools/jingles/beds.py jingles; approved: the day a take was heard and kept.', 'stations': []}

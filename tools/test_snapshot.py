@@ -46,7 +46,7 @@ snapshot.catalog_levels = lambda c: json.loads(json.dumps(LEVELS))
 snapshot.held = lambda: list(HELD)
 with tempfile.TemporaryDirectory() as tmp:
     snapshot.SNAPSHOTS = ndlib.SNAPSHOTS = pathlib.Path(tmp, 'snapshots')
-    snapshot.head_catalog = lambda: json.loads(json.dumps(cat))
+    snapshot.head_catalog = lambda week=None: json.loads(json.dumps(cat))
 
     def run(*args, now='2026-11-26T12:00Z'):
         os.environ['ND_NOW'] = now
@@ -84,7 +84,7 @@ with tempfile.TemporaryDirectory() as tmp:
 # Levels and the hold list in drafts: carried, compared, and written one Archive item per line.
 with tempfile.TemporaryDirectory() as tmp:
     snapshot.SNAPSHOTS = ndlib.SNAPSHOTS = pathlib.Path(tmp, 'snapshots')
-    snapshot.head_catalog = lambda: {'one': {'i': 'item-a', 'e': ['x.mp3|60']}}
+    snapshot.head_catalog = lambda week=None: {'one': {'i': 'item-a', 'e': ['x.mp3|60']}}
     LEVELS.update({'item-a': {'x.mp3': [-2.5, 0.4, 59.1]}})
     HELD.extend(['item-b/held.mp3'])
     report = pathlib.Path(tmp, 'check.json')
@@ -112,6 +112,18 @@ with tempfile.TemporaryDirectory() as tmp:
     hp = pathlib.Path(tmp, 'held.json')
     hp.write_text(json.dumps({'files': {'b/2.mp3': 'damaged', 'a/1.mp3': 'upheld report'}}))
     check(ndlib.held(hp) == ['a/1.mp3', 'b/2.mp3'] and ndlib.held(pathlib.Path(tmp, 'none.json')) == [], 'held reads the hold list')
+
+# The Jukebox's records for a week: a year group a week from its first week, none before it, and a side from year
+# Y only from 1 January of Y+102 (1925's from 2027).
+lib = {'k': 'jukebox', 'start': '2026-12-07', 'groups': [{'y': '1900-03', 'from': 1900, 'to': 1903}, {'y': '1904', 'from': 1904, 'to': 1904}, {'y': '1924-25', 'from': 1924, 'to': 1925}],
+       'e': ['a|a.mp3|180|1901|One|P', 'b|b.mp3|170|1903|Two|', 'c|c.mp3|160|1904|Three|Q', 'd|d.mp3|150|1924|Four|R', 'e|e.mp3|140|1925|Five|S']}
+cr = lambda day: ndlib.jukebox_crate(lib, ndlib.date_week(day))
+check(cr('2026-11-30') == {'k': 'jukebox', 'y': '', 'e': []}, 'the Jukebox has no records before its first week')
+check(cr('2026-12-07')['y'] == '1900-03' and [e[0] for e in cr('2026-12-07')['e']] == ['a', 'b'], 'its first week: 1900 to 1903')
+check(cr('2026-12-14')['y'] == '1904' and [e[0] for e in cr('2026-12-14')['e']] == ['c'], 'its second week: 1904')
+check(cr('2026-12-21')['y'] == '1924-25' and [e[0] for e in cr('2026-12-21')['e']] == ['d'], "1924's week in 2026: no 1925 sides yet")
+check(cr('2027-01-11')['y'] == '1924-25' and [e[0] for e in cr('2027-01-11')['e']] == ['d', 'e'], "1924's week in 2027: 1925's sides too")
+check(cr('2026-12-28')['y'] == '1900-03', 'the cycle starts again after its last group')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL SNAPSHOT TESTS PASSED')
 sys.exit(1 if fails else 0)

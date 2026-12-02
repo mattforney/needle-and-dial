@@ -1,0 +1,84 @@
+# The Jukebox: measures its library (catalog/jukebox.json, some 18,600 sides) on GitHub's servers, which can reach
+# the Archive: each side's loudness, and the silence at its ends (tools/loudness_survey.js), on twenty machines;
+# then a last job joins their results, derives the levels (tools/levels.js) and commits catalog/measurements.json
+# and catalog/levels.json back to the jukebox branch. Sides already measured are skipped, so it resumes. Once the
+# Jukebox is on main, the weekly Archive check measures each coming week's records the same way.
+name: Jukebox measure
+
+on:
+  push:
+    branches: [jukebox]
+    paths: [catalog/jukebox.json, .github/workflows/jukebox-measure.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One run at a time, each from the branch as it stands when it starts.
+concurrency:
+  group: jukebox-measure
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+      - name: Measure this machine's share
+        run: |
+          mkdir -p dist
+          python3 - <<'EOF'
+          import json
+          lib = json.load(open('catalog/jukebox.json'))
+          files = [{'pool': 'juke', 'id': e.split('|')[0], 'f': e.split('|')[1], 'd': int(e.split('|')[2]), 't': e.split('|')[4]} for e in lib['e']]
+          json.dump({'made': 'jukebox', 'seed': 0, 'pools': {'juke': {'files': len(files)}}, 'files': files}, open('dist/jukebox-all.json', 'w'))
+          print(len(files), 'sides in the library')
+          EOF
+          cp catalog/measurements.json dist/part.json
+          node tools/loudness_survey.js measure dist/jukebox-all.json dist/part.json --retry-errors --shard ${{ matrix.shard }}/20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measurements-${{ matrix.shard }}
+          path: dist/part.json
+          if-no-files-found: ignore
+
+  collect:
+    needs: measure
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: measurements-*
+          path: parts
+      - name: Join the shares, and the levels
+        run: |
+          node tools/loudness_survey.js merge catalog/measurements.json parts/*/part.json
+          python3 tools/build.py
+          node tools/levels.js catalog/measurements.json catalog/levels.json
+      - name: Commit the results
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add catalog/measurements.json catalog/levels.json
+          git commit -m 'The Jukebox: measure its sides (loudness, silence at the ends) [skip ci]' || exit 0
+          git pull --rebase -q && git push

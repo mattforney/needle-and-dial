@@ -4,7 +4,7 @@
 // seconds, and nothing stopping the sound. Open the site with ?debug=1, run the test, then save
 // the text the log's Share or Copy button gives and run:
 //
-//   node tools/check_log.js log.txt [--hours 2] [--start 10] [--wake 60]
+//   node tools/check_log.js log.txt [--hours 2] [--start 10] [--wake 60] [--all]
 //
 // --hours is how long the screen must stay locked, --start how many seconds a program change or a
 // recovery may take, --wake the longest the screen may light up (a notification, a glance) without
@@ -191,8 +191,16 @@ function stationBreaks(lines, out) {
 
 function check(text, opt = {}) {
   const need = (opt.hours ?? 2) * 3600, slow = opt.start ?? 10, quiet = opt.quiet ?? 75, wake = opt.wake ?? 60;
-  const { header, lines } = parse(text);
+  let { header, lines } = parse(text);
   if (!lines.length) return { ok: false, unreadable: true, report: 'No log lines found. Save the text from the log’s Share or Copy button.' };
+  // The page keeps its log across loads, so a log can open with an earlier page's lines: an earlier test, or the
+  // page before a reload. The checks start at the last page load (--all: the whole log); what's left out is said.
+  let before = null;
+  const last = lines.map((L) => /^page loaded/.test(L.msg)).lastIndexOf(true);
+  if (!opt.all && last > 0) {
+    before = `Left out: an earlier page's ${n(last, 'line', 'lines')}, ${lines[0].at} to ${lines[last - 1].at}; this page loaded at ${lines[last].at} (--all checks the whole log)`;
+    lines = lines.slice(last);
+  }
 
   // Stretches with the screen locked and the radio on: from the first such line to the first line
   // that isn't (the page logs "page visible" when it's unlocked).
@@ -218,6 +226,7 @@ function check(text, opt = {}) {
   }
   const builds = [...new Set(lines.filter((L) => /^page loaded/.test(L.msg)).map((L) => (/build (\S+)/.exec(L.msg) || [])[1]).filter(Boolean))];
   const out = [`Log from ${builds.length ? 'build ' + builds.join(', ') : header.build ? 'build ' + header.build.split(' ')[0] : 'an unknown build'} · ${device(header, lines)}`];
+  if (before) out.push(before);
 
   // Tune-ins anywhere in the log: how close to the schedule each one started (builds from 26 Nov on).
   const tunes = lines.map((L) => /^playing media after ([\d.]+) s, ([\d.]+) s (behind|ahead of) the schedule/.exec(L.msg)).filter(Boolean).map((m) => ({ load: +m[1], off: (m[3] === 'behind' ? 1 : -1) * +m[2] }));
@@ -327,7 +336,7 @@ module.exports = { parse, check };
 
 if (require.main === module) {
   const args = process.argv.slice(2), opt = {};
-  for (let i = 0; i < args.length; i++) if (args[i] === '--hours') opt.hours = +args[++i]; else if (args[i] === '--start') opt.start = +args[++i]; else if (args[i] === '--wake') opt.wake = +args[++i]; else opt.file = args[i];
+  for (let i = 0; i < args.length; i++) if (args[i] === '--hours') opt.hours = +args[++i]; else if (args[i] === '--start') opt.start = +args[++i]; else if (args[i] === '--wake') opt.wake = +args[++i]; else if (args[i] === '--all') opt.all = true; else opt.file = args[i];
   const text = opt.file ? fs.readFileSync(opt.file, 'utf8') : fs.readFileSync(0, 'utf8');
   const r = check(text, opt);
   console.log(r.report);

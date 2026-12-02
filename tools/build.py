@@ -71,7 +71,7 @@ def announcements():
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(body)
             out.setdefault(st['key'], {}).setdefault('legal' if c['kind'] == 'legal' else 'sweeper', []).append(
-                {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1]})
+                {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1], **({'yr': c['year']} if c.get('year') else {})})
     bare = [st['call'] for st in json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['stations'] if not out.get(st['key'], {}).get('legal')]
     print('announcements:', sum(len(v) for k in out.values() for v in k.values()), 'approved takes for', len(out), 'stations'
           + (f"; waiting for approval: {', '.join(waiting)}" if waiting else '') + (f"; no legal ID yet, so the chime alone at the top of the hour: {', '.join(bare)}" if bare else ''))
@@ -105,6 +105,7 @@ def announcements():
 
 
 shutil.rmtree(ROOT / 'dist' / 'audio', ignore_errors=True)
+shutil.rmtree(ROOT / 'dist' / 'jukebox', ignore_errors=True)  # the Jukebox's weekly records, written again below
 # The page's fonts, served from beside it (fonts/: Limelight, Oswald and Newsreader under the SIL Open Font License).
 shutil.rmtree(ROOT / 'dist' / 'fonts', ignore_errors=True)
 shutil.copytree(ROOT / 'fonts', ROOT / 'dist' / 'fonts')
@@ -138,8 +139,29 @@ def airing_only(weeks):
     return out
 
 
+# The Jukebox's records go beside the page, a file a week (dist/jukebox/), which the page fetches once it's up
+# (loadCrates in the template): a year's records, up to some 1,600, would add a third to the page. In the page
+# the week's catalog keeps only the year (y), how many (n) and the file (src, named by its content so a browser's
+# copy of an older week is never taken for it); their levels go in the file too.
+def crates_out(weeks):
+    out = []
+    for s in weeks:
+        jb = (s.get('catalog') or {}).get('jukebox')
+        if not jb or not jb.get('e'):
+            out.append(s)
+            continue
+        ids, lv = {e.split('|')[0] for e in jb['e']}, s.get('levels') or {}
+        body = json.dumps({'y': jb['y'], 'e': jb['e'], 'levels': {i: lv[i] for i in sorted(ids) if i in lv}}, ensure_ascii=False, separators=(',', ':'))
+        name = f"jukebox/{hashlib.sha256(body.encode()).hexdigest()[:16]}.json"
+        (ROOT / 'dist' / 'jukebox').mkdir(parents=True, exist_ok=True)
+        (ROOT / 'dist' / name).write_text(body, encoding='utf-8')
+        stub = {'k': 'jukebox', 'y': jb['y'], 'n': len(jb['e']), 'src': name}
+        out.append(dict(s, catalog=dict(s['catalog'], jukebox=stub), levels={i: v for i, v in lv.items() if i not in ids}))
+    return out
+
+
 def inline_for(weeks):
-    weeks = airing_only(weeks)
+    weeks = crates_out(airing_only(weeks))
     slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': {k: v for k, v in b['catalog'].items() if a['catalog'].get(k) != v}}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in zip(weeks, weeks[1:])]
     return json.dumps(slim, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
@@ -167,7 +189,7 @@ if '--next' in sys.argv[1:]:
     new = [k for k in cat if all(k not in s['catalog'] for s in page)]
     extra = catalog_levels({k: cat[k] for k in new})
     weeks = [dict(s, catalog=dict(s['catalog'], **{k: cat[k] for k in new}), levels=dict(s.get('levels') or {}, **extra)) for s in page]
-    names = {'mission': 'Mission Control (KAPO, 1200 AM)'}
+    names = {'mission': 'Mission Control (KAPO, 1200 AM)', 'jukebox': 'The Jukebox (WJBX, 1170 AM)'}
     note = (f"{', '.join(names.get(k, k) for k in new) or 'Nothing new'} isn't on the live site yet: this copy adds it to this week's schedule. "
             "Everything else is the live schedule.")
     nx = noindex(tpl.replace('__CATALOG__', inline_for(weeks)).replace('__BUILD__', build_id() + ' next').replace('__DEBUG__', 'false'))

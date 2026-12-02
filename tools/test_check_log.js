@@ -181,6 +181,20 @@ const timed = (from, lag = 0.1, beat = lag) => (ev) => {
   const w = check(blip(9.5, ['page loaded · build 44a2955 2026-11-26 08:05Z · x', 'power on']));
   expect('reload during a wake: ends the run', !w.ok && /short of 2 h/.test(w.report), w);
 }
+// A log that opens with an earlier page's lines (the page keeps its log across loads): an evening test the day
+// before, locked, its last lines while still playing. The checks start at the last page load and say what they
+// left out; with --all the earlier page counts, and its silence till the next load reads as a suspension.
+{
+  const good = synth();
+  const old = ['21:19:45.658 audio through Web Audio, limiter on, with keep-alive', '21:19:45.664 power on', '21:19:46.264 tuned to KAPO 1200 AM',
+    '21:20:18.005 [bg] page hidden', '21:20:46.065 [bg] still here: media at 3025.4 s, 1.0 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 302/20',
+    '22:06:57.065 [bg] still here: media at 5782.1 s, 1.3 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 14159/1997'];
+  const [h1, h2, ...rest] = good.split('\n'), both = [h1, h2, ...old, ...rest].join('\n');
+  const r = check(both);
+  expect('an earlier page in the log: checked from the last load', r.ok && /^Left out: an earlier page's 6 lines, 21:19:45 to 22:06:57; this page loaded at 14:30:00/m.test(r.report), r);
+  const a = check(both, { all: true });
+  expect('an earlier page in the log, --all: the whole log counts', !a.ok && /no sign of the page for/.test(a.report) && !/^Left out/m.test(a.report), a);
+}
 // Station breaks in the station's recorded voice (builds from 28 Nov on). Real logs from headless Chrome on
 // build 69944f1: a sweeper readied and played with the chime; and the same with its recordings not found.
 {
