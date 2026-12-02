@@ -2,7 +2,8 @@
 # the Archive: each side's loudness, and the silence at its ends (tools/loudness_survey.js), on twenty machines;
 # then a last job joins their results, derives the levels (tools/levels.js) and commits catalog/measurements.json
 # and catalog/levels.json back to the jukebox branch. Sides already measured are skipped, so it resumes. Once the
-# Jukebox is on main, the weekly Archive check measures each coming week's records the same way.
+# Jukebox is on main, the weekly Archive check measures each coming week's records the same way. The machines that
+# read the Archive and run ffmpeg hold a token that can only read; the commit is a job of its own (save-results.yml).
 name: Jukebox measure
 
 on:
@@ -12,7 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 # One run at a time, each from the branch as it stands when it starts.
 concurrency:
@@ -28,10 +29,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.ref }}
-      - uses: actions/setup-node@v5
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
       - name: Install ffmpeg
@@ -48,7 +50,7 @@ jobs:
           EOF
           cp catalog/measurements.json dist/part.json
           node tools/loudness_survey.js measure dist/jukebox-all.json dist/part.json --retry-errors --shard ${{ matrix.shard }}/20
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: measurements-${{ matrix.shard }}
@@ -60,13 +62,14 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.ref }}
-      - uses: actions/setup-node@v5
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: measurements-*
           path: parts
@@ -75,10 +78,19 @@ jobs:
           node tools/loudness_survey.js merge catalog/measurements.json parts/*/part.json
           python3 tools/build.py
           node tools/levels.js catalog/measurements.json catalog/levels.json
-      - name: Commit the results
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add catalog/measurements.json catalog/levels.json
-          git commit -m 'The Jukebox: measure its sides (loudness, silence at the ends) [skip ci]' || exit 0
-          git pull --rebase -q && git push
+      - name: Gather the results
+        run: mkdir -p results && cp --parents catalog/measurements.json catalog/levels.json results/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: results
+          path: results/
+
+  save:
+    needs: collect
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: results
+      files: catalog/measurements.json catalog/levels.json
+      message: 'The Jukebox: measure its sides (loudness, silence at the ends) [skip ci]'

@@ -1,0 +1,124 @@
+# Saves what a workflow's other jobs made: the one job in it that can write to the repository (audit S1, 2 Dec
+# 2026). The jobs before it do the work (reading the Archive and the Library of Congress, running ffmpeg, installing
+# packages) with a token that can only read, and upload what they made as an artifact. This takes that artifact and
+# either commits the files the caller names to the branch the run is on, or replaces a branch that holds nothing but
+# the latest run (an audition branch) with all of it. It runs nothing from the files, and each .json or .json.gz
+# among them must parse.
+#
+#   save:
+#     needs: work
+#     permissions:
+#       contents: write
+#     uses: ./.github/workflows/save-results.yml
+#     with:
+#       artifact: survey-results           # a name, or a pattern (all the artifacts it matches, merged)
+#       files: research/x/a.json research/x/b.md   # paths in the repository, globs allowed
+#       message: 'Survey results [skip ci]'
+#       # branch: voice-audition           # instead of files: replace this branch with the whole artifact
+name: Save results
+
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        description: The artifact to save from, by name or pattern
+        required: true
+        type: string
+      files:
+        description: The files to commit, as paths in the repository (globs allowed), separated by spaces
+        required: false
+        type: string
+        default: ''
+      message:
+        description: The commit message
+        required: true
+        type: string
+      branch:
+        description: Replace this branch with everything in the artifact, instead of committing to the run's branch
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: ${{ inputs.artifact }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/results
+      - name: Check what came
+        env:
+          R: ${{ runner.temp }}/results
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          if [ -n "$BRANCH" ] && { [ "$BRANCH" = main ] || [ "$BRANCH" = gh-pages ] || [ "$BRANCH" = "$GITHUB_REF_NAME" ]; }; then echo "won't replace $BRANCH"; exit 1; fi
+          python3 - <<'EOF'
+          import gzip, json, os, pathlib, sys
+          bad, n = [], 0
+          for p in sorted(pathlib.Path(os.environ['R']).rglob('*')):
+              if not p.is_file():
+                  continue
+              n += 1
+              if p.suffix == '.json' or p.name.endswith('.json.gz'):
+                  try:
+                      json.load(gzip.open(p, 'rt', encoding='utf-8') if p.suffix == '.gz' else open(p, encoding='utf-8'))
+                  except Exception as e:
+                      bad.append(f'{p.name}: {e}')
+          print(n, 'files;', '\n'.join(bad) or 'every JSON file parses')
+          sys.exit(1 if bad else 0)
+          EOF
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: inputs.branch == ''
+        with:
+          ref: ${{ github.ref }}
+      - name: Commit the files named
+        if: inputs.branch == ''
+        env:
+          R: ${{ runner.temp }}/results
+          FILES: ${{ inputs.files }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          python3 - <<'EOF'
+          import fnmatch, os, pathlib, shutil
+          r, pats = pathlib.Path(os.environ['R']), os.environ['FILES'].split()
+          took = []
+          for p in sorted(r.rglob('*')):
+              rel = p.relative_to(r).as_posix()
+              if p.is_file() and not rel.startswith('.git') and any(fnmatch.fnmatch(rel, pat) for pat in pats):
+                  pathlib.Path(rel).parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copyfile(p, rel)
+                  took.append(rel)
+          open(os.environ['RUNNER_TEMP'] + '/took.txt', 'w').write('\n'.join(took) + '\n')
+          print(len(took), 'files to commit:', ', '.join(took[:20]) + (' …' if len(took) > 20 else ''))
+          EOF
+          [ -s "$RUNNER_TEMP/took.txt" ] && [ "$(wc -w < "$RUNNER_TEMP/took.txt")" -gt 0 ] || { echo "Nothing to commit."; exit 0; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          xargs -d '\n' -a "$RUNNER_TEMP/took.txt" git add --
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -q -m "$MESSAGE"
+          git pull --rebase -q origin "$GITHUB_REF_NAME"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
+          git log -1 --format='Committed %h: %s'
+      - name: Replace the branch with this run
+        if: inputs.branch != ''
+        working-directory: ${{ runner.temp }}/results
+        env:
+          TOKEN: ${{ github.token }}
+          BRANCH: ${{ inputs.branch }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          git init -q -b "$BRANCH"
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -q -m "$MESSAGE"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" "$BRANCH"

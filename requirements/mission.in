@@ -1,0 +1,4 @@
+# research/mission/missions.py and tracks.py, on GitHub's runners (mission-missions.yml, mission-tracks.yml):
+# Python 3.12 on Linux.
+numpy
+webrtcvad-wheels

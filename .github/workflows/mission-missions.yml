@@ -1,5 +1,6 @@
 # Mission Control, fourth pass: runs research/mission/missions.py on GitHub's servers, which can reach the Archive,
-# and commits the missions' commentary transcripts and the hum survey back to the mission-control branch.
+# and commits the missions' commentary transcripts and the hum survey back to the mission-control branch. The work
+# holds a token that can only read; the commit is a job of its own (save-results.yml).
 name: Mission Control missions check
 
 on:
@@ -8,27 +9,43 @@ on:
     paths: [research/mission/missions.py, .github/workflows/mission-missions.yml]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   missions:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
       - name: Install ffmpeg and numpy
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
-          python -m pip install -q numpy
+          python -m pip install -q --require-hashes -r requirements/mission.txt
       - run: python research/mission/missions.py
-      - name: Commit the results
+      - name: Gather the results
         if: always()
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add research/mission/texts research/mission/hum.json || true
-          git commit -m 'Mission Control: the missions commentary transcripts and hum survey [skip ci]' || exit 0
-          git pull --rebase -q && git push
+          mkdir -p results
+          for f in research/mission/texts research/mission/hum.json; do if [ -e "$f" ]; then cp -r --parents "$f" results/; fi; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: results
+          path: results/
+          if-no-files-found: ignore
+
+  save:
+    needs: missions
+    if: always() && needs.missions.result != 'cancelled'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: results
+      files: research/mission/texts/* research/mission/hum.json
+      message: 'Mission Control: the missions commentary transcripts and hum survey [skip ci]'

@@ -1,0 +1,2 @@
+# uv, which compiles the other lock files on a runner (.github/workflows/pip-lock.yml).
+uv
