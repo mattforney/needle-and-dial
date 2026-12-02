@@ -374,9 +374,9 @@ What each station could play in December (research/christmas/survey.py; details 
 - 1922 Silent Night - Hark! The Herald Angels Sing — Aeolian Mixed Quartet
 - 1912 "Silent Night" — Franz Gruber
 - 1918 CHRISTMAS CHIMES — ['YULETIDE ORCHESTRA', 'Vandersloot']
+- 1917 God Rest Ye Merry, Gentlemen — The Carol Singers
 - 1920 How Santa Claus Distributes His Toys — ['Gilbert Gerard and Russell Hunting', 'Gerard', 'Hunting']
 - 1918 Christmas Bells are Ringing — ['Metropolitan Quartet', 'T. Edwin Solly']
-- 1917 God Rest Ye Merry, Gentlemen — The Carol Singers
 - 1908 Holy Night (Cartique de Noël) (Christmas Song) — ['Evan Williams', 'Adolphe Adam', 'Louis Heine']
 - 1919 Oh Holy Night — ['Charles Hilton and Harmony Quartet', 'Adam']
 - 1910 Christmas Bells — Salnow and Shutt
@@ -407,21 +407,21 @@ What each station could play in December (research/christmas/survey.py; details 
 - 1908 Ring the Bells for Christmas Morn — Harmony Mixed Quartette
 - 1920 CHRISTMAS HYMNS — ['CROXTON TRIO', 'Barbour', 'Burr', 'Croxton', 'Hager']
 - 1919 O Holy Night — ['Frieda Hempel', 'Adolph Adam']
-- 1919 Adeste Fideles (Come, All Ye Faithful) — ['Shannon Four', 'J. Reading']
 - 1921 Santa Claus Hides In Your Phonograph — ['Harry E. Humphrey', 'Arthur A. Penn']
+- 1919 Adeste Fideles (Come, All Ye Faithful) — ['Shannon Four', 'J. Reading']
 - 1911 Stille Nacht, heilige Nacht (Silent Night, Holy Night) — ['Ernestine Schumann-Heink', 'Gruber']
 - 1921 O HOLY NIGHT-CHRISTMAS SONG — ['FRIEDA HEMPEL', 'Adolphe Adams']
 - 1911 Adeste Fideles — Adolph Miles
 - 1924 A Talk With Santa Claus — ['Ernest Hare and Company', 'Harry B. Smith']
-- 1916 The First Nowell — The Carol Singers
 - 1907 Hark! The Herald Angels Sing — Henry Burr (Mendelssohn)
+- 1916 The First Nowell — The Carol Singers
 - 1920 God Rest Ye, Merrie Gentlemen — ['Shannon Four', 'Traditional Melody']
 - 1922 Holy Night! Peaceful Night — ['Strand Male Quartette', 'Franz Gruber']
 - 1922 Oh Come, All Ye Faithful (Adeste Fideles) — ['Ernestine Schumann-Heink', 'Marcos Portugal']
 - 1914 Holy Night — ['Evan Williams', 'Louis Heine', 'Adolphe Adam']
 - 1913 Christmas Gems — ['The Black Diamonds Band', 'Mr. Eli Hudson', 'PARTRIDGE']
 
-## WNOT Nocturne (Musopen): 0 items
+## WNOT Nocturne: 0 Christmas files in its Musopen items
 
 
 ## KFRF Free Form (public-domain netlabels): 10 items
@@ -437,8 +437,68 @@ What each station could play in December (research/christmas/survey.py; details 
 - Xmas Sessions 2012 — Stikleader (http://creativecommons.org/publicdomain/zero/1.0/)
 - Thomas Park- Rest For The Lion Rest For The Gazelle Christmas Version [treetrunk 811] — Thomas Park (https://creativecommons.org/publicdomain/mark/1.0/)
 
-## KTPA The Taper's Section: 0 shows on 24, 25 or 31 Dec, from 11 bands
+## KTPA The Taper's Section: 190 shows on 24, 25 or 31 Dec, from 11 bands
 
+- 1981-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1981-12-31
+- 1972-12-31 Grateful Dead Live at Winterland Arena on 1972-12-31
+- 1971-12-31 Grateful Dead Live at Winterland Arena on 1971-12-31
+- 1978-12-31 Grateful Dead Live at Winterland Arena on 1978-12-31
+- 1990-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1990-12-31
+- 1979-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1979-12-31
+- 1976-12-31 Grateful Dead Live at Cow Palace on 1976-12-31
+- 1969-12-31 Grateful Dead Live at Boston Tea Party on 1969-12-31
+- 1989-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1989-12-31
+- 1984-12-31 Grateful Dead Live at San Francisco Civic Auditorium on 1984-12-31
+- 1977-12-31 Grateful Dead Live at Winterland Arena on 1977-12-31
+- 1969-12-31 Grateful Dead Live at AoxomoxoA Outtakes on 1969-12-31
+- 1987-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1987-12-31
+- 1968-12-31 Grateful Dead Live at Unknown or Various on 1968-12-31
+- 1980-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1980-12-31
+- 1978-12-31 Grateful Dead Live at Winterland Arena on 1978-12-31
+- 1988-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1988-12-31
+- 1969-12-31 Grateful Dead Live at Boston Tea Party on 1969-12-31
+- 1982-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1982-12-31
+- 1977-12-31 Grateful Dead Live at Winterland Arena on 1977-12-31
+- 1986-12-31 Grateful Dead Live at Henry J. Kaiser Convention Center on 1986-12-31
+- 1970-12-31 Grateful Dead Live at Winterland Arena on 1970-12-31
+- 1982-12-31 Grateful Dead Live at Oakland Auditorium on 1982-12-31
+- 1980-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1980-12-31
+- 1976-12-31 Grateful Dead Live at Cow Palace on 1976-12-31
+- 1985-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1985-12-31
+- 1985-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1985-12-31
+- 1969-12-31 Grateful Dead Live at Home Recordings on 1969-12-31
+- 1991-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1991-12-31
+- 1983-12-31 Grateful Dead Live at San Francisco Civic Auditorium on 1983-12-31
+- 1984-12-31 Grateful Dead Live at San Francisco Civic Center on 1984-12-31
+- 1989-12-31 Grateful Dead Live at Oakland Coliseum Arena on 1989-12-31
+- 1987-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1987-12-31
+- 1972-12-31 Grateful Dead Live at Winterland Arena on 1972-12-31
+- 1978-12-31 Grateful Dead Live at Winterland Arena on 1978-12-31
+- 1988-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1988-12-31
+- 1983-12-31 Grateful Dead Live at Civic Auditorium on 1983-12-31
+- 1983-12-31 Grateful Dead Live at San Francisco Civic Auditorium on 1983-12-31
+- 1976-12-31 Grateful Dead Live at Cow Palace on 1976-12-31
+- 1989-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1989-12-31
+- 1979-12-31 Grateful Dead Live at Oakland Auditorium on 1979-12-31
+- 1971-12-31 Grateful Dead Live at Winterland Arena on 1971-12-31
+- 1987-12-31 Grateful Dead Live at Oakland Coliseum Arena on 1987-12-31
+- 1988-12-31 Grateful Dead Live at Oakland Coliseum Arena on 1988-12-31
+- 1979-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1979-12-31
+- 1978-12-31 Grateful Dead Live at Winterland Arena on 1978-12-31
+- 1980-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1980-12-31
+- 1983-12-31 Grateful Dead Live at San Francisco Civic Auditorium on 1983-12-31
+- 1981-12-31 Grateful Dead Live at Oakland Auditorium on 1981-12-31
+- 1990-12-31 Grateful Dead Live at Coliseum Arena on 1990-12-31
+- 1984-12-31 Grateful Dead Live at San Francisco Civic Auditorium on 1984-12-31
+- 1972-12-31 Grateful Dead Live at Winterland Arena on 1972-12-31
+- 1976-12-31 Grateful Dead Live at Cow Palace on 1976-12-31
+- 1985-12-31 Grateful Dead Live at Oakland Coliseum on 1985-12-31
+- 1970-12-31 Grateful Dead Live at Winterland Arena on 1970-12-31
+- 1977-12-31 Grateful Dead Live at Winterland Arena on 1977-12-31
+- 1979-12-31 Grateful Dead Live at Oakland Auditorium Arena on 1979-12-31
+- 1969-12-31 Grateful Dead Live at Boston Tea Party on 1969-12-31
+- 1991-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum Stadium on 1991-12-31
+- 1985-12-31 Grateful Dead Live at Oakland-Alameda County Coliseum on 1985-12-31
 
 ## WJBX The Jukebox: 73 Christmas sides
 
