@@ -1,0 +1,108 @@
+## numbers:legal-1
+bf_emma	sˈɪkstinˌIn twˈɛntifˌIv. sˈɪkstinˌIn twˈɛntifˌIv.
+am_onyx	sˌɪkstinˈIn twˈɛntifˌIv. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:legal-2
+bf_emma	ðˌɪs ɪz sˈɪkstinˌIn twˈɛntifˌIv, tɹansmˈɪtɪŋ fɹɒm ɐn ˌʌndɪsklˈQzd lQkˈAʃᵊn.
+am_onyx	ðˌɪs ɪz sˌɪkstinˈIn twˈɛntifˌIv, tɹænzmˈɪTɪŋ fɹʌm ɐn ˌʌndəsklˈOzd lOkˈAʃən.
+## numbers:legal-3
+bf_emma	jˌuː ɑː lˈɪsənɪŋ tə sˈɪkstinˌIn twˈɛntifˌIv. nˈQbədi ɡˈAv ˌʌs ðɪs fɹˈiːkwᵊnsi. wˌiː tˈʊk ɪt.
+am_onyx	jˌu ɑɹ lˈɪsənɪŋ tə sˌɪkstinˈIn twˈɛntifˌIv. nˈObˌɑdi ɡˈAv ˌʌs ðɪs fɹˈikwənsi. wˌi tˈʊk ɪt.
+## numbers:sweeper-1
+bf_emma	nˈQ lˈIsᵊns. nˈQ ʃˈɛdjuːl. sˈɪkstinˌIn twˈɛntifˌIv.
+am_onyx	nˈO lˈIsᵊns. nˈO skˈɛʤˌul. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-2
+bf_emma	fɹˈiː ɹˈAdɪQ, hˈɜːd ˈɒf ði ˈɛː. sˈɪkstinˌIn twˈɛntifˌIv.
+am_onyx	fɹˈi ɹˈAdiO, hˈɜɹd ˈɔf ði ˈɛɹ. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-3
+bf_emma	sˈʌmwɛː bɪtwˈiːn ðə stˈatɪk and ðə sˈɪɡnᵊl: sˈɪkstinˌIn twˈɛntifˌIv.
+am_onyx	sˈʌmhwˌɛɹ bətwˈin ðə stˈæTɪk ænd ðə sˈɪɡnᵊl: sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-4
+bf_emma	ˌɪf juː kan hˈɪə ðˈɪs, jɔː tjˈuːnd tə sˈɪkstinˌIn twˈɛntifˌIv.
+am_onyx	ˌɪf ju kæn hˈɪɹ ðˈɪs, jʊɹ tˈund tə sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-5
+bf_emma	ɹɪsˈɛpʃᵊn ɹɪpˈɔːts wˈɛlkəm. ɹɪtˈɜːn ədɹˈɛs ʌnnˈQn. sˈɪkstinˌIn twˈɛntifˌIv.
+am_onyx	ɹəsˈɛpʃən ɹəpˈɔɹts wˈɛlkəm. ɹətˈɜɹn ədɹˈɛs ˌʌnnˈOn. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-6
+bf_emma	pˈIɹəts, spˈIz, and wɒtˈɛvə ˈɛls ɪz ˈWt ðˈɛː. sˈɪkstinˌIn twˈɛntifˌIv.
+am_onyx	pˈIɹəts, spˈIz, ænd wəTˈɛvəɹ ˈɛls ɪz ˈWt ðˈɛɹ. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:legal-1
+bf_isabella	sˈɪkstinˌIn twˈɛntifˌIv. sˈɪkstinˌIn twˈɛntifˌIv.
+am_puck	sˌɪkstinˈIn twˈɛntifˌIv. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:legal-2
+bf_isabella	ðˌɪs ɪz sˈɪkstinˌIn twˈɛntifˌIv, tɹansmˈɪtɪŋ fɹɒm ɐn ˌʌndɪsklˈQzd lQkˈAʃᵊn.
+am_puck	ðˌɪs ɪz sˌɪkstinˈIn twˈɛntifˌIv, tɹænzmˈɪTɪŋ fɹʌm ɐn ˌʌndəsklˈOzd lOkˈAʃən.
+## numbers:legal-3
+bf_isabella	jˌuː ɑː lˈɪsənɪŋ tə sˈɪkstinˌIn twˈɛntifˌIv. nˈQbədi ɡˈAv ˌʌs ðɪs fɹˈiːkwᵊnsi. wˌiː tˈʊk ɪt.
+am_puck	jˌu ɑɹ lˈɪsənɪŋ tə sˌɪkstinˈIn twˈɛntifˌIv. nˈObˌɑdi ɡˈAv ˌʌs ðɪs fɹˈikwənsi. wˌi tˈʊk ɪt.
+## numbers:sweeper-1
+bf_isabella	nˈQ lˈIsᵊns. nˈQ ʃˈɛdjuːl. sˈɪkstinˌIn twˈɛntifˌIv.
+am_puck	nˈO lˈIsᵊns. nˈO skˈɛʤˌul. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-2
+bf_isabella	fɹˈiː ɹˈAdɪQ, hˈɜːd ˈɒf ði ˈɛː. sˈɪkstinˌIn twˈɛntifˌIv.
+am_puck	fɹˈi ɹˈAdiO, hˈɜɹd ˈɔf ði ˈɛɹ. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-3
+bf_isabella	sˈʌmwɛː bɪtwˈiːn ðə stˈatɪk and ðə sˈɪɡnᵊl: sˈɪkstinˌIn twˈɛntifˌIv.
+am_puck	sˈʌmhwˌɛɹ bətwˈin ðə stˈæTɪk ænd ðə sˈɪɡnᵊl: sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-4
+bf_isabella	ˌɪf juː kan hˈɪə ðˈɪs, jɔː tjˈuːnd tə sˈɪkstinˌIn twˈɛntifˌIv.
+am_puck	ˌɪf ju kæn hˈɪɹ ðˈɪs, jʊɹ tˈund tə sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-5
+bf_isabella	ɹɪsˈɛpʃᵊn ɹɪpˈɔːts wˈɛlkəm. ɹɪtˈɜːn ədɹˈɛs ʌnnˈQn. sˈɪkstinˌIn twˈɛntifˌIv.
+am_puck	ɹəsˈɛpʃən ɹəpˈɔɹts wˈɛlkəm. ɹətˈɜɹn ədɹˈɛs ˌʌnnˈOn. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-6
+bf_isabella	pˈIɹəts, spˈIz, and wɒtˈɛvə ˈɛls ɪz ˈWt ðˈɛː. sˈɪkstinˌIn twˈɛntifˌIv.
+am_puck	pˈIɹəts, spˈIz, ænd wəTˈɛvəɹ ˈɛls ɪz ˈWt ðˈɛɹ. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:legal-1
+af_nicole	sˌɪkstinˈIn twˈɛntifˌIv. sˌɪkstinˈIn twˈɛntifˌIv.
+am_fenrir	sˌɪkstinˈIn twˈɛntifˌIv. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:legal-2
+af_nicole	ðˌɪs ɪz sˌɪkstinˈIn twˈɛntifˌIv, tɹænzmˈɪTɪŋ fɹʌm ɐn ˌʌndəsklˈOzd lOkˈAʃən.
+am_fenrir	ðˌɪs ɪz sˌɪkstinˈIn twˈɛntifˌIv, tɹænzmˈɪTɪŋ fɹʌm ɐn ˌʌndəsklˈOzd lOkˈAʃən.
+## numbers:legal-3
+af_nicole	jˌu ɑɹ lˈɪsənɪŋ tə sˌɪkstinˈIn twˈɛntifˌIv. nˈObˌɑdi ɡˈAv ˌʌs ðɪs fɹˈikwənsi. wˌi tˈʊk ɪt.
+am_fenrir	jˌu ɑɹ lˈɪsənɪŋ tə sˌɪkstinˈIn twˈɛntifˌIv. nˈObˌɑdi ɡˈAv ˌʌs ðɪs fɹˈikwənsi. wˌi tˈʊk ɪt.
+## numbers:sweeper-1
+af_nicole	nˈO lˈIsᵊns. nˈO skˈɛʤˌul. sˌɪkstinˈIn twˈɛntifˌIv.
+am_fenrir	nˈO lˈIsᵊns. nˈO skˈɛʤˌul. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-2
+af_nicole	fɹˈi ɹˈAdiO, hˈɜɹd ˈɔf ði ˈɛɹ. sˌɪkstinˈIn twˈɛntifˌIv.
+am_fenrir	fɹˈi ɹˈAdiO, hˈɜɹd ˈɔf ði ˈɛɹ. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-3
+af_nicole	sˈʌmhwˌɛɹ bətwˈin ðə stˈæTɪk ænd ðə sˈɪɡnᵊl: sˌɪkstinˈIn twˈɛntifˌIv.
+am_fenrir	sˈʌmhwˌɛɹ bətwˈin ðə stˈæTɪk ænd ðə sˈɪɡnᵊl: sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-4
+af_nicole	ˌɪf ju kæn hˈɪɹ ðˈɪs, jʊɹ tˈund tə sˌɪkstinˈIn twˈɛntifˌIv.
+am_fenrir	ˌɪf ju kæn hˈɪɹ ðˈɪs, jʊɹ tˈund tə sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-5
+af_nicole	ɹəsˈɛpʃən ɹəpˈɔɹts wˈɛlkəm. ɹətˈɜɹn ədɹˈɛs ˌʌnnˈOn. sˌɪkstinˈIn twˈɛntifˌIv.
+am_fenrir	ɹəsˈɛpʃən ɹəpˈɔɹts wˈɛlkəm. ɹətˈɜɹn ədɹˈɛs ˌʌnnˈOn. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:sweeper-6
+af_nicole	pˈIɹəts, spˈIz, ænd wəTˈɛvəɹ ˈɛls ɪz ˈWt ðˈɛɹ. sˌɪkstinˈIn twˈɛntifˌIv.
+am_fenrir	pˈIɹəts, spˈIz, ænd wəTˈɛvəɹ ˈɛls ɪz ˈWt ðˈɛɹ. sˌɪkstinˈIn twˈɛntifˌIv.
+## numbers:legal-1
+af_bella	sˌɪkstinˈIn twˈɛntifˌIv. sˌɪkstinˈIn twˈɛntifˌIv.
+bm_george	sˈɪkstinˌIn twˈɛntifˌIv. sˈɪkstinˌIn twˈɛntifˌIv.
+## numbers:legal-2
+af_bella	ðˌɪs ɪz sˌɪkstinˈIn twˈɛntifˌIv, tɹænzmˈɪTɪŋ fɹʌm ɐn ˌʌndəsklˈOzd lOkˈAʃən.
+bm_george	ðˌɪs ɪz sˈɪkstinˌIn twˈɛntifˌIv, tɹansmˈɪtɪŋ fɹɒm ɐn ˌʌndɪsklˈQzd lQkˈAʃᵊn.
+## numbers:legal-3
+af_bella	jˌu ɑɹ lˈɪsənɪŋ tə sˌɪkstinˈIn twˈɛntifˌIv. nˈObˌɑdi ɡˈAv ˌʌs ðɪs fɹˈikwənsi. wˌi tˈʊk ɪt.
+bm_george	jˌuː ɑː lˈɪsənɪŋ tə sˈɪkstinˌIn twˈɛntifˌIv. nˈQbədi ɡˈAv ˌʌs ðɪs fɹˈiːkwᵊnsi. wˌiː tˈʊk ɪt.
+## numbers:sweeper-1
+af_bella	nˈO lˈIsᵊns. nˈO skˈɛʤˌul. sˌɪkstinˈIn twˈɛntifˌIv.
+bm_george	nˈQ lˈIsᵊns. nˈQ ʃˈɛdjuːl. sˈɪkstinˌIn twˈɛntifˌIv.
+## numbers:sweeper-2
+af_bella	fɹˈi ɹˈAdiO, hˈɜɹd ˈɔf ði ˈɛɹ. sˌɪkstinˈIn twˈɛntifˌIv.
+bm_george	fɹˈiː ɹˈAdɪQ, hˈɜːd ˈɒf ði ˈɛː. sˈɪkstinˌIn twˈɛntifˌIv.
+## numbers:sweeper-3
+af_bella	sˈʌmhwˌɛɹ bətwˈin ðə stˈæTɪk ænd ðə sˈɪɡnᵊl: sˌɪkstinˈIn twˈɛntifˌIv.
+bm_george	sˈʌmwɛː bɪtwˈiːn ðə stˈatɪk and ðə sˈɪɡnᵊl: sˈɪkstinˌIn twˈɛntifˌIv.
+## numbers:sweeper-4
+af_bella	ˌɪf ju kæn hˈɪɹ ðˈɪs, jʊɹ tˈund tə sˌɪkstinˈIn twˈɛntifˌIv.
+bm_george	ˌɪf juː kan hˈɪə ðˈɪs, jɔː tjˈuːnd tə sˈɪkstinˌIn twˈɛntifˌIv.
+## numbers:sweeper-5
+af_bella	ɹəsˈɛpʃən ɹəpˈɔɹts wˈɛlkəm. ɹətˈɜɹn ədɹˈɛs ˌʌnnˈOn. sˌɪkstinˈIn twˈɛntifˌIv.
+bm_george	ɹɪsˈɛpʃᵊn ɹɪpˈɔːts wˈɛlkəm. ɹɪtˈɜːn ədɹˈɛs ʌnnˈQn. sˈɪkstinˌIn twˈɛntifˌIv.
+## numbers:sweeper-6
+af_bella	pˈIɹəts, spˈIz, ænd wəTˈɛvəɹ ˈɛls ɪz ˈWt ðˈɛɹ. sˌɪkstinˈIn twˈɛntifˌIv.
+bm_george	pˈIɹəts, spˈIz, and wɒtˈɛvə ˈɛls ɪz ˈWt ðˈɛː. sˈɪkstinˌIn twˈɛntifˌIv.

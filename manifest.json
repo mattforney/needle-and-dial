@@ -1,0 +1,490 @@
+{
+ "stations": [
+  {
+   "key": "numbers",
+   "band": "SW",
+   "f": "6925",
+   "call": "6925",
+   "name": "6925",
+   "fmt": "Pirate radio, and the numbers stations between the shows",
+   "say": "Sixty-nine twenty-five.",
+   "city": ""
+  }
+ ],
+ "lines": [
+  {
+   "id": "numbers:legal-1",
+   "station": "numbers",
+   "kind": "legal",
+   "text": "Sixty-nine twenty-five. Sixty-nine twenty-five."
+  },
+  {
+   "id": "numbers:legal-2",
+   "station": "numbers",
+   "kind": "legal",
+   "text": "This is sixty-nine twenty-five, transmitting from an undisclosed location."
+  },
+  {
+   "id": "numbers:legal-3",
+   "station": "numbers",
+   "kind": "legal",
+   "text": "You are listening to sixty-nine twenty-five. Nobody gave us this frequency. We took it."
+  },
+  {
+   "id": "numbers:sweeper-1",
+   "station": "numbers",
+   "kind": "sweeper",
+   "text": "No license. No schedule. Sixty-nine twenty-five."
+  },
+  {
+   "id": "numbers:sweeper-2",
+   "station": "numbers",
+   "kind": "sweeper",
+   "text": "Free radio, heard off the air. Sixty-nine twenty-five."
+  },
+  {
+   "id": "numbers:sweeper-3",
+   "station": "numbers",
+   "kind": "sweeper",
+   "text": "Somewhere between the static and the signal: sixty-nine twenty-five."
+  },
+  {
+   "id": "numbers:sweeper-4",
+   "station": "numbers",
+   "kind": "sweeper",
+   "text": "If you can hear this, you're tuned to sixty-nine twenty-five."
+  },
+  {
+   "id": "numbers:sweeper-5",
+   "station": "numbers",
+   "kind": "sweeper",
+   "text": "Reception reports welcome. Return address unknown. Sixty-nine twenty-five."
+  },
+  {
+   "id": "numbers:sweeper-6",
+   "station": "numbers",
+   "kind": "sweeper",
+   "text": "Pirates, spies, and whatever else is out there. Sixty-nine twenty-five."
+  },
+  {
+   "id": "numbers:intro",
+   "station": "numbers",
+   "kind": "intro",
+   "text": "Next, Wolverine Radio, heard on sixty-nine twenty-five in October, twenty thirteen."
+  }
+ ],
+ "voices": [
+  {
+   "id": "af_bella",
+   "accent": "American",
+   "gender": "female",
+   "grade": "A-",
+   "traits": "🚺🔥",
+   "file": "af_bella.mp3",
+   "segments": [
+    [
+     0.3,
+     3.3
+    ],
+    [
+     3.9,
+     8.415
+    ],
+    [
+     9.015,
+     14.385
+    ],
+    [
+     14.985,
+     18.15
+    ],
+    [
+     18.75,
+     22.155
+    ],
+    [
+     22.755,
+     26.585
+    ],
+    [
+     27.185,
+     30.26
+    ],
+    [
+     30.86,
+     35.915
+    ],
+    [
+     36.515,
+     40.52
+    ],
+    [
+     41.12,
+     46.545
+    ]
+   ],
+   "length": 47.14
+  },
+  {
+   "id": "af_nicole",
+   "accent": "American",
+   "gender": "female",
+   "grade": "B-",
+   "traits": "🚺🎧",
+   "file": "af_nicole.mp3",
+   "segments": [
+    [
+     0.3,
+     4.9
+    ],
+    [
+     5.5,
+     11.645
+    ],
+    [
+     12.245,
+     20.07
+    ],
+    [
+     20.67,
+     25.15
+    ],
+    [
+     25.75,
+     30.85
+    ],
+    [
+     31.45,
+     37.505
+    ],
+    [
+     38.105,
+     42.89
+    ],
+    [
+     43.49,
+     51.425
+    ],
+    [
+     52.025,
+     58.735
+    ],
+    [
+     59.335,
+     67.425
+    ]
+   ],
+   "length": 68.02
+  },
+  {
+   "id": "am_fenrir",
+   "accent": "American",
+   "gender": "male",
+   "grade": "C+",
+   "traits": "🚹",
+   "file": "am_fenrir.mp3",
+   "segments": [
+    [
+     0.3,
+     3.095
+    ],
+    [
+     3.695,
+     8.025
+    ],
+    [
+     8.625,
+     13.685
+    ],
+    [
+     14.285,
+     17.17
+    ],
+    [
+     17.77,
+     20.845
+    ],
+    [
+     21.445,
+     25.24
+    ],
+    [
+     25.84,
+     28.845
+    ],
+    [
+     29.445,
+     34.09
+    ],
+    [
+     34.69,
+     38.65
+    ],
+    [
+     39.25,
+     44.335
+    ]
+   ],
+   "length": 44.94
+  },
+  {
+   "id": "am_onyx",
+   "accent": "American",
+   "gender": "male",
+   "grade": "D",
+   "traits": "🚹",
+   "file": "am_onyx.mp3",
+   "segments": [
+    [
+     0.3,
+     3.225
+    ],
+    [
+     3.825,
+     8.0
+    ],
+    [
+     8.6,
+     13.345
+    ],
+    [
+     13.945,
+     16.86
+    ],
+    [
+     17.46,
+     20.745
+    ],
+    [
+     21.345,
+     25.015
+    ],
+    [
+     25.615,
+     28.575
+    ],
+    [
+     29.175,
+     33.74
+    ],
+    [
+     34.34,
+     38.225
+    ],
+    [
+     38.825,
+     43.595
+    ]
+   ],
+   "length": 44.19
+  },
+  {
+   "id": "am_puck",
+   "accent": "American",
+   "gender": "male",
+   "grade": "C+",
+   "traits": "🚹",
+   "file": "am_puck.mp3",
+   "segments": [
+    [
+     0.3,
+     2.91
+    ],
+    [
+     3.51,
+     7.625
+    ],
+    [
+     8.225,
+     13.32
+    ],
+    [
+     13.92,
+     16.62
+    ],
+    [
+     17.22,
+     20.255
+    ],
+    [
+     20.855,
+     24.59
+    ],
+    [
+     25.19,
+     27.9
+    ],
+    [
+     28.5,
+     32.99
+    ],
+    [
+     33.59,
+     37.615
+    ],
+    [
+     38.215,
+     43.11
+    ]
+   ],
+   "length": 43.71
+  },
+  {
+   "id": "bf_emma",
+   "accent": "British",
+   "gender": "female",
+   "grade": "B-",
+   "traits": "🚺",
+   "file": "bf_emma.mp3",
+   "segments": [
+    [
+     0.3,
+     3.195
+    ],
+    [
+     3.795,
+     7.925
+    ],
+    [
+     8.525,
+     13.465
+    ],
+    [
+     14.065,
+     17.0
+    ],
+    [
+     17.6,
+     20.72
+    ],
+    [
+     21.32,
+     25.03
+    ],
+    [
+     25.63,
+     28.64
+    ],
+    [
+     29.24,
+     33.94
+    ],
+    [
+     34.54,
+     38.515
+    ],
+    [
+     39.115,
+     43.935
+    ]
+   ],
+   "length": 44.53
+  },
+  {
+   "id": "bf_isabella",
+   "accent": "British",
+   "gender": "female",
+   "grade": "C",
+   "traits": "🚺",
+   "file": "bf_isabella.mp3",
+   "segments": [
+    [
+     0.3,
+     3.325
+    ],
+    [
+     3.925,
+     8.19
+    ],
+    [
+     8.79,
+     13.88
+    ],
+    [
+     14.48,
+     17.555
+    ],
+    [
+     18.155,
+     21.42
+    ],
+    [
+     22.02,
+     25.795
+    ],
+    [
+     26.395,
+     29.435
+    ],
+    [
+     30.035,
+     34.885
+    ],
+    [
+     35.485,
+     39.53
+    ],
+    [
+     40.13,
+     45.205
+    ]
+   ],
+   "length": 45.8
+  },
+  {
+   "id": "bm_george",
+   "accent": "British",
+   "gender": "male",
+   "grade": "C",
+   "traits": "🚹",
+   "file": "bm_george.mp3",
+   "segments": [
+    [
+     0.3,
+     3.63
+    ],
+    [
+     4.23,
+     9.01
+    ],
+    [
+     9.61,
+     15.185
+    ],
+    [
+     15.785,
+     19.36
+    ],
+    [
+     19.96,
+     23.565
+    ],
+    [
+     24.165,
+     28.515
+    ],
+    [
+     29.115,
+     32.825
+    ],
+    [
+     33.425,
+     38.965
+    ],
+    [
+     39.565,
+     44.05
+    ],
+    [
+     44.65,
+     50.21
+    ]
+   ],
+   "length": 50.81
+  }
+ ],
+ "gap": 0.6,
+ "speed": 1.0,
+ "quindar": false,
+ "levelled": true
+}
