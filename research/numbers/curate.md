@@ -1,8 +1,8 @@
 # 6925: the library
 
-## North American pirates, off the air: 3124 recordings, 2600 hours, 1108 Archive items
+## North American pirates, off the air: 3142 recordings, 2615 hours, 1121 Archive items
 
-902 stations. Most: Wolverine Radio 180 · Unidentified pirate 91 · B Side Radio 84 · Radio Free Whatever 69 · Sycko Radio 61 · Captain Morgan Shortwave 56 · Thunder Chicken Radio 56 · Outhouse Radio 51 · 77LJS 51 · WEAK Radio 51 · Undercover Radio 49 · Radio GA GA 49 · Red Mercury Labs 47 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 36 · Sternradio 34 · Renegade Radio 31 · Yeah Man Radio 30 · Two Dog Radio 29 · Radio Ronin Shortwave 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WTCR 23 · Northwoods Radio 21 · MAC 20 · WHYP 19 · Mix Radio International 19 · WBNY 17 · Turtle Head Radio 17 · Liquid Radio 16 · Pirate Radio Boston 15 · KAOS 15 · ION Radio 15 · WMPR 14 · Radio Mushroom 14 · WPOD 14 · Thinking Man Radio 14 · KIPM 13
+908 stations. Most: Wolverine Radio 180 · Unidentified pirate 91 · B Side Radio 84 · Radio Free Whatever 69 · Sycko Radio 61 · Captain Morgan Shortwave 56 · Thunder Chicken Radio 56 · Outhouse Radio 51 · 77LJS 51 · WEAK Radio 51 · Undercover Radio 49 · Radio GA GA 49 · Red Mercury Labs 47 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 36 · Sternradio 34 · Renegade Radio 31 · Yeah Man Radio 30 · Two Dog Radio 29 · Radio Ronin Shortwave 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WTCR 23 · Northwoods Radio 21 · MAC 20 · WHYP 19 · Mix Radio International 19 · WBNY 17 · Turtle Head Radio 17 · Liquid Radio 16 · Pirate Radio Boston 15 · KAOS 15 · ION Radio 15 · WMPR 14 · Radio Mushroom 14 · WPOD 14 · Thinking Man Radio 14 · KIPM 13
 
 ## Studio tapes (Sealord): 130 recordings, 96 hours, 1 Archive items
 
@@ -138,6 +138,423 @@
 - WRDM — Studio tape (23 min) `shortwave-pirate-radio-studio-recordings`
 - WREC — Studio tape · 11th show · 1994 (53 min) `shortwave-pirate-radio-studio-recordings`
 - WREC — Studio tape · 5th show · 1994 (25 min) `shortwave-pirate-radio-studio-recordings`
+
+## The stations' own recordings: 412 recordings, 346 hours, 44 Archive items
+
+57 stations. Most: Radio Jamba International 152 · Radio Azteca 47 · Northwoods Radio 33 · Radio Free Euphoria 26 · Kracker Radio 25 · Voice of the Runaway Maharishi 17 · WKND 11 · WBNY 9 · Wild Mountain Radio 5 · Wonderland 4 · Voice of Next Thursday 4 · Voice of Juliet 4 · Voice of Laryngitis 4 · Radio Time Machine 4 · 6YCAT 4 · WPUP 4 · Radio 1700 3 · Radio Doomsday 3 · CBZO 3 · Voice of Mike Gaukin 3 · Mystery Science Radio 3 · WNEC 3 · WLIS 2 · WPMR 2 · Fat Pig Radio 2 · Radiophonic Laboratory 2 · Microdot Radio 2 · WAIR 2 · WKOV 1 · WRRR 1 · KIPM 1 · KIPR 1 · KTVI 1 · 6YVOS 1 · CRSM 1 · Radio Xanax 1 · Up Against the Wall Radio 1 · Voice of Bob 1 · WBZO 1 · KBZO 1
+
+- Radio Azteca — #1 · Aug 1992 (18 min) `14march1995radio-azteca`
+- Radio Azteca — #10 · Jul 1994 (36 min) `14march1995radio-azteca`
+- Radio Azteca — #11 · Sep 1994 (36 min) `14march1995radio-azteca`
+- Radio Azteca — #12 · Oct 1994 (40 min) `14march1995radio-azteca`
+- Radio Azteca — #13 · Nov 1994 (41 min) `14march1995radio-azteca`
+- Radio Azteca — #14 · Feb 1995 (38 min) `14march1995radio-azteca`
+- Radio Azteca — #15 · Aug 1995 (30 min) `14march1995radio-azteca`
+- Radio Azteca — #16 · Aug 1995 (39 min) `14march1995radio-azteca`
+- Radio Azteca — #17 · Dec 1995 (30 min) `14march1995radio-azteca`
+- Radio Azteca — #18 · Jun 1996 (30 min) `14march1995radio-azteca`
+- Radio Azteca — #19 · Aug 1996 (37 min) `14march1995radio-azteca`
+- Radio Azteca — #2 · Nov 1992 (31 min) `14march1995radio-azteca`
+- Radio Azteca — #20 · Oct 1996 (37 min) `14march1995radio-azteca`
+- Radio Azteca — #21 · Nov 1996 (32 min) `14march1995radio-azteca`
+- Radio Azteca — #22 · Jan 1997 (29 min) `14march1995radio-azteca`
+- Radio Azteca — #23 · Feb 1997 (35 min) `14march1995radio-azteca`
+- Radio Azteca — #24 · Apr 1997 (30 min) `14march1995radio-azteca`
+- Radio Azteca — #25 · Sep 1997 (36 min) `14march1995radio-azteca`
+- Radio Azteca — #26 · Oct 1997 (32 min) `14march1995radio-azteca`
+- Radio Azteca — #27 · Nov 1997 (29 min) `14march1995radio-azteca`
+- Radio Azteca — #28 · Jan 1998 (32 min) `14march1995radio-azteca`
+- Radio Azteca — #29 · Apr 1998 (34 min) `14march1995radio-azteca`
+- Radio Azteca — #3 · Dec 1992 (26 min) `14march1995radio-azteca`
+- Radio Azteca — #30 · May 1998 (35 min) `14march1995radio-azteca`
+- Radio Azteca — #31 · Sep 1998 (32 min) `14march1995radio-azteca`
+- Radio Azteca — #32 · Jan 1999 (31 min) `14march1995radio-azteca`
+- Radio Azteca — #33 · Apr 1999 (30 min) `14march1995radio-azteca`
+- Radio Azteca — #34 · Jul 1999 (30 min) `14march1995radio-azteca`
+- Radio Azteca — #35 · Dec 1999 (24 min) `14march1995radio-azteca`
+- Radio Azteca — #36 · Feb 2000 (29 min) `14march1995radio-azteca`
+- Radio Azteca — #37 · Mar 2000 (34 min) `14march1995radio-azteca`
+- Radio Azteca — #38 · Nov 2000 (30 min) `14march1995radio-azteca`
+- Radio Azteca — #39 · Nov 2001 (33 min) `14march1995radio-azteca`
+- Radio Azteca — #4 · May 1993 (32 min) `14march1995radio-azteca`
+- Radio Azteca — #40 · May 2002 (29 min) `14march1995radio-azteca`
+- Radio Azteca — #5 · Jun 1993 (38 min) `14march1995radio-azteca`
+- Radio Azteca — #6 · Sep 1993 (35 min) `14march1995radio-azteca`
+- Radio Azteca — #7 · Nov 1993 (37 min) `14march1995radio-azteca`
+- Radio Azteca — #8 · Feb 1994 (31 min) `14march1995radio-azteca`
+- Radio Azteca — #9 · Apr 1994 (34 min) `14march1995radio-azteca`
+- Radio Azteca — Kulpsville Especial #1 · Mar 1994 (28 min) `14march1995radio-azteca`
+- Radio Azteca — Kulpsville Especial #3 · Feb 1996 (33 min) `14march1995radio-azteca`
+- Radio Azteca — Kulpsville Especial #4 · Mar 1997 (26 min) `14march1995radio-azteca`
+- Radio Azteca — Kulpsville Especial #5 · Mar 1998 (28 min) `14march1995radio-azteca`
+- Radio Azteca — Music & ID Spec #1 · Jun 1997 (34 min) `14march1995radio-azteca`
+- Radio Azteca — Music & ID Spec #2 · Jun 1998 (20 min) `14march1995radio-azteca`
+- Radio 1700 — First Transmission (16 min) `1700_20230526`
+- WKOV — 23 Sep 1970 (62 min) `19700923Wkov`
+- Wonderland — World Of Rational Energy · 18 Feb 2014 (90 min) `20140218WorldOfRationalEnergy`
+- Wonderland — Interview With Black Hog Brewing · 9 Sep 2014 (90 min) `20140909InterviewWithBlackHogBrewing`
+- Wonderland — Harold The Ironmonger · 17 Feb 2015 (90 min) `20150217HaroldTheIronmonger`
+- Wonderland — Volume 02 Episode 92 · 18 Mar 2017 (119 min) `2017-03-18-v-02-e-92`
+- Northwoods Radio — Autumn Peoples (52 min) `NorthwoodsRadio`
+- Northwoods Radio — Blusey Morn (39 min) `NorthwoodsRadio`
+- Northwoods Radio — CKLW (57 min) `NorthwoodsRadio`
+- Northwoods Radio — Camp Show 08 (58 min) `NorthwoodsRadio`
+- Northwoods Radio — Dead can Dance (94 min) `NorthwoodsRadio`
+- Northwoods Radio — Frozen Halloween (48 min) `NorthwoodsRadio`
+- Northwoods Radio — Grand Northern Expirence (64 min) `NorthwoodsRadio`
+- Northwoods Radio — Hard Rock Saturday Night (40 min) `NorthwoodsRadio`
+- Northwoods Radio — Hippy Reprise (57 min) `NorthwoodsRadio`
+- Northwoods Radio — Hunt 06 (61 min) `NorthwoodsRadio`
+- Northwoods Radio — Jackpine Mash (32 min) `NorthwoodsRadio`
+- Northwoods Radio — Mich Folk (55 min) `NorthwoodsRadio`
+- Northwoods Radio — Filk (73 min) `NorthwoodsRadio`
+- Northwoods Radio — Gypsy Punk (29 min) `NorthwoodsRadio`
+- Northwoods Radio — J Giles Tribute (74 min) `NorthwoodsRadio`
+- Northwoods Radio — Native Autumn (59 min) `NorthwoodsRadio`
+- Northwoods Radio — Native Blue (39 min) `NorthwoodsRadio`
+- Northwoods Radio — Northern Bomb (56 min) `NorthwoodsRadio`
+- Northwoods Radio — Northern Burrito (45 min) `NorthwoodsRadio`
+- Northwoods Radio — Northern Chill (34 min) `NorthwoodsRadio`
+- Northwoods Radio — Northern Reverse Invasion (59 min) `NorthwoodsRadio`
+- Northwoods Radio — Northern Silk Road (68 min) `NorthwoodsRadio`
+- Northwoods Radio — October Jazz (37 min) `NorthwoodsRadio`
+- Northwoods Radio — Pod Rockn (66 min) `NorthwoodsRadio`
+- Northwoods Radio — Psyco Country (32 min) `NorthwoodsRadio`
+- Northwoods Radio — Red Cowboys (47 min) `NorthwoodsRadio`
+- Northwoods Radio — Rockn Hunt (44 min) `NorthwoodsRadio`
+- Northwoods Radio — Sectarian America (60 min) `NorthwoodsRadio`
+- Northwoods Radio — Stringband Tribute (49 min) `NorthwoodsRadio`
+- Northwoods Radio — Sweetheart's Cars (52 min) `NorthwoodsRadio`
+- Northwoods Radio — Throaty Coyote (62 min) `NorthwoodsRadio`
+- Northwoods Radio — Trail Ride (49 min) `NorthwoodsRadio`
+- Northwoods Radio — Podwomen (52 min) `NorthwoodsRadio`
+- Voice of Next Thursday — #6 (30 min) `VoiceOfNextThursday`
+- Voice of Next Thursday — #10 (31 min) `VoiceOfNextThursday`
+- Voice of Next Thursday — #4 (32 min) `VoiceOfNextThursday`
+- Voice of Next Thursday — #5 (31 min) `VoiceOfNextThursday`
+- WBNY — Al Fansome Memorial Station (27 min) `WBNY2010`
+- WBNY — Bad Friday (17 min) `WBNY2010`
+- WBNY — Pirate War Victory Show · 2011 (26 min) `WBNY2010`
+- WBNY — Easter · 2010 (27 min) `WBNY2010`
+- WBNY — Easter · 2012 (32 min) `WBNY2010`
+- WBNY — MDA Telethon · 2010 (31 min) `WBNY2010`
+- WBNY — Monkey DXer Review · 2012 (28 min) `WBNY2010`
+- WBNY — Superstation · 2010 (42 min) `WBNY2010`
+- WRRR —  (36 min) `WBNY2010`
+- WBNY — MDA Telethon · 2012 (35 min) `WBNY2010`
+- WKND — 31 Jan 1998 (51 min) `WkndStudioArchive`
+- WKND — With Wild Steve 1 · 8 Jul 1991 (60 min) `WkndStudioArchive`
+- WKND — With Wild Steve 2 · 8 Jul 1991 (54 min) `WkndStudioArchive`
+- WKND — DJ Show · 11 Nov 1990 (62 min) `WkndStudioArchive`
+- WKND — Halloween · Oct 1994 (47 min) `WkndStudioArchive`
+- WKND — Halloween · 1996 (93 min) `WkndStudioArchive`
+- WKND — Houndman Series Three 2 · 2 Jul 1994 (46 min) `WkndStudioArchive`
+- WKND — Houndman Series Two · 1 Jul 1994 (47 min) `WkndStudioArchive`
+- WKND — Raps With Garfield · 24 May 1993 (35 min) `WkndStudioArchive`
+- WKND — Test (15 min) `WkndStudioArchive`
+- WKND — With AJ Michaels · Nov 1994 (45 min) `WkndStudioArchive`
+- KIPM — Alan Maxwell's Anomaly XAM 9000 (87 min) `kipm-alan-maxwells-anomaly-xam-9000-final-edit`
+- KIPR — #2 (33 min) `kipr-2`
+- KTVI — #3 Euro test (46 min) `kirktrummelcollection`
+- Radio Doomsday — #4 H Ross Perot (45 min) `kirktrummelcollection`
+- Radio Doomsday — #5 AIDS Awareness (45 min) `kirktrummelcollection`
+- Radio Doomsday — #9 Suicide (43 min) `kirktrummelcollection`
+- 6YVOS — Voice of Laryngitis (40 min) `kirktrummelpiratearchivev1`
+- CRSM — Radio Scottish Montreal 2 (45 min) `kirktrummelpiratearchivev1`
+- Radio Azteca — Misc (47 min) `kirktrummelpiratearchivev1`
+- Radio Xanax — #4 William Burroughs (40 min) `kirktrummelpiratearchivev1`
+- Up Against the Wall Radio — #17 The Blues Show Part 1 (42 min) `kirktrummelpiratearchivev1`
+- Voice of Bob —  (49 min) `kirktrummelpiratearchivev1`
+- Voice of Juliet — #1 Maiden Broadcast (26 min) `kirktrummelpiratearchivev1`
+- Voice of Juliet — #2 Yes We do like Boys (41 min) `kirktrummelpiratearchivev1`
+- Voice of Juliet — #3 DXploitation (41 min) `kirktrummelpiratearchivev1`
+- Voice of Juliet — #5 Lookin' for Love (37 min) `kirktrummelpiratearchivev1`
+- Voice of Laryngitis — 10th Anniversary (40 min) `kirktrummelpiratearchivev1`
+- Voice of Laryngitis — Parrots (29 min) `kirktrummelpiratearchivev1`
+- Voice of Laryngitis — Radio Marty (28 min) `kirktrummelpiratearchivev1`
+- Voice of Laryngitis — Who Shot JFK (42 min) `kirktrummelpiratearchivev1`
+- WLIS — Pirate Interval Signals Part 3 (31 min) `kirktrummelpiratearchivev1`
+- WLIS — Pirate Interval Signals Part 4 (27 min) `kirktrummelpiratearchivev1`
+- Kracker Radio — Halloween · 31 Oct 2005 (50 min) `kracker-radio`
+- Kracker Radio — U812 · 8 Jan 2006 (22 min) `kracker-radio`
+- Kracker Radio — Krack Soup · 21 Jan 2006 (30 min) `kracker-radio`
+- Kracker Radio — Poo Poo · 26 Jan 2006 (21 min) `kracker-radio`
+- Kracker Radio — Presidents Day Show · 12 Feb 2006 (31 min) `kracker-radio`
+- Kracker Radio — Rusty Tribute · 19 Feb 2006 (85 min) `kracker-radio`
+- Kracker Radio — FM Show 2 · 24 Feb 2006 (98 min) `kracker-radio`
+- Kracker Radio — St Paddy Show · 17 Mar 2006 (30 min) `kracker-radio`
+- WBZO — Ape Day · 22 Mar 2006 (30 min) `kracker-radio`
+- KBZO — 1 Apr 2006 (30 min) `kracker-radio`
+- CBZO — 27 Apr 2006 (30 min) `kracker-radio`
+- CBZO — Remixed Show · 29 Apr 2006 (30 min) `kracker-radio`
+- Voice of Mike Gaukin — #2 · 9 May 2006 (34 min) `kracker-radio`
+- Voice of Mike Gaukin — #3 · 16 May 2006 (40 min) `kracker-radio`
+- Voice of Mike Gaukin — #4 · 10 Jun 2006 (18 min) `kracker-radio`
+- Kracker Radio — 22 Jul 2006 (31 min) `kracker-radio`
+- CBZO — 12 Sep 2006 (30 min) `kracker-radio`
+- Kracker Radio — Halloweiner · 15 Oct 2006 (31 min) `kracker-radio`
+- Kracker Radio — Halloweiner 2 · 22 Oct 2006 (30 min) `kracker-radio`
+- WPMR — 1 Feb 2007 (61 min) `kracker-radio`
+- KRAQ — 28 Feb 2007 (30 min) `kracker-radio`
+- Kracker Radio — Fester Special Phase 1 · 9 Mar 2007 (33 min) `kracker-radio`
+- Kracker Radio — Fester Special Phase 2 · 10 Mar 2007 (57 min) `kracker-radio`
+- WPMR — #2 · 28 Apr 2007 (68 min) `kracker-radio`
+- Radio Jamba International — 6925 kHz USB · 13 May 2007, 02:40 UTC (49 min) `kracker-radio`
+- Radio Jamba International — 7 Jun 2007 (30 min) `kracker-radio`
+- Kracker Radio — 6925 kHz USB · 28 Jul 2007 (53 min) `kracker-radio`
+- Kracker Radio — 6925 kHz USB · 28 Jul 2007 (19 min) `kracker-radio`
+- Radio Jamba International — 16 Aug 2007 (35 min) `kracker-radio`
+- Radio Jamba International — 09/17/07 Kracker · 17 Sep 2007 (53 min) `kracker-radio`
+- Kracker Radio — 6925 kHz USB · 18 Sep 2007 (56 min) `kracker-radio`
+- Radio Jamba International — 18 Oct 2007 (30 min) `kracker-radio`
+- Radio Jamba International — Tanks Givin · 22 Nov 2007 (28 min) `kracker-radio`
+- Radio Jamba International — Jamba Family Radio · 2 Dec 2007 (26 min) `kracker-radio`
+- Radio Jamba International — 13 Dec 2007 (33 min) `kracker-radio`
+- Radio Jamba International — Analyze This Train Wreck · 15 Jan 2008 (30 min) `kracker-radio`
+- Radio Jamba International — 29 Jan 2008 (31 min) `kracker-radio`
+- Radio Jamba International — 4 Feb 2008 (30 min) `kracker-radio`
+- Radio Jamba International — VMG · 28 Feb 2008 (62 min) `kracker-radio`
+- Radio Jamba International — 29 Feb 2008 (30 min) `kracker-radio`
+- Radio Jamba International — Lumpy Kracker · 22 Mar 2008 (62 min) `kracker-radio`
+- Radio Jamba International — 28 Mar 2008 (27 min) `kracker-radio`
+- Radio Jamba International — Jinx show · 6 Apr 2008 (30 min) `kracker-radio`
+- Radio Jamba International — 25 Apr 2008 (61 min) `kracker-radio`
+- Radio Jamba International — 9 May 2008 (44 min) `kracker-radio`
+- Radio Jamba International — 25 May 2008 (32 min) `kracker-radio`
+- Radio Jamba International — RNI Mix · 3 Jun 2008 (60 min) `kracker-radio`
+- Radio Jamba International — #1 · 26 Jul 2008 (68 min) `kracker-radio`
+- Radio Jamba International — #2 · 26 Jul 2008 (64 min) `kracker-radio`
+- Radio Jamba International — #3 · 26 Jul 2008 (66 min) `kracker-radio`
+- Radio Jamba International — 1 Aug 2008 (52 min) `kracker-radio`
+- Kracker Radio — Lumpy Kracker Pregame · 2 Aug 2008 (31 min) `kracker-radio`
+- Kracker Radio — Lumpy Kracker · 9 Aug 2008 (73 min) `kracker-radio`
+- Radio Jamba International — 17 Aug 2008 (128 min) `kracker-radio`
+- Radio Jamba International — 27 Aug 2008 (59 min) `kracker-radio`
+- Radio Jamba International — 7 Sep 2008 (135 min) `kracker-radio`
+- Kracker Radio — Post Debate · 26 Sep 2008 (49 min) `kracker-radio`
+- Radio Jamba International — 28 Sep 2008 (124 min) `kracker-radio`
+- Kracker Radio — Pull The Fucking Plug 2 · 9 Oct 2008 (25 min) `kracker-radio`
+- Radio Jamba International — Halloweiner · 31 Oct 2008 (43 min) `kracker-radio`
+- Kracker Radio — 867 Krack 309 · 14 Nov 2008 (62 min) `kracker-radio`
+- Radio Jamba International — Trailer Trash Radio · 16 Nov 2008 (66 min) `kracker-radio`
+- Radio Jamba International — 28 Nov 2008 (62 min) `kracker-radio`
+- Radio Jamba International — Kracker Latenight · 5 Dec 2008 (176 min) `kracker-radio`
+- Kracker Radio — Pranks Jay · 7 Dec 2008 (25 min) `kracker-radio`
+- Voice of the Alter Ego — 18 Dec 2008 (61 min) `kracker-radio`
+- Radio Jamba International — For Jen · 26 Dec 2008 (62 min) `kracker-radio`
+- Radio Jamba International — Radio 32 Part 2 · 28 Dec 2008 (30 min) `kracker-radio`
+- Fat Pig Radio — 11 Jan 2009 (34 min) `kracker-radio`
+- Fat Pig Radio — Come To Me Jane · 18 Jan 2009 (54 min) `kracker-radio`
+- Kracker Radio — Boiled Nuts · 25 Jan 2009 (32 min) `kracker-radio`
+- Voice of the Angry Drill — 8 Feb 2009 (44 min) `kracker-radio`
+- Radio Free Stubby — 15 Feb 2009 (38 min) `kracker-radio`
+- Kracker Radio — Krack Six Seven Eight Three Oh Nine · 21 Feb 2009 (61 min) `kracker-radio`
+- Radio Jamba International — Winterfest Warmup · 1 Mar 2009 (32 min) `kracker-radio`
+- Radio Jamba International — Winterfest Wrap up · 22 Mar 2009 (34 min) `kracker-radio`
+- Radio Jamba International — 22 Mar 2009 (37 min) `kracker-radio`
+- Radio Jamba International — Queen OTHR · 29 Mar 2009 (31 min) `kracker-radio`
+- Radio Jamba International — Club 32 Easter Show · 11 Apr 2009 (32 min) `kracker-radio`
+- Radio Jamba International — Kracker Zeller Olddxer Encore Edit · 11 Apr 2009 (70 min) `kracker-radio`
+- Radio Jamba International — Lumpy Zeller · 11 Apr 2009 (124 min) `kracker-radio`
+- Radio Jamba International — 12 Apr 2009 (35 min) `kracker-radio`
+- Radio Jamba International — 17 Apr 2009 (126 min) `kracker-radio`
+- Radio Jamba International — 19 Apr 2009 (124 min) `kracker-radio`
+- Radio Jamba International — 26 Apr 2009 (48 min) `kracker-radio`
+- Radio Jamba International — Jamba Family Circus · 17 May 2009 (60 min) `kracker-radio`
+- Radio Jamba International — Kracker Calls Bozo · 23 May 2009 (62 min) `kracker-radio`
+- Radio Jamba International — 24 May 2009 (113 min) `kracker-radio`
+- Radio Jamba International — Kracker Calls Bozo · 30 May 2009 (72 min) `kracker-radio`
+- Radio Jamba International — 30 May 2009 (109 min) `kracker-radio`
+- Radio Jamba International — The Jay Brain Test · 31 May 2009 (39 min) `kracker-radio`
+- Radio Jamba International — Warning Asshats · 14 Jun 2009 (56 min) `kracker-radio`
+- Radio Jamba International — 29 Jun 2009 (37 min) `kracker-radio`
+- Radio Jamba International — 4 Jul 2009 (121 min) `kracker-radio`
+- Radio Jamba International — 19 Jul 2009 (32 min) `kracker-radio`
+- Radio Jamba International — 26 Jul 2009 (103 min) `kracker-radio`
+- Radio Jamba International — A · 14 Aug 2009 (26 min) `kracker-radio`
+- Radio Jamba International — 6 Sep 2009 (53 min) `kracker-radio`
+- Radio Jamba International — 09.27 · 27 Sep 2009 (92 min) `kracker-radio`
+- Radio Jamba International — 4 Oct 2009 (57 min) `kracker-radio`
+- Radio Jamba International — 11 Oct 2009 (59 min) `kracker-radio`
+- Radio Jamba International — Tom Barna Interview · 18 Oct 2009 (85 min) `kracker-radio`
+- Radio Jamba International — 25 Oct 2009 (59 min) `kracker-radio`
+- Radio Jamba International — 1 Nov 2009 (92 min) `kracker-radio`
+- Radio Jamba International — 8 Nov 2009 (91 min) `kracker-radio`
+- Radio Jamba International — 15 Nov 2009 (59 min) `kracker-radio`
+- Radio Jamba International — 22 Nov 2009 (60 min) `kracker-radio`
+- Radio Jamba International — George Zeller Interview · 27 Dec 2009 (63 min) `kracker-radio`
+- Radio Jamba International — Goat Show · 3 Jan 2010 (60 min) `kracker-radio`
+- Radio Jamba International — 17 Jan 2010 (60 min) `kracker-radio`
+- Radio Jamba International — Calls Jay · 23 Jan 2010 (30 min) `kracker-radio`
+- Radio Jamba International — 7 Feb 2010 (60 min) `kracker-radio`
+- Radio Jamba International — With James Brownyard · 21 Mar 2010 (60 min) `kracker-radio`
+- Radio Jamba International — 4 Apr 2010 (62 min) `kracker-radio`
+- Radio Jamba International — 13 Jun 2010 (58 min) `kracker-radio`
+- Radio Jamba International — 20 Jun 2010 (62 min) `kracker-radio`
+- Radio Jamba International — 11 Jul 2010 (59 min) `kracker-radio`
+- Radio Jamba International — 25 Jul 2010 (58 min) `kracker-radio`
+- Radio Jamba International — 1 Aug 2010 (65 min) `kracker-radio`
+- Radio Jamba International — 15 Aug 2010 (67 min) `kracker-radio`
+- Radio Jamba International — 22 Aug 2010 (58 min) `kracker-radio`
+- Radio Jamba International — 29 Aug 2010 (63 min) `kracker-radio`
+- Radio Jamba International — Labor Day · 5 Sep 2010 (69 min) `kracker-radio`
+- Radio Jamba International — 911 Show · 12 Sep 2010 (66 min) `kracker-radio`
+- Radio Jamba International — 19 Sep 2010 (61 min) `kracker-radio`
+- Radio Jamba International — 26 Sep 2010 (63 min) `kracker-radio`
+- Radio Jamba International — 10 Oct 2010 (68 min) `kracker-radio`
+- Radio Jamba International — 31 Oct 2010 (62 min) `kracker-radio`
+- Radio Jamba International — 7 Nov 2010 (65 min) `kracker-radio`
+- Radio Jamba International — 14 Nov 2010 (84 min) `kracker-radio`
+- Radio Jamba International — 21 Nov 2010 (95 min) `kracker-radio`
+- Radio Jamba International — Mooed Music · 28 Nov 2010 (60 min) `kracker-radio`
+- Radio Jamba International — 28 Nov 2010 (64 min) `kracker-radio`
+- Radio Jamba International — 12 Dec 2010 (61 min) `kracker-radio`
+- Radio Jamba International — Al Fansome Memorial Special · 22 Jan 2011 (60 min) `kracker-radio`
+- Radio Jamba International — 30 Jan 2011 (62 min) `kracker-radio`
+- Kracker Radio — 6925 kHz AM · Kracker Farmville Devo (weak Relay) · 8 Feb 2011 (87 min) `kracker-radio`
+- Radio Jamba International — 13 Feb 2011 (57 min) `kracker-radio`
+- Radio Jamba International — 20 Feb 2011 (58 min) `kracker-radio`
+- Radio Jamba International — Friday Night at the Fest · 3 Mar 2011 (27 min) `kracker-radio`
+- Radio Jamba International — Winterfest madness with Ganja · 3 Mar 2011 (30 min) `kracker-radio`
+- Radio Jamba International — Sycko Fest · 4 Mar 2011 (171 min) `kracker-radio`
+- Radio Jamba International — Winterfest debauchery with Jay · 5 Mar 2011 (95 min) `kracker-radio`
+- Radio Jamba International — Friday Night at the Phest · 5 Mar 2011 (85 min) `kracker-radio`
+- Radio Jamba International — 20 Mar 2011 (61 min) `kracker-radio`
+- Radio Jamba International — 27 Mar 2011 (62 min) `kracker-radio`
+- Radio Jamba International — Saturday Night Slobmix · 16 Apr 2011 (141 min) `kracker-radio`
+- Radio Jamba International — 17 Apr 2011 (62 min) `kracker-radio`
+- Radio Jamba International — 24 Apr 2011 (60 min) `kracker-radio`
+- Radio Jamba International — 29 Apr 2011 (116 min) `kracker-radio`
+- Radio Jamba International — 1 May 2011 (60 min) `kracker-radio`
+- Radio Jamba International — Kent State Show · 4 May 2011 (177 min) `kracker-radio`
+- Radio Jamba International — 8 May 2011 (60 min) `kracker-radio`
+- Radio Jamba International — 15 May 2011 (61 min) `kracker-radio`
+- Radio Jamba International — 29 May 2011 (61 min) `kracker-radio`
+- Radio Jamba International — Sycko · 5 Jun 2011 (60 min) `kracker-radio`
+- Radio Jamba International — Sycko · 12 Jun 2011 (60 min) `kracker-radio`
+- Radio Jamba International — 3 Jul 2011 (60 min) `kracker-radio`
+- Radio Jamba International — 17 Jul 2011 (61 min) `kracker-radio`
+- Radio Jamba International — #23 · 23 Jul 2011 (62 min) `kracker-radio`
+- Radio Jamba International — 24 Jul 2011 (63 min) `kracker-radio`
+- Radio Jamba International — “Radio” · 31 Jul 2011 (64 min) `kracker-radio`
+- Radio Jamba International — 7 Aug 2011 (60 min) `kracker-radio`
+- Radio Jamba International — 28 Aug 2011 (63 min) `kracker-radio`
+- Radio Jamba International — 2 Sep 2011 (49 min) `kracker-radio`
+- Radio Jamba International — 4 Sep 2011 (61 min) `kracker-radio`
+- Radio Jamba International — 11 Sep 2011 (60 min) `kracker-radio`
+- Radio Jamba International — 18 Sep 2011 (61 min) `kracker-radio`
+- Radio Jamba International — 11 Dec 2011 (64 min) `kracker-radio`
+- Radio Jamba International — 18 Dec 2011 (61 min) `kracker-radio`
+- Radio Jamba International — 8 Jan 2012 (62 min) `kracker-radio`
+- Radio Jamba International — Iggy · 15 Jan 2012 (91 min) `kracker-radio`
+- Radio Jamba International — 22 Jan 2012 (64 min) `kracker-radio`
+- Radio Jamba International — 12 Feb 2012 (75 min) `kracker-radio`
+- Radio Jamba International — 12 Feb 2012 (63 min) `kracker-radio`
+- Radio Jamba International — Krackerrip · 19 Feb 2012 (63 min) `kracker-radio`
+- Radio Jamba International — Morphine Show · 25 Mar 2012 (62 min) `kracker-radio`
+- Radio Jamba International — 22 Apr 2012 (63 min) `kracker-radio`
+- Radio Jamba International — Jazz Funk Show · 6 May 2012 (65 min) `kracker-radio`
+- Radio Jamba International — Benway 1 · 19 May 2012 (127 min) `kracker-radio`
+- Radio Jamba International — Edison Discs · 3 Jun 2012 (66 min) `kracker-radio`
+- Radio Jamba International — 10 Jun 2012 (70 min) `kracker-radio`
+- Radio Jamba International — Father's Day · 17 Jun 2012 (67 min) `kracker-radio`
+- Radio Jamba International — Jorma Show · 24 Jun 2012 (59 min) `kracker-radio`
+- Radio Jamba International — Dubstep Classical · 8 Jul 2012 (68 min) `kracker-radio`
+- Radio Jamba International — Woodie Guthrie · 15 Jul 2012 (63 min) `kracker-radio`
+- Radio Jamba International — Punk Poet Special · 20 Jul 2012 (135 min) `kracker-radio`
+- Radio Jamba International — Foxy Shazam · 29 Jul 2012 (66 min) `kracker-radio`
+- Radio Jamba International — WMPR Liquidsloz · 6 Aug 2012 (95 min) `kracker-radio`
+- Radio Jamba International — Israel Shepherd · 30 Sep 2012 (65 min) `kracker-radio`
+- Radio Jamba International — Surfpunkreligion · 7 Oct 2012 (66 min) `kracker-radio`
+- Radio Jamba International — 14 Oct 2012 (63 min) `kracker-radio`
+- Radio Jamba International — Nervous Energies Session · 21 Oct 2012 (62 min) `kracker-radio`
+- Moonshine and Lawnmower Radio —  (36 min) `moonshineand-lawnmower-radio`
+- Mystery Science Radio — Feb 2023 (24 min) `msr-2023-02`
+- Mystery Science Radio — Jun 2023 (31 min) `msr-2023-06`
+- Mystery Science Radio — Into Radio Gong · 2023 (29 min) `msr-2023-into-radio-gong`
+- Radio 1700 — #3 (22 min) `radio-1700-03`
+- Radio 1700 — #5 (26 min) `radio-1700-05`
+- Radio Time Machine — 18 Oct 2023 (26 min) `radio-time-machine-atc`
+- Radio Time Machine — Celtic Edition (31 min) `radio-time-machine-celtic-edition`
+- Radio Time Machine — Presidents Day (15 min) `radio-time-machine-presidents-day`
+- Radiophonic Convector Toynbee —  (27 min) `radiophonic-convector-toynbee`
+- Radiophonic Laboratory — #1 (27 min) `radiophonic-laboratory-1`
+- Radiophonic Laboratory — #2 (29 min) `radiophonic-laboratory-2`
+- Radio Time Machine — MLK Special (41 min) `rtm-mlk-special`
+- Radio Free Euphoria — 29 Apr 2006 (63 min) `the-captains-bags`
+- 6YCAT — #1 · Jun 1996 (39 min) `the-captains-bags`
+- 6YCAT — #2 · Summer 1996 (47 min) `the-captains-bags`
+- 6YCAT — #3 · Fall 1996 (48 min) `the-captains-bags`
+- 6YCAT — #4 · Sep 1996 (32 min) `the-captains-bags`
+- Beck To Beck Radio —  (46 min) `the-captains-bags`
+- Captain Ganja — Ganja Bowling League Halloween Spooktacular (19 min) `the-captains-bags`
+- Gnob Radio — #1 (44 min) `the-captains-bags`
+- Microdot Radio — #3 Trivia · 1995 (30 min) `the-captains-bags`
+- Microdot Radio — #1 · Jul 1994 (25 min) `the-captains-bags`
+- Radio Free Euphoria — #1 · Aug 1992 (46 min) `the-captains-bags`
+- Radio Free Euphoria — #10 · Jan 1995 (45 min) `the-captains-bags`
+- Radio Free Euphoria — 11-11 (59 min) `the-captains-bags`
+- Radio Free Euphoria — #14 · Fall 1995 (45 min) `the-captains-bags`
+- Radio Free Euphoria — #17 · Sep 1996 (38 min) `the-captains-bags`
+- Radio Free Euphoria — #18 · Jun 1997 (42 min) `the-captains-bags`
+- Radio Free Euphoria — #19 · Jun 1997 (40 min) `the-captains-bags`
+- Radio Free Euphoria — #21 · Sep 1997 (54 min) `the-captains-bags`
+- Radio Free Euphoria — #25 · Jan 1998 (41 min) `the-captains-bags`
+- Radio Free Euphoria — #26 · Feb 1998 (46 min) `the-captains-bags`
+- Radio Free Euphoria — #27 · Jul 1998 (45 min) `the-captains-bags`
+- Radio Free Euphoria — #28 · Sep 1998 (30 min) `the-captains-bags`
+- Radio Free Euphoria — #29 · Oct 1998 (49 min) `the-captains-bags`
+- Radio Free Euphoria — #32 (IRRS Relay) · Summer 2000 (60 min) `the-captains-bags`
+- Radio Free Euphoria — #34 · Sep 2000 (42 min) `the-captains-bags`
+- Radio Free Euphoria — #35 · Dec 2001 (45 min) `the-captains-bags`
+- Radio Free Euphoria — #36 · Dec 2001 (43 min) `the-captains-bags`
+- Radio Free Euphoria — #5 · Fall 1993 (46 min) `the-captains-bags`
+- Radio Free Euphoria — #6 · Jan 1994 (44 min) `the-captains-bags`
+- Radio Free Euphoria — Aug 2011 (46 min) `the-captains-bags`
+- Radio Free Euphoria — Jan 2005 (30 min) `the-captains-bags`
+- Radio Free Euphoria — Oct 2004 (30 min) `the-captains-bags`
+- Radio Free Euphoria — Smoke Signal Test via CVS · 6 May 2006 (26 min) `the-captains-bags`
+- Radio Free Euphoria — Morning Madness · 19 May 2006 (38 min) `the-captains-bags`
+- Spleef Mahadot Radio —  (35 min) `the-captains-bags`
+- Radio Free Euphoria — The Joint, KNBS · 1995 (73 min) `the-captains-bags`
+- VOT Inky Pen — Jul 1999 (41 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #10 · 1995 (40 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #11 · 1995 (50 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #13 · Spring 1996 (46 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #14 Valentines Day Special · 1996 (42 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #15 · 1996 (45 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #16 · 1996 (41 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #17 · Oct 1996 (31 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #18 · Spring 1997 (47 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #19 · Jun 1997 (50 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #21 · May 1999 (47 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #3 · 1994 (44 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #4 · Mar 1994 (42 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #5 · May 1994 (43 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #7 · Dec 1994 (40 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — #8 · Jan 1995 (45 min) `the-captains-bags`
+- Voice of the Runaway Maharishi — Summertime Insanity (56 min) `the-captains-bags`
+- Voice of Influenza — Sep 1996 (31 min) `the-captains-bags`
+- Voice of the Runaway Maharishi —  (25 min) `the-captains-bags`
+- WPUP — #2 (40 min) `the-captains-bags`
+- WPUP — #3 Early · 1999 (40 min) `the-captains-bags`
+- WPUP — #4 · Apr 1999 (38 min) `the-captains-bags`
+- WPUP — #5 (59 min) `the-captains-bags`
+- XBZO — Cinco de Mayo · 5 May 2011 (30 min) `the-captains-bags`
+- Radio Leibowitz — Part 1 (44 min) `unid-1`
+- Voice of Communism —  (75 min) `voiceofcommunism`
+- WAIR — 2023 (40 min) `wair-2023`
+- WAIR — Mar 2023 (35 min) `wair-2023-03`
+- WDQR —  (33 min) `wdqr_20230709`
+- Wild Mountain Radio — #1 (22 min) `wild-mountain-radio-01`
+- Wild Mountain Radio — #2 (24 min) `wild-mountain-radio-02`
+- Wild Mountain Radio — #3 (35 min) `wild-mountain-radio-03`
+- Wild Mountain Radio — #4 (34 min) `wild-mountain-radio-04`
+- Wild Mountain Radio — #5 (37 min) `wild-mountain-radio-05`
+- WKFC — #2 (35 min) `wkfc-2`
+- WNEC — #2 (32 min) `wnec-2`
+- WNEC — #3 (41 min) `wnec-3`
+- WNEC — #4 (33 min) `wnec-4`
 
 ## 1960s British offshore stations: 180 recordings, 187 hours, 147 Archive items
 
@@ -324,7 +741,7 @@
 - Radio Caroline — 1965 · Tony Blackburn (48 min) `tony-blackburn-1965-radio-caroline-uk`
 - Radio Caroline — 1965 · TONY BLACKBURN 60s (54 min) `tony-blackburn-1965-radio-caroline-uk`
 
-## Christmas shows, for the holiday: 59 recordings, 50 hours
+## Christmas shows, for the holiday: 66 recordings, 56 hours
 
 - Iron Man Radio — 6925 kHz USB · 24 Dec 2006 (30 min) `2006OffAirPirates`
 - Radio Free Euphoria — 22 Dec 2010 (25 min) `2010OffAirPirateRecordings`
@@ -378,6 +795,13 @@
 - WOW then UNID — 6925 kHz AM · 25 Dec 2022, 20:32 UTC (19 min) `wow-and-unid-6925-am-2032-utc-25-dec-2022`
 - Christmas Shortwave Pirate Radio - Ion Radio — 6925 kHz · Dec 2022 (50 min) `xmas-radio-ion-2022-12-16-t-21-38-37-z-6925.00-am`
 - Xmas Voice of Laryngitis Relay 22 Dec 2022 0035 0055 UTC — 6925 kHz USB · 22 Dec 2022, 00:55 UTC (22 min) `xmas-voice-of-laryngitis-relay-22-dec-2022-0035-0055-utc-6925usb`
+- Northwoods Radio — Christmas 06 (38 min) `NorthwoodsRadio`
+- Northwoods Radio — Chrstmas 07 (43 min) `NorthwoodsRadio`
+- Northwoods Radio — Redneck Christmas 05 (53 min) `NorthwoodsRadio`
+- Kracker Radio — A Kracker Christmas · 18 Dec 2005 (50 min) `kracker-radio`
+- Kracker Radio — Christmas · 23 Dec 2006 (31 min) `kracker-radio`
+- Radio Jamba International — Christmas · 19 Dec 2010 (61 min) `kracker-radio`
+- Radio Free Euphoria — Spliffmas · 2008 (65 min) `the-captains-bags`
 - Up Against The Wall Radio — Studio tape · Christmas show  Part 1 · 1995 (42 min) `shortwave-pirate-radio-studio-recordings`
 - Radio London — 24 Dec 1964 · Earl Richmond (20 min) `07-earl-richmond-radio-london-24-12-64`
 - Radio Caroline — 25 Dec 1966 · Christmas Day on pt1 (142 min) `25.12.66-mike-a-and-dlt-part-1`
@@ -386,7 +810,7 @@
 - Radio Caroline — 25 Dec 1967 · Christmas (70 min) `aa-25.12.67`
 - Radio Caroline — 1967 · Xmas Andy Archer (93 min) `car-59-xmas-1967-andy-archer`
 
-## New Year's shows, for the holiday: 55 recordings, 43 hours
+## New Year's shows, for the holiday: 60 recordings, 48 hours
 
 - Grasscutter Radio — 6925 kHz USB · 1 Jan 2007 (33 min) `2006OffAirPirates`
 - Lazer Hot Hits — 6925 kHz USB · 31 Dec 2006 (43 min) `2006OffAirPirates`
@@ -443,6 +867,11 @@
 - Unidentified Tones & Radio Free Whatever — 6950 kHz USB · 31 Dec 2022, 21:21 UTC (43 min) `unid-tones-radio-free-whatever-6950-usb-2121-utc-31-dec-2022`
 - WBLR — 6925 kHz AM · 1 Jan 2023, 18:52 UTC (41 min) `wblr-6925-am-1852-utc-1-jan-2023`
 - WDOG — 6925 kHz USB · 1 Jan 2023, 20:08 UTC (137 min) `wdog-6925-usb-2008-utc-1-jan-2023`
+- Kracker Radio — New Year · 28 Dec 2005 (77 min) `kracker-radio`
+- Radio Jamba International — #2 · 31 Dec 2008 (60 min) `kracker-radio`
+- Radio Jamba International — 31 Dec 2009 (61 min) `kracker-radio`
+- Radio Jamba International — 31 Dec 2010 (57 min) `kracker-radio`
+- Radio Jamba International — 1 Jan 2012 (64 min) `kracker-radio`
 
 ## Numbers stations: 297 recordings, 13.0 hours
 
@@ -538,7 +967,7 @@
 - `us-fishermen-6959-usb-2349.19-utc-17-feb-2023`: 1, US Fishermen
 - `usaf-message-from-chokerod.-partial.-sun.-2026-01-11-t-23-53-59-z-4724.0k-hz`: 1, US Air Force, HFGCS
 
-## Not used: short (1249)
+## Not used: short (1284)
 
 - ShortwavePirateRadio | 1977Station6925Usb0145z-0152z11-22-09.mp3 | 7
 - ShortwavePirateRadio | 1980sRadio6925Usb2357z-0001z09-19_20-09.mp3 | 5
@@ -941,7 +1370,7 @@
 - ShortwavePirateRadioCont | WDOG 6925 USB 0122z-0133z 03-07-26.mp3 | 11
 - ShortwavePirateRadioCont | WDOG_WTF Worldwide 9290 USB 2129z-2138z 03-08-26.mp3 | 10
 
-## Not used: long (53)
+## Not used: long (58)
 
 - ShortwavePirateRadio | BarnyardRadio6925Usb0418z-0724z05-31-09.mp3 | 185
 - ShortwavePirateRadio | RedMercuryLabsRadio6925Usb2257z-0158z09-27_28-11.mp3 | 180
@@ -983,6 +1412,11 @@
 - wolverine-radio-wddr-6950-4030-usb-0102-utc-1-jan-2023 | Wolverine Radio & WDDR 6950 & 4030 USB 0102 UTC 1 JAN 2023.mp3 | 348
 - x-fm-4185-c-quam-0151.16-utc-19-feb-2023 | X-FM 4185 C-QUAM 0151.16 UTC 19 FEB 2023.mp3 | 220
 - x-fm-4185-c-quam-0252.47-utc-15-jan-2023-kfs | X-FM 4185 C-QUAM 0252.47 UTC 15 JAN 2023 (KFS).mp3 | 263
+- kracker-radio | 2009-0315 rji late night at the fest.mp3 | 222
+- kracker-radio | 2009-0315 rji winterfest slob madness.mp3 | 222
+- kracker-radio | 2009-0501 rji part 1.mp3 | 189
+- kracker-radio | 2009-07-12-rji.mp3 | 358
+- kracker-radio | 2009-0712 rji-rni.mp3 | 358
 - 270-1967-08-09-1900-2317-rusty-allen-phil-hayton-roger-keene | 270 - 1967-08-09 - 1900-2317- Rusty Allen-Phil Hayton-Roger Keene.mp3 | 255
 - 270-final-1 | 270 final 1.mp3 | 248
 - 270-final-2 | 270 final2.mp3 | 231
@@ -996,81 +1430,6 @@
 - london-25-06-1965-1310-1957-dave-dennis-tony-windsor-paul-kayne | London - 25-06-1965 - 1310-1957 - Dave Dennis-Tony Windsor-Paul Kayne.mp3 | 408
 - mike-a-14.4.67 | Mike A 14.4.67.mp3 | 188
 - radio-270-1 | Radio 270 1.mp3 | 251
-
-## Not used: held (72)
-
-- ShortwavePirateRadio | BustANutRadio6940Am0334z-0442z10-10-10.mp3 | Bust A Nut Radio | sexual name (Matt, 1 Dec) | 68
-- ShortwavePirateRadio | BustANutRadio6940Am_usb0522z-0602z02-27-11.mp3 | Bust A Nut Radio | sexual name (Matt, 1 Dec) | 20
-- ShortwavePirateRadioCont | Alex Jones 6920 AM 0415z-0457z 07-02-26.mp3 | Alex Jones | political name, content not checked: held until Matt listens | 42
-- ShortwavePirateRadioCont | BigBoobsRadio6924_9Am2356z-0020z02-17_18-12.mp3 | Big Boobs Radio | sexual name (Matt, 1 Dec) | 24
-- ShortwavePirateRadioCont | BigBoobsRadio6925Am-usb0136z-0159z03-06-12.mp3 | Big Boobs Radio | sexual name (Matt, 1 Dec) | 24
-- ShortwavePirateRadioCont | BigBoobsRadio6925Am-usb0212z-0236z08-04-13.mp3 | Big Boobs Radio | sexual name (Matt, 1 Dec) | 24
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0127z-0235z07-15-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 68
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0211z-0246z07-30-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 36
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0229z-0246z04-20-12.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 17
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0237z-0301z08-06-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 24
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0317z-0348z07-21-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 32
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0400z-0418z07-18-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 18
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0442z-0504z08-06-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 22
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0514z-0530z07-21-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 16
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0557z-0635z07-12-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 38
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0632z-0712z07-22-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 39
-- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0807z-0839z07-12-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 31
-- ShortwavePirateRadioCont | PepeeVaginaRadio6925Usb0358z-0417z07-20-12.mp3 | Pepee Vagina Radio | sexual name (Matt, 1 Dec) | 19
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ball Smacker Radio 6960 AM 0244z-0354z 12-16-23.mp3 | Ball Smacker Radio | sexual name (Matt, 1 Dec) | 71
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | BallSmacker Radio 6960 AM 0311z-0344z 02-10-24.mp3 | Ball Smacker Radio | sexual name (Matt, 1 Dec) | 33
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ballsmacker Radio 6960 AM 0103z-0150z 06-26-22.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 47
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ballsmacker Radio 6960 AM 0305z-0338z 11-11-23.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 34
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ballsmaker Radio 6960 LSB 0207z-0242z 09-11-22.mp3 | Ballsmaker Radio | sexual name (Matt, 1 Dec) | 35
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Chocolate Covered Goat Balls (Zeke) 6933 USB 2351z-0010z 04-01-21.mp3 | Chocolate Covered Goat Balls (Zeke) | sexual name (Matt, 1 Dec) | 20
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0107z-0132z10-12-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 25
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0113z-0147z10-06-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 34
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0121z-0158z09-16-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 37
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0234z-0255z09-24-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 21
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0237z-0324z10-14-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 47
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0341z-0357z10-13-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 16
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0359z-0439z09-14-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 41
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0403z-0502z06-12-14.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 59
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6930Usb0327z-035409-29-13.mp3 | Peepee Vagina Radio | sexual name (Matt, 1 Dec) | 27
-- 2006OffAirPirates | UMPB123006.mp3 | United Militia Patriot Bingo | political name, content not checked: held until Matt listens | 24
-- 2006OffAirPirates | UPMB102006.mp3 | United Patriot Militia Bingo | political name, content not checked: held until Matt listens | 25
-- 2010OffAirPirateRecordings | 03111KTIT.mp3 | KTIT | sexual name (Matt, 1 Dec) | 76
-- Pirate_Radio_Recordings_2007 | WBNY022107.mp3 | WBNY Sex Show | sexual name (Matt, 1 Dec) | 26
-- naspv3 | BIG JOHNSON  RADIO #1-1995.mp3 | BIG Johnson Radio | sexual name (Matt, 1 Dec) | 45
-- CanklecatsShortwavePirateRadioCollection | Pee-Pee-Vagina-Radio_6925USB_4-20-12_0230z.mp3 | Pee Pee Vagina Radio | sexual name (Matt, 1 Dec) | 17
-- CanklecatsShortwavePirateRadioCollection | CanklecatsShortwavePirateRadioCollection#78c91679776e | (screened) | hateful (screened) | 67
-- BustANutRadio-6.94Mhz-0545Utc-02Feb2013 | BustANutRadio-6.94MHz-0545UTC-2Feb13.mp3 | Bust A Nut Radio | sexual name (Matt, 1 Dec) | 59
-- ballsmacker-radio-3480-am-0155-utc-7-nov-2020 | Ballsmacker Radio 3480 AM 0155 UTC 7 NOV 2020.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 90
-- ballsmacker-radio-4030-am-0058-utc-6-nov-2021 | Ballsmacker Radio 4030 AM 0058 UTC 6 NOV 2021.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 99
-- ballsmacker-radio-4030-am-0100-utc-30-oct-2021 | Ballsmacker Radio 4030 AM 0100 UTC 30 Oct 2021.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 72
-- ballsmacker-radio-6960-4030-am-0250.39-utc-25-feb-2023 | Ballsmacker Radio 6960 & 4030 AM 0250.39 UTC 25 FEB 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 52
-- ballsmacker-radio-6960-am-0102.07-utc-25-mar-2023 | Ballsmacker Radio 6960 AM 0102.07 UTC 25 MAR 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 30
-- ballsmacker-radio-6960-am-0107.08-utc-22-jul-2023 | Ballsmacker Radio 6960 AM 0107.08 UTC 22 JUL 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 108
-- ballsmacker-radio-6960-am-0121-utc-31-oct-2020 | Ballsmacker Radio 6960 AM 0121 UTC 31 OCT 2020.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 74
-- ballsmacker-radio-6960-am-0128.17-utc-18-mar-2023 | Ballsmacker Radio 6960 AM 0128.17 UTC 18 MAR 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 55
-- ballsmacker-radio-6960-am-0144.46-utc-22-apr-2023 | Ballsmacker Radio 6960 AM 0144.46 UTC 22 APR 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 56
-- ballsmacker-radio-6960-am-0153.08-utc-23-sep-2023 | Ballsmacker Radio 6960 AM 0153.08 UTC 23 SEP 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 49
-- ballsmacker-radio-6960-am-0200-utc-2-mar-2024 | Ballsmacker Radio 6960 AM 0200 UTC 2 MAR 2024.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 108
-- ballsmacker-radio-6960-am-0201-utc-13-jan-2024 | Ballsmacker Radio 6960 AM 0201 UTC 13 JAN 2024.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 72
-- ballsmacker-radiuo-6960-am-0208.13-utc-13-may-2023 | Ballsmacker Radiuo 6960 AM 0208.13 UTC 13 MAY 2023.mp3 | Ballsmacker Radio | sexual name (Matt, 1 Dec) | 45
-- big-johnson-radio-via-unid-6950-am-2226.51-utc-19-feb-2023 | Big Johnson Radio via UNID 6950 AM 2226.51 UTC 19 FEB 2023.mp3 | Big Johnson Radio via UNID | sexual name (Matt, 1 Dec) | 19
-- voice-of-the-sons-of-liberty-3310-am-2346.09-utc-18-jan-2025-w-3-hfu | Voice of the Sons of Liberty 3310 AM 2346.09 UTC 18 JAN 2025 (W3HFU).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 40
-- voice-of-the-sons-of-liberty-3315-am-2251.05-utc-26-jan-2025-k-1-vl | Voice of the Sons of Liberty 3315 AM 2251.05 UTC 26 JAN 2025 (K1VL).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 76
-- voice-of-the-sons-of-liberty-6940-am-0115.06-utc-4-may-2024-k-1-vl | Voice of the Sons of Liberty 6940 AM 0115.06 UTC 4 MAY 2024 (K1VL).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 54
-- voice-of-the-sons-of-liberty-6940-am-0115.06-utc-4-may-2024-k-1-vl_202405 | Voice of the Sons of Liberty 6940 AM 0115.06 UTC 4 MAY 2024 (K1VL).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 54
-- voice-of-the-sons-of-liberty-6940-am-2039.58-utc-2-mar-2024-n-1-nte | Voice of the Sons of Liberty 6940 AM 2039.58 UTC 2 MAR 2024 (N1NTE).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 101
-- voice-of-the-sons-of-liberty-6950-am-2250-utc-3-mar-2024 | Voice of the Sons of Liberty 6950 AM 2250 UTC 3 MAR 2024.mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 105
-- voice-of-the-sons-of-liberty-6955-am-1559.17-utc-8-jan-2025-k-3-fef | Voice of the Sons of Liberty 6955 AM 1559.17 UTC 8 JAN 2025 (K3FEF).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 49
-- voice-of-the-sons-of-liberty-6955-am-1859.44-utc-7-apr-2024-k-1-vl | Voice of the Sons of Liberty 6955 AM 1859.44 UTC 7 APR 2024 (K1VL).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 52
-- voice-of-the-sons-of-liberty-6955-am-2100.52-utc-26-jan-2025-btd | Voice of the Sons of Liberty 6955 AM 2100.52 UTC 26 JAN 2025 (BTD).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 77
-- voice-of-the-sons-of-liberty-6955-am-2130.00-utc-4-jan-2025-k-3-fef | Voice of the Sons of Liberty 6955 AM 2130.00 UTC 4 JAN 2025 (K3FEF).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 19
-- voice-of-the-sons-of-liberty-6955-usb-2346.47-utc-2-dec-2024-k-3-fef | Voice of the Sons of Liberty 6955 USB 2346.47 UTC 2 DEC 2024 (K3FEF).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 25
-- voice-of-the-sons-of-liberty-7355-am-2146.31-utc-25-may-2024-k-1-vl | Voice of the Sons of Liberty 7355 AM 2146.31 UTC 25 MAY 2024 (K1VL).mp3 | Voice of the Sons of Liberty | political name, content not checked: held until Matt listens | 27
-- wank-4030-usb-0014-utc-24-dec-2022 | WANK 4030 USB 0014 UTC 24 DEC 2022.mp3 | WANK | sexual name (Matt, 1 Dec) | 28
-- wank-6925-usb-0106.57-utc-26-jun-2023 | WANK 6925 USB 0106.57 UTC 26 JUN 2023.mp3 | WANK | sexual name (Matt, 1 Dec) | 41
-- wank-6925-usb-0208-utc-20-feb-2024 | WANK 6925 USB 0208 UTC 20 FEB 2024.mp3 | WANK | sexual name (Matt, 1 Dec) | 16
-- wbpr-black-panther-radio-6925-usb-1445-utc-8-nov-2020 | WBPR Black Panther Radio 6925 USB 1445 UTC 8 NOV 2020.mp3 | WBPR Black Panther Radio | political name, content not checked: held until Matt listens | 18
-- wdog-then-ballsmacker-radio-6960-am-2332.44-utc-3-nov-2023-k-3-fef | WDOG then Ballsmacker Radio 6960 AM 2332.44 UTC 3 NOV 2023 (K3FEF).mp3 | WDOG then Ballsmacker Radio | sexual name (Matt, 1 Dec) | 109
 
 ## Not used: not a pirate (35)
 
@@ -1110,7 +1469,7 @@
 - voice-of-korea-9435-am-1503.47-utc-13-oct-2023 | Voice of Korea 9435 AM 1503.47 UTC 13 OCT 2023.mp3 | Voice of Korea
 - wbcq-3265.13-am-0101.14-utc-31-dec-2022 | WBCQ 3265.13 AM 0101.14 UTC 31 DEC 2022.mp3 | WBCQ
 
-## Not used: duplicate (22)
+## Not used: duplicate (131)
 
 - ShortwavePirateRadio | Radiomarlene6925Usb0028z-0053z04-12-10.mp3 | Radio Marlene | 6925 kHz USB · 12 Apr 2010, 00:28 UTC
 - ShortwavePirateRadio | UndercoverRadio6925Usb0411z-0532z10-31-09HalloweenSpecial.mp3 | Undercover Radio | 6925 kHz USB · 31 Oct 2009, 04:11 UTC
@@ -1124,8 +1483,117 @@
 - radio-48-via-mix-radio-international-6880-am-2257.31-utc-7-oct-2023_202310 | Radio 48 via Mix Radio International 6880 AM 2257.31 UTC 7 OCT 2023.mp3 | Radio 48 via Mix Radio International | 6880 kHz AM · 7 Oct 2023, 22:57 UTC
 - radio-time-machine-6935-usb-2205.55-utc-20-feb-2023_202302 | Radio Time Machine 6935 USB 2205.55 UTC 20 FEB 2023.mp3 | Radio Time Machine | 6935 kHz USB · 20 Feb 2023, 22:06 UTC
 - unid-6880-am-2301.26-utc-21-dec-2024-k-9-dxi_202412 | UNID 6880 AM 2301.26 UTC 21 DEC 2024 (K9DXI).mp3 | Unidentified pirate | 6880 kHz AM · 21 Dec 2024, 23:01 UTC
+- voice-of-the-sons-of-liberty-6940-am-0115.06-utc-4-may-2024-k-1-vl_202405 | Voice of the Sons of Liberty 6940 AM 0115.06 UTC 4 MAY 2024 (K1VL).mp3 | Voice of the Sons of Liberty | 6940 kHz AM · 4 May 2024, 01:15 UTC
 - wdog-6905-usb-0035.15-utc-24-nov-2024-k-8-bmz | WDOG 6905 USB 0035.15 UTC 24 NOV 2024 (K8BMZ).mp3 | WDOG | 6905 kHz USB · 24 Nov 2024, 00:35 UTC
 - wdog-6925-usb-2232-utc-6-nov-2021_202111 | WDOG 6925 USB 2232 UTC 6 NOV 2021.mp3 | WDOG | 6925 kHz USB · 6 Nov 2021, 22:32 UTC
+- kracker-radio | 2007-0918-0022-6925u-kracker-radio.mp3 | Kracker Radio | 6925 kHz USB · 18 Sep 2007
+- kracker-radio | 2007-1018-rji.mp3 | Radio Jamba International | 18 Oct 2007
+- kracker-radio | 2007-1122 tanks givin.mp3 | Kracker Radio | Tanks Givin · 22 Nov 2007
+- kracker-radio | 2008-0425-rji.mp3 | Radio Jamba International | 25 Apr 2008
+- kracker-radio | 2008-0726-0200-kracker-webcast.mp3 | Kracker Radio | Webcast · 26 Jul 2008
+- kracker-radio | 2008-0726-0300-kracker-webcast.mp3 | Kracker Radio | Webcast · 26 Jul 2008
+- kracker-radio | 2008-0726-0400-kracker-webcast.mp3 | Kracker Radio | Webcast · 26 Jul 2008
+- kracker-radio | 2008-0801-0100-rji-webcast.mp3 | Radio Jamba International | Webcast · 1 Aug 2008
+- kracker-radio | 2008-1228-06-RJI.mp3 | Radio Jamba International | Radio 32 Part 6 · 28 Dec 2008
+- kracker-radio | 2008-1228-09-RJI.mp3 | Radio Jamba International | Radio 32 Part 9 · 28 Dec 2008
+- kracker-radio | 2009-0118 fat pig radio.mp3 | Fat Pig Radio | "Come To Me Jane" · 18 Jan 2009
+- kracker-radio | 2011-0424 rji.mp3 | Radio Jamba International | 24 Apr 2011
+- the-captains-bags | RFE 29 April 2006.mp3 | Radio Free Euphoria | #29 · Apr 2006
+- the-captains-bags | RFE August 2010.mp3 | Radio Free Euphoria | Aug 2010
+- the-captains-bags | RFE Behold and See.mp3 | Radio Free Euphoria | Behold and See
+- the-captains-bags | RFE Californication Hippie Grass.mp3 | Radio Free Euphoria | Californication Hippie Grass
+- the-captains-bags | RFE December Delirium.mp3 | Radio Free Euphoria | December Delirium
+- the-captains-bags | RFE Everybody Smoke Pot.mp3 | Radio Free Euphoria | Everybody Smoke Pot
+- the-captains-bags | RFE February 2010.mp3 | Radio Free Euphoria | Feb 2010
+- the-captains-bags | RFE Fookin Sclhob Radio 29 April 2006.mp3 | Radio Free Euphoria | Fookin Sclhob Radio 29 · Apr 2006
+- the-captains-bags | RFE Hempy New Years Evil 12-31-2010.mp3 | Radio Free Euphoria | Hempy New Years Evil · 31 Dec 2010
+- the-captains-bags | RFE Hempy New Years Evil.mp3 | Radio Free Euphoria | Hempy New Years Evil
+- the-captains-bags | RFE May 2005.mp3 | Radio Free Euphoria | May 2005
+- the-captains-bags | RFE May 2010.mp3 | Radio Free Euphoria | May 2010
+- the-captains-bags | RFE November Inhalation.mp3 | Radio Free Euphoria | November Inhalation
+- the-captains-bags | RFE Scottish Tea.mp3 | Radio Free Euphoria | Scottish Tea
+- the-captains-bags | RFE Spliffmas 2009.mp3 | Radio Free Euphoria | Spliffmas · 2009
+- the-captains-bags | RFE Spliffmas 2010.mp3 | Radio Free Euphoria | Spliffmas · 2010
+- the-captains-bags | RFE Springtime 2009.mp3 | Radio Free Euphoria | Springtime · 2009
+- the-captains-bags | RFE WBCQ Show 11-30-03.mp3 | Radio Free Euphoria | WBCQ Show · 30 Nov 2003
+- the-captains-bags | VOTRM 1 December 1993.mp3 | Voice of the Runaway Maharishi | #1 · Dec 1993
+- the-captains-bags | VOTRM 2 1993.mp3 | Voice of the Runaway Maharishi | #2 · 1993
+- 14march1995radio-azteca | #1-May 1992.mp3 | Radio Azteca | #1 · May 1992
+- 14march1995radio-azteca | #14-March 1995.mp3 | Radio Azteca | #14 · Mar 1995
+- 14march1995radio-azteca | #15-March 1995.mp3 | Radio Azteca | #15 · Mar 1995
+- 14march1995radio-azteca | #16-Nov 1995.mp3 | Radio Azteca | #16 · Nov 1995
+- 14march1995radio-azteca | Kulpsville Especial #2-Feb 1995.mp3 | Radio Azteca | Kulpsville Especial #2 · Feb 1995
+- 14march1995radio-azteca | Music &  ID Spec #3-June 2000.mp3 | Radio Azteca | Music & ID Spec #3 · Jun 2000
+- WkndStudioArchive | Wknd1994WithPirateMike1-95.mp3 | WKND | 1994 With Pirate Mike · Jan 1995
+- WkndStudioArchive | Wknd1994YearInReviewWithPirateMike2-95.mp3 | WKND | 1994 Year In Review With Pirate Mike · Feb 1995
+- WkndStudioArchive | WkndDogKissingShow1995.mp3 | WKND | Dog Kissing Show · 1995
+- WkndStudioArchive | WkndHoundmanSeriesThree7-2-94.mp3 | WKND | Houndman Series Three · 2 Jul 1994
+- WBNY2010 | MonkeyMyanMemorial122112.mp3 | WBNY | Monkey Mayan Memorial · 21 Dec 2012
+- WBNY2010 | WBNYPIRATEFEUD2010.mp3 | WBNY | Pirate Feud · 2010
+- NorthwoodsRadio | Da Camp Show 2009.mp3 | Northwoods Radio | Da Camp Show · 2009
+- NorthwoodsRadio | Jackpine Strings.mp3 | Northwoods Radio | Jackpine Strings
+- NorthwoodsRadio | Northern Classic (new).mp3 | Northwoods Radio | Northern Classic
+- NorthwoodsRadio | Northern Death leveled.mp3 | Northwoods Radio | Northern Death
+- NorthwoodsRadio | Northern Poetry.mp3 | Northwoods Radio | Northern Poetry
+- NorthwoodsRadio | Spring 2007.mp3 | Northwoods Radio | Spring 2007
+- kirktrummelcollection | (Amiga Computer Generated Radio) #1 18 June 1994.mp3 | Amiga Computer Generated Radio | #1 · 18 Jun 1994
+- kirktrummelcollection | (Freedom 40) Final Fling.mp3 | Freedom 40 | Fling
+- kirktrummelcollection | (Freedom 40).mp3 | Freedom 40 | 
+- kirktrummelcollection | (KTVI) #1 Pink Floyd.mp3 | KTVI | #1 Pink Floyd
+- kirktrummelcollection | (KTVI) #2 Sick Of The Sixties.mp3 | KTVI | #2 Sick Of The Sixties
+- kirktrummelcollection | (Pan Global Wireless) #1 The Sloppy Sex Episode.mp3 | Pan Global Wireless | #1 The Sloppy Sex Episode
+- kirktrummelcollection | (Quantum State Laboratory) #1 Mind Control Experiment.mp3 | Quantum State Laboratory | #1 Mind Control Experiment
+- kirktrummelcollection | (Quantum State Labratory) #2.mp3 | Quantum State Laboratory | #2
+- kirktrummelcollection | (Quantum State Labratory) #3 Halloween.mp3 | Quantum State Laboratory | #3 Halloween
+- kirktrummelcollection | (Radio 43).mp3 | Radio 43 | 
+- kirktrummelcollection | (Radio Airplane Radio Doomsday) Joint Halloween 1994 Show T.mp3 | Radio Airplane Radio Doomsday | Joint Halloween Show T · 1994
+- kirktrummelcollection | (Radio Doomsday) #01 First Broadcast.mp3 | Radio Doomsday | #1 First Broadcast
+- kirktrummelcollection | (Radio Doomsday) #02.mp3 | Radio Doomsday | #2
+- kirktrummelcollection | (Radio Doomsday) #03 South Pacific Test.mp3 | Radio Doomsday | #3 South Pacific Test
+- kirktrummelcollection | (Radio Doomsday) #06 19 March Short Program.mp3 | Radio Doomsday | #6 19 March Short Program
+- kirktrummelcollection | (Radio Doomsday) #07.mp3 | Radio Doomsday | #7
+- kirktrummelcollection | (Radio Doomsday) 1st Anniversary Show.mp3 | Radio Doomsday | 1st Anniversary Show
+- kirktrummelcollection | (Radio Doomsday) 4 Years To Life.mp3 | Radio Doomsday | 4 Years to Life
+- kirktrummelcollection | (Radio Doomsday) Pirate Radio Insanity Three Take A Walk (2).mp3 | Radio Doomsday | Pirate Radio Insanity Three Take A Walk
+- kirktrummelcollection | (Radio Doomsday) Pirate Radio Insanity Three Take A Walk On.mp3 | Radio Doomsday | Pirate Radio Insanity Three Take A Walk On
+- kirktrummelcollection | (Radio Doomsday) RF Shock Therapy Air Play Version.mp3 | Radio Doomsday | RF Shock Therapy Air Play Version
+- kirktrummelcollection | (Radio Doomsday) RF Shock Therapy Show Extended Version.mp3 | Radio Doomsday | RF Shock Therapy Show Extended Version
+- kirktrummelcollection | (Spam Radio) #4.mp3 | Spam Radio | #4
+- kirktrummelcollection | (Voice Of The Daleks) #1.mp3 | Voice Of The Daleks | #1
+- kirktrummelcollection | (Voice Of The Daleks) #2.mp3 | Voice Of The Daleks | #2
+- kirktrummelpiratearchivev1 | Altered States Radio, Labor Day 1995.mp3 | Altered States Radio | Labor Day · 1995
+- kirktrummelpiratearchivev1 | Bob Dylan Radio.mp3 | Bob Dylan Radio | 
+- kirktrummelpiratearchivev1 | Freedom 40, Final Fling.mp3 | Freedom 40 | Fling
+- kirktrummelpiratearchivev1 | KTVI, 1 Pink Floyd.mp3 | KTVI | #1 Pink Floyd
+- kirktrummelpiratearchivev1 | Pan Global Wireless, 1 Sloppy Sex Episode.mp3 | Pan Global Wireless | #1 Sloppy Sex Episode
+- kirktrummelpiratearchivev1 | Quantum State Laboratory, Mind Control Experiment 1.mp3 | Quantum State Laboratory | Mind Control Experiment 1
+- kirktrummelpiratearchivev1 | Radio 69, 1995.mp3 | Radio 69 | 1995
+- kirktrummelpiratearchivev1 | Radio Airplane, 1 Maiden Voyage.mp3 | Radio Airplane | #1 Maiden Voyage
+- kirktrummelpiratearchivev1 | Radio Airplane, 2.mp3 | Radio Airplane | #2
+- kirktrummelpiratearchivev1 | Radio Airplane, Pirate Radio Insanity 2 show.mp3 | Radio Airplane | Pirate Radio Insanity 2 show
+- kirktrummelpiratearchivev1 | Radio Azteca, 12.mp3 | Radio Azteca | #12
+- kirktrummelpiratearchivev1 | Radio Doomsday, 4 Years to Life.mp3 | Radio Doomsday | 4 Years to Life
+- kirktrummelpiratearchivev1 | Radio Doomsday, RF Shock Therapy.mp3 | Radio Doomsday | RF Shock Therapy
+- kirktrummelpiratearchivev1 | Radio Esoterica, 6.mp3 | Radio Esoterica | #6
+- kirktrummelpiratearchivev1 | Radio Esoterica, 7.mp3 | Radio Esoterica | #7
+- kirktrummelpiratearchivev1 | Radio Garbanzo, 11 Road Trip.mp3 | Radio Garbanzo | #11 Road Trip
+- kirktrummelpiratearchivev1 | Radio Garbanzo, 12 Fun on the Farm.mp3 | Radio Garbanzo | #12 Fun on the Farm
+- kirktrummelpiratearchivev1 | Radio Nonsense, Return from Ulisville.mp3 | Radio Nonsense | Return from Ulisville
+- kirktrummelpiratearchivev1 | Radio USA, All Shortwave Show.mp3 | Radio USA | All Shortwave Show
+- kirktrummelpiratearchivev1 | Radio Xanax, 3 The Dangers of Xanax.mp3 | Radio Xanax | #3 The Dangers of Xanax
+- kirktrummelpiratearchivev1 | SPAM Radio, 4.mp3 | SPAM Radio | #4
+- kirktrummelpiratearchivev1 | Tangerine Radio, Electronic Sheep.mp3 | Tangerine Radio | Electronic Sheep
+- kirktrummelpiratearchivev1 | The Asylum, Act 1.mp3 | The Asylum | Act 1
+- kirktrummelpiratearchivev1 | The Asylum, Act 2.mp3 | The Asylum | Act 2
+- kirktrummelpiratearchivev1 | The Crooked Man.mp3 | The Crooked Man | 
+- kirktrummelpiratearchivev1 | The Free Hope Experience, 1.mp3 | The Free Hope Experience | #1
+- kirktrummelpiratearchivev1 | The Free Hope Experience, 2.mp3 | The Free Hope Experience | #2
+- kirktrummelpiratearchivev1 | Voice of Hell.mp3 | Voice of Hell | 
+- kirktrummelpiratearchivev1 | Voice of the Real World.mp3 | Voice of the Real World | 
+- kirktrummelpiratearchivev1 | WEED, All Good Children are starving in Somalia.mp3 | WEED | All Good Children are starving in Somalia
+- kirktrummelpiratearchivev1 | WRDM.mp3 | WRDM | 
+- radio-1700-02 | Radio 1700-02.mp3 | Radio 1700 | #2
+- rtm-mlk-special_202407 | RTM MLK Special.mp3 | Radio Time Machine | MLK Special
 - 02-john-peel-perfumed-garden-radio-london-18.07.67 | #02 John Peel Perfumed Garden Radio London 18.07.67.mp3 | Radio London | 1967-07-18
 - 03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club | London 00 07 1965 1742-1828 Kenny And Cash {Some Edits}.mp3 | Radio London | 1965-07
 - 03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club | London 29 07 1966 0703-0803 Kenny Everett  .mp3 | Radio London | 1966-07-03
@@ -1134,6 +1602,63 @@
 - 05-john-peel-show-radio-london-11-08-67 | #05 John Peel Show Radio London 11 08 67.mp3 | Radio London | 1967-08-11
 - 06.4-london-final-perfumed-garden-14-08-67-part-4 | #06.4 London Final Perfumed Garden 14 08 67 Part 4.mp3 | Radio London | 1967-08-14
 - 390-27-06-1967-2057-2201-david-sinclair-serenade | 390 - 27-06-1967 - 2057-2201 - David Sinclair - Serenade.mp3 | Radio 390 | 1967-06-27
+
+## Not used: held (54)
+
+- ShortwavePirateRadioCont | BigBoobsRadio6924_9Am2356z-0020z02-17_18-12.mp3 | Big Boobs Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 24
+- ShortwavePirateRadioCont | BigBoobsRadio6925Am-usb0136z-0159z03-06-12.mp3 | Big Boobs Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 24
+- ShortwavePirateRadioCont | BigBoobsRadio6925Am-usb0212z-0236z08-04-13.mp3 | Big Boobs Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 24
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0127z-0235z07-15-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 68
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0211z-0246z07-30-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 36
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0229z-0246z04-20-12.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 17
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0237z-0301z08-06-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 24
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0317z-0348z07-21-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 32
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0400z-0418z07-18-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 18
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0442z-0504z08-06-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 22
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0514z-0530z07-21-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 16
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0557z-0635z07-12-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 38
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0632z-0712z07-22-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 39
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0807z-0839z07-12-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 31
+- ShortwavePirateRadioCont | PepeeVaginaRadio6925Usb0358z-0417z07-20-12.mp3 | Pepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 19
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ball Smacker Radio 6960 AM 0244z-0354z 12-16-23.mp3 | Ball Smacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 71
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | BallSmacker Radio 6960 AM 0311z-0344z 02-10-24.mp3 | Ball Smacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 33
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ballsmacker Radio 6960 AM 0103z-0150z 06-26-22.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 47
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ballsmacker Radio 6960 AM 0305z-0338z 11-11-23.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 34
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ballsmaker Radio 6960 LSB 0207z-0242z 09-11-22.mp3 | Ballsmaker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 35
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Chocolate Covered Goat Balls (Zeke) 6933 USB 2351z-0010z 04-01-21.mp3 | Chocolate Covered Goat Balls (Zeke) | sexual name: held until Matt listens (case by case, 2 Dec) | 20
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0107z-0132z10-12-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 25
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0113z-0147z10-06-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 34
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0121z-0158z09-16-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 37
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0234z-0255z09-24-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 21
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0237z-0324z10-14-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 47
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0341z-0357z10-13-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 16
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0359z-0439z09-14-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 41
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6925Usb0403z-0502z06-12-14.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 59
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Ppvr6930Usb0327z-035409-29-13.mp3 | Peepee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 27
+- 2010OffAirPirateRecordings | 03111KTIT.mp3 | KTIT | sexual name: held until Matt listens (case by case, 2 Dec) | 76
+- Pirate_Radio_Recordings_2007 | WBNY022107.mp3 | WBNY Sex Show | sexual name: held until Matt listens (case by case, 2 Dec) | 26
+- naspv3 | BIG JOHNSON  RADIO #1-1995.mp3 | BIG Johnson Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 45
+- CanklecatsShortwavePirateRadioCollection | Pee-Pee-Vagina-Radio_6925USB_4-20-12_0230z.mp3 | Pee Pee Vagina Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 17
+- CanklecatsShortwavePirateRadioCollection | CanklecatsShortwavePirateRadioCollection#78c91679776e | (screened) | screened: a slur in its name; held until Matt listens | 67
+- ballsmacker-radio-3480-am-0155-utc-7-nov-2020 | Ballsmacker Radio 3480 AM 0155 UTC 7 NOV 2020.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 90
+- ballsmacker-radio-4030-am-0058-utc-6-nov-2021 | Ballsmacker Radio 4030 AM 0058 UTC 6 NOV 2021.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 99
+- ballsmacker-radio-4030-am-0100-utc-30-oct-2021 | Ballsmacker Radio 4030 AM 0100 UTC 30 Oct 2021.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 72
+- ballsmacker-radio-6960-4030-am-0250.39-utc-25-feb-2023 | Ballsmacker Radio 6960 & 4030 AM 0250.39 UTC 25 FEB 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 52
+- ballsmacker-radio-6960-am-0102.07-utc-25-mar-2023 | Ballsmacker Radio 6960 AM 0102.07 UTC 25 MAR 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 30
+- ballsmacker-radio-6960-am-0107.08-utc-22-jul-2023 | Ballsmacker Radio 6960 AM 0107.08 UTC 22 JUL 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 108
+- ballsmacker-radio-6960-am-0121-utc-31-oct-2020 | Ballsmacker Radio 6960 AM 0121 UTC 31 OCT 2020.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 74
+- ballsmacker-radio-6960-am-0128.17-utc-18-mar-2023 | Ballsmacker Radio 6960 AM 0128.17 UTC 18 MAR 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 55
+- ballsmacker-radio-6960-am-0144.46-utc-22-apr-2023 | Ballsmacker Radio 6960 AM 0144.46 UTC 22 APR 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 56
+- ballsmacker-radio-6960-am-0153.08-utc-23-sep-2023 | Ballsmacker Radio 6960 AM 0153.08 UTC 23 SEP 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 49
+- ballsmacker-radio-6960-am-0200-utc-2-mar-2024 | Ballsmacker Radio 6960 AM 0200 UTC 2 MAR 2024.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 108
+- ballsmacker-radio-6960-am-0201-utc-13-jan-2024 | Ballsmacker Radio 6960 AM 0201 UTC 13 JAN 2024.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 72
+- ballsmacker-radiuo-6960-am-0208.13-utc-13-may-2023 | Ballsmacker Radiuo 6960 AM 0208.13 UTC 13 MAY 2023.mp3 | Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 45
+- big-johnson-radio-via-unid-6950-am-2226.51-utc-19-feb-2023 | Big Johnson Radio via UNID 6950 AM 2226.51 UTC 19 FEB 2023.mp3 | Big Johnson Radio via UNID | sexual name: held until Matt listens (case by case, 2 Dec) | 19
+- wank-4030-usb-0014-utc-24-dec-2022 | WANK 4030 USB 0014 UTC 24 DEC 2022.mp3 | WANK | sexual name: held until Matt listens (case by case, 2 Dec) | 28
+- wank-6925-usb-0106.57-utc-26-jun-2023 | WANK 6925 USB 0106.57 UTC 26 JUN 2023.mp3 | WANK | sexual name: held until Matt listens (case by case, 2 Dec) | 41
+- wank-6925-usb-0208-utc-20-feb-2024 | WANK 6925 USB 0208 UTC 20 FEB 2024.mp3 | WANK | sexual name: held until Matt listens (case by case, 2 Dec) | 16
+- wdog-then-ballsmacker-radio-6960-am-2332.44-utc-3-nov-2023-k-3-fef | WDOG then Ballsmacker Radio 6960 AM 2332.44 UTC 3 NOV 2023 (K3FEF).mp3 | WDOG then Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 109
+- WSEX1971 | WSEX1971.mp3 | WSEX | sexual name: held until Matt listens (case by case, 2 Dec): a 1971 Yonkers pirate, its own studio aircheck | 29
 
 ## Not used: not shortwave (104)
 
@@ -1456,6 +1981,13 @@
 - yhwh-7475-am-0426.47-utc-20-feb-2025-thetis | YHWH 7475 AM 0426.47 UTC 20 FEB 2025 (Thetis).mp3 | YHWH 7475 AM 0426 UTC 20 FEB 2025
 - yhwh-7475-am-0451.09-utc-4-jul-2023 | YHWH 7475 AM 0451.09 UTC 4 JUL 2023.mp3 | YHWH 7475 AM 0451 UTC 4 JUL 2023
 - yhwh-7475-am-0519.12-utc-11-nov-2024-utah | YHWH 7475 AM 0519.12 UTC 11 NOV 2024 (Utah).mp3 | YHWH 7475 AM 0519 UTC 11 NOV 2024
+
+## Not used: own: an FM pirate (4)
+
+- kirktrummelpiratearchivev1 | Music Radio, 92.0 MHz New York City.mp3
+- kirktrummelpiratearchivev1 | Nine FM, 92.0 MHz New York City.mp3
+- kirktrummelpiratearchivev1 | WBLR, 91.8 MHz New York City.mp3
+- kirktrummelpiratearchivev1 | WTNT, 91.9 MHz New York City.mp3
 
 ## Not used: offshore: no 1960s date (63)
 

@@ -1,31 +1,35 @@
 {
+ "note": "What 6925 holds back, and what Matt has cleared. His rule (2 Dec): offensive content airs, for authenticity, under the warning on the About page; anything held is decided case by case once he has listened. Screened recordings are listed by a hash of their name (research/numbers/curate.py).",
  "stations": {
-  "Peepee Vagina Radio": "sexual name (Matt, 1 Dec)",
-  "Pepee Vagina Radio": "sexual name (Matt, 1 Dec)",
-  "PPVR": "sexual name: Peepee Vagina Radio's initials (Matt, 1 Dec)",
-  "Big Boobs Radio": "sexual name (Matt, 1 Dec)",
-  "Ballsmacker Radio": "sexual name (Matt, 1 Dec)",
-  "Ball Smacker Radio": "sexual name (Matt, 1 Dec)",
-  "Ballsmaker Radio": "sexual name (Matt, 1 Dec)",
-  "WDOG then Ballsmacker Radio": "sexual name (Matt, 1 Dec)",
-  "Bust A Nut Radio": "sexual name (Matt, 1 Dec)",
-  "Big Johnson Radio": "sexual name (Matt, 1 Dec)",
-  "BIG Johnson Radio": "sexual name (Matt, 1 Dec)",
-  "Big Johnson Radio via UNID": "sexual name (Matt, 1 Dec)",
-  "KTIT": "sexual name (Matt, 1 Dec)",
-  "WBNY Sex Show": "sexual name (Matt, 1 Dec)",
-  "Chocolate Covered Goat Balls (Zeke)": "sexual name (Matt, 1 Dec)",
-  "Pee Pee Vagina Radio": "sexual name (Matt, 1 Dec)",
-  "Voice of the Sons of Liberty": "political name, content not checked: held until Matt listens",
-  "Voice Of The Sons Of Liberty": "political name, content not checked: held until Matt listens",
-  "The Voice of the Sons of Liberty": "political name, content not checked: held until Matt listens",
-  "WBPR Black Panther Radio": "political name, content not checked: held until Matt listens",
-  "Alex Jones": "political name, content not checked: held until Matt listens",
-  "WANK": "sexual name (Matt, 1 Dec)",
-  "United Militia Patriot Bingo": "political name, content not checked: held until Matt listens",
-  "United Patriot Militia Bingo": "political name, content not checked: held until Matt listens"
+  "Peepee Vagina Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "Pepee Vagina Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "PPVR": "sexual name: held until Matt listens (case by case, 2 Dec): Peepee Vagina Radio's initials",
+  "Big Boobs Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "Ballsmacker Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "Ball Smacker Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "Ballsmaker Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "WDOG then Ballsmacker Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "Big Johnson Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "BIG Johnson Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "Big Johnson Radio via UNID": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "KTIT": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "WBNY Sex Show": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "Chocolate Covered Goat Balls (Zeke)": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "Pee Pee Vagina Radio": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "WANK": "sexual name: held until Matt listens (case by case, 2 Dec)",
+  "WSEX": "sexual name: held until Matt listens (case by case, 2 Dec): a 1971 Yonkers pirate, its own studio aircheck"
+ },
+ "cleared": {
+  "Bust A Nut Radio": "Matt listened, 2 Dec: a parody of the old Bud Light salute ads, then music; nothing offensive but the name",
+  "Voice of the Sons of Liberty": "Matt, 2 Dec: Christian conservative talk",
+  "Voice Of The Sons Of Liberty": "Matt, 2 Dec: Christian conservative talk",
+  "The Voice of the Sons of Liberty": "Matt, 2 Dec: Christian conservative talk",
+  "WBPR Black Panther Radio": "Matt, 2 Dec: what it says on the label",
+  "Alex Jones": "Matt, 2 Dec: a pirate relay of Alex Jones",
+  "United Patriot Militia Bingo": "Matt, 2 Dec: a parody of militia broadcasting",
+  "United Militia Patriot Bingo": "Matt, 2 Dec: a parody of militia broadcasting"
  },
  "files": {
-  "CanklecatsShortwavePirateRadioCollection#78c91679776e": "hateful (screened)"
+  "CanklecatsShortwavePirateRadioCollection#78c91679776e": "screened: a slur in its name; held until Matt listens"
  }
 }

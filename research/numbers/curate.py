@@ -8,15 +8,18 @@ recordings, shortwave oddities, Sealord's pirate studio recordings and the 1960s
 Programs (p), each an Archive item's files, by group (g):
   n  North American shortwave pirates heard off the air: listeners' recordings, 15 minutes to 3 hours
   s  Sealord's studio recordings: the shows as the pirates made them
+  o  the stations' own recordings: the shows as the pirates put them on the air, from their own copies (Kracker Radio's
+     archive, Captain Ganja's, Radio Azteca's, Kirk Trummel's collections and others; Matt, 2 Dec)
   u  1960s British offshore stations (Radio Caroline, Radio London, Radio 390 and the rest), heard off the air
 Fills (f), what plays between programs, by kind (k):
   num  numbers stations: The Conet Project (Irdial-Discs), and listeners' recordings of others, picked by hand (NUMBERS)
   odd  other signals heard on the band: fishermen, utility and military voice, data, the unidentified
 A program's entry is "file|seconds|station|line": line, what the page shows under the station's name (the frequency,
 mode, date and time it was heard). A fill's is "file|seconds|title|line".
-Held (held.json): stations and recordings that don't air. Matt's rule: nothing hateful, and not the stations
-with sexual names. A screen of names and titles for hateful terms runs where its private term list is (SCREEN, outside
-the repository); what it holds is listed in held.json by identifier and file only.
+Held (held.json): stations and recordings that don't air. Matt's rule (2 Dec): offensive content airs, for
+authenticity, under a warning; what's held is decided case by case, by Matt, once he has listened, and what he clears
+is listed under "cleared". A screen of names and titles for slurs runs where its private term list is (SCREEN,
+outside the repository); what it holds is listed in held.json by identifier and file only, until Matt decides.
 """
 import gzip, hashlib, json, os, re, sys
 from collections import Counter, defaultdict
@@ -66,6 +69,44 @@ OFFSHORE_FROM = {'radiooverboard@mail.com', 'palfrey.kemp.foundation@gmail.com',
                  '208luxy@gmail.com', 'archiverecordings@gmail.com', 'robc@unbook.myzen.co.uk', 'kim.kparis@gmail.com', 'saltwaterradio@gmail.com',
                  'jack.mortimer@aol.com', 'me@yottatsa.name'}
 
+# The stations' own recordings (Matt, 2 Dec: "include on-air recordings"): the shows as the pirates put them on the air,
+# from their own copies rather than a listener's receiver. Shortwave pirates only, each also heard off the air in the
+# library above (an FM pirate's show, by its frequency, stays out). Archive item: the station its files are, or None where
+# each file's name gives its own. In this order: a station's own archive first, so a copy also in a collection is the one
+# left out as a duplicate.
+OWN = {'kracker-radio': 'Kracker Radio', 'the-captains-bags': None, '14march1995radio-azteca': 'Radio Azteca',
+       'WkndStudioArchive': 'WKND', 'WBNY2010': 'WBNY', 'VoiceOfNextThursday': 'Voice of Next Thursday', 'NorthwoodsRadio': 'Northwoods Radio',
+       '20140218WorldOfRationalEnergy': 'Wonderland', '20140909InterviewWithBlackHogBrewing': 'Wonderland',
+       '20150217HaroldTheIronmonger': 'Wonderland', '2017-03-18-v-02-e-92': 'Wonderland', 'voiceofcommunism': 'Voice of Communism',
+       '19700923Wkov': 'WKOV', 'WSEX1971': 'WSEX', 'kirktrummelcollection': None, 'kirktrummelpiratearchivev1': None}
+OWN_FROM = {'shortwavemaildrop@gmail.com'}  # a maildrop's uploads of pirates' studio audio: an item a show, its title the station
+# Where an archive holds several stations' shows, the one a file's name gives (first match wins; None: the match, in capitals)
+OWN_STATION = [(r'\brji\b|jamba', 'Radio Jamba International'), (r'\b([wkcx]bzo)\b', None), (r'mike gaukin', 'Voice of Mike Gaukin'),
+               (r'\bwpmr\b', 'WPMR'), (r'\bkraq\b', 'KRAQ'), (r'fat pig', 'Fat Pig Radio'), (r'alter ego', 'Voice of the Alter Ego'),
+               (r'angry drill', 'Voice of the Angry Drill'), (r'radio free stubby', 'Radio Free Stubby'),
+               (r'^rfe\b|free euphoria', 'Radio Free Euphoria'), (r'^votrm\b|maharishi', 'Voice of the Runaway Maharishi'),
+               (r'^(6ycat|wpup|xbzo)\b', None), (r'microdot', 'Microdot Radio'), (r'gnob', 'Gnob Radio'), (r'^ganja\b', 'Captain Ganja'),
+               (r'influenza', 'Voice of Influenza'), (r'^msr\b|mystery science', 'Mystery Science Radio'),
+               (r'^rtm\b|radio time machine', 'Radio Time Machine'), (r'leibowitz|^unid 1$', 'Radio Leibowitz'),
+               (r'quantum state lab', 'Quantum State Laboratory')]
+FM_FREQ = re.compile(r'\b(8[89]|9\d|10[0-7])(\.\d+)?\s*mhz', re.I)
+SEASON = r'(spring|summer|fall|autumn|winter)'
+OWN_CAPS = {'fm', 'am', 'dj', 'id', 'ids', 'mda', 'dxer', 'jfk', 'usa', 'nffr', 'cvs', 'wbcq', 'irrs', 'ufo', 'tv', 'mlk', 'xam', 'rni', 'vmg', 'othr', 'wmpr', 'wbzo', 'cklw'}
+# A few names the rules above can't read (an Archive item and file: the station, or None to keep it, and the show)
+OWN_FIX = {'WBNY2010/ALFANSOMEMEMSTATION.mp3': (None, 'Al Fansome Memorial Station'), 'WBNY2010/BADFRIDAY.mp3': (None, 'Bad Friday'),
+           'WBNY2010/MonkeyMyanMemorial122112.mp3': (None, 'Monkey Mayan Memorial'), 'WBNY2010/PirateWar2011VICTORYshow.mp3': (None, 'Pirate War Victory Show'),
+           'WBNY2010/WBNYEASTER2010.mp3': (None, 'Easter'), 'WBNY2010/WBNYEASTER2012.mp3': (None, 'Easter'), 'WBNY2010/WBNYMDATELETHON2010.mp3': (None, 'MDA Telethon'),
+           'WBNY2010/WBNYMONKEYDXERREVIEW2012.mp3': (None, 'Monkey DXer Review'), 'WBNY2010/WBNYPIRATEFEUD2010.mp3': (None, 'Pirate Feud'),
+           'WBNY2010/WBNYSUPERSTATION2010.mp3': (None, 'Superstation'), 'WBNY2010/WRRR.mp3': ('WRRR', ''), 'WBNY2010/Wbny-mda-telethon2012.mp3': (None, 'MDA Telethon'),
+           'the-captains-bags/MicrodotRadio-3(1995).mp3': (None, '#3 Trivia'), 'the-captains-bags/MicrodotRadio1(7-94).mp3': (None, '#1', '1994-07'),
+           'the-captains-bags/RFE 11-11.mp3': (None, '11-11'), 'kracker-radio/2011-0731 rji \'\'radio\'\'.mp3': (None, '“Radio”'),
+           'kirktrummelpiratearchivev1/Radio Doomsday, 4 Years to Life.mp3': (None, '4 Years to Life'),
+           'kirktrummelcollection/(Radio Doomsday) 4 Years To Life.mp3': (None, '4 Years to Life'),
+           'the-captains-bags/THE JOINT-KNBS-R.FREE EUPHORIA-1995.mp3': (None, 'The Joint, KNBS'),
+           'the-captains-bags/XBZO - Cinco de Mayo 2011.mp3': (None, 'Cinco de Mayo', '2011-05-05'), 'unid-1/UNID 1.mp3': (None, 'Part 1'),
+           'the-captains-bags/VoiceOfTheRunawayMaharishima.mp3': (None, '')}
+OWN_NUMBERED = {'the-captains-bags', 'kirktrummelpiratearchivev1', 'kirktrummelcollection'}  # "Voice of Juliet, 2 Yes...": show 2
+
 # Numbers stations other than The Conet Project: listeners' recordings, picked by hand from the survey's hits (curate.md
 # lists them). Each with the station as the page names it, where the recording's own name doesn't.
 NUMBERS = {
@@ -99,7 +140,7 @@ CONET = 'ird059'
 # Christmas and New Year's shows (heard on the 24th or 25th of December, or the 31st or the 1st of January, the
 # evening before UTC's midnight counting as the day before, or naming the holiday) wait for the holiday: they air on
 # its days (catalog/holiday.json's window, as the other stations' holiday programs), not in a week in June.
-XMAS = re.compile(r'christmas|xmas|x-mas|\bnoel\b|santa claus|\bsanta\b(?!\s+(cruz|fe|monica|barbara|ana|rosa|clara))|yule', re.I)
+XMAS = re.compile(r'christmas|xmas|x-mas|spliffmas|chrstmas|\bnoel\b|santa claus|\bsanta\b(?!\s+(cruz|fe|monica|barbara|ana|rosa|clara))|yule', re.I)
 NEWYEAR = re.compile(r'new ?years?\b|\bnye\b|hogmanay', re.I)
 
 
@@ -204,12 +245,78 @@ def uk_who(t):
     return s[:60]
 
 
+
+def own_parse(t, monthyear=False, dmy=False):
+    """A pirate's own file name: its date (YYYY-MM-DD, YYYY-MM or YYYY), the date as the page gives it, and the rest of
+    the name, the show. monthyear: "10-94" is October 1994 (WKND's names), not a show number."""
+    t = re.sub(r'\.mp3$', '', t, flags=re.I)
+    t = re.sub(r'_+', ' ', t)
+    if ' ' not in t.strip():  # WkndDogKissingShow1995: words from the capitals
+        t = re.sub(r'(?<=[a-z])(?=[A-Z0-9])|(?<=[0-9])(?=[A-Z][a-z])', ' ', t)
+    mon = '|'.join(FULLMONTH + ['sept'] + [x.lower() for x in MONTHS])
+    month = lambda w: [x[:3] for x in FULLMONTH].index(w[:3].lower()) + 1
+    date = shown = None
+    def cut(m):
+        return (t[:m.start()] + ' ' + t[m.end():]).strip()
+    if (m := re.search(r'(?<!\d)(19[6-9]\d|20[0-2]\d)-?(0[1-9]|1[0-2])-?([0-3]\d)(?!\d)', t)):  # 2005-1031, 2009-07-12, 20140218
+        date, t = f'{m[1]}-{m[2]}-{m[3]}', cut(m)
+        t = re.sub(r'^[\s-]*\d{4}\b', '', t)  # a time after the date: 2007-0728-0108-...
+    elif (m := re.search(r'(?<![\d.#])(\d{1,2})-(\d{1,2})-(\d{4}|\d{2})(?![\d.])', t)) and 1 <= int(m[1]) <= 12 and 1 <= int(m[2]) <= 31:
+        y = m[3] if len(m[3]) == 4 else ('19' if int(m[3]) > 40 else '20') + m[3]
+        date, t = f'{y}-{int(m[1]):02d}-{int(m[2]):02d}', cut(m)
+    elif (m := re.search(r'(?<!\d)(0[1-9]|1[0-2])([0-3]\d)(\d{2})$', t)):  # MonkeyMyanMemorial122112, Radio Time Machine 101823
+        date, t = f'20{m[3]}-{m[1]}-{m[2]}', cut(m)
+    elif (m := re.search(r'(?<!\d)(19[6-9]\d|20[0-2]\d)[ -](0[1-9]|1[0-2])(?![\d-])', t)):  # MSR 2023-06
+        date, t = f'{m[1]}-{m[2]}', cut(m)
+    elif dmy and (m := re.search(r'(?<!\d)(\d{1,2})\s+(' + mon + r')\.?\s+(19[6-9]\d|20[0-2]\d)', t, re.I)) and int(m[1]) <= 31:
+        date, t = f'{m[3]}-{month(m[2]):02d}-{int(m[1]):02d}', cut(m)
+    elif (m := re.search(r'(#\s*\d+\s+)(\d{1,2})\s+(' + mon + r')\.?\s+(19[6-9]\d|20[0-2]\d)', t, re.I)):
+        date, t = f'{m[4]}-{month(m[3]):02d}-{int(m[2]):02d}', (t[:m.start()] + ' ' + m[1] + t[m.end():]).strip()
+    elif (m := re.search(r'\b(' + mon + r')[a-z]*\.?,?\s*(19[6-9]\d|20[0-2]\d)(?!\d)', t, re.I)):
+        date, t = f'{m[2]}-{month(m[1]):02d}', cut(m)
+    elif (m := re.search(r'\b' + SEASON + r'\s+(19[6-9]\d|20[0-2]\d)(?!\d)', t, re.I)):
+        date, shown, t = m[2], f'{m[1].capitalize()} {m[2]}', cut(m)
+    elif monthyear and (m := re.search(r'(?<!\d)(1[0-2]|0?[1-9])-(\d{2})(?!\d)', t)):
+        date, t = ('19' if int(m[2]) > 40 else '20') + m[2] + f'-{int(m[1]):02d}', cut(m)
+    elif (m := re.search(r'(?<!\d)(19[6-9]\d|20[0-2]\d)(?!\d)', t)):
+        date, t = m[1], cut(m)
+    return date, shown or date_text(date), t
+
+
+def own_show(t, st, numbered=False):
+    """What's left of a pirate's own file name once the date is out: the show, without the station's name."""
+    s = re.sub(r'^\s*\(.*?\)|\(new\)|\bleveled\b|\bfinal( edit)?\b|\(\d\)|^\W+', ' ', t, flags=re.I)
+    words = [re.escape(w) for w in re.findall(r"[\w']+", st)]
+    for pat in ([r'\b' + r'\W*'.join(words) + r'\b'] if words else []) + [r'^\s*(rfe|votrm|msr|rtm|nwr|vont|wknd|wbny|rji|kracker( radio)?|krackers?|r\.?)\b',
+                                                                             r'\b(radio jamba international|kracker radio|rji)\b', r'^\s*\(.*?\)']:
+        s = re.sub(pat, ' ', s, flags=re.I)
+    s = re.sub(r'\boff air\b', ' ', s, flags=re.I)
+    s = re.sub(r'\s*[-,]\s*|\s+', ' ', s).strip(' -,.')
+    s = re.sub(r'^#(?!\d)\s*', '', s)
+    if s and (s.islower() or s.isupper()):
+        s = ' '.join(w.upper() if w.lower() in OWN_CAPS or re.search(r'\d', w) and re.search(r'[a-z]', w, re.I) else w
+                     if re.search(r'\d', w) or len(w) < 3 and s.isupper() else w.capitalize() for w in s.split())
+    s = re.sub(r"^'s\b\s*", '', s)
+    fq = re.search(r'\b(\d{4,5})(usb|lsb|am|u|l)\b', s, re.I)  # 6925u: the frequency it went out on
+    if fq:
+        s = (s[:fq.start()] + s[fq.end():]).strip()
+    s = re.sub(r'#0+(?=\d)', '#', s)
+    if numbered and (m := re.match(r'(\d{1,2})\s+(?=\S)', s)):
+        s = '#' + str(int(m[1])) + ' ' + s[m.end():]
+    s = '#' + str(int(s)) if re.fullmatch(r'\d{1,3}', s) else s
+    if fq:
+        mode = {'u': 'USB', 'l': 'LSB'}.get(fq[2].lower(), fq[2].upper())
+        s = ' · '.join(x for x in [f'{fq[1]} kHz {mode}', s] if x)
+    return s
+
+
 def main():
     d = json.load(gzip.open(os.path.join(HERE, 'details.json.gz'), 'rt', encoding='utf-8'))
     items, groups = d['items'], d['groups']
     held_path = os.path.join(HERE, 'held.json')
     held = json.load(open(held_path)) if os.path.exists(held_path) else {'stations': {}, 'files': {}}
     hold_st = {k.lower(): v for k, v in held['stations'].items()}
+    cleared = held.get('cleared', {})  # Matt's decisions to air what a rule or the screen held
     hate = screen_terms()
     progs, fills, hols, report = defaultdict(list), defaultdict(list), defaultdict(list), defaultdict(list)
     seen = set()
@@ -217,9 +324,11 @@ def main():
     def screened(ident, f, *names):
         """Whether the private screen holds this recording; its key in held.json is a hash, so no screened name is committed."""
         k = ident + '#' + hashlib.sha1((ident + '/' + f['name']).encode()).hexdigest()[:12]
+        if k in cleared:
+            return False
         if k in held['files'] or (hate and hate.search(' '.join([*names, f['name'], f.get('title') or '']))):
-            held['files'][k] = 'hateful (screened)'
-            report['held'].append((ident, k, '(screened)', 'hateful (screened)', round(f['secs'] / 60)))
+            held['files'].setdefault(k, 'screened: a slur in its name; held until Matt listens')
+            report['held'].append((ident, k, '(screened)', held['files'][k], round(f['secs'] / 60)))
             return True
         return False
 
@@ -292,14 +401,96 @@ def main():
         add_prog('n', ident, f, st, line, holiday_kind(' '.join([st, name, f['name']]), a.get('date'), a.get('utc')))
 
     # --- Sealord's studio recordings
+    sealord_studio = []
     for f in files(items[SEALORD_STUDIO]):
         if not MIN <= f['secs'] <= MAX: continue
         base = re.sub(r'\.mp3$', '', f['name'], flags=re.I)
         st, _, show = base.partition(' - ')
         y = re.search(r'\b(19[89]\d|20[0-2]\d)\b', base)
         show = re.sub(r'\b(19[89]\d|20[0-2]\d)\b', '', show).strip(' -,')
+        sealord_studio.append((tidy_station(st) if st.isupper() and len(st) > 5 else st.strip(), f, show, y.group(1) if y else None))
         add_prog('s', SEALORD_STUDIO, f, tidy_station(st) if st.isupper() and len(st) > 5 else st.strip(),
                  ' · '.join(x for x in ['Studio tape', show, y.group(1) if y else ''] if x), holiday_kind(base))
+
+    # --- The stations' own recordings
+    own_seen = defaultdict(list)  # station, letters only: [(minutes, show number, date, title words)]
+
+    def own_dup(st, f, show, date):
+        """Whether another copy of this show is already in (the same station, within two and a half minutes, nothing
+        telling them apart), and if not, notes it."""
+        k = re.sub(r'[^a-z0-9]', '', st.lower().replace('labratory', 'laboratory'))
+        mins, num = f['secs'] / 60, (re.match(r'#?\s*0*(\d{1,3})\b', show) or [None, None])[1]
+        words = set(re.findall(r'[a-z]{4,}', show.lower()))
+        num = num or (re.search(r'\b(\d{1,2})$', show) or [None, None])[1]  # "Mind Control Experiment 1"
+        for m2, n2, d2, w2 in own_seen[k]:
+            if abs(mins - m2) > (4 if date and date == d2 and words & w2 else 2.5):
+                continue
+            if num and n2:
+                if num == n2: return True  # a show's number, and its length: a rerun or another copy
+                continue
+            same = date and d2 and (date.startswith(d2) or d2.startswith(date))  # 2006-04 and 2006-04-29: the same date
+            if (date and d2 and not same) or (bool(num) != bool(n2) and date == d2 and len(date or '') == 10):  # another day, or a day's part 2
+                continue
+            if same or words & w2 or not words or not w2:
+                return True
+        own_seen[k].append((mins, num, date, words))
+        return False
+
+    for st0, f, show, y in sealord_studio:  # Sealord's studio tapes come first: a copy of one elsewhere is the duplicate
+        own_dup(st0, f, show, y)
+    item_days = defaultdict(list)
+    own_ids = list(OWN) + sorted(i for i in groups['pirates'] if items[i]['metadata'].get('uploader') in OWN_FROM and i not in OWN)
+    for ident in own_ids:
+        r = items.get(ident)
+        if not r: continue
+        fs = files(r)
+        title = re.sub(r'\s+', ' ', str(r['metadata'].get('title') or '')).strip()
+        for f in fs:
+            single = len(fs) == 1 and title
+            base = title if single else f['title'] if ident == 'WkndStudioArchive' and f.get('title') else f['name']
+            base = re.sub(r'^(Wonderland|Pirate.s Cove)\s*:?\s*', '', base) if single else base
+            if not MIN <= f['secs'] <= MAX:
+                (report['short'] if f['secs'] < MIN else report['long']).append((ident, f['name'], round(f['secs'] / 60))); continue
+            if FM_FREQ.search(base):
+                report['own: an FM pirate'].append((ident, f['name'])); continue
+            date, shown, rest = own_parse(base, monthyear=ident == 'WkndStudioArchive', dmy=bool(single))
+            if not date and single:
+                date, shown, _ = own_parse(f['name'])
+            low = rest.lower().strip()
+            st = None
+            for pat, nm in OWN_STATION:
+                if (m := re.search(pat, low)):
+                    st = nm or m.group(1).upper()
+                    break
+            if not st and OWN.get(ident):
+                st = OWN[ident]
+            if not st:
+                rr = rest.strip(' -')
+                m = re.match(r'\((.*?)\)', rr) or re.match(r'([^,]+),', rr) or re.match(r'([WKCX][A-Z]{2,3})\b', rr) or re.match(r'(.*?\bradio\b(?:\s+\d{3,4}\b)?)', rr, re.I)
+                st = (m.group(1) if m else re.sub(r'[\s\d#-]+$', '', rr)).strip()
+            fix = OWN_FIX.get(ident + '/' + f['name'])
+            st = fix[0] or st if fix else st
+            if fix and len(fix) > 2:
+                date, shown = fix[2], date_text(fix[2])
+            show = fix[1] if fix else own_show(rest, st, ident in OWN_NUMBERED)
+            if ident == 'kracker-radio' and not fix and f.get('title') and ' ' in f['title']:  # its titles say more than its names
+                tt = re.sub(r'\s*-?\s*(\w+ \d{1,2}, \d{4}|\d{1,2}/\d{1,2}/\d{2,4})$', '', f['title'])
+                show = own_show(own_parse(tt)[2], st) or show
+            if date: show = re.sub(r'\s*\b' + date[:4] + r'\b', '', show).strip()  # the year, said once
+            a = parse(base)
+            if a.get('khz') and SW[0] <= a['khz'] <= SW[1] and re.search(r'\d{4,5}(\.\d+)?\s?(u|l|am|usb|lsb|khz)\b', base, re.I):
+                # the pirate's own recording of the broadcast, off its own receiver
+                line = ' · '.join(x for x in [' '.join(x for x in [khz_text(a['khz']), a.get('mode', '')] if x),
+                                              (shown or '') + (', ' + a['utc'] + ' UTC' if a.get('utc') and shown else '')] if x)
+            else:
+                line = ' · '.join(x for x in [show, shown] if x)
+            same_day = [m2 for d2, m2 in item_days[ident] if date and len(date) == 10 and d2 == date]
+            if any(abs(f['secs'] / 60 - m2) <= 1.5 for m2 in same_day):  # the same day's show twice in one archive, under two names
+                report['duplicate'].append((ident, f['name'], st, line)); continue
+            item_days[ident].append((date, f['secs'] / 60))
+            if own_dup(st, f, show, date or a.get('date')):
+                report['duplicate'].append((ident, f['name'], st, line)); continue
+            add_prog('o', ident, f, st, line, holiday_kind(' '.join([base, title if single else '']), date if date and len(date) == 10 else None))
 
     # --- 1960s British offshore stations
     offs = set(groups['offshore']) | {i for i in groups['pirates'] if items[i]['metadata'].get('uploader') in OFFSHORE_FROM}
@@ -384,7 +575,7 @@ def main():
         fh.write('{"k":"numbers","start":"' + START + '",\n"p":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in cat['p']) + '],\n"f":[\n'
                  + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in cat['f']) + '],\n"h":[\n'
                  + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in cat['h']) + ']}\n')
-    json.dump({'stations': held['stations'], 'files': dict(sorted(held['files'].items()))}, open(held_path, 'w'), indent=1, ensure_ascii=False)
+    json.dump({**held, 'files': dict(sorted(held['files'].items()))}, open(held_path, 'w'), indent=1, ensure_ascii=False)
     if hate:  # no screened name in the committed report
         for k, rows in report.items():
             report[k] = [tuple('[screened name]' if isinstance(x, str) and hate.search(x) else x for x in r) for r in rows]
@@ -396,7 +587,8 @@ def write_report(cat, report):
     w = L.append
     hrs = lambda es: sum(float(e.split('|')[1]) for e in es) / 3600
     w('# 6925: the library\n')
-    for g, label in [('n', 'North American pirates, off the air'), ('s', 'Studio tapes (Sealord)'), ('u', '1960s British offshore stations')]:
+    for g, label in [('n', 'North American pirates, off the air'), ('s', 'Studio tapes (Sealord)'), ('o', "The stations' own recordings"),
+                     ('u', '1960s British offshore stations')]:
         ps = [p for p in cat['p'] if p['g'] == g]
         es = [e for p in ps for e in p['e']]
         w(f'## {label}: {len(es)} recordings, {hrs(es):.0f} hours, {len(ps)} Archive items\n')
@@ -432,7 +624,7 @@ def write_report(cat, report):
 def measure_list():
     """The measuring machines' list (numbers-measure.yml): every file in catalog/numbers.json as committed."""
     cat = json.load(open(os.path.join(ROOT, 'catalog', 'numbers.json')))
-    pool = {'n': 'pirates', 's': 'studio', 'u': 'offshore'}
+    pool = {'n': 'pirates', 's': 'studio', 'o': 'own', 'u': 'offshore'}
     files = [{'pool': pool[p['g']], 'id': p['i'], 'f': e.split('|')[0], 'd': round(float(e.split('|')[1])), 't': e.split('|')[2]} for p in cat['p'] for e in p['e']]
     files += [{'pool': x['k'], 'id': x['i'], 'f': e.split('|')[0], 'd': round(float(e.split('|')[1])), 't': e.split('|')[2]} for x in cat['f'] for e in x['e']]
     files += [{'pool': 'holiday', 'id': p['i'], 'f': e.split('|')[0], 'd': round(float(e.split('|')[1])), 't': e.split('|')[2]} for p in cat.get('h', []) for e in p['e']]
