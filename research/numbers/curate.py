@@ -18,10 +18,15 @@ A program's entry is "file|seconds|station|line": line, what the page shows unde
 mode, date and time it was heard). A fill's is "file|seconds|title|line".
 Held (held.json): stations and recordings that don't air. Matt's rule (2 Dec): offensive content airs, for
 authenticity, under a warning; what's held is decided case by case, by Matt, once he has listened, and what he clears
-is listed under "cleared". A screen of names and titles for slurs runs where its private term list is (SCREEN,
-outside the repository); what it holds is listed in held.json by identifier and file only, until Matt decides.
+is listed under "cleared". A screen of names and titles for slurs runs on a private term list (SCREEN, outside the
+repository: ~/screen/terms.txt, or ND_SCREEN); what it holds is listed in held.json by identifier and file only, until
+Matt decides. Without the list the script stops, unless it is run with --no-screen, which builds without screening
+(what held.json already holds stays held); curate.md says which it was.
+
+  python3 research/numbers/curate.py [--no-screen]
+  python3 research/numbers/curate.py --list      the measuring machines' list of files (no screen needed)
 """
-import gzip, hashlib, json, os, re, sys
+import argparse, gzip, hashlib, json, os, re, sys
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -191,6 +196,8 @@ def conet_title(t):
 
 
 def screen_terms():
+    """The private screen: one pattern a line, each matched at the start of a word, any case ('#' starts a note).
+    None if there is no list, or nothing in it."""
     if not os.path.exists(SCREEN):
         return None
     terms = [x.strip() for x in open(SCREEN, encoding='utf-8') if x.strip() and not x.startswith('#')]
@@ -310,14 +317,18 @@ def own_show(t, st, numbered=False):
     return s
 
 
-def main():
+def main(no_screen=False):
+    # The screen fails closed (audit S3, 2 Dec): a missing list stops the build rather than skipping the screen quietly.
+    hate = None if no_screen else screen_terms()
+    if not no_screen and not hate:
+        sys.exit(f'curate.py: no screen list at {SCREEN} (or nothing in it). Set ND_SCREEN to where the list is, or run with '
+                 '--no-screen to build without screening: what held.json holds stays held, but recordings new to this build go unchecked.')
     d = json.load(gzip.open(os.path.join(HERE, 'details.json.gz'), 'rt', encoding='utf-8'))
     items, groups = d['items'], d['groups']
     held_path = os.path.join(HERE, 'held.json')
     held = json.load(open(held_path)) if os.path.exists(held_path) else {'stations': {}, 'files': {}}
     hold_st = {k.lower(): v for k, v in held['stations'].items()}
     cleared = held.get('cleared', {})  # Matt's decisions to air what a rule or the screen held
-    hate = screen_terms()
     progs, fills, hols, report = defaultdict(list), defaultdict(list), defaultdict(list), defaultdict(list)
     seen = set()
 
@@ -580,14 +591,17 @@ def main():
     if hate:  # no screened name in the committed report
         for k, rows in report.items():
             report[k] = [tuple('[screened name]' if isinstance(x, str) and hate.search(x) else x for x in r) for r in rows]
-    write_report(cat, report)
+    write_report(cat, report, hate)
 
 
-def write_report(cat, report):
+def write_report(cat, report, hate):
     L = []
     w = L.append
     hrs = lambda es: sum(float(e.split('|')[1]) for e in es) / 3600
     w('# 6925: the library\n')
+    w('Screened: every name and title was checked against the private screen list.\n' if hate else
+      '**Not screened**: built with --no-screen, so recordings new to this build were not checked for slurs '
+      '(what held.json already held stays held). Run again with the list before this goes on the air.\n')
     for g, label in [('n', 'North American pirates, off the air'), ('s', 'Studio tapes (Sealord)'), ('o', "The stations' own recordings"),
                      ('u', '1960s British offshore stations')]:
         ps = [p for p in cat['p'] if p['g'] == g]
@@ -619,6 +633,7 @@ def write_report(cat, report):
         for r in rows[:400]: w('- ' + ' | '.join(map(str, r)))
         w('')
     open(os.path.join(HERE, 'curate.md'), 'w').write('\n'.join(L) + '\n')
+    print(L[1].strip())
     print('\n'.join(l for l in L if l.startswith('## ')))
 
 
@@ -635,7 +650,11 @@ def measure_list():
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--list']:
+    ap = argparse.ArgumentParser(description="Writes 6925's library, catalog/numbers.json, and curate.md, the list for review.")
+    ap.add_argument('--list', action='store_true', help="write the measuring machines' list of files (dist/numbers-all.json) and stop")
+    ap.add_argument('--no-screen', action='store_true', help='build without the private screen list: new recordings go unchecked for slurs')
+    a = ap.parse_args()
+    if a.list:
         measure_list()
     else:
-        main()
+        main(no_screen=a.no_screen)

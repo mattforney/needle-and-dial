@@ -8,17 +8,22 @@ with 1925 in 1924's week (the station's weekly records are tools/ndlib.jukebox_c
 languages play; left out are the Library's "ethnic characterizations" genre (dialect and blackface caricature)
 and the sides whose titles carry a slur or a minstrel-show word (held.json); comedy plays, with a note.
 
+The titles are screened against a private term list (SCREEN, outside the repository: ~/screen/jukebox.txt, or
+ND_JUKEBOX_SCREEN), and any side it newly holds is added to held.json, by identifier only. Without the list the script
+stops, unless it is run with --no-screen, which builds from held.json alone; it says which it did.
+
 One take of each recording: a matrix the Jukebox has more than once (the same performance recorded again) keeps
 its most played take. A file under 25 seconds (cut short) or over 10 minutes is left out, and so is one the measuring
 run (catalog/measurements.json) found no sound in, or found cut off: shorter than 95% of its listed length. Each side: "Archive item|file|seconds|year|title|performer", the performer as the Library
 names the side's primary performers ("Nora Bayes"), or nothing where it doesn't.
 
-  python3 research/jukebox/catalog.py [--start 2026-12-07]
+  python3 research/jukebox/catalog.py [--start 2026-12-07] [--no-screen]
 """
 import argparse, gzip, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+SCREEN = os.environ.get('ND_JUKEBOX_SCREEN', os.path.expanduser('~/screen/jukebox.txt'))
 GROUPS = [('1900-03', 1900, 1903)] + [(str(y), y, y) for y in range(1904, 1924)] + [('1924-25', 1924, 1925)]
 
 
@@ -70,6 +75,15 @@ def performers(d):
     return ' and '.join(out) if len(out) < 3 else ', '.join(out[:-1]) + ' and ' + out[-1]
 
 
+def screen_terms():
+    """The private screen: one pattern a line, each matched at the start of a word, any case ('#' starts a note).
+    None if there is no list, or nothing in it."""
+    if not os.path.exists(SCREEN):
+        return None
+    terms = [x.strip() for x in open(SCREEN, encoding='utf-8') if x.strip() and not x.startswith('#')]
+    return re.compile(r'\b(' + '|'.join(terms) + r')', re.I) if terms else None
+
+
 def clean(t):
     return re.sub(r'\s+', ' ', str(t or '').replace('|', '/')).strip()
 
@@ -77,10 +91,27 @@ def clean(t):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--start', default='2026-12-07', help="the Monday of the Jukebox's first week (its first year group)")
+    ap.add_argument('--no-screen', action='store_true', help='build from held.json alone, without the private screen list: new sides go unchecked')
     a = ap.parse_args()
+    # The screen fails closed (audit S3, 2 Dec): a missing list stops the build rather than skipping the screen quietly.
+    hate = None if a.no_screen else screen_terms()
+    if not a.no_screen and not hate:
+        sys.exit(f'catalog.py: no screen list at {SCREEN} (or nothing in it). Set ND_JUKEBOX_SCREEN to where the list is, or run '
+                 'with --no-screen to build from held.json alone: sides it holds stay out, but sides new to the survey go unchecked.')
     items = [x for x in json.load(gzip.open(os.path.join(HERE, 'items.json.gz'), 'rt'))['items'] if x['identifier'].startswith('loc-jukebox-')]
     rows = json.load(gzip.open(os.path.join(HERE, 'details.json.gz'), 'rt'))['rows']
-    held = set(json.load(open(os.path.join(HERE, 'held.json')))['ids'])
+    hp = os.path.join(HERE, 'held.json')
+    hj = json.load(open(hp))
+    held = set(hj['ids'])
+    if hate:  # the Archive's title and the Library's, as the first screen read them (1 Dec)
+        new = sorted(x['identifier'] for x in items if x['identifier'] not in held
+                     and hate.search(str(x.get('title') or '') + ' ' + str((rows.get(x['identifier']) or {}).get('loc_title') or '')))
+        if new:
+            held.update(new)
+            json.dump({**hj, 'ids': sorted(held)}, open(hp, 'w'), indent=1, ensure_ascii=False)
+        print(f'screened: every title checked against the private list; {len(new)} more side{"s" if len(new) != 1 else ""} held')
+    else:
+        print('NOT SCREENED (--no-screen): sides new to the survey were not checked for slurs; held.json alone kept sides out')
     # A file the measuring run (.github/workflows/jukebox-measure.yml) found no sound in: not a recording we can play.
     mp = os.path.join(ROOT, 'catalog', 'measurements.json')
     # Its length as measured, where it has been: a file can be far shorter than the Archive lists it (1.5 s of silence).

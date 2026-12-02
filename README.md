@@ -30,7 +30,7 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 | `tools/analyze.js` | Lists every media URL in the catalog (`dist/urls.txt`) and prints break statistics |
 | `tools/hashcheck.py` | Prints a size and hash for each station catalog |
 | `research/ia-survey/` | The survey of Internet Archive audio that future stations draw on |
-| `research/numbers/` | 6925's library: `survey.py` and `details.py` (what the Archive holds of numbers stations, shortwave pirates and the 1960s offshore stations, run on GitHub's servers), `airchecks.py` (the station, frequency, mode and time in a recording's name) and `curate.py`, which writes `catalog/numbers.json` and `curate.md`, the list for review: what's in, what's held and what Matt has cleared (`held.json`), and why the rest was left out |
+| `research/numbers/` | 6925's library: `survey.py` and `details.py` (what the Archive holds of numbers stations, shortwave pirates and the 1960s offshore stations, run on GitHub's servers), `airchecks.py` (the station, frequency, mode and time in a recording's name) and `curate.py`, which writes `catalog/numbers.json` and `curate.md`, the list for review: what's in, what's held and what Matt has cleared (`held.json`), and why the rest was left out. Its slur screen reads a private term list kept outside the repository (`~/screen/terms.txt`, or `ND_SCREEN`); without one it stops, unless run with `--no-screen`, and `curate.md` says whether it was screened |
 
 ## Build and test
 
@@ -49,6 +49,7 @@ node tools/limiter_check.js selftest  # the limiter check, on synthetic recordin
 node tools/test_report_form.js    # the Report link's issue form
 node tools/test_playback.js  # playback checks in headless Chrome (set CHROME_PATH if Chrome is elsewhere)
 node tools/gate_c.js         # Gate C: keyboard, screen reader and axe-core checks in headless Chrome
+python3 tools/test_screens.py     # the catalog builders stop when their private slur screen is missing
 ND_ONLY='lock time' node tools/test_playback.js  # just the checks whose names match
 ```
 

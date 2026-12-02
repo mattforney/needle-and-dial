@@ -9,6 +9,8 @@ Internet Archive. Begun 1 December 2026, on the jukebox branch.
 | `items.json.gz` | Every item tagged National Jukebox: title, performers, date, subjects, description, downloads |
 | `sample.json` | 702 items' full metadata and files: about 25 a year and the 60 most played |
 | `survey.md` | The survey's summary |
+| `catalog.py` | Builds `catalog/jukebox.json`, the station's library. It screens the titles against a private term list kept outside the repository (`~/screen/jukebox.txt`, or `ND_JUKEBOX_SCREEN`) and stops without it, unless run with `--no-screen`, which builds from `held.json` alone |
+| `held.json` | The sides held off the air for a slur or a minstrel-show word in their titles, by identifier only |
 
 What it shows (1 Dec 2026):
 
