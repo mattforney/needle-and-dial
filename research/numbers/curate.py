@@ -70,15 +70,15 @@ OFFSHORE_FROM = {'radiooverboard@mail.com', 'palfrey.kemp.foundation@gmail.com',
                  'jack.mortimer@aol.com', 'me@yottatsa.name'}
 
 # The stations' own recordings (Matt, 2 Dec: "include on-air recordings"): the shows as the pirates put them on the air,
-# from their own copies rather than a listener's receiver. Shortwave pirates only, each also heard off the air in the
-# library above (an FM pirate's show, by its frequency, stays out). Archive item: the station its files are, or None where
+# from their own copies rather than a listener's receiver. Shortwave pirates' archives only, their stations mostly heard
+# off the air in the library above too (an FM pirate's show in one, by its frequency, stays out). Archive item: the station its files are, or None where
 # each file's name gives its own. In this order: a station's own archive first, so a copy also in a collection is the one
 # left out as a duplicate.
 OWN = {'kracker-radio': 'Kracker Radio', 'the-captains-bags': None, '14march1995radio-azteca': 'Radio Azteca',
        'WkndStudioArchive': 'WKND', 'WBNY2010': 'WBNY', 'VoiceOfNextThursday': 'Voice of Next Thursday', 'NorthwoodsRadio': 'Northwoods Radio',
-       '20140218WorldOfRationalEnergy': 'Wonderland', '20140909InterviewWithBlackHogBrewing': 'Wonderland',
-       '20150217HaroldTheIronmonger': 'Wonderland', '2017-03-18-v-02-e-92': 'Wonderland', 'voiceofcommunism': 'Voice of Communism',
-       '19700923Wkov': 'WKOV', 'WSEX1971': 'WSEX', 'kirktrummelcollection': None, 'kirktrummelpiratearchivev1': None}
+       'voiceofcommunism': 'Voice of Communism', 'kirktrummelcollection': None, 'kirktrummelpiratearchivev1': None}
+# Not here, though filed with the pirates: Wonderland's shows (WESU, a licensed college station in Middletown), and the
+# 1970-71 airchecks of WKOV and WSEX, Yonkers pirates on AM 1615 and FM, not shortwave.
 OWN_FROM = {'shortwavemaildrop@gmail.com'}  # a maildrop's uploads of pirates' studio audio: an item a show, its title the station
 # Where an archive holds several stations' shows, the one a file's name gives (first match wins; None: the match, in capitals)
 OWN_STATION = [(r'\brji\b|jamba', 'Radio Jamba International'), (r'\b([wkcx]bzo)\b', None), (r'mike gaukin', 'Voice of Mike Gaukin'),

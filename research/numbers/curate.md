@@ -139,9 +139,9 @@
 - WREC — Studio tape · 11th show · 1994 (53 min) `shortwave-pirate-radio-studio-recordings`
 - WREC — Studio tape · 5th show · 1994 (25 min) `shortwave-pirate-radio-studio-recordings`
 
-## The stations' own recordings: 412 recordings, 346 hours, 44 Archive items
+## The stations' own recordings: 407 recordings, 339 hours, 39 Archive items
 
-57 stations. Most: Radio Jamba International 152 · Radio Azteca 47 · Northwoods Radio 33 · Radio Free Euphoria 26 · Kracker Radio 25 · Voice of the Runaway Maharishi 17 · WKND 11 · WBNY 9 · Wild Mountain Radio 5 · Wonderland 4 · Voice of Next Thursday 4 · Voice of Juliet 4 · Voice of Laryngitis 4 · Radio Time Machine 4 · 6YCAT 4 · WPUP 4 · Radio 1700 3 · Radio Doomsday 3 · CBZO 3 · Voice of Mike Gaukin 3 · Mystery Science Radio 3 · WNEC 3 · WLIS 2 · WPMR 2 · Fat Pig Radio 2 · Radiophonic Laboratory 2 · Microdot Radio 2 · WAIR 2 · WKOV 1 · WRRR 1 · KIPM 1 · KIPR 1 · KTVI 1 · 6YVOS 1 · CRSM 1 · Radio Xanax 1 · Up Against the Wall Radio 1 · Voice of Bob 1 · WBZO 1 · KBZO 1
+55 stations. Most: Radio Jamba International 152 · Radio Azteca 47 · Northwoods Radio 33 · Radio Free Euphoria 26 · Kracker Radio 25 · Voice of the Runaway Maharishi 17 · WKND 11 · WBNY 9 · Wild Mountain Radio 5 · Voice of Next Thursday 4 · Voice of Juliet 4 · Voice of Laryngitis 4 · Radio Time Machine 4 · 6YCAT 4 · WPUP 4 · Radio 1700 3 · Radio Doomsday 3 · CBZO 3 · Voice of Mike Gaukin 3 · Mystery Science Radio 3 · WNEC 3 · WLIS 2 · WPMR 2 · Fat Pig Radio 2 · Radiophonic Laboratory 2 · Microdot Radio 2 · WAIR 2 · WRRR 1 · KIPM 1 · KIPR 1 · KTVI 1 · 6YVOS 1 · CRSM 1 · Radio Xanax 1 · Up Against the Wall Radio 1 · Voice of Bob 1 · WBZO 1 · KBZO 1 · KRAQ 1 · Voice of the Alter Ego 1
 
 - Radio Azteca — #1 · Aug 1992 (18 min) `14march1995radio-azteca`
 - Radio Azteca — #10 · Jul 1994 (36 min) `14march1995radio-azteca`
@@ -190,11 +190,6 @@
 - Radio Azteca — Music & ID Spec #1 · Jun 1997 (34 min) `14march1995radio-azteca`
 - Radio Azteca — Music & ID Spec #2 · Jun 1998 (20 min) `14march1995radio-azteca`
 - Radio 1700 — First Transmission (16 min) `1700_20230526`
-- WKOV — 23 Sep 1970 (62 min) `19700923Wkov`
-- Wonderland — World Of Rational Energy · 18 Feb 2014 (90 min) `20140218WorldOfRationalEnergy`
-- Wonderland — Interview With Black Hog Brewing · 9 Sep 2014 (90 min) `20140909InterviewWithBlackHogBrewing`
-- Wonderland — Harold The Ironmonger · 17 Feb 2015 (90 min) `20150217HaroldTheIronmonger`
-- Wonderland — Volume 02 Episode 92 · 18 Mar 2017 (119 min) `2017-03-18-v-02-e-92`
 - Northwoods Radio — Autumn Peoples (52 min) `NorthwoodsRadio`
 - Northwoods Radio — Blusey Morn (39 min) `NorthwoodsRadio`
 - Northwoods Radio — CKLW (57 min) `NorthwoodsRadio`
@@ -1603,7 +1598,7 @@
 - 06.4-london-final-perfumed-garden-14-08-67-part-4 | #06.4 London Final Perfumed Garden 14 08 67 Part 4.mp3 | Radio London | 1967-08-14
 - 390-27-06-1967-2057-2201-david-sinclair-serenade | 390 - 27-06-1967 - 2057-2201 - David Sinclair - Serenade.mp3 | Radio 390 | 1967-06-27
 
-## Not used: held (54)
+## Not used: held (53)
 
 - ShortwavePirateRadioCont | BigBoobsRadio6924_9Am2356z-0020z02-17_18-12.mp3 | Big Boobs Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 24
 - ShortwavePirateRadioCont | BigBoobsRadio6925Am-usb0136z-0159z03-06-12.mp3 | Big Boobs Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 24
@@ -1658,7 +1653,6 @@
 - wank-6925-usb-0106.57-utc-26-jun-2023 | WANK 6925 USB 0106.57 UTC 26 JUN 2023.mp3 | WANK | sexual name: held until Matt listens (case by case, 2 Dec) | 41
 - wank-6925-usb-0208-utc-20-feb-2024 | WANK 6925 USB 0208 UTC 20 FEB 2024.mp3 | WANK | sexual name: held until Matt listens (case by case, 2 Dec) | 16
 - wdog-then-ballsmacker-radio-6960-am-2332.44-utc-3-nov-2023-k-3-fef | WDOG then Ballsmacker Radio 6960 AM 2332.44 UTC 3 NOV 2023 (K3FEF).mp3 | WDOG then Ballsmacker Radio | sexual name: held until Matt listens (case by case, 2 Dec) | 109
-- WSEX1971 | WSEX1971.mp3 | WSEX | sexual name: held until Matt listens (case by case, 2 Dec): a 1971 Yonkers pirate, its own studio aircheck | 29
 
 ## Not used: not shortwave (104)
 
