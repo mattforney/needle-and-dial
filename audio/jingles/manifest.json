@@ -573,6 +573,57 @@
      "approved": "2026-11-28"
     }
    ]
+  },
+  {
+   "key": "jukebox",
+   "call": "WJBX",
+   "name": "The Jukebox",
+   "bed": {
+    "identifier": "loc-jukebox-134539-castle-walk",
+    "file": "jukebox-134539_castle-walk.mp3",
+    "title": "Castle Walk (James Reese Europe and Ford Dabney)",
+    "creator": "Europe's Society Orchestra, James Reese Europe",
+    "year": 1914,
+    "label": "Victor 17553, 1914",
+    "rights": "Recording published 1914; music 1914. National Jukebox item, from WJBX's own library.",
+    "bed": "b2",
+    "way": "ending",
+    "picked": "2026-12-01"
+   },
+   "clips": [
+    {
+     "id": "jingle-1",
+     "legal": "legal-1",
+     "text": "WJBX Camden. The Jukebox, eleven seventy.",
+     "file": "jukebox/jingle-1.mp3",
+     "seconds": 6.07,
+     "voice": [
+      0.5,
+      4.07
+     ],
+     "lufs": -20.3,
+     "approved": "2026-12-01"
+    },
+    {
+     "id": "jingle-2",
+     "legal": "legal-2",
+     "text": "The Jukebox, eleven seventy. WJBX Camden.",
+     "file": "jukebox/jingle-2.mp3",
+     "seconds": 5.99,
+     "voice": [
+      0.5,
+      3.99
+     ],
+     "lufs": -20.3,
+     "approved": null
+    }
+   ],
+   "voice_only": [
+    {
+     "legal": "legal-3",
+     "why": "10.18 s with its bed, over the 9.6 s a jingle may run"
+    }
+   ]
   }
  ]
 }
