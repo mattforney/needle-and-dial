@@ -488,6 +488,24 @@ for (const S of STATIONS) {
     if (!seen) bad('fillerFor: never picked the set in 400 tries');
   }
 }
+// Fair airplay (audit A6, 3 Dec): over four weeks with next week's breaks, every music station's items air within a
+// quarter of the median. Before, the closest fit for an hour's last stretch looked across the next 90 at once, and
+// the longest pieces kept jumping the queue (Free Form's longest aired 296 times against a median of 84).
+{
+  const lvPath = __dirname + '/../catalog/levels.json', LV = fs.existsSync(lvPath) ? JSON.parse(fs.readFileSync(lvPath, 'utf8')).items : {};
+  const PF = withBreak(applyGap(applyLevels(parseCatalog(CAT), LV), 2), 12), spread = [];
+  for (const S of STATIONS.filter((x) => x.type === 'music')) {
+    const n = new Map((PF[S.songs] || []).map((x) => [x.id + '/' + x.f, 0]));
+    for (const w of [0, 1, 2, 3]) for (const g of buildStation(S, w, PF)) { const k = g.id + '/' + g.f; if (n.has(k)) n.set(k, n.get(k) + 1); }
+    const c = [...n.values()].sort((a, b) => a - b), med = c[c.length >> 1], lo = c[0], hi = c[c.length - 1];
+    if (!med || lo < 0.75 * med || hi > 1.25 * med) {
+      const worst = [...n].sort((a, b) => b[1] - a[1])[0];
+      bad(`fair airplay: ${S.key}'s items air ${lo} to ${hi} times in four weeks, around a median of ${med} (most: ${worst[0]}, ${worst[1]})`);
+    }
+    spread.push(`${S.key} ${lo}–${hi} (median ${med})`);
+  }
+  console.log(`fair airplay over four weeks: ${spread.join(', ')}`);
+}
 // URL sanity
 console.log(ia(P.works[0].items[0].id, P.works[0].items[0].f));
 console.log(ia(P.g78[0].id, P.g78[0].f));

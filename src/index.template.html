@@ -268,6 +268,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
 </style>
 </head>
 <body>
+<div class="pv" id="upd" role="status" hidden><b>Update</b><span class="pv-note">A newer version of Needle &amp; Dial is out. It loads the next time you turn the radio off.</span><span class="pv-sw"><button type="button" id="updNow">Load it now</button></span></div>
 <div class="pv" id="pv" hidden><b>Preview</b><span class="pv-note" id="pvNote"></span><span class="pv-sw" role="group" aria-label="Limiter"><span>Limiter</span><button type="button" data-lim="1" aria-pressed="true">On</button><button type="button" data-lim="0" aria-pressed="false">Off</button></span><span class="pv-now" id="pvNow" aria-live="off"></span></div>
 <div class="wrap">
 <header class="top">
@@ -416,6 +417,18 @@ class Pool {
     return idx.sort((x, y) => x - y);
   }
   span(idx) { return idx.reduce((x, j) => x + this.a[j].d, 0); }
+  // The closest fit among the next w: one or two items (fit), or any number when those leave more than 20 s (most).
+  fill(max, w, avoid) { let idx = this.fit(max, w, avoid); if (max - this.span(idx) > 20) { const more = this.most(max, w, avoid); if (this.span(more) >= this.span(idx)) idx = more; } return idx; }
+  // The closest fit among the next `look`, taken from as near the front of the rotation as gives the same fill:
+  // the next 12 first, then 24, 48 and so on (audit A6, 3 Dec). Across the whole window at once, a long item
+  // fills a long stretch best, so the longest pieces kept jumping the queue: Free Form's longest aired 296 times
+  // in four weeks against a median of 84. Now each item airs within a few plays of the median, and the hours
+  // end closer to the second.
+  closest(max, look = 48, avoid) {
+    const n = Math.min(look, this.a.length), best = this.fill(max, n, avoid), goal = this.span(best);
+    for (let w = Math.min(12, n); w < n; w *= 2) { const idx = this.fill(max, w, avoid); if (idx.length && this.span(idx) >= goal) return idx; }
+    return best;
+  }
   // Take the items at those places, in order, to the back of the rotation.
   use(idx) { const items = idx.map((j) => this.a[j]); idx.slice().sort((x, y) => y - x).forEach((j) => this.a.splice(j, 1)); this.a.push(...items); return items; }
 }
@@ -651,9 +664,7 @@ function buildStation(S, week, P) {
         if (T - t > 2 * pl.long) { const it = pl.pool.take(T - t, 1e9, used); if (!it) return; used.add(it.t); push(it); n++; }
         else {
           const R = T - t, pool = pl.pool;
-          const look = wide ? pool.a.length : pl.look;
-          let idx = pool.fit(R, look, used);
-          if (R - pool.span(idx) > 20) { const more = pool.most(R, look, used); if (pool.span(more) >= pool.span(idx)) idx = more; }
+          const idx = pool.closest(R, wide ? pool.a.length : pl.look, used);
           if (!idx.length) return;
           pool.use(idx).forEach((it) => { used.add(it.t); push(it); }); n += idx.length;
         }
@@ -879,8 +890,7 @@ function feedSlot(S, P, it, T, L, pools) {
   }
   const shorts = (U) => {
     for (let k = 0; k < 3 && U - t >= 15; k++) {
-      const R = U - t; let idx = sh.pool.fit(R, sh.look, used);
-      if (R - sh.pool.span(idx) > 20) { const more = sh.pool.most(R, sh.pool.a.length, used); if (sh.pool.span(more) >= sh.pool.span(idx)) idx = more; }
+      const idx = sh.pool.closest(U - t, sh.pool.a.length, used);
       if (!idx.length) break;
       sh.pool.use(idx).forEach((x) => { used.add(x.t); push(x, x.d); });
     }
@@ -1024,8 +1034,7 @@ function fillerFor(S, P, secs, seed, skip) {
   let left = secs;
   while (left >= 15) {
     if (left > 2 * long) { const it = pool.take(left, 1e9, used); if (!it) break; add(it); continue; }
-    let idx = pool.fit(left, 48, used);
-    if (left - pool.span(idx) > 20) { const more = pool.most(left, 48, used); if (pool.span(more) >= pool.span(idx)) idx = more; }
+    let idx = pool.closest(left, 48, used);
     // Nothing among the next 48 fits what's left (a short gap, and the short items used lately): the closest
     // fit from the whole pool, as packTo does, rather than the interval signal.
     if (!idx.length) idx = pool.fit(left, pool.a.length, used);
@@ -1206,6 +1215,7 @@ const A = { ctx: null, el: null, keep: null, g: null, src: '', kind: '', t0: 0, 
 /* Debug log: add ?debug=1 to the address. Kept in localStorage so it survives a reload. */
 const BUILD = '__BUILD__';
 const PREVIEW = __PREVIEW__; // the preview build's note (tools/build.py --preview), or null
+const UPDATE = { build: '' }; // a newer build seen by checkBuild, that loads when the radio is turned off
 const DBG = { on: QS.get('debug') === '1' || (__DEBUG__ && QS.get('debug') !== '0'), lines: [], hb: 0, paint: 0 };
 if (DBG.on && QS.get('days')) CLOCK.shift = Math.max(-60, Math.min(60, +QS.get('days') || 0)) * 86400000; // far enough to hear Christmas from a preview built weeks before
 // ?debug=1&at=2026-12-24T20:20-06:00 plays the schedule from that moment instead, within 60 days either way.
@@ -1851,6 +1861,7 @@ function power(on) {
     clearInterval(power.iv);
     if (A.ctx) { A.el.pause(); if (A.keep) A.keep.pause(); ramp(A.master.gain, 0, 0.05); setTimeout(() => { if (!R.on) A.ctx.suspend(); }, 300); }
     TUNED = null; PLAY = { key: '' }; FILL = null; A.retryAt = 0; dlog('power off');
+    if (UPDATE.build) { dlog('loading the newer build'); setTimeout(() => { if (!R.on) location.reload(); }, 400); } // checkBuild
   }
   setPlaybackState(); drawDial(); drawEye(0); render();
 }
@@ -2161,6 +2172,22 @@ if (DBG.on) {
   if (navigator.brave && navigator.brave.isBrave) navigator.brave.isBrave().then((b) => { if (b) dlog('browser is Brave'); }, () => {});
   paintDbg();
 }
+// A page left open learns of a new build (audit A2, 3 Dec). It carries this week's catalog and next week's, and past
+// those it would keep scheduling from the last it has, missing every fix since it loaded. So every hour, and when it
+// comes back to the foreground, it asks for version.json, written beside it by tools/build.py. With a newer build
+// out, a radio that's off loads it at once; one that's playing says so in a line at the top, and loads it when
+// it's turned off. A preview page, or one opened from a file, doesn't ask.
+async function checkBuild() {
+  if (PREVIEW || !/^https?:$/.test(location.protocol)) return;
+  let v;
+  try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; v = await r.json(); } catch (e) { return; }
+  if (!v || typeof v.build !== 'string' || !v.build || v.build === BUILD) return;
+  if (!R.on) { dlog(`a newer build is out (${v.build}): loading it`); location.reload(); return; }
+  if (UPDATE.build !== v.build) { UPDATE.build = v.build; dlog(`a newer build is out (${v.build}): it loads when the radio is turned off`); $('#upd').hidden = false; }
+}
+setInterval(checkBuild, HOUR * 1000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkBuild(); });
+$('#updNow').addEventListener('click', () => location.reload());
 // The preview build: a note on what it plays, the limiter switch, and what the limiter is doing now.
 if (PREVIEW) {
   const pv = $('#pv'), btns = pv.querySelectorAll('[data-lim]'), f = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1) + ' dB';
