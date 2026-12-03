@@ -1,5 +1,6 @@
-# Mission Control survey: runs research/mission/survey.py on GitHub's servers, which can reach the Archive,
-# and commits its results (survey.json, silence.json, survey.md) back to the mission-control branch.
+# Mission Control survey: runs research/mission/survey.py on GitHub's servers, which can reach the Archive, and
+# commits its results (survey.json, silence.json, survey.md) back to the mission-control branch. The work holds a
+# token that can only read; the commit is a job of its own (save-results.yml).
 name: Mission Control survey
 
 on:
@@ -9,21 +10,35 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   survey:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
       - name: Install ffmpeg
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
       - run: python3 research/mission/survey.py
-      - name: Commit the results
+      - name: Gather the results
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add research/mission/survey.json research/mission/survey.md research/mission/silence.json
-          git commit -m 'Mission Control survey results' || exit 0
-          git push
+          mkdir -p results
+          for f in research/mission/survey.json research/mission/survey.md research/mission/silence.json; do if [ -e "$f" ]; then cp -r --parents "$f" results/; fi; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: results
+          path: results/
+          if-no-files-found: ignore
+
+  save:
+    needs: survey
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: results
+      files: research/mission/survey.json research/mission/survey.md research/mission/silence.json
+      message: 'Mission Control survey results'

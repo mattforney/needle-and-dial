@@ -1,5 +1,6 @@
 # Christmas survey: runs research/christmas/survey.py on GitHub's servers, which can reach the Archive, and commits
-# its results (found.json, survey.md) back to the christmas branch.
+# its results (found.json, survey.md) back to the christmas branch: the survey with a token that can only read, the
+# commit in a job of its own (save-results.yml).
 name: Christmas survey
 
 on:
@@ -9,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: christmas-survey
@@ -20,14 +21,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.ref }}
+          persist-credentials: false
       - run: python3 research/christmas/survey.py
-      - name: Commit the results
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add research/christmas/found.json research/christmas/survey.md
-          git commit -m 'Christmas survey results [skip ci]' || exit 0
-          git pull --rebase -q && git push
+      - name: Gather the results
+        run: mkdir -p results && cp --parents research/christmas/found.json research/christmas/survey.md results/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: results
+          path: results/
+
+  save:
+    needs: survey
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: results
+      files: research/christmas/found.json research/christmas/survey.md
+      message: 'Christmas survey results [skip ci]'

@@ -125,5 +125,53 @@ check(cr('2026-12-21')['y'] == '1924-25' and [e[0] for e in cr('2026-12-21')['e'
 check(cr('2027-01-11')['y'] == '1924-25' and [e[0] for e in cr('2027-01-11')['e']] == ['d', 'e'], "1924's week in 2027: 1925's sides too")
 check(cr('2026-12-28')['y'] == '1900-03', 'the cycle starts again after its last group')
 
+# 6925's rotation (audit A1, 2 Dec): shows stand in the order of a hash of their own Archive item and file, end to end,
+# and each week takes those starting in its CRATE_HOURS, following on from the week before. So a show added to the
+# library or taken out of it moves the others by its length and no more; under the old shuffle of the whole list, one
+# show taken out before week 6 left that week 51 of its 224 planned shows and, over 18 weeks, 603 shows twice and
+# 603 never.
+import random  # noqa: E402
+import subprocess  # noqa: E402
+rnd = random.Random(42)
+nlib = {'k': 'numbers', 'start': '2026-12-07', 'f': [], 'p': [{'i': f'item-{i}', 'g': 'n', 'e': [f'show-{i}-{j}.mp3|{rnd.randint(15, 180) * 60}|Station {i}|line' for j in range(rnd.randint(5, 30))]} for i in range(60)]}
+k0, W = ndlib.date_week(nlib['start']), ndlib.CRATE_HOURS * 3600
+T = sum(float(e.split('|')[1]) for p in nlib['p'] for e in p['e'])
+nc = lambda lib, j: ndlib.numbers_crate(lib, k0 + j)
+ids = lambda c: [(p['i'], e.split('|')[0]) for p in c['p'] for e in p['e']]
+hours = lambda c: sum(float(e.split('|')[1]) for p in c['p'] for e in p['e']) / 3600
+full, every = int(T // W), int(-(-T // W))  # weeks wholly inside one pass, and weeks to cover it
+check(nc(nlib, -1) == {'k': 'numbers', 'p': [], 'f': []}, '6925 has no shows before its first week')
+check(all(ndlib.CRATE_HOURS - 3 <= hours(nc(nlib, j)) <= ndlib.CRATE_HOURS + 3 for j in range(every)), "each week's crate holds CRATE_HOURS, give or take a show")
+inpass = [s for j in range(full) for s in ids(nc(nlib, j))]
+check(len(inpass) == len(set(inpass)), 'no show twice within a pass')
+check({s for j in range(every) for s in ids(nc(nlib, j))} == {(p['i'], e.split('|')[0]) for p in nlib['p'] for e in p['e']}, 'every show comes round within a pass')
+# The same rotation in any Python process: the order comes from hashlib, not from Python's salted hash().
+digest = lambda seed: subprocess.run([sys.executable, '-c', 'import sys, json, hashlib; sys.path.insert(0, sys.argv[1]); import ndlib; lib = json.loads(sys.stdin.read()); '
+                                      'print(hashlib.sha1(json.dumps([ndlib.numbers_crate(lib, ndlib.date_week(lib["start"]) + j) for j in range(4)]).encode()).hexdigest())',
+                                      str(pathlib.Path(__file__).resolve().parent)], input=json.dumps(nlib), capture_output=True, text=True, env=dict(os.environ, PYTHONHASHSEED=seed)).stdout
+check(digest('1') == digest('2') != '', "6925's rotation doesn't depend on Python's hash seed")
+# One show taken out before week 6, at a few places in the order: the weeks already aired keep the old library. No show
+# moves by more than a week; around the seam, a show or two (as many as the one taken out lasts) may now air twice in
+# the pass or wait for the next one, against hundreds under the old shuffle.
+weekof = lambda lib, n: {s: j for j in range(n) for s in ids(nc(lib, j))}
+plan = weekof(nlib, full)
+order = sorted(((p['i'], e) for p in nlib['p'] for e in p['e']), key=lambda t: ndlib.show_key(*t))
+worst_move, worst_seam = 0, 0
+for pick in (0, len(order) // 3, len(order) // 2, len(order) - 1):
+    gone_i, gone_e = order[pick]
+    lib2 = json.loads(json.dumps(nlib))
+    for p in lib2['p']:
+        if p['i'] == gone_i:
+            p['e'].remove(gone_e)
+    after = weekof(lib2, full)
+    gone = (gone_i, gone_e.split('|')[0])
+    worst_move = max([worst_move] + [abs(after[s] - j) for s, j in plan.items() if s in after])
+    aired = [s for j in range(5) for s in ids(nc(nlib, j))] + [s for j in range(5, full) for s in ids(nc(lib2, j))]
+    twice = len(aired) - len(set(aired))
+    never = len({s for s in plan if s != gone} - set(aired)) - len({s for s in plan if s != gone} - set(plan))
+    worst_seam = max(worst_seam, twice + never)
+check(worst_move <= 1, f'taking a show out moves no other show by more than a week (worst {worst_move})')
+check(worst_seam <= 12, f'taking a show out leaves a handful of shows twice or waiting at the seam (worst {worst_seam})')
+
 print(f'{len(fails)} FAILURES' if fails else 'ALL SNAPSHOT TESTS PASSED')
 sys.exit(1 if fails else 0)

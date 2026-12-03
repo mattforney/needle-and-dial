@@ -106,10 +106,13 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
   background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(180deg,var(--face-hi),var(--face-lo));
   box-shadow:0 0 0 1px rgba(40,24,8,.55),inset 0 1px 1px rgba(255,240,205,.55),inset 0 -1px 2px rgba(0,0,0,.25)}
 .power:active::before{box-shadow:0 0 0 1px rgba(40,24,8,.55),inset 0 3px 5px rgba(0,0,0,.4)}
-.radio[data-on="false"] .power{animation:pulse 2.2s ease-in-out infinite}
+/* The glow that asks for a press while the radio is off: a ring drawn once on ::after, its opacity animated, which the
+   browser runs off the main thread. Animating box-shadow restyled the page every frame (audit P1, 2 Dec). */
+.power::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:-2;pointer-events:none;box-shadow:0 0 0 10px rgba(255,210,122,.22);opacity:0}
+.radio[data-on="false"] .power::after{animation:pulse 2.2s ease-in-out infinite}
 .radio[data-on="true"] .power{color:var(--lamp-ink)}
 .radio[data-on="true"] .power::before{background:radial-gradient(circle,var(--lamp-hi) 0%,var(--lamp) 55%,var(--lamp-lo) 100%);box-shadow:0 0 0 1px rgba(40,10,4,.6),inset 0 2px 4px rgba(0,0,0,.35),0 0 12px rgba(226,65,43,.45)} /* impeccable-disable-line design-system-color -- the lamp's rim, in shade */
-@keyframes pulse{0%,100%{box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4),0 0 0 0 rgba(255,210,122,0)}50%{box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.4),0 0 0 10px rgba(255,210,122,.22)}}
+@keyframes pulse{0%,100%{opacity:0}50%{opacity:1}}
 .fine{display:flex;gap:6px}.fine button{min-width:44px;min-height:44px;border-radius:10px;border:0;background:var(--button);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--brass-d)}
 @media(hover:hover){.fine button:hover{box-shadow:inset 0 0 0 1px var(--brass)}}.fine button:active{transform:translateY(1px);box-shadow:inset 0 0 0 1px var(--brass-d),inset 0 2px 3px rgba(0,0,0,.45)}
 .presets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
@@ -148,7 +151,7 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .row{display:grid;grid-template-columns:190px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding:10px 8px;margin:0 -8px;width:calc(100% + 16px);border:0;border-bottom:1px solid var(--paper-rule);border-radius:0;background:none;color:inherit;text-align:left;cursor:pointer}
 @media(hover:hover){.row:hover{background:var(--card-hover)}}
 .row[aria-current="true"]{background:var(--card-on)}.row[aria-current="true"] .rc b{color:var(--mark)} /* the station the radio is on, marked in red ink */
-.row .rc{font:400 16px/1.3 var(--gothic)}.row .rc b{font-size:18px;font-weight:600}.row .rc span{display:block;margin-top:2px;font:15px/1.3 var(--serif);color:var(--paper-ink2)}
+.row .rc{font:400 16px/1.3 var(--gothic)}.row .rc b{font-size:18px;font-weight:600}.row .rc .rn{display:block;margin-top:2px;font:15px/1.3 var(--serif);color:var(--paper-ink2)}
 .slot small{display:block;font:13px/1.4 var(--gothic);color:var(--paper-ink2);white-space:nowrap}
 .slot .t{display:block;font-size:16px;line-height:1.3}
 .radiolog{margin-top:34px}
@@ -226,26 +229,31 @@ body.has-dbg .wrap{padding-bottom:42vh}
   /* A denser control panel, to make room for two rows of keys: the knobs' names beside them rather than under,
      and no names under the band, tone and seek switches, which say what they are (their groups keep their names
      for screen readers). */
-  .controls{grid-template-columns:repeat(3,auto);justify-content:space-between;align-items:center;gap:8px 6px;padding:8px 10px}.kcol{gap:4px}
+  /* Two rows, each spread from edge to edge, so Power sits over the band switch and Volume over Seek, flush with the
+     panel; and each row as wide as its own controls need, not as a grid's columns would make it. The five switch
+     segments and two seek buttons take 44 px each where they fit, from about 420 px up; narrower, they share the row
+     (--seg, from the panel's width), to no less than 30 px (WCAG 2.5.8 asks 24), and stay 44 px tall. In a grid,
+     the knobs above set the columns, and the tone switch slid over SW (Gate C's axe-core run, 2 Dec). */
+  .controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 6px;padding:8px 10px;container-type:inline-size;--seg:clamp(30px,calc((100cqw - 76px) / 6),44px)}.kcol{gap:4px}
+  .controls::after{content:"";flex-basis:100%;order:1}.controls .kcol:nth-child(n+4){order:2;margin-top:8px} /* the break between the rows */
   .kcol.kn{flex-direction:row;gap:6px}.controls .kcol:nth-child(n+4) .lbl{display:none}
-  .controls .kcol:nth-child(3n+1){justify-self:start}.controls .kcol:nth-child(3n){justify-self:end} /* flush with the panel: Power over the band switch, Volume over Seek */
   .knob,.power{width:52px;height:52px}.power{font-size:12px}.knob::before{inset:8px}.knob .ind{height:22px;margin-top:-22px}.lbl{font-size:12px}
-  .sw button{padding:6px 7px;font-size:13px}.fine{gap:4px}
+  .sw button{min-width:var(--seg);padding:6px 5px;font-size:13px}.fine{gap:4px}.fine button{min-width:min(44px,calc(var(--seg) + 4px));padding:0 2px}
   /* Six keys in two rows of three, each about 100 px wide: call letters and frequency, the station's name under them. */
   .presets{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin-top:10px}
   .presets button{min-height:46px;padding:5px 4px}.presets button b{display:inline;font-size:15px}
-  .presets button span{font-size:13px}.presets button .kf1{display:inline;margin-left:5px}
+  .presets button span{font-size:13px}.presets button .kf1{display:inline;margin-left:2px} /* with the space before the figure, about 5 px */
   .presets button i{display:inline}.presets button .kf2,.presets button .kh{display:none}
   .presets button .kl{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis} /* The Taper’s Section fits from 360 px up */
   .row{grid-template-columns:1fr;gap:4px}.guide{padding:4px 16px 12px}.about{grid-template-columns:1fr;padding:18px 20px 10px}footer{padding:10px 20px 20px}
 }
 @media(max-width:380px){.sub{font-size:14px}}
-/* The smallest phones: six switch segments and two seek buttons share one row, and the knobs and their names one more. */
-@media(max-width:340px){.sw button{min-width:38px;padding:5px 4px;font-size:12px}.fine button{min-width:38px}.fine{gap:2px}.controls{padding:8px 6px}
+/* The smallest phones: smaller knobs and lettering. */
+@media(max-width:340px){.sw button{padding:5px 4px;font-size:12px}.fine{gap:2px}.controls{padding:8px 6px}
   .knob,.power{width:48px;height:48px}.knob::before{inset:7px}.power::before{inset:6px}.knob .ind{height:20px;margin-top:-20px}.kcol.kn{gap:4px}}
 /* Touch screens: no keyboard instructions. */
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
-@media(prefers-reduced-motion:reduce){.radio[data-on="false"] .power{animation:none}.presets button,.presets button::before,.presets button::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.radio[data-on="false"] .power::after{animation:none}.presets button,.presets button::before,.presets button::after{transition:none}}
 /* The preview build only (tools/build.py --preview): levels not yet on air, and a switch for the limiter. */
 .pv{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px max(4vw,14px);background:var(--panel-d);border-bottom:1px solid var(--brass-d);font-size:14px;line-height:1.4;color:var(--muted)}
 .pv.low{position:static;margin-top:24px;border-bottom:0;border-top:1px solid var(--brass-d)}
@@ -284,7 +292,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
       <div class="kcol"><button class="power" id="power" aria-pressed="false" aria-label="Power">POWER</button></div>
       <div class="kcol kn"><div class="knob" id="tuneKnob" role="slider" tabindex="0" aria-label="Tuning knob"><div class="ind"></div></div><div class="lbl">Tuning</div></div>
       <div class="kcol kn"><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><div class="ind"></div></div><div class="lbl">Volume</div></div>
-      <div class="kcol"><div class="sw" role="group" aria-label="Band"><button id="bAM">AM</button><button id="bFM">FM</button><button id="bSW" aria-label="Shortwave">SW</button></div><div class="lbl">Band</div></div>
+      <div class="kcol"><div class="sw" role="group" aria-label="Band"><button id="bAM">AM</button><button id="bFM">FM</button><button id="bSW" aria-label="SW, shortwave">SW</button></div><div class="lbl">Band</div></div>
       <div class="kcol"><div class="sw" role="group" aria-label="Tone"><button id="tHi">Hi-Fi</button><button id="tAm">Vintage</button></div><div class="lbl">Tone</div></div>
       <div class="kcol"><div class="fine"><button id="seekDn" aria-label="Seek down">&#9664;&#9664;</button><button id="seekUp" aria-label="Seek up">&#9654;&#9654;</button></div><div class="lbl">Seek</div></div>
     </div>
@@ -348,8 +356,36 @@ const details = (id) => 'https://archive.org/details/' + encodeURIComponent(id);
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+// A record in parts (each part's catalog line ends with its place in the set: "1/2", "2/2"; one set to an
+// Archive item) goes into a rotation as one record, its parts in `set`, which plays them back to back, in
+// order (push and fillerFor). With a part missing (held out that week, or skipped as unplayable) none of it
+// plays. Matt's call, 3 Dec: the two parts of Edna Bailey's Story of Midsummer Night's Dream always play
+// together.
+function joinParts(list) {
+  if (!list.some((x) => x.part)) return list;
+  const out = [], sets = new Map();
+  for (const x of list) {
+    if (!x.part) { out.push(x); continue; }
+    if (!sets.has(x.id)) { sets.set(x.id, []); out.push(sets.get(x.id)); }
+    sets.get(x.id).push(x);
+  }
+  return out.flatMap((x) => {
+    if (!Array.isArray(x)) return [x];
+    const ps = x.slice().sort((p, q) => p.part[0] - q.part[0]);
+    if (ps.length !== ps[0].part[1] || ps.some((p, i) => p.part[0] !== i + 1 || p.part[1] !== ps.length)) return [];
+    return [Object.assign({}, ps[0], { d: ps.reduce((s, p) => s + p.d, 0), set: ps })];
+  });
+}
+// When segs[i] is a later part of a record in parts, the part before it that wouldn't load (its file in bad), if
+// one didn't: then this part doesn't play on its own either.
+function lostPart(segs, i, bad) {
+  const g = segs[i];
+  if (!(g && g.part && g.part[0] > 1)) return null;
+  for (let j = Math.max(0, i - g.part[0] + 1); j < i; j++) if (segs[j].id === g.id && segs[j].part && bad.has(ia(segs[j].id, segs[j].f))) return segs[j];
+  return null;
+}
 class Pool {
-  constructor(items, r) { this.a = shuffle(items, r); }
+  constructor(items, r) { this.a = shuffle(joinParts(items), r); }
   take(max, look = 48, avoid) { const n = Math.min(look, this.a.length); for (let j = 0; j < n; j++) if (this.a[j].d <= max && !(avoid && avoid.has(this.a[j].t))) { const it = this.a.splice(j, 1)[0]; this.a.push(it); return it; } return null; }
   // The one or two items, among the next `look` in rotation, that come closest to filling max (their
   // places in the pool; use() takes them).
@@ -458,7 +494,8 @@ function parseCatalog(C) {
   const P = {};
   const sp = (e) => e.split('|');
   P.ads = C.ads.e.map(e => { const [f, d] = sp(e); return { k: 'ad', id: C.ads.i, f, d: +d, t: adName(f) }; });
-  P.g78 = C.gramophone.e.map(e => { const [id, f, d, y, t, a] = sp(e); return { k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }; });
+  // A record in parts ends its line with its place in the set ("1/2", "2/2"): see joinParts.
+  P.g78 = C.gramophone.e.map(e => { const [id, f, d, y, t, a, pt] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number) } : {}); });
   for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) P[key] = C[key].s.map(s => ({ series: s.n, serial: s.n === 'Planet Man', eps: s.e.map(e => { const [f, d, t, y] = sp(e); return Object.assign({ k: 'prog', id: s.i, f, d: +d, t, a: s.n, y }, s.n === 'Planet Man' ? { sr: 1 } : {}); }) }));
   P.stories = C.storytime.s.flatMap(s => s.e.map(e => { const [f, d, t, a] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a, x: 'LibriVox' }; }));
   P.poems = C.storytime.p.flatMap(s => s.e.map(e => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a }; }));
@@ -599,7 +636,7 @@ function buildStation(S, week, P) {
   if (!onAir(S, P)) return [{ k: 'interval', s: 0, d: WEEK }];
   const r = rng(hash(S.key) ^ Math.imul(week + 7, 2654435761));
   const segs = []; let t = 0;
-  const push = (o, d) => { const dur = d === undefined ? o.d : d; segs.push(Object.assign({}, o, { s: t, d: dur })); t += dur; };
+  const push = (o, d) => { if (o.set && d === undefined) return o.set.forEach((x) => push(x)); const dur = d === undefined ? o.d : d; segs.push(Object.assign({}, o, { s: t, d: dur })); t += dur; }; // a record in parts: its parts, in order
   // Each legal ID and each station break carries its place in the week's run of them (n), so the page
   // plays the station's recorded IDs and sweepers in turn, the same one for every listener.
   const PB = P.brk || ID, ann = { id: 0, imaging: 0 }, yr = S.songs && P[S.songs + 'Year'] ? { yr: P[S.songs + 'Year'] } : {};
@@ -629,7 +666,7 @@ function buildStation(S, week, P) {
     if (T - t > 60) pools.forEach((pl) => from(pl, pl.max, true));
     if (T - t > 0) push({ k: 'interval' }, T - t);
   };
-  const poolOf = (name, max, look) => ({ pool: new Pool(P[name], r), max, look, long: P[name].reduce((m, x) => Math.max(m, x.d), 0) });
+  const poolOf = (name, max, look) => { const pool = new Pool(P[name], r); return { pool, max, look, long: pool.a.reduce((m, x) => Math.max(m, x.d), 0) }; };
   if (S.type === 'music') {
     const songs = [poolOf(S.songs, 1e9, 90)], hol = holTargets(S, week, P);
     let hi = 0;
@@ -659,7 +696,7 @@ function buildStation(S, week, P) {
       const hour = segs.splice(i0); t = t0;
       let q = 1;
       for (const g of hour) {
-        if (q <= 3 && g.k === 'music' && t >= h * HOUR + q * QH) { brk('imaging', sweep); q++; while (q <= 3 && t >= h * HOUR + q * QH + QH / 2) q++; }
+        if (q <= 3 && g.k === 'music' && !(g.part && g.part[0] > 1) && t >= h * HOUR + q * QH) { brk('imaging', sweep); q++; while (q <= 3 && t >= h * HOUR + q * QH + QH / 2) q++; } // never between a record's parts
         push(g, g.d);
       }
       if (q <= 3) push({ k: 'interval' }, (4 - q) * sweep); // too few records to carry them all: interval signal, as for any short hour
@@ -982,8 +1019,8 @@ const schedulerFor = (snaps) => makeScheduler((w) => snaps.reduce((p, s) => (s.w
 function fillerFor(S, P, secs, seed, skip) {
   const names = S.type === 'music' ? [S.songs] : S.fill.map(([name]) => name);
   const items = names.flatMap((n) => P[n] || []).filter((x) => !(skip && skip.has(ia(x.id, x.f))));
-  const pool = new Pool(items, rng(seed)), long = items.reduce((m, x) => Math.max(m, x.d), 0), used = new Set(), out = [];
-  const add = (it) => { out.push(it); used.add(it.t); left -= it.d; };
+  const pool = new Pool(items, rng(seed)), long = pool.a.reduce((m, x) => Math.max(m, x.d), 0), used = new Set(), out = [];
+  const add = (it) => { out.push(...(it.set || [it])); used.add(it.t); left -= it.d; }; // a record in parts: its parts, in order
   let left = secs;
   while (left >= 15) {
     if (left > 2 * long) { const it = pool.take(left, 1e9, used); if (!it) break; add(it); continue; }
@@ -1579,6 +1616,13 @@ function archiveAnswered(src) {
   if (OUTAGE.since) { OUTAGE.since = 0; BAD.clear(); dlog('the Archive is answering again'); render(); } // files that failed meanwhile weren't bad
 }
 window.addEventListener('online', () => { if (archiveDown() && R.on && PLAY.key) { dlog('back online: trying the recording again'); PLAY.key = ''; } });
+// What the page says while a recording that wouldn't load (titled t) gets filler in the slot of seg: until the
+// next record or program starts, past any later parts of a record in parts on a music station, which get filler
+// too.
+function troubleFor(S, seg, t) {
+  const nx = SCH.upcoming(S, nowS(), 1 + (S.type === 'music' && seg.part ? seg.part[1] - seg.part[0] : 0)).pop();
+  return `${t ? '“' + t + '”' : 'This recording'} wouldn’t load, so here’s something else${nx ? ' until ' + fmtTime(nx.at) : ''}.`;
+}
 function onError() {
   const err = A.el.error;
   if (!R.on || !err) return;
@@ -1592,8 +1636,7 @@ function onError() {
     const n = A.retries[PLAY.key] = (A.retries[PLAY.key] || 0) + 1;
     A.retryKey = PLAY.key; A.retryAt = n <= 2 ? nowS() + 8 : 0;
     if (n > 2) {
-      const nx = SCH.upcoming(PLAY.S, nowS(), 1)[0];
-      TROUBLE = `${PLAY.seg.t ? '“' + PLAY.seg.t + '”' : 'This recording'} wouldn’t load, so here’s something else${nx ? ' until ' + fmtTime(nx.at) : ''}.`;
+      TROUBLE = troubleFor(PLAY.S, PLAY.seg, PLAY.seg.t);
       BAD.add(A.src); return startFiller('it would not load');
     }
     TROUBLE = 'Technical difficulties: this recording would not load. Please stand by.';
@@ -1610,12 +1653,16 @@ function startSeg(S, c, cont) {
   PLAY = { key: segKey(S, c), seg, S, start: c.start, warm: false, week: c.week }; FILL = null;
   A.fade = 1;
   const L = seg.lead || 0, what = `${S.call} ${seg.k}${seg.t ? ' “' + seg.t + '”' : ''} at ${Math.round(Math.max(0, c.off - L))} of ${Math.round(seg.d - L)} s`;
-  if (isMedia(seg)) carry(ia(seg.id, seg.f), 'media', c.start, 0, false, what, seg, cont);
+  // A later part of a record whose part before it wouldn't load gets the station's filler too (joinParts).
+  const lost = isMedia(seg) ? lostPart(c.segs, c.i, BAD) : null;
+  if (lost) TROUBLE = troubleFor(S, seg, lost.t);
+  else if (isMedia(seg)) carry(ia(seg.id, seg.f), 'media', c.start, 0, false, what, seg, cont);
   else if (seg.k === 'id' || seg.k === 'imaging') annStart(S, seg, c, cont && c.off > 0.5, what); // after a recording that ran late, from the start
   else { const k = clip('interval', S); carry(k.url, 'interval', c.start, k.len, true, what); }
   clip('id', S); clip('interval', S); annAhead(S, c);
   setMediaSession(S, seg);
   const dd = describe(S, seg); $('#sr').textContent = S.call + ' ' + S.fLabel + ': ' + dd.title;
+  if (lost) { dlog(`${S.call}: “${seg.t}” follows a part that wouldn’t load`); startFiller('the part before it would not load'); }
 }
 function warmNext(c) {
   for (let j = c.i + 1; j < Math.min(c.segs.length, c.i + 4); j++) {
@@ -1828,9 +1875,12 @@ const stationAt = (band, f) => bandStations(band).find((S) => signalOf(S, f) > 0
 function renderPresets() {
   const f = R.f[R.band], near = R.band === 'AM' ? 3 : R.band === 'SW' ? 6 : 0.05;
   $('#presets').innerHTML = PRESETS[R.band].map((pf, k) => {
-    if (pf == null) return `<button type="button" class="empty" data-slot="${k}" aria-label="Preset ${k + 1}, empty: hold to save the frequency the dial is on"><b>${k + 1}</b><span class="kl">Empty<i class="kh"> · hold to save</i></span></button>`;
+    // A key is named by what it shows (audit C1: a name must hold the visible label, so a voice user can say what they
+    // see), and a station's key then says which preset it is, the number it doesn't show. How to save is the group's
+    // description.
+    if (pf == null) return `<button type="button" class="empty" data-slot="${k}"><b>${k + 1}</b><span class="kl">Empty<i class="kh"> · hold to save</i></span></button>`;
     const S = stationAt(R.band, pf), fq = fqOf(R.band, pf);
-    return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${Math.abs(f - pf) <= near}" title="${S ? esc(nameOf(S)) + ' — ' + esc(S.fmt) : 'Between stations'}. Hold to save the dial’s frequency here instead." aria-label="Preset ${k + 1}: ${S ? S.call + ' ' + esc(nameOf(S)) + ', ' : ''}${fLabelOf(R.band, pf)}">${S ? `<b>${S.call}</b><span class="kf1">${fq}</span><span class="kl"><i>${esc(nameOf(S))}</i><span class="kf2"><i> · </i>${fq}</span></span>` : `<b>${k + 1}</b><span class="kl">${fq}</span>`}</button>`;
+    return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${Math.abs(f - pf) <= near}" title="${S ? esc(nameOf(S)) + ' — ' + esc(S.fmt) : 'Between stations'}. Hold to save the dial’s frequency here instead."${S ? ` data-key="${S.key}"` : ''}>${S ? `<b>${S.call}</b><span class="kf1"> ${fq}</span><span class="kl"><i>${esc(nameOf(S))}</i><span class="kf2"><i> · </i>${fq}</span></span><span class="sr">, preset ${k + 1}</span>` : `<b>${k + 1}</b><span class="kl">${fq}</span><span class="sr">${fLabelOf(R.band, pf).slice(fq.length)}, between stations</span>`}</button>`;
   }).join('');
 }
 // Holding a key saves the station to it; if that replaced a different one, the engraving under the keys offers Undo
@@ -1935,14 +1985,17 @@ function render() {
 // On the dial: each station's row is a button that stays put while its text updates, so keyboard focus survives the refresh.
 function renderLog() {
   const now = nowS(), box = $('#rows');
-  if (!box.querySelector('.row')) box.innerHTML = BANDS.map((b) => `<h3 class="band-h">${b === 'SW' ? 'Shortwave' : b + ' band'}</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}" aria-label="${S.call} ${esc(S.fLabel)}, ${esc(nameOf(S))}" aria-describedby="on-${S.key}-0 on-${S.key}-1"></button>`).join('')).join('');
+  if (!box.querySelector('.row')) box.innerHTML = BANDS.map((b) => `<h3 class="band-h">${b === 'SW' ? 'Shortwave' : b + ' band'}</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}" aria-describedby="fm-${S.key} on-${S.key}-0 on-${S.key}-1"></button>`).join('')).join('');
   for (const el of box.querySelectorAll('.row')) {
     const S = STATIONS.find((x) => x.key === el.dataset.key), cur = SCH.current(S, now), up = SCH.upcoming(S, now, 2);
     const nowTxt = S.type === 'music' ? progLabel(S, cur.seg.k === 'music' ? cur.seg : null) || 'Station break' : (cur.inProg ? progLabel(S, cur.head) : 'Between programs');
     const sinceTxt = S.type === 'music' ? 'Now playing' : (cur.inProg ? 'On now · since ' + fmtTime(cur.at) : 'On now');
-    const html = `<span class="rc"><b>${S.call}</b> ${esc(S.fLabel)}<span>${esc(nameOf(S))} · ${esc(fmtOf(S, Math.floor((now - EPOCH) / WEEK)))}</span></span>
-      <span class="slot" id="on-${S.key}-0"><small>${sinceTxt}</small><span class="sr">: </span><span class="t">${esc(nowTxt)}</span></span>
-      ${up.map((u, i) => `<span class="slot${i ? ' later' : ''}" id="on-${S.key}-${i + 1}"><small>${i ? '' : 'Next at '}${fmtTime(u.at)}</small><span class="sr">: </span><span class="t">${esc(progLabel(S, u.seg))}</span></span>`).join('')}`;
+    // A row is named by its label as shown, call letters, frequency and name, from its own text (audit C1: a name must
+    // hold the visible label, so a voice user can say what they see). The format and what's on are its description:
+    // hidden from the name, which stays short, and read from aria-describedby.
+    const html = `<span class="rc"><b>${S.call}</b> ${esc(S.fLabel)}<span class="sr">, </span><span class="rn">${esc(nameOf(S))}<span aria-hidden="true"> · </span><span id="fm-${S.key}" aria-hidden="true">${esc(fmtOf(S, Math.floor((now - EPOCH) / WEEK)))}<span class="sr">.</span></span></span></span>
+      <span class="slot" id="on-${S.key}-0" aria-hidden="true"><small>${sinceTxt}</small><span class="sr">: </span><span class="t">${esc(nowTxt)}</span></span>
+      ${up.map((u, i) => `<span class="slot${i ? ' later' : ''}" id="on-${S.key}-${i + 1}" aria-hidden="true"><small>${i ? '' : 'Next at '}${fmtTime(u.at)}</small><span class="sr">: </span><span class="t">${esc(progLabel(S, u.seg))}</span></span>`).join('')}`;
     if (el._html !== html) { el._html = html; el.innerHTML = html; }
   }
   markRow();

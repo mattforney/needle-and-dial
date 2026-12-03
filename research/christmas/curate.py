@@ -13,7 +13,8 @@ looked up there, and every new file measured.
              the survey can't tell a Christmas show from an ordinary one that aired that week.
   storytime  LibriVox's Christmas readings in English: stories (6 1/2 to 60 minutes, as Story Hour's run) and poems
              (under 5 minutes), "file|seconds|title|author" under their item
-  gramophone the Christmas 78s to look up: one record per title and performer, the most played
+  gramophone the Christmas 78s to look up: one record per title and performer, the most played; and the hymns Matt
+             keeps for Christmas (GRAMOPHONE_HYMNS), one of them a single side of an album, by its file
   tapers     the New Year's Eve concerts to look up, by the bands the station plays
   jukebox    WJBX's Christmas sides, from the library
 """
@@ -92,12 +93,32 @@ def storytime(found):
     return items
 
 
+# Hymns Matt heard among the records left out of The Gramophone by hand on 25 Nov and kept for Christmas only (3 Dec),
+# though their titles don't say Christmas: item, title, performer, year, and for one side of an item whose other sides
+# play all year, its file (its title then the record's own, not the item's).
+GRAMOPHONE_HYMNS = [
+    ('78_jesus-my-lord-my-god-my-all_john-mccormack_gbia0044042a', 'Jesus, My Lord, My God, My All', 'John McCormack', 1918),
+    ('78_take-the-name-of-jesus-with-you_harrison-and-anthony_gbia0018315a', 'Take the Name of Jesus With You', 'Harrison and Anthony', 1900),
+    ('78_hosanna-in-the-highest_haydn-quartette_gbia0362657a', 'Hosanna In The Highest', 'Haydn Quartette', 1898),
+    ('78_holy-holy-holy-lord-god-almighty_the-calvary-choir-and-the-choir-of-boys-of-st_gbia0078059a', 'Holy, Holy, Holy! Lord God Almighty!',
+     'The Calvary Choir and the Choir of Boys of St. Andrews Church, N. Y.', 1917),
+    ('78_nearer-my-god-to-thee_trinity-mixed-quartette_gbia0330097a', 'NEARER MY GOD TO THEE', 'TRINITY MIXED QUARTETTE', 1921),
+    # Rossini's Domine Deus, sung by Caruso: side 1 of a 1920 Victrola album the Archive files as "CARMEN"; Caruso's
+    # other sides on it play all year (Matt's call, 3 Dec)
+    ('78_carmen-volumes-i-and-ii_enrico-caruso-rossini_gbia8006672', 'Domine Deus (Praise Forever to God, the Father)', 'Enrico Caruso', 1920,
+     '01 - Domine Deus (Praise Forever to God, the Fa.mp3'),
+]
+
+
 def gramophone(found):
     best = {}
     for d in found['gramophone']['items']:
         k = (re.sub(r'\W+', ' ', str(d.get('title')).lower()).strip(), re.sub(r'\W+', ' ', str(d.get('creator')).lower()).strip())
         if k not in best or (d.get('downloads') or 0) > (best[k].get('downloads') or 0): best[k] = d
-    return [{'item': d['item'], 'title': d.get('title'), 'creator': d.get('creator'), 'year': d.get('year')} for d in best.values()]
+    out = [{'item': d['item'], 'title': d.get('title'), 'creator': d.get('creator'), 'year': d.get('year')} for d in best.values()]
+    have = {x['item'] for x in out}
+    return out + [dict({'item': h[0], 'title': h[1], 'creator': h[2], 'year': h[3]}, **({'file': h[4]} if len(h) > 4 else {}))
+                  for h in GRAMOPHONE_HYMNS if h[0] not in have]
 
 
 def tapers(found):

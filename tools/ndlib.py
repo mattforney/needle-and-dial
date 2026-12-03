@@ -4,10 +4,10 @@ The schedule's weeks start Monday 00:00 US Central Standard Time (06:00 UTC), co
 EPOCH; keep EPOCH and WEEK in step with the engine in src/index.template.html.
 """
 import datetime
+import hashlib
 import json
 import os
 import pathlib
-import random
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'holiday']
@@ -72,25 +72,29 @@ def jukebox_crate(lib, k):
 CRATE_HOURS = 180
 
 
+def show_key(ident, entry):
+    """A show's place in 6925's rotation: a hash of its own Archive item and file. Unlike a shuffle of the whole list,
+    it doesn't depend on the other shows, so one added to the library or taken out of it leaves the rest in order."""
+    return hashlib.sha256((ident + '/' + entry.split('|')[0]).encode('utf-8')).hexdigest()
+
+
 def numbers_crate(lib, k):
-    """6925's shows for schedule week k, from its first week (lib['start']), none before it."""
+    """6925's shows for schedule week k, from its first week (lib['start']), none before it. The shows stand end to
+    end in the order of their show_key, round and round; week k takes those that start in its CRATE_HOURS, which
+    follow on from week k-1's. So every show is in one week's crate a pass, and a show added or removed moves the
+    others by its length: a week changes only at its edges, by about as many shows as fit in that length."""
     k0 = date_week(lib.get('start', '2026-12-07'))
     if k < k0:
         return {'k': 'numbers', 'p': [], 'f': []}
-    shows = [(n, e) for n, p in enumerate(lib['p']) for e in p['e']]
-    random.Random(6925).shuffle(shows)
-    total = sum(float(e.split('|')[1]) for _, e in shows)
+    shows = sorted(((n, e) for n, p in enumerate(lib['p']) for e in p['e']), key=lambda s: show_key(lib['p'][s[0]]['i'], s[1]))
+    at, total = [], 0.0
+    for n, e in shows:
+        at.append(total)
+        total += float(e.split('|')[1])
     want = CRATE_HOURS * 3600
-    start = ((k - k0) * want) % total
-    pick, t, cum = [], 0.0, 0.0
-    for n, e in shows + shows:  # round the end of the library to its start
-        d = float(e.split('|')[1])
-        if cum + d > start and t < want:
-            pick.append((n, e))
-            t += d
-        cum += d
-        if t >= want:
-            break
+    start = ((k - k0) * want) % total if total else 0
+    end = start + want
+    pick = [s for s, t in zip(shows, at) if start <= t < end or t < end - total]  # the second: round the end to the start
     by = {}
     for n, e in pick:
         by.setdefault(n, []).append(e)

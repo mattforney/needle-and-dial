@@ -1,0 +1,35 @@
+# Is next week's schedule on the live site? Late every Sunday, after the weekly Archive check and its backstops, this
+# reads the live page and the snapshots on main (tools/site_check.py) and, if next week isn't drafted or isn't
+# published, opens an issue labelled site-check, which emails the repository's watchers; once it is, it closes that
+# issue (audit O1, 2 Dec 2026).
+name: Live site check
+
+on:
+  schedule:
+    - cron: '37 4 * * 1' # Mondays 04:37 UTC (Sunday 10:37 PM Central), about 80 minutes before the new week
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Is next week on the live site?
+        id: site
+        run: python3 tools/site_check.py --tries 3 --wait 60
+      - name: Open an issue if it isn't, or close the one open
+        if: ${{ !cancelled() && steps.site.outputs.status != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.site.outputs.status }}
+          TITLE: ${{ steps.site.outputs.title }}
+        run: bash tools/site_check_issue.sh

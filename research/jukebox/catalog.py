@@ -6,19 +6,32 @@ Archive file and its length, the Library's primary performer and the issue).
 Matt's calls (1 Dec 2026): it plays a year a week, 1900 to 1903 in one week and then a year at a time to 1924,
 with 1925 in 1924's week (the station's weekly records are tools/ndlib.jukebox_crate); records in other
 languages play; left out are the Library's "ethnic characterizations" genre (dialect and blackface caricature)
-and the sides whose titles carry a slur or a minstrel-show word (held.json); comedy plays, with a note.
+and the sides whose titles carry a slur or a minstrel-show word (held.json); comedy plays, with a note. Since 2 Dec
+the sides of minstrel troupes and blackface acts are left out too, by the performer's name (TROUPE): their titles
+are ordinary songs, but the records are minstrel shows.
+
+The titles are screened against a private term list (SCREEN, outside the repository: ~/screen/jukebox.txt, or
+ND_JUKEBOX_SCREEN), and any side it newly holds is added to held.json, by identifier only. Without the list the script
+stops, unless it is run with --no-screen, which builds from held.json alone; it says which it did. The list is the
+Gramophone's too (merged 2 Dec 2026), and it reads titles only: a group's own name is not a slur. A side Matt has
+heard and wants on the air goes under "cleared" in held.json, and then neither the list, the genre nor TROUPE keeps it
+off.
 
 One take of each recording: a matrix the Jukebox has more than once (the same performance recorded again) keeps
 its most played take. A file under 25 seconds (cut short) or over 10 minutes is left out, and so is one the measuring
 run (catalog/measurements.json) found no sound in, or found cut off: shorter than 95% of its listed length. Each side: "Archive item|file|seconds|year|title|performer", the performer as the Library
 names the side's primary performers ("Nora Bayes"), or nothing where it doesn't.
 
-  python3 research/jukebox/catalog.py [--start 2026-12-07]
+  python3 research/jukebox/catalog.py [--start 2026-12-07] [--no-screen]
 """
 import argparse, gzip, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+SCREEN = os.environ.get('ND_JUKEBOX_SCREEN', os.path.expanduser('~/screen/jukebox.txt'))
+# A minstrel troupe or blackface act, by the side's primary performers as the Library names them ("Minstrels [Victor
+# Records group]", "Imperial Minstrels"). tools/screen.py checks the catalogs with the same rule.
+TROUPE = re.compile(r'\b(minstrel|black ?face)', re.I)
 GROUPS = [('1900-03', 1900, 1903)] + [(str(y), y, y) for y in range(1904, 1924)] + [('1924-25', 1924, 1925)]
 
 
@@ -70,6 +83,15 @@ def performers(d):
     return ' and '.join(out) if len(out) < 3 else ', '.join(out[:-1]) + ' and ' + out[-1]
 
 
+def screen_terms():
+    """The private screen: one pattern a line, each matched at the start of a word, any case ('#' starts a note).
+    None if there is no list, or nothing in it."""
+    if not os.path.exists(SCREEN):
+        return None
+    terms = [x.strip() for x in open(SCREEN, encoding='utf-8') if x.strip() and not x.startswith('#')]
+    return re.compile(r'\b(' + '|'.join(terms) + r')', re.I) if terms else None
+
+
 def clean(t):
     return re.sub(r'\s+', ' ', str(t or '').replace('|', '/')).strip()
 
@@ -77,23 +99,44 @@ def clean(t):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--start', default='2026-12-07', help="the Monday of the Jukebox's first week (its first year group)")
+    ap.add_argument('--no-screen', action='store_true', help='build from held.json alone, without the private screen list: new sides go unchecked')
     a = ap.parse_args()
+    # The screen fails closed (audit S3, 2 Dec): a missing list stops the build rather than skipping the screen quietly.
+    hate = None if a.no_screen else screen_terms()
+    if not a.no_screen and not hate:
+        sys.exit(f'catalog.py: no screen list at {SCREEN} (or nothing in it). Set ND_JUKEBOX_SCREEN to where the list is, or run '
+                 'with --no-screen to build from held.json alone: sides it holds stay out, but sides new to the survey go unchecked.')
     items = [x for x in json.load(gzip.open(os.path.join(HERE, 'items.json.gz'), 'rt'))['items'] if x['identifier'].startswith('loc-jukebox-')]
     rows = json.load(gzip.open(os.path.join(HERE, 'details.json.gz'), 'rt'))['rows']
-    held = set(json.load(open(os.path.join(HERE, 'held.json')))['ids'])
+    hp = os.path.join(HERE, 'held.json')
+    hj = json.load(open(hp))
+    held = set(hj['ids'])
+    cleared = hj.get('cleared', {})  # Matt's decisions, after listening, to air a side a rule or the screen held
+    if hate:  # the Archive's title and the Library's, as the first screen read them (1 Dec)
+        new = sorted(x['identifier'] for x in items if x['identifier'] not in held and x['identifier'] not in cleared
+                     and hate.search(str(x.get('title') or '') + ' ' + str((rows.get(x['identifier']) or {}).get('loc_title') or '')))
+        if new:
+            held.update(new)
+            json.dump({**hj, 'ids': sorted(held)}, open(hp, 'w'), indent=1, ensure_ascii=False)
+        print(f'screened: every title checked against the private list; {len(new)} more side{"s" if len(new) != 1 else ""} held')
+    else:
+        print('NOT SCREENED (--no-screen): sides new to the survey were not checked for slurs; held.json alone kept sides out')
     # A file the measuring run (.github/workflows/jukebox-measure.yml) found no sound in: not a recording we can play.
     mp = os.path.join(ROOT, 'catalog', 'measurements.json')
     # Its length as measured, where it has been: a file can be far shorter than the Archive lists it (1.5 s of silence).
     meas = {(m['id'], m['f']): m for m in (json.load(open(mp))['files'] if os.path.exists(mp) else []) if m.get('pool') == 'juke'}
     dead = {k for k, m in meas.items() if m.get('error')}
-    why = {'caricature': 0, 'title': 0, 'no file': 0, 'no sound': 0, 'length': 0, 'cut off': 0, 'year': 0, 'another take': 0}
+    why = {'caricature': 0, 'title': 0, 'troupe': 0, 'no file': 0, 'no sound': 0, 'length': 0, 'cut off': 0, 'year': 0, 'another take': 0}
     best = {}
     for x in items:
         d = rows.get(x['identifier']) or {}
-        if 'ethnic characterizations' in subjects(x):
+        ok = x['identifier'] in cleared
+        if 'ethnic characterizations' in subjects(x) and not ok:
             why['caricature'] += 1; continue
-        if x['identifier'] in held:
+        if x['identifier'] in held and not ok:
             why['title'] += 1; continue
+        if TROUPE.search(performers(d)) and not ok:
+            why['troupe'] += 1; continue
         if not d.get('f') or not d.get('secs') or d.get('dark') or 'error' in d:
             why['no file'] += 1; continue
         if (x['identifier'], d['f']) in dead:

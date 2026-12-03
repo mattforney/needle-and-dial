@@ -1,5 +1,6 @@
 # National Jukebox survey: runs research/jukebox/survey.py on GitHub's servers, which can reach the Archive, and
-# commits its results (items.json.gz, sample.json, survey.md) back to the jukebox branch.
+# commits its results (items.json.gz, sample.json, survey.md) back to the jukebox branch. The work holds a token that
+# can only read; the commit is a job of its own (save-results.yml).
 name: National Jukebox survey
 
 on:
@@ -9,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: jukebox-survey
@@ -20,14 +21,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.ref }}
+          persist-credentials: false
       - run: python3 research/jukebox/survey.py
-      - name: Commit the results
+      - name: Gather the results
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add research/jukebox/items.json.gz research/jukebox/sample.json research/jukebox/survey.md
-          git commit -m 'National Jukebox survey results [skip ci]' || exit 0
-          git pull --rebase -q && git push
+          mkdir -p results
+          for f in research/jukebox/items.json.gz research/jukebox/sample.json research/jukebox/survey.md; do if [ -e "$f" ]; then cp -r --parents "$f" results/; fi; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: results
+          path: results/
+          if-no-files-found: ignore
+
+  save:
+    needs: survey
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: results
+      files: research/jukebox/items.json.gz research/jukebox/sample.json research/jukebox/survey.md
+      message: 'National Jukebox survey results [skip ci]'

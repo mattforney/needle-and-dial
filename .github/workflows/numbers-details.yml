@@ -1,5 +1,6 @@
-# 6925's library, step 1: runs research/numbers/details.py on GitHub's servers, which can reach the Archive,
-# and commits what it found (research/numbers/details.json.gz) back to the numbers branch.
+# 6925's library, step 1: runs research/numbers/details.py on GitHub's servers, which can reach the Archive, and
+# commits what it found (research/numbers/details.json.gz) back to the numbers branch. The work holds a token that can
+# only read; the commit is a job of its own (save-results.yml).
 name: Numbers and Pirates details
 
 on:
@@ -9,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: numbers-details
@@ -20,14 +21,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.ref }}
+          persist-credentials: false
       - run: python3 research/numbers/details.py
-      - name: Commit the results
+      - name: Gather the results
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add research/numbers/details.json.gz
-          git commit -m '6925: every candidate recording'"'"'s files, looked up on the Archive [skip ci]' || exit 0
-          git pull --rebase -q && git push
+          mkdir -p results
+          for f in research/numbers/details.json.gz; do if [ -e "$f" ]; then cp -r --parents "$f" results/; fi; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: results
+          path: results/
+          if-no-files-found: ignore
+
+  save:
+    needs: details
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: results
+      files: research/numbers/details.json.gz
+      message: "6925: every candidate recording's files, looked up on the Archive [skip ci]"

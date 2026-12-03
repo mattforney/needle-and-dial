@@ -1,0 +1,10 @@
+# Kokoro, for tools/voices/audition.py and package.py on GitHub's runners (voices.yml, voice-package.yml): Python 3.12
+# on Linux, PyTorch built for the CPU (from PyTorch's own index), and the English model the phonemizer loads. This
+# workspace can't reach PyTorch's index, so .github/workflows/pip-lock.yml compiles voices.txt on a runner.
+--index-url https://pypi.org/simple
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+kokoro>=0.9.4
+soundfile
+huggingface_hub
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

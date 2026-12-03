@@ -1,5 +1,6 @@
-# Mission Control, second pass: runs research/mission/feed.py on GitHub's servers, which can reach the Archive,
-# and commits NASA's tape log and the talk measurements back to the mission-control branch.
+# Mission Control, second pass: runs research/mission/feed.py on GitHub's servers, which can reach the Archive, and
+# commits NASA's tape log and the talk measurements back to the mission-control branch. The work holds a token that
+# can only read; the commit is a job of its own (save-results.yml).
 name: Mission Control feed check
 
 on:
@@ -9,22 +10,38 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   feed:
     runs-on: ubuntu-latest
     timeout-minutes: 80
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
       - name: Install ffmpeg
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
       - run: python3 research/mission/feed.py
-      - name: Commit the results
+      - name: Gather the results
         if: always()
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add research/mission/tapelog_djvu.txt research/mission/texts.json research/mission/talk.json || true
-          git commit -m 'Mission Control: tape log and talk measurements' || exit 0
-          git pull --rebase -q && git push
+          mkdir -p results
+          for f in research/mission/tapelog_djvu.txt research/mission/texts.json research/mission/talk.json; do if [ -e "$f" ]; then cp -r --parents "$f" results/; fi; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: results
+          path: results/
+          if-no-files-found: ignore
+
+  save:
+    needs: feed
+    if: always() && needs.feed.result != 'cancelled'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: results
+      files: research/mission/tapelog_djvu.txt research/mission/texts.json research/mission/talk.json
+      message: 'Mission Control: tape log and talk measurements'

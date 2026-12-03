@@ -2,8 +2,8 @@ const fs = require('fs');
 const html = fs.readFileSync(__dirname + '/../src/index.template.html', 'utf8');
 const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));
-const api = new Function('CAT', code + '\nreturn { WEEK, EPOCH, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST };')(CAT);
-const { WEEK, EPOCH, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN } = api;
+const api = new Function('CAT', code + '\nreturn { WEEK, EPOCH, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST };')(CAT);
+const { WEEK, EPOCH, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN } = api;
 const P = parseCatalog(CAT);
 // A station whose records this catalog doesn't carry (the Jukebox, before its first week) is off the dial, as on the page.
 for (let i = STATIONS.length - 1; i >= 0; i--) if ((STATIONS[i].songs || STATIONS[i].pool) && !onAir(STATIONS[i], P)) STATIONS.splice(i, 1);
@@ -428,6 +428,55 @@ for (const S of STATIONS) {
     if (a.some((it) => !it.f || (it.k === 'prog' && S.type !== 'feed'))) bad(`fillerFor ${S.key}: something other than filler`); // a tape runs hours: Mission Control fills with its programs too
     const skip = new Set(a.map((it) => ia(it.id, it.f)));
     if (fillerFor(S, P, secs, 7, skip).some((it) => skip.has(ia(it.id, it.f)))) bad(`fillerFor ${S.key}: played a file it was told to skip`);
+  }
+}
+// Records in parts (Matt's call, 3 Dec: the two parts of Midsummer Night's Dream always back to back). A set plays
+// whole, its parts one after another and in order with nothing between them, on The Gramophone and in the program
+// stations' filler, with levels, the load gap and breaks too; with a part held out none of it plays; the stand-in
+// filler keeps a set together, and leaves it out when a part is to be skipped; and the page knows a later part whose
+// part before it wouldn't load (lostPart), and fills its slot too.
+{
+  const mk = (f, part, d = 100) => ({ k: 'music', id: 'x', f, d, t: f, part }), solo = { k: 'music', id: 'y', f: 'y', d: 50, t: 'y' };
+  const j = joinParts([mk('b', [2, 2], 120), solo, mk('a', [1, 2])]);
+  if (j.length !== 2 || !j[0].set || j[0].set.map((x) => x.f).join() !== 'a,b' || j[0].d !== 220 || j[0].f !== 'a' || j[1] !== solo) bad('joinParts: two parts should make one record of both, in order, in the first part\'s place');
+  if (joinParts([mk('a', [1, 2]), solo]).length !== 1 || joinParts([mk('a', [1, 2]), mk('b', [1, 2])]).length) bad('joinParts: a set missing a part, or with one listed twice, should drop out');
+  const os = [{ id: 'x', f: 'a', part: [1, 2] }, { id: 'x', f: 'b', part: [2, 2] }, { id: 'z', f: 'c' }], gone = new Set([ia('x', 'a')]);
+  if (lostPart(os, 1, gone) !== os[0] || lostPart(os, 1, new Set()) || lostPart(os, 0, gone) || lostPart(os, 2, gone)) bad('lostPart: only a later part, after a part that would not load, has one lost');
+  const sets = new Map();
+  for (const x of P.g78) if (x.part) { if (!sets.has(x.id)) sets.set(x.id, []); sets.get(x.id).push(x); }
+  if (!sets.size) bad("records in parts: none in The Gramophone's catalog (Midsummer Night's Dream should be one)");
+  for (const [id, ps] of sets) if (ps.length !== ps[0].part[1]) bad(`records in parts: ${id} lists ${ps.length} of its ${ps[0].part[1]} parts`);
+  const together = (label, segs) => {
+    let whole = 0;
+    segs.forEach((g, i) => {
+      if (!g.part) return;
+      const p = segs[i - 1], nx = segs[i + 1], at = g.s === undefined ? `item ${i}` : `${Math.round(g.s)} s`;
+      if (g.part[0] > 1 && !(p && p.id === g.id && p.part && p.part[0] === g.part[0] - 1)) bad(`${label}: “${g.t}” at ${at} doesn't follow the part before it`);
+      if (g.part[0] < g.part[1] && !(nx && nx.id === g.id && nx.part && nx.part[0] === g.part[0] + 1)) bad(`${label}: “${g.t}” at ${at} isn't followed by its next part`);
+      if (g.part[0] === g.part[1]) whole++;
+    });
+    return whole;
+  };
+  const lvPath = __dirname + '/../catalog/levels.json', T = fs.existsSync(lvPath) ? JSON.parse(fs.readFileSync(lvPath, 'utf8')).items : {};
+  const PX = withBreak(applyGap(applyLevels(parseCatalog(CAT), T), 2), 12), plays = {};
+  for (const [n, Px] of [['', P], ['levels, gap and breaks: ', PX]]) for (const S of STATIONS) if (S.songs === 'g78' || (S.fill || []).some(([k]) => k === 'g78')) for (const w of [0, 1, 2]) {
+    const k = together(`${n}${S.key} week ${w}`, w || n ? buildStation(S, w, Px) : all[S.key]);
+    plays[S.key] = (plays[S.key] || 0) + k;
+  }
+  if (!plays.gramophone) bad('records in parts: The Gramophone never plays one in three weeks');
+  console.log(`records in parts: ${sets.size} set${sets.size === 1 ? '' : 's'}, played whole ${Object.entries(plays).map(([k, n]) => `${n}× on ${k}`).join(', ')} (three weeks, twice over)`);
+  const [id, ps] = [...sets][0] || [];
+  if (ps) {
+    const P4 = excludeFiles(parseCatalog(CAT), [ps[0].id + '/' + ps[0].f]);
+    for (const S of STATIONS) for (const w of [0, 1]) if (buildStation(S, w, P4).some((g) => g.id === id && g.part)) bad(`records in parts: ${S.key} week ${w} plays part of a set with a part held out`);
+    const G = STATIONS.find((x) => x.key === 'gramophone'), skip = new Set([ia(ps[0].id, ps[0].f)]);
+    let seen = 0;
+    for (let seed = 1; seed <= 400; seed++) {
+      const a = fillerFor(G, P, 1700, seed);
+      together(`fillerFor seed ${seed}`, a); seen += a.filter((it) => it.id === id && it.part && it.part[0] === 1).length;
+      if (fillerFor(G, P, 1700, seed, skip).some((it) => it.id === id && it.part)) { bad(`fillerFor seed ${seed}: plays part of a set with a part to skip`); break; }
+    }
+    if (!seen) bad('fillerFor: never picked the set in 400 tries');
   }
 }
 // URL sanity

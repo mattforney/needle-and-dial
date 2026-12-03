@@ -6,12 +6,18 @@ on:
   pull_request:
   workflow_dispatch: # the weekly Archive check starts this after saving a snapshot
 
+# Every job reads; only publish writes, and only to gh-pages (audit S1).
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
       - name: Build
@@ -24,6 +30,10 @@ jobs:
         run: node tools/test_archive_check.js
       - name: Snapshot tool
         run: python3 tools/test_snapshot.py
+      - name: The catalog builders' slur screens fail closed
+        run: python3 tools/test_screens.py
+      - name: The live-site check
+        run: python3 tools/test_site_check.py
       - name: Log checker
         run: node tools/test_check_log.js
       - name: Levels rules
@@ -49,7 +59,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false # it pushes with the token by name, to gh-pages alone
       - name: Build
         run: python3 tools/build.py
       - name: Push the site to gh-pages
