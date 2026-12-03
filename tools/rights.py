@@ -13,7 +13,7 @@ that state no licence, are counted in the file, not listed.
 It runs in the weekly Archive check, so a card follows a licence changed on the Archive, and on any branch that
 changes this file (rights.yml).
 """
-import argparse, datetime, json, os, re, sys, time, urllib.parse, urllib.request
+import argparse, concurrent.futures as cf, datetime, json, os, re, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'research'))
@@ -23,7 +23,7 @@ OUT = os.path.join(ROOT, 'catalog', 'rights.json')
 UA = 'needle-and-dial licences and credits (https://github.com/mattforney/needle-and-dial)'
 AUDIO = re.compile(r'\.(mp3|flac|ogg|oga|wav|m4a|aiff?|shn)$', re.I)
 NOT_STATIONS = {'measurements.json', 'levels.json', 'rights.json'}
-BATCH = 50
+BATCH = 80  # items a search request; four requests at a time
 
 
 def catalog_items(root=ROOT):
@@ -100,24 +100,32 @@ def lookup(ids):
     own metadata for any the search leaves out (an item can be kept out of search results)."""
     out, ids = {}, sorted(ids)
     t0 = time.time()
-    for n in range(0, len(ids), BATCH):
-        part = ids[n:n + BATCH]
+
+    def search(part):
         q = 'identifier:(' + ' OR '.join('"' + i.replace('\\', '\\\\').replace('"', '\\"') + '"' for i in part) + ')'
-        d = get('https://archive.org/services/search/v1/scrape?' + urllib.parse.urlencode({'q': q, 'fields': 'identifier,licenseurl,creator', 'count': 100}))
-        for it in d.get('items', []):
-            out[it['identifier']] = (it.get('licenseurl') or '', it.get('creator'))
-        if n // BATCH % 40 == 0:
-            print(f'  {min(n + BATCH, len(ids))}/{len(ids)} looked up, {time.time() - t0:.0f} s', flush=True)
+        return get('https://archive.org/services/search/v1/scrape?' + urllib.parse.urlencode({'q': q, 'fields': 'identifier,licenseurl,creator', 'count': 100})).get('items', [])
+
+    parts = [ids[n:n + BATCH] for n in range(0, len(ids), BATCH)]
+    with cf.ThreadPoolExecutor(4) as ex:
+        for k, found in enumerate(ex.map(search, parts)):
+            for it in found:
+                out[it['identifier']] = (it.get('licenseurl') or '', it.get('creator'))
+            if k % 25 == 0:
+                print(f'  {min((k + 1) * BATCH, len(ids))}/{len(ids)} looked up, {time.time() - t0:.0f} s', flush=True)
     rest = [i for i in ids if i not in out]
     print(f'{len(out)} found by search; {len(rest)} to read one by one', flush=True)
-    for i in rest:
+
+    def read(i):
         try:
-            m = get('https://archive.org/metadata/' + urllib.parse.quote(i, safe='') + '/metadata', tries=3).get('result')
+            return i, get('https://archive.org/metadata/' + urllib.parse.quote(i, safe='') + '/metadata', tries=3).get('result')
         except Exception as e:
             print(f'  {i}: {str(e)[:80]}', flush=True)
-            continue
-        if isinstance(m, dict):
-            out[i] = (m.get('licenseurl') or '', m.get('creator'))
+            return i, None
+
+    with cf.ThreadPoolExecutor(4) as ex:
+        for i, m in ex.map(read, rest):
+            if isinstance(m, dict):
+                out[i] = (m.get('licenseurl') or '', m.get('creator'))
     return out
 
 
