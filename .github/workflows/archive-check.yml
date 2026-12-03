@@ -83,7 +83,7 @@ jobs:
         env:
           ITEMS: ${{ inputs.items }}
         run: node tools/archive_check.js --items "$ITEMS"
-      # New catalog files, files whose length changed, and any that failed last time get measured, one at
+      # New catalog files, files whose length changed, and any on the list that failed last time get measured, one at
       # a time; the levels table is rebuilt from the measurements, and the snapshot below carries it.
       - name: Measure new and changed files, and rebuild the levels
         if: always() && steps.check.outcome == 'success' && !inputs.items

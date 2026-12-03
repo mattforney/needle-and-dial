@@ -1,0 +1,150 @@
+{
+ "note": "Recording names from 6925's sources and what each says, read by hand: station (st), frequency in kHz, mode, time (UTC) and date. tools/test_builders.py checks research/numbers/airchecks.py's parse() against each.",
+ "cases": [
+  {
+   "name": "DeadCatRadio6925Usb2211z-2228z05-23-09",
+   "st": "Dead Cat Radio",
+   "khz": 6925.0,
+   "mode": "USB",
+   "utc": "22:11",
+   "date": "2009-05-23"
+  },
+  {
+   "name": "WDDR 6960 USB 0142z-0428z 08-07-22",
+   "st": "WDDR",
+   "khz": 6960.0,
+   "mode": "USB",
+   "utc": "01:42",
+   "date": "2022-08-07"
+  },
+  {
+   "name": "Liquid Radio 6925 AM 2327 UTC 26 MAY 2024",
+   "st": "Liquid Radio",
+   "khz": 6925.0,
+   "mode": "AM",
+   "utc": "23:27",
+   "date": "2024-05-26"
+  },
+  {
+   "name": "Wolverine Radio 6.93506 MHz 16 Feb 12 0200 UTC",
+   "st": "Wolverine Radio",
+   "khz": 6935.06,
+   "utc": "02:00",
+   "date": "2012-02-16"
+  },
+  {
+   "name": "Red Mercury Labs - 6.9251 MHz - 01:57 UTC Jan 27, 2013",
+   "st": "Red Mercury Labs",
+   "khz": 6925.1,
+   "utc": "01:57",
+   "date": "2013-01-27"
+  },
+  {
+   "name": "Wolverine-Radio_Angel-theme_6925U_3-20-11_0109z",
+   "st": "Wolverine Radio",
+   "khz": 6925.0,
+   "mode": "USB",
+   "utc": "01:09",
+   "date": "2011-03-20"
+  },
+  {
+   "name": "02/08/08 Mash Up Radio",
+   "st": "Mash Up Radio",
+   "date": "2008-02-08"
+  },
+  {
+   "name": "BULL FROG RADIO-09-1994",
+   "st": "Bull Frog Radio",
+   "date": "1994-09"
+  },
+  {
+   "name": "Thunder Chicken Radio 6.950 MHz - October 16, 2023.mp3",
+   "st": "Thunder Chicken Radio",
+   "khz": 6950.0,
+   "date": "2023-10-16"
+  },
+  {
+   "name": "RadioFreeWhatever6944_9Am0010z-0031z08-22-13.mp3",
+   "st": "Radio Free Whatever",
+   "khz": 6944.9,
+   "mode": "AM",
+   "utc": "00:10",
+   "date": "2013-08-22"
+  },
+  {
+   "name": "Radio Free Whatever 6955 USB 2316z-0047z 02-26_27-23.mp3",
+   "st": "Radio Free Whatever",
+   "khz": 6955.0,
+   "mode": "USB",
+   "utc": "23:16",
+   "date": "2023-02-26"
+  },
+  {
+   "name": "RadioFreeWhateverQrmShow13890Am1745z-1826z12-01-13.mp3",
+   "st": "Radio Free Whatever Qrm Show",
+   "khz": 13890.0,
+   "mode": "AM",
+   "utc": "17:45",
+   "date": "2013-12-01"
+  },
+  {
+   "name": "6925 Free Radio 6925 FM and USB 0438 UTC 6 AUG 2022 K3FEF.mp3",
+   "st": "6925 Free Radio",
+   "khz": 6925.0,
+   "utc": "04:38",
+   "date": "2022-08-06"
+  },
+  {
+   "name": "MAC Shortwave 12/02/06",
+   "st": "MAC Shortwave",
+   "date": "2006-12-02"
+  },
+  {
+   "name": "Radio Free Whatever 6950_6925 USB 2232z-0026z 11-27-22.mp3",
+   "khz": 6950.0,
+   "mode": "USB",
+   "utc": "22:32",
+   "date": "2022-11-27",
+   "st": "Radio Free Whatever"
+  },
+  {
+   "name": "Thunder Chicken Radio 12230_12232 USB 1652z-1830z 03-26-23.mp3",
+   "khz": 12230.0,
+   "mode": "USB",
+   "utc": "16:52",
+   "date": "2023-03-26",
+   "st": "Thunder Chicken Radio"
+  },
+  {
+   "name": "V-SKY 6975_6970 USB 0100z-0228z 03-08-25.mp3",
+   "khz": 6975.0,
+   "mode": "USB",
+   "utc": "01:00",
+   "date": "2025-03-08",
+   "st": "V SKY"
+  },
+  {
+   "name": "Hello-Itasca-6925_7-3-12_0045z.mp3",
+   "khz": 6925.0,
+   "utc": "00:45",
+   "date": "2012-07-03",
+   "st": "Hello Itasca"
+  },
+  {
+   "name": "NorthwoodsRadio6925Usb2314z-0005z10-31_11-01-13",
+   "st": "Northwoods Radio",
+   "khz": 6925.0,
+   "mode": "USB",
+   "utc": "23:14",
+   "date": "2013-10-31"
+  },
+  {
+   "name": "WTF Radio 6950 USB 2338z-0130z 09-30_10-01-25",
+   "st": "WTF Radio",
+   "khz": 6950.0,
+   "mode": "USB",
+   "utc": "23:38",
+   "date": "2025-09-30"
+  }
+ ]
+}

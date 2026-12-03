@@ -81,8 +81,9 @@ def parse(text):
         fpos = m.start()
     else:
         m = (re.search(r'(?<![\d.])(\d{4,5})(?:[._](\d{1,3}))?\s*k\s?hz', t, re.I)
-             or re.search(r'(?<![\d.:])(\d{4,5})(?:[._](\d{1,3}))?v?(?:\s?[-/&]\s?\d{4,5}(?:\.\d+)?)*\s*(usb|lsb|am|fm|u|l|cw)(?![a-z])', t, re.I)
+             or re.search(r'(?<![\d.:])(\d{4,5})(?:[._](\d{1,3}))?v?(?:\s?[-/&_]\s?\d{4,5}(?:\.\d+)?)*\s*(usb|lsb|am|fm|u|l|cw)(?![a-z])', t, re.I)
              or re.search(r'(?<=_)(\d{4,5})(?=_)', t)
+             or re.search(r'(?<=[a-z]-)(?!19[6-9]\d|20[0-3]\d)(\d{4,5})(?=_)', t, re.I)  # Canklecat's Hello-Itasca-6925_7-3-12
              or re.search(r'(?<![\d.:])(\d{4,5})(?:[._](\d{1,3}))?v?(?=(?:usb|lsb|am|u)(?:[-_]?(?:usb|am))?\d)', t, re.I)
              or re.search(r'(?<=[a-z ])(?!19[6-9]\d\b|20[0-3]\d\b)(\d{4,5})(?:[._](\d{1,3}))?v?(?:-\d{4,5})*(?=\s|$)(?!\s*(?:utc|z\b))', t, re.I))
         if m and 1600 <= int(m.group(1)) <= 30000:
@@ -91,7 +92,7 @@ def parse(text):
             fpos = m.start()
         else:
             m, fpos = None, None
-    mm = re.search(r'(?<=\d)v?(?:\s?[-/&]\s?\d{4,5}(?:\.\d+)?)*\s*(?:k\s?hz|m\s?hz)?\s*[-_ ]?\s*(am-usb|usb-am|usb|lsb|am|cw)(?![a-z])', t[fpos:] if fpos is not None else '', re.I) if fpos is not None else None
+    mm = re.search(r'(?<=\d)v?(?:\s?[-/&_]\s?\d{4,5}(?:\.\d+)?)*\s*(?:k\s?hz|m\s?hz)?\s*[-_ ]?\s*(am-usb|usb-am|usb|lsb|am|cw)(?![a-z])', t[fpos:] if fpos is not None else '', re.I) if fpos is not None else None
     if mm:
         out['mode'] = mm.group(1).upper()
     elif fpos is not None and re.match(r'\d{4,5}(?:[._]\d{1,3})?u(?![a-z])|\d{4,5}lsb', t[fpos:], re.I):
@@ -105,7 +106,8 @@ def parse(text):
     pats = [
         (rf'(?<!\d)(\d{{1,2}})[ -]{MONTH}[ -,]*(\d{{4}}|\d{{2}})(?!\d)', lambda g: _date(g[2], MON[g[1][:3].lower()], g[0])),
         (rf'{MONTH}\s+(\d{{1,2}}),?\s+(\d{{4}})', lambda g: _date(g[2], MON[g[0][:3].lower()], g[1])),
-        (r'(?<!\d)(\d{2})-(\d{2})(?:_\d{2})?-(\d{2})(?!\d)', lambda g: _date(g[2], g[0], g[1])),            # Sealord MM-DD-YY
+        (r'(?<!\d)(\d{2})-(\d{2})(?:_\d{2}(?:-\d{2})?)?-(\d{2})(?!\d)', lambda g: _date(g[2], g[0], g[1])),  # Sealord MM-DD-YY; a night
+        # past midnight MM-DD_DD-YY, or MM-DD_MM-DD-YY into a new month (10-31_11-01-13: 31 Oct 2013, not 2001)
         (r'(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)', lambda g: _date(g[0], g[1], g[2])),                         # ISO
         (r'(?<!\d)(\d{1,2})[-/](\d{1,2})[-/](\d{2}|\d{4})(?!\d)', lambda g: _date(g[2], g[0], g[1])),          # M-D-YY, MM/DD/YY
         (rf'{MONTH}\s+(\d{{4}})', lambda g: _date(g[1], MON[g[0][:3].lower()])),
@@ -162,3 +164,36 @@ if __name__ == '__main__':
     ]
     for x in tests:
         print(f'{x[:60]:60} -> {parse(x)}')
+
+
+# The same show twice (3 Dec): one tape in two collections, a cleaned copy beside its original, or two listeners'
+# recordings of one broadcast. research/numbers/curate.py keeps one of each; tools/test_builders.py checks the catalog.
+_stem = lambda f: re.sub(r'[^a-z0-9]', '', re.sub(r'(?:[_ -]?cleaned|_64kb|\.mp3)+$', '', f.lower()))
+_day = lambda line: (m.group(1) if (m := re.search(r'\b(\d{1,2} [A-Z][a-z]{2} \d{4})\b', line)) else None)
+_start = lambda line: (int(m.group(1)) * 60 + int(m.group(2)) if (m := re.search(r'\b(\d{2}):(\d{2}) UTC', line)) else None)
+
+
+def same_show(a, b):
+    """Whether two of 6925's catalog entries ("file|seconds|station|line") are one show twice: one file in two
+    collections (the same name, extension, _64kb and "cleaned" aside, and a length within 1%), whatever each calls its
+    station; or, for the same station and a length within 3%, the same file name or the same day with start times
+    within ten minutes."""
+    fa, sa, sta, la = a.split('|')[:4]
+    fb, sb, stb, lb = b.split('|')[:4]
+    da, db = float(sa), float(sb)
+    if _stem(fa) == _stem(fb) and len(_stem(fa)) >= 8 and abs(da - db) <= 0.01 * max(da, db):
+        return True
+    if sta != stb or abs(da - db) > 0.03 * max(da, db):
+        return False
+    if _stem(fa) == _stem(fb):
+        return True
+    ta, tb = _start(la), _start(lb)
+    return bool(_day(la)) and _day(la) == _day(lb) and ta is not None and tb is not None and min(abs(ta - tb), 1440 - abs(ta - tb)) <= 10
+
+
+def keep_order(e):
+    """Which copy of a show stays, after the kind of recording (research/numbers/curate.py: a studio tape, then the
+    station's own copy, then a listener's): the original before a cleaned copy, then the line that says more (a
+    frequency, a date, a time), then the longer recording."""
+    f, secs, _, line = e.split('|')[:4]
+    return ('cleaned' in f.lower(), -(len([x for x in line.split(' · ') if x]) + (_start(line) is not None)), -float(secs))

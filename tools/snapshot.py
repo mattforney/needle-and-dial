@@ -9,6 +9,7 @@ and fixed after that.
     python3 tools/snapshot.py                         # next week, from catalog/
     python3 tools/snapshot.py --exclude-from dist/archive-check.json
     python3 tools/snapshot.py --week 2026-12-07       # a later Monday
+    python3 tools/snapshot.py --add mission           # one station into next week's draft, the rest as drafted
 
 --exclude-from holds out what the latest Archive check found broken (gone, missing, refused,
 failed) and stream-only items not yet approved; files that only changed length or couldn't be
@@ -17,6 +18,11 @@ per-file levels from catalog/levels.json (gain, and silence cut from each end) f
 plays, the load gap before each recording (ndlib.GAP) and, from the week of 7 Dec 2026, the longer
 station break (ndlib.BREAK). Writes nothing when the draft matches the snapshot already in effect for
 that week. Prints the file it wrote, or nothing.
+
+--add puts one station's catalog as it stands in catalog/ (the Jukebox's and 6925's: their records for that
+week), with its levels, into a week already drafted, and leaves every other station's catalog and levels as
+drafted: for a station that starts, or changes, after its week was drafted. Before this (audit A4, 2 Dec) the
+week of 7 Dec was redrawn by hand five times with a script that was never saved.
 """
 import argparse
 import datetime
@@ -24,7 +30,7 @@ import json
 import os
 import sys
 
-from ndlib import GAP, SNAPSHOTS, break_for, catalog_levels, date_week, dump_snapshot, head_catalog, held, in_effect, load_snapshots, week_date, week_index
+from ndlib import GAP, ORDER, SNAPSHOTS, break_for, catalog_levels, date_week, dump_snapshot, head_catalog, held, in_effect, load_snapshots, week_date, week_index
 
 HOLD = {'gone', 'missing', 'refused', 'failed'}
 
@@ -36,16 +42,46 @@ def exclusions(path):
     return sorted(keys)
 
 
+def add(station, k):
+    """Week k's draft with `station`'s catalog and levels as they stand now, every other station's as drafted."""
+    snaps = dict(load_snapshots())
+    if k not in snaps:
+        sys.exit(f'{week_date(k)} has no draft of its own: draft it first (tools/snapshot.py --week {week_date(k)}).')
+    head = head_catalog(k)
+    if station not in head:
+        sys.exit(f'catalog/{station}.json has nothing for the week of {week_date(k)}.')
+    old = snaps[k]
+    cat = dict(old['catalog'], **{station: head[station]})
+    cat = {s: cat[s] for s in ORDER if s in cat} | {s: v for s, v in cat.items() if s not in ORDER}
+    others = json.dumps({s: v for s, v in cat.items() if s != station}, ensure_ascii=False)
+    plays = lambda i: json.dumps(i, ensure_ascii=False)[1:-1] in others
+    levels = {i: v for i, v in old.get('levels', {}).items() if plays(i)}  # the other stations' as drafted, shared items too
+    levels.update({i: v for i, v in catalog_levels({station: head[station]}).items() if i not in levels})
+    draft = dict(old, catalog=cat, levels=dict(sorted(levels.items())), exclude=sorted(set(old['exclude']) | set(held())))
+    if not draft['levels']:
+        del draft['levels']
+    if draft == old:
+        return
+    out = SNAPSHOTS / f'{week_date(k)}.json'
+    out.write_text(dump_snapshot(draft), encoding='utf-8')
+    print(out.relative_to(SNAPSHOTS.parent))
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--week', help='the Monday (YYYY-MM-DD) the snapshot starts; default: next week')
     ap.add_argument('--exclude-from', help="an Archive check's dist/archive-check.json")
+    ap.add_argument('--add', metavar='STATION', help="only this station's catalog (a file in catalog/, by name: mission, jukebox, numbers…) and levels, into the week's draft")
     a = ap.parse_args(argv)
+    if a.add and a.exclude_from:
+        sys.exit('--add takes one station into a drafted week as it stands; draft the whole week to apply an Archive check.')
     env = os.environ.get('ND_NOW')  # for tests, as in build.py
     now = week_index(datetime.datetime.fromisoformat(env.replace('Z', '+00:00')) if env else datetime.datetime.now(datetime.timezone.utc))
     k = date_week(a.week) if a.week else now + 1
     if k <= now:
         sys.exit(f'{week_date(k)} has started; a snapshot on air is fixed.')
+    if a.add:
+        return add(a.add, k)
     cat = head_catalog(k)  # the Jukebox's records for week k
     draft = {'from': week_date(k), 'exclude': sorted(set(exclusions(a.exclude_from) if a.exclude_from else []) | set(held())), 'gap': GAP, 'brk': break_for(k), 'catalog': cat, 'levels': catalog_levels(cat)}
     snaps = load_snapshots()

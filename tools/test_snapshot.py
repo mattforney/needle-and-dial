@@ -113,6 +113,46 @@ with tempfile.TemporaryDirectory() as tmp:
     hp.write_text(json.dumps({'files': {'b/2.mp3': 'damaged', 'a/1.mp3': 'upheld report'}}))
     check(ndlib.held(hp) == ['a/1.mp3', 'b/2.mp3'] and ndlib.held(pathlib.Path(tmp, 'none.json')) == [], 'held reads the hold list')
 
+# One station into a week already drafted (audit A4, 2 Dec): its catalog and levels as they stand, every other
+# station's as drafted, the week otherwise unchanged; and refused for a week with no draft or already on air.
+with tempfile.TemporaryDirectory() as tmp:
+    snapshot.SNAPSHOTS = ndlib.SNAPSHOTS = pathlib.Path(tmp, 'snapshots')
+    head = {'ads': {'i': 'ad-item', 'e': ['a.mp3|30']}, 'mission': {'i': 'm-old', 'e': ['t.mp3|900']}}
+    snapshot.head_catalog = lambda week=None: json.loads(json.dumps(head))
+    LEVELS.clear()
+    LEVELS.update({'ad-item': {'a.mp3': [1, 0, 29]}, 'm-old': {'t.mp3': [2, 0, 899]}})
+    snapshot.catalog_levels = lambda c: {i: v for i, v in json.loads(json.dumps(LEVELS)).items() if i in json.dumps(c)}
+    HELD.clear()
+    path = pathlib.Path(tmp, 'snapshots/2026-12-07.json')
+    check(run('--week', '2026-12-07') == 'snapshots/2026-12-07.json', '--add: a drafted week to add to')
+    before = json.loads(path.read_text())
+    # Since the draft: the commercials and their levels changed, and Mission Control has a new tape, measured.
+    head['ads']['e'] = ['b.mp3|40']
+    LEVELS['ad-item'] = {'b.mp3': [3, 0, 39]}
+    head['mission'] = {'i': 'm-new', 'e': ['u.mp3|1200']}
+    LEVELS['m-new'] = {'u.mp3': [4, 0, 1199]}
+    HELD.append('x/held.mp3')
+    check(run('--add', 'mission', '--week', '2026-12-07') == 'snapshots/2026-12-07.json', '--add writes the draft')
+    d = json.loads(path.read_text())
+    check(d['catalog']['mission'] == head['mission'] and d['catalog']['ads'] == before['catalog']['ads'], "--add: only that station's catalog changes")
+    check(d.get('levels') == {'ad-item': {'a.mp3': [1, 0, 29]}, 'm-new': {'u.mp3': [4, 0, 1199]}}, "--add: its levels come in, the old tape's go, the others' stay as drafted: " + repr(d.get('levels')))
+    check(d['exclude'] == ['x/held.mp3'] and {k: d.get(k) for k in ('from', 'gap', 'brk')} == {k: before.get(k) for k in ('from', 'gap', 'brk')}, '--add: held files held, the week otherwise the same')
+    check(path.read_text() == ndlib.dump_snapshot(d), '--add writes the usual layout')
+    check(run('--add', 'mission', '--week', '2026-12-07') == '', '--add again changes nothing')
+    head['saddle'] = {'s': []}
+    check(run('--add', 'saddle', '--week', '2026-12-07') == 'snapshots/2026-12-07.json' and list(json.loads(path.read_text())['catalog']) == ['ads', 'saddle', 'mission'], '--add: a station new to the week, in the usual order')
+    for args, now, what in [(('--add', 'mission', '--week', '2026-12-14'), '2026-11-26T12:00Z', 'a week with no draft of its own'),
+                            (('--add', 'mission', '--week', '2026-12-07'), '2026-12-08T12:00Z', 'a week on air'),
+                            (('--add', 'nocturne', '--week', '2026-12-07'), '2026-11-26T12:00Z', 'a station with nothing for the week'),
+                            (('--add', 'mission', '--exclude-from', 'check.json'), '2026-11-26T12:00Z', 'with an Archive check')]:
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                run(*args, now=now)
+            check(False, '--add should refuse ' + what)
+        except SystemExit:
+            pass
+    check(json.loads(path.read_text())['catalog']['mission'] == head['mission'], '--add: a refusal writes nothing')
+
 # The Jukebox's records for a week: a year group a week from its first week, none before it, and a side from year
 # Y only from 1 January of Y+102 (1925's from 2027).
 lib = {'k': 'jukebox', 'start': '2026-12-07', 'groups': [{'y': '1900-03', 'from': 1900, 'to': 1903}, {'y': '1904', 'from': 1904, 'to': 1904}, {'y': '1924-25', 'from': 1924, 'to': 1925}],

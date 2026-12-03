@@ -32,6 +32,11 @@ jobs:
         run: python3 tools/test_snapshot.py
       - name: The catalog builders' slur screens fail closed
         run: python3 tools/test_screens.py
+      - name: The catalog builders make what is committed, and 6925's rules hold
+        run: python3 tools/test_builders.py
+        # On the weekly check's run this doesn't hold back the publish: a file measured for the first time, or
+        # again, can change what the 6925 and Jukebox builders make. It shows as a warning; rebuild and commit.
+        continue-on-error: ${{ github.event_name == 'workflow_dispatch' }}
       - name: The live-site check
         run: python3 tools/test_site_check.py
       - name: Log checker

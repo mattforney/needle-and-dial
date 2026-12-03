@@ -1,0 +1,660 @@
+{
+ "note": "6925's stations, each under one name (audit T2, 3 Dec 2026; Matt went through them the same day): a show filed under a spelling on the right plays under the name on the left. Where listeners spell a station several ways, the name is the one most of its shows use, or the station's own (MAC Shortwave, Captain Morgan Shortwave); a date, time, decade, mode or test caught up in a name comes out, and so does a show's title, which goes to the line under the name instead (titles). research/numbers/curate.py applies this when it builds the catalog, and holds match on these names. tools/test_builders.py fails when two names come within two letters of each other, with or without words such as Radio, or when a name is another's plus a date, time, decade, mode or test, unless the pair is listed under distinct.",
+ "names": {
+  "77LJS": [
+   "77 LJS"
+  ],
+  "ACID Radio (Zeke)": [
+   "ACID"
+  ],
+  "AD149 Radio": [
+   "AD 149 Radio"
+  ],
+  "Altered States Radio": [
+   "Altered State Sradio"
+  ],
+  "Anarchy 1": [
+   "Anarchy1"
+  ],
+  "B Side Radio": [
+   "B Side Radio ELP Jazz Doors 9 Nov 2022 0339 UTC",
+   "B Side Radio Musique Concrete Jazz Utah SDR 12 Nov 2022 0239 UTC",
+   "B Side Radio Utah SDR 5 Dec 2022 0119 0229 UTC"
+  ],
+  "Ballsmacker Radio": [
+   "Ball Smacker Radio",
+   "Ballsmaker Radio"
+  ],
+  "BOCHF": [
+   "BOCH Fpart 2"
+  ],
+  "Boombox Radio": [
+   "Boom Box Radio"
+  ],
+  "Brain Brothers": [
+   "Brain Bothers",
+   "Brain Brothers Pirate Radio Network",
+   "Brain Brothers Pirate Network"
+  ],
+  "Captain Morgan Shortwave": [
+   "Captain Morgan",
+   "Capt Morgan",
+   "Capt. Morgan",
+   "Captian Morgan",
+   "Captain Morgan Off Air"
+  ],
+  "Captain Ron Shortwave": [
+   "Captain Ron",
+   "Voice of Captain Ron Shortwave",
+   "Voice of Captain Ron",
+   "Capt. Ron Shortwave",
+   "Voice of Capt Ron"
+  ],
+  "Cellphone Radio": [
+   "Cellphone Radio1996"
+  ],
+  "Chamber Pot Radio": [
+   "Chamberpot Radio"
+  ],
+  "Channel Z": [
+   "Channel Z Radio",
+   "121810Channel Z",
+   "Channel Z DX Test",
+   "Channel Z Radio with Andy Walker"
+  ],
+  "CHIL (Zeke)": [
+   "CHIL"
+  ],
+  "CSIC": [
+   "CSIC 2nd Anniv. Show 1992"
+  ],
+  "Damn Skippy": [
+   "Damn Skippy Radio"
+  ],
+  "DJ Big Willie": [
+   "DJ Big Willy"
+  ],
+  "Dr Who Radio": [
+   "Dr Who"
+  ],
+  "Eccentric Shortwave": [
+   "Eccentric Shortwave Test"
+  ],
+  "FRS Holland (Dutch Pirate)": [
+   "FRS Holland (Dutch Pirate) DX Test",
+   "FRS Holland (Dutch Pirate) 30yr. Anniv. Show!"
+  ],
+  "Fruitcake Radio": [
+   "Fruitcake Station"
+  ],
+  "FUBAR Radio": [
+   "Fubar Radio"
+  ],
+  "Goat Herder Radio (Zeke)": [
+   "Goat Herder Radio (Zeeky)"
+  ],
+  "Grasscutter and Sunshine Radio": [
+   "Grasscutter and Sunshine"
+  ],
+  "Grasscutter Radio": [
+   "Grasscutter Radio 00's"
+  ],
+  "Hard Tack Radio": [
+   "Hardtack Radio"
+  ],
+  "Infected Mushroom Head Radio (Zeke)": [
+   "ZEKE"
+  ],
+  "Iron Man Radio": [
+   "Ironman Radio"
+  ],
+  "KASS": [
+   "KASS Zeke Rants QRM Nov 5 2022 0030UTC"
+  ],
+  "KDED": [
+   "KDED - 90's"
+  ],
+  "KING (Zeke)": [
+   "KING (Zeke) Mothers Day Show"
+  ],
+  "KIPM": [
+   "KIPM - Entropy - 00's",
+   "KIPM - Monsters of the Mind - 00's",
+   "KIPM - The Accursed Galaxy - 00's",
+   "KIPM - The Adversary - 00's",
+   "KIPM - Unknown Show with Radio Eclipse QSO - 00's",
+   "KIPM- He Who Evolved"
+  ],
+  "KIPM (relay)": [
+   "KIPM (Relay)",
+   "KIPM Relay"
+  ],
+  "KOSMOS Radio": [
+   "Kosmos"
+  ],
+  "Kracker Radio": [
+   "Kracker021007"
+  ],
+  "Lazer Hot Hits": [
+   "Lazer Hoty Hits"
+  ],
+  "MAC Shortwave": [
+   "MAC",
+   "MAC Radio",
+   "MAC Shortwave 12/02/06",
+   "Ultraman290811 0030UTC"
+  ],
+  "Maple Leaf Radio": [
+   "Mapleleaf Radio"
+  ],
+  "Mash Up Radio": [
+   "Mashup Radio"
+  ],
+  "Mix Radio International": [
+   "Radio Mix International"
+  ],
+  "Monkey Mayan Memorial": [
+   "Monkey Mayan Memorial - Shortwave Pirate Radio 22 DEC 2012"
+  ],
+  "Mushroom Head Radio (Zeke)": [
+   "Mushroom Head Radio"
+  ],
+  "Mystery Science Radio": [
+   "Mystery Science Radio 1906z 1927z",
+   "Mystery Science Radio - 00's"
+  ],
+  "NAPRS 3rd Anniv Show": [
+   "Naprs3rdannivshow1995"
+  ],
+  "Neighbors Having Coffee": [
+   "Neighbours Having Coffee"
+  ],
+  "North Seas Radio": [
+   "Northsea Radio"
+  ],
+  "One Radio International": [
+   "One Radio"
+  ],
+  "Orbital Mind Control Satellite": [
+   "Orbital Mind Control Satillite"
+  ],
+  "Pee Wee Radio": [
+   "Pee Wee"
+  ],
+  "Peepee Vagina Radio": [
+   "Pee Pee Vagina Radio",
+   "Pepee Vagina Radio"
+  ],
+  "Philo Radio (Zeke)": [
+   "Philo Radio"
+  ],
+  "Polka Shortwave": [
+   "Polka Shortwave (Green Bay Special Show)"
+  ],
+  "Radio 2012 International": [
+   "2012 International"
+  ],
+  "Radio Airplane": [
+   "Radio Airplane12251992"
+  ],
+  "Radio Azteca": [
+   "Radio Azteka"
+  ],
+  "Radio Boo Boo": [
+   "Pirate Radio Boo Boo"
+  ],
+  "Radio Border Hunter": [
+   "Radio Borderhunter",
+   "Borderhunter Radio"
+  ],
+  "Radio Casablanca": [
+   "Radio Casablance"
+  ],
+  "Radio Cinco de Mayo": [
+   "Cinco de Mayo Radio",
+   "Cinco de Mayo"
+  ],
+  "Radio Doomsday": [
+   "Radio Doomsday - 90's"
+  ],
+  "Radio First Termer": [
+   "RFT052006"
+  ],
+  "Radio Free Euphoria": [
+   "Radio Free Uphoria",
+   "Rfreeuphoria"
+  ],
+  "Radio Free Speech": [
+   "Radio Free Speech 2",
+   "Radio Free Speech 4th of July Special"
+  ],
+  "Radio Free Thinker": [
+   "Free Thinker Radio Lemuria"
+  ],
+  "Radio Free Whatever": [
+   "RFW",
+   "RFW Dance Remix Show",
+   "Radio Free Whatever Pearl Harbor",
+   "Radio Free Whatever QRM Show"
+  ],
+  "Radio GA GA": [
+   "Radio Ga Ga",
+   "Radio Ga GA"
+  ],
+  "Radio Gallifrey Intergalactic": [
+   "Radio Gallifrey Intergalatic",
+   "Radio Gallifrey",
+   "Gallifrey"
+  ],
+  "Radio Halloween": [
+   "Radio Halloween1993"
+  ],
+  "Radio Ice Cream": [
+   "21:15 Radio Ice Cream"
+  ],
+  "Radio Paisano": [
+   "Radio Paisiano",
+   "Radio Pasanio",
+   "Radio Pizano"
+  ],
+  "Radio Pigmeat International": [
+   "Radio Pigmeat Intnl"
+  ],
+  "Radio Ronin Shortwave": [
+   "Radio Ronin",
+   "Radio Ronin Shortwave AM USB"
+  ],
+  "Radio Time Machine via Cloudsplitter Radio": [
+   "Radio Time Machine (Cloudsplitter Radio Relay)"
+  ],
+  "Radio Titanic International (Stateside Relay)": [
+   "Radio Titanic International (Stateside Relay) - 90's"
+  ],
+  "Radio True North": [
+   "Radio True North Testing"
+  ],
+  "Radio Xanax": [
+   "Radio XANAX"
+  ],
+  "Red Mercury Labs": [
+   "Red Mercuy Labs",
+   "Red Mercury Labs AM USB"
+  ],
+  "Renegade Radio": [
+   "Renegade290811 0100UTC",
+   "Renagade Radio"
+  ],
+  "RPM 45": [
+   "RPM 45 70s 80s Pop Songs Utah SDR 22 Dec 2022 0133 0225 UTC"
+  ],
+  "Solar Federation Radio": [
+   "Solar Fedreration Radio"
+  ],
+  "Special Ed": [
+   "Special Ed St. Patrick's Easter Show"
+  ],
+  "Sunshine Radio": [
+   "Sunshine Radio010107"
+  ],
+  "Sycko Radio": [
+   "Sycko Radio Shortwave Pirate Radio Halloween Eve 2022 0300Z",
+   "Seiko Radio"
+  ],
+  "The Crystal Ship": [
+   "Crystal Ship",
+   "The Crystal Ship00:45",
+   "TCS",
+   "TCS Baseball",
+   "TCS Bubblegum Express",
+   "TCS Unchained"
+  ],
+  "The Crystal Ship (HPRS Relay)": [
+   "TCS via HPRS"
+  ],
+  "The Crystal Ship (relay)": [
+   "TCS Relay"
+  ],
+  "The Crystal Ship Relay Network": [
+   "TCS USB Test"
+  ],
+  "The Free Hope Experience": [
+   "Free Hope Experience"
+  ],
+  "Thunder Chicken Broadcasting Service": [
+   "Thunder Chicken Broadcasting Services"
+  ],
+  "Thunder Chicken Radio": [
+   "Thunder Chicken Raio"
+  ],
+  "Truck Drivin Man": [
+   "Truckdriver Man"
+  ],
+  "Trump Radio International": [
+   "Trump Radio International (TCBS)"
+  ],
+  "Turtle Head Radio": [
+   "Turtlehead Radio",
+   "Turtle Head Rado"
+  ],
+  "Undercover Radio": [
+   "Undercover Radio - 12 May 2012",
+   "Undercover Radio Pre 2009 New Years Show",
+   "Undercover Radiio",
+   "Undercover Radio 00's",
+   "Undercover Radio AM USB"
+  ],
+  "Unidentified (Argentina?)": [
+   "Unidentified (Argetina?) 6980/"
+  ],
+  "Unidentified pirate": [
+   "Unidentified Pirate Radio Station",
+   "Unidentified Pirate",
+   "202101170005",
+   "Unidentified 8/31/06",
+   "UNID005",
+   "UNID006",
+   "UNID020",
+   "UNID021",
+   "UNID022",
+   "00:50",
+   "Pirate UNID",
+   "Unidentified Santana-Dead - 90's"
+  ],
+  "Unknown Name Radio": [
+   "Unknown Name Radio Network"
+  ],
+  "Up Against the Wall Radio": [
+   "Up Against The Wall Radio",
+   "Up Against The Wall Radio 1 - 90's",
+   "Up Against The Wall Radio 2 - 90's"
+  ],
+  "V SKY Radio": [
+   "V Sky Radio",
+   "V SKY",
+   "V SKY Voice of the Sky",
+   "V- SKY Voice of the Sky",
+   "V SKY Voice of the Sky Radio",
+   "V Sky Voice of the Sky"
+  ],
+  "Virus 19 Radio (Zeke)": [
+   "Virus 19 Radio"
+  ],
+  "Voice of Laryngitis (relay)": [
+   "Xmas Voice of Laryngitis Relay 22 Dec 2022 0035 0055 UTC"
+  ],
+  "Voice of Mike Gaukin": [
+   "0223/08 Voice of Mike Gaukin",
+   "Mike Gaukin"
+  ],
+  "Voice of the Dead": [
+   "Voice Of The Dead"
+  ],
+  "Voice of the Runaway Maharishi": [
+   "Voice Of The Runaway Maharishi"
+  ],
+  "WAIR": [
+   "WAIR 10/03/06"
+  ],
+  "WAVE Radio": [
+   "WAVE",
+   "Wave Radio",
+   "WAVE Radio Radio"
+  ],
+  "WBNY": [
+   "00:00",
+   "WBNY Sex Show"
+  ],
+  "WDDR": [
+   "WDDR Drunken DJ Radio"
+  ],
+  "WDJT": [
+   "WDJT Shortwave International"
+  ],
+  "WDOG": [
+   "WDOG Radio"
+  ],
+  "WEAK Radio": [
+   "WEAK",
+   "WEAK Radio Halloween Special"
+  ],
+  "WENO": [
+   "WENO Shortwave Pirate Radio Halloween 10 31 2022 0330 UTC"
+  ],
+  "WHYP": [
+   "032610.whypmp3",
+   "WHYP 052310",
+   "WHYP - Rootbeer Madness Show - 00's",
+   "WHYP AM 1 - 00's",
+   "WHYP AM 2 - 00's - HF-150"
+  ],
+  "WKND": [
+   "WKND Shortwave Pirate Radio"
+  ],
+  "WMPR": [
+   "WMPR082006",
+   "WMPR AM - 00's"
+  ],
+  "WNKR (relay)": [
+   "WNKR Relay"
+  ],
+  "Wolverine Radio": [
+   "Wolverine R Adio",
+   "Wolverine Radfio",
+   "Wolverine Radiio",
+   "Wolverine Radio - Shortwave Pirate Radio",
+   "062808 WR",
+   "Wolverine Rad",
+   "Wolverine Radio Halloween Special"
+  ],
+  "WORK": [
+   "WORK March1992"
+  ],
+  "WORK (relay)": [
+   "WORK Radio (Relay)"
+  ],
+  "WPOD": [
+   "Pirate WPOD"
+  ],
+  "WREC Radio Free East Coast": [
+   "Radio Free East Coast"
+  ],
+  "WTF Radio Worldwide": [
+   "WTF Radio World Wide",
+   "WTF Worldwide",
+   "WTF Radio Worlwide",
+   "WTF Radio",
+   "WTF",
+   "WTF Radio International"
+  ],
+  "XFM": [
+   "X FM Shortwave",
+   "XFM Radio",
+   "X FM",
+   "X FM Radio",
+   "XFM Shortwave",
+   "Pirate XFM",
+   "X FM Low Power Test"
+  ],
+  "XLR8": [
+   "XLR 8"
+  ],
+  "Zanahorias En Escabeche": [
+   "Zanahoria En Escabeche"
+  ],
+  "Zeke Radio International": [
+   "Zeke Radio Intenational"
+  ],
+  "Zoidberg Radio": [
+   "Zoidberg Radio ID"
+  ]
+ },
+ "titles": {
+  "B Side Radio ELP Jazz Doors 9 Nov 2022 0339 UTC": "ELP, jazz, Doors",
+  "B Side Radio Musique Concrete Jazz Utah SDR 12 Nov 2022 0239 UTC": "Musique concrète, jazz",
+  "Channel Z DX Test": "DX Test",
+  "Channel Z Radio with Andy Walker": "With Andy Walker",
+  "CSIC 2nd Anniv. Show 1992": "2nd Anniversary Show",
+  "Eccentric Shortwave Test": "Test",
+  "Free Thinker Radio Lemuria": "Lemuria",
+  "FRS Holland (Dutch Pirate) 30yr. Anniv. Show!": "30th Anniversary Show",
+  "FRS Holland (Dutch Pirate) DX Test": "DX Test",
+  "KASS Zeke Rants QRM Nov 5 2022 0030UTC": "Zeke rants",
+  "KING (Zeke) Mothers Day Show": "Mother's Day Show",
+  "KIPM - Entropy - 00's": "Entropy",
+  "KIPM - Monsters of the Mind - 00's": "Monsters of the Mind",
+  "KIPM - The Accursed Galaxy - 00's": "The Accursed Galaxy",
+  "KIPM - The Adversary - 00's": "The Adversary",
+  "KIPM - Unknown Show with Radio Eclipse QSO - 00's": "With Radio Eclipse (QSO)",
+  "KIPM- He Who Evolved": "He Who Evolved",
+  "Polka Shortwave (Green Bay Special Show)": "Green Bay Special Show",
+  "Radio Free Speech 4th of July Special": "4th of July Special",
+  "Radio Free Whatever Pearl Harbor": "Pearl Harbor",
+  "Radio Free Whatever QRM Show": "QRM Show",
+  "Radio True North Testing": "Test",
+  "RFW Dance Remix Show": "Dance Remix Show",
+  "RPM 45 70s 80s Pop Songs Utah SDR 22 Dec 2022 0133 0225 UTC": "70s and 80s pop songs",
+  "Special Ed St. Patrick's Easter Show": "St. Patrick's Easter Show",
+  "Sycko Radio Shortwave Pirate Radio Halloween Eve 2022 0300Z": "Halloween Eve",
+  "TCS Baseball": "Baseball",
+  "TCS Bubblegum Express": "Bubblegum Express",
+  "TCS Unchained": "Unchained",
+  "TCS USB Test": "80s Time Machine (USB test)",
+  "Ultraman290811 0030UTC": "DJ Ultraman",
+  "Undercover Radio Pre 2009 New Years Show": "Pre-2009 New Year's Show",
+  "Unidentified Santana-Dead - 90's": "Santana, Grateful Dead",
+  "WBNY Sex Show": "Sex Show",
+  "WEAK Radio Halloween Special": "Halloween Special",
+  "WENO Shortwave Pirate Radio Halloween 10 31 2022 0330 UTC": "Halloween",
+  "WHYP - Rootbeer Madness Show - 00's": "Rootbeer Madness Show",
+  "Wolverine Radio Halloween Special": "Halloween Special",
+  "X FM Low Power Test": "Low Power Test",
+  "Xmas Voice of Laryngitis Relay 22 Dec 2022 0035 0055 UTC": "Christmas"
+ },
+ "distinct": [
+  [
+   "Anarchy 1",
+   "Radio Anarchy",
+   "undated studio tapes, and a 2010 show on 4095.5 kHz AM: two stations (Matt, 3 Dec)"
+  ],
+  [
+   "Art Bell Rants 1",
+   "Art Bell Rants 2",
+   "four studio tapes, numbered"
+  ],
+  [
+   "Art Bell Rants 1",
+   "Art Bell Rants 3",
+   "four studio tapes, numbered"
+  ],
+  [
+   "Art Bell Rants 1",
+   "Art Bell Rants 4",
+   "four studio tapes, numbered"
+  ],
+  [
+   "Art Bell Rants 2",
+   "Art Bell Rants 3",
+   "four studio tapes, numbered"
+  ],
+  [
+   "Art Bell Rants 2",
+   "Art Bell Rants 4",
+   "four studio tapes, numbered"
+  ],
+  [
+   "Art Bell Rants 3",
+   "Art Bell Rants 4",
+   "four studio tapes, numbered"
+  ],
+  [
+   "Bad Dog Radio",
+   "Big Dog Radio",
+   "two names, 2023-24 and 2009-14: two stations"
+  ],
+  [
+   "Bad Dog Radio",
+   "Old Dog Radio",
+   "two names, not a misspelling: two stations"
+  ],
+  [
+   "KING (Zeke)",
+   "KING Radio",
+   "a 2023 show, and tapes from 1965: apart (Matt, 3 Dec)"
+  ],
+  [
+   "KING Radio",
+   "KINK Radio",
+   "a 1965 offshore station on 236 m, and a 2021 pirate"
+  ],
+  [
+   "KIPM via Cloudsplitter Radio",
+   "KIPR via Cloudsplitter Radio",
+   "two stations relayed"
+  ],
+  [
+   "KUSA",
+   "KUSA (Zeke)",
+   "2010, and 2024: apart (Matt, 3 Dec)"
+  ],
+  [
+   "Northern Relay Service",
+   "Southern Relay Service",
+   "two relays"
+  ],
+  [
+   "Old Dog Radio",
+   "One Dog Radio",
+   "two names, not a misspelling: two stations"
+  ],
+  [
+   "PP Radio & Pigs Knuckles",
+   "Pigs Knuckles",
+   "a joint show, and the station on its own"
+  ],
+  [
+   "Psyco Radio",
+   "Sycko Radio",
+   "a 2007 show, two years before Sycko's first here: apart (Matt, 3 Dec)"
+  ],
+  [
+   "Radio Caroline",
+   "Radio Caroline International",
+   "the offshore station and a later name (research/numbers/curate.py, OFFSHORE)"
+  ],
+  [
+   "Radio Caroline North",
+   "Radio Caroline South",
+   "the two ships"
+  ],
+  [
+   "Radio Dead Man",
+   "Radio Deadman",
+   "studio tapes from 1985-86, and a 2012 show: two stations (Matt, 3 Dec)"
+  ],
+  [
+   "Radio Free Euphonia",
+   "Radio Free Euphoria",
+   "Euphonia on the air 2024-26, Euphoria 1992-2012: two stations (Matt, 3 Dec)"
+  ],
+  [
+   "The Wave",
+   "WAVE Radio",
+   "2008, and 2023-24: two stations (Matt, 3 Dec)"
+  ],
+  [
+   "Thunder Chicken Broadcasting Service",
+   "Thunder Chicken Radio",
+   "TCBS also carries Trump Radio International: a network, apart (Matt, 3 Dec)"
+  ],
+  [
+   "WEAK Radio",
+   "Weak Ass Radio",
+   "2009-11, and one 2014 show: apart (Matt, 3 Dec)"
+  ],
+  [
+   "WLIS via Cloudsplitter Radio",
+   "WMOS via Cloudsplitter Radio",
+   "two stations relayed"
+  ]
+ ]
+}
