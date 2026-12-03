@@ -1,5 +1,5 @@
 {
- "note": "Records held off the Gramophone, the ones Matt has heard and cleared, and the ones he keeps for a season. Its catalog was built once, in the browser, on 25 Nov 2026 (research/prototype/README.md), with a private screen and some exclusions by hand; on 2 and 3 Dec Matt listened to everything that left out and called each record. A record under \"ids\" (why: \"why\") must not be in the catalog, and a rebuild must leave it out; one under \"cleared\" may stay even where the screen catches it; one under \"reserved\" plays only in its season. tools/screen.py and tools/test_screens.py check these.",
+ "note": "Records held off the Gramophone, the ones Matt has heard and cleared, and the ones he keeps for a season. Its catalog was built once, in the browser, on 25 Nov 2026 (research/prototype/README.md), with a private screen and some exclusions by hand; on 2 and 3 Dec Matt listened to everything that left out and called each record. A record under \"ids\" (why: \"why\") must not be in the catalog, and a rebuild must leave it out; one under \"cleared\" may stay even where the screen catches it; one under \"reserved\" (an item, or one file of it as \"item/file\") plays only in its season. tools/screen.py and tools/test_screens.py check these.",
  "ids": [
   "78_hello-ma-baby_mr-len-spencer_gbia0362667a",
   "78_if-i-cant-sing-about-my-mammy-i-dont-want-to-sing-at-all-si-no-se-catna-de-mi_gbia0096401a",
@@ -23,7 +23,7 @@
   "78_old-black-joe-massas-in-de-cold-cold-ground_jules-levy-jrs-brass-quartet-fost_gbia0038734b": "an instrumental, but the title is too inflammatory",
   "78_swingin-for-a-swiss-miss_willie-lewis-and-his-orchestra-willie-lewis-joe-hayman-b_gbia0364559b": "copyright: a 1930s record; clear otherwise",
   "78_take-me-out-to-the-ball-game_frankie-masters-and-his-orchestra-the-masters-voices-n_gbia0004462a": "copyright: a 1930s record; clear otherwise",
-  "78_the-farmers-curst-wife_mrs-texas-gladden-alan-and-elizabeth-lomax_gbia0072059": "cleared by Matt as a traditional folk song, but held for his decision: field recordings of 1936-41, published by the Library of Congress in 1942, past the station's 1925 cutoff",
+  "78_the-farmers-curst-wife_mrs-texas-gladden-alan-and-elizabeth-lomax_gbia0072059": "Matt's call, 3 Dec: left out for copyright. Field recordings of 1936-41, published by the Library of Congress in 1942 (Folk Music of the United States), past the station's 1925 cutoff",
   "78_walkin-the-streets-until-my-baby-comes-home_wingy-mannone-and-his-orch-wingy-ma_gbia0270373a": "copyright: a 1930s record; clear otherwise",
   "78_what-is-dat-coons-game_mr-len-spencer_gbia0362666a": "an offensive title",
   "78_youre-talking-rag-time_arthur-collins_gbia0362648a": "offensive slurs in the lyrics"
@@ -89,6 +89,7 @@
   "78_joy-to-the-world_the-st-josephs-convent-choir_gbia8005340": "Christmas only: in the holiday records (catalog/holiday.json), not the year-round catalog",
   "78_nearer-my-god-to-thee_trinity-mixed-quartette_gbia0330097a": "Christmas only: in the holiday records (catalog/holiday.json), not the year-round catalog",
   "78_o-holy-night_adolphe-adam_gbia0423887a": "Christmas only: in the holiday records (catalog/holiday.json), not the year-round catalog",
-  "78_take-the-name-of-jesus-with-you_harrison-and-anthony_gbia0018315a": "Christmas only: in the holiday records (catalog/holiday.json), not the year-round catalog"
+  "78_take-the-name-of-jesus-with-you_harrison-and-anthony_gbia0018315a": "Christmas only: in the holiday records (catalog/holiday.json), not the year-round catalog",
+  "78_carmen-volumes-i-and-ii_enrico-caruso-rossini_gbia8006672/01 - Domine Deus (Praise Forever to God, the Fa.mp3": "Christmas only: in the holiday records (catalog/holiday.json), not the year-round catalog; one side of an album whose other sides play all year (Matt's call, 3 Dec)"
  }
 }

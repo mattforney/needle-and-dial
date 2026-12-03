@@ -78,9 +78,10 @@ for st in ('jukebox', 'gramophone'):
     if aired:
         fails.append(f'{st}: {len(aired)} held records in the catalog, e.g. {sorted(aired)[0][:40]}')
     # A record Matt keeps for a season plays only then: never in the year-round catalog, and a Christmas one is
-    # among the holiday records.
-    year_round = {e.split('|')[0] for e in json.load(open(os.path.join(ROOT, 'catalog', f'{st}.json'), encoding='utf-8'))['e']}
-    hol = {e.split('|')[0] for e in json.load(open(os.path.join(ROOT, 'catalog', 'holiday.json'), encoding='utf-8')).get(st, {}).get('e', [])}
+    # among the holiday records. It's an item, or one file of an item ("item/file") whose other sides play all year.
+    keys = lambda es: {k for p in (e.split('|') for e in es) for k in (p[0], p[0] + '/' + p[1])}
+    year_round = keys(json.load(open(os.path.join(ROOT, 'catalog', f'{st}.json'), encoding='utf-8'))['e'])
+    hol = keys(json.load(open(os.path.join(ROOT, 'catalog', 'holiday.json'), encoding='utf-8')).get(st, {}).get('e', []))
     for i, why in h.get('reserved', {}).items():
         if i in year_round:
             fails.append(f'{st}: {i[:40]} is kept for a season but is in the year-round catalog')

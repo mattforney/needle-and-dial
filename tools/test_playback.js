@@ -614,6 +614,36 @@ async function gapPlay(browser) {
   if (!/schedule: this week has a 2 s load gap/.test(log)) problems.push('no load gap line in the log');
   return finish(t, name, problems);
 }
+// A record in parts (Matt's call, 3 Dec: the two parts of Midsummer Night's Dream always back to back): when its first
+// part won't load, the second doesn't play on its own, and its slot gets the station's filler too. This week with
+// the Gramophone's latest catalog (it has a record in parts), every 78 cut to 30 s of sound from 3 s in, and the
+// parts to 80 s each, so the second part's slot has room for filler.
+const INLINE_PT = snapshotted ? thisWeek({ gap: 0 }) : null;
+if (snapshotted) {
+  const latest = INLINE.slice().reverse().find((s) => s.catalog && s.catalog.gramophone);
+  if (latest) INLINE_PT[0].catalog.gramophone = JSON.parse(JSON.stringify(latest.catalog.gramophone));
+  const g78 = api.parseCatalog(INLINE_PT[0].catalog).g78, LV = {};
+  for (const x of g78) (LV[x.id] = LV[x.id] || {})[x.f] = [0, SKIP, SKIP + (x.part ? 80 : 30)];
+  INLINE_PT[0].levels = LV;
+}
+const HTML_PT = snapshotted ? inlined(INLINE_PT) : HTML;
+const SCH_PT = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_PT)) : null;
+async function partsPlay(browser) {
+  const name = 'a record in parts: no second part when the first won’t load';
+  if (!SCH_PT) return { name, ok: true, problems: [], log: '' };
+  const nx = (c) => SCH_PT.at(S, c.start + c.seg.d + 0.01);
+  let c = SCH_PT.at(S, tnow() + 90), n1 = nx(c), n2 = nx(n1);
+  for (let k = 0; k < 8000 && !(c.seg.f && n1.seg.part && n1.seg.part[0] === 1); k++) { c = n1; n1 = n2; n2 = nx(n2); }
+  if (!(c.seg.f && n1.seg.part && n2.seg.part && n2.seg.part[0] === 2 && n2.seg.id === n1.seg.id)) return { name, ok: false, problems: ["no record in parts in the Gramophone's schedule"], log: '' };
+  const sc = { at: end(c), first: c, lead: 12, html: HTML_PT, failAlways: [url(n1.seg)], len: { [url(c.seg)]: SKIP + 33 } };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  for (const at of [n2.start + 8, n2.start + 40]) { await until(page, at); const r = playingFiller(url(n2.seg))(await players(page)); if (r !== true) problems.push(`${Math.round(at - n2.start)} s into the second part's slot: ${r}`); }
+  const log = await page.evaluate(() => window.SKY.log());
+  if (!log.includes('follows a part that wouldn’t load')) problems.push('no line for the second part following a part that wouldn’t load');
+  if (log.includes(`music “${n2.seg.t}” at`)) problems.push('the second part played');
+  return finish(t, name, problems);
+}
 // Station breaks in the station's voice, with the longer break that weeks from 7 Dec have (and with it a
 // sweeper about every quarter hour on the music stations): this week with a 12 s break. A record, then the
 // sweeper next in turn, readied while the record played and played as one clip, with the chime after the
@@ -947,7 +977,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push(() => run(browser, sc, opt));
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['the Jukebox: its records arrive after the page, then WJBX plays from them', () => jukeboxPlay(browser)],
     ['an idle page restyles a few times a second, not every frame', () => idleRestyle(browser)],

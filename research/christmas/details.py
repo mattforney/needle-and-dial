@@ -4,8 +4,9 @@ from 14 Dec to New Year's Day, and lists its new files for measuring (dist/holid
 
 Runs on GitHub's servers (christmas-measure.yml), which can reach the Archive: the 78s' files and the concerts' tracks
 are looked up there.
-  gramophone  each record's MP3 (the item's first, as The Gramophone's), its year as the Archive has it (1925 or
-              earlier, else left out) and its length (one to seven minutes)
+  gramophone  each record's MP3 (the item's first, as The Gramophone's, or the one side a pick names, under the
+              pick's title and performer), its year as the Archive has it (1925 or earlier, else left out) and its
+              length (one to seven minutes)
   tapers      New Year's Eve concerts by the station's bands that the Archive lets anyone download (no stream-only
               or restricted items), two to four hours long, the ten most played; with the track where midnight falls
               when its title says so ("Auld Lang Syne", "Countdown")
@@ -77,12 +78,13 @@ def records(picks):
         md, files = meta.get('metadata', {}), meta.get('files', [])
         y = year_of(md)
         mp3 = sorted((f for f in files if f.get('name', '').lower().endswith('.mp3') and not f['name'].startswith('_')), key=lambda f: (len(f['name']), f['name']))
+        if p.get('file'): mp3 = [f for f in mp3 if f['name'] == p['file']]  # one side of an album: that file
         if not mp3 or not y or y > 1925: continue
         f = mp3[0]
         d = round(secs_of(f.get('length')))
         if not 60 <= d <= 420: continue
-        t = re.sub(r'\s+', ' ', str(first(md.get('title')) or p.get('title') or '')).strip()
-        a = re.sub(r'\s+', ' ', str(first(md.get('creator')) or p.get('creator') or '')).strip()
+        t = re.sub(r'\s+', ' ', str((p['title'] if p.get('file') else first(md.get('title'))) or p.get('title') or '')).strip()
+        a = re.sub(r'\s+', ' ', str((p['creator'] if p.get('file') else first(md.get('creator'))) or p.get('creator') or '')).strip()
         out.append(f"{p['item']}|{f['name']}|{d}|{y}|{t}|{a}")
         time.sleep(0.2)
     out = keep_records(out)

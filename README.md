@@ -114,6 +114,7 @@ Add `?debug=1` to the address to show an event log at the bottom of the page. It
 3. **Sound and look:** a new interface, recorded announcers and jingles, a shortwave band, new stations (Mission Control, National Jukebox, Numbers & Pirates first).
 4. **Live and local:** the listener's city in station IDs, weather, schedule-driven promos, DJ segments written ahead.
 5. **Going public:** About, Credits, Terms and Privacy pages, takedown contact, donations to the Internet Archive.
+6. **Later:** AM and FM pirates on a station (or two) of their own. 6925 keeps to shortwave, so the AM and FM pirates its survey found wait for them: WSQT (Direct Action Radio, 90.5 FM) and the Yonkers pirates WKOV and WSEX (AM 1615 and FM, 1970–71).
 
 ## Credits
 
