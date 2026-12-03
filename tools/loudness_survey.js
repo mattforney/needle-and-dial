@@ -215,9 +215,12 @@ async function download(url, to) {
 // Records to measure again: failed ones (retryErrors), files whose Archive copy changed length (redo, a
 // Set of "item/file") and tapes measured by an earlier rule than TAPE_V (tapes, a Set of "item/file": the
 // files with pauses on the hour grid). Within one run a file that fails stays failed: no endless retries.
-function prune(out, { retryErrors, redo, tapes } = {}) {
-  const before = out.files.length;
-  out.files = out.files.filter((x) => !(retryErrors && x.error) && !(redo && redo.has(x.id + '/' + x.f)) && !(tapes && !x.error && (x.tv || 1) < TAPE_V && tapes.has(x.id + '/' + x.f)));
+// A failed file that isn't on this run's list (list, a Set of "item/file") keeps its record: the Jukebox and
+// 6925 builders leave out a file that failed, so it isn't on the weekly list, and without the record the next
+// build would put it back (on 3 Dec the weekly check dropped three, one a Jukebox side that wouldn't play).
+function prune(out, { retryErrors, redo, tapes, list } = {}) {
+  const before = out.files.length, key = (x) => x.id + '/' + x.f;
+  out.files = out.files.filter((x) => !(retryErrors && x.error && (!list || list.has(key(x)))) && !(redo && redo.has(key(x))) && !(tapes && !x.error && (x.tv || 1) < TAPE_V && tapes.has(key(x))));
   return before - out.files.length;
 }
 const changedLength = (checkPath) => new Set(JSON.parse(fs.readFileSync(checkPath, 'utf8')).results.filter((r) => r.status === 'length').map((r) => r.id + '/' + r.f));
@@ -228,7 +231,7 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
   const out = existed ? JSON.parse(fs.readFileSync(outPath, 'utf8'))
     : { started: new Date().toISOString(), ffmpeg: execFileSync('ffmpeg', ['-version']).toString().split('\n')[0], method: { block_ms: 100, rate: RATE, silent_dbfs: SILENT, quiet_db_below_program: QUIET, highpass_hz: HP }, files: [] };
   const tapes = redoTapes ? new Set(sample.files.filter((s) => s.cm === 'grid').map((s) => s.id + '/' + s.f)) : null;
-  const dropped = prune(out, { retryErrors, redo: redoFrom ? changedLength(redoFrom) : null, tapes });
+  const dropped = prune(out, { retryErrors, redo: redoFrom ? changedLength(redoFrom) : null, tapes, list: new Set(sample.files.map((s) => s.id + '/' + s.f)) });
   if (dropped) console.log(`measuring ${dropped} again`);
   const done = new Set(out.files.map((x) => x.id + '/' + x.f));
   if (shard) { const [i, n] = shard.split('/').map(Number), todo = sample.files.filter((s) => !done.has(s.id + '/' + s.f)); sample.files = todo.filter((_, k) => k % n === i); console.log(`shard ${i} of ${n}: ${sample.files.length} of the ${todo.length} files still to measure`); }

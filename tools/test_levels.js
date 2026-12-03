@@ -44,6 +44,8 @@ const { prune } = require('./loudness_survey.js');
 const store = () => ({ files: [{ id: 'a', f: '1.mp3', I: -20 }, { id: 'a', f: '2.mp3', error: 'HTTP 503' }, { id: 'b', f: '3.mp3', I: -18 }] });
 let st = store(); eq([prune(st, {}), st.files.length], [0, 3], 'nothing asked: nothing measured again');
 st = store(); eq([prune(st, { retryErrors: true }), st.files.map((x) => x.f)], [1, ['1.mp3', '3.mp3']], 'retry-errors drops the failed one');
+st = store(); st.files.push({ id: 'c', f: '6.mp3', error: 'no audio' });
+eq([prune(st, { retryErrors: true, list: new Set(['a/1.mp3', 'a/2.mp3', 'b/3.mp3']) }), st.files.map((x) => x.f)], [1, ['1.mp3', '3.mp3', '6.mp3']], "retry-errors keeps the record of a failed file that isn't on the run's list: a builder left it out for failing");
 st = store(); eq([prune(st, { redo: new Set(['b/3.mp3']) }), st.files.map((x) => x.f)], [1, ['1.mp3', '2.mp3']], 'redo drops the changed one');
 st = store(); st.files.push({ id: 'b', f: '4.mp3', I: -21, gaps: [], tv: 2 }, { id: 'b', f: '5.mp3', I: -21, gaps: [] });
 eq([prune(st, { tapes: new Set(['a/1.mp3', 'a/2.mp3', 'b/4.mp3', 'b/5.mp3']) }), st.files.map((x) => x.f)], [2, ['2.mp3', '3.mp3', '4.mp3']], 'redo-tapes drops a tape measured by an earlier rule, not one by this rule, a failed one or a file that isn\'t a tape');
