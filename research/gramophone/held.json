@@ -1,0 +1,39 @@
+{
+ "note": "Records held off the Gramophone, and the ones Matt has heard and cleared. Its catalog was built once, in the browser, on 25 Nov 2026 (research/prototype/README.md), with a private screen; on 2 Dec Matt listened to what that screen caught and cleared most of it, so those records were added to catalog/gramophone.json. A record held here must not be in the catalog, and a rebuild must leave it out; one under \"cleared\" may stay even where the screen catches it. tools/screen.py checks both.",
+ "ids": [
+  "78_if-i-cant-sing-about-my-mammy-i-dont-want-to-sing-at-all-si-no-se-catna-de-mi_gbia0096401a",
+  "78_nigger-blues_al-bernard-leroy-lasses-white_gbia0088744b",
+  "78_nigger-love-a-watermellon-ha-ha-ha_harry-c.-browne_gbia0013226a",
+  "78_what-is-dat-coons-game_mr-len-spencer_gbia0362666a",
+  "78_youre-talking-rag-time_arthur-collins_gbia0362648a"
+ ],
+ "cleared": {
+  "78_anytime-anyday-anywhere_plantation-jazz-orchestra-max-kortlander_gbia0307299b": "Matt listened, 2 Dec: an instrumental, no lyrics",
+  "78_babe-ruths-home-run-story_babe-ruth_gbia0293255a": "Matt listened, 2 Dec: an inoffensive monologue",
+  "78_chanson-hebraique-hebrew-song_alma-gluck-and-efrem-zimbalist-ravel-pasternack_gbia0033106a": "Matt listened, 2 Dec: an inoffensive song",
+  "78_ching-a-lings-jazz-bazaar_plantation-jazz-orchestra-johnson-bridges_gbia0009420b": "Matt listened, 2 Dec: a questionable title, but an instrumental with no lyrics, and nothing objectionable",
+  "78_cohen-at-the-telephone_george-l-thompson_gbia0430104b": "Matt listened, 2 Dec: inoffensive comedy",
+  "78_flanagans-night-off_gbia0018322b": "Matt listened, 2 Dec: inoffensive comedy",
+  "78_from-marble-arch-to-leicester-square_harry-fay-lyle-f-howard_gbia3038363a": "Matt listened, 2 Dec: a song; nothing offensive",
+  "78_gennett-laughing-record_a-h-weston-irene-young_gbia0040947a": "Matt listened, 2 Dec: a song overlaid with a man and a woman laughing",
+  "78_hand-the-hollander-advice-to-men_frank-kennedy_gbia0076261b": "Matt listened, 2 Dec: inoffensive comedy",
+  "78_hebrew-melody-and-dance-herbraisches-lied-und-tahz_efrem-zimbalist-sam-chotzinoff_gbia0008501b": "Matt listened, 2 Dec: an instrumental, no lyrics",
+  "78_i-want-a-jazzy-kiss_collins-and-harlan-milo-pego_gbia0023279a": "Matt listened, 2 Dec: a song with inoffensive lyrics",
+  "78_it-had-to-be-you_marion-harris-phil-ohman-isham-jones-gus-kahn_gbia3004828a": "Matt listened, 2 Dec: a song; nothing offensive",
+  "78_japanese-national-march_gbia0299822a": "Matt listened, 2 Dec: an instrumental, no lyrics",
+  "78_keep-my-skillet-good-and-greasy_uncle-dave-macon-macon_gbia0237943a": "Matt listened, 2 Dec: the lyrics are not offensive",
+  "78_lincolns-speech-at-gettysburg_mr-w-f-hooley_gbia0362658a": "Matt listened, 2 Dec: a recitation of Lincoln's Gettysburg Address",
+  "78_marching-through-georgia_gbia0298092b": "Matt listened, 2 Dec: an instrumental; caught only because \"Marching\" contains \"ching\"",
+  "78_mary-obrien_harry-fay-a-l-keith-lee-sterling_gbia3035668a": "Matt listened, 2 Dec: a comedy song, inoffensive",
+  "78_mister-gallagher-and-mister-shean_irving-and-jack-kaufman-gallagher-and-shean_gbia0118577a": "Matt listened, 2 Dec: an inoffensive comedy song",
+  "78_pittsburgh-pa_monroe-silver-ruby_gbia0026644b": "Matt listened, 2 Dec: an inoffensive comedy song",
+  "78_the-laughing-record-1_gbia0180518a": "Matt listened, 2 Dec: music and laughing",
+  "78_the-okeh-laughing-record_gbia0046783a": "Matt listened, 2 Dec: just a laugh track",
+  "78_the-sun-will-soon-be-shining_sam-nicholls-gibson-long_gbia3014698b": "Matt listened, 2 Dec: a comedy song, inoffensive",
+  "78_uncle-josh-and-the-lightning-rod-agent_gbia0300266a": "Matt listened, 2 Dec: an inoffensive comedy monologue",
+  "78_uncle-josh-at-the-dentist_duncan-jones_gbia0011469a": "Matt listened, 2 Dec: an inoffensive comedy routine",
+  "78_when-johnny-comes-marching-home_paul-althouse-lambert_gbia0303489b": "Matt listened, 2 Dec: a well-known song, caught only because \"Marching\" contains \"ching\"",
+  "78_yes-we-have-no-bananas_billy-west-frank-silver-and-irving-cohn_gbia0099334a": "Matt listened, 2 Dec: an inoffensive comedy song",
+  "78_you-tell-her-i-s-t-u-t-t-e-r_thomas-west-rose-friend_gbia0170653b": "Matt listened, 2 Dec: a comedy song"
+ }
+}

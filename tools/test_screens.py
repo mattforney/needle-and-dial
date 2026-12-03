@@ -8,7 +8,7 @@ without them.)
 
   python3 tools/test_screens.py
 """
-import os, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 fails = []
@@ -64,6 +64,19 @@ for who, want in [('Minstrels [Victor Records group]', True), ('Imperial Minstre
                   ('Dinwiddie Colored Quartet', False), ('Coon-Sanders Original Nighthawk Orchestra', False)]:
     if bool(screen.TROUPE.search(who)) != want:
         fails.append(f'the troupe rule {"missed" if want else "caught"} {who}')
+
+# Matt's holds stand without the lists: no record held for the Jukebox or the Gramophone is in that station's
+# catalogs (its holiday records included) unless he has cleared it, and none is both held and cleared.
+for st in ('jukebox', 'gramophone'):
+    h = json.load(open(os.path.join(ROOT, 'research', st, 'held.json'), encoding='utf-8'))
+    on = {e.split('|')[0] for e in json.load(open(os.path.join(ROOT, 'catalog', f'{st}.json'), encoding='utf-8'))['e']}
+    on |= {e.split('|')[0] for e in json.load(open(os.path.join(ROOT, 'catalog', 'holiday.json'), encoding='utf-8')).get(st, {}).get('e', [])}
+    both = set(h['ids']) & set(h.get('cleared', {}))
+    if both:
+        fails.append(f'{st}: {len(both)} records both held and cleared')
+    aired = (set(h['ids']) - set(h.get('cleared', {}))) & on
+    if aired:
+        fails.append(f'{st}: {len(aired)} held records in the catalog, e.g. {sorted(aired)[0][:40]}')
 for f in fails:
     print('FAIL', f)
 print('SCREEN TESTS FAILED' if fails else 'ALL SCREEN TESTS PASSED')
