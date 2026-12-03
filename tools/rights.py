@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Licences and credits for the cards (audit C3, 3 Dec 2026).
 
-Every Archive item a station can play, from the catalogs and the snapshots, is looked up on the Internet Archive for
-its licence (licenseurl) and its creator. catalog/rights.json keeps the items under a Creative Commons licence (CC0
+Every Archive item the page can play (its weeks, next week's, and the stations' catalogs) is looked up on the Internet
+Archive for its licence (licenseurl) and its creator. catalog/rights.json keeps the items under a Creative Commons licence (CC0
 aside): those licences ask whoever plays the work to credit its creator and to say which licence it is under, and the
 page shows both on the item's card, with a link to the licence. Items under CC0 or a public-domain mark, and items
 that state no licence, are counted in the file, not listed.
 
   python3 tools/rights.py          # needs the Archive (GitHub's servers): writes catalog/rights.json
-  python3 tools/rights.py --check  # offline: rights.json is well formed, and lists only items the catalogs name
+  python3 tools/rights.py --check  # offline: rights.json is well formed, and lists only items the page can play
 
 It runs in the weekly Archive check, so a card follows a licence changed on the Archive, and on any branch that
 changes this file (rights.yml).
@@ -18,17 +18,22 @@ import argparse, concurrent.futures as cf, datetime, json, os, re, sys, time, ur
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'research'))
 from scrub import EMAIL  # noqa: E402  (no e-mail address in the repository: audit S2)
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from ndlib import head_catalog, in_effect, load_snapshots, now, week_index  # noqa: E402
 
 OUT = os.path.join(ROOT, 'catalog', 'rights.json')
 UA = 'needle-and-dial licences and credits (https://github.com/mattforney/needle-and-dial)'
 AUDIO = re.compile(r'\.(mp3|flac|ogg|oga|wav|m4a|aiff?|shn)$', re.I)
-NOT_STATIONS = {'measurements.json', 'levels.json', 'rights.json'}
+NOT_STATIONS = {'measurements.json', 'levels.json', 'rights.json', 'jukebox.json', 'numbers.json'}  # the last two: their weeks
 BATCH = 80  # items a search request; four requests at a time
 
 
-def catalog_items(root=ROOT):
-    """Every Archive identifier a catalog or a snapshot names. Items are named by 'i' (and Nocturne's interludes by
-    'fi'); the Jukebox's and the Gramophone's records are lines that start with the item, then the file."""
+def catalog_items():
+    """Every Archive item the page can play: the weeks it carries (the snapshot in effect and any drafted after it),
+    next week's as the snapshot tool would draft it, the holiday programs, and every other station's whole catalog.
+    The Jukebox's and 6925's libraries are too big for a page, so their weeks stand for them. Items are named by 'i'
+    (Nocturne's interludes by 'fi'); the Jukebox's and the Gramophone's records are lines that start with the item,
+    then the file."""
     ids = set()
 
     def walk(x, key=None):
@@ -47,10 +52,16 @@ def catalog_items(root=ROOT):
                 else:
                     walk(v, key)
 
-    for d in ('catalog', 'snapshots'):
-        for f in sorted(os.listdir(os.path.join(root, d))):
-            if f.endswith('.json') and f not in NOT_STATIONS:
-                walk(json.load(open(os.path.join(root, d, f), encoding='utf-8')))
+    k = week_index(now())
+    snaps = load_snapshots()
+    cur = in_effect(snaps, k)
+    for w, snap in snaps:
+        if snap is cur or w > k:
+            walk(snap)
+    walk(head_catalog())
+    for f in sorted(os.listdir(os.path.join(ROOT, 'catalog'))):
+        if f.endswith('.json') and f not in NOT_STATIONS:
+            walk(json.load(open(os.path.join(ROOT, 'catalog', f), encoding='utf-8')))
     return ids
 
 
@@ -103,7 +114,10 @@ def lookup(ids):
 
     def search(part):
         q = 'identifier:(' + ' OR '.join('"' + i.replace('\\', '\\\\').replace('"', '\\"') + '"' for i in part) + ')'
-        return get('https://archive.org/services/search/v1/scrape?' + urllib.parse.urlencode({'q': q, 'fields': 'identifier,licenseurl,creator', 'count': 100})).get('items', [])
+        d = get('https://archive.org/services/search/v1/scrape?' + urllib.parse.urlencode({'q': q, 'fields': 'identifier,licenseurl,creator', 'count': 100}))
+        if 'items' not in d:
+            print('  the search answered:', json.dumps(d)[:200], flush=True)
+        return d.get('items', [])
 
     parts = [ids[n:n + BATCH] for n in range(0, len(ids), BATCH)]
     with cf.ThreadPoolExecutor(4) as ex:
@@ -148,23 +162,23 @@ def build(found, ids):
     return {
         'made': datetime.date.today().isoformat(),
         'note': 'Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show '
-                '(tools/rights.py). counts: every item the catalogs and snapshots name, by what the Archive says of its licence.',
+                '(tools/rights.py). counts: every item the page can play, by what the Archive says of its licence.',
         'counts': dict(sorted(counts.items())),
         'licences': dict(sorted(lic.items())),
         'items': items,
     }
 
 
-def check(path=OUT, root=ROOT):
+def check(path=OUT):
     """Offline: the file is well formed, every listed item is one the catalogs name, and every licence it uses is defined."""
     d = json.load(open(path, encoding='utf-8'))
-    names = catalog_items(root)
+    names = catalog_items()
     bad = [i for i in d['items'] if i not in names]
     undefined = sorted({v[0] for v in d['items'].values()} - set(d['licences']))
     addr = [i for i, v in d['items'].items() if len(v) > 1 and EMAIL.search(v[1])]
     for code, (name, link) in d['licences'].items():
         assert licence(link) and licence(link)[1] == name, (code, name, link)
-    problems = ([f'{len(bad)} listed item(s) no catalog names: {bad[:5]}'] if bad else []) + \
+    problems = ([f'{len(bad)} listed item(s) the page cannot play: {bad[:5]}'] if bad else []) + \
                ([f'licences used but not defined: {undefined}'] if undefined else []) + \
                ([f'an e-mail address in a credit: {addr[:3]}'] if addr else [])
     return d, problems
@@ -180,7 +194,7 @@ def main():
         for p in problems: print('PROBLEM:', p)
         sys.exit(1 if problems else 0)
     ids = catalog_items()
-    print(len(ids), 'Archive items in the catalogs and snapshots', flush=True)
+    print(len(ids), 'Archive items the page can play', flush=True)
     found = lookup(ids)
     missing = len(ids) - len(found)
     if missing > 0.02 * len(ids):
