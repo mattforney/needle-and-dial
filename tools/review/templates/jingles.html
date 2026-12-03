@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the station's production room on review day: plain, exact, warm.
+   IDEA: the jingle cart rack: one rack a station, one labelled broadcast cart a take.
+   PICTURE: the carts themselves, label up: the line, its length against the break, a play key and the marks.
+   COLOUR and TYPE: the radio's night, as on the bed audition: walnut and brass, paper labels, needle red for a change, green for playing; Limelight, Oswald, Inter.
+   LAYOUT: modest title and how to mark, then the racks; carts wrap, one column under 600px; the summary line sticks to the bottom. */
+:root{color-scheme:dark;--bg:#0e0a08;--ink:#f3e9d8;--muted:#b7a68c;--brass:#d2aa60;--paper:#efe2c4;--paperink:#2a1a0e;--red:#e2412b;--eye:#4cf28f;--line:#3a2a1f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-bottom:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+header.band{padding-bottom:8px}
+h1{font:400 clamp(32px,5vw,48px)/1.05 Limelight,Georgia,serif;margin:0 0 10px;color:var(--brass);text-wrap:balance}
+.lede{max-width:70ch;margin:0 0 8px}
+main{display:grid;gap:20px}
+.rack{border:1px solid var(--line);border-radius:12px;background:linear-gradient(#20160f,#160f0a);padding:16px 16px 18px}
+.rack h2{margin:0;font:600 26px/1.1 Oswald,sans-serif;letter-spacing:.04em;color:var(--brass)}
+.rack h2 span{font:400 16px Inter,sans-serif;letter-spacing:0;color:var(--ink);margin-left:8px}
+.bed{margin:4px 0 12px;color:var(--muted);font-size:14px;max-width:80ch}
+.bed a{color:var(--brass)}
+.carts{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cart{background:linear-gradient(#35251a,#22170f);border:1px solid #4a3526;border-radius:10px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:9px}
+.cart::after{content:"";height:7px;border-radius:4px;margin-top:auto;background:linear-gradient(90deg,#120c08 0 32%,#6b4a2e 32% 68%,#120c08 68%)}
+.cart.change{outline:3px solid var(--red);outline-offset:2px}
+.label{background:var(--paper);color:var(--paperink);border-radius:4px;padding:8px 10px 9px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;box-shadow:inset 0 -2px 0 #d8c69f}
+.label b{font:600 19px/1.15 Oswald,sans-serif;letter-spacing:.03em}
+.label span{font:500 14px Oswald,sans-serif;white-space:nowrap}
+.label q{grid-column:1/-1;font-size:14.5px;line-height:1.4}
+.fit{position:relative;height:12px;border-radius:6px;background:#120c08}
+.fit i{position:absolute;top:0;bottom:0;border-radius:6px}
+.fit .v{background:var(--brass)}
+.fit .c{background:#9b6f3c}
+.fit .t{width:2px;border-radius:0;top:-3px;bottom:-3px;background:var(--ink)}
+.cap{font-size:13px;color:var(--muted);margin-top:-4px}
+.cap .warn{color:#ffb39f}
+button{font:inherit;cursor:pointer}
+.play{min-height:44px;border-radius:8px;border:1px solid #b99c6c;background:#f8eed8;color:var(--paperink);font-size:15px;padding:0 12px}
+.play[aria-pressed=true]{background:#120c08;color:var(--eye);border-color:var(--eye)}
+.kept{font-size:14px;color:var(--eye)}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mark{position:relative}
+.mark input{position:absolute;opacity:0;inset:0;margin:0}
+.mark span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;border:1px solid var(--line);background:#120c08;color:var(--ink);font-size:15px}
+.mark input:checked+span{background:var(--brass);color:var(--paperink);border-color:var(--brass);font-weight:600}
+.mark.bad input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.play:focus-visible,.mark input:focus-visible+span,textarea:focus-visible,.copy:focus-visible,.all:focus-visible{outline:3px solid var(--eye);outline-offset:2px}
+textarea{font:16px Inter,sans-serif;background:#120c08;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-height:44px;resize:vertical}
+.all{margin-top:12px;min-height:44px;border-radius:8px;border:1px solid var(--brass);background:transparent;color:var(--brass);padding:0 14px;font:500 15px Oswald,sans-serif;letter-spacing:.02em}
+.all[aria-pressed=true]{color:var(--eye);border-color:var(--eye)}
+.sum{position:sticky;bottom:0;background:#0e0a08ee;border-top:1px solid var(--line);padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sum output{flex:1 1 320px;font-size:15px}
+.copy{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--brass);background:#3a2615;color:var(--ink);font:500 15px Oswald,sans-serif}
+footer.band{color:var(--muted);font-size:14px;max-width:84ch;padding-top:4px}
+footer p{margin:0 0 8px}
+@media(max-width:600px){.rack h2 span{display:block;margin:4px 0 0}}
+@media(prefers-reduced-motion:no-preference){.play,.mark span{transition:background-color .15s,color .15s}}
+</style></head><body>
+<header class="band">
+<h1>__TITLE__</h1>
+__INTRO__
+</header>
+<main class="band" id="racks" aria-label="Jingles by station"></main>
+<footer class="band">
+__NOTES__
+</footer>
+<div class="sum"><output id="sum" aria-live="polite"></output><button type="button" class="copy" id="copy">Copy the line</button></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+  const ST = JSON.parse(document.getElementById('data').textContent), ROOM = 10, OLD = 8;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const KEY = '__KEY__';
+  let marks = {};
+  try { marks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { marks = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} };
+  const day = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const pct = (x) => (Math.min(x, ROOM) / ROOM * 100).toFixed(2) + '%';
+  const fit = (s, t) => {
+    const v0 = t.voice[0], v1 = t.voice[1];
+    let cap = `${(ROOM - t.len).toFixed(1)} s to spare`;
+    if (!s.music && t.len > OLD) cap += `; <span class="warn">longer than the ${OLD} s it gets until 7 Dec</span>`;
+    else if (!s.music && OLD - t.len < 0.3) cap += `; just fits the ${OLD} s it gets until 7 Dec`;
+    return `<div class="fit" role="img" aria-label="${esc(`Voice from ${v0} to ${v1} s, last chord to ${t.len} s, of a ${ROOM} s break`)}"><i class="v" style="left:${pct(v0)};width:${pct(v1 - v0)}"></i><i class="c" style="left:${pct(v1)};width:${pct(t.len - v1)}"></i>${s.music ? '' : `<i class="t" style="left:${pct(OLD)}"></i>`}</div><div class="cap">${cap}</div>`;
+  };
+  document.getElementById('racks').innerHTML = ST.map((s, si) => `<section class="rack" aria-label="${esc(s.call)} ${esc(s.name)}">
+    <h2>${esc(s.call)}<span>${esc(s.name)} · ${esc(s.dial)} · ${esc(s.voice)}</span></h2>
+    <p class="bed">Bed: ${esc(s.bed.title)}, ${esc(s.bed.by)}${s.bed.year ? ', ' + esc(s.bed.year) : ''}. ${esc(s.bed.rights)} <a href="${esc(s.bed.url)}">On the Archive</a></p>
+    ${s.voice_only.length ? `<p class="bed">${s.voice_only.map((x) => esc(x.replace('legal-', 'Take '))).join(', ')}: the line is too long to carry its bed to the last chord inside a break, so it airs as the voice alone, in its turn.</p>` : ''}
+    <div class="carts">${s.takes.map((t) => `<article class="cart" data-cart="${esc(s.key)}/${esc(t.id)}">
+      <div class="label"><b>Take ${t.n}</b><span>${t.len.toFixed(1)} s</span><q>${esc(t.text)}</q></div>
+      ${fit(s, t)}
+      <button type="button" class="play" data-src="${esc(t.file)}" aria-pressed="false">Play take ${t.n}</button>
+      ${t.kept ? `<div class="kept">Kept ${esc(day(t.kept))}, on the bed audition</div>` : `<fieldset><legend>${esc(s.call)} take ${t.n}</legend>
+        <label class="mark"><input type="radio" name="m-${esc(s.key)}-${t.n}" value="good" data-k="${esc(s.key)}/${esc(t.id)}"><span>Good</span></label>
+        <label class="mark bad"><input type="radio" name="m-${esc(s.key)}-${t.n}" value="change" data-k="${esc(s.key)}/${esc(t.id)}"><span>Change</span></label></fieldset>
+        <textarea rows="1" aria-label="Note on ${esc(s.call)} take ${t.n} (optional)" placeholder="Note (optional)" data-note="${esc(s.key)}/${esc(t.id)}"></textarea>`}
+    </article>`).join('')}</div>
+    <button type="button" class="all" data-rack="${si}" aria-pressed="false">Play them in turn</button>
+  </section>`).join('');
+  const NEW = ST.flatMap((s) => s.takes.filter((t) => !t.kept).map((t) => ({ k: s.key + '/' + t.id, call: s.call, id: t.id })));
+  const sum = document.getElementById('sum');
+  function paint() {
+    for (const x of NEW) {
+      const m = marks[x.k] || {};
+      document.querySelectorAll(`input[data-k="${x.k}"]`).forEach((i) => { i.checked = i.value === m.mark; });
+      const n = document.querySelector(`[data-note="${x.k}"]`); if (n.value !== (m.note || '')) n.value = m.note || '';
+      document.querySelector(`[data-cart="${x.k}"]`).classList.toggle('change', m.mark === 'change');
+    }
+    const c = (v) => NEW.filter((x) => (marks[x.k] || {}).mark === v).length, good = c('good'), chg = c('change');
+    const more = NEW.filter((x) => { const m = marks[x.k] || {}; return m.mark === 'change' || (m.note || '').trim(); })
+      .map((x) => { const m = marks[x.k] || {}; return `${x.call} ${x.id}: ${m.mark || 'not marked'}${(m.note || '').trim() ? ` (${m.note.trim()})` : ''}`; });
+    sum.textContent = `Jingles review: ${good} good, ${chg} to change, ${NEW.length - good - chg} not marked, of ${NEW.length}` + (more.length ? '; ' + more.join('; ') : '');
+  }
+  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.k) { marks[t.dataset.k] = Object.assign({}, marks[t.dataset.k], { mark: t.value }); save(); paint(); } });
+  document.addEventListener('input', (e) => { const t = e.target; if (t.dataset.note) { marks[t.dataset.note] = Object.assign({}, marks[t.dataset.note], { note: t.value }); save(); paint(); } });
+  const el = new Audio(); let cur = null, queue = [], allBtn = null, wait = 0;
+  const stop = () => { clearTimeout(wait); el.pause(); if (cur) cur.setAttribute('aria-pressed', 'false'); cur = null; queue = []; if (allBtn) { allBtn.setAttribute('aria-pressed', 'false'); allBtn.textContent = 'Play them in turn'; } allBtn = null; };
+  const start = (b) => { cur = b; b.setAttribute('aria-pressed', 'true'); el.src = b.dataset.src; const p = el.play(); if (p && p.catch) p.catch(stop); };
+  el.addEventListener('ended', () => { if (cur) cur.setAttribute('aria-pressed', 'false'); cur = null; if (queue.length) wait = setTimeout(() => start(queue.shift()), 900); else stop(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.play');
+    if (b) { if (cur === b) { stop(); return; } stop(); start(b); return; }
+    const a = e.target.closest('.all');
+    if (a) { const was = allBtn === a; stop(); if (was) return; allBtn = a; a.setAttribute('aria-pressed', 'true'); a.textContent = 'Stop'; queue = [...a.closest('.rack').querySelectorAll('.play')]; start(queue.shift()); return; }
+    if (e.target.closest('#copy')) {
+      const btn = document.getElementById('copy'), done = (t) => { btn.textContent = t; setTimeout(() => (btn.textContent = 'Copy the line'), 1800); };
+      const pick = () => { const r = document.createRange(); r.selectNodeContents(sum); getSelection().removeAllRanges(); getSelection().addRange(r); done('Selected: copy it'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sum.textContent).then(() => done('Copied'), pick); else pick();
+    }
+  });
+  paint();
+}
+</script>
+</body></html>

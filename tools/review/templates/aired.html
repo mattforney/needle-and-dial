@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Station breaks, as aired</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a station engineer's cart rack after midnight: plain, exact, a little warm.
+   IDEA: the rack of broadcast cartridges a 1960s station played its IDs and sweepers from.
+   PICTURE: the rack itself, one shelf a station, one labelled cart a line; press a cart to hear it as it airs.
+   COLOUR and TYPE: the radio's own night, walnut and brass, needle red for legal IDs; Limelight, Oswald, Inter.
+   LAYOUT: modest title, then the rack; shelves stack, carts wrap; label above the carts under 600px. */
+:root{color-scheme:dark;--bg:#0e0a08;--bg2:#18110d;--ink:#f3e9d8;--muted:#b7a68c;--faint:#7d6f5d;--walnut:#4b2c17;--brass:#d2aa60;--paper:#efe2c4;--paperink:#2a1a0e;--red:#e2412b;--eye:#4cf28f;--line:#3a2a1f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+header.band{padding-bottom:12px}
+h1{font:400 clamp(32px,5vw,48px)/1.05 Limelight,Georgia,serif;margin:0 0 10px;color:var(--brass);text-wrap:balance}
+.lede{max-width:68ch;margin:0;color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;color:var(--muted);font-size:14px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:22px;height:10px;border-radius:2px;display:inline-block}
+.rack{display:grid;gap:18px;padding-top:8px}
+.shelf{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:16px 16px 18px;background:linear-gradient(#20160f,#160f0a);border:1px solid var(--line);border-radius:12px;box-shadow:inset 0 -6px 0 #2b1d13}
+.who b{display:block;font:600 26px/1 Oswald,sans-serif;letter-spacing:.04em;color:var(--brass)}
+.who span{display:block;font-size:14px;color:var(--ink);margin-top:4px}
+.who small{display:block;font-size:13px;color:var(--faint);margin-top:2px}
+.who button{margin-top:10px}
+.carts{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px}
+.cart{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;min-height:132px;padding:10px 10px 14px;border-radius:9px;border:1px solid #000;background:linear-gradient(#2c2c2e,#1b1b1d);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 2px 0 #000,inset 0 1px 0 rgba(255,255,255,.08)}
+.cart:focus-visible,button:focus-visible{outline:3px solid var(--eye);outline-offset:2px}
+.lab{background:var(--paper);color:var(--paperink);border-radius:4px;padding:5px 8px 6px;border-top:5px solid var(--brass)}
+.cart.legal .lab{border-top-color:var(--red)}
+.lab b{display:flex;justify-content:space-between;gap:6px;font:600 14px/1.2 Oswald,sans-serif;letter-spacing:.03em}
+.lab b i{font-style:normal;font-weight:500;white-space:nowrap}
+.lab q{display:block;font-size:13px;line-height:1.35;margin-top:3px;quotes:none}
+.meta{display:flex;justify-content:space-between;gap:6px;font-size:13px;color:var(--muted)}
+.meta .ch{color:var(--brass)}
+.cart.wait{border:1px dashed var(--brass)}
+.cart.wait .meta .w{color:var(--brass)}
+.bar{position:absolute;left:10px;right:10px;bottom:6px;height:3px;border-radius:2px;background:#000;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--eye)}
+.cart.on{box-shadow:0 0 0 2px var(--eye),0 2px 0 #000}
+.cart.on .meta .st::before{content:'On air · '}
+button.all{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:#3a2615;color:var(--ink);font:500 15px Oswald,sans-serif;cursor:pointer}
+footer.band{color:var(--muted);font-size:14px;max-width:82ch;padding-top:8px}
+@media(max-width:600px){.shelf{grid-template-columns:minmax(0,1fr)}.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.who b{font-size:22px}.who span,.who small{margin:0}.who button{margin:4px 0 0}.carts{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header class="band">
+<h1>Station breaks, as they’ll air</h1>
+<p class="lede">Every station’s lines as the page plays them in a station break from the week of 7 December: the voice, then the station’s chime when the break has room for all of it, made by the page’s own code from the takes in <code>audio/announcements</code>. Press a cart to hear it.</p>
+<p class="key"><span><i class="sw" style="background:var(--red)"></i>Legal ID, at the top of the hour</span><span><i class="sw" style="background:var(--brass)"></i>Sweeper, at every other break</span></p>
+</header>
+<main class="band rack" id="rack" aria-label="Cart rack"></main>
+<footer class="band"><p>Each cart runs from the start of its break to the end of its chime, or of its voice where the chime doesn’t fit (six of Midnight’s eight, whose lines run long). On air the rest of the break’s 10 seconds is quiet, then the next program or record loads and starts. The K stations’ legal IDs are the Los Angeles takes approved on 28 November, recorded again with the city written out for each voice’s accent.</p></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+  const ST = JSON.parse(document.getElementById('data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const name = (c) => (c.kind === 'legal' ? 'Legal ID ' : 'Sweeper ') + c.id.split('-')[1];
+  document.getElementById('rack').innerHTML = ST.map((s, si) => `<section class="shelf" aria-label="${esc(s.call)} ${esc(s.name)}">
+    <div class="who"><b>${esc(s.call)}</b><span>${esc(s.name)}</span><small>${esc(s.voice)}</small><button class="all" type="button" data-all="${si}">Play all eight</button></div>
+    <div class="carts">${s.carts.map((c, ci) => `<button type="button" class="cart ${c.kind}${c.ok ? '' : ' wait'}" data-s="${si}" data-c="${ci}" aria-label="${esc(s.call)} ${esc(name(c))}: ${esc(c.text)}">
+      <span class="lab"><b>${esc(name(c))}<i>${c.len.toFixed(1)} s</i></b><q>${esc(c.text)}</q></span>
+      <span class="meta"><span class="st ${c.chime ? 'ch' : ''}">${c.chime ? 'Voice and chime' : 'Voice only'}</span>${c.ok ? '' : '<span class="w">Waiting</span>'}</span>
+      <span class="bar"><i></i></span></button>`).join('')}</div></section>`).join('');
+  const el = new Audio(); el.preload = 'none';
+  let cur = null, queue = [];
+  const carts = [...document.querySelectorAll('.cart')];
+  const find = (si, ci) => carts.find((b) => +b.dataset.s === si && +b.dataset.c === ci);
+  function stop() { el.pause(); if (cur) { cur.classList.remove('on'); cur.querySelector('.bar i').style.width = '0'; } cur = null; }
+  function play(b) {
+    stop(); cur = b; b.classList.add('on');
+    const c = ST[+b.dataset.s].carts[+b.dataset.c];
+    el.src = c.file;
+    const p = el.play(); if (p && p.catch) p.catch(() => { b.classList.remove('on'); cur = null; queue = []; });
+  }
+  el.addEventListener('timeupdate', () => { if (cur && el.duration) cur.querySelector('.bar i').style.width = (el.currentTime / el.duration * 100).toFixed(1) + '%'; });
+  el.addEventListener('ended', () => { const was = cur; stop(); if (queue.length) setTimeout(() => play(queue.shift()), 600); else if (was) was.focus({ preventScroll: true }); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.cart'), a = e.target.closest('[data-all]');
+    if (b) { queue = []; if (cur === b && !el.paused) stop(); else play(b); }
+    if (a) { const si = +a.dataset.all; queue = ST[si].carts.map((_, ci) => find(si, ci)); play(queue.shift()); }
+  });
+}
+</script>
+</body></html>

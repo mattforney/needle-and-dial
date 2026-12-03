@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Jukebox: voice audition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a casting session for one new station: warm, practical, nothing in the way of listening.
+   IDEA: the voices on one board, then the station's script, line by line, with a slot for your changes.
+   COLOUR and TYPE: Needle & Dial's walnut night, brass and dial-glass amber; Limelight, Oswald, Inter.
+   LAYOUT: title and how-to, the voices, the script, then your picks to copy. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f1e7d2,#120d0a);--panel:light-dark(#fffaf0,#1d1510);--panel2:light-dark(#f7efde,#261b14);
+  --ink:light-dark(#2a2018,#f3e9d8);--muted:light-dark(#6b5c48,#b7a68c);--line:light-dark(#d4c3a0,#3a2a1d);
+  --brass:light-dark(#8a6630,#d2aa60);--glass:light-dark(#fff3cf,#f7e5b8);--on:light-dark(#b8341f,#e2412b);--onink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font:400 clamp(34px,5vw,48px)/1.05 Limelight,Georgia,serif;margin:0 0 10px;color:var(--brass);text-wrap:balance}
+h2{font:500 26px/1.1 Oswald,sans-serif;margin:0 0 6px}
+.lede{max-width:68ch;margin:0;color:var(--muted)}
+.lede b{color:var(--ink);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 16px}
+.bar .lab{color:var(--muted);font-size:14px;margin-right:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font:500 15px Oswald,sans-serif}
+.chip[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:light-dark(#fff,#22160a)}
+:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.voice{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:12px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.vname{font:600 19px/1.1 Oswald,sans-serif}
+.vmeta{grid-column:2/4;font-size:14px;color:var(--muted)}
+.play{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--brass);color:light-dark(#fff,#22160a);flex:none}
+.play[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.play svg{width:18px;height:18px}
+.keep{min-height:44px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;font:500 14px Oswald,sans-serif}
+.keep[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:light-dark(#fff,#22160a)}
+.grade{display:inline-block;min-width:2.2em;text-align:center;padding:0 6px;border-radius:6px;background:var(--glass);color:#2a2018;font:600 13px/1.6 Oswald,sans-serif}
+.call{font:600 24px/1 Oswald,sans-serif;color:var(--brass)}
+.picks{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.picks pre{margin:0;padding:14px 16px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-x:auto}
+.copy{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--brass);color:light-dark(#fff,#22160a);font:600 17px Oswald,sans-serif}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+@media(max-width:600px){.picks{grid-template-columns:1fr}.voice{grid-template-columns:auto 1fr}.vmeta{grid-column:1/3}}
+@media(prefers-reduced-motion:no-preference){.play[aria-pressed=true]{animation:glow 1.4s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--on) 25%,transparent)}}}
+.station{font:500 18px/1.3 Oswald,sans-serif;color:var(--ink);margin:0 0 12px;letter-spacing:.02em}
+.station .call{font-size:22px;margin-right:4px}
+.vbtns{grid-column:1/4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.pill{min-height:44px;padding:0 14px 0 10px;border-radius:999px;border:0;display:inline-flex;align-items:center;gap:8px;background:var(--brass);color:light-dark(#fff,#22160a);font:500 15px Oswald,sans-serif}
+.pill svg{width:14px;height:14px}
+.pill[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.castlab{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;font:500 15px Oswald,sans-serif;cursor:pointer}
+.castlab input{width:20px;height:20px;accent-color:var(--brass)}
+.voice.cast{box-shadow:inset 0 0 0 2px var(--brass);background:var(--panel2)}
+.script{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.ln{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.ln.change{box-shadow:inset 0 0 0 2px var(--on)}
+.kind{font:500 13px/1.4 Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.say{font:500 18px/1.45 Inter,sans-serif;margin:2px 0 0}
+.lctl{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lctl input[type=text]{flex:1 1 260px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,sans-serif}
+.lctl .keep{min-width:96px}
+.years{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.years label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 16px Oswald,sans-serif;cursor:pointer}
+.years input{width:20px;height:20px;accent-color:var(--brass)}
+@media(max-width:600px){.ln{grid-template-columns:1fr}.lctl{grid-column:1}.ln .play{justify-self:start}}
+</style>
+</head>
+<body>
+<section class="band">
+  <h1>The Jukebox: voice audition</h1>
+  <p class="station"><span class="call">WJBX</span> Camden · AM 1170 · Records from 1900 to 1924, a year a week</p>
+  <p class="lede">The <b id="nvoices">seventeen</b> voices no station uses yet, American and British, read the Jukebox's draft lines, levelled to the same loudness. Play a voice's legal ID or all its lines, <b>cast</b> one, and mark any line you'd change. Then copy your picks and send them to me.</p>
+  <p class="note" id="stats"></p>
+</section>
+
+<section class="band" aria-labelledby="vh">
+  <h2 id="vh">The voices</h2>
+  <p class="lede">Grades are Kokoro's own, from A down to F, for how well each voice was trained.</p>
+  <div class="bar" role="group" aria-label="Show"><span class="lab">Show</span><span id="filters"></span></div>
+  <div class="grid" id="voices"></div>
+</section>
+
+<section class="band" aria-labelledby="sh">
+  <h2 id="sh">The script</h2>
+  <p class="lede">Each line plays in the voice you've cast. The legal IDs give the call letters and the city first, then the name and the dial, as on the other stations; the sweepers give the name and the dial. Sweeper 5 is a sample: the station could have one like it for each week's year, 22 in all. The last line is for the audition only.</p>
+  <ol class="script" id="script"></ol>
+  <div class="years" role="radiogroup" aria-label="A line for each week's year">
+    <span class="kind">A line for each week's year?</span>
+    <label><input type="radio" name="years" value="yes"> Yes, 22 of them</label>
+    <label><input type="radio" name="years" value="no"> No, the five sweepers are enough</label>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="ph">
+  <h2 id="ph">Your picks</h2>
+  <div class="picks"><pre id="picks"></pre><button class="copy" id="copy" type="button">Copy picks</button></div>
+  <p class="note" id="copied" role="status"></p>
+  <p class="note">Your picks are remembered in this browser only. Rendered with Kokoro v1.0 at normal speed; the station's tone settings on the radio are not applied here.</p>
+</section>
+
+<script>
+{
+const M = /*MANIFEST*/null;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ICON = { play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>', stop: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1" fill="currentColor"/></svg>' };
+const RANK = (g) => { const m = /^([A-F])([+-]?)$/.exec(g || ''); return m ? 'ABCDEF'.indexOf(m[1]) * 3 + (m[2] === '+' ? 0 : m[2] === '-' ? 2 : 1) : 99; };
+const voices = M.voices.slice().sort((a, b) => RANK(a.grade) - RANK(b.grade) || a.id.localeCompare(b.id));
+const V = Object.fromEntries(voices.map((v) => [v.id, v]));
+const ST = M.stations[0];
+const lineIdx = Object.fromEntries(M.lines.map((L, i) => [L.id, i]));
+const SHORT = (id) => id.slice(ST.key.length + 1);
+const KIND = { legal: 'Legal ID', sweeper: 'Sweeper', intro: 'Audition only' };
+const label = (L) => { const n = /-(\d+)$/.exec(SHORT(L.id)); return (KIND[L.kind] || L.kind) + (n ? ' ' + n[1] : ''); };
+const KEY = 'nd-wjbx-audition-v1';
+let S = { cast: '', show: 'all', change: {}, note: {}, years: '' };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const meta = (v) => `${v.accent} · ${v.gender}${v.grade ? ` · <span class="grade" title="Kokoro's grade">${esc(v.grade)}</span>` : ''}`;
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen'];
+
+/* One player for the page: it plays stretches of a voice's file, one after another, and stops at the end of each. */
+const A = new Audio(); A.preload = 'none';
+let Q = [], stopAt = 0, active = '';
+function setActive(key) {
+  active = key;
+  document.querySelectorAll('[data-k]').forEach((b) => { const on = b.dataset.k === key; b.setAttribute('aria-pressed', on); const i = b.querySelector('.ic'); if (i) i.innerHTML = on ? ICON.stop : ICON.play; else b.innerHTML = on ? ICON.stop : ICON.play; });
+}
+function stop() { A.pause(); Q = []; setActive(''); }
+function play(key, v, ids) {
+  if (active === key) { stop(); return; }
+  Q = ids.map((id) => V[v].segments[lineIdx[id]]);
+  const s = Q.shift(), file = V[v].file;
+  stopAt = s[1] + 0.12;
+  const url = new URL(file, location.href).href;
+  if (A.src.split('#')[0] !== url) A.src = file + '#t=' + Math.max(0, s[0] - 0.05).toFixed(2);
+  else A.currentTime = Math.max(0, s[0] - 0.05);
+  setActive(key);
+  A.play().catch(() => { setActive(''); $('#copied').textContent = 'This browser would not start the audio. Press play again.'; });
+}
+A.addEventListener('timeupdate', () => {
+  if (!active || A.currentTime < stopAt) return;
+  const s = Q.shift();
+  if (s) { A.currentTime = Math.max(0, s[0] - 0.05); stopAt = s[1] + 0.12; } else stop();
+});
+A.addEventListener('ended', stop);
+
+function renderFilters() {
+  const opts = [['all', 'All'], ['male', 'Male'], ['female', 'Female'], ['American', 'American'], ['British', 'British']];
+  $('#filters').innerHTML = opts.map(([k, l]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${S.show === k}">${l}</button>`).join(' ');
+}
+function renderVoices() {
+  const f = S.show, list = voices.filter((v) => f === 'all' || v.gender === f || v.accent === f || v.id === S.cast);
+  const first = M.lines[0].id, all = M.lines.map((L) => L.id);
+  $('#voices').innerHTML = list.map((v) => `<div class="voice${S.cast === v.id ? ' cast' : ''}">
+    <span class="vname" style="grid-column:1/3">${esc(v.id)}</span>
+    <span class="vmeta" style="grid-column:1/4">${meta(v)}</span>
+    <div class="vbtns">
+      <button type="button" class="pill" data-k="id:${v.id}" data-v="${v.id}" data-ids="${first}" aria-label="Play ${esc(v.id)}'s legal ID" aria-pressed="${active === 'id:' + v.id}"><span class="ic">${active === 'id:' + v.id ? ICON.stop : ICON.play}</span>ID</button>
+      <button type="button" class="pill" data-k="all:${v.id}" data-v="${v.id}" data-ids="${all.join(',')}" aria-label="Play all of ${esc(v.id)}'s lines" aria-pressed="${active === 'all:' + v.id}"><span class="ic">${active === 'all:' + v.id ? ICON.stop : ICON.play}</span>All lines</button>
+      <label class="castlab"><input type="radio" name="cast" value="${v.id}" ${S.cast === v.id ? 'checked' : ''}> Cast</label>
+    </div></div>`).join('');
+}
+function renderScript() {
+  const v = S.cast || voices[0].id;
+  $('#script').innerHTML = M.lines.map((L) => { const id = SHORT(L.id), ch = !!S.change[id];
+    return `<li class="ln${ch ? ' change' : ''}">
+      <button type="button" class="play" data-k="line:${L.id}" data-v="${v}" data-ids="${L.id}" aria-label="Play ${esc(label(L))} in ${esc(v)}" aria-pressed="${active === 'line:' + L.id}">${active === 'line:' + L.id ? ICON.stop : ICON.play}</button>
+      <div><div class="kind">${esc(label(L))}</div><p class="say">${esc(L.text.replace(/\b([A-Z]) ([A-Z]) ([A-Z]) ([A-Z])\b/g, '$1$2$3$4'))}</p></div>
+      <div class="lctl">${L.kind === 'intro' ? '' : `<button type="button" class="keep" data-change="${id}" aria-pressed="${ch}">${ch ? 'Change' : 'Keep'}</button>
+        <input type="text" data-note="${id}" placeholder="New wording, or what to change" aria-label="Change to ${esc(label(L))}" value="${esc(S.note[id] || '')}" ${ch ? '' : 'hidden'}>`}</div></li>`; }).join('');
+  document.querySelectorAll('input[name=years]').forEach((r) => { r.checked = r.value === S.years; });
+}
+function renderPicks() {
+  const changes = M.lines.filter((L) => S.change[SHORT(L.id)]).map((L) => `  ${label(L)}: ${S.note[SHORT(L.id)] || '(change)'}`);
+  const years = S.years === 'yes' ? 'A line for each week\'s year: yes' : S.years === 'no' ? 'A line for each week\'s year: no' : 'A line for each week\'s year: not chosen';
+  $('#picks').textContent = `The Jukebox (WJBX Camden, AM 1170)\nVoice: ${S.cast || 'not cast yet'}\n` + (changes.length ? `Lines to change:\n${changes.join('\n')}\nOther lines: keep` : 'Lines: keep all') + `\n${years}`;
+  $('#stats').textContent = `${voices.length} voices · ${M.lines.length} lines · ${S.cast ? 'cast: ' + S.cast : 'nobody cast yet'}`;
+}
+function renderAll() { renderFilters(); renderVoices(); renderScript(); renderPicks(); }
+
+document.addEventListener('click', (e) => {
+  const p = e.target.closest('[data-k]');
+  if (p) { play(p.dataset.k, p.dataset.v, p.dataset.ids.split(',')); return; }
+  const f = e.target.closest('[data-f]');
+  if (f) { S.show = f.dataset.f; save(); renderFilters(); renderVoices(); return; }
+  const c = e.target.closest('[data-change]');
+  if (c) { const id = c.dataset.change; S.change[id] = !S.change[id]; save(); renderScript(); renderPicks(); const n = document.querySelector(`[data-note="${id}"]`); if (n && S.change[id]) n.focus(); else { const b = document.querySelector(`[data-change="${id}"]`); if (b) b.focus(); } return; }
+});
+document.addEventListener('input', (e) => {
+  const n = e.target.closest('[data-note]');
+  if (n) { S.note[n.dataset.note] = n.value; save(); renderPicks(); }
+});
+document.addEventListener('change', (e) => {
+  const y = e.target.closest('input[name=years]');
+  if (y) { S.years = y.value; save(); renderPicks(); return; }
+  const r = e.target.closest('input[name=cast]');
+  if (!r) return;
+  S.cast = r.value; save(); stop(); renderVoices(); renderScript(); renderPicks();
+  const again = document.querySelector(`input[name=cast][value="${r.value}"]`); if (again) again.focus();
+});
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#picks').textContent); $('#copied').textContent = 'Copied. Paste it into the chat.'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($('#picks')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#copied').textContent = 'Selected: copy it with your keyboard or the menu.'; }
+});
+$('#nvoices').textContent = WORDS[voices.length] || String(voices.length);
+renderAll();
+}
+</script>
+</body>
+</html>

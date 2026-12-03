@@ -30,6 +30,7 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 | `audio/jingles/` | The jingles, one MP3 per legal ID, and `manifest.json`: the bed (the record, its rights, how it sits under the voice), each jingle's text, length, where its voice starts and ends, and the day it was approved. `tools/build.py` puts the approved ones on the page and in `dist/audio/` |
 | `tools/analyze.js` | Lists every media URL in the catalog (`dist/urls.txt`) and prints break statistics |
 | `tools/audit/` | The code audit's measurements, for later audits to repeat: axe-core in full, the injection test, schedules across time zones, the page's cost in Chrome, catalog text, lint (see its README) |
+| `tools/review/` | The pages Matt reviews before a voice, takes or jingles go on the air: voice auditions, takes to approve, jingle beds, jingles and station breaks as aired; see its README |
 | `tools/screen.py` | Checks the four catalogs built with a word screen (6925, the Jukebox, the Gramophone, the commercials) against their private lists; see "Screens" |
 | `research/prototype/` | How the first stations' catalogs were made on 25 Nov, in the browser, and which were screened |
 | `requirements/` | The Python packages GitHub's runners install, each `.txt` a lock compiled from its `.in` with every file pinned by hash |
@@ -57,6 +58,7 @@ node tools/test_playback.js  # playback checks in headless Chrome (set CHROME_PA
 node tools/gate_c.js         # Gate C: keyboard, screen reader and axe-core checks in headless Chrome
 python3 tools/test_screens.py     # the catalog builders stop when their private slur screen is missing
 python3 tools/test_privacy.py     # no e-mail address in the repository (research/scrub.py replaces any)
+python3 tools/test_review.py      # the review pages (tools/review/) build from stand-in runs
 python3 tools/test_builders.py    # the catalog builders make what is committed; 6925's name parser, its rules, one name a station, no show twice
 python3 tools/test_site_check.py  # the live-site check, against saved pages
 python3 tools/site_check.py       # is next week's schedule on the live site?

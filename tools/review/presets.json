@@ -1,0 +1,124 @@
+{
+ "note": "Each review page's wording, by station or batch, as it was when Matt used it (tools/review/build.py). A new station's page takes its wording from a file of the same shape: python3 tools/review/build.py KIND ... --copy FILE.json.",
+ "audition": {
+  "numbers": {
+   "template": "audition.html",
+   "title": "6925: voice audition",
+   "station": "<p class=\"station\"><span class=\"call\">6925</span> Shortwave · 6.925 MHz · Pirate radio, and the numbers stations between the shows</p>",
+   "lede": "<p class=\"lede\">A shortlist of <b id=\"nvoices\">eight</b> voices, British and American, read 6925's draft lines, levelled to the same loudness. A pirate gives no call letters or city: the station identifies itself by its name, which is its frequency, the way pirates do. Play a voice's first ID or all its lines, <b>cast</b> one, and mark any line you'd change. Then copy your picks and send them to me.</p>",
+   "lede_lines": "<p class=\"lede\">Each line plays in the voice you've cast. The first three are the station's IDs, for the breaks that fall on the hour; the rest are sweepers, for the breaks between shows. The last line, introducing a show, is for the audition only.</p>",
+   "kinds": "{ legal: 'ID on the hour', sweeper: 'Sweeper', intro: 'Audition only' }",
+   "key": "nd-6925-audition-v1",
+   "id_label": "first ID",
+   "picks": "6925 (shortwave, 6.925 MHz)"
+  },
+  "mission": {
+   "template": "audition.html",
+   "title": "Mission Control: voice audition",
+   "station": "<p class=\"station\"><span class=\"call\">KAPO</span> Houston · AM 1200 · NASA's mission feed, launch to splashdown</p>",
+   "lede": "<p class=\"lede\">The <b id=\"nvoices\">fourteen</b> American voices no station uses yet read Mission Control's draft lines, each between the <b>Quindar tones</b> as it will air, and levelled to the same loudness. Play a voice's legal ID or all its lines, <b>cast</b> one, and mark any line you'd change. Then copy your picks and send them to me.</p>",
+   "lede_lines": "<p class=\"lede\">Each line plays in the voice you've cast. The legal IDs give the call letters and the city first, then the name and the dial, as on the other stations; the sweepers give the name and the dial. The last line is for the audition only.</p>",
+   "kinds": "{ legal: 'Legal ID', sweeper: 'Sweeper', intro: 'Audition only' }",
+   "key": "nd-kapo-audition-v1",
+   "id_label": "legal ID",
+   "picks": "Mission Control (KAPO Houston, AM 1200)"
+  },
+  "jukebox": {
+   "template": "audition-jukebox.html"
+  },
+  "pilots": {
+   "template": "audition-pilots.html"
+  }
+ },
+ "takes": {
+  "numbers": {
+   "template": "takes.html",
+   "title": "6925: takes to approve",
+   "station": "<p class=\"station\"><span class=\"call\">6925</span> Shortwave 6.925 MHz · bf_isabella</p>",
+   "lede": "<p class=\"lede\">The nine lines you kept at the audition, recorded for the air in <b>bf_isabella</b> and levelled to the shows' loudness: three IDs for the break nearest the top of the hour and six sweepers for the breaks between shows. Each take is approved unless you mark it <b>Redo</b>, with a note on what to change. Then copy your picks and send them to me.</p>",
+   "h_legal": "IDs, in the break nearest the top of the hour",
+   "h_sweeper": "Sweepers, between the shows",
+   "key": "nd-6925-takes-v1",
+   "legal_label": "ID ",
+   "picks": "6925 (shortwave, 6.925 MHz)"
+  },
+  "jukebox": {
+   "template": "takes-years.html",
+   "title": "The Jukebox: takes to approve",
+   "station": "<p class=\"station\"><span class=\"call\">WJBX</span> Camden · AM 1170 · af_aoede</p>",
+   "lede": "<p class=\"lede\">Every line you approved at the audition, recorded for the air in <b>af_aoede</b> and levelled to the programs' loudness: three legal IDs, four sweepers, and a line for each week's year, <b>22</b> of them. Each take is approved unless you mark it <b>Redo</b>, with a note on what to change. Then copy your picks and send them to me.</p>",
+   "h_legal": "Legal IDs, at the top of the hour",
+   "h_sweeper": "Sweepers, between records",
+   "key": "nd-wjbx-takes-v1",
+   "legal_label": "Legal ID ",
+   "picks": "The Jukebox (WJBX Camden, AM 1170)",
+   "h_year": "A line for each week's year, among the sweepers that week"
+  },
+  "mission": {
+   "template": "takes-mission.html"
+  }
+ },
+ "beds": {
+  "seven": {
+   "title": "Jingle beds, seven more",
+   "lede": "<p class=\"lede\">Public-domain music from the Internet Archive under the first legal ID of each of the other seven stations, mixed the way you picked for the pilots: the voice at the programs' loudness, the record coming in 18 dB under it and rising for its last chord in the two seconds after the voice, all inside the break. \"Bed alone\" plays the same music without the voice.</p>",
+   "key": "nd-beds-v2",
+   "stations": [
+    "midnight",
+    "saddle",
+    "laugh",
+    "storytime",
+    "nocturne",
+    "freeform",
+    "tapers"
+   ],
+   "foot": "Every record here is public domain in the US: a recording published in 1925 or earlier of music published by 1930, or a recording its makers released into the public domain (Musopen's, and the three Free Form netlabel tracks). Nocturne's Figaro and Vltava are recordings the station already plays. Sweepers keep the chime; only the top-of-hour legal IDs get a bed. Pick one per station, or none, and send me the line at the bottom."
+  },
+  "jukebox": {
+   "title": "Jingle beds for WJBX",
+   "lede": "<p class=\"lede\">Four of the Jukebox's own records under WJBX's first legal ID, mixed the way the other stations' jingles are: the voice at the programs' loudness, the record coming in 18 dB under it and rising for its last chord in the two seconds after the voice, all inside the break. One from each part of its range, 1906 to 1920. \"Bed alone\" plays the same music without the voice.</p>",
+   "key": "nd-beds-wjbx",
+   "stations": [
+    "jukebox"
+   ],
+   "foot": "All four are records the Jukebox plays: published 1906 to 1921, so public domain in the US, music included. Each is mixed under WJBX's first legal ID the ending way, backtimed to the record's last chord, as the other stations' jingles are. The second legal ID gets the same bed; the long third one stays voice alone (8 s of voice leaves no room for the bed's ending). Sweepers keep the chime. Pick one, or none, and send me the line at the bottom."
+  }
+ },
+ "jingles": {
+  "pilots": {
+   "title": "Jingles, takes 2 and 3",
+   "key": "nd-jingles-v1",
+   "stations": [
+    "whodunit",
+    "rocket",
+    "gramophone"
+   ],
+   "intro": "<p class=\"lede\">Each pilot station's other two legal IDs over the bed you picked, mixed exactly as take 1: the voice at the programs' loudness, the record 18 dB under it, then the record's last chord in the two seconds after the voice. These are the files that would air. Take 1 is already kept and is here to compare.</p>",
+   "notes": "<p>The bars show each jingle against the 10 seconds a top-of-hour break gives it from 7 Dec: the voice, then the last chord. On Whodunit and Rocket the tick marks 8 seconds, their room until then; a take too long for it waits its turn there and the next take that fits plays instead. On The Gramophone the top-of-hour break is 10 seconds every week.</p>\n<p>A take marked Change, or not marked, stays off the air: the station keeps playing the takes already kept, in turn.</p>"
+  },
+  "seven": {
+   "title": "Jingles, seven more stations",
+   "key": "nd-jingles-v2",
+   "stations": [
+    "midnight",
+    "saddle",
+    "laugh",
+    "storytime",
+    "nocturne",
+    "freeform",
+    "tapers"
+   ],
+   "intro": "<p class=\"lede\">Each station's other legal IDs over the bed you picked, mixed exactly as take 1: the voice at the programs' loudness, the record 18 dB under it, then the record's last chord in the two seconds after the voice. These are the files that would air. Take 1 is the take you picked on the audition, kept, and here to compare.</p>\n<p class=\"lede\">Mark each new take Good or Change, add a note where it helps, and send me the line at the bottom.</p>",
+   "notes": "<p>The bars show each jingle against the 10 seconds a top-of-hour break gives it from 7 Dec: the voice, then the last chord. On every station but Free Form the tick marks 8 seconds: the room until then, and after it at the few hours on Prairie and Laugh Line whose next program needs the shorter break to keep its slot. A take too long for the room waits its turn and the next take that fits plays instead. On Free Form the top-of-hour break is 10 seconds every week.</p>\n<p>A take marked Change, or not marked, stays off the air: its line keeps airing in its turn as the voice alone, as it does now.</p>"
+  },
+  "jukebox": {
+   "title": "WJBX's jingles",
+   "key": "nd-jingles-wjbx",
+   "stations": [
+    "jukebox"
+   ],
+   "intro": "<p class=\"lede\">WJBX's second legal ID over Castle Walk, mixed exactly as take 1: the voice at the programs' loudness, the record 18 dB under it, then the record's last chord in the two seconds after the voice. These are the files that would air. Take 1 is the mix you picked on the audition, kept, and here to compare.</p>\n<p class=\"lede\">Mark take 2 Good or Change, add a note if it helps, and send me the line at the bottom.</p>",
+   "notes": "<p>The bars show each jingle against the 10 seconds a top-of-hour break gives it: the voice, then the last chord. Both fit with room to spare. The third legal ID is 8 seconds of voice, too long to end on the record's last chord inside a jingle, so it airs as the voice alone in its turn, as WGHO's long one does.</p>\n<p>A take marked Change, or not marked, stays off the air: its line keeps airing in its turn as the voice alone, as it does now.</p>"
+  }
+ }
+}
