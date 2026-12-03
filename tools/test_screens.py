@@ -77,6 +77,15 @@ for st in ('jukebox', 'gramophone'):
     aired = (set(h['ids']) - set(h.get('cleared', {}))) & on
     if aired:
         fails.append(f'{st}: {len(aired)} held records in the catalog, e.g. {sorted(aired)[0][:40]}')
+    # A record Matt keeps for a season plays only then: never in the year-round catalog, and a Christmas one is
+    # among the holiday records.
+    year_round = {e.split('|')[0] for e in json.load(open(os.path.join(ROOT, 'catalog', f'{st}.json'), encoding='utf-8'))['e']}
+    hol = {e.split('|')[0] for e in json.load(open(os.path.join(ROOT, 'catalog', 'holiday.json'), encoding='utf-8')).get(st, {}).get('e', [])}
+    for i, why in h.get('reserved', {}).items():
+        if i in year_round:
+            fails.append(f'{st}: {i[:40]} is kept for a season but is in the year-round catalog')
+        if why.startswith('Christmas') and i not in hol:
+            fails.append(f'{st}: {i[:40]} is kept for Christmas but is not among the holiday records')
 for f in fails:
     print('FAIL', f)
 print('SCREEN TESTS FAILED' if fails else 'ALL SCREEN TESTS PASSED')
