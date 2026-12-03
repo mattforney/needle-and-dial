@@ -430,6 +430,15 @@ for (const S of STATIONS) {
     if (fillerFor(S, P, secs, 7, skip).some((it) => skip.has(ia(it.id, it.f)))) bad(`fillerFor ${S.key}: played a file it was told to skip`);
   }
 }
+// A short gap gets filler whenever anything in the pool fits it, even when the next 48 in rotation are all too long
+// (on 3 Dec CI found WGPN playing 136 s of interval signal after a record that wouldn't load: before this, about one
+// short gap in seven on the Gramophone and one in four on the Jukebox got none).
+for (const S of STATIONS) {
+  const items = (S.type === 'music' ? [S.songs] : S.fill.map(([name]) => name)).flatMap((n) => P[n] || []);
+  let none = 0, tries = 0;
+  for (const secs of [60, 90, 120, 150, 240]) if (items.some((x) => x.d <= secs)) for (let seed = 1; seed <= 100; seed++) { tries++; if (!fillerFor(S, P, secs, seed).length) none++; }
+  if (none) bad(`fillerFor ${S.key}: no filler in ${none} of ${tries} short gaps that something in the pool fits`);
+}
 // Records in parts (Matt's call, 3 Dec: the two parts of Midsummer Night's Dream always back to back). A set plays
 // whole, its parts one after another and in order with nothing between them, on The Gramophone and in the program
 // stations' filler, with levels, the load gap and breaks too; with a part held out none of it plays; the stand-in

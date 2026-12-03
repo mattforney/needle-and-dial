@@ -1026,6 +1026,9 @@ function fillerFor(S, P, secs, seed, skip) {
     if (left > 2 * long) { const it = pool.take(left, 1e9, used); if (!it) break; add(it); continue; }
     let idx = pool.fit(left, 48, used);
     if (left - pool.span(idx) > 20) { const more = pool.most(left, 48, used); if (pool.span(more) >= pool.span(idx)) idx = more; }
+    // Nothing among the next 48 fits what's left (a short gap, and the short items used lately): the closest
+    // fit from the whole pool, as packTo does, rather than the interval signal.
+    if (!idx.length) idx = pool.fit(left, pool.a.length, used);
     if (!idx.length) break;
     pool.use(idx).forEach(add);
   }
