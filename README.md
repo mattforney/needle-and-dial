@@ -55,6 +55,7 @@ node tools/test_report_form.js    # the Report link's issue form
 node tools/test_playback.js  # playback checks in headless Chrome (set CHROME_PATH if Chrome is elsewhere)
 node tools/gate_c.js         # Gate C: keyboard, screen reader and axe-core checks in headless Chrome
 python3 tools/test_screens.py     # the catalog builders stop when their private slur screen is missing
+python3 tools/test_builders.py    # the catalog builders make what is committed; 6925's name parser and rules
 python3 tools/test_site_check.py  # the live-site check, against saved pages
 python3 tools/site_check.py       # is next week's schedule on the live site?
 python3 tools/screen.py           # the screened catalogs against their private word lists (needs the lists)

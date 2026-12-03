@@ -2,9 +2,9 @@
 
 Screened: every name and title was checked against the private screen list.
 
-## North American pirates, off the air: 3194 recordings, 2653 hours, 1138 Archive items
+## North American pirates, off the air: 3192 recordings, 2650 hours, 1138 Archive items
 
-922 stations. Most: Wolverine Radio 180 · Unidentified pirate 91 · B Side Radio 84 · Radio Free Whatever 69 · Sycko Radio 61 · Captain Morgan Shortwave 56 · Thunder Chicken Radio 56 · Outhouse Radio 51 · 77LJS 51 · WEAK Radio 51 · Undercover Radio 49 · Radio GA GA 49 · Red Mercury Labs 47 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 36 · Sternradio 34 · Renegade Radio 31 · Yeah Man Radio 30 · Two Dog Radio 29 · Radio Ronin Shortwave 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WTCR 23 · Northwoods Radio 21 · MAC 20 · Peepee Vagina Radio 20 · WHYP 19 · Mix Radio International 19 · WBNY 17 · Turtle Head Radio 17 · Liquid Radio 16 · Pirate Radio Boston 15 · KAOS 15 · Ballsmacker Radio 15 · ION Radio 15 · WMPR 14 · Radio Mushroom 14 · WPOD 14
+920 stations. Most: Wolverine Radio 180 · Unidentified pirate 91 · B Side Radio 84 · Radio Free Whatever 69 · Sycko Radio 61 · Captain Morgan Shortwave 56 · Thunder Chicken Radio 56 · Outhouse Radio 51 · 77LJS 51 · WEAK Radio 51 · Undercover Radio 49 · Radio GA GA 49 · Red Mercury Labs 47 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 36 · Sternradio 34 · Renegade Radio 31 · Yeah Man Radio 30 · Two Dog Radio 29 · Radio Ronin Shortwave 28 · WTF Radio Worldwide 26 · AD149 Radio 26 · XLR8 25 · WTCR 23 · Northwoods Radio 21 · MAC 20 · Peepee Vagina Radio 20 · WHYP 19 · Mix Radio International 19 · WBNY 17 · Turtle Head Radio 17 · Liquid Radio 16 · Pirate Radio Boston 15 · KAOS 15 · Ballsmacker Radio 15 · ION Radio 15 · WMPR 14 · Radio Mushroom 14 · WPOD 14
 
 ## Studio tapes (Sealord): 130 recordings, 96 hours, 1 Archive items
 
@@ -1429,6 +1429,115 @@ Screened: every name and title was checked against the private screen list.
 - mike-a-14.4.67 | Mike A 14.4.67.mp3 | 188
 - radio-270-1 | Radio 270 1.mp3 | 251
 
+## Not used: not shortwave (106)
+
+- ShortwavePirateRadio | GreekMwPirates1630-1700mhz11pm-12pm05-03-09.mp3 | Greek MW Pirates 1630-1700mhz 11pm-12pm 05-03-09 Mykonos_Degen 1103
+- ShortwavePirateRadio | GreekMwPirates_21630-1700mhzMykonos_degen1103.mp3 | Greek MW Pirates_2 1630-1700mhz Mykonos_Degen 1103
+- ShortwavePirateRadioCont | UndercoverRadio1720Am-usb0516z-0547z02-19-12.mp3 | Undercover Radio 1720 AM-USB 0516z-0547z 02-19-12
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Thunder Chicken Radio 12230 USB 1801z-1955z 04-01-23.mp3 | Thunder Chicken Radio 2230 USB 1801z-1955z 04-01-23
+- 1610-am-transmitter-hi-fi-demo | 1610 AM transmitter Hi-Fi Demo.mp3 | 1610 AM Transmitter Hi Fi Demo
+- CaptainMorganShortwave-PirateRadio-13May2012 | CaptainMorgan.MP3 | Captain Morgan Shortwave - Pirate Radio - 13 May 2012
+- GenerationWild100 | Generation Wild 100.mp3 | Generation Wild 100
+- Kblu-ShortwavePirateRadio5-1-08 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232.mp3 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232
+- Kblu-ShortwavePirateRadio5-1-08 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232_64kb.mp3 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232
+- Kblu-ShortwavePirateRadio5-1-08 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232_vbr.mp3 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232
+- NewYearsEvePirateRadio-CrazyWaveAndXfm-swling.com | CrazyWaveRadioNYE.mp3 | New Years Eve Pirate Radio - Crazy Wave and XFM -SWLing.com
+- NorthWoodsRadio-ShortwavePirateRadio-May2012 | NorthWoodsRadio.MP3 | North Woods Radio - Shortwave Pirate Radio - May 2012
+- ReggaePirateRadioBrooklynDec.93 | reggae pirate radio brooklyn dec.93.mp3 | Reggae Pirate Radio Brooklyn Dec. 93
+- Swling.comsPirateRadioRecordingsOnShortwave | 6925USBWolverineRadio00UTC24DEC2012.mp3 | 6925USBWolverineRadio00UTC24DEC2012
+- SwlingPostRecordingRadioStrangeOutpost721April2012 | RadioStrangeOutpost704232012.MP3 | SWLing Post Recording: Radio Strange Outpost #7 21 April 2012
+- WkndPirate | WKND.mp3 | WKND Pirate
+- bingo-genghis-khan-tornado-qso-sb-hr-1695-am-1717-utc-23-dec-2022 | Bingo, Genghis Khan, & Tornado QSO (SB HR) 1695 AM 1717 UTC 23 DEC 2022.mp3 | Bingo, Genghis Khan, & Tornado QSO (SB/HR) 1695 AM 1717 UTC 23 DEC 202
+- commumity-radio-network-1710-am-0110-utc-20-dec-2020 | Commumity Radio Network 1710 AM 0110 UTC 20 DEC 2020.mp3 | Community Radio Network 1710 AM 0110 UTC 20 DEC 2020
+- community-radio-network-1710-am-0039.13-utc-28-jan-2025-k-4-jk | Community Radio Network 1710 AM 0039.13 UTC 28 JAN 2025 (K4JK).mp3 | Community Radio Network 1710 AM 0039 UTC 28 JAN 2025
+- community-radio-network-1710-am-0048.24-utc-11-apr-2023 | Community Radio Network 1710 AM 0048.24 UTC 11 APR 2023.mp3 | Community Radio Network 1710 AM 0048 UTC 11 APR 2023
+- community-radio-network-1710-am-0159-utc-27-dec-2022 | Community Radio Network 1710 AM 0159 UTC 27 DEC 2022.mp3 | Community Radio Network 1710 AM 0159 UTC 27 DEC 2022
+- discradio1215201901150215z | Disc Radio 12-15-2019 0115-0215z.mp3 | Disc Radio 12-15-2019 0123-0215z
+- good-times-radio-1720-am-0322-utc-31-dec-2022 | Good Times Radio 1720 AM 0322 UTC 31 DEC 2022.mp3 | Good Times Radio 1720 AM 0322 UTC 31 DEC 2022
+- jonny-tobacco-radio-20180505-2359 | jonny-tobacco-radio-20180505-2359.mp3 | jonny-tobacco-radio-20180505-2359
+- khmb-1709.985-am-1942.58-utc-24-mar-2023-kfs | KHMB 1709.985 AM 1942.58 UTC 24 MAR 2023 (KFS).mp3 | KHMB 1709.985 AM 1943 UTC 24 MAR 2023
+- kmud-mojave-phone-booth-broadcast | KMUD Mojave Phone Booth Broadcast.mp3 | KMUD Mojave Phone Booth Broadcast
+- kristal-sb-1695-am-1838.55-utc-15-jan-2023 | Kristal (SB) 1695 AM 1838.55 UTC 15 JAN 2023.mp3 | Kristal (SB) 1695 AM 1838 UTC 15 JAN 2023
+- misc-shortwave-pirate-radio | MISC SHORTWAVE PIRATE RADIO.mp3 | MISC SHORTWAVE PIRATE RADIO Dec. 2022
+- music-radio-1620-am-via-unid-6955.11-am-0136.40-utc-9-jun-2023 | Music Radio 1620 AM via UNID 6955.11 AM 0136.40 UTC 9 JUN 2023.mp3 | Music Radio 1620 AM via UNID 6955.11 AM 0136 UTC 9 JUN 2023
+- pirate-radio-20180520-0435-6310 | pirate-radio-20180520-0435-6310.mp3 | pirate-radio-20180520-0435-6310
+- pirate-radio-20180520-0525-6310 | pirate-radio-20180520-0525-6310.mp3 | pirate-radio-20180520-0525-6310
+- pirate-radio-wfdr-6920-mhz-usb-24-dec-2020-2259-utc | Pirate Radio - WFDR - 6920Mhz USB - 24-Dec-2020 2259UTC.mp3 | - WFDR - 6920Mhz USB - 24-Dec-2020 2259UTC
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | (FAKE) COMMERCIAL - THE CONDOM HACK PACK.mp3 | FAKE COMMERCIAL - CONDOOM HACK PACK
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | (Playtime= 60 minutes) #OHR - Story of - Capital Radio - Radio Free America - Radio Atlantis.mp3 | (Playtime= 60 minutes) #OHR - Story of - Capital Radio - Radio Free Am
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | (Playtime=60 minutes) #OHR - Bob LeRoi - Golden Offshore Days.mp3 | (Playtime=60 minutes) #OHR - Bob LeRoi - Golden Offshore Days.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | (Playtime=60 minutes)#OHR RADIO - OFFSHORE HISTORY RADIO - THE EARLY YEARS - OFFSHORE HISTORY RADIO (APRIL03).mp3 | (Playtime=60 minutes)©2021 - #OHR - THE EARLY YEARS - OFFSHORE HISTORY
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | 2022 - COOLAMRADIO - PROGRAM - 60s + 70s Classics.mp3 | 2022 - COOLAMRADIO - PROGRAM - 60s + 70s Classics.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | COOLAM RADIO  -  SOUL SHOW.mp3 | COOLAM RADIO  -  SOUL SHOW.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | COOLAMRADIO - ROLLING STONES - THE FOOTTAPPERS + WHEEL SHUNTERS CLUB GIG - Live in Paradiso-Amsterdam (May 1995).mp3 | COOLAMRADIO - ROLLING STONES - THE FOOTTAPPERS + WHEEL SHUNTERS CLUB G
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | FINAL PIRATING WITH CUMBRE SHOW (2014-03-04).mp3 | FINAL PIRATING WITH CUMBRE SHOW (2014-03-04).mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | HIGH TIMES (FAKE COMMERCIAL) + EVERYBODY MUST GET STONED.mp3 | PROMO - HIGHTIMES MAGAZINE + EVERYBODY MUST GET STONED
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | HOT RADIO - PROGRAM NON-STOP.mp3 | HOT RADIO - PROGRAM NON-STOP.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | PIRATING WITH CUMBRE 01242012 - RADIO BLAHBLAHBLAH.mp3 | @2012 - TUNE - CHRISLOBDELL - YOU ARE LISTENING TO + Simon Dupree - Br
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | PIRATING WITH CUMBRE 03072012 - BIG BOOBS RADIO.mp3 | @2012 - TUNE - CHRISLOBDELL - YOU ARE LISTENING TO + Simon Dupree - Br
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | PIRATING WITH CUMBRE 08292012 - PIRATESFORPEACE PROMO.mp3 | @2012 - IN & OUTRO FOR PWC SHOWS - CHRIS LOBDELL
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | PROGRAM - OHR - THE STORY OF THE RAID ON THE ROSS REVENGE.mp3 | PROGRAM - OHR - THE STORY OF THE RAID ON THE ROSS REVENGE.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | Program - CoolAMRadio 09.mp3 | ©2021 - PROGRAM - COOLAM RADIO (02 -February)
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | Program - CoolAMRadio 10.mp3 | Program - CoolAMRadio 10.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | Program - CoolAMRadio 11.mp3 | Program - CoolAMRadio 11.mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | Promo-Radio-Related-Database.mp3 | ©2021 - PROMO - DATABASE (male)X01a
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2012 - INTRO - Spotlight - the Show about the North American Pirate Radio Hall of Fame.mp3 | ©2012 - INTRO - "SPOTLIGHT" - the Show About the North American Pirate
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2013(Re-Edit 2018) - REMEMBRANCE PROGRAM - OHR RADIO _OFFSHORE HISTORY RADIO - WHEN [ OFFSHORE ] PIRATES RULED THE (AIR-) WAVES.mp3 | ©2013 - REMEMBRANCE PROGRAM - OHR RADIO 'OFFSHORE HISTORY RADIO - WHEN
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2016 - PROMO - SWL WINTERFEST2016(USA).mp3 | ©2016 - PROMO - SWL WINTERFEST2016(USA).mp3
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2016 - SHOW - CoolAM Radio - DeeJay Samantha Jones.mp3 | ©2016 - PROGRAM - COOLAM RADIO - SAMANTHA JONES
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2017 - JINGLE - RADIO CAROLINE648 - MEDIUMWAVE - THIS IS CAROLINE (male) 01+A.mp3 | ©2017 - JINGLE - RADIO CAROLINE - 6 4 8 MEDIUMWAVE - THIS IS CAROLINE 
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2017 - JINGLE - RADIO CAROLINE648 - THIS IS CAROLINE - 6 4 8 + BELL.mp3 | ©2017 - JINGLE - RADIO CAROLINE648 - THIS IS CAROLINE - 6 4 8 + BELL
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2017 - JINGLE - RADIO CAROLINE648 - THIS IS CAROLINE - IF YOU NEED - 648 IS THE ANSWERE (female + male) 05+A.mp3 | ©2017 - JINGLE - CAROLINE 648 - THIS IS CAROLINE - IF YOU NEED / 648 I
+- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2017 - SPECIAL PROMO - RADIO CAROLINE - 648 LAUNCH ANNOUNCEMENT 01AA.mp3 | ©2017 - SPECIAL PROMO -
+- radio-barones-1629-am-1702-utc-11-dec-2022 | Radio Barones 1629 AM 1702 UTC 11 DEC 2022.mp3 | Radio Barones 1629 AM 1702 UTC 11 DEC 2022
+- radio-free-whatever-shortwave-pirate-radio-december-2022 | RADIO FREE WHATEVER shortwave pirate radio December 2022.mp3 | RADIO FREE WHATEVER Shortwave Pirate Radio - December 2022
+- sdr.hfunderground.com_2023-09-03T04_39_17Z_6950.000_usb_Moscow-Coup-Attempt_Zoidberg-Radio | sdr.hfunderground.com_2023-09-03T04_36_38Z_6950.000_usb_Moscow-Coup-Attempt_Zoidberg-Radio.mp3 | sdr.hfunderground.com_2023-09-03T04_36_38Z_6950.000_usb_Moscow-Coup-At
+- sdr.hfunderground.com_2023-09-03T04_39_17Z_6950.000_usb_Moscow-Coup-Attempt_Zoidberg-Radio | sdr.hfunderground.com_2023-09-03T04_39_17Z_6950.000_usb_Moscow-Coup-Attempt_Zoidberg-Radio.mp3 | sdr.hfunderground.com_2023-09-03T04_39_17Z_6950.000_usb_Moscow-Coup-At
+- sdr.k1vl.com_2023-01-29T21_00_29Z_6955.00_usb | radio-free-whatever-shortwave-pirate.mp3 | sdr.k1vl.com_2023-01-29T21_00_29Z_6955.00_usb
+- sycko-radio-pa-sdr-21-nov-2022-0200-0230-utc-6925-usb | UNID-electronica_2022-11-21T03_13_51Z_6925.mp3 | UNID-electronica_2022-11-21T03_13_51Z_6925.mp3
+- undercover-radio-1720-am-0013.02-utc-3-apr-2023 | Undercover Radio 1720 AM 0013.02 UTC 3 APR 2023.mp3 | Undercover Radio 1720 AM 0013 UTC 3 APR 2023
+- undercover-radio-1730-am-0043-utc-13-dec-2022 | Undercover Radio 1730 AM 0043 UTC 13 DEC 2022.mp3 | Undercover Radio 1730 AM 0043 UTC 13 DEC 2022
+- unid-1710-am-0246-utc-25-dec-2022 | UNID 1710 AM 0246 UTC 25 DEC 2022.mp3 | UNID 1710 AM 0246 UTC 25 DEC 2022
+- unid-gr-1640-am-0523.46-utc-28-jan-2023 | UNID (GR) 1640 AM 0523.46 UTC 28 JAN 2023.mp3 | UNID (GR) 1640 AM 0523 UTC 28 JAN 2023
+- unid-gr-1715-am-1658-utc-23-dec-2022 | UNID (GR) 1715 AM 1658 UTC 23 DEC 2022.mp3 | UNID (GR) 1715 AM 1658 UTC 23 DEC 2022
+- unid-gr-1755-am-1728.43-utc-21-jan-2023 | UNID (GR) 1755 AM 1728.43 UTC 21 JAN 2023.mp3 | UNID (GR?) 1755 AM 1728 UTC 21 JAN 2023
+- unid-nl-1620-am-2106.00-utc-11-feb-2023 | UNID (NL) 1620 AM 2106.00 UTC 11 FEB 2023.mp3 | UNID (NL) 1620 AM 2106 UTC 11 FEB 2023
+- unid-nl-1636-am-1857.21-utc-5-feb-2023 | UNID (NL) 1636 AM 1857.21 UTC 5 FEB 2023.mp3 | UNID (NL) 1636 AM 1857 UTC 5 FEB 2023
+- unid-nl-1655-am-1957.56-utc-11-feb-2023 | UNID (NL) 1655 AM 1957.56 UTC 11 FEB 2023.mp3 | UNID (NL) 1655 AM 1958 UTC 11 FEB 2023
+- unid-ru-1611v-am-1530.34-utc-11-dec-2023-tambov | UNID (RU) 1611v AM 1530.34 UTC 11 DEC 2023 (Tambov).mp3 | UNID (RU) 1611v AM 1530 UTC 11 DEC 2023
+- unid-ru-1615v-am-0425.13-utc-31-jan-2023 | UNID (RU) 1615v AM 0425.13 UTC 31 JAN 2023.mp3 | UNID (RU) 1615v AM 0425 UTC 31 JAN 2023
+- unid-ru-1616-am-1533.39-utc-20-jan-2023 | UNID (RU) 1616 AM 1533.39 UTC 20 JAN 2023.mp3 | UNID (RU) 1616 AM 1533 UTC 20 JAN 2023
+- unid-ru-1616-am-1605.04-utc-27-jan-2023 | UNID (RU) 1616 AM 1605.04 UTC 27 JAN 2023.mp3 | UNID (RU) 1616 AM 1605 UTC 27 JAN 2023
+- unid-ru-1616v-am-0413.05-utc-3-feb-2023 | UNID (RU) 1616v AM 0413.05 UTC 3 FEB 2023.mp3 | UNID (RU) 1616v AM 0413 UTC 3 FEB 2023
+- unid-ru-1625v-am-1538-utc-6-dec-2022 | UNID (RU) 1625v AM 1538 UTC 6 DEC 2022.mp3 | UNID (RU) 1625v AM 1538 UTC 6 DEC 2022
+- unid-ru-1629v-am-1729.48-utc-26-feb-2023 | UNID (RU) 1629v AM 1729.48 UTC 26 FEB 2023.mp3 | UNID (RU) 1629v AM 1729 UTC 26 FEB 2023
+- unid-ru-1630v-am-0521-utc-7-jan-2023-oh-5-liz | UNID (RU) 1630v AM 0521 UTC 7 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1630v AM 0521 UTC 7 JAN 2023
+- unid-ru-1639v-am-1532-utc-6-jan-2023 | UNID (RU) 1639v AM 1532 UTC 6 JAN 2023.mp3 | UNID (RU) 1639v AM 1532 UTC 6 JAN 2023
+- unid-ru-1645.6-am-1636.00-utc-4-mar-2023 | UNID (RU) 1645.6 AM 1636.00 UTC 4 MAR 2023.mp3 | UNID (RU) 1645.6 AM 1636 UTC 4 MAR 2023
+- unid-ru-1651.5v-am-1550.56-utc-3-feb-2023 | UNID (RU) 1651.5v AM 1550.56 UTC 3 FEB 2023.mp3 | UNID (RU) 1651.5v AM 1551 UTC 3 FEB 2023
+- unid-ru-1658.5v-am-1527-utc-4-jan-2023 | UNID (RU) 1658.5v AM 1527 UTC 4 JAN 2023.mp3 | UNID (RU) 1658.5v AM 1527 UTC 4 JAN 2023
+- unid-ru-1658v-am-0720.20-utc-26-feb-2023 | UNID (RU) 1658v AM 0720.20 UTC 26 FEB 2023.mp3 | UNID (RU) 1658v AM 0720 UTC 26 FEB 2023
+- unid-ru-1669.5v-am-0517-utc-5-jan-2023-oh-5-liz | UNID (RU) 1669.5v AM 0517 UTC 5 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1669.5v AM 0517 UTC 5 JAN 2023
+- unid-ru-1669v-am-1543-utc-5-jan-2023-oh-5-liz | UNID (RU) 1669v AM 1543 UTC 5 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1669v AM 1543 UTC 5 JAN 2023
+- unid-ru-1676v-am-0501-utc-7-jan-2023-oh-5-liz | UNID (RU) 1676v AM 0501 UTC 7 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1675v AM 0501 UTC 7 JAN 2023
+- unid-ru-1710.5v-am-0547-utc-4-jan-2023-oh-5-liz | UNID (RU) 1710.5v AM 0547 UTC 4 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1710v AM 0547 UTC 4 JAN 2023
+- unid-ru-1719v-am-0730.27-utc-26-feb-2023 | UNID (RU) 1719v AM 0730.27 UTC 26 FEB 2023.mp3 | UNID (RU) 1719v AM 0730 UTC 26 FEB 2023
+- unid-sb-1649-was-1644-was-1645.5-fm-0017-utc-21-dec-2022 | UNID (SB) 1649 was 1644 was 1645.5 FM 0017 UTC 21 DEC 2022.mp3 | UNID (SB) 1649 was 1644/1645.5 FM 0017 UTC 21 DEC 2022
+- unid-sb-1690-am-1556-utc-5-dec-2022 | UNID (SB) 1690 AM 1556 UTC 5 DEC 2022.mp3 | UNID (SB) 1690 AM 1556 UTC 5 DEC 2022
+- unid_2016_05_30_0312 | unid_2016_05_30_0312.mp3 | unid_2016_05_30_0312
+- voice-of-the-sons-of-liberty-1720-am-2327.36-utc-20-apr-2024-w-2-rjo | Voice of the Sons of Liberty 1720 AM 2327.36 UTC 20 APR 2024 (W2RJO).mp3 | Voice Of The Sons Of Liberty 1720 AM 2327 UTC 20 APR 2024
+- wa-1-zms-485.8-am-2350-utc-25-dec-2022 | WA1ZMS 485.8 AM 2350 UTC 25 DEC 2022.mp3 | WA1ZMS 486 AM 2350 UTC 25 DEC 2022
+- wblr-1740-am-0125.44-utc-23-apr-2023 | WBLR 1740 AM 0125.44 UTC 23 APR 2023.mp3 | WBLR 1740 AM 0125 UTC 23 APR 2023
+- wfzy-various-usb-0226.23-utc-2-jun-2024-k-3-fef | WFZY Various USB 0226.23 UTC 2 JUN 2024 (K3FEF).mp3 | WFZY Fuzzy Radio various freq USB 0226 UTC 2 JUN 2024
+- wi-2-xlq-486v-am-0356.56-utc-25-dec-2023-kt-4-rs | WI2XLQ 486v AM 0356.56 UTC 25 DEC 2023 (KT4RS).mp3 | WI2XLQ 486v AM 0357 UTC 25 DEC 2023
+- witte-tornado-and-lady-1647-am-1903.06-utc-15-jan-2023 | Witte Tornado and Lady 1647 AM 1903.06 UTC 15 JAN 2023.mp3 | Witte Tornado And Lady 1647 AM 1903 UTC 15 JAN 2023
+- wtf-radio-worldwide-1720-am-usb-0204.40-utc-12-feb-2023 | WTF Radio Worldwide 1720 AM & USB 0204.40 UTC 12 FEB 2023.mp3 | WTF Radio Worldwide 1720 AM/USB 0204 UTC 12 FEB 2023
+- xfm-4185-am-2022-12-17-20-05-10 | XFM_SomeVelvetMorning-PrimalScream_2022_12_17_20_01_26.mp3 | XFM_SomeVelvetMorning-PrimalScream_2022_12_17_20_01_26.mp3
+- xfm-4185-am-2022-12-17-20-05-10 | XFM_SomeVelvetMorning_Hazelwood-Sinatra_2022_12_17_19_55_05.mp3 | XFM_SomeVelvetMorning_Hazelwood-Sinatra_2022_12_17_19_55_05.mp3
+- xmas-music-22-dec-2022-0013-0030-utc-6975-sam | Xmas-music_22Dec2022_0013-0030UTC_6975-SAM.mp3 | Xmas-music_22Dec2022_0013-0030UTC_6975-SAM.mp3
+- xmas-music-22-dec-2022-0013-0030-utc-6975-sam | Xmas-music_22Dec2022_0110UTC_6975-SAM.mp3 | Xmas-music_22Dec2022_0110UTC_6975-SAM.mp3
+- yeah-man-radio-2022-12-17 | YEAH MAN RADIO 2022-12-17.mp3 | YEAH MAN RADIO shortwave pirate 2022 12 17
+
 ## Not used: not a pirate (35)
 
 - ShortwavePirateRadio | RadioClandestine90s.mp3 | Radio Clandestine 90's
@@ -1600,113 +1709,6 @@ Screened: every name and title was checked against the private screen list.
 - 05-john-peel-show-radio-london-11-08-67 | #05 John Peel Show Radio London 11 08 67.mp3 | Radio London | 1967-08-11
 - 06.4-london-final-perfumed-garden-14-08-67-part-4 | #06.4 London Final Perfumed Garden 14 08 67 Part 4.mp3 | Radio London | 1967-08-14
 - 390-27-06-1967-2057-2201-david-sinclair-serenade | 390 - 27-06-1967 - 2057-2201 - David Sinclair - Serenade.mp3 | Radio 390 | 1967-06-27
-
-## Not used: not shortwave (104)
-
-- ShortwavePirateRadioCont | UndercoverRadio1720Am-usb0516z-0547z02-19-12.mp3 | Undercover Radio 1720 AM-USB 0516z-0547z 02-19-12
-- Httparchive.orgdetailsShortwavePirateRadioCont2 | Thunder Chicken Radio 12230 USB 1801z-1955z 04-01-23.mp3 | Thunder Chicken Radio 2230 USB 1801z-1955z 04-01-23
-- 1610-am-transmitter-hi-fi-demo | 1610 AM transmitter Hi-Fi Demo.mp3 | 1610 AM Transmitter Hi Fi Demo
-- CaptainMorganShortwave-PirateRadio-13May2012 | CaptainMorgan.MP3 | Captain Morgan Shortwave - Pirate Radio - 13 May 2012
-- GenerationWild100 | Generation Wild 100.mp3 | Generation Wild 100
-- Kblu-ShortwavePirateRadio5-1-08 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232.mp3 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232
-- Kblu-ShortwavePirateRadio5-1-08 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232_64kb.mp3 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232
-- Kblu-ShortwavePirateRadio5-1-08 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232_vbr.mp3 | Pirate_KBLU_blues-rock_5-1-08_0100z_44232
-- NewYearsEvePirateRadio-CrazyWaveAndXfm-swling.com | CrazyWaveRadioNYE.mp3 | New Years Eve Pirate Radio - Crazy Wave and XFM -SWLing.com
-- NorthWoodsRadio-ShortwavePirateRadio-May2012 | NorthWoodsRadio.MP3 | North Woods Radio - Shortwave Pirate Radio - May 2012
-- ReggaePirateRadioBrooklynDec.93 | reggae pirate radio brooklyn dec.93.mp3 | Reggae Pirate Radio Brooklyn Dec. 93
-- Swling.comsPirateRadioRecordingsOnShortwave | 6925USBWolverineRadio00UTC24DEC2012.mp3 | 6925USBWolverineRadio00UTC24DEC2012
-- SwlingPostRecordingRadioStrangeOutpost721April2012 | RadioStrangeOutpost704232012.MP3 | SWLing Post Recording: Radio Strange Outpost #7 21 April 2012
-- WkndPirate | WKND.mp3 | WKND Pirate
-- bingo-genghis-khan-tornado-qso-sb-hr-1695-am-1717-utc-23-dec-2022 | Bingo, Genghis Khan, & Tornado QSO (SB HR) 1695 AM 1717 UTC 23 DEC 2022.mp3 | Bingo, Genghis Khan, & Tornado QSO (SB/HR) 1695 AM 1717 UTC 23 DEC 202
-- commumity-radio-network-1710-am-0110-utc-20-dec-2020 | Commumity Radio Network 1710 AM 0110 UTC 20 DEC 2020.mp3 | Community Radio Network 1710 AM 0110 UTC 20 DEC 2020
-- community-radio-network-1710-am-0039.13-utc-28-jan-2025-k-4-jk | Community Radio Network 1710 AM 0039.13 UTC 28 JAN 2025 (K4JK).mp3 | Community Radio Network 1710 AM 0039 UTC 28 JAN 2025
-- community-radio-network-1710-am-0048.24-utc-11-apr-2023 | Community Radio Network 1710 AM 0048.24 UTC 11 APR 2023.mp3 | Community Radio Network 1710 AM 0048 UTC 11 APR 2023
-- community-radio-network-1710-am-0159-utc-27-dec-2022 | Community Radio Network 1710 AM 0159 UTC 27 DEC 2022.mp3 | Community Radio Network 1710 AM 0159 UTC 27 DEC 2022
-- discradio1215201901150215z | Disc Radio 12-15-2019 0115-0215z.mp3 | Disc Radio 12-15-2019 0123-0215z
-- good-times-radio-1720-am-0322-utc-31-dec-2022 | Good Times Radio 1720 AM 0322 UTC 31 DEC 2022.mp3 | Good Times Radio 1720 AM 0322 UTC 31 DEC 2022
-- jonny-tobacco-radio-20180505-2359 | jonny-tobacco-radio-20180505-2359.mp3 | jonny-tobacco-radio-20180505-2359
-- khmb-1709.985-am-1942.58-utc-24-mar-2023-kfs | KHMB 1709.985 AM 1942.58 UTC 24 MAR 2023 (KFS).mp3 | KHMB 1709.985 AM 1943 UTC 24 MAR 2023
-- kmud-mojave-phone-booth-broadcast | KMUD Mojave Phone Booth Broadcast.mp3 | KMUD Mojave Phone Booth Broadcast
-- kristal-sb-1695-am-1838.55-utc-15-jan-2023 | Kristal (SB) 1695 AM 1838.55 UTC 15 JAN 2023.mp3 | Kristal (SB) 1695 AM 1838 UTC 15 JAN 2023
-- misc-shortwave-pirate-radio | MISC SHORTWAVE PIRATE RADIO.mp3 | MISC SHORTWAVE PIRATE RADIO Dec. 2022
-- music-radio-1620-am-via-unid-6955.11-am-0136.40-utc-9-jun-2023 | Music Radio 1620 AM via UNID 6955.11 AM 0136.40 UTC 9 JUN 2023.mp3 | Music Radio 1620 AM via UNID 6955.11 AM 0136 UTC 9 JUN 2023
-- pirate-radio-20180520-0435-6310 | pirate-radio-20180520-0435-6310.mp3 | pirate-radio-20180520-0435-6310
-- pirate-radio-20180520-0525-6310 | pirate-radio-20180520-0525-6310.mp3 | pirate-radio-20180520-0525-6310
-- pirate-radio-wfdr-6920-mhz-usb-24-dec-2020-2259-utc | Pirate Radio - WFDR - 6920Mhz USB - 24-Dec-2020 2259UTC.mp3 | - WFDR - 6920Mhz USB - 24-Dec-2020 2259UTC
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | (FAKE) COMMERCIAL - THE CONDOM HACK PACK.mp3 | FAKE COMMERCIAL - CONDOOM HACK PACK
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | (Playtime= 60 minutes) #OHR - Story of - Capital Radio - Radio Free America - Radio Atlantis.mp3 | (Playtime= 60 minutes) #OHR - Story of - Capital Radio - Radio Free Am
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | (Playtime=60 minutes) #OHR - Bob LeRoi - Golden Offshore Days.mp3 | (Playtime=60 minutes) #OHR - Bob LeRoi - Golden Offshore Days.mp3
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | (Playtime=60 minutes)#OHR RADIO - OFFSHORE HISTORY RADIO - THE EARLY YEARS - OFFSHORE HISTORY RADIO (APRIL03).mp3 | (Playtime=60 minutes)©2021 - #OHR - THE EARLY YEARS - OFFSHORE HISTORY
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | 2022 - COOLAMRADIO - PROGRAM - 60s + 70s Classics.mp3 | 2022 - COOLAMRADIO - PROGRAM - 60s + 70s Classics.mp3
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | COOLAM RADIO  -  SOUL SHOW.mp3 | COOLAM RADIO  -  SOUL SHOW.mp3
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | COOLAMRADIO - ROLLING STONES - THE FOOTTAPPERS + WHEEL SHUNTERS CLUB GIG - Live in Paradiso-Amsterdam (May 1995).mp3 | COOLAMRADIO - ROLLING STONES - THE FOOTTAPPERS + WHEEL SHUNTERS CLUB G
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | FINAL PIRATING WITH CUMBRE SHOW (2014-03-04).mp3 | FINAL PIRATING WITH CUMBRE SHOW (2014-03-04).mp3
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | HIGH TIMES (FAKE COMMERCIAL) + EVERYBODY MUST GET STONED.mp3 | PROMO - HIGHTIMES MAGAZINE + EVERYBODY MUST GET STONED
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | HOT RADIO - PROGRAM NON-STOP.mp3 | HOT RADIO - PROGRAM NON-STOP.mp3
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | PIRATING WITH CUMBRE 01242012 - RADIO BLAHBLAHBLAH.mp3 | @2012 - TUNE - CHRISLOBDELL - YOU ARE LISTENING TO + Simon Dupree - Br
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | PIRATING WITH CUMBRE 03072012 - BIG BOOBS RADIO.mp3 | @2012 - TUNE - CHRISLOBDELL - YOU ARE LISTENING TO + Simon Dupree - Br
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | PIRATING WITH CUMBRE 08292012 - PIRATESFORPEACE PROMO.mp3 | @2012 - IN & OUTRO FOR PWC SHOWS - CHRIS LOBDELL
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | PROGRAM - OHR - THE STORY OF THE RAID ON THE ROSS REVENGE.mp3 | PROGRAM - OHR - THE STORY OF THE RAID ON THE ROSS REVENGE.mp3
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | Program - CoolAMRadio 09.mp3 | ©2021 - PROGRAM - COOLAM RADIO (02 -February)
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | Program - CoolAMRadio 10.mp3 | Program - CoolAMRadio 10.mp3
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | Program - CoolAMRadio 11.mp3 | Program - CoolAMRadio 11.mp3
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | Promo-Radio-Related-Database.mp3 | ©2021 - PROMO - DATABASE (male)X01a
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2012 - INTRO - Spotlight - the Show about the North American Pirate Radio Hall of Fame.mp3 | ©2012 - INTRO - "SPOTLIGHT" - the Show About the North American Pirate
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2013(Re-Edit 2018) - REMEMBRANCE PROGRAM - OHR RADIO _OFFSHORE HISTORY RADIO - WHEN [ OFFSHORE ] PIRATES RULED THE (AIR-) WAVES.mp3 | ©2013 - REMEMBRANCE PROGRAM - OHR RADIO 'OFFSHORE HISTORY RADIO - WHEN
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2016 - PROMO - SWL WINTERFEST2016(USA).mp3 | ©2016 - PROMO - SWL WINTERFEST2016(USA).mp3
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2016 - SHOW - CoolAM Radio - DeeJay Samantha Jones.mp3 | ©2016 - PROGRAM - COOLAM RADIO - SAMANTHA JONES
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2017 - JINGLE - RADIO CAROLINE648 - MEDIUMWAVE - THIS IS CAROLINE (male) 01+A.mp3 | ©2017 - JINGLE - RADIO CAROLINE - 6 4 8 MEDIUMWAVE - THIS IS CAROLINE 
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2017 - JINGLE - RADIO CAROLINE648 - THIS IS CAROLINE - 6 4 8 + BELL.mp3 | ©2017 - JINGLE - RADIO CAROLINE648 - THIS IS CAROLINE - 6 4 8 + BELL
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2017 - JINGLE - RADIO CAROLINE648 - THIS IS CAROLINE - IF YOU NEED - 648 IS THE ANSWERE (female + male) 05+A.mp3 | ©2017 - JINGLE - CAROLINE 648 - THIS IS CAROLINE - IF YOU NEED / 648 I
-- program-cool-am-radio-rolling-stones-berlin-august-03-2022-last-show-sixty-tour | ©2017 - SPECIAL PROMO - RADIO CAROLINE - 648 LAUNCH ANNOUNCEMENT 01AA.mp3 | ©2017 - SPECIAL PROMO -
-- radio-barones-1629-am-1702-utc-11-dec-2022 | Radio Barones 1629 AM 1702 UTC 11 DEC 2022.mp3 | Radio Barones 1629 AM 1702 UTC 11 DEC 2022
-- radio-free-whatever-shortwave-pirate-radio-december-2022 | RADIO FREE WHATEVER shortwave pirate radio December 2022.mp3 | RADIO FREE WHATEVER Shortwave Pirate Radio - December 2022
-- sdr.hfunderground.com_2023-09-03T04_39_17Z_6950.000_usb_Moscow-Coup-Attempt_Zoidberg-Radio | sdr.hfunderground.com_2023-09-03T04_36_38Z_6950.000_usb_Moscow-Coup-Attempt_Zoidberg-Radio.mp3 | sdr.hfunderground.com_2023-09-03T04_36_38Z_6950.000_usb_Moscow-Coup-At
-- sdr.hfunderground.com_2023-09-03T04_39_17Z_6950.000_usb_Moscow-Coup-Attempt_Zoidberg-Radio | sdr.hfunderground.com_2023-09-03T04_39_17Z_6950.000_usb_Moscow-Coup-Attempt_Zoidberg-Radio.mp3 | sdr.hfunderground.com_2023-09-03T04_39_17Z_6950.000_usb_Moscow-Coup-At
-- sdr.k1vl.com_2023-01-29T21_00_29Z_6955.00_usb | radio-free-whatever-shortwave-pirate.mp3 | sdr.k1vl.com_2023-01-29T21_00_29Z_6955.00_usb
-- sycko-radio-pa-sdr-21-nov-2022-0200-0230-utc-6925-usb | UNID-electronica_2022-11-21T03_13_51Z_6925.mp3 | UNID-electronica_2022-11-21T03_13_51Z_6925.mp3
-- undercover-radio-1720-am-0013.02-utc-3-apr-2023 | Undercover Radio 1720 AM 0013.02 UTC 3 APR 2023.mp3 | Undercover Radio 1720 AM 0013 UTC 3 APR 2023
-- undercover-radio-1730-am-0043-utc-13-dec-2022 | Undercover Radio 1730 AM 0043 UTC 13 DEC 2022.mp3 | Undercover Radio 1730 AM 0043 UTC 13 DEC 2022
-- unid-1710-am-0246-utc-25-dec-2022 | UNID 1710 AM 0246 UTC 25 DEC 2022.mp3 | UNID 1710 AM 0246 UTC 25 DEC 2022
-- unid-gr-1640-am-0523.46-utc-28-jan-2023 | UNID (GR) 1640 AM 0523.46 UTC 28 JAN 2023.mp3 | UNID (GR) 1640 AM 0523 UTC 28 JAN 2023
-- unid-gr-1715-am-1658-utc-23-dec-2022 | UNID (GR) 1715 AM 1658 UTC 23 DEC 2022.mp3 | UNID (GR) 1715 AM 1658 UTC 23 DEC 2022
-- unid-gr-1755-am-1728.43-utc-21-jan-2023 | UNID (GR) 1755 AM 1728.43 UTC 21 JAN 2023.mp3 | UNID (GR?) 1755 AM 1728 UTC 21 JAN 2023
-- unid-nl-1620-am-2106.00-utc-11-feb-2023 | UNID (NL) 1620 AM 2106.00 UTC 11 FEB 2023.mp3 | UNID (NL) 1620 AM 2106 UTC 11 FEB 2023
-- unid-nl-1636-am-1857.21-utc-5-feb-2023 | UNID (NL) 1636 AM 1857.21 UTC 5 FEB 2023.mp3 | UNID (NL) 1636 AM 1857 UTC 5 FEB 2023
-- unid-nl-1655-am-1957.56-utc-11-feb-2023 | UNID (NL) 1655 AM 1957.56 UTC 11 FEB 2023.mp3 | UNID (NL) 1655 AM 1958 UTC 11 FEB 2023
-- unid-ru-1611v-am-1530.34-utc-11-dec-2023-tambov | UNID (RU) 1611v AM 1530.34 UTC 11 DEC 2023 (Tambov).mp3 | UNID (RU) 1611v AM 1530 UTC 11 DEC 2023
-- unid-ru-1615v-am-0425.13-utc-31-jan-2023 | UNID (RU) 1615v AM 0425.13 UTC 31 JAN 2023.mp3 | UNID (RU) 1615v AM 0425 UTC 31 JAN 2023
-- unid-ru-1616-am-1533.39-utc-20-jan-2023 | UNID (RU) 1616 AM 1533.39 UTC 20 JAN 2023.mp3 | UNID (RU) 1616 AM 1533 UTC 20 JAN 2023
-- unid-ru-1616-am-1605.04-utc-27-jan-2023 | UNID (RU) 1616 AM 1605.04 UTC 27 JAN 2023.mp3 | UNID (RU) 1616 AM 1605 UTC 27 JAN 2023
-- unid-ru-1616v-am-0413.05-utc-3-feb-2023 | UNID (RU) 1616v AM 0413.05 UTC 3 FEB 2023.mp3 | UNID (RU) 1616v AM 0413 UTC 3 FEB 2023
-- unid-ru-1625v-am-1538-utc-6-dec-2022 | UNID (RU) 1625v AM 1538 UTC 6 DEC 2022.mp3 | UNID (RU) 1625v AM 1538 UTC 6 DEC 2022
-- unid-ru-1629v-am-1729.48-utc-26-feb-2023 | UNID (RU) 1629v AM 1729.48 UTC 26 FEB 2023.mp3 | UNID (RU) 1629v AM 1729 UTC 26 FEB 2023
-- unid-ru-1630v-am-0521-utc-7-jan-2023-oh-5-liz | UNID (RU) 1630v AM 0521 UTC 7 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1630v AM 0521 UTC 7 JAN 2023
-- unid-ru-1639v-am-1532-utc-6-jan-2023 | UNID (RU) 1639v AM 1532 UTC 6 JAN 2023.mp3 | UNID (RU) 1639v AM 1532 UTC 6 JAN 2023
-- unid-ru-1645.6-am-1636.00-utc-4-mar-2023 | UNID (RU) 1645.6 AM 1636.00 UTC 4 MAR 2023.mp3 | UNID (RU) 1645.6 AM 1636 UTC 4 MAR 2023
-- unid-ru-1651.5v-am-1550.56-utc-3-feb-2023 | UNID (RU) 1651.5v AM 1550.56 UTC 3 FEB 2023.mp3 | UNID (RU) 1651.5v AM 1551 UTC 3 FEB 2023
-- unid-ru-1658.5v-am-1527-utc-4-jan-2023 | UNID (RU) 1658.5v AM 1527 UTC 4 JAN 2023.mp3 | UNID (RU) 1658.5v AM 1527 UTC 4 JAN 2023
-- unid-ru-1658v-am-0720.20-utc-26-feb-2023 | UNID (RU) 1658v AM 0720.20 UTC 26 FEB 2023.mp3 | UNID (RU) 1658v AM 0720 UTC 26 FEB 2023
-- unid-ru-1669.5v-am-0517-utc-5-jan-2023-oh-5-liz | UNID (RU) 1669.5v AM 0517 UTC 5 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1669.5v AM 0517 UTC 5 JAN 2023
-- unid-ru-1669v-am-1543-utc-5-jan-2023-oh-5-liz | UNID (RU) 1669v AM 1543 UTC 5 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1669v AM 1543 UTC 5 JAN 2023
-- unid-ru-1676v-am-0501-utc-7-jan-2023-oh-5-liz | UNID (RU) 1676v AM 0501 UTC 7 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1675v AM 0501 UTC 7 JAN 2023
-- unid-ru-1710.5v-am-0547-utc-4-jan-2023-oh-5-liz | UNID (RU) 1710.5v AM 0547 UTC 4 JAN 2023 (OH5LIZ).mp3 | UNID (RU) 1710v AM 0547 UTC 4 JAN 2023
-- unid-ru-1719v-am-0730.27-utc-26-feb-2023 | UNID (RU) 1719v AM 0730.27 UTC 26 FEB 2023.mp3 | UNID (RU) 1719v AM 0730 UTC 26 FEB 2023
-- unid-sb-1649-was-1644-was-1645.5-fm-0017-utc-21-dec-2022 | UNID (SB) 1649 was 1644 was 1645.5 FM 0017 UTC 21 DEC 2022.mp3 | UNID (SB) 1649 was 1644/1645.5 FM 0017 UTC 21 DEC 2022
-- unid-sb-1690-am-1556-utc-5-dec-2022 | UNID (SB) 1690 AM 1556 UTC 5 DEC 2022.mp3 | UNID (SB) 1690 AM 1556 UTC 5 DEC 2022
-- unid_2016_05_30_0312 | unid_2016_05_30_0312.mp3 | unid_2016_05_30_0312
-- voice-of-the-sons-of-liberty-1720-am-2327.36-utc-20-apr-2024-w-2-rjo | Voice of the Sons of Liberty 1720 AM 2327.36 UTC 20 APR 2024 (W2RJO).mp3 | Voice Of The Sons Of Liberty 1720 AM 2327 UTC 20 APR 2024
-- wa-1-zms-485.8-am-2350-utc-25-dec-2022 | WA1ZMS 485.8 AM 2350 UTC 25 DEC 2022.mp3 | WA1ZMS 486 AM 2350 UTC 25 DEC 2022
-- wblr-1740-am-0125.44-utc-23-apr-2023 | WBLR 1740 AM 0125.44 UTC 23 APR 2023.mp3 | WBLR 1740 AM 0125 UTC 23 APR 2023
-- wfzy-various-usb-0226.23-utc-2-jun-2024-k-3-fef | WFZY Various USB 0226.23 UTC 2 JUN 2024 (K3FEF).mp3 | WFZY Fuzzy Radio various freq USB 0226 UTC 2 JUN 2024
-- wi-2-xlq-486v-am-0356.56-utc-25-dec-2023-kt-4-rs | WI2XLQ 486v AM 0356.56 UTC 25 DEC 2023 (KT4RS).mp3 | WI2XLQ 486v AM 0357 UTC 25 DEC 2023
-- witte-tornado-and-lady-1647-am-1903.06-utc-15-jan-2023 | Witte Tornado and Lady 1647 AM 1903.06 UTC 15 JAN 2023.mp3 | Witte Tornado And Lady 1647 AM 1903 UTC 15 JAN 2023
-- wtf-radio-worldwide-1720-am-usb-0204.40-utc-12-feb-2023 | WTF Radio Worldwide 1720 AM & USB 0204.40 UTC 12 FEB 2023.mp3 | WTF Radio Worldwide 1720 AM/USB 0204 UTC 12 FEB 2023
-- xfm-4185-am-2022-12-17-20-05-10 | XFM_SomeVelvetMorning-PrimalScream_2022_12_17_20_01_26.mp3 | XFM_SomeVelvetMorning-PrimalScream_2022_12_17_20_01_26.mp3
-- xfm-4185-am-2022-12-17-20-05-10 | XFM_SomeVelvetMorning_Hazelwood-Sinatra_2022_12_17_19_55_05.mp3 | XFM_SomeVelvetMorning_Hazelwood-Sinatra_2022_12_17_19_55_05.mp3
-- xmas-music-22-dec-2022-0013-0030-utc-6975-sam | Xmas-music_22Dec2022_0013-0030UTC_6975-SAM.mp3 | Xmas-music_22Dec2022_0013-0030UTC_6975-SAM.mp3
-- xmas-music-22-dec-2022-0013-0030-utc-6975-sam | Xmas-music_22Dec2022_0110UTC_6975-SAM.mp3 | Xmas-music_22Dec2022_0110UTC_6975-SAM.mp3
-- yeah-man-radio-2022-12-17 | YEAH MAN RADIO 2022-12-17.mp3 | YEAH MAN RADIO shortwave pirate 2022 12 17
 
 ## Not used: off the pirate band (212)
 

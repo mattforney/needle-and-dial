@@ -401,6 +401,10 @@ def main(no_screen=False):
         if NUM.search(text) and not re.search(r'radio', st, re.I):
             add_fill('num', ident, f, raw if raw != 'Unidentified' else 'Unidentified numbers station', heard(a)); continue
         sw = a.get('khz') and SW[0] <= a['khz'] <= SW[1]
+        if not sw and re.search(r'(?i)\bmw\b|medium ?wave', ' '.join([text, st])):
+            # heard on medium wave, though filed with the shortwave pirates (Sealord's Greek MW pirates; found by
+            # tools/test_builders.py, 3 Dec): AM pirates wait for a station of their own
+            report['not shortwave'].append((ident, f['name'], name[:70])); continue
         if how == 'check':
             if not sw: report['not shortwave'].append((ident, f['name'], name[:70])); continue
             if not (PIRATE_BAND[0] <= a['khz'] < PIRATE_BAND[1] or st.lower() in pirate_names or 'pirate' in text.lower()):

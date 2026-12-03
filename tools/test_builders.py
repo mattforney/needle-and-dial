@@ -1,0 +1,95 @@
+"""Tests for the code that decides what airs (audit T1, 2 Dec 2026): python3 tools/test_builders.py
+
+1. Each catalog builder, run in a scratch folder from its committed inputs, makes its committed output again, byte for
+   byte: 6925's library, the Jukebox's, Mission Control's catalog and the Christmas picks. A change to a builder's
+   parsing or rules then shows in this test until its catalog is built again and committed, so every change to what
+   airs is a change someone reviews. The builders screened with a private list run without it (--no-screen), from
+   the holds they recorded (held.json), as CI has no list.
+2. 6925's name parser (research/numbers/airchecks.py) reads real recording names as a listener would
+   (tools/fixtures/aircheck-names.json, read by hand).
+3. 6925's rules hold in its catalog: shortwave only (2.3 to 30 MHz), so none of the medium-wave and FM pirates, the
+   licensed college station or the AM and FM airchecks found among its sources on 1 and 2 Dec.
+"""
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'research' / 'numbers'))
+from airchecks import parse  # noqa: E402
+
+fails = []
+
+
+def check(cond, what):
+    if not cond:
+        fails.append(what)
+        print('FAIL', what)
+
+
+# 1. Rebuilds: the builder, its arguments, what it reads (copied as they are), what it writes (each must come out as
+# committed). Outputs are removed from the scratch copy first, so a builder that stops writing one fails here.
+BUILDS = [
+    ('research/numbers/curate.py', ['--no-screen'], ['research/numbers', 'catalog/measurements.json'],
+     ['catalog/numbers.json', 'research/numbers/held.json', 'research/numbers/curate.md']),
+    ('research/jukebox/catalog.py', ['--no-screen'], ['research/jukebox', 'catalog/measurements.json'],
+     ['catalog/jukebox.json', 'research/jukebox/held.json']),
+    ('research/mission/make_catalog.py', [], ['research/mission'], ['catalog/mission.json']),
+    ('research/christmas/curate.py', [], ['research/christmas'], ['research/christmas/picks.json']),
+]
+# What a build without the list says about it differs from what a screened one says: the line that says so is left
+# out of the comparison.
+SCREEN_LINE = re.compile(r'^(Screened:|\*\*Not screened\*\*).*\n', re.M)
+INPUT_TOO = {'research/numbers/held.json', 'research/jukebox/held.json'}  # read, then written back
+for script, args, reads, writes in BUILDS:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = pathlib.Path(tmp)
+        for r in reads:
+            src, dst = ROOT / r, tmp / r
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            (shutil.copytree(src, dst, ignore=shutil.ignore_patterns('__pycache__')) if src.is_dir() else shutil.copy2(src, dst))
+        for w in writes:
+            if w not in INPUT_TOO and (tmp / w).exists():
+                (tmp / w).unlink()
+        (tmp / 'catalog').mkdir(exist_ok=True)
+        env = dict(os.environ, ND_SCREEN=str(tmp / 'no-list.txt'), ND_JUKEBOX_SCREEN=str(tmp / 'no-list.txt'))
+        run = subprocess.run([sys.executable, '-I', str(tmp / script), *args], cwd=tmp, env=env, capture_output=True, text=True, timeout=600)
+        if run.returncode:
+            check(False, f'{script} stopped: {(run.stderr or run.stdout).strip()[-300:]}')
+            continue
+        for w in writes:
+            got = (tmp / w).read_text(encoding='utf-8') if (tmp / w).exists() else None
+            want = (ROOT / w).read_text(encoding='utf-8')
+            if w.endswith('.md'):
+                got, want = (SCREEN_LINE.sub('', got) if got else got), SCREEN_LINE.sub('', want)
+            check(got == want, f'{script} makes {w} other than committed: build it again and look at the difference')
+        print(f'{script}: {", ".join(writes)} as committed')
+
+# 2. 6925's name parser, case by case.
+cases = json.loads((ROOT / 'tools' / 'fixtures' / 'aircheck-names.json').read_text(encoding='utf-8'))['cases']
+for c in cases:
+    want = {k: v for k, v in c.items() if k != 'name'}
+    got = parse(c['name'])
+    check(got == want, f'airchecks.parse({c["name"]!r}) gives {got}, not {want}')
+print(f'airchecks.parse: {len(cases)} names')
+
+# 3. 6925's rules, in its catalog.
+cat = json.loads((ROOT / 'catalog' / 'numbers.json').read_text(encoding='utf-8'))
+shows = [(p['g'], p['i'], *e.split('|')[:4]) for p in cat['p'] + cat.get('h', []) for e in p['e']]
+for g, i, f, secs, st, line in shows:
+    m = re.search(r'(?<![\d.])(\d+(?:\.\d+)?) kHz', line)
+    if m:
+        check(2300 <= float(m.group(1)) <= 30000, f'6925: {i}/{f} was heard on {m.group(1)} kHz, off shortwave')
+    text = ' '.join([i, f, st, line])
+    check(not re.search(r'(?i)\bmw\b|medium ?wave', text), f'6925: {i}/{f} ({st}) was heard on medium wave')
+    check(not re.search(r'(?i)\b(wkov|wsex|wsqt|wesu)\b|^wonderland|pirate.s cove', st), f'6925: {st} ({i}) is an AM or FM pirate, or a licensed station')
+    check(not re.search(r'(?i)wkov|wsex|wsqt|wonderland', i), f'6925: {i} is one of the AM or FM pirates or the licensed station left out on 1 Dec')
+print(f'6925: {len(shows)} shows checked against its rules')
+
+print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
+sys.exit(1 if fails else 0)
