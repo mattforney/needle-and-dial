@@ -704,8 +704,11 @@ async function annPlay(browser, fail, qs, kind = 'imaging', attempt = 1) {
   }
   await until(page, n2.start + 4);
   const r = playingUrl(url(n2.seg))(await players(page));
-  if (r !== true) problems.push('after the break: ' + r);
   const log = await page.evaluate(() => window.SKY.log());
+  // The check's stand-in for archive.org can itself stall under load (CI, 3 Dec: the record after the break asked
+  // for, then "network stalled" for 3 s): that shows nothing about the page, so the check runs again, once.
+  if (r !== true && attempt < 2 && new RegExp(`→ ${S.call} music “${n2.seg.t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}”[^\\n]*\\n[^\\n]*buffering\\n[^\\n]*network stalled`).test(log)) { await t.ctx.close(); return annPlay(browser, fail, qs, kind, attempt + 1); }
+  if (r !== true) problems.push('after the break: ' + r);
   const line = new RegExp(`→ ${S.call} ${kind} at 0 of ${n1.seg.d} s: (.*)`).exec(log);
   if (!fail && (!line || line[1] !== pick.id + (chime ? ' and the chime' : ''))) problems.push(`the break should be ${pick.id}${chime ? ' and the chime' : ''}: ${line ? line[0] : 'no line for it'}`);
   if (fail && !(new RegExp(`couldn't ready ${S.call} ${pick.id} for its break: HTTP 404`).test(log) && new RegExp(`→ ${S.call} ${kind}: the chime instead`).test(log))) problems.push("a recording that won't load should leave the chime: " + (line ? line[0] : 'no line for the break'));
