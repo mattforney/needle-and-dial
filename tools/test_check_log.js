@@ -53,6 +53,19 @@ const lineAfter = (ev, e, re) => ev.filter((x) => x.t > e.t && re.test(x.msg)).s
   expect('Safari log: what each late finish led to', r.timing && r.timing.ok && /Late finishes\s+3 records finished past their slot, by up to 2\.9 s; after 2, the next record started behind too \(up to 3\.0 s\); after 1, a station break caught up/.test(r.report), r);
   expect('Safari log: the margin to the 4 s cut', /furthest 3\.3 s behind the schedule, at 11:35:54 .*; a record is cut once it runs 4 s past its slot/.test(r.report), r);
 }
+// The real thing: a friend's iPhone, 2 Dec, the live site playing the 7 Dec week with ?days=6. Mission
+// Control locked through its hour break (the legal ID between the Quindar tones, then the commentary from
+// where it stopped); after a reload, the Jukebox locked for a quarter hour through five records and its
+// noon legal ID, which had no room for the chime. No stops; too short for Gate B's two hours.
+{
+  const text = fs.readFileSync(path.join(__dirname, 'fixtures', 'iphone-kapo-jukebox.log'), 'utf8');
+  const r = check(text, { all: true });
+  expect('iPhone breaks log: device', /build d246e5a · iPhone, Safari/.test(r.report), r);
+  expect('iPhone breaks log: no stops, every change started', /Stops\s+none/.test(r.report) && /Program changes\s+7, all started/.test(r.report), r);
+  expect('iPhone breaks log: the Quindar ID and the Jukebox ID', r.breaks && r.breaks.ok && /Station breaks\s+2 \(2 legal IDs; all while locked\): 1 the recording and the chime, 1 the recording alone \(no room for the chime\)$/m.test(r.report), r);
+  expect('iPhone breaks log: record timing', r.timing && r.timing.ok, r);
+  expect('iPhone breaks log: short of Gate B only on time', !r.ok && /short of 2 h/.test(r.report) && check(text, { hours: 0.25 }).ok, r);
+}
 // A clean two hours.
 {
   const r = check(synth());

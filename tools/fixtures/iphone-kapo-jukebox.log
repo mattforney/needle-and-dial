@@ -1,0 +1,131 @@
+Needle & Dial d246e5a 2026-12-02 09:51Z
+Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+10:57:23.308 audio direct, with keep-alive
+10:57:24.404 → silence (power on)
+10:57:24.448 power on
+10:57:24.510 audio engine running
+10:57:24.650 still here: silence at 0.0 s, playing, ready 0, keep-alive on, engine running, ticks 1/0
+10:57:24.866 playing silence
+10:57:24.866 tuned to KTPA 101.9 FM
+10:57:24.868 → KTPA prog “Wheel > I Still Haven't Found What I'm Looking For > Wheel” at 27 of 965 s, aiming 2.9 s ahead, -2.3 dB
+10:57:24.987 buffering
+10:57:28.143 network stalled
+10:57:28.805 playing media after 3.9 s, 1.0 s behind the schedule
+10:57:35.121 off station
+10:57:54.653 still here: media at 53.6 s, 3.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 144/0
+10:58:05.151 tuned to WGPN 1340 AM
+10:58:05.152 → WGPN music “My Bird of Paradise Medley” at 172 of 287 s, aiming 3.8 s ahead, from 0.6 s
+10:58:05.256 buffering
+10:58:08.425 network stalled
+10:58:08.742 playing media after 3.6 s, 0.2 s ahead of the schedule
+10:58:12.290 off station
+10:58:19.851 tuned to KAPO 1200 AM
+10:58:19.852 → KAPO prog “In lunar orbit” at 3600 of 3810 s, aiming 3.6 s ahead, from 1678.3 s, -4.3 dB
+10:58:19.940 buffering
+10:58:22.463 playing media after 2.6 s, 1.0 s ahead of the schedule
+10:58:24.681 still here: media at 5282.3 s, 0.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 287/0
+10:58:32.260 [bg] page hidden
+10:58:54.788 [bg] still here: media at 5312.5 s, 0.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 346/67
+10:59:25.011 [bg] still here: media at 5342.7 s, 0.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 376/180
+10:59:55.246 [bg] still here: media at 5372.9 s, 0.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 406/272
+11:00:21.776 [bg] network stalled
+11:00:25.278 [bg] still here: media at 5402.9 s, 0.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 436/379
+11:00:55.432 [bg] still here: media at 5433.1 s, 0.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 466/471
+11:01:25.492 [bg] still here: media at 5463.2 s, 0.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 497/588
+11:01:50.057 [bg] letting it finish: 0.6 s to go, past its slot
+11:01:50.677 [bg] → KAPO id at 1 of 10 s: legal-1 between the Quindar tones
+11:01:50.827 [bg] playing id
+11:01:55.830 [bg] still here: id at 4.9 s, playing, ready 4, keep-alive on, engine running, ticks 527/680
+11:02:00.035 [bg] → KAPO prog “In lunar orbit” at 0 of 2570 s, from 5488.3 s, -4.3 dB
+11:02:00.089 [bg] buffering
+11:02:02.936 [bg] playing media from 5488.3 s (start point 5488.3 s), 0.9 s behind the schedule
+11:02:09.219 [bg] network stalled
+11:02:25.946 [bg] still here: media at 5511.2 s, 1.0 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 557/793
+11:02:56.069 [bg] still here: media at 5541.3 s, 1.0 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 587/889
+11:03:26.237 [bg] still here: media at 5571.5 s, 1.0 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 617/1002
+11:03:56.451 [bg] still here: media at 5601.7 s, 1.0 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 647/1111
+11:04:26.456 [bg] still here: media at 5631.7 s, 1.0 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 677/1215
+11:04:43.356 [bg] network stalled
+11:04:56.473 [bg] still here: media at 5661.8 s, 1.0 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 707/1330
+11:05:23.760 [bg] power off
+11:05:24.650 [bg] audio engine suspended
+11:05:24.654 [bg] audio engine interrupted
+11:05:29.000 [bg] audio engine suspended
+11:05:29.002 page visible
+11:05:34.288 [bg] page hidden
+11:48:31.991 page loaded · build d246e5a 2026-12-02 09:51Z · Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+11:48:31.991 clock: 6 days on, for testing: the radio plays that day's schedule
+11:48:31.991 schedule: this week has a 2 s load gap before each recording, 12 s station breaks
+11:48:32.013 clock: device ahead of the server by 0.4 s (round trip 181 ms)
+11:48:32.517 the Jukebox's records for the week of 2026-12-07: 798, 1900–03
+11:48:32.518 6925 is on the dial
+11:48:32.518 KAPO is on the dial
+11:48:32.518 WJBX is on the dial
+11:49:35.696 audio direct, with keep-alive
+11:49:35.793 → silence (power on)
+11:49:35.812 power on
+11:49:35.881 audio engine running
+11:49:36.013 still here: silence at 0.0 s, playing, ready 0, keep-alive on, engine running, ticks 1/0
+11:49:36.179 playing silence
+11:49:36.214 tuned to WJBX 1170 AM
+11:49:36.216 → WJBX music “Air du tambour major” at 179 of 238 s, aiming 3.6 s ahead, +1.9 dB
+11:49:36.288 buffering
+11:49:39.439 network stalled
+11:49:41.811 playing media after 5.6 s, 0.1 s behind the schedule
+11:49:49.382 [bg] page hidden
+11:50:06.152 [bg] still here: media at 207.2 s, 2.0 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 81/52
+11:50:35.239 [bg] letting it finish: 1.3 s to go, past its slot
+11:50:36.244 [bg] still here: media at 237.2 s, 2.0 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 111/148
+11:50:36.526 [bg] → WJBX music “An Arkansaw huskin' bee” at 0 of 156 s, -1.1 dB
+11:50:36.577 [bg] buffering
+11:50:38.606 [bg] playing media from 0.0 s (start point 0.0 s), 1.6 s behind the schedule
+11:51:06.330 [bg] still here: media at 27.5 s, 1.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 142/241
+11:51:36.575 [bg] still here: media at 57.7 s, 1.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 172/347
+11:52:06.637 [bg] still here: media at 87.8 s, 1.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 202/438
+11:52:36.829 [bg] still here: media at 117.9 s, 1.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 232/549
+11:53:06.973 [bg] still here: media at 148.1 s, 1.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 262/640
+11:53:13.094 [bg] letting it finish: 1.7 s to go, past its slot
+11:53:14.851 [bg] → WJBX music “My dreams” at 0 of 202 s, -4.1 dB
+11:53:14.878 [bg] buffering
+11:53:16.873 [bg] playing media from 0.0 s (start point 0.0 s), 1.9 s behind the schedule
+11:53:37.193 [bg] still here: media at 20.1 s, 2.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 292/732
+11:54:07.310 [bg] still here: media at 50.2 s, 2.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 322/835
+11:54:37.330 [bg] still here: media at 80.2 s, 2.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 353/933
+11:55:07.332 [bg] still here: media at 110.2 s, 2.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 383/1045
+11:55:37.337 [bg] still here: media at 140.2 s, 2.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 413/1148
+11:56:07.544 [bg] still here: media at 170.4 s, 2.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 443/1264
+11:56:37.162 [bg] letting it finish: 1.4 s to go, past its slot
+11:56:37.664 [bg] still here: media at 200.6 s, 2.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 473/1368
+11:56:38.612 [bg] file ended in the gap before the next item
+11:56:38.612 [bg] → silence
+11:56:38.699 [bg] playing silence
+11:56:38.764 [bg] → WJBX music “Annie Laurie” at 0 of 200 s, +4.8 dB
+11:56:38.804 [bg] buffering
+11:56:40.597 [bg] playing media from 0.0 s (start point 0.0 s), 1.6 s behind the schedule
+11:57:07.906 [bg] still here: media at 27.1 s, 1.8 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 503/1474
+11:57:38.088 [bg] still here: media at 57.3 s, 1.8 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 533/1585
+11:58:08.123 [bg] still here: media at 87.3 s, 1.8 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 563/1686
+11:58:38.275 [bg] still here: media at 117.4 s, 1.8 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 593/1795
+11:59:08.332 [bg] still here: media at 147.5 s, 1.8 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 624/1896
+11:59:38.608 [bg] still here: media at 177.8 s, 1.8 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 654/2003
+11:59:59.206 [bg] letting it finish: 1.5 s to go, past its slot
+12:00:00.714 [bg] → WJBX id at 1 of 10 s: legal-3
+12:00:00.846 [bg] playing id
+12:00:08.623 [bg] still here: id at 7.7 s, playing, ready 4, keep-alive on, engine running, ticks 684/2102
+12:00:10.129 [bg] → WJBX music “The village choir” at 0 of 133 s
+12:00:10.178 [bg] buffering
+12:00:13.059 [bg] playing media from 0.0 s (start point 0.0 s), 1.1 s behind the schedule
+12:00:38.630 [bg] still here: media at 25.5 s, 1.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 714/2200
+12:01:08.811 [bg] still here: media at 55.7 s, 1.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 744/2303
+12:01:38.943 [bg] still here: media at 85.8 s, 1.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 774/2399
+12:02:09.075 [bg] still here: media at 116.0 s, 1.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 804/2506
+12:02:25.171 [bg] letting it finish: 0.1 s to go, past its slot
+12:02:25.332 [bg] → WJBX music “I'm the man that makes the money in the mint” at 0 of 168 s, -5.7 dB
+12:02:25.387 [bg] buffering
+12:02:26.878 [bg] playing media from 0.0 s (start point 0.0 s), 0.1 s ahead of the schedule
+12:02:39.175 [bg] still here: media at 11.9 s, 0.3 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 834/2598
+12:03:09.306 [bg] still here: media at 42.0 s, 0.3 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 864/2699
+12:03:39.331 [bg] still here: media at 72.0 s, 0.3 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 895/2795
+12:04:09.340 [bg] still here: media at 102.0 s, 0.3 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 925/2900
+12:04:39.566 [bg] still here: media at 132.3 s, 0.3 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 955/2998
+12:04:55.970 page visible
