@@ -1,0 +1,292 @@
+{
+ "made": "2026-12-03",
+ "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence.",
+ "counts": {
+  "cc0": 8,
+  "creative commons": 59,
+  "items": 1551,
+  "no licence stated": 517,
+  "other licence": 19,
+  "public domain mark": 948
+ },
+ "licences": {
+  "by-nc-nd/2.0": [
+   "CC BY-NC-ND 2.0",
+   "https://creativecommons.org/licenses/by-nc-nd/2.0/"
+  ],
+  "by-nc-nd/2.5": [
+   "CC BY-NC-ND 2.5",
+   "https://creativecommons.org/licenses/by-nc-nd/2.5/"
+  ],
+  "by-nc-nd/3.0": [
+   "CC BY-NC-ND 3.0",
+   "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+  ],
+  "by-nc-nd/3.0/us": [
+   "CC BY-NC-ND 3.0 US",
+   "https://creativecommons.org/licenses/by-nc-nd/3.0/us/"
+  ],
+  "by-nc-nd/4.0": [
+   "CC BY-NC-ND 4.0",
+   "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  ],
+  "by-nc-sa/2.0/fr": [
+   "CC BY-NC-SA 2.0 FR",
+   "https://creativecommons.org/licenses/by-nc-sa/2.0/fr/"
+  ],
+  "by-nc-sa/3.0": [
+   "CC BY-NC-SA 3.0",
+   "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+  ],
+  "by-nc-sa/4.0": [
+   "CC BY-NC-SA 4.0",
+   "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  ],
+  "by-nc/3.0": [
+   "CC BY-NC 3.0",
+   "https://creativecommons.org/licenses/by-nc/3.0/"
+  ],
+  "by-nd/4.0": [
+   "CC BY-ND 4.0",
+   "https://creativecommons.org/licenses/by-nd/4.0/"
+  ],
+  "by-sa/4.0": [
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "by/3.0": [
+   "CC BY 3.0",
+   "https://creativecommons.org/licenses/by/3.0/"
+  ]
+ },
+ "items": {
+  "001netlabel-jazz-01-recorcholis": [
+   "by-nc-nd/3.0",
+   "Claudio Perez P. 001 Records Netlabel"
+  ],
+  "14march1995radio-azteca": [
+   "by-nd/4.0"
+  ],
+  "2002-10-12SpanishNumbersStation5880Khz0521Utc": [
+   "by-nc/3.0",
+   "WA4CZD"
+  ],
+  "BuzzerMorse6102010": [
+   "by/3.0"
+  ],
+  "DWK031": [
+   "by-nc-nd/3.0",
+   "Aydio"
+  ],
+  "DWK123": [
+   "by-nc-nd/3.0",
+   "ProleteR"
+  ],
+  "DWK149": [
+   "by-nc-nd/3.0",
+   "Boogie Belgique"
+  ],
+  "EnglishManShortwaveNumbersStation27May2012": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
+  "HILIV003": [
+   "by-nc-nd/3.0",
+   "mccandless"
+  ],
+  "HM0111.530033MHz": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
+  "MDZhB": [
+   "by-nc-sa/3.0",
+   "Knedlíček O'Reilly"
+  ],
+  "NS050": [
+   "by-nc-sa/4.0",
+   "No-Source Netlabel"
+  ],
+  "NumbersStation--6949Khz": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
+  "OTRR_Box_13_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Broadway_Is_My_Beat_Singles": [
+   "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Crime_Classics_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Dimension_X_Singles": [
+   "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Escape_Singles": [
+   "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Fort_Laramie_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Frontier_Town_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Gunsmoke_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Have_Gun_Singles": [
+   "by-sa/4.0"
+  ],
+  "OTRR_Inner_Sanctum_Mysteries_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Let_George_Do_It_Singles": [
+   "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Mysterious_Traveler_Singles": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Planet_Man_Ver2_Singles": [
+   "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Richard_Diamond_Private_Detective_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Space_Patrol_Singles": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_The_Six_Shooter_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Whistler_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_X_Minus_One_Singles": [
+   "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_YoursTrulyJohnnyDollar_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "Otrr_The_Great_Gildersleeve_Singles": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "PoodleplayArkestra-TheoryOfColour": [
+   "by-nc-nd/3.0",
+   "Poodleplay Arkestra"
+  ],
+  "RadioCasablanca6.939MHz10OCT13230": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
+  "RadioCasablanca6940kHz17April150000Z": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
+  "RadioRoninShortwave22Sep2012": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
+  "Vkrsnl037CandlegravityAMomentForMyself": [
+   "by-nc-nd/3.0",
+   "Candlegravity"
+  ],
+  "Vkrsnl038MirandaShvangiradzeTalkToMeEp": [
+   "by-nc-nd/3.0",
+   "Miranda Shvangiradze"
+  ],
+  "badpanda009": [
+   "by-nc-sa/3.0",
+   "The Underscore Orkestra"
+  ],
+  "badpanda018": [
+   "by-nc-sa/3.0",
+   "Riding Alone For Thousands Of Miles"
+  ],
+  "badpanda049": [
+   "by-nc-sa/3.0",
+   "Dumbo Gets Mad"
+  ],
+  "badpanda074": [
+   "by-nc-sa/3.0",
+   "Ben Mason"
+  ],
+  "e0720231": [
+   "by-nc-sa/4.0",
+   "Aaron C."
+  ],
+  "e25_9450_1315_1320_20110428": [
+   "by-sa/4.0",
+   "Sven Freitag"
+  ],
+  "e25_9450_1316_1319_20110618": [
+   "by-sa/4.0",
+   "Sven Freitag"
+  ],
+  "eda-15125": [
+   "by-nc-sa/3.0",
+   "Nebe-Quartett"
+  ],
+  "foot149": [
+   "by-nc-sa/3.0",
+   "Edmar Travassos"
+  ],
+  "kirktrummelpiratearchivev1": [
+   "by-nd/4.0"
+  ],
+  "kracker-radio": [
+   "by-nd/4.0"
+  ],
+  "kzz002": [
+   "by-nc-sa/2.0/fr",
+   "Echo Lali"
+  ],
+  "mtk140": [
+   "by-nc-nd/2.0",
+   "ST"
+  ],
+  "naspv2": [
+   "by-nd/4.0"
+  ],
+  "naspv3": [
+   "by-nd/4.0"
+  ],
+  "s-11a-cherta-6433khz-13-nov-2013-1020-utc": [
+   "by-sa/4.0",
+   "Paul Teague"
+  ],
+  "shortwave-numbers-stations": [
+   "by-nc-sa/4.0"
+  ],
+  "stqk011": [
+   "by-nc-sa/3.0",
+   "Zero Call"
+  ],
+  "the-captains-bags": [
+   "by-nd/4.0",
+   "Captain Ganja"
+  ]
+ }
+}
