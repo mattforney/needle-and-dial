@@ -32,6 +32,8 @@ jobs:
         run: python3 tools/test_snapshot.py
       - name: The catalog builders' slur screens fail closed
         run: python3 tools/test_screens.py
+      - name: No e-mail address in the repository
+        run: python3 tools/test_privacy.py
       - name: The catalog builders make what is committed, and 6925's rules hold
         run: python3 tools/test_builders.py
         # On the weekly check's run this doesn't hold back the publish: a file measured for the first time, or

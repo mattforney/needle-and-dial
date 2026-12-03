@@ -35,6 +35,7 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 | `requirements/` | The Python packages GitHub's runners install, each `.txt` a lock compiled from its `.in` with every file pinned by hash |
 | `tools/hashcheck.py` | Prints a size and hash for each station catalog |
 | `research/ia-survey/` | The survey of Internet Archive audio that future stations draw on |
+| `research/scrub.py` | Takes e-mail addresses out of the Archive metadata the research scripts save: an uploader becomes a hash of the address, any other address `[address]` (audit S2). The surveys call it; run it on a file to scrub one already saved |
 | `research/numbers/` | 6925's library: `survey.py` and `details.py` (what the Archive holds of numbers stations, shortwave pirates and the 1960s offshore stations, run on GitHub's servers), `airchecks.py` (the station, frequency, mode and time in a recording's name) `stations.json` (each station's name and the spellings listeners give it, and the pairs of names kept apart) and `curate.py`, which writes `catalog/numbers.json` and `curate.md`, the list for review: what's in, what's held and what Matt has cleared (`held.json`), and why the rest was left out. Its slur screen reads a private term list kept outside the repository (`~/screen/6925.txt`, or `ND_SCREEN`); without one it stops, unless run with `--no-screen`, and `curate.md` says whether it was screened |
 
 ## Build and test
@@ -55,6 +56,7 @@ node tools/test_report_form.js    # the Report link's issue form
 node tools/test_playback.js  # playback checks in headless Chrome (set CHROME_PATH if Chrome is elsewhere)
 node tools/gate_c.js         # Gate C: keyboard, screen reader and axe-core checks in headless Chrome
 python3 tools/test_screens.py     # the catalog builders stop when their private slur screen is missing
+python3 tools/test_privacy.py     # no e-mail address in the repository (research/scrub.py replaces any)
 python3 tools/test_builders.py    # the catalog builders make what is committed; 6925's name parser, its rules, one name a station, no show twice
 python3 tools/test_site_check.py  # the live-site check, against saved pages
 python3 tools/site_check.py       # is next week's schedule on the live site?

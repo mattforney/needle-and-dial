@@ -104,16 +104,16 @@ Wonderland 4 · Blue Ocean Radio 6925 USB 2 · EXD 2 · A-Log on the Airwaves 2 
 
 ## The Conet Project
 
-### NumberStationRecording-TheConetProject: Number Station Recording by The Conet Project (no licence; uploader longlivethenewsound@gmail.com; 1 MP3s)
+### NumberStationRecording-TheConetProject: Number Station Recording by The Conet Project (no licence; uploader sha256:cafc8ce1d65f; 1 MP3s)
 Description: Artist : The Conet Project Shortwave number station recording part of Irdial-Disc The Conet Project and uploaded to the Internet Archive in 2003 For more about the artist: https://archive.org/details/ird059/tcp_d3_27_2_letter_vo_irdial.mp3
 
 - 7-tcp_d3_27_2_letter_vo_irdial.mp3 | tcp d3 27 2 letter vo irdial | 129 s
 
-### The-Conet-Project: The Conet Project (https://creativecommons.org/publicdomain/zero/1.0/; uploader flamedina8987@gmail.com; 176 MP3s)
+### The-Conet-Project: The Conet Project (https://creativecommons.org/publicdomain/zero/1.0/; uploader sha256:a261445cfbd1; 176 MP3s)
 Description: The Conet Project - The Conet Project a collection of ~179 recordings of Shortwave Number Stations between 1992 and 2008 This album is most known for its usage in the 2022 horror game Signalis I've uploaded the 2013 15th Anniversary edition which on top of the 4 discs that were released in the 1997 release includes an extra 5th disc and a booklet along with the cover art I tried finding the release date for the original album and the closest i got what the fourth quarter of 1997
 
 
-### The_Conet_Project-1681: The Conet Project (no licence; uploader jake@archive.org; 20 MP3s)
+### The_Conet_Project-1681: The Conet Project (no licence; uploader sha256:11feec607ded; 20 MP3s)
 Description: Now you will be able to hear this unique and extraordinary phenomenon for yourself, as Irdial-Discs releases THE CONET PROJECT: the first comprehensive collection of Numbers Stations recordings released to the public. This Quadruple CD is an important historical reference work for research into this hitherto unreported and unknown field of espionage. The CDs contain 150 recordings spanning the last twenty years; taken from the private archives of dedicated shortwave radio listeners from around the world.
 
 - The_Conet_Project_-_02_-_counting_cia.mp3 | counting cia | 213 s
@@ -137,11 +137,11 @@ Description: Now you will be able to hear this unique and extraordinary phenomen
 - The_Conet_Project_-_21_-_2_letter_el.mp3 | 2 letter el | 69 s
 - The_Conet_Project_-_22_-_5_dashes.mp3 | 5 dashes | 100 s
 
-### conetwave-wkxj7r: Conetwave (no licence; uploader isao2kjf@protonmail.com; 3 MP3s)
+### conetwave-wkxj7r: Conetwave (no licence; uploader sha256:b9cb5200a95f; 3 MP3s)
 Description: 
 
 
-### ird059: The Conet Project - Recordings of Shortwave Numbers Stations [ird059] (no licence; uploader h0l@mono211.com; 150 MP3s)
+### ird059: The Conet Project - Recordings of Shortwave Numbers Stations [ird059] (no licence; uploader sha256:8aacf451a3d3; 150 MP3s)
 Description: For more than 30 years the Shortwave radio spectrum has been used by the worlds intelligence agencies to transmit secret messages. These messages are transmitted by hundreds of Numbers Stations. Shortwave Numbers Stations are a perfect method of anonymous, one way communication. Spies located anywhere in the world can be communicated to by their masters via small, locally available, and unmodified Shortwave receivers. The encryption system used by Numbers Stations, known as a one time pad is unbreakable. Combine this with the fact that it is almost impossible to track down the message recipien
 
 - tcp_d1_01_the_swedish_rhapsody_irdial.mp3 | tcp d1 1 the swedish rhapsody irdial | 257 s
@@ -295,15 +295,15 @@ Description: For more than 30 years the Shortwave radio spectrum has been used b
 - tcp_d4_42_m3a_irdial.mp3 | tcp d4 42 m3a irdial | 22 s
 - tcp_d4_43_m3b_irdial.mp3 | tcp d4 43 m3b irdial | 50 s
 
-### spez017-conetwave-pynlxd: SPEZ017 - Conetwave (no licence; uploader isao2kjf@protonmail.com; 3 MP3s)
+### spez017-conetwave-pynlxd: SPEZ017 - Conetwave (no licence; uploader sha256:b9cb5200a95f; 3 MP3s)
 Description: 
 
 
-### spez017-conetwave-wj9ljv: SPEZ017 - Conetwave (no licence; uploader isao2kjf@protonmail.com; 3 MP3s)
+### spez017-conetwave-wj9ljv: SPEZ017 - Conetwave (no licence; uploader sha256:b9cb5200a95f; 3 MP3s)
 Description: 
 
 
-### tcp_d3_16_tyrolean_music_station_irdial_202201: The Conet Project-ird059. Emisoras Numéricas (no licence; uploader pazwathor1@outlook.es; 150 MP3s)
+### tcp_d3_16_tyrolean_music_station_irdial_202201: The Conet Project-ird059. Emisoras Numéricas (no licence; uploader sha256:23e87f390b5e; 150 MP3s)
 Description: Extrañas emisiones en la Onda Corta de la Radio que hasta el dia de hoy no se save quienes son, quieren decir, ni a quien van dirigidas.
 
 - tcp_d1_01_the_swedish_rhapsody_irdial.mp3 | tcp d1 1 the swedish rhapsody irdial | 257 s
@@ -457,8 +457,8 @@ Description: Extrañas emisiones en la Onda Corta de la Radio que hasta el dia d
 - tcp_d4_42_m3a_irdial.mp3 | tcp d4 42 m3a irdial | 22 s
 - tcp_d4_43_m3b_irdial.mp3 | tcp d4 43 m3b irdial | 50 s
 
-### vaibhav-archive-music-the-conet-project: The Conet Project — Vaibhav Music Archive (https://creativecommons.org/licenses/by/4.0/; uploader contectforbusiness@proton.me; 138 MP3s)
-Description: Archived from the Free Music Archive (https://freemusicarchive.org) via its preservation mirror. Every file carries its original license and attribution — full per-track table in ATTRIBUTION.csv. Uploaded by Vaibhav Agarwal (archiver) (the archiver) — nekomeowpurr@proton.me — https://github.com/thisisforlearn/archive. Archived from Free Music Archive (https://freemusicarchive.org) — please check out and support the original artists at their source pages. PLEASE CHECK OUT AND SUPPORT THE ORIGINALS: each track links back to its original artist/album pages (see source links in the attribution tab
+### vaibhav-archive-music-the-conet-project: The Conet Project — Vaibhav Music Archive (https://creativecommons.org/licenses/by/4.0/; uploader sha256:5e23546df84d; 138 MP3s)
+Description: Archived from the Free Music Archive (https://freemusicarchive.org) via its preservation mirror. Every file carries its original license and attribution — full per-track table in ATTRIBUTION.csv. Uploaded by Vaibhav Agarwal (archiver) (the archiver) — [address] — https://github.com/thisisforlearn/archive. Archived from Free Music Archive (https://freemusicarchive.org) — please check out and support the original artists at their source pages. PLEASE CHECK OUT AND SUPPORT THE ORIGINALS: each track links back to its original artist/album pages (see source links in the attribution tab
 
 - 1-10-announcement-female_train-00025-of-00972-93.mp3 |  | 50 s
 - 1-10-announcement_train-00025-of-00972-84.mp3 |  | 63 s

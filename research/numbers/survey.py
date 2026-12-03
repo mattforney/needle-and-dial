@@ -13,10 +13,12 @@ Writes beside itself:
   survey.md       the summary: counts, years, licences, collections, uploaders, the stations named in the pirate
                   titles and the frequencies in them, file lengths, and The Conet Project's tracks
 """
-import gzip, json, os, random, re, statistics, time, urllib.parse, urllib.request
+import gzip, json, os, random, re, statistics, sys, time, urllib.parse, urllib.request
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from scrub import scrub  # noqa: E402
 UA = 'needle-and-dial Numbers & Pirates survey (https://github.com/mattforney/needle-and-dial)'
 TERMS = '"numbers station" OR "numbers stations" OR "number station" OR "conet project" OR "UVB-76" OR "the buzzer"'
 Q = {'numbers': f'mediatype:audio AND (subject:({TERMS}) OR title:({TERMS}) OR description:({TERMS}))',
@@ -28,7 +30,7 @@ def get(url, tries=4):
     for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=90) as r:
-                return json.load(r)
+                return scrub(json.load(r))  # no e-mail address saved (research/scrub.py, audit S2)
         except Exception:
             if k == tries - 1: raise
             time.sleep(3 * (k + 1))
