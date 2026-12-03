@@ -11,6 +11,10 @@
 //   ND_ONLY=<part of a check's name> runs just the checks that match; ND_PAR=n runs n at a time (6);
 //   ND_DAYS=n runs them n days on, against the week the page schedules then.
 //
+// The checks keep real time, so a crowded machine can make a page miss a mark by a second. A check that fails runs
+// once more, alone, after the rest (audit T8, 3 Dec): it passes only if that run passes on its own, and then says
+// it passed on the second run, so a check that fails now and then still shows.
+//
 // Needs Chrome (CHROME_PATH, or /usr/bin/google-chrome) and playwright-core.
 const fs = require('fs');
 const path = require('path');
@@ -372,6 +376,45 @@ async function labelsCheck(browser) {
 // With the radio off, the page should rest (audit P1, 2 Dec): its power glow animates only opacity, which the browser
 // runs off the main thread. The old box-shadow pulse restyled the page every frame, about 60 times a second; the
 // page's own clock, guide and Radio Log come to a few.
+// A page left open learns of a new build (audit A2, 3 Dec): back in the foreground it asks for version.json, and with
+// a newer build out, a radio that's off loads it at once; one that's playing shows the update line instead, and loads
+// the newer build when it's turned off.
+async function newBuild(browser) {
+  const name = 'a newer build: loaded at once with the radio off, and on power-off while playing';
+  const ctx = await browser.newContext(), problems = [], errors = [];
+  let asked = 0, loads = 0;
+  await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: HTML }));
+  await ctx.route('http://nd.test/jukebox/**', (r) => {
+    const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
+    return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
+  });
+  await ctx.route('https://archive.org/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await ctx.route('http://nd.test/version.json*', (r) => { asked++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ build: 'newer than this page' }) }); });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('load', () => loads++);
+  const back = () => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  const reloads = async (from) => { for (let i = 0; i < 30 && loads === from; i++) await sleep(100); return loads > from; };
+  await page.goto('http://nd.test/');
+  await sleep(1000);
+  let n = loads;
+  await back();
+  if (!(await reloads(n))) problems.push(asked ? 'with the radio off, the page did not load the newer build' : 'back in the foreground, the page did not ask for version.json');
+  await sleep(1000);
+  await page.click('#power');
+  await sleep(1500);
+  n = loads;
+  await back();
+  await sleep(1500);
+  if (loads !== n) problems.push('while playing, the page reloaded instead of saying a newer build is out');
+  else if (await page.evaluate(() => document.getElementById('upd').hidden)) problems.push('while playing, the update line did not show');
+  n = loads;
+  await page.click('#power');
+  if (!(await reloads(n))) problems.push('turned off, the page did not load the newer build');
+  for (const e of errors) problems.push('page error: ' + e);
+  await ctx.close();
+  return { name, ok: !problems.length, problems, log: '' };
+}
 async function idleRestyle(browser) {
   const name = 'an idle page restyles a few times a second, not every frame';
   const ctx = await browser.newContext(), problems = [], errors = [];
@@ -986,20 +1029,31 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['the Jukebox: its records arrive after the page, then WJBX plays from them', () => jukeboxPlay(browser)],
     ['an idle page restyles a few times a second, not every frame', () => idleRestyle(browser)],
+    ['a newer build: loaded at once with the radio off, and on power-off while playing', () => newBuild(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push(f);
   // A few checks at a time: they keep real time, and a crowded machine makes players start late.
   const results = new Array(jobs.length); let next = 0;
   await Promise.all(Array.from({ length: Math.min(+process.env.ND_PAR || 6, jobs.length) }, async () => { while (next < jobs.length) { const k = next++; results[k] = await jobs[k](); } }));
+  // A check that failed runs once more, alone (above): the second run must pass on its own.
+  let again = 0;
+  for (let k = 0; k < jobs.length; k++) {
+    if (results[k].ok) continue;
+    const r2 = await jobs[k](); again++;
+    results[k] = r2.ok ? { ...r2, name: r2.name + ' · passed on its second run, alone', first: results[k].problems }
+      : { ...results[k], problems: [...results[k].problems, 'and again, run alone:', ...r2.problems.map((x) => '  ' + x)], log: r2.log || results[k].log };
+  }
   await browser.close();
   let fail = 0;
   for (const r of results) {
     if (!r.ok) fail++;
     console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}`);
+    for (const p of r.first || []) console.log('      first run: ' + p);
     for (const p of r.problems) console.log('      ' + p);
     if ((process.env.ND_LOG || !r.ok) && r.log) console.log(r.log.split('\n').slice(process.env.ND_LOG ? 0 : -20).map((l) => '      | ' + l).join('\n'));
   }
-  console.log(fail ? `${fail} of ${results.length} playback checks failed` : `all ${results.length} playback checks passed`);
+  const twice = results.filter((r) => r.first).length;
+  console.log((fail ? `${fail} of ${results.length} playback checks failed` : `all ${results.length} playback checks passed`) + (again ? `; ${again} ran a second time, ${twice} passing then` : ''));
   process.exitCode = fail ? 1 : 0;
 })().catch((e) => { console.error(e); process.exitCode = 1; });

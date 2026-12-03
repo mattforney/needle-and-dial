@@ -166,7 +166,10 @@ def inline_for(weeks):
     return json.dumps(slim, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-html = tpl.replace('__CATALOG__', inline_for(page)).replace('__BUILD__', build_id())
+BUILD = build_id()
+html = tpl.replace('__CATALOG__', inline_for(page)).replace('__BUILD__', BUILD)
+# Beside the page, its build: an open page asks for it every hour, and loads a newer one (audit A2, 3 Dec)
+(ROOT / 'dist' / 'version.json').write_text(json.dumps({'build': BUILD}) + '\n', encoding='utf-8')
 noindex = lambda h: h.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)  # a preview copy stays out of search results
 (ROOT / 'dist' / 'index.html').write_text(html.replace('__DEBUG__', 'false').replace('__PREVIEW__', 'null'), encoding='utf-8')
 if '--debug' in sys.argv[1:]:

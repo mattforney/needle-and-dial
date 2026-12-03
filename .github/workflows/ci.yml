@@ -51,6 +51,8 @@ jobs:
         run: node tools/test_playback.js
         env:
           CHROME_PATH: /usr/bin/google-chrome
+          # Four pages at a time on the runner's four cores, not six: the checks keep real time (audit T8).
+          ND_PAR: 4
       - name: Keyboard and screen-reader checks (Gate C)
         run: node tools/gate_c.js
         env:

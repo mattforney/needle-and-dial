@@ -10,7 +10,7 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 |---|---|
 | `src/index.template.html` | The whole app in one page: interface, schedule engine and audio |
 | `catalog/` | One JSON file per station, listing the Archive items it plays |
-| `tools/build.py` | Builds `dist/index.html`, with this week's snapshot and any later drafts inlined, plus `dist/catalog.json` (the catalog as it stands) |
+| `tools/build.py` | Builds `dist/index.html`, with this week's snapshot and any later drafts inlined, plus `dist/catalog.json` (the catalog as it stands) and `dist/version.json` (the build, which an open page checks every hour and loads when it's newer) |
 | `tools/test_engine.js` | Audits each week of schedule for every station: no gaps or overlaps, the legal ID at every top of the hour, programs on the minutes their station's clock allows, nothing running through the hour except long-form programs, nothing faded, week boundaries intact |
 | `tools/archive_check.js` | The weekly Archive check: confirms every catalog file still exists, still downloads, hasn't turned stream-only and keeps its length (`tools/test_archive_check.js` tests it offline) |
 | `tools/site_check.py` | Reads the live page and the snapshots on main and says whether next week's schedule is drafted and published (`tools/test_site_check.py` tests it) |
@@ -42,7 +42,7 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 Needs Python 3 and Node 18 or later. The playback test and Gate C also need Google Chrome, and they and the report form check need `npm install` (four dev packages: `playwright-core`, `pngjs`, `yaml` and `axe-core`, which Gate C runs over the page).
 
 ```
-python3 tools/build.py       # writes dist/index.html, dist/catalog.json and the approved announcements and jingles in dist/audio/
+python3 tools/build.py       # writes dist/index.html, dist/catalog.json, dist/version.json and the approved announcements and jingles in dist/audio/
 python3 tools/build.py --preview  # also dist/preview.html: catalog/levels.json as it stands, on every week, with a limiter switch
 node tools/test_engine.js    # schedule checks; exits non-zero if any fail
 node tools/test_archive_check.js  # the Archive check's logic, against a fake archive.org
