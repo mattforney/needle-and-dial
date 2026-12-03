@@ -129,6 +129,22 @@
    "utc": "00:45",
    "date": "2012-07-03",
    "st": "Hello Itasca"
+  },
+  {
+   "name": "NorthwoodsRadio6925Usb2314z-0005z10-31_11-01-13",
+   "st": "Northwoods Radio",
+   "khz": 6925.0,
+   "mode": "USB",
+   "utc": "23:14",
+   "date": "2013-10-31"
+  },
+  {
+   "name": "WTF Radio 6950 USB 2338z-0130z 09-30_10-01-25",
+   "st": "WTF Radio",
+   "khz": 6950.0,
+   "mode": "USB",
+   "utc": "23:38",
+   "date": "2025-09-30"
   }
  ]
 }

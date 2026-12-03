@@ -2,9 +2,9 @@
 
 Screened: every name and title was checked against the private screen list.
 
-## North American pirates, off the air: 3192 recordings, 2650 hours, 1138 Archive items
+## North American pirates, off the air: 3166 recordings, 2630 hours, 1134 Archive items
 
-803 stations. Most: Wolverine Radio 183 · Unidentified pirate 100 · B Side Radio 87 · Radio Free Whatever 70 · Captain Morgan Shortwave 69 · Sycko Radio 62 · WEAK Radio 60 · Thunder Chicken Radio 58 · Radio GA GA 55 · 77LJS 53 · Outhouse Radio 51 · Undercover Radio 50 · Red Mercury Labs 48 · Rave on Radio 40 · Radio Ronin Shortwave 39 · Dead Cat Radio 38 · WDOG 37 · Sternradio 34 · Renegade Radio 33 · Yeah Man Radio 30 · MAC Shortwave 29 · Two Dog Radio 29 · WTF Radio Worldwide 29 · AD149 Radio 27 · XLR8 26 · WTCR 23 · Peepee Vagina Radio 22 · Turtle Head Radio 22 · WHYP 21 · XFM 21 · Northwoods Radio 21 · Mix Radio International 20 · WBNY 18 · Ballsmacker Radio 18 · WAVE Radio 17 · Liquid Radio 16 · Pirate Radio Boston 15 · Channel Z 15 · KAOS 15 · WPOD 15
+710 stations. Most: Wolverine Radio 186 · Unidentified pirate 102 · B Side Radio 87 · Radio Free Whatever 75 · Captain Morgan Shortwave 70 · Sycko Radio 63 · WEAK Radio 61 · Thunder Chicken Radio 58 · Undercover Radio 54 · Radio GA GA 54 · 77LJS 53 · Outhouse Radio 51 · Red Mercury Labs 48 · Radio Ronin Shortwave 40 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 37 · WTF Radio Worldwide 35 · Sternradio 34 · Renegade Radio 33 · Yeah Man Radio 30 · MAC Shortwave 29 · Two Dog Radio 28 · AD149 Radio 27 · XLR8 26 · WHYP 24 · The Crystal Ship 24 · WTCR 23 · Turtle Head Radio 23 · XFM 22 · Peepee Vagina Radio 21 · Northwoods Radio 21 · Captain Ron Shortwave 20 · Mix Radio International 20 · KIPM 19 · WBNY 19 · Channel Z 18 · Ballsmacker Radio 18 · WAVE Radio 17 · WMPR 16
 
 ## Studio tapes (Sealord): 130 recordings, 96 hours, 1 Archive items
 
@@ -760,7 +760,7 @@ Screened: every name and title was checked against the private screen list.
 - Ann Hoffer — 6925 kHz USB · 24 Dec 2012, 22:25 UTC (32 min) `ShortwavePirateRadioCont`
 - Dit Dah Radio — 6925 kHz USB · 24 Dec 2012, 00:18 UTC (61 min) `ShortwavePirateRadioCont`
 - Northwoods Radio — 6925 kHz USB · 24 Dec 2012, 12:00 UTC (98 min) `ShortwavePirateRadioCont`
-- Radio Ronin Shortwave AM USB — 25 Dec 2012, 01:42 UTC (52 min) `ShortwavePirateRadioCont`
+- Radio Ronin Shortwave — 25 Dec 2012, 01:42 UTC (52 min) `ShortwavePirateRadioCont`
 - Rave on Radio — 6925 kHz USB · 24 Dec 2012, 01:27 UTC (81 min) `ShortwavePirateRadioCont`
 - Undercover Radio — 6925 kHz USB · 26 Dec 2012, 01:55 UTC (50 min) `ShortwavePirateRadioCont`
 - Undercover Radio — 6925 kHz USB · 26 Dec 2012, 04:01 UTC (66 min) `ShortwavePirateRadioCont`
@@ -792,7 +792,7 @@ Screened: every name and title was checked against the private screen list.
 - Wolverine Radio — 4015 kHz USB · 25 Dec 2023, 01:02 UTC (46 min) `wolverine-radio-4015-usb-0102.53-utc-25-dec-2023-k-1-vl`
 - WOW then UNID — 6925 kHz AM · 25 Dec 2022, 20:32 UTC (19 min) `wow-and-unid-6925-am-2032-utc-25-dec-2022`
 - Christmas Shortwave Pirate Radio - Ion Radio — 6925 kHz · Dec 2022 (50 min) `xmas-radio-ion-2022-12-16-t-21-38-37-z-6925.00-am`
-- Voice of Laryngitis (relay) — 6925 kHz USB · 22 Dec 2022, 00:55 UTC (22 min) `xmas-voice-of-laryngitis-relay-22-dec-2022-0035-0055-utc-6925usb`
+- Voice of Laryngitis (relay) — Christmas · 6925 kHz USB · 22 Dec 2022, 00:55 UTC (22 min) `xmas-voice-of-laryngitis-relay-22-dec-2022-0035-0055-utc-6925usb`
 - Northwoods Radio — Christmas 06 (38 min) `NorthwoodsRadio`
 - Northwoods Radio — Chrstmas 07 (43 min) `NorthwoodsRadio`
 - Northwoods Radio — Redneck Christmas 05 (53 min) `NorthwoodsRadio`
@@ -829,7 +829,7 @@ Screened: every name and title was checked against the private screen list.
 - Undercover Radio — 6925 kHz USB · 1 Jan 2010, 00:16 UTC (60 min) `ShortwavePirateRadio`
 - Undercover Radio — 6925 kHz USB · 1 Jan 2009, 03:11 UTC (121 min) `ShortwavePirateRadio`
 - Undercover Radio — 6925 kHz USB · 1 Jan 2007, 23:30 UTC (88 min) `ShortwavePirateRadio`
-- Undercover Radio — 6925 kHz USB · 2 Jan 2009 (22 min) `ShortwavePirateRadio`
+- Undercover Radio — Pre-2009 New Year's Show · 6925 kHz USB · 2 Jan 2009 (22 min) `ShortwavePirateRadio`
 - Wolverine Radio — 6930 kHz USB · 1 Jan 2010, 06:37 UTC (45 min) `ShortwavePirateRadio`
 - WTCR — 6925 kHz USB · 1 Jan 2009, 01:55 UTC (30 min) `ShortwavePirateRadio`
 - Crazy Wave Int — 6300 kHz AM · 31 Dec 2011, 22:33 UTC (31 min) `ShortwavePirateRadioCont`
@@ -1577,7 +1577,7 @@ Screened: every name and title was checked against the private screen list.
 - voice-of-korea-9435-am-1503.47-utc-13-oct-2023 | Voice of Korea 9435 AM 1503.47 UTC 13 OCT 2023.mp3 | Voice of Korea
 - wbcq-3265.13-am-0101.14-utc-31-dec-2022 | WBCQ 3265.13 AM 0101.14 UTC 31 DEC 2022.mp3 | WBCQ
 
-## Not used: duplicate (131)
+## Not used: duplicate (157)
 
 - ShortwavePirateRadio | Radiomarlene6925Usb0028z-0053z04-12-10.mp3 | Radio Marlene | 6925 kHz USB · 12 Apr 2010, 00:28 UTC
 - ShortwavePirateRadio | UndercoverRadio6925Usb0411z-0532z10-31-09HalloweenSpecial.mp3 | Undercover Radio | 6925 kHz USB · 31 Oct 2009, 04:11 UTC
@@ -1710,6 +1710,32 @@ Screened: every name and title was checked against the private screen list.
 - 05-john-peel-show-radio-london-11-08-67 | #05 John Peel Show Radio London 11 08 67.mp3 | Radio London | 1967-08-11
 - 06.4-london-final-perfumed-garden-14-08-67-part-4 | #06.4 London Final Perfumed Garden 14 08 67 Part 4.mp3 | Radio London | 1967-08-14
 - 390-27-06-1967-2057-2201-david-sinclair-serenade | 390 - 27-06-1967 - 2057-2201 - David Sinclair - Serenade.mp3 | Radio 390 | 1967-06-27
+- two-dog-radio-6955-usb-0112.40-utc-6-jan-2024-uno | Two Dog Radio 6955 USB 0112.40 UTC 6 JAN 2024 (uno).mp3 | Two Dog Radio | 6955 kHz USB · 6 Jan 2024, 01:12 UTC | the same show as Httparchive.orgdetailsShortwavePirateRadioCont2/Two Dog Radio 6955 USB 0110z-0248z 01-06-24.mp3
+- an-id-radio-6920-usb-0245.19-utc-7-jan-2024-uno | An ID Radio 6920 USB 0245.19 UTC 7 JAN 2024 (uno).mp3 | An ID Radio | 6920 kHz USB · 7 Jan 2024, 02:45 UTC | the same show as an-id-radio-6920-usb-0243-utc-7-jan-2024/An ID Radio 6920 USB 0243 UTC 7 JAN 2024.mp3
+- north-american-shortwave-pirates-v1 | CSIC 2nd Anniv. Show 1992.mp3.mp3 | CSIC | 2nd Anniversary Show · Heard 1992 · North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/CSIC - 2nd Anniv Show 1992.mp3
+- RedMercuryLabs-6.9251Mhz-0157UtcJan272013 | RedMercuryLabs-6.9251MHz-0157UTC-27JAN13.mp3 | Red Mercury Labs | 6925.1 kHz · 27 Jan 2013, 01:57 UTC | the same show as ShortwavePirateRadioCont/RedMercuryLabs6925Usb0158z-0259z01-27-13.mp3
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | WTF Radio International 6925 USB 0014z-0101z 02-14-25.mp3 | WTF Radio Worldwide | 6925 kHz USB · 14 Feb 2025, 00:14 UTC | the same show as Httparchive.orgdetailsShortwavePirateRadioCont2/WTF Radio International 6925 USB 0012z-0101z 02-14-25.mp3
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Bochf6925Usb2341z-0023z08-30_31-13.mp3 | BOCHF | 6925 kHz USB · 30 Aug 2013, 23:41 UTC | the same show as BOCHFpart26.925MHz30Aug132345Z/BOCHFpart2-6.925MHz-30Aug13-2345Z.mp3
+- ShortwavePirateRadioCont | RadioGa-ga6925Usb0013z-0041z02-02-13.mp3 | Radio GA GA | 6925 kHz USB · 2 Feb 2013, 00:13 UTC | the same show as RadioGaga-6.925Mhz-0010utc-02February2013/RadioGaGa-6.925MHz-0010UTC-02Feb13.mp3
+- Httparchive.orgdetailsShortwavePirateRadioCont2 | Bochf6925Usb2311z-2336z08-30-13.mp3 | BOCHF | 6925 kHz USB · 30 Aug 2013, 23:11 UTC | the same show as BOCHF6.925MHz30AUG132315Z/BOCHF-6.925MHz-30AUG13-2315Z.mp3
+- ShortwavePirateRadioCont | PeepeeVaginaRadio6925Usb0229z-0246z04-20-12.mp3 | Peepee Vagina Radio | 6925 kHz USB · 20 Apr 2012, 02:29 UTC | the same show as CanklecatsShortwavePirateRadioCollection/Pee-Pee-Vagina-Radio_6925USB_4-20-12_0230z.mp3
+- Pirate_Radio_Recordings_2007 | WNKR032307.mp3 | WNKR (relay) | 6925 kHz AM · 24 Mar 2007 | the same show as 2007_Off_Air_Pirates_B/WNKR032307.mp3
+- naspv3 | THE JOINT-KNBS-R.FREE EUPHORIA-1995.mp3 | The Joint | Heard 1995 · North American Shortwave Pirates | the same show as the-captains-bags/THE JOINT-KNBS-R.FREE EUPHORIA-1995.mp3
+- naspv2 | NAPRS3RDANNIVSHOW1995.mp3 | NAPRS 3rd Anniv Show | Heard 1995 · North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/NAPRS 3rd Anniv Show - 1995.mp3
+- north-american-shortwave-pirates-v1 | WEED-AllGoodPeopleAreAsleep&Dreaming1993.mp3.mp3 | WEED | Heard 1993 · North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/WEED - All Good People Are Asleep & Dreaming 1993.mp3
+- Pirate_Radio_Recordings_2007 | VCR032407.mp3 | Captain Ron Shortwave | 6925 kHz USB · 24 Mar 2007 | the same show as 2007_Off_Air_Pirates_B/VCR032407.mp3
+- naspv2 | WKND-DEC 1995.mp3 | WKND | Heard 1995 · North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/WKND - Dec 1995.mp3
+- naspv3 | ALTERED STATE SRADIO-LABOR DAY1995.mp3 | Altered States Radio | Heard 1995 · North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Altered States Radio - Labor Day 1995.mp3
+- naspv3 | 6YVOS-VOICE OF SMOKE 1994.mp3 | 6YVOS | Heard 1994 · North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/6YVOS - Voice Of Smoke 1994.mp3
+- north-american-shortwave-pirates-v1 | RadioHalloween1993.mp3.mp3 | Radio Halloween | Heard 1993 · North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Radio Halloween - 1993.mp3
+- north-american-shortwave-pirates-v1 | TangerineRadio-Anti-ReligionShow.mp3.mp3 | Tangerine Radio | North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Tangerine Radio - Anti-Religion Show.mp3
+- naspv2 | CaribbeanSoundSystem.mp3 | Caribbean Sound System | North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Caribbean Sound System.mp3
+- north-american-shortwave-pirates-v1 | Anarchy1-NoamChomsky.mp3.mp3 | Anarchy 1 | North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Anarchy 1 - Noam Chomsky.mp3
+- north-american-shortwave-pirates-v1 | Anarchy1-Rock&Roll.mp3.mp3 | Anarchy 1 | North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Anarchy 1 - Rock & Roll.mp3
+- north-american-shortwave-pirates-v1 | VoiceOfTheDead.mp3.mp3 | Voice of the Dead | North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Voice Of The Dead.mp3
+- north-american-shortwave-pirates-v1 | Anarchy1-Hemp.mp3.mp3 | Anarchy 1 | North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Anarchy 1 - Hemp.mp3
+- OffAirPirateRadioRecordings2007 | SunshineRadio010107.mp3 | Sunshine Radio |  | the same show as Pirate_Radio_Recordings_2007/SunshineRadio010107.mp3
+- 202101170005-6950KHzUSB-pirate | 202101170005-6950KHzUSB-pirate_cleaned.mp3 | Unidentified pirate | 6950 kHz USB | the same show as 202101170005-6950KHzUSB-pirate/202101170005-6950KHzUSB-pirate.mp3
 
 ## Not used: off the pirate band (212)
 

@@ -32,13 +32,14 @@ from collections import Counter, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from airchecks import parse, tidy_station  # noqa: E402
+from airchecks import keep_order, parse, same_show, tidy_station  # noqa: E402
 
 MIN, MAX = 15 * 60, 3 * 3600  # a program
 # Each station under one name (stations.json, audit T2): a show filed under a listener's spelling plays under the
 # station's name, and holds match on that name.
-_ST = json.load(open(os.path.join(HERE, 'stations.json'), encoding='utf-8'))['names']
-STATION = {v: k for k, vs in _ST.items() for v in vs}
+_SJ = json.load(open(os.path.join(HERE, 'stations.json'), encoding='utf-8'))
+STATION = {v: k for k, vs in _SJ['names'].items() for v in vs}
+TITLE = _SJ.get('titles', {})  # a show's title caught up in a spelling: it goes to the line under the station's name
 canon = lambda st: STATION.get(st, st)
 FMIN, FMAX = 8, 600           # a fill
 SW = (2300, 30000)            # kHz
@@ -349,7 +350,9 @@ def main(no_screen=False):
         return False
 
     def add_prog(g, ident, f, st, line, hk=None):
+        title = TITLE.get(st)
         st = canon(st)
+        if title: line = ' · '.join(x for x in [title, line] if x)
         key = (re.sub(r'\W', '', st.lower()), line.split(' · ')[-1])
         if screened(ident, f, st, line): return
         if hold_st.get(st.lower()) or held['files'].get(ident + '/' + f['name']):
@@ -588,6 +591,25 @@ def main(no_screen=False):
     for key in list(fills): fills[key] = [e for e in fills[key] if playable(key[1], e, 'fill')]
     progs = {k: v for k, v in progs.items() if v}
     fills = {k: v for k, v in fills.items() if v}
+
+    # --- The same show twice (3 Dec; airchecks.same_show): one tape in two collections, a cleaned copy beside its
+    # original, or two listeners' recordings of one broadcast. One copy stays: a studio tape, then the station's own
+    # copy, then a listener's, and after that airchecks.keep_order.
+    shows = sorted(({'s': 0, 'o': 1}.get(key[0], 2), keep_order(e), key, e) for d in (progs, hols) for key, es in d.items() for e in es)
+    by_st, by_stem, drop = defaultdict(list), defaultdict(list), set()
+    for *_, key, e in shows:
+        f, st = e.split('|')[0], e.split('|')[2]
+        stem = re.sub(r'[^a-z0-9]', '', re.sub(r'(?:[_ -]?cleaned|_64kb|\.mp3)+$', '', f.lower()))
+        twin = next((k for k in by_st[st] + by_stem[stem] if same_show(k[1], e)), None)
+        if twin:
+            drop.add((key, e))
+            report['duplicate'].append((key[1], f, st, e.split('|')[3], 'the same show as ' + twin[0][1] + '/' + twin[1].split('|')[0]))
+        else:
+            by_st[st].append((key, e))
+            by_stem[stem].append((key, e))
+    progs = {k: [e for e in v if (k, e) not in drop] for k, v in progs.items()}
+    hols = {k: [e for e in v if (k, e) not in drop] for k, v in hols.items()}
+    progs, hols = {k: v for k, v in progs.items() if v}, {k: v for k, v in hols.items() if v}
 
     # --- Write
     cat = {'k': 'numbers', 'p': [{'i': i, 'g': g, 'e': e} for (g, i), e in sorted(progs.items(), key=lambda x: (x[0][0], x[0][1]))],

@@ -10,9 +10,12 @@
 3. 6925's rules hold in its catalog: shortwave only (2.3 to 30 MHz), so none of the medium-wave and FM pirates, the
    licensed college station or the AM and FM airchecks found among its sources on 1 and 2 Dec.
 4. 6925's stations go by one name each (audit T2): every spelling in research/numbers/stations.json has become its
-   station's name, and no two names come within a letter or two of each other (alike once case, spaces,
-   punctuation and the words radio, shortwave, the, station, international and pirate are set aside) unless the pair
-   is listed there as distinct. A new spelling of a known station fails here until it goes in the table.
+   station's name, and no two names come within a letter or two of each other, alike once case, spaces and
+   punctuation are set aside, with or without the words radio, shortwave, the, station, international and pirate;
+   nor is a name another's plus a date, time, decade, mode or test ("Kracker021007", "WMPR AM - 00's"). A pair
+   listed there as distinct passes. A new spelling of a known station fails here until it goes in the table.
+5. No show is in 6925's catalog twice (3 Dec): one file in two collections, a cleaned copy beside its original, or two
+   listeners' recordings of one broadcast (research/numbers/airchecks.same_show).
 """
 import json
 import os
@@ -25,7 +28,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'research' / 'numbers'))
-from airchecks import parse  # noqa: E402
+from airchecks import parse, same_show  # noqa: E402
 
 fails = []
 
@@ -122,16 +125,45 @@ def within(a, b, cap):
     return prev[-1] <= cap
 
 
-keyed = sorted((key(s), s) for s in names if key(s))
-near = []
-for n, (ka, a) in enumerate(keyed):
-    for kb, b in keyed[n + 1:]:
-        m = min(len(ka), len(kb))
-        cap = 0 if m < 6 else 1 if m < 10 else 2  # call letters a letter apart are different stations
-        if (ka == kb or (cap and within(ka, kb, cap))) and frozenset((a, b)) not in apart:
-            near.append(f'{a} ~ {b}')
-check(not near, f'6925: {len(near)} station names a letter or two apart, not in stations.json: ' + '; '.join(near[:8]))
+def whole(s):
+    return re.sub(r'[^a-z0-9]', '', s.lower())
+
+
+# Two names a letter or two apart, compared without words such as Radio and with them (3 Dec: "Undercover Radiio" was
+# eight letters from "Undercover" with Radio taken out, and one from "Undercover Radio" with it left in).
+near = set()
+for keyer in (key, whole):
+    keyed = sorted((keyer(s), s) for s in names if keyer(s))
+    for n, (ka, a) in enumerate(keyed):
+        for kb, b in keyed[n + 1:]:
+            m = min(len(ka), len(kb))
+            cap = 0 if m < 6 else 1 if m < 10 else 2  # call letters a letter apart are different stations
+            if (ka == kb or (cap and within(ka, kb, cap))) and frozenset((a, b)) not in apart:
+                near.add(f'{a} ~ {b}')
+# A name that is another's plus a date, time, decade, mode or test ("Kracker021007", "WMPR AM - 00's", "Zoidberg Radio ID").
+JUNK = re.compile(r"(?i)\d{4,}|\d{1,2}:\d{2}|\b\d0'?s\b|\b(am|usb|lsb|test|testing|id|off air)\b")
+plain = {whole(s): s for s in names}
+for s in names:
+    b = plain.get(whole(JUNK.sub(' ', s)))
+    if b and b != s and frozenset((s, b)) not in apart:
+        near.add(f'{s} ~ {b}')
+near = sorted(near)
+check(not near, f'6925: {len(near)} station names a letter or two apart, or one another plus a date or a mode, not in stations.json: ' + '; '.join(near[:8]))
+spellings = {v for vs in table['names'].values() for v in vs}
+check(set(table.get('titles', {})) <= spellings, f'6925: titles for spellings stations.json does not fold: {sorted(set(table["titles"]) - spellings)[:5]}')
 print(f'6925: {len(names)} station names, {sum(len(v) for v in table["names"].values())} spellings folded in, {len(apart)} pairs kept apart')
+
+# 5. No show twice (3 Dec): one tape in two collections, a cleaned copy beside its original, or two listeners'
+# recordings of one broadcast (research/numbers/airchecks.same_show).
+buckets = {}
+for g, i, f, secs, st, line in shows:
+    e = (i, '|'.join([f, secs, st, line]))
+    buckets.setdefault(('station', st), []).append(e)  # the same station
+    buckets.setdefault(('file', re.sub(r'[^a-z0-9]', '', re.sub(r'(?:[_ -]?cleaned|_64kb|\.mp3)+$', '', f.lower()))), []).append(e)  # one file
+twice = sorted({f'{a[0]}/{a[1].split("|")[0]} and {b[0]}/{b[1].split("|")[0]}' for xs in buckets.values()
+                for n, a in enumerate(xs) for b in xs[n + 1:] if same_show(a[1], b[1])})
+check(not twice, f'6925: {len(twice)} shows in the catalog twice: ' + '; '.join(twice[:5]))
+print(f'6925: no show twice, among {len(shows)}')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)
