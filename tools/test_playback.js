@@ -618,12 +618,14 @@ async function gapPlay(browser) {
 // part won't load, the second doesn't play on its own, and its slot gets the station's filler too. This week with
 // the Gramophone's latest catalog (it has a record in parts), every 78 cut to 30 s of sound from 3 s in, and the
 // parts to 80 s each, so the second part's slot has room for filler.
-const INLINE_PT = snapshotted ? thisWeek({ gap: 0 }) : null;
+// Every file is served at the length it plays (3 s more), not the 240 s a file of unknown length gets: the filler
+// that check plays is several files, and long ones crowd the other checks running beside it.
+const INLINE_PT = snapshotted ? thisWeek({ gap: 0 }) : null, LEN_PT = {};
 if (snapshotted) {
   const latest = INLINE.slice().reverse().find((s) => s.catalog && s.catalog.gramophone);
   if (latest) INLINE_PT[0].catalog.gramophone = JSON.parse(JSON.stringify(latest.catalog.gramophone));
   const g78 = api.parseCatalog(INLINE_PT[0].catalog).g78, LV = {};
-  for (const x of g78) (LV[x.id] = LV[x.id] || {})[x.f] = [0, SKIP, SKIP + (x.part ? 80 : 30)];
+  for (const x of g78) { const sec = x.part ? 80 : 30; (LV[x.id] = LV[x.id] || {})[x.f] = [0, SKIP, SKIP + sec]; LEN_PT[url(x)] = SKIP + sec + 3; }
   INLINE_PT[0].levels = LV;
 }
 const HTML_PT = snapshotted ? inlined(INLINE_PT) : HTML;
@@ -635,7 +637,7 @@ async function partsPlay(browser) {
   let c = SCH_PT.at(S, tnow() + 90), n1 = nx(c), n2 = nx(n1);
   for (let k = 0; k < 8000 && !(c.seg.f && n1.seg.part && n1.seg.part[0] === 1); k++) { c = n1; n1 = n2; n2 = nx(n2); }
   if (!(c.seg.f && n1.seg.part && n2.seg.part && n2.seg.part[0] === 2 && n2.seg.id === n1.seg.id)) return { name, ok: false, problems: ["no record in parts in the Gramophone's schedule"], log: '' };
-  const sc = { at: end(c), first: c, lead: 12, html: HTML_PT, failAlways: [url(n1.seg)], len: { [url(c.seg)]: SKIP + 33 } };
+  const sc = { at: end(c), first: c, lead: 12, html: HTML_PT, failAlways: [url(n1.seg)], len: LEN_PT };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
   const { page } = t, problems = [];
   for (const at of [n2.start + 8, n2.start + 40]) { await until(page, at); const r = playingFiller(url(n2.seg))(await players(page)); if (r !== true) problems.push(`${Math.round(at - n2.start)} s into the second part's slot: ${r}`); }
