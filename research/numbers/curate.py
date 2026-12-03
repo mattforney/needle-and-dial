@@ -35,6 +35,11 @@ sys.path.insert(0, HERE)
 from airchecks import parse, tidy_station  # noqa: E402
 
 MIN, MAX = 15 * 60, 3 * 3600  # a program
+# Each station under one name (stations.json, audit T2): a show filed under a listener's spelling plays under the
+# station's name, and holds match on that name.
+_ST = json.load(open(os.path.join(HERE, 'stations.json'), encoding='utf-8'))['names']
+STATION = {v: k for k, vs in _ST.items() for v in vs}
+canon = lambda st: STATION.get(st, st)
 FMIN, FMAX = 8, 600           # a fill
 SW = (2300, 30000)            # kHz
 PIRATE_BAND = (6800, 7000)    # the North American pirates' home, 43 meters
@@ -327,7 +332,7 @@ def main(no_screen=False):
     items, groups = d['items'], d['groups']
     held_path = os.path.join(HERE, 'held.json')
     held = json.load(open(held_path)) if os.path.exists(held_path) else {'stations': {}, 'files': {}}
-    hold_st = {k.lower(): v for k, v in held['stations'].items()}
+    hold_st = {canon(k).lower(): v for k, v in held['stations'].items()}
     cleared = held.get('cleared', {})  # Matt's decisions to air what a rule or the screen held
     progs, fills, hols, report = defaultdict(list), defaultdict(list), defaultdict(list), defaultdict(list)
     seen = set()
@@ -344,6 +349,7 @@ def main(no_screen=False):
         return False
 
     def add_prog(g, ident, f, st, line, hk=None):
+        st = canon(st)
         key = (re.sub(r'\W', '', st.lower()), line.split(' · ')[-1])
         if screened(ident, f, st, line): return
         if hold_st.get(st.lower()) or held['files'].get(ident + '/' + f['name']):
@@ -357,7 +363,7 @@ def main(no_screen=False):
         else: progs[(g, ident)].append(entry)
 
     def add_fill(k, ident, f, title, line):
-        if FMIN <= f['secs'] <= FMAX and not screened(ident, f, title, line) and not hold_st.get(title.lower()):
+        if FMIN <= f['secs'] <= FMAX and not screened(ident, f, title, line) and not hold_st.get(canon(title).lower()):
             fills[(k, ident)].append(f"{f['name']}|{round(f['secs'], 1)}|{title}|{line}")
 
     # --- North American pirates, off the air

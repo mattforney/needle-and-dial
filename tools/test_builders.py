@@ -9,6 +9,10 @@
    (tools/fixtures/aircheck-names.json, read by hand).
 3. 6925's rules hold in its catalog: shortwave only (2.3 to 30 MHz), so none of the medium-wave and FM pirates, the
    licensed college station or the AM and FM airchecks found among its sources on 1 and 2 Dec.
+4. 6925's stations go by one name each (audit T2): every spelling in research/numbers/stations.json has become its
+   station's name, and no two names come within a letter or two of each other (alike once case, spaces,
+   punctuation and the words radio, shortwave, the, station, international and pirate are set aside) unless the pair
+   is listed there as distinct. A new spelling of a known station fails here until it goes in the table.
 """
 import json
 import os
@@ -90,6 +94,44 @@ for g, i, f, secs, st, line in shows:
     check(not re.search(r'(?i)\b(wkov|wsex|wsqt|wesu)\b|^wonderland|pirate.s cove', st), f'6925: {st} ({i}) is an AM or FM pirate, or a licensed station')
     check(not re.search(r'(?i)wkov|wsex|wsqt|wonderland', i), f'6925: {i} is one of the AM or FM pirates or the licensed station left out on 1 Dec')
 print(f'6925: {len(shows)} shows checked against its rules')
+
+# 4. One name a station.
+table = json.loads((ROOT / 'research' / 'numbers' / 'stations.json').read_text(encoding='utf-8'))
+names = {st for _, _, _, _, st, _ in shows}
+left = sorted(v for vs in table['names'].values() for v in vs if v in names)
+check(not left, f'6925: spellings in stations.json still in the catalog: {left[:5]}')
+apart = {frozenset(x[:2]) for x in table['distinct']}
+
+
+def key(s):
+    return re.sub(r'[^a-z0-9]', '', re.sub(r'\b(radio|shortwave|the|station|international|pirate)\b', ' ', s.lower()))
+
+
+def within(a, b, cap):
+    """Whether the edit distance between a and b is at most cap."""
+    if abs(len(a) - len(b)) > cap:
+        return False
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i] + [0] * len(b)
+        for j, cb in enumerate(b, 1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
+        if min(cur) > cap:
+            return False
+        prev = cur
+    return prev[-1] <= cap
+
+
+keyed = sorted((key(s), s) for s in names if key(s))
+near = []
+for n, (ka, a) in enumerate(keyed):
+    for kb, b in keyed[n + 1:]:
+        m = min(len(ka), len(kb))
+        cap = 0 if m < 6 else 1 if m < 10 else 2  # call letters a letter apart are different stations
+        if (ka == kb or (cap and within(ka, kb, cap))) and frozenset((a, b)) not in apart:
+            near.append(f'{a} ~ {b}')
+check(not near, f'6925: {len(near)} station names a letter or two apart, not in stations.json: ' + '; '.join(near[:8]))
+print(f'6925: {len(names)} station names, {sum(len(v) for v in table["names"].values())} spellings folded in, {len(apart)} pairs kept apart')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)

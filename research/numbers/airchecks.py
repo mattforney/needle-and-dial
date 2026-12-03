@@ -81,8 +81,9 @@ def parse(text):
         fpos = m.start()
     else:
         m = (re.search(r'(?<![\d.])(\d{4,5})(?:[._](\d{1,3}))?\s*k\s?hz', t, re.I)
-             or re.search(r'(?<![\d.:])(\d{4,5})(?:[._](\d{1,3}))?v?(?:\s?[-/&]\s?\d{4,5}(?:\.\d+)?)*\s*(usb|lsb|am|fm|u|l|cw)(?![a-z])', t, re.I)
+             or re.search(r'(?<![\d.:])(\d{4,5})(?:[._](\d{1,3}))?v?(?:\s?[-/&_]\s?\d{4,5}(?:\.\d+)?)*\s*(usb|lsb|am|fm|u|l|cw)(?![a-z])', t, re.I)
              or re.search(r'(?<=_)(\d{4,5})(?=_)', t)
+             or re.search(r'(?<=[a-z]-)(?!19[6-9]\d|20[0-3]\d)(\d{4,5})(?=_)', t, re.I)  # Canklecat's Hello-Itasca-6925_7-3-12
              or re.search(r'(?<![\d.:])(\d{4,5})(?:[._](\d{1,3}))?v?(?=(?:usb|lsb|am|u)(?:[-_]?(?:usb|am))?\d)', t, re.I)
              or re.search(r'(?<=[a-z ])(?!19[6-9]\d\b|20[0-3]\d\b)(\d{4,5})(?:[._](\d{1,3}))?v?(?:-\d{4,5})*(?=\s|$)(?!\s*(?:utc|z\b))', t, re.I))
         if m and 1600 <= int(m.group(1)) <= 30000:
@@ -91,7 +92,7 @@ def parse(text):
             fpos = m.start()
         else:
             m, fpos = None, None
-    mm = re.search(r'(?<=\d)v?(?:\s?[-/&]\s?\d{4,5}(?:\.\d+)?)*\s*(?:k\s?hz|m\s?hz)?\s*[-_ ]?\s*(am-usb|usb-am|usb|lsb|am|cw)(?![a-z])', t[fpos:] if fpos is not None else '', re.I) if fpos is not None else None
+    mm = re.search(r'(?<=\d)v?(?:\s?[-/&_]\s?\d{4,5}(?:\.\d+)?)*\s*(?:k\s?hz|m\s?hz)?\s*[-_ ]?\s*(am-usb|usb-am|usb|lsb|am|cw)(?![a-z])', t[fpos:] if fpos is not None else '', re.I) if fpos is not None else None
     if mm:
         out['mode'] = mm.group(1).upper()
     elif fpos is not None and re.match(r'\d{4,5}(?:[._]\d{1,3})?u(?![a-z])|\d{4,5}lsb', t[fpos:], re.I):

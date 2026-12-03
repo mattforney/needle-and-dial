@@ -98,6 +98,37 @@
    "name": "MAC Shortwave 12/02/06",
    "st": "MAC Shortwave",
    "date": "2006-12-02"
+  },
+  {
+   "name": "Radio Free Whatever 6950_6925 USB 2232z-0026z 11-27-22.mp3",
+   "khz": 6950.0,
+   "mode": "USB",
+   "utc": "22:32",
+   "date": "2022-11-27",
+   "st": "Radio Free Whatever"
+  },
+  {
+   "name": "Thunder Chicken Radio 12230_12232 USB 1652z-1830z 03-26-23.mp3",
+   "khz": 12230.0,
+   "mode": "USB",
+   "utc": "16:52",
+   "date": "2023-03-26",
+   "st": "Thunder Chicken Radio"
+  },
+  {
+   "name": "V-SKY 6975_6970 USB 0100z-0228z 03-08-25.mp3",
+   "khz": 6975.0,
+   "mode": "USB",
+   "utc": "01:00",
+   "date": "2025-03-08",
+   "st": "V SKY"
+  },
+  {
+   "name": "Hello-Itasca-6925_7-3-12_0045z.mp3",
+   "khz": 6925.0,
+   "utc": "00:45",
+   "date": "2012-07-03",
+   "st": "Hello Itasca"
   }
  ]
 }
