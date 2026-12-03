@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the station's music library on audition day: plain, exact, warm.
+   IDEA: a transcription-disc library, one shelf a station, one labelled disc a candidate bed.
+   PICTURE: the discs themselves, each playable under the legal ID and alone, with a pick at the end of each shelf.
+   COLOUR and TYPE: the radio's night, walnut and brass, needle red for the pick; Limelight, Oswald, Inter.
+   LAYOUT: modest title and how to listen, then the shelves; discs wrap; one column under 600px. */
+:root{color-scheme:dark;--bg:#0e0a08;--ink:#f3e9d8;--muted:#b7a68c;--faint:#8a7a66;--brass:#d2aa60;--paper:#efe2c4;--paperink:#2a1a0e;--red:#e2412b;--eye:#4cf28f;--line:#3a2a1f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+header.band{padding-bottom:8px}
+h1{font:400 clamp(32px,5vw,48px)/1.05 Limelight,Georgia,serif;margin:0 0 10px;color:var(--brass);text-wrap:balance}
+.lede{max-width:70ch;margin:0 0 10px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 24px;max-width:900px;margin:8px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.ways b{color:var(--ink);font-weight:600}
+main{display:grid;gap:20px}
+.shelf{border:1px solid var(--line);border-radius:12px;background:linear-gradient(#20160f,#160f0a);padding:16px 16px 18px}
+.shelf h2{margin:0;font:600 26px/1.1 Oswald,sans-serif;letter-spacing:.04em;color:var(--brass)}
+.shelf h2 span{font:400 16px Inter,sans-serif;letter-spacing:0;color:var(--ink);margin-left:8px}
+.shelf .id{margin:4px 0 12px;color:var(--muted);font-size:14px}
+.discs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.disc{background:var(--paper);color:var(--paperink);border-radius:10px;padding:12px 12px 10px;border-top:6px solid var(--brass);display:flex;flex-direction:column;gap:6px}
+.disc.picked{outline:3px solid var(--red);outline-offset:2px}
+.disc h3{margin:0;font:600 16px/1.25 Oswald,sans-serif;letter-spacing:.02em}
+.disc .by{font-size:14px}
+.disc .src{font-size:13px;color:#5a4630}
+.disc .src a{color:#7a2d14}
+.row{display:grid;grid-template-columns:5.2em 1fr 1fr;gap:6px;align-items:center;font-size:14px}
+.row b{font:500 14px Oswald,sans-serif;letter-spacing:.03em}
+button{font:inherit;cursor:pointer}
+.play{min-height:44px;border-radius:8px;border:1px solid #b99c6c;background:#f8eed8;color:var(--paperink);font-size:14px;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:6px}
+.play[aria-pressed=true]{background:#2a1a0e;color:var(--eye);border-color:#2a1a0e}
+.play:focus-visible,select:focus-visible,textarea:focus-visible,.copy:focus-visible{outline:3px solid var(--eye);outline-offset:2px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px;max-width:760px}
+.pick label{font-size:14px;color:var(--muted)}
+select,textarea{font:16px Inter,sans-serif;background:#120c08;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}
+textarea{min-height:44px;resize:vertical}
+.sum{position:sticky;bottom:0;background:#0e0a08ee;border-top:1px solid var(--line);padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sum output{flex:1 1 320px;font-size:15px}
+.copy{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--brass);background:#3a2615;color:var(--ink);font:500 15px Oswald,sans-serif}
+footer.band{color:var(--muted);font-size:14px;max-width:84ch;padding-top:4px}
+@media(max-width:600px){.row{grid-template-columns:1fr 1fr}.row b{grid-column:1/-1}.shelf h2 span{display:block;margin:4px 0 0}}
+</style></head><body>
+<header class="band">
+<h1>__TITLE__</h1>
+__LEDE__
+</header>
+<main class="band" id="shelves" aria-label="Candidate beds by station"></main>
+<footer class="band"><p>__FOOT__</p></footer>
+<div class="sum"><output id="sum" aria-live="polite"></output><button type="button" class="copy" id="copy">Copy picks</button></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+  const ST = JSON.parse(document.getElementById('data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const KEY = '__KEY__';
+  let picks = {};
+  try { picks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { picks = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {} };
+  const cap = (k) => k[0].toUpperCase() + k.slice(1);
+  document.getElementById('shelves').innerHTML = ST.map((s, si) => `<section class="shelf" aria-label="${esc(s.call)} ${esc(s.name)}">
+    <h2>${esc(s.call)}<span>${esc(s.name)} · ${esc(s.voice)}</span></h2>
+    <p class="id">Legal ID 1: “${esc(s.legal)}”</p>
+    <div class="discs">${s.beds.map((b, bi) => `<article class="disc" data-disc="${si}-${bi}">
+      <h3>${esc(b.id.toUpperCase())}. ${esc(b.title)}</h3>
+      <div class="by">${esc(b.by)}</div>
+      <div class="src">${esc(b.label)}. ${esc(b.rights)} <a href="${esc(b.url)}">On the Archive</a></div>
+      ${b.ways.map((w) => `<div class="row"><b>${cap(w.kind)} · ${w.len.toFixed(1)} s</b><button type="button" class="play" data-src="${esc(w.file)}" aria-pressed="false">Jingle</button><button type="button" class="play" data-src="${esc(w.bed)}" aria-pressed="false">Bed alone</button></div>`).join('')}
+    </article>`).join('')}</div>
+    <div class="pick"><label for="pick-${si}">Your pick for ${esc(s.call)}</label>
+      <select id="pick-${si}" data-st="${si}"><option value="">Not picked yet</option>${s.beds.flatMap((b) => b.ways.map((w) => `<option value="${esc(b.id)} ${w.kind}">${esc(b.id.toUpperCase())} ${esc(b.title)}, ${w.kind}</option>`)).join('')}<option value="none">None of these</option></select>
+      <label for="note-${si}">Note (optional)</label><textarea id="note-${si}" data-note="${si}" rows="1" placeholder="What you'd change, or what you'd rather hear"></textarea></div>
+  </section>`).join('');
+  const sum = document.getElementById('sum');
+  function paint() {
+    ST.forEach((s, si) => {
+      const p = picks[s.key] || {}, sel = document.getElementById('pick-' + si), note = document.getElementById('note-' + si);
+      if (sel.value !== (p.pick || '')) sel.value = p.pick || '';
+      if (note.value !== (p.note || '')) note.value = p.note || '';
+      s.beds.forEach((b, bi) => document.querySelector(`[data-disc="${si}-${bi}"]`).classList.toggle('picked', !!p.pick && p.pick.split(' ')[0] === b.id));
+    });
+    sum.textContent = 'Bed picks: ' + ST.map((s) => { const p = picks[s.key] || {}; return `${s.call} ${p.pick ? (p.pick === 'none' ? 'none' : p.pick.toUpperCase().replace(/ (ENDING|OPENING)$/, (m) => m.toLowerCase())) : 'not picked'}${p.note ? ` (${p.note.trim()})` : ''}`; }).join('; ');
+  }
+  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.st != null) { const s = ST[+t.dataset.st]; picks[s.key] = Object.assign({}, picks[s.key], { pick: t.value }); save(); paint(); } });
+  document.addEventListener('input', (e) => { const t = e.target; if (t.dataset.note != null) { const s = ST[+t.dataset.note]; picks[s.key] = Object.assign({}, picks[s.key], { note: t.value }); save(); paint(); } });
+  const el = new Audio(); let cur = null;
+  const stop = () => { el.pause(); if (cur) cur.setAttribute('aria-pressed', 'false'); cur = null; };
+  el.addEventListener('ended', stop);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.play');
+    if (b) { if (cur === b) { stop(); return; } stop(); cur = b; b.setAttribute('aria-pressed', 'true'); el.src = b.dataset.src; const p = el.play(); if (p && p.catch) p.catch(stop); return; }
+    if (e.target.closest('#copy')) {
+      const btn = document.getElementById('copy'), done = (t) => { btn.textContent = t; setTimeout(() => (btn.textContent = 'Copy picks'), 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sum.textContent).then(() => done('Copied'), () => { const r = document.createRange(); r.selectNodeContents(sum); getSelection().removeAllRanges(); getSelection().addRange(r); done('Selected: copy it'); });
+      else { const r = document.createRange(); r.selectNodeContents(sum); getSelection().removeAllRanges(); getSelection().addRange(r); done('Selected: copy it'); }
+    }
+  });
+  paint();
+}
+</script>
+</body></html>

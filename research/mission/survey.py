@@ -9,13 +9,15 @@ station is planned. Writes beside itself: survey.json (every item looked at, wit
 import json, os, re, statistics, subprocess, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from scrub import scrub  # noqa: E402
 UA = 'needle-and-dial Mission Control survey (https://github.com/mattforney/needle-and-dial)'
 
 def get(url, tries=4):
     for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=60) as r:
-                return json.load(r)
+                return scrub(json.load(r))  # no e-mail address saved (research/scrub.py, audit S2)
         except Exception:
             if k == tries - 1: raise
             time.sleep(2 * (k + 1))

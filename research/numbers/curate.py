@@ -47,14 +47,15 @@ PIRATE_BAND = (6800, 7000)    # the North American pirates' home, 43 meters
 SCREEN = os.environ.get('ND_SCREEN', os.path.expanduser('~/screen/6925.txt'))
 START = '2026-12-07'          # the station's first schedule week (tools/ndlib.py numbers_crate)
 
+# Uploaders are known by a hash of their address (research/scrub.py, audit S2): the repository is public.
 # Listeners whose uploads are shortwave pirates heard off the air (their other uploads are sorted by what each file is)
 SEALORD = ['ShortwavePirateRadio', 'ShortwavePirateRadioCont', 'Httparchive.orgdetailsShortwavePirateRadioCont2']
 SEALORD_ODD = ['ShortwaveOddsSodsTransmissions', 'ShortwaveOddsSodsTransmissions2']
 SEALORD_STUDIO = 'shortwave-pirate-radio-studio-recordings'
-OFF_AIR = {'lucasnerite@gmail.com', 'beasley.leonard@gmail.com', 'thomas@swling.com', 'twitherspoon@alumni.lse.ac.uk', 'lexjenkins@hotmail.com',
-           'angus.findlay@gmail.com', 'ba276@yahoo.com', 'bbbelcher@icloud.com', 'caylorman@gmail.com', 'chevyorangeradio@gmail.com',
-           'david.w.barts@gmail.com', 'fabian@eb1tr.com', 'kb8qgf@gmail.com', 'lspencer3141@gmail.com', 'm_a_todd@comcast.net', 'shoomg@hotmail.com',
-           'shortwaverecordings@email.com', 'sketch@cow.net', 'tgavaras@gmail.com', 'xfmshortwave@gmail.com', 'DJherbal-T@outlook.com'}
+OFF_AIR = {'sha256:019717aae5b1', 'sha256:141144caa796', 'sha256:150f4e357b67', 'sha256:19d0f468bc1e', 'sha256:23b66c56b960', 'sha256:25a8f05c4ac9',
+           'sha256:29fcb8f13d4b', 'sha256:5b75e39f09f1', 'sha256:5b943c886ab2', 'sha256:62045beec4bd', 'sha256:62f1d04ade40', 'sha256:82c0bb11ce40',
+           'sha256:93b093090d42', 'sha256:96338d31bb44', 'sha256:b27649acddc1', 'sha256:bb5b4ead0ed5', 'sha256:c8e777e6a8ba', 'sha256:caf814afb659',
+           'sha256:ccfa8c7e1a60', 'sha256:de4b5dc7dcb8', 'sha256:e7df2dc6f778'}
 RAGNAR = ['2006OffAirPirates', '2007_Off_Air_Pirates_B', '2008offairpiraterecordings', '2010OffAirPirateRecordings', 'Pirate_Radio_Recordings_2007',
           'OffAirPirateRadioRecordings2007']
 NASP = ['north-american-shortwave-pirates-v1', 'naspv2', 'naspv3']
@@ -76,9 +77,9 @@ OFFSHORE = [(r'caroline\s*north', 'Radio Caroline North'), (r'caroline\s*south',
 NOT_BRITISH = re.compile(r'veronica|noordzee|rem eiland|dolfijn|\b227\b|\bsyd\b|mercur|radio nord\b|laser|voice of peace|\bbbc\b|hendrix|royal albert|'
                          r'pirate years|swinging 60|flashback|compilation|montage|tribute|years with|oldies|special with|jim.s diner|devlin|'
                          r'radio daze|retro ?radio|beatles|interview|story|promos|ads and promos|commercial', re.I)
-OFFSHORE_FROM = {'radiooverboard@mail.com', 'palfrey.kemp.foundation@gmail.com', 'richardlockton@outlook.com', 'peppertree5706@hotmail.com',
-                 '208luxy@gmail.com', 'archiverecordings@gmail.com', 'robc@unbook.myzen.co.uk', 'kim.kparis@gmail.com', 'saltwaterradio@gmail.com',
-                 'jack.mortimer@aol.com', 'me@yottatsa.name'}
+OFFSHORE_FROM = {'sha256:03ec66b770ec', 'sha256:42a8cd12c96b', 'sha256:441a145a5dd9', 'sha256:47314479a2b5', 'sha256:48b6552c233d',
+                 'sha256:54d1c89dc4cd', 'sha256:7c6b1a97fdb1', 'sha256:983a7acfff7c', 'sha256:d1414d3a5ff0', 'sha256:d214778af7dd',
+                 'sha256:d5d5668df386'}
 
 # The stations' own recordings (Matt, 2 Dec: "include on-air recordings"): the shows as the pirates put them on the air,
 # from their own copies rather than a listener's receiver. Shortwave pirates' archives only, their stations mostly heard
@@ -90,7 +91,8 @@ OWN = {'kracker-radio': 'Kracker Radio', 'the-captains-bags': None, '14march1995
        'voiceofcommunism': 'Voice of Communism', 'kirktrummelcollection': None, 'kirktrummelpiratearchivev1': None}
 # Not here, though filed with the pirates: Wonderland's shows (WESU, a licensed college station in Middletown), and the
 # 1970-71 airchecks of WKOV and WSEX, Yonkers pirates on AM 1615 and FM, not shortwave.
-OWN_FROM = {'shortwavemaildrop@gmail.com'}  # a maildrop's uploads of pirates' studio audio: an item a show, its title the station
+OWN_FROM = {'sha256:50e7281b29de'}  # a maildrop's uploads of pirates' studio audio: an item a show, its title the station
+TODD = 'sha256:019717aae5b1'  # a listener whose titles begin "Pirate radio:"
 # Where an archive holds several stations' shows, the one a file's name gives (first match wins; None: the match, in capitals)
 OWN_STATION = [(r'\brji\b|jamba', 'Radio Jamba International'), (r'\b([wkcx]bzo)\b', None), (r'mike gaukin', 'Voice of Mike Gaukin'),
                (r'\bwpmr\b', 'WPMR'), (r'\bkraq\b', 'KRAQ'), (r'fat pig', 'Fat Pig Radio'), (r'alter ego', 'Voice of the Alter Ego'),
@@ -385,7 +387,7 @@ def main(no_screen=False):
         r = items[ident]
         title = str(r['metadata'].get('title') or '')
         names = ([title] if len(files(r)) == 1 and title else []) + [x for x in [f.get('title'), f['name']] if x]
-        if r['metadata'].get('uploader') == 'm_a_todd@comcast.net':
+        if r['metadata'].get('uploader') == TODD:
             names = [re.sub(r'(?i)^pr?ir?ate radio:?\s*', '', x) for x in names]
         if ident in RAGNAR: names = [x for x in [f.get('title'), f['name']] if x]
         # a name that identifies the station beats one that calls it unidentified (a listener's later rename: Unid_... to Turtlehead-Radio_...)
