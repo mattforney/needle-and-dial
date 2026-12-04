@@ -39,6 +39,22 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
   for (const a of ['aria-valuemin', 'aria-valuemax', 'aria-valuenow']) if (!new RegExp(`\\b${a}="[^"]+"`).test(tag)) bad(`#${id}: no ${a} in the markup`);
   if (id === 'volKnob' && !/aria-valuetext="\d+ percent"/.test(tag)) bad('#volKnob: no value in words in the markup');
 }
+// How the site shows itself (audit C5): a description, a colour, icons that are beside the page, and what a shared
+// link shows, with whole addresses from src/site.json; and a noindex tag until that file says the site is listed.
+{
+  const site = JSON.parse(fs.readFileSync(__dirname + '/../src/site.json', 'utf8')), head = html.split('</head>')[0];
+  const meta = (attr, name) => (new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`).exec(head) || [])[1];
+  if (!meta('name', 'description')) bad('no description in the head');
+  if (!meta('name', 'theme-color')) bad('no theme colour in the head');
+  for (const p of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:image:alt']) if (!meta('property', p)) bad(`no ${p} in the head`);
+  if (meta('property', 'og:url') !== site.url || meta('property', 'og:image') !== site.url + 'icons/og.png') bad(`og:url and og:image should be src/site.json's address: ${meta('property', 'og:url')}`);
+  if (/<meta name="robots" content="noindex">/.test(head) === !!site.listed) bad(site.listed ? 'a noindex tag, though src/site.json lists the site' : 'no noindex tag, though src/site.json says the site is not listed yet');
+  const icons = [...head.matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g)].map((m) => m[1]);
+  if (icons.length < 3) bad(`icons in the head: ${icons.join(', ')}`);
+  for (const href of icons) if (!fs.existsSync(__dirname + '/../dist/' + href)) bad(`the icon ${href} isn't beside the page`);
+  const og = fs.existsSync(__dirname + '/../dist/icons/og.png') ? fs.readFileSync(__dirname + '/../dist/icons/og.png') : null;
+  if (!og || og.readUInt32BE(16) !== 1200 || og.readUInt32BE(20) !== 630) bad('dist/icons/og.png is not a 1200 × 630 PNG');
+}
 const t0 = Date.now();
 const all = {};
 for (const S of STATIONS) all[S.key] = buildStation(S, 0, P);

@@ -30,9 +30,9 @@ import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ndlib import SNAPSHOTS, week_date, week_index  # noqa: E402
+from ndlib import SITE, SNAPSHOTS, week_date, week_index  # noqa: E402
 
-URL = os.environ.get('SITE_URL', 'https://mattforney.github.io/needle-and-dial/')
+URL = os.environ.get('SITE_URL', SITE['url'])  # src/site.json
 OPEN = '<script id="catalog" type="application/json">'
 
 
