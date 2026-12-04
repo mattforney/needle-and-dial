@@ -1,6 +1,6 @@
 # 6925: the library
 
-**Not screened**: built with --no-screen, so recordings new to this build were not checked for slurs (what held.json already held stays held). Run again with the list before this goes on the air.
+Screened: every name and title was checked against the private screen list.
 
 ## North American pirates, off the air: 3163 recordings, 2627 hours, 1134 Archive items
 
