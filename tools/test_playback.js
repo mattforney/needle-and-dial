@@ -385,13 +385,14 @@ async function licenseCard(browser) {
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
   const { page } = t, problems = [];
   await sleep(1200);
-  const card = await page.evaluate(() => ({ line: (document.querySelector('#card .pline') || {}).textContent || '',
-    links: [...document.querySelectorAll('#card .links a')].filter((a) => /License/.test(a.textContent)).map((a) => ({ href: a.href, rel: a.rel })) }));
+  const card = await page.evaluate(() => { const r = document.querySelector('#card .prights'), l = r && r.querySelector('.plic');
+    return { rights: r ? r.textContent : '', lic: l ? l.textContent : '', shown: l ? l.getBoundingClientRect().right <= r.getBoundingClientRect().right + 0.5 : false,
+      links: [...document.querySelectorAll('#card .prights a')].map((a) => ({ href: a.href, rel: a.rel })) }; });
   const r = (RIGHTS.items || {})[c.seg.id], L = r && RIGHTS.licences[r[0]], name = L ? L[0] : c.seg.l;
   if (!name) problems.push(`no license known for ${c.seg.id}: Free Form's catalog gives every album one`);
-  else if (!card.line.endsWith(' · ' + name)) problems.push(`the card's line should end with “${name}”: “${card.line}”`);
+  else if (card.lic.replace(/ ↗$/, '') !== name || !card.shown) problems.push(`the card's rights line should end with “${name}”, in view: “${card.rights}”`);
   if (L && !(card.links.length === 1 && card.links[0].href === L[1] && /license/.test(card.links[0].rel))) problems.push(`the card should link ${L[1]} as its license: ${JSON.stringify(card.links)}`);
-  if (!L && card.links.length) problems.push('a License link with no link to give');
+  if (!L && card.links.length) problems.push('a license link with no link to give');
   return finish(t, 'the card names the license and links it: a Free Form track', problems);
 }
 
