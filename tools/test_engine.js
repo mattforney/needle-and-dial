@@ -32,6 +32,28 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
     if (/application\/json/.test(attrs) && body.includes('<')) bad(`${what}: a '<' in its data (python3 tools/build.py writes each as \\u003c)`);
   }
 }
+// The page's weeks (audit A3, 4 Dec): each a file beside the page (dist/weeks/), named by the first 16 hex digits of
+// its content's SHA-256, so a browser's copy of an older week is never taken for it; holding the week the page says
+// it does; and preloaded in the head as the page's own fetch asks for it (crossorigin), so it is fetched once. The
+// page lists just each week's Monday and its file, this week's first and whole.
+{
+  const list = JSON.parse(html.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]);
+  const pre = [...html.split('</head>')[0].matchAll(/<link rel="preload" href="(weeks\/[^"]+)" as="fetch" crossorigin>/g)].map((m) => m[1]);
+  if (!Array.isArray(list) || !list.length || list.some((s) => !s || typeof s.from !== 'string' || !/^weeks\/[0-9a-f]{16}\.json$/.test(s.src || '') || Object.keys(s).length !== 2)) bad(`the page's weeks should be each one's Monday and its file: ${JSON.stringify(list).slice(0, 160)}`);
+  else {
+    list.forEach((s, i) => {
+      const f = __dirname + '/../dist/' + s.src;
+      if (!fs.existsSync(f)) return bad(`${s.src} isn't beside the page`);
+      const body = fs.readFileSync(f);
+      if (require('crypto').createHash('sha256').update(body).digest('hex').slice(0, 16) !== s.src.slice(6, 22)) bad(`${s.src} isn't named by its content`);
+      let w = null;
+      try { w = JSON.parse(body); } catch (e) {}
+      if (!w || w.from !== s.from || !w.catalog) bad(`${s.src} doesn't hold the week of ${s.from}`);
+      else if (!i && w.partial) bad(`${s.src}, the page's first week, is partial: there is no week before it on the page`);
+    });
+    if (pre.join(' ') !== list.map((s) => s.src).join(' ')) bad(`the head preloads ${pre.join(', ') || 'nothing'}; the page's weeks are ${list.map((s) => s.src).join(', ')}`);
+  }
+}
 // Every slider in the page's markup carries its range and a starting value (audit C6): a screen reader, or the HTML
 // checker, has them before the page's script runs, and the volume its value in words.
 for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
@@ -71,6 +93,7 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
     if ((pol['style-src'] || []).join(' ') !== styles.join(' ')) bad("style-src isn't the hash of the page's style");
     if (/unsafe-|data:|(^|\s)\*(\s|;|$)|\*\.(?!archive\.org)/.test(m[1])) bad('unsafe-inline, unsafe-eval, data: or a wildcard in the policy: ' + m[1]);
     for (const k of ['img-src', 'font-src', 'media-src', 'connect-src', 'base-uri', 'form-action']) if (!pol[k]) bad(`no ${k} in the policy`);
+    if (!(pol['connect-src'] || []).includes("'self'")) bad("connect-src without 'self': the page couldn't fetch its weeks (audit A3)");
     if (html.indexOf(m[0]) > Math.min(html.indexOf('<link'), html.indexOf('<style>'), html.indexOf('<script'))) bad('the policy comes after something it governs');
   }
 }

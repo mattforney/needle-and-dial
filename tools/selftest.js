@@ -15,6 +15,11 @@ const html = fs.readFileSync(file, 'utf8');
     const f = path.join(path.dirname(file), decodeURIComponent(new URL(r.request().url()).pathname));
     return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'audio/mpeg', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
   });
+  // the page's weeks (dist/weeks/, audit A3), which it fetches as it starts
+  await ctx.route('http://nd.test/weeks/**', (r) => {
+    const f = path.join(path.dirname(file), decodeURIComponent(new URL(r.request().url()).pathname));
+    return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
+  });
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('http://nd.test/?selftest=1');

@@ -37,7 +37,9 @@ OPEN = '<script id="catalog" type="application/json">'
 
 
 def page_weeks(html):
-    """The weeks whose snapshots a page carries (their Mondays, YYYY-MM-DD), or None if it carries no catalog."""
+    """The weeks whose snapshots a page carries (their Mondays, YYYY-MM-DD), or None if it carries no catalog. Since
+    audit A3 each week is a file beside the page, which the page lists with its Monday; the publish that writes the
+    page writes the files with it, and tools/test_engine.js checks every one is there before CI publishes."""
     if OPEN not in html:
         return None
     raw = html.split(OPEN, 1)[1].split('</script>', 1)[0]

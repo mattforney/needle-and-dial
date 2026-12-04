@@ -12,8 +12,9 @@ MONDAY = '2026-12-07T00:30:00-06:00'   # half an hour into the week of 7 Dec: ne
 fails = []
 
 
-def page(weeks, catalog=True):
-    body = json.dumps([{'from': w, 'catalog': {}} for w in weeks]) if catalog else ''
+def page(weeks, catalog=True, files=False):
+    # files: as the page has been built since audit A3, each week a file beside it, the page holding its Monday and its name
+    body = json.dumps([({'from': w, 'src': f'weeks/{i:016x}.json'} if files else {'from': w, 'catalog': {}}) for i, w in enumerate(weeks)]) if catalog else ''
     return '<!DOCTYPE html><title>Needle &amp; Dial</title>' + (f'<script id="catalog" type="application/json">{body}</script>' if catalog else '') + '<script>/* engine */</script>'
 
 
@@ -44,6 +45,8 @@ def expect(name, got, code, status, *words):
 
 ALL = ['2026-11-23', '2026-11-30', '2026-12-07']
 expect('next week drafted and published', run(ALL, page(['2026-11-30', '2026-12-07'])), 0, 'ok', 'Next week (2026-12-07) is drafted')
+expect('drafted and published, its weeks in files beside the page', run(ALL, page(['2026-11-30', '2026-12-07'], files=True)), 0, 'ok', 'Next week (2026-12-07) is drafted')
+expect('drafted, not republished, its weeks in files', run(ALL, page(['2026-11-30'], files=True)), 1, 'unpublished', 'from 2026-12-07')
 expect('drafted, not republished', run(ALL, page(['2026-11-30'])), 1, 'unpublished', 'from 2026-12-07', 'Run CI on main')
 expect('not drafted', run(ALL[:2], page(['2026-11-30'])), 1, 'undrafted', 'no snapshot on main', 'Run the Weekly Archive check')
 expect('a page with no schedule', run(ALL, page([], catalog=False)), 1, 'unreadable', 'carries no schedule')

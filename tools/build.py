@@ -1,7 +1,8 @@
 """Builds the site into dist/.
 
-dist/index.html  the page, with the schedule snapshots it needs inlined: the one on air this
-                 week and any already drafted for later weeks (see tools/snapshot.py)
+dist/index.html  the page; it fetches the schedule snapshots it needs from beside it
+dist/weeks/       those snapshots, a file each: the one on air this week and any already drafted for later
+                 weeks (see tools/snapshot.py), named by their content (audit A3)
 dist/catalog.json the catalog as it stands in catalog/, which the tools and checks read
 dist/audio/announcements/  the stations' approved announcements (audio/announcements, from tools/voices),
                  listed on the page by station and kind with where each one's voice ends
@@ -11,6 +12,7 @@ dist/fonts/       the page's fonts (fonts/), self-hosted
 ND_NOW=2026-12-01T12:00Z overrides the build's idea of now, for testing week changes.
 --debug also writes dist/index-debug.html, with the event log on unless the address says
 ?debug=0, for testing on a phone, where adding ?debug=1 to the address is awkward.
+The preview and next pages below carry their weeks written in, so they also work opened as files.
 --next also writes dist/next.html: the live page with any station the catalog has and the snapshots
 don't yet (a new station, before its first week), and its levels, for trying it before it goes on air.
 --preview also writes dist/preview.html: the same weeks with catalog/levels.json applied to all of
@@ -108,6 +110,7 @@ def announcements():
 
 shutil.rmtree(ROOT / 'dist' / 'audio', ignore_errors=True)
 shutil.rmtree(ROOT / 'dist' / 'jukebox', ignore_errors=True)  # the Jukebox's weekly records, written again below
+shutil.rmtree(ROOT / 'dist' / 'weeks', ignore_errors=True)  # the page's weeks, likewise
 # The page's fonts, served from beside it (fonts/: Limelight, Oswald and Newsreader under the SIL Open Font License).
 shutil.rmtree(ROOT / 'dist' / 'fonts', ignore_errors=True)
 shutil.copytree(ROOT / 'fonts', ROOT / 'dist' / 'fonts')
@@ -132,14 +135,19 @@ assert engine.count(REQUIRE) == 1 and not any(x in engine.lower() for x in ('</s
 ENGINE = '// ==ENGINE==\n' + engine.replace(REQUIRE, script_json(TABLE)) + '// ==/ENGINE=='
 
 
-def page_html(catalog, build, debug=False, preview=None):
-    """The page: the template with the engine, a catalog (inline_for), the announcements, the credits, the build's
-    name, whether the debug log is on, and a preview's note (or none) written in. Search engines may list only the
-    live page, and that only once src/site.json says so (audit C5): a preview or a debug copy, never. Last, the page's
-    content policy, with its own script's hash (audit S4)."""
+def page_html(weeks, build, debug=False, preview=None):
+    """The page: the template with the engine, its weeks (inline_for: each written in, or its file's name, which the
+    head preloads), the announcements, the credits, the build's name, whether the debug log is on, and a preview's
+    note (or none) written in. Search engines may list only the live page, and that only once src/site.json says so
+    (audit C5): a preview or a debug copy, never. Last, the page's content policy, with its own script's hash (audit
+    S4)."""
     assert re.fullmatch(r'[0-9A-Za-z+ :.-]+', build), build  # it goes in a quoted string as it is
     listed = SITE['listed'] and preview is None and not debug
-    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__ENGINE__': ENGINE, '__CATALOG__': catalog, '__ANNOUNCE__': ann, '__RIGHTS__': rights,
+    files = [w['src'] for w in weeks if 'src' in w]
+    assert all(re.fullmatch(r'weeks/[0-9a-f]{16}\.json', f) for f in files), files  # it goes in an attribute as it is
+    # Preloaded as fetch() asks for it, with crossorigin, so the browser takes one for the other and fetches it once.
+    head = head_tags(listed) + ''.join(f'\n<link rel="preload" href="{f}" as="fetch" crossorigin>' for f in files)
+    return with_policy(fill_page(tpl, {'__HEAD__': head, '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights,
                                        '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__PREVIEW__': script_json(preview)}))
 
 
@@ -190,14 +198,31 @@ def crates_out(weeks):
     return out
 
 
-def inline_for(weeks):
+# This week's schedule and the weeks drafted after it go beside the page too, a file a week (dist/weeks/), which the
+# page fetches as it starts, its head preloading them (audit A3, 4 Dec): written in, they were two thirds of the page,
+# sent again with every build, and the weeks up to Christmas would have made it a megabyte. In the page each keeps
+# its Monday (from), which tools/site_check.py reads, and its file (src, named by its content as the Jukebox's are).
+def weeks_out(slim):
+    out = []
+    for s in slim:
+        body = json.dumps(s, ensure_ascii=False, separators=(',', ':'))
+        name = f"weeks/{hashlib.sha256(body.encode()).hexdigest()[:16]}.json"
+        (ROOT / 'dist' / 'weeks').mkdir(parents=True, exist_ok=True)
+        (ROOT / 'dist' / name).write_text(body, encoding='utf-8')
+        out.append({'from': s['from'], 'src': name})
+    return out
+
+
+def inline_for(weeks, files=False):
+    """The page's weeks: this week's whole, the later ones as what changed from the week before; written in, or with
+    files, each in a file of its own beside the page (weeks_out)."""
     weeks = crates_out(airing_only(weeks))
     slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': {k: v for k, v in b['catalog'].items() if a['catalog'].get(k) != v}}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in pairwise(weeks)]
-    return script_json(slim)
+    return weeks_out(slim) if files else slim
 
 
 BUILD = build_id()
-catalog = inline_for(page)
+catalog = inline_for(page, files=True)
 html = page_html(catalog, BUILD)
 # Beside the page, its build: an open page asks for it every hour, and loads a newer one (audit A2, 3 Dec)
 (ROOT / 'dist' / 'version.json').write_text(json.dumps({'build': BUILD}) + '\n', encoding='utf-8')
@@ -228,4 +253,4 @@ if '--next' in sys.argv[1:]:
     print('next: adds', ', '.join(new) or 'nothing', 'with levels for', sum(len(v) for v in extra.values()), 'files')
 print('catalog bytes', len(blob.encode()), 'sha256', hashlib.sha256(blob.encode()).hexdigest()[:16])
 print('week', k, '(' + week_date(k) + '); snapshots on the page:', ', '.join(s['from'] for s in page))
-print('html bytes', len(html.encode()))
+print('html bytes', len(html.encode()), '| weeks beside it:', ', '.join(f"{w['from']} {(ROOT / 'dist' / w['src']).stat().st_size} bytes" for w in catalog))

@@ -84,7 +84,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   await ctx.addInitScript(() => { window.__csp = []; addEventListener('securitypolicyviolation', (e) => window.__csp.push(`${e.effectiveDirective} ${e.blockedURI || ''}`.trim()), true); });
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto(base); await page.evaluate(() => document.fonts.ready); await sleep(600);
+  await page.goto(base); await page.waitForFunction(() => window.SKY); await page.evaluate(() => document.fonts.ready); await sleep(600);
   const results = [];
   const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail: ok ? '' : detail });
 
@@ -222,7 +222,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     await mctx.route(/archive\.org/, (r) => r.fulfill({ status: 200, body: '{}' }));
     const mp = await mctx.newPage(), merr = [];
     mp.on('pageerror', (e) => merr.push(String(e)));
-    await mp.goto(base); await sleep(600);
+    await mp.goto(base); await mp.waitForFunction(() => window.SKY); await sleep(600);
     const log = () => mp.evaluate(() => { const b = document.querySelector('#rlBody .rl-later');
       return { hour: new Date().getHours(), btn: b ? b.textContent : '', open: b && b.getAttribute('aria-expanded'), focused: !!b && document.activeElement === b,
         shown: [...document.querySelectorAll('#rlBody li')].filter((li) => li.getClientRects().length).length, all: document.querySelectorAll('#rlBody li').length }; });
@@ -242,7 +242,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     await pctx.route(/archive\.org/, (r) => r.fulfill({ status: 200, body: '{}' }));
     const pp = await pctx.newPage(), perr = [];
     pp.on('pageerror', (e) => perr.push(String(e)));
-    await pp.goto(base); await pp.evaluate(() => document.fonts.ready); await sleep(400);
+    await pp.goto(base); await pp.waitForFunction(() => window.SKY); await pp.evaluate(() => document.fonts.ready); await sleep(400);
     const L = await pp.evaluate(() => {
       const keys = [...document.querySelectorAll('#presets button')].map((k) => { const n = k.querySelector('.kl'); return { x: k.offsetLeft, y: k.offsetTop, w: Math.round(k.getBoundingClientRect().width), bottom: Math.round(k.getBoundingClientRect().bottom), name: n && n.offsetWidth && n.scrollWidth <= n.clientWidth ? n.textContent : '' }; });
       return { rows: new Set(keys.map((k) => k.y)).size, cols: new Set(keys.map((k) => k.x)).size, widths: keys.map((k) => k.w), names: keys.map((k) => k.name), bottom: Math.max(...keys.map((k) => k.bottom)), scrollW: document.documentElement.scrollWidth };
@@ -295,7 +295,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       await actx.route(/archive\.org\/download/, (r) => r.fulfill({ status: 200, contentType: 'audio/wav', body: SILENCE }));
       const ap = await actx.newPage(), aerr = [];
       ap.on('pageerror', (e) => aerr.push(String(e)));
-      await ap.goto(base); await ap.evaluate(() => document.fonts.ready); await sleep(600);
+      await ap.goto(base); await ap.waitForFunction(() => window.SKY); await ap.evaluate(() => document.fonts.ready); await sleep(600);
       await ap.evaluate(AXE); // run as the test's own code: a script added to the page would be refused by its content policy
       for (const state of ['off', 'playing']) {
         if (state === 'playing') { await ap.click('#power'); await sleep(500); await ap.click('#presets button[data-slot="1"]'); await sleep(2500); }

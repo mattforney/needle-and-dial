@@ -2,7 +2,7 @@
 
 ## Review (27 Nov 2026)
 
-Matt listened to the 64 files whose filtered trim cuts 0.5 s or more at an end, as now-vs-proposed clips (the `trim-clips` branch renders them; research/loudness/remeasure/clips/). 58 were fine and now carry the filtered measurement (`hp: 20` in catalog/measurements.json). Six cut something and keep the unfiltered trims:
+Matt listened to the 64 files whose filtered trim cuts 0.5 s or more at an end, as now-vs-proposed clips (research/loudness/remeasure/clips/: `render.py` renders them from `manifest.json`, as the `trim-clips` branch did until 4 Dec, and `results.json` has what each measured). 58 were fine and now carry the filtered measurement (`hp: 20` in catalog/measurements.json). Six cut something and keep the unfiltered trims:
 
 - WNOC JohannSebastianBach-32-GoldbergVariationsBwv.988-AriaDaCapo (end 6.7 s more cut)
 - WHOD Crime Classics 1954-01-13 (028) How Supan Got the Hook Outside Bombay (end 1.1 s more cut)

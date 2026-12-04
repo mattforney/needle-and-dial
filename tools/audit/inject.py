@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The injection test, part one: a copy of the built site in which every string that comes from outside (the
-Archive's titles, names and notes in the catalogs, the Jukebox's weekly records, the announcements' texts) carries
-markup that would run if it ever reached the page as HTML. Part two, inject_tour.js, tours that copy.
+Archive's titles, names and notes in the page's weeks, dist/weeks/ since audit A3, and in the Jukebox's weekly
+records; the announcements' texts) carries markup that would run if it ever reached the page as HTML. Part two,
+inject_tour.js, tours that copy.
 
   python3 tools/audit/inject.py [site folder] [out folder]     (defaults dist/ and /tmp/nd-inject)
 
@@ -71,6 +72,9 @@ def main():
     h = swap(h, 'catalog', walk)
     h = swap(h, 'announcements', ann_walk)
     (out / 'index.html').write_text(h, encoding='utf-8')
+    # The page's weeks, each a file beside it since audit A3 (the page lists them by name, and the names stay).
+    for f in sorted((out / 'weeks').glob('*.json')) if (out / 'weeks').exists() else []:
+        f.write_text(json.dumps(walk(json.loads(f.read_text(encoding='utf-8'))), ensure_ascii=False), encoding='utf-8')
     for f in sorted((out / 'jukebox').glob('*.json')) if (out / 'jukebox').exists() else []:
         d = json.loads(f.read_text(encoding='utf-8'))
         d['e'] = [walk(e) for e in d['e']]

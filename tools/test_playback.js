@@ -27,7 +27,12 @@ const HTML = fs.readFileSync(htmlPath, 'utf8');
 // ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say).
 const SHIFT = (+process.env.ND_DAYS || 0) * 86400, tnow = () => Date.now() / 1000 + SHIFT;
 const code = HTML.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
-const INLINE = JSON.parse(HTML.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]);
+// The page's weeks (audit A3): a built page carries each week's Monday and the name of its file beside the page
+// (dist/weeks/), which it fetches as it starts; a check's own page (inlined) carries them written in. The checks
+// schedule from them whole, as the page does once they're in.
+const OWN = JSON.parse(HTML.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]);
+const FILES = Array.isArray(OWN) ? OWN.filter((s) => s && s.src).map((s) => s.src) : [];
+const INLINE = Array.isArray(OWN) ? OWN.map((s) => (s && s.src ? JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), s.src), 'utf8')) : s)) : OWN;
 const snapshotted = Array.isArray(INLINE); // pages built before weekly snapshots inline one catalog
 const api = new Function('CAT', code + `\nreturn { STATIONS, parseCatalog, makeScheduler, ia${snapshotted ? ', loadSnapshots, schedulerFor, EPOCH, WEEK, weekOf' : ''}${/function annPick/.test(code) ? ', annPick, annChime' : ''}${/const annChoose/.test(code) ? ', annChoose' : ''} };`)(null);
 // The stations' recorded announcements the page carries (tools/build.py), served from beside it.
@@ -52,7 +57,22 @@ function thisWeek(extra) {
   for (const s of INLINE.slice(1)) { if (api.weekOf(s.from) > w) break; cat = s.partial ? Object.assign({}, cat, s.catalog) : s.catalog; ex = s.exclude || ex; }
   return [Object.assign({ from: new Date((api.EPOCH + w * api.WEEK) * 1000).toISOString().slice(0, 10), exclude: ex, catalog: JSON.parse(JSON.stringify(cat)) }, extra)];
 }
-const inlined = (snaps) => HTML.split('<script id="catalog" type="application/json">')[0] + '<script id="catalog" type="application/json">' + JSON.stringify(snaps).replace(/</g, '\\u003c') + '</script>' + HTML.split('<script id="catalog" type="application/json">')[1].split('</script>').slice(1).join('</script>');
+// A check's own page: the built page with these weeks written in, and without the preloads of the built page's weeks.
+const inlined = (snaps) => (HTML.split('<script id="catalog" type="application/json">')[0] + '<script id="catalog" type="application/json">' + JSON.stringify(snaps).replace(/</g, '\\u003c') + '</script>' + HTML.split('<script id="catalog" type="application/json">')[1].split('</script>').slice(1).join('</script>'))
+  .replace(/\n<link rel="preload" href="weeks\/[0-9a-f]+\.json" as="fetch" crossorigin>/g, '');
+// The page's weeks, from beside it (dist/weeks/). The first `fails` requests for each file get that status (a 503,
+// as a hiccup at GitHub Pages would give), or every one does with fails: Infinity; each request is noted, with when
+// it came. After the page's own route, so it comes first.
+async function serveWeeks(ctx, opt = {}) {
+  const asked = [];
+  await ctx.route('http://nd.test/weeks/**', (r) => {
+    const u = new URL(r.request().url()).pathname, f = path.join(path.dirname(htmlPath), decodeURIComponent(u)), n = asked.filter((x) => x.u === u).length + 1;
+    asked.push({ u, n, at: performance.now() });
+    if (n <= (opt.fails || 0)) return r.fulfill({ status: opt.status || 503, body: 'unavailable' });
+    return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
+  });
+  return asked;
+}
 const url = (seg) => api.ia(seg.id, seg.f);
 
 // ---- the moments to test
@@ -190,6 +210,7 @@ async function open(browser, sc, opt) {
     if (n <= (sc.crateFails || 0)) return r.fulfill({ status: 503, body: 'unavailable' });
     return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
   });
+  await serveWeeks(ctx);
   await ctx.addInitScript(init, { offset: Math.round((sc.at - (sc.lead || 14)) * 1000 - Date.now()), strict: opt.strict, timers: opt.timers, unmute: !!sc.unmute, storage: sc.storage || null, fast: !!sc.fast });
   const page = await ctx.newPage();
   const errors = [];
@@ -420,6 +441,89 @@ async function licenseCard(browser) {
 // A page left open learns of a new build (audit A2, 3 Dec): back in the foreground it asks for version.json, and with
 // a newer build out, a radio that's off loads it at once; one that's playing shows the update line instead, and loads
 // the newer build when it's turned off.
+// The page's weeks come in files beside it (audit A3, 4 Dec), which its head preloads. A context for checking how
+// they load: the page, its weeks (serveWeeks, opt), and the Archive and fonts refused, as nothing here plays.
+async function weeksPage(browser, opt, qs = '') {
+  const ctx = await browser.newContext(), errors = [], t = { ctx, errors, loads: 0, versions: 0 };
+  await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
+  await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: HTML }));
+  t.asked = await serveWeeks(ctx, opt);
+  await ctx.route('http://nd.test/version.json*', (r) => { t.versions++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ build: 'newer than this page' }) }); });
+  t.page = await ctx.newPage();
+  t.page.on('pageerror', (e) => errors.push(String(e)));
+  t.page.on('load', () => t.loads++);
+  await t.page.goto('http://nd.test/?debug=1' + qs);
+  return t;
+}
+const started = (page, ms) => page.waitForFunction(() => window.SKY, null, { timeout: ms }).then(() => true, () => false);
+const waitLine = (page) => page.evaluate(() => (document.getElementById('wait').hidden ? '' : document.getElementById('waitNote').textContent));
+
+// The page asks for each of its weeks once, the preload and its own fetch being one request, and the radio starts
+// from them: the weeks it carries, its stations on the dial, no line saying it's waiting.
+async function weeksLoad(browser) {
+  const name = "the page's weeks: each file asked for once, preload and fetch together, and the radio starts from them";
+  if (!FILES.length) return { name: name + ' (this page has its weeks written in)', ok: true, problems: [], log: '' };
+  const t = await weeksPage(browser, {}), { page } = t, problems = [];
+  if (!(await started(page, 15000))) problems.push('the radio never started');
+  else {
+    for (const f of FILES) { const n = t.asked.filter((x) => x.u === '/' + f).length; if (n !== 1) problems.push(`${f}: asked for ${n} times, not once`); }
+    const st = await page.evaluate(() => ({ weeks: window.SKY.snapshots, rows: document.querySelectorAll('#rows .row').length, log: window.SKY.log() }));
+    if (JSON.stringify(st.weeks) !== JSON.stringify(OWN.map((s) => s.from))) problems.push(`the radio has the weeks ${st.weeks.join(', ')}; the page lists ${OWN.map((s) => s.from).join(', ')}`);
+    if (!st.rows) problems.push('no station on the dial');
+    if (await waitLine(page)) problems.push('the line saying the radio is waiting for its schedule shows, with the schedule in');
+    if (!/the schedule: the week of [\d-]+(, the week of [\d-]+)*, in \d+ ms/.test(st.log)) problems.push('no line in the log for the weeks coming in');
+  }
+  const log = await page.evaluate(() => (window.SKY ? window.SKY.log() : ''));
+  for (const e of t.errors) problems.push('page error: ' + e);
+  await t.ctx.close();
+  return { name, ok: !problems.length, problems, log };
+}
+
+// A week's file fails twice (GitHub Pages having a moment): the page says it's waiting, asks again 2 and 10 seconds
+// on, and on the third try the radio starts and the line goes.
+async function weeksRetry(browser) {
+  const name = "the page's weeks fail twice: it says it's waiting, asks again 2 and 10 s on, then starts";
+  if (!FILES.length) return { name: name + ' (this page has its weeks written in)', ok: true, problems: [], log: '' };
+  const t = await weeksPage(browser, { fails: 2 }), { page } = t, problems = [];
+  await sleep(1000);
+  if (!/didn’t load/.test(await waitLine(page))) problems.push(`a second after the first try failed, the line at the top says: ${JSON.stringify(await waitLine(page))}`);
+  if (await page.evaluate(() => !!window.SKY)) problems.push('the radio started without its weeks');
+  if (!(await started(page, 20000))) problems.push(`the radio never started; asked ${t.asked.length} times`);
+  else {
+    for (const f of FILES) {
+      const got = t.asked.filter((x) => x.u === '/' + f), gaps = got.slice(1).map((x, i) => (x.at - got[i].at) / 1000);
+      if (got.length !== 3) problems.push(`${f}: asked for ${got.length} times; expected 3`);
+      [2, 10].forEach((w, i) => { if (gaps[i] != null && gaps[i] < w * 0.8) problems.push(`${f}: try ${i + 2} came ${gaps[i].toFixed(1)} s after the last; it should wait ${w} s`); });
+    }
+    if (await waitLine(page)) problems.push('the waiting line still shows, with the schedule in');
+    const log = await page.evaluate(() => window.SKY.log());
+    if (!/the week of [\d-]+ didn't load: HTTP 503; trying again in 2 s/.test(log) || !/the week of [\d-]+ didn't load: HTTP 503; trying again in 10 s/.test(log)) problems.push("no lines in the log for the weeks not loading, and when they'd be asked for again");
+    if (!/the week of [\d-]+: in on try 3/.test(log)) problems.push('no line in the log for the weeks coming in on the third try');
+  }
+  const log = await page.evaluate(() => (window.SKY ? window.SKY.log() : ''));
+  for (const e of t.errors) problems.push('page error: ' + e);
+  await t.ctx.close();
+  return { name, ok: !problems.length, problems, log };
+}
+
+// The page's weeks aren't there at all, and a newer build is out: this is a browser's copy of the page from before
+// a republish replaced its weeks, so the page loads the newer build, once. The copy that comes back is the same
+// here, so it doesn't load again: it says it's waiting, and keeps asking for its weeks.
+async function weeksStale(browser) {
+  const name = "a page whose weeks are gone, with a newer build out: it loads that once, not over and over";
+  if (!FILES.length) return { name: name + ' (this page has its weeks written in)', ok: true, problems: [], log: '' };
+  const t = await weeksPage(browser, { fails: Infinity, status: 404 }), { page } = t, problems = [];
+  for (let i = 0; i < 50 && t.loads < 2; i++) await sleep(100);
+  if (t.loads < 2) problems.push(t.versions ? 'its weeks gone and a newer build out, the page did not load it' : 'its weeks gone, the page did not ask for version.json');
+  await sleep(3500); // past the reloaded copy's first and second tries
+  if (t.loads > 2) problems.push(`the page loaded ${t.loads - 1} times: once, then it should wait`);
+  if (t.versions > 2) problems.push(`it asked for version.json ${t.versions} times: once a page`);
+  if (!/didn’t load/.test(await waitLine(page))) problems.push(`the line at the top says: ${JSON.stringify(await waitLine(page))}`);
+  for (const e of t.errors) problems.push('page error: ' + e);
+  await t.ctx.close();
+  return { name, ok: !problems.length, problems, log: '' };
+}
+
 async function newBuild(browser) {
   const name = 'a newer build: loaded at once with the radio off, and on power-off while playing';
   const ctx = await browser.newContext(), problems = [], errors = [];
@@ -431,6 +535,7 @@ async function newBuild(browser) {
   });
   await ctx.route('https://archive.org/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   await ctx.route('http://nd.test/version.json*', (r) => { asked++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ build: 'newer than this page' }) }); });
+  await serveWeeks(ctx);
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('load', () => loads++);
@@ -465,6 +570,7 @@ async function idleRestyle(browser) {
     return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
   });
   await ctx.route('https://archive.org/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await serveWeeks(ctx);
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('http://nd.test/');
@@ -889,8 +995,10 @@ async function limiterSettings(browser) {
     const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
     return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'audio/mpeg', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
   });
+  await serveWeeks(ctx);
   const page = await ctx.newPage();
   await page.goto('http://nd.test/');
+  await page.waitForFunction(() => window.SKY); // the radio starts once its weeks are in (audit A3)
   // The page's own self-test (?selftest=1 shows it): the limiter, the high-pass and the fade, rendered offline,
   // and station breaks readied from the stations' recordings by the browser's decoder.
   const r = await page.evaluate(() => window.SKY.selftest());
@@ -1217,6 +1325,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     if (slowMs && r.request().method() === 'HEAD') await sleep(slowMs);
     return r.fulfill({ status: 200, contentType: 'text/html', headers: { date: new Date(Date.now() + skewMs).toUTCString() }, body: HTML });
   });
+  await serveWeeks(ctx);
   const page = await ctx.newPage();
   await page.goto('http://nd.test/?debug=1');
   let c = null;
@@ -1248,6 +1357,9 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['the content policy: injected markup runs no script, and nothing loads from elsewhere', () => policyRefuses(browser)],
     ['an idle page restyles a few times a second, not every frame', () => idleRestyle(browser)],
     ['a newer build: loaded at once with the radio off, and on power-off while playing', () => newBuild(browser)],
+    ["the page's weeks: each file asked for once, preload and fetch together, and the radio starts from them", () => weeksLoad(browser)],
+    ["the page's weeks fail twice: it says it's waiting, asks again 2 and 10 s on, then starts", () => weeksRetry(browser)],
+    ['a page whose weeks are gone, with a newer build out: it loads that once, not over and over', () => weeksStale(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push([n, f]);

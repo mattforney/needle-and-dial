@@ -289,6 +289,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
 </head>
 <body>
 <div class="pv" id="upd" role="status" hidden><b>Update</b><span class="pv-note">A newer version of Needle &amp; Dial is out. It loads the next time you turn the radio off.</span><span class="pv-sw"><button type="button" id="updNow">Load it now</button></span></div>
+<div class="pv" id="wait" role="status" hidden><b>Schedule</b><span class="pv-note" id="waitNote"></span></div>
 <div class="pv" id="pv" hidden><b>Preview</b><span class="pv-note" id="pvNote"></span><span class="pv-sw" role="group" aria-label="Limiter"><span>Limiter</span><button type="button" data-lim="1" aria-pressed="true">On</button><button type="button" data-lim="0" aria-pressed="false">Off</button></span><span class="pv-now" id="pvNow" aria-live="off"></span></div>
 <div class="wrap">
 <header class="top">
@@ -394,10 +395,120 @@ body.has-dbg .wrap{padding-bottom:42vh}
 <script id="announcements" type="application/json">__ANNOUNCE__</script>
 <script id="rights" type="application/json">__RIGHTS__</script>
 <script>
-{
+(async () => {
 __ENGINE__
 
-const SNAPS = loadSnapshots(JSON.parse(document.getElementById('catalog').textContent));
+/* Debug log: add ?debug=1 to the address. Kept in localStorage so it survives a reload. It comes first, so the page's
+   weeks loading (below), and any failure meanwhile, go into it too. */
+const $ = (s) => document.querySelector(s);
+const QS = new URLSearchParams(location.search);
+const BUILD = '__BUILD__';
+const PREVIEW = __PREVIEW__; // the preview build's note (tools/build.py --preview), or null
+const UPDATE = { build: '' }; // a newer build seen by checkBuild, that loads when the radio is turned off
+const DEBUG_PAGE = __DEBUG__; // dist/index-debug.html (tools/build.py --debug): the log on unless the address says ?debug=0
+const DBG = { on: QS.get('debug') === '1' || (DEBUG_PAGE && QS.get('debug') !== '0'), lines: [], hb: 0, paint: 0 };
+// The log kept from before a reload: its lines, if it's a list of them (audit S6); otherwise it starts again.
+if (DBG.on) { try { const v = JSON.parse(localStorage.getItem('needle-dial.debug') || '[]'); if (Array.isArray(v)) DBG.lines = v.filter((x) => typeof x === 'string').slice(-3000); } catch (e) {} }
+function dlog(msg) {
+  const d = new Date();
+  DBG.lines.push(d.toTimeString().slice(0, 8) + '.' + String(d.getMilliseconds()).padStart(3, '0') + (document.hidden ? ' [bg] ' : ' ') + msg);
+  if (DBG.lines.length > 3000) DBG.lines.splice(0, DBG.lines.length - 3000); // room for several hours with the screen locked
+  if (!DBG.on) return;
+  try { localStorage.setItem('needle-dial.debug', JSON.stringify(DBG.lines)); } catch (e) {}
+  if (!DBG.paint) DBG.paint = setTimeout(paintDbg, 150);
+}
+// The page's own failures go into this log too (audit T3), so a listener's report carries them: an error nothing
+// caught, with the line and function it came from, and a promise that failed with nothing to catch it. An error
+// from a script that isn't the page's (a browser extension's, the page having none of its own) is noted as such,
+// without its address. One that comes again and again (in the carrier's loop, say) is written its first three
+// times, then counted at its 10th, 100th and each 1,000th, so it can't push the rest of the log out. It comes ahead
+// of the page's weeks, so a failure while they load is caught too; one in the engine, above, isn't, and keeps the
+// page from starting at all.
+{
+  const seen = new Map(), here = location.href.split('#')[0];
+  const fnOf = (stack) => { // the function the error came from: the stack's first frame, as Chrome or Firefox and Safari write it
+    for (const l of String(stack || '').split('\n')) {
+      const m = /^\s+at (?:async )?(?:([\w$.<>]+) \()?/.exec(l) || /^([^@]*)@\S*:\d+:\d+$/.exec(l);
+      if (m) return m[1] || '';
+    }
+    return '';
+  };
+  const note = (kind, msg, at) => {
+    try {
+      const key = kind + '|' + msg + '|' + at, n = (seen.get(key) || 0) + 1;
+      if (seen.size > 1000) seen.clear(); // a thousand different failures: count afresh
+      seen.set(key, n);
+      if (n <= 3 || n === 10 || n === 100 || n % 1000 === 0) dlog(`${kind}: ${String(msg).slice(0, 300)}${at ? ` (${at})` : ''}${n > 3 ? `, ${n} times now` : ''}`);
+    } catch (e) {} // the log itself failing: nothing to be done here
+  };
+  const named = (x) => (x instanceof Error ? `${x.name}: ${x.message}` : typeof x === 'string' ? x : (() => { try { return JSON.stringify(x); } catch (e) { return String(x); } })());
+  addEventListener('error', (e) => {
+    if (!(e instanceof ErrorEvent)) return;
+    const own = !!e.filename && e.filename.split('#')[0] === here, fn = own && e.error ? fnOf(e.error.stack) : '';
+    const where = own ? (e.lineno ? `line ${e.lineno}:${e.colno}` : '') + (fn ? ' in ' + fn : '') : `not the page's own script${/^[a-z-]+:/.test(e.filename || '') ? ': ' + e.filename.split(':')[0] : ''}`;
+    note('page error', e.error ? named(e.error) : String(e.message || 'unknown').replace(/^Uncaught /, ''), where.trim());
+  });
+  addEventListener('unhandledrejection', (e) => { const fn = e.reason instanceof Error ? fnOf(e.reason.stack) : ''; note('unhandled rejection', named(e.reason), fn ? 'in ' + fn : ''); });
+}
+function paintDbg() { DBG.paint = 0; const pre = $('#dbgLog'); if (!DBG.on || !pre || document.hidden) return; const atEnd = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 8; pre.textContent = DBG.lines.slice(-200).join('\n'); if (atEnd) pre.scrollTop = pre.scrollHeight; }
+
+// The weeks the page plays (audit A3, 4 Dec): this week's schedule and any drafted for later weeks. On the site each
+// is a file of its own beside the page (dist/weeks/, named by its content, so a browser's copy of an older week is
+// never taken for it), which the page's head preloads, so it comes alongside the page; the radio starts once they're
+// in. Written into the page they were two thirds of it, sent again with every build. A page with its weeks written
+// in (a preview, next.html, a test's own) starts at once. A file that doesn't come is asked for again 2, 10 and 60
+// seconds on, then every five minutes, and at once when the page comes back into view or back online, as the
+// Jukebox's records are, with a line at the top saying the radio is waiting for it. A file that isn't there at all
+// is one a newer build replaced, and this page a browser's copy from before it: with a newer build out (version.json,
+// audit A2), the page loads that, once.
+const WEEKS = await loadWeeks(JSON.parse(document.getElementById('catalog').textContent));
+async function loadWeeks(list) {
+  const t0 = performance.now();
+  if (!Array.isArray(list) || !list.some((s) => s.src)) return list;
+  const box = $('#wait'), show = (m) => { $('#waitNote').textContent = m; box.hidden = false; };
+  if (location.protocol === 'file:') { show('Opened as a file, the page can’t fetch its schedule from beside it. Serve the folder instead (python3 -m http.server -d dist) and open the page from there.'); return new Promise(() => {}); }
+  const slow = setTimeout(() => show('This week’s schedule is still on its way. The radio is ready the moment it arrives.'), 4000);
+  const naps = new Set(), wake = () => { for (const early of [...naps]) early(); }, seen = () => { if (!document.hidden) wake(); };
+  const nap = (sec) => new Promise((ok) => {
+    const t1 = performance.now(), done = () => { clearTimeout(t); naps.delete(early); ok(); };
+    const early = () => { if (performance.now() - t1 >= 10000) done(); }, t = setTimeout(done, sec * 1000);
+    naps.add(early);
+  });
+  document.addEventListener('visibilitychange', seen); addEventListener('online', wake);
+  let asked = false;
+  const newer = async () => { // a week's file not there: is a newer build out? Then this page is older than the site.
+    try {
+      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }), v = r.ok ? await r.json() : null;
+      if (!v || typeof v.build !== 'string' || !v.build || v.build === BUILD || sessionStorage.getItem('needle-dial.stale') === BUILD) return;
+      sessionStorage.setItem('needle-dial.stale', BUILD); // so a copy that comes back the same isn't loaded again and again
+      dlog(`a newer build is out (${v.build}): loading it`); location.reload();
+    } catch (e) {} // no answer, or no storage to stop a loop with: the page keeps asking for its week instead
+  };
+  const one = async (s) => {
+    for (let k = 0; ; k++) {
+      try {
+        const r = await fetch(s.src);
+        if (r.status === 404 && !asked) { asked = true; newer(); }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const w = await r.json();
+        if (!w || w.from !== s.from || !w.catalog) throw new Error('not that week’s schedule');
+        if (k) dlog(`the week of ${s.from}: in on try ${k + 1}`);
+        return w;
+      } catch (e) {
+        const sec = k < 3 ? [2, 10, 60][k] : 300;
+        dlog(`the week of ${s.from} didn't load: ${e.message || e}; trying again in ${sec} s`);
+        show('This week’s schedule didn’t load. The radio keeps asking for it, and is ready the moment it arrives.');
+        await nap(sec);
+      }
+    }
+  };
+  const got = await Promise.all(list.map((s) => (s.src ? one(s) : s)));
+  clearTimeout(slow); box.hidden = true;
+  document.removeEventListener('visibilitychange', seen); removeEventListener('online', wake);
+  dlog(`the schedule: ${got.map((s) => 'the week of ' + s.from).join(', ')}, in ${Math.round(performance.now() - t0)} ms`);
+  return got;
+}
+const SNAPS = loadSnapshots(WEEKS);
 const SCH = schedulerFor(SNAPS);
 // A new station whose catalog this week's snapshot doesn't carry yet (Mission Control or the Jukebox, before its
 // first week) isn't on the air: it stays off the dial until a week that has it. The Jukebox's records come in a
@@ -467,7 +578,6 @@ function stationsBack() {
     if (SNAPS.some((s) => (s === s0 || s.week > w0) && coming(S, s))) LATE.set(S.key, S); else OFF.add(S.key);
     STATIONS.splice(i, 1);
   } }
-const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // The bands: AM and SW in kHz, FM in MHz. Shortwave runs from the 49-meter band to 10 MHz, past the pirates' 43
 // meters, 40 and 41 (the hams, more broadcasters) and 31 (the world's broadcasters).
@@ -563,64 +673,14 @@ const progLabel = (S, seg) => { if (!seg) return ''; if (seg.tape) return seg.m 
 // A second element loops silence underneath, so the page is never without a playing player,
 // even mid-swap. The carrier runs through Web Audio for the tone switch and signal fading,
 // except on iPhone and iPad, where Web Audio stops when the screen locks.
-const QS = new URLSearchParams(location.search);
 const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const ROUTE = QS.get('audio') === 'direct' ? false : QS.get('audio') === 'webaudio' ? true : !IOS;
 const A = { ctx: null, el: null, keep: null, g: null, src: '', kind: '', t0: 0, len: 0, loop: false, fade: 1, skip: 0, lead: 0, cont: false, over: false, pre: null, fadedOut: false, it: null, lvl: 1, held: false, blocked: false, swapAt: 0, nudgeAt: 0, aim: 0, seekAt: 0, waitAt: 0, progAt: 0, stalls: {}, retryAt: 0, retryKey: '', retries: {} };
 
-/* Debug log: add ?debug=1 to the address. Kept in localStorage so it survives a reload. */
-const BUILD = '__BUILD__';
-const PREVIEW = __PREVIEW__; // the preview build's note (tools/build.py --preview), or null
-const UPDATE = { build: '' }; // a newer build seen by checkBuild, that loads when the radio is turned off
-const DEBUG_PAGE = __DEBUG__; // dist/index-debug.html (tools/build.py --debug): the log on unless the address says ?debug=0
-const DBG = { on: QS.get('debug') === '1' || (DEBUG_PAGE && QS.get('debug') !== '0'), lines: [], hb: 0, paint: 0 };
+// With the debug log on (at the top), ?debug=1&days=n plays the schedule n days on:
 if (DBG.on && QS.get('days')) CLOCK.shift = Math.max(-60, Math.min(60, +QS.get('days') || 0)) * 86400000; // far enough to hear Christmas from a preview built weeks before
 // ?debug=1&at=2026-12-24T20:20-06:00 plays the schedule from that moment instead, within 60 days either way.
 if (DBG.on && QS.get('at') && Math.abs(Date.parse(QS.get('at')) - Date.now()) <= 60 * 86400000) CLOCK.shift = Date.parse(QS.get('at')) - Date.now();
-// The log kept from before a reload: its lines, if it's a list of them (audit S6); otherwise it starts again.
-if (DBG.on) { try { const v = JSON.parse(localStorage.getItem('needle-dial.debug') || '[]'); if (Array.isArray(v)) DBG.lines = v.filter((x) => typeof x === 'string').slice(-3000); } catch (e) {} }
-function dlog(msg) {
-  const d = new Date();
-  DBG.lines.push(d.toTimeString().slice(0, 8) + '.' + String(d.getMilliseconds()).padStart(3, '0') + (document.hidden ? ' [bg] ' : ' ') + msg);
-  if (DBG.lines.length > 3000) DBG.lines.splice(0, DBG.lines.length - 3000); // room for several hours with the screen locked
-  if (!DBG.on) return;
-  try { localStorage.setItem('needle-dial.debug', JSON.stringify(DBG.lines)); } catch (e) {}
-  if (!DBG.paint) DBG.paint = setTimeout(paintDbg, 150);
-}
-// The page's own failures go into this log too (audit T3), so a listener's report carries them: an error nothing
-// caught, with the line and function it came from, and a promise that failed with nothing to catch it. An error
-// from a script that isn't the page's (a browser extension's, the page having none of its own) is noted as such,
-// without its address. One that comes again and again (in the carrier's loop, say) is written its first three
-// times, then counted at its 10th,
-// 100th and each 1,000th, so it can't push the rest of the log out. An error before this point, as the page starts,
-// isn't caught here: it keeps the page from starting at all.
-{
-  const seen = new Map(), here = location.href.split('#')[0];
-  const fnOf = (stack) => { // the function the error came from: the stack's first frame, as Chrome or Firefox and Safari write it
-    for (const l of String(stack || '').split('\n')) {
-      const m = /^\s+at (?:async )?(?:([\w$.<>]+) \()?/.exec(l) || /^([^@]*)@\S*:\d+:\d+$/.exec(l);
-      if (m) return m[1] || '';
-    }
-    return '';
-  };
-  const note = (kind, msg, at) => {
-    try {
-      const key = kind + '|' + msg + '|' + at, n = (seen.get(key) || 0) + 1;
-      if (seen.size > 1000) seen.clear(); // a thousand different failures: count afresh
-      seen.set(key, n);
-      if (n <= 3 || n === 10 || n === 100 || n % 1000 === 0) dlog(`${kind}: ${String(msg).slice(0, 300)}${at ? ` (${at})` : ''}${n > 3 ? `, ${n} times now` : ''}`);
-    } catch (e) {} // the log itself failing: nothing to be done here
-  };
-  const named = (x) => (x instanceof Error ? `${x.name}: ${x.message}` : typeof x === 'string' ? x : (() => { try { return JSON.stringify(x); } catch (e) { return String(x); } })());
-  addEventListener('error', (e) => {
-    if (!(e instanceof ErrorEvent)) return;
-    const own = !!e.filename && e.filename.split('#')[0] === here, fn = own && e.error ? fnOf(e.error.stack) : '';
-    const where = own ? (e.lineno ? `line ${e.lineno}:${e.colno}` : '') + (fn ? ' in ' + fn : '') : `not the page's own script${/^[a-z-]+:/.test(e.filename || '') ? ': ' + e.filename.split(':')[0] : ''}`;
-    note('page error', e.error ? named(e.error) : String(e.message || 'unknown').replace(/^Uncaught /, ''), where.trim());
-  });
-  addEventListener('unhandledrejection', (e) => { const fn = e.reason instanceof Error ? fnOf(e.reason.stack) : ''; note('unhandled rejection', named(e.reason), fn ? 'in ' + fn : ''); });
-}
-function paintDbg() { DBG.paint = 0; const pre = $('#dbgLog'); if (!DBG.on || !pre || document.hidden) return; const atEnd = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 8; pre.textContent = DBG.lines.slice(-200).join('\n'); if (atEnd) pre.scrollTop = pre.scrollHeight; }
 
 /* Station sounds: synthesized once per station into WAV files the carrier plays like any other. */
 const SR = 16000;
@@ -1713,7 +1773,7 @@ function runSelftest() {
 }
 if (QS.get('selftest') === '1') runSelftest();
 window.SKY = { R, STATIONS, SCH, A, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, log: () => DBG.lines.join('\n'), clock: CLOCK, snapshots: SNAPS.map(s => s.from), get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
-}
+})();
 </script>
 </body>
 </html>
