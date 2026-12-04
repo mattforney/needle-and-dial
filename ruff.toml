@@ -1,0 +1,6 @@
+# Ruff (audit T5): pyflakes (F) and bugbear (B) over all the Python, as the 2 Dec audit ran them. CI runs it with
+# the rest (tools/lint.js); dist/ and node_modules/ are left out by Ruff's own defaults.
+target-version = "py312"  # the runner's Python; some research scripts use 3.12's f-strings
+
+[lint]
+select = ["F", "B"]

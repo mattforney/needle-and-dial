@@ -1,0 +1,2 @@
+# Ruff, the Python linter CI runs (tools/lint.js, audit T5): the version the 2 Dec audit ran.
+ruff==0.17.6
