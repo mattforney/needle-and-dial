@@ -556,7 +556,8 @@ const A = { ctx: null, el: null, keep: null, g: null, src: '', kind: '', t0: 0, 
 const BUILD = '__BUILD__';
 const PREVIEW = __PREVIEW__; // the preview build's note (tools/build.py --preview), or null
 const UPDATE = { build: '' }; // a newer build seen by checkBuild, that loads when the radio is turned off
-const DBG = { on: QS.get('debug') === '1' || (__DEBUG__ && QS.get('debug') !== '0'), lines: [], hb: 0, paint: 0 };
+const DEBUG_PAGE = __DEBUG__; // dist/index-debug.html (tools/build.py --debug): the log on unless the address says ?debug=0
+const DBG = { on: QS.get('debug') === '1' || (DEBUG_PAGE && QS.get('debug') !== '0'), lines: [], hb: 0, paint: 0 };
 if (DBG.on && QS.get('days')) CLOCK.shift = Math.max(-60, Math.min(60, +QS.get('days') || 0)) * 86400000; // far enough to hear Christmas from a preview built weeks before
 // ?debug=1&at=2026-12-24T20:20-06:00 plays the schedule from that moment instead, within 60 days either way.
 if (DBG.on && QS.get('at') && Math.abs(Date.parse(QS.get('at')) - Date.now()) <= 60 * 86400000) CLOCK.shift = Date.parse(QS.get('at')) - Date.now();

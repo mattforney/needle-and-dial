@@ -91,13 +91,13 @@ def numbers_crate(lib, k):
         return {'k': 'numbers', 'p': [], 'f': []}
     shows = sorted(((n, e) for n, p in enumerate(lib['p']) for e in p['e']), key=lambda s: show_key(lib['p'][s[0]]['i'], s[1]))
     at, total = [], 0.0
-    for n, e in shows:
+    for _n, e in shows:
         at.append(total)
         total += float(e.split('|')[1])
     want = CRATE_HOURS * 3600
     start = ((k - k0) * want) % total if total else 0
     end = start + want
-    pick = [s for s, t in zip(shows, at) if start <= t < end or t < end - total]  # the second: round the end to the start
+    pick = [s for s, t in zip(shows, at, strict=True) if start <= t < end or t < end - total]  # the second: round the end to the start
     by = {}
     for n, e in pick:
         by.setdefault(n, []).append(e)

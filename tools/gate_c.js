@@ -187,7 +187,6 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   // ---- Screen reader: the accessibility tree.
   const cdp = await ctx.newCDPSession(page); await cdp.send('Accessibility.enable');
   const { nodes } = await cdp.send('Accessibility.getFullAXTree');
-  const prop = (n, k) => { const p = (n.properties || []).find((x) => x.name === k); return p ? p.value.value : undefined; };
   const live = nodes.filter((n) => !n.ignored);
   const controls = live.filter((n) => ['button', 'slider', 'link', 'combobox', 'checkbox', 'textbox'].includes(n.role && n.role.value));
   const unnamed = controls.filter((n) => !(n.name && n.name.value && n.name.value.trim()));

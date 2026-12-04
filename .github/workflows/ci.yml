@@ -1,10 +1,17 @@
 name: CI
 
+# On pushes to main and on pull requests (audit O3): a branch's push no longer runs it a second time beside its pull
+# request, and a newer push to a pull request cancels the run it replaces. A run on main is never cancelled: each
+# one publishes.
 on:
   push:
-    branches-ignore: [gh-pages]
+    branches: [main]
   pull_request:
   workflow_dispatch: # the weekly Archive check starts this after saving a snapshot
+
+concurrency:
+  group: ci-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
 
 # Every job reads; only publish writes, and only to gh-pages (audit S1).
 permissions:
@@ -13,6 +20,7 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20 # a run takes about 7 minutes; a hung browser no longer holds a runner for six hours (audit O3)
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -20,57 +28,28 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
-      - name: Build
-        run: python3 tools/build.py --preview
-      - name: Schedule checks
-        run: node tools/test_engine.js
-      - name: Christmas and New Year's schedule
-        run: node tools/test_holiday.js
-      - name: Archive check logic
-        run: node tools/test_archive_check.js
-      - name: Snapshot tool
-        run: python3 tools/test_snapshot.py
-      - name: The catalog builders' slur screens fail closed
-        run: python3 tools/test_screens.py
-      - name: No e-mail address in the repository
-        run: python3 tools/test_privacy.py
-      - name: Licenses and credits for the cards
-        run: python3 tools/test_rights.py
-      - name: What the build writes into the page's scripts
-        run: python3 tools/test_page_data.py
-      - name: The review pages build
-        run: python3 tools/test_review.py
-      - name: The catalog builders make what is committed, and 6925's rules hold
-        run: python3 tools/test_builders.py
-        # On the weekly check's run this doesn't hold back the publish: a file measured for the first time, or
-        # again, can change what the 6925 and Jukebox builders make. It shows as a warning; rebuild and commit.
-        continue-on-error: ${{ github.event_name == 'workflow_dispatch' }}
-      - name: The live-site check
-        run: python3 tools/test_site_check.py
-      - name: Log checker
-        run: node tools/test_check_log.js
-      - name: Levels rules
-        run: node tools/test_levels.js
-      - name: Install test tools
-        run: npm ci
-      - name: Report form
-        run: node tools/test_report_form.js
-      - name: Playback checks
-        run: node tools/test_playback.js
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Install the test tools, and Ruff
+        run: |
+          npm ci
+          python -m pip install -q --require-hashes -r requirements/lint.txt
+      # Everything else is one list, tools/ci.js, which npm run ci runs here and anywhere else (audit T7): each check
+      # is a group in this step's log, a failure an annotation.
+      - name: Build, test and lint (npm run ci)
+        run: npm run ci
         env:
           CHROME_PATH: /usr/bin/google-chrome
-          # Four pages at a time on the runner's four cores, not six: the checks keep real time (audit T8).
+          # Four pages at a time on the runner's four cores, not six: the playback checks keep real time (audit T8).
           ND_PAR: 4
-      - name: Keyboard and screen-reader checks (Gate C)
-        run: node tools/gate_c.js
-        env:
-          CHROME_PATH: /usr/bin/google-chrome
 
   # Publishes main to GitHub Pages through the gh-pages branch, only after the build and every check pass.
   publish:
     needs: build-and-test
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:

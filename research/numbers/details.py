@@ -15,7 +15,7 @@ import concurrent.futures as cf, gzip, json, os, re, sys, time, urllib.parse, ur
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from survey import FIELDS, get, scrape, text, secs_of  # noqa: E402
+from survey import get, scrape, text, secs_of  # noqa: E402
 
 OFFSHORE = ['radio caroline', 'radio london', 'wonderful radio london', 'big l', 'radio 390', 'radio scotland', 'swinging radio england',
             'britain radio', 'radio 270', 'radio essex', 'radio sutch', 'radio invicta', 'king radio', 'radio 355', 'radio 227',

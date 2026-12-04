@@ -13,6 +13,8 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 | `src/stations.json` | The stations (one a line) and the schedule's settings, each with a note: the weeks' start, the load gap, the station break and its first week, 6925's crate, and the first weeks of the stations that start later. The engine and the Python tools (`tools/ndlib.py`) both read it, so each is set in one place |
 | `catalog/` | One JSON file per station, listing the Archive items it plays |
 | `tools/build.py` | Builds `dist/index.html`, with this week's snapshot and any later drafts inlined, plus `dist/catalog.json` (the catalog as it stands) and `dist/version.json` (the build, which an open page checks every hour and loads when it's newer) |
+| `tools/ci.js` | Everything CI runs, in CI's order, as one list: `npm run ci` runs it, and CI runs `npm run ci` (audit T7), so a pass here is a pass there; `npm test` runs it without the three checks that need Chrome |
+| `tools/lint.js` | ESLint's recommended rules over every JavaScript file and the page's own script (`eslint.config.mjs`), and Ruff's pyflakes and bugbear rules over the Python (`ruff.toml`): both must be clean (audit T5) |
 | `tools/test_engine.js` | Audits each week of schedule for every station: no gaps or overlaps, the legal ID at every top of the hour, programs on the minutes their station's clock allows, nothing running through the hour except long-form programs, nothing faded, week boundaries intact |
 | `tools/archive_check.js` | The weekly Archive check: confirms every catalog file still exists, still downloads, hasn't turned stream-only and keeps its length (`tools/test_archive_check.js` tests it offline) |
 | `tools/rights.py` | Looks up every catalog item's license and creator on the Archive and writes `catalog/rights.json`: the items under a Creative Commons license (CC0 aside), whose cards name the license, with a link to it, and credit the creator. The weekly Archive check runs it, and so does any branch that changes it (`rights.yml`); `tools/test_rights.py` tests it offline |
@@ -44,9 +46,12 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 
 ## Build and test
 
-Needs Python 3 and Node 18 or later. The playback test and Gate C also need Google Chrome, and they and the report form check need `npm install` (four dev packages: `playwright-core`, `pngjs`, `yaml` and `axe-core`, which Gate C runs over the page).
+Needs Python 3.12 and Node 20.19 or later. The playback test and Gate C also need Google Chrome, and they, the report form check and the lint need `npm ci` (the dev packages: `playwright-core`, `pngjs`, `yaml`, `axe-core`, which Gate C runs over the page, and ESLint with its two config packages). The lint also needs Ruff, at the version `requirements/lint.txt` pins.
 
 ```
+npm run ci                   # everything CI runs, as CI runs it (tools/ci.js); npm test, the same without the checks that need Chrome
+node tools/ci.js --from Playback  # from the first check whose name holds that word
+node tools/lint.js           # ESLint and Ruff; Ruff is the version requirements/lint.txt pins (python3 -m pip install --require-hashes -r requirements/lint.txt)
 python3 tools/build.py       # writes dist/index.html, dist/catalog.json, dist/version.json and the approved announcements and jingles in dist/audio/
 python3 tools/build.py --preview  # also dist/preview.html: catalog/levels.json as it stands, on every week, with a limiter switch
 node tools/test_engine.js    # schedule checks; exits non-zero if any fail
@@ -71,7 +76,7 @@ python3 tools/screen.py           # the screened catalogs against their private 
 ND_ONLY='lock time' node tools/test_playback.js  # just the checks whose names match
 ```
 
-`npm run check` runs them all. Open `dist/index.html` in a browser to listen; the programs stream straight from archive.org. Opened as a file, the page can't ready its station breaks, so they play without the chime; `python3 -m http.server -d dist` serves it as the site does. Levels reach the air only with a new week's snapshot, so to hear `catalog/levels.json` before then, open `dist/preview.html` in Chrome or Firefox on a computer: it plays this week's schedule with the levels applied, and its banner switches the limiter on and off and says what it is doing. To check the audio chain in another browser, open the site with `?selftest=1`: it measures the limiter, the high-pass and the fades in that browser and copies the results (the "Self-test in other browsers" workflow runs it in Firefox and WebKit). To hear a later week before it airs, add `?debug=1&days=n`: the radio plays the schedule n days on. GitHub Actions runs the same build and checks on every push, and publishes `main` to <https://mattforney.github.io/needle-and-dial/> (through the `gh-pages` branch) once they pass.
+`npm run ci` runs them all, as CI does. Open `dist/index.html` in a browser to listen; the programs stream straight from archive.org. Opened as a file, the page can't ready its station breaks, so they play without the chime; `python3 -m http.server -d dist` serves it as the site does. Levels reach the air only with a new week's snapshot, so to hear `catalog/levels.json` before then, open `dist/preview.html` in Chrome or Firefox on a computer: it plays this week's schedule with the levels applied, and its banner switches the limiter on and off and says what it is doing. To check the audio chain in another browser, open the site with `?selftest=1`: it measures the limiter, the high-pass and the fades in that browser and copies the results (the "Self-test in other browsers" workflow runs it in Firefox and WebKit). To hear a later week before it airs, add `?debug=1&days=n`: the radio plays the schedule n days on. GitHub Actions runs the same build and checks on every push, and publishes `main` to <https://mattforney.github.io/needle-and-dial/> (through the `gh-pages` branch) once they pass.
 
 ## Weekly Archive check
 

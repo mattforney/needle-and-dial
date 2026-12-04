@@ -59,7 +59,7 @@ def audio(files):
         rank = 0 if fmt == 'VBR MP3' else 1
         if stem not in by or rank < by[stem][0]: by[stem] = (rank, f)
     out = []
-    for rank, f in by.values():
+    for _rank, f in by.values():
         out.append({'name': f['name'], 'format': f.get('format'), 'secs': round(secs_of(f.get('length')), 1), 'title': f.get('title') or '', 'size': int(f.get('size') or 0)})
     return sorted(out, key=lambda f: f['name'])
 

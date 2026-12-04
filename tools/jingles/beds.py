@@ -30,7 +30,7 @@ Every mix is the voice at the programs' -20 LUFS and the bed 18 dB under it, at 
 plays alone (and no louder than -20 LUFS over the whole excerpt, so a quiet last chord doesn't lift
 everything before it), with a -2 dBTP ceiling.
 """
-import json, math, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
+import json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SR = 24000  # the announcements' own rate
@@ -121,7 +121,7 @@ def get(url, tries=4):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=60) as r:
                 return r.read()
-        except Exception as e:  # the Archive drops connections now and then
+        except Exception:  # the Archive drops connections now and then
             if k == tries - 1:
                 raise
             time.sleep(2 + 3 * k)
@@ -424,7 +424,6 @@ def jingles(out):
 
 
 def render(out):
-    import numpy as np
     picks = json.load(open(os.path.join(ROOT, 'tools', 'jingles', 'picks.json'), encoding='utf-8'))
     ann = json.load(open(os.path.join(ROOT, 'audio', 'announcements', 'manifest.json'), encoding='utf-8'))
     stations = {s['key']: s for s in ann['stations']}

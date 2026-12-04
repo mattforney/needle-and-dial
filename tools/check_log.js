@@ -21,7 +21,7 @@ const LINE = /^(\d{2}):(\d{2}):(\d{2})\.(\d{3}) ?(\[bg\] ?)?(.*)$/;
 
 // A chat app puts a "[date time] Name: " header on each message and may cut a line where one message
 // ends: drop the headers, starting a new line only where the next message starts one.
-const CHAT = /\r?\n?\[\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,4},? \d{1,2}:\d{2}(?::\d{2})?(?:\s?[AaPp]\.?[Mm]\.?)?\] [^:\n]{1,60}: /g;
+const CHAT = /\r?\n?\[\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4},? \d{1,2}:\d{2}(?::\d{2})?(?:\s?[AaPp]\.?[Mm]\.?)?\] [^:\n]{1,60}: /g;
 const unchat = (text) => String(text).replace(CHAT, (m, at, all) => (/^(\d{2}:\d{2}:\d{2}\.\d{3}|Needle & Dial |Mozilla\/)/.test(all.slice(at + m.length)) ? '\n' : ''));
 
 // Lines in order, with times in seconds that keep counting past midnight.
@@ -317,7 +317,7 @@ function check(text, opt = {}) {
     else if (/keep-alive PAUSED/.test(L.msg)) notes.push(`${L.at} the heartbeat found the keep-alive paused`);
   }
 
-  const { timing, starts, lagged, timed } = recordTiming(inS, lines, out), B = stationBreaks(lines, out);
+  const { timing, starts, timed } = recordTiming(inS, lines, out), B = stationBreaks(lines, out);
 
   const count = (re) => inS.filter((L) => re.test(L.msg)).length;
   const other = [[/^network stalled/, 'network stall', 'network stalls'], [/^file (ended before|is shorter than) its slot/, 'file ran short of its slot (filled)', 'files ran short of their slot (filled)'], [/^file reported ended at /, 'file reported ended early (loaded again)', 'files reported ended early (loaded again)'], [/^resync/, 'resync', 'resyncs'], [/^scheduler was asleep/, 'scheduler nap', 'scheduler naps'], [/^trying the recording again/, 'retry', 'retries'], [/^retry \d+: stalled/, 'stall retry (asked for the recording again)', 'stall retries (asked for the recording again)']].map(([re, one, many]) => [count(re), one, many]).filter(([k]) => k).map(([k, one, many]) => n(k, one, many));

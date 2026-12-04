@@ -8,7 +8,7 @@ Runs on GitHub's servers (the push workflow mission-feed.yml). Writes beside its
   talk.json         per sample file: the share of seconds with someone talking, and the quiet stretches,
                     from each second's loudness against the file's own noise floor (ffmpeg)
 """
-import concurrent.futures as cf, json, os, re, statistics, subprocess, tempfile, time, urllib.parse, urllib.request
+import concurrent.futures as cf, json, os, re, subprocess, tempfile, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = 'needle-and-dial Mission Control survey (https://github.com/mattforney/needle-and-dial)'

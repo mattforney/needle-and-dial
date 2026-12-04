@@ -11,7 +11,7 @@ Build first (`python3 tools/build.py`) and `npm install`. The browser scripts ne
 | `schedule.js` | Builds every station's schedule for each week a built page carries, under six time zones and two locales, compares them, and times the engine. Point it at a page built with later weeks to cover them. | 5 weeks, 119,614 segments, alike everywhere |
 | `perf.js` | What the page downloads, how soon it is usable, its memory, and the processor it takes off and playing, on a desktop and phone-class (4× slower), then where idle time goes. `--profile` adds the busiest functions. | 203 KB; usable in 0.40 s, 1.14 s phone-class; idle off, 6 to 7% of a core (P1) |
 | `catalog_scan.py` | Every catalog's text for characters decoded wrongly, overlong lines and files listed twice. 6925's station names spelled more than one way, with dates left in, or that are only numbers; its card lines without a year or frequency. | 16 decoded wrongly; 56 of 6925's stations spelled more than one way |
-| `lint.sh` | ESLint's recommended rules over the page's script and the Node tools (`eslint.config.mjs`), and Ruff's pyflakes and bugbear rules over the Python, at pinned versions fetched for the run. | The page, clean but for a build-time constant; the tools, 18 notes; the Python, 20 |
+| `../lint.js` (was `lint.sh`) | ESLint's recommended rules over the page's script and the Node tools, and Ruff's pyflakes and bugbear rules over the Python. Since audit T5 it lints every JavaScript and Python file, from the settings at the repository's root (`eslint.config.mjs`, `ruff.toml`), and CI runs it. | The page, clean but for a build-time constant; the tools, 18 notes; the Python, 20 |
 | `lib.js` | What the browser scripts share: a server for the site that answers as GitHub Pages does, Chrome, and the offline Archive | |
 
 ```
@@ -20,7 +20,7 @@ python3 tools/audit/inject.py && node tools/audit/inject_tour.js
 node tools/audit/schedule.js
 node tools/audit/perf.js
 python3 tools/audit/catalog_scan.py
-bash tools/audit/lint.sh
+node tools/lint.js                     # in CI since audit T5 (npm ci, and Ruff from requirements/lint.txt)
 python3 tools/screen.py                # the screened catalogs against their private word lists (see the main README)
 ```
 
