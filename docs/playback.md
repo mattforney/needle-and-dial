@@ -3,7 +3,7 @@
 ## Starting up
 
 - The page's weeks (this week's schedule and any drafted after it) are files beside it, in `weeks/`, which its head
-  preloads, so they come alongside the page; the radio starts once they're in (audit A3). A file that doesn't come is
+  asks for, so they come alongside the page; the radio starts once they're in (audit A3). A file that doesn't come is
   asked for again 2, 10 and 60 seconds on, then every five minutes, with a line at the top saying the radio is
   waiting for it.
 - The Jukebox's records for each week come in a file of their own, in `jukebox/`, fetched once the page is up. Until
