@@ -33,15 +33,16 @@ const PARAMS = ENGINE !== 'firefox', NOPARAMS = PARAMS ? '' : ' · gains as logg
 // WebKit reports a request of the page's own to the site that a reload cut off ("Fetch API cannot load
 // http://nd.test/… due to access control checks") as an error of the page's, though the page caught it: not one.
 const pageError = (list) => (e) => { if (!(ENGINE === 'webkit' && /Fetch API cannot load http:[\s/]*nd\.test\/\S* due to access control checks/.test(String(e)))) list.push(String(e)); };
-// What can't pass in another engine, and why (audit T4): such a check still runs, and its problems are printed, but it
-// doesn't fail the run; one that passes says it can come off the list. Found on the Mac's WebKit, 4 Dec 2026.
+// What can't pass in another engine, or passes only now and then, and why (audit T4): such a check still runs, and its
+// problems are printed, but it doesn't fail the run; one that passes says so, for the list to be looked at again.
+// Found on the Mac's WebKit, 4 Dec 2026, by each check's whole name.
 const KNOWN = {
   webkit: {
     'levels: skip point and gain': "WebKit on the Mac runner starts the next record 2 to 4 s past its slot's load gap, so it plays behind; one for a real iPhone to confirm",
-    'preset saved over another: Undo and Ctrl+Z': "Playwright's WebKit on the Mac never sees the reloaded page's load event, so the reload times out",
+    'preset saved over another: Undo and Ctrl+Z': "Playwright's WebKit on the Mac often never sees the reloaded page's load event, so the reload times out",
   },
 };
-const knownWhy = (name) => { const k = KNOWN[ENGINE] || {}, key = Object.keys(k).find((x) => name.startsWith(x)); return key ? k[key] : ''; };
+const knownWhy = (name) => (KNOWN[ENGINE] || {})[name.replace(/ · passed on its second run, alone$/, '')] || '';
 if (!['chromium', 'firefox', 'webkit'].includes(ENGINE)) throw new Error(`ND_BROWSER=${ENGINE}: chromium, firefox or webkit`);
 const HTML = fs.readFileSync(htmlPath, 'utf8');
 // ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say).
@@ -1444,7 +1445,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   for (const r of results) {
     const why = knownWhy(r.name);
     if (!r.ok && why) known++; else if (!r.ok) fail++;
-    console.log(`${r.ok ? 'PASS' : why ? 'KNOWN' : 'FAIL'}  ${r.name}${why ? (r.ok ? ` (listed as failing in ${ENGINE}: it can come off the list)` : ` (in ${ENGINE}: ${why})`) : ''}`);
+    console.log(`${r.ok ? 'PASS' : why ? 'KNOWN' : 'FAIL'}  ${r.name}${why ? (r.ok ? ` (listed as known to fail in ${ENGINE}, and passed this time)` : ` (in ${ENGINE}: ${why})`) : ''}`);
     for (const p of r.first || []) console.log('      first run: ' + p);
     for (const p of r.problems) console.log('      ' + p);
     if ((process.env.ND_LOG || !r.ok) && r.log) console.log(r.log.split('\n').slice(process.env.ND_LOG ? 0 : -20).map((l) => '      | ' + l).join('\n'));
