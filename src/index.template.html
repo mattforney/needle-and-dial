@@ -395,28 +395,39 @@ const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 const fmtOf = (S, w) => { const y = S.songs && snapFor(w).P[S.songs + 'Year']; return y ? `${S.fmt} · this week, ${String(y).replace('-', '–')}` : S.fmt; };
 // The Jukebox's records: a file for each week beside the page (the build's crates), fetched once the page is up, so
 // the page stays as light as it was. Each goes into its week's catalog as the snapshot's own lists did (levels,
-// load gap, files held out); when this week's are in, the station comes on the dial.
-async function loadCrates() {
-  for (const s of SNAPS) {
-    if (!s.juke || s.juke.done) continue;
-    for (let k = 0; ; k++) {
-      try {
-        const r = await fetch(s.juke.src);
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        const d = await r.json(), mini = { juke: jukeItems(d.e) };
-        excludeFiles(applyGap(applyLevels(mini, d.levels || {}), s.gap), s.exclude);
-        s.P.juke = mini.juke; s.juke.done = true;
-        for (const S of STATIONS) if (S.songs === 'juke') SCH.forget(S);
-        dlog(`the Jukebox's records for the week of ${s.from}: ${mini.juke.length}, ${String(s.juke.y).replace('-', '–')}`);
-        break;
-      } catch (e) {
-        if (k >= 3) { dlog(`the Jukebox's records for the week of ${s.from} didn't load: ${e.message || e}`); break; }
-        await new Promise((ok) => setTimeout(ok, [2, 10, 60][k] * 1000));
-      }
+// load gap, files held out); when this week's are in, the station comes on the dial. A file that doesn't come is
+// asked for again 2, 10 and 60 seconds on, then every five minutes for as long as the page is open, and at once
+// when the page comes back into view or back online, if the last try is 10 seconds past (audit A5): a hiccup
+// longer than a minute at load no longer keeps WJBX off the dial until the listener reloads. Each week's file is
+// fetched on its own, and let go once its week is over.
+const CRATE_WAITS = [2, 10, 60], CRATE_EVERY = 300, CRATE_NAPS = new Set();
+const crateNap = (sec) => new Promise((ok) => {
+  const t0 = performance.now(), done = () => { clearTimeout(t); CRATE_NAPS.delete(early); ok(); };
+  const early = () => { if (performance.now() - t0 >= 10000) done(); }, t = setTimeout(done, sec * 1000);
+  CRATE_NAPS.add(early);
+});
+const crateWake = () => { for (const early of [...CRATE_NAPS]) early(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) crateWake(); });
+addEventListener('online', crateWake);
+async function loadCrate(s) {
+  for (let k = 0; ; k++) {
+    try {
+      const r = await fetch(s.juke.src);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json(), mini = { juke: jukeItems(d.e) };
+      excludeFiles(applyGap(applyLevels(mini, d.levels || {}), s.gap), s.exclude);
+      s.P.juke = mini.juke; s.juke.done = true;
+      for (const S of STATIONS) if (S.songs === 'juke') SCH.forget(S);
+      dlog(`the Jukebox's records for the week of ${s.from}: ${mini.juke.length}, ${String(s.juke.y).replace('-', '–')}${k ? ` (try ${k + 1})` : ''}`);
+      return true;
+    } catch (e) {
+      if (k === CRATE_WAITS.length) dlog(`the Jukebox's records for the week of ${s.from} didn't load: ${e.message || e}; trying again every ${CRATE_EVERY / 60} minutes`);
+      await crateNap(k < CRATE_WAITS.length ? CRATE_WAITS[k] : CRATE_EVERY);
+      if (snapFor(Math.floor((nowS() - EPOCH) / WEEK)).week > s.week) { dlog(`the Jukebox's records for the week of ${s.from}: let go, the week is over`); return false; }
     }
   }
-  stationsBack();
 }
+function loadCrates() { for (const s of SNAPS) if (s.juke && !s.juke.done) loadCrate(s).then((ok) => { if (ok) stationsBack(); }); }
 // A station waiting (LATE) comes on the dial, in its place, once this week has it: its records in (the Jukebox's),
 // or a new week begun that carries it.
 function stationsBack() {
@@ -447,10 +458,19 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '
 const BANDS = ['AM', 'FM', 'SW'];
 const RANGE = { AM: [530, 1700], FM: [87.5, 108], SW: [5800, 10000] };
 const R = { on: false, band: 'AM', f: { AM: 640, FM: 93.3, SW: 6925 }, vol: 0.75, tone: 'hifi' };
-try { Object.assign(R, JSON.parse(localStorage.getItem('needle-dial.v1') || '{}'), { on: false }); } catch (e) {}
-R.f = Object.assign({ AM: 640, FM: 93.3, SW: 6925 }, R.f); // a dial saved before the shortwave band came
-for (const b of BANDS) if (!(typeof R.f[b] === 'number' && R.f[b] >= RANGE[b][0] && R.f[b] <= RANGE[b][1])) R.f[b] = { AM: 640, FM: 93.3, SW: 6925 }[b];
-if (!BANDS.includes(R.band)) R.band = 'AM';
+// The dial as it was left: only what save() writes, and each part only if it's what it should be (audit S6), so a
+// damaged or hand-edited value leaves that part as it starts rather than breaking the page: the band one of the three,
+// each frequency on its band (a dial saved before the shortwave band came has none for it), the volume a number from
+// 0 to 1, the tone one of the two.
+try {
+  const s = JSON.parse(localStorage.getItem('needle-dial.v1') || '{}');
+  if (s && typeof s === 'object') {
+    if (BANDS.includes(s.band)) R.band = s.band;
+    for (const b of BANDS) { const f = s.f && s.f[b]; if (typeof f === 'number' && f >= RANGE[b][0] && f <= RANGE[b][1]) R.f[b] = f; }
+    if (typeof s.vol === 'number' && Number.isFinite(s.vol)) R.vol = Math.min(1, Math.max(0, s.vol));
+    if (s.tone === 'hifi' || s.tone === 'am') R.tone = s.tone;
+  }
+} catch (e) {}
 const save = () => { try { localStorage.setItem('needle-dial.v1', JSON.stringify({ band: R.band, f: R.f, vol: R.vol, tone: R.tone })); } catch (e) {} };
 const MUTE = !!window.__SKY_TEST_MUTE__;
 const fmtTime = (sec) => new Date(sec * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -540,7 +560,8 @@ const DBG = { on: QS.get('debug') === '1' || (__DEBUG__ && QS.get('debug') !== '
 if (DBG.on && QS.get('days')) CLOCK.shift = Math.max(-60, Math.min(60, +QS.get('days') || 0)) * 86400000; // far enough to hear Christmas from a preview built weeks before
 // ?debug=1&at=2026-12-24T20:20-06:00 plays the schedule from that moment instead, within 60 days either way.
 if (DBG.on && QS.get('at') && Math.abs(Date.parse(QS.get('at')) - Date.now()) <= 60 * 86400000) CLOCK.shift = Date.parse(QS.get('at')) - Date.now();
-if (DBG.on) { try { DBG.lines = JSON.parse(localStorage.getItem('needle-dial.debug') || '[]'); } catch (e) {} }
+// The log kept from before a reload: its lines, if it's a list of them (audit S6); otherwise it starts again.
+if (DBG.on) { try { const v = JSON.parse(localStorage.getItem('needle-dial.debug') || '[]'); if (Array.isArray(v)) DBG.lines = v.filter((x) => typeof x === 'string').slice(-3000); } catch (e) {} }
 function dlog(msg) {
   const d = new Date();
   DBG.lines.push(d.toTimeString().slice(0, 8) + '.' + String(d.getMilliseconds()).padStart(3, '0') + (document.hidden ? ' [bg] ' : ' ') + msg);
@@ -548,6 +569,39 @@ function dlog(msg) {
   if (!DBG.on) return;
   try { localStorage.setItem('needle-dial.debug', JSON.stringify(DBG.lines)); } catch (e) {}
   if (!DBG.paint) DBG.paint = setTimeout(paintDbg, 150);
+}
+// The page's own failures go into this log too (audit T3), so a listener's report carries them: an error nothing
+// caught, with the line and function it came from, and a promise that failed with nothing to catch it. An error
+// from a script that isn't the page's (a browser extension's, the page having none of its own) is noted as such,
+// without its address. One that comes again and again (in the carrier's loop, say) is written its first three
+// times, then counted at its 10th,
+// 100th and each 1,000th, so it can't push the rest of the log out. An error before this point, as the page starts,
+// isn't caught here: it keeps the page from starting at all.
+{
+  const seen = new Map(), here = location.href.split('#')[0];
+  const fnOf = (stack) => { // the function the error came from: the stack's first frame, as Chrome or Firefox and Safari write it
+    for (const l of String(stack || '').split('\n')) {
+      const m = /^\s+at (?:async )?(?:([\w$.<>]+) \()?/.exec(l) || /^([^@]*)@\S*:\d+:\d+$/.exec(l);
+      if (m) return m[1] || '';
+    }
+    return '';
+  };
+  const note = (kind, msg, at) => {
+    try {
+      const key = kind + '|' + msg + '|' + at, n = (seen.get(key) || 0) + 1;
+      if (seen.size > 1000) seen.clear(); // a thousand different failures: count afresh
+      seen.set(key, n);
+      if (n <= 3 || n === 10 || n === 100 || n % 1000 === 0) dlog(`${kind}: ${String(msg).slice(0, 300)}${at ? ` (${at})` : ''}${n > 3 ? `, ${n} times now` : ''}`);
+    } catch (e) {} // the log itself failing: nothing to be done here
+  };
+  const named = (x) => (x instanceof Error ? `${x.name}: ${x.message}` : typeof x === 'string' ? x : (() => { try { return JSON.stringify(x); } catch (e) { return String(x); } })());
+  addEventListener('error', (e) => {
+    if (!(e instanceof ErrorEvent)) return;
+    const own = !!e.filename && e.filename.split('#')[0] === here, fn = own && e.error ? fnOf(e.error.stack) : '';
+    const where = own ? (e.lineno ? `line ${e.lineno}:${e.colno}` : '') + (fn ? ' in ' + fn : '') : `not the page's own script${/^[a-z-]+:/.test(e.filename || '') ? ': ' + e.filename.split(':')[0] : ''}`;
+    note('page error', e.error ? named(e.error) : String(e.message || 'unknown').replace(/^Uncaught /, ''), where.trim());
+  });
+  addEventListener('unhandledrejection', (e) => { const fn = e.reason instanceof Error ? fnOf(e.reason.stack) : ''; note('unhandled rejection', named(e.reason), fn ? 'in ' + fn : ''); });
 }
 function paintDbg() { DBG.paint = 0; const pre = $('#dbgLog'); if (!DBG.on || !pre || document.hidden) return; const atEnd = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 8; pre.textContent = DBG.lines.slice(-200).join('\n'); if (atEnd) pre.scrollTop = pre.scrollHeight; }
 
@@ -781,7 +835,7 @@ const wantPos = () => { const p = nowS() - A.t0; return A.loop && A.len ? ((p % 
 // seek took to load: about 3 s on a phone (26 Nov). So the seek aims ahead by the median of this
 // device's last five such loads (3 s until it has one). Starting a little ahead costs nothing in
 // mid-program; starting behind cuts off the end of the program when the next item starts on time.
-const LOADS = (() => { try { return JSON.parse(localStorage.getItem('needle-dial.loads') || '[]').filter((s) => s > 0 && s < 15).slice(-5); } catch (e) { return []; } })();
+const LOADS = (() => { try { const v = JSON.parse(localStorage.getItem('needle-dial.loads') || '[]'); return Array.isArray(v) ? v.filter((s) => typeof s === 'number' && s > 0 && s < 15).slice(-5) : []; } catch (e) { return []; } })();
 function loadLead() { const l = LOADS.slice().sort((x, y) => x - y); return l.length ? Math.min(6, l[l.length >> 1]) : 3; }
 function noteLoad(s) { if (!(s > 0 && s < 15)) return; LOADS.push(s); if (LOADS.length > 5) LOADS.shift(); try { localStorage.setItem('needle-dial.loads', JSON.stringify(LOADS.map((x) => +x.toFixed(2)))); } catch (e) {} }
 const aimPos = () => Math.max(wantPos(), A.aim); // while a seek is loading, the spot it aimed at

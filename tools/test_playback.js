@@ -51,7 +51,7 @@ function thisWeek(extra) {
   for (const s of INLINE.slice(1)) { if (api.weekOf(s.from) > w) break; cat = s.partial ? Object.assign({}, cat, s.catalog) : s.catalog; ex = s.exclude || ex; }
   return [Object.assign({ from: new Date((api.EPOCH + w * api.WEEK) * 1000).toISOString().slice(0, 10), exclude: ex, catalog: JSON.parse(JSON.stringify(cat)) }, extra)];
 }
-const inlined = (snaps) => HTML.split('<script id="catalog" type="application/json">')[0] + '<script id="catalog" type="application/json">' + JSON.stringify(snaps).replace(/<\//g, '<\\/') + '</script>' + HTML.split('<script id="catalog" type="application/json">')[1].split('</script>').slice(1).join('</script>');
+const inlined = (snaps) => HTML.split('<script id="catalog" type="application/json">')[0] + '<script id="catalog" type="application/json">' + JSON.stringify(snaps).replace(/</g, '\\u003c') + '</script>' + HTML.split('<script id="catalog" type="application/json">')[1].split('</script>').slice(1).join('</script>');
 const url = (seg) => api.ia(seg.id, seg.f);
 
 // ---- the moments to test
@@ -100,9 +100,14 @@ function wavFor(sc, u) {
 }
 
 // ---- runs in the page before its own scripts
-function init({ offset, strict, timers, unmute }) {
+function init({ offset, strict, timers, unmute, storage, fast }) {
   const realNow = Date.now.bind(Date);
   Date.now = () => realNow() + offset;
+  // Saved settings to start from (the check of damaged ones), written before the page's own scripts read them.
+  if (storage && location.protocol === 'http:') for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, v);
+  // Waits of half a minute or more pass a hundred times faster (the check of the Jukebox's tries, five minutes
+  // apart): no other wait on the page that long is a setTimeout.
+  if (fast) { const ST = window.setTimeout.bind(window); window.setTimeout = (fn, ms, ...args) => ST(fn, ms >= 30000 ? ms / 100 : ms, ...args); }
   window.__SKY_TEST_MUTE__ = !unmute; // the browser itself is muted (--mute-audio) either way
   let hidden = false;
   Object.defineProperty(Document.prototype, 'hidden', { configurable: true, get: () => hidden });
@@ -136,7 +141,7 @@ const players = (page) => page.evaluate(() => [...window.__T.players].filter((m)
 
 async function open(browser, sc, opt) {
   const ctx = await browser.newContext(opt.ua ? { userAgent: opt.ua } : {});
-  const failed = new Set(), slowed = new Set(), stalled = new Set();
+  const failed = new Set(), slowed = new Set(), stalled = new Set(), crates = [], asked = new Map();
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: sc.html || HTML }));
   await ctx.route('https://archive.org/download/**', async (route) => {
@@ -168,12 +173,15 @@ async function open(browser, sc, opt) {
     if (sc.annFail || !fs.existsSync(f)) return r.fulfill({ status: 404, body: 'not found' });
     return r.fulfill({ status: 200, contentType: 'audio/mpeg', body: fs.readFileSync(f) });
   });
-  // The Jukebox's weekly records, from beside the page (dist/jukebox/).
+  // The Jukebox's weekly records, from beside the page (dist/jukebox/). The first sc.crateFails requests for each
+  // file get an error, as a hiccup at GitHub Pages would give; each request is noted (crates), with when it came.
   await ctx.route('http://nd.test/jukebox/**', (r) => {
-    const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
+    const u = new URL(r.request().url()).pathname, f = path.join(path.dirname(htmlPath), decodeURIComponent(u)), n = (asked.get(u) || 0) + 1;
+    asked.set(u, n); crates.push({ u, n, at: performance.now() });
+    if (n <= (sc.crateFails || 0)) return r.fulfill({ status: 503, body: 'unavailable' });
     return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
   });
-  await ctx.addInitScript(init, { offset: Math.round((sc.at - (sc.lead || 14)) * 1000 - Date.now()), strict: opt.strict, timers: opt.timers, unmute: !!sc.unmute });
+  await ctx.addInitScript(init, { offset: Math.round((sc.at - (sc.lead || 14)) * 1000 - Date.now()), strict: opt.strict, timers: opt.timers, unmute: !!sc.unmute, storage: sc.storage || null, fast: !!sc.fast });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -185,7 +193,7 @@ async function open(browser, sc, opt) {
   const firstUrl = url(sc.first.seg);
   let started = false;
   for (let i = 0; i < 40 && !started; i++) { started = (await players(page)).some((p) => p.src === firstUrl && p.t > 0.2); if (!started) await sleep(200); }
-  return { ctx, page, errors, started };
+  return { ctx, page, errors, started, crates };
 }
 async function finish(t, name, problems) {
   const res = await t.page.evaluate(() => ({ refused: window.__T.refused, log: window.SKY && window.SKY.log ? window.SKY.log() : '' }));
@@ -941,6 +949,149 @@ async function jukeboxPlay(browser) {
   if (!/this week, \d{4}/.test(st.card)) problems.push(`the card's format line says “${st.card}”, with no year`);
   return finish(t, name, problems);
 }
+// The Jukebox's records come in a file for each week (dist/jukebox/). The checks of their arrival run in the first
+// week on the page that has such a file, this one or a drafted one (the Jukebox's first week is 7 Dec), on a
+// Gramophone record playing from the moment the page opens: the file the page asks for, and when that week starts.
+function crateWeek() {
+  const w0 = Math.floor((tnow() - api.EPOCH) / api.WEEK);
+  let jb = null;
+  for (let i = 0; i < INLINE.length; i++) {
+    const s = INLINE[i], w = api.weekOf(s.from), until = INLINE[i + 1] ? api.weekOf(INLINE[i + 1].from) : Infinity;
+    jb = s.partial ? ('jukebox' in s.catalog ? s.catalog.jukebox : jb) : s.catalog.jukebox || null;
+    if (jb && jb.src && until > w0) {
+      let c = SCH.at(S, Math.max(tnow() + 120, api.EPOCH + w * api.WEEK + 3 * 3600));
+      for (let k = 0; k < 500 && !(media(c) && c.seg.d > 90); k++) c = next(c);
+      return { src: '/' + jb.src, c };
+    }
+  }
+  return null;
+}
+const recordOpen = (c, extra) => Object.assign({ at: c.start + 40, first: c, lead: 30, len: { [url(c.seg)]: (c.seg.skip || 0) + c.seg.d + 3 } }, extra);
+const dialCalls = (page) => page.evaluate(() => window.SKY.STATIONS.map((x) => x.call));
+
+// GitHub Pages fails the Jukebox's file past the four tries the page used to give up after (audit A5): the page
+// keeps asking, 2, 10 and 60 seconds on and then every five minutes (here a hundred times faster past half a
+// minute), and when the file comes WJBX comes on the dial.
+async function crateRetry(browser) {
+  const name = "the Jukebox: its week's records fail six times, past the four tries it used to give up after, then come";
+  const cw = crateWeek();
+  if (!cw) return { name: name + ' (no records file on this page)', ok: true, problems: [], log: '' };
+  const FAILS = 6, t = await open(browser, recordOpen(cw.c, { crateFails: FAILS, fast: true }), { strict: false, timers: 'slow' });
+  const { page } = t, problems = [], mine = () => t.crates.filter((x) => x.u === cw.src);
+  let calls = [];
+  for (let i = 0; i < 90 && !calls.includes('WJBX'); i++) { await sleep(500); calls = await dialCalls(page); }
+  const log = await page.evaluate(() => window.SKY.log()), got = mine();
+  if (!calls.includes('WJBX')) problems.push(`WJBX never came on the dial; asked for the file ${got.length} times`);
+  if (got.length !== FAILS + 1) problems.push(`asked for the file ${got.length} times; expected ${FAILS + 1}`);
+  const want = [2, 10, 0.6, 3, 3, 3], gaps = got.slice(1).map((x, i) => (x.at - got[i].at) / 1000);
+  gaps.forEach((g, i) => { if (i < want.length && g < want[i] * 0.8) problems.push(`try ${i + 2} came ${g.toFixed(1)} s after the last; it should wait ${want[i]} s`); });
+  if ((log.match(/the Jukebox's records for the week of [\d-]+ didn't load: HTTP 503; trying again every 5 minutes/g) || []).length !== 1) problems.push("the log should say once that the records didn't load, and that it keeps trying");
+  if (!new RegExp(`the Jukebox's records for the week of [\\d-]+: \\d+, [^(\\n]+ \\(try ${FAILS + 1}\\)`).test(log)) problems.push(`no line in the log for the records arriving on try ${FAILS + 1}`);
+  if (!/WJBX is on the dial/.test(log)) problems.push('no line in the log for WJBX coming on the dial');
+  return finish(t, name, problems);
+}
+
+// The page comes back into view, or back online, while the Jukebox's file is waiting to be tried again: it's
+// tried at once, if the last try is 10 seconds past (audit A5). The waits here run in real time.
+async function crateWake(browser) {
+  const name = 'the Jukebox: back in view or back online, the page asks for its records again at once';
+  const cw = crateWeek();
+  if (!cw) return { name: name + ' (no records file on this page)', ok: true, problems: [], log: '' };
+  const t = await open(browser, recordOpen(cw.c, { crateFails: 4 }), { strict: false, timers: 'slow' });
+  const { page } = t, problems = [], mine = () => t.crates.filter((x) => x.u === cw.src);
+  const tries = async (n, ms) => { for (let i = 0; i < ms / 100 && mine().length < n; i++) await sleep(100); return mine().length >= n; };
+  const back = () => page.evaluate(() => { window.__lock(true); window.__lock(false); });
+  if (!(await tries(3, 20000))) problems.push(`three tries in the first 20 s: ${mine().length}`);
+  else {
+    await sleep(Math.max(0, mine()[2].at + 11500 - performance.now())); // in the minute's wait after the third
+    await back();
+    if (!(await tries(4, 3000))) problems.push('back in view in the wait after the third try: not tried again at once');
+    else {
+      await sleep(1500); await back(); // back in view again, under 10 s on: not yet
+      if (await tries(5, 3000)) problems.push('tried again on coming back into view under 10 s after the last try');
+      await sleep(Math.max(0, mine()[3].at + 11500 - performance.now()));
+      await page.evaluate(() => window.dispatchEvent(new Event('online')));
+      if (!(await tries(5, 3000))) problems.push("back online in the five minutes' wait: not tried again at once");
+    }
+  }
+  let calls = [];
+  for (let i = 0; i < 20 && !calls.includes('WJBX'); i++) { await sleep(250); calls = await dialCalls(page); }
+  if (mine().length >= 5 && !calls.includes('WJBX')) problems.push('the fifth try brought the file, but WJBX never came on the dial');
+  return finish(t, name, problems);
+}
+
+// The page's own failures go into its debug log (audit T3): an error nothing caught, a promise that failed with
+// nothing to catch it, each with where it came from, and the same failure many times over written only a few times.
+async function crashLog(browser) {
+  const name = "the page's own failures go into its debug log: thrown, rejected, and one over and over";
+  // One failure in a script of the page's own, as the page's are: a few lines added at its end.
+  const html = HTML.replace('</body>', "<script>setTimeout(function pageThrow() { throw new Error('a test failure in the page'); }, 0);</script></body>");
+  const t = await open(browser, { at: end(a.c), first: a.c, html }, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  await page.evaluate(() => {
+    setTimeout(() => { throw new TypeError('a test failure, thrown'); }, 0);
+    Promise.reject(new RangeError('a test failure, rejected'));
+    for (let i = 0; i < 12; i++) setTimeout(() => { throw new Error('the same test failure'); }, 20);
+    dispatchEvent(new ErrorEvent('error', { message: 'Uncaught ReferenceError: x is not defined', filename: 'chrome-extension://abcdefgh/inject.js?v=2', lineno: 3, colno: 10 }));
+  });
+  await sleep(800);
+  const log = await page.evaluate(() => window.SKY.log());
+  for (const re of [/page error: TypeError: a test failure, thrown/, /unhandled rejection: RangeError: a test failure, rejected/, /page error: Error: a test failure in the page \(line \d+:\d+ in pageThrow\)/,
+    /page error: ReferenceError: x is not defined \(not the page's own script: chrome-extension\)/]) if (!re.test(log)) problems.push('the log should have ' + re);
+  if (/abcdefgh/.test(log)) problems.push("the log has the other script's address");
+  const same = log.split('\n').filter((l) => /page error: Error: the same test failure/.test(l));
+  if (same.length !== 4 || !/, 10 times now$/.test(same[3] || '')) problems.push(`the same failure 12 times: ${same.length} lines for it; expected 4, the last at its 10th`);
+  t.errors.splice(0, t.errors.length, ...t.errors.filter((e) => !/test failure/.test(e)));
+  return finish(t, name, problems);
+}
+
+// Saved settings damaged, or edited by hand (audit S6): a band that isn't one, a frequency that's a word, a volume
+// that isn't a number, a tone that isn't one of the two, a debug log that isn't a list, load times that aren't
+// numbers, presets that aren't lists. The page starts as if they weren't there, saves them again as they should
+// be, and plays on.
+async function savedDamaged(browser) {
+  const name = "saved settings damaged: the page starts as if they weren't there, and plays on";
+  const storage = {
+    'needle-dial.v1': JSON.stringify({ band: 'LW', f: { AM: '640', FM: 1e9, SW: null }, vol: 'loud', tone: 'bass', on: true }),
+    'needle-dial.debug': JSON.stringify({ not: 'a list' }),
+    'needle-dial.loads': JSON.stringify(['5', {}, null, 3, 99]),
+    'needle-dial.presets': JSON.stringify({ AM: 'nope', FM: [1, 2] }),
+  };
+  const t = await open(browser, { at: end(a.c), first: a.c, storage }, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  await until(page, a.n1.start + 5);
+  const r = playingUrl(url(a.n1.seg))(await players(page));
+  if (r !== true) problems.push('after the first record: ' + r);
+  const st = await page.evaluate(() => ({ R: window.SKY.R, vol: window.SKY.A.el.volume, saved: localStorage.getItem('needle-dial.v1'), loads: localStorage.getItem('needle-dial.loads'), log: window.SKY.log() }));
+  if (st.R.vol !== 0.75 || st.R.tone !== 'hifi' || !['AM', 'FM', 'SW'].includes(st.R.band) || st.R.f.FM !== 93.3 || st.R.f.SW !== 6925) problems.push('the radio started as ' + JSON.stringify({ band: st.R.band, f: st.R.f, vol: st.R.vol, tone: st.R.tone }));
+  if (!Number.isFinite(st.vol)) problems.push('the player\'s volume is ' + st.vol);
+  const saved = JSON.parse(st.saved || 'null') || {};
+  if (saved.vol !== 0.75 || saved.tone !== 'hifi' || 'on' in saved) problems.push('saved again as ' + st.saved);
+  const loads = JSON.parse(st.loads || 'null');
+  if (!Array.isArray(loads) || !loads.length || !loads.every((x) => typeof x === 'number' && x > 0 && x < 15)) problems.push('load times saved again as ' + st.loads);
+  if (!/^\d\d:\d\d:\d\d\.\d{3} /.test(st.log) || /a list|\[object/.test(st.log)) problems.push('the debug log starts: ' + st.log.slice(0, 80));
+  return finish(t, name, problems);
+}
+
+// A record whose title holds markup, and the sequence that once could swallow the rest of the page ('<!--' then
+// '<script'), written into the catalog as the build writes it, every '<' as \u003c (audit S5): the page starts,
+// plays the record, and its card shows the title as written.
+async function markupTitle(browser) {
+  const name = "a record's title holds markup and <!--<script: the page plays it and shows the title as written";
+  const TITLE = '<!--<script>window.__ran = 1</script> “Mary” & <i class="nd-test">Argyle</i>';
+  const snaps = JSON.parse(JSON.stringify(INLINE)), [id, file] = [a.c.seg.id, a.c.seg.f];
+  let hits = 0;
+  for (const s of snaps) for (const st of Object.values(s.catalog || {})) if (st && Array.isArray(st.e)) st.e = st.e.map((x) => { const p = typeof x === 'string' ? x.split('|') : null; if (!p || p[0] !== id || p[1] !== file) return x; hits++; p[4] = TITLE; return p.join('|'); });
+  if (!hits) return { name, ok: false, problems: [`no catalog entry for ${id}|${file}`], log: '' };
+  const t = await open(browser, { at: end(a.c), first: a.c, html: inlined(snaps) }, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  let st; // the card is drawn a few times a second: it may not show the record yet
+  for (let i = 0; i < 25 && !(st && st.card.includes('Argyle')); i++) { if (st) await sleep(200); st = await page.evaluate(() => ({ card: document.querySelector('#card').textContent, ran: window.__ran, el: !!document.querySelector('.nd-test') })); }
+  if (!st.card.includes('“Mary” & <i class="nd-test">Argyle</i>')) problems.push(`the card doesn't show the title as written: ${st.card.slice(0, 160)}`);
+  if (st.ran || st.el) problems.push('markup in the title ran, or became an element');
+  return finish(t, name, problems);
+}
+
 async function feedPlay(browser) {
   const name = 'Mission Control: a tape stops for the legal ID between the Quindar tones, then picks up where it stopped';
   const K = api.STATIONS.find((x) => x.key === 'mission'), nx = (c) => SCH.at(K, c.start + c.seg.d + 0.01);
@@ -1047,23 +1198,35 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     { label: 'locked, strict browser, no timers', lock: true, strict: true, timers: 'off' },
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
-  for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push(() => run(browser, sc, opt));
+  for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push([sc.name + ' · ' + opt.label, () => run(browser, sc, opt)]);
   const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['the Jukebox: its records arrive after the page, then WJBX plays from them', () => jukeboxPlay(browser)],
+    ["the Jukebox: its week's records fail six times, past the four tries it used to give up after, then come", () => crateRetry(browser)],
+    ['the Jukebox: back in view or back online, the page asks for its records again at once', () => crateWake(browser)],
+    ["the page's own failures go into its debug log: thrown, rejected, and one over and over", () => crashLog(browser)],
+    ["saved settings damaged: the page starts as if they weren't there, and plays on", () => savedDamaged(browser)],
+    ["a record's title holds markup and <!--<script: the page plays it and shows the title as written", () => markupTitle(browser)],
     ['an idle page restyles a few times a second, not every frame', () => idleRestyle(browser)],
     ['a newer build: loaded at once with the radio off, and on power-off while playing', () => newBuild(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
-  if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push(f);
+  if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push([n, f]);
+  // A check that stops on an error (a page too broken for one of its steps) or runs past ten minutes fails, and the
+  // rest go on: before, it left the run waiting for good.
+  const go = ([n, f]) => {
+    let t;
+    const late = new Promise((ok) => { t = setTimeout(ok, 600000, { name: n, ok: false, problems: ['still running after ten minutes'], log: '' }); });
+    return Promise.race([f(), late]).catch((e) => ({ name: n, ok: false, problems: ['the check stopped: ' + String((e && e.message) || e).split('\n')[0]], log: '' })).finally(() => clearTimeout(t));
+  };
   // A few checks at a time: they keep real time, and a crowded machine makes players start late.
   const results = new Array(jobs.length); let next = 0;
-  await Promise.all(Array.from({ length: Math.min(+process.env.ND_PAR || 6, jobs.length) }, async () => { while (next < jobs.length) { const k = next++; results[k] = await jobs[k](); } }));
+  await Promise.all(Array.from({ length: Math.min(+process.env.ND_PAR || 6, jobs.length) }, async () => { while (next < jobs.length) { const k = next++; results[k] = await go(jobs[k]); } }));
   // A check that failed runs once more, alone (above): the second run must pass on its own.
   let again = 0;
   for (let k = 0; k < jobs.length; k++) {
     if (results[k].ok) continue;
-    const r2 = await jobs[k](); again++;
+    const r2 = await go(jobs[k]); again++;
     results[k] = r2.ok ? { ...r2, name: r2.name + ' · passed on its second run, alone', first: results[k].problems }
       : { ...results[k], problems: [...results[k].problems, 'and again, run alone:', ...r2.problems.map((x) => '  ' + x)], log: r2.log || results[k].log };
   }
@@ -1079,4 +1242,4 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   const twice = results.filter((r) => r.first).length;
   console.log((fail ? `${fail} of ${results.length} playback checks failed` : `all ${results.length} playback checks passed`) + (again ? `; ${again} ran a second time, ${twice} passing then` : ''));
   process.exitCode = fail ? 1 : 0;
-})().catch((e) => { console.error(e); process.exitCode = 1; });
+})().catch((e) => { console.error(e); process.exit(1); });
