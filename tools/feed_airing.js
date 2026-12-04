@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Which of Mission Control's tapes air when: the tapes whose slots meet each window of time, by the page's own
-// feed schedule (src/index.template.html), which places every tape by the clock alone (and its breaks for a tape at
+// feed schedule (src/engine.js), which places every tape by the clock alone (and its breaks for a tape at
 // its own hour, FEED_BREAKS). tools/build.py asks for
 // the weeks a page will play, so the page carries only the levels of the tapes it can play (each tape's levels
 // hold its pauses and dead air, about 300 bytes; all 384 tapes' would add over 100 KB to every page).
@@ -10,15 +10,14 @@
 //     one list per window.
 const fs = require('fs'), path = require('path');
 
-function engine(CAT) {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'index.template.html'), 'utf8');
-  const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
-  return new Function('CAT', code + '\nreturn { parseCatalog, feedSlots, FEED_BREAKS: typeof FEED_BREAKS === "undefined" ? [] : FEED_BREAKS };')(CAT);
+// The page's own schedule engine (src/engine.js, audit M2).
+function engine() {
+  return require(path.join(__dirname, '..', 'src', 'engine.js'));
 }
 
 // catalog: the stations' catalogs as a snapshot holds them; windows: [[t0, t1], ...] in seconds from EPOCH
 function airing(catalog, windows) {
-  const api = engine(catalog), P = api.parseCatalog(catalog), tapes = P.tapes || [];
+  const api = engine(), P = api.parseCatalog(catalog), tapes = P.tapes || [];
   if (!tapes.length) return windows.map(() => []);
   const slots = api.feedSlots(P), cycle = slots.reduce((a, b) => a + b, 0), at = [];
   slots.reduce((t, L, j) => ((at[j] = t), t + L), 0);

@@ -45,7 +45,8 @@ FMIN, FMAX = 8, 600           # a fill
 SW = (2300, 30000)            # kHz
 PIRATE_BAND = (6800, 7000)    # the North American pirates' home, 43 meters
 SCREEN = os.environ.get('ND_SCREEN', os.path.expanduser('~/screen/6925.txt'))
-START = '2026-12-07'          # the station's first schedule week (tools/ndlib.py numbers_crate)
+# The station's first schedule week, from the station table (src/stations.json; tools/ndlib.py numbers_crate)
+START = next(s['start'] for s in json.load(open(os.path.join(ROOT, 'src', 'stations.json'), encoding='utf-8'))['stations'] if s['key'] == 'numbers')
 
 # Uploaders are known by a hash of their address (research/scrub.py, audit S2): the repository is public.
 # Listeners whose uploads are shortwave pirates heard off the air (their other uploads are sorted by what each file is)

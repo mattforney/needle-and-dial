@@ -15,8 +15,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const ROOT = path.join(__dirname, '..');
 if (!fs.existsSync(path.join(ROOT, 'catalog', 'holiday.json'))) { console.log('no catalog/holiday.json: nothing to check'); process.exit(0); }
 
-const html = fs.readFileSync(path.join(ROOT, 'src', 'index.template.html'), 'utf8'), code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
-const api = new Function('CAT', code + '\nreturn { STATIONS, loadSnapshots, schedulerFor, EPOCH, WEEK, HOUR };')(null);
+const api = require(path.join(ROOT, 'src', 'engine.js')); // the page's schedule engine (audit M2)
 const W = [3, 4, 5, 6]; // the weeks of 14, 21 and 28 Dec 2026, and of 4 Jan 2027
 const raw = JSON.parse(execFileSync('python3', ['-c', `
 import json, sys

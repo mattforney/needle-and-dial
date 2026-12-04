@@ -42,9 +42,9 @@ def check(cond, what):
 # 1. Rebuilds: the builder, its arguments, what it reads (copied as they are), what it writes (each must come out as
 # committed). Outputs are removed from the scratch copy first, so a builder that stops writing one fails here.
 BUILDS = [
-    ('research/numbers/curate.py', ['--no-screen'], ['research/numbers', 'catalog/measurements.json'],
+    ('research/numbers/curate.py', ['--no-screen'], ['research/numbers', 'catalog/measurements.json', 'src/stations.json'],
      ['catalog/numbers.json', 'research/numbers/held.json', 'research/numbers/curate.md']),
-    ('research/jukebox/catalog.py', ['--no-screen'], ['research/jukebox', 'catalog/measurements.json'],
+    ('research/jukebox/catalog.py', ['--no-screen'], ['research/jukebox', 'catalog/measurements.json', 'src/stations.json'],
      ['catalog/jukebox.json', 'research/jukebox/held.json']),
     ('research/mission/make_catalog.py', [], ['research/mission'], ['catalog/mission.json']),
     ('research/christmas/curate.py', [], ['research/christmas'], ['research/christmas/picks.json']),

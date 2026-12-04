@@ -1,7 +1,8 @@
 """Shared by build.py and snapshot.py: the station catalog and the weekly snapshot files.
 
-The schedule's weeks start Monday 00:00 US Central Standard Time (06:00 UTC), counted from
-EPOCH; keep EPOCH and WEEK in step with the engine in src/index.template.html.
+The schedule's settings come from the station table, src/stations.json, which the page's engine reads too (audit
+M2 and M5): the weeks' start (EPOCH, Monday 00:00 US Central Standard Time, 06:00 UTC), the load gap, the station
+break and its first week, 6925's crate and the first weeks of the stations that start later.
 """
 import datetime
 import hashlib
@@ -10,17 +11,17 @@ import os
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
+_SCHEDULE = TABLE['schedule']
+STARTS = {st['key']: st['start'] for st in TABLE['stations'] if st.get('start')}  # a station's first week, if it starts later
 ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'holiday']
-EPOCH = datetime.datetime(2026, 11, 23, 6, tzinfo=datetime.timezone.utc)
+EPOCH = datetime.datetime.fromisoformat(_SCHEDULE['epoch']['at'].replace('Z', '+00:00'))
 WEEK = datetime.timedelta(days=7)
 SNAPSHOTS = ROOT / 'snapshots'
-# Seconds of quiet before each recording, in which a phone loads it (the page's applyGap): snapshots drafted
-# from 27 Nov 2026 carry it, so it takes effect with the week of 30 Nov; earlier weeks have none.
-GAP = 2
-# Seconds of station break before each program, from the break's start to the program's first sound, its
-# load gap included (the page's pb): from the week of 7 Dec 2026 snapshots carry 12 (brk), so every recorded
-# legal ID and sweeper fits its break; earlier weeks keep the page's 10.
-BREAK, BREAK_FROM = 12, '2026-12-07'
+# Seconds of quiet before each recording, in which a phone loads it, and of station break before each program,
+# from the week it starts: see their notes in src/stations.json.
+GAP = _SCHEDULE['gap']['seconds']
+BREAK, BREAK_FROM = _SCHEDULE['break']['seconds'], _SCHEDULE['break']['from']
 
 
 def now():
@@ -68,8 +69,8 @@ def jukebox_crate(lib, k):
 
 # 6925's shows a week: its library (about 3,000 hours) far outlasts a week, so each week takes the next CRATE_HOURS of
 # it, in an order fixed by the library alone, the same for every listener; a week's worth with room to spare. All of
-# the fills ride every week.
-CRATE_HOURS = 180
+# the fills ride every week. The number is in src/stations.json.
+CRATE_HOURS = _SCHEDULE['crate']['hours']
 
 
 def show_key(ident, entry):
@@ -83,7 +84,7 @@ def numbers_crate(lib, k):
     end in the order of their show_key, round and round; week k takes those that start in its CRATE_HOURS, which
     follow on from week k-1's. So every show is in one week's crate a pass, and a show added or removed moves the
     others by its length: a week changes only at its edges, by about as many shows as fit in that length."""
-    k0 = date_week(lib.get('start', '2026-12-07'))
+    k0 = date_week(lib.get('start', STARTS['numbers']))
     if k < k0:
         return {'k': 'numbers', 'p': [], 'f': []}
     shows = sorted(((n, e) for n, p in enumerate(lib['p']) for e in p['e']), key=lambda s: show_key(lib['p'][s[0]]['i'], s[1]))
@@ -113,7 +114,7 @@ def week_date(k):
 
 def date_week(text):
     """Schedule week for a YYYY-MM-DD Monday; ValueError for any other date."""
-    d = datetime.datetime.strptime(text, '%Y-%m-%d').replace(hour=6, tzinfo=datetime.timezone.utc)
+    d = datetime.datetime.strptime(text, '%Y-%m-%d').replace(hour=EPOCH.hour, minute=EPOCH.minute, tzinfo=datetime.timezone.utc)
     if (d - EPOCH) % WEEK:
         raise ValueError(f'{text} is not a Monday that starts a schedule week')
     return (d - EPOCH) // WEEK

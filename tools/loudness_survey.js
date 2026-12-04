@@ -130,7 +130,7 @@ function ends(db) {
 // are counted on the blocks that play, not the file's. 'spread' (a program, which can start anywhere) keeps the
 // quietest in each 90 seconds.
 const PAUSE_MIN = 4;
-// The closing up of a tape's dead air, as the page does it (CLOSE_MIN, CLOSE_KEEP in src/index.template.html;
+// The closing up of a tape's dead air, as the page does it (CLOSE_MIN, CLOSE_KEEP in src/engine.js;
 // tools/test_engine.js checks the two agree): of a stretch longer than CLOSE_MIN only CLOSE_KEEP at each end plays.
 // TAPE_V: the rule a tape was measured by, in its record; 2 from 1 Dec 2026, when the grid moved onto the
 // blocks that play. --redo-tapes measures again any tape measured by an earlier one.
@@ -168,10 +168,8 @@ function pauses(db, cm, gp) {
 // ---- the sample: about ten files a pool, spread over the pool's Archive items, the same every time
 const PER = { ads: 8, g78: 12, poems: 6, chopin: 6, shows: 11, vault: 11 };
 function pick(all, dest) {
-  const html = fs.readFileSync(path.join(ROOT, 'src/index.template.html'), 'utf8');
-  const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
+  const api = require(path.join(ROOT, 'src/engine.js')); // the page's schedule engine (audit M2)
   const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist/catalog.json'), 'utf8'));
-  const api = new Function('CAT', code + '\nreturn { parseCatalog, rng };')(CAT);
   const P = api.parseCatalog(CAT), rand = api.rng(20261126), files = [], pools = {};
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   for (const pool of Object.keys(P).sort()) {

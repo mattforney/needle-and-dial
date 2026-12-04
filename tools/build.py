@@ -116,7 +116,14 @@ rp = ROOT / 'catalog' / 'rights.json'
 rj = json.loads(rp.read_text(encoding='utf-8')) if rp.exists() else {}
 rights = json.dumps({'licences': rj.get('licences', {}), 'items': rj.get('items', {})}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 tpl = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
-assert all(tpl.count(k) == 1 for k in ('__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__'))
+assert all(tpl.count(k) == 1 for k in ('__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__'))
+# The schedule engine (src/engine.js) goes in whole, between the markers tools/test_playback.js finds in a built page,
+# with its station table (src/stations.json) written in where the engine require()s it, every '<' escaped (audit M2).
+engine = (ROOT / 'src' / 'engine.js').read_text(encoding='utf-8')
+REQUIRE = "require('./stations.json')"
+assert engine.count(REQUIRE) == 1 and '</script' not in engine.lower()
+table = json.dumps(json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8')), ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+tpl = tpl.replace('__ENGINE__', '// ==ENGINE==\n' + engine.replace(REQUIRE, table) + '// ==/ENGINE==')
 tpl = tpl.replace('__ANNOUNCE__', ann).replace('__RIGHTS__', rights)
 # Later snapshots go on the page as just the stations, and the items' levels, that differ from the one
 # before; an item whose levels went away is listed as null.

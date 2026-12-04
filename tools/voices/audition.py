@@ -51,11 +51,10 @@ def log(*a):
 
 
 def stations():
-    src = open(os.path.join(ROOT, 'src', 'index.template.html'), encoding='utf-8').read()
-    out = []
-    for m in re.finditer(r"\{ key: '(\w+)', band: '(AM|FM|SW)', f: ([\d.]+), call: '([A-Z0-9]{4})', name: '([^']+)',(?: tag: '[^']+',)? fmt: '([^']+)'.*?say: '([^']+)'", src):
-        key, band, f, call, name, fmt, say = m.groups()
-        out.append({'key': key, 'band': band, 'f': f, 'call': call, 'name': name, 'fmt': fmt, 'say': say})
+    """The stations, from the station table (src/stations.json), with the fields the audition reads."""
+    table = json.load(open(os.path.join(ROOT, 'src', 'stations.json'), encoding='utf-8'))
+    out = [{'key': s['key'], 'band': s['band'], 'f': str(s['f']), 'call': s['call'], 'name': s['name'], 'fmt': s['fmt'], 'say': s['say']}
+           for s in table['stations'] if s.get('say')]
     if len(out) < 10:
         sys.exit(f"expected the page's stations, found only {len(out)}")
     return out

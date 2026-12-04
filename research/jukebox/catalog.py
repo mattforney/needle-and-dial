@@ -98,7 +98,8 @@ def clean(t):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--start', default='2026-12-07', help="the Monday of the Jukebox's first week (its first year group)")
+    first = next(s['start'] for s in json.load(open(os.path.join(ROOT, 'src', 'stations.json'), encoding='utf-8'))['stations'] if s['key'] == 'jukebox')
+    ap.add_argument('--start', default=first, help="the Monday of the Jukebox's first week (its first year group); default: its start in src/stations.json")
     ap.add_argument('--no-screen', action='store_true', help='build from held.json alone, without the private screen list: new sides go unchecked')
     a = ap.parse_args()
     # The screen fails closed (audit S3, 2 Dec): a missing list stops the build rather than skipping the screen quietly.

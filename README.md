@@ -8,7 +8,9 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 
 | Path | What it is |
 |---|---|
-| `src/index.template.html` | The whole app in one page: interface, schedule engine and audio |
+| `src/index.template.html` | The app's page: interface and audio. `tools/build.py` writes the schedule engine and the station table into it, so the built page is still one file |
+| `src/engine.js` | The schedule engine: each station's week, the same for every listener, built from the week's catalog snapshot. The page carries it whole, and the tools load the same file in Node with `require('../src/engine.js')` |
+| `src/stations.json` | The stations (one a line) and the schedule's settings, each with a note: the weeks' start, the load gap, the station break and its first week, 6925's crate, and the first weeks of the stations that start later. The engine and the Python tools (`tools/ndlib.py`) both read it, so each is set in one place |
 | `catalog/` | One JSON file per station, listing the Archive items it plays |
 | `tools/build.py` | Builds `dist/index.html`, with this week's snapshot and any later drafts inlined, plus `dist/catalog.json` (the catalog as it stands) and `dist/version.json` (the build, which an open page checks every hour and loads when it's newer) |
 | `tools/test_engine.js` | Audits each week of schedule for every station: no gaps or overlaps, the legal ID at every top of the hour, programs on the minutes their station's clock allows, nothing running through the hour except long-form programs, nothing faded, week boundaries intact |
