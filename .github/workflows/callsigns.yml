@@ -4,6 +4,8 @@
 name: Call-sign check
 
 on:
+  # Started by hand (Actions, then Run workflow, on the branch it should commit to), not by a push to a branch of
+  # its name, which a stale branch could set off by accident (audit O4).
   schedule:
     - cron: '43 15 3 * *' # the 3rd of each month, 15:43 UTC (9:43 AM Central)
   workflow_dispatch:
@@ -12,9 +14,6 @@ on:
         description: More call signs to check, comma-separated (candidates for a rename, say)
         required: false
         default: ''
-  push:
-    branches: [callsigns]
-    paths: [src/stations.json, tools/callsigns.py, tools/callsign_candidates.txt, .github/workflows/callsigns.yml]
 
 permissions:
   contents: read

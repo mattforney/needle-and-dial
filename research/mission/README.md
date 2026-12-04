@@ -1,8 +1,8 @@
 # Mission Control research
 
 The groundwork for the Mission Control station, gathered on 30 November 2026. The Archive can't be reached from
-where the station is planned, so the scripts run on GitHub's servers (push workflows on the mission-control branch)
-and commit what they find.
+where the station is planned, so the scripts run on GitHub's servers (workflows started by hand, which ran on the mission-control
+branch) and commit what they find.
 
 | File | What it is |
 |---|---|

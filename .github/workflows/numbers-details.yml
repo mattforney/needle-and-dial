@@ -4,9 +4,8 @@
 name: Numbers and Pirates details
 
 on:
-  push:
-    branches: [numbers]
-    paths: [research/numbers/details.py, .github/workflows/numbers-details.yml]
+  # Started by hand (Actions, then Run workflow, on the branch it should commit to), not by a push to a branch of
+  # its name, which a stale branch could set off by accident (audit O4).
   workflow_dispatch:
 
 permissions:
