@@ -2,7 +2,7 @@
 
 Each week's schedule is built from a frozen copy of the catalog, so changes made during a week
 (by hand, or files the Archive check drops) reach the air only when the next week starts.
-snapshots/YYYY-MM-DD.json holds the catalog in effect from that Monday, 00:00 Central; a week
+snapshots/YYYY-MM-DD.json holds the catalog in effect from that Monday, 00:00 Eastern (Central before 7 Dec 2026); a week
 with no file of its own keeps the one before. A snapshot is a draft until its Monday arrives,
 and fixed after that.
 

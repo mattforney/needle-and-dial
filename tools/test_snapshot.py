@@ -1,5 +1,6 @@
 """Tests for the weekly snapshot tool, in a scratch folder: python3 tools/test_snapshot.py"""
 import contextlib
+import datetime
 import io
 import json
 import os
@@ -20,8 +21,15 @@ def check(cond, what):
         print('FAIL', what)
 
 
-# Week arithmetic: Mondays 00:00 Central from EPOCH.
+# Week arithmetic: Mondays from EPOCH, at 00:00 Central to 30 Nov 2026 and 00:00 Eastern from 7 Dec, following
+# daylight saving time (audit C4). tools/test_engine.js checks every week for 30 years against the engine's own count.
 check(ndlib.date_week('2026-11-23') == 0 and ndlib.date_week('2026-11-30') == 1 and ndlib.week_date(5) == '2026-12-28', 'week dates')
+at = datetime.datetime.fromisoformat
+check([ndlib.week_start(k).isoformat() for k in (1, 2, 15, 16, 49, 50)] == ['2026-11-30T06:00:00+00:00', '2026-12-07T05:00:00+00:00', '2027-03-08T05:00:00+00:00',
+      '2027-03-15T04:00:00+00:00', '2027-11-01T04:00:00+00:00', '2027-11-08T05:00:00+00:00'], 'week starts: Central, then Eastern, with daylight saving time')
+check(ndlib.week_index(at('2026-12-06T22:59:59-06:00')) == 1 and ndlib.week_index(at('2026-12-06T23:00:00-06:00')) == 2, 'the last Central week ends at 11 PM Sunday Central')
+check(ndlib.week_index(at('2027-03-14T23:59:59-04:00')) == 15 and ndlib.week_index(at('2027-03-15T00:00:00-04:00')) == 16, 'a week turns at midnight Eastern in summer too')
+check(ndlib.week_date(ndlib.week_index(at('2027-11-07T23:30:00-05:00'))) == '2027-11-01', "November's 169-hour week runs to midnight Eastern Standard Time")
 try:
     ndlib.date_week('2026-11-24')
     check(False, 'a Tuesday is not a schedule Monday')

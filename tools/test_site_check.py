@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Tests tools/site_check.py, the check that next week's schedule is on the live site, against saved pages and a
-folder of snapshots, at a fixed time: late on Sunday 6 Dec 2026 (Central), when next week is the one from 7 Dec.
+folder of snapshots, at a fixed time: late on Sunday 6 Dec 2026 (Eastern), when next week is the one from 7 Dec.
 
   python3 tools/test_site_check.py
 """
 import json, os, pathlib, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-SUNDAY = '2026-12-06T22:37:00-06:00'   # Sunday night: this week is 30 Nov's, next 7 Dec's
-MONDAY = '2026-12-07T00:30:00-06:00'   # half an hour into the week of 7 Dec: next is 14 Dec's
+SUNDAY = '2026-12-06T21:37:00-05:00'   # Sunday night, when the check runs (02:37 UTC): this week is 30 Nov's, next 7 Dec's
+MONDAY = '2026-12-07T00:30:00-05:00'   # half an hour into the week of 7 Dec: next is 14 Dec's
+CENTRAL = '2026-12-06T23:30:00-06:00'  # 11:30 PM Sunday Central: the last Central week ended at 11 (audit C4), so it's 7 Dec's
 fails = []
 
 
@@ -55,6 +56,7 @@ expect('an older snapshot missing too', run(ALL, page(['2026-12-07'])), 1, 'unpu
 # Into the new week: 7 Dec's is in effect and 14 Dec's is next.
 expect('Monday: next is 14 Dec', run(ALL + ['2026-12-14'], page(['2026-12-07', '2026-12-14']), MONDAY), 0, 'ok', '2026-12-14')
 expect('Monday: 14 Dec not drafted', run(ALL, page(['2026-12-07']), MONDAY), 1, 'undrafted', 'from 2026-12-14')
+expect('11:30 PM Sunday Central: next is 14 Dec', run(ALL + ['2026-12-14'], page(['2026-12-07', '2026-12-14']), CENTRAL), 0, 'ok', '2026-12-14')
 # A week with no snapshot of its own keeps the one before: the page needs only that one and later ones.
 expect('this week keeps last week\'s snapshot', run(['2026-11-23', '2026-12-07'], page(['2026-11-23', '2026-12-07'])), 0, 'ok')
 

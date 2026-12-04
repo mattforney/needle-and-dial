@@ -4,8 +4,14 @@ const fs = require('fs');
 const api = require('../src/engine.js');
 const html = fs.readFileSync(__dirname + '/../dist/index.html', 'utf8');
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));
-const { WEEK, EPOCH, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL } = api;
+const { WEEK, EPOCH, TABLE, weekStart, weekLen, weekAt, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL } = api;
 const P = parseCatalog(CAT);
+// A week runs 168 hours, but 167 or 169 in one the clocks change in, and the last Central week ran 167, to 11 PM
+// Sunday Central (audit C4). The checks build each schedule with build(), which notes the week it's for, so each is
+// held to its own week's length (lenOf).
+const builtFor = new WeakMap();
+const build = (S, w, Px) => { const segs = buildStation(S, w, Px); builtFor.set(segs, w); return segs; };
+const lenOf = (segs) => { if (!builtFor.has(segs)) throw new Error('a schedule not built with build()'); return weekLen(builtFor.get(segs)); };
 // A station whose records this catalog doesn't carry (the Jukebox, before its first week) is off the dial, as on the page.
 for (let i = STATIONS.length - 1; i >= 0; i--) if ((STATIONS[i].songs || STATIONS[i].pool) && !onAir(STATIONS[i], P)) STATIONS.splice(i, 1);
 let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); };
@@ -100,7 +106,7 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
 }
 const t0 = Date.now();
 const all = {};
-for (const S of STATIONS) all[S.key] = buildStation(S, 0, P);
+for (const S of STATIONS) all[S.key] = build(S, 0, P);
 console.log('build all stations (week 0):', Date.now() - t0, 'ms');
 for (const S of STATIONS) {
   const segs = all[S.key];
@@ -112,11 +118,11 @@ for (const S of STATIONS) {
     if (g.f && !g.id) bad(`${S.key} media seg without id`);
   }
   const last = segs[segs.length - 1];
-  if (Math.abs(last.s + last.d - WEEK) > 1e-6) bad(`${S.key} does not end at WEEK: ${last.s + last.d}`);
+  if (Math.abs(last.s + last.d - lenOf(segs)) > 1e-6) bad(`${S.key} does not end at its week's end: ${last.s + last.d}`);
   // stats
   const by = {}; let maxInt = 0, progs = 0, cuts = 0; const titles = new Map();
   for (const g of segs) { by[g.k] = (by[g.k] || 0) + g.d; if (g.k === 'interval') maxInt = Math.max(maxInt, g.d); if (g.k === 'prog' && !g.pi) { progs++; const k = g.f; titles.set(k, (titles.get(k) || 0) + 1); } if (g.cut) cuts++; }
-  const pct = (k) => ((by[k] || 0) / WEEK * 100).toFixed(1) + '%';
+  const pct = (k) => ((by[k] || 0) / lenOf(segs) * 100).toFixed(1) + '%';
   const reps = [...titles.values()]; const maxRep = reps.length ? Math.max(...reps) : 0;
   console.log(`${S.call} ${S.key.padEnd(10)} segs=${String(segs.length).padStart(5)} prog=${pct('prog')} music=${pct('music')} ad=${pct('ad')} poem=${pct('poem')} id=${pct('id')} interval=${pct('interval')} maxInterval=${Math.round(maxInt)}s programs/wk=${progs} uniquePrograms=${titles.size} maxRepeats=${maxRep} cuts=${cuts}`);
 }
@@ -145,7 +151,7 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
   const inLong = (s) => progs.find((p) => (p.long || S.free) && p.start < s && s < p.end);
   const legal = new Set(), worst = { dev: 0, at: 0 };
   if (S.free) segs.forEach((g, i) => { if (g.k === 'id' && g.s % HOUR === 0) legal.add(i); });
-  for (let h = 0; h < (S.free ? 0 : WEEK / HOUR); h++) {
+  for (let h = 0; h < (S.free ? 0 : lenOf(segs) / HOUR); h++) {
     const H = h * HOUR, exact = segs.findIndex((g) => g.k === 'id' && g.s === H);
     if (exact >= 0) { legal.add(exact); continue; }
     const p = inLong(H);
@@ -175,7 +181,7 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
     let run = 0, longest = 0, filler = 0;
     for (const g of segs) { const f = g.k === 'ad' || g.k === 'poem' || g.k === 'interval' || (g.k === 'music' && S.type !== 'music'); if (f) { run += g.d; filler += g.d; longest = Math.max(longest, run); } else if (g.k === 'prog' || g.k === 'music') run = 0; }
     const ints = segs.filter((g) => g.k === 'interval').map((g) => g.d);
-    Object.assign(stats, { programs: progs.length, long: progs.filter((p) => p.through).length, filler: filler / WEEK, longest, worstID: worst, intervals: ints.length, maxInterval: Math.max(0, ...ints), imaging: segs.filter((g) => g.k === 'imaging').length });
+    Object.assign(stats, { programs: progs.length, long: progs.filter((p) => p.through).length, filler: filler / lenOf(segs), longest, worstID: worst, intervals: ints.length, maxInterval: Math.max(0, ...ints), imaging: segs.filter((g) => g.k === 'imaging').length });
   }
   for (const f of fails.slice(0, 5)) bad(`${label}: ${f}`);
   if (fails.length > 5) bad(`${label}: ${fails.length - 5} more`);
@@ -190,9 +196,9 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
 const shut = (g) => api.shutOf(g.gaps).map(([a, b]) => [a + api.CLOSE_KEEP, b - api.CLOSE_KEEP]);
 function feedAudit(label, S, segs, stats, prev) {
   const fails = [], W = api.FEED_CUT + 60, near = (x) => Math.abs(x - Math.round(x / HOUR) * HOUR) <= W;
-  const last = prev && prev[prev.length - 1], astride = last && last.k === 'id' && last.s + last.d > WEEK - 1e-6 && segs[0] && segs[0].k === 'id' && segs[0].s === 0;
-  const ids = segs.filter((g, i) => g.k === 'id' && !(i === 0 && astride)).map((g) => g.s).concat((prev || []).filter((g) => g.k === 'id' && g.s > WEEK - W).map((g) => g.s - WEEK)); // an ID astride the week's start counts once, from the week before
-  for (let h = 0; h < WEEK / HOUR; h++) { const k = ids.filter((x) => Math.abs(x - h * HOUR) <= W).length; if (k !== 1) fails.push(k ? `${k} legal IDs near ${fmtT(h * HOUR)}` : `no legal ID near ${fmtT(h * HOUR)}`); }
+  const Lp = prev ? lenOf(prev) : 0, last = prev && prev[prev.length - 1], astride = last && last.k === 'id' && last.s + last.d > Lp - 1e-6 && segs[0] && segs[0].k === 'id' && segs[0].s === 0;
+  const ids = segs.filter((g, i) => g.k === 'id' && !(i === 0 && astride)).map((g) => g.s).concat((prev || []).filter((g) => g.k === 'id' && g.s > Lp - W).map((g) => g.s - Lp)); // an ID astride the week's start counts once, from the week before
+  for (let h = 0; h < lenOf(segs) / HOUR; h++) { const k = ids.filter((x) => Math.abs(x - h * HOUR) <= W).length; if (k !== 1) fails.push(k ? `${k} legal IDs near ${fmtT(h * HOUR)}` : `no legal ID near ${fmtT(h * HOUR)}`); }
   segs.forEach((g, i) => {
     if (g.k === 'id' && !near(g.s)) fails.push(`legal ID away from the top of the hour at ${fmtT(g.s)}`);
     // beside the hour's ID: the segment before the recording's run of pieces (a jump over dead air is no break), or after
@@ -210,7 +216,7 @@ function feedAudit(label, S, segs, stats, prev) {
   });
   const starts = segs.filter((g) => g.tape && g.pi === 0), all = P.tapes.length; // each mission's tapes in order, the missions in order, round again
   starts.forEach((g, i) => { if (i && g.gi !== (starts[i - 1].gi + 1) % all) fails.push(`${g.m} tape ${g.n} follows ${starts[i - 1].m} tape ${starts[i - 1].n}`); });
-  if (stats) Object.assign(stats, { programs: segs.filter((g) => g.k === 'prog' && !g.pi).length, long: starts.length, filler: segs.filter((g) => g.k === 'clip' || g.k === 'interval').reduce((a, g) => a + g.d, 0) / WEEK, longest: 0, worstID: { dev: Math.max(0, ...segs.filter((g) => g.k === 'id').map((g) => Math.abs(g.s - Math.round(g.s / HOUR) * HOUR))) }, intervals: 0, maxInterval: 0, imaging: 0 });
+  if (stats) Object.assign(stats, { programs: segs.filter((g) => g.k === 'prog' && !g.pi).length, long: starts.length, filler: segs.filter((g) => g.k === 'clip' || g.k === 'interval').reduce((a, g) => a + g.d, 0) / lenOf(segs), longest: 0, worstID: { dev: Math.max(0, ...segs.filter((g) => g.k === 'id').map((g) => Math.abs(g.s - Math.round(g.s / HOUR) * HOUR))) }, intervals: 0, maxInterval: 0, imaging: 0 });
   for (const f of fails.slice(0, 5)) bad(`${label}: ${f}`);
   if (fails.length > 5) bad(`${label}: ${fails.length - 5} more`);
   return fails.length;
@@ -218,7 +224,7 @@ function feedAudit(label, S, segs, stats, prev) {
 for (const S of STATIONS) {
   const st = {};
   clockAudit(`${S.key} week 0`, S, all[S.key], st);
-  clockAudit(`${S.key} week 1`, S, buildStation(S, 1, P), undefined, ID, all[S.key]);
+  clockAudit(`${S.key} week 1`, S, build(S, 1, P), undefined, ID, all[S.key]);
   console.log(`clock ${S.call}: ${String(st.programs).padStart(4)} programs${st.long ? ` (${st.long} through the hour; legal ID at most ${Math.round(st.worstID.dev / 60)} min from the hour)` : ''}, filler ${(st.filler * 100).toFixed(1)}% of the week, longest filler run ${Math.round(st.longest / 60)} min, ${st.imaging} station breaks, interval signal ${st.intervals}× (longest ${Math.round(st.maxInterval)} s)`);
 }
 // The page carries the levels of only the tapes that air in its weeks (tools/feed_airing.js, for tools/build.py):
@@ -226,8 +232,8 @@ for (const S of STATIONS) {
 {
   const { airing } = require('./feed_airing.js'), K = STATIONS.find((x) => x.key === 'mission');
   if (K && P.tapes.length) for (const w of [0, 1, 5]) {
-    const [got] = airing(CAT, [[w * WEEK, (w + 1) * WEEK]]), keep = new Set(got.map(([i, f]) => i + '/' + f));
-    const played = new Set(buildStation(K, w, P).filter((g) => g.tape).map((g) => g.id + '/' + g.f));
+    const [got] = airing(CAT, [[weekStart(w) - EPOCH, weekStart(w + 1) - EPOCH]]), keep = new Set(got.map(([i, f]) => i + '/' + f));
+    const played = new Set(build(K, w, P).filter((g) => g.tape).map((g) => g.id + '/' + g.f));
     const missing = [...played].filter((x) => !keep.has(x));
     if (missing.length) bad(`feed_airing week ${w}: ${missing.length} tapes play without their levels on the page: ${missing.slice(0, 3).join(', ')}`);
     if (keep.size > played.size + 2) bad(`feed_airing week ${w}: ${keep.size} tapes kept for ${played.size} that play`);
@@ -235,32 +241,66 @@ for (const S of STATIONS) {
 }
 // No filler runs past a minute: the interval signal is a station's dead air.
 const MAX_FILLER = 60;
-for (const S of STATIONS) for (const w of [0, 1]) for (const g of w ? buildStation(S, 1, P) : all[S.key]) if (g.k === 'interval' && g.d > MAX_FILLER) bad(`${S.key} week ${w}: ${Math.round(g.d)} s of interval signal at ${Math.round(g.s)} s (limit ${MAX_FILLER} s)`);
+for (const S of STATIONS) for (const w of [0, 1]) for (const g of w ? build(S, 1, P) : all[S.key]) if (g.k === 'interval' && g.d > MAX_FILLER) bad(`${S.key} week ${w}: ${Math.round(g.d)} s of interval signal at ${Math.round(g.s)} s (limit ${MAX_FILLER} s)`);
 // determinism
-for (const S of STATIONS) { const a = JSON.stringify(buildStation(S, 0, P)), b = JSON.stringify(all[S.key]); if (a !== b) bad(S.key + ' not deterministic'); }
+for (const S of STATIONS) { const a = JSON.stringify(build(S, 0, P)), b = JSON.stringify(all[S.key]); if (a !== b) bad(S.key + ' not deterministic'); }
 // week-to-week variety
-for (const S of STATIONS) { const w1 = buildStation(S, 1, P); const same = w1.length === all[S.key].length && w1.every((g, i) => g.f === all[S.key][i].f); if (same) bad(S.key + ' week 1 identical to week 0'); }
+for (const S of STATIONS) { const w1 = build(S, 1, P); const same = w1.length === all[S.key].length && w1.every((g, i) => g.f === all[S.key][i].f); if (same) bad(S.key + ' week 1 identical to week 0'); }
 // scheduler API at a few instants
 const SCH = makeScheduler(P);
 const now = Date.UTC(2026, 10, 25, 5, 40) / 1000;
 for (const S of STATIONS) { const c = SCH.at(S, now); const up = SCH.upcoming(S, now, 3); const cur = SCH.current(S, now); if (!(c.off >= 0 && c.off < c.seg.d)) bad(S.key + ' bad offset'); if (!(cur.at <= now && cur.seg === c.seg)) bad(S.key + ' current() is not what is on now'); if (up.length !== 3 || up.some((u, i) => i && u.at <= up[i - 1].at)) bad(S.key + ' upcoming not increasing'); console.log(`${S.call}: now=[${c.seg.k}] ${c.seg.t || ''} (+${Math.round(c.off)}s/${Math.round(c.seg.d)}s); next ${up.map(u => new Date(u.at * 1000).toISOString().slice(11, 16) + 'Z ' + (u.seg.t || '')).join(' | ')}`); }
-// between(): every start in a stretch, in order, across a week boundary, each with its program's end.
-for (const S of STATIONS) {
-  const from = EPOCH + WEEK - 3 * 3600, to = EPOCH + WEEK + 3 * 3600, list = SCH.between(S, from, to);
+// between(): every start in a stretch, in order, across a week boundary, each with its program's end: just the starts
+// the two weeks' schedules have in it. The boundaries: into the short last Central week, into the first Eastern one
+// (7 Dec 2026), and into and out of the weeks the clocks change in, March's (167 hours) and November's (169).
+const BOUNDS = [1, 2, 15, 16, 49, 50];
+for (const k of BOUNDS) for (const S of STATIONS) {
+  const b = weekStart(k), from = b - 3 * 3600, to = b + 3 * 3600, list = SCH.between(S, from, to);
+  const want = [k - 1, k].flatMap((w) => SCH.forWeek(S, w).filter((g) => (S.type === 'music' ? g.k === 'music' : g.k === 'prog' && !g.pi)).map((g) => weekStart(w) + g.s)).filter((t) => t >= from && t < to);
   if (!list.length) bad(S.key + ' between: nothing listed');
-  if (list.some((u, i) => u.at < from || u.at >= to || !(u.end > u.at) || (i && u.at < list[i - 1].end - 1e-6))) bad(S.key + ' between: out of order, out of range, or overlapping');
-  if (!list.some((u) => u.at < EPOCH + WEEK) || !list.some((u) => u.at >= EPOCH + WEEK)) bad(S.key + ' between: should list both weeks');
+  if (list.some((u, i) => u.at < from || u.at >= to || !(u.end > u.at) || (i && u.at < list[i - 1].end - 1e-6))) bad(`${S.key} between, at week ${k}: out of order, out of range, or overlapping`);
+  if (list.map((u) => u.at).join() !== want.join()) bad(`${S.key} between, at week ${k}: lists ${list.length} starts, where its two weeks have ${want.length}`);
   const up = SCH.upcoming(S, from, 3).filter((u) => u.at < to);
   if (up.some((u, i) => !list[i] || Math.abs(u.at - list[i].at) > 1e-6)) bad(S.key + ' between: disagrees with upcoming');
 }
 // week boundary continuity
-for (const S of STATIONS) { const b = EPOCH + WEEK; const c1 = SCH.at(S, b - 0.5), c2 = SCH.at(S, b + 0.5); if (c1.week + 1 !== c2.week || c2.seg.s !== 0) bad(S.key + ' week boundary'); }
+for (const k of BOUNDS) for (const S of STATIONS) { const b = weekStart(k); const c1 = SCH.at(S, b - 0.5), c2 = SCH.at(S, b + 0.5), z = c1.segs[c1.segs.length - 1]; if (c1.week !== k - 1 || c2.week !== k || c2.seg.s !== 0 || c1.base + z.s + z.d !== b) bad(`${S.key} week boundary into week ${k}`); }
 // Snapshots: every frozen week builds a clean schedule for that week.
 const audit = (label, S, segs) => {
   if (segs[0].s !== 0) bad(label + ' first seg not at 0');
   for (let i = 0; i < segs.length; i++) { const g = segs[i]; if (!(g.d > 0)) bad(`${label} seg ${i} non-positive d`); if (i && Math.abs(segs[i - 1].s + segs[i - 1].d - g.s) > 1e-6) bad(`${label} gap/overlap at ${i}`); if (g.k === 'interval' && g.d > MAX_FILLER) bad(`${label}: ${Math.round(g.d)} s of interval signal`); }
-  const last = segs[segs.length - 1]; if (Math.abs(last.s + last.d - WEEK) > 1e-6) bad(label + ' does not end at WEEK');
+  const last = segs[segs.length - 1]; if (Math.abs(last.s + last.d - lenOf(segs)) > 1e-6) bad(`${label} does not end at its week's end, ${lenOf(segs) / HOUR} hours`);
 };
+// The weeks (audit C4). Before 7 Dec 2026 a week starts at Monday 00:00 Central Standard Time, 06:00 UTC; from it, at
+// Monday 00:00 Eastern time as the time-zone database has it (America/New_York), daylight saving time and all, for
+// the next 30 years. weekAt finds the week of any moment, and the Python tools (tools/ndlib.py) count them the same way.
+{
+  const tz = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', weekday: 'short', hour: '2-digit', minute: '2-digit' });
+  const east = (t) => tz.format(new Date(t * 1000)), first = weekOf(TABLE.schedule.eastern.from), long = {};
+  if (first !== 2) bad(`the first Eastern week is week ${first}, not 2 (7 Dec 2026)`);
+  for (let k = -3; k < first; k++) if (weekStart(k) !== EPOCH + k * WEEK) bad(`week ${k} should start at Monday 00:00 Central Standard Time`);
+  if (weekLen(first - 1) !== 167 * HOUR) bad(`the last Central week runs ${weekLen(first - 1) / HOUR} hours, not 167`);
+  for (let k = first; weekStart(k) < Date.UTC(2057, 0, 1) / 1000; k++) {
+    const t = weekStart(k), L = weekLen(k), y = new Date(t * 1000).getUTCFullYear();
+    if (east(t) !== 'Mon 00:00') bad(`week ${k} starts at ${east(t)} Eastern`);
+    if (t % HOUR) bad(`week ${k} starts off the hour`);
+    if (weekOf(new Date(t * 1000).toISOString().slice(0, 10)) !== k) bad(`weekOf disagrees with weekStart for week ${k}`);
+    if (weekAt(t) !== k || weekAt(t - 0.5) !== k - 1 || weekAt(t + L - 0.5) !== k) bad(`weekAt is wrong around the start of week ${k}`);
+    if (L !== WEEK) (long[y] = long[y] || []).push(L / HOUR);
+  }
+  const years = Object.keys(long);
+  if (years.length !== 30 || years.some((y) => long[y].join() !== '167,169')) bad(`each year from 2027 should have one week of 167 hours and one of 169, in that order: ${JSON.stringify(long).slice(0, 200)}`);
+  const py = JSON.parse(require('child_process').execFileSync('python3', ['-c', 'import json, sys; sys.path.insert(0, "tools"); import ndlib; print(json.dumps([int(ndlib.week_start(k).timestamp()) for k in range(-3, 1600)]))'], { cwd: __dirname + '/..', encoding: 'utf8' }));
+  const differ = py.findIndex((t, i) => t !== weekStart(i - 3));
+  if (py.length !== 1603 || differ >= 0) bad(`tools/ndlib.py starts week ${differ - 3} at ${py[differ]}, the engine at ${weekStart(differ - 3)}`);
+  // The weeks the clocks change in build as cleanly as any: each ends at its own length, with the legal ID at each of
+  // its tops of the hour.
+  for (const k of [15, 49]) for (const S of STATIONS) {
+    const segs = build(S, k, P), label = `week ${k} (${weekLen(k) / HOUR} hours) ${S.key}`;
+    audit(label, S, segs); clockAudit(label, S, segs, undefined, ID, S.type === 'feed' ? build(S, k - 1, P) : null);
+  }
+  console.log(`the weeks: Monday 00:00 Central to ${new Date(weekStart(first) * 1000).toISOString().slice(0, 16)}Z, the last ${weekLen(first - 1) / HOUR} hours; then Monday 00:00 Eastern, checked for ${years.length} years against the time-zone database and tools/ndlib.py`);
+}
 const snapDir = __dirname + '/../snapshots';
 const snaps = fs.existsSync(snapDir) ? fs.readdirSync(snapDir).filter((n) => n.endsWith('.json')).sort() : [];
 for (const n of snaps) {
@@ -269,7 +309,7 @@ for (const n of snaps) {
   if (n !== s.from + '.json') bad(`${n} says it starts ${s.from}`);
   if (!Number.isInteger(w)) { bad(`${n}: ${s.from} is not a schedule Monday`); continue; }
   const Ps = withBreak(excludeFiles(applyGap(applyLevels(parseCatalog(s.catalog), s.levels || {}), s.gap || 0), s.exclude), s.brk || 0);
-  for (const S of STATIONS) { if (!onAir(S, Ps)) continue; const segs = buildStation(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? buildStation(S, w - 1, Ps) : null); } // a feed or a music station with no records that week isn't on the air
+  for (const S of STATIONS) { if (!onAir(S, Ps)) continue; const segs = build(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? build(S, w - 1, Ps) : null); } // a feed or a music station with no records that week isn't on the air
   console.log(`snapshot ${s.from} (week ${w}): ${s.exclude.length} files held out, levels for ${Object.values(s.levels || {}).reduce((k, o) => k + Object.keys(o || {}).length, 0)} files, ${s.gap ? s.gap + ' s load gap' : 'no load gap'}, ${s.brk ? s.brk + ' s station breaks' : 'station breaks of ' + ID + ' s'}`);
 }
 // The load gap: every recording's slot opens with it (lead), its length grows by it, station sounds and
@@ -286,7 +326,7 @@ for (const n of snaps) {
   if (a.gap !== 0 || b.gap !== 2 || c.gap !== 2) bad(`loadSnapshots: gaps ${a.gap}, ${b.gap}, ${c.gap}; expected 0, 2 and 2`);
   if (a.P.g78[0].lead !== undefined || b.P.g78[0].lead !== 2 || c.P.g78[0].lead !== 2) bad('loadSnapshots: the lead should follow each week\'s gap');
   // In a week with the gap, a recording never starts less than its lead after the slot before it ends: the scheduler packs whole slots.
-  for (const S of STATIONS) { const segs = buildStation(S, 1, b.P); for (let i = 1; i < segs.length; i++) { const g = segs[i]; if (g.f && g.lead !== 2) { bad(`gap week: ${S.key} plays ${g.f} with lead ${g.lead}`); break; } } }
+  for (const S of STATIONS) { const segs = build(S, 1, b.P); for (let i = 1; i < segs.length; i++) { const g = segs[i]; if (g.f && g.lead !== 2) { bad(`gap week: ${S.key} plays ${g.f} with lead ${g.lead}`); break; } } }
 }
 // Holding files out: they never air, emptied series and shows drop away, and the week stays whole.
 {
@@ -295,8 +335,8 @@ for (const n of snaps) {
   if (P2.whodunit.length !== P.whodunit.length - 1) bad('excludeFiles: a series with every episode held out should drop away');
   if (P2.shows[0].items.length !== P.shows[0].items.length - 2) bad('excludeFiles: held-out tracks should leave the rest of the show');
   if (P2.vault.some((x) => gone.includes(x.id + '/' + x.f))) bad('excludeFiles: held-out tracks still in the vault pool');
-  for (const S of STATIONS) { const segs = buildStation(S, 0, P2); audit('excluded ' + S.key, S, segs); clockAudit('excluded ' + S.key, S, segs); if (segs.some((g) => g.f && gone.includes(g.id + '/' + g.f))) bad(`excludeFiles: ${S.key} still plays a held-out file`); }
-  const two = makeScheduler((w) => (w < 1 ? P : P2)), t1 = EPOCH + WEEK + 3600;
+  for (const S of STATIONS) { const segs = build(S, 0, P2); audit('excluded ' + S.key, S, segs); clockAudit('excluded ' + S.key, S, segs); if (segs.some((g) => g.f && gone.includes(g.id + '/' + g.f))) bad(`excludeFiles: ${S.key} still plays a held-out file`); }
+  const two = makeScheduler((w) => (w < 1 ? P : P2)), t1 = weekStart(1) + 3600;
   if (JSON.stringify(two.forWeek(STATIONS[0], 0)) !== JSON.stringify(all[STATIONS[0].key])) bad('makeScheduler: week 0 should use its own catalog');
   if (two.forWeek(STATIONS[0], 1).some((g) => g.f && gone.includes(g.id + '/' + g.f))) bad('makeScheduler: week 1 should use the later catalog');
   if (!two.at(STATIONS[0], t1).seg) bad('makeScheduler over two catalogs: no segment');
@@ -332,11 +372,11 @@ for (const n of snaps) {
   if (fs.existsSync(lvPath)) {
     const T = JSON.parse(fs.readFileSync(lvPath, 'utf8')), PL = applyLevels(parseCatalog(CAT), T.items);
     let n = 0;
-    const before = (S, w, Px) => (S.type === 'feed' && w ? buildStation(S, w - 1, Px) : null);
-    for (const S of STATIONS) for (const w of [0, 1, 2]) { const segs = buildStation(S, w, PL); audit(`levels ${S.key} week ${w}`, S, segs); clockAudit(`levels ${S.key} week ${w}`, S, segs, undefined, ID, before(S, w, PL)); }
+    const before = (S, w, Px) => (S.type === 'feed' && w ? build(S, w - 1, Px) : null);
+    for (const S of STATIONS) for (const w of [0, 1, 2]) { const segs = build(S, w, PL); audit(`levels ${S.key} week ${w}`, S, segs); clockAudit(`levels ${S.key} week ${w}`, S, segs, undefined, ID, before(S, w, PL)); }
     // and with the load gap, as weeks from 30 Nov have it
     const PG = applyGap(applyLevels(parseCatalog(CAT), T.items), 2);
-    for (const S of STATIONS) for (const w of [0, 1, 2, 3]) { const segs = buildStation(S, w, PG); audit(`levels and gap ${S.key} week ${w}`, S, segs); clockAudit(`levels and gap ${S.key} week ${w}`, S, segs, undefined, ID, before(S, w, PG)); }
+    for (const S of STATIONS) for (const w of [0, 1, 2, 3]) { const segs = build(S, w, PG); audit(`levels and gap ${S.key} week ${w}`, S, segs); clockAudit(`levels and gap ${S.key} week ${w}`, S, segs, undefined, ID, before(S, w, PG)); }
     // Mission Control with its levels: how much dead air the tapes lose, and where the hourly IDs go.
     const K = STATIONS.find((x) => x.key === 'mission');
     if (K && PG.tapes.some((x) => x.gaps)) {
@@ -345,7 +385,7 @@ for (const n of snaps) {
       for (const gp of [[[0, 20], [25, 50], [70, 71], [75, 99], [100, 101], [105, 130]], [[3, 30]], []]) if (JSON.stringify(ls.shutOf(gp)) !== JSON.stringify(api.shutOf(gp))) bad(`the page and the measuring close up ${JSON.stringify(gp)} differently: ${JSON.stringify(api.shutOf(gp))} and ${JSON.stringify(ls.shutOf(gp))}`);
       let jumps = 0, saved = 0, tapeIDs = 0, inQuiet = 0; const dev = [];
       for (const w of [0, 1, 2, 3]) {
-        const segs = buildStation(K, w, PG);
+        const segs = build(K, w, PG);
         segs.forEach((g, i) => {
           if (g.jump) { jumps++; saved += g.skip - segs[i - 1].out; }
           if (g.k !== 'id') return;
@@ -376,7 +416,7 @@ for (const n of snaps) {
   // The Jukebox names its week's year among its sweepers, and no other year: each break carries the week's year.
   { const J = STATIONS.find((x) => x.key === 'jukebox');
     if (J && recs.jukebox) {
-      const segs = buildStation(J, 2, PB12), yr = PB12.jukeYear, brks = segs.filter((g) => g.k === 'imaging'), picks = brks.map((g) => annChoose(recs.jukebox, g, g.d)).filter(Boolean);
+      const segs = build(J, 2, PB12), yr = PB12.jukeYear, brks = segs.filter((g) => g.k === 'imaging'), picks = brks.map((g) => annChoose(recs.jukebox, g, g.d)).filter(Boolean);
       const years = new Set(picks.filter((c) => c.yr).map((c) => c.yr));
       if (!yr || !brks.length || brks.some((g) => g.yr !== yr)) bad(`jukebox: its breaks should carry the week's year (${yr})`);
       else if (years.size !== 1 || !years.has(yr)) bad(`jukebox: the year lines its breaks play: ${[...years].join(', ') || 'none'}; expected ${yr} alone`);
@@ -418,14 +458,14 @@ for (const n of snaps) {
   };
   const sweeps = Object.fromEntries(STATIONS.filter((x) => x.type === 'music').map((x) => [x.key, []]));
   for (const S of STATIONS) for (const w of [0, 1, 2, 3]) {
-    const segs = buildStation(S, w, PB12), label = `${PB} s breaks ${S.key} week ${w}`;
-    const ck = {}; audit(label, S, segs); clockAudit(label, S, segs, ck, PB, S.type === 'feed' && w ? buildStation(S, w - 1, PB12) : null);
+    const segs = build(S, w, PB12), label = `${PB} s breaks ${S.key} week ${w}`;
+    const ck = {}; audit(label, S, segs); clockAudit(label, S, segs, ck, PB, S.type === 'feed' && w ? build(S, w - 1, PB12) : null);
     const n = { id: 0, imaging: 0 };
     for (const g of segs) if (g.k === 'id' || g.k === 'imaging') { if (g.n !== n[g.k]++) { bad(`${label}: ${g.k} at ${fmtT(g.s)} is number ${g.n} in the week, not ${n[g.k] - 1}`); break; } }
     for (let i = 0; i < segs.length; i++) {
       const g = segs[i], nx = segs[i + 1];
       if (g.k !== 'id' && g.k !== 'imaging') continue;
-      if ((i === 0 && g.s === 0) || g.s + g.d > WEEK - 1e-6) continue; // astride the week's start or end: the week keeps its own part
+      if ((i === 0 && g.s === 0) || g.s + g.d > lenOf(segs) - 1e-6) continue; // astride the week's start or end: the week keeps its own part
       // a legal ID inside a program or atop a music station's hour: ID; a break before a program or a record: the
       // week's, less the load gap after it (or ID's, where clockAudit finds the program needed it: breakFor)
       const lead = (nx && nx.lead) || 0, want = g.pi === -1 || (S.type === 'music' && g.k === 'id') ? [ID] : [PB - lead, ID - lead];
@@ -448,21 +488,21 @@ for (const n of snaps) {
         if (offs.length > 3) bad(`${label}: ${offs.length} sweepers in the hour from ${fmtT(h * HOUR)}`);
         offs.forEach((o, k) => { if (o < (k + 1) * QH) bad(`${label}: sweeper ${k + 1} of the hour from ${fmtT(h * HOUR)} at ${Math.floor(o / 60)}:${String(Math.round(o % 60)).padStart(2, '0')}`); else sweeps[S.key].push(o - (k + 1) * QH); });
       }
-      for (let h = 0; h < WEEK / HOUR; h++) if (!per.has(h)) sweeps[S.key].push(null);
+      for (let h = 0; h < lenOf(segs) / HOUR; h++) if (!per.has(h)) sweeps[S.key].push(null);
       // an hour that couldn't carry all three makes the difference up in interval signal, as any short hour
-      const hours = WEEK / HOUR, got = [...per.values()].reduce((x, o) => x + o.length, 0);
+      const hours = lenOf(segs) / HOUR, got = [...per.values()].reduce((x, o) => x + o.length, 0);
       if (got < 3 * hours * 0.97) bad(`${label}: only ${got} sweepers of ${3 * hours}`);
     }
   }
   for (const k of Object.keys(sweeps)) {
     const late = sweeps[k].filter((x) => x != null).sort((x, y) => x - y), S = STATIONS.find((x) => x.key === k);
-    console.log(`${PB} s breaks ${S.call}: ${late.length} sweepers in four weeks, of ${4 * 3 * WEEK / HOUR}; after their quarter hour by a median ${Math.round(late[late.length >> 1])} s, at most ${(late[late.length - 1] / 60).toFixed(1)} min`);
+    console.log(`${PB} s breaks ${S.call}: ${late.length} sweepers in four weeks, of ${3 * [0, 1, 2, 3].reduce((a, w) => a + weekLen(w), 0) / HOUR}; after their quarter hour by a median ${Math.round(late[late.length >> 1])} s, at most ${(late[late.length - 1] / 60).toFixed(1)} min`);
   }
   // A week without brk: no sweepers on the music stations, and the program break as before.
-  for (const S of STATIONS.filter((x) => x.type === 'music')) if (buildStation(S, 1, PG).some((g) => g.k === 'imaging')) bad(`${S.key}: sweepers in a week without the longer break`);
+  for (const S of STATIONS.filter((x) => x.type === 'music')) if (build(S, 1, PG).some((g) => g.k === 'imaging')) bad(`${S.key}: sweepers in a week without the longer break`);
   for (const S of STATIONS) {
     if (!recs[S.key]) continue; // waiting for its announcer
-    const st = fitStats(S, buildStation(S, 1, PG));
+    const st = fitStats(S, build(S, 1, PG));
     if (st.none) bad(`${S.key} week 1, breaks of ${ID} s: ${st.none} breaks with no recording that fits`);
     console.log(`${ID} s breaks ${S.call}: the chime after ${Math.round(st.chime / st.breaks * 100)}%` + (st.skipped ? `; ${st.skipped} of ${st.breaks} breaks too short for the recording next in turn, so the next one that fits` : ''));
   }
@@ -555,7 +595,7 @@ for (const S of STATIONS) {
   const lvPath = __dirname + '/../catalog/levels.json', T = fs.existsSync(lvPath) ? JSON.parse(fs.readFileSync(lvPath, 'utf8')).items : {};
   const PX = withBreak(applyGap(applyLevels(parseCatalog(CAT), T), 2), 12), plays = {};
   for (const [n, Px] of [['', P], ['levels, gap and breaks: ', PX]]) for (const S of STATIONS) if (S.songs === 'g78' || (S.fill || []).some(([k]) => k === 'g78')) for (const w of [0, 1, 2]) {
-    const k = together(`${n}${S.key} week ${w}`, w || n ? buildStation(S, w, Px) : all[S.key]);
+    const k = together(`${n}${S.key} week ${w}`, w || n ? build(S, w, Px) : all[S.key]);
     plays[S.key] = (plays[S.key] || 0) + k;
   }
   if (!plays.gramophone) bad('records in parts: The Gramophone never plays one in three weeks');
@@ -563,7 +603,7 @@ for (const S of STATIONS) {
   const [id, ps] = [...sets][0] || [];
   if (ps) {
     const P4 = excludeFiles(parseCatalog(CAT), [ps[0].id + '/' + ps[0].f]);
-    for (const S of STATIONS) for (const w of [0, 1]) if (buildStation(S, w, P4).some((g) => g.id === id && g.part)) bad(`records in parts: ${S.key} week ${w} plays part of a set with a part held out`);
+    for (const S of STATIONS) for (const w of [0, 1]) if (build(S, w, P4).some((g) => g.id === id && g.part)) bad(`records in parts: ${S.key} week ${w} plays part of a set with a part held out`);
     const G = STATIONS.find((x) => x.key === 'gramophone'), skip = new Set([ia(ps[0].id, ps[0].f)]);
     let seen = 0;
     for (let seed = 1; seed <= 400; seed++) {
@@ -582,7 +622,7 @@ for (const S of STATIONS) {
   const PF = withBreak(applyGap(applyLevels(parseCatalog(CAT), LV), 2), 12), spread = [];
   for (const S of STATIONS.filter((x) => x.type === 'music')) {
     const n = new Map((PF[S.songs] || []).map((x) => [x.id + '/' + x.f, 0]));
-    for (const w of [0, 1, 2, 3]) for (const g of buildStation(S, w, PF)) { const k = g.id + '/' + g.f; if (n.has(k)) n.set(k, n.get(k) + 1); }
+    for (const w of [0, 1, 2, 3]) for (const g of build(S, w, PF)) { const k = g.id + '/' + g.f; if (n.has(k)) n.set(k, n.get(k) + 1); }
     const c = [...n.values()].sort((a, b) => a - b), med = c[c.length >> 1], lo = c[0], hi = c[c.length - 1];
     if (!med || lo < 0.75 * med || hi > 1.25 * med) {
       const worst = [...n].sort((a, b) => b[1] - a[1])[0];

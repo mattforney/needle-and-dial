@@ -8,8 +8,10 @@
 //   - WJBX: its Christmas records only on Christmas Eve and Christmas Day, every one of them each day
 //   - Story Hour: A Christmas Carol whole and in order from 6 PM on Christmas Eve
 //   - The Taper's Section: a New Year's Eve concert with the track that has midnight in it starting just before
-//   - KAPO: Apollo 8's Christmas Eve tape at 6:11 PM on the 24th, the missions resuming where they stopped
-//   - every station's weeks whole: segments end to end from Monday 00:00 to the next
+//   - KAPO: Apollo 8's Christmas Eve tape at 7:11 PM Eastern on the 24th (6:11 PM Central, when it began in 1968),
+//     the missions resuming where they stopped
+//   - every station's weeks whole: segments end to end from Monday 00:00 Eastern to the next
+// The days and hours are Eastern time, the schedule's from 7 Dec 2026 (audit C4).
 //     node tools/test_holiday.js
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
@@ -30,18 +32,20 @@ const snaps = api.loadSnapshots(raw), SCH = api.schedulerFor(snaps), H = JSON.pa
 let fail = 0;
 const bad = (m) => { fail++; console.log('FAIL ' + m); };
 const ok = (m) => console.log('ok   ' + m);
-const day = (t) => new Date((t - 6 * 3600) * 1000).toISOString().slice(0, 10), clock = (t) => new Date((t - 6 * 3600) * 1000).toISOString().slice(11, 19);
+// Eastern Standard Time, UTC−5: the weeks checked are all in winter, and each starts at Monday 00:00 by it.
+const day = (t) => new Date((t - 5 * 3600) * 1000).toISOString().slice(0, 10), clock = (t) => new Date((t - 5 * 3600) * 1000).toISOString().slice(11, 19);
+for (const w of W) if (clock(api.weekStart(w)) !== '00:00:00' || new Date((api.weekStart(w) - 5 * 3600) * 1000).getUTCDay() !== 1) bad(`the week of ${api.weekStart(w)} doesn't start at Monday 00:00 Eastern Standard Time`);
 const inWin = (d) => d >= H.from && d <= H.to, kindOf = (d) => (d.slice(5) === '12-31' || d.slice(5) === '01-01' ? 'ny' : 'xm');
 const S = (key) => api.STATIONS.find((x) => x.key === key);
 // every segment of a station in the weeks, with its time
-const all = (st) => W.flatMap((w) => SCH.forWeek(st, w).map((g) => Object.assign({}, g, { at: api.EPOCH + w * api.WEEK + g.s })));
+const all = (st) => W.flatMap((w) => SCH.forWeek(st, w).map((g) => Object.assign({}, g, { at: api.weekStart(w) + g.s })));
 
 // Whole weeks, end to end.
 for (const st of api.STATIONS) for (const w of W) {
   const segs = SCH.forWeek(st, w);
   let t = 0, broken = null;
-  for (const g of segs) { if (Math.abs(g.s - t) > 0.01 || !(g.d > 0)) { broken = `${clock(api.EPOCH + w * api.WEEK + g.s)} (${g.k}, ${g.d} s)`; break; } t = g.s + g.d; }
-  if (broken || Math.abs(t - api.WEEK) > 0.01) bad(`${st.call} week of ${day(api.EPOCH + w * api.WEEK)}: segments not end to end at ${broken || 'the end'}`);
+  for (const g of segs) { if (Math.abs(g.s - t) > 0.01 || !(g.d > 0)) { broken = `${clock(api.weekStart(w) + g.s)} (${g.k}, ${g.d} s)`; break; } t = g.s + g.d; }
+  if (broken || Math.abs(t - api.weekLen(w)) > 0.01) bad(`${st.call} week of ${day(api.weekStart(w))}: segments not end to end at ${broken || 'the end'}`);
 }
 ok('every station\'s weeks run end to end');
 
@@ -108,11 +112,12 @@ if (!mid || !(clock(mid.at) >= '23:58:00' && clock(mid.at) <= '23:59:59')) bad(`
 if (!ktpa.some((g) => g.hk === 'ny' && day(g.at) === '2027-01-01' && g.n === 1)) bad('KTPA: no New Year\'s Eve concert on New Year\'s Day');
 ok(`KTPA: New Year's Eve concert, "${mid ? mid.t : '?'}" from ${mid ? clock(mid.at) : '?'}`);
 
-// KAPO: Apollo 8's Christmas Eve tape from 6:11 PM, and the tape it broke into resuming where it stopped.
+// KAPO: Apollo 8's Christmas Eve tape from 7:11 PM Eastern, when it began (6:11 PM Central; 00:11 UTC on the 25th), and
+// the tape it broke into resuming where it stopped.
 const kapo = all(S('mission')), at = Date.UTC(2026, 11, 25, 0, 11) / 1000;
 const before = kapo.filter((g) => g.f && g.at < at && g.at + g.d > at - 2).pop(), first = kapo.find((g) => g.at >= at - 1 && g.f);
 const after = kapo.find((g) => g.at >= at + 4 * api.HOUR - 2 && g.f && before && g.id === before.id && g.f === before.f);
-if (!first || first.id !== 'Apollo8' || first.f !== '027-AAA.mp3' || Math.abs(first.at - at) > 30) bad(`KAPO: at 6:11 PM on the 24th: ${first ? first.id + ' ' + first.f + ' at ' + clock(first.at) : 'nothing'}`);
+if (!first || first.id !== 'Apollo8' || first.f !== '027-AAA.mp3' || Math.abs(first.at - at) > 30) bad(`KAPO: at 7:11 PM Eastern on the 24th: ${first ? first.id + ' ' + first.f + ' at ' + clock(first.at) : 'nothing'}`);
 const stop = before ? (before.skip || 0) + (at - before.at) - (before.lead || 0) : null;
 if (!after || Math.abs((after.skip || 0) - stop) > 5) bad(`KAPO: the tape it broke into (${before ? before.f : '?'}, stopped at ${stop}) resumes ${after ? 'at ' + after.skip + ' from ' + clock(after.at) : 'never'}`);
 ok(`KAPO: Apollo 8's Christmas Eve tape from ${first ? clock(first.at) : '?'}; ${before ? before.id + ' ' + before.f : '?'} picks up at ${after ? clock(after.at) : '?'} where it stopped`);

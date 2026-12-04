@@ -3,7 +3,11 @@
  "schedule": {
    "epoch": {
      "at": "2026-11-23T06:00:00Z",
-     "note": "The first schedule week's start, Monday 23 Nov 2026, 00:00 US Central Standard Time. Every week starts 168 hours after the one before, so a week starts at 06:00 UTC all year (1:00 AM Central Daylight Time from 14 March 2027: audit C4, and the roadmap's move to Eastern time)."
+     "note": "The first schedule week's start, Monday 23 Nov 2026, 00:00 US Central Standard Time. The weeks count from it; the first two started at Monday 00:00 Central Standard Time, 06:00 UTC."
+   },
+   "eastern": {
+     "from": "2026-12-07",
+     "note": "From this Monday a week starts at Monday 00:00 Eastern time and follows daylight saving time, as US networks do (audit C4, Matt's call, 4 Dec 2026): 05:00 UTC in winter, 04:00 UTC from the second Sunday in March to the first Sunday in November, so the weeks those Sundays fall in run 167 and 169 hours. The last Central week, from 30 Nov, ran 167 hours, to 11 PM Sunday Central. src/engine.js (weekStart) and tools/ndlib.py (week_start) count the weeks from here."
    },
    "gap": {
      "seconds": 2,

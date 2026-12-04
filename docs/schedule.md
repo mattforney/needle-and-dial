@@ -5,6 +5,21 @@ listener. `tools/test_engine.js` checks every rule below for every week the page
 the page's Radio Log can list every program on every station for the seven days ahead, by day and hour, with a
 station's full playlist on request.
 
+## The week
+
+- A week starts at Monday 00:00 Eastern time and follows daylight saving time, as US networks do. So the week with
+  the second Sunday in March runs 167 hours, its 2 AM hour skipped, and the week with the first Sunday in November
+  169, its 1 AM hour twice. Each week is built to its own length.
+- Eastern time from 7 December 2026 (audit C4). The two weeks before started at 00:00 Central, and the second of them
+  ran 167 hours, to 11 PM Sunday Central: the same schedule as drafted, its last hour cut.
+- Every week starts on the hour, so every hour opens with the legal ID at :00, whatever the week's length.
+- Holiday programs keep to Eastern days and hours: A Christmas Carol from 6 PM on Christmas Eve, the New Year's Eve
+  concert's midnight track at midnight. Apollo 8's tape airs at 7:11 PM on 24 December, the moment it began in 1968
+  (6:11 PM in Houston).
+- The page shows every time in the listener's own time zone.
+- `weekStart` in `src/engine.js` and `week_start` in `tools/ndlib.py` count the weeks; `tools/test_engine.js` checks
+  them against each other and against the time-zone database for 30 years.
+
 ## Every station
 
 - Every hour opens with the legal ID at :00.

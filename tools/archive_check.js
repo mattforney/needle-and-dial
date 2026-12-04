@@ -203,7 +203,7 @@ function table(rows, head, cells, cap = 60) {
   return lines.join('\n');
 }
 function report(s, when = new Date(), run = '') {
-  const day = when.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Chicago' }); // the schedule's time zone
+  const day = when.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/New_York' }); // the schedule's time zone (audit C4)
   const out = [`## Archive check, ${day}`, ''];
   const parts = [`${s.ok.toLocaleString('en-US')} fine`];
   if (s.broken) parts.push(`${s.broken} ${s.broken === 1 ? 'needs' : 'need'} fixing`);

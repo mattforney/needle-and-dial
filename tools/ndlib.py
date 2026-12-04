@@ -2,8 +2,9 @@
 into the page.
 
 The schedule's settings come from the station table, src/stations.json, which the page's engine reads too (audit
-M2 and M5): the weeks' start (EPOCH, Monday 00:00 US Central Standard Time, 06:00 UTC), the load gap, the station
-break and its first week, 6925's crate and the first weeks of the stations that start later.
+M2 and M5): the weeks' start (EPOCH, Monday 23 Nov 2026, 00:00 US Central Standard Time, and from 7 Dec 2026
+Monday 00:00 Eastern time, following daylight saving time: week_start), the load gap, the station break and its
+first week, 6925's crate and the first weeks of the stations that start later.
 """
 import base64
 import datetime
@@ -21,6 +22,7 @@ STARTS = {st['key']: st['start'] for st in TABLE['stations'] if st.get('start')}
 ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'holiday']
 EPOCH = datetime.datetime.fromisoformat(_SCHEDULE['epoch']['at'].replace('Z', '+00:00'))
 WEEK = datetime.timedelta(days=7)
+EASTERN = datetime.date.fromisoformat(_SCHEDULE['eastern']['from'])  # weeks from this Monday on Eastern time (audit C4)
 SNAPSHOTS = ROOT / 'snapshots'
 # Seconds of quiet before each recording, in which a phone loads it, and of station break before each program,
 # from the week it starts: see their notes in src/stations.json.
@@ -106,22 +108,48 @@ def numbers_crate(lib, k):
     return {'k': 'numbers', 'p': [{'i': lib['p'][n]['i'], 'g': lib['p'][n]['g'], 'e': sorted(set(es), key=lib['p'][n]['e'].index)} for n, es in sorted(by.items())], 'f': lib['f']}
 
 
+def _nth_sunday(y, m, n):
+    """The day of the month of month m's nth Sunday."""
+    return 1 + (6 - datetime.date(y, m, 1).weekday()) % 7 + 7 * (n - 1)
+
+
+def _daylight_time(monday):
+    """Whether a Monday is on Eastern Daylight Time: after March's 2nd Sunday, before November's 1st (US, since 2007)."""
+    y, m, d = monday.year, monday.month, monday.day
+    return 3 < m < 11 or (m == 3 and d > _nth_sunday(y, 3, 2)) or (m == 11 and d < _nth_sunday(y, 11, 1))
+
+
+def week_start(k):
+    """When schedule week k starts (UTC): Monday 00:00 Eastern from EASTERN on, following daylight saving time, so a
+    week runs 167 hours in March and 169 in November; before it, Monday 00:00 Central Standard Time (06:00 UTC), the
+    last of those weeks ending an hour short. The page's engine (src/engine.js, weekStart) counts the same way."""
+    monday = EPOCH.date() + k * WEEK
+    if monday < EASTERN:
+        return EPOCH + k * WEEK
+    return datetime.datetime.combine(monday, datetime.time(4 if _daylight_time(monday) else 5), tzinfo=datetime.timezone.utc)
+
+
 def week_index(when):
     """Schedule week (0 = the week of EPOCH) containing a datetime."""
-    return (when - EPOCH) // WEEK
+    k = (when - EPOCH) // WEEK
+    while week_start(k) > when:
+        k -= 1
+    while week_start(k + 1) <= when:
+        k += 1
+    return k
 
 
 def week_date(k):
     """The Monday a schedule week starts, as YYYY-MM-DD."""
-    return (EPOCH + k * WEEK).strftime('%Y-%m-%d')
+    return (EPOCH.date() + k * WEEK).isoformat()
 
 
 def date_week(text):
     """Schedule week for a YYYY-MM-DD Monday; ValueError for any other date."""
-    d = datetime.datetime.strptime(text, '%Y-%m-%d').replace(hour=EPOCH.hour, minute=EPOCH.minute, tzinfo=datetime.timezone.utc)
-    if (d - EPOCH) % WEEK:
+    days = (datetime.date.fromisoformat(text) - EPOCH.date()).days
+    if days % 7:
         raise ValueError(f'{text} is not a Monday that starts a schedule week')
-    return (d - EPOCH) // WEEK
+    return days // 7
 
 
 def break_for(k):

@@ -13,7 +13,7 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const { DIST } = require('./lib');
 
-const ZONES = ['UTC', 'America/Chicago', 'America/Los_Angeles', 'Asia/Kolkata', 'Australia/Lord_Howe', 'Pacific/Chatham'];
+const ZONES = ['UTC', 'America/New_York', 'America/Los_Angeles', 'Asia/Kolkata', 'Australia/Lord_Howe', 'Pacific/Chatham'];
 const LOCALES = ['en_US.UTF-8', 'de_DE.UTF-8'];
 
 function hashes(page) {
