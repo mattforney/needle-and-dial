@@ -1,0 +1,97 @@
+# How playback works
+
+## Starting up
+
+- The page's weeks (this week's schedule and any drafted after it) are files beside it, in `weeks/`, which its head
+  asks for, so they come alongside the page; the radio starts once they're in (audit A3). A file that doesn't come is
+  asked for again 2, 10 and 60 seconds on, then every five minutes, with a line at the top saying the radio is
+  waiting for it.
+- The Jukebox's records for each week come in a file of their own, in `jukebox/`, fetched once the page is up. Until
+  this week's arrive, WJBX waits off the dial.
+- A page left open asks for `version.json` every hour and whenever it comes back to the front. With a newer build out,
+  a radio that's off loads it at once; one that's playing says so in a line at the top, and loads it when switched off
+  (audit A2).
+
+## The carrier
+
+- One audio element, the carrier, plays everything: programs, station IDs, interval signals and silence. It changes
+  source between segments but never stops, and a second element loops silence underneath, so a phone never sees the
+  page stop playing.
+- Phone browsers can refuse to start a new player with the screen locked; this design gives them nothing new to
+  start.
+- While the page is hidden, the schedule runs off the players' progress events rather than timers.
+
+## Keeping time
+
+- On load, the page reads the server's time and corrects the device clock if it is more than 2 seconds off (plus half
+  the round trip, which limits how well it can tell), so everyone tuned to a station hears the same moment.
+- Tuning in seeks into the middle of a file, and that seek takes a few seconds to load on a phone, so the page aims it
+  ahead by the median of this device's last five tune-in load times (3 seconds until it has one). Otherwise the
+  station would run that far behind the schedule and lose the end of the program.
+
+## Levels
+
+Each file plays from its level entry (`catalog/levels.json`, frozen into each week's snapshot), where it has one:
+
+- It starts past any silence at its head, keeping 0.3 s of it, and the schedule gives it its true length less the
+  silence at its tail.
+- Its gain brings it toward −20 LUFS, turning down as far as needed and turning up until its true peak would pass
+  −1 dBTP by 6 dB.
+- Before the gain, a high-pass at 20 Hz takes out any DC offset or rumble below hearing. One LibriVox reading sits a
+  third of full scale below zero, and the limiter, acting on that offset, made it thump.
+- A limiter after the gain takes those peaks, which in a quiet 78 or a reading are mostly clicks and consonants. It
+  is the browser's own, set to −2 dBFS (it lets the sharpest clicks about 1.5 dB past that), reacting in 1 ms with
+  6 ms of look-ahead and letting go over 100 ms, with its built-in makeup gain taken back out, so it changes nothing
+  below its threshold.
+- A program in parts (a work's movements, a concert's tracks) has one gain for the whole of it, so its quiet
+  movements stay quiet, and is trimmed only at its very start and end, so the pauses between movements stay as
+  recorded.
+- Direct audio has no limiter, so a file that leans on it takes its second, lower gain there (turning up only as far
+  as the volume dial leaves room, since a player's volume stops at 1), as it does with `?limiter=0`.
+- On iPhone and iPad, where a page can't set the volume at all, the Volume dial stays at its default, dimmed, and a
+  tap says to use the phone's buttons.
+
+## When a recording fails
+
+If a recording won't load after two retries eight seconds apart, or ends more than a minute early, the station fills
+the rest of its slot with its own filler (78s and ads, poems, interludes, vault tracks or songs) instead of the
+interval signal, skipping any filler that won't load either.
+
+## Station breaks
+
+- Station breaks are in each station's own recorded voice (`audio/announcements`): a legal ID, with the call letters
+  and city of license, at the top of the hour, and a sweeper, with the station's name and frequency, at every other
+  break.
+- Each break takes the station's recordings of its kind in turn, from the first that fits it, judged by where the
+  recording's voice ends rather than by the silence after it.
+- The page decodes the recording and adds the station's chime after the voice, when the break has room for all of it,
+  into one WAV for the whole break, so the carrier still changes source just once a break. Each break is readied while
+  what comes before it plays.
+- A break that isn't ready (tuned in just before it) plays its recording straight from its file, and a station with no
+  recording that fits, or one that won't load, plays the chime alone.
+- A station with jingles (`audio/jingles`: its legal IDs over a public-domain record that comes in under the voice and
+  rises for the record's last chord) takes its legal IDs in turn at the top of the hour, each as its jingle, or as the
+  voice alone for a line too long for its bed or whose jingle awaits approval. A jingle needs its whole length to fit
+  the break, and no chime follows it.
+
+## iPhone and iPad
+
+- The carrier plays directly instead of through Web Audio, because Web Audio stops when the screen locks there.
+- iPhone also pauses a station that is still loading when the screen locks. If the silent second player is still
+  going, the page starts the station again by itself (up to three tries within 20 seconds); otherwise the station
+  waits for play on the lock screen or an unlock.
+
+## The debug log, and switches for testing
+
+- Add `?debug=1` to the address to show an event log at the bottom of the page. It survives reloads and keeps the last
+  3,000 lines, enough for a long locked-phone test; Clear empties it, and Copy or Share sends the whole log for a bug
+  report.
+- The page writes its own failures into it too: an error nothing caught, with the line and function it came from, and
+  a promise that failed with nothing to catch it (one that repeats is counted rather than written each time).
+- `python3 tools/build.py --debug` also writes `dist/index-debug.html`, which shows the log without the address
+  change, for phones.
+- `?audio=direct` or `?audio=webaudio` forces either audio path for testing, `?keepalive=0` turns the silent second
+  player off, and `?limiter=0` turns the limiter off (with the lower gains).
+- `?debug=1&days=n` plays the schedule n days on, to hear a later week before it airs, and
+  `?debug=1&at=<time>` plays it from that moment, within 60 days either way.
+- `?selftest=1` measures the limiter, the high-pass and the fades in the browser at hand and copies the results.

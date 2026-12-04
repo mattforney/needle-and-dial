@@ -12,6 +12,9 @@ dist/fonts/       the page's fonts (fonts/), self-hosted
 ND_NOW=2026-12-01T12:00Z overrides the build's idea of now, for testing week changes.
 --debug also writes dist/index-debug.html, with the event log on unless the address says
 ?debug=0, for testing on a phone, where adding ?debug=1 to the address is awkward.
+--branch NAME makes dist/index.html (and index-debug.html) a preview of that branch, for the Preview a branch
+workflow (audit O2): a line at the foot of the page says so, search engines are asked to leave it out, and it
+never loads a newer build of the live site.
 The preview and next pages below carry their weeks written in, so they also work opened as files.
 --next also writes dist/next.html: the live page with any station the catalog has and the snapshots
 don't yet (a new station, before its first week), and its levels, for trying it before it goes on air.
@@ -221,12 +224,15 @@ def inline_for(weeks, files=False):
 
 BUILD = build_id()
 catalog = inline_for(page, files=True)
-html = page_html(catalog, BUILD)
+# --branch NAME: the page as a preview of that branch, published beside the live site (tools/pages.py)
+BRANCH = sys.argv[sys.argv.index('--branch') + 1] if '--branch' in sys.argv[1:-1] else None
+LABEL = {'note': f"A preview of the branch {BRANCH}, built {BUILD}: not the live site, and gone once the branch is.", 'limiter': False} if BRANCH else None
+html = page_html(catalog, BUILD, preview=LABEL)
 # Beside the page, its build: an open page asks for it every hour, and loads a newer one (audit A2, 3 Dec)
 (ROOT / 'dist' / 'version.json').write_text(json.dumps({'build': BUILD}) + '\n', encoding='utf-8')
 (ROOT / 'dist' / 'index.html').write_text(html, encoding='utf-8')
 if '--debug' in sys.argv[1:]:
-    (ROOT / 'dist' / 'index-debug.html').write_text(page_html(catalog, BUILD, debug=True), encoding='utf-8')
+    (ROOT / 'dist' / 'index-debug.html').write_text(page_html(catalog, BUILD, debug=True, preview=LABEL), encoding='utf-8')
 if '--preview' in sys.argv[1:]:
     lv_path = ROOT / 'catalog' / 'levels.json'
     # and any station the catalog has that the snapshots don't yet (a new one, before its first week), so it can be heard
