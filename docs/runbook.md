@@ -1,7 +1,7 @@
 # Runbook
 
-What to do when the live site goes wrong, step by step. The README explains how each part works; this is the short
-version for when it matters (audit O5).
+What to do when the live site goes wrong, step by step. The other pages in `docs/` explain how each part works; this is
+the short version for when it matters (audit O5).
 
 The site is <https://mattforney.github.io/needle-and-dial/>. CI publishes `main` to it about seven minutes after a
 push, and only once every check passes, so a change that fails its checks never goes live: the site keeps the last
@@ -58,8 +58,14 @@ by the Live site check late Sunday evening.
 ## Act on a takedown or a report
 
 Rights holders and listeners report through the Report link on the radio's card, which opens an issue labelled
-`report`; the page's "If a recording shouldn't be here" note sends rights holders there. Nothing comes off the air
-on a report alone. To take a recording off:
+`report`; the page's "If a recording shouldn't be here" note sends rights holders there. The link opens a GitHub
+issue form, `.github/ISSUE_TEMPLATE/report.yml`, with what was playing when it was pressed already filled in: the
+station, what the card showed, the Archive file and the time into it, when it aired (the listener's time and UTC),
+the recording just before it if that ended within ten minutes, and the site version. The listener picks a reason and
+may add a note. Filing one needs a free GitHub account, reports are public issues, and the form takes effect only once
+it is on `main`.
+
+Nothing comes off the air on a report alone. To take a recording off:
 
 1. Hold it from now on: add `"<item>/<file>": "<reason> (#<issue>)"` to `catalog/review/held.json`. Every
    snapshot drafted after that leaves it out.

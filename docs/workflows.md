@@ -1,0 +1,39 @@
+# Workflows and the token
+
+## The token
+
+- Every workflow's token can only read by default. In each, the jobs that touch outside input (the Archive, the
+  Library of Congress, ffmpeg on their files, packages from PyPI) run with that read-only token and no stored
+  credentials, and upload what they make.
+- One small last job writes it to the repository, usually through `.github/workflows/save-results.yml`, which commits
+  only the files the workflow names, after checking that its JSON parses.
+- Actions are pinned to commit hashes (the release each one follows is noted beside it), and the Python packages the
+  voice, jingle-bed and Mission Control jobs install come from lock files in `requirements/`, every file pinned by
+  hash. To change those, edit the `.in` file and push it: the Lock the Python packages workflow compiles the `.txt`
+  locks on a runner, checks that each installs, and commits them to that branch.
+- A ruleset on `main` (Settings, Rules, Rulesets) blocks force pushes and deletion.
+
+## Jobs started by hand
+
+The one-off jobs start only by hand: Actions, the workflow, then Run workflow, choosing the branch it should commit
+to. They are each station's survey and details, the measuring (one workflow for every library, Measure a library:
+audit M4), the voices, the jingle beds, the browser self-test, and the call-sign check between its monthly runs. A
+push to a branch named after one no longer starts it, so a stale branch can't set off a whole measuring run (audit
+O4).
+
+## Branch previews
+
+A branch can be heard on the site before it's merged, at `preview/<branch>/` beside the live page (audit O2):
+
+- Give its pull request the label `preview`. The Preview a branch workflow (`.github/workflows/preview.yml`) builds the
+  branch and publishes it, and comments the link on the pull request; each push to the branch updates it while the
+  label stays. For a branch without a pull request: Actions, Preview a branch, Run workflow, on the branch.
+- The preview is the branch's own page, with a line at its foot saying it's a preview (`tools/build.py --branch`), its
+  debug copy, the levels preview and the next-station page. Search engines are asked to leave it out, and it never
+  loads the live site's newer builds.
+- CI's publish replaces the site whole each time, all but the previews of branches still on GitHub, which
+  `tools/pages.py` carries over. So a preview lasts until its branch is deleted, which on merging is at once.
+- A preview is on the live site's address, so in a browser it shares the live page's saved settings: one that saves
+  them differently can reset them.
+- Its build job reads; the one that writes touches only `preview/<branch>/` on `gh-pages` and the pull request's
+  comment. Pull requests from forks get no preview.
