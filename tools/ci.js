@@ -29,6 +29,7 @@ const CHECKS = [
   ['The voice model is pinned', 'python3 tools/test_voice_model.py'],
   ["The catalog builders make what is committed, and 6925's rules hold", 'python3 tools/test_builders.py', { warnOnly: 'workflow_dispatch' }],
   ['The live-site check', 'python3 tools/test_site_check.py'],
+  ['Branch previews', 'python3 tools/test_pages.py'],
   ['Log checker', 'node tools/test_check_log.js'],
   ['Levels rules', 'node tools/test_levels.js'],
   ['Lint: ESLint and Ruff', 'node tools/lint.js'],

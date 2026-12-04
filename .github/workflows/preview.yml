@@ -1,0 +1,111 @@
+# Publishes a branch's build beside the live site, at preview/<branch>/, and puts the link on its pull request (audit
+# O2, 4 Dec 2026). Give a pull request the label preview: its branch is published then, and again after each push
+# while the label stays. A branch without a pull request: Actions, Preview a branch, Run workflow, on the branch. A
+# preview lasts until its branch is deleted: CI's publish keeps the previews of branches still on GitHub
+# (tools/pages.py), so merging, which deletes the branch, takes its preview down at the next publish.
+#
+# The preview is the branch's own page, saying at its foot that it's a preview, with its debug copy, the levels
+# preview and the next-station page (tools/build.py --branch --debug --preview --next). It's on the live site's
+# address, so it shares that site's saved settings in a browser: a preview that saves them differently can reset them.
+name: Preview a branch
+
+on:
+  pull_request:
+    types: [labeled, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  BRANCH: ${{ github.head_ref || github.ref_name }}
+  SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  build:
+    # A pull request labelled preview, from a branch of this repository; or a branch by hand. Never main, the live site.
+    if: >-
+      (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'preview') &&
+      github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/') && github.ref != 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      slug: ${{ steps.name.outputs.slug }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.SHA }} # the branch as it is, not as merged
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Name its folder
+        id: name
+        run: echo "slug=$(python3 tools/pages.py slug "$BRANCH")" >> "$GITHUB_OUTPUT"
+      - name: Build it as a preview of the branch
+        run: python3 tools/build.py --branch "$BRANCH" --debug --preview --next
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  # The one job that writes: to gh-pages, under preview/<slug>/ alone, and a comment on the branch's pull request. It
+  # runs nothing from the build, which it copies as it is.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SLUG: ${{ needs.build.outputs.slug }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: preview
+          path: site
+      - name: Put it on gh-pages, under preview/
+        run: |
+          [[ "$SLUG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$ ]] || { echo "::error::no safe folder name for $BRANCH: '$SLUG'"; exit 1; }
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # CI's publish replaces gh-pages whole: if it lands while this one is under way, this one starts again on top of it
+          for try in 1 2 3; do
+            rm -rf pages
+            git clone -q --depth=1 --branch gh-pages "https://github.com/${GITHUB_REPOSITORY}.git" pages
+            rm -rf "pages/preview/$SLUG" && mkdir -p pages/preview && cp -R site "pages/preview/$SLUG"
+            git -C pages add -A
+            git -C pages -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Preview $SLUG at ${SHA::7}"
+            if git -C pages push -q "$url" gh-pages; then exit 0; fi
+            sleep $((try * 10))
+          done
+          echo "::error::gh-pages kept moving; run the preview again"; exit 1
+      - name: Put the link on the branch's pull request
+        run: |
+          # the site's address, as the build wrote it into the page (src/site.json)
+          base=$(grep -o '<link rel="canonical" href="https://[^"]*/">' site/index.html | head -n 1 | sed 's/.*href="//; s/">$//')
+          [ -n "$base" ] || { echo "::error::no address for the site in the build"; exit 1; }
+          link="${base}preview/${SLUG}/"
+          body="<!-- branch-preview -->
+          **Preview of \`${BRANCH}\`** at ${SHA::7}: ${link}
+          Its debug copy: ${link}index-debug.html · the levels preview: ${link}preview.html · the next-station page: ${link}next.html
+
+          GitHub Pages takes a minute or two to put it up. Each push to the branch updates it while the pull request has the label preview, and it comes down when the branch is deleted."
+          pr="$PR"
+          [ -n "$pr" ] || pr=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:${BRANCH}&state=open" --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${pr}/comments" --paginate --jq '.[] | select(.body | startswith("<!-- branch-preview -->")) | .id' | head -n 1)
+            if [ -n "$id" ]; then gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${id}" -f body="$body" --silent
+            else gh api "repos/${GITHUB_REPOSITORY}/issues/${pr}/comments" -f body="$body" --silent; fi
+          fi
+          echo "$body" | tail -n +2 >> "$GITHUB_STEP_SUMMARY"

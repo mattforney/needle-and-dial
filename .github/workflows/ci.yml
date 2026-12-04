@@ -45,7 +45,7 @@ jobs:
           ND_PAR: 4
 
   # Publishes main to GitHub Pages through the gh-pages branch, only after the build and every check pass, and tags
-  # the commit it published site/<UTC date>-<time>-<commit>, so a rollback can find the last good build (RUNBOOK.md).
+  # the commit it published site/<UTC date>-<time>-<commit>, so a rollback can find the last good build (docs/runbook.md).
   publish:
     needs: build-and-test
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -59,16 +59,32 @@ jobs:
           persist-credentials: false # it pushes with the token by name, to gh-pages alone
       - name: Build
         run: python3 tools/build.py
-      - name: Push the site to gh-pages
+      # The site replaces gh-pages whole, all but the branch previews under preview/ (Preview a branch, audit O2):
+      # tools/pages.py carries over those whose branches are still on GitHub. It replaces gh-pages only if it is still
+      # the commit read here, so a preview published meanwhile isn't lost: the publish starts again on top of it.
+      - name: Push the site to gh-pages, keeping the branch previews
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd dist
-          touch .nojekyll
-          git init -q -b gh-pages
-          git add -A
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Publish ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          gh api "repos/${GITHUB_REPOSITORY}/branches" --paginate --jq '.[].name' > "$RUNNER_TEMP/branches.txt"
+          for try in 1 2 3; do
+            rm -rf "$RUNNER_TEMP/pages" dist/preview dist/.git
+            mkdir -p "$RUNNER_TEMP/pages"
+            old=''
+            if git fetch -q --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" gh-pages 2>/dev/null; then
+              old=$(git rev-parse FETCH_HEAD)
+              if git cat-file -e FETCH_HEAD:preview 2>/dev/null; then git archive FETCH_HEAD preview | tar -x -C "$RUNNER_TEMP/pages"; fi
+            fi
+            python3 tools/pages.py keep "$RUNNER_TEMP/pages" dist "$RUNNER_TEMP/branches.txt"
+            touch dist/.nojekyll
+            git -C dist init -q -b gh-pages
+            git -C dist add -A
+            git -C dist -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Publish ${GITHUB_SHA::7}"
+            if git -C dist push -q --force-with-lease="gh-pages:${old}" "$url" gh-pages; then exit 0; fi
+            sleep $((try * 10))
+          done
+          echo "::error::gh-pages kept moving under the publish; run CI on main again"; exit 1
       - name: Tag the commit it published
         env:
           GH_TOKEN: ${{ github.token }}
