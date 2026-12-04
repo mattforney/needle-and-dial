@@ -84,10 +84,15 @@ function loadMeasured(root = ROOT) {
 
 // One request start at a time, at most one per o.delay ms across every worker (audit P3). hold(ms) keeps them all
 // back, for an Archive that says it is busy (429 or 503) rather than only the worker that heard it: a worker that
-// wakes for its turn looks again, so one that was waiting when the hold came waits it out too.
+// wakes for its turn looks again, so one that was waiting when the hold came waits it out too. It counts a sleep as
+// having lasted as long as it asked, so a test's instant sleep can't leave it spinning on the real clock.
 function pacer(o) {
   let next = 0;
-  const turn = async () => { for (;;) { const t = o.now(); if (t >= next) { next = t + o.delay; return; } await o.sleep(next - t); } };
+  const turn = async () => {
+    let t = o.now();
+    while (t < next) { const until = next; await o.sleep(until - t); t = Math.max(o.now(), until); }
+    next = t + o.delay;
+  };
   turn.hold = (ms) => { next = Math.max(next, o.now() + ms); };
   return turn;
 }
