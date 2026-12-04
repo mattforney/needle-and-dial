@@ -120,7 +120,7 @@ Add `?debug=1` to the address to show an event log at the bottom of the page. It
 2. **On-air fixes:** playback with the phone locked, programs on the hour, legal IDs at the top of the hour, a full program guide.
 3. **Sound and look:** a new interface, recorded announcers and jingles, a shortwave band, new stations (Mission Control, National Jukebox, Numbers & Pirates first).
 4. **Live and local:** the listener's city in station IDs, weather, schedule-driven promos, DJ segments written ahead.
-5. **Going public:** About, Credits, Terms and Privacy pages, takedown contact, donations to the Internet Archive.
+5. **Going public:** About, Credits, Terms and Privacy pages, takedown contact, donations to the Internet Archive. The privacy notice, terms of use and a takedown note are in the page's About section since 3 Dec (audit C2); until Needle & Dial has its own domain and an address, a rights holder uses the Report link, and the address comes with the domain.
 6. **Later:** AM and FM pirates on a station (or two) of their own. 6925 keeps to shortwave, so the AM and FM pirates its survey found wait for them: WSQT (Direct Action Radio, 90.5 FM) and the Yonkers pirates WKOV and WSEX (AM 1615 and FM, 1970–71).
 
 ## Credits
