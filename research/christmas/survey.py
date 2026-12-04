@@ -19,11 +19,13 @@ What it looks at:
   tapers       shows on 24, 25 or 31 Dec by the bands the station already plays
   jukebox, mission   from the catalogs here: the Jukebox's Christmas sides by year, Apollo 8's broadcast
 """
-import json, os, re, time, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.dirname(HERE))
+import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
 UA = 'needle-and-dial Christmas survey (https://github.com/mattforney/needle-and-dial)'
 HOLIDAY = re.compile(r"christmas|xmas|x-mas|santa|scrooge|\bnoel\b|nativity|yule|\bcarol(s|ers|ing)?\b|tiny tim|wise men|\bmagi\b|bethlehem|manger|"
                      r"mistletoe|sleigh|reindeer|jingle|toyland|stocking|tinsel|new year|holiday|eggnog|fruitcake|snowman|chimney|\belf\b|\belves\b|kris kringle|st\.? nick", re.I)
@@ -31,18 +33,11 @@ DATE = re.compile(r'(?<![\d])((?:19)?\d{2})-(\d{2})-(\d{2})(?![\d])')
 
 
 def get(url, tries=4):
-    for k in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=90) as r:
-                return json.load(r)
-        except Exception:
-            if k == tries - 1: raise
-            time.sleep(3 * (k + 1))
+    return archive.get(url, UA, tries=tries)
 
 
 def search(q, fields='identifier,title,creator,date,year,downloads,licenseurl,collection', rows=500):
-    u = 'https://archive.org/advancedsearch.php?' + urllib.parse.urlencode({'q': q, 'fl[]': fields.split(','), 'rows': rows, 'output': 'json', 'sort[]': 'downloads desc'}, doseq=True)
-    return get(u).get('response', {}).get('docs', [])
+    return archive.search(q, fields, UA, rows=rows)
 
 
 def secs_of(v):

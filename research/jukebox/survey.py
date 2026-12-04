@@ -16,30 +16,18 @@ from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from scrub import scrub  # noqa: E402
+import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
 UA = 'needle-and-dial National Jukebox survey (https://github.com/mattforney/needle-and-dial)'
 Q = 'mediatype:audio AND subject:"National Jukebox"'
 FIELDS = 'identifier,title,creator,date,year,subject,description,downloads,item_size,collection,publisher,language,addeddate,uploader'
 
 
 def get(url, tries=4):
-    for k in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=90) as r:
-                return scrub(json.load(r))  # no e-mail address saved (research/scrub.py, audit S2)
-        except Exception:
-            if k == tries - 1: raise
-            time.sleep(3 * (k + 1))
+    return archive.get(url, UA, tries=tries, post=scrub)  # no e-mail address saved (research/scrub.py, audit S2)
 
 
 def scrape(q, fields):
-    out, cursor = [], None
-    while True:
-        u = 'https://archive.org/services/search/v1/scrape?' + urllib.parse.urlencode({'q': q, 'fields': fields, 'count': 10000, **({'cursor': cursor} if cursor else {})})
-        d = get(u)
-        out += d.get('items', [])
-        cursor = d.get('cursor')
-        print('scraped', len(out), 'of', d.get('total'), flush=True)
-        if not cursor: return out
+    return archive.scrape(q, fields, UA, progress=True, post=scrub)
 
 
 def text(v):

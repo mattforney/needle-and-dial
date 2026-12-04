@@ -22,6 +22,7 @@ const CHECKS = [
   ["The catalog builders' slur screens fail closed", 'python3 tools/test_screens.py'],
   ['No e-mail address in the repository', 'python3 tools/test_privacy.py'],
   ['Licenses and credits for the cards', 'python3 tools/test_rights.py'],
+  ['The Archive requests the station scripts make', 'python3 tools/test_archive_lib.py'],
   ["What the build writes into the page's scripts", 'python3 tools/test_page_data.py'],
   ['The review pages build', 'python3 tools/test_review.py'],
   ['The voice model is pinned', 'python3 tools/test_voice_model.py'],

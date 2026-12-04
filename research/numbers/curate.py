@@ -699,7 +699,7 @@ def write_report(cat, report, hate):
 
 
 def measure_list():
-    """The measuring machines' list (numbers-measure.yml): every file in catalog/numbers.json as committed."""
+    """The measuring machines' list (measure.yml, through tools/measure_list.py): every file in catalog/numbers.json as committed."""
     cat = json.load(open(os.path.join(ROOT, 'catalog', 'numbers.json')))
     pool = {'n': 'pirates', 's': 'studio', 'o': 'own', 'u': 'offshore'}
     files = [{'pool': pool[p['g']], 'id': p['i'], 'f': e.split('|')[0], 'd': round(float(e.split('|')[1])), 't': e.split('|')[2]} for p in cat['p'] for e in p['e']]

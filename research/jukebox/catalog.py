@@ -143,7 +143,7 @@ def main():
         print(f'screened: every title checked against the private list; {len(new)} more side{"s" if len(new) != 1 else ""} held')
     else:
         print('NOT SCREENED (--no-screen): sides new to the survey were not checked for slurs; held.json alone kept sides out')
-    # A file the measuring run (.github/workflows/jukebox-measure.yml) found no sound in: not a recording we can play.
+    # A file the measuring run (.github/workflows/measure.yml) found no sound in: not a recording we can play.
     mp = os.path.join(ROOT, 'catalog', 'measurements.json')
     # Its length as measured, where it has been: a file can be far shorter than the Archive lists it (1.5 s of silence).
     meas = {(m['id'], m['f']): m for m in (json.load(open(mp))['files'] if os.path.exists(mp) else []) if m.get('pool') == 'juke'}

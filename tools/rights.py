@@ -18,6 +18,7 @@ import argparse, concurrent.futures as cf, datetime, json, os, re, sys, time, ur
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'research'))
 from scrub import EMAIL  # noqa: E402  (no e-mail address in the repository: audit S2)
+import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from ndlib import head_catalog, in_effect, load_snapshots, now, week_index  # noqa: E402
 
@@ -110,14 +111,7 @@ def credit(creator):
 
 
 def get(url, tries=5):
-    for k in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=90) as r:
-                return json.load(r)
-        except Exception:
-            if k == tries - 1:
-                raise
-            time.sleep(4 * (k + 1))
+    return archive.get(url, UA, tries=tries, pause=4)
 
 
 def lookup(ids):

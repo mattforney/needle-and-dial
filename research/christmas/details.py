@@ -2,7 +2,7 @@
 """Christmas details: turns the picks (picks.json, from curate.py) into catalog/holiday.json, what each station plays
 from 14 Dec to New Year's Day, and lists its new files for measuring (dist/holiday-all.json).
 
-Runs on GitHub's servers (christmas-measure.yml), which can reach the Archive: the 78s' files and the concerts' tracks
+Runs on GitHub's servers (christmas-details.yml), which can reach the Archive: the 78s' files and the concerts' tracks
 are looked up there.
   gramophone  each record's MP3 (the item's first, as The Gramophone's, or the one side a pick names, under the
               pick's title and performer), its year as the Archive has it (1925 or earlier, else left out) and its
@@ -18,6 +18,8 @@ import json, os, re, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.dirname(HERE))
+import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
 UA = 'needle-and-dial Christmas details (https://github.com/mattforney/needle-and-dial)'
 MIDNIGHT = re.compile(r'auld lang|countdown|midnight celebration|happy new year|new year', re.I)  # not "After Midnight", a song
 # The Gramophone plays music: talking records (recitations, sketches) by their performers, and an item that's a
@@ -42,13 +44,7 @@ def nye_of(tracks):
 
 
 def get(url, tries=4):
-    for k in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=90) as r:
-                return json.load(r)
-        except Exception:
-            if k == tries - 1: raise
-            time.sleep(3 * (k + 1))
+    return archive.get(url, UA, tries=tries)
 
 
 def secs_of(v):
