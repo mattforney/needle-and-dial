@@ -1,0 +1,52 @@
+# The playback checks (tools/test_playback.js) in Playwright's Firefox and WebKit (audit T4): every night, on a pull
+# request that changes the checks or this file, and from the Actions tab (Run workflow, on a branch). CI runs the same
+# checks in Chrome on every push. Firefox runs on Linux, and WebKit on a Mac, whose media stack is Safari's: on Linux
+# WebKit plays through GStreamer, which Safari never does, and 17 checks failed there on its seeking and start times
+# (4 Dec 2026). A check that needs Chrome's own tools (its accessibility tree, its count of style recalculations) runs
+# what it can without them, and says so; one that can't pass in an engine is listed in tools/test_playback.js (KNOWN),
+# with why, and doesn't fail the run.
+name: Playback in other browsers
+
+on:
+  schedule:
+    - cron: '17 9 * * *' # 3:17 AM Central Standard Time
+  pull_request:
+    paths: [tools/test_playback.js, .github/workflows/playback-browsers.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  playback:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, engine: firefox }
+          - { os: macos-latest, engine: webkit }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: npm ci && npx playwright-core install --with-deps ${{ matrix.engine }}
+      # Linux runners have no sound card, and without one Firefox can't play a file straight (OnMediaSinkAudioError):
+      # PulseAudio's null sink is one that plays to nowhere.
+      - name: A sound card that plays to nowhere
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y -q pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=nowhere
+          pactl set-default-sink nowhere
+      - run: python3 tools/build.py --preview # with the levels preview, as CI builds
+      - name: Playback checks
+        env:
+          ND_BROWSER: ${{ matrix.engine }}
+          ND_PAR: '3'
+        run: node tools/test_playback.js

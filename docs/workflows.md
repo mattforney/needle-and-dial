@@ -21,6 +21,15 @@ audit M4), the voices, the jingle beds, the browser self-test, and the call-sign
 push to a branch named after one no longer starts it, so a stale branch can't set off a whole measuring run (audit
 O4).
 
+## Checks in other browsers
+
+CI runs the playback checks in Chrome on every push. Playback in other browsers (`.github/workflows/playback-browsers.yml`,
+audit T4) runs them in Firefox on Linux and in WebKit on a Mac, every night at 09:17 UTC, on a pull request that
+changes the checks, and from the Actions tab. WebKit on Linux isn't run: it plays through GStreamer, which Safari never
+does. A check that can't pass in an engine is listed in `tools/test_playback.js` (`KNOWN`), with why; it runs and
+prints what it found, but doesn't fail the run. The Self-test in other browsers workflow, started by hand, measures the
+audio chain in Firefox and WebKit on both.
+
 ## Branch previews
 
 A branch can be heard on the site before it's merged, at `preview/<branch>/` beside the live page (audit O2):
