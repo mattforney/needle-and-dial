@@ -16,6 +16,7 @@
    listed there as distinct passes. A new spelling of a known station fails here until it goes in the table.
 5. No show is in 6925's catalog twice (3 Dec): one file in two collections, a cleaned copy beside its original, or two
    listeners' recordings of one broadcast (research/numbers/airchecks.same_show).
+6. No title or name in any catalog has a character its source lost (4 Dec, audit T6): a U+FFFD or text decoded twice.
 """
 import json
 import os
@@ -164,6 +165,17 @@ twice = sorted({f'{a[0]}/{a[1].split("|")[0]} and {b[0]}/{b[1].split("|")[0]}' f
                 for n, a in enumerate(xs) for b in xs[n + 1:] if same_show(a[1], b[1])})
 check(not twice, f'6925: {len(twice)} shows in the catalog twice: ' + '; '.join(twice[:5]))
 print(f'6925: no show twice, among {len(shows)}')
+
+# 6. No title or name in any catalog has a character its source lost (audit T6, 4 Dec): a U+FFFD where the Library of
+# Congress's records dropped an accented letter ("Boh\ufffdme"), or text decoded twice over ("BohÃ¨me"). A builder puts
+# the right one back (research/jukebox/catalog.py's LOST) and this keeps a new one from reaching the air unseen.
+LOST = re.compile('\ufffd|Ã[\u0080-\u00bf]|â€')
+for path in sorted((ROOT / 'catalog').glob('*.json')):
+    if path.name in ('measurements.json', 'levels.json', 'rights.json'):
+        continue
+    for m in re.finditer(r'"((?:[^"\\]|\\.)*)"', path.read_text(encoding='utf-8')):
+        check(not LOST.search(m.group(1)), f'catalog/{path.name}: a character lost in "{m.group(1)[:80]}"')
+print('catalogs: no character lost from a title or name')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)
