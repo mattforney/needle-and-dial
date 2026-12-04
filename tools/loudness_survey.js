@@ -8,8 +8,10 @@
 //   node tools/loudness_survey.js merge OUT PART...  joins shards' results into OUT
 //       downloads each listed file once, one at a time, and measures it; files already in OUT are skipped,
 //       so it resumes. --retry-errors measures again the ones that failed; --redo-from, the ones an Archive
-//       check (dist/archive-check.json) found changed in length; --redo-tapes, tapes measured by an earlier
-//       rule (TAPE_V). OUT is rewritten only if something changed.
+//       check (dist/archive-check.json) found changed in length or since they were measured; --redo-tapes, tapes
+//       measured by an earlier rule (TAPE_V). OUT is rewritten only if something changed. Each record keeps the
+//       SHA-1 of the file it measured, which the weekly check compares with the Archive's (audit S7); a record from
+//       before takes the Archive's, from the check named by --redo-from, if the size still matches.
 //   node tools/loudness_survey.js report OUT        prints a summary by pool, as Markdown
 //
 // archive.org can't be reached from every machine, so the weekly Archive check workflow runs measure on
@@ -28,6 +30,7 @@
 // A stretch ends where at least 3 of 5 blocks in a row are louder, so a lone click doesn't end it.
 // Also the longest silent stretch between the two ends (dead air in the middle).
 'use strict';
+const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -221,7 +224,17 @@ function prune(out, { retryErrors, redo, tapes, list } = {}) {
   out.files = out.files.filter((x) => !(retryErrors && x.error && (!list || list.has(key(x)))) && !(redo && redo.has(key(x))) && !(tapes && !x.error && (x.tv || 1) < TAPE_V && tapes.has(key(x))));
   return before - out.files.length;
 }
-const changedLength = (checkPath) => new Set(JSON.parse(fs.readFileSync(checkPath, 'utf8')).results.filter((r) => r.status === 'length').map((r) => r.id + '/' + r.f));
+const changedLength = (checkPath) => new Set(JSON.parse(fs.readFileSync(checkPath, 'utf8')).results.filter((r) => r.status === 'length' || r.status === 'changed').map((r) => r.id + '/' + r.f));
+// The SHA-1 of a downloaded file, read as it streams (a Mission Control tape runs to hundreds of MB).
+const sha1Of = (file) => new Promise((ok, no) => { const h = crypto.createHash('sha1'); fs.createReadStream(file).on('data', (d) => h.update(d)).on('end', () => ok(h.digest('hex'))).on('error', no); });
+// A record measured before SHA-1s were kept takes the Archive's from the latest check, where the Archive's copy is
+// still the size that was measured (the same file, as far as its size tells). Returns how many took one.
+function adoptSha1(out, checkPath) {
+  const now = new Map(JSON.parse(fs.readFileSync(checkPath, 'utf8')).results.filter((r) => r.status === 'ok' && r.sha1).map((r) => [r.id + '/' + r.f, r]));
+  let n = 0;
+  for (const x of out.files) { const r = now.get(x.id + '/' + x.f); if (r && !x.sha1 && !x.error && x.bytes && r.size === x.bytes) { x.sha1 = r.sha1; n++; } }
+  return n;
+}
 // shard "i/n": of the files still to measure, every nth from the ith, so n machines can share them (merge joins
 // their results after).
 async function survey(samplePath, outPath, { max = Infinity, retryErrors = false, redoFrom = null, redoTapes = false, shard = null } = {}) {
@@ -231,6 +244,8 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
   const tapes = redoTapes ? new Set(sample.files.filter((s) => s.cm === 'grid').map((s) => s.id + '/' + s.f)) : null;
   const dropped = prune(out, { retryErrors, redo: redoFrom ? changedLength(redoFrom) : null, tapes, list: new Set(sample.files.map((s) => s.id + '/' + s.f)) });
   if (dropped) console.log(`measuring ${dropped} again`);
+  const adopted = redoFrom ? adoptSha1(out, redoFrom) : 0;
+  if (adopted) console.log(`${adopted} measured before SHA-1s were kept take the Archive's`);
   const done = new Set(out.files.map((x) => x.id + '/' + x.f));
   if (shard) { const [i, n] = shard.split('/').map(Number), todo = sample.files.filter((s) => !done.has(s.id + '/' + s.f)); sample.files = todo.filter((_, k) => k % n === i); console.log(`shard ${i} of ${n}: ${sample.files.length} of the ${todo.length} files still to measure`); }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nd-loud-'));
@@ -243,6 +258,7 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
     try {
       rec.bytes = await download(ia(s.id, s.f), file);
       rec.secs_download = r1((Date.now() - t0) / 1000);
+      rec.sha1 = await sha1Of(file); // what was measured, for the weekly check to compare (audit S7)
       Object.assign(rec, await measure(file, { hp: s.hp, cm: s.cm }));
     } catch (e) { rec.error = String((e && e.message) || e).slice(0, 300); }
     fs.rmSync(file, { force: true });
@@ -252,7 +268,7 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
     await sleep(1000);
   }
   const have = new Set(out.files.map((x) => x.id + '/' + x.f)), left = sample.files.filter((s) => !have.has(s.id + '/' + s.f)).length;
-  if (n || dropped || !existed) { if (!left) out.finished = new Date().toISOString(); fs.writeFileSync(outPath, JSON.stringify(out, null, 1) + '\n'); }
+  if (n || dropped || adopted || !existed) { if (!left) out.finished = new Date().toISOString(); fs.writeFileSync(outPath, JSON.stringify(out, null, 1) + '\n'); }
   console.log(`${Math.min(n, sample.files.length)} measured this run; ${out.files.length} in all (${out.files.filter((x) => x.error).length} failed), ${left} left`);
 }
 
@@ -320,7 +336,7 @@ async function selftest() {
   process.exitCode = bad ? 1 : 0;
 }
 
-module.exports = { measure, ends, pauses, gaps, shutOf, ia, prune, merge, download, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, TAPE_V };
+module.exports = { measure, ends, pauses, gaps, shutOf, ia, prune, merge, download, adoptSha1, sha1Of, changedLength, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, TAPE_V };
 if (require.main !== module) return;
 const [cmd, ...args] = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };

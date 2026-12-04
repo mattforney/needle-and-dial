@@ -12,8 +12,9 @@ and fixed after that.
     python3 tools/snapshot.py --add mission           # one station into next week's draft, the rest as drafted
 
 --exclude-from holds out what the latest Archive check found broken (gone, missing, refused,
-failed) and stream-only items not yet approved; files that only changed length or couldn't be
-checked stay in. Files in catalog/review/held.json are always held out. The draft carries the
+failed), files changed since they were measured (a week, while they're measured again: audit S7)
+and stream-only items not yet approved; files that only changed length or couldn't be checked stay
+in. Files in catalog/review/held.json are always held out. The draft carries the
 per-file levels from catalog/levels.json (gain, and silence cut from each end) for the items it
 plays, the load gap before each recording (ndlib.GAP) and, from the week of 7 Dec 2026, the longer
 station break (ndlib.BREAK). Writes nothing when the draft matches the snapshot already in effect for
@@ -32,13 +33,14 @@ import sys
 
 from ndlib import GAP, ORDER, SNAPSHOTS, break_for, catalog_levels, date_week, dump_snapshot, head_catalog, held, in_effect, load_snapshots, week_date, week_index
 
-HOLD = {'gone', 'missing', 'refused', 'failed'}
+HOLD = {'gone', 'missing', 'refused', 'failed', 'changed'}
 
 
 def exclusions(path):
     check = json.loads(open(path, encoding='utf-8').read())
     pending = set(check.get('pending', []))
-    keys = {r['id'] + '/' + r['f'] for r in check['results'] if r['status'] in HOLD or r['id'] in pending}
+    hold = HOLD if check.get('holdChanged', True) else HOLD - {'changed'}  # too many changed at once: the Archive's doing
+    keys = {r['id'] + '/' + r['f'] for r in check['results'] if r['status'] in hold or r['id'] in pending}
     return sorted(keys)
 
 

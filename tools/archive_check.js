@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Weekly Archive check. Confirms that every file the stations play still exists on the
-// Internet Archive, still downloads, hasn't turned stream-only and still has the length the
-// catalog expects. It only reports: nothing in the catalog changes.
+// Internet Archive, still downloads, hasn't turned stream-only, still has the length the
+// catalog expects, and is still the file that was measured: the Archive's SHA-1 for it against
+// the one kept when it was measured (catalog/measurements.json), or, for a file measured before
+// those were kept, its size (audit S7). It only reports: nothing in the catalog changes.
 //
 //   node tools/archive_check.js [--items id1,id2] [--limit N] [--concurrency 2] [--delay 600]
 //
@@ -10,7 +12,7 @@
 // whatever it found; 2 when too much of the Archive couldn't be reached to trust the result.
 //
 // Per item: one request to the metadata API (does the item exist, is it stream-only, is each
-// file still listed, private, and how long). Per file: one HEAD request on the download URL,
+// file still listed, private, how long, its size and SHA-1). Per file: one HEAD request on the download URL,
 // the one the radio plays, following the Archive's redirect to the server that holds it.
 'use strict';
 const fs = require('fs');
@@ -68,6 +70,13 @@ function loadCatalog(root = ROOT) {
   return [...files.values()];
 }
 
+// What was measured of each file (catalog/measurements.json): its SHA-1, kept since audit S7, and its size.
+function loadMeasured(root = ROOT) {
+  const p = path.join(root, 'catalog/measurements.json');
+  if (!fs.existsSync(p)) return new Map();
+  return new Map(JSON.parse(fs.readFileSync(p, 'utf8')).files.filter((x) => !x.error).map((x) => [x.id + '/' + x.f, { sha1: x.sha1 || '', bytes: x.bytes || 0 }]));
+}
+
 // GET or HEAD with retries for the Archive's transient failures (timeouts, 429, 5xx).
 // Returns the Response, or { transient: true, why } after the last try.
 async function request(url, method, o) {
@@ -87,7 +96,7 @@ async function request(url, method, o) {
 // One item: its metadata, then a download probe for each of its files the catalog uses.
 async function checkItem(id, files, o) {
   const out = { id, restricted: false, results: [] };
-  const res = (x, status, note) => out.results.push({ key: x.key, status, note });
+  const res = (x, status, note, now) => out.results.push({ key: x.key, status, note, ...now });
   const r = await request('https://archive.org/metadata/' + encodeURIComponent(id), 'GET', o);
   if (r.transient) { files.forEach((x) => res(x, 'unchecked', 'metadata: ' + r.why)); return out; }
   let meta = null;
@@ -107,9 +116,13 @@ async function checkItem(id, files, o) {
     if (h.status === 403 || h.status === 401) { res(x, 'refused', `download refused (HTTP ${h.status})`); continue; }
     if (h.status === 404 || h.status === 410) { res(x, 'missing', `download not found (HTTP ${h.status})`); continue; }
     if (!h.ok) { res(x, 'failed', `download: HTTP ${h.status}`); continue; }
-    const len = seconds(m.length);
-    if (len != null && x.d && lengthOff(len, x.d)) { res(x, 'length', `${clock(len)} on the Archive, ${clock(x.d)} in the catalog`); continue; }
-    res(x, 'ok', '');
+    const len = seconds(m.length), now = { sha1: String(m.sha1 || ''), size: +m.size || 0 }, was = o.measured && o.measured.get(x.key);
+    if (len != null && x.d && lengthOff(len, x.d)) { res(x, 'length', `${clock(len)} on the Archive, ${clock(x.d)} in the catalog`, now); continue; }
+    // A file swapped for another of the same length (audit S7): its SHA-1 isn't the measured one's, or, measured
+    // before SHA-1s were kept, its size isn't the measured size.
+    if (was && was.sha1 && now.sha1 && now.sha1 !== was.sha1) { res(x, 'changed', `SHA-1 ${now.sha1.slice(0, 10)}…, ${was.sha1.slice(0, 10)}… when measured`, now); continue; }
+    if (was && !was.sha1 && was.bytes && now.size && now.size !== was.bytes) { res(x, 'changed', `${now.size.toLocaleString('en-US')} bytes, ${was.bytes.toLocaleString('en-US')} when measured`, now); continue; }
+    res(x, 'ok', '', now);
   }
   return out;
 }
@@ -125,18 +138,22 @@ async function checkAll(files, opts = {}) {
   return summarize(files, items, o.approvals || {});
 }
 
-const PROBLEM = new Set(['gone', 'missing', 'refused', 'failed', 'length']);
+const PROBLEM = new Set(['gone', 'missing', 'refused', 'failed', 'length', 'changed']);
+// More files changed since they were measured than this, in one week, is the Archive re-making files (a collection
+// derived again), not someone swapping them: they stay on the air, measured again, rather than all held at once.
+// The measured sizes matched the Archive's for all 4,337 files the surveys had recorded (3 Dec), so a mismatch is real.
+const holdLimit = (files) => Math.max(25, Math.round(files * 0.01));
 function summarize(files, items, approvals) {
   const fileByKey = new Map(files.map((x) => [x.key, x]));
   const results = items.flatMap((it) => it.results.map((r) => ({ ...r, file: fileByKey.get(r.key) })));
   const count = (s) => results.filter((r) => r.status === s).length;
   const streamOnly = items.filter((it) => it.restricted).map((it) => ({ id: it.id, title: it.title || it.id, approved: approvals[it.id] || '', files: files.filter((x) => x.id === it.id) }));
   const pending = streamOnly.filter((s) => !s.approved);
-  const problems = results.filter((r) => PROBLEM.has(r.status));
+  const problems = results.filter((r) => PROBLEM.has(r.status)), holdChanged = count('changed') <= holdLimit(files.length);
   const keys = [...problems.map((r) => r.status + ' ' + r.key), ...pending.map((s) => 'stream-only ' + s.id)].sort();
   return {
     files: files.length, items: items.length, ok: count('ok'), unchecked: count('unchecked'),
-    broken: problems.filter((r) => r.status !== 'length').length, lengthChanged: count('length'),
+    broken: problems.filter((r) => r.status !== 'length' && r.status !== 'changed').length, lengthChanged: count('length'), contentChanged: count('changed'), holdChanged,
     problems: problems.length + pending.length,
     hash: crypto.createHash('sha1').update(keys.join('\n')).digest('hex').slice(0, 12),
     results, streamOnly, pending,
@@ -161,14 +178,20 @@ function report(s, when = new Date(), run = '') {
   const parts = [`${s.ok.toLocaleString('en-US')} fine`];
   if (s.broken) parts.push(`${s.broken} ${s.broken === 1 ? 'needs' : 'need'} fixing`);
   if (s.lengthChanged) parts.push(`${s.lengthChanged} changed length`);
+  if (s.contentChanged) parts.push(`${s.contentChanged} changed since measured`);
   if (s.unchecked) parts.push(`${s.unchecked} couldn't be checked`);
   out.push(`Checked ${plural(s.files, 'file')} in ${plural(s.items, 'Archive item')}: ${parts.join(', ')}.` + (s.pending.length ? ` ${plural(s.pending.length, 'item needs', 'items need')} your stream-only review.` : ''));
-  const broken = s.results.filter((r) => PROBLEM.has(r.status) && r.status !== 'length');
+  const broken = s.results.filter((r) => PROBLEM.has(r.status) && r.status !== 'length' && r.status !== 'changed');
   if (broken.length) out.push('', '### Needs fixing', '', 'The radio fills these slots with the interval signal and a "technical difficulties" notice. Replace or remove each entry in the catalog file named.', '',
     table(broken, ['Station', 'Title', 'File', 'Problem', 'Catalog'], (r) => [who(r.file), label(r.file), link(r.file), r.note, '`' + r.file.catalog + '`']));
   const len = s.results.filter((r) => r.status === 'length');
   if (len.length) out.push('', '### Length changed', '', "The schedule uses the catalog's length, so these end early (the interval signal fills the rest) or get cut off. Update the length in the catalog, or check the new file.", '',
     table(len, ['Station', 'Title', 'File', 'Lengths'], (r) => [who(r.file), label(r.file), link(r.file), r.note]));
+  const changed = s.results.filter((r) => r.status === 'changed');
+  if (changed.length) out.push('', '### Changed since it was measured', '', "The Archive's copy of each of these isn't the file that was measured: its SHA-1 (or, for one measured before SHA-1s were kept, its size) is different, so it may not be what was screened. "
+    + (s.holdChanged ? "Each is held off next week's schedule and measured again, and comes back the week after unless you hold it: listen first, and if it isn't what it should be, add it to `catalog/review/held.json`."
+      : `That's more than the ${holdLimit(s.files)} the check holds at once, which looks like the Archive making the files again rather than anyone swapping them, so they stay on the air and are measured again. Listen to a few, and hold any that isn't what it should be in \`catalog/review/held.json\`.`), '',
+    table(changed, ['Station', 'Title', 'File', 'What changed'], (r) => [who(r.file), label(r.file), link(r.file), r.note]));
   if (s.pending.length) out.push('', '### Stream-only, waiting for your review', '', `The Archive streams these items but offers no download. To keep one, add its identifier to \`${APPROVALS}\` with a one-line reason; otherwise replace it.`, '',
     ['| Station | Item | Files |', '|---|---|---|', ...s.pending.map((p) => `| ${who({ stations: new Set(p.files.flatMap((x) => [...x.stations])), pool: p.files[0].pool })} | [${esc(p.title)}](https://archive.org/details/${encodeURIComponent(p.id)}) | ${p.files.length} |`)].join('\n'));
   const approved = s.streamOnly.filter((x) => x.approved);
@@ -201,19 +224,19 @@ async function main() {
   try { approvals = JSON.parse(fs.readFileSync(path.join(ROOT, APPROVALS), 'utf8')); } catch (e) {}
   const t0 = Date.now();
   console.log(`Checking ${files.length} files in ${new Set(files.map((x) => x.id)).size} Archive items…`);
-  const s = await checkAll(files, { concurrency: a.concurrency, delay: a.delay, approvals, progress: (n, of) => { if (n % 20 === 0 || n === of) console.log(`  ${n}/${of} items`); } });
+  const s = await checkAll(files, { concurrency: a.concurrency, delay: a.delay, approvals, measured: loadMeasured(), progress: (n, of) => { if (n % 20 === 0 || n === of) console.log(`  ${n}/${of} items`); } });
   const env = process.env, run = env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : '';
   const md = report(s, new Date(), run);
   fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'dist/archive-check.md'), md + '\n');
-  fs.writeFileSync(path.join(ROOT, 'dist/archive-check.json'), JSON.stringify({ ...s, results: s.results.map((r) => ({ status: r.status, note: r.note, id: r.file.id, f: r.file.f, stations: [...r.file.stations], catalog: r.file.catalog })), streamOnly: s.streamOnly.map((x) => ({ id: x.id, approved: x.approved, files: x.files.length })), pending: s.pending.map((x) => x.id) }, null, 1));
+  fs.writeFileSync(path.join(ROOT, 'dist/archive-check.json'), JSON.stringify({ ...s, results: s.results.map((r) => ({ status: r.status, note: r.note, id: r.file.id, f: r.file.f, stations: [...r.file.stations], catalog: r.file.catalog, ...(r.sha1 ? { sha1: r.sha1, size: r.size } : {}) })), streamOnly: s.streamOnly.map((x) => ({ id: x.id, approved: x.approved, files: x.files.length })), pending: s.pending.map((x) => x.id) }, null, 1));
   for (const r of s.results) if (r.status !== 'ok') console.log(`  ${r.status.padEnd(9)} ${r.file.id}/${r.file.f}: ${r.note}`);
-  console.log(`Done in ${Math.round((Date.now() - t0) / 1000)} s: ${s.ok} ok, ${s.broken} broken, ${s.lengthChanged} length changed, ${s.pending.length} stream-only to review, ${s.unchecked} unchecked.`);
+  console.log(`Done in ${Math.round((Date.now() - t0) / 1000)} s: ${s.ok} ok, ${s.broken} broken, ${s.lengthChanged} length changed, ${s.contentChanged} changed since measured, ${s.pending.length} stream-only to review, ${s.unchecked} unchecked.`);
   const title = s.problems ? `Archive check: ${plural(s.problems, 'thing', 'things')} to look at` : 'Archive check: all clear';
   if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `problems=${s.problems}\nhash=${s.hash}\nfiles=${s.files.toLocaleString('en-US')}\ntitle=${title}\n`);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, md + '\n');
   if (s.unchecked > s.files * UNHEALTHY) { console.error(`${s.unchecked} of ${s.files} files couldn't be checked; the Archive may be down. Not reporting.`); process.exitCode = 2; }
 }
 
-module.exports = { seconds, lengthOff, loadCatalog, checkItem, checkAll, summarize, report, UA };
+module.exports = { seconds, lengthOff, loadCatalog, loadMeasured, checkItem, checkAll, summarize, report, holdLimit, UA };
 if (require.main === module) main().catch((e) => { console.error(e); process.exitCode = 1; });

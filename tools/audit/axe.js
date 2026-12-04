@@ -24,7 +24,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-prac
       await offline(ctx);
       const p = await ctx.newPage();
       await p.goto(site.base, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(1200);
-      await p.addScriptTag({ content: AXE });
+      await p.evaluate(AXE); // as the test's own code: the page's content policy (audit S4) refuses a script added to it
       for (const state of ['off', 'playing']) {
         if (state === 'playing') await playSomething(p);
         const r = await p.evaluate(async (tags) => {

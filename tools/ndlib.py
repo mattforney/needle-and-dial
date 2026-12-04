@@ -5,6 +5,7 @@ The schedule's settings come from the station table, src/stations.json, which th
 M2 and M5): the weeks' start (EPOCH, Monday 00:00 US Central Standard Time, 06:00 UTC), the load gap, the station
 break and its first week, 6925's crate and the first weeks of the stations that start later.
 """
+import base64
 import datetime
 import hashlib
 import json
@@ -214,3 +215,38 @@ def fill_page(tpl, values):
     __DEBUG__ stays as it is. Every placeholder must be in the template once, and have a value."""
     assert sorted(values) == sorted(PLACEHOLDERS) and all(tpl.count(k) == 1 for k in PLACEHOLDERS), 'placeholders'
     return re.sub('|'.join(PLACEHOLDERS), lambda m: values[m.group(0)], tpl)
+
+
+# Where the page may load from (audit S4): the site itself, and the Archive, whose downloads redirect to its storage
+# hosts (ia800….us.archive.org). blob: is the page's own sounds (station IDs, chimes), made in the browser.
+ARCHIVE = 'https://archive.org https://*.archive.org'
+
+
+def content_policy(html):
+    """The page's content policy (audit S4): its own inline scripts and style by their SHA-256 hashes, and nothing
+    else that runs: no inline handler, no other inline script, no eval, no script from anywhere. Images and fonts from
+    the site; media from the site, the page's own sounds and the Archive; connections to the site and the Archive.
+    No <base>, no form posts. Each built page has its own, since each carries its own script."""
+    sha = lambda text: "'sha256-%s'" % base64.b64encode(hashlib.sha256(text.encode('utf-8')).digest()).decode()  # noqa: E731
+    scripts = [m.group(2) for m in re.finditer(r'<script\b([^>]*)>(.*?)</script>', html, re.S) if 'json' not in m.group(1)]
+    styles = re.findall(r'<style>(.*?)</style>', html, re.S)
+    assert scripts and styles, 'a page with no script or no style'
+    return '; '.join([
+        "default-src 'none'",
+        'script-src ' + ' '.join(map(sha, scripts)),
+        'style-src ' + ' '.join(map(sha, styles)),
+        "img-src 'self'",
+        "font-src 'self'",
+        f"media-src 'self' blob: {ARCHIVE}",
+        f"connect-src 'self' {ARCHIVE}",
+        "base-uri 'none'",
+        "form-action 'none'",
+    ])
+
+
+def with_policy(html):
+    """The page with its content policy (content_policy) as a meta tag right after its charset, ahead of everything
+    the policy governs; written last, once the page's scripts are whole."""
+    charset = '<meta charset="utf-8">\n'
+    assert html.startswith('<!DOCTYPE html>') and charset in html[:200], 'the charset is not where the policy goes'
+    return html.replace(charset, charset + f'<meta http-equiv="Content-Security-Policy" content="{content_policy(html)}">\n', 1)

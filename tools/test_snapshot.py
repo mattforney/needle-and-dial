@@ -30,14 +30,17 @@ except ValueError:
 check(ndlib.break_for(ndlib.date_week('2026-11-30')) == 0 and ndlib.break_for(ndlib.date_week(ndlib.BREAK_FROM)) == ndlib.BREAK == 12 and ndlib.break_for(9) == 12, 'the longer station break from the week of 7 Dec')
 check(ndlib.in_effect([(0, 'a'), (2, 'b')], 1) == 'a' and ndlib.in_effect([(0, 'a'), (2, 'b')], 2) == 'b' and ndlib.in_effect([(3, 'c')], 1) == 'c' and ndlib.in_effect([], 1) is None, 'in_effect')
 
-# What an Archive check holds out: broken files and unapproved stream-only items, nothing else.
+# What an Archive check holds out: broken files, files changed since they were measured (audit S7) and unapproved
+# stream-only items, nothing else.
 with tempfile.TemporaryDirectory() as tmp:
     report = pathlib.Path(tmp, 'check.json')
     report.write_text(json.dumps({'pending': ['so'], 'results': [
         {'id': 'a', 'f': '1.mp3', 'status': 'ok'}, {'id': 'a', 'f': '2.mp3', 'status': 'gone'}, {'id': 'a', 'f': '3.mp3', 'status': 'missing'},
         {'id': 'b', 'f': '1.mp3', 'status': 'refused'}, {'id': 'b', 'f': '2.mp3', 'status': 'failed'}, {'id': 'b', 'f': '3.mp3', 'status': 'length'},
-        {'id': 'c', 'f': '1.mp3', 'status': 'unchecked'}, {'id': 'so', 'f': 'x.mp3', 'status': 'ok'}]}))
-    check(snapshot.exclusions(report) == ['a/2.mp3', 'a/3.mp3', 'b/1.mp3', 'b/2.mp3', 'so/x.mp3'], 'exclusions: ' + repr(snapshot.exclusions(report)))
+        {'id': 'c', 'f': '1.mp3', 'status': 'unchecked'}, {'id': 'c', 'f': '2.mp3', 'status': 'changed'}, {'id': 'so', 'f': 'x.mp3', 'status': 'ok'}]}))
+    check(snapshot.exclusions(report) == ['a/2.mp3', 'a/3.mp3', 'b/1.mp3', 'b/2.mp3', 'c/2.mp3', 'so/x.mp3'], 'exclusions: ' + repr(snapshot.exclusions(report)))
+    d = json.loads(report.read_text()); d['holdChanged'] = False; report.write_text(json.dumps(d))
+    check('c/2.mp3' not in snapshot.exclusions(report), 'files changed since measured stay in when the check found too many to hold')
 
 # The tool end to end, against a scratch snapshots/ folder and a stand-in catalog, levels table and hold list.
 cat = {'one': {'k': 1}}

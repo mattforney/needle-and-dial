@@ -16,6 +16,7 @@
 // it passed on the second run, so a check that fails now and then still shows.
 //
 // Needs Chrome (CHROME_PATH, or /usr/bin/google-chrome) and playwright-core.
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 let pw;
@@ -116,7 +117,15 @@ function init({ offset, strict, timers, unmute, storage, fast }) {
   // Background timers: 'slow' fires at most once a second (what Chrome does), 'off' never fires.
   const SI = window.setInterval.bind(window);
   window.setInterval = (fn, ms, ...args) => { let last = 0; return SI(() => { if (hidden) { const t = performance.now(); if (timers === 'off' || t - last < 1000) return; last = t; } fn(...args); }, ms); };
-  const T = (window.__T = { players: new Set(), refused: [] });
+  const T = (window.__T = { players: new Set(), refused: [], csp: [] });
+  // Anything the page's content policy refuses (audit S4): every check fails on one, so every check is a run with
+  // the policy on.
+  addEventListener('securitypolicyviolation', (e) => T.csp.push(`${e.effectiveDirective} ${e.blockedURI || ''}${e.sample ? ' “' + e.sample.slice(0, 40) + '”' : ''}`.trim()), true);
+  // The bytes behind a blob: URL the page made (a station break's clip), for a check to read: the policy keeps even a
+  // check's fetch() from blob: URLs, which the page itself never fetches.
+  const blobs = new Map(), mkURL = URL.createObjectURL.bind(URL);
+  URL.createObjectURL = (o) => { const u = mkURL(o); if (o instanceof Blob) blobs.set(u, o); return u; };
+  T.bytes = (u) => { const o = blobs.get(u); if (!o) throw new Error('not a blob this page made: ' + String(u).slice(0, 60)); return o.arrayBuffer(); };
   let tapUntil = 0;
   const started = new WeakSet();
   for (const ev of ['pointerdown', 'keydown', 'click']) addEventListener(ev, (e) => { if (e.isTrusted) tapUntil = performance.now() + 5000; }, true);
@@ -196,10 +205,11 @@ async function open(browser, sc, opt) {
   return { ctx, page, errors, started, crates };
 }
 async function finish(t, name, problems) {
-  const res = await t.page.evaluate(() => ({ refused: window.__T.refused, log: window.SKY && window.SKY.log ? window.SKY.log() : '' }));
+  const res = await t.page.evaluate(() => ({ refused: window.__T.refused, csp: window.__T.csp, log: window.SKY && window.SKY.log ? window.SKY.log() : '' }));
   await t.ctx.close();
   if (!t.started) problems.unshift('first record never started');
   for (const x of res.refused) problems.push(`refused: ${x.why} (${x.src})`);
+  for (const x of res.csp) problems.push(`the content policy refused: ${x}`);
   for (const e of t.errors) problems.push('page error: ' + e);
   return { name, ok: !problems.length, problems, log: res.log };
 }
@@ -749,7 +759,7 @@ async function annPlay(browser, fail, qs, kind = 'imaging', attempt = 1) {
   if (!fail && pick.jingle) {
     // the clip: the jingle, its music still sounding into its last second, then quiet to past the break's end
     const w = await page.evaluate(async (e) => {
-      const b = new DataView(await (await fetch(window.SKY.A.src)).arrayBuffer()), sr = b.getUint32(24, true), n = (b.byteLength - 44) / 2;
+      const b = new DataView(await window.__T.bytes(window.SKY.A.src)), sr = b.getUint32(24, true), n = (b.byteLength - 44) / 2;
       const peak = (t0, t1) => { let m = 0; for (let i = Math.max(0, Math.round(t0 * sr)); i < Math.min(n, Math.round(t1 * sr)); i++) m = Math.max(m, Math.abs(b.getInt16(44 + 2 * i, true)) / 32768); return m; };
       return { sr, len: n / sr, voice: peak(0.5, e - 2.5), last: peak(e - 1.5, e - 0.2), after: peak(e + 0.1, n / sr) };
     }, pick.end).catch((e) => ({ err: String(e) }));
@@ -763,7 +773,7 @@ async function annPlay(browser, fail, qs, kind = 'imaging', attempt = 1) {
   } else if (!fail) {
     // the clip: the voice, a moment's quiet, the chime (when there's room), then quiet to past the break's end
     const w = await page.evaluate(async ([e, ch]) => {
-      const b = new DataView(await (await fetch(window.SKY.A.src)).arrayBuffer()), sr = b.getUint32(24, true), n = (b.byteLength - 44) / 2;
+      const b = new DataView(await window.__T.bytes(window.SKY.A.src)), sr = b.getUint32(24, true), n = (b.byteLength - 44) / 2;
       const peak = (t0, t1) => { let m = 0; for (let i = Math.max(0, Math.round(t0 * sr)); i < Math.min(n, Math.round(t1 * sr)); i++) m = Math.max(m, Math.abs(b.getInt16(44 + 2 * i, true)) / 32768); return m; };
       return { sr, len: n / sr, voice: peak(0, e), gap: peak(e + 0.05, e + 0.34), chime: peak(e + 0.36, e + 1.2), after: peak(e + (ch ? 2.75 : 0.35), n / sr) };
     }, [pick.end, chime]).catch((e) => ({ err: String(e) }));
@@ -1024,8 +1034,10 @@ async function crateWake(browser) {
 // nothing to catch it, each with where it came from, and the same failure many times over written only a few times.
 async function crashLog(browser) {
   const name = "the page's own failures go into its debug log: thrown, rejected, and one over and over";
-  // One failure in a script of the page's own, as the page's are: a few lines added at its end.
-  const html = HTML.replace('</body>', "<script>setTimeout(function pageThrow() { throw new Error('a test failure in the page'); }, 0);</script></body>");
+  // One failure in a script of the page's own, as the page's are: a few lines added at its end, and its hash to the
+  // page's content policy, as the build would add it.
+  const own = "setTimeout(function pageThrow() { throw new Error('a test failure in the page'); }, 0);";
+  const html = HTML.replace("script-src 'sha256-", `script-src 'sha256-${crypto.createHash('sha256').update(own, 'utf8').digest('base64')}' 'sha256-`).replace('</body>', `<script>${own}</script></body>`);
   const t = await open(browser, { at: end(a.c), first: a.c, html }, { strict: false, timers: 'slow' });
   const { page } = t, problems = [];
   await page.evaluate(() => {
@@ -1073,6 +1085,32 @@ async function savedDamaged(browser) {
   return finish(t, name, problems);
 }
 
+// The page's content policy (audit S4) at work: markup that gets onto the page (the hole a missed esc() would open)
+// can't run a script, inline or from elsewhere, and the page loads nothing from a site it doesn't name. Everything
+// the page does itself the other checks cover, each failing on anything the policy refuses.
+async function policyRefuses(browser) {
+  const name = 'the content policy: injected markup runs no script, and nothing loads from elsewhere';
+  const t = await open(browser, { at: end(a.c), first: a.c }, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  const r = await page.evaluate(async () => {
+    const box = document.createElement('div'); document.body.append(box);
+    box.innerHTML = '<img src="nowhere.png" onerror="window.__ran = (window.__ran || 0) + 1"><a href="javascript:window.__ran=9">x</a>';
+    const s = document.createElement('script'); s.textContent = 'window.__ran = (window.__ran || 0) + 10'; document.body.append(s);
+    const e = document.createElement('script'); e.src = 'https://example.com/x.js'; document.body.append(e);
+    box.querySelector('a').click();
+    let blocked = '';
+    try { await fetch('https://example.com/beacon'); } catch (err) { blocked = err.name; }
+    await new Promise((ok) => setTimeout(ok, 600));
+    const seen = window.__T.csp.splice(0); // read, and cleared: these are the ones the check meant to cause
+    return { ran: window.__ran, blocked, seen };
+  });
+  if (r.ran) problems.push(`injected script ran (${r.ran})`);
+  if (r.blocked !== 'TypeError') problems.push(`a fetch to another site wasn't stopped (${r.blocked || 'it went through'})`);
+  for (const d of ['script-src-attr', 'script-src-elem', 'connect-src']) if (!r.seen.some((x) => x.startsWith(d))) problems.push(`no ${d} refusal: ${r.seen.join(' · ')}`);
+  if (!r.seen.some((x) => /example\.com\/x\.js/.test(x))) problems.push('the script from another site was not refused');
+  return finish(t, name, problems);
+}
+
 // A record whose title holds markup, and the sequence that once could swallow the rest of the page ('<!--' then
 // '<script'), written into the catalog as the build writes it, every '<' as \u003c (audit S5): the page starts,
 // plays the record, and its card shows the title as written.
@@ -1113,7 +1151,7 @@ async function feedPlay(browser) {
   if (!ps.some((p) => p.carrier && isClip(p) && !p.loop)) problems.push('expected the ID clip on the carrier: ' + JSON.stringify(ps.map((p) => p.src.slice(-40))));
   else {
     const w = await page.evaluate(async ([Q_LEN, Q_PRE, Q_POST, e]) => {
-      const b = new DataView(await (await fetch(window.SKY.A.src)).arrayBuffer()), sr = b.getUint32(24, true), n = (b.byteLength - 44) / 2, x = (i) => b.getInt16(44 + 2 * i, true) / 32768;
+      const b = new DataView(await window.__T.bytes(window.SKY.A.src)), sr = b.getUint32(24, true), n = (b.byteLength - 44) / 2, x = (i) => b.getInt16(44 + 2 * i, true) / 32768;
       const span = (t0, t1) => [Math.max(0, Math.round(t0 * sr)), Math.min(n, Math.round(t1 * sr))];
       const peak = (t0, t1) => { const [a, z] = span(t0, t1); let m = 0; for (let i = a; i < z; i++) m = Math.max(m, Math.abs(x(i))); return m; };
       const rms = (t0, t1) => { const [a, z] = span(t0, t1); let s = 0; for (let i = a; i < z; i++) s += x(i) * x(i); return 10 * Math.log10(s / Math.max(1, z - a) + 1e-12); };
@@ -1207,6 +1245,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ["the page's own failures go into its debug log: thrown, rejected, and one over and over", () => crashLog(browser)],
     ["saved settings damaged: the page starts as if they weren't there, and plays on", () => savedDamaged(browser)],
     ["a record's title holds markup and <!--<script: the page plays it and shows the title as written", () => markupTitle(browser)],
+    ['the content policy: injected markup runs no script, and nothing loads from elsewhere', () => policyRefuses(browser)],
     ['an idle page restyles a few times a second, not every frame', () => idleRestyle(browser)],
     ['a newer build: loaded at once with the radio off, and on power-off while playing', () => newBuild(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],

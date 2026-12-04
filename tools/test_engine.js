@@ -55,6 +55,25 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
   const og = fs.existsSync(__dirname + '/../dist/icons/og.png') ? fs.readFileSync(__dirname + '/../dist/icons/og.png') : null;
   if (!og || og.readUInt32BE(16) !== 1200 || og.readUInt32BE(20) !== 630) bad('dist/icons/og.png is not a 1200 × 630 PNG');
 }
+// The page's content policy (audit S4): ahead of everything it governs; scripts and style only by the hashes of the
+// page's own (an inline script the build didn't hash won't run, and none from anywhere else); no unsafe-inline, no
+// eval, no data:, no wildcard but the Archive's hosts; nothing by default.
+{
+  const m = /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(html);
+  if (!m) bad('no content policy in the page');
+  else {
+    const pol = Object.fromEntries(m[1].split(';').map((d) => d.trim().split(/\s+/)).map(([k, ...v]) => [k, v]));
+    const sha = (t) => `'sha256-${require('crypto').createHash('sha256').update(t, 'utf8').digest('base64')}'`;
+    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter((x) => !/json/.test(x[1])).map((x) => sha(x[2]));
+    const styles = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((x) => sha(x[1]));
+    if ((pol['default-src'] || []).join(' ') !== "'none'") bad(`default-src is ${pol['default-src']}, not 'none'`);
+    if ((pol['script-src'] || []).join(' ') !== scripts.join(' ')) bad("script-src isn't the hashes of the page's own scripts (python3 tools/build.py)");
+    if ((pol['style-src'] || []).join(' ') !== styles.join(' ')) bad("style-src isn't the hash of the page's style");
+    if (/unsafe-|data:|(^|\s)\*(\s|;|$)|\*\.(?!archive\.org)/.test(m[1])) bad('unsafe-inline, unsafe-eval, data: or a wildcard in the policy: ' + m[1]);
+    for (const k of ['img-src', 'font-src', 'media-src', 'connect-src', 'base-uri', 'form-action']) if (!pol[k]) bad(`no ${k} in the policy`);
+    if (html.indexOf(m[0]) > Math.min(html.indexOf('<link'), html.indexOf('<style>'), html.indexOf('<script'))) bad('the policy comes after something it governs');
+  }
+}
 const t0 = Date.now();
 const all = {};
 for (const S of STATIONS) all[S.key] = buildStation(S, 0, P);
