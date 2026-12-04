@@ -137,17 +137,15 @@ ENGINE = '// ==ENGINE==\n' + engine.replace(REQUIRE, script_json(TABLE)) + '// =
 
 def page_html(weeks, build, debug=False, preview=None):
     """The page: the template with the engine, its weeks (inline_for: each written in, or its file's name, which the
-    head preloads), the announcements, the credits, the build's name, whether the debug log is on, and a preview's
+    head asks for as it is read), the announcements, the credits, the build's name, whether the debug log is on, and a preview's
     note (or none) written in. Search engines may list only the live page, and that only once src/site.json says so
     (audit C5): a preview or a debug copy, never. Last, the page's content policy, with its own script's hash (audit
     S4)."""
     assert re.fullmatch(r'[0-9A-Za-z+ :.-]+', build), build  # it goes in a quoted string as it is
     listed = SITE['listed'] and preview is None and not debug
     files = [w['src'] for w in weeks if 'src' in w]
-    assert all(re.fullmatch(r'weeks/[0-9a-f]{16}\.json', f) for f in files), files  # it goes in an attribute as it is
-    # Preloaded as fetch() asks for it, with crossorigin, so the browser takes one for the other and fetches it once.
-    head = head_tags(listed) + ''.join(f'\n<link rel="preload" href="{f}" as="fetch" crossorigin>' for f in files)
-    return with_policy(fill_page(tpl, {'__HEAD__': head, '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights,
+    assert all(re.fullmatch(r'weeks/[0-9a-f]{16}\.json', f) for f in files), files  # the head asks for each as it is
+    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights,
                                        '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__PREVIEW__': script_json(preview)}))
 
 
@@ -199,7 +197,7 @@ def crates_out(weeks):
 
 
 # This week's schedule and the weeks drafted after it go beside the page too, a file a week (dist/weeks/), which the
-# page fetches as it starts, its head preloading them (audit A3, 4 Dec): written in, they were two thirds of the page,
+# page fetches as it starts, its head asking for them (audit A3, 4 Dec): written in, they were two thirds of the page,
 # sent again with every build, and the weeks up to Christmas would have made it a megabyte. In the page each keeps
 # its Monday (from), which tools/site_check.py reads, and its file (src, named by its content as the Jukebox's are).
 def weeks_out(slim):

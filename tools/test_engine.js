@@ -33,12 +33,12 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
   }
 }
 // The page's weeks (audit A3, 4 Dec): each a file beside the page (dist/weeks/), named by the first 16 hex digits of
-// its content's SHA-256, so a browser's copy of an older week is never taken for it; holding the week the page says
-// it does; and preloaded in the head as the page's own fetch asks for it (crossorigin), so it is fetched once. The
-// page lists just each week's Monday and its file, this week's first and whole.
+// its content's SHA-256, so a browser's copy of an older week is never taken for it; and holding the week the page
+// says it does. The page lists just each week's Monday and its file, this week's first and whole, in its head, where
+// a script asks for the files as the head is read (audit T4: no preload, which WebKit fetched twice).
 {
   const list = JSON.parse(html.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]);
-  const pre = [...html.split('</head>')[0].matchAll(/<link rel="preload" href="(weeks\/[^"]+)" as="fetch" crossorigin>/g)].map((m) => m[1]);
+  const head = html.split('</head>')[0], early = head.indexOf('window.EARLY_WEEKS');
   if (!Array.isArray(list) || !list.length || list.some((s) => !s || typeof s.from !== 'string' || !/^weeks\/[0-9a-f]{16}\.json$/.test(s.src || '') || Object.keys(s).length !== 2)) bad(`the page's weeks should be each one's Monday and its file: ${JSON.stringify(list).slice(0, 160)}`);
   else {
     list.forEach((s, i) => {
@@ -51,7 +51,8 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
       if (!w || w.from !== s.from || !w.catalog) bad(`${s.src} doesn't hold the week of ${s.from}`);
       else if (!i && w.partial) bad(`${s.src}, the page's first week, is partial: there is no week before it on the page`);
     });
-    if (pre.join(' ') !== list.map((s) => s.src).join(' ')) bad(`the head preloads ${pre.join(', ') || 'nothing'}; the page's weeks are ${list.map((s) => s.src).join(', ')}`);
+    if (!head.includes('<script id="catalog"') || early < 0 || early < head.indexOf('<script id="catalog"')) bad("the page's list of weeks and the script that asks for them aren't in its head, the list first");
+    if (/<link rel="preload" href="weeks\//.test(head)) bad('a preload of a week: WebKit fetches it twice, beside the head script');
   }
 }
 // Every slider in the page's markup carries its range and a starting value (audit C6): a screen reader, or the HTML

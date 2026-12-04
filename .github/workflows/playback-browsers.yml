@@ -34,7 +34,16 @@ jobs:
         with:
           node-version: 24
       - run: npm ci && npx playwright-core install --with-deps ${{ matrix.engine }}
-      - run: python3 tools/build.py
+      # Linux runners have no sound card, and without one Firefox can't play a file straight (OnMediaSinkAudioError):
+      # PulseAudio's null sink is one that plays to nowhere.
+      - name: A sound card that plays to nowhere
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y -q pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=nowhere
+          pactl set-default-sink nowhere
+      - run: python3 tools/build.py --preview # with the levels preview, as CI builds
       - name: Playback checks
         env:
           ND_BROWSER: ${{ matrix.engine }}

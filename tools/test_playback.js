@@ -27,6 +27,12 @@ try { pw = require('playwright-core'); } catch (e) { pw = require('playwright');
 
 const htmlPath = process.argv.slice(2).find((x) => !x.startsWith('--')) || path.join(__dirname, '..', 'dist', 'index.html');
 const ENGINE = (process.env.ND_BROWSER || 'chromium').toLowerCase(), CHROME = ENGINE === 'chromium';
+// Firefox gives an AudioParam's value as the last one set by .value, not where its automation has got to, so a gain
+// can't be read there: the checks read it in Chrome and WebKit, and in Firefox go by what the page logs it chose.
+const PARAMS = ENGINE !== 'firefox', NOPARAMS = PARAMS ? '' : ' · gains as logged (Firefox)';
+// WebKit reports a request of the page's own to the site that a reload cut off ("Fetch API cannot load
+// http://nd.test/… due to access control checks") as an error of the page's, though the page caught it: not one.
+const pageError = (list) => (e) => { if (!(ENGINE === 'webkit' && /Fetch API cannot load http:\/\/nd\.test\/\S* due to access control checks/.test(String(e)))) list.push(String(e)); };
 if (!['chromium', 'firefox', 'webkit'].includes(ENGINE)) throw new Error(`ND_BROWSER=${ENGINE}: chromium, firefox or webkit`);
 const HTML = fs.readFileSync(htmlPath, 'utf8');
 // ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say).
@@ -62,9 +68,8 @@ function thisWeek(extra) {
   for (const s of INLINE.slice(1)) { if (api.weekOf(s.from) > w) break; cat = s.partial ? Object.assign({}, cat, s.catalog) : s.catalog; ex = s.exclude || ex; }
   return [Object.assign({ from: new Date((api.EPOCH + w * api.WEEK) * 1000).toISOString().slice(0, 10), exclude: ex, catalog: JSON.parse(JSON.stringify(cat)) }, extra)];
 }
-// A check's own page: the built page with these weeks written in, and without the preloads of the built page's weeks.
-const inlined = (snaps) => (HTML.split('<script id="catalog" type="application/json">')[0] + '<script id="catalog" type="application/json">' + JSON.stringify(snaps).replace(/</g, '\\u003c') + '</script>' + HTML.split('<script id="catalog" type="application/json">')[1].split('</script>').slice(1).join('</script>'))
-  .replace(/\n<link rel="preload" href="weeks\/[0-9a-f]+\.json" as="fetch" crossorigin>/g, '');
+// A check's own page: the built page with these weeks written in.
+const inlined = (snaps) => HTML.split('<script id="catalog" type="application/json">')[0] + '<script id="catalog" type="application/json">' + JSON.stringify(snaps).replace(/</g, '\\u003c') + '</script>' + HTML.split('<script id="catalog" type="application/json">')[1].split('</script>').slice(1).join('</script>');
 // The page's weeks, from beside it (dist/weeks/). The first `fails` requests for each file get that status (a 503,
 // as a hiccup at GitHub Pages would give), or every one does with fails: Infinity; each request is noted, with when
 // it came. After the page's own route, so it comes first.
@@ -219,7 +224,7 @@ async function open(browser, sc, opt) {
   await ctx.addInitScript(init, { offset: Math.round((sc.at - (sc.lead || 14)) * 1000 - Date.now()), strict: opt.strict, timers: opt.timers, unmute: !!sc.unmute, storage: sc.storage || null, fast: !!sc.fast });
   const page = await ctx.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('pageerror', pageError(errors));
   await page.goto('http://nd.test/?debug=1' + (sc.qs ? '&' + sc.qs : '') + (process.env.ND_QS ? '&' + process.env.ND_QS : ''));
   // The preset key with the station's call letters on it: the keys are drawn again when a station comes on the
   // dial after the page is up (WJBX, once its week's records are in), which moves the stations' places in the list.
@@ -451,16 +456,40 @@ async function licenseCard(browser) {
 // A page left open learns of a new build (audit A2, 3 Dec): back in the foreground it asks for version.json, and with
 // a newer build out, a radio that's off loads it at once; one that's playing shows the update line instead, and loads
 // the newer build when it's turned off.
-// The page's weeks come in files beside it (audit A3, 4 Dec), which its head preloads. A context for checking how
+// The fade's level is worked out from what was set, not read back from the gain, since Firefox's gain doesn't say where
+// a fade has got to (audit T4). Where the gain does say (Chrome, WebKit), the two agree through a fade out and back in.
+async function fadeModel(browser) {
+  const name = "the fade's level, worked out, agrees with the gain's own";
+  if (!PARAMS) return { name: name + ' (not in Firefox, whose gain says nothing of a fade)', ok: true, problems: [], log: '' };
+  const t = await open(browser, { at: end(a.c), first: a.c }, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  await sleep(1500);
+  const r = await page.evaluate(async () => {
+    const K = window.SKY, A = K.A;
+    if (!A.pre || !A.ctx) return { none: true };
+    const out = [], nap = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    for (const v of [0, 1]) { K.fadeTo(v); for (let i = 0; i < 12; i++) { await nap(12); out.push([A.pre.gain.value, K.fadeNow(A.ctx.currentTime)]); } }
+    return { out };
+  });
+  if (r.none) problems.push('no fade to check: the page played without Web Audio');
+  else {
+    const worst = Math.max(...r.out.map(([g, f]) => Math.abs(g - f))), low = Math.min(...r.out.slice(0, 12).map(([g]) => g)), high = r.out[r.out.length - 1][0];
+    if (worst > 0.08) problems.push(`the worked-out fade is ${worst.toFixed(3)} from the gain's own`);
+    if (low > 0.2 || high < 0.9) problems.push(`the fade went down to ${low.toFixed(2)} and back up to ${high.toFixed(2)}`);
+  }
+  return finish(t, name, problems);
+}
+
+// The page's weeks come in files beside it (audit A3, 4 Dec), which its head asks for. A context for checking how
 // they load: the page, its weeks (serveWeeks, opt), and the Archive and fonts refused, as nothing here plays.
 async function weeksPage(browser, opt, qs = '') {
   const ctx = await browser.newContext(), errors = [], t = { ctx, errors, loads: 0, versions: 0 };
   await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
-  await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: HTML }));
+  await ctx.route('http://nd.test/**', (r) => { if (r.request().resourceType() === 'document') t.docs = (t.docs || 0) + 1; return r.fulfill({ status: 200, contentType: 'text/html', body: HTML }); });
   t.asked = await serveWeeks(ctx, opt);
   await ctx.route('http://nd.test/version.json*', (r) => { t.versions++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ build: 'newer than this page' }) }); });
   t.page = await ctx.newPage();
-  t.page.on('pageerror', (e) => errors.push(String(e)));
+  t.page.on('pageerror', pageError(errors));
   t.page.on('load', () => t.loads++);
   await t.page.goto('http://nd.test/?debug=1' + qs);
   return t;
@@ -468,10 +497,10 @@ async function weeksPage(browser, opt, qs = '') {
 const started = (page, ms) => page.waitForFunction(() => window.SKY, null, { timeout: ms }).then(() => true, () => false);
 const waitLine = (page) => page.evaluate(() => (document.getElementById('wait').hidden ? '' : document.getElementById('waitNote').textContent));
 
-// The page asks for each of its weeks once, the preload and its own fetch being one request, and the radio starts
-// from them: the weeks it carries, its stations on the dial, no line saying it's waiting.
+// The page asks for each of its weeks once (its head asks, and its script takes the request over), and the radio
+// starts from them: the weeks it carries, its stations on the dial, no line saying it's waiting.
 async function weeksLoad(browser) {
-  const name = "the page's weeks: each file asked for once, preload and fetch together, and the radio starts from them";
+  const name = "the page's weeks: each file asked for once, by the head, and the radio starts from them";
   if (!FILES.length) return { name: name + ' (this page has its weeks written in)', ok: true, problems: [], log: '' };
   const t = await weeksPage(browser, {}), { page } = t, problems = [];
   if (!(await started(page, 15000))) problems.push('the radio never started');
@@ -523,10 +552,11 @@ async function weeksStale(browser) {
   const name = "a page whose weeks are gone, with a newer build out: it loads that once, not over and over";
   if (!FILES.length) return { name: name + ' (this page has its weeks written in)', ok: true, problems: [], log: '' };
   const t = await weeksPage(browser, { fails: Infinity, status: 404 }), { page } = t, problems = [];
-  for (let i = 0; i < 50 && t.loads < 2; i++) await sleep(100);
-  if (t.loads < 2) problems.push(t.versions ? 'its weeks gone and a newer build out, the page did not load it' : 'its weeks gone, the page did not ask for version.json');
+  // the page's loads, counted by the page asked for (a load event counts differently in Firefox)
+  for (let i = 0; i < 50 && (t.docs || 0) < 2; i++) await sleep(100);
+  if ((t.docs || 0) < 2) problems.push(t.versions ? 'its weeks gone and a newer build out, the page did not load it' : 'its weeks gone, the page did not ask for version.json');
   await sleep(3500); // past the reloaded copy's first and second tries
-  if (t.loads > 2) problems.push(`the page loaded ${t.loads - 1} times: once, then it should wait`);
+  if (t.docs > 2) problems.push(`the page loaded ${t.docs - 1} times: once, then it should wait`);
   if (t.versions > 2) problems.push(`it asked for version.json ${t.versions} times: once a page`);
   if (!/didn’t load/.test(await waitLine(page))) problems.push(`the line at the top says: ${JSON.stringify(await waitLine(page))}`);
   for (const e of t.errors) problems.push('page error: ' + e);
@@ -547,7 +577,7 @@ async function newBuild(browser) {
   await ctx.route('http://nd.test/version.json*', (r) => { asked++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ build: 'newer than this page' }) }); });
   await serveWeeks(ctx);
   const page = await ctx.newPage();
-  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('pageerror', pageError(errors));
   page.on('load', () => loads++);
   const back = () => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   const reloads = async (from) => { for (let i = 0; i < 30 && loads === from; i++) await sleep(100); return loads > from; };
@@ -582,7 +612,7 @@ async function idleRestyle(browser) {
   await ctx.route('https://archive.org/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   await serveWeeks(ctx);
   const page = await ctx.newPage();
-  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('pageerror', pageError(errors));
   await page.goto('http://nd.test/');
   await sleep(1500);
   if (!(await page.evaluate(() => document.getAnimations().some((a) => a.animationName === 'pulse' && a.playState === 'running')))) problems.push("the power key's glow isn't running, so this check proves nothing");
@@ -792,7 +822,7 @@ async function gapPlay(browser) {
   const { page } = t, problems = [];
   // the fade before the high-pass: up once the first record plays, down by the end of its sound
   await until(page, n1.start + 1);
-  const up = await page.evaluate(() => (window.SKY.A.pre ? window.SKY.A.pre.gain.value : 1));
+  const up = await page.evaluate((params) => { const K = window.SKY, A = K.A; return !A.pre ? 1 : params ? A.pre.gain.value : K.fadeNow(A.ctx.currentTime); }, PARAMS);
   if (!(up > 0.9)) problems.push(`the fade-in had reached ${up.toFixed(2)} a second into the record`);
   // and down where its sound ends, before the file runs out (where the page last faded out, read after the fact)
   await until(page, n2.start + 1);
@@ -920,7 +950,7 @@ async function annPlay(browser, fail, qs, kind = 'imaging', attempt = 1) {
   return finish(t, name, problems);
 }
 async function levelsPlay(browser, qs) {
-  const name = 'levels: skip point and gain' + (qs ? ' · direct audio' : '');
+  const name = 'levels: skip point and gain' + (qs ? ' · direct audio' : NOPARAMS);
   if (!SCH_LV) return { name, ok: true, problems: [], log: '' };
   const nx = (c) => SCH_LV.at(S, c.start + c.seg.d + 0.01);
   let c = SCH_LV.at(S, tnow() + 300), n1 = nx(c);
@@ -935,7 +965,7 @@ async function levelsPlay(browser, qs) {
   if (!(s1.t - want1 > -1.5 && s1.t - want1 < 4.5)) problems.push(`tuned in at ${s1.t.toFixed(1)} s into the file, expected about ${want1.toFixed(1)} (${SKIP} s skip + ${(s1.now - c.start).toFixed(1)} s into the slot)`);
   const g = Math.pow(10, GAIN / 20);
   if (qs) { if (!(Math.abs(s1.vol / (s1.rvol * s1.rvol) - g) < 0.06)) problems.push(`direct audio volume ${s1.vol.toFixed(3)}, expected about ${(g * s1.rvol * s1.rvol).toFixed(3)}`); }
-  else if (!(Math.abs(s1.gain - g) < 0.05)) problems.push(`carrier gain ${s1.gain && s1.gain.toFixed(3)}, expected ${g.toFixed(3)} (${GAIN} dB)`);
+  else if (PARAMS && !(Math.abs(s1.gain - g) < 0.05)) problems.push(`carrier gain ${s1.gain && s1.gain.toFixed(3)}, expected ${g.toFixed(3)} (${GAIN} dB)`);
   const sched = await page.evaluate((at) => { const x = window.SKY.SCH.at(window.SKY.STATIONS.find((y) => y.key === 'gramophone'), at).seg; return { d: x.d, skip: x.skip, gain: x.gain }; }, n1.start + 1);
   if (sched.d !== n1.seg.d || sched.skip !== SKIP || sched.gain !== GAIN) problems.push(`the page schedules ${JSON.stringify(sched)}, the engine ${JSON.stringify({ d: n1.seg.d, skip: SKIP, gain: GAIN })}`);
   await until(page, n1.start + 3);
@@ -968,7 +998,7 @@ if (snapshotted) {
 const HTML_LIM = snapshotted ? inlined(INLINE_LIM) : HTML;
 const SCH_LIM = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_LIM)) : null;
 async function limiterPlay(browser, qs) {
-  const name = 'limiter: the gain with it and without' + (qs ? ' · ' + qs : '');
+  const name = 'limiter: the gain with it and without' + (qs ? ' · ' + qs : '') + (qs === 'audio=direct' ? '' : NOPARAMS);
   if (!SCH_LIM) return { name, ok: true, problems: [], log: '' };
   const nx = (c) => SCH_LIM.at(S, c.start + c.seg.d + 0.01);
   let c = SCH_LIM.at(S, tnow() + 300);
@@ -981,8 +1011,8 @@ async function limiterPlay(browser, qs) {
     if (direct) { if (s.on || s.lim) problems.push(`${when}: direct audio has no limiter`); if (!near(s.vol, Math.min(1, dB(LIM_G0) * s.rvol * s.rvol))) problems.push(`${when}: direct audio volume ${s.vol.toFixed(3)}, expected the gain without the limiter: ${Math.min(1, dB(LIM_G0) * s.rvol * s.rvol).toFixed(3)}`); return; }
     if (s.on !== on) problems.push(`${when}: limiter ${s.on ? 'on' : 'off'}, expected ${on ? 'on' : 'off'}`);
     if (!s.dcb) problems.push(`${when}: no high-pass before the gain`);
-    if (!near(s.g, dB(on ? LIM_G : LIM_G0))) problems.push(`${when}: recording gain ${s.g && s.g.toFixed(3)}, expected ${dB(on ? LIM_G : LIM_G0).toFixed(3)} (${on ? LIM_G : LIM_G0} dB)`);
-    if (!near(s.wet, on ? s.back : 0) || !near(s.dry, on ? 0 : 1)) problems.push(`${when}: through the limiter ${s.wet && s.wet.toFixed(3)}, around it ${s.dry && s.dry.toFixed(3)}; expected ${on ? s.back.toFixed(3) + ' and 0' : '0 and 1'}`);
+    if (PARAMS && !near(s.g, dB(on ? LIM_G : LIM_G0))) problems.push(`${when}: recording gain ${s.g && s.g.toFixed(3)}, expected ${dB(on ? LIM_G : LIM_G0).toFixed(3)} (${on ? LIM_G : LIM_G0} dB)`);
+    if (PARAMS && (!near(s.wet, on ? s.back : 0) || !near(s.dry, on ? 0 : 1))) problems.push(`${when}: through the limiter ${s.wet && s.wet.toFixed(3)}, around it ${s.dry && s.dry.toFixed(3)}; expected ${on ? s.back.toFixed(3) + ' and 0' : '0 and 1'}`);
   };
   await sleep(1500);
   expect(await st(), !qs, 'tuned in');
@@ -1043,7 +1073,7 @@ async function previewPlay(browser) {
   const want = (s, on, when) => {
     const g = on ? c.seg.gain : c.seg.gain0, other = on ? c.seg.gain0 : c.seg.gain;
     if (s.on !== on || s.pressed.join() !== (on ? 'true,false' : 'false,true')) problems.push(`${when}: limiter ${s.on ? 'on' : 'off'}, buttons pressed ${s.pressed.join('/')}`);
-    if (Math.abs(s.g - Math.pow(10, g / 20)) > 0.02) problems.push(`${when}: recording gain ${s.g.toFixed(3)}, expected ${Math.pow(10, g / 20).toFixed(3)} (${g} dB)`);
+    if (PARAMS && Math.abs(s.g - Math.pow(10, g / 20)) > 0.02) problems.push(`${when}: recording gain ${s.g.toFixed(3)}, expected ${Math.pow(10, g / 20).toFixed(3)} (${g} dB)`);
     if (!s.now.includes(`plays at ${f(g)} (${f(other)} with the limiter ${on ? 'off' : 'on'})`)) problems.push(`${when}: the banner says “${s.now}”`);
   };
   await sleep(1500);
@@ -1375,7 +1405,8 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['the content policy: injected markup runs no script, and nothing loads from elsewhere', () => policyRefuses(browser)],
     ['an idle page restyles a few times a second, not every frame', () => idleRestyle(browser)],
     ['a newer build: loaded at once with the radio off, and on power-off while playing', () => newBuild(browser)],
-    ["the page's weeks: each file asked for once, preload and fetch together, and the radio starts from them", () => weeksLoad(browser)],
+    ["the fade's level, worked out, agrees with the gain's own", () => fadeModel(browser)],
+    ["the page's weeks: each file asked for once, by the head, and the radio starts from them", () => weeksLoad(browser)],
     ["the page's weeks fail twice: it says it's waiting, asks again 2 and 10 s on, then starts", () => weeksRetry(browser)],
     ['a page whose weeks are gone, with a newer build out: it loads that once, not over and over', () => weeksStale(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
