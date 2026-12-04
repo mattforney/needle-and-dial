@@ -1,0 +1,39 @@
+# The playback checks (tools/test_playback.js) in Playwright's Firefox and WebKit (audit T4): every night, and from the
+# Actions tab (Run workflow, on a branch) to try a change in them. CI runs the same checks in Chrome on every push.
+# WebKit runs on Linux and on a Mac, whose media stack is Safari's. A check that needs Chrome's own tools (its
+# accessibility tree, its count of style recalculations) runs what it can without them, and says so.
+name: Playback in other browsers
+
+on:
+  schedule:
+    - cron: '17 9 * * *' # 3:17 AM Central Standard Time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  playback:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, engine: firefox }
+          - { os: ubuntu-latest, engine: webkit }
+          - { os: macos-latest, engine: webkit }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: npm ci && npx playwright-core install --with-deps ${{ matrix.engine }}
+      - run: python3 tools/build.py
+      - name: Playback checks
+        env:
+          ND_BROWSER: ${{ matrix.engine }}
+          ND_PAR: '3'
+        run: node tools/test_playback.js

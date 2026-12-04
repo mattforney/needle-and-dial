@@ -15,7 +15,10 @@
 // once more, alone, after the rest (audit T8, 3 Dec): it passes only if that run passes on its own, and then says
 // it passed on the second run, so a check that fails now and then still shows.
 //
-// Needs Chrome (CHROME_PATH, or /usr/bin/google-chrome) and playwright-core.
+// Needs Chrome (CHROME_PATH, or /usr/bin/google-chrome) and playwright-core. ND_BROWSER=firefox or webkit runs the
+// checks in Playwright's own build of that engine instead (npx playwright-core install firefox webkit; audit T4):
+// .github/workflows/playback-browsers.yml does, every night. A check that needs Chrome's own tools (its accessibility
+// tree, its style counter) says so there, and runs what it can without them.
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -23,6 +26,8 @@ let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
 
 const htmlPath = process.argv.slice(2).find((x) => !x.startsWith('--')) || path.join(__dirname, '..', 'dist', 'index.html');
+const ENGINE = (process.env.ND_BROWSER || 'chromium').toLowerCase(), CHROME = ENGINE === 'chromium';
+if (!['chromium', 'firefox', 'webkit'].includes(ENGINE)) throw new Error(`ND_BROWSER=${ENGINE}: chromium, firefox or webkit`);
 const HTML = fs.readFileSync(htmlPath, 'utf8');
 // ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say).
 const SHIFT = (+process.env.ND_DAYS || 0) * 86400, tnow = () => Date.now() / 1000 + SHIFT;
@@ -389,22 +394,27 @@ async function labelsCheck(browser) {
     knob: document.querySelector('#tuneKnob').getAttribute('aria-valuetext'), knobNow: document.querySelector('#tuneKnob').getAttribute('aria-valuenow'),
     rows: [...document.querySelectorAll('#rows .row')].map((r) => ({ cur: r.getAttribute('aria-current') })),
   }));
-  // A row is named from its own text, so its name and description are read as Chrome gives them to assistive technology.
-  const cdp = await page.context().newCDPSession(page);
-  await cdp.send('DOM.enable'); await cdp.send('Accessibility.enable');
-  const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
-  const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '#rows .row' });
-  for (const [i, nodeId] of nodeIds.entries()) {
-    const n = (await cdp.send('Accessibility.getPartialAXTree', { nodeId, fetchRelatives: false })).nodes[0];
-    Object.assign(st.rows[i], { name: n.name ? n.name.value : '', desc: n.description ? n.description.value : '' });
+  // A row is named from its own text, so its name and description are read as Chrome gives them to assistive
+  // technology: in Chrome only, whose accessibility tree the check reads.
+  if (CHROME) {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('DOM.enable'); await cdp.send('Accessibility.enable');
+    const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
+    const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '#rows .row' });
+    for (const [i, nodeId] of nodeIds.entries()) {
+      const n = (await cdp.send('Accessibility.getPartialAXTree', { nodeId, fetchRelatives: false })).nodes[0];
+      Object.assign(st.rows[i], { name: n.name ? n.name.value : '', desc: n.description ? n.description.value : '' });
+    }
   }
   st.title = st.title.replace(/^Preview · /, ''); // a preview copy (build.py --preview or --next) says so first
   if (!st.title.startsWith(CALL.gramophone + ' · ') || !/ — Needle & Dial$/.test(st.title)) problems.push('the tab title while tuned: ' + st.title);
   if (!st.knobNow || st.knob !== st.dial || !st.knob.includes(CALL.gramophone)) problems.push(`the tuning knob says “${st.knob}”, the dial “${st.dial}”`);
-  const long = st.rows.filter((r) => !r.name || r.name.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length > 8);
-  if (long.length) problems.push(`${long.length} station rows with a long or missing name: ${long.map((r) => r.name).join('; ')}`);
-  const bare = st.rows.filter((r) => !/On now|Now playing/.test(r.desc));
-  if (bare.length) problems.push(`${bare.length} station rows without what's on in their description`);
+  if (CHROME) {
+    const long = st.rows.filter((r) => !r.name || r.name.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length > 8);
+    if (long.length) problems.push(`${long.length} station rows with a long or missing name: ${long.map((r) => r.name).join('; ')}`);
+    const bare = st.rows.filter((r) => !/On now|Now playing/.test(r.desc));
+    if (bare.length) problems.push(`${bare.length} station rows without what's on in their description`);
+  }
   if (st.rows.filter((r) => r.cur === 'true').length !== 1) problems.push('station rows marked current: ' + st.rows.filter((r) => r.cur === 'true').length);
   await page.click('#power'); await sleep(600);
   const off = (await page.evaluate(() => document.title)).replace(/^Preview · /, '');
@@ -576,16 +586,20 @@ async function idleRestyle(browser) {
   await page.goto('http://nd.test/');
   await sleep(1500);
   if (!(await page.evaluate(() => document.getAnimations().some((a) => a.animationName === 'pulse' && a.playState === 'running')))) problems.push("the power key's glow isn't running, so this check proves nothing");
-  const cdp = await ctx.newCDPSession(page);
-  await cdp.send('Performance.enable');
-  const restyles = async () => (await cdp.send('Performance.getMetrics')).metrics.find((m) => m.name === 'RecalcStyleCount').value;
-  const before = await restyles();
-  await sleep(10000);
-  const n = (await restyles()) - before;
-  if (n > 200) problems.push(`${n} style recalculations in 10 s with the radio off: something animates on the main thread every frame`);
+  // Chrome's own count of style recalculations: outside Chrome, the glow running is all this checks.
+  let n = 'not counted outside Chrome';
+  if (CHROME) {
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('Performance.enable');
+    const restyles = async () => (await cdp.send('Performance.getMetrics')).metrics.find((m) => m.name === 'RecalcStyleCount').value;
+    const before = await restyles();
+    await sleep(10000);
+    n = (await restyles()) - before;
+    if (n > 200) problems.push(`${n} style recalculations in 10 s with the radio off: something animates on the main thread every frame`);
+  }
   for (const e of errors) problems.push('page error: ' + e);
   await ctx.close();
-  return { name: name + ` (${n} in 10 s)`, ok: !problems.length, problems, log: '' };
+  return { name: name + (CHROME ? ` (${n} in 10 s)` : ` (${n})`), ok: !problems.length, problems, log: '' };
 }
 
 // iPhone pauses a station that is still loading when the screen locks (seen 25 and 26 Nov). With
@@ -1338,7 +1352,11 @@ async function clockSync(browser, skewMs, slowMs = 0) {
 }
 
 (async () => {
-  const browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+  // Chrome as installed, muted and playing without a tap; or Playwright's Firefox or WebKit, Firefox likewise.
+  const browser = await (CHROME ? pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] })
+    : ENGINE === 'firefox' ? pw.firefox.launch({ firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0, 'media.volume_scale': '0.0' } })
+      : pw.webkit.launch());
+  console.log(`${ENGINE} ${browser.version()}`);
   const OPTS = [
     { label: 'unlocked', lock: false, strict: false, timers: 'slow' },
     { label: 'locked, strict browser', lock: true, strict: true, timers: 'slow' },
