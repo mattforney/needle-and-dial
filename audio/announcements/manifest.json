@@ -1,5 +1,5 @@
 {
- "note": "Approved announcement takes, each with the text it was recorded from. tools/voices/package.py reuses a take while its station, voice and text are unchanged.",
+ "note": "Approved announcement takes, each with the text it was recorded from. tools/voices/package.py reuses a take while its station, voice and text are unchanged. Each take's made says what recorded it: the model, its commit on Hugging Face and the kokoro release (audit D2; the takes approved before 3 December 2026 were made with the model's main branch, which hadn't moved since 10 April 2025, and kokoro 0.9.4).",
  "lufs": -20.0,
  "stations": [
   {
@@ -24,7 +24,12 @@
       3.48
      ],
      "approved": "2026-11-28",
-     "spoken": "W H O X New York. Whodunit, six-forty."
+     "spoken": "W H O X New York. Whodunit, six-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-2",
@@ -37,7 +42,12 @@
       3.47
      ],
      "approved": "2026-11-28",
-     "spoken": "Whodunit, six-forty. W H O X New York."
+     "spoken": "Whodunit, six-forty. W H O X New York.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-3",
@@ -50,7 +60,12 @@
       6.11
      ],
      "approved": "2026-11-28",
-     "spoken": "This is W H O X New York, Whodunit, six-forty. The night is young, and nobody's innocent."
+     "spoken": "This is W H O X New York, Whodunit, six-forty. The night is young, and nobody's innocent.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-1",
@@ -63,7 +78,12 @@
       3.97
      ],
      "approved": "2026-11-28",
-     "spoken": "Whodunit, six-forty. Every case closed by the top of the hour."
+     "spoken": "Whodunit, six-forty. Every case closed by the top of the hour.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-2",
@@ -76,7 +96,12 @@
       3.48
      ],
      "approved": "2026-11-28",
-     "spoken": "Private eyes, public airwaves. Whodunit, six-forty."
+     "spoken": "Private eyes, public airwaves. Whodunit, six-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-3",
@@ -89,7 +114,12 @@
       4.27
      ],
      "approved": "2026-11-28",
-     "spoken": "Somebody did it. Stick around, and you'll find out who. Whodunit, six-forty."
+     "spoken": "Somebody did it. Stick around, and you'll find out who. Whodunit, six-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-4",
@@ -102,7 +132,12 @@
       5.06
      ],
      "approved": "2026-11-28",
-     "spoken": "Keep your hands where we can see them, and your dial right where it is. Whodunit, six-forty."
+     "spoken": "Keep your hands where we can see them, and your dial right where it is. Whodunit, six-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-5",
@@ -115,7 +150,12 @@
       4.47
      ],
      "approved": "2026-11-28",
-     "spoken": "The usual suspects, rounded up nightly. Whodunit, six-forty on your dial."
+     "spoken": "The usual suspects, rounded up nightly. Whodunit, six-forty on your dial.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   },
@@ -141,7 +181,12 @@
       5.4
      ],
      "approved": "2026-11-28",
-     "spoken": "W G H O New York. Midnight, seven-sixty."
+     "spoken": "W G H O New York. Midnight, seven-sixty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-2",
@@ -154,7 +199,12 @@
       5.3
      ],
      "approved": "2026-11-28",
-     "spoken": "Midnight, seven-sixty. W G H O New York."
+     "spoken": "Midnight, seven-sixty. W G H O New York.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-3",
@@ -167,7 +217,12 @@
       8.96
      ],
      "approved": "2026-11-28",
-     "spoken": "This is W G H O New York, Midnight, seven-sixty. Whatever you do, don't turn around."
+     "spoken": "This is W G H O New York, Midnight, seven-sixty. Whatever you do, don't turn around.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-1",
@@ -180,7 +235,12 @@
       7.41
      ],
      "approved": "2026-11-28",
-     "spoken": "It's always midnight somewhere. Tonight, it's here. Midnight, seven-sixty."
+     "spoken": "It's always midnight somewhere. Tonight, it's here. Midnight, seven-sixty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-2",
@@ -193,7 +253,12 @@
       7.65
      ],
      "approved": "2026-11-28",
-     "spoken": "Lock the door. Check the window. Then check it again. Midnight, seven-sixty."
+     "spoken": "Lock the door. Check the window. Then check it again. Midnight, seven-sixty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-3",
@@ -206,7 +271,12 @@
       7.57
      ],
      "approved": "2026-11-28",
-     "spoken": "Stories for the hour when the house starts making noises. Midnight, seven-sixty."
+     "spoken": "Stories for the hour when the house starts making noises. Midnight, seven-sixty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-4",
@@ -219,7 +289,12 @@
       7.49
      ],
      "approved": "2026-11-28",
-     "spoken": "Suspense, escape, and things that go bump in the night. Midnight, seven-sixty."
+     "spoken": "Suspense, escape, and things that go bump in the night. Midnight, seven-sixty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-5",
@@ -232,7 +307,12 @@
       8.5
      ],
      "approved": "2026-11-28",
-     "spoken": "If you hear footsteps, it's probably just the radio. Probably. Midnight, seven-sixty."
+     "spoken": "If you hear footsteps, it's probably just the radio. Probably. Midnight, seven-sixty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   },
@@ -258,7 +338,12 @@
       3.6
      ],
      "approved": "2026-11-28",
-     "spoken": "K R C T [Los Angeles](/lˈɒs ˈanʤəlɪs/). Rocket, nine hundred."
+     "spoken": "K R C T [Los Angeles](/lˈɒs ˈanʤəlɪs/). Rocket, nine hundred.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-2",
@@ -271,7 +356,12 @@
       3.4
      ],
      "approved": "2026-11-28",
-     "spoken": "Rocket, nine hundred. K R C T [Los Angeles](/lˈɒs ˈanʤəlɪs/)."
+     "spoken": "Rocket, nine hundred. K R C T [Los Angeles](/lˈɒs ˈanʤəlɪs/).",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-3",
@@ -284,7 +374,12 @@
       5.91
      ],
      "approved": "2026-11-28",
-     "spoken": "This is K R C T [Los Angeles](/lˈɒs ˈanʤəlɪs/), Rocket, nine hundred, broadcasting to Earth and points beyond."
+     "spoken": "This is K R C T [Los Angeles](/lˈɒs ˈanʤəlɪs/), Rocket, nine hundred, broadcasting to Earth and points beyond.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-1",
@@ -297,7 +392,12 @@
       4.08
      ],
      "approved": "2026-11-28",
-     "spoken": "Tomorrow, the way they imagined it yesterday. Rocket, nine hundred."
+     "spoken": "Tomorrow, the way they imagined it yesterday. Rocket, nine hundred.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-2",
@@ -310,7 +410,12 @@
       3.17
      ],
      "approved": "2026-11-28",
-     "spoken": "Five, four, three, two, one... Rocket, nine hundred."
+     "spoken": "Five, four, three, two, one... Rocket, nine hundred.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-3",
@@ -323,7 +428,12 @@
       4.86
      ],
      "approved": "2026-11-28",
-     "spoken": "Ray guns, robots, and the occasional little green man. Rocket, nine hundred."
+     "spoken": "Ray guns, robots, and the occasional little green man. Rocket, nine hundred.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-4",
@@ -336,7 +446,12 @@
       4.83
      ],
      "approved": "2026-11-28",
-     "spoken": "Strap in. The future's a long way off, and we leave on the hour. Rocket, nine hundred."
+     "spoken": "Strap in. The future's a long way off, and we leave on the hour. Rocket, nine hundred.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-5",
@@ -349,7 +464,12 @@
       4.5
      ],
      "approved": "2026-11-28",
-     "spoken": "Coming to you across the void, at the speed of radio. Rocket, nine hundred."
+     "spoken": "Coming to you across the void, at the speed of radio. Rocket, nine hundred.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   },
@@ -375,7 +495,12 @@
       3.92
      ],
      "approved": "2026-11-28",
-     "spoken": "K R I E [Los Angeles](/lˈɔs ˈænʤələs/). Prairie, ten-seventy."
+     "spoken": "K R I E [Los Angeles](/lˈɔs ˈænʤələs/). Prairie, ten-seventy.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-2",
@@ -388,7 +513,12 @@
       3.88
      ],
      "approved": "2026-11-28",
-     "spoken": "Prairie, ten-seventy. K R I E [Los Angeles](/lˈɔs ˈænʤələs/)."
+     "spoken": "Prairie, ten-seventy. K R I E [Los Angeles](/lˈɔs ˈænʤələs/).",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-3",
@@ -401,7 +531,12 @@
       6.35
      ],
      "approved": "2026-11-28",
-     "spoken": "This is K R I E [Los Angeles](/lˈɔs ˈænʤələs/), Prairie, ten-seventy. Tie up your horse and stay a spell."
+     "spoken": "This is K R I E [Los Angeles](/lˈɔs ˈænʤələs/), Prairie, ten-seventy. Tie up your horse and stay a spell.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-1",
@@ -414,7 +549,12 @@
       4.62
      ],
      "approved": "2026-11-28",
-     "spoken": "Wide open spaces, right there on your dial. Prairie, ten-seventy."
+     "spoken": "Wide open spaces, right there on your dial. Prairie, ten-seventy.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-2",
@@ -427,7 +567,12 @@
       4.64
      ],
      "approved": "2026-11-28",
-     "spoken": "Marshals, outlaws, and a whole lot of dust. Prairie, ten-seventy."
+     "spoken": "Marshals, outlaws, and a whole lot of dust. Prairie, ten-seventy.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-3",
@@ -440,7 +585,12 @@
       5.94
      ],
      "approved": "2026-11-28",
-     "spoken": "Ride out with us. The trail is long, and the stories are longer. Prairie, ten-seventy."
+     "spoken": "Ride out with us. The trail is long, and the stories are longer. Prairie, ten-seventy.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-4",
@@ -453,7 +603,12 @@
       4.69
      ],
      "approved": "2026-11-28",
-     "spoken": "There's a new sheriff in town every half hour. Prairie, ten-seventy."
+     "spoken": "There's a new sheriff in town every half hour. Prairie, ten-seventy.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-5",
@@ -466,7 +621,12 @@
       5.34
      ],
      "approved": "2026-11-28",
-     "spoken": "Out where the West is still wild, and the radio's still on. Prairie, ten-seventy."
+     "spoken": "Out where the West is still wild, and the radio's still on. Prairie, ten-seventy.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   },
@@ -492,7 +652,12 @@
       3.86
      ],
      "approved": "2026-11-28",
-     "spoken": "W H [A](/ˈA/) H New York. Laugh Line, twelve-forty."
+     "spoken": "W H [A](/ˈA/) H New York. Laugh Line, twelve-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-2",
@@ -505,7 +670,12 @@
       3.86
      ],
      "approved": "2026-11-28",
-     "spoken": "Laugh Line, twelve-forty. W H [A](/ˈA/) H New York."
+     "spoken": "Laugh Line, twelve-forty. W H [A](/ˈA/) H New York.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-3",
@@ -518,7 +688,12 @@
       6.69
      ],
      "approved": "2026-11-28",
-     "spoken": "This is W H [A](/ˈA/) H New York, Laugh Line, twelve-forty. Even our call letters end in a laugh."
+     "spoken": "This is W H [A](/ˈA/) H New York, Laugh Line, twelve-forty. Even our call letters end in a laugh.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-1",
@@ -531,7 +706,12 @@
       3.54
      ],
      "approved": "2026-11-28",
-     "spoken": "Old jokes, new listeners. Laugh Line, twelve-forty."
+     "spoken": "Old jokes, new listeners. Laugh Line, twelve-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-2",
@@ -544,7 +724,12 @@
       5.79
      ],
      "approved": "2026-11-28",
-     "spoken": "Studio audience not included. Laughter guaranteed anyway. Laugh Line, twelve-forty."
+     "spoken": "Studio audience not included. Laughter guaranteed anyway. Laugh Line, twelve-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-3",
@@ -557,7 +742,12 @@
       4.67
      ],
      "approved": "2026-11-28",
-     "spoken": "The punchlines are vintage. The giggles are fresh. Laugh Line, twelve-forty."
+     "spoken": "The punchlines are vintage. The giggles are fresh. Laugh Line, twelve-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-4",
@@ -570,7 +760,12 @@
       3.63
      ],
      "approved": "2026-11-28",
-     "spoken": "Warning: may cause snorting. Laugh Line, twelve-forty."
+     "spoken": "Warning: may cause snorting. Laugh Line, twelve-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-5",
@@ -583,7 +778,12 @@
       4.82
      ],
      "approved": "2026-11-28",
-     "spoken": "Seventy-five years of timing, and it still kills. Laugh Line, twelve-forty."
+     "spoken": "Seventy-five years of timing, and it still kills. Laugh Line, twelve-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   },
@@ -609,7 +809,12 @@
       4.12
      ],
      "approved": "2026-11-28",
-     "spoken": "W G P N New York. The Gramophone, thirteen-forty."
+     "spoken": "W G P N New York. The Gramophone, thirteen-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-2",
@@ -622,7 +827,12 @@
       4.03
      ],
      "approved": "2026-11-28",
-     "spoken": "The Gramophone, thirteen-forty. W G P N New York."
+     "spoken": "The Gramophone, thirteen-forty. W G P N New York.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-3",
@@ -635,7 +845,12 @@
       7.2
      ],
      "approved": "2026-11-28",
-     "spoken": "You're listening to W G P N New York, The Gramophone, thirteen-forty, where the records still turn at seventy-eight."
+     "spoken": "You're listening to W G P N New York, The Gramophone, thirteen-forty, where the records still turn at seventy-eight.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-1",
@@ -648,7 +863,12 @@
       3.97
      ],
      "approved": "2026-11-28",
-     "spoken": "Wind the crank, lower the needle. The Gramophone, thirteen-forty."
+     "spoken": "Wind the crank, lower the needle. The Gramophone, thirteen-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-2",
@@ -661,7 +881,12 @@
       5.02
      ],
      "approved": "2026-11-28",
-     "spoken": "Music from before there was radio... on the radio. The Gramophone, thirteen-forty."
+     "spoken": "Music from before there was radio... on the radio. The Gramophone, thirteen-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-3",
@@ -674,7 +899,12 @@
       5.02
      ],
      "approved": "2026-11-28",
-     "spoken": "Shellac, steel needles, and a century of crackle. The Gramophone, thirteen-forty."
+     "spoken": "Shellac, steel needles, and a century of crackle. The Gramophone, thirteen-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-4",
@@ -687,7 +917,12 @@
       5.31
      ],
      "approved": "2026-11-28",
-     "spoken": "Seventy-eight turns a minute, a hundred years and counting. The Gramophone, thirteen-forty."
+     "spoken": "Seventy-eight turns a minute, a hundred years and counting. The Gramophone, thirteen-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-5",
@@ -700,7 +935,12 @@
       6.49
      ],
      "approved": "2026-11-28",
-     "spoken": "Records from eighteen ninety-eight to nineteen twenty-five, one side at a time. The Gramophone, thirteen-forty."
+     "spoken": "Records from eighteen ninety-eight to nineteen twenty-five, one side at a time. The Gramophone, thirteen-forty.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   },
@@ -726,7 +966,12 @@
       3.86
      ],
      "approved": "2026-11-28",
-     "spoken": "W P G E New York. Story Hour, fifteen hundred."
+     "spoken": "W P G E New York. Story Hour, fifteen hundred.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-2",
@@ -739,7 +984,12 @@
       3.87
      ],
      "approved": "2026-11-28",
-     "spoken": "Story Hour, fifteen hundred. W P G E New York."
+     "spoken": "Story Hour, fifteen hundred. W P G E New York.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-3",
@@ -752,7 +1002,12 @@
       5.81
      ],
      "approved": "2026-11-28",
-     "spoken": "This is W P G E New York, Story Hour, fifteen hundred, where every hour turns a page."
+     "spoken": "This is W P G E New York, Story Hour, fifteen hundred, where every hour turns a page.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-1",
@@ -765,7 +1020,12 @@
       3.91
      ],
      "approved": "2026-11-28",
-     "spoken": "Once upon a time, every hour. Story Hour, fifteen hundred."
+     "spoken": "Once upon a time, every hour. Story Hour, fifteen hundred.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-2",
@@ -778,7 +1038,12 @@
       4.05
      ],
      "approved": "2026-11-28",
-     "spoken": "Close your eyes. Someone's reading to you. Story Hour, fifteen hundred."
+     "spoken": "Close your eyes. Someone's reading to you. Story Hour, fifteen hundred.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-3",
@@ -791,7 +1056,12 @@
       5.37
      ],
      "approved": "2026-11-28",
-     "spoken": "Great stories, read aloud by the volunteers who love them. Story Hour, fifteen hundred."
+     "spoken": "Great stories, read aloud by the volunteers who love them. Story Hour, fifteen hundred.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-4",
@@ -804,7 +1074,12 @@
       4.66
      ],
      "approved": "2026-11-28",
-     "spoken": "The classics, the curious, and a poem in between. Story Hour, fifteen hundred."
+     "spoken": "The classics, the curious, and a poem in between. Story Hour, fifteen hundred.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-5",
@@ -817,7 +1092,12 @@
       3.59
      ],
      "approved": "2026-11-28",
-     "spoken": "No pictures? No problem. Story Hour, fifteen hundred."
+     "spoken": "No pictures? No problem. Story Hour, fifteen hundred.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   },
@@ -843,7 +1123,12 @@
       4.67
      ],
      "approved": "2026-11-28",
-     "spoken": "W N O T New York. Nocturne, eighty-nine point five."
+     "spoken": "W N O T New York. Nocturne, eighty-nine point five.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-2",
@@ -856,7 +1141,12 @@
       4.58
      ],
      "approved": "2026-11-28",
-     "spoken": "Nocturne, eighty-nine point five. W N O T New York."
+     "spoken": "Nocturne, eighty-nine point five. W N O T New York.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-3",
@@ -869,7 +1159,12 @@
       6.52
      ],
      "approved": "2026-11-28",
-     "spoken": "This is W N O T New York, Nocturne, eighty-nine point five. Every work, played whole."
+     "spoken": "This is W N O T New York, Nocturne, eighty-nine point five. Every work, played whole.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-1",
@@ -882,7 +1177,12 @@
       6.25
      ],
      "approved": "2026-11-28",
-     "spoken": "Every movement, in order, from the first note to the last. Nocturne, eighty-nine point five."
+     "spoken": "Every movement, in order, from the first note to the last. Nocturne, eighty-nine point five.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-2",
@@ -895,7 +1195,12 @@
       6.24
      ],
      "approved": "2026-11-28",
-     "spoken": "Music for the hours when the city finally goes quiet. Nocturne, eighty-nine point five."
+     "spoken": "Music for the hours when the city finally goes quiet. Nocturne, eighty-nine point five.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-3",
@@ -908,7 +1213,12 @@
       4.55
      ],
      "approved": "2026-11-28",
-     "spoken": "We never fade out a symphony. Nocturne, eighty-nine point five."
+     "spoken": "We never fade out a symphony. Nocturne, eighty-nine point five.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-4",
@@ -921,7 +1231,12 @@
       5.51
      ],
      "approved": "2026-11-28",
-     "spoken": "[Bach](/bˈɑːk/) before breakfast, [Chopin](/ʃˈɒpan/) after dark. Nocturne, eighty-nine point five."
+     "spoken": "[Bach](/bˈɑːk/) before breakfast, [Chopin](/ʃˈɒpan/) after dark. Nocturne, eighty-nine point five.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-5",
@@ -934,7 +1249,12 @@
       5.25
      ],
      "approved": "2026-11-28",
-     "spoken": "Take your time. The music certainly will. Nocturne, eighty-nine point five."
+     "spoken": "Take your time. The music certainly will. Nocturne, eighty-nine point five.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   },
@@ -960,7 +1280,12 @@
       4.78
      ],
      "approved": "2026-11-28",
-     "spoken": "K F R F [Los Angeles](/lˈɔs ˈænʤələs/). Free Form, ninety-three point three."
+     "spoken": "K F R F [Los Angeles](/lˈɔs ˈænʤələs/). Free Form, ninety-three point three.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-2",
@@ -973,7 +1298,12 @@
       4.63
      ],
      "approved": "2026-11-28",
-     "spoken": "Free Form, ninety-three point three. K F R F [Los Angeles](/lˈɔs ˈænʤələs/)."
+     "spoken": "Free Form, ninety-three point three. K F R F [Los Angeles](/lˈɔs ˈænʤələs/).",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-3",
@@ -986,7 +1316,12 @@
       6.75
      ],
      "approved": "2026-11-28",
-     "spoken": "This is K F R F [Los Angeles](/lˈɔs ˈænʤələs/), Free Form, ninety-three point three. Free to hear, free to share."
+     "spoken": "This is K F R F [Los Angeles](/lˈɔs ˈænʤələs/), Free Form, ninety-three point three. Free to hear, free to share.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-1",
@@ -999,7 +1334,12 @@
       6.87
      ],
      "approved": "2026-11-28",
-     "spoken": "Independent music from netlabels, shared under Creative Commons. Free Form, ninety-three point three."
+     "spoken": "Independent music from netlabels, shared under Creative Commons. Free Form, ninety-three point three.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-2",
@@ -1012,7 +1352,12 @@
       6.15
      ],
      "approved": "2026-11-28",
-     "spoken": "No playlist meetings. No label deals. Just the music. Free Form, ninety-three point three."
+     "spoken": "No playlist meetings. No label deals. Just the music. Free Form, ninety-three point three.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-3",
@@ -1025,7 +1370,12 @@
       4.72
      ],
      "approved": "2026-11-28",
-     "spoken": "Music made to be passed around. Free Form, ninety-three point three."
+     "spoken": "Music made to be passed around. Free Form, ninety-three point three.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-4",
@@ -1038,7 +1388,12 @@
       6.42
      ],
      "approved": "2026-11-28",
-     "spoken": "From bedrooms, basements and back rooms all over the world. Free Form, ninety-three point three."
+     "spoken": "From bedrooms, basements and back rooms all over the world. Free Form, ninety-three point three.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-5",
@@ -1051,7 +1406,12 @@
       4.3
      ],
      "approved": "2026-11-28",
-     "spoken": "Turn it up. It's all yours. Free Form, ninety-three point three."
+     "spoken": "Turn it up. It's all yours. Free Form, ninety-three point three.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   },
@@ -1077,7 +1437,12 @@
       4.77
      ],
      "approved": "2026-11-28",
-     "spoken": "K T P [A](/ˈA/) [Los Angeles](/lˈɒs ˈanʤəlɪs/). The Taper's Section, one-oh-one point nine."
+     "spoken": "K T P [A](/ˈA/) [Los Angeles](/lˈɒs ˈanʤəlɪs/). The Taper's Section, one-oh-one point nine.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-2",
@@ -1090,7 +1455,12 @@
       4.67
      ],
      "approved": "2026-11-28",
-     "spoken": "The Taper's Section, one-oh-one point nine. K T P [A](/ˈA/) [Los Angeles](/lˈɒs ˈanʤəlɪs/)."
+     "spoken": "The Taper's Section, one-oh-one point nine. K T P [A](/ˈA/) [Los Angeles](/lˈɒs ˈanʤəlɪs/).",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "legal-3",
@@ -1103,7 +1473,12 @@
       6.41
      ],
      "approved": "2026-11-28",
-     "spoken": "K T P [A](/ˈA/) [Los Angeles](/lˈɒs ˈanʤəlɪs/), The Taper's Section, one-oh-one point nine. Mics up, levels set, here we go."
+     "spoken": "K T P [A](/ˈA/) [Los Angeles](/lˈɒs ˈanʤəlɪs/), The Taper's Section, one-oh-one point nine. Mics up, levels set, here we go.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-1",
@@ -1116,7 +1491,12 @@
       6.14
      ],
      "approved": "2026-11-28",
-     "spoken": "The whole show, start to finish. Nothing cut, nothing skipped. The Taper's Section, one-oh-one point nine."
+     "spoken": "The whole show, start to finish. Nothing cut, nothing skipped. The Taper's Section, one-oh-one point nine.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-2",
@@ -1129,7 +1509,12 @@
       5.64
      ],
      "approved": "2026-11-28",
-     "spoken": "Recorded by fans, from the crowd, and shared for free. The Taper's Section, one-oh-one point nine."
+     "spoken": "Recorded by fans, from the crowd, and shared for free. The Taper's Section, one-oh-one point nine.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-3",
@@ -1142,7 +1527,12 @@
       7.07
      ],
      "approved": "2026-11-28",
-     "spoken": "Somewhere behind the soundboard, there's a microphone on a very tall pole. This is The Taper's Section, one-oh-one point nine."
+     "spoken": "Somewhere behind the soundboard, there's a microphone on a very tall pole. This is The Taper's Section, one-oh-one point nine.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-4",
@@ -1155,7 +1545,12 @@
       5.8
      ],
      "approved": "2026-11-28",
-     "spoken": "No singles. No edits. Just the night, the way it happened. The Taper's Section, one-oh-one point nine."
+     "spoken": "No singles. No edits. Just the night, the way it happened. The Taper's Section, one-oh-one point nine.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "id": "sweeper-5",
@@ -1168,7 +1563,12 @@
       4.79
      ],
      "approved": "2026-11-28",
-     "spoken": "Find your spot. The band's tuning up. The Taper's Section, one-oh-one point nine."
+     "spoken": "Find your spot. The band's tuning up. The Taper's Section, one-oh-one point nine.",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   },
@@ -1194,7 +1594,12 @@
       0.41,
       3.31
      ],
-     "approved": "2026-11-30"
+     "approved": "2026-11-30",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "legal",
@@ -1207,7 +1612,12 @@
       0.41,
       3.34
      ],
-     "approved": "2026-11-30"
+     "approved": "2026-11-30",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "legal",
@@ -1220,7 +1630,12 @@
       0.42,
       5.52
      ],
-     "approved": "2026-11-30"
+     "approved": "2026-11-30",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1233,7 +1648,12 @@
       0.42,
       3.08
      ],
-     "approved": "2026-11-30"
+     "approved": "2026-11-30",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1246,7 +1666,12 @@
       0.4,
       4.37
      ],
-     "approved": "2026-11-30"
+     "approved": "2026-11-30",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1259,7 +1684,12 @@
       0.42,
       3.29
      ],
-     "approved": "2026-11-30"
+     "approved": "2026-11-30",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1272,7 +1702,12 @@
       0.42,
       4.53
      ],
-     "approved": "2026-11-30"
+     "approved": "2026-11-30",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1285,7 +1720,12 @@
       0.4,
       3.21
      ],
-     "approved": "2026-11-30"
+     "approved": "2026-11-30",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   },
@@ -1311,7 +1751,12 @@
       0.38,
       3.95
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "legal",
@@ -1324,7 +1769,12 @@
       0.37,
       3.86
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "legal",
@@ -1337,7 +1787,12 @@
       0.37,
       8.05
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1350,7 +1805,12 @@
       0.37,
       3.81
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1363,7 +1823,12 @@
       0.37,
       4.76
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1376,7 +1841,12 @@
       0.38,
       5.06
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1389,7 +1859,12 @@
       0.35,
       3.76
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1403,7 +1878,12 @@
       0.38,
       4.89
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1417,7 +1897,12 @@
       0.38,
       3.62
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1431,7 +1916,12 @@
       0.38,
       3.71
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1445,7 +1935,12 @@
       0.38,
       3.68
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1459,7 +1954,12 @@
       0.38,
       3.74
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1473,7 +1973,12 @@
       0.38,
       3.68
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1487,7 +1992,12 @@
       0.38,
       3.65
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1501,7 +2011,12 @@
       0.38,
       3.45
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1515,7 +2030,12 @@
       0.38,
       3.71
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1529,7 +2049,12 @@
       0.38,
       3.59
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1543,7 +2068,12 @@
       0.38,
       3.73
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1557,7 +2087,12 @@
       0.38,
       3.72
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1571,7 +2106,12 @@
       0.38,
       3.77
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1585,7 +2125,12 @@
       0.37,
       3.71
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1599,7 +2144,12 @@
       0.38,
       3.96
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1613,7 +2163,12 @@
       0.38,
       3.63
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1627,7 +2182,12 @@
       0.38,
       3.7
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1641,7 +2201,12 @@
       0.38,
       3.62
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1655,7 +2220,12 @@
       0.38,
       3.84
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1669,7 +2239,12 @@
       0.38,
       3.76
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1683,7 +2258,12 @@
       0.38,
       3.82
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1697,7 +2277,12 @@
       0.38,
       5.31
      ],
-     "approved": "2026-12-01"
+     "approved": "2026-12-01",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   },
@@ -1723,7 +2308,12 @@
       0.39,
       3.42
      ],
-     "approved": "2026-12-02"
+     "approved": "2026-12-02",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "legal",
@@ -1736,7 +2326,12 @@
       0.43,
       4.7
      ],
-     "approved": "2026-12-02"
+     "approved": "2026-12-02",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "legal",
@@ -1749,7 +2344,12 @@
       0.42,
       5.52
      ],
-     "approved": "2026-12-02"
+     "approved": "2026-12-02",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1762,7 +2362,12 @@
       0.4,
       3.48
      ],
-     "approved": "2026-12-02"
+     "approved": "2026-12-02",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1775,7 +2380,12 @@
       0.39,
       3.66
      ],
-     "approved": "2026-12-02"
+     "approved": "2026-12-02",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1788,7 +2398,12 @@
       0.4,
       4.18
      ],
-     "approved": "2026-12-02"
+     "approved": "2026-12-02",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1801,7 +2416,12 @@
       0.4,
       3.45
      ],
-     "approved": "2026-12-02"
+     "approved": "2026-12-02",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1814,7 +2434,12 @@
       0.42,
       5.27
      ],
-     "approved": "2026-12-02"
+     "approved": "2026-12-02",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     },
     {
      "kind": "sweeper",
@@ -1827,7 +2452,12 @@
       0.41,
       4.46
      ],
-     "approved": "2026-12-02"
+     "approved": "2026-12-02",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
     }
    ]
   }

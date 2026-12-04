@@ -2,7 +2,8 @@
 """Voice audition: every English Kokoro voice reads every station's lines.
 
 Kokoro is an open text-to-speech model (Apache-2.0, 82M parameters). Its weights and voices come from
-Hugging Face, so this runs in a GitHub Action (.github/workflows/voices.yml), not in the page.
+Hugging Face, at the commit tools/voices/model.py pins (audit D2), so this runs in a GitHub Action
+(.github/workflows/voices.yml), not in the page.
 
 For each voice it renders, one after another with a pause between them:
   - the lineup line, the same for every voice, for comparing voices with each other
@@ -104,7 +105,8 @@ def grades():
     """Kokoro's own notes on each voice (VOICES.md on Hugging Face): traits and overall grade."""
     try:
         from huggingface_hub import hf_hub_download
-        md = open(hf_hub_download('hexgrad/Kokoro-82M', 'VOICES.md'), encoding='utf-8').read()
+        from model import MODEL_REPO, MODEL_REVISION
+        md = open(hf_hub_download(MODEL_REPO, 'VOICES.md', revision=MODEL_REVISION), encoding='utf-8').read()
     except Exception as e:  # noqa: BLE001
         log(f'VOICES.md not read: {e}')
         return {}
@@ -133,7 +135,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     import numpy as np
     import soundfile as sf
-    from kokoro import KPipeline
+    from model import Kokoro
 
     if a.lines:
         d = json.load(open(os.path.join(ROOT, a.lines), encoding='utf-8'))
@@ -154,26 +156,26 @@ def main():
     for L in lines[:3]:
         log(f"  {L['id']}: {spoken(L['text'])}")
 
-    pipes, phon, manifest = {}, {}, {'stations': st, 'lines': lines, 'voices': [], 'gap': GAP, 'speed': a.speed, 'quindar': a.quindar, 'levelled': bool(a.lines)}
+    kokoro = Kokoro()  # the model at the commit tools/voices/model.py pins (audit D2)
+    phon, manifest = {}, {'stations': st, 'lines': lines, 'voices': [], 'gap': GAP, 'speed': a.speed, 'quindar': a.quindar, 'levelled': bool(a.lines), 'made': kokoro.made}
     t0 = time.time()
     for v in voices:
         try:
-            render(v, lines, pipes, phon, manifest, notes, a, KPipeline, np, sf)
+            render(v, lines, kokoro, phon, manifest, notes, a, np, sf)
         except Exception as e:  # noqa: BLE001 - a voice Kokoro doesn't have: say so and go on
             log(f'{v}: not rendered: {e}')
     finish(a, i, manifest, phon, t0)
 
 
-def render(v, lines, pipes, phon, manifest, notes, a, KPipeline, np, sf):
-    """One voice: every line, one after another with a pause between, to one MP3."""
+def render(v, lines, kokoro, phon, manifest, notes, a, np, sf):
+    """One voice: every line, one after another with a pause between, to one MP3. A voice the model doesn't have
+    stops here, when its file is asked for."""
     lang = v[0]
-    if lang not in pipes:
-        pipes[lang] = KPipeline(lang_code=lang, repo_id='hexgrad/Kokoro-82M')
-    pipe, chunks, segs, t, tv = pipes[lang], [], [], 0.0, time.time()
+    pipe, voice, chunks, segs, t, tv = kokoro.pipeline(lang), kokoro.voice(v), [], [], 0.0, time.time()
     voices = []
     for L in lines:
         parts, ps = [], []
-        for r in pipe(spoken(L['text']), voice=v, speed=a.speed):
+        for r in pipe(spoken(L['text']), voice=voice, speed=a.speed):
             if r.audio is not None:
                 parts.append(r.audio.detach().cpu().numpy() if hasattr(r.audio, 'detach') else np.asarray(r.audio))
             ps.append(r.phonemes)

@@ -1,7 +1,8 @@
 # Records each station's announcements (tools/voices/scripts.txt) in its chosen Kokoro voice, one MP3 per
 # line levelled to the programs' loudness, and puts them on the voice-package branch, which holds nothing
 # but the latest recording (each run replaces it), for the review page and, once approved, the site. The recording
-# holds a token that can only read, with its packages pinned by hash (requirements/voices.txt); the last job
+# holds a token that can only read, with its packages pinned by hash (requirements/voices.txt) and the model at the
+# commit tools/voices/model.py pins, which each new take records (audit D2); the last job
 # (save-results.yml) replaces the branch.
 name: Voice package
 

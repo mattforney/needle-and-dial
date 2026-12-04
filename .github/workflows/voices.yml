@@ -1,7 +1,7 @@
 # Voice audition: every English Kokoro voice reads every station's legal ID and a program introduction
 # (tools/voices/audition.py), or, given a file of a new station's draft lines, those. Kokoro's weights
-# come from Hugging Face, which a runner can reach, and its packages from requirements/voices.txt, each pinned by
-# hash. Four jobs share the voices and a fifth gathers their MP3s, manifests and phonemes, all with a token that
+# come from Hugging Face, which a runner can reach, at the commit tools/voices/model.py pins (audit D2), and its
+# packages from requirements/voices.txt, each pinned by hash. Four jobs share the voices and a fifth gathers their MP3s, manifests and phonemes, all with a token that
 # can only read; the last (save-results.yml) puts the gathering on the voice-audition branch, which holds nothing
 # but the latest render (each run replaces it), for the audition page to be built from.
 name: Voice audition

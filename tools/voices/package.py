@@ -4,7 +4,8 @@
 One MP3 per line, levelled to the programs' loudness (-20 LUFS, peaks under -2 dBTP) so an ID sits at
 the same level as what's around it, and a manifest with each line's text, kind, file and length, and where
 its voice starts and ends (the page fits a line to its station break by where the voice ends). Runs in
-a GitHub Action (.github/workflows/voice-package.yml), which can reach Kokoro's weights on Hugging Face.
+a GitHub Action (.github/workflows/voice-package.yml), which can reach Kokoro's weights on Hugging Face: at the
+commit tools/voices/model.py pins (audit D2), and each new take records what made it.
 
 Approved takes (audio/announcements, with the text each was recorded from) are reused while a line's
 station, voice and text are unchanged: Kokoro adds a little noise to every take, so a line recorded again
@@ -143,7 +144,7 @@ def main():
     import numpy as np
     import soundfile as sf
     import torch
-    from kokoro import KPipeline
+    from model import Kokoro
     try:
         approved = json.load(open(os.path.join(APPROVED, 'manifest.json'), encoding='utf-8'))
         # only approved takes, and only while the line would still be read the same way: its text, and
@@ -152,14 +153,12 @@ def main():
     except FileNotFoundError:
         takes = {}
     only = set(filter(None, a.only.split(',')))
-    pipes, manifest, t0 = {}, {'city': city, 'lufs': LUFS, 'speed': a.speed, 'stations': []}, time.time()
+    kokoro, manifest, t0 = None, {'city': city, 'lufs': LUFS, 'speed': a.speed, 'stations': []}, time.time()
     for b in blocks:
         S, v = b['station'], b['voice']
         if only and S['key'] not in only:
             continue
         lang = v[0]
-        if lang not in pipes:
-            pipes[lang] = KPipeline(lang_code=lang, repo_id='hexgrad/Kokoro-82M')
         os.makedirs(os.path.join(a.out, S['key']), exist_ok=True)
         clips = []
         for L in b['lines']:
@@ -168,12 +167,14 @@ def main():
             if kept and a.speed == 1.0:
                 rel = f"{S['key']}/{L['id']}.mp3"
                 shutil.copy2(os.path.join(APPROVED, kept['file']), os.path.join(a.out, rel))
-                clips.append({**L, 'file': rel, 'seconds': kept['seconds'], 'voice': voiced(os.path.join(a.out, rel)), 'take': 'approved'})
+                clips.append({**L, 'file': rel, 'seconds': kept['seconds'], 'voice': voiced(os.path.join(a.out, rel)), 'take': 'approved', **({'made': kept['made']} if kept.get('made') else {})})
                 log(f"  {S['call']} {L['id']}: the approved take")
                 continue
             torch.manual_seed(zlib.crc32(f"{v}|{L['text']}".encode()))
+            if kokoro is None:  # the model, once a line needs recording (all approved: none needed)
+                kokoro = Kokoro()
             parts, ps = [], []
-            for r in pipes[lang](L['spoken'], voice=v, speed=a.speed):
+            for r in kokoro.pipeline(lang)(L['spoken'], voice=kokoro.voice(v), speed=a.speed):
                 if r.audio is not None:
                     parts.append(r.audio.detach().cpu().numpy() if hasattr(r.audio, 'detach') else np.asarray(r.audio))
                 ps.append(r.phonemes)
@@ -183,7 +184,7 @@ def main():
             sf.write(wav, audio, SR)
             raw = level(wav, os.path.join(a.out, rel))
             os.remove(wav)
-            clips.append({**L, 'file': rel, 'seconds': round(len(audio) / SR, 2), 'voice': voiced(os.path.join(a.out, rel)), 'raw_lufs': round(raw, 1), 'phonemes': ' '.join(ps), 'take': 'new'})
+            clips.append({**L, 'file': rel, 'seconds': round(len(audio) / SR, 2), 'voice': voiced(os.path.join(a.out, rel)), 'raw_lufs': round(raw, 1), 'phonemes': ' '.join(ps), 'take': 'new', 'made': kokoro.made})
             log(f"  {S['call']} {L['id']}: {len(audio) / SR:.1f} s, {raw:.1f} LUFS before levelling · {' '.join(ps)}")
         manifest['stations'].append({'key': S['key'], 'call': S['call'], 'name': S['name'], 'band': S['band'], 'f': S['f'], 'fmt': S['fmt'], 'voice': v, 'freq': b['freq'], 'city': b['city'], 'clips': clips})
     with open(os.path.join(a.out, 'manifest.json'), 'w', encoding='utf-8') as f:
