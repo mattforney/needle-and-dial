@@ -815,10 +815,11 @@ const SCH_LV = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_LV)) : nu
 // point, ahead of the schedule; one whose file ends in the gap waits in silence, not the interval signal;
 // one that loads slower than the gap starts late from its skip point without jumping into it, finishes
 // past its slot, and the next one, loading quickly, is on time again.
-// In WebKit on GitHub's Mac runner a recording plays 5 to 8% slower than the page's clock, so over 20 s of sound it
-// falls a second or more behind, and the file that should end in the 2 s gap sometimes ran past it (4 Dec 2026). There
-// each 78 is cut to 10 s, which keeps that drift well inside the gap (to about 12% slow); the check is the same.
-const GAP_SOUND = ENGINE === 'webkit' ? 10 : 20;
+// In WebKit on GitHub's Mac runner a recording plays 5 to 9% slower than the page's clock, and on a busy runner takes up
+// to half a second to start, so over 20 s of sound the file that should end in the 2 s gap sometimes ran past it, and
+// over 10 s it still did once (4 Dec 2026). There each 78 is cut to 6 s, which keeps the file inside the gap to about
+// 15% slow with that start; the check is the same.
+const GAP_SOUND = ENGINE === 'webkit' ? 6 : 20;
 const INLINE_GAP = snapshotted ? thisWeek({ gap: 2 }) : null;
 if (snapshotted) {
   const g78 = api.parseCatalog(INLINE_GAP[0].catalog).g78, LV = {};
