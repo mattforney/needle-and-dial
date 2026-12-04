@@ -3,7 +3,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
 
-exec(open('stations.py', encoding='utf-8').read())
+from stations import STATIONS
 raw = json.load(open('ia_audio_survey_raw.json', encoding='utf-8'))
 rdj = json.load(open('readiness_raw.json', encoding='utf-8'))
 ex = json.load(open('extras.json', encoding='utf-8'))

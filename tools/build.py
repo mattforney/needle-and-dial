@@ -21,6 +21,7 @@ new week's snapshot; see tools/snapshot.py).
 """
 import datetime
 import hashlib
+from itertools import pairwise
 import json
 import os
 import re
@@ -185,7 +186,7 @@ def crates_out(weeks):
 
 def inline_for(weeks):
     weeks = crates_out(airing_only(weeks))
-    slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': {k: v for k, v in b['catalog'].items() if a['catalog'].get(k) != v}}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in zip(weeks, weeks[1:])]
+    slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': {k: v for k, v in b['catalog'].items() if a['catalog'].get(k) != v}}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in pairwise(weeks)]
     return script_json(slim)
 
 

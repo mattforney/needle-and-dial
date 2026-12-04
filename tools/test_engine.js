@@ -4,7 +4,7 @@ const fs = require('fs');
 const api = require('../src/engine.js');
 const html = fs.readFileSync(__dirname + '/../dist/index.html', 'utf8');
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));
-const { WEEK, EPOCH, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN } = api;
+const { WEEK, EPOCH, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL } = api;
 const P = parseCatalog(CAT);
 // A station whose records this catalog doesn't carry (the Jukebox, before its first week) is off the dial, as on the page.
 for (let i = STATIONS.length - 1; i >= 0; i--) if ((STATIONS[i].songs || STATIONS[i].pool) && !onAir(STATIONS[i], P)) STATIONS.splice(i, 1);
@@ -27,7 +27,7 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
   const tpl = fs.readFileSync(__dirname + '/../src/index.template.html', 'utf8'), opens = (h) => (h.match(/<script\b/gi) || []).length;
   if (opens(html) !== opens(tpl)) bad(`the page has ${opens(html)} script elements; the template, ${opens(tpl)}`);
   for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script/gi)) {
-    const what = (/id="([^"]+)"/.exec(attrs) || [, 'the page script'])[1];
+    const what = (/id="([^"]+)"/.exec(attrs) || [])[1] || 'the page script';
     if (/<!--|<script/i.test(body)) bad(`${what}: holds <!-- or <script`);
     if (/application\/json/.test(attrs) && body.includes('<')) bad(`${what}: a '<' in its data (python3 tools/build.py writes each as \\u003c)`);
   }
@@ -177,7 +177,7 @@ for (const S of STATIONS) { const w1 = buildStation(S, 1, P); const same = w1.le
 // scheduler API at a few instants
 const SCH = makeScheduler(P);
 const now = Date.UTC(2026, 10, 25, 5, 40) / 1000;
-for (const S of STATIONS) { const c = SCH.at(S, now); const up = SCH.upcoming(S, now, 3); const cur = SCH.current(S, now); if (!(c.off >= 0 && c.off < c.seg.d)) bad(S.key + ' bad offset'); if (up.length !== 3 || up.some((u, i) => i && u.at <= up[i - 1].at)) bad(S.key + ' upcoming not increasing'); console.log(`${S.call}: now=[${c.seg.k}] ${c.seg.t || ''} (+${Math.round(c.off)}s/${Math.round(c.seg.d)}s); next ${up.map(u => new Date(u.at * 1000).toISOString().slice(11, 16) + 'Z ' + (u.seg.t || '')).join(' | ')}`); }
+for (const S of STATIONS) { const c = SCH.at(S, now); const up = SCH.upcoming(S, now, 3); const cur = SCH.current(S, now); if (!(c.off >= 0 && c.off < c.seg.d)) bad(S.key + ' bad offset'); if (!(cur.at <= now && cur.seg === c.seg)) bad(S.key + ' current() is not what is on now'); if (up.length !== 3 || up.some((u, i) => i && u.at <= up[i - 1].at)) bad(S.key + ' upcoming not increasing'); console.log(`${S.call}: now=[${c.seg.k}] ${c.seg.t || ''} (+${Math.round(c.off)}s/${Math.round(c.seg.d)}s); next ${up.map(u => new Date(u.at * 1000).toISOString().slice(11, 16) + 'Z ' + (u.seg.t || '')).join(' | ')}`); }
 // between(): every start in a stretch, in order, across a week boundary, each with its program's end.
 for (const S of STATIONS) {
   const from = EPOCH + WEEK - 3 * 3600, to = EPOCH + WEEK + 3 * 3600, list = SCH.between(S, from, to);
@@ -265,7 +265,7 @@ for (const n of snaps) {
   const lvPath = __dirname + '/../catalog/levels.json';
   if (fs.existsSync(lvPath)) {
     const T = JSON.parse(fs.readFileSync(lvPath, 'utf8')), PL = applyLevels(parseCatalog(CAT), T.items);
-    let n = 0, cut = 0;
+    let n = 0;
     const before = (S, w, Px) => (S.type === 'feed' && w ? buildStation(S, w - 1, Px) : null);
     for (const S of STATIONS) for (const w of [0, 1, 2]) { const segs = buildStation(S, w, PL); audit(`levels ${S.key} week ${w}`, S, segs); clockAudit(`levels ${S.key} week ${w}`, S, segs, undefined, ID, before(S, w, PL)); }
     // and with the load gap, as weeks from 30 Nov have it
@@ -290,7 +290,7 @@ for (const n of snaps) {
       dev.sort((x, y) => x - y);
       console.log(`KAPO dead air, four weeks with levels: ${jumps} stretches over ${api.CLOSE_MIN} s closed up (${Math.round(saved / 60)} min the listener doesn't sit through); ${tapeIDs} IDs inside tapes, ${inQuiet} of them in dead air, a median ${Math.round(dev[dev.length >> 1] || 0)} s from the hour (at most ${Math.round(dev[dev.length - 1] || 0)} s)`);
     }
-    const vis = new Set(), seen = new Set(); const walk = (o) => { if (!o || typeof o !== 'object' || vis.has(o)) return; vis.add(o); if (Array.isArray(o)) return o.forEach(walk); if (o.f && o.skip !== undefined && !seen.has(o.id + '/' + o.f)) { seen.add(o.id + '/' + o.f); n++; cut += o.skip; } for (const k of ['eps', 'items']) if (o[k]) walk(o[k]); };
+    const vis = new Set(), seen = new Set(); const walk = (o) => { if (!o || typeof o !== 'object' || vis.has(o)) return; vis.add(o); if (Array.isArray(o)) return o.forEach(walk); if (o.f && o.skip !== undefined && !seen.has(o.id + '/' + o.f)) { seen.add(o.id + '/' + o.f); n++; } for (const k of ['eps', 'items']) if (o[k]) walk(o[k]); };
     Object.values(PL).forEach(walk);
     console.log(`levels: ${T.files} files in catalog/levels.json, ${n} in this catalog; every station audits clean over weeks 0–2`);
   }

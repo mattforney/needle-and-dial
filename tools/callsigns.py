@@ -104,7 +104,7 @@ def src_cdbs(calls):
             if len(v) < len(FAC):
                 continue
             rows += 1
-            r = dict(zip(FAC, (x.strip() for x in v)))
+            r = dict(zip(FAC, (x.strip() for x in v), strict=False))  # a row may run on past the fields named (shorter ones are skipped)
             m = re.match(r'(\d\d)/(\d\d)/(\d{4})', r['last_change_date']) or re.match(r'(\d{4})-(\d\d)-(\d\d)', r['last_change_date'])
             if m:
                 d = '-'.join(m.groups()) if len(m.group(1)) == 4 else f'{m.group(3)}-{m.group(1)}-{m.group(2)}'
@@ -141,7 +141,7 @@ def src_query(calls):
     if not host:
         return None
     for c in calls:
-        for band, tool in QUERY.items():
+        for tool in QUERY.values():
             try:
                 body = fetch(f'{host}/fcc-bin/{tool}?call={c}&list=4', timeout=60).decode('latin-1')
                 ok += 1

@@ -44,7 +44,7 @@ block = lambda name: page.split(f'<script id="{name}" type="application/json">')
 check(json.loads(block('catalog')) == catalog, 'the catalog does not read back from the page as it went in')
 check(json.loads(block('announcements'))['gramophone']['id'][1]['text'] == NASTY[1], 'the announcements do not read back')
 check(json.loads(page.split('const PREVIEW = ')[1].split('; // the preview')[0]) == note, 'the preview note does not read back')
-check("const BUILD = 'abc1234 2026-12-03 20:00Z';" in page and "QS.get('debug') === '1' || (false && " in page, 'the build and debug values are not where the template has them')
+check("const BUILD = 'abc1234 2026-12-03 20:00Z';" in page and 'const DEBUG_PAGE = false;' in page, 'the build and debug values are not where the template has them')
 check(not re.search(r'__[A-Z]+__', page.replace('reads __DEBUG__ __PREVIEW__ __BUILD__', '')), 'a placeholder left in the page')
 # fill_page wants every placeholder, each once in the template
 for wrong in (dict(values, __EXTRA__='x'), {k: v for k, v in values.items() if k != '__RIGHTS__'}):

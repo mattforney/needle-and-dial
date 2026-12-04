@@ -23,9 +23,10 @@ from audition import SR, log, spoken, stations  # noqa: E402
 
 LUFS, PEAK = -20.0, -2.0
 PAD = 0.15  # seconds of silence kept before and after each recording
+SCRIPTS = os.path.join(HERE, 'scripts.txt')
 
 
-def read_scripts(path=os.path.join(HERE, 'scripts.txt')):
+def read_scripts(path=SCRIPTS):
     """Blocks of lines per station, checked against the rules at the top of scripts.txt: a known station
     and voice; every line giving the station's name and frequency; every legal ID also giving the call
     letters followed straight away by the city of license."""

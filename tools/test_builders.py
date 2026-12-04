@@ -88,7 +88,7 @@ print(f'airchecks.parse: {len(cases)} names')
 # 3. 6925's rules, in its catalog.
 cat = json.loads((ROOT / 'catalog' / 'numbers.json').read_text(encoding='utf-8'))
 shows = [(p['g'], p['i'], *e.split('|')[:4]) for p in cat['p'] + cat.get('h', []) for e in p['e']]
-for g, i, f, secs, st, line in shows:
+for _g, i, f, _secs, st, line in shows:
     m = re.search(r'(?<![\d.])(\d+(?:\.\d+)?) kHz', line)
     if m:
         check(2300 <= float(m.group(1)) <= 30000, f'6925: {i}/{f} was heard on {m.group(1)} kHz, off shortwave')
@@ -156,7 +156,7 @@ print(f'6925: {len(names)} station names, {sum(len(v) for v in table["names"].va
 # 5. No show twice (3 Dec): one tape in two collections, a cleaned copy beside its original, or two listeners'
 # recordings of one broadcast (research/numbers/airchecks.same_show).
 buckets = {}
-for g, i, f, secs, st, line in shows:
+for _g, i, f, secs, st, line in shows:
     e = (i, '|'.join([f, secs, st, line]))
     buckets.setdefault(('station', st), []).append(e)  # the same station
     buckets.setdefault(('file', re.sub(r'[^a-z0-9]', '', re.sub(r'(?:[_ -]?cleaned|_64kb|\.mp3)+$', '', f.lower()))), []).append(e)  # one file

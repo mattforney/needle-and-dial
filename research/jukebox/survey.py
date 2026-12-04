@@ -80,7 +80,7 @@ def main():
         y = str(it.get('year') or (str(it.get('date') or '')[:4]) or '?')
         by_year.setdefault(y, []).append(it)
     pick = {}
-    for y, xs in sorted(by_year.items()):
+    for _year, xs in sorted(by_year.items()):
         for it in rnd.sample(xs, min(25, len(xs))): pick[it['identifier']] = it
     for it in sorted(items, key=lambda x: -(x.get('downloads') or 0))[:60]: pick[it['identifier']] = it
     sample = []

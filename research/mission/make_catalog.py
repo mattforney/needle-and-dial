@@ -143,7 +143,8 @@ shorts = [
 # says a tape holds before all of that.
 sys.path.insert(0, HERE)
 import timelines as TL
-hms = lambda s: (-1 if s.startswith('-') else 1) * sum(int(x) * k for x, k in zip(s.strip('-').split(':'), (3600, 60, 1)))
+# h:mm or h:mm:ss: zip stops at the shorter, so an h:mm takes hours and minutes
+hms = lambda s: (-1 if s.startswith('-') else 1) * sum(int(x) * k for x, k in zip(s.strip('-').split(':'), (3600, 60, 1), strict=False))
 clock = lambda mission, real: real + sum(add for at, add in TL.CLOCK.get(mission, []) if real >= hms(at))
 NOTES = {'400-AAA.mp3': 'President Nixon calls the crew'}  # Apollo 12: "Mission Commentary through President Nixon's Phone Call"
 KEEP = ('Snoopy', 'Spider', 'Schweickart', 'Scott', 'Casper', 'Mattingly', 'Worden', 'Evans', 'Intrepid', 'Falcon', 'Orion', 'Challenger',

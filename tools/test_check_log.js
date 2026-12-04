@@ -160,7 +160,7 @@ const timed = (from, lag = 0.1, beat = lag) => (ev) => {
 // Buffering mid-record, timed by newer builds.
 {
   const r = check(synth({ edit: (ev) => { const c = changeAt(ev, 5); ev.push({ t: c.t + 60, msg: 'buffering', bg: true }, { t: c.t + 72.5, msg: 'back after 12.5 s of buffering', bg: true }); } }));
-  expect('long buffering: fails', !r.ok && /buffered for 12\.5 s/.test(r.report) && /Buffering        1 time mid-program, longest 12\.5 s/.test(r.report), r);
+  expect('long buffering: fails', !r.ok && /buffered for 12\.5 s/.test(r.report) && /Buffering {8}1 time mid-program, longest 12\.5 s/.test(r.report), r);
   const q = check(synth({ edit: (ev) => { const c = changeAt(ev, 5); ev.push({ t: c.t + 60, msg: 'buffering', bg: true }, { t: c.t + 63, msg: 'back after 3.0 s of buffering', bg: true }); } }));
   expect('short buffering: passes', q.ok && /longest 3\.0 s/.test(q.report), q);
 }
@@ -188,7 +188,7 @@ const timed = (from, lag = 0.1, beat = lag) => (ev) => {
 {
   const blip = (secs, also = []) => synth({ edit: (ev) => { const c = changeAt(ev, 20); ev.forEach((e) => { if (e.t > c.t + 30 && e.t < c.t + 30 + secs) e.bg = false; }); ev.push({ t: c.t + 30, msg: 'page visible', bg: false }, ...also.map((m, k) => ({ t: c.t + 30.5 + k * 0.1, msg: m, bg: false })), { t: c.t + 30 + secs, msg: 'page hidden', bg: true }); } });
   const r = check(blip(9.5));
-  expect('short wake: passes and is listed', r.ok && /Screen woke      1 time: \d\d:\d\d:\d\d for 9\.5 s; longest stretch without a wake 1 h/.test(r.report), r);
+  expect('short wake: passes and is listed', r.ok && /Screen woke {6}1 time: \d\d:\d\d:\d\d for 9\.5 s; longest stretch without a wake 1 h/.test(r.report), r);
   const q = check(blip(300));
   expect('long wake: ends the run', !q.ok && /short of 2 h/.test(q.report), q);
   const w = check(blip(9.5, ['page loaded · build 44a2955 2026-11-26 08:05Z · x', 'power on']));
@@ -212,13 +212,13 @@ const timed = (from, lag = 0.1, beat = lag) => (ev) => {
 // build 69944f1: a sweeper readied and played with the chime; and the same with its recordings not found.
 {
   const r = check(fs.readFileSync(path.join(__dirname, 'fixtures', 'chrome-break.log'), 'utf8'));
-  expect('break log: played with the chime', r.breaks && r.breaks.ok && /Station breaks   1 \(1 sweeper; none while locked\): 1 the recording and the chime$/m.test(r.report) && /Station breaks: PASS/.test(r.report), r);
+  expect('break log: played with the chime', r.breaks && r.breaks.ok && /Station breaks {3}1 \(1 sweeper; none while locked\): 1 the recording and the chime$/m.test(r.report) && /Station breaks: PASS/.test(r.report), r);
   // Mission Control frames its voice with the Quindar tones instead of a chime: the same break, played whole.
   const qd = check(fs.readFileSync(path.join(__dirname, 'fixtures', 'chrome-break.log'), 'utf8').replace('sweeper-5 and the chime', 'sweeper-5 between the Quindar tones'));
   expect('break log: between the Quindar tones', qd.breaks && qd.breaks.ok && /: 1 the recording and the chime$/m.test(qd.report), qd);
   const f = check(fs.readFileSync(path.join(__dirname, 'fixtures', 'chrome-break-fails.log'), 'utf8'));
-  expect('break log: a recording that won’t load', f.breaks && !f.breaks.ok && /1 the chime instead of a recording that wouldn’t load/.test(f.report) && /Not readied      WGPN sweeper-5: HTTP 404 \(12:54:15\); WGPN sweeper-1: HTTP 404 \(12:54:42\)/.test(f.report), f);
-  expect('break log: what failed', /Station breaks: FAIL\n  - 12:54:42 WGPN sweeper-5 wouldn't load, so the chime played instead\n  - WGPN sweeper-5 couldn't be readied for its break: HTTP 404/.test(f.report), f);
+  expect('break log: a recording that won’t load', f.breaks && !f.breaks.ok && /1 the chime instead of a recording that wouldn’t load/.test(f.report) && /Not readied {6}WGPN sweeper-5: HTTP 404 \(12:54:15\); WGPN sweeper-1: HTTP 404 \(12:54:42\)/.test(f.report), f);
+  expect('break log: what failed', /Station breaks: FAIL\n {2}- 12:54:42 WGPN sweeper-5 wouldn't load, so the chime played instead\n {2}- WGPN sweeper-5 couldn't be readied for its break: HTTP 404/.test(f.report), f);
 }
 // Made up: breaks 10 s before some of the records, while locked.
 const brk = (k, how, kind = 'imaging', off = 0, also = []) => (ev) => {
@@ -231,7 +231,7 @@ const fine = [brk(2, 'legal-1 and the chime', 'id'), brk(4, 'sweeper-1 and the c
 {
   const r = check(synth({ edit: breaks(...fine) }));
   expect('breaks: clean', r.ok && r.breaks && r.breaks.ok && r.breaks.count === 5 && /Station breaks: PASS/.test(r.report), r);
-  expect('breaks: what played', /Station breaks   5 \(2 legal IDs, 3 sweepers; all while locked\): 3 the recording and the chime, 2 the recording alone \(no room for the chime\)$/m.test(r.report), r);
+  expect('breaks: what played', /Station breaks {3}5 \(2 legal IDs, 3 sweepers; all while locked\): 3 the recording and the chime, 2 the recording alone \(no room for the chime\)$/m.test(r.report), r);
 }
 {
   const r = check(synth({ edit: breaks(...fine, brk(12, 'sweeper-4, straight from its file', 'imaging', 0, [[6.2, '→ silence to the end of the break'], [6.21, 'playing silence']])) }));
@@ -239,20 +239,20 @@ const fine = [brk(2, 'legal-1 and the chime', 'id'), brk(4, 'sweeper-1 and the c
 }
 {
   const r = check(synth({ edit: breaks(...fine, brk(12, 'sweeper-4, straight from its file', 'imaging', 0, [[-90, "couldn't ready WGPN sweeper-4 for its break: EncodingError: Unable to decode audio data"], [0.02, 'load error 4: MEDIA_ELEMENT_ERROR: Format error (imaging)'], [0.025, '→ WGPN imaging: the chime instead']])) }));
-  expect('breaks: readying failed, then the chime instead', !r.breaks.ok && /Not readied      WGPN sweeper-4: EncodingError: Unable to decode audio data/.test(r.report) && /sweeper-4 wouldn't load, so the chime played instead/.test(r.report) && /WGPN sweeper-4 couldn't be readied for its break: EncodingError/.test(r.report), r);
+  expect('breaks: readying failed, then the chime instead', !r.breaks.ok && /Not readied {6}WGPN sweeper-4: EncodingError: Unable to decode audio data/.test(r.report) && /sweeper-4 wouldn't load, so the chime played instead/.test(r.report) && /WGPN sweeper-4 couldn't be readied for its break: EncodingError/.test(r.report), r);
 }
 {
   const tuneIn = (ev) => { const c = changeAt(ev, 12); ev.push({ t: c.t - 12, msg: 'tuned to WGPN 1340 AM', bg: true }); };
   const r = check(synth({ edit: breaks(...fine, tuneIn, brk(12, 'sweeper-4, straight from its file', 'imaging', 4)) }));
-  expect('breaks: just after a tune-in, from its file is fine', r.breaks.ok && /Joined           1 break already under way at a tune-in/.test(r.report), r);
+  expect('breaks: just after a tune-in, from its file is fine', r.breaks.ok && /Joined {11}1 break already under way at a tune-in/.test(r.report), r);
 }
 {
   const r = check(synth({ edit: breaks(...fine, brk(12, 'sweeper-4 and the chime', 'imaging', 2, [[-1.5, 'letting it finish: 1.8 s to go, past its slot']]), brk(14, 'no recording fits, the chime', 'imaging', 4, [[-3.5, 'letting it finish: 3.9 s to go, past its slot']])) }));
-  expect('breaks: late starts are listed, not failed', r.breaks.ok && /Started late     2 breaks after a record that ran long, up to 4 s into their slot; 1 with too little left for any recording/.test(r.report) && /1 the chime alone/.test(r.report), r);
+  expect('breaks: late starts are listed, not failed', r.breaks.ok && /Started late {5}2 breaks after a record that ran long, up to 4 s into their slot; 1 with too little left for any recording/.test(r.report) && /1 the chime alone/.test(r.report), r);
 }
 {
   const r = check(synth({ edit: breaks(brk(2, 'jingle-1', 'id'), brk(4, 'sweeper-1 and the chime'), brk(6, 'jingle-2, straight from its file', 'id')) }));
-  expect('breaks: jingles', !r.breaks.ok && /Station breaks   3 \(2 legal IDs, 1 sweeper; all while locked\): 1 a jingle, 1 the recording and the chime, 1 the recording straight from its file$/m.test(r.report) && /WGPN jingle-2 wasn't ready in time/.test(r.report), r);
+  expect('breaks: jingles', !r.breaks.ok && /Station breaks {3}3 \(2 legal IDs, 1 sweeper; all while locked\): 1 a jingle, 1 the recording and the chime, 1 the recording straight from its file$/m.test(r.report) && /WGPN jingle-2 wasn't ready in time/.test(r.report), r);
 }
 {
   const r = check(synth({ edit: breaks(brk(4, 'the chime', 'id')) }));

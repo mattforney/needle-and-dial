@@ -9,11 +9,9 @@ tape log's; end where the next tape starts. AT sets a tape's times by hand where
 
 Writes tapes.json: per mission, [file, seconds, start, end, how the times were found]. Run after tapetimes.py.
 """
-import json, math, os, sys
+import json, math, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import timelines as T
 
 hm = lambda s: (-1 if s.startswith('-') else 1) * (int(s.strip('-').split(':')[0]) * 3600 + int(s.split(':')[1]) * 60)
 

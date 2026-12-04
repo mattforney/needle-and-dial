@@ -24,7 +24,7 @@ import timelines as T
 ITEMS = {'Apollo 8': ('Apollo8', 'AS08'), 'Apollo 9': ('Apollo9', None), 'Apollo 10': ('Apollo10', 'AS10'), 'Apollo 11': ('Apollo11Audio', 'AS11'),
          'Apollo 12': ('Apollo12Audio', None), 'Apollo 14': ('Apollo14', 'AS14'), 'Apollo 15': ('Apollo15', 'AS15'),
          'Apollo 16': ('Apollo16', 'AS16'), 'Apollo 17': ('Apollo17', 'AS17')}
-hms = lambda s: sum(int(x) * k for x, k in zip(s.split(':'), (3600, 60, 1)))
+hms = lambda s: sum(int(x) * k for x, k in zip(s.split(':'), (3600, 60, 1), strict=False))  # h:mm or h:mm:ss
 
 def to_clock(mission, real):
     return real + sum(add for at, add in T.CLOCK.get(mission, []) if real >= hms(at))
@@ -116,7 +116,7 @@ def main():
             m = re.search(r'(\d{1,4})\s*[-–]\s*(\d{1,4}|EOM)', t['desc']) or re.search(r'MC-?(\d{1,4})()', t['desc'])
             a, b = (int(m.group(1)), (int(m.group(2)) if m.group(2).isdigit() else None)) if m else (None, None)
             tapes.append({'tape': t['tape'], 'files': t['files'], 'desc': t['desc'], 'log': t['met'], 'mc': [a, b]})
-        for i, x in enumerate(tapes):
+        for x in tapes:
             s = at(mcmap, x['mc'][0]) if x['mc'][0] is not None else (None, None)
             x['start'], x['src'] = s
         for i, x in enumerate(tapes):
