@@ -5,7 +5,7 @@
 // the one kept when it was measured (catalog/measurements.json), or, for a file measured before
 // those were kept, its size (audit S7). It only reports: nothing in the catalog changes.
 //
-//   node tools/archive_check.js [--items id1,id2] [--limit N] [--concurrency 2] [--delay 600]
+//   node tools/archive_check.js [--items id1,id2] [--limit N] [--concurrency 6] [--delay 250] [--budget 50]
 //
 // Needs dist/catalog.json (python3 tools/build.py first) and network access to archive.org.
 // Writes dist/archive-check.json and dist/archive-check.md. Exit code 0 when the check ran,
@@ -14,6 +14,11 @@
 // Per item: one request to the metadata API (does the item exist, is it stream-only, is each
 // file still listed, private, how long, its size and SHA-1). Per file: one HEAD request on the download URL,
 // the one the radio plays, following the Archive's redirect to the server that holds it.
+//
+// Several items at once (--concurrency), but the requests of all of them together start at most one per --delay ms,
+// four a second by default, so the Archive sees the same few a second however many wait on slow replies (audit P3).
+// After --budget minutes no new item starts, so the measuring and drafting after it still fit in the job's 90: what
+// is left is listed as couldn't check, and the report says the check has outgrown one machine.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -77,16 +82,28 @@ function loadMeasured(root = ROOT) {
   return new Map(JSON.parse(fs.readFileSync(p, 'utf8')).files.filter((x) => !x.error).map((x) => [x.id + '/' + x.f, { sha1: x.sha1 || '', bytes: x.bytes || 0 }]));
 }
 
+// One request start at a time, at most one per o.delay ms across every worker (audit P3). hold(ms) keeps them all
+// back, for an Archive that says it is busy (429 or 503) rather than only the worker that heard it: a worker that
+// wakes for its turn looks again, so one that was waiting when the hold came waits it out too.
+function pacer(o) {
+  let next = 0;
+  const turn = async () => { for (;;) { const t = o.now(); if (t >= next) { next = t + o.delay; return; } await o.sleep(next - t); } };
+  turn.hold = (ms) => { next = Math.max(next, o.now() + ms); };
+  return turn;
+}
+
 // GET or HEAD with retries for the Archive's transient failures (timeouts, 429, 5xx).
 // Returns the Response, or { transient: true, why } after the last try.
 async function request(url, method, o) {
-  let why = '', wait = 0;
+  let why = '', wait = 0, busy = false;
   for (let i = 0; i < o.tries; i++) {
-    if (i) await o.sleep(wait || o.backoff[Math.min(i - 1, o.backoff.length - 1)]);
-    wait = 0;
+    if (i) { const ms = wait || o.backoff[Math.min(i - 1, o.backoff.length - 1)]; if (busy && o.turn) o.turn.hold(ms); await o.sleep(ms); }
+    wait = 0; busy = false;
+    if (o.turn) await o.turn();
+    o.requests = (o.requests || 0) + 1;
     try {
       const r = await o.fetch(url, { method, redirect: 'follow', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(o.timeout) });
-      if (r.status === 429 || r.status >= 500) { why = 'HTTP ' + r.status; const ra = +(r.headers.get('retry-after') || 0); if (ra > 0) wait = Math.min(ra, 120) * 1000; continue; }
+      if (r.status === 429 || r.status >= 500) { why = 'HTTP ' + r.status; busy = r.status === 429 || r.status === 503; const ra = +(r.headers.get('retry-after') || 0); if (ra > 0) wait = Math.min(ra, 120) * 1000; continue; }
       return r;
     } catch (e) { why = e && e.name === 'TimeoutError' ? 'timed out' : String((e && e.cause && e.cause.code) || (e && e.message) || e); }
   }
@@ -110,7 +127,6 @@ async function checkItem(id, files, o) {
     const m = byName.get(x.f.normalize('NFC'));
     if (!m) { res(x, 'missing', 'file no longer in the item'); continue; }
     if (String(m.private).toLowerCase() === 'true') { res(x, 'refused', 'file is private'); continue; }
-    await o.sleep(o.delay);
     const h = await request(x.url, 'HEAD', o);
     if (h.transient) { res(x, 'unchecked', 'download: ' + h.why); continue; }
     if (h.status === 403 || h.status === 401) { res(x, 'refused', `download refused (HTTP ${h.status})`); continue; }
@@ -128,14 +144,23 @@ async function checkItem(id, files, o) {
 }
 
 async function checkAll(files, opts = {}) {
-  const o = { fetch: globalThis.fetch, sleep, concurrency: 2, delay: 600, tries: 3, backoff: [5000, 20000], timeout: 30000, ...opts };
+  const o = { fetch: globalThis.fetch, sleep, now: Date.now, concurrency: 6, delay: 250, budget: 50, tries: 3, backoff: [5000, 20000], timeout: 30000, ...opts };
+  o.turn = pacer(o);
+  o.requests = 0;
   const byItem = new Map();
   for (const x of files) { if (!byItem.has(x.id)) byItem.set(x.id, []); byItem.get(x.id).push(x); }
-  const ids = [...byItem.keys()], items = [];
+  // The biggest items first (a Mission Control tape box holds hundreds of files), so none runs on alone at the end.
+  const ids = [...byItem.keys()].sort((p, q) => byItem.get(q).length - byItem.get(p).length), items = [];
+  const t0 = o.now(), stop = t0 + o.budget * 60000;
   let next = 0;
-  const worker = async () => { while (next < ids.length) { const id = ids[next++]; items.push(await checkItem(id, byItem.get(id), o)); if (o.progress) o.progress(items.length, ids.length); await o.sleep(o.delay); } };
+  const worker = async () => { while (next < ids.length && o.now() < stop) { const id = ids[next++]; items.push(await checkItem(id, byItem.get(id), o)); if (o.progress) o.progress(items.length, ids.length); } };
   await Promise.all(Array.from({ length: Math.min(o.concurrency, ids.length) }, worker));
-  return summarize(files, items, o.approvals || {});
+  // Out of time: the items no worker reached are listed as couldn't check, so the run reports what it found instead of
+  // being cut off at the job's limit with nothing (audit P3).
+  const late = ids.slice(next);
+  for (const id of late) items.push({ id, restricted: false, results: byItem.get(id).map((x) => ({ key: x.key, status: 'unchecked', note: 'out of time' })) });
+  const s = summarize(files, items, o.approvals || {});
+  return Object.assign(s, { late: late.reduce((n, id) => n + byItem.get(id).length, 0), requests: o.requests, minutes: (o.now() - t0) / 60000, budget: o.budget });
 }
 
 const PROBLEM = new Set(['gone', 'missing', 'refused', 'failed', 'length', 'changed']);
@@ -199,13 +224,15 @@ function report(s, when = new Date(), run = '') {
   const unchecked = s.results.filter((r) => r.status === 'unchecked');
   if (unchecked.length) out.push('', "### Couldn't check this week", '', 'Archive errors or timeouts, not necessarily broken files. They are checked again next week.', '',
     table(unchecked, ['Station', 'Title', 'File', 'Error'], (r) => [who(r.file), label(r.file), link(r.file), esc(r.note)], 20));
+  if (s.late) out.push('', `**Out of time.** The check starts no new item after ${s.budget} minutes, so the measuring and drafting after it fit in the run, and ${plural(s.late, 'file')} weren't reached: they are among those it couldn't check. The catalog has outgrown one machine at a few requests a second; split the check across machines, as the measuring is (audit P3).`);
   if (!s.problems && !s.unchecked) out.push('', 'Every file is where the catalog expects it.');
-  out.push('', `<sub>Weekly Archive check${run ? ` · [run log](${run})` : ''}</sub>`, `<!-- archive-check:${s.hash} -->`);
+  const pace = s.requests ? ` · ${plural(s.requests, 'request')} in ${plural(Math.max(1, Math.round(s.minutes)), 'minute')}` : '';
+  out.push('', `<sub>Weekly Archive check${pace}${run ? ` · [run log](${run})` : ''}</sub>`, `<!-- archive-check:${s.hash} -->`);
   return out.join('\n');
 }
 
 function args(argv) {
-  const a = { items: '', limit: 0, concurrency: 2, delay: 600 };
+  const a = { items: '', limit: 0, concurrency: 6, delay: 250, budget: 50 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i].replace(/^--/, ''), v = argv[i + 1];
     if (k in a) { a[k] = typeof a[k] === 'number' ? +v : String(v || ''); i++; }
@@ -224,18 +251,18 @@ async function main() {
   try { approvals = JSON.parse(fs.readFileSync(path.join(ROOT, APPROVALS), 'utf8')); } catch (e) {}
   const t0 = Date.now();
   console.log(`Checking ${files.length} files in ${new Set(files.map((x) => x.id)).size} Archive items…`);
-  const s = await checkAll(files, { concurrency: a.concurrency, delay: a.delay, approvals, measured: loadMeasured(), progress: (n, of) => { if (n % 20 === 0 || n === of) console.log(`  ${n}/${of} items`); } });
+  const s = await checkAll(files, { concurrency: a.concurrency, delay: a.delay, budget: a.budget, approvals, measured: loadMeasured(), progress: (n, of) => { if (n % 20 === 0 || n === of) console.log(`  ${n}/${of} items`); } });
   const env = process.env, run = env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : '';
   const md = report(s, new Date(), run);
   fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'dist/archive-check.md'), md + '\n');
   fs.writeFileSync(path.join(ROOT, 'dist/archive-check.json'), JSON.stringify({ ...s, results: s.results.map((r) => ({ status: r.status, note: r.note, id: r.file.id, f: r.file.f, stations: [...r.file.stations], catalog: r.file.catalog, ...(r.sha1 ? { sha1: r.sha1, size: r.size } : {}) })), streamOnly: s.streamOnly.map((x) => ({ id: x.id, approved: x.approved, files: x.files.length })), pending: s.pending.map((x) => x.id) }, null, 1));
   for (const r of s.results) if (r.status !== 'ok') console.log(`  ${r.status.padEnd(9)} ${r.file.id}/${r.file.f}: ${r.note}`);
-  console.log(`Done in ${Math.round((Date.now() - t0) / 1000)} s: ${s.ok} ok, ${s.broken} broken, ${s.lengthChanged} length changed, ${s.contentChanged} changed since measured, ${s.pending.length} stream-only to review, ${s.unchecked} unchecked.`);
+  console.log(`Done in ${Math.round((Date.now() - t0) / 1000)} s, ${s.requests} requests: ${s.ok} ok, ${s.broken} broken, ${s.lengthChanged} length changed, ${s.contentChanged} changed since measured, ${s.pending.length} stream-only to review, ${s.unchecked} unchecked${s.late ? ` (${s.late} out of time)` : ''}.`);
   const title = s.problems ? `Archive check: ${plural(s.problems, 'thing', 'things')} to look at` : 'Archive check: all clear';
   if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `problems=${s.problems}\nhash=${s.hash}\nfiles=${s.files.toLocaleString('en-US')}\ntitle=${title}\n`);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, md + '\n');
-  if (s.unchecked > s.files * UNHEALTHY) { console.error(`${s.unchecked} of ${s.files} files couldn't be checked; the Archive may be down. Not reporting.`); process.exitCode = 2; }
+  if (s.unchecked > s.files * UNHEALTHY) { console.error(`${s.unchecked} of ${s.files} files couldn't be checked; ${s.late > s.files * UNHEALTHY / 2 ? `${s.late} for want of time: split the check across machines (audit P3)` : 'the Archive may be down'}. Not reporting.`); process.exitCode = 2; }
 }
 
 module.exports = { seconds, lengthOff, loadCatalog, loadMeasured, checkItem, checkAll, summarize, report, holdLimit, UA };
