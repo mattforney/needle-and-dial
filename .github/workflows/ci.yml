@@ -13,7 +13,7 @@ concurrency:
   group: ci-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
   cancel-in-progress: true
 
-# Every job reads; only publish writes, and only to gh-pages (audit S1).
+# Every job reads; only publish writes: to gh-pages (audit S1), and a tag naming the commit it published (audit O5).
 permissions:
   contents: read
 
@@ -44,7 +44,8 @@ jobs:
           # Four pages at a time on the runner's four cores, not six: the playback checks keep real time (audit T8).
           ND_PAR: 4
 
-  # Publishes main to GitHub Pages through the gh-pages branch, only after the build and every check pass.
+  # Publishes main to GitHub Pages through the gh-pages branch, only after the build and every check pass, and tags
+  # the commit it published site/<UTC date>-<time>-<commit>, so a rollback can find the last good build (RUNBOOK.md).
   publish:
     needs: build-and-test
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -68,3 +69,11 @@ jobs:
           git add -A
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Publish ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+      - name: Tag the commit it published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="site/$(date -u +%Y-%m-%d-%H%M)-${GITHUB_SHA::7}"
+          gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" --silent \
+            || gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/$tag" --silent # a re-run within the minute: already tagged
+          echo "Published ${GITHUB_SHA::7}, tagged $tag" >> "$GITHUB_STEP_SUMMARY"

@@ -8,6 +8,7 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 
 | Path | What it is |
 |---|---|
+| `RUNBOOK.md` | What to do when the live site goes wrong: roll back a bad build, redraw a week, when Sunday's job fails, act on a takedown (audit O5) |
 | `src/index.template.html` | The app's page: interface and audio. `tools/build.py` writes the schedule engine and the station table into it, so the built page is still one file |
 | `src/engine.js` | The schedule engine: each station's week, the same for every listener, built from the week's catalog snapshot. The page carries it whole, and the tools load the same file in Node with `require('../src/engine.js')` |
 | `src/stations.json` | The stations (one a line) and the schedule's settings, each with a note: the weeks' start, the load gap, the station break and its first week, 6925's crate, and the first weeks of the stations that start later. The engine and the Python tools (`tools/ndlib.py`) both read it, so each is set in one place |
@@ -115,7 +116,7 @@ Every workflow's token can only read by default. In each, the jobs that touch ou
 
 The Report link on the radio's card opens a GitHub issue form, `.github/ISSUE_TEMPLATE/report.yml`, with what was playing when the link was pressed already filled in: the station, what the card showed, the Archive file and the time into it, when it aired (the listener's time and UTC), the recording just before it if that ended within ten minutes, and the site version. The listener picks a reason and may add a note. Filing one needs a free GitHub account, and reports are public issues labelled `report`; the form itself only takes effect once it is on `main`.
 
-Nothing comes off the air on a report alone. To act on one, add its `item/file` to `catalog/review/held.json` with the reason (and the issue number), which holds it out from the next Monday's snapshot on; to take it off this week, also add it to the `exclude` list of the snapshot in effect (this reshuffles that station from that moment). Then close the issue, saying what was done.
+Nothing comes off the air on a report alone (`RUNBOOK.md` has the steps). To act on one, add its `item/file` to `catalog/review/held.json` with the reason (and the issue number), which holds it out from the next Monday's snapshot on; to take it off this week, also add it to the `exclude` list of the snapshot in effect (this reshuffles that station from that moment). Then close the issue, saying what was done.
 
 ## How the schedule works
 
