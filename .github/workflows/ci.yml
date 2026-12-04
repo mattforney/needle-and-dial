@@ -34,6 +34,8 @@ jobs:
         run: python3 tools/test_screens.py
       - name: No e-mail address in the repository
         run: python3 tools/test_privacy.py
+      - name: Licenses and credits for the cards
+        run: python3 tools/test_rights.py
       - name: The review pages build
         run: python3 tools/test_review.py
       - name: The catalog builders make what is committed, and 6925's rules hold

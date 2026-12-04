@@ -348,6 +348,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
 
 <script id="catalog" type="application/json">__CATALOG__</script>
 <script id="announcements" type="application/json">__ANNOUNCE__</script>
+<script id="rights" type="application/json">__RIGHTS__</script>
 <script>
 {
 // ==ENGINE==
@@ -1165,6 +1166,13 @@ async function syncClock() {
 }
 
 function describe(S, seg) {
+  const d = described(S, seg), R = seg && isMedia(seg) ? rightsOf(seg) : null;
+  if (!R) return d;
+  // Free Form's line credits each track's own artist; elsewhere the Archive's creator, unless the card already names it
+  const credit = S.key !== 'freeform' && R.credit && !(d.title + ' · ' + d.line).includes(R.credit) ? 'Credit: ' + R.credit : '';
+  return Object.assign(d, { line: [d.line, credit, R.name].filter(Boolean).join(' · '), lic: R });
+}
+function described(S, seg) {
   if (!seg) return { title: S.name, line: '' };
   switch (seg.k) {
     case 'prog':
@@ -1181,7 +1189,7 @@ function describe(S, seg) {
     case 'num': return { kick: 'Numbers station', title: seg.t, line: seg.x || '' };
     case 'odd': return { kick: 'Also on the band', title: seg.t, line: seg.x || '' };
     case 'music':
-      if (S.type === 'music' && S.key === 'freeform') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now playing', title: seg.t, line: [seg.a, seg.al, seg.l].filter(Boolean).join(' · ') };
+      if (S.type === 'music' && S.key === 'freeform') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now playing', title: seg.t, line: [seg.a, seg.al].filter(Boolean).join(' · ') }; // and its license, from describe
       if (S.type === 'music') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now spinning', title: seg.t, line: [seg.a, seg.y].filter(Boolean).join(' · ') + ' · 78 rpm' };
       if (seg.vault) return { kick: seg.cut ? 'From the vault · playing us into the next show' : 'From the vault', title: seg.t, line: seg.a + ' · ' + fmtDate(seg.y) };
       if (seg.id === 'musopen-chopin') return { kick: 'Interlude', title: seg.t, line: seg.a + ' · ' + seg.x };
@@ -1305,6 +1313,14 @@ function clip(kind, S) {
    One that isn't ready yet (tuned in just before it) plays its recording straight from its file, without
    the chime; a station with no recording that fits plays the chime alone. */
 const ANN = JSON.parse(document.getElementById('announcements').textContent); // tools/build.py: approved takes and jingles, by station and kind
+// Licences and credits (tools/rights.py, audit C3): a recording under a Creative Commons licence names its creator
+// and its license on the card, with a link to the license. Free Form's albums carry their license in the catalog too.
+const RIGHTS = (() => { try { return JSON.parse(document.getElementById('rights').textContent); } catch (e) { return { licences: {}, items: {} }; } })();
+function rightsOf(seg) {
+  const r = seg && seg.id && RIGHTS.items[seg.id], L = r && RIGHTS.licences[r[0]];
+  if (L) return { name: L[0], url: L[1], credit: r[1] || '' };
+  return seg && seg.l ? { name: seg.l, url: '', credit: '' } : null;
+}
 for (const S of STATIONS) if (S.quindar && ANN[S.key]) for (const list of Object.values(ANN[S.key])) for (const c of list) c.q = true; // framed by the Quindar tones
 const ANN_SR = 24000; // the recordings' own rate
 const ANNS = new Map(); // readied breaks, by station, recording and break length, newest last
@@ -1984,12 +2000,13 @@ function render() {
   if (card.dataset.key !== key) {
     card.dataset.key = key; card.dataset.state = 'tuned';
     const link = isMedia(seg) ? `<a href="${details(seg.id)}" target="_blank" rel="noopener">Archive item &#8599;</a>` : '';
+    const lic = d.lic && d.lic.url ? `<a href="${esc(d.lic.url)}" target="_blank" rel="noopener license" title="${esc(d.lic.name)}: the license this recording is shared under">License &#8599;</a>` : '';
     const report = `<a class="report" href="${esc(reportURL())}" target="_blank" rel="noopener" title="Flag this for review: opens a form on GitHub (it needs a GitHub account) with what’s playing filled in">Report on GitHub &#8599;</a>`;
     card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(nameOf(TUNED))}</span><span class="st-fmt">${esc(fmtOf(TUNED, c.week))}</span></div>
     <div class="kicker">${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</div><div class="ptitle">${esc(d.title)}</div><div class="pline">${esc(d.line)}</div>
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
     <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(seg.e0 != null ? seg.e0 - seg.s0 : seg.d - (seg.lead || 0))}</span></div>
-    <div class="links">${link}${report}${nxt ? `<span class="nextup">Next at ${fmtTime(nxt.at)}: ${esc(progLabel(TUNED, nxt.seg))}</span>` : ''}</div>`;
+    <div class="links">${link}${lic}${report}${nxt ? `<span class="nextup">Next at ${fmtTime(nxt.at)}: ${esc(progLabel(TUNED, nxt.seg))}</span>` : ''}</div>`;
   }
   // a piece of a recording the station stopped for a break (Mission Control's): where it is in the whole recording
   const pl = seg.lead || 0, po = Math.max(0, off - pl), into = seg.e0 != null ? seg.skip - seg.s0 + po : po, len = seg.e0 != null ? seg.e0 - seg.s0 : seg.d - pl;

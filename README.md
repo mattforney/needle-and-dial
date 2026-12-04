@@ -13,6 +13,7 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 | `tools/build.py` | Builds `dist/index.html`, with this week's snapshot and any later drafts inlined, plus `dist/catalog.json` (the catalog as it stands) and `dist/version.json` (the build, which an open page checks every hour and loads when it's newer) |
 | `tools/test_engine.js` | Audits each week of schedule for every station: no gaps or overlaps, the legal ID at every top of the hour, programs on the minutes their station's clock allows, nothing running through the hour except long-form programs, nothing faded, week boundaries intact |
 | `tools/archive_check.js` | The weekly Archive check: confirms every catalog file still exists, still downloads, hasn't turned stream-only and keeps its length (`tools/test_archive_check.js` tests it offline) |
+| `tools/rights.py` | Looks up every catalog item's license and creator on the Archive and writes `catalog/rights.json`: the items under a Creative Commons license (CC0 aside), whose cards name the license, with a link to it, and credit the creator. The weekly Archive check runs it, and so does any branch that changes it (`rights.yml`); `tools/test_rights.py` tests it offline |
 | `tools/site_check.py` | Reads the live page and the snapshots on main and says whether next week's schedule is drafted and published (`tools/test_site_check.py` tests it) |
 | `tools/check_log.js` | Checks a phone's debug log against the locked-phone half of Gate B: every program change and how long it took, every stop and how long the sound was gone, heartbeat gaps, and a verdict; with verdicts too on record timing and on the station breaks (what each played, and any the page couldn't ready in time) (`tools/test_check_log.js` tests it) |
 | `snapshots/` | The frozen catalog each schedule week uses, one file per Monday it starts (`tools/snapshot.py` drafts them; `tools/test_snapshot.py` tests it) |
@@ -58,6 +59,7 @@ node tools/test_playback.js  # playback checks in headless Chrome (set CHROME_PA
 node tools/gate_c.js         # Gate C: keyboard, screen reader and axe-core checks in headless Chrome
 python3 tools/test_screens.py     # the catalog builders stop when their private slur screen is missing
 python3 tools/test_privacy.py     # no e-mail address in the repository (research/scrub.py replaces any)
+python3 tools/test_rights.py      # licenses and credits: the lookup's rules, and catalog/rights.json against the catalogs and the page
 python3 tools/test_review.py      # the review pages (tools/review/) build from stand-in runs
 python3 tools/test_builders.py    # the catalog builders make what is committed; 6925's name parser, its rules, one name a station, no show twice
 python3 tools/test_site_check.py  # the live-site check, against saved pages
