@@ -143,4 +143,4 @@ Audio and metadata come from Internet Archive contributors, the Old Time Radio R
 
 ## License
 
-No license has been chosen yet, so all rights are reserved for now.
+Proprietary: all rights reserved (`LICENSE`). The repository is public because GitHub Pages needs that on a free account, which lets anyone read it and fork it on GitHub but gives no right to use the code anywhere else. The recordings the stations play aren't in the repository and keep their own terms. An open-source license may come later; until `LICENSE` says so, none applies (audit D4).
