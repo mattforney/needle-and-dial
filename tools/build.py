@@ -110,9 +110,14 @@ shutil.rmtree(ROOT / 'dist' / 'jukebox', ignore_errors=True)  # the Jukebox's we
 shutil.rmtree(ROOT / 'dist' / 'fonts', ignore_errors=True)
 shutil.copytree(ROOT / 'fonts', ROOT / 'dist' / 'fonts')
 ann = json.dumps(announcements(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+# Licences and credits for the cards (tools/rights.py, audit C3): the items under a Creative Commons licence, and the
+# licences' names and links. Every '<' is escaped, so no text in it can close the script block.
+rp = ROOT / 'catalog' / 'rights.json'
+rj = json.loads(rp.read_text(encoding='utf-8')) if rp.exists() else {}
+rights = json.dumps({'licences': rj.get('licences', {}), 'items': rj.get('items', {})}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 tpl = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
-assert all(tpl.count(k) == 1 for k in ('__CATALOG__', '__ANNOUNCE__', '__BUILD__', '__DEBUG__', '__PREVIEW__'))
-tpl = tpl.replace('__ANNOUNCE__', ann)
+assert all(tpl.count(k) == 1 for k in ('__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__'))
+tpl = tpl.replace('__ANNOUNCE__', ann).replace('__RIGHTS__', rights)
 # Later snapshots go on the page as just the stations, and the items' levels, that differ from the one
 # before; an item whose levels went away is listed as null.
 def changed_levels(a, b):

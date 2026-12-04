@@ -1,0 +1,43 @@
+# Licences and credits (audit C3, 3 Dec 2026): runs tools/rights.py on GitHub's servers, which can reach the Archive,
+# and commits catalog/rights.json to the branch that changed the tool. On main the weekly Archive check keeps the file
+# up to date. The lookup holds a token that can only read; the commit is a job of its own (save-results.yml).
+name: Licences and credits
+
+on:
+  push:
+    branches-ignore: [main, gh-pages]
+    paths: [tools/rights.py, .github/workflows/rights.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rights-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: python3 tools/rights.py
+      - name: Gather the result
+        run: mkdir -p results && cp --parents catalog/rights.json results/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: rights
+          path: results/
+
+  save:
+    needs: rights
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: rights
+      files: catalog/rights.json
+      message: "Licences and credits, from the Archive [skip ci]"

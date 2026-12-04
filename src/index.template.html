@@ -75,7 +75,8 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .card[data-state="tuned"] .st-line{height:34px;overflow:hidden} /* the format shows whole beside the name, or not at all */
 .card[data-state="tuned"] .kicker,.card[data-state="tuned"] .pline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card[data-state="tuned"] .ptitle,.trouble{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.card[data-state="tuned"]:has(.trouble) .ptitle{-webkit-line-clamp:1}.card[data-state="tuned"]:has(.trouble) .pline{display:none}
+.card[data-state="tuned"]:has(.trouble) .ptitle{-webkit-line-clamp:1}.card[data-state="tuned"]:has(.trouble) .pline,.card[data-state="tuned"]:has(.trouble) .prights{display:none}
+.prights{display:flex;white-space:nowrap;color:var(--muted);font-size:14px;line-height:1.3}.prights .pcredit{overflow:hidden;text-overflow:ellipsis;min-width:0}.prights .plic,.prights .psep{flex:none}.prights .psep{margin:0 .35em}.prights a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;padding:12px 0;margin:-12px 0}
 .st-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:var(--gothic)}
 .call{font-size:22px;font-weight:600;color:var(--glass-hot)}
 .st-name{font-size:17px;color:var(--ink)}
@@ -223,6 +224,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
   .st-line{padding-left:42px;gap:0 8px}.st-line .st-fmt{flex-basis:calc(100% + 42px);margin-left:-42px;font-size:14px;line-height:1.4}
   .st-name{flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card[data-state="tuned"] .st-line{height:auto}.card[data-state="tuned"] .st-fmt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card[data-state="tuned"]:has(.prights) .st-fmt{display:none}.prights{font-size:13px;line-height:1.2} /* the license line takes the format's room, so the keys stay clear of Safari's bar (the format is in the guide) */
   .call{font-size:20px}.st-name{font-size:15px}
   .kicker{font-size:13px;margin-top:2px}.ptitle{font-size:22px}.pline,.trouble{font-size:15px;line-height:1.4}.links{font-size:14px}.links .nextup{display:none} /* no room beside the links; the station guide has what's next */
   .prog{padding-top:6px}
@@ -348,6 +350,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
 
 <script id="catalog" type="application/json">__CATALOG__</script>
 <script id="announcements" type="application/json">__ANNOUNCE__</script>
+<script id="rights" type="application/json">__RIGHTS__</script>
 <script>
 {
 // ==ENGINE==
@@ -611,18 +614,18 @@ function holTargets(S, week, P) {
 }
 
 const STATIONS = [
-  { key: 'whodunit', band: 'AM', f: 640, call: 'WHOX', name: 'Whodunit', fmt: 'Crime, detectives and private eyes', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'This is W H O X. Whodunit. Six forty on your dial.', motif: [659.3, 523.3, 784], tune: [523.3, 659.3, 784, 659.3, 587.3, 698.5, 880, 0], rights: 'Old-time radio, 1940s–60s. Many episodes are believed to be public domain but not all have been checked.' },
-  { key: 'midnight', band: 'AM', f: 760, call: 'WGHO', name: 'Midnight', fmt: 'Suspense and the supernatural', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'W G H O. Midnight. Seven sixty.', motif: [440, 415.3, 349.2], tune: [440, 523.3, 415.3, 349.2, 440, 329.6, 0, 0], rights: 'Old-time radio, 1940s–60s. Rights not individually checked.' },
-  { key: 'rocket', band: 'AM', f: 900, call: 'KRCT', name: 'Rocket', fmt: 'Science fiction from radio’s golden age', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'K R C T. Rocket. Nine hundred.', motif: [523.3, 784, 1046.5], tune: [784, 1046.5, 987.8, 784, 659.3, 784, 523.3, 0], rights: 'Old-time radio, 1950s. Rights not individually checked.' },
-  { key: 'saddle', band: 'AM', f: 1070, call: 'KRIE', name: 'Prairie', fmt: 'Westerns and frontier drama', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'K R I E. Prairie. Ten seventy.', motif: [392, 493.9, 587.3], tune: [392, 440, 493.9, 587.3, 493.9, 440, 392, 0], rights: 'Old-time radio, 1949–61. Rights not individually checked.' },
+  { key: 'whodunit', band: 'AM', f: 640, call: 'WHOX', name: 'Whodunit', fmt: 'Crime, detectives and private eyes', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'This is W H O X. Whodunit. Six forty on your dial.', motif: [659.3, 523.3, 784], tune: [523.3, 659.3, 784, 659.3, 587.3, 698.5, 880, 0], rights: 'Old-time radio, 1940s–60s, from the Old Time Radio Researchers’ collections on the Internet Archive; where a collection carries a Creative Commons license, each episode’s card names it, with the credit it asks for. Many episodes are believed to be public domain but not all have been checked.' },
+  { key: 'midnight', band: 'AM', f: 760, call: 'WGHO', name: 'Midnight', fmt: 'Suspense and the supernatural', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'W G H O. Midnight. Seven sixty.', motif: [440, 415.3, 349.2], tune: [440, 523.3, 415.3, 349.2, 440, 329.6, 0, 0], rights: 'Old-time radio, 1940s–60s, from the Old Time Radio Researchers’ collections on the Internet Archive; where a collection carries a Creative Commons license, each episode’s card names it, with the credit it asks for. Rights not individually checked.' },
+  { key: 'rocket', band: 'AM', f: 900, call: 'KRCT', name: 'Rocket', fmt: 'Science fiction from radio’s golden age', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'K R C T. Rocket. Nine hundred.', motif: [523.3, 784, 1046.5], tune: [784, 1046.5, 987.8, 784, 659.3, 784, 523.3, 0], rights: 'Old-time radio, 1950s, from the Old Time Radio Researchers’ collections on the Internet Archive; where a collection carries a Creative Commons license, each episode’s card names it, with the credit it asks for. Rights not individually checked.' },
+  { key: 'saddle', band: 'AM', f: 1070, call: 'KRIE', name: 'Prairie', fmt: 'Westerns and frontier drama', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'K R I E. Prairie. Ten seventy.', motif: [392, 493.9, 587.3], tune: [392, 440, 493.9, 587.3, 493.9, 440, 392, 0], rights: 'Old-time radio, 1949–61, from the Old Time Radio Researchers’ collections on the Internet Archive; where a collection carries a Creative Commons license, each episode’s card names it, with the credit it asks for. Rights not individually checked.' },
   { key: 'jukebox', band: 'AM', f: 1170, call: 'WJBX', name: 'The Jukebox', fmt: 'Records from 1900 to 1925, a year a week', type: 'music', songs: 'juke', say: 'W J B X. The Jukebox. Eleven seventy.', motif: [523.3, 659.3, 784], tune: [523.3, 1046.5, 880, 784, 659.3, 784, 587.3, 0], note: 'Records of their era; some of the humor reflects it.', rights: 'Public domain in the US: recordings first published in 1925 or earlier, from the Library of Congress’s National Jukebox.', city: 'Camden' },
   { key: 'mission', band: 'AM', f: 1200, call: 'KAPO', name: 'Mission Control', fmt: 'NASA’s mission feed, launch to splashdown', type: 'feed', quindar: true, fill: [['mprog', 2], ['mshort', 12]], say: 'K A P O. Mission Control. Twelve hundred.', motif: [2525, 2475, 2525], tune: [2525, 0, 2475, 0, 0, 0, 0, 0], rights: 'NASA recordings: works of the US government, in the public domain.', city: 'Houston' },
-  { key: 'laugh', band: 'AM', f: 1240, call: 'WHAH', name: 'Laugh Line', fmt: 'Comedy from radio’s golden age', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'W H A H. Laugh Line. Twelve forty.', motif: [587.3, 740, 880], tune: [587.3, 659.3, 740, 880, 740, 659.3, 587.3, 0], note: 'Period comedy; some humor reflects its era.', rights: 'Old-time radio, 1940s–50s. Rights not individually checked.' },
-  { key: 'gramophone', band: 'AM', f: 1340, call: 'WGPN', name: 'The Gramophone', fmt: '78 rpm records, 1898–1925', type: 'music', songs: 'g78', say: 'W G P N. The Gramophone. Thirteen forty.', motif: [698.5, 587.3, 466.2], tune: [698.5, 880, 1046.5, 880, 698.5, 587.3, 523.3, 0], rights: 'Public domain in the US: every record here was published in 1925 or earlier.' },
+  { key: 'laugh', band: 'AM', f: 1240, call: 'WHAH', name: 'Laugh Line', fmt: 'Comedy from radio’s golden age', type: 'prog', fill: [['ads', 2], ['g78', 9]], say: 'W H A H. Laugh Line. Twelve forty.', motif: [587.3, 740, 880], tune: [587.3, 659.3, 740, 880, 740, 659.3, 587.3, 0], note: 'Period comedy; some humor reflects its era.', rights: 'Old-time radio, 1940s–50s, from the Old Time Radio Researchers’ collections on the Internet Archive; where a collection carries a Creative Commons license, each episode’s card names it, with the credit it asks for. Rights not individually checked.' },
+  { key: 'gramophone', band: 'AM', f: 1340, call: 'WGPN', name: 'The Gramophone', fmt: '78 rpm records, 1898–1925', type: 'music', songs: 'g78', say: 'W G P N. The Gramophone. Thirteen forty.', motif: [698.5, 587.3, 466.2], tune: [698.5, 880, 1046.5, 880, 698.5, 587.3, 523.3, 0], rights: 'Public domain in the US: every record here was published in 1925 or earlier. Where an upload carries a Creative Commons license, its card names it.' },
   { key: 'storytime', band: 'AM', f: 1500, call: 'WPGE', name: 'Story Hour', fmt: 'Short stories and poems, read aloud', type: 'prog', clock: 5, fill: [['poems', 9]], say: 'W P G E. Story Hour. Fifteen hundred.', motif: [523.3, 587.3, 659.3], tune: [659.3, 587.3, 523.3, 587.3, 659.3, 659.3, 659.3, 0], rights: 'Public domain: LibriVox volunteer recordings of public-domain texts.' },
   { key: 'nocturne', band: 'FM', f: 89.5, call: 'WNOT', name: 'Nocturne', fmt: 'Classical, complete works', type: 'prog', clock: 5, fill: [['chopin', 9]], say: 'W N O T. Nocturne. Eighty-nine point five F M.', motif: [349.2, 440, 523.3], tune: [349.2, 440, 523.3, 698.5, 523.3, 440, 0, 0], rights: 'Public domain and CC0 recordings from Musopen.' },
   { key: 'freeform', band: 'FM', f: 93.3, call: 'KFRF', name: 'Free Form', fmt: 'Netlabel music under Creative Commons', type: 'music', songs: 'free', say: 'K F R F. Free Form. Ninety-three point three.', motif: [659.3, 784, 987.8], tune: [659.3, 784, 987.8, 784, 659.3, 587.3, 0, 0], rights: 'Creative Commons. Each track shows its license; all are non-commercial or more permissive.' },
-  { key: 'numbers', band: 'SW', f: 6925, call: '6925', name: '6925', tag: 'Pirate radio', fmt: 'Pirate radio, and the numbers stations between the shows', type: 'prog', clock: 5, free: true, pool: 'pirates', fill: [['nums', 2], ['odds', 1]], mix: 0.3, say: 'Sixty-nine twenty-five.', cw: '6925', motif: [750, 750, 750], tune: [587.3, 0, 587.3, 523.3, 0, 440, 392, 0], note: 'Unlicensed broadcasts, as they went out; some are crude or offensive, and none is endorsed by Needle & Dial.', rights: 'Pirate radio as listeners recorded it off the air and shared it on the Internet Archive, and as the pirates kept it: studio tapes, and the stations’ own archives (Kracker Radio, Radio Azteca, The Captain’s Bags, Kirk Trummel’s collections and others; CC BY-ND 4.0 where so marked). The music in the shows belongs to its owners. Numbers stations from The Conet Project, which its label, Irdial-Discs, gives away, and from listeners’ recordings. Rights not individually checked.' },
+  { key: 'numbers', band: 'SW', f: 6925, call: '6925', name: '6925', tag: 'Pirate radio', fmt: 'Pirate radio, and the numbers stations between the shows', type: 'prog', clock: 5, free: true, pool: 'pirates', fill: [['nums', 2], ['odds', 1]], mix: 0.3, say: 'Sixty-nine twenty-five.', cw: '6925', motif: [750, 750, 750], tune: [587.3, 0, 587.3, 523.3, 0, 440, 392, 0], note: 'Unlicensed broadcasts, as they went out; some are crude or offensive, and none is endorsed by Needle & Dial.', rights: 'Pirate radio as listeners recorded it off the air and shared it on the Internet Archive, and as the pirates kept it: studio tapes, and the stations’ own archives (Kracker Radio, Radio Azteca, The Captain’s Bags, Kirk Trummel’s collections and others). Where a recording carries a Creative Commons license (CC BY-ND 4.0, CC BY-NC-SA 3.0 and others), its card names it and credits its creator. The music in the shows belongs to its owners. Numbers stations from The Conet Project, which its label, Irdial-Discs, gives away, and from listeners’ recordings. Rights not individually checked.' },
   { key: 'tapers', band: 'FM', f: 101.9, call: 'KTPA', name: 'The Taper’s Section', fmt: 'Full concerts from the Live Music Archive', type: 'prog', longForm: true, fill: [['vault', 40]], say: 'K T P A. The Taper’s Section. One oh one point nine.', motif: [392, 587.3, 784], tune: [392, 493.9, 587.3, 784, 587.3, 493.9, 0, 0], rights: 'Live Music Archive: fan recordings by artists who allow taping and free streaming.' }
 ];
 STATIONS.forEach(S => { S.fLabel = S.band === 'AM' ? String(S.f) + ' AM' : S.band === 'SW' ? (S.f / 1000).toFixed(3) + ' MHz' : S.f.toFixed(1) + ' FM'; });
@@ -1165,6 +1168,14 @@ async function syncClock() {
 }
 
 function describe(S, seg) {
+  const d = described(S, seg), R = seg && isMedia(seg) ? rightsOf(seg) : null;
+  if (!R) return d;
+  // Free Form's line credits each track's own artist; elsewhere the Archive's creator, unless the card already names it.
+  // A line of its own, the license last, so a narrow card cuts the credit short before the license.
+  const credit = S.key !== 'freeform' && R.credit && !(d.title + ' · ' + d.line).includes(R.credit) ? R.credit : '';
+  return Object.assign(d, { lic: R, credit });
+}
+function described(S, seg) {
   if (!seg) return { title: S.name, line: '' };
   switch (seg.k) {
     case 'prog':
@@ -1181,7 +1192,7 @@ function describe(S, seg) {
     case 'num': return { kick: 'Numbers station', title: seg.t, line: seg.x || '' };
     case 'odd': return { kick: 'Also on the band', title: seg.t, line: seg.x || '' };
     case 'music':
-      if (S.type === 'music' && S.key === 'freeform') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now playing', title: seg.t, line: [seg.a, seg.al, seg.l].filter(Boolean).join(' · ') };
+      if (S.type === 'music' && S.key === 'freeform') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now playing', title: seg.t, line: [seg.a, seg.al].filter(Boolean).join(' · ') }; // and its license, from describe
       if (S.type === 'music') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now spinning', title: seg.t, line: [seg.a, seg.y].filter(Boolean).join(' · ') + ' · 78 rpm' };
       if (seg.vault) return { kick: seg.cut ? 'From the vault · playing us into the next show' : 'From the vault', title: seg.t, line: seg.a + ' · ' + fmtDate(seg.y) };
       if (seg.id === 'musopen-chopin') return { kick: 'Interlude', title: seg.t, line: seg.a + ' · ' + seg.x };
@@ -1305,6 +1316,14 @@ function clip(kind, S) {
    One that isn't ready yet (tuned in just before it) plays its recording straight from its file, without
    the chime; a station with no recording that fits plays the chime alone. */
 const ANN = JSON.parse(document.getElementById('announcements').textContent); // tools/build.py: approved takes and jingles, by station and kind
+// Licences and credits (tools/rights.py, audit C3): a recording under a Creative Commons licence names its creator
+// and its license on the card, with a link to the license. Free Form's albums carry their license in the catalog too.
+const RIGHTS = (() => { try { return JSON.parse(document.getElementById('rights').textContent); } catch (e) { return { licences: {}, items: {} }; } })();
+function rightsOf(seg) {
+  const r = seg && seg.id && RIGHTS.items[seg.id], L = r && RIGHTS.licences[r[0]];
+  if (L) return { name: L[0], url: L[1], credit: r[1] || '' };
+  return seg && seg.l ? { name: seg.l, url: '', credit: '' } : null;
+}
 for (const S of STATIONS) if (S.quindar && ANN[S.key]) for (const list of Object.values(ANN[S.key])) for (const c of list) c.q = true; // framed by the Quindar tones
 const ANN_SR = 24000; // the recordings' own rate
 const ANNS = new Map(); // readied breaks, by station, recording and break length, newest last
@@ -1986,7 +2005,7 @@ function render() {
     const link = isMedia(seg) ? `<a href="${details(seg.id)}" target="_blank" rel="noopener">Archive item &#8599;</a>` : '';
     const report = `<a class="report" href="${esc(reportURL())}" target="_blank" rel="noopener" title="Flag this for review: opens a form on GitHub (it needs a GitHub account) with what’s playing filled in">Report on GitHub &#8599;</a>`;
     card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name">${esc(TUNED.fLabel)} · ${esc(nameOf(TUNED))}</span><span class="st-fmt">${esc(fmtOf(TUNED, c.week))}</span></div>
-    <div class="kicker">${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</div><div class="ptitle">${esc(d.title)}</div><div class="pline">${esc(d.line)}</div>
+    <div class="kicker">${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</div><div class="ptitle">${esc(d.title)}</div><div class="pline">${esc(d.line)}</div>${d.lic ? `<div class="prights">${d.credit ? `<span class="pcredit">Credit: ${esc(d.credit)}</span><span class="psep" aria-hidden="true">·</span>` : ''}${d.lic.url ? `<a class="plic" href="${esc(d.lic.url)}" target="_blank" rel="noopener license" title="The license this recording is shared under">${esc(d.lic.name)} &#8599;</a>` : `<span class="plic">${esc(d.lic.name)}</span>`}</div>` : ''}
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
     <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(seg.e0 != null ? seg.e0 - seg.s0 : seg.d - (seg.lead || 0))}</span></div>
     <div class="links">${link}${report}${nxt ? `<span class="nextup">Next at ${fmtTime(nxt.at)}: ${esc(progLabel(TUNED, nxt.seg))}</span>` : ''}</div>`;

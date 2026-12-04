@@ -373,6 +373,29 @@ async function labelsCheck(browser) {
   return finish(t, 'labels: tab title, tuning knob value, station rows', problems);
 }
 
+// A recording under a Creative Commons license names it on its card, with its creator's credit, and links the
+// license (audit C3, 3 Dec): a Free Form track, its license from the Archive (catalog/rights.json, inlined in the
+// page) or, failing that, from its album in the catalog.
+const RIGHTS = JSON.parse((HTML.split('<script id="rights" type="application/json">')[1] || '{}</script>').split('</script>')[0]);
+async function licenseCard(browser) {
+  const KF = api.STATIONS.find((x) => x.key === 'freeform');
+  let c = SCH.at(KF, tnow() + 300);
+  for (let k = 0; k < 400 && !(media(c) && !c.seg.cut && c.seg.d > 120); k++) c = SCH.at(KF, c.start + c.seg.d + 0.01);
+  const sc = { at: c.start + 60, first: c, lead: 40, tune: ['FM', KF.f] };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  await sleep(1200);
+  const card = await page.evaluate(() => { const r = document.querySelector('#card .prights'), l = r && r.querySelector('.plic');
+    return { rights: r ? r.textContent : '', lic: l ? l.textContent : '', shown: l ? l.getBoundingClientRect().right <= r.getBoundingClientRect().right + 0.5 : false,
+      links: [...document.querySelectorAll('#card .prights a')].map((a) => ({ href: a.href, rel: a.rel })) }; });
+  const r = (RIGHTS.items || {})[c.seg.id], L = r && RIGHTS.licences[r[0]], name = L ? L[0] : c.seg.l;
+  if (!name) problems.push(`no license known for ${c.seg.id}: Free Form's catalog gives every album one`);
+  else if (card.lic.replace(/ ↗$/, '') !== name || !card.shown) problems.push(`the card's rights line should end with “${name}”, in view: “${card.rights}”`);
+  if (L && !(card.links.length === 1 && card.links[0].href === L[1] && /license/.test(card.links[0].rel))) problems.push(`the card should link ${L[1]} as its license: ${JSON.stringify(card.links)}`);
+  if (!L && card.links.length) problems.push('a license link with no link to give');
+  return finish(t, 'the card names the license and links it: a Free Form track', problems);
+}
+
 // With the radio off, the page should rest (audit P1, 2 Dec): its power glow animates only opacity, which the browser
 // runs off the main thread. The old box-shadow pulse restyled the page every frame, about 60 times a second; the
 // page's own clock, guide and Radio Log come to a few.
@@ -1025,7 +1048,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push(() => run(browser, sc, opt));
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['the Jukebox: its records arrive after the page, then WJBX plays from them', () => jukeboxPlay(browser)],
     ['an idle page restyles a few times a second, not every frame', () => idleRestyle(browser)],

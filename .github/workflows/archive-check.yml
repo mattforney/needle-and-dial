@@ -3,7 +3,7 @@ name: Weekly Archive check
 # Checks every Archive file the stations play, measures new ones, drafts next week's snapshot and republishes the
 # site with it. Three jobs (audit S1 and O1, 2 Dec 2026): plan decides what this run has to do; check reads the
 # Archive and runs ffmpeg on its files, with a token that can only read; save, the one job that can write, takes
-# check's results (the snapshots and the two catalog files, nothing else, each checked to be JSON), files the
+# check's results (the snapshots and three catalog files, nothing else, each checked to be JSON), files the
 # report, commits, starts CI, waits for it and reads the live page to see that next week is on it.
 
 on:
@@ -97,6 +97,12 @@ jobs:
         id: snap
         if: always() && steps.check.outcome == 'success' && !inputs.items
         run: python3 tools/snapshot.py --exclude-from dist/archive-check.json
+      # Each item's license and creator, for its card (audit C3, 3 Dec 2026), next week's included. Should the Archive's
+      # search not answer, the cards keep the licenses they have.
+      - name: Licenses and credits
+        if: always() && steps.check.outcome == 'success' && !inputs.items
+        continue-on-error: true
+        run: python3 tools/rights.py
       - name: Hand the results to the job that saves them
         if: always() && steps.check.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -108,6 +114,7 @@ jobs:
             snapshots/
             catalog/measurements.json
             catalog/levels.json
+            catalog/rights.json
           retention-days: 7
 
   save:
@@ -116,7 +123,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     permissions:
-      contents: write # commits next week's snapshot, the measurements and the levels
+      contents: write # commits next week's snapshot, the measurements, the levels and the licenses
       issues: write   # the Archive check's issue, and the site check's
       actions: write  # starts CI, which republishes the site, and follows it
     steps:
@@ -139,7 +146,7 @@ jobs:
         run: |
           mkdir -p dist && cp "$RUNNER_TEMP/results/dist/archive-check.md" dist/archive-check.md
           bash tools/archive_check_issue.sh
-      - name: Save the snapshot, the measurements and the levels
+      - name: Save the snapshot, the measurements, the levels and the licenses
         id: save
         if: ${{ !cancelled() && steps.fetch.outcome == 'success' && needs.check.outputs.drafted == 'success' }}
         run: |
@@ -151,20 +158,21 @@ jobs:
           from ndlib import week_date, week_index
           r = pathlib.Path(os.environ['RUNNER_TEMP']) / 'results'
           first = week_date(week_index(datetime.datetime.now(datetime.timezone.utc)) + 1)
-          take = [pathlib.Path('catalog/measurements.json'), pathlib.Path('catalog/levels.json')]
+          take = [pathlib.Path('catalog/measurements.json'), pathlib.Path('catalog/levels.json'), pathlib.Path('catalog/rights.json')]
           take += [p.relative_to(r) for p in sorted((r / 'snapshots').glob('*.json')) if len(p.stem) == 10 and p.stem >= first]
+          take = [p for p in take if (r / p).exists()]
           for rel in take:
               json.loads((r / rel).read_text(encoding='utf-8'))
               shutil.copyfile(r / rel, rel)
           print('taken:', ', '.join(map(str, take)))
           EOF
-          if [ -z "$(git status --porcelain -- snapshots catalog/measurements.json catalog/levels.json)" ]; then echo "Next week schedules from the snapshot already in place."; exit 0; fi
+          if [ -z "$(git status --porcelain -- snapshots catalog/measurements.json catalog/levels.json catalog/rights.json)" ]; then echo "Next week schedules from the snapshot already in place."; exit 0; fi
           week=$(cd tools && python3 -c 'import datetime, ndlib; print(ndlib.week_date(ndlib.week_index(datetime.datetime.now(datetime.timezone.utc)) + 1))')
           snap=$(git status --porcelain -- snapshots)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A snapshots catalog/measurements.json catalog/levels.json
-          git commit -m "$([ -n "$snap" ] && echo "Snapshot for the week of $week" || echo "Levels for new and changed catalog files")"
+          git add -A snapshots catalog/measurements.json catalog/levels.json catalog/rights.json
+          git commit -m "$([ -n "$snap" ] && echo "Snapshot for the week of $week" || echo "Levels and licenses for new and changed catalog files")"
           # To the branch this run is on: main, on Sundays.
           git pull --rebase -q origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
