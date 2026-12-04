@@ -55,7 +55,7 @@ const OWN = JSON.parse(HTML.split('<script id="catalog" type="application/json">
 const FILES = Array.isArray(OWN) ? OWN.filter((s) => s && s.src).map((s) => s.src) : [];
 const INLINE = Array.isArray(OWN) ? OWN.map((s) => (s && s.src ? JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), s.src), 'utf8')) : s)) : OWN;
 const snapshotted = Array.isArray(INLINE); // pages built before weekly snapshots inline one catalog
-const api = new Function('CAT', code + `\nreturn { STATIONS, parseCatalog, makeScheduler, ia${snapshotted ? ', loadSnapshots, schedulerFor, EPOCH, WEEK, weekOf' : ''}${/function annPick/.test(code) ? ', annPick, annChime' : ''}${/const annChoose/.test(code) ? ', annChoose' : ''} };`)(null);
+const api = new Function('CAT', code + `\nreturn { STATIONS, parseCatalog, makeScheduler, ia${snapshotted ? ', loadSnapshots, schedulerFor, EPOCH, WEEK, weekOf' : ''}${/function weekStart/.test(code) ? ', weekStart, weekAt' : ''}${/function annPick/.test(code) ? ', annPick, annChime' : ''}${/const annChoose/.test(code) ? ', annChoose' : ''} };`)(null);
 // The stations' recorded announcements the page carries (tools/build.py), served from beside it.
 const ANN = HTML.includes('<script id="announcements"') ? JSON.parse(HTML.split('<script id="announcements" type="application/json">')[1].split('</script>')[0]) : null;
 // The Jukebox's records come in files beside the page (dist/jukebox/), which the page fetches once it's up: the
@@ -66,6 +66,9 @@ const withCrates = (snaps) => snaps.map((s) => {
   const d = JSON.parse(fs.readFileSync(f, 'utf8'));
   return Object.assign({}, s, { catalog: Object.assign({}, s.catalog, { jukebox: { k: 'jukebox', y: d.y, e: d.e } }), levels: Object.assign({}, s.levels, d.levels) });
 });
+// The weeks: Monday 00:00 Eastern from 7 Dec 2026, some 167 or 169 hours long (audit C4); a page built before then
+// counted 168-hour weeks from EPOCH.
+const weekAt = api.weekAt || ((t) => Math.floor((t - api.EPOCH) / api.WEEK)), weekStart = api.weekStart || ((k) => api.EPOCH + k * api.WEEK);
 const SCH = snapshotted ? api.schedulerFor(api.loadSnapshots(withCrates(INLINE))) : api.makeScheduler(api.parseCatalog(INLINE));
 const S = api.STATIONS.find((s) => s.key === 'gramophone');
 const CALL = Object.fromEntries(api.STATIONS.map((x) => [x.key, x.call])); // tests name stations by key, so call letters can change
@@ -73,10 +76,10 @@ const CALL = Object.fromEntries(api.STATIONS.map((x) => [x.key, x.call])); // te
 // later ones partial), with the levels or gap a check sets: such a check tests the same thing whichever
 // week it runs in, with or without the load gap that weeks from 30 Nov have.
 function thisWeek(extra) {
-  const w = Math.floor((tnow() - api.EPOCH) / api.WEEK);
+  const w = weekAt(tnow());
   let cat = INLINE[0].catalog, ex = INLINE[0].exclude || [];
   for (const s of INLINE.slice(1)) { if (api.weekOf(s.from) > w) break; cat = s.partial ? Object.assign({}, cat, s.catalog) : s.catalog; ex = s.exclude || ex; }
-  return [Object.assign({ from: new Date((api.EPOCH + w * api.WEEK) * 1000).toISOString().slice(0, 10), exclude: ex, catalog: JSON.parse(JSON.stringify(cat)) }, extra)];
+  return [Object.assign({ from: new Date(weekStart(w) * 1000).toISOString().slice(0, 10), exclude: ex, catalog: JSON.parse(JSON.stringify(cat)) }, extra)];
 }
 // A check's own page: the built page with these weeks written in.
 const inlined = (snaps) => HTML.split('<script id="catalog" type="application/json">')[0] + '<script id="catalog" type="application/json">' + JSON.stringify(snaps).replace(/</g, '\\u003c') + '</script>' + HTML.split('<script id="catalog" type="application/json">')[1].split('</script>').slice(1).join('</script>');
@@ -1125,13 +1128,13 @@ async function jukeboxPlay(browser) {
 // week on the page that has such a file, this one or a drafted one (the Jukebox's first week is 7 Dec), on a
 // Gramophone record playing from the moment the page opens: the file the page asks for, and when that week starts.
 function crateWeek() {
-  const w0 = Math.floor((tnow() - api.EPOCH) / api.WEEK);
+  const w0 = weekAt(tnow());
   let jb = null;
   for (let i = 0; i < INLINE.length; i++) {
     const s = INLINE[i], w = api.weekOf(s.from), until = INLINE[i + 1] ? api.weekOf(INLINE[i + 1].from) : Infinity;
     jb = s.partial ? ('jukebox' in s.catalog ? s.catalog.jukebox : jb) : s.catalog.jukebox || null;
     if (jb && jb.src && until > w0) {
-      let c = SCH.at(S, Math.max(tnow() + 120, api.EPOCH + w * api.WEEK + 3 * 3600));
+      let c = SCH.at(S, Math.max(tnow() + 120, weekStart(w) + 3 * 3600));
       for (let k = 0; k < 500 && !(media(c) && c.seg.d > 90); k++) c = next(c);
       return { src: '/' + jb.src, c };
     }

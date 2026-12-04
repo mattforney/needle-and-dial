@@ -109,7 +109,7 @@ def main(argv):
     title = (f'Next week ({nxt}) is drafted and on the site' if status == 'ok' else
              f'Next week ({nxt}) isn\'t on the site: ' + {'undrafted': 'not drafted', 'unpublished': 'not published',
                                                           'unreadable': 'the page couldn\'t be read'}[status])
-    body = [f'# {title}', '', f'Checked {now.strftime("%Y-%m-%d %H:%M UTC") if now.tzinfo else now.isoformat()} against {a.url}.', '']
+    body = [f'# {title}', '', f'Checked {now.astimezone(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC") if now.tzinfo else now.isoformat()} against {a.url}.', '']
     body += [f'- {p}' for p in problems] or ['Every snapshot on main from this week on is on the live page.']
     if status == 'undrafted':
         body += ['', 'Run the Weekly Archive check by hand (Actions, Weekly Archive check, Run workflow): it drafts the week, commits it and republishes.']

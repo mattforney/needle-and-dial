@@ -6,7 +6,9 @@ name: Live site check
 
 on:
   schedule:
-    - cron: '37 4 * * 1' # Mondays 04:37 UTC (Sunday 10:37 PM Central), about 80 minutes before the new week
+    # Mondays 02:37 UTC: Sunday 9:37 PM Eastern in winter, 80 minutes after the Archive check's last backstop and
+    # 2 hours 23 minutes before the new week (05:00 UTC); in summer, 10:37 PM, 83 minutes before it (04:00 UTC, audit C4).
+    - cron: '37 2 * * 1'
   workflow_dispatch:
 
 permissions:

@@ -6,6 +6,30 @@
 // build writes the table in where require() stands below; in Node, require() reads the file.
 const TABLE = require('./stations.json');
 const WEEK = 604800, EPOCH = Date.parse(TABLE.schedule.epoch.at) / 1000; // the first week's start: TABLE.schedule.epoch
+// The weeks (audit C4, 4 Dec 2026). From the Monday TABLE.schedule.eastern.from, a week starts at Monday 00:00 Eastern
+// time and follows daylight saving time, as US networks do: Eastern Standard Time (UTC−5) in winter, Eastern Daylight
+// Time (UTC−4) from the second Sunday in March to the first Sunday in November. So the week with the second Sunday in
+// March runs 167 hours, its Sunday's 2 AM hour skipped, and the week with the first Sunday in November 169, its 1 AM
+// hour twice. The weeks before it started at Monday 00:00 Central Standard Time, 06:00 UTC, and the last of them ran
+// 167 hours, to 11 PM Sunday Central. Either way a week starts on a whole hour of UTC, so the hour stays the
+// schedule's unit: programs start on the hour, and the legal ID is at :00. Each week is built to its own length.
+// The rules are written here rather than read from the browser's time-zone data, so that every browser counts the
+// weeks alike, whatever its data's age; tools/test_engine.js holds them to the time-zone database for 30 years, where
+// a change in the law would show.
+//   weekStart(k): when week k starts, in seconds since 1970; weekLen(k): how long it runs; weekAt(t): the week a
+//   moment falls in. tools/ndlib.py counts the weeks the same way, and tools/test_engine.js holds the two together.
+const DAY = 86400, EPOCH_DAY = Math.floor(EPOCH / DAY), EASTERN_DAY = Date.parse(TABLE.schedule.eastern.from + 'T00:00:00Z') / 1000 / DAY;
+const nthSunday = (y, m, n) => 1 + ((7 - new Date(Date.UTC(y, m, 1)).getUTCDay()) % 7) + 7 * (n - 1); // its day of the month
+const onDaylightTime = (day) => { // a Monday (days since 1970) on Eastern Daylight Time: after March's 2nd Sunday, before November's 1st
+  const d = new Date(day * DAY * 1000), y = d.getUTCFullYear(), m = d.getUTCMonth(), dd = d.getUTCDate();
+  return m > 2 && m < 10 ? true : m === 2 ? dd > nthSunday(y, 2, 2) : m === 10 ? dd < nthSunday(y, 10, 1) : false;
+};
+function weekStart(k) {
+  const day = EPOCH_DAY + 7 * k; // the week's Monday
+  return day < EASTERN_DAY ? EPOCH + k * WEEK : day * DAY + (onDaylightTime(day) ? 4 : 5) * 3600;
+}
+const weekLen = (k) => weekStart(k + 1) - weekStart(k);
+function weekAt(t) { let k = Math.floor((t - EPOCH) / WEEK); while (weekStart(k) > t) k--; while (weekStart(k + 1) <= t) k++; return k; }
 const ia = (id, file) => 'https://archive.org/download/' + encodeURIComponent(id) + '/' + file.split('/').map(encodeURIComponent).join('/');
 const details = (id) => 'https://archive.org/details/' + encodeURIComponent(id);
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -216,14 +240,14 @@ function parseCatalog(C) {
 // with holiday programs plays some each day, more in the days before Christmas, and on Christmas Eve from noon and
 // all Christmas Day as many as fit, each at most once a day; New Year's ones from 6 PM on New Year's Eve and through
 // New Year's Day. A day's row: its first and last date (MM-DD), the kind it plays, how many at most (0: as many as fit
-// in its hours, each once) and the hours, Central, they're spread over. A music station plays four records for each
+// in its hours, each once) and the hours, Eastern, they're spread over. A music station plays four records for each
 // program, a record being short. The Jukebox keeps to its year a week but on Christmas Eve and Christmas Day, when
 // its Christmas records from every year are mixed in all day.
 const HOL_DAYS = [['12-14', '12-20', 'xm', 2, 17, 23], ['12-21', '12-23', 'xm', 3, 16, 23], ['12-24', '12-24', 'xm', 0, 12, 24], ['12-25', '12-25', 'xm', 0, 6, 24],
   ['12-26', '12-30', 'xm', 2, 17, 23], ['12-31', '12-31', 'ny', 0, 18, 24], ['01-01', '01-01', 'ny', 0, 9, 24]];
 const HOL_ONLY = { jukebox: [['12-24', '12-25', 'xm', 0, 0, 24]] };
 const holPoolOf = (S, P) => (S.key === 'storytime' ? P.hol_stories : S.key === 'gramophone' ? P.hol_g78 : S.key === 'jukebox' ? P.hol_juke : S.key === 'tapers' ? P.hol_shows : P['hol_' + S.key]);
-const dayOf = (week, d) => new Date((EPOCH + week * WEEK + d * 86400) * 1000).toISOString().slice(0, 10); // a schedule day starts at 00:00 Central, 06:00 UTC: its UTC date is its date
+const dayOf = (week, d) => new Date((weekStart(week) + d * DAY) * 1000).toISOString().slice(0, 10); // a schedule day starts at midnight Eastern (Central before 7 Dec 2026), 04:00 to 06:00 UTC: its UTC date is its date
 function holDay(S, P, ymd) {
   const W = P.holWin;
   if (!W || ymd < W.from || ymd > W.to) return null;
@@ -286,7 +310,8 @@ function programStream(S, P, r) {
 
 function buildStation(S, week, P) {
   if (S.type === 'feed') return buildFeed(S, week, P);
-  if (!onAir(S, P)) return [{ k: 'interval', s: 0, d: WEEK }];
+  const L = weekLen(week); // 168 hours, or 167 or 169 in a week the clocks change
+  if (!onAir(S, P)) return [{ k: 'interval', s: 0, d: L }];
   const r = rng(hash(S.key) ^ Math.imul(week + 7, 2654435761));
   const segs = []; let t = 0;
   const push = (o, d) => { if (o.set && d === undefined) return o.set.forEach((x) => push(x)); const dur = d === undefined ? o.d : d; segs.push(Object.assign({}, o, { s: t, d: dur })); t += dur; }; // a record in parts: its parts, in order
@@ -338,7 +363,7 @@ function buildStation(S, week, P) {
     // short by their length, so it still ends on the hour; a sweeper gets the break less the next
     // record's load gap, as a program's does.
     const lead = (P[S.songs][0] && P[S.songs][0].lead) || 0, sweep = P.brk ? PB - lead : 0;
-    for (let h = 0; h < WEEK / HOUR; h++) {
+    for (let h = 0; h < L / HOUR; h++) {
       brk('id', ID);
       if (!sweep) { holHour((h + 1) * HOUR); packTo((h + 1) * HOUR, songs); continue; }
       const i0 = segs.length, t0 = t;
@@ -373,7 +398,7 @@ function buildStation(S, week, P) {
     waiting.forEach((b, i) => {
       if (waiting.findIndex((x) => who(x) === who(b)) !== i) return;
       const pb = breakFor(S, b.d, PB), B = startFor(S, b, t, least, pb);
-      if (B + pb + b.d + ID * (Math.ceil((b.d + pb) / HOUR) + 1) > WEEK) return;
+      if (B + pb + b.d + ID * (Math.ceil((b.d + pb) / HOUR) + 1) > L) return;
       const cost = B - t + (who(b) === last && !b.pg.items[0].sr ? 600 : 0) - 120 * b.passed;
       if (cost < best) { best = cost; pick = i; }
     });
@@ -391,7 +416,7 @@ function buildStation(S, week, P) {
       if (!hq[0].exact) {
         const h = hq[0], hd = span(h), hpb = breakFor(S, hd, PB), hB = holStart(h, hd, hpb);
         let due;
-        if (pick < 0) due = hB + hpb + hd + ID * (Math.ceil((hd + hpb) / HOUR) + 1) <= WEEK;
+        if (pick < 0) due = hB + hpb + hd + ID * (Math.ceil((hd + hpb) / HOUR) + 1) <= L;
         else { const w = waiting[pick], wpb = breakFor(S, w.d, PB), WB = startFor(S, w, t, least, wpb), WE = WB + wpb + w.d; due = WB >= h.at - 900 || WE > h.at + 900; if (!due) nextE = WE; }
         if (due) { next = h; nextE = hB + hpb + hd; }
       } else if (pick >= 0) { const w = waiting[pick], wpb = breakFor(S, w.d, PB); nextE = startFor(S, w, t, least, wpb) + wpb + w.d; }
@@ -400,8 +425,8 @@ function buildStation(S, week, P) {
       else if (pick < 0) hq.length = 0; // none of the rest fit before the week ends
     }
     if (!b && pick < 0) { // nothing fits before the week ends: filler, hour by hour
-      if (t < WEEK && t % HOUR === 0) brk('id', ID);
-      for (let top = (Math.floor(t / HOUR) + 1) * HOUR; top <= WEEK; top += HOUR) { packTo(top, fillsAt(top - 1)); if (top < WEEK) brk('id', ID); }
+      if (t < L && t % HOUR === 0) brk('id', ID);
+      for (let top = (Math.floor(t / HOUR) + 1) * HOUR; top <= L; top += HOUR) { packTo(top, fillsAt(top - 1)); if (top < L) brk('id', ID); }
       break;
     }
     if (!b) { b = waiting.splice(pick, 1)[0]; waiting.forEach((x) => x.passed++); }
@@ -556,7 +581,7 @@ function feedPass(S, P, c) {
 // Times the feed breaks from the missions' order for a tape at its own hour (seconds since EPOCH), and how long it
 // keeps the air (whole hours, so the feed's tops of the hour stay on the hour): the missions then pick up where they
 // left off, that much later, from then on. Christmas Eve 2026 (Matt's call, 1 Dec): Apollo 8's tape of 24 Dec 1968
-// from 6:11 PM Central, when it began, through the broadcast from lunar orbit at about 8:30.
+// from 7:11 PM Eastern (6:11 PM in Houston), when it began, through the broadcast from lunar orbit at about 9:30.
 const FEED_BREAKS = [{ at: Date.UTC(2026, 11, 25, 0, 11) / 1000 - EPOCH, m: 'Apollo8', f: '027-AAA.mp3', d: 4 * HOUR }];
 // The feed's segments in feed time [A, B): each slot overlapping it, whole.
 function feedRange(S, P, A, B) {
@@ -573,8 +598,8 @@ function feedRange(S, P, A, B) {
   return out;
 }
 function buildFeed(S, week, P) {
-  if (!P.tapes || !P.tapes.length) return [{ k: 'interval', s: 0, d: WEEK }];
-  const W0 = week * WEEK, W1 = W0 + WEEK, out = [], ann = { id: 0, imaging: 0 };
+  if (!P.tapes || !P.tapes.length) return [{ k: 'interval', s: 0, d: weekLen(week) }];
+  const W0 = weekStart(week) - EPOCH, W1 = W0 + weekLen(week), out = [], ann = { id: 0, imaging: 0 }; // the week, in seconds since EPOCH
   // The week in pieces of real time: the feed, shifted by the breaks before it, and any break's own slot.
   const pieces = [];
   let shift = 0, a = W0;
@@ -608,7 +633,7 @@ function buildFeed(S, week, P) {
 
 // Weekly snapshots: each week schedules from a frozen copy of the catalog (snapshots/ in the
 // repo). A snapshot names the Monday it starts and any files to hold out of it.
-const weekOf = (ymd) => (Date.UTC(+ymd.slice(0, 4), +ymd.slice(5, 7) - 1, +ymd.slice(8, 10), 6) / 1000 - EPOCH) / WEEK;
+const weekOf = (ymd) => (Date.parse(ymd + 'T00:00:00Z') / 1000 / DAY - EPOCH_DAY) / 7; // the week a Monday starts
 function excludeFiles(P, ex) {
   if (!ex || !ex.length) return P;
   const out = new Set(ex), keep = (x) => !(x && typeof x.id === 'string' && typeof x.f === 'string' && out.has(x.id + '/' + x.f));
@@ -687,16 +712,16 @@ function fillerFor(S, P, secs, seed, skip) {
 function makeScheduler(P) {
   const cache = new Map(), Pfor = typeof P === 'function' ? P : () => P;
   const forWeek = (S, week) => { const k = S.key + ':' + week; let s = cache.get(k); if (!s) { s = buildStation(S, week, Pfor(week)); cache.set(k, s); if (cache.size > 40) cache.delete(cache.keys().next().value); } return s; };
-  const at = (S, now) => { const rel = now - EPOCH; const week = Math.floor(rel / WEEK); const off = rel - week * WEEK; const segs = forWeek(S, week); let lo = 0, hi = segs.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (segs[mid].s <= off) lo = mid; else hi = mid - 1; } const base = EPOCH + week * WEEK; return { segs, i: lo, seg: segs[lo], off: off - segs[lo].s, week, base, start: base + segs[lo].s }; };
+  const at = (S, now) => { const week = weekAt(now), base = weekStart(week), off = now - base; const segs = forWeek(S, week); let lo = 0, hi = segs.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (segs[mid].s <= off) lo = mid; else hi = mid - 1; } return { segs, i: lo, seg: segs[lo], off: off - segs[lo].s, week, base, start: base + segs[lo].s }; };
   const isStart = (S, g) => S.type === 'music' ? (g.k === 'music') : (g.k === 'prog' && !g.pi);
-  const upcoming = (S, now, n) => { const out = []; const c = at(S, now); let segs = c.segs, i = c.i + 1, base = c.base, week = c.week, guard = 0; while (out.length < n && guard++ < 60000) { if (i >= segs.length) { week++; base += WEEK; segs = forWeek(S, week); i = 0; } const g = segs[i]; if (isStart(S, g)) out.push({ at: base + g.s, seg: g }); i++; } return out; };
+  const upcoming = (S, now, n) => { const out = []; const c = at(S, now); let segs = c.segs, i = c.i + 1, base = c.base, week = c.week, guard = 0; while (out.length < n && guard++ < 60000) { if (i >= segs.length) { week++; base = weekStart(week); segs = forWeek(S, week); i = 0; } const g = segs[i]; if (isStart(S, g)) out.push({ at: base + g.s, seg: g }); i++; } return out; };
   const current = (S, now) => { const c = at(S, now); if (S.type === 'music' || c.seg.k === 'prog') { let j = c.i; while (j > 0 && c.segs[j].pi) j--; const g = c.segs[j]; return { seg: c.seg, head: g, at: c.base + g.s, inProg: c.seg.k === 'prog' }; } return { seg: c.seg, head: null, at: c.start, inProg: false }; };
   // Every start upcoming() would list in [from, to), each with the time its program ends.
   const between = (S, from, to) => {
     const out = []; let { segs, i, base, week } = at(S, from), cur = null;
     if (base + segs[i].s < from) i++;
     for (let guard = 0; guard < 200000; guard++, i++) {
-      if (i >= segs.length) { week++; base += WEEK; segs = forWeek(S, week); i = 0; }
+      if (i >= segs.length) { week++; base = weekStart(week); segs = forWeek(S, week); i = 0; }
       const g = segs[i], t = base + g.s;
       if (cur && (g.pi > 0 || g.pi === -1)) { cur.end = t + g.d; continue; } // the same program goes on
       if (t >= to) break;
@@ -710,5 +735,5 @@ function makeScheduler(P) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { TABLE, WEEK, EPOCH, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
+  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
 }

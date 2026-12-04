@@ -565,7 +565,7 @@ async function loadCrate(s) {
     } catch (e) {
       if (k === CRATE_WAITS.length) dlog(`the Jukebox's records for the week of ${s.from} didn't load: ${e.message || e}; trying again every ${CRATE_EVERY / 60} minutes`);
       await crateNap(k < CRATE_WAITS.length ? CRATE_WAITS[k] : CRATE_EVERY);
-      if (snapFor(Math.floor((nowS() - EPOCH) / WEEK)).week > s.week) { dlog(`the Jukebox's records for the week of ${s.from}: let go, the week is over`); return false; }
+      if (snapFor(weekAt(nowS())).week > s.week) { dlog(`the Jukebox's records for the week of ${s.from}: let go, the week is over`); return false; }
     }
   }
 }
@@ -573,7 +573,7 @@ function loadCrates() { for (const s of SNAPS) if (s.juke && !s.juke.done) loadC
 // A station waiting (LATE) comes on the dial, in its place, once this week has it: its records in (the Jukebox's),
 // or a new week begun that carries it.
 function stationsBack() {
-  const s0 = snapFor(Math.floor((nowS() - EPOCH) / WEEK));
+  const s0 = snapFor(weekAt(nowS()));
   let back = 0;
   for (const [key, S] of LATE) if (onAir(S, s0.P)) { LATE.delete(key); SCH.forget(S); back++; dlog(`${S.call} is on the dial`); }
   if (!back) return;
@@ -585,7 +585,7 @@ function stationsBack() {
 }
 // A station a later week on the page brings (a page left open into Monday) waits off the dial too, and comes on
 // with that week (stationsBack, every 15 s).
-{ const w0 = Math.floor((Date.now() / 1000 - EPOCH) / WEEK), s0 = snapFor(w0);
+{ const w0 = weekAt(Date.now() / 1000), s0 = snapFor(w0);
   const coming = (S, s) => onAir(S, s.P) || (S.songs === 'juke' && !!s.juke); // its records on the page, or in a file to fetch
   for (let i = STATIONS.length - 1; i >= 0; i--) {
     const S = STATIONS[i];
@@ -694,7 +694,7 @@ const A = { ctx: null, el: null, keep: null, g: null, src: '', kind: '', t0: 0, 
 
 // With the debug log on (at the top), ?debug=1&days=n plays the schedule n days on:
 if (DBG.on && QS.get('days')) CLOCK.shift = Math.max(-60, Math.min(60, +QS.get('days') || 0)) * 86400000; // far enough to hear Christmas from a preview built weeks before
-// ?debug=1&at=2026-12-24T20:20-06:00 plays the schedule from that moment instead, within 60 days either way.
+// ?debug=1&at=2026-12-24T21:20-05:00 plays the schedule from that moment instead, within 60 days either way.
 if (DBG.on && QS.get('at') && Math.abs(Date.parse(QS.get('at')) - Date.now()) <= 60 * 86400000) CLOCK.shift = Date.parse(QS.get('at')) - Date.now();
 
 /* Station sounds: synthesized once per station into WAV files the carrier plays like any other. */
@@ -1485,7 +1485,7 @@ function renderLog() {
     // A row is named by its label as shown, call letters, frequency and name, from its own text (audit C1: a name must
     // hold the visible label, so a voice user can say what they see). The format and what's on are its description:
     // hidden from the name, which stays short, and read from aria-describedby.
-    const html = `<span class="rc"><b>${S.call}</b> ${esc(S.fLabel)}<span class="sr">, </span><span class="rn">${esc(nameOf(S))}<span aria-hidden="true"> · </span><span id="fm-${S.key}" aria-hidden="true">${esc(fmtOf(S, Math.floor((now - EPOCH) / WEEK)))}<span class="sr">.</span></span></span></span>
+    const html = `<span class="rc"><b>${S.call}</b> ${esc(S.fLabel)}<span class="sr">, </span><span class="rn">${esc(nameOf(S))}<span aria-hidden="true"> · </span><span id="fm-${S.key}" aria-hidden="true">${esc(fmtOf(S, weekAt(now)))}<span class="sr">.</span></span></span></span>
       <span class="slot" id="on-${S.key}-0" aria-hidden="true"><small>${sinceTxt}</small><span class="sr">: </span><span class="t">${esc(nowTxt)}</span></span>
       ${up.map((u, i) => `<span class="slot${i ? ' later' : ''}" id="on-${S.key}-${i + 1}" aria-hidden="true"><small>${i ? '' : 'Next at '}${fmtTime(u.at)}</small><span class="sr">: </span><span class="t">${esc(progLabel(S, u.seg))}</span></span>`).join('')}`;
     if (el._html !== html) { el._html = html; el.innerHTML = html; }
@@ -1508,7 +1508,7 @@ function renderRadioLog() {
     .sort((a, b) => a.at - b.at || STATIONS.indexOf(a.S) - STATIONS.indexOf(b.S));
   const hours = new Map();
   for (const u of shows) { const h = new Date(u.at * 1000).getHours(); if (!hours.has(h)) hours.set(h, []); hours.get(h).push(u); }
-  const music = sel ? '' : `<p class="rl-music">Records around the clock on ${andList(STATIONS.filter((S) => S.type === 'music').map((S) => `<b>${S.call} ${esc(S.fLabel)}</b>, ${esc(S.name)} (${esc(lc1(fmtOf(S, Math.floor((from - EPOCH) / WEEK))))})`))}; choose one above for its playlist.</p>`;
+  const music = sel ? '' : `<p class="rl-music">Records around the clock on ${andList(STATIONS.filter((S) => S.type === 'music').map((S) => `<b>${S.call} ${esc(S.fLabel)}</b>, ${esc(S.name)} (${esc(lc1(fmtOf(S, weekAt(from))))})`))}; choose one above for its playlist.</p>`;
   const item = (u) => `<li data-at="${u.at}" data-end="${u.end}"><time datetime="${new Date(u.at * 1000).toISOString()}">${fmtTime(u.at).replace(/\s?[AP]M$/i, '')}</time><button type="button" class="rl-call" data-tune="${u.S.key}" aria-label="Tune to ${u.S.call} ${esc(u.S.fLabel)}">${u.S.call}</button><span class="rl-t"><a href="${details(u.seg.id)}" target="_blank" rel="noopener">${esc(progLabel(u.S, u.seg))}</a><span class="rl-len">${Math.max(1, Math.round((u.end - u.at) / 60))} min</span></span></li>`;
   // Today starts at what's on now, another day at 7 PM; about forty listings show, and the hours before and after
   // fold behind a button each (a whole day is some 360 listings, two tab stops each).
@@ -1646,7 +1646,7 @@ if (DBG.on) {
   $('#dbgClear').addEventListener('click', () => { DBG.lines = []; try { localStorage.removeItem('needle-dial.debug'); } catch (e) {} paintDbg(); });
   dlog('page loaded · build ' + BUILD + ' · ' + navigator.userAgent);
   if (CLOCK.shift) dlog(`clock: ${CLOCK.shift / 86400000} days on, for testing: the radio plays that day's schedule`);
-  { const w = Math.floor((nowS() - EPOCH) / WEEK), g = gapFor(w), b = SCH.catalog(w).brk || ID; dlog(`schedule: this week ${g ? `has a ${g} s load gap before each recording` : 'has no load gap'}, ${b} s station breaks`); } // for tools/check_log.js
+  { const w = weekAt(nowS()), g = gapFor(w), b = SCH.catalog(w).brk || ID; dlog(`schedule: this week ${g ? `has a ${g} s load gap before each recording` : 'has no load gap'}, ${b} s station breaks`); } // for tools/check_log.js
   if (navigator.brave && navigator.brave.isBrave) navigator.brave.isBrave().then((b) => { if (b) dlog('browser is Brave'); }, () => {});
   paintDbg();
 }

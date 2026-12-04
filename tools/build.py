@@ -34,7 +34,7 @@ import shutil
 import subprocess
 import sys
 
-from ndlib import BREAK, GAP, ROOT, SITE, TABLE, catalog_levels, date_week, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, TABLE, catalog_levels, date_week, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index, week_start, with_policy
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -163,13 +163,14 @@ def changed_levels(a, b):
 # tapes that air in its weeks, and two weeks more in case a weekly rebuild is missed; the others' (most of 384
 # tapes, about 300 bytes each) stay in the snapshots. Programs and short pieces air any week: theirs all stay.
 def airing_only(weeks):
-    out, step = [], 7 * 86400
+    out, at = [], lambda k: (week_start(k) - EPOCH).total_seconds()  # a week's start, in seconds from EPOCH
     for i, s in enumerate(weeks):
         mc = (s.get('catalog') or {}).get('mission')
         if not mc or not s.get('levels'):
             out.append(s); continue
-        t0 = date_week(s['from']) * step
-        t1 = date_week(weeks[i + 1]['from']) * step if i + 1 < len(weeks) else t0 + 3 * step
+        k = date_week(s['from'])
+        t0 = at(k)
+        t1 = at(date_week(weeks[i + 1]['from'])) if i + 1 < len(weeks) else at(k + 3)
         r = subprocess.run(['node', str(ROOT / 'tools' / 'feed_airing.js')], input=json.dumps({'catalog': s['catalog'], 'windows': [[t0, t1]]}),
                            capture_output=True, text=True, check=True)
         keep = {tuple(x) for x in json.loads(r.stdout)[0]}
