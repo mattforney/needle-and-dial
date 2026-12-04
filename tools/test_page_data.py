@@ -22,11 +22,11 @@ def check(cond, what):
         print('FAIL', what)
 
 
-NASTY = ['<!--<script>', '</script><script>window.__ran = 1</script>', '</SCRIPT >', '<!-- -->', 'a b c',
+NASTY = ['<!--<script>', '</script><script>window.__ran = 1</script>', '</SCRIPT >', '<!-- -->', 'a\u2028b\u2029c',
          '"quoted" & back\\slash', 'reads __DEBUG__ __PREVIEW__ __BUILD__', "$& $1 $'"]
 for x in NASTY:
     out = ndlib.script_json({'t': x, 'list': [x]})
-    check('<' not in out and ' ' not in out and ' ' not in out, f'script_json leaves a < or a line separator in {x!r}: {out}')
+    check('<' not in out and '\u2028' not in out and '\u2029' not in out, f'script_json leaves a < or a line separator in {x!r}: {out}')
     check(json.loads(out) == {'t': x, 'list': [x]}, f'script_json: {x!r} does not read back')
 
 # The real template, filled with a catalog, announcements and a preview note that hold each of the strings above.
