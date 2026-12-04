@@ -43,6 +43,15 @@ const KNOWN = {
   },
 };
 const knownWhy = (name) => (KNOWN[ENGINE] || {})[name.replace(/ · passed on its second run, alone$/, '')] || '';
+// One step of a check that can't pass in an engine, by the check's name and the step's words (your call, 4 Dec 2026):
+// the step is printed when it fails, but doesn't fail the check, and every other step of the check still counts.
+const KNOWN_STEPS = {
+  webkit: {
+    'load gap: start points, late loads, the gap': {
+      'a file ending in the gap should wait in silence': 'WebKit on the Mac runner plays audio 5 to 16% slower than real time, slower the busier the machine, so the record meant to end in the 2 s gap often has not ended when the next begins (10 s records passed 2 of 4 runs, 6 s records 1 of 3)',
+    },
+  },
+};
 if (!['chromium', 'firefox', 'webkit'].includes(ENGINE)) throw new Error(`ND_BROWSER=${ENGINE}: chromium, firefox or webkit`);
 const HTML = fs.readFileSync(htmlPath, 'utf8');
 // ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say).
@@ -255,7 +264,9 @@ async function finish(t, name, problems) {
   for (const x of res.refused) problems.push(`refused: ${x.why} (${x.src})`);
   for (const x of res.csp) problems.push(`the content policy refused: ${x}`);
   for (const e of t.errors) problems.push('page error: ' + e);
-  return { name, ok: !problems.length, problems, log: res.log };
+  const steps = (KNOWN_STEPS[ENGINE] || {})[name] || {}, known = problems.filter((x) => steps[x]).map((x) => `${x} (known in ${ENGINE}: ${steps[x]})`);
+  problems = problems.filter((x) => !steps[x]);
+  return { name, ok: !problems.length, problems, known, log: res.log };
 }
 
 async function run(browser, sc, opt) {
@@ -1461,9 +1472,10 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     console.log(`${r.ok ? 'PASS' : why ? 'KNOWN' : 'FAIL'}  ${r.name}${why ? (r.ok ? ` (listed as known to fail in ${ENGINE}, and passed this time)` : ` (in ${ENGINE}: ${why})`) : ''}`);
     for (const p of r.first || []) console.log('      first run: ' + p);
     for (const p of r.problems) console.log('      ' + p);
+    for (const p of r.known || []) console.log('      ' + p);
     if ((process.env.ND_LOG || !r.ok) && r.log) console.log(r.log.split('\n').slice(process.env.ND_LOG ? 0 : -20).map((l) => '      | ' + l).join('\n'));
   }
-  const twice = results.filter((r) => r.first).length;
-  console.log((fail ? `${fail} of ${results.length} playback checks failed` : `all ${results.length - known} playback checks passed`) + (known ? `, and ${known} known not to pass in ${ENGINE}` : '') + (again ? `; ${again} ran a second time, ${twice} passing then` : ''));
+  const twice = results.filter((r) => r.first).length, steps = results.filter((r) => r.known && r.known.length).length;
+  console.log((fail ? `${fail} of ${results.length} playback checks failed` : `all ${results.length - known} playback checks passed`) + (known ? `, and ${known} known not to pass in ${ENGINE}` : '') + (steps ? `; ${steps} passed but for a step known not to pass in ${ENGINE}` : '') + (again ? `; ${again} ran a second time, ${twice} passing then` : ''));
   process.exitCode = fail ? 1 : 0;
 })().catch((e) => { console.error(e); process.exit(1); });
