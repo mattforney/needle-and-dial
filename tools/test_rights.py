@@ -38,6 +38,7 @@ for url, want in [
     expect(url, L and L[:2], want)
     if L: expect(url + ' links its deed', L[2], f'https://creativecommons.org/licenses/{want[0]}/')
 for url, kind in [('http://creativecommons.org/publicdomain/zero/1.0/', 'cc0'), ('https://creativecommons.org/publicdomain/mark/1.0/', 'public domain mark'),
+                  ('http://creativecommons.org/licenses/publicdomain/', 'public domain dedication'),
                   ('', 'no licence stated'), ('https://www.gnu.org/licenses/gpl-3.0.html', 'other licence')]:
     expect(url or '(none)', rights.licence(url), None)
     expect('kind of ' + (url or '(none)'), rights.kind_of(url), kind)

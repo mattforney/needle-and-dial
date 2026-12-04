@@ -96,6 +96,7 @@ def kind_of(url):
     if licence(u): return 'creative commons'
     if 'publicdomain/zero' in u: return 'cc0'
     if 'publicdomain/mark' in u: return 'public domain mark'
+    if 'creativecommons.org/licenses/publicdomain' in u: return 'public domain dedication'  # Creative Commons' old one, before CC0
     return 'other licence' if u.strip() else 'no licence stated'
 
 
