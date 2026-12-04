@@ -33,6 +33,8 @@ everything before it), with a -2 dBTP ceiling.
 import json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'research'))
+import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
 SR = 24000  # the announcements' own rate
 UA = 'needle-and-dial-beds/1 (+https://github.com/mattforney/needle-and-dial)'
 
@@ -117,14 +119,7 @@ FIELDS = 'identifier,title,year,date,creator,licenseurl'
 
 
 def get(url, tries=4):
-    for k in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=60) as r:
-                return r.read()
-        except Exception:  # the Archive drops connections now and then
-            if k == tries - 1:
-                raise
-            time.sleep(2 + 3 * k)
+    return archive.get(url, UA, tries=tries, timeout=60, pause=2, raw=True)  # the Archive drops connections now and then
 
 
 def year_of(md):

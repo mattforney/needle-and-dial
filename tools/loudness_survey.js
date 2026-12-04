@@ -12,6 +12,8 @@
 //       measured by an earlier rule (TAPE_V). OUT is rewritten only if something changed. Each record keeps the
 //       SHA-1 of the file it measured, which the weekly check compares with the Archive's (audit S7); a record from
 //       before takes the Archive's, from the check named by --redo-from, if the size still matches.
+//   node tools/loudness_survey.js plan LIST OUT [--retry-errors] [--redo-tapes]
+//       says what measure would measure, and on how many machines; for the measuring workflow (measure.yml)
 //   node tools/loudness_survey.js report OUT        prints a summary by pool, as Markdown
 //
 // archive.org can't be reached from every machine, so the weekly Archive check workflow runs measure on
@@ -237,6 +239,19 @@ function adoptSha1(out, checkPath) {
 }
 // shard "i/n": of the files still to measure, every nth from the ith, so n machines can share them (merge joins
 // their results after).
+// What a measuring run would measure, worked out as survey() works it out but measuring nothing (audit M4): the list's
+// files OUT holds no record of, once those to measure again are set aside. And how many machines to share them over,
+// one for every ten hours of sound and twenty at most: a machine measures many times that in its five and a half
+// hours, so a run of a few new files doesn't wait for twenty machines to start.
+function plan(samplePath, outPath, { retryErrors = false, redoTapes = false } = {}) {
+  const sample = JSON.parse(fs.readFileSync(samplePath, 'utf8')), out = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'utf8')) : { files: [] };
+  const tapes = redoTapes ? new Set(sample.files.filter((s) => s.cm === 'grid').map((s) => s.id + '/' + s.f)) : null;
+  prune(out, { retryErrors, tapes, list: new Set(sample.files.map((s) => s.id + '/' + s.f)) });
+  const done = new Set(out.files.map((x) => x.id + '/' + x.f)), todo = sample.files.filter((s) => !done.has(s.id + '/' + s.f));
+  const hours = todo.reduce((h, s) => h + (s.d || 0), 0) / 3600;
+  return { files: sample.files.length, todo: todo.length, hours, machines: todo.length ? Math.min(20, Math.max(1, Math.ceil(hours / 10))) : 0 };
+}
+
 async function survey(samplePath, outPath, { max = Infinity, retryErrors = false, redoFrom = null, redoTapes = false, shard = null } = {}) {
   const sample = JSON.parse(fs.readFileSync(samplePath, 'utf8')), existed = fs.existsSync(outPath);
   const out = existed ? JSON.parse(fs.readFileSync(outPath, 'utf8'))
@@ -336,12 +351,17 @@ async function selftest() {
   process.exitCode = bad ? 1 : 0;
 }
 
-module.exports = { measure, ends, pauses, gaps, shutOf, ia, prune, merge, download, adoptSha1, sha1Of, changedLength, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, TAPE_V };
+module.exports = { measure, ends, pauses, gaps, shutOf, ia, prune, plan, merge, download, adoptSha1, sha1Of, changedLength, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, TAPE_V };
 if (require.main !== module) return;
 const [cmd, ...args] = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const run = { pick: () => pick(args[0] === 'all', args[0] === 'all' ? args[1] : args[0]), selftest: () => selftest(), report: () => report(args[0]),
   measure: () => survey(args[0], args[1], { max: opt('--max') ? +opt('--max') : Infinity, retryErrors: args.includes('--retry-errors'), redoFrom: opt('--redo-from'), redoTapes: args.includes('--redo-tapes'), shard: opt('--shard') }),
-  merge: () => merge(args[0], args.slice(1)) }[cmd];
-if (!run) { console.error('usage: node tools/loudness_survey.js pick | selftest | measure SAMPLE OUT | report OUT'); process.exitCode = 2; }
+  merge: () => merge(args[0], args.slice(1)),
+  plan: () => {
+    const p = plan(args[0], args[1], { retryErrors: args.includes('--retry-errors'), redoTapes: args.includes('--redo-tapes') });
+    console.log(`${p.todo} of ${p.files} files to measure, ${Math.round(p.hours)} hours of sound, on ${p.machines} machine${p.machines === 1 ? '' : 's'}`);
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `todo=${p.todo}\nshards=${JSON.stringify([...Array(p.machines).keys()])}\n`);
+  } }[cmd];
+if (!run) { console.error('usage: node tools/loudness_survey.js pick | selftest | measure SAMPLE OUT | plan SAMPLE OUT | report OUT'); process.exitCode = 2; }
 else Promise.resolve(run()).catch((e) => { console.error(e); process.exitCode = 1; });

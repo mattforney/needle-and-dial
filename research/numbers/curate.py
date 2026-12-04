@@ -177,6 +177,31 @@ def lst(v):
     return v if isinstance(v, list) else [v] if v else []
 
 
+YEARS = re.compile(r'(?<!\d)(19[5-9]\d|20[0-2]\d)(?!\d)')
+
+
+def fill_from_item(a, ident, r):
+    """What an off-air recording's own names lack, its Archive item may give (audit T6, 4 Dec 2026). For a recording
+    alone in its item: the frequency, mode, time and date in the item's identifier, then a whole date (to the day) in
+    the item's description, if the description names no other year. For one of a year's collection of off-air
+    recordings (2008offairpiraterecordings): that year. Only these, never a station's name, so nothing new needs the
+    screen; the descriptions of the collections are generic, and give nothing more."""
+    md = r['metadata']
+    if len(files(r)) == 1:
+        for k, v in parse(ident).items():
+            if k != 'st':
+                a.setdefault(k, v)
+        if 'date' not in a:
+            desc = re.sub(r'<[^>]+>', ' ', ' '.join(str(x) for x in lst(md.get('description'))))
+            d = parse(desc).get('date', '')
+            if len(d) == 10 and set(YEARS.findall(desc)) <= {d[:4]}:
+                a['date'] = d
+    elif 'date' not in a:
+        years = set(YEARS.findall(ident))
+        if len(years) == 1 and re.search(r'off[\s_-]*air', ident + ' ' + str(md.get('title') or ''), re.I):
+            a['date'] = years.pop()
+
+
 def khz_text(k):
     return (f'{k:.2f}'.rstrip('0').rstrip('.') if k % 1 else f'{int(k)}') + ' kHz'
 
@@ -401,6 +426,7 @@ def main(no_screen=False):
             a = parse(name)
             for other in names:  # what the chosen name lacks, another may give
                 for k, v in parse(other).items(): a.setdefault(k, v)
+            fill_from_item(a, ident, r)
         parsed.append((ident, f, how, name, a))
         if a.get('khz') and PIRATE_BAND[0] <= a['khz'] < PIRATE_BAND[1] and a.get('st'): pirate_names.add(a['st'].lower())
     for ident, f, how, name, a in parsed:
@@ -673,7 +699,7 @@ def write_report(cat, report, hate):
 
 
 def measure_list():
-    """The measuring machines' list (numbers-measure.yml): every file in catalog/numbers.json as committed."""
+    """The measuring machines' list (measure.yml, through tools/measure_list.py): every file in catalog/numbers.json as committed."""
     cat = json.load(open(os.path.join(ROOT, 'catalog', 'numbers.json')))
     pool = {'n': 'pirates', 's': 'studio', 'o': 'own', 'u': 'offshore'}
     files = [{'pool': pool[p['g']], 'id': p['i'], 'f': e.split('|')[0], 'd': round(float(e.split('|')[1])), 't': e.split('|')[2]} for p in cat['p'] for e in p['e']]

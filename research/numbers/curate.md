@@ -2,9 +2,9 @@
 
 Screened: every name and title was checked against the private screen list.
 
-## North American pirates, off the air: 3166 recordings, 2630 hours, 1134 Archive items
+## North American pirates, off the air: 3163 recordings, 2627 hours, 1134 Archive items
 
-710 stations. Most: Wolverine Radio 186 · Unidentified pirate 102 · B Side Radio 87 · Radio Free Whatever 75 · Captain Morgan Shortwave 70 · Sycko Radio 63 · WEAK Radio 61 · Thunder Chicken Radio 58 · Undercover Radio 54 · Radio GA GA 54 · 77LJS 53 · Outhouse Radio 51 · Red Mercury Labs 48 · Radio Ronin Shortwave 40 · Rave on Radio 40 · Dead Cat Radio 38 · WDOG 37 · WTF Radio Worldwide 35 · Sternradio 34 · Renegade Radio 33 · Yeah Man Radio 30 · MAC Shortwave 29 · Two Dog Radio 28 · AD149 Radio 27 · XLR8 26 · WHYP 24 · The Crystal Ship 24 · WTCR 23 · Turtle Head Radio 23 · XFM 22 · Peepee Vagina Radio 21 · Northwoods Radio 21 · Captain Ron Shortwave 20 · Mix Radio International 20 · KIPM 19 · WBNY 19 · Channel Z 18 · Ballsmacker Radio 18 · WAVE Radio 17 · WMPR 16
+710 stations. Most: Wolverine Radio 186 · Unidentified pirate 102 · B Side Radio 87 · Radio Free Whatever 75 · Captain Morgan Shortwave 70 · Sycko Radio 63 · WEAK Radio 61 · Thunder Chicken Radio 58 · Radio GA GA 54 · Undercover Radio 53 · 77LJS 53 · Outhouse Radio 51 · Red Mercury Labs 48 · Rave on Radio 40 · Radio Ronin Shortwave 39 · Dead Cat Radio 38 · WDOG 37 · WTF Radio Worldwide 35 · Sternradio 34 · Renegade Radio 33 · Yeah Man Radio 30 · MAC Shortwave 29 · Two Dog Radio 28 · AD149 Radio 27 · XLR8 26 · WHYP 24 · The Crystal Ship 24 · WTCR 23 · Turtle Head Radio 23 · XFM 22 · Peepee Vagina Radio 21 · Northwoods Radio 21 · Captain Ron Shortwave 20 · Mix Radio International 20 · KIPM 19 · WBNY 19 · Channel Z 18 · Ballsmacker Radio 18 · WAVE Radio 17 · WMPR 16
 
 ## Studio tapes (Sealord): 130 recordings, 96 hours, 1 Archive items
 
@@ -808,7 +808,7 @@ Screened: every name and title was checked against the private screen list.
 - Radio Caroline — 25 Dec 1967 · Christmas (70 min) `aa-25.12.67`
 - Radio Caroline — 1967 · Xmas Andy Archer (93 min) `car-59-xmas-1967-andy-archer`
 
-## New Year's shows, for the holiday: 60 recordings, 48 hours
+## New Year's shows, for the holiday: 63 recordings, 51 hours
 
 - Grasscutter Radio — 6925 kHz USB · 1 Jan 2007 (33 min) `2006OffAirPirates`
 - Lazer Hot Hits — 6925 kHz USB · 31 Dec 2006 (43 min) `2006OffAirPirates`
@@ -821,6 +821,9 @@ Screened: every name and title was checked against the private screen list.
 - Radio ADD — 6925 kHz USB · 1 Jan 2015, 01:55 UTC (47 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
 - Radio ADD — 6925 kHz USB · 1 Jan 2015, 03:32 UTC (72 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
 - Sycko Radio — 6955 kHz USB · 1 Jan 2025, 05:48 UTC (29 min) `Httparchive.orgdetailsShortwavePirateRadioCont2`
+- Radio Ronin Shortwave — 6925 kHz USB · 1 Jan 2013 (88 min) `OTA_Pirate_Radio`
+- Undercover Radio — 6925 kHz USB · 31 Dec 2012 (47 min) `OTA_Pirate_Radio`
+- WPOD — 6925 kHz USB · 1 Jan 2012 (30 min) `OTA_Pirate_Radio`
 - Grasscutter Radio — 6925 kHz · 1 Jan 2007 (46 min) `Pirate_Radio_Recordings_2007`
 - Sunshine Radio — 6925 kHz USB · 1 Jan 2007 (51 min) `Pirate_Radio_Recordings_2007`
 - Undercover Radio — 1 Jan 2007 (36 min) `Pirate_Radio_Recordings_2007`
@@ -1728,19 +1731,19 @@ Screened: every name and title was checked against the private screen list.
 - naspv3 | ALTERED STATE SRADIO-LABOR DAY1995.mp3 | Altered States Radio | Heard 1995 · North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Altered States Radio - Labor Day 1995.mp3
 - naspv3 | 6YVOS-VOICE OF SMOKE 1994.mp3 | 6YVOS | Heard 1994 · North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/6YVOS - Voice Of Smoke 1994.mp3
 - north-american-shortwave-pirates-v1 | RadioHalloween1993.mp3.mp3 | Radio Halloween | Heard 1993 · North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Radio Halloween - 1993.mp3
+- OffAirPirateRadioRecordings2007 | SunshineRadio010107.mp3 | Sunshine Radio | 2007 | the same show as Pirate_Radio_Recordings_2007/SunshineRadio010107.mp3
 - north-american-shortwave-pirates-v1 | TangerineRadio-Anti-ReligionShow.mp3.mp3 | Tangerine Radio | North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Tangerine Radio - Anti-Religion Show.mp3
 - naspv2 | CaribbeanSoundSystem.mp3 | Caribbean Sound System | North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Caribbean Sound System.mp3
 - north-american-shortwave-pirates-v1 | Anarchy1-NoamChomsky.mp3.mp3 | Anarchy 1 | North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Anarchy 1 - Noam Chomsky.mp3
 - north-american-shortwave-pirates-v1 | Anarchy1-Rock&Roll.mp3.mp3 | Anarchy 1 | North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Anarchy 1 - Rock & Roll.mp3
 - north-american-shortwave-pirates-v1 | VoiceOfTheDead.mp3.mp3 | Voice of the Dead | North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Voice Of The Dead.mp3
 - north-american-shortwave-pirates-v1 | Anarchy1-Hemp.mp3.mp3 | Anarchy 1 | North American Shortwave Pirates | the same show as shortwave-pirate-radio-studio-recordings/Anarchy 1 - Hemp.mp3
-- OffAirPirateRadioRecordings2007 | SunshineRadio010107.mp3 | Sunshine Radio |  | the same show as Pirate_Radio_Recordings_2007/SunshineRadio010107.mp3
 - 202101170005-6950KHzUSB-pirate | 202101170005-6950KHzUSB-pirate_cleaned.mp3 | Unidentified pirate | 6950 kHz USB | the same show as 202101170005-6950KHzUSB-pirate/202101170005-6950KHzUSB-pirate.mp3
 
 ## Not used: off the pirate band (212)
 
 - 6.27-mhz-smokey-dog-radio-october-16-2023 | 6.27 MHz Smokey Dog Radio - October 16, 2023.mp3 | 6.27 MHz Smoky Dog Radio October 16, 2023
-- BorderhunterRadio15.5MHz22SEP1321 | BorderhunterRadio-15.5MHz-22SEP13-21.mp3 | Borderhunter Radio 15.5 MHz 22 SEP 13 21
+- BorderhunterRadio15.5MHz22SEP1321 | BorderhunterRadio-15.5MHz-22SEP13-21.mp3 | BorderhunterRadio-15.5MHz-22SEP13-2150Z
 - RadioSpaceshuttleIntl20Sept151900Z13600KHzFinalBroadcastJimClaryRotaSpain | Radio Spaceshuttle Int'l - 20Sept15-1900Z - 13600 kHz - Final Broadcast - Jim Clary - Rota Spain.mp3 | Radio Spaceshuttle Int'l 20 Sept 15 1900 Z 13600 K Hz Final Broadcast 
 - XfmShortwavePirateRadio-NewYearsEve | 6540kHzXFM0410UTC01Jan12.MP3 | 6540kHzXFM0410UTC01Jan12.MP3
 - XfmShortwavePirateRadio-NewYearsEve | 6540kHzXFM0515UTC01Jan12trim.mp3 | 6540kHzXFM0515UTC01Jan12trim.mp3

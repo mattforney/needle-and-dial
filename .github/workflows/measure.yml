@@ -1,0 +1,131 @@
+# Measures every file of a library not yet measured, on GitHub's servers, which can reach the Archive: each file's
+# loudness and true peak, the silence at its ends and, for Mission Control's tapes, the pauses in the talk
+# (tools/loudness_survey.js). A plan works out what is left (tools/measure_list.py writes the library's list) and how
+# many machines to share it over, one for every ten hours of sound and twenty at most; the machines measure their
+# shares; a last job joins their results, derives the levels (tools/levels.js) and commits catalog/measurements.json
+# and catalog/levels.json to the branch the run is on. Files already measured are skipped, so a run resumes, and one
+# whose download failed is tried again (--retry-errors), as is a tape measured by an earlier rule (--redo-tapes).
+# The machines that read the Archive and run ffmpeg hold a token that can only read; the commit is a job of its own
+# (save-results.yml). The weekly Archive check measures new and changed files the same way.
+#
+# One workflow for every library (audit M4, 4 Dec 2026): it was four near-identical copies, one a station, and a fix
+# to one never reached the others. The Christmas picks' files are looked up first by christmas-details.yml.
+name: Measure a library
+
+on:
+  # Started by hand (Actions, then Run workflow, on the branch it should commit to), audit O4.
+  workflow_dispatch:
+    inputs:
+      library:
+        description: >-
+          catalog: every file the stations play, from catalog/ as it stands; numbers: 6925's whole library; jukebox: the
+          Jukebox's whole library; holiday: the Christmas and New Year's programs
+        type: choice
+        options: [catalog, numbers, jukebox, holiday]
+        default: catalog
+
+permissions:
+  contents: read
+
+# One run at a time, each from the branch as it stands when it starts (not the commit that queued it), so a run
+# queued behind another sees its results: on 1 Dec two runs both measured Apollo 12's 359-AAA, and the second
+# couldn't commit over the first.
+concurrency:
+  group: measure
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      todo: ${{ steps.plan.outputs.todo }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: What is left to measure
+        id: plan
+        env:
+          LIBRARY: ${{ inputs.library }}
+        run: |
+          python3 tools/measure_list.py "$LIBRARY"
+          node tools/loudness_survey.js plan dist/measure-list.json catalog/measurements.json --retry-errors --redo-tapes
+
+  measure:
+    needs: plan
+    if: needs.plan.outputs.todo != '0'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+      - name: Measure this machine's share
+        env:
+          LIBRARY: ${{ inputs.library }}
+          SHARE: ${{ strategy.job-index }}/${{ strategy.job-total }}
+        run: |
+          python3 tools/measure_list.py "$LIBRARY"
+          cp catalog/measurements.json dist/part.json
+          node tools/loudness_survey.js measure dist/measure-list.json dist/part.json --retry-errors --redo-tapes --shard "$SHARE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: measurements-${{ matrix.shard }}
+          path: dist/part.json
+          if-no-files-found: ignore
+
+  collect:
+    needs: [plan, measure]
+    if: always() && needs.plan.outputs.todo != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: measurements-*
+          path: parts
+      - name: Join the shares, and the levels
+        run: |
+          node tools/loudness_survey.js merge catalog/measurements.json parts/*/part.json
+          python3 tools/build.py
+          node tools/levels.js catalog/measurements.json catalog/levels.json
+      - name: Gather the results
+        run: mkdir -p results && cp --parents catalog/measurements.json catalog/levels.json results/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: results
+          path: results/
+
+  save:
+    needs: collect
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: results
+      files: catalog/measurements.json catalog/levels.json
+      message: 'Measure the ${{ inputs.library }} library (loudness, silence at the ends, pauses) [skip ci]'

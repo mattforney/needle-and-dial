@@ -11,23 +11,14 @@ import json, os, re, statistics, subprocess, sys, time, urllib.parse, urllib.req
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from scrub import scrub  # noqa: E402
+import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
 UA = 'needle-and-dial Mission Control survey (https://github.com/mattforney/needle-and-dial)'
 
 def get(url, tries=4):
-    for k in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=60) as r:
-                return scrub(json.load(r))  # no e-mail address saved (research/scrub.py, audit S2)
-        except Exception:
-            if k == tries - 1: raise
-            time.sleep(2 * (k + 1))
+    return archive.get(url, UA, tries=tries, timeout=60, pause=2, post=scrub)  # no e-mail address saved (research/scrub.py, audit S2)
 
 def scrape(q, fields='identifier,title,date,downloads,item_size,collection'):
-    out, cursor = [], None
-    while True:
-        u = 'https://archive.org/services/search/v1/scrape?' + urllib.parse.urlencode({'q': q, 'fields': fields, 'count': 10000, **({'cursor': cursor} if cursor else {})})
-        d = get(u); out += d.get('items', []); cursor = d.get('cursor')
-        if not cursor: return out
+    return archive.scrape(q, fields, UA, timeout=60, pause=2, post=scrub)
 
 def kind(i, t=''):
     s = i + ' ' + str(t)

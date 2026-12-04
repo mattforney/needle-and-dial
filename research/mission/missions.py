@@ -9,22 +9,18 @@ Runs on GitHub's servers (the push workflow mission-missions.yml), which can rea
               the sound is 60 Hz mains hum (the share of 100 ms frames it makes up most of, as Apollo 11's
               80%), and the pure tones in them (the Quindar tones, 2,525 and 2,475 Hz, show the speed is right)
 """
-import collections, gzip, json, os, re, subprocess, time, urllib.parse, urllib.request
+import collections, gzip, json, os, re, subprocess, sys, urllib.parse, urllib.request
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
 UA = 'needle-and-dial Mission Control survey (https://github.com/mattforney/needle-and-dial)'
 RATE = 16000
 MISSIONS = ['Apollo8', 'Apollo9', 'Apollo10', 'Apollo11Audio', 'Apollo12Audio', 'Apollo14', 'Apollo15', 'Apollo16', 'Apollo17']
 
 def fetch(url, binary=False):
-    for k in range(4):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=300) as r:
-                b = r.read(); return b if binary else b.decode('utf-8', 'replace')
-        except Exception:
-            if k == 3: raise
-            time.sleep(5 * (k + 1))
+    return archive.get(url, UA, timeout=300, pause=5, raw=binary, text=not binary)
 
 def texts():
     os.makedirs(os.path.join(HERE, 'texts'), exist_ok=True)

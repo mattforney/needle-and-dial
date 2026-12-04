@@ -96,6 +96,27 @@ def clean(t):
     return re.sub(r'\s+', ' ', str(t or '').replace('|', '/')).strip()
 
 
+# Titles whose accented letters the Library's records lost (each one a U+FFFD), as the sides' own labels give them:
+# from the Discography of American Historical Recordings (adp.library.ucsb.edu) by matrix number, which keeps them,
+# where noted, and otherwise only the lost letter put back (audit T6, 4 Dec 2026). The Library's wording stands
+# otherwise ("March héroïque", not the Discography's "Marche héroïque").
+LOST = {
+    'loc-jukebox-249475-boh-me-valtzer-di-musetta': 'Bohème : Valtzer di musetta',       # Victor B-3824
+    'loc-jukebox-124581-rom-o-et-juliette-valse': 'Roméo et Juliette valse',              # Victor B-4305
+    'loc-jukebox-126740-march-h-ro-que': 'March héroïque',                                # Victor C-6446 (Discography)
+    'loc-jukebox-130310-n-rodin-kalop': 'Národin kalop',                                  # Victor B-10337 (Discography)
+    'loc-jukebox-244964-d-o-de-la-equitaci-n': 'Dúo de la equitación',                    # Victor H-91 (Discography)
+    'loc-jukebox-6322-m-xico-espa-a': 'México España',                                    # Victor 101-Z
+    'loc-jukebox-23870-serenato-com-gentil': "Serenato : Com'è gentil",                   # Victor B-19974
+    'loc-jukebox-28623-allra-k-raste-min': 'Allra käraste min',                           # Victor B-21715
+    'loc-jukebox-29019-d-dola': 'Dodola',                                                 # Victor C-21883 (Discography)
+    'loc-jukebox-32106-dans-p-logen': 'Dans på logen',                                    # Victor B-22752
+    'loc-jukebox-63411-tele-van-av-ros': 'Tele van a város',                              # Victor B-26766 (Discography)
+    'loc-jukebox-70939-emilia-kering': 'Emilia (Keringő)',                                # Victor B-30618 (Discography: Emily (Waltz))
+    'loc-jukebox-71549-hunc-ut-a-l-ny-p-risban': 'Huncut a lány Párisban',                # Victor B-31029 (Discography: Parisban huncut a lany!)
+}
+
+
 def main():
     ap = argparse.ArgumentParser()
     first = next(s['start'] for s in json.load(open(os.path.join(ROOT, 'src', 'stations.json'), encoding='utf-8'))['stations'] if s['key'] == 'jukebox')
@@ -122,7 +143,7 @@ def main():
         print(f'screened: every title checked against the private list; {len(new)} more side{"s" if len(new) != 1 else ""} held')
     else:
         print('NOT SCREENED (--no-screen): sides new to the survey were not checked for slurs; held.json alone kept sides out')
-    # A file the measuring run (.github/workflows/jukebox-measure.yml) found no sound in: not a recording we can play.
+    # A file the measuring run (.github/workflows/measure.yml) found no sound in: not a recording we can play.
     mp = os.path.join(ROOT, 'catalog', 'measurements.json')
     # Its length as measured, where it has been: a file can be far shorter than the Archive lists it (1.5 s of silence).
     meas = {(m['id'], m['f']): m for m in (json.load(open(mp))['files'] if os.path.exists(mp) else []) if m.get('pool') == 'juke'}
@@ -159,7 +180,7 @@ def main():
             if ((x.get('downloads') or 0), -int(re.match(r'loc-jukebox-(\d+)', x['identifier'])[1])) <= ((o.get('downloads') or 0), -int(re.match(r'loc-jukebox-(\d+)', o['identifier'])[1])):
                 continue
         best[k] = (x, d, y)
-    e = sorted((y, x['identifier'], f"{x['identifier']}|{d['f']}|{round(d['secs'])}|{y}|{clean(d.get('loc_title') or x.get('title'))}|{clean(performers(d))}") for x, d, y in best.values())
+    e = sorted((y, x['identifier'], f"{x['identifier']}|{d['f']}|{round(d['secs'])}|{y}|{clean(LOST.get(x['identifier']) or d.get('loc_title') or x.get('title'))}|{clean(performers(d))}") for x, d, y in best.values())
     lib = {'k': 'jukebox', 'start': a.start,
            'note': "The Jukebox's library (research/jukebox/catalog.py): a year a week, from start; tools/ndlib.jukebox_crate gives a week's records.",
            'groups': [{'y': g, 'from': f, 'to': t} for g, f, t in GROUPS],

@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""The list of files a measuring run works through, for .github/workflows/measure.yml (audit M4, 4 Dec 2026).
+
+    python3 tools/measure_list.py LIBRARY
+
+Writes dist/measure-list.json, in the form tools/loudness_survey.js measures from, for one library:
+  catalog   every file the stations play, from catalog/ as it stands (Mission Control's tapes among them)
+  numbers   6925's whole library (research/numbers/curate.py --list), not only a week's share
+  jukebox   the Jukebox's whole library (catalog/jukebox.json), not only a year's records
+  holiday   the Christmas and New Year's programs (research/christmas/details.py --list)
+
+Each library's list was made a different way in each of four copies of the measuring workflow; this is the one place.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
+LIBRARIES = ('catalog', 'numbers', 'jukebox', 'holiday')
+
+
+def run(*cmd):
+    subprocess.run(cmd, cwd=ROOT, check=True)
+
+
+def write(library):
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    if library == 'catalog':
+        run('python3', 'tools/build.py')
+        run('node', 'tools/loudness_survey.js', 'pick', 'all', OUT)
+    elif library == 'numbers':
+        run('python3', 'research/numbers/curate.py', '--list')
+        shutil.copy(os.path.join(ROOT, 'dist', 'numbers-all.json'), OUT)
+    elif library == 'holiday':
+        run('python3', 'research/christmas/details.py', '--list')
+        shutil.copy(os.path.join(ROOT, 'dist', 'holiday-all.json'), OUT)
+    elif library == 'jukebox':
+        lib = json.load(open(os.path.join(ROOT, 'catalog', 'jukebox.json'), encoding='utf-8'))
+        files = [{'pool': 'juke', 'id': p[0], 'f': p[1], 'd': int(p[2]), 't': p[4]} for p in (e.split('|') for e in lib['e'])]
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump({'made': 'jukebox', 'seed': 0, 'pools': {'juke': {'files': len(files)}}, 'files': files}, f)
+    else:
+        sys.exit(f'measure_list.py: no library {library!r}; one of {", ".join(LIBRARIES)}')
+    n = len(json.load(open(OUT, encoding='utf-8'))['files'])
+    print(f'{library}: {n} files in dist/measure-list.json')
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    write(sys.argv[1])

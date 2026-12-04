@@ -75,6 +75,16 @@ const log = console.log; console.log = () => {};
 merge(out, [put('p0.json', [old[0], { id: 'a', f: '2.mp3', I: -19, gaps: [[5, 9]] }]), put('p1.json', [{ id: 'a', f: '1.mp3', error: 'timeout' }, { id: 'a', f: '3.mp3', I: -22 }, { id: 'b', f: '9.mp3', I: -18 }])]);
 console.log = log;
 eq(JSON.parse(fs.readFileSync(out, 'utf8')).files, [old[0], { id: 'a', f: '2.mp3', I: -19, gaps: [[5, 9]] }, { id: 'a', f: '3.mp3', I: -22 }, { id: 'b', f: '9.mp3', I: -18 }], 'merge: measured again replaces, a new failure doesn\'t, a mended one does, a new one joins');
+// plan (audit M4): what a measuring run would measure, worked out as measure works it out, and over how many
+// machines, one for every ten hours of sound and twenty at most.
+{
+  const { plan } = require('./loudness_survey.js');
+  const list = put('list.json', [{ id: 'a', f: '1.mp3', d: 600 }, { id: 'a', f: '3.mp3', d: 1200 }, { id: 'b', f: '9.mp3', d: 60 }, { id: 't', f: 'tape.mp3', d: 30 * 3600, cm: 'grid' }]);
+  fs.writeFileSync(out, JSON.stringify({ files: [{ id: 'a', f: '1.mp3', I: -20 }, { id: 'a', f: '3.mp3', error: 'HTTP 503' }, { id: 't', f: 'tape.mp3', I: -30, tv: 1 }] }));
+  eq(plan(list, out), { files: 4, todo: 1, hours: 60 / 3600, machines: 1 }, 'plan: only the file never measured');
+  eq(plan(list, out, { retryErrors: true, redoTapes: true }), { files: 4, todo: 3, hours: (1200 + 60 + 30 * 3600) / 3600, machines: 4 }, 'plan: and the failed one, and a tape measured by an earlier rule, over four machines for 30 hours');
+  eq(plan(list, put('none.json', [{ id: 'a', f: '1.mp3', I: -20 }, { id: 'a', f: '3.mp3', I: -21 }, { id: 'b', f: '9.mp3', I: -22 }, { id: 't', f: 'tape.mp3', I: -30, tv: 2 }])).machines, 0, 'plan: nothing left, no machines');
+}
 fs.rmSync(tmp, { recursive: true, force: true });
 
 console.log(fail ? `${fail} LEVELS TEST FAILURES` : 'ALL LEVELS TESTS PASSED');

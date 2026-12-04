@@ -8,19 +8,15 @@ Runs on GitHub's servers (the push workflow mission-feed.yml). Writes beside its
   talk.json         per sample file: the share of seconds with someone talking, and the quiet stretches,
                     from each second's loudness against the file's own noise floor (ffmpeg)
 """
-import concurrent.futures as cf, json, os, re, subprocess, tempfile, time, urllib.parse, urllib.request
+import concurrent.futures as cf, json, os, re, subprocess, sys, tempfile, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
 UA = 'needle-and-dial Mission Control survey (https://github.com/mattforney/needle-and-dial)'
 
 def fetch(url, binary=False):
-    for k in range(4):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=120) as r:
-                b = r.read(); return b if binary else b.decode('utf-8', 'replace')
-        except Exception:
-            if k == 3: raise
-            time.sleep(3 * (k + 1))
+    return archive.get(url, UA, timeout=120, pause=3, raw=binary, text=not binary)
 
 def per_second(item, name, cap):
     """Each second's RMS level (dBFS), the file's first cap seconds."""
