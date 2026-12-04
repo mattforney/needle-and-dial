@@ -186,7 +186,9 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .about h3{font:500 15px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;margin:14px 0 4px}.about div>h3:first-child{margin-top:4px}
 .about p,.about li{font-size:17px;text-wrap:pretty}
 .about p{margin:0 0 12px}.about .fine{font-size:15px;margin:0 0 6px;color:var(--kraft-ink2)}
-.about a{color:var(--kraft-ink);text-decoration-thickness:1px;text-underline-offset:3px}@media(hover:hover){.about a:hover{text-decoration-thickness:2px}}
+.about a,footer a{color:var(--kraft-ink);text-decoration-thickness:1px;text-underline-offset:3px}@media(hover:hover){.about a:hover,footer a:hover{text-decoration-thickness:2px}}
+.about .legal{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:4px;padding-top:10px;border-top:1px solid var(--kraft-rule)} /* the fine print: privacy, terms, takedowns (audit C2) */
+.about .legal p{font-size:15px;margin:0 0 8px;color:var(--kraft-ink2)}.about .legal-date{grid-column:1/-1}.about .legal h3{margin-top:4px}.about .legal code{font-size:14px;white-space:nowrap} /* not .fine, which lays its children in a row */
 .credits{list-style:none;margin:0;padding:0}.credits li{padding:5px 0;border-top:1px solid var(--kraft-rule);font-size:16px;line-height:1.4}
 .credits b{font:600 15px/1.4 var(--gothic);letter-spacing:.03em}
 kbd{font-family:var(--gothic);font-size:13px;padding:1px 6px;border-radius:4px;background:var(--kbd);box-shadow:inset 0 0 0 1px var(--brass-d)}
@@ -247,7 +249,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
   .presets button span{font-size:13px}.presets button .kf1{display:inline;margin-left:2px} /* with the space before the figure, about 5 px */
   .presets button i{display:inline}.presets button .kf2,.presets button .kh{display:none}
   .presets button .kl{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis} /* The Taper’s Section fits from 360 px up */
-  .row{grid-template-columns:1fr;gap:4px}.guide{padding:4px 16px 12px}.about{grid-template-columns:1fr;padding:18px 20px 10px}footer{padding:10px 20px 20px}
+  .row{grid-template-columns:1fr;gap:4px}.guide{padding:4px 16px 12px}.about{grid-template-columns:1fr;padding:18px 20px 10px}.about .legal{grid-template-columns:1fr}footer{padding:10px 20px 20px}
 }
 @media(max-width:380px){.sub{font-size:14px}}
 /* The smallest phones: smaller knobs and lettering. */
@@ -340,10 +342,34 @@ body.has-dbg .wrap{padding-bottom:42vh}
     <h3 id="rightsh">Rights, station by station</h3>
     <ul class="credits" id="rightsList" aria-labelledby="rightsh"></ul>
   </div>
+  <div class="legal" id="legal">
+    <p class="legal-date">Privacy, terms and takedowns, as of 3 December 2026.</p>
+    <div>
+      <h3 id="privacyh">Privacy</h3>
+      <p>Needle &amp; Dial has no accounts, no analytics, no advertising and no cookies, and it runs no server of its own. Nothing you do on the site is sent to us.</p>
+      <p><strong>What stays on your device.</strong> Your browser keeps a few settings in its local storage, so the radio comes back as you left it: the band and frequency you were tuned to, the volume and tone, your presets, and how long your last five tune-ins took to load (the radio uses that to land on the schedule). With the event log turned on (<code>?debug=1</code> in the address), it keeps the log too. None of this leaves your device unless you copy or share the log yourself. Clearing the site's data in your browser removes all of it.</p>
+      <p><strong>Who sees your address.</strong> Like any website's host, two services see your IP address. GitHub serves the site, and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>). The Internet Archive serves every recording you hear, and the radio checks with it from time to time that it is reachable. If you are signed in to the Archive in the same browser, it may tie these requests to your account (<a href="https://archive.org/about/terms.php" target="_blank" rel="noopener">the Archive's terms and privacy policy</a>).</p>
+      <p><strong>Reports.</strong> The Report link on the radio opens a form on GitHub with what was playing filled in. Sending it needs a GitHub account, and the report becomes a public issue under that account.</p>
+      <p><strong>Changes.</strong> If the site starts doing anything new with data (counting visits, say), this notice changes first, with a new date.</p>
+    </div>
+    <div>
+      <h3 id="termsh">Terms of use</h3>
+      <p>Needle &amp; Dial is a free, non-commercial radio site. It plays recordings from the Internet Archive on a fixed weekly schedule, charges nothing and carries no advertising.</p>
+      <p><strong>The recordings belong to their owners.</strong> Needle &amp; Dial doesn't host them: each one streams from its page on the Internet Archive, and the radio's card links to that page. Where the Archive lists a license, the card names it, with the credit the license asks for. Listening here gives you no rights in a recording. To use one any other way, follow its license or ask whoever holds the rights.</p>
+      <p><strong>What you'll hear.</strong> The recordings are of their time, and some carry its attitudes. 6925 plays pirate radio as it went out: some of it is crude or offensive, and Needle &amp; Dial endorses none of it. The station announcements are synthetic voices.</p>
+      <p><strong>As is.</strong> The site comes as it is, with no promise that it will be up, that a recording will play, or that the schedule will stay the same. A recording can drop off the air when the Archive removes it or when we take it down.</p>
+      <p><strong>Rights holders.</strong> If a recording here is yours and you want it off the air, see <a href="#takedownh">If a recording shouldn't be here</a>.</p>
+      <p><strong>Changes.</strong> These terms can change. The date above says when they last did.</p>
+    </div>
+    <div>
+      <h3 id="takedownh">If a recording shouldn't be here</h3>
+      <p>If you uploaded a recording, or hold the rights to one, and want it off a station, press Report on GitHub on the radio's card while it plays and choose “Rights problem”, or <a href="https://github.com/mattforney/needle-and-dial/issues/new?template=report.yml" target="_blank" rel="noopener">open a report</a> with the station and the title. It will be taken off the schedule. That part is on us, not the Archive. Removing the file from the Archive itself is a separate request to them, and <a href="https://help.archive.org/help/how-do-i-request-to-remove-something-from-archive-org/" target="_blank" rel="noopener">they explain how to make it</a>.</p>
+    </div>
+  </div>
 </section>
 </main>
 <div id="sr" class="sr" aria-live="polite"></div>
-<footer>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. Audio and metadata: Internet Archive contributors, Old Time Radio Researchers, LibriVox, the Great 78 Project, the Live Music Archive tapers, Musopen and the netlabels credited on air. Station announcements: synthetic voices made with Kokoro.</footer>
+<footer>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. Audio and metadata: Internet Archive contributors, Old Time Radio Researchers, LibriVox, the Great 78 Project, the Live Music Archive tapers, Musopen and the netlabels credited on air. Station announcements: synthetic voices made with Kokoro. <a href="#legal">Privacy, terms and takedowns</a>.</footer>
 </div>
 
 <div class="dbg" id="dbg" hidden><div class="dbg-h"><b>Debug log</b><button id="dbgShare" type="button" hidden>Share</button><button id="dbgCopy" type="button">Copy</button><button id="dbgClear" type="button">Clear</button></div><pre id="dbgLog"></pre></div>
