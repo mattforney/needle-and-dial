@@ -23,6 +23,22 @@ __HEAD__
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/limelight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script id="catalog" type="application/json">__CATALOG__</script>
+<script>
+// The page's weeks (audit A3): on the site each is a file beside the page, asked for here, as the head is read, so it
+// comes alongside the page; the page's own script, at the end, takes over these first requests. A <link rel=preload>
+// did as much in Chrome and Firefox, but WebKit, Safari's engine, asked for each file twice (found running the checks
+// there, audit T4).
+window.EARLY_WEEKS = { asked: {} };
+try {
+  window.EARLY_WEEKS.list = JSON.parse(document.getElementById('catalog').textContent);
+  for (const w of window.EARLY_WEEKS.list) if (w && typeof w.src === 'string' && !window.EARLY_WEEKS.asked[w.src]) {
+    const r = fetch(w.src);
+    r.catch(() => {}); // a failure is the page's script's to report, when it takes the request over
+    window.EARLY_WEEKS.asked[w.src] = r;
+  }
+} catch (e) {} // the page's script reads the list again, and fails as it would have
+</script>
 <style>
 /* VOICE: warm, nocturnal, tactile; a radio left on in a dark room.
    IDEA: a 1950s slide-rule dial receiver, plus the newspaper radio log beside it.
@@ -391,7 +407,6 @@ body.has-dbg .wrap{padding-bottom:42vh}
 
 <div class="dbg" id="dbg" hidden><div class="dbg-h"><b>Debug log</b><button id="dbgShare" type="button" hidden>Share</button><button id="dbgCopy" type="button">Copy</button><button id="dbgClear" type="button">Clear</button></div><pre id="dbgLog"></pre></div>
 
-<script id="catalog" type="application/json">__CATALOG__</script>
 <script id="announcements" type="application/json">__ANNOUNCE__</script>
 <script id="rights" type="application/json">__RIGHTS__</script>
 <script>
@@ -454,14 +469,14 @@ function paintDbg() { DBG.paint = 0; const pre = $('#dbgLog'); if (!DBG.on || !p
 
 // The weeks the page plays (audit A3, 4 Dec): this week's schedule and any drafted for later weeks. On the site each
 // is a file of its own beside the page (dist/weeks/, named by its content, so a browser's copy of an older week is
-// never taken for it), which the page's head preloads, so it comes alongside the page; the radio starts once they're
-// in. Written into the page they were two thirds of it, sent again with every build. A page with its weeks written
+// never taken for it), which the head asks for as it is read (EARLY_WEEKS), so it comes alongside the page; the radio
+// starts once they're in. Written into the page they were two thirds of it, sent again with every build. A page with its weeks written
 // in (a preview, next.html, a test's own) starts at once. A file that doesn't come is asked for again 2, 10 and 60
 // seconds on, then every five minutes, and at once when the page comes back into view or back online, as the
 // Jukebox's records are, with a line at the top saying the radio is waiting for it. A file that isn't there at all
 // is one a newer build replaced, and this page a browser's copy from before it: with a newer build out (version.json,
 // audit A2), the page loads that, once.
-const WEEKS = await loadWeeks(JSON.parse(document.getElementById('catalog').textContent));
+const WEEKS = await loadWeeks(window.EARLY_WEEKS.list || JSON.parse(document.getElementById('catalog').textContent));
 async function loadWeeks(list) {
   const t0 = performance.now();
   if (!Array.isArray(list) || !list.some((s) => s.src)) return list;
@@ -487,7 +502,7 @@ async function loadWeeks(list) {
   const one = async (s) => {
     for (let k = 0; ; k++) {
       try {
-        const r = await fetch(s.src);
+        const r = await (!k && window.EARLY_WEEKS.asked[s.src] ? window.EARLY_WEEKS.asked[s.src] : fetch(s.src)); // the head's request first
         if (r.status === 404 && !asked) { asked = true; newer(); }
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const w = await r.json();
@@ -947,7 +962,11 @@ function hpCoeffs(fs, fc = HIGHPASS) { const w = 2 * Math.PI * fc / fs, c = Math
 // leave at each end, which takes the thump down by 24 dB to a bump below 20 Hz. Web Audio only: on an
 // iPhone the page plays the file straight, as any player would.
 const FADE = 0.05;
-function fadeTo(v) { if (!A.pre) return; const p = A.pre.gain, t = A.ctx.currentTime; p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.setTargetAtTime(v, t, FADE); A.fadedOut = v === 0; if (!v) A.lastFade = { src: A.src, at: A.el.currentTime }; }
+// Where the fade is at time t, worked out from what was last set (A.fadeAt), not read from the gain: Firefox gives an
+// AudioParam's value as the last one set by .value, not where its automation has got to, so a fade-in starting from
+// that started at full volume, with a click (found running the checks in Firefox, audit T4).
+const fadeNow = (t) => { const f = A.fadeAt; return !f ? 1 : f.to + (f.from - f.to) * Math.exp(-Math.max(0, t - f.at) / FADE); };
+function fadeTo(v) { if (!A.pre) return; const p = A.pre.gain, t = A.ctx.currentTime, from = fadeNow(t); p.cancelScheduledValues(t); p.setValueAtTime(from, t); p.setTargetAtTime(v, t, FADE); A.fadeAt = { from, to: v, at: t }; A.fadedOut = v === 0; if (!v) A.lastFade = { src: A.src, at: A.el.currentTime }; }
 const fadeIn = () => fadeTo(1);
 // Fade out when the recording is within 0.4 s of where its sound ends (the ticks come every 0.2 s or so,
 // more slowly in the background), or of its slot's end in a week without a load gap.
@@ -967,7 +986,7 @@ function carry(src, kind, t0, len, loop, label, it, cont) {
   el.loop = !!loop;
   if (fresh) {
     A.swapAt = performance.now(); A.lockRetry = 0; A.lockTries = 0; A.aim = 0; A.seekAt = 0; A.over = false; A.waitAt = 0; A.progAt = 0;
-    if (A.pre) { const p = A.pre.gain, t = A.ctx.currentTime; p.cancelScheduledValues(t); p.setValueAtTime(kind === 'media' ? 0 : 1, t); A.fadedOut = false; }
+    if (A.pre) { const p = A.pre.gain, t = A.ctx.currentTime, v = kind === 'media' ? 0 : 1; p.cancelScheduledValues(t); p.setValueAtTime(v, t); A.fadeAt = { from: v, to: v, at: t }; A.fadedOut = false; }
     A.shown = ''; // not started yet, even when it is the same file loaded again
     if (A.g) ramp(A.g.gain, A.fade * A.lvl, 0.03);
     if (A.hum) { const f = (it && it.hp) || 10; for (const b of A.hum) b.frequency.setValueAtTime(f, A.ctx.currentTime); } // HUM for raw control-room tapes, out of the way otherwise
@@ -1772,7 +1791,7 @@ function runSelftest() {
   }).catch((err) => { $('#stRun').textContent = 'The self-test could not run in this browser: ' + (err && err.message || err); });
 }
 if (QS.get('selftest') === '1') runSelftest();
-window.SKY = { R, STATIONS, SCH, A, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, log: () => DBG.lines.join('\n'), clock: CLOCK, snapshots: SNAPS.map(s => s.from), get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
+window.SKY = { R, STATIONS, SCH, A, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, log: () => DBG.lines.join('\n'), clock: CLOCK, snapshots: SNAPS.map(s => s.from), get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
 })();
 </script>
 </body>
