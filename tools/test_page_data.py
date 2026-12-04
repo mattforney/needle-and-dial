@@ -55,6 +55,17 @@ check('noindex' not in listed and unlisted.startswith('<meta name="robots" conte
 check(page.count('<meta name="robots"') == 1 and page.index('<meta name="robots"') < page.index('</head>') and page.index('og:image" content') < page.index('og:image:width'),
       'the tags in the head, og:image before its width')
 
+# The content policy (audit S4): the page's own script and style by hash, data blocks left out (they never run),
+# right after the charset, nothing unsafe.
+import base64, hashlib  # noqa: E401,E402
+mini = '<!DOCTYPE html>\n<html><head>\n<meta charset="utf-8">\n<style>b{color:red}</style></head><body><script type="application/json">{"a":"<"}</script><script>var x = 1;</script></body></html>'
+out = ndlib.with_policy(mini)
+pol = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', out)
+h = lambda t: "'sha256-%s'" % base64.b64encode(hashlib.sha256(t.encode()).digest()).decode()  # noqa: E731
+check(pol and out.index(pol.group(0)) == out.index('<meta charset="utf-8">') + len('<meta charset="utf-8">\n'), 'the policy right after the charset')
+check(pol and f"script-src {h('var x = 1;')};" in pol.group(1) and f"style-src {h('b{color:red}')};" in pol.group(1), f'the hashes of the script and the style: {pol and pol.group(1)}')
+check(pol and "default-src 'none'" in pol.group(1) and 'unsafe' not in pol.group(1) and 'data:' not in pol.group(1), 'nothing by default, nothing unsafe')
+
 # fill_page wants every placeholder, each once in the template
 for wrong in (dict(values, __EXTRA__='x'), {k: v for k, v in values.items() if k != '__RIGHTS__'}):
     try:

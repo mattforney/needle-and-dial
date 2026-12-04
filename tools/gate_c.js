@@ -80,6 +80,8 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.route(/archive\.org\/metadata/, (r) => r.fulfill({ status: 200, body: '{}' }));
   await ctx.route(/archive\.org\/download/, (r) => r.fulfill({ status: 200, contentType: 'audio/wav', body: SILENCE }));
+  // What the page's content policy refuses along the way (audit S4): the walk below goes where the playback checks don't.
+  await ctx.addInitScript(() => { window.__csp = []; addEventListener('securitypolicyviolation', (e) => window.__csp.push(`${e.effectiveDirective} ${e.blockedURI || ''}`.trim()), true); });
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(base); await page.evaluate(() => document.fonts.ready); await sleep(600);
@@ -106,9 +108,11 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       const clip = { x: Math.max(0, x - pad), y: Math.max(0, y - pad), width: Math.min(1440, w + 2 * pad), height: h + 2 * pad };
       if (clip.y >= 0 && clip.y + clip.height <= 900 && clip.width > 0) {
         const on = PNG.sync.read(await page.screenshot({ clip }));
-        await page.evaluate(() => { const e = document.activeElement; e.dataset.gc = '1'; }); await page.addStyleTag({ content: '[data-gc]{outline-color:transparent!important}' });
+        // The outline hidden on the element itself: a style sheet added to the page would be refused by its content
+        // policy (audit S4), which only lets in the page's own.
+        await page.evaluate(() => { const e = document.activeElement; e.dataset.gc = '1'; e.style.setProperty('outline-color', 'transparent', 'important'); });
         const off = PNG.sync.read(await page.screenshot({ clip }));
-        await page.evaluate(() => { const e = document.querySelector('[data-gc]'); if (e) delete e.dataset.gc; [...document.querySelectorAll('style')].pop().remove(); });
+        await page.evaluate(() => { const e = document.querySelector('[data-gc]'); if (e) { delete e.dataset.gc; e.style.removeProperty('outline-color'); } });
         const rs = [];
         for (let k = 0; k < on.data.length; k += 4) { const a = [on.data[k], on.data[k + 1], on.data[k + 2]], b = [off.data[k], off.data[k + 1], off.data[k + 2]]; if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) > 60) rs.push(ratio(lum(...a), lum(...b))); }
         rs.sort((p, q) => p - q);
@@ -207,6 +211,8 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   const hiddenFocusable = await page.evaluate(() => [...document.querySelectorAll('[aria-hidden="true"]')].flatMap((h) => [h, ...h.querySelectorAll('*')]).filter((e) => e.matches('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')).length);
   check('nothing focusable is hidden from assistive technology', !hiddenFocusable, hiddenFocusable + ' elements');
   check('no script errors along the way', !errors.length, errors.join(' | '));
+  const refused = await page.evaluate(() => window.__csp || []);
+  check('the content policy refused nothing along the way', !refused.length, refused.join(' | '));
 
   // ---- Morning: Today's Radio Log shows about forty listings, then folds the rest of the day behind one button,
   // so a keyboard doesn't face some 700 stops. Run in a time zone where it is 7 AM now, whatever the hour here.
@@ -290,7 +296,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       const ap = await actx.newPage(), aerr = [];
       ap.on('pageerror', (e) => aerr.push(String(e)));
       await ap.goto(base); await ap.evaluate(() => document.fonts.ready); await sleep(600);
-      await ap.addScriptTag({ content: AXE });
+      await ap.evaluate(AXE); // run as the test's own code: a script added to the page would be refused by its content policy
       for (const state of ['off', 'playing']) {
         if (state === 'playing') { await ap.click('#power'); await sleep(500); await ap.click('#presets button[data-slot="1"]'); await sleep(2500); }
         const v = await ap.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, resultTypes: ['violations'] }))

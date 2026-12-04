@@ -29,7 +29,7 @@ import shutil
 import subprocess
 import sys
 
-from ndlib import BREAK, GAP, ROOT, SITE, TABLE, catalog_levels, date_week, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index
+from ndlib import BREAK, GAP, ROOT, SITE, TABLE, catalog_levels, date_week, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index, with_policy
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -135,11 +135,12 @@ ENGINE = '// ==ENGINE==\n' + engine.replace(REQUIRE, script_json(TABLE)) + '// =
 def page_html(catalog, build, debug=False, preview=None):
     """The page: the template with the engine, a catalog (inline_for), the announcements, the credits, the build's
     name, whether the debug log is on, and a preview's note (or none) written in. Search engines may list only the
-    live page, and that only once src/site.json says so (audit C5): a preview or a debug copy, never."""
+    live page, and that only once src/site.json says so (audit C5): a preview or a debug copy, never. Last, the page's
+    content policy, with its own script's hash (audit S4)."""
     assert re.fullmatch(r'[0-9A-Za-z+ :.-]+', build), build  # it goes in a quoted string as it is
     listed = SITE['listed'] and preview is None and not debug
-    return fill_page(tpl, {'__HEAD__': head_tags(listed), '__ENGINE__': ENGINE, '__CATALOG__': catalog, '__ANNOUNCE__': ann, '__RIGHTS__': rights,
-                           '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__PREVIEW__': script_json(preview)})
+    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__ENGINE__': ENGINE, '__CATALOG__': catalog, '__ANNOUNCE__': ann, '__RIGHTS__': rights,
+                                       '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__PREVIEW__': script_json(preview)}))
 
 
 # Later snapshots go on the page as just the stations, and the items' levels, that differ from the one
