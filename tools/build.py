@@ -23,11 +23,12 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 
-from ndlib import BREAK, GAP, ROOT, catalog_levels, date_week, head_catalog, in_effect, load_snapshots, week_date, week_index
+from ndlib import BREAK, GAP, ROOT, TABLE, catalog_levels, date_week, fill_page, head_catalog, in_effect, load_snapshots, script_json, week_date, week_index
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -109,22 +110,32 @@ shutil.rmtree(ROOT / 'dist' / 'jukebox', ignore_errors=True)  # the Jukebox's we
 # The page's fonts, served from beside it (fonts/: Limelight, Oswald and Newsreader under the SIL Open Font License).
 shutil.rmtree(ROOT / 'dist' / 'fonts', ignore_errors=True)
 shutil.copytree(ROOT / 'fonts', ROOT / 'dist' / 'fonts')
-ann = json.dumps(announcements(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+# Everything the build writes into the page's scripts is JSON from script_json, with every '<' escaped (audit S5), and
+# goes in with fill_page, in one pass over the template (page_html, below).
+ann = script_json(announcements())
 # Licences and credits for the cards (tools/rights.py, audit C3): the items under a Creative Commons licence, and the
-# licences' names and links. Every '<' is escaped, so no text in it can close the script block.
+# licences' names and links.
 rp = ROOT / 'catalog' / 'rights.json'
 rj = json.loads(rp.read_text(encoding='utf-8')) if rp.exists() else {}
-rights = json.dumps({'licences': rj.get('licences', {}), 'items': rj.get('items', {})}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+rights = script_json({'licences': rj.get('licences', {}), 'items': rj.get('items', {})})
 tpl = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
-assert all(tpl.count(k) == 1 for k in ('__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__'))
 # The schedule engine (src/engine.js) goes in whole, between the markers tools/test_playback.js finds in a built page,
-# with its station table (src/stations.json) written in where the engine require()s it, every '<' escaped (audit M2).
+# with its station table (src/stations.json) written in where the engine require()s it (audit M2). The engine is
+# code, written in as it is: it may not hold the sequences that would end its script element or keep it from ending.
 engine = (ROOT / 'src' / 'engine.js').read_text(encoding='utf-8')
 REQUIRE = "require('./stations.json')"
-assert engine.count(REQUIRE) == 1 and '</script' not in engine.lower()
-table = json.dumps(json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8')), ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
-tpl = tpl.replace('__ENGINE__', '// ==ENGINE==\n' + engine.replace(REQUIRE, table) + '// ==/ENGINE==')
-tpl = tpl.replace('__ANNOUNCE__', ann).replace('__RIGHTS__', rights)
+assert engine.count(REQUIRE) == 1 and not any(x in engine.lower() for x in ('</script', '<!--', '<script'))
+ENGINE = '// ==ENGINE==\n' + engine.replace(REQUIRE, script_json(TABLE)) + '// ==/ENGINE=='
+
+
+def page_html(catalog, build, debug=False, preview=None):
+    """The page: the template with the engine, a catalog (inline_for), the announcements, the credits, the build's
+    name, whether the debug log is on, and a preview's note (or none) written in."""
+    assert re.fullmatch(r'[0-9A-Za-z+ :.-]+', build), build  # it goes in a quoted string as it is
+    return fill_page(tpl, {'__ENGINE__': ENGINE, '__CATALOG__': catalog, '__ANNOUNCE__': ann, '__RIGHTS__': rights,
+                           '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__PREVIEW__': script_json(preview)})
+
+
 # Later snapshots go on the page as just the stations, and the items' levels, that differ from the one
 # before; an item whose levels went away is listed as null.
 def changed_levels(a, b):
@@ -175,17 +186,18 @@ def crates_out(weeks):
 def inline_for(weeks):
     weeks = crates_out(airing_only(weeks))
     slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': {k: v for k, v in b['catalog'].items() if a['catalog'].get(k) != v}}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in zip(weeks, weeks[1:])]
-    return json.dumps(slim, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return script_json(slim)
 
 
 BUILD = build_id()
-html = tpl.replace('__CATALOG__', inline_for(page)).replace('__BUILD__', BUILD)
+catalog = inline_for(page)
+html = page_html(catalog, BUILD)
 # Beside the page, its build: an open page asks for it every hour, and loads a newer one (audit A2, 3 Dec)
 (ROOT / 'dist' / 'version.json').write_text(json.dumps({'build': BUILD}) + '\n', encoding='utf-8')
 noindex = lambda h: h.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)  # a preview copy stays out of search results
-(ROOT / 'dist' / 'index.html').write_text(html.replace('__DEBUG__', 'false').replace('__PREVIEW__', 'null'), encoding='utf-8')
+(ROOT / 'dist' / 'index.html').write_text(html, encoding='utf-8')
 if '--debug' in sys.argv[1:]:
-    (ROOT / 'dist' / 'index-debug.html').write_text(html.replace('__DEBUG__', 'true').replace('__PREVIEW__', 'null'), encoding='utf-8')
+    (ROOT / 'dist' / 'index-debug.html').write_text(page_html(catalog, BUILD, debug=True), encoding='utf-8')
 if '--preview' in sys.argv[1:]:
     lv_path = ROOT / 'catalog' / 'levels.json'
     # and any station the catalog has that the snapshots don't yet (a new one, before its first week), so it can be heard
@@ -195,8 +207,7 @@ if '--preview' in sys.argv[1:]:
     when = datetime.date.fromisoformat(made).strftime('%-d %b') if made else ''
     note = (f"The new levels (catalog/levels.json{' of ' + when if when else ''}), a {GAP} s load gap before each recording and {BREAK} s station breaks, on this week's schedule. "
             "Trims and gaps change some lengths, so it won't match the live site minute for minute. Use Chrome or Firefox on a computer: an iPhone can't set levels.")
-    pv = noindex(tpl.replace('__CATALOG__', inline_for(weeks)).replace('__BUILD__', build_id() + ' preview').replace('__DEBUG__', 'false'))
-    (ROOT / 'dist' / 'preview.html').write_text(pv.replace('__PREVIEW__', json.dumps({'note': note}, ensure_ascii=False).replace('</', '<\\/')), encoding='utf-8')
+    (ROOT / 'dist' / 'preview.html').write_text(noindex(page_html(inline_for(weeks), build_id() + ' preview', preview={'note': note})), encoding='utf-8')
     print('preview: levels for', sum(len(v) for s in weeks for v in (s.get('levels') or {}).values()), 'files in', ', '.join(s['from'] for s in weeks))
 if '--next' in sys.argv[1:]:
     # dist/next.html: the live page with the station the catalog has and the snapshots don't yet (a new station,
@@ -207,8 +218,7 @@ if '--next' in sys.argv[1:]:
     names = {'mission': 'Mission Control (KAPO, 1200 AM)', 'jukebox': 'The Jukebox (WJBX, 1170 AM)'}
     note = (f"{', '.join(names.get(k, k) for k in new) or 'Nothing new'} isn't on the live site yet: this copy adds it to this week's schedule. "
             "Everything else is the live schedule.")
-    nx = noindex(tpl.replace('__CATALOG__', inline_for(weeks)).replace('__BUILD__', build_id() + ' next').replace('__DEBUG__', 'false'))
-    (ROOT / 'dist' / 'next.html').write_text(nx.replace('__PREVIEW__', json.dumps({'note': note, 'limiter': False}, ensure_ascii=False).replace('</', '<\\/')), encoding='utf-8')
+    (ROOT / 'dist' / 'next.html').write_text(noindex(page_html(inline_for(weeks), build_id() + ' next', preview={'note': note, 'limiter': False})), encoding='utf-8')
     print('next: adds', ', '.join(new) or 'nothing', 'with levels for', sum(len(v) for v in extra.values()), 'files')
 print('catalog bytes', len(blob.encode()), 'sha256', hashlib.sha256(blob.encode()).hexdigest()[:16])
 print('week', k, '(' + week_date(k) + '); snapshots on the page:', ', '.join(s['from'] for s in page))
