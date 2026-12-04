@@ -363,7 +363,13 @@ async function presetUndo(browser) {
 // The whole Archive out of reach: the card says so instead of blaming one file after another, and a station that
 // loads again clears it.
 async function archiveOutage(browser) {
-  const sc = { at: end(a.c), first: a.c, lead: 40, failAll: true };
+  // After the outage the check tunes the first preset, WHOX, wherever its program is, so its items around then get
+  // stand-ins at their own length. A 240 s stand-in for a program 23 minutes in reads as a file ending early, and with
+  // under a minute of the slot left the page bridges it with the interval signal, so nothing plays within the check's
+  // 20 s: it failed so on 4 Dec 2026, in Chrome and WebKit alike, whenever WHOX was in a program's last minute.
+  const W = api.STATIONS.find((x) => x.key === 'whodunit'), len = {};
+  for (let c = SCH.at(W, end(a.c) - 40); c.start < end(a.c) + 60; c = SCH.at(W, c.start + c.seg.d + 0.01)) if (c.seg.f) len[url(c.seg)] = c.seg.nd || c.seg.d;
+  const sc = { at: end(a.c), first: a.c, lead: 40, failAll: true, len };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
   t.started = true; // nothing can start: that is the point
   const { page } = t, problems = [], card = () => page.evaluate(() => document.querySelector('#card').textContent);
