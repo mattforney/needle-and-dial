@@ -46,6 +46,7 @@ Prototype. Not affiliated with the Internet Archive. Station call letters are fi
 | `tools/hashcheck.py` | Prints a size and hash for each station catalog |
 | `research/ia-survey/` | The survey of Internet Archive audio that future stations draw on |
 | `research/archive.py` | The Archive requests every survey and lookup script makes, in one place (audit M4): each retried on what passes (a timeout, a dropped connection, 429 and 5xx, as long as a Retry-After asks) and not on any other error, the scrape API's cursor loop and the advanced search; each script names itself in its user agent. `tools/test_archive_lib.py` tests it offline |
+| `research/experiments/` | The workflows of November's one-off experiments (the remeasure, the trim and limiter clips, Safari and the CBS ad), kept as a record when their branches went on 4 Dec: the branches held 99 MB of audio clips, three quarters of the repository (audit P2). What else they held is beside the notes that use it |
 | `research/scrub.py` | Takes e-mail addresses out of the Archive metadata the research scripts save: an uploader becomes a hash of the address, any other address `[address]` (audit S2). The surveys call it; run it on a file to scrub one already saved |
 | `research/numbers/` | 6925's library: `survey.py` and `details.py` (what the Archive holds of numbers stations, shortwave pirates and the 1960s offshore stations, run on GitHub's servers), `airchecks.py` (the station, frequency, mode and time in a recording's name) `stations.json` (each station's name and the spellings listeners give it, and the pairs of names kept apart) and `curate.py`, which writes `catalog/numbers.json` and `curate.md`, the list for review: what's in, what's held and what Matt has cleared (`held.json`), and why the rest was left out. Its slur screen reads a private term list kept outside the repository (`~/screen/6925.txt`, or `ND_SCREEN`); without one it stops, unless run with `--no-screen`, and `curate.md` says whether it was screened |
 
@@ -71,6 +72,7 @@ node tools/test_playback.js  # playback checks in headless Chrome (set CHROME_PA
 node tools/gate_c.js         # Gate C: keyboard, screen reader and axe-core checks in headless Chrome
 python3 tools/test_screens.py     # the catalog builders stop when their private slur screen is missing
 python3 tools/test_privacy.py     # no e-mail address in the repository (research/scrub.py replaces any)
+python3 tools/test_repo.py        # the repository stays small: audio only in audio/, no file over 5 MB but the measurements (audit P2)
 python3 tools/test_rights.py      # licenses and credits: the lookup's rules, and catalog/rights.json against the catalogs and the page
 python3 tools/test_archive_lib.py # the Archive requests every survey and lookup script makes (research/archive.py), against a fake Archive
 python3 tools/test_page_data.py   # what the build writes into the page's scripts: no '<' in its data, read back as it went in
