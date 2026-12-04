@@ -104,7 +104,8 @@ def parse(text):
         out['utc'] = f'{tm.group(1)}:{tm.group(2)}'
     # Date
     pats = [
-        (rf'(?<!\d)(\d{{1,2}})[ -]{MONTH}[ -,]*(\d{{4}}|\d{{2}})(?!\d)', lambda g: _date(g[2], MON[g[1][:3].lower()], g[0])),
+        # 23 Dec 2012, 23-Dec-12, and run together as some listeners write it, 23DEC12 (audit T6)
+        (rf'(?<!\d)(\d{{1,2}})[ -]?{MONTH}[ -,]*(\d{{4}}|\d{{2}})(?!\d)', lambda g: _date(g[2], MON[g[1][:3].lower()], g[0])),
         (rf'{MONTH}\s+(\d{{1,2}}),?\s+(\d{{4}})', lambda g: _date(g[2], MON[g[0][:3].lower()], g[1])),
         (r'(?<!\d)(\d{2})-(\d{2})(?:_\d{2}(?:-\d{2})?)?-(\d{2})(?!\d)', lambda g: _date(g[2], g[0], g[1])),  # Sealord MM-DD-YY; a night
         # past midnight MM-DD_DD-YY, or MM-DD_MM-DD-YY into a new month (10-31_11-01-13: 31 Oct 2013, not 2001)
@@ -136,7 +137,7 @@ def parse(text):
     else:
         cut = [x.start() for x in [re.search(r'(?<!\d)\d{1,2}[-/]\d{1,2}[-/]\d{2,4}', t), re.search(r'\d{4}\s*(?:utc|z\b)', t, re.I),
                                    re.search(r'[-_ ]\d{2}[-_ ](?:19[6-9]\d|20[0-2]\d)\b', t),
-                                   re.search(r'[-_ ](?:19[6-9]\d|20[0-2]\d)\b', t), re.search(r'(?<!\d)\d{1,2}\s' + MONTH + r'\s\d{2,4}', t, re.I),
+                                   re.search(r'[-_ ](?:19[6-9]\d|20[0-2]\d)\b', t), re.search(r'(?<!\d)\d{1,2}\s?' + MONTH + r'\s?\d{2,4}', t, re.I),
                                    re.search(r'\d{4}-\d{2}-\d{2}', t)] if x]
         head = t[:min(cut)] if cut else t
     head = re.sub(r'(?i)\s*(?:\bon\b|\bvia\b)?\s*$', '', head)
