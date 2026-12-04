@@ -811,14 +811,18 @@ if (snapshotted) {
 const HTML_LV = snapshotted ? inlined(INLINE_LV) : HTML;
 const SCH_LV = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_LV)) : null;
 // The load gap (weeks from 30 Nov): this week with a 2 s gap and every 78 cut to 20 s of sound from 3 s
-// in, so each record's slot is 22 s. A record that follows on loads in its lead and starts from its skip
+// in (GAP_SOUND), so each record's slot is 22 s. A record that follows on loads in its lead and starts from its skip
 // point, ahead of the schedule; one whose file ends in the gap waits in silence, not the interval signal;
 // one that loads slower than the gap starts late from its skip point without jumping into it, finishes
 // past its slot, and the next one, loading quickly, is on time again.
+// In WebKit on GitHub's Mac runner a recording plays 5 to 8% slower than the page's clock, so over 20 s of sound it
+// falls a second or more behind, and the file that should end in the 2 s gap sometimes ran past it (4 Dec 2026). There
+// each 78 is cut to 10 s, which keeps that drift well inside the gap (to about 12% slow); the check is the same.
+const GAP_SOUND = ENGINE === 'webkit' ? 10 : 20;
 const INLINE_GAP = snapshotted ? thisWeek({ gap: 2 }) : null;
 if (snapshotted) {
   const g78 = api.parseCatalog(INLINE_GAP[0].catalog).g78, LV = {};
-  for (const x of g78) (LV[x.id] = LV[x.id] || {})[x.f] = [0, SKIP, SKIP + 20];
+  for (const x of g78) (LV[x.id] = LV[x.id] || {})[x.f] = [0, SKIP, SKIP + GAP_SOUND];
   INLINE_GAP[0].levels = LV;
 }
 const HTML_GAP = snapshotted ? inlined(INLINE_GAP) : HTML;
@@ -829,8 +833,8 @@ async function gapPlay(browser) {
   const nx = (c) => SCH_GAP.at(S, c.start + c.seg.d + 0.01), rec = (c) => c.seg.k === 'music' && c.seg.lead === 2;
   let c = SCH_GAP.at(S, tnow() + 90), n1 = nx(c), n2 = nx(n1), n3 = nx(n2);
   for (let k = 0; k < 2000 && !(rec(c) && rec(n1) && rec(n2) && rec(n3)); k++) { c = n1; n1 = n2; n2 = n3; n3 = nx(n3); }
-  const sc = { at: n1.start, first: c, lead: 12, html: HTML_GAP, slow: new Set([url(n2.seg)]),
-    len: { [url(c.seg)]: SKIP + 23, [url(n1.seg)]: SKIP + 20.5, [url(n2.seg)]: SKIP + 23, [url(n3.seg)]: SKIP + 23 } };
+  const sc = { at: n1.start, first: c, lead: GAP_SOUND / 2 + 2, html: HTML_GAP, slow: new Set([url(n2.seg)]), // the page opens mid-record
+    len: { [url(c.seg)]: SKIP + GAP_SOUND + 3, [url(n1.seg)]: SKIP + GAP_SOUND + 0.5, [url(n2.seg)]: SKIP + GAP_SOUND + 3, [url(n3.seg)]: SKIP + GAP_SOUND + 3 } };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
   const { page } = t, problems = [];
   // the fade before the high-pass: up once the first record plays, down by the end of its sound
@@ -839,7 +843,7 @@ async function gapPlay(browser) {
   if (!(up > 0.9)) problems.push(`the fade-in had reached ${up.toFixed(2)} a second into the record`);
   // and down where its sound ends, before the file runs out (where the page last faded out, read after the fact)
   await until(page, n2.start + 1);
-  const lf = await page.evaluate(() => window.SKY.A.lastFade || null), out = SKIP + 20;
+  const lf = await page.evaluate(() => window.SKY.A.lastFade || null), out = SKIP + GAP_SOUND;
   if (!lf || lf.src !== url(n1.seg)) problems.push('the first record never faded out: ' + JSON.stringify(lf));
   else if (!(lf.at > out - 0.6 && lf.at < out + 0.1)) problems.push(`the first record faded out at ${lf.at.toFixed(2)} s, its sound ends at ${out} s`);
   await until(page, n3.start + 5);
@@ -857,7 +861,7 @@ async function gapPlay(browser) {
   if (!fin || !(+fin[1] > 0.1 && +fin[1] < (ENGINE === 'webkit' ? 2.5 : 1.5))) problems.push('the slow record should finish past its slot: ' + (fin ? fin[0] : 'no line')); // WebKit starts a slow file about half a second later
   if (/^.* cut .* unplayed/m.test(log)) problems.push('a record was cut: ' + /^.* cut .* unplayed/m.exec(log)[0]);
   if (/resync|interval signal/.test(log)) problems.push('unexpected: ' + /.*(resync|interval signal).*/.exec(log)[0]);
-  if (!new RegExp('→ ' + S.call + ' music .* at 0 of 20 s, from ' + SKIP.toFixed(1) + ' s').test(log)) problems.push('the record lines should give the time in the recording, without the lead');
+  if (!new RegExp('→ ' + S.call + ' music .* at 0 of ' + GAP_SOUND + ' s, from ' + SKIP.toFixed(1) + ' s').test(log)) problems.push('the record lines should give the time in the recording, without the lead');
   if (!/schedule: this week has a 2 s load gap/.test(log)) problems.push('no load gap line in the log');
   return finish(t, name, problems);
 }
