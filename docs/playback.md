@@ -12,6 +12,20 @@
   a radio that's off loads it at once; one that's playing says so in a line at the top, and loads it when switched off
   (audit A2).
 
+## The dial and the presets
+
+- One pointer serves all three scales, as on a set with a single tuning capacitor: the band switch, or B, leaves it
+  where it stands and reads the other scale there, so AM 640 is FM 89.4 and SW 6.195.
+- Power first: with the set off, a preset key moves the pointer, and the set stays quiet until Power. The station rows
+  and the Radio Log still switch on and tune in one tap.
+- Each band has six keys. A press tunes; a hold, or Shift with the key's number, saves the dial's frequency there,
+  with Undo under the keys for 10 seconds (and Ctrl+Z).
+- Once a band's keys differ from the ones it came with, Reset and Share show under them. Reset puts the band's keys
+  back, with Undo. Share makes a link, the page's address with `#FM=89.5,93.3,…` (each key's figure, an empty key
+  blank), through a phone's share sheet or copied elsewhere. Opened, the link sets that band's keys, with Undo for 30
+  seconds, and the address drops it; a link that isn't six frequencies or fewer, each where its band's dial reaches,
+  is left alone.
+
 ## The carrier
 
 - One audio element, the carrier, plays everything: programs, station IDs, interval signals and silence. It changes

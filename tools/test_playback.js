@@ -250,8 +250,11 @@ async function open(browser, sc, opt) {
   await page.goto('http://nd.test/?debug=1' + (sc.qs ? '&' + sc.qs : '') + (process.env.ND_QS ? '&' + process.env.ND_QS : ''));
   // The preset key with the station's call letters on it: the keys are drawn again when a station comes on the
   // dial after the page is up (WJBX, once its week's records are in), which moves the stations' places in the list.
+  // With the set off a key only moves the pointer (power first), so Power, a tap, turns it on there once it's moved.
   await page.click(`#presets button[data-key="${S.key}"]`);
-  if (sc.tune) await page.evaluate(([b, f]) => window.SKY.sweepTo(b, f, 1), sc.tune); // on from the preset (a tap), then over to the station the check is about
+  await page.waitForFunction((f) => Math.abs(window.SKY.R.f[window.SKY.R.band] - f) < 0.01, S.f, { timeout: 5000 }).catch(() => {});
+  await page.click('#power');
+  if (sc.tune) await page.evaluate(([b, f]) => window.SKY.sweepTo(b, f, 1), sc.tune); // then over to the station the check is about
   const firstUrl = url(sc.first.seg);
   let started = false;
   for (let i = 0; i < 40 && !started; i++) { started = (await players(page)).some((p) => p.src === firstUrl && p.t > 0.2); if (!started) await sleep(200); }
@@ -322,6 +325,7 @@ async function presetBanks(browser) {
   await page.click('#bFM'); await sleep(800);
   const fm = await bank();
   if (fm.join() !== [CALL.nocturne, CALL.freeform, CALL.tapers, 4, 5, 6].join()) problems.push('FM bank is ' + fm.join());
+  await page.click('#presets button[data-slot="1"]'); await sleep(1500); // the band switch left the pointer where it was: on to Free Form
   // The hold is a real press at the button's spot on screen: bring the bank to the top, above the debug
   // panel pinned to the bottom of the window (whether it covered the button depended on the card's height).
   await page.evaluate(() => document.querySelector('#presets').scrollIntoView({ block: 'start' })); await sleep(100);
@@ -369,6 +373,76 @@ async function presetUndo(browser) {
   const reloaded = await bank();
   if (reloaded.join() !== before.join()) problems.push('after a reload the bank is ' + reloaded.join());
   return finish(t, 'preset saved over another: Undo and Ctrl+Z', problems);
+}
+
+// One pointer, power first (4 Dec 2026): with the set off a key moves the pointer and the set stays quiet until Power;
+// the band switch, from the button or B, leaves the pointer where it stands and reads the other scale there.
+async function onePointer(browser) {
+  const sc = { at: end(a.c), first: a.c, lead: 40 };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  const st = () => page.evaluate(() => { const R = window.SKY.R; return { on: R.on, band: R.band, f: R.f[R.band], x: parseFloat(document.querySelector('#needle').style.left), sr: document.querySelector('#sr').textContent, playing: (window.SKY.A.el && !window.SKY.A.el.paused) || false }; });
+  await page.click('#power'); await sleep(500);
+  const W = api.STATIONS.find((x) => x.key === 'whodunit');
+  await page.click(`#presets button[data-key="${W.key}"]`); await sleep(1200);
+  const off = await st();
+  if (off.on || off.playing) problems.push('a preset pressed with the set off turned it on');
+  if (Math.abs(off.f - W.f) > 0.01) problems.push(`with the set off, the key moved the pointer to ${off.f}, not ${W.f}`);
+  if (!/Power/.test(off.sr)) problems.push('pressing a key with the set off did not say Power turns it on: ' + off.sr);
+  await page.click('#power');
+  for (let i = 0; i < 30 && (await page.evaluate(() => window.SKY.TUNED && window.SKY.TUNED.call)) !== CALL.whodunit; i++) await sleep(200);
+  if ((await page.evaluate(() => window.SKY.TUNED && window.SKY.TUNED.call)) !== CALL.whodunit) problems.push('Power did not come on where the key left the pointer');
+  const at = await st(), pos = await page.evaluate(([b, f]) => window.SKY.posOf(b, f), [at.band, at.f]);
+  for (const [how, b] of [['#bFM', 'FM'], ['#bSW', 'SW'], ['b', 'AM']]) {
+    if (how === 'b') { await page.evaluate(() => document.activeElement.blur()); await page.keyboard.press('b'); } else await page.click(how);
+    await sleep(300);
+    const s2 = await st(), want = await page.evaluate(([bb, x]) => window.SKY.fAt(bb, x), [b, pos]);
+    if (s2.band !== b) problems.push(`${how} did not switch to ${b}`);
+    if (Math.abs(s2.x - at.x) > 1) problems.push(`switching to ${b} moved the pointer from ${at.x} to ${s2.x} px`);
+    if (Math.abs(s2.f - want) > 0.01) problems.push(`on ${b} the pointer reads ${s2.f}, not ${want.toFixed(2)}`);
+    if (!s2.sr.length) problems.push(`switching to ${b} said nothing`);
+  }
+  return finish(t, 'one pointer, power first: a key with the set off, the band switch', problems);
+}
+
+// Reset and Share, under the keys once a bank differs from the one it came with: Reset puts it back, with Undo, and
+// Share gives a link (#FM=89.5,…) that sets the bank where it's opened, with Undo; a link that isn't one is left alone.
+async function bankTools(browser) {
+  const sc = { at: end(a.c), first: a.c, lead: 40 };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  const bank = () => page.evaluate(() => [...document.querySelectorAll('#presets button')].map((b) => b.querySelector('b').textContent).join(','));
+  const shown = (sel) => page.evaluate((x) => { const e = document.querySelector(x); return !!e && !e.closest('[hidden]') && getComputedStyle(e).display !== 'none' && e.getClientRects().length > 0; }, sel);
+  if (await shown('#presetReset')) problems.push('Reset shows while the AM bank is the one it came with');
+  await page.click('#bFM'); await sleep(300); await page.click('#presets button[data-slot="1"]'); await sleep(1500);
+  await page.keyboard.press('Shift+Digit4'); await sleep(300);
+  const custom = await bank();
+  if (custom !== [CALL.nocturne, CALL.freeform, CALL.tapers, CALL.freeform, 5, 6].join()) problems.push('Shift+4 saved the FM bank as ' + custom);
+  if (!(await shown('#presetReset')) || !(await shown('#presetShare'))) problems.push('Reset and Share do not show once the FM bank is changed');
+  const names = await page.evaluate(() => ['#presetReset', '#presetShare'].map((x) => document.querySelector(x).getAttribute('aria-label')));
+  if (names.join() !== 'Reset the FM presets,Share the FM presets') problems.push('Reset and Share are named ' + names.join(' / '));
+  const link = await page.evaluate(() => window.SKY.bankLink('FM')), fq = (k) => api.STATIONS.find((x) => x.key === k).f.toFixed(1);
+  if (!link.endsWith(`#FM=${fq('nocturne')},${fq('freeform')},${fq('tapers')},${fq('freeform')}`)) problems.push('the FM link is ' + link);
+  await page.click('#presetShare'); await sleep(400);
+  if (!/Link copied|address bar/.test(await page.evaluate(() => document.querySelector('#sr').textContent))) problems.push('Share did not say where the link went');
+  await page.click('#presetReset'); await sleep(300);
+  const reset = await bank(), r = await page.evaluate(() => ({ undo: !document.querySelector('.undo-box').hidden, focus: document.activeElement.id }));
+  if (reset !== [CALL.nocturne, CALL.freeform, CALL.tapers, 4, 5, 6].join()) problems.push('Reset left the FM bank as ' + reset);
+  if (!r.undo || r.focus !== 'undo') problems.push(`after Reset, Undo is ${r.undo ? '' : 'not '}offered and the focus is on #${r.focus}`);
+  await page.keyboard.press('Control+z'); await sleep(300);
+  if ((await bank()) !== custom) problems.push('Ctrl+Z after Reset left the FM bank as ' + (await bank()));
+  // the link, opened: the AM keys take its frequencies, the dial shows AM, Undo is offered, and the address drops it
+  const am = (k) => String(api.STATIONS.find((x) => x.key === k).f);
+  await page.goto(`http://nd.test/?debug=1&link=1#AM=${am('gramophone')},,${am('whodunit')}`); await sleep(1500);
+  const got = await page.evaluate(() => ({ band: window.SKY.R.band, undo: !document.querySelector('.undo-box').hidden, say: document.querySelector('#undoSay').textContent, hash: location.hash }));
+  if ((await bank()) !== [CALL.gramophone, 2, CALL.whodunit, 4, 5, 6].join()) problems.push('the link set the AM bank as ' + (await bank()));
+  if (got.band !== 'AM' || !got.undo || !/link/.test(got.say) || got.hash) problems.push('after the link: ' + JSON.stringify(got));
+  await page.click('#undo'); await sleep(300);
+  if ((await bank()) !== ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'gramophone'].map((k) => CALL[k]).join()) problems.push('Undo after the link left the AM bank as ' + (await bank()));
+  await page.goto('http://nd.test/?debug=1&link=2#AM=99999,640'); await sleep(1500);
+  if (await page.evaluate(() => !document.querySelector('.undo-box').hidden || location.hash !== '')) problems.push('a link with a frequency off the dial was taken, or stayed in the address');
+  t.started = true; // the check is about the keys, and the page it ends on is a fresh one, off
+  return finish(t, 'presets: Reset, Share, and a bank from a link', problems);
 }
 
 // The whole Archive out of reach: the card says so instead of blaming one file after another, and a station that
@@ -1428,7 +1502,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push([sc.name + ' · ' + opt.label, () => run(browser, sc, opt)]);
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['the Jukebox: its records arrive after the page, then WJBX plays from them', () => jukeboxPlay(browser)],
     ["the Jukebox: its week's records fail six times, past the four tries it used to give up after, then come", () => crateRetry(browser)],

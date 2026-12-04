@@ -163,8 +163,8 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 @container (min-width:100px){.presets button i{display:inline}.presets button span{font-size:13px}}
 .engrave{margin:10px 0 0;text-align:center;font:500 12px/1.3 var(--gothic);letter-spacing:.08em;text-transform:uppercase;color:var(--inlay)} /* engraved in the walnut under the keys */
 .engrave .sr{text-transform:none} /* read in sentence case, not shouted */
-.engrave.undoing #presetHelp{display:none}
-.undo{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--glass-hot);background:none;border:0;padding:15px 6px;margin:-15px -6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px} /* a 44-px target on a 16-px line */
+.engrave.undoing #presetHelp,.engrave.undoing #bankTools{display:none}
+.undo,.eng-btn{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--glass-hot);background:none;border:0;padding:15px 6px;margin:-15px -6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px} /* a 44-px target on a 16-px line */
 .presets button[aria-pressed="true"],.presets button.holding{transform:translateY(4px);box-shadow:0 3px 6px rgba(0,0,0,.4)}
 .presets button.holding,.presets button.holding::after{transition-duration:var(--hold,.65s);transition-timing-function:linear} /* sinks as a hold runs; springs back if let go early */
 .presets button.holding::after{transform:translateY(1px)}
@@ -283,6 +283,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
   .presets button .kl{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis} /* The Taper’s Section fits from 360 px up */
   .row{grid-template-columns:1fr;gap:4px}.guide{padding:4px 16px 12px}.about{grid-template-columns:1fr;padding:18px 20px 10px}.about .legal{grid-template-columns:1fr}footer{padding:10px 20px 20px}
 }
+@media(max-width:600px){#bankTools:not([hidden]){display:block;margin-top:4px}#bankTools .bt-sep{display:none}} /* Reset and Share on a line of their own under the help, not split across two */
 @media(max-width:380px){.sub{font-size:14px}}
 /* The smallest phones: smaller knobs and lettering. */
 @media(max-width:340px){.sw button{padding:5px 4px;font-size:12px}.fine{gap:2px}.controls{padding:8px 6px}
@@ -337,7 +338,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
   </div>
   <div class="presets" id="presets" role="group" aria-label="Station presets" aria-describedby="presetHelp"></div>
   <!-- impeccable-disable-next-line wide-tracking -- an engraving set in capitals, tracked as capitals are -->
-  <p class="engrave"><span id="presetHelp"><span aria-hidden="true">Press to tune · Hold to save this station</span><span class="sr">Press a preset key to tune its station; hold one to save the station you’re on.</span></span><span class="undo-box" hidden><span id="undoSay"></span> · <button type="button" class="undo" id="undo">Undo</button></span></p>
+  <p class="engrave"><span id="presetHelp"><span aria-hidden="true">Press to tune · Hold to save this station</span><span class="sr">Press a preset key to tune its station; hold one to save the station you’re on.</span></span><span id="bankTools" hidden><span class="bt-sep"> · </span><button type="button" class="eng-btn" id="presetReset">Reset</button> · <button type="button" class="eng-btn" id="presetShare">Share</button></span><span class="undo-box" hidden><span id="undoSay"></span> · <button type="button" class="undo" id="undo">Undo</button></span></p>
 </section>
 <p class="hint">Drag the dial, or turn the tuning knob, to move between stations.<span class="keys"> On a keyboard: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span></p>
 
@@ -380,7 +381,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
     <div>
       <h3 id="privacyh">Privacy</h3>
       <p>Needle &amp; Dial has no accounts, no analytics, no advertising and no cookies, and it runs no server of its own. Nothing you do on the site is sent to us.</p>
-      <p><strong>What stays on your device.</strong> Your browser keeps a few settings in its local storage, so the radio comes back as you left it: the band and frequency you were tuned to, the volume and tone, your presets, and how long your last five tune-ins took to load (the radio uses that to land on the schedule). With the event log turned on (<code>?debug=1</code> in the address), it keeps the log too. None of this leaves your device unless you copy or share the log yourself. Clearing the site's data in your browser removes all of it.</p>
+      <p><strong>What stays on your device.</strong> Your browser keeps a few settings in its local storage, so the radio comes back as you left it: the band and frequency you were tuned to, the volume and tone, your presets, and how long your last five tune-ins took to load (the radio uses that to land on the schedule). With the event log turned on (<code>?debug=1</code> in the address), it keeps the log too. None of this leaves your device unless you share it yourself: the log, or your presets as a link (Share, under the keys), which carries their frequencies and nothing else, after a # that browsers don’t send to the site. Clearing the site's data in your browser removes all of it.</p>
       <p><strong>Who sees your address.</strong> Like any website's host, two services see your IP address. GitHub serves the site, and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>). The Internet Archive serves every recording you hear, and the radio checks with it from time to time that it is reachable. If you are signed in to the Archive in the same browser, it may tie these requests to your account (<a href="https://archive.org/about/terms.php" target="_blank" rel="noopener">the Archive's terms and privacy policy</a>).</p>
       <p><strong>Reports.</strong> The Report link on the radio opens a form on GitHub with what was playing filled in. Sending it needs a GitHub account, and the report becomes a public issue under that account.</p>
       <p><strong>Changes.</strong> If the site starts doing anything new with data (counting visits, say), this notice changes first, with a new date.</p>
@@ -1270,6 +1271,12 @@ const PAD = 30;
 const fx = (band, f, W) => PAD + (f - RANGE[band][0]) / (RANGE[band][1] - RANGE[band][0]) * (W - 2 * PAD);
 const xf = (band, x, W) => RANGE[band][0] + (x - PAD) / (W - 2 * PAD) * (RANGE[band][1] - RANGE[band][0]);
 const clampF = (band, f) => Math.min(RANGE[band][1], Math.max(RANGE[band][0], f));
+// One pointer for the three scales, as on a set with a single tuning capacitor (Matt's idea; roadmap, Phase 2): the
+// band switch leaves the pointer where it stands and reads the other scale there, so AM 640 is FM 89.4 and SW 6.195.
+const posOf = (band, f) => (f - RANGE[band][0]) / (RANGE[band][1] - RANGE[band][0]);
+const fAt = (band, x) => RANGE[band][0] + x * (RANGE[band][1] - RANGE[band][0]);
+// What the dial and the tuning knob say they're on: the frequency in words, and the station there, if any.
+const dialText = (b, f) => { const at = stationAt(b, f); return (b === 'AM' ? Math.round(f) + ' kilohertz AM' : b === 'SW' ? (f / 1000).toFixed(3) + ' megahertz shortwave' : f.toFixed(1) + ' megahertz FM') + (at ? ', ' + at.call + (at.name === at.call ? '' : ' ' + at.name) : ''); };
 function drawDial() {
   const svg = $('#dialSvg'), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
   const on = R.on, ink = on ? '#3a2410' : '#6b5c48', dim = on ? 'rgba(58,36,16,.38)' : 'rgba(107,92,72,.4)', narrow = W < 560;
@@ -1303,14 +1310,14 @@ function drawFlag() {
 function drawNeedle() {
   const svg = $('#dialSvg'), W = svg.clientWidth, b = R.band, f = R.f[b]; $('#needle').style.left = fx(b, f, W) + 'px'; drawFlag();
   // The dial and the tuning knob are one control in two places: both give the frequency and the station there.
-  const at = stationAt(b, f), vt = (b === 'AM' ? Math.round(f) + ' kilohertz AM' : b === 'SW' ? (f / 1000).toFixed(3) + ' megahertz shortwave' : f.toFixed(1) + ' megahertz FM') + (at ? ', ' + at.call + (at.name === at.call ? '' : ' ' + at.name) : '');
+  const vt = dialText(b, f);
   for (const el of [$('#dial'), $('#tuneKnob')]) { el.setAttribute('aria-valuemin', RANGE[b][0]); el.setAttribute('aria-valuemax', RANGE[b][1]); el.setAttribute('aria-valuenow', f.toFixed(b === 'FM' ? 1 : 0)); if (el.getAttribute('aria-valuetext') !== vt) el.setAttribute('aria-valuetext', vt); }
   $('#tuneKnob .ind').style.transform = `rotate(${(f - RANGE[b][0]) / (RANGE[b][1] - RANGE[b][0]) * 1080}deg)`;
 }
 function drawEye(s) { const h = (1 - s) * 75 + 6, r = 44, a1 = (-90 - h) * Math.PI / 180, a2 = (-90 + h) * Math.PI / 180; const glow = R.on ? 1 : 0.15; $('#eye').innerHTML = `<defs><radialGradient id="eg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d9ffe6" stop-opacity="${glow}"/><stop offset=".55" stop-color="#4cf28f" stop-opacity="${glow}"/><stop offset="1" stop-color="#0d4a27" stop-opacity="${glow}"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="#120d08"/><circle cx="50" cy="50" r="${r}" fill="url(#eg)"/><path d="M50 50 L${50 + r * Math.cos(a1)} ${50 + r * Math.sin(a1)} A${r} ${r} 0 ${h > 90 ? 1 : 0} 1 ${50 + r * Math.cos(a2)} ${50 + r * Math.sin(a2)} Z" fill="#06130b"/><circle cx="50" cy="50" r="12" fill="#1c140c"/>`; }
 
 /* ---------- Controls ---------- */
-function setBand(b, force) { if (R.band === b && !force) return; R.band = b; for (const x of BANDS) $('#b' + x).setAttribute('aria-pressed', b === x); applyBandNoise(); drawDial(); save(); renderPresets(); }
+function setBand(b, force) { if (R.band === b && !force) return; if (R.band !== b) R.f[b] = fAt(b, posOf(R.band, R.f[R.band])); R.band = b; for (const x of BANDS) $('#b' + x).setAttribute('aria-pressed', b === x); applyBandNoise(); drawDial(); save(); renderPresets(); }
 function setTone(t) { R.tone = t; $('#tHi').setAttribute('aria-pressed', t === 'hifi'); $('#tAm').setAttribute('aria-pressed', t === 'am'); applyTone(); save(); }
 let SWEEP = 0;
 const CALM = matchMedia('(prefers-reduced-motion: reduce)'); // asked for less motion
@@ -1320,6 +1327,8 @@ let TUNE_SAY = 0;
 function sayTuned(S, now) { if (performance.now() - TUNE_SAY > 4000) return; TUNE_SAY = 0; const d = describe(S, SCH.at(S, now).seg); $('#sr').textContent = `${S.call} ${S.fLabel}, ${nameOf(S)}. ${d.kick ? d.kick + ': ' : ''}${d.title}`; }
 function sweepTo(band, f, ms) { TUNE_SAY = performance.now(); setBand(band); cancelAnimationFrame(SWEEP); const f0 = R.f[band], t0 = performance.now(); ms = CALM.matches ? 1 : ms || 650; const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; R.f[band] = f0 + (f - f0) * e; drawNeedle(); if (k < 1) SWEEP = requestAnimationFrame(step); else { save(); renderPresets(); } }; SWEEP = requestAnimationFrame(step); }
 function seek(dir) { const list = bandStations(R.band).sort((a, b) => a.f - b.f), f = R.f[R.band]; const tgt = dir > 0 ? (list.find(S => S.f > f + 0.05) || list[0]) : ([...list].reverse().find(S => S.f < f - 0.05) || list[list.length - 1]); sweepTo(R.band, tgt.f, 500 + Math.min(1100, Math.abs(tgt.f - f) / (RANGE[R.band][1] - RANGE[R.band][0]) * 2400)); }
+// The band switch, and the B key, change the scale under the pointer, and say where it stands there.
+function switchBand(b) { if (b === R.band) return; cancelAnimationFrame(SWEEP); TUNE_SAY = performance.now(); setBand(b); $('#sr').textContent = dialText(b, R.f[b]); }
 function nudge(df) { cancelAnimationFrame(SWEEP); R.f[R.band] = clampF(R.band, R.f[R.band] + df); drawNeedle(); renderPresets(); }
 function afc() { const { S, s } = strongest(); if (S && s > 0.3) sweepTo(R.band, S.f, 220); else save(); }
 let warmT = 0;
@@ -1357,13 +1366,17 @@ const tuneStep = () => R.band === 'AM' ? 1 : R.band === 'SW' ? 5 : 0.025;
 const BANK = 6, PRESET_KEYS = { AM: ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'gramophone'], FM: ['nocturne', 'freeform', 'tapers'], SW: ['numbers'] };
 const fLabelOf = (band, f) => (band === 'AM' ? Math.round(f) + ' AM' : band === 'SW' ? (f / 1000).toFixed(3) + ' MHz' : f.toFixed(1) + ' FM');
 const fqOf = (band, f) => (band === 'AM' ? String(Math.round(f)) : band === 'SW' ? (f / 1000).toFixed(3) : f.toFixed(1)); // a preset key's figure
+const defaultBank = (b) => Array.from({ length: BANK }, (_, k) => { const S = STATIONS.find((x) => x.key === PRESET_KEYS[b][k]); return S ? S.f : null; });
 const PRESETS = (() => {
   const d = {};
-  for (const b of BANDS) d[b] = Array.from({ length: BANK }, (_, k) => { const S = STATIONS.find((x) => x.key === PRESET_KEYS[b][k]); return S ? S.f : null; });
+  for (const b of BANDS) d[b] = defaultBank(b);
   try { const s = JSON.parse(localStorage.getItem('needle-dial.presets') || 'null'); if (s) for (const b of BANDS) if (Array.isArray(s[b]) && s[b].length === BANK) d[b] = s[b].map((f) => (typeof f === 'number' && isFinite(f) ? clampF(b, f) : null)); } catch (e) {}
   return d;
 })();
 const stationAt = (band, f) => bandStations(band).find((S) => signalOf(S, f) > 0.9) || null;
+const storePresets = () => { try { localStorage.setItem('needle-dial.presets', JSON.stringify(PRESETS)); } catch (e) {} };
+const sameBank = (p, q) => p.every((f, k) => (f == null ? q[k] == null : q[k] != null && Math.abs(f - q[k]) < 1e-6));
+const bandName = (b) => (b === 'SW' ? 'shortwave' : b);
 function renderPresets() {
   const f = R.f[R.band], near = R.band === 'AM' ? 3 : R.band === 'SW' ? 6 : 0.05;
   $('#presets').innerHTML = PRESETS[R.band].map((pf, k) => {
@@ -1374,6 +1387,10 @@ function renderPresets() {
     const S = stationAt(R.band, pf), fq = fqOf(R.band, pf);
     return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${Math.abs(f - pf) <= near}" title="${S ? esc(nameOf(S)) + ' — ' + esc(S.fmt) : 'Between stations'}. Hold to save the dial’s frequency here instead."${S ? ` data-key="${S.key}"` : ''}>${S ? `<b>${S.call}</b><span class="kf1"> ${fq}</span><span class="kl"><i>${esc(nameOf(S))}</i><span class="kf2"><i> · </i>${fq}</span></span><span class="sr">, preset ${k + 1}</span>` : `<b>${k + 1}</b><span class="kl">${fq}</span><span class="sr">${fLabelOf(R.band, pf).slice(fq.length)}, between stations</span>`}</button>`;
   }).join('');
+  // Reset and Share show once the band's keys differ from the ones it came with; their names say which band.
+  $('#bankTools').hidden = sameBank(PRESETS[R.band], defaultBank(R.band));
+  $('#presetReset').setAttribute('aria-label', `Reset the ${bandName(R.band)} presets`);
+  $('#presetShare').setAttribute('aria-label', `Share the ${bandName(R.band)} presets`);
 }
 // Holding a key saves the station to it; if that replaced a different one, the engraving under the keys offers Undo
 // for 10 s (and Ctrl+Z or Cmd+Z does the same).
@@ -1381,33 +1398,93 @@ const UNDO = { t: 0, b: '', k: -1, prev: null };
 function savePreset(k) {
   const b = R.band, f = TUNED && TUNED.band === b ? TUNED.f : b === 'FM' ? Math.round(R.f[b] * 10) / 10 : Math.round(R.f[b]), S = stationAt(b, f), prev = PRESETS[b][k];
   PRESETS[b][k] = f;
-  try { localStorage.setItem('needle-dial.presets', JSON.stringify(PRESETS)); } catch (e) {}
+  storePresets();
   renderPresets();
   const btn = $(`#presets button[data-slot="${k}"]`); if (btn) { btn.classList.add('saved'); setTimeout(() => btn.classList.remove('saved'), 700); }
   const was = prev != null && Math.abs(prev - f) > 1e-6 ? prev : null, P = was != null ? stationAt(b, was) : null, name = (x, F) => (F ? F.call + ' ' : '') + fLabelOf(b, x);
   $('#sr').textContent = `Saved ${name(f, S)} to preset ${k + 1}.` + (was != null ? ` It held ${name(was, P)}; Undo, under the presets, puts it back.` : '');
-  clearTimeout(UNDO.t);
-  if (was == null) return undoDone();
-  Object.assign(UNDO, { b, k, prev: was });
-  $('#undoSay').textContent = `Saved ${S ? S.call : fLabelOf(b, f)} to key ${k + 1}`;
+  if (was == null) { undoDone(); return; }
+  offerUndo({ b, k, prev: was }, `Saved ${S ? S.call : fLabelOf(b, f)} to key ${k + 1}`);
+}
+// Undo, under the keys, for a key saved over (k, what it held) or a whole bank replaced (k = BANK, the bank it was).
+function offerUndo(u, say, ms) {
+  clearTimeout(UNDO.t); Object.assign(UNDO, u);
+  $('#undoSay').textContent = say;
   $('.engrave').classList.add('undoing'); $('.undo-box').hidden = false;
-  UNDO.t = setTimeout(undoDone, 10000);
+  UNDO.t = setTimeout(undoDone, ms || 10000);
 }
 function undoDone() { clearTimeout(UNDO.t); UNDO.k = -1; $('.engrave').classList.remove('undoing'); $('.undo-box').hidden = true; }
 function undoPreset() {
   if (UNDO.k < 0) return;
-  const { b, k, prev } = UNDO, P = stationAt(b, prev), back = document.activeElement === $('#undo');
-  PRESETS[b][k] = prev;
-  try { localStorage.setItem('needle-dial.presets', JSON.stringify(PRESETS)); } catch (e) {}
+  const { b, k, prev } = UNDO, back = document.activeElement === $('#undo');
+  if (k === BANK) PRESETS[b] = prev.slice(); else PRESETS[b][k] = prev;
+  storePresets();
   undoDone(); if (b === R.band) renderPresets();
-  $('#sr').textContent = `Preset ${k + 1} is ${P ? P.call + ' ' : ''}${fLabelOf(b, prev)} again.`;
-  if (back) { const kb = $(`#presets button[data-slot="${k}"]`); if (kb) kb.focus(); }
+  if (k === BANK) $('#sr').textContent = `The ${bandName(b)} presets are yours again.`;
+  else { const P = stationAt(b, prev); $('#sr').textContent = `Preset ${k + 1} is ${P ? P.call + ' ' : ''}${fLabelOf(b, prev)} again.`; }
+  if (back) { const kb = $(`#presets button[data-slot="${k === BANK ? 0 : k}"]`); if (kb) kb.focus(); }
 }
+// Power first (Matt's idea; roadmap, Phase 2): a key pressed with the set off moves the pointer, as a mechanical push
+// button does, and the set stays quiet until Power. The Radio Log and the station rows still switch on and tune in one.
 function pressPreset(k) {
   const pf = PRESETS[R.band][k];
   if (pf == null) { $('#sr').textContent = `Preset ${k + 1} is empty. Hold it, or press Shift and ${k + 1}, to save the frequency the dial is on.`; return; }
-  if (!R.on) power(true);
   sweepTo(R.band, pf, 700);
+  if (!R.on) { const S = stationAt(R.band, pf); $('#sr').textContent = `${S ? S.call + ' ' : ''}${fLabelOf(R.band, pf)}. The radio is off: Power turns it on.`; }
+}
+// Reset puts the band's keys back to the stations they came with; Undo, under the keys, puts the listener's back.
+function resetBank() {
+  const b = R.band, prev = PRESETS[b].slice();
+  PRESETS[b] = defaultBank(b); storePresets(); renderPresets();
+  offerUndo({ b, k: BANK, prev }, `${bandName(b)} presets reset`);
+  $('#sr').textContent = `The ${bandName(b)} presets are back to the stations they came with. Undo, under the presets, puts yours back.`;
+  $('#undo').focus();
+}
+// Share puts the band's keys in a link, the page's address with #AM=640,1110,… (each key's figure, an empty key blank),
+// for another phone or a friend: on a phone through its share sheet, elsewhere copied, and where nothing can be
+// copied, in the address bar.
+const bankLink = (b) => { const v = PRESETS[b].map((f) => (f == null ? '' : fqOf(b, f))); while (v.length && v[v.length - 1] === '') v.pop(); return location.origin + location.pathname + '#' + b + '=' + v.join(','); };
+async function copyText(txt) {
+  if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) { try { await navigator.clipboard.writeText(txt); return true; } catch (e) {} }
+  const was = document.activeElement, ta = document.createElement('textarea');
+  ta.value = txt; ta.readOnly = true; ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove(); if (was && was.focus) was.focus();
+  return ok;
+}
+async function shareBank() {
+  const b = R.band, url = bankLink(b), btn = $('#presetShare');
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Needle & Dial', text: `My ${bandName(b)} presets on Needle & Dial`, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  let said = 'Link copied';
+  if (!(await copyText(url))) { try { history.replaceState(null, '', url); } catch (e) {} said = 'The link is in the address bar'; }
+  btn.textContent = said; $('#sr').textContent = `${said}. It sets the ${bandName(b)} presets on another phone or a friend’s.`;
+  clearTimeout(shareBank.t); shareBank.t = setTimeout(() => { btn.textContent = 'Share'; }, 2500);
+}
+// A bank from a link: the band's keys take its frequencies, the dial shows that band, and Undo, under the keys, gives the
+// listener's back for 30 s. A link that isn't six frequencies or fewer, each where its band's dial reaches, is left
+// alone, and the address drops it either way, so a reload doesn't take it again.
+function takeSharedBank() {
+  const m = /^#(AM|FM|SW)=([0-9.,]{0,80})$/.exec(location.hash);
+  if (!m) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  const b = m[1], parts = m[2].split(','), vals = [];
+  if (parts.length > BANK) return;
+  for (let k = 0; k < BANK; k++) {
+    const p = parts[k];
+    if (p === undefined || p === '') { vals.push(null); continue; }
+    if (!/^\d+(\.\d+)?$/.test(p)) return;
+    const f = Number(p) * (b === 'SW' ? 1000 : 1);
+    if (!(f >= RANGE[b][0] && f <= RANGE[b][1])) return;
+    vals.push(b === 'FM' ? Math.round(f * 10) / 10 : Math.round(f));
+  }
+  if (vals.every((v) => v == null) || sameBank(vals, PRESETS[b])) return;
+  const prev = PRESETS[b].slice();
+  PRESETS[b] = vals; storePresets();
+  if (R.band !== b) setBand(b);
+  renderPresets();
+  offerUndo({ b, k: BANK, prev }, `${bandName(b)} presets from a link`, 30000);
+  $('#sr').textContent = `The ${bandName(b)} presets are now the ones in the link. Undo, under the presets, puts yours back.`;
 }
 
 /* ---------- Report: a listener flags what's on, for review ---------- */
@@ -1542,14 +1619,14 @@ renderRights();
 
 /* ---------- Events ---------- */
 $('#power').addEventListener('click', () => power());
-$('#bAM').addEventListener('click', () => sweepTo('AM', R.f.AM, 1));
-$('#bFM').addEventListener('click', () => sweepTo('FM', R.f.FM, 1));
-$('#bSW').addEventListener('click', () => sweepTo('SW', R.f.SW, 1));
+for (const b of BANDS) $('#b' + b).addEventListener('click', () => switchBand(b));
 $('#tHi').addEventListener('click', () => setTone('hifi'));
 $('#tAm').addEventListener('click', () => setTone('am'));
 $('#seekUp').addEventListener('click', () => seek(1));
 $('#seekDn').addEventListener('click', () => seek(-1));
 $('#undo').addEventListener('click', undoPreset);
+$('#presetReset').addEventListener('click', resetBank);
+$('#presetShare').addEventListener('click', shareBank);
 // A press tunes; a hold saves (and the click that ends it doesn't tune). The hold is 0.9 s on a touch screen, long
 // enough that a thumb resting on a key doesn't save over it, and 0.65 s with a mouse; the key sinks as it runs, and
 // a scroll that starts on a key cancels it.
@@ -1593,7 +1670,7 @@ document.addEventListener('keydown', e => {
   const onCtl = e.target.closest('.knob,#dial');
   if (e.key === ' ' && !e.target.closest('button')) { power(); e.preventDefault(); }
   else if (!onCtl && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const dir = e.key === 'ArrowRight' ? 1 : -1; if (e.shiftKey) seek(dir); else nudge(dir * tuneStep()); e.preventDefault(); }
-  else if (e.key === 'b' || e.key === 'B') { const nb = BANDS[(BANDS.indexOf(R.band) + 1) % BANDS.length]; sweepTo(nb, R.f[nb], 1); }
+  else if (e.key === 'b' || e.key === 'B') switchBand(BANDS[(BANDS.indexOf(R.band) + 1) % BANDS.length]);
   else if (/^(Digit|Numpad)[1-6]$/.test(e.code)) { const k = +e.code.slice(-1) - 1; if (e.shiftKey) savePreset(k); else pressPreset(k); e.preventDefault(); }
 });
 // A tap anywhere restarts a radio the browser or phone paused.
@@ -1622,6 +1699,7 @@ if (FIXED_VOL) {
   k.classList.add('fixed'); k.setAttribute('aria-disabled', 'true'); k.setAttribute('aria-valuetext', 'Set with the phone’s volume buttons'); k.tabIndex = -1;
   k.addEventListener('pointerdown', () => { lbl.textContent = 'Phone buttons'; $('#sr').textContent = 'Use the phone’s volume buttons.'; clearTimeout(t); t = setTimeout(() => { lbl.textContent = 'Volume'; }, 2500); });
 }
+takeSharedBank();
 setBand(R.band, true);
 setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
 renderRadioLog();
@@ -1791,7 +1869,7 @@ function runSelftest() {
   }).catch((err) => { $('#stRun').textContent = 'The self-test could not run in this browser: ' + (err && err.message || err); });
 }
 if (QS.get('selftest') === '1') runSelftest();
-window.SKY = { R, STATIONS, SCH, A, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, log: () => DBG.lines.join('\n'), clock: CLOCK, snapshots: SNAPS.map(s => s.from), get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
+window.SKY = { R, STATIONS, SCH, A, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, log: () => DBG.lines.join('\n'), clock: CLOCK, snapshots: SNAPS.map(s => s.from), get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
 })();
 </script>
 </body>
