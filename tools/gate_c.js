@@ -159,7 +159,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   check('the tuning knob turns from the keyboard and gives the same value as the dial', +(await val('#tuneKnob')) === k0 + 1 && (await val('#tuneKnob', 'aria-valuetext')) === (await val('#dial', 'aria-valuetext')), `${k0} → ${await val('#tuneKnob')}`);
   await page.focus('#volKnob'); const v0 = +(await val('#volKnob'));
   await page.keyboard.press('ArrowDown');
-  check('the volume knob turns from the keyboard', +(await val('#volKnob')) === v0 - 5, `${v0} → ${await val('#volKnob')}`);
+  check('the volume knob turns from the keyboard, and says its value in words', +(await val('#volKnob')) === v0 - 5 && (await val('#volKnob', 'aria-valuetext')) === `${v0 - 5} percent`, `${v0} → ${await val('#volKnob')} · ${await val('#volKnob', 'aria-valuetext')}`);
   await page.evaluate(() => document.activeElement.blur()); await page.keyboard.press('b'); await sleep(300);
   check('B switches bands', await page.evaluate(() => document.querySelector('#bFM').getAttribute('aria-pressed') === 'true'), 'FM not pressed');
   await page.keyboard.press('b'); await sleep(300);

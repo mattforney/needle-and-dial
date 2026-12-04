@@ -295,8 +295,8 @@ body.has-dbg .wrap{padding-bottom:42vh}
     <div class="controls">
       <!-- impeccable-disable-next-line low-contrast -- the legend sits on the brass face drawn by ::before: 6.5:1 unlit, 4.6:1 lit, measured on the pixels under its glyphs -->
       <div class="kcol"><button class="power" id="power" aria-pressed="false" aria-label="Power">POWER</button></div>
-      <div class="kcol kn"><div class="knob" id="tuneKnob" role="slider" tabindex="0" aria-label="Tuning knob"><div class="ind"></div></div><div class="lbl">Tuning</div></div>
-      <div class="kcol kn"><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><div class="ind"></div></div><div class="lbl">Volume</div></div>
+      <div class="kcol kn"><div class="knob" id="tuneKnob" role="slider" tabindex="0" aria-label="Tuning knob" aria-valuemin="530" aria-valuemax="1700" aria-valuenow="640"><div class="ind"></div></div><div class="lbl">Tuning</div></div>
+      <div class="kcol kn"><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-valuetext="75 percent"><div class="ind"></div></div><div class="lbl">Volume</div></div>
       <div class="kcol"><div class="sw" role="group" aria-label="Band"><button id="bAM">AM</button><button id="bFM">FM</button><button id="bSW" aria-label="SW, shortwave">SW</button></div><div class="lbl">Band</div></div>
       <div class="kcol"><div class="sw" role="group" aria-label="Tone"><button id="tHi">Hi-Fi</button><button id="tAm">Vintage</button></div><div class="lbl">Tone</div></div>
       <div class="kcol"><div class="fine"><button id="seekDn" aria-label="Seek down">&#9664;&#9664;</button><button id="seekUp" aria-label="Seek up">&#9654;&#9654;</button></div><div class="lbl">Seek</div></div>
@@ -1253,7 +1253,7 @@ function knobDrag(el, onDelta) { let y0 = 0, x0 = 0, dragging = false; el.addEve
 // can't set the volume of audio played that way: the phone's buttons do. The dial stays, at its default
 // (which also sets the static between stations), dimmed; a tap says to use the phone's buttons.
 const FIXED_VOL = IOS && !ROUTE;
-function setVol(v) { if (FIXED_VOL) v = 0.75; R.vol = Math.min(1, Math.max(0, v)); $('#volKnob .ind').style.transform = `rotate(${-135 + R.vol * 270}deg)`; $('#volKnob').setAttribute('aria-valuenow', Math.round(R.vol * 100)); save(); }
+function setVol(v) { if (FIXED_VOL) v = 0.75; R.vol = Math.min(1, Math.max(0, v)); $('#volKnob .ind').style.transform = `rotate(${-135 + R.vol * 270}deg)`; $('#volKnob').setAttribute('aria-valuenow', Math.round(R.vol * 100)); if (!FIXED_VOL) $('#volKnob').setAttribute('aria-valuetext', `${Math.round(R.vol * 100)} percent`); save(); } // a phone's own buttons: its words stay (below)
 const tuneStep = () => R.band === 'AM' ? 1 : R.band === 'SW' ? 5 : 0.025;
 
 /* ---------- Presets: a bank of six per band, as on a car radio ---------- */

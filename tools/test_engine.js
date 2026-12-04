@@ -32,6 +32,13 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
     if (/application\/json/.test(attrs) && body.includes('<')) bad(`${what}: a '<' in its data (python3 tools/build.py writes each as \\u003c)`);
   }
 }
+// Every slider in the page's markup carries its range and a starting value (audit C6): a screen reader, or the HTML
+// checker, has them before the page's script runs, and the volume its value in words.
+for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
+  const id = (/id="([^"]+)"/.exec(tag) || [])[1] || tag.slice(0, 40);
+  for (const a of ['aria-valuemin', 'aria-valuemax', 'aria-valuenow']) if (!new RegExp(`\\b${a}="[^"]+"`).test(tag)) bad(`#${id}: no ${a} in the markup`);
+  if (id === 'volKnob' && !/aria-valuetext="\d+ percent"/.test(tag)) bad('#volKnob: no value in words in the markup');
+}
 const t0 = Date.now();
 const all = {};
 for (const S of STATIONS) all[S.key] = buildStation(S, 0, P);
