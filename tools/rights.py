@@ -8,7 +8,7 @@ page shows both on the item's card, with a link to the licence. Items under CC0 
 that state no licence, are counted in the file, not listed.
 
   python3 tools/rights.py          # needs the Archive (GitHub's servers): writes catalog/rights.json
-  python3 tools/rights.py --check  # offline: rights.json is well formed, and lists only items the page can play
+  python3 tools/rights.py --check  # offline: rights.json is well formed, and lists only items the catalogs name
 
 It runs in the weekly Archive check, so a card follows a licence changed on the Archive, and on any branch that
 changes this file (rights.yml).
@@ -25,17 +25,11 @@ OUT = os.path.join(ROOT, 'catalog', 'rights.json')
 UA = 'needle-and-dial licences and credits (https://github.com/mattforney/needle-and-dial)'
 AUDIO = re.compile(r'\.(mp3|flac|ogg|oga|wav|m4a|aiff?|shn)$', re.I)
 NOT_STATIONS = {'measurements.json', 'levels.json', 'rights.json', 'jukebox.json', 'numbers.json'}  # the last two: their weeks
-BATCH = 80  # items a search request; four requests at a time
 
 
-def catalog_items():
-    """Every Archive item the page can play: the weeks it carries (the snapshot in effect and any drafted after it),
-    next week's as the snapshot tool would draft it, the holiday programs, and every other station's whole catalog.
-    The Jukebox's and 6925's libraries are too big for a page, so their weeks stand for them. Items are named by 'i'
-    (Nocturne's interludes by 'fi'); the Jukebox's and the Gramophone's records are lines that start with the item,
-    then the file."""
-    ids = set()
-
+def _walker(ids):
+    """Adds to ids every Archive item a catalog or snapshot names: by 'i' (Nocturne's interludes by 'fi'), and in the
+    Jukebox's and the Gramophone's records, lines that start with the item, then the file."""
     def walk(x, key=None):
         if isinstance(x, dict):
             for k, v in x.items():
@@ -51,7 +45,15 @@ def catalog_items():
                         ids.add(p[0])
                 else:
                     walk(v, key)
+    return walk
 
+
+def catalog_items():
+    """Every Archive item the page can play: the weeks it carries (the snapshot in effect and any drafted after it),
+    next week's as the snapshot tool would draft it, the holiday programs, and every other station's whole catalog.
+    The Jukebox's and 6925's libraries are too big for a page, so their weeks stand for them."""
+    ids = set()
+    walk = _walker(ids)
     k = week_index(now())
     snaps = load_snapshots()
     cur = in_effect(snaps, k)
@@ -62,6 +64,17 @@ def catalog_items():
     for f in sorted(os.listdir(os.path.join(ROOT, 'catalog'))):
         if f.endswith('.json') and f not in NOT_STATIONS:
             walk(json.load(open(os.path.join(ROOT, 'catalog', f), encoding='utf-8')))
+    return ids
+
+
+def named_anywhere():
+    """Every Archive item any catalog or snapshot names, the Jukebox's and 6925's whole libraries and past weeks too."""
+    ids = set()
+    walk = _walker(ids)
+    for d in ('catalog', 'snapshots'):
+        for f in sorted(os.listdir(os.path.join(ROOT, d))):
+            if f.endswith('.json') and f not in ('measurements.json', 'levels.json', 'rights.json'):
+                walk(json.load(open(os.path.join(ROOT, d, f), encoding='utf-8')))
     return ids
 
 
@@ -107,44 +120,28 @@ def get(url, tries=5):
 
 
 def lookup(ids):
-    """identifier -> (licenseurl, creator): from the Archive's search, BATCH items a request, and from each item's
-    own metadata for any the search leaves out (an item can be kept out of search results)."""
-    out, ids = {}, sorted(ids)
-    t0 = time.time()
-
-    def search(part):
-        q = 'identifier:(' + ' OR '.join('"' + i.replace('\\', '\\\\').replace('"', '\\"') + '"' for i in part) + ')'
-        d = get('https://archive.org/services/search/v1/scrape?' + urllib.parse.urlencode({'q': q, 'fields': 'identifier,licenseurl,creator', 'count': 100}))
-        if 'items' not in d:
-            print('  the search answered:', json.dumps(d)[:200], flush=True)
-        return d.get('items', [])
-
-    parts = [ids[n:n + BATCH] for n in range(0, len(ids), BATCH)]
-    with cf.ThreadPoolExecutor(4) as ex:
-        for k, found in enumerate(ex.map(search, parts)):
-            for it in found:
-                out[it['identifier']] = (it.get('licenseurl') or '', it.get('creator'))
-            if k % 25 == 0:
-                print(f'  {min((k + 1) * BATCH, len(ids))}/{len(ids)} looked up, {time.time() - t0:.0f} s', flush=True)
-    rest = [i for i in ids if i not in out]
-    print(f'{len(out)} found by search; {len(rest)} to read one by one', flush=True)
+    """identifier -> (licenseurl, creator), from each item's own metadata, six items at a time. (The Archive's search
+    was tried first, 80 items a query: it answered for the first query and returned nothing for the rest.)"""
+    out, t0 = {}, time.time()
 
     def read(i):
         try:
-            return i, get('https://archive.org/metadata/' + urllib.parse.quote(i, safe='') + '/metadata', tries=3).get('result')
+            return i, get('https://archive.org/metadata/' + urllib.parse.quote(i, safe='') + '/metadata', tries=4).get('result')
         except Exception as e:
             print(f'  {i}: {str(e)[:80]}', flush=True)
             return i, None
 
-    with cf.ThreadPoolExecutor(4) as ex:
-        for i, m in ex.map(read, rest):
+    with cf.ThreadPoolExecutor(6) as ex:
+        for n, (i, m) in enumerate(ex.map(read, sorted(ids))):
             if isinstance(m, dict):
                 out[i] = (m.get('licenseurl') or '', m.get('creator'))
+            if n % 250 == 0:
+                print(f'  {n}/{len(ids)} read, {time.time() - t0:.0f} s', flush=True)
     return out
 
 
 def build(found, ids):
-    lic, items, counts = {}, {}, {}
+    lic, items, counts, other = {}, {}, {}, {}
     for i in sorted(ids):
         if i not in found:
             counts['not found'] = counts.get('not found', 0) + 1
@@ -153,6 +150,8 @@ def build(found, ids):
         url = (url[0] if url else '') if isinstance(url, list) else url
         k = kind_of(url)
         counts[k] = counts.get(k, 0) + 1
+        if k == 'other licence':
+            other[url.strip()] = other.get(url.strip(), 0) + 1
         L = licence(url)
         if L:
             lic[L[0]] = [L[1], L[2]]
@@ -162,23 +161,26 @@ def build(found, ids):
     return {
         'made': datetime.date.today().isoformat(),
         'note': 'Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show '
-                '(tools/rights.py). counts: every item the page can play, by what the Archive says of its licence.',
+                '(tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; '
+                'other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.',
         'counts': dict(sorted(counts.items())),
+        'other licences': dict(sorted(other.items(), key=lambda kv: (-kv[1], kv[0]))),
         'licences': dict(sorted(lic.items())),
         'items': items,
     }
 
 
 def check(path=OUT):
-    """Offline: the file is well formed, every listed item is one the catalogs name, and every licence it uses is defined."""
+    """Offline: the file is well formed, every licence it uses is defined, and every item it lists is one a catalog or
+    snapshot names (a week gone by leaves its items listed until the next lookup, which does no harm)."""
     d = json.load(open(path, encoding='utf-8'))
-    names = catalog_items()
+    names = named_anywhere()
     bad = [i for i in d['items'] if i not in names]
     undefined = sorted({v[0] for v in d['items'].values()} - set(d['licences']))
     addr = [i for i, v in d['items'].items() if len(v) > 1 and EMAIL.search(v[1])]
     for code, (name, link) in d['licences'].items():
         assert licence(link) and licence(link)[1] == name, (code, name, link)
-    problems = ([f'{len(bad)} listed item(s) the page cannot play: {bad[:5]}'] if bad else []) + \
+    problems = ([f'{len(bad)} listed item(s) no catalog or snapshot names: {bad[:5]}'] if bad else []) + \
                ([f'licences used but not defined: {undefined}'] if undefined else []) + \
                ([f'an e-mail address in a credit: {addr[:3]}'] if addr else [])
     return d, problems
