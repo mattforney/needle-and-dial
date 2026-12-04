@@ -20,8 +20,11 @@ function hashes(page) {
   const html = fs.readFileSync(page, 'utf8');
   const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
   const api = new Function('CAT', code + '\nreturn { STATIONS, loadSnapshots, onAir, buildStation };')(null);
+  // The page's weeks: since audit A3 each is a file beside the page (dist/weeks/), which the page lists with its Monday.
+  const raw = JSON.parse(html.split('<script id="catalog" type="application/json">')[1].split('</script>')[0])
+    .map((s) => (s && s.src ? JSON.parse(fs.readFileSync(path.join(path.dirname(page), s.src), 'utf8')) : s));
   let t = process.hrtime.bigint();
-  const snaps = api.loadSnapshots(JSON.parse(html.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]));
+  const snaps = api.loadSnapshots(raw);
   const load = Number(process.hrtime.bigint() - t) / 1e6;
   const out = {}, slow = [];
   let segs = 0, build = 0;
