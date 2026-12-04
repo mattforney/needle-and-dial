@@ -1,4 +1,5 @@
-"""Shared by build.py and snapshot.py: the station catalog and the weekly snapshot files.
+"""Shared by build.py and snapshot.py: the station catalog, the weekly snapshot files, and what the build writes
+into the page.
 
 The schedule's settings come from the station table, src/stations.json, which the page's engine reads too (audit
 M2 and M5): the weeks' start (EPOCH, Monday 00:00 US Central Standard Time, 06:00 UTC), the load gap, the station
@@ -9,6 +10,7 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
@@ -180,3 +182,24 @@ def held(path=None):
     """Files kept off the air by hand (catalog/review/held.json): an upheld report, a damaged file."""
     p = path or ROOT / 'catalog' / 'review' / 'held.json'
     return sorted(json.loads(p.read_text(encoding='utf-8'))['files']) if p.exists() else []
+
+
+def script_json(obj):
+    """obj as JSON to write inside one of the page's script elements (audit S5). Every '<' is written as \\u003c, so
+    no string in it, an Archive title say, can end the element early or open the HTML comment ('<!--' then
+    '<script') that keeps a later '</script>' from ending it and swallows the rest of the page. U+2028 and U+2029
+    are escaped too, for the places the page reads as code. JSON.parse and JavaScript read each escape back as the
+    character."""
+    return (json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+            .replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
+
+
+PLACEHOLDERS = ('__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
+
+
+def fill_page(tpl, values):
+    """The page template with each placeholder replaced by its value, all in one pass: what is written in (the
+    engine, a catalog's titles) is never searched for placeholders itself, so a title that happens to read
+    __DEBUG__ stays as it is. Every placeholder must be in the template once, and have a value."""
+    assert sorted(values) == sorted(PLACEHOLDERS) and all(tpl.count(k) == 1 for k in PLACEHOLDERS), 'placeholders'
+    return re.sub('|'.join(PLACEHOLDERS), lambda m: values[m.group(0)], tpl)

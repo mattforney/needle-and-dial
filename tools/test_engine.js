@@ -17,8 +17,20 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
 // change to src/engine.js or src/stations.json fails here, as does a build that writes them in any other way.
 {
   const inPage = (html.split('// ==ENGINE==\n')[1] || '').split('// ==/ENGINE==')[0];
-  const table = JSON.stringify(JSON.parse(fs.readFileSync(__dirname + '/../src/stations.json', 'utf8'))).replace(/</g, '\\u003c');
+  const table = JSON.stringify(JSON.parse(fs.readFileSync(__dirname + '/../src/stations.json', 'utf8'))).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   if (inPage !== fs.readFileSync(__dirname + '/../src/engine.js', 'utf8').replace("require('./stations.json')", table)) bad('dist/index.html does not carry src/engine.js and src/stations.json as they stand (python3 tools/build.py)');
+}
+// What the build writes into the page's script elements (audit S5): its data blocks hold no '<' at all (each one is
+// written as \u003c), and no script element holds '<!--' or '<script', which would keep the browser from ending it at
+// its '</script>'. So the page has the script elements the template has, each ending where the template ends it.
+{
+  const tpl = fs.readFileSync(__dirname + '/../src/index.template.html', 'utf8'), opens = (h) => (h.match(/<script\b/gi) || []).length;
+  if (opens(html) !== opens(tpl)) bad(`the page has ${opens(html)} script elements; the template, ${opens(tpl)}`);
+  for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script/gi)) {
+    const what = (/id="([^"]+)"/.exec(attrs) || [, 'the page script'])[1];
+    if (/<!--|<script/i.test(body)) bad(`${what}: holds <!-- or <script`);
+    if (/application\/json/.test(attrs) && body.includes('<')) bad(`${what}: a '<' in its data (python3 tools/build.py writes each as \\u003c)`);
+  }
 }
 const t0 = Date.now();
 const all = {};

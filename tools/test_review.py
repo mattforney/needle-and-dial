@@ -37,8 +37,9 @@ def whole(out, what, data_pattern):
     left = set(re.findall(r'__[A-Z_]+__', page)) | ({'/*MANIFEST*/null'} if '/*MANIFEST*/null' in page else set()) | ({'/*TAKES*/null'} if '/*TAKES*/null' in page else set())
     check(not left, f'{what}: placeholders left: {sorted(left)}')
     m = re.search(data_pattern, page, re.S)
+    check(m and '<' not in m.group(1), f'{what}: a raw < in its data (audit S5)')
     try:
-        json.loads(m.group(1).replace('<\\/', '</'))
+        json.loads(m.group(1))
     except Exception as e:
         check(False, f'{what}: its data does not read: {e}')
     return page

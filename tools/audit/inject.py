@@ -57,7 +57,7 @@ def ann_walk(x, key=None):
 def swap(html, script_id, fn):
     a, rest = html.split(f'<script id="{script_id}" type="application/json">', 1)
     blob, b = rest.split('</script>', 1)
-    out = json.dumps(fn(json.loads(blob)), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    out = json.dumps(fn(json.loads(blob)), ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     return a + f'<script id="{script_id}" type="application/json">' + out + '</script>' + b
 
 

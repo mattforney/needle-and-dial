@@ -1,0 +1,63 @@
+"""What tools/build.py writes into the page's script elements (audit S5): python3 tools/test_page_data.py
+
+Every string the build writes in, an Archive title say, comes out with no '<' in it and reads back as it went in;
+the template is filled in one pass, so text written in is never taken for a placeholder; and the real template,
+filled with a catalog whose titles hold the sequences that once could swallow the page ('<!--' then '<script'),
+keeps its script elements as the template has them. tools/test_engine.js checks the built page the same way.
+"""
+import json
+import pathlib
+import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import ndlib  # noqa: E402
+
+fails = []
+
+
+def check(cond, what):
+    if not cond:
+        fails.append(what)
+        print('FAIL', what)
+
+
+NASTY = ['<!--<script>', '</script><script>window.__ran = 1</script>', '</SCRIPT >', '<!-- -->', 'a\u2028b\u2029c',
+         '"quoted" & back\\slash', 'reads __DEBUG__ __PREVIEW__ __BUILD__', "$& $1 $'"]
+for x in NASTY:
+    out = ndlib.script_json({'t': x, 'list': [x]})
+    check('<' not in out and '\u2028' not in out and '\u2029' not in out, f'script_json leaves a < or a line separator in {x!r}: {out}')
+    check(json.loads(out) == {'t': x, 'list': [x]}, f'script_json: {x!r} does not read back')
+
+# The real template, filled with a catalog, announcements and a preview note that hold each of the strings above.
+tpl = (ndlib.ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
+catalog = [{'from': '2026-11-30', 'catalog': {'gramophone': {'k': 'gramophone', 'e': [f'item{i}|f.mp3|180|1923|{x}|{x}' for i, x in enumerate(NASTY)]}}}]
+note = {'note': ' '.join(NASTY)}
+values = {'__ENGINE__': '/* the engine */', '__CATALOG__': ndlib.script_json(catalog), '__ANNOUNCE__': ndlib.script_json({'gramophone': {'id': [{'text': x} for x in NASTY]}}),
+          '__RIGHTS__': ndlib.script_json({'licences': {}, 'items': {}}), '__BUILD__': 'abc1234 2026-12-03 20:00Z', '__DEBUG__': 'false', '__PREVIEW__': ndlib.script_json(note)}
+page = ndlib.fill_page(tpl, values)
+opens = lambda h: len(re.findall(r'<script\b', h, re.I))  # noqa: E731
+check(opens(page) == opens(tpl), f'the filled page has {opens(page)} script elements; the template, {opens(tpl)}')
+for m in re.finditer(r'<script\b([^>]*)>(.*?)</script', page, re.S | re.I):
+    check(not re.search(r'<!--|<script', m.group(2), re.I), f'a script element ({m.group(1).strip() or "the page script"}) holds <!-- or <script')
+block = lambda name: page.split(f'<script id="{name}" type="application/json">')[1].split('</script>')[0]  # noqa: E731
+check(json.loads(block('catalog')) == catalog, 'the catalog does not read back from the page as it went in')
+check(json.loads(block('announcements'))['gramophone']['id'][1]['text'] == NASTY[1], 'the announcements do not read back')
+check(json.loads(page.split('const PREVIEW = ')[1].split('; // the preview')[0]) == note, 'the preview note does not read back')
+check("const BUILD = 'abc1234 2026-12-03 20:00Z';" in page and "QS.get('debug') === '1' || (false && " in page, 'the build and debug values are not where the template has them')
+check(not re.search(r'__[A-Z]+__', page.replace('reads __DEBUG__ __PREVIEW__ __BUILD__', '')), 'a placeholder left in the page')
+# fill_page wants every placeholder, each once in the template
+for wrong in (dict(values, __EXTRA__='x'), {k: v for k, v in values.items() if k != '__RIGHTS__'}):
+    try:
+        ndlib.fill_page(tpl, wrong)
+        check(False, 'fill_page took the wrong set of values')
+    except AssertionError:
+        pass
+try:
+    ndlib.fill_page(tpl.replace('__RIGHTS__', ''), values)
+    check(False, 'fill_page took a template with a placeholder missing')
+except AssertionError:
+    pass
+
+print(f'{len(fails)} failures' if fails else 'page data: all checks passed')
+sys.exit(1 if fails else 0)

@@ -32,8 +32,9 @@ am_puck:C+ am_santa:D- bf_alice:D bf_emma:B- bf_isabella:C bf_lily:D bm_daniel:D
 
 
 def inline(x):
-    """Data for a page's script: JSON that can't end the script early."""
-    return json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    """Data for a page's script: JSON with every '<' escaped, so no text in it can end the script early, or keep its
+    end from ending it (audit S5, as tools/build.py writes the radio's page)."""
+    return json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
 
 
 def fill(template, words):
@@ -132,7 +133,7 @@ def beds(a):
         st.append({'key': s['key'], 'call': s['call'], 'name': s['name'], 'voice': s['voice'], 'legal': s['legal']['text'], 'beds': bs})
     st.sort(key=lambda x: order.index(x['key']))
     page = fill('beds.html', w)
-    (out / 'index.html').write_text(page.replace('__DATA__', json.dumps(st, ensure_ascii=False).replace('</', '<\\/')), encoding='utf-8')
+    (out / 'index.html').write_text(page.replace('__DATA__', inline(st)), encoding='utf-8')
     print('wrote', sum(len(s['beds']) for s in st), 'beds for', len(st), 'stations in', out)
 
 
@@ -158,7 +159,7 @@ def jingles(a):
                    'takes': ts})
     page = fill('jingles.html', w)
     assert page.count('__DATA__') == 1
-    (out / 'index.html').write_text(page.replace('__DATA__', json.dumps(st, ensure_ascii=False).replace('</', '<\\/')), encoding='utf-8')
+    (out / 'index.html').write_text(page.replace('__DATA__', inline(st)), encoding='utf-8')
     print('wrote', out / 'index.html', sum(len(s['takes']) for s in st), 'takes')
 
 

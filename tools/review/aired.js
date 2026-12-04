@@ -64,7 +64,7 @@ html = html.replace(/(<script id="announcements" type="application\/json">)[\s\S
   }
   await browser.close();
   const tpl = fs.readFileSync(path.join(__dirname, 'templates', 'aired.html'), 'utf8');
-  fs.writeFileSync(path.join(out, 'index.html'), tpl.replace('__DATA__', JSON.stringify(data, null, 0).replace(/<\//g, '<\\/')));
+  fs.writeFileSync(path.join(out, 'index.html'), tpl.replace('__DATA__', () => JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')));
   const n = data.reduce((k, s) => k + s.carts.length, 0);
   console.log(n, 'breaks rendered;', data.reduce((k, s) => k + s.carts.filter((x) => x.chime).length, 0), 'with the chime; page in', out);
 })().catch((e) => { console.error(e); process.exit(1); });
