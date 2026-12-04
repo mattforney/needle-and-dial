@@ -37,10 +37,8 @@ const lengthOff = (meta, cat) => Math.abs(meta - cat) > Math.max(3, cat * 0.02);
 
 // Every distinct file in the catalog, with who plays it and where it is listed.
 function loadCatalog(root = ROOT) {
-  const html = fs.readFileSync(path.join(root, 'src/index.template.html'), 'utf8');
-  const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
+  const api = require(path.join(root, 'src/engine.js')); // the page's schedule engine (audit M2)
   const CAT = JSON.parse(fs.readFileSync(path.join(root, 'dist/catalog.json'), 'utf8'));
-  const api = new Function('CAT', code + '\nreturn { STATIONS, parseCatalog, buildStation, ia };')(CAT);
   const P = api.parseCatalog(CAT);
   const files = new Map(), seen = new Set();
   const walk = (o, pool, series) => {

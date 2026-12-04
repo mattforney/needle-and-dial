@@ -1,10 +1,7 @@
 // Lists every distinct media URL in the parsed catalog and summarizes station breaks.
 const fs = require('fs');
-const html = fs.readFileSync(__dirname + '/../src/index.template.html', 'utf8');
-const code0 = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));
-const load = (code) => new Function('CAT', code + '\nreturn { WEEK, STATIONS, parseCatalog, buildStation, ia };')(CAT);
-const api = load(code0);
+const api = require('../src/engine.js'); // the page's schedule engine (audit M2)
 const P = api.parseCatalog(CAT);
 const seen = new Map(), vis = new Set();
 const walk = (o) => { if (!o || typeof o !== 'object' || vis.has(o)) return; vis.add(o); if (Array.isArray(o)) { o.forEach(walk); return; } if (typeof o.id === 'string' && typeof o.f === 'string') { const u = api.ia(o.id, o.f); if (!seen.has(u)) seen.set(u, o); } Object.values(o).forEach(walk); };

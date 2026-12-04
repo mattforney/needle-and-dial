@@ -51,9 +51,8 @@ function derive(m, part) {
 }
 // Programs in parts, from the catalog: each work's movements (Nocturne) and each concert's tracks (the Taper's Section).
 function programs(meas) {
-  const root = path.join(__dirname, '..'), html = fs.readFileSync(path.join(root, 'src/index.template.html'), 'utf8');
-  const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0], CAT = JSON.parse(fs.readFileSync(path.join(root, 'dist/catalog.json'), 'utf8'));
-  const P = new Function('CAT', code + '\nreturn { parseCatalog };')(CAT).parseCatalog(CAT), byKey = new Map(meas.map((m) => [m.id + '/' + m.f, m])), parts = new Map();
+  const root = path.join(__dirname, '..'), CAT = JSON.parse(fs.readFileSync(path.join(root, 'dist/catalog.json'), 'utf8'));
+  const P = require(path.join(root, 'src/engine.js')).parseCatalog(CAT), byKey = new Map(meas.map((m) => [m.id + '/' + m.f, m])), parts = new Map();
   for (const prog of [...P.works, ...P.shows]) {
     const ms = prog.items.map((it) => byKey.get(it.id + '/' + it.f)).filter((m) => m && !m.error && m.I != null && m.I > -70 && m.dur > 0);
     if (prog.items.length < 2 || !ms.length) continue;

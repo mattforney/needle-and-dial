@@ -28,10 +28,8 @@ const out = [];
 const say = (s = '') => out.push(s);
 
 // ---- the engine and this week's schedule, for which recordings follow which
-const html = fs.readFileSync(path.join(ROOT, 'src/index.template.html'), 'utf8');
-const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist/catalog.json'), 'utf8'));
-const api = new Function('CAT', code + '\nreturn { STATIONS, parseCatalog, buildStation };')(CAT);
+const api = require(path.join(ROOT, 'src/engine.js')); // the page's schedule engine (audit M2)
 const P = api.parseCatalog(CAT), poolOf = new Map();
 for (const pool of Object.keys(P)) { const vis = new Set(); const walk = (o) => { if (!o || typeof o !== 'object' || vis.has(o)) return; vis.add(o); if (Array.isArray(o)) return o.forEach(walk); if (typeof o.id === 'string' && typeof o.f === 'string' && !poolOf.has(o.id + '/' + o.f)) poolOf.set(o.id + '/' + o.f, pool); Object.values(o).forEach(walk); }; walk(P[pool]); }
 

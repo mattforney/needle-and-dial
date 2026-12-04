@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Are the stations' call letters still fictional?
 
-Checks every call sign the page uses (the `call:` entries in src/index.template.html), and any extra
+Checks every call sign the page uses (the `call` entries in src/stations.json), and any extra
 candidates listed in tools/callsign_candidates.txt or passed with --extra, against the FCC's own
 records of US broadcast stations: AM, FM, low-power FM, full-power, Class A and low-power TV.
 
@@ -47,8 +47,9 @@ def log(*a):
 
 
 def page_calls():
-    src = open(os.path.join(ROOT, 'src', 'index.template.html'), encoding='utf-8').read()
-    return re.findall(r"\bcall: '([KW][A-Z]{3})'", src)
+    """The stations' call letters, from the station table (src/stations.json); 6925, named for its frequency, has none."""
+    table = json.load(open(os.path.join(ROOT, 'src', 'stations.json'), encoding='utf-8'))
+    return [s['call'] for s in table['stations'] if re.fullmatch(r'[KW][A-Z]{3}', s['call'])]
 
 
 def file_calls(path):

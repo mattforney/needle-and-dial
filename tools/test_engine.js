@@ -1,8 +1,9 @@
 const fs = require('fs');
-const html = fs.readFileSync(__dirname + '/../src/index.template.html', 'utf8');
-const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
+// The page's schedule engine, the file the build writes into the page (audit M2), and the built page itself, for the
+// checks of the page's script as a whole (python3 tools/build.py first, as for dist/catalog.json).
+const api = require('../src/engine.js');
+const html = fs.readFileSync(__dirname + '/../dist/index.html', 'utf8');
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));
-const api = new Function('CAT', code + '\nreturn { WEEK, EPOCH, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST };')(CAT);
 const { WEEK, EPOCH, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN } = api;
 const P = parseCatalog(CAT);
 // A station whose records this catalog doesn't carry (the Jukebox, before its first week) is off the dial, as on the page.
@@ -12,6 +13,13 @@ let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); };
 // the first. Parsing it as strict code turns that, and other strict-mode slips, into a failure.
 const page = html.split('<script>').pop().split('</script>')[0];
 try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' + e.message); }
+// The page carries this engine as it stands, with its station table written in (audit M2): a page built before a
+// change to src/engine.js or src/stations.json fails here, as does a build that writes them in any other way.
+{
+  const inPage = (html.split('// ==ENGINE==\n')[1] || '').split('// ==/ENGINE==')[0];
+  const table = JSON.stringify(JSON.parse(fs.readFileSync(__dirname + '/../src/stations.json', 'utf8'))).replace(/</g, '\\u003c');
+  if (inPage !== fs.readFileSync(__dirname + '/../src/engine.js', 'utf8').replace("require('./stations.json')", table)) bad('dist/index.html does not carry src/engine.js and src/stations.json as they stand (python3 tools/build.py)');
+}
 const t0 = Date.now();
 const all = {};
 for (const S of STATIONS) all[S.key] = buildStation(S, 0, P);
@@ -404,7 +412,7 @@ for (const n of snaps) {
   const ref = new Float64Array(48000 * 10).map((_, i) => 0.1 * Math.sin(2 * Math.PI * 997 * i / 48000));
   if (Math.abs(lufs(ref, 48000).I + 23.0) > 0.1) bad(`loudness meter: the reference tone reads ${lufs(ref, 48000).I.toFixed(2)} LUFS, not -23.0`);
   const snd = html.slice(html.indexOf('const SR = 16000;'), html.indexOf('const CLIPS = {};')).replace(/function wavURL[\s\S]*?\n}\n/, '');
-  const sounds = new Function('CAT', code + '\n' + snd + '\nreturn { idPCM, intervalPCM, SR };')(CAT);
+  const sounds = new Function(...Object.keys(api), snd + '\nreturn { idPCM, intervalPCM, SR };')(...Object.values(api)); // the sounds' code, with the engine's names in scope
   const worst = [];
   for (const S of STATIONS) for (const [kind, pcm] of [['ID chime', sounds.idPCM(S)], ['interval tune', sounds.intervalPCM(S).pcm]]) {
     const m = lufs(Float64Array.from(pcm), sounds.SR);

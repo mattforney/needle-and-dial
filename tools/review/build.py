@@ -142,8 +142,8 @@ def jingles(a):
     keys = w.pop('stations')
     man = json.loads((ROOT / 'audio/jingles/manifest.json').read_text(encoding='utf-8'))
     ann = {s['key']: s for s in json.loads((ROOT / 'audio/announcements/manifest.json').read_text(encoding='utf-8'))['stations']}
-    tpl = (ROOT / 'src/index.template.html').read_text(encoding='utf-8')
-    music = lambda k: bool(re.search(r"\{ key: '" + k + r"',[^\n]*type: 'music'", tpl))
+    table = {s['key']: s for s in json.loads((ROOT / 'src/stations.json').read_text(encoding='utf-8'))['stations']}
+    music = lambda k: k in table and table[k].get('type') == 'music'
     out, st = fresh(a.out), []
     for s in sorted((x for x in man['stations'] if x['key'] in keys), key=lambda x: keys.index(x['key'])):
         an, b, ts = ann[s['key']], s['bed'], []
