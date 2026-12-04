@@ -90,6 +90,44 @@ function fakeArchive() {
   const clean = report(await checkAll(files.slice(0, 2), { fetch: fakeArchive().fetch, sleep: async () => {}, delay: 0 }));
   ok(clean.includes('Every file is where the catalog expects it.') && !clean.includes('###'), 'a clean run says so and has no sections');
 
+  // Changed since it was measured (audit S7): the Archive's SHA-1 against the one kept when the file was measured, or,
+  // for a file measured before those were kept, its size. A changed length still says so first.
+  const SHA = (c) => c.repeat(40);
+  META.swap = { metadata: {}, files: [{ name: 'same.mp3', length: '100', sha1: SHA('a'), size: '1000' }, { name: 'other.mp3', length: '100', sha1: SHA('b'), size: '1000' },
+    { name: 'unmeasured.mp3', length: '100', sha1: SHA('c'), size: '1000' }, { name: 'longer.mp3', length: '130', sha1: SHA('d'), size: '1300' }] };
+  META.old = { metadata: {}, files: [{ name: 'samesize.mp3', length: '100', sha1: SHA('e'), size: '2000' }, { name: 'resized.mp3', length: '100', sha1: SHA('f'), size: '2500' }] };
+  const measured = new Map([['swap/same.mp3', { sha1: SHA('a'), bytes: 1000 }], ['swap/other.mp3', { sha1: SHA('9'), bytes: 1000 }], ['swap/longer.mp3', { sha1: SHA('8'), bytes: 1000 }],
+    ['old/samesize.mp3', { sha1: '', bytes: 2000 }], ['old/resized.mp3', { sha1: '', bytes: 2400 }]]);
+  const S7 = [mk('swap', 'same.mp3', 100), mk('swap', 'other.mp3', 100), mk('swap', 'unmeasured.mp3', 100), mk('swap', 'longer.mp3', 100), mk('old', 'samesize.mp3', 100), mk('old', 'resized.mp3', 100)];
+  const s7 = await checkAll(S7, { fetch: fakeArchive().fetch, sleep: async () => {}, delay: 0, measured });
+  eq(Object.fromEntries(s7.results.map((r) => [r.key, r.status]).sort()), { 'old/resized.mp3': 'changed', 'old/samesize.mp3': 'ok', 'swap/longer.mp3': 'length', 'swap/other.mp3': 'changed', 'swap/same.mp3': 'ok', 'swap/unmeasured.mp3': 'ok' },
+    'changed since measured: by SHA-1, by size for a file measured before SHA-1s, a new length first');
+  const note7 = (k) => s7.results.find((r) => r.key === k).note;
+  ok(note7('swap/other.mp3') === 'SHA-1 bbbbbbbbbb…, 9999999999… when measured', 'a SHA-1 note gives both: ' + note7('swap/other.mp3'));
+  ok(note7('old/resized.mp3') === '2,500 bytes, 2,400 when measured', 'a size note gives both: ' + note7('old/resized.mp3'));
+  eq([s7.contentChanged, s7.broken, s7.lengthChanged, s7.problems], [2, 0, 1, 3], 'totals: changed since measured, broken, length, problems');
+  ok(s7.results.every((r) => r.sha1 && r.size), "every file checked carries the Archive's SHA-1 and size, for the measurements to take up");
+  // Too many at once is the Archive making files again: none held, all measured again.
+  const { summarize, holdLimit } = require('./archive_check.js');
+  const many = Array.from({ length: 30 }, (_, i) => mk('remade', i + '.mp3', 100));
+  const sm = summarize(many, [{ id: 'remade', results: many.map((x) => ({ key: x.key, status: 'changed', note: '' })) }], {});
+  eq([holdLimit(30), sm.contentChanged, sm.holdChanged, s7.holdChanged], [25, 30, false, true], 'a hold for a few changed files, none for thirty');
+  ok(report(sm).includes("stay on the air and are measured again"), 'the report says why too many changed files stay on the air');
+  const md7 = report(s7);
+  ok(md7.includes('### Changed since it was measured') && md7.includes('catalog/review/held.json') && md7.includes('2 changed since measured'), 'the report has the section, says how to hold one, and counts them');
+  // The measuring tool takes it from there: those files measured again, and a record from before SHA-1s were kept
+  // takes the Archive's where the size still matches; its own downloads get theirs as they're read.
+  const fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto'), ls = require('./loudness_survey.js');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nd-s7-')), checkPath = path.join(tmp, 'check.json');
+  fs.writeFileSync(checkPath, JSON.stringify({ results: s7.results.map((r) => ({ status: r.status, id: r.file.id, f: r.file.f, sha1: r.sha1, size: r.size })) }));
+  eq([...ls.changedLength(checkPath)].sort(), ['old/resized.mp3', 'swap/longer.mp3', 'swap/other.mp3'], 'measured again: a new length, or changed since measured');
+  const store = { files: [{ id: 'old', f: 'samesize.mp3', bytes: 2000 }, { id: 'old', f: 'resized.mp3', bytes: 2400 }, { id: 'swap', f: 'unmeasured.mp3', bytes: 999 },
+    { id: 'swap', f: 'same.mp3', bytes: 1000, sha1: SHA('a') }, { id: 'old', f: 'gone.mp3', error: 'HTTP 404' }] };
+  eq([ls.adoptSha1(store, checkPath), store.files.map((x) => x.sha1 || '')], [1, [SHA('e'), '', '', SHA('a'), '']], "a record from before takes the Archive's SHA-1 only where the size still matches");
+  fs.writeFileSync(path.join(tmp, 'a.bin'), 'needle');
+  eq(await ls.sha1Of(path.join(tmp, 'a.bin')), crypto.createHash('sha1').update('needle').digest('hex'), "sha1Of reads a file's SHA-1");
+  fs.rmSync(tmp, { recursive: true, force: true });
+
   // The real catalog: every file found, placed on a station and in a catalog file.
   const real = loadCatalog();
   const items = new Set(real.map((x) => x.id)).size;
