@@ -128,6 +128,58 @@ function fakeArchive() {
   eq(await ls.sha1Of(path.join(tmp, 'a.bin')), crypto.createHash('sha1').update('needle').digest('hex'), "sha1Of reads a file's SHA-1");
   fs.rmSync(tmp, { recursive: true, force: true });
 
+  // Several items at once, but one request start per 250 ms across all of them, the biggest item first; a 429 holds
+  // every worker back; and after the budget no new item starts (audit P3). A fake clock: sleep() waits on it, and
+  // drive() moves it on to the next wake-up whenever nothing else can run.
+  function fakeTime() {
+    let T = 0;
+    const timers = [];
+    const sleep = (ms) => new Promise((res) => timers.push({ at: T + Math.max(0, ms), res }));
+    const drive = async (work) => {
+      let done = false;
+      work.then(() => { done = true; }, () => { done = true; });
+      for (let guard = 0; !done && guard < 100000; guard++) {
+        await new Promise((r) => setImmediate(r));
+        if (done || !timers.length) continue;
+        timers.sort((p, q) => p.at - q.at);
+        const t = timers.shift();
+        T = Math.max(T, t.at);
+        t.res();
+      }
+      return work;
+    };
+    return { now: () => T, sleep, drive };
+  }
+  const paced = (opts, each) => {
+    const ft = fakeTime(), starts = [], busy = [];
+    const fetch = async (url) => {
+      starts.push({ t: ft.now(), url });
+      await ft.sleep(1000); // every answer takes a second
+      const r = each && each(url, ft.now());
+      if (r) { if (r.status === 429) busy.push(ft.now()); return r; }
+      const m = /metadata\/(.+)$/.exec(url);
+      return m ? resp(200, { metadata: {}, files: P3.filter((x) => x.id === decodeURIComponent(m[1])).map((x) => ({ name: x.f, length: '100' })) }) : resp(200);
+    };
+    return ft.drive(checkAll(opts.files || P3, { fetch, sleep: ft.sleep, now: ft.now, ...opts })).then((s) => ({ s, starts, busy }));
+  };
+  const P3 = [...Array.from({ length: 11 }, (_, i) => mk('small' + i, 'a.mp3', 100)), ...['1', '2', '3', '4', '5'].map((n) => mk('big', n + '.mp3', 100))];
+  const run3 = await paced({});
+  const gaps = run3.starts.map((x, i) => (i ? x.t - run3.starts[i - 1].t : 250));
+  eq([run3.s.ok, run3.s.requests, run3.starts.length], [16, 28, 28], 'every file checked, one metadata request an item and one probe a file');
+  ok(gaps.every((g) => g >= 250), 'requests start at least 250 ms apart across every worker: ' + gaps.join(','));
+  ok(run3.s.minutes * 60 < 9, `several at once: 28 one-second requests in ${(run3.s.minutes * 60).toFixed(1)} s, not 28`);
+  ok(/metadata\/big$/.test(run3.starts[0].url), 'the biggest item first: ' + run3.starts[0].url);
+  ok(report(run3.s).includes('28 requests in 1 minute'), 'the report says how many requests the check took, and how long');
+  let told = 0;
+  const run429 = await paced({}, (url) => (/metadata\/small3$/.test(url) && !told++ ? resp(429, null, { 'retry-after': '3' }) : null));
+  const R = run429.busy[0];
+  eq([run429.busy.length, run429.s.ok], [1, 16], 'a 429, then the item checked once it may');
+  ok(run429.starts.every((x) => x.t <= R || x.t >= R + 3000), `no request starts in the 3 s a 429 asked for: ${run429.starts.map((x) => x.t).join(',')} (429 at ${R})`);
+  const late = await paced({ concurrency: 1, delay: 0, budget: 0.11 });
+  eq([late.s.ok, late.s.late, late.s.unchecked], [6, 10, 10], 'out of time after 6.6 s: the big item and one more checked, ten files not reached');
+  ok(late.s.results.filter((r) => r.status === 'unchecked').every((r) => r.note === 'out of time'), 'the files not reached say why');
+  ok(report(late.s).includes('**Out of time.**') && report(late.s).includes('split the check across machines'), 'the report says the check ran out of time, and what to do');
+
   // The real catalog: every file found, placed on a station and in a catalog file.
   const real = loadCatalog();
   const items = new Set(real.map((x) => x.id)).size;

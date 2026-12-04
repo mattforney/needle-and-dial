@@ -4,9 +4,8 @@
 name: Christmas survey
 
 on:
-  push:
-    branches: [christmas]
-    paths: [research/christmas/survey.py, .github/workflows/christmas-survey.yml]
+  # Started by hand (Actions, then Run workflow, on the branch it should commit to), not by a push to a branch of
+  # its name, which a stale branch could set off by accident (audit O4).
   workflow_dispatch:
 
 permissions:

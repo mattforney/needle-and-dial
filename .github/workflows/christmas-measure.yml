@@ -6,9 +6,8 @@
 name: Christmas measure
 
 on:
-  push:
-    branches: [christmas]
-    paths: [research/christmas/details.py, research/christmas/picks.json, .github/workflows/christmas-measure.yml]
+  # Started by hand (Actions, then Run workflow, on the branch it should commit to), not by a push to a branch of
+  # its name, which a stale branch could set off by accident (audit O4).
   workflow_dispatch:
 
 permissions:

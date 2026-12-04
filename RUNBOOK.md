@@ -1,0 +1,72 @@
+# Runbook
+
+What to do when the live site goes wrong, step by step. The README explains how each part works; this is the short
+version for when it matters (audit O5).
+
+The site is <https://mattforney.github.io/needle-and-dial/>. CI publishes `main` to it about seven minutes after a
+push, and only once every check passes, so a change that fails its checks never goes live: the site keeps the last
+build that passed. Each published build is tagged on the commit it came from, `site/<UTC date>-<time>-<commit>`.
+The build on the air is in `version.json` at the site's root, and in every report a listener files.
+
+## Roll back a bad build
+
+For a build that passed its checks and is wrong anyway.
+
+1. Find the last good build. The tags list what went live, newest first:
+   `git fetch --tags && git tag --list 'site/*' --sort=-refname | head`
+2. See what has changed since: `git log --oneline <that tag>..origin/main`.
+3. Undo the change that did it with a revert, which `main` takes; it refuses a force push, so there's no resetting it.
+   - A merged pull request: its page on GitHub has a Revert button, which opens a pull request undoing it. Merge that.
+   - From a terminal: `git revert -m 1 <merge commit>` for a merged pull request, or `git revert <commit>` for a
+     single commit, then push to `main`.
+4. CI publishes the revert about seven minutes later. A page already open finds it within the hour, or when it's
+   brought back to the front: with the radio off it loads it at once, and one that's playing says so in a line at
+   the top and loads it when it's switched off.
+
+Leave the weekly snapshot commits alone unless one of them is the trouble: each is next week's schedule, and
+reverting it takes next week back to the week before's catalog.
+
+## Redraw a week
+
+- **Next week, already drafted:** run the Weekly Archive check by hand (Actions, Weekly Archive check, Run
+  workflow). It checks the Archive again, drafts the week again from `catalog/` and republishes. From a terminal,
+  `python3 tools/snapshot.py` drafts it without a fresh check; commit `snapshots/<Monday>.json` and push.
+- **One station that starts or changes after its week was drafted:**
+  `python3 tools/snapshot.py --add <station> --week <Monday>`, the station by its file in `catalog/`. Every other
+  station stays as drafted. Commit and push.
+- **This week, already on the air:** a snapshot is fixed once its week starts, and the tool won't draft one. To
+  change what plays anyway, edit `snapshots/<this Monday>.json` by hand (to take a file off, add its `item/file` to
+  the `exclude` list), knowing that it reshuffles that station from that moment. Commit and push.
+
+## When Sunday's job fails
+
+You'll hear of it as an issue labelled `site-check`, opened when next week isn't on the live page after the run, or
+by the Live site check late Sunday evening.
+
+1. Give it time: the workflow tries again at 1:47 PM and 7:17 PM Central, each time doing only what's still undone.
+2. Read the failed run (Actions, Weekly Archive check):
+   - **More than a quarter of the files couldn't be checked**: the Archive was down or slow, and the run won't draft
+     from so little. Run the workflow by hand later.
+   - **Out of time**: the check stops starting new items after 50 minutes, and its log says how many files it didn't
+     reach. If that's more than a quarter, the catalog has outgrown one machine: split the check across machines,
+     as the measuring is.
+   - **The snapshot is on `main` but not on the site**: CI failed after the commit. Fix it, or re-run it if a check
+     was only flaky (Actions, CI, Re-run failed jobs); publishing follows, and the backstops see to the rest.
+3. If Monday comes with nothing drafted, nothing goes quiet: a week without a snapshot of its own keeps the one
+   before, so the stations play on from last week's catalog. Next Sunday drafts the week after as usual.
+
+## Act on a takedown or a report
+
+Rights holders and listeners report through the Report link on the radio's card, which opens an issue labelled
+`report`; the page's "If a recording shouldn't be here" note sends rights holders there. Nothing comes off the air
+on a report alone. To take a recording off:
+
+1. Hold it from now on: add `"<item>/<file>": "<reason> (#<issue>)"` to `catalog/review/held.json`. Every
+   snapshot drafted after that leaves it out.
+2. Take it off now: add the same `<item>/<file>` to the `exclude` list of the snapshot on the air
+   (`snapshots/<this Monday>.json`), and of next week's if it's already drafted. That reshuffles the station from
+   that moment.
+3. Commit and push to `main`. It's off the air about seven minutes later, for a page already open as soon as that
+   page takes the new build (see step 4 of the rollback).
+4. Say on the issue what was done, and close it. Removing the file from the Archive itself is between the rights
+   holder and the Archive, and the page's note says how.
