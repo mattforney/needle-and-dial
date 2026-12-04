@@ -33,7 +33,7 @@ for x in NASTY:
 tpl = (ndlib.ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
 catalog = [{'from': '2026-11-30', 'catalog': {'gramophone': {'k': 'gramophone', 'e': [f'item{i}|f.mp3|180|1923|{x}|{x}' for i, x in enumerate(NASTY)]}}}]
 note = {'note': ' '.join(NASTY)}
-values = {'__ENGINE__': '/* the engine */', '__CATALOG__': ndlib.script_json(catalog), '__ANNOUNCE__': ndlib.script_json({'gramophone': {'id': [{'text': x} for x in NASTY]}}),
+values = {'__HEAD__': ndlib.head_tags(False), '__ENGINE__': '/* the engine */', '__CATALOG__': ndlib.script_json(catalog), '__ANNOUNCE__': ndlib.script_json({'gramophone': {'id': [{'text': x} for x in NASTY]}}),
           '__RIGHTS__': ndlib.script_json({'licences': {}, 'items': {}}), '__BUILD__': 'abc1234 2026-12-03 20:00Z', '__DEBUG__': 'false', '__PREVIEW__': ndlib.script_json(note)}
 page = ndlib.fill_page(tpl, values)
 opens = lambda h: len(re.findall(r'<script\b', h, re.I))  # noqa: E731
@@ -46,6 +46,15 @@ check(json.loads(block('announcements'))['gramophone']['id'][1]['text'] == NASTY
 check(json.loads(page.split('const PREVIEW = ')[1].split('; // the preview')[0]) == note, 'the preview note does not read back')
 check("const BUILD = 'abc1234 2026-12-03 20:00Z';" in page and 'const DEBUG_PAGE = false;' in page, 'the build and debug values are not where the template has them')
 check(not re.search(r'__[A-Z]+__', page.replace('reads __DEBUG__ __PREVIEW__ __BUILD__', '')), 'a placeholder left in the page')
+# The head's address tags (audit C5): whole addresses from src/site.json, and noindex on a page that isn't listed.
+listed, unlisted = ndlib.head_tags(True), ndlib.head_tags(False)
+url = ndlib.SITE['url']
+check(f'<link rel="canonical" href="{url}">' in listed and f'<meta property="og:image" content="{url}icons/og.png">' in listed and url.startswith('https://') and url.endswith('/'),
+      'canonical and og:image are whole addresses from src/site.json')
+check('noindex' not in listed and unlisted.startswith('<meta name="robots" content="noindex">') and unlisted.endswith(listed), 'noindex on an unlisted page, and only there')
+check(page.count('<meta name="robots"') == 1 and page.index('<meta name="robots"') < page.index('</head>') and page.index('og:image" content') < page.index('og:image:width'),
+      'the tags in the head, og:image before its width')
+
 # fill_page wants every placeholder, each once in the template
 for wrong in (dict(values, __EXTRA__='x'), {k: v for k, v in values.items() if k != '__RIGHTS__'}):
     try:

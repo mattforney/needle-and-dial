@@ -24,6 +24,7 @@ const CHECKS = [
   ['Licenses and credits for the cards', 'python3 tools/test_rights.py'],
   ["What the build writes into the page's scripts", 'python3 tools/test_page_data.py'],
   ['The review pages build', 'python3 tools/test_review.py'],
+  ['The voice model is pinned', 'python3 tools/test_voice_model.py'],
   ["The catalog builders make what is committed, and 6925's rules hold", 'python3 tools/test_builders.py', { warnOnly: 'workflow_dispatch' }],
   ['The live-site check', 'python3 tools/test_site_check.py'],
   ['Log checker', 'node tools/test_check_log.js'],

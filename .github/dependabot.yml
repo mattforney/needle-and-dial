@@ -1,0 +1,52 @@
+# Dependabot (audit D3): once a week, a pull request for each kind of package that has a newer release, so nothing
+# pinned here goes stale unseen. CI checks each one like any other pull request, and none merges itself. Tuesday
+# morning, clear of Sunday's Archive check and Monday's change of week.
+#
+# Security updates, which open a pull request as soon as an advisory names one of these packages, are a repository
+# setting, not this file: Settings > Advanced Security > Dependabot alerts and Dependabot security updates.
+version: 2
+updates:
+  # The packages the checks use (package.json and package-lock.json): ESLint, Playwright, axe-core and the rest.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: tuesday
+      time: "05:00"
+      timezone: America/Chicago
+    groups:
+      npm:
+        patterns: ["*"]
+
+  # The actions the workflows use, each pinned to a commit with its version in a comment on the same line:
+  # Dependabot moves both.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: tuesday
+      time: "05:00"
+      timezone: America/Chicago
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # The Python locks (requirements/*.txt, compiled from requirements/*.in by uv on a runner: pip-lock.yml), for the
+  # workflows that record the announcements, mix the jingle beds and measure Mission Control, and for Ruff. A newer
+  # numpy or pyloudnorm can change what those tools make: before merging, run the tool the lock is for once more.
+  - package-ecosystem: pip
+    directory: /requirements
+    schedule:
+      interval: weekly
+      day: tuesday
+      time: "05:00"
+      timezone: America/Chicago
+    groups:
+      python:
+        patterns: ["*"]
+    ignore:
+      # The announcements' voice: pinned with the model's commit (tools/voices/model.py, audit D2), so the two move
+      # together, by hand, when the stations are to sound different.
+      - dependency-name: kokoro
+      # PyTorch's own CPU build, from its own index: an update from PyPI would swap in its much larger GPU build.
+      - dependency-name: torch
