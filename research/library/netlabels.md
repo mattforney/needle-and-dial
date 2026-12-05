@@ -1,0 +1,645 @@
+# Library survey: the netlabels by scene
+
+8000 most downloaded netlabel albums, 6782 under a Creative Commons licence.
+
+Scenes: other 1836 · noise and experimental 1798 · techno, house and club 1251 · ambient and drone 579 · punk and hardcore 396 · rock and indie rock 280 · hip-hop and rap 244 · drum and bass, dubstep, breakcore 130 · metal 107 · pop and electropop 95 · industrial, darkwave and goth 33 · chiptune 33
+
+## punk and hardcore: 396 albums
+
+- Various | Various - Clinical Jazz (ca200) | 94 tracks | 284160 dl
+-  | Nullbomb creatures 2005-2006 | 76 tracks | 277850 dl
+- Torn Flesh Records | TFR100 - VA - Torn Flesh Records Presents Vestigial Sickness | 44 tracks | 276908 dl
+- Lethargie | Lethargie LP | 11 tracks | 228115 dl
+- Bostaurus | Demo 2006 | 4 tracks | 213360 dl
+- Malice | Demo 2005 | 6 tracks | 209926 dl
+- Lechones Sangrientos, Vulgar D | TFR55 - Lechones Sangrientos & Vulgar Disease - Vida Yonqui  | 6 tracks | 193697 dl
+- This Co. | This Co. - Untitled (ca355) | 8 tracks | 171162 dl
+- Messian Dread | Messian Dread Internet Collection 1997-2004 | 92 tracks | 145726 dl
+- Various | Various - Clinical Anthology (2006-2009) (ca300) | 75 tracks | 105260 dl
+- The Leftouts | Last One Standing | 9 tracks | 105256 dl
+- Dead United | 3D Audio Horror | 9 tracks | 89606 dl
+- Punkle Jones | [cdcpjfriedchikken] Punkle Jones - Fried Chikken | 2 tracks | 79206 dl
+- Abörted Hitler Cöck | TFR344 - Abörted Hitler Cöck - Erections at an Animal Autops | 37 tracks | 76104 dl
+- Torn Flesh Records | TFR97 - Various Artists - Discordant Sounds From The Dead | 41 tracks | 74259 dl
+- Vaginal Cadaver | TFR967 - Vaginal Cadaver - The Art Of Masturbation | 17 tracks | 68618 dl
+- cymotec | [dmp003] cymotec- retrospective | 22 tracks | 68475 dl
+- fabioRosho | [TFN124] fabioRosho - The Beginning Of All Those Senseless N | 0 tracks | 61441 dl
+- Various Artists | Psicotropicodelia Music Vol. 3 | 38 tracks | 58959 dl
+-  | [nore010] vitalis popoff - didaskalion tou hypnou | 7 tracks | 58807 dl
+- the windom earle all stars | the windom earle all stars - a series of minor personal trag | 15 tracks | 56272 dl
+- elephantknuckle | TFR02 - elephantknuckle - When the Screaming Stops, the Madn | 13 tracks | 53066 dl
+- I.Z. aka IDzeroNo | [onorezdiLP016] Gain (Jan. 26. 2014) [REUP] | 16 tracks | 52173 dl
+- Various Artists of TRASHFUCK N | [TFN120] VA - TRASHFUCK 1.2 | 0 tracks | 48719 dl
+- Various Artists | TFR181 - VA - Tunnel To The Underground Vol. 666 | 78 tracks | 48054 dl
+- Torn Flesh Records and elephan | TFR29 - V/A - Dissertation of a Dissection: Chapter One | 37 tracks | 45796 dl
+- Goregasm, Hoffs/Drawlar Funera | TFR159 - 3 Way Split With Goregasm, Hoffs-Drawlar Funeral Pa | 35 tracks | 44761 dl
+- Magical Unicellular Music | Magical Unicellular Music - Inconceivable (ca282) | 1 tracks | 44024 dl
+- Various Artists | TFR200 - VA - Torn Flesh Records Presents It's All Your Faul | 33 tracks | 41863 dl
+- elephantknuckle | TFR122 - elephantknuckle - born from fires of trepidation | 14 tracks | 40555 dl
+- Michael Gregoire | Various Artists - netBloc Vol. 26: N.E.T.A.U.D.I.O. | 22 tracks | 39991 dl
+- Vulgar Disease | TFR96 - Vulgar Disease - Afrodisiaco | 9 tracks | 38161 dl
+- elephantknuckle | TFR23 - elephantknuckle - = Hate | 5 tracks | 37935 dl
+- Iwu | geekcore006 - Sabor limon EP | 6 tracks | 36960 dl
+- Gore Obsessed | TFR160 - Gore Obsessed - Slime City Massacre | 6 tracks | 35555 dl
+- Messian Dread | Messian Dread - Skunk In the Room (2005) | 12 tracks | 35518 dl
+- Fabián Ramírez | Dr. Herom - Mental Beats (2009) | 10 tracks | 35465 dl
+- Schizoid / D-Trash Records | DTRASHCAST - D-Trash Record's Podcast | 8 tracks | 34737 dl
+- Better Left Undead | TFR156 - Better Left Undead - Brainless Demo | 5 tracks | 32993 dl
+- John Ellis | John Ellis - Map of Limbo (ca180) | 7 tracks | 32929 dl
+- elephantknuckle | TFR03 - elephantknuckle - Zombie!!! Dance Party! | 23 tracks | 32199 dl
+- Valery & The Greedies | Valery & The Greedies - Where's Satan? (ca468) | 9 tracks | 31824 dl
+- Genital Mutilation, NO ONE GET | TFR154 - 4 Way Split - Human Waste Disposal | 31 tracks | 31679 dl
+- Various Artists | Puerto Rico Hardcore Punk Rock Ska Sampler 2008 Vol 1 | 24 tracks | 31541 dl
+- Tribute to John Peel | Tribute to John Peel - Session #6 [jpt006] | 13 tracks | 31379 dl
+- elephantknuckle | TFR64 - elephantknuckle - Vicarious Traumatization | 9 tracks | 31152 dl
+- Various Artists | TFR129 - VA - Tunnel to the Underground Vol.1 | 43 tracks | 31103 dl
+-  | Deicida 69 - Vocem For Atonal Wave - NKS prod 142 | 22 tracks | 30574 dl
+- Messian Dread | Messian Dread - From Dubroom Archives Three (2005) | 16 tracks | 30361 dl
+- Skala Collective | Skala Collective - Sleepy Dancing (ca512) | 10 tracks | 30132 dl
+- I.Z. aka IDzeroNo | [onorezdiLP018] Final Four (April 05, 2014) | 16 tracks | 29903 dl
+- Magical Unicellular Music | Волшебная Одноклеточная Музыка (Magical Unicellular Music) - | 14 tracks | 29789 dl
+-  | [GT390] Fandorin Projet 2 | 95 tracks | 29758 dl
+- Torn Flesh Records and elephan | TFR01 - V/A - We All Die Vol. 13 | 36 tracks | 28827 dl
+- Utrovortu | Utrovortu - Byt' kak myshi-polevki (Feeling like a campagnol | 14 tracks | 28227 dl
+- The Prostitutes | Live at Porto-Rio | 9 tracks | 27343 dl
+- driven by seb normal | Astou and chima wonderfull world [BBsideproject01] | 0 tracks | 27241 dl
+- Volkswhale | [LF059MP3] VOLKSWHALE - Our Finest Disasters | 0 tracks | 26238 dl
+- Josef Nadek & Vulgar Disease | TFR77 - Josef Nadek & Vulgar Disease - Girone della merda | 0 tracks | 26100 dl
+-  | [Siro600] Various Artists - Gimme A Minute | 0 tracks | 25385 dl
+
+## metal: 107 albums
+
+- Nice Wings, Icarus! | Nice Wings, Icarus! - Aurora (ca484) | 4 tracks | 106802 dl
+- Diascorium | TFR125 - Diascorium - Abstractions of the Absolute (EP) | 4 tracks | 55841 dl
+- Michael Gregoire | Various Artists - netBloc Volume 3: La Plus Belle Guerre [BS | 22 tracks | 52452 dl
+- Various Artists | Halloween Compilation | 30 tracks | 51955 dl
+-  | [GT536] Maelstrom - The Passage | 4 tracks | 49845 dl
+- Zardonic / The Magus / Virgo D | Western / Tuggy Tuggy | 2 tracks | 49345 dl
+- Iron Metal | Iron Metal - Iron Metal I/Rock on the Hole [csr024] | 11 tracks | 42710 dl
+-  | Seven Daily Sins - Psychache | 5 tracks | 42495 dl
+- Deep Coma | TFR158 - Deep Coma - Down The Gutter | 9 tracks | 36024 dl
+- Magnetic Jihad Remix Terror Cr | Magnetic Jihad Remix Terror Crew - Ohm Faargo Ode: FM Seen C | 17 tracks | 34873 dl
+- Earth Sheds Ghostly Shadows | TFR157 - Earth Sheds Ghostly Shadows - Demo 2010 | 5 tracks | 34029 dl
+- Michael Gregoire | Various Artists - netBloc Vol. 24: tiuqottigeloot | 24 tracks | 30913 dl
+- VooDooMan | [ffs103] VooDooMan - Ultranet Refresh | 0 tracks | 26735 dl
+- Various | Various - The Synthi Group Vol. 2 (ca345) | 0 tracks | 26452 dl
+- Various | Various - Clinical Anthology Vol.2 (2009-2012) (ca500) | 0 tracks | 24884 dl
+- Various | Clinical Archives Mix - April 2011 (cm04) | 0 tracks | 24540 dl
+- Skye Klein / Various | Embryo Recordings | 0 tracks | 22953 dl
+- Gramie Dee | The Autopsy Report Metal Radio Show No 733 - 19th - 25th Mar | 0 tracks | 20259 dl
+-  | [Siro456] Silence The Earth - As Thy Winter Ends | 0 tracks | 20051 dl
+- ...and then, there were FROGZ! | TFR201 - ...and then, there were FROGZ! - Predators And Poke | 0 tracks | 20030 dl
+- Michael Gregoire | Various Artists - netBloc Vol. 22: Life on Ceres | 0 tracks | 19674 dl
+- netwaves | [nws0488] netwaves 14.19: Lockdown Edition #3 | 0 tracks | 19661 dl
+-  | Sabertooth - Cadillac Solder [JAM-015] | 0 tracks | 19587 dl
+- Cryptomnesia | TFR167 - Cryptomnesia - Primordial Oddity | 0 tracks | 19147 dl
+- Various Artists | Era dos Mortos - Era of The Dead (Original Soundtrack) - Par | 0 tracks | 18285 dl
+- netwaves | [nws0490] netwaves 14.21: Lockdown Edition #5 | 0 tracks | 18188 dl
+- netwaves | [nws0486] netwaves 14.17: pandemic tunes | 0 tracks | 17948 dl
+-  | [Siro446] GHOST - Self-Titled | 0 tracks | 17609 dl
+-  | [Siro769] Croak - Croak II | 0 tracks | 16108 dl
+- Nice Wings, Icarus! | Nice Wings, Icarus! - self titled (ca437) | 0 tracks | 16089 dl
+- Shadegrown | Songs of Despair | 0 tracks | 15522 dl
+- Mental D-struction | TFR140 - Mental D-struction - Extrapolation² | 0 tracks | 15432 dl
+- dreDDup | [AMR047] Abnormal Waltz | 0 tracks | 15297 dl
+- TheArmiesOfTheWorldMarchAgains | TFR184 - TheArmiesOfTheWorldMarchAgainstUs - (ZIL)(REG) | 0 tracks | 15107 dl
+- Revokation | TFR116 - Revokation - The Unknown | 0 tracks | 15053 dl
+- CemeteriuM | TFR148 - CemeteriuM - The Fall, The End | 0 tracks | 14750 dl
+- Gore Obsessed | TFR127 - Gore Obsessed - Last Cannibal World [2010 EP] | 0 tracks | 14455 dl
+- Michael Gregoire | Various Artists - netBlocVol. 31: Goodbye, Hello | 0 tracks | 14201 dl
+- Blasphemation | TFR171 - Blasphemation - Nightmare Cacophony | 0 tracks | 13961 dl
+- Sirona_Records | [Siro287] Various Artists - A Voyage Through The Underground | 0 tracks | 13883 dl
+- DEFORMED SOUL | TFR180 - DEFORMED SOUL - CRYOGENIC CHRIST | 0 tracks | 13722 dl
+- ...and then, there were FROGZ! | TFR121 - ...and then, there were FROGZ! - Prelude To Groom L | 0 tracks | 13505 dl
+- Flack | [cdc267] Flack - I Ran (So Far Away) | 0 tracks | 13293 dl
+- Zajal | TFR153 - Zajal - For The Throne | 0 tracks | 13196 dl
+- Kazooo | Kazooo - Metaltermites [ratc007] | 0 tracks | 12696 dl
+- Riff Action Family | Riff Action Family - ROCKKILL (ca480) | 0 tracks | 12578 dl
+-  | [Siro599] Croak - Croak | 0 tracks | 11942 dl
+- Anonymous Hate | TFR147 - Anonymous Hate - Worldead | 0 tracks | 11804 dl
+-  | [Siro691] Avs_Silvester - Symphony of Stranger | 0 tracks | 11519 dl
+- A Plumbers Nightmare | TFR150 - A Plumber's Nightmare - Bloodwinger | 0 tracks | 11331 dl
+-  | [Siro430] Somdravz - EP 2008 | 0 tracks | 10901 dl
+- Demonios | TFR172 - Demonios - Laboratory Of Death | 0 tracks | 10888 dl
+- HALO / Embryo Recordings | EMB003 - HALO - Massive Corporate Disease | 0 tracks | 10688 dl
+-  | [Siro431] Demenseed - Light Window | 0 tracks | 10347 dl
+- Sirona_Records | [Siro305] Avs_Silvester - The Leviathans And Space Nerds | 0 tracks | 10343 dl
+- Mad God | [GT461] deafness - Broken Life | 0 tracks | 10102 dl
+-  | [Siro514] Grímsvötn - Grímvocation | 0 tracks | 9893 dl
+- Michael Gregoire | netBloc Vol. 18: frais, fresco, frisch, fresh… mmmmmmmmmmm…  | 0 tracks | 9749 dl
+- Radio Royal | Radio Royal - RRDL01 (ca495) | 0 tracks | 9481 dl
+- Sirona_Records | [Siro312] O.S.I.S. - Wormwood | 0 tracks | 9290 dl
+
+## noise and experimental: 1798 albums
+
+- Various | Various - Clinical Sounds - Vol.1 (ca015) | 48 tracks | 319257 dl
+- E. Davydov | [PCR089] Emil Davydov - Sketches | 3 tracks | 266834 dl
+- Poodleplay Arkestra | Theory Of Colour | 7 tracks | 262663 dl
+- MOX | [AUDVEE04] Early Ganglions | 11 tracks | 202801 dl
+- Opa! | Opa! - Nakurlah (ca446) | 5 tracks | 177964 dl
+- fabioRosho | [TFN147] fabioRosho - Untitled | 0 tracks | 148380 dl
+- Various Artists, Pop Quiz | Various Artists - Party Jammin' Vol. 1 - [quiz050] - April 9 | 15 tracks | 145569 dl
+- various artists | Album In A Day volume 4 - 7 April 2012 | 17 tracks | 133617 dl
+- Controlled Bleeding, F/i, 37 P | Various Artists - Raped By 4 Valentines Day - Compilation Wi | 22 tracks | 123741 dl
+- gillicuddy | gillicuddy - the yaouhl! mashups (ca350) | 5 tracks | 121846 dl
+- Mademoi Selle | [MZ001] Mademoi Selle: Bipolar Disorder | 5 tracks | 117928 dl
+- Andrew Cauthen | Take Pills - 06.08.08 Happy Homeless [tpd074] | 0 tracks | 104047 dl
+- Arcade Island | Arcade Island - Spring EP (ca492) | 5 tracks | 102856 dl
+- aloardi | Puerto_Maldonado_2_Ruido_al_paso_2006 | 8 tracks | 95577 dl
+- R. Stevie Moore | R. Stevie Moore - Tra La La La Phooey! [csr008] | 19 tracks | 90305 dl
+-  | Various Artists - Far Afield: A Webbed Hand Compilation [wh0 | 32 tracks | 89776 dl
+- Various Artists | Synco Soundtrack [PN043] | 44 tracks | 88985 dl
+- Buben | Buben - Clinical Beats (Dedicated to label Clinical Archives | 7 tracks | 85676 dl
+- Various Artists | [ffs100] V/A - Keep Away From Showbiz | 45 tracks | 82206 dl
+- Various Artists | The Rhythm Method | 27 tracks | 81098 dl
+- Lechones Sangrientos | TFR61 - Lechones Sangrientos - Desayuno con Satanas | 0 tracks | 76561 dl
+- Zack Kouns | Zack Kouns - I lift my hands against the gods (ca290) | 11 tracks | 75429 dl
+- Mar-Tie | Mar-Tie - The Avant-Garde Grandpa [csr026] | 38 tracks | 74439 dl
+- Various Artists | Various Artists - People Doing Strange Things With Electrici | 25 tracks | 72979 dl
+- Chenard Walcker | X Rays [fsz019] | 7 tracks | 72358 dl
+- Various | Various Artists - Zum Geburtstag von Moritz R und Frank F [W | 10 tracks | 72164 dl
+- Various | Various Artists - Numerology [WM020] | 20 tracks | 69731 dl
+- Ocaixi | Jove Carn Japonesa | 14 tracks | 66720 dl
+- Pasquale Cangiano | [BRNET16] Farsi Translation | 5 tracks | 66534 dl
+- Roy ''Chicky'' Arad | Roy ''Chicky'' Arad - Tourists, Come To Israel, It's A Nice  | 7 tracks | 66519 dl
+- Vate | 060303 | 7 tracks | 66365 dl
+- Various Artists | nine | 7 tracks | 65905 dl
+- Bacco Baccanels | Bacco Baccanels - Bollate centro [WM035] | 10 tracks | 65392 dl
+-  | Pantoufle Tagada V.A. | 14 tracks | 65358 dl
+-  | Silber Sounds of Christmas | 28 tracks | 62909 dl
+-  | Postunder Records - Minimags Compilation Volume 1 | 16 tracks | 62098 dl
+- Vi­ctor Sequi | Rememverberation - (amp042) | 6 tracks | 62011 dl
+- Xedh | [ffs85] Xedh - El Extasis Y La Agonia De La Hormiga Electric | 3 tracks | 61359 dl
+- Autores Varios | [rdm024] Autores Varios : Deja que coja el Sol | 23 tracks | 61272 dl
+- Vulgar Disease - Vertex Germ | TFR40 - Vulgar Disease - Vertex Germ - Día de Muertos | 7 tracks | 60185 dl
+- Varios / various | Transmissao / Transmission / Transmision - coletanea / compi | 24 tracks | 59305 dl
+- Andrew Cauthen | Take Pills Die - 01-02 Early Ones Pt.1 [tpdm001] | 1 tracks | 57099 dl
+- Various | Various - The Synthi Group Vol. 1 (ca297) | 19 tracks | 56726 dl
+- various artists | [unfound13] various artists - unhappy anniversary | 26 tracks | 56590 dl
+- El Remolon | Cumbia Bichera EP + remixes [PN015] | 9 tracks | 56517 dl
+- various artists | Various Artists - Zeromoon Sampler III: An Explanation of Di | 20 tracks | 56062 dl
+- Dan Deacon | Dan Deacon - Twacky Cats [csr017] | 5 tracks | 55008 dl
+- Bernardo Barros, Henrique Iwao | Bernardo Barros, Henrique Iwao & Mario Del Nunzio - Musica E | 11 tracks | 54890 dl
+- autres_directions | various artists / the noise & the city 2lp | 30 tracks | 54460 dl
+- Nonima | [S27-050] Nonima - Karmadebt | 14 tracks | 54037 dl
+- Ambient Collective (VA) | Whispers In The Night | 16 tracks | 53064 dl
+- Tribute to John Peel | Tribute to John Peel - Session #3 [jpt003] | 4 tracks | 52890 dl
+- Lovely Socialite Mrs. Thomas W | mam218 - Lovely Socialite - Brachiosaurus Boogie Single (201 | 2 tracks | 51706 dl
+- Various Artists | [S27-043] We Are One - Section 27 Netlabel | 51 tracks | 51670 dl
+- Wormburner & Dopamine Larvae | TFR108 - Wormburner & Dopamine Larvae (GAS CHAMBER vol. I) - | 7 tracks | 51568 dl
+-  | [FbL010] various artists - brave new world | 21 tracks | 51208 dl
+- Голуби и Безумные Кашевары (Pi | Голуби и Безумные Кашевары (Pigeons & The Insane Porridgemak | 12 tracks | 50841 dl
+- vvaa | [escala 1:9] vvaa - escala No Uniforme | 22 tracks | 50625 dl
+- Adhesion | Adhesion - Opus Magnus | 44 tracks | 50118 dl
+- Chenard Walcker | Omelette [fsz011] | 19 tracks | 49574 dl
+
+## techno, house and club: 1251 albums
+
+- Zero Call | [STQK011] A Struggle Between Right or Wrong | 6 tracks | 455115 dl
+-  | Free Music Charts Januar 2012 vom 30.01.2012 | 1 tracks | 350427 dl
+- Boogie Belgique | Blueberry Hill (LP) | 12 tracks | 330682 dl
+- all:my:faults | neo.NøiR | 10 tracks | 242947 dl
+-  | Hfr011-Mizuki's Last Chance -Tactical Assault | 7 tracks | 215637 dl
+- Zak whitefield | Hfr022-Zak Whitefield - Dorm Room EP | 4 tracks | 214494 dl
+- MonoChromatic | WkBw0034 | 4 tracks | 166809 dl
+- Garmisch | Garmisch - Garmisch | 20 tracks | 157258 dl
+- Noctiflora | 04/07 | 7 tracks | 152510 dl
+- Tigerberry | [SCL160] Tigerberry — Cold Wave | 8 tracks | 145454 dl
+-  | Free Music Charts Archive 2012 | 6 tracks | 135522 dl
+-  | Various - Monotonik Release Compilation #1 [mtk001-050] | 84 tracks | 132585 dl
+- VV/AA | [SOSLP008 ] VV/AA - Dont believe the hype | 5 tracks | 123736 dl
+- Chuzausen | Chuzausen - Mr. Default [SLC36] | 6 tracks | 122914 dl
+- netwaves | [nws0142] netwaves 04.28: new beats | 11 tracks | 117738 dl
+- djPiCi | kind of edits ep | 4 tracks | 110893 dl
+- Various Artists | [rest025] VA - rest in peace II | 13 tracks | 94551 dl
+- pEACEFANg | pEACEFANg EP | 6 tracks | 87397 dl
+- 1bit wonder | Various Artists - Celebration Compilation #2 [1bit 013] | 12 tracks | 87241 dl
+- Chenard Walcker | Houseplant [fsz038] | 42 tracks | 86619 dl
+- Emerald Park | For Tomorrow (2010 Edition) | 14 tracks | 82401 dl
+- Ballpen | [LBN005] Ballpen - The dreams trilogy - | 11 tracks | 80226 dl
+- Ixtlan | Ixtlan - VUK 110011110 [TROORG#010] | 6 tracks | 79580 dl
+-  | [rest037] Kay Grove - Samba 440 /Night Walk | 5 tracks | 77670 dl
+-  | 3x!13 - A Summer Spent Inside | 36 tracks | 75340 dl
+-  | Free Music Charts November/Dezember 2011 vom 21.11.2011 | 1 tracks | 70351 dl
+- OXYGENFAD | DIMENSION X Vol. 1 [PNA-017] | 6 tracks | 69259 dl
+- deeB | Daydream (EP) | 10 tracks | 66314 dl
+- Humeka | [YkYk015] Humeka - Densité Matérielle | 11 tracks | 65927 dl
+-  | Free Music Charts Dezember 2011 vom 20.12.2011 | 1 tracks | 62651 dl
+- various artists | unhappy anniversary v.2 | 28 tracks | 62200 dl
+- 1bit wonder | Sven Tasnadi - Collected Works [1bit 022] | 10 tracks | 60810 dl
+-  | ZRD014 | 2 tracks | 59092 dl
+- Michael Ballus | [RFR020] Michael Ballus - In weiter Ferne | 10 tracks | 57311 dl
+-  | Free Music Charts Juli 2011 vom 18.07.2011 | 1 tracks | 54573 dl
+- auflegware | [alw017] A.J.S.A.R.S # Du und Ich EP | 3 tracks | 50187 dl
+- 1bit wonder | Juno6 - Ita est [1bit 017] | 7 tracks | 49577 dl
+-  | Free Music Charts September 2011 vom 19.09.2011 | 1 tracks | 49506 dl
+- Michael Gregoire | Various Artists - netBloc Vol. 20: music to accompany the wo | 20 tracks | 49275 dl
+- edd_gordon | canto_nativo | 6 tracks | 48780 dl
+- Animatek | Animatek - Capibara Tracks - [Miga03] | 7 tracks | 48519 dl
+-  | Free Music Charts Oktober/November 2011 vom 24.10.2011 | 1 tracks | 47995 dl
+-  | Free Music Charts August 2011 vom 23.08.2011 | 1 tracks | 47669 dl
+-  | Free Music Charts April 2011 vom 18.4.2011 | 1 tracks | 46640 dl
+- Run | Recycle [fsz037] | 18 tracks | 45715 dl
+-  | DoF - A Year In Waiting - [drift002] | 12 tracks | 45396 dl
+-  | Various - Sushitech Err9r [mnlv04] | 14 tracks | 45352 dl
+-  | Free Music Charts Mai 2011 vom 23.05.2011 | 1 tracks | 45039 dl
+- darkerradio (Sven) | Free Music Charts September/Oktober 2008 vom 23.09.2008 | 1 tracks | 44616 dl
+- Mika Martini y Amigos | Mestizo Retocado [PN045] | 13 tracks | 44601 dl
+-  | Free Music Charts Januar 2011 vom 24.01.2011 | 1 tracks | 44176 dl
+-  | Free Music Charts Juni 2011 vom 20.06.2011 | 1 tracks | 43722 dl
+-  | Free Music Charts Oktober/November 2010 vom 20.10.2010 | 1 tracks | 43685 dl
+-  | Free Music Charts Dezember 2010 vom 20.12.2010 | 1 tracks | 42405 dl
+- Various | Postunder Records VA - These Boots Are Made For Stomping | 10 tracks | 42328 dl
+- Oilboy's aftersun | Oilboy's aftersun-Dream sun[onmp054] | 12 tracks | 41891 dl
+- DJ Toshio | DJ Toshio - The Turntablist [bump027] | 3 tracks | 41872 dl
+-  | Free Music Charts November/Dezember 2010 vom 22.11.2010 | 1 tracks | 40902 dl
+-  | Free Music Charts August/September 2010 vom 23.08.2010 | 1 tracks | 40762 dl
+- Pan Psychic | Pan Psychic - We Are Not Who We Are | 11 tracks | 40113 dl
+
+## drum and bass, dubstep, breakcore: 130 albums
+
+- Nienvox | Nienvox - Sign [foot090] | 7 tracks | 227253 dl
+- starfrosch | starfrosch Most Wanted | 44 tracks | 127835 dl
+- rifhes | RFS005_reloaded | 1 tracks | 105533 dl
+- Blokone | TKEP017 - The Expedition | 4 tracks | 82115 dl
+- Cubicle / Isaac Maya | TKEP010 - There are days EP | 2 tracks | 70603 dl
+- D-Fender | TKEP009 - El exorcista EP | 2 tracks | 68703 dl
+- D-fender + Rifhes | TKEP012 - Warp factory EP | 2 tracks | 55109 dl
+- Techbot | An Hour of EMCradio | 18 tracks | 49104 dl
+- Daniel Gomez | Mami - Remixed (sern 14) | 6 tracks | 45041 dl
+- Detonador | TKEP011 - Acelerador EP | 2 tracks | 37457 dl
+- rifhes | RFS004_autoexistente | 1 tracks | 32122 dl
+- Adapt | [Miga42] "Vamos a un lugar espacial EP" | 8 tracks | 29986 dl
+-  | [LCL22] Mastermind XS - One dub many roots | 5 tracks | 29024 dl
+- Adam Mickelson/Andrew Johnson | 2 Player Guess What - More Songs About Animals, Bugs and Van | 0 tracks | 25650 dl
+- Double Fish | [tng1002] Double Fish - Hackers EP2 | 0 tracks | 23544 dl
+-  | [Siro768] FRAIL - Numeric Handcraft LP | 0 tracks | 23300 dl
+- baroquedub | Dark Side Dubs [bd0011] | 0 tracks | 22545 dl
+- evan valentine | evan valentine - sinister device [kpu103] | 0 tracks | 20915 dl
+- Risch | Missing monsters | 0 tracks | 20655 dl
+- Harlan | Harlan - The Beat Maker [csr028] | 0 tracks | 20421 dl
+- The S.K. | Help Me EP | 0 tracks | 20327 dl
+- netwaves | [nws0487] netwaves 14.18: Lockdown Edition #2 | 0 tracks | 19268 dl
+- 2Spacedout | 2Spacedout - Enter the deepside of the back of my brainfores | 0 tracks | 19013 dl
+- Various Artists | Deepness EP [mstk001] | 0 tracks | 18838 dl
+- Linga / Rifhes | TKEP002 / Pasajes de la tarde EP | 0 tracks | 18708 dl
+- DJ Kirill Sergeew | DJ Kirill Sergeew - Down the Street [foot017] | 0 tracks | 17613 dl
+- KaLGaN & tHiNk | To Wait For Something/Eternity [mstk006] | 0 tracks | 16712 dl
+- www.rumpfunk-records.de | [RFR003] Wantai - Sonic Movement EP | 0 tracks | 16269 dl
+- Substance B vs. Ruby My Dear | Agonistes Beta-2 | 0 tracks | 15716 dl
+- El Zoológico | The Jungle & The Aquarium | 0 tracks | 15667 dl
+- Paza | Paza - Hell on a Cornfield [XD-NETS-004] | 0 tracks | 14971 dl
+- Various Artists | Candle Light Therapy LP [mstk014] | 0 tracks | 14872 dl
+- Likewise | Likewise - Ideas EP [ndn021] | 0 tracks | 14789 dl
+- Ricky Force | [xgn030] Ricky Force - The Aerial EP | 0 tracks | 14625 dl
+-  | [Siro508] Kamikaze Deadboy - Until Death Do Us Part | 0 tracks | 14572 dl
+- Michael Gregoire | Various Artists - netBloc Vol. 21: opening your ears with ja | 0 tracks | 14050 dl
+- Ollie Cram | [45rpm045/2011] Ollie Cram - That You Said / Long Past (Sing | 0 tracks | 14049 dl
+- Yax | Really Sunday EP | 0 tracks | 13987 dl
+- TerbujurKaku | [SUBSIDE 004] Megamix Album (Koplo Goes to Breakcore) | 0 tracks | 13922 dl
+- disrupt | disrupt - Samurai Showdown / Last Blade | 0 tracks | 13147 dl
+-  | [Siro614] Omega Dub Experience - The Bankruptcy Jazz | 0 tracks | 12480 dl
+- rifhes | RFS006_NCBB | 0 tracks | 12460 dl
+- +2H-2N | +2H-2N - Attention Les Fachos Ont Des Flashballs [Chase014] | 0 tracks | 12427 dl
+- Mayhem Perception | Out Of Da Brain | 0 tracks | 12233 dl
+-  | [Siro693] Omega Dub Experience - Victory Over The Sun | 0 tracks | 12090 dl
+- Vektordrum | [S27-047] Vektordrum - Trinity | 0 tracks | 12065 dl
+-  | [Siro676] Psykoxxx - Dee Mon | 0 tracks | 12037 dl
+- Matthias Heiderich | Matthias Heiderich - Raja [TAM020] | 0 tracks | 11556 dl
+-  | [Siro724] M & D - Night Sessions | 0 tracks | 11554 dl
+- CULT OF THE DEAD COW | [cdc264] CULT OF THE DEAD COW - My Wicked Shit | 0 tracks | 11466 dl
+-  | [Siro634] Smat - CCXVI | 0 tracks | 11397 dl
+- The S.K. | Haunted Tales | 0 tracks | 11369 dl
+-  | brh16 V.A. - Ayra | 0 tracks | 11311 dl
+-  | Alienaqtor - Tales of Psychotropicadelia [shkart10] | 0 tracks | 11263 dl
+- dysmusax | dysmusax - ekabandha [Lav10] | 0 tracks | 11088 dl
+-  | acp027 vertical67 - reflect | 0 tracks | 11062 dl
+-  | nbs - pe ep [phoke036] | 0 tracks | 11059 dl
+- Beckett | [xgn031] Beckett | 0 tracks | 10872 dl
+- Asagaz + Rifhes | TKEP008 - Blade runner EP | 0 tracks | 10737 dl
+-  | [Siro416] Pollux - My Beautiful Melancholia | 0 tracks | 10678 dl
+
+## chiptune: 33 albums
+
+-  | hc152 too bleep to bloop by 8bit betty | 7 tracks | 61260 dl
+- Bottlesmoker | Bottlesmoker - Walls / Messenger Day [DN.02] | 2 tracks | 47469 dl
+- Rugar | Rugar - My Girl, The Princess [8bp030] | 14 tracks | 35206 dl
+- V.A. | V.A. - iHyper [BKTR001] | 0 tracks | 26920 dl
+-  | Tree Wave - Cabana EP [os034] | 0 tracks | 23668 dl
+- Ashbrg | Low | 0 tracks | 20008 dl
+- Nullsleep | Nullsleep - The Gameboy Singles 2002 [8bp027] | 0 tracks | 16306 dl
+-  | SB17-!Oven Rake!-Oven Rake EP | 0 tracks | 14662 dl
+-  | Stay Ali "Vendel Kaufmann EP" | 0 tracks | 13976 dl
+- Tracking Cookie | [ffs20] Tracking Cookie - Prezelburg | 0 tracks | 13085 dl
+- 8Bit Porno | 8Bit Porno - Digital Colonic [CYC-013] | 0 tracks | 12523 dl
+-  | Mega Man Renaissance | 0 tracks | 12220 dl
+- Mark Redito | Cocolulu - 8-Bit Love [qd-4244] | 0 tracks | 11567 dl
+-  | [arch039] Ink Spot | 0 tracks | 10687 dl
+- Minusbaby | Minusbaby - Monkey Patch [8bp036] | 0 tracks | 10084 dl
+- Swin Deorin | [Siro311] Swin Deorin - Ethical Morality | 0 tracks | 8800 dl
+- Pheek | [archmix001] Assignment 3 mixed by Pheek | 0 tracks | 8552 dl
+- Suntra | Mr. Blister | 0 tracks | 8427 dl
+- Ashbrg | NO$ | 0 tracks | 8128 dl
+- Lackluster | Lackluster - Fin Chip Pimp | 0 tracks | 8108 dl
+- OTO | [Miga29] - Oto - "Tina Pica" | 0 tracks | 7955 dl
+- M-PeX | M-PeX - Somnatika [enrmp479] | 0 tracks | 7724 dl
+- Unas | Unas-8_bit_RNR [ antisocial013 ] | 0 tracks | 7543 dl
+-  | Lautaro-Sonosphero-SB23 | 0 tracks | 7249 dl
+-  | archpd011 | 0 tracks | 6984 dl
+-  | Blasterhead - Killbots EP [mtk124] | 0 tracks | 6429 dl
+- Handsome Sultan | Handsome Sultan - Handsome Sultan EP | 0 tracks | 6380 dl
+- Happy Puppy Records | Lee Rosevere - Coco | 0 tracks | 6221 dl
+- Tomas Nordstrom | tomas nordstrom - rwb002 | 0 tracks | 6069 dl
+- Bod | Bod - Press Delete [red005] | 0 tracks | 5732 dl
+- Frans Witting | Frazze - Alien Landscape / Soundscape [foot029] | 0 tracks | 5719 dl
+- GOTHIC CHIPMUNK | bojo | 0 tracks | 5685 dl
+- Thiaz Itch | Thiaz Itch - The Square Carnival [PRT001] | 0 tracks | 5661 dl
+
+## ambient and drone: 579 albums
+
+- Candlegravity | VKRSNL037 Candlegravity A Moment for Myself | 0 tracks | 262068 dl
+-  | [Siro463] Sister Soleil - Haunted EP | 0 tracks | 236162 dl
+- V/A | V/A - Wein, Weib und Gesang [kpu072] | 0 tracks | 93834 dl
+- Elisa Luu | [LBN003] Elisa Luu - The time of waiting | 0 tracks | 87287 dl
+-  | cantaloup - tonight it shows (aer004) | 0 tracks | 74038 dl
+- Menion | [LBN002] Menion - Out of sound/Out of silence | 0 tracks | 68317 dl
+- Clouds In My Home | White Blue Black | 0 tracks | 67502 dl
+- difondo | [LBN004] difondo - Habitat (September 01,2010) | 0 tracks | 64102 dl
+- Yukiga Futte Uresii | Unounoou | 0 tracks | 62296 dl
+-  | Built From Sticks - Half Steps | 0 tracks | 62193 dl
+- iambic2 | iambic2 - under these stars, we'll sleep again [laridae031] | 0 tracks | 59689 dl
+-  | Darjeeling Field Recordings [hc118] | 0 tracks | 55931 dl
+- Rubicante | Nedavine - Finally Infinity EP [kahvi173] | 0 tracks | 55629 dl
+- Noi2er | Beyond Reality (Vacuum) (LP) | 0 tracks | 54274 dl
+- Ujjaya | Ujjaya - The Master of Crossroads (ca467) | 0 tracks | 53770 dl
+- Torsion | Raindrops | 0 tracks | 51974 dl
+- The Ambient Collective (VA) | Ambient Collective: Infinite Space | 0 tracks | 51509 dl
+-  | Songs for the End of the World | 0 tracks | 46584 dl
+- Dissolved / Trills | [S27-049] Dissolved / Trills - PH14 | 0 tracks | 46364 dl
+- Tribute to John Peel | Tribute to John Peel - Session #1 [jpt001] | 0 tracks | 45642 dl
+- 2sleepy | 2sleepy - fragments of sleep [laridae029] | 0 tracks | 45489 dl
+- Max Draztic | [DADA145] Max Draztic - con-fused. | 0 tracks | 44090 dl
+-  | SPNet071-PHANTASMNOCTURNES-CANNIBALRITES | 0 tracks | 40612 dl
+- Daina Dieva, Svart1 | Daina Dieva, Svart1 - Incubi Succubi (ca283) | 0 tracks | 40566 dl
+- Ambient Collective | Ambient Collective: Light | 0 tracks | 37666 dl
+- Reflejo - Sebastian Rodriguez | 001records.com-02-_REFLEJO_Reflejo | 0 tracks | 37501 dl
+- ApollyoN | ApollyoN - Embracing The Shadows Of Self Doubt | 0 tracks | 36630 dl
+- Fernando Lagreco | Fernando Lagreca - Funicular [raam008] | 0 tracks | 35850 dl
+- aNACRUSa | aNACRUSa - el borde del silencio [alg010] | 0 tracks | 35791 dl
+- Orange Crush | The Fields | 0 tracks | 34213 dl
+- 1 | 2 | 0 tracks | 34159 dl
+- Art Of Empathy | Evening Sessions | 0 tracks | 34082 dl
+- Ishtar | VKRSNL039 Ishtar Ombre | 0 tracks | 33996 dl
+-  | cousin silas - ballard landscapes 2 (emp030) | 0 tracks | 31718 dl
+- Cherly KaCherly | Cherly KaCherly - Drop a 4 note Soundtrack | 0 tracks | 31688 dl
+- Scott Morgan | Loscil - Stases - [one023] | 0 tracks | 31645 dl
+- Ambient Collective | Places Of Importance | 0 tracks | 31329 dl
+- rrraistlin | rrraistlin - damaged beauty [laridae026] | 0 tracks | 31133 dl
+- Various | Various Artists - We're not in it for the money [WM041] | 0 tracks | 30691 dl
+- Le Mal d'Archive | Le Mal d'Archive - Les Petite Morts (ca206) | 0 tracks | 30636 dl
+-  | Fieldtriqp - Old Haunts [EAR026] Old Haunts | 0 tracks | 30346 dl
+- MonoCulture | MonoCulture - Smoke and Mirrors [USR-002] | 0 tracks | 29883 dl
+- Dat-Roc | GEEKCORE002 - vamonos EP | 0 tracks | 29289 dl
+- John Kannenberg | John Kannenberg - A Canticle For Leibowitz [nsh087] | 0 tracks | 29115 dl
+- Gorowski | Gorowski - I don't believe you [WM042] | 0 tracks | 28225 dl
+-  | V/A - Lighted Apartment Compilation [mia050] | 0 tracks | 28145 dl
+- Bill Bawden | herzog - ocean! be our blanket [12rec.039] | 0 tracks | 27525 dl
+- Coax | Coax "Artifacts And Discovery" [sfp04] | 0 tracks | 27342 dl
+- PerlssDj | PerlssDj - Cinetica [BP046] | 0 tracks | 27107 dl
+- Nasienie | Nasienie - Blackwood EP [wh157] | 0 tracks | 26887 dl
+- Instant | [JON7NET025] Sourcery | 0 tracks | 26717 dl
+- Various USR Artists | Just Be Yourself: An Urban Sprawl Records Compilation [USR-0 | 0 tracks | 26206 dl
+- ZAUS | ZAUS – Congregation (ca189) | 0 tracks | 26007 dl
+- Salam | Salam - Salam [WM016] | 0 tracks | 25687 dl
+- nightech | nightech - field carriers [tA_D_nhfc] | 0 tracks | 25583 dl
+- Ambraduna | Arpa Atlantis | 0 tracks | 25549 dl
+- Joxfield ProjeX | Joxfield ProjeX - Virtual Dreams & Realities (ca269) | 0 tracks | 24850 dl
+- Change! | Change! - Circle Of Ambient Friends [csr066] | 0 tracks | 24809 dl
+- Marat Shibaev aka Martin Schul | Martin Schulte - Close Your Eyes And Listen [red003] | 0 tracks | 24473 dl
+- Various Artists | Valentine's Heart | 0 tracks | 24393 dl
+
+## industrial, darkwave and goth: 33 albums
+
+- the Transisters | Under Control | 9 tracks | 236976 dl
+- Antuan Graftio | [ffs104] Antuan Graftio - Sex-XXL | 7 tracks | 223372 dl
+- Roto Visage | [ffs73] Roto Visage - Gehirnwaschebund | 8 tracks | 51371 dl
+- Emerald Park | Reality Bites EP | 3 tracks | 49321 dl
+- Aire'n Terre | Aire'n Terre - Chain Reaktion [chain001] | 13 tracks | 27492 dl
+- Aire'n Terre, Modem, Irmandade | Various Artists - Overclock Compilation [chain002] | 0 tracks | 26166 dl
+- Antuan Graftio | [ffs40] Antuan Graftio - Relaxation In New City Fear | 0 tracks | 25968 dl
+- IMWI | The Journey Of The Troubadour | 0 tracks | 22636 dl
+- buddard | Buddard - Wish you were beer [bud001] | 0 tracks | 22372 dl
+- Full Load Of King | Full Load Of King - Normal [csr058] | 0 tracks | 21169 dl
+- Roberto Maldoror Manfredini | Roberto Maldoror Manfredini "Dominando Le Fiere" [KEMn9] | 0 tracks | 19203 dl
+- All:My:Faults | The Anger Manifest EP | 0 tracks | 18186 dl
+- The Search | Saturnine Songs | 0 tracks | 17472 dl
+- White Nois Stasis | White Nois Stasis - The Garden of Unearthed Machines [NTT004 | 0 tracks | 13457 dl
+-  | HALO EFFECT - New Romantic Industry | 0 tracks | 12928 dl
+- IMWI | Dialogo de Suenos | 0 tracks | 11005 dl
+- microtonner | microtonner - sub zero [laridae021] | 0 tracks | 10862 dl
+- Plastique Noir | Urban Requiems | 0 tracks | 10164 dl
+-  | [Siro492] Johan Ess - Vltrahex (Sirona Edition) | 0 tracks | 8589 dl
+- Robert Bienert | frei² presents the new album neo.NøiR by All:My:Faults | 0 tracks | 8568 dl
+- Botany Bay | Grounded | 0 tracks | 8050 dl
+-  | [Siro644] RPM Orchestra - Three Uses of the Knife | 0 tracks | 7866 dl
+- Sleazy Romance | No Spark (Extended) | 0 tracks | 7429 dl
+- Sirona_Records | [Siro105] Sister Soleil - Hope | 0 tracks | 7053 dl
+- Antihuman | [ffs49] Antihuman - Another Clone Of Jesus | 0 tracks | 6878 dl
+- Spinefish | Fool's Paradise Revisited | 0 tracks | 6810 dl
+- Phonex | Phonex - Boogeyman [RBD-048] | 0 tracks | 6773 dl
+- The Search | Distant | 0 tracks | 6416 dl
+- Draw | Двав'р Кота-Ах | 0 tracks | 6303 dl
+- Mist Spectra | Mist Spectra - Picture Collection I | 0 tracks | 6274 dl
+- Noctiflora | Vrill | 0 tracks | 6109 dl
+- The SlimP | Recall 2003-2005 | 0 tracks | 5950 dl
+- Curious | Days (Single) | 0 tracks | 5825 dl
+
+## rock and indie rock: 280 albums
+
+-  | [MIXG031] Intoxicated Piano - Vice Versa | 0 tracks | 246361 dl
+- Francisco Pinto | Boo Boo [PN037] | 0 tracks | 245534 dl
+- Various Artists | Various Artists - Interplanetary Materials [csr020] | 0 tracks | 178385 dl
+- Pete Lund | Pete Lund - Gypsy Cab | 0 tracks | 177525 dl
+- pandoras.box | pandoras.box - Barriers (ca270) | 0 tracks | 170829 dl
+- CJ Lavoire | CJ Lavoire - The First Of The Year [BadPanda002] | 0 tracks | 140181 dl
+- Derek Clegg | Across Town | 0 tracks | 125178 dl
+- intouch | intouch - Heaven In Your Mouth [SCL129] | 0 tracks | 120797 dl
+- James Gardner | Giraffe - Giraffe LP [12rec.026] | 0 tracks | 115184 dl
+- Bjorn Kleinhenz and Pete Thomp | Bjorn Kleinhenz and Pete Thompson - Pigbone 3000 | 0 tracks | 108998 dl
+- Michael Gregoire | netBloc Volume 6: Maniacally toying with your listening habi | 0 tracks | 101207 dl
+- My Mean Magpie Recordings | Various Artists - Amateurs On Plastic: A Tribute to Teenbeat | 0 tracks | 97763 dl
+-  | Various Artists - Relax Brother, Relax: A Twentieth Annivers | 0 tracks | 96345 dl
+-  | Various Artists - Observatory Online Archives Vol.1 [os001-o | 0 tracks | 86067 dl
+- Tagliogrezzo | Tagliogrezzo - Acqua e Sapone - [pj007] | 0 tracks | 82161 dl
+- Giulio Frausin | The Sleeping Tree - Leaves and Roots [12rec.054] | 0 tracks | 82142 dl
+- Lucas Page | moji moji - N | 0 tracks | 81027 dl
+- Raymund Golamco and Emorej | PORTA - PORTA [qd-4217] | 0 tracks | 66352 dl
+- Miami Vice | [ffs07] Miami Vice - Lew, Czarownica i Nowa Huta | 0 tracks | 64625 dl
+- Phil Reavis | Phil Reavis - Driving me backwards [WM007] | 0 tracks | 61283 dl
+-  | Electronica unplugged 2 | 0 tracks | 57867 dl
+- Lady Bombon and Gigaboy | Lady Bombon Vs. Gigaboy - Stereo-Sonico [csr062] | 0 tracks | 54359 dl
+-  | [LBN013] laura mura & the seven dwarves - "My bootleg" | 0 tracks | 52426 dl
+- French Teen Idol | French Teen Idol - French Teen Idol [nsh061] | 0 tracks | 50932 dl
+- dmyra | dmyra - Love in the Air (ca221) | 0 tracks | 50713 dl
+- Wacky Southern Current | In a Realm of Uncertain Summer | 0 tracks | 50670 dl
+- Paul Benham | If:Then:Goto - Another Syntax Error - [one022] | 0 tracks | 48693 dl
+- Chenard Walcker | The Pusher [fsz050] | 0 tracks | 48540 dl
+- Vlor | Vlor - sacred places in the city | 0 tracks | 48383 dl
+- Tobias Herzz Hallbauer | Tobias Herzz Hallbauer - Verses 2 (ca462) | 0 tracks | 48077 dl
+- Michael Gregoire | netBloc Vol. 13: color in a world of monochrome | 0 tracks | 47671 dl
+- Zombie Prom Queen | Zombie Prom Queen - Stone cold and gray [pmc005] | 0 tracks | 47216 dl
+- dmyra | dmyra - Mind Over Mind (ca233) | 0 tracks | 45833 dl
+- Keith Morris & The Crooked Num | Keith Morris & The Crooked Numbers - Live Candy (ca291) | 0 tracks | 45154 dl
+- Jesus, The Misunderstood | MERZ0001 - Jesus, The Misunderstood - Loving in July, Dying  | 0 tracks | 44199 dl
+- Toys for Elliot | Toys for Elliot - The National Tapes [MMM018] | 0 tracks | 43535 dl
+- Various Artists | Music From All Around The World | 0 tracks | 43443 dl
+- Tribute to John Peel | John Peel Tribute: Session #7 | 0 tracks | 42732 dl
+- Rebe | Rebe - La Maquina Olvidad (ca305) | 0 tracks | 42273 dl
+- Flu | Flu - No Flu do Mundo [foot053] | 0 tracks | 41163 dl
+- Menhirs of Er Grah | Menhirs of Er Grah – Live on Vombat Radio (ca281) | 0 tracks | 39599 dl
+- Irene Bolis | Irene Bolis "Bowels" [pj010] | 0 tracks | 39590 dl
+-  | Various artists - Stark Raving Mad at the End of Time [pmc04 | 0 tracks | 38311 dl
+- dmyra | dmyra - Unpollution (ca325) | 0 tracks | 37490 dl
+- Nic Bommarito | Nic Bommarito - Taciturn [12rec.037] | 0 tracks | 36878 dl
+- In Lieu | mam167 - In Lieu - Fuck Crz | 0 tracks | 36594 dl
+- S'ur | S'ur - Quadro - ep (ca202) | 0 tracks | 35147 dl
+- autres_directions | dudley - seasonal lp | 0 tracks | 35112 dl
+- Interkosmos | Interkosmos - Interkosmos (ca260) | 0 tracks | 34512 dl
+- Colida | Colida - eyes shut and ears wide open [aue.06.02] | 0 tracks | 34214 dl
+- 1984 | 1984 - Ritorno a casa in un pomeriggio estivo [USR-012] | 0 tracks | 34139 dl
+- Sister Benz | Sister Benz - [pj012] e.p. | 0 tracks | 34051 dl
+- Shorthand Phonetics | [TSE 010] Fanfiction: From the Seriously Absurd to the Absur | 0 tracks | 33905 dl
+- The London Apartments | The London Apartments - Dialogue Of One [sis05] | 0 tracks | 33893 dl
+- Red Cosmos | Red Cosmos - There And Back (ca509) | 0 tracks | 33804 dl
+- Tribute to John Peel | Tribute to John Peel - Session #4 [jpt004] | 0 tracks | 33324 dl
+- Michael Gregoire | Various Artists - netBloc Volume 4: Soundtrack for the Comin | 0 tracks | 33317 dl
+- Menhirs of Er Grah | Menhirs of Er Grah - Live in London (ca334) | 0 tracks | 32506 dl
+- CobSOn | CobSOn - Wasted? [WM019] | 0 tracks | 32236 dl
+- Presented By The Silent Ballet | 2007 Rhâââ Lovely Festival Compilation | 0 tracks | 31734 dl
+
+## hip-hop and rap: 244 albums
+
+- ProleteR | Curses From Past Times (LP) | 0 tracks | 994410 dl
+- Aydio | Deltitnu EP | 0 tracks | 716070 dl
+- Various Artists | [dystopiaq029] Various Artists - mix-toor presents: This is  | 0 tracks | 477189 dl
+-  | Aphilas - Instrumentally Ill EP [mia049] | 0 tracks | 272439 dl
+- Boogie Belgique | Nightwalker (Vol. 1) (LP) | 0 tracks | 248645 dl
+- Mounika | Born To Be Beats (EP) | 0 tracks | 234865 dl
+- Kova | Cookin' Session (EP) | 0 tracks | 212463 dl
+- Gone (x3) | Gone EP | 0 tracks | 203899 dl
+- Anitek | Luna (LP) | 0 tracks | 196493 dl
+- Poldoore | Lush Life (EP) | 0 tracks | 137437 dl
+- Jenova 7 | Dusted Jazz Volume Two (LP) | 0 tracks | 104749 dl
+- Twin Muses | French Afrocentric EP | 0 tracks | 58950 dl
+- Andrew Bulloch | Tab - Animal (Featuring Kay M) | 0 tracks | 53728 dl
+- Romo | Listen, Love (EP) | 0 tracks | 45509 dl
+- Esbe | Late Night Headphones (Volume 1) LP | 0 tracks | 41139 dl
+- Anitek | Sae Yeon (LP) | 0 tracks | 40272 dl
+- Rare & Cheese | Jazzpolice EP | 0 tracks | 38927 dl
+- Jimmy Penguin | [S27-051] Jimmy Penguin - The S27 Double Bluff | 0 tracks | 38499 dl
+- Schäng Pfui & Mätes B. | Schäng Pfui & Mätes B. - Kraut für alle | 0 tracks | 38378 dl
+- Tab & Anitek | Project Monarch (LP) | 0 tracks | 38333 dl
+- plexrecords | V/A -Jackstrap [plx008] | 0 tracks | 37623 dl
+- transient | Transient - Magnets EP [mia054] | 0 tracks | 35977 dl
+- Thegntlmn | Earbuds (Volume 1) (EP) | 0 tracks | 34453 dl
+- Jenova 7 | Dusted Jazz Volume One (EP) | 0 tracks | 30873 dl
+- Jazz One Beats | The MPC Files (LP) | 0 tracks | 30222 dl
+-  | Digital Decisions - Tin Soldier [rfl001] | 0 tracks | 29510 dl
+- Kaffeinik | Kaffeinik - The Misterious Story of an Hip Hop Carneficine [ | 0 tracks | 26477 dl
+- Frenic | Lessons From The Past (EP) | 0 tracks | 25533 dl
+- Andreia Dacal | [FPR045] Andreia Dacal - Afirmativa | 0 tracks | 24609 dl
+- Raflesia | [12rec.034] Raflesia - Logenplatz im Pantheon | 0 tracks | 24537 dl
+- Abraham Lincoln | Abraham Lincoln - Declaration of Independence LP [USR-010] | 0 tracks | 23867 dl
+- Jenova 7 & Mr. Moods | Time Travellers (LP) | 0 tracks | 23460 dl
+- Tha Silent Partner | Tha Silent Partner - Tha Complete Platters Sessions XE | 0 tracks | 23144 dl
+-  | Animales [PN032] | 0 tracks | 22685 dl
+-  | Various - Mono211 Release Compilation #1 [mtw001-030] | 0 tracks | 22360 dl
+- David Grogan | Skism - Skism EP [12rec.024] | 0 tracks | 22050 dl
+- Boogie Belgique | Nightwalker (Vol. 2) (LP) | 0 tracks | 21974 dl
+- The Walcker Crew | Rip Hop [fsz023] | 0 tracks | 20893 dl
+- ProleteR | Feeding The Lions (EP) | 0 tracks | 20509 dl
+- The Socks | Yin Yang [fsz032] | 0 tracks | 19961 dl
+-  | LCL26 - Various Artists : La Boite A Sons (compilation) | 0 tracks | 19786 dl
+- Skipless | Jazzamentals EP | 0 tracks | 19619 dl
+- Soviet | Pajamolia [PN022] | 0 tracks | 18267 dl
+- Leon | Philosophy (EP) | 0 tracks | 17696 dl
+- GI Joe Killaz | GI Joe Killaz - Takin' Over Tha World [nt057] | 0 tracks | 16733 dl
+- Just Plain Ant | Just Plain Ant - Dig Deep | 0 tracks | 16134 dl
+-  | [Siro685] The Brotherhood of the B.O.M.B. - Self-Titled | 0 tracks | 15989 dl
+- Violent Public Disorderaz | Sadness In Square EP | 0 tracks | 15944 dl
+- Michael Gregoire | Luck & Ripps - The Catastrophic Connection | 0 tracks | 15667 dl
+- Nora Naughty | Parts Of My Life (EP) | 0 tracks | 15617 dl
+- Scrap Heap | Scrap Heap - Love Letters | 0 tracks | 15609 dl
+- 1bit wonder | Nicorola - Bitstick E.P. [1bit 003] | 0 tracks | 15548 dl
+-  | Broadway - GOSPROM [rfl009] | 0 tracks | 15215 dl
+- Sichtbeton | Sichtbeton - 3bit Pankow EP [12rec.018] | 0 tracks | 15103 dl
+- Third Person Lurkin | The Nameless City LP | 0 tracks | 14958 dl
+- Groove Inc. | DWK017 | 0 tracks | 14575 dl
+- Strad | Post-Apocalyptic Beats EP | 0 tracks | 14434 dl
+- Sichtbeton | Sichtbeton - Sichtbeton LP [12rec.010] | 0 tracks | 14393 dl
+- Mr. Furious Records | M/S Ride - It's A Trap | 0 tracks | 14276 dl
+- Tab & Anitek | Sights & Sounds (2xLP) | 0 tracks | 14194 dl
+
+## pop and electropop: 95 albums
+
+- Twizzle | Twizzle - Soda Fountain [csr002] | 0 tracks | 118976 dl
+-  | Dondero High School A Capella Choir - Pop Concert 2005 | 0 tracks | 98060 dl
+- Julia Kotowski | Entertainment For The Braindead - Roadkill (aaahh.009) | 0 tracks | 82527 dl
+- Edith Frost | Edith Frost - Demos [csr027] | 0 tracks | 76493 dl
+- Neeva | [LBN006] Neeva - "E non sai quanto ci penso" | 0 tracks | 74546 dl
+-  | Dondero High School A Capella Choir - Pop Concert 2001 | 0 tracks | 73229 dl
+-  | [MIXG010] Yokandesh - Viva Como Queira | 0 tracks | 71819 dl
+-  | Dondero High School A Capella Choir - Pop Concert 1995 | 0 tracks | 68975 dl
+-  | [LCLCB05] DELGARMA : Der Andra (Folk, world, chanson) | 0 tracks | 68719 dl
+-  | Dondero High School A Capella Choir - Pop Concert 2002 | 0 tracks | 68256 dl
+-  | Dondero High School A Capella Choir - Pop Concert 1996 | 0 tracks | 58041 dl
+-  | Dondero High School A Capella Choir - Pop Concert 2003 | 0 tracks | 57226 dl
+- The Smashin' Drumkits | The Smashin' Drumkits [red002] | 0 tracks | 56283 dl
+-  | Dondero High School A Capella Choir - Pop Concert 2000 | 0 tracks | 56226 dl
+- Bottlesmoker | [Hujan018] Bottlesmoker - Let's Die Together In 2012 (B-side | 0 tracks | 55233 dl
+-  | Dondero High School A Capella Choir - Pop Concert Sampler 19 | 0 tracks | 55182 dl
+- Emilie Lund // aaahh-records | Emilie Lund - Emilie Lund EP (aaahh.007) | 0 tracks | 53259 dl
+-  | Dondero High School A Capella Choir - Pop Concert 2004 | 0 tracks | 53038 dl
+- Vagina Jones | Vagina Jones - Karneval der Vagina [csr067] | 0 tracks | 52855 dl
+- netwaves | [nws0061] netwaves 02.24: fresh from the web | 0 tracks | 47548 dl
+- Khonnor | Khonnor - Lost Pets [pls001] | 0 tracks | 46323 dl
+- Lucrecia Pérez | Lucrecia - Like being home ep (sern 20) | 0 tracks | 45771 dl
+- Christopher Quintos | Switchboard Of Souls - eko-lo-kashen [qd-4220] | 0 tracks | 40513 dl
+- Stark Effect | Stark Effect - Mic In Track [csr003] | 0 tracks | 40451 dl
+- Georgia & August Greenberg | Georgia & August Greenberg - Sing Songs for You and Me! [csr | 0 tracks | 40104 dl
+- R. Stevie Moore | [LF060MP3] R. STEVIE MOORE - Hobbies Galore | 0 tracks | 36860 dl
+- Breathe Compilations / Various | brh01 V.A. - Breathe 01 | 0 tracks | 36072 dl
+- Roy Chicky Arad | Roy Chicky Arad - Sputnik in love [WM008] | 0 tracks | 34933 dl
+- Toxic Chicken | [45rpm042/2010] Toxic Chicken - GIFKIP ORCHESTRA | 0 tracks | 32518 dl
+- Orquestra Popular De Paio Pire | Orquestra Popular De Paio Pires - Orquestra Popular De Paio  | 0 tracks | 32082 dl
+- Okapi | Okapi - Bah! [csr025] | 0 tracks | 30072 dl
+- Matty Pop Chart | Matty Pop Chart CDR | 0 tracks | 29351 dl
+- 16 Lovers Lane | 16 Lovers Lane - Don’t Try To Push Me (EP) (ca499) | 0 tracks | 24999 dl
+- Beef Humper | Beef Humper - The Glorious Future Of Mankind, Part Two [csr0 | 0 tracks | 24996 dl
+- El Sueño de la Casa Propia | Historial de Caidas [PN058] | 0 tracks | 24182 dl
+- Kim & Buran | Kim & Buran (swingin' single) [csr510] | 0 tracks | 24059 dl
+- Bayu Virgian Priandito, Faris  | Push And Play - Hug For Weirdo [foot204] | 0 tracks | 22960 dl
+- Rene Vis | Rene Vis - Captured by realica [WM021] | 0 tracks | 22637 dl
+- I Like Japanese Hardcore | Live On WFHB | 0 tracks | 22344 dl
+- Bruce Lenkei | Bruce Lenkei - Indolent Perambulation [csr034] | 0 tracks | 21948 dl
+- Garmisch | Garmisch - The EPs XE | 0 tracks | 20943 dl
+- Happy Elf | Happy Elf - Alone [WM017] | 0 tracks | 20853 dl
+- poporc | poporc - the unbelievable human beatbox [BB88] | 0 tracks | 20372 dl
+- Trash80 | Trash80 - Hologram [8bp037] | 0 tracks | 19877 dl
+- Symphonic Stereo | Symphonic Stereo - Do You Need A Heart? [nsh036] | 0 tracks | 19406 dl
+- Space Mariachi | Space Mariachi - El Fefefe - [pj005] | 0 tracks | 18476 dl
+- The Apartment | The Apartment (swingin' single) [csr515] | 0 tracks | 18446 dl
+- Andrey Popovskiy | Andrey Popovskiy - Pobriakushki (ca170) | 0 tracks | 17425 dl
+- J.Verben | Truco 001:J.Verben - Nonossepararemosjamás | 0 tracks | 16517 dl
+- eXp | eXp - Shades Of Grey (and other short stories) [foot009] | 0 tracks | 16099 dl
+- Spacebirds | [lv001] Spacebirds - Spacebirds | 0 tracks | 15557 dl
+- Bleep | Bleep - Datenbergbau [csr042] | 0 tracks | 15265 dl
+- Jean-Sebastién Roux | [THN069] deluge - The Metapop complex LP | 0 tracks | 14137 dl
+- David Chen | DAVID CHEN - Down With The New [qd-4218] | 0 tracks | 13798 dl
+- Off Pop | 7AM aka Off Pop - Money For Nothing, Music For Free | 0 tracks | 13524 dl
+- Superelvis | Superelvis - What About Beauty? [HR008] | 0 tracks | 13302 dl
+- Nelson | La Queue Et Le Con [fsz043] | 0 tracks | 13085 dl
+- The Cheese Band | The Cheese Band - Demo [csr030] | 0 tracks | 12937 dl
+- Bacco Baccanels | Bacco Baccanels - Bollate Centro, non ci sto piu dentro [foo | 0 tracks | 12525 dl
+- Dagos | Dagos - Ten years backwards [WM053] | 0 tracks | 12504 dl
+
