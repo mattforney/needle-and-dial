@@ -4,7 +4,7 @@ const fs = require('fs');
 const api = require('../src/engine.js');
 const html = fs.readFileSync(__dirname + '/../dist/index.html', 'utf8');
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));
-const { WEEK, EPOCH, TABLE, weekStart, weekLen, weekAt, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL } = api;
+const { WEEK, EPOCH, TABLE, weekStart, weekLen, weekAt, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, ANN_TAIL } = api;
 const P = parseCatalog(CAT);
 // A week runs 168 hours, but 167 or 169 in one the clocks change in, and the last Central week ran 167, to 11 PM
 // Sunday Central (audit C4). The checks build each schedule with build(), which notes the week it's for, so each is
@@ -127,12 +127,23 @@ for (const S of STATIONS) {
   console.log(`${S.call} ${S.key.padEnd(10)} segs=${String(segs.length).padStart(5)} prog=${pct('prog')} music=${pct('music')} ad=${pct('ad')} poem=${pct('poem')} id=${pct('id')} interval=${pct('interval')} maxInterval=${Math.round(maxInt)}s programs/wk=${progs} uniquePrograms=${titles.size} maxRepeats=${maxRep} cuts=${cuts}`);
 }
 // Hour clocks, the schedule half of Gate B. Every top of the hour has the legal ID, at :00 exactly
-// or, inside a program longer than an hour, in the break between its items nearest the hour, and
-// there are no legal IDs anywhere else. Every program starts right after a station break on a
+// or, inside a program longer than an hour, in the break between its items nearest the hour, or read
+// over it at :00 exactly (the soft legal ID: a mark on the recording playing then, sid, from the week of
+// 14 Dec 2026 on a station marked softId), and there are no legal IDs anywhere else. Every program starts right after a station break on a
 // minute its station's clock allows for its length (canStart), and only programs longer than an
 // hour run through a top of the hour. Nothing is faded out to make a break. pb: the week's station
 // break before a program (ID, or a snapshot's brk), its load gap included; a program its extra seconds
 // would push out of its clock slot keeps ID (breakFor).
+// Each legal ID and station break carries its place in the week's run of them (n), the soft legal IDs (sid) among the
+// legal IDs in time order: the page takes the station's recordings in turn by it.
+function runOrder(label, segs) {
+  const n = { id: 0, imaging: 0 };
+  for (const g of segs) {
+    if ((g.k === 'id' || g.k === 'imaging') && g.n !== n[g.k]++) { bad(`${label}: ${g.k} at ${fmtT(g.s)} is number ${g.n} in the week, not ${n[g.k] - 1}`); return false; }
+    for (const [off, k] of g.sid || []) if (k !== n.id++) { bad(`${label}: the soft legal ID at ${fmtT(g.s + off)} is number ${k} in the week's legal IDs, not ${n.id - 1}`); return false; }
+  }
+  return true;
+}
 const fmtT = (s) => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = Math.round(s % 60); return `${'MTWTFSS'[d]} ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
 // prev: for a feed, the week before's schedule (the hour a week opens with may have had its ID just before it)
 function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
@@ -149,11 +160,14 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
   // A pirate (6925, S.free) keeps no clock: a program may run through any top of the hour, and it gives no legal ID
   // but in a break that falls on the hour. Every other rule holds.
   const inLong = (s) => progs.find((p) => (p.long || S.free) && p.start < s && s < p.end);
-  const legal = new Set(), worst = { dev: 0, at: 0 };
+  const legal = new Set(), worst = { dev: 0, at: 0 }, softs = [];
+  segs.forEach((g, i) => { for (const [off, n] of g.sid || []) softs.push({ x: g.s + off, n, i }); });
   if (S.free) segs.forEach((g, i) => { if (g.k === 'id' && g.s % HOUR === 0) legal.add(i); });
   for (let h = 0; h < (S.free ? 0 : lenOf(segs) / HOUR); h++) {
     const H = h * HOUR, exact = segs.findIndex((g) => g.k === 'id' && g.s === H);
     if (exact >= 0) { legal.add(exact); continue; }
+    const over = softs.find((m) => Math.abs(m.x - H) < 1e-6);
+    if (over) { over.used = true; continue; }
     const p = inLong(H);
     if (!p) { fails.push(`no legal ID at ${fmtT(H)}`); continue; }
     const j = p.ids.reduce((b, k) => (b < 0 || Math.abs(segs[k].s - H) < Math.abs(segs[b].s - H) ? k : b), -1);
@@ -164,6 +178,11 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
     legal.add(j); if (dev > worst.dev) Object.assign(worst, { dev, at: H });
   }
   segs.forEach((g, i) => { if (g.k === 'id' && !legal.has(i)) fails.push(`legal ID away from the top of the hour at ${fmtT(g.s)}`); });
+  for (const m of softs) {
+    if (!m.used) fails.push(`soft legal ID at ${fmtT(m.x)}: not a top of the hour, or one that has its ID already`);
+    if (!S.softId) fails.push(`soft legal ID at ${fmtT(m.x)}, on a station not marked for it`);
+    if (!(segs[m.i].k === 'prog' && segs[m.i].pi >= 0 && inLong(m.x))) fails.push(`soft legal ID at ${fmtT(m.x)}, outside a program that runs through the hour`);
+  }
   for (const p of progs) {
     const br = segs[p.i0 - 1], bp = breakFor(S, p.d, pb);
     if (!br || (br.k !== 'id' && br.k !== 'imaging') || br.d !== bp - p.lead) fails.push(`program at ${fmtT(p.start)} has no station break before it`);
@@ -181,7 +200,7 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
     let run = 0, longest = 0, filler = 0;
     for (const g of segs) { const f = g.k === 'ad' || g.k === 'poem' || g.k === 'interval' || (g.k === 'music' && S.type !== 'music'); if (f) { run += g.d; filler += g.d; longest = Math.max(longest, run); } else if (g.k === 'prog' || g.k === 'music') run = 0; }
     const ints = segs.filter((g) => g.k === 'interval').map((g) => g.d);
-    Object.assign(stats, { programs: progs.length, long: progs.filter((p) => p.through).length, filler: filler / lenOf(segs), longest, worstID: worst, intervals: ints.length, maxInterval: Math.max(0, ...ints), imaging: segs.filter((g) => g.k === 'imaging').length });
+    Object.assign(stats, { programs: progs.length, long: progs.filter((p) => p.through).length, filler: filler / lenOf(segs), longest, worstID: worst, intervals: ints.length, maxInterval: Math.max(0, ...ints), imaging: segs.filter((g) => g.k === 'imaging').length, soft: softs.length });
   }
   for (const f of fails.slice(0, 5)) bad(`${label}: ${f}`);
   if (fails.length > 5) bad(`${label}: ${fails.length - 5} more`);
@@ -271,6 +290,38 @@ const audit = (label, S, segs) => {
   for (let i = 0; i < segs.length; i++) { const g = segs[i]; if (!(g.d > 0)) bad(`${label} seg ${i} non-positive d`); if (i && Math.abs(segs[i - 1].s + segs[i - 1].d - g.s) > 1e-6) bad(`${label} gap/overlap at ${i}`); if (g.k === 'interval' && g.d > MAX_FILLER) bad(`${label}: ${Math.round(g.d)} s of interval signal`); }
   const last = segs[segs.length - 1]; if (Math.abs(last.s + last.d - lenOf(segs)) > 1e-6) bad(`${label} does not end at its week's end, ${lenOf(segs) / HOUR} hours`);
 };
+// The soft legal ID (src/stations.json schedule.softId: from the week of 14 Dec 2026, on the Taper's Section and
+// Nocturne). Built with it (buildStation's soft) for this catalog's weeks 0 and 1, each such station's week audits
+// clean, a program never stops for the legal ID, every top of the hour inside one has it read over it at :00 exactly
+// (clockAudit), its place in the week's run of legal IDs among the others (runOrder), and the takes are the station's
+// two plain legal IDs in turn, the same words in either order, never the third with its slogan; its programs end
+// sooner by the stops they no longer make. Every other station's week is the same with it as without it.
+{
+  const first = weekOf(TABLE.schedule.softId.from);
+  if (first !== 3) bad(`the soft legal ID starts in week ${first}, not 3 (14 Dec 2026)`);
+  if (softWeek(first - 1) || !softWeek(first) || !softWeek(first + 60)) bad('softWeek: off before the week of 14 Dec 2026, on from it');
+  const marked = STATIONS.filter((S) => S.softId).map((S) => S.call).join(' ');
+  if (marked !== 'WNOT KTPA') bad(`the stations marked for the soft legal ID: ${marked || 'none'}; expected WNOT KTPA`);
+  const MAN = JSON.parse(fs.readFileSync(__dirname + '/../audio/announcements/manifest.json', 'utf8'));
+  const words = (c) => c.text.toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').trim().split(/\s+/).sort().join(' ');
+  for (const S of STATIONS) for (const w of [0, 1]) {
+    const hard = build(S, w, P), soft = buildStation(S, w, P, true), label = `soft ID ${S.key} week ${w}`;
+    builtFor.set(soft, w);
+    if (!S.softId) { if (JSON.stringify(soft) !== JSON.stringify(hard)) bad(`${label}: its week changed with the soft legal ID, which isn't for it`); continue; }
+    const st = {}; audit(label, S, soft); clockAudit(label, S, soft, st); runOrder(label, soft);
+    if (soft.some((g) => g.k === 'id' && g.pi === -1)) bad(`${label}: a program stops for a legal ID`);
+    const marks = soft.flatMap((g) => (g.sid || []).map(([off, n]) => ({ at: g.s + off, n })));
+    if (!marks.length) { bad(`${label}: no program runs through the top of the hour, so nothing to read the ID over`); continue; }
+    const legal = MAN.stations.find((x) => x.key === S.key).clips.filter((x) => x.kind === 'legal' && x.approved).map((x) => ({ id: x.id, end: x.voice[1], text: x.text }));
+    const used = marks.map((m) => annSoft({ legal }, m.n)), ids = [...new Set(used.map((c) => c.id))].sort();
+    if (ids.join() !== 'legal-1,legal-2' || used.some((c, i) => i && c === used[i - 1] && marks[i].n === marks[i - 1].n + 1)) bad(`${label}: the soft legal IDs take ${ids.join(', ')}; expected the plain ones, legal-1 and legal-2, in turn`);
+    const plain = legal.filter((c) => ids.includes(c.id)), third = legal.find((c) => !ids.includes(c.id));
+    if (plain.length === 2 && words(plain[0]) !== words(plain[1])) bad(`${label}: its two plain legal IDs should say the same words in either order: “${plain[0].text}”, “${plain[1].text}”`);
+    if (third && !(third.end > Math.max(...plain.map((c) => c.end)))) bad(`${label}: the legal ID with a slogan (${third.id}) should be the longest`);
+    const stops = hard.filter((g) => g.k === 'id' && g.pi === -1).length;
+    if (w === 0) console.log(`soft ID ${S.call}: ${marks.length} legal IDs read over its programs at :00 in week 0, where it stops ${stops} times without it; ${st.programs} programs, filler ${(st.filler * 100).toFixed(1)}% of the week`);
+  }
+}
 // The weeks (audit C4). Before 7 Dec 2026 a week starts at Monday 00:00 Central Standard Time, 06:00 UTC; from it, at
 // Monday 00:00 Eastern time as the time-zone database has it (America/New_York), daylight saving time and all, for
 // the next 30 years. weekAt finds the week of any moment, and the Python tools (tools/ndlib.py) count them the same way.
@@ -460,8 +511,7 @@ for (const n of snaps) {
   for (const S of STATIONS) for (const w of [0, 1, 2, 3]) {
     const segs = build(S, w, PB12), label = `${PB} s breaks ${S.key} week ${w}`;
     const ck = {}; audit(label, S, segs); clockAudit(label, S, segs, ck, PB, S.type === 'feed' && w ? build(S, w - 1, PB12) : null);
-    const n = { id: 0, imaging: 0 };
-    for (const g of segs) if (g.k === 'id' || g.k === 'imaging') { if (g.n !== n[g.k]++) { bad(`${label}: ${g.k} at ${fmtT(g.s)} is number ${g.n} in the week, not ${n[g.k] - 1}`); break; } }
+    runOrder(label, segs);
     for (let i = 0; i < segs.length; i++) {
       const g = segs[i], nx = segs[i + 1];
       if (g.k !== 'id' && g.k !== 'imaging') continue;

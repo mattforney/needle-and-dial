@@ -36,7 +36,7 @@ function hashes(page) {
       const g = api.buildStation(S, s.week, s.P);
       const ms = Number(process.hrtime.bigint() - t) / 1e6;
       build += ms; segs += g.length; slow.push([ms, S.call, s.from]);
-      h.update(S.key + JSON.stringify(g.map((x) => [x.k, x.id || '', x.f || '', Math.round(x.s * 1000), Math.round(x.d * 1000), x.t || ''])));
+      h.update(S.key + JSON.stringify(g.map((x) => [x.k, x.id || '', x.f || '', Math.round(x.s * 1000), Math.round(x.d * 1000), x.t || ''].concat(x.sid ? [x.sid.map(([o, n]) => [Math.round(o * 1000), n])] : []))));
     }
     out[s.from] = h.digest('hex').slice(0, 12);
   }
