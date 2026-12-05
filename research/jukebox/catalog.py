@@ -15,7 +15,8 @@ ND_JUKEBOX_SCREEN), and any side it newly holds is added to held.json, by identi
 stops, unless it is run with --no-screen, which builds from held.json alone; it says which it did. The list is the
 Gramophone's too (merged 2 Dec 2026), and it reads titles only: a group's own name is not a slur. A side Matt has
 heard and wants on the air goes under "cleared" in held.json, and then neither the list, the genre nor TROUPE keeps it
-off.
+off; one he has heard and holds goes under "heard", with his reason, and stays off whatever the list says (5 Dec: four
+sides held for their lyrics, where the words that held their titles have left the list).
 
 One take of each recording: a matrix the Jukebox has more than once (the same performance recorded again) keeps
 its most played take. A file under 25 seconds (cut short) or over 10 minutes is left out, and so is one the measuring
@@ -133,9 +134,10 @@ def main():
     hp = os.path.join(HERE, 'held.json')
     hj = json.load(open(hp))
     held = set(hj['ids'])
+    heard = set(hj.get('heard', {}))  # Matt's decisions, after listening, to hold a side, whatever the list says
     cleared = hj.get('cleared', {})  # Matt's decisions, after listening, to air a side a rule or the screen held
     if hate:  # the Archive's title and the Library's, as the first screen read them (1 Dec)
-        new = sorted(x['identifier'] for x in items if x['identifier'] not in held and x['identifier'] not in cleared
+        new = sorted(x['identifier'] for x in items if x['identifier'] not in held | heard and x['identifier'] not in cleared
                      and hate.search(str(x.get('title') or '') + ' ' + str((rows.get(x['identifier']) or {}).get('loc_title') or '')))
         if new:
             held.update(new)
@@ -148,13 +150,15 @@ def main():
     # Its length as measured, where it has been: a file can be far shorter than the Archive lists it (1.5 s of silence).
     meas = {(m['id'], m['f']): m for m in (json.load(open(mp))['files'] if os.path.exists(mp) else []) if m.get('pool') == 'juke'}
     dead = {k for k, m in meas.items() if m.get('error')}
-    why = {'caricature': 0, 'title': 0, 'troupe': 0, 'no file': 0, 'no sound': 0, 'length': 0, 'cut off': 0, 'year': 0, 'another take': 0}
+    why = {'caricature': 0, 'heard': 0, 'title': 0, 'troupe': 0, 'no file': 0, 'no sound': 0, 'length': 0, 'cut off': 0, 'year': 0, 'another take': 0}
     best = {}
     for x in items:
         d = rows.get(x['identifier']) or {}
         ok = x['identifier'] in cleared
         if 'ethnic characterizations' in subjects(x) and not ok:
             why['caricature'] += 1; continue
+        if x['identifier'] in heard:
+            why['heard'] += 1; continue
         if x['identifier'] in held and not ok:
             why['title'] += 1; continue
         if TROUPE.search(performers(d)) and not ok:

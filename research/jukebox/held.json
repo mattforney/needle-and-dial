@@ -1,5 +1,5 @@
 {
- "note": "Sides held off the Jukebox for what their titles say: a slur, a caricature or a minstrel-show word, found by a screen of the titles kept out of the repo (1 Dec 2026; since 2 Dec the list the Gramophone uses too). The Library's own 'ethnic characterizations' genre and the sides of minstrel troupes and blackface acts are held out by the catalog builder itself. A side Matt has heard and wants on the air goes under \"cleared\", by identifier, with his reason; then nothing holds it.",
+ "note": "Sides held off the Jukebox for what their titles say: a slur, a caricature or a minstrel-show word, found by a screen of the titles kept out of the repo (1 Dec 2026; since 2 Dec the list the Gramophone uses too). The Library's own 'ethnic characterizations' genre and the sides of minstrel troupes and blackface acts are held out by the catalog builder itself. A side Matt has heard and wants on the air goes under \"cleared\", by identifier, with his reason; then nothing holds it. A side Matt has heard and holds goes under \"heard\", by identifier, with his reason: held whatever the list says (5 Dec: lyrics he heard, where the words that held the titles have left the list).",
  "ids": [
   "loc-jukebox-1065535-the-minstrel-band",
   "loc-jukebox-10704-ma-pickaninny-babe",
@@ -22,7 +22,6 @@
   "loc-jukebox-12907-mrs-rastus-at-the-telephone",
   "loc-jukebox-129540-minstrels-no-17",
   "loc-jukebox-129541-minstrels-no-18",
-  "loc-jukebox-129550-the-jingle-of-jungle-joe",
   "loc-jukebox-130578-georgia-minstrels-no-19",
   "loc-jukebox-130714-carolina-minstrels-no-20",
   "loc-jukebox-130790-darktown-poets",
@@ -45,7 +44,6 @@
   "loc-jukebox-133789-darky-stories",
   "loc-jukebox-14323-in-blinky-winky-chinky-chinatown",
   "loc-jukebox-15285-at-the-old-plantation-ball",
-  "loc-jukebox-18562-welcome-honey-to-your-old-plantation-home",
   "loc-jukebox-186496-honest-injun",
   "loc-jukebox-189028-granny-you-re-my-mammy-s-mammy",
   "loc-jukebox-189043-weep-no-more-my-mammy",
@@ -126,12 +124,10 @@
   "loc-jukebox-5880-pickaninny-polka",
   "loc-jukebox-61023-don-t-leave-me-mammy",
   "loc-jukebox-63194-coal-black-mammy",
-  "loc-jukebox-645353-the-jingle-of-jungle-joe",
   "loc-jukebox-646249-darktown-poets",
   "loc-jukebox-646659-hear-the-pickaninny-band",
   "loc-jukebox-647924-mammy-s-shufflin-dance",
   "loc-jukebox-649650-the-darktown-poker-club",
-  "loc-jukebox-654336-welcome-honey-to-your-old-plantation-home",
   "loc-jukebox-654522-honest-injun",
   "loc-jukebox-654924-mammy-s-little-coal-black-rose",
   "loc-jukebox-656241-the-minstrel-boy",
@@ -149,7 +145,6 @@
   "loc-jukebox-668128-my-yiddisha-mammy",
   "loc-jukebox-668473-de-colored-barbecue",
   "loc-jukebox-668800-coal-black-mammy",
-  "loc-jukebox-668985-i-m-goin-to-plant-myself-in-my-old-plantation-home",
   "loc-jukebox-669247-mammy-s-carbon-copy",
   "loc-jukebox-669454-carolina-mammy",
   "loc-jukebox-670442-lasses-white-minstrels-levee-scene",
@@ -169,8 +164,6 @@
   "loc-jukebox-719070-darkey-tickle-darkie-tickle",
   "loc-jukebox-719998-the-minstrel-boy",
   "loc-jukebox-720179-darkey-s-patrol",
-  "loc-jukebox-720386-medley-of-plantation-songs",
-  "loc-jukebox-720390-medley-of-plantation-songs",
   "loc-jukebox-727861-the-rambler-minstrel-company-record-a",
   "loc-jukebox-727868-the-rambler-minstrel-company-record-b",
   "loc-jukebox-728105-the-minstrel-boy",
@@ -185,6 +178,12 @@
   "loc-jukebox-817390-my-mammy-knows-how-to-cheer-and-comfort-me",
   "loc-jukebox-817704-the-colored-recruit-the-new-recruit"
  ],
+ "heard": {
+  "loc-jukebox-18562-welcome-honey-to-your-old-plantation-home": "Matt listened, 5 Dec: offensive content in the lyrics",
+  "loc-jukebox-654336-welcome-honey-to-your-old-plantation-home": "Matt listened, 5 Dec: offensive content in the lyrics",
+  "loc-jukebox-720386-medley-of-plantation-songs": "Matt listened, 5 Dec: offensive content in the lyrics",
+  "loc-jukebox-720390-medley-of-plantation-songs": "Matt listened, 5 Dec: offensive content in the lyrics"
+ },
  "cleared": {
   "loc-jukebox-1171-mandy-lee": "Matt listened, 2 Dec: Chattaway's 1899 love ballad; nothing offensive",
   "loc-jukebox-122431-plantation-echoes": "Matt's call, 5 Dec: an instrumental, held only by a word dropped from the list (plantation, jungle) for catching too many false positives",
@@ -216,6 +215,9 @@
   "loc-jukebox-68634-mandy-lee": "Matt listened, 2 Dec: Chattaway's 1899 love ballad; nothing offensive",
   "loc-jukebox-720697-mandy-lee": "Matt listened, 2 Dec: Chattaway's 1899 love ballad; nothing offensive, though a minstrel company sings it",
   "loc-jukebox-720707-my-wild-irish-rose": "Matt listened, 2 Dec: a well-known ballad; some patter at the start, nothing offensive",
-  "loc-jukebox-766450-plantation-pastimes": "Matt's call, 5 Dec: an instrumental, held only by a word dropped from the list (plantation, jungle) for catching too many false positives"
+  "loc-jukebox-766450-plantation-pastimes": "Matt's call, 5 Dec: an instrumental, held only by a word dropped from the list (plantation, jungle) for catching too many false positives",
+  "loc-jukebox-129550-the-jingle-of-jungle-joe": "Matt listened, 5 Dec: The Jingle of the Jungle Joe; nothing offensive in it. Held only by a word dropped from the list (jungle)",
+  "loc-jukebox-645353-the-jingle-of-jungle-joe": "Matt listened, 5 Dec: The Jingle of the Jungle Joe (Collins and Harlan); nothing offensive in it. Held only by a word dropped from the list (jungle)",
+  "loc-jukebox-668985-i-m-goin-to-plant-myself-in-my-old-plantation-home": "Matt listened, 5 Dec: I'm Goin' to Plant Myself in My Old Plantation Home (Van and Schenck); nothing offensive in it. Held only by a word dropped from the list (plantation)"
  }
 }
