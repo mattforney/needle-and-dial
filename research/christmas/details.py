@@ -153,7 +153,8 @@ def main():
 def tidy_stories(H):
     """Story Hour's holiday readings: a reading titled only by its file name takes its book's name (and its part, of
     several); a title loses the track number LibriVox's files lead with ("02 - The Animals' Christmas Tree", 5 Dec);
-    and one poem of each title, the same poem read by many being kept once."""
+    and one reading of each work, story or poem: the one readings.json keeps (readings.py: the cleanest recording, by
+    title and author, Matt's call of 5 Dec), or before it, one poem of each title."""
     st = H['storytime']
     name = {s['i']: s.get('n') for s in st['s']}
     stem = re.compile(r'^[\w\-]+$')
@@ -167,14 +168,23 @@ def tidy_stories(H):
                     p[2] = book if len(s['e']) == 1 or kind == 'p' else f'{book}, part {i + 1} of {len(s["e"])}'
                 p[2] = re.sub(r'^\d{1,3}\s*[-–.]\s*', '', p[2]).strip() or p[2]
                 s['e'][i] = '|'.join(p)
-    seen = set()
-    for s in st['p']:
-        keep = []
-        for e in s['e']:
-            k = re.sub(r'\W+', ' ', re.sub(r'^\d+\s*-\s*|\s*-\s*read by.*$', '', e.split('|')[2].lower())).strip()
-            if k in seen: continue
-            seen.add(k); keep.append(e)
-        s['e'] = keep
+    rp = os.path.join(HERE, 'readings.json')
+    if os.path.exists(rp):  # one reading of each work, the cleanest (readings.py, Matt's call of 5 Dec)
+        drop = {(x['i'], x['f']) for g in json.load(open(rp, encoding='utf-8'))['groups'] if g.get('keep')
+                for x in g['readings'] if [x['i'], x['f']] != g['keep']}
+        for kind in ('s', 'p'):
+            for s in st[kind]:
+                s['e'] = [e for e in s['e'] if (s['i'], e.split('|')[0]) not in drop]
+    else:  # before it: one poem of each title
+        seen = set()
+        for s in st['p']:
+            keep = []
+            for e in s['e']:
+                k = re.sub(r'\W+', ' ', re.sub(r'^\d+\s*-\s*|\s*-\s*read by.*$', '', e.split('|')[2].lower())).strip()
+                if k in seen: continue
+                seen.add(k); keep.append(e)
+            s['e'] = keep
+    st['s'] = [s for s in st['s'] if s['e']]
     st['p'] = [s for s in st['p'] if s['e']]
     return H
 

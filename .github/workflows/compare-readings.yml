@@ -1,0 +1,47 @@
+# Compare readings: runs research/christmas/readings.py on GitHub's servers, which can reach the Archive. Where Story
+# Hour's Christmas programming has a story or poem in more than one reading, it measures each from its file and names
+# the cleanest to keep (Matt's call of 5 Dec 2026: of duplicate recordings, only one, the highest-quality one), and
+# commits research/christmas/readings.json to the branch it ran on. The measuring holds a token that can only read;
+# the commit is a job of its own (save-results.yml).
+name: Compare readings
+
+on:
+  # Started by hand (Actions, then Run workflow, on the branch it should commit to), audit O4.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compare-readings
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+      - run: python3 research/christmas/readings.py
+      - name: Gather the results
+        run: mkdir -p results && cp --parents research/christmas/readings.json results/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: readings
+          path: results/
+          if-no-files-found: error
+
+  save:
+    needs: compare
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: readings
+      files: research/christmas/readings.json
+      message: 'Compare readings results [skip ci]'
