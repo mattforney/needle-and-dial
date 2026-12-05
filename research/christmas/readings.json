@@ -1,5 +1,5 @@
 {
- "made": "2026-12-05 10:48 UTC",
+ "made": "2026-12-05 11:17 UTC",
  "authors": {
   "A_Christmas_Carol": {
    "A_Christmas_Carol_Preface_and_Stave_1_Dickens.mp3": "Charles Dickens",
@@ -1565,148 +1565,6 @@
  },
  "groups": [
   {
-   "title": "A Visit From St. Nicholas",
-   "author": "moore",
-   "readings": [
-    {
-     "i": "christmas_poetry_hymns_librivox",
-     "f": "visit_from_st_nicholas_moore_dda_64kb.mp3",
-     "secs": 232,
-     "kind": "p",
-     "speech": -25.6,
-     "quiet": -52.7,
-     "clean": 27.1,
-     "tp": -5.2,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_2006_librivox",
-     "f": "twas_the_night_before_christmas_moore_hrs_64kb.mp3",
-     "secs": 169,
-     "kind": "p",
-     "speech": -31.2,
-     "quiet": -67.2,
-     "clean": 36.0,
-     "tp": -12.2,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_2006_librivox",
-     "f": "twas_the_night_before_christmas_moore_jb_64kb.mp3",
-     "secs": 219,
-     "kind": "p",
-     "speech": -30.6,
-     "quiet": -65.0,
-     "clean": 34.4,
-     "tp": -12.4,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_short_works_collection_2021_2112_librivox",
-     "f": "cswc2021_twasthenightbeforechristmasavisitfromsaintnicholas_moore_cc_64kb.mp3",
-     "secs": 232,
-     "kind": "p",
-     "speech": -21.6,
-     "quiet": -91.9,
-     "clean": 70.2,
-     "tp": -6.2,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "cswc_2020_2012_librivox",
-     "f": "cswc20_nightbeforechristmas_moore_mr_64kb.mp3",
-     "secs": 225,
-     "kind": "p",
-     "speech": -21.5,
-     "quiet": -71.7,
-     "clean": 50.2,
-     "tp": -9.0,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "cswc_2023_2312_librivox",
-     "f": "cswc2023_twasthenight_moore_64kb.mp3",
-     "secs": 224,
-     "kind": "p",
-     "speech": -21.6,
-     "quiet": -71.0,
-     "clean": 49.4,
-     "tp": -4.4,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_short_works_2007_0712_librivox",
-     "f": "twas_the_night_before_christmas_moore_jb_64kb.mp3",
-     "secs": 231,
-     "kind": "p",
-     "speech": -20.1,
-     "quiet": -53.4,
-     "clean": 33.3,
-     "tp": -1.3,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_short_works_2007_0712_librivox",
-     "f": "visit_from_saint_nicholas_add_64kb.mp3",
-     "secs": 246,
-     "kind": "p",
-     "speech": -17.0,
-     "quiet": -61.5,
-     "clean": 44.4,
-     "tp": -3.1,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "csw17_1712_librivox",
-     "f": "csw17_visitstnicholas_moore_rd_128kb_64kb.mp3",
-     "secs": 222,
-     "kind": "p",
-     "speech": -21.8,
-     "quiet": -77.2,
-     "clean": 55.4,
-     "tp": -8.1,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "csw17_1712_librivox",
-     "f": "csw17_visitstnicholas_moore_rd_64kb.mp3",
-     "secs": 222,
-     "kind": "p",
-     "speech": -21.8,
-     "quiet": -77.2,
-     "clean": 55.4,
-     "tp": -8.1,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas2024_2412_librivox",
-     "f": "christmas2024_26_various_64kb.mp3",
-     "secs": 223,
-     "kind": "p",
-     "speech": -22.1,
-     "quiet": -62.5,
-     "clean": 40.4,
-     "tp": -3.9,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "christmas_short_works_collection_2021_2112_librivox",
-    "cswc2021_twasthenightbeforechristmasavisitfromsaintnicholas_moore_cc_64kb.mp3"
-   ]
-  },
-  {
    "title": "Christmas Every Day",
    "author": "howells",
    "readings": [
@@ -1815,6 +1673,18 @@
      "clipped": false
     },
     {
+     "i": "giftofmagi",
+     "f": "gift_of_the_magi_henry_blb_64kb.mp3",
+     "secs": 802,
+     "kind": "s",
+     "speech": -21.9,
+     "quiet": -59.6,
+     "clean": 37.7,
+     "tp": -1.1,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
      "i": "christmas_short_works_collection_2021_2112_librivox",
      "f": "cswc2021_giftmagi_henry_cb_64kb.mp3",
      "secs": 740,
@@ -1900,6 +1770,710 @@
    "keep": [
     "csw17_1712_librivox",
     "csw17_capturedsanta_baum_mas_64kb.mp3"
+   ]
+  },
+  {
+   "title": "How Dot Heard the Messiah",
+   "author": "butterworth",
+   "readings": [
+    {
+     "i": "christmas_short_works_collection_2021_2112_librivox",
+     "f": "cswc2021_howdotheard_butterworth_gg_64kb.mp3",
+     "secs": 1257,
+     "kind": "s",
+     "speech": -23.4,
+     "quiet": -82.1,
+     "clean": 58.7,
+     "tp": -3.6,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_book_1812_librivox",
+     "f": "christmasbook_01_butterworth_64kb.mp3",
+     "secs": 1282,
+     "kind": "s",
+     "speech": -23.4,
+     "quiet": -82.1,
+     "clean": 58.7,
+     "tp": -3.8,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "christmas_short_works_collection_2021_2112_librivox",
+    "cswc2021_howdotheard_butterworth_gg_64kb.mp3"
+   ]
+  },
+  {
+   "title": "The First New England Christmas",
+   "author": "fickett",
+   "readings": [
+    {
+     "i": "christmas_short_works_collection_2021_2112_librivox",
+     "f": "cswc2021_thefirstnewenglandchristmas_stonefickett_bc_64kb.mp3",
+     "secs": 1006,
+     "kind": "s",
+     "speech": -21.9,
+     "quiet": -119.3,
+     "clean": 97.4,
+     "tp": -4.9,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_stories_1207_librivox",
+     "f": "childrensbookofchristmasstories_26__64kb.mp3",
+     "secs": 756,
+     "kind": "s",
+     "speech": -19.4,
+     "quiet": -62.3,
+     "clean": 42.9,
+     "tp": -3.2,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "christmas_short_works_collection_2021_2112_librivox",
+    "cswc2021_thefirstnewenglandchristmas_stonefickett_bc_64kb.mp3"
+   ]
+  },
+  {
+   "title": "Aunt Cyrilla's Christmas Basket",
+   "author": "montgomery",
+   "readings": [
+    {
+     "i": "cswc_2020_2012_librivox",
+     "f": "cswc20_auntcyrillaschristmasbasket_montgomery_hj_64kb.mp3",
+     "secs": 1225,
+     "kind": "s",
+     "speech": -24.4,
+     "quiet": -75.2,
+     "clean": 50.8,
+     "tp": -3.9,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_with_lucy_maud_montgomery_1909_librivox",
+     "f": "christmaswithlucymaud_08_montgomery_64kb.mp3",
+     "secs": 1103,
+     "kind": "s",
+     "speech": -21.3,
+     "quiet": -46.7,
+     "clean": 25.4,
+     "tp": -5.7,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "cswc_2020_2012_librivox",
+    "cswc20_auntcyrillaschristmasbasket_montgomery_hj_64kb.mp3"
+   ]
+  },
+  {
+   "title": "Christmas",
+   "author": "irving",
+   "readings": [
+    {
+     "i": "cswc_2020_2012_librivox",
+     "f": "cswc20_christmas_irving_gg_64kb.mp3",
+     "secs": 799,
+     "kind": "s",
+     "speech": -19.7,
+     "quiet": -72.8,
+     "clean": 53.1,
+     "tp": -3.9,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "cswc_2023_2312_librivox",
+     "f": "cswc2023_christmas_irving_64kb.mp3",
+     "secs": 881,
+     "kind": "s",
+     "speech": -21.9,
+     "quiet": -68.5,
+     "clean": 46.6,
+     "tp": -7.3,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "cswc_2020_2012_librivox",
+    "cswc20_christmas_irving_gg_64kb.mp3"
+   ]
+  },
+  {
+   "title": "The Heavenly Christmas Tree",
+   "author": "dostoyevsky",
+   "readings": [
+    {
+     "i": "cswc_2020_2012_librivox",
+     "f": "cswc20_heavenlychristmastree_dostoyevsky_gg_64kb.mp3",
+     "secs": 766,
+     "kind": "s",
+     "speech": -20.9,
+     "quiet": -78.4,
+     "clean": 57.4,
+     "tp": -3.8,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "cswc_2023_2312_librivox",
+     "f": "cswc2023_heavenlychristmastree_dostoyevsky_64kb.mp3",
+     "secs": 572,
+     "kind": "s",
+     "speech": -22.7,
+     "quiet": -54.5,
+     "clean": 31.8,
+     "tp": -6.8,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "cswc_2020_2012_librivox",
+    "cswc20_heavenlychristmastree_dostoyevsky_gg_64kb.mp3"
+   ]
+  },
+  {
+   "title": "Jimmy Scarecrow's Christmas",
+   "author": "freeman",
+   "readings": [
+    {
+     "i": "cswc_2020_2012_librivox",
+     "f": "cswc20_jimmyscarecrow_spatel2_64kb.mp3",
+     "secs": 789,
+     "kind": "s",
+     "speech": -25.2,
+     "quiet": -72.2,
+     "clean": 47.0,
+     "tp": -5.0,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_stories_1207_librivox",
+     "f": "childrensbookofchristmasstories_11__64kb.mp3",
+     "secs": 693,
+     "kind": "s",
+     "speech": -19.3,
+     "quiet": -56.9,
+     "clean": 37.6,
+     "tp": -2.6,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "cswc_2020_2012_librivox",
+    "cswc20_jimmyscarecrow_spatel2_64kb.mp3"
+   ]
+  },
+  {
+   "title": "Second Landing",
+   "author": "wallace",
+   "readings": [
+    {
+     "i": "cswc_2020_2012_librivox",
+     "f": "cswc20_secondlanding_floyd_jef_64kb.mp3",
+     "secs": 997,
+     "kind": "s",
+     "speech": -19.4,
+     "quiet": -92.1,
+     "clean": 72.6,
+     "tp": -6.7,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "csw17_1712_librivox",
+     "f": "csw17_secondlanding_wallace_mp_64kb.mp3",
+     "secs": 977,
+     "kind": "s",
+     "speech": -20.4,
+     "quiet": -85.3,
+     "clean": 64.9,
+     "tp": -4.4,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "cswc_2020_2012_librivox",
+    "cswc20_secondlanding_floyd_jef_64kb.mp3"
+   ]
+  },
+  {
+   "title": "A Christmas Star",
+   "author": "pyle",
+   "readings": [
+    {
+     "i": "christmas_stories_1207_librivox",
+     "f": "childrensbookofchristmasstories_17__64kb.mp3",
+     "secs": 492,
+     "kind": "s",
+     "speech": -16.6,
+     "quiet": -62.7,
+     "clean": 46.1,
+     "tp": -3.2,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_short_works_2007_0712_librivox",
+     "f": "christmas_star_pyle_ehl_64kb.mp3",
+     "secs": 510,
+     "kind": "s",
+     "speech": -18.5,
+     "quiet": -56.8,
+     "clean": 38.3,
+     "tp": -1.1,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas2024_2412_librivox",
+     "f": "christmas2024_03_various_64kb.mp3",
+     "secs": 527,
+     "kind": "s",
+     "speech": -21.7,
+     "quiet": -58.5,
+     "clean": 36.8,
+     "tp": -7.3,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "christmas_stories_1207_librivox",
+    "childrensbookofchristmasstories_17__64kb.mp3"
+   ]
+  },
+  {
+   "title": "The Queerest Christmas",
+   "author": "gallaher",
+   "readings": [
+    {
+     "i": "christmas_stories_1207_librivox",
+     "f": "childrensbookofchristmasstories_18__64kb.mp3",
+     "secs": 1041,
+     "kind": "s",
+     "speech": -16.3,
+     "quiet": -58.0,
+     "clean": 41.7,
+     "tp": -2.5,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_short_works_2007_0712_librivox",
+     "f": "queerest_christmas_gallaher_knd_64kb.mp3",
+     "secs": 1100,
+     "kind": "s",
+     "speech": -18.7,
+     "quiet": -60.4,
+     "clean": 41.7,
+     "tp": -0.7,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "christmas_stories_1207_librivox",
+    "childrensbookofchristmasstories_18__64kb.mp3"
+   ]
+  },
+  {
+   "title": "The Philanthropist's Christmas",
+   "author": "linn",
+   "readings": [
+    {
+     "i": "christmas_stories_1207_librivox",
+     "f": "childrensbookofchristmasstories_24__64kb.mp3",
+     "secs": 1142,
+     "kind": "s",
+     "speech": -19.6,
+     "quiet": -62.9,
+     "clean": 43.3,
+     "tp": -5.9,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_short_works_2007_0712_librivox",
+     "f": "philanthropists_christmas_linn_knd_64kb.mp3",
+     "secs": 1242,
+     "kind": "s",
+     "speech": -19.7,
+     "quiet": -60.0,
+     "clean": 40.3,
+     "tp": -0.9,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "christmas_stories_1207_librivox",
+    "childrensbookofchristmasstories_24__64kb.mp3"
+   ]
+  },
+  {
+   "title": "Mr. Bluff's Experiences of Holidays",
+   "author": "bunce",
+   "readings": [
+    {
+     "i": "christmas_stories_1207_librivox",
+     "f": "childrensbookofchristmasstories_30__64kb.mp3",
+     "secs": 1023,
+     "kind": "s",
+     "speech": -16.6,
+     "quiet": -62.5,
+     "clean": 45.9,
+     "tp": -2.6,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_short_works_2007_0712_librivox",
+     "f": "mr_bluffs_experiences_of_holidays_bunce_knd_64kb.mp3",
+     "secs": 961,
+     "kind": "s",
+     "speech": -18.5,
+     "quiet": -54.9,
+     "clean": 36.4,
+     "tp": -1.2,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "christmas_stories_1207_librivox",
+    "childrensbookofchristmasstories_30__64kb.mp3"
+   ]
+  },
+  {
+   "title": "The Bartlett's Thanksgiving Day (1914)",
+   "author": "montgomery",
+   "readings": [
+    {
+     "i": "christmas_with_lucy_maud_montgomery_1909_librivox",
+     "f": "christmaswithlucymaud_06_montgomery_64kb.mp3",
+     "secs": 798,
+     "kind": "s",
+     "speech": -21.7,
+     "quiet": -51.7,
+     "clean": 30.0,
+     "tp": -6.4,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "a_christmas_miscellany_1909_librivox",
+     "f": "2019christmasmiscellany_01_various_64kb.mp3",
+     "secs": 819,
+     "kind": "s",
+     "speech": -21.2,
+     "quiet": -51.2,
+     "clean": 30.0,
+     "tp": -5.6,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "christmas_with_lucy_maud_montgomery_1909_librivox",
+    "christmaswithlucymaud_06_montgomery_64kb.mp3"
+   ]
+  },
+  {
+   "title": "William's Truthful Christmas (from Still William 1925)",
+   "author": "crompton",
+   "readings": [
+    {
+     "i": "christmas_miscellany_2022_2209_librivox",
+     "f": "christmasmiscellany2022_01_various_64kb.mp3",
+     "secs": 2020,
+     "kind": "s",
+     "speech": -21.7,
+     "quiet": -47.4,
+     "clean": 25.7,
+     "tp": -7.5,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmasshortworks2025_2512_librivox",
+     "f": "christmas2025_williamstruthfulchristmas_jb_64kb.mp3",
+     "secs": 1891,
+     "kind": "s",
+     "speech": -21.8,
+     "quiet": -59.6,
+     "clean": 37.7,
+     "tp": -4.5,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "christmasshortworks2025_2512_librivox",
+    "christmas2025_williamstruthfulchristmas_jb_64kb.mp3"
+   ]
+  },
+  {
+   "title": "A Visit From St. Nicholas",
+   "author": "moore",
+   "readings": [
+    {
+     "i": "christmas_poetry_hymns_librivox",
+     "f": "visit_from_st_nicholas_moore_dda_64kb.mp3",
+     "secs": 232,
+     "kind": "p",
+     "speech": -25.6,
+     "quiet": -52.7,
+     "clean": 27.1,
+     "tp": -5.2,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_2006_librivox",
+     "f": "twas_the_night_before_christmas_moore_hrs_64kb.mp3",
+     "secs": 169,
+     "kind": "p",
+     "speech": -31.2,
+     "quiet": -67.2,
+     "clean": 36.0,
+     "tp": -12.2,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_2006_librivox",
+     "f": "twas_the_night_before_christmas_moore_jb_64kb.mp3",
+     "secs": 219,
+     "kind": "p",
+     "speech": -30.6,
+     "quiet": -65.0,
+     "clean": 34.4,
+     "tp": -12.4,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "nightbeforechristmas_librivox",
+     "f": "night_before_christmas_moore_ac_64kb.mp3",
+     "secs": 249,
+     "kind": "p",
+     "speech": -18.9,
+     "quiet": -56.6,
+     "clean": 37.7,
+     "tp": -0.9,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "nightbeforechristmas_librivox",
+     "f": "night_before_christmas_moore_blb_64kb.mp3",
+     "secs": 235,
+     "kind": "p",
+     "speech": -23.7,
+     "quiet": -57.0,
+     "clean": 33.3,
+     "tp": -3.5,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "nightbeforechristmas_librivox",
+     "f": "night_before_christmas_moore_cmg_64kb.mp3",
+     "secs": 177,
+     "kind": "p",
+     "speech": -24.3,
+     "quiet": -52.7,
+     "clean": 28.4,
+     "tp": -4.3,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "nightbeforechristmas_librivox",
+     "f": "night_before_christmas_moore_geb_64kb.mp3",
+     "secs": 226,
+     "kind": "p",
+     "speech": -12.9,
+     "quiet": -50.2,
+     "clean": 37.4,
+     "tp": -0.3,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "nightbeforechristmas_librivox",
+     "f": "night_before_christmas_moore_ks_64kb.mp3",
+     "secs": 221,
+     "kind": "p",
+     "speech": -16.9,
+     "quiet": -57.9,
+     "clean": 41.0,
+     "tp": -4.8,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "nightbeforechristmas_librivox",
+     "f": "night_before_christmas_moore_py_64kb.mp3",
+     "secs": 230,
+     "kind": "p",
+     "speech": -25.9,
+     "quiet": -56.0,
+     "clean": 30.1,
+     "tp": -2.5,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "nightbeforechristmas_librivox",
+     "f": "night_before_christmas_moore_s_64kb.mp3",
+     "secs": 211,
+     "kind": "p",
+     "speech": -18.9,
+     "quiet": -73.1,
+     "clean": 54.2,
+     "tp": -0.0,
+     "flat": 0.0,
+     "clipped": true
+    },
+    {
+     "i": "nightbeforechristmas_librivox",
+     "f": "night_before_christmas_moore_sl_64kb.mp3",
+     "secs": 199,
+     "kind": "p",
+     "speech": -32.3,
+     "quiet": -63.0,
+     "clean": 30.7,
+     "tp": -12.2,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "nightbeforechristmas_librivox",
+     "f": "night_before_christmas_moore_sr_64kb.mp3",
+     "secs": 196,
+     "kind": "p",
+     "speech": -23.5,
+     "quiet": -58.9,
+     "clean": 35.4,
+     "tp": -4.7,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_short_works_collection_2021_2112_librivox",
+     "f": "cswc2021_twasthenightbeforechristmasavisitfromsaintnicholas_moore_cc_64kb.mp3",
+     "secs": 232,
+     "kind": "p",
+     "speech": -21.6,
+     "quiet": -91.9,
+     "clean": 70.2,
+     "tp": -6.2,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "cswc_2020_2012_librivox",
+     "f": "cswc20_nightbeforechristmas_moore_mr_64kb.mp3",
+     "secs": 225,
+     "kind": "p",
+     "speech": -21.5,
+     "quiet": -71.7,
+     "clean": 50.2,
+     "tp": -9.0,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "cswc_2023_2312_librivox",
+     "f": "cswc2023_twasthenight_moore_64kb.mp3",
+     "secs": 224,
+     "kind": "p",
+     "speech": -21.6,
+     "quiet": -71.0,
+     "clean": 49.4,
+     "tp": -4.4,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_short_works_2007_0712_librivox",
+     "f": "twas_the_night_before_christmas_moore_jb_64kb.mp3",
+     "secs": 231,
+     "kind": "p",
+     "speech": -20.1,
+     "quiet": -53.4,
+     "clean": 33.3,
+     "tp": -1.3,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas_short_works_2007_0712_librivox",
+     "f": "visit_from_saint_nicholas_add_64kb.mp3",
+     "secs": 246,
+     "kind": "p",
+     "speech": -17.0,
+     "quiet": -61.5,
+     "clean": 44.4,
+     "tp": -3.1,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "csw17_1712_librivox",
+     "f": "csw17_visitstnicholas_moore_rd_128kb_64kb.mp3",
+     "secs": 222,
+     "kind": "p",
+     "speech": -21.8,
+     "quiet": -77.2,
+     "clean": 55.4,
+     "tp": -8.1,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "csw17_1712_librivox",
+     "f": "csw17_visitstnicholas_moore_rd_64kb.mp3",
+     "secs": 222,
+     "kind": "p",
+     "speech": -21.8,
+     "quiet": -77.2,
+     "clean": 55.4,
+     "tp": -8.1,
+     "flat": 0.0,
+     "clipped": false
+    },
+    {
+     "i": "christmas2024_2412_librivox",
+     "f": "christmas2024_26_various_64kb.mp3",
+     "secs": 223,
+     "kind": "p",
+     "speech": -22.1,
+     "quiet": -62.5,
+     "clean": 40.4,
+     "tp": -3.9,
+     "flat": 0.0,
+     "clipped": false
+    }
+   ],
+   "keep": [
+    "christmas_short_works_collection_2021_2112_librivox",
+    "cswc2021_twasthenightbeforechristmasavisitfromsaintnicholas_moore_cc_64kb.mp3"
    ]
   },
   {
@@ -2033,7 +2607,7 @@
    ]
   },
   {
-   "title": "06 - Christmas Bells",
+   "title": "Christmas Bells",
    "author": "longfellow",
    "readings": [
     {
@@ -2163,7 +2737,7 @@
    ]
   },
   {
-   "title": "07 - A Christmas Carol",
+   "title": "A Christmas Carol",
    "author": "rossetti",
    "readings": [
     {
@@ -2197,427 +2771,7 @@
    ]
   },
   {
-   "title": "10 - How Dot Heard the Messiah",
-   "author": "butterworth",
-   "readings": [
-    {
-     "i": "christmas_short_works_collection_2021_2112_librivox",
-     "f": "cswc2021_howdotheard_butterworth_gg_64kb.mp3",
-     "secs": 1257,
-     "kind": "s",
-     "speech": -23.4,
-     "quiet": -82.1,
-     "clean": 58.7,
-     "tp": -3.6,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_book_1812_librivox",
-     "f": "christmasbook_01_butterworth_64kb.mp3",
-     "secs": 1282,
-     "kind": "s",
-     "speech": -23.4,
-     "quiet": -82.1,
-     "clean": 58.7,
-     "tp": -3.8,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "christmas_short_works_collection_2021_2112_librivox",
-    "cswc2021_howdotheard_butterworth_gg_64kb.mp3"
-   ]
-  },
-  {
-   "title": "23 - The First New England Christmas",
-   "author": "fickett",
-   "readings": [
-    {
-     "i": "christmas_short_works_collection_2021_2112_librivox",
-     "f": "cswc2021_thefirstnewenglandchristmas_stonefickett_bc_64kb.mp3",
-     "secs": 1006,
-     "kind": "s",
-     "speech": -21.9,
-     "quiet": -119.3,
-     "clean": 97.4,
-     "tp": -4.9,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_stories_1207_librivox",
-     "f": "childrensbookofchristmasstories_26__64kb.mp3",
-     "secs": 756,
-     "kind": "s",
-     "speech": -19.4,
-     "quiet": -62.3,
-     "clean": 42.9,
-     "tp": -3.2,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "christmas_short_works_collection_2021_2112_librivox",
-    "cswc2021_thefirstnewenglandchristmas_stonefickett_bc_64kb.mp3"
-   ]
-  },
-  {
-   "title": "04 - Aunt Cyrilla's Christmas Basket",
-   "author": "montgomery",
-   "readings": [
-    {
-     "i": "cswc_2020_2012_librivox",
-     "f": "cswc20_auntcyrillaschristmasbasket_montgomery_hj_64kb.mp3",
-     "secs": 1225,
-     "kind": "s",
-     "speech": -24.4,
-     "quiet": -75.2,
-     "clean": 50.8,
-     "tp": -3.9,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_with_lucy_maud_montgomery_1909_librivox",
-     "f": "christmaswithlucymaud_08_montgomery_64kb.mp3",
-     "secs": 1103,
-     "kind": "s",
-     "speech": -21.3,
-     "quiet": -46.7,
-     "clean": 25.4,
-     "tp": -5.7,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "cswc_2020_2012_librivox",
-    "cswc20_auntcyrillaschristmasbasket_montgomery_hj_64kb.mp3"
-   ]
-  },
-  {
-   "title": "05 - Christmas",
-   "author": "irving",
-   "readings": [
-    {
-     "i": "cswc_2020_2012_librivox",
-     "f": "cswc20_christmas_irving_gg_64kb.mp3",
-     "secs": 799,
-     "kind": "s",
-     "speech": -19.7,
-     "quiet": -72.8,
-     "clean": 53.1,
-     "tp": -3.9,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "cswc_2023_2312_librivox",
-     "f": "cswc2023_christmas_irving_64kb.mp3",
-     "secs": 881,
-     "kind": "s",
-     "speech": -21.9,
-     "quiet": -68.5,
-     "clean": 46.6,
-     "tp": -7.3,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "cswc_2020_2012_librivox",
-    "cswc20_christmas_irving_gg_64kb.mp3"
-   ]
-  },
-  {
-   "title": "15 - The Heavenly Christmas Tree",
-   "author": "dostoyevsky",
-   "readings": [
-    {
-     "i": "cswc_2020_2012_librivox",
-     "f": "cswc20_heavenlychristmastree_dostoyevsky_gg_64kb.mp3",
-     "secs": 766,
-     "kind": "s",
-     "speech": -20.9,
-     "quiet": -78.4,
-     "clean": 57.4,
-     "tp": -3.8,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "cswc_2023_2312_librivox",
-     "f": "cswc2023_heavenlychristmastree_dostoyevsky_64kb.mp3",
-     "secs": 572,
-     "kind": "s",
-     "speech": -22.7,
-     "quiet": -54.5,
-     "clean": 31.8,
-     "tp": -6.8,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "cswc_2020_2012_librivox",
-    "cswc20_heavenlychristmastree_dostoyevsky_gg_64kb.mp3"
-   ]
-  },
-  {
-   "title": "18 - Jimmy Scarecrow's Christmas",
-   "author": "freeman",
-   "readings": [
-    {
-     "i": "cswc_2020_2012_librivox",
-     "f": "cswc20_jimmyscarecrow_spatel2_64kb.mp3",
-     "secs": 789,
-     "kind": "s",
-     "speech": -25.2,
-     "quiet": -72.2,
-     "clean": 47.0,
-     "tp": -5.0,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_stories_1207_librivox",
-     "f": "childrensbookofchristmasstories_11__64kb.mp3",
-     "secs": 693,
-     "kind": "s",
-     "speech": -19.3,
-     "quiet": -56.9,
-     "clean": 37.6,
-     "tp": -2.6,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "cswc_2020_2012_librivox",
-    "cswc20_jimmyscarecrow_spatel2_64kb.mp3"
-   ]
-  },
-  {
-   "title": "27 - Second Landing",
-   "author": "wallace",
-   "readings": [
-    {
-     "i": "cswc_2020_2012_librivox",
-     "f": "cswc20_secondlanding_floyd_jef_64kb.mp3",
-     "secs": 997,
-     "kind": "s",
-     "speech": -19.4,
-     "quiet": -92.1,
-     "clean": 72.6,
-     "tp": -6.7,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "csw17_1712_librivox",
-     "f": "csw17_secondlanding_wallace_mp_64kb.mp3",
-     "secs": 977,
-     "kind": "s",
-     "speech": -20.4,
-     "quiet": -85.3,
-     "clean": 64.9,
-     "tp": -4.4,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "cswc_2020_2012_librivox",
-    "cswc20_secondlanding_floyd_jef_64kb.mp3"
-   ]
-  },
-  {
-   "title": "17 - A Christmas Star",
-   "author": "pyle",
-   "readings": [
-    {
-     "i": "christmas_stories_1207_librivox",
-     "f": "childrensbookofchristmasstories_17__64kb.mp3",
-     "secs": 492,
-     "kind": "s",
-     "speech": -16.6,
-     "quiet": -62.7,
-     "clean": 46.1,
-     "tp": -3.2,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_short_works_2007_0712_librivox",
-     "f": "christmas_star_pyle_ehl_64kb.mp3",
-     "secs": 510,
-     "kind": "s",
-     "speech": -18.5,
-     "quiet": -56.8,
-     "clean": 38.3,
-     "tp": -1.1,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas2024_2412_librivox",
-     "f": "christmas2024_03_various_64kb.mp3",
-     "secs": 527,
-     "kind": "s",
-     "speech": -21.7,
-     "quiet": -58.5,
-     "clean": 36.8,
-     "tp": -7.3,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "christmas_stories_1207_librivox",
-    "childrensbookofchristmasstories_17__64kb.mp3"
-   ]
-  },
-  {
-   "title": "18 - The Queerest Christmas",
-   "author": "gallaher",
-   "readings": [
-    {
-     "i": "christmas_stories_1207_librivox",
-     "f": "childrensbookofchristmasstories_18__64kb.mp3",
-     "secs": 1041,
-     "kind": "s",
-     "speech": -16.3,
-     "quiet": -58.0,
-     "clean": 41.7,
-     "tp": -2.5,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_short_works_2007_0712_librivox",
-     "f": "queerest_christmas_gallaher_knd_64kb.mp3",
-     "secs": 1100,
-     "kind": "s",
-     "speech": -18.7,
-     "quiet": -60.4,
-     "clean": 41.7,
-     "tp": -0.7,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "christmas_stories_1207_librivox",
-    "childrensbookofchristmasstories_18__64kb.mp3"
-   ]
-  },
-  {
-   "title": "24 - The Philanthropist's Christmas",
-   "author": "linn",
-   "readings": [
-    {
-     "i": "christmas_stories_1207_librivox",
-     "f": "childrensbookofchristmasstories_24__64kb.mp3",
-     "secs": 1142,
-     "kind": "s",
-     "speech": -19.6,
-     "quiet": -62.9,
-     "clean": 43.3,
-     "tp": -5.9,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_short_works_2007_0712_librivox",
-     "f": "philanthropists_christmas_linn_knd_64kb.mp3",
-     "secs": 1242,
-     "kind": "s",
-     "speech": -19.7,
-     "quiet": -60.0,
-     "clean": 40.3,
-     "tp": -0.9,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "christmas_stories_1207_librivox",
-    "childrensbookofchristmasstories_24__64kb.mp3"
-   ]
-  },
-  {
-   "title": "30 - Mr. Bluff's Experiences of Holidays",
-   "author": "bunce",
-   "readings": [
-    {
-     "i": "christmas_stories_1207_librivox",
-     "f": "childrensbookofchristmasstories_30__64kb.mp3",
-     "secs": 1023,
-     "kind": "s",
-     "speech": -16.6,
-     "quiet": -62.5,
-     "clean": 45.9,
-     "tp": -2.6,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmas_short_works_2007_0712_librivox",
-     "f": "mr_bluffs_experiences_of_holidays_bunce_knd_64kb.mp3",
-     "secs": 961,
-     "kind": "s",
-     "speech": -18.5,
-     "quiet": -54.9,
-     "clean": 36.4,
-     "tp": -1.2,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "christmas_stories_1207_librivox",
-    "childrensbookofchristmasstories_30__64kb.mp3"
-   ]
-  },
-  {
-   "title": "06 - The Bartlett's Thanksgiving Day (1914)",
-   "author": "montgomery",
-   "readings": [
-    {
-     "i": "christmas_with_lucy_maud_montgomery_1909_librivox",
-     "f": "christmaswithlucymaud_06_montgomery_64kb.mp3",
-     "secs": 798,
-     "kind": "s",
-     "speech": -21.7,
-     "quiet": -51.7,
-     "clean": 30.0,
-     "tp": -6.4,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "a_christmas_miscellany_1909_librivox",
-     "f": "2019christmasmiscellany_01_various_64kb.mp3",
-     "secs": 819,
-     "kind": "s",
-     "speech": -21.2,
-     "quiet": -51.2,
-     "clean": 30.0,
-     "tp": -5.6,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "christmas_with_lucy_maud_montgomery_1909_librivox",
-    "christmaswithlucymaud_06_montgomery_64kb.mp3"
-   ]
-  },
-  {
-   "title": "14 - Cradle Hymn",
+   "title": "Cradle Hymn",
    "author": "luther",
    "readings": [
     {
@@ -2682,40 +2836,6 @@
    "keep": [
     "christmas_short_works_2007_0712_librivox",
     "christmas_at_sea_stevenson_add_64kb.mp3"
-   ]
-  },
-  {
-   "title": "01 - William's Truthful Christmas (from Still William 1925)",
-   "author": "crompton",
-   "readings": [
-    {
-     "i": "christmas_miscellany_2022_2209_librivox",
-     "f": "christmasmiscellany2022_01_various_64kb.mp3",
-     "secs": 2020,
-     "kind": "s",
-     "speech": -21.7,
-     "quiet": -47.4,
-     "clean": 25.7,
-     "tp": -7.5,
-     "flat": 0.0,
-     "clipped": false
-    },
-    {
-     "i": "christmasshortworks2025_2512_librivox",
-     "f": "christmas2025_williamstruthfulchristmas_jb_64kb.mp3",
-     "secs": 1891,
-     "kind": "s",
-     "speech": -21.8,
-     "quiet": -59.6,
-     "clean": 37.7,
-     "tp": -4.5,
-     "flat": 0.0,
-     "clipped": false
-    }
-   ],
-   "keep": [
-    "christmasshortworks2025_2512_librivox",
-    "christmas2025_williamstruthfulchristmas_jb_64kb.mp3"
    ]
   }
  ]
