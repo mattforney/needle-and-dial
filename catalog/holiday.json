@@ -563,14 +563,6 @@
     ]
    },
    {
-    "i": "giftofmagi",
-    "n": "The Gift of the Magi",
-    "a": "O. Henry",
-    "e": [
-     "gift_of_the_magi_henry_blb_64kb.mp3|802|The Gift of the Magi|"
-    ]
-   },
-   {
     "i": "oldchristmas",
     "n": "Old Christmas, by Washington Irving",
     "a": "Washington Irving",
@@ -1011,21 +1003,6 @@
     "n": "To The Next Christmas",
     "e": [
      "nextchristmas_crosland_al_64kb.mp3|203|To The Next Christmas - Read by AL|"
-    ]
-   },
-   {
-    "i": "nightbeforechristmas_librivox",
-    "n": "'Twas the Night Before Christmas, by Clement C. Moore",
-    "e": [
-     "night_before_christmas_moore_ac_64kb.mp3|249|'Twas the Night Before Christmas|",
-     "night_before_christmas_moore_blb_64kb.mp3|235|'Twas the Night Before Christmas|",
-     "night_before_christmas_moore_cmg_64kb.mp3|177|'Twas the Night Before Christmas|",
-     "night_before_christmas_moore_geb_64kb.mp3|226|'Twas the Night Before Christmas|",
-     "night_before_christmas_moore_ks_64kb.mp3|221|'Twas the Night Before Christmas|",
-     "night_before_christmas_moore_py_64kb.mp3|230|'Twas the Night Before Christmas|",
-     "night_before_christmas_moore_s_64kb.mp3|211|'Twas the Night Before Christmas|",
-     "night_before_christmas_moore_sl_64kb.mp3|199|'Twas the Night Before Christmas|",
-     "night_before_christmas_moore_sr_64kb.mp3|196|'Twas the Night Before Christmas|"
     ]
    },
    {
