@@ -12,6 +12,8 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
             their series (5 Dec 2026), to measure ahead of the weeks that play them
   storytime Story Hour's whole library (catalog/storytime.json), not only a week's crate: every story, every reading
             of one until the measuring has chosen (5 Dec 2026), with the voice and floor that choose (vo)
+  more      every copy of the series Matt asked for more of (research/library/more.json): those on the air and those in
+            the uploads named, with the voice and floor that choose one of each episode (vo)
 
 Each library's list was made a different way in each of four copies of the measuring workflow; this is the one place.
 """
@@ -23,7 +25,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
-LIBRARIES = ('catalog', 'numbers', 'jukebox', 'holiday', 'otr', 'storytime')
+LIBRARIES = ('catalog', 'numbers', 'jukebox', 'holiday', 'otr', 'storytime', 'more')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 
 
@@ -59,6 +61,17 @@ def write(library):
         files = [{'pool': 'stories', 'id': s['i'], 'f': p[0], 'd': int(p[1]), 't': p[2], 'vo': 1} for s in lib['s'] for p in (e.split('|') for e in s['e'])]
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': 'storytime', 'seed': 0, 'pools': {'stories': {'files': len(files)}}, 'files': files}, f)
+    elif library == 'more':
+        import gzip
+        more = {k: v for k, v in json.load(open(os.path.join(ROOT, 'research', 'library', 'more.json'), encoding='utf-8')).items() if k != 'note'}
+        sf = json.load(gzip.open(os.path.join(ROOT, 'research', 'library', 'rocketsf.json.gz'), 'rt', encoding='utf-8'))['items']
+        files = []
+        for key, series in more.items():
+            lib = json.load(open(os.path.join(ROOT, 'catalog', f'{key}.json'), encoding='utf-8'))
+            files += [{'pool': key, 'id': s['i'], 'f': p[0], 'd': int(p[1]), 't': p[2], 'vo': 1} for s in lib['s'] if s['n'] in series for p in (e.split('|') for e in s['e'])]
+            files += [{'pool': key, 'id': i, 'f': e[0], 'd': int(e[1]), 't': e[2], 'vo': 1} for ids in series.values() for i in ids for e in (sf.get(i) or {}).get('episodes', [])]
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump({'made': 'more', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in more}, 'files': files}, f)
     else:
         sys.exit(f'measure_list.py: no library {library!r}; one of {", ".join(LIBRARIES)}')
     n = len(json.load(open(OUT, encoding='utf-8'))['files'])
