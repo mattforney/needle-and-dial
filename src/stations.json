@@ -22,6 +22,11 @@
      "from": "2026-12-07",
      "note": "From this Monday the legal ID is read over a program of music that runs through the top of the hour, at :00, on a station marked softId (the Taper's Section's concerts, Nocturne's longest works), instead of stopping it in a break between its tracks (the soft legal ID, Matt's idea and call, 30 Nov 2026; src/engine.js softWeek). Such programs end sooner by the IDs they no longer stop for, so weeks from it schedule differently, the same for every listener. Change it only to a Monday that hasn't begun, or the week on the air changes under its listeners."
    },
+   "spacing": {
+     "from": "2026-12-07",
+     "hours": 12,
+     "note": "From this Monday a program doesn't start again within this many hours of its last start on its station, where the station has another to play instead, across the week boundary too (src/engine.js spaceWeek and spacingBefore; Matt's call, 4 Dec 2026). The libraries are small for now (37 works on Nocturne, 55 stories, about 48 episodes a station), so without it one could come back within the hour. Change it only to a Monday that hasn't begun."
+   },
    "crate": {
      "hours": 180,
      "note": "6925's shows a week (tools/ndlib.py numbers_crate): its library far outlasts a week, so each week takes the next 180 hours of it, in an order fixed by the library alone. A week's worth, with room to spare."

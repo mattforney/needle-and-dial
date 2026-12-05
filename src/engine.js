@@ -34,6 +34,8 @@ const ia = (id, file) => 'https://archive.org/download/' + encodeURIComponent(id
 const details = (id) => 'https://archive.org/details/' + encodeURIComponent(id);
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+// A program's key, from its first recording: short, for the spacing's record of what played (spacingBefore).
+const progKey = (it) => hash(it.id + '/' + it.f).toString(36);
 function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 // A record in parts (each part's catalog line ends with its place in the set: "1/2", "2/2"; one set to an
 // Archive item) goes into a rotation as one record, its parts in `set`, which plays them back to back, in
@@ -157,6 +159,12 @@ function endOf(B, items, pb = ID, soft = false) { let t = B + pb - (items[0].lea
 // or 0, to hear it before then, or the old way after).
 const SOFT_DAY = Date.parse(TABLE.schedule.softId.from + 'T00:00:00Z') / 1000 / DAY;
 const softWeek = (k) => EPOCH_DAY + 7 * k >= SOFT_DAY;
+// Spacing (Matt's call, 4 Dec 2026): from the Monday TABLE.schedule.spacing.from, a program doesn't start again
+// within SPACE (12 hours) of its last start on its station, where the station has another to play instead
+// (buildStation's pick, programStream's rounds). The libraries are small for now, and without it a work on Nocturne
+// could come back within the hour.
+const SPACE_DAY = Date.parse(TABLE.schedule.spacing.from + 'T00:00:00Z') / 1000 / DAY, SPACE = TABLE.schedule.spacing.hours * HOUR;
+const spaceWeek = (k) => EPOCH_DAY + 7 * k >= SPACE_DAY;
 const SEGUE = />\s*$/; // a live track that runs straight into the next
 const HUM = 150; // Hz: the hum filter's cutoff, for raw control-room recordings (Mission Control's tapes carry 60 Hz mains hum)
 // Station breaks are read in the station's own recorded voice (audio/announcements): a legal ID at each
@@ -322,20 +330,44 @@ const nameOf = (S) => (S.name === S.call ? S.tag : S.name);
 // 6925's shows (pool); the old-time radio stations always have theirs.
 const onAir = (S, P) => (S.type === 'feed' ? (P.tapes || []).length : S.songs ? (P[S.songs] || []).length : S.pool ? (P[S.pool] || []).length : 1) > 0;
 
-function programStream(S, P, r) {
+// spaced (spaceWeek): each new round of a station's programs starts with half of them that weren't among the last
+// round's final half, so none comes back sooner than half a round on (an old-time radio series' episodes, within
+// their series); buildStation's pick then holds them apart in time.
+function programStream(S, P, r, spaced, recent = []) {
   let q = [];
-  if (S.key === 'tapers') return () => { if (!q.length) q = shuffle(P.shows, r); return q.shift(); };
-  if (S.key === 'nocturne') return () => { if (!q.length) q = shuffle(P.works, r); return q.shift(); };
-  if (S.key === 'storytime') return () => { if (!q.length) q = shuffle(P.stories, r); return { items: [q.shift()], meta: null }; };
-  if (S.key === 'numbers') return () => { if (!q.length) q = shuffle(P.pirates, r); return { items: [q.shift()], meta: null }; };
+  const drawn = [], take = () => { const x = q.shift(); drawn.push(x); return x; };
+  if (recent.length) { // the week before's last programs (buildStation's before), as if drawn just now, oldest first
+    const all = S.key === 'tapers' ? P.shows : S.key === 'nocturne' ? P.works : S.key === 'storytime' ? P.stories : S.key === 'numbers' ? P.pirates : (P[S.key] || []).flatMap((x) => x.eps);
+    const by = new Map(all.map((x) => [progKey(x.items ? x.items[0] : x), x]));
+    for (const k of recent) if (by.has(k)) drawn.push(by.get(k));
+  }
+  const round = (all) => {
+    const fresh = shuffle(all, r);
+    if (!spaced) return fresh;
+    const half = Math.floor(all.length / 2), recent = new Set(drawn.slice(-half)), head = new Set(fresh.filter((x) => !recent.has(x)).slice(0, half));
+    return [...head, ...fresh.filter((x) => !head.has(x))];
+  };
+  if (S.key === 'tapers') return () => { if (!q.length) q = round(P.shows); return take(); };
+  if (S.key === 'nocturne') return () => { if (!q.length) q = round(P.works); return take(); };
+  if (S.key === 'storytime') return () => { if (!q.length) q = round(P.stories); return { items: [take()], meta: null }; };
+  if (S.key === 'numbers') return () => { if (!q.length) q = round(P.pirates); return { items: [take()], meta: null }; };
   const series = P[S.key]; let last = -1;
-  const refill = () => { const qs = series.map(s => s.serial ? s.eps.slice() : shuffle(s.eps, r)); const out = []; while (qs.some(x => x.length)) { const order = shuffle(qs.map((x, i) => i).filter(i => qs[i].length), r); if (order.length > 1 && order[0] === last) order.push(order.shift()); for (const i of order) { out.push(qs[i].shift()); last = i; } } return out; };
-  return () => { if (!q.length) q = refill(); return { items: [q.shift()], meta: null }; };
+  // A series' episodes for the next round: a serial's in order; another's shuffled, spaced as a station's rounds are.
+  const order = (s) => {
+    if (s.serial) return s.eps.slice();
+    const fresh = shuffle(s.eps, r);
+    if (!spaced) return fresh;
+    const half = Math.floor(s.eps.length / 2), mine = new Set(s.eps), recent = new Set(drawn.filter((x) => mine.has(x)).slice(-half)), head = new Set(fresh.filter((x) => !recent.has(x)).slice(0, half));
+    return [...head, ...fresh.filter((x) => !head.has(x))];
+  };
+  const refill = () => { const qs = series.map(order); const out = []; while (qs.some(x => x.length)) { const order = shuffle(qs.map((x, i) => i).filter(i => qs[i].length), r); if (order.length > 1 && order[0] === last) order.push(order.shift()); for (const i of order) { out.push(qs[i].shift()); last = i; } } return out; };
+  return () => { if (!q.length) q = refill(); return { items: [take()], meta: null }; };
 }
 
 // soft: whether a program running through the top of the hour has its legal ID read over it, on a station marked
-// softId (softWeek); true or false whatever the week's date, or left out for the week's own.
-function buildStation(S, week, P, soft) {
+// softId (softWeek); true or false whatever the week's date, or left out for the week's own. before: what the station
+// started late in the week before (spacingBefore), which the spacing keeps from coming back too soon after the boundary.
+function buildStation(S, week, P, soft, before) {
   if (S.type === 'feed') return buildFeed(S, week, P);
   const L = weekLen(week); // 168 hours, or 167 or 169 in a week the clocks change
   soft = !!S.softId && (soft == null ? softWeek(week) : !!soft);
@@ -408,7 +440,11 @@ function buildStation(S, week, P, soft) {
     return segs;
   }
   const pools = S.fill.map(([name, max]) => poolOf(name, max, 48));
-  const next = programStream(S, P, r), who = (b) => b.pg.items[0].a, waiting = [];
+  // A program doesn't start again within GAP of its last start where another can (spaceWeek); aired: when each last
+  // started, by its first recording, the week before's last ones too (before).
+  const spaced = spaceWeek(week), GAP = spaced ? SPACE : 0, keyOf = (b) => progKey(b.pg.items[0]);
+  const aired = new Map(spaced && before ? before.map(([k, ago]) => [k, -ago]) : []);
+  const next = programStream(S, P, r, spaced, spaced && before ? before.map(([k]) => k) : []), who = (b) => b.pg.items[0].a, waiting = [];
   const hq = holTargets(S, week, P).map((h) => (h.pg ? h : { at: h.at, end: h.end, pg: { items: [h.item], meta: null }, exact: h.exact }));
   // From noon on Christmas Eve to the end of Christmas Day the fills between programs are Christmas ones where the
   // station has them (78s, poems).
@@ -421,15 +457,18 @@ function buildStation(S, week, P, soft) {
     while (waiting.length < 6) { const pg = next(); waiting.push({ pg, d: pg.items.reduce((a, x) => a + x.d, 0) - (pg.items[0].lead || 0), passed: 0 }); } // d: the program, from its first sound
     // Of the next six programs, the one that can start soonest. Each series stays in order, the same
     // one doesn't run back to back unless that saves ten minutes of filler (a serial's next chapter
-    // may), and every time a program is passed over it gains two minutes on the others.
-    let pick = -1, best = Infinity;
+    // may), and every time a program is passed over it gains two minutes on the others. One that
+    // started within GAP waits, unless all of them did: then the one that started longest ago.
+    let pick = -1, best = Infinity, stale = -1, ago = -1;
     waiting.forEach((b, i) => {
       if (waiting.findIndex((x) => who(x) === who(b)) !== i) return;
       const pb = breakFor(S, b.d, PB), B = startFor(S, b, t, least, pb, soft);
       if (B + pb + b.d + ID * (Math.ceil((b.d + pb) / HOUR) + 1) > L) return;
       const cost = B - t + (who(b) === last && !b.pg.items[0].sr ? 600 : 0) - 120 * b.passed;
-      if (cost < best) { best = cost; pick = i; }
+      const since = aired.has(keyOf(b)) ? B - aired.get(keyOf(b)) : Infinity;
+      if (since >= GAP) { if (cost < best) { best = cost; pick = i; } } else if (since > ago) { ago = since; stale = i; }
     });
+    if (pick < 0) pick = stale;
     // A holiday program that's due goes next instead, once the regular pick would start within 15 minutes of its time
     // or end 15 after; and one with an exact time (a concert timed to midnight, the first part of a story read in
     // parts) goes in at that time to the minute whenever the next would run into it, fills taking the air until then.
@@ -459,8 +498,12 @@ function buildStation(S, week, P, soft) {
     }
     if (!b) { b = waiting.splice(pick, 1)[0]; waiting.forEach((x) => x.passed++); }
     const pb = breakFor(S, b.d, PB), B = b.at != null ? Math.max(Math.ceil(t), b.at - pb) : startFor(S, b, t, least, pb, soft);
-    const pl = fillsAt(t);
-    packTo(B, S.mix && pl.length > 1 && r() < S.mix ? [pl[1], pl[0], ...pl.slice(2)] : pl); // mix: the share of gaps that open with the second pool
+    aired.set(keyOf(b), B);
+    const pl = fillsAt(t), mixed = S.mix && pl.length > 1 && r() < S.mix ? [pl[1], pl[0], ...pl.slice(2)] : pl; // mix: the share of gaps that open with the second pool
+    // Filler that runs through a top of the hour stops for the legal ID on it, as the week's last hours do (the
+    // spacing can put the next program past the next :00).
+    if (!S.free && B > t) { if (t > 0 && t % HOUR === 0 && !(segs.length && segs[segs.length - 1].k === 'id')) brk('id', ID); for (let top = (Math.floor(t / HOUR) + 1) * HOUR; top < B; top += HOUR) { packTo(top, mixed); brk('id', ID); } }
+    packTo(B, mixed);
     brk(B % HOUR ? 'imaging' : 'id', pb - (b.pg.items[0].lead || 0));
     // Through each top of the hour, the legal ID goes into the nearest natural break: between two
     // items, but not where one track runs straight into the next (a '>' after its title).
@@ -714,15 +757,41 @@ const withBreak = (P, brk) => (brk ? Object.defineProperty(P, 'brk', { value: br
 // The page carries this week's snapshot whole; later ones list only the stations, and the items' levels, that change.
 function loadSnapshots(raw) {
   let prev = {}, prevLv = {}, prevGap = 0, prevBrk = 0;
-  return raw.map(s => {
+  // before (spacingBefore), on the page's first week: what each program station started late in the week before
+  // each week, by Monday; the scheduler takes it from here (schedulerFor).
+  const before = {};
+  for (const s of raw) for (const [d, v] of Object.entries(s.before || {})) before[weekOf(d)] = v;
+  const out = raw.map(s => {
     const cat = s.partial ? Object.assign({}, prev, s.catalog) : s.catalog, lv = s.partial ? Object.assign({}, prevLv, s.levels) : (s.levels || {});
     const gap = s.gap != null ? s.gap : s.partial ? prevGap : 0, brk = s.brk != null ? s.brk : s.partial ? prevBrk : 0;
     prev = cat; prevLv = lv; prevGap = gap; prevBrk = brk;
     const jb = cat.jukebox && cat.jukebox.src ? { src: cat.jukebox.src, y: cat.jukebox.y, n: cat.jukebox.n || 0 } : null; // fetched after the page loads
     return { from: s.from, week: weekOf(s.from), gap, brk, exclude: s.exclude || [], juke: jb, P: withBreak(excludeFiles(applyGap(applyLevels(parseCatalog(cat), lv), gap), s.exclude), brk) };
   }).sort((a, b) => a.week - b.week);
+  out.before = before;
+  return out;
 }
-const schedulerFor = (snaps, opt) => makeScheduler((w) => snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P), opt);
+const schedulerFor = (snaps, opt) => makeScheduler((w) => snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P), Object.assign({ before: snaps.before }, opt));
+// Spacing across the week boundary: for weeks from spacing's first to `upto`, what each program station started in the
+// last SPACE of the week before (its key, progKey, and how many seconds before the week's start), from that
+// week as built with its own, back to the week before spacing's first. snaps: loadSnapshots of every week from then.
+// tools/build.py writes it on the page's first week, where loadSnapshots finds it; each week's schedule is then the
+// same whichever page builds it.
+function spacingBefore(snaps, upto) {
+  const Pfor = (w) => snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P), first = weekOf(TABLE.schedule.spacing.from), out = {};
+  for (const S of STATIONS) {
+    if (S.type !== 'prog') continue;
+    let prev;
+    for (let w = first - 1; w < upto; w++) {
+      const P = Pfor(w), L = weekLen(w);
+      if (!onAir(S, P)) { prev = undefined; continue; }
+      const segs = buildStation(S, w, P, undefined, prev);
+      prev = segs.filter((g) => g.k === 'prog' && g.pi === 0 && g.s >= L - SPACE).map((g) => [progKey(g), Math.round(L - g.s)]);
+      (out[w + 1] = out[w + 1] || {})[S.key] = prev;
+    }
+  }
+  return out;
+}
 // Filler for the rest of a slot whose recording can't play (it won't load, or it ends early): the
 // station's own filler, packed like a scheduled gap, without the files in `skip` (URLs), and the same
 // choice for the same seed.
@@ -744,10 +813,10 @@ function fillerFor(S, P, secs, seed, skip) {
   return out;
 }
 // P is one parsed catalog, or a function from week number to the catalog that week uses.
-// opt.soft: buildStation's, for every week (the page's ?softid=1 or 0).
+// opt.soft: buildStation's, for every week (the page's ?softid=1 or 0); opt.before: spacingBefore's, by week.
 function makeScheduler(P, opt = {}) {
   const cache = new Map(), Pfor = typeof P === 'function' ? P : () => P;
-  const forWeek = (S, week) => { const k = S.key + ':' + week; let s = cache.get(k); if (!s) { s = buildStation(S, week, Pfor(week), opt.soft); cache.set(k, s); if (cache.size > 40) cache.delete(cache.keys().next().value); } return s; };
+  const forWeek = (S, week) => { const k = S.key + ':' + week; let s = cache.get(k); if (!s) { s = buildStation(S, week, Pfor(week), opt.soft, opt.before && opt.before[week] && opt.before[week][S.key]); cache.set(k, s); if (cache.size > 40) cache.delete(cache.keys().next().value); } return s; };
   const at = (S, now) => { const week = weekAt(now), base = weekStart(week), off = now - base; const segs = forWeek(S, week); let lo = 0, hi = segs.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (segs[mid].s <= off) lo = mid; else hi = mid - 1; } return { segs, i: lo, seg: segs[lo], off: off - segs[lo].s, week, base, start: base + segs[lo].s }; };
   const isStart = (S, g) => S.type === 'music' ? (g.k === 'music') : (g.k === 'prog' && !g.pi);
   const upcoming = (S, now, n) => { const out = []; const c = at(S, now); let segs = c.segs, i = c.i + 1, base = c.base, week = c.week, guard = 0; while (out.length < n && guard++ < 60000) { if (i >= segs.length) { week++; base = weekStart(week); segs = forWeek(S, week); i = 0; } const g = segs[i]; if (isStart(S, g)) out.push({ at: base + g.s, seg: g }); i++; } return out; };
@@ -771,5 +840,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
+  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, spaceWeek, SPACE, spacingBefore, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
 }

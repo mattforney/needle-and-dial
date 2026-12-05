@@ -48,6 +48,13 @@ snaps = load_snapshots()
 # clone), the catalog itself stands in, from the first week.
 cur = in_effect(snaps, k)
 page = [cur] + [s for w, s in snaps if w > k and s is not cur] if snaps else [{'from': week_date(0), 'exclude': [], 'catalog': cat}]
+# Spacing across the week boundary (src/engine.js spacingBefore, tools/tails.js): what each program station started
+# late in the week before this week and the next two, worked out from the committed snapshots, goes on the page's
+# first week, so a program from late on a Sunday isn't played again early the Monday after. Each week's schedule is
+# then the same whichever build carries it.
+if snaps:
+    tails = subprocess.run(['node', str(ROOT / 'tools' / 'tails.js'), str(k), str(k + 2)], capture_output=True, text=True, check=True)
+    page[0] = dict(page[0], before=json.loads(tails.stdout))
 
 
 def build_id():
