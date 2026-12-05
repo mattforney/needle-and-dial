@@ -357,9 +357,22 @@
 "Planet_Man_50-xx-xx_ep77_Death_Coming_Closer.mp3|701|Death Coming Closer|",
 "Planet_Man_50-xx-xx_ep78_End_of_Adventure.mp3|702|End of Adventure|"]},
 {"i":"OTRR_2000_Plus_Singles","n":"2000 Plus","e":[
-"subtest/Phil Harris 47-01-19 (017) Interior Decorator.mp3|1787|Interior Decorator|1947-01-19",
 "2000 Plus 1950-xx-xx (xx) The Flying Saucers.mp3|1751|The Flying Saucers|1950",
-"2000 Plus 1950-04-26 (07) When the Machines Went Mad.mp3|1306|When the Machines Went Mad|1950-04-26",
 "2000 Plus 1950-06-28 (16) Space Wreck.mp3|1751|Space Wreck|1950-06-28",
-"2000 Plus 1951-xx-xx (xx) The Temple of the Pharaohs.mp3|1765|The Temple of the Pharaohs|1951"]}
+"2000 Plus 1951-xx-xx (xx) The Temple of the Pharaohs.mp3|1765|The Temple of the Pharaohs|1951"]},
+{"i":"otr_2000Plus","n":"2000 Plus","e":[
+"2000Plus-1950-TheRobotKiller.mp3|1662|The Robot Killer|1950",
+"1950-03-29_000329m32s-2000Plus-MenFromMars.mp3|1772|The Men From Mars|1950-03-29",
+"1950-05-03_0008-29m23s-2000Plus-WhenWorldsMet.mp3|1771|When Worlds Met|1950-05-03",
+"1950-05-17_0010-29m28s-2000Plus-TheInsect.mp3|1776|The Insect|1950-05-17",
+"1950-06-07_0013-30m37s-2000Plus-TheOtherMan.mp3|1836|The Other Man|1950-06-07",
+"1950-06-21_0015-28m57s-2000Plus-BrooklynBrain.mp3|1744|The Brooklyn Brain|1950-06-21",
+"1950-09-27_0029-30m23s-2000Plus-TheGreenThing.mp3|1833|The Green Thing|1950-09-27",
+"1950-11-08_0035-27m57s-2000Plus-TheGiantWalks.mp3|1686|The Giant Walks|1950-11-08",
+"1951-10-10_xxxx-27m36s-2000Plus-RocketAndTheSkull.mp3|1664|The Rocket And The Skull|1951-10-10",
+"2000PlusxxxxxxAVeteranComesHome.mp3|1690|A Veteran Comes Home|"]},
+{"i":"2000PLUS500426WhenTheMachinesWentMad","n":"2000 Plus","e":[
+"2000 PLUS 50-04-26 When The Machines Went Mad.mp3|1308|When The Machines Went Mad|1950-04-26"]},
+{"i":"2000Plus501115WorldsApart","n":"2000 Plus","e":[
+"2000 Plus 50-11-15 Worlds Apart.mp3|1690|Worlds Apart|1950-11-15"]}
 ]}

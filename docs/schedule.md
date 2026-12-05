@@ -81,6 +81,11 @@ station's full playlist on request.
 - The episodes added on 5 Dec leave out those for a holiday (Christmas, New Year's, Easter, Thanksgiving, Halloween,
   Valentine's, or anything broadcast from 20 to 31 December): the Christmas and New Year's ones are in the Christmas
   programming. The few the stations already played stay on the year round, as Matt asked.
+- A series Matt asked for more of than the OTRR's sets hold (`research/library/more.json`; 2000 Plus on Rocket, 5 Dec)
+  takes other uploads of it in the old-time radio collection too (not copies mirrored from podcasts, which can carry a
+  host's introduction). Of the copies of each episode, on the air or new, it keeps one, the cleanest by the measuring
+  (Matt's call of 5 Dec, as Story Hour's readings are chosen), which measures every copy first (Measure a library,
+  `more`).
 
 
 ## Story Hour

@@ -241,8 +241,13 @@ def episode_title(raw, fname, series):
         t = re.sub(r'\s+(aka|a\.k\.a\.)\s.*$', '', t, flags=re.I)
         t = re.sub(r'\s*\((AFRS|AFRTS)[^)]*\)|\s+(AFRS|AFRTS)\b.*$', '', t)
         t = re.sub(r'^TCOT\b', 'The Case of the', t)
+        words = r'\W*'.join(re.findall(r'[A-Za-z0-9]+', series))
+        if words:  # the series' name glued to a date not known ("2000PlusxxxxxxAVeteranComesHome")
+            t = re.sub(rf'^{words}x{{4,}}', '', t, flags=re.I)
         if ' ' not in t and re.search(r'[a-z][A-Z]', t):
             t = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', t)  # "TheGreenHillsOfEarth"
+            t = re.sub(r'^(A|An)(?=[A-Z][a-z])', r'\1 ', t)  # "AVeteran"
+        t = re.sub(r'^(19[2-6]\d)\s+(?=[A-Za-z])', '', t)  # a year before the title ("1950 The Robot Killer")
         t = re.sub(r'^(.+?),\s*(the|a|an)$', lambda m: m.group(2).capitalize() + ' ' + m.group(1), t.strip(), flags=re.I)  # "Insect, the"
         return re.sub(r'\s+', ' ', t).strip(' -_')
     for t in (tidy(raw), tidy(fname)):
@@ -819,17 +824,18 @@ def best_copies(key, cat, data, meas):
     or else the first. {(set, file): kept} for every copy weighed; one that isn't an episode isn't weighed."""
     out = {}
     for name, ids in more().get(key, {}).items():
-        copies = defaultdict(list)  # copy_key: [(set, file, seconds, on the air)]
+        copies, aired = defaultdict(list), set()  # copy_key: [(set, file, seconds, on the air)]
         for x in cat['s']:
             if x['n'] == name:
                 for e in x['e']:
                     q = (e.split('|') + [''] * 4)
                     if (x['i'], q[0]) not in NOT_THE_SERIES:
                         copies[copy_key(q[2])].append((x['i'], q[0], float(q[1]), True))
+                        aired.add((x['i'], q[0]))
         for i in ids:
             for fname, secs, raw, date in (data.get(i) or {}).get('episodes', []):
                 t = episode_title(raw, fname, name)
-                if t and not otr_eligible(fname, secs, t, date or date_in(raw) or date_in(fname) or '', False):
+                if (i, fname) not in aired and t and not otr_eligible(fname, secs, t, date or date_in(raw) or date_in(fname) or '', False):
                     copies[copy_key(t)].append((i, fname, secs, False))
         for cs in copies.values():
             q = [cleanness([meas.get((c[0], c[1]))], [c[2]]) for c in cs]
@@ -853,7 +859,6 @@ def otr(screen):
         for x in cat['s']:
             ok = [e for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES and keep.get((x['i'], e.split('|')[0]), True)]
             why['another copy, less clean'] += sum(1 for e in x['e'] if keep.get((x['i'], e.split('|')[0])) is False)
-            why['not of its series'] += sum(1 for e in x['e'] if (x['i'], e.split('|')[0]) in NOT_THE_SERIES)
             x['e'] = ok
         cat['s'] = [x for x in cat['s'] if x['e']]
         by = {s['i']: s for s in cat['s']}
@@ -881,6 +886,9 @@ def otr(screen):
                     continue
                 if keep.get((sid, fname)) is False:
                     why['another copy, less clean'] += 1
+                    continue
+                if (sid, fname) in NOT_THE_SERIES:
+                    why['not of its series'] += 1
                     continue
                 t = TITLES.get((sid, episode_title(raw, fname, name)), episode_title(raw, fname, name))
                 d = date or date_in(raw) or date_in(fname) or ''
