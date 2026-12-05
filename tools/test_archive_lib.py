@@ -113,7 +113,7 @@ check(seen[0][0] == 'https://archive.org/metadata/a%20b/c', 'an identifier quote
 
 # The stations' scripts go through it, each with its own user agent; 6925's and the Jukebox's scrub every answer
 ADDRESS = 'someone' + '@' + 'example.com'
-for script, scrubbed in [('research/numbers/survey.py', True), ('research/jukebox/survey.py', True), ('research/mission/survey.py', True),
+for script, scrubbed in [('research/numbers/survey.py', True), ('research/jukebox/survey.py', True), ('research/mission/survey.py', True), ('research/library/survey.py', True),
                          ('research/christmas/survey.py', False), ('research/christmas/details.py', False)]:
     here = ROOT / os.path.dirname(script)
     sys.path.insert(0, str(here))
