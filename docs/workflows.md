@@ -19,7 +19,8 @@ The one-off jobs start only by hand: Actions, the workflow, then Run workflow, c
 to. They are each station's survey and details, the measuring (one workflow for every library, Measure a library:
 audit M4), the voices, the jingle beds, the browser self-test, the call-sign check between its monthly runs, and
 Compare readings (`compare-readings.yml`), which measures the Christmas programming's stories and poems read more
-than once and names the cleanest reading of each to keep (`research/christmas/readings.py`). A
+than once and names the cleanest reading of each to keep (`research/christmas/readings.py`); like the licences'
+workflow, it also runs on a branch that changes its script. A
 push to a branch named after one no longer starts it, so a stale branch can't set off a whole measuring run (audit
 O4).
 
