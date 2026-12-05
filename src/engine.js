@@ -135,6 +135,9 @@ const breakFor = (S, d, pb) => (pb > ID && !S.clock && !S.longForm && stepFor(d,
 // such mark from which it ends before the top of the hour.
 function canStart(S, d, B, pb = ID) {
   if (S.longForm) return B % (2 * QH) === 0; // concerts: on the hour or half hour, through the hour if need be
+  // Story Hour's story in parts that runs over the hour: on the hour, its legal ID the break before it, and the next in
+  // the break between two parts nearest the next top of the hour (buildStation)
+  if (S.key === 'storytime' && d > HOUR - pb) return B % HOUR === 0;
   if (S.free) return B % (S.clock * 60) === 0; // a pirate keeps no clock: any five-minute mark, through the hour if need be
   if (!S.clock) return B % QH === 0 && B % stepFor(d, pb) === 0;
   return B % (S.clock * 60) === 0 && (d > HOUR - pb || B + pb + d <= (Math.floor(B / HOUR) + 1) * HOUR);
@@ -220,7 +223,7 @@ function parseCatalog(C) {
   P.ads = C.ads.e.map(e => { const [f, d] = sp(e); return { k: 'ad', id: C.ads.i, f, d: +d, t: adName(f) }; });
   // A record in parts ends its line with its place in the set ("1/2", "2/2"): see joinParts.
   P.g78 = C.gramophone.e.map(e => { const [id, f, d, y, t, a, pt] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number) } : {}); });
-  // An old-time radio station's week from a crate ('o', tools/ndlib.py otr_crate, from the week of 14 Dec 2026): each
+  // An old-time radio station's week from a crate ('o', tools/ndlib.py otr_crate, from the week of 7 Dec 2026): each
   // series' episodes as the crate gives them, the next in air-date order, and played in that order. A series in several
   // Archive sets (the Jack Benny Program, a set a season) comes as runs of each set's episodes, in that order, and plays
   // as one series. Each series carries the mark ('crate'), so holding out a file (excludeFiles) keeps it.
@@ -235,7 +238,20 @@ function parseCatalog(C) {
     }
     P[key] = out;
   }
-  P.stories = C.storytime.s.flatMap(s => s.e.map(e => { const [f, d, t, a] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a, x: 'LibriVox' }; }));
+  // Story Hour's stories, each a program: a story, or a story read in parts (its files marked n/of after the writer,
+  // research/library/build.py), its parts in order, back to back, and none of it if a part is held out ('whole').
+  // From a crate ('o', tools/ndlib.py story_crate, from the week of 7 Dec 2026) they play in the crate's order, each
+  // story marked ('crate') so holding out a file keeps it.
+  P.stories = [];
+  for (const s of C.storytime.s) {
+    let open = null; // a story in parts still taking its parts
+    for (const e of s.e) {
+      const [f, d, t, a, pt] = sp(e), [n, of] = pt ? pt.split('/').map(Number) : [1, 1], it = { k: 'prog', id: s.i, f, d: +d, t, a, x: 'LibriVox' };
+      if (open && n === open.items.length + 1 && of === open.whole) open.items.push(it);
+      else P.stories.push((open = Object.assign({ items: [it], meta: null }, of > 1 ? { whole: of } : {}, C.storytime.o != null ? { crate: 1 } : {})));
+      if (!open.whole || open.items.length === open.whole) open = null;
+    }
+  }
   P.poems = C.storytime.p.flatMap(s => s.e.map(e => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a }; }));
   P.shows = C.tapers.s.map(s => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length }; }) }));
   P.vault = P.shows.flatMap(s => s.items.filter(t => t.d >= 150 && t.d <= 660 && !NO_FILL.test(t.t)).map(t => Object.assign({}, t, { k: 'music', vault: true })));
@@ -388,7 +404,7 @@ function programStream(S, P, r, spaced, recent = []) {
   };
   if (S.key === 'tapers') return () => { if (!q.length) q = round(P.shows); return take(); };
   if (S.key === 'nocturne') return () => { if (!q.length) q = round(P.works); return take(); };
-  if (S.key === 'storytime') return () => { if (!q.length) q = round(P.stories); return { items: [take()], meta: null }; };
+  if (S.key === 'storytime') return () => { if (!q.length) q = P.stories.length && P.stories[0].crate ? P.stories.slice() : round(P.stories); return take(); };
   if (S.key === 'numbers') return () => { if (!q.length) q = round(P.pirates); return { items: [take()], meta: null }; };
   const series = P[S.key]; let last = -1;
   // A series' episodes for the next round: a serial's in order; another's shuffled, spaced as a station's rounds are.
@@ -769,7 +785,7 @@ const weekOf = (ymd) => (Date.parse(ymd + 'T00:00:00Z') / 1000 / DAY - EPOCH_DAY
 function excludeFiles(P, ex) {
   if (!ex || !ex.length) return P;
   const out = new Set(ex), keep = (x) => !(x && typeof x.id === 'string' && typeof x.f === 'string' && out.has(x.id + '/' + x.f));
-  for (const k of Object.keys(P)) P[k] = P[k].filter(keep).map(o => { for (const c of ['eps', 'items']) if (Array.isArray(o[c])) o = Object.assign({}, o, { [c]: o[c].filter(keep) }); return o; }).filter(o => !(Array.isArray(o.eps) && !o.eps.length) && !(Array.isArray(o.items) && !o.items.length));
+  for (const k of Object.keys(P)) P[k] = P[k].filter(keep).map(o => { for (const c of ['eps', 'items']) if (Array.isArray(o[c])) o = Object.assign({}, o, { [c]: o[c].filter(keep) }); return o; }).filter(o => !(Array.isArray(o.eps) && !o.eps.length) && !(Array.isArray(o.items) && (!o.items.length || o.items.length < (o.whole || 0))));
   return P;
 }
 // Per-file levels a snapshot carries (catalog/levels.json, from tools/levels.js), by Archive item:
@@ -851,11 +867,19 @@ function spacingBefore(snaps, upto) {
 // station whose week came from a crate, each series' next episode: after the last of its crate episodes the week
 // played ['after', item/file, air date], or, where it played none, at the first of them ['at', ...]. A Christmas or
 // New Year's program (hk) isn't the crate's, whatever it plays.
+//
+// And Story Hour's, where its week came from a crate: the crate's stories in order (each by its first file) and those
+// the week played, so the next week's crate starts with those it didn't play (tools/ndlib.py story_crate).
 function crateLeftOff(snaps, w) {
   const P = snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P), out = {};
-  const todo = OTR.filter((key) => P[key] && P[key].length && P[key][0].crate);
-  if (!todo.length) return out;
+  const todo = OTR.filter((key) => P[key] && P[key].length && P[key][0].crate), stories = P.stories && P.stories.length && P.stories[0].crate;
+  if (!todo.length && !stories) return out;
   const sch = schedulerFor(snaps, { before: spacingBefore(snaps, w) });
+  if (stories) {
+    const crate = P.stories.map((x) => x.items[0].id + '/' + x.items[0].f), mine = new Set(crate), aired = new Set();
+    for (const g of sch.forWeek(STATIONS.find((x) => x.key === 'storytime'), w)) if (g.k === 'prog' && g.pi === 0 && !g.hk && mine.has(g.id + '/' + g.f)) aired.add(g.id + '/' + g.f);
+    out.storytime = { crate, aired: crate.filter((x) => aired.has(x)) };
+  }
   for (const key of todo) {
     const of = new Map(), left = {};
     for (const s of P[key]) {

@@ -42,8 +42,8 @@ station's full playlist on request.
   interval signal covers the rest. (6925's gaps are its own: below.)
 - **Spacing**: from the week of 7 December, a program doesn't start again within 12 hours of its last start on its
   station, where the station has another it could start instead (`schedule.spacing` in `src/stations.json`). Some
-  libraries are small (55 stories on Story Hour, all of Rocket's 143 hours a week), and without it a work could come
-  back within the hour.
+  libraries are small (37 works on Nocturne, all of Rocket's 143 hours a week), and without it a work could come back
+  within the hour.
   - Each new round of a station's programs, or of a series' episodes, starts with half that weren't among the last
     round's final half.
   - It holds across the week boundary: the page's first week carries what each station started in the last 12 hours
@@ -82,9 +82,34 @@ station's full playlist on request.
   Valentine's, or anything broadcast from 20 to 31 December): the Christmas and New Year's ones are in the Christmas
   programming. The few the stations already played stay on the year round, as Matt asked.
 
+
+## Story Hour
+
+- Story Hour reads every story of the LibriVox collections the survey found in each of its categories (Matt's picks,
+  5 Dec 2026): general, science fiction, ghost and horror, children's, mystery and the rest, some 2,000 hours where
+  it had 55 stories. Christmas's are in the Christmas programming. A file is a story of 5 to 55 minutes; a story read
+  in parts (one file a part, "Part 1", "Part 2" in their titles) plays as one program, its parts back to back, and
+  none of it if a part is missing or held. One that runs over the hour starts on the hour, its legal ID the break
+  before it, and stops for the next between the two parts nearest the top of the hour. No word list screens it (Matt's
+  call, 5 Dec); a writer of caricature dialect is held until Matt has heard one of his stories (Irvin S. Cobb's and
+  Octavus Roy Cohen's he has).
+- Where LibriVox has more than one reading of a story, Story Hour keeps one, the cleanest (Matt's call, 5 Dec): the
+  measuring keeps each file's voice (the 95th percentile of its 100-millisecond levels) and floor (the 10th, the quiet
+  between phrases), and the reading whose voice stands highest above its floor wins, 6 dB down for one that clips (a
+  true peak of 0 dBFS). `python3 research/library/build.py storytime` builds the library from the survey and the
+  measurements.
+- Each week's snapshot takes a crate of it (`story_crate` in `tools/ndlib.py`; `storyCrate` in `src/stations.json`):
+  180 hours of stories in an order fixed by the library alone (a hash of each story's first file, as 6925's shows), so
+  a story added or taken out leaves the others in order. A week plays its crate in that order, a story each time, the
+  one of the next six that can start soonest, and airs about 140 hours of it; drafting the next week, the engine plays
+  the week before as the page does (`crateLeftOff`, `tools/left_off.js`), and the next crate is the stories that week
+  didn't play, in order, then the next after its last. So no story is skipped and none plays twice before every story
+  has played once: about fourteen weeks a pass. Christmas's stories and the poems play beside the crate.
+
 ## Stations with clocks of their own
 
-- **Story Hour and Nocturne** start a piece on any five-minute mark from which it ends before the hour.
+- **Story Hour and Nocturne** start a piece on any five-minute mark from which it ends before the hour; Story Hour's
+  story in parts that runs over the hour, on the hour.
 - **KTPA's concerts** start on :00 or :30 and, like anything longer than an hour, run through the top of the hour,
   with the legal ID in the break between tracks or movements nearest it.
 - **The soft legal ID**: from the week of 7 December, on KTPA and Nocturne (`softId` on their lines), a program that

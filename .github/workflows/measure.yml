@@ -20,9 +20,9 @@ on:
         description: >-
           catalog: every file the stations play, from catalog/ as it stands; numbers: 6925's whole library; jukebox: the
           Jukebox's whole library; holiday: the Christmas and New Year's programs; otr: the old-time radio stations'
-          whole libraries, not only a week's crate
+          whole libraries, not only a week's crate; storytime: Story Hour's whole library
         type: choice
-        options: [catalog, numbers, jukebox, holiday, otr]
+        options: [catalog, numbers, jukebox, holiday, otr, storytime]
         default: catalog
 
 permissions:

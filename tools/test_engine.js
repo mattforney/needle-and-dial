@@ -409,8 +409,11 @@ const audit = (label, S, segs) => {
         if (whole && items.length !== whole.items.length) bad(`${label}: the program running through it plays ${items.length} of its ${whole.items.length} recordings`);
         if (Math.abs(to - from - run.reduce((x, g) => x + g.d, 0)) > 1e-6) bad(`${label}: the program running through it doesn't run back to back in real time`);
       }
+      // (but for the ID Story Hour stops for between two parts of a story that runs through the hour: it goes in the
+      // break between parts nearest the top of the hour, a voice over a voice being heard as neither, and clockAudit
+      // holds it to that)
       for (const g of segs) {
-        for (const x of [...(g.k === 'id' ? [g.s] : []), ...(g.sid || []).map(([off]) => g.s + off)]) {
+        for (const x of [...(g.k === 'id' && !(S.key === 'storytime' && g.pi === -1) ? [g.s] : []), ...(g.sid || []).map(([off]) => g.s + off)]) {
           const t = Math.round(base + x), m = at(t);
           if (!/:00:00 /.test(m)) bad(`${label}: a legal ID at ${m}, off the clock's top of the hour`);
         }
@@ -771,6 +774,36 @@ for (const S of STATIONS) {
     for (const g of sch.forWeek(STATIONS.find((x) => x.key === key), w)) if (g.k === 'prog' && g.pi === 0 && !g.hk && name.has(g.id + '/' + g.f)) last[name.get(g.id + '/' + g.f)] = g.id + '/' + g.f;
     const wrong = series.filter((x) => { const m = (lo[key] || {})[x.series], want = last[x.series] ? ['after', last[x.series]] : ['at', x.eps[0].id + '/' + x.eps[0].f]; return !m || m[0] !== want[0] || m[1] !== want[1]; });
     if (!lo[key] || Object.keys(lo[key]).length !== series.length || wrong.length) bad(`crateLeftOff: ${key}'s marks for ${wrong.map((x) => x.series).join(', ') || 'its series'} aren't where the week left them`);
+  }
+}
+// Story Hour's crate (tools/ndlib.py story_crate, Matt's picks of 5 Dec): next week's catalog carries a crate of its
+// stories, marked so; the week plays them in the crate's order, each once, a story in parts its parts back to back in
+// order (a legal ID between two, where the top of the hour falls); holding out a part holds out its story. And where
+// the week left off (crateLeftOff): the crate's stories in order, and those the week played.
+{
+  const S = STATIONS.find((x) => x.key === 'storytime'), PS = parseCatalog(CAT);
+  if (CAT.storytime.o == null) bad("Story Hour's crate: next week's storytime isn't a crate ('o')");
+  else {
+    const at = new Map(PS.stories.map((x, i) => [x.items[0].id + '/' + x.items[0].f, i])), segs = build(S, 0, PS), progs = segs.filter((g) => g.k === 'prog' && !g.hk);
+    const firsts = progs.filter((g) => g.pi === 0).map((g) => at.get(g.id + '/' + g.f)), twice = firsts.length - new Set(firsts).size;
+    let behind = 0; // stories passed over: before the furthest one played, not yet played themselves
+    firsts.forEach((i, n) => { const seen = new Set(firsts.slice(0, n + 1)); behind = Math.max(behind, [...Array(Math.max(...firsts.slice(0, n + 1)) + 1).keys()].filter((j) => !seen.has(j)).length); });
+    if (PS.stories.some((x) => !x.crate) || firsts.some((i) => i === undefined) || twice || behind > 5) bad(`Story Hour's crate: the week should play its stories in the crate's order, each once (${twice} twice, ${behind} passed over at most)`);
+    let split = 0;
+    for (const x of PS.stories.filter((y) => y.whole)) {
+      const k = segs.findIndex((g) => g.k === 'prog' && g.id === x.items[0].id && g.f === x.items[0].f);
+      if (k < 0) continue;
+      const run = segs.slice(k).filter((g) => g.k === 'prog').slice(0, x.items.length), between = segs.slice(k, segs.indexOf(run[run.length - 1]) + 1).filter((g) => g.k !== 'prog');
+      if (run.some((g, j) => g.f !== x.items[j].f || g.pi !== j) || between.some((g) => g.k !== 'id')) split++;
+    }
+    if (split) bad(`Story Hour's crate: ${split} stories in parts don't play their parts back to back, in order`);
+    const x = PS.stories.find((y) => y.whole), PH = excludeFiles(parseCatalog(CAT), x ? [x.items[1].id + '/' + x.items[1].f] : []);
+    if (x && build(S, 0, PH).some((g) => g.id === x.items[0].id && x.items.some((it) => it.f === g.f))) bad("Story Hour's crate: a story in parts with a part held out still plays");
+    const w = weekOf('2026-12-14'), snaps = api.loadSnapshots([{ from: '2026-12-14', exclude: [], catalog: CAT }]), lo = api.crateLeftOff(snaps, w).storytime;
+    const played = new Set(schedulerFor(snaps, { before: spacingBefore(snaps, w) }).forWeek(S, w).filter((g) => g.k === 'prog' && g.pi === 0 && !g.hk).map((g) => g.id + '/' + g.f));
+    const crate = snaps[0].P.stories.map((y) => y.items[0].id + '/' + y.items[0].f);
+    if (!lo || JSON.stringify(lo.crate) !== JSON.stringify(crate) || JSON.stringify(lo.aired) !== JSON.stringify(crate.filter((y) => played.has(y)))) bad("crateLeftOff: Story Hour's crate and the stories its week played aren't what the week did");
+    console.log(`Story Hour's crate, next week: ${PS.stories.length} stories (${PS.stories.filter((y) => y.whole).length} in parts), ${new Set(firsts).size} played, ${behind} passed over at most`);
   }
 }
 // Fair airplay (audit A6, 3 Dec): over four weeks with next week's breaks, every music station's items air within a

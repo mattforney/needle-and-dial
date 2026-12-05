@@ -28,6 +28,9 @@ crate of each: 180 hours of a station's episodes, each series' share its next ep
 week before left it ([schedule.md](schedule.md#the-old-time-radio-stations)). Where it left it comes from playing that
 week as the page does (`node tools/left_off.js WEEK`), so next week's crate is drafted from this week's snapshot and
 follows any change made to it. Their files are measured once, all of them (Measure a library, `otr`), so the weekly
-check measures only what's new to them.
+check measures only what's new to them. Story Hour's library is far bigger than a week too: a snapshot takes a crate
+of 180 hours of its stories, those the week before didn't play first, then the next in its order
+([schedule.md](schedule.md#story-hour)), found the same way, and its files are measured once, all of them (Measure a
+library, `storytime`).
 
 Each snapshot also carries the levels (`catalog/levels.json`) for the Archive items it plays, frozen with it, and holds out everything in `catalog/review/held.json`. The levels come from measuring each file once (`tools/loudness_survey.js`, run on GitHub's servers by the weekly Archive check; the 26 Nov survey is in `research/loudness/`), then `node tools/levels.js`, which also lists files worth a listen: peaks far over full scale, a length far from the catalog's, long dead air inside.
