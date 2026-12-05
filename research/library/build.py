@@ -82,8 +82,11 @@ NAMES = {
     'OTRR_Mr_Malone_Singles': 'Murder and Mr. Malone',
     'OTRR_Casebook_Gregory_Hood_Singles': 'The Casebook of Gregory Hood',
 }
-# Titles the files spell wrong.
-TITLES = {('OTRR_Dragnet_Singles', '22 Rifle for Christmas'): '.22 Rifle for Christmas'}
+# Titles the files spell wrong: (set or item, title as made) to the title.
+TITLES = {('OTRR_Dragnet_Singles', '22 Rifle for Christmas'): '.22 Rifle for Christmas',
+          ('OTRR_Dragnet_Singles', 'The Big New Years'): "The Big New Year's",
+          ('OTRR_Romance_Ranchos_Singles', 'Christmas at Misson San Gabriel'): 'Christmas at Mission San Gabriel',
+          ('csw_2019_1912_librivox', 'In Memorium'): 'In Memoriam'}
 CHRISTMAS_BOOKS = ['csw_2019_1912_librivox', 'christmasshortworks2025_2512_librivox']
 TRACK_NO = re.compile(r'^\d{1,3}\s*[-–.]\s*')
 # Not an episode: the candidates' list, less the words a story's title can hold ("The Missing Heir").
@@ -255,6 +258,7 @@ def christmas_readings(screen, picks):
         c, lines, verses = stories[book], [], []
         for fname, secs, title, _author, _album in c['stories']:
             t = TRACK_NO.sub('', title or os.path.splitext(fname)[0]).strip()
+            t = TITLES.get((book, t), t)
             if screen.holds(f'{book}|{fname}', t, c['title']):
                 continue
             line = f'{fname}|{round(secs)}|{t}|'  # the collection's author, as curate.py's: the survey's per-reading authors aren't all right
