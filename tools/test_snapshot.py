@@ -301,6 +301,41 @@ for j in range(6):  # all of the share, then 60 of it, by turns: the sixth week 
     last = got[(60 if j % 2 else per) - 1]
     mark, at = ['after', f"{'AB'[last % 2]}/{'ab'[last % 2]}{last:03d}.mp3", day(last)], (last + 1) % 400
 check(ok and at < 100, f'a series in two sets: its runs joined are its next {per} episodes in air-date order, from where the week before stopped')
+# Story Hour's crates (5 Dec): its stories in the order of their show_key, a week's crate the week before's unplayed
+# stories then the next after its last, to STORY_HOURS; a story in parts whole, in one run, its parts in order.
+slib = {'k': 'storytime', 'p': [{'i': 'poems', 'e': ['p1.mp3|60|P|A']}],
+        's': [{'i': f'c{c:02d}', 'e': [f's{c:02d}{j:02d}.mp3|{900 + 60 * ((c * 7 + j) % 30)}|S {c}.{j}|W{c % 9}' for j in range(30)]} for c in range(40)]}
+slib['s'][3]['e'][4:7] = [f'x{j}.mp3|1500|X, Part {j}|Parts|{j}/3' for j in (1, 2, 3)]
+SH = ndlib.STORY_HOURS * 3600
+skey = lambda c, u: f"{c['s'][u[0]]['i']}/{u[1][0].split('|')[0]}"  # noqa: E731
+slist = lambda c: [skey(c, u) for u in ndlib.story_units(c)]  # noqa: E731
+secs = lambda c: sum(float(e.split('|')[1]) for x in c['s'] for e in x['e'])  # noqa: E731
+everyone = slist(slib)
+s0 = ndlib.story_crate(slib, k1)
+order = sorted(everyone, key=lambda x: ndlib.show_key(*x.split('/', 1)))
+check(s0['o'] == k1 and s0['p'] == slib['p'] and slist(s0) == order[:len(slist(s0))] and SH <= secs(s0) < SH + 3600,
+      "Story Hour's crate: with nothing from the week before, the first STORY_HOURS of its stories in show_key order, marked 'o', the poems whole")
+inparts = [e.split('|')[0] for x in ndlib.story_crate(slib, k1, {'crate': ['c03/x1.mp3'], 'aired': []})['s'] for e in x['e'] if e.startswith('x')]
+check(inparts == ['x1.mp3', 'x2.mp3', 'x3.mp3'] and len(slist(slib)) == 40 * 30 - 2, 'a story in parts is one story: its parts together, in order')
+played, ok, k, weeks = {}, True, k1, 0
+c, left = ndlib.story_crate(slib, k), None
+while len(played) < len(everyone) and weeks < 60:  # weeks that play all of their crate but the last 30, 90 or none of it, by turns
+    lst = slist(c)
+    ok = ok and SH <= secs(c)
+    if left:
+        un = [x for x in left['crate'] if x not in set(left['aired'])]
+        ok = ok and lst[:len(un)] == un and not set(left['aired']) & set(lst)
+    n = len(lst) - (30, 90, len(lst))[weeks % 3]
+    for x in lst[:n]:
+        ok = ok and (x not in played or len(played) == len(everyone))  # none twice before every story's once
+        played.setdefault(x, weeks)
+    left = {'crate': lst, 'aired': lst[:n]}
+    c, k, weeks = ndlib.story_crate(slib, k + 1, left), k + 1, weeks + 1
+check(ok and len(played) == len(everyone),
+      f"Story Hour's crates over a pass: each week starts with the week before's unplayed stories, then the next; every story played once, none twice ({weeks} weeks)")
+gone = ndlib.story_crate({**slib, 's': [x for x in slib['s'] if x['i'] != order[len(slist(s0)) - 1].split('/')[0]]}, k1 + 1, {'crate': slist(s0), 'aired': slist(s0)})
+nxt = [x for x in order if x not in set(slist(s0)) and not x.startswith(order[len(slist(s0)) - 1].split('/')[0] + '/')]
+check(slist(gone)[:3] == nxt[:3], "with the week before's last story gone from the library, the crate goes on from the last one still there")
 # Where a week left each series (tools/left_off.js, src/engine.js crateLeftOff): a week drafted from the crates as they
 # stand, played as the page plays it, gives each series of each station a mark, after the last of its episodes the week
 # played or at the first where it played none, and the next week's share of each starts there.
@@ -310,7 +345,15 @@ with tempfile.TemporaryDirectory() as d:
     snap = {'from': ndlib.week_date(w0), 'exclude': [], 'gap': snapshot.GAP, 'brk': ndlib.break_for(w0), 'catalog': cat}
     pathlib.Path(d, snap['from'] + '.json').write_text(json.dumps(snap), encoding='utf-8')
     left = ndlib.otr_left_off(w0, d)
-    good, after = set(left) == set(ndlib.OTR), 0
+    good, after = set(left) == set(ndlib.OTR) | {'storytime'}, 0
+    st = left.get('storytime', {})
+    mine = slist(cat['storytime'])
+    un = [x for x in st.get('crate', []) if x not in set(st.get('aired', []))]
+    check(st.get('crate') == mine and 300 < len(st.get('aired', [])) < len(mine) and set(un) >= set(mine[len(st['aired']) + 6:]),
+          f"where Story Hour's week left off: its crate's stories in order and those it played ({len(st.get('aired', []))} of {len(mine)}), the rest at the crate's end")
+    nx = ndlib.story_crate(json.loads((ndlib.ROOT / 'catalog' / 'storytime.json').read_text(encoding='utf-8')), w0 + 1, st)
+    check(slist(nx)[:len(un)] == un and not set(st['aired']) & set(slist(nx)), "and the next week's crate starts with the stories it didn't play, none it did")
+    left = {k: v for k, v in left.items() if k != 'storytime'}
     for key in ndlib.OTR:
         lib = json.loads((ndlib.ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8'))
         mine = {f"{x['i']}/{e.split('|')[0]}" for x in cat[key]['s'] for e in x['e']}

@@ -43,18 +43,21 @@ def head_catalog(week=None, left_off=True):
     week, the one a snapshot drafted now is for): see jukebox_crate. The Gramophone's stands as the records that week
     may play: none still under copyright (gramophone_crate). An old-time radio station's, as that week's share of
     each series from where the week before left it (otr_crate, otr_left_off; left_off=False: each from its start,
-    where only the items matter)."""
+    where only the items matter); Story Hour's as that week's crate of stories (story_crate), from where the week
+    before left off the same way."""
     out = {k: json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8')) for k in ORDER if (ROOT / 'catalog' / f'{k}.json').exists()}
     k = week_index(now()) + 1 if week is None else week
     if 'jukebox' in out:
         out['jukebox'] = jukebox_crate(out['jukebox'], k)
     if 'gramophone' in out:
         out['gramophone'] = gramophone_crate(out['gramophone'], k)
-    if any(key in out for key in OTR):
+    if any(key in out for key in (*OTR, 'storytime')):
         left = otr_left_off(k - 1) if left_off else {}
         for key in OTR:
             if key in out:
                 out[key] = otr_crate(out[key], k, left.get(key))
+        if 'storytime' in out:
+            out['storytime'] = story_crate(out['storytime'], k, left.get('storytime'))
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
     elif 'holiday' in out and not holiday_in(out['holiday'], k, countdown=False):
@@ -154,7 +157,9 @@ def otr_left_off(week, snapshots=None):
     """Where each old-time radio station's series left off in schedule week `week`, the week as the page plays it from
     the snapshots (tools/left_off.js, src/engine.js crateLeftOff; `snapshots`, a folder of them, for a test): for each
     station whose week came from a crate, {series: ['after', item/file, air date]} for the last of its crate episodes
-    the week played, or ['at', ...] for the first, where it played none. {} where no week came from a crate."""
+    the week played, or ['at', ...] for the first, where it played none; and where Story Hour's week came from a
+    crate, 'storytime': {'crate': its stories in order, 'aired': those the week played}, each by its first file's
+    item/file. {} where no week came from a crate."""
     cmd = ['node', str(ROOT / 'tools' / 'left_off.js'), str(week)] + ([str(snapshots)] if snapshots else [])
     return json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout or '{}')
 
@@ -231,6 +236,70 @@ def numbers_crate(lib, k):
     for n, e in pick:
         by.setdefault(n, []).append(e)
     return {'k': 'numbers', 'p': [{'i': lib['p'][n]['i'], 'g': lib['p'][n]['g'], 'e': sorted(set(es), key=lib['p'][n]['e'].index)} for n, es in sorted(by.items())], 'f': lib['f']}
+
+
+# Story Hour's stories a week: since its library grew to every category (Matt's picks, 5 Dec 2026), some 2,000 hours,
+# a week takes STORY_HOURS of them, more than it has room for. The number is in src/stations.json.
+STORY_HOURS = _SCHEDULE['storyCrate']['hours']
+
+
+def story_units(lib):
+    """Story Hour's stories as it plays them, in the library's order: (collection's index, [its lines]), a story or a
+    story read in parts, its parts in order (each line marked n/of after the writer, research/library/build.py)."""
+    out = []
+    for n, s in enumerate(lib['s']):
+        for e in s['e']:
+            pt = (e.split('|') + [''] * 5)[4]
+            k, of = (int(x) for x in pt.split('/')) if pt else (1, 1)
+            if k > 1 and out and out[-1][0] == n and len(out[-1][1]) == k - 1 and (out[-1][1][0].split('|') + [''] * 5)[4].endswith(f'/{of}'):
+                out[-1][1].append(e)
+            else:
+                out.append((n, [e]))
+    return out
+
+
+def story_crate(lib, k, left=None):
+    """Story Hour's stories for schedule week k. The stories stand end to end in the order of their show_key (a hash
+    of each story's first file, so one added or taken out leaves the rest in order), round and round. Week k's crate
+    is every story of the week before's crate it didn't play, in that crate's order, then the next in order after
+    the week before's last, to STORY_HOURS: `left`, otr_left_off's {'crate', 'aired'} for Story Hour the week before.
+    The engine plays a crate in its order, so what a week leaves is the end of its crate, and a crate's last story is
+    where the order has got to. So each story plays once a pass, none skipped and none twice, whatever room a week had
+    (a Christmas week's programming takes some). Without a week before from a crate, from the order's start. A story
+    in parts stays whole. The station's catalog says so ('o': the week). The poems ride every week."""
+    units = story_units(lib)
+    key = lambda u: f"{lib['s'][u[0]]['i']}/{u[1][0].split('|')[0]}"  # noqa: E731
+    order = sorted(units, key=lambda u: show_key(lib['s'][u[0]]['i'], u[1][0]))
+    at = {key(u): n for n, u in enumerate(order)}
+    pick, have, t, want = [], set(), 0.0, STORY_HOURS * 3600
+
+    def add(u):
+        nonlocal t
+        pick.append(u)
+        have.add(key(u))
+        t += sum(float(e.split('|')[1]) for e in u[1])
+
+    start = 0
+    if left:
+        aired = set(left.get('aired', []))
+        for x in left.get('crate', []):
+            if x in at and x not in aired and x not in have:
+                add(order[at[x]])
+        last = [at[x] for x in left.get('crate', []) if x in at]
+        start = (last[-1] + 1) % len(order) if last and order else 0
+    for n in range(len(order)):
+        if t >= want:
+            break
+        u = order[(start + n) % len(order)]
+        if key(u) not in have:
+            add(u)
+    runs = []
+    for u in pick:
+        if runs and runs[-1][0] == u[0]:
+            runs[-1][1].extend(u[1])
+        else:
+            runs.append((u[0], list(u[1])))
+    return dict(lib, o=k, s=[dict(lib['s'][n], e=es) for n, es in runs])
 
 
 def _nth_sunday(y, m, n):
@@ -321,11 +390,14 @@ def catalog_levels(cat, path=None):
     items = json.loads(p.read_text(encoding='utf-8'))['items']
     text = json.dumps(cat, ensure_ascii=False)
     out = {i: items[i] for i in sorted(items) if json.dumps(i, ensure_ascii=False)[1:-1] in text}
-    # 6925's items can hold hundreds of a listener's recordings, a few of them in a week's crate: their levels only
-    if cat.get('numbers'):
-        others = json.dumps({k: v for k, v in cat.items() if k != 'numbers'}, ensure_ascii=False)
+    # 6925's items can hold hundreds of a listener's recordings, a few of them in a week's crate, and Story Hour's
+    # collections dozens of stories, a few of them in a week's: their levels only, where no other station plays the item
+    for key, parts in (('numbers', ('p', 'f', 'h')), ('storytime', ('s', 'p'))):
+        if not cat.get(key):
+            continue
+        others = json.dumps({k: v for k, v in cat.items() if k != key}, ensure_ascii=False)
         files = {}
-        for x in cat['numbers']['p'] + cat['numbers']['f'] + cat['numbers'].get('h', []):
+        for x in [x for p in parts for x in cat[key].get(p, [])]:
             files.setdefault(x['i'], set()).update(e.split('|')[0] for e in x['e'])
         for i, fs in files.items():
             if i in out and json.dumps(i, ensure_ascii=False)[1:-1] not in others:

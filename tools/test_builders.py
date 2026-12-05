@@ -3,7 +3,8 @@
 1. Each catalog builder, run in a scratch folder from its committed inputs, makes its committed output again, byte for
    byte: 6925's library, the Jukebox's, Mission Control's catalog, the Christmas picks and the library build's (Matt's
    picks of 5 Dec: the Christmas programming's additions and the programming made again with them; the Gramophone's,
-   Free Form's, the Taper's Section's and Nocturne's additions). A change to a builder's
+   Free Form's, the Taper's Section's and Nocturne's additions; the old-time radio stations' and Story Hour's whole
+   libraries). A change to a builder's
    parsing or rules then shows in this test until its catalog is built again and committed, so every change to what
    airs is a change someone reviews. The builders screened with a private list run without it (--no-screen), from
    the holds they recorded (held.json), as CI has no list.
@@ -67,13 +68,17 @@ BUILDS = [
     ('research/library/build.py', ['otr'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', *[f'catalog/{k}.json' for k in OTR]],
      [f'catalog/{k}.json' for k in OTR]),
+    # And Story Hour's whole library (Matt's picks of 5 Dec), one reading of each story by the measuring.
+    ('research/library/build.py', ['storytime'],
+     ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/storytime.json', 'catalog/measurements.json', 'catalog/holiday.json'],
+     ['catalog/storytime.json']),
 ]
 # What a build without the list says about it differs from what a screened one says: the line that says so is left
 # out of the comparison.
 SCREEN_LINE = re.compile(r'^(Screened:|\*\*Not screened\*\*).*\n', re.M)
 INPUT_TOO = {'research/numbers/held.json', 'research/jukebox/held.json', 'catalog/holiday.json', 'research/gramophone/held.json',
              'catalog/gramophone.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json',
-             *[f'catalog/{k}.json' for k in OTR]}  # read, then written back
+             'catalog/storytime.json', *[f'catalog/{k}.json' for k in OTR]}  # read, then written back
 for script, args, reads, writes in BUILDS:
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)

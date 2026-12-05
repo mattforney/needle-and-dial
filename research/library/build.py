@@ -847,11 +847,28 @@ PART = re.compile(r'\b(?:part|chapter)\s+(\d+|one|two|three|four|five|six|seven|
 ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9, 'x': 10}
 
 
+def unmangle(t):
+    """Text the Archive's metadata decoded as Latin-1 once or more ("CafÃÂ©", "GebrÃÂÃÂ¼der"), as it was ("Café",
+    "Gebrüder"): undone a decoding at a time while that gives UTF-8. Text as it should be doesn't (an "é" alone
+    isn't UTF-8), so it stays."""
+    for _ in range(8):
+        for enc in ('latin-1', 'cp1252'):
+            try:
+                u = t.encode(enc).decode('utf-8')
+                break
+            except (UnicodeEncodeError, UnicodeDecodeError):
+                u = t
+        if u == t:
+            return t
+        t = u
+    return t
+
+
 def story_titles(stories):
     """A collection's titles as Story Hour gives them: without the track numbers LibriVox's files lead with ("01 -
     Acid Bath"), where most of the collection's titles have them, so a story whose title is a number keeps it; without a
     reader's name after a dash; without the backslash an apostrophe sometimes has."""
-    titles = [(t or '').replace("\\'", "'").strip() for t in stories]
+    titles = [unmangle(t or '').replace("\\'", "'").strip() for t in stories]
     numbered = [TRACK.match(t) for t in titles]
     if sum(1 for m in numbered if m) >= 0.6 * len(titles):
         titles = [t[m.end():] if m else t for t, m in zip(titles, numbered, strict=True)]
@@ -883,7 +900,7 @@ def story_units(stories):
     without the rest stays out. A chapter on its own, with no other of its book in the collection, is read as a piece
     of its own ("Chapter 13 of Phantastes")."""
     titles = story_titles([x[2] for x in stories])
-    rows = [(x[0], x[1], t, (x[3] or '').strip()) for x, t in zip(stories, titles, strict=True)]
+    rows = [(x[0], x[1], t, unmangle(x[3] or '').strip()) for x, t in zip(stories, titles, strict=True)]
     pts = [story_part(r[2]) for r in rows]
     out, i = [], 0
     while i < len(rows):
@@ -910,7 +927,8 @@ def storytime(screen):
     """Story Hour's library (Matt's picks of 5 Dec 2026: every category): the stories of the survey's collections by
     candidates.py's families, the Christmas collections aside, as candidates.py takes them (5 to 55 minutes a file), with
     no word list (Matt's call, 5 Dec) and none by a writer of dialect stories he hasn't heard; none with a holiday in its
-    title (kept for the season, as the radio stations' are); a story read in parts whole, or not at all. Then one
+    title nor one the Christmas programming reads (kept for the season, as the radio stations' are); a story read in
+    parts whole, or not at all. Then one
     reading of each story (its title and writer, keyed as readings.py keys the Christmas ones): Matt's call of 5 Dec, the
     highest-quality one, which is the cleanest by the measuring (catalog/measurements.json: its voice less its floor,
     6 dB off for a true peak of 0 dBFS or more, a story in parts by the mean of its parts), once every reading of it is
@@ -921,6 +939,8 @@ def storytime(screen):
     from candidates import DIALECT, family  # noqa: E402
     d, cur = load('storytime'), read('catalog', 'storytime.json')
     meas = {(x['id'], x['f']): x for x in read('catalog', 'measurements.json')['files']}
+    xmas = {(readings.title_key(p[2]), readings.author_key(p[3] if len(p) > 3 and p[3] else x.get('a', ''))) for x in read('catalog', 'holiday.json')['storytime']['s']
+            for p in (e.split('|') for e in x['e'])}  # the Christmas programming's stories, for the season
     cols = {i: c for i, c in d['collections'].items() if 'stories' in c}
     for s in cur['s']:  # one the survey doesn't have, as the catalog has it
         if s['i'] not in cols:
@@ -943,6 +963,8 @@ def storytime(screen):
                 why['under 5 or over 55 minutes'] += len(rows)
             elif any(holiday_title(x[2]) for x in rows):
                 why['a holiday in its title'] += len(rows)
+            elif (readings.title_key(t), readings.author_key(a)) in xmas:
+                why['in the Christmas programming'] += len(rows)
             elif DIALECT.search(a) and not DIALECT_HEARD.search(a):
                 why['held for Matt to hear: a writer of dialect stories'] += len(rows)
                 held.append(f'{t} ({a}): https://archive.org/details/{i}/{rows[0][0]}')
