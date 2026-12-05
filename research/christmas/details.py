@@ -131,11 +131,38 @@ def programs(H, picks, added=None):
     return tidy_stories(H)
 
 
+# Readings not in English, from LibriVox's multilingual Christmas collections: Story Hour plays English (Matt's call of
+# 5 Dec 2026), by their titles and authors. Veni Emmanuel stays: a Latin title on a hymn known in English, and nothing
+# here says which it's read in.
+NOT_ENGLISH = {
+    ('christmasshortworks2022_2212_librivox', 'cswc2022_drekonig_rosegger_64kb.mp3'),  # Dreikönig (German)
+    ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_malchikukhrista_dostoyevsky_sap_64kb.mp3'),  # Мальчик у Христа на елке (Russian)
+    ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_sognodelnatale_panzini_hmpsk_64kb.mp3'),  # Il sogno del natale (Italian)
+    ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_yalynka_kotsiubynsky_sap_64kb.mp3'),  # Ялинка (Ukrainian)
+    ('christmas_2006_librivox', 'evangelio_segun_san_lucas_02_anon_krs_64kb.mp3'),  # Evangelio según San Lucas (Spanish)
+    ('christmasshortworks2022_2212_librivox', 'cswc2022_neigeatraverslabrume_verlaine_64kb.mp3'),  # La neige à travers la brume (French)
+    ('christmasshortworks2022_2212_librivox', 'cswc2022_weihnacht_david_64kb.mp3'),  # Weihnacht (German)
+    ('christmasshortworks2022_2212_librivox', 'cswc2022_yalynka_lototsky_64kb.mp3'),  # Ялинка (Ukrainian)
+    ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_liventiscinque_belli_p_64kb.mp3'),  # li ventiscinqe novemmre (Romanesco)
+    ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_lukas2_luther_loa_64kb.mp3'),  # Lukas 2 (German)
+    ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_noel_gautier_ss_64kb.mp3'),  # Noël (French)
+    ('cswc_2020_2012_librivox', 'cswc20_urare_pann_lf_64kb.mp3'),  # Urare (Romanian)
+    ('cswc_2023_2312_librivox', 'cswc2023_christbaum_baumbach_64kb.mp3'),  # Christbaum (German)
+    ('cswc_2023_2312_librivox', 'cswc2023_noel_desbordesvalmore_64kb.mp3'),  # Noël (French)
+    ('csw17_1712_librivox', 'csw17_amargaritadebayle_dario_pdg_64kb.mp3'),  # A Margarita Debayle (Spanish)
+    ('csw17_1712_librivox', 'csw17_marijosgiesme_maironis_tp_64kb.mp3'),  # Marijos giesmė (Lithuanian)
+    ('csw17_1712_librivox', 'csw17_pace_goga_lf_64kb.mp3'),  # Pace (Romanian)
+    ('christmasshortworks2025_2512_librivox', 'christmas2025_hirten_loa_64kb.mp3'),  # Die Hirten (German)
+}
+
+
 def storytime(picks, added=None):
-    """Story Hour's holiday readings, picks.json's and added.json's, every reading, titles tidied (tidy_titles)."""
+    """Story Hour's holiday readings, picks.json's and added.json's, every reading in English (NOT_ENGLISH), titles
+    tidied (tidy_titles)."""
     st = picks['storytime'] + (added or {}).get('storytime', [])
-    out = {'s': [dict({'i': x['i'], 'n': x['n'], 'a': x['a'], 'e': list(x['stories'])}, **({'serial': True} if x['i'] in SERIALS else {})) for x in st if x['stories']],
-           'p': [{'i': x['i'], 'n': x['n'], 'e': list(x['poems'])} for x in st if x['poems']]}
+    en = lambda x, key: [e for e in x[key] if (x['i'], e.split('|')[0]) not in NOT_ENGLISH]  # noqa: E731
+    out = {'s': [dict({'i': x['i'], 'n': x['n'], 'a': x['a'], 'e': en(x, 'stories')}, **({'serial': True} if x['i'] in SERIALS else {})) for x in st if en(x, 'stories')],
+           'p': [{'i': x['i'], 'n': x['n'], 'e': en(x, 'poems')} for x in st if en(x, 'poems')]}
     return tidy_titles(out)
 
 
