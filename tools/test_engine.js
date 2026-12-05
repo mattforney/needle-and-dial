@@ -350,6 +350,40 @@ const audit = (label, S, segs) => {
     const segs = build(S, k, P), label = `week ${k} (${weekLen(k) / HOUR} hours) ${S.key}`;
     audit(label, S, segs); clockAudit(label, S, segs, undefined, ID, S.type === 'feed' ? build(S, k - 1, P) : null);
   }
+  // A program running through the clock change, at 2 AM Eastern on the second Sunday of March and the first of
+  // November (Matt's ask, 4 Dec 2026), plays on in real time: every recording of it once, in order, back to back but
+  // for its legal IDs, as long on the air as its recordings run, neither cut off by the hour the clock skips nor
+  // played again in the hour it repeats. The schedule runs on real time from each week's start, so it can't do either;
+  // this holds it to that. The legal IDs,
+  // stopped or read over the music, land on the clock's tops of the hour on both sides of the change. Only the
+  // stations of long programs can have one running through it: the Taper's Section, Nocturne, Story Hour.
+  const wall = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true, timeZoneName: 'short' });
+  const at = (t) => wall.format(new Date(t * 1000));
+  for (const [k, change] of [[15, Date.UTC(2027, 2, 14, 7) / 1000], [49, Date.UTC(2027, 10, 7, 6) / 1000]]) {
+    const through = [];
+    for (const S of STATIONS.filter((x) => ['tapers', 'nocturne', 'storytime'].includes(x.key))) {
+      const segs = build(S, k, P), base = weekStart(k), label = `week ${k}, the clock change, ${S.call}`;
+      for (let i = 0; i < segs.length; i++) {
+        if (segs[i].k !== 'prog' || segs[i].pi !== 0) continue;
+        let j = i + 1; while (j < segs.length && segs[j].pi) j++; // its recordings, with any legal ID stopped between them
+        const run = segs.slice(i, j), items = run.filter((g) => g.pi >= 0), whole = segs[i].p ? [...P.shows, ...P.works].find((x) => x.meta === segs[i].p) : null; // a story is one recording
+        const from = base + run[0].s, to = base + run[run.length - 1].s + run[run.length - 1].d;
+        if (!(from < change && change < to)) continue;
+        through.push(`${S.call}, ${at(from)} to ${at(to)}, ${((to - from) / 60).toFixed(0)} min, ${items.length} recordings`);
+        if (items.some((g, n) => g.pi !== n)) bad(`${label}: the program running through it plays its recordings out of order or not once each`);
+        if (whole && items.length !== whole.items.length) bad(`${label}: the program running through it plays ${items.length} of its ${whole.items.length} recordings`);
+        if (Math.abs(to - from - run.reduce((x, g) => x + g.d, 0)) > 1e-6) bad(`${label}: the program running through it doesn't run back to back in real time`);
+      }
+      for (const g of segs) {
+        for (const x of [...(g.k === 'id' ? [g.s] : []), ...(g.sid || []).map(([off]) => g.s + off)]) {
+          const t = Math.round(base + x), m = at(t);
+          if (!/:00:00 /.test(m)) bad(`${label}: a legal ID at ${m}, off the clock's top of the hour`);
+        }
+      }
+    }
+    if (!through.length) console.log(`week ${k}: no long program runs through the clock change in this catalog`);
+    else console.log(`week ${k}, the clocks ${k === 15 ? 'go forward' : 'go back'} at 2 AM: ${through.join('; ')}, all of it, once`);
+  }
   console.log(`the weeks: Monday 00:00 Central to ${new Date(weekStart(first) * 1000).toISOString().slice(0, 16)}Z, the last ${weekLen(first - 1) / HOUR} hours; then Monday 00:00 Eastern, checked for ${years.length} years against the time-zone database and tools/ndlib.py`);
 }
 const snapDir = __dirname + '/../snapshots';
