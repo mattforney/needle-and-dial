@@ -176,6 +176,28 @@ check(cr('2026-12-21')['y'] == '1924-25' and [e[0] for e in cr('2026-12-21')['e'
 check(cr('2027-01-11')['y'] == '1924-25' and [e[0] for e in cr('2027-01-11')['e']] == ['d', 'e'], "1924's week in 2027: 1925's sides too")
 check(cr('2026-12-28')['y'] == '1900-03', 'the cycle starts again after its last group')
 
+# The Gramophone's records for a week: one dated year Y only in a week that starts in Y+101 or later (1926's from the
+# week of 4 Jan 2027), and its Christmas and New Year's records by the same rule.
+lib = {'k': 'gramophone', 'e': ['a|a.mp3|180|1912|One|P', 'b|b.mp3|170|1925|Two|Q', 'c|c.mp3|160|1926|Three|R', 'd|d.mp3|150|1927|Four|S|1/2']}
+gr = lambda day: [e[0] for e in ndlib.gramophone_crate(lib, ndlib.date_week(day))['e']]
+check(gr('2026-12-07') == ['a', 'b'], "the Gramophone in 2026: 1925's records, not 1926's")
+check(gr('2026-12-28') == ['a', 'b'], "the week of 28 Dec 2026, which takes in New Year's Day: still not 1926's")
+check(gr('2027-01-04') == ['a', 'b', 'c'], "the week of 4 Jan 2027: 1926's records too")
+check(gr('2028-01-03') == ['a', 'b', 'c', 'd'], "2028: 1927's")
+check(ndlib.gramophone_crate(lib, 0)['k'] == 'gramophone' and len(lib['e']) == 4, 'the rest of the catalog kept, and the library itself unchanged')
+real = ndlib.ROOT
+try:
+    ndlib.ROOT = pathlib.Path(tempfile.mkdtemp())
+    (ndlib.ROOT / 'catalog').mkdir()
+    for k, v in {'gramophone': lib, 'holiday': {'from': '2026-12-14', 'to': '2027-01-01', 'gramophone': {'e': lib['e']}}}.items():
+        (ndlib.ROOT / 'catalog' / f'{k}.json').write_text(json.dumps(v))
+    hc = ndlib.head_catalog(ndlib.date_week('2026-12-21'))
+    check([e[0] for e in hc['gramophone']['e']] == ['a', 'b'] and [e[0] for e in hc['holiday']['gramophone']['e']] == ['a', 'b'],
+          "head_catalog: the Gramophone and its holiday records without 1926's in a 2026 week")
+    check([e[0] for e in ndlib.head_catalog(ndlib.date_week('2027-01-04'))['gramophone']['e']] == ['a', 'b', 'c'], "head_catalog: 1926's in the week of 4 Jan 2027")
+finally:
+    ndlib.ROOT = real
+
 # 6925's rotation (audit A1, 2 Dec): shows stand in the order of a hash of their own Archive item and file, end to end,
 # and each week takes those starting in its CRATE_HOURS, following on from the week before. So a show added to the
 # library or taken out of it moves the others by its length and no more; under the old shuffle of the whole list, one
