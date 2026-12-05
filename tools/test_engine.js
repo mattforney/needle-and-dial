@@ -4,7 +4,7 @@ const fs = require('fs');
 const api = require('../src/engine.js');
 const html = fs.readFileSync(__dirname + '/../dist/index.html', 'utf8');
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));
-const { WEEK, EPOCH, TABLE, weekStart, weekLen, weekAt, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, ANN_TAIL } = api;
+const { schedulerFor, WEEK, EPOCH, TABLE, weekStart, weekLen, weekAt, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, spaceWeek, SPACE, spacingBefore, ANN_TAIL } = api;
 const P = parseCatalog(CAT);
 // A week runs 168 hours, but 167 or 169 in one the clocks change in, and the last Central week ran 167, to 11 PM
 // Sunday Central (audit C4). The checks build each schedule with build(), which notes the week it's for, so each is
@@ -58,6 +58,18 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
       else if (!i && w.partial) bad(`${s.src}, the page's first week, is partial: there is no week before it on the page`);
     });
     if (!head.includes('<script id="catalog"') || early < 0 || early < head.indexOf('<script id="catalog"')) bad("the page's list of weeks and the script that asks for them aren't in its head, the list first");
+    // Spacing across the week boundary (src/engine.js spacingBefore, tools/tails.js): the page's first week carries, by
+    // Monday, what each program station started late in the week before each week it may build, as the committed
+    // snapshots give it, so its schedules for those weeks are the snapshots' own, the same programs at the same times.
+    const dir = __dirname + '/../snapshots', weeks = list.map((s) => JSON.parse(fs.readFileSync(__dirname + '/../dist/' + s.src, 'utf8')));
+    const repo = loadSnapshots(fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))));
+    const mine = loadSnapshots(weeks), on = Object.keys(mine.before).map(Number), want = on.length ? spacingBefore(repo, Math.max(...on)) : {};
+    if (on.length !== 2 && on.length !== 3) bad(`the page's first week should carry the spacing's record for this week and the next two, from spacing's first: ${on.join(', ') || 'none'}`);
+    const Pof = (w) => repo.reduce((p, s) => (s.week <= w ? s.P : p), repo[0].P), sch = schedulerFor(mine), cut = (g) => [g.k, g.id, g.f, g.s, g.d];
+    for (const w of on) {
+      if (JSON.stringify(mine.before[w]) !== JSON.stringify(want[w])) bad(`the page's spacing record for week ${w} isn't the snapshots' (python3 tools/build.py)`);
+      for (const S of STATIONS) if (S.type === 'prog' && JSON.stringify(sch.forWeek(S, w).map(cut)) !== JSON.stringify(buildStation(S, w, Pof(w), undefined, want[w] && want[w][S.key]).map(cut))) bad(`${S.call}: the page's week ${w} isn't the one the snapshots give`);
+    }
     if (/<link rel="preload" href="weeks\//.test(head)) bad('a preload of a week: WebKit fetches it twice, beside the head script');
   }
 }
@@ -321,6 +333,29 @@ const audit = (label, S, segs) => {
     const stops = hard.filter((g) => g.k === 'id' && g.pi === -1).length;
     if (w === 0) console.log(`soft ID ${S.call}: ${marks.length} legal IDs read over its programs at :00 in week 0, where it stops ${stops} times without it; ${st.programs} programs, filler ${(st.filler * 100).toFixed(1)}% of the week`);
   }
+}
+// Spacing (src/stations.json schedule.spacing: from the week of 7 Dec 2026, Matt's call, 4 Dec): a program doesn't start
+// again within 12 hours of its last start on its station where another could start instead, across the week boundary
+// too, each week taking what the week before started late in it (spacingBefore). Over the eight weeks from 7 Dec, chained
+// as the page's weeks are, from the committed snapshots: none comes back within six hours, and the few within twelve
+// are where every program the station could start had played within them. Before 7 Dec a week is as it was.
+{
+  if (weekOf(TABLE.schedule.spacing.from) !== 2 || spaceWeek(1) || !spaceWeek(2) || SPACE !== 12 * HOUR) bad('spacing: twelve hours, from the week of 7 Dec 2026');
+  const dir = __dirname + '/../snapshots', repo = loadSnapshots(fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))));
+  const before = spacingBefore(repo, 10), sch = schedulerFor(repo, { before }), report = [];
+  if (Object.keys(before).map(Number).join() !== '2,3,4,5,6,7,8,9,10') bad(`spacingBefore: weeks ${Object.keys(before).join(', ')}, not 2 to 10`);
+  for (const S of STATIONS) {
+    if (S.type !== 'prog') continue;
+    const last = new Map(); let in12 = 0, closest = Infinity;
+    for (let w = 1; w <= 10; w++) for (const g of sch.forWeek(S, w)) {
+      if (g.k !== 'prog' || g.pi !== 0) continue;
+      const k = g.id + '/' + g.f, t = weekStart(w) + g.s;
+      if (w >= 2 && last.has(k)) { const gap = (t - last.get(k)) / HOUR; if (gap < 6) bad(`spacing: ${S.call} starts “${g.t}” again ${gap.toFixed(1)} hours on, in week ${w}`); if (gap < 12) in12++; closest = Math.min(closest, gap); }
+      last.set(k, t);
+    }
+    report.push(`${S.call} ${in12 ? in12 + ' within 12 h, ' : ''}closest ${closest === Infinity ? 'never' : closest.toFixed(1) + ' h'}`);
+  }
+  console.log('spacing, weeks of 7 Dec to 8 Feb with their boundaries: ' + report.join('; '));
 }
 // The weeks (audit C4). Before 7 Dec 2026 a week starts at Monday 00:00 Central Standard Time, 06:00 UTC; from it, at
 // Monday 00:00 Eastern time as the time-zone database has it (America/New_York), daylight saving time and all, for

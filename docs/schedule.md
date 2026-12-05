@@ -16,6 +16,9 @@ station's full playlist on request.
 - Holiday programs keep to Eastern days and hours: A Christmas Carol from 6 PM on Christmas Eve, the New Year's Eve
   concert's midnight track at midnight. Apollo 8's tape airs at 7:11 PM on 24 December, the moment it began in 1968
   (6:11 PM in Houston).
+- On the nights the clocks change, a program running through 2 AM plays all of it, once: the schedule runs on real
+  time from the week's start, so the hour the clock skips cuts nothing off and the hour it repeats plays nothing
+  again (`tools/test_engine.js` checks both weeks).
 - The page shows every time in the listener's own time zone.
 - `weekStart` in `src/engine.js` and `week_start` in `tools/ndlib.py` count the weeks; `tools/test_engine.js` checks
   them against each other and against the time-zone database for 30 years.
@@ -32,6 +35,18 @@ station's full playlist on request.
   29:49 episode would otherwise need a whole hour), it stays 10.
 - Ads, 78s, poems, interludes or vault tracks fill the gaps, packed so nothing is faded out, and up to a minute of
   interval signal covers the rest. (6925's gaps are its own: below.)
+- **Spacing**: from the week of 7 December, a program doesn't start again within 12 hours of its last start on its
+  station, where the station has another it could start instead (`schedule.spacing` in `src/stations.json`). The
+  libraries are small for now (37 works on Nocturne, 55 stories, about 48 episodes on each old-time radio station),
+  and without it a work could come back within the hour.
+  - Each new round of a station's programs, or of a series' episodes, starts with half that weren't among the last
+    round's final half.
+  - It holds across the week boundary: the page's first week carries what each station started in the last 12 hours
+    of the week before (`spacingBefore`, worked out by `tools/tails.js` when the page is built), so a program from late
+    on a Sunday isn't played again early on the Monday.
+  - Where every program the station could start next has played within 12 hours, the one that played longest ago goes.
+    Over the eight weeks from 7 December that happens six times (four on KRCT, two on KTPA), never sooner than eight
+    hours.
 
 ## The music stations
 
