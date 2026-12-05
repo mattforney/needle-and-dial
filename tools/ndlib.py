@@ -40,13 +40,17 @@ def head_catalog(week=None):
     """The catalog as it stands in catalog/, one entry per station file. The Jukebox's library is far too big
     for a page, and it plays a year a week, so it stands as the records of schedule week `week` (by default next
     week, the one a snapshot drafted now is for): see jukebox_crate. The Gramophone's stands as the records that week
-    may play: none still under copyright (gramophone_crate)."""
+    may play: none still under copyright (gramophone_crate). An old-time radio station's, as that week's share of
+    each series (otr_crate)."""
     out = {k: json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8')) for k in ORDER if (ROOT / 'catalog' / f'{k}.json').exists()}
     k = week_index(now()) + 1 if week is None else week
     if 'jukebox' in out:
         out['jukebox'] = jukebox_crate(out['jukebox'], k)
     if 'gramophone' in out:
         out['gramophone'] = gramophone_crate(out['gramophone'], k)
+    for key in OTR:
+        if key in out:
+            out[key] = otr_crate(out[key], k)
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
     if 'holiday' in out and 'gramophone' in out['holiday']:
@@ -86,6 +90,75 @@ def gramophone_crate(lib, k):
     (Matt's call, 4 Dec 2026); its Christmas and New Year's records go by the same rule."""
     year = int(week_date(k)[:4])
     return dict(lib, e=[e for e in lib['e'] if int(e.split('|')[3]) + 101 <= year])
+
+
+# The old-time radio stations' episodes a week: every episode of their series runs to thousands of hours a station,
+# far more than a week. The numbers are in src/stations.json.
+OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
+OTR_CRATE = _SCHEDULE['otrCrate']
+
+
+def otr_shares(lib):
+    """Each series' hours in a week's crate: OTR_CRATE's hours shared by the series' hours on file, none more than
+    its cap of them (the rest shared again among the others) and none less than its floor, nor more than the series
+    holds. A series is a name: the Jack Benny Program's ten seasons, each an Archive set, are one."""
+    hours = [sum(float(e.split('|')[1]) for e in g) / 3600 for g in _otr_series(lib).values()]
+    want, cap, fixed = float(OTR_CRATE['hours']), float(OTR_CRATE['cap']) * float(OTR_CRATE['hours']), {}
+    while True:
+        free = [n for n in range(len(hours)) if n not in fixed]
+        left, pool = want - sum(fixed.values()), sum(hours[n] for n in free)
+        over = [n for n in free if pool and left * hours[n] / pool > cap]
+        if not over:
+            break
+        for n in over:
+            fixed[n] = cap
+    share = [fixed.get(n, (left * hours[n] / pool) if pool else 0) for n in range(len(hours))]
+    return [min(h, max(x, float(OTR_CRATE['floor']))) for h, x in zip(hours, share, strict=True)]
+
+
+def _otr_series(lib):
+    """A station's series by name, each its episodes in air-date order across its Archive sets (undated ones after,
+    in their own order), as (set's place, line) pairs' lines; _otr_places keeps the places."""
+    return {n: [line for _p, line in pl] for n, pl in _otr_places(lib).items()}
+
+
+def _otr_places(lib):
+    by = {}
+    for p, s in enumerate(lib['s']):
+        by.setdefault(s['n'], []).extend((p, e) for e in s['e'])
+    date = lambda e: (e.split('|') + ['', '', '', ''])[3] or '9999'  # noqa: E731
+    return {n: sorted(pl, key=lambda x: (date(x[1]), x[0])) for n, pl in by.items()}
+
+
+def otr_crate(lib, k):
+    """An old-time radio station's episodes for schedule week k: each series' share of the crate (otr_shares), the
+    next of its episodes in air-date order after week k-1's, round and round from OTR_CRATE's first week, so a series
+    plays through in order, a week's share at a time. The station's catalog says so ('o': the week), and the engine
+    plays them in that order. A series wholly within its share plays whole every week. A week before the first takes
+    the first week's, so a week drafted early starts a series from its start, not its end. The station's series come in
+    the library's order, each as runs of one set's episodes in the order they play: a series in several sets (the Jack
+    Benny Program's seasons) is as many runs as its share crosses from one set to another, and the engine joins them."""
+    k0 = date_week(OTR_CRATE['from'])
+    runs = []
+    for (_n, pl), share in zip(_otr_places(lib).items(), otr_shares(lib), strict=True):
+        secs = [float(e.split('|')[1]) for _p, e in pl]
+        total, want = sum(secs), share * 3600
+        if want >= total:
+            take = pl
+        else:
+            start = (max(k - k0, 0) * want) % total
+            at, t = [], 0.0
+            for d in secs:
+                at.append(t)
+                t += d
+            take = [x for x, a in zip(pl, at, strict=True) if start <= a < start + want]
+            take += [x for x, a in zip(pl, at, strict=True) if a < start + want - total]  # round the end to the start
+        for p, e in take:
+            if runs and runs[-1][0] == p:
+                runs[-1][1].append(e)
+            else:
+                runs.append((p, [e]))
+    return {'k': lib['k'], 'o': k, 's': [dict(lib['s'][p], e=es) for p, es in runs]}
 
 
 # 6925's shows a week: its library (about 3,000 hours) far outlasts a week, so each week takes the next CRATE_HOURS of

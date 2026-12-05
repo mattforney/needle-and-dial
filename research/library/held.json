@@ -1,5 +1,16 @@
 {
  "note": "Titles the library build (build.py) holds off the stations for what they say, found by the private word list the Gramophone's screen uses: item or set, and file. A title Matt has heard and wants on the air goes under \"cleared\", by the same identifier, with his reason; then nothing holds it.",
- "ids": [],
+ "ids": [
+  "OTRR_Dark_Fantasy_Singles|Dark Fantasy 42-01-30 (11) Death Is a Savage Deity.mp3",
+  "OTRR_Fort_Laramie_Singles|Fort_Laramie_56-02-05_ep03_Squaw_Man.mp3",
+  "OTRR_Gunsmoke_Singles|Gunsmoke 58-04-27 (316) The Squaw.mp3",
+  "OTRR_Let_George_Do_It_Singles|LGDI - [HSG_Synd.#014] - No Escape from the Jungle [510326].mp3",
+  "OTRR_Let_George_Do_It_Singles|LGDI 51-03-26 (237) No Escape from the Jungle.mp3",
+  "OTRR_Let_George_Do_It_Singles|Let George Do It 1951-03-26 (237) No Escape from the Jungle.mp3",
+  "OTRR_LoneRanger_Singles|TheLoneRanger49-06-032555SavageJackson.mp3",
+  "OTRR_LoneRanger_Singles|TheLoneRanger55-01-143170AChinamansChance.mp3",
+  "OTRR_This_Is_Your_FBI_Singles|This Is Your FBI 50-12-15 (298) The Jungle Killer.mp3",
+  "OTRR_Wild_Bill_Hickock_Singles|Wild Bill Hickok 51-08-05 (019) The Fury of Savage River.mp3"
+ ],
  "cleared": {}
 }

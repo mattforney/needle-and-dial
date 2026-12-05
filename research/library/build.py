@@ -21,6 +21,7 @@ out, recorded in held.json by identifier, and is listed blotted. CI, which has n
 (tools/test_builders.py): held.json alone keeps titles out, and the output must come out as committed.
 """
 import gzip
+from collections import defaultdict
 import json
 import os
 import re
@@ -92,7 +93,7 @@ TRACK_NO = re.compile(r'^\d{1,3}\s*[-–.]\s*')
 # Not an episode: the candidates' list, less the words a story's title can hold ("The Missing Heir").
 NOT_EPISODE = re.compile(r'\b(audition|rehearsal|promo|trailer|incomplete|partial|excerpt|fragment|sample|aircheck|bloopers?|outtakes?|unaired)\b', re.I)
 # An air date in a title or file name: 49-12-22, 1949-12-22, 491222, 4x-xx-xx (a year not known), xx-xx-xx.
-DATE = re.compile(r'(?<!\d)\(?(?:(?:19)?\d\d[-.]\d\d[-.]\d\d|\d[\dx]-[\dx]{2}-[\dx]{2}|xx-xx-xx|[3-6]\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]))\)?(?!\d)', re.I)
+DATE = re.compile(r'(?<!\d)[\(\[]?(?:(?:19)?\d\d[-.]\d\d[-.]\d\d|\d[\dx]-[\dx]{2}-[\dx]{2}|xx-xx-xx|[3-6]\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]))[\)\]]?(?!\d)', re.I)
 # What follows an air date before the title: an episode number or a code ("(108)", "ep028", "#011", "-003-", "[CandF] -").
 EPNO = re.compile(r'^(?:\(\s*\d{1,4}\s*\)|ep\.?\s*\d+|#\s*\d+|-\d{1,4}-|\d{1,4}(?=\s|[A-Z])|\[[^\]]*\])\s*[-:]?\s*', re.I)
 # Words a Christmas title shares with other series' Christmas shows: two series' "Christmas Show"s are two shows.
@@ -182,16 +183,19 @@ def episode_title(raw, fname, series):
         t = re.sub(r'\s+', ' ', t)
         m = DATE.search(t)
         if m:
-            after = t[m.end():].strip(' -_')
+            after = t[m.end():].strip(' -_[]')
             while True:
-                stripped = EPNO.sub('', after, count=1).strip(' -_')
+                stripped = EPNO.sub('', after, count=1).strip(' -_[]')
                 if stripped == after:
                     break
                 after = stripped
-            t = after or re.sub(r'^[A-Z]{2,5}\s*-\s*(\[[^\]]*\]\s*-\s*)?', '', t[:m.start()]).strip(' -_')
+            # the title before the date, where none follows it or only the series' name does ("LGDI - [HSG Synd.#011]
+            # - Drop Dead [510723]", "Here's to Veterans xx-xx-xx (0045) Dennis Day")
+            before = re.sub(r'^[A-Z]{2,5}\s*-\s*(\[[^\]]*\]\s*-\s*)?', '', t[:m.start()]).strip(' -_[]')
+            t = after if after and compact(after) not in compact(series) else before or after
         t = clean(t)  # curate.py's: Suspense's file notes and the like
         t = re.sub(r'\s+(aka|a\.k\.a\.)\s.*$', '', t, flags=re.I)
-        t = re.sub(r'\s+(AFRS|AFRTS)\b.*$', '', t)
+        t = re.sub(r'\s*\((AFRS|AFRTS)[^)]*\)|\s+(AFRS|AFRTS)\b.*$', '', t)
         t = re.sub(r'^TCOT\b', 'The Case of the', t)
         if ' ' not in t and re.search(r'[a-z][A-Z]', t):
             t = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', t)  # "TheGreenHillsOfEarth"
@@ -704,7 +708,89 @@ def nocturne(screen):
     print(f"Nocturne: {len(lines)} Chopin pieces between the works ({sum(int(x.split('|')[1]) for x in lines) / 3600:.1f} hours)")
 
 
-PARTS = {'christmas': christmas, 'gramophone': gramophone, 'freeform': freeform, 'tapers': tapers, 'nocturne': nocturne}
+# ---- The old-time radio stations: every episode of the picked series ----------------------------------------------
+# Matt's picks of 5 Dec: every series the doc listed, each station's and the Also found (Whodunit), all their
+# episodes. Ranger Bill is reserved for Christmas or a block of its own (his note), so it stays off the rotation.
+RESERVED_SERIES = {'OTRR_Ranger_Bill_Singles'}
+SERIAL_SETS = {'OTRR_Planet_Man_Ver2_Singles'}  # chapters of a quarter hour, as now
+OTHER_HOLIDAYS = re.compile(r"\beaster\b|thanksgiving|hallowe.?en|valentine|\bnew year", re.I)
+
+
+def otr_eligible(fname, secs, title, date, serial):
+    """Why an episode stays off the rotation, or None: shorter than 12 minutes (a fragment, or half of an episode
+    split in two files) or longer than 65; an audition or a rehearsal; Christmas, New Year's or another holiday by its
+    title, or broadcast from 20 to 31 December (kept for the season, as the doc said)."""
+    if not ((600 <= secs <= 800) if serial else (12 * 60 <= secs <= 65 * 60)):
+        return 'length'
+    if NOT_EPISODE.search(f'{title} {fname}'):
+        return 'not an episode'
+    if kind_of(title, date) or OTHER_HOLIDAYS.search(title) or (len(date) == 10 and date[5:7] == '12' and date[8:] >= '20'):
+        return 'holiday'
+    return None
+
+
+def otr(screen):
+    cand, data, names = load('candidates'), load('otr')['sets'], series_names()
+    report = []
+    for key in STATIONS:
+        cat = read('catalog', key + '.json')
+        by = {s['i']: s for s in cat['s']}
+        order = [s['i'] for s in cat['s']]
+        why = defaultdict(int)
+        # A broadcast once a series, whichever of its sets holds it (Suspense's own and its 1942 set, the two of
+        # Philip Marlowe), the ones on the air counted first.
+        dates, titles = defaultdict(set), defaultdict(set)
+        for x in cat['s']:
+            for e in x['e']:
+                q = (e.split('|') + ['', '', '', ''])
+                titles[x['n']].add(compact(q[2]))
+                if len(q[3]) == 10:
+                    dates[x['n']].add(q[3])
+        for r in cand['otr'][key]:
+            sid = r['set']
+            if sid in NOT_PICKED or sid in RESERVED_SERIES or sid not in data:
+                continue
+            name = series_name(r, names)
+            have = by.get(sid, {'i': sid, 'n': name, 'e': []})
+            lines = list(have['e'])
+            files = {e.split('|')[0] for e in lines}
+            serial = sid in SERIAL_SETS
+            for fname, secs, raw, date in sorted(data[sid]['episodes'], key=lambda e: (e[3] or '9999', e[0])):
+                if fname in files:
+                    continue
+                t = TITLES.get((sid, episode_title(raw, fname, name)), episode_title(raw, fname, name))
+                d = date or date_in(raw) or date_in(fname) or ''
+                bad = 'untitled' if not t else otr_eligible(fname, secs, t, d, serial)
+                if not bad and ((len(d) == 10 and d in dates[name]) or (len(d) != 10 and compact(t) in titles[name])):
+                    bad = 'a second copy'
+                if not bad and screen.holds(f'{sid}|{fname}', t, f'{name}, {d or "undated"}'):
+                    bad = 'the word list'
+                if bad:
+                    why[bad] += 1
+                    continue
+                files.add(fname)
+                titles[name].add(compact(t))
+                if len(d) == 10:
+                    dates[name].add(d)
+                lines.append(f'{fname}|{round(secs)}|{t}|{d}')
+            if not lines:
+                continue
+            have['e'] = sorted(lines, key=lambda e: ((e.split('|') + [''] * 4)[3] or '9999', e))
+            if sid not in by:
+                by[sid] = have
+                order.append(sid)
+        old = [i for i in order if i in {s['i'] for s in cat['s']}]
+        new = sorted((i for i in order if i not in old), key=lambda i: -len(by[i]['e']))
+        cat['s'] = [by[i] for i in old + new]
+        dump_catalog(cat, 'catalog', key + '.json')
+        hours = sum(int(e.split('|')[1]) for s in cat['s'] for e in s['e']) / 3600
+        report.append(f"{key}: {len(cat['s'])} series, {sum(len(s['e']) for s in cat['s'])} episodes, {hours:.0f} hours "
+                      f"(left out: {', '.join(f'{k} {v}' for k, v in sorted(why.items()))})")
+    for line in report:
+        print(line)
+
+
+PARTS = {'christmas': christmas, 'gramophone': gramophone, 'freeform': freeform, 'tapers': tapers, 'nocturne': nocturne, 'otr': otr}
 
 if __name__ == '__main__':
     args = sys.argv[1:]

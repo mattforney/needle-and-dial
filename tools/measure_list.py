@@ -8,6 +8,8 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
   numbers   6925's whole library (research/numbers/curate.py --list), not only a week's share
   jukebox   the Jukebox's whole library (catalog/jukebox.json), not only a year's records
   holiday   the Christmas and New Year's programs (research/christmas/details.py --list)
+  otr       the old-time radio stations' whole libraries (catalog/), not only a week's crate: every episode of
+            their series (5 Dec 2026), to measure ahead of the weeks that play them
 
 Each library's list was made a different way in each of four copies of the measuring workflow; this is the one place.
 """
@@ -19,7 +21,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
-LIBRARIES = ('catalog', 'numbers', 'jukebox', 'holiday')
+LIBRARIES = ('catalog', 'numbers', 'jukebox', 'holiday', 'otr')
+OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 
 
 def run(*cmd):
@@ -42,6 +45,13 @@ def write(library):
         files = [{'pool': 'juke', 'id': p[0], 'f': p[1], 'd': int(p[2]), 't': p[4]} for p in (e.split('|') for e in lib['e'])]
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': 'jukebox', 'seed': 0, 'pools': {'juke': {'files': len(files)}}, 'files': files}, f)
+    elif library == 'otr':
+        files = []
+        for key in OTR:
+            lib = json.load(open(os.path.join(ROOT, 'catalog', f'{key}.json'), encoding='utf-8'))
+            files += [{'pool': key, 'id': s['i'], 'f': p[0], 'd': int(p[1]), 't': p[2]} for s in lib['s'] for p in (e.split('|') for e in s['e'])]
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump({'made': 'otr', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in OTR}, 'files': files}, f)
     else:
         sys.exit(f'measure_list.py: no library {library!r}; one of {", ".join(LIBRARIES)}')
     n = len(json.load(open(OUT, encoding='utf-8'))['files'])

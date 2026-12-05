@@ -246,5 +246,48 @@ for pick in (0, len(order) // 3, len(order) // 2, len(order) - 1):
 check(worst_move <= 1, f'taking a show out moves no other show by more than a week (worst {worst_move})')
 check(worst_seam <= 12, f'taking a show out leaves a handful of shows twice or waiting at the seam (worst {worst_seam})')
 
+# The old-time radio stations' crates (5 Dec): each series' share of the week's hours (none more than the cap, none
+# less than the floor, nor more than it holds), the next of its episodes in air-date order after last week's, round
+# and round; the station marked for the engine to play them in that order.
+olib = {'k': 'whodunit', 's': [{'i': 'big', 'n': 'Big', 'e': [f'b{j:04d}.mp3|1800|B {j}|19{40 + j // 52:02d}-01-01' for j in range(2000)]},
+                               {'i': 'mid', 'n': 'Mid', 'e': [f'm{j:03d}.mp3|1800|M {j}|1950-01-01' for j in range(300)]},
+                               {'i': 'tiny', 'n': 'Tiny', 'e': [f't{j}.mp3|1800|T {j}|1955-01-01' for j in range(3)]}]}
+sh = ndlib.otr_shares(olib)
+H, CAP, FLOOR = ndlib.OTR_CRATE['hours'], ndlib.OTR_CRATE['cap'], ndlib.OTR_CRATE['floor']
+check(abs(sh[0] - CAP * H) < 1e-9 and abs(sh[1] - CAP * H) < 1e-9 and sh[2] == 1.5 and sum(sh) <= H, f"crate shares: the big series capped at {CAP:.0%} of {H} hours, a small one whole ({sh})")
+check(ndlib.otr_shares({'s': [{'n': 'A', 'e': ['a|60']}, {'n': 'X', 'e': [f'x{j}|1800' for j in range(3000)]}]})[0] == 1 / 60, 'a series shorter than the floor plays whole')
+k1 = ndlib.date_week(ndlib.OTR_CRATE['from'])
+w = [ndlib.otr_crate(olib, k1 + j) for j in range(3)]
+check(all(c['o'] == k1 + j and c['k'] == 'whodunit' for j, c in enumerate(w)), "an old-time radio station's crate says it's in order ('o': its week)")
+names = lambda c, n: [e.split('|')[0] for e in c['s'][n]['e']]
+check(names(w[0], 0)[0] == 'b0000.mp3' and int(names(w[1], 0)[0][1:5]) == int(names(w[0], 0)[-1][1:5]) + 1, "a series' next week starts after this week's last episode")
+check(names(w[0], 2) == names(w[2], 2) == ['t0.mp3', 't1.mp3', 't2.mp3'], 'a series within its share plays whole every week')
+mid = [ndlib.otr_crate(olib, k1 + j) for j in range(12)]
+seen = [x for c in mid for x in names(c, 1)]
+check(set(seen) == {f'm{j:03d}.mp3' for j in range(300)} and seen.index('m000.mp3', 1) > 0, 'a series comes round again from its first episode, in order')
+check(json.loads(json.dumps(olib))['s'][0]['e'][0].startswith('b0000'), 'the library itself unchanged')
+check(ndlib.otr_crate(olib, k1 - 1)['s'] == w[0]['s'], "a week before the crates' first takes the first week's, from each series' start")
+# A series in two sets (the Jack Benny Program, a set a season): one share, its episodes in air-date order across both.
+two = {'k': 'laugh', 's': [{'i': 's1', 'n': 'JB', 'e': [f'a{j:02d}.mp3|1800|A|1946-{j % 12 + 1:02d}-01' for j in range(12)]},
+                           {'i': 's2', 'n': 'JB', 'e': [f'b{j:02d}.mp3|1800|B|1947-{j % 12 + 1:02d}-01' for j in range(12)]},
+                           {'i': 'o', 'n': 'Other', 'e': [f'o{j:03d}.mp3|1800|O|1950-01-01' for j in range(2000)]}]}
+check(len(ndlib.otr_shares(two)) == 2, 'two sets of one series take one share')
+# Two uploads of one series whose episodes interleave by date (even days in one, odd in the other): a week's share comes
+# as runs of each set's episodes which, joined in order as the engine joins them, are the next stretch of the series in
+# air-date order, round its end to its start.
+day = lambda j: (datetime.date(1946, 1, 1) + datetime.timedelta(days=j)).isoformat()  # noqa: E731
+mix = {'k': 'whodunit', 's': [{'i': 'A', 'n': 'Mix', 'e': [f'a{j:03d}.mp3|1800|A|{day(j)}' for j in range(0, 400, 2)]},
+                              {'i': 'O', 'n': 'Other', 'e': [f'o{j:04d}.mp3|1800|O|1950-01-01' for j in range(2000)]},
+                              {'i': 'B', 'n': 'Mix', 'e': [f'b{j:03d}.mp3|1800|B|{day(j)}' for j in range(1, 400, 2)]}]}
+per = round(ndlib.otr_shares(mix)[0] * 2)  # episodes of Mix a week
+ok = per < 400
+for j in range(6):  # 90 a week: the fifth week rounds the end
+    c = ndlib.otr_crate(mix, k1 + j)
+    got = [int(e.split('|')[0][1:4]) for x in c['s'] if x['n'] == 'Mix' for e in x['e']]
+    ok = ok and got == [(j * per + i) % 400 for i in range(per)] and {x['i'] for x in c['s'] if x['n'] == 'Mix'} == {'A', 'B'}
+check(ok, f"a series in two sets: its runs joined are the next {per} of its episodes in air-date order, round the end to the start")
+tw = ndlib.otr_crate(two, k1)
+check([s['i'] for s in tw['s']][:2] == ['s1', 's2'] and len(tw['s'][0]['e']) == len(tw['s'][1]['e']) == 12, "a series wholly within its share: both sets' episodes")
+
 print(f'{len(fails)} FAILURES' if fails else 'ALL SNAPSHOT TESTS PASSED')
 sys.exit(1 if fails else 0)

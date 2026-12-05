@@ -733,6 +733,36 @@ for (const S of STATIONS) {
     if (!seen) bad('fillerFor: never picked the set in 400 tries');
   }
 }
+// The old-time radio stations' crates (tools/ndlib.py otr_crate, Matt's picks of 5 Dec): next week's catalog carries
+// a crate for each, every series one series however many Archive sets it spans (the Jack Benny Program's ten seasons),
+// marked so, and the week plays each series' share in the crate's order, from its start again if the week outlasts the
+// crate (Rocket's 143 hours). Holding a file out leaves the rest of the crate as it was.
+{
+  const PC = parseCatalog(CAT), PX = parseCatalog(CAT), spread = [];
+  const first = (key) => PX[key].find((s) => s.eps.length > 1);
+  excludeFiles(PX, ['whodunit', 'laugh'].map((key) => first(key).eps[1]).map((e) => e.id + '/' + e.f));
+  for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) {
+    if (CAT[key].o == null) { bad(`crates: next week's ${key} isn't a crate ('o')`); continue; }
+    for (const [label, Pk] of [['', PC], [', a file held out', PX]]) {
+      const names = new Set(CAT[key].s.map((s) => s.n)), S = STATIONS.find((x) => x.key === key);
+      if (Pk[key].length !== names.size || Pk[key].some((s) => !s.crate || !s.serial)) bad(`crates${label}: ${key} should play its ${names.size} series as one each, in order`);
+      const at = new Map(), next = Pk[key].map(() => 0), seen = Pk[key].map(() => new Set());
+      Pk[key].forEach((s, si) => s.eps.forEach((e, i) => at.set(e.id + '/' + e.f, [si, i])));
+      const segs = build(S, 0, Pk), L = segs[segs.length - 1].s + segs[segs.length - 1].d;
+      let out = 0, n = 0;
+      for (const g of segs) {
+        const p = g.k === 'prog' && g.pi === 0 && at.get(g.id + '/' + g.f);
+        if (!p) continue;
+        n++;
+        if (p[1] !== next[p[0]]) { if (!out) bad(`crates${label}: ${key} plays “${g.t}” (${Pk[key][p[0]].series}) out of the crate's order`); out++; }
+        next[p[0]] = (p[1] + 1) % Pk[key][p[0]].eps.length;
+        seen[p[0]].add(Math.min(3, Math.floor((4 * g.s) / L)));
+      }
+      if (!label) spread.push(`${key} ${n} episodes, ${seen.filter((q) => q.size === 4).length} of ${seen.length} series in every quarter of the week`);
+    }
+  }
+  console.log(`crates, next week: ${spread.join('; ')}`);
+}
 // Fair airplay (audit A6, 3 Dec): over four weeks with next week's breaks, every music station's items air within a
 // quarter of the median, or four plays of it where that's more. Before, the closest fit for an hour's last stretch looked across the next 90 at once, and
 // the longest pieces kept jumping the queue (Free Form's longest aired 296 times against a median of 84).
