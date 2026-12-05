@@ -117,7 +117,7 @@ const ID = 10, QH = 900, HOUR = 3600;
 // up to 29:50 on :00 or :30, up to 59:50 on :00, so it ends before the next top of the hour. Stories
 // and complete works start on any five-minute mark from which they end before the hour, and concerts
 // on :00 or :30. Anything that runs through a top of the hour gets the legal ID in the break between
-// tracks or movements nearest it, the natural break the FCC rule asks for; from the week of 14 Dec 2026,
+// tracks or movements nearest it, the natural break the FCC rule asks for; from the week of 7 Dec 2026,
 // read over it at :00 instead (the soft legal ID, below).
 // pb: the station break before a program, from its mark to the program's first sound, the load gap
 // included: ID (10 s), or a week's snapshot's own (brk; 12 s from the week of 7 Dec 2026, so every

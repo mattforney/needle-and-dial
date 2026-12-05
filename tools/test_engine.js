@@ -129,7 +129,7 @@ for (const S of STATIONS) {
 // Hour clocks, the schedule half of Gate B. Every top of the hour has the legal ID, at :00 exactly
 // or, inside a program longer than an hour, in the break between its items nearest the hour, or read
 // over it at :00 exactly (the soft legal ID: a mark on the recording playing then, sid, from the week of
-// 14 Dec 2026 on a station marked softId), and there are no legal IDs anywhere else. Every program starts right after a station break on a
+// 7 Dec 2026 on a station marked softId), and there are no legal IDs anywhere else. Every program starts right after a station break on a
 // minute its station's clock allows for its length (canStart), and only programs longer than an
 // hour run through a top of the hour. Nothing is faded out to make a break. pb: the week's station
 // break before a program (ID, or a snapshot's brk), its load gap included; a program its extra seconds
@@ -290,7 +290,7 @@ const audit = (label, S, segs) => {
   for (let i = 0; i < segs.length; i++) { const g = segs[i]; if (!(g.d > 0)) bad(`${label} seg ${i} non-positive d`); if (i && Math.abs(segs[i - 1].s + segs[i - 1].d - g.s) > 1e-6) bad(`${label} gap/overlap at ${i}`); if (g.k === 'interval' && g.d > MAX_FILLER) bad(`${label}: ${Math.round(g.d)} s of interval signal`); }
   const last = segs[segs.length - 1]; if (Math.abs(last.s + last.d - lenOf(segs)) > 1e-6) bad(`${label} does not end at its week's end, ${lenOf(segs) / HOUR} hours`);
 };
-// The soft legal ID (src/stations.json schedule.softId: from the week of 14 Dec 2026, on the Taper's Section and
+// The soft legal ID (src/stations.json schedule.softId: from the week of 7 Dec 2026, on the Taper's Section and
 // Nocturne). Built with it (buildStation's soft) for this catalog's weeks 0 and 1, each such station's week audits
 // clean, a program never stops for the legal ID, every top of the hour inside one has it read over it at :00 exactly
 // (clockAudit), its place in the week's run of legal IDs among the others (runOrder), and the takes are the station's
@@ -298,8 +298,8 @@ const audit = (label, S, segs) => {
 // sooner by the stops they no longer make. Every other station's week is the same with it as without it.
 {
   const first = weekOf(TABLE.schedule.softId.from);
-  if (first !== 3) bad(`the soft legal ID starts in week ${first}, not 3 (14 Dec 2026)`);
-  if (softWeek(first - 1) || !softWeek(first) || !softWeek(first + 60)) bad('softWeek: off before the week of 14 Dec 2026, on from it');
+  if (first !== 2) bad(`the soft legal ID starts in week ${first}, not 2 (7 Dec 2026)`);
+  if (softWeek(first - 1) || !softWeek(first) || !softWeek(first + 60)) bad('softWeek: off before the week of 7 Dec 2026, on from it');
   const marked = STATIONS.filter((S) => S.softId).map((S) => S.call).join(' ');
   if (marked !== 'WNOT KTPA') bad(`the stations marked for the soft legal ID: ${marked || 'none'}; expected WNOT KTPA`);
   const MAN = JSON.parse(fs.readFileSync(__dirname + '/../audio/announcements/manifest.json', 'utf8'));

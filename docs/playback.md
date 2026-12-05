@@ -90,7 +90,7 @@ interval signal, skipping any filler that won't load either.
 
 ## The soft legal ID
 
-From the week of 14 December, a program of music on KTPA or Nocturne that runs through the top of the hour has the
+From the week of 7 December, a program of music on KTPA or Nocturne that runs through the top of the hour has the
 legal ID read over it at :00 instead of stopping for it (`docs/schedule.md`).
 
 - The take is one of the station's two plain legal IDs, in turn, the voice alone: never the third with its slogan, and

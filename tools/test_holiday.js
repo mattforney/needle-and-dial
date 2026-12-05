@@ -110,7 +110,7 @@ ok(`WPGE: A Christmas Carol, its five parts in order from ${eve[0] ? clock(eve[0
 const show = H.tapers.s, ktpa = all(S('tapers'));
 const mid = ktpa.find((g) => g.hk === 'ny' && day(g.at) === '2026-12-31' && show.some((s) => s.i === g.id && s.nye != null && g.n === s.nye + 1));
 if (!mid || !(clock(mid.at) >= '23:58:00' && clock(mid.at) <= '23:59:59')) bad(`KTPA: New Year's Eve's midnight track starts ${mid ? clock(mid.at) : 'nowhere'}`);
-// With the soft legal ID (from the week of 14 Dec), the concert's other hours have it read over them at :00; midnight's,
+// With the soft legal ID (from the week of 7 Dec), the concert's other hours have it read over them at :00; midnight's,
 // over the countdown, goes in the break after the track instead (engine: clear).
 if (mid && api.softWeek(api.weekAt(mid.at))) {
   const i = ktpa.indexOf(mid), after = ktpa[i + 1], over = ktpa.filter((g) => g.hk === 'ny' && g.id === mid.id && day(g.at) === '2026-12-31' && g.sid);

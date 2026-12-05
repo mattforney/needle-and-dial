@@ -19,7 +19,7 @@
      "note": "The station break before each program, from its mark to the program's first sound, the load gap included. Snapshots for the week of 7 Dec 2026 on carry it (brk), so every recorded legal ID and sweeper fits; earlier weeks keep the engine's ID length, 10 s."
    },
    "softId": {
-     "from": "2026-12-14",
+     "from": "2026-12-07",
      "note": "From this Monday the legal ID is read over a program of music that runs through the top of the hour, at :00, on a station marked softId (the Taper's Section's concerts, Nocturne's longest works), instead of stopping it in a break between its tracks (the soft legal ID, Matt's idea and call, 30 Nov 2026; src/engine.js softWeek). Such programs end sooner by the IDs they no longer stop for, so weeks from it schedule differently, the same for every listener. Change it only to a Monday that hasn't begun, or the week on the air changes under its listeners."
    },
    "crate": {

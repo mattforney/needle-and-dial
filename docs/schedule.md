@@ -44,7 +44,7 @@ station's full playlist on request.
 - **Story Hour and Nocturne** start a piece on any five-minute mark from which it ends before the hour.
 - **KTPA's concerts** start on :00 or :30 and, like anything longer than an hour, run through the top of the hour,
   with the legal ID in the break between tracks or movements nearest it.
-- **The soft legal ID**: from the week of 14 December, on KTPA and Nocturne (`softId` on their lines), a program that
+- **The soft legal ID**: from the week of 7 December, on KTPA and Nocturne (`softId` on their lines), a program that
   runs through the top of the hour no longer stops for the legal ID. The ID is read over it at :00 instead, the
   station's two plain legal IDs in turn (call letters and city, name and frequency), the voice alone, and the program
   plays straight through.

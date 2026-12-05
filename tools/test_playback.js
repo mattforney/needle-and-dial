@@ -1444,7 +1444,7 @@ async function feedPlay(browser) {
   return finish(t, name, problems);
 }
 
-// The soft legal ID (src/engine.js softWeek, from the week of 14 Dec; ?softid=1 here, whatever the week): a concert on
+// The soft legal ID (src/engine.js softWeek, from the week of 7 Dec; ?softid=1 here, whatever the week): a concert on
 // the Taper's Section running through the top of the hour plays straight through it, and at :00 the station's plain
 // legal ID is read over it, with the screen locked. Through Web Audio the voice is mixed in (no player of its own) and
 // the music dips SOFT_DIP dB under it, then comes back up; on an iPhone, which plays straight, the voice comes from a
