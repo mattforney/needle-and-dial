@@ -88,6 +88,24 @@ interval signal, skipping any filler that won't load either.
   voice alone for a line too long for its bed or whose jingle awaits approval. A jingle needs its whole length to fit
   the break, and no chime follows it.
 
+## The soft legal ID
+
+From the week of 7 December, a program of music on KTPA or Nocturne that runs through the top of the hour has the
+legal ID read over it at :00 instead of stopping for it (`docs/schedule.md`).
+
+- The take is one of the station's two plain legal IDs, in turn, the voice alone: never the third with its slogan, and
+  never a jingle, whose bed would be music over music.
+- Through Web Audio (desktops and Android) the voice is mixed into the program, which dips 10 dB under it from the
+  take's start until its voice ends, then comes back up. The take is fetched and decoded in the minute before, and the
+  voice and the dip are set on the audio clock eight seconds ahead, so they come on time with the screen locked too.
+- On an iPhone, which plays the carrier straight, the voice comes from a player of its own over the music undipped:
+  Safari doesn't let a page set a player's volume. The power tap starts that player, as it does the keep-alive, so the
+  phone lets it play later with the screen locked.
+- Tuned in after :00, the voice joins where it has got to, if a second and a half of it is left. Tuned away, paused or
+  switched off, it stops, and the music comes back up.
+- `tools/check_log.js` reports the soft legal IDs in a debug log: how each played, and any the browser refused or that
+  weren't ready in time.
+
 ## iPhone and iPad
 
 - The carrier plays directly instead of through Web Audio, because Web Audio stops when the screen locks there.
@@ -105,7 +123,11 @@ interval signal, skipping any filler that won't load either.
 - `python3 tools/build.py --debug` also writes `dist/index-debug.html`, which shows the log without the address
   change, for phones.
 - `?audio=direct` or `?audio=webaudio` forces either audio path for testing, `?keepalive=0` turns the silent second
-  player off, and `?limiter=0` turns the limiter off (with the lower gains).
+  player off, and `?limiter=0` turns the limiter off (with the lower gains). With `?audio=direct` a computer reads the
+  soft legal ID as an iPhone does, from a player of its own over the music undipped.
+- `?softid=1` puts the soft legal ID in every week, to hear it before its first week, and `?softid=0` keeps it out of
+  every week, to hear the ID in the track break as before. Either way this page's KTPA and Nocturne then run on a
+  schedule of their own, not everyone else's.
 - `?debug=1&days=n` plays the schedule n days on, to hear a later week before it airs, and
   `?debug=1&at=<time>` plays it from that moment, within 60 days either way.
 - `?selftest=1` measures the limiter, the high-pass and the fades in the browser at hand and copies the results.

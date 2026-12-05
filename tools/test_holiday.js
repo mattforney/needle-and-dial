@@ -7,7 +7,8 @@
 //   - Christmas fills (78s, poems) between programs from noon on Christmas Eve to the end of Christmas Day
 //   - WJBX: its Christmas records only on Christmas Eve and Christmas Day, every one of them each day
 //   - Story Hour: A Christmas Carol whole and in order from 6 PM on Christmas Eve
-//   - The Taper's Section: a New Year's Eve concert with the track that has midnight in it starting just before
+//   - The Taper's Section: a New Year's Eve concert with the track that has midnight in it starting just before, no
+//     soft legal ID over it (the band's countdown), the hour's ID in the break after it
 //   - KAPO: Apollo 8's Christmas Eve tape at 7:11 PM Eastern on the 24th (6:11 PM Central, when it began in 1968),
 //     the missions resuming where they stopped
 //   - every station's weeks whole: segments end to end from Monday 00:00 Eastern to the next
@@ -109,8 +110,16 @@ ok(`WPGE: A Christmas Carol, its five parts in order from ${eve[0] ? clock(eve[0
 const show = H.tapers.s, ktpa = all(S('tapers'));
 const mid = ktpa.find((g) => g.hk === 'ny' && day(g.at) === '2026-12-31' && show.some((s) => s.i === g.id && s.nye != null && g.n === s.nye + 1));
 if (!mid || !(clock(mid.at) >= '23:58:00' && clock(mid.at) <= '23:59:59')) bad(`KTPA: New Year's Eve's midnight track starts ${mid ? clock(mid.at) : 'nowhere'}`);
+// With the soft legal ID (from the week of 7 Dec), the concert's other hours have it read over them at :00; midnight's,
+// over the countdown, goes in the break after the track instead (engine: clear).
+if (mid && api.softWeek(api.weekAt(mid.at))) {
+  const i = ktpa.indexOf(mid), after = ktpa[i + 1], over = ktpa.filter((g) => g.hk === 'ny' && g.id === mid.id && day(g.at) === '2026-12-31' && g.sid);
+  if (mid.sid) bad("KTPA: a soft legal ID over New Year's Eve's countdown");
+  if (!after || after.k !== 'id' || after.pi !== -1) bad(`KTPA: after New Year's Eve's midnight track, ${after ? after.k : 'nothing'} rather than the legal ID`);
+  if (!over.length || over.some((g) => g.sid.some(([off]) => clock(g.at + off).slice(3) !== '00:00'))) bad(`KTPA: the concert's other hours on New Year's Eve should have the soft legal ID at :00: ${over.length} marked`);
+}
 if (!ktpa.some((g) => g.hk === 'ny' && day(g.at) === '2027-01-01' && g.n === 1)) bad('KTPA: no New Year\'s Eve concert on New Year\'s Day');
-ok(`KTPA: New Year's Eve concert, "${mid ? mid.t : '?'}" from ${mid ? clock(mid.at) : '?'}`);
+ok(`KTPA: New Year's Eve concert, "${mid ? mid.t : '?'}" from ${mid ? clock(mid.at) : '?'}, the hour's legal ID after it${mid && ktpa[ktpa.indexOf(mid) + 1] ? ' at ' + clock(ktpa[ktpa.indexOf(mid) + 1].at) : ''}`);
 
 // KAPO: Apollo 8's Christmas Eve tape from 7:11 PM Eastern, when it began (6:11 PM Central; 00:11 UTC on the 25th), and
 // the tape it broke into resuming where it stopped.

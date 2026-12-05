@@ -12,7 +12,8 @@
 // code 0 pass, 1 fail, 2 when the file has no log lines. Logs from builds of 27 Nov on also get a
 // verdict on record timing: start points missed, or records running well behind the schedule. Logs from
 // builds that play the stations' recorded announcements (28 Nov on) get one on the station breaks: what
-// each played, and any the page couldn't ready in time. A log pasted through a chat app, with a
+// each played, and any the page couldn't ready in time; and from 4 Dec on, one on the soft legal IDs read over
+// the music at the top of the hour. A log pasted through a chat app, with a
 // "[11/26/2026 2:31 PM] Name: " header on each message and lines cut between messages, is fine.
 'use strict';
 const fs = require('fs');
@@ -189,6 +190,35 @@ function stationBreaks(lines, out) {
   return { ok: !problems.length, problems, count: rec.length };
 }
 
+// The soft legal ID (builds from 4 Dec on): the station's legal ID read over a program of music at the top of the
+// hour, from a line for each ("soft ID: KTPA legal-1 over “Title”, the music 10 dB under it", through Web Audio; "…,
+// from a player of its own, the music undipped", playing straight, as on an iPhone; ", joined 1.6 s in" after a
+// tune-in). Each should play: refused by the browser, not loaded, or not ready in time is a failure, and so is the
+// voice's player refused at power on, which leaves an iPhone none to read them with. A stop (tuned away, off the
+// station, the power off) is the listener's doing and is only counted. Null for a log with none of them.
+const SOFT_LINE = /^soft ID: (\S+) (\S+) over “.*”(?:, in [\d.]+ s|, joined ([\d.]+) s in)?, (the music \d+ dB under it|from a player of its own, the music undipped)$/;
+function softIds(lines, out) {
+  const on = lines.findIndex((L) => L.msg === 'power on'), seg = on >= 0 ? lines.slice(on) : lines;
+  const read = [], problems = [], stops = [];
+  for (const L of seg) {
+    const m = SOFT_LINE.exec(L.msg);
+    if (m) { read.push({ L, call: m[1], take: m[2], joined: !!m[3], how: /player of its own/.test(m[4]) ? 'player' : 'mix' }); continue; }
+    let x;
+    if ((x = /^soft ID refused \(its player\): (.*)$/.exec(L.msg))) problems.push(`${L.at} the browser refused the soft ID's player: ${x[1]}`);
+    else if ((x = /^soft ID player refused: (.*)$/.exec(L.msg))) problems.push(`${L.at} the power tap couldn't start the soft ID's player (${x[1]}), so this phone can't read it over the music`);
+    else if ((x = /^soft ID: (\S+) (\S+) wouldn't load on its player$/.exec(L.msg))) problems.push(`${L.at} ${x[1]} ${x[2]} wouldn't load on the soft ID's player`);
+    else if ((x = /^soft ID: (\S+) (\S+) not ready at the top of the hour/.exec(L.msg))) problems.push(`${L.at} ${x[1]} ${x[2]} wasn't ready at the top of the hour`);
+    else if ((x = /^couldn't ready (\S+) (\S+) for the soft ID: (.*)$/.exec(L.msg))) problems.push(`${L.at} ${x[1]} ${x[2]} couldn't be readied for the soft ID: ${x[3]}`);
+    else if ((x = /^soft ID: (\S+) has no plain legal ID on this page$/.exec(L.msg))) problems.push(`${L.at} ${x[1]} has no plain legal ID on this page to read over the music`);
+    else if ((x = /^soft ID stopped: (.*)$/.exec(L.msg))) stops.push(x[1]);
+  }
+  if (!read.length && !problems.length) return null;
+  const bg = read.filter((r) => r.L.bg).length, mix = read.filter((r) => r.how === 'mix').length, joined = read.filter((r) => r.joined).length;
+  const how = [mix && `${mix} mixed in, the music dipped`, read.length - mix && `${read.length - mix} from a player of its own, the music undipped`].filter(Boolean).join(', ');
+  out.push(`  Soft legal IDs   ${read.length}${read.length ? ` (${bg === read.length ? 'all' : bg || 'none'} while locked): ${how}` : ''}${joined ? `; ${joined} joined after :00` : ''}${stops.length ? `; ${n(stops.length, 'stopped', 'stopped')} by the listener (${[...new Set(stops)].join(', ')})` : ''}`);
+  return { ok: !problems.length, problems, count: read.length };
+}
+
 function check(text, opt = {}) {
   const need = (opt.hours ?? 2) * 3600, slow = opt.start ?? 10, quiet = opt.quiet ?? 75, wake = opt.wake ?? 60;
   let { header, lines } = parse(text);
@@ -239,11 +269,12 @@ function check(text, opt = {}) {
   if (!stretches.length) {
     // A desktop run, or a phone that stayed awake: nothing for Gate B, but the record timing still counts.
     out.push('The screen was never locked with the radio on, so this log says nothing about Gate B.');
-    const on = lines.findIndex((L) => L.msg === 'power on'), T = recordTiming(on >= 0 ? lines.slice(on) : lines, lines, out), B = stationBreaks(lines, out);
+    const on = lines.findIndex((L) => L.msg === 'power on'), T = recordTiming(on >= 0 ? lines.slice(on) : lines, lines, out), B = stationBreaks(lines, out), V = softIds(lines, out);
     out.push('', 'Gate B, locked phone: not tested');
     if (T.timed) out.push('', `Record timing: ${T.timing.length ? 'FAIL' : 'PASS'}`, ...T.timing.map((p) => '  - ' + p));
     if (B) out.push('', `Station breaks: ${B.ok ? 'PASS' : 'FAIL'}`, ...B.problems.map((p) => '  - ' + p));
-    return { ok: false, report: out.join('\n'), problems: ['never locked'], timing: T.timed ? { ok: !T.timing.length, problems: T.timing, starts: T.starts.length } : null, breaks: B };
+    if (V) out.push('', `Soft legal IDs: ${V.ok ? 'PASS' : 'FAIL'}`, ...V.problems.map((p) => '  - ' + p));
+    return { ok: false, report: out.join('\n'), problems: ['never locked'], timing: T.timed ? { ok: !T.timing.length, problems: T.timing, starts: T.starts.length } : null, breaks: B, soft: V };
   }
   const S = runs.reduce((a, b) => (b.to - b.from > a.to - a.from ? b : a));
   const dur = S.to - S.from, inS = lines.slice(S.i0, S.i1), end = lines[S.i1];
@@ -317,7 +348,7 @@ function check(text, opt = {}) {
     else if (/keep-alive PAUSED/.test(L.msg)) notes.push(`${L.at} the heartbeat found the keep-alive paused`);
   }
 
-  const { timing, starts, timed } = recordTiming(inS, lines, out), B = stationBreaks(lines, out);
+  const { timing, starts, timed } = recordTiming(inS, lines, out), B = stationBreaks(lines, out), V = softIds(lines, out);
 
   const count = (re) => inS.filter((L) => re.test(L.msg)).length;
   const other = [[/^network stalled/, 'network stall', 'network stalls'], [/^file (ended before|is shorter than) its slot/, 'file ran short of its slot (filled)', 'files ran short of their slot (filled)'], [/^file reported ended at /, 'file reported ended early (loaded again)', 'files reported ended early (loaded again)'], [/^resync/, 'resync', 'resyncs'], [/^scheduler was asleep/, 'scheduler nap', 'scheduler naps'], [/^trying the recording again/, 'retry', 'retries'], [/^retry \d+: stalled/, 'stall retry (asked for the recording again)', 'stall retries (asked for the recording again)']].map(([re, one, many]) => [count(re), one, many]).filter(([k]) => k).map(([k, one, many]) => n(k, one, many));
@@ -329,7 +360,8 @@ function check(text, opt = {}) {
   out.push('', `Gate B, locked phone: ${ok ? 'PASS' : 'FAIL'}`, ...problems.map((p) => '  - ' + p));
   if (timed) out.push('', `Record timing: ${timing.length ? 'FAIL' : 'PASS'}`, ...timing.map((p) => '  - ' + p));
   if (B) out.push('', `Station breaks: ${B.ok ? 'PASS' : 'FAIL'}`, ...B.problems.map((p) => '  - ' + p));
-  return { ok, report: out.join('\n'), problems, timing: timed ? { ok: !timing.length, problems: timing, starts: starts.length } : null, breaks: B, stretch: { from: S.from, to: S.to, dur, wakes: S.wakes.length, longest: S.longest }, changes: changes.length, stops: stops.length };
+  if (V) out.push('', `Soft legal IDs: ${V.ok ? 'PASS' : 'FAIL'}`, ...V.problems.map((p) => '  - ' + p));
+  return { ok, report: out.join('\n'), problems, timing: timed ? { ok: !timing.length, problems: timing, starts: starts.length } : null, breaks: B, soft: V, stretch: { from: S.from, to: S.to, dur, wakes: S.wakes.length, longest: S.longest }, changes: changes.length, stops: stops.length };
 }
 
 module.exports = { parse, check };

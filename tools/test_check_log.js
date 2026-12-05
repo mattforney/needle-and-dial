@@ -262,6 +262,17 @@ const fine = [brk(2, 'legal-1 and the chime', 'id'), brk(4, 'sweeper-1 and the c
   const r = check(synth({ edit: breaks(brk(4, ''), brk(6, '', 'id')) }));
   expect('breaks: older builds have no verdict', r.ok && r.breaks === null && !/Station breaks/.test(r.report), r);
 }
+// The soft legal ID (builds from 4 Dec on): read over the music at the top of the hour, mixed in or from the second
+// player; a stop by the listener is counted, a refusal or a take not ready fails.
+{
+  const soft = (k, msg, dt = 30) => (ev) => { const c = changeAt(ev, k); ev.push({ t: c.t + dt, msg, bg: true }); };
+  const r = check(synth({ edit: breaks(soft(3, 'soft ID: KTPA legal-1 over “Dark Star >”, in 7.9 s, the music 10 dB under it'), soft(23, 'soft ID: KTPA legal-2 over “Morning Dew”, joined 1.6 s in, the music 10 dB under it'), soft(23, 'soft ID stopped: tuned away', 33)) }));
+  expect('soft IDs: clean', r.ok && r.soft && r.soft.ok && r.soft.count === 2 && /Soft legal IDs {3}2 \(all while locked\): 2 mixed in, the music dipped; 1 joined after :00; 1 stopped by the listener \(tuned away\)$/m.test(r.report) && /Soft legal IDs: PASS/.test(r.report), r);
+  const f = check(synth({ edit: breaks(soft(3, 'soft ID: WNOT legal-1 over “Symphony No. 9: IV. Finale”, from a player of its own, the music undipped'), soft(23, 'soft ID refused (its player): NotAllowedError simulated'), soft(30, "couldn't ready KTPA legal-2 for the soft ID: HTTP 404")) }));
+  expect('soft IDs: refused and not readied fail', f.ok && f.soft && !f.soft.ok && /Soft legal IDs {3}1 \(all while locked\): 1 from a player of its own, the music undipped$/m.test(f.report) && /Soft legal IDs: FAIL\n {2}- \d\d:\d\d:\d\d the browser refused the soft ID's player: NotAllowedError simulated\n {2}- \d\d:\d\d:\d\d KTPA legal-2 couldn't be readied for the soft ID: HTTP 404/.test(f.report), f);
+  const none = check(synth({}));
+  expect('soft IDs: a log without them has no verdict', none.soft === null && !/Soft legal IDs/.test(none.report), none);
+}
 // A stall retry (from 30 Nov): the page asks for the recording again, and the change is timed from its
 // first "→" to the sound, not taken for one that never started.
 const stallRetry = (k, sound) => (ev) => {

@@ -44,6 +44,18 @@ station's full playlist on request.
 - **Story Hour and Nocturne** start a piece on any five-minute mark from which it ends before the hour.
 - **KTPA's concerts** start on :00 or :30 and, like anything longer than an hour, run through the top of the hour,
   with the legal ID in the break between tracks or movements nearest it.
+- **The soft legal ID**: from the week of 7 December, on KTPA and Nocturne (`softId` on their lines), a program that
+  runs through the top of the hour no longer stops for the legal ID. The ID is read over it at :00 instead, the
+  station's two plain legal IDs in turn (call letters and city, name and frequency), the voice alone, and the program
+  plays straight through.
+  - The recording playing at :00 carries the moment (`sid`: seconds into its slot, and its place in the week's run of
+    legal IDs), and the page reads the ID over it there (`docs/playback.md`).
+  - Such programs end sooner by the stops they no longer make, so KTPA's and Nocturne's weeks from then on schedule
+    differently, the same for every listener; every other station's week is the same with it as without it.
+  - Spoken word keeps its break: Story Hour's long readings, A Christmas Carol on Christmas Eve. A voice over a voice
+    would be heard as neither.
+  - On New Year's Eve the track with midnight in it, the band's countdown, has no voice over it: that hour's ID goes in
+    the break after the track, as before.
 - **6925**, on shortwave, keeps no clock, as a pirate wouldn't:
   - A show starts on any five-minute mark and runs through the hour as long as it lasts.
   - There is no legal ID: it identifies itself in its breaks, the one on the hour from its top-of-hour lines.
@@ -52,5 +64,6 @@ station's full playlist on request.
     order. Each show's place comes from a hash of its own Archive item and file, so a show added to the library or
     taken out of it moves the others by its length and leaves their order alone.
 
-The schedule's settings (the weeks' start, the load gap, the break, 6925's 180 hours) are in `src/stations.json`, each
-with a note, and each station's own rules (`clock`, `longForm`, its filler) are on its line there.
+The schedule's settings (the weeks' start, the load gap, the break, the soft legal ID's first week, 6925's 180 hours)
+are in `src/stations.json`, each with a note, and each station's own rules (`clock`, `longForm`, `softId`, its filler)
+are on its line there.

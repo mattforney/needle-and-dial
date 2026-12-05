@@ -64,7 +64,7 @@ const OWN = JSON.parse(HTML.split('<script id="catalog" type="application/json">
 const FILES = Array.isArray(OWN) ? OWN.filter((s) => s && s.src).map((s) => s.src) : [];
 const INLINE = Array.isArray(OWN) ? OWN.map((s) => (s && s.src ? JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), s.src), 'utf8')) : s)) : OWN;
 const snapshotted = Array.isArray(INLINE); // pages built before weekly snapshots inline one catalog
-const api = new Function('CAT', code + `\nreturn { STATIONS, parseCatalog, makeScheduler, ia${snapshotted ? ', loadSnapshots, schedulerFor, EPOCH, WEEK, weekOf' : ''}${/function weekStart/.test(code) ? ', weekStart, weekAt' : ''}${/function annPick/.test(code) ? ', annPick, annChime' : ''}${/const annChoose/.test(code) ? ', annChoose' : ''} };`)(null);
+const api = new Function('CAT', code + `\nreturn { STATIONS, parseCatalog, makeScheduler, ia${snapshotted ? ', loadSnapshots, schedulerFor, EPOCH, WEEK, weekOf' : ''}${/function weekStart/.test(code) ? ', weekStart, weekAt' : ''}${/function annPick/.test(code) ? ', annPick, annChime' : ''}${/const annChoose/.test(code) ? ', annChoose' : ''}${/function annSoft/.test(code) ? ', annSoft, softWeek' : ''} };`)(null);
 // The stations' recorded announcements the page carries (tools/build.py), served from beside it.
 const ANN = HTML.includes('<script id="announcements"') ? JSON.parse(HTML.split('<script id="announcements" type="application/json">')[1].split('</script>')[0]) : null;
 // The Jukebox's records come in files beside the page (dist/jukebox/), which the page fetches once it's up: the
@@ -1444,6 +1444,71 @@ async function feedPlay(browser) {
   return finish(t, name, problems);
 }
 
+// The soft legal ID (src/engine.js softWeek, from the week of 7 Dec; ?softid=1 here, whatever the week): a concert on
+// the Taper's Section running through the top of the hour plays straight through it, and at :00 the station's plain
+// legal ID is read over it, with the screen locked. Through Web Audio the voice is mixed in (no player of its own) and
+// the music dips SOFT_DIP dB under it, then comes back up; on an iPhone, which plays straight, the voice comes from a
+// player of its own, started by the power tap, over the music undipped. late: off the station from ten seconds before
+// :00, back on it a second after, so the voice joins where it has got to; then over to Free Form while it's still
+// being read, so it stops and the music comes back up.
+const KTPA = api.STATIONS.find((x) => x.key === 'tapers');
+const SCH_SOFT = snapshotted && api.softWeek && KTPA ? api.schedulerFor(api.loadSnapshots(withCrates(INLINE)), { soft: true }) : null;
+async function softPlay(browser, ua, late) {
+  const name = 'soft legal ID read over a concert at the top of the hour' + (late ? ': tuned in after :00, then away' : '') + (ua ? ' · iPhone' : PARAMS ? '' : NOPARAMS);
+  if (!SCH_SOFT || !ANN || !ANN.tapers) return { name, ok: !snapshotted || !api.softWeek, problems: snapshotted && api.softWeek ? ['the page carries no announcements for KTPA'] : [], log: '' };
+  // A recording of a concert with a top of the hour in it, at least 30 s in and 15 s from its end.
+  const nx = (c) => SCH_SOFT.at(KTPA, c.start + c.seg.d + 0.01);
+  let c = SCH_SOFT.at(KTPA, tnow() + 120), mark = null;
+  for (let k = 0; k < 20000 && !mark; k++) { const m = c.seg.f && c.seg.sid && c.seg.sid.find(([off]) => off >= 30 && off <= c.seg.d - 15); if (m) mark = m; else c = nx(c); }
+  if (!mark) return { name, ok: false, problems: ['no top of the hour inside a KTPA recording within reach'], log: '' };
+  const T = c.start + mark[0], take = api.annSoft(ANN.tapers, mark[1]), file = take.file.split('?')[0];
+  const sc = { at: T, first: c, lead: 20, qs: 'softid=1', tune: ['FM', KTPA.f], len: { [url(c.seg)]: (c.seg.skip || 0) + c.seg.d - (c.seg.lead || 0) + 5 } };
+  wavFor(sc, url(c.seg)); // a long stand-in, made now, so the fake server isn't slow with its first answer
+  const t = await open(browser, sc, { strict: true, timers: 'slow', ua });
+  const { page } = t, problems = [];
+  await page.evaluate(() => window.__lock());
+  const st = () => page.evaluate((f) => { const A = window.SKY.A; return { duck: A.duck ? A.duck.gain.value : null, src: A.el.currentSrc, t: A.el.currentTime, paused: A.el.paused, voice: [...window.__T.players].filter((m) => m !== A.el && !m.paused && !m.ended && (m.currentSrc || '').includes(f)).map((m) => m.currentTime) }; }, file);
+  const lo = Math.pow(10, -10 / 20);
+  if (late) {
+    await until(page, T - 10);
+    await page.evaluate(() => window.SKY.sweepTo('FM', 99.1, 1)); // off the station before :00
+    await until(page, T + 1);
+    await page.evaluate((f) => window.SKY.sweepTo('FM', f, 1), KTPA.f); // and back on it after the ID began, with the screen locked
+    await until(page, T + 2.6);
+    const s1 = await st();
+    if (ua ? !s1.voice.length : PARAMS && !(Math.abs(s1.duck - lo) < 0.06)) problems.push(ua ? 'tuned in after :00, the voice should join on its player' : `tuned in after :00, the music should be ${(20 * Math.log10(lo)).toFixed(0)} dB under the voice: the dip is at ${s1.duck && s1.duck.toFixed(3)}`);
+    await page.evaluate((f) => window.SKY.sweepTo('FM', f, 1), api.STATIONS.find((x) => x.key === 'freeform').f); // over to Free Form, while it's still being read
+    await sleep(1500);
+    const s2 = await st();
+    if (s2.voice.length) problems.push('tuned away, the voice should stop');
+    if (PARAMS && s2.duck != null && !(s2.duck > 0.97)) problems.push(`tuned away, the music should come back up: the dip is at ${s2.duck.toFixed(3)}`);
+  } else {
+    await until(page, T + 1.5);
+    const s1 = await st();
+    if (s1.src !== url(c.seg) || s1.paused) problems.push(`at :00 the concert should play on: the carrier has ${s1.paused ? 'stopped on ' : ''}${decodeURIComponent(s1.src.split('/').pop()).slice(0, 50)}`);
+    if (ua) { if (!s1.voice.length) problems.push(`at :00, ${take.id} should play from a player of its own`); }
+    else if (s1.voice.length) problems.push('through Web Audio the voice should be mixed in, not played from a player of its own');
+    if (!ua && PARAMS && !(Math.abs(s1.duck - lo) < 0.06)) problems.push(`at :00 the music should be ${(20 * Math.log10(lo)).toFixed(0)} dB under the voice: the dip is at ${s1.duck.toFixed(3)}`);
+    await until(page, T + take.end + 2);
+    const s2 = await st();
+    if (s2.src !== url(c.seg) || s2.paused || !(s2.t > s1.t + 2)) problems.push(`after the ID the concert should still be playing: ${decodeURIComponent(s2.src.split('/').pop()).slice(0, 50)} at ${s2.t.toFixed(1)} s, from ${s1.t.toFixed(1)} s`);
+    if (s2.voice.length) problems.push('the voice should be over');
+    if (!ua && PARAMS && !(s2.duck > 0.97)) problems.push(`after the voice the music should come back up: the dip is at ${s2.duck.toFixed(3)}`);
+  }
+  const log = await page.evaluate(() => window.SKY.log()), esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const line = new RegExp(`soft ID: ${KTPA.call} (\\S+) over “${esc(c.seg.t || '')}”(.*)`).exec(log);
+  const how = ua ? /, from a player of its own, the music undipped$/ : /, the music 10 dB under it$/;
+  if (!line) problems.push('no line in the log for the soft ID');
+  else {
+    if (line[1] !== take.id) problems.push(`the soft ID should be ${take.id}, the station's plain legal IDs in turn: ${line[0]}`);
+    if (!how.test(line[2]) || (late && !/, joined \d+\.\d s in/.test(line[2]))) problems.push('the soft ID line: ' + line[0]);
+  }
+  if (late && !/soft ID stopped: tuned away/.test(log)) problems.push('the log should say the soft ID stopped as the station was tuned away');
+  if (new RegExp(`→ ${KTPA.call} id\\b`).test(log)) problems.push('the concert stopped for a legal ID: ' + new RegExp(`→ ${KTPA.call} id.*`).exec(log)[0]);
+  if (/soft ID refused|couldn't ready|not ready at the top of the hour|soft ID player refused/.test(log)) problems.push('unexpected: ' + /.*(soft ID refused|couldn't ready|not ready at the top of the hour|soft ID player refused).*/.exec(log)[0]);
+  return finish(t, name, problems);
+}
+
 // Mission Control closes up a tape's long dead air: a piece that ends a second into it is followed, with no
 // break between, by the same file from a second before the talk resumes (jump). Tuned in with the screen
 // locked on a strict browser, the page loads the file again from there and plays on, on time.
@@ -1504,6 +1569,8 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push([sc.name + ' · ' + opt.label, () => run(browser, sc, opt)]);
   const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
+    ['soft legal ID read over a concert at the top of the hour', () => softPlay(browser)], ['soft legal ID read over a concert at the top of the hour · iPhone', () => softPlay(browser, IPHONE)],
+    ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away', () => softPlay(browser, null, true)], ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away · iPhone', () => softPlay(browser, IPHONE, true)],
     ['the Jukebox: its records arrive after the page, then WJBX plays from them', () => jukeboxPlay(browser)],
     ["the Jukebox: its week's records fail six times, past the four tries it used to give up after, then come", () => crateRetry(browser)],
     ['the Jukebox: back in view or back online, the page asks for its records again at once', () => crateWake(browser)],

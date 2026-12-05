@@ -117,7 +117,8 @@ const ID = 10, QH = 900, HOUR = 3600;
 // up to 29:50 on :00 or :30, up to 59:50 on :00, so it ends before the next top of the hour. Stories
 // and complete works start on any five-minute mark from which they end before the hour, and concerts
 // on :00 or :30. Anything that runs through a top of the hour gets the legal ID in the break between
-// tracks or movements nearest it, the natural break the FCC rule asks for.
+// tracks or movements nearest it, the natural break the FCC rule asks for; from the week of 7 Dec 2026,
+// read over it at :00 instead (the soft legal ID, below).
 // pb: the station break before a program, from its mark to the program's first sound, the load gap
 // included: ID (10 s), or a week's snapshot's own (brk; 12 s from the week of 7 Dec 2026, so every
 // recorded ID and sweeper fits it). IDs inside a program and at the top of the hour on music stations
@@ -136,10 +137,26 @@ function canStart(S, d, B, pb = ID) {
   if (!S.clock) return B % QH === 0 && B % stepFor(d, pb) === 0;
   return B % (S.clock * 60) === 0 && (d > HOUR - pb || B + pb + d <= (Math.floor(B / HOUR) + 1) * HOUR);
 }
-// When a program whose break is at B ends: a legal ID joins it for each top of the hour it runs through.
-// In a week with a load gap the program's first recording takes its lead out of the break before it, so
-// the program itself starts where it always would, 10 s after its break, and keeps to the same clock.
-function endOf(B, items, pb = ID) { let t = B + pb - (items[0].lead || 0), top = (Math.floor(t / HOUR) + 1) * HOUR; for (const it of items) { if (t + it.d > top) { t += ID; top += HOUR; } t += it.d; } return t; }
+// When a program whose break is at B ends: a legal ID joins it for each top of the hour it runs through,
+// unless the ID is read over it (soft). In a week with a load gap the program's first recording takes its
+// lead out of the break before it, so the program itself starts where it always would, 10 s after its
+// break, and keeps to the same clock.
+function endOf(B, items, pb = ID, soft = false) { let t = B + pb - (items[0].lead || 0), top = (Math.floor(t / HOUR) + 1) * HOUR; for (const it of items) { if (t + it.d > top) { if (!soft) t += ID; top += HOUR; } t += it.d; } return t; }
+// The soft legal ID (Matt's idea and call, 30 Nov; built 4 Dec 2026). From the Monday TABLE.schedule.softId.from,
+// on a station of music marked softId (the Taper's Section, Nocturne), a program that runs through the top of
+// the hour no longer stops in a break between its tracks for the legal ID: the ID is read over it at :00, the
+// American way, and the program plays straight through. Spoken word keeps its break (Story Hour's long readings,
+// A Christmas Carol on Christmas Eve): a voice over a voice would be heard as neither. The recording
+// that has a top of the hour in it carries the moment (sid: [seconds into its slot, n], n its place in the
+// week's run of legal IDs, as a break's is), and the page reads one of the station's plain legal IDs over it
+// there (annSoft), the voice alone, the music dipped under it where the page plays through Web Audio. Programs
+// end sooner by the IDs they no longer stop for, so the schedule from that week on differs, the same for every
+// listener. The one hour kept clear is midnight on New Year's Eve, when the Taper's Section's concert plays the
+// band's countdown (holTargets: clear): that hour's ID goes in the break after the track, as before.
+// buildStation's soft: true or false builds a week with or without it whatever its date (the page's ?softid=1
+// or 0, to hear it before then, or the old way after).
+const SOFT_DAY = Date.parse(TABLE.schedule.softId.from + 'T00:00:00Z') / 1000 / DAY;
+const softWeek = (k) => EPOCH_DAY + 7 * k >= SOFT_DAY;
 const SEGUE = />\s*$/; // a live track that runs straight into the next
 const HUM = 150; // Hz: the hum filter's cutoff, for raw control-room recordings (Mission Control's tapes carry 60 Hz mains hum)
 // Station breaks are read in the station's own recorded voice (audio/announcements): a legal ID at each
@@ -163,15 +180,22 @@ function annPick(list, seg, room) { for (let j = 0; j < list.length; j++) { cons
 // For a break: a, the station's recordings by kind (legal, sweeper, and top where it has jingles).
 // A sweeper for one year only (the Jukebox names each week's year) airs only in a week of that year (seg.yr).
 const annChoose = (a, seg, room) => (seg.k === 'id' ? annPick(a.top || [], seg, room) || annPick(a.legal || [], seg, room) : annPick((a.sweeper || []).filter((c) => !c.yr || c.yr === seg.yr), seg, room));
+// The soft legal ID's take, by its place in the week's run of legal IDs (n): the station's two plain legal IDs
+// in turn, call letters and city, name and frequency, in either order. They're its two shortest; the third adds
+// a slogan ("Mics up, levels set, here we go"). The voice alone, never a jingle: its bed would be music over music.
+function annSoft(a, n) {
+  const list = a.legal || [], two = new Set(list.slice().sort((x, y) => x.end - y.end).slice(0, 2)), plain = list.filter((c) => two.has(c));
+  return plain.length ? plain[(n || 0) % plain.length] : null;
+}
 // The first allowed break at or after t for program b. A gap too long for interval signal (a minute)
 // and too short for the station's shortest filler (`least`) can't be filled, so skip a break that
 // would leave one before it, or a program end that would leave one before the top of the hour.
-function startFor(S, b, t, least, pb = ID) {
+function startFor(S, b, t, least, pb = ID, soft = false) {
   const bad = (g) => g > 60 && g < least, first = Math.ceil(t / 300) * 300;
   for (let B = first; B < first + 12 * HOUR; B += 300) {
     if (!canStart(S, b.d, B, pb) || bad(B - t)) continue;
     if (S.free) return B; // no top of the hour to reach
-    const E = endOf(B, b.pg.items, pb);
+    const E = endOf(B, b.pg.items, pb, soft);
     if (!bad(Math.ceil(E / HOUR) * HOUR - E)) return B;
   }
   let B = first; while (!canStart(S, b.d, B, pb)) B += 300; return B; // none avoids it: the audit will say so
@@ -270,7 +294,8 @@ function holTargets(S, week, P) {
       if (!show) continue;
       const before = show.nye != null ? show.items.slice(0, show.nye).reduce((a, x) => a + x.d, 0) : null;
       const at = md === '12-31' ? (before != null ? D + 24 * HOUR - before - 60 : D + 21.5 * HOUR) : D + 20 * HOUR;
-      out.push({ at: Math.round(at / 60) * 60, pg: { meta: show.meta, items: show.items }, exact: true, end: D + 30 * HOUR });
+      // clear: the midnight track, the countdown, which no soft legal ID talks over (buildStation)
+      out.push({ at: Math.round(at / 60) * 60, pg: Object.assign({ meta: show.meta, items: show.items }, md === '12-31' && show.nye != null ? { clear: show.nye } : {}), exact: true, end: D + 30 * HOUR });
       continue;
     }
     const end = D + day.h1 * HOUR; // a program that can't start by the end of its day's hours waits for another day
@@ -308,9 +333,12 @@ function programStream(S, P, r) {
   return () => { if (!q.length) q = refill(); return { items: [q.shift()], meta: null }; };
 }
 
-function buildStation(S, week, P) {
+// soft: whether a program running through the top of the hour has its legal ID read over it, on a station marked
+// softId (softWeek); true or false whatever the week's date, or left out for the week's own.
+function buildStation(S, week, P, soft) {
   if (S.type === 'feed') return buildFeed(S, week, P);
   const L = weekLen(week); // 168 hours, or 167 or 169 in a week the clocks change
+  soft = !!S.softId && (soft == null ? softWeek(week) : !!soft);
   if (!onAir(S, P)) return [{ k: 'interval', s: 0, d: L }];
   const r = rng(hash(S.key) ^ Math.imul(week + 7, 2654435761));
   const segs = []; let t = 0;
@@ -397,7 +425,7 @@ function buildStation(S, week, P) {
     let pick = -1, best = Infinity;
     waiting.forEach((b, i) => {
       if (waiting.findIndex((x) => who(x) === who(b)) !== i) return;
-      const pb = breakFor(S, b.d, PB), B = startFor(S, b, t, least, pb);
+      const pb = breakFor(S, b.d, PB), B = startFor(S, b, t, least, pb, soft);
       if (B + pb + b.d + ID * (Math.ceil((b.d + pb) / HOUR) + 1) > L) return;
       const cost = B - t + (who(b) === last && !b.pg.items[0].sr ? 600 : 0) - 120 * b.passed;
       if (cost < best) { best = cost; pick = i; }
@@ -408,7 +436,7 @@ function buildStation(S, week, P) {
     // One that would start after the end of its day's hours waits for another day.
     let b = null;
     const span = (h) => h.pg.items.reduce((a, x) => a + x.d, 0) - (h.pg.items[0].lead || 0);
-    const holStart = (h, hd, hpb) => (h.exact ? Math.max(Math.ceil(t), h.at - hpb) : startFor(S, { pg: h.pg, d: hd }, t, least, hpb));
+    const holStart = (h, hd, hpb) => (h.exact ? Math.max(Math.ceil(t), h.at - hpb) : startFor(S, { pg: h.pg, d: hd }, t, least, hpb, soft));
     for (let i = 0; i < hq.length; ) { const h = hq[i], hd = span(h); if (holStart(h, hd, breakFor(S, hd, PB)) < h.end) i++; else hq.splice(i, 1); }
     if (hq.length) {
       const ex = hq.find((x) => x.exact), exB = ex ? ex.at - breakFor(S, span(ex), PB) : Infinity;
@@ -417,9 +445,9 @@ function buildStation(S, week, P) {
         const h = hq[0], hd = span(h), hpb = breakFor(S, hd, PB), hB = holStart(h, hd, hpb);
         let due;
         if (pick < 0) due = hB + hpb + hd + ID * (Math.ceil((hd + hpb) / HOUR) + 1) <= L;
-        else { const w = waiting[pick], wpb = breakFor(S, w.d, PB), WB = startFor(S, w, t, least, wpb), WE = WB + wpb + w.d; due = WB >= h.at - 900 || WE > h.at + 900; if (!due) nextE = WE; }
+        else { const w = waiting[pick], wpb = breakFor(S, w.d, PB), WB = startFor(S, w, t, least, wpb, soft), WE = WB + wpb + w.d; due = WB >= h.at - 900 || WE > h.at + 900; if (!due) nextE = WE; }
         if (due) { next = h; nextE = hB + hpb + hd; }
-      } else if (pick >= 0) { const w = waiting[pick], wpb = breakFor(S, w.d, PB); nextE = startFor(S, w, t, least, wpb) + wpb + w.d; }
+      } else if (pick >= 0) { const w = waiting[pick], wpb = breakFor(S, w.d, PB); nextE = startFor(S, w, t, least, wpb, soft) + wpb + w.d; }
       if (ex && nextE > exB) { hq.splice(hq.indexOf(ex), 1); b = { pg: ex.pg, d: span(ex), passed: 0, at: ex.at }; }
       else if (next) { hq.shift(); b = { pg: next.pg, d: span(next), passed: 0, at: null }; }
       else if (pick < 0) hq.length = 0; // none of the rest fit before the week ends
@@ -430,7 +458,7 @@ function buildStation(S, week, P) {
       break;
     }
     if (!b) { b = waiting.splice(pick, 1)[0]; waiting.forEach((x) => x.passed++); }
-    const pb = breakFor(S, b.d, PB), B = b.at != null ? Math.max(Math.ceil(t), b.at - pb) : startFor(S, b, t, least, pb);
+    const pb = breakFor(S, b.d, PB), B = b.at != null ? Math.max(Math.ceil(t), b.at - pb) : startFor(S, b, t, least, pb, soft);
     const pl = fillsAt(t);
     packTo(B, S.mix && pl.length > 1 && r() < S.mix ? [pl[1], pl[0], ...pl.slice(2)] : pl); // mix: the share of gaps that open with the second pool
     brk(B % HOUR ? 'imaging' : 'id', pb - (b.pg.items[0].lead || 0));
@@ -439,7 +467,14 @@ function buildStation(S, week, P) {
     const items = b.pg.items, flows = (i) => SEGUE.test(items[i].t || '');
     // (A pirate keeps no clock and gives no legal ID: 6925 identifies itself only in the breaks that fall on the hour.)
     let top = S.free ? Infinity : (Math.floor(t / HOUR) + 1) * HOUR, owed = false;
-    items.forEach((it, i) => {
+    if (soft) { // read over the program at each top of the hour in it, no stop; the hour kept clear, in the next natural break
+      items.forEach((it, i) => {
+        if (owed && (i === 0 || !flows(i - 1))) { brk('id', ID, { pi: -1 }); owed = false; }
+        const o = Object.assign({}, it, { p: b.pg.meta, pi: i });
+        for (; top < t + it.d; top += HOUR) if (i === b.pg.clear) owed = true; else (o.sid = o.sid || []).push([top - t, ann.id++]);
+        push(o);
+      });
+    } else items.forEach((it, i) => {
       const natural = i === 0 || !flows(i - 1);
       if (owed && natural) { brk('id', ID, { pi: -1 }); owed = false; }
       if (!owed && t + it.d > top) {
@@ -687,7 +722,7 @@ function loadSnapshots(raw) {
     return { from: s.from, week: weekOf(s.from), gap, brk, exclude: s.exclude || [], juke: jb, P: withBreak(excludeFiles(applyGap(applyLevels(parseCatalog(cat), lv), gap), s.exclude), brk) };
   }).sort((a, b) => a.week - b.week);
 }
-const schedulerFor = (snaps) => makeScheduler((w) => snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P));
+const schedulerFor = (snaps, opt) => makeScheduler((w) => snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P), opt);
 // Filler for the rest of a slot whose recording can't play (it won't load, or it ends early): the
 // station's own filler, packed like a scheduled gap, without the files in `skip` (URLs), and the same
 // choice for the same seed.
@@ -709,9 +744,10 @@ function fillerFor(S, P, secs, seed, skip) {
   return out;
 }
 // P is one parsed catalog, or a function from week number to the catalog that week uses.
-function makeScheduler(P) {
+// opt.soft: buildStation's, for every week (the page's ?softid=1 or 0).
+function makeScheduler(P, opt = {}) {
   const cache = new Map(), Pfor = typeof P === 'function' ? P : () => P;
-  const forWeek = (S, week) => { const k = S.key + ':' + week; let s = cache.get(k); if (!s) { s = buildStation(S, week, Pfor(week)); cache.set(k, s); if (cache.size > 40) cache.delete(cache.keys().next().value); } return s; };
+  const forWeek = (S, week) => { const k = S.key + ':' + week; let s = cache.get(k); if (!s) { s = buildStation(S, week, Pfor(week), opt.soft); cache.set(k, s); if (cache.size > 40) cache.delete(cache.keys().next().value); } return s; };
   const at = (S, now) => { const week = weekAt(now), base = weekStart(week), off = now - base; const segs = forWeek(S, week); let lo = 0, hi = segs.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (segs[mid].s <= off) lo = mid; else hi = mid - 1; } return { segs, i: lo, seg: segs[lo], off: off - segs[lo].s, week, base, start: base + segs[lo].s }; };
   const isStart = (S, g) => S.type === 'music' ? (g.k === 'music') : (g.k === 'prog' && !g.pi);
   const upcoming = (S, now, n) => { const out = []; const c = at(S, now); let segs = c.segs, i = c.i + 1, base = c.base, week = c.week, guard = 0; while (out.length < n && guard++ < 60000) { if (i >= segs.length) { week++; base = weekStart(week); segs = forWeek(S, week); i = 0; } const g = segs[i]; if (isStart(S, g)) out.push({ at: base + g.s, seg: g }); i++; } return out; };
@@ -735,5 +771,5 @@ function makeScheduler(P) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
+  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
 }
