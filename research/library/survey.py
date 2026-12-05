@@ -607,9 +607,10 @@ def classical():
 
 
 def tapersmore():
-    """The Live Music Archive past the first pass's 150 artists: the next artists by downloads among its 20,000 most
-    downloaded shows, their two most downloaded shows each, stream-only ones marked as before."""
-    top = search('collection:etree AND mediatype:etree', 'identifier,creator,date,title,venue,coverage,downloads', rows=1000, pages=20)
+    """The Live Music Archive past the first pass's 150 artists: the next artists by downloads among its 10,000 most
+    downloaded shows, their two most downloaded shows each, stream-only ones marked as before. (The advanced search
+    pages no deeper than 10,000 results: on 5 Dec its 11th page of 1,000 answered 507, Insufficient Storage.)"""
+    top = search('collection:etree AND mediatype:etree', 'identifier,creator,date,title,venue,coverage,downloads', rows=1000, pages=10)
     per = defaultdict(list)
     for s in top:
         per[text(s.get('creator')) or '?'].append(s)
