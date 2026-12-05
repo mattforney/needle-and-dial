@@ -6,7 +6,12 @@
 name: Compare readings
 
 on:
-  # Started by hand (Actions, then Run workflow, on the branch it should commit to), audit O4.
+  # On a branch that changes the script or this file, as the licences' workflow runs (rights.yml), since GitHub can't
+  # start by hand a workflow that isn't on main yet; and by hand (Actions, then Run workflow, on the branch it should
+  # commit to).
+  push:
+    branches-ignore: [main, gh-pages]
+    paths: [research/christmas/readings.py, .github/workflows/compare-readings.yml]
   workflow_dispatch:
 
 permissions:
