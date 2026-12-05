@@ -183,6 +183,8 @@ OTR = {'whodunit': 'Whodunit (detectives and crime)', 'midnight': 'Midnight (sus
 # ignored. American network and syndicated series of the 1930s to the early 1960s, as the stations play now: no
 # 1970s or 1980s revivals (CBS Radio Mystery Theater, Mindwebs), still under copyright, and no BBC or SABC series.
 # Some are here to be marked, not aired (a builder holds caricature dialect, as Matt's screening principles do).
+# The Jack Benny Program, a set a season: every season, Matt's call of 5 Dec 2026 (the first pass read those from 1945).
+JACK_BENNY = ['id:OTRR_Jack_Benny_Singles_1932-1934'] + [f'id:OTRR_Jack_Benny_Singles_{y}-{y + 1}' for y in range(1934, 1955)]
 SERIES = {
     'whodunit': ['Adventures of Sam Spade', 'Philip Marlowe', 'Boston Blackie', 'The Fat Man', 'Nick Carter', 'Dragnet', 'Johnny Madero',
                  'Pat Novak', 'Barrie Craig', 'The Saint', 'Candy Matson', 'Mr and Mrs North', 'Michael Shayne', 'Casey Crime Photographer',
@@ -218,7 +220,7 @@ SERIES = {
               'Charlie McCarthy', 'Martin and Lewis', 'Eddie Cantor', 'Milton Berle', 'Henry Morgan', 'Archie Andrews', 'Blondie',
               'The Penny Singleton Show', 'Mr and Mrs Blandings', 'Granby\'s Green Acres', 'Honest Harold', 'Sad Sack', 'Cass Daley',
               'Evening With Groucho', 'Mel Blanc', 'Bright Star', 'Harold Peary Show', 'Joan Davis', 'My Son Jeep', 'Dennis Day', 'Victor Borge',
-              'Old Gold Comedy Theater', 'Danny Kaye', 'Damon Runyon'] + [f'id:OTRR_Jack_Benny_Singles_{y}-{y + 1}' for y in range(1945, 1955)],
+              'Old Gold Comedy Theater', 'Danny Kaye', 'Damon Runyon'] + JACK_BENNY,
 }
 
 
@@ -244,17 +246,7 @@ def otr():
             for i in ids[:2]:
                 want[i].add(st)
     got = fetch(sorted(want), 'otr', lambda md: {'item': item(md), 'files': files(md)})
-    sets = {}
-    for i in sorted(want):
-        g = got[i]
-        base = {'stations': sorted(want[i]), 'downloads': (by_id.get(i) or {}).get('downloads'), 'current': current.get(i)}
-        if 'error' in g:
-            sets[i] = dict(base, error=g['error'])
-            continue
-        mp = [f for f in g['files'] if f['secs']]
-        mp = [f for f in mp if f['original']] or mp
-        eps = [[f['name'], f['secs'], f['title'] or re.sub(r'\.mp3$', '', os.path.basename(f['name']), flags=re.I), date_of(f['name']) or date_of(f['title'])] for f in mp]
-        sets[i] = dict(base, title=g['item']['title'], licenseurl=g['item']['licenseurl'], restricted=g['item']['restricted'], episodes=eps)
+    sets = {i: otr_set(got[i], want[i], (by_id.get(i) or {}).get('downloads'), current.get(i)) for i in sorted(want)}
     L = ['# Library survey: the old-time radio stations', '',
          f'{len(items)} items on the Archive under OTRR identifiers. For each station, the sets it plays from now (with how many of their '
          'episodes it uses), then the candidate series found, by their episodes’ lengths: a half-hour show runs 20 to 35 minutes, a '
@@ -276,6 +268,44 @@ def otr():
     L += ['## Every OTRR item, most downloaded first', '']
     L += [f"- {it['identifier']} | {cell(it.get('title'), 80)} | {it.get('downloads') or 0} dl | {(it.get('item_size') or 0) / 1e9:.1f} GB" for it in sorted(items, key=lambda x: -(x.get('downloads') or 0))]
     write('otr', {'items': items, 'found': found, 'sets': sets}, L)
+
+
+def otr_set(g, stations, downloads, current):
+    """A set as the survey keeps it: its episodes, each [file, seconds, title, air date], from its original MP3s."""
+    base = {'stations': sorted(stations), 'downloads': downloads, 'current': current}
+    if 'error' in g:
+        return dict(base, error=g['error'])
+    mp = [f for f in g['files'] if f['secs']]
+    mp = [f for f in mp if f['original']] or mp
+    eps = [[f['name'], f['secs'], f['title'] or re.sub(r'\.mp3$', '', os.path.basename(f['name']), flags=re.I), date_of(f['name']) or date_of(f['title'])] for f in mp]
+    return dict(base, title=g['item']['title'], licenseurl=g['item']['licenseurl'], restricted=g['item']['restricted'], episodes=eps)
+
+
+def otrsets():
+    """The sets SERIES names by identifier that the first pass hasn't read, added since it ran (Jack Benny's seasons
+    before 1945, Matt's call of 5 Dec), read as the first pass reads its sets, into otrsets.json.gz beside it: the
+    library build takes them with the first pass's, which stays as it was."""
+    with gzip.open(os.path.join(HERE, 'otr.json.gz'), 'rt', encoding='utf-8') as f:
+        first = json.load(f)
+    want = {}
+    for st, names in SERIES.items():
+        for name in names:
+            if name.startswith('id:') and name[3:] not in first['sets']:
+                want.setdefault(name[3:], set()).add(st)
+    by_id = {it['identifier']: it for it in first['items']}
+    got = fetch(sorted(want), 'otrsets', lambda md: {'item': item(md), 'files': files(md)})
+    sets = {i: otr_set(got[i], want[i], (by_id.get(i) or {}).get('downloads'), None) for i in sorted(want)}
+    L = ['# Library survey: old-time radio sets added by name since the first pass', '',
+         f'{len(sets)} sets, read as the first pass reads its own (otr.md).', '',
+         '| Set | Stations | 20–35 min | 10–20 min | 45–65 min | Years | Downloads |', '|---|---|---|---|---|---|---|']
+    for i, x in sets.items():
+        if 'error' in x:
+            L.append(f'| {i} | {", ".join(x["stations"])} | {cell(x["error"])} | | | | |')
+            continue
+        eps, ys = x['episodes'], sorted(e[3][:4] for e in x['episodes'] if e[3])
+        L.append(f'| {i} ({cell(x["title"], 50)}) | {", ".join(x["stations"])} | {band(eps, 20, 35)} | {band(eps, 10, 20)} | {band(eps, 45, 65)} | '
+                 f'{ys[0] + "–" + ys[-1] if ys else ""} | {x["downloads"] or ""} |')
+    write('otrsets', {'sets': sets}, L)
 
 
 # ---- Story Hour --------------------------------------------------------------------------------------------------
@@ -679,7 +709,8 @@ def netlabels():
 
 
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
-         'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels}
+         'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
+         'otrsets': otrsets}
 
 
 def main(asked):

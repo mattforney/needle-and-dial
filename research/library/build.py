@@ -2,7 +2,7 @@
 """Library build: Matt's picks of 5 Dec 2026 (the doc "Bigger libraries for the original ten stations") made into
 catalogs, from the survey's data beside this script.
 
-    python3 research/library/build.py christmas [--no-screen]
+    python3 research/library/build.py PART ... [--no-screen]
 
   christmas   The Christmas programming's additions: research/christmas/added.json, which details.py puts after
               picks.json's (curate.py's, from the Christmas survey), and catalog/holiday.json made again with them:
@@ -10,15 +10,18 @@ catalogs, from the survey's data beside this script.
                 curation's rules (curate.py's kind_of: a Christmas word in the title, a word that only may be
                 Christmas or a winter word for a December broadcast; five minutes to an hour; a title that names a
                 story once a station, one that names only the season once a series; picks.json's counted first).
-                Ranger Bill's are among them: Matt reserved that series for Christmas or blocks of its own. The Jack
-                Benny seasons before 1945 wait for his listen. A title comes from the file where the survey's is
-                empty, only the series' name or still dated.
+                Ranger Bill's are among them: Matt reserved that series for Christmas or blocks of its own. Every
+                season of the Jack Benny Program (Matt, 5 Dec; those before 1945 from otrsets.json.gz). A title comes
+                from the file where the survey's is empty, only the series' name or still dated.
               - Story Hour: the two Christmas collections the Christmas survey didn't have (LibriVox's of 2019 and
                 2025), by curate.py's rules (stories of 6 1/2 to 60 minutes, poems under 5), a story or poem the
                 programming has in another reading left out, unless its title names only the season.
-Every title goes through the private word list (~/screen/gramophone.txt, or ND_LIBRARY_SCREEN); what it holds stays
-out, recorded in held.json by identifier, and is listed blotted. CI, which has no list, runs it with --no-screen
-(tools/test_builders.py): held.json alone keeps titles out, and the output must come out as committed.
+The Gramophone's, Free Form's and the Taper's Section's titles go through the private word list
+(~/screen/gramophone.txt, or ND_LIBRARY_SCREEN); what it holds stays out, recorded by identifier (the Gramophone's in
+research/gramophone/held.json, the others' in held.json here), and is listed blotted. CI, which has no list, runs
+those parts with --no-screen (tools/test_builders.py): the held lists alone keep titles out, and the output must come
+out as committed. The old-time radio stations and Story Hour have no word list (Matt, 5 Dec 2026): their parts
+(christmas, otr) read no list and hold nothing.
 """
 import gzip
 from collections import defaultdict
@@ -104,6 +107,24 @@ GENERIC = set('christmas xmas new year years eve show program programme party pa
 def load(name):
     with gzip.open(os.path.join(HERE, name + '.json.gz'), 'rt', encoding='utf-8') as f:
         return json.load(f)
+
+
+def otr_data():
+    """The radio survey's sets: the first pass's (otr.json.gz) and those named since (otrsets.json.gz, when it's here)."""
+    sets = dict(load('otr')['sets'])
+    if os.path.exists(os.path.join(HERE, 'otrsets.json.gz')):
+        sets.update(load('otrsets')['sets'])
+    return sets
+
+
+def station_sets(cand, key, data):
+    """A station's sets: the candidates' rows (candidates.py's order), then the sets named since the first pass, each
+    as {'set', 'title'}; one the survey couldn't read is left out."""
+    rows = list(cand['otr'][key])
+    known = {r['set'] for r in rows}
+    rows += [{'set': i, 'title': x.get('title', '')} for i, x in data.items()
+             if i not in known and key in x.get('stations', []) and x.get('episodes')]
+    return rows
 
 
 def read(*path):
@@ -237,14 +258,14 @@ class Screen:
                 json.dump(self.data, f, ensure_ascii=False, indent=1)
 
 
-HELD_NOTE = ('Titles the library build (build.py) holds off the stations for what they say, found by the private word list '
+HELD_NOTE = ('Titles the library build (build.py) holds off Free Form and the Taper\'s Section for what they say, found by the private word list '
              "the Gramophone's screen uses: item or set, and file. A title Matt has heard and wants on the air goes under "
              '"cleared", by the same identifier, with his reason; then nothing holds it.')
 
 
 def christmas_episodes(screen, picks):
     """Each station's Christmas and New Year's episodes beyond picks.json's, a station's series in the survey's order."""
-    cand, otr, names = load('candidates'), load('otr'), series_names()
+    cand, data, names = load('candidates'), otr_data(), series_names()
     out = {}
     for key in STATIONS:
         have = picks['otr'].get(key, [])
@@ -252,11 +273,11 @@ def christmas_episodes(screen, picks):
         mine = {(s['i'], title_key(e.split('|')[2])) for s in have for e in s['e']}  # a series' own
         dates = {(s['i'], e.split('|')[3]) for s in have for e in s['e'] if e.split('|')[3]}
         files = {(s['i'], e.split('|')[0]) for s in have for e in s['e']}
-        for r in cand['otr'][key]:
-            if r['set'] in NOT_PICKED or re.match(r'OTRR_Jack_Benny_Singles_19(3\d|4[0-4])', r['set']):
+        for r in station_sets(cand, key, data):
+            if r['set'] in NOT_PICKED:
                 continue
             name, new = series_name(r, names), []
-            for fname, secs, raw, date in sorted(otr['sets'][r['set']]['episodes'], key=lambda e: (e[3] or '9999', e[0])):
+            for fname, secs, raw, date in sorted(data[r['set']]['episodes'], key=lambda e: (e[3] or '9999', e[0])):
                 t = episode_title(raw, fname, name)
                 t = TITLES.get((r['set'], t), t)
                 d = date or date_in(raw) or date_in(fname) or ''
@@ -264,8 +285,6 @@ def christmas_episodes(screen, picks):
                     continue
                 kind, k = kind_of(t, d), title_key(t)
                 if not kind or (r['set'], k) in mine or k in told or (d and (r['set'], d) in dates):
-                    continue
-                if screen.holds(f"{r['set']}|{fname}", t, f'{name}, {d or "undated"}'):
                     continue
                 mine.add((r['set'], k))
                 if distinctive(k):
@@ -291,8 +310,6 @@ def christmas_readings(screen, picks):
         for fname, secs, title, _author, _album in c['stories']:
             t = TRACK_NO.sub('', title or os.path.splitext(fname)[0]).strip()
             t = TITLES.get((book, t), t)
-            if screen.holds(f'{book}|{fname}', t, c['title']):
-                continue
             line = f'{fname}|{round(secs)}|{t}|'  # the collection's author, as curate.py's: the survey's per-reading authors aren't all right
             if 390 <= secs <= 3600 and (compact(t) not in told or not distinctive(title_key(t))):  # three "Christmas"es, three stories
                 told.add(compact(t))
@@ -735,19 +752,13 @@ def otr_eligible(fname, secs, title, date, serial):
 
 
 def otr(screen):
-    cand, data, names = load('candidates'), load('otr')['sets'], series_names()
+    cand, data, names = load('candidates'), otr_data(), series_names()
     report = []
     for key in STATIONS:
         cat = read('catalog', key + '.json')
         by = {s['i']: s for s in cat['s']}
         order = [s['i'] for s in cat['s']]
         why = defaultdict(int)
-        # No holiday episode in the year-round catalog, of the ones it had before either (Christmas Story, The Magic
-        # Christmas Tree, two of New Year's): the Christmas programming plays them (catalog/holiday.json).
-        for x in cat['s']:
-            keep = [e for e in x['e'] if not holiday_title(e.split('|')[2])]
-            why['holiday'] += len(x['e']) - len(keep)
-            x['e'] = keep
         # A broadcast once a series, whichever of its sets holds it (Suspense's own and its 1942 set, the two of
         # Philip Marlowe), the ones on the air counted first.
         dates, titles = defaultdict(set), defaultdict(set)
@@ -757,7 +768,7 @@ def otr(screen):
                 titles[x['n']].add(compact(q[2]))
                 if len(q[3]) == 10:
                     dates[x['n']].add(q[3])
-        for r in cand['otr'][key]:
+        for r in station_sets(cand, key, data):
             sid = r['set']
             if sid in NOT_PICKED or sid in RESERVED_SERIES or sid not in data:
                 continue
@@ -774,8 +785,6 @@ def otr(screen):
                 bad = 'untitled' if not t else otr_eligible(fname, secs, t, d, serial)
                 if not bad and ((len(d) == 10 and d in dates[name]) or (len(d) != 10 and compact(t) in titles[name])):
                     bad = 'a second copy'
-                if not bad and screen.holds(f'{sid}|{fname}', t, f'{name}, {d or "undated"}'):
-                    bad = 'the word list'
                 if bad:
                     why[bad] += 1
                     continue
@@ -802,22 +811,24 @@ def otr(screen):
 
 
 PARTS = {'christmas': christmas, 'gramophone': gramophone, 'freeform': freeform, 'tapers': tapers, 'nocturne': nocturne, 'otr': otr}
+SCREENED = {'gramophone', 'freeform', 'tapers'}  # the parts with a word list; the radio stations and Story Hour have none
 
 if __name__ == '__main__':
     args = sys.argv[1:]
-    use_list = '--no-screen' not in args
     asked = [a for a in args if a != '--no-screen']
     if not asked or any(a not in PARTS for a in asked):
-        sys.exit(f'name one or more of: {" ".join(PARTS)} (and --no-screen to build from held.json alone)')
+        sys.exit(f'name one or more of: {" ".join(PARTS)} (and --no-screen to build from the held lists alone)')
+    screened = SCREENED.intersection(asked)
+    use_list = bool(screened) and '--no-screen' not in args
     if use_list and not os.path.exists(LIST):
-        sys.exit(f'no word list at {LIST} (set ND_LIBRARY_SCREEN), or run with --no-screen to build from held.json alone')
+        sys.exit(f'no word list at {LIST} (set ND_LIBRARY_SCREEN), or run with --no-screen to build from the held lists alone')
     screen = Screen(use_list)
     for a in asked:
         PARTS[a](screen)
     screen.save()
     if use_list:
-        print(f'screened: every title checked against the private list; {len(screen.new)} newly held')
+        print(f'screened ({" ".join(sorted(screened))}): every title checked against the private list; {len(screen.new)} newly held')
         for h in screen.new:
             print('  held:', h)
-    else:
-        print('NOT SCREENED (--no-screen): titles new to the survey were not checked; held.json alone kept titles out')
+    elif screened:
+        print('NOT SCREENED (--no-screen): titles new to the survey were not checked; the held lists alone kept titles out')

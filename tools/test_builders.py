@@ -53,7 +53,7 @@ BUILDS = [
     ('research/mission/make_catalog.py', [], ['research/mission'], ['catalog/mission.json']),
     ('research/christmas/curate.py', [], ['research/christmas'], ['research/christmas/picks.json']),
     # Matt's picks of 5 Dec added to the Christmas programming, from the library survey's data (research/library).
-    ('research/library/build.py', ['christmas', '--no-screen'],
+    ('research/library/build.py', ['christmas'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/holiday.json',
       *[f'catalog/{k}.json' for k in ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')]],
      ['research/christmas/added.json', 'catalog/holiday.json']),
@@ -64,7 +64,7 @@ BUILDS = [
       *[f'catalog/{k}.json' for k in ('gramophone', 'freeform', 'tapers', 'nocturne', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh')]],
      ['catalog/gramophone.json', 'research/gramophone/held.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json']),
     # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
-    ('research/library/build.py', ['otr', '--no-screen'],
+    ('research/library/build.py', ['otr'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', *[f'catalog/{k}.json' for k in OTR]],
      [f'catalog/{k}.json' for k in OTR]),
 ]

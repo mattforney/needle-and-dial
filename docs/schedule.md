@@ -73,8 +73,9 @@ station's full playlist on request.
 - Within the week each series plays its share in that order, its sets' episodes as one run, and the station spreads its
   series through the week: each next episode comes from a series drawn by how many it has left, not the series just
   drawn while another has some. Christmas and New Year's programs play beside the crate and aren't counted in it.
-- Episodes for a holiday (Christmas, New Year's, Easter, Thanksgiving, Halloween, Valentine's, or anything broadcast
-  from 20 to 31 December) stay off the crates: the Christmas and New Year's ones are in the Christmas programming.
+- The episodes added on 5 Dec leave out those for a holiday (Christmas, New Year's, Easter, Thanksgiving, Halloween,
+  Valentine's, or anything broadcast from 20 to 31 December): the Christmas and New Year's ones are in the Christmas
+  programming. The few the stations already played stay on the year round, as Matt asked.
 
 ## Stations with clocks of their own
 

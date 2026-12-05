@@ -1,7 +1,13 @@
 # The word screens
 
 Four catalogs were built with a word screen that keeps slurs, caricature and minstrel-show words off the air: 6925's,
-the Jukebox's, the Gramophone's and the commercials'.
+the Jukebox's, the Gramophone's and the commercials'. The library build of 5 Dec screens what it adds to the Gramophone,
+Free Form and the Taper's Section the same way.
+
+The old-time radio stations (Whodunit, Midnight, Rocket, Prairie, Laugh Line) and Story Hour have no word list (Matt's
+call, 5 Dec 2026): he heard what the lists held there and cleared all of it, and their builders read no list and hold
+nothing by one. On 5 Dec he also dropped three words from the lists that caught far more innocent titles than offensive
+ones.
 
 ## The lists
 
@@ -15,10 +21,13 @@ the Jukebox's, the Gramophone's and the commercials'.
 ## The builders
 
 - 6925's and the Jukebox's builders (`research/numbers/curate.py`, `research/jukebox/catalog.py`) screen what they add
-  and stop without their list unless run with `--no-screen`.
+  and stop without their list unless run with `--no-screen`, and so do the library build's `gramophone`, `freeform`
+  and `tapers` parts (`research/library/build.py`, with the Gramophone's list); its `christmas` and `otr` parts have
+  none.
 - The Gramophone and the commercials were made once, in the browser (`research/prototype/`).
 - A record Matt has heard and wants on the air goes under `cleared`, with his reason, in its station's `held.json`
-  (`research/numbers/`, `research/jukebox/`, `research/gramophone/`), and one he holds stays listed there.
+  (`research/numbers/`, `research/jukebox/`, `research/gramophone/`, and `research/library/` for Free Form and the
+  Taper's Section), and one he holds stays listed there.
 
 ## The check
 
