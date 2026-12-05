@@ -244,6 +244,14 @@ function adoptSha1(out, checkPath) {
   for (const x of out.files) { const r = now.get(x.id + '/' + x.f); if (r && !x.sha1 && !x.error && x.bytes && r.size === x.bytes) { x.sha1 = r.sha1; n++; } }
   return n;
 }
+// A record of measurements as the files keep them (catalog/measurements.json, a shard's part): the record's own
+// fields, then each file's on a line of its own (Matt's call, 5 Dec 2026). Pretty-printed, a field a line, it came to
+// 23 MB against its 25 MB budget (tools/test_repo.py); so it's 17.6 MB, and a week's change is still a few lines,
+// which git keeps as a few KB, where a gzipped file would cost a whole new copy, 3.5 MB, every time it changed.
+function dumpRecord(out) {
+  const field = ([k, v]) => JSON.stringify(k) + ':' + (k === 'files' ? '[\n' + v.map((x) => JSON.stringify(x)).join(',\n') + '\n]' : JSON.stringify(v));
+  return '{' + Object.entries(out).filter(([, v]) => v !== undefined).map(field).join(',') + '}\n';
+}
 // shard "i/n": of the files still to measure, every nth from the ith, so n machines can share them (merge joins
 // their results after).
 // What a measuring run would measure, worked out as survey() works it out but measuring nothing (audit M4): the list's
@@ -285,12 +293,12 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
     } catch (e) { rec.error = String((e && e.message) || e).slice(0, 300); }
     fs.rmSync(file, { force: true });
     out.files.push(rec);
-    fs.writeFileSync(outPath, JSON.stringify(out, null, 1) + '\n');
+    fs.writeFileSync(outPath, dumpRecord(out));
     console.log(`${String(k).padStart(3)}/${sample.files.length} ${s.pool.padEnd(9)} ${rec.error ? 'ERROR ' + rec.error : `${rec.I} LUFS, lead ${rec.lead_quiet} s, tail ${rec.tail_quiet} s`}  ${s.f.slice(0, 60)}`);
     await sleep(1000);
   }
   const have = new Set(out.files.map((x) => x.id + '/' + x.f)), left = sample.files.filter((s) => !have.has(s.id + '/' + s.f)).length;
-  if (n || dropped || adopted || !existed) { if (!left) out.finished = new Date().toISOString(); fs.writeFileSync(outPath, JSON.stringify(out, null, 1) + '\n'); }
+  if (n || dropped || adopted || !existed) { if (!left) out.finished = new Date().toISOString(); fs.writeFileSync(outPath, dumpRecord(out)); }
   console.log(`${Math.min(n, sample.files.length)} measured this run; ${out.files.length} in all (${out.files.filter((x) => x.error).length} failed), ${left} left`);
 }
 
@@ -305,7 +313,7 @@ function merge(outPath, parts) {
     if (k == null) { have.set(key, out.files.length); out.files.push(x); added++; }
     else if (JSON.stringify(x) !== base.get(key) && !(x.error && !out.files[k].error)) { out.files[k] = x; added++; }
   }
-  if (added) fs.writeFileSync(outPath, JSON.stringify(out, null, 1) + '\n');
+  if (added) fs.writeFileSync(outPath, dumpRecord(out));
   console.log(`merged ${parts.length} parts: ${added} records new or mended, ${out.files.length} in all`);
 }
 
@@ -358,7 +366,7 @@ async function selftest() {
   process.exitCode = bad ? 1 : 0;
 }
 
-module.exports = { measure, ends, pauses, gaps, shutOf, ia, prune, plan, merge, download, adoptSha1, sha1Of, changedLength, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, TAPE_V };
+module.exports = { measure, ends, pauses, gaps, shutOf, ia, prune, plan, merge, download, adoptSha1, sha1Of, changedLength, dumpRecord, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, TAPE_V };
 if (require.main !== module) return;
 const [cmd, ...args] = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
