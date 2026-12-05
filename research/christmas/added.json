@@ -1,0 +1,331 @@
+{
+ "note": "Matt's picks of 5 Dec added to the Christmas programming, from the library survey (research/library/build.py christmas); details.py puts them after picks.json's.",
+ "otr": {
+  "whodunit": [
+   {
+    "i": "OTRR_This_Is_Your_FBI_Singles",
+    "n": "This Is Your FBI",
+    "e": [
+     "This Is Your FBI 48-12-24 (195) The Return of St. Nick.mp3|1764|The Return of St. Nick|1948-12-24|xm",
+     "This Is Your FBI 51-12-21 (351) The Innocent Santa Claus.mp3|1771|The Innocent Santa Claus|1951-12-21|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Dragnet_Singles",
+    "n": "Dragnet",
+    "e": [
+     "Dragnet_49-12-22_030_22_Rifle_for_Christmas.mp3|1762|.22 Rifle for Christmas|1949-12-22|xm",
+     "Dragnet_51-03-08_091_The_Big_New_Years.mp3|1595|The Big New Years|1951-03-08|ny"
+    ]
+   },
+   {
+    "i": "OTRR_Boston_Blackie_Singles",
+    "n": "Boston Blackie",
+    "e": [
+     "BostonBlackie48-12-22206StolenRingsAtChristmas.mp3|1673|Stolen Rings At Christmas|1948-12-22|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Nick_Carter_Master_Detective_Singles",
+    "n": "Nick Carter, Master Detective",
+    "e": [
+     "Nick Carter 43-12-25 (037) Nick Carter's Christmas Adventure.mp3|1785|Nick Carter's Christmas Adventure|1943-12-25|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Falcon_Singles",
+    "n": "The Falcon",
+    "e": [
+     "The Falcon 50-12-24 (313) TCOT Unwelcome Christmas Present.mp3|1652|The Case of the Unwelcome Christmas Present|1950-12-24|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Casey_Crime_Photographer_Singles",
+    "n": "Casey, Crime Photographer",
+    "e": [
+     "Casey46-12-19164ChristmasShopping.mp3|1770|Christmas Shopping|1946-12-19|xm",
+     "Casey47-12-25217TheSantaClausOfBumsBlvd.mp3|1744|The Santa Claus of Bums' Blvd|1947-12-25|xm",
+     "Casey48-01-01218HotNewYearsParty.mp3|1702|Hot New Year's Party|1948-01-01|ny"
+    ]
+   },
+   {
+    "i": "OTRR_Jeff_Regan_Singles",
+    "n": "Jeff Regan, Investigator",
+    "e": [
+     "Jeff Regan, Investigator 1949-11-30 Five Hundred Santas from Mexico.mp3|1512|Five Hundred Santas from Mexico|1949-11-30|xm"
+    ]
+   },
+   {
+    "i": "OTRR_New_Adventures_of_Nero_Wolfe_Singles",
+    "n": "The New Adventures of Nero Wolfe",
+    "e": [
+     "nanw_50-12-22_ep10_The_Slaughtered_Santas.mp3|1770|The Slaughtered Santas|1950-12-22|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Rocky_Fortune_Singles",
+    "n": "Rocky Fortune",
+    "e": [
+     "Rocky Fortune 1953-12-22 (011) The Plot to Murder Santa Claus.mp3|1480|The Plot to Murder Santa Claus|1953-12-22|xm"
+    ]
+   }
+  ],
+  "saddle": [
+   {
+    "i": "OTRR_LoneRanger_Singles",
+    "n": "The Lone Ranger",
+    "e": [
+     "TheLoneRanger49-12-262643ThreeChristmasTrees.mp3|1784|Three Christmas Trees|1949-12-26|xm",
+     "TheLoneRanger54-12-243269TheThreeWiseMen.mp3|1520|The Three Wise Men|1954-12-24|xm",
+     "TheLoneRanger55-12-232799TheChristmasTree.mp3|1391|The Christmas Tree|1955-12-23|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Challenge_of_the_Yukon_Singles",
+    "n": "Challenge of the Yukon",
+    "e": [
+     "COTY 45-12-18 (0411) Christmas Present.mp3|866|Christmas Present|1945-12-18|xm",
+     "COTY 45-12-29 (0412) New Year's Eve.mp3|879|New Year's Eve|1945-12-29|ny",
+     "COTY 51-12-25 (0965) The Christmas Mite.mp3|1793|The Christmas Mite|1951-12-25|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Wild_Bill_Hickock_Singles",
+    "n": "Wild Bill Hickok",
+    "e": [
+     "WildBillHickok54-12-31274HappyNewYear.mp3|1542|Happy New Year|1954-12-31|ny"
+    ]
+   },
+   {
+    "i": "OTRR_Ranger_Bill_Singles",
+    "n": "Ranger Bill",
+    "e": [
+     "Ranger_Bill_58-07-16_ep028_Jimmys_Christmas_Miracle_aka_Faith_The_Grain_Of_A_Mustard_Seed.mp3|1768|Jimmy's Christmas Miracle|1958-07-16|xm",
+     "Ranger_Bill_xx-xx-xx_ep029_Christmas_Bells_aka_Christmas_At_Knotty_Pines.mp3|1797|Christmas Bells||xm",
+     "Ranger_Bill_xx-xx-xx_ep030_Christmas_Program_with_Bill_Pearce.mp3|1763|Christmas Program with Bill Pearce||xm"
+    ]
+   },
+   {
+    "i": "OTRR_Hopalong_Singles",
+    "n": "Hopalong Cassidy",
+    "e": [
+     "Hopalong Cassidy 52-03-15 (104) The Santa Claus Rustlers.mp3|1526|The Santa Claus Rustlers|1952-03-15|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Roy_Rogers_Singles",
+    "n": "The Roy Rogers Show",
+    "e": [
+     "Roy Rogers  52-12-25 (018) Night Before the Night Before Christmas.mp3|1498|Night Before the Night Before Christmas|1952-12-25|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Melody_Ranch_Singles",
+    "n": "Melody Ranch",
+    "e": [
+     "Gene_Autry_47-12-21_Christmas_Show__First_Song_-_Here_Comes_Santa_Claus.mp3|1686|Christmas Show (First Song - Here Comes Santa Claus)|1947-12-21|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Romance_Ranchos_Singles",
+    "n": "Romance of the Ranchos",
+    "e": [
+     "Romance_of_the_Ranchos_41-12-24_ep16_Christmas_at_Misson_San_Gabriel.mp3|1746|Christmas at Misson San Gabriel|1941-12-24|xm"
+    ]
+   }
+  ],
+  "laugh": [
+   {
+    "i": "OTRR_Abbott_Costello_Singles",
+    "n": "The Abbott and Costello Show",
+    "e": [
+     "AbbottAndCostello47-12-24ChristmasProgram.mp3|1756|Christmas Program|1947-12-24|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Father_Knows_Best_Singles",
+    "n": "Father Knows Best",
+    "e": [
+     "Father Knows Best (019) 1949-12-29 New Year's Eve.mp3|1797|New Year's Eve|1949-12-29|ny"
+    ]
+   },
+   {
+    "i": "OTRR_Life_with_Luigi_Singles",
+    "n": "Life with Luigi",
+    "e": [
+     "Life with Luigi 1948-12-14 (011) Luigi Gets Job as Santa Claus.mp3|1735|Luigi Gets Job as Santa Claus|1948-12-14|xm",
+     "Life with Luigi 1949-12-27 (063) New Year's Phone Call.mp3|1770|New Year's Phone Call|1949-12-27|ny",
+     "Life with Luigi 1950-12-19 (107) A Christmas Present for Pasquale.mp3|1784|A Christmas Present for Pasquale|1950-12-19|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Duffys_Tavern_Singles",
+    "n": "Duffy's Tavern",
+    "e": [
+     "Duffy's Tavern 1945-12-21 (188) Is There a Santa Claus.mp3|1772|Is There a Santa Claus?|1945-12-21|xm"
+    ]
+   },
+   {
+    "i": "OTRR_My_Friend_Irma_Singles",
+    "n": "My Friend Irma",
+    "e": [
+     "My Friend Irma 1951-12-23 (214) Christmas Show.mp3|1788|Christmas Show|1951-12-23|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Day_in_the_Life_of_Dennis_Day_Singles",
+    "n": "A Day in the Life of Dennis Day",
+    "e": [
+     "A Day in the Life of Dennis Day (013) 1946-12-25 Christmas Show.mp3|1779|Christmas Show|1946-12-25|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Damon_Runyon_Singles",
+    "n": "The Damon Runyon Theatre",
+    "e": [
+     "Damon_Runyon__4x-xx-xx_ep11_Dancing_Dans_Christmas.mp3|1604|Dancing Dan's Christmas||xm",
+     "Damon_Runyon__4x-xx-xx_ep43_Palm_Beach_Santa_Claus.mp3|1606|Palm Beach Santa Claus||xm"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1953-1954",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1953-12-13 Jack buys Don dates for Christmas.mp3|1762|Jack buys Don dates for Christmas|1953-12-13|xm",
+     "JB 1953-12-20 Cactus Christmas tree.mp3|1744|Cactus Christmas tree|1953-12-20|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Mel_Blanc_Singles",
+    "n": "The Mel Blanc Show",
+    "e": [
+     "The_Mel_Blanc_Show_46-12-10_ep15_Christmas_Present.mp3|1696|Christmas Present|1946-12-10|xm",
+     "The_Mel_Blanc_Show_46-12-17_ep16_Christmas_Shopping.mp3|1430|Christmas Shopping|1946-12-17|xm",
+     "The_Mel_Blanc_Show_46-12-24_ep17_Mel_Plays_Santa_Claus.mp3|1404|Mel Plays Santa Claus|1946-12-24|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Harold_Peary_Show_Singles",
+    "n": "The Harold Peary Show",
+    "e": [
+     "Harold_Peary_50-12-20_ep13_Santa_at_the_Childrens_Christmas_Party.mp3|1770|Santa at the Children's Christmas Party|1950-12-20|xm",
+     "Harold_Peary_50-12-27_ep14_New_Years_Barn_Dance.mp3|1770|New Year's Barn Dance|1950-12-27|ny"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1952-1953",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1952-12-14 Jack buys Don a gopher trap for Christmas.mp3|1800|Jack buys Don a gopher trap for Christmas|1952-12-14|xm",
+     "JB 1952-12-21 Setting up the Christmas tree.mp3|1800|Setting up the Christmas tree|1952-12-21|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1946-1947",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1946-12-08 Christmas Shopping - Shoelaces For Don.mp3|1773|Christmas Shopping - Shoelaces For Don|1946-12-08|xm",
+     "JB 1946-12-22 Christmas party at Birmingham General Hospital.mp3|1406|Christmas party at Birmingham General Hospital|1946-12-22|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1948-1949",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1948-12-19 Christmas shopping for a wallet for Don.mp3|1800|Christmas shopping for a wallet for Don|1948-12-19|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1950-1951",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1950-12-24 The Beavers come to Jack's for Christmas.mp3|1484|The Beavers come to Jack's for Christmas|1950-12-24|xm",
+     "JB 1950-12-31 A New Year's fantasy.mp3|1800|A New Year's fantasy|1950-12-31|ny"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1945-1946",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1945-12-30 Christmas presents - New Year's.mp3|1770|Christmas presents - New Year's|1945-12-30|ny"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1951-1952",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1951-12-23 Decorating the Christmas tree.mp3|1820|Decorating the Christmas tree|1951-12-23|xm",
+     "JB 1951-12-30 New Year's Eve date with a French girl.mp3|1770|New Year's Eve date with a French girl|1951-12-30|ny"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1954-1955",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1954-12-05 Jack buys oil paints for Don for Christmas.mp3|1739|Jack buys oil paints for Don for Christmas|1954-12-05|xm",
+     "JB 1954-12-19 Christmas in Palm Springs.mp3|1770|Christmas in Palm Springs|1954-12-19|xm"
+    ]
+   }
+  ]
+ },
+ "storytime": [
+  {
+   "i": "csw_2019_1912_librivox",
+   "n": "Christmas Short Works Collection 2019",
+   "a": "Various",
+   "stories": [
+    "csw19_achristmaseve_becke_ks_64kb.mp3|790|Christmas Eve in the Far South Seas|",
+    "csw19_christmascakes_fewell_bbs_64kb.mp3|495|Christmas Cakes|",
+    "csw19_christmascrime_bishop_rap_64kb.mp3|1624|A Christmas Crime|",
+    "csw19_christmasideas_brownfield_bbs_64kb.mp3|433|Christmas Ideas and Celebrations from Everywhere|",
+    "csw19_christmasinbiscay_anonymous_gb_64kb.mp3|553|A Christmas Dinner in the Bay of Biscay|",
+    "csw19_festivalnicholas_dodge_tp_64kb.mp3|698|The Festival of St. Nicholas|",
+    "csw19_hischristmasgift_riis_asm_64kb.mp3|537|His Christmas Gift|",
+    "csw19_holynight_lagerlof_mk_64kb.mp3|742|The Holy Night|",
+    "csw19_littlemixer_shearon_ks_64kb.mp3|1835|The Little Mixer|",
+    "csw19_nobodystory_dickens_jtvs_64kb.mp3|1017|Nobody's Story|",
+    "csw19_santa-claus-little-billie_bangs_tn_64kb.mp3|1447|Santa Claus and Little Billie|",
+    "csw19_snap-dragons_ewing_mnm_64kb.mp3|3045|Snap-Dragons|",
+    "csw19_tailorofgloucester_potter_mk_64kb.mp3|1211|The Tailor of Gloucester|"
+   ],
+   "poems": [
+    "csw19_bethlehemgate_gurney_tp_64kb.mp3|210|Bethlehem Gate|",
+    "csw19_inmemorium_tennyson_cjph_64kb.mp3|201|In Memorium|",
+    "csw19_therockinghymn_wither_cjph_64kb.mp3|195|A Rocking Hymn|"
+   ]
+  },
+  {
+   "i": "christmasshortworks2025_2512_librivox",
+   "n": "Christmas Short Works Collection 2025",
+   "a": "Various",
+   "stories": [
+    "christmas2025_angelandthestar_tg_64kb.mp3|2292|The Angel and the Star|",
+    "christmas2025_burglarschristmas_da_64kb.mp3|1554|The Burglar's Christmas|",
+    "christmas2025_candleintheforest_ka_64kb.mp3|1583|The Candle in the Forest|",
+    "christmas2025_celebratingchristmasonthemeuse_pfs_64kb.mp3|1961|Celebrating Christmas on the Meuse|",
+    "christmas2025_christmas_gln_64kb.mp3|1187|Christmas|",
+    "christmas2025_christmasdream_lml_64kb.mp3|2023|A Christmas Dream|",
+    "christmas2025_christmasevewithbruin_mas_64kb.mp3|833|Christmas Eve with Bruin|",
+    "christmas2025_christmasgoblins_mp_64kb.mp3|501|The Christmas Goblins|",
+    "christmas2025_christmastreeandawedding_pfs_64kb.mp3|1210|A Christmas Tree and a Wedding|",
+    "christmas2025_giftoflove_bwc_64kb.mp3|619|The Gift of Love|",
+    "christmas2025_otherwiseman_sp_64kb.mp3|3582|The Other Wise Man|",
+    "christmas2025_plumpuddingriots_gln_64kb.mp3|730|The Plum-Pudding Riots|",
+    "christmas2025_williamstruthfulchristmas_jb_64kb.mp3|1891|William's Truthful Christmas|"
+   ],
+   "poems": [
+    "christmas2025_cherrytreecarol_mlm_64kb.mp3|82|The Cherry-Tree Carol|",
+    "christmas2025_christmaseve_mun_64kb.mp3|75|Christmas Eve|",
+    "christmas2025_damseldonnd_tp_64kb.mp3|179|The Damsel Donn'd Her Kirtle Sheen|",
+    "christmas2025_hirten_loa_64kb.mp3|72|Die Hirten|",
+    "christmas2025_howthefirtreebecamethechristmastree_gf_64kb.mp3|201|How the Fir Tree Became the Christmas Tree|",
+    "christmas2025_krisskringle_sm_64kb.mp3|64|Kriss Kringle|",
+    "christmas2025_lettersfromthefront_vv_64kb.mp3|295|Christmas 1914: Letters from the Front|",
+    "christmas2025_luke2_rea_64kb.mp3|225|Luke 2:1-20|",
+    "christmas2025_mrssantaclaus_tp_64kb.mp3|286|Mrs. Santa Claus|",
+    "christmas2025_newfashionedchristmas_tg_64kb.mp3|219|A New-Fashioned Christmas|",
+    "christmas2025_starsandthechild_mlm_64kb.mp3|174|The Stars and the Child|"
+   ]
+  }
+ ]
+}
