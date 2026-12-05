@@ -127,10 +127,43 @@ def programs(H, picks, added=None):
         else: H.pop(key, None)
     for key, serials in added.get('countdown', {}).items():  # countdown serials (c): a chapter a day to Christmas Eve
         H[key] = dict(H.get(key, {'s': []}), c=serials)
-    st = picks['storytime'] + added.get('storytime', [])
-    H['storytime'] = {'s': [dict({'i': x['i'], 'n': x['n'], 'a': x['a'], 'e': list(x['stories'])}, **({'serial': True} if x['i'] in SERIALS else {})) for x in st if x['stories']],
-                      'p': [{'i': x['i'], 'e': list(x['poems'])} for x in st if x['poems']]}
+    H['storytime'] = storytime(picks, added)
     return tidy_stories(H)
+
+
+# Readings not in English, from LibriVox's multilingual Christmas collections: Story Hour plays English (Matt's call of
+# 5 Dec 2026), by their titles and authors. Veni Emmanuel stays: a Latin title on a hymn known in English, and nothing
+# here says which it's read in.
+NOT_ENGLISH = {
+    ('christmasshortworks2022_2212_librivox', 'cswc2022_drekonig_rosegger_64kb.mp3'),  # Dreikönig (German)
+    ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_malchikukhrista_dostoyevsky_sap_64kb.mp3'),  # Мальчик у Христа на елке (Russian)
+    ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_sognodelnatale_panzini_hmpsk_64kb.mp3'),  # Il sogno del natale (Italian)
+    ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_yalynka_kotsiubynsky_sap_64kb.mp3'),  # Ялинка (Ukrainian)
+    ('christmas_2006_librivox', 'evangelio_segun_san_lucas_02_anon_krs_64kb.mp3'),  # Evangelio según San Lucas (Spanish)
+    ('christmasshortworks2022_2212_librivox', 'cswc2022_neigeatraverslabrume_verlaine_64kb.mp3'),  # La neige à travers la brume (French)
+    ('christmasshortworks2022_2212_librivox', 'cswc2022_weihnacht_david_64kb.mp3'),  # Weihnacht (German)
+    ('christmasshortworks2022_2212_librivox', 'cswc2022_yalynka_lototsky_64kb.mp3'),  # Ялинка (Ukrainian)
+    ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_liventiscinque_belli_p_64kb.mp3'),  # li ventiscinqe novemmre (Romanesco)
+    ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_lukas2_luther_loa_64kb.mp3'),  # Lukas 2 (German)
+    ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_noel_gautier_ss_64kb.mp3'),  # Noël (French)
+    ('cswc_2020_2012_librivox', 'cswc20_urare_pann_lf_64kb.mp3'),  # Urare (Romanian)
+    ('cswc_2023_2312_librivox', 'cswc2023_christbaum_baumbach_64kb.mp3'),  # Christbaum (German)
+    ('cswc_2023_2312_librivox', 'cswc2023_noel_desbordesvalmore_64kb.mp3'),  # Noël (French)
+    ('csw17_1712_librivox', 'csw17_amargaritadebayle_dario_pdg_64kb.mp3'),  # A Margarita Debayle (Spanish)
+    ('csw17_1712_librivox', 'csw17_marijosgiesme_maironis_tp_64kb.mp3'),  # Marijos giesmė (Lithuanian)
+    ('csw17_1712_librivox', 'csw17_pace_goga_lf_64kb.mp3'),  # Pace (Romanian)
+    ('christmasshortworks2025_2512_librivox', 'christmas2025_hirten_loa_64kb.mp3'),  # Die Hirten (German)
+}
+
+
+def storytime(picks, added=None):
+    """Story Hour's holiday readings, picks.json's and added.json's, every reading in English (NOT_ENGLISH), titles
+    tidied (tidy_titles)."""
+    st = picks['storytime'] + (added or {}).get('storytime', [])
+    en = lambda x, key: [e for e in x[key] if (x['i'], e.split('|')[0]) not in NOT_ENGLISH]  # noqa: E731
+    out = {'s': [dict({'i': x['i'], 'n': x['n'], 'a': x['a'], 'e': en(x, 'stories')}, **({'serial': True} if x['i'] in SERIALS else {})) for x in st if en(x, 'stories')],
+           'p': [{'i': x['i'], 'n': x['n'], 'e': en(x, 'poems')} for x in st if en(x, 'poems')]}
+    return tidy_titles(out)
 
 
 def main():
@@ -150,11 +183,9 @@ def main():
     measure_list(H)
 
 
-def tidy_stories(H):
-    """Story Hour's holiday readings: a reading titled only by its file name takes its book's name (and its part, of
-    several); a title loses the track number LibriVox's files lead with ("02 - The Animals' Christmas Tree", 5 Dec);
-    and one poem of each title, the same poem read by many being kept once."""
-    st = H['storytime']
+def tidy_titles(st):
+    """A reading titled only by its file name takes its book's name (and its part, of several); a title loses the
+    track number LibriVox's files lead with ("02 - The Animals' Christmas Tree", 5 Dec)."""
     name = {s['i']: s.get('n') for s in st['s']}
     stem = re.compile(r'^[\w\-]+$')
     for kind in ('s', 'p'):
@@ -167,14 +198,31 @@ def tidy_stories(H):
                     p[2] = book if len(s['e']) == 1 or kind == 'p' else f'{book}, part {i + 1} of {len(s["e"])}'
                 p[2] = re.sub(r'^\d{1,3}\s*[-–.]\s*', '', p[2]).strip() or p[2]
                 s['e'][i] = '|'.join(p)
-    seen = set()
-    for s in st['p']:
-        keep = []
-        for e in s['e']:
-            k = re.sub(r'\W+', ' ', re.sub(r'^\d+\s*-\s*|\s*-\s*read by.*$', '', e.split('|')[2].lower())).strip()
-            if k in seen: continue
-            seen.add(k); keep.append(e)
-        s['e'] = keep
+    return st
+
+
+def tidy_stories(H):
+    """Story Hour's holiday readings, one reading of each work, story or poem: the one readings.json keeps
+    (readings.py: the cleanest recording, by title and author, Matt's call of 5 Dec), or before it, one poem of each
+    title."""
+    st = H['storytime']
+    rp = os.path.join(HERE, 'readings.json')
+    if os.path.exists(rp):  # one reading of each work, the cleanest (readings.py, Matt's call of 5 Dec)
+        drop = {(x['i'], x['f']) for g in json.load(open(rp, encoding='utf-8'))['groups'] if g.get('keep')
+                for x in g['readings'] if [x['i'], x['f']] != g['keep']}
+        for kind in ('s', 'p'):
+            for s in st[kind]:
+                s['e'] = [e for e in s['e'] if (s['i'], e.split('|')[0]) not in drop]
+    else:  # before it: one poem of each title
+        seen = set()
+        for s in st['p']:
+            keep = []
+            for e in s['e']:
+                k = re.sub(r'\W+', ' ', re.sub(r'^\d+\s*-\s*|\s*-\s*read by.*$', '', e.split('|')[2].lower())).strip()
+                if k in seen: continue
+                seen.add(k); keep.append(e)
+            s['e'] = keep
+    st['s'] = [s for s in st['s'] if s['e']]
     st['p'] = [s for s in st['p'] if s['e']]
     return H
 
