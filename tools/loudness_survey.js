@@ -117,8 +117,12 @@ function ends(db) {
   const s = span(SILENT), q = prog == null ? null : span(Math.max(SILENT, prog - QUIET)); // never stricter than silent
   let gap = 0;
   if (s) for (let i = s[0], run = 0; i <= s[1]; i++) { run = db[i] > SILENT ? 0 : run + 1; gap = Math.max(gap, run); }
+  // Between its ends, the level of its voice (the 95th percentile of the blocks) and of its floor, the quiet between
+  // phrases (the 10th): how far the one stands above the other is how clean a recording is, which chooses among
+  // readings of one story (research/library/build.py, Matt's call of 5 Dec).
+  const body = s ? db.slice(s[0], s[1] + 1).sort((a, b) => a - b) : [], at = (p) => body[Math.min(body.length - 1, Math.round(p * (body.length - 1)))];
   return {
-    dur: r1(dur), prog: r1(prog),
+    dur: r1(dur), prog: r1(prog), voice: body.length ? r1(at(0.95)) : null, floor: body.length ? r1(at(0.1)) : null,
     lead_silent: s ? r1(s[0] / 10) : r1(dur), tail_silent: s ? r1(dur - (s[1] + 1) / 10) : 0,
     lead_quiet: q ? r1(q[0] / 10) : r1(dur), tail_quiet: q ? r1(dur - (q[1] + 1) / 10) : 0,
     gap_silent: r1(gap / 10),

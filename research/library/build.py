@@ -835,7 +835,89 @@ def otr(screen):
         print(line)
 
 
-PARTS = {'christmas': christmas, 'gramophone': gramophone, 'freeform': freeform, 'tapers': tapers, 'nocturne': nocturne, 'otr': otr}
+# ---- Story Hour ----------------------------------------------------------------------------------------------------
+STORY_SKIP = {'Christmas'}  # candidates.py's families Story Hour's year doesn't take: the Christmas programming has those
+STORY_FIRST = os.path.join(HERE, 'story_first.json')  # the stories it played before 5 Dec
+
+
+def story_title(t):
+    """A story's title without the track number LibriVox's files lead with, or a reader's name after it."""
+    t = re.sub(r'^\s*\d{1,3}\s*[-–.:]\s*', '', t or '').strip()
+    return re.sub(r'\s+[-–]\s+read by\b.*$', '', t, flags=re.I).strip()
+
+
+def storytime(screen):
+    """Story Hour's library (Matt's picks of 5 Dec: every category): the stories it has, and every story of the
+    survey's collections by candidates.py's rules (5 to 55 minutes), the Christmas collections' aside, with no word
+    list and the dialect writers he approved. Then one reading of each story (its title and writer, as readings.py
+    keys them): the one on the air before 5 Dec where there is one, or else the cleanest by the measuring
+    (catalog/measurements.json: its voice less its floor, 6 dB against a true peak of 0 dBFS or more), once every
+    reading of it is measured; until then, every reading."""
+    sys.path.insert(0, os.path.join(ROOT, 'research', 'christmas'))
+    import readings  # noqa: E402  (one work's title and writer, as the Christmas readings are keyed)
+    from candidates import family  # noqa: E402
+    d, cur = load('storytime'), read('catalog', 'storytime.json')
+    meas = {(x['id'], x['f']): x for x in read('catalog', 'measurements.json')['files']}
+    rows, on = [], set()  # (item, line, key, one it played before 5 Dec)
+    first = {tuple(x) for x in json.load(open(STORY_FIRST, encoding='utf-8'))['stories']}
+    for s in cur['s']:
+        for e in s['e']:
+            p = (e.split('|') + ['', '', '', ''])[:4]
+            on.add((s['i'], p[0]))
+            rows.append((s['i'], e, (readings.title_key(p[2]), readings.author_key(p[3])), (s['i'], p[0]) in first))
+    why = defaultdict(int)
+    for i, c in sorted(d['collections'].items(), key=lambda kv: (-(kv[1].get('downloads') or 0), kv[0])):
+        if 'stories' not in c or family(c['title']) in STORY_SKIP:
+            continue
+        for name, secs, title, author, _album in c['stories']:
+            t = story_title(title)
+            if (i, name) in on:
+                continue
+            if not 300 <= secs <= 3300:
+                why['under 5 or over 55 minutes'] += 1
+                continue
+            if not t:
+                why['untitled'] += 1
+                continue
+            on.add((i, name))
+            rows.append((i, f'{name}|{round(secs)}|{t}|{author or ""}', (readings.title_key(t), readings.author_key(author)), False))
+    groups = defaultdict(list)
+    for r in rows:
+        groups[r[2]].append(r)
+    keep, waiting = set(), 0
+    for key, rs in groups.items():
+        if len(rs) == 1 or not key[0]:
+            keep.update((r[0], r[1]) for r in rs)
+            continue
+        old = [r for r in rs if r[3]]
+        if old:
+            keep.add((old[0][0], old[0][1]))
+            why['another reading of a story on the air'] += len(rs) - 1
+            continue
+        ms = [meas.get((r[0], r[1].split('|')[0])) or {} for r in rs]
+        if not all(m.get('voice') is not None and m.get('floor') is not None for m in ms):
+            keep.update((r[0], r[1]) for r in rs)
+            waiting += 1
+            continue
+        best = max(range(len(rs)), key=lambda j: (ms[j]['voice'] - ms[j]['floor'] - (6 if (ms[j].get('TP') or -99) >= 0 else 0), -j))
+        keep.add((rs[best][0], rs[best][1]))
+        why['another reading, less clean'] += len(rs) - 1
+    by, order = defaultdict(list), []
+    for r in rows:
+        if (r[0], r[1]) in keep:
+            if r[0] not in by:
+                order.append(r[0])
+            by[r[0]].append(r[1])
+    cur['s'] = [{'i': i, 'e': by[i]} for i in order]
+    dump_catalog(cur, 'catalog', 'storytime.json')
+    n = sum(len(x['e']) for x in cur['s'])
+    print(f"storytime: {n} stories, {round(sum(int(e.split('|')[1]) for x in cur['s'] for e in x['e']) / 3600)} hours in {len(cur['s'])} "
+          f"collections; {waiting} stories with more than one reading still to measure (left out: "
+          + ', '.join(f'{k} {v}' for k, v in sorted(why.items())) + ')')
+
+
+PARTS = {'christmas': christmas, 'gramophone': gramophone, 'freeform': freeform, 'tapers': tapers, 'nocturne': nocturne, 'otr': otr,
+         'storytime': storytime}
 SCREENED = {'gramophone', 'freeform', 'tapers'}  # the parts with a word list; the radio stations and Story Hour have none
 
 if __name__ == '__main__':
