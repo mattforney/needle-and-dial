@@ -190,26 +190,35 @@ SERIES = {
                  'Gang Busters', 'The Line Up', 'Jeff Regan', 'Pete Kellys Blues', 'Dangerous Assignment', 'Frank Race', 'Ellery Queen',
                  'Nero Wolfe', 'Night Beat', '21st Precinct', 'Mystery Is My Hobby', 'Calling All Cars', 'Big Town', 'Tales of Fatima',
                  'Hearthstone of the Death Squad', 'Danger Dr Danfield', 'Black Museum', 'Results Incorporated', 'The Man Called X',
-                 'Crime Does Not Pay', 'Murder and Mr Malone', 'Hercule Poirot', 'Charlie Chan', 'Mr Moto'],
+                 'Crime Does Not Pay', 'Murder and Mr Malone', 'Hercule Poirot', 'Charlie Chan', 'Mr Moto',
+                 'This Is Your FBI', 'Philo Vance', 'Mr Keen', 'Rogues Gallery', 'Counterspy', 'Crime Club', 'Crime and Peter Chambers',
+                 'Murder By Experts', 'Big Story', 'Whitehall 1212', 'Cloak and Dagger', 'Casebook Gregory Hood', 'Mr Malone',
+                 'Lives of Harry Lime', 'Stand By For Crime', 'Secrets of Scotland Yard', 'Case Dismissed', 'Bold Venture', 'Top Secret',
+                 'Police Reporter', 'In the Name of the Law', 'Salute to the Law'],
     'midnight': ['Lights Out', 'Quiet Please', 'Hermits Cave', 'Arch Oboler', 'Sealed Book', 'Mystery in the Air', 'Dark Fantasy',
                  'Witchs Tale', 'Hall of Fantasy', 'Murder at Midnight', 'Stay Tuned for Terror', 'The Unexpected', 'Haunting Hour',
                  'Creeps by Night', 'Molle Mystery Theatre', 'Strange Dr Weird', 'The Clock', 'Mystery House', 'Dark Venture', 'Nightmare',
-                 'Inner Sanctum', 'Suspense', 'Escape', 'Whistler', 'Mysterious Traveler', 'Weird Circle', 'Strange Wills', 'The Shadow'],
+                 'Inner Sanctum', 'Suspense', 'Escape', 'Whistler', 'Mysterious Traveler', 'Weird Circle', 'Strange Wills', 'The Shadow',
+                 'Tales from the Morgue', 'Obsession', 'Devil and Mr O', 'CBS Radio Workshop', 'Theater Five', 'Strange As It Seems'],
     'rocket': ['2000 Plus', 'Exploring Tomorrow', 'Tales of Tomorrow', 'Beyond Tomorrow', 'Flash Gordon', 'Buck Rogers', 'Tom Corbett',
                'Captain Video', 'Latitude Zero', 'Out of This World', 'Space Adventures of Super Noodle', 'Exploring the Unknown',
-               'Dimension X', 'X Minus One', 'Space Patrol', 'Planet Man', 'Superman', 'Rocky Jordan', 'Destination Space'],
+               'Dimension X', 'X Minus One', 'Space Patrol', 'Planet Man', 'Superman', 'Rocky Jordan', 'Destination Space', 'Magic Island',
+               'Jonathan Thomas', 'Jump Jump'],
     'saddle': ['Lone Ranger', 'Hopalong Cassidy', 'Cisco Kid', 'Wild Bill Hickok', 'Dr Sixgun', 'Hashknife Hartley', 'Luke Slaughter',
                'Frontier Gentleman', 'Melody Ranch', 'Roy Rogers', 'Straight Arrow', 'Red Ryder', 'Bobby Benson', 'Sergeant Preston',
                'Challenge of the Yukon', 'Hawk Larabee', 'Hawk Durango', 'Death Valley Days', 'Zane Grey', 'The Sheriff', 'Tom Mix',
                'Tennessee Jed', 'Lightning Jim', 'Gunsmoke', 'Have Gun', 'Texas Rangers', 'Six Shooter', 'Fort Laramie', 'Frontier Town',
-               'Gene Autry', 'Matt Dillon', 'Wild Wild West', 'The Westerners', 'Silver Eagle', 'Riders of the Purple Sage'],
+               'Gene Autry', 'Matt Dillon', 'Wild Wild West', 'The Westerners', 'Silver Eagle', 'Riders of the Purple Sage', 'Frontier Fighters',
+               'Blair of the Mounties', 'Red Horse Ranch', 'Diamond K', 'Romance of the Ranchos', 'All Star Western Theatre', 'Ranger Bill'],
     'laugh': ['Fibber McGee', 'Life of Riley', 'Burns and Allen', 'Duffys Tavern', 'Bickersons', 'My Favorite Husband', 'Vic and Sade',
               'Aldrich Family', 'Fred Allen', 'Bob Hope', 'Lum and Abner', 'Couple Next Door', 'December Bride', 'Meet Corliss Archer',
               'A Date with Judy', 'My Friend Irma', 'Halls of Ivy', 'Ozzie and Harriet', 'Red Skelton', 'Bob and Ray', 'Life with Luigi',
               'The Goldbergs', 'Baby Snooks', 'Easy Aces', 'My Little Margie', 'Junior Miss', 'Great Gildersleeve', 'Jack Benny',
               'Our Miss Brooks', 'Harris Faye', 'Abbott Costello', 'Father Knows Best', 'Amos n Andy', 'Beulah', 'Edgar Bergen',
               'Charlie McCarthy', 'Martin and Lewis', 'Eddie Cantor', 'Milton Berle', 'Henry Morgan', 'Archie Andrews', 'Blondie',
-              'The Penny Singleton Show', 'Mr and Mrs Blandings', 'Granby\'s Green Acres', 'Honest Harold', 'Sad Sack', 'Cass Daley'],
+              'The Penny Singleton Show', 'Mr and Mrs Blandings', 'Granby\'s Green Acres', 'Honest Harold', 'Sad Sack', 'Cass Daley',
+              'Evening With Groucho', 'Mel Blanc', 'Bright Star', 'Harold Peary Show', 'Joan Davis', 'My Son Jeep', 'Dennis Day', 'Victor Borge',
+              'Old Gold Comedy Theater', 'Danny Kaye', 'Damon Runyon'] + [f'id:OTRR_Jack_Benny_Singles_{y}-{y + 1}' for y in range(1945, 1955)],
 }
 
 
@@ -226,7 +235,10 @@ def otr():
     for st, names in SERIES.items():
         for name in names:
             c = compact(name)
-            ids = [it['identifier'] for it in items if c in compact(it.get('title')) or c in compact(it['identifier'])]
+            if name.startswith('id:'):  # one set by its identifier: a season of a show with a set a season
+                ids = [it['identifier'] for it in items if it['identifier'] == name[3:]]
+            else:
+                ids = [it['identifier'] for it in items if c in compact(it.get('title')) or c in compact(it['identifier'])]
             ids.sort(key=lambda i: ('single' not in i.lower(), -(by_id[i].get('downloads') or 0)))
             found[f'{st}/{name}'] = ids[:6]
             for i in ids[:2]:
@@ -464,11 +476,214 @@ def gramophone():
     write('gramophone', {'records': out}, L)
 
 
-PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone}
+# ---- the second pass (Matt's picks, 5 Dec): beyond the first pass's sources ----------------------------------------
+OTRR = re.compile(r'^otrr_', re.I)
+GENRES = {'whodunit': 'detective OR mystery OR crime OR police', 'midnight': 'horror OR suspense OR supernatural OR thriller OR mystery',
+          'rocket': '"science fiction" OR scifi OR "sci-fi" OR space', 'saddle': 'western OR westerns OR cowboy', 'laugh': 'comedy OR sitcom OR humor OR humour'}
+
+
+def otrmore():
+    """Old-time radio beyond the OTRR's sets: other uploads of every series the five stations play or Matt picked (by
+    name, from the first pass's sets), episode by episode; and, for each station, the most downloaded items of its
+    kind in the Archive's old-time radio collection that no such series covers, for new series to pick from."""
+    with gzip.open(os.path.join(HERE, 'otr.json.gz'), 'rt', encoding='utf-8') as f:
+        first = json.load(f)
+    names = {}  # series name, as the OTRR titles it -> stations
+    for i, st in first['sets'].items():
+        if st.get('episodes'):
+            n = re.sub(r'\s*-\s*(single episodes?|singles?).*$|^otrr\s+(certified\s+)?', '', text(st.get('title')), flags=re.I).strip() or i
+            for station in st['stations']:
+                names.setdefault(n, set()).add(station)
+    found, want = {}, {}
+    for n in sorted(names):
+        q = f'title:("{n}") AND mediatype:audio'
+        try:
+            docs = search(q, 'identifier,title,creator,date,downloads,collection,item_size', rows=40)
+        except Exception as e:  # noqa: BLE001
+            found[n] = {'error': str(e)[:120]}
+            continue
+        c = compact(n)
+        docs = [d for d in docs if not OTRR.match(d['identifier']) and c in compact(d.get('title'))]
+        found[n] = {'stations': sorted(names[n]), 'items': docs[:12]}
+        for d in docs[:6]:
+            want.setdefault(d['identifier'], set()).update(names[n])
+        time.sleep(PAUSE)
+    print('series searched', len(names), 'items to read', len(want), flush=True)
+    got = fetch(sorted(want), 'otrmore', lambda md: {'item': item(md), 'files': files(md)})
+    items = {}
+    for i in sorted(want):
+        g = got[i]
+        if 'error' in g:
+            items[i] = g
+            continue
+        mp = [f for f in g['files'] if f['secs']]
+        mp = [f for f in mp if f['original']] or mp
+        items[i] = {'title': g['item']['title'], 'stations': sorted(want[i]), 'collection': g['item']['collection'], 'restricted': g['item']['restricted'],
+                    'episodes': [[f['name'], f['secs'], f['title'] or re.sub(r'\.mp3$', '', os.path.basename(f['name']), flags=re.I), date_of(f['name']) or date_of(f['title'])] for f in mp]}
+    covered = {compact(n) for n in names}
+    discover = {}
+    for station, words in GENRES.items():
+        docs = search(f'collection:oldtimeradio AND mediatype:audio AND subject:({words})', 'identifier,title,creator,date,downloads,subject', rows=500)
+        discover[station] = [d for d in docs if not OTRR.match(d['identifier']) and not any(c in compact(d.get('title')) for c in covered if len(c) > 5)][:300]
+        time.sleep(PAUSE)
+    L = ['# Library survey: old-time radio beyond the OTRR’s sets', '', f'{len(names)} series searched by name; {len(items)} other uploads read.', '',
+         '| Series | Stations | Other uploads | Their episodes |', '|---|---|---|---|']
+    for n, fd in sorted(found.items()):
+        its = [items[d['identifier']] for d in fd.get('items', []) if d['identifier'] in items and 'episodes' in items[d['identifier']]]
+        L.append(f"| {cell(n, 50)} | {', '.join(fd.get('stations', []))} | {len(fd.get('items', []))} | {sum(len(x['episodes']) for x in its)} |")
+    for station, docs in discover.items():
+        L += ['', f'## Not yet covered: {OTR[station]}', ''] + [f"- {d['identifier']} | {cell(d.get('title'), 80)} | {d.get('downloads') or 0} dl" for d in docs[:120]]
+    write('otrmore', {'found': found, 'items': items, 'discover': discover}, L)
+
+
+def storymore():
+    """LibriVox's other books of short stories in English: single-writer collections and anthologies not titled as a
+    collection or short works (the first pass took those), every section with its writer and length."""
+    q = 'collection:librivoxaudio AND mediatype:audio AND (title:stories OR title:tales OR title:sketches OR title:yarns) AND NOT title:collection AND NOT title:"short works"'
+    docs = scrape(q, 'identifier,title,creator,date,downloads,language')
+    eng = [d for d in docs if not lst(d.get('language')) or any(str(x).lower() in ('eng', 'english') for x in lst(d.get('language')))]
+    eng.sort(key=lambda d: -(d.get('downloads') or 0))
+    print('LibriVox books of stories', len(docs), 'in English', len(eng), flush=True)
+    pick = eng[:700]
+    got = fetch([d['identifier'] for d in pick], 'storymore', lambda md: {'item': item(md), 'files': files(md)})
+    books = {}
+    for d in pick:
+        g = got[d['identifier']]
+        if 'error' in g:
+            books[d['identifier']] = g
+            continue
+        mp = [f for f in g['files'] if f['secs']]
+        use = [f for f in mp if f['name'].lower().endswith('_64kb.mp3')] or [f for f in mp if f['original']] or mp
+        books[d['identifier']] = {'title': text(d.get('title')), 'creator': text(d.get('creator')), 'downloads': d.get('downloads'),
+                                  'stories': [[f['name'], f['secs'], f['title'], f['creator'] or f['artist'] or text(d.get('creator'))] for f in sorted(use, key=lambda f: f['name'])]}
+    ok = {i: b for i, b in books.items() if 'stories' in b}
+    allst = [s for b in ok.values() for s in b['stories']]
+    L = ['# Library survey: more stories for Story Hour', '', f'{len(eng)} LibriVox books of stories in English beyond the collections; the {len(pick)} most downloaded read: '
+         f'{len(allst)} sections, {sum(1 for s in allst if 300 <= s[1] <= 3300)} of 5 to 55 minutes.', '',
+         '| Book | Writer | Sections, 5–55 min | Sections |', '|---|---|---|---|']
+    L += [f"| {i} ({cell(b['title'], 50)}) | {cell(b['creator'], 30)} | {sum(1 for s in b['stories'] if 300 <= s[1] <= 3300)} | {len(b['stories'])} |" for i, b in sorted(ok.items(), key=lambda kv: -(kv[1]['downloads'] or 0))]
+    write('storymore', {'books': books}, L)
+
+
+CLASSICAL = {'Kimiko Ishizaka': 'creator:"Kimiko Ishizaka" OR title:"Open Well-Tempered Clavier" OR title:"Open Goldberg"',
+             'US Marine Band': 'creator:("United States Marine Band" OR "U.S. Marine Band" OR "US Marine Band" OR "President\'s Own")',
+             'US Air Force Band': 'creator:("United States Air Force Band" OR "U.S. Air Force Band" OR "USAF Band" OR "Air Force Strings")',
+             'US Army Band': 'creator:("United States Army Band" OR "U.S. Army Band" OR "Pershing\'s Own" OR "Army Field Band")',
+             'US Navy Band': 'creator:("United States Navy Band" OR "U.S. Navy Band" OR "Navy Band")',
+             'Coast Guard Band': 'creator:("Coast Guard Band")',
+             'Public domain or CC0, tagged classical': 'subject:(classical OR "classical music" OR baroque OR symphony OR sonata OR chamber)'}
+
+
+def classical():
+    """Classical recordings Nocturne could add beyond Musopen: Kimiko Ishizaka's CC0 Bach, the US military bands
+    (works of the US government, so public domain as recordings; a work they play must be public domain too), and
+    whatever else the Archive tags classical under a public-domain or CC0 licence."""
+    pools = {}
+    for name, q in CLASSICAL.items():
+        docs = search(f'({q}) AND mediatype:audio', 'identifier,title,creator,date,downloads,licenseurl,subject', rows=400)
+        if name.startswith('Public domain'):
+            docs = [d for d in docs if re.search(r'publicdomain|/zero/', text(d.get('licenseurl')))]
+        pools[name] = docs
+        time.sleep(PAUSE)
+    want = list(dict.fromkeys(d['identifier'] for docs in pools.values() for d in docs[:40] if 'musopen' not in d['identifier'].lower()))
+    got = fetch(want, 'classical', lambda md: {'item': item(md), 'files': files(md)})
+    items = {}
+    for i in want:
+        g = got[i]
+        if 'error' in g:
+            items[i] = g
+            continue
+        tr = once(g['files'])
+        items[i] = dict(g['item'], tracks=[[f['name'], f['secs'], f['title'], f['creator'] or f['artist'], f['album']] for f in tr])
+    L = ['# Library survey: classical beyond Musopen', '']
+    for name, docs in pools.items():
+        L += [f'## {name}: {len(docs)} items', '']
+        for d in docs[:40]:
+            it = items.get(d['identifier'], {})
+            tr = it.get('tracks', [])
+            L.append(f"- {d['identifier']} | {cell(d.get('title'), 60)} | {cell(d.get('creator'), 30)} | {len(tr)} tracks, {sum(t[1] for t in tr) / 3600:.1f} h | {text(d.get('licenseurl')) or 'no licence stated'} | {d.get('downloads') or 0} dl")
+        L.append('')
+    write('classical', {'pools': pools, 'items': items}, L)
+
+
+def tapersmore():
+    """The Live Music Archive past the first pass's 150 artists: the next artists by downloads among its 20,000 most
+    downloaded shows, their two most downloaded shows each, stream-only ones marked as before."""
+    top = search('collection:etree AND mediatype:etree', 'identifier,creator,date,title,venue,coverage,downloads', rows=1000, pages=20)
+    per = defaultdict(list)
+    for s in top:
+        per[text(s.get('creator')) or '?'].append(s)
+    ranked = sorted(per, key=lambda a: -sum(s.get('downloads') or 0 for s in per[a]))
+    artists = ranked[150:650]
+    ids = list(dict.fromkeys(s['identifier'] for a in artists for s in per[a][:2]))
+    print('etree shows', len(top), 'artists', len(per), 'shows to read', len(ids), flush=True)
+    dl = {s['identifier']: s.get('downloads') for s in top}
+
+    def keep(md):
+        m = md.get('metadata', {})
+        return {'item': item(md), 'venue': text(m.get('venue')), 'coverage': text(m.get('coverage')), 'source': text(m.get('source'))[:200],
+                'stream_only': text(m.get('stream_only')).lower() == 'true', 'files': files(md)}
+    got = fetch(ids, 'tapersmore', keep)
+    out = {}
+    for i in ids:
+        g = got[i]
+        if 'error' in g:
+            out[i] = g
+            continue
+        tr = once(g['files'])
+        out[i] = {'artist': g['item']['creator'], 'date': g['item']['date'][:10], 'venue': g['venue'], 'coverage': g['coverage'], 'source': g['source'],
+                  'restricted': g['item']['restricted'] or g['stream_only'], 'private': sum(1 for f in tr if f['private']), 'downloads': dl.get(i),
+                  'tracks': [[f['name'], f['secs'], f['title']] for f in tr]}
+    ok = {i: s for i, s in out.items() if 'tracks' in s and s['tracks'] and not s['restricted'] and not s['private']}
+    L = ['# Library survey: the Live Music Archive, artists 151 to 650', '', f'{len(top)} shows by {len(per)} artists; {len(artists)} artists, {len(ids)} shows read, {len(ok)} that can play.', '',
+         '| Artist | Show | Date | Venue | Length | Downloads |', '|---|---|---|---|---|---|']
+    L += [f"| {cell(s['artist'], 30)} | {i} | {s['date']} | {cell(s['venue'], 30)}, {cell(s['coverage'], 24)} | {sum(t[1] for t in s['tracks']) / 60:.0f} min | {s['downloads'] or ''} |"
+          for i, s in sorted(ok.items(), key=lambda kv: (kv[1]['artist'].lower(), kv[1]['date']))]
+    write('tapersmore', {'shows': out}, L)
+
+
+SCENES = {'punk and hardcore': r'punk|hardcore|crust|grind|oi!|ska', 'metal': r'metal|doom|sludge|thrash|black metal|death metal',
+          'noise and experimental': r'noise|experimental|harsh|power electronics|avant|glitch|musique', 'techno, house and club': r'techno|house|trance|minimal|club|edm|electro\b|acid',
+          'drum and bass, dubstep, breakcore': r'drum.?n.?bass|drum and bass|dubstep|breakcore|jungle|breakbeat|dnb|bass music', 'chiptune': r'chip|8.?bit|tracker|demoscene',
+          'ambient and drone': r'ambient|drone|dark ambient|soundscape|field', 'industrial, darkwave and goth': r'industrial|darkwave|goth|ebm|synthwave|coldwave|post.?punk',
+          'rock and indie rock': r'rock|grunge|shoegaze|garage|indie', 'hip-hop and rap': r'hip.?hop|rap\b|beats', 'pop and electropop': r'pop'}
+
+
+def netlabels():
+    """The netlabels collection's Creative Commons albums sorted by scene, for a station of the sounds Free Form
+    doesn't play (Matt, 5 Dec): the 8,000 most downloaded albums, and the tracks of the 400 most downloaded that fit no
+    Free Form style."""
+    top = search('collection:netlabels AND mediatype:audio', 'identifier,creator,title,date,licenseurl,downloads,subject', rows=1000, pages=8)
+    cc = [a for a in top if 'creativecommons.org' in text(a.get('licenseurl'))]
+    scene = {}
+    for a in cc:
+        subj = ' '.join(text(x).lower() for x in lst(a.get('subject'))) + ' ' + text(a.get('title')).lower()
+        scene[a['identifier']] = next((k for k, rx in SCENES.items() if re.search(rx, subj)), 'other')
+    pick = [a['identifier'] for a in cc if scene[a['identifier']] in SCENES and scene[a['identifier']] not in ('hip-hop and rap', 'pop and electropop', 'rock and indie rock', 'ambient and drone')][:400]
+    got = fetch(pick, 'netlabels', lambda md: {'item': item(md), 'files': files(md)})
+    albums = {}
+    for a in cc:
+        i = a['identifier']
+        g = got.get(i)
+        albums[i] = {'artist': text(a.get('creator')), 'album': text(a.get('title')), 'licenseurl': text(a.get('licenseurl')), 'downloads': a.get('downloads'),
+                     'subject': [text(x).lower() for x in lst(a.get('subject'))][:10], 'scene': scene[i]}
+        if g and 'files' in g:
+            albums[i]['tracks'] = [[f['name'], f['secs'], f['title'], f['creator'] or f['artist']] for f in once(g['files'])]
+    by = Counter(scene.values())
+    L = ['# Library survey: the netlabels by scene', '', f'{len(top)} most downloaded netlabel albums, {len(cc)} under a Creative Commons licence.', '',
+         'Scenes: ' + ' · '.join(f'{k} {n}' for k, n in by.most_common()), '']
+    for k in SCENES:
+        rows = [a for a in albums.values() if a['scene'] == k]
+        L += [f'## {k}: {len(rows)} albums', ''] + [f"- {cell(a['artist'], 30)} | {cell(a['album'], 60)} | {len(a.get('tracks', []))} tracks | {a['downloads'] or 0} dl" for a in sorted(rows, key=lambda a: -(a['downloads'] or 0))[:60]] + ['']
+    write('netlabels', {'albums': albums}, L)
+
+
+PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
+         'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels}
 
 
 def main(asked):
-    asked = asked or list(PARTS)
+    asked = asked or ['otr', 'storytime', 'nocturne', 'tapers', 'freeform', 'gramophone']
     bad = [a for a in asked if a not in PARTS]
     if bad:
         sys.exit(f'unknown part {", ".join(bad)}: one or more of {" ".join(PARTS)}')

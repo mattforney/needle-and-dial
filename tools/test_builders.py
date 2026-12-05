@@ -1,7 +1,8 @@
 """Tests for the code that decides what airs (audit T1, 2 Dec 2026): python3 tools/test_builders.py
 
 1. Each catalog builder, run in a scratch folder from its committed inputs, makes its committed output again, byte for
-   byte: 6925's library, the Jukebox's, Mission Control's catalog and the Christmas picks. A change to a builder's
+   byte: 6925's library, the Jukebox's, Mission Control's catalog, the Christmas picks and the library build's (the
+   Christmas programming's additions of 5 Dec, and the programming made again with them). A change to a builder's
    parsing or rules then shows in this test until its catalog is built again and committed, so every change to what
    airs is a change someone reviews. The builders screened with a private list run without it (--no-screen), from
    the holds they recorded (held.json), as CI has no list.
@@ -49,11 +50,16 @@ BUILDS = [
      ['catalog/jukebox.json', 'research/jukebox/held.json']),
     ('research/mission/make_catalog.py', [], ['research/mission'], ['catalog/mission.json']),
     ('research/christmas/curate.py', [], ['research/christmas'], ['research/christmas/picks.json']),
+    # Matt's picks of 5 Dec added to the Christmas programming, from the library survey's data (research/library).
+    ('research/library/build.py', ['christmas', '--no-screen'],
+     ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/holiday.json',
+      *[f'catalog/{k}.json' for k in ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')]],
+     ['research/christmas/added.json', 'catalog/holiday.json']),
 ]
 # What a build without the list says about it differs from what a screened one says: the line that says so is left
 # out of the comparison.
 SCREEN_LINE = re.compile(r'^(Screened:|\*\*Not screened\*\*).*\n', re.M)
-INPUT_TOO = {'research/numbers/held.json', 'research/jukebox/held.json'}  # read, then written back
+INPUT_TOO = {'research/numbers/held.json', 'research/jukebox/held.json', 'catalog/holiday.json'}  # read, then written back
 for script, args, reads, writes in BUILDS:
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)

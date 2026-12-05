@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Christmas details: turns the picks (picks.json, from curate.py) into catalog/holiday.json, what each station plays
-from 14 Dec to New Year's Day, and lists its new files for measuring (dist/holiday-all.json).
+"""Christmas details: turns the picks (picks.json, from curate.py, and added.json, Matt's picks of 5 Dec from the
+library survey, from research/library/build.py christmas) into catalog/holiday.json, what each station plays from 14
+Dec to New Year's Day, and lists its new files for measuring (dist/holiday-all.json).
 
 Runs on GitHub's servers (christmas-details.yml), which can reach the Archive: the 78s' files and the concerts' tracks
 are looked up there.
@@ -110,17 +111,34 @@ def concerts(picks):
     return shows
 
 
+def programs(H, picks, added=None):
+    """The episodes and readings, which need nothing from the Archive: picks.json's, and added.json's after them (a
+    series in both, its episodes together in date order)."""
+    added = added or {}
+    for key in picks['otr']:
+        series = [dict(s, e=list(s['e'])) for s in picks['otr'][key]]
+        for a in added.get('otr', {}).get(key, []):
+            s = next((x for x in series if x['i'] == a['i']), None)
+            if s is None:
+                series.append(dict(a, e=list(a['e'])))
+            else:
+                s['e'] = sorted(s['e'] + a['e'], key=lambda e: (e.split('|')[3] or '9999', e))
+        if series: H[key] = {'s': series}
+        else: H.pop(key, None)
+    st = picks['storytime'] + added.get('storytime', [])
+    H['storytime'] = {'s': [dict({'i': x['i'], 'n': x['n'], 'a': x['a'], 'e': list(x['stories'])}, **({'serial': True} if x['i'] in SERIALS else {})) for x in st if x['stories']],
+                      'p': [{'i': x['i'], 'e': list(x['poems'])} for x in st if x['poems']]}
+    return tidy_stories(H)
+
+
 def main():
     picks = json.load(open(os.path.join(HERE, 'picks.json')))
+    ap = os.path.join(HERE, 'added.json')
+    added = json.load(open(ap, encoding='utf-8')) if os.path.exists(ap) else None
     H = {'from': '2026-12-14', 'to': '2027-01-01',
          'note': "What the stations play from 14 Dec to New Year's Day (research/christmas). Episodes: file|seconds|title|date|kind, kind xm (Christmas) or ny (New Year's)."}
-    for key, series in picks['otr'].items():
-        if series: H[key] = {'s': series}
-    st = picks['storytime']
-    H['storytime'] = {'s': [dict({'i': x['i'], 'n': x['n'], 'a': x['a'], 'e': x['stories']}, **({'serial': True} if x['i'] in SERIALS else {})) for x in st if x['stories']],
-                      'p': [{'i': x['i'], 'e': x['poems']} for x in st if x['poems']]}
+    programs(H, picks, added)
     H['gramophone'] = {'e': records(picks['gramophone'])}
-    tidy_stories(H)
     H['tapers'] = {'s': concerts(picks['tapers'])}
     H['jukebox'] = {'e': picks['jukebox']}
     mp = os.path.join(ROOT, 'catalog', 'measurements.json')
@@ -132,7 +150,8 @@ def main():
 
 def tidy_stories(H):
     """Story Hour's holiday readings: a reading titled only by its file name takes its book's name (and its part, of
-    several); and one poem of each title, the same poem read by many being kept once."""
+    several); a title loses the track number LibriVox's files lead with ("02 - The Animals' Christmas Tree", 5 Dec);
+    and one poem of each title, the same poem read by many being kept once."""
     st = H['storytime']
     name = {s['i']: s.get('n') for s in st['s']}
     stem = re.compile(r'^[\w\-]+$')
@@ -144,7 +163,8 @@ def tidy_stories(H):
                 p = e.split('|')
                 if stem.match(p[2]) and ('_' in p[2] or p[2].lower() == p[2]):
                     p[2] = book if len(s['e']) == 1 or kind == 'p' else f'{book}, part {i + 1} of {len(s["e"])}'
-                    s['e'][i] = '|'.join(p)
+                p[2] = re.sub(r'^\d{1,3}\s*[-–.]\s*', '', p[2]).strip() or p[2]
+                s['e'][i] = '|'.join(p)
     seen = set()
     for s in st['p']:
         keep = []

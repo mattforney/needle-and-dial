@@ -22,10 +22,26 @@ import json, os, re
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-XMAS = re.compile(r"christmas|xmas|x-mas|santa claus|\bsanta\b(?!\s+(fe|anita|barbara|monica|rosa|cruz|clara|ana|maria|catalina))|scrooge|nativity|yule|tiny tim|kringle|"
+XMAS = re.compile(r"christmas|xmas|x-mas|santa claus|\bsantas?\b(?!\s+(fe|anita|barbara|monica|rosa|cruz|clara|ana|maria|catalina))|scrooge|nativity|yule|tiny tim|kringle|"
                   r"st\.? nick|\bnoel\b|wise men|\bmagi\b|bethlehem|manger|mistletoe|twas the night", re.I)
 WINTER = re.compile(r"sleigh|snowman|reindeer|stocking|tinsel|eggnog|fruitcake|toyland|\belves\b|\belf\b|chimney|jingle|\bcarol(s|ers|ing)?\b|holiday", re.I)
 NEWYEAR = re.compile(r"new year|\bnye\b", re.I)
+# Not Christmas (5 Dec 2026, the library build): Santa as a saint's name in a place or a person's name (Rancho Santa
+# Gertrudes, Santa Anna's Treasure), Annie Christmas (a river legend) and Jingles (Wild Bill Hickok's partner). A word
+# that only may be Christmas (the Wise Men, a manger, Twelfth Night) counts in December, as a winter word does: This
+# Is Your FBI's "The Two Wise Men" went out on 5 November.
+NOT_XMAS = re.compile(r"\bsan(ta|to)?\s+(fe|anita|barbara|monica|rosa|cruz|clara|ana|anna|maria|catalina|teresa|gertrud\w*|ynez|inez|lucia|rita|paula|elena|isabel)\b|"
+                      r"annie christmas|\bjingles\b", re.I)
+WEAK = re.compile(r"wise (men|guys)|\bmagi\b|bethlehem|manger|\bnoel\b|twelfth night", re.I)
+
+
+def kind_of(t, d):
+    """xm (Christmas), ny (New Year's) or None, for an episode titled t and broadcast on d (YYYY-MM-DD or none)."""
+    t = NOT_XMAS.sub(' ', t)
+    inseason = bool(d) and (d[5:7] == '12' or (d[5:7] == '01' and d[8:10].isdigit() and int(d[8:10]) <= 2))
+    if NEWYEAR.search(t): return 'ny'
+    if XMAS.search(WEAK.sub(' ', t)): return 'xm'
+    return 'xm' if inseason and (WEAK.search(t) or WINTER.search(t)) else None
 
 
 def otr(found):
@@ -37,8 +53,7 @@ def otr(found):
             for h in s.get('holiday', []):
                 t, d = clean(h['title']), h['date'] or date_in(h['title']) or date_in(h['file'])
                 if re.search(r'incomplete', t, re.I): continue
-                inseason = bool(d) and ((d[5:7] == '12') or (d[5:7] == '01' and int(d[8:10]) <= 2))
-                kind = 'ny' if NEWYEAR.search(t) else 'xm' if XMAS.search(t) or (WINTER.search(t) and inseason) else None
+                kind = kind_of(t, d)
                 if not kind or not 300 <= h['secs'] <= 3700: continue
                 k = re.sub(r'\s*\(.*?\)\s*', ' ', t.lower())
                 k = re.sub(r'\W+', ' ', k).strip()
@@ -54,6 +69,7 @@ def clean(t):
     t = re.sub(r'\s*\(\d+-\d+\)\s*\d+\s*\d+m\d*s?$', '', t)        # Suspense's file notes: "(128-44) 28057 29m12s"
     t = re.sub(r'^[A-Za-z .&]*?\d{6}\s+\d{2,4}\s+', '', t)           # "Suspense 431223 071 Back for Christmas"
     t = re.sub(r'^[A-Za-z .&]*?\d{2,4}-\d{2}-\d{2}\s*(\(\d+\))?\s*', '', t)  # "Phil Harris 46-12-29 (014) ...", "JB 1950-01-01 ..."
+    t = re.sub(r'\s*\(reused script\)', '', t, flags=re.I)                 # Gunsmoke's note on a script played again
     return re.sub(r'\s+', ' ', t).strip(' -_')
 
 
