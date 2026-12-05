@@ -225,11 +225,14 @@ async function download(url, to) {
 // A failed file that isn't on this run's list (list, a Set of "item/file") keeps its record: the Jukebox and
 // 6925 builders leave out a file that failed, so it isn't on the weekly list, and without the record the next
 // build would put it back (on 3 Dec the weekly check dropped three, one a Jukebox side that wouldn't play).
-function prune(out, { retryErrors, redo, tapes, list } = {}) {
+// A file the list wants the voice and floor of (vo: Story Hour's, which choose among readings of a story), measured
+// before they were kept, is measured again.
+function prune(out, { retryErrors, redo, tapes, list, voice } = {}) {
   const before = out.files.length, key = (x) => x.id + '/' + x.f;
-  out.files = out.files.filter((x) => !(retryErrors && x.error && (!list || list.has(key(x)))) && !(redo && redo.has(key(x))) && !(tapes && !x.error && (x.tv || 1) < TAPE_V && tapes.has(key(x))));
+  out.files = out.files.filter((x) => !(retryErrors && x.error && (!list || list.has(key(x)))) && !(redo && redo.has(key(x))) && !(tapes && !x.error && (x.tv || 1) < TAPE_V && tapes.has(key(x))) && !(voice && !x.error && x.voice === undefined && voice.has(key(x))));
   return before - out.files.length;
 }
+const wantsVoice = (sample) => new Set(sample.files.filter((s) => s.vo).map((s) => s.id + '/' + s.f));
 const changedLength = (checkPath) => new Set(JSON.parse(fs.readFileSync(checkPath, 'utf8')).results.filter((r) => r.status === 'length' || r.status === 'changed').map((r) => r.id + '/' + r.f));
 // The SHA-1 of a downloaded file, read as it streams (a Mission Control tape runs to hundreds of MB).
 const sha1Of = (file) => new Promise((ok, no) => { const h = crypto.createHash('sha1'); fs.createReadStream(file).on('data', (d) => h.update(d)).on('end', () => ok(h.digest('hex'))).on('error', no); });
@@ -250,7 +253,7 @@ function adoptSha1(out, checkPath) {
 function plan(samplePath, outPath, { retryErrors = false, redoTapes = false } = {}) {
   const sample = JSON.parse(fs.readFileSync(samplePath, 'utf8')), out = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'utf8')) : { files: [] };
   const tapes = redoTapes ? new Set(sample.files.filter((s) => s.cm === 'grid').map((s) => s.id + '/' + s.f)) : null;
-  prune(out, { retryErrors, tapes, list: new Set(sample.files.map((s) => s.id + '/' + s.f)) });
+  prune(out, { retryErrors, tapes, list: new Set(sample.files.map((s) => s.id + '/' + s.f)), voice: wantsVoice(sample) });
   const done = new Set(out.files.map((x) => x.id + '/' + x.f)), todo = sample.files.filter((s) => !done.has(s.id + '/' + s.f));
   const hours = todo.reduce((h, s) => h + (s.d || 0), 0) / 3600;
   return { files: sample.files.length, todo: todo.length, hours, machines: todo.length ? Math.min(20, Math.max(1, Math.ceil(hours / 10))) : 0 };
@@ -261,7 +264,7 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
   const out = existed ? JSON.parse(fs.readFileSync(outPath, 'utf8'))
     : { started: new Date().toISOString(), ffmpeg: execFileSync('ffmpeg', ['-version']).toString().split('\n')[0], method: { block_ms: 100, rate: RATE, silent_dbfs: SILENT, quiet_db_below_program: QUIET, highpass_hz: HP }, files: [] };
   const tapes = redoTapes ? new Set(sample.files.filter((s) => s.cm === 'grid').map((s) => s.id + '/' + s.f)) : null;
-  const dropped = prune(out, { retryErrors, redo: redoFrom ? changedLength(redoFrom) : null, tapes, list: new Set(sample.files.map((s) => s.id + '/' + s.f)) });
+  const dropped = prune(out, { retryErrors, redo: redoFrom ? changedLength(redoFrom) : null, tapes, list: new Set(sample.files.map((s) => s.id + '/' + s.f)), voice: wantsVoice(sample) });
   if (dropped) console.log(`measuring ${dropped} again`);
   const adopted = redoFrom ? adoptSha1(out, redoFrom) : 0;
   if (adopted) console.log(`${adopted} measured before SHA-1s were kept take the Archive's`);

@@ -25,6 +25,7 @@ those parts with --no-screen (tools/test_builders.py): the held lists alone keep
 out as committed. The old-time radio stations and Story Hour have no word list (Matt, 5 Dec 2026): their parts
 (christmas, otr) read no list and hold nothing.
 """
+import difflib
 import gzip
 from collections import defaultdict
 import json
@@ -837,83 +838,153 @@ def otr(screen):
 
 # ---- Story Hour ----------------------------------------------------------------------------------------------------
 STORY_SKIP = {'Christmas'}  # candidates.py's families Story Hour's year doesn't take: the Christmas programming has those
-STORY_FIRST = os.path.join(HERE, 'story_first.json')  # the stories it played before 5 Dec
+# Writers of stories in caricature dialect are held for Matt to hear one before any goes on (his screening principles,
+# candidates.py DIALECT). He heard Irvin S. Cobb's and Octavus Roy Cohen's and approved them (5 Dec 2026).
+DIALECT_HEARD = re.compile(r'irvin s\. cobb|octavus roy cohen', re.I)
+TRACK = re.compile(r'^\s*(\d{1,3})\b\s*[-–.:]?\s*(?=\D)')
+NUMBER = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
+PART = re.compile(r'\b(?:part|chapter)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|[ivx]+)\b', re.I)
+ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9, 'x': 10}
 
 
-def story_title(t):
-    """A story's title without the track number LibriVox's files lead with, or a reader's name after it."""
-    t = re.sub(r'^\s*\d{1,3}\s*[-–.:]\s*', '', t or '').strip()
-    return re.sub(r'\s+[-–]\s+read by\b.*$', '', t, flags=re.I).strip()
+def story_titles(stories):
+    """A collection's titles as Story Hour gives them: without the track numbers LibriVox's files lead with ("01 -
+    Acid Bath"), where most of the collection's titles have them, so a story whose title is a number keeps it; without a
+    reader's name after a dash; without the backslash an apostrophe sometimes has."""
+    titles = [(t or '').replace("\\'", "'").strip() for t in stories]
+    numbered = [TRACK.match(t) for t in titles]
+    if sum(1 for m in numbered if m) >= 0.6 * len(titles):
+        titles = [t[m.end():] if m else t for t, m in zip(titles, numbered, strict=True)]
+    return [re.sub(r'\s*[-–]\s*read by\b.*$', '', t, flags=re.I).strip() for t in titles]
+
+
+def story_part(title):
+    """A story read in parts, one file a part, by its title: (the story's title without the part, the part's number,
+    whether it says chapter), or None."""
+    ms = list(PART.finditer(title))
+    if not ms:
+        return None
+    m, w = ms[-1], ms[-1].group(1).lower()
+    n = int(w) if w.isdigit() else NUMBER.get(w) or ROMAN.get(w)
+    base = re.sub(r'[\s,:;.\-–("“”]+$', '', title[:m.start()]).strip()
+    return (base, n, m.group(0).lower().startswith('chapter')) if base and n else None
+
+
+def same_story(a, b):
+    """Whether two parts' titles name one story: the same, or but for a slip of the typist's ("A Scap of Paper")."""
+    a, b = compact(a), compact(b)
+    return a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.9
+
+
+def story_units(stories):
+    """A collection's stories as Story Hour plays them: ([(file, seconds, title, writer)], why it stays out or None),
+    each a story or a story read in parts, its parts in order, which plays as one program (src/engine.js). A story's
+    parts are a run of the collection's files whose titles name parts 1, 2, ... of one story by one writer; a part
+    without the rest stays out. A chapter on its own, with no other of its book in the collection, is read as a piece
+    of its own ("Chapter 13 of Phantastes")."""
+    titles = story_titles([x[2] for x in stories])
+    rows = [(x[0], x[1], t, (x[3] or '').strip()) for x, t in zip(stories, titles, strict=True)]
+    pts = [story_part(r[2]) for r in rows]
+    out, i = [], 0
+    while i < len(rows):
+        pt = pts[i]
+        if not pt:
+            out.append(([rows[i]], None))
+            i += 1
+            continue
+        j = i + 1
+        while j < len(rows) and pts[j] and rows[j][3] == rows[i][3] and pts[j][1] == pt[1] + (j - i) and same_story(pts[j][0], pt[0]):
+            j += 1
+        kin = sum(1 for k, q in enumerate(pts) if q and k != i and rows[k][3] == rows[i][3] and same_story(q[0], pt[0]))
+        if j - i > 1 and pt[1] == 1:
+            out.append((rows[i:j], None))
+        elif j - i == 1 and pt[2] and not kin:
+            out.append(([rows[i]], None))
+        else:
+            out.append((rows[i:j], 'a part without the rest'))
+        i = j
+    return out
 
 
 def storytime(screen):
-    """Story Hour's library (Matt's picks of 5 Dec: every category): the stories it has, and every story of the
-    survey's collections by candidates.py's rules (5 to 55 minutes), the Christmas collections' aside, with no word
-    list and the dialect writers he approved. Then one reading of each story (its title and writer, as readings.py
-    keys them): the one on the air before 5 Dec where there is one, or else the cleanest by the measuring
-    (catalog/measurements.json: its voice less its floor, 6 dB against a true peak of 0 dBFS or more), once every
-    reading of it is measured; until then, every reading."""
-    sys.path.insert(0, os.path.join(ROOT, 'research', 'christmas'))
+    """Story Hour's library (Matt's picks of 5 Dec 2026: every category): the stories of the survey's collections by
+    candidates.py's families, the Christmas collections aside, as candidates.py takes them (5 to 55 minutes a file), with
+    no word list (Matt's call, 5 Dec) and none by a writer of dialect stories he hasn't heard; none with a holiday in its
+    title (kept for the season, as the radio stations' are); a story read in parts whole, or not at all. Then one
+    reading of each story (its title and writer, keyed as readings.py keys the Christmas ones): Matt's call of 5 Dec, the
+    highest-quality one, which is the cleanest by the measuring (catalog/measurements.json: its voice less its floor,
+    6 dB off for a true peak of 0 dBFS or more, a story in parts by the mean of its parts), once every reading of it is
+    measured; until then, every reading. The collections stand in order of their Archive item, each story's files in
+    the collection's order, a story in parts marked n/of after its writer; the engine plays the week's crate of them
+    (tools/ndlib.py story_crate)."""
     import readings  # noqa: E402  (one work's title and writer, as the Christmas readings are keyed)
-    from candidates import family  # noqa: E402
+    from candidates import DIALECT, family  # noqa: E402
     d, cur = load('storytime'), read('catalog', 'storytime.json')
     meas = {(x['id'], x['f']): x for x in read('catalog', 'measurements.json')['files']}
-    rows, on = [], set()  # (item, line, key, one it played before 5 Dec)
-    first = {tuple(x) for x in json.load(open(STORY_FIRST, encoding='utf-8'))['stories']}
-    for s in cur['s']:
-        for e in s['e']:
-            p = (e.split('|') + ['', '', '', ''])[:4]
-            on.add((s['i'], p[0]))
-            rows.append((s['i'], e, (readings.title_key(p[2]), readings.author_key(p[3])), (s['i'], p[0]) in first))
-    why = defaultdict(int)
-    for i, c in sorted(d['collections'].items(), key=lambda kv: (-(kv[1].get('downloads') or 0), kv[0])):
-        if 'stories' not in c or family(c['title']) in STORY_SKIP:
+    cols = {i: c for i, c in d['collections'].items() if 'stories' in c}
+    for s in cur['s']:  # one the survey doesn't have, as the catalog has it
+        if s['i'] not in cols:
+            cols[s['i']] = {'title': '', 'stories': [(*e.split('|')[:2], *e.split('|')[2:4], '') for e in s['e']]}
+            cols[s['i']]['stories'] = [(f, float(sec), t, a, '') for f, sec, t, a, _ in cols[s['i']]['stories']]
+    why, held = defaultdict(int), []
+    units = []  # (item, rows, key)
+    for i in sorted(cols):
+        c = cols[i]
+        if family(c['title']) in STORY_SKIP:
             continue
-        for name, secs, title, author, _album in c['stories']:
-            t = story_title(title)
-            if (i, name) in on:
+        for rows, out in story_units(c['stories']):
+            if out:
+                why[out] += len(rows)
                 continue
-            if not 300 <= secs <= 3300:
-                why['under 5 or over 55 minutes'] += 1
-                continue
+            t, a = story_part(rows[0][2])[0] if len(rows) > 1 else rows[0][2], rows[0][3]
             if not t:
-                why['untitled'] += 1
-                continue
-            on.add((i, name))
-            rows.append((i, f'{name}|{round(secs)}|{t}|{author or ""}', (readings.title_key(t), readings.author_key(author)), False))
+                why['untitled'] += len(rows)
+            elif not all(300 <= x[1] <= 3300 for x in rows):
+                why['under 5 or over 55 minutes'] += len(rows)
+            elif any(holiday_title(x[2]) for x in rows):
+                why['a holiday in its title'] += len(rows)
+            elif DIALECT.search(a) and not DIALECT_HEARD.search(a):
+                why['held for Matt to hear: a writer of dialect stories'] += len(rows)
+                held.append(f'{t} ({a}): https://archive.org/details/{i}/{rows[0][0]}')
+            else:
+                units.append((i, rows, (readings.title_key(t), readings.author_key(a))))
     groups = defaultdict(list)
-    for r in rows:
-        groups[r[2]].append(r)
-    keep, waiting = set(), 0
-    for key, rs in groups.items():
-        if len(rs) == 1 or not key[0]:
-            keep.update((r[0], r[1]) for r in rs)
-            continue
-        old = [r for r in rs if r[3]]
-        if old:
-            keep.add((old[0][0], old[0][1]))
-            why['another reading of a story on the air'] += len(rs) - 1
-            continue
-        ms = [meas.get((r[0], r[1].split('|')[0])) or {} for r in rs]
+    for u in units:
+        groups[u[2]].append(u)
+
+    def clean(u):  # how clean a reading is, or None while any of its files is unmeasured
+        ms = [meas.get((u[0], x[0])) or {} for x in u[1]]
         if not all(m.get('voice') is not None and m.get('floor') is not None for m in ms):
-            keep.update((r[0], r[1]) for r in rs)
+            return None
+        d = sum(x[1] for x in u[1])
+        return sum((m['voice'] - m['floor']) * x[1] for m, x in zip(ms, u[1], strict=True)) / d - (6 if any((m.get('TP') or -99) >= 0 for m in ms) else 0)
+
+    keep, waiting = set(), 0
+    for key, us in groups.items():
+        if len(us) == 1 or not key[0]:
+            keep.update(id(u) for u in us)
+            continue
+        q = [clean(u) for u in us]
+        if any(x is None for x in q):
+            keep.update(id(u) for u in us)
             waiting += 1
             continue
-        best = max(range(len(rs)), key=lambda j: (ms[j]['voice'] - ms[j]['floor'] - (6 if (ms[j].get('TP') or -99) >= 0 else 0), -j))
-        keep.add((rs[best][0], rs[best][1]))
-        why['another reading, less clean'] += len(rs) - 1
-    by, order = defaultdict(list), []
-    for r in rows:
-        if (r[0], r[1]) in keep:
-            if r[0] not in by:
-                order.append(r[0])
-            by[r[0]].append(r[1])
-    cur['s'] = [{'i': i, 'e': by[i]} for i in order]
+        best = max(range(len(us)), key=lambda j: (q[j], -j))
+        keep.add(id(us[best]))
+        why['another reading, less clean'] += sum(len(u[1]) for j, u in enumerate(us) if j != best)
+    by = defaultdict(list)
+    for u in units:
+        if id(u) in keep:
+            n = len(u[1])
+            by[u[0]] += [f'{f}|{round(sec)}|{t}|{a}' + (f'|{k + 1}/{n}' if n > 1 else '') for k, (f, sec, t, a) in enumerate(u[1])]
+    cur['s'] = [{'i': i, 'e': by[i]} for i in sorted(by)]
     dump_catalog(cur, 'catalog', 'storytime.json')
     n = sum(len(x['e']) for x in cur['s'])
-    print(f"storytime: {n} stories, {round(sum(int(e.split('|')[1]) for x in cur['s'] for e in x['e']) / 3600)} hours in {len(cur['s'])} "
-          f"collections; {waiting} stories with more than one reading still to measure (left out: "
-          + ', '.join(f'{k} {v}' for k, v in sorted(why.items())) + ')')
+    print(f"storytime: {sum(1 for u in units if id(u) in keep)} stories ({n} files), "
+          f"{round(sum(int(e.split('|')[1]) for x in cur['s'] for e in x['e']) / 3600)} hours in {len(cur['s'])} collections; "
+          f"{waiting} stories with more than one reading still to measure (left out: " + ', '.join(f'{k} {v}' for k, v in sorted(why.items())) + ')')
+    for h in held:
+        print('  held:', h)
 
 
 PARTS = {'christmas': christmas, 'gramophone': gramophone, 'freeform': freeform, 'tapers': tapers, 'nocturne': nocturne, 'otr': otr,
