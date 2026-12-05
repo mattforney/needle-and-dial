@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets)
+        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf)
         required: false
         default: ''
 
@@ -35,7 +35,7 @@ jobs:
           python3 - <<'EOF'
           import json, os, sys
           every = 'otr storytime nocturne tapers freeform gramophone'.split()
-          later = 'otrmore storymore classical tapersmore netlabels otrsets'.split()  # the second pass (5 Dec), only when asked
+          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf'.split()  # the second pass (5 Dec), only when asked
           asked = os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:

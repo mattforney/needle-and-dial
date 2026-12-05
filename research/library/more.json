@@ -1,0 +1,16 @@
+{
+ "note": "Series Matt asked for more of (5 Dec 2026), by station: the Archive items, from the survey of science fiction for Rocket (rocketsf.json.gz), whose copies of their episodes go beside the ones on the air. research/library/build.py otr keeps one copy of each episode, the cleanest by the measuring, which measures every copy first (tools/measure_list.py more). Only uploads in the old-time radio collection: copies mirrored from podcasts can carry a host's introduction.",
+ "rocket": {
+  "2000 Plus": [
+   "otr_2000Plus",
+   "2000PLUS500426WhenTheMachinesWentMad",
+   "2000Plus500517TheInsect",
+   "2000Plus500705AVeteranComesHome",
+   "2000Plus500928TheGreenThing",
+   "2000Plus501108TheGiantWalks",
+   "2000Plus501115WorldsApart",
+   "2000Plus511010TheRocketAndTheSkull",
+   "2000Plus511226TheTempleOfThePharaohs"
+  ]
+ }
+}

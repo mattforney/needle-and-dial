@@ -566,6 +566,110 @@ def otrmore():
     write('otrmore', {'found': found, 'items': items, 'discover': discover}, L)
 
 
+# Period nonfiction Rocket might play beside its science fiction (Matt's question of 5 Dec): science, space and research
+# programs of the 1930s to the 1960s, by name, and what the old-time radio collection files under science.
+SCIENCE_SERIES = ['Adventures in Research', 'Excursions in Science', 'Exploring the Unknown', 'Science Magazine of the Air',
+                  'Adventures in Science', 'The Human Adventure', 'The World Is Yours', 'Men of Vision', 'Doctor Fights',
+                  'The Quick and the Dead', 'Destination Space', 'Space Story', 'Exploring Space', 'Science in the News',
+                  'Report from Space', 'Science Editor', 'Johns Hopkins Science Review', 'Hayden Planetarium', 'Watson Davis',
+                  'Science Service', 'Story of Science', 'Atomic Energy', 'Man and the Atom', 'The Atom and You',
+                  'Conquest of Space', 'Space Age', 'Voice of America science', 'NASA radio', 'Smithsonian radio']
+
+
+def rocketfact():
+    """Nonfiction Rocket might add (Matt's question of 5 Dec): each science series by name, the items that carry it and
+    their episodes (file, seconds, title, air date); and the old-time radio collection's items filed under science,
+    space or astronomy and not under fiction, for series these names miss."""
+    found, want = {}, {}
+    for n in SCIENCE_SERIES:
+        try:
+            docs = search(f'title:("{n}") AND mediatype:audio', 'identifier,title,creator,date,downloads,collection,item_size', rows=40)
+        except Exception as e:  # noqa: BLE001
+            found[n] = {'error': str(e)[:120]}
+            continue
+        c = compact(n)
+        docs = [d for d in docs if c in compact(d.get('title'))]
+        found[n] = {'items': docs[:15]}
+        for d in docs[:8]:
+            want.setdefault(d['identifier'], set()).add(n)
+        time.sleep(PAUSE)
+    discover = search('collection:oldtimeradio AND mediatype:audio AND subject:(science OR astronomy OR space OR atomic OR research) '
+                      'AND NOT subject:(fiction OR "science fiction" OR "sci-fi" OR scifi)', 'identifier,title,creator,date,downloads,subject,item_size', rows=300)
+    print('series searched', len(SCIENCE_SERIES), 'items to read', len(want), 'filed under science', len(discover), flush=True)
+    got = fetch(sorted(want), 'rocketfact', lambda md: {'item': item(md), 'files': files(md)})
+    items = {}
+    for i in sorted(want):
+        g = got[i]
+        if 'error' in g:
+            items[i] = g
+            continue
+        mp = [f for f in g['files'] if f['secs']]
+        mp = [f for f in mp if f['original']] or mp
+        items[i] = {'title': g['item']['title'], 'series': sorted(want[i]), 'collection': g['item']['collection'], 'licenseurl': g['item']['licenseurl'],
+                    'restricted': g['item']['restricted'],
+                    'episodes': [[f['name'], f['secs'], f['title'] or re.sub(r'\.mp3$', '', os.path.basename(f['name']), flags=re.I), date_of(f['name']) or date_of(f['title'])] for f in mp]}
+    L = ['# Library survey: period nonfiction for Rocket', '', f'{len(SCIENCE_SERIES)} series searched by name; {len(items)} items read; '
+         f'{len(discover)} items the old-time radio collection files under science.', '',
+         '| Series | Items | Episodes read | Hours | 10–20 min | 25–35 min | Years |', '|---|---|---|---|---|---|---|']
+    for n, fd in found.items():
+        its = [items[d['identifier']] for d in fd.get('items', []) if d['identifier'] in items and 'episodes' in items[d['identifier']]]
+        eps = [e for x in its for e in x['episodes']]
+        ys = sorted(e[3][:4] for e in eps if e[3])
+        L.append(f"| {cell(n, 40)} | {len(fd.get('items', []))} | {len(eps)} | {sum(e[1] for e in eps) / 3600:.1f} | {band(eps, 10, 20)} | "
+                 f"{band(eps, 25, 35)} | {ys[0] + '–' + ys[-1] if ys else ''} |")
+    L += ['', '## The items read', ''] + [f"- {i} | {cell(x.get('title'), 70)} | {', '.join(x.get('series', []))} | {len(x.get('episodes', []))} files | "
+                                          f"{sum(e[1] for e in x.get('episodes', [])) / 3600:.1f} h | {x.get('licenseurl') or ''}" for i, x in items.items() if 'episodes' in x]
+    L += ['', '## Filed under science in the old-time radio collection', ''] + [f"- {d['identifier']} | {cell(d.get('title'), 70)} | {d.get('downloads') or 0} dl" for d in discover[:200]]
+    write('rocketfact', {'found': found, 'items': items, 'discover': discover}, L)
+
+
+# Science fiction Rocket might add (Matt, 5 Dec): the series he named, and more of 2000 Plus than its OTRR singles.
+ROCKET_SF = ['Exploring Tomorrow', 'Tales of Tomorrow', 'Beyond Tomorrow', 'Tom Corbett', 'Space Cadet', 'Buck Rogers', '2000 Plus']
+
+
+def rocketsf():
+    """Science fiction series for Rocket (Matt's picks to survey, 5 Dec): each by name, the items that carry it (the
+    OTRR's sets among them) and their episodes (file, seconds, title, air date). A file the Archive gives no length
+    for is kept, at 0 seconds, and counted: an OTRR "Maintained" set read as empty in the first pass for want of them."""
+    found, want = {}, {}
+    for n in ROCKET_SF:
+        try:
+            docs = search(f'title:("{n}") AND mediatype:audio', 'identifier,title,creator,date,downloads,collection,item_size', rows=60)
+        except Exception as e:  # noqa: BLE001
+            found[n] = {'error': str(e)[:120]}
+            continue
+        c = compact(n)
+        docs = [d for d in docs if c in compact(d.get('title')) or c in compact(d.get('identifier'))]
+        found[n] = {'items': docs[:25]}
+        for d in docs[:20]:
+            want.setdefault(d['identifier'], set()).add(n)
+        time.sleep(PAUSE)
+    print('series searched', len(ROCKET_SF), 'items to read', len(want), flush=True)
+    got = fetch(sorted(want), 'rocketsf', lambda md: {'item': item(md), 'files': files(md)})
+    items = {}
+    for i in sorted(want):
+        g = got[i]
+        if 'error' in g:
+            items[i] = g
+            continue
+        mp = [f for f in g['files'] if f['original']] or g['files']
+        items[i] = {'title': g['item']['title'], 'series': sorted(want[i]), 'collection': g['item']['collection'], 'licenseurl': g['item']['licenseurl'],
+                    'restricted': g['item']['restricted'], 'date': g['item']['date'],
+                    'episodes': [[f['name'], f['secs'], f['title'] or re.sub(r'\.mp3$', '', os.path.basename(f['name']), flags=re.I), date_of(f['name']) or date_of(f['title'])] for f in mp]}
+    L = ['# Library survey: science fiction for Rocket', '', f'{len(ROCKET_SF)} series searched by name; {len(items)} items read.', '',
+         '| Series | Items | Episodes read | Without a length | Hours | Years |', '|---|---|---|---|---|---|']
+    for n, fd in found.items():
+        its = [items[d['identifier']] for d in fd.get('items', []) if d['identifier'] in items and 'episodes' in items[d['identifier']]]
+        eps = [e for x in its for e in x['episodes']]
+        ys = sorted(e[3][:4] for e in eps if e[3])
+        L.append(f"| {cell(n, 40)} | {len(fd.get('items', []))} | {len(eps)} | {sum(1 for e in eps if not e[1])} | {sum(e[1] for e in eps) / 3600:.1f} | "
+                 f"{ys[0] + '–' + ys[-1] if ys else ''} |")
+    L += ['', '## The items read', ''] + [f"- {i} | {cell(x.get('title'), 70)} | {', '.join(x.get('series', []))} | {len(x.get('episodes', []))} files | "
+                                          f"{sum(e[1] for e in x.get('episodes', [])) / 3600:.1f} h | {', '.join(x.get('collection', [])[:3])} | {x.get('licenseurl') or ''}"
+                                          for i, x in items.items() if 'episodes' in x]
+    write('rocketsf', {'found': found, 'items': items}, L)
+
+
 def storymore():
     """LibriVox's other books of short stories in English: single-writer collections and anthologies not titled as a
     collection or short works (the first pass took those), every section with its writer and length."""
@@ -710,7 +814,7 @@ def netlabels():
 
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
-         'otrsets': otrsets}
+         'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf}
 
 
 def main(asked):

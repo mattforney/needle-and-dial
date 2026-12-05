@@ -112,11 +112,29 @@ def load(name):
         return json.load(f)
 
 
+MORE = os.path.join(HERE, 'more.json')  # series Matt asked for more of (5 Dec), by station: the uploads of them to add
+# Files a set holds that aren't its series': a Phil Harris show among the OTRR's 2000 Plus singles.
+NOT_THE_SERIES = {('OTRR_2000_Plus_Singles', 'subtest/Phil Harris 47-01-19 (017) Interior Decorator.mp3')}
+
+
+def more():
+    """more.json's series, as {station: {series: [Archive item, ...]}}."""
+    return {k: v for k, v in json.load(open(MORE, encoding='utf-8')).items() if k != 'note'}
+
+
 def otr_data():
-    """The radio survey's sets: the first pass's (otr.json.gz) and those named since (otrsets.json.gz, when it's here)."""
+    """The radio survey's sets: the first pass's (otr.json.gz) and those named since (otrsets.json.gz, when it's here);
+    and the uploads of the series Matt asked for more of (more.json), from the survey of science fiction for Rocket
+    (rocketsf.json.gz), each a set of its station's."""
     sets = dict(load('otr')['sets'])
     if os.path.exists(os.path.join(HERE, 'otrsets.json.gz')):
         sets.update(load('otrsets')['sets'])
+    sf = load('rocketsf')['items'] if os.path.exists(os.path.join(HERE, 'rocketsf.json.gz')) else {}
+    for station, series in more().items():
+        for ids in series.values():
+            for i in ids:
+                if i in sf and 'episodes' in sf[i]:
+                    sets[i] = {'title': sf[i]['title'], 'stations': [station], 'episodes': sf[i]['episodes']}
     return sets
 
 
@@ -169,8 +187,10 @@ def dump_catalog(obj, *path):
 
 
 def series_names():
-    """Each set's name: the station catalogs' own, then the doc's (NAMES); series_name() falls back on the set's."""
+    """Each set's name: the station catalogs' own, then the doc's (NAMES) and more.json's; series_name() falls back on
+    the set's."""
     names = dict(NAMES)
+    names.update({i: n for series in more().values() for n, ids in series.items() for i in ids})
     for key in STATIONS:
         names.update({s['i']: s['n'] for s in read('catalog', key + '.json')['s']})
     return names
@@ -221,8 +241,14 @@ def episode_title(raw, fname, series):
         t = re.sub(r'\s+(aka|a\.k\.a\.)\s.*$', '', t, flags=re.I)
         t = re.sub(r'\s*\((AFRS|AFRTS)[^)]*\)|\s+(AFRS|AFRTS)\b.*$', '', t)
         t = re.sub(r'^TCOT\b', 'The Case of the', t)
+        words = r'\W*'.join(re.findall(r'[A-Za-z0-9]+', series))
+        if words:  # the series' name glued to a date not known ("2000PlusxxxxxxAVeteranComesHome")
+            t = re.sub(rf'^{words}x{{4,}}', '', t, flags=re.I)
         if ' ' not in t and re.search(r'[a-z][A-Z]', t):
             t = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', t)  # "TheGreenHillsOfEarth"
+            t = re.sub(r'^(A|An)(?=[A-Z][a-z])', r'\1 ', t)  # "AVeteran"
+        t = re.sub(r'^(19[2-6]\d)\s+(?=[A-Za-z])', '', t)  # a year before the title ("1950 The Robot Killer")
+        t = re.sub(r'^(.+?),\s*(the|a|an)$', lambda m: m.group(2).capitalize() + ' ' + m.group(1), t.strip(), flags=re.I)  # "Insect, the"
         return re.sub(r'\s+', ' ', t).strip(' -_')
     for t in (tidy(raw), tidy(fname)):
         if t and compact(t) not in compact(series) and not DATE.search(t):
@@ -777,14 +803,66 @@ def otr_eligible(fname, secs, title, date, serial):
     return None
 
 
+def cleanness(ms, secs):
+    """How clean a recording is, from the measuring of its files (catalog/measurements.json): their voice less their
+    floor, by length, 6 dB off where one clips (a true peak of 0 dBFS or more); None while any of them is unmeasured."""
+    if not all(m and m.get('voice') is not None and m.get('floor') is not None for m in ms):
+        return None
+    return sum((m['voice'] - m['floor']) * d for m, d in zip(ms, secs, strict=True)) / sum(secs) - (6 if any((m.get('TP') or -99) >= 0 for m in ms) else 0)
+
+
+def copy_key(t):
+    """One episode's title however a copy gives it ("Insect, the" and "The Insect", "When Machines Went Mad" and "When
+    the Machines Went Mad"): lower case, without articles or punctuation."""
+    return ' '.join(w for w in re.findall(r'[a-z0-9]+', t.lower()) if w not in ('the', 'a', 'an'))
+
+
+def best_copies(key, cat, data, meas):
+    """For each series the station has more of (more.json): every copy of each of its episodes, on the air and in its
+    uploads, by its title (copy_key), and the one to keep: the cleanest by the measuring (cleanness), where every copy
+    is measured (Matt's call of 5 Dec: of duplicate recordings, the highest-quality one), or else the one on the air,
+    or else the first. {(set, file): kept} for every copy weighed; one that isn't an episode isn't weighed."""
+    out = {}
+    for name, ids in more().get(key, {}).items():
+        copies, aired = defaultdict(list), set()  # copy_key: [(set, file, seconds, on the air)]
+        for x in cat['s']:
+            if x['n'] == name:
+                for e in x['e']:
+                    q = (e.split('|') + [''] * 4)
+                    if (x['i'], q[0]) not in NOT_THE_SERIES:
+                        copies[copy_key(q[2])].append((x['i'], q[0], float(q[1]), True))
+                        aired.add((x['i'], q[0]))
+        for i in ids:
+            for fname, secs, raw, date in (data.get(i) or {}).get('episodes', []):
+                t = episode_title(raw, fname, name)
+                if (i, fname) not in aired and t and not otr_eligible(fname, secs, t, date or date_in(raw) or date_in(fname) or '', False):
+                    copies[copy_key(t)].append((i, fname, secs, False))
+        for cs in copies.values():
+            q = [cleanness([meas.get((c[0], c[1]))], [c[2]]) for c in cs]
+            if all(x is not None for x in q):
+                best = max(range(len(cs)), key=lambda j: (q[j], cs[j][3], -j))
+            else:
+                best = next((j for j, c in enumerate(cs) if c[3]), 0)
+            out.update({(c[0], c[1]): j == best for j, c in enumerate(cs)})
+    return out
+
+
 def otr(screen):
     cand, data, names = load('candidates'), otr_data(), series_names()
+    meas = {(x['id'], x['f']): x for x in read('catalog', 'measurements.json')['files']}
     report = []
     for key in STATIONS:
         cat = read('catalog', key + '.json')
+        why = defaultdict(int)
+        # The series it has more of: one copy of each episode (best_copies); a file not of its series out.
+        keep = best_copies(key, cat, data, meas)
+        for x in cat['s']:
+            ok = [e for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES and keep.get((x['i'], e.split('|')[0]), True)]
+            why['another copy, less clean'] += sum(1 for e in x['e'] if keep.get((x['i'], e.split('|')[0])) is False)
+            x['e'] = ok
+        cat['s'] = [x for x in cat['s'] if x['e']]
         by = {s['i']: s for s in cat['s']}
         order = [s['i'] for s in cat['s']]
-        why = defaultdict(int)
         # A broadcast once a series, whichever of its sets holds it (Suspense's own and its 1942 set, the two of
         # Philip Marlowe), the ones on the air counted first.
         dates, titles = defaultdict(set), defaultdict(set)
@@ -805,6 +883,12 @@ def otr(screen):
             serial = sid in SERIAL_SETS
             for fname, secs, raw, date in sorted(data[sid]['episodes'], key=lambda e: (e[3] or '9999', e[0])):
                 if fname in files:
+                    continue
+                if keep.get((sid, fname)) is False:
+                    why['another copy, less clean'] += 1
+                    continue
+                if (sid, fname) in NOT_THE_SERIES:
+                    why['not of its series'] += 1
                     continue
                 t = TITLES.get((sid, episode_title(raw, fname, name)), episode_title(raw, fname, name))
                 d = date or date_in(raw) or date_in(fname) or ''

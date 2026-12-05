@@ -66,7 +66,7 @@ BUILDS = [
      ['catalog/gramophone.json', 'research/gramophone/held.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json']),
     # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
     ('research/library/build.py', ['otr'],
-     ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', *[f'catalog/{k}.json' for k in OTR]],
+     ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json', *[f'catalog/{k}.json' for k in OTR]],
      [f'catalog/{k}.json' for k in OTR]),
     # And Story Hour's whole library (Matt's picks of 5 Dec), one reading of each story by the measuring.
     ('research/library/build.py', ['storytime'],
@@ -201,6 +201,28 @@ for path in sorted((ROOT / 'catalog').glob('*.json')):
     for m in re.finditer(r'"((?:[^"\\]|\\.)*)"', path.read_text(encoding='utf-8')):
         check(not LOST.search(m.group(1)), f'catalog/{path.name}: a character lost in "{m.group(1)[:80]}"')
 print('catalogs: no character lost from a title or name')
+
+# 7. Of a series' copies of one episode (more.json, 5 Dec), the radio build keeps the cleanest where every copy is
+# measured, the one on the air where one isn't, and one copy whatever the title's form ("Insect, the", "The Insect").
+sys.path.insert(0, str(ROOT / 'research' / 'library'))
+sys.path.insert(0, str(ROOT / 'research' / 'christmas'))
+import build as lib  # noqa: E402
+check(lib.copy_key('Insect, the') == lib.copy_key('The Insect') and lib.copy_key('When Machines Went Mad') == lib.copy_key('When the Machines Went Mad'),
+      "copy_key: one episode's title, however a copy gives it")
+check(lib.cleanness([{'voice': -20, 'floor': -80}], [600]) == 60 and lib.cleanness([{'voice': -20, 'floor': -80, 'TP': 0.2}], [600]) == 54
+      and lib.cleanness([{'voice': -20}], [600]) is None, 'cleanness: voice less floor, 6 dB off for clipping, none while unmeasured')
+real = lib.more
+try:
+    lib.more = lambda: {'rocket': {'S': ['up']}}
+    cat = {'s': [{'i': 'air', 'n': 'S', 'e': ['a1.mp3|1700|The Insect|1950-05-17', 'a2.mp3|1700|Worlds Apart|1950-11-15']}]}
+    data = {'up': {'episodes': [['u1.mp3', 1700, 'Insect, the', '1950-05-17'], ['u2.mp3', 1700, 'Worlds Apart', '1950-11-15'], ['u3.mp3', 1700, 'The Robot Killer', '1950']]}}
+    m = {('air', 'a1.mp3'): {'voice': -20, 'floor': -60}, ('up', 'u1.mp3'): {'voice': -20, 'floor': -75}, ('up', 'u2.mp3'): {'voice': -20, 'floor': -90}}
+    k = lib.best_copies('rocket', cat, data, m)
+    check(k == {('air', 'a1.mp3'): False, ('up', 'u1.mp3'): True, ('air', 'a2.mp3'): True, ('up', 'u2.mp3'): False, ('up', 'u3.mp3'): True},
+          f'best_copies: the cleanest of a measured episode, the one on the air of one not all measured, a new one alone kept ({k})')
+finally:
+    lib.more = real
+print('copies: one of each episode, the cleanest')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)
