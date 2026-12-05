@@ -253,5 +253,78 @@ for pick in (0, len(order) // 3, len(order) // 2, len(order) - 1):
 check(worst_move <= 1, f'taking a show out moves no other show by more than a week (worst {worst_move})')
 check(worst_seam <= 12, f'taking a show out leaves a handful of shows twice or waiting at the seam (worst {worst_seam})')
 
+# The old-time radio stations' crates (5 Dec): each series' share of the week's hours (none more than the cap, none
+# less than the floor, nor more than it holds), the next of its episodes in air-date order from where the week before
+# left it, round its end to its start; the station marked for the engine to play them in that order.
+olib = {'k': 'whodunit', 's': [{'i': 'big', 'n': 'Big', 'e': [f'b{j:04d}.mp3|1800|B {j}|19{40 + j // 52:02d}-01-01' for j in range(2000)]},
+                               {'i': 'mid', 'n': 'Mid', 'e': [f'm{j:03d}.mp3|1800|M {j}|1950-01-01' for j in range(300)]},
+                               {'i': 'tiny', 'n': 'Tiny', 'e': [f't{j}.mp3|1800|T {j}|1955-01-01' for j in range(3)]}]}
+sh = ndlib.otr_shares(olib)
+H, CAP, FLOOR = ndlib.OTR_CRATE['hours'], ndlib.OTR_CRATE['cap'], ndlib.OTR_CRATE['floor']
+check(abs(sh[0] - CAP * H) < 1e-9 and abs(sh[1] - CAP * H) < 1e-9 and sh[2] == 1.5 and sum(sh) <= H, f"crate shares: the big series capped at {CAP:.0%} of {H} hours, a small one whole ({sh})")
+check(ndlib.otr_shares({'s': [{'n': 'A', 'e': ['a|60']}, {'n': 'X', 'e': [f'x{j}|1800' for j in range(3000)]}]})[0] == 1 / 60, 'a series shorter than the floor plays whole')
+small = {'s': [{'n': 'Big', 'e': [f'b{j}|1800' for j in range(200)]}, {'n': 'Small', 'e': [f's{j}|1800' for j in range(40)]}]}
+check(ndlib.otr_shares(small) == [100.0, 20.0], "a station whose library is within the crate's hours has all of it, a series over a quarter of them too")
+k1 = 10
+names = lambda c, n: [e.split('|')[0] for x in c['s'] if x['n'] == n for e in x['e']]  # noqa: E731
+c0 = ndlib.otr_crate(olib, k1)
+check(c0['o'] == k1 and c0['k'] == 'whodunit', "an old-time radio station's crate says it's in order ('o': its week)")
+check(names(c0, 'Big')[:2] == ['b0000.mp3', 'b0001.mp3'] and len(names(c0, 'Big')) == 90 and names(c0, 'Tiny') == ['t0.mp3', 't1.mp3', 't2.mp3'], 'with nothing from the week before, each series from its first episode, its share long')
+c1 = ndlib.otr_crate(olib, k1 + 1, {'Big': ['after', 'big/b0059.mp3', '1941-01-01'], 'Mid': ['at', 'mid/m010.mp3', '1950-01-01'], 'Tiny': ['after', 'tiny/t1.mp3', '1955-01-01']})
+check(names(c1, 'Big')[0] == 'b0060.mp3' and len(names(c1, 'Big')) == 90, "a series' share starts after the last episode the week before played")
+check(names(c1, 'Mid')[0] == 'm010.mp3', 'a series the week before played none of starts at the one it was to play')
+check(names(c1, 'Tiny') == ['t2.mp3', 't0.mp3', 't1.mp3'], 'a series within its share plays whole, from where it stopped, round its end to its start')
+check(names(ndlib.otr_crate(olib, k1, {'Mid': ['after', 'mid/m299.mp3', '1950-01-01']}), 'Mid')[0] == 'm000.mp3', 'after its last episode, a series comes round to its first')
+check(names(ndlib.otr_crate(olib, k1, {'Big': ['after', 'big/gone.mp3', '1945-06-01']}), 'Big')[0] == 'b0312.mp3', 'after an episode gone from the library, the first aired after it')
+check(names(ndlib.otr_crate(olib, k1, {'Big': ['after', 'big/gone.mp3', '']}), 'Big')[0] == 'b0000.mp3', 'an undated episode gone: the series from its start')
+check(json.loads(json.dumps(olib))['s'][0]['e'][0].startswith('b0000'), 'the library itself unchanged')
+# A series in two sets (the Jack Benny Program, a set a season): one share, its episodes in air-date order across both.
+two = {'k': 'laugh', 's': [{'i': 's1', 'n': 'JB', 'e': [f'a{j:02d}.mp3|1800|A|1946-{j % 12 + 1:02d}-01' for j in range(12)]},
+                           {'i': 's2', 'n': 'JB', 'e': [f'b{j:02d}.mp3|1800|B|1947-{j % 12 + 1:02d}-01' for j in range(12)]},
+                           {'i': 'o', 'n': 'Other', 'e': [f'o{j:03d}.mp3|1800|O|1950-01-01' for j in range(2000)]}]}
+check(len(ndlib.otr_shares(two)) == 2, 'two sets of one series take one share')
+tw = ndlib.otr_crate(two, k1)
+check([s['i'] for s in tw['s']][:2] == ['s1', 's2'] and len(tw['s'][0]['e']) == len(tw['s'][1]['e']) == 12, "a series wholly within its share: both sets' episodes")
+# Two uploads of one series whose episodes interleave by date (even days in one, odd in the other): a week's share comes
+# as runs of each set's episodes which, joined in order as the engine joins them, are the series' next episodes in
+# air-date order from where the week before stopped, whether it played all of its share or part, round the end.
+day = lambda j: (datetime.date(1946, 1, 1) + datetime.timedelta(days=j)).isoformat()  # noqa: E731
+mix = {'k': 'whodunit', 's': [{'i': 'A', 'n': 'Mix', 'e': [f'a{j:03d}.mp3|1800|A|{day(j)}' for j in range(0, 400, 2)]},
+                              {'i': 'O', 'n': 'Other', 'e': [f'o{j:04d}.mp3|1800|O|1950-01-01' for j in range(2000)]},
+                              {'i': 'B', 'n': 'Mix', 'e': [f'b{j:03d}.mp3|1800|B|{day(j)}' for j in range(1, 400, 2)]}]}
+per = round(ndlib.otr_shares(mix)[0] * 2)  # episodes of Mix a week: 90
+ok, mark, at = per < 400, None, 0
+for j in range(6):  # all of the share, then 60 of it, by turns: the sixth week comes round the end
+    c = ndlib.otr_crate(mix, k1 + j, {'Mix': mark} if mark else None)
+    got = [int(e.split('|')[0][1:4]) for x in c['s'] if x['n'] == 'Mix' for e in x['e']]
+    ok = ok and got == [(at + i) % 400 for i in range(per)] and {x['i'] for x in c['s'] if x['n'] == 'Mix'} == {'A', 'B'}
+    last = got[(60 if j % 2 else per) - 1]
+    mark, at = ['after', f"{'AB'[last % 2]}/{'ab'[last % 2]}{last:03d}.mp3", day(last)], (last + 1) % 400
+check(ok and at < 100, f'a series in two sets: its runs joined are its next {per} episodes in air-date order, from where the week before stopped')
+# Where a week left each series (tools/left_off.js, src/engine.js crateLeftOff): a week drafted from the crates as they
+# stand, played as the page plays it, gives each series of each station a mark, after the last of its episodes the week
+# played or at the first where it played none, and the next week's share of each starts there.
+with tempfile.TemporaryDirectory() as d:
+    w0 = ndlib.date_week('2026-12-14')
+    cat = ndlib.head_catalog(w0, left_off=False)
+    snap = {'from': ndlib.week_date(w0), 'exclude': [], 'gap': snapshot.GAP, 'brk': ndlib.break_for(w0), 'catalog': cat}
+    pathlib.Path(d, snap['from'] + '.json').write_text(json.dumps(snap), encoding='utf-8')
+    left = ndlib.otr_left_off(w0, d)
+    good, after = set(left) == set(ndlib.OTR), 0
+    for key in ndlib.OTR:
+        lib = json.loads((ndlib.ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8'))
+        mine = {f"{x['i']}/{e.split('|')[0]}" for x in cat[key]['s'] for e in x['e']}
+        marks = left.get(key, {})
+        good = good and set(marks) == {x['n'] for x in cat[key]['s']} and all(m[1] in mine for m in marks.values())
+        after += sum(m[0] == 'after' for m in marks.values())
+        nxt = ndlib.otr_crate(lib, w0 + 1, marks)
+        for n, (how, key2, _date) in marks.items():
+            pl = ndlib._otr_places(lib)[n]
+            i = [f"{lib['s'][p]['i']}/{e.split('|')[0]}" for p, e in pl].index(key2)
+            first = next(f"{x['i']}/{x['e'][0].split('|')[0]}" for x in nxt['s'] if x['n'] == n)
+            p, e = pl[(i + 1) % len(pl) if how == 'after' else i]
+            good = good and first == f"{lib['s'][p]['i']}/{e.split('|')[0]}"
+    check(good and after > 50, f"where a week left each series: every series marked ({after} after an episode it played), and the next week's share starts there")
+
 print(f'{len(fails)} FAILURES' if fails else 'ALL SNAPSHOT TESTS PASSED')
 sys.exit(1 if fails else 0)
