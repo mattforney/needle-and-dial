@@ -623,6 +623,53 @@ def rocketfact():
     write('rocketfact', {'found': found, 'items': items, 'discover': discover}, L)
 
 
+# Science fiction Rocket might add (Matt, 5 Dec): the series he named, and more of 2000 Plus than its OTRR singles.
+ROCKET_SF = ['Exploring Tomorrow', 'Tales of Tomorrow', 'Beyond Tomorrow', 'Tom Corbett', 'Space Cadet', 'Buck Rogers', '2000 Plus']
+
+
+def rocketsf():
+    """Science fiction series for Rocket (Matt's picks to survey, 5 Dec): each by name, the items that carry it (the
+    OTRR's sets among them) and their episodes (file, seconds, title, air date). A file the Archive gives no length
+    for is kept, at 0 seconds, and counted: an OTRR "Maintained" set read as empty in the first pass for want of them."""
+    found, want = {}, {}
+    for n in ROCKET_SF:
+        try:
+            docs = search(f'title:("{n}") AND mediatype:audio', 'identifier,title,creator,date,downloads,collection,item_size', rows=60)
+        except Exception as e:  # noqa: BLE001
+            found[n] = {'error': str(e)[:120]}
+            continue
+        c = compact(n)
+        docs = [d for d in docs if c in compact(d.get('title')) or c in compact(d.get('identifier'))]
+        found[n] = {'items': docs[:25]}
+        for d in docs[:20]:
+            want.setdefault(d['identifier'], set()).add(n)
+        time.sleep(PAUSE)
+    print('series searched', len(ROCKET_SF), 'items to read', len(want), flush=True)
+    got = fetch(sorted(want), 'rocketsf', lambda md: {'item': item(md), 'files': files(md)})
+    items = {}
+    for i in sorted(want):
+        g = got[i]
+        if 'error' in g:
+            items[i] = g
+            continue
+        mp = [f for f in g['files'] if f['original']] or g['files']
+        items[i] = {'title': g['item']['title'], 'series': sorted(want[i]), 'collection': g['item']['collection'], 'licenseurl': g['item']['licenseurl'],
+                    'restricted': g['item']['restricted'], 'date': g['item']['date'],
+                    'episodes': [[f['name'], f['secs'], f['title'] or re.sub(r'\.mp3$', '', os.path.basename(f['name']), flags=re.I), date_of(f['name']) or date_of(f['title'])] for f in mp]}
+    L = ['# Library survey: science fiction for Rocket', '', f'{len(ROCKET_SF)} series searched by name; {len(items)} items read.', '',
+         '| Series | Items | Episodes read | Without a length | Hours | Years |', '|---|---|---|---|---|---|']
+    for n, fd in found.items():
+        its = [items[d['identifier']] for d in fd.get('items', []) if d['identifier'] in items and 'episodes' in items[d['identifier']]]
+        eps = [e for x in its for e in x['episodes']]
+        ys = sorted(e[3][:4] for e in eps if e[3])
+        L.append(f"| {cell(n, 40)} | {len(fd.get('items', []))} | {len(eps)} | {sum(1 for e in eps if not e[1])} | {sum(e[1] for e in eps) / 3600:.1f} | "
+                 f"{ys[0] + '–' + ys[-1] if ys else ''} |")
+    L += ['', '## The items read', ''] + [f"- {i} | {cell(x.get('title'), 70)} | {', '.join(x.get('series', []))} | {len(x.get('episodes', []))} files | "
+                                          f"{sum(e[1] for e in x.get('episodes', [])) / 3600:.1f} h | {', '.join(x.get('collection', [])[:3])} | {x.get('licenseurl') or ''}"
+                                          for i, x in items.items() if 'episodes' in x]
+    write('rocketsf', {'found': found, 'items': items}, L)
+
+
 def storymore():
     """LibriVox's other books of short stories in English: single-writer collections and anthologies not titled as a
     collection or short works (the first pass took those), every section with its writer and length."""
@@ -767,7 +814,7 @@ def netlabels():
 
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
-         'otrsets': otrsets, 'rocketfact': rocketfact}
+         'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf}
 
 
 def main(asked):
