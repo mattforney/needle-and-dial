@@ -190,26 +190,35 @@ SERIES = {
                  'Gang Busters', 'The Line Up', 'Jeff Regan', 'Pete Kellys Blues', 'Dangerous Assignment', 'Frank Race', 'Ellery Queen',
                  'Nero Wolfe', 'Night Beat', '21st Precinct', 'Mystery Is My Hobby', 'Calling All Cars', 'Big Town', 'Tales of Fatima',
                  'Hearthstone of the Death Squad', 'Danger Dr Danfield', 'Black Museum', 'Results Incorporated', 'The Man Called X',
-                 'Crime Does Not Pay', 'Murder and Mr Malone', 'Hercule Poirot', 'Charlie Chan', 'Mr Moto'],
+                 'Crime Does Not Pay', 'Murder and Mr Malone', 'Hercule Poirot', 'Charlie Chan', 'Mr Moto',
+                 'This Is Your FBI', 'Philo Vance', 'Mr Keen', 'Rogues Gallery', 'Counterspy', 'Crime Club', 'Crime and Peter Chambers',
+                 'Murder By Experts', 'Big Story', 'Whitehall 1212', 'Cloak and Dagger', 'Casebook Gregory Hood', 'Mr Malone',
+                 'Lives of Harry Lime', 'Stand By For Crime', 'Secrets of Scotland Yard', 'Case Dismissed', 'Bold Venture', 'Top Secret',
+                 'Police Reporter', 'In the Name of the Law', 'Salute to the Law'],
     'midnight': ['Lights Out', 'Quiet Please', 'Hermits Cave', 'Arch Oboler', 'Sealed Book', 'Mystery in the Air', 'Dark Fantasy',
                  'Witchs Tale', 'Hall of Fantasy', 'Murder at Midnight', 'Stay Tuned for Terror', 'The Unexpected', 'Haunting Hour',
                  'Creeps by Night', 'Molle Mystery Theatre', 'Strange Dr Weird', 'The Clock', 'Mystery House', 'Dark Venture', 'Nightmare',
-                 'Inner Sanctum', 'Suspense', 'Escape', 'Whistler', 'Mysterious Traveler', 'Weird Circle', 'Strange Wills', 'The Shadow'],
+                 'Inner Sanctum', 'Suspense', 'Escape', 'Whistler', 'Mysterious Traveler', 'Weird Circle', 'Strange Wills', 'The Shadow',
+                 'Tales from the Morgue', 'Obsession', 'Devil and Mr O', 'CBS Radio Workshop', 'Theater Five', 'Strange As It Seems'],
     'rocket': ['2000 Plus', 'Exploring Tomorrow', 'Tales of Tomorrow', 'Beyond Tomorrow', 'Flash Gordon', 'Buck Rogers', 'Tom Corbett',
                'Captain Video', 'Latitude Zero', 'Out of This World', 'Space Adventures of Super Noodle', 'Exploring the Unknown',
-               'Dimension X', 'X Minus One', 'Space Patrol', 'Planet Man', 'Superman', 'Rocky Jordan', 'Destination Space'],
+               'Dimension X', 'X Minus One', 'Space Patrol', 'Planet Man', 'Superman', 'Rocky Jordan', 'Destination Space', 'Magic Island',
+               'Jonathan Thomas', 'Jump Jump'],
     'saddle': ['Lone Ranger', 'Hopalong Cassidy', 'Cisco Kid', 'Wild Bill Hickok', 'Dr Sixgun', 'Hashknife Hartley', 'Luke Slaughter',
                'Frontier Gentleman', 'Melody Ranch', 'Roy Rogers', 'Straight Arrow', 'Red Ryder', 'Bobby Benson', 'Sergeant Preston',
                'Challenge of the Yukon', 'Hawk Larabee', 'Hawk Durango', 'Death Valley Days', 'Zane Grey', 'The Sheriff', 'Tom Mix',
                'Tennessee Jed', 'Lightning Jim', 'Gunsmoke', 'Have Gun', 'Texas Rangers', 'Six Shooter', 'Fort Laramie', 'Frontier Town',
-               'Gene Autry', 'Matt Dillon', 'Wild Wild West', 'The Westerners', 'Silver Eagle', 'Riders of the Purple Sage'],
+               'Gene Autry', 'Matt Dillon', 'Wild Wild West', 'The Westerners', 'Silver Eagle', 'Riders of the Purple Sage', 'Frontier Fighters',
+               'Blair of the Mounties', 'Red Horse Ranch', 'Diamond K', 'Romance of the Ranchos', 'All Star Western Theatre', 'Ranger Bill'],
     'laugh': ['Fibber McGee', 'Life of Riley', 'Burns and Allen', 'Duffys Tavern', 'Bickersons', 'My Favorite Husband', 'Vic and Sade',
               'Aldrich Family', 'Fred Allen', 'Bob Hope', 'Lum and Abner', 'Couple Next Door', 'December Bride', 'Meet Corliss Archer',
               'A Date with Judy', 'My Friend Irma', 'Halls of Ivy', 'Ozzie and Harriet', 'Red Skelton', 'Bob and Ray', 'Life with Luigi',
               'The Goldbergs', 'Baby Snooks', 'Easy Aces', 'My Little Margie', 'Junior Miss', 'Great Gildersleeve', 'Jack Benny',
               'Our Miss Brooks', 'Harris Faye', 'Abbott Costello', 'Father Knows Best', 'Amos n Andy', 'Beulah', 'Edgar Bergen',
               'Charlie McCarthy', 'Martin and Lewis', 'Eddie Cantor', 'Milton Berle', 'Henry Morgan', 'Archie Andrews', 'Blondie',
-              'The Penny Singleton Show', 'Mr and Mrs Blandings', 'Granby\'s Green Acres', 'Honest Harold', 'Sad Sack', 'Cass Daley'],
+              'The Penny Singleton Show', 'Mr and Mrs Blandings', 'Granby\'s Green Acres', 'Honest Harold', 'Sad Sack', 'Cass Daley',
+              'Evening With Groucho', 'Mel Blanc', 'Bright Star', 'Harold Peary Show', 'Joan Davis', 'My Son Jeep', 'Dennis Day', 'Victor Borge',
+              'Old Gold Comedy Theater', 'Danny Kaye', 'Damon Runyon'] + [f'id:OTRR_Jack_Benny_Singles_{y}-{y + 1}' for y in range(1945, 1955)],
 }
 
 
@@ -226,7 +235,10 @@ def otr():
     for st, names in SERIES.items():
         for name in names:
             c = compact(name)
-            ids = [it['identifier'] for it in items if c in compact(it.get('title')) or c in compact(it['identifier'])]
+            if name.startswith('id:'):  # one set by its identifier: a season of a show with a set a season
+                ids = [it['identifier'] for it in items if it['identifier'] == name[3:]]
+            else:
+                ids = [it['identifier'] for it in items if c in compact(it.get('title')) or c in compact(it['identifier'])]
             ids.sort(key=lambda i: ('single' not in i.lower(), -(by_id[i].get('downloads') or 0)))
             found[f'{st}/{name}'] = ids[:6]
             for i in ids[:2]:
