@@ -39,13 +39,18 @@ def now():
 def head_catalog(week=None):
     """The catalog as it stands in catalog/, one entry per station file. The Jukebox's library is far too big
     for a page, and it plays a year a week, so it stands as the records of schedule week `week` (by default next
-    week, the one a snapshot drafted now is for): see jukebox_crate."""
+    week, the one a snapshot drafted now is for): see jukebox_crate. The Gramophone's stands as the records that week
+    may play: none still under copyright (gramophone_crate)."""
     out = {k: json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8')) for k in ORDER if (ROOT / 'catalog' / f'{k}.json').exists()}
     k = week_index(now()) + 1 if week is None else week
     if 'jukebox' in out:
         out['jukebox'] = jukebox_crate(out['jukebox'], k)
+    if 'gramophone' in out:
+        out['gramophone'] = gramophone_crate(out['gramophone'], k)
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
+    if 'holiday' in out and 'gramophone' in out['holiday']:
+        out['holiday'] = dict(out['holiday'], gramophone=gramophone_crate(out['holiday']['gramophone'], k))
     if 'numbers' in out:
         lib = out['numbers']
         out['numbers'] = numbers_crate(lib, k)
@@ -71,6 +76,16 @@ def jukebox_crate(lib, k):
     year = int(week_date(k)[:4])
     yr = lambda e: int(e.split('|')[3])
     return {'k': 'jukebox', 'y': g['y'], 'e': [e for e in lib['e'] if g['from'] <= yr(e) <= g['to'] and year >= yr(e) + 102]}
+
+
+def gramophone_crate(lib, k):
+    """The Gramophone's records for schedule week k: a record dated year Y plays only in a week that starts in Y+101
+    or later. A sound recording published in Y is in the US public domain from 1 January of Y+101 (17 U.S.C. sec. 1401:
+    100 years after publication, for those of 1923 to 1946), and the Gramophone takes a record's year as the year it
+    was published, as its rights line says. So 1926's join in the week of 4 Jan 2027, the first to start in 2027
+    (Matt's call, 4 Dec 2026); its Christmas and New Year's records go by the same rule."""
+    year = int(week_date(k)[:4])
+    return dict(lib, e=[e for e in lib['e'] if int(e.split('|')[3]) + 101 <= year])
 
 
 # 6925's shows a week: its library (about 3,000 hours) far outlasts a week, so each week takes the next CRATE_HOURS of

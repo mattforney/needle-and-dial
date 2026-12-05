@@ -54,7 +54,7 @@ def log(*a):
 def stations():
     """The stations, from the station table (src/stations.json), with the fields the audition reads."""
     table = json.load(open(os.path.join(ROOT, 'src', 'stations.json'), encoding='utf-8'))
-    out = [{'key': s['key'], 'band': s['band'], 'f': str(s['f']), 'call': s['call'], 'name': s['name'], 'fmt': s['fmt'], 'say': s['say']}
+    out = [{'key': s['key'], 'band': s['band'], 'f': str(s['f']), 'call': s['call'], 'name': s['name'], 'fmt': s['fmt'].replace('{last}', str(time.gmtime().tm_year - 101)), 'say': s['say']}
            for s in table['stations'] if s.get('say')]
     if len(out) < 10:
         sys.exit(f"expected the page's stations, found only {len(out)}")
