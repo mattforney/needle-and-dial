@@ -520,8 +520,11 @@ function buildStation(S, week, P, soft, before) {
     } else items.forEach((it, i) => {
       const natural = i === 0 || !flows(i - 1);
       if (owed && natural) { brk('id', ID, { pi: -1 }); owed = false; }
-      if (!owed && t + it.d > top) {
-        let j = i, end = t + it.d; while (j < items.length - 1 && flows(j)) end += items[++j].d;
+      // A run of tracks that segue is weighed at its first: the ID goes before the run or after it, whichever is
+      // nearer the hour the run goes through (5 Dec: Furthur's 92-minute run took its ID after it, 47 minutes past
+      // the hour, when the break before it was 46 minutes before).
+      let j = i, end = t + it.d; if (natural) while (j < items.length - 1 && flows(j)) end += items[++j].d;
+      if (!owed && end > top) {
         if (natural && top - t <= end - top) brk('id', ID, { pi: -1 }); else owed = true;
         top += HOUR;
       }

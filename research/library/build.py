@@ -115,6 +115,34 @@ def write(obj, *path):
         json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
+def dump_catalog(obj, *path):
+    """A station's catalog in the form catalog/ keeps them, an entry a line, so a change shows line by line: lists of
+    strings one to a line, an object a line with its own list after it."""
+    def j(v):
+        return json.dumps(v, ensure_ascii=False, separators=(',', ':'))
+
+    def strs(v):
+        return isinstance(v, list) and v and all(isinstance(x, str) for x in v)
+
+    def item(x):
+        head = [(k, v) for k, v in x.items() if not strs(v)]
+        tail = [(k, v) for k, v in x.items() if strs(v)]
+        out = '{' + ','.join(f'{j(k)}:{j(v)}' for k, v in head)
+        for n, (k, v) in enumerate(tail):
+            out += (',' if head or n else '') + f'{j(k)}:[\n' + ',\n'.join(j(e) for e in v) + ']'
+        return out + '}'
+    parts = []
+    for k, v in obj.items():
+        if isinstance(v, list) and v and all(isinstance(x, dict) for x in v):
+            parts.append(f'{j(k)}:[\n' + ',\n'.join(item(x) for x in v) + '\n]')
+        elif strs(v):
+            parts.append(f'{j(k)}:[\n' + ',\n'.join(j(e) for e in v) + '\n]')
+        else:
+            parts.append(f'{j(k)}:{j(v)}')
+    with open(os.path.join(ROOT, *path), 'w', encoding='utf-8') as f:
+        f.write('{' + ','.join(parts) + '}\n')
+
+
 def series_names():
     """Each set's name: the station catalogs' own, then the doc's (NAMES); series_name() falls back on the set's."""
     names = dict(NAMES)
@@ -287,7 +315,396 @@ def christmas(screen):
           f"{sum(len(x['poems']) for x in added['storytime'])} poems beyond picks.json's")
 
 
-PARTS = {'christmas': christmas}
+
+# ---- The Gramophone -------------------------------------------------------------------------------------------------
+# Matt's calls of 5 Dec on the eight records the word list flagged among the 1,064 (the doc's Gramophone table).
+GRAMOPHONE_CLEARED = {
+    '78_the-minstrel-boy_john-mccormack-moore_gbia0033998b':
+        "Matt's call, 5 Dec: Thomas Moore's Irish ballad; nothing in it is offensive (the word list caught its title)",
+}
+MATT_HELD = "Matt's call, 5 Dec: held for an offensive title, offensive lyrics or both"
+# What the build holds besides, by hand on 5 Dec, by his principles (claude/screening-principles.md in the Project).
+LATER = 'Copyright: a later recording or issue than the Archive\'s date says'
+GRAMOPHONE_HOLDS = {
+    '78_chant_artie-shaw-and-his-orchestra-art-shaw_gbia0198867b': LATER + ' (Artie Shaw led an orchestra from 1936; dated 1922)',
+    '78_back-in-your-own-back-yard_billie-holiday-and-her-orch-billie-holiday-jolson-rose_gbia0383318a': LATER + ' (Billie Holiday, 1938; dated 1919)',
+    '78_aint-misbehavin_bobby-hackett-and-his-orch.-razaf-waller-brooks-master-records-in_gbia0002714a': LATER + ' (a 1929 song, Bobby Hackett from 1938; dated 1923)',
+    '78_ace-in-the-hole_chick-bullock-and-his-levee-loungers-chick-bullock_gbia0386145b': LATER + ' (Chick Bullock, 1930s; dated 1921)',
+    '78_and-then-i-wrote-a-song-about-you_the-champagne-music-of-lawrence-welk-lois-best_gbia0206677a': LATER + " (Lawrence Welk's Champagne Music, 1940s; dated 1922)",
+    '78_heart_the-pied-pipers-john-mercer_gbia0283946': LATER + ' (the Pied Pipers, songs of 1955; dated 1909)',
+    '78_i-get-evil-when-my-love-comes-down_gabriel-brown-and-his-guitar-gabriel-brown_gbia0062268a': LATER + ' (Gabriel Brown recorded in the 1940s; dated 1923)',
+    '78_mexicano-hasta-las-cachas_pedro-infante-mesperon-e-cortazar_gbia0345307a': LATER + ' (Pedro Infante recorded from 1943; dated 1921)',
+    '78_dear-liberace_ruth-wallis-the-frank-coviello-orchestra_gbia0388459a': LATER + ' (Ruth Wallis, 1950s; dated 1901)',
+    '78_doin-the-new-low-down_willie-lewis-and-his-orchestra-willie-lewis-joe-hayman-big_gbia0364559a': LATER + " (a 1928 song, Willie Lewis's Paris orchestra of the 1930s; dated 1920)",
+    '78_yellow-dog-blues_bessie-smith-hendersons-hot-six_gbia0464774a': LATER + ' (a 1925 recording on Wolf, a reissue label of much later)',
+    '78_like-an-angel-you-flew-into-everyones-heart-lindbergh_vernon-dalhart-stone-mclau_gbia0358412a': LATER + " (a song about Lindbergh's flight of 1927; dated 1921)",
+    '78_jig-walk_duke-ellington-ellington_gbia0001314a': LATER + " (piano rolls by Ellington and Fats Waller on one Paramount disc: a later issue; dated 1922)",
+    '78_the-mess-around-a-wholetone-study_fats-waller_gbia0001314b': LATER + " (the other side of the same disc)",
+    '78_the-larboard-watch_gbia0061076': LATER + " (an item that mixes a 1909 side with a 1930s one, Lani McIntire's Aloha Islanders)",
+    '78_if-you-see-sally_ted-lewis-and-his-band-ted-lewis-donaldson-kahn-egan_gbia0047279b': LATER + ' (most likely: the song is of 1927, public domain from 2028; dated 1926)',
+    '78_dreaming-the-waltz-away-sonando-durante-todo-el-vals_ray-miller-and-his-orchestra_gbia0067088a': 'Copyright: its label is not legible, so its date cannot be checked (the first catalog left these out too)',
+    '78_bake-dat-chicken-pie_arthur-collins-and-byron-g-harlan_gbia0301231a': 'A dialect title (Matt\'s principle: a dialect title is held, as an offensive one is)',
+    '78_id-leave-my-happy-home-for-you_arthur-collins_gbia0362649a': 'For Matt to hear: an 1899 song by a singer of dialect songs, likely one of them',
+    '78_my-hannah-lady_arthur-collins_gbia0362646a': 'For Matt to hear: an 1899 song by a singer of dialect songs, likely one of them',
+    '78_you-told-me-you-had-money-in-the-bank_arthur-collins_gbia0362654a': 'For Matt to hear: a 1900 song by a singer of dialect songs, likely one of them',
+    '78_ive-waited-honey_harry-macdonough_gbia0362647a': 'For Matt to hear: an 1899 song of the kind sung in dialect',
+    '78_honey-boy_gbia0014514a': 'For Matt to hear: a 1907 song about a minstrel singer, maybe in dialect',
+    '78_ole-man-moon_j-w-meyers_gbia0045346a': 'For Matt to hear: a dialect word in the title',
+    '78_it-aint-gonna-rain-no-mo_wendell-hall_gbia0023333b': 'For Matt to hear: a comic song whose verses may be in dialect',
+    '78_it-aint-gonna-rain-no-mo_al-bernard-frank-ferera-wendell-hall-and-fred-forster_gbia0022440a': 'For Matt to hear: the same song, by a singer known for dialect records',
+    '78_in-nineteen-ninety-nine_al-bernard_gbia0087579a': 'For Matt to hear: a singer known for dialect records',
+    '78_down-ole-virginia_honey-duke-grant_gbia0160312b': 'For Matt to hear: a dialect word in the title',
+    '78_a-little-bit-o-honey_evan-williams-w-g-wilson-carrie-jacobs-bond_gbia0017816a': 'For Matt to hear: a lullaby that may be in dialect',
+    '78_go-long-mule_creamer-king-harry-raymond_gbia0000224b': 'For Matt to hear: a comic song that may be in dialect',
+    '78_fourth-of-july-in-jim-town_miller-and-lyles-miller-lyles_gbia0303929a': "For Matt to hear: Miller and Lyles's comedy, of the kind played in dialect",
+    '78_peaches-and-cream_miss-ada-jones-and-mr-len-spencer_gbia0298108b': "For Matt to hear: a sketch with Len Spencer, whose Hello Ma Baby he held",
+    '78_dixieland-memories-no-2_the-orpheus-male-chorus_gbia0023268': 'For Matt to hear: a medley of plantation songs, which are often in dialect',
+    '78_william-tell-overture---part-1_soderos-band-g.-rossini_gbia0011522': "A second copy of Sodero's Band's William Tell Overture, which is in",
+}
+SACRED = "Sacred: kept off the year-round catalog (Matt's principle: hymns play in season), for Christmas or the Sunday-morning sacred block on the roadmap"
+GRAMOPHONE_RESERVED = {i: SACRED for i in (
+    '78_safe-in-the-arms-of-jesus_paul-hardy-crosby-doane_gbia0436974b',
+    '78_beautiful-isle-of-somewhere_evan-williams-mrs.-jossie-b.-pounds-j.-s.-fearis_gbia0006036a',
+    '78_beautiful-isle-of-somewhere_john-young-frederick-wheeler-and-edison-mixed-quartet_gbia0023323b',
+    '78_beautiful-isle-of-somewhere_evan-williams-mrs-jessie-b-pounds-j-s-fearis_gbia0016597a',
+    '78_beautiful-isle-of-somewhere_john-mccormack-l-b-pounds-j-s-fearis_gbia0034003a',
+    '78_lead-kindly-light_evan-williams-newman-dykes_gbia0010548a',
+    '78_onward-christian-soldiers_ernestine-schumann-heink-s-baring-gould-sir-arthur-sull_gbia0039038a',
+    '78_abide-with-me_reinald-werrenrath-h-f-lyte-w-h-monk_gbia0058340b',
+    '78_abide-with-me_alma-gluck-louise-homer-h.-f.-lyte-wm.-h.-monk_gbia0012688a',
+    '78_abide-with-me_alma-gluck-louise-homer-lyte-monk-victor-orchestra_gbia0012549a',
+    '78_abide-with-me_geraldine-farrar-lyte-monk_gbia0061731a',
+    '78_where-is-my-wandering-boy-tonight_arthur-hall-and-john-ryan-lowry_gbia0011472b',
+    '78_ma-toiv_moishe-oysher-kadimah-singers-sam-medoff_gbia0432650a',
+    '78_angels-ever-bright-and-fair_emma-albani-hndel-william-h-seltsam_gbia0187608a',
+    '78_ave-maria_charles-gounod_gbia0083647b',
+    '78_ave-maria_carl-flesch-schubert-wilhelmj_gbia0023257a',
+    '78_ave-maria_carl-flesch-schubert-wilhelm_gbia0023206a',
+    '78_ave-maria_gounod_gbia3037872b',
+    '78_ave-maria_jascha-heifetz-andr-benoist-schubert-wilhelmj_gbia0294145a',
+    '78_the-old-arks-a-moverin_homer-rodeheaver_gbia0014435b',
+    '78_come-thou-fount-of-every-blessing_john-wyeth-metropolitan-quartet_gbia0083652a',
+    '78_god-be-with-you-till-we-meet-again_alma-gluck-and-efrem-zimbalist-j.-e.-rankin-w.-g_gbia0009499a',
+    '78_beautiful-harbor-lights_vaughan-quartet-franklin_gbia0038798a',
+    '78_beulah-land_thomas-chalmers-juo-r-sweeney_gbia0078146b',
+    '78_tell-mother-ill-be-there_sloan-and-litchfield-fillmore_gbia0011472a',
+    '78_jesus-my-lord-my-god-my-all_john-mccormack_gbia0058637b',
+    '78_hallelujah-chorus_oratorio-chorus-handel_gbia0300716a',
+    '78_santo-genoveffa-parte-2a-la-cunnanna-a-morti_gaspare-marrone-e-co_gbia0058722',
+)}
+GRAMOPHONE_RESERVED['78_det-gamal-och-det-nya-aret-del-2_trosten-lennarston-stockholm_gbia0076240'] = (
+    "New Year's only: a Swedish New Year's record (Matt's principle: seasonal records play in season)")
+ONE_PART = 'One part of a record in parts, the rest not in the same item (Matt\'s principle: none of it plays without the others)'
+SMALL = set('a an and as at but by for from in into nor of on or the to vs with de la le du des del el y e o con per'.split())
+ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9, 'x': 10}
+PART_WORD = re.compile(r"\b(?:part|parte|pt\.?|del|figures?|series(?:\s+no\.?)?|exercises?)\s*(\d+|[ivx]+)\b(?!\w)", re.I)
+PART_NO = re.compile(r"\b(?:nos?\.?|selection\s+no\.?)\s*(\d+|[ivx]+)\b(?!\w)", re.I)
+ONE_OF = re.compile(r"\b(?:part|parte|pt\.?|del)\s*(\d+|[ivx]+)\b", re.I)
+
+
+def title_case(t):
+    """An all-capitals title or name, as the catalog writes the rest: "POMP AND CIRCUMSTANCE" to "Pomp and
+    Circumstance"; one that already has small letters stays as it is."""
+    letters = [c for c in t if c.isalpha()]
+    if not letters or sum(c.isupper() for c in letters) < 0.8 * len(letters):
+        return t
+    out = []
+    for n, w in enumerate(re.split(r'(\s+|-)', t.lower())):
+        core = w.strip('"(\'')
+        if not core or w.isspace() or w == '-':
+            out.append(w)
+        elif core.rstrip('.,;:!?') in ROMAN and len(core.rstrip('.,;:!?')) > 1:
+            out.append(w.upper())
+        elif n and core in SMALL:
+            out.append(w)
+        else:
+            i = len(w) - len(w.lstrip('"(\''))
+            w = w[:i] + w[i:i + 1].upper() + w[i + 1:]
+            w = re.sub(r"\b(o'|mc)([a-z])", lambda m: m.group(1).capitalize() + m.group(2).upper(), w)
+            out.append(w)
+    return ''.join(out)
+
+
+def record_title(t):
+    t = re.sub(r'\s*\((restored|take \d+)\)\s*$', '', t.strip(), flags=re.I)
+    t = re.sub(r'^\d{1,3}\s*-\s*', '', t).strip()
+    if len(t) > 1 and t[0] == t[-1] == '"':
+        t = t[1:-1]
+    return title_case(t)
+
+
+def record_performer(fname, creator):
+    """The performer as the file names it: "<title> - <performer> - <composer>", the first part after the title
+    that the item's creators name (a title can hold " - " itself)."""
+    stem = re.sub(r'^\d{1,3}\s*-\s*', '', re.sub(r'\.mp3$', '', fname, flags=re.I))
+    cre = compact(creator)
+    for seg in [x.strip() for x in stem.split(' - ')][1:]:
+        seg = re.sub(r'-?restored$', '', seg).strip()
+        if seg and compact(seg) and compact(seg) in cre:
+            return title_case(seg)
+    return ''
+
+
+def part_of(t):
+    if re.search(r'\bintro(duction)?\b', t, re.I) and not PART_WORD.search(t):
+        return 0
+    m = PART_WORD.search(t) or PART_NO.search(t)
+    if not m:
+        return None
+    v = m.group(1).lower()
+    return int(v) if v.isdigit() else ROMAN.get(v)
+
+
+def record_lines(rid, r, x):
+    """An item's lines for the catalog: its sides in parts, in order, when its files make a set (each with a part
+    number, or the same title on each); else up to two sides, each a record (the first catalog's rule)."""
+    files, cre = x['files'], compact(x.get('creator') or '')
+
+    def stem_title(fname):  # a side the item doesn't title: its file's name, less the performer and composers after it
+        segs = [g.strip() for g in re.sub(r'^\d{1,3}\s*-\s*', '', fname.rsplit('.', 1)[0]).split(' - ')]
+        while len(segs) > 1 and compact(segs[-1]) and compact(re.sub(r'-?restored$', '', segs[-1])) in cre:
+            segs.pop()
+        return ' - '.join(segs)
+    sides = [(f[0], f[1], f[2] or stem_title(f[0])) for f in files]
+    nums = [part_of(t) for _, _, t in sides]
+    same = len(sides) > 1 and len({compact(record_title(t)) for _, _, t in sides}) == 1
+    if len(sides) > 1 and (same or (None not in nums and len(set(nums)) == len(nums))):
+        order = sides if same else [s for _, s in sorted(zip(nums, sides, strict=True))]
+        return [(f, secs, t, f'{n}/{len(order)}') for n, (f, secs, t) in enumerate(order, 1)]
+    return [(f, secs, t, None) for f, secs, t in sides[:2]]
+
+
+def gramophone(screen):
+    cand, raw = load('candidates')['gramophone'], load('gramophone')['records']
+    held_path = os.path.join(ROOT, 'research', 'gramophone', 'held.json')
+    H = json.load(open(held_path, encoding='utf-8'))
+    ids, why = set(H['ids']), H['why']
+    matt = {i for i, *_ in cand['held'] if i not in GRAMOPHONE_CLEARED}
+    for i in matt:
+        ids.add(i)
+        why.setdefault(i, MATT_HELD)
+    for i, w in GRAMOPHONE_HOLDS.items():
+        ids.add(i)
+        why[i] = w
+    H['cleared'].update(GRAMOPHONE_CLEARED)
+    H['reserved'].update(GRAMOPHONE_RESERVED)
+    cat = read('catalog', 'gramophone.json')
+    keep = [e for e in cat['e'] if e.split('|')[0] not in ids and e.split('|')[0] not in H['reserved']]
+    have = {e.split('|')[0] for e in keep}
+    seen = {(compact(e.split('|')[4]), compact(e.split('|')[5])) for e in keep}
+    new, newly = [], []
+    for r in cand['records'] + [{'id': i} for i in GRAMOPHONE_CLEARED]:
+        rid = r['id']
+        if rid in have or rid in ids or rid in H['reserved'] or rid not in raw:
+            continue
+        x = raw[rid]
+        year = (x.get('date') or '')[:4]
+        lines = record_lines(rid, r, x)
+        if len(lines) == 1 and ONE_OF.search(x['title']):
+            ids.add(rid)
+            why[rid] = ONE_PART
+            newly.append(f'The Gramophone, {year}: {record_title(x["title"])} (one part only)')
+            continue
+        out = []
+        for f, secs, t, pt in lines:
+            title, perf = record_title(t), record_performer(f, x.get('creator') or '')
+            if rid not in GRAMOPHONE_CLEARED and screen.flags and (screen.flags.flagged(title) or screen.flags.flagged(re.sub(r'(.)\1+', r'\1', title))):
+                ids.add(rid)
+                why[rid] = 'The word list (spelled with a doubled letter) catches its title'
+                newly.append(f'The Gramophone, {year}: {screen.flags.blot(re.sub(r"(.)\1+", r"\1", title))} (the word list)')
+                out = None
+                break
+            if not pt and (compact(title), compact(perf)) in seen:
+                continue
+            seen.add((compact(title), compact(perf)))
+            out.append('|'.join([rid, f, str(round(secs)), year, title.replace('|', '/'), perf.replace('|', '/')] + ([pt] if pt else [])))
+        if out:
+            new.append(out)
+    new.sort(key=lambda o: (o[0].split('|')[3], o[0].split('|')[4].lower(), o[0]))
+    cat['e'] = keep + [e for o in new for e in o]
+    H['ids'] = sorted(ids)
+    H['why'] = {i: why[i] for i in sorted(why) if i in ids}
+    H['cleared'] = dict(sorted(H['cleared'].items()))
+    H['reserved'] = dict(sorted(H['reserved'].items()))
+    dump_catalog(cat, 'catalog', 'gramophone.json')
+    with open(held_path, 'w', encoding='utf-8') as f:
+        json.dump(H, f, ensure_ascii=False, indent=1)
+    n_parts = sum(1 for o in new if len(o) > 1 and '/' in o[0].split('|')[-1])
+    print(f"The Gramophone: {len(keep)} records kept, {len(new)} added ({n_parts} in parts, "
+          f"{sum(1 for o in new if o[0].split('|')[3] == '1926')} from 1926, which play from 1 Jan 2027); "
+          f"{len(cat['e'])} lines")
+    screen.new += newly
+
+
+
+# ---- Free Form, the Taper's Section, Nocturne -----------------------------------------------------------------------
+# Matt's picks of 5 Dec in the doc's Free Form table: every album but Frog Legs (kzz003), which waits for his listen.
+# Item, and the artist and album as the doc named them (the Archive's own names carry catalog numbers and labels).
+FREEFORM_PICKS = [
+    ('DWK217', 'Boogie Belgique', 'Nightwalker, Vol. 1'),
+    ('DWK315', 'Anitek', 'Luna'),
+    ('DWK155', 'Poldoore', 'Lush Life'),
+    ('DWK119', 'Jenova 7', 'Dusted Jazz, Vol. 2'),
+    ('DWK037', 'Gone (x3)', 'Gone EP'),
+    ('DWK301', 'Mounika', 'Born to Be Beats'),
+    ('DWK044', 'Lo-Fi Scientists', 'Lo-Fi Scientists'),
+    ('DWK163', 'deeB', 'Daydream'),
+    ('DWK069', 'Esbe', 'Late Night Headphones, Vol. 1'),
+    ('DWK138', 'Romo', 'Listen, Love'),
+    ('DWK063', 'Twin Muses', 'French Afrocentric EP'),
+    ('mia049', 'Aphilas', 'Instrumentally Ill'),
+    ('MIXG032', 'Various artists', 'Retrovision'),
+    ('MIXG010', 'Yokandesh', 'Viva Como Queira'),
+    ('foot090', 'Nienvox', 'Sign'),
+    ('foot018', 'Chico Correa & Electronic Band', 'Chico Correa & Electronic Band'),
+    ('foot053', 'Flu', 'No Flu do Mundo'),
+    ('Lav47', 'Fabio Anile', 'Weigthless'),
+    ('pcr089EmilDavydov-Sketches', 'Emil Davydov', 'Sketches'),
+    ('Hfr022-zakWhitefield-DormRoomEp', 'Zak Whitefield', 'Dorm Room EP'),
+    ('NS051', 'Sergi Boal', 'Nylon & Turtle'),
+    ('NS042', 'Wacky Southern Current', 'In a Realm of Uncertain Summer'),
+    ('NS019', 'pEACEFANg', 'pEACEFANg EP'),
+    ('lbn016Plusplus-gameOver', 'Plusplus', 'Game Over'),
+    ('lbn005Ballpen-TheDreamsTrilogy-october112010', 'Ballpen', 'The Dreams Trilogy'),
+    ('LBN003_-_Elisa_Luu_-_The_time_of_waiting', 'Elisa Luu', 'The Time of Waiting'),
+    ('LBN004_-_difondo_-_Habitat', 'difondo', 'Habitat'),
+    ('diymAR06', 'Derek Clegg', 'Across Town'),
+    ('12rec.054', 'The Sleeping Tree', 'Leaves and Roots'),
+    ('12rec.036', 'Crepusculum', 'Sky Diaries EP'),
+    ('csr027', 'Edith Frost', 'Demos'),
+    ('ca457_bbb', 'Bubamara Brass Band', 'Bubamarija / Kashtanizma EP'),
+    ('ca446_opa', 'Opa!', 'Nakurlah'),
+    ('pj007', 'Tagliogrezzo', 'Acqua e Sapone'),
+    ('ca228_mbp', 'Marinoni, Baracco, Petrelli', 'Incoming Call'),
+    ('ca230_tab', 'Trio Argentino de Bajos', 'El orden de los bajos no altera el producto'),
+    ('mz001_Mademoi_Selle', 'Mademoi Selle', 'Bipolar Disorder'),
+    ('torsion_raindrops', 'Torsion', 'Raindrops'),
+    ('slc36.chuzausen-mr_default', 'Chuzausen', 'Mr. Default'),
+    ('ThatCroonerfromNowhere_Cummingsoon_EP', 'That Crooner from Nowhere', 'Cumming Soon EP'),
+    ('badpanda096', 'memotone', 'badpanda096'),
+    ('badpanda093', 'Flamingo', 'badpanda093'),
+    ('JTREP04', 'Ras Amerlock', 'Farther East'),
+    ('suredread', 'Sure Dread', 'Redemption / Eight Pack'),
+    ('12rec.026', 'Giraffe', 'Giraffe LP'),
+    ('iatmp3001', 'Bjorn Kleinhenz and Pete Thompson', 'Pigbone 3000'),
+    ('EntertainmentForTheBraindead-Roadkillaaahh.009', 'Entertainment for the Braindead', 'Roadkill'),
+    ('mmm018', 'Toys for Elliot', 'The National Tapes'),
+    ('rb093', 'moji moji', 'N'),
+]
+# The Taper's Section: all 55 concerts of the doc's table, the five marked for explicit lyrics among them (Matt set
+# them to Add).
+TAPERS_PICKS = [
+    '1999-04-16.paf.sbd.unknown.10169.sbeok.flacf', 'tlg2006-10-21.mk4v.flac16', 'pattersonh2006-01-07.184.flac16',
+    'ryanadams2006-10-17.sbd.flac16', 'tsp2007-06-19.mbho.flac16', 'mfs2005-01-15.shnf',
+    'calexico2003-04-25.flac16', 'um2004-02-07.shnf', 'sci2000-10-27.tlm170.flac16',
+    'ymsb2004-04-17.sbd.flac16', 'del2005-08-31.flac16', 'rre2005-04-06.flacf',
+    'bfft2004-04-06.ck61.shnf', 'cj20060217.early', 'bt2003-08-26.flac16',
+    'wh2003-09-20.flac16', 'abird2005-04-09', 'dcfc2005-11-17.flac16',
+    'spoon2007-11-08.flac16.matrix', 'eits2008-03-21.m300.flac16', 'mogwai2006-04-25.mbho.flac16',
+    'gybe2001-09-28.flac16', 'jritter2006-04-21.flac16', 'wz1996-01-12.flacf',
+    'bbragg2000-06-06.flacf', 'CVB2006-01-20sbd', 'gpn2006-02-18.flac16',
+    'dtb2007-06-15.mod461.flac16', 'skb2006-01-22_16bit', 'kw2001-10-05',
+    'dso2001-03-31.sbd.tetzeli.sbeok.flac16', 'ms2002-12-07.ecm.shnf', 'gomez2005-01-25.dpa4011.flac16',
+    'jbt2004-05-27.flac', 'rhitchcock2003-11-17.aud.flac16', 'billystrings2017-08-29.gondos.sbd.flac16',
+    'gsbg2006-03-17.flac16', 'lf1973-07-19.flacf', 'otr2005-08-27.flac16',
+    'ds1983-02-12.flac16', 'esmith2003-01-31.flac16', 'db2007-05-20.rm.flac16',
+    'sts9-2004-03-04', 'grateful2015-07-05.flac16', '10-29-15DeadAndCompanyTimesUnionCenterAlbanyNy',
+    'furthur2010-06-29.zoomH2.banaszewski.108532.flac24', 'maroon5-2004-10-21.flac16', 'tmg2002-10-23',
+    'pinback2003-04-09.flac16', 'Beirut2012-01-23', 'tend2002-01-22.shnf',
+    'hw3-2005-02-20.shnf', 'bhs2001-10-16.shnf', 'Ween2002-05-05',
+    'ssuckers2004-02-02.shnf',
+]
+CHOPIN_ITEM = 'musopen-chopin-complete-works-flac'  # Nocturne: the doc's "More Chopin between the works"
+
+
+def licence_name(url):
+    """"http://creativecommons.org/licenses/by-nc-nd/3.0/us/" to "CC BY-NC-ND 3.0 US", as the catalog writes it."""
+    m = re.search(r'licenses/([a-z-]+)/([\d.]+)(?:/([a-z]{2}))?', url or '')
+    if not m:
+        return ''
+    return ' '.join(['CC', m.group(1).upper(), m.group(2)] + ([m.group(3).upper()] if m.group(3) else []))
+
+
+def track_title(t, artists):
+    """A track's title without its number or its artist's name before it ("01 Memotone - Fractal")."""
+    t = re.sub(r'^\d{1,3}[\s.\-–_]+', '', re.sub(r'\\(.)', r'\1', t).strip())  # and the source's escapes: "Ego Trippin\'"
+    m = re.match(r'^(.+?)\s+-\s+(.+)$', t)
+    if m and any(compact(m.group(1)) == compact(a) for a in artists if compact(a)):
+        t = m.group(2)
+    if re.fullmatch(r'(?:[A-Z][a-z]+)+', t):  # "SoInLoveWithYou"
+        t = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', t)
+    return (t[:1].upper() + t[1:]).replace('|', '/')
+
+
+def same_artist(a, b):
+    """Whether a track's artist is the album's: one name the other's start, "&" read as "and" (the survey cuts a
+    track's artist at 30 characters)."""
+    a, b = compact(a.replace('&', 'and')), compact(b.replace('&', 'and'))
+    return not a or not b or a.startswith(b) or b.startswith(a)
+
+
+def freeform(screen):
+    """Each picked album's tracks of 1 1/2 to 10 minutes, nine at most (the first catalog's rules), under the doc's
+    names for artist and album; a track's own artist only where it isn't the album's."""
+    data, cat = load('freeform')['albums'], read('catalog', 'freeform.json')
+    have = {a['i'] for a in cat['s']}
+    added = 0
+    for i, artist, album in FREEFORM_PICKS:
+        if i in have:
+            continue
+        a, tracks = data[i], []
+        for f, secs, title, who in a['tracks']:
+            if not 90 <= secs <= 600:
+                continue
+            t = track_title(title, [artist, a.get('artist') or '', who])
+            if screen.holds(f'{i}|{f}', t, f'Free Form, {artist}, {album}'):
+                continue
+            tracks.append(f"{f}|{round(secs)}|{t}|{'' if same_artist(who, artist) else who}")
+            if len(tracks) == 9:
+                break
+        if len(tracks) >= 3:
+            cat['s'].append({'i': i, 'a': artist, 'al': '' if album == i else album, 'l': licence_name(a['licenseurl']), 't': tracks})
+            added += 1
+    dump_catalog(cat, 'catalog', 'freeform.json')
+    print(f"Free Form: {added} albums added, {len(cat['s'])} in all, {sum(len(a['t']) for a in cat['s'])} tracks")
+
+
+def tapers(screen):
+    """Each picked concert whole, every track in order, as the station plays its others."""
+    data, cat = load('tapers')['shows'], read('catalog', 'tapers.json')
+    have = {x['i'] for x in cat['s']}
+    added = 0
+    for i in TAPERS_PICKS:
+        if i in have:
+            continue
+        x, tracks = data[i], []
+        for f, secs, title in x['tracks']:
+            t = (title or f.rsplit('.', 1)[0]).replace('|', '/').strip()
+            if not t.strip(' >-'):  # Andrew Bird's opening piece, titled only by the segue into the next
+                t = 'Untitled' + (' >' if '>' in t else '')
+            if screen.holds(f'{i}|{f}', t, f"The Taper's Section, {x['artist']}, {x['date']}"):
+                continue
+            tracks.append(f'{f}|{round(secs)}|{t}')
+        cat['s'].append({'i': i, 'a': x['artist'], 'd': x['date'], 'v': x.get('venue') or '', 'c': x.get('coverage') or '', 't': tracks})
+        added += 1
+    dump_catalog(cat, 'catalog', 'tapers.json')
+    hours = sum(int(t.split('|')[1]) for x in cat['s'] for t in x['t']) / 3600
+    print(f"The Taper's Section: {added} concerts added, {len(cat['s'])} in all, {hours:.0f} hours")
+
+
+def nocturne(screen):
+    """Between the works, Musopen's complete Chopin (214 pieces, CC0) in place of the 99 from its smaller collection,
+    most of them the same recordings: each piece under its file's name, with its pianist."""
+    works, cat = load('nocturne')['items'][CHOPIN_ITEM]['works'], read('catalog', 'nocturne.json')
+    lines = []
+    for f, secs, _title, player, _album in sorted((w for ws in works.values() for w in ws), key=lambda w: w[0].lower()):
+        lines.append(f"{f}|{round(secs)}|{f.rsplit('.', 1)[0].replace('|', '/')}|{player}")
+    cat['fi'], cat['f'] = CHOPIN_ITEM, lines
+    dump_catalog(cat, 'catalog', 'nocturne.json')
+    print(f"Nocturne: {len(lines)} Chopin pieces between the works ({sum(int(x.split('|')[1]) for x in lines) / 3600:.1f} hours)")
+
+
+PARTS = {'christmas': christmas, 'gramophone': gramophone, 'freeform': freeform, 'tapers': tapers, 'nocturne': nocturne}
 
 if __name__ == '__main__':
     args = sys.argv[1:]
