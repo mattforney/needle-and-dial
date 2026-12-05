@@ -1,13 +1,13 @@
 {
- "made": "2026-12-04",
+ "made": "2026-12-05",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
-  "cc0": 8,
-  "creative commons": 59,
-  "items": 1551,
-  "no licence stated": 517,
+  "cc0": 9,
+  "creative commons": 122,
+  "items": 2663,
+  "no licence stated": 1562,
   "public domain dedication": 19,
-  "public domain mark": 948
+  "public domain mark": 951
  },
  "other licences": {},
  "licences": {
@@ -31,21 +31,57 @@
    "CC BY-NC-ND 4.0",
    "https://creativecommons.org/licenses/by-nc-nd/4.0/"
   ],
+  "by-nc-sa/2.0": [
+   "CC BY-NC-SA 2.0",
+   "https://creativecommons.org/licenses/by-nc-sa/2.0/"
+  ],
   "by-nc-sa/2.0/fr": [
    "CC BY-NC-SA 2.0 FR",
    "https://creativecommons.org/licenses/by-nc-sa/2.0/fr/"
+  ],
+  "by-nc-sa/2.5": [
+   "CC BY-NC-SA 2.5",
+   "https://creativecommons.org/licenses/by-nc-sa/2.5/"
   ],
   "by-nc-sa/3.0": [
    "CC BY-NC-SA 3.0",
    "https://creativecommons.org/licenses/by-nc-sa/3.0/"
   ],
+  "by-nc-sa/3.0/de": [
+   "CC BY-NC-SA 3.0 DE",
+   "https://creativecommons.org/licenses/by-nc-sa/3.0/de/"
+  ],
+  "by-nc-sa/3.0/us": [
+   "CC BY-NC-SA 3.0 US",
+   "https://creativecommons.org/licenses/by-nc-sa/3.0/us/"
+  ],
   "by-nc-sa/4.0": [
    "CC BY-NC-SA 4.0",
    "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   ],
+  "by-nc/1.0": [
+   "CC BY-NC 1.0",
+   "https://creativecommons.org/licenses/by-nc/1.0/"
+  ],
   "by-nc/3.0": [
    "CC BY-NC 3.0",
    "https://creativecommons.org/licenses/by-nc/3.0/"
+  ],
+  "by-nc/3.0/us": [
+   "CC BY-NC 3.0 US",
+   "https://creativecommons.org/licenses/by-nc/3.0/us/"
+  ],
+  "by-nd-nc/1.0": [
+   "CC BY-ND-NC 1.0",
+   "https://creativecommons.org/licenses/by-nd-nc/1.0/"
+  ],
+  "by-nd/2.0/uk": [
+   "CC BY-ND 2.0 UK",
+   "https://creativecommons.org/licenses/by-nd/2.0/uk/"
+  ],
+  "by-nd/3.0/de": [
+   "CC BY-ND 3.0 DE",
+   "https://creativecommons.org/licenses/by-nd/3.0/de/"
   ],
   "by-nd/4.0": [
    "CC BY-ND 4.0",
@@ -58,12 +94,28 @@
   "by/3.0": [
    "CC BY 3.0",
    "https://creativecommons.org/licenses/by/3.0/"
+  ],
+  "by/3.0/us": [
+   "CC BY 3.0 US",
+   "https://creativecommons.org/licenses/by/3.0/us/"
   ]
  },
  "items": {
   "001netlabel-jazz-01-recorcholis": [
    "by-nc-nd/3.0",
    "Claudio Perez P. 001 Records Netlabel"
+  ],
+  "12rec.026": [
+   "by-nc-sa/2.5",
+   "James Gardner"
+  ],
+  "12rec.036": [
+   "by-nc-sa/2.5",
+   "Fred Baty"
+  ],
+  "12rec.054": [
+   "by-nc-sa/3.0/de",
+   "Giulio Frausin"
   ],
   "14march1995radio-azteca": [
    "by-nd/4.0"
@@ -79,17 +131,65 @@
    "by-nc-nd/3.0",
    "Aydio"
   ],
+  "DWK037": [
+   "by-nc-nd/3.0",
+   "Gone (x3)"
+  ],
+  "DWK044": [
+   "by-nc-nd/3.0",
+   "Lo-Fi Scientists"
+  ],
+  "DWK063": [
+   "by-nc-nd/3.0",
+   "Twin Muses"
+  ],
+  "DWK069": [
+   "by-nc-nd/3.0",
+   "Esbe"
+  ],
+  "DWK119": [
+   "by-nc-nd/3.0",
+   "Jenova 7"
+  ],
   "DWK123": [
    "by-nc-nd/3.0",
    "ProleteR"
+  ],
+  "DWK138": [
+   "by-nc-nd/3.0",
+   "Romo"
   ],
   "DWK149": [
    "by-nc-nd/3.0",
    "Boogie Belgique"
   ],
+  "DWK155": [
+   "by-nc-nd/3.0",
+   "Poldoore"
+  ],
+  "DWK163": [
+   "by-nc-nd/3.0",
+   "deeB"
+  ],
+  "DWK217": [
+   "by-nc-nd/3.0",
+   "Boogie Belgique"
+  ],
+  "DWK301": [
+   "by-nc-nd/3.0",
+   "Mounika"
+  ],
+  "DWK315": [
+   "by-nc-nd/3.0",
+   "Anitek"
+  ],
   "EnglishManShortwaveNumbersStation27May2012": [
    "by-nc-sa/3.0",
    "SWLing.com"
+  ],
+  "EntertainmentForTheBraindead-Roadkillaaahh.009": [
+   "by-nc-sa/3.0",
+   "Julia Kotowski"
   ],
   "HILIV003": [
    "by-nc-nd/3.0",
@@ -99,17 +199,59 @@
    "by-nc-sa/3.0",
    "SWLing.com"
   ],
+  "Hfr022-zakWhitefield-DormRoomEp": [
+   "by-nd/2.0/uk",
+   "Zak whitefield"
+  ],
+  "JTREP04": [
+   "by-nc-nd/2.5",
+   "Ras Amerlock"
+  ],
+  "LBN003_-_Elisa_Luu_-_The_time_of_waiting": [
+   "by-nc-nd/3.0",
+   "Elisa Luu"
+  ],
+  "LBN004_-_difondo_-_Habitat": [
+   "by-nc-sa/3.0",
+   "difondo"
+  ],
+  "Lav47": [
+   "by-nc-nd/3.0",
+   "Fabio Anile"
+  ],
   "MDZhB": [
    "by-nc-sa/3.0",
    "Knedlíček O'Reilly"
+  ],
+  "MIXG010": [
+   "by-nc/3.0"
+  ],
+  "MIXG032": [
+   "by-nc/3.0"
+  ],
+  "NS019": [
+   "by-nc-sa/4.0",
+   "pEACEFANg"
+  ],
+  "NS042": [
+   "by-nc-sa/4.0",
+   "Wacky Southern Current"
   ],
   "NS050": [
    "by-nc-sa/4.0",
    "No-Source Netlabel"
   ],
+  "NS051": [
+   "by-nc-sa/4.0",
+   "Sergi Boal"
+  ],
   "NumbersStation--6949Khz": [
    "by-nc-sa/3.0",
    "SWLing.com"
+  ],
+  "OTRR_Boston_Blackie_Singles": [
+   "by-nc-sa/3.0",
+   "Old Time Radio Researchers Group"
   ],
   "OTRR_Box_13_Singles": [
    "by-nc-nd/2.5",
@@ -119,13 +261,32 @@
    "by-nc-nd/3.0/us",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Casey_Crime_Photographer_Singles": [
+   "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Challenge_of_the_Yukon_Singles": [
+   "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Crime_Classics_Singles": [
    "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Damon_Runyon_Singles": [
+   "by-nc-nd/4.0",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_Dimension_X_Singles": [
    "by-nc-nd/3.0/us",
    "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Dragnet_Singles": [
+   "by-nc-sa/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Duffys_Tavern_Singles": [
+   "by/3.0/us"
   ],
   "OTRR_Escape_Singles": [
    "by-nc-nd/3.0/us",
@@ -143,6 +304,10 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Harold_Peary_Show_Singles": [
+   "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Have_Gun_Singles": [
    "by-sa/4.0"
   ],
@@ -154,7 +319,23 @@
    "by-nc-nd/3.0/us",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Mel_Blanc_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Melody_Ranch_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Mysterious_Traveler_Singles": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_New_Adventures_of_Nero_Wolfe_Singles": [
+   "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Nick_Carter_Master_Detective_Singles": [
    "by-nc-nd/4.0",
    "Old Time Radio Researchers Group"
   ],
@@ -162,8 +343,20 @@
    "by-nc-nd/3.0/us",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Ranger_Bill_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Richard_Diamond_Private_Detective_Singles": [
    "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Rocky_Fortune_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Romance_Ranchos_Singles": [
+   "by-nc-nd/3.0",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_Space_Patrol_Singles": [
@@ -210,6 +403,10 @@
    "by-nc-sa/3.0",
    "SWLing.com"
   ],
+  "ThatCroonerfromNowhere_Cummingsoon_EP": [
+   "by-nc-sa/3.0",
+   "Mastertoaster Recordings"
+  ],
   "Vkrsnl037CandlegravityAMomentForMyself": [
    "by-nc-nd/3.0",
    "Candlegravity"
@@ -234,6 +431,38 @@
    "by-nc-sa/3.0",
    "Ben Mason"
   ],
+  "badpanda093": [
+   "by-nc-sa/3.0",
+   "Flamingo"
+  ],
+  "badpanda096": [
+   "by-nc-sa/3.0",
+   "memotone"
+  ],
+  "ca228_mbp": [
+   "by-nc-nd/3.0",
+   "Marinoni - Baracco - Petrelli"
+  ],
+  "ca230_tab": [
+   "by-nc-nd/3.0",
+   "Trio Argentino de Bajos"
+  ],
+  "ca446_opa": [
+   "by-nc-nd/3.0",
+   "Opa!"
+  ],
+  "ca457_bbb": [
+   "by-nc-nd/3.0",
+   "Bubamara Brass Band"
+  ],
+  "csr027": [
+   "by-nc/1.0",
+   "Edith Frost"
+  ],
+  "diymAR06": [
+   "by-nc/3.0/us",
+   "Derek Clegg"
+  ],
   "e0720231": [
    "by-nc-sa/4.0",
    "Aaron C."
@@ -250,9 +479,25 @@
    "by-nc-sa/3.0",
    "Nebe-Quartett"
   ],
+  "foot018": [
+   "by-nc-sa/2.5",
+   "Chico Correa & Electronic Band"
+  ],
+  "foot053": [
+   "by-nc-sa/3.0",
+   "Flu"
+  ],
+  "foot090": [
+   "by-nc-sa/3.0",
+   "Nienvox"
+  ],
   "foot149": [
    "by-nc-sa/3.0",
    "Edmar Travassos"
+  ],
+  "iatmp3001": [
+   "by-nc-nd/2.0",
+   "Bjorn Kleinhenz and Pete Thompson"
   ],
   "kirktrummelpiratearchivev1": [
    "by-nd/4.0"
@@ -264,15 +509,45 @@
    "by-nc-sa/2.0/fr",
    "Echo Lali"
   ],
+  "lbn005Ballpen-TheDreamsTrilogy-october112010": [
+   "by-nc-nd/3.0",
+   "Ballpen"
+  ],
+  "lbn016Plusplus-gameOver": [
+   "by-nc-sa/3.0"
+  ],
+  "mia049": [
+   "by-nd-nc/1.0"
+  ],
+  "mmm018": [
+   "by-nc-sa/2.0",
+   "Toys for Elliot"
+  ],
   "mtk140": [
    "by-nc-nd/2.0",
    "ST"
+  ],
+  "mz001_Mademoi_Selle": [
+   "by-nc-sa/3.0",
+   "Mademoi Selle"
   ],
   "naspv2": [
    "by-nd/4.0"
   ],
   "naspv3": [
    "by-nd/4.0"
+  ],
+  "pcr089EmilDavydov-Sketches": [
+   "by-nd/3.0/de",
+   "E. Davydov"
+  ],
+  "pj007": [
+   "by-nc-sa/2.5",
+   "Tagliogrezzo"
+  ],
+  "rb093": [
+   "by-nc-nd/3.0",
+   "Lucas Page"
   ],
   "s-11a-cherta-6433khz-13-nov-2013-1020-utc": [
    "by-sa/4.0",
@@ -281,13 +556,25 @@
   "shortwave-numbers-stations": [
    "by-nc-sa/4.0"
   ],
+  "slc36.chuzausen-mr_default": [
+   "by-nc-sa/4.0",
+   "Chuzausen"
+  ],
   "stqk011": [
    "by-nc-sa/3.0",
    "Zero Call"
   ],
+  "suredread": [
+   "by-nc-nd/2.5",
+   "Sure Dread"
+  ],
   "the-captains-bags": [
    "by-nd/4.0",
    "Captain Ganja"
+  ],
+  "torsion_raindrops": [
+   "by-nc-nd/3.0",
+   "Torsion"
   ]
  }
 }
