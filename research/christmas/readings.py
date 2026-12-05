@@ -30,13 +30,14 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
+import details  # noqa: E402  (the readings as the programming titles them)
 
 UA = 'needle-and-dial Christmas readings (https://github.com/mattforney/needle-and-dial)'
 OUT = os.path.join(HERE, 'readings.json')
-# Titles that are one work under two names.
-SAME = {'twas the night before christmas': 'a visit from st nicholas', 'the night before christmas': 'a visit from st nicholas',
-        'a visit from saint nicholas': 'a visit from st nicholas'}
+# Titles that are one work under other names: Clement C. Moore's poem.
+SAME = re.compile(r'visit from (st|saint) nicholas|^twas the night before christmas|^the night before christmas$')
 
 
 def title_key(t):
@@ -45,29 +46,30 @@ def title_key(t):
     t = re.sub(r'\s*-\s*read by.*$|\(.*?\)|\[.*?\]', '', t)
     t = re.sub(r"[^\w\s]", '', t)
     t = re.sub(r'\s+', ' ', t).strip()
-    t = SAME.get(t, t)
+    t = 'a visit from st nicholas' if SAME.search(t) else t
     return re.sub(r'^(the|a|an) ', '', t)
 
 
 def author_key(a):
-    """An author as one person's: the surname, lower case ("L. Frank Baum" and "Lyman Frank Baum" both baum)."""
-    words = re.findall(r'[^\W\d_]+', (a or '').lower())
+    """An author as one person's: the surname, lower case ("L. Frank Baum", "Lyman Frank Baum" and "Baum, L. Frank"
+    all baum)."""
+    a = (a or '').lower()
+    first, _, rest = a.partition(',')
+    if rest and not re.match(r'\s*(jr|sr|lord|sir|the|ii|iii)\b', rest):  # "Moore, Clement C.": the surname first
+        a = first
+    words = [w for w in re.findall(r'[^\W\d_]+', a) if len(w) > 1]
     words = [w for w in words if w not in ('jr', 'sr', 'translated', 'by', 'and', 'trans', 'various', 'anonymous', 'unknown')]
     return words[-1] if words else ''
 
 
 def readings():
-    """Every Story Hour reading in the Christmas programming: (item, file, seconds, title, kind s or p), in its order."""
+    """Every Story Hour reading in the Christmas programming, titled as details.py titles it: (item, file, seconds,
+    title, kind s or p), in its order."""
     picks = json.load(open(os.path.join(HERE, 'picks.json'), encoding='utf-8'))
     ap = os.path.join(HERE, 'added.json')
     added = json.load(open(ap, encoding='utf-8')) if os.path.exists(ap) else {}
-    out = []
-    for x in picks['storytime'] + added.get('storytime', []):
-        for kind, key in (('s', 'stories'), ('p', 'poems')):
-            for e in x[key]:
-                f, d, t = e.split('|')[:3]
-                out.append((x['i'], f, int(d), t, kind))
-    return out
+    st = details.storytime(picks, added)
+    return [(x['i'], e.split('|')[0], int(e.split('|')[1]), e.split('|')[2], kind) for kind in ('s', 'p') for x in st[kind] for e in x['e']]
 
 
 def groups(rows, authors):
