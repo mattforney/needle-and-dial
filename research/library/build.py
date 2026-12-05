@@ -268,8 +268,8 @@ def episode_title(raw, fname, series):
             t = re.sub(r'^(A|An)(?=[A-Z][a-z])', r'\1 ', t)  # "AVeteran"
         t = re.sub(r'^(19[2-6]\d)\s+(?=[A-Za-z])', '', t)  # a year before the title ("1950 The Robot Killer")
         # an episode's number or a track's before it ("Ep0001-Convict", "#366 Road to Glory", "(349) - The Heat Pump",
-        # "(xxx) The Mechanical Mole", "444 - Five Million Dollars Deep", "05 Vacation on Venus")
-        t = re.sub(r'^(?:ep\s*\d+\W*|#\s*\d+\s*|\((?:\d+|x+)\)\W*|\d{3}\s*-\s*|\d{1,3}\s+(?=[A-Z][a-z]))', '', t.strip(), flags=re.I)
+        # "(xxx) The Mechanical Mole", "444 - Five Million Dollars Deep", "05 Vacation on Venus"; not "22 Rifle")
+        t = re.sub(r'^(?:ep\s*\d+\W*|#\s*\d+\s*|\((?:\d+|x+)\)\W*|\d{3}\s*-\s*|0\d\s+(?=[A-Z][a-z]))', '', t.strip(), flags=re.I)
         # and after it: a run's place ("Ep01of12-1939-04"), a note on the sound
         t = re.sub(r'\s*ep\d+of\d+.*$|\s*\((?:poor|bad|low)[^)]*\)', '', t, flags=re.I)
         t = re.sub(r'^(.+?),\s*(the|a|an)$', lambda m: m.group(2).capitalize() + ' ' + m.group(1), t.strip(), flags=re.I)  # "Insect, the"
@@ -326,10 +326,13 @@ def christmas_episodes(screen, picks):
         mine = {(s['i'], title_key(e.split('|')[2])) for s in have for e in s['e']}  # a series' own
         dates = {(s['i'], e.split('|')[3]) for s in have for e in s['e'] if e.split('|')[3]}
         files = {(s['i'], e.split('|')[0]) for s in have for e in s['e']}
+        block = {n for n, c in more().get(key, {}).items() if c.get('block')}  # a block's series play in its hours alone
         for r in station_sets(cand, key, data):
             if r['set'] in NOT_PICKED:
                 continue
             name, new = series_name(r, names), []
+            if name in block:
+                continue
             for fname, secs, raw, date in sorted(data[r['set']]['episodes'], key=lambda e: (e[3] or '9999', e[0])):
                 t = episode_title(raw, fname, name)
                 t = TITLES.get((r['set'], t), t)
@@ -888,11 +891,11 @@ def _top(group, j):
 
 
 def best_copies(key, cat, data, meas):
-    """For each series the station has more of (more.json): every copy of each of its episodes, on the air and in its
-    uploads, one episode however many names its copies give it (copy_keys), and the one to keep: the cleanest by the
-    measuring (cleanness), where every copy is measured (Matt's call of 5 Dec: of duplicate recordings, the
-    highest-quality one), or else the one on the air, or else the first. Returns ({(set, file): kept} for every copy
-    weighed, {(set, file): (title, date)} for each new copy kept: the title and date of the first item listed with a
+    """For each series of the station's in more.json: every copy of each of its episodes in its sources (and any left on
+    the air in cat), one episode however many names its copies give it (copy_keys), and the one to keep: the cleanest
+    by the measuring (cleanness), where every copy is measured (Matt's call of 5 Dec: of duplicate recordings, the
+    highest-quality one), or else one on the air, or else the first. Returns ({(set, file): kept} for every copy
+    weighed, {(set, file): (title, date)} for each new copy kept: the title and date of the first source listed with a
     copy of it, or the date any copy has where that one has none). One that isn't an episode isn't weighed."""
     out, meta = {}, {}
     for name, cfg in more().get(key, {}).items():
@@ -944,13 +947,11 @@ def otr(screen):
         cat = read('catalog', key + '.json')
         why = defaultdict(int)
         # The series it has more of: one copy of each episode (best_copies); a file not of its series out.
-        keep, meta = best_copies(key, cat, data, meas)
+        # A series of more.json's is made again each time from its sources (its OTRR set too, where it has one), as
+        # best_copies chooses them, so a second build makes the same catalog.
         cfgs = more().get(key, {})
-        for x in cat['s']:
-            ok = [e for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES and keep.get((x['i'], e.split('|')[0]), True)]
-            why['another copy, less clean'] += sum(1 for e in x['e'] if keep.get((x['i'], e.split('|')[0])) is False)
-            x['e'] = ok
-        cat['s'] = [x for x in cat['s'] if x['e']]
+        cat['s'] = [x for x in cat['s'] if x['n'] not in cfgs]
+        keep, meta = best_copies(key, cat, data, meas)
         by = {s['i']: s for s in cat['s']}
         order = [s['i'] for s in cat['s']]
         # A broadcast once a series, whichever of its sets holds it (Suspense's own and its 1942 set, the two of
@@ -978,6 +979,9 @@ def otr(screen):
                 if keep.get((sid, fname)) is False:
                     why['another copy, less clean'] += 1
                     continue
+                if name in cfgs and not keep.get((sid, fname)):  # best_copies didn't weigh it: not an episode, or skipped
+                    why['not an episode of its series' if (sid, fname) in {tuple(x) for x in cfgs[name].get('skip', [])} else 'not an episode'] += 1
+                    continue
                 if (sid, fname) in NOT_THE_SERIES:
                     why['not of its series'] += 1
                     continue
@@ -985,7 +989,7 @@ def otr(screen):
                 d = date or date_in(raw) or date_in(fname) or ''
                 t, d = meta.get((sid, fname), (t, d))
                 bad = 'untitled' if not t else otr_eligible(fname, secs, t, d, serial, cfg.get('minutes'))
-                if not bad and ((len(d) == 10 and d in dates[name]) or (len(d) != 10 and compact(t) in titles[name])):
+                if not bad and not keep.get((sid, fname)) and ((len(d) == 10 and d in dates[name]) or (len(d) != 10 and compact(t) in titles[name])):
                     bad = 'a second copy'
                 if bad:
                     why[bad] += 1

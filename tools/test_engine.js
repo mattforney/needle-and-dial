@@ -4,7 +4,7 @@ const fs = require('fs');
 const api = require('../src/engine.js');
 const html = fs.readFileSync(__dirname + '/../dist/index.html', 'utf8');
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));
-const { schedulerFor, WEEK, EPOCH, TABLE, weekStart, weekLen, weekAt, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, spaceWeek, SPACE, spacingBefore, ANN_TAIL } = api;
+const { schedulerFor, WEEK, EPOCH, DAY, TABLE, weekStart, weekLen, weekAt, STATIONS, onAir, parseCatalog, buildStation, makeScheduler, ia, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, spaceWeek, SPACE, spacingBefore, ANN_TAIL } = api;
 const P = parseCatalog(CAT);
 // A week runs 168 hours, but 167 or 169 in one the clocks change in, and the last Central week ran 167, to 11 PM
 // Sunday Central (audit C4). The checks build each schedule with build(), which notes the week it's for, so each is
@@ -747,7 +747,7 @@ for (const S of STATIONS) {
   for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) {
     if (CAT[key].o == null) { bad(`crates: next week's ${key} isn't a crate ('o')`); continue; }
     for (const [label, Pk] of [['', PC], [', a file held out', PX]]) {
-      const names = new Set(CAT[key].s.map((s) => s.n)), S = STATIONS.find((x) => x.key === key);
+      const names = new Set(CAT[key].s.filter((s) => !s.b).map((s) => s.n)), S = STATIONS.find((x) => x.key === key); // a block's series apart (below)
       if (Pk[key].length !== names.size || Pk[key].some((s) => !s.crate || !s.serial)) bad(`crates${label}: ${key} should play its ${names.size} series as one each, in order`);
       const at = new Map(), next = Pk[key].map(() => 0), seen = Pk[key].map(() => new Set());
       Pk[key].forEach((s, si) => s.eps.forEach((e, i) => at.set(e.id + '/' + e.f, [si, i])));
@@ -770,10 +770,33 @@ for (const S of STATIONS) {
   const w = weekOf('2026-12-14'), snaps = api.loadSnapshots([{ from: '2026-12-14', exclude: [], catalog: CAT }]), lo = api.crateLeftOff(snaps, w);
   const sch = schedulerFor(snaps, { before: spacingBefore(snaps, w) });
   for (const key of api.OTR) {
-    const series = snaps[0].P[key], name = new Map(series.flatMap((x) => x.eps.map((e) => [e.id + '/' + e.f, x.series]))), last = {};
+    const series = snaps[0].P[key].concat(snaps[0].P['blk_' + key] || []), name = new Map(series.flatMap((x) => x.eps.map((e) => [e.id + '/' + e.f, x.series]))), last = {};
     for (const g of sch.forWeek(STATIONS.find((x) => x.key === key), w)) if (g.k === 'prog' && g.pi === 0 && !g.hk && name.has(g.id + '/' + g.f)) last[name.get(g.id + '/' + g.f)] = g.id + '/' + g.f;
     const wrong = series.filter((x) => { const m = (lo[key] || {})[x.series], want = last[x.series] ? ['after', last[x.series]] : ['at', x.eps[0].id + '/' + x.eps[0].f]; return !m || m[0] !== want[0] || m[1] !== want[1]; });
     if (!lo[key] || Object.keys(lo[key]).length !== series.length || wrong.length) bad(`crateLeftOff: ${key}'s marks for ${wrong.map((x) => x.series).join(', ') || 'its series'} aren't where the week left them`);
+  }
+}
+// Rocket's block (Matt's call of 5 Dec: its nonfiction in an hour of its own every evening, the fiction around it):
+// next week every day's block hour opens with the legal ID and a nonfiction program on the hour, its programs are the
+// block's series' alone and end within it, no other program starts in it or runs into it, each block series plays in
+// its crate's order, and a week without the block's series (a catalog before them) schedules as it did.
+{
+  const S = STATIONS.find((x) => x.key === 'rocket'), PB = parseCatalog(CAT), blk = new Set((PB.blk_rocket || []).map((x) => x.series));
+  if (!S.blocks || !blk.size) bad("Rocket's block: next week's catalog has no series for it, or Rocket's line no block");
+  else {
+    const segs = build(S, 0, PB), [{ at, hours }] = S.blocks, inBlock = (x) => { const h = (x % DAY) / HOUR; return h >= at && h < at + hours; };
+    const overlaps = (a, b) => { for (let d = Math.floor(a / DAY); d <= Math.floor(b / DAY); d++) if (a < d * DAY + (at + hours) * HOUR && b > d * DAY + at * HOUR) return true; return false; };
+    let wrong = 0, opens = 0, n = 0;
+    const next = new Map(PB.blk_rocket.map((x) => [x.series, 0])), order = new Map(PB.blk_rocket.flatMap((x) => x.eps.map((e, i) => [e.id + '/' + e.f, i])));
+    for (const g of segs) {
+      if (g.k !== 'prog' || g.hk) continue;
+      const mine = blk.has(g.a), end = g.s + g.d;
+      if (mine) { n++; if (!inBlock(g.s) || !inBlock(end - 1)) wrong++; if (g.pi === 0) { const i = order.get(g.id + '/' + g.f); if (i < next.get(g.a)) wrong++; next.set(g.a, i + 1); } }
+      else if (overlaps(g.s, end)) wrong++;
+    }
+    for (let d = 0; d < 7; d++) { const i = segs.findIndex((g) => g.s === d * DAY + at * HOUR); if (i >= 0 && segs[i].k === 'id' && segs[i + 1] && segs[i + 1].k === 'prog' && blk.has(segs[i + 1].a)) opens++; }
+    if (wrong || opens !== 7 || n < 14) bad(`Rocket's block: ${wrong} programs where they shouldn't be, ${opens} of 7 days opened with the legal ID and a block program, ${n} block programs`);
+    console.log(`Rocket's block, next week: ${n} programs of ${blk.size} series in its ${hours}-hour block at ${at}:00, every day opened on the hour`);
   }
 }
 // Story Hour's crate (tools/ndlib.py story_crate, Matt's picks of 5 Dec): next week's catalog carries a crate of its

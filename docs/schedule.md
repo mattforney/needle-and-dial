@@ -81,11 +81,31 @@ station's full playlist on request.
 - The episodes added on 5 Dec leave out those for a holiday (Christmas, New Year's, Easter, Thanksgiving, Halloween,
   Valentine's, or anything broadcast from 20 to 31 December): the Christmas and New Year's ones are in the Christmas
   programming. The few the stations already played stay on the year round, as Matt asked.
-- A series Matt asked for more of than the OTRR's sets hold (`research/library/more.json`; 2000 Plus on Rocket, 5 Dec)
-  takes other uploads of it in the old-time radio collection too (not copies mirrored from podcasts, which can carry a
-  host's introduction). Of the copies of each episode, on the air or new, it keeps one, the cleanest by the measuring
-  (Matt's call of 5 Dec, as Story Hour's readings are chosen), which measures every copy first (Measure a library,
-  `more`).
+- A series Matt asked to have, or have more of, beyond the OTRR's sets (`research/library/more.json`, 5 Dec) comes from
+  the uploads named there: on Rocket, more 2000 Plus; Exploring Tomorrow, Tales of Tomorrow, Beyond Tomorrow, Tom
+  Corbett, Space Cadet and Buck Rogers in the 25th Century; and its nonfiction (below). Uploads of the broadcasts
+  only: not copies mirrored from podcasts, which can carry a host's introduction, nor records or TV soundtracks.
+  - The copies of one episode are one episode however they name it: by its title, the names in its brackets or after
+    an "aka", its part ("Part 1", "001", "p1"), its number where the series' titles number episodes, and the aliases
+    `more.json` gives where an upload renamed one ("No Way Out" and "Overpopulation"). Of them it keeps one, the
+    cleanest by the measuring (Matt's call of 5 Dec, as Story Hour's readings are chosen), which measures every copy
+    first (Measure a library, `more`), with the title and date of the first upload listed that has the episode.
+  - A radio index's upload (an item a broadcast) goes by its catalogers' title and date: its files are named by
+    hashes, and their tags sometimes name another show.
+
+## Rocket's hour of science
+
+- Rocket plays period science programs in an hour of their own, 7 to 8 PM Eastern every evening (Matt's call, 5 Dec):
+  Adventures in Research (Westinghouse, 1943 to 1955), Excursions in Science (General Electric), Science Magazine of
+  the Air, Exploring the Unknown, The Human Adventure (its science, not its history) and Men of Vision, about 35 hours.
+  The fiction plays around it, never in it (`blocks` on Rocket's line in `src/stations.json`; a series in it is marked
+  `b` in Rocket's catalog, from `more.json`'s `block`).
+- The engine (`blockTargets` in `src/engine.js`) takes the block's episodes in its crate's order, each series' next,
+  the series drawn as a crate's are, and puts each in at the first moment after the one before that the station's
+  clock allows (a quarter hour's show on a quarter hour, a half hour's on a half hour), the first on the hour with the
+  legal ID, as many as end within the hour; the fill takes the rest. Nothing else may start in the hour or run into
+  it (`startFor`). The block's series are in the station's crate with the rest, and where a week left each of them
+  (`crateLeftOff`) counts the block's plays, so the hour goes through them in order from week to week.
 
 
 ## Story Hour
@@ -139,5 +159,5 @@ station's full playlist on request.
 
 The schedule's settings (the weeks' start, the load gap, the break, the soft legal ID's first week, 6925's 180 hours,
 the old-time radio stations' crates)
-are in `src/stations.json`, each with a note, and each station's own rules (`clock`, `longForm`, `softId`, its filler)
-are on its line there.
+are in `src/stations.json`, each with a note, and each station's own rules (`clock`, `longForm`, `softId`, `blocks`, its
+filler) are on its line there.

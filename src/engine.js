@@ -201,12 +201,14 @@ function annSoft(a, n) {
 // The first allowed break at or after t for program b. A gap too long for interval signal (a minute)
 // and too short for the station's shortest filler (`least`) can't be filled, so skip a break that
 // would leave one before it, or a program end that would leave one before the top of the hour.
-function startFor(S, b, t, least, pb = ID, soft = false) {
+// wins: a station's block hours (blockWindows), which nothing else may start in or run into.
+function startFor(S, b, t, least, pb = ID, soft = false, wins = null) {
   const bad = (g) => g > 60 && g < least, first = Math.ceil(t / 300) * 300;
   for (let B = first; B < first + 12 * HOUR; B += 300) {
     if (!canStart(S, b.d, B, pb) || bad(B - t)) continue;
     if (S.free) return B; // no top of the hour to reach
     const E = endOf(B, b.pg.items, pb, soft);
+    if (wins && wins.some(([a, e]) => B < e && E > a)) continue;
     if (!bad(Math.ceil(E / HOUR) * HOUR - E)) return B;
   }
   let B = first; while (!canStart(S, b.d, B, pb)) B += 300; return B; // none avoids it: the audit will say so
@@ -232,11 +234,13 @@ function parseCatalog(C) {
     for (const s of C[key].s) {
       const eps = s.e.map(e => { const [f, d, t, y] = sp(e); return Object.assign({ k: 'prog', id: s.i, f, d: +d, t, a: s.n, y }, s.n === 'Planet Man' ? { sr: 1 } : {}); });
       if (o && by.has(s.n)) { by.get(s.n).eps.push(...eps); continue; }
-      const x = Object.assign({ series: s.n, serial: o || s.n === 'Planet Man', eps }, o ? { crate: 1 } : {});
+      const x = Object.assign({ series: s.n, serial: o || s.n === 'Planet Man', eps }, o ? { crate: 1 } : {}, s.b ? { blk: s.b } : {});
       out.push(x);
       if (o) by.set(s.n, x);
     }
-    P[key] = out;
+    // A block's series (Rocket's nonfiction, 'b' in its catalog): apart, for the block's hours alone (blockTargets).
+    P[key] = out.filter((x) => !x.blk);
+    P['blk_' + key] = out.filter((x) => x.blk);
   }
   // Story Hour's stories, each a program: a story, or a story read in parts (its files marked n/of after the writer,
   // research/library/build.py), its parts in order, back to back, and none of it if a part is held out ('whole').
@@ -345,8 +349,65 @@ function cdTargets(S, week, P) {
 // A station's holiday programs in a week: when each is due (seconds into the week) and what it is (item, or pg for
 // a concert), exact when it starts at that time to the minute. The day's choice and order are the same for every
 // listener: they come from the station and the date. Its countdown serials' chapters too (cdTargets).
+// A station's blocks (Matt's call of 5 Dec 2026: Rocket's nonfiction in an hour of its own every evening, the fiction
+// around it): `blocks` on its line in src/stations.json, each {name, at: the hour it starts, hours}, every day of the
+// week, where the week's catalog has series marked with its name ('b', research/library/more.json). Those series play
+// there alone, and nothing else may start in a block's hours or run into them (startFor's wins).
+function blockWindows(S, week, P) {
+  const out = [], L = weekLen(week), mine = P['blk_' + S.key] || [];
+  for (const blk of S.blocks || []) {
+    if (!mine.some((x) => x.blk === blk.name)) continue;
+    for (let d = 0; d < 7; d++) { const a = d * DAY + blk.at * HOUR, e = a + blk.hours * HOUR; if (e <= L) out.push([a, e, blk.name]); }
+  }
+  return out;
+}
+// The block's episodes, each a program with an exact time: in the crate's order, each series' next, the series drawn
+// by how many each has left and not the last one's where another has some, as a crate's series are drawn
+// (programStream). Of the next six, the one that can start soonest after the one before ends, on the station's clock
+// (a quarter hour's show on a quarter hour, a half hour's on a half hour; on the hour the first, its break the legal
+// ID), goes in, and the block takes as many as end within its hours. A series' episodes keep their order; what the
+// hour has left over, the station's fill takes; what a block doesn't reach waits for the next.
+function blockTargets(S, week, P) {
+  const wins = blockWindows(S, week, P), out = [];
+  if (!wins.length) return out;
+  const PB = P.brk || ID, streams = new Map();
+  const least = Math.min(...S.fill.map(([name]) => { const a = (P[name] || []).map((x) => x.d).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 5)] : Infinity; }));
+  const bad = (g) => g > 60 && g < least;
+  for (const [a, e, name] of wins) {
+    if (!streams.has(name)) { const mine = P['blk_' + S.key].filter((x) => x.blk === name); streams.set(name, { qs: mine.map((x) => x.eps.slice()), last: -1, r: rng(hash(S.key + ':' + name) ^ Math.imul(week + 7, 2654435761)), waiting: [] }); }
+    const st = streams.get(name);
+    const draw = () => {
+      const n = st.qs.reduce((m, q) => m + q.length, 0), live = st.qs.filter((q) => q.length).length;
+      if (!n) return null;
+      let pick = -1;
+      for (let tries = 0; tries < 4 && (pick < 0 || (pick === st.last && live > 1)); tries++) { let x = st.r() * n; pick = st.qs.findIndex((q) => (x -= q.length) < 0); }
+      if (pick === st.last && live > 1) pick = st.qs.findIndex((q, i) => q.length && i !== st.last);
+      st.last = pick;
+      return st.qs[pick].shift();
+    };
+    for (let t = a; ; ) {
+      while (st.waiting.length < 6) { const x = draw(); if (!x) break; st.waiting.push(x); }
+      let best = null;
+      st.waiting.forEach((it, i) => {
+        if (st.waiting.findIndex((x) => x.a === it.a) !== i) return; // a series' episodes in their order
+        const span = it.d - (it.lead || 0), pb = breakFor(S, span, PB);
+        let B = Math.ceil(t / 60) * 60;
+        while (B < e && (!canStart(S, span, B, pb) || (B > t && bad(B - t)))) B += 60;
+        if (B + pb + span > e || bad(e - (B + pb + span))) return;
+        if (!best || B < best.B) best = { i, B, pb, span };
+      });
+      if (!best) break;
+      const { i, B, pb, span } = best;
+      out.push({ at: B % HOUR ? B + pb : B, top: B % HOUR === 0, pg: { items: [st.waiting[i]], meta: null }, exact: true, end: B + 120 });
+      st.waiting.splice(i, 1);
+      t = B + pb + span;
+    }
+  }
+  return out;
+}
+
 function holTargets(S, week, P) {
-  const pool = holPoolOf(S, P), out = cdTargets(S, week, P), music = S.type === 'music';
+  const pool = holPoolOf(S, P), out = cdTargets(S, week, P).concat(blockTargets(S, week, P)), music = S.type === 'music';
   if (!pool || !pool.length) return out.sort((a, b) => a.at - b.at);
   for (let d = 0; d < 7; d++) {
     const ymd = dayOf(week, d), day = holDay(S, P, ymd);
@@ -511,6 +572,7 @@ function buildStation(S, week, P, soft, before) {
   const aired = new Map(spaced && before ? before.map(([k, ago]) => [k, -ago]) : []);
   const next = programStream(S, P, r, spaced, spaced && before ? before.map(([k]) => k) : []), who = (b) => b.pg.items[0].a, waiting = [];
   const hq = holTargets(S, week, P).map((h) => (h.pg ? h : { at: h.at, end: h.end, pg: { items: [h.item], meta: null }, exact: h.exact }));
+  const wins = blockWindows(S, week, P); // the block's hours (blockTargets fills them), out of bounds to the rest
   // From noon on Christmas Eve to the end of Christmas Day the fills between programs are Christmas ones where the
   // station has them (78s, poems).
   const xfill = S.fill.some(([name]) => P['hol_' + name] && P['hol_' + name].length) ? S.fill.map(([name, max], i) => (P['hol_' + name] && P['hol_' + name].length ? poolOf('hol_' + name, max, 48) : pools[i])) : null;
@@ -527,7 +589,7 @@ function buildStation(S, week, P, soft, before) {
     let pick = -1, best = Infinity, stale = -1, ago = -1;
     waiting.forEach((b, i) => {
       if (waiting.findIndex((x) => who(x) === who(b)) !== i) return;
-      const pb = breakFor(S, b.d, PB), B = startFor(S, b, t, least, pb, soft);
+      const pb = breakFor(S, b.d, PB), B = startFor(S, b, t, least, pb, soft, wins);
       if (B + pb + b.d + ID * (Math.ceil((b.d + pb) / HOUR) + 1) > L) return;
       const cost = B - t + (who(b) === last && !b.pg.items[0].sr ? 600 : 0) - 120 * b.passed;
       const since = aired.has(keyOf(b)) ? B - aired.get(keyOf(b)) : Infinity;
@@ -542,7 +604,7 @@ function buildStation(S, week, P, soft, before) {
     const span = (h) => h.pg.items.reduce((a, x) => a + x.d, 0) - (h.pg.items[0].lead || 0);
     // (one on the hour, top: a countdown serial's chapter, has its station break there, the legal ID, as a program
     // starting at :00 does)
-    const holStart = (h, hd, hpb) => (h.exact ? Math.max(Math.ceil(t), h.top ? h.at : h.at - hpb) : startFor(S, { pg: h.pg, d: hd }, t, least, hpb, soft));
+    const holStart = (h, hd, hpb) => (h.exact ? Math.max(Math.ceil(t), h.top ? h.at : h.at - hpb) : startFor(S, { pg: h.pg, d: hd }, t, least, hpb, soft, wins));
     for (let i = 0; i < hq.length; ) { const h = hq[i], hd = span(h); if (holStart(h, hd, breakFor(S, hd, PB)) < h.end) i++; else hq.splice(i, 1); }
     if (hq.length) {
       const ex = hq.find((x) => x.exact), exB = ex ? (ex.top ? ex.at : ex.at - breakFor(S, span(ex), PB)) : Infinity;
@@ -551,9 +613,9 @@ function buildStation(S, week, P, soft, before) {
         const h = hq[0], hd = span(h), hpb = breakFor(S, hd, PB), hB = holStart(h, hd, hpb);
         let due;
         if (pick < 0) due = hB + hpb + hd + ID * (Math.ceil((hd + hpb) / HOUR) + 1) <= L;
-        else { const w = waiting[pick], wpb = breakFor(S, w.d, PB), WB = startFor(S, w, t, least, wpb, soft), WE = WB + wpb + w.d; due = WB >= h.at - 900 || WE > h.at + 900; if (!due) nextE = WE; }
+        else { const w = waiting[pick], wpb = breakFor(S, w.d, PB), WB = startFor(S, w, t, least, wpb, soft, wins), WE = WB + wpb + w.d; due = WB >= h.at - 900 || WE > h.at + 900; if (!due) nextE = WE; }
         if (due) { next = h; nextE = hB + hpb + hd; }
-      } else if (pick >= 0) { const w = waiting[pick], wpb = breakFor(S, w.d, PB); nextE = startFor(S, w, t, least, wpb, soft) + wpb + w.d; }
+      } else if (pick >= 0) { const w = waiting[pick], wpb = breakFor(S, w.d, PB); nextE = startFor(S, w, t, least, wpb, soft, wins) + wpb + w.d; }
       if (ex && nextE > exB) { hq.splice(hq.indexOf(ex), 1); b = { pg: ex.pg, d: span(ex), passed: 0, at: ex.at, top: ex.top }; }
       else if (next) { hq.shift(); b = { pg: next.pg, d: span(next), passed: 0, at: null }; }
       else if (pick < 0) hq.length = 0; // none of the rest fit before the week ends
@@ -564,7 +626,7 @@ function buildStation(S, week, P, soft, before) {
       break;
     }
     if (!b) { b = waiting.splice(pick, 1)[0]; waiting.forEach((x) => x.passed++); }
-    const pb = breakFor(S, b.d, PB), B = b.at != null ? Math.max(Math.ceil(t), b.top ? b.at : b.at - pb) : startFor(S, b, t, least, pb, soft);
+    const pb = breakFor(S, b.d, PB), B = b.at != null ? Math.max(Math.ceil(t), b.top ? b.at : b.at - pb) : startFor(S, b, t, least, pb, soft, wins);
     aired.set(keyOf(b), B);
     const pl = fillsAt(t), mixed = S.mix && pl.length > 1 && r() < S.mix ? [pl[1], pl[0], ...pl.slice(2)] : pl; // mix: the share of gaps that open with the second pool
     // Filler that runs through a top of the hour stops for the legal ID on it, as the week's last hours do (the
@@ -882,7 +944,7 @@ function crateLeftOff(snaps, w) {
   }
   for (const key of todo) {
     const of = new Map(), left = {};
-    for (const s of P[key]) {
+    for (const s of P[key].concat(P['blk_' + key] || [])) { // a block's series too (blockTargets)
       for (const e of s.eps) of.set(e.id + '/' + e.f, [s.series, e.y || '']);
       left[s.series] = ['at', s.eps[0].id + '/' + s.eps[0].f, s.eps[0].y || ''];
     }
