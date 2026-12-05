@@ -254,7 +254,9 @@ function parseCatalog(C) {
   // programs in its own pools' form, hk the kind: xm Christmas, ny New Year's. holTargets says when they play.
   const Hc = C.holiday;
   if (Hc) {
-    for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) if (Hc[key]) P['hol_' + key] = Hc[key].s.flatMap((s) => s.e.map((e) => { const [f, d, t, y, k] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.n, y, hk: k === 'ny' ? 'ny' : 'xm' }; }));
+    for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) if (Hc[key]) P['hol_' + key] = (Hc[key].s || []).flatMap((s) => s.e.map((e) => { const [f, d, t, y, k] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.n, y, hk: k === 'ny' ? 'ny' : 'xm' }; }));
+    // A station's countdown serials (c: Rocket's two, Matt's call of 5 Dec 2026), a chapter a day to Christmas Eve: cdTargets.
+    for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) if (Hc[key] && Hc[key].c) P['cd_' + key] = Hc[key].c.map((c) => ({ series: c.n, at: c.at, from: c.from, eps: c.e.map((e, i) => { const [f, d, t, y] = sp(e); return { k: 'prog', id: c.i, f, d: +d, t, a: c.n, y, hk: 'xm', cd: 1, n: i + 1, of: c.e.length }; }) }));
     if (Hc.storytime) {
       // A story read in parts (ser: A Christmas Carol) plays whole and in order, on Christmas Eve.
       P.hol_stories = Hc.storytime.s.flatMap((s) => s.e.map((e, i) => { const [f, d, t, a] = sp(e); return Object.assign({ k: 'prog', id: s.i, f, d: +d, t, a: a || s.a || '', x: 'LibriVox', hk: 'xm' }, s.serial ? { ser: s.i, n: i + 1, of: s.e.length } : {}); }));
@@ -286,13 +288,35 @@ function holDay(S, P, ymd) {
   const md = ymd.slice(5), row = (HOL_ONLY[S.key] || HOL_DAYS).find(([a, b]) => md >= a && md <= b);
   return row ? { k: row[2], n: row[3], h0: row[4], h1: row[5] } : null;
 }
+// Countdown serials (catalog/holiday.json c; Rocket's two, Matt's call of 5 Dec 2026): a chapter a day at the serial's
+// own hour, Eastern, each on the month and day it first aired, the last on Christmas Eve. From its first day this
+// season (from), the chapters whose day has passed play CD_PER_DAY a day until it has caught up, in order.
+const CD_PER_DAY = 2;
+const nextDay = (ymd) => new Date((Date.parse(ymd + 'T00:00:00Z') / 1000 + DAY) * 1000).toISOString().slice(0, 10);
+function cdChapters(c, ymd) { // the chapters [a, b) a countdown serial plays on the day ymd
+  if (ymd < c.from) return [0, 0];
+  const year = c.from.slice(0, 4), due = (day) => c.eps.filter((e) => e.y && year + e.y.slice(4) <= day).length;
+  let a = 0, b = 0;
+  for (let day = c.from; day <= ymd; day = nextDay(day)) { a = b; b = Math.min(due(day), b + CD_PER_DAY); }
+  return [a, b];
+}
+function cdTargets(S, week, P) {
+  const out = [];
+  for (const c of P['cd_' + S.key] || []) {
+    const [h, m] = c.at.split(':').map(Number);
+    for (let d = 0; d < 7; d++) {
+      const [a, b] = cdChapters(c, dayOf(week, d));
+      if (b > a) out.push({ at: d * DAY + h * HOUR + m * 60, pg: { items: c.eps.slice(a, b), meta: null }, exact: true, top: !m, end: (d + 1) * DAY });
+    }
+  }
+  return out;
+}
 // A station's holiday programs in a week: when each is due (seconds into the week) and what it is (item, or pg for
 // a concert), exact when it starts at that time to the minute. The day's choice and order are the same for every
-// listener: they come from the station and the date.
+// listener: they come from the station and the date. Its countdown serials' chapters too (cdTargets).
 function holTargets(S, week, P) {
-  const pool = holPoolOf(S, P);
-  if (!pool || !pool.length) return [];
-  const out = [], music = S.type === 'music';
+  const pool = holPoolOf(S, P), out = cdTargets(S, week, P), music = S.type === 'music';
+  if (!pool || !pool.length) return out.sort((a, b) => a.at - b.at);
   for (let d = 0; d < 7; d++) {
     const ymd = dayOf(week, d), day = holDay(S, P, ymd);
     if (!day) continue;
@@ -475,10 +499,12 @@ function buildStation(S, week, P, soft, before) {
     // One that would start after the end of its day's hours waits for another day.
     let b = null;
     const span = (h) => h.pg.items.reduce((a, x) => a + x.d, 0) - (h.pg.items[0].lead || 0);
-    const holStart = (h, hd, hpb) => (h.exact ? Math.max(Math.ceil(t), h.at - hpb) : startFor(S, { pg: h.pg, d: hd }, t, least, hpb, soft));
+    // (one on the hour, top: a countdown serial's chapter, has its station break there, the legal ID, as a program
+    // starting at :00 does)
+    const holStart = (h, hd, hpb) => (h.exact ? Math.max(Math.ceil(t), h.top ? h.at : h.at - hpb) : startFor(S, { pg: h.pg, d: hd }, t, least, hpb, soft));
     for (let i = 0; i < hq.length; ) { const h = hq[i], hd = span(h); if (holStart(h, hd, breakFor(S, hd, PB)) < h.end) i++; else hq.splice(i, 1); }
     if (hq.length) {
-      const ex = hq.find((x) => x.exact), exB = ex ? ex.at - breakFor(S, span(ex), PB) : Infinity;
+      const ex = hq.find((x) => x.exact), exB = ex ? (ex.top ? ex.at : ex.at - breakFor(S, span(ex), PB)) : Infinity;
       let next = null, nextE = Infinity; // what plays next by the other rules, and when it would end
       if (!hq[0].exact) {
         const h = hq[0], hd = span(h), hpb = breakFor(S, hd, PB), hB = holStart(h, hd, hpb);
@@ -487,7 +513,7 @@ function buildStation(S, week, P, soft, before) {
         else { const w = waiting[pick], wpb = breakFor(S, w.d, PB), WB = startFor(S, w, t, least, wpb, soft), WE = WB + wpb + w.d; due = WB >= h.at - 900 || WE > h.at + 900; if (!due) nextE = WE; }
         if (due) { next = h; nextE = hB + hpb + hd; }
       } else if (pick >= 0) { const w = waiting[pick], wpb = breakFor(S, w.d, PB); nextE = startFor(S, w, t, least, wpb, soft) + wpb + w.d; }
-      if (ex && nextE > exB) { hq.splice(hq.indexOf(ex), 1); b = { pg: ex.pg, d: span(ex), passed: 0, at: ex.at }; }
+      if (ex && nextE > exB) { hq.splice(hq.indexOf(ex), 1); b = { pg: ex.pg, d: span(ex), passed: 0, at: ex.at, top: ex.top }; }
       else if (next) { hq.shift(); b = { pg: next.pg, d: span(next), passed: 0, at: null }; }
       else if (pick < 0) hq.length = 0; // none of the rest fit before the week ends
     }
@@ -497,7 +523,7 @@ function buildStation(S, week, P, soft, before) {
       break;
     }
     if (!b) { b = waiting.splice(pick, 1)[0]; waiting.forEach((x) => x.passed++); }
-    const pb = breakFor(S, b.d, PB), B = b.at != null ? Math.max(Math.ceil(t), b.at - pb) : startFor(S, b, t, least, pb, soft);
+    const pb = breakFor(S, b.d, PB), B = b.at != null ? Math.max(Math.ceil(t), b.top ? b.at : b.at - pb) : startFor(S, b, t, least, pb, soft);
     aired.set(keyOf(b), B);
     const pl = fillsAt(t), mixed = S.mix && pl.length > 1 && r() < S.mix ? [pl[1], pl[0], ...pl.slice(2)] : pl; // mix: the share of gaps that open with the second pool
     // Filler that runs through a top of the hour stops for the legal ID on it, as the week's last hours do (the
@@ -843,5 +869,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, spaceWeek, SPACE, spacingBefore, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
+  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, spaceWeek, SPACE, spacingBefore, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
 }

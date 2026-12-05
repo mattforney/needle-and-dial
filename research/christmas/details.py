@@ -125,6 +125,8 @@ def programs(H, picks, added=None):
                 s['e'] = sorted(s['e'] + a['e'], key=lambda e: (e.split('|')[3] or '9999', e))
         if series: H[key] = {'s': series}
         else: H.pop(key, None)
+    for key, serials in added.get('countdown', {}).items():  # countdown serials (c): a chapter a day to Christmas Eve
+        H[key] = dict(H.get(key, {'s': []}), c=serials)
     st = picks['storytime'] + added.get('storytime', [])
     H['storytime'] = {'s': [dict({'i': x['i'], 'n': x['n'], 'a': x['a'], 'e': list(x['stories'])}, **({'serial': True} if x['i'] in SERIALS else {})) for x in st if x['stories']],
                       'p': [{'i': x['i'], 'e': list(x['poems'])} for x in st if x['poems']]}
@@ -188,7 +190,7 @@ def drop_cut(H, meas):
 def measure_list(H):
     files = []
     for key in ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh'):
-        for s in H.get(key, {}).get('s', []):
+        for s in H.get(key, {}).get('s', []) + H.get(key, {}).get('c', []):
             files += [{'pool': key, 'id': s['i'], 'f': e.split('|')[0], 'd': int(e.split('|')[1]), 't': e.split('|')[2]} for e in s['e']]
     for kind, pool in (('s', 'stories'), ('p', 'poems')):
         for s in H['storytime'][kind]:

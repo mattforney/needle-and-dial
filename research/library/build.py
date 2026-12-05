@@ -16,6 +16,8 @@ catalogs, from the survey's data beside this script.
               - Story Hour: the two Christmas collections the Christmas survey didn't have (LibriVox's of 2019 and
                 2025), by curate.py's rules (stories of 6 1/2 to 60 minutes, poems under 5), a story or poem the
                 programming has in another reading left out, unless its title names only the season.
+              - Rocket's two Christmas countdown serials (COUNTDOWN, Matt's call of 5 Dec): every chapter, with the
+                hour it plays and its first day this season (src/engine.js plays a chapter a day to Christmas Eve).
 Every title goes through the private word list (~/screen/gramophone.txt, or ND_LIBRARY_SCREEN); what it holds stays
 out, recorded in held.json by identifier, and is listed blotted. CI, which has no list, runs it with --no-screen
 (tools/test_builders.py): held.json alone keeps titles out, and the output must come out as committed.
@@ -301,18 +303,41 @@ def christmas_readings(screen, picks):
     return out
 
 
+# Christmas countdown serials (Matt's call of 5 Dec 2026, on Rocket): a chapter a day, each on the month and day it
+# first aired, to the last on Christmas Eve, each serial at its own hour, Eastern. They joined on 5 Dec, so this season
+# they start on 7 Dec, the first week a snapshot can carry them, and catch up two chapters a day (src/engine.js).
+COUNTDOWN = {'rocket': [('OTRR_Jump_Jump_Ice_Queen_Singles', 'Jump Jump and the Ice Queen', '16:00'),
+                        ('OTRR_Jonathan_Thomas_And_His_Christmas_On_The_Moon_Singles', 'Jonathan Thomas and His Christmas on the Moon', '17:00')]}
+COUNTDOWN_FROM = '2026-12-07'
+
+
+def countdown():
+    """Each countdown serial: its chapters in order, file|seconds|title|date, and the day this season's countdown
+    starts (from): its first chapter's month and day this year, or COUNTDOWN_FROM where that's later."""
+    data, out = load('otr')['sets'], {}
+    for key, serials in COUNTDOWN.items():
+        for sid, name, at in serials:
+            eps = sorted(data[sid]['episodes'], key=lambda e: (e[3], e[0]))
+            if not all(len(e[3]) == 10 for e in eps):
+                sys.exit(f'{sid}: a chapter without its air date can\'t count down')
+            lines = [f'{f}|{round(secs)}|{episode_title(raw, f, name)}|{date}' for f, secs, raw, date in eps]
+            out.setdefault(key, []).append({'i': sid, 'n': name, 'at': at, 'from': max(COUNTDOWN_FROM[:4] + eps[0][3][4:], COUNTDOWN_FROM), 'e': lines})
+    return out
+
+
 def christmas(screen):
     picks = read('research', 'christmas', 'picks.json')
     added = {'note': ("Matt's picks of 5 Dec added to the Christmas programming, from the library survey "
                       '(research/library/build.py christmas); details.py puts them after picks.json\'s.'),
-             'otr': christmas_episodes(screen, picks), 'storytime': christmas_readings(screen, picks)}
+             'otr': christmas_episodes(screen, picks), 'storytime': christmas_readings(screen, picks), 'countdown': countdown()}
     write(added, 'research', 'christmas', 'added.json')
     H = programs(read('catalog', 'holiday.json'), picks, added)
     order = ['from', 'to', 'note', *STATIONS, 'storytime', 'gramophone', 'tapers', 'jukebox']
     write({k: H[k] for k in order if k in H} | {k: v for k, v in H.items() if k not in order}, 'catalog', 'holiday.json')
     n = sum(len(s['e']) for v in added['otr'].values() for s in v)
     print(f"Christmas: {n} old-time radio episodes, {sum(len(x['stories']) for x in added['storytime'])} stories and "
-          f"{sum(len(x['poems']) for x in added['storytime'])} poems beyond picks.json's")
+          f"{sum(len(x['poems']) for x in added['storytime'])} poems beyond picks.json's; countdown serials: "
+          + '; '.join(f"{c['n']} ({len(c['e'])} chapters, from {c['from']} at {c['at']})" for v in added['countdown'].values() for c in v))
 
 
 
