@@ -36,9 +36,9 @@ station's full playlist on request.
 - Ads, 78s, poems, interludes or vault tracks fill the gaps, packed so nothing is faded out, and up to a minute of
   interval signal covers the rest. (6925's gaps are its own: below.)
 - **Spacing**: from the week of 7 December, a program doesn't start again within 12 hours of its last start on its
-  station, where the station has another it could start instead (`schedule.spacing` in `src/stations.json`). The
-  libraries are small for now (37 works on Nocturne, 55 stories, about 48 episodes on each old-time radio station),
-  and without it a work could come back within the hour.
+  station, where the station has another it could start instead (`schedule.spacing` in `src/stations.json`). Some
+  libraries are small (55 stories on Story Hour, all of Rocket's 143 hours a week), and without it a work could come
+  back within the hour.
   - Each new round of a station's programs, or of a series' episodes, starts with half that weren't among the last
     round's final half.
   - It holds across the week boundary: the page's first week carries what each station started in the last 12 hours
@@ -53,6 +53,28 @@ station's full playlist on request.
 - The legal ID opens each hour.
 - From 7 December a sweeper plays between records about every quarter hour: before the first record to start at or
   after :15, :30 and :45.
+
+## The old-time radio stations
+
+- Whodunit, Midnight, Rocket, Prairie and Laugh Line play every episode of the series Matt picked (5 Dec 2026), from
+  143 hours on Rocket to about 1,950 on Whodunit: more than a week holds, and more than a page should carry.
+- So each week's snapshot takes a crate of each station's (`otr_crate` in `tools/ndlib.py`; `otrCrate` in
+  `src/stations.json`): 180 hours of episodes, shared among its series by their hours on file, none more than a quarter
+  of the 180 (its surplus shared among the others) and none less than an hour. A station whose whole library is less
+  than 180 hours (Rocket) takes all of it. A series is a name across its Archive sets: the Jack Benny Program's ten
+  seasons, each a set, are one series.
+- Each series' share is its next episodes in air-date order (undated ones after the dated), from where the week before
+  left it, round from its last episode to its first. A week airs about 130 to 145 hours of programs, less than its
+  crate, so when drafting a week the engine plays the week before as the page does (`tools/left_off.js`,
+  `crateLeftOff` in `src/engine.js`) and finds, for each series, the last of its crate's episodes that week played:
+  the week's share starts after it. A series the week before didn't reach starts where that week's share did. So no
+  episode is skipped, a serial's chapters follow one another from week to week, and a series comes round again only
+  once it has played through: on Rocket, whose library is about what a week airs, about once a week.
+- Within the week each series plays its share in that order, its sets' episodes as one run, and the station spreads its
+  series through the week: each next episode comes from a series drawn by how many it has left, not the series just
+  drawn while another has some. Christmas and New Year's programs play beside the crate and aren't counted in it.
+- Episodes for a holiday (Christmas, New Year's, Easter, Thanksgiving, Halloween, Valentine's, or anything broadcast
+  from 20 to 31 December) stay off the crates: the Christmas and New Year's ones are in the Christmas programming.
 
 ## Stations with clocks of their own
 
@@ -79,6 +101,7 @@ station's full playlist on request.
     order. Each show's place comes from a hash of its own Archive item and file, so a show added to the library or
     taken out of it moves the others by its length and leaves their order alone.
 
-The schedule's settings (the weeks' start, the load gap, the break, the soft legal ID's first week, 6925's 180 hours)
+The schedule's settings (the weeks' start, the load gap, the break, the soft legal ID's first week, 6925's 180 hours,
+the old-time radio stations' crates)
 are in `src/stations.json`, each with a note, and each station's own rules (`clock`, `longForm`, `softId`, its filler)
 are on its line there.

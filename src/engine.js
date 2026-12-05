@@ -213,6 +213,7 @@ const NO_FILL = /intro|tuning|tunin|break|crowd|outro|dead air|fade|improv|happy
 // The Jukebox's records: "Archive item|file|seconds|year|title|performer", as The Gramophone's. The page gets a week's
 // in a file of their own (see loadCrates); the tools read them in the week's catalog.
 const jukeItems = (e) => (e || []).map((x) => { const [id, f, d, y, t, a] = x.split('|'); return { k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }; });
+const OTR = ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']; // the old-time radio stations, each a crate a week
 function parseCatalog(C) {
   const P = {};
   const sp = (e) => e.split('|');
@@ -223,7 +224,7 @@ function parseCatalog(C) {
   // series' episodes as the crate gives them, the next in air-date order, and played in that order. A series in several
   // Archive sets (the Jack Benny Program, a set a season) comes as runs of each set's episodes, in that order, and plays
   // as one series. Each series carries the mark ('crate'), so holding out a file (excludeFiles) keeps it.
-  for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) {
+  for (const key of OTR) {
     const o = C[key].o != null, out = [], by = new Map();
     for (const s of C[key].s) {
       const eps = s.e.map(e => { const [f, d, t, y] = sp(e); return Object.assign({ k: 'prog', id: s.i, f, d: +d, t, a: s.n, y }, s.n === 'Planet Man' ? { sr: 1 } : {}); });
@@ -819,6 +820,30 @@ function spacingBefore(snaps, upto) {
   }
   return out;
 }
+// Where each old-time radio station's series left off in week w, for the next week's crate (tools/left_off.js, then
+// tools/ndlib.py otr_crate): the week as the page plays it, its spacing chained from spacing's first week, and for each
+// station whose week came from a crate, each series' next episode: after the last of its crate episodes the week
+// played ['after', item/file, air date], or, where it played none, at the first of them ['at', ...]. A Christmas or
+// New Year's program (hk) isn't the crate's, whatever it plays.
+function crateLeftOff(snaps, w) {
+  const P = snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P), out = {};
+  const todo = OTR.filter((key) => P[key] && P[key].length && P[key][0].crate);
+  if (!todo.length) return out;
+  const sch = schedulerFor(snaps, { before: spacingBefore(snaps, w) });
+  for (const key of todo) {
+    const of = new Map(), left = {};
+    for (const s of P[key]) {
+      for (const e of s.eps) of.set(e.id + '/' + e.f, [s.series, e.y || '']);
+      left[s.series] = ['at', s.eps[0].id + '/' + s.eps[0].f, s.eps[0].y || ''];
+    }
+    for (const g of sch.forWeek(STATIONS.find((x) => x.key === key), w)) {
+      const hit = g.k === 'prog' && g.pi === 0 && !g.hk && of.get(g.id + '/' + g.f); // not a holiday program's play
+      if (hit) left[hit[0]] = ['after', g.id + '/' + g.f, hit[1]];
+    }
+    out[key] = left;
+  }
+  return out;
+}
 // Filler for the rest of a slot whose recording can't play (it won't load, or it ends early): the
 // station's own filler, packed like a scheduled gap, without the files in `skip` (URLs), and the same
 // choice for the same seed.
@@ -867,5 +892,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, spaceWeek, SPACE, spacingBefore, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
+  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
 }

@@ -716,6 +716,11 @@ SERIAL_SETS = {'OTRR_Planet_Man_Ver2_Singles'}  # chapters of a quarter hour, as
 OTHER_HOLIDAYS = re.compile(r"\beaster\b|thanksgiving|hallowe.?en|valentine|\bnew year", re.I)
 
 
+def holiday_title(title):
+    """Christmas, New Year's or another holiday by its title."""
+    return bool(kind_of(title, '') or OTHER_HOLIDAYS.search(title))
+
+
 def otr_eligible(fname, secs, title, date, serial):
     """Why an episode stays off the rotation, or None: shorter than 12 minutes (a fragment, or half of an episode
     split in two files) or longer than 65; an audition or a rehearsal; Christmas, New Year's or another holiday by its
@@ -724,7 +729,7 @@ def otr_eligible(fname, secs, title, date, serial):
         return 'length'
     if NOT_EPISODE.search(f'{title} {fname}'):
         return 'not an episode'
-    if kind_of(title, date) or OTHER_HOLIDAYS.search(title) or (len(date) == 10 and date[5:7] == '12' and date[8:] >= '20'):
+    if kind_of(title, date) or holiday_title(title) or (len(date) == 10 and date[5:7] == '12' and date[8:] >= '20'):
         return 'holiday'
     return None
 
@@ -737,6 +742,12 @@ def otr(screen):
         by = {s['i']: s for s in cat['s']}
         order = [s['i'] for s in cat['s']]
         why = defaultdict(int)
+        # No holiday episode in the year-round catalog, of the ones it had before either (Christmas Story, The Magic
+        # Christmas Tree, two of New Year's): the Christmas programming plays them (catalog/holiday.json).
+        for x in cat['s']:
+            keep = [e for e in x['e'] if not holiday_title(e.split('|')[2])]
+            why['holiday'] += len(x['e']) - len(keep)
+            x['e'] = keep
         # A broadcast once a series, whichever of its sets holds it (Suspense's own and its 1942 set, the two of
         # Philip Marlowe), the ones on the air counted first.
         dates, titles = defaultdict(set), defaultdict(set)

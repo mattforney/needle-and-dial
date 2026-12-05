@@ -61,7 +61,7 @@ def catalog_items():
     for w, snap in snaps:
         if snap is cur or w > k:
             walk(snap)
-    walk(head_catalog())
+    walk(head_catalog(left_off=False))  # the old-time radio stations' crates, each from its start: their catalogs below have them all
     for f in sorted(os.listdir(os.path.join(ROOT, 'catalog'))):
         if f.endswith('.json') and f not in NOT_STATIONS:
             walk(json.load(open(os.path.join(ROOT, 'catalog', f), encoding='utf-8')))

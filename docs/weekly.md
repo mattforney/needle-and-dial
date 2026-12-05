@@ -23,4 +23,11 @@ After the Sunday Archive check, the same workflow drafts next week's snapshot fr
 
 Two libraries move with the year, because sound recordings enter the US public domain 100 years after they were published (for those of 1923 to 1946). A snapshot takes the Gramophone's records dated year Y only for a week that starts in Y+101 or later (`gramophone_crate` in `tools/ndlib.py`), so 1926's join in the week of 4 January 2027 (Matt's call, 4 Dec 2026), and so do its Christmas records. It takes the Jukebox's sides recorded in year Y only from a week that starts in Y+102 (`jukebox_crate`), since the Library dates a side by its recording and it may have been issued the year after: its 1925 sides join in the same week. The page fills in the years those lines name for the week on the air: `{pd}` in the two stations' rights lines in `src/stations.json`, and `{last}` in the Gramophone's format line, the year of its latest records.
 
+The old-time radio stations play every episode of their series, far more than a week holds, so a snapshot takes a
+crate of each: 180 hours of a station's episodes, each series' share its next episodes in air-date order from where the
+week before left it ([schedule.md](schedule.md#the-old-time-radio-stations)). Where it left it comes from playing that
+week as the page does (`node tools/left_off.js WEEK`), so next week's crate is drafted from this week's snapshot and
+follows any change made to it. Their files are measured once, all of them (Measure a library, `otr`), so the weekly
+check measures only what's new to them.
+
 Each snapshot also carries the levels (`catalog/levels.json`) for the Archive items it plays, frozen with it, and holds out everything in `catalog/review/held.json`. The levels come from measuring each file once (`tools/loudness_survey.js`, run on GitHub's servers by the weekly Archive check; the 26 Nov survey is in `research/loudness/`), then `node tools/levels.js`, which also lists files worth a listen: peaks far over full scale, a length far from the catalog's, long dead air inside.

@@ -26,7 +26,7 @@ wrong, are in `docs/` (audit M3):
 | `docs/` | How each part works and what to do when it goes wrong (above) |
 | `src/index.template.html` | The app's page: interface and audio. `tools/build.py` writes the schedule engine and the station table into it, so the built page is still one file |
 | `src/engine.js` | The schedule engine: each station's week, the same for every listener, built from the week's catalog snapshot. The page carries it whole, and the tools load the same file in Node with `require('../src/engine.js')` |
-| `src/stations.json` | The stations (one a line) and the schedule's settings, each with a note: the weeks' start, the load gap, the station break and its first week, 6925's crate, and the first weeks of the stations that start later. The engine and the Python tools (`tools/ndlib.py`) both read it, so each is set in one place |
+| `src/stations.json` | The stations (one a line) and the schedule's settings, each with a note: the weeks' start, the load gap, the station break and its first week, 6925's crate, the old-time radio stations' crates, and the first weeks of the stations that start later. The engine and the Python tools (`tools/ndlib.py`) both read it, so each is set in one place |
 | `catalog/` | One JSON file per station, listing the Archive items it plays |
 | `src/site.json` | The site's address, and whether search engines may list it: `false` until launch, so every page carries a noindex tag (audit C5). Set `true` at launch; change the address when the site moves to its own domain |
 | `icons/` | The site's icon (`icon.svg`; `favicon.ico` and `apple-touch-icon.png` drawn from it) and the picture a shared link shows (`og.png`), drawn in Chrome by `tools/icons.js` |
@@ -40,7 +40,7 @@ wrong, are in `docs/` (audit M3):
 | `tools/site_check.py` | Reads the live page and the snapshots on main and says whether next week's schedule is drafted and published (`tools/test_site_check.py` tests it) |
 | `tools/pages.py` | Branch previews on the site (audit O2): names a branch's folder under `preview/`, and carries the previews of branches still on GitHub into each publish (`tools/test_pages.py` tests it; see `docs/workflows.md`) |
 | `tools/check_log.js` | Checks a phone's debug log against the locked-phone half of Gate B: every program change and how long it took, every stop and how long the sound was gone, heartbeat gaps, and a verdict; with verdicts too on record timing and on the station breaks (what each played, and any the page couldn't ready in time) (`tools/test_check_log.js` tests it) |
-| `snapshots/` | The frozen catalog each schedule week uses, one file per Monday it starts (`tools/snapshot.py` drafts them; `tools/test_snapshot.py` tests it) |
+| `snapshots/` | The frozen catalog each schedule week uses, one file per Monday it starts (`tools/snapshot.py` drafts them; `tools/test_snapshot.py` tests it). An old-time radio station's week is a crate of its episodes that starts each series where the week before left it, which `tools/left_off.js` finds by playing that week as the page does |
 | `catalog/review/stream-only.json` | Stream-only Archive items you've approved to keep, each with a one-line reason |
 | `catalog/measurements.json` | Each catalog file's loudness, true peak, silence at each end and true length, measured once by `tools/loudness_survey.js` (the weekly Archive check adds new and changed files), and the SHA-1 of the file it measured |
 | `catalog/levels.json` | Per-file levels: a gain toward −20 LUFS (and, for a file that leans on the limiter, a lower one for when it's off) and the silence to cut from each end, from `tools/levels.js` and the measurements |
@@ -114,7 +114,8 @@ The build gives every page a content security policy, in a meta tag right after 
 3. **Sound and look:** a new interface, recorded announcers and jingles, a shortwave band, new stations (Mission Control, National Jukebox, Numbers & Pirates first).
 4. **Live and local:** the listener's city in station IDs, weather, schedule-driven promos, DJ segments written ahead.
 5. **Going public:** About, Credits, Terms and Privacy pages, takedown contact, donations to the Internet Archive. The privacy notice, terms of use and a takedown note are in the page's About section since 3 Dec (audit C2); until Needle & Dial has its own domain and an address, a rights holder uses the Report link, and the address comes with the domain.
-6. **Later:** AM and FM pirates on a station (or two) of their own. 6925 keeps to shortwave, so the AM and FM pirates its survey found wait for them: WSQT (Direct Action Radio, 90.5 FM) and the Yonkers pirates WKOV and WSEX (AM 1615 and FM, 1970–71).
+6. **Programming:** spoken word scheduled as a station would schedule it (Matt, 5 Dec 2026): a series in blocks of one to three hours, a series with few episodes once or twice a week, Story Hour in blocks by author, genre or period, and a Sunday-morning block for the Gramophone's sacred records, which wait for it (`research/gramophone/held.json`). Since 5 Dec each old-time radio series plays in air-date order, from where the week before left it.
+7. **Later:** AM and FM pirates on a station (or two) of their own. 6925 keeps to shortwave, so the AM and FM pirates its survey found wait for them: WSQT (Direct Action Radio, 90.5 FM) and the Yonkers pirates WKOV and WSEX (AM 1615 and FM, 1970–71).
 
 ## Credits
 

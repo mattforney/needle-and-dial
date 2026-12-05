@@ -751,7 +751,7 @@ for (const S of STATIONS) {
       const segs = build(S, 0, Pk), L = segs[segs.length - 1].s + segs[segs.length - 1].d;
       let out = 0, n = 0;
       for (const g of segs) {
-        const p = g.k === 'prog' && g.pi === 0 && at.get(g.id + '/' + g.f);
+        const p = g.k === 'prog' && g.pi === 0 && !g.hk && at.get(g.id + '/' + g.f);
         if (!p) continue;
         n++;
         if (p[1] !== next[p[0]]) { if (!out) bad(`crates${label}: ${key} plays “${g.t}” (${Pk[key][p[0]].series}) out of the crate's order`); out++; }
@@ -762,6 +762,16 @@ for (const S of STATIONS) {
     }
   }
   console.log(`crates, next week: ${spread.join('; ')}`);
+  // Where the week left each series, for the week after's crate (crateLeftOff, tools/left_off.js): every series marked,
+  // after the last of its crate episodes the week played, or at the first where it played none.
+  const w = weekOf('2026-12-14'), snaps = api.loadSnapshots([{ from: '2026-12-14', exclude: [], catalog: CAT }]), lo = api.crateLeftOff(snaps, w);
+  const sch = schedulerFor(snaps, { before: spacingBefore(snaps, w) });
+  for (const key of api.OTR) {
+    const series = snaps[0].P[key], name = new Map(series.flatMap((x) => x.eps.map((e) => [e.id + '/' + e.f, x.series]))), last = {};
+    for (const g of sch.forWeek(STATIONS.find((x) => x.key === key), w)) if (g.k === 'prog' && g.pi === 0 && !g.hk && name.has(g.id + '/' + g.f)) last[name.get(g.id + '/' + g.f)] = g.id + '/' + g.f;
+    const wrong = series.filter((x) => { const m = (lo[key] || {})[x.series], want = last[x.series] ? ['after', last[x.series]] : ['at', x.eps[0].id + '/' + x.eps[0].f]; return !m || m[0] !== want[0] || m[1] !== want[1]; });
+    if (!lo[key] || Object.keys(lo[key]).length !== series.length || wrong.length) bad(`crateLeftOff: ${key}'s marks for ${wrong.map((x) => x.series).join(', ') || 'its series'} aren't where the week left them`);
+  }
 }
 // Fair airplay (audit A6, 3 Dec): over four weeks with next week's breaks, every music station's items air within a
 // quarter of the median, or four plays of it where that's more. Before, the closest fit for an hour's last stretch looked across the next 90 at once, and
