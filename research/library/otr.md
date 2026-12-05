@@ -13,49 +13,91 @@
 | OTRR_Box_13_Singles (Box 13 - Single Episodes) | 8 | 52 | 0 | 0 |  | 675276 |
 | OTRR_Crime_Classics_Singles (Crime Classics - Single Episodes) | 7 | 66 | 0 | 0 | 1952–1954 | 437411 |
 | OTRR_Dragnet_Singles (Dragnet - Single Episodes) |  | 343 | 0 | 1 | 1949–1956 | 2875425 |
-| OTRR_Philip_Marlowe_Singles (Adventures of Philip Marlowe - Single Episodes) |  | 105 | 0 | 0 | 1947–1951 | 2313261 |
+| OTRR_Philip_Marlowe_Singles (Adventures of Philip Marlowe - Single Episodes) |  | 105 | 0 | 0 | 1947–1951 | 2308499 |
 | OTRR_Boston_Blackie_Singles (Boston Blackie - Single Episodes) |  | 196 | 0 | 3 | 1944–1949 | 1162464 |
 | OTRR_New_Adventures_of_Nero_Wolfe_Singles (New Adventures of Nero Wolfe - Single Episodes) |  | 25 | 0 | 0 | 1950–1951 | 876812 |
+| OTRR_This_Is_Your_FBI_Singles (This is Your FBI - Single Episodes) |  | 382 | 0 | 0 | 1945–1953 | 635332 |
+| OTRR_Philo_Vance_Singles (Philo Vance - Single Episodes) |  | 43 | 4 | 0 | 1943–1950 | 550402 |
 | OTRR_Barrie_Craig_Singles (Barrie Craig, Confidential Investigator - Single E) |  | 59 | 0 | 0 | 1951–1955 | 536263 |
 | OTRR_Black_Museum_Singles (The Black Museum - Single Episodes) |  | 51 | 0 | 0 |  | 511816 |
 | OTRR_Sam_Spade_Singles (The Adventures of Sam Spade - Single Episodes) |  | 90 | 2 | 2 | 1943–1951 | 442538 |
 | OTRR_21st_Precinct_Singles (21st Precinct - Single Episodes) |  | 107 | 0 | 0 | 1953–1956 | 411025 |
+| OTRR_Mr_Keen_Tracer_Of_Lost_Persons_Singles (Mr. Keen, Tracer of Lost Persons - Single Episodes) |  | 53 | 10 | 0 | 1940–1955 | 410709 |
 | OTRR_Calling_All_Cars_Singles (Calling All Cars - Single Episodes) |  | 293 | 0 | 0 | 1933–1939 | 388324 |
 | OTRR_Nick_Carter_Master_Detective_Singles (Nick Carter Master Detective - Single Episodes) |  | 135 | 15 | 0 | 1943–1954 | 387499 |
+| OTRR_Secrets_Of_Scotland_Yard_Singles (Secrets of Scotland Yard - Single Episodes) |  | 52 | 5 | 0 |  | 326569 |
 | Otrr_Dangerous_Assignment_Singles (Dangerous Assignment - Single Episodes) |  | 199 | 1 | 0 | 1949–1953 | 301914 |
 | OTRR_Mr_District_Attorney_Singles (Mr District Attorney - Single Episodes) |  | 80 | 4 | 0 | 1939–1953 | 277058 |
 | OTRR_Casey_Crime_Photographer_Singles (Casey, Crime Photographer - Single Episodes) |  | 77 | 0 | 0 | 1943–1954 | 258842 |
 | OTRR_Falcon_Singles (Adventures of the Falcon - Single Episodes) |  | 90 | 2 | 0 | 1945–1954 | 235349 |
+| OTRR_Rogues_Gallery_Singles (Rogue's Gallery - Single Episodes) |  | 23 | 0 | 0 | 1945–1947 | 233554 |
+| OTRR_Cloak_and_Dagger_Singles (Cloak and Dagger - Single Episodes) |  | 22 | 0 | 0 | 1950–1950 | 218729 |
 | OTRR_Frank_Race_Singles (The Adventures of Frank Race - Single Episodes) |  | 43 | 0 | 0 |  | 195450 |
 | OTRR_Man_Called_X_Singles (The Man Called X - Single Episodes) |  | 112 | 0 | 0 | 1944–1952 | 183683 |
+| OTRR_Whitehall_1212_Singles (Whitehall 1212 - Single Episodes) |  | 44 | 0 | 0 | 1951–1952 | 181679 |
 | OTRR_Candy_Matson_Singles (Candy Matson, YUkon 2-8209 - Single Episodes) |  | 14 | 0 | 0 | 1949–1952 | 179619 |
 | OTRR_Rocky_Fortune_Singles (Rocky Fortune - Single Episodes) |  | 27 | 0 | 0 | 1953–1954 | 142392 |
 | OTRR_Line_Up_Singles (The Line Up - Single Episodes) |  | 79 | 0 | 0 | 1950–1953 | 127897 |
+| OTRR_Crime_Club_Singles (Crime Club - Single Episodes) |  | 31 | 0 | 0 | 1946–1947 | 126959 |
 | OTRR_Jeff_Regan_Singles (Jeff Regan, Investigator Singles) |  | 55 | 0 | 0 | 1948–1950 | 119481 |
 | OTRR_Mr_and_Mrs_North_Singles (Mr and Mrs North - Single Episodes) |  | 68 | 7 | 0 | 1943–1955 | 116816 |
+| OTRR_Counterspy_Singles (Counterspy - Single Episodes) |  | 67 | 1 | 0 | 1942–1953 | 107535 |
 | OTRR_Certified_Dragnet (Dragnet) |  | 0 | 0 | 0 |  | 104433 |
+| OTRR_Stand_By_For_Crime_Singles (Stand By for Crime - Single Episodes) |  | 0 | 0 | 26 |  | 102017 |
+| OTRR_Case_Dismissed_Singles (Case Dismissed - Single Episodes) |  | 12 | 0 | 0 | 1954–1954 | 95510 |
+| OTRR_Bold_Venture_Singles (Bold Venture - Single Episodes) |  | 57 | 0 | 0 |  | 93625 |
+| OTRR_Crime_and_Peter_Chambers_Singles (Crime and Peter Chambers - Single Episodes) |  | 21 | 0 | 0 | 1954–1954 | 88546 |
 | OTRR_Pat_Novak_Singles (Pat Novak, For Hire - Single Episodes) |  | 26 | 0 | 0 | 1946–1949 | 69027 |
 | OTRR_Certified_Danger_Dr_Danfield (Danger, Dr Danfield) |  | 0 | 0 | 0 |  | 63927 |
+| OTRR_In_The_Name_Of_The_Law_Singles (In the Name of the Law - Single Episodes) |  | 12 | 0 | 0 | 1936–1936 | 61993 |
 | OTRR_PMarlowe_Singles (OTRR Philip Marlowe Singles) |  | 112 | 0 | 0 | 1947–1951 | 60710 |
 | OTRR_Certified_21st_Precinct (21st Precinct) |  | 0 | 0 | 0 |  | 49500 |
 | OTRR_Certified_Boston_Blackie (Boston Blackie) |  | 0 | 0 | 0 |  | 48163 |
+| OTRR_Certified_Secrets_Of_Scotland_Yard (Secrets of Scotland Yard) |  | 0 | 0 | 0 |  | 44717 |
+| OTRR_Murder_By_Experts_Singles (Murder By Experts - Single Episodes) |  | 15 | 0 | 0 | 1949–1950 | 44013 |
+| OTRR_Big_Story_Singles (Big Story - Single Episodes) |  | 35 | 3 | 0 | 1947–1954 | 43992 |
 | OTRR_Danger_Dr_Danfield_Singles (Danger, Dr. Danfield - Single Episodes) |  | 26 | 0 | 0 | 1946–1947 | 39588 |
+| OTRR_Police_Reporter_Singles (Police Reporter - Single Episodes) |  | 0 | 26 | 0 |  | 35717 |
 | OTRR_Certified_Barrie_Craig (Barrie Craig, Confidential Investigator) |  | 0 | 0 | 0 |  | 32949 |
 | OTRR_Certified_Black_Museum (The Black Museum) |  | 0 | 0 | 0 |  | 32413 |
 | OTRR_Certified_New_Adventures_of_Nero_Wolfe (The New Adventures of Nero Wolfe) |  | 0 | 0 | 0 |  | 30701 |
+| OTRR_Certified_Philo_Vance (Philo Vance) |  | 0 | 0 | 0 |  | 28284 |
+| OTRR_Harey_Lime_Singles (Lives of Harry Lime - Single Episodes) |  | 52 | 0 | 0 | 1951–1952 | 25940 |
+| OTRR_Certified_Rogues_Gallery (Rogue's Gallery) |  | 0 | 0 | 0 |  | 23862 |
 | OTRR_Certified_Casey_Crime_Photographer (Casey, Crime Photographer) |  | 0 | 0 | 0 |  | 23277 |
 | OTRR_Certified_Candy_Manson (Candy Matson, YUkon 2-8209) |  | 0 | 0 | 0 |  | 20449 |
+| OTRR_Certified_Mr_Keen_Tracer_Of_Lost_Persons (Mr. Keen, Tracer of Lost Persons) |  | 0 | 0 | 0 |  | 20009 |
+| OTRR_Certified_Stand_By_For_Crime (Stand By for Crime) |  | 0 | 0 | 0 |  | 17802 |
 | OTRR_Certified_Rocky_Fortune (Rocky Fortune) |  | 0 | 0 | 0 |  | 17765 |
 | OTRR_Certified_Nick_Carter_Master_Detective (Nick Carter, Master Detective) |  | 0 | 0 | 0 |  | 15787 |
+| OTRR_Certified_Bold_Venture (Bold Venture) |  | 0 | 0 | 0 |  | 15629 |
+| OTRR_Certified_Cloak_and_Dagger (Cloak and Dagger) |  | 0 | 0 | 0 |  | 14910 |
 | OTRR_Certified_Calling_All_Cars (Calling All Cars) |  | 0 | 0 | 0 |  | 14773 |
 | OTRR_Certified_Frank_Race (The Adventures of Frank Race) |  | 0 | 0 | 0 |  | 13965 |
 | OTRR_Certified_Dangerous_Assignment (Dangerous Assignment) |  | 0 | 0 | 0 |  | 13895 |
 | OTRR_Certified_Mr_and_Mrs_North (Mr and Mrs North) |  | 0 | 0 | 0 |  | 13683 |
+| OTRR_Certified_Murder_By_Experts (Murder By Experts) |  | 0 | 0 | 0 |  | 13246 |
 | OTRR_Certified_The_Line_Up (The Line Up) |  | 0 | 0 | 0 |  | 13063 |
 | OTRR_Certified_Mr_District_Attorney (Mr. District Attorney) |  | 0 | 0 | 0 |  | 13047 |
+| OTRR_Certified_Crime_and_Peter_Chambers (Crime and Peter Chambers) |  | 0 | 0 | 0 |  | 12598 |
+| OTRR_Certified_Crime_Club (Crime Club) |  | 0 | 0 | 0 |  | 11491 |
+| OTRR_Certified_In_The_Name_Of_The_Law (In the Name of the Law) |  | 0 | 0 | 0 |  | 10775 |
 | OTRR_Certified_Pat_Novak_for_Hire_872 (Pat Novak for Hire) |  | 0 | 0 | 0 |  | 9880 |
+| OTRR_Certified_Big_Story (The Big Story) |  | 0 | 0 | 0 |  | 9584 |
+| OTRR_Mr_Malone_Singles (OTRR Mr Malone Singles) |  | 13 | 0 | 0 | 1947–1951 | 9389 |
+| OTRR_Certified_Case_Dismissed (Case Dismissed) |  | 0 | 0 | 0 |  | 9293 |
+| OTRR_Certified_This_Is_Your_FBI (This is Your FBI) |  | 0 | 0 | 0 |  | 8814 |
+| OTRR_Certified_Police_Reporter (Police Reporter) |  | 0 | 0 | 0 |  | 8144 |
 | OTRR_Certified_Man_Called_X (The Man Called X) |  | 0 | 0 | 0 |  | 7465 |
+| OTRR_Certified_Whitehall_1212 (Whitehall 1212) |  | 0 | 0 | 0 |  | 7405 |
+| OTRR_Casebook_Gregory_Hood_Singles (OTRR Casebook Gregory Hood Singles) |  | 17 | 2 | 0 | 1946–1950 | 7316 |
+| OTRR_Certified_Counterspy (Counterspy) |  | 0 | 0 | 0 |  | 7233 |
+| OTRR_Top_Secret_Singles (OTRR Top Secret Singles) |  | 18 | 1 | 0 | 1950–1950 | 5121 |
 | OTRR_Maintained_Jeff_Regan_Investigator (Jeff Regan, Investigator) |  | 0 | 0 | 0 |  | 4683 |
+| OTRR_Maintained_Amazing_Mr_Malone (The Amazing Mr Malone) |  | 0 | 0 | 0 |  | 2969 |
+| OTRR_Maintained_Top_Secret (Top Secret) |  | 0 | 0 | 0 |  | 2865 |
+| OTRR_Salute_to_the_Law_Singles (OTRR Salute To The Law Singles) |  | 0 | 13 | 0 | 1934–1940 | 2743 |
+| OTRR_Maintained_Salute_to_the_Law (Salute To The Law) |  | 0 | 0 | 0 |  | 1313 |
 
 Not found among the OTRR’s sets: The Fat Man, Johnny Madero, The Saint, Michael Shayne, Thin Man, Sherlock Holmes, Bulldog Drummond, Martin Kane, Gang Busters, Pete Kellys Blues, Ellery Queen, Night Beat, Mystery Is My Hobby, Big Town, Tales of Fatima, Hearthstone of the Death Squad, Results Incorporated, Crime Does Not Pay, Murder and Mr Malone, Hercule Poirot, Charlie Chan, Mr Moto
 
@@ -69,24 +111,36 @@ Not found among the OTRR’s sets: The Fat Man, Johnny Madero, The Saint, Michae
 | OTRR_Inner_Sanctum_Mysteries_Singles (Inner Sanctum Mysteries - Single Episodes) | 7 | 152 | 2 | 0 | 1941–1952 | 798361 |
 | OTRR_Weird_Circle_Singles (Weird Circle - Single Episodes) | 6 | 78 | 0 | 0 |  | 180873 |
 | OTRR_Mysterious_Traveler_Singles (Mysterious Traveler - Single Episodes) | 7 | 70 | 0 | 0 | 1944–1952 | 172444 |
+| OTRR_Theater_Five_Singles (Theater Five - Single Episodes) |  | 233 | 23 | 0 | 1964–1965 | 1185121 |
 | OTRR_Dark_Fantasy_Singles (Dark Fantasy - Single Episodes) |  | 26 | 1 | 0 | 1941–1942 | 530368 |
 | OTRR_Molle_Mystery_Theatre_Singles (Molle Mystery Theatre - Single Episodes) |  | 69 | 2 | 0 | 1943–1948 | 235901 |
 | OTRR_Mystery_House_Singles (Mystery House - Single Episodes) |  | 32 | 0 | 0 | 1945–1946 | 179262 |
 | OTRR_Sealed_Book_Singles (Sealed Book - Single Episodes) |  | 26 | 0 | 0 |  | 170471 |
+| OTRR_The_Devil_And_Mr_O_Singles (The Devil and Mr. O - Single Episodes) |  | 26 | 0 | 0 |  | 154232 |
+| OTRR_Chet_Chetters_Tales_from_the_Morgue_Singles (Chet Chetter's Tales from the Morgue - Single Epis) |  | 21 | 0 | 0 |  | 92678 |
+| OTRR_CBS_Radio_Workshop_Singles (CBS Radio Workshop - Single Episodes) |  | 86 | 0 | 0 | 1956–1957 | 86193 |
 | OTRR_Certified_Inner_Sanctum_Mysteries (Inner Sanctum Mysteries) |  | 0 | 0 | 0 |  | 72637 |
 | OTRR_Strange_Dr_Weird_Singles (The Strange Dr Weird - Single Episodes) |  | 0 | 29 | 0 | 1944–1945 | 63675 |
 | OTRR_Suspense_Singles_By_Year_1942 (Suspense - Single Episodes - 1942) |  | 15 | 0 | 0 | 1942–1942 | 62226 |
 | OTRR_Certified_Whistler (The Whistler) |  | 0 | 0 | 0 |  | 55628 |
+| OTRR_Certified_Theater_Five (Theater Five) |  | 0 | 0 | 0 |  | 55314 |
+| OTRR_Strange_As_It_Seems_Singles (Strange As It Seems - Single Episodes) |  | 1 | 61 | 0 | 1939–1939 | 48363 |
 | OTRR_Certified_Escape (Escape) |  | 0 | 0 | 0 |  | 41690 |
 | OTRR_Certified_Dark_Fantasy (Dark Fantasy) |  | 0 | 0 | 0 |  | 39684 |
 | OTRR_Murder_at_Midnight_Singles (Murder at Midnight - Single Episodes) |  | 12 | 0 | 0 |  | 30637 |
 | OTRR_Certified_Mysterious_Traveler (The Mysterious Traveler) |  | 0 | 0 | 0 |  | 20744 |
+| OTRR_Certified_Chet_Chetters_Tales_from_the_Morgue (Chet Chetter's Tales from the Morgue) |  | 0 | 0 | 0 |  | 18676 |
 | OTRR_Certified_Molle_Mystery_Theatre (Molle Mystery Theatre) |  | 0 | 0 | 0 |  | 18377 |
 | OTRR_Certified_Mystery_House (Mystery House) |  | 0 | 0 | 0 |  | 17926 |
 | OTRR_Certified_Weird_Circle (The Weird Circle) |  | 0 | 0 | 0 |  | 14494 |
+| OTRR_Certified_CBS_Radio_Workshop (CBS Radio Workshop) |  | 0 | 0 | 0 |  | 13986 |
 | OTRR_Certified_Sealed_Book (The Sealed Book) |  | 0 | 0 | 0 |  | 13933 |
+| OTRR_Obsession_Singles (Obsession - Single Episodes) |  | 30 | 0 | 0 |  | 13862 |
+| OTRR_Certified_The_Devil_And_Mr_O (The Devil and Mr O) |  | 0 | 0 | 0 |  | 13233 |
 | OTRR_Certified_Strange_Dr_Weird (The Strange Dr. Weird) |  | 0 | 0 | 0 |  | 12166 |
 | OTRR_Strange_Wills_Singles (Strange Wills - Single Episodes) |  | 28 | 0 | 0 | 1946–1946 | 11656 |
+| OTRR_Certified_Obsession (Obsession) |  | 0 | 0 | 0 |  | 10226 |
+| OTRR_Certified_Strange_As_It_Seems (Strange As It Seems) |  | 0 | 0 | 0 |  | 8221 |
 | OTRR_Certified_Murder_at_Midnight (Murder at Midnight) |  | 0 | 0 | 0 |  | 7300 |
 | OTRR_Certified_Strange_Wills (Strange Wills) |  | 0 | 0 | 0 |  | 4803 |
 
@@ -100,12 +154,18 @@ Not found among the OTRR’s sets: Lights Out, Quiet Please, Hermits Cave, Arch 
 | OTRR_Dimension_X_Singles (Dimension X - Single Episodes) | 12 | 50 | 0 | 0 | 1950–1951 | 1125455 |
 | OTRR_Space_Patrol_Singles (Space Patrol - Single Episodes) | 10 | 111 | 0 | 1 | 1952–1955 | 225491 |
 | OTRR_Planet_Man_Ver2_Singles (Planet Man - Single Episodes) | 12 | 0 | 76 | 0 |  | 148074 |
+| OTRR_Magic_Island_Singles (Magic Island - Single Episodes) |  | 0 | 130 | 0 |  | 290700 |
 | OTRR_Certified_X_Minus_One (X Minus One) |  | 0 | 0 | 0 |  | 78600 |
 | OTRR_Certified_Dimension_X (Dimension X) |  | 0 | 0 | 0 |  | 59316 |
 | OTRR_Certified_Planet_Man_Ver2 (Planet Man) |  | 0 | 0 | 0 |  | 16675 |
 | OTRR_Certifies_Space_Patrol (Space Patrol) |  | 0 | 0 | 0 |  | 15758 |
+| OTRR_Jump_Jump_Ice_Queen_Singles (Jump Jump and the Ice Queen - Single Episodes) |  | 0 | 25 | 0 | 1948–1948 | 12868 |
+| OTRR_Jonathan_Thomas_And_His_Christmas_On_The_Moon_Singles (Jonathan Thomas and His Christmas on the Moon - Si) |  | 0 | 25 | 0 | 1938–1938 | 12679 |
 | OTRR_2000_Plus_Singles (OTRR 2000 Plus Singles) |  | 5 | 0 | 0 | 1947–1951 | 10110 |
+| OTRR_Certified_Jonathan_Thomas_And_His_Christmas_On_The_Moon (Jonathan Thomas and His Christmas on the Moon) |  | 0 | 0 | 0 |  | 8334 |
+| OTRR_Certified_Jump_Jump_Ice_Queen (Jump Jump and the Ice Queen) |  | 0 | 0 | 0 |  | 4605 |
 | OTRR_Maintained_2000_Plus (2000 Plus) |  | 0 | 0 | 0 |  | 3465 |
+| OTRR_Maintained_Magic_Island (Magic Island) |  | 0 | 0 | 0 |  | 3444 |
 | OTRR_Maintained_Exploring_Tomorrow (Exploring Tomorrow) |  | 0 | 0 | 0 |  | 883 |
 
 Not found among the OTRR’s sets: Tales of Tomorrow, Beyond Tomorrow, Flash Gordon, Buck Rogers, Tom Corbett, Captain Video, Latitude Zero, Out of This World, Space Adventures of Super Noodle, Exploring the Unknown, Superman, Rocky Jordan, Destination Space
@@ -120,27 +180,41 @@ Not found among the OTRR’s sets: Tales of Tomorrow, Beyond Tomorrow, Flash Gor
 | OTRR_Tales_of_the_Texas_Rangers_Single (Tales of the Texas Rangers - Singles) | 8 | 91 | 0 | 0 | 1950–1952 | 155043 |
 | OTRR_Frontier_Town_Singles (Frontier Town - Single Episodes) | 6 | 47 | 0 | 0 |  | 124241 |
 | OTRR_Have_Gun_Singles (Have Gun, Will Travel - Single Episodes) | 9 | 103 | 3 | 0 | 1958–1960 | 13011 |
+| OTRR_Ranger_Bill_Singles (Ranger Bill - Single Episodes) |  | 220 | 1 | 0 | 1950–1962 | 994339 |
 | OTRR_Challenge_of_the_Yukon_Singles (Challenge of the Yukon - Single Episodes) |  | 434 | 187 | 2 | 1943–1955 | 620110 |
 | OTRR_LoneRanger_Singles (The Lone Ranger - Single Episodes) |  | 2205 | 10 | 0 | 1937–1956 | 400224 |
 | OTRR_Wild_Bill_Hickock_Singles (Wild Bill Hickok - Single Episodes) |  | 263 | 0 | 0 | 1951–1954 | 192518 |
+| OTRR_Blair_of_the_Mounties_Singles (Blair of the Mounties - Single Episodes) |  | 0 | 31 | 0 | 1938–1938 | 124857 |
 | OTRR_Luke_Slaughter_Of_Tombstone_Singles (Luke Slaughter of Tombstone - Single Episodes) |  | 16 | 0 | 0 | 1958–1958 | 120357 |
 | OTRR_Certified_Gunsmoke (Gunsmoke) |  | 0 | 0 | 0 |  | 104415 |
+| OTRR_Frontier_Fighters_Singles (Frontier Fighters - Single Episodes) |  | 0 | 39 | 0 |  | 69471 |
+| OTRR_Certified_Frontier_Fighters (Frontier Fighters) |  | 0 | 0 | 0 |  | 69218 |
 | OTRR_Certified_The_Six_Shooter (The Six Shooter) |  | 0 | 0 | 0 |  | 53470 |
 | OTRR_Hopalong_Singles (Hopalong Cassidy - Single Episodes) |  | 102 | 0 | 3 | 1941–1952 | 52105 |
+| OTRR_Certified_Tales_of_the_Diamond_K (Tales of the Diamond K) |  | 0 | 0 | 0 |  | 45819 |
+| OTRR_All_Star_Western_Theatre_Singles (All Star Western Theatre - Single Episodes) |  | 92 | 0 | 0 | 1946–1948 | 45596 |
 | OTRR_Melody_Ranch_Singles (Melody Ranch - Single Episodes) |  | 73 | 1 | 0 | 1940–1956 | 42397 |
 | OTRR_Roy_Rogers_Singles (The Roy Rogers Show - Single Episodes) |  | 94 | 2 | 0 | 1945–1955 | 41637 |
 | OTRR_Certified_Challenge_of_the_Yukon (Challenge of the Yukon) |  | 0 | 0 | 0 |  | 33800 |
 | OTRR_Certified_Hopalong_Cassidy (Hopalong Cassidy) |  | 0 | 0 | 0 |  | 33773 |
 | OTRR_Lightning_Jim_Singles (Lightning Jim - Single Episodes) |  | 40 | 0 | 0 |  | 32967 |
 | OTRR_Certfied_Lone_Ranger (The Lone Ranger) |  | 0 | 0 | 0 |  | 30813 |
+| OTRR_Romance_Ranchos_Singles (Romance of the Ranchos - Single Episodes) |  | 35 | 0 | 0 | 1941–1942 | 23435 |
+| OTRR_Tales_From_The_Diamond_K_Singles (Tales of the Diamond K - Single Episodes) |  | 0 | 38 | 0 |  | 22273 |
+| OTRR_Red_Horse_Ranch_Singles (Red Horse Ranch - Single Episodes) |  | 0 | 128 | 0 |  | 22238 |
 | OTRR_Certified_Fort_Laramie (Fort Laramie) |  | 0 | 0 | 0 |  | 21593 |
+| OTRR_Certified_Ranger_Bill (Ranger Bill) |  | 0 | 0 | 0 |  | 19015 |
 | OTRR_Certified_Luke_Slaughter_of_Tombstone (Luke Slaughter of Tombstone) |  | 0 | 0 | 0 |  | 16675 |
 | OTRR_Certified_Frontier_Town (Frontier Town) |  | 0 | 0 | 0 |  | 12441 |
 | OTRR_Certified_Roy_Rogers (The Roy Rogers Show) |  | 0 | 0 | 0 |  | 10100 |
 | OTRR_Certified_Lightning_Jim (Lightning Jim) |  | 0 | 0 | 0 |  | 9067 |
+| OTRR_Certified_All_Star_Western_Theater (All Star Western Theatre) |  | 0 | 0 | 0 |  | 8241 |
 | OTRR_Certified_Melody_Ranch (Melody Ranch) |  | 0 | 0 | 0 |  | 7876 |
 | OTRR_Certified_Wild_Bill_Hickok (Wild Bill Hickok) |  | 0 | 0 | 0 |  | 7570 |
+| OTRR_Certified_Blair_of_the_Mounties (Blair of the Mounties) |  | 0 | 0 | 0 |  | 7357 |
+| OTRR_Certified_Red_Horse_Ranch (Red Horse Ranch) |  | 0 | 0 | 0 |  | 6914 |
 | OTRR_Maintained_Tales_of_the_Texas_Rangers (OTRR_Maintained_Tales_of_the_Texas_Rangers) |  | 0 | 0 | 0 |  | 4405 |
+| OTRR_Certified_Romance_Ranchos (Romance of the Ranchos) |  | 0 | 0 | 0 |  | 4377 |
 | OTRR_Maintained_Have_Gun_Will_Travel (Have Gun Will Travel) |  | 0 | 0 | 0 |  | 2893 |
 | OTRR_Maintained_Frontier_Gentleman (Frontier Gentleman) |  | 0 | 0 | 0 |  | 2227 |
 
@@ -156,18 +230,48 @@ Not found among the OTRR’s sets: Cisco Kid, Dr Sixgun, Hashknife Hartley, Stra
 | OTRR_Abbott_Costello_Singles (Abbott and Costello - Single Episodes) | 7 | 163 | 2 | 2 | 1940–1949 | 57897 |
 | OTRR_Our_Miss_Brooks_Singles (OTRR Our Miss Brooks Singles) | 8 | 176 | 12 | 0 | 1948–1957 | 31594 |
 | OTRR_Father_Knows_Best_Singles (OTRR Father Knows Best Singles) | 7 | 150 | 0 | 0 | 1949–1954 | 26284 |
+| OTRR_An_Evening_With_Groucho_Singles (An Evening With Groucho - Single Episodes) |  | 0 | 0 | 0 |  | 272586 |
+| OTRR_Damon_Runyon_Singles (The Damon Runyon Theatre - Single Episodes) |  | 52 | 0 | 0 |  | 190261 |
 | OTRR_Halls_Of_Ivy_Singles (The Halls of Ivy - Single Episodes) |  | 88 | 1 | 0 | 1949–1952 | 168116 |
+| OTRR_Bright_Star_Singles (Bright Star - Single Episodes) |  | 31 | 0 | 0 |  | 118477 |
+| OTRR_Mel_Blanc_Singles (The Mel Blanc Show - Single Episodes) |  | 42 | 0 | 0 | 1946–1947 | 110984 |
+| OTRR_Victor_Borge_Collection_Singles (Victor Borge Collection - Single Episodes) |  | 7 | 7 | 1 | 1942–1953 | 72220 |
 | OTRR_Jack_Benny_Singles_1946-1947 (Jack Benny - Single Episodes - 1946-1947) |  | 36 | 0 | 0 | 1946–1947 | 69540 |
+| OTRR_Jack_Benny_Singles_1947-1948 (Jack Benny - Single Episodes - 1947-1948) |  | 39 | 0 | 0 | 1947–1948 | 53013 |
+| OTRR_Harold_Peary_Show_Singles (The Harold Peary Show - Single Episodes) |  | 38 | 0 | 0 | 1950–1951 | 49439 |
+| OTRR_Jack_Benny_Singles_1953-1954 (Jack Benny - Single Episodes - 1953-1954) |  | 39 | 0 | 0 | 1953–1954 | 48351 |
+| OTRR_Jack_Benny_Singles_1950-1951 (Jack Benny - Single Episodes - 1950-1951) |  | 38 | 0 | 0 | 1950–1951 | 47807 |
+| OTRR_Old_Gold_Comedy_Theater_Singles (Old Gold Comedy Theater - Single Episodes) |  | 30 | 0 | 0 | 1944–1945 | 45179 |
+| OTRR_Jack_Benny_Singles_1952-1953 (Jack Benny - Single Episodes - 1952-1953) |  | 39 | 0 | 0 | 1952–1953 | 45107 |
+| OTRR_Jack_Benny_Singles_1948-1949 (Jack Benny - Single Episodes - 1948-1949) |  | 35 | 0 | 0 | 1948–1949 | 44942 |
+| OTRR_Jack_Benny_Singles_1945-1946 (Jack Benny - Single Episodes - 1945-1946) |  | 36 | 0 | 0 | 1945–1946 | 44278 |
+| OTRR_Jack_Benny_Singles_1951-1952 (Jack Benny - Single Episodes - 1951-1952) |  | 33 | 0 | 0 | 1951–1952 | 43777 |
+| OTRR_Jack_Benny_Singles_1954-1955 (Jack Benny - Single Episodes - 1954-1955) |  | 34 | 0 | 0 | 1954–1955 | 43747 |
 | OTRR_Afloat_With_Henry_Morgan_Singles (Afloat with Henry Morgan - Single Episodes) |  | 0 | 52 | 0 |  | 30949 |
+| OTRR_Certified_An_Evening_with_Groucho (An Evening with Groucho) |  | 0 | 0 | 0 |  | 18660 |
+| OTRR_Certified_Victor_Borge_Collection (Victor Borge Collection) |  | 0 | 0 | 0 |  | 18539 |
 | OTRR_Certified_The_Great_Gildersleeve (The Great Gildersleeve) |  | 0 | 0 | 0 |  | 18343 |
+| OTRR_Certified_Mel_Blanc (The Mel Blanc Show) |  | 0 | 0 | 0 |  | 14796 |
 | OTRR_Certified_Halls_of_Ivy (The Halls of Ivy) |  | 0 | 0 | 0 |  | 14597 |
 | OTRR_Duffys_Tavern_Singles (OTRR Duffy's Tavern Singles) |  | 89 | 1 | 0 | 1942–1951 | 14145 |
+| OTRR_Certified_Damon_Runyon (The Damon Runyon Theatre) |  | 0 | 0 | 0 |  | 11443 |
+| OTRR_Certified_Old_Gold_Comedy_Theater (Old Gold Comedy Theater) |  | 0 | 0 | 0 |  | 11231 |
 | OTRR_My_Friend_Irma_Singles (OTRR My Friend Irma Singles) |  | 89 | 1 | 0 | 1946–1954 | 10873 |
+| OTRR_Certified_Bright_Star (Bright Star) |  | 0 | 0 | 0 |  | 10495 |
 | OTRR_Life_with_Luigi_Singles (OTRR Life with Luigi Singles) |  | 162 | 0 | 2 | 1948–1953 | 10370 |
+| OTRR_Day_in_the_Life_of_Dennis_Day_Singles (OTRR Day In The Life Of Dennis Day Singles) |  | 56 | 1 | 0 | 1946–1950 | 8258 |
+| OTRR_Certified_Harold_Peary_Show (The Harold Peary Show) |  | 0 | 0 | 0 |  | 7544 |
+| OTRR_My_Son_Jeep_Singles (My Son Jeep - Single Episodes) |  | 10 | 0 | 0 | 1953–1953 | 6691 |
+| OTRR_Danny_Kaye_Singles (The Danny Kaye Show Singles) |  | 22 | 1 | 0 | 1945–1946 | 5897 |
 | OTRR_Maintained_Our_Miss_Brooks (Our Miss Brooks) |  | 0 | 0 | 0 |  | 5111 |
+| OTRR_Joan_Davis_Singles (OTRR Joan Davis Singles) |  | 38 | 1 | 0 | 1943–1950 | 4204 |
 | OTRR_Maintained_My_Friend_Irma (My Friend Irma) |  | 0 | 0 | 0 |  | 3773 |
-| otrr_maintained_duffys_tavern (OTRR_Maintained_Duffy's_Tavern) |  | 0 | 0 | 0 |  | 2770 |
+| OTRR_Certified_My_Son_Jeep (My Son Jeep) |  | 0 | 0 | 0 |  | 3602 |
+| OTRR_Maintained_Danny_Kaye_Show (Danny Kaye Show) |  | 0 | 0 | 0 |  | 3191 |
+| otrr_maintained_duffys_tavern (OTRR_Maintained_Duffy's_Tavern) |  | 0 | 0 | 0 |  | 2781 |
 | OTRR_Maintained_Father_Knows_Best (OTRR_Maintained_Father_Knows_Best) |  | 0 | 0 | 0 |  | 2620 |
+| OTRR_Maintained_Day_in_the_Life_of_Dennis_Day (A Day In The Life Of Dennis Day) |  | 0 | 0 | 0 |  | 1767 |
+| OTRR_Maintained_Joan_Davis_Show (The Joan Davis Show) |  | 0 | 0 | 0 |  | 1530 |
 
 Not found among the OTRR’s sets: Fibber McGee, Life of Riley, Burns and Allen, Bickersons, My Favorite Husband, Vic and Sade, Aldrich Family, Fred Allen, Bob Hope, Lum and Abner, Couple Next Door, December Bride, Meet Corliss Archer, A Date with Judy, Ozzie and Harriet, Red Skelton, Bob and Ray, The Goldbergs, Baby Snooks, Easy Aces, My Little Margie, Junior Miss, Amos n Andy, Beulah, Edgar Bergen, Charlie McCarthy, Martin and Lewis, Eddie Cantor, Milton Berle, Archie Andrews, Blondie, The Penny Singleton Show, Mr and Mrs Blandings, Granby's Green Acres, Honest Harold, Sad Sack, Cass Daley
 
@@ -178,7 +282,7 @@ Not found among the OTRR’s sets: Fibber McGee, Life of Riley, Burns and Allen,
 - OTRR_Dragnet_Singles | Dragnet - Single Episodes | 2875425 dl | 6.4 GB
 - OTRR_Richard_Diamond_Private_Detective_Singles | Richard Diamond, Private Detective - Single Episodes | 2551073 dl | 4.4 GB
 - OTRR_Suspense_Singles | Suspense - Single Episodes | 2463341 dl | 34.6 GB
-- OTRR_Philip_Marlowe_Singles | Adventures of Philip Marlowe - Single Episodes | 2313261 dl | 1.8 GB
+- OTRR_Philip_Marlowe_Singles | Adventures of Philip Marlowe - Single Episodes | 2308499 dl | 1.8 GB
 - OTRR_X_Minus_One_Singles | X Minus One - Single Episodes | 1629452 dl | 3.2 GB
 - OTRR_Whistler_Singles | The Whistler - Single Episodes | 1497281 dl | 12.1 GB
 - OTRR_YoursTrulyJohnnyDollar_Singles_Bob_Bailey_2 | Yours Truly, Johnny Dollar - Single Episodes - Bob Bailey 30 Minute Episodes | 1258645 dl | 3.9 GB
@@ -659,7 +763,7 @@ Not found among the OTRR’s sets: Fibber McGee, Life of Riley, Burns and Allen,
 - OTRR_Maintained_Have_Gun_Will_Travel | Have Gun Will Travel | 2893 dl | 4.8 GB
 - OTRR_Maintained_Top_Secret | Top Secret | 2865 dl | 0.4 GB
 - OTRR_Maintained_Anderson_Family | The Anderson Family | 2847 dl | 1.0 GB
-- otrr_maintained_duffys_tavern | OTRR_Maintained_Duffy's_Tavern | 2770 dl | 6.7 GB
+- otrr_maintained_duffys_tavern | OTRR_Maintained_Duffy's_Tavern | 2781 dl | 6.7 GB
 - OTRR_Salute_to_the_Law_Singles | OTRR Salute To The Law Singles | 2743 dl | 0.1 GB
 - OTRR_Maintained_Father_Knows_Best | OTRR_Maintained_Father_Knows_Best | 2620 dl | 4.5 GB
 - OTRR_Maintained_Voyage_of_the_Scarlet_Queen | The Voyage of the Scarlet Queen | 2414 dl | 2.0 GB
