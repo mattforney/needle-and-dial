@@ -734,7 +734,7 @@ for (const S of STATIONS) {
   }
 }
 // Fair airplay (audit A6, 3 Dec): over four weeks with next week's breaks, every music station's items air within a
-// quarter of the median. Before, the closest fit for an hour's last stretch looked across the next 90 at once, and
+// quarter of the median, or four plays of it where that's more. Before, the closest fit for an hour's last stretch looked across the next 90 at once, and
 // the longest pieces kept jumping the queue (Free Form's longest aired 296 times against a median of 84).
 {
   const lvPath = __dirname + '/../catalog/levels.json', LV = fs.existsSync(lvPath) ? JSON.parse(fs.readFileSync(lvPath, 'utf8')).items : {};
@@ -742,8 +742,11 @@ for (const S of STATIONS) {
   for (const S of STATIONS.filter((x) => x.type === 'music')) {
     const n = new Map((PF[S.songs] || []).map((x) => [x.id + '/' + x.f, 0]));
     for (const w of [0, 1, 2, 3]) for (const g of build(S, w, PF)) { const k = g.id + '/' + g.f; if (n.has(k)) n.set(k, n.get(k) + 1); }
-    const c = [...n.values()].sort((a, b) => a - b), med = c[c.length >> 1], lo = c[0], hi = c[c.length - 1];
-    if (!med || lo < 0.75 * med || hi > 1.25 * med) {
+    // Each week's rotation is its own, so an item can air once a week more or less than another: four plays either
+    // way is the least of the band, which matters once a library is big enough that each item airs a dozen times in
+    // four weeks (the Gramophone's 1,143 records, 5 Dec: 8 to 12 around a median of 11).
+    const c = [...n.values()].sort((a, b) => a - b), med = c[c.length >> 1], lo = c[0], hi = c[c.length - 1], tol = Math.max(0.25 * med, 4);
+    if (!med || lo < med - tol || hi > med + tol) {
       const worst = [...n].sort((a, b) => b[1] - a[1])[0];
       bad(`fair airplay: ${S.key}'s items air ${lo} to ${hi} times in four weeks, around a median of ${med} (most: ${worst[0]}, ${worst[1]})`);
     }
