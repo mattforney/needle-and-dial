@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The slur screens fail closed (audit S3, 2 Dec 2026): with their private term list missing, 6925's
-research/numbers/curate.py and the Jukebox's research/jukebox/catalog.py stop with an error that names --no-screen,
-before they write anything, and so does tools/screen.py, the check of every screened catalog, which also flags what a
+research/numbers/curate.py, the Jukebox's research/jukebox/catalog.py and the library build (research/library/build.py,
+5 Dec) stop with an error that names --no-screen, before they write anything, and so does tools/screen.py, the check of every screened catalog, which also flags what a
 list names without printing the word, and warns when the Jukebox's and the Gramophone's shared list differ. The troupe
 rule is the same in the Jukebox's builder and in the check. (The lists stay outside the repository, so this runs
 without them.)
@@ -12,10 +12,11 @@ import json, os, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 fails = []
-for script, env, outs in [('research/numbers/curate.py', 'ND_SCREEN', ['catalog/numbers.json', 'research/numbers/curate.md', 'research/numbers/held.json']),
-                          ('research/jukebox/catalog.py', 'ND_JUKEBOX_SCREEN', ['catalog/jukebox.json', 'research/jukebox/held.json'])]:
+for script, args, env, outs in [('research/numbers/curate.py', [], 'ND_SCREEN', ['catalog/numbers.json', 'research/numbers/curate.md', 'research/numbers/held.json']),
+                                ('research/jukebox/catalog.py', [], 'ND_JUKEBOX_SCREEN', ['catalog/jukebox.json', 'research/jukebox/held.json']),
+                                ('research/library/build.py', ['christmas'], 'ND_LIBRARY_SCREEN', ['research/christmas/added.json', 'catalog/holiday.json', 'research/library/held.json'])]:
     before = {f: os.stat(os.path.join(ROOT, f)).st_mtime_ns for f in outs}
-    r = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True,
+    r = subprocess.run([sys.executable, script, *args], cwd=ROOT, capture_output=True, text=True,
                        env={**os.environ, env: os.path.join(ROOT, 'no-such-dir', 'terms.txt')}, timeout=600)
     if r.returncode == 0:
         fails.append(f'{script} ran without its screen list')
