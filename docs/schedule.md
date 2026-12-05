@@ -13,6 +13,11 @@ station's full playlist on request.
 - Eastern time from 7 December 2026 (audit C4). The two weeks before started at 00:00 Central, and the second of them
   ran 167 hours, to 11 PM Sunday Central: the same schedule as drafted, its last hour cut.
 - Every week starts on the hour, so every hour opens with the legal ID at :00, whatever the week's length.
+- Rocket's two Christmas countdown serials (Matt's call, 5 Dec 2026) play a chapter a day, each on the month and day it
+  first aired, the last on Christmas Eve: Jump Jump and the Ice Queen at 4 PM Eastern (weekdays from 22 Nov 1948) and
+  Jonathan Thomas and His Christmas on the Moon at 5 PM (every day from 29 Nov 1938), right after the legal ID
+  (`cdTargets` in `src/engine.js`; `c` in `catalog/holiday.json`). They joined on 5 Dec, so this year they start on
+  7 Dec and play two chapters a day until they have caught up, Jonathan Thomas on the 14th and Jump Jump on the 15th.
 - Holiday programs keep to Eastern days and hours: A Christmas Carol from 6 PM on Christmas Eve, the New Year's Eve
   concert's midnight track at midnight. Apollo 8's tape airs at 7:11 PM on 24 December, the moment it began in 1968
   (6:11 PM in Houston).

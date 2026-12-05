@@ -666,6 +666,7 @@ function described(S, seg) {
       if (S.key === 'nocturne') return { kick: seg.of > 1 ? 'Movement ' + seg.n + ' of ' + seg.of : 'Now playing', title: seg.w + (seg.t ? ' — ' + seg.t : ''), line: seg.a + ' · ' + seg.x };
       if (S.key === 'storytime') return { kick: 'Story', title: seg.t, line: 'by ' + seg.a + ' · read by a LibriVox volunteer' };
       if (S.key === 'numbers') return { kick: seg.g === 'u' ? 'Offshore radio, the 1960s' : seg.g === 's' ? 'Pirate radio · a studio tape' : seg.g === 'o' ? 'Pirate radio · the station’s own recording' : 'Pirate radio · heard off the air', title: seg.t, line: seg.x || '' };
+      if (seg.cd) return { kick: seg.a + ' · chapter ' + seg.n + ' of ' + seg.of, title: seg.t, line: 'First aired ' + fmtDate(seg.y) }; // a countdown serial's
       return { kick: seg.a, title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' };
     case 'ad': return { kick: 'A word from our sponsor', title: seg.t, line: 'Vintage radio commercial' };
     case 'poem': return { kick: 'Poetry interlude', title: seg.t, line: 'by ' + seg.a };

@@ -195,6 +195,13 @@ try:
     check([e[0] for e in hc['gramophone']['e']] == ['a', 'b'] and [e[0] for e in hc['holiday']['gramophone']['e']] == ['a', 'b'],
           "head_catalog: the Gramophone and its holiday records without 1926's in a 2026 week")
     check([e[0] for e in ndlib.head_catalog(ndlib.date_week('2027-01-04'))['gramophone']['e']] == ['a', 'b', 'c'], "head_catalog: 1926's in the week of 4 Jan 2027")
+    # Countdown serials (5 Dec): a week before the holiday's days that one of them plays in carries it alone.
+    hol = {'from': '2026-12-14', 'to': '2027-01-01', 'gramophone': {'e': lib['e']}, 'rocket': {'s': [], 'c': [{'i': 'cd', 'n': 'CD', 'at': '16:00', 'from': '2026-12-07', 'e': ['x.mp3|900|X|1948-11-22']}]}}
+    (ndlib.ROOT / 'catalog' / 'holiday.json').write_text(json.dumps(hol))
+    early, held_week, before = (ndlib.head_catalog(ndlib.date_week(d)).get('holiday') for d in ('2026-12-07', '2026-12-14', '2026-11-30'))
+    check(early is not None and set(early) == {'from', 'to', 'rocket'} and early['rocket'] == {'c': hol['rocket']['c']}, 'head_catalog: the week of 7 Dec carries the countdown serial alone')
+    check(held_week is not None and 'gramophone' in held_week and 'c' in held_week['rocket'], "head_catalog: the holiday's first week carries it all, the countdown with it")
+    check(before is None, 'head_catalog: a week before any of it carries none')
 finally:
     ndlib.ROOT = real
 

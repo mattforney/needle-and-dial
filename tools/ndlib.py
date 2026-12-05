@@ -57,19 +57,28 @@ def head_catalog(week=None, left_off=True):
                 out[key] = otr_crate(out[key], k, left.get(key))
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
+    elif 'holiday' in out and not holiday_in(out['holiday'], k, countdown=False):
+        out['holiday'] = countdown_only(out['holiday'])  # a week before the holiday's days: its countdown serials alone
     if 'holiday' in out and 'gramophone' in out['holiday']:
         out['holiday'] = dict(out['holiday'], gramophone=gramophone_crate(out['holiday']['gramophone'], k))
     if 'numbers' in out:
         lib = out['numbers']
         out['numbers'] = numbers_crate(lib, k)
-        if 'holiday' in out and lib.get('h') and out['numbers']['p']:
+        if 'holiday' in out and holiday_in(out['holiday'], k, countdown=False) and lib.get('h') and out['numbers']['p']:
             out['numbers']['h'] = lib['h']  # its Christmas and New Year's shows, with the other stations' holiday programs
     return out
 
 
-def holiday_in(h, k):
-    """Whether schedule week k meets the holiday's days (catalog/holiday.json: from, to)."""
-    return week_date(k) <= h['to'] and week_date(k + 1) > h['from']
+def holiday_in(h, k, countdown=True):
+    """Whether schedule week k meets the holiday's days (catalog/holiday.json: from, to), or, unless countdown=False,
+    a countdown serial's, from its own first day (a station's c)."""
+    start = min([h['from']] + ([c['from'] for v in h.values() if isinstance(v, dict) for c in v.get('c', [])] if countdown else []))
+    return week_date(k) <= h['to'] and week_date(k + 1) > start
+
+
+def countdown_only(h):
+    """The holiday catalog of a week its countdown serials play in before the holiday's days: those alone."""
+    return {k: v for k, v in h.items() if not isinstance(v, dict)} | {k: {'c': v['c']} for k, v in h.items() if isinstance(v, dict) and v.get('c')}
 
 
 def jukebox_crate(lib, k):

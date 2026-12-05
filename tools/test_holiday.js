@@ -11,6 +11,8 @@
 //     soft legal ID over it (the band's countdown), the hour's ID in the break after it
 //   - KAPO: Apollo 8's Christmas Eve tape at 7:11 PM Eastern on the 24th (6:11 PM Central, when it began in 1968),
 //     the missions resuming where they stopped
+//   - Rocket: its two Christmas countdown serials (Matt's call, 5 Dec), a chapter a day at their hours, each on the
+//     month and day it first aired, two a day while they catch up from 7 Dec, the last on Christmas Eve
 //   - every station's weeks whole: segments end to end from Monday 00:00 Eastern to the next
 // The days and hours are Eastern time, the schedule's from 7 Dec 2026 (audit C4).
 //     node tools/test_holiday.js
@@ -19,7 +21,7 @@ const ROOT = path.join(__dirname, '..');
 if (!fs.existsSync(path.join(ROOT, 'catalog', 'holiday.json'))) { console.log('no catalog/holiday.json: nothing to check'); process.exit(0); }
 
 const api = require(path.join(ROOT, 'src', 'engine.js')); // the page's schedule engine (audit M2)
-const W = [3, 4, 5, 6]; // the weeks of 14, 21 and 28 Dec 2026, and of 4 Jan 2027
+const W = [2, 3, 4, 5, 6]; // the weeks of 7, 14, 21 and 28 Dec 2026 (the countdown serials' from the 7th), and of 4 Jan 2027
 const raw = JSON.parse(execFileSync('python3', ['-c', `
 import json, sys
 sys.path.insert(0, 'tools')
@@ -105,6 +107,29 @@ const eve = carol.filter((g) => day(g.at) === '2026-12-24');
 if (eve.length !== 5 || eve.some((g, i) => g.n !== i + 1) || !(clock(eve[0].at) >= '18:00:00' && clock(eve[0].at) <= '18:00:30')) bad(`WPGE: A Christmas Carol on Christmas Eve: ${eve.map((g) => clock(g.at) + ' ' + g.n).join(', ')}`);
 if (carol.length !== eve.length) bad(`WPGE: A Christmas Carol's parts on other days: ${carol.filter((g) => day(g.at) !== '2026-12-24').length}`);
 ok(`WPGE: A Christmas Carol, its five parts in order from ${eve[0] ? clock(eve[0].at) : '?'} on Christmas Eve`);
+
+// Rocket: its Christmas countdown serials, each chapter once and in order, never before the month and day it first
+// aired, at most CD_PER_DAY a day, the day's first on its hour right after the legal ID, the last on Christmas Eve.
+const rocket = all(S('rocket'));
+for (const c of (H.rocket && H.rocket.c) || []) {
+  const got = rocket.filter((g) => g.cd && g.id === c.i), byDay = {}, why = [];
+  got.forEach((g, i) => {
+    const d = day(g.at), first = '2026' + g.y.slice(4);
+    if (g.n !== i + 1) why.push(`chapter ${g.n} ${i + 1}th`);
+    if (d < first) why.push(`chapter ${g.n} on ${d}, before ${first}`);
+    if (d < c.from) why.push(`chapter ${g.n} on ${d}, before the serial's first day ${c.from}`);
+    (byDay[d] = byDay[d] || []).push(g);
+  });
+  for (const [d, gs] of Object.entries(byDay)) {
+    if (gs.length > api.CD_PER_DAY) why.push(`${gs.length} chapters on ${d}`);
+    const i = rocket.indexOf(gs[0]), prev = rocket[i - 1];
+    if (!(clock(gs[0].at) >= c.at + ':00' && clock(gs[0].at) <= c.at + ':30') || !prev || prev.k !== 'id') why.push(`${d}: chapter ${gs[0].n} at ${clock(gs[0].at)} after ${prev ? prev.k : 'nothing'}`);
+  }
+  if (got.length !== c.e.length) why.push(`${got.length} of ${c.e.length} chapters played`);
+  if (!got.length || day(got[got.length - 1].at) !== '2026-12-24') why.push(`the last chapter on ${got.length ? day(got[got.length - 1].at) : 'no day'}`);
+  if (why.length) bad(`${S('rocket').call} ${c.n}: ${why.slice(0, 4).join('; ')}`);
+  ok(`${S('rocket').call}: ${c.n}, ${c.e.length} chapters from ${c.from} at ${c.at}, in order, the last on Christmas Eve`);
+}
 
 // The Taper's Section: New Year's Eve, the track with midnight in it starting in the two minutes before.
 const show = H.tapers.s, ktpa = all(S('tapers'));
