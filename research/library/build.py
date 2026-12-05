@@ -269,6 +269,7 @@ def episode_title(raw, fname, series):
         t = re.sub(r'^(19[2-6]\d)\s+(?=[A-Za-z])', '', t)  # a year before the title ("1950 The Robot Killer")
         # an episode's number or a track's before it ("Ep0001-Convict", "#366 Road to Glory", "(349) - The Heat Pump",
         # "(xxx) The Mechanical Mole", "444 - Five Million Dollars Deep", "05 Vacation on Venus"; not "22 Rifle")
+        t = re.sub(r'^(?:19)?\d\dx{2,4}\b[\s\-.:_,]*', '', t.strip(), flags=re.I)  # a year and no month or day ("46xxxx (003) Trigger Man")
         t = re.sub(r'^(?:ep\s*\d+\W*|#\s*\d+\s*|\((?:\d+|x+)\)\W*|\d{3}\s*-\s*|0\d\s+(?=[A-Z][a-z]))', '', t.strip(), flags=re.I)
         # and after it: a run's place ("Ep01of12-1939-04"), a note on the sound
         t = re.sub(r'\s*ep\d+of\d+.*$|\s*\((?:poor|bad|low)[^)]*\)', '', t, flags=re.I)
