@@ -118,8 +118,13 @@ NOT_THE_SERIES = {('OTRR_2000_Plus_Singles', 'subtest/Phil Harris 47-01-19 (017)
 
 
 def more():
-    """more.json's series, as {station: {series: [Archive item, ...]}}."""
-    return {k: v for k, v in json.load(open(MORE, encoding='utf-8')).items() if k != 'note'}
+    """more.json's series, as {station: {series: {'items': [Archive item, ...], and 'block', 'minutes', 'numbered',
+    'same', 'skip' where it has them}}}."""
+    raw = {k: v for k, v in json.load(open(MORE, encoding='utf-8')).items() if k != 'note'}
+    return {k: {n: (c if isinstance(c, dict) else {'items': c}) for n, c in v.items()} for k, v in raw.items()}
+
+
+UUID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
 
 
 def otr_data():
@@ -129,12 +134,21 @@ def otr_data():
     sets = dict(load('otr')['sets'])
     if os.path.exists(os.path.join(HERE, 'otrsets.json.gz')):
         sets.update(load('otrsets')['sets'])
-    sf = load('rocketsf')['items'] if os.path.exists(os.path.join(HERE, 'rocketsf.json.gz')) else {}
+    found = {}
+    for part in ('rocketsf', 'rocketfact'):
+        if os.path.exists(os.path.join(HERE, part + '.json.gz')):
+            found.update(load(part)['items'])
     for station, series in more().items():
-        for ids in series.values():
-            for i in ids:
-                if i in sf and 'episodes' in sf[i]:
-                    sets[i] = {'title': sf[i]['title'], 'stations': [station], 'episodes': sf[i]['episodes']}
+        for c in series.values():
+            for i in c['items']:
+                x = found.get(i) or {}
+                eps = x.get('episodes') or []
+                # A radio index's upload (an item a broadcast, named by a UUID): its files are named by hashes and their
+                # tags sometimes another show's, so its catalogers' title, with the date, is the episode's.
+                if UUID.match(i) and eps:
+                    eps = [[f, secs, x['title'], date_in(x['title']) or d] for f, secs, _t, d in eps]
+                if eps:
+                    sets[i] = {'title': x['title'], 'stations': [station], 'episodes': eps}
     return sets
 
 
@@ -190,7 +204,7 @@ def series_names():
     """Each set's name: the station catalogs' own, then the doc's (NAMES) and more.json's; series_name() falls back on
     the set's."""
     names = dict(NAMES)
-    names.update({i: n for series in more().values() for n, ids in series.items() for i in ids})
+    names.update({i: n for series in more().values() for n, c in series.items() for i in c['items']})
     for key in STATIONS:
         names.update({s['i']: s['n'] for s in read('catalog', key + '.json')['s']})
     return names
@@ -221,8 +235,13 @@ def episode_title(raw, fname, series):
     """An episode's title, from the survey's (raw) or, where that's empty, the series' name or still dated, its file's:
     without the series, air date and number the file names lead with, notes in brackets that carry a date ("Repeat of
     50-11-22"), what follows "aka", or the services' tags."""
+    words = r'\W*'.join(re.findall(r'[A-Za-z0-9]+', series))
+
     def tidy(t):
         t = re.sub(r'\.mp3$', '', t, flags=re.I).replace('_', ' ')
+        if words:  # the series' name before the title, with a date not known ("Exploring Tomorrow.19xx.xx.xx The Liar")
+            u = re.sub(rf'^{words}(?:x{{4,}}|[\s\-.:_,]+)(?:19xx\W?xx\W?xx|x{{4,}}|xx-xx-xx)?[\s\-.:_,]*', '', t, flags=re.I)
+            t = u if u.strip() else t
         t = re.sub(r'\s*[\(\[][^\)\]]*\d\d-\d\d-\d\d[^\)\]]*[\)\]]', '', t)  # a note with a date in it
         t = re.sub(r'\s+', ' ', t)
         m = DATE.search(t)
@@ -237,17 +256,22 @@ def episode_title(raw, fname, series):
             # - Drop Dead [510723]", "Here's to Veterans xx-xx-xx (0045) Dennis Day")
             before = re.sub(r'^[A-Z]{2,5}\s*-\s*(\[[^\]]*\]\s*-\s*)?', '', t[:m.start()]).strip(' -_[]')
             t = after if after and compact(after) not in compact(series) else before or after
+        # a date in the American order after the title ("Requiem 04-05-1950"), a repeat's note ("epRepeat of no9"), before
+        # clean takes a name and a date for a file's note
+        t = re.sub(r'\s*\b\d{1,2}-\d{1,2}-(?:19)?\d\d\s*$|\bep\s*repeat\s*(?:of\s*)?no\.?\s*\d+\b', '', t, flags=re.I).strip()
         t = clean(t)  # curate.py's: Suspense's file notes and the like
-        t = re.sub(r'\s+(aka|a\.k\.a\.)\s.*$', '', t, flags=re.I)
-        t = re.sub(r'\s*\((AFRS|AFRTS)[^)]*\)|\s+(AFRS|AFRTS)\b.*$', '', t)
+        t = re.sub(r'\s*[\s(](aka|a\.k\.a\.)\s.*$', '', t, flags=re.I)
+        t = re.sub(r'\s*\((AFRS|AFRTS)[^)]*\)?|\s+(AFRS|AFRTS)\b.*$', '', t)
         t = re.sub(r'^TCOT\b', 'The Case of the', t)
-        words = r'\W*'.join(re.findall(r'[A-Za-z0-9]+', series))
-        if words:  # the series' name glued to a date not known ("2000PlusxxxxxxAVeteranComesHome")
-            t = re.sub(rf'^{words}x{{4,}}', '', t, flags=re.I)
         if ' ' not in t and re.search(r'[a-z][A-Z]', t):
             t = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', t)  # "TheGreenHillsOfEarth"
             t = re.sub(r'^(A|An)(?=[A-Z][a-z])', r'\1 ', t)  # "AVeteran"
         t = re.sub(r'^(19[2-6]\d)\s+(?=[A-Za-z])', '', t)  # a year before the title ("1950 The Robot Killer")
+        # an episode's number or a track's before it ("Ep0001-Convict", "#366 Road to Glory", "(349) - The Heat Pump",
+        # "(xxx) The Mechanical Mole", "444 - Five Million Dollars Deep", "05 Vacation on Venus")
+        t = re.sub(r'^(?:ep\s*\d+\W*|#\s*\d+\s*|\((?:\d+|x+)\)\W*|\d{3}\s*-\s*|\d{1,3}\s+(?=[A-Z][a-z]))', '', t.strip(), flags=re.I)
+        # and after it: a run's place ("Ep01of12-1939-04"), a note on the sound
+        t = re.sub(r'\s*ep\d+of\d+.*$|\s*\((?:poor|bad|low)[^)]*\)', '', t, flags=re.I)
         t = re.sub(r'^(.+?),\s*(the|a|an)$', lambda m: m.group(2).capitalize() + ' ' + m.group(1), t.strip(), flags=re.I)  # "Insect, the"
         return re.sub(r'\s+', ' ', t).strip(' -_')
     for t in (tidy(raw), tidy(fname)):
@@ -790,11 +814,15 @@ def holiday_title(title):
     return bool(kind_of(title, '') or OTHER_HOLIDAYS.search(title))
 
 
-def otr_eligible(fname, secs, title, date, serial):
+def otr_eligible(fname, secs, title, date, serial, minutes=None):
     """Why an episode stays off the rotation, or None: shorter than 12 minutes (a fragment, or half of an episode
-    split in two files) or longer than 65; an audition or a rehearsal; Christmas, New Year's or another holiday by its
-    title, or broadcast from 20 to 31 December (kept for the season, as the doc said)."""
-    if not ((600 <= secs <= 800) if serial else (12 * 60 <= secs <= 65 * 60)):
+    split in two files) or longer than 65, or outside a series' own lengths (minutes, more.json); an audition or a
+    rehearsal; Christmas, New Year's or another holiday by its title, or broadcast from 20 to 31 December (kept for the
+    season, as the doc said)."""
+    if minutes:
+        if not minutes[0] * 60 <= secs <= minutes[1] * 60:
+            return 'length'
+    elif not ((600 <= secs <= 800) if serial else (12 * 60 <= secs <= 65 * 60)):
         return 'length'
     if NOT_EPISODE.search(f'{title} {fname}'):
         return 'not an episode'
@@ -817,34 +845,95 @@ def copy_key(t):
     return ' '.join(w for w in re.findall(r'[a-z0-9]+', t.lower()) if w not in ('the', 'a', 'an'))
 
 
+def copy_keys(raw, title, cfg, series=''):
+    """Every name a copy gives its episode: its title, the names in its brackets and the one after an "aka" in its raw
+    title, each without a guest's name ("The Dark Curtain With Veronica Lake"), its part as "part N" ("Rocket into
+    Danger (Part 1)", "Rocket Into Danger 001", "Doomed Cargo, Part 1 of 2"); its episode number, where the series'
+    titles number its episodes (numbered: "ep001", "Ep01of12", "(002)", "095 - 441230 - ..."); the names a 'same' list
+    gives an episode with one of these. Not a name that is only the series', a date's, a number or a placeholder."""
+    bare = set(copy_key(series).split())
+
+    def part(t):
+        return re.sub(r'[\s,:(-]*\b(?:part|pt|p)\.?\s*0*(\d)\b(?:\s*of\s*\d)?\s*\)?|\s+0{1,2}(\d)$', lambda m: ' part ' + (m.group(1) or m.group(2)), t, flags=re.I)
+
+    def names(t):
+        out = set()
+        t = part(t or '')
+        for name in [re.sub(r'\(([^()]*)\)', ' ', t)] + re.findall(r'\(([^()]*)\)', t):
+            k = copy_key(re.sub(r'\s+(?:w|with)\.?\s+[A-Z].*$', '', name.strip()))
+            if any(len(w) > 2 and not re.fullmatch(r'x+|\d+', w) and w not in bare | {'part'} for w in k.split()):
+                out.add(k)
+        return out
+    keys = names(title)
+    m = re.search(r'[\s(](?:aka|a\.k\.a\.)\s+([^)]+)', re.sub(r'\.mp3$', '', raw or '', flags=re.I).replace('_', ' '), re.I)
+    if m:
+        keys |= names(m.group(1))
+    if cfg.get('numbered'):
+        m = re.search(r'\bep(?:isode)?\.?\s*0*(\d{1,4})(?!\d)|\((\d{3})\)|^\s*(\d{3})\b|\bx{4,}\s+(\d{2,4})\b', (raw or '').replace('_', ' '), re.I)
+        if m:
+            keys.add('ep ' + str(int(next(g for g in m.groups() if g))))
+    for group in cfg.get('same', []):
+        alias = set().union(*(names(g) for g in group))
+        if keys & alias:
+            keys |= alias
+    return keys
+
+
+def _top(group, j):
+    """Union and find's root of j, halving the path on the way."""
+    while group[j] != j:
+        group[j] = group[group[j]]
+        j = group[j]
+    return j
+
+
 def best_copies(key, cat, data, meas):
     """For each series the station has more of (more.json): every copy of each of its episodes, on the air and in its
-    uploads, by its title (copy_key), and the one to keep: the cleanest by the measuring (cleanness), where every copy
-    is measured (Matt's call of 5 Dec: of duplicate recordings, the highest-quality one), or else the one on the air,
-    or else the first. {(set, file): kept} for every copy weighed; one that isn't an episode isn't weighed."""
-    out = {}
-    for name, ids in more().get(key, {}).items():
-        copies, aired = defaultdict(list), set()  # copy_key: [(set, file, seconds, on the air)]
+    uploads, one episode however many names its copies give it (copy_keys), and the one to keep: the cleanest by the
+    measuring (cleanness), where every copy is measured (Matt's call of 5 Dec: of duplicate recordings, the
+    highest-quality one), or else the one on the air, or else the first. Returns ({(set, file): kept} for every copy
+    weighed, {(set, file): (title, date)} for each new copy kept: the title and date of the first item listed with a
+    copy of it, or the date any copy has where that one has none). One that isn't an episode isn't weighed."""
+    out, meta = {}, {}
+    for name, cfg in more().get(key, {}).items():
+        skip = {tuple(x) for x in cfg.get('skip', [])}
+        rank = {i: n for n, i in enumerate(cfg['items'])}
+        copies, aired = [], set()  # (set, file, seconds, on the air, keys, title, date)
         for x in cat['s']:
             if x['n'] == name:
                 for e in x['e']:
                     q = (e.split('|') + [''] * 4)
                     if (x['i'], q[0]) not in NOT_THE_SERIES:
-                        copies[copy_key(q[2])].append((x['i'], q[0], float(q[1]), True))
+                        copies.append((x['i'], q[0], float(q[1]), True, copy_keys(q[2], q[2], cfg, name), q[2], q[3]))
                         aired.add((x['i'], q[0]))
-        for i in ids:
+        for i in cfg['items']:
             for fname, secs, raw, date in (data.get(i) or {}).get('episodes', []):
                 t = episode_title(raw, fname, name)
-                if (i, fname) not in aired and t and not otr_eligible(fname, secs, t, date or date_in(raw) or date_in(fname) or '', False):
-                    copies[copy_key(t)].append((i, fname, secs, False))
-        for cs in copies.values():
+                d = date or date_in(raw) or date_in(fname) or ''
+                if (i, fname) not in aired and (i, fname) not in skip and t and not otr_eligible(fname, secs, t, d, False, cfg.get('minutes')):
+                    copies.append((i, fname, secs, False, copy_keys(raw, t, cfg, name), t, d))
+        group, owner = list(range(len(copies))), {}  # one episode: copies that share a name, by union and find
+        for j, c in enumerate(copies):
+            for k in c[4]:
+                if k in owner:
+                    group[_top(group, j)] = _top(group, owner[k])
+                else:
+                    owner[k] = j
+        eps = defaultdict(list)
+        for j in range(len(copies)):
+            eps[_top(group, j)].append(copies[j])
+        for cs in eps.values():
             q = [cleanness([meas.get((c[0], c[1]))], [c[2]]) for c in cs]
             if all(x is not None for x in q):
                 best = max(range(len(cs)), key=lambda j: (q[j], cs[j][3], -j))
             else:
                 best = next((j for j, c in enumerate(cs) if c[3]), 0)
             out.update({(c[0], c[1]): j == best for j, c in enumerate(cs)})
-    return out
+            if not cs[best][3]:
+                first = min(cs, key=lambda c: (rank.get(c[0], len(rank)), c[1]))
+                date = first[6] if len(first[6]) == 10 else next((c[6] for c in cs if len(c[6]) == 10), first[6] or cs[best][6])
+                meta[(cs[best][0], cs[best][1])] = (first[5], date)
+    return out, meta
 
 
 def otr(screen):
@@ -855,7 +944,8 @@ def otr(screen):
         cat = read('catalog', key + '.json')
         why = defaultdict(int)
         # The series it has more of: one copy of each episode (best_copies); a file not of its series out.
-        keep = best_copies(key, cat, data, meas)
+        keep, meta = best_copies(key, cat, data, meas)
+        cfgs = more().get(key, {})
         for x in cat['s']:
             ok = [e for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES and keep.get((x['i'], e.split('|')[0]), True)]
             why['another copy, less clean'] += sum(1 for e in x['e'] if keep.get((x['i'], e.split('|')[0])) is False)
@@ -877,7 +967,8 @@ def otr(screen):
             if sid in NOT_PICKED or sid in RESERVED_SERIES or sid not in data:
                 continue
             name = series_name(r, names)
-            have = by.get(sid, {'i': sid, 'n': name, 'e': []})
+            cfg = cfgs.get(name, {})
+            have = by.get(sid, dict({'i': sid, 'n': name}, **({'b': cfg['block']} if cfg.get('block') else {}), e=[]))
             lines = list(have['e'])
             files = {e.split('|')[0] for e in lines}
             serial = sid in SERIAL_SETS
@@ -892,7 +983,8 @@ def otr(screen):
                     continue
                 t = TITLES.get((sid, episode_title(raw, fname, name)), episode_title(raw, fname, name))
                 d = date or date_in(raw) or date_in(fname) or ''
-                bad = 'untitled' if not t else otr_eligible(fname, secs, t, d, serial)
+                t, d = meta.get((sid, fname), (t, d))
+                bad = 'untitled' if not t else otr_eligible(fname, secs, t, d, serial, cfg.get('minutes'))
                 if not bad and ((len(d) == 10 and d in dates[name]) or (len(d) != 10 and compact(t) in titles[name])):
                     bad = 'a second copy'
                 if bad:
