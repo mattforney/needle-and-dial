@@ -13,6 +13,7 @@ import json
 import os
 import pathlib
 import re
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
@@ -36,17 +37,24 @@ def now():
     return datetime.datetime.fromisoformat(env.replace('Z', '+00:00')) if env else datetime.datetime.now(datetime.timezone.utc)
 
 
-def head_catalog(week=None):
+def head_catalog(week=None, left_off=True):
     """The catalog as it stands in catalog/, one entry per station file. The Jukebox's library is far too big
     for a page, and it plays a year a week, so it stands as the records of schedule week `week` (by default next
     week, the one a snapshot drafted now is for): see jukebox_crate. The Gramophone's stands as the records that week
-    may play: none still under copyright (gramophone_crate)."""
+    may play: none still under copyright (gramophone_crate). An old-time radio station's, as that week's share of
+    each series from where the week before left it (otr_crate, otr_left_off; left_off=False: each from its start,
+    where only the items matter)."""
     out = {k: json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8')) for k in ORDER if (ROOT / 'catalog' / f'{k}.json').exists()}
     k = week_index(now()) + 1 if week is None else week
     if 'jukebox' in out:
         out['jukebox'] = jukebox_crate(out['jukebox'], k)
     if 'gramophone' in out:
         out['gramophone'] = gramophone_crate(out['gramophone'], k)
+    if any(key in out for key in OTR):
+        left = otr_left_off(k - 1) if left_off else {}
+        for key in OTR:
+            if key in out:
+                out[key] = otr_crate(out[key], k, left.get(key))
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
     if 'holiday' in out and 'gramophone' in out['holiday']:
@@ -86,6 +94,99 @@ def gramophone_crate(lib, k):
     (Matt's call, 4 Dec 2026); its Christmas and New Year's records go by the same rule."""
     year = int(week_date(k)[:4])
     return dict(lib, e=[e for e in lib['e'] if int(e.split('|')[3]) + 101 <= year])
+
+
+# The old-time radio stations' episodes a week: every episode of their series runs to thousands of hours a station,
+# far more than a week. The numbers are in src/stations.json.
+OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
+OTR_CRATE = _SCHEDULE['otrCrate']
+
+
+def otr_shares(lib):
+    """Each series' hours in a week's crate: OTR_CRATE's hours shared by the series' hours on file, none more than
+    its cap of them (the rest shared again among the others) and none less than its floor, nor more than the series
+    holds. A station whose whole library is within the hours has all of it, each series whole, capped or not. A series
+    is a name: the Jack Benny Program's ten seasons, each an Archive set, are one."""
+    hours = [sum(float(e.split('|')[1]) for e in g) / 3600 for g in _otr_series(lib).values()]
+    want, cap, fixed = float(OTR_CRATE['hours']), float(OTR_CRATE['cap']) * float(OTR_CRATE['hours']), {}
+    if sum(hours) <= want:
+        return hours
+    while True:
+        free = [n for n in range(len(hours)) if n not in fixed]
+        left, pool = want - sum(fixed.values()), sum(hours[n] for n in free)
+        over = [n for n in free if pool and left * hours[n] / pool > cap]
+        if not over:
+            break
+        for n in over:
+            fixed[n] = cap
+    share = [fixed.get(n, (left * hours[n] / pool) if pool else 0) for n in range(len(hours))]
+    return [min(h, max(x, float(OTR_CRATE['floor']))) for h, x in zip(hours, share, strict=True)]
+
+
+def _air(e):
+    """An episode line's air date, for its place in its series; an undated one after the dated."""
+    return (e.split('|') + ['', '', '', ''])[3] or '9999'
+
+
+def _otr_series(lib):
+    """A station's series by name, each its episodes in air-date order across its Archive sets (undated ones after,
+    in their own order), as (set's place, line) pairs' lines; _otr_places keeps the places."""
+    return {n: [line for _p, line in pl] for n, pl in _otr_places(lib).items()}
+
+
+def _otr_places(lib):
+    by = {}
+    for p, s in enumerate(lib['s']):
+        by.setdefault(s['n'], []).extend((p, e) for e in s['e'])
+    return {n: sorted(pl, key=lambda x: (_air(x[1]), x[0])) for n, pl in by.items()}
+
+
+def otr_left_off(week, snapshots=None):
+    """Where each old-time radio station's series left off in schedule week `week`, the week as the page plays it from
+    the snapshots (tools/left_off.js, src/engine.js crateLeftOff; `snapshots`, a folder of them, for a test): for each
+    station whose week came from a crate, {series: ['after', item/file, air date]} for the last of its crate episodes
+    the week played, or ['at', ...] for the first, where it played none. {} where no week came from a crate."""
+    cmd = ['node', str(ROOT / 'tools' / 'left_off.js'), str(week)] + ([str(snapshots)] if snapshots else [])
+    return json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout or '{}')
+
+
+def _otr_start(lib, pl, mark):
+    """Where a series' share of a week starts, in its order (pl): after the episode the week before played last, or at
+    the one it was to play first and didn't (otr_left_off's mark); for an episode gone from the library since, the
+    first aired after it (or on its day, for 'at'); without a mark, or a date to go by, the series' first."""
+    if not mark:
+        return 0
+    how, key, date = mark
+    for i, (p, e) in enumerate(pl):
+        if f"{lib['s'][p]['i']}/{e.split('|')[0]}" == key:
+            return (i + 1) % len(pl) if how == 'after' else i
+    if not date:
+        return 0
+    later = [i for i, (_p, e) in enumerate(pl) if (_air(e) > date if how == 'after' else _air(e) >= date)]
+    return later[0] if later else 0
+
+
+def otr_crate(lib, k, left=None):
+    """An old-time radio station's episodes for schedule week k: each series' share of the crate (otr_shares), the
+    next of its episodes in air-date order from where the week before left it (`left`, otr_left_off's for the
+    station), round from its end to its start; a series the week before had no crate for starts at its first. So a
+    series plays through in order, as much of it each week as the week has room for, and picks up the week after where
+    it stopped. A series within its share plays whole every week, from there. The station's catalog says so ('o': the
+    week), and the engine plays them in that order. The station's series come in the library's order, each as runs of
+    one set's episodes in the order they play: a series in several sets (the Jack Benny Program's seasons) is as many
+    runs as its share crosses from one set to another, and the engine joins them."""
+    left, runs = left or {}, []
+    for (n, pl), share in zip(_otr_places(lib).items(), otr_shares(lib), strict=True):
+        start, want, t = _otr_start(lib, pl, left.get(n)), share * 3600, 0.0
+        for p, e in pl[start:] + pl[:start]:
+            if t >= want:
+                break
+            t += float(e.split('|')[1])
+            if runs and runs[-1][0] == p:
+                runs[-1][1].append(e)
+            else:
+                runs.append((p, [e]))
+    return {'k': lib['k'], 'o': k, 's': [dict(lib['s'][p], e=es) for p, es in runs]}
 
 
 # 6925's shows a week: its library (about 3,000 hours) far outlasts a week, so each week takes the next CRATE_HOURS of

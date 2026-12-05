@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The slur screens fail closed (audit S3, 2 Dec 2026): with their private term list missing, 6925's
-research/numbers/curate.py, the Jukebox's research/jukebox/catalog.py and the library build (research/library/build.py,
-5 Dec) stop with an error that names --no-screen, before they write anything, and so does tools/screen.py, the check of every screened catalog, which also flags what a
+research/numbers/curate.py, the Jukebox's research/jukebox/catalog.py and the library build's screened parts
+(research/library/build.py gramophone and freeform, 5 Dec; its radio and Christmas parts have no list, Matt's call)
+stop with an error that names --no-screen, before they write anything, and so does tools/screen.py, the check of every screened catalog, which also flags what a
 list names without printing the word, and warns when the Jukebox's and the Gramophone's shared list differ. The troupe
 rule is the same in the Jukebox's builder and in the check. (The lists stay outside the repository, so this runs
 without them.)
@@ -14,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 fails = []
 for script, args, env, outs in [('research/numbers/curate.py', [], 'ND_SCREEN', ['catalog/numbers.json', 'research/numbers/curate.md', 'research/numbers/held.json']),
                                 ('research/jukebox/catalog.py', [], 'ND_JUKEBOX_SCREEN', ['catalog/jukebox.json', 'research/jukebox/held.json']),
-                                ('research/library/build.py', ['christmas'], 'ND_LIBRARY_SCREEN', ['research/christmas/added.json', 'catalog/holiday.json', 'research/library/held.json'])]:
+                                ('research/library/build.py', ['gramophone', 'freeform'], 'ND_LIBRARY_SCREEN', ['catalog/gramophone.json', 'research/gramophone/held.json', 'catalog/freeform.json', 'research/library/held.json'])]:
     before = {f: os.stat(os.path.join(ROOT, f)).st_mtime_ns for f in outs}
     r = subprocess.run([sys.executable, script, *args], cwd=ROOT, capture_output=True, text=True,
                        env={**os.environ, env: os.path.join(ROOT, 'no-such-dir', 'terms.txt')}, timeout=600)
@@ -25,6 +26,13 @@ for script, args, env, outs in [('research/numbers/curate.py', [], 'ND_SCREEN', 
     touched = [f for f in outs if os.stat(os.path.join(ROOT, f)).st_mtime_ns != before[f]]
     if touched:
         fails.append(f'{script} wrote {", ".join(touched)} before stopping')
+
+# The library build's radio and Christmas parts have no word list (Matt, 5 Dec 2026): it asks for one only for the
+# parts that have one.
+sys.path.insert(0, os.path.join(ROOT, 'research', 'library'))
+import build  # noqa: E402
+if build.SCREENED != {'gramophone', 'freeform', 'tapers'}:
+    fails.append(f"research/library/build.py screens {sorted(build.SCREENED)}, not the Gramophone, Free Form and the Taper's Section alone")
 
 # tools/screen.py, the check of the screened catalogs: without its lists it stops (2) and says how to go on; with
 # --no-screen it reports them as not screened; with a list it flags what the list names and blots the word out.

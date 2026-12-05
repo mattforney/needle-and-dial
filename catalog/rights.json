@@ -3,9 +3,9 @@
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
   "cc0": 9,
-  "creative commons": 122,
-  "items": 2663,
-  "no licence stated": 1562,
+  "creative commons": 154,
+  "items": 2730,
+  "no licence stated": 1597,
   "public domain dedication": 19,
   "public domain mark": 951
  },
@@ -249,6 +249,18 @@
    "by-nc-sa/3.0",
    "SWLing.com"
   ],
+  "OTRR_21st_Precinct_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Barrie_Craig_Singles": [
+   "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Black_Museum_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Boston_Blackie_Singles": [
    "by-nc-sa/3.0",
    "Old Time Radio Researchers Group"
@@ -257,8 +269,24 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Bright_Star_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Broadway_Is_My_Beat_Singles": [
    "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_CBS_Radio_Workshop_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Candy_Matson_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Case_Dismissed_Singles": [
+   "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_Casey_Crime_Photographer_Singles": [
@@ -269,12 +297,36 @@
    "by-nc-nd/3.0/us",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Chet_Chetters_Tales_from_the_Morgue_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Cloak_and_Dagger_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Crime_Classics_Singles": [
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Crime_Club_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Crime_and_Peter_Chambers_Singles": [
+   "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Damon_Runyon_Singles": [
    "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Danger_Dr_Danfield_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Dark_Fantasy_Singles": [
+   "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_Dimension_X_Singles": [
@@ -296,12 +348,20 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Frank_Race_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Frontier_Town_Singles": [
    "by-nc-nd/3.0",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_Gunsmoke_Singles": [
    "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Halls_Of_Ivy_Singles": [
+   "by-nc-nd/3.0/us",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_Harold_Peary_Show_Singles": [
@@ -311,12 +371,24 @@
   "OTRR_Have_Gun_Singles": [
    "by-sa/4.0"
   ],
+  "OTRR_In_The_Name_Of_The_Law_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Inner_Sanctum_Mysteries_Singles": [
    "by-nc-nd/3.0",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_Let_George_Do_It_Singles": [
    "by-nc-nd/3.0/us",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Lightning_Jim_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Luke_Slaughter_Of_Tombstone_Singles": [
+   "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_Mel_Blanc_Singles": [
@@ -327,8 +399,28 @@
    "by-nc-nd/3.0",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Mr_District_Attorney_Singles": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Mr_Keen_Tracer_Of_Lost_Persons_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Murder_By_Experts_Singles": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Murder_at_Midnight_Singles": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Mysterious_Traveler_Singles": [
    "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Mystery_House_Singles": [
+   "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_New_Adventures_of_Nero_Wolfe_Singles": [
@@ -337,6 +429,18 @@
   ],
   "OTRR_Nick_Carter_Master_Detective_Singles": [
    "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Old_Gold_Comedy_Theater_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Philip_Marlowe_Singles": [
+   "by-nc-sa/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Philo_Vance_Singles": [
+   "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_Planet_Man_Ver2_Singles": [
@@ -355,8 +459,20 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Rogues_Gallery_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Romance_Ranchos_Singles": [
    "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Sealed_Book_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Secrets_Of_Scotland_Yard_Singles": [
+   "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_Space_Patrol_Singles": [
@@ -367,7 +483,15 @@
    "by-nc-nd/3.0",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_The_Devil_And_Mr_O_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_The_Six_Shooter_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Theater_Five_Singles": [
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
@@ -381,6 +505,10 @@
   ],
   "OTRR_YoursTrulyJohnnyDollar_Singles": [
    "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "Otrr_Dangerous_Assignment_Singles": [
+   "by-nc-nd/4.0",
    "Old Time Radio Researchers Group"
   ],
   "Otrr_The_Great_Gildersleeve_Singles": [

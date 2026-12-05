@@ -44,6 +44,7 @@ def check(cond, what):
 
 # 1. Rebuilds: the builder, its arguments, what it reads (copied as they are), what it writes (each must come out as
 # committed). Outputs are removed from the scratch copy first, so a builder that stops writing one fails here.
+OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 BUILDS = [
     ('research/numbers/curate.py', ['--no-screen'], ['research/numbers', 'catalog/measurements.json', 'src/stations.json'],
      ['catalog/numbers.json', 'research/numbers/held.json', 'research/numbers/curate.md']),
@@ -52,7 +53,7 @@ BUILDS = [
     ('research/mission/make_catalog.py', [], ['research/mission'], ['catalog/mission.json']),
     ('research/christmas/curate.py', [], ['research/christmas'], ['research/christmas/picks.json']),
     # Matt's picks of 5 Dec added to the Christmas programming, from the library survey's data (research/library).
-    ('research/library/build.py', ['christmas', '--no-screen'],
+    ('research/library/build.py', ['christmas'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/holiday.json',
       *[f'catalog/{k}.json' for k in ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')]],
      ['research/christmas/added.json', 'catalog/holiday.json']),
@@ -62,12 +63,17 @@ BUILDS = [
      ['research/library', 'research/christmas', 'research/gramophone', 'research/archive.py', 'tools/screen.py',
       *[f'catalog/{k}.json' for k in ('gramophone', 'freeform', 'tapers', 'nocturne', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh')]],
      ['catalog/gramophone.json', 'research/gramophone/held.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json']),
+    # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
+    ('research/library/build.py', ['otr'],
+     ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', *[f'catalog/{k}.json' for k in OTR]],
+     [f'catalog/{k}.json' for k in OTR]),
 ]
 # What a build without the list says about it differs from what a screened one says: the line that says so is left
 # out of the comparison.
 SCREEN_LINE = re.compile(r'^(Screened:|\*\*Not screened\*\*).*\n', re.M)
 INPUT_TOO = {'research/numbers/held.json', 'research/jukebox/held.json', 'catalog/holiday.json', 'research/gramophone/held.json',
-             'catalog/gramophone.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json'}  # read, then written back
+             'catalog/gramophone.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json',
+             *[f'catalog/{k}.json' for k in OTR]}  # read, then written back
 for script, args, reads, writes in BUILDS:
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
