@@ -20,6 +20,7 @@ catalogs are planned. Each part writes two files beside this script:
   freeform     the netlabels' most downloaded albums under a Creative Commons licence: tracks, lengths, licence
   freeformmore the netlabels' albums past the first 450, in Free Form's sound (5 Dec): tracks, lengths, licence
   classicalmore Creative Commons recordings of classical works, for Nocturne (5 Dec): tracks, lengths, licence
+  nocturnesources every item of the Creative Commons sources classicalmore found, read whole (5 Dec)
   gramophone   the Great 78 Project's most downloaded records dated 1926 or earlier that aren't in the catalog, the
                Christmas records or the holds: files, lengths, label, performers. A record published in 1926 is public
                domain in the US from 1 Jan 2027 (the Music Modernization Act: 100 years for those of 1923 to 1946)
@@ -944,9 +945,44 @@ def classicalmore():
     write('classicalmore', {'items': out}, L)
 
 
+# The sources classicalmore found whose recordings their performers or label put under Creative Commons, read whole
+# (5 Dec): Eric Pancer's recordings of the University of Chicago Symphony Orchestra, the DuPage Symphony Orchestra and
+# their ensembles; the OnClassical label; Martha Goldstein's piano recordings (the Al Goldstein collection).
+NOCTURNE_SOURCES = {'Eric Pancer (University of Chicago, DuPage Symphony)': 'creator:("Eric Pancer")',
+                    'OnClassical': 'identifier:onclassical* OR subject:onclassical OR description:"onclassical.com"',
+                    'Martha Goldstein': '"Martha Goldstein"'}
+
+
+def nocturnesources():
+    """Every item of the sources classicalmore found worth reading whole, for Nocturne: tracks, lengths, licence and
+    description (who plays, the works and their composers)."""
+    pools, items = {}, {}
+    for name, q in NOCTURNE_SOURCES.items():
+        docs = search(f'({q}) AND mediatype:audio', 'identifier,title,creator,date,licenseurl,downloads,subject', rows=500)
+        pools[name] = docs
+        time.sleep(PAUSE)
+    ids = list(dict.fromkeys(d['identifier'] for docs in pools.values() for d in docs))
+    got = fetch(ids, 'nocturnesources', lambda md: {'item': item(md), 'files': files(md)})
+    for i in ids:
+        g = got[i]
+        if 'error' in g:
+            items[i] = g
+            continue
+        items[i] = dict(g['item'], tracks=[[f['name'], f['secs'], f['title'], f['creator'] or f['artist']] for f in once(g['files']) if not f['private']])
+    L = ['# Library survey: Nocturne\'s Creative Commons sources, whole', '']
+    for name, docs in pools.items():
+        L += [f'## {name}: {len(docs)} items', '']
+        for d in docs:
+            it = items.get(d['identifier'], {})
+            tr = it.get('tracks', [])
+            L.append(f"- {d['identifier']} | {cell(d.get('title'), 60)} | {cell(d.get('creator'), 30)} | {len(tr)} tracks, {sum(t[1] for t in tr) / 3600:.1f} h | {text(d.get('licenseurl')) or 'no licence stated'} | {d.get('downloads') or 0} dl")
+        L.append('')
+    write('nocturnesources', {'pools': pools, 'items': items}, L)
+
+
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
-         'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore}
+         'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources}
 
 
 def main(asked):
