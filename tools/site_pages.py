@@ -439,6 +439,10 @@ def left_off():
            + (f"Recordings the word list flags get a listen first; {len(nh.get('cleared') or {}):,} have been heard and cleared." if nh.get('cleared') else '') + '</p>',
            '<h2>Free Form and the Taper\'s Section</h2>',
            '<p>Every title is checked against the same word list. ' + ('None is held.' if not lh.get('ids') else f"{len(lh.get('ids')):,} are held.") + '</p>',
+           '<h2>The old-time radio stations and Story Hour</h2>',
+           '<p>Whodunit, Midnight, Rocket, Prairie, Laugh Line and Story Hour play the series and collections a person picked, with no word list. '
+           'Their Christmas and New Year\'s episodes wait for the holiday programs. Story Hour keeps to stories of 5 to 55 minutes; a story by a writer known '
+           'for dialect stories waits for a listen before it airs; and where volunteers read the same story more than once, the cleanest reading plays.</p>',
            '<h2>Nocturne</h2>',
            '<p>A work plays only if it was published early enough to be in the US public domain, and the same goes for an arrangement or an orchestration. '
            'Shostakovich\'s orchestration of Mussorgsky\'s Songs and Dances of Death, made in 1962, stays off, and so does a Khovanshchina prelude from the same concert, '
