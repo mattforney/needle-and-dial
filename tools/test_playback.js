@@ -1231,7 +1231,7 @@ function crateWeek() {
     if (jb && jb.src && until > w0) {
       let c = SCH.at(S, Math.max(tnow() + 120, weekStart(w) + 3 * 3600));
       for (let k = 0; k < 500 && !(media(c) && c.seg.d > 90); k++) c = next(c);
-      return { src: '/' + jb.src, c };
+      return { src: '/' + jb.src, c, from: s.from };
     }
   }
   return null;
@@ -1255,8 +1255,9 @@ async function crateRetry(browser) {
   if (got.length !== FAILS + 1) problems.push(`asked for the file ${got.length} times; expected ${FAILS + 1}`);
   const want = [2, 10, 0.6, 3, 3, 3], gaps = got.slice(1).map((x, i) => (x.at - got[i].at) / 1000);
   gaps.forEach((g, i) => { if (i < want.length && g < want[i] * 0.8) problems.push(`try ${i + 2} came ${g.toFixed(1)} s after the last; it should wait ${want[i]} s`); });
-  if ((log.match(/the Jukebox's records for the week of [\d-]+ didn't load: HTTP 503; trying again every 5 minutes/g) || []).length !== 1) problems.push("the log should say once that the records didn't load, and that it keeps trying");
-  if (!new RegExp(`the Jukebox's records for the week of [\\d-]+: \\d+, [^(\\n]+ \\(try ${FAILS + 1}\\)`).test(log)) problems.push(`no line in the log for the records arriving on try ${FAILS + 1}`);
+  // Its own week's lines: a page with a later week drafted carries that week's records too, and logs them the same way.
+  if ((log.match(new RegExp(`the Jukebox's records for the week of ${cw.from} didn't load: HTTP 503; trying again every 5 minutes`, 'g')) || []).length !== 1) problems.push(`the log should say once that the records for the week of ${cw.from} didn't load, and that it keeps trying`);
+  if (!new RegExp(`the Jukebox's records for the week of ${cw.from}: \\d+, [^(\\n]+ \\(try ${FAILS + 1}\\)`).test(log)) problems.push(`no line in the log for the records of the week of ${cw.from} arriving on try ${FAILS + 1}`);
   if (!/WJBX is on the dial/.test(log)) problems.push('no line in the log for WJBX coming on the dial');
   return finish(t, name, problems);
 }
