@@ -20,7 +20,7 @@
 "018-artofdenmark_madsen_64kb.mp3|610|The Art of Denmark, An Epistolary Preface|Karl Madsen",
 "019-railwayjourney_middleton_64kb.mp3|610|A Railway Journey|Richard Middleton",
 "020-sinkingoftitanic_beesley_64kb.mp3|2291|The Sinking of the Titanic Seen From A Lifeboat|Lawrence Beesley"]},
-{"i":"SSF_092_2304_librivox","e":[
+{"i":"SSF_092_2304_librivox","g":"sf","e":[
 "ssf092_01_various_64kb.mp3|1265|The Unseen Blushers|Alfred Bester",
 "ssf092_02_various_64kb.mp3|1122|In His Image|Bryce Walton",
 "ssf092_03_various_64kb.mp3|2386|Imitation of Death|Lester del Rey",
@@ -32,7 +32,7 @@
 "ssf092_17_various_64kb.mp3|2189|Turn Backward, O Time!|Walter Kubilius",
 "ssf092_18_various_64kb.mp3|2633|Our Town|Jerome Bixby",
 "ssf092_19_various_64kb.mp3|2066|Blind Play|Chandler Davis"]},
-{"i":"andersen_fairy_tale_collection_0907_librivox","e":[
+{"i":"andersen_fairy_tale_collection_0907_librivox","g":"kids","e":[
 "andersen_02_thetinderbox_mme_64kb.mp3|1054|The Tinder Box|Hans Christian Andersen",
 "andersen_04_bravetinsoldier_py_64kb.mp3|607|The Brave Tin Soldier|Hans Christian Andersen",
 "andersen_07_theemperorsnewsuit_eep_64kb.mp3|661|The Emperor's New Suit|Hans Christian Andersen",
@@ -48,7 +48,7 @@
 "andersen_22_thepeablossom_ab_64kb.mp3|577|The Pea Blossom|Hans Christian Andersen",
 "andersen_23_thefirtree_jp_64kb.mp3|1094|The Fir Tree|Hans Christian Andersen",
 "andersen_24_alwaysright_bdl_64kb.mp3|817|What the old man does is always right|Hans Christian Andersen"]},
-{"i":"cb023-_mysteries_puzzles_conundrums_1910_librivox","e":[
+{"i":"cb023-_mysteries_puzzles_conundrums_1910_librivox","g":"mystery","e":[
 "cb023_01_various_64kb.mp3|879|Advice From A Caterpillar, Chapter 5 of Alice's Adventures In Wonderland Lewis Carroll|Lewis Carroll",
 "cb023_03_various_64kb.mp3|425|Cleopatra—How did She Die? By John Elfreth Watkins|John Elfreth Watkins",
 "cb023_06_various_64kb.mp3|426|The Disappearance of Dorothy Arnold by John Elfreth Watkins|John Elfreth Watkins",
@@ -59,21 +59,21 @@
 "cb023_12_various_64kb.mp3|493|Mr. Bloke's Item by Mark Twain|Mark Twain",
 "cb023_13_various_64kb.mp3|502|The Mysterious Origins of Fires by James Scott|James Scott",
 "cb023_14_various_64kb.mp3|355|1619 And The Negro in Virginia by C. Braxton Bryan|Braxton Bryan"]},
-{"i":"cb21_--_fairytales_tallstories_scams_1908_librivox","e":[
+{"i":"cb21_--_fairytales_tallstories_scams_1908_librivox","g":"kids","e":[
 "cb021_01_various_64kb.mp3|709|Capture of a Clever Swindler by Thomas Furlong|Thomas Furlong",
 "cb021_02_various_64kb.mp3|489|The Daisy By Hans Christian Andersen|Hans Christian Andersen",
 "cb021_08_various_64kb.mp3|521|The Adventures of Huckleberry Finn Chapter 1 by Mark Twain|Mark Twain",
 "cb021_10_various_64kb.mp3|355|The Startling Adventures of Baron von Munchausen: An Adventure with a Lion and a Crocodile by R.E Raspe|Rudolf Erich Raspe",
 "cb021_11_various_64kb.mp3|300|The Matrimonial Swindle by W.H. Cove|Various",
 "cb021_15_various_64kb.mp3|1020|Stiffner and Jim (Thirdly, Bill) by Henry Lawson|A Highland Seer"]},
-{"i":"cb24_ghosts_1911_librivox","e":[
+{"i":"cb24_ghosts_1911_librivox","g":"horror","e":[
 "cb24_04_various_64kb.mp3|396|Exposes the Tricks of Spirit Mediums by Anonymous from the New York Times, November 13, 1911|Anonymous",
 "cb24_05_various_64kb.mp3|786|The Fascination of the Ghost Story by Arthur B. Reeve|Arthur B. Reeve",
 "cb24_06_various_64kb.mp3|453|The Ghost of the Dane by Edward Capern|Edward Capern",
 "cb24_13_various_64kb.mp3|922|The Terror by Guy de Maupassant|Guy de Maupassant",
 "cb24_14_various_64kb.mp3|356|The Witch Tells Fortunes by Alice Hale Burnett|Alice Hale Burnett",
 "cb24_15_various_64kb.mp3|669|A Haunted House in Georgia, from True Ghost Stories, by Hereward Carrington|Hereward Carrington"]},
-{"i":"childrens_short_works_001_0809_librivox","e":[
+{"i":"childrens_short_works_001_0809_librivox","g":"kids","e":[
 "kidsshortworks001_beautybeast_law_64kb.mp3|608|Beauty and the Beast|Unknown",
 "kidsshortworks001_elephantsball_ds_64kb.mp3|740|The Elephant's Ball|W.B.",
 "kidsshortworks001_fairysalbum_ds_64kb.mp3|694|Fairy's Album, with Rhymes from Fairyland|Anonymous",
@@ -83,7 +83,7 @@
 "kidsshortworks001_littleredridinghood_ref_64kb.mp3|300|kidsshortworks001_littleredridinghood_ref|Unknown",
 "kidsshortworks001_rapunzel_ref_64kb.mp3|644|kidsshortworks001_rapunzel_ref|T.W.H. Crossland",
 "kidsshortworks001_rumpelstiltskin_ref_64kb.mp3|510|Rumpelstiltskin|Margaret Hunt"]},
-{"i":"childrens_short_works_collection_vol_020_1406_librivox","e":[
+{"i":"childrens_short_works_collection_vol_020_1406_librivox","g":"kids","e":[
 "childrensshortworks020_03_thewolfandthesevenlittlegoats_rr_64kb.mp3|329|The wolf and the seven little goats|Jacob & Wilhelm Grimm",
 "childrensshortworks020_05_wishbonevalley_la_64kb.mp3|956|Wishbone Valley|R. K. Munkittrick",
 "childrensshortworks020_06_littleredhouse_lkp_64kb.mp3|1411|The Little Red House|C. J. Dennis",
@@ -91,20 +91,20 @@
 "childrensshortworks020_11_newsboyshome_ccs_64kb.mp3|895|The Newsboys' Home and how it helped Joe|Various",
 "childrensshortworks020_12_threebears_cp_64kb.mp3|508|The Three Bears|Hamilton Wright Mabie",
 "childrensshortworks020_13_joelambertsferry_lt_64kb.mp3|1111|Joe Lambert's Ferry|George Eggleston"]},
-{"i":"childrens_short_works_vol_019_1310_librivox","e":[
+{"i":"childrens_short_works_vol_019_1310_librivox","g":"kids","e":[
 "childrensshortworks019_01fourlittlechildren_alp_64kb.mp3|1113|The Story of the Four Little Children Who Went Round the World|Edward Lear",
 "childrensshortworks019_02theninelivesofacat_ts_64kb.mp3|311|The Nine Lives Of A Cat|Charles H. Bennett",
 "childrensshortworks019_04goodytwoshoes_pd_64kb.mp3|801|Goody Two Shoes|Unknown",
 "childrensshortworks019_05goldenbird_pd_64kb.mp3|799|The Golden Bird|Jacob & Wilhelm Grimm",
 "childrensshortworks019_14beowulf_pc_64kb.mp3|1564|Beowulf|Unknown",
 "childrensshortworks019_15countrycallednonamia_psc_64kb.mp3|1141|The Country Called Nonamia|Various"]},
-{"i":"childrenshortstory02_0909_librivox","e":[
+{"i":"childrenshortstory02_0909_librivox","g":"kids","e":[
 "kidsshortworks002_boywhorode_rg_64kb.mp3|1839|The Boy who Rode into the Sunset|C.J. Dennis",
 "kidsshortworks002_inthechimneycorner_smh_64kb.mp3|464|In the Chimney Corner|Frances E. Crompton",
 "kidsshortworks002_maxandmaurice_ds_64kb.mp3|1451|Max and Maurice, A Juvenile History in Seven Tricks|William Busch",
 "kidsshortworks002_snowballebony_bt_64kb.mp3|361|Snowball and Ebony|Mabel Humphrey",
 "kidsshortworks002_whiteharecrocs_bt_64kb.mp3|832|The White Hare and The Crocodiles|Yei Theodora Ozaki"]},
-{"i":"childrensshortstory03_0909_librivox","e":[
+{"i":"childrensshortstory03_0909_librivox","g":"kids","e":[
 "kidsshortworks003_cleveralice_elli_64kb.mp3|414|Clever Alice|Dinah Maria Mulock",
 "kidsshortworks003_cockandthelittleredhen_ds_64kb.mp3|733|The Cock, the Mouse and the Little Red Hen|Felicite Lefevre",
 "kidsshortworks003_holynight_cl_64kb.mp3|669|Holy Night|Selma Lagerlof",
@@ -113,14 +113,14 @@
 "kidsshortworks003_threebears_lkp_64kb.mp3|321|The Story Of The Three Bears|Anonymous",
 "kidsshortworks003_whytheseaissalt_pc_64kb.mp3|580|Why the Sea is Salt, a Norwegian Fairy Tale,|George Webbe Dasent",
 "kidsshortworks003_wonderingjack_rg_64kb.mp3|1152|Wondering Jack|James Baldwin"]},
-{"i":"childrensshortstory04_1001_librivox","e":[
+{"i":"childrensshortstory04_1001_librivox","g":"kids","e":[
 "kidsshortworks004_01bootsandthetroll_cb_64kb.mp3|542|Boots and the Troll|George Webbe Dasent",
 "kidsshortworks004_03ironstove_elli_64kb.mp3|678|The Iron Stove|Dinah Maria Mulock",
 "kidsshortworks004_04appleofcontentment_ab_64kb.mp3|1102|The Apple of Contentment|Howard Pyle",
 "kidsshortworks004_05starchild_wilde_64kb.mp3|1764|The Star Child|Oscar Wilde",
 "kidsshortworks004_08littleoldwomanwholivedinashoe_cc_64kb.mp3|391|The Little Old Woman Who Lived in a Shoe|Anonymous",
 "kidsshortworks004_09snowwhite_sh_64kb.mp3|1178|Snow-White|Jacob & Wilhelm Grimm"]},
-{"i":"childrensshortworks010_1102_librivox","e":[
+{"i":"childrensshortworks010_1102_librivox","g":"kids","e":[
 "childrensshortworks010_angelmercy_wjb_64kb.mp3|1137|An Angel of Mercy|James Baldwin",
 "childrensshortworks010_babes_wjb_64kb.mp3|370|Babes in the Woods|John Burroughs",
 "childrensshortworks010_beemanoforn_pr_64kb.mp3|1812|The Bee Man Of Orn|Frank R Stockton",
@@ -130,7 +130,7 @@
 "childrensshortworks010_lessonoffaith_sd_64kb.mp3|751|A Lesson of Faith|Margaret Gatty",
 "childrensshortworks010_storyofthethreegoblins_agw_64kb.mp3|838|The Story of the Three Goblins|Mabel G. Taggart",
 "childrensshortworks010_whytigerandstagfeareachother_bt_64kb.mp3|475|Why the Tiger and the Stag Fear Each Other|Elsie Spicer Eells"]},
-{"i":"childrensshortworks016_1209_librivox","e":[
+{"i":"childrensshortworks016_1209_librivox","g":"kids","e":[
 "childrensshortworks016_01_macbeth_ch_64kb.mp3|816|Macbeth|E. Nesbitt (1858-1924)",
 "childrensshortworks016_02_biggestrabbit_ab_64kb.mp3|520|The Biggest Little Rabbit Learns to See|Clara Dillingham Pierson (1868-1952)",
 "childrensshortworks016_04_thefaithlessparrot_lc_64kb.mp3|783|The Faithless Parrot|Charles H. Bennett (1829-1867)",
@@ -144,7 +144,7 @@
 "childrensshortworks016_12_junoswonderfultroubles_kgb_64kb.mp3|334|Juno's Wonderful Troubles|E. Muller",
 "childrensshortworks016_13_theyoungking_al_64kb.mp3|2010|The Young King|Oscar Wilde (1854-1900)",
 "childrensshortworks016_15_thebirthdayoftheinfanta_al_64kb.mp3|2762|The Birthday Of The Infanta|Oscar Wilde (1854-1900)"]},
-{"i":"childrensshortworks017_1301_librivox","e":[
+{"i":"childrensshortworks017_1301_librivox","g":"kids","e":[
 "childrensshortworks017_01_armadillos_dh_64kb.mp3|986|The Beginning of Armadillos|Rudyard Kipling (1835-1936)",
 "childrensshortworks017_02_remarkablerocket_dh_64kb.mp3|1569|The Remarkable Rocket|Oscar Wilde (1854-1900)",
 "childrensshortworks017_03_threeboys_dh_64kb.mp3|706|Three Boys with Jugs of Molasses and Secret Ambitions|Carl Sandburg (1878-1967)",
@@ -155,7 +155,7 @@
 "childrensshortworks017_08_boywhowantedmorecheese_tl_64kb.mp3|838|The Boy Who Wanted More Cheese|William Elliot Griffis (1843 - 1898)",
 "childrensshortworks017_09_busyidleness_lt_64kb.mp3|1010|Busy Idleness|Jane Taylor (1783 - 1821)",
 "childrensshortworks017_10_purplejar_lt_64kb.mp3|746|The Purple Jar|Maria Edgeworth (1768 - 1849)"]},
-{"i":"childrensshortworks021_1505_librivox","e":[
+{"i":"childrensshortworks021_1505_librivox","g":"kids","e":[
 "childrensshortworks021_adventureofkite_lt_64kb.mp3|609|The Adventure of a Kite|Harriet Myrtle",
 "childrensshortworks021_boyoftheredtwilightsky_bt_64kb.mp3|638|The Boy of the Red Twilight Sky|Cyrus Macmillan",
 "childrensshortworks021_cautionarytales_co_64kb.mp3|1038|Cautionary Tales for Children|Hilaire Belloc",
@@ -163,7 +163,7 @@
 "childrensshortworks021_mrstiggywinkle_gb_64kb.mp3|573|Mrs. Tiggy-Winkle|Beatrix Potter",
 "childrensshortworks021_taleofmrtod_jw_64kb.mp3|1821|The Tale of Mr. Tod|Beatrix Potter",
 "childrensshortworks021_velveteenrabbit_ajc_64kb.mp3|1853|The Velveteen Rabbit|Margery Williams"]},
-{"i":"childrensshortworks025_1804_librivox","e":[
+{"i":"childrensshortworks025_1804_librivox","g":"kids","e":[
 "csw025_clarabarton_bbs_64kb.mp3|404|Clara Barton|Mary Stoyell Stimpson",
 "csw025_hansinluck_tjb_64kb.mp3|853|Hans in Luck|Kate Douglas Wiggin",
 "csw025_honoringparents_ngn_64kb.mp3|381|Honoring Parents|Anonymous",
@@ -171,7 +171,7 @@
 "csw025_mrjeremyfisher_ar_64kb.mp3|306|The Tale of Mr. Jeremy Fisher|Beatrix Potter",
 "csw025_oneaprilday_ar_64kb.mp3|759|One April Day|Mabel Henrietta Spielmann",
 "csw025_snailrosetree_sb_64kb.mp3|353|The Snail and the Rose-Tree|Hans Christian Andersen"]},
-{"i":"childrensshortworks026_1810_librivox","e":[
+{"i":"childrensshortworks026_1810_librivox","g":"kids","e":[
 "csw026_cargoforcallisto_mp_64kb.mp3|722|Cargo for Callisto|Richard Mace Elam",
 "csw026_chinchinkobakama_cm_64kb.mp3|496|Chin-Chin Kobokama|Lafcadio Hearn",
 "csw026_homeholidays_dac_64kb.mp3|887|Home for the Holidays|Horatio Alger, Jr.",
@@ -184,7 +184,7 @@
 "csw026_unclewiggilylemonadestand_nr_64kb.mp3|340|Uncle Wiggily's Lemonade Stand|Howard R. Garis",
 "csw026_unclewiggilyqueerumbrella_nr_64kb.mp3|331|Uncle Wiggily's Queer Umbrellas|Howard R. Garis",
 "csw026_unclewiggilysquirtgun_nr_64kb.mp3|316|Uncle Wiggily’s Squirt Gun|Howard R. Garis"]},
-{"i":"childrensshortworks027_1902_librivox","e":[
+{"i":"childrensshortworks027_1902_librivox","g":"kids","e":[
 "csw027_brementownmusicians_nd_64kb.mp3|435|The Bremen Town Musicians|Jacob & Wilhelm Grimm",
 "csw027_demonmountain_wc_64kb.mp3|765|The Demon of the Mountain|Katharine Pyle",
 "csw027_funandnonsense_mt_64kb.mp3|322|Fun and Nonsense|George Willard Bonte",
@@ -195,7 +195,7 @@
 "csw027_princeanddragons_mt_64kb.mp3|2465|The Prince and the Dragons|Tudor Jenks",
 "csw027_sultansversus_mt_64kb.mp3|1166|The Sultan's Verses|Tudor Jenks",
 "csw027_wonderfulringl_cm_64kb.mp3|1881|The Wonderful Ring|Katharine Pyle"]},
-{"i":"childrensshortworks029_1907_librivox","e":[
+{"i":"childrensshortworks029_1907_librivox","g":"kids","e":[
 "csw029_anelectricalerror_ap_64kb.mp3|635|An Electrical Error|John Kendrick Bangs",
 "csw029_cinderella_mlr_64kb.mp3|499|Cinderella|Anonymous",
 "csw029_fairiesborrowedmoon_asm_64kb.mp3|374|How the Fairies Borrowed the Moon|Abbie Phillips Walker",
@@ -208,21 +208,21 @@
 "csw029_thesixswans_mlr_128kb_data_64kb.mp3|714|The Six Swans|Andrew Lang",
 "csw029_tigerbrahmanjackal_ab_64kb.mp3|360|The Tiger, the Brahman and the Jackal|Joseph Jacobs",
 "csw029_uglyduckling_ab_64kb.mp3|1565|The Ugly Duckling|Hans Christian Andersen"]},
-{"i":"childrensshortworks030_1908_librivox","e":[
+{"i":"childrensshortworks030_1908_librivox","g":"kids","e":[
 "csw030_happyandgaymarchingaway_cjph_64kb.mp3|328|Happy and Gay Marching Away|Unknown",
 "csw030_littleplayfellows_cjph_64kb.mp3|320|Little Playfellows|Unknown",
 "csw030_lizzielindsay_bbs_64kb.mp3|1068|Lizzie Lindsay|Mary Esther Miller MacGregor",
 "csw030_rags_th_64kb.mp3|528|Rags (The Story of a Dog)|Karen Niemann",
 "csw030_threebears_cjph_64kb.mp3|369|The Three Bears|Anonymous",
 "csw030_threelittlepigs_cjph_64kb.mp3|321|The Story of the Three Little Pigs|Unknown"]},
-{"i":"childrensshortworks031_1908_librivox","e":[
+{"i":"childrensshortworks031_1908_librivox","g":"kids","e":[
 "csw031_apowerfulfriend_cjph_64kb.mp3|509|A Powerful Friend|E. Nesbit",
 "csw031_fairyring_sf_64kb.mp3|502|The Fairy Ring|Johnny Gruelle",
 "csw031_goodytwoshoes_cjph_64kb.mp3|647|Goody Two Shoes|Walter Crane",
 "csw031_hundredthprincess_cm_64kb.mp3|1271|The Hundredth Princess|Evelyn Sharp",
 "csw031_oldwondereyes_cjph_64kb.mp3|347|Old Wonder-Eyes|Sara Jane Lippincott",
 "csw031_pigbetty_cjph_64kb.mp3|1192|Pig-Betty|Mary Louisa Molesworth"]},
-{"i":"childrensshortworks032_1911_librivox","e":[
+{"i":"childrensshortworks032_1911_librivox","g":"kids","e":[
 "csw032_bleedingheart_sf_64kb.mp3|936|The Legend of the Bleeding Heart|Annie Fellows Johnston",
 "csw032_bucklemyshoepicturebook_cjph_64kb.mp3|405|The Buckle My Shoe Picture Book|Walter Crane",
 "csw032_littlegirltoherflowers_lp_64kb.mp3|341|A Little Girl to her Flowers in Verse|Anonymous",
@@ -230,7 +230,7 @@
 "csw032_myadventurewithalion_rl_64kb.mp3|1070|My Adventure with a Lion|Algernon Blackwood",
 "csw032_ozmaandthelttlewizard_cf_64kb.mp3|745|Ozma and the little Wizard|L. Frank Baum",
 "csw032_taleofjohnnytownmouse_cjph_64kb.mp3|472|The Tale of Johnny Town-Mouse|Beatrix Potter"]},
-{"i":"childrensshortworks033_2002_librivox","e":[
+{"i":"childrensshortworks033_2002_librivox","g":"kids","e":[
 "csw033_buckwheat_ss_64kb.mp3|315|The Buckwheat|Hans Christian Andersen",
 "csw033_catsanddogs_ejw_64kb.mp3|1299|Cats and Dogs|Unknown",
 "csw033_howalphabetmade_pn_64kb.mp3|1175|How The Alphabet Was Made|Rudyard Kipling",
@@ -238,7 +238,7 @@
 "csw033_littlebopeep_cjph_64kb.mp3|323|Little Bo-Peep|Joseph Martin Kronheim",
 "csw033_sunbeamzephyr_rap_64kb.mp3|796|Sunbeam and Zephyr|Joseph Randolph Brown",
 "csw033_weirdwitch_cm_64kb.mp3|1372|The Weird Witch of the Willow Herb|Evelyn Sharp"]},
-{"i":"childrensshortworks034_2005_librivox","e":[
+{"i":"childrensshortworks034_2005_librivox","g":"kids","e":[
 "csw034_allaboutlittlesmallredhen_hlb_64kb.mp3|571|All About the Little Small Red Hen|Anonymous",
 "csw034_captureoffathertime_th_64kb.mp3|1071|The Capture of Father Time|L. Frank Baum",
 "csw034_goodytwoshoes_cf_64kb.mp3|977|Goody Two-Shoes|Anonymous",
@@ -249,7 +249,7 @@
 "csw034_thegoodseamonster_bnc_64kb.mp3|361|The Good Sea Monster|Abbie Phillips Walker",
 "csw034_thewiseoldgander_bnc_64kb.mp3|542|The Wise Old Gander|Abbie Phillips Walker",
 "csw034_yvashkawithbearsear_cm_64kb.mp3|613|The Story of Yvashka With the Bear's Ear|Anonymous"]},
-{"i":"childrensshortworks035_2006_librivox","e":[
+{"i":"childrensshortworks035_2006_librivox","g":"kids","e":[
 "csw035_aqueerhidingplace_cjph_64kb.mp3|504|A Queer Hiding-Place|Mary Louisa Molesworth",
 "csw035_piglingbland_mnm_64kb.mp3|1760|The Tale of Pigling Bland|Beatrix Potter",
 "csw035_snowwhiterosered_vk_64kb.mp3|813|Snow White and Rose Red|Jacob & Wilhelm Grimm",
@@ -258,12 +258,12 @@
 "csw035_taleofpeterrabbit_cmw_64kb.mp3|306|The Tale of Peter Rabbit|Christina Maria Wendt",
 "csw035_thehappyfamily_bb_64kb.mp3|494|The Happy Family|Hans Christian Andersen",
 "csw035_theoldhouse_bb_64kb.mp3|1080|The Old House|Hans Christian Andersen"]},
-{"i":"childrensshortworks036_2007_librivox","e":[
+{"i":"childrensshortworks036_2007_librivox","g":"kids","e":[
 "csw036_fairerthanafairy_sbw_64kb.mp3|780|Fairer-than-a-fairy|Andrew Lang",
 "csw036_houseinwood_sbw_64kb.mp3|445|The House in the Wood|Andrew Lang",
 "csw036_mollywhuppie_sbw_64kb.mp3|373|Molly Whuppie|Joseph Jacobs",
 "csw036_thebutterfly_cjph_64kb.mp3|567|The Butterfly|Charlotte Maria Tucker"]},
-{"i":"childrensshortworks037_2008_librivox","e":[
+{"i":"childrensshortworks037_2008_librivox","g":"kids","e":[
 "csw037_blacksheep_mlm_64kb.mp3|486|Mother Goose in Prose|L. Frank Baum",
 "csw037_connlaandthemaiden_er_64kb.mp3|358|Connla and the Fairy Maiden|Joseph Jacobs",
 "csw037_earlmardaughter_er_64kb.mp3|423|Earl Mar's Daughter|Joseph Jacobs",
@@ -274,7 +274,7 @@
 "csw037_thequeenoflanternland_er_64kb.mp3|1153|The Queen of Lantern Land|Henry Beston",
 "csw037_threedogs_ag_64kb.mp3|594|The Three Dogs|Jacob & Wilhelm Grimm",
 "csw037_wickedprince_sdt_64kb.mp3|351|The Wicked Prince|Hans Christian Andersen"]},
-{"i":"childrensshortworks038_2008_librivox","e":[
+{"i":"childrensshortworks038_2008_librivox","g":"kids","e":[
 "csw038_bookofnonsense_64kb.mp3|1584|Book of Nonsense|Edward Lear",
 "csw038_magicianstea_cm_64kb.mp3|1408|The Magician's Tea Party|Evelyn Sharp",
 "csw038_oneeyetwoeyethreeeye_tr_64kb.mp3|921|One Eye, Two Eyes, Three Eyes|Jacob & Wilhelm Grimm",
@@ -283,27 +283,27 @@
 "csw038_pumpkin_bbs_64kb.mp3|307|The Story of the Pumpkin|Norma B. Carson",
 "csw038_themandarinandthebutteryfly_mh_64kb.mp3|984|The Mandarin and the Butterfly|L. Frank Baum",
 "csw038_twelvedancingprincesses_sbw_64kb.mp3|1151|The Twelve Dancing Princesses|Andrew Lang"]},
-{"i":"childrensshortworks039_2008_librivox","e":[
+{"i":"childrensshortworks039_2008_librivox","g":"kids","e":[
 "csw039_fairyvioletlostwings_jb_64kb.mp3|2504|How the Fairy Violet Lost and Won Her Wings|Marianne L. B. Ker",
 "csw039_finestliarinworld_sbw_64kb.mp3|400|The Finest Liar in the World|Andrew Lang",
 "csw039_kingthrushbeard_sb_64kb.mp3|508|King Thrushbeard|Jacob & Wilhelm Grimm",
 "csw039_littleredcap_fp_64kb.mp3|442|Little Red Cap|Jacob & Wilhelm Grimm",
 "csw039_rumplestiltskin_km_64kb.mp3|449|Rumplestiltskin|Jacob & Wilhelm Grimm",
 "csw039_threeheadsofwell_sbw_64kb.mp3|418|The Three Heads of the Well|Joseph Jacobs"]},
-{"i":"childrensshortworks040_2009_librivox","e":[
+{"i":"childrensshortworks040_2009_librivox","g":"kids","e":[
 "csw040_giantcrab_rm_64kb.mp3|330|The Giant Crab|W. H. D. Rouse",
 "csw040_princessinchest_sbw_64kb.mp3|1221|The Princess in the Chest|Andrew Lang",
 "csw040_sellerofdreams_ag_64kb.mp3|737|The Seller of Dreams|Henry Beston",
 "csw040_thefalsecollar_sb_64kb.mp3|302|The False Collar|Hans Christian Andersen",
 "csw040_thefarmerandthebadger_mh_64kb.mp3|981|The Farmer and the Badger|Yei Theodora Ozaki",
 "csw040_whitegifts_ta_64kb.mp3|421|The Legends Of The White Gifts|Phebe A. Curtiss"]},
-{"i":"childrensshortworks041_2010_librivox","e":[
+{"i":"childrensshortworks041_2010_librivox","g":"kids","e":[
 "csw041_palaceonthefloor_cm_64kb.mp3|1101|The Palace on the Floor|Evelyn Sharp",
 "csw041_rumpelstiltzkin_gl_64kb.mp3|400|Rumpelstiltzkin|Jacob & Wilhelm Grimm",
 "csw041_storytheswallowdidnttell_bc_64kb.mp3|702|The Story the Swallow Didn't Tell|Clara Dillingham Pierson",
 "csw041_thesillyjellyfish_ps_64kb.mp3|391|The Silly Jelly-Fish|Basil Hall Chamberlain",
 "csw041_thestoryofamother_sb_64kb.mp3|644|The Story of a Mother|Hans Christian Andersen"]},
-{"i":"childrensshortworks042_2011_librivox","e":[
+{"i":"childrensshortworks042_2011_librivox","g":"kids","e":[
 "csw042_charmedring_sp_64kb.mp3|925|The Charmed Ring|Joseph Jacobs",
 "csw042_devilwiththreegoldenhairs_sp_64kb.mp3|959|The Devil with the Three Golden Hairs|Jacob & Wilhelm Grimm",
 "csw042_dinnerranaway_cm_64kb.mp3|357|The Dinner That Ran Away|Carolyn Sherwin Bailey",
@@ -311,7 +311,7 @@
 "csw042_goosegirl_kt_64kb.mp3|303|The Goose Girl|Arnold Munk",
 "csw042_oneeyetwoeyesthreeeyes_dd_64kb.mp3|759|Little One-Eye, Two-Eyes, and Three-Eyes|Jacob & Wilhelm Grimm",
 "csw042_thedevotedfriend_sp_64kb.mp3|1481|The Devoted Friend|Oscar Wilde"]},
-{"i":"childrensshortworks043_2101_librivox","e":[
+{"i":"childrensshortworks043_2101_librivox","g":"kids","e":[
 "csw043_fairest_bbs_64kb.mp3|348|For the Fairest|Norma B. Carson",
 "csw043_hansthehedgehog_am_64kb.mp3|804|Hans the Hedgehog|Jacob & Wilhelm Grimm",
 "csw043_howjackwentouttoseekhisfortune_spa_64kb.mp3|415|How Jack Went Out to Seek His Fortune|Joseph Jacobs",
@@ -320,39 +320,39 @@
 "csw043_taleofmrstittlemouse_an_64kb.mp3|628|The Tale of Mrs. Tittlemouse|Beatrix Potter",
 "csw043_thecandycountry_am_64kb.mp3|2097|The Candy Country|Louisa May Alcott",
 "csw043_winteradventure_bbs_64kb.mp3|384|A Winter Adventure|Norma B. Carson"]},
-{"i":"childrensshortworks044_2104_librivox","e":[
+{"i":"childrensshortworks044_2104_librivox","g":"kids","e":[
 "csw044_babayaga_ss_64kb.mp3|584|Baba Yaga|Various",
 "csw044_fairybox_ttam_64kb.mp3|1153|The Fairy Box|Louisa May Alcott",
 "csw044_howwalethroat_nd_64kb.mp3|452|How the Wale Got His Throat|Rudyard Kipling",
 "csw044_piggygirl_tt_64kb.mp3|469|The Piggy Girl|Louisa May Alcott",
 "csw044_unclewiggilystoothache_cf_64kb.mp3|768|Uncle Wiggily's Toothache|Howard R. Garis",
 "csw044_wisegirl_gp_128kbp_64kb.mp3|750|The Wise Girl|Katharine Pyle"]},
-{"i":"childrensshortworks045_2105_librivox","e":[
+{"i":"childrensshortworks045_2105_librivox","g":"kids","e":[
 "csw045_goodluckisbetter_cm_64kb.mp3|599|Good Luck is Better Than Gold|Juliana Horatia Gatty Ewing",
 "csw045_littleredhen_je_64kb.mp3|543|The Little Red Hen|Florence White Williams",
 "csw045_storyofmrstubbs_re_64kb.mp3|1155|The Story of Mrs. Tubbs|Hugh Lofting"]},
-{"i":"childrensshortworks046_2106_librivox","e":[
+{"i":"childrensshortworks046_2106_librivox","g":"kids","e":[
 "csw046_girlwhoownedabear_jbw_64kb.mp3|917|The Girl Who Owned a Bear|L. Frank Baum",
 "csw046_littlematchgirl_ko_64kb.mp3|392|The Little Match Girl|Hans Christian Andersen",
 "csw046_littlethumbelinat_vb_64kb.mp3|1706|Little Thumbelina|Hans Christian Andersen",
 "csw046_raggedyannlearnsalesson_he_64kb.mp3|522|Raggedy Ann Learns A Lesson|Johnny Gruelle",
 "csw046_recipeforahappyday_he_64kb.mp3|335|Recipe for a Happy Day|Johnny Gruelle",
 "csw046_talejohnnytownmouse_je_64kb.mp3|478|The Tale of Johnny Town Mouse|Beatrix Potter"]},
-{"i":"childrensshortworks047_2112_librivox","e":[
+{"i":"childrensshortworks047_2112_librivox","g":"kids","e":[
 "csw047_babayaga_vm_64kb.mp3|383|The Baba Yaga|William Ralston Shedden-Ralston",
 "csw047_howcamelgothishump_lks_64kb.mp3|382|How the Camel Got His Hump|Rudyard Kipling",
 "csw047_leifandhisnewland_vm_64kb.mp3|635|Leif and His New Land|Jennie Hall",
 "csw047_sixgiantsgriffin_cf_64kb.mp3|1124|Six Giants and a Griffin|Sarah Elizabeth Birdsall Otis Edey",
 "csw047_theoldoaktree_cb_64kb.mp3|481|The Old Oak Tree|Miss Moncrieff",
 "csw047_treasureinthehouse_sr_64kb.mp3|320|The Treasure in the House|Carolyn Sherwin Bailey"]},
-{"i":"childrensshortworks048_2202_librivox","e":[
+{"i":"childrensshortworks048_2202_librivox","g":"kids","e":[
 "csw048_howrhinocerosgothisskin_lv_64kb.mp3|372|How the Rhinoceros Got His Skin|Rudyard Kipling",
 "csw048_nightingaleandtherose_sk_64kb.mp3|1049|The Nightingale and the Rose|Oscar Wilde",
 "csw048_taleofpeterrabbit_rj_64kb.mp3|410|The Tale of Peter Rabbit|Beatrix Potter",
 "csw048_themagicbonbons_bke_64kb.mp3|989|The Magic Bon Bons|L. Frank Baum",
 "csw048_theskippingshoes_eke_64kb.mp3|987|The Skipping Shoes|Louisa May Alcott",
 "csw048_whittingtonandhiscat_cjs_64kb.mp3|1048|Whittington and His Cat|Joseph Jacobs"]},
-{"i":"childrensshortworks049_2206_librivox","e":[
+{"i":"childrensshortworks049_2206_librivox","g":"kids","e":[
 "csw049_benjaminbunny_ar_64kb.mp3|572|The Tale Of Benjamin Bunny|Beatrix Potter",
 "csw049_cockyloo_eg_64kb.mp3|837|Cockyloo|Louisa May Alcott",
 "csw049_edithasburglar_ar_64kb.mp3|1700|Editha's Burglar|Frances Hodgson Burnett",
@@ -362,20 +362,20 @@
 "csw049_talemrstiggywinkle_je_64kb.mp3|492|The Tale of Mrs.Tiggy Winkle|Beatrix Potter",
 "csw049_threesillies_kt_64kb.mp3|495|The Three Sillies|Anonymous",
 "csw049_welshrabbit_cf_64kb.mp3|347|Welsh Rabbits and Hunted Hares|William Elliot Griffis"]},
-{"i":"childrensshortworks050_2208_librivox","e":[
+{"i":"childrensshortworks050_2208_librivox","g":"kids","e":[
 "csw050_happyprince_jbm_64kb.mp3|1480|The Happy Prince|Oscar Wilde",
 "csw050_mytwinkitties_cnr_64kb.mp3|471|My Twin Kitties|Edna Groff Deihl",
 "csw050_selfishgiant_jbm_64kb.mp3|704|The Selfish Giant|Oscar Wilde",
 "csw050_taleofjemimapuddleduck_tbb_64kb.mp3|550|The Tale of Jemima Puddle-Duck|Beatrix Potter",
 "csw050_treeofswords_cs_64kb.mp3|638|The Tree of Swords|Abbie Phillips Walker",
 "csw050_williemouse_tbb_64kb.mp3|320|Willie Mouse|Alta Tabor"]},
-{"i":"childrensshortworks051_2212_librivox","e":[
+{"i":"childrensshortworks051_2212_librivox","g":"kids","e":[
 "csw051_grimmsnowred_de_64kb.mp3|841|Snow-White and Rose-Red|Jacob & Wilhelm Grimm",
 "csw051_piepattypan_bh_64kb.mp3|983|The Tale of the Pie and the Patty-Pan|Beatrix Potter",
 "csw051_storyoffirsthummingbird_kel_64kb.mp3|414|The Story of the First Hummingbird|Florence Holbrook",
 "csw051_taletomkitten_lg_64kb.mp3|315|The Tale of Tom Kitten|Beatrix Potter",
 "csw051_thumbelina_hp_64kb.mp3|1501|Thumbelina|Hans Christian Andersen"]},
-{"i":"childrensshortworks052_2304_librivox","e":[
+{"i":"childrensshortworks052_2304_librivox","g":"kids","e":[
 "csw052_babybearwalrus_es_64kb.mp3|1062|Baby Polar Bear and the Walrus|Charles E. Kilbourne",
 "csw052_catwhowalked_lsj_64kb.mp3|1449|The Cat Who Walked by Himself|Rudyard Kipling",
 "csw052_jessiesdollar_es_64kb.mp3|765|Jessie's Dollar|Amanda Minnie Douglas",
@@ -385,7 +385,7 @@
 "csw052_threelittlepigs_nr_64kb.mp3|343|The Story of the Three Little Pigs|L. Leslie Brooke",
 "csw052_unclewiggilysnow_tm_64kb.mp3|319|Uncle Wiggily is Snowballed by Fox and Wolf|Howard R. Garis",
 "csw052_unmannerlytiger_tm_64kb.mp3|488|The Unmannerly Tiger|William Elliot Griffis"]},
-{"i":"childrensshortworks053_2308_librivox","e":[
+{"i":"childrensshortworks053_2308_librivox","g":"kids","e":[
 "csw053_eeyoresbirthdaypresents_wa_64kb.mp3|1246|In Which Eeyore Has a Birthday and Gets Two Presents|A. A. Milne",
 "csw053_gingerandpickles_nm_64kb.mp3|574|The Tale of Ginger and Pickles|Beatrix Potter",
 "csw053_houseofcandy_bwc_64kb.mp3|635|The House of Candy|Božena Němcová",
@@ -395,7 +395,7 @@
 "csw053_thewisegraycat_cr_64kb.mp3|1329|The Wise Gray Cat|Caroline Hofman",
 "csw053_tingalingmagicians_ls_64kb.mp3|2754|Ting-A-Ling and the Five Magicians|Frank R. Stockton",
 "csw053_whichisbest_lsj_64kb.mp3|1120|Which is Best|Howard Pyle"]},
-{"i":"childrensshortworks054_2401_librivox","e":[
+{"i":"childrensshortworks054_2401_librivox","g":"kids","e":[
 "csw054_briarrose_ib_64kb.mp3|513|Briar Rose|Jacob & Wilhelm Grimm",
 "csw054_catandmouse_ib_64kb.mp3|333|Cat and Mouse in Partnership|Jacob & Wilhelm Grimm",
 "csw054_chipmunkwhochattered_tb_64kb.mp3|418|The Chipmunk Who Chattered too Much|Carolyn Sherwin Bailey",
@@ -404,7 +404,7 @@
 "csw054_swineherd_dmb_64kb.mp3|493|The Swineherd|Hans Christian Andersen",
 "csw054_twelvedancingprincesses_ib_64kb.mp3|514|The Twelve Dancing Princesses|Jacob & Wilhelm Grimm",
 "csw054_willowwrenandbear_ib_64kb.mp3|317|The Willow Wren and the Bear|Jacob & Wilhelm Grimm"]},
-{"i":"childrensshortworks056_2406_librivox","e":[
+{"i":"childrensshortworks056_2406_librivox","g":"kids","e":[
 "csw056_clytie_zx_64kb.mp3|332|Clytie|Jean Lang",
 "csw056_daddytakesustothegarden_ap_64kb.mp3|1142|Daddy Takes Us to the Garden|Howard R. Garis",
 "csw056_emperorsnewcloths_ks_64kb.mp3|769|The Emperor's New Clothes|Hans Christian Andersen",
@@ -416,7 +416,7 @@
 "csw056_rumpelstilskin_ks_64kb.mp3|429|Rumpelstiltskin|Hans Christian Andersen",
 "csw056_theredshoes_ks_64kb.mp3|869|The Red Shoes|Hans Christian Andersen",
 "csw056_thetwelvemonths_mmd_64kb.mp3|992|The Twelve Months - A Slav Legend|Frances Jenkins Olcott"]},
-{"i":"childrensshortworks057_2412_librivox","e":[
+{"i":"childrensshortworks057_2412_librivox","g":"kids","e":[
 "csw057_bunnikenscamp_nf_64kb.mp3|1190|The Bunnikens-Bunnies in Camp|Edith B. Davidson",
 "csw057_feliciaandthepinks_sp_64kb.mp3|991|Felicia and the Pot of Pinks|Andrew Lang",
 "csw057_goblinsturnedtostones_syk_64kb.mp3|810|The Goblins Turned To Stones|William Elliot Griffis",
@@ -424,20 +424,20 @@
 "csw057_sallysoapbubble_cr_64kb.mp3|1453|Sally Soapbubble and Her Silver Fish|Margaret Edith Gross",
 "csw057_taleofsquirrelnutkin_kb_64kb.mp3|518|The Tale of Squirrel Nutkin|Beatrix Potter",
 "csw057_theapricottree_jp_64kb.mp3|1957|The Apricot Tree|Unknown"]},
-{"i":"childrensshortworks058_2504_librivox","e":[
+{"i":"childrensshortworks058_2504_librivox","g":"kids","e":[
 "csw058_lastdream_ts_64kb.mp3|963|The Last Dream of the Old Oak|Hans Christian Andersen",
 "csw058_littlesusan_kv_64kb.mp3|486|Little Susan and her Lamb|American Sunday School Union",
 "csw058_tenkittens_kv_64kb.mp3|2165|Ten Kittens|G. A. Puckett",
 "csw058_threedeafmen_sds_64kb.mp3|315|The Story of the Three Deaf Men|Adeline Georgiana Isabel Kingscote",
 "csw058_twelvewildgeese_nm_64kb.mp3|827|The Twelve Wild Geese|Patrick Kennedy",
 "csw058_whitecat_pc_64kb.mp3|876|The White Cat|Madame d' Aulnoy"]},
-{"i":"childrensshortworks059_2511_librivox","e":[
+{"i":"childrensshortworks059_2511_librivox","g":"kids","e":[
 "csw059_bluenosedwitch_adr_64kb.mp3|1483|The Blue Nosed Witch|Margaret Embry",
 "csw059_fivebrothers_jef_64kb.mp3|927|The Five Brothers|Unknown",
 "csw059_holdfast_kmp_64kb.mp3|890|Hold Fast|Charlotte Maria Tucker (A. L. O. E.)",
 "csw059_tailorofgloucester_ew_64kb.mp3|1069|The Tailor of Gloucester|Beatrix Potter",
 "csw059_thelittlemermaid_cms_64kb.mp3|3191|The Little Mermaid|Hans Christian Andersen"]},
-{"i":"childrensshortworks05_1002_librivox","e":[
+{"i":"childrensshortworks05_1002_librivox","g":"kids","e":[
 "kidsshortworks005_01rumpelstiltskin_jc_64kb.mp3|390|Rumpestiltskin|The Brothers Grimm",
 "kidsshortworks005_02stonecutter_jl_64kb.mp3|455|The Stone-Cutter|Laure Claire Foucher - editor",
 "kidsshortworks005_03princekindhearted_jl_64kb.mp3|699|Prince Kindhearted|Laure Claire Foucher",
@@ -446,7 +446,7 @@
 "kidsshortworks005_10storyofruth_bt_64kb.mp3|1163|A Farmer's Wife - The Story of Ruth|J H Willard",
 "kidsshortworks005_13pipplepopple_dgd_64kb.mp3|999|The Story of the Seven Families of the Lake Pipple-Popple|Edward Lear",
 "kidsshortworks005_15dummlingandthe3feathers_pm_64kb.mp3|450|Dummling and the Three Feathers|The Brothers Grimm"]},
-{"i":"childrensshortworks060_2604_librivox","e":[
+{"i":"childrensshortworks060_2604_librivox","g":"kids","e":[
 "csw060_arsenicators_aa_64kb.mp3|1300|The Arsenicators|E. Nesbit",
 "csw060_diamondsandtoads_jd_64kb.mp3|346|Diamonds and Toads|Unknown",
 "csw060_dopters_gln_64kb.mp3|1667|The 'Dopters|Aileen Cleveland Higgins",
@@ -459,7 +459,7 @@
 "csw060_snowdrop_cc_64kb.mp3|927|Snowdrop|Jacob & Wilhelm Grimm",
 "csw060_thewolfandthesevenlittlekids_ar_64kb.mp3|489|The Wolf and the Seven Little Kids|Jacob & Wilhelm Grimm",
 "csw060_valueandvirtue_aa_64kb.mp3|1934|An Object of Value and Virtue|E. Nesbit"]},
-{"i":"childrensshortworks06_1005_librivox","e":[
+{"i":"childrensshortworks06_1005_librivox","g":"kids","e":[
 "kidsshortworks006_01thevelveteenrabbit_jp_64kb.mp3|1525|The Velveteen Rabbit|Margery Williams Bianco",
 "kidsshortworks006_03threelittlepigs_rt_64kb.mp3|317|The Story of the 3 Little Pigs|L. Leslie Brooke",
 "kidsshortworks006_04travellingmusicians_jp_64kb.mp3|564|The Travelling Musician|Brothers Grimm",
@@ -468,14 +468,14 @@
 "kidsshortworks006_09allerleirauh_elli_64kb.mp3|638|Allerleirauh; or the many-furred creature|Andrew Lang",
 "kidsshortworks006_10thenightingale_se_64kb.mp3|1826|The Nightingale|Hans Christian Andersen",
 "kidsshortworks006_11emperorsnewclothes_jp_64kb.mp3|807|The Emperor's New Clothes|Hans Christian Anderson"]},
-{"i":"childrensshortworks07_1006_librivox","e":[
+{"i":"childrensshortworks07_1006_librivox","g":"kids","e":[
 "kidsshortworks007_02moralalphabet_ghs_64kb.mp3|1117|A Moral Alphabet|Hilaire Belloc",
 "kidsshortworks007_03princehyacinth_bt_64kb.mp3|948|Prince Hyacinth and the Fair Little Princess|Andrew Lang",
 "kidsshortworks007_10cleopatra_ck_64kb.mp3|346|Cleopatra or the Reformed Little Tyrant|M. Berquin(1747-1791)",
 "kidsshortworks007_12littleheroofhaarlem_lc_64kb.mp3|416|The Little Hero of Haarlem|Sarah Cone Bryant",
 "kidsshortworks007_13winter_p_64kb.mp3|329|Winter|Unknown",
 "kidsshortworks007_14thumbling_gds_64kb.mp3|1616|Thumbling|Hans Christian Andersen"]},
-{"i":"childrensshortworks08_1007_librivox","e":[
+{"i":"childrensshortworks08_1007_librivox","g":"kids","e":[
 "kidsshortworks008_01josephthedreamer_mas_64kb.mp3|1404|Joseph the Dreamer|Amy Steedman(?:?)",
 "kidsshortworks008_02threesillies_rvb_64kb.mp3|410|The Three Sillies|Joseph Jacobs(1854-1916)",
 "kidsshortworks008_03piratespocketbook_lm_64kb.mp3|743|The Pirate's Pocket Book|Dion Clayton Calthrop(1878-1937)",
@@ -485,7 +485,7 @@
 "kidsshortworks008_09howdavidsparedsaulslife_ref_64kb.mp3|436|How David Spared Saul's Life|Jesse Lyman Hurlbut (1843 - 1930)",
 "kidsshortworks008_10lifeofpoorpuss_bt_64kb.mp3|556|The Life and Adventures of Poor Puss|Lucy Gray,(?-?)",
 "kidsshortworks008_11briarrose_src_64kb.mp3|430|Grimm's Fairy Stories - Briar Rose|Jacob(1785-1863) & Wilhelm(1786 - 1859) Grimm"]},
-{"i":"childrensshortworks09_1010_librivox","e":[
+{"i":"childrensshortworks09_1010_librivox","g":"kids","e":[
 "childrensshortworks009_allaboutlittlehen_tb_64kb.mp3|399|All About The Little Red Hen|Anonymous",
 "childrensshortworks009_beautifulworld_hh_64kb.mp3|418|The Beautiful World|Amy Steedman(?-?)",
 "childrensshortworks009_beautybeast_bt_64kb.mp3|2147|Beauty and the Beast|Gabrielle de Villeneuve (1695-1755)",
@@ -493,7 +493,7 @@
 "childrensshortworks009_magicfiddle_mgt_64kb.mp3|542|The Magic Fiddle|Clifton Johnson (1885-1935)",
 "childrensshortworks009_magicjar_et_64kb.mp3|582|The Magic Jar|Juliana Horatia Gatty Ewing (1842-1885)",
 "childrensshortworks009_whenmotherfellill_cs_64kb.mp3|807|When Mother Fell Ill|Eleanor H. Porter (1868-1920)"]},
-{"i":"childrensshortworks11_1102_librivox","e":[
+{"i":"childrensshortworks11_1102_librivox","g":"kids","e":[
 "childrensshortworks011_angel_jp_64kb.mp3|502|The Angel|Hans Christian Andersen",
 "childrensshortworks011_butterfly_jp_64kb.mp3|509|The Butterfly|Hans Christian Andersen",
 "childrensshortworks011_doctorknowall_sb_64kb.mp3|320|Doctor Knowall|The Brothers Grimm",
@@ -503,7 +503,7 @@
 "childrensshortworks011_motherholle_djk_64kb.mp3|545|Mother Holle|The Brothers Grimm",
 "childrensshortworks011_salad_sb_64kb.mp3|743|The Salad|The Brothers Grimm",
 "childrensshortworks011_turnip_sb_64kb.mp3|459|The Turnip|The Brothers Grimm"]},
-{"i":"childrensshortworks12_1107_librivox","e":[
+{"i":"childrensshortworks12_1107_librivox","g":"kids","e":[
 "childrensshortworks012_01_glassdog_pr_64kb.mp3|1111|The Glass Dog|L. Frank Baum (1856-1919)",
 "childrensshortworks012_02_goblinandhuckster_crm_64kb.mp3|463|The Goblin and the Huckster|Hans Christian Andersen (1805-1875)",
 "childrensshortworks012_03_littleblacksambo_cc_64kb.mp3|429|The Story of Little Black Sambo|Helen Bannerman",
@@ -516,7 +516,7 @@
 "childrensshortworks012_13_tinderbox_cr_64kb.mp3|964|The Tinder-box|Hans Christian Andersen (1805-1875)",
 "childrensshortworks012_14_thedragonofthenorth_sl_64kb.mp3|1867|The Dragon of the North|Andrew Lang",
 "childrensshortworks012_15_tomthumb_ah_64kb.mp3|427|Tom Thumb|L. Leslie Brooke (1862-1940)"]},
-{"i":"childrensshortworks_018_1305_librivox","e":[
+{"i":"childrensshortworks_018_1305_librivox","g":"kids","e":[
 "childrensshortworks018_01_thedummythatlived_dh_64kb.mp3|969|The Dummy that Lived|L. Frank Baum",
 "childrensshortworks018_03_rhinogothisskin_fb_64kb.mp3|340|How the Rhinocerous Got His Skin|Rudyard Kipling",
 "childrensshortworks018_04_strangelittlegirl_tfr_64kb.mp3|3152|The Strange Little Girl by V.M.|Rudyard Kipling",
@@ -528,7 +528,7 @@
 "childrensshortworks018_12_wonderfulstory_mc_64kb.mp3|731|A Wonderful Story|Anonymous",
 "childrensshortworks018_13_thepieandthepattypan_mak_64kb.mp3|1290|The Pie and the Patty-Pan|Beatrix Potter",
 "childrensshortworks018_14_serpentwith8heads_alp_64kb.mp3|424|The Serpent with Eight Heads|Basil Hall Chamberlain"]},
-{"i":"childrensshortworksvol022_1606_librivox","e":[
+{"i":"childrensshortworksvol022_1606_librivox","g":"kids","e":[
 "csw022_catmaurice_ta_64kb.mp3|2390|The Cat-hood of Maurice|E. Nesbit",
 "csw022_catthatwalked_ta_64kb.mp3|1923|The Cat That Walked By Himself|Rudyard Kipling",
 "csw022_charlemagne_jb_64kb.mp3|303|Charlemagne and the Charcoal-burner|Anonymous",
@@ -539,14 +539,14 @@
 "csw022_oldmankangaroo_ta_64kb.mp3|534|The Sing Song of Old Man Kangaroo|Rudyard Kipling",
 "csw022_patchworkschool_mp_64kb.mp3|1393|The Patchwork School|Mary E. Wilkins Freeman",
 "csw022_prince2micekitchenmaids_bt_64kb.mp3|1497|The Prince, Two Mice, and some Kitchen Maids|E. Nesbit"]},
-{"i":"childrensshortworksvol024_1709_librivox","e":[
+{"i":"childrensshortworksvol024_1709_librivox","g":"kids","e":[
 "csw024_braboandgiant_lr_64kb.mp3|631|Brabo and the Giant|William Elliot Griffis",
 "csw024_caliphandgardner_dg_64kb.mp3|432|The Caliph and the Gardener|James Baldwin",
 "csw024_elvesandtheshoemaker_mjc_64kb.mp3|337|The Elves and the Shoemaker|Jacob & Wilhelm Grimm",
 "csw024_ghostwhowasafraid_dg_64kb.mp3|424|The Ghost Who Was Afraid of Being Bagged|Lal Behari Dey",
 "csw024_magicflower_jo_64kb.mp3|320|The Magic Flower|Maud Lindsay",
 "csw024_manwhowouldnotscold_dg_64kb.mp3|1081|The Man Who Would Not Scold|Norman Hinsdale Pitman"]},
-{"i":"childrensshortworksvol028_1907_librivox","e":[
+{"i":"childrensshortworksvol028_1907_librivox","g":"kids","e":[
 "csw028_ameliaranneandgreenumbrella_es_64kb.mp3|375|Ameliar-anne and the Green Umbrella|Constance Heward",
 "csw028_blackcatstinkerswife_fh_64kb.mp3|847|The Black Cats and the Tinker's Wife|Margaret Baker",
 "csw028_littlegirlscookery_bbs_64kb.mp3|752|Good Things for Breakfast|Olive Hyde Foster",
@@ -555,7 +555,7 @@
 "csw028_thestoryofblixiebimber_pm_64kb.mp3|406|The Story of Blixie Bimber and the Power of the Gold Buckskin Whincher|Carl Sandburg",
 "csw028_titty_vev_64kb.mp3|487|Titty Mouse and Tatty Mouse|Joseph Jacobs",
 "csw028_wish_ab_64kb.mp3|974|The Story of the Man Who Did Not Wish to Die|Yei Theodora Ozaki"]},
-{"i":"childrensshortworksvol055_2403_librivox","e":[
+{"i":"childrensshortworksvol055_2403_librivox","g":"kids","e":[
 "csw055_bagofrice_bb_64kb.mp3|976|My Lord Bag of Rice|Yei Theodora Ozaki",
 "csw055_eeyorelosestail_wja_64kb.mp3|615|In Which Eeyore Loses a Tail and Pooh Finds One|A. A. Milne",
 "csw055_frogprince_ib_64kb.mp3|402|The Frog Prince|Jacob & Wilhelm Grimm",
@@ -564,7 +564,7 @@
 "csw055_poohhunting_jd_64kb.mp3|431|In Which Pooh and Piglet Go Hunting and Nearly Catch a Woozle|A. A. Milne",
 "csw055_poohvisiting_jd_64kb.mp3|576|In Which Pooh Goes Visiting and Gets Into a Tight Place|A. A. Milne",
 "csw055_rapunzel_ib_64kb.mp3|487|Rapunzel|Jacob & Wilhelm Grimm"]},
-{"i":"childrensshortworksvolume023_1612_librivox","e":[
+{"i":"childrensshortworksvolume023_1612_librivox","g":"kids","e":[
 "csw023_fairerthanafairy_lt_64kb.mp3|2975|Fairer Than a Fairy|Charlotte-Rose de La force",
 "csw023_fifthofnovember_gb_64kb.mp3|967|All on a Fifth of November|Mabel Henrietta Spielmann",
 "csw023_howthewhalegothisthroat_jw_64kb.mp3|429|How the Whale Got His Throat|Rudyard Kipling",
@@ -591,7 +591,7 @@
 "epbutlershortstoriesvol1_08_butler_64kb.mp3|1223|Goat Feathers|Ellis Parker Butler",
 "epbutlershortstoriesvol1_10_butler_64kb.mp3|3292|Mike Flannery On Duty &amp\\|Ellis Parker Butler",
 "epbutlershortstoriesvol1_12_butler_64kb.mp3|3121|The Water Goats &amp\\|Ellis Parker Butler"]},
-{"i":"ghohor033_1905_librivox","e":[
+{"i":"ghohor033_1905_librivox","g":"horror","e":[
 "ghohor033_monkeyspaw_wwjacobs_lg_64kb.mp3|1524|The Monkey's Paw|W. W. Jacobs",
 "ghohor033_mummysfoot_gautier_eb_64kb.mp3|1726|The Mummy's Foot|Théophile Gautier",
 "ghohor033_musicoferichzann_lovecraft_fo_64kb.mp3|1196|The Music of Erich Zann|H. P. Lovecraft",
@@ -601,7 +601,7 @@
 "ghohor033_storyofsiren_forster_js_64kb.mp3|1220|The Story of the Siren|E. M. Forster",
 "ghohor033_summons_altimus_cm_64kb.mp3|1534|The Summons|Henry Altimus",
 "ghohor033_tree_lovecraft_fo_64kb.mp3|547|The Tree|H. P. Lovecraft"]},
-{"i":"ghohor034_1907_librivox","e":[
+{"i":"ghohor034_1907_librivox","g":"horror","e":[
 "ghohor034_atgate_mylajoclosser_bp_64kb.mp3|737|At the Gate|Myla Jo Closser",
 "ghohor034_background_saki_smf_64kb.mp3|526|The Background|Saki",
 "ghohor034_banshees_odonnell_ss_64kb.mp3|644|Banshees|Elliott O'Donnell",
@@ -618,7 +618,7 @@
 "ghohor034_return_blackwood_ljb_64kb.mp3|1003|The Return|Algernon Blackwood",
 "ghohor034_shrineofdeath_dilke_ljb_64kb.mp3|890|The Shrine of Death|Emilia Francis, Lady Dilke",
 "ghohor034_transfer_blackwood_ljb_64kb.mp3|2333|The Transfer|Algernon Blackwood"]},
-{"i":"ghohor035_1910_librivox","e":[
+{"i":"ghohor035_1910_librivox","g":"horror","e":[
 "ghohor035_apparition_maupassant_ns_64kb.mp3|1144|The Apparition|Guy de Maupassant",
 "ghohor035_deadspake_benson_rb_64kb.mp3|3011|And The Dead Spake|E. F. Benson",
 "ghohor035_devereuxsdream_lefanu_ce_64kb.mp3|2574|Devereux's Dream|Joseph Sheridan Le Fanu",
@@ -630,7 +630,7 @@
 "ghohor035_problemofhiddenmillion_futrelle_bp_64kb.mp3|1657|Problem of the Hidden Million|Jacques Futrelle",
 "ghohor035_problemofstolenbanknotes_futrelle_bp_64kb.mp3|2262|Problem of the Stolen Bank Notes|Jacques Futrelle",
 "ghohor035_reconciliation_hearn_ts_64kb.mp3|505|The Reconciliation|Lafcadio Hearn"]},
-{"i":"ghohor036_2003_librivox","e":[
+{"i":"ghohor036_2003_librivox","g":"horror","e":[
 "ghohor036_deadwifesphoto_mukerji_cm_64kb.mp3|652|His Dead Wife's Photograph|S. Mukerji",
 "ghohor036_emptyhouse_blackwood_eh_64kb.mp3|2622|The Empty House|Algernon Blackwood",
 "ghohor036_fakeersdrum_steel_el_64kb.mp3|572|The Fakeer's Drum|Flora Annie Steel",
@@ -645,7 +645,7 @@
 "ghohor036_motherandchild_bowker_dg_64kb.mp3|367|Mother And Child|James Bowker",
 "ghohor036_staleyfleminghallucinationr_bierce_dg_64kb.mp3|416|Staley Fleming's Hallucination|Ambrose Bierce",
 "ghohor036_tarn_walpole_rb_64kb.mp3|2038|The Tarn|Hugh Walpole"]},
-{"i":"ghohor037_2004_librivox","e":[
+{"i":"ghohor037_2004_librivox","g":"horror","e":[
 "ghohor037_darkmirror_quillercouch_dg_64kb.mp3|476|A Dark Mirror|Sir Arthur Thomas Quiller-Couch",
 "ghohor037_doomofthehouseofduryea_pierce_dg_64kb.mp3|2487|Doom of the House of Duryea|Earl Peirce",
 "ghohor037_highwayman_lorddunsany_dg_64kb.mp3|813|The Highwaymen|Lord Dunsany",
@@ -658,7 +658,7 @@
 "ghohor037_wakenotdeadpart1_ljb_64kb.mp3|2393|Wake Not the Dead, Part 1|Ernst Benjamin Salomo Raupach|1/3",
 "ghohor037_wakenotdeadpart2_ljb_64kb.mp3|1756|Wake Not the Dead, Part 2|Ernst Benjamin Salomo Raupach|2/3",
 "ghohor037_wakenotdeadpart3_ljb_64kb.mp3|1903|Wake Not the Dead, Part 3|Ernst Benjamin Salomo Raupach|3/3"]},
-{"i":"ghohor038_2005_librivox","e":[
+{"i":"ghohor038_2005_librivox","g":"horror","e":[
 "ghohor038_herbertwestreanimator1_lovecraft_fr_64kb.mp3|948|Herbert West - Reanimator: Part One - From the Dark|H. P. Lovecraft|1/6",
 "ghohor038_herbertwestreanimator2_lovecraft_fr_64kb.mp3|923|Herbert West - Reanimator: Part Two - The Plague Demon|H. P. Lovecraft|2/6",
 "ghohor038_herbertwestreanimator3_lovecraft_tg_64kb.mp3|904|Herbert West - Reanimator: Part Three: Six Shots by Moonlight|H. P. Lovecraft|3/6",
@@ -675,7 +675,7 @@
 "ghohor038_truthwholetruth_broughton_ae_64kb.mp3|1570|The Truth, the Whole Truth, and Nothing But the Truth|Rhoda Broughton",
 "ghohor038_voicefrompit_capes_dg_64kb.mp3|341|A Voice from the Pit|Bernard Capes",
 "ghohor038_werewolf_maryatt_dwd_64kb.mp3|2287|The Were-Wolf|Frederick Marryat"]},
-{"i":"ghohor039_2006_librivox","e":[
+{"i":"ghohor039_2006_librivox","g":"horror","e":[
 "ghohor039_blackdog_crane_dg_64kb.mp3|824|The Black Dog|Stephen Crane",
 "ghohor039_bywordofmouth_kipling_el_64kb.mp3|736|By Word of Mouth|Rudyard Kipling",
 "ghohor039_call_blackwood_dg_64kb.mp3|1762|The Call|Algernon Blackwood",
@@ -687,7 +687,7 @@
 "ghohor039_obstinatecorpse_peattie_dwd_64kb.mp3|488|Story of an Obstinate Corpse|Elia Wilkinson Peattie",
 "ghohor039_scarecrow_wormser_dwd_64kb.mp3|1288|The Scarecrow|G. Ranger Wormser",
 "ghohor039_wasitdream_maupassant_ljb_64kb.mp3|1187|Was It A Dream?|Guy de Maupassant"]},
-{"i":"ghohor040_2007_librivox","e":[
+{"i":"ghohor040_2007_librivox","g":"horror","e":[
 "ghohor040_charlesashmoretrail_bierece_dg_64kb.mp3|340|Charles Ashmore’s Trail|Ambrose Bierce",
 "ghohor040_deadwomanphotograph_holland_dg_64kb.mp3|539|The Dead Woman’s Photograph|W. Bob Holland",
 "ghohor040_diaryofmadman_maupassant_ljb_64kb.mp3|1272|The Diary of A Madman|Guy de Maupassant",
@@ -706,7 +706,7 @@
 "ghohor040_stjohnseve_gogol_dwd_64kb.mp3|2574|St. John’s Eve|Nikolai Vasilievich Gogol",
 "ghohor040_vanishingpatient_peattie_64kb.mp3|477|Story of the Vanishing Patient|Elia Wilkinson Peattie",
 "ghohor040_whitedog_sologub_dwd_64kb.mp3|804|The White Dog|Fyodor Sologub"]},
-{"i":"ghohor041_2008_librivox","e":[
+{"i":"ghohor041_2008_librivox","g":"horror","e":[
 "ghohor041_dagon_lovecraft_sc_64kb.mp3|933|Dagon|H. P. Lovecraft",
 "ghohor041_fingersfromthegrave_ranck_dg_64kb.mp3|1513|Fingers from the Grave|Edwin Carty Ranck",
 "ghohor041_heartonthemantel_everman_dg_64kb.mp3|1268|The Heart on the Mantel|Paul Everman",
@@ -716,7 +716,7 @@
 "ghohor041_owlear_erckmannchatrain_dbg_64kb.mp3|1245|The Owl's Ear|Émile Erckmann",
 "ghohor041_thirettnthwife_carter_dg_64kb.mp3|2312|His Thirteenth Wife|Herbert Raymond Carter",
 "ghohor041_wolf_maupassant_er_64kb.mp3|671|The Wolf|Guy de Maupassant"]},
-{"i":"ghohor042_2008_librivox","e":[
+{"i":"ghohor042_2008_librivox","g":"horror","e":[
 "ghohor042_mutterschwegel_wormser_dwd_64kb.mp3|1212|Mutter Schwegel|G. Ranger Wormser",
 "ghohor042_queerpicture_capes_ljb_64kb.mp3|727|The Queer Picture|Bernard Capes",
 "ghohor042_strangeorchid_wells_mdl_64kb.mp3|1051|The Strange Orchid|H. G. Wells",
@@ -729,7 +729,7 @@
 "ghohor042_wasitillusionparttwo_edwards_ljb_64kb.mp3|2243|Was It An Illusion? - Part 2 of 2|Amelia Ann Blanford Edwards|2/2",
 "ghohor042_wendigo2_blackwood_jv_64kb.mp3|3054|The Wendigo, continued|Algernon Blackwood",
 "ghohor042_werewolf_field_ljb_64kb.mp3|1584|The Werewolf|Eugene Field"]},
-{"i":"ghohor043_2009_librivox","e":[
+{"i":"ghohor043_2009_librivox","g":"horror","e":[
 "ghohor043_blackpatch_kilman_dg_64kb.mp3|970|The Black Patch|Julian Kilman",
 "ghohor043_blindman_demaupassant_yh_64kb.mp3|513|The Blind Man|Guy de Maupassant",
 "ghohor043_carvedintheflesh_hiilbourn_dg_64kb.mp3|832|Carved In The Flesh|Tom Rawson Hilbourn",
@@ -746,7 +746,7 @@
 "ghohor043_secretofkralitz_kuttner_rr_64kb.mp3|1260|The Secret of Kralitz|Henry Kuttner",
 "ghohor043_spectreofthecastle_linskill_gl_64kb.mp3|712|The Spectre of the Castle|William Thomas Linskill",
 "ghohor043_truephantomcoach_linskill_gl_64kb.mp3|575|The True Tale of the Phantom Coach|William Thomas Linskill"]},
-{"i":"ghohor044_2010_librivox","e":[
+{"i":"ghohor044_2010_librivox","g":"horror","e":[
 "ghohor044_canonalberic_james_ag_64kb.mp3|1638|Canon Alberic's Scrap-book|M. R. James",
 "ghohor044_diagnosisofdeath_bierce_mm_64kb.mp3|497|A Diagnosis of Death|Ambrose Bierce",
 "ghohor044_dontthinkaboutit_stuart_rr_64kb.mp3|1594|Don’t Think About It|William W. Stuart",
@@ -762,7 +762,7 @@
 "ghohor044_soldierandvampire_ralston_gl_64kb.mp3|451|The Soldier and the Vampire|William Ralston Shedden-Ralston",
 "ghohor044_visionsofthenight_dk_64kb.mp3|1387|Visions of the Night|Ambrose Bierce",
 "ghohor044_womanofsaeter_jerome_rb_64kb.mp3|2022|The Woman of the Saeter|Jerome K. Jerome"]},
-{"i":"ghohor045_2011_librivox","e":[
+{"i":"ghohor045_2011_librivox","g":"horror","e":[
 "ghohor045_bloodstainedparasol_ravenscroft_alg_64kb.mp3|858|The Bloodstained Parasol|James Ravenscroft",
 "ghohor045_catcalledcarlos_leslie_dg_64kb.mp3|1329|The Cat Called Carlos|H. F. Leslie",
 "ghohor045_catcanebrake_greene_cm_64kb.mp3|1533|The Cat of the Cane-Brake|Frederick Stuart Greene",
@@ -780,7 +780,7 @@
 "ghohor045_tap_chapman_dg_64kb.mp3|1041|The Tap|Arthur Edwards Chapman",
 "ghohor045_veilednun_linskill_gl_64kb.mp3|483|The Veiled Nun of St. Leonards|William Thomas Linskill",
 "ghohor045_waterghostofharrowbyhall_bangs_mm_64kb.mp3|1281|The Water Ghost of Harrowby Hall|John Kendrick Bangs"]},
-{"i":"ghohor046_2012_librivox","e":[
+{"i":"ghohor046_2012_librivox","g":"horror","e":[
 "ghohor046_devilswager_thackery_gl_64kb.mp3|1461|The Devil's Wager|William Makepeace Thackeray",
 "ghohor046_greenandgoldbug_alvey_dg_64kb.mp3|722|The Green and Gold Bug|J.M. Alvey",
 "ghohor046_he_maupassant_dk_64kb.mp3|1465|He?|Guy de Maupassant",
@@ -799,7 +799,7 @@
 "ghohor046_topattic_odonnell_gl_64kb.mp3|999|The Top Attic in Pringle's Mansion|Elliott O'Donnell",
 "ghohor046_well_kilman_dg_64kb.mp3|1368|The Well|Julian Kilman",
 "ghohor046_whitehouse_baringgould_ah_64kb.mp3|781|The White House|Sabine Baring-Gould"]},
-{"i":"ghohor047_2012_librivox","e":[
+{"i":"ghohor047_2012_librivox","g":"horror","e":[
 "ghohor047_eyesofpanther_bierce_mm_64kb.mp3|1411|The Eyes of the Panther|Ambrose Bierce",
 "ghohor047_formerpassengers_croker_el_64kb.mp3|1487|The Former Passengers|Bithia Mary Croker",
 "ghohor047_ghostofliveman_holland_ig_64kb.mp3|875|The Ghost of a Live Man|W. Bob Holland",
@@ -810,7 +810,7 @@
 "ghohor047_myfavoritemurder_bierce_ljb_64kb.mp3|1879|My Favorite Murder|Ambrose Bierce",
 "ghohor047_siren_collier_dg_64kb.mp3|954|The Siren|Tarleton Collier",
 "ghohor047_valleywheredeadmenlive_ward_dg_64kb.mp3|2017|The Valley Where Dead Men Live|Harold Ward"]},
-{"i":"ghohor048_2101_librivox","e":[
+{"i":"ghohor048_2101_librivox","g":"horror","e":[
 "ghohor048_03_various_64kb.mp3|1290|Doctor DeBruce|Earl Leaston Bell",
 "ghohor048_04_various_64kb.mp3|583|The Fading Ghost|Willis Knapp Jones",
 "ghohor048_05_various_64kb.mp3|511|The Ghost Farm|Susan Andrews Rice",
@@ -823,7 +823,7 @@
 "ghohor048_15_various_64kb.mp3|682|The Old Mansion|W. Bob Holland",
 "ghohor048_17_various_64kb.mp3|863|The Phantom Regiment of Killiecrankie|Elliott O'Donnell",
 "ghohor048_19_various_64kb.mp3|1478|The Story of a Disappearance and an Appearance|M. R. James"]},
-{"i":"ghohor049_2102_librivox","e":[
+{"i":"ghohor049_2102_librivox","g":"horror","e":[
 "ghohor049_burglarsghost_holland_ig_64kb.mp3|1434|The Burglar's Ghost|W. Bob Holland",
 "ghohor049_colonelhalifaxsghoststoryt_holland_ig_64kb.mp3|1626|Colonel Halifax's Ghost Story|W. Bob Holland",
 "ghohor049_festival_lovecraft_evk_64kb.mp3|1385|The Festival|H. P. Lovecraft",
@@ -838,7 +838,7 @@
 "ghohor049_strangestorymartincolby_sterling_cm_64kb.mp3|841|The Strange Story of Martin Colby|Ward Sterling",
 "ghohor049_tropicalhorror_hodgson_ljb_64kb.mp3|2474|A Tropical Horror|William Hope Hodgson",
 "ghohor049_unnamable_lovecraft_ag_64kb.mp3|1122|The Unnamable|H. P. Lovecraft"]},
-{"i":"ghohor050_2104_librivox","e":[
+{"i":"ghohor050_2104_librivox","g":"horror","e":[
 "ghohor050_damnedthing_bierce_jm_64kb.mp3|1002|The Damned Thing|Various",
 "ghohor050_drummerofcortachy_odonnell_gl_64kb.mp3|1257|The Drummer of Cortachy|Elliott O'Donnell",
 "ghohor050_fishhead_cobb_pn81_64kb.mp3|1530|Fishhead|Irvin S. Cobb",
@@ -849,7 +849,7 @@
 "ghohor050_warningtocurious_james_rb_64kb.mp3|2714|A Warning to the Curious|M. R. James",
 "ghohor050_yellowwallpaperpartone_gilman_ljb_64kb.mp3|1929|The Yellow Wallpaper, Part 1|Charlotte Perkins Gilman|1/2",
 "ghohor050_yellowwallpaperparttwo_gilman_ljb_64kb.mp3|1891|The Yellow Wallpaper, Part 2|Charlotte Perkins Gilman|2/2"]},
-{"i":"ghohor051_2105_librivox","e":[
+{"i":"ghohor051_2105_librivox","g":"horror","e":[
 "ghohor051_brownmouse_ware_dg_64kb.mp3|966|The Brown Mouse|Edward Parrish Ware",
 "ghohor051_fog_burnet_cm_64kb.mp3|1783|Fog|Dana Burnet",
 "ghohor051_hunger_own_dg_64kb.mp3|736|Hunger|Frank Owen",
@@ -865,7 +865,7 @@
 "ghohor051_shadows_owen_dg_64kb.mp3|457|Shadows|Frank Owen",
 "ghohor051_trystwithdeath_white_dg_64kb.mp3|768|A Tryst With Death|Edgar White",
 "ghohor051_vampirecroglingrange_hare_el_64kb.mp3|680|The Vampire of Croglin Grange|Augustus Hare"]},
-{"i":"ghohor052_2106_librivox","e":[
+{"i":"ghohor052_2106_librivox","g":"horror","e":[
 "ghohor052_alchemist_lovecraft_g_carlson_64kb.mp3|1580|The Alchemist|H. P. Lovecraft",
 "ghohor052_ashtree_james_cs_64kb.mp3|1956|The Ash Tree|M. R. James",
 "ghohor052_bonetohisbone_swain_cm_64kb.mp3|1152|Bone to His Bone|Edmund Gill Swain",
@@ -883,7 +883,7 @@
 "ghohor052_terror_maupassant_as_64kb.mp3|1054|The Terror|Guy de Maupassant",
 "ghohor052_tragedyisland_alvey_dg_64kb.mp3|920|Tragedy Island|J. M. Alvey",
 "ghohor052_whatwasit_obrien_cs_64kb.mp3|1997|What Was It?|Fitz-James O'Brien"]},
-{"i":"ghohor053_2106_librivox","e":[
+{"i":"ghohor053_2106_librivox","g":"horror","e":[
 "ghohor053_bitofwood_blackwood_cs_64kb.mp3|670|A Bit of Wood|Algernon Blackwood",
 "ghohor053_blackcat_poe_cs_64kb.mp3|1582|The Black Cat|Edgar Allan Poe",
 "ghohor053_candlelight_garwood_dg_64kb.mp3|1091|Candle-Light|Louise Garwood",
@@ -896,7 +896,7 @@
 "ghohor053_tortoiseshelcomb_markham_dg_64kb.mp3|737|The Tortoise Shell Comb|Roylston Markham",
 "ghohor053_tradition_blackwood_cs_64kb.mp3|744|The Tradition|Algernon Blackwood",
 "ghohor053_unknownquantity_various_cs_64kb.mp3|1102|The Unknown Quantity|Unknown"]},
-{"i":"ghohor054_2108_librivox","e":[
+{"i":"ghohor054_2108_librivox","g":"horror","e":[
 "ghohor054_ashes_eddy_dg_64kb.mp3|1425|Ashes|C. M. Eddy, Jr.",
 "ghohor054_brownmansservantpart1_wwjacobs_al_64kb.mp3|2225|The Brown Man's Servant, Part 1|W. W. Jacobs|1/2",
 "ghohor054_brownmansservantpart2_wwjacobs_al_64kb.mp3|2157|The Brown Man's Servant, Part 2|W. W. Jacobs|2/2",
@@ -908,7 +908,7 @@
 "ghohor054_namelesscity_lovecraft_td_64kb.mp3|1748|The Nameless City|H. P. Lovecraft",
 "ghohor054_observationsonghost_allen_tjj_64kb.mp3|2903|Our Scientific Observations on a Ghost|Grant Allen",
 "ghohor054_sullivanlookingglass_beecherstowe_al_64kb.mp3|2515|The Sullivan Looking Glass|Harriet Beecher Stowe"]},
-{"i":"ghohor055_2110_librivox","e":[
+{"i":"ghohor055_2110_librivox","g":"horror","e":[
 "ghohor055_beyonddoor_suter_cb_64kb.mp3|2156|Beyond the Door|Paul Suter",
 "ghohor055_frommemoirsofsatan_hauff_ts_64kb.mp3|1055|From the Memoirs of Satan|Wilhelm Hauff",
 "ghohor055_ghostbrahmin_day_plm_64kb.mp3|488|The Ghost-Brahman|Lal Behari Dey",
@@ -921,7 +921,7 @@
 "ghohor055_supwiththedevil_scholnck_dg_64kb.mp3|518|To Sup With The Devil|Myron I. Scholnick",
 "ghohor055_terror_maupassant_srg_64kb.mp3|836|The Terror|Laurence R. D'Orsay",
 "ghohor055_thing_palmer_dg_64kb.mp3|919|The Thing|Frank Marion Palmer"]},
-{"i":"ghohor056_2110_librivox","e":[
+{"i":"ghohor056_2110_librivox","g":"horror","e":[
 "ghohor056_deathshower_freeman_dg_64kb.mp3|686|The Death Shower|Tom Freeman",
 "ghohor056_door_whitehead_dg_64kb.mp3|945|The Door|Henry S. Whitehead",
 "ghohor056_horrorhorn_benson_bt_64kb.mp3|1755|The Horror-Horn|E. F. Benson",
@@ -931,7 +931,7 @@
 "ghohor056_whiteship_lovecraft_td_64kb.mp3|960|The White Ship|H. P. Lovecraft",
 "ghohor056_whosodigith_adams_dg_64kb.mp3|1144|Whoso diggeth a pit|Vida Tyler Adams",
 "ghohor56_villagebully_lefanu_ps_64kb.mp3|869|The Village Bully|Joseph Sheridan Le Fanu"]},
-{"i":"ghohor057_2112_librivox","e":[
+{"i":"ghohor057_2112_librivox","g":"horror","e":[
 "ghohor057_deferredapointment_blackwood_as_64kb.mp3|994|The Deferred Appointment|Algernon Blackwood",
 "ghohor057_doorsofdeath_waltermire_cb_64kb.mp3|1305|The Doors of Death|Arthur Beecher Waltermire",
 "ghohor057_electricchair_waight_dg_64kb.mp3|2284|The Electric Chair|George Waight",
@@ -946,7 +946,7 @@
 "ghohor057_skeletonlake_blackwood_dg_64kb.mp3|1358|Skeleton Lake: An Episode in Camp|Algernon Blackwood",
 "ghohor057_stridingplace_atherton_plm_64kb.mp3|945|The Striding Place|Gertrude Atherton",
 "ghohor057_torturebyhope_adam_dg_64kb.mp3|876|The Torture by Hope|Auguste Villiers de l'Isle-Adam"]},
-{"i":"ghohor058_2201_librivox","e":[
+{"i":"ghohor058_2201_librivox","g":"horror","e":[
 "ghohor058_catofchilterncastle_sharon_dg_64kb.mp3|1097|The Cat of Chiltern Castle|Mary Sharon",
 "ghohor058_dogearedgod_long_bt_64kb.mp3|1202|The Dog-Eared God|Frank Belknap Long",
 "ghohor058_elixeroflife_schorer_dg_64kb.mp3|683|The Elixir of Life|Various",
@@ -961,7 +961,7 @@
 "ghohor058_suicide_henry_dg_64kb.mp3|1183|The Suicide|Malcolm Ford Henry",
 "ghohor058_terrorbynight_various_cs_64kb.mp3|1595|The Terror by Night|Various",
 "ghohor058_withcommingofdawn_johnson_dg_64kb.mp3|330|With The Coming Of Dawn|Leslie N. Johnson"]},
-{"i":"ghohor059_2203_librivox","e":[
+{"i":"ghohor059_2203_librivox","g":"horror","e":[
 "ghohor059_acrossthegulf_whitehead_bt_64kb.mp3|1209|Across the Gulf|Henry S. Whitehead",
 "ghohor059_beautifulsuit_wells_ljb_64kb.mp3|1062|The Beautiful Suit|H. G. Wells",
 "ghohor059_boypocessed_smukherji_sv_64kb.mp3|576|The Boy Possessed|S. Mukerji",
@@ -978,7 +978,7 @@
 "ghohor059_ringoncefordeath_arthur_sf_64kb.mp3|1475|Ring Once for Death|Robert Arthur, Jr.",
 "ghohor059_spider_chapman_dg_64kb.mp3|829|The Spider|Arthur Edwards Chapman",
 "ghohor059_temple_lovecraft_ag_64kb.mp3|2296|The Temple|H. P. Lovecraft"]},
-{"i":"ghohor060_2205_librivox","e":[
+{"i":"ghohor060_2205_librivox","g":"horror","e":[
 "ghohor060_accessorybeforefact_blackwood_lv_64kb.mp3|1030|Accessory Before the Fact|Algernon Blackwood",
 "ghohor060_backfromthatbourne_anonymous_plm_64kb.mp3|1005|Back from That Bourne|Anonymous",
 "ghohor060_midnightblack_craigie_dg_64kb.mp3|1293|Midnight Black|Henry Hamilton Edmund Craigie",
@@ -993,7 +993,7 @@
 "ghohor060_twohoursdeath_emmons_dg_64kb.mp3|1389|Two Hours Of Death|Edwin Thayles Emmons",
 "ghohor060_viewfromhill_james_rb_64kb.mp3|2836|A View from a Hill|M. R. James",
 "ghohor060_youmaytelephone_blackwood_lv_64kb.mp3|698|You May Telephone from Here|Algernon Blackwood"]},
-{"i":"ghohor061_2208_librivox","e":[
+{"i":"ghohor061_2208_librivox","g":"horror","e":[
 "ghohor061_beautifulpeople_beaumont_dg_64kb.mp3|2759|The Beautiful People|Charles Beaumont",
 "ghohor061_coldgreeting_bierce_dg_64kb.mp3|346|A Cold Greeting|Ambrose Bierce",
 "ghohor061_deathofhen_grimm_dg_64kb.mp3|332|The Death of the Little Hen|Jacob & Wilhelm Grimm",
@@ -1009,7 +1009,7 @@
 "ghohor061_shunnedhouse_lovecraft_64kb.mp3|3271|The Shunned House|H. P. Lovecraft",
 "ghohor061_spurs_robbins_bt_64kb.mp3|2393|Spurs|Tod Robbins",
 "ghohor061_traumerei_beaumont_dg_64kb.mp3|1032|Traumerei|Charles Beaumont"]},
-{"i":"ghohor062_2209_librivox","e":[
+{"i":"ghohor062_2209_librivox","g":"horror","e":[
 "ghohor062_diaryphilipwesterly_compton_meb_64kb.mp3|680|The Diary of Philip Westerly|Paul Compton",
 "ghohor062_he_lovecraft_lv_64kb.mp3|1783|He|H. P. Lovecraft",
 "ghohor062_itself_quinn_dg_64kb.mp3|1056|Itself|Seabury Quinn",
@@ -1024,7 +1024,7 @@
 "ghohor062_suspiciousgift_blackwood_ir_64kb.mp3|1435|A Suspicious Gift|Algernon Blackwood",
 "ghohor062_vengeanceoftree_lewis_kjc_64kb.mp3|687|The Vengeance of a Tree|Eleanor F. Lewis",
 "ghohor062_voiceinnight_hodgeson_as_64kb.mp3|2075|The Voice in the Night|William Hope Hodgson"]},
-{"i":"ghohor063_2210_librivox","e":[
+{"i":"ghohor063_2210_librivox","g":"horror","e":[
 "ghohor063_allhallows1_delamare_tf_64kb.mp3|2572|All Hallows, part 1|Walter De la Mare|1/2",
 "ghohor063_allhallows2_delamare_tf_64kb.mp3|2074|All Hallows, part 2|Walter De la Mare|2/2",
 "ghohor063_deathcell_moss_dg_64kb.mp3|1820|The Death Cell|F. K. Moss",
@@ -1036,14 +1036,14 @@
 "ghohor063_spectrebridegroom_hunt_ac_64kb.mp3|870|The Spectre Bridegroom|William Hunt",
 "ghohor063_telltaleheart_poe_cv_64kb.mp3|848|The Tell Tale Heart|Edgar Allan Poe",
 "ghohor063_twodoctors_james_ir_64kb.mp3|1081|Two Doctors|M. R. James"]},
-{"i":"ghohor064_2212_librivox","e":[
+{"i":"ghohor064_2212_librivox","g":"horror","e":[
 "ghohor064_brainjar_Hammerstrom_dg_64kb.mp3|1913|The Brain in the Jar|Norman Elwood Hammerstrom",
 "ghohor064_dream_lefanu_as_64kb.mp3|2004|The Dream|Joseph Sheridan Le Fanu",
 "ghohor064_godofhisfathers_london_mrl_64kb.mp3|2418|The God of His Fathers|Jack London",
 "ghohor064_invault_lovecraft_as_64kb.mp3|1444|In the Vault|H. P. Lovecraft",
 "ghohor064_lastlaugh_lawrence_as_64kb.mp3|2499|The Last Laugh|D. H. Lawrence",
 "ghohor064_mysterynorthwest_dent_cz_64kb.mp3|1256|A Mystery of the North-West|Percy Dent"]},
-{"i":"ghohor065_2301_librivox","e":[
+{"i":"ghohor065_2301_librivox","g":"horror","e":[
 "ghohor065_backtobeast_wellman_bt_64kb.mp3|977|Back to the Beast|Manly Wade Wellman",
 "ghohor065_fireplace_whitehead_bt_64kb.mp3|1911|The Fireplace|Henry S. Whitehead",
 "ghohor065_frombeyond_lovecraft_am_64kb.mp3|1131|From Beyond|H. P. Lovecraft",
@@ -1062,7 +1062,7 @@
 "ghohor065_turrettroom_derleth_dg_64kb.mp3|443|The Turret Room|August Derleth",
 "ghohor065_whendeadreturn_prior_dg_64kb.mp3|851|When The Dead Return|Percy B. Prior",
 "ghohor065_wirelessmessage_bierce_dg_64kb.mp3|448|A Wireless Message|Ambrose Bierce"]},
-{"i":"ghohor066_2301_librivox","e":[
+{"i":"ghohor066_2301_librivox","g":"horror","e":[
 "ghohor066_edgeofshadow_dupuy_dg_64kb.mp3|939|The Edge Of The Shadow|Richard Ernest Dupuy",
 "ghohor066_grayrider_craig_dg_64kb.mp3|1121|The Gray Rider|Charles Hilan Craig",
 "ghohor066_lastascent_various_cs_64kb.mp3|891|The Last Ascent|Anonymous",
@@ -1072,7 +1072,7 @@
 "ghohor066_pickmansmodel_lovecraft_pm_64kb.mp3|1941|Pickman's Model|H. P. Lovecraft",
 "ghohor066_thingatnolan_bierce_cs_64kb.mp3|625|The Thing at Nolan|Ambrose Bierce",
 "ghohor066_tobeaccountedfor_abdullah_as_64kb.mp3|999|To Be Accounted For|Achmed Abdullah"]},
-{"i":"ghohor067_2303_librivox","e":[
+{"i":"ghohor067_2303_librivox","g":"horror","e":[
 "ghohor067_ashtree_james_jd_64kb.mp3|1741|The Ash-Tree|M. R. James",
 "ghohor067_bellsofoceana_burks_bt_64kb.mp3|1924|Bells of Oceana|Arthur J. Burks",
 "ghohor067_cone_wells_jd_64kb.mp3|1346|The Cone|H. G. Wells",
@@ -1088,7 +1088,7 @@
 "ghohor067_othergods_lovecraft_py_64kb.mp3|927|The Other Gods|H. P. Lovecraft",
 "ghohor067_otherlodgers_bierce_heg_64kb.mp3|377|The Other Lodgers|Ambrose Bierce",
 "ghohor067_youngmanwhowantedtodie_anonymous_kwb_64kb.mp3|1055|The Young Man Who Wanted to Die|Anonymous"]},
-{"i":"ghohor068_2307_librivox","e":[
+{"i":"ghohor068_2307_librivox","g":"horror","e":[
 "ghohor068_abominationsofyondo_smith_bt_64kb.mp3|1000|The Abominations of Yondo|Clark Ashton Smith",
 "ghohor068_chair_mereness_des_64kb.mp3|753|The Chair|Harry E. Mereness",
 "ghohor068_cityofblood_kingsford_cc_64kb.mp3|301|The City of Blood|Anna Bonus Kingsford",
@@ -1105,7 +1105,7 @@
 "ghohor068_mortalimmortal_shelley_gc_64kb.mp3|2208|The Mortal Immortal|Mary Wollstonecraft Shelley",
 "ghohor068_sinceidied_ward_vv_64kb.mp3|1058|Since I Died|Elizabeth Stuart Phelps",
 "ghohor068_wraith_shorter_bt_64kb.mp3|589|The Wraith|Dora Sigerson Shorter"]},
-{"i":"ghohor069_2309_librivox","e":[
+{"i":"ghohor069_2309_librivox","g":"horror","e":[
 "ghohor069_caseofladysannox_doyle_ab_64kb.mp3|1341|The Case of Lady Sannox|Sir Arthur Conan Doyle",
 "ghohor069_consequences_cather_bt_64kb.mp3|2590|Consequences|Willa Cather",
 "ghohor069_deathandwoman_atherton_ir_64kb.mp3|770|Death and the woman|Gertrude Atherton",
@@ -1119,7 +1119,7 @@
 "ghohor069_signedghost_fillery_dg_64kb.mp3|1667|Signed by a Ghost|William Edmund Fillery",
 "ghohor069_sos_blackwood_aw_64kb.mp3|1267|S.O.S.|Algernon Blackwood",
 "ghohor069_sphinx_poe_nj_64kb.mp3|809|The Sphinx|Edgar Allan Poe"]},
-{"i":"ghohor070_2310_librivox","e":[
+{"i":"ghohor070_2310_librivox","g":"horror","e":[
 "ghohor070_7bconeycourt_machen_bt_64kb.mp3|593|7B Coney Court|Arthur Machen",
 "ghohor070_acrossthethreshold_tweedale_mtf_64kb.mp3|1022|Across The Threshold|Violet Tweedale",
 "ghohor070_celiaandghost_pain_lw_64kb.mp3|1295|Celia and the Ghost|Barry Pain",
@@ -1131,7 +1131,7 @@
 "ghohor070_perdita_hawthorne_plm_64kb.mp3|819|Perdita|Hildegarde Hawthorne",
 "ghohor070_resumedidentity_bierce_dg_64kb.mp3|939|A Resumed Identity|Ambrose Bierce",
 "ghohor070_soulcatcher_carr_dg_64kb.mp3|1278|Soul-Catcher|Robert S. Carr"]},
-{"i":"ghohor071_2401_librivox","e":[
+{"i":"ghohor071_2401_librivox","g":"horror","e":[
 "ghohor071_bowmen_machen_dg_64kb.mp3|594|The Bowmen|Arthur Machen",
 "ghohor071_digmenograve_howard_cp_64kb.mp3|1797|Dig Me No Grave|Robert E. Howard",
 "ghohor071_eldoradoofdeath_prior_dg_64kb.mp3|615|The El Dorado Of Death|Percy B. Prior",
@@ -1144,7 +1144,7 @@
 "ghohor071_storydoctortold_cummins_py_64kb.mp3|1077|The story the doctor told|Harle Oren Cummins",
 "ghohor071_treemanghost_prior_dg_64kb.mp3|714|The Tree-Man Ghost|Various",
 "ghohor071_vengeanceofnitocris_williams_bt_64kb.mp3|1692|The Vengeance of Nitocris|Tennessee Williams"]},
-{"i":"ghohor072_2403_librivox","e":[
+{"i":"ghohor072_2403_librivox","g":"horror","e":[
 "ghohor072_blackmadonna_wyville_dg_64kb.mp3|680|The Black Madonna|A. W. Wyville",
 "ghohor072_closinghand_wright_ir_64kb.mp3|387|The Closing Hand|Farnsworth Wright",
 "ghohor072_hauntedorchard_legallienne_m_64kb.mp3|1180|The Haunted Orchard|Richard le Gallienne",
@@ -1158,7 +1158,7 @@
 "ghohor072_threestoriedhouse_derleth_dg_64kb.mp3|597|The Three-Storied House|August Derleth",
 "ghohor072_unrealreality_dake_bt_64kb.mp3|1517|An Unreal Reality|Laura M. Dake",
 "ghohor072_unseenunfeared_stevens_bt_64kb.mp3|2356|Unseen—Unfeared|Francis Stevens"]},
-{"i":"ghohor073_2406_librivox","e":[
+{"i":"ghohor073_2406_librivox","g":"horror","e":[
 "ghohor073_accusingvoice_davis_ir_64kb.mp3|1772|The Accusing Voice|Meredith Davis",
 "ghohor073_authenticatedvampirestory_hartmann_bt_64kb.mp3|667|An Authenticated Vampire Story by Franz Hartmann|Franz Hartmann",
 "ghohor073_brownjohnsbody_marks_jo_64kb.mp3|1918|Brown John's Body|Winston K. Marks",
@@ -1175,7 +1175,7 @@
 "ghohor073_mohammedfripouli_maupassant_dbw_64kb.mp3|834|Mohammed Fripouli|Guy de Maupassant",
 "ghohor073_phantomexpress_rich_dg_64kb.mp3|461|Phantom Express|H. Thompson Rich",
 "ghohor073_storyneverbefinished_andreyev_ir_64kb.mp3|684|A story which will never be finished|Leonid Nikolayevich Andreyev"]},
-{"i":"ghohor074_2409_librivox","e":[
+{"i":"ghohor074_2409_librivox","g":"horror","e":[
 "ghohor074_americanstale_doyle_dg_64kb.mp3|1088|The American's Tale|Sir Arthur Conan Doyle",
 "ghohor074_atmospherics_benson_dh_64kb.mp3|621|Atmospherics|E. F. Benson",
 "ghohor074_beastincave_lovecraft_ds_64kb.mp3|916|The Beast in the Cave|H. P. Lovecraft",
@@ -1192,7 +1192,7 @@
 "ghohor074_symphonicabduction_bok_dw_64kb.mp3|807|The Symphonic Abduction|Hannes V. Bok",
 "ghohor074_terror_dumaurier_bt_64kb.mp3|489|Terror|Daphne du Maurier",
 "ghohor074_wreckersofstagnes_unknown_bf_64kb.mp3|1647|The Wreckers of St. Agnes|Unknown"]},
-{"i":"ghohor075_2411_librivox","e":[
+{"i":"ghohor075_2411_librivox","g":"horror","e":[
 "ghohor075_affairofdancingcoffins_brookhart_bt_64kb.mp3|1180|The Affair of the Dancing Coffins|George Brookhart",
 "ghohor075_attic_blackwood_mtf_64kb.mp3|1027|The Attic|Algernon Blackwood",
 "ghohor075_coolair_lovecraft_dw_64kb.mp3|1380|Cool Air|H. P. Lovecraft",
@@ -1210,7 +1210,7 @@
 "ghohor075_trialformurder_dickens_tms_64kb.mp3|1471|The Trial for Murder|Charles Dickens",
 "ghohor075_valleyofspiders_wells_tms_64kb.mp3|1316|The Valley of the Spiders|H. G. Wells",
 "ghohor075_whengraveswereopened_burks_tms_64kb.mp3|2359|When The Graves Were Opened|Arthur J. Burks"]},
-{"i":"ghohor076_2411_librivox","e":[
+{"i":"ghohor076_2411_librivox","g":"horror","e":[
 "ghohor076_boardedwindow_bierce_ma_64kb.mp3|691|The Boarded Window|Ambrose Bierce",
 "ghohor076_bringmealight_hooper_bt_64kb.mp3|3204|Bring Me A Light!|Jane Margaret Hooper",
 "ghohor076_byshrinestcuthbert_pease_gln_64kb.mp3|417|By the Shrine of Saint Cuthbert|Howard Pease",
@@ -1222,7 +1222,7 @@
 "ghohor076_gibbetthill_stoker_by_64kb.mp3|1454|Gibbet Hill|Bram Stoker",
 "ghohor076_mysteriousbell_anonymous_gln_64kb.mp3|473|The Mysterious Bell|Anonymous",
 "ghohor076_storyinexperiencedghost_wells_bvg_64kb.mp3|2138|The Story of the Inexperienced Ghost|H. G. Wells"]},
-{"i":"ghohor077_2502_librivox","e":[
+{"i":"ghohor077_2502_librivox","g":"horror","e":[
 "ghohor077_deadsecret_hearn_ts_64kb.mp3|403|A Dead Secret|Lafcadio Hearn",
 "ghohor077_diplomacy_hearn_ts_64kb.mp3|330|Diplomacy|Lafcadio Hearn",
 "ghohor077_dreamsnake_howard_by_64kb.mp3|1043|The Dream Snake|Robert E. Howard",
@@ -1239,7 +1239,7 @@
 "ghohor077_sextonsadventure_lefanu_pfs_64kb.mp3|1012|The Sexton's Adventure|Joseph Sheridan Le Fanu",
 "ghohor077_shadowofnightmare_wandrei_bt_64kb.mp3|1435|The Shadow of a Nightmare|Donald Wandrei",
 "ghohor077_westindialights_whitehead_bt_64kb.mp3|2774|West India Lights|Henry S. Whitehead"]},
-{"i":"ghohor078_2503_librivox","e":[
+{"i":"ghohor078_2503_librivox","g":"horror","e":[
 "ghohor078_borrhomeoastrologer_lefanu_bt_64kb.mp3|1723|Borrhomeo the Astrologer|Joseph Sheridan Le Fanu",
 "ghohor078_conradiaffair_derleth_jk_64kb.mp3|356|The Conradi Affair|August Derleth",
 "ghohor078_distressingthangobrind_dunsany_cb_64kb.mp3|540|Distressing Tale of Thangobrind the Jeweler|Lord Dunsany",
@@ -1248,7 +1248,7 @@
 "ghohor078_rattleofbomes_howard_dg_64kb.mp3|1190|Rattle of Bones|Robert E. Howard",
 "ghohor078_shorttriphome_fitzgerald_bt_64kb.mp3|2848|A Short Trip Home|F. Scott Fitzgerald",
 "ghohor078_skullsinthestars_howard_ts_64kb.mp3|1616|Skulls in the Stars|Robert E. Howard"]},
-{"i":"ghohor079_2506_librivox","e":[
+{"i":"ghohor079_2506_librivox","g":"horror","e":[
 "ghohor079_bedofshadows_farrow_dg_64kb.mp3|850|The Bed of Shadows|Fred R. Farrow, Jr.",
 "ghohor079_echoingpoint_meadowcroft_dg_64kb.mp3|738|The Echoing-Point|Kirk Meadowcroft",
 "ghohor079_ghostofswamp_canfield_bf_64kb.mp3|1299|The Ghost of the Swamp|A. G. Canfield",
@@ -1260,7 +1260,7 @@
 "ghohor079_oldwoman_turgenev_td_64kb.mp3|377|The Old Woman|Ivan Turgenev",
 "ghohor079_stuffedcat_cavazza_bf_64kb.mp3|936|The Stuffed Cat|Anonymous",
 "ghohor079_vampire_tozer_bt_64kb.mp3|1112|The Vampire|Basil Tozer"]},
-{"i":"ghohor080_2510_librivox","e":[
+{"i":"ghohor080_2510_librivox","g":"horror","e":[
 "ghohor080_clickingredheels_ernst_adr_64kb.mp3|2068|Clicking red heels|Paul Ernst",
 "ghohor080_endofworld_turgenev_td_64kb.mp3|316|The End of The World - A Dream|Ivan Turgenev",
 "ghohor080_laststagecoachman_collins_bt_64kb.mp3|861|The Last Stage Coachman|Wilkie Collins",
@@ -1273,7 +1273,7 @@
 "ghohor080_spectreofseverntunnel_thurlow_bt_64kb.mp3|628|The Spectre of the Severn Tunnel|Editha Aceituna Thurlow Griffin",
 "ghohor080_stonerider_blissett_gc_64kb.mp3|1337|The Stone Rider|Various",
 "ghohor080_storyofgreenhousewallington_upward_ss_64kb.mp3|1284|The Story of the Green House, Wallington|Allen Upward"]},
-{"i":"ghohor081_2607_librivox","e":[
+{"i":"ghohor081_2607_librivox","g":"horror","e":[
 "ghohor081_7thincantation_brennen_dg_64kb.mp3|914|The 7th incantation|Joseph Payne Brennan",
 "ghohor081_bagheeta_lewton_bt_64kb.mp3|2299|The Bagheeta|Val Lewton",
 "ghohor081_buriedalive_galt_rf_64kb.mp3|657|The Buried Alive|John Galt",
@@ -1285,7 +1285,7 @@
 "ghohor081_modernvampire_alden_rf_64kb.mp3|1304|A Modern Vampire|William Livingston Alden",
 "ghohor081_warning_wright_bt_64kb.mp3|896|The Warning|Sewell Peaslee Wright",
 "ghohor081_witchbaiter_anthony_ljb_64kb.mp3|2340|The Witch-Baiter|Anthony M. Rud"]},
-{"i":"ghost_and_horror_16_1111_librivox","e":[
+{"i":"ghost_and_horror_16_1111_librivox","g":"horror","e":[
 "ghohor015_03_theyellowsign_chambers_cg_64kb.mp3|2341|The Yellow Sign|Robert W. Chambers",
 "ghohor015_09_manwhofoundout_blackwood_kgb_64kb.mp3|2119|The Man Who Found Out|Algernon Blackwood",
 "ghohor015_10_truestoryvampire_stenbock_jkw_64kb.mp3|1587|The True Story of A Vampire|Count Stanislaus Eric Stenbock",
@@ -1294,7 +1294,7 @@
 "ghohor015_15_theghoul_clifford_al_64kb.mp3|2027|The Ghoul|Sir Hugh Clifford",
 "ghohor015_17_oneoftwins_bierce_jb_64kb.mp3|957|One of Twins|Ambrose Bierce",
 "ghohor015_20_bloodislife_crawford_jb_64kb.mp3|2229|For the Blood is the Life|F. Marion Crawford"]},
-{"i":"ghost_and_horror_16_1205_librivox","e":[
+{"i":"ghost_and_horror_16_1205_librivox","g":"horror","e":[
 "ghohor016_02_thewhitevilla_ralphadamscram_CC_64kb.mp3|1776|The White Villa|Ralpha Adams Cram",
 "ghohor016_08_polaris_lovecraft_cb_64kb.mp3|630|H.P. Lovecraft|Polaris",
 "ghohor016_09_rosegarden_james_lr_64kb.mp3|1712|The Rose Garden|Montague Rhodes James",
@@ -1307,7 +1307,7 @@
 "ghohor016_17_thelightinthedormitory_CC_64kb.mp3|1758|The Light in the Dormitory|W. J. Wyntle",
 "ghohor016_18_factsincaseofmvaldemar_poe_bn_64kb.mp3|1646|The Facts In The Case Of M. Valdemar|Edgar Allan Poe",
 "ghohor016_19_manywaterslove_baldwin_CC_64kb.mp3|1256|Many Waters Cannot Quench Love|Louisa Baldwin"]},
-{"i":"ghost_and_horror_17_1208_librivox","e":[
+{"i":"ghost_and_horror_17_1208_librivox","g":"horror","e":[
 "ghohor017_02_theinn_maupassant_CC_64kb.mp3|2215|The Inn|Guy de Maupassant",
 "ghohor017_04_monkeyspaw_jacobs_mjf_64kb.mp3|1794|W. W. Jacobs|The Monkey's Paw",
 "ghohor017_05_threesisters_jacobs_cmp_64kb.mp3|1366|The Three Sisters|W. W. Jacobs",
@@ -1320,7 +1320,7 @@
 "ghohor017_18_pearlinjean_odonnell_brit_64kb.mp3|676|'Pearlin' Jean' of Allanbank|Elliott O'Donnell",
 "ghohor017_19_theadventureofthemason_washingtonirving_lm_64kb.mp3|548|The Adventure of the Mason|Washington Irving",
 "ghohor017_20_roadtobrighton_middleton_cc_64kb.mp3|637|On the Road to Brighton|Richard Middleton"]},
-{"i":"ghost_and_horror_19_1301_librivox","e":[
+{"i":"ghost_and_horror_19_1301_librivox","g":"horror","e":[
 "ghohor019_01_thehouseofthepast_blackwod_CJC_64kb.mp3|893|The House of the Past|Algernon Blackwood",
 "ghohor019_02_they_kipling_cc_64kb.mp3|3171|They|Rudyard Kipling",
 "ghohor019_03_mrgrayshouse_murray_cc_64kb.mp3|2013|Mr. Gray's Strange Story|Louisa Murray",
@@ -1335,7 +1335,7 @@
 "ghohor019_17_severedhand_hauff_CJC_64kb.mp3|1901|The Severed Hand|Wilhelm Hauff",
 "ghohor019_19_visiontomchuff_lefanu_CJC_64kb.mp3|1855|The Vision of Tom Chuff|Joseph Sheridan Le Fanu",
 "ghohor019_20_cobweb_munro_CJC_64kb.mp3|793|The Cobweb|H. H. Munro"]},
-{"i":"ghost_and_horror_19_1304_librivox","e":[
+{"i":"ghost_and_horror_19_1304_librivox","g":"horror","e":[
 "ghohor020_01_luellamiller_marywilkins_ml_64kb.mp3|1848|Luella Miller|Mary Wilkins",
 "ghohor020_02_glamourofsnow_blackwood_cjc_64kb.mp3|3042|The Glamour of the Snow|Algernon Blackwood",
 "ghohor020_03_moonlitroad_bierce_cjc_64kb.mp3|1610|The Moonlit Road|Ambrose Bierce",
@@ -1350,7 +1350,7 @@
 "ghohor020_16_adventuregermanstudent_irving_cjc_64kb.mp3|908|The Adventure of the German Student|Washington Irving",
 "ghohor020_18_nerves_chekhov_dr_64kb.mp3|570|Nerves|Anton Chekhov",
 "ghohor020_20_coldghost_geier_mn_64kb.mp3|2190|Cold Ghost|Chester S. Geier"]},
-{"i":"ghost_and_horror_21_1307_librivox","e":[
+{"i":"ghost_and_horror_21_1307_librivox","g":"horror","e":[
 "ghohor021_01_badoldwoman_dunsany_bm_64kb.mp3|401|The Bad Old Woman In Black|Lord Dunsany",
 "ghohor021_02_coco_maupassant_bt_64kb.mp3|640|Coco|Guy de Maupassant",
 "ghohor021_03_mysteriousmansion_balzac_cjc_64kb.mp3|1723|The Mysterious Mansion|Honore de Balzac",
@@ -1367,7 +1367,7 @@
 "ghohor021_18_executioner_balzac_cjc_64kb.mp3|1598|El Verdugo (The Executioner)|Honore De Balzac",
 "ghohor021_19_boldragoon_irvingcjc_64kb.mp3|1337|The Bold Dragoon|Washington Irving",
 "ghohor021_20_tombofheiri_bensoncjc_64kb.mp3|1732|The Tomb of Heiri|A. C. Benson"]},
-{"i":"ghost_horror_009_1006_librivox","e":[
+{"i":"ghost_horror_009_1006_librivox","g":"horror","e":[
 "ghohor009_deceivingshadows_pousonglin_om_64kb.mp3|487|Deceiving Shadows|P'ou Song-lin",
 "ghohor009_devil_gorky_ma_64kb.mp3|962|The Devil|Maxim Gorky",
 "ghohor009_fear_abdullah_jf_64kb.mp3|1323|Fear|Achmed Abdullah",
@@ -1375,7 +1375,7 @@
 "ghohor009_screamingskullpart1_crawford_dgd_64kb.mp3|2577|The Screaming Skull|F. Marion Crawford",
 "ghohor009_spectrebride_ainsworth_mc_64kb.mp3|1278|The Spectre Bride|William Harrison Ainsworth",
 "ghohor009_transferredghost_stockton_gam_64kb.mp3|1636|The Transferred Ghost|Frank R. Stockton"]},
-{"i":"ghost_horror_18_1210_librivox","e":[
+{"i":"ghost_horror_18_1210_librivox","g":"horror","e":[
 "ghohor018_02_thesignalman_dickens_tr_64kb.mp3|1806|The Signalman|Tony Rao",
 "ghohor018_05_phantomfourth_lefanu_bt_64kb.mp3|2149|The Phantom Fourth|J Sheridan Le Fanu",
 "ghohor018_07_grave_guydemaupassant_CC_64kb.mp3|603|The Grave|Guy de Maupassant",
@@ -1387,44 +1387,44 @@
 "ghohor018_18_inthecourtofthedragon_robertwchambers_jp_64kb.mp3|1286|In The Court of the Dragon|Robert W. Chambers",
 "ghohor018_19_shellofsense_howard_CC_data_64kb.mp3|1749|Shell of Sense|Olivia Howard Dunbar",
 "ghohor018_20_isleofpines_bierce_lt_64kb.mp3|601|The House Of Pines|Ambrose Bierce"]},
-{"i":"ghost_stories_001_librivox","e":[
+{"i":"ghost_stories_001_librivox","g":"horror","e":[
 "gs001-judges_house_stoker_wsc_64kb.mp3|2644|The Judge's House|Bram Stoker",
 "gs001-man_size_in_marble_nesbit_ajm_64kb.mp3|1899|Man-size in Marble|E. Nesbitt",
 "gs001-schalken_the_painter_lefanu_ge_64kb.mp3|3027|Schalken the Painter|J. Sheridan Le Fanu",
 "gs001-tales_of_treasure_anon_bd_64kb.mp3|385|Tales of Treasure|Anonymous",
 "gs001-uncle_abrahams_romance_nesbit_py_64kb.mp3|525|Uncle Abraham's Romance|E. Nesbit"]},
-{"i":"ghost_stories_002_librivox","e":[
+{"i":"ghost_stories_002_librivox","g":"horror","e":[
 "gs002-ebony_frame_nesbit_cs_64kb.mp3|1909|The Ebony Frame|E. Nesbit",
 "gs002-ghost_club_bangs_jwt_64kb.mp3|2527|The Ghost Club|John Kendrick Bangs",
 "gs002-psychical_prank_bangs_jwt_64kb.mp3|1038|A Psychical Prank|John Kendrick Bangs"]},
-{"i":"ghost_stories_003_librivox","e":[
+{"i":"ghost_stories_003_librivox","g":"horror","e":[
 "gs003-astral_onion_peattie_blb_64kb.mp3|991|An Astral Onion|Elia Wilkinson Peattie",
 "gs003-chromatic_ghosts_butler_ds_64kb.mp3|1612|The Chromatic Ghosts of Thomas|Ellis Parker Butler",
 "gs003-glamis_castle_odonnell_py_64kb.mp3|2076|Glamis Castle|Elliott O'Donnell",
 "gs003-on_northern_ice_peattie_blb_64kb.mp3|633|On the Northern Ice|Elia W. Peattie",
 "gs003-phantom_bennett_wsc_64kb.mp3|1708|Phantom|Arnold Bennett",
 "gs003-return_of_imray_kipling_mf_64kb.mp3|1552|The Return of Imray|Rudyard Kipling"]},
-{"i":"ghost_stories_004_librivox","e":[
+{"i":"ghost_stories_004_librivox","g":"horror","e":[
 "g004_9_30_up_train_howard_ap_64kb.mp3|1913|The 9.30 Up Train|Robert E. Howard",
 "g004_clairvoyance_blackwood_sg_64kb.mp3|946|Clairvoyance|Algernon Blackwood",
 "g004_green_tea_01_lefanu_ct_64kb.mp3|2489|Green Tea (part 1)|Joseph Sheridan Le Fanu|1/2",
 "g004_green_tea_02_lefanu_ct_64kb.mp3|2039|Green Tea (part 2)|Joseph Sheridan Le Fanu|2/2",
 "g004_mystery_of_the_semi_detatched_nesbit_ap_64kb.mp3|545|Mystery of the Semi Detatched|E. Nesbit",
 "g004_true_apparition_mrs_veal_defoe_bt_64kb.mp3|1524|A True Relation of the Apparition of Mrs. Veal|Daniel Defoe"]},
-{"i":"ghost_stories_005_librivox","e":[
+{"i":"ghost_stories_005_librivox","g":"horror","e":[
 "hidden_beast_beresford_wtk_64kb.mp3|375|The Hidden Beast|J. D. Beresford",
 "old_womans_tale_hawthorne_rkw_64kb.mp3|1479|An Old Woman's Tale|Nathaniel Hawthorne",
 "ring_of_thoth_doyle_cpac_64kb.mp3|2676|The Ring of Thoth|Sir Arthur Conan Doyle",
 "silvermirror_acd_at_64kb.mp3|1116|The Silver Mirror|Sir Arthur Conan Doyle",
 "tale_of_the_mysterious_mirror_scott_at_64kb.mp3|2833|The Tale of the Mysterious Mirror|Sir Walter Scott"]},
-{"i":"ghost_stories_006_0809_librivox","e":[
+{"i":"ghost_stories_006_0809_librivox","g":"horror","e":[
 "gs006_childrenmoon_middleton_v_64kb.mp3|785|Children of the Moon|Richard Middleton",
 "gs006_ghostshauntedme_bangs_jc_64kb.mp3|1491|Ghosts That Have Haunted Me|John Kendrick Bangs",
 "gs006_godsofthenorth_howard_rd_64kb.mp3|1271|Gods of the North|Robert E. Howard",
 "gs006_mannotonpassengerlist_barr_as_64kb.mp3|711|The Man who was not on the Passenger List|Robert Barr",
 "gs006_nolivingvoice_millington_rpc_64kb.mp3|1397|No Living Voice|Thomas Street Millington",
 "gs006_oldnursesstory_gaskell_jgs_64kb.mp3|3035|The Old Nurse's Story|Elizabeth Cleghorn Gaskell"]},
-{"i":"ghostandhorror10_1008_librivox","e":[
+{"i":"ghostandhorror10_1008_librivox","g":"horror","e":[
 "01ghohor010_ancientlights_blackwood_ds_64kb.mp3|940|Ancient Lights|Algernon Blackwood",
 "02ghohor010_sistermaddelena_cram_gds_64kb.mp3|2173|Sister Maddelena|Ralph Adams Cram",
 "03ghohor010_bottomlessgrave_bierce_dcs_64kb.mp3|1033|A Bottomless Grave|Ambrose Bierce",
@@ -1436,7 +1436,7 @@
 "17ghohor010_ghoststory_nms_64kb.mp3|877|A Ghost Story|Mark Twain",
 "18ghohor010_metzengerstein_poe_lm_64kb.mp3|1552|Metzengerstein|Edgar Allan Poe",
 "20ghohor010_spectreofdoom_stoker_mn_64kb.mp3|2070|The Spectre of Doom|Bram Stoker"]},
-{"i":"ghostandhorror14_1108_librivox","e":[
+{"i":"ghostandhorror14_1108_librivox","g":"horror","e":[
 "ghohor014_04_thewell_jacobs_mc_64kb.mp3|1437|The Well|W.W. Jacobs",
 "ghohor014_05_theladyandtheghost_oneill_ah_64kb.mp3|553|The Lady and the Ghost|Rose Cecil O'Neill",
 "ghohor014_07_unknown_maupassant_CC_64kb.mp3|637|The Unknown|Guy De Maupassant",
@@ -1468,33 +1468,33 @@
 "moviesandhollywood001_18_warren_64kb.mp3|718|Alice in Movieland|William Warren",
 "moviesandhollywood001_19_stjohn_64kb.mp3|2899|The Tramp|Adela Rogers St. John",
 "moviesandhollywood001_20_welton_64kb.mp3|398|Maisie at the Movies|Gertrude S. Welton"]},
-{"i":"horror_001_librivox","e":[
+{"i":"horror_001_librivox","g":"horror","e":[
 "02captain_murderer_dickens_erp_64kb.mp3|404|Captain Murder (From The Uncommercial Traveller, Chapter 15, Nurse's Tales)|Charles Dickens",
 "03doom_sarnath_lovecraft_gmh_64kb.mp3|1042|The Doom That Came To Sarnath|H.P. Lovecraft",
 "04dreadful_night_arnold_py_64kb.mp3|1682|A Dreadful Night|Edwin Lester Arnold",
 "05japanned_box_doyle_sb_64kb.mp3|1789|The Japanned Box|Sir Arthur Conan Doyle",
 "07mother_and_the_dead_child_andersen_sb_64kb.mp3|770|The Mother and the Dead Child|Hans Anderson"]},
-{"i":"horror_002_librivox","e":[
+{"i":"horror_002_librivox","g":"horror","e":[
 "02_ex_oblivione_lovecraft_ml_64kb.mp3|427|Ex Oblivione|Howard Phillips Lovecraft",
 "05_raven_poe_ze_64kb.mp3|472|The Raven|Edgar Allen Poe",
 "06_soul_of_great_bell_64kb.mp3|952|The Soul of the Great Bell|Lafcadio Hearn",
 "07_story_of_mimi_nashi_hoichi_hearne_mn_64kb.mp3|1439|The Story of Mimi Nashi Hoichi|Lafcadio Hearne",
 "09_the_spider_ewers_br_64kb.mp3|2565|The Spider|Hans Heinz Ewers"]},
-{"i":"horror_003_librivox","e":[
+{"i":"horror_003_librivox","g":"horror","e":[
 "crawling_chaos_lovecraft_dw_64kb.mp3|1528|The Crawling Chaos|H.P. Lovecraft"]},
-{"i":"horror_004_librivox","e":[
+{"i":"horror_004_librivox","g":"horror","e":[
 "dream_turgenev_pw_64kb.mp3|3191|The Dream|Ivan Turgenev",
 "napoleon_spectre_bronte_at_64kb.mp3|485|Napoleon and the Spectre|Charlotte Bronte",
 "one_summer_night_bierce_pc_64kb.mp3|332|One Summer Night|Ambrose Bierce",
 "street_lovecraft_gmh_64kb.mp3|816|The Street|H.P. Lovecraft",
 "test_of_courage_leadbeater_sw_64kb.mp3|607|A Test of Courage|C.W. Leadbeater",
 "wedding_chest_lee_ty_64kb.mp3|2184|A Wedding Chest|Vernon Lee"]},
-{"i":"horror_005_0809_librivox","e":[
+{"i":"horror_005_0809_librivox","g":"horror","e":[
 "painters_bargain_thackeray_ma_64kb.mp3|1926|The Painter's Bargain|William Makepeace Thackeray",
 "staley_flemings_hallucination_bierce_arh_64kb.mp3|324|Stalley Fleming's Hallucinations|Ambrose Bierce",
 "to_be_read_at_dusk_dickens_at_64kb.mp3|1347|To Be Read at Dusk|Charles Dickens",
 "transformation_shelley_aw_64kb.mp3|2535|Transformation|Mary Shelley"]},
-{"i":"kids_short_works_vol013_1109_librivox","e":[
+{"i":"kids_short_works_vol013_1109_librivox","g":"kids","e":[
 "childrensshortworks013_01_huntingofthesnark_jw_64kb.mp3|1993|The Hunting of the Snark|Lewis Carroll (1832-1898)",
 "childrensshortworks013_02_oldmrmink_atg_64kb.mp3|672|How Old Mr. Mink Taught Himself to Swim|Thornton W Burgess (1874-1965)",
 "childrensshortworks013_07_peterrabbit_pc_64kb.mp3|385|Peter Rabbit|Beatrix Potter (1866-1943)",
@@ -1503,7 +1503,7 @@
 "childrensshortworks013_10_theslantbook_pc_64kb.mp3|436|The Slant Book|Peter Newell (1862 - 1924)",
 "childrensshortworks013_11_oldmrtoad_atg_64kb.mp3|636|How Old Mr. Toad Learned to Sing|Thornton W Burgess (1874-1965)",
 "childrensshortworks013_12_thetwinsisters_gc_64kb.mp3|555|The Twin Sisters|Johnny Gruelle (1880 - 1938)"]},
-{"i":"kids_short_works_vol014_1110_librivox","e":[
+{"i":"kids_short_works_vol014_1110_librivox","g":"kids","e":[
 "childrensshortworks014_01_pyramusandthisbe_gc_64kb.mp3|388|Pyramus and Thesbe|Josephine Preston Peabody (1874 - 1922)",
 "childrensshortworks014_03_bluejar_ab_64kb.mp3|611|The Blue Jar|Maria Edgeworth (1767-1849)",
 "childrensshortworks014_07_denslosmothergoose_pc__64kb.mp3|523|Denslow's Mother Goose|W. W. Denslow (1856-1915)",
@@ -1514,7 +1514,7 @@
 "childrensshortworks014_13_kingwinter_pc_64kb.mp3|378|King Winter|Unknown",
 "childrensshortworks014_14_animalchildren_pc_64kb.mp3|1350|Animal Children|Edith Brown Kirkwood",
 "childrensshortworks014_15_queenofquok_tsg_64kb.mp3|1403|The Queen of Quok|L. Frank Baum"]},
-{"i":"kids_shortworks_15_1202_librivox","e":[
+{"i":"kids_shortworks_15_1202_librivox","g":"kids","e":[
 "childrensshortworks015_01_sshepherdess_ma_64kb.mp3|776|The Shepherdess and the Chimney-Sweep|Hans Christian Andersen (1805-1875)",
 "childrensshortworks015_03_mangitaandlarina_bt_64kb.mp3|409|Mangita and Larina|John Maurice Miller",
 "childrensshortworks015_04_photographerandphilosopher_bt_64kb.mp3|403|Photographer And Philosopher|August Strindberg (1849 – 1912)",
@@ -1523,7 +1523,7 @@
 "childrensshortworks015_10_donquixote_eh_64kb.mp3|734|Stories of Don Quixote - Getting Ready for Adventures|James Baldwin (1841-1925)",
 "childrensshortworks015_11_horsethatarousedtown_nlb_64kb.mp3|316|The Horse that Aroused the Town|Lilian M. Gask (1865 - ????)",
 "childrensshortworks015_14_fairyourhouse_gc_64kb.mp3|306|The Fairy Who Came To Our House|Carolyn S Bailey (1875 - 1961)"]},
-{"i":"mystery_coll_001_librivox","e":[
+{"i":"mystery_coll_001_librivox","g":"mystery","e":[
 "01deathattheexcelsior_wodehouse_mn_64kb.mp3|3011|Death at the Excelsior|P.G. Wodehouse",
 "02felwyntunnel_meade_rd_64kb.mp3|2776|The Mystery of the Felwyn Tunnel|L.T. Meade & Robert Eustace",
 "03gameplayedinthedark_bramah_ajm_64kb.mp3|3299|The Game Played in the Dark|Ernest Bramah",
@@ -1534,7 +1534,7 @@
 "08owlcreekbridge_bierce_ab_64kb.mp3|1490|An Occurance at Owl Creek|Ambrose Bierce",
 "09safetymatch_chekhov_ge_64kb.mp3|2785|The Safety Match|Anton Chekhov",
 "10scandalinbohemia_doyle_rs_64kb.mp3|3152|A Scandal in Bohemia|Sir Arthur Conan Doyle"]},
-{"i":"mystery_oceanstar_1212_librivox","e":[
+{"i":"mystery_oceanstar_1212_librivox","g":"mystery","e":[
 "oceanstar_01_russell_64kb.mp3|2265|The Mystery of the 'Ocean Star'|W. Clark Russell",
 "oceanstar_02_russell_64kb.mp3|2509|The Extraordinary Adventure of a Chief Mate|W. Clark Russell",
 "oceanstar_03_russell_64kb.mp3|1823|Thirst! An Ocean Incident|W. Clark Russell",
@@ -1613,14 +1613,14 @@
 "alcottshorts_16_stockings1_64kb.mp3|1042|Scarlet Stockings: How They Came Into Lennox's Life|Louisa May Alcott",
 "alcottshorts_17_stockings2_64kb.mp3|1696|Scarlet Stockings: Where They Led Him|Louisa May Alcott",
 "alcottshorts_18_stockings3_64kb.mp3|1084|Scarlet Stockings: What Became of Them|Louisa May Alcott"]},
-{"i":"short_ghohor_001_librivox","e":[
+{"i":"short_ghohor_001_librivox","g":"horror","e":[
 "ghohor001_castingrunes_mrjames_km_64kb.mp3|2995|Casting the Runes|M R James",
 "ghohor001_inhabitantofcarcosa_bierce_gcf_64kb.mp3|704|An Inhabitant of Carcosa|Ambrose Bierce",
 "ghohor001_strangegoldfield_guyboothby_nb_64kb.mp3|918|A Strange Goldfield|Guy Boothby",
 "ghohor001_twomilitaryexecutions_bierce_sto_64kb.mp3|304|Two Military Executions|Ambrose Bierce",
 "ghohor001_valleyofthebeasts_blackwood_ma_64kb.mp3|3114|The Valley of the Beasts|Algernon Blackwood",
 "ghohor001_yuki-onna_hearn_dlb_64kb.mp3|735|Yuki-Onna|Lafcadio Hearn"]},
-{"i":"short_ghohor_002_librivox","e":[
+{"i":"short_ghohor_002_librivox","g":"horror","e":[
 "ghohor002_banshee_anonymous_cc_64kb.mp3|1902|The Banshee|Anonymous",
 "ghohor002_dancedeath_blackwood_sw_64kb.mp3|1455|The Dance of Death|Algernon Blackwood",
 "ghohor002_evileye_wilde_ll_64kb.mp3|600|The Evil Eye|Lady Jane Wilde",
@@ -1630,21 +1630,21 @@
 "ghohor002_hopfrog_poe_aw_64kb.mp3|1401|Hop-Frog|Edgar Allan Poe",
 "ghohor002_lettertosura_pliny_tf_64kb.mp3|440|Letter to Sura|Pliny, the Younger",
 "ghohor002_oldportrait_nisbet_jwm_64kb.mp3|671|The Old Portrait|Hume Nisbet"]},
-{"i":"short_ghohor_003_librivox","e":[
+{"i":"short_ghohor_003_librivox","g":"horror","e":[
 "ghohor003_dearlittleghost_peattie_lf_64kb.mp3|803|Their dear little ghost|Elia Wilkinson Peattie",
 "ghohor003_entranceexit_blackwood_bs_64kb.mp3|782|Entrance and Exit|Algernon Blackwood",
 "ghohor003_fragment_hearn_bt_64kb.mp3|428|Fragment|Lafcadio Hearn",
 "ghohor003_ghoulsaccountant_crane_smh_64kb.mp3|399|A Ghoul's Accountant|Stephen Crane",
 "ghohor003_houndsfate_saki_lgm_64kb.mp3|1216|The Hounds of Fate|Saki",
 "ghohor003_motheranddeadchild_andersen_est_64kb.mp3|703|The mother and the dead child|Hans Andersen"]},
-{"i":"short_ghohor_004_librivox","e":[
+{"i":"short_ghohor_004_librivox","g":"horror","e":[
 "ghohor004_amIinsane_maupassant_pjp_64kb.mp3|549|Am I Insane\\?|Guy de Maupassant",
 "ghohor004_blackcat_thomas_bt_64kb.mp3|736|Black Cat|Jean Thomas",
 "ghohor004_brazilliancat_doyle_bt_64kb.mp3|3247|The Brazilian Cat|Arthur Conan Doyle",
 "ghohor004_ghostextinguisher_burgess_gam_64kb.mp3|1339|The Ghost Extinguisher|Gelett Burgess",
 "ghohor004_roomevilthought_peattie_lf_64kb.mp3|550|The room of the evil thought|Elia Wilkinson Peattie",
 "ghohor004_sphinx_poe_bt_64kb.mp3|800|The Sphynx|Edgar Allan Poe"]},
-{"i":"short_ghohor_005_librivox","e":[
+{"i":"short_ghohor_005_librivox","g":"horror","e":[
 "ghohor005_conclaveofcorpses_anon_pjp_64kb.mp3|626|The Conclave of Corpses|Anonymous",
 "ghohor005_dreamtown_slesar_gam_64kb.mp3|1422|Dream Town|Henry Slesar",
 "ghohor005_francisspaight_london_bt_64kb.mp3|1443|The Francis Spaight|Jack London",
@@ -1652,7 +1652,7 @@
 "ghohor005_openwindow_saki_rp_64kb.mp3|461|The Open Window|Saki",
 "ghohor005_ovalportrait_poe_smh_64kb.mp3|465|Edgar Allan Poe|The Oval Portrait",
 "ghohor005_strangedisapearancejeremiahdance_odonnell_bt_64kb.mp3|1869|The Strange Disappearance of Jeremiah Dance|Elliott O\\'Donnell"]},
-{"i":"short_ghohor_006_librivox","e":[
+{"i":"short_ghohor_006_librivox","g":"horror","e":[
 "ghohor006_affairgroverstation_cather_kgb_64kb.mp3|1971|The Affair at Grover Station|Willa Cather",
 "ghohor006_buggamgrange_leacock_smh_64kb.mp3|955|Buggam Grange|Stephen Leacock",
 "ghohor006_ghostofthesierras_harte_gam_64kb.mp3|998|A Ghost of the Sierras|Bret Harte",
@@ -1666,7 +1666,7 @@
 "ghohor006_strangerideofmorrowbiejukes_kipling_gam_64kb.mp3|3062|The Strange Ride of Morrowbie Jukes|Rudyard Kipling",
 "ghohor006_topatticinmansion_odonnell_gwd_64kb.mp3|1020|The Top Attic in Pringle's Mansion, Edinburgh|Elliott O\\'Donnell",
 "ghohor006_vampire_neruda_drt_64kb.mp3|441|The Vampire|Jan Neruda"]},
-{"i":"short_ghohor_007_librivox","e":[
+{"i":"short_ghohor_007_librivox","g":"horror","e":[
 "ghohor007_houseofthenightmare_white_zz_64kb.mp3|1305|The House of the Nightmare|Edward Lucas White",
 "ghohor007_invalidsstory_twain_gam_64kb.mp3|992|The Invalid's Story|Mark Twain",
 "ghohor007_nyarlahotep_lovecraft_gmh_64kb.mp3|470|Nyarlahotep|H.P. Lovecraft",
@@ -1674,7 +1674,7 @@
 "ghohor007_thirteenattable_lorddunsany_om_64kb.mp3|1427|Thirteen at Table|Lord Dunsany",
 "ghohor007_vixen_crowley_cyr_64kb.mp3|558|The Vixen|Aleister Crowley",
 "ghohor007_williamwilson_poe_wc_64kb.mp3|3209|William Wilson|Edgar Allan Poe"]},
-{"i":"short_ghohor_008_librivox","e":[
+{"i":"short_ghohor_008_librivox","g":"horror","e":[
 "ghohor008_amputatedarms_bergsoe_rc_64kb.mp3|2308|The Amputated Arms|Jorgen Wilhelm Bergsoe",
 "ghohor008_brownhand_conandoyle_rc_64kb.mp3|2111|The Brown Hand|Sir Arthur Conan Doyle",
 "ghohor008_diaryofmrpoynter_james_sb_64kb.mp3|1612|The Diary of Mr Poynter|M. R. James",
@@ -1685,7 +1685,7 @@
 "ghohor008_tobeusedagainsthim_marsh_om_64kb.mp3|2852|To be used against him|Richard Marsh",
 "ghohor008_visionofmirzah_addison_wjb_64kb.mp3|723|The Vision of Mirzah|Joseph Addison",
 "ghohor008_weirdviolin_anonymous_om_64kb.mp3|791|The Weird Violin|Anonymous"]},
-{"i":"short_ghohor_011_librivox","e":[
+{"i":"short_ghohor_011_librivox","g":"horror","e":[
 "ghohor011_03_phantomarmiesseeninfrance_carrington_bs_64kb.mp3|700|The Phanton Armies seen in France|Hereward Carrington",
 "ghohor011_05_threeattable_wwjacobs_bs_64kb.mp3|833|Three At Table|W W Jacobs",
 "ghohor011_06_thefiend_unknown_bs_64kb.mp3|738|The Fiend|Anonymous",
@@ -1699,7 +1699,7 @@
 "ghohor011_16_deathtooajourney_stephenrogers_om_64kb.mp3|557|Death, Too is a Journey|Stephen D Rogers",
 "ghohor011_18_secretofmacargersgulch_bierce_wt_64kb.mp3|1007|The Secret of Macarger's Gulch|Ambrose Bierce",
 "ghohor011_19_ironshroud_mudford_64kb.mp3|1862|The Iron Shroud|William Mudford"]},
-{"i":"short_ghost_and_horror_collection_022_1309_librivox","e":[
+{"i":"short_ghost_and_horror_collection_022_1309_librivox","g":"horror","e":[
 "short_ghost_and_horror_collection_022_03_various_64kb.mp3|468|Captain Murderer|Charles Dickens",
 "short_ghost_and_horror_collection_022_04_various_64kb.mp3|2454|Reality or Delusion|Mrs. Henry Wood",
 "short_ghost_and_horror_collection_022_06_various_64kb.mp3|1706|The White Old Maid|Nathaniel Hawthorne",
@@ -1712,7 +1712,7 @@
 "short_ghost_and_horror_collection_022_16_various_64kb.mp3|1709|Waxworks|Walter Lionel George",
 "short_ghost_and_horror_collection_022_17_various_64kb.mp3|2101|The Lost Ghost|Mary E. Wilkins Freeman",
 "short_ghost_and_horror_collection_022_19_various_64kb.mp3|878|Chickamauga|Ambrose Bierce"]},
-{"i":"short_ghost_and_horror_collection_023_1312_librivox","e":[
+{"i":"short_ghost_and_horror_collection_023_1312_librivox","g":"horror","e":[
 "ghohor023_anextraordinarywedding_mitchell_th_64kb.mp3|955|An Extraordinary Wedding|Edward Page Mitchell",
 "ghohor023_backfromthatbourne_mitchell_th_64kb.mp3|915|Back From That Bourne|Edward Page Mitchell",
 "ghohor023_devilsfuneral_mitchell_th_64kb.mp3|947|The Devil's Funeral|Edward Page Mitchell",
@@ -1726,7 +1726,7 @@
 "ghohor023_windinrosebush_wilkinsfreeman_as_64kb.mp3|2460|The Wind in the Rose-Bush|Mary E. Wilkins Freeman",
 "ghohor023_womansghoststory_blackwood_mr_64kb.mp3|1494|The Woman's Ghost Story|Algernon Blackwood",
 "ghohor023_yellowdogkuniversity_odonnell_mac_64kb.mp3|1301|The Yellow Dog of K---- University|Elliott O'Donnell"]},
-{"i":"short_ghost_and_horror_collection_024_1406_librivox","e":[
+{"i":"short_ghost_and_horror_collection_024_1406_librivox","g":"horror","e":[
 "ghohor024_01_various_64kb.mp3|2557|The Mystery of Joseph Laquedem|Sir Arthur Thomas Quiller-Couch",
 "ghohor024_04_various_64kb.mp3|862|On the River|Guy de Maupassant",
 "ghohor024_05_various_64kb.mp3|1427|The Valley of Spiders|H. G. Wells",
@@ -1738,7 +1738,7 @@
 "ghohor024_16_various_64kb.mp3|1481|The Truth about Pyecraft|H. G. Wells",
 "ghohor024_17_various_64kb.mp3|915|The Realm of the Unreal|Ambrose Bierce",
 "ghohor024_18_various_64kb.mp3|2229|The Stolen Body|H. G. Wells"]},
-{"i":"short_ghost_and_horror_collection_025_1411_librivox","e":[
+{"i":"short_ghost_and_horror_collection_025_1411_librivox","g":"horror","e":[
 "ghohor025_01_various_64kb.mp3|2530|Idle Days on the Yann|Lord Dunsany",
 "ghohor025_02_various_64kb.mp3|2522|The Little Maid at the Door|Mary E. Wilkins Freeman",
 "ghohor025_03_various_64kb.mp3|1025|The Devil|Guy de Maupassant",
@@ -1753,7 +1753,7 @@
 "ghohor025_17_various_64kb.mp3|1176|Cain's Atonement|Algernon Blackwood",
 "ghohor025_18_various_64kb.mp3|1153|His Other Self|W. W. Jacobs",
 "ghohor025_20_various_64kb.mp3|907|Wireless Confusion|Algernon Blackwood"]},
-{"i":"short_ghost_and_horror_collection_026_1504_librivox","e":[
+{"i":"short_ghost_and_horror_collection_026_1504_librivox","g":"horror","e":[
 "short_ghost_and_horror_collection_026_01__64kb.mp3|1968|The Dead and The Countess|Gertrude Atherton",
 "short_ghost_and_horror_collection_026_02__64kb.mp3|1994|The Lift|Sir Arthur Conan Doyle",
 "short_ghost_and_horror_collection_026_03__64kb.mp3|2566|No. 5 Branchline: The Engineer|Amelia Ann Blanford Edwards",
@@ -1766,14 +1766,14 @@
 "short_ghost_and_horror_collection_026_16__64kb.mp3|2124|The Long Chamber|Olivia Howard Dunbar",
 "short_ghost_and_horror_collection_026_18__64kb.mp3|2457|The Terror of Blue John Gap|Sir Arthur Conan Doyle",
 "short_ghost_and_horror_collection_026_20__64kb.mp3|460|Shadow - A Parable|"]},
-{"i":"short_ghost_and_horror_collection_027_1511_librivox","e":[
+{"i":"short_ghost_and_horror_collection_027_1511_librivox","g":"horror","e":[
 "short_ghost_and_horror_collection_027_01__64kb.mp3|1276|The City Of Dreadful Night|Rudyard Kipling",
 "short_ghost_and_horror_collection_027_04__64kb.mp3|1620|The Sea Raiders|H. G. Wells",
 "short_ghost_and_horror_collection_027_10__64kb.mp3|2270|Thurnley Abbey|Perceval Landon",
 "short_ghost_and_horror_collection_027_11__64kb.mp3|1855|Murder and Mystery|James Skipp Borlase",
 "short_ghost_and_horror_collection_027_15__64kb.mp3|335|The Wrecker and the Death Ship|William Bottrell",
 "short_ghost_and_horror_collection_027_19__64kb.mp3|1515|The Tomb|H. P. Lovecraft"]},
-{"i":"short_ghost_and_horror_collection_028_1606_librivox","e":[
+{"i":"short_ghost_and_horror_collection_028_1606_librivox","g":"horror","e":[
 "short_ghost_and_horror_collection_028_03_various_64kb.mp3|2750|MS. Found in a Bottle|Edgar Allan Poe",
 "short_ghost_and_horror_collection_028_05_various_64kb.mp3|300|The Woman In Green|Songling Pu",
 "short_ghost_and_horror_collection_028_07_various_64kb.mp3|1286|The Masqued Red Death|Edgar Allan Poe",
@@ -1785,7 +1785,7 @@
 "short_ghost_and_horror_collection_028_17_various_64kb.mp3|1377|Dad Barker's Ghost|R. C. Canterbury",
 "short_ghost_and_horror_collection_028_18_various_64kb.mp3|678|A Child of the Rain|Elia Wilkinson Peattie",
 "short_ghost_and_horror_collection_028_20_various_64kb.mp3|2643|No. 1 Branch Line: The Signalman|Charles Dickens"]},
-{"i":"short_ghost_and_horror_collection_029_1702_librivox","e":[
+{"i":"short_ghost_and_horror_collection_029_1702_librivox","g":"horror","e":[
 "short_ghost_and_horror_collection_029_01__64kb.mp3|872|Mysterious Disappearances|Ambrose Bierce",
 "short_ghost_and_horror_collection_029_03__64kb.mp3|411|The Spear-Finger|James Mooney",
 "short_ghost_and_horror_collection_029_05__64kb.mp3|2444|Marsyas in Flanders|Vernon Lee",
@@ -1794,7 +1794,7 @@
 "short_ghost_and_horror_collection_029_11__64kb.mp3|630|The Wolves of Cernogratz|Saki",
 "short_ghost_and_horror_collection_029_12__64kb.mp3|1345|The Man of the Crowd|Edgar Allan Poe",
 "short_ghost_and_horror_collection_029_17__64kb.mp3|1161|By Water|Algernon Blackwood"]},
-{"i":"short_ghost_and_horror_collection_030_1803_librivox","e":[
+{"i":"short_ghost_and_horror_collection_030_1803_librivox","g":"horror","e":[
 "short_ghost_and_horror_collection_030_02__64kb.mp3|1779|Dickon the Devil|Joseph Sheridan Le Fanu",
 "short_ghost_and_horror_collection_030_05__64kb.mp3|2520|The Untold Sequel to the Strange Case of Dr. Jekyll and Mr. Hyde|Frances Little",
 "short_ghost_and_horror_collection_030_06__64kb.mp3|2022|The New Catacomb|Sir Arthur Conan Doyle",
@@ -1804,7 +1804,7 @@
 "short_ghost_and_horror_collection_030_16__64kb.mp3|1388|The Substitute|Georgia Wood Pangborn",
 "short_ghost_and_horror_collection_030_19__64kb.mp3|2077|The Wood of the Dead|Algernon Blackwood",
 "short_ghost_and_horror_collection_030_20__64kb.mp3|531|The Phantom Town|W. F. G."]},
-{"i":"short_ghost_and_horror_collection_031_1808_librivox","e":[
+{"i":"short_ghost_and_horror_collection_031_1808_librivox","g":"horror","e":[
 "short_ghost_and_horror_collection_031_01__64kb.mp3|872|From the Tomb|Guy de Maupassant",
 "short_ghost_and_horror_collection_031_05__64kb.mp3|481|A Tale of Terror|Thomas Hood",
 "short_ghost_and_horror_collection_031_06__64kb.mp3|1909|The Phantom Coach|Amelia Ann Blanford Edwards",
@@ -1813,13 +1813,13 @@
 "short_ghost_and_horror_collection_031_16__64kb.mp3|880|John Connors and the Fairies|Jeremiah Curtin",
 "short_ghost_and_horror_collection_031_17__64kb.mp3|1513|The Goth|Unknown",
 "short_ghost_and_horror_collection_031_18__64kb.mp3|1880|The Thing in the Hall|E. F. Benson"]},
-{"i":"short_ghost_and_horror_collection_032_1901_librivox","e":[
+{"i":"short_ghost_and_horror_collection_032_1901_librivox","g":"horror","e":[
 "short_ghost_and_horror_collection_032_02_64kb.mp3|485|The Phantom Hag|Anonymous",
 "short_ghost_and_horror_collection_032_07_64kb.mp3|1010|A Jug of Syrup|Ambrose Bierce",
 "short_ghost_and_horror_collection_032_10_64kb.mp3|1665|The Black Reaper|Bernard Capes",
 "short_ghost_and_horror_collection_032_13_64kb.mp3|2949|Ooze|Anthony M. Rud",
 "short_ghost_and_horror_collection_032_18_64kb.mp3|2588|A Debt of Honor|Joseph Sheridan Le Fanu"]},
-{"i":"short_ghost_horror_12_1102","e":[
+{"i":"short_ghost_horror_12_1102","g":"horror","e":[
 "ghohor012_01_burialafragment_byron_ag_64kb.mp3|693|The Burial: A Fragment|George Gordon Lord Byron",
 "ghohor012_02_aliceandalicia_coleridge_um_64kb.mp3|1491|Alice and Alicia|Christabel Coleridge",
 "ghohor012_05_berenice_poe_jc_64kb.mp3|1287|Berenice|Edgar Allan Poe",
@@ -1831,7 +1831,7 @@
 "ghohor012_16_hauntedorganist_rosamulholland_agw_64kb.mp3|1944|The Haunted Organist of Hurly Burly|Rosa Mulholland",
 "ghohor012_17_ghostintheredshirt_bower_ag_64kb.mp3|1213|The Ghost in the Red Shirt|B.M. Bower",
 "ghohor012_19_busconductor_benson_pb_64kb.mp3|1067|E. F. Benson|The Bus Conductor"]},
-{"i":"short_ghost_horror_13_1104","e":[
+{"i":"short_ghost_horror_13_1104","g":"horror","e":[
 "ghohor013_04_thewrongdoor_morrow_jb_64kb.mp3|1339|The Wrong Door|W.C. Morrow",
 "ghohor013_05_aspectralcollie_peattie_mc_64kb.mp3|516|A Spectral Collie|Elia Wilkinson Peattie",
 "ghohor013_06_callerinnight_kline_jb_64kb.mp3|2241|The Caller in the Night|Burton Kline",
@@ -1852,7 +1852,7 @@
 "shc001_riverman_white_bt_64kb.mp3|1518|The Riverman|Stewart Edward White",
 "shc001_shewolf_saki_tc_64kb.mp3|811|The She Wolf|Saki",
 "shc001_triangle_stephens_i_64kb.mp3|1175|The Triangle|James Stephens"]},
-{"i":"short_mystery_002_librivox","e":[
+{"i":"short_mystery_002_librivox","g":"mystery","e":[
 "shortmyst002_01_monkeyspaw_rs_64kb.mp3|1459|The Monkey's Paw|W.W. Jacob",
 "shortmyst002_02_latchkey_ty_64kb.mp3|3014|The Stranger's Latchkey|R. Austin Freeman",
 "shortmyst002_03_cannibalism_ts_64kb.mp3|393|A Strange Tale of Cannibalism|Lafcadio Hearn",
@@ -1860,7 +1860,7 @@
 "shortmyst002_06_eyeapollo_jrrm_64kb.mp3|2042|The Eye of Apollo|G.K. Chesterton",
 "shortmyst002_09_mummy_rkw_64kb.mp3|1716|The Mysterious Mummy|Sax Rohmer",
 "shortmyst002_10_thinkmachine_rkw_64kb.mp3|624|The Thinking Machine|Jacques Futrelle"]},
-{"i":"short_mystery_003_0902_librivox","e":[
+{"i":"short_mystery_003_0902_librivox","g":"mystery","e":[
 "shortmyst003_02_evidence_rkw_64kb.mp3|1270|Evidence|Murray Leinster",
 "shortmyst003_04_purloinedletter_jc_64kb.mp3|2236|The Purloined Letter|Edgar Allan Poe",
 "shortmyst003_05_namelessman_lm_64kb.mp3|1473|The Nameless Man|Rodriguez Ottolengui",
@@ -1868,13 +1868,13 @@
 "shortmyst003_07_tinbox_sga_64kb.mp3|3151|The Tin Box|Herbert Keen",
 "shortmyst003_08_mysteriouscase_lm_64kb.mp3|915|A Mysterious Case|Anna Katharine Green",
 "shortmyst003_09_cheatinggallows_sga_64kb.mp3|2340|Cheating the Gallows|Israel Zangwill"]},
-{"i":"short_mystery_005_0906_librivox","e":[
+{"i":"short_mystery_005_0906_librivox","g":"mystery","e":[
 "shortmyst004_02_sixnapoleons_jl_64kb.mp3|2714|The Adventure of the Six Napoleons|Sir Arthur Conan Doyle",
 "shortmyst004_04_redheadedleague_aw_64kb.mp3|3134|The Red Headed League|Sir Arthur Conan Doyle",
 "shortmyst004_06_bflattrombone_aw_64kb.mp3|2954|The B-Flat Trombone|Samuel Hopkins Adams",
 "shortmyst004_07_ropefear_bjs_64kb.mp3|2645|The Rope of Fear|Mary E. and Thomas W. Hanshew",
 "shortmyst004_09_difficultproblem_bjs_64kb.mp3|2906|A Difficult Problem|Anna Katharine Green"]},
-{"i":"short_science_fiction_068_2006_librivox","e":[
+{"i":"short_science_fiction_068_2006_librivox","g":"sf","e":[
 "ssf068_01_various_64kb.mp3|1223|Accidental Death|Peter Baily",
 "ssf068_03_various_64kb.mp3|998|End as a World|Floyd L. Wallace",
 "ssf068_04_various_64kb.mp3|323|Untechnological Employment|Ed M. Clinton, Jr.",
@@ -1889,7 +1889,7 @@
 "ssf068_15_various_64kb.mp3|560|It's a Small Solar System|Allan Howard",
 "ssf068_16_various_64kb.mp3|2810|Captain Chaos|Nelson Bond",
 "ssf068_18_various_64kb.mp3|819|Beyond the Door|Philip K. Dick"]},
-{"i":"short_science_fiction_072_2011_librivox","e":[
+{"i":"short_science_fiction_072_2011_librivox","g":"sf","e":[
 "ssf072_01_various_64kb.mp3|2352|The Earthman's Burden|R. F. Starzl",
 "ssf072_03_various_64kb.mp3|2161|Cronus of the D. F. C.|Lloyd Biggle, Jr.",
 "ssf072_04_various_64kb.mp3|2192|A Fall of Glass|Various",
@@ -1898,7 +1898,7 @@
 "ssf072_15_various_64kb.mp3|1282|The Grave of Solon Regh|Charles A. Stearns",
 "ssf072_18_various_64kb.mp3|889|The Ultimate Eve|H. Sanford Effron",
 "ssf072_19_various_64kb.mp3|577|The Recluse|Mike Curry"]},
-{"i":"short_science_fiction_collection_049_1311_librivox","e":[
+{"i":"short_science_fiction_collection_049_1311_librivox","g":"sf","e":[
 "ssf049_blindspot_jones_pje_64kb.mp3|705|Blind Spot|Bascom Jones Jr.",
 "ssf049_desirenomore_ab_jcm_64kb.mp3|1880|Desire No More|Algis Budrys",
 "ssf049_mississippisaucer_long_by_64kb.mp3|2238|Mississippi Saucer|Frank Belknap Long",
@@ -1910,7 +1910,7 @@
 "ssf049_solomonsorbit_carrol_jm_64kb.mp3|1485|Solomon's Orbit|William Carroll",
 "ssf049_thesoulspectrocope_mitchell_th_64kb.mp3|828|The Soul Spectroscope|Edward Page Mitchell",
 "ssf049_wheelswithin_devet_bt_64kb.mp3|2594|Wheels Within|Charles V. de Vet"]},
-{"i":"short_science_fiction_collection_050_1406_librivox","e":[
+{"i":"short_science_fiction_collection_050_1406_librivox","g":"sf","e":[
 "ssf050_crystalman_mitchell_th_64kb.mp3|1958|The Crystal Man|Edward Page Mitchell",
 "ssf050_gallery_graham_bt_64kb.mp3|2533|The Gallery|Rog Phillips",
 "ssf050_gloryofippling_urban_arc_64kb.mp3|1723|The Glory of Ippling|Various",
@@ -1921,7 +1921,7 @@
 "ssf050_piebaldhippogriff_anderson_cm_64kb.mp3|915|The Piebold Hippogriff|Karen Anderson",
 "ssf050_skytrap_long_by_64kb.mp3|2140|The Sky Trap|Frank Belknap Long",
 "ssf050_thisworldmustdie_fyfe_mr_64kb.mp3|3184|This World Must Die|H. B. Fyfe"]},
-{"i":"short_science_fiction_collection_051_1412_librivox","e":[
+{"i":"short_science_fiction_collection_051_1412_librivox","g":"sf","e":[
 "ssf051_hardguy_carleton_hbc_64kb.mp3|370|Hard Guy|H. B. Carleton",
 "ssf051_invaders_ferris_blbg_64kb.mp3|2371|The Invaders|Benjamin Ferris",
 "ssf051_joinourgang_lanier_jmm_64kb.mp3|1470|Join Our Gang|Sidney Lanier",
@@ -1932,7 +1932,7 @@
 "ssf051_security_kenyon_ch_64kb.mp3|1582|Security|Ernest M. Kenyon",
 "ssf051_terribleanswer_hill_abf_64kb.mp3|1094|The Terrible Answer|Arthur G Hill",
 "ssf051_thamesvalleycatastrophe_allen_eh_64kb.mp3|2735|The Thames Valley Catastrophe|Grant Allen"]},
-{"i":"short_science_fiction_collection_052_1507_librivox","e":[
+{"i":"short_science_fiction_collection_052_1507_librivox","g":"sf","e":[
 "ssf052_atravellerintime_derleth_mrt_64kb.mp3|1584|A Traveller in Time|August Derleth",
 "ssf052_fourthinvasion_josephs_calt_64kb.mp3|487|The Fourth Invasion|Henry Josephs",
 "ssf052_goodbyedeadman_harris_ibnp_64kb.mp3|661|Goodbye, Dead Man|Various",
@@ -1944,7 +1944,7 @@
 "ssf052_turningpoint_coppel_ibnp_64kb.mp3|1930|Turning Point|Alfred Coppel",
 "ssf052_turnoverpoint_coppel_ibnp_64kb.mp3|788|Turnover Point|Alfred Coppel",
 "ssf052_werecivilized_clifton_cmd_64kb.mp3|1451|We're Civilized|Mark Clifton"]},
-{"i":"short_science_fiction_collection_053_1511_librivox","e":[
+{"i":"short_science_fiction_collection_053_1511_librivox","g":"sf","e":[
 "ssf053_assesofbalaam_garrett_ta_64kb.mp3|3196|The Asses of Balaam|Randall Garrett",
 "ssf053_crystalcrypt_dick_ibnp_64kb.mp3|2998|The Crystal Crypt|Philip K. Dick",
 "ssf053_dountoothers_clifton_ss_64kb.mp3|2924|Do Unto Others|Mark Clifton",
@@ -1952,7 +1952,7 @@
 "ssf053_raidersoftheuniverses_wandrei_rsm_64kb.mp3|2904|Raiders of the Universes|Donald Wandrei",
 "ssf053_slizzers_bixby_ss_64kb.mp3|1031|The Slizzers|Jerome Bixby",
 "ssf053_starfell_beeston_eh_64kb.mp3|1799|A Star Fell|Joseph Lievesley Beeston"]},
-{"i":"short_science_fiction_collection_054_1602_librivox","e":[
+{"i":"short_science_fiction_collection_054_1602_librivox","g":"sf","e":[
 "ssf054_1000aplate_mckenty_mja_64kb.mp3|856|1000 Dollars a Plate|Jack McKenty",
 "ssf054_belltone_leftwich_ljs_64kb.mp3|756|The Bell Tone|Various",
 "ssf054_dontshoot_zacks_64kb.mp3|1487|Don't Shoot|Various",
@@ -1967,7 +1967,7 @@
 "ssf054_twoweeksinaugust_robinson_mja_64kb.mp3|785|Two Weeks in August|Frank M. Robinson",
 "ssf054_upforrenewal_daniel_mp_64kb.mp3|621|Up For Renewal|Lucius Daniel",
 "ssf054_whenigrowup_lowe_tc_64kb.mp3|1183|When I Grow Up|Various"]},
-{"i":"short_science_fiction_collection_055_1607_librivox","e":[
+{"i":"short_science_fiction_collection_055_1607_librivox","g":"sf","e":[
 "ssf055_deadend_macfarlane_mja_64kb.mp3|1454|Dead End|Wallace Macfarlane",
 "ssf055_dumbwaiter_stamers_mp_64kb.mp3|1821|Dumbwaiter|Various",
 "ssf055_ifyouwasamocklin_leinster_mn_64kb.mp3|2977|If You Was a Moklin|Murray Leinster",
@@ -1977,7 +1977,7 @@
 "ssf055_roughbeast_aycock_mn_64kb.mp3|1481|Rough Beast|Roger Dee Aycock",
 "ssf055_travelingcompanionwanted_wilson_dl_64kb.mp3|2060|Traveling Companion Wanted|Richard Wilson",
 "ssf055_withthenightmail_kipling_as_64kb.mp3|3054|With the Night Mail|Rudyard Kipling"]},
-{"i":"short_science_fiction_collection_056_1610_librivox","e":[
+{"i":"short_science_fiction_collection_056_1610_librivox","g":"sf","e":[
 "ssf056_aloys_lafferty_ta_64kb.mp3|1241|Aloys|R. A. Lafferty",
 "ssf056_amistillthere_hall_cw_64kb.mp3|1212|Am I Still There|James R. Hall",
 "ssf056_comingattraction_leiber_ta_64kb.mp3|2340|Coming Attraction|Fritz Leiber",
@@ -1987,7 +1987,7 @@
 "ssf056_musicmasterone_pangborn_ta_64kb.mp3|2596|Music Master of Babylon-Part One|Edgar Pangborn|1/2",
 "ssf056_musicmastertwo_pangborn_ta_64kb.mp3|2782|Music Master of Babylon-Part Two|Edgar Pangborn|2/2",
 "ssf056_spacemenmustdie_hershman_cw_64kb.mp3|493|Spacemen Never Die|Herschman, Morris"]},
-{"i":"short_science_fiction_collection_057_1703_librivox","e":[
+{"i":"short_science_fiction_collection_057_1703_librivox","g":"sf","e":[
 "ssf057_benefactor_smith_arl_64kb.mp3|373|Benefactor|George H. Smith",
 "ssf057_decision_robinson_rf_64kb.mp3|1781|Decision|Frank M. Robinson",
 "ssf057_diamondmaker_wells_bs_64kb.mp3|1522|The Diamond Maker|H. G. Wells",
@@ -1997,7 +1997,7 @@
 "ssf057_shipwreckinthesky_binder_rs_64kb.mp3|1020|Shipwreck in the Sky|Eando Binder",
 "ssf057_spyinelevator_westlake_wt_64kb.mp3|2326|The Spy in the Elevator|Donald E. Westlake",
 "ssf057_victimofhigherspace_blackwood_dg_64kb.mp3|3249|A Victim of Higher Space|Algernon Blackwood"]},
-{"i":"short_science_fiction_collection_058_1705_librivox","e":[
+{"i":"short_science_fiction_collection_058_1705_librivox","g":"sf","e":[
 "ssf058_diplomaticimmunity_sheckley_dg_64kb.mp3|2755|Diplomatic Immunity|Robert Sheckley",
 "ssf058_distress_delray_dg_64kb.mp3|1723|Operation Distress|Lester del Rey",
 "ssf058_dwindlingyears_delray_dg_64kb.mp3|2068|The Dwindling Years|Lester del Rey",
@@ -2014,7 +2014,7 @@
 "ssf058_travelerintime_derleth_dg_64kb.mp3|1916|A Traveler in Time|August Derleth",
 "ssf058_weirdest_lafferty_dg_64kb.mp3|2206|The Weirdest World|R. A. Lafferty",
 "ssf058_yillian_laumer_dg_64kb.mp3|2222|The Yillian Way|Keith Laumer"]},
-{"i":"short_science_fiction_collection_060_1710_librivox","e":[
+{"i":"short_science_fiction_collection_060_1710_librivox","g":"sf","e":[
 "short-scifi_060_01_various_64kb.mp3|1358|The Big Bounce|Walter S. Tevis",
 "short-scifi_060_02_various_64kb.mp3|1286|The Celestial Hammerlock|Donald Colvin",
 "short-scifi_060_03_various_64kb.mp3|1405|Day of the Dog|Andersen Horne",
@@ -2033,7 +2033,7 @@
 "short-scifi_060_18_various_64kb.mp3|1049|Teething Ring|James Causey",
 "short-scifi_060_19_various_64kb.mp3|1028|With a Vengeance|J.B. Woodley",
 "short-scifi_060_20_various_64kb.mp3|1085|Zeritsky's Law|Ann Warren Griffith"]},
-{"i":"short_science_fiction_collection_061_1801_librivox","e":[
+{"i":"short_science_fiction_collection_061_1801_librivox","g":"sf","e":[
 "ssf061_01_various_64kb.mp3|2205|A City Near Centaurus|William Doede",
 "ssf061_02_various_64kb.mp3|934|Man of Distinction|Michael Shaara",
 "ssf061_05_various_64kb.mp3|1493|The Eyes Have It|Randall Garrett",
@@ -2043,7 +2043,7 @@
 "ssf061_18_various_64kb.mp3|1835|The Small World of M-75|Ed M. Clinton, Jr.",
 "ssf061_19_various_64kb.mp3|2107|The Blue Tower|Evelyn E. Smith",
 "ssf061_20_various_64kb.mp3|1406|Cogito, Ergo Sum|John Foster West"]},
-{"i":"short_science_fiction_collection_062_1804_librivox","e":[
+{"i":"short_science_fiction_collection_062_1804_librivox","g":"sf","e":[
 "ssf062_03_various_64kb.mp3|669|The Doorway|E. E. Smith",
 "ssf062_04_various_64kb.mp3|2972|Fifty Percent Prophet|Randall Garrett",
 "ssf062_07_various_64kb.mp3|1024|The Invader|Alfred Coppel",
@@ -2054,7 +2054,7 @@
 "ssf062_16_various_64kb.mp3|581|Texas Week|Albert Hernhunter",
 "ssf062_19_various_64kb.mp3|621|We Didn't Do Anything Wrong|Roger Kuykendall",
 "ssf062_21_various_64kb.mp3|774|I'm a Stranger Here Myself|Dallas McCord Reynolds"]},
-{"i":"short_science_fiction_collection_063_1809_librivox","e":[
+{"i":"short_science_fiction_collection_063_1809_librivox","g":"sf","e":[
 "ssf063_02_various_64kb.mp3|1975|Control Group|Roger Dee Aycock",
 "ssf063_03_various_64kb.mp3|2152|A Husband for My Wife|Various",
 "ssf063_04_various_64kb.mp3|800|There Is A Reaper|Charles V. de Vet",
@@ -2068,7 +2068,7 @@
 "ssf063_14_various_64kb.mp3|448|Belly Laugh|Randall Garrett",
 "ssf063_15_various_64kb.mp3|1429|Felony|James Causey",
 "ssf063_18_various_64kb.mp3|804|What's He Doing in There?|Fritz Leiber"]},
-{"i":"short_science_fiction_collection_065_1905_librivox","e":[
+{"i":"short_science_fiction_collection_065_1905_librivox","g":"sf","e":[
 "ssf065_01_various_64kb.mp3|975|No Shield from the Dead|Gordon R. Dickson",
 "ssf065_02_various_64kb.mp3|1670|Resurrection Seven|Milton Lesser",
 "ssf065_04_various_64kb.mp3|1857|The Drug|C. C. MacApp",
@@ -2082,7 +2082,7 @@
 "ssf065_17_various_64kb.mp3|1714|John Jones's Dollar|Harry Stephen Keeler",
 "ssf065_18_various_64kb.mp3|2002|My Fair Planet|E. E. Smith",
 "ssf065_19_various_64kb.mp3|868|Navy Day|Various"]},
-{"i":"short_science_fiction_collection_066_1910_librivox","e":[
+{"i":"short_science_fiction_collection_066_1910_librivox","g":"sf","e":[
 "ssf066_01_various_64kb.mp3|2242|Arm of the Law|Harry Harrison",
 "ssf066_02_various_64kb.mp3|1882|A Matter of Order|Fox B. Holden",
 "ssf066_05_various_64kb.mp3|1711|The Eternal Wall|Raymond Z. Gallun",
@@ -2098,7 +2098,7 @@
 "ssf066_17_various_64kb.mp3|2856|The Dream of Debs|Jack London",
 "ssf066_19_various_64kb.mp3|464|The Smiler|Albert Hernhunter",
 "ssf066_20_various_64kb.mp3|1077|Hall of Mirrors|Fredric Brown"]},
-{"i":"short_science_fiction_collection_067_2003_librivox","e":[
+{"i":"short_science_fiction_collection_067_2003_librivox","g":"sf","e":[
 "ssf067_01_various_64kb.mp3|482|Egocentric Orbit|John Cory",
 "ssf067_02_various_64kb.mp3|2103|Learning Theory|James McConnell",
 "ssf067_03_various_64kb.mp3|1862|The Ultroom Error|Jerry Sohl",
@@ -2115,7 +2115,7 @@
 "ssf067_16_various_64kb.mp3|1242|Spawning Ground|Lester del Rey",
 "ssf067_17_various_64kb.mp3|868|The Flying Tuskers of K'niik-K'naak|John Michael Sharkey",
 "ssf067_22_various_64kb.mp3|367|Beyond Pandora|Robert J. Martin"]},
-{"i":"short_sciencefiction_059_1707_librivox","e":[
+{"i":"short_sciencefiction_059_1707_librivox","g":"sf","e":[
 "ssf059_01_various_64kb.mp3|962|And All The Earth A Grave|C. C. MacApp",
 "ssf059_02_various_64kb.mp3|1816|And It Comes Out Here|Lester del Rey",
 "ssf059_04_various_64kb.mp3|3137|Birds of a Feather|Robert Silverberg",
@@ -2130,36 +2130,36 @@
 "ssf059_17_various_64kb.mp3|3186|The Skull|Philip K. Dick",
 "ssf059_19_various_64kb.mp3|1028|Two Weeks in August|Various",
 "ssf059_20_various_64kb.mp3|641|Whiskaboom|Alan Arkin"]},
-{"i":"short_scifi_001_0711","e":[
+{"i":"short_scifi_001_0711","g":"sf","e":[
 "4ddoodler_waldeyer_edm_64kb.mp3|2041|The 4D Doodler|Graph Waldeyer",
 "martianvfw_vandenburg_cy_64kb.mp3|824|Martian V. F. W.|G L Vandenburg",
 "oneshot_blish_r_64kb.mp3|1988|One Shot|James Blish",
 "outaroundrigel_wilson_ae_64kb.mp3|2608|Out Around Rigel|Robert H. Wilson",
 "pygmalionsspectacles_weinbaum_cml_64kb.mp3|2682|Pygmalion's Spectacles|Stanley Grauman Weinbaum",
 "warning_from_the_stars_cocking_rd_64kb.mp3|2515|Warning From The Stars|Ron Cocking"]},
-{"i":"short_scifi_002_0711","e":[
+{"i":"short_scifi_002_0711","g":"sf","e":[
 "breadoverhead_leiber_blb_64kb.mp3|1980|Bread Overhead|Fritz Leiber",
 "secondsight_nourse_jk_64kb.mp3|1605|Second Sight|Alan Edward Nourse",
 "troubadour_lowndes_cs_64kb.mp3|536|The Troubadour|Robert Lowndes",
 "ultimateexperiment_deky_ndh_64kb.mp3|535|The Ultimate Experiment|Thornton DeKy"]},
-{"i":"short_scifi_003_0802_librivox","e":[
+{"i":"short_scifi_003_0802_librivox","g":"sf","e":[
 "darkdoor_nourse_bbm_64kb.mp3|2913|The Dark Door|Alan Edward Nourse",
 "tightsqueeze_ing_jrl_64kb.mp3|2109|Tight Squeeze|Dean Charles Ing",
 "timeandtimeagain_piper_rjd_64kb.mp3|2928|Time and Time Again|H. Beam Piper"]},
-{"i":"short_scifi_004_0803_librivox","e":[
+{"i":"short_scifi_004_0803_librivox","g":"sf","e":[
 "inframedians_wright_jrl_64kb.mp3|2494|The Infra-Medians|Sewell Peaslee Wright",
 "sodomandgomorrahtexas_lafferty_llf_64kb.mp3|1140|Sodom and Gomorrah, Texas|Raphael Aloysius Lafferty",
 "stairwaytothestars_shaw_rjd_64kb.mp3|2561|Stairway To The Stars|Larry Shaw",
 "tradersrisk_rogerdee_su_64kb.mp3|2077|Traders Risk|Roger Dee",
 "wizard_harris_at_64kb.mp3|2275|Wizard|Larry M. Harris"]},
-{"i":"short_scifi_006_0807_librivox","e":[
+{"i":"short_scifi_006_0807_librivox","g":"sf","e":[
 "flightfromtommorow_piper_jl_64kb.mp3|2807|Flight From Tommorow|H. Beam Piper",
 "measureofaman_garrett_dw_64kb.mp3|1760|The Measure of a Man|Randall Garrett",
 "micromegas_voltaire_rpc_64kb.mp3|2713|Micromegas|Voltaire"]},
-{"i":"short_scifi_007_0811_librivox","e":[
+{"i":"short_scifi_007_0811_librivox","g":"sf","e":[
 "cryfromafarplanet_godwin_bj_64kb.mp3|2070|Cry from a Far Planet|Tom Godwin",
 "incidentonroute12_schmitz_jc_64kb.mp3|605|An Incident on Route 12|James H. Schmitz"]},
-{"i":"short_scifi_008_0810_librivox","e":[
+{"i":"short_scifi_008_0810_librivox","g":"sf","e":[
 "circus_nourse_dan_64kb.mp3|1174|Circus|Alan E. Nourse",
 "coffincure_nourse_jc_64kb.mp3|1780|The Coffin Cure|Alan E. Nourse",
 "letterofthelaw_nourse_dan_64kb.mp3|2574|Letter of the Law|Alan E. Nourse",
@@ -2167,71 +2167,71 @@
 "meetingoftheboard_nourse_cms_64kb.mp3|2132|Meeting of the Board|Alan E. Nourse",
 "nativesoil_nourse_ll_64kb.mp3|2816|The Native Soil|Alan E. Nourse",
 "problem_nourse_jlk_64kb.mp3|1712|PRoblem|Alan E. Nourse"]},
-{"i":"short_scifi_010_librivox","e":[
+{"i":"short_scifi_010_librivox","g":"sf","e":[
 "aslongasyouwish_okeefe_sto_64kb.mp3|573|As Long as You Wish|John O'Keefe",
 "kfactor_harrison_gam_64kb.mp3|3268|The K Factor|Harry Harrison",
 "oryourmoneyback_garrett_tw_64kb.mp3|3086|...Or Your Money Back|Gordon Randall Garrett",
 "starmother_young_jm_64kb.mp3|804|Star Mother|Robert F. Young"]},
-{"i":"short_scifi_011_librivox","e":[
+{"i":"short_scifi_011_librivox","g":"sf","e":[
 "advancedchemistry_huekles_gp_64kb.mp3|941|Advanced Chemistry|Jack G. Huekels",
 "choiceofmiracles_cox_jm_64kb.mp3|1572|A Choice of Miracles|James A. Cox",
 "controlgroup_dee_jm_64kb.mp3|2131|Control Group|Roger Dee",
 "dayoftheboomerdukes_pohl_gam_64kb.mp3|2701|The Day of the Boomer Dukes|Frederik Pohl",
 "hillsofhome_coppel_gab_64kb.mp3|1292|The Hills of Home|Alfred Coppel",
 "operationhaystack_herbert_gam_64kb.mp3|2883|Operation Haystack|Frank Herbert"]},
-{"i":"short_scifi_012_librivox","e":[
+{"i":"short_scifi_012_librivox","g":"sf","e":[
 "scientistrises_hall_da_64kb.mp3|1130|A Scientist Rises|D. W. Hall",
 "shadowandtheflash_london_gam_64kb.mp3|2030|The Shadow and the Flash|Jack London"]},
-{"i":"short_scifi_013_librivox","e":[
+{"i":"short_scifi_013_librivox","g":"sf","e":[
 "faithfullyyours_tabakow_gam_64kb.mp3|2392|Faithfully Yours|Lou Tabakow",
 "goldenjudge_gordon_hh_64kb.mp3|2612|The Golden Judge|Nathaniel Gordon",
 "pandemic_bone_hh_64kb.mp3|2673|Pandemic|J. F. Bone",
 "perfectionists_castle_blb_64kb.mp3|1907|The Perfectionists|Arnold Castle"]},
-{"i":"short_scifi_014_librivox","e":[
+{"i":"short_scifi_014_librivox","g":"sf","e":[
 "operationrsvp_piper_wh_64kb.mp3|1306|Operation R.S.V.P.|H. Beam Piper",
 "professionalapproach_harnessthomas_jp_64kb.mp3|2646|The Professional Approach|Charles Leonard Harness and Theodore Lockhard Thomas",
 "worshippers_knight_gam_64kb.mp3|3086|The Worshippers|Damon Knight"]},
-{"i":"short_scifi_015_0905_librivox","e":[
+{"i":"short_scifi_015_0905_librivox","g":"sf","e":[
 "hardguy_carelton_bm_64kb.mp3|415|Hard Guy|H. B. Carelton",
 "radiantshell_ernst_bt_64kb.mp3|3123|The Radiant Shell|Paul Ernst",
 "viewpoint_garrett_rls_64kb.mp3|1346|Viewpoint|Randall Garrett"]},
-{"i":"short_scifi_016_0905_librivox","e":[
+{"i":"short_scifi_016_0905_librivox","g":"sf","e":[
 "alldayseptember_kuykendall_bt_64kb.mp3|2317|All Day September|Roger Kuykendall",
 "calmman_long_gam_64kb.mp3|1744|The Calm Man|Frank Belknap Long",
 "texasweek_hemhuter_bt_64kb.mp3|675|Texas Week|Albert Hemhuter"]},
-{"i":"short_scifi_017_0905_librivox","e":[
+{"i":"short_scifi_017_0905_librivox","g":"sf","e":[
 "citadel_budrys_gam_64kb.mp3|3181|Citadel|Algis Budrys",
 "intheavuobservatory_wells_nd_64kb.mp3|1128|In the Avu Observatory|H.G. Wells",
 "vitalingredient_vance_jc_64kb.mp3|984|Vital Ingredient|Gerald Vance",
 "vortexblaster_smith_gam_64kb.mp3|2773|The Vortex Blaster|E. E. Doc Smith"]},
-{"i":"short_scifi_018_0906_librivox","e":[
+{"i":"short_scifi_018_0906_librivox","g":"sf","e":[
 "somewordswithamummy_poe_gam_64kb.mp3|2185|Some Words with a Mummy|Edgar Allan Poe",
 "summit_reynolds_mw_64kb.mp3|620|Summit|Dallas McCord \\(Mack\\) Reynolds",
 "thisiskloncalling_sheldon_gam_64kb.mp3|560|This is Klon Calling|Walt Sheldon",
 "twoplustwomakescrazy_sheldon_gam_64kb.mp3|558|Two Plus Two Makes Crazy|Walt Sheldon"]},
-{"i":"short_scifi_025_0908_librivox","e":[
+{"i":"short_scifi_025_0908_librivox","g":"sf","e":[
 "hoofer_miller_gam_64kb.mp3|1413|The Hoofer|Walter M. Miller, Jr.",
 "martiansneverdie_daniel_kd_64kb.mp3|1623|Matians Never Die|Lucius Daniel",
 "nomovingparts_yaco_mka_64kb.mp3|2225|No Moving Parts|Murray F. Yaco",
 "smallworld_nolan_mz_64kb.mp3|1505|Small World|William F. Nolan",
 "withnostringsattached_garrett_tb_64kb.mp3|2063|With No Strings Attached|Gordon Randall Garrett"]},
-{"i":"short_scifi_026_0909","e":[
+{"i":"short_scifi_026_0909","g":"sf","e":[
 "adventurer_kornbluth_gam_64kb.mp3|1832|The Adventurer|C. M. Kornbluth",
 "deathofaspaceman_miller_gam_64kb.mp3|2305|Death of a Spaceman|Walter M. Miller, Jr.",
 "endoftime_west_mka_64kb.mp3|3287|The End of Time|Wallace West",
 "hewalkedaroundthehorses_piper_64kb.mp3|2611|He walked around the horses|H Beam Piper"]},
-{"i":"short_scifi_028_0910_librivox","e":[
+{"i":"short_scifi_028_0910_librivox","g":"sf","e":[
 "attentionsaintpatrick_leinster_gam_64kb.mp3|2734|Attention Saint Patrick|Murray Leinster",
 "badmedicine_sheckley_mka_64kb.mp3|2300|Bad Medicine|Robert Sheckley",
 "instinct_smith_rf_64kb.mp3|1720|Instinct|George O. Smith",
 "nothingequation_godwyn_mn_64kb.mp3|1242|The Nothing Equation|Tom Godwyn",
 "vonkempelenandhisdiscovery_poe_gam_64kb.mp3|1030|Von Kempelen and his Discovery|Edgar Allan Poe"]},
-{"i":"short_scifi_029_0910_librivox","e":[
+{"i":"short_scifi_029_0910_librivox","g":"sf","e":[
 "lostinthefuture_peterson_wt_64kb.mp3|416|Lost in the Future|John Victor Peterson",
 "manmade_teichner_bt_64kb.mp3|1512|Man Made|Albert R. Teichner",
 "mathematicians_feldman_fh_64kb.mp3|522|The Mathematicians|Arthur Feldman",
 "treesarewhereyoufindthem_savage_kd_64kb.mp3|836|Trees are where you find them|Arthur Dekker Savage"]},
-{"i":"short_scifi_037_1006_librivox","e":[
+{"i":"short_scifi_037_1006_librivox","g":"sf","e":[
 "afterafewwords_garrett_nn_64kb.mp3|952|After a Few Words|Randall Garrett",
 "alltheearthagrave_macapp_lh_64kb.mp3|997|All the Earth a Grave|C. C. MacApp",
 "bramblebush_garrett_nn_64kb.mp3|2323|The Bramble Bush|Randall Garrett",
@@ -2241,13 +2241,13 @@
 "propheticcamera_mcgreevey_bt_64kb.mp3|1837|The Prophetic Camera|John McGreevey",
 "specialdelivery_knight_gam_64kb.mp3|2795|Special Delivery|Damon Knight",
 "strokeofthesun_clarke_gam_64kb.mp3|870|The Stroke of the Sun|Artuhr C. Clarke"]},
-{"i":"short_scifi_038_1007_librivox","e":[
+{"i":"short_scifi_038_1007_librivox","g":"sf","e":[
 "mannersoftheage_fyfe_mn_64kb.mp3|2274|Manners of the Age|Horace Brown Fyfe",
 "prisonofabillionyears_thames_mn_64kb.mp3|1445|Prison of a Billion Years|C. H. Thames",
 "rememberalamo_fehrenbach_bm_64kb.mp3|1962|Remember the Alamo!|T. R. Fehrenbach",
 "unnecessaryman_garrett_nn_64kb.mp3|2532|The Unnecessary Man|Randall Garrett",
 "worldbeyondpluto_thames_mn_64kb.mp3|3268|World Beyond Pluto|C. H. Thames"]},
-{"i":"short_scifi_039_1008_librivox","e":[
+{"i":"short_scifi_039_1008_librivox","g":"sf","e":[
 "altaratmidnight_kornbluth_mn_64kb.mp3|999|The Altar at Midnight|C. M. Kornbluth",
 "derelict_nourse_mn_64kb.mp3|2952|Derelict|Alan E. Nourse",
 "filmer_wells_gam_64kb.mp3|2653|Filmer|H. G. Wells",
@@ -2257,7 +2257,7 @@
 "successstory_turner_bt_64kb.mp3|663|Success Story|Robert Turner",
 "tapejockey_leahy_bt_64kb.mp3|1004|Tape Jockey|Tom Leahy",
 "thisworldmustdie_fyfe_sr_64kb.mp3|2846|This World Must Die|Horace Fyfe Brown"]},
-{"i":"short_scifi_040_1009_librivox","e":[
+{"i":"short_scifi_040_1009_librivox","g":"sf","e":[
 "ssf040_flightthroughtomorrow_coblentz_tc_64kb.mp3|1057|Flight through Tomorrow|Stanton A. Coblentz",
 "ssf040_issaharartifacts_bone_tc_64kb.mp3|1377|The Issahar Artifacts|Jesse F Bone",
 "ssf040_kenziereport_clifton_tc_64kb.mp3|1587|The Kenzie Report|Mark Clifton",
@@ -2267,7 +2267,7 @@
 "ssf040_sayhelloforme_coggins_tc_64kb.mp3|438|Say|Frank W. Coggins",
 "ssf040_showbusiness_boyd_tc_64kb.mp3|985|Show Business|William C. Boyd",
 "ssf040_wayofarebel_miller_JCL_64kb.mp3|1931|Way of a Rebel|Walter M. Miller Jr."]},
-{"i":"short_scifi_041_1010_librivox","e":[
+{"i":"short_scifi_041_1010_librivox","g":"sf","e":[
 "ssf041_backtojulie_wilson_bt_64kb.mp3|832|Back To Julie|Richard Wilson",
 "ssf041_bigtripupyonder_vonnegut_jb_64kb.mp3|1383|The Big Trip Up Yonder|Kurt Vonnegut jr.",
 "ssf041_daughtersofdoom_hickey_ces_64kb.mp3|2386|Daughters Of Doom|H. B. Hickey",
@@ -2276,7 +2276,7 @@
 "ssf041_madmusic_pelcher_ces_64kb.mp3|2149|Mad Music|Anthony Pelcher",
 "ssf041_vanishingpoint_beck_zz_64kb.mp3|681|Vanishing Point|C. C. Beck",
 "ssf041_warriorrace_sheckley_gam_64kb.mp3|1641|Warrior Race|Robert Sheckley"]},
-{"i":"short_scifi_042_1011_librivox","e":[
+{"i":"short_scifi_042_1011_librivox","g":"sf","e":[
 "ssf042_ambulancemadetwotrips_leinster_gam_64kb.mp3|3028|The Ambulance Made Two Trips|Murray Leinster",
 "ssf042_benefactor_smith_fm_64kb.mp3|341|Benfactor|George H. Smoth",
 "ssf042_besidestillwaters_sheckley_fm_64kb.mp3|578|Beside Still Waters|Robert Sheckley",
@@ -2291,7 +2291,7 @@
 "ssf042_planetofdreams_mckimmey_fm_64kb.mp3|1080|Planet of Dreams|James McKinney, Jr.",
 "ssf042_spacemen_never_die_hershman_fm_64kb.mp3|473|Spacemen Never Die|Morris Hdershman",
 "ssf042_therewillbeschooltomorrow_thiessen_fm_64kb.mp3|1261|There Will Be School Tomorrow|V. E. Thiessen"]},
-{"i":"short_scifi_044_1111_librivox","e":[
+{"i":"short_scifi_044_1111_librivox","g":"sf","e":[
 "ssf044_03_therewillbeschooltomorrow_theissen_prm_64kb.mp3|1122|There Will Be School Tomorrow|V. E. Theissen",
 "ssf044_07_crossroadsofdestiny_piper_man_64kb.mp3|1620|Crossroads of Destiny|H. Beam Piper",
 "ssf044_10_lonesomehearts_winterbotham_alg_64kb.mp3|720|Lonesome Hearts|Russell Robert Winterbotham",
@@ -2301,7 +2301,7 @@
 "ssf044_15_seedtoctocbirds_2_flagg_agw_64kb.mp3|1420|The Seed of the Toc-Toc Birds, Part 2|Francis Flagg|2/2",
 "ssf044_16_indirection_cole_kg_64kb.mp3|2589|Indirection|Everett B Cole",
 "ssf044_17_securityrisk_clinton_lr_64kb.mp3|1760|Security Risk|Ed M. Clinton, Jr"]},
-{"i":"short_scifi_045_1203_librivox","e":[
+{"i":"short_scifi_045_1203_librivox","g":"sf","e":[
 "ssf045_beginning_hasse_kg_64kb.mp3|2581|The Beginning|Henry Hasse",
 "ssf045_disqualified_fontenay_bwb_64kb.mp3|340|Disqualified|Charles L. Fontenay",
 "ssf045_heistonthizar_garrett_srm_64kb.mp3|1566|The Heist on Thizar|Randall Garrett",
@@ -2311,37 +2311,37 @@
 "ssf045_spiesdiehard_marmor_bwb_64kb.mp3|357|Spies Die Hard!|Arnold Marmor",
 "ssf045_swordandatopen_greenfield_njf_64kb.mp3|1150|The Sword And The Atopen|Taylor H. Greenfield",
 "ssf045_wherethereshope_bixby_ep_64kb.mp3|925|Where There's Hope|Jerome Bixby"]},
-{"i":"short_scifi_19_0906_librivox","e":[
+{"i":"short_scifi_19_0906_librivox","g":"sf","e":[
 "happyunfortunate_silverberg_gam_64kb.mp3|2349|The Happy Unfortunate|Robert Silverberg",
 "manwhosawthefuture_hamilton_xp_64kb.mp3|1995|The Man Who Saw the Future|Edmond Hamilton",
 "matterofproportion_walker_dab_64kb.mp3|2235|A Matter of Proportion|Anne Walker",
 "sargassoofspace_hamilton_gam_64kb.mp3|2977|The Sargasso of Space|Edmond Hamilton"]},
-{"i":"short_scifi_20_0907_librivox","e":[
+{"i":"short_scifi_20_0907_librivox","g":"sf","e":[
 "belltone_leftwich_bt_64kb.mp3|768|The Bell Tone|Edmund H. Leftwich",
 "historyrepeats_smith_bt_64kb.mp3|2075|History Repeats|George O. Smith",
 "myfatherthecat_slesar_po_64kb.mp3|1439|My Father, the Cat|Henry Slesar",
 "operationlorelei_salton_bt_64kb.mp3|696|Operation Lorelie|William P. Salton"]},
-{"i":"short_scifi_21_0907_librivox","e":[
+{"i":"short_scifi_21_0907_librivox","g":"sf","e":[
 "deadworld_douglas_tb_64kb.mp3|1868|Dead World|Jack Douglas",
 "divinity_morrison_aun_64kb.mp3|2205|Divinity|William Morrison",
 "lovefranknineteen_knight_bt_64kb.mp3|3072|The Love of Frank Nineteen|David C Knight",
 "myfriendbobby_nourse_bt_64kb.mp3|1526|My Friend Bobby|Alan E. Nourse",
 "pygmyplanet_williamson_gam_64kb.mp3|3225|The Pygmy Planet|Jack Williamson",
 "salvageinspace_williamson_gam_64kb.mp3|2960|Salvage in Space|Jack Williamson"]},
-{"i":"short_scifi_22_0907_librivox","e":[
+{"i":"short_scifi_22_0907_librivox","g":"sf","e":[
 "happyending_brown_gam_64kb.mp3|1872|Happy Ending|Fredric Brown \\& Mack Reynolds",
 "masterofnone_goble_dsws_64kb.mp3|1998|Master of None|Neil Goble",
 "transmutationofmuddles_fyfe_bt_64kb.mp3|2667|A Transmutation of Muddles|Horace Brown Fyfe",
 "velvetglove_harrison_gam_64kb.mp3|2622|The Velvet Glove|Harry Harrison",
 "whenigrowup_lowe_gam_64kb.mp3|1193|When I Grow Up|Richard E. Lowe"]},
-{"i":"short_scifi_23_0907_librivox","e":[
+{"i":"short_scifi_23_0907_librivox","g":"sf","e":[
 "boldenspets_wallace_bjs_64kb.mp3|2701|Bolden's Pets|Floyd L. Wallace",
 "plattnerstory_wells_gam_64kb.mp3|2732|The Plattner Story|H. G. Wells",
 "regeneration_dye_wt_64kb.mp3|1410|Regeneration|Charles Dye",
 "star_wells_ld_64kb.mp3|1941|Tales of Space and Time\\; The Star|H. G. Wells",
 "successmachine_slesar_tb_64kb.mp3|1513|The Success Machine|Henry Slesar",
 "unspecialist_yaco_wt_64kb.mp3|1727|Unspecialist|Murray F. Yaco"]},
-{"i":"short_scifi_24_0908_librivox","e":[
+{"i":"short_scifi_24_0908_librivox","g":"sf","e":[
 "defenders_dick_mka_64kb.mp3|2964|The Defenders|Philip K. Dick",
 "foundlingonvenus_decourcy_gam_64kb.mp3|1159|Foundling on Venus|John \\& Dorothy de Courcy",
 "leech_barbee_bt_64kb.mp3|2491|The Leech|Phillips Barbee",
@@ -2350,11 +2350,11 @@
 "theytwinkledlikejewels_farmer_gam_64kb.mp3|2261|They Twinkled Like Jewels|Philip Jose Farmer",
 "warm_sheckley_bt_64kb.mp3|1390|Warm|Robert Sheckley",
 "wind_fontenay_ld_64kb.mp3|2276|Wind|Charles Louis Fontenay"]},
-{"i":"short_scifi_27_0909_librivox","e":[
+{"i":"short_scifi_27_0909_librivox","g":"sf","e":[
 "dearest_piper_rf_64kb.mp3|2445|Dearest|H. Beam Piper",
 "flyingcuspidors_francis_bt_64kb.mp3|1743|The Flying Cuspidors|V. R. Francis",
 "longvoyage_jacobi_bt_64kb.mp3|2490|The Long Voyage|Carl R Jacobi"]},
-{"i":"short_scifi_30_0910_librivox","e":[
+{"i":"short_scifi_30_0910_librivox","g":"sf","e":[
 "beastofspace_hardart_mn_64kb.mp3|1888|The Beast of Space|F. E. Hardart",
 "costofliving_sheckley_tt_64kb.mp3|1176|Cost of Living|Robert Sheckley",
 "firstone_kastle_tt_64kb.mp3|1541|The First One|Herbert D Kastle",
@@ -2362,7 +2362,7 @@
 "hourofbattle_sheckley_mka_64kb.mp3|861|The Hour of Battle|Robert Sheckley",
 "pushbuttonwar_martino_64kb.mp3|2379|Pushbutton War|Joseph Paul Martino",
 "satellitesystem_fyfe_bt_64kb.mp3|1848|Satellite System|Horace B Fyfe"]},
-{"i":"short_scifi_31_0911_librivox","e":[
+{"i":"short_scifi_31_0911_librivox","g":"sf","e":[
 "competition_causey_bt_64kb.mp3|1296|Competition|James Causey",
 "heistjobonthizar_garrett_ne_64kb.mp3|1458|Heist Job on Thizar|Randall Garrett",
 "huntedheroes_silverberg_gam_64kb.mp3|1847|The Hunted Heroes|Robert Silverberg",
@@ -2372,12 +2372,12 @@
 "sweettheirbloodandsticky_teichner_gam_64kb.mp3|823|Sweet Their Blood And Sticky|Albert R. Teichner",
 "unborntomorrow_reynolds_bt_64kb.mp3|1876|Unborn Tomorrow|Dallas McCord Reynolds",
 "wastenotwant_dryfoos_bt_64kb.mp3|1084|Waste Not, Want|Dave Dryfoos"]},
-{"i":"short_scifi_32_1001_librivox","e":[
+{"i":"short_scifi_32_1001_librivox","g":"sf","e":[
 "blessedarethemeek_edmonson_bt_64kb.mp3|708|Blessed Are The Meek|G C Edmonson",
 "celebrity_mckimmey_fbv_64kb.mp3|453|Celebrity|James McKimmey Jr.",
 "jupiterweapon_fontenay_rf_64kb.mp3|1774|The Jupiter Weapon|Charles L. Fontenay",
 "theyalsoserve_westlake_gam_64kb.mp3|762|They Also Serve|Donald E. Westlake"]},
-{"i":"short_scifi_34_1003_librivox","e":[
+{"i":"short_scifi_34_1003_librivox","g":"sf","e":[
 "acidbath_garson_jf_64kb.mp3|1662|Acid Bath|Vaseleos Garson",
 "alternateplan_gerrymaddren_jai_64kb.mp3|631|The Alternate Plan|Gerry Maddren",
 "b12smoonglow_stearns_bt_64kb.mp3|2460|B-12's Moon Glow|Charles A Stearns",
@@ -2386,7 +2386,7 @@
 "martianvfw_vandenburg_fp_64kb.mp3|1142|Martian V.F.W.|G.L. Vandenburg",
 "mostsentimentalman_evelynsmith_jls_64kb.mp3|1397|The Most Sentimental Man|Evelyn E. Smith",
 "postmarkganymede_silverberg_das_64kb.mp3|982|Postmark Ganymede|Robert Silverberg"]},
-{"i":"short_scifi_35_1004_librivox","e":[
+{"i":"short_scifi_35_1004_librivox","g":"sf","e":[
 "carnivore_morris_ma_64kb.mp3|785|The Carnivore|G. A. Morris",
 "doomfromplanet4_williamson_gam_64kb.mp3|3060|The Doom from Planet 4|Jack Williamson",
 "flamedown_fyfe_bt_64kb.mp3|669|Flamedown|Horace D Fyfe",
@@ -2396,14 +2396,14 @@
 "oldcromptonssecret_vincent_nn_64kb.mp3|2471|Old Crompton's Secret|Harl Vincent",
 "strangealliance_walton_sa_64kb.mp3|1563|Strange Alliance|Bryce Walton",
 "suitementale_garrett_jc_64kb.mp3|1667|Suite Mentale|Randall Garrett"]},
-{"i":"short_scifi_36_1005_librivox","e":[
+{"i":"short_scifi_36_1005_librivox","g":"sf","e":[
 "bigpill_gallun_gam_64kb.mp3|3030|Big Pill|Raymond Z. Gallun",
 "coldlight_meek_nn_64kb.mp3|2074|Cold Light|Captain S. P. Meek",
 "lastevolution_campbell_kmg_64kb.mp3|2669|The Last Evolution|John W. Campbell, Jr.",
 "powerandglory_diffin_nn_64kb.mp3|847|The Power and the Glory|Charles W. Diffin",
 "watchbird_sheckley_gam_64kb.mp3|2791|Watchbird|Robert Sheckley",
 "zen_bixby_ej_64kb.mp3|1124|Zen|Jerome Bixby"]},
-{"i":"short_scifi_collection_064_1901_librivox","e":[
+{"i":"short_scifi_collection_064_1901_librivox","g":"sf","e":[
 "ssf064_01_various_64kb.mp3|2389|Innocent at Large|Karen Anderson",
 "ssf064_03_various_64kb.mp3|1360|Moxon’s Master|Ambrose Bierce",
 "ssf064_04_various_64kb.mp3|1020|Dream World|R. A. Lafferty",
@@ -2418,10 +2418,10 @@
 "ssf064_16_various_64kb.mp3|2035|The Man Who Hated Mars|Randall Garrett",
 "ssf064_18_various_64kb.mp3|1314|Wait for Weight|Jack McKenty",
 "ssf064_19_various_64kb.mp3|2706|Tinker's Dam|John Berryman"]},
-{"i":"short_scifi_vol_009_0901_librivox","e":[
+{"i":"short_scifi_vol_009_0901_librivox","g":"sf","e":[
 "cosmicexpress_williamson_jl_64kb.mp3|1537|The Cosmic Express|Jack Williamson",
 "impact_cox_tw_64kb.mp3|3265|Impact|Irving E. Cox"]},
-{"i":"short_scific_043_1101_librivox","e":[
+{"i":"short_scific_043_1101_librivox","g":"sf","e":[
 "ssf043_cuckooclock_barefoot_fm_64kb.mp3|1250|The Cuckoo Clock|Wesley Barefoot",
 "ssf043_g-r-r-r_arcot_fm_64kb.mp3|1109|G-r-r-r...!|Roger Arcot",
 "ssf043_irresistibleweapon_fyfe_fm_64kb.mp3|943|Irresistible Weapon|Horace Brown Fyfe",
@@ -3079,7 +3079,7 @@
 "shortstorycollectionvol069_selfinterest_ml_64kb.mp3|493|Self Interest, a Dialog Between Two Neighbors by Caleb Bingham (1757-1817)|Caleb Bingham",
 "shortstorycollectionvol069_sunandsea_vfkabt_64kb.mp3|534|Sun and Sea by Maksim Gorky (1868-1936)|Maxim Gorky",
 "shortstorycollectionvol069_womenimnotmarriedto__mp_64kb.mp3|1103|Women I'm Not Married To by Franklin P. Adams (1881-1960)|Franklin Pierce Adams"]},
-{"i":"shortmystcoll006_1002_librivox","e":[
+{"i":"shortmystcoll006_1002_librivox","g":"mystery","e":[
 "shortmyst006_01_fiveorangepips_se_64kb.mp3|2442|The Five Orange Pips|Sir Arthur Conan Doyle",
 "shortmyst006_03_bluecarbuncle_se_64kb.mp3|2580|The Blue Carbuncle|Sir Arthur Conan Doyle",
 "shortmyst006_04_hardboiledegg_gam_64kb.mp3|1583|The Hard-Boiled Egg|Ellis Parker Butler",
@@ -3087,7 +3087,7 @@
 "shortmyst006_06_eaglesclaws_gam_64kb.mp3|2068|The Eagle's Claws|Ellis Parker Butler",
 "shortmyst006_09_caseidentity_om_64kb.mp3|2382|A Case of Identity|Sir Arthur Conan Doyle",
 "shortmyst006_10_redhillsisterhood_aw_64kb.mp3|3154|The Redhill Sisterhood|C.L. Pirkis"]},
-{"i":"shortmystery_007_1201_librivox","e":[
+{"i":"shortmystery_007_1201_librivox","g":"mystery","e":[
 "shortmyst007_01_musgraveritual_se_64kb.mp3|2557|The Adventure of the Musgrave Ritual|Arthur Conan Doyle",
 "shortmyst007_02_bodysnatcher_mh_64kb.mp3|2547|The Body-Snatcher|Robert Louis Stevenson",
 "shortmyst007_03_thechicken_gam_64kb.mp3|1687|The Chicken|Ellis Parker Butler",
@@ -3101,13 +3101,13 @@
 "shortmyst007_12_oubliette_gam_64kb.mp3|2550|The Oubliette|Ellis Parker Butler",
 "shortmyst007_15_twocentstamp_gam_64kb.mp3|2116|The Two-Cent Stamp|Ellis Parker Butler",
 "shortmyst007_16_unburglars_gam_64kb.mp3|1644|The Un-Burglars|Ellis Parker Butler"]},
-{"i":"shortmysterycoll005_0908_librivox","e":[
+{"i":"shortmysterycoll005_0908_librivox","g":"mystery","e":[
 "shortmyst005_06_blackhand_jms_64kb.mp3|2498|The Black Hand|Arthur B. Reeve",
 "shortmyst005_07_assassinsclub_gh_64kb.mp3|2614|The Assassins' Club|Gelett Burgess",
 "shortmyst005_08_amberbeads_gh_64kb.mp3|2675|The Second Customer \\& the Amber Beads|Fergus Hume",
 "shortmyst005_09_solitarycyclist_se_64kb.mp3|2670|The Adventure of the Solitary Cyclist|Arthur Conan Doyle",
 "shortmyst005_10_crookedman_se_64kb.mp3|2340|The Adventure of the Crooked Man|Arthur Conan Doyle"]},
-{"i":"shortsciencefictioncollection096_2312_librivox","e":[
+{"i":"shortsciencefictioncollection096_2312_librivox","g":"sf","e":[
 "shortsciencefictioncollection096_01_various_64kb.mp3|706|And Miles to Go Before I Sleep|William F. Nolan",
 "shortsciencefictioncollection096_02_various_64kb.mp3|988|A Matter of Magnitude|Al Sevcik",
 "shortsciencefictioncollection096_04_various_64kb.mp3|336|Communication|Charles L. Fontenay",
@@ -3125,7 +3125,7 @@
 "shortsciencefictioncollection096_17_various_64kb.mp3|733|I Bring Fresh Flowers|Robert F. Young",
 "shortsciencefictioncollection096_18_various_64kb.mp3|458|The Eyes Have It|Philip K. Dick",
 "shortsciencefictioncollection096_19_various_64kb.mp3|1393|Small Voice, Big Man|Stewart Pierce Brown"]},
-{"i":"shortsciencefictioncollection097_2402_librivox","e":[
+{"i":"shortsciencefictioncollection097_2402_librivox","g":"sf","e":[
 "shortsciencefictioncollection097_01_various_64kb.mp3|1844|The Creature Inside|John Michael Sharkey",
 "shortsciencefictioncollection097_02_various_64kb.mp3|2273|The Deep Space Scrolls|Robert F. Young",
 "shortsciencefictioncollection097_03_various_64kb.mp3|1340|The Head|Joe Kleier",
@@ -3143,7 +3143,7 @@
 "shortsciencefictioncollection097_18_various_64kb.mp3|2222|The Band Played On|C. Shook",
 "shortsciencefictioncollection097_19_various_64kb.mp3|1010|Riders in the Sky (with Marc R. Schorer)|August Derleth",
 "shortsciencefictioncollection097_20_various_64kb.mp3|1099|Reprisal|Thomas Richard Jones"]},
-{"i":"shortsciencefictioncollection098_2404_librivox","e":[
+{"i":"shortsciencefictioncollection098_2404_librivox","g":"sf","e":[
 "shortsciencefictioncollection098_01_various_64kb.mp3|1793|And the Gods Laughed|Fredric Brown",
 "shortsciencefictioncollection098_02_various_64kb.mp3|1796|When the Sun Went Out|Leslie Frances Silberberg",
 "shortsciencefictioncollection098_03_various_64kb.mp3|1189|Bimmie Says|Sydney J. Van Scyoc",
@@ -3160,7 +3160,7 @@
 "shortsciencefictioncollection098_18_various_64kb.mp3|736|The Awakening|Robert Sheckley",
 "shortsciencefictioncollection098_19_various_64kb.mp3|394|The Truth About Goldfish—|Henry Kuttner",
 "shortsciencefictioncollection098_20_various_64kb.mp3|1638|Death Walks on Mars|Alan J. Ramm"]},
-{"i":"shortsciencefictioncollection099_2405_librivox","e":[
+{"i":"shortsciencefictioncollection099_2405_librivox","g":"sf","e":[
 "shortsciencefictioncollection099_01_various_64kb.mp3|2343|The Reluctant Heroes|Frank M. Robinson",
 "shortsciencefictioncollection099_02_various_64kb.mp3|1845|Kill Me If You Can!|Randall Garrett",
 "shortsciencefictioncollection099_03_various_64kb.mp3|1777|By Earthlight|Bryce Walton",
@@ -3179,7 +3179,7 @@
 "shortsciencefictioncollection099_18_various_64kb.mp3|1864|Security|Bryce Walton",
 "shortsciencefictioncollection099_19_various_64kb.mp3|3283|Hot Planet|Hal Clement",
 "shortsciencefictioncollection099_20_various_64kb.mp3|2218|The Flight of the Eagle|Alfred Coppel"]},
-{"i":"shortsciencefictioncollection100_2407_librivox","e":[
+{"i":"shortsciencefictioncollection100_2407_librivox","g":"sf","e":[
 "shortsciencefictioncollection100_01_various_64kb.mp3|1985|The Tachypomp (1874)|Edward Page Mitchell",
 "shortsciencefictioncollection100_02_various_64kb.mp3|890|A Fishing Trip on the Planet Mars (1919)|F. H. Sidney",
 "shortsciencefictioncollection100_03_various_64kb.mp3|1859|Moon Madness (1921)|Ray Cummings",
@@ -3206,7 +3206,7 @@
 "shortsciencefictioncollection100_27_various_64kb.mp3|1227|In The Year Ten Thousand (1892)|William N. Harben",
 "shortsciencefictioncollection100_28_various_64kb.mp3|689|How Jimmy Saved the Bank (1919)|F. W. Russell",
 "shortsciencefictioncollection100_29_various_64kb.mp3|2143|An Experiment in Gyro-Hats (1910)|Ellis Parker Butler"]},
-{"i":"shortsciencefictioncollection101_2409_librivox","e":[
+{"i":"shortsciencefictioncollection101_2409_librivox","g":"sf","e":[
 "shortsciencefictioncollection101_01_various_64kb.mp3|1988|Cosmic Striptease|Harlan Ellison",
 "shortsciencefictioncollection101_02_various_64kb.mp3|792|Space Brat|Henry Slesar",
 "shortsciencefictioncollection101_04_various_64kb.mp3|704|Mr. Loneliness|Henry Slesar",
@@ -3224,7 +3224,7 @@
 "shortsciencefictioncollection101_18_various_64kb.mp3|2207|The Purple Death|William Livingston Alden",
 "shortsciencefictioncollection101_19_various_64kb.mp3|553|A Kiss for the Conqueror|Henry Slesar",
 "shortsciencefictioncollection101_20_various_64kb.mp3|962|The Soul-Ray|Don Robert Catlin"]},
-{"i":"shortsciencefictioncollection102_2412_librivox","e":[
+{"i":"shortsciencefictioncollection102_2412_librivox","g":"sf","e":[
 "shortsciencefictioncollection102_01_various_64kb.mp3|1683|The Alien Dies at Dawn (with Robert Silverberg)|Randall Garrett",
 "shortsciencefictioncollection102_02_various_64kb.mp3|1690|Return Engagement|Margaret St. Clair",
 "shortsciencefictioncollection102_03_various_64kb.mp3|547|A Green Cloud Came|Robert A. W. Lowndes",
@@ -3243,7 +3243,7 @@
 "shortsciencefictioncollection102_18_various_64kb.mp3|1339|Sorry: Wrong Dimension|Ross Rocklynne",
 "shortsciencefictioncollection102_19_various_64kb.mp3|3035|Conditionally Human Part 1|Walter M. Miller, Jr.|1/2",
 "shortsciencefictioncollection102_20_various_64kb.mp3|2157|Conditionally Human Part 2|Walter M. Miller, Jr.|2/2"]},
-{"i":"shortsciencefictioncollection103_2504_librivox","e":[
+{"i":"shortsciencefictioncollection103_2504_librivox","g":"sf","e":[
 "shortsciencefictioncollection103_01_various_64kb.mp3|1779|Menace From Vega (with Robert Silverberg)|Randall Garrett",
 "shortsciencefictioncollection103_02_various_64kb.mp3|1187|Flowering Evil|Margaret St. Clair",
 "shortsciencefictioncollection103_03_various_64kb.mp3|925|Short Snorter|Charles Einstein",
@@ -3261,7 +3261,7 @@
 "shortsciencefictioncollection103_16_various_64kb.mp3|2730|Friends and Enemies|Fritz Leiber",
 "shortsciencefictioncollection103_19_various_64kb.mp3|671|True to Type|Arthur T. Harris",
 "shortsciencefictioncollection103_20_various_64kb.mp3|1215|Strangers to Straba|Carl Richard Jacobi"]},
-{"i":"shortsciencefictioncollection104_2505_librivox","e":[
+{"i":"shortsciencefictioncollection104_2505_librivox","g":"sf","e":[
 "shortsciencefictioncollection104_02_various_64kb.mp3|456|War No. 81-Q|Cordwainer Smith",
 "shortsciencefictioncollection104_04_various_64kb.mp3|2892|Catalysis|Poul William Anderson",
 "shortsciencefictioncollection104_05_various_64kb.mp3|1880|The Walls|Keith Laumer",
@@ -3277,7 +3277,7 @@
 "shortsciencefictioncollection104_17_various_64kb.mp3|1834|The Disintegration Machine|Sir Arthur Conan Doyle",
 "shortsciencefictioncollection104_19_various_64kb.mp3|539|The Nobles Are Coming|Arthur Jean Cox",
 "shortsciencefictioncollection104_20_various_64kb.mp3|668|Jackie Sees A Star|Marion Zimmer Bradley"]},
-{"i":"shortsciencefictioncollection105_2511_librivox","e":[
+{"i":"shortsciencefictioncollection105_2511_librivox","g":"sf","e":[
 "shortsciencefictioncollection105_02_various_64kb.mp3|685|See?|Edward G. Robles Jr.",
 "shortsciencefictioncollection105_03_various_64kb.mp3|1124|Chain of Command|Stephen Arr",
 "shortsciencefictioncollection105_04_various_64kb.mp3|3186|The Road to Sinharat Part 1|Leigh Douglass Brackett|1/2",
@@ -3295,7 +3295,7 @@
 "shortsciencefictioncollection105_18_various_64kb.mp3|2899|Perchance to Dream|Richard Stockham",
 "shortsciencefictioncollection105_19_various_64kb.mp3|1068|The Pure Observers|B. J. Rogers",
 "shortsciencefictioncollection105_20_various_64kb.mp3|1019|The Real Thing|Albert R. Teichner"]},
-{"i":"shortsciencefictioncollection106_2602_librivox","e":[
+{"i":"shortsciencefictioncollection106_2602_librivox","g":"sf","e":[
 "shortsciencefictioncollection106_01_various_64kb.mp3|669|The Connoisseur|Frank Banta",
 "shortsciencefictioncollection106_02_various_64kb.mp3|1776|Nightmare on the Nose|Evelyn E. Smith",
 "shortsciencefictioncollection106_03_various_64kb.mp3|587|The Killing Flash|Hugo Gernsback",
@@ -3315,7 +3315,7 @@
 "shortsciencefictioncollection106_17_various_64kb.mp3|760|The Ambassador's Pet (with Randall Garrett)|Robert Silverberg",
 "shortsciencefictioncollection106_18_various_64kb.mp3|2160|Death In Transit|Jerry Sohl",
 "shortsciencefictioncollection106_20_various_64kb.mp3|3221|The Overman|Upton Sinclair"]},
-{"i":"shortsciencefictioncollection107_2604_librivox","e":[
+{"i":"shortsciencefictioncollection107_2604_librivox","g":"sf","e":[
 "shortsciencefictioncollection107_04_various_64kb.mp3|688|Cosmic Trash|Alfred Johannes Olsen",
 "shortsciencefictioncollection107_05_various_64kb.mp3|1595|Testing|Sam Merwin, Jr.",
 "shortsciencefictioncollection107_07_various_64kb.mp3|1788|The Ring Bonanza|Otto Binder",
@@ -3326,7 +3326,7 @@
 "shortsciencefictioncollection107_14_various_64kb.mp3|1110|Wreck Off Triton|Alfred Coppel",
 "shortsciencefictioncollection107_19_various_64kb.mp3|1104|Garrity's Annuities|David Mason",
 "shortsciencefictioncollection107_20_various_64kb.mp3|919|All Were Monsters|Manly Wade Wellman"]},
-{"i":"shortsciencefictioncollection108_2606_librivox","e":[
+{"i":"shortsciencefictioncollection108_2606_librivox","g":"sf","e":[
 "shortsciencefictioncollection108_01_various_64kb.mp3|2610|Down to Earth|Harry Harrison",
 "shortsciencefictioncollection108_03_various_64kb.mp3|1777|What Do You Read?|William C. Boyd",
 "shortsciencefictioncollection108_07_various_64kb.mp3|1451|Roger Dodsworth: The Reanimated Englishman|Mary Wollstonecraft Shelley",
@@ -3339,7 +3339,7 @@
 "shortsciencefictioncollection108_18_various_64kb.mp3|1331|The Blonde from Barsoom|Robert F. Young",
 "shortsciencefictioncollection108_19_various_64kb.mp3|3095|Genesis|H. Beam Piper",
 "shortsciencefictioncollection108_20_various_64kb.mp3|2262|Shipping Clerk|Joseph Samachson"]},
-{"i":"shortsciencefictioncollection109_2607_librivox","e":[
+{"i":"shortsciencefictioncollection109_2607_librivox","g":"sf","e":[
 "shortsciencefictioncollection109_04_various_64kb.mp3|1685|The Akkra Case|Miriam Allen DeFord",
 "shortsciencefictioncollection109_06_various_64kb.mp3|674|Absolutely No Paradox|Lester del Rey",
 "shortsciencefictioncollection109_07_various_64kb.mp3|529|Box-Garden|Allen Kim Lang",
@@ -3353,7 +3353,7 @@
 "shortsciencefictioncollection109_18_various_64kb.mp3|524|The Long, Silvery Day|Magnus Ludens",
 "shortsciencefictioncollection109_19_various_64kb.mp3|1018|The Time of Cold|Mary Carlson",
 "shortsciencefictioncollection109_20_various_64kb.mp3|921|Doorstep|Keith Laumer"]},
-{"i":"shortsciencefictioncollection110_2611_librivox","e":[
+{"i":"shortsciencefictioncollection110_2611_librivox","g":"sf","e":[
 "shortsciencefictioncollection110_01_various_64kb.mp3|2323|Death Between the Stars|Marion Zimmer Bradley",
 "shortsciencefictioncollection110_02_various_64kb.mp3|1528|The Nothing|Frank Herbert",
 "shortsciencefictioncollection110_03_various_64kb.mp3|2311|The Chamber of Life Part 1|Green Peyton Wertenbaker|1/2",
@@ -3373,7 +3373,7 @@
 "shortsciencefictioncollection110_17_various_64kb.mp3|1257|Skin Game|Charles E. Fritch",
 "shortsciencefictioncollection110_18_various_64kb.mp3|1561|Infiltration|Algis Budrys",
 "shortsciencefictioncollection110_19_various_64kb.mp3|3062|Breathes There A Man|Charles E. Fritch"]},
-{"i":"shortscificollection_33_0210_librivox","e":[
+{"i":"shortscificollection_33_0210_librivox","g":"sf","e":[
 "cerebrum_teichner_gam_64kb.mp3|2539|Cerebrum|Albert Teichner",
 "doubletake_wilson_tb_64kb.mp3|1588|Double Take|Richard Wilson",
 "gameofratdragon_smith_bt_64kb.mp3|2105|The Game of Rat and Dragon|Cordwainer Smith",
@@ -3669,7 +3669,7 @@
 "shortworkssports01_15_marathonrace_pn_64kb.mp3|968|The Marathon from The Olympic Games at Athens, 1906|James Edward Sullivan",
 "shortworkssports01_17_cycling_mas_64kb.mp3|1766|Cycling, from the Sportswoman's Library Vol 2|Mrs. A. C. Hills",
 "shortworkssports01_19_lacrosse_pb_64kb.mp3|1902|The Original Game, from Lacrosse, the National Game of Canada|William George Beers"]},
-{"i":"smc010_2101_librivox","e":[
+{"i":"smc010_2101_librivox","g":"mystery","e":[
 "smc010_01_various_64kb.mp3|3227|After Midnight|Various",
 "smc010_02_various_64kb.mp3|1345|The Brand of Cain|Ward Sterling",
 "smc010_04_various_64kb.mp3|810|The Clock|Various",
@@ -3681,7 +3681,7 @@
 "smc010_12_various_64kb.mp3|2460|The Sussex Vampire|Sir Arthur Conan Doyle",
 "smc010_14_various_64kb.mp3|929|A Thing That Glistened|Frank R. Stockton",
 "smc010_15_various_64kb.mp3|565|A Vine on a House|Ambrose Bierce"]},
-{"i":"sms011_2106_librivox","e":[
+{"i":"sms011_2106_librivox","g":"mystery","e":[
 "sms011_01_various_64kb.mp3|899|An Arc of Direction|Junius B. Smith",
 "sms011_02_various_64kb.mp3|859|The Cheated Juliet|Sir Arthur Thomas Quiller-Couch",
 "sms011_03_various_64kb.mp3|2019|The Face in the Target|G. K. Chesterton",
@@ -3695,7 +3695,7 @@
 "sms011_12_various_64kb.mp3|660|Snake|Galen C. Colin",
 "sms011_13_various_64kb.mp3|1362|The Snake Fiend|Farnsworth Wright",
 "sms011_14_various_64kb.mp3|1622|Thornton Smiled Signiﬁcantly|David Morrison"]},
-{"i":"sms014_2210_librivox","e":[
+{"i":"sms014_2210_librivox","g":"mystery","e":[
 "sms14_01_various_64kb.mp3|2458|An Intangible Clue|Anna Katharine Green",
 "sms14_02_various_64kb.mp3|2330|Anthropologist at Large|R. Austin Freeman",
 "sms14_04_various_64kb.mp3|780|Fascination|Maurice Level",
@@ -3709,7 +3709,7 @@
 "sms14_13_various_64kb.mp3|846|The Mahout|Clark Ashton Smith",
 "sms14_14_various_64kb.mp3|2624|Tragedy at Brookbend Cottage|Ernest Bramah",
 "sms14_15_various_64kb.mp3|2120|The Mysterious Death in the Underground Railway|Baroness Emma Orczy"]},
-{"i":"sms015_2307_librivox","e":[
+{"i":"sms015_2307_librivox","g":"mystery","e":[
 "sms15_01_various_64kb.mp3|2263|The Absence of Mr Glass|G. K. Chesterton",
 "sms15_03_various_64kb.mp3|681|The Black Cross|Anna Katharine Green",
 "sms15_04_various_64kb.mp3|2113|The Blue Sequin|R. Austin Freeman",
@@ -3719,7 +3719,7 @@
 "sms15_10_various_64kb.mp3|817|Mrs. Adis|Sheila Kaye-Smith",
 "sms15_12_various_64kb.mp3|2962|The Redheaded League|Sir Arthur Conan Doyle",
 "sms15_13_various_64kb.mp3|1107|A Remarkable Case of Arrest for Murder|Abraham Lincoln"]},
-{"i":"sms016_2408_librivox","e":[
+{"i":"sms016_2408_librivox","g":"mystery","e":[
 "sms016_01_various_64kb.mp3|2980|The Golden Pince Nez|Sir Arthur Conan Doyle",
 "sms016_02_various_64kb.mp3|1322|Ashes of Circumstance|John Ulrich Giesy",
 "sms016_03_various_64kb.mp3|2622|The Adventure of the Cardboard Box|Sir Arthur Conan Doyle",
@@ -3734,7 +3734,7 @@
 "sms016_13_various_64kb.mp3|1548|The Seventh Glass|Erle Stanley Gardner",
 "sms016_14_various_64kb.mp3|2429|The Sultana Crescent|William F. Vassall",
 "sms016_16_various_64kb.mp3|1239|The Tenant|August Derleth"]},
-{"i":"sms017_2501_librivox","e":[
+{"i":"sms017_2501_librivox","g":"mystery","e":[
 "sms018_01_various_64kb.mp3|2553|The Adventure of the Three Students|Sir Arthur Conan Doyle",
 "sms018_02_various_64kb.mp3|865|Cheating the Dead|Mont Hurst",
 "sms018_03_various_64kb.mp3|1715|Dr. Kreener’s Last Experiment|Sax Rohmer",
@@ -3747,7 +3747,7 @@
 "sms018_13_various_64kb.mp3|736|The Sequel|Walter Scott Story",
 "sms018_14_various_64kb.mp3|750|The Ticking of the Clock|A. and H. Greatraikes",
 "sms018_15_various_64kb.mp3|2135|The Vanished Millionaire|Bertram Fletcher Robinson"]},
-{"i":"sms13_2206_librivox","e":[
+{"i":"sms13_2206_librivox","g":"mystery","e":[
 "sms13_02_various_64kb.mp3|2108|The Premature Burial|Various",
 "sms13_03_various_64kb.mp3|2833|The Final Problem|Sir Arthur Conan Doyle",
 "sms13_04_various_64kb.mp3|1867|The Glasgow Mystery|Baroness Emma Orczy",
@@ -3759,13 +3759,13 @@
 "sms13_10_various_64kb.mp3|2518|Montague’s New Act|C. Mason",
 "sms13_11_various_64kb.mp3|341|The Other Lodgers|Algernon Blackwood",
 "sms13_14_various_64kb.mp3|2135|The Stockbroker's Clerk|Sir Arthur Conan Doyle"]},
-{"i":"sms18_2603_librivox","e":[
+{"i":"sms18_2603_librivox","g":"mystery","e":[
 "sms18_01_various_64kb.mp3|2313|The Adventure of Charles Augustus Milverton|Sir Arthur Conan Doyle",
 "sms18_07_various_64kb.mp3|1278|The Damned Thing|Ambrose Bierce",
 "sms18_11_various_64kb.mp3|2718|The Paradise of Thieves|G. K. Chesterton",
 "sms18_13_various_64kb.mp3|1601|The Remarkable Case of Davidson’s Eyes|H. G. Wells",
 "sms18_15_various_64kb.mp3|2864|The Wrong Shape|G. K. Chesterton"]},
-{"i":"sms_012_2111_librivox","e":[
+{"i":"sms_012_2111_librivox","g":"mystery","e":[
 "sms_12_01_various_64kb.mp3|633|Dematerialization|C. Mason",
 "sms_12_04_various_64kb.mp3|962|Fear|Guy de Maupassant",
 "sms_12_05_various_64kb.mp3|1952|The Man in the Ready-Made Suit|Gouverneur Morris",
@@ -3773,7 +3773,7 @@
 "sms_12_12_various_64kb.mp3|505|Treasure|Various",
 "sms_12_13_various_64kb.mp3|862|\"Better than Men\": Two Dogs|Rush Christopher Hawkins",
 "sms_12_15_various_64kb.mp3|1120|The Woman Who Cursed a Man|Harold Ward"]},
-{"i":"smsc09_2010_librivox","e":[
+{"i":"smsc09_2010_librivox","g":"mystery","e":[
 "smsc09_01_various_64kb.mp3|2012|The Abandoned House|Beulah Poynter",
 "smsc09_03_various_64kb.mp3|1755|The Gat|Clyde B. Wilson",
 "smsc09_04_various_64kb.mp3|2267|The Mysterious Highwayman|Sargent Ryan",
@@ -3785,7 +3785,7 @@
 "smsc09_12_various_64kb.mp3|1377|Parthian Shot|Various",
 "smsc09_14_various_64kb.mp3|2043|The Secret Fear|Kenneth Duane Whipple",
 "smsc09_15_various_64kb.mp3|973|The White Jade Seal|Henry James O'Brien Bedford-Jones"]},
-{"i":"smsm_008_2009_librivox","e":[
+{"i":"smsm_008_2009_librivox","g":"mystery","e":[
 "sms008_01_various_64kb.mp3|918|The Bloodstained Parasol By James Ravenscroft|James Ravenscroft",
 "sms008_02_various_64kb.mp3|2285|The Catspaw By Ward Sterling|Ward Sterling",
 "sms008_04_various_64kb.mp3|568|The Devil Takes a Hand By Ward Sterling|Ward Sterling",
@@ -4459,7 +4459,7 @@
 "ssc105_17_various_64kb.mp3|763|The Sphinx Without A Secret. An Etching|Oscar Wilde",
 "ssc105_19_various_64kb.mp3|795|The Gift of the Magi|O. Henry",
 "ssc105_20_various_64kb.mp3|2538|Transcendental Wild Oats|Louisa May Alcott"]},
-{"i":"ssf048_1307_librivox","e":[
+{"i":"ssf048_1307_librivox","g":"sf","e":[
 "ssf048_allcatsaregray_north_lt_64kb.mp3|1041|All Cats Are Gray|Andrew North",
 "ssf048_anglersofarz_aycock_64kb.mp3|1329|The Anglers of Arz|Roger D. Aycock",
 "ssf048_lighterthanyouthink_bond_lt_64kb.mp3|1668|Lighter Than You Think|Nelson Bond",
@@ -4470,7 +4470,7 @@
 "ssf048_thinkyourselftodeath_thames_mn_64kb.mp3|2989|Think Yourself to Death|C.H. Thames",
 "ssf048_unwillingprofessor_porges_lr_64kb.mp3|1140|The Unwilling Professor|Arthur Porges",
 "ssf048_vitalingredient_devet_wmh_64kb.mp3|1143|Vital Ingredient|Charles De Vet"]},
-{"i":"ssf077_2104_librivox","e":[
+{"i":"ssf077_2104_librivox","g":"sf","e":[
 "ssf077_01_various_64kb.mp3|1680|One-Shot|James B. Blish",
 "ssf077_02_various_64kb.mp3|1104|2 B R 0 2 B|Kurt Vonnegut, Jr.",
 "ssf077_03_various_64kb.mp3|2630|Easy Does It|E.G. Von Wald",
@@ -4484,7 +4484,7 @@
 "ssf077_15_various_64kb.mp3|1057|Shandy|Ron Goulart",
 "ssf077_19_various_64kb.mp3|738|Ultimatum|Roger Dee Aycock",
 "ssf077_20_various_64kb.mp3|2063|The Gun|Philip K. Dick"]},
-{"i":"ssf085_2204_librivox","e":[
+{"i":"ssf085_2204_librivox","g":"sf","e":[
 "ssf085_01_various_64kb.mp3|770|Placebo|David Mason",
 "ssf085_02_various_64kb.mp3|796|Road Stop|David Mason",
 "ssf085_03_various_64kb.mp3|1297|Glow Worm|Harlan Ellison",
@@ -4501,7 +4501,7 @@
 "ssf085_18_various_64kb.mp3|2062|Of All Possible Worlds|William Tenn",
 "ssf085_19_various_64kb.mp3|620|Picture Bride|William Morrison",
 "ssf085_20_various_64kb.mp3|2476|Subversive|Mack Reynolds"]},
-{"i":"ssf087_2208_librivox","e":[
+{"i":"ssf087_2208_librivox","g":"sf","e":[
 "ssf087_01_various_64kb.mp3|2562|The Hanging Stranger|Philip K. Dick",
 "ssf087_02_various_64kb.mp3|1781|The Beachcomber|Damon Francis Knight",
 "ssf087_03_various_64kb.mp3|694|The Man Who Made The World|Richard Matheson",
@@ -4521,7 +4521,7 @@
 "ssf087_17_various_64kb.mp3|873|Spaceman's Luck|George O. Smith",
 "ssf087_20_various_64kb.mp3|1931|Tony and the Beetles|Philip K. Dick",
 "ssf087_21_various_64kb.mp3|989|Come Into My Parlor|Charles E. Fritch"]},
-{"i":"ssf088_2210_librivox","e":[
+{"i":"ssf088_2210_librivox","g":"sf","e":[
 "ssf088_01_various_64kb.mp3|1360|Hero From Yesterday|Randall Garrett",
 "ssf088_02_various_64kb.mp3|843|An Adventure In The Fourth Dimension|Albert G. Birch",
 "ssf088_03_various_64kb.mp3|721|From Outer Space|Robert Zacks",
@@ -4532,7 +4532,7 @@
 "ssf088_16_various_64kb.mp3|806|Zero Hour|Edmond Hamilton",
 "ssf088_19_various_64kb.mp3|665|Nothing|Donald Wollheim",
 "ssf088_20_various_64kb.mp3|1081|The Man Who Killed the World|Ray Cummings"]},
-{"i":"ssf089_2301_librivox","e":[
+{"i":"ssf089_2301_librivox","g":"sf","e":[
 "ssf089_01_various_64kb.mp3|1702|It's All Yours|Sam Merwin, Jr.",
 "ssf089_02_various_64kb.mp3|1375|Sight Gag|Laurence M. Janifer",
 "ssf089_04_various_64kb.mp3|1287|Droozle|Frank Banta",
@@ -4547,7 +4547,7 @@
 "ssf089_18_various_64kb.mp3|1954|Amateur in Chancery|George O. Smith",
 "ssf089_19_various_64kb.mp3|1004|The Inquisitor|Randall Garrett",
 "ssf089_20_various_64kb.mp3|1358|The Red Brain|Donald Wandrei"]},
-{"i":"ssf090_2302_librivox","e":[
+{"i":"ssf090_2302_librivox","g":"sf","e":[
 "ssf090_02_various_64kb.mp3|2241|Bridge Crossing|Dave Dryfoos",
 "ssf090_03_various_64kb.mp3|2315|The Gifts of Asti|Andre Norton",
 "ssf090_05_various_64kb.mp3|3090|Sam, This Is You|Murray Leinster",
@@ -4559,7 +4559,7 @@
 "ssf090_15_various_64kb.mp3|1342|The Vanderlark|Margaret St. Clair",
 "ssf090_17_various_64kb.mp3|859|Let There Be Light|H. B. Fyfe",
 "ssf090_20_various_64kb.mp3|354|The Natives|Katherine MacLean"]},
-{"i":"ssf093_2306_librivox","e":[
+{"i":"ssf093_2306_librivox","g":"sf","e":[
 "ssf093_aab_ludwig_es_64kb.mp3|921|The Aab|Edward W. Ludwig",
 "ssf093_battleofbells_bixby_ph_64kb.mp3|2222|Battle of the Bells|Jerome Bixby",
 "ssf093_braintransference_milne_bt_64kb.mp3|1020|Brain Transference|Robert Duncan Milne",
@@ -4572,7 +4572,7 @@
 "ssf093_stilledpatter_gunn_dg_64kb.mp3|1056|The Stilled Patter|James Edwin Gunn",
 "ssf093_teatrayinsky_smith_ph_64kb.mp3|2249|Tea Tray in the Sky|Evelyn E. Smith",
 "ssf093_tubemonkey_bixby_ph_64kb.mp3|1882|Tubemonkey|Jerome Bixby"]},
-{"i":"ssf094_2309_librivox","e":[
+{"i":"ssf094_2309_librivox","g":"sf","e":[
 "ssf094_flightfromtime_coppel_ir_64kb.mp3|1334|Flight From Time|Alfred Coppel",
 "ssf094_great_lightner_aw_64kb.mp3|1898|A Great Day for the Irish|Alice Lightner Hopf",
 "ssf094_heavenlygifts_kolom_cr_64kb.mp3|1085|Heavenly Gifts|Aaron L. Kolom",
@@ -4584,7 +4584,7 @@
 "ssf094_outofthisworld_hasse_nbh_64kb.mp3|2333|Out of This World|Henry Hasse",
 "ssf094_soldierboy_shaara_bt_64kb.mp3|2842|Soldier Boy|Michael Shaara",
 "ssf094_syndromejohnny_MacLean_GC_64kb.mp3|1948|Syndrome Johnny|Katherine MacLean"]},
-{"i":"ssf095_2311_librivox","e":[
+{"i":"ssf095_2311_librivox","g":"sf","e":[
 "ssf095_blank_garrett_dg_64kb.mp3|951|Blank?|Randall Garrett",
 "ssf095_blessedarethemeek_edmondson_dg_64kb.mp3|781|Blessed Are the Meek|G. C. Edmondson",
 "ssf095_compatable_smith_dg_64kb.mp3|515|Compatable|Richard R. Smith",
@@ -4603,7 +4603,7 @@
 "ssf095_topaythepiper_blish_ph_64kb.mp3|2397|To Pay The Piper|James B. Blish",
 "ssf095_tydoresgift_coppel_adom_64kb.mp3|1264|Tydore's Gift|Alfred Coppel",
 "ssf095_wanderlust_nourse_jsb_64kb.mp3|1226|Wanderlust|Alan E. Nourse"]},
-{"i":"ssf_069_2007_librivox","e":[
+{"i":"ssf_069_2007_librivox","g":"sf","e":[
 "ssf_069_01_various_64kb.mp3|870|Solar Stiff|Chas. A. Stopher",
 "ssf_069_03_various_64kb.mp3|2933|The Street That Wasn't There|Clifford D. Simak",
 "ssf_069_05_various_64kb.mp3|676|Doorway to Destruction|Garold Hatfield",
@@ -4617,7 +4617,7 @@
 "ssf_069_17_various_64kb.mp3|1106|The Sloths of Kruvny|Vern Fearing",
 "ssf_069_18_various_64kb.mp3|942|World in a Mirror|Albert R. Teichner",
 "ssf_069_20_various_64kb.mp3|3267|Zehru of Xollar|Hal K. Wells"]},
-{"i":"ssf_070_2008_librivox","e":[
+{"i":"ssf_070_2008_librivox","g":"sf","e":[
 "ssf_070_05_various_64kb.mp3|2910|The Marquis and the Moon|NIcholas Longworth",
 "ssf_070_06_various_64kb.mp3|2375|Keep Your Shape|Robert Sheckley",
 "ssf_070_08_various_64kb.mp3|2964|Duel on Syrtis|Poul William Anderson",
@@ -4627,7 +4627,7 @@
 "ssf_070_17_various_64kb.mp3|1949|The Stellar Legion|Leigh Douglass Brackett",
 "ssf_070_18_various_64kb.mp3|2862|From the Ocean's Depths|Sewell Peaslee Wright",
 "ssf_070_20_various_64kb.mp3|980|The Business, As Usual|John Michael Sharkey"]},
-{"i":"ssf_071_2010_librivox","e":[
+{"i":"ssf_071_2010_librivox","g":"sf","e":[
 "ssf071_01_various_64kb.mp3|1504|Morgue Ship|Ray Bradbury",
 "ssf071_03_various_64kb.mp3|1019|Stopover Planet|Robert E. Gilbert",
 "ssf071_07_various_64kb.mp3|2350|Far From Home|J.A. Taylor",
@@ -4640,7 +4640,7 @@
 "ssf071_16_various_64kb.mp3|815|The Pendulum|Ray Bradbury",
 "ssf071_17_various_64kb.mp3|2217|The Worlds of If|Stanley G. Weinbaum",
 "ssf071_19_various_64kb.mp3|1292|The Vilbar Party|Various"]},
-{"i":"ssf_073_2012_librivox","e":[
+{"i":"ssf_073_2012_librivox","g":"sf","e":[
 "ssf_073_01_various_64kb.mp3|929|An Adventure In The Fourth Dimension|Farnsworth Wright",
 "ssf_073_02_various_64kb.mp3|703|Lost Art|G.K. Hawk",
 "ssf_073_03_various_64kb.mp3|872|The Altar at Midnight|Various",
@@ -4658,7 +4658,7 @@
 "ssf_073_17_various_64kb.mp3|1419|The Little Red Bag|Jerry Sohl",
 "ssf_073_18_various_64kb.mp3|667|The Wheel Is Death|Roger Dee Aycock",
 "ssf_073_19_various_64kb.mp3|1771|Freeway|Bryce Walton"]},
-{"i":"ssf_074_2012_librivox","e":[
+{"i":"ssf_074_2012_librivox","g":"sf","e":[
 "ssf074_01_various_64kb.mp3|712|When Day is Done|Arnold Castle",
 "ssf074_02_various_64kb.mp3|703|The Dancers|Margaret St. Clair",
 "ssf074_03_various_64kb.mp3|2053|Asleep in Armageddon|Ray Bradbury",
@@ -4671,7 +4671,7 @@
 "ssf074_15_various_64kb.mp3|1585|Bargain Basement|Charles L. Fontenay",
 "ssf074_17_various_64kb.mp3|694|The Used People Lot|Irving Fang",
 "ssf074_20_various_64kb.mp3|1517|Dead Ringer|Lester del Rey"]},
-{"i":"ssf_075_2102_librivox","e":[
+{"i":"ssf_075_2102_librivox","g":"sf","e":[
 "ssf075_01_various_64kb.mp3|924|New Hire|Dave Dryfoos",
 "ssf075_02_various_64kb.mp3|950|The Telepathic Pick-Up|Various",
 "ssf075_04_various_64kb.mp3|409|The Old Goat|Charles L. Fontenay",
@@ -4680,7 +4680,7 @@
 "ssf075_10_various_64kb.mp3|745|Crash Beam|John Barrett",
 "ssf075_11_various_64kb.mp3|1523|The Super Opener|Michael Zuroy",
 "ssf075_17_various_64kb.mp3|1604|Death Star|Tom Pace"]},
-{"i":"ssf_076_2103_librivox","e":[
+{"i":"ssf_076_2103_librivox","g":"sf","e":[
 "ssf076_06_various_64kb.mp3|2260|The Wind People|Marion Zimmer Bradley",
 "ssf076_07_various_64kb.mp3|485|Grim Green World|Roger Dee Aycock",
 "ssf076_09_various_64kb.mp3|910|The Marrying Man|Joseph Farrell",
@@ -4689,7 +4689,7 @@
 "ssf076_15_various_64kb.mp3|1659|No Strings Attached|Lester del Rey",
 "ssf076_19_various_64kb.mp3|1071|Weak on Square Roots|Russell Burton",
 "ssf076_20_various_64kb.mp3|2644|A Matter of Taste|L. J. Stecher"]},
-{"i":"ssf_078_2105_librivox","e":[
+{"i":"ssf_078_2105_librivox","g":"sf","e":[
 "ssf078_02_various_64kb.mp3|451|'1,492,633 Marlon Brandos'|Vance Aandahl",
 "ssf078_06_various_64kb.mp3|630|Rundown|Robert Lory",
 "ssf078_07_various_64kb.mp3|808|Unwelcome Tenant|Roger Dee Aycock",
@@ -4702,7 +4702,7 @@
 "ssf078_17_various_64kb.mp3|923|Come Into My Brain!|Robert Silverberg",
 "ssf078_18_various_64kb.mp3|1835|Metamorphosis|Charles V. de Vet",
 "ssf078_19_various_64kb.mp3|2851|The Brave Walk Alone|John McGreevey"]},
-{"i":"ssf_079_2106_librivox","e":[
+{"i":"ssf_079_2106_librivox","g":"sf","e":[
 "ssf_079_01_various_64kb.mp3|504|Double Take|Wilson Parks Griffith",
 "ssf_079_03_various_64kb.mp3|919|Never Trust A Thief!|Robert Silverberg",
 "ssf_079_07_various_64kb.mp3|1222|The Contact Point|John Michael Sharkey",
@@ -4714,7 +4714,7 @@
 "ssf_079_18_various_64kb.mp3|667|Guardians of the Tower|Randall Garrett",
 "ssf_079_19_various_64kb.mp3|3251|Call Him Nemesis|Donald E. Westlake",
 "ssf_079_20_various_64kb.mp3|798|Pythias|Frederik Pohl"]},
-{"i":"ssf_080_2108_librivox","e":[
+{"i":"ssf_080_2108_librivox","g":"sf","e":[
 "ssf_080_01_various_64kb.mp3|2843|The God in the Box|Sewell Peaslee Wright",
 "ssf_080_02_various_64kb.mp3|545|Wedding Day|Winston K. Marks",
 "ssf_080_03_various_64kb.mp3|1636|The Passenger|Kenneth Harmon",
@@ -4729,7 +4729,7 @@
 "ssf_080_17_various_64kb.mp3|896|Once Upon a Monbeast...|Charles E. Fritch",
 "ssf_080_19_various_64kb.mp3|1374|Zero Hour|Ray Bradbury",
 "ssf_080_20_various_64kb.mp3|1601|Half Around Pluto|Manly Wade Wellman"]},
-{"i":"ssf_081_2109_librivox","e":[
+{"i":"ssf_081_2109_librivox","g":"sf","e":[
 "ssf081_02_various_64kb.mp3|2507|Dr. Kometevsky's Day|Fritz Leiber",
 "ssf081_03_various_64kb.mp3|460|Writing Class|Robert Sheckley",
 "ssf081_04_various_64kb.mp3|1480|Has Anyone Here Seen Kelly?|Bryce Walton",
@@ -4745,7 +4745,7 @@
 "ssf081_18_various_64kb.mp3|3258|Meteor-Men of Mars- Part 1|Otis Adelbert Kline|1/2",
 "ssf081_19_various_64kb.mp3|1973|Meteor-Men of Mars- Part 2|Otis Adelbert Kline|2/2",
 "ssf081_20_various_64kb.mp3|638|The Scandalized Martians|Arnold Marmor"]},
-{"i":"ssf_082_2110_librivox","e":[
+{"i":"ssf_082_2110_librivox","g":"sf","e":[
 "ssf082_01_various_64kb.mp3|1124|Beyond Lies the Wub|Philip K. Dick",
 "ssf082_02_various_64kb.mp3|840|Earthmen Die Hard!|Richard O. Lewis",
 "ssf082_04_various_64kb.mp3|621|Stellar Vengeance|Frank Freeman",
@@ -4760,7 +4760,7 @@
 "ssf082_16_various_64kb.mp3|2483|Love Among the Robots|Robert Emmett McDowell",
 "ssf082_17_various_64kb.mp3|909|Moonlight and Robots|Jerry Dunham",
 "ssf082_20_various_64kb.mp3|1030|Messenger|William Morrison"]},
-{"i":"ssf_083_2111_librivox","e":[
+{"i":"ssf_083_2111_librivox","g":"sf","e":[
 "ssf083_01_various_64kb.mp3|718|Seven-Day Terror|R. A. Lafferty",
 "ssf083_02_various_64kb.mp3|939|Jabberwock, Beware!|Richard Sternbach",
 "ssf083_06_various_64kb.mp3|1922|Export Commodity|Irving E. Cox, Jr.",
@@ -4772,7 +4772,7 @@
 "ssf083_16_various_64kb.mp3|465|Field Trip|Gene Hunter",
 "ssf083_17_various_64kb.mp3|723|The Obedient Servant|S. M. Tenneshaw",
 "ssf083_20_various_64kb.mp3|1311|Mystery At Mesa Flat|Howard Carleton Browne"]},
-{"i":"ssf_084_2202_librivox","e":[
+{"i":"ssf_084_2202_librivox","g":"sf","e":[
 "ssf084_02_various_64kb.mp3|1642|A Thousand Deaths|Jack London",
 "ssf084_03_various_64kb.mp3|2617|The Story of the Late Mr. Elvesham|H. G. Wells",
 "ssf084_05_various_64kb.mp3|1274|Next Stop, Nowhere!|Dick Purcell",
@@ -4786,7 +4786,7 @@
 "ssf084_17_various_64kb.mp3|1089|The Nothing Equation|Tom Godwin",
 "ssf084_19_various_64kb.mp3|3101|The Chronic Argonauts|H. G. Wells",
 "ssf084_20_various_64kb.mp3|553|Course of Empire|Richard Wilson"]},
-{"i":"ssf_086_2206_librivox","e":[
+{"i":"ssf_086_2206_librivox","g":"sf","e":[
 "ssf_086_02_various_64kb.mp3|2115|The Rat Racket|David Henry Keller",
 "ssf_086_03_various_64kb.mp3|2083|The Machine from Outside|Don Howard",
 "ssf_086_04_various_64kb.mp3|716|Time Fuze|Randall Garrett",
@@ -4804,7 +4804,7 @@
 "ssf_086_18_various_64kb.mp3|2154|Lazarus Come Forth|Ray Bradbury",
 "ssf_086_19_various_64kb.mp3|2877|Outpost on Io|Leigh Douglass Brackett",
 "ssf_086_20_various_64kb.mp3|1621|Defense Mech|Ray Bradbury"]},
-{"i":"ssf_091_2303_librivox","e":[
+{"i":"ssf_091_2303_librivox","g":"sf","e":[
 "ssf091_01_various_64kb.mp3|959|The Good Neighbors|Edgar Pangborn",
 "ssf091_02_various_64kb.mp3|1547|Bleekman's Planet|Robert Silverberg",
 "ssf091_03_various_64kb.mp3|422|Don't Get Technatal|Ray Bradbury",
@@ -4819,7 +4819,7 @@
 "ssf091_16_various_64kb.mp3|616|Time for Survival|George O. Smith",
 "ssf091_18_various_64kb.mp3|1267|Old Rambling House|Frank Herbert",
 "ssf091_19_various_64kb.mp3|2073|What is POSAT?|Phyllis Sterling Smith"]},
-{"i":"ssf_collection046_1208_librivox","e":[
+{"i":"ssf_collection046_1208_librivox","g":"sf","e":[
 "ssf046_afilbertisanut_raphael_sm_64kb.mp3|1071|A Filbert is a Nut|Richard Raphael",
 "ssf046_askafoolishquestion_sheckley_bt_64kb.mp3|1334|Ask a Foolish Question|Robert Sheckley",
 "ssf046_beastsinthevoid_fairman_jr_64kb.mp3|2610|The Beasts In The Void|Paul W. Fairman",
@@ -4831,7 +4831,7 @@
 "ssf046_thedaytimestoppedmoving_buckner_wlc_64kb.mp3|1924|The Day Time Stopped Moving|Bradner Buckner",
 "ssf046_thenewaccelerator_wells_al_64kb.mp3|2088|The New Accelerator|H.G. Wells",
 "ssf046_vampiresofvenus_pelcher_mdn_64kb.mp3|3025|Vampire of Venus|Anthiny Pelcher"]},
-{"i":"ssf_forty_seven_1301_librivox","e":[
+{"i":"ssf_forty_seven_1301_librivox","g":"sf","e":[
 "ssf047_blindmansworld_bellamy_as_64kb.mp3|2700|The Blind Man's World|Edward Bellamy",
 "ssf047_cum_grano_salis_as_64kb.mp3|3209|Cum Grano Salis|David Gordon",
 "ssf047_no_pets_allowed_cummings_as_64kb.mp3|614|No Pets Allowed|M. A. Cummings",

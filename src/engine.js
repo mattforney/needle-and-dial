@@ -271,6 +271,10 @@ function parseCatalog(C) {
       if (!open.whole || open.items.length === open.whole) open = null;
     }
   }
+  // Story Hour's genre hours and author hour (tools/blocks.py story_nights, from the week of 4 Jan 2027), as the old-time
+  // radio stations' nights come: each window's stories in order, a story read in parts as its parts, each on the mark
+  // the schedule gives its break (fx: nightTargets plays it there; the rotation fills the air between).
+  P.night_storytime = (C.storytime.n || []).map((nt) => ({ a: nt.a, e: nt.e, x: nt.x, items: nt.p.map((q) => { const [f, d, t, a] = sp(q.e); return { k: 'prog', id: q.i, f, d: +d, t, a: a || q.n || '', x: 'LibriVox', gr: 1, fx: q.s }; }) }));
   P.poems = C.storytime.p.flatMap(s => s.e.map(e => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a }; }));
   P.shows = C.tapers.s.map(s => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length }; }) }));
   P.vault = P.shows.flatMap(s => s.items.filter(t => t.d >= 150 && t.d <= 660 && !NO_FILL.test(t.t)).map(t => Object.assign({}, t, { k: 'music', vault: true })));
@@ -391,7 +395,9 @@ function nightTargets(S, week, P) {
   const nights = P['night_' + S.key];
   if (!nights || !nights.length) return [];
   const out = [], PB = P.brk || ID, wins = blockWindows(S, week, P);
-  const least = Math.min(...S.fill.map(([name]) => { const a = (P[name] || []).map((x) => x.d).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 5)] : Infinity; }));
+  // What fills a gap: the station's fill, or Story Hour's poems.
+  const pools = S.fill ? S.fill.map(([name]) => P[name] || []) : S.key === 'storytime' ? [P.poems || []] : [];
+  const least = Math.min(...pools.map((pool) => { const a = pool.map((x) => x.d).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 5)] : Infinity; }));
   const bad = (g) => g > 60 && g < least;
   for (const nt of nights) {
     const taken = wins.map(([a, e]) => [a, e]), done = new Set();
@@ -626,6 +632,7 @@ function buildStation(S, week, P, soft, before) {
   const next = programStream(S, P, r, spaced, spaced && before ? before.map(([k]) => k) : []), who = (b) => b.pg.items[0].a, waiting = [];
   const hq = holTargets(S, week, P).map((h) => (h.pg ? h : { at: h.at, end: h.end, pg: { items: [h.item], meta: null }, exact: h.exact }));
   const wins = blockWindows(S, week, P); // the block's hours (blockTargets fills them), out of bounds to the rest
+  const nightsOn = !!(P['night_' + S.key] && P['night_' + S.key].length); // a week of program blocks' nights (from 4 Jan 2027)
   // From noon on Christmas Eve to the end of Christmas Day the fills between programs are Christmas ones where the
   // station has them (78s, poems).
   const xfill = S.fill.some(([name]) => P['hol_' + name] && P['hol_' + name].length) ? S.fill.map(([name, max], i) => (P['hol_' + name] && P['hol_' + name].length ? poolOf('hol_' + name, max, 48) : pools[i])) : null;
@@ -659,6 +666,24 @@ function buildStation(S, week, P, soft, before) {
     // starting at :00 does)
     const holStart = (h, hd, hpb) => (h.exact ? Math.max(Math.ceil(t), h.top ? h.at : h.at - hpb) : startFor(S, { pg: h.pg, d: hd }, t, least, hpb, soft, wins));
     for (let i = 0; i < hq.length; ) { const h = hq[i], hd = span(h); if (holStart(h, hd, breakFor(S, hd, PB)) < h.end) i++; else hq.splice(i, 1); }
+    // In a week of program blocks, a pick that would run into the next program with an exact time (a night's) gives way
+    // to the cheapest of the others waiting that ends before it, where one does, rather than leave the air until then
+    // to the fill (Story Hour's 7 PM hour, between its genre hours, would go to poems behind a story of an hour and a half).
+    if (nightsOn && pick >= 0) {
+      const ex = hq.find((x) => x.exact);
+      const endOf = (w) => { const wpb = breakFor(S, w.d, PB); return startFor(S, w, t, least, wpb, soft, wins) + wpb + w.d; };
+      const exB = ex ? (ex.top ? ex.at : ex.at - breakFor(S, span(ex), PB)) : Infinity;
+      if (ex && endOf(waiting[pick]) > exB) {
+        let alt = -1, cheapest = Infinity;
+        waiting.forEach((w, i) => {
+          if (waiting.findIndex((x) => who(x) === who(w)) !== i || endOf(w) > exB) return;
+          const B = startFor(S, w, t, least, breakFor(S, w.d, PB), soft, wins);
+          const cost = B - t + (who(w) === last && !w.pg.items[0].sr ? 600 : 0) - 120 * w.passed;
+          if ((aired.has(keyOf(w)) ? B - aired.get(keyOf(w)) : Infinity) >= GAP && cost < cheapest) { cheapest = cost; alt = i; }
+        });
+        if (alt >= 0) pick = alt;
+      }
+    }
     if (hq.length) {
       const ex = hq.find((x) => x.exact), exB = ex ? (ex.top ? ex.at : ex.at - breakFor(S, span(ex), PB)) : Infinity;
       let next = null, nextE = Infinity; // what plays next by the other rules, and when it would end

@@ -320,6 +320,276 @@ def _fits(eps, start, hours, pb0):
     return n
 
 
+# ---- Story Hour: genre hours and the author of the week ----------------------------------------------------------------
+# Matt's calls of 6 Dec 2026 (the program-blocks plan): each window of the evening holds one genre, by the collection a
+# story comes in (its 'g' in catalog/storytime.json: children's, science fiction, ghost and horror, mystery and
+# detective), and Sunday at 9 PM an hour of one writer, a different one each week. The rest of the day is the general
+# short stories and poems, the crate as before (ndlib.story_crate). Each genre's stories stand in a queue, the crate's
+# order (show_key) to begin with, round and round: a window takes, of the queue's next twelve, the one that leaves the
+# least air (_fill), a story read in parts whole, each part at a time the schedule gives the engine (Story Hour's clock).
+# The air between is the rotation's, its poems mostly.
+SH = CFG.get('story', {})
+STORY_CLOCK = 60 * next((s.get('clock', 1) for s in json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations'] if s['key'] == 'storytime'), 1)
+NOT_WRITERS = {'Various', 'Anonymous', 'Unknown'}
+
+
+@lru_cache(maxsize=4)
+def _stories(blob):
+    """Story Hour's stories in the crate's order: [{'key', 'g', 'a', 'd', 'i', 'rows', 'ls'}], ls each part's length on
+    the air (length: as the engine trims it), d the story's."""
+    lib = json.loads(blob)
+    out = []
+    for ci, rows in sorted(ndlib.story_units(lib), key=lambda u: ndlib.show_key(lib['s'][u[0]]['i'], u[1][0])):
+        c = lib['s'][ci]
+        ls = tuple(length(c['i'], r) for r in rows)
+        out.append({'key': f"{c['i']}/{rows[0].split('|')[0]}", 'g': c.get('g'), 'a': rows[0].split('|')[3].strip(),
+                    'd': sum(ls), 'i': c['i'], 'rows': tuple(rows), 'ls': ls})
+    return tuple(out)
+
+
+def stories(lib):
+    return _stories(json.dumps({'s': lib['s'], 'p': lib.get('p', [])}, sort_keys=True))
+
+
+def story_windows(k):
+    """Week k's Story Hour windows: [(start, end, latest end, genre)], in seconds into the week, in time order; a
+    window that runs past the week's end stops there."""
+    if not SH or not on(k):
+        return []
+    length = (week_start(k + 1) - week_start(k)).total_seconds()
+    out = []
+    for d in range(7):
+        for h in SH['hours']:
+            if DAYS[d] not in h.get('days', DAYS):
+                continue
+            a, e = _span(k, d, h['from'], h['to'])
+            x = _span(k, d, h['from'], h['over'])[1] if 'over' in h else e
+            if a < length:
+                out.append((a, min(e, length), min(x, length), h['genre']))
+    return sorted(out)
+
+
+def writers(lib):
+    """The author of the week's round: each writer with SH['authors'] stories or more, by hours on hand, most first."""
+    n, hours = {}, {}
+    for u in stories(lib):
+        if u['a'] and u['a'] not in NOT_WRITERS:
+            n[u['a']] = n.get(u['a'], 0) + 1
+            hours[u['a']] = hours.get(u['a'], 0) + u['d']
+    return sorted((a for a in n if n[a] >= SH.get('authors', 15)), key=lambda a: (-hours[a], a))
+
+
+def _story_fits(u, genre, k, pb, least):
+    """Whether a story fits its genre's roomiest window of week k on its own, by _fill's rules: one that never would
+    plays in the rest of the day instead."""
+    wins = [(a, e, x) for a, e, x, g in story_windows(k) if g == genre]
+    if not wins:
+        return False
+    a, e, x = max(wins, key=lambda w: (w[2] - w[0], -w[0]))
+    return bool(_fill([u], [0], a, e, x, pb, least=least))
+
+
+@lru_cache(maxsize=8)
+def _fitting(blob, genre, k, pb):
+    lib = json.loads(blob)
+    least = poem_least(lib)
+    return frozenset(u['key'] for u in _stories(json.dumps({'s': lib['s'], 'p': lib.get('p', [])}, sort_keys=True)) if (u['g'] == genre or genre == 'author') and _story_fits(u, genre, k, pb, least))
+
+
+def story_break(k):
+    """The station break before a story in week k's snapshot (ndlib.break_for), as the engine has it."""
+    return ndlib.break_for(k) or ID
+
+
+def fitting(lib, genre, k):
+    """The keys of the stories that fit a genre's windows in week k (for 'author', any story that fits the author hour)."""
+    return _fitting(json.dumps({'s': lib['s'], 'p': lib.get('p', [])}, sort_keys=True), genre, k, story_break(k))
+
+
+LOOK, PASS = 12, 60  # how far on a window looks for its next story, and what each pick it waits through is worth (s)
+
+
+def _piece(t, d, pb, least):
+    """Where a piece d seconds long has its break, the window taken to t, by the engine's rules (canStart,
+    nightTargets): on Story Hour's clock (five-minute marks), one over an hour's length on the hour, one under it
+    ending by the next top of the hour, and not where it leaves a gap after t no poem fills (over a minute and under
+    least, the station's shortest poems)."""
+    B = math.ceil(t / STORY_CLOCK) * STORY_CLOCK
+    while 60 < B - t < least or (B % HOUR if d > HOUR - pb else B + pb + d > (B // HOUR + 1) * HOUR):
+        B += STORY_CLOCK
+    return B
+
+
+def _parts_at(ls, t, pb, least):
+    """The breaks of a story's parts (ls, their lengths), back to back from t, and where it ends."""
+    out = []
+    for d in ls:
+        out.append(_piece(t, d, pb, least))
+        t = out[-1] + pb + d
+    return out, t
+
+
+@lru_cache(maxsize=None)
+def _own_air(ls, pb, least):
+    """The least air a story leaves between its own parts, wherever in the hour it starts (one in parts may have to
+    wait for the top of the hour between them): air it leaves wherever it plays, so no reason to pass it over."""
+    best = math.inf
+    for m in range(0, HOUR, STORY_CLOCK):
+        at, end = _parts_at(ls, 10 * HOUR + m, pb, least)
+        best = min(best, end - at[0] - sum(pb + d for d in ls))
+    return best
+
+
+def _fill(units, queue, a, e, x, pb, skip=(), least=0, waits=None):
+    """The stories a window [a, e) takes from a queue (indices into units, the one played longest ago first), each with its
+    parts' breaks: [(index, [break, ...])]. Of the queue's first LOOK, the one that leaves the least air (the time the
+    rotation fills: a story under an hour can't run through the top of one, so one may have to wait for it), beyond
+    what its own parts leave wherever it plays (_own_air), less PASS for each pick it has waited through among the
+    first LOOK (waits, kept from window to window: so none waits for ever, as the engine's rotation does with programs
+    passed over); its first part starts before the window's end, and it ends by x. A story played goes to the back of
+    the queue, so none plays again before all but LOOK - 1 of the rest have."""
+    t, took, waits = a, [], {} if waits is None else waits
+    while t < e:
+        best = None
+        for idx in queue[:LOOK]:
+            u = units[idx]
+            if u['key'] in skip:
+                continue
+            at, end = _parts_at(u['ls'], t, pb, least)
+            if at[0] >= e or end > x:
+                continue
+            cost = end - t - sum(pb + d for d in u['ls']) - _own_air(u['ls'], pb, least) - PASS * waits.get(idx, 0)
+            if best is None or cost < best[0]:
+                best = (cost, idx, at, end)
+        if best is None:
+            break
+        _, idx, at, t = best
+        took.append((idx, at))
+        _played(queue, idx, waits)
+    return took
+
+
+def _played(queue, idx, waits):
+    """A story played: each of the queue's first LOOK it went before has waited a pick more; it goes to the back."""
+    for n in queue[:LOOK]:
+        if n != idx:
+            waits[n] = waits.get(n, 0) + 1
+    waits.pop(idx, None)
+    queue.remove(idx)
+    queue.append(idx)  # round and round
+
+
+def poem_least(lib):
+    """The shortest gap Story Hour's poems can count on filling, as the engine works it out (nightTargets): the
+    20th-percentile poem's length on the air, its load gap included (applyLevels, applyGap)."""
+    ds = sorted(length(c['i'], e) + ndlib.GAP for c in lib.get('p', []) for e in c['e'])
+    return ds[len(ds) // 5] if ds else math.inf
+
+
+@lru_cache(maxsize=1)
+def _holiday():
+    p = ROOT / 'catalog' / 'holiday.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
+
+
+def blocks_week(k):
+    """Whether week k has program blocks (ndlib.head_catalog): from START on, in a week without Christmas or New
+    Year's programs."""
+    return on(k) and not (_holiday() and ndlib.holiday_in(_holiday(), k, countdown=False))
+
+
+def story_nights(lib, k, past=None):
+    """Week k's genre hours and author hour on Story Hour, as nights: [{'a', 'e', 'x', 'g', 'p': [{'i', 'n', 'e', 's'}]}],
+    a story read in parts as its parts in order, each part with the time of its break (s, seconds into the week: the
+    engine plays it there). Each genre's queue, and the author round, stand where the weeks before left them: a week
+    with a snapshot (past: {week: its Story Hour nights}, ndlib.story_past) as it aired, one without as worked out the
+    same way, from the first block week on (one without blocks plays none). A story the author hour plays isn't in that
+    week's genre hours."""
+    wins = story_windows(k)
+    if not wins:
+        return []
+    k0, rnd, least, pb0, past = date_week(START), writers(lib), poem_least(lib), story_break(k), past or {}
+    ok = {g: fitting(lib, g, k0) for g in {h['genre'] for h in SH['hours']}}
+    units = stories(lib)
+    row = {(u['i'], r.split('|')[0]): n for n, u in enumerate(units) for r in u['rows']}
+    queues = {g: [n for n, u in enumerate(units) if u['g'] == g and u['key'] in ok[g]] for g in ok if g != 'author'}
+    mine = {a: [n for n, u in enumerate(units) if u['a'] == a and u['key'] in ok.get('author', ())] for a in rnd}
+    waits = {name: {} for name in [*queues, *mine]}  # each queue's picks waited through (_fill)
+
+    def elsewhere(n, in_author_hour):
+        """A story played in one of its queues goes to the back of its other (its genre's, its writer's) too, so the
+        author hour doesn't play a story its genre's hours just did, nor they one it did."""
+        name = units[n]['g'] if in_author_hour else units[n]['a']
+        q = queues.get(name) if in_author_hour else mine.get(name)
+        if q is not None and n in q:
+            q.remove(n)
+            q.append(n)
+            waits[name].pop(n, None)
+
+    out, last = [], None  # last: the writer of the last author hour
+    for kk in range(k0, k + 1):
+        if kk < k and kk in past:  # as it aired, the author hour first (as worked out below)
+            for nt in sorted(past[kk], key=lambda x: (x['g'] != 'author', x['a'])):
+                aired = []
+                for p in nt['p']:
+                    n = row.get((p['i'], p['e'].split('|')[0]))
+                    if n is not None and n not in aired:
+                        aired.append(n)
+                for n in aired:
+                    name = units[n]['a'] if nt['g'] == 'author' else nt['g']
+                    q = mine.get(name) if nt['g'] == 'author' else queues.get(name)
+                    if q is not None and n in q:
+                        _played(q, n, waits[name])
+                    elsewhere(n, nt['g'] == 'author')
+                if nt['g'] == 'author' and nt['p']:
+                    last = nt['p'][0]['n']
+            continue
+        if kk < k and not blocks_week(kk):
+            continue
+        ws = story_windows(kk)
+        author = (rnd[(rnd.index(last) + 1) % len(rnd)] if last in rnd else rnd[(kk - k0) % len(rnd)]) if rnd else None
+        took = {n: _fill(units, mine[author], a, e, x, pb0, least=least, waits=waits[author]) for n, (a, e, x, g) in enumerate(ws) if g == 'author' and author}
+        if any(took.values()):
+            last = author
+        for i, _ in (y for t in took.values() for y in t):
+            elsewhere(i, True)
+        played = {units[i]['key'] for t in took.values() for i, _ in t}
+        for n, (a, e, x, g) in enumerate(ws):
+            if g != 'author':
+                took[n] = _fill(units, queues[g], a, e, x, pb0, played, least, waits[g])
+                for i, _ in took[n]:
+                    elsewhere(i, False)
+        if kk == k:
+            for n, (a, e, x, g) in enumerate(ws):
+                if took.get(n):
+                    out.append({'a': a, 'e': e, 'x': x, 'g': g, 'p': [{'i': units[i]['i'], 'n': units[i]['a'], 'e': r, 's': B}
+                                                                    for i, at in took[n] for r, B in zip(units[i]['rows'], at, strict=True)]})
+    return out
+
+
+NEAR = 2  # weeks either side of a writer's author hour in which the rest of the day plays none of their stories
+
+
+def story_lib(lib, k, sn):
+    """Story Hour's library for week k's crate, the rest of the day's: without the stories the genre hours play (any
+    story of a genre that fits its windows), the author hour's (sn: story_nights' for the week), or any story of the
+    writers of the author hours NEAR weeks either side, so the rest of the day doesn't play a story of theirs just
+    before or after their hour (the round goes in writers' order, one a week)."""
+    if not story_windows(k):
+        return lib
+    k0, gone = date_week(START), {p['i'] + '/' + p['e'].split('|')[0] for nt in sn for p in nt['p']}
+    rnd, author = writers(lib), next((nt['p'][0]['n'] for nt in sn if nt['g'] == 'author' and nt['p']), None)
+    near = {rnd[(rnd.index(author) + d) % len(rnd)] for d in range(-NEAR, NEAR + 1)} if author in rnd else set()
+    for u in stories(lib):
+        if (u['g'] and u['key'] in fitting(lib, u['g'], k0)) or u['a'] in near:
+            gone.add(u['key'])
+    drop = set()
+    for u in stories(lib):
+        if u['key'] in gone:
+            drop.update((u['i'], r.split('|')[0]) for r in u['rows'])
+    return dict(lib, s=[dict(c, e=[e for e in c['e'] if (c['i'], e.split('|')[0]) not in drop]) for c in lib['s']])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--week', default=START, help='the Monday of a schedule week (default: the first block week)')

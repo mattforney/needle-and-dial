@@ -69,6 +69,18 @@
        "rocket": ["Planet Man", "Buck Rogers in the 25th Century", "Tom Corbett, Space Cadet"]
      },
      "strips": {"rocket": {"Planet Man": ["Mon", "Tue", "Wed", "Thu", "Fri"]}},
+     "story": {
+       "note": "Story Hour (Matt's calls of 6 Dec 2026): each window plays one genre, by the collection a story comes in ('g' in catalog/storytime.json, research/library/build.py), its stories round and round (of the next twelve, the one that leaves the least air: tools/blocks.py _fill), each part at the time the schedule gives it; author is Sunday's hour of one writer, a different one each week, from the writers with at least authors stories, most hours first. The rest of the day is the general stories and poems (ndlib.story_crate). over: how late a window's last story may run.",
+       "hours": [
+         {"genre": "kids", "from": "18:00", "to": "19:00"},
+         {"genre": "sf", "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "from": "20:00", "to": "22:00"},
+         {"genre": "sf", "days": ["Sun"], "from": "20:00", "to": "21:00"},
+         {"genre": "author", "days": ["Sun"], "from": "21:00", "to": "22:00"},
+         {"genre": "horror", "from": "22:00", "to": "02:00", "over": "02:20"},
+         {"genre": "mystery", "days": ["Sat", "Sun"], "from": "14:00", "to": "17:00", "over": "17:20"}
+       ],
+       "authors": 15
+     },
      "weekly": {
        "whodunit": {"Bold Venture": "Sat", "Secrets of Scotland Yard": "Mon", "Box 13": "Fri", "The Black Museum": "Tue", "The Adventures of Frank Race": "Wed"},
        "midnight": {"The Weird Circle": "Thu", "Obsession": "Mon", "The Devil and Mr. O": "Wed", "The Sealed Book": "Sat", "Chet Chetter's Tales from the Morgue": "Sun", "Murder at Midnight": "Fri"},
