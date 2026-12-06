@@ -32,7 +32,7 @@ Four things together, each one confirmed as something every design decision prot
 - Listening is long and in the background (a locked phone, a background tab) as often as it is short and hands-on (tuning around to see what's on).
 - Times are shown in the listener's own time zone. The "On the dial" list shows what each station is playing now and its next two programs; the Radio Log lists every program on every station for the week ahead.
 - Programs stream from archive.org; when the Archive is down, the dial goes quiet.
-- The schedule comes from weekly snapshots: catalog changes reach the air the following Monday, after an automated check of every file each Sunday.
+- The schedule comes from weekly snapshots: catalog changes reach the air the following Monday, after an automated check of every file each Saturday.
 
 ## Capabilities and Constraints
 

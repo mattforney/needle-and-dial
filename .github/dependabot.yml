@@ -1,6 +1,6 @@
 # Dependabot (audit D3): once a week, a pull request for each kind of package that has a newer release, so nothing
 # pinned here goes stale unseen. CI checks each one like any other pull request, and none merges itself. Tuesday
-# morning, clear of Sunday's Archive check and Monday's change of week.
+# morning, clear of the weekend's Archive check and Monday's change of week.
 #
 # Security updates, which open a pull request as soon as an advisory names one of these packages, are a repository
 # setting, not this file: Settings > Advanced Security > Dependabot alerts and Dependabot security updates.
