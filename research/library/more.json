@@ -1,16 +1,261 @@
 {
- "note": "Series Matt asked for more of (5 Dec 2026), by station: the Archive items, from the survey of science fiction for Rocket (rocketsf.json.gz), whose copies of their episodes go beside the ones on the air. research/library/build.py otr keeps one copy of each episode, the cleanest by the measuring, which measures every copy first (tools/measure_list.py more). Only uploads in the old-time radio collection: copies mirrored from podcasts can carry a host's introduction.",
+ "note": "Series Matt asked to have, or have more of, beside the OTRR's sets (5 Dec 2026), by station: each series' Archive items, from the surveys for Rocket (rocketsf.json.gz, science fiction; rocketfact.json.gz, nonfiction), whose copies of its episodes are its episodes (its OTRR set too, where it has one). research/library/build.py otr makes the series again from them each time, one copy of each episode, the cleanest by the measuring, which measures every copy first (tools/measure_list.py more); it takes an episode's title and date from the first item listed that has it. Uploads of the broadcasts only: not copies mirrored from podcasts, which can carry a host's introduction, nor records or TV soundtracks. 'block': the series plays in the station's block of that name (src/stations.json), not among the rest. 'minutes': the lengths an episode may run, where the radio stations' 12 to 65 don't fit (Buck Rogers' quarter hours). 'numbered': the episode numbers in its titles name episodes, so copies of one number are one episode. 'same': titles two copies give one episode. 'skip': files in its items that aren't its episodes.",
  "rocket": {
-  "2000 Plus": [
-   "otr_2000Plus",
-   "2000PLUS500426WhenTheMachinesWentMad",
-   "2000Plus500517TheInsect",
-   "2000Plus500705AVeteranComesHome",
-   "2000Plus500928TheGreenThing",
-   "2000Plus501108TheGiantWalks",
-   "2000Plus501115WorldsApart",
-   "2000Plus511010TheRocketAndTheSkull",
-   "2000Plus511226TheTempleOfThePharaohs"
-  ]
+  "2000 Plus": {
+   "items": [
+    "OTRR_2000_Plus_Singles",
+    "otr_2000Plus",
+    "2000PLUS500426WhenTheMachinesWentMad",
+    "2000Plus500517TheInsect",
+    "2000Plus500705AVeteranComesHome",
+    "2000Plus500928TheGreenThing",
+    "2000Plus501108TheGiantWalks",
+    "2000Plus501115WorldsApart",
+    "2000Plus511010TheRocketAndTheSkull",
+    "2000Plus511226TheTempleOfThePharaohs"
+   ]
+  },
+  "Exploring Tomorrow": {
+   "items": [
+    "Exploring-Tomororw",
+    "Exploring_Tomorrow",
+    "ExploringTomorrow-5Episodes",
+    "otr_exploringtomorrow",
+    "0644892b-0c02-48bb-a8b5-345e26ee6da0",
+    "0e5461bf-7b8e-410b-b72b-210201b373ce",
+    "1c41f7ca-a68b-4dac-9976-4ec486c2f34e",
+    "373d2218-d262-4af9-80e3-8adc093ea537"
+   ],
+   "same": [
+    [
+     "No Way Out",
+     "Overpopulation"
+    ],
+    [
+     "The Cold Equations",
+     "The Stowaway"
+    ],
+    [
+     "Speak No More",
+     "Telepathic"
+    ],
+    [
+     "The Mountain of Diamond",
+     "Venus Diamond Mountain"
+    ],
+    [
+     "The Stranger With Roses",
+     "Vincent Deem 1997"
+    ],
+    [
+     "The Secret That Cannot Be Cracked",
+     "The Secret (With All the Trappings)"
+    ]
+   ],
+   "skip": [
+    [
+     "Exploring_Tomorrow",
+     "ET_57-12-11_0001_Convict-No_Opening_No_Cl.mp3"
+    ]
+   ]
+  },
+  "Tales of Tomorrow": {
+   "items": [
+    "Tales_Of_Tomorrow",
+    "totradio",
+    "0f0889fc-fa4b-425b-be3c-b27697b0ca4e",
+    "0fd04140-0308-4ba4-a4d0-ae3174354fc8",
+    "16af2446-9a06-4a7f-ab1b-7c2cae057fe7",
+    "583a8a1f-9e19-4c82-9908-1690c48f5284",
+    "641d0a6f-828e-428f-bed1-575f113f9f93",
+    "69d607b9-92da-4781-b0aa-a652368d4b72",
+    "70f26680-b6fa-4ae0-9788-427fffc358b4",
+    "7c746dcd-86a9-46f9-9a3f-48530a96a0b6",
+    "89461925-ea04-42e7-8c04-6f4b622ab867"
+   ],
+   "same": [
+    [
+     "Watchbird",
+     "Watch Bird"
+    ]
+   ]
+  },
+  "Beyond Tomorrow": {
+   "items": [
+    "8261061b-9757-4f92-a6ab-970383b3d4db",
+    "BeyondTomorrow500418TheOuterLimit",
+    "BeyondTomorrowOuterLimit02131950",
+    "beyondtomorrow_201707",
+    "otr_beyondtomorrow"
+   ],
+   "skip": [
+    [
+     "otr_beyondtomorrow",
+     "Beyond_Tomorrow.195x.xx.xx_The_Liar.mp3"
+    ],
+    [
+     "otr_beyondtomorrow",
+     "Beyond_Tomorrow.195x.xx.xx_The_Mimic.mp3"
+    ],
+    [
+     "otr_beyondtomorrow",
+     "Beyond_Tomorrow.195x.xx.xx_The_Trouble_with_Robots.mp3"
+    ],
+    [
+     "BeyondTomorrowOuterLimit02131950",
+     "Beyond Tomorrow Outer Limit 02-13-1950.mp3"
+    ]
+   ],
+   "same": [
+    [
+     "Incident At Switchpath",
+     "Incident at Switch Path"
+    ]
+   ]
+  },
+  "Tom Corbett, Space Cadet": {
+   "items": [
+    "Tom-Corbett-Space-Cadet",
+    "SpaceCadet2",
+    "SpaceCadet",
+    "TomCorbettSpaceCadet",
+    "tomcsc",
+    "07ed03f7-8530-4500-95ae-0957e1449215",
+    "27b33e2d-5804-4f78-a6ab-0680c745404b",
+    "2c0902ba-a2fd-4254-8d87-e105d7bea734",
+    "899a7c1e-9f91-4577-9796-9b1762b31a37",
+    "d77f20ee-a407-40ba-8738-afd7f5cade47",
+    "f7255b7e-724c-4a52-ad9a-a495501b1b96"
+   ],
+   "same": [
+    [
+     "Doomed Carto (Part 2)",
+     "Doomed Cargo (Part 2)"
+    ],
+    [
+     "Escort 0f Death (Part 1)",
+     "Escort of Death (Part 1)"
+    ],
+    [
+     "Marooned",
+     "Marooned with Death (Part 1)"
+    ],
+    [
+     "Ice Caves of Pluto",
+     "Ice Caves of Pluto (Part 2)",
+     "Astro Lost in Ice Cave (Part 2)"
+    ],
+    [
+     "Shanghaied (Part 1)",
+     "Shanghaied on a Deep Spacer (Part 1)"
+    ],
+    [
+     "Shanghaied (Part 2)",
+     "Shanghaied on a Deep Spacer (Part 2)"
+    ],
+    [
+     "Sparkling Meteor (Part 1)",
+     "The Mystery of the Sparkling Meteor (Part 1)"
+    ],
+    [
+     "Sparkling Meteor (Part 2)",
+     "The Mystery of the Sparkling Meteor (Part 2)"
+    ]
+   ]
+  },
+  "Buck Rogers in the 25th Century": {
+   "items": [
+    "20240507_20240507_0650",
+    "BuckRogersInThe25thCentury",
+    "otr_buckrogers"
+   ],
+   "minutes": [
+    8,
+    30
+   ],
+   "numbered": true,
+   "skip": [
+    [
+     "otr_buckrogers",
+     "390410-BuckRogers-3rdPopsicleEpisode-04-10-1939.mp3"
+    ]
+   ]
+  },
+  "Adventures in Research": {
+   "items": [
+    "Adventures_In_Research",
+    "Adventures_In_Research_KDKA",
+    "AdventuresInResearch441230EyesAndEarsForTheMillions",
+    "07347d9a-7950-4f6d-b9c0-f48d7f61d256",
+    "12777ad5-d8ca-4262-a890-2037d352e013",
+    "138bf8b8-6dd2-486f-8b3a-4e6064363c0f"
+   ],
+   "block": "nonfiction",
+   "numbered": true,
+   "same": [
+    [
+     "Mariah Coventry",
+     "Maria Coventry"
+    ],
+    [
+     "Yesterdays Secret Weapon",
+     "Yesterdays Secret Weapons"
+    ]
+   ]
+  },
+  "Excursions in Science": {
+   "items": [
+    "ExcursionsInScience",
+    "012327ae-ee97-4fd0-b6dd-8709239fa1b5",
+    "2fe21614-f021-4902-b2cb-1cdbc6edd846",
+    "3bc3283e-6713-4ca5-bd3c-2a289562ae9b",
+    "5c12ef49-6edc-421c-821a-a2e52cb8478e",
+    "ac1a72b9-ec4e-408f-a28e-9fb456bcf409",
+    "b41b621d-ae6b-49e8-bd02-ce9d548f669d",
+    "d7a2977f-546e-43a0-9bca-f4ffa9d95d32"
+   ],
+   "block": "nonfiction",
+   "numbered": true
+  },
+  "Science Magazine of the Air": {
+   "items": [
+    "03720dfc-7109-4daa-84bd-926cb175b50a",
+    "12916e85-a5fb-4d29-a7c6-a06e4fdaa0c7",
+    "236b10ac-2876-4c28-8e1b-025cf3a86823",
+    "331b41a2-0e97-4096-870d-b721019dec0e",
+    "45852fa2-7367-4d1b-bf51-a3128d055dfe",
+    "a167068b-d426-4891-baa8-8b278148900e",
+    "f12b8f26-2844-4c6f-9a3a-97f339395b69",
+    "fb9bf26b-d899-418e-b237-8aea9f7250db"
+   ],
+   "block": "nonfiction"
+  },
+  "Exploring the Unknown": {
+   "items": [
+    "116cc929-67c2-4b52-9cce-2ea23c83dd23",
+    "8e01c519-e464-4d6f-8043-dee65cae6ced",
+    "b6f6aab0-1455-4634-bc15-37c3b6342c0b",
+    "b72fc6ed-7002-48a1-902a-a71c59314cc4",
+    "dd865907-6187-4b31-9381-a9e50c4ee7c3",
+    "e32f9b78-c0cc-4a18-aefc-07e8171bf2c1"
+   ],
+   "block": "nonfiction"
+  },
+  "The Human Adventure": {
+   "items": [
+    "1e9d06e6-15a8-42f5-a2f0-9e5bb4ef2f85",
+    "34c8bfbf-2702-4008-8062-cd43b8ee7c31"
+   ],
+   "block": "nonfiction"
+  },
+  "Men of Vision": {
+   "items": [
+    "2af68a58-a3e8-45f8-98bc-8c2957697f1f",
+    "ac216de0-5f77-4815-a5d1-e596adfb3ef1",
+    "ea3fcc1c-9fc6-40b7-9e40-449cef7bbcb7",
+    "efdba655-71c5-40f7-9800-ff60c98e4179"
+   ],
+   "block": "nonfiction"
+  }
  }
 }

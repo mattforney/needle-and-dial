@@ -110,9 +110,12 @@ jobs:
         with:
           pattern: measurements-*
           path: parts
+      # Each machine's share in a folder of its own, or, where one machine measured all (a run under ten hours of
+      # sound), in parts/ itself: download-artifact puts a lone artifact there.
       - name: Join the shares, and the levels
         run: |
-          node tools/loudness_survey.js merge catalog/measurements.json parts/*/part.json
+          mapfile -t shares < <(find parts -name part.json | sort)
+          node tools/loudness_survey.js merge catalog/measurements.json "${shares[@]}"
           python3 tools/build.py
           node tools/levels.js catalog/measurements.json catalog/levels.json
       - name: Gather the results

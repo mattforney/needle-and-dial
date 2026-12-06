@@ -203,7 +203,8 @@ for path in sorted((ROOT / 'catalog').glob('*.json')):
 print('catalogs: no character lost from a title or name')
 
 # 7. Of a series' copies of one episode (more.json, 5 Dec), the radio build keeps the cleanest where every copy is
-# measured, the one on the air where one isn't, and one copy whatever the title's form ("Insect, the", "The Insect").
+# measured, one on the air where one isn't, and one copy whatever the title's form ("Insect, the", "The Insect"), its
+# part ("Rocket into Danger (Part 1)", "Rocket Into Danger 001") or an "aka"; parts 1 and 2 stay two episodes.
 sys.path.insert(0, str(ROOT / 'research' / 'library'))
 sys.path.insert(0, str(ROOT / 'research' / 'christmas'))
 import build as lib  # noqa: E402
@@ -213,15 +214,22 @@ check(lib.cleanness([{'voice': -20, 'floor': -80}], [600]) == 60 and lib.cleanne
       and lib.cleanness([{'voice': -20}], [600]) is None, 'cleanness: voice less floor, 6 dB off for clipping, none while unmeasured')
 real = lib.more
 try:
-    lib.more = lambda: {'rocket': {'S': ['up']}}
+    lib.more = lambda: {'rocket': {'S': {'items': ['up']}}}
     cat = {'s': [{'i': 'air', 'n': 'S', 'e': ['a1.mp3|1700|The Insect|1950-05-17', 'a2.mp3|1700|Worlds Apart|1950-11-15']}]}
     data = {'up': {'episodes': [['u1.mp3', 1700, 'Insect, the', '1950-05-17'], ['u2.mp3', 1700, 'Worlds Apart', '1950-11-15'], ['u3.mp3', 1700, 'The Robot Killer', '1950']]}}
     m = {('air', 'a1.mp3'): {'voice': -20, 'floor': -60}, ('up', 'u1.mp3'): {'voice': -20, 'floor': -75}, ('up', 'u2.mp3'): {'voice': -20, 'floor': -90}}
-    k = lib.best_copies('rocket', cat, data, m)
-    check(k == {('air', 'a1.mp3'): False, ('up', 'u1.mp3'): True, ('air', 'a2.mp3'): True, ('up', 'u2.mp3'): False, ('up', 'u3.mp3'): True},
-          f'best_copies: the cleanest of a measured episode, the one on the air of one not all measured, a new one alone kept ({k})')
+    k, meta = lib.best_copies('rocket', cat, data, m)
+    check(k == {('air', 'a1.mp3'): False, ('up', 'u1.mp3'): True, ('air', 'a2.mp3'): True, ('up', 'u2.mp3'): False, ('up', 'u3.mp3'): True}
+          and meta.get(('up', 'u1.mp3')) == ('The Insect', '1950-05-17'),
+          f'best_copies: the cleanest of a measured episode, the one on the air of one not all measured, a new one alone kept ({k}, {meta})')
 finally:
     lib.more = real
+k = lib.copy_keys('52-01-08_Rocket_Into_Danger_001', 'Rocket Into Danger 001', {}, 'Tom Corbett, Space Cadet')
+check(k == lib.copy_keys('Rocket into Danger (Part 1)', 'Rocket into Danger (Part 1)', {}, 'Tom Corbett, Space Cadet') and not k & lib.copy_keys('x', 'Rocket into Danger (Part 2)', {}, ''),
+      f'copy_keys: a part however a copy numbers it, and its other part another episode ({k})')
+check(lib.copy_keys('ET_58-01-22_0007_First_Men_On_The_Moon_aka_The_Moon_is_New', 'First Men on the Moon', {}, 'Exploring Tomorrow') & lib.copy_keys('', 'The Moon Is New', {}, 'Exploring Tomorrow')
+      and not lib.copy_keys('Buck Rogers 39-05-03 (xxx) The Mechanical Mole - Part 1', 'The Mechanical Mole - Part 1', {}, 'Buck Rogers') & lib.copy_keys('Buck Rogers 39-05-05 (xxx) The Mechanical Mole - Part 2', 'The Mechanical Mole - Part 2', {}, 'Buck Rogers'),
+      "copy_keys: an aka is the episode's other name; a placeholder like (xxx) isn't a name")
 print('copies: one of each episode, the cleanest')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
