@@ -423,6 +423,17 @@ GRAMOPHONE_CLEARED = {
     '78_the-minstrel-boy_john-mccormack-moore_gbia0033998b':
         "Matt's call, 5 Dec: Thomas Moore's Irish ballad; nothing in it is offensive (the word list caught its title)",
 }
+# The records held for Matt to hear (5 Dec), as he called them on 6 Dec after listening: eight cleared, seven held.
+HEARD_CLEARED = "Matt listened, 6 Dec: nothing offensive in the lyrics"
+GRAMOPHONE_CLEARED.update({i: HEARD_CLEARED for i in (
+    '78_ive-waited-honey_harry-macdonough_gbia0362647a', '78_honey-boy_gbia0014514a',
+    '78_peaches-and-cream_miss-ada-jones-and-mr-len-spencer_gbia0298108b', '78_it-aint-gonna-rain-no-mo_wendell-hall_gbia0023333b',
+    '78_go-long-mule_creamer-king-harry-raymond_gbia0000224b', '78_in-nineteen-ninety-nine_al-bernard_gbia0087579a',
+    '78_it-aint-gonna-rain-no-mo_al-bernard-frank-ferera-wendell-hall-and-fred-forster_gbia0022440a',
+    '78_down-ole-virginia_honey-duke-grant_gbia0160312b')})
+HEARD_HELD = "Matt listened, 6 Dec: held for offensive language"
+# A performer the file names wrongly: its first name after the title is the composer's.
+GRAMOPHONE_PERFORMER = {'78_go-long-mule_creamer-king-harry-raymond_gbia0000224b': 'Harry Raymond'}
 MATT_HELD = "Matt's call, 5 Dec: held for an offensive title, offensive lyrics or both"
 # What the build holds besides, by hand on 5 Dec, by his principles (claude/screening-principles.md in the Project).
 LATER = 'Copyright: a later recording or issue than the Archive\'s date says'
@@ -445,21 +456,13 @@ GRAMOPHONE_HOLDS = {
     '78_if-you-see-sally_ted-lewis-and-his-band-ted-lewis-donaldson-kahn-egan_gbia0047279b': LATER + ' (most likely: the song is of 1927, public domain from 2028; dated 1926)',
     '78_dreaming-the-waltz-away-sonando-durante-todo-el-vals_ray-miller-and-his-orchestra_gbia0067088a': 'Copyright: its label is not legible, so its date cannot be checked (the first catalog left these out too)',
     '78_bake-dat-chicken-pie_arthur-collins-and-byron-g-harlan_gbia0301231a': 'A dialect title (Matt\'s principle: a dialect title is held, as an offensive one is)',
-    '78_id-leave-my-happy-home-for-you_arthur-collins_gbia0362649a': 'For Matt to hear: an 1899 song by a singer of dialect songs, likely one of them',
-    '78_my-hannah-lady_arthur-collins_gbia0362646a': 'For Matt to hear: an 1899 song by a singer of dialect songs, likely one of them',
-    '78_you-told-me-you-had-money-in-the-bank_arthur-collins_gbia0362654a': 'For Matt to hear: a 1900 song by a singer of dialect songs, likely one of them',
-    '78_ive-waited-honey_harry-macdonough_gbia0362647a': 'For Matt to hear: an 1899 song of the kind sung in dialect',
-    '78_honey-boy_gbia0014514a': 'For Matt to hear: a 1907 song about a minstrel singer, maybe in dialect',
-    '78_ole-man-moon_j-w-meyers_gbia0045346a': 'For Matt to hear: a dialect word in the title',
-    '78_it-aint-gonna-rain-no-mo_wendell-hall_gbia0023333b': 'For Matt to hear: a comic song whose verses may be in dialect',
-    '78_it-aint-gonna-rain-no-mo_al-bernard-frank-ferera-wendell-hall-and-fred-forster_gbia0022440a': 'For Matt to hear: the same song, by a singer known for dialect records',
-    '78_in-nineteen-ninety-nine_al-bernard_gbia0087579a': 'For Matt to hear: a singer known for dialect records',
-    '78_down-ole-virginia_honey-duke-grant_gbia0160312b': 'For Matt to hear: a dialect word in the title',
-    '78_a-little-bit-o-honey_evan-williams-w-g-wilson-carrie-jacobs-bond_gbia0017816a': 'For Matt to hear: a lullaby that may be in dialect',
-    '78_go-long-mule_creamer-king-harry-raymond_gbia0000224b': 'For Matt to hear: a comic song that may be in dialect',
-    '78_fourth-of-july-in-jim-town_miller-and-lyles-miller-lyles_gbia0303929a': "For Matt to hear: Miller and Lyles's comedy, of the kind played in dialect",
-    '78_peaches-and-cream_miss-ada-jones-and-mr-len-spencer_gbia0298108b': "For Matt to hear: a sketch with Len Spencer, whose Hello Ma Baby he held",
-    '78_dixieland-memories-no-2_the-orpheus-male-chorus_gbia0023268': 'For Matt to hear: a medley of plantation songs, which are often in dialect',
+    '78_id-leave-my-happy-home-for-you_arthur-collins_gbia0362649a': HEARD_HELD,
+    '78_my-hannah-lady_arthur-collins_gbia0362646a': "Broken at the Archive: mostly silence after the needle's noise at the start (Matt listened, 6 Dec)",
+    '78_you-told-me-you-had-money-in-the-bank_arthur-collins_gbia0362654a': HEARD_HELD,
+    '78_ole-man-moon_j-w-meyers_gbia0045346a': HEARD_HELD,
+    '78_a-little-bit-o-honey_evan-williams-w-g-wilson-carrie-jacobs-bond_gbia0017816a': HEARD_HELD,
+    '78_fourth-of-july-in-jim-town_miller-and-lyles-miller-lyles_gbia0303929a': HEARD_HELD,
+    '78_dixieland-memories-no-2_the-orpheus-male-chorus_gbia0023268': HEARD_HELD,
     '78_william-tell-overture---part-1_soderos-band-g.-rossini_gbia0011522': "A second copy of Sodero's Band's William Tell Overture, which is in",
 }
 SACRED = "Sacred: kept off the year-round catalog (Matt's principle: hymns play in season), for Christmas or the Sunday-morning sacred block on the roadmap"
@@ -579,7 +582,7 @@ def gramophone(screen):
     cand, raw = load('candidates')['gramophone'], load('gramophone')['records']
     held_path = os.path.join(ROOT, 'research', 'gramophone', 'held.json')
     H = json.load(open(held_path, encoding='utf-8'))
-    ids, why = set(H['ids']), H['why']
+    ids, why = set(H['ids']) - set(GRAMOPHONE_CLEARED), H['why']  # a record cleared after a listen leaves the held list
     matt = {i for i, *_ in cand['held'] if i not in GRAMOPHONE_CLEARED}
     for i in matt:
         ids.add(i)
@@ -608,7 +611,7 @@ def gramophone(screen):
             continue
         out = []
         for f, secs, t, pt in lines:
-            title, perf = record_title(t), record_performer(f, x.get('creator') or '')
+            title, perf = record_title(t), GRAMOPHONE_PERFORMER.get(rid) or record_performer(f, x.get('creator') or '')
             if rid not in GRAMOPHONE_CLEARED and screen.flags and (screen.flags.flagged(title) or screen.flags.flagged(re.sub(r'(.)\1+', r'\1', title))):
                 ids.add(rid)
                 why[rid] = 'The word list (spelled with a doubled letter) catches its title'

@@ -388,8 +388,8 @@ def left_off():
     why = list((gh.get('why') or {}).values())
     kind = lambda w: ('copyright' if re.match(r'(?i)copyright|matt\'s call, 3 dec: left out for copyright', w) else  # noqa: E731
                       'parts' if w.startswith('One part of a record') else 'listen' if w.startswith('For Matt to hear') else
-                      'copy' if w.startswith('A second copy') else 'content')
-    k = {x: sum(1 for w in why if kind(w) == x) for x in ('copyright', 'parts', 'listen', 'copy', 'content')}
+                      'copy' if w.startswith('A second copy') else 'broken' if w.startswith('Broken') else 'content')
+    k = {x: sum(1 for w in why if kind(w) == x) for x in ('copyright', 'parts', 'listen', 'copy', 'broken', 'content')}
     # Records kept for their season, by the season the reason names, and whether the holiday programs play them yet.
     hol = {e.split('|')[0] for e in ((catalog('holiday') or {}).get('gramophone') or {}).get('e', [])}
     season = collections.Counter((w.split(':')[0], i.split('/')[0] in hol) for i, w in (gh.get('reserved') or {}).items())
@@ -426,12 +426,14 @@ def left_off():
            li(k['parts'], "parts of records in parts whose other parts aren't in the same upload: none of a record plays without the rest.",
               "part of a record in parts whose other parts aren't in the same upload: none of it plays without the rest."),
            li(k['copy'], 'second copies of records that play.', 'second copy of a record that plays.'),
+           li(k['broken'], "records whose file at the Archive is broken: mostly silence.", "record whose file at the Archive is broken: mostly silence."),
            li(sacred, 'hymns and other sacred records, kept off the everyday schedule for a program of sacred music.',
               'hymn or other sacred record, kept off the everyday schedule for a program of sacred music.'),
            li(len(other), 'records kept for programs in their own seasons: ' + ' and '.join(f"{'an' if w[0] in 'AEIOU' else 'a'} {w} record" for w in other) + '.',
               f"{'an' if other[0][0] in 'AEIOU' else 'a'} {other[0]} record, kept for a program in its season." if other else ''),
            '</ul>',
-           also(li(len(gh.get('cleared') or {}), 'records the word list flagged, cleared after a listen.', 'record the word list flagged, cleared after a listen.'),
+           also(li(len(gh.get('cleared') or {}), 'records cleared after a listen, which the word list, or a likely dialect lyric, had held.',
+                   'record cleared after a listen, which the word list, or a likely dialect lyric, had held.'),
                 li(xmas, "Christmas records that play only in the Christmas and New Year's programs, from 14 December to New Year's Day.",
                    "Christmas record that plays only in the Christmas and New Year's programs, from 14 December to New Year's Day.")),
            '<h2>6925</h2>',
