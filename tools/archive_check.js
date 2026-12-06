@@ -165,7 +165,38 @@ async function checkAll(files, opts = {}) {
   const late = ids.slice(next);
   for (const id of late) items.push({ id, restricted: false, results: byItem.get(id).map((x) => ({ key: x.key, status: 'unchecked', note: 'out of time' })) });
   const s = summarize(files, items, o.approvals || {});
-  return Object.assign(s, { late: late.reduce((n, id) => n + byItem.get(id).length, 0), requests: o.requests, minutes: (o.now() - t0) / 60000, budget: o.budget });
+  return Object.assign(s, { items, late: late.reduce((n, id) => n + byItem.get(id).length, 0), requests: o.requests, minutes: (o.now() - t0) / 60000, budget: o.budget });
+}
+
+// The check split across machines (audit P3; Matt's call of 6 Dec 2026, when 10,286 files outran one machine's 50
+// minutes by 737): part i of n takes its share of the Archive items, the biggest first, each to the part with the
+// fewest requests so far (an item's files and its metadata), so the parts take about as long, and every machine works
+// out the same split from the same catalog. Each part keeps the check's own pace, so n parts ask the Archive n times as
+// fast between them, and all wait when it says it's busy.
+function partOf(files, n) {
+  const by = new Map();
+  for (const x of files) by.set(x.id, (by.get(x.id) || 0) + 1);
+  const ids = [...by.keys()].sort((p, q) => by.get(q) - by.get(p) || (p < q ? -1 : p > q ? 1 : 0)), load = Array(n).fill(0), part = new Map();
+  for (const id of ids) {
+    let i = 0;
+    for (let j = 1; j < n; j++) if (load[j] < load[i]) i = j;
+    part.set(id, i);
+    load[i] += by.get(id) + 1;
+  }
+  return part;
+}
+// The parts' items as one check's: what each part found (its items, as checkAll returned them), and for a part that
+// didn't finish (null), each of its files couldn't be checked.
+function joinParts(files, parts, approvals = {}) {
+  const part = partOf(files, parts.length), items = [];
+  let late = 0, requests = 0, minutes = 0, budget = 0;
+  parts.forEach((p, i) => {
+    if (p) { items.push(...p.items); late += p.late; requests += p.requests; minutes = Math.max(minutes, p.minutes); budget = p.budget; return; }
+    const mine = new Map();
+    for (const x of files) if (part.get(x.id) === i) { if (!mine.has(x.id)) mine.set(x.id, []); mine.get(x.id).push(x); }
+    for (const [id, fs] of mine) items.push({ id, restricted: false, results: fs.map((x) => ({ key: x.key, status: 'unchecked', note: `part ${i + 1} of ${parts.length} didn't finish` })) });
+  });
+  return Object.assign(summarize(files, items, approvals), { items, late, requests, minutes, budget, parts: parts.length });
 }
 
 const PROBLEM = new Set(['gone', 'missing', 'refused', 'failed', 'length', 'changed']);
@@ -237,7 +268,7 @@ function report(s, when = new Date(), run = '') {
 }
 
 function args(argv) {
-  const a = { items: '', limit: 0, concurrency: 6, delay: 250, budget: 50 };
+  const a = { items: '', limit: 0, concurrency: 6, delay: 250, budget: 50, part: '', join: 0 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i].replace(/^--/, ''), v = argv[i + 1];
     if (k in a) { a[k] = typeof a[k] === 'number' ? +v : String(v || ''); i++; }
@@ -254,21 +285,41 @@ async function main() {
   if (!files.length) throw new Error('nothing to check');
   let approvals = {};
   try { approvals = JSON.parse(fs.readFileSync(path.join(ROOT, APPROVALS), 'utf8')); } catch (e) {}
-  const t0 = Date.now();
-  console.log(`Checking ${files.length} files in ${new Set(files.map((x) => x.id)).size} Archive items…`);
-  const s = await checkAll(files, { concurrency: a.concurrency, delay: a.delay, budget: a.budget, approvals, measured: loadMeasured(), progress: (n, of) => { if (n % 20 === 0 || n === of) console.log(`  ${n}/${of} items`); } });
+  const t0 = Date.now(), opts = { concurrency: a.concurrency, delay: a.delay, budget: a.budget, approvals, measured: loadMeasured(), progress: (n, of) => { if (n % 20 === 0 || n === of) console.log(`  ${n}/${of} items`); } };
+  fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
+  // --part i/n: this machine's share, written for the join (dist/archive-check-part-i.json) and nothing else.
+  if (a.part) {
+    const [i, n] = a.part.split('/').map(Number);
+    if (!(n > 1 && i >= 0 && i < n)) throw new Error(`--part wants i/n, as 0/2: ${a.part}`);
+    const part = partOf(files, n), mine = files.filter((x) => part.get(x.id) === i);
+    console.log(`Part ${i + 1} of ${n}: checking ${mine.length} of ${files.length} files, in ${new Set(mine.map((x) => x.id)).size} Archive items…`);
+    const p = await checkAll(mine, opts);
+    fs.writeFileSync(path.join(ROOT, `dist/archive-check-part-${i}.json`), JSON.stringify({ part: i, of: n, items: p.items, late: p.late, requests: p.requests, minutes: p.minutes, budget: p.budget }));
+    console.log(`Part ${i + 1} of ${n} done in ${Math.round((Date.now() - t0) / 1000)} s, ${p.requests} requests: ${p.ok} ok, ${p.unchecked} unchecked${p.late ? ` (${p.late} out of time)` : ''}.`);
+    return;
+  }
+  // --join n: the parts' findings as one check's, a part whose file isn't there as couldn't check.
+  let s;
+  if (a.join) {
+    const parts = Array.from({ length: a.join }, (_, i) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, `dist/archive-check-part-${i}.json`), 'utf8')); } catch (e) { console.log(`part ${i + 1} of ${a.join}: no results (${e.code || e.message})`); return null; } });
+    console.log(`Joining ${parts.filter(Boolean).length} of ${a.join} parts: ${files.length} files in ${new Set(files.map((x) => x.id)).size} Archive items`);
+    s = joinParts(files, parts, approvals);
+  } else {
+    console.log(`Checking ${files.length} files in ${new Set(files.map((x) => x.id)).size} Archive items…`);
+    s = await checkAll(files, opts);
+  }
   const env = process.env, run = env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : '';
   const md = report(s, new Date(), run);
-  fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'dist/archive-check.md'), md + '\n');
-  fs.writeFileSync(path.join(ROOT, 'dist/archive-check.json'), JSON.stringify({ ...s, results: s.results.map((r) => ({ status: r.status, note: r.note, id: r.file.id, f: r.file.f, stations: [...r.file.stations], catalog: r.file.catalog, ...(r.sha1 ? { sha1: r.sha1, size: r.size } : {}) })), streamOnly: s.streamOnly.map((x) => ({ id: x.id, approved: x.approved, files: x.files.length })), pending: s.pending.map((x) => x.id) }, null, 1));
+  const found = Object.fromEntries(Object.entries(s).filter(([k]) => k !== 'items')); // the raw items stay out: the results carry what they found
+  fs.writeFileSync(path.join(ROOT, 'dist/archive-check.json'), JSON.stringify({ ...found, results: s.results.map((r) => ({ status: r.status, note: r.note, id: r.file.id, f: r.file.f, stations: [...r.file.stations], catalog: r.file.catalog, ...(r.sha1 ? { sha1: r.sha1, size: r.size } : {}) })), streamOnly: s.streamOnly.map((x) => ({ id: x.id, approved: x.approved, files: x.files.length })), pending: s.pending.map((x) => x.id) }, null, 1));
   for (const r of s.results) if (r.status !== 'ok') console.log(`  ${r.status.padEnd(9)} ${r.file.id}/${r.file.f}: ${r.note}`);
-  console.log(`Done in ${Math.round((Date.now() - t0) / 1000)} s, ${s.requests} requests: ${s.ok} ok, ${s.broken} broken, ${s.lengthChanged} length changed, ${s.contentChanged} changed since measured, ${s.pending.length} stream-only to review, ${s.unchecked} unchecked${s.late ? ` (${s.late} out of time)` : ''}.`);
+  console.log(`Done in ${a.join ? `${Math.round(s.minutes * 60)} s on the slowest of ${a.join} machines` : `${Math.round((Date.now() - t0) / 1000)} s`}, ${s.requests} requests: ${s.ok} ok, ${s.broken} broken, ${s.lengthChanged} length changed, ${s.contentChanged} changed since measured, ${s.pending.length} stream-only to review, ${s.unchecked} unchecked${s.late ? ` (${s.late} out of time)` : ''}.`);
   const title = s.problems ? `Archive check: ${plural(s.problems, 'thing', 'things')} to look at` : 'Archive check: all clear';
   if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `problems=${s.problems}\nhash=${s.hash}\nfiles=${s.files.toLocaleString('en-US')}\ntitle=${title}\n`);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, md + '\n');
-  if (s.unchecked > s.files * UNHEALTHY) { console.error(`${s.unchecked} of ${s.files} files couldn't be checked; ${s.late > s.files * UNHEALTHY / 2 ? `${s.late} for want of time: split the check across machines (audit P3)` : 'the Archive may be down'}. Not reporting.`); process.exitCode = 2; }
+  if (s.unchecked > s.files * UNHEALTHY) { console.error(`${s.unchecked} of ${s.files} files couldn't be checked; ${s.late > s.files * UNHEALTHY / 2 ? `${s.late} for want of time: give the check another part (archive-check.yml, check-part; audit P3)` : 'the Archive may be down'}. Not reporting.`); process.exitCode = 2; }
 }
 
-module.exports = { seconds, lengthOff, loadCatalog, loadMeasured, checkItem, checkAll, summarize, report, holdLimit, UA };
+module.exports = { seconds, lengthOff, loadCatalog, loadMeasured, checkItem, checkAll, summarize, report, holdLimit, partOf, joinParts, UA };
 if (require.main === module) main().catch((e) => { console.error(e); process.exitCode = 1; });

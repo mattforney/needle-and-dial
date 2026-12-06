@@ -60,9 +60,42 @@ jobs:
           echo "todo=$todo" >> "$GITHUB_OUTPUT"
           echo "This run: $todo"
 
-  check:
+  # The check itself, split across two machines (audit P3; Matt's call of 6 Dec 2026, when 10,286 files outran one
+  # machine's 50 minutes by 737): each takes about half the Archive items (tools/archive_check.js, partOf) at the
+  # check's own pace, and check joins what they found. More files: another part, here and in check's --join.
+  check-part:
     needs: plan
     if: needs.plan.outputs.todo == 'all'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Build the catalog
+        run: python3 tools/build.py
+      - name: Check this part's Archive files
+        env:
+          ITEMS: ${{ inputs.items }}
+          PART: ${{ matrix.part }}
+        run: node tools/archive_check.js --items "$ITEMS" --part "$PART/2"
+      - name: Hand this part's findings to the check
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archive-check-part-${{ matrix.part }}
+          path: dist/archive-check-part-${{ matrix.part }}.json
+          retention-days: 1
+
+  check:
+    needs: [plan, check-part]
+    if: always() && needs.plan.outputs.todo == 'all'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     outputs:
@@ -81,11 +114,18 @@ jobs:
           node-version: 24
       - name: Build the catalog
         run: python3 tools/build.py
-      - name: Check every Archive file
+      - name: Fetch the parts' findings
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true # a part that didn't finish: the join lists its files as couldn't check
+        with:
+          pattern: archive-check-part-*
+          merge-multiple: true
+          path: dist
+      - name: Check every Archive file, the two parts joined
         id: check
         env:
           ITEMS: ${{ inputs.items }}
-        run: node tools/archive_check.js --items "$ITEMS"
+        run: node tools/archive_check.js --items "$ITEMS" --join 2
       # New catalog files, files whose length changed, and any on the list that failed last time get measured, one at
       # a time; the levels table is rebuilt from the measurements, and the snapshot below carries it.
       - name: Measure new and changed files, and rebuild the levels
