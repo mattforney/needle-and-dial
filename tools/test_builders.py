@@ -3,8 +3,8 @@
 1. Each catalog builder, run in a scratch folder from its committed inputs, makes its committed output again, byte for
    byte: 6925's library, the Jukebox's, Mission Control's catalog, the Christmas picks and the library build's (Matt's
    picks of 5 Dec: the Christmas programming's additions and the programming made again with them; the Gramophone's,
-   Free Form's, the Taper's Section's and Nocturne's additions; the old-time radio stations' and Story Hour's whole
-   libraries). A change to a builder's
+   Free Form's, the Taper's Section's and Nocturne's additions, the last two stations' second round among them; the
+   old-time radio stations' and Story Hour's whole libraries). A change to a builder's
    parsing or rules then shows in this test until its catalog is built again and committed, so every change to what
    airs is a change someone reviews. The builders screened with a private list run without it (--no-screen), from
    the holds they recorded (held.json), as CI has no list.
@@ -58,12 +58,14 @@ BUILDS = [
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/holiday.json',
       *[f'catalog/{k}.json' for k in ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')]],
      ['research/christmas/added.json', 'catalog/holiday.json']),
-    # Matt's music picks of 5 Dec: the Gramophone's records (and its holds), Free Form's albums, the Taper's Section's
-    # concerts and Nocturne's Chopin, each added to its catalog as it stands.
+    # Matt's music picks of 5 Dec: the Gramophone's records (and its holds), Free Form's albums (both rounds), the Taper's
+    # Section's concerts and Nocturne's Chopin and second-round works, each added to its catalog as it stands, and
+    # Nocturne's works of the season in the Christmas programming.
     ('research/library/build.py', ['gramophone', 'freeform', 'tapers', 'nocturne', '--no-screen'],
-     ['research/library', 'research/christmas', 'research/gramophone', 'research/archive.py', 'tools/screen.py',
+     ['research/library', 'research/christmas', 'research/gramophone', 'research/archive.py', 'tools/screen.py', 'catalog/holiday.json',
       *[f'catalog/{k}.json' for k in ('gramophone', 'freeform', 'tapers', 'nocturne', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh')]],
-     ['catalog/gramophone.json', 'research/gramophone/held.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json']),
+     ['catalog/gramophone.json', 'research/gramophone/held.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json',
+      'catalog/holiday.json']),
     # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
     ('research/library/build.py', ['otr'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json', *[f'catalog/{k}.json' for k in OTR]],

@@ -202,11 +202,21 @@ function annSoft(a, n) {
 // and too short for the station's shortest filler (`least`) can't be filled, so skip a break that
 // would leave one before it, or a program end that would leave one before the top of the hour.
 // wins: a station's block hours (blockWindows), which nothing else may start in or run into.
+// Whether a program whose break is at B would have its first legal ID before its first item: that item runs through
+// the next top of the hour, nearer its start than its end, so the ID's natural break is the program's start, a second
+// break after the station break. In a week without the soft legal ID such a program waits for a later mark instead
+// (6 Dec 2026: Nocturne's second round brought works whose first movement outlasts a quarter hour, Mahler's Ninth's
+// 27 minutes; the soft legal ID reads over them, from the week of 7 Dec).
+function idFirst(B, items, pb = ID) {
+  const t = B + pb - (items[0].lead || 0), top = (Math.floor(t / HOUR) + 1) * HOUR, end = t + items[0].d;
+  return end > top && top - t <= end - top;
+}
 function startFor(S, b, t, least, pb = ID, soft = false, wins = null) {
   const bad = (g) => g > 60 && g < least, first = Math.ceil(t / 300) * 300;
   for (let B = first; B < first + 12 * HOUR; B += 300) {
     if (!canStart(S, b.d, B, pb) || bad(B - t)) continue;
     if (S.free) return B; // no top of the hour to reach
+    if (!soft && idFirst(B, b.pg.items, pb)) continue;
     const E = endOf(B, b.pg.items, pb, soft);
     if (wins && wins.some(([a, e]) => B < e && E > a)) continue;
     if (!bad(Math.ceil(E / HOUR) * HOUR - E)) return B;
@@ -259,7 +269,9 @@ function parseCatalog(C) {
   P.poems = C.storytime.p.flatMap(s => s.e.map(e => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a }; }));
   P.shows = C.tapers.s.map(s => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length }; }) }));
   P.vault = P.shows.flatMap(s => s.items.filter(t => t.d >= 150 && t.d <= 660 && !NO_FILL.test(t.t)).map(t => Object.assign({}, t, { k: 'music', vault: true })));
-  P.works = C.nocturne.w.map(w => ({ meta: { w: w.n, a: w.c, p: w.p }, items: w.t.map((e, i) => { const [f, d, mv] = sp(e); return { k: 'prog', id: C.nocturne.i, f, d: +d, t: mv, w: w.n, a: w.c, x: w.p, n: i + 1, of: w.t.length }; }) }));
+  // Nocturne's works, each from the catalog's upload (i) or, since its second round (5 Dec 2026), its own (w.i).
+  const workOf = (w, hk) => ({ meta: { w: w.n, a: w.c, p: w.p }, items: w.t.map((e, i) => { const [f, d, mv] = sp(e); return Object.assign({ k: 'prog', id: w.i || C.nocturne.i, f, d: +d, t: mv, w: w.n, a: w.c, x: w.p, n: i + 1, of: w.t.length }, hk ? { hk } : {}); }) });
+  P.works = C.nocturne.w.map((w) => workOf(w));
   P.chopin = C.nocturne.f.map(e => { const [f, d, t, p] = sp(e); return { k: 'music', id: C.nocturne.fi, f, d: +d, t, a: 'Frédéric Chopin', x: p || 'Musopen' }; });
   P.free = C.freeform.s.flatMap(al => al.t.map(e => { const [f, d, t, ta] = sp(e); return { k: 'music', id: al.i, f, d: +d, t, a: ta || al.a, al: al.al, l: al.l }; }));
   // The Jukebox: the week's records from the Library of Congress's National Jukebox. It plays a year a week, so a
@@ -299,6 +311,9 @@ function parseCatalog(C) {
     }
     if (Hc.gramophone) P.hol_g78 = Hc.gramophone.e.map((e) => { const [id, f, d, y, t, a] = sp(e); return { k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record', hk: 'xm' }; });
     if (Hc.jukebox) P.hol_juke = jukeItems(Hc.jukebox.e).map((x) => Object.assign(x, { hk: 'xm' }));
+    // Nocturne's works of the season (Matt's call of 5 Dec 2026), each a program of its movements: holTargets plays a
+    // work whole, as the regular rotation does.
+    if (Hc.nocturne && C.nocturne) P.hol_nocturne = Hc.nocturne.w.map((w) => Object.assign(workOf(w, 'xm'), { hk: 'xm', d: w.t.reduce((a, e) => a + +sp(e)[1], 0) }));
     if (Hc.tapers) P.hol_shows = Hc.tapers.s.map((s) => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, nye: s.nye, hk: 'ny', items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length, hk: 'ny' }; }) }));
     Object.defineProperty(P, 'holWin', { value: { from: Hc.from, to: Hc.to }, enumerable: false }); // out of the way of what walks the lists
   }
@@ -432,7 +447,10 @@ function holTargets(S, week, P) {
     let n = day.n ? Math.min(day.n * (music ? 4 : 1), Math.max(1, Math.floor(list.length / 3))) : list.length, fit = 0;
     for (let i = 0, s = 0; i < list.length && (s += list[i].d + extra) <= span; i++) fit = i + 1;
     n = Math.min(n, Math.max(1, fit));
-    for (let i = 0; i < n && i < list.length; i++) out.push({ at: D + day.h0 * HOUR + Math.floor((i * span) / n), item: list[i], end });
+    for (let i = 0; i < n && i < list.length; i++) {
+      const at = D + day.h0 * HOUR + Math.floor((i * span) / n), x = list[i];
+      out.push(x.items ? { at, pg: { meta: x.meta, items: x.items }, end } : { at, item: x, end }); // a work: its movements, one program
+    }
   }
   return out.sort((a, b) => a.at - b.at);
 }

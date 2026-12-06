@@ -2006,5 +2006,144 @@
    "loc-jukebox-63853-santa-claus-tells-of-mother-goose-land|jukebox-63853_santa-claus-tells-of-mother-goose-land.mp3|202|1922|Santa Claus tells of Mother Goose Land|Gilbert Girard",
    "loc-jukebox-66731-blest-christmas-morn|jukebox-66731_blest-christmas-morn.mp3|152|1923|Blest Christmas morn|Trinity Mixed Quartet"
   ]
+ },
+ "nocturne": {
+  "w": [
+   {
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Orgelbüchlein: the Advent chorales, BWV 599–602",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0599.mp3|80|Nun komm, der Heiden Heiland, BWV 599",
+     "BWV0600.mp3|70|Gott, durch deine Güte, BWV 600",
+     "BWV0601.mp3|79|Herr Christ, der ein'ge Gottes-Sohn, BWV 601",
+     "BWV0602.mp3|45|Lob sei dem allmächtigen Gott, BWV 602"
+    ]
+   },
+   {
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Orgelbüchlein: the Christmas chorales, BWV 603–612",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0603.mp3|89|Puer natus in Bethlehem, BWV 603",
+     "BWV0604.mp3|80|Gelobet seist du, Jesu Christ, BWV 604",
+     "BWV0605.mp3|105|Der Tag, der ist so freudenreich, BWV 605",
+     "BWV0606.mp3|38|Vom Himmel hoch, da komm ich her, BWV 606",
+     "BWV0607.mp3|66|Vom Himmel kam der Engel Schar, BWV 607",
+     "BWV0608.mp3|81|In dulci jubilo, BWV 608",
+     "BWV0609.mp3|45|Lobt Gott, ihr Christen, allzugleich, BWV 609",
+     "BWV0610.mp3|146|Jesu, meine Freude, BWV 610",
+     "BWV0611.mp3|131|Christum wir sollen loben schon, BWV 611",
+     "BWV0612.mp3|98|Wir Christenleut', BWV 612"
+    ]
+   },
+   {
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Orgelbüchlein: the New Year chorales, BWV 613–615",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0613.mp3|62|Helft mir Gottes Güte preisen, BWV 613",
+     "BWV0614.mp3|132|Das alte Jahr vergangen ist, BWV 614",
+     "BWV0615.mp3|157|In dir ist Freude, BWV 615"
+    ]
+   },
+   {
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Leipzig Chorales: Nun komm, der Heiden Heiland, BWV 659–661",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0659.mp3|255|Nun komm, der Heiden Heiland, BWV 659",
+     "BWV0660.mp3|143|Trio super Nun komm, der Heiden Heiland, BWV 660",
+     "BWV0661.mp3|162|Nun komm, der Heiden Heiland, in organo pleno, BWV 661"
+    ]
+   },
+   {
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Kirnberger Chorales: the Advent and Christmas fughettas, BWV 696–704",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0696.mp3|82|Christum wir sollen loben schon, BWV 696",
+     "BWV0697.mp3|48|Gelobet seist du, Jesu Christ, BWV 697",
+     "BWV0698.mp3|66|Herr Christ, der einig Gottes Sohn, BWV 698",
+     "BWV0699.mp3|63|Nun komm, der Heiden Heiland, BWV 699",
+     "BWV0700.mp3|157|Vom Himmel hoch, da komm ich her, BWV 700",
+     "BWV0701.mp3|88|Vom Himmel hoch, da komm ich her, BWV 701",
+     "BWV0702.mp3|89|Das Jesulein soll doch mein Trost, BWV 702",
+     "BWV0703.mp3|57|Gottes Sohn ist kommen, BWV 703",
+     "BWV0704.mp3|64|Lob sei dem allmächtigen Gott, BWV 704"
+    ]
+   },
+   {
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Chorales for Christmas, BWV 719–738",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0719.mp3|105|Der Tag, der ist so freudenreich, BWV 719",
+     "BWV0722.mp3|77|Gelobet seist du, Jesu Christ, BWV 722",
+     "BWV0724.mp3|78|Gott, durch deine Güte, BWV 724",
+     "BWV0729.mp3|146|In dulci jubilo, BWV 729",
+     "BWV0732.mp3|76|Lobt Gott, ihr Christen, allzugleich, BWV 732",
+     "BWV0738.mp3|62|Vom Himmel hoch, da komm ich her, BWV 738"
+    ]
+   },
+   {
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Canonic Variations on \"Vom Himmel hoch, da komm ich her\", BWV 769a",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0769ai.mp3|82|Variation 1",
+     "BWV0769aii.mp3|75|Variation 2",
+     "BWV0769aiii.mp3|150|Variation 3",
+     "BWV0769aiv.mp3|238|Variation 4",
+     "BWV0769av.mp3|169|Variation 5"
+    ]
+   },
+   {
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Neumeister Chorales: Christmas and the New Year, BWV 1090–1092",
+    "p": "James Kibbie",
+    "t": [
+     "BWV1090.mp3|108|Wir Christenleut', BWV 1090",
+     "BWV1091.mp3|150|Das alte Jahr vergangen ist, BWV 1091",
+     "BWV1092.mp3|133|Herr Gott, nun schleuß den Himmel auf, BWV 1092"
+    ]
+   },
+   {
+    "i": "rco20101205",
+    "c": "Johann Sebastian Bach",
+    "n": "Magnificat in D major, BWV 243",
+    "p": "Rockefeller Chapel Choir and Orchestra",
+    "t": [
+     "rco20101205-001-bach-magnificat-I-chorus-magnificat.mp3|203|I. Chorus: \"Magnificat\"",
+     "rco20101205-002-bach-magnificat-II-aria-et-exsultavit-spiritus-meus.mp3|144|II. Aria: \"Et exsultavit spiritus meus",
+     "rco20101205-003-bach-magnificat-III-aria-quia-respexit-humilitatem--IV-chorus-omnes-generationes.mp3|205|III. Aria: \"Quia respexit humilitatem\" -- IV. Chorus: \"Omnes generationes\"",
+     "rco20101205-004-bach-magnificat-V-aria-quia-fecit-mihi-magna.mp3|131|V. Aria: \"Quia fecit mihi magna\"",
+     "rco20101205-005-bach-magnificat-VI-aria-et-misericordia.mp3|216|VI. Duet: \"Et misericordia\"",
+     "rco20101205-006-bach-magnificat-VII-chorus-fecit-potentiam.mp3|121|VII. Chorus: \"Fecit potentiam\"",
+     "rco20101205-007-bach-magnificat-VIII-aria-deposuit-potentes.mp3|139|VIII. Aria: \"Deposuit potentes\"",
+     "rco20101205-008-bach-magnificat-IX-aria-esurientes-implevit-bonis.mp3|188|IX. Aria: \"Esurientes implevit bonis\"",
+     "rco20101205-009-bach-magnificat-X-trio-suscepit-israel.mp3|109|X. Trio: \"Suscepit Israe\"",
+     "rco20101205-010-bach-magnificat-XI-chorus-sicut-locutus-est.mp3|92|XI. Chorus: \"Sicut locutus est\"",
+     "rco20101205-011-bach-magnificat-XII-chorus-gloria-patri.mp3|137|XII. Chorus: \"Gloria Patri\""
+    ]
+   },
+   {
+    "i": "Handel_Celebration_FirstPresbyterianChurchBryanTexas",
+    "c": "Lowell Mason, after Handel",
+    "n": "Joy to the World",
+    "p": "First Presbyterian Church, Bryan, Texas",
+    "t": [
+     "11_Hymn-Joy_to_the_World.mp3|145|Joy to the World"
+    ]
+   }
+  ]
  }
 }
