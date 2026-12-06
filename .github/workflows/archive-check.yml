@@ -7,12 +7,15 @@ name: Weekly Archive check
 # report, commits, starts CI, waits for it and reads the live page to see that next week is on it.
 
 on:
+  # Started by hand on Saturday mornings at 7:43 AM Central, by a weekly task of Matt's (his call of 6 Dec 2026): GitHub
+  # starts this repository's timed runs hours late or not at all (7½ to 17 hours late, every one from 29 Nov to 6 Dec,
+  # and Sunday 6 Dec's not at all), while one started by hand starts at once. The timed runs are backstops, for a
+  # Saturday the task doesn't run: each does only what is still undone, so nothing once next week is drafted and on
+  # the site, and the earliest still lands before Monday when GitHub is 17 hours late.
   schedule:
-    - cron: '17 14 * * 0' # Sundays 14:17 UTC (8:17 AM Central), the day before each new schedule week
-    # Backstops, for a run GitHub delays or drops (it has started this one 7½ hours late). Each does only what is
-    # still undone: nothing once next week is drafted and on the site.
-    - cron: '47 19 * * 0' # Sundays 19:47 UTC (1:47 PM Central)
-    - cron: '17 1 * * 1'  # Mondays 01:17 UTC (Sunday 7:17 PM Central)
+    - cron: '17 14 * * 6' # Saturdays 14:17 UTC (8:17 AM Central)
+    - cron: '47 1 * * 0'  # Sundays 01:47 UTC (Saturday 7:47 PM Central)
+    - cron: '17 14 * * 0' # Sundays 14:17 UTC (8:17 AM Central)
   workflow_dispatch:
     inputs:
       items:
@@ -32,8 +35,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Everything, for Sunday's first run and one started by hand. A backstop runs the whole check only if next week
-  # has no snapshot on main, only the republishing if the live page lacks one main has, and nothing otherwise.
+  # Everything, for a run started by hand (Saturday's, by the weekly task). A timed run, a backstop, runs the whole
+  # check only if next week has no snapshot on main, only the republishing if the live page lacks one main has, and
+  # nothing otherwise, so one GitHub starts hours late can't draft next week again after it was looked over.
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -47,9 +51,8 @@ jobs:
         id: plan
         env:
           EVENT: ${{ github.event_name }}
-          CRON: ${{ github.event.schedule }}
         run: |
-          if [ "$EVENT" != schedule ] || [ "$CRON" = '17 14 * * 0' ]; then todo=all
+          if [ "$EVENT" != schedule ]; then todo=all
           else
             status=$(python3 tools/site_check.py --report dist/site-check.md > /dev/null; grep -o 'site-check:[a-z]*' dist/site-check.md | cut -d: -f2)
             case "$status" in ok) todo=none ;; undrafted) todo=all ;; *) todo=publish ;; esac
@@ -57,9 +60,42 @@ jobs:
           echo "todo=$todo" >> "$GITHUB_OUTPUT"
           echo "This run: $todo"
 
-  check:
+  # The check itself, split across two machines (audit P3; Matt's call of 6 Dec 2026, when 10,286 files outran one
+  # machine's 50 minutes by 737): each takes about half the Archive items (tools/archive_check.js, partOf) at the
+  # check's own pace, and check joins what they found. More files: another part, here and in check's --join.
+  check-part:
     needs: plan
     if: needs.plan.outputs.todo == 'all'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Build the catalog
+        run: python3 tools/build.py
+      - name: Check this part's Archive files
+        env:
+          ITEMS: ${{ inputs.items }}
+          PART: ${{ matrix.part }}
+        run: node tools/archive_check.js --items "$ITEMS" --part "$PART/2"
+      - name: Hand this part's findings to the check
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archive-check-part-${{ matrix.part }}
+          path: dist/archive-check-part-${{ matrix.part }}.json
+          retention-days: 1
+
+  check:
+    needs: [plan, check-part]
+    if: always() && needs.plan.outputs.todo == 'all'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     outputs:
@@ -73,16 +109,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - name: Build the catalog
         run: python3 tools/build.py
-      - name: Check every Archive file
+      - name: Fetch the parts' findings
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true # a part that didn't finish: the join lists its files as couldn't check
+        with:
+          pattern: archive-check-part-*
+          merge-multiple: true
+          path: dist
+      - name: Check every Archive file, the two parts joined
         id: check
         env:
           ITEMS: ${{ inputs.items }}
-        run: node tools/archive_check.js --items "$ITEMS"
+        run: node tools/archive_check.js --items "$ITEMS" --join 2
       # New catalog files, files whose length changed, and any on the list that failed last time get measured, one at
       # a time; the levels table is rebuilt from the measurements, and the snapshot below carries it.
       - name: Measure new and changed files, and rebuild the levels
@@ -173,7 +216,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A snapshots catalog/measurements.json catalog/levels.json catalog/rights.json
           git commit -m "$([ -n "$snap" ] && echo "Snapshot for the week of $week" || echo "Levels and licenses for new and changed catalog files")"
-          # To the branch this run is on: main, on Sundays.
+          # To the branch this run is on: main, at the weekend.
           git pull --rebase -q origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
           if [ -n "$snap" ]; then echo "snapshot=new" >> "$GITHUB_OUTPUT"; fi

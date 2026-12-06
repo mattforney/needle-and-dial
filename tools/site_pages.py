@@ -20,7 +20,7 @@ import html
 import json
 import re
 
-from ndlib import ROOT, SITE, TABLE, head_catalog, now, week_date, week_index
+from ndlib import ROOT, SITE, TABLE, head_catalog, jukebox_christmas, now, week_date, week_index
 
 esc = html.escape
 BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
@@ -155,7 +155,7 @@ def about(pd, last):
 {chr(10).join(rows)}
 </tbody></table>
 <h2>One schedule for everyone</h2>
-<p>Every station runs on a fixed weekly schedule that each listener's browser works out from the same starting moment, so everyone tuned to a station hears the same program at the same second. Dramas start on the hour or the half hour, and station IDs, vintage commercials and short pieces fill the gaps between programs, with each station's legal ID near the top of every hour. A week's schedule is drawn up the Sunday before it starts, from what the Archive holds that day, and the Radio Log under the radio prints it.</p>
+<p>Every station runs on a fixed weekly schedule that each listener's browser works out from the same starting moment, so everyone tuned to a station hears the same program at the same second. Dramas start on the hour or the half hour, and station IDs, vintage commercials and short pieces fill the gaps between programs, with each station's legal ID near the top of every hour. A week's schedule is drawn up the Saturday before it starts, from what the Archive holds that day, and the Radio Log under the radio prints it.</p>
 <h2>Where the sound comes from</h2>
 <p>Every program and every record streams from its page on the Internet Archive, and the radio's card links each one to its page: the site itself serves only the stations' announcements and jingles. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
 <h2>What plays</h2>
@@ -380,6 +380,16 @@ def also(*lines):
     return '<p>Among the ones that play:</p><ul class="plain">' + ''.join(lines) + '</ul>' if lines else ''
 
 
+def jukebox_xmas():
+    """The line under the Jukebox's list: its Christmas sides, which play, but only on Christmas Eve and Day."""
+    lib = read('catalog', 'jukebox.json')
+    n = sum(1 for e in lib.get('e', []) if jukebox_christmas(e.split('|')[4]))
+    if not n:
+        return ''
+    return (f"<p>Its {n:,} Christmas sides play only on Christmas Eve and Christmas Day.</p>" if n > 1 else
+            "<p>Its one Christmas side plays only on Christmas Eve and Christmas Day.</p>")
+
+
 def left_off():
     jl, jh = read('research', 'jukebox', 'left-out.json'), read('research', 'jukebox', 'held.json')
     jb = jl.get('left out', {})
@@ -414,6 +424,7 @@ def left_off():
            li(jb.get('no sound', 0) + jb.get('length', 0) + jb.get('no file', 0), 'files that are silent, missing, or too short or long to be a whole side.',
               'file that is silent, missing, or too short or long to be a whole side.'),
            '</ul>',
+           jukebox_xmas(),
            also(li(len(jh.get('cleared') or {}), 'sides the word list or the genre would have held, cleared after a listen.',
                    'side the word list or the genre would have held, cleared after a listen.')),
            '<h2>The Gramophone</h2>',

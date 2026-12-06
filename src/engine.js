@@ -271,6 +271,10 @@ function parseCatalog(C) {
       if (!open.whole || open.items.length === open.whole) open = null;
     }
   }
+  // Story Hour's genre hours and author hour (tools/blocks.py story_nights, from the week of 4 Jan 2027), as the old-time
+  // radio stations' nights come: each window's stories in order, a story read in parts as its parts, each on the mark
+  // the schedule gives its break (fx: nightTargets plays it there; the rotation fills the air between).
+  P.night_storytime = (C.storytime.n || []).map((nt) => ({ a: nt.a, e: nt.e, x: nt.x, items: nt.p.map((q) => { const [f, d, t, a] = sp(q.e); return { k: 'prog', id: q.i, f, d: +d, t, a: a || q.n || '', x: 'LibriVox', gr: 1, fx: q.s }; }) }));
   P.poems = C.storytime.p.flatMap(s => s.e.map(e => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a }; }));
   P.shows = C.tapers.s.map(s => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length }; }) }));
   P.vault = P.shows.flatMap(s => s.items.filter(t => t.d >= 150 && t.d <= 660 && !NO_FILL.test(t.t)).map(t => Object.assign({}, t, { k: 'music', vault: true })));
@@ -391,7 +395,9 @@ function nightTargets(S, week, P) {
   const nights = P['night_' + S.key];
   if (!nights || !nights.length) return [];
   const out = [], PB = P.brk || ID, wins = blockWindows(S, week, P);
-  const least = Math.min(...S.fill.map(([name]) => { const a = (P[name] || []).map((x) => x.d).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 5)] : Infinity; }));
+  // What fills a gap: the station's fill, or Story Hour's poems.
+  const pools = S.fill ? S.fill.map(([name]) => P[name] || []) : S.key === 'storytime' ? [P.poems || []] : [];
+  const least = Math.min(...pools.map((pool) => { const a = pool.map((x) => x.d).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 5)] : Infinity; }));
   const bad = (g) => g > 60 && g < least;
   for (const nt of nights) {
     const taken = wins.map(([a, e]) => [a, e]), done = new Set();

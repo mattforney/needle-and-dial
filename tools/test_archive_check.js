@@ -189,6 +189,27 @@ function fakeArchive() {
   eq(real.filter((x) => !(x.d > 0)).map((x) => x.key), [], 'every file has a length');
   console.log(`${real.length} files in ${items} items; first: ${real[0].url}`);
 
+  // The check split across machines (partOf, joinParts): every item in one part, the parts within one item's
+  // requests of each other, the same split each time; the parts joined report what one machine's run does; and a part
+  // whose machine didn't finish leaves its files as couldn't check, not as fine.
+  {
+    const { partOf, joinParts } = require('./archive_check.js');
+    const many = real.slice(0, 3000), part = partOf(many, 2), part2 = partOf(many.slice().reverse(), 2);
+    eq([...new Set(many.map((x) => x.id))].filter((id) => !part.has(id)), [], 'split: every item in a part');
+    ok([...part].every(([id, i]) => part2.get(id) === i), 'split: the same whatever order the files come in');
+    const load = [0, 1].map((i) => many.filter((x) => part.get(x.id) === i).length + [...part.values()].filter((v) => v === i).length);
+    const biggest = Math.max(...[...new Set(many.map((x) => x.id))].map((id) => many.filter((x) => x.id === id).length + 1));
+    ok(Math.abs(load[0] - load[1]) <= biggest, `split: the parts' requests within one item's of each other (${load.join(' and ')})`);
+    const opts = { fetch: fakeArchive().fetch, sleep: async () => {}, delay: 0, approvals: { approved: 'kept for the test' } };
+    const whole = await checkAll(files, opts), halves = partOf(files, 2), parts = [];
+    for (const i of [0, 1]) { const p = await checkAll(files.filter((x) => halves.get(x.id) === i), { ...opts, fetch: fakeArchive().fetch }); parts.push({ items: p.items, late: p.late, requests: p.requests, minutes: p.minutes, budget: p.budget }); }
+    const joined = joinParts(files, parts, opts.approvals), pick = (x) => [x.ok, x.unchecked, x.broken, x.lengthChanged, x.contentChanged, x.problems, x.hash, x.pending.map((y) => y.id).sort().join()];
+    eq(pick(joined), pick(whole), 'join: the parts report what one run does');
+    eq(Object.fromEntries(joined.results.map((r) => [r.key, r.status]).sort()), Object.fromEntries(whole.results.map((r) => [r.key, r.status]).sort()), 'join: every file the same status');
+    const lost = joinParts(files, [parts[0], null], opts.approvals), gone = files.filter((x) => halves.get(x.id) === 1);
+    ok(gone.length > 0 && gone.every((x) => lost.results.find((r) => r.key === x.key).status === 'unchecked'), "join: a part that didn't finish leaves its files unchecked");
+  }
+
   console.log(fail ? `${fail} FAILURES` : 'ALL ARCHIVE-CHECK TESTS PASSED');
   process.exitCode = fail ? 1 : 0;
 })().catch((e) => { console.error(e); process.exitCode = 1; });

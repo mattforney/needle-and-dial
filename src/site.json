@@ -1,6 +1,6 @@
 {
-  "about": "The site's address, and whether search engines may list it (audit C5). tools/build.py writes both into the page's head: its canonical address, the address and picture a shared link shows, and the noindex tag. tools/site_check.py reads the address. Change it when the site moves to its own domain.",
-  "url": "https://mattforney.github.io/needle-and-dial/",
+  "about": "The site's address, and whether search engines may list it (audit C5). tools/build.py writes both into the page's head: its canonical address, the address and picture a shared link shows, and the noindex tag. tools/site_check.py reads the address. Its own domain, needleanddial.com, from December 2026: tools/build.py also writes it into dist/CNAME, which GitHub Pages reads for the domain (CI replaces gh-pages whole on every publish, so the file comes with each build).",
+  "url": "https://needleanddial.com/",
   "listed": false,
   "listedNote": "false until launch: every page carries a noindex tag, so search engines leave the site out, while a link shared by hand still shows its preview. Set it to true at launch. A robots.txt counts only at the root of a domain, so one waits for the site's own domain."
 }

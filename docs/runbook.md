@@ -3,7 +3,7 @@
 What to do when the live site goes wrong, step by step. The other pages in `docs/` explain how each part works; this is
 the short version for when it matters (audit O5).
 
-The site is <https://mattforney.github.io/needle-and-dial/>. CI publishes `main` to it about seven minutes after a
+The site is <https://needleanddial.com/> (GitHub Pages, under its own domain: `dist/CNAME` names it). CI publishes `main` to it about seven minutes after a
 push, and only once every check passes, so a change that fails its checks never goes live: the site keeps the last
 build that passed. Each published build is tagged on the commit it came from, `site/<UTC date>-<time>-<commit>`.
 The build on the air is in `version.json` at the site's root, and in every report a listener files.
@@ -38,12 +38,14 @@ reverting it takes next week back to the week before's catalog.
   change what plays anyway, edit `snapshots/<this Monday>.json` by hand (to take a file off, add its `item/file` to
   the `exclude` list), knowing that it reshuffles that station from that moment. Commit and push.
 
-## When Sunday's job fails
+## When the weekend's job fails
 
 You'll hear of it as an issue labelled `site-check`, opened when next week isn't on the live page after the run, or
-by the Live site check late Sunday evening.
+by the Live site check on Saturday night.
 
-1. Give it time: the workflow tries again at 1:47 PM and 7:17 PM Central, each time doing only what's still undone.
+1. Start it by hand (Actions, Weekly Archive check, Run workflow), or give it time: its backstops run at 8:17 AM and
+   7:47 PM Central on Saturday and 8:17 AM on Sunday, each doing only what's still undone, though GitHub may start each
+   one hours late.
 2. Read the failed run (Actions, Weekly Archive check):
    - **More than a quarter of the files couldn't be checked**: the Archive was down or slow, and the run won't draft
      from so little. Run the workflow by hand later.
@@ -53,7 +55,7 @@ by the Live site check late Sunday evening.
    - **The snapshot is on `main` but not on the site**: CI failed after the commit. Fix it, or re-run it if a check
      was only flaky (Actions, CI, Re-run failed jobs); publishing follows, and the backstops see to the rest.
 3. If Monday comes with nothing drafted, nothing goes quiet: a week without a snapshot of its own keeps the one
-   before, so the stations play on from last week's catalog. Next Sunday drafts the week after as usual.
+   before, so the stations play on from last week's catalog. Next Saturday drafts the week after as usual.
 
 ## Act on a takedown or a report
 

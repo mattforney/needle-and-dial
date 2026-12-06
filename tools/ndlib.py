@@ -44,7 +44,8 @@ def head_catalog(week=None, left_off=True):
     may play: none still under copyright (gramophone_crate). An old-time radio station's, as that week's share of
     each series from where the week before left it (otr_crate, otr_left_off; left_off=False: each from its start,
     where only the items matter); Story Hour's as that week's crate of stories (story_crate), from where the week
-    before left off the same way."""
+    before left off the same way, and from the program blocks' first week its genre hours and author hour
+    (blocks.story_nights, picking up from the snapshots of the weeks before: story_past)."""
     out = {k: json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8')) for k in ORDER if (ROOT / 'catalog' / f'{k}.json').exists()}
     k = week_index(now()) + 1 if week is None else week
     if 'jukebox' in out:
@@ -67,7 +68,12 @@ def head_catalog(week=None, left_off=True):
                 if n:
                     out[key]['n'] = n
         if 'storytime' in out:
-            out['storytime'] = story_crate(out['storytime'], k, left.get('storytime'))
+            # Story Hour's genre hours and author hour ('n'), and a crate without the stories they play.
+            lib = out['storytime']
+            sn = blocks.story_nights(lib, k, story_past(k) if left_off else None) if nights else []
+            out['storytime'] = story_crate(blocks.story_lib(lib, k, sn) if nights else lib, k, left.get('storytime'))
+            if sn:
+                out['storytime']['n'] = sn
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
     elif 'holiday' in out and not holiday_in(out['holiday'], k, countdown=False):
@@ -94,18 +100,37 @@ def countdown_only(h):
     return {k: v for k, v in h.items() if not isinstance(v, dict)} | {k: {'c': v['c']} for k, v in h.items() if isinstance(v, dict) and v.get('c')}
 
 
+_JUKEBOX_SIDE = []
+
+
+def jukebox_christmas(title):
+    """Whether a Jukebox side is one of its Christmas sides: research/christmas/curate.py's own test, the one that
+    picks the sides for Christmas Eve and Christmas Day (loaded under a name of its own, beside research/numbers'
+    curate.py)."""
+    if not _JUKEBOX_SIDE:
+        import importlib.util  # noqa: PLC0415
+        spec = importlib.util.spec_from_file_location('christmas_curate', ROOT / 'research' / 'christmas' / 'curate.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _JUKEBOX_SIDE.append(mod.jukebox_side)
+    return _JUKEBOX_SIDE[0](title)
+
+
 def jukebox_crate(lib, k):
     """The Jukebox's records for schedule week k: the year group the week falls on, a group a week from its first
     week (lib['start']), and none before that. A side recorded in year Y plays only from 1 January of Y+102: one
     first issued the year after it was recorded (late in 1925, say, for 1926) is in the US public domain from
-    the 1 January 101 years after it was issued."""
+    the 1 January 101 years after it was issued. Its Christmas sides (jukebox_christmas) are kept for Christmas Eve
+    and Christmas Day, where catalog/holiday.json plays them (Matt's call, 6 Dec 2026), and none plays in its year's
+    ordinary weeks."""
     k0 = date_week(lib['start'])
     if k < k0:
         return {'k': 'jukebox', 'y': '', 'e': []}
     g = lib['groups'][(k - k0) % len(lib['groups'])]
     year = int(week_date(k)[:4])
     yr = lambda e: int(e.split('|')[3])
-    return {'k': 'jukebox', 'y': g['y'], 'e': [e for e in lib['e'] if g['from'] <= yr(e) <= g['to'] and year >= yr(e) + 102]}
+    return {'k': 'jukebox', 'y': g['y'], 'e': [e for e in lib['e'] if g['from'] <= yr(e) <= g['to'] and year >= yr(e) + 102
+                                                 and not jukebox_christmas(e.split('|')[4])]}
 
 
 def gramophone_crate(lib, k):
@@ -161,6 +186,15 @@ def _otr_places(lib):
     for p, s in enumerate(lib['s']):
         by.setdefault(s['n'], []).extend((p, e) for e in s['e'])
     return {n: sorted(pl, key=lambda x: (_air(x[1]), x[0])) for n, pl in by.items()}
+
+
+def story_past(k):
+    """Story Hour's genre hours and author hour as the snapshots of the block weeks before week k carry them (the
+    nights the page played): {week: [night, ...]}, a week without blocks an empty list. blocks.story_nights picks up
+    from them."""
+    import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
+    k0 = date_week(blocks.START)
+    return {w: (s['catalog'].get('storytime') or {}).get('n', []) for w, s in load_snapshots() if k0 <= w < k}
 
 
 def otr_left_off(week, snapshots=None):
@@ -401,7 +435,8 @@ def catalog_levels(cat, path=None):
     text = json.dumps(cat, ensure_ascii=False)
     out = {i: items[i] for i in sorted(items) if json.dumps(i, ensure_ascii=False)[1:-1] in text}
     # 6925's items can hold hundreds of a listener's recordings, a few of them in a week's crate, and Story Hour's
-    # collections dozens of stories, a few of them in a week's: their levels only, where no other station plays the item
+    # collections dozens of stories, a few of them in a week's (its crate's, its genre hours' and author hour's): their
+    # levels only, where no other station plays the item
     for key, parts in (('numbers', ('p', 'f', 'h')), ('storytime', ('s', 'p'))):
         if not cat.get(key):
             continue
@@ -409,6 +444,9 @@ def catalog_levels(cat, path=None):
         files = {}
         for x in [x for p in parts for x in cat[key].get(p, [])]:
             files.setdefault(x['i'], set()).update(e.split('|')[0] for e in x['e'])
+        for nt in cat[key].get('n', []) if key == 'storytime' else []:  # Story Hour's genre hours and author hour
+            for q in nt['p']:
+                files.setdefault(q['i'], set()).add(q['e'].split('|')[0])
         for i, fs in files.items():
             if i in out and json.dumps(i, ensure_ascii=False)[1:-1] not in others:
                 out[i] = {f: v for f, v in out[i].items() if f in fs}

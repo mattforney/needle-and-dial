@@ -32,6 +32,14 @@ NEWYEAR = re.compile(r"new year|\bnye\b", re.I)
 # Is Your FBI's "The Two Wise Men" went out on 5 November.
 NOT_XMAS = re.compile(r"\bsan(ta|to)?\s+(fe|anita|barbara|monica|rosa|cruz|clara|ana|anna|maria|catalina|teresa|gertrud\w*|ynez|inez|lucia|rita|paula|elena|isabel)\b|"
                       r"annie christmas|\bjingles\b", re.I)
+def jukebox_side(title):
+    """Whether a Jukebox side is one of its Christmas sides, by its title: those play on Christmas Eve and Christmas Day
+    (picks), and, from 7 Dec 2026, only then (Matt's call, 6 Dec: tools/ndlib.py jukebox_crate keeps them out of the
+    Jukebox's ordinary weeks)."""
+    return bool((XMAS.search(title) or re.search(r'sleigh|toyland|mistletoe', title, re.I))
+                and not re.search(r'santa lucia|comare santa|mangerico|allah', title, re.I))
+
+
 WEAK = re.compile(r"wise (men|guys)|\bmagi\b|bethlehem|manger|\bnoel\b|twelfth night", re.I)
 
 
@@ -144,8 +152,7 @@ def tapers(found):
 def main():
     found = json.load(open(os.path.join(HERE, 'found.json')))
     picks = {'otr': otr(found), 'storytime': storytime(found), 'gramophone': gramophone(found), 'tapers': tapers(found),
-             'jukebox': [s for s in found['jukebox']['sides'] if int(s.split('|')[3]) <= 1924 and (XMAS.search(s.split('|')[4]) or re.search(r'sleigh|toyland|mistletoe', s.split('|')[4], re.I))
-                         and not re.search(r'santa lucia|comare santa|mangerico|allah', s.split('|')[4], re.I)]}
+             'jukebox': [s for s in found['jukebox']['sides'] if int(s.split('|')[3]) <= 1924 and jukebox_side(s.split('|')[4])]}
     json.dump(picks, open(os.path.join(HERE, 'picks.json'), 'w'), ensure_ascii=False, indent=1)
     for key, st in picks['otr'].items():
         n = defaultdict(int)
