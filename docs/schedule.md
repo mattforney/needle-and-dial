@@ -97,7 +97,8 @@ station's full playlist on request.
 
 - Rocket plays period science programs in an hour of their own, 7 to 8 PM Eastern every evening (Matt's call, 5 Dec):
   Adventures in Research (Westinghouse, 1943 to 1955), Excursions in Science (General Electric), Science Magazine of
-  the Air, Exploring the Unknown, The Human Adventure (its science, not its history) and Men of Vision, about 35 hours.
+  the Air, Exploring the Unknown, The Human Adventure (its science and, Matt's call of 5 Dec, its history) and Men of
+  Vision, about 37 hours.
   The fiction plays around it, never in it (`blocks` on Rocket's line in `src/stations.json`; a series in it is marked
   `b` in Rocket's catalog, from `more.json`'s `block`).
 - The engine (`blockTargets` in `src/engine.js`) takes the block's episodes in its crate's order, each series' next,
