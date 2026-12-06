@@ -386,13 +386,19 @@ def singles(items):
     tr = tracks_of(items, i)
     w(i, 'Antonio Vivaldi', 'The Four Seasons, Op. 8 Nos. 1–4', 'John Harrison and the Wichita State University Chamber Players',
       [(f, s, re.sub(r'\s+Mvt\s+(\d)\s+', lambda m: f": {ROMAN[int(m.group(1)) - 1]}. ", t)) for f, s, t in tr])
-    # Felipe Sarro's own Bach; Alexander Siloti's transcriptions, the rest of the upload, are works of Siloti's own, not
-    # all of them published by 1930, and stay off until their dates are known.
+    # Felipe Sarro's own Bach, and two of Alexander Siloti's nine transcriptions, the rest of the upload: works of
+    # Siloti's own, which play once published by 1930. The Sinfonia from Cantata 29 was published in Edinburgh in 1909
+    # (Methven Simpson), and the Prelude from Cello Suite No. 1 in his Transcriptions for the Young in 1914 (IMSLP, 6 Dec
+    # 2026). The other seven carry no date there (Carl Fischer's "n.d.", Gutheil's "[19--?]") and stay off until one
+    # is found.
     i = 'Bach_Original_works_and_transcriptions-6556'
     w(i, BACH, 'French Suite No. 4 in E-flat major, BWV 815', 'Felipe Sarro',
       named(tracks_of(items, i, r'French_Suite'), ['Allemande', 'Courante', 'Sarabande', 'Gavotte', 'Menuet', 'Air', 'Gigue']))
     w(i, BACH, 'Sinfonia No. 11 in G minor, BWV 797, and Prelude in E-flat minor, BWV 853', 'Felipe Sarro',
       named(tracks_of(items, i, r'Sinfonia_11|Prelude_8'), ['Sinfonia No. 11 in G minor, BWV 797', 'Prelude in E-flat minor, BWV 853']))
+    w(i, BACH, 'Sinfonia, from Cantata BWV 29, transcribed by Alexander Siloti', 'Felipe Sarro', named(tracks_of(items, i, r'Cantata_BWV_29'), ['Sinfonia']))
+    w(i, BACH, 'Prelude, from Cello Suite No. 1, BWV 1007, transcribed by Alexander Siloti', 'Felipe Sarro',
+      named(tracks_of(items, i, r'Cello_Suite_1_BWV_1007'), ['Prelude']))
     w('Liebestraum', 'Franz Liszt', 'Liebestraum No. 3 in A-flat major, S. 541', 'Martha Goldstein', named(tracks_of(items, 'Liebestraum'), ['Liebestraum No. 3']))
     w('HungarianRhapsodyNo.2', 'Franz Liszt', 'Hungarian Rhapsody No. 2 in C-sharp minor, S. 244', 'Martha Goldstein',
       named(tracks_of(items, 'HungarianRhapsodyNo.2'), ['Hungarian Rhapsody No. 2']))
