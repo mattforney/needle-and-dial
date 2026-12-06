@@ -18,7 +18,9 @@ Over a year of block weeks, on every old-time radio station:
    mark, and plays it once that week (node tools/test_nights.js).
 9. On Story Hour, each window holds its genre's stories (the author hour, the week's writer's), each part on a mark the
    engine can start it on; nothing plays twice in a week, nor in the rest of the day; each genre goes round its stories,
-   none again before all but blocks.LOOK - 1 of the rest have played, and over a year every one of them plays.
+   none again before all but blocks.LOOK - 1 of the rest have played, and over a year every one of them plays; a story
+   the genre hours play isn't in the author hour within four weeks, nor the other way round; the rest of the day plays
+   no story of a writer whose hour is within blocks.NEAR weeks.
 """
 import datetime
 import json
@@ -186,10 +188,11 @@ check(RND and not set(RND) & blocks.NOT_WRITERS, f'story: the author round {RND[
 check(all(h['genre'] in ('kids', 'sf', 'horror', 'mystery', 'author') for h in blocks.SH['hours']), 'story: a genre the catalog has no stories of')
 fits = {g: set(blocks.fitting(SL, g, K0)) for g in ('kids', 'sf', 'horror', 'mystery')}
 seq, last, aired = {g: [] for g in fits}, {g: {} for g in fits}, {g: 0 for g in fits}
+slot = {}  # a story's last play: (week, 'author' or 'genre')
 for k in range(K0, K0 + WEEKS):
     sn, wins, week, SPB = blocks.story_nights(SL, k), blocks.story_windows(k), [], blocks.story_break(k)
     check(sn, f'story {ndlib.week_date(k)}: no windows')
-    for nt in sn:
+    for nt in sorted(sn, key=lambda nt: (nt['g'] != 'author', nt['a'])):  # the author hour first, as story_nights works the week
         check((nt['a'], nt['e'], nt['x'], nt['g']) in wins, f'story {ndlib.week_date(k)}: a window not in the settings')
         us = []
         for p in nt['p']:
@@ -199,8 +202,15 @@ for k in range(K0, K0 + WEEKS):
         for u in us:
             got = [p['e'] for p in nt['p'] if ROW[(p['i'], p['e'].split('|')[0])] is u]
             check(got == list(u['rows']), f'story {ndlib.week_date(k)}: {u["key"]} not whole and in order')
+            where = 'author' if nt['g'] == 'author' else 'genre'
+            if u['key'] in slot and slot[u['key']][1] != where:
+                check(k - slot[u['key']][0] > 4, f'story {ndlib.week_date(k)}: {u["key"]} in the {where} hours {k - slot[u["key"]][0]} weeks after the other')
+            slot[u['key']] = (k, where)
             if nt['g'] == 'author':
                 check(u['a'] == RND[(k - K0) % len(RND)], f'story {ndlib.week_date(k)}: {u["a"]} in the author hour of {RND[(k - K0) % len(RND)]}')
+                if u['g'] in fits:  # a genre story the author hour plays goes to the back of its genre's queue too
+                    last[u['g']][u['key']] = len(seq[u['g']])
+                    seq[u['g']].append(u['key'])
             else:
                 g = nt['g']
                 check(u['g'] == g, f'story {ndlib.week_date(k)}: a {u["g"]} story in the {g} hours')
@@ -229,6 +239,8 @@ for k in range(K0, K0 + WEEKS):
     check(not any((u['i'], r.split('|')[0]) in crate for key in set(week) for u in [next(x for x in UNITS if x['key'] == key)] for r in u['rows']),
           f'story {ndlib.week_date(k)}: the crate for the rest of the day has a story of the windows')
     check(not any(ROW[x]['key'] in fits.get(ROW[x]['g'], ()) for x in crate if ROW[x]['g']), f'story {ndlib.week_date(k)}: a genre story in the rest of the day')
+    near = {RND[(k - K0 + d) % len(RND)] for d in range(-blocks.NEAR, blocks.NEAR + 1)}
+    check(not any(ROW[x]['a'] in near for x in crate), f'story {ndlib.week_date(k)}: a story in the rest of the day by a writer whose hour is within {blocks.NEAR} weeks')
 # picking up from the snapshots of the weeks before (ndlib.story_past) as from the weeks worked out
 past = {k: blocks.story_nights(SL, k) for k in range(K0, K0 + 3)}
 check(blocks.story_nights(SL, K0 + 3, past) == blocks.story_nights(SL, K0 + 3), 'story: a week after snapshots not as one worked out')
