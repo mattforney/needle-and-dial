@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-jNrl7+cGq4H5SBp3ekSC+uo6SQXgx9nz6Vlt4pfJkyY='; script-src 'sha256-mbXLlNdTPWJYX3khdvy00UQAso8MW1aXWDOiWCinI1E='; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updates · Needle &amp; Dial</title>
+<meta name="description" content="What&#x27;s new on Needle &amp; Dial.">
+<meta name="theme-color" content="#0e0a08">
+<link rel="icon" href="icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mattforney.github.io/needle-and-dial/updates.html">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader Fallback';src:local('Georgia');size-adjust:89%;ascent-override:82.6%;descent-override:29.8%;line-gap-override:0%}
+@font-face{font-family:'Oswald Fallback';src:local('Arial Narrow'),local('ArialNarrow');size-adjust:97%;ascent-override:123%;descent-override:29.8%;line-gap-override:0%}
+:root{color-scheme:dark;--serif:Newsreader,'Newsreader Fallback',Georgia,serif;--gothic:Oswald,'Oswald Fallback','Arial Narrow',sans-serif;
+  --night:#0e0a08;--room-glow:#2b1c12;--ink:#f3e9d8;--muted:#b7a68c;--brass:#d2aa60;--glass-hot:#ffd27a;
+  --kraft:#d4bf95;--kraft-ink:#2e2214;--kraft-ink2:#5a4428;--kraft-rule:#b69f74;--frame:#8a6a3f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,var(--room-glow) 0%,var(--night) 60%);color:var(--ink);font:17px/1.5 var(--serif);min-height:100%}
+a{color:var(--brass)}@media(hover:hover){a:hover{color:var(--glass-hot)}}
+:focus-visible{outline:2px solid var(--glass-hot);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,14px) 48px}
+header.top{display:flex;align-items:baseline;gap:8px 22px;flex-wrap:wrap;margin-bottom:18px}
+.home{font:500 20px/1.2 var(--gothic);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--brass)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none}
+nav a{font:500 15px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:inline-block;padding:10px 0}
+nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.sheet{position:relative;padding:24px 32px 18px;border-radius:6px 6px 0 0;background:var(--kraft);color:var(--kraft-ink)}
+.sheet::before,.fine::before{content:"";position:absolute;inset:7px 7px 0;border:1px solid var(--frame);border-bottom:0;border-radius:3px 3px 0 0;pointer-events:none}
+.sheet :focus-visible,.fine :focus-visible{outline-color:var(--kraft-ink)}
+h1{font:500 clamp(28px,4vw,40px)/1.05 var(--gothic);margin:4px 0 12px;text-wrap:balance}
+h2{font:500 20px/1.2 var(--gothic);letter-spacing:.06em;text-transform:uppercase;margin:30px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--kraft-ink);text-wrap:balance}
+h3{font:500 15px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;margin:18px 0 4px}
+p,li{text-wrap:pretty}p{margin:0 0 12px;max-width:68ch}
+.sheet a{color:var(--kraft-ink);text-decoration-thickness:1px;text-underline-offset:3px}@media(hover:hover){.sheet a:hover{text-decoration-thickness:2px}}
+.lede{font-size:19px;max-width:62ch}
+.note{font-size:15px;color:var(--kraft-ink2)}
+table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-top:1px solid var(--kraft-rule)}
+thead th{font:500 13px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;border-top:0;color:var(--kraft-ink2)}
+.call{font:600 16px/1.4 var(--gothic);letter-spacing:.03em;white-space:nowrap}
+ul.plain{list-style:none;margin:0 0 12px;padding:0}ul.plain>li{padding:6px 0;border-top:1px solid var(--kraft-rule);font-size:16px;line-height:1.4}
+ul.plain>li:last-child{border-bottom:1px solid var(--kraft-rule)}
+.when{font:500 14px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;color:var(--kraft-ink2);margin:22px 0 2px}
+details{margin:4px 0 14px}summary{cursor:pointer;font:500 15px/1.3 var(--gothic);letter-spacing:.04em;padding:10px 0}
+.count{font:600 16px/1.4 var(--gothic);white-space:nowrap}
+.fine{position:relative;padding:12px 32px 22px;border-radius:0 0 6px 6px;background:var(--kraft);color:var(--kraft-ink2);font-size:15px;line-height:1.45;border-top:1px solid var(--kraft-rule)}
+.fine::before{inset:0 7px 7px;border:1px solid var(--frame);border-top:0;border-radius:0 0 3px 3px}
+.fine a{color:var(--kraft-ink)}
+th.band{font:500 13px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;color:var(--kraft-ink2);padding-top:16px}
+.cleared{font-size:16px}
+@media(max-width:600px){.sheet{padding:18px 20px 12px}.fine{padding:10px 20px 20px}
+  table.dial,.dial tbody,.dial tr,.dial td,.dial th{display:block}.dial thead{display:none}
+  .dial tr{padding:7px 0;border-top:1px solid var(--kraft-rule)}.dial td,.dial th{border:0;padding:0}
+  .dial td.call,.dial td.nm{display:inline}.dial td.nm::before{content:"  "}.dial td.fmt{font-size:15px;color:var(--kraft-ink2)}}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="home" href="./">Needle &amp; Dial</a><nav aria-label="Pages"><ul><li><a href="about.html">About</a></li><li><a href="updates.html" aria-current="page">Updates</a></li><li><a href="credits.html">Credits</a></li><li><a href="left-off.html">What doesn&#x27;t air</a></li></ul></nav></header>
+<main class="sheet">
+<h1>Updates</h1>
+<p class="lede">What's new on the dial, newest first.</p><section><h2 id="soonh">Coming up</h2><div id="soon"><article data-date="2026-12-07"><p class="when"><time datetime="2026-12-07">7 December 2026</time></p><h3>Three new stations, and bigger libraries</h3><p>Mission Control (KAPO, 1200 AM) plays NASA&#x27;s Apollo mission audio in order, Apollo 8 to 17, with Apollo 13 to come. The Jukebox (WJBX, 1170 AM) plays the Library of Congress&#x27;s National Jukebox, a year a week from 1900 to 1925. And 6925, on the new shortwave band, plays North American pirate radio as listeners taped it off the air. Every station&#x27;s library grows: the old-time radio stations hold seven to twelve weeks of programs each, Free Form about a hundred hours of music and Nocturne about 125. Rocket airs an hour of science every evening at 7 PM Eastern, and two Christmas serials, a chapter a day at 4 PM Eastern, up to Christmas Eve. On the Taper&#x27;s Section and Nocturne the legal ID is read over a long program at the top of the hour, instead of stopping it.</p></article><article data-date="2026-12-14"><p class="when"><time datetime="2026-12-14">14 December 2026</time></p><h3>Christmas and New Year&#x27;s programming</h3><p>To New Year&#x27;s Day, the stations mix Christmas and New Year&#x27;s programs into their evenings, more each day toward Christmas, and on Christmas Eve from noon and all Christmas Day as many as fit. Nocturne adds Bach&#x27;s Advent and Christmas chorales and his Magnificat; the Jukebox plays Christmas records from every year it covers on the 24th and 25th; and the Taper&#x27;s Section plays a New Year&#x27;s Eve concert timed so the band&#x27;s countdown lands on midnight Eastern.</p></article><article data-date="2027-01-04"><p class="when"><time datetime="2027-01-04">4 January 2027</time></p><h3>Records of 1926</h3><p>The Gramophone adds its records of 1926, and the Jukebox its sides of 1925, as US copyright lets them go.</p></article></div></section><section><h2>Updates</h2><div id="past"><article data-date="2026-12-04"><p class="when"><time datetime="2026-12-04">4 December 2026</time></p><h3>Presets to save and share</h3><p>Hold a preset key to save the station you&#x27;re on. Share, under the keys, makes a link that carries your keys to another device, and Reset puts them back as they came.</p></article><article data-date="2026-12-03"><p class="when"><time datetime="2026-12-03">3 December 2026</time></p><h3>Licenses on the card, and the fine print</h3><p>Where the Internet Archive lists a license for a recording, the card names it, with the credit it asks for. A page left open loads a new version of the site once the radio is off. Privacy, terms and takedowns are under How it works.</p></article><article data-date="2026-11-30"><p class="when"><time datetime="2026-11-30">30 November 2026</time></p><h3>A new look, and the Radio Log</h3><p>The radio is redrawn as a 1950s receiver, with a station guide card under it and the Radio Log, a newspaper radio column of the week ahead: press a listing&#x27;s call letters to tune to it. Each recording now gets a moment to load before its slot, so programs start on time.</p></article><article data-date="2026-11-27"><p class="when"><time datetime="2026-11-27">27 November 2026</time></p><h3>Report a recording</h3><p>The card&#x27;s Report link opens a form with what&#x27;s playing filled in, for a broken recording, a wrong title, or anything that shouldn&#x27;t air.</p></article><article data-date="2026-11-26"><p class="when"><time datetime="2026-11-26">26 November 2026</time></p><h3>Playing with the screen locked</h3><p>On a phone, the radio keeps playing, from one program to the next, with the screen locked.</p></article></div></section><script>(() => { const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+  const soon = document.getElementById('soon'), past = document.getElementById('past');
+  if (!soon || !past) return;
+  [...soon.querySelectorAll('article')].filter((a) => a.dataset.date <= today).forEach((a) => past.prepend(a));
+  if (!soon.querySelector('article')) document.getElementById('soonh').closest('section').hidden = true; })();</script>
+</main>
+<footer class="fine">Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. <a href="./">Back to the radio</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</footer>
+</div>
+</body>
+</html>
