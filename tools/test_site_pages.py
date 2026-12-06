@@ -107,6 +107,9 @@ for name, _title in PAGES:
     for href in p.links:
         if re.match(r'https?:', href):
             continue
+        if href.startswith('mailto:'):
+            check(href[7:] in {'info@needleanddial.com', 'reports@needleanddial.com', 'takedown@needleanddial.com'}, f'{name}: mail to an address that isn\'t the site\'s: {href[7:10]}…')
+            continue
         page_, _, frag = href.partition('#')
         target = index if page_ in ('./', 'index.html') else p if page_ == '' else None
         if page_ not in ('', './', 'index.html'):
