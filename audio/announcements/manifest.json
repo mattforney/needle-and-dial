@@ -1887,79 +1887,41 @@
     },
     {
      "kind": "sweeper",
-     "year": "1904",
-     "text": "This week on the Jukebox, eleven seventy: nineteen oh four.",
-     "id": "year-1904",
-     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh four.",
-     "file": "jukebox/year-1904.mp3",
-     "seconds": 4.45,
+     "year": "1904-05",
+     "text": "This week on the Jukebox, eleven seventy: nineteen oh four and nineteen oh five.",
+     "id": "year-1904-05",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh four and nineteen oh five.",
+     "file": "jukebox/year-1904-05.mp3",
+     "seconds": 5.8,
      "voice": [
       0.38,
-      3.62
+      4.95
      ],
-     "approved": "2026-12-01",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-05"
     },
     {
      "kind": "sweeper",
-     "year": "1905",
-     "text": "This week on the Jukebox, eleven seventy: nineteen oh five.",
-     "id": "year-1905",
-     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh five.",
-     "file": "jukebox/year-1905.mp3",
-     "seconds": 4.55,
+     "year": "1906-07",
+     "text": "This week on the Jukebox, eleven seventy: nineteen oh six and nineteen oh seven.",
+     "id": "year-1906-07",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh six and nineteen oh seven.",
+     "file": "jukebox/year-1906-07.mp3",
+     "seconds": 5.8,
      "voice": [
       0.38,
-      3.71
+      4.93
      ],
-     "approved": "2026-12-01",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
-    },
-    {
-     "kind": "sweeper",
-     "year": "1906",
-     "text": "This week on the Jukebox, eleven seventy: nineteen oh six.",
-     "id": "year-1906",
-     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh six.",
-     "file": "jukebox/year-1906.mp3",
-     "seconds": 4.5,
-     "voice": [
-      0.38,
-      3.68
-     ],
-     "approved": "2026-12-01",
-     "made": {
-      "model": "hexgrad/Kokoro-82M",
-      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
-      "kokoro": "0.9.4"
-     }
-    },
-    {
-     "kind": "sweeper",
-     "year": "1907",
-     "text": "This week on the Jukebox, eleven seventy: nineteen oh seven.",
-     "id": "year-1907",
-     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh seven.",
-     "file": "jukebox/year-1907.mp3",
-     "seconds": 4.6,
-     "voice": [
-      0.38,
-      3.74
-     ],
-     "approved": "2026-12-01",
-     "made": {
-      "model": "hexgrad/Kokoro-82M",
-      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
-      "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-05"
     },
     {
      "kind": "sweeper",

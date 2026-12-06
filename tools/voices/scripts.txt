@@ -141,7 +141,8 @@ sweeper: Houston, standing by. Mission Control, twelve hundred.
 == jukebox af_aoede eleven seventy
 city: Camden
 # Cast and approved 1 Dec: af_aoede, all the audition's lines as written, and a line for each week's year
-# (the station plays a year a week: 1900 to 1903 in one week, then a year at a time, 1924 with 1925).
+# (the station plays a year a week: 1900 to 1903 in one week, 1904 with 1905 and 1906 with 1907 (5 Dec), then a
+# year at a time, 1924 with 1925).
 legal: WJBX Camden. The Jukebox, eleven seventy.
 legal: The Jukebox, eleven seventy. WJBX Camden.
 legal: This is WJBX Camden, The Jukebox, eleven seventy. Records from the century's first quarter, a year at a time.
@@ -150,10 +151,8 @@ sweeper: The century's first records, a year a week. The Jukebox, eleven seventy
 sweeper: Brand new at the record shop, a hundred years ago. The Jukebox, eleven seventy.
 sweeper: Straight from the recording horn. The Jukebox, eleven seventy.
 year 1900-03: This week on the Jukebox, eleven seventy: nineteen hundred to nineteen oh three.
-year 1904: This week on the Jukebox, eleven seventy: nineteen oh four.
-year 1905: This week on the Jukebox, eleven seventy: nineteen oh five.
-year 1906: This week on the Jukebox, eleven seventy: nineteen oh six.
-year 1907: This week on the Jukebox, eleven seventy: nineteen oh seven.
+year 1904-05: This week on the Jukebox, eleven seventy: nineteen oh four and nineteen oh five.
+year 1906-07: This week on the Jukebox, eleven seventy: nineteen oh six and nineteen oh seven.
 year 1908: This week on the Jukebox, eleven seventy: nineteen oh eight.
 year 1909: This week on the Jukebox, eleven seventy: nineteen oh nine.
 year 1910: This week on the Jukebox, eleven seventy: nineteen ten.
