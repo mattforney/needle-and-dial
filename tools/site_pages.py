@@ -20,7 +20,7 @@ import html
 import json
 import re
 
-from ndlib import ROOT, SITE, TABLE, head_catalog, now, week_date, week_index
+from ndlib import ROOT, SITE, TABLE, head_catalog, jukebox_christmas, now, week_date, week_index
 
 esc = html.escape
 BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
@@ -380,6 +380,16 @@ def also(*lines):
     return '<p>Among the ones that play:</p><ul class="plain">' + ''.join(lines) + '</ul>' if lines else ''
 
 
+def jukebox_xmas():
+    """The line under the Jukebox's list: its Christmas sides, which play, but only on Christmas Eve and Day."""
+    lib = read('catalog', 'jukebox.json')
+    n = sum(1 for e in lib.get('e', []) if jukebox_christmas(e.split('|')[4]))
+    if not n:
+        return ''
+    return (f"<p>Its {n:,} Christmas sides play only on Christmas Eve and Christmas Day.</p>" if n > 1 else
+            "<p>Its one Christmas side plays only on Christmas Eve and Christmas Day.</p>")
+
+
 def left_off():
     jl, jh = read('research', 'jukebox', 'left-out.json'), read('research', 'jukebox', 'held.json')
     jb = jl.get('left out', {})
@@ -414,6 +424,7 @@ def left_off():
            li(jb.get('no sound', 0) + jb.get('length', 0) + jb.get('no file', 0), 'files that are silent, missing, or too short or long to be a whole side.',
               'file that is silent, missing, or too short or long to be a whole side.'),
            '</ul>',
+           jukebox_xmas(),
            also(li(len(jh.get('cleared') or {}), 'sides the word list or the genre would have held, cleared after a listen.',
                    'side the word list or the genre would have held, cleared after a listen.')),
            '<h2>The Gramophone</h2>',
