@@ -5,7 +5,8 @@ Archive file and its length, the Library's primary performer and the issue).
 
 Matt's calls (1 Dec 2026): it plays a year a week, 1900 to 1903 in one week and then a year at a time to 1924,
 with 1925 in 1924's week (the station's weekly records are tools/ndlib.jukebox_crate); since 5 Dec, 1904 shares a
-week with 1905 and 1906 with 1907, which alone were the four thinnest years, 20 to 24 hours each. Records in other
+week with 1905 and 1906 with 1907, which alone were the four thinnest years, 20 to 24 hours each, and since 6 Dec
+1908 with 1909 and 1920 with 1921, the next four, 24 to 31 hours each. Records in other
 languages play; left out are the Library's "ethnic characterizations" genre (dialect and blackface caricature)
 and the sides whose titles carry a slur or a minstrel-show word (held.json); comedy plays, with a note. Since 2 Dec
 the sides of minstrel troupes and blackface acts are left out too, by the performer's name (TROUPE): their titles
@@ -34,7 +35,8 @@ SCREEN = os.environ.get('ND_JUKEBOX_SCREEN', os.path.expanduser('~/screen/jukebo
 # A minstrel troupe or blackface act, by the side's primary performers as the Library names them ("Minstrels [Victor
 # Records group]", "Imperial Minstrels"). tools/screen.py checks the catalogs with the same rule.
 TROUPE = re.compile(r'\b(minstrel|black ?face)', re.I)
-GROUPS = [('1900-03', 1900, 1903), ('1904-05', 1904, 1905), ('1906-07', 1906, 1907)] + [(str(y), y, y) for y in range(1908, 1924)] + [('1924-25', 1924, 1925)]
+GROUPS = ([('1900-03', 1900, 1903), ('1904-05', 1904, 1905), ('1906-07', 1906, 1907), ('1908-09', 1908, 1909)]
+          + [(str(y), y, y) for y in range(1910, 1920)] + [('1920-21', 1920, 1921), ('1922', 1922, 1922), ('1923', 1923, 1923), ('1924-25', 1924, 1925)])
 
 
 def subjects(x):
