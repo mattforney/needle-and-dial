@@ -1,0 +1,492 @@
+{
+ "city": "New York",
+ "lufs": -20.0,
+ "speed": 1.0,
+ "stations": [
+  {
+   "key": "jukebox",
+   "call": "WJBX",
+   "name": "The Jukebox",
+   "band": "AM",
+   "f": "1170",
+   "fmt": "Records from 1900 to 1925, a year a week",
+   "voice": "af_aoede",
+   "freq": "eleven seventy",
+   "city": "Camden",
+   "clips": [
+    {
+     "kind": "legal",
+     "text": "WJBX Camden. The Jukebox, eleven seventy.",
+     "id": "legal-1",
+     "spoken": "W J B X Camden. The Jukebox, eleven seventy.",
+     "file": "jukebox/legal-1.mp3",
+     "seconds": 4.8,
+     "voice": [
+      0.38,
+      3.95
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "legal",
+     "text": "The Jukebox, eleven seventy. WJBX Camden.",
+     "id": "legal-2",
+     "spoken": "The Jukebox, eleven seventy. W J B X Camden.",
+     "file": "jukebox/legal-2.mp3",
+     "seconds": 4.7,
+     "voice": [
+      0.37,
+      3.86
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "legal",
+     "text": "This is WJBX Camden, The Jukebox, eleven seventy. Records from the century's first quarter, a year at a time.",
+     "id": "legal-3",
+     "spoken": "This is W J B X Camden, The Jukebox, eleven seventy. Records from the century's first quarter, a year at a time.",
+     "file": "jukebox/legal-3.mp3",
+     "seconds": 8.97,
+     "voice": [
+      0.37,
+      8.05
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "text": "Wind it up and drop the needle. The Jukebox, eleven seventy.",
+     "id": "sweeper-1",
+     "spoken": "Wind it up and drop the needle. The Jukebox, eleven seventy.",
+     "file": "jukebox/sweeper-1.mp3",
+     "seconds": 4.65,
+     "voice": [
+      0.37,
+      3.81
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "text": "The century's first records, a year a week. The Jukebox, eleven seventy.",
+     "id": "sweeper-2",
+     "spoken": "The century's first records, a year a week. The Jukebox, eleven seventy.",
+     "file": "jukebox/sweeper-2.mp3",
+     "seconds": 5.6,
+     "voice": [
+      0.37,
+      4.76
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "text": "Brand new at the record shop, a hundred years ago. The Jukebox, eleven seventy.",
+     "id": "sweeper-3",
+     "spoken": "Brand new at the record shop, a hundred years ago. The Jukebox, eleven seventy.",
+     "file": "jukebox/sweeper-3.mp3",
+     "seconds": 5.92,
+     "voice": [
+      0.38,
+      5.06
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "text": "Straight from the recording horn. The Jukebox, eleven seventy.",
+     "id": "sweeper-4",
+     "spoken": "Straight from the recording horn. The Jukebox, eleven seventy.",
+     "file": "jukebox/sweeper-4.mp3",
+     "seconds": 4.6,
+     "voice": [
+      0.35,
+      3.76
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1900-03",
+     "text": "This week on the Jukebox, eleven seventy: nineteen hundred to nineteen oh three.",
+     "id": "year-1900-03",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen hundred to nineteen oh three.",
+     "file": "jukebox/year-1900-03.mp3",
+     "seconds": 5.78,
+     "voice": [
+      0.38,
+      4.89
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1904-05",
+     "text": "This week on the Jukebox, eleven seventy: nineteen oh four and nineteen oh five.",
+     "id": "year-1904-05",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh four and nineteen oh five.",
+     "file": "jukebox/year-1904-05.mp3",
+     "seconds": 5.8,
+     "voice": [
+      0.38,
+      4.95
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1906-07",
+     "text": "This week on the Jukebox, eleven seventy: nineteen oh six and nineteen oh seven.",
+     "id": "year-1906-07",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh six and nineteen oh seven.",
+     "file": "jukebox/year-1906-07.mp3",
+     "seconds": 5.8,
+     "voice": [
+      0.38,
+      4.93
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1908-09",
+     "text": "This week on the Jukebox, eleven seventy: nineteen oh eight and nineteen oh nine.",
+     "id": "year-1908-09",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh eight and nineteen oh nine.",
+     "file": "jukebox/year-1908-09.mp3",
+     "seconds": 5.58,
+     "voice": [
+      0.38,
+      4.7
+     ],
+     "raw_lufs": -21.3,
+     "phonemes": "ðˌɪs wˈik ˌɔn ðə ʤˈukbˌɑks, əlˈɛvᵊn sˈɛvənti: nˌIntˈin ˈO ˈAt ænd nˌIntˈin ˈO nˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1910",
+     "text": "This week on the Jukebox, eleven seventy: nineteen ten.",
+     "id": "year-1910",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen ten.",
+     "file": "jukebox/year-1910.mp3",
+     "seconds": 4.3,
+     "voice": [
+      0.38,
+      3.45
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1911",
+     "text": "This week on the Jukebox, eleven seventy: nineteen eleven.",
+     "id": "year-1911",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen eleven.",
+     "file": "jukebox/year-1911.mp3",
+     "seconds": 4.55,
+     "voice": [
+      0.38,
+      3.71
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1912",
+     "text": "This week on the Jukebox, eleven seventy: nineteen twelve.",
+     "id": "year-1912",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen twelve.",
+     "file": "jukebox/year-1912.mp3",
+     "seconds": 4.42,
+     "voice": [
+      0.38,
+      3.59
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1913",
+     "text": "This week on the Jukebox, eleven seventy: nineteen thirteen.",
+     "id": "year-1913",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen thirteen.",
+     "file": "jukebox/year-1913.mp3",
+     "seconds": 4.58,
+     "voice": [
+      0.38,
+      3.73
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1914",
+     "text": "This week on the Jukebox, eleven seventy: nineteen fourteen.",
+     "id": "year-1914",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen fourteen.",
+     "file": "jukebox/year-1914.mp3",
+     "seconds": 4.58,
+     "voice": [
+      0.38,
+      3.72
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1915",
+     "text": "This week on the Jukebox, eleven seventy: nineteen fifteen.",
+     "id": "year-1915",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen fifteen.",
+     "file": "jukebox/year-1915.mp3",
+     "seconds": 4.62,
+     "voice": [
+      0.38,
+      3.77
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1916",
+     "text": "This week on the Jukebox, eleven seventy: nineteen sixteen.",
+     "id": "year-1916",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen sixteen.",
+     "file": "jukebox/year-1916.mp3",
+     "seconds": 4.55,
+     "voice": [
+      0.37,
+      3.71
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1917",
+     "text": "This week on the Jukebox, eleven seventy: nineteen seventeen.",
+     "id": "year-1917",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen seventeen.",
+     "file": "jukebox/year-1917.mp3",
+     "seconds": 4.8,
+     "voice": [
+      0.38,
+      3.96
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1918",
+     "text": "This week on the Jukebox, eleven seventy: nineteen eighteen.",
+     "id": "year-1918",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen eighteen.",
+     "file": "jukebox/year-1918.mp3",
+     "seconds": 4.47,
+     "voice": [
+      0.38,
+      3.63
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1919",
+     "text": "This week on the Jukebox, eleven seventy: nineteen nineteen.",
+     "id": "year-1919",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen nineteen.",
+     "file": "jukebox/year-1919.mp3",
+     "seconds": 4.55,
+     "voice": [
+      0.38,
+      3.7
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1920-21",
+     "text": "This week on the Jukebox, eleven seventy: nineteen twenty and nineteen twenty-one.",
+     "id": "year-1920-21",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen twenty and nineteen twenty-one.",
+     "file": "jukebox/year-1920-21.mp3",
+     "seconds": 5.83,
+     "voice": [
+      0.38,
+      4.94
+     ],
+     "raw_lufs": -21.5,
+     "phonemes": "ðˌɪs wˈik ˌɔn ðə ʤˈukbˌɑks, əlˈɛvᵊn sˈɛvənti: nˌIntˈin twˈɛnti ænd nˌIntˈin twˌɛntiwˈʌn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1922",
+     "text": "This week on the Jukebox, eleven seventy: nineteen twenty-two.",
+     "id": "year-1922",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen twenty-two.",
+     "file": "jukebox/year-1922.mp3",
+     "seconds": 4.6,
+     "voice": [
+      0.38,
+      3.76
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1923",
+     "text": "This week on the Jukebox, eleven seventy: nineteen twenty-three.",
+     "id": "year-1923",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen twenty-three.",
+     "file": "jukebox/year-1923.mp3",
+     "seconds": 4.67,
+     "voice": [
+      0.38,
+      3.82
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "year": "1924-25",
+     "text": "This week on the Jukebox, eleven seventy: nineteen twenty-four and nineteen twenty-five.",
+     "id": "year-1924-25",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen twenty-four and nineteen twenty-five.",
+     "file": "jukebox/year-1924-25.mp3",
+     "seconds": 6.17,
+     "voice": [
+      0.38,
+      5.31
+     ],
+     "take": "approved",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    }
+   ]
+  }
+ ]
+}
