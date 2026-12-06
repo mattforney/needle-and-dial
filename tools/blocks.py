@@ -515,10 +515,21 @@ def story_nights(lib, k, past=None):
     queues = {g: [n for n, u in enumerate(units) if u['g'] == g and u['key'] in ok[g]] for g in ok if g != 'author'}
     mine = {a: [n for n, u in enumerate(units) if u['a'] == a and u['key'] in ok.get('author', ())] for a in rnd}
     waits = {name: {} for name in [*queues, *mine]}  # each queue's picks waited through (_fill)
+
+    def elsewhere(n, in_author_hour):
+        """A story played in one of its queues goes to the back of its other (its genre's, its writer's) too, so the
+        author hour doesn't play a story its genre's hours just did, nor they one it did."""
+        name = units[n]['g'] if in_author_hour else units[n]['a']
+        q = queues.get(name) if in_author_hour else mine.get(name)
+        if q is not None and n in q:
+            q.remove(n)
+            q.append(n)
+            waits[name].pop(n, None)
+
     out, last = [], None  # last: the writer of the last author hour
     for kk in range(k0, k + 1):
-        if kk < k and kk in past:  # as it aired
-            for nt in sorted(past[kk], key=lambda x: x['a']):
+        if kk < k and kk in past:  # as it aired, the author hour first (as worked out below)
+            for nt in sorted(past[kk], key=lambda x: (x['g'] != 'author', x['a'])):
                 aired = []
                 for p in nt['p']:
                     n = row.get((p['i'], p['e'].split('|')[0]))
@@ -529,6 +540,7 @@ def story_nights(lib, k, past=None):
                     q = mine.get(name) if nt['g'] == 'author' else queues.get(name)
                     if q is not None and n in q:
                         _played(q, n, waits[name])
+                    elsewhere(n, nt['g'] == 'author')
                 if nt['g'] == 'author' and nt['p']:
                     last = nt['p'][0]['n']
             continue
@@ -539,10 +551,14 @@ def story_nights(lib, k, past=None):
         took = {n: _fill(units, mine[author], a, e, x, pb0, least=least, waits=waits[author]) for n, (a, e, x, g) in enumerate(ws) if g == 'author' and author}
         if any(took.values()):
             last = author
+        for i, _ in (y for t in took.values() for y in t):
+            elsewhere(i, True)
         played = {units[i]['key'] for t in took.values() for i, _ in t}
         for n, (a, e, x, g) in enumerate(ws):
             if g != 'author':
                 took[n] = _fill(units, queues[g], a, e, x, pb0, played, least, waits[g])
+                for i, _ in took[n]:
+                    elsewhere(i, False)
         if kk == k:
             for n, (a, e, x, g) in enumerate(ws):
                 if took.get(n):
@@ -551,14 +567,21 @@ def story_nights(lib, k, past=None):
     return out
 
 
+NEAR = 2  # weeks either side of a writer's author hour in which the rest of the day plays none of their stories
+
+
 def story_lib(lib, k, sn):
     """Story Hour's library for week k's crate, the rest of the day's: without the stories the genre hours play (any
-    story of a genre that fits its windows) and without the author hour's (sn: story_nights' for the week)."""
+    story of a genre that fits its windows), the author hour's (sn: story_nights' for the week), or any story of the
+    writers of the author hours NEAR weeks either side, so the rest of the day doesn't play a story of theirs just
+    before or after their hour (the round goes in writers' order, one a week)."""
     if not story_windows(k):
         return lib
     k0, gone = date_week(START), {p['i'] + '/' + p['e'].split('|')[0] for nt in sn for p in nt['p']}
+    rnd, author = writers(lib), next((nt['p'][0]['n'] for nt in sn if nt['g'] == 'author' and nt['p']), None)
+    near = {rnd[(rnd.index(author) + d) % len(rnd)] for d in range(-NEAR, NEAR + 1)} if author in rnd else set()
     for u in stories(lib):
-        if u['g'] and u['key'] in fitting(lib, u['g'], k0):
+        if (u['g'] and u['key'] in fitting(lib, u['g'], k0)) or u['a'] in near:
             gone.add(u['key'])
     drop = set()
     for u in stories(lib):
