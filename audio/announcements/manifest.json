@@ -1925,41 +1925,22 @@
     },
     {
      "kind": "sweeper",
-     "year": "1908",
-     "text": "This week on the Jukebox, eleven seventy: nineteen oh eight.",
-     "id": "year-1908",
-     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh eight.",
-     "file": "jukebox/year-1908.mp3",
-     "seconds": 4.5,
+     "year": "1908-09",
+     "text": "This week on the Jukebox, eleven seventy: nineteen oh eight and nineteen oh nine.",
+     "id": "year-1908-09",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh eight and nineteen oh nine.",
+     "file": "jukebox/year-1908-09.mp3",
+     "seconds": 5.58,
      "voice": [
       0.38,
-      3.68
+      4.7
      ],
-     "approved": "2026-12-01",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
-    },
-    {
-     "kind": "sweeper",
-     "year": "1909",
-     "text": "This week on the Jukebox, eleven seventy: nineteen oh nine.",
-     "id": "year-1909",
-     "spoken": "This week on the Jukebox, eleven seventy: nineteen oh nine.",
-     "file": "jukebox/year-1909.mp3",
-     "seconds": 4.5,
-     "voice": [
-      0.38,
-      3.65
-     ],
-     "approved": "2026-12-01",
-     "made": {
-      "model": "hexgrad/Kokoro-82M",
-      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
-      "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-06"
     },
     {
      "kind": "sweeper",
@@ -2153,41 +2134,22 @@
     },
     {
      "kind": "sweeper",
-     "year": "1920",
-     "text": "This week on the Jukebox, eleven seventy: nineteen twenty.",
-     "id": "year-1920",
-     "spoken": "This week on the Jukebox, eleven seventy: nineteen twenty.",
-     "file": "jukebox/year-1920.mp3",
-     "seconds": 4.47,
+     "year": "1920-21",
+     "text": "This week on the Jukebox, eleven seventy: nineteen twenty and nineteen twenty-one.",
+     "id": "year-1920-21",
+     "spoken": "This week on the Jukebox, eleven seventy: nineteen twenty and nineteen twenty-one.",
+     "file": "jukebox/year-1920-21.mp3",
+     "seconds": 5.83,
      "voice": [
       0.38,
-      3.62
+      4.94
      ],
-     "approved": "2026-12-01",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
-    },
-    {
-     "kind": "sweeper",
-     "year": "1921",
-     "text": "This week on the Jukebox, eleven seventy: nineteen twenty-one.",
-     "id": "year-1921",
-     "spoken": "This week on the Jukebox, eleven seventy: nineteen twenty-one.",
-     "file": "jukebox/year-1921.mp3",
-     "seconds": 4.7,
-     "voice": [
-      0.38,
-      3.84
-     ],
-     "approved": "2026-12-01",
-     "made": {
-      "model": "hexgrad/Kokoro-82M",
-      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
-      "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-06"
     },
     {
      "kind": "sweeper",
