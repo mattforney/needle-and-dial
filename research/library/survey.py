@@ -18,6 +18,9 @@ catalogs are planned. Each part writes two files beside this script:
   tapers       the Live Music Archive's most downloaded shows, four for each of the 150 most downloaded artists:
                tracks, lengths, venue, source, and whether the show is stream-only (which keeps it off the air)
   freeform     the netlabels' most downloaded albums under a Creative Commons licence: tracks, lengths, licence
+  freeformmore the netlabels' albums past the first 450, in Free Form's sound (5 Dec): tracks, lengths, licence
+  classicalmore Creative Commons recordings of classical works, for Nocturne (5 Dec): tracks, lengths, licence
+  nocturnesources every item of the Creative Commons sources classicalmore found, read whole (5 Dec)
   gramophone   the Great 78 Project's most downloaded records dated 1926 or earlier that aren't in the catalog, the
                Christmas records or the holds: files, lengths, label, performers. A record published in 1926 is public
                domain in the US from 1 Jan 2027 (the Music Modernization Act: 100 years for those of 1923 to 1946)
@@ -812,9 +815,174 @@ def netlabels():
     write('netlabels', {'albums': albums}, L)
 
 
+# Free Form's sound, as the first pass's shortlist kept to it (4 Dec): downtempo and instrumental hip-hop, jazz, folk
+# and acoustic, world, piano, with ambient, indie and post-rock beside them. Not its sound: noise, grindcore, punk,
+# metal, techno and club tracks, drum and bass, chiptune, industrial and goth, readings.
+FF_IN = re.compile(r'downtempo|trip.?hop|hip.?hop|\bbeats?\b|jazz|folk|acoustic|\bworld\b|piano|lounge|chill|lo.?fi|bossa|latin|balkan|brass|soul|funk'
+                   r'|blues|\bdub\b|reggae|instrumental|songwriter|guitar|cinematic|soundtrack|post.?rock|indie|easy listening|swing|afro|cumbia'
+                   r'|tango|klezmer|gypsy|celtic|bluegrass|country|ambient|electronica', re.I)
+FF_OUT = re.compile(r'noise|grind|crust|punk|hardcore|metal|techno|house|club|trance|drum.?n.?bass|drum and bass|\bdnb\b|dubstep|breakcore|jungle'
+                    r'|chip|8.?bit|tracker|industrial|darkwave|goth|\bebm\b|harsh|power electronics|gabber|hardstyle|minimal|\bidm\b|glitch|doom'
+                    r'|sludge|thrash|dark ambient|audio ?book|reading|spoken|podcast|poetry|radio show|lecture|interview|field recording', re.I)
+
+
+def freeformmore():
+    """More albums for Free Form (Matt, 5 Dec): the netlabels collection's Creative Commons albums past the 450 the
+    first pass read, none the station plays: those whose subjects or title are in its sound first, then those that
+    say nothing of their sound, the 600 most downloaded in all. Tracks, lengths, licence, and the item's description,
+    which often says what the subjects don't."""
+    top = search('collection:netlabels AND mediatype:audio', 'identifier,creator,title,date,licenseurl,downloads,subject', rows=1000, pages=8)
+    with gzip.open(os.path.join(HERE, 'freeform.json.gz'), 'rt', encoding='utf-8') as f:
+        read = set(json.load(f)['albums'])
+    now = {a['i'] for a in catalog('freeform')['s']}
+    sound, bare, why = [], [], Counter()
+    for a in top:
+        i, u = a['identifier'], text(a.get('licenseurl'))
+        s = ' '.join(text(x) for x in lst(a.get('subject'))) + ' ' + text(a.get('title'))
+        if i in read or i in now:
+            why['read before, or on the air'] += 1
+        elif 'creativecommons.org' not in u or '/licenses/sampling/' in u:
+            why['no licence that lets it play'] += 1
+        elif FF_OUT.search(s):
+            why['not the station\'s sound'] += 1
+        elif FF_IN.search(s):
+            sound.append(i)
+        else:
+            bare.append(i)
+    ids = (sound + bare)[:600]
+    print('netlabel albums', len(top), dict(why), 'in its sound', len(sound), 'saying nothing of it', len(bare), 'to read', len(ids), flush=True)
+    by_id = {a['identifier']: a for a in top}
+    got = fetch(ids, 'freeformmore', lambda md: {'item': item(md), 'files': files(md)})
+    out = {}
+    for i in ids:
+        g = got[i]
+        if 'error' in g:
+            out[i] = g
+            continue
+        a, subj = by_id[i], [text(x).lower() for x in lst(by_id[i].get('subject'))]
+        out[i] = {'artist': text(a.get('creator')) or g['item']['creator'], 'album': text(a.get('title')) or g['item']['title'], 'date': (text(a.get('date')) or g['item']['date'])[:10],
+                  'licenseurl': text(a.get('licenseurl')), 'downloads': a.get('downloads'), 'subject': subj[:10], 'sound': i in sound,
+                  'explicit': any('explicit' in x for x in subj), 'restricted': g['item']['restricted'], 'description': g['item']['description'][:400],
+                  'tracks': [[f['name'], f['secs'], f['title'], f['creator'] or f['artist']] for f in once(g['files']) if not f['private']]}
+    ok = {i: a for i, a in out.items() if 'tracks' in a and not a['restricted'] and sum(1 for t in a['tracks'] if 90 <= t[1] <= 600) >= 3}
+
+    def fit(a):
+        return [t for t in a['tracks'] if 90 <= t[1] <= 600]
+
+    def lic(u):
+        return re.sub(r'^https?://creativecommons\.org/(licenses|publicdomain)/', '', u).strip('/') or '(none)'
+    L = ['# Library survey: more for Free Form', '',
+         f'The netlabels collection\'s {len(top)} most downloaded albums, past the 450 the first pass read: {len(sound)} in Free Form\'s sound by their subjects, '
+         f'{len(bare)} saying nothing of it; {len(ids)} read, {len(ok)} with three or more tracks of 1½ to 10 minutes '
+         f'({sum(min(9, len(fit(a))) for a in ok.values())} tracks at nine an album at most, '
+         f'{sum(sum(t[1] for t in fit(a)[:9]) for a in ok.values()) / 3600:.0f} hours).', '',
+         'Left out: ' + ' · '.join(f'{k} {n}' for k, n in why.items()), '',
+         'Licences: ' + ' · '.join(f'{x} {n}' for x, n in Counter(lic(a['licenseurl']) for a in ok.values()).most_common(20)), '',
+         '| Artist | Album | 1½–10 min | Hours (nine at most) | Licence | Subjects | Downloads | Sound |', '|---|---|---|---|---|---|---|---|']
+    for i, a in sorted(ok.items(), key=lambda kv: -(kv[1]['downloads'] or 0)):
+        L.append(f'| {cell(a["artist"], 28)} | {i} ({cell(a["album"], 40)}) | {len(fit(a))} | {sum(t[1] for t in fit(a)[:9]) / 3600:.1f} | {lic(a["licenseurl"])} '
+                 f'| {cell(", ".join(a["subject"][:4]), 50)}{" · explicit" if a["explicit"] else ""} | {a["downloads"] or ""} | {"subjects" if a["sound"] else "?"} |')
+    write('freeformmore', {'albums': out}, L)
+
+
+# Classical works and their performers, for a search of the Archive's Creative Commons recordings (5 Dec): Nocturne
+# plays complete works of the public-domain repertoire, so a recording needs a licence from its performers and a work
+# whose composer's rights have run out. Readings (LibriVox) and Musopen, which Nocturne has read already, are left out.
+CLASSICAL_MORE = ('classical OR symphony OR sonata OR concerto OR quartet OR quintet OR prelude OR fugue OR nocturne OR etude OR mazurka '
+                  'OR overture OR baroque OR orchestra OR orchestral OR "chamber music" OR piano OR cello OR violin OR harpsichord OR organ '
+                  'OR Bach OR Mozart OR Beethoven OR Chopin OR Schubert OR Brahms OR Haydn OR Handel OR Vivaldi OR Liszt OR Schumann '
+                  'OR Mendelssohn OR Debussy OR Satie OR Tchaikovsky OR Dvorak OR Grieg OR Ravel OR Scarlatti OR Telemann OR Purcell')
+
+
+def classicalmore():
+    """Creative Commons recordings of classical works on the Archive, for Nocturne (Matt, 5 Dec): audio items whose
+    subjects or title name the repertoire, under a Creative Commons licence or public-domain mark, LibriVox and Musopen
+    left out, the 400 most downloaded: tracks, lengths, licence, and the description, which says who plays and where
+    the recording comes from (an upload of a commercial or pre-1926 recording is no use, whatever licence it claims)."""
+    q = f'(subject:({CLASSICAL_MORE}) OR title:({CLASSICAL_MORE})) AND mediatype:audio'
+    top = search(q, 'identifier,title,creator,date,licenseurl,downloads,subject,collection', rows=1000, pages=6)
+    why, keep = Counter(), []
+    for d in top:
+        i, u, col = d['identifier'], text(d.get('licenseurl')), ' '.join(text(c) for c in lst(d.get('collection'))).lower()
+        if 'creativecommons.org' not in u:
+            why['no Creative Commons licence or mark'] += 1
+        elif 'librivox' in i.lower() or 'librivox' in col:
+            why['a reading'] += 1
+        elif 'musopen' in i.lower() or 'musopen' in text(d.get('creator')).lower():
+            why['Musopen, read before'] += 1
+        elif re.search(r'podcast|hpr\d|radio show|lecture', i + ' ' + text(d.get('title')), re.I):
+            why['a podcast or talk'] += 1
+        else:
+            keep.append(d)
+    ids = [d['identifier'] for d in keep[:400]]
+    print('classical items', len(top), dict(why), 'to read', len(ids), flush=True)
+    got = fetch(ids, 'classicalmore', lambda md: {'item': item(md), 'files': files(md)})
+    by_id = {d['identifier']: d for d in keep}
+    out = {}
+    for i in ids:
+        g = got[i]
+        if 'error' in g:
+            out[i] = g
+            continue
+        d = by_id[i]
+        out[i] = {'title': text(d.get('title')) or g['item']['title'], 'creator': text(d.get('creator')) or g['item']['creator'],
+                  'date': (text(d.get('date')) or g['item']['date'])[:10], 'licenseurl': text(d.get('licenseurl')), 'downloads': d.get('downloads'),
+                  'subject': [text(x).lower() for x in lst(d.get('subject'))][:10], 'collection': lst(d.get('collection'))[:4],
+                  'restricted': g['item']['restricted'], 'description': g['item']['description'],
+                  'tracks': [[f['name'], f['secs'], f['title'], f['creator'] or f['artist']] for f in once(g['files']) if not f['private']]}
+    ok = {i: a for i, a in out.items() if a.get('tracks') and not a['restricted']}
+
+    def lic(u):
+        return re.sub(r'^https?://creativecommons\.org/(licenses|publicdomain)/', '', u).strip('/') or '(none)'
+    L = ['# Library survey: Creative Commons classical for Nocturne', '',
+         f'{len(top)} audio items naming the repertoire, most downloaded first; {len(keep)} under a Creative Commons licence or mark, '
+         f'not readings, Musopen or podcasts; {len(ids)} read, {len(ok)} with MP3s ({sum(sum(t[1] for t in a["tracks"]) for a in ok.values()) / 3600:.0f} hours).', '',
+         'Left out: ' + ' · '.join(f'{k} {n}' for k, n in why.items()), '',
+         'Licences: ' + ' · '.join(f'{x} {n}' for x, n in Counter(lic(a['licenseurl']) for a in ok.values()).most_common(20)), '',
+         '| Item | Title | Creator | Tracks | Hours | Licence | Downloads |', '|---|---|---|---|---|---|---|']
+    for i, a in sorted(ok.items(), key=lambda kv: -(kv[1]['downloads'] or 0)):
+        L.append(f'| {i} | {cell(a["title"], 50)} | {cell(a["creator"], 30)} | {len(a["tracks"])} | {sum(t[1] for t in a["tracks"]) / 3600:.1f} | {lic(a["licenseurl"])} | {a["downloads"] or ""} |')
+    write('classicalmore', {'items': out}, L)
+
+
+# The sources classicalmore found whose recordings their performers or label put under Creative Commons, read whole
+# (5 Dec): Eric Pancer's recordings of the University of Chicago Symphony Orchestra, the DuPage Symphony Orchestra and
+# their ensembles; the OnClassical label; Martha Goldstein's piano recordings (the Al Goldstein collection).
+NOCTURNE_SOURCES = {'Eric Pancer (University of Chicago, DuPage Symphony)': 'creator:("Eric Pancer")',
+                    'OnClassical': 'identifier:onclassical* OR subject:onclassical OR description:"onclassical.com"',
+                    'Martha Goldstein': '"Martha Goldstein"'}
+
+
+def nocturnesources():
+    """Every item of the sources classicalmore found worth reading whole, for Nocturne: tracks, lengths, licence and
+    description (who plays, the works and their composers)."""
+    pools, items = {}, {}
+    for name, q in NOCTURNE_SOURCES.items():
+        docs = search(f'({q}) AND mediatype:audio', 'identifier,title,creator,date,licenseurl,downloads,subject', rows=500)
+        pools[name] = docs
+        time.sleep(PAUSE)
+    ids = list(dict.fromkeys(d['identifier'] for docs in pools.values() for d in docs))
+    got = fetch(ids, 'nocturnesources', lambda md: {'item': item(md), 'files': files(md)})
+    for i in ids:
+        g = got[i]
+        if 'error' in g:
+            items[i] = g
+            continue
+        items[i] = dict(g['item'], tracks=[[f['name'], f['secs'], f['title'], f['creator'] or f['artist']] for f in once(g['files']) if not f['private']])
+    L = ['# Library survey: Nocturne\'s Creative Commons sources, whole', '']
+    for name, docs in pools.items():
+        L += [f'## {name}: {len(docs)} items', '']
+        for d in docs:
+            it = items.get(d['identifier'], {})
+            tr = it.get('tracks', [])
+            L.append(f"- {d['identifier']} | {cell(d.get('title'), 60)} | {cell(d.get('creator'), 30)} | {len(tr)} tracks, {sum(t[1] for t in tr) / 3600:.1f} h | {text(d.get('licenseurl')) or 'no licence stated'} | {d.get('downloads') or 0} dl")
+        L.append('')
+    write('nocturnesources', {'pools': pools, 'items': items}, L)
+
+
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
-         'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf}
+         'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources}
 
 
 def main(asked):

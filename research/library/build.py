@@ -408,7 +408,7 @@ def christmas(screen):
              'otr': christmas_episodes(screen, picks), 'storytime': christmas_readings(screen, picks), 'countdown': countdown()}
     write(added, 'research', 'christmas', 'added.json')
     H = programs(read('catalog', 'holiday.json'), picks, added)
-    order = ['from', 'to', 'note', *STATIONS, 'storytime', 'gramophone', 'tapers', 'jukebox']
+    order = ['from', 'to', 'note', *STATIONS, 'storytime', 'gramophone', 'tapers', 'jukebox', 'nocturne']
     write({k: H[k] for k in order if k in H} | {k: v for k, v in H.items() if k not in order}, 'catalog', 'holiday.json')
     n = sum(len(s['e']) for v in added['otr'].values() for s in v)
     print(f"Christmas: {n} old-time radio episodes, {sum(len(x['stories']) for x in added['storytime'])} stories and "
@@ -692,6 +692,153 @@ FREEFORM_PICKS = [
     ('mmm018', 'Toys for Elliot', 'The National Tapes'),
     ('rb093', 'moji moji', 'N'),
 ]
+# The second round (Matt's picks of 5 Dec in the doc "More music for Nocturne and Free Form": every album), from the
+# survey of the netlabels past the first pass's 450 (freeformmore.json.gz), under the doc's names for artist and album.
+FREEFORM_MORE = [
+    ('45rpm0392010NamelessDancers-RainCafe', 'Nameless Dancers', 'Rain Cafe'),
+    ('DWK114', 'Anitek', 'Sae Yeon'),
+    ('DWK154', 'Thegntlmn', 'Earbuds'),
+    ('SSTAR03', 'Koan', 'Fulfilled Wish EP'),
+    ('DWK383', 'Jazz One Beats', 'The MPC Files'),
+    ('Mam135-Evenings-NorthDormEp', 'Evenings', 'North Dorm EP'),
+    ('DWK100', 'Frenic', 'Lessons From The Past'),
+    ('DWK137', 'Jenova 7 & Mr. Moods', 'Time Travellers'),
+    ('siro378HexagoneSun-SubtleGrowth', 'Hexagon Sun', 'Subtle Growth'),
+    ('BSXE0002', 'Tha Silent Partner', 'Tha Complete Platters Sessions XE'),
+    ('foot054', 'Flu', '... e a alegria continua'),
+    ('brokenkites_the_envious_dead', 'Brokenkites', 'The Envious Dead'),
+    ('12rec.024', 'Skism', 'Skism EP'),
+    ('45rpm0462011AlexeyKarpov-Lorca', 'Alexey Karpov', 'Lorca'),
+    ('lokw001', 'Moosefrog', 'Come EP'),
+    ('diginet006', 'spaceTourist', 'last year summer'),
+    ('DWK025', 'Skipless', 'Jazzamentals EP'),
+    ('1bit_020', 'Frank Molder', 'Firefox'),
+    ('DWK365', 'Leon', 'Philosophy'),
+    ('Ray_Garrido_-_Tropicotrip', 'Ray Garrido', 'Tropicotrip'),
+    ('NS031', 'Rho', 'Breathing Through the Liquid System'),
+    ('nws.bpm030', 'mb3', 'mix for TEDx 1: music for coffee breaks'),
+    ('DWK180', 'Nora Naughty', 'Parts Of My Life'),
+    ('siro423HuCreix-FarFromMyLostHistory', 'Hu Creix', 'Far From My Lost History'),
+    ('siro103Jackjack-Guess', 'JackJack', 'Guess'),
+    ('polygon011', 'Tecx', 'Sound, Exit and Stop.'),
+    ('TheDangerGirlStarship-Teenager', 'The Danger Girl Starship', 'Teenager'),
+    ('qd4235', 'Acid42', 'Madlangkanta'),
+    ('BSXE0001', 'Just Plain Ant', 'Songs About Something XE'),
+    ('nivel_del_mar_vol1', 'Nivel del Mar', 'Sounds for Soulsurfers'),
+    ('birdsong017', 'Beatmapper', 'birdsong remixes'),
+    ('ca229_h', 'Humberto Luis Schenone', 'Um Perto, a Percussion Trip'),
+    ('EXT003', 'Kusudama', 'Jazz TV'),
+    ('ca336_r', 'Rara', 'Krautfeuer'),
+    ('top.12', 'top-40.org', 'Summer Time'),
+    ('headphonica.hpcd096', 'The Plastic Jazz Orchestra', '39°'),
+    ('ca485_dv', 'Diversion Voice', 'Underwater'),
+    ('badpanda073', 'Baby Jazz', 'badpanda073'),
+    ('qd-4218', 'David Chen', 'Down with the New'),
+    ('losttigres', 'Lost Tigres', 'Extra sound from da black universe'),
+    ('ca281_meg', 'Menhirs of Er Grah', 'Live on Vombat Radio'),
+    ('ca325_d', 'dmyra', 'Unpollution'),
+    ('Vkrsnl039IshtarOmbre', 'Ishtar', 'Ishtar Ombre'),
+    ('ca334_meg', 'Menhirs of Er Grah', 'Live in London'),
+    ('csr065', 'Pee Bug', 'The Reckoning'),
+    ('Kil035-ElectricHambone-DownturnBoogie', 'Electric Hambone', 'Downturn Boogie'),
+    ('ca401_d', 'dmyra', 'Anyday Calliope'),
+    ('ca466_y', 'Yonograph', 'Silent Opening'),
+    ('SixtySixNorth_ConvergenceVol1', 'SixtySixNorth', 'Convergence Vol.1'),
+    ('LTE_Kuzumaki_Sessions', 'Lonesome Tofu Expressway', 'The Kuzumaki Sessions'),
+    ('diymVA05', 'Various artists', 'DIY Music 5'),
+    ('pmc048', 'Richard Whyte', 'Wireless'),
+    ('MFR015', 'echoes', 'Tonight The Lone Wolf Rides Alone'),
+    ('MFR003', 'Shacker', 'The Dimly Lit Room'),
+    ('12rec059', 'Derrick Hart', 'Songs From A Cross (The Sea)'),
+    ('ar-bsides01-dana-hilliot-2003-2005', 'Dana Hilliot', 'B-sides 2003–2005'),
+    ('foot009', 'eXp', 'Shades Of Grey (and other short stories)'),
+    ('sis02', 'Sun, Cancelled', 'On My 8th Day at Sea EP'),
+    ('trastienda020', 'MadreOceano', 'Eleven Songs written & recorded on the bathtub'),
+    ('NS057', 'Art Sonic', 'Roadside Sketches'),
+    ('mr_duke_keys', 'Mr Duke', "I Can't Find My Keys"),
+    ('12rec.045', 'Protestant Work Ethic', 'Turned, and Turning EP'),
+    ('siro743Meklabor-PrimaVara', 'Meklabor', 'Prima Vara'),
+    ('JTREP01', 'Disrupt', 'Roots Matrix EP'),
+    ('Brass_Islands_of_Dub', 'Mikuś', 'Brass Islands of Dub'),
+    ('messian_dread_-_reasonings_in_dub_-_2006_net_album', 'Messian Dread', 'Reasonings In Dub'),
+    ('Starfrosch-DubLife', 'Starfrosch', 'Dub Life'),
+    ('bd0001', 'Baroque Dub', 'Version Excursions'),
+    ('messian_dread_-_roots_and_culture_-_2007', 'Messian Dread', 'Roots And Culture'),
+    ('EAR010', 'Wrexsoul', 'Accelerating To the Sun'),
+    ('45rpm0362010Eugenekha-ElectricDreadlocks', 'EugeneKha', 'Electric Dreadlocks'),
+    ('emb016', 'Terminal Sound System', 'The Unquiet Sun'),
+    ('JTREP06', 'Tapes', 'Compuriddims'),
+    ('JTREP03', 'Blue Vitriol', 'They Went To Titan'),
+    ('phoke41', 'Christian Bjoerklund', 'Skapmat EP'),
+    ('BSMX0047', 'mabafu', 'Little Boy'),
+    ('kpu048', 'Dub Jay', 'Mai EP'),
+    ('DPH044', 'R-Juna', 'Rockers Dub'),
+    ('moulin016', 'atone', 'un an plus tard EP'),
+    ('Breathe_01', 'Various artists', 'Breathe 01'),
+    ('45rpm0422010ToxicChicken-GifkipOrchestra', 'Toxic Chicken', 'GIFKIP ORCHESTRA'),
+    ('ca262_o', 'Orquestra Popular De Paio Pires', 'Orquestra Popular De Paio Pires'),
+    ('birdsong028', 'Cherly KaCherly', 'Drop a 4 note Soundtrack'),
+    ('placesofimportance', 'Ambient Collective', 'Places Of Importance'),
+    ('mia050', 'Various artists', 'Lighted Apartment Compilation'),
+    ('frec007', 'Various artists', 'Debussy Bach Restaurant'),
+    ('sfp04', 'Coax', 'Artifacts and Discovery'),
+    ('le003', 'Seestrings', 'Oh My God, Am I Here All Alone?'),
+    ('prep30', 'Various artists', 'prepost tredve'),
+    ('ca315_fp', 'Fabrizio Paterlini', 'Viandanze'),
+    ('1bit_016', 'Kiorda Daekin', 'Introduction'),
+    ('PL007', 'Nyctalgia', 'Time Changed Everything'),
+    ('siro782SwinDeorin-MoonflowerEp', 'Swin Deorin', 'Moonflower EP'),
+    ('brh03_V._A._-_Breathe_03', 'Various artists', 'Breathe 03'),
+    ('siro442OnceWereGhosts-TransientSilence', 'Once Were Ghosts', 'Transient Silence'),
+    ('EarLand3', 'East Island', 'Sadly Brain The Album'),
+    ('sfp14', 'Coax', 'From the Endless Auburn'),
+    ('ffs62', 'I.V.Lab', 'Last Journey Before The Storm'),
+    ('epa015', 'Felipe Baradit Stevenson', 'ambientales'),
+    ('sub048', 'Zen Savauge', 'Inconnu'),
+    ('JON7NET016', 'Various artists', 'Sound Without Film remixes'),
+    ('ffs06', 'Dsrv', 'Amateur'),
+    ('BLUnderwood_The_Maze_of_Shadows', 'BLUnderwood', 'The Maze of Shadows'),
+    ('nws.bpm032', 'indip', "danse d'ouverture"),
+    ('rain014', 'Martin Dot', 'For You'),
+    ('waag_rel149', 'Cousin Silas', 'Cousin Silas & Friends, Vol. 8, Part 6'),
+    ('monokrak86SonorefictionisolatedSounds', 'Sonorefiction', 'Isolated Sounds'),
+    ('JON7NET015', 'Jon 7', 'Sound Without Film'),
+    ('tA_A_pnov30', 'photophob', 'november 30'),
+    ('BSOG0045', 'Nic Bommarito', 'A Quiet Age'),
+    ('HeroinesOfTheU.s.s.r-AMapOfLostCauses', 'Heroines of the U.S.S.R', 'A Map of Lost Causes'),
+    ('CANDY014', 'Various artists', 'Burning Chocolate'),
+    ('12rec.037', 'Nic Bommarito', 'Taciturn'),
+    ('moulin002', 'dudley', 'seasonal lp'),
+    ('AH002_orange_crush_-_the_fields', 'Orange Crush', 'The Fields'),
+    ('USR-012', '1984', 'Ritorno a casa in un pomeriggio estivo'),
+    ('pj012', 'Sister Benz', 'e.p.'),
+    ('sis05', 'The London Apartments', 'Dialogue Of One'),
+    ('LovelyBallet001', 'Various artists', '2007 Rhâââ Lovely Festival Compilation'),
+    ('ca317_mum', 'Magical Unicellular Music', 'Kampuchea, my Kampuchea'),
+    ('sis01', 'Sepia Hours', 'Five Thousand Steps EP'),
+    ('USR-007', 'Pro Audio', "Saturday We're Even"),
+    ('csr070', 'the wades', 'greatest hits'),
+    ('ca365_ss', 'Sakee Sed', 'Alle basi della roncola'),
+    ('brec007', 'Kiselnye Berega', 'Chernotrop'),
+    ('trastienda016', 'Hubre', 'January Have Others'),
+    ('emb020', 'A Beautiful Machine', 'Another Time EP'),
+    ('MFR001', 'Shacker', 'Knowing Her Best, Blackbeard Defends the Open Sea'),
+    ('csr034', 'Bruce Lenkei', 'Indolent Perambulation'),
+    ('AH003_corwin_trails_-_corwin_trails', 'Corwin Trails', 'Corwin Trails'),
+    ('12rec.029', 'El Senor Ciuf Ciuf', 'As Seen From Above'),
+    ('open004', 'Tesla Ghost', 'TakeOff EP'),
+    ('sel02', 'M.a.z.c.a', 'first hour of summer'),
+    ('JAM-008', "The I Love You But I'm Not In Love With Yous", 'Long Live Jimmy Tango'),
+    ('moulin005', 'dirge', 'fountain ep'),
+    ('trastienda021', 'Los Tiki Phantoms', 'Demo Sessions'),
+    ('pncd05', 'Lluvia Acida & Ursula Calderón', 'Kuluana'),
+    ('MFR004', 'Bike', 'How Is That Possible'),
+    ('iatmp3002', 'The Grand Opening', 'Location EP'),
+    ('trastienda007', 'Waiting Room', 'V.A.N.'),
+    ('drcm12', 'Various artists', 'Marginales Vol. 1'),
+    ('siro590Galati-WideOpenSpaces', 'Galati', 'Wide Open Spaces'),
+    ('MFR010', 'Bike', 'Stroke Me Gently, Lady Luck'),
+]
 # The Taper's Section: all 55 concerts of the doc's table, the five marked for explicit lyrics among them (Matt set
 # them to Add).
 TAPERS_PICKS = [
@@ -720,7 +867,7 @@ CHOPIN_ITEM = 'musopen-chopin-complete-works-flac'  # Nocturne: the doc's "More 
 
 def licence_name(url):
     """"http://creativecommons.org/licenses/by-nc-nd/3.0/us/" to "CC BY-NC-ND 3.0 US", as the catalog writes it."""
-    m = re.search(r'licenses/([a-z-]+)/([\d.]+)(?:/([a-z]{2}))?', url or '')
+    m = re.search(r'licenses/([a-z-]+)/([\d.]+)(?:/([a-z]{2})(?=/|$))?', url or '')
     if not m:
         return ''
     return ' '.join(['CC', m.group(1).upper(), m.group(2)] + ([m.group(3).upper()] if m.group(3) else []))
@@ -746,26 +893,31 @@ def same_artist(a, b):
 
 def freeform(screen):
     """Each picked album's tracks of 1 1/2 to 10 minutes, nine at most (the first catalog's rules), under the doc's
-    names for artist and album; a track's own artist only where it isn't the album's."""
-    data, cat = load('freeform')['albums'], read('catalog', 'freeform.json')
+    names for artist and album; a track's own artist only where it isn't the album's. The first round's picks, then the
+    second's (FREEFORM_MORE), each from its survey."""
+    cat = read('catalog', 'freeform.json')
     have = {a['i'] for a in cat['s']}
     added = 0
-    for i, artist, album in FREEFORM_PICKS:
-        if i in have:
-            continue
-        a, tracks = data[i], []
-        for f, secs, title, who in a['tracks']:
-            if not 90 <= secs <= 600:
+    for picks, survey in ((FREEFORM_PICKS, 'freeform'), (FREEFORM_MORE, 'freeformmore')):
+        data = load(survey)['albums']
+        for i, artist, album in picks:
+            if i in have:
                 continue
-            t = track_title(title, [artist, a.get('artist') or '', who])
-            if screen.holds(f'{i}|{f}', t, f'Free Form, {artist}, {album}'):
-                continue
-            tracks.append(f"{f}|{round(secs)}|{t}|{'' if same_artist(who, artist) else who}")
-            if len(tracks) == 9:
-                break
-        if len(tracks) >= 3:
-            cat['s'].append({'i': i, 'a': artist, 'al': '' if album == i else album, 'l': licence_name(a['licenseurl']), 't': tracks})
-            added += 1
+            a, tracks = data[i], []
+            for f, secs, title, who in a['tracks']:
+                if not 90 <= secs <= 600:
+                    continue
+                t = track_title(title, [artist, a.get('artist') or '', who])
+                if screen.holds(f'{i}|{f}', t, f'Free Form, {artist}, {album}'):
+                    continue
+                who = re.sub(r'\s*\|\s*', ', ', who or '')  # "Cousin Silas | Tim Jones": the line's own separator
+                tracks.append(f"{f}|{round(secs)}|{t}|{'' if same_artist(who, artist) else who}")
+                if len(tracks) == 9:
+                    break
+            if len(tracks) >= 3:
+                cat['s'].append({'i': i, 'a': artist, 'al': '' if album == i else album, 'l': licence_name(a['licenseurl']), 't': tracks})
+                have.add(i)
+                added += 1
     dump_catalog(cat, 'catalog', 'freeform.json')
     print(f"Free Form: {added} albums added, {len(cat['s'])} in all, {sum(len(a['t']) for a in cat['s'])} tracks")
 
@@ -795,14 +947,27 @@ def tapers(screen):
 
 def nocturne(screen):
     """Between the works, Musopen's complete Chopin (214 pieces, CC0) in place of the 99 from its smaller collection,
-    most of them the same recordings: each piece under its file's name, with its pianist."""
+    most of them the same recordings: each piece under its file's name, with its pianist. Then the second round's works
+    (nocturne_more.py), each naming its upload, after the works the catalog has; and those of them the Christmas
+    programming plays too, as catalog/holiday.json's nocturne."""
+    import nocturne_more
     works, cat = load('nocturne')['items'][CHOPIN_ITEM]['works'], read('catalog', 'nocturne.json')
     lines = []
     for f, secs, _title, player, _album in sorted((w for ws in works.values() for w in ws), key=lambda w: w[0].lower()):
         lines.append(f"{f}|{round(secs)}|{f.rsplit('.', 1)[0].replace('|', '/')}|{player}")
     cat['fi'], cat['f'] = CHOPIN_ITEM, lines
+    more, xmas = nocturne_more.works()
+    have = {(w.get('i', cat['i']), w['n']) for w in cat['w']}
+    added = [w for w in more if (w['i'], w['n']) not in have]
+    cat['w'] += added
+    cat = {k: cat[k] for k in ('k', 'i', 'w', 'fi', 'f')}  # the works before the pieces between them, as the file had them
     dump_catalog(cat, 'catalog', 'nocturne.json')
-    print(f"Nocturne: {len(lines)} Chopin pieces between the works ({sum(int(x.split('|')[1]) for x in lines) / 3600:.1f} hours)")
+    H = read('catalog', 'holiday.json')
+    H['nocturne'] = {'w': xmas}
+    write(H, 'catalog', 'holiday.json')
+    hours = lambda ws: sum(int(t.split('|')[1]) for w in ws for t in w['t']) / 3600  # noqa: E731
+    print(f"Nocturne: {len(lines)} Chopin pieces between the works ({sum(int(x.split('|')[1]) for x in lines) / 3600:.1f} hours); "
+          f"{len(added)} works added, {len(cat['w'])} in all ({hours(cat['w']):.1f} hours); {len(xmas)} for the Christmas programming too ({hours(xmas):.1f} hours)")
 
 
 # ---- The old-time radio stations: every episode of the picked series ----------------------------------------------

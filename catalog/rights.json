@@ -1,13 +1,13 @@
 {
- "made": "2026-12-05",
+ "made": "2026-12-06",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
-  "cc0": 9,
-  "creative commons": 156,
-  "items": 2732,
-  "no licence stated": 1597,
-  "public domain dedication": 19,
-  "public domain mark": 951
+  "cc0": 28,
+  "creative commons": 362,
+  "items": 3418,
+  "no licence stated": 1703,
+  "public domain dedication": 149,
+  "public domain mark": 1176
  },
  "other licences": {},
  "licences": {
@@ -19,9 +19,21 @@
    "CC BY-NC-ND 2.5",
    "https://creativecommons.org/licenses/by-nc-nd/2.5/"
   ],
+  "by-nc-nd/2.5/ch": [
+   "CC BY-NC-ND 2.5 CH",
+   "https://creativecommons.org/licenses/by-nc-nd/2.5/ch/"
+  ],
   "by-nc-nd/3.0": [
    "CC BY-NC-ND 3.0",
    "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+  ],
+  "by-nc-nd/3.0/de": [
+   "CC BY-NC-ND 3.0 DE",
+   "https://creativecommons.org/licenses/by-nc-nd/3.0/de/"
+  ],
+  "by-nc-nd/3.0/nz": [
+   "CC BY-NC-ND 3.0 NZ",
+   "https://creativecommons.org/licenses/by-nc-nd/3.0/nz/"
   ],
   "by-nc-nd/3.0/us": [
    "CC BY-NC-ND 3.0 US",
@@ -35,6 +47,10 @@
    "CC BY-NC-SA 2.0",
    "https://creativecommons.org/licenses/by-nc-sa/2.0/"
   ],
+  "by-nc-sa/2.0/de": [
+   "CC BY-NC-SA 2.0 DE",
+   "https://creativecommons.org/licenses/by-nc-sa/2.0/de/"
+  ],
   "by-nc-sa/2.0/fr": [
    "CC BY-NC-SA 2.0 FR",
    "https://creativecommons.org/licenses/by-nc-sa/2.0/fr/"
@@ -42,6 +58,14 @@
   "by-nc-sa/2.5": [
    "CC BY-NC-SA 2.5",
    "https://creativecommons.org/licenses/by-nc-sa/2.5/"
+  ],
+  "by-nc-sa/2.5/il": [
+   "CC BY-NC-SA 2.5 IL",
+   "https://creativecommons.org/licenses/by-nc-sa/2.5/il/"
+  ],
+  "by-nc-sa/2.5/pe": [
+   "CC BY-NC-SA 2.5 PE",
+   "https://creativecommons.org/licenses/by-nc-sa/2.5/pe/"
   ],
   "by-nc-sa/3.0": [
    "CC BY-NC-SA 3.0",
@@ -62,6 +86,14 @@
   "by-nc/1.0": [
    "CC BY-NC 1.0",
    "https://creativecommons.org/licenses/by-nc/1.0/"
+  ],
+  "by-nc/2.0": [
+   "CC BY-NC 2.0",
+   "https://creativecommons.org/licenses/by-nc/2.0/"
+  ],
+  "by-nc/2.5": [
+   "CC BY-NC 2.5",
+   "https://creativecommons.org/licenses/by-nc/2.5/"
   ],
   "by-nc/3.0": [
    "CC BY-NC 3.0",
@@ -87,9 +119,29 @@
    "CC BY-ND 4.0",
    "https://creativecommons.org/licenses/by-nd/4.0/"
   ],
+  "by-sa/2.0/uk": [
+   "CC BY-SA 2.0 UK",
+   "https://creativecommons.org/licenses/by-sa/2.0/uk/"
+  ],
+  "by-sa/3.0": [
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "by-sa/3.0/us": [
+   "CC BY-SA 3.0 US",
+   "https://creativecommons.org/licenses/by-sa/3.0/us/"
+  ],
   "by-sa/4.0": [
    "CC BY-SA 4.0",
    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "by/2.0/uk": [
+   "CC BY 2.0 UK",
+   "https://creativecommons.org/licenses/by/2.0/uk/"
+  ],
+  "by/2.5": [
+   "CC BY 2.5",
+   "https://creativecommons.org/licenses/by/2.5/"
   ],
   "by/3.0": [
    "CC BY 3.0",
@@ -105,27 +157,196 @@
    "by-nc-nd/3.0",
    "Claudio Perez P. 001 Records Netlabel"
   ],
+  "12rec.024": [
+   "by-nc-sa/2.5",
+   "David Grogan"
+  ],
   "12rec.026": [
    "by-nc-sa/2.5",
    "James Gardner"
+  ],
+  "12rec.029": [
+   "by-nc-sa/2.5",
+   "oliviero farneti"
   ],
   "12rec.036": [
    "by-nc-sa/2.5",
    "Fred Baty"
   ],
+  "12rec.037": [
+   "by-nc-sa/2.5",
+   "Nic Bommarito"
+  ],
+  "12rec.045": [
+   "by-nc-sa/2.0/de",
+   "Simon Usaty"
+  ],
   "12rec.054": [
    "by-nc-sa/3.0/de",
    "Giulio Frausin"
   ],
+  "12rec059": [
+   "by-nc-sa/3.0/de",
+   "Derrick Hart"
+  ],
   "14march1995radio-azteca": [
    "by-nd/4.0"
+  ],
+  "1bit_016": [
+   "by-nc-sa/2.5",
+   "1bit wonder"
+  ],
+  "1bit_020": [
+   "by-nc-sa/2.5",
+   "1bit wonder"
   ],
   "2002-10-12SpanishNumbersStation5880Khz0521Utc": [
    "by-nc/3.0",
    "WA4CZD"
   ],
+  "45rpm0362010Eugenekha-ElectricDreadlocks": [
+   "by-nc-nd/3.0",
+   "EugeneKha"
+  ],
+  "45rpm0392010NamelessDancers-RainCafe": [
+   "by-nc-nd/3.0",
+   "Nameless Dancers"
+  ],
+  "45rpm0422010ToxicChicken-GifkipOrchestra": [
+   "by-nc-nd/3.0",
+   "Toxic Chicken"
+  ],
+  "45rpm0462011AlexeyKarpov-Lorca": [
+   "by-nc-nd/3.0",
+   "Alexey Karpov"
+  ],
+  "AH002_orange_crush_-_the_fields": [
+   "by-nc-nd/2.5",
+   "Orange Crush"
+  ],
+  "AH003_corwin_trails_-_corwin_trails": [
+   "by-nc-nd/2.5",
+   "Corwin Trails"
+  ],
+  "AOC13R": [
+   "by-sa/3.0",
+   "Gianluca Luisi / onclassical.com"
+  ],
+  "AOC17V": [
+   "by-sa/3.0",
+   "Pierre Feraux / onclassical.com"
+  ],
+  "AOC1R": [
+   "by-sa/3.0",
+   "Giampaolo Stuani / onclassical.com"
+  ],
+  "AOC20R": [
+   "by-sa/3.0",
+   "Quartetto Materassi / onclassical.com"
+  ],
+  "AOC24R": [
+   "by-sa/3.0",
+   "Roberto Poli / onclassical.com"
+  ],
+  "AOC25B": [
+   "by-nc-sa/3.0"
+  ],
+  "AOC26B": [
+   "by-nc-sa/3.0"
+  ],
+  "AOC31LR": [
+   "by-nc-sa/3.0",
+   "Jacopo Salvatori / onclassical.com"
+  ],
+  "AOC33B": [
+   "by-nc-sa/3.0",
+   "Simone Stella / onclassical.com"
+  ],
+  "AOC34B": [
+   "by-nc-sa/3.0",
+   "Simone Stella / onclassical.com"
+  ],
+  "AOC3R": [
+   "by-sa/3.0",
+   "Marco Tezza / onclassical.com"
+  ],
+  "AOC5LR": [
+   "by-sa/3.0",
+   "Daniele Petralia / onclassical.com"
+  ],
+  "AOC7Cs-twin_904": [
+   "by-sa/3.0",
+   "Gianluca Luisi / onclassical.com"
+  ],
+  "BLUnderwood_The_Maze_of_Shadows": [
+   "by-nc/2.5",
+   "BLUnderwood"
+  ],
+  "BSMX0047": [
+   "by-nc-nd/3.0",
+   "Sebastian Nuszbaum"
+  ],
+  "BSOG0045": [
+   "by-nc-sa/3.0",
+   "Nic Bommarito"
+  ],
+  "BSXE0001": [
+   "by-nc-nd/3.0",
+   "Just Plain Ant"
+  ],
+  "BSXE0002": [
+   "by-nc-nd/3.0",
+   "Tha Silent Partner"
+  ],
+  "BachOrganWorksByJamesKibbie": [
+   "by-nc-nd/3.0",
+   "James Kibbie"
+  ],
+  "Bach_Original_works_and_transcriptions-6556": [
+   "by-nc-nd/2.0",
+   "Felipe Sarro, Felipe Sarro"
+  ],
+  "Bach_Well-Tempered_Clavier_BOOK_ONE": [
+   "by-nc-nd/2.5",
+   "Mr. S D Rodrian"
+  ],
+  "Bach_Well-Tempered_Clavier_BOOK_TWO": [
+   "by-nc-nd/2.5",
+   "Mr. S D Rodrian"
+  ],
+  "BlackKeyEtude": [
+   "by-sa/2.0/uk",
+   "Martha Goldstein"
+  ],
+  "Brass_Islands_of_Dub": [
+   "by-nc-nd/3.0",
+   "Mikuś"
+  ],
+  "Breathe_01": [
+   "by-nc-nd/3.0",
+   "Breathe Compilations / Various Artists"
+  ],
   "BuzzerMorse6102010": [
    "by/3.0"
+  ],
+  "CANDY014": [
+   "by-nc-nd/2.5",
+   "V.A."
+  ],
+  "COMPLETE_MOZART_PIANO_SONATAS": [
+   "by-nc-nd/2.5",
+   "Mr. S D Rodrian"
+  ],
+  "Complete_Chopin_Nocturnes": [
+   "by-nc-nd/2.5",
+   "S D Rodrian"
+  ],
+  "DPH044": [
+   "by-nc-nd/4.0"
+  ],
+  "DWK025": [
+   "by-nc-nd/3.0",
+   "Skipless"
   ],
   "DWK031": [
    "by-nc-nd/3.0",
@@ -147,6 +368,14 @@
    "by-nc-nd/3.0",
    "Esbe"
   ],
+  "DWK100": [
+   "by-nc-nd/3.0",
+   "Frenic"
+  ],
+  "DWK114": [
+   "by-nc-nd/3.0",
+   "Anitek"
+  ],
   "DWK119": [
    "by-nc-nd/3.0",
    "Jenova 7"
@@ -154,6 +383,10 @@
   "DWK123": [
    "by-nc-nd/3.0",
    "ProleteR"
+  ],
+  "DWK137": [
+   "by-nc-nd/3.0",
+   "Jenova 7 & Mr. Moods"
   ],
   "DWK138": [
    "by-nc-nd/3.0",
@@ -163,6 +396,10 @@
    "by-nc-nd/3.0",
    "Boogie Belgique"
   ],
+  "DWK154": [
+   "by-nc-nd/3.0",
+   "Thegntlmn"
+  ],
   "DWK155": [
    "by-nc-nd/3.0",
    "Poldoore"
@@ -170,6 +407,10 @@
   "DWK163": [
    "by-nc-nd/3.0",
    "deeB"
+  ],
+  "DWK180": [
+   "by-nc-nd/3.0",
+   "Nora Naughty"
   ],
   "DWK217": [
    "by-nc-nd/3.0",
@@ -182,6 +423,25 @@
   "DWK315": [
    "by-nc-nd/3.0",
    "Anitek"
+  ],
+  "DWK365": [
+   "by-nc-nd/4.0",
+   "Leon"
+  ],
+  "DWK383": [
+   "by-nc-nd/4.0",
+   "Jazz One Beats"
+  ],
+  "EAR010": [
+   "by-nc-nd/2.5",
+   "Wrexsoul"
+  ],
+  "EXT003": [
+   "by-nc-nd/3.0"
+  ],
+  "EarLand3": [
+   "by-nc-nd/2.0",
+   "East Island"
   ],
   "EnglishManShortwaveNumbersStation27May2012": [
    "by-nc-sa/3.0",
@@ -199,13 +459,51 @@
    "by-nc-sa/3.0",
    "SWLing.com"
   ],
+  "Handel_Celebration_FirstPresbyterianChurchBryanTexas": [
+   "by-nc-nd/2.5",
+   "Handel"
+  ],
+  "HeroinesOfTheU.s.s.r-AMapOfLostCauses": [
+   "by-nc-nd/3.0/us",
+   "Heroines of the U.S.S.R"
+  ],
   "Hfr022-zakWhitefield-DormRoomEp": [
    "by-nd/2.0/uk",
    "Zak whitefield"
   ],
+  "HungarianRhapsodyNo.2": [
+   "by-sa/2.0/uk"
+  ],
+  "JAM-008": [
+   "by-nc-sa/2.5"
+  ],
+  "JON7NET015": [
+   "by-nc-sa/2.5",
+   "Jon 7"
+  ],
+  "JON7NET016": [
+   "by-nc-sa/2.5",
+   "Various Artists"
+  ],
+  "JTREP01": [
+   "by-nc-nd/2.5",
+   "disrupt"
+  ],
+  "JTREP03": [
+   "by-nc-nd/2.5",
+   "Blue Vitriol"
+  ],
   "JTREP04": [
    "by-nc-nd/2.5",
    "Ras Amerlock"
+  ],
+  "JTREP06": [
+   "by-nc-nd/3.0/de",
+   "Tapes"
+  ],
+  "Kil035-ElectricHambone-DownturnBoogie": [
+   "by-nc-nd/3.0",
+   "Electric Hambone"
   ],
   "LBN003_-_Elisa_Luu_-_The_time_of_waiting": [
    "by-nc-nd/3.0",
@@ -215,13 +513,44 @@
    "by-nc-sa/3.0",
    "difondo"
   ],
+  "LTE_Kuzumaki_Sessions": [
+   "by-nc/2.0",
+   "Lonesome Tofu Expressway Rambling Stringband"
+  ],
   "Lav47": [
    "by-nc-nd/3.0",
    "Fabio Anile"
   ],
+  "Liebestraum": [
+   "by/2.0/uk"
+  ],
+  "LovelyBallet001": [
+   "by-nc-nd/3.0",
+   "Presented By The Silent Ballet"
+  ],
   "MDZhB": [
    "by-nc-sa/3.0",
    "Knedlíček O'Reilly"
+  ],
+  "MFR001": [
+   "by-nc-nd/2.5",
+   "Shacker"
+  ],
+  "MFR003": [
+   "by-nc-nd/2.5",
+   "Shacker"
+  ],
+  "MFR004": [
+   "by-nc-nd/2.5",
+   "Bike"
+  ],
+  "MFR010": [
+   "by-nc-nd/2.5",
+   "Bike"
+  ],
+  "MFR015": [
+   "by-nc-nd/2.5",
+   "echoes"
   ],
   "MIXG010": [
    "by-nc/3.0"
@@ -229,9 +558,17 @@
   "MIXG032": [
    "by-nc/3.0"
   ],
+  "Mam135-Evenings-NorthDormEp": [
+   "by-nc-nd/3.0",
+   "Evenings"
+  ],
   "NS019": [
    "by-nc-sa/4.0",
    "pEACEFANg"
+  ],
+  "NS031": [
+   "by-nc-sa/4.0",
+   "Rho"
   ],
   "NS042": [
    "by-nc-sa/4.0",
@@ -244,6 +581,10 @@
   "NS051": [
    "by-nc-sa/4.0",
    "Sergi Boal"
+  ],
+  "NS057": [
+   "by-nc-sa/4.0",
+   "Art Sonic"
   ],
   "NumbersStation--6949Khz": [
    "by-nc-sa/3.0",
@@ -523,6 +864,9 @@
    "by-nc-nd/4.0",
    "Old Time Radio Researchers Group"
   ],
+  "PL007": [
+   "by-nc-nd/2.5/ch"
+  ],
   "PoodleplayArkestra-TheoryOfColour": [
    "by-nc-nd/3.0",
    "Poodleplay Arkestra"
@@ -539,9 +883,39 @@
    "by-nc-sa/3.0",
    "SWLing.com"
   ],
+  "Ray_Garrido_-_Tropicotrip": [
+   "by-nc-nd/3.0",
+   "Ray Garrido"
+  ],
+  "SSTAR03": [
+   "by-nc-nd/3.0",
+   "Koan"
+  ],
+  "SixtySixNorth_ConvergenceVol1": [
+   "by-nc-nd/3.0"
+  ],
+  "Starfrosch-DubLife": [
+   "by-nc-nd/3.0"
+  ],
   "ThatCroonerfromNowhere_Cummingsoon_EP": [
    "by-nc-sa/3.0",
    "Mastertoaster Recordings"
+  ],
+  "TheDangerGirlStarship-Teenager": [
+   "by-nc-nd/3.0",
+   "The Danger Girl Starship"
+  ],
+  "The_Four_Seasons_Vivaldi-10361": [
+   "by-sa/3.0",
+   "John Harrison with the Wichita State University Chamber Players, John Harriso…"
+  ],
+  "USR-007": [
+   "by/2.5",
+   "Pro Audio"
+  ],
+  "USR-012": [
+   "by/2.5",
+   "1984"
   ],
   "Vkrsnl037CandlegravityAMomentForMyself": [
    "by-nc-nd/3.0",
@@ -550,6 +924,14 @@
   "Vkrsnl038MirandaShvangiradzeTalkToMeEp": [
    "by-nc-nd/3.0",
    "Miranda Shvangiradze"
+  ],
+  "Vkrsnl039IshtarOmbre": [
+   "by-nc-nd/3.0",
+   "Ishtar"
+  ],
+  "ar-bsides01-dana-hilliot-2003-2005": [
+   "by-nc-nd/2.5",
+   "dana hilliot"
   ],
   "badpanda009": [
    "by-nc-sa/3.0",
@@ -563,6 +945,10 @@
    "by-nc-sa/3.0",
    "Dumbo Gets Mad"
   ],
+  "badpanda073": [
+   "by-nc-sa/3.0",
+   "Baby Jazz"
+  ],
   "badpanda074": [
    "by-nc-sa/3.0",
    "Ben Mason"
@@ -575,13 +961,77 @@
    "by-nc-sa/3.0",
    "memotone"
   ],
+  "bd0001": [
+   "by-nc-nd/2.5",
+   "Baroque Dub"
+  ],
+  "birdsong017": [
+   "by-nc/2.5",
+   "Beatmapper"
+  ],
+  "birdsong028": [
+   "by-nc-sa/2.5/il",
+   "Cherly KaCherly"
+  ],
+  "brec007": [
+   "by-nc-nd/2.5",
+   "Kiselnye Berega"
+  ],
+  "brh03_V._A._-_Breathe_03": [
+   "by-nc-nd/3.0",
+   "Various Artists"
+  ],
+  "brokenkites_the_envious_dead": [
+   "by-nc-sa/3.0",
+   "Brokenkites"
+  ],
   "ca228_mbp": [
    "by-nc-nd/3.0",
    "Marinoni - Baracco - Petrelli"
   ],
+  "ca229_h": [
+   "by-nc-nd/3.0",
+   "Humberto Luis Schenone"
+  ],
   "ca230_tab": [
    "by-nc-nd/3.0",
    "Trio Argentino de Bajos"
+  ],
+  "ca262_o": [
+   "by-nc-nd/3.0",
+   "Orquestra Popular De Paio Pires"
+  ],
+  "ca281_meg": [
+   "by-nc-nd/3.0",
+   "Menhirs of Er Grah"
+  ],
+  "ca315_fp": [
+   "by-nc-nd/3.0",
+   "Fabrizio Paterlini"
+  ],
+  "ca317_mum": [
+   "by-nc-nd/3.0",
+   "Magical Unicellular Music"
+  ],
+  "ca325_d": [
+   "by-nc-nd/3.0",
+   "dmyra"
+  ],
+  "ca334_meg": [
+   "by-nc-nd/3.0",
+   "Menhirs of Er Grah"
+  ],
+  "ca336_r": [
+   "by-nc-nd/3.0",
+   "Rara"
+  ],
+  "ca365_ss": [
+   "by-nc-nd/3.0",
+   "Sakee Sed"
+  ],
+  "ca401_d": [
+   "by-nc-nd/3.0",
+   "dmyra"
   ],
   "ca446_opa": [
    "by-nc-nd/3.0",
@@ -591,13 +1041,104 @@
    "by-nc-nd/3.0",
    "Bubamara Brass Band"
   ],
+  "ca466_y": [
+   "by-nc-nd/3.0",
+   "folk; rock; acoustic"
+  ],
+  "ca485_dv": [
+   "by-nc-nd/3.0",
+   "Diversion Voice"
+  ],
   "csr027": [
    "by-nc/1.0",
    "Edith Frost"
   ],
+  "csr034": [
+   "by-nc/2.0",
+   "Bruce Lenkei"
+  ],
+  "csr065": [
+   "by-nc/2.5",
+   "Pee Bug"
+  ],
+  "csr070": [
+   "by-nc/2.5",
+   "the wades"
+  ],
+  "diginet006": [
+   "by-nc-nd/2.5",
+   "spaceTourist"
+  ],
   "diymAR06": [
    "by-nc/3.0/us",
    "Derek Clegg"
+  ],
+  "diymVA05": [
+   "by-nc-nd/3.0"
+  ],
+  "drcm12": [
+   "by-nc-sa/2.5/pe",
+   "Various Artists"
+  ],
+  "dso20080209": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20080315": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20081018": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20091017": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20100516": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20101009": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20110514": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20111119": [
+   "by-sa/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20120212": [
+   "by-sa/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20120512": [
+   "by-nc/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20121118": [
+   "by-nc/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20130316": [
+   "by-nc/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20130511": [
+   "by-nc/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20131116": [
+   "by-nc-sa/3.0/us",
+   "Eric Pancer"
+  ],
+  "dso20140503": [
+   "by-nc-sa/3.0/us",
+   "Eric Pancer"
   ],
   "e0720231": [
    "by-nc-sa/4.0",
@@ -615,11 +1156,39 @@
    "by-nc-sa/3.0",
    "Nebe-Quartett"
   ],
+  "emb016": [
+   "by-nc-sa/2.0",
+   "Terminal Sound System / Embryo Recordings"
+  ],
+  "emb020": [
+   "by-nc-sa/2.0",
+   "A Beautiful Machine / Embryo Recordings"
+  ],
+  "epa015": [
+   "by-nc-nd/3.0",
+   "Felipe Baradit Stevenson"
+  ],
+  "ffs06": [
+   "by-nc/2.5",
+   "Dsrv"
+  ],
+  "ffs62": [
+   "by-nc/2.5",
+   "I.V.Lab"
+  ],
+  "foot009": [
+   "by-nc-sa/2.5",
+   "eXp"
+  ],
   "foot018": [
    "by-nc-sa/2.5",
    "Chico Correa & Electronic Band"
   ],
   "foot053": [
+   "by-nc-sa/3.0",
+   "Flu"
+  ],
+  "foot054": [
    "by-nc-sa/3.0",
    "Flu"
   ],
@@ -631,12 +1200,28 @@
    "by-nc-sa/3.0",
    "Edmar Travassos"
   ],
+  "frec007": [
+   "by-nc-nd/2.0",
+   "[frec007]"
+  ],
+  "headphonica.hpcd096": [
+   "by-nc-sa/3.0",
+   "The Plastic Jazz Orchestra"
+  ],
   "iatmp3001": [
    "by-nc-nd/2.0",
    "Bjorn Kleinhenz and Pete Thompson"
   ],
+  "iatmp3002": [
+   "by-nc-nd/2.0",
+   "The Grand Opening"
+  ],
   "kirktrummelpiratearchivev1": [
    "by-nd/4.0"
+  ],
+  "kpu048": [
+   "by-nd-nc/1.0",
+   "Dub Jay"
   ],
   "kracker-radio": [
    "by-nd/4.0"
@@ -652,12 +1237,53 @@
   "lbn016Plusplus-gameOver": [
    "by-nc-sa/3.0"
   ],
+  "le003": [
+   "by-nc-nd/2.0",
+   "Seestrings"
+  ],
+  "lokw001": [
+   "by-nc-nd/2.0"
+  ],
+  "losttigres": [
+   "by-nc-nd/2.5",
+   "Lost Tigres"
+  ],
+  "messian_dread_-_reasonings_in_dub_-_2006_net_album": [
+   "by-nc-nd/2.5",
+   "Messian Dread"
+  ],
+  "messian_dread_-_roots_and_culture_-_2007": [
+   "by-nc-nd/3.0",
+   "Messian Dread"
+  ],
   "mia049": [
+   "by-nd-nc/1.0"
+  ],
+  "mia050": [
    "by-nd-nc/1.0"
   ],
   "mmm018": [
    "by-nc-sa/2.0",
    "Toys for Elliot"
+  ],
+  "monokrak86SonorefictionisolatedSounds": [
+   "by-nc-sa/3.0",
+   "sonorefiction"
+  ],
+  "moulin002": [
+   "by-nd-nc/1.0",
+   "autres_directions"
+  ],
+  "moulin005": [
+   "by-nd-nc/1.0",
+   "autres_directions"
+  ],
+  "moulin016": [
+   "by-nc-sa/3.0",
+   "autres_directions"
+  ],
+  "mr_duke_keys": [
+   "by-nc-sa/3.0"
   ],
   "mtk140": [
    "by-nc-nd/2.0",
@@ -673,24 +1299,134 @@
   "naspv3": [
    "by-nd/4.0"
   ],
+  "nivel_del_mar_vol1": [
+   "by-nc-nd/3.0",
+   "Various Artists"
+  ],
+  "nws.bpm030": [
+   "by-nc-nd/3.0",
+   "mb3"
+  ],
+  "nws.bpm032": [
+   "by-nc-nd/3.0",
+   "indip"
+  ],
+  "onclassical-OC9CR": [
+   "by-sa/3.0",
+   "Marco Tezza"
+  ],
+  "open004": [
+   "by-nc-nd/2.0",
+   "Tesla Ghost"
+  ],
   "pcr089EmilDavydov-Sketches": [
    "by-nd/3.0/de",
    "E. Davydov"
+  ],
+  "phoke41": [
+   "by-nc-nd/3.0/de",
+   "Christian Bjoerklund"
   ],
   "pj007": [
    "by-nc-sa/2.5",
    "Tagliogrezzo"
   ],
+  "pj012": [
+   "by-nc-sa/2.5",
+   "Sister Benz"
+  ],
+  "placesofimportance": [
+   "by-nc-nd/2.5",
+   "Ambient Collective"
+  ],
+  "pmc048": [
+   "by-nc-nd/3.0/nz",
+   "Richard Whyte"
+  ],
+  "pncd05": [
+   "by-nc-sa/3.0",
+   "Lluvia Acida & Ursula Calderón"
+  ],
+  "polygon011": [
+   "by-nc-sa/2.0",
+   "tecx"
+  ],
+  "prep30": [
+   "by-nc-nd/2.5",
+   "Various Artists"
+  ],
+  "qd-4218": [
+   "by-nc-nd/2.0",
+   "David Chen"
+  ],
+  "qd4235": [
+   "by-nc/2.5"
+  ],
+  "rain014": [
+   "by-nc-nd/2.5",
+   "Martin Dot"
+  ],
   "rb093": [
    "by-nc-nd/3.0",
    "Lucas Page"
+  ],
+  "rco20101205": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
   ],
   "s-11a-cherta-6433khz-13-nov-2013-1020-utc": [
    "by-sa/4.0",
    "Paul Teague"
   ],
+  "sel02": [
+   "by-nc-nd/2.5",
+   "M.a.z.c.a"
+  ],
+  "sfp04": [
+   "by-nc-nd/3.0",
+   "Coax"
+  ],
+  "sfp14": [
+   "by-nc-nd/3.0",
+   "Coax"
+  ],
   "shortwave-numbers-stations": [
    "by-nc-sa/4.0"
+  ],
+  "siro103Jackjack-Guess": [
+   "by-nc-sa/3.0",
+   "Sirona_Records"
+  ],
+  "siro378HexagoneSun-SubtleGrowth": [
+   "by-nc-nd/3.0",
+   "Sirona_Records"
+  ],
+  "siro423HuCreix-FarFromMyLostHistory": [
+   "by-nc-nd/3.0"
+  ],
+  "siro442OnceWereGhosts-TransientSilence": [
+   "by-nc-nd/3.0"
+  ],
+  "siro590Galati-WideOpenSpaces": [
+   "by-nc-nd/3.0"
+  ],
+  "siro743Meklabor-PrimaVara": [
+   "by-nc-nd/4.0"
+  ],
+  "siro782SwinDeorin-MoonflowerEp": [
+   "by-nc-nd/4.0"
+  ],
+  "sis01": [
+   "by-nc-nd/2.0",
+   "Sepia Hours"
+  ],
+  "sis02": [
+   "by-nc-nd/2.0",
+   "Sun, Cancelled"
+  ],
+  "sis05": [
+   "by-nc-nd/2.0",
+   "The London Apartments"
   ],
   "slc36.chuzausen-mr_default": [
    "by-nc-sa/4.0",
@@ -700,17 +1436,137 @@
    "by-nc-sa/3.0",
    "Zero Call"
   ],
+  "sub048": [
+   "by-nd-nc/1.0",
+   "Zen Savauge"
+  ],
   "suredread": [
    "by-nc-nd/2.5",
    "Sure Dread"
+  ],
+  "tA_A_pnov30": [
+   "by-nc-nd/2.5",
+   "photophob"
   ],
   "the-captains-bags": [
    "by-nd/4.0",
    "Captain Ganja"
   ],
+  "top.12": [
+   "by-nc-nd/3.0",
+   "top-40.org"
+  ],
   "torsion_raindrops": [
    "by-nc-nd/3.0",
    "Torsion"
+  ],
+  "trastienda007": [
+   "by-nc-nd/2.5",
+   "Waiting Room"
+  ],
+  "trastienda016": [
+   "by-nc-nd/2.5",
+   "Hubre"
+  ],
+  "trastienda020": [
+   "by-nc-nd/2.5",
+   "MadreOceano"
+  ],
+  "trastienda021": [
+   "by-nc-nd/2.5",
+   "Los Tiki Phantoms"
+  ],
+  "uso20000527": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20030531": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20031206": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20040131": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20040604": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20041204": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20050430": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20050603": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20060304": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20060429": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20060603": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20070303": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20080202": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20080601": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20081206": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20090425": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20090601": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20100130": [
+   "by-nc/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20100306": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20100424": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20100529": [
+   "by-nc-nd/3.0/us",
+   "Eric Pancer"
+  ],
+  "uso20101204": [
+   "by-nc-nd/3.0",
+   "Eric Pancer"
+  ],
+  "waag_rel149": [
+   "by-nc-nd/4.0",
+   "Cousin Silas"
   ]
  }
 }
