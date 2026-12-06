@@ -3,7 +3,7 @@
 What to do when the live site goes wrong, step by step. The other pages in `docs/` explain how each part works; this is
 the short version for when it matters (audit O5).
 
-The site is <https://mattforney.github.io/needle-and-dial/>. CI publishes `main` to it about seven minutes after a
+The site is <https://needleanddial.com/> (GitHub Pages, under its own domain: `dist/CNAME` names it). CI publishes `main` to it about seven minutes after a
 push, and only once every check passes, so a change that fails its checks never goes live: the site keeps the last
 build that passed. Each published build is tagged on the commit it came from, `site/<UTC date>-<time>-<commit>`.
 The build on the air is in `version.json` at the site's root, and in every report a listener files.

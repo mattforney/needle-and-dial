@@ -239,6 +239,11 @@ LABEL = {'note': f"A preview of the branch {BRANCH}, built {BUILD}: not the live
 html = page_html(catalog, BUILD, preview=LABEL)
 # Beside the page, its build: an open page asks for it every hour, and loads a newer one (audit A2, 3 Dec)
 (ROOT / 'dist' / 'version.json').write_text(json.dumps({'build': BUILD}) + '\n', encoding='utf-8')
+# The site's own domain (src/site.json), for GitHub Pages, which reads it from CNAME at the site's root. CI replaces
+# gh-pages whole on every publish, so the file comes with each build, or the domain would fall off at the next one.
+HOST = SITE['url'].split('/')[2]
+if not HOST.endswith('.github.io'):
+    (ROOT / 'dist' / 'CNAME').write_text(HOST + '\n', encoding='utf-8')
 (ROOT / 'dist' / 'index.html').write_text(html, encoding='utf-8')
 # Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Credits and What doesn't air.
 from site_pages import write_pages  # noqa: E402
