@@ -444,7 +444,8 @@ def left_off():
            'Their Christmas and New Year\'s episodes wait for the holiday programs. Story Hour keeps to stories of 5 to 55 minutes; a story by a writer known '
            'for dialect stories waits for a listen before it airs; and where volunteers read the same story more than once, the cleanest reading plays.</p>',
            '<h2>Nocturne</h2>',
-           '<p>A work plays only if it was published early enough to be in the US public domain, and the same goes for an arrangement or an orchestration. '
+           '<p>A work plays only if it was published early enough to be in the US public domain, and the same goes for an arrangement or an orchestration, '
+           'unless a US military band made it: a federal work, in the public domain from the start. '
            'Shostakovich\'s orchestration of Mussorgsky\'s Songs and Dances of Death, made in 1962, stays off, and so does a Khovanshchina prelude from the same concert, '
            'most likely in his orchestration of 1959.</p>']
     if hand:
