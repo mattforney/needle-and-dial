@@ -11,7 +11,7 @@ wrong, are in `docs/` (audit M3):
 
 | Doc | What it covers |
 |---|---|
-| [`docs/runbook.md`](docs/runbook.md) | When the live site goes wrong: roll back a bad build, redraw a week, when Sunday's job fails, act on a takedown or a report (audit O5) |
+| [`docs/runbook.md`](docs/runbook.md) | When the live site goes wrong: roll back a bad build, redraw a week, when the weekend's job fails, act on a takedown or a report (audit O5) |
 | [`docs/adding-a-station.md`](docs/adding-a-station.md) | Adding a station, as a checklist, from its call letters to the Monday it airs |
 | [`docs/schedule.md`](docs/schedule.md) | How the schedule works: the rules every station's week keeps, as a list |
 | [`docs/playback.md`](docs/playback.md) | How playback works: starting up, the carrier, keeping time, levels, station breaks, iPhone, and the debug log and switches for testing |
