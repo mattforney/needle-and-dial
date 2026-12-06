@@ -14,7 +14,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EMAIL = re.compile(rb'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
-ALLOWED = {b'github-actions@users.noreply.github.com'}  # GitHub Actions' commits (.github/workflows)
+ALLOWED = {b'github-actions@users.noreply.github.com',  # GitHub Actions' commits (.github/workflows)
+           # the site's own addresses, forwarders Matt set up on 6 Dec 2026, published on purpose in the fine print
+           b'info@needleanddial.com', b'reports@needleanddial.com', b'takedown@needleanddial.com'}
 LICENCES = re.compile(r'^fonts/OFL[^/]*\.txt$')  # a font's licence names its author
 MEDIA = ('.mp3', '.wav', '.ogg', '.flac', '.m4a', '.woff', '.woff2', '.ttf', '.otf', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.pdf', '.xlsx', '.zip')
 

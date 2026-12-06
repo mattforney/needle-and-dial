@@ -164,7 +164,7 @@ def about(pd, last):
 <h2>What's synthetic</h2>
 <p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site. Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every program and every piece of music is a recording from the Archive.</p>
 <h2>When something's wrong</h2>
-<p>Press Report on GitHub on the radio's card while the recording plays: the form fills in what was playing. To have a recording you hold the rights to taken off the air, see <a href="./#takedownh">If a recording shouldn't be here</a>.</p>"""
+<p>Press Report on GitHub on the radio's card while the recording plays: the form fills in what was playing. Without a GitHub account, write to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>"""
 
 
 # ---- Updates ---------------------------------------------------------------------------------------------------------

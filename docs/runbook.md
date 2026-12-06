@@ -60,7 +60,8 @@ by the Live site check on Saturday night.
 ## Act on a takedown or a report
 
 Rights holders and listeners report through the Report link on the radio's card, which opens an issue labelled
-`report`; the page's "If a recording shouldn't be here" note sends rights holders there. The link opens a GitHub
+`report`, or by mail to reports@ or takedown@needleanddial.com (general questions go to info@), forwarders to Matt's
+inbox; a held file's reason names a mailed report by its date, never the sender's address; the page's "If a recording shouldn't be here" note sends rights holders there. The link opens a GitHub
 issue form, `.github/ISSUE_TEMPLATE/report.yml`, with what was playing when it was pressed already filled in: the
 station, what the card showed, the Archive file and the time into it, when it aired (the listener's time and UTC),
 the recording just before it if that ended within ten minutes, and the site version. The listener picks a reason and
