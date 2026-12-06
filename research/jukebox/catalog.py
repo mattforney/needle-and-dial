@@ -193,6 +193,16 @@ def main():
     with open(os.path.join(ROOT, 'catalog', 'jukebox.json'), 'w', encoding='utf-8') as f:
         f.write('{' + ','.join(f'"{k}":' + json.dumps(lib[k], ensure_ascii=False, separators=(',', ':')) for k in ('k', 'start', 'note', 'groups')))
         f.write(',"e":[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in lib['e']) + '\n]}\n')
+    # What the build left out, and why, for the site's list of what doesn't air (tools/site_pages.py): counts only, so
+    # no title the screen holds is written out.
+    with open(os.path.join(HERE, 'left-out.json'), 'w', encoding='utf-8') as f:
+        json.dump({'note': ('Sides the Jukebox build (catalog.py) leaves out, by reason, for the site\'s list of what doesn\'t air: '
+                            'caricature, the Library\'s "ethnic characterizations" genre; heard, held after Matt listened; title, a slur or a '
+                            'minstrel-show word in the title (held.json); troupe, minstrel troupes and blackface acts, by performer; the rest, '
+                            'files that are missing, silent, cut off at the Archive, too short or long, of a year outside 1900 to 1925, or a '
+                            'second take of a side that plays.'),
+                   'sides': len(items), 'plays': len(lib['e']), 'left out': dict(why)}, f, ensure_ascii=False, indent=1)
+        f.write('\n')
     by = {}
     for y, _, _ in e:
         g = next(g for g, f, t in GROUPS if f <= y <= t)

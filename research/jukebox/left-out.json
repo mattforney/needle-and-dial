@@ -1,0 +1,17 @@
+{
+ "note": "Sides the Jukebox build (catalog.py) leaves out, by reason, for the site's list of what doesn't air: caricature, the Library's \"ethnic characterizations\" genre; heard, held after Matt listened; title, a slur or a minstrel-show word in the title (held.json); troupe, minstrel troupes and blackface acts, by performer; the rest, files that are missing, silent, cut off at the Archive, too short or long, of a year outside 1900 to 1925, or a second take of a side that plays.",
+ "sides": 20122,
+ "plays": 17690,
+ "left out": {
+  "caricature": 804,
+  "heard": 4,
+  "title": 81,
+  "troupe": 2,
+  "no file": 0,
+  "no sound": 1,
+  "length": 3,
+  "cut off": 972,
+  "year": 0,
+  "another take": 565
+ }
+}
