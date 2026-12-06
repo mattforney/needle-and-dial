@@ -18,6 +18,7 @@ catalogs are planned. Each part writes two files beside this script:
   tapers       the Live Music Archive's most downloaded shows, four for each of the 150 most downloaded artists:
                tracks, lengths, venue, source, and whether the show is stream-only (which keeps it off the air)
   freeform     the netlabels' most downloaded albums under a Creative Commons licence: tracks, lengths, licence
+  freeformmore the netlabels' albums past the first 450, in Free Form's sound (5 Dec): tracks, lengths, licence
   gramophone   the Great 78 Project's most downloaded records dated 1926 or earlier that aren't in the catalog, the
                Christmas records or the holds: files, lengths, label, performers. A record published in 1926 is public
                domain in the US from 1 Jan 2027 (the Music Modernization Act: 100 years for those of 1923 to 1946)
@@ -812,9 +813,79 @@ def netlabels():
     write('netlabels', {'albums': albums}, L)
 
 
+# Free Form's sound, as the first pass's shortlist kept to it (4 Dec): downtempo and instrumental hip-hop, jazz, folk
+# and acoustic, world, piano, with ambient, indie and post-rock beside them. Not its sound: noise, grindcore, punk,
+# metal, techno and club tracks, drum and bass, chiptune, industrial and goth, readings.
+FF_IN = re.compile(r'downtempo|trip.?hop|hip.?hop|\bbeats?\b|jazz|folk|acoustic|\bworld\b|piano|lounge|chill|lo.?fi|bossa|latin|balkan|brass|soul|funk'
+                   r'|blues|\bdub\b|reggae|instrumental|songwriter|guitar|cinematic|soundtrack|post.?rock|indie|easy listening|swing|afro|cumbia'
+                   r'|tango|klezmer|gypsy|celtic|bluegrass|country|ambient|electronica', re.I)
+FF_OUT = re.compile(r'noise|grind|crust|punk|hardcore|metal|techno|house|club|trance|drum.?n.?bass|drum and bass|\bdnb\b|dubstep|breakcore|jungle'
+                    r'|chip|8.?bit|tracker|industrial|darkwave|goth|\bebm\b|harsh|power electronics|gabber|hardstyle|minimal|\bidm\b|glitch|doom'
+                    r'|sludge|thrash|dark ambient|audio ?book|reading|spoken|podcast|poetry|radio show|lecture|interview|field recording', re.I)
+
+
+def freeformmore():
+    """More albums for Free Form (Matt, 5 Dec): the netlabels collection's Creative Commons albums past the 450 the
+    first pass read, none the station plays: those whose subjects or title are in its sound first, then those that
+    say nothing of their sound, the 600 most downloaded in all. Tracks, lengths, licence, and the item's description,
+    which often says what the subjects don't."""
+    top = search('collection:netlabels AND mediatype:audio', 'identifier,creator,title,date,licenseurl,downloads,subject', rows=1000, pages=8)
+    with gzip.open(os.path.join(HERE, 'freeform.json.gz'), 'rt', encoding='utf-8') as f:
+        read = set(json.load(f)['albums'])
+    now = {a['i'] for a in catalog('freeform')['s']}
+    sound, bare, why = [], [], Counter()
+    for a in top:
+        i, u = a['identifier'], text(a.get('licenseurl'))
+        s = ' '.join(text(x) for x in lst(a.get('subject'))) + ' ' + text(a.get('title'))
+        if i in read or i in now:
+            why['read before, or on the air'] += 1
+        elif 'creativecommons.org' not in u or '/licenses/sampling/' in u:
+            why['no licence that lets it play'] += 1
+        elif FF_OUT.search(s):
+            why['not the station\'s sound'] += 1
+        elif FF_IN.search(s):
+            sound.append(i)
+        else:
+            bare.append(i)
+    ids = (sound + bare)[:600]
+    print('netlabel albums', len(top), dict(why), 'in its sound', len(sound), 'saying nothing of it', len(bare), 'to read', len(ids), flush=True)
+    by_id = {a['identifier']: a for a in top}
+    got = fetch(ids, 'freeformmore', lambda md: {'item': item(md), 'files': files(md)})
+    out = {}
+    for i in ids:
+        g = got[i]
+        if 'error' in g:
+            out[i] = g
+            continue
+        a, subj = by_id[i], [text(x).lower() for x in lst(by_id[i].get('subject'))]
+        out[i] = {'artist': text(a.get('creator')) or g['item']['creator'], 'album': text(a.get('title')) or g['item']['title'], 'date': (text(a.get('date')) or g['item']['date'])[:10],
+                  'licenseurl': text(a.get('licenseurl')), 'downloads': a.get('downloads'), 'subject': subj[:10], 'sound': i in sound,
+                  'explicit': any('explicit' in x for x in subj), 'restricted': g['item']['restricted'], 'description': g['item']['description'][:400],
+                  'tracks': [[f['name'], f['secs'], f['title'], f['creator'] or f['artist']] for f in once(g['files']) if not f['private']]}
+    ok = {i: a for i, a in out.items() if 'tracks' in a and not a['restricted'] and sum(1 for t in a['tracks'] if 90 <= t[1] <= 600) >= 3}
+
+    def fit(a):
+        return [t for t in a['tracks'] if 90 <= t[1] <= 600]
+
+    def lic(u):
+        return re.sub(r'^https?://creativecommons\.org/(licenses|publicdomain)/', '', u).strip('/') or '(none)'
+    L = ['# Library survey: more for Free Form', '',
+         f'The netlabels collection\'s {len(top)} most downloaded albums, past the 450 the first pass read: {len(sound)} in Free Form\'s sound by their subjects, '
+         f'{len(bare)} saying nothing of it; {len(ids)} read, {len(ok)} with three or more tracks of 1½ to 10 minutes '
+         f'({sum(min(9, len(fit(a))) for a in ok.values())} tracks at nine an album at most, '
+         f'{sum(sum(t[1] for t in fit(a)[:9]) for a in ok.values()) / 3600:.0f} hours).', '',
+         'Left out: ' + ' · '.join(f'{k} {n}' for k, n in why.items()), '',
+         'Licences: ' + ' · '.join(f'{x} {n}' for x, n in Counter(lic(a['licenseurl']) for a in ok.values()).most_common(20)), '',
+         '| Artist | Album | 1½–10 min | Hours (nine at most) | Licence | Subjects | Downloads | Sound |', '|---|---|---|---|---|---|---|---|']
+    for i, a in sorted(ok.items(), key=lambda kv: -(kv[1]['downloads'] or 0)):
+        L.append(f'| {cell(a["artist"], 28)} | {i} ({cell(a["album"], 40)}) | {len(fit(a))} | {sum(t[1] for t in fit(a)[:9]) / 3600:.1f} | {lic(a["licenseurl"])} '
+                 f'| {cell(", ".join(a["subject"][:4]), 50)}{" · explicit" if a["explicit"] else ""} | {a["downloads"] or ""} | {"subjects" if a["sound"] else "?"} |')
+    write('freeformmore', {'albums': out}, L)
+
+
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
-         'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf}
+         'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore}
 
 
 def main(asked):
