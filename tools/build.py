@@ -8,6 +8,7 @@ dist/audio/announcements/  the stations' approved announcements (audio/announcem
                  listed on the page by station and kind with where each one's voice ends
 dist/audio/jingles/  the approved jingles (audio/jingles, from tools/jingles): legal IDs over a music bed
 dist/fonts/       the page's fonts (fonts/), self-hosted
+dist/about.html, updates.html, credits.html, left-off.html  the site's pages beside the radio (tools/site_pages.py)
 
 ND_NOW=2026-12-01T12:00Z overrides the build's idea of now, for testing week changes.
 --debug also writes dist/index-debug.html, with the event log on unless the address says
@@ -239,6 +240,9 @@ html = page_html(catalog, BUILD, preview=LABEL)
 # Beside the page, its build: an open page asks for it every hour, and loads a newer one (audit A2, 3 Dec)
 (ROOT / 'dist' / 'version.json').write_text(json.dumps({'build': BUILD}) + '\n', encoding='utf-8')
 (ROOT / 'dist' / 'index.html').write_text(html, encoding='utf-8')
+# Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Credits and What doesn't air.
+from site_pages import write_pages  # noqa: E402
+PAGE_BYTES = write_pages(ROOT / 'dist')
 if '--debug' in sys.argv[1:]:
     (ROOT / 'dist' / 'index-debug.html').write_text(page_html(catalog, BUILD, debug=True, preview=LABEL), encoding='utf-8')
 if '--preview' in sys.argv[1:]:
@@ -265,4 +269,5 @@ if '--next' in sys.argv[1:]:
     print('next: adds', ', '.join(new) or 'nothing', 'with levels for', sum(len(v) for v in extra.values()), 'files')
 print('catalog bytes', len(blob.encode()), 'sha256', hashlib.sha256(blob.encode()).hexdigest()[:16])
 print('week', k, '(' + week_date(k) + '); snapshots on the page:', ', '.join(s['from'] for s in page))
+print('pages:', ', '.join(f'{n} {b} bytes' for n, b in PAGE_BYTES.items()))
 print('html bytes', len(html.encode()), '| weeks beside it:', ', '.join(f"{w['from']} {(ROOT / 'dist' / w['src']).stat().st_size} bytes" for w in catalog))

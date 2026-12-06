@@ -50,7 +50,7 @@ BUILDS = [
     ('research/numbers/curate.py', ['--no-screen'], ['research/numbers', 'catalog/measurements.json', 'src/stations.json'],
      ['catalog/numbers.json', 'research/numbers/held.json', 'research/numbers/curate.md']),
     ('research/jukebox/catalog.py', ['--no-screen'], ['research/jukebox', 'catalog/measurements.json', 'src/stations.json'],
-     ['catalog/jukebox.json', 'research/jukebox/held.json']),
+     ['catalog/jukebox.json', 'research/jukebox/held.json', 'research/jukebox/left-out.json']),
     ('research/mission/make_catalog.py', [], ['research/mission'], ['catalog/mission.json']),
     ('research/christmas/curate.py', [], ['research/christmas'], ['research/christmas/picks.json']),
     # Matt's picks of 5 Dec added to the Christmas programming, from the library survey's data (research/library).

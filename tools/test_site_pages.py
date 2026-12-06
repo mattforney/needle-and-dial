@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""The site's pages beside the radio (tools/site_pages.py): offline checks.
+
+  python3 tools/test_site_pages.py      # after python3 tools/build.py
+
+1. Each page is there, with one content policy that lets in only its own style block and fonts and pictures from the
+   site, and no script but Updates' own few lines, each by hash.
+2. Each page's navigation names the four pages and marks its own; every link to a page of the site, or to a place on
+   one, finds it; a page the site doesn't list asks not to be indexed.
+3. About lists every station. Updates has every entry, once: what's coming soonest first, then the rest newest first.
+4. Credits links every upload a station plays (the Jukebox's by their collection) and every jingle's bed, and where an
+   upload carries a Creative Commons license the license follows it.
+5. What doesn't air adds up, and no page names a recording that's held: neither its identifier nor its file.
+"""
+import base64
+import hashlib
+import json
+import pathlib
+import re
+import sys
+from html.parser import HTMLParser
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from ndlib import ROOT, SITE, TABLE  # noqa: E402
+from site_pages import ARCHIVE, PAGES, uploads  # noqa: E402
+
+DIST = ROOT / 'dist'
+problems = []
+
+
+def check(ok, what):
+    if not ok:
+        problems.append(what)
+
+
+class Page(HTMLParser):
+    """A page's links, ids, policy, style and scripts, and whether its tags close as they open."""
+    VOID = {'meta', 'link', 'br', 'img', 'hr', 'input', 'source', 'wbr'}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links, self.ids, self.metas, self.stack, self.bad, self.current = [], set(), [], [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if 'id' in a:
+            self.ids.add(a['id'])
+        if tag == 'a' and 'href' in a:
+            self.links.append(a['href'])
+            if a.get('aria-current') == 'page':
+                self.current.append(a['href'])
+        if tag == 'meta':
+            self.metas.append(a)
+        if tag not in self.VOID:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if tag in self.VOID:
+            return
+        if not self.stack or self.stack[-1] != tag:
+            self.bad.append(tag)
+        else:
+            self.stack.pop()
+
+
+def parse(text):
+    p = Page()
+    p.feed(text)
+    p.close()
+    return p
+
+
+def sha(x):
+    return "'sha256-%s'" % base64.b64encode(hashlib.sha256(x.encode('utf-8')).digest()).decode()
+
+
+index = parse((DIST / 'index.html').read_text(encoding='utf-8'))
+texts = {}
+for name, _title in PAGES:
+    path = DIST / name
+    if not path.exists():
+        problems.append(f'{name}: not built')
+        continue
+    text = texts[name] = path.read_text(encoding='utf-8')
+    p = parse(text)
+    # 1. The policy
+    check(not p.bad and not p.stack, f'{name}: tags that don\'t close as they open ({p.bad[:3] or p.stack[:3]})')
+    csp = [m['content'] for m in p.metas if m.get('http-equiv') == 'Content-Security-Policy']
+    check(len(csp) == 1, f'{name}: {len(csp)} content policies')
+    if csp:
+        rules = dict((r.split(' ', 1) + [''])[:2] for r in csp[0].split('; '))
+        check(rules.get('default-src') == "'none'", f'{name}: default-src is {rules.get("default-src")!r}')
+        check('unsafe' not in csp[0], f'{name}: an unsafe source in its policy')
+        styles = re.findall(r'<style>(.*?)</style>', text, re.S)
+        check(len(styles) == 1 and rules.get('style-src') == sha(styles[0]), f'{name}: its style block and its policy disagree')
+        scripts = re.findall(r'<script>(.*?)</script>', text, re.S)
+        check(len(re.findall(r'<script', text)) == len(scripts), f'{name}: a script that isn\'t inline')
+        want = ' '.join(sha(s) for s in scripts) if scripts else "'none'"
+        check(rules.get('script-src') == want, f'{name}: script-src {rules.get("script-src")!r}, its scripts {want!r}')
+        check(bool(scripts) == (name == 'updates.html'), f'{name}: {len(scripts)} scripts')
+        check(rules.get('font-src') == "'self'" and rules.get('img-src') == "'self'", f'{name}: fonts or pictures from elsewhere')
+    # 2. Navigation and links
+    check(p.current == [name], f'{name}: marks {p.current} as the page it is')
+    for f, _ in PAGES:
+        check(f in p.links, f'{name}: no link to {f}')
+    for href in p.links:
+        if re.match(r'https?:', href):
+            continue
+        page_, _, frag = href.partition('#')
+        target = index if page_ in ('./', 'index.html') else p if page_ == '' else None
+        if page_ not in ('', './', 'index.html'):
+            check((DIST / page_).exists(), f'{name}: a link to {href}, which isn\'t built')
+        if frag and target is not None:
+            check(frag in target.ids, f'{name}: a link to {href}, which has no #{frag}')
+    robots = [m.get('content') for m in p.metas if m.get('name') == 'robots']
+    check(robots == ([] if SITE['listed'] else ['noindex']), f'{name}: robots {robots}, listed {SITE["listed"]}')
+
+# The radio links the four pages.
+for f, _ in PAGES:
+    check(f in index.links, f'index.html: no link to {f}')
+
+# 3. About and Updates
+about = texts.get('about.html', '')
+for s in TABLE['stations']:
+    check(f'>{s["call"]} · ' in about, f'about.html: no row for {s["call"]}')
+up = texts.get('updates.html', '')
+for e in json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']:
+    check(re.fullmatch(r'\d{4}-\d\d-\d\d', e['date']) and e['title'] and e['text'], f'updates.json: an entry without a date, title or text ({e.get("title")})')
+    check(up.count(f'<h3>{e["title"].replace("&", "&amp;").replace(chr(39), "&#x27;")}</h3>') == 1, f'updates.html: "{e["title"]}" not there once')
+soon = re.findall(r'data-date="([^"]+)"', up.split('id="soon"')[1].split('id="past"')[0]) if 'id="soon"' in up else []
+past = re.findall(r'data-date="([^"]+)"', up.split('id="past"')[1]) if 'id="past"' in up else []
+check(soon == sorted(soon) and past == sorted(past, reverse=True), f'updates.html: out of order ({soon} | {past})')
+check(not soon or not past or min(soon) > max(past), 'updates.html: something coming dated before an update')
+
+# 4. Credits
+cred = texts.get('credits.html', '')
+linked = set(re.findall(r'href="' + re.escape(ARCHIVE) + r'([^"#?]+)"', cred))
+rights = json.loads((ROOT / 'catalog' / 'rights.json').read_text(encoding='utf-8'))
+for s in TABLE['stations']:
+    c = ROOT / 'catalog' / f'{s["key"]}.json'
+    if s['key'] == 'jukebox' or not c.exists():
+        continue
+    missing = [i for i in uploads(s['key'], json.loads(c.read_text(encoding='utf-8'))) if i.replace('&', '&amp;') not in linked]
+    check(not missing, f'credits.html: {len(missing)} of {s["key"]}\'s uploads not linked ({missing[:3]})')
+check('https://archive.org/details/hessel-digital-library' in cred, 'credits.html: the Jukebox\'s collection not credited')
+for st in json.loads((ROOT / 'audio' / 'jingles' / 'manifest.json').read_text(encoding='utf-8'))['stations']:
+    if any(c.get('approved') for c in st['clips']):
+        check(st['bed']['identifier'] in linked, f"credits.html: {st['call']}'s jingle bed not credited")
+for li in re.findall(r'<li>(.*?)</li>', cred):
+    m = re.match(r'<a href="' + re.escape(ARCHIVE) + r'([^"]+)"', li)
+    r = m and rights['items'].get(m[1].replace('&amp;', '&'))
+    if r:
+        name, deed = rights['licences'][r[0]]
+        check(f'<a href="{deed}">{name}</a>' in li, f'credits.html: {m[1]} without its license, {name}')
+
+# 5. What doesn't air
+lo = texts.get('left-off.html', '')
+jl = json.loads((ROOT / 'research' / 'jukebox' / 'left-out.json').read_text(encoding='utf-8'))
+check(jl['sides'] - jl['plays'] == sum(jl['left out'].values()), f"left-out.json: {jl['sides']} sides, {jl['plays']} play, {sum(jl['left out'].values())} left out")
+juke = json.loads((ROOT / 'catalog' / 'jukebox.json').read_text(encoding='utf-8'))
+check(jl['plays'] == len(juke['e']), f"left-out.json: {jl['plays']} play, the Jukebox's catalog has {len(juke['e'])}")
+check(f"{jl['plays']:,} of them play" in lo, 'left-off.html: the Jukebox\'s count not there')
+held = set()
+for p in ('research/jukebox/held.json', 'research/gramophone/held.json', 'research/library/held.json'):
+    h = json.loads((ROOT / p).read_text(encoding='utf-8'))
+    held |= set(h.get('ids') or []) | set(h.get('heard') or [])
+held_files = [f.split('/', 1)[1] for f in json.loads((ROOT / 'catalog' / 'review' / 'held.json').read_text(encoding='utf-8'))['files']]
+for name, text in texts.items():
+    named = sorted(i for i in held if i and i in text)
+    check(not named, f'{name}: names held recordings ({named[:3]})')
+    check(not any(f in text for f in held_files), f'{name}: names a file held by hand')
+
+if problems:
+    print('\n'.join(problems))
+    sys.exit(1)
+print(f'site pages: {len(texts)} pages, {len(linked):,} uploads credited, policies, links and counts check out')
