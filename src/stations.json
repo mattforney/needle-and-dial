@@ -46,7 +46,7 @@
    },
    "blocks": {
      "from": "2027-01-04",
-     "note": "Program blocks (Matt's calls, 6 Dec 2026, in the plan 'Program blocks for the spoken-word stations'; tools/blocks.py). From this Monday, in a week without Christmas or New Year's programs, the old-time radio stations' evenings (prime) play each series as it first aired: its next week of episodes, each on the weekday it aired, at the station's hours, a series' episodes in air-date order, a week of its run a week. A night's order is by length of run, longest first, after the known original slots (fixed, Eastern). A serial or a short series (fewer than short episodes) plays only there (slotOnly, and strips for a serial without dates); the rest of the week is the rotation, as before, without the episodes the blocks play that week. Weekend afternoons hold a marathon: one series, from where its last marathon ended, for as many hours as its run is long (marathon). A series at the end of its run rests for as long as it ran, then starts again. Times are Eastern; a window's 'over' is how late a crowded night may run.",
+     "note": "Program blocks (Matt's calls, 6 Dec 2026, in the plan 'Program blocks for the spoken-word stations'; tools/blocks.py). From this Monday, in a week without Christmas or New Year's programs, the old-time radio stations' evenings (prime) play each series as it first aired: its next week of episodes, each on the weekday it aired, at the station's hours, a series' episodes in air-date order, a week of its run a week. A night's order is by length of run, longest first, after the known original slots (fixed, Eastern). A serial or a short series (fewer than short episodes) plays only there (slotOnly, and strips for a serial without dates). A series without dates, most of them syndicated on disc, has a night of its own (weekly, Matt's call of 6 Dec: each on its window's emptiest night, a different one for each where there's room), an episode a week in the library's order; the rest of the week is the rotation, as before, without the episodes the blocks play that week. Weekend afternoons hold a marathon: one series, from where its last marathon ended, for as many hours as its run is long (marathon). A series at the end of its run rests for as long as it ran, then starts again. Times are Eastern; a window's 'over' is how late a crowded night may run.",
      "prime": {
        "whodunit": [{"from": "19:00", "to": "23:00", "over": "01:00"}],
        "midnight": [{"from": "21:00", "to": "01:00", "over": "03:00"}],
@@ -69,6 +69,12 @@
        "rocket": ["Planet Man", "Buck Rogers in the 25th Century", "Tom Corbett, Space Cadet"]
      },
      "strips": {"rocket": {"Planet Man": ["Mon", "Tue", "Wed", "Thu", "Fri"]}},
+     "weekly": {
+       "whodunit": {"Bold Venture": "Sat", "Secrets of Scotland Yard": "Mon", "Box 13": "Fri", "The Black Museum": "Tue", "The Adventures of Frank Race": "Wed"},
+       "midnight": {"The Weird Circle": "Thu", "Obsession": "Mon", "The Devil and Mr. O": "Wed", "The Sealed Book": "Sat", "Chet Chetter's Tales from the Morgue": "Sun", "Murder at Midnight": "Fri"},
+       "saddle": {"Frontier Town": "Mon", "Lightning Jim": "Tue"},
+       "laugh": {"The Damon Runyon Theatre": "Mon", "Bright Star": "Sat"}
+     },
      "short": 26,
      "marathon": {"days": ["Sat", "Sun"], "from": "13:00", "hours": [[200, 3], [100, 2], [26, 1]]}
    }

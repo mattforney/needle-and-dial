@@ -4,13 +4,15 @@
   python3 tools/test_blocks.py
 
 Over a year of block weeks, on every old-time radio station:
-1. The settings name series the stations have, and windows that parse.
+1. The settings name series the stations have, and windows that parse; every series has a run in prime time, by its
+   air dates or, without them, on a night of its own.
 2. Every episode of a night is of that night's weekday, as it first aired (a strip's, of a day its strip names), and a
    known original slot's is on its mark.
 3. A series' episodes come week after week in air-date order, a week of its run a week, then rest as long as it ran.
 4. Every episode due that a serial or a short series has is placed; what a crowded night sheds, the rotation plays.
 5. The rotation's crate holds none of the series that play only in their slots, nor a serial's episodes.
-6. A marathon picks up where the series' last one ended, passing over only what plays in prime time that week, and\n   meets no prime time.
+6. A marathon picks up where the series' last one ended, passing over only what plays in prime time that week, and
+   meets no prime time.
 7. Before the first block week, and in a week with Christmas or New Year's programs, no blocks.
 8. The engine places every episode the snapshot gives it, in its window, a fixed one on its mark, and plays it once that
    week (node tools/test_nights.js).
@@ -55,17 +57,28 @@ for key, wins in cfg['prime'].items():
             check(len(w[t]) == 5 and w[t][2] == ':', f'prime {key}: {t} {w[t]!r}')
         for n in w.get('series', []):
             check(n in names, f'prime {key}: no series {n!r}')
-for part in ('fixed', 'slotOnly', 'strips'):
+for part in ('fixed', 'slotOnly', 'strips', 'weekly'):
     for key, v in cfg.get(part, {}).items():
         names = set(blocks.series(key, LIBS[key]))
         for n in v:
             check(n in names, f'{part} {key}: no series {n!r}')
 
+# Every series has a run in prime time: a series without dates a night of its own (weekly) or a strip, so none is
+# left out of the evenings, nor gone from the station altogether where it plays only in its slots (a short one).
+for key in OTR:
+    S = blocks.series(key, LIBS[key])
+    runs = blocks._runs(key, S)
+    for name in S:
+        check(runs.get(name), f'{key}: {name} has no air dates and no night of its own: give it one in schedule.blocks.weekly')
+    for name, day in cfg.get('weekly', {}).get(key, {}).items():
+        check(day in blocks.DAYS, f'weekly {key}: {name} on {day!r}')
+        check(name not in S or not blocks._weeks(S[name]['eps']), f'weekly {key}: {name} has air dates, which give its nights')
+
 # 2-4. Prime time, a year of it
 for key in OTR:
     lib, S = LIBS[key], blocks.series(key, LIBS[key])
     keep = blocks.slot_only(key, S)
-    strips = cfg.get('strips', {}).get(key, {})
+    strips = blocks.strips_of(key)
     fixed = cfg.get('fixed', {}).get(key, {})
     where = {(i, e): (name, n) for name, x in S.items() for n, (i, e) in enumerate(x['eps'])}
     hist = {}
