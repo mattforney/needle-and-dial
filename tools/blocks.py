@@ -197,10 +197,18 @@ def _fit(items, a, x, pb0, keep):
         del items[out[-1]]
 
 
+def strips_of(key):
+    """{series: [weekdays]} for a station's series that play by the night rather than by their air dates: a strip
+    (Planet Man, Monday to Friday) and a series without dates on its night of the week (weekly)."""
+    out = dict(CFG.get('strips', {}).get(key, {}))
+    out.update({name: [day] for name, day in CFG.get('weekly', {}).get(key, {}).items()})
+    return out
+
+
 def _runs(key, S):
-    """Each series' run as prime time plays it, week by week: [[(weekday, item, line)]]. A strip's are its episodes in
-    order, a week's worth to each week; the rest, the weeks they first aired (_weeks)."""
-    strips = CFG.get('strips', {}).get(key, {})
+    """Each series' run as prime time plays it, week by week: [[(weekday, item, line)]]. A strip's (strips_of) are its
+    episodes in order, a week's worth to each week; the rest, the weeks they first aired (_weeks)."""
+    strips = strips_of(key)
     out = {}
     for name, x in S.items():
         if name in strips:
