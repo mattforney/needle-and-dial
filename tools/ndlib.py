@@ -94,18 +94,37 @@ def countdown_only(h):
     return {k: v for k, v in h.items() if not isinstance(v, dict)} | {k: {'c': v['c']} for k, v in h.items() if isinstance(v, dict) and v.get('c')}
 
 
+_JUKEBOX_SIDE = []
+
+
+def jukebox_christmas(title):
+    """Whether a Jukebox side is one of its Christmas sides: research/christmas/curate.py's own test, the one that
+    picks the sides for Christmas Eve and Christmas Day (loaded under a name of its own, beside research/numbers'
+    curate.py)."""
+    if not _JUKEBOX_SIDE:
+        import importlib.util  # noqa: PLC0415
+        spec = importlib.util.spec_from_file_location('christmas_curate', ROOT / 'research' / 'christmas' / 'curate.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _JUKEBOX_SIDE.append(mod.jukebox_side)
+    return _JUKEBOX_SIDE[0](title)
+
+
 def jukebox_crate(lib, k):
     """The Jukebox's records for schedule week k: the year group the week falls on, a group a week from its first
     week (lib['start']), and none before that. A side recorded in year Y plays only from 1 January of Y+102: one
     first issued the year after it was recorded (late in 1925, say, for 1926) is in the US public domain from
-    the 1 January 101 years after it was issued."""
+    the 1 January 101 years after it was issued. Its Christmas sides (jukebox_christmas) are kept for Christmas Eve
+    and Christmas Day, where catalog/holiday.json plays them (Matt's call, 6 Dec 2026), and none plays in its year's
+    ordinary weeks."""
     k0 = date_week(lib['start'])
     if k < k0:
         return {'k': 'jukebox', 'y': '', 'e': []}
     g = lib['groups'][(k - k0) % len(lib['groups'])]
     year = int(week_date(k)[:4])
     yr = lambda e: int(e.split('|')[3])
-    return {'k': 'jukebox', 'y': g['y'], 'e': [e for e in lib['e'] if g['from'] <= yr(e) <= g['to'] and year >= yr(e) + 102]}
+    return {'k': 'jukebox', 'y': g['y'], 'e': [e for e in lib['e'] if g['from'] <= yr(e) <= g['to'] and year >= yr(e) + 102
+                                                 and not jukebox_christmas(e.split('|')[4])]}
 
 
 def gramophone_crate(lib, k):
