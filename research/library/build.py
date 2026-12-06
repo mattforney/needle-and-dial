@@ -1348,7 +1348,11 @@ def storytime(screen):
         if id(u) in keep:
             n = len(u[1])
             by[u[0]] += [f'{f}|{round(sec)}|{t}|{a}' + (f'|{k + 1}/{n}' if n > 1 else '') for k, (f, sec, t, a) in enumerate(u[1])]
-    cur['s'] = [{'i': i, 'e': by[i]} for i in sorted(by)]
+    # Each collection's genre, by its title (candidates.py's families), for the genre hours of the program blocks
+    # (tools/blocks.py, from 4 Jan 2027): children's, ghost and horror, science fiction, mystery and detective; any other
+    # collection is the general short stories, which play the rest of the day.
+    genre = {"Children's": 'kids', 'Ghost and horror': 'horror', 'Science fiction': 'sf', 'Mystery and detective': 'mystery'}
+    cur['s'] = [{'i': i, **({'g': genre[family(cols[i]['title'])]} if family(cols[i]['title']) in genre else {}), 'e': by[i]} for i in sorted(by)]
     dump_catalog(cur, 'catalog', 'storytime.json')
     n = sum(len(x['e']) for x in cur['s'])
     print(f"storytime: {sum(1 for u in units if id(u) in keep)} stories ({n} files), "

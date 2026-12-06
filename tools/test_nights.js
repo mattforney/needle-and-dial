@@ -16,7 +16,7 @@ const dayOf = (s) => ({ Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 }
 let fail = 0;
 const twice = [];
 const bad = (m) => { fail++; if (fail <= 40) console.log('FAIL', m); };
-for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) {
+for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime']) {
   const S = api.STATIONS.find((x) => x.key === key), nights = P['night_' + key] || [];
   if (!nights.length) { bad(`${key}: no nights in the week of ${monday}`); continue; }
   const segs = api.buildStation(S, w, P);

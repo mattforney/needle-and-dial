@@ -17,7 +17,7 @@ const CHECKS = [
   ['Build', 'python3 tools/build.py --preview'],
   ['Schedule checks', 'node tools/test_engine.js'],
   ["Christmas and New Year's schedule", 'node tools/test_holiday.js'],
-  ['Program blocks: prime time and weekend marathons', 'python3 tools/test_blocks.py'],
+  ['Program blocks: prime time, weekend marathons and Story Hour\'s evenings', 'python3 tools/test_blocks.py'],
   ['Archive check logic', 'node tools/test_archive_check.js'],
   ['Snapshot tool', 'python3 tools/test_snapshot.py'],
   ["The catalog builders' slur screens fail closed", 'python3 tools/test_screens.py'],
