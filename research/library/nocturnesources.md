@@ -1,0 +1,187 @@
+# Library survey: Nocturne's Creative Commons sources, whole
+
+## Eric Pancer (University of Chicago, DuPage Symphony): 98 items
+
+- uso20080601 | Mahler: Symphony No. 2 in C minor "Resurrection" | Eric Pancer | 5 tracks, 1.4 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 27351 dl
+- uso20000527 | Also Sprach Zarathustra | Eric Pancer | 2 tracks, 0.6 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 25302 dl
+- bwcb-2004-03-14 | Music from Out of This World | Eric Pancer | 9 tracks, 1.0 h | no licence stated | 20396 dl
+- dso20110213 | The Genius of Prokofiev | Eric Pancer | 16 tracks, 1.2 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 19444 dl
+- uso20070303 | Mahler: Symphony No. 9 in D Major | Eric Pancer | 4 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 15204 dl
+- dso20060204old | Shostakovich Symphony #5 in D Minor, Op. 47 | Eric Pancer | 4 tracks, 0.6 h | http://creativecommons.org/licenses/publicdomain/ | 13947 dl
+- dso20061007old | Grand Impressions | Eric Pancer | 8 tracks, 1.3 h | http://creativecommons.org/licenses/publicdomain/ | 11692 dl
+- uso20080202 | Smetana: Ma Vlast - Brahms: Piano Concerto No. 2 | Eric Pancer | 7 tracks, 1.4 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 10656 dl
+- nme-2004-02-28 | Concerto for Pizzicato Piano and Ten Instruments | Eric Pancer | 1 tracks, 0.2 h | http://creativecommons.org/licenses/publicdomain/ | 10545 dl
+- dso20100213 | Grand Canyon Suite | Eric Pancer | 6 tracks, 1.1 h | http://creativecommons.org/licenses/by-nc/3.0/us/ | 9398 dl
+- uso20000304 | Rachmaninoff Symphony No. 2 | Eric Pancer | 4 tracks, 1.0 h | no licence stated | 8561 dl
+- uso20080308 | British Masterworks | Eric Pancer | 10 tracks, 1.0 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 7966 dl
+- uso20031206 | Hansel and Gretel | Eric Pancer | 13 tracks, 1.8 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 6836 dl
+- uso20050430 | Spring Forth! | Eric Pancer | 9 tracks, 1.0 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 6372 dl
+- dso20100516 | Alpine Heights | Eric Pancer | 5 tracks, 2.7 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 6350 dl
+- rco20101205 | Bach: Magnificat | Eric Pancer | 11 tracks, 0.5 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 5023 dl
+- uso20050129old | Roman Holiday | Eric Pancer | 9 tracks, 1.1 h | http://creativecommons.org/licenses/publicdomain/ | 4934 dl
+- uso20060429 | Springtime Jubilee! | Eric Pancer | 8 tracks, 1.1 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 4649 dl
+- dso20121118 | British Masters | Eric Pancer | 25 tracks, 1.0 h | http://creativecommons.org/licenses/by-nc/3.0/us/ | 4341 dl
+- dso20101212 | Sugarplums and Song | Eric Pancer | 19 tracks, 1.4 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 4247 dl
+- bwcb-2004-05-24 | Big Band Concert, 2004 | Eric Pancer | 8 tracks, 0.8 h | no licence stated | 3912 dl
+- uso20100306 | Beyond Flamenco: Finding Spain in Music | Eric Pancer | 18 tracks, 2.5 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 3849 dl
+- dso20091017 | In Nature's Realm | Eric Pancer | 8 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 3681 dl
+- dso20091213 | Winter Dreams | Eric Pancer | 16 tracks, 3.2 h | http://creativecommons.org/licenses/by-nc/3.0/us/ | 3672 dl
+- ibb20090403 | The Devil and the Deep Blue Sea | Eric Pancer | 1 tracks, 0.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 3628 dl
+- dupageso-2004-05-22 | Resurrection! | Eric Pancer | 5 tracks, 1.4 h | http://creativecommons.org/licenses/publicdomain/ | 3578 dl
+- uso20030531 | Romeo et Juliette | Eric Pancer | 12 tracks, 1.6 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 3539 dl
+- uso-2004-10-31 | Ring of Destiny | Eric Pancer | 5 tracks, 0.8 h | http://creativecommons.org/licenses/publicdomain/ | 3456 dl
+- dso20101009 | Invitation to the Dance | Eric Pancer | 9 tracks, 2.7 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 3421 dl
+- uso20080531 | Mahler: Symphony No. 2 in C minor "Resurrection" | Eric Pancer | 5 tracks, 1.4 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 3306 dl
+- uso20100424 | Liszt Into Spring | Eric Pancer | 4 tracks, 0.9 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 3269 dl
+- uso20100130 | A Tchaikovsky Tapestry | Eric Pancer | 6 tracks, 0.9 h | http://creativecommons.org/licenses/by-nc/3.0/us/ | 3192 dl
+- uso-2004-12-07 | Drama and Destiny | Eric Pancer | 12 tracks, 1.2 h | no licence stated | 3067 dl
+- uso20071027 | The Haunted... | Eric Pancer | 7 tracks, 1.0 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 2890 dl
+- uso20060603 | The 2006 Cathy Heifetz Memorial Concert | Eric Pancer | 10 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 2867 dl
+- uso20090425 | An Evening with Edgar Meyer | Eric Pancer | 7 tracks, 0.9 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 2804 dl
+- uso20040604 | Russian Splendors | Eric Pancer | 14 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 2801 dl
+- uso20090601 | Behold, the Sea! | Eric Pancer | 8 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 2791 dl
+- dso20110319 | Barber and Bernstein | Eric Pancer | 8 tracks, 1.1 h | http://creativecommons.org/licenses/by-nc/3.0/us/ | 2707 dl
+- uso20060304 | The Year 1905 | Eric Pancer | 10 tracks, 1.5 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 2589 dl
+- uso-2004-12-04 | 1900, Backward and Forward | Eric Pancer | 9 tracks, 1.1 h | no licence stated | 2521 dl
+- dso20050205 | Discover the Discoverers | Eric Pancer | 16 tracks, 0.6 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 2276 dl
+- dso20080315 | Fresh Sounds from Old Germany | Eric Pancer | 8 tracks, 1.2 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 2245 dl
+- dso20130209 | Shakespeare in Music | Eric Pancer | 9 tracks, 0.8 h | http://creativecommons.org/licenses/by-nc-sa/3.0/us/ | 2225 dl
+- dso20080209 | Sweet Fragrances of France | Eric Pancer | 9 tracks, 1.2 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 2158 dl
+- uso20120303 | Design and Intent | Eric Pancer | 9 tracks, 1.2 h | http://creativecommons.org/licenses/by-nc-sa/3.0/us/ | 2089 dl
+- dso20071209 | An Old World Christmas | Eric Pancer | 19 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 2043 dl
+- uso20040131 | Scheherezade | Eric Pancer | 5 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1899 dl
+- uso20110423 | Gershwin Gala | Eric Pancer | 14 tracks, 1.1 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1873 dl
+- uso20101204 | Lyrical London | Eric Pancer | 8 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 1859 dl
+- dso20081018 | Opening Night! (2008) | Eric Pancer | 8 tracks, 1.5 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1832 dl
+- uso20100529 | The 2010 Cathy Heifetz Memorial Concert | Eric Pancer | 13 tracks, 3.0 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1767 dl
+- uso20090531 | Behold, the Sea! | Eric Pancer | 8 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1755 dl
+- dso20120512 | Mighty and Magical | Eric Pancer | 8 tracks, 1.6 h | http://creativecommons.org/licenses/by-nc/3.0/us/ | 1729 dl
+- dso20131116 | Orchestra of the Year | Eric Pancer | 21 tracks, 1.4 h | http://creativecommons.org/licenses/by-nc-sa/3.0/us/ | 1705 dl
+- dso20130511 | ...de la Mancha | Eric Pancer | 3 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc/3.0/us/ | 1664 dl
+- ibb20091030 | Music to Summon the Spirits: a Halloween Spooktacular! | Eric Pancer | 10 tracks, 2.2 h | http://creativecommons.org/licenses/by/3.0/us/ | 1651 dl
+- uso20041204 | 1900, Backward and Forward | Eric Pancer | 9 tracks, 1.1 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1634 dl
+- uso20110305 | The Decade of the Great Patriotic War | Eric Pancer | 5 tracks, 1.2 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1525 dl
+- dso20120212 | Heroic & Hopeful | Eric Pancer | 6 tracks, 1.5 h | http://creativecommons.org/licenses/by-sa/3.0/us/ | 1466 dl
+- nme20091108 | Histoire du soldat | Eric Pancer | 28 tracks, 1.8 h | http://creativecommons.org/licenses/by-nc/3.0/us/ | 1364 dl
+- ibb20090404 | Elgar: The Wand of Youth Suite | Eric Pancer | 6 tracks, 0.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1353 dl
+- nme20050522 | Eleven Plus... | Eric Pancer | 15 tracks, 0.9 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1247 dl
+- uso20081206 | Inspired: An Evening of Tributes | Eric Pancer | 8 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1174 dl
+- dso20120714 | Symphonic Swing | Eric Pancer | 10 tracks, 1.2 h | http://creativecommons.org/licenses/by-nc-sa/3.0/us/ | 1161 dl
+- uso20100530 | The 2010 Cathy Heifetz Memorial Concert | Eric Pancer | 13 tracks, 3.0 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1133 dl
+- dso20110514 | Riches and Rites of Russia | Eric Pancer | 6 tracks, 1.2 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1126 dl
+- dso20130316 | Legends and Literature | Eric Pancer | 8 tracks, 1.2 h | http://creativecommons.org/licenses/by-nc/3.0/us/ | 1126 dl
+- edp19970124 | Percussion Recital | Eric Pancer | 14 tracks, 0.9 h | http://creativecommons.org/licenses/by-sa/3.0/us/ | 1085 dl
+- dso20111119 | Bold & Beautiful | Eric Pancer | 8 tracks, 1.3 h | http://creativecommons.org/licenses/by-sa/3.0/us/ | 1083 dl
+- uso20081025 | Legends of Fright | Eric Pancer | 8 tracks, 0.7 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 1074 dl
+- cljw20120622 | Chicago Latin Jazz Workshop Final Concert - 2012 | Eric Pancer | 11 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc-sa/3.0/us/ | 1045 dl
+- shostakovich-violincrto-mvtIII-timpani | shostakovich-violincrto-mvtIII-timpani | Eric Pancer | 1 tracks, 0.0 h | http://creativecommons.org/licenses/by-nc-sa/3.0/us/ | 940 dl
+- dso20100515 | Alpine Heights | Eric Pancer | 5 tracks, 2.7 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 846 dl
+- uso20050603 | The 2005 Cathy Heifetz Memorial Concert | Eric Pancer | 4 tracks, 1.0 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 800 dl
+- nme20070217 | University of Chicago Percussion Ensemble Presents Works by  | Eric Pancer | 8 tracks, 0.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 674 dl
+- dso20110306 | Sonic Spectacular | Eric Pancer | 11 tracks, 1.1 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 663 dl
+- dso20140503 | Diamond Treasures | Eric Pancer | 6 tracks, 1.4 h | http://creativecommons.org/licenses/by-nc-sa/3.0/us/ | 590 dl
+- ibb20090726 | Illinois Brass Band at Cantigny Park | Eric Pancer | 1 tracks, 1.0 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 357 dl
+- cmp20130628 | CMP Concert at La Ena in Havana, Cuba | Eric Pancer | 7 tracks, 0.7 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 356 dl
+- nme20090503 | Okanagon | Eric Pancer | 1 tracks, 0.2 h | http://creativecommons.org/licenses/by/3.0/us/ | 288 dl
+- nme20080301 | Senseflash! | Eric Pancer | 4 tracks, 0.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 264 dl
+- ochoa-torres-at-oldtown-20160131 | Eliades Ochoa and Barbarito Torres at Old Town School of Fol | Eric Pancer | 1 tracks, 1.6 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 221 dl
+- lpc20150424 | Los Perros Cubanos Live at Old Town School of Folk Music - 2 | Eric Pancer | 2 tracks, 1.5 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 214 dl
+- lpc20160423 | Los Perros Cubanos at US Cellular Field - April 23, 2016 | Eric Pancer | 2 tracks, 1.6 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 132 dl
+- solarens20170606 | Solar Ensemble Rehearsal, 06 June 2017 | Eric Pancer | 10 tracks, 0.6 h | no licence stated | 129 dl
+- lpc20150830 | Los Perros Cubanos Live at The Dock at Montrose Beach - 30 A | Eric Pancer | 3 tracks, 1.9 h | http://creativecommons.org/licenses/by-nc/3.0/ | 127 dl
+- the-holiday-sounds-of-st-jude | The Holiday Sounds of St. Jude | Eric Pancer | 2 tracks, 0.8 h | http://creativecommons.org/publicdomain/zero/1.0/ | 126 dl
+- dso20091115 | Symphony in Sneeze! | Eric Pancer | 11 tracks, 1.8 h | http://creativecommons.org/licenses/by-nc-nd/3.0/us/ | 121 dl
+- lpc20151002 | Los Perros Cubanos Live at US Cellular Field - 02 October 20 | Eric Pancer | 2 tracks, 1.6 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 115 dl
+- jgq20151113 | The Jeff Gilmore Quartet at The Globe Lounge | Eric Pancer | 2 tracks, 1.3 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 99 dl
+- lpc20151218 | Los Perros Cubanos Live at Fred Astaire Dance Studio - 18 De | Eric Pancer | 2 tracks, 1.5 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 90 dl
+- lpc20170527 | Los Perros Cubanos: Live at Harbor's Edge - 27 May 2017 | Eric Pancer | 3 tracks, 2.0 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 77 dl
+- lpc20151003 | Los Perros Cubanos Live at The Humble Pub - 03 October 2015 | Eric Pancer | 3 tracks, 2.1 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 77 dl
+- lpc20170713 | Los Perros Cubanos Live at Giddings Plaza - 13 July 2017 | Eric Pancer | 2 tracks, 1.7 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 77 dl
+- lpc20181110 | lpc20181110 | Eric Pancer | 1 tracks, 1.6 h | http://creativecommons.org/licenses/by-nc-sa/3.0/us/ | 57 dl
+- lpc20160715 | Los Perros Cubanos Live at The Dock at Montrose Beach | Eric Pancer | 1 tracks, 0.7 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 51 dl
+- lpc20170701 | Los Perros Cubanos Live at Harbor's Edge - 01 July 2017 | Eric Pancer | 2 tracks, 1.5 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 45 dl
+
+## OnClassical: 68 items
+
+- onclassical-quality-wav-audio-files-of-classical-music | OnClassical: Quality WAV Audio Files of Classical Music |  | 10 tracks, 0.3 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 112550 dl
+- onclassical-OC1R | Fryderyk Chopin - 24 Preludes op. 28 + Ravel - La Valse | Giampaolo Stuani | 10 tracks, 0.3 h | no licence stated | 30232 dl
+- onclassical-OC7Cs-twin | Wolfgang Amadeus Mozart - The late Sonatas (I rec.) | Gianluca Luisi | 7 tracks, 0.9 h | http://creativecommons.org/licenses/by-sa/3.0/ | 26869 dl
+- AOC25B | Johann Sebastian Bach - The Art of Fugue (I part) |  | 10 tracks, 0.7 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 14036 dl
+- AOC11B | Johann Sebastian Bach - Complete Partitas for piano - Vol. I | Gianluca Luisi / onclassical.c | 20 tracks, 1.2 h | no licence stated | 11697 dl
+- onclassical-OC19S | The Russian world (songs from Russia) | Don Kosaken Chor | 8 tracks, 0.5 h | http://creativecommons.org/licenses/by-sa/3.0/ | 10423 dl
+- AOC12B | Johann Sebastian Bach - Complete Partitas for piano - Vol. I | Gianluca Luisi / onclassical.c | 20 tracks, 1.1 h | no licence stated | 8905 dl
+- AOC24R | Franz Liszt - Années de Pèlerinage - Italie | Roberto Poli / onclassical.com | 7 tracks, 1.0 h | http://creativecommons.org/licenses/by-sa/3.0/ | 6609 dl
+- AOC20R | Johannes Brahms - String Quintets opp. 88, 111 | Quartetto Materassi / onclassi | 7 tracks, 1.0 h | http://creativecommons.org/licenses/by-sa/3.0/ | 6017 dl
+- onclassical-OC15B | Monsieur Blancrocher - Music for guitar | Pablo Lentini Riva | 8 tracks, 0.5 h | no licence stated | 5904 dl
+- AOC1R | Fryderyk Chopin - 24 Preludes Opus 28 + Ravel's La valse | Giampaolo Stuani / onclassical | 25 tracks, 0.9 h | http://creativecommons.org/licenses/by-sa/3.0/ | 5318 dl
+- AOC26B | Johann Sebastian Bach - The Art of Fugue (II part) |  | 8 tracks, 0.5 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 5178 dl
+- AOC16C | ONCLASSICAL - The OnClassical collection | onclassical.com | 9 tracks, 0.7 h | http://creativecommons.org/licenses/by-sa/3.0/ | 4735 dl
+- onclassical-OC16C | The OnClassical compilation / The best recordings at onclass |  | 9 tracks, 0.7 h | http://creativecommons.org/licenses/by-sa/3.0/ | 4654 dl
+- onclassical-OC17V | Haydn, Brahms, Liszt - Sonatas and Variations op. 24 | Pierre Feraux | 8 tracks, 0.7 h | http://creativecommons.org/licenses/by-sa/3.0/ | 4321 dl
+- onclassical-OC9CR | Brahms, Beethoven - Piano Sonatas | Marco Tezza | 8 tracks, 1.1 h | http://creativecommons.org/licenses/by-sa/3.0/ | 4215 dl
+- AOC36R | Chopin: Complete Piano Works/II | Roberto Poli | 8 tracks, 1.0 h | no licence stated | 3703 dl
+- Onclassical-ChopinPreludesOp.28PlayedByGiampaoloStuani | OnClassical - Chopin: 24 Preludes op. 28 | Giampaolo Stuani | 10 tracks, 0.3 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 3682 dl
+- AOC19S | Don Kosaken Chor - Sacred and popular songs | Don Kosaken Chor / onclassical | 12 tracks, 0.8 h | http://creativecommons.org/licenses/by-sa/3.0/ | 3639 dl
+- OnClassical-BachPartitas-Vol.I | OnClassical - Bach: Partitas - Vol. I | Gianluca Luisi | 6 tracks, 0.3 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 3155 dl
+- AOC31LR | Debussy: Images I / II - Suite Bergamasque - L'Isle Joyeuse | Jacopo Salvatori / onclassical | 11 tracks, 1.1 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 3079 dl
+- onclassical-OC11B | Johann Sebastian Bach - Complete Partitas (vol. I) |  | 6 tracks, 0.3 h | http://creativecommons.org/licenses/by-sa/3.0/ | 3017 dl
+- OnClassical-Chopin4ScherzosPolonaiseEroic | On Classical - Chopin: 4 Scherzos + Polonaise Eroic | Gianluca Luisi | 5 tracks, 0.8 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 3008 dl
+- OnClassical-MozartLatePianoSonatas | OnClassical - Mozart: Late Piano Sonatas | Gianluca Luisi | 10 tracks, 1.3 h | no licence stated | 2870 dl
+- AOC30B | Il Diavolo & La Follia | Sonatori Fiorentini / onclassi | 17 tracks, 1.0 h | no licence stated | 2673 dl
+- AOC2R- | Schumann - Album for the Young, op. 68 (I) - unedit! | Marco Tezza / onclassical.com | 38 tracks, 0.9 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 2655 dl
+- AOC33B | Georg Friderich Handel: Suites for harpsichord (1/2) | Simone Stella / onclassical.co | 20 tracks, 1.0 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 2561 dl
+- AOC13R | Fryderyk Chopin - 4 Scherzos + Eroic Polonaise | Gianluca Luisi / onclassical.c | 5 tracks, 0.8 h | http://creativecommons.org/licenses/by-sa/3.0/ | 2427 dl
+- AOC10bis | Recital by Gianluca Luisi | OnClassical | 13 tracks, 0.9 h | no licence stated | 2341 dl
+- onclassical-OC4Or- | Giuseppe Verdi - Fantasias for violin (transcriptions) | Luca Fanfoni | 5 tracks, 0.5 h | no licence stated | 2324 dl
+- AOC4Or | Giuseppe Verdi - Fantasie brillanti for violin and piano | Luca Fanfoni / onclassical.com | 7 tracks, 0.9 h | no licence stated | 2314 dl
+- AOC17V | Brahms/Liszt/Haydn - 25 Variations and Fugue + Sonata in b m | Pierre Feraux / onclassical.co | 18 tracks, 1.1 h | http://creativecommons.org/licenses/by-sa/3.0/ | 2308 dl
+- AOC8Cs | Mozart - Late Sonatas (recorded with AKG mics.) | Gianluca Luisi / onclassical.c | 10 tracks, 1.3 h | no licence stated | 2243 dl
+- onclassical-OC12B | Johann Sebastian Bach - Complete Partitas (vol. II) | Gianluca Luisi | 6 tracks, 0.3 h | http://creativecommons.org/licenses/by-sa/3.0/ | 2106 dl
+- onclassical-OC5LR- | Ferruccio Busoni | Daniele Petralia | 10 tracks, 0.3 h | http://creativecommons.org/licenses/by-sa/3.0/ | 1844 dl
+- onclassical-OC3R | Schumann - The Album for the Young op. 68, part I | Marco Tezza | 32 tracks, 1.2 h | no licence stated | 1841 dl
+- AOC15Bn | Le Tombeau de Monsieur Blancrocher | Pablo Lentini Riva | 22 tracks, 1.0 h | no licence stated | 1768 dl
+- OnClassical-SchumannAlbumForTheYoungOp.68-I | OnClassical - Schumann: Album for the Young op. 68 - I | Marco Tezza | 10 tracks, 0.2 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 1721 dl
+- onclassical-OC3R- | Robert A. Schumann - The Album for the Young op. 68 - II | Marco Tezza | 10 tracks, 0.4 h | http://creativecommons.org/licenses/by-sa/3.0/ | 1583 dl
+- AOC5LR | Ferruccio Busoni - Preludes Opus 37 | Daniele Petralia / onclassical | 24 tracks, 0.9 h | http://creativecommons.org/licenses/by-sa/3.0/ | 1543 dl
+- onclassical-OC13R | Fryderyk Chopin - Scherzos and 'Eroic' Polonaise | Gianluca Luisi | 3 tracks, 0.5 h | http://creativecommons.org/licenses/by-sa/3.0/ | 1508 dl
+- AOC9CR | Brahms-Beethoven - Sonatas opp. 5 + 109 | Marco Tezza / onclassical.com | 8 tracks, 1.1 h | no licence stated | 1498 dl
+- AOC2R | Robert A. Schumann - Album for the Young, op. 68 (I) - unedi | Marco Tezza / onclassical.com | 32 tracks, 1.2 h | http://creativecommons.org/licenses/by-sa/3.0/ | 1481 dl
+- OnClassical-BeethovenSonataOp.109 | OnClassical - Beethoven: Sonata Op. 109 | Marco Tezza | 3 tracks, 0.4 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 1467 dl
+- onclassical-OC8Cs-twin | Wolfgang Amadeus Mozart - The late Sonatas (II rec.) | Gianluca Luisi | 7 tracks, 1.0 h | no licence stated | 1452 dl
+- OnClassical-BrahmsSonataOp.5 | OnClassical - Brahms: Piano Sonata op. 5 | Marco Tezza | 5 tracks, 0.8 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 1352 dl
+- AOC35LR | Las Flores No Valen Nada | Pablo Lentini Riva | 12 tracks, 0.7 h | no licence stated | 1270 dl
+- AOC7Cs | Mozart - Late Sonatas (recorded with Neumann mics.) | Gianluca Luisi / onclassical.c | 9 tracks, 1.1 h | no licence stated | 1241 dl
+- OnClassical-BachPartitas-Vol.Ii | OnClassical - Bach: Partitas - Vol. II | Gianluca Luisi | 7 tracks, 0.3 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 1216 dl
+- AOC34B | Georg Friderich Handel: Suites for harpsichord (2/2) | Simone Stella / onclassical.co | 18 tracks, 1.0 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 1173 dl
+- AOC7Ctw_463 | Wolftgang Amadeus Mozart - The late Sonatas | Gianluca Luisi / onclassical.c | 10 tracks, 1.3 h | http://creativecommons.org/licenses/by-sa/3.0/ | 1093 dl
+- AOC3R | Robert A. Schumann - Album for the Young, op. 68 (II) - uned | Marco Tezza / onclassical.com | 32 tracks, 1.2 h | http://creativecommons.org/licenses/by-sa/3.0/ | 1059 dl
+- OnClassical-Busoni24PreludesOp.37 | OnClassical - Busoni: 24 Preludes op. 37 | Daniele Petralia | 8 tracks, 0.3 h | no licence stated | 1022 dl
+- AOC7Cs-twin_904 | Wolfgang Amadeus Mozart - The late Sonatas | Gianluca Luisi / onclassical.c | 10 tracks, 1.3 h | http://creativecommons.org/licenses/by-sa/3.0/ | 1021 dl
+- onclassical-OC4Or | Giuseppe Verdi - Fantasias for violin (transcriptions) | Luca Fanfoni | 3 tracks, 0.5 h | no licence stated | 924 dl
+- AOC8Cs-twin | Wolfgang Amadeus Mozart - The late Sonatas | Gianluca Luisi / onclassical.c | 10 tracks, 1.3 h | http://creativecommons.org/licenses/by-sa/3.0/ | 916 dl
+- AOC28C | Kevin Kastning - Sandor Szabo: Parallel Crossings | OnClassical | 13 tracks, 1.0 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 868 dl
+- onclassical-OC2R | Robert A. Schumann - The Album for the Young op. 68 - I | Marco Tezza | 10 tracks, 0.2 h | http://creativecommons.org/licenses/by/3.0/ | 863 dl
+- YeatsMagicRickyGrove | MAGIC by William Butler Yeats. Read by Ricky Grove | Ricky Grove | 1 tracks, 0.8 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 856 dl
+- AOC23C | Szabó-Kastning - Resonance | Sándor Szabó - Kevin Kastning  | 13 tracks, 0.9 h | http://creativecommons.org/licenses/by-sa/3.0/ | 775 dl
+- OnClassical-SchumannAlbumForTheYoungOp.68-Ii | OnClassical - Schumann: Album for the Young op. 68 - II | Marco Tezza | 8 tracks, 0.2 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 612 dl
+- AOC22C | Kevin Kastning-Siegfried - Scalar Fields | Kevin Kastning - Siegfried / o | 20 tracks, 1.2 h | http://creativecommons.org/licenses/by-sa/3.0/ | 499 dl
+- onclassical-OC5LR | Ferruccio Busoni - 24 Preludes op. 37 | Daniele Petralia | 24 tracks, 0.9 h | no licence stated | 499 dl
+- AOC29C | Kevin Kastning - Sandor Szabo: Parabola | OnClassical | 11 tracks, 1.0 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 496 dl
+- AOC14R | AOC14R |  | 7 tracks, 0.9 h | http://creativecommons.org/licenses/by-sa/3.0/ | 452 dl
+- AOC21C | Kevin Kastning & Siegfried - Bichromial | Kevin Kastning & Siegfried / o | 18 tracks, 1.2 h | http://creativecommons.org/licenses/by-sa/3.0/ | 319 dl
+- ONCLASSICAL_162 | ONCLASSICAL | Alessandro Simonetto | 4 tracks, 0.4 h | http://creativecommons.org/licenses/by-nc-sa/3.0/ | 316 dl
+- AlessandroSimonetto-OneNote | Alessandro Simonetto - One Note | Alessandro Simonetto | 1 tracks, 0.2 h | no licence stated | 221 dl
+
+## Martha Goldstein: 10 items
+
+- Liebestraum | Liebestraum No. 3 |  | 1 tracks, 0.1 h | http://creativecommons.org/licenses/by/2.0/uk/ | 27021 dl
+- HungarianRhapsodyNo.2 | Hungarian Rhapsody No. 2 |  | 1 tracks, 0.2 h | http://creativecommons.org/licenses/by-sa/2.0/uk/ | 24814 dl
+- BlackKeyEtude | Black Key Etude | Martha Goldstein | 1 tracks, 0.0 h | http://creativecommons.org/licenses/by-sa/2.0/uk/ | 3770 dl
+- Sadayatana148 | Sadayatana 148: The Real World | John Tocher | 1 tracks, 3.0 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 2423 dl
+- Sadayatana112 | Sadayatana 112: Into Darkness | John Tocher | 1 tracks, 3.0 h | http://creativecommons.org/licenses/by-nc-nd/3.0/ | 1061 dl
+- VoragineLegendeDoreeAssomptionLectureChristianeJehanne | Voragine Legende Doree Assomption Lecture Christiane Jehanne | Jacques de Voragine | 1 tracks, 0.4 h | http://creativecommons.org/licenses/by-nc-nd/4.0/ | 969 dl
+- Liebestrume | LiebestrÃ¤ume |  | 1 tracks, 0.1 h | http://creativecommons.org/licenses/by/2.0/uk/ | 455 dl
+- david-herbert-lawrence-le-renard | David Herbert Lawrence - Le Renard | Christine Sétrin | 3 tracks, 3.0 h | https://creativecommons.org/licenses/by/4.0/ | 160 dl
+- santiago-rusinol-deux-contes | Santiago Rusiñol - Deux Contes | Christine Sétrin | 2 tracks, 0.9 h | https://creativecommons.org/licenses/by/4.0/ | 133 dl
+- lnsaiv3znwprv8tgi2dwwcqstcedpshs3nuopk2j | Episode 40 - Candide | Save Me From My Shelf | 0 tracks, 0.0 h | no licence stated | 1 dl
+
