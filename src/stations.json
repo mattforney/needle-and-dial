@@ -43,6 +43,34 @@
    },
    "start": {
      "note": "A station with \"start\" (6925 and the Jukebox) reaches the page a week at a time from the Monday it names: tools/ndlib.py draws its weeks from then, and its builder writes the same date into its catalog."
+   },
+   "blocks": {
+     "from": "2027-01-04",
+     "note": "Program blocks (Matt's calls, 6 Dec 2026, in the plan 'Program blocks for the spoken-word stations'; tools/blocks.py). From this Monday, in a week without Christmas or New Year's programs, the old-time radio stations' evenings (prime) play each series as it first aired: its next week of episodes, each on the weekday it aired, at the station's hours, a series' episodes in air-date order, a week of its run a week. A night's order is by length of run, longest first, after the known original slots (fixed, Eastern). A serial or a short series (fewer than short episodes) plays only there (slotOnly, and strips for a serial without dates); the rest of the week is the rotation, as before, without the episodes the blocks play that week. Weekend afternoons hold a marathon: one series, from where its last marathon ended, for as many hours as its run is long (marathon). A series at the end of its run rests for as long as it ran, then starts again. Times are Eastern; a window's 'over' is how late a crowded night may run.",
+     "prime": {
+       "whodunit": [{"from": "19:00", "to": "23:00", "over": "01:00"}],
+       "midnight": [{"from": "21:00", "to": "01:00", "over": "03:00"}],
+       "rocket": [{"from": "17:00", "to": "19:00", "over": "19:00", "series": ["Space Patrol", "Tom Corbett, Space Cadet", "Buck Rogers in the 25th Century", "Planet Man"]},
+                  {"from": "20:00", "to": "22:00", "over": "00:00"}],
+       "saddle": [{"from": "17:00", "to": "20:00", "over": "20:00", "series": ["The Lone Ranger", "Challenge of the Yukon", "Wild Bill Hickok", "Hopalong Cassidy", "The Roy Rogers Show", "Melody Ranch", "Lightning Jim"]},
+                  {"from": "20:00", "to": "23:00", "over": "01:00"}],
+       "laugh": [{"from": "19:00", "to": "22:00", "over": "00:00"}]
+     },
+     "fixed": {
+       "laugh": {"The Jack Benny Program": [["Sun"], "19:00"]},
+       "saddle": {"The Lone Ranger": [["Mon", "Wed", "Fri"], "19:30"]},
+       "whodunit": {"Johnny Dollar, the 1955–56 serial": [["Mon", "Tue", "Wed", "Thu", "Fri"], "20:00"]}
+     },
+     "serials": {
+       "whodunit": {"Johnny Dollar, the 1955–56 serial": {"of": "Yours Truly, Johnny Dollar", "from": "1955-10-03", "to": "1956-11-02"}}
+     },
+     "slotOnly": {
+       "whodunit": ["Johnny Dollar, the 1955–56 serial"],
+       "rocket": ["Planet Man", "Buck Rogers in the 25th Century", "Tom Corbett, Space Cadet"]
+     },
+     "strips": {"rocket": {"Planet Man": ["Mon", "Tue", "Wed", "Thu", "Fri"]}},
+     "short": 26,
+     "marathon": {"days": ["Sat", "Sun"], "from": "13:00", "hours": [[200, 3], [100, 2], [26, 1]]}
    }
  },
  "stations": [
