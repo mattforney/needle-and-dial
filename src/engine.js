@@ -251,6 +251,11 @@ function parseCatalog(C) {
     // A block's series (Rocket's nonfiction, 'b' in its catalog): apart, for the block's hours alone (blockTargets).
     P[key] = out.filter((x) => !x.blk);
     P['blk_' + key] = out.filter((x) => x.blk);
+    // Program blocks (tools/blocks.py; Matt's calls of 6 Dec 2026, from the week of 4 Jan 2027): the week's prime time,
+    // a night a window of the evening ('n': its start a, its end e and how late it may run x, seconds into the week)
+    // with its episodes in order, a known original slot's with its mark (at), and the weekend marathons the same
+    // way. Each is marked (gr), so it's no part of the rotation's crate (crateLeftOff). nightTargets plays them.
+    P['night_' + key] = (C[key].n || []).map((nt) => ({ a: nt.a, e: nt.e, x: nt.x, items: nt.p.map((q) => { const [f, d, t, y] = sp(q.e); return Object.assign({ k: 'prog', id: q.i, f, d: +d, t, a: q.n, y, gr: 1 }, q.at != null ? { fx: q.at } : {}); }) }));
   }
   // Story Hour's stories, each a program: a story, or a story read in parts (its files marked n/of after the writer,
   // research/library/build.py), its parts in order, back to back, and none of it if a part is held out ('whole').
@@ -376,6 +381,36 @@ function blockWindows(S, week, P) {
   }
   return out;
 }
+// A station's nights and weekend marathons (program blocks, tools/blocks.py), each episode a program at an exact time.
+// A night's known original slots go on their marks first; after one of a quarter hour (Johnny Dollar's serial), the
+// night's first other quarter-hour show in the quarter hour after it; then its other episodes in order, each in the
+// first slot from the night's start in which it fits before the night's latest end (x), clear of the station's block
+// hours (Rocket's hour of science), of what's placed and of a gap no fill can take. tools/blocks.py placed them the same
+// way and left out what wouldn't fit. A night's empty slots are the rotation's.
+function nightTargets(S, week, P) {
+  const nights = P['night_' + S.key];
+  if (!nights || !nights.length) return [];
+  const out = [], PB = P.brk || ID, wins = blockWindows(S, week, P);
+  const least = Math.min(...S.fill.map(([name]) => { const a = (P[name] || []).map((x) => x.d).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 5)] : Infinity; }));
+  const bad = (g) => g > 60 && g < least;
+  for (const nt of nights) {
+    const taken = wins.map(([a, e]) => [a, e]), done = new Set();
+    const clear = (B, E) => !taken.some(([a, e]) => B < e && E > a) && !taken.some(([a, e]) => (e <= B && bad(B - e)) || (a >= E && bad(a - E)));
+    const fits = (it, B) => { const span = it.d - (it.lead || 0), pb = breakFor(S, span, PB); return B + pb + span <= nt.x && canStart(S, span, B, pb) && clear(B, B + pb + span) ? [pb, span] : null; };
+    const put = (it, B, [pb, span]) => { out.push({ at: B % HOUR ? B + pb : B, top: B % HOUR === 0, pg: { items: [it], meta: null }, exact: true, end: B + 120 }); taken.push([B, B + pb + span]); done.add(it); };
+    for (const it of nt.items) { const f = it.fx != null && fits(it, it.fx); if (f) put(it, it.fx, f); }
+    for (const fx of nt.items.filter((it) => done.has(it) && stepFor(it.d - (it.lead || 0), breakFor(S, it.d - (it.lead || 0), PB)) === QH)) {
+      const q = nt.items.find((it) => !done.has(it) && it.fx == null && stepFor(it.d - (it.lead || 0), breakFor(S, it.d - (it.lead || 0), PB)) === QH);
+      const f = q && fits(q, fx.fx + QH);
+      if (f) put(q, fx.fx + QH, f);
+    }
+    for (const it of nt.items) {
+      if (done.has(it) || it.fx != null) continue;
+      for (let B = Math.ceil(nt.a / 60) * 60; B < nt.x; B += 60) { const f = fits(it, B); if (f) { put(it, B, f); break; } }
+    }
+  }
+  return out;
+}
 // The block's episodes, each a program with an exact time: in the crate's order, each series' next, the series drawn
 // by how many each has left and not the last one's where another has some, as a crate's series are drawn
 // (programStream). Of the next six, the one that can start soonest after the one before ends, on the station's clock
@@ -422,7 +457,7 @@ function blockTargets(S, week, P) {
 }
 
 function holTargets(S, week, P) {
-  const pool = holPoolOf(S, P), out = cdTargets(S, week, P).concat(blockTargets(S, week, P)), music = S.type === 'music';
+  const pool = holPoolOf(S, P), out = cdTargets(S, week, P).concat(blockTargets(S, week, P), nightTargets(S, week, P)), music = S.type === 'music';
   if (!pool || !pool.length) return out.sort((a, b) => a.at - b.at);
   for (let d = 0; d < 7; d++) {
     const ymd = dayOf(week, d), day = holDay(S, P, ymd);
@@ -967,7 +1002,7 @@ function crateLeftOff(snaps, w) {
       left[s.series] = ['at', s.eps[0].id + '/' + s.eps[0].f, s.eps[0].y || ''];
     }
     for (const g of sch.forWeek(STATIONS.find((x) => x.key === key), w)) {
-      const hit = g.k === 'prog' && g.pi === 0 && !g.hk && of.get(g.id + '/' + g.f); // not a holiday program's play
+      const hit = g.k === 'prog' && g.pi === 0 && !g.hk && !g.gr && of.get(g.id + '/' + g.f); // not a holiday program's play, nor a block's
       if (hit) left[hit[0]] = ['after', g.id + '/' + g.f, hit[1]];
     }
     out[key] = left;

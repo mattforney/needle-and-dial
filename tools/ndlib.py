@@ -53,9 +53,19 @@ def head_catalog(week=None, left_off=True):
         out['gramophone'] = gramophone_crate(out['gramophone'], k)
     if any(key in out for key in (*OTR, 'storytime')):
         left = otr_left_off(k - 1) if left_off else {}
+        # Program blocks (tools/blocks.py) from their first week, in a week without Christmas or New Year's programs:
+        # the evenings and the weekend marathons ('n'), and a crate without the series that play only in their slots
+        # or the episodes the blocks play that week.
+        import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
+        nights = blocks.on(k) and not ('holiday' in out and holiday_in(out['holiday'], k, countdown=False))
         for key in OTR:
             if key in out:
-                out[key] = otr_crate(out[key], k, left.get(key))
+                lib = out[key]
+                n = blocks.nights(key, lib, k, break_for(k) or blocks.ID) + blocks.marathons(key, lib, k, break_for(k) or blocks.ID) if nights else []
+                aired = {(p['i'], p['e']) for nt in n for p in nt['p']}
+                out[key] = otr_crate(blocks.crate_lib(key, lib, aired) if nights else lib, k, left.get(key))
+                if n:
+                    out[key]['n'] = n
         if 'storytime' in out:
             out['storytime'] = story_crate(out['storytime'], k, left.get('storytime'))
     if 'holiday' in out and not holiday_in(out['holiday'], k):
