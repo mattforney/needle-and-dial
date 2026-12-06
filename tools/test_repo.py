@@ -10,7 +10,11 @@ checks the files themselves:
 2. No file over 5 MB, but catalog/measurements.json, under 25 MB (12 MB for some 26,000 files on 4 Dec). Bulky
    research data goes in as .json.gz, as research/*/details.json.gz does.
 3. The files come to under 120 MB in all, about twice what they are.
+4. catalog/measurements.json keeps a measured file a line (Matt's call, 5 Dec): 23 MB a field a line for 48,000
+   files, 17.6 MB so, and a week's change still a few lines. Not gzipped: git can't diff a compressed file, so each
+   change would store a whole new copy, 3.5 MB, where now it stores a few KB. tools/loudness_survey.js writes it so.
 """
+import json
 import pathlib
 import subprocess
 import sys
@@ -34,6 +38,12 @@ for f in files:
         fails.append(f'{f}: audio or video outside audio/ ({size / MB:.1f} MB); clips go to a branch the run replaces')
     if size > BUDGET.get(f, LIMIT):
         fails.append(f'{f}: {size / MB:.1f} MB, over its {BUDGET.get(f, LIMIT) / MB:.0f} MB; gzip it, or keep it off main')
+m = ROOT / 'catalog' / 'measurements.json'
+if m.exists():
+    text = m.read_text(encoding='utf-8')
+    n = len(json.loads(text)['files'])
+    if text.count('\n') != n + 2:
+        fails.append(f'catalog/measurements.json: {text.count(chr(10))} lines for {n} files; it keeps a file a line (tools/loudness_survey.js dumpRecord)')
 total = sum((ROOT / f).stat().st_size for f in files)
 if total > TOTAL:
     fails.append(f'the files come to {total / MB:.0f} MB, over {TOTAL / MB:.0f} MB')
