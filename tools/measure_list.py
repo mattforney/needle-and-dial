@@ -11,7 +11,8 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
   otr       the old-time radio stations' whole libraries (catalog/), not only a week's crate: every episode of
             their series (5 Dec 2026), to measure ahead of the weeks that play them
   storytime Story Hour's whole library (catalog/storytime.json), not only a week's crate: every story, every reading
-            of one until the measuring has chosen (5 Dec 2026), with the voice and floor that choose (vo)
+            of one until the measuring has chosen (5 Dec 2026), with the voice and floor that choose (vo); and its poems,
+            every reading of one the same way (6 Dec)
   more      every copy of the series Matt asked to have, or have more of (research/library/more.json): those on the air
             and those in the uploads named, with the voice and floor that choose one of each episode (vo)
 
@@ -59,8 +60,9 @@ def write(library):
     elif library == 'storytime':
         lib = json.load(open(os.path.join(ROOT, 'catalog', 'storytime.json'), encoding='utf-8'))
         files = [{'pool': 'stories', 'id': s['i'], 'f': p[0], 'd': int(p[1]), 't': p[2], 'vo': 1} for s in lib['s'] for p in (e.split('|') for e in s['e'])]
+        files += [{'pool': 'poems', 'id': s['i'], 'f': p[0], 'd': int(p[1]), 't': p[2], 'vo': 1} for s in lib.get('p', []) for p in (e.split('|') for e in s['e'])]
         with open(OUT, 'w', encoding='utf-8') as f:
-            json.dump({'made': 'storytime', 'seed': 0, 'pools': {'stories': {'files': len(files)}}, 'files': files}, f)
+            json.dump({'made': 'storytime', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in ('stories', 'poems')}, 'files': files}, f)
     elif library == 'more':
         import gzip
         more = {k: v for k, v in json.load(open(os.path.join(ROOT, 'research', 'library', 'more.json'), encoding='utf-8')).items() if k != 'note'}
