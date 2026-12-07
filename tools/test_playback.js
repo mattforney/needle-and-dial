@@ -919,6 +919,32 @@ if (snapshotted) {
 }
 const HTML_GAP = snapshotted ? inlined(INLINE_GAP) : HTML;
 const SCH_GAP = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_GAP)) : null;
+// A promo with an opener or a name (src/engine.js promoTake) is two recordings the page joins into one break (annJoin):
+// each voice where promoTake placed it, quiet between them, the chime after (two of Whodunit's sweepers stand in).
+async function promoJoin(browser) {
+  const sc = { at: end(a.c), first: a.c, lead: 40, len: {} };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [], name = 'promo: an opener and its line, joined into one break';
+  const w = await page.evaluate(async () => {
+    const K = window.SKY, S = K.STATIONS.find((s) => s.key === 'whodunit'), sw = (K.ANN.whodunit || {}).sweeper || [];
+    if (sw.length < 2) return { err: 'Whodunit has fewer than two sweepers' };
+    const at2 = sw[0].end + 0.35, pick = { id: 'test-joined', parts: [Object.assign({}, sw[0], { at: 0 }), Object.assign({}, sw[1], { at: at2 })], end: at2 + sw[1].end };
+    const e = K.annPrep(S, pick, 20);
+    for (let i = 0; i < 150 && !e.ready && !e.failed; i++) await new Promise((r) => setTimeout(r, 100));
+    if (!e.ready) return { err: 'the joined break was never ready' };
+    const b = new DataView(await window.__T.bytes(e.url)), sr = b.getUint32(24, true), n = (b.byteLength - 44) / 2;
+    const peak = (t0, t1) => { let m = 0; for (let i = Math.max(0, Math.round(t0 * sr)); i < Math.min(n, Math.round(t1 * sr)); i++) m = Math.max(m, Math.abs(b.getInt16(44 + 2 * i, true)) / 32768); return m; };
+    return { len: n / sr, one: peak(0.4, sw[0].end - 0.3), gap: peak(sw[0].end + 0.05, at2 + 0.2), two: peak(at2 + 0.6, pick.end - 0.3), used: e.used, end: pick.end, chime: e.chime };
+  }).catch((e) => ({ err: String(e) }));
+  if (w.err) problems.push(w.err);
+  else {
+    if (Math.abs(w.len - 22) > 0.01) problems.push(`the break's recording runs ${w.len.toFixed(2)} s; expected 22`);
+    if (!(w.one > 0.1) || !(w.two > 0.1)) problems.push(`a voice missing: peaks ${w.one.toFixed(3)} and ${w.two.toFixed(3)}`);
+    if (!(w.gap < 0.01)) problems.push(`no quiet between the two: peak ${w.gap.toFixed(3)}`);
+    if (!w.chime || Math.abs(w.used - (w.end + 0.35 + 2.25)) > 0.3) problems.push(`the chime after the second voice: used ${w.used.toFixed(2)} s for a pick ending at ${w.end.toFixed(2)}`);
+  }
+  return finish(t, name, problems);
+}
 async function gapPlay(browser) {
   const name = 'load gap: start points, late loads, the gap';
   if (!SCH_GAP) return { name, ok: true, problems: [], log: '' };
@@ -1569,7 +1595,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push([sc.name + ' · ' + opt.label, () => run(browser, sc, opt)]);
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['soft legal ID read over a concert at the top of the hour', () => softPlay(browser)], ['soft legal ID read over a concert at the top of the hour · iPhone', () => softPlay(browser, IPHONE)],
     ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away', () => softPlay(browser, null, true)], ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away · iPhone', () => softPlay(browser, IPHONE, true)],

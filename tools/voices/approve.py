@@ -10,7 +10,7 @@ import argparse, datetime, json, os, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEST = os.path.join(ROOT, 'audio', 'announcements')
-KEEP = ('id', 'kind', 'year', 'text', 'file', 'seconds', 'voice', 'approved', 'spoken', 'made')  # made: the model, its commit, kokoro (audit D2)
+KEEP = ('id', 'kind', 'year', 'promo', 'zone', 'name', 'text', 'file', 'seconds', 'voice', 'approved', 'spoken', 'made')  # made: the model, its commit, kokoro (audit D2)
 
 
 def main():
@@ -29,16 +29,24 @@ def main():
     if unknown:
         sys.exit(f'{a.station}: no such takes: {", ".join(sorted(unknown))}')
     man = json.load(open(os.path.join(DEST, 'manifest.json'), encoding='utf-8'))
+    # A take the recording reused (approved before, its station, voice and text unchanged) keeps the day it was approved.
+    before = {c['id']: c for s in man['stations'] if s['key'] == a.station for c in s['clips']}
     clips = []
     for c in st['clips']:
         if c['id'] not in want:
             continue
         os.makedirs(os.path.join(DEST, os.path.dirname(c['file'])), exist_ok=True)
         shutil.copy2(os.path.join(a.recording, c['file']), os.path.join(DEST, c['file']))
-        clips.append({k: v for k, v in dict(c, approved=a.date).items() if k in KEEP})
+        b = before.get(c['id'], {})
+        day = b['approved'] if c.get('take') == 'approved' and b.get('approved') and b.get('spoken') == c.get('spoken') else a.date
+        clips.append({k: v for k, v in dict(c, approved=day).items() if k in KEEP})
     entry = {k: v for k, v in st.items() if k != 'clips'}
     entry['clips'] = clips
-    man['stations'] = [s for s in man['stations'] if s['key'] != a.station] + [entry]
+    at = next((i for i, s in enumerate(man['stations']) if s['key'] == a.station), None)  # in its place, so the file changes only where it did
+    if at is None:
+        man['stations'].append(entry)
+    else:
+        man['stations'][at] = entry
     with open(os.path.join(DEST, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(man, f, ensure_ascii=False, indent=1)
     print(f"{st['call']}: {len(clips)} takes approved {a.date} ({', '.join(c['id'] for c in clips)})")

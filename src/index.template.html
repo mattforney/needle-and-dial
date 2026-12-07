@@ -807,6 +807,14 @@ function annDecode(buf) {
   if (!ANN_CTX) ANN_CTX = new OAC(1, ANN_SR, ANN_SR);
   return new Promise((ok, no) => { try { const p = ANN_CTX.decodeAudioData(buf, ok, no); if (p && p.catch) p.catch(no); } catch (e) { no(e); } });
 }
+// A promo's parts (src/engine.js promoTake: an opener, the line, a name), decoded, as one recording: each at its place.
+function annJoin(bs, parts) {
+  const sr = bs[0].sampleRate, len = Math.max(...bs.map((b, i) => Math.round(parts[i].at * sr) + b.length)), out = new Float32Array(len);
+  bs.forEach((b, i) => { const x = b.getChannelData(0), o = Math.round(parts[i].at * sr); for (let j = 0; j < x.length && o + j < len; j++) out[o + j] += x[j]; });
+  return { sampleRate: sr, getChannelData: () => out };
+}
+// The take for a listener's clock at moment t (seconds): its offset from Eastern then (src/engine.js promoZone).
+const zoneAt = (t) => promoZone(t, -new Date(t * 1000).getTimezoneOffset());
 function annPrep(S, c, room) {
   const key = annKey(S, c, room);
   let e = ANNS.get(key);
@@ -814,7 +822,8 @@ function annPrep(S, c, room) {
   e = { url: '', len: room + 2, chime: false, used: 0, ready: false, failed: 0 };
   ANNS.set(key, e);
   for (const [k, x] of ANNS) { if (ANNS.size <= 4) break; if (x.url && x.url === A.src) continue; ANNS.delete(k); if (x.url) URL.revokeObjectURL(x.url); }
-  fetch(c.file).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }).then(annDecode).then((b) => {
+  const take = (f) => fetch(f).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }).then(annDecode);
+  (c.parts ? Promise.all(c.parts.map((p) => take(p.file))).then((bs) => annJoin(bs, c.parts)) : take(c.file)).then((b) => {
     const x = b.getChannelData(0), sr = b.sampleRate;
     let last = x.length - 1; while (last > 0 && Math.abs(x[last]) < 0.00316) last--; // -50 dBFS: where the voice ends in this decoding
     const end = Math.max(c.end, (last + 1) / sr), out = new Float32Array(Math.round(e.len * sr));
@@ -839,16 +848,25 @@ function annAhead(S, c) {
   for (let j = c.i + 1; j < Math.min(c.segs.length, c.i + 16); j++) {
     const g = c.segs[j];
     if (g.k !== 'id' && g.k !== 'imaging') continue;
-    const pick = annChoose(ANN[S.key] || {}, g, g.d);
+    const pick = annChoose(ANN[S.key] || {}, g, g.d, zoneAt(c.base + g.s));
     if (pick) annPrep(S, pick, g.d);
     return;
   }
 }
 // late: a recording that ran into the break finished just now, so the break starts here, that much shorter.
 function annStart(S, seg, c, late, what) {
-  const room = late ? seg.d - c.off : seg.d, t0 = late ? nowS() : c.start, pick = annChoose(ANN[S.key] || {}, seg, room);
+  const room = late ? seg.d - c.off : seg.d, t0 = late ? nowS() : c.start;
+  let pick = annChoose(ANN[S.key] || {}, seg, room, zoneAt(c.start));
   if (!pick) { const k = clip('id', S); carry(k.url, seg.k, t0, k.len, false, what + (annHas(S, seg) ? ': no recording fits, the chime' : ': the chime')); return; }
-  const e = ANNS.get(annKey(S, pick, seg.d));
+  let e = ANNS.get(annKey(S, pick, seg.d));
+  // A promo with an opener or a name is two recordings joined, so it plays only as readied; not ready in time, the
+  // station's sweeper takes the break.
+  if (pick.parts && !(e && e.ready && e.used <= room + 0.05)) {
+    dlog(`${what}: ${pick.id} wasn't ready, a sweeper instead`);
+    pick = annChoose(ANN[S.key] || {}, Object.assign({}, seg, { pr: null }), room);
+    if (!pick) { const k = clip('id', S); carry(k.url, seg.k, t0, k.len, false, what + ': the chime'); return; }
+    e = ANNS.get(annKey(S, pick, seg.d));
+  }
   if (e && e.ready && e.used <= room + 0.05) carry(e.url, seg.k, t0, e.len, false, `${what}: ${pick.id}${e.chime ? (pick.q ? ' between the Quindar tones' : ' and the chime') : ''}`);
   else { carry(pick.file, seg.k, t0, 0, false, `${what}: ${pick.id}, straight from its file`); annPrep(S, pick, seg.d); }
 }

@@ -9,6 +9,14 @@
 #   sweeper: everything else the station says about itself between programs or records. It gives the
 #            station's name and frequency; call letters are optional, and mostly left out because the
 #            names are long already.
+#   promo:   a line about the station's programs (the program blocks' and the holidays', approved 7 Dec
+#            2026). "promo NAME: text" for a line with no time in it; for one that names a time, "promo NAME
+#            et: text" and then ct, mt and pt, the same line once for each mainland time zone, the Eastern one
+#            saying "Eastern": the page plays the one for the listener's clock, and the Eastern one to everyone
+#            outside the four zones. It gives the station's name and frequency, as a sweeper does.
+#   opener:  said just before a promo in the weeks before its programs start ("Starting January fourth.").
+#   name KEY: a name the page says straight after a promo that ends in a colon: a marathon's series, with its
+#            hours, or Story Hour's writer of the week. KEY is the name's slug.
 # Write call letters as they look ("WHOX"); the renderer spells them out for the voice. Write numbers as
 # words ("six-forty"). The renderer checks every line against these rules before recording anything.
 #
@@ -31,6 +39,62 @@ sweeper: Private eyes, public airwaves. Whodunit, six-forty.
 sweeper: Somebody did it. Stick around, and you'll find out who. Whodunit, six-forty.
 sweeper: Keep your hands where we can see them, and your dial right where it is. Whodunit, six-forty.
 sweeper: The usual suspects, rounded up nightly. Whodunit, six-forty on your dial.
+# Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
+pron: Philo /fˈIlO/
+pron: Regan /ɹˈiɡən/
+promo season: Through the holidays, the detectives work their Christmas cases. Whodunit, six-forty.
+opener: Starting January fourth.
+promo shows: Dragnet, Philip Marlowe, Johnny Dollar and the rest, as they first aired, on the nights they aired. Whodunit, six-forty.
+promo tonight et: Tonight from seven to eleven Eastern: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+promo tonight ct: Tonight from six to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+promo tonight mt: Tonight from five to nine: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+promo tonight pt: Today from four to eight: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+promo dollar et: Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.
+promo dollar ct: Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.
+promo dollar mt: Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.
+promo dollar pt: Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.
+promo saturday et: Whodunit, six-forty. Saturday at one Eastern:
+promo saturday ct: Whodunit, six-forty. Saturday at noon:
+promo saturday mt: Whodunit, six-forty. Saturday morning at eleven:
+promo saturday pt: Whodunit, six-forty. Saturday morning at ten:
+promo sunday et: Whodunit, six-forty. Sunday at one Eastern:
+promo sunday ct: Whodunit, six-forty. Sunday at noon:
+promo sunday mt: Whodunit, six-forty. Sunday morning at eleven:
+promo sunday pt: Whodunit, six-forty. Sunday morning at ten:
+name yours-truly-johnny-dollar: Three hours of Yours Truly, Johnny Dollar.
+name this-is-your-fbi: Three hours of This Is Your FBI.
+name dragnet: Three hours of Dragnet.
+name calling-all-cars: Three hours of Calling All Cars.
+name let-george-do-it: Three hours of Let George Do It.
+name boston-blackie: Two hours of Boston Blackie.
+name broadway-is-my-beat: Two hours of Broadway Is My Beat.
+name nick-carter-master-detective: Two hours of Nick Carter, Master Detective.
+name the-man-called-x: Two hours of The Man Called X.
+name the-adventures-of-philip-marlowe: Two hours of The Adventures of Philip Marlowe.
+name dangerous-assignment: Two hours of Dangerous Assignment.
+name 21st-precinct: Two hours of Twenty-First Precinct.
+name richard-diamond-private-detective: An hour of Richard Diamond, Private Detective.
+name the-falcon: An hour of The Falcon.
+name the-adventures-of-sam-spade: An hour of The Adventures of Sam Spade.
+name mr-district-attorney: An hour of Mister District Attorney.
+name the-line-up: An hour of The Line Up.
+name casey-crime-photographer: An hour of Casey, Crime Photographer.
+name mr-and-mrs-north: An hour of Mister and Missus North.
+name counterspy: An hour of Counterspy.
+name mr-keen-tracer-of-lost-persons: An hour of Mister Keen, Tracer of Lost Persons.
+name barrie-craig-confidential-investigator: An hour of Barrie Craig, Confidential Investigator.
+name bold-venture: An hour of Bold Venture.
+name secrets-of-scotland-yard: An hour of Secrets of Scotland Yard.
+name box-13: An hour of Box Thirteen.
+name the-black-museum: An hour of The Black Museum.
+name the-lives-of-harry-lime: An hour of The Lives of Harry Lime.
+name crime-classics: An hour of Crime Classics.
+name jeff-regan-investigator: An hour of Jeff Regan, Investigator.
+name the-adventures-of-frank-race: An hour of The Adventures of Frank Race.
+name philo-vance: An hour of Philo Vance.
+name whitehall-1212: An hour of Whitehall one-two-one-two.
+name the-big-story: An hour of The Big Story.
+name crime-club: An hour of Crime Club.
 
 == midnight af_nicole seven-sixty
 legal: WGHO New York. Midnight, seven-sixty.
@@ -41,6 +105,38 @@ sweeper: Lock the door. Check the window. Then check it again. Midnight, seven-s
 sweeper: Stories for the hour when the house starts making noises. Midnight, seven-sixty.
 sweeper: Suspense, escape, and things that go bump in the night. Midnight, seven-sixty.
 sweeper: If you hear footsteps, it's probably just the radio. Probably. Midnight, seven-sixty.
+# Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
+pron: Molle /mOlˈA/
+promo season: Even Midnight keeps Christmas: suspense for the season. Midnight, seven-sixty.
+opener: Starting January fourth.
+promo shows: Suspense and The Whistler, as they first aired. Midnight, seven-sixty.
+promo tonight et: Tonight, nine to one Eastern: suspense as it first aired. Midnight, seven-sixty.
+promo tonight ct: Tonight, eight to midnight: suspense as it first aired. Midnight, seven-sixty.
+promo tonight mt: Tonight, seven to eleven: suspense as it first aired. Midnight, seven-sixty.
+promo tonight pt: Tonight, six to ten: suspense as it first aired. Midnight, seven-sixty.
+promo saturday et: Midnight, seven-sixty. Saturday at one Eastern:
+promo saturday ct: Midnight, seven-sixty. Saturday at noon:
+promo saturday mt: Midnight, seven-sixty. Saturday morning at eleven:
+promo saturday pt: Midnight, seven-sixty. Saturday morning at ten:
+promo sunday et: Midnight, seven-sixty. Sunday at one Eastern:
+promo sunday ct: Midnight, seven-sixty. Sunday at noon:
+promo sunday mt: Midnight, seven-sixty. Sunday morning at eleven:
+promo sunday pt: Midnight, seven-sixty. Sunday morning at ten:
+name suspense: Three hours of Suspense.
+name the-whistler: Three hours of The Whistler.
+name theater-five: Three hours of Theater Five.
+name escape: Three hours of Escape.
+name inner-sanctum-mysteries: Two hours of Inner Sanctum Mysteries.
+name cbs-radio-workshop: An hour of C B S Radio Workshop.
+name the-weird-circle: An hour of The Weird Circle.
+name molle-mystery-theatre: An hour of Molle Mystery Theatre.
+name the-mysterious-traveler: An hour of The Mysterious Traveler.
+name mystery-house: An hour of Mystery House.
+name obsession: An hour of Obsession.
+name strange-wills: An hour of Strange Wills.
+name dark-fantasy: An hour of Dark Fantasy.
+name the-devil-and-mr-o: An hour of The Devil and Mister O.
+name the-sealed-book: An hour of The Sealed Book.
 
 == rocket bm_daniel nine hundred
 city: Los Angeles
@@ -52,6 +148,37 @@ sweeper: Five, four, three, two, one... Rocket, nine hundred.
 sweeper: Ray guns, robots, and the occasional little green man. Rocket, nine hundred.
 sweeper: Strap in. The future's a long way off, and we leave on the hour. Rocket, nine hundred.
 sweeper: Coming to you across the void, at the speed of radio. Rocket, nine hundred.
+# Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
+promo serials et: Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at four Eastern, and Jonathan Thomas and His Christmas on the Moon at five. Rocket, nine hundred.
+promo serials ct: Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at three, and Jonathan Thomas and His Christmas on the Moon at four. Rocket, nine hundred.
+promo serials mt: Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at two, and Jonathan Thomas and His Christmas on the Moon at three. Rocket, nine hundred.
+promo serials pt: Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at one, and Jonathan Thomas and His Christmas on the Moon at two. Rocket, nine hundred.
+promo science et: Every evening at seven Eastern, an hour of science fact: Adventures in Research, Excursions in Science and more. Rocket, nine hundred.
+promo science ct: Every evening at six, an hour of science fact: Adventures in Research, Excursions in Science and more. Rocket, nine hundred.
+promo science mt: Every evening at five, an hour of science fact: Adventures in Research, Excursions in Science and more. Rocket, nine hundred.
+promo science pt: Every day at four, an hour of science fact: Adventures in Research, Excursions in Science and more. Rocket, nine hundred.
+opener: Starting January fourth.
+promo shows: X Minus One, Dimension X and Space Patrol, as they first aired, a week of each run at a time. Rocket, nine hundred.
+promo cadets et: Today from five to seven Eastern: adventures for young space cadets. Rocket, nine hundred.
+promo cadets ct: Today from four to six: adventures for young space cadets. Rocket, nine hundred.
+promo cadets mt: Today from three to five: adventures for young space cadets. Rocket, nine hundred.
+promo cadets pt: Today from two to four: adventures for young space cadets. Rocket, nine hundred.
+promo tonight et: Tonight from eight to ten Eastern: science fiction as it first aired. Rocket, nine hundred.
+promo tonight ct: Tonight from seven to nine: science fiction as it first aired. Rocket, nine hundred.
+promo tonight mt: Tonight from six to eight: science fiction as it first aired. Rocket, nine hundred.
+promo tonight pt: Today from five to seven: science fiction as it first aired. Rocket, nine hundred.
+promo saturday et: Rocket, nine hundred. Saturday at one Eastern:
+promo saturday ct: Rocket, nine hundred. Saturday at noon:
+promo saturday mt: Rocket, nine hundred. Saturday morning at eleven:
+promo saturday pt: Rocket, nine hundred. Saturday morning at ten:
+promo sunday et: Rocket, nine hundred. Sunday at one Eastern:
+promo sunday ct: Rocket, nine hundred. Sunday at noon:
+promo sunday mt: Rocket, nine hundred. Sunday morning at eleven:
+promo sunday pt: Rocket, nine hundred. Sunday morning at ten:
+name x-minus-one: Two hours of X Minus One.
+name space-patrol: Two hours of Space Patrol.
+name dimension-x: An hour of Dimension X.
+name exploring-tomorrow: An hour of Exploring Tomorrow.
 
 == saddle am_michael ten-seventy
 city: Los Angeles
@@ -63,6 +190,47 @@ sweeper: Marshals, outlaws, and a whole lot of dust. Prairie, ten-seventy.
 sweeper: Ride out with us. The trail is long, and the stories are longer. Prairie, ten-seventy.
 sweeper: There's a new sheriff in town every half hour. Prairie, ten-seventy.
 sweeper: Out where the West is still wild, and the radio's still on. Prairie, ten-seventy.
+# Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
+pron: Ranchos /ɹˈænʧOz/
+pron: Hopalong /hˈɑpəlˌɔŋ/
+promo season: Christmas on the range, with Gunsmoke, the Lone Ranger and the rest. Prairie, ten-seventy.
+opener: Starting January fourth.
+promo shows: Gunsmoke, Have Gun, Will Travel and the Lone Ranger, as they first aired. Prairie, ten-seventy.
+promo buckaroos et: Today from five to eight Eastern: westerns for young buckaroos. Prairie, ten-seventy.
+promo buckaroos ct: Today from four to seven: westerns for young buckaroos. Prairie, ten-seventy.
+promo buckaroos mt: Today from three to six: westerns for young buckaroos. Prairie, ten-seventy.
+promo buckaroos pt: Today from two to five: westerns for young buckaroos. Prairie, ten-seventy.
+promo ranger et: Tonight at seven-thirty Eastern: The Lone Ranger, as it first aired. Prairie, ten-seventy.
+promo ranger ct: Tonight at six-thirty: The Lone Ranger, as it first aired. Prairie, ten-seventy.
+promo ranger mt: This evening at five-thirty: The Lone Ranger, as it first aired. Prairie, ten-seventy.
+promo ranger pt: This afternoon at four-thirty: The Lone Ranger, as it first aired. Prairie, ten-seventy.
+promo tonight et: Tonight from eight to eleven Eastern: westerns as they first aired. Prairie, ten-seventy.
+promo tonight ct: Tonight from seven to ten: westerns as they first aired. Prairie, ten-seventy.
+promo tonight mt: Tonight from six to nine: westerns as they first aired. Prairie, ten-seventy.
+promo tonight pt: Today from five to eight: westerns as they first aired. Prairie, ten-seventy.
+promo saturday et: Prairie, ten-seventy. Saturday at one Eastern:
+promo saturday ct: Prairie, ten-seventy. Saturday at noon:
+promo saturday mt: Prairie, ten-seventy. Saturday morning at eleven:
+promo saturday pt: Prairie, ten-seventy. Saturday morning at ten:
+promo sunday et: Prairie, ten-seventy. Sunday at one Eastern:
+promo sunday ct: Prairie, ten-seventy. Sunday at noon:
+promo sunday mt: Prairie, ten-seventy. Sunday morning at eleven:
+promo sunday pt: Prairie, ten-seventy. Sunday morning at ten:
+name the-lone-ranger: Three hours of The Lone Ranger.
+name challenge-of-the-yukon: Three hours of Challenge of the Yukon.
+name gunsmoke: Three hours of Gunsmoke.
+name wild-bill-hickok: Three hours of Wild Bill Hickok.
+name have-gun-will-travel: Two hours of Have Gun, Will Travel.
+name hopalong-cassidy: Two hours of Hopalong Cassidy.
+name all-star-western-theatre: An hour of All Star Western Theatre.
+name the-roy-rogers-show: An hour of The Roy Rogers Show.
+name tales-of-the-texas-rangers: An hour of Tales of the Texas Rangers.
+name melody-ranch: An hour of Melody Ranch.
+name frontier-town: An hour of Frontier Town.
+name lightning-jim: An hour of Lightning Jim.
+name fort-laramie: An hour of Fort Laramie.
+name the-six-shooter: An hour of The Six Shooter.
+name romance-of-the-ranchos: An hour of Romance of the Ranchos.
 
 == laugh af_heart twelve-forty
 legal: WHAH New York. Laugh Line, twelve-forty.
@@ -73,6 +241,40 @@ sweeper: Studio audience not included. Laughter guaranteed anyway. Laugh Line, t
 sweeper: The punchlines are vintage. The giggles are fresh. Laugh Line, twelve-forty.
 sweeper: Warning: may cause snorting. Laugh Line, twelve-forty.
 sweeper: Seventy-five years of timing, and it still kills. Laugh Line, twelve-forty.
+# Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
+pron: Blanc /blˈæŋk/ /blˈaŋk/
+promo season: Christmas with Jack Benny, Gildersleeve and the gang, all through the holidays. Laugh Line, twelve-forty.
+opener: Starting January fourth.
+promo shows: Jack Benny, Our Miss Brooks and Gildersleeve, as they first aired. Laugh Line, twelve-forty.
+promo tonight et: Tonight from seven to ten Eastern: the comedies, as they first aired. Laugh Line, twelve-forty.
+promo tonight ct: Tonight from six to nine: the comedies, as they first aired. Laugh Line, twelve-forty.
+promo tonight mt: Tonight from five to eight: the comedies, as they first aired. Laugh Line, twelve-forty.
+promo tonight pt: Today from four to seven: the comedies, as they first aired. Laugh Line, twelve-forty.
+promo saturday et: Laugh Line, twelve-forty. Saturday at one Eastern:
+promo saturday ct: Laugh Line, twelve-forty. Saturday at noon:
+promo saturday mt: Laugh Line, twelve-forty. Saturday morning at eleven:
+promo saturday pt: Laugh Line, twelve-forty. Saturday morning at ten:
+promo sunday et: Laugh Line, twelve-forty. Sunday at one Eastern:
+promo sunday ct: Laugh Line, twelve-forty. Sunday at noon:
+promo sunday mt: Laugh Line, twelve-forty. Sunday morning at eleven:
+promo sunday pt: Laugh Line, twelve-forty. Sunday morning at ten:
+name the-jack-benny-program: Three hours of The Jack Benny Program.
+name the-great-gildersleeve: Three hours of The Great Gildersleeve.
+name the-phil-harris-alice-faye-show: Three hours of The Phil Harris, Alice Faye Show.
+name our-miss-brooks: Two hours of Our Miss Brooks.
+name the-abbott-and-costello-show: Two hours of The Abbott and Costello Show.
+name life-with-luigi: Two hours of Life with Luigi.
+name father-knows-best: Two hours of Father Knows Best.
+name the-halls-of-ivy: An hour of The Halls of Ivy.
+name duffys-tavern: An hour of Duffy's Tavern.
+name my-friend-irma: An hour of My Friend Irma.
+name a-day-in-the-life-of-dennis-day: An hour of A Day in the Life of Dennis Day.
+name the-damon-runyon-theatre: An hour of The Damon Runyon Theatre.
+name the-joan-davis-show: An hour of The Joan Davis Show.
+name the-mel-blanc-show: An hour of The Mel Blanc Show.
+name the-harold-peary-show: An hour of The Harold Peary Show.
+name bright-star: An hour of Bright Star.
+name old-gold-comedy-theater: An hour of Old Gold Comedy Theater.
 
 == gramophone bf_isabella thirteen-forty
 legal: WGPN New York. The Gramophone, thirteen-forty.
@@ -83,6 +285,13 @@ sweeper: Music from before there was radio... on the radio. The Gramophone, thir
 sweeper: Shellac, steel needles, and a century of crackle. The Gramophone, thirteen-forty.
 sweeper: Seventy-eight turns a minute, a hundred years and counting. The Gramophone, thirteen-forty.
 sweeper: Records from eighteen ninety-eight to nineteen twenty-five, one side at a time. The Gramophone, thirteen-forty.
+# Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
+promo season: Christmas on shellac: carols and Christmas songs, all through the holidays. The Gramophone, thirteen-forty.
+opener: Starting Sunday, January tenth.
+promo sacred et: Sunday mornings from eight to nine Eastern: hymns, spirituals and sacred songs, on seventy-eights. The Gramophone, thirteen-forty.
+promo sacred ct: Sunday mornings from seven to eight: hymns, spirituals and sacred songs, on seventy-eights. The Gramophone, thirteen-forty.
+promo sacred mt: Sunday mornings from six to seven: hymns, spirituals and sacred songs, on seventy-eights. The Gramophone, thirteen-forty.
+promo sacred pt: Sunday mornings from five to six: hymns, spirituals and sacred songs, on seventy-eights. The Gramophone, thirteen-forty.
 
 == storytime bf_emma fifteen hundred
 legal: WPGE New York. Story Hour, fifteen hundred.
@@ -93,6 +302,89 @@ sweeper: Close your eyes. Someone's reading to you. Story Hour, fifteen hundred.
 sweeper: Great stories, read aloud by the volunteers who love them. Story Hour, fifteen hundred.
 sweeper: The classics, the curious, and a poem in between. Story Hour, fifteen hundred.
 sweeper: No pictures? No problem. Story Hour, fifteen hundred.
+# Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
+pron: Wodehouse /wˈʊdhWs/
+pron: Guy de Maupassant /ɡˈi də mˈOpəsɑn/ /ɡˈiː də mˈQpasɒn/
+pron: Saki /sˈɑki/ /sˈɑːki/
+pron: Dunsany /dʌnsˈAni/
+pron: Baum /bˈɔm/ /bˈɔːm/
+pron: Leacock /lˈikɑk/ /lˈiːkɒk/
+pron: Derleth /dˈɜɹlɛθ/ /dˈɜːlɛθ/
+pron: Chopin /ʃˈOpæn/ /ʃˈQpan/
+pron: Coppel /kˈɑpəl/ /kˈɒpəl/
+pron: Bierce /bˈɪɹs/ /bˈɪəs/
+pron: Wilde /wˈIld/
+pron: Chekhov /ʧˈɛkɔf/ /ʧˈɛkɒf/
+pron: Hearn /hˈɜɹn/ /hˈɜːn/
+pron: Lafcadio /læfkˈɑdiO/ /lafkˈɑːdiQ/
+promo carol et: Christmas Eve at six Eastern: A Christmas Carol, read aloud, all five staves, start to finish. Story Hour, fifteen hundred.
+promo carol ct: Christmas Eve at five: A Christmas Carol, read aloud, all five staves, start to finish. Story Hour, fifteen hundred.
+promo carol mt: Christmas Eve at four: A Christmas Carol, read aloud, all five staves, start to finish. Story Hour, fifteen hundred.
+promo carol pt: Christmas Eve at three: A Christmas Carol, read aloud, all five staves, start to finish. Story Hour, fifteen hundred.
+promo season: Christmas stories and poems, all through the holidays. Story Hour, fifteen hundred.
+opener: Starting January fourth.
+promo kinds: Every kind of story at its own hour: for children, science fiction, ghost stories and mysteries. Story Hour, fifteen hundred.
+promo children et: Every day at six Eastern, an hour of stories for children. Story Hour, fifteen hundred.
+promo children ct: Every day at five, an hour of stories for children. Story Hour, fifteen hundred.
+promo children mt: Every day at four, an hour of stories for children. Story Hour, fifteen hundred.
+promo children pt: Every day at three, an hour of stories for children. Story Hour, fifteen hundred.
+promo scifi et: Every night from eight Eastern, science fiction, read aloud. Story Hour, fifteen hundred.
+promo scifi ct: Every night from seven, science fiction, read aloud. Story Hour, fifteen hundred.
+promo scifi mt: Every evening from six, science fiction, read aloud. Story Hour, fifteen hundred.
+promo scifi pt: Every evening from five, science fiction, read aloud. Story Hour, fifteen hundred.
+promo ghosts et: Every night from ten till two Eastern, ghost stories and tales of terror. Story Hour, fifteen hundred.
+promo ghosts ct: Every night from nine till one, ghost stories and tales of terror. Story Hour, fifteen hundred.
+promo ghosts mt: Every night from eight till midnight, ghost stories and tales of terror. Story Hour, fifteen hundred.
+promo ghosts pt: Every night from seven till eleven, ghost stories and tales of terror. Story Hour, fifteen hundred.
+promo mysteries et: Saturday and Sunday afternoons from two Eastern, three hours of mysteries. Story Hour, fifteen hundred.
+promo mysteries ct: Saturday and Sunday afternoons from one, three hours of mysteries. Story Hour, fifteen hundred.
+promo mysteries mt: Saturday and Sunday from noon, three hours of mysteries. Story Hour, fifteen hundred.
+promo mysteries pt: Saturday and Sunday from eleven in the morning, three hours of mysteries. Story Hour, fifteen hundred.
+promo writer et: Story Hour, fifteen hundred. Sunday at nine Eastern, an hour of one writer's stories:
+promo writer ct: Story Hour, fifteen hundred. Sunday at eight, an hour of one writer's stories:
+promo writer mt: Story Hour, fifteen hundred. Sunday at seven, an hour of one writer's stories:
+promo writer pt: Story Hour, fifteen hundred. Sunday at six, an hour of one writer's stories:
+name sir-arthur-conan-doyle: Sir Arthur Conan Doyle.
+name algernon-blackwood: Algernon Blackwood.
+name jack-london: Jack London.
+name p-g-wodehouse: P. G. Wodehouse.
+name guy-de-maupassant: Guy de Maupassant.
+name edgar-allan-poe: Edgar Allan Poe.
+name ambrose-bierce: Ambrose Bierce.
+name h-g-wells: H. G. Wells.
+name rudyard-kipling: Rudyard Kipling.
+name mark-twain: Mark Twain.
+name h-p-lovecraft: H. P. Lovecraft.
+name o-henry: O. Henry.
+name anton-chekhov: Anton Chekhov.
+name randall-garrett: Randall Garrett.
+name ellis-parker-butler: Ellis Parker Butler.
+name charles-dickens: Charles Dickens.
+name nathaniel-hawthorne: Nathaniel Hawthorne.
+name g-k-chesterton: G. K. Chesterton.
+name hans-christian-andersen: Hans Christian Andersen.
+name saki: Saki.
+name w-clark-russell: W. Clark Russell.
+name mary-e-wilkins-freeman: Mary E. Wilkins Freeman.
+name robert-sheckley: Robert Sheckley.
+name lord-dunsany: Lord Dunsany.
+name m-r-james: M. R. James.
+name katherine-mansfield: Katherine Mansfield.
+name louisa-may-alcott: Louisa May Alcott.
+name robert-silverberg: Robert Silverberg.
+name e-nesbit: E. Nesbit.
+name oscar-wilde: Oscar Wilde.
+name alfred-coppel: Alfred Coppel.
+name beatrix-potter: Beatrix Potter.
+name lucy-maud-montgomery: Lucy Maud Montgomery.
+name l-frank-baum: L. Frank Baum.
+name jacob-and-wilhelm-grimm: The Brothers Grimm.
+name w-bob-holland: W. Bob Holland.
+name stephen-leacock: Stephen Leacock.
+name august-derleth: August Derleth.
+name andrew-lang: Andrew Lang.
+name lafcadio-hearn: Lafcadio Hearn.
+name kate-chopin: Kate Chopin.
 
 == nocturne bm_george eighty-nine point five
 legal: WNOT New York. Nocturne, eighty-nine point five.
@@ -103,6 +395,8 @@ sweeper: Music for the hours when the city finally goes quiet. Nocturne, eighty-
 sweeper: We never fade out a symphony. Nocturne, eighty-nine point five.
 sweeper: Bach before breakfast, Chopin after dark. Nocturne, eighty-nine point five.
 sweeper: Take your time. The music certainly will. Nocturne, eighty-nine point five.
+# Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
+promo season: Bach's chorales for Advent and Christmas, and his Magnificat, through the holidays. Nocturne, eighty-nine point five.
 
 == freeform af_bella ninety-three point three
 city: Los Angeles
@@ -125,6 +419,15 @@ sweeper: Recorded by fans, from the crowd, and shared for free. The Taper's Sect
 sweeper: Somewhere behind the soundboard, there's a microphone on a very tall pole. This is The Taper's Section, one-oh-one point nine.
 sweeper: No singles. No edits. Just the night, the way it happened. The Taper's Section, one-oh-one point nine.
 sweeper: Find your spot. The band's tuning up. The Taper's Section, one-oh-one point nine.
+# Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
+promo nye et: New Year's Eve, a concert that counts down to midnight Eastern. The Taper's Section, one-oh-one point nine.
+promo nye ct: New Year's Eve, a concert that counts down to midnight in New York: eleven o'clock your time. The Taper's Section, one-oh-one point nine.
+promo nye mt: New Year's Eve, a concert that counts down to midnight in New York: ten o'clock your time. The Taper's Section, one-oh-one point nine.
+promo nye pt: New Year's Eve, a concert that counts down to midnight in New York: nine o'clock your time. The Taper's Section, one-oh-one point nine.
+promo newyear et: New Year's Day at eight Eastern, one more New Year's concert. The Taper's Section, one-oh-one point nine.
+promo newyear ct: New Year's Day at seven, one more New Year's concert. The Taper's Section, one-oh-one point nine.
+promo newyear mt: New Year's Day at six, one more New Year's concert. The Taper's Section, one-oh-one point nine.
+promo newyear pt: New Year's Day at five, one more New Year's concert. The Taper's Section, one-oh-one point nine.
 
 == mission am_eric twelve hundred
 city: Houston
@@ -137,6 +440,11 @@ sweeper: From the launch pad to the Sea of Tranquility. Mission Control, twelve 
 sweeper: We read you loud and clear. Mission Control, twelve hundred.
 sweeper: The voice of Apollo Control, around the clock. Mission Control, twelve hundred.
 sweeper: Houston, standing by. Mission Control, twelve hundred.
+# Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
+promo apollo et: Christmas Eve from seven-eleven Eastern: Apollo Eight in lunar orbit, as it happened, through its broadcast from the Moon. Mission Control, twelve hundred.
+promo apollo ct: Christmas Eve from six-eleven: Apollo Eight in lunar orbit, as it happened, through its broadcast from the Moon. Mission Control, twelve hundred.
+promo apollo mt: Christmas Eve from five-eleven: Apollo Eight in lunar orbit, as it happened, through its broadcast from the Moon. Mission Control, twelve hundred.
+promo apollo pt: Christmas Eve from four-eleven: Apollo Eight in lunar orbit, as it happened, through its broadcast from the Moon. Mission Control, twelve hundred.
 
 == jukebox af_aoede eleven seventy
 city: Camden
@@ -168,6 +476,8 @@ year 1920-21: This week on the Jukebox, eleven seventy: nineteen twenty and nine
 year 1922: This week on the Jukebox, eleven seventy: nineteen twenty-two.
 year 1923: This week on the Jukebox, eleven seventy: nineteen twenty-three.
 year 1924-25: This week on the Jukebox, eleven seventy: nineteen twenty-four and nineteen twenty-five.
+# Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
+promo season: Christmas Eve and Christmas Day, the Jukebox plays its Christmas records. The Jukebox, eleven seventy.
 
 == numbers bf_isabella sixty-nine twenty-five
 # Cast and approved 2 Dec: bf_isabella, all the audition's lines as written. A pirate named for its frequency: no

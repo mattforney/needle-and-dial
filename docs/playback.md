@@ -83,6 +83,9 @@ interval signal, skipping any filler that won't load either.
   what comes before it plays.
 - A break that isn't ready (tuned in just before it) plays its recording straight from its file, and a station with no
   recording that fits, or one that won't load, plays the chime alone.
+- A promo (`docs/schedule.md`) plays the take for the listener's own clock. One with an opener before it or a name
+  after it is two recordings joined into one WAV (`annJoin`), readied ahead like any break; not ready when its break
+  comes, it gives way to the station's sweeper, logged as such.
 - A station with jingles (`audio/jingles`: its legal IDs over a public-domain record that comes in under the voice and
   rises for the record's last chord) takes its legal IDs in turn at the top of the hour, each as its jingle, or as the
   voice alone for a line too long for its bed or whose jingle awaits approval. A jingle needs its whole length to fit

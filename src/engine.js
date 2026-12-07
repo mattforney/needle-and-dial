@@ -193,7 +193,63 @@ const annChime = (c, room) => !c.jingle && !c.q && c.end + CHIME_GAP + CHIME_LEN
 function annPick(list, seg, room) { for (let j = 0; j < list.length; j++) { const c = list[((seg.n || 0) + j) % list.length]; if (annFits(c, room)) return c; } return null; }
 // For a break: a, the station's recordings by kind (legal, sweeper, and top where it has jingles).
 // A sweeper for one year only (the Jukebox names each week's year) airs only in a week of that year (seg.yr).
-const annChoose = (a, seg, room) => (seg.k === 'id' ? annPick(a.top || [], seg, room) || annPick(a.legal || [], seg, room) : annPick((a.sweeper || []).filter((c) => !c.yr || c.yr === seg.yr), seg, room));
+// A break the week gave a promo (seg.pr, promoPass) plays it, in the listener's zone's take (zone, promoZone), where
+// the station has every recording it needs and they fit; otherwise the station's sweeper, as before.
+const annChoose = (a, seg, room, zone) => (seg.k === 'id' ? annPick(a.top || [], seg, room) || annPick(a.legal || [], seg, room)
+  : (seg.pr && ((x) => x && annFits(x, room) ? x : null)(promoTake(a, seg, zone))) || annPick((a.sweeper || []).filter((c) => !c.yr || c.yr === seg.yr), seg, room));
+// Promos (Matt's calls of 7 Dec 2026, in the doc "Sweepers for the program blocks: scripts"). tools/promos.py works out,
+// from each week's snapshot, when each of a station's lines may air (the catalog's pw: [start, end, line, name, opener],
+// seconds into the week): Christmas's until their moments, a "tonight" line on the days its block plays, until it
+// starts, a marathon's until its start, with the week's series. promoPass gives every other break that would carry a
+// sweeper to a line whose window holds it, the one that aired longest ago (or never), none again within PROMO_SPACE on
+// the station: the same for every listener. The page plays the listener's own zone's take (promoTake): a line that
+// names a time was recorded for each mainland zone, Eastern's saying "Eastern", and the zone is the one whose offset
+// from Eastern the listener's clock has at that moment, so Arizona hears Mountain's in winter and Pacific's in summer,
+// and everyone outside the four hears Eastern's. An opener goes before a line that needs one ("Starting January
+// fourth."), and a name after a line that ends in a colon ("three hours of Suspense"), PROMO_JOIN apart.
+const PROMO_SPACE = 4 * HOUR, PROMO_JOIN = 0.35, ZONES = ['et', 'ct', 'mt', 'pt'];
+function easternOffset(t) { // minutes east of UTC in New York at moment t: daylight time from 2 AM on March's 2nd Sunday to 2 AM on November's 1st
+  const y = new Date(t * 1000).getUTCFullYear();
+  return t >= Date.UTC(y, 2, nthSunday(y, 2, 2), 7) / 1000 && t < Date.UTC(y, 10, nthSunday(y, 10, 1), 6) / 1000 ? -240 : -300;
+}
+// The zone take for a listener whose clock is `local` minutes east of UTC at moment t (the page: -getTimezoneOffset()).
+const promoZone = (t, local) => ZONES[(easternOffset(t) - local) / 60] || 'et';
+// The recording a promo break plays in zone z: its line's take for the zone (Eastern's, where the line has none for it,
+// or its only one), with the opener before it and the name after it where the break says so, as one pick whose parts
+// the page joins (their at: seconds into the pick); null if the station lacks any of them.
+function promoTake(a, seg, z) {
+  const [line, name, opener] = seg.pr, find = (list, f) => (a[list] || []).find(f);
+  const take = find('promo', (c) => c.p === line && c.z === (z || 'et')) || find('promo', (c) => c.p === line && c.z === 'et') || find('promo', (c) => c.p === line && !c.z);
+  const pre = opener ? find('opener', () => true) : null, post = name ? find('names', (c) => c.nm === name) : null;
+  if (!take || (opener && !pre) || (name && !post)) return null;
+  const parts = [pre, take, post].filter(Boolean);
+  if (parts.length === 1) return take;
+  let at = 0;
+  const placed = parts.map((c, i) => { const o = i ? at + PROMO_JOIN - (c.v0 || 0) : 0; at = o + c.end; return Object.assign({}, c, { at: Math.max(0, o) }); });
+  return { id: parts.map((c) => c.id).join('+'), parts: placed, end: at };
+}
+// Gives every other sweeper break in a station's week (segs, built) to the line that aired longest ago among those whose
+// windows hold its moment (P.pw for week `week`), none again within PROMO_SPACE: the break's pr is [line, name, opener].
+function promoPass(S, week, P, segs) {
+  const W = P.pw && P.pw.s && weekOf(P.pw.from) === week ? P.pw.s[S.key] : null;
+  if (!W || !W.length) return segs;
+  const last = new Map();
+  let k = 0;
+  for (const g of segs) {
+    if (g.k !== 'imaging' || k++ % 2 === 0) continue;
+    let best = null;
+    for (const w of W) {
+      if (g.s < w[0] || g.s >= w[1]) continue;
+      const t = last.has(w[2]) ? last.get(w[2]) : -Infinity;
+      if (g.s - t < PROMO_SPACE) continue;
+      if (!best || t < best.t) best = { w, t };
+    }
+    if (!best) continue;
+    g.pr = [best.w[2], best.w[3] || '', best.w[4] ? 1 : 0];
+    last.set(best.w[2], g.s);
+  }
+  return segs;
+}
 // The soft legal ID's take, by its place in the week's run of legal IDs (n): the station's two plain legal IDs
 // in turn, call letters and city, name and frequency, in either order. They're its two shortest; the third adds
 // a slogan ("Mics up, levels set, here we go"). The voice alone, never a jingle: its bed would be music over music.
@@ -233,7 +289,7 @@ const NO_FILL = /intro|tuning|tunin|break|crowd|outro|dead air|fade|improv|happy
 const jukeItems = (e) => (e || []).map((x) => { const [id, f, d, y, t, a] = x.split('|'); return { k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }; });
 const OTR = ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']; // the old-time radio stations, each a crate a week
 function parseCatalog(C) {
-  const P = {};
+  const P = { pw: C.pw || null }; // the week's promo windows (tools/promos.py; promoPass)
   const sp = (e) => e.split('|');
   P.ads = C.ads.e.map(e => { const [f, d] = sp(e); return { k: 'ad', id: C.ads.i, f, d: +d, t: adName(f) }; });
   // A record in parts ends its line with its place in the set ("1/2", "2/2"): see joinParts.
@@ -562,8 +618,8 @@ function programStream(S, P, r, spaced, recent = []) {
 // soft: whether a program running through the top of the hour has its legal ID read over it, on a station marked
 // softId (softWeek); true or false whatever the week's date, or left out for the week's own. before: what the station
 // started late in the week before (spacingBefore), which the spacing keeps from coming back too soon after the boundary.
-function buildStation(S, week, P, soft, before) {
-  if (S.type === 'feed') return buildFeed(S, week, P);
+function buildStation(S, week, P, soft, before) { return promoPass(S, week, P, S.type === 'feed' ? buildFeed(S, week, P) : buildWeek(S, week, P, soft, before)); }
+function buildWeek(S, week, P, soft, before) {
   const L = weekLen(week); // 168 hours, or 167 or 169 in a week the clocks change
   soft = !!S.softId && (soft == null ? softWeek(week) : !!soft);
   if (!onAir(S, P)) return [{ k: 'interval', s: 0, d: L }];
@@ -941,7 +997,7 @@ const weekOf = (ymd) => (Date.parse(ymd + 'T00:00:00Z') / 1000 / DAY - EPOCH_DAY
 function excludeFiles(P, ex) {
   if (!ex || !ex.length) return P;
   const out = new Set(ex), keep = (x) => !(x && typeof x.id === 'string' && typeof x.f === 'string' && out.has(x.id + '/' + x.f));
-  for (const k of Object.keys(P)) P[k] = P[k].filter(keep).map(o => { for (const c of ['eps', 'items']) if (Array.isArray(o[c])) o = Object.assign({}, o, { [c]: o[c].filter(keep) }); return o; }).filter(o => !(Array.isArray(o.eps) && !o.eps.length) && !(Array.isArray(o.items) && (!o.items.length || o.items.length < (o.whole || 0))));
+  for (const k of Object.keys(P)) if (Array.isArray(P[k])) P[k] = P[k].filter(keep).map(o => { for (const c of ['eps', 'items']) if (Array.isArray(o[c])) o = Object.assign({}, o, { [c]: o[c].filter(keep) }); return o; }).filter(o => !(Array.isArray(o.eps) && !o.eps.length) && !(Array.isArray(o.items) && (!o.items.length || o.items.length < (o.whole || 0))));
   return P;
 }
 // Per-file levels a snapshot carries (catalog/levels.json, from tools/levels.js), by Archive item:
@@ -1104,5 +1160,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
+  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
 }
