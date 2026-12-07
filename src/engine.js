@@ -235,6 +235,11 @@ function parseCatalog(C) {
   P.ads = C.ads.e.map(e => { const [f, d] = sp(e); return { k: 'ad', id: C.ads.i, f, d: +d, t: adName(f) }; });
   // A record in parts ends its line with its place in the set ("1/2", "2/2"): see joinParts.
   P.g78 = C.gramophone.e.map(e => { const [id, f, d, y, t, a, pt] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number) } : {}); });
+  // The Gramophone's sacred records (s: its hymns, sacred songs and spirituals, Matt's call of 6 Dec 2026), which play
+  // only in its Sunday-morning hour: the hours (w, seconds into the week, as tools/blocks.py works them out in Eastern
+  // time) come in a week of program blocks, from the week of 4 Jan 2027. Out of the way of what walks the lists, as brk is.
+  P.g78_sacred = (C.gramophone.s || []).map(e => { const [id, f, d, y, t, a, pt] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number) } : {}); });
+  Object.defineProperty(P, 'blockHours', { value: { gramophone: C.gramophone.w || [] }, enumerable: false });
   // An old-time radio station's week from a crate ('o', tools/ndlib.py otr_crate, from the week of 7 Dec 2026): each
   // series' episodes as the crate gives them, the next in air-date order, and played in that order. A series in several
   // Archive sets (the Jack Benny Program, a set a season) comes as runs of each set's episodes, in that order, and plays
@@ -590,6 +595,10 @@ function buildStation(S, week, P, soft, before) {
   const poolOf = (name, max, look) => { const pool = new Pool(P[name], r); return { pool, max, look, long: pool.a.reduce((m, x) => Math.max(m, x.d), 0) }; };
   if (S.type === 'music') {
     const songs = [poolOf(S.songs, 1e9, 90)], hol = holTargets(S, week, P);
+    // A block of the station's own records (blockSongs: the Gramophone's sacred records, Sundays 8 to 9 AM Eastern from
+    // the week of 4 Jan 2027): an hour the week's snapshot names (P.blockHours) plays them, not the rotation.
+    const BH = (P.blockHours && P.blockHours[S.key]) || [], blockPool = S.blockSongs && BH.length && (P[S.blockSongs] || []).length ? [poolOf(S.blockSongs, 1e9, 90)] : null;
+    const poolFor = (h) => (blockPool && BH.some(([a, e]) => h * HOUR >= a && h * HOUR < e) ? blockPool : songs);
     let hi = 0;
     // Holiday records (holTargets) due before `end`, each at its time between records; one with no room left in
     // the hour waits for the next.
@@ -610,10 +619,11 @@ function buildStation(S, week, P, soft, before) {
     const lead = (P[S.songs][0] && P[S.songs][0].lead) || 0, sweep = P.brk ? PB - lead : 0;
     for (let h = 0; h < L / HOUR; h++) {
       brk('id', ID);
-      if (!sweep) { holHour((h + 1) * HOUR); packTo((h + 1) * HOUR, songs); continue; }
+      const pool = poolFor(h);
+      if (!sweep) { if (pool === songs) holHour((h + 1) * HOUR); packTo((h + 1) * HOUR, pool); continue; }
       const i0 = segs.length, t0 = t;
-      holHour((h + 1) * HOUR - 3 * sweep);
-      packTo((h + 1) * HOUR - 3 * sweep, songs);
+      if (pool === songs) holHour((h + 1) * HOUR - 3 * sweep);
+      packTo((h + 1) * HOUR - 3 * sweep, pool);
       const hour = segs.splice(i0); t = t0;
       let q = 1;
       for (const g of hour) {

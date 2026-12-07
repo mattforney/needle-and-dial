@@ -52,6 +52,12 @@ def head_catalog(week=None, left_off=True):
         out['jukebox'] = jukebox_crate(out['jukebox'], k)
     if 'gramophone' in out:
         out['gramophone'] = gramophone_crate(out['gramophone'], k)
+        # Its Sunday-morning hour of sacred records (Matt's call of 6 Dec 2026) in a week of program blocks: their hours
+        # (w), as blocks.py works them out. The sacred records ride every week, so the weekly check reads and measures them.
+        if out['gramophone'].get('s'):
+            import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
+            if blocks.blocks_week(k):
+                out['gramophone']['w'] = blocks.sacred_hours(k)
     if any(key in out for key in (*OTR, 'storytime')):
         left = otr_left_off(k - 1) if left_off else {}
         # Program blocks (tools/blocks.py) from their first week, in a week without Christmas or New Year's programs:
@@ -140,7 +146,10 @@ def gramophone_crate(lib, k):
     was published, as its rights line says. So 1926's join in the week of 4 Jan 2027, the first to start in 2027
     (Matt's call, 4 Dec 2026); its Christmas and New Year's records go by the same rule."""
     year = int(week_date(k)[:4])
-    return dict(lib, e=[e for e in lib['e'] if int(e.split('|')[3]) + 101 <= year])
+    out = dict(lib, e=[e for e in lib['e'] if int(e.split('|')[3]) + 101 <= year])
+    if 's' in lib:  # its sacred records, for the Sunday-morning hour, by the same rule
+        out['s'] = [e for e in lib['s'] if int(e.split('|')[3]) + 101 <= year]
+    return out
 
 
 # The old-time radio stations' episodes a week: every episode of their series runs to thousands of hours a station,

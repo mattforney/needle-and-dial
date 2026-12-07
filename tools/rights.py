@@ -30,7 +30,8 @@ NOT_STATIONS = {'measurements.json', 'levels.json', 'rights.json', 'jukebox.json
 
 def _walker(ids):
     """Adds to ids every Archive item a catalog or snapshot names: by 'i' (Nocturne's interludes by 'fi'), and in the
-    Jukebox's and the Gramophone's records, lines that start with the item, then the file."""
+    Jukebox's and the Gramophone's records (e, and the Gramophone's Sunday hour's, s), lines that start with the item,
+    then the file."""
     def walk(x, key=None):
         if isinstance(x, dict):
             for k, v in x.items():
@@ -40,7 +41,7 @@ def _walker(ids):
                     walk(v, k)
         elif isinstance(x, list):
             for v in x:
-                if isinstance(v, str) and key == 'e':
+                if isinstance(v, str) and key in ('e', 's'):
                     p = v.split('|')
                     if len(p) > 2 and AUDIO.search(p[1]) and not AUDIO.search(p[0]):
                         ids.add(p[0])

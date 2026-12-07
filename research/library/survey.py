@@ -16,6 +16,8 @@ catalogs are planned. Each part writes two files beside this script:
   storytime    LibriVox's collections of short stories in English: every story, with its author and length
   poems        LibriVox's Short Poetry Collections in English, for Story Hour's poems (6 Dec): every poem, with its poet
                and length
+  sacred       the Great 78 Project's sacred records dated 1926 or earlier, for the Gramophone's Sunday-morning hour (6 Dec):
+               files, lengths, label, performers, with the 28 it holds as sacred
   nocturne     Musopen's recordings: every work in the collection Nocturne plays from, and in Musopen's other items
   tapers       the Live Music Archive's most downloaded shows, four for each of the 150 most downloaded artists:
                tracks, lengths, venue, source, and whether the show is stream-only (which keeps it off the air)
@@ -510,6 +512,67 @@ def gramophone():
          'Subjects: ' + ' · '.join(f'{x} {n}' for x, n in Counter(s.lower() for r in ok.values() for s in r['subject']).most_common(40))]
     write('gramophone', {'records': out}, L)
 
+
+
+SACRED_Q = ('subject:(sacred OR hymn OR hymns OR religious OR gospel OR spiritual OR spirituals OR church OR psalm OR psalms OR anthem OR '
+            'anthems OR oratorio OR chorale) OR title:(hymn OR hymns OR sacred OR psalm OR "rock of ages" OR "abide with me" OR "nearer my god" OR '
+            '"lead kindly light" OR "holy city" OR "the palms" OR "ave maria" OR "onward christian" OR "lost chord" OR "lord\'s prayer" OR '
+            '"my shepherd" OR "rugged cross" OR "hour of prayer" OR "in the garden" OR "beautiful isle" OR "shall we gather" OR "ninety and nine" OR '
+            '"jesus" OR "saviour" OR "savior" OR "holy" OR "hallelujah" OR "gloria" OR "te deum" OR "requiem" OR "the lord" OR "my god")')
+
+
+def sacred():
+    """The Great 78 Project's sacred records dated 1926 or earlier (Matt's call of 6 Dec: a Sunday 8 AM hour of sacred
+    records on the Gramophone, its 28 held hymns and sacred records filled out with more): hymns, sacred songs,
+    spirituals, anthems and the like, by their subjects and titles, most downloaded first, with the 28 for comparison;
+    files, lengths, label, performers. Not those in its year-round catalog or the Christmas records, nor one it holds
+    for a reason other than being sacred."""
+    recs = search('collection:georgeblood AND mediatype:audio AND date:[1890-01-01 TO 1926-12-31] AND (' + SACRED_Q + ')',
+                  'identifier,title,creator,date,subject,downloads', rows=1000, pages=4)
+    with open(os.path.join(ROOT, 'research', 'gramophone', 'held.json'), encoding='utf-8') as f:
+        held = json.load(f)
+    reserved = {k.split('/')[0]: v for k, v in held.get('reserved', {}).items() if v.startswith('Sacred')}
+    have = {e.split('|')[0] for e in catalog('gramophone')['e']}
+    with open(os.path.join(ROOT, 'catalog', 'holiday.json'), encoding='utf-8') as f:
+        have |= {e.split('|')[0] for e in json.load(f).get('gramophone', {}).get('e', [])}
+    have |= set(held.get('ids', [])) | {k.split('/')[0] for k, v in held.get('reserved', {}).items() if not v.startswith('Sacred')}
+    by_id = {r['identifier']: r for r in recs}
+    ids = list(dict.fromkeys(list(reserved) + [r['identifier'] for r in recs if r['identifier'] not in have and text(r.get('title'))][:700]))
+    print('sacred 78s dated 1926 or earlier', len(recs), 'looked at', len(ids), 'of them', len(reserved), 'held now', flush=True)
+
+    def keep(md):
+        m = md.get('metadata', {})
+        return {'item': item(md), 'publisher': text(m.get('publisher')), 'year': text(m.get('year')), 'notes': text(m.get('notes'))[:300], 'files': files(md)}
+    got = fetch(ids, 'sacred', keep)
+    out = {}
+    for i in ids:
+        g, r = got[i], by_id.get(i) or {}
+        if 'error' in g:
+            out[i] = g
+            continue
+        fs = [f for f in g['files'] if f['format'] == 'VBR MP3' and 100 <= f['secs'] <= 330]
+        fs = [f for f in fs if 'restored' in f['name'].lower()] or fs
+        out[i] = {'title': text(r.get('title')) or g['item']['title'], 'creator': text(r.get('creator')) or g['item']['creator'],
+                  'date': (text(r.get('date')) or g['item']['date'])[:10], 'year': g['year'], 'publisher': g['publisher'], 'notes': g['notes'],
+                  'downloads': r.get('downloads'), 'subject': [text(x) for x in lst(r.get('subject'))][:8] or g['item']['subject'][:8],
+                  'held': i in reserved, 'troupe': bool(TROUPE.search(text(r.get('creator')) or g['item']['creator'])),
+                  'restricted': g['item']['restricted'], 'files': [[f['name'], f['secs'], f['title']] for f in fs[:4]]}
+    ok = {i: r for i, r in out.items() if r.get('files')}
+    L = ['# Library survey: sacred records for the Gramophone', '',
+         f'The Great 78 Project\u2019s records dated 1926 or earlier whose subjects or titles say sacred: {len(recs)}; the {len(ids)} looked at '
+         f'(the {len(reserved)} the Gramophone holds as sacred, then the most downloaded not in its catalog, the Christmas records or its other holds), '
+         f'{len(ok)} with a file of 100 to 330 seconds, {sum(1 for r in ok.values() if r["date"][:4] == "1926")} of them dated 1926 (public domain from '
+         f'1 Jan 2027). The troupe rule would hold {sum(1 for r in ok.values() if r["troupe"])} for a listen. None is screened by the word list here.', '',
+         'Years: ' + ' · '.join(f'{y} {n}' for y, n in sorted(Counter(r['date'][:4] for r in ok.values()).items())), '',
+         'Labels: ' + ' · '.join(f'{x} {n}' for x, n in Counter(r['publisher'] or '?' for r in ok.values()).most_common(25)), '',
+         'Performers, most records first: ' + ' · '.join(f'{x} {n}' for x, n in Counter(r['creator'] for r in ok.values()).most_common(60)), '',
+         'Subjects: ' + ' · '.join(f'{x} {n}' for x, n in Counter(s.lower() for r in ok.values() for s in r['subject']).most_common(40)), '',
+         '## Records, most downloaded first', '', '| Record | Performer | Date | Downloads | Held now |', '|---|---|---|---|---|']
+    for i, r in sorted(ok.items(), key=lambda kv: -(kv[1]['downloads'] or 0)):
+        L.append(f'| {cell(r["title"], 50)} ({i[:60]}) | {cell(r["creator"], 40)} | {r["date"][:10]} | {r["downloads"] or ""} | {"yes" if r["held"] else ""} |')
+    bad = [i for i, r in out.items() if 'error' in r]
+    L += ['', f'Failed: {", ".join(bad[:40]) or "none"}']
+    write('sacred', {'records': out}, L)
 
 # ---- the second pass (Matt's picks, 5 Dec): beyond the first pass's sources ----------------------------------------
 OTRR = re.compile(r'^otrr_', re.I)
@@ -1024,7 +1087,7 @@ def nocturnesources():
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
          'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources,
-         'poems': poems}
+         'poems': poems, 'sacred': sacred}
 
 
 def main(asked):
