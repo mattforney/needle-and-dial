@@ -191,7 +191,8 @@ sweeper: Ride out with us. The trail is long, and the stories are longer. Prairi
 sweeper: There's a new sheriff in town every half hour. Prairie, ten-seventy.
 sweeper: Out where the West is still wild, and the radio's still on. Prairie, ten-seventy.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
-pron: Ranchos /ɹˈɑnʧOz/
+pron: Ranchos /ɹˈænʧOz/
+pron: Hopalong /hˈɑpəlˌɔŋ/
 promo season: Christmas on the range, with Gunsmoke, the Lone Ranger and the rest. Prairie, ten-seventy.
 opener: Starting January fourth.
 promo shows: Gunsmoke, Have Gun, Will Travel and the Lone Ranger, as they first aired. Prairie, ten-seventy.
