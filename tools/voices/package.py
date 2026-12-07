@@ -64,21 +64,42 @@ def read_scripts(path=SCRIPTS):
         elif cur and re.match(r'year [\w-]+:', line):  # a sweeper for one year's week only (the Jukebox plays a year a week)
             head, text = (x.strip() for x in line.split(':', 1))
             cur['lines'].append({'kind': 'sweeper', 'year': head.split()[1], 'text': text})
+        elif cur and re.match(r'promo [a-z0-9-]+(?: (?:et|ct|mt|pt))?:', line):  # a promo, once per mainland zone if it names a time
+            head, text = (x.strip() for x in line.split(':', 1))
+            p = head.split()
+            cur['lines'].append({'kind': 'promo', 'promo': p[1], **({'zone': p[2]} if len(p) > 2 else {}), 'text': text})
+        elif cur and re.match(r'(opener|name [a-z0-9-]+):', line):  # said before a promo (opener) or after one ending in a colon (name)
+            head, text = (x.strip() for x in line.split(':', 1))
+            p = head.split()
+            cur['lines'].append({'kind': p[0], **({'name': p[1]} if len(p) > 1 else {}), 'text': text})
         else:
-            problems.append(f'line {n}: not a station, a legal ID, a sweeper or a year\'s line: "{line}"')
+            problems.append(f'line {n}: not a station, a legal ID, a sweeper, a year\'s line, a promo, an opener or a name: "{line}"')
     if not city:
         problems.append('no "city:" line')
     for b in out:
         b.setdefault('city', city)
         S, k = b['station'], {'legal': 0, 'sweeper': 0}
         name = S['name'].replace('\u2019', "'")
+        seen, zones = set(), {}
         for L in b['lines']:
             if L.get('year'):
                 L['id'] = f"year-{L['year']}"
+            elif L['kind'] == 'promo':
+                L['id'] = f"promo-{L['promo']}" + (f"-{L['zone']}" if L.get('zone') else '')
+                zones.setdefault(L['promo'], []).append(L.get('zone'))
+            elif L['kind'] == 'opener':
+                L['id'] = 'opener'
+            elif L['kind'] == 'name':
+                L['id'] = f"name-{L['name']}"
             else:
                 k[L['kind']] += 1
                 L['id'] = f"{L['kind']}-{k[L['kind']]}"
             where = f"{S['key']} {L['id']}"
+            if L['id'] in seen:
+                problems.append(f'{where}: a second line with this id')
+            seen.add(L['id'])
+            if L['kind'] in ('opener', 'name'):  # said beside a promo, which names the station
+                continue
             # A station named for its frequency (6925, a pirate) has no call letters or city of license: its top-of-hour
             # ID gives the name, which is the frequency, the way pirates identify; the frequency rule below covers both.
             pirate = S['name'] == S['call']
@@ -88,6 +109,11 @@ def read_scripts(path=SCRIPTS):
                 problems.append(f"{where}: no station name (\"{name}\")")
             if b['freq'].lower() not in L['text'].lower():
                 problems.append(f"{where}: no frequency (\"{b['freq']}\")")
+        for p, zs in zones.items():  # a promo that names a time is read once for each mainland zone, Eastern's saying so
+            if sorted(zs, key=str) != sorted(['et', 'ct', 'mt', 'pt']) and zs != [None]:
+                problems.append(f"{S['key']} promo-{p}: either one line with no time in it, or one each for et, ct, mt and pt")
+            elif zs != [None] and 'Eastern' not in next(L['text'] for L in b['lines'] if L.get('promo') == p and L.get('zone') == 'et'):
+                problems.append(f"{S['key']} promo-{p}-et: the Eastern line should say \"Eastern\", for listeners outside the four zones")
         if not k['legal']:
             problems.append(f"{S['key']}: no legal ID")
     read_scripts.pron = pron
