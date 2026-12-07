@@ -207,7 +207,9 @@ const annChoose = (a, seg, room, zone) => (seg.k === 'id' ? annPick(a.top || [],
 // from Eastern the listener's clock has at that moment, so Arizona hears Mountain's in winter and Pacific's in summer,
 // and everyone outside the four hears Eastern's. An opener goes before a line that needs one ("Starting January
 // fourth."), and a name after a line that ends in a colon ("three hours of Suspense"), PROMO_JOIN apart.
-const PROMO_SPACE = 4 * HOUR, PROMO_JOIN = 0.35, ZONES = ['et', 'ct', 'mt', 'pt'];
+// The promo test copy (branch promo-test, never merged): a promo at every break, each line with each of its names and
+// openers taking turns, none again within 10 minutes, so a phone test hears them often. The real rule is above.
+const PROMO_SPACE = HOUR / 6, PROMO_JOIN = 0.35, ZONES = ['et', 'ct', 'mt', 'pt'];
 function easternOffset(t) { // minutes east of UTC in New York at moment t: daylight time from 2 AM on March's 2nd Sunday to 2 AM on November's 1st
   const y = new Date(t * 1000).getUTCFullYear();
   return t >= Date.UTC(y, 2, nthSunday(y, 2, 2), 7) / 1000 && t < Date.UTC(y, 10, nthSunday(y, 10, 1), 6) / 1000 ? -240 : -300;
@@ -233,20 +235,19 @@ function promoTake(a, seg, z) {
 function promoPass(S, week, P, segs) {
   const W = P.pw && P.pw.s && weekOf(P.pw.from) === week ? P.pw.s[S.key] : null;
   if (!W || !W.length) return segs;
-  const last = new Map();
-  let k = 0;
+  const last = new Map(), id = (w) => `${w[2]}|${w[3] || ''}|${w[4] ? 1 : 0}`;
   for (const g of segs) {
-    if (g.k !== 'imaging' || k++ % 2 === 0) continue;
+    if (g.k !== 'imaging') continue;
     let best = null;
     for (const w of W) {
       if (g.s < w[0] || g.s >= w[1]) continue;
-      const t = last.has(w[2]) ? last.get(w[2]) : -Infinity;
+      const t = last.has(id(w)) ? last.get(id(w)) : -Infinity;
       if (g.s - t < PROMO_SPACE) continue;
       if (!best || t < best.t) best = { w, t };
     }
     if (!best) continue;
     g.pr = [best.w[2], best.w[3] || '', best.w[4] ? 1 : 0];
-    last.set(best.w[2], g.s);
+    last.set(id(best.w), g.s);
   }
   return segs;
 }

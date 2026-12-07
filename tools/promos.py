@@ -125,6 +125,20 @@ def windows(k, cat):
     return {'from': week_date(k), 's': out}
 
 
+def every_line(k, ahead=7):
+    """The promo test copy only (branch promo-test, 7 Dec 2026, never merged): week k airs every line, with each name
+    and opener the next `ahead` weeks give it, all week long, so a phone test hears every station's promos now. The
+    joined ones (an opener before, a name after) come first."""
+    L = round((week_start(k + 1) - week_start(k)).total_seconds())
+    combos = {}
+    for j in range(k + 1, k + 1 + ahead):
+        for key, ws in windows(j, ndlib.head_catalog(j))['s'].items():
+            for _a, _b, line, name, opener in ws:
+                combos.setdefault(key, {}).setdefault((line, name, opener), None)
+    return {'from': week_date(k), 's': {key: [[0, L, *c] for c in sorted(cs, key=lambda c: not (c[1] or c[2]))]
+                                         for key, cs in combos.items()}}
+
+
 if __name__ == '__main__':
     k = date_week(sys.argv[1]) if len(sys.argv) > 1 else ndlib.week_index(ndlib.now()) + 1
     cat = ndlib.head_catalog(k)

@@ -52,7 +52,8 @@ cur = in_effect(snaps, k)
 page = [cur] + [s for w, s in snaps if w > k and s is not cur] if snaps else [{'from': week_date(0), 'exclude': [], 'catalog': cat}]
 # Each week's promo windows (tools/promos.py), from its own snapshot, so a promo names only what that week plays. Every
 # week carries its own, an empty one included, so a later week never keeps the one before's.
-page = [dict(s, catalog=dict(s['catalog'], pw=promos.windows(date_week(s['from']), s['catalog']))) for s in page]
+# The promo test copy (branch promo-test, never merged): every line all week, from promos.every_line.
+page = [dict(s, catalog=dict(s['catalog'], pw=promos.every_line(date_week(s['from'])))) for s in page]
 # Spacing across the week boundary (src/engine.js spacingBefore, tools/tails.js): what each program station started
 # late in the week before this week and the next two, worked out from the committed snapshots, goes on the page's
 # first week, so a program from late on a Sunday isn't played again early the Monday after. Each week's schedule is
