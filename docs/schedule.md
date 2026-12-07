@@ -131,6 +131,13 @@ station's full playlist on request.
   the week before as the page does (`crateLeftOff`, `tools/left_off.js`), and the next crate is the stories that week
   didn't play, in order, then the next after its last. So no story is skipped and none plays twice before every story
   has played once: about fourteen weeks a pass. Christmas's stories and the poems play beside the crate.
+- The poems fill the minutes between stories, some 29 hours of Story Hour's week, and ride every week whole (Matt's
+  call of 6 Dec, more poems): 639 from 29 of LibriVox's Short Poetry Collections (`research/library/survey.py poems`),
+  the two Story Hour had first, then the most downloaded, until the pool holds 600 poems, so each plays about twice a
+  week (it had 45, each about 21 times). A poem is a file of 20 seconds to 5 minutes, none for a holiday (the Christmas
+  programming has its own) and none by a writer of dialect pieces Matt hasn't heard; one reading of each, the cleanest
+  by the measuring, as the stories are chosen; the titles and poets the Archive's tags got wrong put right
+  (`POEM_TITLES`, `POETS` in `research/library/build.py`), and a few held for Matt's call (`POEMS_HELD`).
 
 ## Stations with clocks of their own
 

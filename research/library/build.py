@@ -1353,6 +1353,8 @@ def storytime(screen):
     # collection is the general short stories, which play the rest of the day.
     genre = {"Children's": 'kids', 'Ghost and horror': 'horror', 'Science fiction': 'sf', 'Mystery and detective': 'mystery'}
     cur['s'] = [{'i': i, **({'g': genre[family(cols[i]['title'])]} if family(cols[i]['title']) in genre else {}), 'e': by[i]} for i in sorted(by)]
+    pkeys = {(readings.title_key(p[2]), readings.author_key(p[3])) for x in read('catalog', 'holiday.json')['storytime'].get('p', []) for p in (e.split('|') for e in x['e'])}
+    cur['p'], pwhy, pheld, pwait = story_poems(cur, meas, xmas | pkeys)
     dump_catalog(cur, 'catalog', 'storytime.json')
     n = sum(len(x['e']) for x in cur['s'])
     print(f"storytime: {sum(1 for u in units if id(u) in keep)} stories ({n} files), "
@@ -1360,6 +1362,122 @@ def storytime(screen):
           f"{waiting} stories with more than one reading still to measure (left out: " + ', '.join(f'{k} {v}' for k, v in sorted(why.items())) + ')')
     for h in held:
         print('  held:', h)
+    print(f"storytime poems: {sum(len(x['e']) for x in cur['p'])} in {len(cur['p'])} collections; {pwait} poems with more than one reading "
+          f"still to measure (left out: " + ', '.join(f'{k} {v}' for k, v in sorted(pwhy.items())) + ')')
+    for h in pheld:
+        print('  held:', h)
+
+
+# Story Hour's poems (Matt's call of 6 Dec 2026, "more poems"): they fill the minutes between its stories, some 29 hours
+# of its week, and it had 45, each played about 21 times a week. They come from LibriVox's Short Poetry Collections
+# (survey.py poems), the two it had first, then the most downloaded, a collection at a time, until the pool has POEMS
+# poems: about 945 plays a week over 600, each about one and a half times a week. A poem is a file of 20 seconds to 5
+# minutes (under that a fragment or a note; over it, a poem too long for the minutes it fills), none with a holiday in its
+# title nor one the Christmas programming reads, none by a writer of dialect pieces Matt hasn't heard, none of POEMS_HELD
+# (his calls); one reading of each poem, the cleanest by the measuring as Story Hour's stories are chosen, once every
+# reading of it is measured (until then every reading). The catalog's own lines stand for the files it has: the
+# Archive's tags cut some titles short ("A Child" for Robert Graves's "A Child's Nightmare").
+POEMS = 600
+FIRST_POEMS = ('short_poetry_001_librivox', 'shortpoetry_002_librivox')  # the two collections Story Hour's 45 came from
+_HYMN = 'a hymn, prayer or spiritual: all year, as Nocturne\'s sacred works play, or not at all?'
+POEMS_HELD = {  # (item, file): why, until Matt's call
+    ('shortpoetry_004_librivox', 'gunga_din_kipling_chip_64kb.mp3'): "Kipling's picture of its Indian water-carrier",
+    ('shortpoetry_024_librivox', 'amazinggrace_newton_law_64kb.mp3'): _HYMN,
+    ('short_poetry_009_librivox', 'lords_prayer_64kb.mp3'): _HYMN,
+    ('shortpoetry_012_librivox', 'godownmoses_trad_lw_64kb.mp3'): _HYMN,
+    ('shortpoetry_021_librivox', 'o_lord_thy_wing_outspread_blew_klm_64kb.mp3'): _HYMN,
+    ('shortpoetry_019_librivox', 'lost_sheep_clephane_ehl_64kb.mp3'): _HYMN,
+    ('spc165_1703_librivox', 'spc165_hymn_h43_64kb.mp3'): _HYMN,
+    ('spc190_1904_librivox', 'spc190_hymns_apc_64kb.mp3'): _HYMN,
+    ('spc_187_1812_librivox', 'spc187_fountainofsiloam_da_64kb.mp3'): _HYMN,
+}
+# Christmas poems whose titles don't say so: the Christmas programming's, as the rest are (Matt's call of 3 Dec)
+POEMS_SEASON = {('shortpoetry_019_librivox', 'oxen_hardy_dda_64kb.mp3'), ('spc_187_1812_librivox', 'spc187_babushka_lcw_64kb.mp3')}
+# The Archive's tags have some titles and names wrong or cut short, and a poem's card shows them: put right here
+POEM_TITLES = {'What Soft Cerubic Creatures': 'What Soft Cherubic Creatures', 'Fame is a Food That Dead Mean Eat': 'Fame Is a Food That Dead Men Eat',
+               'The Rollicking Mastadon': 'The Rollicking Mastodon', 'Waking from Drunkeness on a Spring Day': 'Waking from Drunkenness on a Spring Day',
+               'Richard Corey': 'Richard Cory', 'Dulce et Decorum': 'Dulce et Decorum Est', 'Thou Art not Lovelier than Lilacs No': 'Thou Art Not Lovelier Than Lilacs — No',
+               'The Tiger': 'The Tyger', 'Sonnet 018': 'Sonnet 18', 'Parable of the Old Men and the': 'The Parable of the Old Man and the Young',
+               'Parable of the Old Men and the Young': 'The Parable of the Old Man and the Young', 'Thy Fingers Make Early Flowers': 'Thy Fingers Make Early Flowers Of',
+               'Clancy of the overflow': 'Clancy of the Overflow'}
+POETS = {'Austiin Dobson': 'Austin Dobson', 'Emily Brontk': 'Emily Brontë', 'Hillaire Belloc': 'Hilaire Belloc', 'Edna St. Millay': 'Edna St. Vincent Millay',
+         'E. Millay': 'Edna St. Vincent Millay', 'Henry Davis Thoreau': 'Henry David Thoreau', 'Walter de la Mere': 'Walter de la Mare', 'Walter De la Mare': 'Walter de la Mare',
+         'Edward Arlington Robinson': 'Edwin Arlington Robinson', 'DH Lawrence': 'D. H. Lawrence', 'William Yeats': 'William Butler Yeats', 'e.e. cummings': 'E. E. Cummings',
+         'Alfred Tennyson': 'Alfred, Lord Tennyson', 'Alfred Lord Tennyson': 'Alfred, Lord Tennyson', 'Charlotte Perkins S. Gilman': 'Charlotte Perkins Gilman',
+         'Andrew Barton Banjo Paterson': 'A. B. "Banjo" Paterson', "A. B. 'Banjo' Paterson": 'A. B. "Banjo" Paterson', 'Oliver Wendell Holmes, Sr.': 'Oliver Wendell Holmes',
+         'James Henry Leigh Hunt': 'Leigh Hunt', 'Ernest L. Thayer': 'Ernest Lawrence Thayer', 'Edgar Guest': 'Edgar A. Guest', 'Benjamin King': 'Ben King',
+         'James Newton': 'John Newton', 'Mathew 6:9-13 KJV': 'The Bible (Matthew 6:9–13, King James Version)'}
+
+
+def poet(a):
+    """A poet as a line gives them: without the years some tags add ("Robert Frost (1874-1963)"), and as POETS puts
+    them right."""
+    a = re.sub(r'\s*\(\s*(?:c\.\s*)?\d{3,4}\s*[-–]\s*(?:\d{2,4})?\s*\)\s*$', '', unmangle(a or '').replace("\\'", "'")).strip()
+    return POETS.get(a, a)
+
+
+def story_poems(cur, meas, xmas):
+    """Story Hour's poems: [{'i', 'e'}] as the catalog keeps them, why the rest stay out, those held for Matt, and how
+    many poems wait for their readings to be measured."""
+    import readings  # noqa: E402
+    from candidates import DIALECT  # noqa: E402
+    cols = {i: c for i, c in load('poems')['collections'].items() if 'poems' in c}
+    have = {(c['i'], e.split('|')[0]): e for c in cur.get('p', []) for e in c['e']}
+    order = list(FIRST_POEMS) + [i for i, _c in sorted(cols.items(), key=lambda kv: (-(kv[1]['downloads'] or 0), kv[0])) if i not in FIRST_POEMS]
+    units, seen, why, held = [], set(), defaultdict(int), []
+    for i in order:
+        if i not in cols or len(seen) >= POEMS:
+            continue
+        for (f, sec, _t, a, _al), t in zip(cols[i]['poems'], story_titles([x[2] for x in cols[i]['poems']]), strict=True):
+            if (i, f) in have:
+                f, sec, t, a = have[(i, f)].split('|')[:4]
+                sec = float(sec)
+            t = POEM_TITLES.get(t, t)
+            a, key = poet(a), (readings.title_key(t), readings.author_key(poet(a)))
+            if not t:
+                why['untitled'] += 1
+            elif not 20 <= sec < 300:
+                why['under 20 seconds, or 5 minutes or more'] += 1
+            elif holiday_title(t):
+                why['a holiday in its title'] += 1
+            elif key in xmas:
+                why['in the Christmas programming'] += 1
+            elif (i, f) in POEMS_SEASON:
+                why['a Christmas poem'] += 1
+            elif DIALECT.search(a) and not DIALECT_HEARD.search(a):
+                why['held for Matt to hear: a writer of dialect pieces'] += 1
+                held.append(f'{t} ({a}): https://archive.org/details/{i}/{f}')
+            elif (i, f) in POEMS_HELD:
+                why['held for Matt: ' + POEMS_HELD[(i, f)]] += 1
+                held.append(f'{t} ({a}): https://archive.org/details/{i}/{f}')
+            else:
+                units.append((i, f, sec, t, a, key))
+                seen.add(key)
+
+    def clean(u):  # how clean a reading is, as the stories' are, or None while it is unmeasured
+        m = meas.get((u[0], u[1])) or {}
+        if m.get('voice') is None or m.get('floor') is None:
+            return None
+        return m['voice'] - m['floor'] - (6 if (m.get('TP') or -99) >= 0 else 0)
+
+    groups = defaultdict(list)
+    for u in units:
+        groups[u[5]].append(u)
+    keep, waiting = [], 0
+    for key, us in groups.items():
+        q = [clean(u) for u in us]
+        if len(us) == 1 or not key[0]:
+            keep += us
+        elif any(x is None for x in q):
+            keep += us
+            waiting += 1
+        else:
+            keep.append(us[max(range(len(us)), key=lambda j: (q[j], -j))])
+            why['another reading, less clean'] += len(us) - 1
+    by = defaultdict(list)
+    for i, f, sec, t, a, _key in keep:
+        by[i].append((f, f'{f}|{round(sec)}|{t}|{a}'))
+    return [{'i': i, 'e': [line for _f, line in sorted(by[i])]} for i in sorted(by)], why, held, waiting
 
 
 PARTS = {'christmas': christmas, 'gramophone': gramophone, 'freeform': freeform, 'tapers': tapers, 'nocturne': nocturne, 'otr': otr,
