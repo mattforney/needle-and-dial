@@ -137,7 +137,9 @@ station's full playlist on request.
   week (it had 45, each about 21 times). A poem is a file of 20 seconds to 5 minutes, none for a holiday (the Christmas
   programming has its own) and none by a writer of dialect pieces Matt hasn't heard; one reading of each, the cleanest
   by the measuring, as the stories are chosen; the titles and poets the Archive's tags got wrong put right
-  (`POEM_TITLES`, `POETS` in `research/library/build.py`), and a few held for Matt's call (`POEMS_HELD`).
+  (`POEM_TITLES`, `POETS` in `research/library/build.py`). Its hymns, prayers and spirituals, and its Christmas poems,
+  are the Christmas programming's (Matt's calls of 6 Dec, `POEMS_CHRISTMAS`): on Christmas Eve from noon and Christmas
+  Day they fill Story Hour's minutes with the programming's other poems.
 
 ## Stations with clocks of their own
 

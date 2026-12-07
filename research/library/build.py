@@ -401,11 +401,32 @@ def countdown():
     return out
 
 
+def christmas_poems(picks, readings_added):
+    """The year's poems kept for Christmas (POEMS_CHRISTMAS, Matt's calls of 6 Dec), as the Christmas programming's
+    poems: each collection's an entry, each poem's line with its title and poet as the year's pool would give them
+    (POEM_TITLES, POETS); one the programming reads already, by its title, left out."""
+    from readings import title_key  # noqa: E402  (research/christmas)
+    cols = load('poems')['collections']
+    sung = {title_key(e.split('|')[2]) for x in picks['storytime'] + readings_added for e in x['poems']}
+    by = defaultdict(list)
+    for i, f in sorted(POEMS_CHRISTMAS):
+        c = cols[i]
+        titles = story_titles([x[2] for x in c['poems']])
+        n = next(k for k, x in enumerate(c['poems']) if x[0] == f)
+        t = POEM_TITLES.get(titles[n], titles[n])
+        if title_key(t) not in sung:
+            sung.add(title_key(t))
+            by[i].append(f'{f}|{round(c["poems"][n][1])}|{t}|{poet(c["poems"][n][3])}')
+    return [{'i': i, 'n': cols[i]['title'], 'a': 'Various', 'stories': [], 'poems': by[i]} for i in sorted(by)]
+
+
 def christmas(screen):
     picks = read('research', 'christmas', 'picks.json')
+    readings_added = christmas_readings(screen, picks)
     added = {'note': ("Matt's picks of 5 Dec added to the Christmas programming, from the library survey "
-                      '(research/library/build.py christmas); details.py puts them after picks.json\'s.'),
-             'otr': christmas_episodes(screen, picks), 'storytime': christmas_readings(screen, picks), 'countdown': countdown()}
+                      '(research/library/build.py christmas); details.py puts them after picks.json\'s. With them, the '
+                      "year's poems kept for Christmas (Matt's calls of 6 Dec)."),
+             'otr': christmas_episodes(screen, picks), 'storytime': readings_added + christmas_poems(picks, readings_added), 'countdown': countdown()}
     write(added, 'research', 'christmas', 'added.json')
     H = programs(read('catalog', 'holiday.json'), picks, added)
     order = ['from', 'to', 'note', *STATIONS, 'storytime', 'gramophone', 'tapers', 'jukebox', 'nocturne']
@@ -1373,26 +1394,34 @@ def storytime(screen):
 # (survey.py poems), the two it had first, then the most downloaded, a collection at a time, until the pool has POEMS
 # poems: about 945 plays a week over 600, each about one and a half times a week. A poem is a file of 20 seconds to 5
 # minutes (under that a fragment or a note; over it, a poem too long for the minutes it fills), none with a holiday in its
-# title nor one the Christmas programming reads, none by a writer of dialect pieces Matt hasn't heard, none of POEMS_HELD
-# (his calls); one reading of each poem, the cleanest by the measuring as Story Hour's stories are chosen, once every
-# reading of it is measured (until then every reading). The catalog's own lines stand for the files it has: the
-# Archive's tags cut some titles short ("A Child" for Robert Graves's "A Child's Nightmare").
+# title nor one the Christmas programming reads or keeps for it (POEMS_CHRISTMAS), none by a writer of dialect pieces
+# Matt hasn't heard, none held for his call (POEMS_HELD); one reading of each poem, the cleanest by the measuring as
+# Story Hour's stories are chosen, once every reading of it is measured (until then every reading). The catalog's own
+# lines stand for the files it has: the Archive's tags cut some titles short ("A Child" for Robert Graves's "A Child's
+# Nightmare").
 POEMS = 600
 FIRST_POEMS = ('short_poetry_001_librivox', 'shortpoetry_002_librivox')  # the two collections Story Hour's 45 came from
-_HYMN = 'a hymn, prayer or spiritual: all year, as Nocturne\'s sacred works play, or not at all?'
-POEMS_HELD = {  # (item, file): why, until Matt's call
-    ('shortpoetry_004_librivox', 'gunga_din_kipling_chip_64kb.mp3'): "Kipling's picture of its Indian water-carrier",
-    ('shortpoetry_024_librivox', 'amazinggrace_newton_law_64kb.mp3'): _HYMN,
-    ('short_poetry_009_librivox', 'lords_prayer_64kb.mp3'): _HYMN,
-    ('shortpoetry_012_librivox', 'godownmoses_trad_lw_64kb.mp3'): _HYMN,
-    ('shortpoetry_021_librivox', 'o_lord_thy_wing_outspread_blew_klm_64kb.mp3'): _HYMN,
-    ('shortpoetry_019_librivox', 'lost_sheep_clephane_ehl_64kb.mp3'): _HYMN,
-    ('spc165_1703_librivox', 'spc165_hymn_h43_64kb.mp3'): _HYMN,
-    ('spc190_1904_librivox', 'spc190_hymns_apc_64kb.mp3'): _HYMN,
-    ('spc_187_1812_librivox', 'spc187_fountainofsiloam_da_64kb.mp3'): _HYMN,
+POEMS_HELD = {}  # (item, file): why, until Matt's call
+# Matt's calls of 6 Dec 2026 on what was held: Gunga Din cleared; the hymns, prayers and spirituals reserved for
+# Christmas, in this year's Christmas programming; and there too the Christmas poems the year's pool leaves out, those
+# whose titles say so (by holiday_title) and those whose don't. The Christmas programming takes each (christmas_poems)
+# unless it reads that poem already: Christmas Bells, The Oxen and 'Twas the Night Before Christmas it does.
+POEMS_CHRISTMAS = {
+    ('shortpoetry_024_librivox', 'amazinggrace_newton_law_64kb.mp3'),  # Amazing Grace (John Newton)
+    ('short_poetry_009_librivox', 'lords_prayer_64kb.mp3'),  # The Lord's Prayer
+    ('shortpoetry_012_librivox', 'godownmoses_trad_lw_64kb.mp3'),  # Go Down, Moses
+    ('shortpoetry_021_librivox', 'o_lord_thy_wing_outspread_blew_klm_64kb.mp3'),  # O Lord, Thy Wing Outspread (William John Blew)
+    ('shortpoetry_019_librivox', 'lost_sheep_clephane_ehl_64kb.mp3'),  # The Lost Sheep (Elizabeth Cecilia Clephane)
+    ('spc165_1703_librivox', 'spc165_hymn_h43_64kb.mp3'),  # A Hymn (G. K. Chesterton)
+    ('spc190_1904_librivox', 'spc190_hymns_apc_64kb.mp3'),  # Hymns and Anthems Sung at Wellesley College (Caroline Hazard)
+    ('spc_187_1812_librivox', 'spc187_fountainofsiloam_da_64kb.mp3'),  # Fountain of Siloam (Robert Murray M'Cheyne)
+    ('shortpoetry_019_librivox', 'oxen_hardy_dda_64kb.mp3'),  # The Oxen (Thomas Hardy)
+    ('spc_187_1812_librivox', 'spc187_babushka_lcw_64kb.mp3'),  # Babushka (Edith M. Thomas)
+    ('short_poetry_001_librivox', 'christmas_bells_longfellow_pmk_64kb.mp3'),  # Christmas Bells (Longfellow)
+    ('shortpoetry_019_librivox', 'twas_the_night_moore_rtf_64kb.mp3'),  # 'Twas the Night Before Christmas (Clement C. Moore)
+    ('spc168_1706_librivox', 'spc168_christmascarol1862_cpb_64kb.mp3'),  # A Christmas Carol for 1862 (George MacDonald)
+    ('spc_187_1812_librivox', 'spc187_firstchristmasapart_lcw_64kb.mp3'),  # The First Christmas Apart (Elizabeth Stuart Phelps)
 }
-# Christmas poems whose titles don't say so: the Christmas programming's, as the rest are (Matt's call of 3 Dec)
-POEMS_SEASON = {('shortpoetry_019_librivox', 'oxen_hardy_dda_64kb.mp3'), ('spc_187_1812_librivox', 'spc187_babushka_lcw_64kb.mp3')}
 # The Archive's tags have some titles and names wrong or cut short, and a poem's card shows them: put right here
 POEM_TITLES = {'What Soft Cerubic Creatures': 'What Soft Cherubic Creatures', 'Fame is a Food That Dead Mean Eat': 'Fame Is a Food That Dead Men Eat',
                'The Rollicking Mastadon': 'The Rollicking Mastodon', 'Waking from Drunkeness on a Spring Day': 'Waking from Drunkenness on a Spring Day',
@@ -1442,8 +1471,8 @@ def story_poems(cur, meas, xmas):
                 why['a holiday in its title'] += 1
             elif key in xmas:
                 why['in the Christmas programming'] += 1
-            elif (i, f) in POEMS_SEASON:
-                why['a Christmas poem'] += 1
+            elif (i, f) in POEMS_CHRISTMAS:
+                why['kept for Christmas'] += 1
             elif DIALECT.search(a) and not DIALECT_HEARD.search(a):
                 why['held for Matt to hear: a writer of dialect pieces'] += 1
                 held.append(f'{t} ({a}): https://archive.org/details/{i}/{f}')
