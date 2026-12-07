@@ -7,6 +7,8 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
   catalog   every file the stations play, from catalog/ as it stands (Mission Control's tapes among them)
   numbers   6925's whole library (research/numbers/curate.py --list), not only a week's share
   jukebox   the Jukebox's whole library (catalog/jukebox.json), not only a year's records
+  gramophone the Gramophone's whole library (catalog/gramophone.json): its rotation and its Sunday hour's sacred records,
+            every year's, not only those that play now (6 Dec 2026: its records of 1926 play from 1 January)
   holiday   the Christmas and New Year's programs (research/christmas/details.py --list)
   otr       the old-time radio stations' whole libraries (catalog/), not only a week's crate: every episode of
             their series (5 Dec 2026), to measure ahead of the weeks that play them
@@ -26,7 +28,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
-LIBRARIES = ('catalog', 'numbers', 'jukebox', 'holiday', 'otr', 'storytime', 'more')
+LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'otr', 'storytime', 'more')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 
 
@@ -50,6 +52,12 @@ def write(library):
         files = [{'pool': 'juke', 'id': p[0], 'f': p[1], 'd': int(p[2]), 't': p[4]} for p in (e.split('|') for e in lib['e'])]
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': 'jukebox', 'seed': 0, 'pools': {'juke': {'files': len(files)}}, 'files': files}, f)
+    elif library == 'gramophone':
+        lib = json.load(open(os.path.join(ROOT, 'catalog', 'gramophone.json'), encoding='utf-8'))
+        pools = (('g78', 'e'), ('g78_sacred', 's'))
+        files = [{'pool': pool, 'id': p[0], 'f': p[1], 'd': int(p[2]), 't': p[4]} for pool, key in pools for p in (e.split('|') for e in lib.get(key, []))]
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump({'made': 'gramophone', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k, _ in pools}, 'files': files}, f)
     elif library == 'otr':
         files = []
         for key in OTR:
