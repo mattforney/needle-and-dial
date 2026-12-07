@@ -1402,6 +1402,9 @@ def storytime(screen):
 POEMS = 600
 FIRST_POEMS = ('short_poetry_001_librivox', 'shortpoetry_002_librivox')  # the two collections Story Hour's 45 came from
 POEMS_HELD = {}  # (item, file): why, until Matt's call
+# Kept out of the year's pool for a holiday's own programming, if there is some (Matt's call of 6 Dec 2026): Spenser's
+# "Easter", for Easter 2027, as the Gramophone's Easter Fantasia is kept (research/gramophone/held.json).
+POEMS_LATER = {('spc190_1904_librivox', 'spc190_easter_lcw_64kb.mp3'): 'Easter programming'}
 # Matt's calls of 6 Dec 2026 on what was held: Gunga Din cleared; the hymns, prayers and spirituals reserved for
 # Christmas, in this year's Christmas programming; and there too the Christmas poems the year's pool leaves out, those
 # whose titles say so (by holiday_title) and those whose don't. The Christmas programming takes each (christmas_poems)
@@ -1467,6 +1470,8 @@ def story_poems(cur, meas, xmas):
                 why['untitled'] += 1
             elif not 20 <= sec < 300:
                 why['under 20 seconds, or 5 minutes or more'] += 1
+            elif (i, f) in POEMS_LATER:
+                why['kept for ' + POEMS_LATER[(i, f)]] += 1
             elif holiday_title(t):
                 why['a holiday in its title'] += 1
             elif key in xmas:

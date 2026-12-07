@@ -139,7 +139,8 @@ station's full playlist on request.
   by the measuring, as the stories are chosen; the titles and poets the Archive's tags got wrong put right
   (`POEM_TITLES`, `POETS` in `research/library/build.py`). Its hymns, prayers and spirituals, and its Christmas poems,
   are the Christmas programming's (Matt's calls of 6 Dec, `POEMS_CHRISTMAS`): on Christmas Eve from noon and Christmas
-  Day they fill Story Hour's minutes with the programming's other poems.
+  Day they fill Story Hour's minutes with the programming's other poems. Spenser's "Easter" is kept for Easter
+  programming in 2027, if there is some (`POEMS_LATER`), as the Gramophone's Easter Fantasia is.
 
 ## Stations with clocks of their own
 
