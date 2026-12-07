@@ -123,6 +123,51 @@ station's full playlist on request.
   (`crateLeftOff`) counts the block's plays, so the hour goes through them in order from week to week.
 
 
+## Program blocks: the evenings, from 4 Jan 2027
+
+From the week of 4 January 2027 (`schedule.blocks` in `src/stations.json`, Matt's calls of 6 Dec 2026 in the plan
+"Program blocks for the spoken-word stations"), in every week without Christmas or New Year's programs, the
+old-time radio stations' evenings play their series as they first aired, and Story Hour's evenings go to kinds of story
+(below). `tools/blocks.py` works each week out, `tools/ndlib.py head_catalog` puts it in the week's snapshot (`n`, a
+station's nights), and the engine plays each item at its time (`nightTargets` in `src/engine.js`); the rotation plays
+the rest of the week as before, without what the blocks play that week. `python3 tools/blocks.py --week 2027-01-04`
+prints a week's nights; `tools/test_blocks.py` checks a year of them, and `tools/test_nights.js` that the engine places
+every one.
+
+- **Prime time** (Eastern; a window's `over` is how late a crowded night may run):
+
+  | Station | Evening | Earlier, for children |
+  |---|---|---|
+  | Whodunit | 7 to 11 PM | |
+  | Midnight | 9 PM to 1 AM | |
+  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM: Space Patrol, Tom Corbett, Buck Rogers, Planet Man |
+  | Prairie | 8 to 11 PM | 5 to 8 PM: The Lone Ranger, Challenge of the Yukon, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Lightning Jim |
+  | Laugh Line | 7 to 10 PM | |
+
+- A night plays each series' next week of its first run: the episodes of one week, each on the weekday it first aired
+  (from its air date), a week of the run a week, in air-date order. A series that moved nights moves with them; one at
+  the end of its run rests as many weeks as it ran, its slots going back to the rotation, then starts again. A night's
+  order is by length of run, longest first, after the known original slots (`fixed`): the Jack Benny Program at 7 PM
+  on Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, and Johnny Dollar's 1955 to 1956 serial at
+  8 on weeknights. A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so
+  no chapter turns up out of place; Planet Man, a serial without dates, is a strip (`strips`), its chapters in order on
+  weeknights. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call of
+  6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
+  Adventures of Frank Race, Box 13 and Bold Venture; Midnight's Obsession, The Devil and Mr. O, The Weird Circle, Murder
+  at Midnight, The Sealed Book and Chet Chetter's Tales from the Morgue; Prairie's Frontier Town and Lightning Jim;
+  Laugh Line's The Damon Runyon Theatre and Bright Star.
+- **Marathons.** Saturday and Sunday from 1 PM, each station plays one series for one to three hours by the length of
+  its run (200 episodes or more, three; 100, two; 26, one), from where its last marathon ended, the series in turn,
+  longest run first. A series' first marathon starts halfway through its run, so its marathons and its evenings don't
+  play the same episodes for years, and a marathon passes over what that week's evenings play.
+- **Placing them.** The engine's clock rules hold (a program of up to 14:50 on a quarter hour, up to 29:50 on the hour
+  or half hour, up to 59:50 on the hour): the fixed items on their marks, then the rest in order, each in the first
+  slot it fits from the night's start, so a crowded night sheds its least-run series, which the rotation plays anyway,
+  never a serial or a short series. In a block week, a rotation program that would run into a night's exact time gives
+  way to one of the others waiting that ends before it (`nightsOn` in `buildStation`), so the time before a night
+  doesn't go to filler.
+
+
 ## Story Hour
 
 - Story Hour reads every story of the LibriVox collections the survey found in each of its categories (Matt's picks,
@@ -145,6 +190,20 @@ station's full playlist on request.
   the week before as the page does (`crateLeftOff`, `tools/left_off.js`), and the next crate is the stories that week
   didn't play, in order, then the next after its last. So no story is skipped and none plays twice before every story
   has played once: about fourteen weeks a pass. Christmas's stories and the poems play beside the crate.
+- **Its evenings, from 4 Jan 2027** (`schedule.blocks.story`, Matt's calls of 6 Dec; `story_nights` in
+  `tools/blocks.py`): children's stories 6 to 7 PM Eastern; science fiction 8 to 10 (Sundays 8 to 9); ghost and horror
+  stories 10 PM to 2 AM; mysteries and detective stories Saturday and Sunday 2 to 5 PM; and Sundays at 9 PM an hour of
+  one writer, a different one each week, from the writers with 15 stories or more, most hours first (41 of them, Arthur
+  Conan Doyle first). A story's genre is its collection's (`g` in `catalog/storytime.json`, from
+  `research/library/build.py`). Each genre's stories stand in a queue, round and round: a window takes, of the next
+  twelve, the one that leaves the least air on Story Hour's clock (a story under an hour ends by the top of the hour, a
+  part over it starts on the hour), less a minute for each pick a story has waited through, so none waits for ever; a
+  played story goes to the back, so none comes back before all but eleven of its genre's others have played, and every
+  one plays within the year. Each part goes into the snapshot with its time, and the engine plays it there. A story
+  played in its genre's hours goes to the back of its writer's queue too, and the other way round; the rest of the day
+  plays none of the genre stories, and none by a writer whose hour is within two weeks. The queues pick up from what
+  the snapshots before aired (`story_past` in `tools/ndlib.py`), so a change to the catalog doesn't rewrite what
+  played. The windows run 80 to 85% genre stories; poems fill most of the rest.
 - The poems fill the minutes between stories, some 29 hours of Story Hour's week, and ride every week whole (Matt's
   call of 6 Dec, more poems): 639 from 29 of LibriVox's Short Poetry Collections (`research/library/survey.py poems`),
   the two Story Hour had first, then the most downloaded, until the pool holds 600 poems, so each plays about twice a
