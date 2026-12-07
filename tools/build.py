@@ -187,6 +187,42 @@ def airing_only(weeks):
     return out
 
 
+# A week's file carries the levels of only the files its catalog names (6 Dec 2026). A snapshot keeps the levels of
+# every file of each Archive item it plays, and an old-time radio set holds hundreds of episodes of which a week's crate
+# takes a few: the week of 7 Dec's file was 768 KB compressed, 62% of it levels, 20,191 files' of which its catalog names
+# 7,384. A file stays where its name is one of the catalog's fields (a line's, split at its bars) anywhere in the week:
+# one an item doesn't play that week but another names keeps a few bytes more, never fewer than the engine needs. The
+# snapshots keep them all. After crates_out, which takes the Jukebox's records and their levels into a file of their own.
+def fields_of(o, out):
+    """Every field of every string in o (a catalog), each line split at its bars, into the set out."""
+    if isinstance(o, str):
+        out.update(o.split('|'))
+    elif isinstance(o, dict):
+        for v in o.values():
+            fields_of(v, out)
+    elif isinstance(o, list):
+        for v in o:
+            fields_of(v, out)
+    return out
+
+
+def named_only(weeks):
+    out = []
+    for s in weeks:
+        lv = s.get('levels')
+        if not lv:
+            out.append(s)
+            continue
+        named = fields_of(s.get('catalog') or {}, set())
+        keep = {}
+        for item, files in lv.items():
+            fs = {f: v for f, v in files.items() if f in named} if isinstance(files, dict) else None
+            if fs:
+                keep[item] = fs
+        out.append(dict(s, levels=keep))
+    return out
+
+
 # The Jukebox's records go beside the page, a file a week (dist/jukebox/), which the page fetches once it's up
 # (loadCrates in the template): a year's records, up to some 1,600, would add a third to the page. In the page
 # the week's catalog keeps only the year (y), how many (n) and the file (src, named by its content so a browser's
@@ -226,7 +262,7 @@ def weeks_out(slim):
 def inline_for(weeks, files=False):
     """The page's weeks: this week's whole, the later ones as what changed from the week before; written in, or with
     files, each in a file of its own beside the page (weeks_out)."""
-    weeks = crates_out(airing_only(weeks))
+    weeks = named_only(crates_out(airing_only(weeks)))
     slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': {k: v for k, v in b['catalog'].items() if a['catalog'].get(k) != v}}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in pairwise(weeks)]
     return weeks_out(slim) if files else slim
 

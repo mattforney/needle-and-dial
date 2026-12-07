@@ -70,6 +70,20 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
       if (JSON.stringify(mine.before[w]) !== JSON.stringify(want[w])) bad(`the page's spacing record for week ${w} isn't the snapshots' (python3 tools/build.py)`);
       for (const S of STATIONS) if (S.type === 'prog' && JSON.stringify(sch.forWeek(S, w).map(cut)) !== JSON.stringify(buildStation(S, w, Pof(w), undefined, want[w] && want[w][S.key]).map(cut))) bad(`${S.call}: the page's week ${w} isn't the one the snapshots give`);
     }
+    // Each of the page's weeks carries the levels of every recording it plays, the snapshots' own (tools/build.py
+    // named_only leaves out only the files a week doesn't name): its gain and its trims, for every station. Mission
+    // Control's tapes aside, which carry theirs only for the weeks they air (airing_only).
+    const levelsOf = (P) => {
+      const m = new Map(), seen = new Set();
+      const walk = (o) => { if (!o || typeof o !== 'object' || seen.has(o)) return; seen.add(o); if (Array.isArray(o)) return o.forEach(walk); if (typeof o.id === 'string' && typeof o.f === 'string') { if (!o.tape) m.set(o.id + '/' + o.f, [o.gain, o.skip, o.out].join(',')); return; } Object.values(o).forEach(walk); };
+      walk(P);
+      return m;
+    };
+    for (const s of mine) {
+      const want = levelsOf(Pof(s.week));
+      let n = 0;
+      for (const [k, v] of levelsOf(s.P)) if (want.has(k) && want.get(k) !== v && n++ < 5) bad(`the page's week of ${s.from}: ${k} hasn't the snapshots' levels (${v || 'none'}, not ${want.get(k)})`);
+    }
     if (/<link rel="preload" href="weeks\//.test(head)) bad('a preload of a week: WebKit fetches it twice, beside the head script');
   }
 }
