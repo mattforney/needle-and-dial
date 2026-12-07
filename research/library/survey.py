@@ -14,6 +14,8 @@ catalogs are planned. Each part writes two files beside this script:
                Old Time Radio Researchers' sets of the series they play, and in the sets of candidate series for each
                (SERIES); and every OTRR item on the Archive
   storytime    LibriVox's collections of short stories in English: every story, with its author and length
+  poems        LibriVox's Short Poetry Collections in English, for Story Hour's poems (6 Dec): every poem, with its poet
+               and length
   nocturne     Musopen's recordings: every work in the collection Nocturne plays from, and in Musopen's other items
   tapers       the Live Music Archive's most downloaded shows, four for each of the 150 most downloaded artists:
                tracks, lengths, venue, source, and whether the show is stream-only (which keeps it off the air)
@@ -702,6 +704,45 @@ def storymore():
     write('storymore', {'books': books}, L)
 
 
+
+def poems():
+    """LibriVox's Short Poetry Collections in English, for Story Hour's poems (6 Dec): the poems fill the minutes
+    between its stories, some 29 hours a week, and its 45 played about 21 times a week each. Every collection's
+    poems, with each one's poet and length, most downloaded collection first."""
+    q = 'collection:librivoxaudio AND mediatype:audio AND title:("short poetry collection" OR "short poetry")'
+    docs = scrape(q, 'identifier,title,date,downloads,language')
+    eng = [d for d in docs if not lst(d.get('language')) or any(str(x).lower() in ('eng', 'english') for x in lst(d.get('language')))]
+    cands = sorted((d for d in eng if re.search(r'short\s*poetry', text(d.get('title')), re.I)), key=lambda d: -(d.get('downloads') or 0))
+    now = [c['i'] for c in catalog('storytime').get('p', [])]
+    ids = list(dict.fromkeys(now + [d['identifier'] for d in cands]))
+    print('LibriVox short poetry collections', len(docs), 'in English', len(eng), 'titled so', len(cands), flush=True)
+    got = fetch(ids, 'poems', lambda md: {'item': item(md), 'files': files(md)})
+    by_id = {d['identifier']: d for d in docs}
+    coll = {}
+    for i in ids:
+        g = got[i]
+        if 'error' in g:
+            coll[i] = g
+            continue
+        mp = [f for f in g['files'] if f['secs']]
+        use = [f for f in mp if f['name'].lower().endswith('_64kb.mp3')] or [f for f in mp if f['original']] or mp
+        coll[i] = {'title': g['item']['title'], 'downloads': (by_id.get(i) or {}).get('downloads'), 'current': i in now, 'licenseurl': g['item']['licenseurl'],
+                   'poems': [[f['name'], f['secs'], f['title'], f['creator'] or f['artist'], f['album']] for f in sorted(use, key=lambda f: f['name'])]}
+    ok = {i: c for i, c in coll.items() if 'poems' in c}
+    every = [x for c in ok.values() for x in c['poems']]
+    short = [x for x in every if x[1] < 300]
+    L = ['# Library survey: poems for Story Hour', '',
+         f'{len(docs)} LibriVox items titled as short poetry; {len(eng)} in English; {len(cands)} Short Poetry Collections, read with the two Story Hour '
+         f'plays now: {len(every)} files, {len(short)} under 5 minutes. Story Hour plays 45 poems now.', '',
+         'Lengths: ' + ' · '.join(f'{lo}–{hi} min {sum(1 for x in every if lo * 60 <= x[1] < hi * 60)}' for lo, hi in ((0, 1), (1, 2), (2, 3), (3, 5), (5, 10), (10, 999))), '',
+         'Poets of the poems under 5 minutes, most first: ' + ' · '.join(f'{a} {n}' for a, n in Counter(x[3] for x in short if x[3]).most_common(80)), '',
+         '## Collections, most downloaded first', '', '| Collection | Under 5 min | Files | Downloads | Now |', '|---|---|---|---|---|']
+    for i, c in sorted(ok.items(), key=lambda kv: -(kv[1]['downloads'] or 0)):
+        L.append(f'| {i} ({cell(c["title"])}) | {sum(1 for x in c["poems"] if x[1] < 300)} | {len(c["poems"])} | {c["downloads"] or ""} | {"yes" if c["current"] else ""} |')
+    bad = [i for i, c in coll.items() if 'error' in c]
+    L += ['', f'Failed: {", ".join(bad) or "none"}']
+    write('poems', {'collections': coll}, L)
+
 CLASSICAL = {'Kimiko Ishizaka': 'creator:"Kimiko Ishizaka" OR title:"Open Well-Tempered Clavier" OR title:"Open Goldberg"',
              'US Marine Band': 'creator:("United States Marine Band" OR "U.S. Marine Band" OR "US Marine Band" OR "President\'s Own")',
              'US Air Force Band': 'creator:("United States Air Force Band" OR "U.S. Air Force Band" OR "USAF Band" OR "Air Force Strings")',
@@ -982,7 +1023,8 @@ def nocturnesources():
 
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
-         'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources}
+         'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources,
+         'poems': poems}
 
 
 def main(asked):
