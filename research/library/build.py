@@ -453,6 +453,16 @@ GRAMOPHONE_CLEARED.update({i: HEARD_CLEARED for i in (
     '78_it-aint-gonna-rain-no-mo_al-bernard-frank-ferera-wendell-hall-and-fred-forster_gbia0022440a',
     '78_down-ole-virginia_honey-duke-grant_gbia0160312b')})
 HEARD_HELD = "Matt listened, 6 Dec: held for offensive language"
+# The sacred survey's records held for him to hear (6 Dec), as he called them on 7 Dec after listening: two cleared for
+# the Sunday-morning hour; one for the year-round rotation instead, a song about going home that calls home heaven, not a
+# sacred song (GRAMOPHONE_ROTATION); and Sahi al-Jufun held, a love poem.
+GRAMOPHONE_CLEARED.update({i: "Matt listened, 7 Dec: nothing offensive" for i in (
+    '78_exhortation_creighton-thompson-lieut-jim-europes-singing-serenaders-will-m-cook_gbia0298579b',
+    '78_oh-lawdy_reed-miller-strickland_gbia0079686b')})
+GRAMOPHONE_ROTATION = {'78_all-aboard-for-heaven_ernest-hare-rose-meyer_gbia0164664a':
+                       "Matt listened, 7 Dec: not offensive, and fine for the rotation; not a sacred song, so not the Sunday-morning hour"}
+GRAMOPHONE_CLEARED.update(GRAMOPHONE_ROTATION)
+LOVE_POEM = "Matt listened, 7 Dec: a love poem, not a sacred record (the Archive tags it a hymn); held"
 # A performer the file names wrongly: its first name after the title is the composer's.
 GRAMOPHONE_PERFORMER = {'78_go-long-mule_creamer-king-harry-raymond_gbia0000224b': 'Harry Raymond'}
 MATT_HELD = "Matt's call, 5 Dec: held for an offensive title, offensive lyrics or both"
@@ -485,6 +495,8 @@ GRAMOPHONE_HOLDS = {
     '78_fourth-of-july-in-jim-town_miller-and-lyles-miller-lyles_gbia0303929a': HEARD_HELD,
     '78_dixieland-memories-no-2_the-orpheus-male-chorus_gbia0023268': HEARD_HELD,
     '78_william-tell-overture---part-1_soderos-band-g.-rossini_gbia0011522': "A second copy of Sodero's Band's William Tell Overture, which is in",
+    '78_sahil-guefoun-i_cheikh-youssef-el-menialawi-caire_gbia0299355a': LOVE_POEM,
+    '78_sahil-guefoun-ii_cheikh-youssef-el-menialawi-caire_gbia0299355b': LOVE_POEM,
 }
 SACRED = ("Sacred: plays only in the Gramophone's Sunday-morning sacred hour (catalog/gramophone.json's s, Matt's call of 6 Dec), "
           "not the year-round catalog (Matt's principle: hymns play in season)")
@@ -602,27 +614,20 @@ def record_lines(rid, r, x):
 
 
 # The Gramophone's Sunday-morning hour of sacred records (Matt's call of 6 Dec 2026; src/stations.json's
-# schedule.blocks.sacred, from the week of 4 Jan 2027): the 28 it holds as sacred, then the sacred records the survey
-# found (survey.py sacred), most downloaded first, to SACRED_MAX: by their subjects (sacred, religious, gospel, hymn,
-# spiritual) or a hymn's or sacred song's title; none of Christmas (the Christmas programming has its records) or of
-# Easter (kept for Easter programming, as the Easter Fantasia is), no national anthem, opera aria, sermon or song that
-# only names a hymn; one record of each title and performer (a performer named within the other's, the two within
-# SAME_SECS of each other, is the same record); no more than SACRED_VERSIONS of a title, so that an hour of 17 or so
-# records a week doesn't keep coming back to one hymn (its held records all play); through the word list, as its other
-# records are. Each is reserved (SACRED): it plays only in the hour, and the rotation never has it. The catalog's s.
-SACRED_MAX = 250
-SACRED_VERSIONS = 3
+# schedule.blocks.sacred, from the week of 4 Jan 2027): the 28 it holds as sacred, then every sacred record the survey
+# found (survey.py sacred) that these rules let in, by their subjects (sacred, religious, gospel, hymn, spiritual) or a
+# hymn's or sacred song's title; none of Christmas (the Christmas programming has its records) or of Easter (kept for
+# Easter programming, as the Easter Fantasia is), no national anthem, opera aria, sermon or song that only names a
+# hymn; one record of each title and performer (a performer named within the other's, the two within SAME_SECS of each
+# other, is the same record), the most downloaded copy; through the word list, as its other records are. Each is
+# reserved (SACRED): it plays only in the hour, and the rotation never has it. The catalog's s. Every version of a
+# title is kept (Matt's call of 7 Dec), and the versions of one (same_hymn) share a mark, an eighth field: the hour's
+# rotation (tools/ndlib.py sacred_crate) gives the title one turn and its versions take turns at it, so no two of
+# them air in a week.
 SAME_SECS = 15
-# Out of the hour by hand, with what a record held as sacred is reserved as instead: a Sufi qasida the Archive tags as a
-# hymn, whose words may as well be a love song's (al-Manyalawi sang both, often to the same texts); a spoken Sicilian
-# drama of St. Genevieve in four parts, 14 minutes of the hour's 60 (6 Dec, for Matt to say)
-SACRED_SKIP = {
-    '78_sahil-guefoun-i_cheikh-youssef-el-menialawi-caire_gbia0299355a': None,
-    '78_sahil-guefoun-ii_cheikh-youssef-el-menialawi-caire_gbia0299355b': None,
-    '78_santo-genoveffa-parte-2a-la-cunnanna-a-morti_gaspare-marrone-e-co_gbia0058722': (
-        "Sacred: kept out of the Gramophone's Sunday-morning sacred hour, a spoken drama in four parts (14 minutes), "
-        "and not the year-round catalog (Matt's principle: hymns play in season)"),
-}
+# Out of the hour by hand, with what a record held as sacred is reserved as instead, if one is: none now (Santa
+# Genoveffa, a spoken Sicilian drama in four parts, cleared for the hour by Matt on 7 Dec; Sahi al-Jufun held).
+SACRED_SKIP = {}
 SACRED_FIX = {'78_lead-kindly-love_geraldine-farrar-cardinal-j-h-newman-rev-j-b-dykes_gbia0051454a': 'Lead, Kindly Light'}  # the item's typo
 SACRED_COPY = ("Sacred: another copy of a record that plays in the Gramophone's Sunday-morning sacred hour, which plays one of each "
                "(Matt's principle: of duplicate recordings, only one)")
@@ -697,7 +702,7 @@ def same_record(a, b):
 def gramophone_sacred(screen, H, ids, why, newly):
     """The lines of the Gramophone's Sunday-morning hour (cat['s']): its records reserved as SACRED, those of Easter
     as EASTER_ONLY; one the word list catches held, as its other records are."""
-    raw, out, n, per = dict(load('sacred')['records']), [], 0, []
+    raw, out, per = dict(load('sacred')['records']), [], []
     g = load('gramophone')['records']  # a record reserved as sacred that the sacred survey didn't find: the Gramophone's survey's
     raw.update({i: dict(g[i], held=True) for i, w in GRAMOPHONE_RESERVED.items() if w == SACRED and i not in raw and i in g})
     # what an earlier run made of the survey's records, made again from these rules (so the result doesn't hang on it)
@@ -706,7 +711,7 @@ def gramophone_sacred(screen, H, ids, why, newly):
     for i in [i for i in ids if i in raw and why.get(i) == HEAR_SACRED]:
         ids.discard(i)
     for rid, x in sorted(raw.items(), key=lambda kv: (not kv[1].get('held'), -(kv[1].get('downloads') or 0), kv[0])):
-        if 'files' not in x or not x['files'] or (rid in ids and not x.get('held')):
+        if 'files' not in x or not x['files'] or (rid in ids and not x.get('held')) or rid in GRAMOPHONE_ROTATION:
             continue
         if rid in SACRED_SKIP:
             if x.get('held') and SACRED_SKIP[rid]:
@@ -729,7 +734,7 @@ def gramophone_sacred(screen, H, ids, why, newly):
                 ids.add(rid)
                 why[rid] = HEAR_SACRED
                 continue
-            if NOT_SACRED.search(t) or not (SACRED_SUBJECTS.search(subj) or SACRED_TITLE.search(t)) or n >= SACRED_MAX:
+            if NOT_SACRED.search(t) or not (SACRED_SUBJECTS.search(subj) or SACRED_TITLE.search(t)):
                 continue
         year = (x.get('date') or '')[:4]
         if not year.isdigit() or int(year) > 1926:
@@ -752,26 +757,33 @@ def gramophone_sacred(screen, H, ids, why, newly):
             hymn = next((h for h in per if same_hymn(tk, h[0])), None)
             if not pt and hymn and any(same_record(me, o) for o in hymn[1]):
                 continue  # the same record
-            if not pt and not x.get('held') and hymn and len(hymn[1]) >= SACRED_VERSIONS:
-                continue
+            row = [rid, f, str(round(secs)), year, title.replace('|', '/'), perf.replace('|', '/'), pt or '']
             if not pt or pt.startswith('1/'):
                 if hymn:
                     hymn[1].append(me)
+                    hymn[2].append(row)
                 else:
-                    per.append((tk, [me]))
-            rows.append('|'.join([rid, f, str(round(secs)), year, title.replace('|', '/'), perf.replace('|', '/')] + ([pt] if pt else [])))
+                    per.append((tk, [me], [row]))
+            rows.append(row)
         if rows:
             out.append(rows)
             H['reserved'][rid] = SACRED
-            n += 0 if x.get('held') else 1
         elif rows is not None and x.get('held'):
             H['reserved'][rid] = SACRED_COPY
-    out.sort(key=lambda o: (o[0].split('|')[3], o[0].split('|')[4].lower(), o[0]))
-    return [e for o in out for e in o]
+    kept = {id(r) for o in out for r in o}
+    for tk, _, members in per:  # a title's versions: its mark on each (a record in parts is a title of its own)
+        live = [r for r in members if id(r) in kept and not r[6]]
+        if len(live) > 1:
+            for r in live:
+                r.append(tk)
+    out.sort(key=lambda o: (o[0][3], o[0][4].lower(), o[0][0]))
+    return ['|'.join(r if len(r) > 7 else r[:6] + ([r[6]] if r[6] else [])) for o in out for r in o]
 
 
 def gramophone(screen):
     cand, raw = load('candidates')['gramophone'], load('gramophone')['records']
+    sraw = load('sacred')['records']  # the sacred survey's records Matt put in the rotation (GRAMOPHONE_ROTATION)
+    raw = {**raw, **{i: sraw[i] for i in GRAMOPHONE_ROTATION if i not in raw and i in sraw}}
     held_path = os.path.join(ROOT, 'research', 'gramophone', 'held.json')
     H = json.load(open(held_path, encoding='utf-8'))
     ids, why = set(H['ids']) - set(GRAMOPHONE_CLEARED), H['why']  # a record cleared after a listen leaves the held list

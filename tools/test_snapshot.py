@@ -336,6 +336,49 @@ check(ok and len(played) == len(everyone),
 gone = ndlib.story_crate({**slib, 's': [x for x in slib['s'] if x['i'] != order[len(slist(s0)) - 1].split('/')[0]]}, k1 + 1, {'crate': slist(s0), 'aired': slist(s0)})
 nxt = [x for x in order if x not in set(slist(s0)) and not x.startswith(order[len(slist(s0)) - 1].split('/')[0] + '/')]
 check(slist(gone)[:3] == nxt[:3], "with the week before's last story gone from the library, the crate goes on from the last one still there")
+# The Gramophone's Sunday-hour crates (ndlib.sacred_crate, 7 Dec): over a pass each entry plays once, none twice; a
+# title with versions (their mark) one version a turn, the next one each turn, never two in a crate; a record in parts
+# whole and in order; a week without the hour leaves the crate as it was; a version gone, the next one plays.
+def sline(i, f, d, title, g='', pt=''):
+    return '|'.join([i, f, str(d), '1915', title, 'Someone'] + ([pt, g] if g else [pt] if pt else []))
+
+
+glines = [sline(f'it{n}', 'a.mp3', 180, f'Hymn {n}') for n in range(40)] + [sline(f'av{n}', 'a.mp3', 200, 'Ave Maria', g='avemaria') for n in range(4)]
+glines += [sline(f'ab{n}', 'a.mp3', 190, 'Abide with Me', g='abidewithme') for n in range(3)]
+glines += [sline('pt', 'p1.mp3', 300, 'Drama, part 1', pt='1/2'), sline('pt', 'p2.mp3', 300, 'Drama, part 2', pt='2/2')]
+glib = {'k': 'gramophone', 'e': [], 's': glines}
+gent = ndlib.sacred_entries(glines)
+gkey = {ndlib._sacred_key(e): k for k, ls in gent.items() for e in ls}
+order_av = [ndlib._sacred_key(e) for e in gent['g:avemaria']]
+c, k, ok, seen, passed, heard = ndlib.sacred_crate(glib, 100), 100, True, set(), None, []
+for weeks in range(36):
+    lst = c['s']
+    keys = list(dict.fromkeys(gkey[ndlib._sacred_key(e)] for e in lst))
+    marks = [e.split('|')[7] for e in lst if len(e.split('|')) > 7]
+    ok = ok and len(marks) == len(set(marks))  # one version of a title a crate
+    if 'r:pt' in keys:  # the record in parts: both parts, in order, side by side
+        i = [ndlib._sacred_key(e) for e in lst].index('pt/p1.mp3')
+        ok = ok and [ndlib._sacred_key(e) for e in lst][i + 1] == 'pt/p2.mp3'
+    n = min(len(keys), (10, 17, 25)[weeks % 3])
+    played = keys[:n]
+    for x in played:
+        ok = ok and (x not in seen or len(seen) == len(gent))  # none twice before every entry's once
+        seen.add(x)
+    if passed is None and len(seen) == len(gent):
+        passed = weeks + 1
+    heard += [ndlib._sacred_key(e) for e in lst if e.split('|')[0].startswith('av') and gkey[ndlib._sacred_key(e)] in played]
+    aired = [ndlib._sacred_key(e) for e in lst if gkey[ndlib._sacred_key(e)] in played]
+    left = {'crate': [ndlib._sacred_key(e) for e in lst], 'aired': aired}
+    c, k = ndlib.sacred_crate(glib, k + 1, left, c.get('v')), k + 1
+check(ok and passed and len(heard) >= 8 and heard == [order_av[i % 4] for i in range(order_av.index(heard[0]), order_av.index(heard[0]) + len(heard))],
+      f"the Gramophone's Sunday-hour crates: every entry once a pass ({passed} weeks), none twice, one version of a title a week, "
+      f"the next one each turn ({len(heard)} Ave Marias), a record in parts whole and in order")
+same = ndlib.sacred_crate(glib, k + 1, {'crate': [ndlib._sacred_key(e) for e in c['s']], 'aired': []}, c.get('v'))
+check(same['s'] == c['s'] and same['v'] == c['v'], 'a week without the hour leaves the crate and the versions up next as they were')
+up = c['v']['avemaria']
+gone = ndlib.sacred_crate({**glib, 's': [e for e in glines if ndlib._sacred_key(e) != up]}, k + 1, None, c['v'])
+later = [x for x in sorted(order_av, key=ndlib._hash) if x != up and ndlib._hash(x) > ndlib._hash(up)]
+check(gone['v']['avemaria'] == (later[0] if later else order_av[0] if order_av[0] != up else order_av[1]), 'a version gone since: the next one in its order plays')
 # Where a week left each series (tools/left_off.js, src/engine.js crateLeftOff): a week drafted from the crates as they
 # stand, played as the page plays it, gives each series of each station a mark, after the last of its episodes the week
 # played or at the first where it played none, and the next week's share of each starts there.
@@ -345,7 +388,10 @@ with tempfile.TemporaryDirectory() as d:
     snap = {'from': ndlib.week_date(w0), 'exclude': [], 'gap': snapshot.GAP, 'brk': ndlib.break_for(w0), 'catalog': cat}
     pathlib.Path(d, snap['from'] + '.json').write_text(json.dumps(snap), encoding='utf-8')
     left = ndlib.otr_left_off(w0, d)
-    good, after = set(left) == set(ndlib.OTR) | {'storytime'}, 0
+    good, after = set(left) == set(ndlib.OTR) | {'storytime', 'gramophone'}, 0
+    gl = left.get('gramophone', {})
+    check(gl.get('crate') == [ndlib._sacred_key(e) for e in cat['gramophone']['s']] and gl.get('aired') == [],
+          "where the Gramophone's Sunday-hour crate left off: its records in order, none played before the blocks' first week")
     st = left.get('storytime', {})
     mine = slist(cat['storytime'])
     un = [x for x in st.get('crate', []) if x not in set(st.get('aired', []))]
@@ -353,7 +399,7 @@ with tempfile.TemporaryDirectory() as d:
           f"where Story Hour's week left off: its crate's stories in order and those it played ({len(st.get('aired', []))} of {len(mine)}), the rest at the crate's end")
     nx = ndlib.story_crate(json.loads((ndlib.ROOT / 'catalog' / 'storytime.json').read_text(encoding='utf-8')), w0 + 1, st)
     check(slist(nx)[:len(un)] == un and not set(st['aired']) & set(slist(nx)), "and the next week's crate starts with the stories it didn't play, none it did")
-    left = {k: v for k, v in left.items() if k != 'storytime'}
+    left = {k: v for k, v in left.items() if k not in ('storytime', 'gramophone')}
     for key in ndlib.OTR:
         lib = json.loads((ndlib.ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8'))
         mine = {f"{x['i']}/{e.split('|')[0]}" for x in cat[key]['s'] for e in x['e']}
