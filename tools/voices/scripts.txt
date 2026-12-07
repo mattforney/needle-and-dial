@@ -41,6 +41,7 @@ sweeper: Keep your hands where we can see them, and your dial right where it is.
 sweeper: The usual suspects, rounded up nightly. Whodunit, six-forty on your dial.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Philo /fˈIlO/
+pron: Regan /ɹˈiɡən/
 promo season: Through the holidays, the detectives work their Christmas cases. Whodunit, six-forty.
 opener: Starting January fourth.
 promo shows: Dragnet, Philip Marlowe, Johnny Dollar and the rest, as they first aired, on the nights they aired. Whodunit, six-forty.
@@ -240,6 +241,7 @@ sweeper: The punchlines are vintage. The giggles are fresh. Laugh Line, twelve-f
 sweeper: Warning: may cause snorting. Laugh Line, twelve-forty.
 sweeper: Seventy-five years of timing, and it still kills. Laugh Line, twelve-forty.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
+pron: Blanc /blˈæŋk/ /blˈaŋk/
 promo season: Christmas with Jack Benny, Gildersleeve and the gang, all through the holidays. Laugh Line, twelve-forty.
 opener: Starting January fourth.
 promo shows: Jack Benny, Our Miss Brooks and Gildersleeve, as they first aired. Laugh Line, twelve-forty.
@@ -309,6 +311,11 @@ pron: Leacock /lˈikɑk/ /lˈiːkɒk/
 pron: Derleth /dˈɜɹlɛθ/ /dˈɜːlɛθ/
 pron: Chopin /ʃˈOpæn/ /ʃˈQpan/
 pron: Coppel /kˈɑpəl/ /kˈɒpəl/
+pron: Bierce /bˈɪɹs/ /bˈɪəs/
+pron: Wilde /wˈIld/
+pron: Chekhov /ʧˈɛkɔf/ /ʧˈɛkɒf/
+pron: Hearn /hˈɜɹn/ /hˈɜːn/
+pron: Lafcadio /læfkˈɑdiO/ /lafkˈɑːdiQ/
 promo carol et: Christmas Eve at six Eastern: A Christmas Carol, read aloud, all five staves, start to finish. Story Hour, fifteen hundred.
 promo carol ct: Christmas Eve at five: A Christmas Carol, read aloud, all five staves, start to finish. Story Hour, fifteen hundred.
 promo carol mt: Christmas Eve at four: A Christmas Carol, read aloud, all five staves, start to finish. Story Hour, fifteen hundred.

@@ -120,5 +120,14 @@
    "intro": "<p class=\"lede\">WJBX's second legal ID over Castle Walk, mixed exactly as take 1: the voice at the programs' loudness, the record 18 dB under it, then the record's last chord in the two seconds after the voice. These are the files that would air. Take 1 is the mix you picked on the audition, kept, and here to compare.</p>\n<p class=\"lede\">Mark take 2 Good or Change, add a note if it helps, and send me the line at the bottom.</p>",
    "notes": "<p>The bars show each jingle against the 10 seconds a top-of-hour break gives it: the voice, then the last chord. Both fit with room to spare. The third legal ID is 8 seconds of voice, too long to end on the record's last chord inside a jingle, so it airs as the voice alone in its turn, as WGHO's long one does.</p>\n<p>A take marked Change, or not marked, stays off the air: its line keeps airing in its turn as the voice alone, as it does now.</p>"
   }
+ },
+ "promos": {
+  "note": "Every station's promo takes, openers and names on one page (templates/takes-promos.html).",
+  "blocks": {
+   "title": "Promos: takes to approve",
+   "lede": "<p class=\"lede\">The promo lines you approved on 7 December, recorded for the air in each station's voice and levelled to the shows' loudness: the Christmas lines first, then the January ones, then the names. A line that names a time has four takes, one for each mainland zone; the Eastern one says <b>Eastern</b>, for everyone outside the four. Each take is approved unless you mark it <b>Redo</b>, with a note on what to change. Then copy your picks and send them to me.</p>",
+   "key": "nd-promo-takes-v1",
+   "picks": "Promo takes, recorded 7 Dec"
+  }
  }
 }
