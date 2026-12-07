@@ -61,17 +61,23 @@ station's full playlist on request.
 - From the week of 4 January 2027, in the weeks of the program blocks, the Gramophone gives Sunday mornings from 8 to 9
   Eastern to its sacred records (Matt's call of 6 Dec 2026; `schedule.blocks.sacred` in `src/stations.json`): hymns,
   sacred songs, spirituals and liturgical music from 1901 to 1926, which play only then. They are those it held as
-  sacred (one copy of each) and a hymn that was in its rotation, then the sacred records of the Great 78 Project's that
-  the survey found (`research/library/survey.py sacred`), most downloaded first, up to 250, by their subjects or a
-  hymn's title (`gramophone_sacred` in `research/library/build.py`, through the Gramophone's word list): one record of
-  each title and performer, no more than three versions of a title (the held ones all play), so that an hour of 17 or
-  so records doesn't keep coming back to one hymn. Christmas's are left to the Christmas programming; Easter's,
-  Thanksgiving's and the Jewish holidays' are reserved for their seasons; a national anthem, an opera's or a stage
-  work's aria, a sermon, a love song or a song that only names a hymn stays out, as do a few by hand (`SACRED_SKIP`).
-  Every week's snapshot carries them (`s` in its catalog), so the weekly check reads them, and the measuring's
-  `gramophone` library measures them with the rest of its records, every year's; a block week's snapshot also carries
-  the hour (`w`, worked out in Eastern time by `tools/blocks.py sacred_hours`), and the engine plays them in it, the
-  rotation the rest of the day (`blockSongs` on the Gramophone's line).
+  sacred (one copy of each) and a hymn that was in its rotation, then every sacred record of the Great 78 Project's that
+  the survey found (`research/library/survey.py sacred`) and the rules let in, by their subjects or a hymn's title
+  (`gramophone_sacred` in `research/library/build.py`, through the Gramophone's word list): one record of each title
+  and performer, the most downloaded copy, and every version of a title (Matt's call of 7 Dec), the versions sharing a
+  mark, a line's eighth field. Christmas's are left to the Christmas programming; Easter's, Thanksgiving's and the
+  Jewish holidays' are reserved for their seasons; a national anthem, an opera's or a stage work's aria, a sermon, a
+  love song or a song that only names a hymn stays out.
+- The hour goes round them as Story Hour goes round its stories (`sacred_crate` in `tools/ndlib.py`). Each week's
+  snapshot carries a crate of them, two and a half hours' worth (`SACRED_CRATE`, room for the schedule to fill the hour
+  to the second), in the order of a hash of each entry, so one added or taken out leaves the rest in order; the engine
+  plays the crate in its order (`blockSongs` on the Gramophone's line), and the next week's starts with what the week
+  before didn't play (`crateLeftOff` in `src/engine.js`, through `tools/left_off.js`). A title with versions is one
+  entry, and each turn plays its next version (the snapshot's `v`), so no two versions air in a week. An entry comes
+  round about every 11 weeks: in a trial from 4 January, all 198 played before any came back. A block week's snapshot
+  also carries the hour (`w`, worked out in Eastern time by `tools/blocks.py sacred_hours`); a week without it (a holiday
+  week's) leaves the crate as it was. The measuring's `gramophone` library measures the records, every year's, with
+  the rest of the Gramophone's.
 
 ## The old-time radio stations
 
