@@ -68,6 +68,9 @@ function loadCatalog(root = ROOT) {
     x.stations.add(S.call); (byPool[x.pool] = byPool[x.pool] || new Set()).add(S.call);
     if (!x.a && g.a) x.a = g.a;
   }
+  // A pool none of the four weeks plays, that a station names as its own: that station's (the Gramophone's Sunday-hour
+  // records, which every week carries and only the weeks of the program blocks play).
+  for (const S of api.STATIONS) for (const k of ['songs', 'blockSongs']) if (S[k] && !byPool[S[k]]) byPool[S[k]] = new Set([S.call]);
   for (const x of files.values()) if (!x.stations.size && byPool[x.pool]) x.stations = new Set(byPool[x.pool]);
   const sources = fs.readdirSync(path.join(root, 'catalog')).filter((n) => n.endsWith('.json')).map((n) => [n, fs.readFileSync(path.join(root, 'catalog', n), 'utf8')]);
   // An identifier sits in a catalog as a JSON string of its own or at the start of a '|'-separated entry.

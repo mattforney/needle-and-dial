@@ -54,9 +54,10 @@ def head_catalog(week=None, left_off=True):
         out['gramophone'] = gramophone_crate(out['gramophone'], k)
         # Its Sunday-morning hour of sacred records (Matt's call of 6 Dec 2026) in a week of program blocks: their hours
         # (w), as blocks.py works them out. The sacred records ride every week, so the weekly check reads and measures them.
-        import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
-        if out['gramophone'].get('s') and blocks.blocks_week(k):
-            out['gramophone']['w'] = blocks.sacred_hours(k)
+        if out['gramophone'].get('s'):
+            import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
+            if blocks.blocks_week(k):
+                out['gramophone']['w'] = blocks.sacred_hours(k)
     if any(key in out for key in (*OTR, 'storytime')):
         left = otr_left_off(k - 1) if left_off else {}
         # Program blocks (tools/blocks.py) from their first week, in a week without Christmas or New Year's programs:
