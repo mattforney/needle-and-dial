@@ -20,6 +20,10 @@
 5. No show is in 6925's catalog twice (3 Dec): one file in two collections, a cleaned copy beside its original, or two
    listeners' recordings of one broadcast (research/numbers/airchecks.same_show).
 6. No title or name in any catalog has a character its source lost (4 Dec, audit T6): a U+FFFD or text decoded twice.
+7. Of a series' copies of one episode, the radio build keeps the cleanest (5 Dec).
+8. Every side of the Gramophone's catalog has been measured (6 Dec), every year's and its Sunday hour's: the measuring
+   that goes by what plays now (its catalog library) would leave a year's records unmeasured until they air, as it
+   would have 1926's, so records added to its catalog wait for the measuring's gramophone library before they merge.
 """
 import json
 import os
@@ -233,6 +237,16 @@ check(lib.copy_keys('ET_58-01-22_0007_First_Men_On_The_Moon_aka_The_Moon_is_New'
       and not lib.copy_keys('Buck Rogers 39-05-03 (xxx) The Mechanical Mole - Part 1', 'The Mechanical Mole - Part 1', {}, 'Buck Rogers') & lib.copy_keys('Buck Rogers 39-05-05 (xxx) The Mechanical Mole - Part 2', 'The Mechanical Mole - Part 2', {}, 'Buck Rogers'),
       "copy_keys: an aka is the episode's other name; a placeholder like (xxx) isn't a name")
 print('copies: one of each episode, the cleanest')
+
+# 8. The Gramophone's sides all measured, every year's and its Sunday hour's (6 Dec); one the measuring tried and couldn't
+# read counts as measured, its error kept there for the weekly check to look at.
+tried = {(m['id'], m['f']) for m in json.loads((ROOT / 'catalog' / 'measurements.json').read_text(encoding='utf-8'))['files']}
+g78 = json.loads((ROOT / 'catalog' / 'gramophone.json').read_text(encoding='utf-8'))
+sides = [e.split('|') for k in ('e', 's') for e in g78.get(k, [])]
+left = [p[4] for p in sides if (p[0], p[1]) not in tried]
+check(not left, f"the Gramophone: {len(left)} sides not measured ({', '.join(left[:3])}): run the measuring's gramophone library")
+if not left:
+    print(f"the Gramophone: all {len(sides)} sides measured, every year's and its Sunday hour's")
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)
