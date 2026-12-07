@@ -1378,7 +1378,8 @@ def storytime(screen):
 # reading of it is measured (until then every reading). The catalog's own lines stand for the files it has: the
 # Archive's tags cut some titles short ("A Child" for Robert Graves's "A Child's Nightmare").
 POEMS = 600
-_HYMN = 'a hymn, prayer or spiritual: all year, or with the Gramophone\'s sacred records on Sunday mornings?'
+FIRST_POEMS = ('short_poetry_001_librivox', 'shortpoetry_002_librivox')  # the two collections Story Hour's 45 came from
+_HYMN = 'a hymn, prayer or spiritual: all year, as Nocturne\'s sacred works play, or not at all?'
 POEMS_HELD = {  # (item, file): why, until Matt's call
     ('shortpoetry_004_librivox', 'gunga_din_kipling_chip_64kb.mp3'): "Kipling's picture of its Indian water-carrier",
     ('shortpoetry_024_librivox', 'amazinggrace_newton_law_64kb.mp3'): _HYMN,
@@ -1422,8 +1423,7 @@ def story_poems(cur, meas, xmas):
     from candidates import DIALECT  # noqa: E402
     cols = {i: c for i, c in load('poems')['collections'].items() if 'poems' in c}
     have = {(c['i'], e.split('|')[0]): e for c in cur.get('p', []) for e in c['e']}
-    now = [c['i'] for c in cur.get('p', [])]
-    order = now + [i for i, _c in sorted(cols.items(), key=lambda kv: (-(kv[1]['downloads'] or 0), kv[0])) if i not in now]
+    order = list(FIRST_POEMS) + [i for i, _c in sorted(cols.items(), key=lambda kv: (-(kv[1]['downloads'] or 0), kv[0])) if i not in FIRST_POEMS]
     units, seen, why, held = [], set(), defaultdict(int), []
     for i in order:
         if i not in cols or len(seen) >= POEMS:
