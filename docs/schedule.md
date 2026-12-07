@@ -247,6 +247,26 @@ every one.
     order. Each show's place comes from a hash of its own Archive item and file, so a show added to the library or
     taken out of it moves the others by its length and leaves their order alone.
 
+## Promos
+
+- From 14 December 2026 (Matt's calls of 7 Dec, in the doc "Sweepers for the program blocks: scripts"), every other
+  station break that would carry a sweeper may carry a promo for the station's programs instead, in the station's own
+  voice (the `promo` lines in `tools/voices/scripts.txt`). It fits the break a sweeper would, so no program moves.
+- `tools/promos.py` works out from each week's snapshot when each line may air (`pw` in the week's file beside the page),
+  so a line names only what that week plays: the Christmas lines until their moments (A Christmas Carol's until 6 PM
+  on Christmas Eve) and the seasonal ones until the Christmas programs end; in the week before the blocks, the lines
+  with no day of their own, after the opener ("Starting January fourth."); in a block week, a "tonight" line from
+  6 AM until its block on the days the block plays, so "today" is one day in all four zones, the marathon lines until
+  their start with the week's series, the writer of the week until Sunday's hour, Johnny Dollar's line in a week the
+  serial plays all five weeknights, the Lone Ranger's on the days he rides at 7:30.
+- `promoPass` in `src/engine.js` gives each such break to the line whose window holds it that aired longest ago, none
+  again within four hours (`PROMO_SPACE`): the same for every listener.
+- The page plays the take for the listener's clock (`promoTake`, `promoZone`): a line that names a time was recorded
+  once for each mainland zone, Eastern's saying "Eastern", and the zone is the one whose offset from Eastern the
+  listener's clock has then, so Arizona hears Mountain's in winter and Pacific's in summer, and everyone outside the
+  four zones hears Eastern's. An opener goes before a line that needs it and a name after a line that ends in a colon,
+  joined a breath apart (`PROMO_JOIN`). A station without every recording a promo needs plays its sweeper instead.
+
 The schedule's settings (the weeks' start, the load gap, the break, the soft legal ID's first week, 6925's 180 hours,
 the old-time radio stations' crates)
 are in `src/stations.json`, each with a note, and each station's own rules (`clock`, `longForm`, `softId`, `blocks`, its

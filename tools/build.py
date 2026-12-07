@@ -35,6 +35,7 @@ import shutil
 import subprocess
 import sys
 
+import promos  # noqa: E402
 from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, TABLE, catalog_levels, date_week, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index, week_start, with_policy
 
 cat = head_catalog()
@@ -49,6 +50,9 @@ snaps = load_snapshots()
 # clone), the catalog itself stands in, from the first week.
 cur = in_effect(snaps, k)
 page = [cur] + [s for w, s in snaps if w > k and s is not cur] if snaps else [{'from': week_date(0), 'exclude': [], 'catalog': cat}]
+# Each week's promo windows (tools/promos.py), from its own snapshot, so a promo names only what that week plays. Every
+# week carries its own, an empty one included, so a later week never keeps the one before's.
+page = [dict(s, catalog=dict(s['catalog'], pw=promos.windows(date_week(s['from']), s['catalog']))) for s in page]
 # Spacing across the week boundary (src/engine.js spacingBefore, tools/tails.js): what each program station started
 # late in the week before this week and the next two, worked out from the committed snapshots, goes on the page's
 # first week, so a program from late on a Sunday isn't played again early the Monday after. Each week's schedule is
@@ -85,8 +89,14 @@ def announcements():
             dst = ROOT / 'dist' / 'audio' / 'announcements' / c['file']
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(body)
-            out.setdefault(st['key'], {}).setdefault('legal' if c['kind'] == 'legal' else 'sweeper', []).append(
-                {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1], **({'yr': c['year']} if c.get('year') else {})})
+            # By kind: legal IDs, sweepers (the Jukebox's year lines among them), and the promos with what the page joins
+            # to them (src/engine.js promoTake): each promo's line and zone, the opener, each name's key; where its voice
+            # starts too (v0), so the page joins two takes a breath apart.
+            kind = {'legal': 'legal', 'promo': 'promo', 'opener': 'opener', 'name': 'names'}.get(c['kind'], 'sweeper')
+            out.setdefault(st['key'], {}).setdefault(kind, []).append(
+                {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1], **({'yr': c['year']} if c.get('year') else {}),
+                 **({'v0': c['voice'][0]} if kind in ('promo', 'opener', 'names') else {}), **({'p': c['promo'], 'z': c.get('zone', '')} if kind == 'promo' else {}),
+                 **({'nm': c['name']} if kind == 'names' else {})})
     bare = [st['call'] for st in json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['stations'] if not out.get(st['key'], {}).get('legal')]
     print('announcements:', sum(len(v) for k in out.values() for v in k.values()), 'approved takes for', len(out), 'stations'
           + (f"; waiting for approval: {', '.join(waiting)}" if waiting else '') + (f"; no legal ID yet, so the chime alone at the top of the hour: {', '.join(bare)}" if bare else ''))
