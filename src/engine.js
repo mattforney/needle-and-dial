@@ -65,19 +65,22 @@ function lostPart(segs, i, bad) {
   for (let j = Math.max(0, i - g.part[0] + 1); j < i; j++) if (segs[j].id === g.id && segs[j].part && bad.has(ia(segs[j].id, segs[j].f))) return segs[j];
   return null;
 }
+const tkey = (x) => x.g || x.t;
 class Pool {
-  constructor(items, r) { this.a = shuffle(joinParts(items), r); }
-  take(max, look = 48, avoid) { const n = Math.min(look, this.a.length); for (let j = 0; j < n; j++) if (this.a[j].d <= max && !(avoid && avoid.has(this.a[j].t))) { const it = this.a.splice(j, 1)[0]; this.a.push(it); return it; } return null; }
+  // keep: in the order given (a crate's), not shuffled. A record's title for keeping two apart (avoid, a pair): its
+  // versions' mark (g: the Gramophone's Sunday-hour records), or its title.
+  constructor(items, r, keep) { this.a = keep ? joinParts(items).slice() : shuffle(joinParts(items), r); }
+  take(max, look = 48, avoid) { const n = Math.min(look, this.a.length); for (let j = 0; j < n; j++) if (this.a[j].d <= max && !(avoid && avoid.has(tkey(this.a[j])))) { const it = this.a.splice(j, 1)[0]; this.a.push(it); return it; } return null; }
   // The one or two items, among the next `look` in rotation, that come closest to filling max (their
   // places in the pool; use() takes them).
   fit(max, look = 48, avoid) {
     const n = Math.min(look, this.a.length), ok = [];
-    for (let j = 0; j < n; j++) if (this.a[j].d <= max && !(avoid && avoid.has(this.a[j].t))) ok.push(j);
+    for (let j = 0; j < n; j++) if (this.a[j].d <= max && !(avoid && avoid.has(tkey(this.a[j])))) ok.push(j);
     let best = [], most = 0;
     for (let i = 0; i < ok.length; i++) {
       const di = this.a[ok[i]].d;
       if (di > most) { most = di; best = [ok[i]]; }
-      for (let k = i + 1; k < ok.length; k++) { const s = di + this.a[ok[k]].d; if (s <= max && s > most && this.a[ok[k]].t !== this.a[ok[i]].t) { most = s; best = [ok[i], ok[k]]; } }
+      for (let k = i + 1; k < ok.length; k++) { const s = di + this.a[ok[k]].d; if (s <= max && s > most && tkey(this.a[ok[k]]) !== tkey(this.a[ok[i]])) { most = s; best = [ok[i], ok[k]]; } }
     }
     return best;
   }
@@ -88,8 +91,8 @@ class Pool {
     by[0] = n;
     for (let j = 0; j < n; j++) {
       const x = this.a[j], d = Math.ceil(x.d);
-      if (d > R || seen.has(x.t) || (avoid && avoid.has(x.t))) continue;
-      seen.add(x.t);
+      if (d > R || seen.has(tkey(x)) || (avoid && avoid.has(tkey(x)))) continue;
+      seen.add(tkey(x));
       for (let s = R; s >= d; s--) if (by[s] < 0 && by[s - d] >= 0) by[s] = j;
     }
     let s = R; while (s > 0 && by[s] < 0) s--;
@@ -238,7 +241,9 @@ function parseCatalog(C) {
   // The Gramophone's sacred records (s: its hymns, sacred songs and spirituals, Matt's call of 6 Dec 2026), which play
   // only in its Sunday-morning hour: the hours (w, seconds into the week, as tools/blocks.py works them out in Eastern
   // time) come in a week of program blocks, from the week of 4 Jan 2027. Out of the way of what walks the lists, as brk is.
-  P.g78_sacred = (C.gramophone.s || []).map(e => { const [id, f, d, y, t, a, pt] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number) } : {}); });
+  // Its Sunday-hour records (s): a line's eighth field marks a title's versions (g), and a week's from a crate ('o',
+  // tools/ndlib.py sacred_crate, from the week of 14 Dec 2026) are marked so (crate), for crateLeftOff.
+  P.g78_sacred = (C.gramophone.s || []).map(e => { const [id, f, d, y, t, a, pt, g] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number) } : {}, g ? { g } : {}, C.gramophone.o != null ? { crate: 1 } : {}); });
   Object.defineProperty(P, 'blockHours', { value: { gramophone: C.gramophone.w || [] }, enumerable: false });
   // An old-time radio station's week from a crate ('o', tools/ndlib.py otr_crate, from the week of 7 Dec 2026): each
   // series' episodes as the crate gives them, the next in air-date order, and played in that order. A series in several
@@ -576,12 +581,12 @@ function buildStation(S, week, P, soft, before) {
     const used = new Set();
     const from = (pl, max, wide) => { // wide: the whole pool, not just the next pl.look in rotation
       for (let n = 0; T - t >= 15 && n < max; ) {
-        if (T - t > 2 * pl.long) { const it = pl.pool.take(T - t, 1e9, used); if (!it) return; used.add(it.t); push(it); n++; }
+        if (T - t > 2 * pl.long) { const it = pl.pool.take(T - t, 1e9, used); if (!it) return; used.add(tkey(it)); push(it); n++; }
         else {
           const R = T - t, pool = pl.pool;
           const idx = pool.closest(R, wide ? pool.a.length : pl.look, used);
           if (!idx.length) return;
-          pool.use(idx).forEach((it) => { used.add(it.t); push(it); }); n += idx.length;
+          pool.use(idx).forEach((it) => { used.add(tkey(it)); push(it); }); n += idx.length;
         }
       }
     };
@@ -592,12 +597,13 @@ function buildStation(S, week, P, soft, before) {
     if (T - t > 60) pools.forEach((pl) => from(pl, pl.max, true));
     if (T - t > 0) push({ k: 'interval' }, T - t);
   };
-  const poolOf = (name, max, look) => { const pool = new Pool(P[name], r); return { pool, max, look, long: pool.a.reduce((m, x) => Math.max(m, x.d), 0) }; };
+  const poolOf = (name, max, look, keep) => { const pool = new Pool(P[name], r, keep); return { pool, max, look, long: pool.a.reduce((m, x) => Math.max(m, x.d), 0) }; };
   if (S.type === 'music') {
     const songs = [poolOf(S.songs, 1e9, 90)], hol = holTargets(S, week, P);
     // A block of the station's own records (blockSongs: the Gramophone's sacred records, Sundays 8 to 9 AM Eastern from
     // the week of 4 Jan 2027): an hour the week's snapshot names (P.blockHours) plays them, not the rotation.
-    const BH = (P.blockHours && P.blockHours[S.key]) || [], blockPool = S.blockSongs && BH.length && (P[S.blockSongs] || []).length ? [poolOf(S.blockSongs, 1e9, 90)] : null;
+    // From a crate (the week's, tools/ndlib.py sacred_crate) they play in the crate's order.
+    const BH = (P.blockHours && P.blockHours[S.key]) || [], blockPool = S.blockSongs && BH.length && (P[S.blockSongs] || []).length ? [poolOf(S.blockSongs, 1e9, 90, !!P[S.blockSongs][0].crate)] : null;
     const poolFor = (h) => (blockPool && BH.some(([a, e]) => h * HOUR >= a && h * HOUR < e) ? blockPool : songs);
     let hi = 0;
     // Holiday records (holTargets) due before `end`, each at its time between records; one with no room left in
@@ -1023,12 +1029,18 @@ function spacingBefore(snaps, upto) {
 function crateLeftOff(snaps, w) {
   const P = snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P), out = {};
   const todo = OTR.filter((key) => P[key] && P[key].length && P[key][0].crate), stories = P.stories && P.stories.length && P.stories[0].crate;
-  if (!todo.length && !stories) return out;
+  const sacred = P.g78_sacred && P.g78_sacred.length && P.g78_sacred[0].crate;
+  if (!todo.length && !stories && !sacred) return out;
   const sch = schedulerFor(snaps, { before: spacingBefore(snaps, w) });
   if (stories) {
     const crate = P.stories.map((x) => x.items[0].id + '/' + x.items[0].f), mine = new Set(crate), aired = new Set();
     for (const g of sch.forWeek(STATIONS.find((x) => x.key === 'storytime'), w)) if (g.k === 'prog' && g.pi === 0 && !g.hk && mine.has(g.id + '/' + g.f)) aired.add(g.id + '/' + g.f);
     out.storytime = { crate, aired: crate.filter((x) => aired.has(x)) };
+  }
+  if (sacred) { // the Gramophone's Sunday-hour records: its crate, by line, and those its hours played
+    const crate = P.g78_sacred.map((x) => x.id + '/' + x.f), mine = new Set(crate), aired = new Set();
+    for (const g of sch.forWeek(STATIONS.find((x) => x.key === 'gramophone'), w)) if (g.k === 'music' && mine.has(g.id + '/' + g.f)) aired.add(g.id + '/' + g.f);
+    out.gramophone = { crate, aired: crate.filter((x) => aired.has(x)) };
   }
   for (const key of todo) {
     const of = new Map(), left = {};

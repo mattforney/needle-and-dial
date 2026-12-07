@@ -36,7 +36,7 @@ for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storyti
   }
 }
 // The Gramophone's Sunday-morning hour (its blockSongs, in the hours the snapshot names): only its sacred records in
-// the hour, and none of them outside it.
+// the hour, none of them outside it, and one version of a title.
 {
   const S = api.STATIONS.find((x) => x.key === 'gramophone'), BH = (P.blockHours && P.blockHours.gramophone) || [];
   const sacred = new Set((P.g78_sacred || []).map((x) => x.id + '/' + x.f));
@@ -45,11 +45,14 @@ for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storyti
     if (!BH.length) bad(`gramophone ${monday}: no Sunday-morning hour`);
     for (const [a, e] of BH) if (when(a) !== 'Sun 08:00' || e - a !== 3600) bad(`gramophone ${monday}: its sacred hour is ${when(a)} for ${(e - a) / 60} minutes, not Sunday 8 to 9 AM Eastern`);
     let n = 0;
+    const marks = new Map((P.g78_sacred || []).filter((x) => x.g).map((x) => [x.id + '/' + x.f, x.g])), heard = new Set();
     for (const g of api.buildStation(S, w, P)) {
       if (g.k !== 'music') continue;
       const key = g.id + '/' + g.f, inHour = BH.some(([a, e]) => g.s >= a && g.s < e);
       if (inHour) { n++; if (!sacred.has(key)) bad(`gramophone ${monday}: ${g.t} in the sacred hour, not one of its sacred records`); }
       else if (sacred.has(key)) bad(`gramophone ${monday}: the sacred record ${g.t} at ${when(g.s)}, outside its hour`);
+      // a title's versions (Matt's call of 7 Dec): one a week
+      if (marks.has(key)) { if (heard.has(marks.get(key))) bad(`gramophone ${monday}: two versions of ${g.t} in a week`); heard.add(marks.get(key)); }
     }
     if (BH.length && n < 10) bad(`gramophone ${monday}: ${n} records in its Sunday-morning hour`);
   }
