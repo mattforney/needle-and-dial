@@ -59,14 +59,15 @@ by the Live site check on Saturday night.
 
 ## Act on a takedown or a report
 
-Rights holders and listeners report through the Report link on the radio's card, which opens an issue labelled
-`report`, or by mail to reports@ or takedown@needleanddial.com (general questions go to info@), forwarders to Matt's
-inbox; a held file's reason names a mailed report by its date, never the sender's address; the page's "If a recording shouldn't be here" note sends rights holders there. The link opens a GitHub
-issue form, `.github/ISSUE_TEMPLATE/report.yml`, with what was playing when it was pressed already filled in: the
+Rights holders and listeners report through the Report link on the radio's card, or by mail to reports@ or
+takedown@needleanddial.com (general questions go to info@), forwarders to Matt's inbox; a held file's reason names a
+mailed report by its date, never the sender's address; the page's "If a recording shouldn't be here" note sends
+rights holders there. Since 7 Dec 2026 the link writes an email to reports@ in the listener's mail app (no GitHub
+account needed), with what was playing when it was pressed already filled in below the listener's own words: the
 station, what the card showed, the Archive file and the time into it, when it aired (the listener's time and UTC),
-the recording just before it if that ended within ten minutes, and the site version. The listener picks a reason and
-may add a note. Filing one needs a free GitHub account, reports are public issues, and the form takes effect only once
-it is on `main`.
+the recording just before it if that ended within ten minutes, and the site version. Reports by mail are private. The
+repository's issue form, `.github/ISSUE_TEMPLATE/report.yml`, still takes a report from anyone with a GitHub account,
+as a public issue labelled `report`.
 
 Nothing comes off the air on a report alone. To take a recording off:
 

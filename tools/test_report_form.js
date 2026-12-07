@@ -1,6 +1,7 @@
-// Checks the Report link's issue form, .github/ISSUE_TEMPLATE/report.yml, against GitHub's form
-// schema as documented (GitHub only reports a bad form once it is on the default branch), and that
-// the fields the page fills in (reportURL in src/index.template.html) are the form's fields.
+// Checks the repository's report form, .github/ISSUE_TEMPLATE/report.yml, against GitHub's form schema as
+// documented (GitHub only reports a bad form once it is on the default branch), for anyone with a GitHub account; and
+// that the radio's Report link, which writes an email instead (7 Dec 2026: no GitHub account needed), writes it to
+// reports@ with the lines tools/test_playback.js reads back (reportFields and reportURL in src/index.template.html).
 //
 //   node tools/test_report_form.js
 //
@@ -69,20 +70,16 @@ body.forEach((el, i) => {
 });
 for (const k of ['reason', 'station', 'aired']) { const el = body.find((x) => x && x.id === k); if (!el || !(el.validations && el.validations.required)) bad(`"${k}" should be a required field`); }
 
-// ---- the page fills in exactly the form's detail fields
+// ---- the radio's Report link: an email to reports@, with these lines, in this order
 const tpl = fs.readFileSync(path.join(ROOT, 'src/index.template.html'), 'utf8');
-const form_url = /const REPORT_FORM = '([^']+)'/.exec(tpl);
-if (!form_url || !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/new$/.test(form_url[1])) bad("REPORT_FORM should be a repository's new-issue address");
-const fn = /function reportURL\(\) \{[\s\S]*?\n\}/.exec(tpl);
-const block = fn && /Object\.assign\(q, \{([\s\S]*?)\n\s*\}\);/.exec(fn[0]);
-if (!fn || !block) bad('could not find the fields reportURL fills in');
-else {
-  if (!fn[0].includes(`template: '${path.basename(FORM)}'`)) bad(`reportURL should name the form ${path.basename(FORM)}`);
-  const filled = [...block[1].matchAll(/^\s*(\w+):/gm)].map((m) => m[1]).filter((k) => k !== 'title'); // title is the issue's own title
-  for (const k of filled) if (!ids.has(k)) bad(`the page fills in "${k}", which the form doesn't have`);
-  for (const el of body) if (el && (el.type === 'input' || el.type === 'textarea') && el.id !== 'note' && !filled.includes(el.id)) bad(`the form's "${el.id}" is never filled in by the page`);
-}
+const to = /const REPORT_TO = '([^']+)'/.exec(tpl);
+if (!to || to[1] !== 'reports@needleanddial.com') bad('REPORT_TO should be reports@needleanddial.com');
+if (!/function reportURL\(\) \{[\s\S]*?'mailto:' \+ REPORT_TO \+ '\?subject=' \+ encodeURIComponent\([\s\S]*?'&body='/.test(tpl)) bad('reportURL should write a mailto: link to REPORT_TO, its subject and body encoded');
+const fn = /function reportFields\(\) \{[\s\S]*?\n\}/.exec(tpl);
+const LINES = ['Station', 'Playing', 'Recording', 'Time in the recording', 'Aired', 'Just before', 'Site version'];
+const said = fn ? [...fn[0].matchAll(/^\s*\['([^']+)', /gm)].map((m) => m[1]) : [];
+if (said.join('|') !== LINES.join('|')) bad(`the email's lines are ${said.join(', ') || 'not found'}; tools/test_playback.js reads ${LINES.join(', ')}`);
 
 for (const p of problems) console.log('FAIL  ' + p);
-console.log(problems.length ? `${problems.length} problem${problems.length > 1 ? 's' : ''} with the report form` : `report form OK: ${ids.size} fields, ${body.filter((x) => x && x.type === 'input').length} filled in by the page`);
+console.log(problems.length ? `${problems.length} problem${problems.length > 1 ? 's' : ''} with the report form or email` : `report form OK: ${ids.size} fields; the Report link's email: ${said.length} lines to ${to[1]}`);
 process.exitCode = problems.length ? 1 : 0;

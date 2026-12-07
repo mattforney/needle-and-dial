@@ -832,17 +832,19 @@ async function falseEnd(browser) {
   return finish(t, name, problems);
 }
 
-// The Report link: it should fill in the issue form's fields with what's playing when it's pressed
-// (not when the card was drawn), open that in a new tab, and be gone between stations.
-const FORM_IDS = new Set(require('yaml').parse(fs.readFileSync(path.join(__dirname, '..', '.github', 'ISSUE_TEMPLATE', 'report.yml'), 'utf8')).body.map((x) => x.id).filter(Boolean));
+// The Report link: it should write an email to reports@ (7 Dec 2026) with what's playing when it's pressed (not when
+// the card was drawn), below a line asking what's wrong, and be gone between stations.
 const BUILD = (/const BUILD = '([^']*)'/.exec(HTML) || [])[1];
 const secs = (m) => m.split(':').reduce((s, x) => s * 60 + +x, 0);
 function lastRec(St, t) { for (let k = 0; k < 8; k++) { const p = SCH.at(St, t - 0.5); if (media(p)) return p; t = p.start; } return null; }
 function checkReport(St, href, now, problems) {
-  const u = new URL(href), q = Object.fromEntries(u.searchParams), who = St.call + ': ';
-  if (u.origin + u.pathname !== 'https://github.com/mattforney/needle-and-dial/issues/new' || q.template !== 'report.yml') problems.push(who + 'not the report form: ' + href.slice(0, 90));
-  for (const k of Object.keys(q)) if (k !== 'template' && k !== 'title' && !FORM_IDS.has(k)) problems.push(`${who}fills in "${k}", which the form doesn't have`);
-  if (!(q.title || '').startsWith('Report: ' + St.call + ' · ')) problems.push(who + 'title is ' + q.title);
+  const who = St.call + ': ', m = /^mailto:([^?]+)\?subject=([^&]*)&body=(.*)$/.exec(href || '');
+  if (!m || m[1] !== 'reports@needleanddial.com') { problems.push(who + 'not an email to reports@: ' + String(href).slice(0, 90)); return NaN; }
+  const title = decodeURIComponent(m[2]), body = decodeURIComponent(m[3]).split('\r\n'), lines = {};
+  for (const l of body) { const x = /^([A-Z][\w ]+): (.*)$/.exec(l); if (x) lines[x[1]] = x[2]; }
+  const q = { station: lines.Station, build: lines['Site version'], aired: lines.Aired, recording: lines.Recording, position: lines['Time in the recording'], before: lines['Just before'] };
+  if (!body[0].startsWith('What’s wrong?') || body.indexOf('— Filled in by the radio —') < 1) problems.push(who + 'the email does not ask what is wrong above what the radio filled in');
+  if (!title.startsWith('Report: ' + St.call + ' · ')) problems.push(who + 'subject is ' + title);
   if (q.station !== `${St.call} ${St.fLabel} · ${St.name}`) problems.push(who + 'station is ' + q.station);
   if (q.build !== BUILD) problems.push(`${who}build is ${q.build}, page is ${BUILD}`);
   const c = SCH.at(St, now), aired = Date.parse((/(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)$/.exec(q.aired || '') || [])[1]) / 1000;
@@ -859,8 +861,7 @@ async function reportLink(browser) {
   const sc = { at: end(a.c), first: a.c, lead: 40, len: {} };
   for (let t = sc.at - 45; t < sc.at + 5; t++) { const c = SCH.at(WHODUNIT, t); if (media(c)) sc.len[url(c.seg)] = c.seg.nd || c.seg.d; }
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
-  const { page, ctx } = t, problems = [], name = 'report link: what is playing when pressed';
-  await ctx.route('https://github.com/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Report a broadcast</title>' }));
+  const { page } = t, problems = [], name = 'report link: what is playing when pressed';
   const press = () => page.evaluate(() => { const l = document.querySelector('#card a.report'); if (!l) return null; l.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return { href: l.href, now: Date.now() / 1000 }; });
   // the Gramophone, a record (the card shows "Warming up" for a moment after power on)
   for (let i = 0; i < 20 && !(await page.evaluate(() => !!document.querySelector('#card a.report'))); i++) await sleep(150);
@@ -870,12 +871,12 @@ async function reportLink(browser) {
   await sleep(3000);
   const r2 = await press(), p2 = checkReport(S, r2.href, r2.now, problems);
   if (!(p2 - p1 >= 2 && p2 - p1 <= 4.5)) problems.push(`pressed 3 s later, the time into the record went from ${p1} to ${p2} s`);
-  // a real click opens the form in a new tab, with what's playing at the click
-  const [tab] = await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }), page.click('#card a.report')]);
+  // a real click writes the email with what's playing at the click (the test keeps the mail app from opening: its
+  // listener runs after the page's, which fills the link in as the click comes)
+  await page.evaluate(() => document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a.report'); if (a) { window.__mailto = a.href; e.preventDefault(); } }));
+  await page.click('#card a.report');
   const at = await pageNow(page);
-  await tab.waitForLoadState('domcontentloaded').catch(() => {});
-  checkReport(S, tab.url(), at, problems);
-  await tab.close();
+  checkReport(S, await page.evaluate(() => window.__mailto), at, problems);
   // Whodunit, a program station
   await page.evaluate(() => window.SKY.sweepTo('AM', 640, 1));
   let r3 = null;
