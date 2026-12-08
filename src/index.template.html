@@ -340,7 +340,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
   </div>
   <div class="presets" id="presets" role="group" aria-label="Station presets" aria-describedby="presetHelp"></div>
   <!-- impeccable-disable-next-line wide-tracking -- an engraving set in capitals, tracked as capitals are -->
-  <p class="engrave"><span id="presetHelp"><span aria-hidden="true">Press to tune · Hold to save this station</span><span class="sr">Press a preset key to tune its station; hold one to save the station you’re on.</span></span><span id="bankTools" hidden><span class="bt-sep"> · </span><button type="button" class="eng-btn" id="presetReset">Reset</button> · <button type="button" class="eng-btn" id="presetShare">Share</button></span><span class="undo-box" hidden><span id="undoSay"></span> · <button type="button" class="undo" id="undo">Undo</button></span></p>
+  <p class="engrave"><span id="presetHelp"><span aria-hidden="true">Press to tune · Hold to save this station</span><span class="sr">Press a preset key to tune its station; hold one to save the station you’re on.</span></span><span id="bankTools" hidden><span class="bt-sep"> · </span><button type="button" class="eng-btn" id="presetReset">Reset</button> · <button type="button" class="eng-btn" id="presetShare">Share</button></span><span class="undo-box" hidden><span id="undoSay"></span> · <button type="button" class="undo" id="undo">Undo</button></span><span class="link-box" hidden><span id="linkSay"></span> <button type="button" class="undo" id="linkUse">Use</button> · <button type="button" class="undo" id="linkKeep">Keep mine</button></span></p>
 </section>
 <p class="hint">Drag the dial, or turn the tuning knob, to move between stations.<span class="keys"> On a keyboard: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span></p>
 
@@ -379,7 +379,7 @@ body.has-dbg .wrap{padding-bottom:42vh}
     <ul class="credits" id="rightsList" aria-labelledby="rightsh"></ul>
   </div>
   <div class="legal" id="legal">
-    <p class="legal-date">Privacy, terms and takedowns, as of 6 December 2026.</p>
+    <p class="legal-date">Privacy, terms and takedowns, as of 7 December 2026.</p>
     <div>
       <h3 id="privacyh">Privacy</h3>
       <p>Needle &amp; Dial has no accounts, no analytics, no advertising and no cookies, and it runs no server of its own. Nothing you do on the site is sent to us.</p>
@@ -1553,6 +1553,7 @@ function savePreset(k) {
 // Undo, under the keys, for a key saved over (k, what it held) or a whole bank replaced (k = BANK, the bank it was).
 function offerUndo(u, say, ms) {
   clearTimeout(UNDO.t); Object.assign(UNDO, u);
+  if (LINKED.b) linkDone();
   $('#undoSay').textContent = say;
   $('.engrave').classList.add('undoing'); $('.undo-box').hidden = false;
   UNDO.t = setTimeout(undoDone, ms || 10000);
@@ -1605,9 +1606,12 @@ async function shareBank() {
   btn.textContent = said; $('#sr').textContent = `${said}. It sets the ${bandName(b)} presets on another phone or a friend’s.`;
   clearTimeout(shareBank.t); shareBank.t = setTimeout(() => { btn.textContent = 'Share'; }, 2500);
 }
-// A bank from a link: the band's keys take its frequencies, the dial shows that band, and Undo, under the keys, gives the
-// listener's back for 30 s. A link that isn't six frequencies or fewer, each where its band's dial reaches, is left
-// alone, and the address drops it either way, so a reload doesn't take it again.
+// A bank from a link: the dial shows that band, and a line under the keys asks whether to use the link's presets, with
+// Use and Keep mine; nothing is saved until Use, which offers Undo as any change to the keys does (audit S8, 8 Dec
+// 2026: the link used to replace the listener's keys as the page loaded, with 30 s to undo it). A link that isn't six
+// frequencies or fewer, each where its band's dial reaches, is left alone, and the address drops it either way, so a
+// reload doesn't ask again.
+const LINKED = { b: null, vals: null };
 function takeSharedBank() {
   const m = /^#(AM|FM|SW)=([0-9.,]{0,80})$/.exec(location.hash);
   if (!m) return;
@@ -1623,12 +1627,32 @@ function takeSharedBank() {
     vals.push(b === 'FM' ? Math.round(f * 10) / 10 : Math.round(f));
   }
   if (vals.every((v) => v == null) || sameBank(vals, PRESETS[b])) return;
+  Object.assign(LINKED, { b, vals });
+  if (R.band !== b) setBand(b);
+  const list = vals.map((v, k) => (v == null ? null : `${k + 1}: ${fLabelOf(b, v)}`)).filter(Boolean).join(', ');
+  $('#linkSay').textContent = `Use the ${bandName(b)} presets in this link (${list})?`;
+  $('.engrave').classList.add('undoing'); $('.link-box').hidden = false;
+  $('#sr').textContent = `This link holds a set of ${bandName(b)} presets: ${list}. Use them, or keep yours? The choice is under the presets.`;
+}
+function linkDone() { LINKED.b = null; LINKED.vals = null; $('.link-box').hidden = true; $('.engrave').classList.remove('undoing'); }
+function useLinkedBank() {
+  const { b, vals } = LINKED;
+  if (!b) return;
   const prev = PRESETS[b].slice();
+  linkDone();
   PRESETS[b] = vals; storePresets();
   if (R.band !== b) setBand(b);
   renderPresets();
-  offerUndo({ b, k: BANK, prev }, `${bandName(b)} presets from a link`, 30000);
+  offerUndo({ b, k: BANK, prev }, `${bandName(b)} presets from the link`);
   $('#sr').textContent = `The ${bandName(b)} presets are now the ones in the link. Undo, under the presets, puts yours back.`;
+  $('#undo').focus();
+}
+function keepMyBank() {
+  const b = LINKED.b;
+  if (!b) return;
+  linkDone();
+  $('#sr').textContent = `Your ${bandName(b)} presets stay as they were.`;
+  const kb = $('#presets button[data-slot="0"]'); if (kb) kb.focus();
 }
 
 /* ---------- Report: a listener flags what's on, for review ---------- */
@@ -1783,6 +1807,8 @@ $('#tAm').addEventListener('click', () => setTone('am'));
 $('#seekUp').addEventListener('click', () => seek(1));
 $('#seekDn').addEventListener('click', () => seek(-1));
 $('#undo').addEventListener('click', undoPreset);
+$('#linkUse').addEventListener('click', useLinkedBank);
+$('#linkKeep').addEventListener('click', keepMyBank);
 $('#presetReset').addEventListener('click', resetBank);
 $('#presetShare').addEventListener('click', shareBank);
 // A press tunes; a hold saves (and the click that ends it doesn't tune). The hold is 0.9 s on a touch screen, long
