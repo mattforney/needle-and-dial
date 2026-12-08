@@ -70,6 +70,56 @@ function applyGap(P, gap) {
 const withBreak = (P, brk) => (brk ? Object.defineProperty(P, 'brk', { value: brk, enumerable: false }) : P);
 // The page carries this week's snapshot whole; later ones list only the stations, and the items' levels, that change,
 // and null for a station's catalog the week before had and this one hasn't (tools/build.py changed_catalog).
+// A page's week in files (audit P5, 8 Dec 2026, Matt's call): the week's file holds what the stations share (the
+// promo windows, the ads, Christmas and New Year's, the Jukebox's stub) and each station's records come in a file of
+// their own beside it (PART_KEYS, tools/build.py parts_out), so a station plays once its own file is in, not after
+// all of them. parseCatalog reads every station's lists, so one whose file isn't in yet stands in empty (SKELETON;
+// Mission Control's and 6925's are left out, as before their first weeks) and isn't on the air until it is.
+const PART_KEYS = OTR.concat(['gramophone', 'storytime', 'tapers', 'nocturne', 'freeform', 'mission', 'numbers']);
+const SKELETON = Object.assign(Object.fromEntries(OTR.map((k) => [k, { s: [] }])), { gramophone: { e: [] }, storytime: { s: [], p: [] }, tapers: { s: [] }, nocturne: { w: [], f: [] }, freeform: { s: [] } });
+// A part read alone, for its levels (k '' is the week's file, its shared lists): the same reading for the build that
+// packs its levels and the page that unpacks them, so each item's list is in the same order on both.
+const partAlone = (k, c) => parseCatalog(k ? Object.assign({ ads: { e: [] } }, SKELETON, { [k]: c }) : Object.assign({}, SKELETON, c));
+const coreOf = (cat) => Object.fromEntries(Object.entries(cat).filter(([k]) => !PART_KEYS.includes(k)));
+// Its levels packed: each item's as a list in levelOrder's order, 0 for a file without; an item none of whose files
+// has levels left out. And back, to the table by file name the snapshots keep.
+function packPart(k, c, LV) {
+  const out = {};
+  for (const [id, files] of [...levelOrder(partAlone(k, c))].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))) {
+    const L = LV[id];
+    if (!L || typeof L !== 'object' || Array.isArray(L)) continue;
+    const list = new Array(files.size).fill(0);
+    for (const [f, i] of files) if (Array.isArray(L[f])) list[i] = L[f];
+    if (list.some((v) => v)) out[id] = list;
+  }
+  return out;
+}
+function unpackPart(k, c, packed) {
+  const out = {};
+  for (const [id, files] of levelOrder(partAlone(k, c))) {
+    const L = packed && packed[id];
+    if (Array.isArray(L)) for (const [f, i] of files) if (Array.isArray(L[i])) (out[id] = out[id] || {})[f] = L[i];
+  }
+  return out;
+}
+// A page's week whole again, for loadSnapshots: its file's catalog with each station's records from its part where
+// that's in (parts: src -> {k, c, lv}), standing in empty where it isn't, and the levels of them all, by file name.
+// A week without parts (one written into the page, or a page built before them) is as it was.
+function assembleWeek(week, parts) {
+  const cat = Object.assign({}, week.catalog), refs = PART_KEYS.filter((k) => cat[k] && typeof cat[k].src === 'string');
+  if (!refs.length) return week;
+  const lv = {}, add = (d) => { for (const [id, fs] of Object.entries(d)) lv[id] = Object.assign(lv[id] || {}, fs); };
+  add(unpackPart('', coreOf(cat), week.levels));
+  for (const k of refs) {
+    const p = parts[cat[k].src];
+    if (!p) { if (SKELETON[k]) cat[k] = SKELETON[k]; else delete cat[k]; continue; }
+    if (!p.dict) Object.defineProperty(p, 'dict', { value: unpackPart(k, p.c, p.lv), enumerable: false });
+    cat[k] = p.c; add(p.dict);
+  }
+  return Object.assign({}, week, { catalog: cat, levels: lv });
+}
+// The parts a week names that aren't in yet.
+const partsMissing = (week, parts) => PART_KEYS.filter((k) => week.catalog && week.catalog[k] && typeof week.catalog[k].src === 'string' && !parts[week.catalog[k].src]).map((k) => week.catalog[k].src);
 const dropped = (cat) => { for (const k of Object.keys(cat)) if (cat[k] === null) delete cat[k]; return cat; };
 function loadSnapshots(raw) {
   let prev = {}, prevLv = {}, prevGap = 0, prevBrk = 0;
@@ -196,5 +246,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { FIRST, holTargets, feedEndsOf, jukeItems, levelOrder, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
+  module.exports = { PART_KEYS, SKELETON, packPart, unpackPart, assembleWeek, partsMissing, FIRST, holTargets, feedEndsOf, jukeItems, levelOrder, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
 }

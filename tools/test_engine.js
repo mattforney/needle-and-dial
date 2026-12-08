@@ -42,11 +42,14 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
 // The page's weeks (audit A3, 4 Dec): each a file beside the page (dist/weeks/), named by the first 16 hex digits of
 // its content's SHA-256, so a browser's copy of an older week is never taken for it; and holding the week the page
 // says it does. The page lists just each week's Monday and its file, this week's first and whole, in its head, where
-// a script asks for the files as the head is read (audit T4: no preload, which WebKit fetched twice).
+// a script asks for the files as the head is read (audit T4: no preload, which WebKit fetched twice). Since audit P5
+// (8 Dec 2026) each station's records are a file of their own beside it too (dist/parts/), named the same way, which
+// the week's file names and the page lists after the week's (parts): a week holds just what the stations share.
 {
   const list = JSON.parse(html.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]);
   const head = html.split('</head>')[0], early = head.indexOf('window.EARLY_WEEKS');
-  if (!Array.isArray(list) || !list.length || list.some((s) => !s || typeof s.from !== 'string' || !/^weeks\/[0-9a-f]{16}\.json$/.test(s.src || '') || Object.keys(s).length !== 2)) bad(`the page's weeks should be each one's Monday and its file: ${JSON.stringify(list).slice(0, 160)}`);
+  const named = (src, dir) => new RegExp(`^${dir}/[0-9a-f]{16}\\.json$`).test(src || '');
+  if (!Array.isArray(list) || !list.length || list.some((s) => !s || typeof s.from !== 'string' || !named(s.src, 'weeks') || !Array.isArray(s.parts) || !s.parts.every((p) => named(p, 'parts')) || Object.keys(s).length !== 3)) bad(`the page's weeks should be each one's Monday and its file: ${JSON.stringify(list).slice(0, 160)}`);
   else {
     list.forEach((s, i) => {
       const f = __dirname + '/../dist/' + s.src;
@@ -56,13 +59,24 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
       let w = null;
       try { w = JSON.parse(body); } catch (e) {}
       if (!w || w.from !== s.from || !w.catalog) bad(`${s.src} doesn't hold the week of ${s.from}`);
-      else if (!i && w.partial) bad(`${s.src}, the page's first week, is partial: there is no week before it on the page`);
+      else if (w.partial) bad(`${s.src} is partial: every week's file is whole, its stations' records in their parts`);
+      else {
+        const refs = api.PART_KEYS.filter((k) => w.catalog[k]).map((k) => w.catalog[k].src);
+        if (JSON.stringify(refs) !== JSON.stringify(s.parts)) bad(`the week of ${s.from}: the page lists the parts ${s.parts.join(', ')}; its file names ${refs.join(', ')}`);
+        for (const src of s.parts) {
+          const pf = __dirname + '/../dist/' + src;
+          if (!fs.existsSync(pf)) { bad(`${src} isn't beside the page`); continue; }
+          const pb = fs.readFileSync(pf), pd = JSON.parse(pb);
+          if (require('crypto').createHash('sha256').update(pb).digest('hex').slice(0, 16) !== src.slice(6, 22)) bad(`${src} isn't named by its content`);
+          if (!api.PART_KEYS.includes(pd.k) || w.catalog[pd.k].src !== src) bad(`${src} isn't the part its week names it for (${pd.k})`);
+        }
+      }
     });
     if (!head.includes('<script id="catalog"') || early < 0 || early < head.indexOf('<script id="catalog"')) bad("the page's list of weeks and the script that asks for them aren't in its head, the list first");
     // Spacing across the week boundary (src/engine.js spacingBefore, tools/tails.js): the page's first week carries, by
     // Monday, what each program station started late in the week before each week it may build, as the committed
     // snapshots give it, so its schedules for those weeks are the snapshots' own, the same programs at the same times.
-    const dir = __dirname + '/../snapshots', weeks = list.map((s) => JSON.parse(fs.readFileSync(__dirname + '/../dist/' + s.src, 'utf8')));
+    const dir = __dirname + '/../snapshots', weeks = require('./page_weeks.js').pageWeeks(__dirname + '/../dist/index.html', api).weeks;
     const repo = loadSnapshots(fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))));
     const mine = loadSnapshots(weeks), on = Object.keys(mine.before).map(Number), want = on.length ? spacingBefore(repo, Math.max(...on)) : {};
     if (on.length !== 2 && on.length !== 3) bad(`the page's first week should carry the spacing's record for this week and the next two, from spacing's first: ${on.join(', ') || 'none'}`);

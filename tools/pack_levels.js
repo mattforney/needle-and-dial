@@ -4,8 +4,9 @@
 // none of whose files has levels, or that the catalog doesn't name, is left out.
 //
 //   echo '[{"catalog": {...}, "levels": {...}}, ...]' | node tools/pack_levels.js   -> [{item: [...], ...}, ...]
+//   echo '{"split": [{"catalog": {...}, "levels": {...}}, ...]}' | node tools/pack_levels.js   -> [{core, parts}, ...]
 const fs = require('fs');
-const { parseCatalog, levelOrder } = require('../src/engine.js');
+const { parseCatalog, levelOrder, packPart, PART_KEYS } = require('../src/engine.js');
 
 function pack(catalog, levels) {
   const out = {};
@@ -19,8 +20,17 @@ function pack(catalog, levels) {
   return out;
 }
 
-module.exports = { pack };
+// A week split for the page (tools/build.py parts_out; audit P5, 8 Dec 2026): the catalog's shared lists with their
+// levels packed against them, and each station's part (src/engine.js PART_KEYS) with its levels packed against it
+// read alone (packPart), the same reading the page unpacks with.
+function split(catalog, levels) {
+  const core = Object.fromEntries(Object.entries(catalog).filter(([k]) => !PART_KEYS.includes(k)));
+  return { core: { catalog: core, levels: packPart('', core, levels) }, parts: PART_KEYS.filter((k) => catalog[k]).map((k) => ({ k, c: catalog[k], lv: packPart(k, catalog[k], levels) })) };
+}
+
+module.exports = { pack, split };
 
 if (require.main === module) {
-  process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(0, 'utf8')).map((w) => pack(w.catalog, w.levels || {}))));
+  const q = JSON.parse(fs.readFileSync(0, 'utf8'));
+  process.stdout.write(JSON.stringify(q.split ? q.split.map((w) => split(w.catalog, w.levels || {})) : q.map((w) => pack(w.catalog, w.levels || {}))));
 }

@@ -274,7 +274,31 @@ def weeks_out(slim):
         name = f"weeks/{hashlib.sha256(body.encode()).hexdigest()[:16]}.json"
         (ROOT / 'dist' / 'weeks').mkdir(parents=True, exist_ok=True)
         (ROOT / 'dist' / name).write_text(body, encoding='utf-8')
-        out.append({'from': s['from'], 'src': name})
+        out.append(dict({'from': s['from'], 'src': name}, **({'parts': s['parts']} if s.get('parts') else {})))
+    return out
+
+
+# Each station's records go in a file of their own beside the page too, dist/parts/, named by its content (audit P5,
+# 8 Dec 2026, Matt's call): the week's file keeps what the stations share (the promo windows, the ads, Christmas and New
+# Year's, the Jukebox's stub) and names each station's part, so the page plays a station once its own file is in, not
+# after the whole week. A part unchanged from the week before is the same file, fetched once. Each part's levels are
+# packed against the part read alone, and the week's own against its shared lists (tools/pack_levels.js split,
+# src/engine.js packPart), the reading the page unpacks with. Every week's file is whole: no week rests on the one
+# before it, as a later week did when it carried only what changed.
+def parts_out(weeks):
+    r = subprocess.run(['node', str(ROOT / 'tools' / 'pack_levels.js')], input=json.dumps({'split': [{'catalog': s['catalog'], 'levels': s.get('levels') or {}} for s in weeks]}),
+                       capture_output=True, text=True, encoding='utf-8', check=True)
+    out = []
+    for s, sp in zip(weeks, json.loads(r.stdout), strict=True):
+        cat, names = dict(sp['core']['catalog']), []
+        for part in sp['parts']:
+            body = json.dumps(part, ensure_ascii=False, separators=(',', ':'))
+            name = f"parts/{hashlib.sha256(body.encode()).hexdigest()[:16]}.json"
+            (ROOT / 'dist' / 'parts').mkdir(parents=True, exist_ok=True)
+            (ROOT / 'dist' / name).write_text(body, encoding='utf-8')
+            cat[part['k']] = {'src': name}
+            names.append(name)
+        out.append(dict({k: v for k, v in s.items() if k not in ('catalog', 'levels', 'partial')}, catalog=cat, levels=sp['core']['levels'], parts=names))
     return out
 
 
@@ -288,9 +312,12 @@ def changed_catalog(a, b):
 def inline_for(weeks, files=False):
     """The page's weeks: this week's whole, the later ones as what changed from the week before; written in, or with
     files, each in a file of its own beside the page (weeks_out)."""
-    weeks = packed(named_only(crates_out(airing_only(weeks))))
+    weeks = named_only(crates_out(airing_only(weeks)))
+    if files:  # beside the page: each week whole, each station's records a part of their own (parts_out)
+        return weeks_out(parts_out(weeks))
+    weeks = packed(weeks)
     slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': changed_catalog(a, b)}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in pairwise(weeks)]
-    return weeks_out(slim) if files else slim
+    return slim
 
 
 BUILD = build_id()
