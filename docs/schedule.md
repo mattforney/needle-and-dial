@@ -220,6 +220,11 @@ every one.
   are the Christmas programming's (Matt's calls of 6 Dec, `POEMS_CHRISTMAS`): on Christmas Eve from noon and Christmas
   Day they fill Story Hour's minutes with the programming's other poems. Spenser's "Easter" is kept for Easter
   programming in 2027, if there is some (`POEMS_LATER`), as the Gramophone's Easter Fantasia is.
+- The children's hour, 6 to 7 PM Eastern on the nights of children's stories, plays only children's poems between its
+  stories (Matt's call of 7 Dec): 163, his picks of 8 Dec from the survey's collections (`CHILDREN_POEMS` in
+  `research/library/build.py`, the catalog's `pk`), poems from their poets' books for children and some whose style or
+  subject fits them. The 119 the pool's collections didn't have came from the rest, every reading of each, the
+  cleanest kept by the measuring. They play in the rest of Story Hour's hours too, as the other poems do.
 
 ## Stations with clocks of their own
 
