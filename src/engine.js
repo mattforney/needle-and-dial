@@ -1051,13 +1051,35 @@ function excludeFiles(P, ex) {
 // talk (seconds into the file), where a break can go.
 // The schedule uses the trimmed length, rounded up to a whole second; the player starts each file at
 // its skip point and applies the gain. A file with no entry plays whole, as before.
-function applyLevels(P, LV) {
-  if (!LV) return P;
+// Each recording in a parsed catalog, once, in the order applyLevels meets it: f(recording).
+function eachRecording(P, f) {
   const vis = new Set();
   const walk = (o) => {
     if (!o || typeof o !== 'object' || vis.has(o)) return; vis.add(o);
     if (Array.isArray(o)) return o.forEach(walk);
-    if (typeof o.id === 'string' && typeof o.f === 'string') { const v = LV[o.id] && LV[o.id][o.f]; if (v && v[2] > v[1]) Object.assign(o, { gain: v[0], gain0: v.length > 3 ? v[3] : v[0], skip: v[1], out: v[2], d: Math.max(1, Math.ceil(v[2] - v[1])) }, Array.isArray(v[4]) ? { pz: v[4] } : {}, Array.isArray(v[5]) ? { gaps: v[5] } : {}); return; }
+    if (typeof o.id === 'string' && typeof o.f === 'string') return f(o);
+    for (const k of ['eps', 'items']) if (o[k]) walk(o[k]);
+  };
+  for (const k of Object.keys(P)) walk(P[k]);
+}
+// A page's week sends each item's levels as a list, not keyed by file name (tools/pack_levels.js; audit P5, 8 Dec
+// 2026): the names are in the catalog already, and were most of the levels' bytes. The order is the item's files in
+// the week's catalog, each once, sorted: id -> Map(file -> place in the list), from the catalog as parsed, before
+// anything is held out or added.
+function levelOrder(P) {
+  const files = new Map(), out = new Map();
+  eachRecording(P, (o) => { let s = files.get(o.id); if (!s) files.set(o.id, (s = new Set())); s.add(o.f); });
+  for (const [id, s] of files) out.set(id, new Map([...s].sort().map((f, i) => [f, i])));
+  return out;
+}
+function applyLevels(P, LV) {
+  if (!LV) return P;
+  const vis = new Set(), order = Object.values(LV).some(Array.isArray) ? levelOrder(P) : null;
+  const at = (id, f) => { const L = LV[id]; return !L ? null : Array.isArray(L) ? L[order.get(id) ? order.get(id).get(f) : -1] : L[f]; };
+  const walk = (o) => {
+    if (!o || typeof o !== 'object' || vis.has(o)) return; vis.add(o);
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (typeof o.id === 'string' && typeof o.f === 'string') { const v = at(o.id, o.f); if (v && v[2] > v[1]) Object.assign(o, { gain: v[0], gain0: v.length > 3 ? v[3] : v[0], skip: v[1], out: v[2], d: Math.max(1, Math.ceil(v[2] - v[1])) }, Array.isArray(v[4]) ? { pz: v[4] } : {}, Array.isArray(v[5]) ? { gaps: v[5] } : {}); return; }
     for (const k of ['eps', 'items']) if (o[k]) walk(o[k]);
   };
   for (const k of Object.keys(P)) walk(P[k]);
@@ -1181,9 +1203,11 @@ function fillerFor(S, P, secs, seed, skip) {
 }
 // P is one parsed catalog, or a function from week number to the catalog that week uses.
 // opt.soft: buildStation's, for every week (the page's ?softid=1 or 0); opt.before: spacingBefore's, by week.
+// opt.wants(week): true when the page has that week, or one before it, still to fetch (audit P5, 8 Dec 2026), which
+// it asks for then: the schedule built for the week meanwhile, from the catalog before it, isn't kept.
 function makeScheduler(P, opt = {}) {
   const cache = new Map(), Pfor = typeof P === 'function' ? P : () => P;
-  const forWeek = (S, week) => { const k = S.key + ':' + week; let s = cache.get(k); if (!s) { s = buildStation(S, week, Pfor(week), opt.soft, opt.before && opt.before[week] && opt.before[week][S.key]); cache.set(k, s); if (cache.size > 40) cache.delete(cache.keys().next().value); } return s; };
+  const forWeek = (S, week) => { const k = S.key + ':' + week; let s = cache.get(k); if (!s) { s = buildStation(S, week, Pfor(week), opt.soft, opt.before && opt.before[week] && opt.before[week][S.key]); if (!(opt.wants && opt.wants(week))) { cache.set(k, s); if (cache.size > 40) cache.delete(cache.keys().next().value); } } return s; };
   const at = (S, now) => { const week = weekAt(now), base = weekStart(week), off = now - base; const segs = forWeek(S, week); let lo = 0, hi = segs.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (segs[mid].s <= off) lo = mid; else hi = mid - 1; } return { segs, i: lo, seg: segs[lo], off: off - segs[lo].s, week, base, start: base + segs[lo].s }; };
   const isStart = (S, g) => S.type === 'music' ? (g.k === 'music') : (g.k === 'prog' && !g.pi);
   const upcoming = (S, now, n) => { const out = []; const c = at(S, now); let segs = c.segs, i = c.i + 1, base = c.base, week = c.week, guard = 0; while (out.length < n && guard++ < 60000) { if (i >= segs.length) { week++; base = weekStart(week); segs = forWeek(S, week); i = 0; } const g = segs[i]; if (isStart(S, g)) out.push({ at: base + g.s, seg: g }); i++; } return out; };
@@ -1207,5 +1231,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { holTargets, feedEndsOf, jukeItems, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
+  module.exports = { holTargets, feedEndsOf, jukeItems, levelOrder, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
 }

@@ -28,11 +28,14 @@ __HEAD__
 // The page's weeks (audit A3): on the site each is a file beside the page, asked for here, as the head is read, so it
 // comes alongside the page; the page's own script, at the end, takes over these first requests. A <link rel=preload>
 // did as much in Chrome and Firefox, but WebKit, Safari's engine, asked for each file twice (found running the checks
-// there, audit T4).
+// there, audit T4). Only the weeks the radio starts with: the first, and a later one once its Monday (00:00 Eastern,
+// near enough) is under six hours off. A later week waits until the clock or the Radio Log needs it (audit P5, 8 Dec
+// 2026): from Saturday's publish, next week's file was a third of a visit's bytes, for listings few looked at.
 window.EARLY_WEEKS = { asked: {} };
 try {
   window.EARLY_WEEKS.list = JSON.parse(document.getElementById('catalog').textContent);
-  for (const w of window.EARLY_WEEKS.list) if (w && typeof w.src === 'string' && !window.EARLY_WEEKS.asked[w.src]) {
+  const soon = Date.now() + 6 * 3600e3;
+  for (const [i, w] of window.EARLY_WEEKS.list.entries()) if (w && typeof w.src === 'string' && !window.EARLY_WEEKS.asked[w.src] && (!i || Date.parse(w.from + 'T05:00:00Z') <= soon)) {
     const r = fetch(w.src);
     r.catch(() => {}); // a failure is the page's script's to report, when it takes the request over
     window.EARLY_WEEKS.asked[w.src] = r;
@@ -427,6 +430,10 @@ const PREVIEW = __PREVIEW__; // the preview build's note (tools/build.py --previ
 const UPDATE = { build: '' }; // a newer build seen by checkBuild, that loads when the radio is turned off
 const DEBUG_PAGE = __DEBUG__; // dist/index-debug.html (tools/build.py --debug): the log on unless the address says ?debug=0
 const DBG = { on: QS.get('debug') === '1' || (DEBUG_PAGE && QS.get('debug') !== '0'), lines: [], hb: 0, paint: 0 };
+// ?debug=1&days=n plays the schedule n days on, and &at=2026-12-24T21:20-05:00 from that moment instead, within 60
+// days either way (CLOCK.shift, below): read here, as the page's weeks load by the clock too (loadWeeks).
+const TEST_SHIFT = !DBG.on ? 0 : QS.get('at') && Math.abs(Date.parse(QS.get('at')) - Date.now()) <= 60 * 86400000 ? Date.parse(QS.get('at')) - Date.now()
+  : QS.get('days') ? Math.max(-60, Math.min(60, +QS.get('days') || 0)) * 86400000 : 0; // far enough to hear Christmas from a preview built weeks before
 // The log kept from before a reload: its lines, if it's a list of them (audit S6); otherwise it starts again.
 if (DBG.on) { try { const v = JSON.parse(localStorage.getItem('needle-dial.debug') || '[]'); if (Array.isArray(v)) DBG.lines = v.filter((x) => typeof x === 'string').slice(-3000); } catch (e) {} }
 function dlog(msg) {
@@ -480,11 +487,18 @@ function paintDbg() { DBG.paint = 0; const pre = $('#dbgLog'); if (!DBG.on || !p
 // seconds on, then every five minutes, and at once when the page comes back into view or back online, as the
 // Jukebox's records are, with a line at the top saying the radio is waiting for it. A file that isn't there at all
 // is one a newer build replaced, and this page a browser's copy from before it: with a newer build out (version.json,
-// audit A2), the page loads that, once.
+// audit A2), the page loads that, once. The radio starts with every week to the one on the air, and the next once its
+// Monday is under WEEK_LEAD off; a later week waits in LATER until the clock or the Radio Log needs it (fetchLater,
+// audit P5, 8 Dec 2026), each later week being what changed from the week before.
+const LATER = [], WEEK_LEAD = 6 * 3600;
 const WEEKS = await loadWeeks(window.EARLY_WEEKS.list || JSON.parse(document.getElementById('catalog').textContent));
 async function loadWeeks(list) {
   const t0 = performance.now();
   if (!Array.isArray(list) || !list.some((s) => s.src)) return list;
+  const at = (Date.now() + TEST_SHIFT) / 1000;
+  let n = list.length;
+  while (n > 1 && list[n - 1].src && weekStart(weekOf(list[n - 1].from)) - WEEK_LEAD > at) n--;
+  LATER.push(...list.slice(n)); list = list.slice(0, n);
   const box = $('#wait'), show = (m) => { $('#waitNote').textContent = m; box.hidden = false; };
   if (location.protocol === 'file:') { show('Opened as a file, the page can’t fetch its schedule from beside it. Serve the folder instead (python3 -m http.server -d dist) and open the page from there.'); return new Promise(() => {}); }
   const slow = setTimeout(() => show('This week’s schedule is still on its way. The radio is ready the moment it arrives.'), 4000);
@@ -532,7 +546,7 @@ const SNAPS = loadSnapshots(WEEKS);
 // ?softid=1 or 0: every week with the soft legal ID (src/engine.js softWeek) or without it, to hear it before its week
 // comes, or the old way after. This listener's schedule for its stations then differs from everyone else's.
 const SOFTID = QS.get('softid') === '1' ? true : QS.get('softid') === '0' ? false : null;
-const SCH = schedulerFor(SNAPS, { soft: SOFTID });
+const SCH = schedulerFor(SNAPS, { soft: SOFTID, wants: (w) => { if (!LATER.length || weekOf(LATER[0].from) > w) return false; fetchLater(); return true; } });
 if (SOFTID != null) dlog(`the soft legal ID ${SOFTID ? 'on' : 'off'} in every week (?softid=${SOFTID ? 1 : 0})`);
 // A new station whose catalog this week's snapshot doesn't carry yet (Mission Control or the Jukebox, before its
 // first week) isn't on the air: it stays off the dial until a week that has it. The Jukebox's records come in a
@@ -585,6 +599,44 @@ async function loadCrate(s) {
   }
 }
 function loadCrates() { for (const s of SNAPS) if (s.juke && !s.juke.done) loadCrate(s).then((ok) => { if (ok) stationsBack(); }); }
+// A later week (LATER), asked for once the clock or the Radio Log needs it (the scheduler's wants, and every 15 s from
+// WEEK_LEAD before its Monday): quietly, as the Jukebox's records are, and again 2, 10 and 60 seconds on, then every
+// five minutes. Until it's in, a schedule for it is drafted from the week before's catalog and not kept. In, it
+// joins the weeks the scheduler has, every station's schedules are built again, and what shows is drawn again. A
+// file that isn't there at all is one a newer build replaced: the page lets that week and any after it go, plays
+// on from the weeks it has, and asks whether a newer build is out (checkBuild), which it loads when it can.
+let LATER_BUSY = null;
+function fetchLater() {
+  if (LATER_BUSY || !LATER.length) return;
+  const s = LATER[0];
+  LATER_BUSY = (async () => {
+    for (let k = 0; ; k++) {
+      try {
+        const r = await (!k && window.EARLY_WEEKS.asked[s.src] ? window.EARLY_WEEKS.asked[s.src] : fetch(s.src));
+        if (r.status === 404) { dlog(`the week of ${s.from}: its file is gone, a newer build's replaced it; playing on from the weeks in`); LATER.length = 0; checkBuild(); return; }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const w = await r.json();
+        if (!w || w.from !== s.from || !w.catalog) throw new Error('not that week’s schedule');
+        addWeek(w);
+        dlog(`the week of ${s.from}: in${k ? ` on try ${k + 1}` : ''}, asked for as the clock or the Radio Log needed it`);
+        return;
+      } catch (e) {
+        if (k < 4) dlog(`the week of ${s.from} didn't load: ${e.message || e}; trying again in ${k < CRATE_WAITS.length ? CRATE_WAITS[k] : CRATE_EVERY} s`);
+        await crateNap(k < CRATE_WAITS.length ? CRATE_WAITS[k] : CRATE_EVERY);
+      }
+    }
+  })().catch((e) => dlog(`the week of ${s.from}: ${e.message || e}`)).finally(() => { LATER_BUSY = null; });
+}
+function addWeek(w) {
+  WEEKS.push(w);
+  const s = loadSnapshots(WEEKS).find((x) => x.from === w.from);
+  SNAPS.push(s); SNAPS.sort((a, b) => a.week - b.week);
+  LATER.shift();
+  for (const S of STATIONS_ALL) SCH.forget(S);
+  if (s.juke) loadCrate(s).then((ok) => { if (ok) stationsBack(); });
+  if (LATE.size) stationsBack();
+  renderLog(); renderRadioLog(); render();
+}
 // A station waiting (LATE) comes on the dial, in its place, once this week has it: its records in (the Jukebox's),
 // or a new week begun that carries it.
 function stationsBack() {
@@ -708,10 +760,8 @@ const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform 
 const ROUTE = QS.get('audio') === 'direct' ? false : QS.get('audio') === 'webaudio' ? true : !IOS;
 const A = { ctx: null, el: null, keep: null, g: null, src: '', kind: '', t0: 0, len: 0, loop: false, fade: 1, skip: 0, lead: 0, cont: false, over: false, pre: null, fadedOut: false, it: null, lvl: 1, held: false, blocked: false, swapAt: 0, nudgeAt: 0, aim: 0, seekAt: 0, waitAt: 0, progAt: 0, stalls: {}, retryAt: 0, retryKey: '', retries: {} };
 
-// With the debug log on (at the top), ?debug=1&days=n plays the schedule n days on:
-if (DBG.on && QS.get('days')) CLOCK.shift = Math.max(-60, Math.min(60, +QS.get('days') || 0)) * 86400000; // far enough to hear Christmas from a preview built weeks before
-// ?debug=1&at=2026-12-24T21:20-05:00 plays the schedule from that moment instead, within 60 days either way.
-if (DBG.on && QS.get('at') && Math.abs(Date.parse(QS.get('at')) - Date.now()) <= 60 * 86400000) CLOCK.shift = Date.parse(QS.get('at')) - Date.now();
+// With the debug log on (at the top), ?debug=1&days=n or &at=… plays the schedule from another moment (TEST_SHIFT).
+CLOCK.shift = TEST_SHIFT;
 
 /* Station sounds: synthesized once per station into WAV files the carrier plays like any other. */
 const SR = 16000;
@@ -1887,7 +1937,8 @@ takeSharedBank();
 setBand(R.band, true);
 setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
 renderRadioLog();
-setInterval(render, 500); setInterval(() => { renderLog(); if (LATE.size) stationsBack(); }, 15000); setInterval(updateRadioLog, 30000);
+setInterval(render, 500); setInterval(updateRadioLog, 30000);
+setInterval(() => { if (LATER.length && weekStart(weekOf(LATER[0].from)) - WEEK_LEAD <= nowS()) fetchLater(); renderLog(); if (LATE.size) stationsBack(); }, 15000);
 if (SNAPS.some((s) => s.juke)) loadCrates();
 if (DBG.on) {
   $('#dbg').hidden = false; document.body.classList.add('has-dbg');
@@ -2053,7 +2104,7 @@ function runSelftest() {
   }).catch((err) => { $('#stRun').textContent = 'The self-test could not run in this browser: ' + (err && err.message || err); });
 }
 if (QS.get('selftest') === '1') runSelftest();
-window.SKY = { R, STATIONS, SCH, A, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, SOFT, SOFT_DIP, dipNow, log: () => DBG.lines.join('\n'), clock: CLOCK, snapshots: SNAPS.map(s => s.from), get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
+window.SKY = { R, STATIONS, SCH, A, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, SOFT, SOFT_DIP, dipNow, log: () => DBG.lines.join('\n'), clock: CLOCK, get snapshots() { return SNAPS.map((s) => s.from); }, get later() { return LATER.map((s) => s.from); }, get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
 })();
 </script>
 </body>
