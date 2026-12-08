@@ -174,9 +174,10 @@ def jukebox_crate(lib, k):
     first issued the year after it was recorded (late in 1925, say, for 1926) is in the US public domain from
     the 1 January 101 years after it was issued. Its Christmas sides are kept for Christmas (Matt's call, 6 Dec 2026),
     and none plays in its year's ordinary weeks: those its title marks (jukebox_christmas), which catalog/holiday.json
-    plays on Christmas Eve and Christmas Day, and those the Christmas programming plays on another station, the carols
-    whose titles don't say Christmas ("Silent night", "Adeste fideles", "The first Nowell": 26 of the 65 the Gramophone
-    plays at Christmas; audit A12, 8 Dec 2026)."""
+    plays on Christmas Eve and Christmas Day, and every other item that file holds: the carols whose titles don't say
+    Christmas ("Silent night", "Adeste fideles", "The first Nowell"; audit A12, 8 Dec 2026), which the Gramophone played
+    at Christmas until Matt's call of 8 Dec gave the Jukebox's sides back to the Jukebox and which wait in its kept list
+    (research/christmas/details.py jukebox_sides_out)."""
     k0 = date_week(lib['start'])
     if k < k0:
         return {'k': 'jukebox', 'y': '', 'e': []}
