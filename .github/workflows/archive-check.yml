@@ -100,7 +100,7 @@ jobs:
     timeout-minutes: 90
     outputs:
       checked: ${{ steps.check.outcome }}
-      drafted: ${{ steps.snap.outcome }}
+      drafted: ${{ steps.snap.outcome != 'success' && steps.snap.outcome || steps.rehearse.outcome }}
       problems: ${{ steps.check.outputs.problems }}
       hash: ${{ steps.check.outputs.hash }}
       title: ${{ steps.check.outputs.title }}
@@ -146,6 +146,12 @@ jobs:
         if: always() && steps.check.outcome == 'success' && !inputs.items
         continue-on-error: true
         run: python3 tools/rights.py
+      # The drafted week, built and checked before anything is committed (audit T9, 8 Dec 2026): a draft that fails the
+      # schedule checks would turn main red and keep the site on this week. It isn't saved; the run fails, and says why.
+      - name: Check the drafted week
+        id: rehearse
+        if: always() && steps.snap.outcome == 'success'
+        run: python3 tools/test_next_week.py --in-place
       - name: Hand the results to the job that saves them
         if: always() && steps.check.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

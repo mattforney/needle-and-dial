@@ -37,6 +37,28 @@ def now():
     return datetime.datetime.fromisoformat(env.replace('Z', '+00:00')) if env else datetime.datetime.now(datetime.timezone.utc)
 
 
+def fields_of(o, out):
+    """Every field of every string in o (a catalog), each line split at its bars, into the set out."""
+    if isinstance(o, str):
+        out.update(o.split('|'))
+    elif isinstance(o, dict):
+        for v in o.values():
+            fields_of(v, out)
+    elif isinstance(o, list):
+        for v in o:
+            fields_of(v, out)
+    return out
+
+
+def crate_levels(levels, crate, catalog):
+    """A week's levels split for the page, its Jukebox records going to a file of their own (tools/build.py
+    crates_out): the crate's (those of the items in crate) and the week's (the rest, and those of a crate item another
+    station's catalog names too, a Christmas record the Gramophone plays at Christmas, say: audit A9, 8 Dec 2026)."""
+    others = fields_of({k: v for k, v in catalog.items() if k != 'jukebox'}, set())
+    return ({i: levels[i] for i in sorted(crate) if i in levels},
+            {i: v for i, v in levels.items() if i not in crate or i in others})
+
+
 def head_catalog(week=None, left_off=True):
     """The catalog as it stands in catalog/, one entry per station file. The Jukebox's library is far too big
     for a page, and it plays a year a week, so it stands as the records of schedule week `week` (by default next
@@ -90,6 +112,14 @@ def head_catalog(week=None, left_off=True):
         out['holiday'] = countdown_only(out['holiday'])  # a week before the holiday's days: its countdown serials alone
     if 'holiday' in out and 'gramophone' in out['holiday']:
         out['holiday'] = dict(out['holiday'], gramophone=gramophone_crate(out['holiday']['gramophone'], k))
+    if 'nocturne' in out and (out.get('holiday', {}).get('nocturne') or {}).get('w'):
+        # Nocturne's Christmas works play all year too (Matt's call of 5 Dec 2026), but in a week whose Christmas
+        # schedule plays them they stay out of its regular list, which would bring one back within hours (audit A10,
+        # 8 Dec 2026)
+        def work(w, i):
+            return w.get('i', i), tuple(t.split('|')[0] for t in w['t'])
+        xmas = {work(w, None) for w in out['holiday']['nocturne']['w']}
+        out['nocturne'] = dict(out['nocturne'], w=[w for w in out['nocturne']['w'] if work(w, out['nocturne']['i']) not in xmas])
     if 'numbers' in out:
         lib = out['numbers']
         out['numbers'] = numbers_crate(lib, k)

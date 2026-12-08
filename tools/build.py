@@ -36,7 +36,7 @@ import subprocess
 import sys
 
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, TABLE, catalog_levels, date_week, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, TABLE, catalog_levels, crate_levels, date_week, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index, week_start, with_policy
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -203,19 +203,6 @@ def airing_only(weeks):
 # 7,384. A file stays where its name is one of the catalog's fields (a line's, split at its bars) anywhere in the week:
 # one an item doesn't play that week but another names keeps a few bytes more, never fewer than the engine needs. The
 # snapshots keep them all. After crates_out, which takes the Jukebox's records and their levels into a file of their own.
-def fields_of(o, out):
-    """Every field of every string in o (a catalog), each line split at its bars, into the set out."""
-    if isinstance(o, str):
-        out.update(o.split('|'))
-    elif isinstance(o, dict):
-        for v in o.values():
-            fields_of(v, out)
-    elif isinstance(o, list):
-        for v in o:
-            fields_of(v, out)
-    return out
-
-
 def named_only(weeks):
     out = []
     for s in weeks:
@@ -244,13 +231,13 @@ def crates_out(weeks):
         if not jb or not jb.get('e'):
             out.append(s)
             continue
-        ids, lv = {e.split('|')[0] for e in jb['e']}, s.get('levels') or {}
-        body = json.dumps({'y': jb['y'], 'e': jb['e'], 'levels': {i: lv[i] for i in sorted(ids) if i in lv}}, ensure_ascii=False, separators=(',', ':'))
+        crate, kept = crate_levels(s.get('levels') or {}, {e.split('|')[0] for e in jb['e']}, s['catalog'])
+        body = json.dumps({'y': jb['y'], 'e': jb['e'], 'levels': crate}, ensure_ascii=False, separators=(',', ':'))
         name = f"jukebox/{hashlib.sha256(body.encode()).hexdigest()[:16]}.json"
         (ROOT / 'dist' / 'jukebox').mkdir(parents=True, exist_ok=True)
         (ROOT / 'dist' / name).write_text(body, encoding='utf-8')
         stub = {'k': 'jukebox', 'y': jb['y'], 'n': len(jb['e']), 'src': name}
-        out.append(dict(s, catalog=dict(s['catalog'], jukebox=stub), levels={i: v for i, v in lv.items() if i not in ids}))
+        out.append(dict(s, catalog=dict(s['catalog'], jukebox=stub), levels=kept))
     return out
 
 
