@@ -570,6 +570,15 @@ def story_nights(lib, k, past=None):
 NEAR = 2  # weeks either side of a writer's author hour in which the rest of the day plays none of their stories
 
 
+def sacred_hours(k):
+    """The Gramophone's Sunday-morning hour of sacred records in week k (schedule.blocks.sacred, Matt's call of 6 Dec
+    2026): [(start, end)], seconds into the week, Eastern time; none before the first block week."""
+    S = CFG.get('sacred')
+    if not S or not on(k):
+        return []
+    return [_span(k, d, S['from'], S['to']) for d in range(7) if DAYS[d] in S.get('days', DAYS)]
+
+
 def story_lib(lib, k, sn):
     """Story Hour's library for week k's crate, the rest of the day's: without the stories the genre hours play (any
     story of a genre that fits its windows), the author hour's (sn: story_nights' for the week), or any story of the

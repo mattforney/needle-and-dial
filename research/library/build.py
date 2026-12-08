@@ -401,11 +401,32 @@ def countdown():
     return out
 
 
+def christmas_poems(picks, readings_added):
+    """The year's poems kept for Christmas (POEMS_CHRISTMAS, Matt's calls of 6 Dec), as the Christmas programming's
+    poems: each collection's an entry, each poem's line with its title and poet as the year's pool would give them
+    (POEM_TITLES, POETS); one the programming reads already, by its title, left out."""
+    from readings import title_key  # noqa: E402  (research/christmas)
+    cols = load('poems')['collections']
+    sung = {title_key(e.split('|')[2]) for x in picks['storytime'] + readings_added for e in x['poems']}
+    by = defaultdict(list)
+    for i, f in sorted(POEMS_CHRISTMAS):
+        c = cols[i]
+        titles = story_titles([x[2] for x in c['poems']])
+        n = next(k for k, x in enumerate(c['poems']) if x[0] == f)
+        t = POEM_TITLES.get(titles[n], titles[n])
+        if title_key(t) not in sung:
+            sung.add(title_key(t))
+            by[i].append(f'{f}|{round(c["poems"][n][1])}|{t}|{poet(c["poems"][n][3])}')
+    return [{'i': i, 'n': cols[i]['title'], 'a': 'Various', 'stories': [], 'poems': by[i]} for i in sorted(by)]
+
+
 def christmas(screen):
     picks = read('research', 'christmas', 'picks.json')
+    readings_added = christmas_readings(screen, picks)
     added = {'note': ("Matt's picks of 5 Dec added to the Christmas programming, from the library survey "
-                      '(research/library/build.py christmas); details.py puts them after picks.json\'s.'),
-             'otr': christmas_episodes(screen, picks), 'storytime': christmas_readings(screen, picks), 'countdown': countdown()}
+                      '(research/library/build.py christmas); details.py puts them after picks.json\'s. With them, the '
+                      "year's poems kept for Christmas (Matt's calls of 6 Dec)."),
+             'otr': christmas_episodes(screen, picks), 'storytime': readings_added + christmas_poems(picks, readings_added), 'countdown': countdown()}
     write(added, 'research', 'christmas', 'added.json')
     H = programs(read('catalog', 'holiday.json'), picks, added)
     order = ['from', 'to', 'note', *STATIONS, 'storytime', 'gramophone', 'tapers', 'jukebox', 'nocturne']
@@ -432,6 +453,16 @@ GRAMOPHONE_CLEARED.update({i: HEARD_CLEARED for i in (
     '78_it-aint-gonna-rain-no-mo_al-bernard-frank-ferera-wendell-hall-and-fred-forster_gbia0022440a',
     '78_down-ole-virginia_honey-duke-grant_gbia0160312b')})
 HEARD_HELD = "Matt listened, 6 Dec: held for offensive language"
+# The sacred survey's records held for him to hear (6 Dec), as he called them on 7 Dec after listening: two cleared for
+# the Sunday-morning hour; one for the year-round rotation instead, a song about going home that calls home heaven, not a
+# sacred song (GRAMOPHONE_ROTATION); and Sahi al-Jufun held, a love poem.
+GRAMOPHONE_CLEARED.update({i: "Matt listened, 7 Dec: nothing offensive" for i in (
+    '78_exhortation_creighton-thompson-lieut-jim-europes-singing-serenaders-will-m-cook_gbia0298579b',
+    '78_oh-lawdy_reed-miller-strickland_gbia0079686b')})
+GRAMOPHONE_ROTATION = {'78_all-aboard-for-heaven_ernest-hare-rose-meyer_gbia0164664a':
+                       "Matt listened, 7 Dec: not offensive, and fine for the rotation; not a sacred song, so not the Sunday-morning hour"}
+GRAMOPHONE_CLEARED.update(GRAMOPHONE_ROTATION)
+LOVE_POEM = "Matt listened, 7 Dec: a love poem, not a sacred record (the Archive tags it a hymn); held"
 # A performer the file names wrongly: its first name after the title is the composer's.
 GRAMOPHONE_PERFORMER = {'78_go-long-mule_creamer-king-harry-raymond_gbia0000224b': 'Harry Raymond'}
 MATT_HELD = "Matt's call, 5 Dec: held for an offensive title, offensive lyrics or both"
@@ -464,8 +495,11 @@ GRAMOPHONE_HOLDS = {
     '78_fourth-of-july-in-jim-town_miller-and-lyles-miller-lyles_gbia0303929a': HEARD_HELD,
     '78_dixieland-memories-no-2_the-orpheus-male-chorus_gbia0023268': HEARD_HELD,
     '78_william-tell-overture---part-1_soderos-band-g.-rossini_gbia0011522': "A second copy of Sodero's Band's William Tell Overture, which is in",
+    '78_sahil-guefoun-i_cheikh-youssef-el-menialawi-caire_gbia0299355a': LOVE_POEM,
+    '78_sahil-guefoun-ii_cheikh-youssef-el-menialawi-caire_gbia0299355b': LOVE_POEM,
 }
-SACRED = "Sacred: kept off the year-round catalog (Matt's principle: hymns play in season), for Christmas or the Sunday-morning sacred block on the roadmap"
+SACRED = ("Sacred: plays only in the Gramophone's Sunday-morning sacred hour (catalog/gramophone.json's s, Matt's call of 6 Dec), "
+          "not the year-round catalog (Matt's principle: hymns play in season)")
 GRAMOPHONE_RESERVED = {i: SACRED for i in (
     '78_safe-in-the-arms-of-jesus_paul-hardy-crosby-doane_gbia0436974b',
     '78_beautiful-isle-of-somewhere_evan-williams-mrs.-jossie-b.-pounds-j.-s.-fearis_gbia0006036a',
@@ -495,15 +529,16 @@ GRAMOPHONE_RESERVED = {i: SACRED for i in (
     '78_jesus-my-lord-my-god-my-all_john-mccormack_gbia0058637b',
     '78_hallelujah-chorus_oratorio-chorus-handel_gbia0300716a',
     '78_santo-genoveffa-parte-2a-la-cunnanna-a-morti_gaspare-marrone-e-co_gbia0058722',
+    '78_it-is-well-with-my-soul_louise-homer-h-g-spafford-p-p-bliss-mark-andrews_gbia0058457b',  # a hymn in the rotation, 6 Dec
 )}
 GRAMOPHONE_RESERVED['78_det-gamal-och-det-nya-aret-del-2_trosten-lennarston-stockholm_gbia0076240'] = (
     "New Year's only: a Swedish New Year's record (Matt's principle: seasonal records play in season)")
 ONE_PART = 'One part of a record in parts, the rest not in the same item (Matt\'s principle: none of it plays without the others)'
 SMALL = set('a an and as at but by for from in into nor of on or the to vs with de la le du des del el y e o con per'.split())
 ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9, 'x': 10}
-PART_WORD = re.compile(r"\b(?:part|parte|pt\.?|del|figures?|series(?:\s+no\.?)?|exercises?)\s*(\d+|[ivx]+)\b(?!\w)", re.I)
+PART_WORD = re.compile(r"\b(?:part|parte|pt\.?|del|figures?|series(?:\s+no\.?)?|exercises?)\s*(\d+|[ivx]+)(?:[aoªº])?\b(?!\w)", re.I)  # Parte 1a too
 PART_NO = re.compile(r"\b(?:nos?\.?|selection\s+no\.?)\s*(\d+|[ivx]+)\b(?!\w)", re.I)
-ONE_OF = re.compile(r"\b(?:part|parte|pt\.?|del)\s*(\d+|[ivx]+)\b", re.I)
+ONE_OF = re.compile(r"\b(?:part|parte|pt\.?|del)\s*(\d+|[ivx]+)(?:[aoªº])?\b", re.I)
 
 
 def title_case(t):
@@ -578,8 +613,177 @@ def record_lines(rid, r, x):
     return [(f, secs, t, None) for f, secs, t in sides[:2]]
 
 
+# The Gramophone's Sunday-morning hour of sacred records (Matt's call of 6 Dec 2026; src/stations.json's
+# schedule.blocks.sacred, from the week of 4 Jan 2027): the 28 it holds as sacred, then every sacred record the survey
+# found (survey.py sacred) that these rules let in, by their subjects (sacred, religious, gospel, hymn, spiritual) or a
+# hymn's or sacred song's title; none of Christmas (the Christmas programming has its records) or of Easter (kept for
+# Easter programming, as the Easter Fantasia is), no national anthem, opera aria, sermon or song that only names a
+# hymn; one record of each title and performer (a performer named within the other's, the two within SAME_SECS of each
+# other, is the same record), the most downloaded copy; through the word list, as its other records are. Each is
+# reserved (SACRED): it plays only in the hour, and the rotation never has it. The catalog's s. Every version of a
+# title is kept (Matt's call of 7 Dec), and the versions of one (same_hymn) share a mark, an eighth field: the hour's
+# rotation (tools/ndlib.py sacred_crate) gives the title one turn and its versions take turns at it, so no two of
+# them air in a week.
+SAME_SECS = 15
+# Out of the hour by hand, with what a record held as sacred is reserved as instead, if one is: none now (Santa
+# Genoveffa, a spoken Sicilian drama in four parts, cleared for the hour by Matt on 7 Dec; Sahi al-Jufun held).
+SACRED_SKIP = {}
+SACRED_FIX = {'78_lead-kindly-love_geraldine-farrar-cardinal-j-h-newman-rev-j-b-dykes_gbia0051454a': 'Lead, Kindly Light'}  # the item's typo
+SACRED_COPY = ("Sacred: another copy of a record that plays in the Gramophone's Sunday-morning sacred hour, which plays one of each "
+               "(Matt's principle: of duplicate recordings, only one)")
+SACRED_SUBJECTS = re.compile(r'\b(sacred|religious|gospel|hymns?|spirituals?|catholic hymn)\b', re.I)
+SACRED_TITLE = re.compile(
+    r"rock of ages|abide with me|nearer,? my god|lead,? kindly light|holy city|onward,? christian|lost chord|lord'?s prayer|lord is my shepherd|"
+    r"twenty.third psalm|\bpsalm|rugged cross|hour of prayer|^in the garden$|beautiful isle of somewhere|shall we gather|ninety and nine|"
+    r"sweet by and by|\bjesus\b|j[ée]sus de nazareth|saviou?r|hallelujah chorus|holy,? holy|holy god|holy ghost|crown him|come,? thou fount|"
+    r"softly and tenderly|life.?line|church in the wildwood|roll is called|brighten the corner|power in the blood|blessed assurance|"
+    r"what a friend|faith of our fathers|o god,? our help|mighty fortress|doxology|open the gates of the temple|face to face|my faith looks up|"
+    r"sun of my soul|hark,? hark,? my soul|lead on,? o king|steal away|swing low|deep river|nobody knows (de|the) trouble|go down,? moses|"
+    r"were you there|feel the spirit|need of prayer|what a mornin|roll,? jordan|ezekiel saw|joshua fit|ave maria|agnus dei|\bgloria\b|te deum|"
+    r"requiem (mass|aeternam)|missa|stabat mater|cujus animam|o salutaris|panis angelicus|ave verum|exultate deo|hymn of praise|medley of hymns|waited for the lord|"
+    r"the lord is|seek ye the lord|lord is mindful|god be with you|it is well with my soul|land that is fairer|beulah land|i need thee|"
+    r"lover of my soul|when i survey|worship the king|all hail the power|guide me,? o|king of love|green hill far away|just as i am|"
+    r"take my life|blest be the tie|old,? old story|sweet peace|angels ever bright|the holy|old ark|wandering boy|\bsacred\b(?! joy)|"
+    r"\bgospel|\bhymn\b", re.I)
+NOT_SACRED = re.compile(r"national|fasci|garibaldi|hatikv|himno|soleil|hymn to the sun|rachel|\bbum\b|garden of my heart|among the palms|"
+                        r"beside the palms|palmar|funeral service|scripture lesson|sermon|battle hymn|star.spangled|marseillaise|god save|"
+                        r"holy moses|old church choir|state song|garibald|jocelyn|^absent$|garden of romance|garden of to.?morrow|"
+                        r"garden of the good|^none listed|way down south|degree dirge|master mason|degree hymn|milagro de la virgen|"
+                        r"^the rosary$|home,? sweet home", re.I)
+SACRED_CHRISTMAS = re.compile(r"christmas|silent night|holy night|adeste|\bnoel\b|nowell|bethlehem|nativity|shepherds|\byule|three kings|we three|"
+                              r"o come,? all|hark,? the herald|joy to the world|wenceslas|cantique de no|stille nacht|minuit,? chr|mitternacht|"
+                              r"bethelhem|star of beth|birthday of a king|holy child|chris ?mas|nazareth|sacred lullaby|vom himmel hoch|manger|"
+                              r"\bcarols?\b|midnight clear|realms of glory|bambino|infant", re.I)
+SACRED_EASTER = re.compile(r"\beaster\b|^the palms\b|\(the palms\)|les rameaux|palm sunday|resurrection|\bis ris(e|en)\b|crucifix|stri[fv]e is o.er|"
+                           r"jesus lives|christ arose|wsta[łl] pan|jezus [źż]yje|st\.? luke 23|^hosanna\W*$", re.I)
+# Seasonal for another faith's holidays, as Christmas and Easter are: kept for their season (Matt's principle)
+SACRED_SEASON = re.compile(r"yom kippur|rosh hashan|purim|chanuk|hanuk|passover|pesach", re.I)
+SEASON_ONLY = "A Jewish holiday's only: kept for its season, if there is programming for it (Matt's principle: seasonal records play in season)"
+SACRED_THANKS = re.compile(r"thanksgiving|harvest home|thankful people", re.I)
+THANKS_ONLY = "Thanksgiving only: kept for its season, if there is programming for it (Matt's principle: seasonal records play in season)"
+# For Matt to hear before any plays (his screening principles: dialect and minstrel pieces held for a listen): a mock
+# sermon in dialect, a dialect title, a comedian's novelty
+SACRED_HEAR = re.compile(r"^exhortation\b|oh lawdy|all aboard for heaven", re.I)
+HEAR_SACRED = "Held for Matt to hear: possibly dialect or a novelty, before it plays in the Sunday-morning sacred hour"
+EASTER_ONLY = 'Easter only: kept for Easter programming, if there is some, not the year-round catalog'
+
+
+def sacred_title(t):
+    """A title as the hour tells one hymn from another: without words in brackets, a "The" or "A" before it, or a tail
+    that only says what it is (- Anthem, - Twelfth Mass); 'til as till."""
+    t = re.sub(r"\s*\([^)]*\)", '', t.lower())
+    t = re.sub(r"\s+-\s+[^-]*\b(anthem|hymn|sacred|mass|oratorio)\s*$", '', t)
+    t = re.sub(r"(?<![a-z])'?til(l)?\b", 'till', t)
+    return compact(re.sub(r"^\W*(the|a|an)\s+", '', t))
+
+
+def same_hymn(a, b):
+    """Two titles of one piece: the same, but for a typo (Soliders), or one the start of the other (God Be with You Till
+    We Meet, ... Again)."""
+    return a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.9 or (min(len(a), len(b)) >= 12 and (a.startswith(b) or b.startswith(a)))
+
+
+def same_record(a, b):
+    """Two sides of one piece (performer, seconds, year): the same performer, whatever the record (one of each, as the
+    rotation keeps); else, within SAME_SECS of each other, a performer named within the other's or misspelled
+    (Shumann-Heink), or none named on one, the same year."""
+    (p, s, y), (q, d, z) = a, b
+    if p and p == q:
+        return True
+    if abs(s - d) > SAME_SECS:
+        return False
+    if not p or not q:
+        return y == z
+    tp, tq = (frozenset(w for w in re.findall(r'[a-z]+', re.sub(r'(quart|quint|sext|oct)ette\b', r'\1et', n.lower())) if w not in SMALL and len(w) > 1)
+              for n in (p, q))
+    return bool(tp and tq and (tp <= tq or tq <= tp)) or difflib.SequenceMatcher(None, compact(p), compact(q)).ratio() >= 0.85
+
+
+def gramophone_sacred(screen, H, ids, why, newly):
+    """The lines of the Gramophone's Sunday-morning hour (cat['s']): its records reserved as SACRED, those of Easter
+    as EASTER_ONLY; one the word list catches held, as its other records are."""
+    raw, out, per = dict(load('sacred')['records']), [], []
+    g = load('gramophone')['records']  # a record reserved as sacred that the sacred survey didn't find: the Gramophone's survey's
+    raw.update({i: dict(g[i], held=True) for i, w in GRAMOPHONE_RESERVED.items() if w == SACRED and i not in raw and i in g})
+    # what an earlier run made of the survey's records, made again from these rules (so the result doesn't hang on it)
+    for i in [i for i in H['reserved'] if i in raw and i not in GRAMOPHONE_RESERVED]:
+        del H['reserved'][i]
+    for i in [i for i in ids if i in raw and why.get(i) == HEAR_SACRED]:
+        ids.discard(i)
+    for rid, x in sorted(raw.items(), key=lambda kv: (not kv[1].get('held'), -(kv[1].get('downloads') or 0), kv[0])):
+        if 'files' not in x or not x['files'] or (rid in ids and not x.get('held')) or rid in GRAMOPHONE_ROTATION:
+            continue
+        if rid in SACRED_SKIP:
+            if x.get('held') and SACRED_SKIP[rid]:
+                H['reserved'][rid] = SACRED_SKIP[rid]
+            continue
+        t, subj = x['title'], ' '.join(x.get('subject', []))
+        if not x.get('held'):
+            if 'christmas' in subj.lower() or SACRED_CHRISTMAS.search(t) or kind_of(t, ''):
+                continue
+            if SACRED_EASTER.search(t):
+                H['reserved'].setdefault(rid, EASTER_ONLY)
+                continue
+            if SACRED_SEASON.search(t):
+                H['reserved'].setdefault(rid, SEASON_ONLY)
+                continue
+            if SACRED_THANKS.search(t):
+                H['reserved'].setdefault(rid, THANKS_ONLY)
+                continue
+            if SACRED_HEAR.search(t) and rid not in GRAMOPHONE_CLEARED:
+                ids.add(rid)
+                why[rid] = HEAR_SACRED
+                continue
+            if NOT_SACRED.search(t) or not (SACRED_SUBJECTS.search(subj) or SACRED_TITLE.search(t)):
+                continue
+        year = (x.get('date') or '')[:4]
+        if not year.isdigit() or int(year) > 1926:
+            continue
+        lines = record_lines(rid, None, x)
+        if len(lines) == 1 and ONE_OF.search(x['title']):
+            continue  # one part of a set, the rest not in the item
+        rows = []
+        for f, secs, ft, pt in lines:
+            ft = x['title'] if re.fullmatch(r'\s*none listed\s*', ft or '', re.I) else ft  # a side its tags don't title: the item's
+            title, perf = SACRED_FIX.get(rid) or record_title(ft), GRAMOPHONE_PERFORMER.get(rid) or record_performer(f, x.get('creator') or '')
+            perf = perf.strip(' -–—,;:')
+            if rid not in GRAMOPHONE_CLEARED and screen.flags and (screen.flags.flagged(title) or screen.flags.flagged(re.sub(r'(.)\1+', r'\1', title))):
+                ids.add(rid)
+                why[rid] = 'The word list (spelled with a doubled letter) catches its title'
+                newly.append(f'The Gramophone\'s sacred hour, {year}: {screen.flags.blot(re.sub(r"(.)\1+", r"\1", title))} (the word list)')
+                rows = None
+                break
+            tk, me = sacred_title(title), (perf, secs, year)
+            hymn = next((h for h in per if same_hymn(tk, h[0])), None)
+            if not pt and hymn and any(same_record(me, o) for o in hymn[1]):
+                continue  # the same record
+            row = [rid, f, str(round(secs)), year, title.replace('|', '/'), perf.replace('|', '/'), pt or '']
+            if not pt or pt.startswith('1/'):
+                if hymn:
+                    hymn[1].append(me)
+                    hymn[2].append(row)
+                else:
+                    per.append((tk, [me], [row]))
+            rows.append(row)
+        if rows:
+            out.append(rows)
+            H['reserved'][rid] = SACRED
+        elif rows is not None and x.get('held'):
+            H['reserved'][rid] = SACRED_COPY
+    kept = {id(r) for o in out for r in o}
+    for tk, _, members in per:  # a title's versions: its mark on each (a record in parts is a title of its own)
+        live = [r for r in members if id(r) in kept and not r[6]]
+        if len(live) > 1:
+            for r in live:
+                r.append(tk)
+    out.sort(key=lambda o: (o[0][3], o[0][4].lower(), o[0][0]))
+    return ['|'.join(r if len(r) > 7 else r[:6] + ([r[6]] if r[6] else [])) for o in out for r in o]
+
+
 def gramophone(screen):
     cand, raw = load('candidates')['gramophone'], load('gramophone')['records']
+    sraw = load('sacred')['records']  # the sacred survey's records Matt put in the rotation (GRAMOPHONE_ROTATION)
+    raw = {**raw, **{i: sraw[i] for i in GRAMOPHONE_ROTATION if i not in raw and i in sraw}}
     held_path = os.path.join(ROOT, 'research', 'gramophone', 'held.json')
     H = json.load(open(held_path, encoding='utf-8'))
     ids, why = set(H['ids']) - set(GRAMOPHONE_CLEARED), H['why']  # a record cleared after a listen leaves the held list
@@ -626,6 +830,7 @@ def gramophone(screen):
             new.append(out)
     new.sort(key=lambda o: (o[0].split('|')[3], o[0].split('|')[4].lower(), o[0]))
     cat['e'] = keep + [e for o in new for e in o]
+    cat['s'] = gramophone_sacred(screen, H, ids, why, newly)
     H['ids'] = sorted(ids)
     H['why'] = {i: why[i] for i in sorted(why) if i in ids}
     H['cleared'] = dict(sorted(H['cleared'].items()))
@@ -637,6 +842,8 @@ def gramophone(screen):
     print(f"The Gramophone: {len(keep)} records kept, {len(new)} added ({n_parts} in parts, "
           f"{sum(1 for o in new if o[0].split('|')[3] == '1926')} from 1926, which play from 1 Jan 2027); "
           f"{len(cat['e'])} lines")
+    print(f"The Gramophone's Sunday-morning hour: {len(cat['s'])} lines, "
+          f"{round(sum(int(e.split('|')[2]) for e in cat['s']) / 3600, 1)} hours, {sum(1 for e in cat['s'] if e.split('|')[3] == '1926')} from 1926")
     screen.new += newly
 
 
@@ -1353,6 +1560,8 @@ def storytime(screen):
     # collection is the general short stories, which play the rest of the day.
     genre = {"Children's": 'kids', 'Ghost and horror': 'horror', 'Science fiction': 'sf', 'Mystery and detective': 'mystery'}
     cur['s'] = [{'i': i, **({'g': genre[family(cols[i]['title'])]} if family(cols[i]['title']) in genre else {}), 'e': by[i]} for i in sorted(by)]
+    pkeys = {(readings.title_key(p[2]), readings.author_key(p[3])) for x in read('catalog', 'holiday.json')['storytime'].get('p', []) for p in (e.split('|') for e in x['e'])}
+    cur['p'], pwhy, pheld, pwait = story_poems(cur, meas, xmas | pkeys)
     dump_catalog(cur, 'catalog', 'storytime.json')
     n = sum(len(x['e']) for x in cur['s'])
     print(f"storytime: {sum(1 for u in units if id(u) in keep)} stories ({n} files), "
@@ -1360,6 +1569,135 @@ def storytime(screen):
           f"{waiting} stories with more than one reading still to measure (left out: " + ', '.join(f'{k} {v}' for k, v in sorted(why.items())) + ')')
     for h in held:
         print('  held:', h)
+    print(f"storytime poems: {sum(len(x['e']) for x in cur['p'])} in {len(cur['p'])} collections; {pwait} poems with more than one reading "
+          f"still to measure (left out: " + ', '.join(f'{k} {v}' for k, v in sorted(pwhy.items())) + ')')
+    for h in pheld:
+        print('  held:', h)
+
+
+# Story Hour's poems (Matt's call of 6 Dec 2026, "more poems"): they fill the minutes between its stories, some 29 hours
+# of its week, and it had 45, each played about 21 times a week. They come from LibriVox's Short Poetry Collections
+# (survey.py poems), the two it had first, then the most downloaded, a collection at a time, until the pool has POEMS
+# poems: about 945 plays a week over 600, each about one and a half times a week. A poem is a file of 20 seconds to 5
+# minutes (under that a fragment or a note; over it, a poem too long for the minutes it fills), none with a holiday in its
+# title nor one the Christmas programming reads or keeps for it (POEMS_CHRISTMAS), none by a writer of dialect pieces
+# Matt hasn't heard, none held for his call (POEMS_HELD); one reading of each poem, the cleanest by the measuring as
+# Story Hour's stories are chosen, once every reading of it is measured (until then every reading). The catalog's own
+# lines stand for the files it has: the Archive's tags cut some titles short ("A Child" for Robert Graves's "A Child's
+# Nightmare").
+POEMS = 600
+FIRST_POEMS = ('short_poetry_001_librivox', 'shortpoetry_002_librivox')  # the two collections Story Hour's 45 came from
+POEMS_HELD = {}  # (item, file): why, until Matt's call
+# Kept out of the year's pool for a holiday's own programming, if there is some (Matt's call of 6 Dec 2026): Spenser's
+# "Easter", for Easter 2027, as the Gramophone's Easter Fantasia is kept (research/gramophone/held.json).
+POEMS_LATER = {('spc190_1904_librivox', 'spc190_easter_lcw_64kb.mp3'): 'Easter programming'}
+# Matt's calls of 6 Dec 2026 on what was held: Gunga Din cleared; the hymns, prayers and spirituals reserved for
+# Christmas, in this year's Christmas programming; and there too the Christmas poems the year's pool leaves out, those
+# whose titles say so (by holiday_title) and those whose don't. The Christmas programming takes each (christmas_poems)
+# unless it reads that poem already: Christmas Bells, The Oxen and 'Twas the Night Before Christmas it does.
+POEMS_CHRISTMAS = {
+    ('shortpoetry_024_librivox', 'amazinggrace_newton_law_64kb.mp3'),  # Amazing Grace (John Newton)
+    ('short_poetry_009_librivox', 'lords_prayer_64kb.mp3'),  # The Lord's Prayer
+    ('shortpoetry_012_librivox', 'godownmoses_trad_lw_64kb.mp3'),  # Go Down, Moses
+    ('shortpoetry_021_librivox', 'o_lord_thy_wing_outspread_blew_klm_64kb.mp3'),  # O Lord, Thy Wing Outspread (William John Blew)
+    ('shortpoetry_019_librivox', 'lost_sheep_clephane_ehl_64kb.mp3'),  # The Lost Sheep (Elizabeth Cecilia Clephane)
+    ('spc165_1703_librivox', 'spc165_hymn_h43_64kb.mp3'),  # A Hymn (G. K. Chesterton)
+    ('spc190_1904_librivox', 'spc190_hymns_apc_64kb.mp3'),  # Hymns and Anthems Sung at Wellesley College (Caroline Hazard)
+    ('spc_187_1812_librivox', 'spc187_fountainofsiloam_da_64kb.mp3'),  # Fountain of Siloam (Robert Murray M'Cheyne)
+    ('shortpoetry_019_librivox', 'oxen_hardy_dda_64kb.mp3'),  # The Oxen (Thomas Hardy)
+    ('spc_187_1812_librivox', 'spc187_babushka_lcw_64kb.mp3'),  # Babushka (Edith M. Thomas)
+    ('short_poetry_001_librivox', 'christmas_bells_longfellow_pmk_64kb.mp3'),  # Christmas Bells (Longfellow)
+    ('shortpoetry_019_librivox', 'twas_the_night_moore_rtf_64kb.mp3'),  # 'Twas the Night Before Christmas (Clement C. Moore)
+    ('spc168_1706_librivox', 'spc168_christmascarol1862_cpb_64kb.mp3'),  # A Christmas Carol for 1862 (George MacDonald)
+    ('spc_187_1812_librivox', 'spc187_firstchristmasapart_lcw_64kb.mp3'),  # The First Christmas Apart (Elizabeth Stuart Phelps)
+}
+# The Archive's tags have some titles and names wrong or cut short, and a poem's card shows them: put right here
+POEM_TITLES = {'What Soft Cerubic Creatures': 'What Soft Cherubic Creatures', 'Fame is a Food That Dead Mean Eat': 'Fame Is a Food That Dead Men Eat',
+               'The Rollicking Mastadon': 'The Rollicking Mastodon', 'Waking from Drunkeness on a Spring Day': 'Waking from Drunkenness on a Spring Day',
+               'Richard Corey': 'Richard Cory', 'Dulce et Decorum': 'Dulce et Decorum Est', 'Thou Art not Lovelier than Lilacs No': 'Thou Art Not Lovelier Than Lilacs — No',
+               'The Tiger': 'The Tyger', 'Sonnet 018': 'Sonnet 18', 'Parable of the Old Men and the': 'The Parable of the Old Man and the Young',
+               'Parable of the Old Men and the Young': 'The Parable of the Old Man and the Young', 'Thy Fingers Make Early Flowers': 'Thy Fingers Make Early Flowers Of',
+               'Clancy of the overflow': 'Clancy of the Overflow'}
+POETS = {'Austiin Dobson': 'Austin Dobson', 'Emily Brontk': 'Emily Brontë', 'Hillaire Belloc': 'Hilaire Belloc', 'Edna St. Millay': 'Edna St. Vincent Millay',
+         'E. Millay': 'Edna St. Vincent Millay', 'Henry Davis Thoreau': 'Henry David Thoreau', 'Walter de la Mere': 'Walter de la Mare', 'Walter De la Mare': 'Walter de la Mare',
+         'Edward Arlington Robinson': 'Edwin Arlington Robinson', 'DH Lawrence': 'D. H. Lawrence', 'William Yeats': 'William Butler Yeats', 'e.e. cummings': 'E. E. Cummings',
+         'Alfred Tennyson': 'Alfred, Lord Tennyson', 'Alfred Lord Tennyson': 'Alfred, Lord Tennyson', 'Charlotte Perkins S. Gilman': 'Charlotte Perkins Gilman',
+         'Andrew Barton Banjo Paterson': 'A. B. "Banjo" Paterson', "A. B. 'Banjo' Paterson": 'A. B. "Banjo" Paterson', 'Oliver Wendell Holmes, Sr.': 'Oliver Wendell Holmes',
+         'James Henry Leigh Hunt': 'Leigh Hunt', 'Ernest L. Thayer': 'Ernest Lawrence Thayer', 'Edgar Guest': 'Edgar A. Guest', 'Benjamin King': 'Ben King',
+         'James Newton': 'John Newton', 'Mathew 6:9-13 KJV': 'The Bible (Matthew 6:9–13, King James Version)'}
+
+
+def poet(a):
+    """A poet as a line gives them: without the years some tags add ("Robert Frost (1874-1963)"), and as POETS puts
+    them right."""
+    a = re.sub(r'\s*\(\s*(?:c\.\s*)?\d{3,4}\s*[-–]\s*(?:\d{2,4})?\s*\)\s*$', '', unmangle(a or '').replace("\\'", "'")).strip()
+    return POETS.get(a, a)
+
+
+def story_poems(cur, meas, xmas):
+    """Story Hour's poems: [{'i', 'e'}] as the catalog keeps them, why the rest stay out, those held for Matt, and how
+    many poems wait for their readings to be measured."""
+    import readings  # noqa: E402
+    from candidates import DIALECT  # noqa: E402
+    cols = {i: c for i, c in load('poems')['collections'].items() if 'poems' in c}
+    have = {(c['i'], e.split('|')[0]): e for c in cur.get('p', []) for e in c['e']}
+    order = list(FIRST_POEMS) + [i for i, _c in sorted(cols.items(), key=lambda kv: (-(kv[1]['downloads'] or 0), kv[0])) if i not in FIRST_POEMS]
+    units, seen, why, held = [], set(), defaultdict(int), []
+    for i in order:
+        if i not in cols or len(seen) >= POEMS:
+            continue
+        for (f, sec, _t, a, _al), t in zip(cols[i]['poems'], story_titles([x[2] for x in cols[i]['poems']]), strict=True):
+            if (i, f) in have:
+                f, sec, t, a = have[(i, f)].split('|')[:4]
+                sec = float(sec)
+            t = POEM_TITLES.get(t, t)
+            a, key = poet(a), (readings.title_key(t), readings.author_key(poet(a)))
+            if not t:
+                why['untitled'] += 1
+            elif not 20 <= sec < 300:
+                why['under 20 seconds, or 5 minutes or more'] += 1
+            elif (i, f) in POEMS_LATER:
+                why['kept for ' + POEMS_LATER[(i, f)]] += 1
+            elif holiday_title(t):
+                why['a holiday in its title'] += 1
+            elif key in xmas:
+                why['in the Christmas programming'] += 1
+            elif (i, f) in POEMS_CHRISTMAS:
+                why['kept for Christmas'] += 1
+            elif DIALECT.search(a) and not DIALECT_HEARD.search(a):
+                why['held for Matt to hear: a writer of dialect pieces'] += 1
+                held.append(f'{t} ({a}): https://archive.org/details/{i}/{f}')
+            elif (i, f) in POEMS_HELD:
+                why['held for Matt: ' + POEMS_HELD[(i, f)]] += 1
+                held.append(f'{t} ({a}): https://archive.org/details/{i}/{f}')
+            else:
+                units.append((i, f, sec, t, a, key))
+                seen.add(key)
+
+    def clean(u):  # how clean a reading is, as the stories' are, or None while it is unmeasured
+        m = meas.get((u[0], u[1])) or {}
+        if m.get('voice') is None or m.get('floor') is None:
+            return None
+        return m['voice'] - m['floor'] - (6 if (m.get('TP') or -99) >= 0 else 0)
+
+    groups = defaultdict(list)
+    for u in units:
+        groups[u[5]].append(u)
+    keep, waiting = [], 0
+    for key, us in groups.items():
+        q = [clean(u) for u in us]
+        if len(us) == 1 or not key[0]:
+            keep += us
+        elif any(x is None for x in q):
+            keep += us
+            waiting += 1
+        else:
+            keep.append(us[max(range(len(us)), key=lambda j: (q[j], -j))])
+            why['another reading, less clean'] += len(us) - 1
+    by = defaultdict(list)
+    for i, f, sec, t, a, _key in keep:
+        by[i].append((f, f'{f}|{round(sec)}|{t}|{a}'))
+    return [{'i': i, 'e': [line for _f, line in sorted(by[i])]} for i in sorted(by)], why, held, waiting
 
 
 PARTS = {'christmas': christmas, 'gramophone': gramophone, 'freeform': freeform, 'tapers': tapers, 'nocturne': nocturne, 'otr': otr,

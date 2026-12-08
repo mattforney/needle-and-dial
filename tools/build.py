@@ -35,6 +35,7 @@ import shutil
 import subprocess
 import sys
 
+import promos  # noqa: E402
 from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, TABLE, catalog_levels, date_week, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index, week_start, with_policy
 
 cat = head_catalog()
@@ -49,6 +50,9 @@ snaps = load_snapshots()
 # clone), the catalog itself stands in, from the first week.
 cur = in_effect(snaps, k)
 page = [cur] + [s for w, s in snaps if w > k and s is not cur] if snaps else [{'from': week_date(0), 'exclude': [], 'catalog': cat}]
+# Each week's promo windows (tools/promos.py), from its own snapshot, so a promo names only what that week plays. Every
+# week carries its own, an empty one included, so a later week never keeps the one before's.
+page = [dict(s, catalog=dict(s['catalog'], pw=promos.windows(date_week(s['from']), s['catalog']))) for s in page]
 # Spacing across the week boundary (src/engine.js spacingBefore, tools/tails.js): what each program station started
 # late in the week before this week and the next two, worked out from the committed snapshots, goes on the page's
 # first week, so a program from late on a Sunday isn't played again early the Monday after. Each week's schedule is
@@ -85,8 +89,14 @@ def announcements():
             dst = ROOT / 'dist' / 'audio' / 'announcements' / c['file']
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(body)
-            out.setdefault(st['key'], {}).setdefault('legal' if c['kind'] == 'legal' else 'sweeper', []).append(
-                {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1], **({'yr': c['year']} if c.get('year') else {})})
+            # By kind: legal IDs, sweepers (the Jukebox's year lines among them), and the promos with what the page joins
+            # to them (src/engine.js promoTake): each promo's line and zone, the opener, each name's key; where its voice
+            # starts too (v0), so the page joins two takes a breath apart.
+            kind = {'legal': 'legal', 'promo': 'promo', 'opener': 'opener', 'name': 'names'}.get(c['kind'], 'sweeper')
+            out.setdefault(st['key'], {}).setdefault(kind, []).append(
+                {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1], **({'yr': c['year']} if c.get('year') else {}),
+                 **({'v0': c['voice'][0]} if kind in ('promo', 'opener', 'names') else {}), **({'p': c['promo'], 'z': c.get('zone', '')} if kind == 'promo' else {}),
+                 **({'nm': c['name']} if kind == 'names' else {})})
     bare = [st['call'] for st in json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['stations'] if not out.get(st['key'], {}).get('legal')]
     print('announcements:', sum(len(v) for k in out.values() for v in k.values()), 'approved takes for', len(out), 'stations'
           + (f"; waiting for approval: {', '.join(waiting)}" if waiting else '') + (f"; no legal ID yet, so the chime alone at the top of the hour: {', '.join(bare)}" if bare else ''))
@@ -187,6 +197,42 @@ def airing_only(weeks):
     return out
 
 
+# A week's file carries the levels of only the files its catalog names (6 Dec 2026). A snapshot keeps the levels of
+# every file of each Archive item it plays, and an old-time radio set holds hundreds of episodes of which a week's crate
+# takes a few: the week of 7 Dec's file was 768 KB compressed, 62% of it levels, 20,191 files' of which its catalog names
+# 7,384. A file stays where its name is one of the catalog's fields (a line's, split at its bars) anywhere in the week:
+# one an item doesn't play that week but another names keeps a few bytes more, never fewer than the engine needs. The
+# snapshots keep them all. After crates_out, which takes the Jukebox's records and their levels into a file of their own.
+def fields_of(o, out):
+    """Every field of every string in o (a catalog), each line split at its bars, into the set out."""
+    if isinstance(o, str):
+        out.update(o.split('|'))
+    elif isinstance(o, dict):
+        for v in o.values():
+            fields_of(v, out)
+    elif isinstance(o, list):
+        for v in o:
+            fields_of(v, out)
+    return out
+
+
+def named_only(weeks):
+    out = []
+    for s in weeks:
+        lv = s.get('levels')
+        if not lv:
+            out.append(s)
+            continue
+        named = fields_of(s.get('catalog') or {}, set())
+        keep = {}
+        for item, files in lv.items():
+            fs = {f: v for f, v in files.items() if f in named} if isinstance(files, dict) else None
+            if fs:
+                keep[item] = fs
+        out.append(dict(s, levels=keep))
+    return out
+
+
 # The Jukebox's records go beside the page, a file a week (dist/jukebox/), which the page fetches once it's up
 # (loadCrates in the template): a year's records, up to some 1,600, would add a third to the page. In the page
 # the week's catalog keeps only the year (y), how many (n) and the file (src, named by its content so a browser's
@@ -226,7 +272,7 @@ def weeks_out(slim):
 def inline_for(weeks, files=False):
     """The page's weeks: this week's whole, the later ones as what changed from the week before; written in, or with
     files, each in a file of its own beside the page (weeks_out)."""
-    weeks = crates_out(airing_only(weeks))
+    weeks = named_only(crates_out(airing_only(weeks)))
     slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': {k: v for k, v in b['catalog'].items() if a['catalog'].get(k) != v}}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in pairwise(weeks)]
     return weeks_out(slim) if files else slim
 

@@ -79,5 +79,12 @@ try:
 except AssertionError:
     pass
 
+# The stations as src/stations.json lists them are the order the page lists them in where it doesn't sort them itself
+# (the Radio Log's station list, the credits): band by band, AM, FM then shortwave, as the dial and the guide have
+# them, and each band by frequency. On 7 Dec 2026 the Radio Log had 6925 between two FM stations.
+BANDS = ('AM', 'FM', 'SW')
+listed = [(BANDS.index(s['band']), s['f']) for s in json.loads((ndlib.ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations']]
+check(listed == sorted(listed), 'src/stations.json lists its stations out of band order (AM, FM, shortwave, each by frequency)')
+
 print(f'{len(fails)} failures' if fails else 'page data: all checks passed')
 sys.exit(1 if fails else 0)

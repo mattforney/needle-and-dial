@@ -65,19 +65,22 @@ function lostPart(segs, i, bad) {
   for (let j = Math.max(0, i - g.part[0] + 1); j < i; j++) if (segs[j].id === g.id && segs[j].part && bad.has(ia(segs[j].id, segs[j].f))) return segs[j];
   return null;
 }
+const tkey = (x) => x.g || x.t;
 class Pool {
-  constructor(items, r) { this.a = shuffle(joinParts(items), r); }
-  take(max, look = 48, avoid) { const n = Math.min(look, this.a.length); for (let j = 0; j < n; j++) if (this.a[j].d <= max && !(avoid && avoid.has(this.a[j].t))) { const it = this.a.splice(j, 1)[0]; this.a.push(it); return it; } return null; }
+  // keep: in the order given (a crate's), not shuffled. A record's title for keeping two apart (avoid, a pair): its
+  // versions' mark (g: the Gramophone's Sunday-hour records), or its title.
+  constructor(items, r, keep) { this.a = keep ? joinParts(items).slice() : shuffle(joinParts(items), r); }
+  take(max, look = 48, avoid) { const n = Math.min(look, this.a.length); for (let j = 0; j < n; j++) if (this.a[j].d <= max && !(avoid && avoid.has(tkey(this.a[j])))) { const it = this.a.splice(j, 1)[0]; this.a.push(it); return it; } return null; }
   // The one or two items, among the next `look` in rotation, that come closest to filling max (their
   // places in the pool; use() takes them).
   fit(max, look = 48, avoid) {
     const n = Math.min(look, this.a.length), ok = [];
-    for (let j = 0; j < n; j++) if (this.a[j].d <= max && !(avoid && avoid.has(this.a[j].t))) ok.push(j);
+    for (let j = 0; j < n; j++) if (this.a[j].d <= max && !(avoid && avoid.has(tkey(this.a[j])))) ok.push(j);
     let best = [], most = 0;
     for (let i = 0; i < ok.length; i++) {
       const di = this.a[ok[i]].d;
       if (di > most) { most = di; best = [ok[i]]; }
-      for (let k = i + 1; k < ok.length; k++) { const s = di + this.a[ok[k]].d; if (s <= max && s > most && this.a[ok[k]].t !== this.a[ok[i]].t) { most = s; best = [ok[i], ok[k]]; } }
+      for (let k = i + 1; k < ok.length; k++) { const s = di + this.a[ok[k]].d; if (s <= max && s > most && tkey(this.a[ok[k]]) !== tkey(this.a[ok[i]])) { most = s; best = [ok[i], ok[k]]; } }
     }
     return best;
   }
@@ -88,8 +91,8 @@ class Pool {
     by[0] = n;
     for (let j = 0; j < n; j++) {
       const x = this.a[j], d = Math.ceil(x.d);
-      if (d > R || seen.has(x.t) || (avoid && avoid.has(x.t))) continue;
-      seen.add(x.t);
+      if (d > R || seen.has(tkey(x)) || (avoid && avoid.has(tkey(x)))) continue;
+      seen.add(tkey(x));
       for (let s = R; s >= d; s--) if (by[s] < 0 && by[s - d] >= 0) by[s] = j;
     }
     let s = R; while (s > 0 && by[s] < 0) s--;
@@ -190,7 +193,63 @@ const annChime = (c, room) => !c.jingle && !c.q && c.end + CHIME_GAP + CHIME_LEN
 function annPick(list, seg, room) { for (let j = 0; j < list.length; j++) { const c = list[((seg.n || 0) + j) % list.length]; if (annFits(c, room)) return c; } return null; }
 // For a break: a, the station's recordings by kind (legal, sweeper, and top where it has jingles).
 // A sweeper for one year only (the Jukebox names each week's year) airs only in a week of that year (seg.yr).
-const annChoose = (a, seg, room) => (seg.k === 'id' ? annPick(a.top || [], seg, room) || annPick(a.legal || [], seg, room) : annPick((a.sweeper || []).filter((c) => !c.yr || c.yr === seg.yr), seg, room));
+// A break the week gave a promo (seg.pr, promoPass) plays it, in the listener's zone's take (zone, promoZone), where
+// the station has every recording it needs and they fit; otherwise the station's sweeper, as before.
+const annChoose = (a, seg, room, zone) => (seg.k === 'id' ? annPick(a.top || [], seg, room) || annPick(a.legal || [], seg, room)
+  : (seg.pr && ((x) => x && annFits(x, room) ? x : null)(promoTake(a, seg, zone))) || annPick((a.sweeper || []).filter((c) => !c.yr || c.yr === seg.yr), seg, room));
+// Promos (Matt's calls of 7 Dec 2026, in the doc "Sweepers for the program blocks: scripts"). tools/promos.py works out,
+// from each week's snapshot, when each of a station's lines may air (the catalog's pw: [start, end, line, name, opener],
+// seconds into the week): Christmas's until their moments, a "tonight" line on the days its block plays, until it
+// starts, a marathon's until its start, with the week's series. promoPass gives every other break that would carry a
+// sweeper to a line whose window holds it, the one that aired longest ago (or never), none again within PROMO_SPACE on
+// the station: the same for every listener. The page plays the listener's own zone's take (promoTake): a line that
+// names a time was recorded for each mainland zone, Eastern's saying "Eastern", and the zone is the one whose offset
+// from Eastern the listener's clock has at that moment, so Arizona hears Mountain's in winter and Pacific's in summer,
+// and everyone outside the four hears Eastern's. An opener goes before a line that needs one ("Starting January
+// fourth."), and a name after a line that ends in a colon ("three hours of Suspense"), PROMO_JOIN apart.
+const PROMO_SPACE = 4 * HOUR, PROMO_JOIN = 0.35, ZONES = ['et', 'ct', 'mt', 'pt'];
+function easternOffset(t) { // minutes east of UTC in New York at moment t: daylight time from 2 AM on March's 2nd Sunday to 2 AM on November's 1st
+  const y = new Date(t * 1000).getUTCFullYear();
+  return t >= Date.UTC(y, 2, nthSunday(y, 2, 2), 7) / 1000 && t < Date.UTC(y, 10, nthSunday(y, 10, 1), 6) / 1000 ? -240 : -300;
+}
+// The zone take for a listener whose clock is `local` minutes east of UTC at moment t (the page: -getTimezoneOffset()).
+const promoZone = (t, local) => ZONES[(easternOffset(t) - local) / 60] || 'et';
+// The recording a promo break plays in zone z: its line's take for the zone (Eastern's, where the line has none for it,
+// or its only one), with the opener before it and the name after it where the break says so, as one pick whose parts
+// the page joins (their at: seconds into the pick); null if the station lacks any of them.
+function promoTake(a, seg, z) {
+  const [line, name, opener] = seg.pr, find = (list, f) => (a[list] || []).find(f);
+  const take = find('promo', (c) => c.p === line && c.z === (z || 'et')) || find('promo', (c) => c.p === line && c.z === 'et') || find('promo', (c) => c.p === line && !c.z);
+  const pre = opener ? find('opener', () => true) : null, post = name ? find('names', (c) => c.nm === name) : null;
+  if (!take || (opener && !pre) || (name && !post)) return null;
+  const parts = [pre, take, post].filter(Boolean);
+  if (parts.length === 1) return take;
+  let at = 0;
+  const placed = parts.map((c, i) => { const o = i ? at + PROMO_JOIN - (c.v0 || 0) : 0; at = o + c.end; return Object.assign({}, c, { at: Math.max(0, o) }); });
+  return { id: parts.map((c) => c.id).join('+'), parts: placed, end: at };
+}
+// Gives every other sweeper break in a station's week (segs, built) to the line that aired longest ago among those whose
+// windows hold its moment (P.pw for week `week`), none again within PROMO_SPACE: the break's pr is [line, name, opener].
+function promoPass(S, week, P, segs) {
+  const W = P.pw && P.pw.s && weekOf(P.pw.from) === week ? P.pw.s[S.key] : null;
+  if (!W || !W.length) return segs;
+  const last = new Map();
+  let k = 0;
+  for (const g of segs) {
+    if (g.k !== 'imaging' || k++ % 2 === 0) continue;
+    let best = null;
+    for (const w of W) {
+      if (g.s < w[0] || g.s >= w[1]) continue;
+      const t = last.has(w[2]) ? last.get(w[2]) : -Infinity;
+      if (g.s - t < PROMO_SPACE) continue;
+      if (!best || t < best.t) best = { w, t };
+    }
+    if (!best) continue;
+    g.pr = [best.w[2], best.w[3] || '', best.w[4] ? 1 : 0];
+    last.set(best.w[2], g.s);
+  }
+  return segs;
+}
 // The soft legal ID's take, by its place in the week's run of legal IDs (n): the station's two plain legal IDs
 // in turn, call letters and city, name and frequency, in either order. They're its two shortest; the third adds
 // a slogan ("Mics up, levels set, here we go"). The voice alone, never a jingle: its bed would be music over music.
@@ -230,11 +289,18 @@ const NO_FILL = /intro|tuning|tunin|break|crowd|outro|dead air|fade|improv|happy
 const jukeItems = (e) => (e || []).map((x) => { const [id, f, d, y, t, a] = x.split('|'); return { k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }; });
 const OTR = ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']; // the old-time radio stations, each a crate a week
 function parseCatalog(C) {
-  const P = {};
+  const P = { pw: C.pw || null }; // the week's promo windows (tools/promos.py; promoPass)
   const sp = (e) => e.split('|');
   P.ads = C.ads.e.map(e => { const [f, d] = sp(e); return { k: 'ad', id: C.ads.i, f, d: +d, t: adName(f) }; });
   // A record in parts ends its line with its place in the set ("1/2", "2/2"): see joinParts.
   P.g78 = C.gramophone.e.map(e => { const [id, f, d, y, t, a, pt] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number) } : {}); });
+  // The Gramophone's sacred records (s: its hymns, sacred songs and spirituals, Matt's call of 6 Dec 2026), which play
+  // only in its Sunday-morning hour: the hours (w, seconds into the week, as tools/blocks.py works them out in Eastern
+  // time) come in a week of program blocks, from the week of 4 Jan 2027. Out of the way of what walks the lists, as brk is.
+  // Its Sunday-hour records (s): a line's eighth field marks a title's versions (g), and a week's from a crate ('o',
+  // tools/ndlib.py sacred_crate, from the week of 14 Dec 2026) are marked so (crate), for crateLeftOff.
+  P.g78_sacred = (C.gramophone.s || []).map(e => { const [id, f, d, y, t, a, pt, g] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number) } : {}, g ? { g } : {}, C.gramophone.o != null ? { crate: 1 } : {}); });
+  Object.defineProperty(P, 'blockHours', { value: { gramophone: C.gramophone.w || [] }, enumerable: false });
   // An old-time radio station's week from a crate ('o', tools/ndlib.py otr_crate, from the week of 7 Dec 2026): each
   // series' episodes as the crate gives them, the next in air-date order, and played in that order. A series in several
   // Archive sets (the Jack Benny Program, a set a season) comes as runs of each set's episodes, in that order, and plays
@@ -552,8 +618,8 @@ function programStream(S, P, r, spaced, recent = []) {
 // soft: whether a program running through the top of the hour has its legal ID read over it, on a station marked
 // softId (softWeek); true or false whatever the week's date, or left out for the week's own. before: what the station
 // started late in the week before (spacingBefore), which the spacing keeps from coming back too soon after the boundary.
-function buildStation(S, week, P, soft, before) {
-  if (S.type === 'feed') return buildFeed(S, week, P);
+function buildStation(S, week, P, soft, before) { return promoPass(S, week, P, S.type === 'feed' ? buildFeed(S, week, P) : buildWeek(S, week, P, soft, before)); }
+function buildWeek(S, week, P, soft, before) {
   const L = weekLen(week); // 168 hours, or 167 or 169 in a week the clocks change
   soft = !!S.softId && (soft == null ? softWeek(week) : !!soft);
   if (!onAir(S, P)) return [{ k: 'interval', s: 0, d: L }];
@@ -571,12 +637,12 @@ function buildStation(S, week, P, soft, before) {
     const used = new Set();
     const from = (pl, max, wide) => { // wide: the whole pool, not just the next pl.look in rotation
       for (let n = 0; T - t >= 15 && n < max; ) {
-        if (T - t > 2 * pl.long) { const it = pl.pool.take(T - t, 1e9, used); if (!it) return; used.add(it.t); push(it); n++; }
+        if (T - t > 2 * pl.long) { const it = pl.pool.take(T - t, 1e9, used); if (!it) return; used.add(tkey(it)); push(it); n++; }
         else {
           const R = T - t, pool = pl.pool;
           const idx = pool.closest(R, wide ? pool.a.length : pl.look, used);
           if (!idx.length) return;
-          pool.use(idx).forEach((it) => { used.add(it.t); push(it); }); n += idx.length;
+          pool.use(idx).forEach((it) => { used.add(tkey(it)); push(it); }); n += idx.length;
         }
       }
     };
@@ -587,9 +653,14 @@ function buildStation(S, week, P, soft, before) {
     if (T - t > 60) pools.forEach((pl) => from(pl, pl.max, true));
     if (T - t > 0) push({ k: 'interval' }, T - t);
   };
-  const poolOf = (name, max, look) => { const pool = new Pool(P[name], r); return { pool, max, look, long: pool.a.reduce((m, x) => Math.max(m, x.d), 0) }; };
+  const poolOf = (name, max, look, keep) => { const pool = new Pool(P[name], r, keep); return { pool, max, look, long: pool.a.reduce((m, x) => Math.max(m, x.d), 0) }; };
   if (S.type === 'music') {
     const songs = [poolOf(S.songs, 1e9, 90)], hol = holTargets(S, week, P);
+    // A block of the station's own records (blockSongs: the Gramophone's sacred records, Sundays 8 to 9 AM Eastern from
+    // the week of 4 Jan 2027): an hour the week's snapshot names (P.blockHours) plays them, not the rotation.
+    // From a crate (the week's, tools/ndlib.py sacred_crate) they play in the crate's order.
+    const BH = (P.blockHours && P.blockHours[S.key]) || [], blockPool = S.blockSongs && BH.length && (P[S.blockSongs] || []).length ? [poolOf(S.blockSongs, 1e9, 90, !!P[S.blockSongs][0].crate)] : null;
+    const poolFor = (h) => (blockPool && BH.some(([a, e]) => h * HOUR >= a && h * HOUR < e) ? blockPool : songs);
     let hi = 0;
     // Holiday records (holTargets) due before `end`, each at its time between records; one with no room left in
     // the hour waits for the next.
@@ -610,10 +681,11 @@ function buildStation(S, week, P, soft, before) {
     const lead = (P[S.songs][0] && P[S.songs][0].lead) || 0, sweep = P.brk ? PB - lead : 0;
     for (let h = 0; h < L / HOUR; h++) {
       brk('id', ID);
-      if (!sweep) { holHour((h + 1) * HOUR); packTo((h + 1) * HOUR, songs); continue; }
+      const pool = poolFor(h);
+      if (!sweep) { if (pool === songs) holHour((h + 1) * HOUR); packTo((h + 1) * HOUR, pool); continue; }
       const i0 = segs.length, t0 = t;
-      holHour((h + 1) * HOUR - 3 * sweep);
-      packTo((h + 1) * HOUR - 3 * sweep, songs);
+      if (pool === songs) holHour((h + 1) * HOUR - 3 * sweep);
+      packTo((h + 1) * HOUR - 3 * sweep, pool);
       const hour = segs.splice(i0); t = t0;
       let q = 1;
       for (const g of hour) {
@@ -925,7 +997,7 @@ const weekOf = (ymd) => (Date.parse(ymd + 'T00:00:00Z') / 1000 / DAY - EPOCH_DAY
 function excludeFiles(P, ex) {
   if (!ex || !ex.length) return P;
   const out = new Set(ex), keep = (x) => !(x && typeof x.id === 'string' && typeof x.f === 'string' && out.has(x.id + '/' + x.f));
-  for (const k of Object.keys(P)) P[k] = P[k].filter(keep).map(o => { for (const c of ['eps', 'items']) if (Array.isArray(o[c])) o = Object.assign({}, o, { [c]: o[c].filter(keep) }); return o; }).filter(o => !(Array.isArray(o.eps) && !o.eps.length) && !(Array.isArray(o.items) && (!o.items.length || o.items.length < (o.whole || 0))));
+  for (const k of Object.keys(P)) if (Array.isArray(P[k])) P[k] = P[k].filter(keep).map(o => { for (const c of ['eps', 'items']) if (Array.isArray(o[c])) o = Object.assign({}, o, { [c]: o[c].filter(keep) }); return o; }).filter(o => !(Array.isArray(o.eps) && !o.eps.length) && !(Array.isArray(o.items) && (!o.items.length || o.items.length < (o.whole || 0))));
   return P;
 }
 // Per-file levels a snapshot carries (catalog/levels.json, from tools/levels.js), by Archive item:
@@ -1013,12 +1085,18 @@ function spacingBefore(snaps, upto) {
 function crateLeftOff(snaps, w) {
   const P = snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P), out = {};
   const todo = OTR.filter((key) => P[key] && P[key].length && P[key][0].crate), stories = P.stories && P.stories.length && P.stories[0].crate;
-  if (!todo.length && !stories) return out;
+  const sacred = P.g78_sacred && P.g78_sacred.length && P.g78_sacred[0].crate;
+  if (!todo.length && !stories && !sacred) return out;
   const sch = schedulerFor(snaps, { before: spacingBefore(snaps, w) });
   if (stories) {
     const crate = P.stories.map((x) => x.items[0].id + '/' + x.items[0].f), mine = new Set(crate), aired = new Set();
     for (const g of sch.forWeek(STATIONS.find((x) => x.key === 'storytime'), w)) if (g.k === 'prog' && g.pi === 0 && !g.hk && mine.has(g.id + '/' + g.f)) aired.add(g.id + '/' + g.f);
     out.storytime = { crate, aired: crate.filter((x) => aired.has(x)) };
+  }
+  if (sacred) { // the Gramophone's Sunday-hour records: its crate, by line, and those its hours played
+    const crate = P.g78_sacred.map((x) => x.id + '/' + x.f), mine = new Set(crate), aired = new Set();
+    for (const g of sch.forWeek(STATIONS.find((x) => x.key === 'gramophone'), w)) if (g.k === 'music' && mine.has(g.id + '/' + g.f)) aired.add(g.id + '/' + g.f);
+    out.gramophone = { crate, aired: crate.filter((x) => aired.has(x)) };
   }
   for (const key of todo) {
     const of = new Map(), left = {};
@@ -1082,5 +1160,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
+  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
 }

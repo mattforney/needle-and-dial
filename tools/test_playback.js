@@ -832,17 +832,19 @@ async function falseEnd(browser) {
   return finish(t, name, problems);
 }
 
-// The Report link: it should fill in the issue form's fields with what's playing when it's pressed
-// (not when the card was drawn), open that in a new tab, and be gone between stations.
-const FORM_IDS = new Set(require('yaml').parse(fs.readFileSync(path.join(__dirname, '..', '.github', 'ISSUE_TEMPLATE', 'report.yml'), 'utf8')).body.map((x) => x.id).filter(Boolean));
+// The Report link: it should write an email to reports@ (7 Dec 2026) with what's playing when it's pressed (not when
+// the card was drawn), below a line asking what's wrong, and be gone between stations.
 const BUILD = (/const BUILD = '([^']*)'/.exec(HTML) || [])[1];
 const secs = (m) => m.split(':').reduce((s, x) => s * 60 + +x, 0);
 function lastRec(St, t) { for (let k = 0; k < 8; k++) { const p = SCH.at(St, t - 0.5); if (media(p)) return p; t = p.start; } return null; }
 function checkReport(St, href, now, problems) {
-  const u = new URL(href), q = Object.fromEntries(u.searchParams), who = St.call + ': ';
-  if (u.origin + u.pathname !== 'https://github.com/mattforney/needle-and-dial/issues/new' || q.template !== 'report.yml') problems.push(who + 'not the report form: ' + href.slice(0, 90));
-  for (const k of Object.keys(q)) if (k !== 'template' && k !== 'title' && !FORM_IDS.has(k)) problems.push(`${who}fills in "${k}", which the form doesn't have`);
-  if (!(q.title || '').startsWith('Report: ' + St.call + ' · ')) problems.push(who + 'title is ' + q.title);
+  const who = St.call + ': ', m = /^mailto:([^?]+)\?subject=([^&]*)&body=(.*)$/.exec(href || '');
+  if (!m || m[1] !== 'reports@needleanddial.com') { problems.push(who + 'not an email to reports@: ' + String(href).slice(0, 90)); return NaN; }
+  const title = decodeURIComponent(m[2]), body = decodeURIComponent(m[3]).split('\r\n'), lines = {};
+  for (const l of body) { const x = /^([A-Z][\w ]+): (.*)$/.exec(l); if (x) lines[x[1]] = x[2]; }
+  const q = { station: lines.Station, build: lines['Site version'], aired: lines.Aired, recording: lines.Recording, position: lines['Time in the recording'], before: lines['Just before'] };
+  if (!body[0].startsWith('What’s wrong?') || body.indexOf('— Filled in by the radio —') < 1) problems.push(who + 'the email does not ask what is wrong above what the radio filled in');
+  if (!title.startsWith('Report: ' + St.call + ' · ')) problems.push(who + 'subject is ' + title);
   if (q.station !== `${St.call} ${St.fLabel} · ${St.name}`) problems.push(who + 'station is ' + q.station);
   if (q.build !== BUILD) problems.push(`${who}build is ${q.build}, page is ${BUILD}`);
   const c = SCH.at(St, now), aired = Date.parse((/(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)$/.exec(q.aired || '') || [])[1]) / 1000;
@@ -859,8 +861,7 @@ async function reportLink(browser) {
   const sc = { at: end(a.c), first: a.c, lead: 40, len: {} };
   for (let t = sc.at - 45; t < sc.at + 5; t++) { const c = SCH.at(WHODUNIT, t); if (media(c)) sc.len[url(c.seg)] = c.seg.nd || c.seg.d; }
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
-  const { page, ctx } = t, problems = [], name = 'report link: what is playing when pressed';
-  await ctx.route('https://github.com/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Report a broadcast</title>' }));
+  const { page } = t, problems = [], name = 'report link: what is playing when pressed';
   const press = () => page.evaluate(() => { const l = document.querySelector('#card a.report'); if (!l) return null; l.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return { href: l.href, now: Date.now() / 1000 }; });
   // the Gramophone, a record (the card shows "Warming up" for a moment after power on)
   for (let i = 0; i < 20 && !(await page.evaluate(() => !!document.querySelector('#card a.report'))); i++) await sleep(150);
@@ -870,12 +871,12 @@ async function reportLink(browser) {
   await sleep(3000);
   const r2 = await press(), p2 = checkReport(S, r2.href, r2.now, problems);
   if (!(p2 - p1 >= 2 && p2 - p1 <= 4.5)) problems.push(`pressed 3 s later, the time into the record went from ${p1} to ${p2} s`);
-  // a real click opens the form in a new tab, with what's playing at the click
-  const [tab] = await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }), page.click('#card a.report')]);
+  // a real click writes the email with what's playing at the click (the test keeps the mail app from opening: its
+  // listener runs after the page's, which fills the link in as the click comes)
+  await page.evaluate(() => document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a.report'); if (a) { window.__mailto = a.href; e.preventDefault(); } }));
+  await page.click('#card a.report');
   const at = await pageNow(page);
-  await tab.waitForLoadState('domcontentloaded').catch(() => {});
-  checkReport(S, tab.url(), at, problems);
-  await tab.close();
+  checkReport(S, await page.evaluate(() => window.__mailto), at, problems);
   // Whodunit, a program station
   await page.evaluate(() => window.SKY.sweepTo('AM', 640, 1));
   let r3 = null;
@@ -918,6 +919,32 @@ if (snapshotted) {
 }
 const HTML_GAP = snapshotted ? inlined(INLINE_GAP) : HTML;
 const SCH_GAP = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_GAP)) : null;
+// A promo with an opener or a name (src/engine.js promoTake) is two recordings the page joins into one break (annJoin):
+// each voice where promoTake placed it, quiet between them, the chime after (two of Whodunit's sweepers stand in).
+async function promoJoin(browser) {
+  const sc = { at: end(a.c), first: a.c, lead: 40, len: {} };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [], name = 'promo: an opener and its line, joined into one break';
+  const w = await page.evaluate(async () => {
+    const K = window.SKY, S = K.STATIONS.find((s) => s.key === 'whodunit'), sw = (K.ANN.whodunit || {}).sweeper || [];
+    if (sw.length < 2) return { err: 'Whodunit has fewer than two sweepers' };
+    const at2 = sw[0].end + 0.35, pick = { id: 'test-joined', parts: [Object.assign({}, sw[0], { at: 0 }), Object.assign({}, sw[1], { at: at2 })], end: at2 + sw[1].end };
+    const e = K.annPrep(S, pick, 20);
+    for (let i = 0; i < 150 && !e.ready && !e.failed; i++) await new Promise((r) => setTimeout(r, 100));
+    if (!e.ready) return { err: 'the joined break was never ready' };
+    const b = new DataView(await window.__T.bytes(e.url)), sr = b.getUint32(24, true), n = (b.byteLength - 44) / 2;
+    const peak = (t0, t1) => { let m = 0; for (let i = Math.max(0, Math.round(t0 * sr)); i < Math.min(n, Math.round(t1 * sr)); i++) m = Math.max(m, Math.abs(b.getInt16(44 + 2 * i, true)) / 32768); return m; };
+    return { len: n / sr, one: peak(0.4, sw[0].end - 0.3), gap: peak(sw[0].end + 0.05, at2 + 0.2), two: peak(at2 + 0.6, pick.end - 0.3), used: e.used, end: pick.end, chime: e.chime };
+  }).catch((e) => ({ err: String(e) }));
+  if (w.err) problems.push(w.err);
+  else {
+    if (Math.abs(w.len - 22) > 0.01) problems.push(`the break's recording runs ${w.len.toFixed(2)} s; expected 22`);
+    if (!(w.one > 0.1) || !(w.two > 0.1)) problems.push(`a voice missing: peaks ${w.one.toFixed(3)} and ${w.two.toFixed(3)}`);
+    if (!(w.gap < 0.01)) problems.push(`no quiet between the two: peak ${w.gap.toFixed(3)}`);
+    if (!w.chime || Math.abs(w.used - (w.end + 0.35 + 2.25)) > 0.3) problems.push(`the chime after the second voice: used ${w.used.toFixed(2)} s for a pick ending at ${w.end.toFixed(2)}`);
+  }
+  return finish(t, name, problems);
+}
 async function gapPlay(browser) {
   const name = 'load gap: start points, late loads, the gap';
   if (!SCH_GAP) return { name, ok: true, problems: [], log: '' };
@@ -1568,7 +1595,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push([sc.name + ' · ' + opt.label, () => run(browser, sc, opt)]);
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['soft legal ID read over a concert at the top of the hour', () => softPlay(browser)], ['soft legal ID read over a concert at the top of the hour · iPhone', () => softPlay(browser, IPHONE)],
     ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away', () => softPlay(browser, null, true)], ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away · iPhone', () => softPlay(browser, IPHONE, true)],

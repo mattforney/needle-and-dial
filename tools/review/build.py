@@ -6,6 +6,7 @@ artifact or opened from a local server. Nothing it writes belongs in the reposit
 
   python3 tools/review/build.py audition RENDER_DIR OUT_DIR --station numbers     a voice audition (voices.yml)
   python3 tools/review/build.py takes RECORDING_DIR OUT_DIR --station numbers     takes to approve (voice-package.yml)
+  python3 tools/review/build.py promos RECORDING_DIR OUT_DIR --preset blocks       every station's promo takes (voice-package.yml)
   python3 tools/review/build.py beds RUN_DIR OUT_DIR --preset jukebox             jingle beds (beds.yml)
   python3 tools/review/build.py jingles OUT_DIR --preset jukebox                  jingle takes, from audio/jingles
 
@@ -163,10 +164,57 @@ def jingles(a):
     print('wrote', out / 'index.html', sum(len(s['takes']) for s in st), 'takes')
 
 
+ZONES = {'et': 'Eastern', 'ct': 'Central', 'mt': 'Mountain', 'pt': 'Pacific'}
+PROMOS = {'season': 'The season', 'serials': 'Christmas serials', 'science': 'Hour of science', 'carol': 'A Christmas Carol',
+          'apollo': 'Apollo Eight', 'nye': "New Year's Eve", 'newyear': "New Year's Day", 'opener': 'Opener', 'shows': 'The shows',
+          'tonight': 'Tonight', 'dollar': 'Johnny Dollar', 'cadets': 'Young space cadets', 'buckaroos': 'Young buckaroos',
+          'ranger': 'The Lone Ranger', 'kinds': 'Every kind of story', 'children': "Children's stories", 'scifi': 'Science fiction',
+          'ghosts': 'Ghost stories', 'mysteries': 'Mysteries', 'writer': 'Writer of the week', 'sacred': 'Sacred hour',
+          'saturday': 'Saturday marathon', 'sunday': 'Sunday marathon', 'name': 'Names'}
+OPENED = ('shows', 'kinds', 'children', 'scifi', 'ghosts', 'sacred')  # the lines an opener goes before
+JOIN = 0.35  # seconds between two recordings played as one line, as the page joins them
+
+
+def promos(a):
+    """Every station's promo takes, openers and names, from a recording of voice-package.yml (the voice-package branch):
+    a timed line's four zones together, and how long a line runs with what the page joins to it (an opener before,
+    a name after), against the 12-second break."""
+    src, w = pathlib.Path(a.src), wording('promos', a.preset, a.copy)
+    m = json.loads((src / 'manifest.json').read_text(encoding='utf-8'))
+    out, st = fresh(a.out), []
+    for s in m['stations']:
+        cl = [c for c in s['clips'] if c['kind'] in ('promo', 'opener', 'name')]
+        if not cl:
+            continue
+        groups = {}
+        for c in cl:
+            dst = out / c['file']
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src / c['file'], dst)
+            g = c.get('promo') or c['kind']
+            groups.setdefault(g, []).append({'id': c['id'], 'zone': ZONES.get(c.get('zone'), ''), 'text': c['text'], 'file': c['file'],
+                                             'end': (c.get('voice') or [0, c['seconds']])[1]})
+        longest = {g: max(t['end'] for t in ts) for g, ts in groups.items()}
+        gs = []
+        for g, ts in groups.items():
+            note = ''
+            if g in ('saturday', 'sunday', 'writer') and 'name' in groups:
+                note = f"With its longest name after it: up to {longest[g] + JOIN + longest['name']:.1f} s"
+            elif g == 'opener':
+                after = [longest[x] for x in OPENED if x in groups]
+                note = f"Before its longest line: up to {ts[0]['end'] + JOIN + max(after):.1f} s" if after else ''
+            gs.append({'key': g, 'label': PROMOS.get(g, g), 'note': note, 'takes': ts})
+        st.append({'key': s['key'], 'call': s['call'], 'name': s['name'], 'voice': s['voice'], 'groups': gs})
+    page = fill('takes-promos.html', w)
+    assert page.count('/*TAKES*/null') == 1
+    (out / 'index.html').write_text(page.replace('/*TAKES*/null', inline({'stations': st})), encoding='utf-8')
+    print(sum(len(t['takes']) for s in st for t in s['groups']), 'takes for', len(st), 'stations in', out)
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__.split('\n\n', 1)[1])
     sub = ap.add_subparsers(dest='kind', required=True)
-    for kind, fn, src in [('audition', audition, 'RENDER_DIR'), ('takes', takes, 'RECORDING_DIR'), ('beds', beds, 'RUN_DIR'), ('jingles', jingles, None)]:
+    for kind, fn, src in [('audition', audition, 'RENDER_DIR'), ('takes', takes, 'RECORDING_DIR'), ('beds', beds, 'RUN_DIR'), ('jingles', jingles, None), ('promos', promos, 'RECORDING_DIR')]:
         p = sub.add_parser(kind)
         if src:
             p.add_argument('src', metavar=src)

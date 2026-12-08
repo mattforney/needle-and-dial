@@ -50,10 +50,20 @@ def head_catalog(week=None, left_off=True):
     k = week_index(now()) + 1 if week is None else week
     if 'jukebox' in out:
         out['jukebox'] = jukebox_crate(out['jukebox'], k)
+    crates = any(key in out for key in (*OTR, 'storytime')) or bool(out.get('gramophone', {}).get('s'))
+    left = otr_left_off(k - 1) if left_off and crates else {}
     if 'gramophone' in out:
         out['gramophone'] = gramophone_crate(out['gramophone'], k)
+        # Its Sunday-morning hour of sacred records (Matt's call of 6 Dec 2026): a crate of them a week (sacred_crate),
+        # and in a week of program blocks their hours (w), as blocks.py works them out.
+        if out['gramophone'].get('s'):
+            import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
+            w = blocks.sacred_hours(k) if blocks.blocks_week(k) else []
+            out['gramophone'] = sacred_crate(out['gramophone'], k, left.get('gramophone'), sacred_versions_before(k) if left_off else None,
+                                             sum(e - a for a, e in w) / 3600 if w else 1.0)
+            if w:
+                out['gramophone']['w'] = w
     if any(key in out for key in (*OTR, 'storytime')):
-        left = otr_left_off(k - 1) if left_off else {}
         # Program blocks (tools/blocks.py) from their first week, in a week without Christmas or New Year's programs:
         # the evenings and the weekend marathons ('n'), and a crate without the series that play only in their slots
         # or the episodes the blocks play that week.
@@ -140,7 +150,107 @@ def gramophone_crate(lib, k):
     was published, as its rights line says. So 1926's join in the week of 4 Jan 2027, the first to start in 2027
     (Matt's call, 4 Dec 2026); its Christmas and New Year's records go by the same rule."""
     year = int(week_date(k)[:4])
-    return dict(lib, e=[e for e in lib['e'] if int(e.split('|')[3]) + 101 <= year])
+    out = dict(lib, e=[e for e in lib['e'] if int(e.split('|')[3]) + 101 <= year])
+    if 's' in lib:  # its sacred records, for the Sunday-morning hour, by the same rule
+        out['s'] = [e for e in lib['s'] if int(e.split('|')[3]) + 101 <= year]
+    return out
+
+
+# Hours of the Gramophone's Sunday-hour records a week's crate holds for each hour of the block: room for the schedule
+# to fill the hour to the second from them, as it fills any hour; what it doesn't play leads the next week's crate.
+SACRED_CRATE = 2.5  # 1.5 left up to 41 s of an hour unfilled in a trial of 17 weeks; 2.5, 9 s at most
+
+
+def _sacred_key(e):
+    p = e.split('|')
+    return p[0] + '/' + p[1]
+
+
+def _hash(key):
+    return hashlib.sha256(key.encode('utf-8')).hexdigest()
+
+
+def sacred_entries(lines):
+    """The Gramophone's Sunday-hour records as its rotation takes them, {key: lines}: a title with versions (their
+    mark, a line's eighth field, research/library/build.py gramophone_sacred) one entry, 'g:' and the mark, its versions
+    in the order of a hash of each (as show_key orders 6925's shows); a record in parts one, 'r:' and its item, its parts
+    in order; any other record one, its item/file."""
+    ent = {}
+    for e in lines:
+        p = e.split('|')
+        key = 'g:' + p[7] if len(p) > 7 and p[7] else 'r:' + p[0] if len(p) > 6 and p[6] else p[0] + '/' + p[1]
+        ent.setdefault(key, []).append(e)
+    for key, ls in ent.items():
+        ls.sort(key=lambda e: _hash(_sacred_key(e)) if key.startswith('g:') else int(e.split('|')[6].split('/')[0]) if key.startswith('r:') else 0)
+    return ent
+
+
+def sacred_versions_before(k):
+    """Each title's version up next as the week before's snapshot has them (its Gramophone's v), or None."""
+    s = in_effect(load_snapshots(), k - 1)
+    return ((s or {}).get('catalog', {}).get('gramophone') or {}).get('v')
+
+
+def sacred_crate(lib, k, left=None, prev=None, hours=1.0):
+    """The Gramophone's Sunday-hour records for schedule week k (lib: its catalog that week, gramophone_crate's), as
+    story_crate takes Story Hour's stories. Its entries (sacred_entries) stand end to end in the order of a hash of
+    each key, so one added or taken out leaves the rest in order, round and round. Week k's crate is every entry of
+    the week before's crate it didn't play, in that crate's order, then the next in order after the week before's
+    last, to SACRED_CRATE hours of records for each hour of the block (hours): `left`, otr_left_off's {'crate',
+    'aired'} for the Gramophone the week before, by item/file. The engine plays a crate in its order, so each entry
+    plays once a pass, none skipped and none twice, and a week without the hour (a holiday week's) leaves the crate
+    as it was. A title with versions plays one a turn (Matt's call of 7 Dec 2026: every version kept, no two in a
+    week): the one up next (prev: the week before's {mark: item/file}), and once it has played, the one after it in
+    the title's order; a version gone since, the next one there. The catalog says so ('o': the week; 'v': each title's
+    version up next). Without a week before from a crate, from the order's start, each title at its first version."""
+    ent = sacred_entries(lib.get('s', []))
+    order = sorted(ent, key=_hash)
+    of = {_sacred_key(e): key for key, ls in ent.items() for e in ls}
+    aired = set(left.get('aired', [])) if left else set()
+    v = {}
+    for key, ls in ent.items():
+        if not key.startswith('g:'):
+            continue
+        vs = [_sacred_key(e) for e in ls]
+        up = (prev or {}).get(key[2:])
+        if up not in vs:  # none yet, or one gone since: the next there after it
+            later = [x for x in vs if up and _hash(x) > _hash(up)]
+            up = later[0] if later else vs[0]
+        hit = [x for x in vs if x in aired]  # it played the week before: the one after the version it played
+        if hit:
+            up = vs[(vs.index(hit[0]) + 1) % len(vs)]
+        v[key[2:]] = up
+
+    def lines_of(key):
+        return [e for e in ent[key] if _sacred_key(e) == v[key[2:]]] if key.startswith('g:') else ent[key]
+
+    pick, have, t, want = [], set(), 0.0, SACRED_CRATE * hours * 3600
+
+    def add(key):
+        nonlocal t
+        pick.append(key)
+        have.add(key)
+        t += sum(float(e.split('|')[2]) for e in lines_of(key))
+
+    start = 0
+    if left:
+        before = list(dict.fromkeys(of[x] for x in left.get('crate', []) if x in of))
+        played = {of[x] for x in aired if x in of}
+        for key in before:
+            if key not in played:
+                add(key)
+        at = {key: n for n, key in enumerate(order)}
+        start = (at[before[-1]] + 1) % len(order) if before and order else 0
+    for n in range(len(order)):
+        if t >= want:
+            break
+        key = order[(start + n) % len(order)]
+        if key not in have:
+            add(key)
+    out = dict(lib, s=[e for key in pick for e in lines_of(key)], o=k)
+    if v:
+        out['v'] = dict(sorted(v.items()))
+    return out
 
 
 # The old-time radio stations' episodes a week: every episode of their series runs to thousands of hours a station,
@@ -203,7 +313,8 @@ def otr_left_off(week, snapshots=None):
     station whose week came from a crate, {series: ['after', item/file, air date]} for the last of its crate episodes
     the week played, or ['at', ...] for the first, where it played none; and where Story Hour's week came from a
     crate, 'storytime': {'crate': its stories in order, 'aired': those the week played}, each by its first file's
-    item/file. {} where no week came from a crate."""
+    item/file; and the Gramophone's Sunday-hour records the same way ('gramophone', each line's item/file). {} where no
+    week came from a crate."""
     cmd = ['node', str(ROOT / 'tools' / 'left_off.js'), str(week)] + ([str(snapshots)] if snapshots else [])
     return json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout or '{}')
 

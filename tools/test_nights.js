@@ -1,6 +1,7 @@
 // Program blocks in the engine (src/engine.js nightTargets): every episode a block week's snapshot gives a station's
 // nights and marathons is placed, in its window (or no later than the latest a crowded night may run), a fixed one on
 // its mark, and once: the rotation doesn't play it again that week; and the rotation leaves no dead air round them.
+// The Gramophone's Sunday-morning hour holds its sacred records alone, and they play nowhere else.
 // Run by tools/test_blocks.py, which writes the week's snapshot:
 //
 //   node tools/test_nights.js SNAPSHOT.json     ({from, brk, gap, catalog, levels})
@@ -32,6 +33,28 @@ for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storyti
       if (it.fx != null && Math.abs(g.s - it.fx) > 60) bad(`${key} ${monday}: ${it.a} (${it.y}) at ${day(g.s)}, not on its mark ${day(it.fx)}`);
       if (all.length > 1) twice.push(`${key}: ${it.a} (${it.y || 'undated'}) at ${all.map((x) => day(x.s)).join(' and ')}`);
     }
+  }
+}
+// The Gramophone's Sunday-morning hour (its blockSongs, in the hours the snapshot names): only its sacred records in
+// the hour, none of them outside it, and one version of a title.
+{
+  const S = api.STATIONS.find((x) => x.key === 'gramophone'), BH = (P.blockHours && P.blockHours.gramophone) || [];
+  const sacred = new Set((P.g78_sacred || []).map((x) => x.id + '/' + x.f));
+  const when = (s) => new Date((ws + s) * 1000).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+  if (sacred.size) {
+    if (!BH.length) bad(`gramophone ${monday}: no Sunday-morning hour`);
+    for (const [a, e] of BH) if (when(a) !== 'Sun 08:00' || e - a !== 3600) bad(`gramophone ${monday}: its sacred hour is ${when(a)} for ${(e - a) / 60} minutes, not Sunday 8 to 9 AM Eastern`);
+    let n = 0;
+    const marks = new Map((P.g78_sacred || []).filter((x) => x.g).map((x) => [x.id + '/' + x.f, x.g])), heard = new Set();
+    for (const g of api.buildStation(S, w, P)) {
+      if (g.k !== 'music') continue;
+      const key = g.id + '/' + g.f, inHour = BH.some(([a, e]) => g.s >= a && g.s < e);
+      if (inHour) { n++; if (!sacred.has(key)) bad(`gramophone ${monday}: ${g.t} in the sacred hour, not one of its sacred records`); }
+      else if (sacred.has(key)) bad(`gramophone ${monday}: the sacred record ${g.t} at ${when(g.s)}, outside its hour`);
+      // a title's versions (Matt's call of 7 Dec): one a week
+      if (marks.has(key)) { if (heard.has(marks.get(key))) bad(`gramophone ${monday}: two versions of ${g.t} in a week`); heard.add(marks.get(key)); }
+    }
+    if (BH.length && n < 10) bad(`gramophone ${monday}: ${n} records in its Sunday-morning hour`);
   }
 }
 for (const t of twice) bad('plays twice in the week: ' + t);

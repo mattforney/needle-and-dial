@@ -70,6 +70,20 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
       if (JSON.stringify(mine.before[w]) !== JSON.stringify(want[w])) bad(`the page's spacing record for week ${w} isn't the snapshots' (python3 tools/build.py)`);
       for (const S of STATIONS) if (S.type === 'prog' && JSON.stringify(sch.forWeek(S, w).map(cut)) !== JSON.stringify(buildStation(S, w, Pof(w), undefined, want[w] && want[w][S.key]).map(cut))) bad(`${S.call}: the page's week ${w} isn't the one the snapshots give`);
     }
+    // Each of the page's weeks carries the levels of every recording it plays, the snapshots' own (tools/build.py
+    // named_only leaves out only the files a week doesn't name): its gain and its trims, for every station. Mission
+    // Control's tapes aside, which carry theirs only for the weeks they air (airing_only).
+    const levelsOf = (P) => {
+      const m = new Map(), seen = new Set();
+      const walk = (o) => { if (!o || typeof o !== 'object' || seen.has(o)) return; seen.add(o); if (Array.isArray(o)) return o.forEach(walk); if (typeof o.id === 'string' && typeof o.f === 'string') { if (!o.tape) m.set(o.id + '/' + o.f, [o.gain, o.skip, o.out].join(',')); return; } Object.values(o).forEach(walk); };
+      walk(P);
+      return m;
+    };
+    for (const s of mine) {
+      const want = levelsOf(Pof(s.week));
+      let n = 0;
+      for (const [k, v] of levelsOf(s.P)) if (want.has(k) && want.get(k) !== v && n++ < 5) bad(`the page's week of ${s.from}: ${k} hasn't the snapshots' levels (${v || 'none'}, not ${want.get(k)})`);
+    }
     if (/<link rel="preload" href="weeks\//.test(head)) bad('a preload of a week: WebKit fetches it twice, beside the head script');
   }
 }
@@ -849,6 +863,33 @@ for (const S of STATIONS) {
     spread.push(`${S.key} ${lo}–${hi} (median ${med})`);
   }
   console.log(`fair airplay over four weeks: ${spread.join(', ')}`);
+}
+// Promos (Matt's calls of 7 Dec 2026): every other sweeper break goes to a line whose window holds it, the one that aired
+// longest ago, none again within four hours; the take is the listener's zone's, the opener before and the name after.
+{
+  const { promoPass, promoTake, promoZone, annChoose, PROMO_SPACE, PROMO_JOIN, weekOf, HOUR: H } = api;
+  const mk = () => { const g = []; for (let i = 0; i < 48; i++) g.push({ k: 'imaging', s: i * 1800, d: 12, n: i }, { k: 'prog', s: i * 1800 + 12, d: 1788 }); return g; };
+  const W = [[0, 24 * H, 'shows', '', 0], [6 * H, 19 * H, 'tonight', '', 0], [0, 13 * H, 'saturday', 'dragnet', 0]];
+  const P = { pw: { from: '2027-01-04', s: { whodunit: W } } }, S = { key: 'whodunit' }, week = weekOf('2027-01-04');
+  const segs = promoPass(S, week, P, mk()), brks = segs.filter((g) => g.k === 'imaging');
+  if (brks.some((g, i) => g.pr && i % 2 === 0)) bad('promos: a promo in a break that isn\'t every other one');
+  if (brks.some((g) => g.pr && !W.some((w) => w[2] === g.pr[0] && g.s >= w[0] && g.s < w[1]))) bad('promos: a promo outside its line\'s window');
+  const by = {}; for (const g of brks) if (g.pr) (by[g.pr[0]] = by[g.pr[0]] || []).push(g.s);
+  for (const [line, ts] of Object.entries(by)) if (ts.some((x, i) => i && x - ts[i - 1] < PROMO_SPACE)) bad(`promos: ${line} twice within ${PROMO_SPACE / H} hours`);
+  if (Object.keys(by).sort().join() !== 'saturday,shows,tonight') bad(`promos: every line in its window gets its turn (${Object.keys(by)})`);
+  if ((brks.find((g) => g.pr && g.pr[0] === 'saturday') || {}).pr + '' !== 'saturday,dragnet,0') bad('promos: a marathon line carries its series\' name');
+  if (JSON.stringify(promoPass(S, week, P, mk())) !== JSON.stringify(segs)) bad('promos: the same week, the same promos');
+  if (promoPass(S, week + 1, P, mk()).some((g) => g.pr)) bad('promos: a week\'s windows used in another week');
+  const a = { promo: [{ id: 'promo-shows', p: 'shows', z: '', end: 5, v0: 0.3 }, { id: 'promo-tonight-et', p: 'tonight', z: 'et', end: 6, v0: 0.3 }, { id: 'promo-tonight-ct', p: 'tonight', z: 'ct', end: 5.8, v0: 0.3 }],
+    opener: [{ id: 'opener', end: 1.7, v0: 0.3 }], names: [{ id: 'name-dragnet', nm: 'dragnet', end: 1.6, v0: 0.3 }], sweeper: [{ id: 'sweeper-1', end: 4 }] };
+  if (promoTake(a, { pr: ['tonight', '', 0] }, 'ct').id !== 'promo-tonight-ct' || promoTake(a, { pr: ['tonight', '', 0] }, 'mt').id !== 'promo-tonight-et') bad('promos: the zone\'s take, Eastern\'s where there is none');
+  const op = promoTake(a, { pr: ['shows', '', 1] }, 'pt');
+  if (!op || op.id !== 'opener+promo-shows' || Math.abs(op.parts[1].at - (1.7 + PROMO_JOIN - 0.3)) > 1e-9 || Math.abs(op.end - (op.parts[1].at + 5)) > 1e-9) bad(`promos: the opener before its line, a breath apart (${op && op.id})`);
+  if (promoTake(a, { pr: ['saturday', 'dragnet', 0] }, 'et') !== null || promoTake({ ...a, promo: [...a.promo, { id: 'promo-saturday-et', p: 'saturday', z: 'et', end: 2.6, v0: 0.3 }] }, { pr: ['saturday', 'suspense', 0] }, 'et') !== null) bad('promos: no promo without its line or its name');
+  if (annChoose(a, { k: 'imaging', n: 0, pr: ['shows', '', 1] }, 11).id !== 'opener+promo-shows' || annChoose(a, { k: 'imaging', n: 0, pr: ['shows', '', 1] }, 6).id !== 'sweeper-1') bad('promos: a promo that fits its break, the sweeper where it doesn\'t');
+  const t = (y, m, d) => Date.UTC(y, m - 1, d, 18) / 1000;
+  const zones = [[t(2027, 1, 4), -360, 'ct'], [t(2027, 7, 4), -360, 'mt'], [t(2027, 7, 4), -420, 'pt'], [t(2027, 1, 4), -420, 'mt'], [t(2027, 1, 4), -600, 'et'], [t(2027, 1, 4), 0, 'et'], [t(2027, 7, 4), -240, 'et']];
+  for (const [when, local, want] of zones) if (promoZone(when, local) !== want) bad(`promos: a clock ${local} minutes from UTC on ${new Date(when * 1000).toISOString().slice(0, 10)} should hear ${want}, not ${promoZone(when, local)}`);
 }
 // URL sanity
 console.log(ia(P.works[0].items[0].id, P.works[0].items[0].f));

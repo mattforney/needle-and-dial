@@ -60,14 +60,19 @@ function loadCatalog(root = ROOT) {
     for (const v of Object.values(o)) walk(v, pool, series);
   };
   for (const [pool, v] of Object.entries(P)) walk(v, pool, '');
-  // Who plays what: four weeks of every station's schedule.
-  const byPool = {};
-  for (const S of api.STATIONS) for (let w = 0; w < 4; w++) for (const g of api.buildStation(S, w, P)) {
+  // Who plays what: five weeks of every station's schedule, this one (ND_NOW for a test) and the four from the
+  // catalog's, which is next week's. They were the first four weeks (23 Nov to 20 Dec 2026), which in the week of 7 Dec
+  // left Christmas Day's poems on no station.
+  const byPool = {}, k0 = api.weekAt((process.env.ND_NOW ? Date.parse(process.env.ND_NOW) : Date.now()) / 1000);
+  for (const S of api.STATIONS) for (let w = k0; w < k0 + 5; w++) for (const g of api.buildStation(S, w, P)) {
     const x = g.f && files.get(g.id + '/' + g.f);
     if (!x) continue;
     x.stations.add(S.call); (byPool[x.pool] = byPool[x.pool] || new Set()).add(S.call);
     if (!x.a && g.a) x.a = g.a;
   }
+  // A pool none of the five weeks plays, that a station names as its own: that station's (the Gramophone's Sunday-hour
+  // records, which every week carries and only the weeks of the program blocks play).
+  for (const S of api.STATIONS) for (const k of ['songs', 'blockSongs']) if (S[k] && !byPool[S[k]]) byPool[S[k]] = new Set([S.call]);
   for (const x of files.values()) if (!x.stations.size && byPool[x.pool]) x.stations = new Set(byPool[x.pool]);
   const sources = fs.readdirSync(path.join(root, 'catalog')).filter((n) => n.endsWith('.json')).map((n) => [n, fs.readFileSync(path.join(root, 'catalog', n), 'utf8')]);
   // An identifier sits in a catalog as a JSON string of its own or at the start of a '|'-separated entry.

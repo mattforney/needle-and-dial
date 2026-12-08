@@ -19,11 +19,12 @@ on:
       library:
         description: >-
           catalog: every file the stations play, from catalog/ as it stands; numbers: 6925's whole library; jukebox: the
-          Jukebox's whole library; holiday: the Christmas and New Year's programs; otr: the old-time radio stations'
+          Jukebox's whole library; gramophone: the Gramophone's whole library, its Sunday hour's records and every
+          year's; holiday: the Christmas and New Year's programs; otr: the old-time radio stations'
           whole libraries, not only a week's crate; storytime: Story Hour's whole library; more: every copy of the series
           Matt asked for more of (research/library/more.json)
         type: choice
-        options: [catalog, numbers, jukebox, holiday, otr, storytime, more]
+        options: [catalog, numbers, jukebox, gramophone, holiday, otr, storytime, more]
         default: catalog
 
 permissions:

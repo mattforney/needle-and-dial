@@ -58,6 +58,26 @@ station's full playlist on request.
 - The legal ID opens each hour.
 - From 7 December a sweeper plays between records about every quarter hour: before the first record to start at or
   after :15, :30 and :45.
+- From the week of 4 January 2027, in the weeks of the program blocks, the Gramophone gives Sunday mornings from 8 to 9
+  Eastern to its sacred records (Matt's call of 6 Dec 2026; `schedule.blocks.sacred` in `src/stations.json`): hymns,
+  sacred songs, spirituals and liturgical music from 1901 to 1926, which play only then. They are those it held as
+  sacred (one copy of each) and a hymn that was in its rotation, then every sacred record of the Great 78 Project's that
+  the survey found (`research/library/survey.py sacred`) and the rules let in, by their subjects or a hymn's title
+  (`gramophone_sacred` in `research/library/build.py`, through the Gramophone's word list): one record of each title
+  and performer, the most downloaded copy, and every version of a title (Matt's call of 7 Dec), the versions sharing a
+  mark, a line's eighth field. Christmas's are left to the Christmas programming; Easter's, Thanksgiving's and the
+  Jewish holidays' are reserved for their seasons; a national anthem, an opera's or a stage work's aria, a sermon, a
+  love song or a song that only names a hymn stays out.
+- The hour goes round them as Story Hour goes round its stories (`sacred_crate` in `tools/ndlib.py`). Each week's
+  snapshot carries a crate of them, two and a half hours' worth (`SACRED_CRATE`, room for the schedule to fill the hour
+  to the second), in the order of a hash of each entry, so one added or taken out leaves the rest in order; the engine
+  plays the crate in its order (`blockSongs` on the Gramophone's line), and the next week's starts with what the week
+  before didn't play (`crateLeftOff` in `src/engine.js`, through `tools/left_off.js`). A title with versions is one
+  entry, and each turn plays its next version (the snapshot's `v`), so no two versions air in a week. An entry comes
+  round about every 11 weeks: in a trial from 4 January, all 198 played before any came back. A block week's snapshot
+  also carries the hour (`w`, worked out in Eastern time by `tools/blocks.py sacred_hours`); a week without it (a holiday
+  week's) leaves the crate as it was. The measuring's `gramophone` library measures the records, every year's, with
+  the rest of the Gramophone's.
 
 ## The old-time radio stations
 
@@ -109,6 +129,51 @@ station's full playlist on request.
   (`crateLeftOff`) counts the block's plays, so the hour goes through them in order from week to week.
 
 
+## Program blocks: the evenings, from 4 Jan 2027
+
+From the week of 4 January 2027 (`schedule.blocks` in `src/stations.json`, Matt's calls of 6 Dec 2026 in the plan
+"Program blocks for the spoken-word stations"), in every week without Christmas or New Year's programs, the
+old-time radio stations' evenings play their series as they first aired, and Story Hour's evenings go to kinds of story
+(below). `tools/blocks.py` works each week out, `tools/ndlib.py head_catalog` puts it in the week's snapshot (`n`, a
+station's nights), and the engine plays each item at its time (`nightTargets` in `src/engine.js`); the rotation plays
+the rest of the week as before, without what the blocks play that week. `python3 tools/blocks.py --week 2027-01-04`
+prints a week's nights; `tools/test_blocks.py` checks a year of them, and `tools/test_nights.js` that the engine places
+every one.
+
+- **Prime time** (Eastern; a window's `over` is how late a crowded night may run):
+
+  | Station | Evening | Earlier, for children |
+  |---|---|---|
+  | Whodunit | 7 to 11 PM | |
+  | Midnight | 9 PM to 1 AM | |
+  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM: Space Patrol, Tom Corbett, Buck Rogers, Planet Man |
+  | Prairie | 8 to 11 PM | 5 to 8 PM: The Lone Ranger, Challenge of the Yukon, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Lightning Jim |
+  | Laugh Line | 7 to 10 PM | |
+
+- A night plays each series' next week of its first run: the episodes of one week, each on the weekday it first aired
+  (from its air date), a week of the run a week, in air-date order. A series that moved nights moves with them; one at
+  the end of its run rests as many weeks as it ran, its slots going back to the rotation, then starts again. A night's
+  order is by length of run, longest first, after the known original slots (`fixed`): the Jack Benny Program at 7 PM
+  on Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, and Johnny Dollar's 1955 to 1956 serial at
+  8 on weeknights. A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so
+  no chapter turns up out of place; Planet Man, a serial without dates, is a strip (`strips`), its chapters in order on
+  weeknights. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call of
+  6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
+  Adventures of Frank Race, Box 13 and Bold Venture; Midnight's Obsession, The Devil and Mr. O, The Weird Circle, Murder
+  at Midnight, The Sealed Book and Chet Chetter's Tales from the Morgue; Prairie's Frontier Town and Lightning Jim;
+  Laugh Line's The Damon Runyon Theatre and Bright Star.
+- **Marathons.** Saturday and Sunday from 1 PM, each station plays one series for one to three hours by the length of
+  its run (200 episodes or more, three; 100, two; 26, one), from where its last marathon ended, the series in turn,
+  longest run first. A series' first marathon starts halfway through its run, so its marathons and its evenings don't
+  play the same episodes for years, and a marathon passes over what that week's evenings play.
+- **Placing them.** The engine's clock rules hold (a program of up to 14:50 on a quarter hour, up to 29:50 on the hour
+  or half hour, up to 59:50 on the hour): the fixed items on their marks, then the rest in order, each in the first
+  slot it fits from the night's start, so a crowded night sheds its least-run series, which the rotation plays anyway,
+  never a serial or a short series. In a block week, a rotation program that would run into a night's exact time gives
+  way to one of the others waiting that ends before it (`nightsOn` in `buildStation`), so the time before a night
+  doesn't go to filler.
+
+
 ## Story Hour
 
 - Story Hour reads every story of the LibriVox collections the survey found in each of its categories (Matt's picks,
@@ -131,6 +196,30 @@ station's full playlist on request.
   the week before as the page does (`crateLeftOff`, `tools/left_off.js`), and the next crate is the stories that week
   didn't play, in order, then the next after its last. So no story is skipped and none plays twice before every story
   has played once: about fourteen weeks a pass. Christmas's stories and the poems play beside the crate.
+- **Its evenings, from 4 Jan 2027** (`schedule.blocks.story`, Matt's calls of 6 Dec; `story_nights` in
+  `tools/blocks.py`): children's stories 6 to 7 PM Eastern; science fiction 8 to 10 (Sundays 8 to 9); ghost and horror
+  stories 10 PM to 2 AM; mysteries and detective stories Saturday and Sunday 2 to 5 PM; and Sundays at 9 PM an hour of
+  one writer, a different one each week, from the writers with 15 stories or more, most hours first (41 of them, Arthur
+  Conan Doyle first). A story's genre is its collection's (`g` in `catalog/storytime.json`, from
+  `research/library/build.py`). Each genre's stories stand in a queue, round and round: a window takes, of the next
+  twelve, the one that leaves the least air on Story Hour's clock (a story under an hour ends by the top of the hour, a
+  part over it starts on the hour), less a minute for each pick a story has waited through, so none waits for ever; a
+  played story goes to the back, so none comes back before all but eleven of its genre's others have played, and every
+  one plays within the year. Each part goes into the snapshot with its time, and the engine plays it there. A story
+  played in its genre's hours goes to the back of its writer's queue too, and the other way round; the rest of the day
+  plays none of the genre stories, and none by a writer whose hour is within two weeks. The queues pick up from what
+  the snapshots before aired (`story_past` in `tools/ndlib.py`), so a change to the catalog doesn't rewrite what
+  played. The windows run 80 to 85% genre stories; poems fill most of the rest.
+- The poems fill the minutes between stories, some 29 hours of Story Hour's week, and ride every week whole (Matt's
+  call of 6 Dec, more poems): 639 from 29 of LibriVox's Short Poetry Collections (`research/library/survey.py poems`),
+  the two Story Hour had first, then the most downloaded, until the pool holds 600 poems, so each plays about twice a
+  week (it had 45, each about 21 times). A poem is a file of 20 seconds to 5 minutes, none for a holiday (the Christmas
+  programming has its own) and none by a writer of dialect pieces Matt hasn't heard; one reading of each, the cleanest
+  by the measuring, as the stories are chosen; the titles and poets the Archive's tags got wrong put right
+  (`POEM_TITLES`, `POETS` in `research/library/build.py`). Its hymns, prayers and spirituals, and its Christmas poems,
+  are the Christmas programming's (Matt's calls of 6 Dec, `POEMS_CHRISTMAS`): on Christmas Eve from noon and Christmas
+  Day they fill Story Hour's minutes with the programming's other poems. Spenser's "Easter" is kept for Easter
+  programming in 2027, if there is some (`POEMS_LATER`), as the Gramophone's Easter Fantasia is.
 
 ## Stations with clocks of their own
 
@@ -157,6 +246,29 @@ station's full playlist on request.
   - Its library outlasts a week many times over, so each week's snapshot takes the next 180 hours of shows in a fixed
     order. Each show's place comes from a hash of its own Archive item and file, so a show added to the library or
     taken out of it moves the others by its length and leaves their order alone.
+
+## Promos
+
+- From 14 December 2026 (Matt's calls of 7 Dec, in the doc "Sweepers for the program blocks: scripts"), every other
+  station break that would carry a sweeper may carry a promo for the station's programs instead, in the station's own
+  voice (the `promo` lines in `tools/voices/scripts.txt`). It fits the break a sweeper would, so no program moves:
+  `tools/test_promos.py` checks that every take, joined to its opener or to the station's longest name, fits a
+  station break (`BREAK` less the load gap, with the take's tail). Some breaks between programs run shorter, and a
+  promo too long for one plays the sweeper instead.
+- `tools/promos.py` works out from each week's snapshot when each line may air (`pw` in the week's file beside the page),
+  so a line names only what that week plays: the Christmas lines until their moments (A Christmas Carol's until 6 PM
+  on Christmas Eve) and the seasonal ones until the Christmas programs end; in the week before the blocks, the lines
+  with no day of their own, after the opener ("Starting January fourth."); in a block week, a "tonight" line from
+  6 AM until its block on the days the block plays, so "today" is one day in all four zones, the marathon lines until
+  their start with the week's series, the writer of the week until Sunday's hour, Johnny Dollar's line in a week the
+  serial plays all five weeknights, the Lone Ranger's on the days he rides at 7:30.
+- `promoPass` in `src/engine.js` gives each such break to the line whose window holds it that aired longest ago, none
+  again within four hours (`PROMO_SPACE`): the same for every listener.
+- The page plays the take for the listener's clock (`promoTake`, `promoZone`): a line that names a time was recorded
+  once for each mainland zone, Eastern's saying "Eastern", and the zone is the one whose offset from Eastern the
+  listener's clock has then, so Arizona hears Mountain's in winter and Pacific's in summer, and everyone outside the
+  four zones hears Eastern's. An opener goes before a line that needs it and a name after a line that ends in a colon,
+  joined a breath apart (`PROMO_JOIN`). A station without every recording a promo needs plays its sweeper instead.
 
 The schedule's settings (the weeks' start, the load gap, the break, the soft legal ID's first week, 6925's 180 hours,
 the old-time radio stations' crates)
