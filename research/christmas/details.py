@@ -237,16 +237,17 @@ def drop_cut(H, meas):
 
 
 def jukebox_sides_out(H):
-    """The National Jukebox's sides are the Jukebox's at Christmas too, not the Gramophone's (Matt's call, 8 Dec 2026:
+    """The National Jukebox's sides are the Jukebox's at Christmas too, not the Gramophone's (Matt's calls of 8 Dec 2026:
     the two stations' Christmas lineups differ, and 67 of the Gramophone's 260 Christmas records were Jukebox sides).
-    Those on the Jukebox's own Christmas list play there, on Christmas Eve and Christmas Day. The rest, carols whose
-    titles don't say Christmas ("Silent night", "Adeste fideles"), wait in its kept list: off the air at Christmas for
-    now, and kept out of the Jukebox's ordinary weeks with its other Christmas sides (tools/ndlib.py jukebox_crate,
-    which keeps out every item this file holds)."""
+    The Jukebox plays every one of them on Christmas Eve and Christmas Day: those its own Christmas list had, and the 28
+    carols whose titles don't say Christmas ("Silent night", "Adeste fideles"), which go onto its list, in year order
+    with the rest. As Christmas sides they stay out of its ordinary weeks (tools/ndlib.py jukebox_crate, which keeps
+    out every item this file holds)."""
     side = lambda e: e.split('|')[0].startswith('loc-jukebox-')  # noqa: E731
     have = {tuple(e.split('|')[:2]) for e in H['jukebox']['e']}
-    kept = set(H['jukebox'].get('kept', [])) | {e for e in H['gramophone']['e'] if side(e) and tuple(e.split('|')[:2]) not in have}
-    H['jukebox'] = dict(H['jukebox'], kept=sorted(kept))
+    add = [e for e in H['jukebox'].get('kept', []) + [e for e in H['gramophone']['e'] if side(e)] if tuple(e.split('|')[:2]) not in have]
+    add = list(dict.fromkeys(add))  # once each
+    H['jukebox'] = dict({k: v for k, v in H['jukebox'].items() if k != 'kept'}, e=sorted(H['jukebox']['e'] + add, key=lambda e: int(e.split('|')[3])))
     H['gramophone'] = dict(H['gramophone'], e=[e for e in H['gramophone']['e'] if not side(e)])
     return H
 
