@@ -36,7 +36,7 @@ import subprocess
 import sys
 
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, TABLE, catalog_levels, date_week, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index, week_start, with_policy
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -147,10 +147,11 @@ rp = ROOT / 'catalog' / 'rights.json'
 rj = json.loads(rp.read_text(encoding='utf-8')) if rp.exists() else {}
 rights = script_json({'licences': rj.get('licences', {}), 'items': rj.get('items', {})})
 tpl = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
-# The schedule engine (src/engine.js) goes in whole, between the markers tools/test_playback.js finds in a built page,
-# with its station table (src/stations.json) written in where the engine require()s it (audit M2). The engine is
-# code, written in as it is: it may not hold the sequences that would end its script element or keep it from ending.
-engine = (ROOT / 'src' / 'engine.js').read_text(encoding='utf-8')
+# The schedule engine (src/engine/, its parts joined: ndlib.engine_source) goes in whole, between the markers
+# tools/test_playback.js finds in a built page, with its station table (src/stations.json) written in where the engine
+# require()s it (audit M2). The engine is code, written in as it is: it may not hold the sequences that would end its
+# script element or keep it from ending.
+engine = engine_source()
 REQUIRE = "require('./stations.json')"
 assert engine.count(REQUIRE) == 1 and not any(x in engine.lower() for x in ('</script', '<!--', '<script'))
 ENGINE = '// ==ENGINE==\n' + engine.replace(REQUIRE, script_json(TABLE)) + '// ==/ENGINE=='
@@ -180,20 +181,26 @@ def changed_levels(a, b):
 # Mission Control's tapes air by the clock alone (tools/feed_airing.js), so a page needs the levels of only the
 # tapes that air in its weeks, and two weeks more in case a weekly rebuild is missed; the others' (most of 384
 # tapes, about 300 bytes each) stay in the snapshots. Programs and short pieces air any week: theirs all stay.
+# Every week keeps the same window, three weeks from its Monday, whatever else the page carries (audit A11, 8 Dec
+# 2026): a tape's levels set how long it plays, and so the fill after it in the feed's pass, and before this a week
+# that had the next on the page kept a window of one week, so Saturday's publish changed Mission Control's week
+# under its listeners. From the week of 14 Dec (schedule.feedEnds) a week carries, too, where each tape ends in its
+# slot as its snapshot plays it (feed_airing.js ends), so its week is the snapshot's whatever levels it carries.
+FEED_ENDS = date_week(TABLE['schedule']['feedEnds']['from'])
+
+
 def airing_only(weeks):
     out, at = [], lambda k: (week_start(k) - EPOCH).total_seconds()  # a week's start, in seconds from EPOCH
-    for i, s in enumerate(weeks):
+    node = lambda q: json.loads(subprocess.run(['node', str(ROOT / 'tools' / 'feed_airing.js')], input=json.dumps(q), capture_output=True, text=True, check=True).stdout)  # noqa: E731
+    for s in weeks:
         mc = (s.get('catalog') or {}).get('mission')
         if not mc or not s.get('levels'):
             out.append(s); continue
         k = date_week(s['from'])
-        t0 = at(k)
-        t1 = at(date_week(weeks[i + 1]['from'])) if i + 1 < len(weeks) else at(k + 3)
-        r = subprocess.run(['node', str(ROOT / 'tools' / 'feed_airing.js')], input=json.dumps({'catalog': s['catalog'], 'windows': [[t0, t1]]}),
-                           capture_output=True, text=True, check=True)
-        keep = {tuple(x) for x in json.loads(r.stdout)[0]}
+        keep = {tuple(x) for x in node({'catalog': s['catalog'], 'windows': [[at(k), at(k + 3)]]})[0]}
         tapes = {(m['i'], t.split('|')[0]) for m in mc.get('m', []) for t in m['t']}
-        out.append(dict(s, levels={item: {f: v for f, v in files.items() if (item, f) not in tapes or (item, f) in keep} for item, files in s['levels'].items()}))
+        cat = s['catalog'] if k < FEED_ENDS else dict(s['catalog'], mission=dict(mc, ends=node({'catalog': s['catalog'], 'levels': s['levels'], 'gap': s.get('gap', 0), 'brk': s.get('brk', 0), 'ends': True})))
+        out.append(dict(s, catalog=cat, levels={item: {f: v for f, v in files.items() if (item, f) not in tapes or (item, f) in keep} for item, files in s['levels'].items()}))
     return out
 
 
@@ -203,19 +210,6 @@ def airing_only(weeks):
 # 7,384. A file stays where its name is one of the catalog's fields (a line's, split at its bars) anywhere in the week:
 # one an item doesn't play that week but another names keeps a few bytes more, never fewer than the engine needs. The
 # snapshots keep them all. After crates_out, which takes the Jukebox's records and their levels into a file of their own.
-def fields_of(o, out):
-    """Every field of every string in o (a catalog), each line split at its bars, into the set out."""
-    if isinstance(o, str):
-        out.update(o.split('|'))
-    elif isinstance(o, dict):
-        for v in o.values():
-            fields_of(v, out)
-    elif isinstance(o, list):
-        for v in o:
-            fields_of(v, out)
-    return out
-
-
 def named_only(weeks):
     out = []
     for s in weeks:
@@ -233,6 +227,21 @@ def named_only(weeks):
     return out
 
 
+# A week's levels go on the page packed, each item's as a list in the order the page reads them (tools/pack_levels.js;
+# audit P5, 8 Dec 2026), not keyed by file name: the names are in the week's catalog already. The week of 7 Dec's
+# file was 536 KB compressed, 45% of it levels and most of that the names; packed, it is 405 KB. A later week's
+# levels then go on the page as the items whose lists differ from the week before's (changed_levels), each list in
+# the order of its own week's catalog, which the page has merged by then. After named_only, last.
+def packed(weeks):
+    todo = [s for s in weeks if s.get('levels')]
+    if not todo:
+        return weeks
+    r = subprocess.run(['node', str(ROOT / 'tools' / 'pack_levels.js')], input=json.dumps([{'catalog': s['catalog'], 'levels': s['levels']} for s in todo]),
+                       capture_output=True, text=True, encoding='utf-8', check=True)
+    lists = iter(json.loads(r.stdout))
+    return [dict(s, levels=next(lists)) if s.get('levels') else s for s in weeks]
+
+
 # The Jukebox's records go beside the page, a file a week (dist/jukebox/), which the page fetches once it's up
 # (loadCrates in the template): a year's records, up to some 1,600, would add a third to the page. In the page
 # the week's catalog keeps only the year (y), how many (n) and the file (src, named by its content so a browser's
@@ -244,13 +253,13 @@ def crates_out(weeks):
         if not jb or not jb.get('e'):
             out.append(s)
             continue
-        ids, lv = {e.split('|')[0] for e in jb['e']}, s.get('levels') or {}
-        body = json.dumps({'y': jb['y'], 'e': jb['e'], 'levels': {i: lv[i] for i in sorted(ids) if i in lv}}, ensure_ascii=False, separators=(',', ':'))
+        crate, kept = crate_levels(s.get('levels') or {}, {e.split('|')[0] for e in jb['e']}, s['catalog'])
+        body = json.dumps({'y': jb['y'], 'e': jb['e'], 'levels': crate}, ensure_ascii=False, separators=(',', ':'))
         name = f"jukebox/{hashlib.sha256(body.encode()).hexdigest()[:16]}.json"
         (ROOT / 'dist' / 'jukebox').mkdir(parents=True, exist_ok=True)
         (ROOT / 'dist' / name).write_text(body, encoding='utf-8')
         stub = {'k': 'jukebox', 'y': jb['y'], 'n': len(jb['e']), 'src': name}
-        out.append(dict(s, catalog=dict(s['catalog'], jukebox=stub), levels={i: v for i, v in lv.items() if i not in ids}))
+        out.append(dict(s, catalog=dict(s['catalog'], jukebox=stub), levels=kept))
     return out
 
 
@@ -265,16 +274,50 @@ def weeks_out(slim):
         name = f"weeks/{hashlib.sha256(body.encode()).hexdigest()[:16]}.json"
         (ROOT / 'dist' / 'weeks').mkdir(parents=True, exist_ok=True)
         (ROOT / 'dist' / name).write_text(body, encoding='utf-8')
-        out.append({'from': s['from'], 'src': name})
+        out.append(dict({'from': s['from'], 'src': name}, **({'parts': s['parts']} if s.get('parts') else {})))
     return out
+
+
+# Each station's records go in a file of their own beside the page too, dist/parts/, named by its content (audit P5,
+# 8 Dec 2026, Matt's call): the week's file keeps what the stations share (the promo windows, the ads, Christmas and New
+# Year's, the Jukebox's stub) and names each station's part, so the page plays a station once its own file is in, not
+# after the whole week. A part unchanged from the week before is the same file, fetched once. Each part's levels are
+# packed against the part read alone, and the week's own against its shared lists (tools/pack_levels.js split,
+# src/engine.js packPart), the reading the page unpacks with. Every week's file is whole: no week rests on the one
+# before it, as a later week did when it carried only what changed.
+def parts_out(weeks):
+    r = subprocess.run(['node', str(ROOT / 'tools' / 'pack_levels.js')], input=json.dumps({'split': [{'catalog': s['catalog'], 'levels': s.get('levels') or {}} for s in weeks]}),
+                       capture_output=True, text=True, encoding='utf-8', check=True)
+    out = []
+    for s, sp in zip(weeks, json.loads(r.stdout), strict=True):
+        cat, names = dict(sp['core']['catalog']), []
+        for part in sp['parts']:
+            body = json.dumps(part, ensure_ascii=False, separators=(',', ':'))
+            name = f"parts/{hashlib.sha256(body.encode()).hexdigest()[:16]}.json"
+            (ROOT / 'dist' / 'parts').mkdir(parents=True, exist_ok=True)
+            (ROOT / 'dist' / name).write_text(body, encoding='utf-8')
+            cat[part['k']] = {'src': name}
+            names.append(name)
+        out.append(dict({k: v for k, v in s.items() if k not in ('catalog', 'levels', 'partial')}, catalog=cat, levels=sp['core']['levels'], parts=names))
+    return out
+
+
+def changed_catalog(a, b):
+    """A later week's catalog on the page: each station's that changed from the week before, and null for one the week
+    before had and this one hasn't (the Christmas programs on 4 Jan 2027), which the page then drops: without it, the
+    page kept it into the week."""
+    return dict({k: v for k, v in b['catalog'].items() if a['catalog'].get(k) != v}, **{k: None for k in a['catalog'] if k not in b['catalog']})
 
 
 def inline_for(weeks, files=False):
     """The page's weeks: this week's whole, the later ones as what changed from the week before; written in, or with
     files, each in a file of its own beside the page (weeks_out)."""
     weeks = named_only(crates_out(airing_only(weeks)))
-    slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': {k: v for k, v in b['catalog'].items() if a['catalog'].get(k) != v}}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in pairwise(weeks)]
-    return weeks_out(slim) if files else slim
+    if files:  # beside the page: each week whole, each station's records a part of their own (parts_out)
+        return weeks_out(parts_out(weeks))
+    weeks = packed(weeks)
+    slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': changed_catalog(a, b)}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in pairwise(weeks)]
+    return slim
 
 
 BUILD = build_id()

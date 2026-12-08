@@ -37,6 +37,28 @@ def now():
     return datetime.datetime.fromisoformat(env.replace('Z', '+00:00')) if env else datetime.datetime.now(datetime.timezone.utc)
 
 
+def fields_of(o, out):
+    """Every field of every string in o (a catalog), each line split at its bars, into the set out."""
+    if isinstance(o, str):
+        out.update(o.split('|'))
+    elif isinstance(o, dict):
+        for v in o.values():
+            fields_of(v, out)
+    elif isinstance(o, list):
+        for v in o:
+            fields_of(v, out)
+    return out
+
+
+def crate_levels(levels, crate, catalog):
+    """A week's levels split for the page, its Jukebox records going to a file of their own (tools/build.py
+    crates_out): the crate's (those of the items in crate) and the week's (the rest, and those of a crate item another
+    station's catalog names too, a Christmas record the Gramophone plays at Christmas, say: audit A9, 8 Dec 2026)."""
+    others = fields_of({k: v for k, v in catalog.items() if k != 'jukebox'}, set())
+    return ({i: levels[i] for i in sorted(crate) if i in levels},
+            {i: v for i, v in levels.items() if i not in crate or i in others})
+
+
 def head_catalog(week=None, left_off=True):
     """The catalog as it stands in catalog/, one entry per station file. The Jukebox's library is far too big
     for a page, and it plays a year a week, so it stands as the records of schedule week `week` (by default next
@@ -90,6 +112,14 @@ def head_catalog(week=None, left_off=True):
         out['holiday'] = countdown_only(out['holiday'])  # a week before the holiday's days: its countdown serials alone
     if 'holiday' in out and 'gramophone' in out['holiday']:
         out['holiday'] = dict(out['holiday'], gramophone=gramophone_crate(out['holiday']['gramophone'], k))
+    if 'nocturne' in out and (out.get('holiday', {}).get('nocturne') or {}).get('w'):
+        # Nocturne's Christmas works play all year too (Matt's call of 5 Dec 2026), but in a week whose Christmas
+        # schedule plays them they stay out of its regular list, which would bring one back within hours (audit A10,
+        # 8 Dec 2026)
+        def work(w, i):
+            return w.get('i', i), tuple(t.split('|')[0] for t in w['t'])
+        xmas = {work(w, None) for w in out['holiday']['nocturne']['w']}
+        out['nocturne'] = dict(out['nocturne'], w=[w for w in out['nocturne']['w'] if work(w, out['nocturne']['i']) not in xmas])
     if 'numbers' in out:
         lib = out['numbers']
         out['numbers'] = numbers_crate(lib, k)
@@ -126,21 +156,36 @@ def jukebox_christmas(title):
     return _JUKEBOX_SIDE[0](title)
 
 
+_HOLIDAY_ITEMS = []
+
+
+def holiday_items():
+    """Every field of every line catalog/holiday.json holds, for any station, its Archive items among them: the
+    Christmas and New Year's programming's."""
+    if not _HOLIDAY_ITEMS:
+        p = ROOT / 'catalog' / 'holiday.json'
+        _HOLIDAY_ITEMS.append(fields_of(json.loads(p.read_text(encoding='utf-8')), set()) if p.exists() else set())
+    return _HOLIDAY_ITEMS[0]
+
+
 def jukebox_crate(lib, k):
     """The Jukebox's records for schedule week k: the year group the week falls on, a group a week from its first
     week (lib['start']), and none before that. A side recorded in year Y plays only from 1 January of Y+102: one
     first issued the year after it was recorded (late in 1925, say, for 1926) is in the US public domain from
-    the 1 January 101 years after it was issued. Its Christmas sides (jukebox_christmas) are kept for Christmas Eve
-    and Christmas Day, where catalog/holiday.json plays them (Matt's call, 6 Dec 2026), and none plays in its year's
-    ordinary weeks."""
+    the 1 January 101 years after it was issued. Its Christmas sides are kept for Christmas (Matt's call, 6 Dec 2026),
+    and none plays in its year's ordinary weeks: those its title marks (jukebox_christmas), which catalog/holiday.json
+    plays on Christmas Eve and Christmas Day, and every other item that file holds: the carols whose titles don't say
+    Christmas ("Silent night", "Adeste fideles", "The first Nowell"; audit A12, 8 Dec 2026), which the Gramophone played
+    at Christmas until Matt's calls of 8 Dec gave the Jukebox's sides back to the Jukebox, for its Christmas Eve and
+    Christmas Day (research/christmas/details.py jukebox_sides_out)."""
     k0 = date_week(lib['start'])
     if k < k0:
         return {'k': 'jukebox', 'y': '', 'e': []}
     g = lib['groups'][(k - k0) % len(lib['groups'])]
-    year = int(week_date(k)[:4])
+    year, xmas = int(week_date(k)[:4]), holiday_items()
     yr = lambda e: int(e.split('|')[3])
     return {'k': 'jukebox', 'y': g['y'], 'e': [e for e in lib['e'] if g['from'] <= yr(e) <= g['to'] and year >= yr(e) + 102
-                                                 and not jukebox_christmas(e.split('|')[4])]}
+                                                 and not jukebox_christmas(e.split('|')[4]) and e.split('|')[0] not in xmas]}
 
 
 def gramophone_crate(lib, k):
@@ -578,6 +623,13 @@ def script_json(obj):
     character."""
     return (json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
             .replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
+
+
+def engine_source():
+    """The schedule engine as the page carries it: src/engine/*.js joined in their names' order into one script (audit
+    M7, 8 Dec 2026), as src/engine.js joins them for the tools."""
+    parts = sorted(p for p in (ROOT / 'src' / 'engine').glob('*.js') if re.fullmatch(r'\d\d-[a-z-]+\.js', p.name))
+    return ''.join(p.read_text(encoding='utf-8') for p in parts)
 
 
 PLACEHOLDERS = ('__HEAD__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')

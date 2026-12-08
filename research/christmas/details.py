@@ -178,6 +178,7 @@ def main():
     H['jukebox'] = {'e': picks['jukebox']}
     mp = os.path.join(ROOT, 'catalog', 'measurements.json')
     if os.path.exists(mp): drop_cut(H, json.load(open(mp)))  # a 78 already measured and found cut off stays out
+    jukebox_sides_out(H)  # the Jukebox's sides are its own at Christmas (Matt's call, 8 Dec 2026)
     os.makedirs(os.path.join(ROOT, 'catalog'), exist_ok=True)
     json.dump(H, open(os.path.join(ROOT, 'catalog', 'holiday.json'), 'w'), ensure_ascii=False, indent=1)
     measure_list(H)
@@ -232,6 +233,22 @@ def drop_cut(H, meas):
     start of (as the Jukebox's 971), and is left out."""
     M = {(m['id'], m['f']): m for m in meas['files']}
     H['gramophone']['e'] = [e for e in H['gramophone']['e'] if not ((M.get(tuple(e.split('|')[:2])) or {}).get('dur', 1e9) < 0.95 * int(e.split('|')[2]))]
+    return H
+
+
+def jukebox_sides_out(H):
+    """The National Jukebox's sides are the Jukebox's at Christmas too, not the Gramophone's (Matt's calls of 8 Dec 2026:
+    the two stations' Christmas lineups differ, and 67 of the Gramophone's 260 Christmas records were Jukebox sides).
+    The Jukebox plays every one of them on Christmas Eve and Christmas Day: those its own Christmas list had, and the 28
+    carols whose titles don't say Christmas ("Silent night", "Adeste fideles"), which go onto its list, in year order
+    with the rest. As Christmas sides they stay out of its ordinary weeks (tools/ndlib.py jukebox_crate, which keeps
+    out every item this file holds)."""
+    side = lambda e: e.split('|')[0].startswith('loc-jukebox-')  # noqa: E731
+    have = {tuple(e.split('|')[:2]) for e in H['jukebox']['e']}
+    add = [e for e in H['jukebox'].get('kept', []) + [e for e in H['gramophone']['e'] if side(e)] if tuple(e.split('|')[:2]) not in have]
+    add = list(dict.fromkeys(add))  # once each
+    H['jukebox'] = dict({k: v for k, v in H['jukebox'].items() if k != 'kept'}, e=sorted(H['jukebox']['e'] + add, key=lambda e: int(e.split('|')[3])))
+    H['gramophone'] = dict(H['gramophone'], e=[e for e in H['gramophone']['e'] if not side(e)])
     return H
 
 

@@ -33,7 +33,7 @@ that branch, and commits what it made to it.
   any rule of its own (`clock`, `longForm`, `songs`, `city`). A station that should reach the page a week at a time
   from a given Monday takes `start`.
 - [ ] Its key in `ORDER` in `tools/ndlib.py`, so the build and the snapshots carry its catalog.
-- [ ] A catalog of a new shape needs reading in `src/engine.js` (`parseCatalog`, and `buildStation` for its kind),
+- [ ] A catalog of a new shape needs reading in the engine (`parseCatalog` in `src/engine/03-catalog.js`, and `buildStation` for its kind),
   with `tools/test_engine.js` auditing it; that test already audits every station's week by the rules in
   [schedule.md](schedule.md).
 - [ ] Credit its sources in the README's Credits, and in its `rights` note.
@@ -56,6 +56,6 @@ that branch, and commits what it made to it.
 - [ ] `python3 tools/build.py --next` writes `dist/next.html`: the live schedule with the new station on the dial.
   The label `preview` on the pull request puts it, and the branch's page, on the site for a phone (see
   [workflows.md](workflows.md)).
-- [ ] Merge. Sunday's draft takes the catalog as it stands, so the station airs from the Monday after.
+- [ ] Merge. Saturday's draft takes the catalog as it stands, so the station airs from the Monday after.
 - [ ] To bring it into a week already drafted: `python3 tools/snapshot.py --add <key> --week <Monday>`, which leaves
   every other station as drafted (see [runbook.md](runbook.md)).

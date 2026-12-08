@@ -1,0 +1,31 @@
+{
+ "note": "What each check of tools/ci.js usually takes on GitHub's runner, in seconds: main's run of 8 Dec 2026 (48121453721), the next-week rehearsal's from its own runs. tools/ci.js prints each check's time beside this, and warns when one takes half as long again (and 30 s more). Update it when a check's growth is wanted.",
+ "checks": {
+  "Build": 8,
+  "Schedule checks": 18,
+  "Christmas and New Year's schedule": 46,
+  "Program blocks: prime time, weekend marathons and Story Hour's evenings": 335,
+  "Promos: when each line may air, and its recordings": 0,
+  "Archive check logic": 19,
+  "Snapshot tool": 2,
+  "The catalog builders' slur screens fail closed": 1,
+  "No e-mail address in the repository": 4,
+  "The repository stays small": 0,
+  "Licenses and credits for the cards": 19,
+  "The pages beside the radio: About, Updates, Credits and What doesn't air": 0,
+  "The Archive requests the station scripts make": 0,
+  "What the build writes into the page's scripts": 0,
+  "The review pages build": 1,
+  "The voice model is pinned": 0,
+  "The catalog builders make what is committed, and 6925's rules hold": 14,
+  "The live-site check": 1,
+  "Branch previews": 0,
+  "Log checker": 0,
+  "Levels rules": 0,
+  "Lint: ESLint and Ruff": 3,
+  "Report form": 0,
+  "Playback checks": 355,
+  "Keyboard and screen-reader checks (Gate C)": 48,
+  "Next week, drafted as the weekend job will draft it: its schedule checks": 100
+ }
+}
