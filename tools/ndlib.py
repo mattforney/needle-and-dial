@@ -176,8 +176,8 @@ def jukebox_crate(lib, k):
     and none plays in its year's ordinary weeks: those its title marks (jukebox_christmas), which catalog/holiday.json
     plays on Christmas Eve and Christmas Day, and every other item that file holds: the carols whose titles don't say
     Christmas ("Silent night", "Adeste fideles", "The first Nowell"; audit A12, 8 Dec 2026), which the Gramophone played
-    at Christmas until Matt's call of 8 Dec gave the Jukebox's sides back to the Jukebox and which wait in its kept list
-    (research/christmas/details.py jukebox_sides_out)."""
+    at Christmas until Matt's calls of 8 Dec gave the Jukebox's sides back to the Jukebox, for its Christmas Eve and
+    Christmas Day (research/christmas/details.py jukebox_sides_out)."""
     k0 = date_week(lib['start'])
     if k < k0:
         return {'k': 'jukebox', 'y': '', 'e': []}
