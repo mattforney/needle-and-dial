@@ -4,8 +4,9 @@
 tools/promos.py works out when each station's lines may air, week by week, and the engine plays them in those windows
 (src/engine.js promoPass, checked in tools/test_engine.js). Here: the Christmas lines' windows in the holiday weeks, the
 openers' week, a block week's lines from a stand-in week's nights (the evening blocks, the marathons with their series,
-the writer of the week, Johnny Dollar's serial, the Lone Ranger), and that every line and name the windows can ask for
-is in tools/voices/scripts.txt for its station, in every zone where it names a time.
+the writer of the week, Johnny Dollar's serial, the Lone Ranger), that every line and name the windows can ask for
+is in tools/voices/scripts.txt for its station, in every zone where it names a time, and that every promo fits a
+station break, with its opener or its longest name joined to it (the built page's takes: python3 tools/build.py first).
 """
 import datetime
 import json
@@ -13,6 +14,7 @@ import re
 
 import blocks
 import promos
+import ndlib
 from ndlib import ROOT, date_week, week_start
 
 fails = []
@@ -130,6 +132,53 @@ for st in blocks.CFG['prime']:
 lib = json.loads((ROOT / 'catalog' / 'storytime.json').read_text(encoding='utf-8'))
 want = {promos.slug(a) for a in blocks.writers(lib)}
 check(want <= names.get('storytime', set()), f'storytime: writers with no name recorded: {sorted(want - names.get("storytime", set()))[:5]}')
+
+# Every promo fits a station break (7 Dec 2026: the Gramophone's opener and its sacred-hour line ran 9.8 to 10 s, so
+# the line would never have aired). A break holds BREAK - GAP seconds for the take and its tail (src/engine.js
+# annFits), and a promo with an opener or a name is its recordings joined PROMO_JOIN apart (promoTake). Each take, in
+# every zone: alone; after the opener, where a week gives its line one; and before the station's longest name, where
+# the line ends in a colon, so any week's series or writer fits. A shorter break, as some between programs are, plays
+# the sweeper instead, as meant. The takes' lengths are the page's own (python3 tools/build.py first, as CI does).
+eng = (ROOT / 'src' / 'engine.js').read_text(encoding='utf-8')
+JOIN, TAIL = (float(re.search(rf'\b{n} = ([\d.]+)', eng).group(1)) for n in ('PROMO_JOIN', 'ANN_TAIL'))
+ROOM = ndlib.BREAK - ndlib.GAP
+page = ROOT / 'dist' / 'index.html'
+check(page.exists(), 'dist/index.html: build the page first (python3 tools/build.py)')
+ann = json.loads(page.read_text(encoding='utf-8').split('<script id="announcements"', 1)[1].split('>', 1)[1].split('</script>', 1)[0]) if page.exists() else {}
+colon, key = set(), None
+for raw in (ROOT / 'tools' / 'voices' / 'scripts.txt').read_text(encoding='utf-8').split('\n'):
+    m = re.match(r'== (\w+) ', raw)
+    if m:
+        key = m.group(1)
+    m = re.match(r'promo ([a-z0-9-]+)(?: (?:et|ct|mt|pt))?: (.*)$', raw)
+    if m and m.group(2).rstrip().endswith(':'):
+        colon.add((key, m.group(1)))
+opened = {(st, x[2]) for st, ws in promos.windows(date_week(blocks.START) - 1, {})['s'].items() for x in ws if x[4]}
+
+
+def joined(parts):
+    at = 0
+    for i, c in enumerate(parts):
+        at = (at + JOIN - (c.get('v0') or 0) if i else 0) + c['end']
+    return at
+
+
+fit = 0
+for st, a in ann.items():
+    op, nms = (a.get('opener') or [None])[0], a.get('names') or []
+    for c in a.get('promo') or []:
+        ways = [('', [c])]
+        if (st, c['p']) in opened:
+            check(op is not None, f'{st}: {c["id"]} follows an opener, and there is no opener take')
+            ways += [('the opener + ', [op, c])] if op else []
+        if (st, c['p']) in colon and nms:
+            ways = [(pre, parts + [max(nms, key=lambda n: joined(parts + [n]))]) for pre, parts in ways]
+        for pre, parts in ways:
+            s = joined(parts) + TAIL
+            fit += 1
+            check(s <= ROOM + 1e-9, f'{st}: {pre}{c["id"]}{" + " + parts[-1]["id"] if len(parts) > 1 and parts[-1] is not c else ""}'
+                  f' runs {s:.2f} s with its tail, past the {ROOM} s a station break holds')
+check(fit > 100, f'only {fit} promos measured against a station break')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL PROMO CHECKS PASSED')
 raise SystemExit(1 if fails else 0)
