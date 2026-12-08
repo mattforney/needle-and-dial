@@ -58,5 +58,31 @@ with tempfile.TemporaryDirectory() as tmp:
     r = subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('pages.py')), 'slug', '..'], capture_output=True, text=True)
     check(r.returncode == 1 and not r.stdout, 'slug of a name with nothing to make a folder from: no folder, and it fails')
 
+# A publish never puts an older build over a newer one (audit O7): the site's version.json names the commit it was built
+# from, and a commit main has after ours keeps the site as it is. Two merges a minute apart, a run each: the older one's
+# publish, landing last, once took the newer one's off the site for 43 minutes.
+check(pages.built_from('{"build": "9efe4ec 2026-12-08 03:51Z"}') == '9efe4ec', 'built_from: the commit in version.json')
+check(pages.built_from('{"build": "a0a0e41+ 2026-12-08 18:22Z"}') == 'a0a0e41', 'built_from: a build from changed files still names its commit')
+check(pages.built_from('not json') == '' and pages.built_from('{}') == '' and pages.built_from('{"build": 7}') == '', 'built_from: nothing to go by')
+with tempfile.TemporaryDirectory() as tmp:
+    def git(*a):
+        return subprocess.run(['git', '-C', tmp, '-c', 'user.name=t', '-c', 'user.email=t@t', *a], capture_output=True, text=True, check=True).stdout.strip()
+    git('init', '-q', '-b', 'main')
+    shas = []
+    for n in range(3):
+        git('commit', '-q', '--allow-empty', '-m', str(n))
+        shas.append(git('rev-parse', 'HEAD'))
+    first, middle, last = shas
+    check(pages.newer(tmp, last[:7], middle), 'the site has a later commit: not publishing the older one over it')
+    check(not pages.newer(tmp, first[:7], middle), 'the site has an earlier commit: publish')
+    check(not pages.newer(tmp, middle[:7], middle), 'the site has this commit already: publish again (a re-run)')
+    check(not pages.newer(tmp, '1234567', middle) and not pages.newer(tmp, '', middle), "the site's commit unknown here, or none: publish")
+    version = pathlib.Path(tmp) / 'version.json'
+    version.write_text('{"build": "%s 2026-12-08 03:51Z"}' % last[:7], encoding='utf-8')
+    r = subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('pages.py')), 'newer', str(version), middle], cwd=tmp, capture_output=True, text=True)
+    check(r.returncode == 0 and 'not publishing' in r.stdout, f'the command line, site newer: {r.returncode} {r.stdout} {r.stderr}')
+    r = subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('pages.py')), 'newer', str(version), last], cwd=tmp, capture_output=True, text=True)
+    check(r.returncode == 1, f'the command line, site the same: {r.returncode} {r.stdout} {r.stderr}')
+
 print(f'{len(fails)} FAILURES' if fails else 'ALL PREVIEW CHECKS PASSED')
 sys.exit(1 if fails else 0)

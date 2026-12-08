@@ -56,6 +56,6 @@ that branch, and commits what it made to it.
 - [ ] `python3 tools/build.py --next` writes `dist/next.html`: the live schedule with the new station on the dial.
   The label `preview` on the pull request puts it, and the branch's page, on the site for a phone (see
   [workflows.md](workflows.md)).
-- [ ] Merge. Sunday's draft takes the catalog as it stands, so the station airs from the Monday after.
+- [ ] Merge. Saturday's draft takes the catalog as it stands, so the station airs from the Monday after.
 - [ ] To bring it into a week already drafted: `python3 tools/snapshot.py --add <key> --week <Monday>`, which leaves
   every other station as drafted (see [runbook.md](runbook.md)).

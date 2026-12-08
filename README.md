@@ -15,7 +15,7 @@ wrong, are in `docs/` (audit M3):
 | [`docs/adding-a-station.md`](docs/adding-a-station.md) | Adding a station, as a checklist, from its call letters to the Monday it airs |
 | [`docs/schedule.md`](docs/schedule.md) | How the schedule works: the rules every station's week keeps, as a list |
 | [`docs/playback.md`](docs/playback.md) | How playback works: starting up, the carrier, keeping time, levels, station breaks, iPhone, and the debug log and switches for testing |
-| [`docs/weekly.md`](docs/weekly.md) | Every Sunday: the Archive check, the measuring and next week's snapshot, and how a week's schedule is frozen |
+| [`docs/weekly.md`](docs/weekly.md) | Every Saturday: the Archive check, the measuring and next week's snapshot, and how a week's schedule is frozen |
 | [`docs/screens.md`](docs/screens.md) | The word screens on four catalogs: the private lists, the builders, the check, and screening a branch in a Codespace |
 | [`docs/workflows.md`](docs/workflows.md) | The workflows and their token, the jobs started by hand, and branch previews on the site (audit O2) |
 

@@ -2,7 +2,7 @@
 """Is next week's schedule on the live site? (audit O1, 2 Dec 2026)
 
 Each week plays from its own snapshot (snapshots/YYYY-MM-DD.json), which the weekly Archive check drafts on
-Sunday, commits to main and publishes. If any of that doesn't happen, the page keeps last week's: the Jukebox
+Saturday, commits to main and publishes. If any of that doesn't happen, the page keeps last week's: the Jukebox
 repeats its year, 6925 its shows. This reads the live page and the snapshots on main and says which, if any, is
 missing:
 
@@ -11,8 +11,8 @@ missing:
   unreadable   the live page couldn't be loaded or read
   ok           next week is drafted and on the site
 
-It runs late on Sunday (.github/workflows/site-check.yml) and after the Archive check republishes, and the weekly
-check's backstop runs ask it what is still to do.
+It runs on Saturday evening, Central (.github/workflows/site-check.yml), and after the Archive check republishes, and
+the weekly check's backstop runs ask it what is still to do.
 
   python3 tools/site_check.py [--url URL] [--tries N --wait SECONDS] [--report dist/site-check.md]
                               [--page FILE] [--now ISO-TIME] [--snapshots DIR]
