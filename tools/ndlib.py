@@ -163,17 +163,8 @@ def holiday_items():
     """Every field of every line catalog/holiday.json holds, for any station, its Archive items among them: the
     Christmas and New Year's programming's."""
     if not _HOLIDAY_ITEMS:
-        out = set()
-
-        def walk(o):
-            if isinstance(o, str):
-                out.update(o.split('|'))
-            for v in o.values() if isinstance(o, dict) else o if isinstance(o, list) else []:
-                walk(v)
         p = ROOT / 'catalog' / 'holiday.json'
-        if p.exists():
-            walk(json.loads(p.read_text(encoding='utf-8')))
-        _HOLIDAY_ITEMS.append(out)
+        _HOLIDAY_ITEMS.append(fields_of(json.loads(p.read_text(encoding='utf-8')), set()) if p.exists() else set())
     return _HOLIDAY_ITEMS[0]
 
 
