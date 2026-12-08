@@ -364,6 +364,13 @@ function parseCatalog(C) {
   P.tapes = M.m.flatMap((m) => m.t.map((e, i) => { const [f, d, ms, me, t] = sp(e); return Object.assign({ k: 'prog', id: m.i, f, d: +d, d0: +d, t, m: m.n, L: m.L, ms: +ms, me: +me, n: i + 1, of: m.t.length, tape: true, cm: 'grid' }, hum(m.i)); })).map((x, gi) => Object.assign(x, { gi })); // gi: its place among all the missions' tapes
   const pieces = (gs, k, cm) => gs.flatMap((g) => g.e.map((e) => { const [f, d, t, y] = sp(e); return Object.assign({ k, id: g.i, f, d: +d, t, y, x: g.x || '' }, cm ? { cm } : {}, hum(g.i)); }));
   P.mprog = pieces(M.p, 'prog', 'spread'); P.mshort = pieces(M.s, 'clip');
+  // Where each tape ends in its slot, as its week's snapshot plays it with every tape's levels (tools/build.py,
+  // feedEnds; audit A11, 8 Dec 2026): [to, done] from the slot's start, in a pass starting on the hour and in one
+  // starting on the half hour. A page carries only the levels of the tapes that air in its weeks, and a tape's
+  // levels set how long it plays, so the fill after it, and everything after that in the pass; with these, a tape
+  // the page hasn't the levels of still ends where the snapshot's does, and the page's week is the snapshot's.
+  // Each tape keeps its own, out of the way of what copies a tape into a segment, so holding a tape out keeps the rest's.
+  if (M.ends && M.ends.length === P.tapes.length) P.tapes.forEach((x, j) => Object.defineProperty(x, 'ends', { value: M.ends[j], enumerable: false }));
   // 6925: pirate radio, each recording "file|seconds|station|line" (line: when and where it was heard), by group g:
   // n North American pirates off the air, s pirates' studio tapes, o the pirates' own recordings of their shows, u the
   // 1960s British offshore stations. Between
@@ -870,7 +877,7 @@ function shutOf(gaps) {
   return out;
 }
 const feedSlots = (P) => P.tapes.map((x) => Math.ceil((x.d0 + FEED_PAD + FEED_REST) / (2 * QH)) * 2 * QH);
-function feedSlot(S, P, it, T, L, pools) {
+function feedSlot(S, P, it, T, L, pools, end, trace) {
   const segs = [], PB = P.brk || ID, gap = it.lead || 0, used = new Set();
   let t = T, done = Math.floor(T / HOUR) * HOUR; // done: the last top of the hour that has had its legal ID (the slot before saw to any before T)
   const push = (o, d) => { segs.push(Object.assign({}, o, { s: t, d })); t += d; };
@@ -924,7 +931,10 @@ function feedSlot(S, P, it, T, L, pools) {
     }
   };
   if (T % HOUR) brk('imaging', PB - gap); else { brk('id', PB - gap); done = T; }
-  through(it);
+  // A tape whose levels the page hasn't (it doesn't air in the page's weeks), with its end from the snapshot: one
+  // piece to there, the hour's legal IDs inside it as the snapshot gives them taken as done.
+  if (end && it.out == null && T + end[0] > t) { push(Object.assign({}, it, { pi: 0 }), T + end[0] - t); done = T + end[1]; } else through(it);
+  if (trace) Object.assign(trace, { to: t - T, done: done - T }); // where the tape ended (feedEndsOf)
   // The rest of the slot: a sweeper, then programs while there's room for one (10 minutes), each the best fit
   // among the next few in their rotation, or when none of those fits, the one that has waited longest of any
   // that does, playing through the hour as the tape does; then short pieces, as close to each break as they
@@ -958,9 +968,19 @@ function feedPass(S, P, c) {
   const slots = feedSlots(P), cycle = slots.reduce((a, b) => a + b, 0), r = rng(hash('mission') ^ Math.imul(c + 1, 2654435761));
   const pools = S.fill.map(([name], i) => ({ pool: new Pool(P[name] || [], r), look: i ? 16 : 8 }));
   const out = []; let T = c * cycle;
-  slots.forEach((L, j) => { out.push(feedSlot(S, P, P.tapes[j], T, L, pools)); T += L; });
+  const half = (T) => (T % HOUR ? 1 : 0); // a slot starting on the hour, or on the half hour
+  slots.forEach((L, j) => { const x = P.tapes[j]; out.push(feedSlot(S, P, x, T, L, pools, x.ends ? x.ends[half(T)] : null)); T += L; });
   m.set(c, out); if (m.size > 6) m.delete(m.keys().next().value);
   return out;
+}
+// Where each tape ends in its slot, [to, done] from the slot's start, for a slot starting on the hour and for one on
+// the half hour (feedEnds in parseCatalog): what tools/build.py carries in a page's week, from the snapshot's levels.
+function feedEndsOf(S, P) {
+  return (P.tapes || []).map((it) => [0, 1800].map((T0) => {
+    const trace = {};
+    feedSlot(S, P, it, 4 * WEEK + T0, 400 * HOUR, S.fill.map(() => ({ pool: new Pool([], rng(1)), look: 1 })), null, trace);
+    return [trace.to, trace.done];
+  }));
 }
 // Times the feed breaks from the missions' order for a tape at its own hour (seconds since EPOCH), and how long it
 // keeps the air (whole hours, so the feed's tops of the hour stay on the hour): the missions then pick up where they
@@ -1187,5 +1207,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { holTargets, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
+  module.exports = { holTargets, feedEndsOf, jukeItems, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
 }

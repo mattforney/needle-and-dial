@@ -8,6 +8,9 @@
 //   echo '{"catalog": {...}, "windows": [[t0, t1], ...]}' | node tools/feed_airing.js
 //     t0, t1: seconds from EPOCH (the Monday the schedule counts from). Prints [[["item", "file"], ...], ...],
 //     one list per window.
+//   echo '{"catalog": {...}, "levels": {...}, "gap": 2, "brk": 12, "ends": true}' | node tools/feed_airing.js
+//     Prints where each tape ends in its slot, as the snapshot plays it with every tape's levels (src/engine.js
+//     feedEndsOf; audit A11, 8 Dec 2026), for tools/build.py to carry in a page's week beside the levels it keeps.
 const fs = require('fs'), path = require('path');
 
 // The page's own schedule engine (src/engine.js, audit M2).
@@ -42,9 +45,16 @@ function airing(catalog, windows) {
   });
 }
 
-module.exports = { airing };
+// Where each tape ends in its slot, [[to, done] on the hour, [to, done] on the half hour], as a snapshot with every
+// tape's levels plays it.
+function ends(catalog, levels, gap, brk) {
+  const api = engine(), P = api.withBreak(api.applyGap(api.applyLevels(api.parseCatalog(catalog), levels || {}), gap || 0), brk || 0);
+  return api.feedEndsOf(api.STATIONS.find((S) => S.type === 'feed'), P);
+}
+
+module.exports = { airing, ends };
 
 if (require.main === module) {
-  const { catalog, windows } = JSON.parse(fs.readFileSync(0, 'utf8'));
-  process.stdout.write(JSON.stringify(airing(catalog, windows)));
+  const q = JSON.parse(fs.readFileSync(0, 'utf8'));
+  process.stdout.write(JSON.stringify(q.ends ? ends(q.catalog, q.levels, q.gap, q.brk) : airing(q.catalog, q.windows)));
 }
