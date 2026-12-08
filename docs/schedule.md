@@ -251,7 +251,10 @@ every one.
 
 - From 14 December 2026 (Matt's calls of 7 Dec, in the doc "Sweepers for the program blocks: scripts"), every other
   station break that would carry a sweeper may carry a promo for the station's programs instead, in the station's own
-  voice (the `promo` lines in `tools/voices/scripts.txt`). It fits the break a sweeper would, so no program moves.
+  voice (the `promo` lines in `tools/voices/scripts.txt`). It fits the break a sweeper would, so no program moves:
+  `tools/test_promos.py` checks that every take, joined to its opener or to the station's longest name, fits a
+  station break (`BREAK` less the load gap, with the take's tail). Some breaks between programs run shorter, and a
+  promo too long for one plays the sweeper instead.
 - `tools/promos.py` works out from each week's snapshot when each line may air (`pw` in the week's file beside the page),
   so a line names only what that week plays: the Christmas lines until their moments (A Christmas Carol's until 6 PM
   on Christmas Eve) and the seasonal ones until the Christmas programs end; in the week before the blocks, the lines
