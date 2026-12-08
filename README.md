@@ -81,6 +81,7 @@ python3 tools/build.py --preview  # also dist/preview.html: catalog/levels.json 
 node tools/test_engine.js    # schedule checks; exits non-zero if any fail
 node tools/test_archive_check.js  # the Archive check's logic, against a fake archive.org
 python3 tools/test_snapshot.py    # the snapshot tool
+python3 tools/test_next_week.py   # next week drafted in a scratch copy, as the weekend job will, then built and its schedule checked (audit T9)
 node tools/test_check_log.js      # the log checker
 node tools/check_log.js log.txt   # check a phone's debug log (Share or Copy from ?debug=1, pasted through a chat app is fine) against Gate B; the screen may wake for up to a minute (--wake) without ending the run
 node tools/test_levels.js         # the rules for per-file levels

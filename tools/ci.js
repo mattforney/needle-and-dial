@@ -10,7 +10,8 @@
 // before the first that needs Chrome. In GitHub Actions each check is a group in the log and
 // a failure is an annotation. On the weekly Archive check's run (workflow_dispatch) the catalog builders' check
 // only warns, as before: a file measured for the first time, or again, can change what the 6925 and Jukebox
-// builders make, and the publish shouldn't wait for that. Rebuild and commit.
+// builders make, and the publish shouldn't wait for that. Rebuild and commit. On a push to main the next-week
+// rehearsal only warns too.
 const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
@@ -24,6 +25,10 @@ const CHECKS = [
   ['Promos: when each line may air, and its recordings', 'python3 tools/test_promos.py'],
   ['Archive check logic', 'node tools/test_archive_check.js'],
   ['Snapshot tool', 'python3 tools/test_snapshot.py'],
+  // On main a failure here only warns: a publish, a takedown's say, never waits for next week's fault. A pull request
+  // fails on it, and the weekend job won't commit a draft that fails it.
+  ['Next week, drafted as the weekend job will draft it: its schedule checks', 'python3 tools/test_next_week.py',
+    { warnOnly: 'push', why: "next week's draft fails its checks: fix it before the weekend job drafts it, which won't commit a draft that fails" }],
   ["The catalog builders' slur screens fail closed", 'python3 tools/test_screens.py'],
   ['No e-mail address in the repository', 'python3 tools/test_privacy.py'],
   ['The repository stays small', 'python3 tools/test_repo.py'],
@@ -84,8 +89,8 @@ for (const [name, cmd, o = {}] of list) {
   const secs = Math.round((Date.now() - t0) / 1000), ok = r.status === 0 && !r.error;
   if (GHA) console.log('::endgroup::');
   if (ok) { done.push(['pass', name, secs]); continue; }
-  if (o.warnOnly && o.warnOnly === event) {
-    console.log(GHA ? `::warning title=${name}::failed on this ${event} run, which doesn't hold back the publish: rebuild and commit` : `${name}: failed, a warning only on a ${o.warnOnly} run`);
+  if ([].concat(o.warnOnly || []).includes(event)) {
+    console.log(GHA ? `::warning title=${name}::${o.why || `failed on this ${event} run, which doesn't hold back the publish: rebuild and commit`}` : `${name}: failed, a warning only on a ${event} run`);
     done.push(['warn', name, secs]);
     continue;
   }
