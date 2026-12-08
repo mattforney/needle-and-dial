@@ -1,7 +1,8 @@
 // Program blocks in the engine (src/engine.js nightTargets): every episode a block week's snapshot gives a station's
 // nights and marathons is placed, in its window (or no later than the latest a crowded night may run), a fixed one on
 // its mark, and once: the rotation doesn't play it again that week; and the rotation leaves no dead air round them.
-// The Gramophone's Sunday-morning hour holds its sacred records alone, and they play nowhere else.
+// The Gramophone's Sunday-morning hour holds its sacred records alone, and they play nowhere else; Story Hour's children's
+// hour has only children's poems between its stories.
 // Run by tools/test_blocks.py, which writes the week's snapshot:
 //
 //   node tools/test_nights.js SNAPSHOT.json     ({from, brk, gap, catalog, levels})
@@ -57,6 +58,24 @@ for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storyti
     if (BH.length && n < 10) bad(`gramophone ${monday}: ${n} records in its Sunday-morning hour`);
   }
 }
+// Story Hour's children's hour (Matt's call of 7 Dec 2026): between its stories only the poems the catalog lists as
+// children's (pk), and some of them.
+const kidsLine = (() => {
+  const S = api.STATIONS.find((x) => x.key === 'storytime'), kids = P.kidPoems || new Set();
+  const nights = (P.night_storytime || []).filter((nt) => nt.g === 'kids');
+  const when = (s) => new Date((ws + s) * 1000).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+  if (!kids.size) bad('storytime: no children\'s poems in the catalog (its pk)');
+  if (!nights.length) bad(`storytime ${monday}: no children's hour`);
+  let n = 0;
+  const heard = new Set();
+  for (const g of api.buildStation(S, w, P)) {
+    if (g.k !== 'poem' || !nights.some((nt) => g.s >= nt.a && g.s < nt.x)) continue;
+    n++; heard.add(g.id + '/' + g.f);
+    if (!kids.has(g.id + '/' + g.f)) bad(`storytime ${monday}: ${g.t} (${g.a}) at ${when(g.s)}, in the children's hour but not a children's poem`);
+  }
+  if (nights.length && !n) bad(`storytime ${monday}: no poems in its children's hours`);
+  return `; ${n} poems in the children's hours, ${heard.size} different, all children's`;
+})();
 for (const t of twice) bad('plays twice in the week: ' + t);
 if (fail) { console.log(`${fail} problems`); process.exit(1); }
-console.log(`nights ${monday}: every episode placed on its night`);
+console.log(`nights ${monday}: every episode placed on its night${kidsLine}`);
