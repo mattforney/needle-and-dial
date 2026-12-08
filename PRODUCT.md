@@ -51,7 +51,7 @@ Four things together, each one confirmed as something every design decision prot
 - Name: Needle & Dial.
 - Call letters are fictional. W stations are licensed to New York and K stations to Los Angeles, until the listener's city arrives in Phase 3.
 - Each station has its own synthetic announcer voice (Kokoro) and jingles; the scripts are in `tools/voices/scripts.txt`. The site says the voices are synthetic.
-- Needle & Dial is a prototype, not affiliated with the Internet Archive, and asks listeners to donate to the Archive.
+- Needle & Dial is not affiliated with the Internet Archive, and asks listeners to donate to the Archive.
 
 ## Evidence on Hand
 
