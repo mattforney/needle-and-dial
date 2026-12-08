@@ -406,7 +406,7 @@ async function onePointer(browser) {
 }
 
 // Reset and Share, under the keys once a bank differs from the one it came with: Reset puts it back, with Undo, and
-// Share gives a link (#FM=89.5,…) that sets the bank where it's opened, with Undo; a link that isn't one is left alone.
+// Share gives a link (#FM=89.5,…) that offers its bank where it's opened, Use or Keep mine; a link that isn't one is left alone.
 async function bankTools(browser) {
   const sc = { at: end(a.c), first: a.c, lead: 40 };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
@@ -431,16 +431,29 @@ async function bankTools(browser) {
   if (!r.undo || r.focus !== 'undo') problems.push(`after Reset, Undo is ${r.undo ? '' : 'not '}offered and the focus is on #${r.focus}`);
   await page.keyboard.press('Control+z'); await sleep(300);
   if ((await bank()) !== custom) problems.push('Ctrl+Z after Reset left the FM bank as ' + (await bank()));
-  // the link, opened: the AM keys take its frequencies, the dial shows AM, Undo is offered, and the address drops it
-  const am = (k) => String(api.STATIONS.find((x) => x.key === k).f);
+  // the link, opened (audit S8): the dial shows AM and a line under the keys asks, Use or Keep mine, with the keys as
+  // they were until then and the address dropping the link. Use: the AM keys take its frequencies, with Undo. Keep
+  // mine: nothing changes, then or after a reload.
+  const am = (k) => String(api.STATIONS.find((x) => x.key === k).f), mine = ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'gramophone'].map((k) => CALL[k]).join();
+  const asked = () => page.evaluate(() => ({ band: window.SKY.R.band, ask: !document.querySelector('.link-box').hidden, say: document.querySelector('#linkSay').textContent, undo: !document.querySelector('.undo-box').hidden, hash: location.hash }));
   await page.goto(`http://nd.test/?debug=1&link=1#AM=${am('gramophone')},,${am('whodunit')}`); await sleep(1500);
-  const got = await page.evaluate(() => ({ band: window.SKY.R.band, undo: !document.querySelector('.undo-box').hidden, say: document.querySelector('#undoSay').textContent, hash: location.hash }));
-  if ((await bank()) !== [CALL.gramophone, 2, CALL.whodunit, 4, 5, 6].join()) problems.push('the link set the AM bank as ' + (await bank()));
-  if (got.band !== 'AM' || !got.undo || !/link/.test(got.say) || got.hash) problems.push('after the link: ' + JSON.stringify(got));
+  let got = await asked();
+  if (got.band !== 'AM' || !got.ask || !/Use the AM presets in this link/.test(got.say) || got.undo || got.hash) problems.push('after the link: ' + JSON.stringify(got));
+  if ((await bank()) !== mine) problems.push('the link changed the AM keys before Use: ' + (await bank()));
+  await page.click('#linkUse'); await sleep(300);
+  got = await asked();
+  if ((await bank()) !== [CALL.gramophone, 2, CALL.whodunit, 4, 5, 6].join()) problems.push('Use set the AM bank as ' + (await bank()));
+  if (got.ask || !got.undo) problems.push('after Use: ' + JSON.stringify(got));
   await page.click('#undo'); await sleep(300);
-  if ((await bank()) !== ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'gramophone'].map((k) => CALL[k]).join()) problems.push('Undo after the link left the AM bank as ' + (await bank()));
+  if ((await bank()) !== mine) problems.push('Undo after Use left the AM bank as ' + (await bank()));
+  await page.goto(`http://nd.test/?debug=1&link=3#AM=${am('gramophone')},,${am('whodunit')}`); await sleep(1500);
+  await page.click('#linkKeep'); await sleep(300);
+  got = await asked();
+  if (got.ask || got.undo || (await bank()) !== mine) problems.push(`Keep mine: the line ${got.ask ? 'stayed' : 'went'}, and the AM bank is ${await bank()}`);
+  await page.goto('http://nd.test/?debug=1&link=4'); await sleep(1500);
+  if ((await bank()) !== mine) problems.push('after Keep mine and a reload, the AM bank is ' + (await bank()));
   await page.goto('http://nd.test/?debug=1&link=2#AM=99999,640'); await sleep(1500);
-  if (await page.evaluate(() => !document.querySelector('.undo-box').hidden || location.hash !== '')) problems.push('a link with a frequency off the dial was taken, or stayed in the address');
+  if (await page.evaluate(() => !document.querySelector('.undo-box').hidden || !document.querySelector('.link-box').hidden || location.hash !== '')) problems.push('a link with a frequency off the dial was offered, or stayed in the address');
   t.started = true; // the check is about the keys, and the page it ends on is a fresh one, off
   return finish(t, 'presets: Reset, Share, and a bank from a link', problems);
 }

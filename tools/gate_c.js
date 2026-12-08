@@ -307,6 +307,27 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     }
   }
 
+  // ---- The pages beside the radio (audit T11, 8 Dec 2026): About, Updates, Credits with its lists open, and What
+  // doesn't air, through the same axe-core rules on a desktop and a phone, light and dark, with no sideways scroll and
+  // no script error. tools/test_site_pages.py checks their links, policy and counts; this, that they stay usable.
+  for (const name of ['about.html', 'updates.html', 'credits.html', 'left-off.html']) {
+    for (const [w, h] of [[1440, 900], [360, 740]]) {
+      for (const scheme of ['light', 'dark']) {
+        const sctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, ...(w < 500 ? { isMobile: true, hasTouch: true } : {}) });
+        const sp = await sctx.newPage(), serr = [];
+        sp.on('pageerror', (e) => serr.push(String(e)));
+        await sp.goto(base + name); await sp.evaluate(() => document.fonts.ready); await sleep(300);
+        await sp.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+        await sp.evaluate(AXE);
+        const v = await sp.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, resultTypes: ['violations'] }))
+          .violations.map((x) => `${x.id} (${x.impact}, ${x.nodes.length}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')})`));
+        const wide = await sp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        check(`${name}: axe-core finds nothing wrong at ${w} px, ${scheme}, and nothing scrolls sideways`, !v.length && !serr.length && wide <= 1, v.concat(serr, wide > 1 ? [`${wide} px of sideways scroll`] : []).join('; '));
+        await sctx.close();
+      }
+    }
+  }
+
   await browser.close(); server.close();
   let fail = 0;
   for (const r of results) { if (!r.ok) fail++; console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.ok ? '' : '\n      ' + r.detail}`); }

@@ -106,6 +106,12 @@ legal ID read over it at :00 instead of stopping for it (`docs/schedule.md`).
   phone lets it play later with the screen locked.
 - Tuned in after :00, the voice joins where it has got to, if a second and a half of it is left. Tuned away, paused or
   switched off, it stops, and the music comes back up.
+- Recordings shared under a NoDerivatives license have the ID read over them too: on Nocturne, 205 of its 337 works,
+  from 36 of its 83 uploads, are CC BY-NC-ND (`catalog/rights.json`). The audit of 8 Dec 2026 (C7) asked whether a
+  station voice mixed over such a recording in the listener's browser makes an adaptation of it. Matt's call, the same
+  day, on an entertainment lawyer's informal advice: it doesn't. The ID leaves the recording itself unchanged, and the
+  dip and the separate voice make plain that they are two things. Nothing changes for them; the Taper's Section's
+  concerts carry no Creative Commons license (each band's taping policy is the term there).
 - `tools/check_log.js` reports the soft legal IDs in a debug log: how each played, and any the browser refused or that
   weren't ready in time.
 
