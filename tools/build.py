@@ -226,6 +226,21 @@ def named_only(weeks):
     return out
 
 
+# A week's levels go on the page packed, each item's as a list in the order the page reads them (tools/pack_levels.js;
+# audit P5, 8 Dec 2026), not keyed by file name: the names are in the week's catalog already. The week of 7 Dec's
+# file was 536 KB compressed, 45% of it levels and most of that the names; packed, it is 405 KB. A later week's
+# levels then go on the page as the items whose lists differ from the week before's (changed_levels), each list in
+# the order of its own week's catalog, which the page has merged by then. After named_only, last.
+def packed(weeks):
+    todo = [s for s in weeks if s.get('levels')]
+    if not todo:
+        return weeks
+    r = subprocess.run(['node', str(ROOT / 'tools' / 'pack_levels.js')], input=json.dumps([{'catalog': s['catalog'], 'levels': s['levels']} for s in todo]),
+                       capture_output=True, text=True, encoding='utf-8', check=True)
+    lists = iter(json.loads(r.stdout))
+    return [dict(s, levels=next(lists)) if s.get('levels') else s for s in weeks]
+
+
 # The Jukebox's records go beside the page, a file a week (dist/jukebox/), which the page fetches once it's up
 # (loadCrates in the template): a year's records, up to some 1,600, would add a third to the page. In the page
 # the week's catalog keeps only the year (y), how many (n) and the file (src, named by its content so a browser's
@@ -272,7 +287,7 @@ def changed_catalog(a, b):
 def inline_for(weeks, files=False):
     """The page's weeks: this week's whole, the later ones as what changed from the week before; written in, or with
     files, each in a file of its own beside the page (weeks_out)."""
-    weeks = named_only(crates_out(airing_only(weeks)))
+    weeks = packed(named_only(crates_out(airing_only(weeks))))
     slim = [weeks[0]] + [dict({'from': b['from'], 'exclude': b['exclude'], 'partial': True, 'catalog': changed_catalog(a, b)}, **({'levels': changed_levels(a, b)} if changed_levels(a, b) else {}), **({'gap': b.get('gap', 0)} if b.get('gap', 0) != a.get('gap', 0) else {}), **({'brk': b.get('brk', 0)} if b.get('brk', 0) != a.get('brk', 0) else {})) for a, b in pairwise(weeks)]
     return weeks_out(slim) if files else slim
 
