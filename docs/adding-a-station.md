@@ -33,7 +33,7 @@ that branch, and commits what it made to it.
   any rule of its own (`clock`, `longForm`, `songs`, `city`). A station that should reach the page a week at a time
   from a given Monday takes `start`.
 - [ ] Its key in `ORDER` in `tools/ndlib.py`, so the build and the snapshots carry its catalog.
-- [ ] A catalog of a new shape needs reading in `src/engine.js` (`parseCatalog`, and `buildStation` for its kind),
+- [ ] A catalog of a new shape needs reading in the engine (`parseCatalog` in `src/engine/03-catalog.js`, and `buildStation` for its kind),
   with `tools/test_engine.js` auditing it; that test already audits every station's week by the rules in
   [schedule.md](schedule.md).
 - [ ] Credit its sources in the README's Credits, and in its `rights` note.

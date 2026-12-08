@@ -139,7 +139,7 @@ check(want <= names.get('storytime', set()), f'storytime: writers with no name r
 # every zone: alone; after the opener, where a week gives its line one; and before the station's longest name, where
 # the line ends in a colon, so any week's series or writer fits. A shorter break, as some between programs are, plays
 # the sweeper instead, as meant. The takes' lengths are the page's own (python3 tools/build.py first, as CI does).
-eng = (ROOT / 'src' / 'engine.js').read_text(encoding='utf-8')
+eng = ndlib.engine_source()
 JOIN, TAIL = (float(re.search(rf'\b{n} = ([\d.]+)', eng).group(1)) for n in ('PROMO_JOIN', 'ANN_TAIL'))
 ROOM = ndlib.BREAK - ndlib.GAP
 page = ROOT / 'dist' / 'index.html'

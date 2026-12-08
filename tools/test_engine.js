@@ -19,12 +19,13 @@ let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); };
 // the first. Parsing it as strict code turns that, and other strict-mode slips, into a failure.
 const page = html.split('<script>').pop().split('</script>')[0];
 try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' + e.message); }
-// The page carries this engine as it stands, with its station table written in (audit M2): a page built before a
-// change to src/engine.js or src/stations.json fails here, as does a build that writes them in any other way.
+// The page carries this engine as it stands, its parts joined (src/engine/; api.SOURCE), with its station table written
+// in (audit M2, M7): a page built before a change to the engine or src/stations.json fails here, as does a build that
+// writes them in any other way.
 {
   const inPage = (html.split('// ==ENGINE==\n')[1] || '').split('// ==/ENGINE==')[0];
   const table = JSON.stringify(JSON.parse(fs.readFileSync(__dirname + '/../src/stations.json', 'utf8'))).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  if (inPage !== fs.readFileSync(__dirname + '/../src/engine.js', 'utf8').replace("require('./stations.json')", table)) bad('dist/index.html does not carry src/engine.js and src/stations.json as they stand (python3 tools/build.py)');
+  if (inPage !== api.SOURCE.replace("require('./stations.json')", table)) bad('dist/index.html does not carry src/engine/ and src/stations.json as they stand (python3 tools/build.py)');
 }
 // What the build writes into the page's script elements (audit S5): its data blocks hold no '<' at all (each one is
 // written as \u003c), and no script element holds '<!--' or '<script', which would keep the browser from ending it at
@@ -932,6 +933,16 @@ for (const S of STATIONS) {
     // Without the ends it isn't, or the check above would prove nothing.
     if (JSON.stringify(buildStation(S, k, Pof({ levels: lv })).map(cut)) === JSON.stringify(want)) bad("KAPO: with the levels of only the tapes that air, and no ends, its week should differ from the snapshot's");
   }
+}
+// Every feature's first week (FIRST, audit M7): the Monday src/stations.json gives each, as a week number, and the
+// features' rules by it: the soft legal ID and spacing from their first weeks, not before.
+{
+  const T = JSON.parse(fs.readFileSync(__dirname + '/../src/stations.json', 'utf8')), want = {};
+  for (const [k, v] of Object.entries(T.schedule)) if (v && /^\d{4}-\d{2}-\d{2}$/.test(v.from)) want[k] = weekOf(v.from);
+  for (const S of T.stations) if (S.start) want[S.key] = weekOf(S.start);
+  if (JSON.stringify(api.FIRST) !== JSON.stringify(want)) bad(`FIRST isn't the first weeks src/stations.json gives: ${JSON.stringify(api.FIRST)}, not ${JSON.stringify(want)}`);
+  for (const [k, w] of Object.entries(api.FIRST)) if (!Number.isInteger(w)) bad(`FIRST.${k}: ${w} isn't a week (a Monday's)`);
+  if (api.softWeek(api.FIRST.softId - 1) || !api.softWeek(api.FIRST.softId) || api.spaceWeek(api.FIRST.spacing - 1) || !api.spaceWeek(api.FIRST.spacing)) bad('the soft legal ID or spacing should begin in its first week, not before');
 }
 // URL sanity
 console.log(ia(P.works[0].items[0].id, P.works[0].items[0].f));

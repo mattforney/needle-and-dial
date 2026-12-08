@@ -624,6 +624,13 @@ def script_json(obj):
             .replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
 
 
+def engine_source():
+    """The schedule engine as the page carries it: src/engine/*.js joined in their names' order into one script (audit
+    M7, 8 Dec 2026), as src/engine.js joins them for the tools."""
+    parts = sorted(p for p in (ROOT / 'src' / 'engine').glob('*.js') if re.fullmatch(r'\d\d-[a-z-]+\.js', p.name))
+    return ''.join(p.read_text(encoding='utf-8') for p in parts)
+
+
 PLACEHOLDERS = ('__HEAD__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
 
 
