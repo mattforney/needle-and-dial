@@ -180,20 +180,26 @@ def changed_levels(a, b):
 # Mission Control's tapes air by the clock alone (tools/feed_airing.js), so a page needs the levels of only the
 # tapes that air in its weeks, and two weeks more in case a weekly rebuild is missed; the others' (most of 384
 # tapes, about 300 bytes each) stay in the snapshots. Programs and short pieces air any week: theirs all stay.
+# Every week keeps the same window, three weeks from its Monday, whatever else the page carries (audit A11, 8 Dec
+# 2026): a tape's levels set how long it plays, and so the fill after it in the feed's pass, and before this a week
+# that had the next on the page kept a window of one week, so Saturday's publish changed Mission Control's week
+# under its listeners. From the week of 14 Dec (schedule.feedEnds) a week carries, too, where each tape ends in its
+# slot as its snapshot plays it (feed_airing.js ends), so its week is the snapshot's whatever levels it carries.
+FEED_ENDS = date_week(TABLE['schedule']['feedEnds']['from'])
+
+
 def airing_only(weeks):
     out, at = [], lambda k: (week_start(k) - EPOCH).total_seconds()  # a week's start, in seconds from EPOCH
-    for i, s in enumerate(weeks):
+    node = lambda q: json.loads(subprocess.run(['node', str(ROOT / 'tools' / 'feed_airing.js')], input=json.dumps(q), capture_output=True, text=True, check=True).stdout)  # noqa: E731
+    for s in weeks:
         mc = (s.get('catalog') or {}).get('mission')
         if not mc or not s.get('levels'):
             out.append(s); continue
         k = date_week(s['from'])
-        t0 = at(k)
-        t1 = at(date_week(weeks[i + 1]['from'])) if i + 1 < len(weeks) else at(k + 3)
-        r = subprocess.run(['node', str(ROOT / 'tools' / 'feed_airing.js')], input=json.dumps({'catalog': s['catalog'], 'windows': [[t0, t1]]}),
-                           capture_output=True, text=True, check=True)
-        keep = {tuple(x) for x in json.loads(r.stdout)[0]}
+        keep = {tuple(x) for x in node({'catalog': s['catalog'], 'windows': [[at(k), at(k + 3)]]})[0]}
         tapes = {(m['i'], t.split('|')[0]) for m in mc.get('m', []) for t in m['t']}
-        out.append(dict(s, levels={item: {f: v for f, v in files.items() if (item, f) not in tapes or (item, f) in keep} for item, files in s['levels'].items()}))
+        cat = s['catalog'] if k < FEED_ENDS else dict(s['catalog'], mission=dict(mc, ends=node({'catalog': s['catalog'], 'levels': s['levels'], 'gap': s.get('gap', 0), 'brk': s.get('brk', 0), 'ends': True})))
+        out.append(dict(s, catalog=cat, levels={item: {f: v for f, v in files.items() if (item, f) not in tapes or (item, f) in keep} for item, files in s['levels'].items()}))
     return out
 
 

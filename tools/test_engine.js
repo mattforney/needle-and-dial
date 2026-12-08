@@ -65,10 +65,20 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
     const repo = loadSnapshots(fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))));
     const mine = loadSnapshots(weeks), on = Object.keys(mine.before).map(Number), want = on.length ? spacingBefore(repo, Math.max(...on)) : {};
     if (on.length !== 2 && on.length !== 3) bad(`the page's first week should carry the spacing's record for this week and the next two, from spacing's first: ${on.join(', ') || 'none'}`);
+    // The Jukebox's records, from the file beside the page each week names, as the page loads them (loadCrate).
+    for (const s of mine) if (s.juke) {
+      const d = JSON.parse(fs.readFileSync(__dirname + '/../dist/' + s.juke.src, 'utf8')), mini = { juke: api.jukeItems(d.e) };
+      excludeFiles(applyGap(applyLevels(mini, d.levels || {}), s.gap), s.exclude); s.P.juke = mini.juke;
+    }
+    // Every station's week, not only the program stations' (audit T10, 8 Dec 2026). Mission Control's week of 7 Dec
+    // is the one it was published with, its tapes' levels for three weeks from its Monday (tools/build.py
+    // airing_only), and so is any week the page plays from it; from the week of 14 Dec its weeks carry where each tape
+    // ends (schedule.feedEnds), so they are the snapshots' own too (audit A11).
     const Pof = (w) => repo.reduce((p, s) => (s.week <= w ? s.P : p), repo[0].P), sch = schedulerFor(mine), cut = (g) => [g.k, g.id, g.f, g.s, g.d];
+    const known = (S, w) => S.type === 'feed' && mine.reduce((p, s) => (s.week <= w ? s : p), mine[0]).week < weekOf(TABLE.schedule.feedEnds.from); // the page's week in effect then has no tape ends
     for (const w of on) {
       if (JSON.stringify(mine.before[w]) !== JSON.stringify(want[w])) bad(`the page's spacing record for week ${w} isn't the snapshots' (python3 tools/build.py)`);
-      for (const S of STATIONS) if (S.type === 'prog' && JSON.stringify(sch.forWeek(S, w).map(cut)) !== JSON.stringify(buildStation(S, w, Pof(w), undefined, want[w] && want[w][S.key]).map(cut))) bad(`${S.call}: the page's week ${w} isn't the one the snapshots give`);
+      for (const S of STATIONS) if (!known(S, w) && JSON.stringify(sch.forWeek(S, w).map(cut)) !== JSON.stringify(buildStation(S, w, Pof(w), undefined, want[w] && want[w][S.key]).map(cut))) bad(`${S.call}: the page's week ${w} isn't the one the snapshots give`);
     }
     // Each of the page's weeks carries the levels of every recording it plays, the snapshots' own (tools/build.py
     // named_only leaves out only the files a week doesn't name): its gain and its trims, for every station. Mission
@@ -902,6 +912,26 @@ for (const S of STATIONS) {
   const t = (y, m, d) => Date.UTC(y, m - 1, d, 18) / 1000;
   const zones = [[t(2027, 1, 4), -360, 'ct'], [t(2027, 7, 4), -360, 'mt'], [t(2027, 7, 4), -420, 'pt'], [t(2027, 1, 4), -420, 'mt'], [t(2027, 1, 4), -600, 'et'], [t(2027, 1, 4), 0, 'et'], [t(2027, 7, 4), -240, 'et']];
   for (const [when, local, want] of zones) if (promoZone(when, local) !== want) bad(`promos: a clock ${local} minutes from UTC on ${new Date(when * 1000).toISOString().slice(0, 10)} should hear ${want}, not ${promoZone(when, local)}`);
+}
+// Audit A11: with where each tape ends carried in its week (feedEndsOf, written by tools/build.py from the snapshot's
+// levels), Mission Control's week is the snapshot's whatever tape levels a page carries beyond those of the tapes
+// that air in it: here, those alone, for this week only, where the build keeps three weeks' worth.
+{
+  const dir = __dirname + '/../snapshots', S = STATIONS.find((x) => x.type === 'feed'), { airing, ends } = require('./feed_airing.js');
+  const snap = fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))).filter((x) => !x.partial && x.catalog.mission).pop();
+  if (S && snap) {
+    const k = weekOf(snap.from), t0 = weekStart(k) - EPOCH, on = new Set(airing(snap.catalog, [[t0, weekStart(k + 1) - EPOCH]])[0].map(([i, f]) => i + '|' + f));
+    const tapes = new Set(snap.catalog.mission.m.flatMap((m) => m.t.map((t) => m.i + '|' + t.split('|')[0]))), lv = {};
+    for (const [item, files] of Object.entries(snap.levels || {})) for (const [f, v] of Object.entries(files)) if (!tapes.has(item + '|' + f) || on.has(item + '|' + f)) (lv[item] = lv[item] || {})[f] = v;
+    const Pof = (o) => loadSnapshots([Object.assign({}, snap, o)])[0].P, cut = (g) => JSON.stringify([g.k, g.id, g.f, Math.round(g.s * 1000), Math.round(g.d * 1000)]);
+    const mc = Object.assign({}, snap.catalog.mission, { ends: ends(snap.catalog, snap.levels, snap.gap, snap.brk) });
+    const want = buildStation(S, k, Pof({})).map(cut), got = buildStation(S, k, Pof({ levels: lv, catalog: Object.assign({}, snap.catalog, { mission: mc }) })).map(cut);
+    const at = want.findIndex((x, j) => x !== got[j]);
+    if (on.size < 20 || on.size > tapes.size / 4) bad(`KAPO: ${on.size} of ${tapes.size} tapes air in the week of ${snap.from}?`);
+    if (at >= 0 || want.length !== got.length) bad(`KAPO: with its tapes' ends, and the levels of only those that air, the week of ${snap.from} isn't the snapshot's (from segment ${at}: ${got[at]}, not ${want[at]})`);
+    // Without the ends it isn't, or the check above would prove nothing.
+    if (JSON.stringify(buildStation(S, k, Pof({ levels: lv })).map(cut)) === JSON.stringify(want)) bad("KAPO: with the levels of only the tapes that air, and no ends, its week should differ from the snapshot's");
+  }
 }
 // URL sanity
 console.log(ia(P.works[0].items[0].id, P.works[0].items[0].f));

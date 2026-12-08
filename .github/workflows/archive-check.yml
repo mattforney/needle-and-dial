@@ -177,6 +177,10 @@ jobs:
       actions: write  # starts CI, which republishes the site, and follows it
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: needs.plan.outputs.todo == 'all'
+        with:
+          node-version: 24 # for the pins (tools/pins.js)
       - name: Fetch the check's results
         id: fetch
         if: needs.plan.outputs.todo == 'all'
@@ -202,7 +206,7 @@ jobs:
           # From the job that read the Archive, only these files, each as JSON, and snapshots only for weeks that
           # haven't started (a week on the air is fixed).
           python3 - <<'EOF'
-          import datetime, json, os, pathlib, shutil, sys
+          import datetime, json, os, pathlib, shutil, subprocess, sys
           sys.path.insert(0, 'tools')
           from ndlib import week_date, week_index
           r = pathlib.Path(os.environ['RUNNER_TEMP']) / 'results'
@@ -214,6 +218,11 @@ jobs:
               json.loads((r / rel).read_text(encoding='utf-8'))
               shutil.copyfile(r / rel, rel)
           print('taken:', ', '.join(map(str, take)))
+          # Each week saved, pinned beside its snapshot: every station's week as it gives it, which CI then holds
+          # it to (tools/pins.js; audit T10, 8 Dec 2026).
+          weeks = [p.stem for p in take if p.parent == pathlib.Path('snapshots')]
+          if weeks:
+              subprocess.run(['node', 'tools/pins.js', 'write', *weeks], check=True)
           EOF
           if [ -z "$(git status --porcelain -- snapshots catalog/measurements.json catalog/levels.json catalog/rights.json)" ]; then echo "Next week schedules from the snapshot already in place."; exit 0; fi
           week=$(cd tools && python3 -c 'import datetime, ndlib; print(ndlib.week_date(ndlib.week_index(datetime.datetime.now(datetime.timezone.utc)) + 1))')

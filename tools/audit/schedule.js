@@ -1,7 +1,9 @@
 // Does every listener get the same schedule? The page's engine builds each station's week from the snapshot alone:
 // no clock but the week's start, no time zone, no locale, no randomness. This builds every station's schedule for
 // every week a built page carries, under six time zones and two locales, and compares a hash of each; it also times
-// the engine. On 2 Dec, 119,614 segments over five weeks hashed alike everywhere.
+// the engine. On 2 Dec, 119,614 segments over five weeks hashed alike everywhere. Each week is built as the page
+// builds it, with its scheduler (schedulerFor): the spacing record the page's first week carries, and the Jukebox's
+// records from the file beside the page (audit T10, 8 Dec 2026).
 //
 //   node tools/audit/schedule.js [page]      (default dist/index.html; build first with tools/build.py)
 //
@@ -19,12 +21,19 @@ const LOCALES = ['en_US.UTF-8', 'de_DE.UTF-8'];
 function hashes(page) {
   const html = fs.readFileSync(page, 'utf8');
   const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
-  const api = new Function('CAT', code + '\nreturn { STATIONS, loadSnapshots, onAir, buildStation };')(null);
+  const api = new Function('CAT', code + '\nreturn { STATIONS, loadSnapshots, onAir, schedulerFor, jukeItems, applyLevels, applyGap, excludeFiles };')(null);
   // The page's weeks: since audit A3 each is a file beside the page (dist/weeks/), which the page lists with its Monday.
   const raw = JSON.parse(html.split('<script id="catalog" type="application/json">')[1].split('</script>')[0])
     .map((s) => (s && s.src ? JSON.parse(fs.readFileSync(path.join(path.dirname(page), s.src), 'utf8')) : s));
   let t = process.hrtime.bigint();
   const snaps = api.loadSnapshots(raw);
+  // The Jukebox's records, from the file beside the page each week names, as the page loads them (loadCrate).
+  for (const s of snaps) if (s.juke) {
+    const d = JSON.parse(fs.readFileSync(path.join(path.dirname(page), s.juke.src), 'utf8')), mini = { juke: api.jukeItems(d.e) };
+    api.excludeFiles(api.applyGap(api.applyLevels(mini, d.levels || {}), s.gap), s.exclude); s.P.juke = mini.juke;
+  }
+  // Each week as the page builds it: its scheduler, with the spacing record the page's first week carries (audit T10).
+  const sch = api.schedulerFor(snaps);
   const load = Number(process.hrtime.bigint() - t) / 1e6;
   const out = {}, slow = [];
   let segs = 0, build = 0;
@@ -33,7 +42,7 @@ function hashes(page) {
     for (const S of api.STATIONS) {
       if (!api.onAir(S, s.P)) continue;
       t = process.hrtime.bigint();
-      const g = api.buildStation(S, s.week, s.P);
+      const g = sch.forWeek(S, s.week);
       const ms = Number(process.hrtime.bigint() - t) / 1e6;
       build += ms; segs += g.length; slow.push([ms, S.call, s.from]);
       h.update(S.key + JSON.stringify(g.map((x) => [x.k, x.id || '', x.f || '', Math.round(x.s * 1000), Math.round(x.d * 1000), x.t || ''].concat(x.sid ? [x.sid.map(([o, n]) => [Math.round(o * 1000), n])] : []))));

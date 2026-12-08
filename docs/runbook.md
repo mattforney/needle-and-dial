@@ -30,15 +30,21 @@ reverting it takes next week back to the week before's catalog.
 
 ## Redraw a week
 
+A week's pin, `snapshots/pins/<Monday>.json`, holds every station's week as its snapshot gives it, and CI fails a
+change that redraws a pinned week (`tools/test_pins.js`). So whenever you redraw a week on purpose, pin it again,
+`node tools/pins.js write <Monday>`, and commit the pin with the change. When CI fails on a pin you didn't mean to
+move, the change in the pull request is what redraws the week: its log names the station.
+
 - **Next week, already drafted:** run the Weekly Archive check by hand (Actions, Weekly Archive check, Run
   workflow). It checks the Archive again, drafts the week again from `catalog/` and republishes. From a terminal,
-  `python3 tools/snapshot.py` drafts it without a fresh check; commit `snapshots/<Monday>.json` and push.
+  `python3 tools/snapshot.py` drafts it without a fresh check; pin it, then commit `snapshots/<Monday>.json` and
+  `snapshots/pins/<Monday>.json` and push.
 - **One station that starts or changes after its week was drafted:**
   `python3 tools/snapshot.py --add <station> --week <Monday>`, the station by its file in `catalog/`. Every other
-  station stays as drafted. Commit and push.
+  station stays as drafted. Pin the week again, commit and push.
 - **This week, already on the air:** a snapshot is fixed once its week starts, and the tool won't draft one. To
   change what plays anyway, edit `snapshots/<this Monday>.json` by hand (to take a file off, add its `item/file` to
-  the `exclude` list), knowing that it reshuffles that station from that moment. Commit and push.
+  the `exclude` list), knowing that it reshuffles that station from that moment. Pin the week again, commit and push.
 
 ## When the weekend's job fails
 
