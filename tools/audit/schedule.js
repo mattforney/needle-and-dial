@@ -21,10 +21,10 @@ const LOCALES = ['en_US.UTF-8', 'de_DE.UTF-8'];
 function hashes(page) {
   const html = fs.readFileSync(page, 'utf8');
   const code = html.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
-  const api = new Function('CAT', code + '\nreturn { STATIONS, loadSnapshots, onAir, schedulerFor, jukeItems, applyLevels, applyGap, excludeFiles };')(null);
+  const api = new Function('CAT', code + '\nreturn { STATIONS, loadSnapshots, onAir, schedulerFor, jukeItems, applyLevels, applyGap, excludeFiles' + (/function assembleWeek/.test(code) ? ', assembleWeek' : '') + ' };')(null);
   // The page's weeks: since audit A3 each is a file beside the page (dist/weeks/), which the page lists with its Monday.
-  const raw = JSON.parse(html.split('<script id="catalog" type="application/json">')[1].split('</script>')[0])
-    .map((s) => (s && s.src ? JSON.parse(fs.readFileSync(path.join(path.dirname(page), s.src), 'utf8')) : s));
+  // Each week's file, with its stations' records from their own files since audit P5 (tools/page_weeks.js).
+  const raw = require('../page_weeks.js').pageWeeks(page, api).weeks;
   let t = process.hrtime.bigint();
   const snaps = api.loadSnapshots(raw);
   // The Jukebox's records, from the file beside the page each week names, as the page loads them (loadCrate).

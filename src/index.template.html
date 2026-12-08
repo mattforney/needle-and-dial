@@ -35,10 +35,13 @@ window.EARLY_WEEKS = { asked: {} };
 try {
   window.EARLY_WEEKS.list = JSON.parse(document.getElementById('catalog').textContent);
   const soon = Date.now() + 6 * 3600e3;
-  for (const [i, w] of window.EARLY_WEEKS.list.entries()) if (w && typeof w.src === 'string' && !window.EARLY_WEEKS.asked[w.src] && (!i || Date.parse(w.from + 'T05:00:00Z') <= soon)) {
-    const r = fetch(w.src);
-    r.catch(() => {}); // a failure is the page's script's to report, when it takes the request over
-    window.EARLY_WEEKS.asked[w.src] = r;
+  // Each week's file, then its stations' files (its parts, audit P5, 8 Dec 2026): each station plays once its own is in.
+  for (const [i, w] of window.EARLY_WEEKS.list.entries()) if (w && typeof w.src === 'string' && (!i || Date.parse(w.from + 'T05:00:00Z') <= soon)) {
+    for (const src of [w.src].concat(Array.isArray(w.parts) ? w.parts : [])) if (typeof src === 'string' && !window.EARLY_WEEKS.asked[src]) {
+      const r = fetch(src);
+      r.catch(() => {}); // a failure is the page's script's to report, when it takes the request over
+      window.EARLY_WEEKS.asked[src] = r;
+    }
   }
 } catch (e) {} // the page's script reads the list again, and fails as it would have
 </script>
@@ -491,7 +494,19 @@ function paintDbg() { DBG.paint = 0; const pre = $('#dbgLog'); if (!DBG.on || !p
 // Monday is under WEEK_LEAD off; a later week waits in LATER until the clock or the Radio Log needs it (fetchLater,
 // audit P5, 8 Dec 2026), each later week being what changed from the week before.
 const LATER = [], WEEK_LEAD = 6 * 3600;
+let NEWER_ASKED = false; // newerBuild asks once a page
 const WEEKS = await loadWeeks(window.EARLY_WEEKS.list || JSON.parse(document.getElementById('catalog').textContent));
+// A week's or a station's file not there: is a newer build out? Then this page is older than the site, and loads it,
+// once (sessionStorage remembers, so a copy that comes back the same isn't loaded again and again).
+async function newerBuild() {
+  if (NEWER_ASKED) return; NEWER_ASKED = true;
+  try {
+    const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }), v = r.ok ? await r.json() : null;
+    if (!v || typeof v.build !== 'string' || !v.build || v.build === BUILD || sessionStorage.getItem('needle-dial.stale') === BUILD) return;
+    sessionStorage.setItem('needle-dial.stale', BUILD);
+    dlog(`a newer build is out (${v.build}): loading it`); location.reload();
+  } catch (e) {} // no answer, or no storage to stop a loop with: the page keeps asking for its files instead
+}
 async function loadWeeks(list) {
   const t0 = performance.now();
   if (!Array.isArray(list) || !list.some((s) => s.src)) return list;
@@ -510,14 +525,7 @@ async function loadWeeks(list) {
   });
   document.addEventListener('visibilitychange', seen); addEventListener('online', wake);
   let asked = false;
-  const newer = async () => { // a week's file not there: is a newer build out? Then this page is older than the site.
-    try {
-      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }), v = r.ok ? await r.json() : null;
-      if (!v || typeof v.build !== 'string' || !v.build || v.build === BUILD || sessionStorage.getItem('needle-dial.stale') === BUILD) return;
-      sessionStorage.setItem('needle-dial.stale', BUILD); // so a copy that comes back the same isn't loaded again and again
-      dlog(`a newer build is out (${v.build}): loading it`); location.reload();
-    } catch (e) {} // no answer, or no storage to stop a loop with: the page keeps asking for its week instead
-  };
+  const newer = newerBuild;
   const one = async (s) => {
     for (let k = 0; ; k++) {
       try {
@@ -542,7 +550,51 @@ async function loadWeeks(list) {
   dlog(`the schedule: ${got.map((s) => 'the week of ' + s.from).join(', ')}, in ${Math.round(performance.now() - t0)} ms`);
   return got;
 }
-const SNAPS = loadSnapshots(WEEKS);
+// Each station's records (audit P5, 8 Dec 2026, Matt's call): a file of their own beside the week's (its parts), all
+// asked for at once (the head asked for this week's), the radio starting once they're in or after PART_WAIT with those
+// that are. A station whose file isn't in yet waits off the dial (LATE) and comes on as it arrives (partsIn); one
+// that doesn't come is asked for again 2, 10 and 60 seconds on, then every five minutes, as a week's file is. A file
+// not there at all is one a newer build replaced: before the radio starts the page loads that build, once, as for a
+// week's file; after, the hourly check (checkBuild) sees to it.
+const PARTS = {}, PART_BUSY = new Map(), PART_WAIT = 2500, PART_NAPS = new Set(), CRATES = new Map(); // CRATES: the Jukebox's records by week, once in
+let PARTS_LIVE = false, PARTS_T = 0; // the radio started: a part in from now on is put in place (partsIn), soon after
+const partsSoon = () => { if (!PARTS_T) PARTS_T = setTimeout(() => { PARTS_T = 0; partsIn(); }, 150); };
+const partNap = (sec) => new Promise((ok) => { const t0 = performance.now(), done = () => { clearTimeout(t); PART_NAPS.delete(early); ok(); }, early = () => { if (performance.now() - t0 >= 10000) done(); }, t = setTimeout(done, sec * 1000); PART_NAPS.add(early); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) for (const early of [...PART_NAPS]) early(); });
+addEventListener('online', () => { for (const early of [...PART_NAPS]) early(); });
+function fetchPart(src) {
+  if (PARTS[src]) return Promise.resolve(true);
+  if (PART_BUSY.has(src)) return PART_BUSY.get(src);
+  const job = (async () => {
+    for (let k = 0; ; k++) {
+      try {
+        const r = await (!k && window.EARLY_WEEKS.asked[src] ? window.EARLY_WEEKS.asked[src] : fetch(src));
+        if (r.status === 404) { dlog(`a station's file (${src}) is gone: a newer build has replaced it`); if (!PARTS_LIVE) newerBuild(); return false; }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        if (!d || typeof d.k !== 'string' || !d.c) throw new Error('not a station’s records');
+        PARTS[src] = d;
+        if (k) dlog(`${d.k}'s records: in on try ${k + 1}`);
+        if (PARTS_LIVE) partsSoon();
+        return true;
+      } catch (e) {
+        const sec = k < 3 ? [2, 10, 60][k] : 300;
+        if (k < 4) dlog(`a station's file (${src}) didn't load: ${e.message || e}; trying again in ${sec} s`);
+        await partNap(sec);
+      }
+    }
+  })();
+  PART_BUSY.set(src, job);
+  job.finally(() => PART_BUSY.delete(src));
+  return job;
+}
+{ const t0 = performance.now(), want = [...new Set(WEEKS.flatMap((w) => partsMissing(w, PARTS)))];
+  if (want.length) {
+    await Promise.race([Promise.all(want.map(fetchPart)), new Promise((ok) => setTimeout(ok, PART_WAIT))]);
+    const n = want.filter((src) => PARTS[src]).length;
+    dlog(`the stations' records: ${n} of ${want.length} files in, in ${Math.round(performance.now() - t0)} ms${n < want.length ? '; the rest come on the dial as they arrive' : ''}`);
+  } }
+const SNAPS = loadSnapshots(WEEKS.map((w) => assembleWeek(w, PARTS))), PARTS_AT_START = Object.keys(PARTS).length;
 // ?softid=1 or 0: every week with the soft legal ID (src/engine.js softWeek) or without it, to hear it before its week
 // comes, or the old way after. This listener's schedule for its stations then differs from everyone else's.
 const SOFTID = QS.get('softid') === '1' ? true : QS.get('softid') === '0' ? false : null;
@@ -587,7 +639,8 @@ async function loadCrate(s) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const d = await r.json(), mini = { juke: jukeItems(d.e) };
       excludeFiles(applyGap(applyLevels(mini, d.levels || {}), s.gap), s.exclude);
-      s.P.juke = mini.juke; s.juke.done = true;
+      s.P.juke = mini.juke; s.juke.done = true; CRATES.set(s.from, mini.juke);
+      for (const x of SNAPS) if (x.from === s.from && x !== s) { x.P.juke = mini.juke; if (x.juke) x.juke.done = true; } // the week as partsIn made it since
       for (const S of STATIONS) if (S.songs === 'juke') SCH.forget(S);
       dlog(`the Jukebox's records for the week of ${s.from}: ${mini.juke.length}, ${String(s.juke.y).replace('-', '–')}${k ? ` (try ${k + 1})` : ''}`);
       return true;
@@ -629,13 +682,25 @@ function fetchLater() {
 }
 function addWeek(w) {
   WEEKS.push(w);
-  const s = loadSnapshots(WEEKS).find((x) => x.from === w.from);
-  SNAPS.push(s); SNAPS.sort((a, b) => a.week - b.week);
   LATER.shift();
+  for (const src of partsMissing(w, PARTS)) fetchPart(src);
+  partsIn();
+  const s = SNAPS.find((x) => x.from === w.from);
+  if (s && s.juke && !s.juke.done) loadCrate(s).then((ok) => { if (ok) stationsBack(); });
+}
+// A station's records in after the radio started (fetchPart), or a later week's (addWeek): every week put together
+// again from its file and the parts in (assembleWeek), the Jukebox's records kept, every station's schedules built
+// again, and a station whose records came in on the dial.
+function partsIn() {
+  const fresh = loadSnapshots(WEEKS.map((w) => assembleWeek(w, PARTS)));
+  for (const s of fresh) {
+    if (!s.juke) continue;
+    const c = CRATES.get(s.from), old = SNAPS.find((x) => x.from === s.from);
+    if (c) { s.P.juke = c; s.juke.done = true; } else if (old && old.juke) s.juke = old.juke; // a crate still coming: loadCrate finds the week as it is then
+  }
+  SNAPS.splice(0, SNAPS.length, ...fresh);
   for (const S of STATIONS_ALL) SCH.forget(S);
-  if (s.juke) loadCrate(s).then((ok) => { if (ok) stationsBack(); });
-  if (LATE.size) stationsBack();
-  renderLog(); renderRadioLog(); render();
+  stationsBack(); renderLog(); renderRadioLog(); render();
 }
 // A station waiting (LATE) comes on the dial, in its place, once this week has it: its records in (the Jukebox's),
 // or a new week begun that carries it.
@@ -653,7 +718,8 @@ function stationsBack() {
 // A station a later week on the page brings (a page left open into Monday) waits off the dial too, and comes on
 // with that week (stationsBack, every 15 s).
 { const w0 = weekAt(Date.now() / 1000), s0 = snapFor(w0);
-  const coming = (S, s) => onAir(S, s.P) || (S.songs === 'juke' && !!s.juke); // its records on the page, or in a file to fetch
+  const waiting = (S, s) => { const w = WEEKS.find((x) => x.from === s.from), ref = w && w.catalog && w.catalog[S.key]; return !!(ref && typeof ref.src === 'string' && !PARTS[ref.src]); }; // its part still coming
+  const coming = (S, s) => onAir(S, s.P) || (S.songs === 'juke' && !!s.juke) || waiting(S, s); // its records on the page, or in a file to fetch
   for (let i = STATIONS.length - 1; i >= 0; i--) {
     const S = STATIONS[i];
     if (onAir(S, s0.P)) continue;
@@ -1761,7 +1827,8 @@ function render() {
   if (nowS() - warmT < 1.2) { setTitle(dialAt); card.dataset.key = ''; card.dataset.state = 'warm'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span></div><div class="ptitle">Warming up…</div>`; return; }
   const { S, s } = strongest();
   const warn = (archiveDown() ? (OUTAGE.why === 'this device is offline' ? 'This device is offline, so nothing can play; the radio picks up when it’s back.' : 'The Internet Archive isn’t answering, so nothing can play; the radio keeps trying.') : TROUBLE) || (A.blocked ? 'Your browser stopped the radio. Tap anywhere on the page to start it again.' : A.held ? 'Paused by your phone or browser. Tap anywhere on the page to resume.' : '');
-  if (!TUNED || !S || S !== TUNED) { const near = S && s > 0 ? `Getting closer to ${S.call} ${S.fLabel}.` : 'Nothing on this frequency. Keep turning, or press SEEK.'; setTitle(dialAt + ' · Static'); card.dataset.key = ''; card.dataset.state = 'static'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span><span class="st-fmt">Static</span></div><div class="ptitle">${near}</div>${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}`; drawEye(s); return; }
+  const late = !S || s <= 0 ? [...LATE.values()].find((x) => x.band === R.band && signalOf(x, R.f[R.band]) > 0.5) : null; // a station still waiting for its records
+  if (!TUNED || !S || S !== TUNED) { const near = S && s > 0 ? `Getting closer to ${S.call} ${S.fLabel}.` : late ? `${late.call} ${late.fLabel}: tuning in. Its schedule is on its way.` : 'Nothing on this frequency. Keep turning, or press SEEK.'; setTitle(dialAt + ' · Static'); card.dataset.key = ''; card.dataset.state = 'static'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span><span class="st-fmt">Static</span></div><div class="ptitle">${near}</div>${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}`; drawEye(s); return; }
   const c = SCH.at(TUNED, now), F = filling() && PLAY.S === TUNED ? FILL.cur : null, seg = F ? F.it : c.seg, off = F ? now - F.at : c.off;
   const d = describe(TUNED, seg), el = A.kind === 'media' && isMedia(seg) ? A.el : null;
   setTitle(TUNED.call + ' · ' + d.title);
@@ -2104,7 +2171,10 @@ function runSelftest() {
   }).catch((err) => { $('#stRun').textContent = 'The self-test could not run in this browser: ' + (err && err.message || err); });
 }
 if (QS.get('selftest') === '1') runSelftest();
-window.SKY = { R, STATIONS, SCH, A, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, SOFT, SOFT_DIP, dipNow, log: () => DBG.lines.join('\n'), clock: CLOCK, get snapshots() { return SNAPS.map((s) => s.from); }, get later() { return LATER.map((s) => s.from); }, get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
+PARTS_LIVE = true;
+if (Object.keys(PARTS).length > PARTS_AT_START) partsSoon();
+for (const w of WEEKS) for (const src of partsMissing(w, PARTS)) fetchPart(src); // those PART_WAIT went past, still coming
+window.SKY = { R, STATIONS, SCH, A, get parts() { return Object.keys(PARTS); }, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, SOFT, SOFT_DIP, dipNow, log: () => DBG.lines.join('\n'), clock: CLOCK, get snapshots() { return SNAPS.map((s) => s.from); }, get later() { return LATER.map((s) => s.from); }, get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
 })();
 </script>
 </body>
