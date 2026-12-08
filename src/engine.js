@@ -340,8 +340,10 @@ function parseCatalog(C) {
   // Story Hour's genre hours and author hour (tools/blocks.py story_nights, from the week of 4 Jan 2027), as the old-time
   // radio stations' nights come: each window's stories in order, a story read in parts as its parts, each on the mark
   // the schedule gives its break (fx: nightTargets plays it there; the rotation fills the air between).
-  P.night_storytime = (C.storytime.n || []).map((nt) => ({ a: nt.a, e: nt.e, x: nt.x, items: nt.p.map((q) => { const [f, d, t, a] = sp(q.e); return { k: 'prog', id: q.i, f, d: +d, t, a: a || q.n || '', x: 'LibriVox', gr: 1, fx: q.s }; }) }));
+  P.night_storytime = (C.storytime.n || []).map((nt) => ({ a: nt.a, e: nt.e, x: nt.x, g: nt.g, items: nt.p.map((q) => { const [f, d, t, a] = sp(q.e); return { k: 'prog', id: q.i, f, d: +d, t, a: a || q.n || '', x: 'LibriVox', gr: 1, fx: q.s }; }) }));
   P.poems = C.storytime.p.flatMap(s => s.e.map(e => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a }; }));
+  // Its children's poems (research/library/build.py CHILDREN_POEMS, Matt's call of 7 Dec 2026), for its children's hour.
+  Object.defineProperty(P, 'kidPoems', { value: new Set(C.storytime.pk || []), enumerable: false }); // out of the way of what walks the lists, as brk is
   P.shows = C.tapers.s.map(s => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length }; }) }));
   P.vault = P.shows.flatMap(s => s.items.filter(t => t.d >= 150 && t.d <= 660 && !NO_FILL.test(t.t)).map(t => Object.assign({}, t, { k: 'music', vault: true })));
   // Nocturne's works, each from the catalog's upload (i) or, since its second round (5 Dec 2026), its own (w.i).
@@ -541,13 +543,16 @@ function holTargets(S, week, P) {
       const before = show.nye != null ? show.items.slice(0, show.nye).reduce((a, x) => a + x.d, 0) : null;
       const at = md === '12-31' ? (before != null ? D + 24 * HOUR - before - 60 : D + 21.5 * HOUR) : D + 20 * HOUR;
       // clear: the midnight track, the countdown, which no soft legal ID talks over (buildStation)
-      out.push({ at: Math.round(at / 60) * 60, pg: Object.assign({ meta: show.meta, items: show.items }, md === '12-31' && show.nye != null ? { clear: show.nye } : {}), exact: true, end: D + 30 * HOUR });
+      // one on the hour (New Year's Day's, at 8 PM) has its station break there, the legal ID, as a program starting at
+      // :00 does (top), not 12 s before the hour (audit T9's rehearsal, 8 Dec 2026)
+      const t0 = Math.round(at / 60) * 60;
+      out.push(Object.assign({ at: t0, pg: Object.assign({ meta: show.meta, items: show.items }, md === '12-31' && show.nye != null ? { clear: show.nye } : {}), exact: true, end: D + 30 * HOUR }, t0 % HOUR === 0 ? { top: true } : {}));
       continue;
     }
     const end = D + day.h1 * HOUR; // a program that can't start by the end of its day's hours waits for another day
     if (md === '12-24') { // a story read in parts: one program, its parts in order, from 6 PM on the dot
       const parts = pool.filter((x) => x.ser).sort((a, b) => (a.ser < b.ser ? -1 : a.ser > b.ser ? 1 : a.n - b.n));
-      if (parts.length) out.push({ at: D + 18 * HOUR, pg: { items: parts, meta: null }, exact: true, end });
+      if (parts.length) out.push({ at: D + 18 * HOUR, pg: { items: parts, meta: null }, exact: true, top: true, end }); // its legal ID at 6 PM
     }
     // As many as fit in the day's hours, each with a station break and a fill beside it (a record, with less).
     const list = shuffle(pool.filter((x) => x.hk === day.k && !x.ser), r), span = (day.h1 - day.h0) * HOUR, extra = music ? 20 : 150;
@@ -653,7 +658,7 @@ function buildWeek(S, week, P, soft, before) {
     if (T - t > 60) pools.forEach((pl) => from(pl, pl.max, true));
     if (T - t > 0) push({ k: 'interval' }, T - t);
   };
-  const poolOf = (name, max, look, keep) => { const pool = new Pool(P[name], r, keep); return { pool, max, look, long: pool.a.reduce((m, x) => Math.max(m, x.d), 0) }; };
+  const poolOf = (name, max, look, keep) => { const pool = new Pool(Array.isArray(name) ? name : P[name], r, keep); return { pool, max, look, long: pool.a.reduce((m, x) => Math.max(m, x.d), 0) }; };
   if (S.type === 'music') {
     const songs = [poolOf(S.songs, 1e9, 90)], hol = holTargets(S, week, P);
     // A block of the station's own records (blockSongs: the Gramophone's sacred records, Sundays 8 to 9 AM Eastern from
@@ -663,15 +668,27 @@ function buildWeek(S, week, P, soft, before) {
     const poolFor = (h) => (blockPool && BH.some(([a, e]) => h * HOUR >= a && h * HOUR < e) ? blockPool : songs);
     let hi = 0;
     // Holiday records (holTargets) due before `end`, each at its time between records; one with no room left in
-    // the hour waits for the next.
+    // the hour waits for the next. One that would leave the hour more than a minute that none of the station's records
+    // fills (less than its shortest, with half a minute to spare) gives way to one of the next due that leaves less
+    // than a minute, or room enough; failing that, it waits, and the station's own records fill the hour (audit T9's
+    // rehearsal, 8 Dec 2026: on Christmas Eve and Christmas Day the Gramophone and the Jukebox played 61 to 94 s of
+    // interval signal before some hours, their records being none shorter than 103 s).
+    const shortest = Math.min(...(P[S.songs] || []).map((x) => x.d)), dead = (R) => Number.isFinite(shortest) && R > 60 && R < shortest + 30;
+    const roomy = (x, end) => t < x.end && t + x.item.d <= end - 30 && !dead(end - t - x.item.d);
     const holHour = (end) => {
       while (hi < hol.length && hol[hi].at < end) {
-        const x = hol[hi], it = x.item;
+        let x = hol[hi];
         if (t >= x.end) { hi++; continue; } // its day is over
-        if (t + it.d > end - 30) return;
+        if (t + x.item.d > end - 30) return;
+        if (!dead(end - t - x.item.d)) while (t < x.at) { const s = songs[0].pool.take(Math.min(x.at - t + 240, end - t - x.item.d - 30), 90); if (!s) break; push(s); }
+        if (dead(end - t - x.item.d)) {
+          let j = hi + 1;
+          while (j < hol.length && j <= hi + 12 && hol[j].at < end && !roomy(hol[j], end)) j++;
+          if (!(j < hol.length && j <= hi + 12 && hol[j].at < end)) return;
+          hol.splice(hi, 0, hol.splice(j, 1)[0]); x = hol[hi];
+        }
         hi++;
-        while (t < x.at) { const s = songs[0].pool.take(Math.min(x.at - t + 240, end - t - it.d - 30), 90); if (!s) break; push(s); }
-        if (t + it.d <= end) push(it);
+        if (t + x.item.d <= end) push(x.item);
       }
     };
     // In a week with its own break (brk), a music station also airs a sweeper between records about every
@@ -708,7 +725,14 @@ function buildWeek(S, week, P, soft, before) {
   // From noon on Christmas Eve to the end of Christmas Day the fills between programs are Christmas ones where the
   // station has them (78s, poems).
   const xfill = S.fill.some(([name]) => P['hol_' + name] && P['hol_' + name].length) ? S.fill.map(([name, max], i) => (P['hol_' + name] && P['hol_' + name].length ? poolOf('hol_' + name, max, 48) : pools[i])) : null;
-  const fillsAt = (x) => { if (!xfill) return pools; const d = Math.floor(x / 86400), ymd = dayOf(week, d), md = ymd.slice(5); return holDay(S, P, ymd) && (md === '12-25' || (md === '12-24' && x - d * 86400 >= 12 * HOUR)) ? xfill : pools; };
+  // Story Hour's children's hour (its nights of children's stories, from the week of 4 Jan 2027) has only children's
+  // poems between its stories (Matt, 7 Dec 2026): the poems the catalog lists as its children's (P.kidPoems), and only in
+  // a week that has such a night, so no other week's draws change.
+  const kidsNights = S.key === 'storytime' && P.kidPoems && P.kidPoems.size ? (P['night_' + S.key] || []).filter((nt) => nt.g === 'kids') : [];
+  const kidsList = kidsNights.length ? (P.poems || []).filter((x) => P.kidPoems.has(x.id + '/' + x.f)) : [];
+  const kfill = kidsList.length ? S.fill.map(([name, max], i) => (name === 'poems' ? poolOf(kidsList, max, 48) : pools[i])) : null;
+  const holFill = (x) => { if (!xfill) return null; const d = Math.floor(x / 86400), ymd = dayOf(week, d), md = ymd.slice(5); return holDay(S, P, ymd) && (md === '12-25' || (md === '12-24' && x - d * 86400 >= 12 * HOUR)) ? xfill : null; };
+  const fillsAt = (x) => holFill(x) || (kfill && kidsNights.some((nt) => x >= nt.a && x < nt.x) ? kfill : pools);
   // the shortest gap a fill can count on: the 20th-percentile item of its finest pool
   const least = Math.min(...pools.map((pl) => pl.pool.a.map((x) => x.d).sort((x, y) => x - y)[Math.floor(pl.pool.a.length / 5)]));
   let last = null;
@@ -966,7 +990,7 @@ function buildFeed(S, week, P) {
   for (const ev of FEED_BREAKS) {
     if (ev.at + ev.d <= W0) { shift += ev.d; continue; }
     if (ev.at >= W1) break;
-    if (ev.at > a) pieces.push({ from: a, to: ev.at, shift });
+    if (ev.at > a) pieces.push({ from: a, to: ev.at, shift, cut: true }); // cut: a recording running into the break stops there
     pieces.push({ ev, from: Math.max(ev.at, W0), to: Math.min(ev.at + ev.d, W1), shift: 0 });
     a = Math.min(ev.at + ev.d, W1); shift += ev.d;
   }
@@ -984,6 +1008,7 @@ function buildFeed(S, week, P) {
       if (s1 <= s0) continue;
       const x = Object.assign({}, g, { s: s0 - W0, d: s1 - s0 }), into = s0 - g.s;
       if (into > 0 && g.f) { const lead = g.lead || 0; if (into <= lead) x.lead = lead - into; else { x.lead = 0; x.skip = (g.skip || 0) + into - lead; } }
+      if (pc.cut && s1 < g.s + g.d && g.f && g.out != null) x.out = (x.skip || 0) + x.d - (x.lead || 0); // where the feed picks it up after the break
       if (x.k === 'id' || x.k === 'imaging') x.n = ann[x.k]++;
       out.push(x);
     }
@@ -1036,7 +1061,9 @@ function applyGap(P, gap) {
 }
 // The week's station break goes with its catalog, out of the way of anything that walks the catalog's lists.
 const withBreak = (P, brk) => (brk ? Object.defineProperty(P, 'brk', { value: brk, enumerable: false }) : P);
-// The page carries this week's snapshot whole; later ones list only the stations, and the items' levels, that change.
+// The page carries this week's snapshot whole; later ones list only the stations, and the items' levels, that change,
+// and null for a station's catalog the week before had and this one hasn't (tools/build.py changed_catalog).
+const dropped = (cat) => { for (const k of Object.keys(cat)) if (cat[k] === null) delete cat[k]; return cat; };
 function loadSnapshots(raw) {
   let prev = {}, prevLv = {}, prevGap = 0, prevBrk = 0;
   // before (spacingBefore), on the page's first week: what each program station started late in the week before
@@ -1044,7 +1071,7 @@ function loadSnapshots(raw) {
   const before = {};
   for (const s of raw) for (const [d, v] of Object.entries(s.before || {})) before[weekOf(d)] = v;
   const out = raw.map(s => {
-    const cat = s.partial ? Object.assign({}, prev, s.catalog) : s.catalog, lv = s.partial ? Object.assign({}, prevLv, s.levels) : (s.levels || {});
+    const cat = s.partial ? dropped(Object.assign({}, prev, s.catalog)) : s.catalog, lv = s.partial ? Object.assign({}, prevLv, s.levels) : (s.levels || {});
     const gap = s.gap != null ? s.gap : s.partial ? prevGap : 0, brk = s.brk != null ? s.brk : s.partial ? prevBrk : 0;
     prev = cat; prevLv = lv; prevGap = gap; prevBrk = brk;
     const jb = cat.jukebox && cat.jukebox.src ? { src: cat.jukebox.src, y: cat.jukebox.y, n: cat.jukebox.n || 0 } : null; // fetched after the page loads
@@ -1160,5 +1187,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
+  module.exports = { holTargets, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN };
 }

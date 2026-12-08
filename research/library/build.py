@@ -1562,6 +1562,7 @@ def storytime(screen):
     cur['s'] = [{'i': i, **({'g': genre[family(cols[i]['title'])]} if family(cols[i]['title']) in genre else {}), 'e': by[i]} for i in sorted(by)]
     pkeys = {(readings.title_key(p[2]), readings.author_key(p[3])) for x in read('catalog', 'holiday.json')['storytime'].get('p', []) for p in (e.split('|') for e in x['e'])}
     cur['p'], pwhy, pheld, pwait = story_poems(cur, meas, xmas | pkeys)
+    cur['pk'] = children_poems(cur['p'])
     dump_catalog(cur, 'catalog', 'storytime.json')
     n = sum(len(x['e']) for x in cur['s'])
     print(f"storytime: {sum(1 for u in units if id(u) in keep)} stories ({n} files), "
@@ -1569,7 +1570,7 @@ def storytime(screen):
           f"{waiting} stories with more than one reading still to measure (left out: " + ', '.join(f'{k} {v}' for k, v in sorted(why.items())) + ')')
     for h in held:
         print('  held:', h)
-    print(f"storytime poems: {sum(len(x['e']) for x in cur['p'])} in {len(cur['p'])} collections; {pwait} poems with more than one reading "
+    print(f"storytime poems: {sum(len(x['e']) for x in cur['p'])} ({len(cur['pk'])} for children) in {len(cur['p'])} collections; {pwait} poems with more than one reading "
           f"still to measure (left out: " + ', '.join(f'{k} {v}' for k, v in sorted(pwhy.items())) + ')')
     for h in pheld:
         print('  held:', h)
@@ -1578,7 +1579,8 @@ def storytime(screen):
 # Story Hour's poems (Matt's call of 6 Dec 2026, "more poems"): they fill the minutes between its stories, some 29 hours
 # of its week, and it had 45, each played about 21 times a week. They come from LibriVox's Short Poetry Collections
 # (survey.py poems), the two it had first, then the most downloaded, a collection at a time, until the pool has POEMS
-# poems: about 945 plays a week over 600, each about one and a half times a week. A poem is a file of 20 seconds to 5
+# poems: about 945 plays a week over 600, each about one and a half times a week; then the children's poems those
+# collections don't have, from the rest (CHILDREN_POEMS, Matt's picks of 8 Dec). A poem is a file of 20 seconds to 5
 # minutes (under that a fragment or a note; over it, a poem too long for the minutes it fills), none with a holiday in its
 # title nor one the Christmas programming reads or keeps for it (POEMS_CHRISTMAS), none by a writer of dialect pieces
 # Matt hasn't heard, none held for his call (POEMS_HELD); one reading of each poem, the cleanest by the measuring as
@@ -1611,6 +1613,103 @@ POEMS_CHRISTMAS = {
     ('spc168_1706_librivox', 'spc168_christmascarol1862_cpb_64kb.mp3'),  # A Christmas Carol for 1862 (George MacDonald)
     ('spc_187_1812_librivox', 'spc187_firstchristmasapart_lcw_64kb.mp3'),  # The First Christmas Apart (Elizabeth Stuart Phelps)
 }
+# Story Hour's children's hour (its nights of children's stories, from the week of 4 Jan 2027) plays only children's
+# poems between its stories (Matt, 7 Dec 2026). They are Matt's picks of 8 Dec from the children's poems among the
+# survey's collections: poems from their poets' books for children, and some not strictly for children whose style or
+# subject still fits them (his call), by poet and title, each title as the poem's card shows it. A poem is one by its
+# title and its poet's surname, as the pool keys them (research/christmas/readings.py), so a title's spellings and
+# punctuation are the same poem. Those the pool's collections don't have come from the rest of the survey's, every
+# reading of each, and the measuring keeps the cleanest (story_poems). The catalog lists them as pk (item/file);
+# src/engine.js fills the hour from them alone. Left out by his call, among others: Eugene Field's "Little Boy Blue", of
+# a child's death, and John B. Tabb's devotional "The Lamb Child", which the Christmas programming reads.
+CHILDREN_POEMS = {
+    'William Allingham': {'The Bubble', 'The Fairies'},
+    'Hilaire Belloc': {'Algernon', 'Charles Augustus Fortescue', 'Franklin Hyde', 'George', 'Godolphin Horne', 'Henry King', 'Hildebrand', 'Jim',
+                       'Lord Lundy', 'Lord Lundy II', 'Matilda, Who Told Lies, and Was Burned to Death', 'On the Gift of a Book to a Child',
+                       'Rebecca', 'The Elephant', 'The Frog', 'The Hippopotamus', 'The Microbe', 'The Scorpion', 'The Whale', 'The Yak'},
+    'William Blake': {'The Lamb'},
+    'Gelett Burgess': {"Limerick (I'd rather have habits than clothes)", 'The Purple Cow'},
+    'Lewis Carroll': {'A Boat Beneath a Sunny Sky', 'A-Sitting on a Gate', 'Beautiful Soup', 'Brother and Sister', 'Father William',
+                      'How Doth the Little Crocodile', 'Jabberwocky', 'Prologue to Alice', 'Rules and Regulations', 'The Lobster-Quadrille',
+                      "The Mad Gardener's Song", "The Pig's Tale", 'The Walrus and the Carpenter', "The White Rabbit's Verses"},
+    'Phoebe Cary': {"They Didn't Think"},
+    'Hilda Conkling': {'About My Dreams', 'Chickadee', 'For You Mother', 'Peacock Feathers', 'Snowflake Song'},
+    'Walter de la Mare': {'Bunches of Grapes', 'Miss T.', 'Silver', 'Some One', 'The Buckle', 'The Horseman', 'Tired Tim', 'Up and Down'},
+    'Mary Mapes Dodge': {'The Merry Wind'},
+    'Eugene Field': {'Dutch Lullaby', 'In the Firelight', 'Norse Lullaby', "Seein' Things", 'The Awful Bugaboo', 'The Duel', 'The Little Peach',
+                     'The Night Wind', 'The Sugar-Plum Tree', 'When I Was a Boy'},
+    'Eliza Lee Follen': {'Kitty in the Basket', 'The Moon'},
+    'Rose Fyleman': {'Fairies', 'The Fairy Ball'},
+    'Sarah Josepha Hale': {"Mary's Lamb"},
+    'Oliver Herford': {'The Dog', "The Fairies' Concert"},
+    'Mary Howitt': {'The Spider and the Fly'},
+    'Charles Kingsley': {'The Lost Doll', 'Young and Old'},
+    'Rudyard Kipling': {"A Smuggler's Song", 'A Truthful Song', 'I Keep Six Honest Serving Men', 'If', 'The Dane-Geld', 'The Glory of the Garden',
+                        'The Law of the Jungle', 'The Reeds of Runnymede', "The Runes on Weland's Sword", 'The Way through the Woods'},
+    'Edward Lear': {'How Pleasant to Know Mr Lear', 'Incidents in the Life of My Uncle Arly', 'The Broom, the Shovel, the Poker, and the Tongs',
+                    'The Courtship of the Yonghy-Bonghy-Bò', 'The Daddy Long-Legs and the Fly', 'The Duck and the Kangaroo', 'The Jumblies',
+                    'The New Vestments', 'The Nutcrackers and the Sugar-Tongs', 'The Owl and the Pussycat', 'The Pobble Who Has No Toes',
+                    "The Quangle Wangle's Hat", 'The Table and the Chair', 'The Two Old Bachelors', 'Twenty-Six Nonsense Rhymes and Pictures'},
+    'Henry Wadsworth Longfellow': {"The Children's Hour"},
+    'George MacDonald': {'A Birthday-Wish', 'The Baby', 'The Wind and the Moon'},
+    'A. A. Milne': {'Bad Sir Brian Botany', 'Buttercup Days', 'Lines and Squares', 'Pinkle Purr', 'Sneezles', 'The End', 'Vespers',
+                    'Wind on the Hill'},
+    'Emilie Poulsson': {'At the Pond', 'To Sleep'},
+    'William Brighty Rands': {'Topsy-Turvy World'},
+    'Laura E. Richards': {'Bird Song', 'The Owl, the Eel, and the Warming-Pan'},
+    'James Whitcomb Riley': {'Little Orphant Annie', 'The Raggedy Man'},
+    'Christina Rossetti': {'The Wind', 'Who Has Seen the Wind?'},
+    'Robert Louis Stevenson': {'A Good Play', 'A Thought', 'At the Sea-side', 'Autumn Fires', 'Bed in Summer', 'Escape at Bedtime', 'Foreign Lands',
+                               'From a Railway Carriage', 'My Shadow', 'Pirate Story', 'Rain', 'Shadow March', 'Singing', 'Summer Sun', 'The Cow',
+                               'The Hayloft', 'The Land of Counterpane', 'The Land of Nod', 'The Swing', 'The Unseen Playmate', 'The Wind',
+                               'To Alison Cunningham', 'Where Go the Boats', 'Whole Duty of Children', 'Windy Nights', 'Winter-time',
+                               'Young Night Thought'},
+    'John B. Tabb': {'Fascination'},
+    'Ann Taylor': {'The Cow'},
+    'Jane Taylor': {'Learning to Go Alone', 'Morning', 'The Violet'},
+    'Celia Thaxter': {'Little Gustava'},
+    'Traditional': {'Thomas Rymer and Queen of Elfland'},
+    'Isaac Watts': {'Against Quarreling and Fighting', 'How Doth the Little Busy Bee', 'The Sluggard'},
+    'Carolyn Wells': {'A Day Dream', 'An Alice Alphabet', 'How to Know the Wild Animals', 'The Butter Betty Bought', 'The Tutor',
+                      'Wild Animals I Have Met'},
+}
+# Other titles some of their readings go by, a poem's first line or a spelling: each reading is that poem's, under its
+# title above.
+CHILDREN_TITLES = {
+    'Hilaire Belloc': {'George, Who Played with a Dangerous Toy': 'George', 'Rebecca, Who Slammed Doors for Fun and Perished Miserably': 'Rebecca'},
+    'Lewis Carroll': {'You are old, father William': 'Father William', 'How doth the little': 'How Doth the Little Crocodile',
+                      'The Whiting and the Snail': 'The Lobster-Quadrille'},
+    'Eugene Field': {'Dutch Lullabye': 'Dutch Lullaby', 'The Sugar Plum Tree': 'The Sugar-Plum Tree'},
+    'Edward Lear': {'The Broom and the Shovel, the Poker and Tongs': 'The Broom, the Shovel, the Poker, and the Tongs',
+                    'The Coutship of the Yonghy Bonghy Bo': 'The Courtship of the Yonghy-Bonghy-Bò'},
+    'Isaac Watts': {'Against Idleness and Mischief': 'How Doth the Little Busy Bee'},
+}
+
+
+def children_keys():
+    """{(title key, poet key): title}: each children's poem (CHILDREN_POEMS) and the other titles its readings go by
+    (CHILDREN_TITLES), as the pool keys a poem."""
+    from readings import author_key, title_key  # noqa: E402  (research/christmas)
+    keys = {}
+    for a, titles in CHILDREN_POEMS.items():
+        for t in titles:
+            k = (title_key(t), author_key(a))
+            assert k not in keys, f'two children\'s poems are one by the pool\'s key: {t} and {keys[k]}'
+            keys[k] = t
+    for a, other in CHILDREN_TITLES.items():
+        for o, t in other.items():
+            assert t in CHILDREN_POEMS[a], f'{o}: {t} is not one of {a}\'s children\'s poems'
+            keys[(title_key(o), author_key(a))] = t
+    return keys
+
+
+def children_poems(p):
+    """Story Hour's children's poems (CHILDREN_POEMS) among its poems p, as item/file."""
+    from readings import author_key, title_key  # noqa: E402  (research/christmas)
+    kids = children_keys()
+    return sorted(f"{c['i']}/{f}" for c in p for f, _sec, t, a in (e.split('|')[:4] for e in c['e']) if (title_key(t), author_key(a)) in kids)
+
+
 # The Archive's tags have some titles and names wrong or cut short, and a poem's card shows them: put right here
 POEM_TITLES = {'What Soft Cerubic Creatures': 'What Soft Cherubic Creatures', 'Fame is a Food That Dead Mean Eat': 'Fame Is a Food That Dead Men Eat',
                'The Rollicking Mastadon': 'The Rollicking Mastodon', 'Waking from Drunkeness on a Spring Day': 'Waking from Drunkenness on a Spring Day',
@@ -1636,43 +1735,64 @@ def poet(a):
 
 def story_poems(cur, meas, xmas):
     """Story Hour's poems: [{'i', 'e'}] as the catalog keeps them, why the rest stay out, those held for Matt, and how
-    many poems wait for their readings to be measured."""
+    many poems wait for their readings to be measured. The children's poems (CHILDREN_POEMS) the collections taken don't
+    have come from the rest of the survey's, every reading of each; one the taken collections have keeps its reading."""
     import readings  # noqa: E402
     from candidates import DIALECT  # noqa: E402
     cols = {i: c for i, c in load('poems')['collections'].items() if 'poems' in c}
     have = {(c['i'], e.split('|')[0]): e for c in cur.get('p', []) for e in c['e']}
     order = list(FIRST_POEMS) + [i for i, _c in sorted(cols.items(), key=lambda kv: (-(kv[1]['downloads'] or 0), kv[0])) if i not in FIRST_POEMS]
+    kids = children_keys()
     units, seen, why, held = [], set(), defaultdict(int), []
-    for i in order:
-        if i not in cols or len(seen) >= POEMS:
-            continue
+
+    def poems(i):  # a collection's poems, (file, seconds, title, poet, key), its catalog lines standing for the files it has
         for (f, sec, _t, a, _al), t in zip(cols[i]['poems'], story_titles([x[2] for x in cols[i]['poems']]), strict=True):
             if (i, f) in have:
                 f, sec, t, a = have[(i, f)].split('|')[:4]
                 sec = float(sec)
-            t = POEM_TITLES.get(t, t)
-            a, key = poet(a), (readings.title_key(t), readings.author_key(poet(a)))
-            if not t:
-                why['untitled'] += 1
-            elif not 20 <= sec < 300:
-                why['under 20 seconds, or 5 minutes or more'] += 1
-            elif (i, f) in POEMS_LATER:
-                why['kept for ' + POEMS_LATER[(i, f)]] += 1
-            elif holiday_title(t):
-                why['a holiday in its title'] += 1
-            elif key in xmas:
-                why['in the Christmas programming'] += 1
-            elif (i, f) in POEMS_CHRISTMAS:
-                why['kept for Christmas'] += 1
-            elif DIALECT.search(a) and not DIALECT_HEARD.search(a):
-                why['held for Matt to hear: a writer of dialect pieces'] += 1
-                held.append(f'{t} ({a}): https://archive.org/details/{i}/{f}')
-            elif (i, f) in POEMS_HELD:
-                why['held for Matt: ' + POEMS_HELD[(i, f)]] += 1
-                held.append(f'{t} ({a}): https://archive.org/details/{i}/{f}')
-            else:
-                units.append((i, f, sec, t, a, key))
-                seen.add(key)
+            t, a = POEM_TITLES.get(t, t), poet(a)
+            key = (readings.title_key(t), readings.author_key(a))
+            if key in kids:  # a children's poem, under the title the list gives it
+                t = kids[key]
+                key = (readings.title_key(t), key[1])
+            yield f, sec, t, a, key
+
+    def take(i, f, sec, t, a, key):
+        if not t:
+            why['untitled'] += 1
+        elif not 20 <= sec < 300:
+            why['under 20 seconds, or 5 minutes or more'] += 1
+        elif (i, f) in POEMS_LATER:
+            why['kept for ' + POEMS_LATER[(i, f)]] += 1
+        elif holiday_title(t):
+            why['a holiday in its title'] += 1
+        elif key in xmas:
+            why['in the Christmas programming'] += 1
+        elif (i, f) in POEMS_CHRISTMAS:
+            why['kept for Christmas'] += 1
+        elif DIALECT.search(a) and not DIALECT_HEARD.search(a):
+            why['held for Matt to hear: a writer of dialect pieces'] += 1
+            held.append(f'{t} ({a}): https://archive.org/details/{i}/{f}')
+        elif (i, f) in POEMS_HELD:
+            why['held for Matt: ' + POEMS_HELD[(i, f)]] += 1
+            held.append(f'{t} ({a}): https://archive.org/details/{i}/{f}')
+        else:
+            units.append((i, f, sec, t, a, key))
+            seen.add(key)
+
+    taken = set()
+    for i in order:
+        if i not in cols or len(seen) >= POEMS:
+            continue
+        taken.add(i)
+        for f, sec, t, a, key in poems(i):
+            take(i, f, sec, t, a, key)
+    pooled = set(seen)
+    for i in order:  # the children's poems the collections taken don't have (Matt's picks of 8 Dec 2026): every reading
+        if i in cols and i not in taken:
+            for f, sec, t, a, key in poems(i):
+                if key in kids and key not in pooled:
+                    take(i, f, sec, t, a, key)
 
     def clean(u):  # how clean a reading is, as the stories' are, or None while it is unmeasured
         m = meas.get((u[0], u[1])) or {}

@@ -3,9 +3,11 @@
 What to do when the live site goes wrong, step by step. The other pages in `docs/` explain how each part works; this is
 the short version for when it matters (audit O5).
 
-The site is <https://needleanddial.com/> (GitHub Pages, under its own domain: `dist/CNAME` names it). CI publishes `main` to it about seven minutes after a
+The site is <https://needleanddial.com/> (GitHub Pages, under its own domain: `dist/CNAME` names it). CI publishes `main` to it once its run passes, 10 to 15 minutes after a
 push, and only once every check passes, so a change that fails its checks never goes live: the site keeps the last
 build that passed. Each published build is tagged on the commit it came from, `site/<UTC date>-<time>-<commit>`.
+Publishes go one at a time, and one whose commit `main` has moved past doesn't push when the site already has the
+later build: its run says "Not published" (audit O7). A tag GitHub refuses is a warning; the build is still live.
 The build on the air is in `version.json` at the site's root, and in every report a listener files.
 
 ## Roll back a bad build
@@ -19,7 +21,7 @@ For a build that passed its checks and is wrong anyway.
    - A merged pull request: its page on GitHub has a Revert button, which opens a pull request undoing it. Merge that.
    - From a terminal: `git revert -m 1 <merge commit>` for a merged pull request, or `git revert <commit>` for a
      single commit, then push to `main`.
-4. CI publishes the revert about seven minutes later. A page already open finds it within the hour, or when it's
+4. CI publishes the revert once its run passes, 10 to 15 minutes later (each check's time is in the run's log, beside its usual). A page already open finds it within the hour, or when it's
    brought back to the front: with the radio off it loads it at once, and one that's playing says so in a line at
    the top and loads it when it's switched off.
 
@@ -50,8 +52,8 @@ by the Live site check on Saturday night.
    - **More than a quarter of the files couldn't be checked**: the Archive was down or slow, and the run won't draft
      from so little. Run the workflow by hand later.
    - **Out of time**: the check stops starting new items after 50 minutes, and its log says how many files it didn't
-     reach. If that's more than a quarter, the catalog has outgrown one machine: split the check across machines,
-     as the measuring is.
+     reach. If that's more than a quarter, the catalog has outgrown the two machines the check splits across (since
+     6 Dec): give it a third part: a third entry in the check-part job's matrix in `.github/workflows/archive-check.yml`, and 3 for 2 in its `--part` and `--join`.
    - **The snapshot is on `main` but not on the site**: CI failed after the commit. Fix it, or re-run it if a check
      was only flaky (Actions, CI, Re-run failed jobs); publishing follows, and the backstops see to the rest.
 3. If Monday comes with nothing drafted, nothing goes quiet: a week without a snapshot of its own keeps the one
@@ -76,7 +78,7 @@ Nothing comes off the air on a report alone. To take a recording off:
 2. Take it off now: add the same `<item>/<file>` to the `exclude` list of the snapshot on the air
    (`snapshots/<this Monday>.json`), and of next week's if it's already drafted. That reshuffles the station from
    that moment.
-3. Commit and push to `main`. It's off the air about seven minutes later, for a page already open as soon as that
+3. Commit and push to `main`. It's off the air once CI's run passes, 10 to 15 minutes later, for a page already open as soon as that
    page takes the new build (see step 4 of the rollback).
 4. Say on the issue what was done, and close it. Removing the file from the Archive itself is between the rights
    holder and the Archive, and the page's note says how.

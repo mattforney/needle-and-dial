@@ -20,7 +20,10 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20 # a run takes about 7 minutes; a hung browser no longer holds a runner for six hours (audit O3)
+    # A run took 11 to 14 minutes in the week of 7 Dec 2026, and grows with the libraries: tools/ci.js prints each check's
+    # seconds beside its usual (tools/ci-seconds.json). 30 leaves room; a hung browser still can't hold a runner for six
+    # hours (audit O3, O9).
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -46,11 +49,17 @@ jobs:
 
   # Publishes main to GitHub Pages through the gh-pages branch, only after the build and every check pass, and tags
   # the commit it published site/<UTC date>-<time>-<commit>, so a rollback can find the last good build (docs/runbook.md).
+  # One publish at a time (audit O7, 8 Dec 2026): two merges a minute apart ran side by side, and the older build's
+  # push sometimes landed last, taking the newer one off the site until the next publish. A newer run waits for the one
+  # publishing; and a run whose commit main has already moved past, and whose successor is on the site, doesn't push.
   publish:
     needs: build-and-test
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: publish-site
+      cancel-in-progress: false
     permissions:
       contents: write
     steps:
@@ -63,11 +72,13 @@ jobs:
       # tools/pages.py carries over those whose branches are still on GitHub. It replaces gh-pages only if it is still
       # the commit read here, so a preview published meanwhile isn't lost: the publish starts again on top of it.
       - name: Push the site to gh-pages, keeping the branch previews
+        id: push
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           gh api "repos/${GITHUB_REPOSITORY}/branches" --paginate --jq '.[].name' > "$RUNNER_TEMP/branches.txt"
+          git fetch -q --depth=300 "https://github.com/${GITHUB_REPOSITORY}.git" main # main's recent history, for the check below
           for try in 1 2 3; do
             rm -rf "$RUNNER_TEMP/pages" dist/preview dist/.git
             mkdir -p "$RUNNER_TEMP/pages"
@@ -75,21 +86,34 @@ jobs:
             if git fetch -q --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" gh-pages 2>/dev/null; then
               old=$(git rev-parse FETCH_HEAD)
               if git cat-file -e FETCH_HEAD:preview 2>/dev/null; then git archive FETCH_HEAD preview | tar -x -C "$RUNNER_TEMP/pages"; fi
+              git show FETCH_HEAD:version.json > "$RUNNER_TEMP/site-version.json" 2>/dev/null || true
+              if python3 tools/pages.py newer "$RUNNER_TEMP/site-version.json" "$GITHUB_SHA"; then
+                echo "::notice title=Not published::main has moved past ${GITHUB_SHA::7}, and the site already has a later build"
+                echo "Not published: the site already has a later build than ${GITHUB_SHA::7}" >> "$GITHUB_STEP_SUMMARY"
+                echo "published=no" >> "$GITHUB_OUTPUT"; exit 0
+              fi
             fi
             python3 tools/pages.py keep "$RUNNER_TEMP/pages" dist "$RUNNER_TEMP/branches.txt"
             touch dist/.nojekyll
             git -C dist init -q -b gh-pages
             git -C dist add -A
             git -C dist -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Publish ${GITHUB_SHA::7}"
-            if git -C dist push -q --force-with-lease="gh-pages:${old}" "$url" gh-pages; then exit 0; fi
+            if git -C dist push -q --force-with-lease="gh-pages:${old}" "$url" gh-pages; then echo "published=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
             sleep $((try * 10))
           done
           echo "::error::gh-pages kept moving under the publish; run CI on main again"; exit 1
+      # The tag is a rollback's bookmark, not the publish: a tag GitHub refuses (it has, with 403, for a commit main had
+      # moved past to a merge that changed a workflow) is a warning, and the run, which has published, stays green.
       - name: Tag the commit it published
+        if: steps.push.outputs.published == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="site/$(date -u +%Y-%m-%d-%H%M)-${GITHUB_SHA::7}"
-          gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" --silent \
-            || gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/$tag" --silent # a re-run within the minute: already tagged
-          echo "Published ${GITHUB_SHA::7}, tagged $tag" >> "$GITHUB_STEP_SUMMARY"
+          if gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" --silent \
+            || gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/$tag" --silent; then # a re-run within the minute: already tagged
+            echo "Published ${GITHUB_SHA::7}, tagged $tag" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=Not tagged::published ${GITHUB_SHA::7}, but GitHub refused the tag $tag"
+            echo "Published ${GITHUB_SHA::7}; GitHub refused the tag $tag" >> "$GITHUB_STEP_SUMMARY"
+          fi

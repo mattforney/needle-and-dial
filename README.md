@@ -15,7 +15,7 @@ wrong, are in `docs/` (audit M3):
 | [`docs/adding-a-station.md`](docs/adding-a-station.md) | Adding a station, as a checklist, from its call letters to the Monday it airs |
 | [`docs/schedule.md`](docs/schedule.md) | How the schedule works: the rules every station's week keeps, as a list |
 | [`docs/playback.md`](docs/playback.md) | How playback works: starting up, the carrier, keeping time, levels, station breaks, iPhone, and the debug log and switches for testing |
-| [`docs/weekly.md`](docs/weekly.md) | Every Sunday: the Archive check, the measuring and next week's snapshot, and how a week's schedule is frozen |
+| [`docs/weekly.md`](docs/weekly.md) | Every Saturday: the Archive check, the measuring and next week's snapshot, and how a week's schedule is frozen |
 | [`docs/screens.md`](docs/screens.md) | The word screens on four catalogs: the private lists, the builders, the check, and screening a branch in a Codespace |
 | [`docs/workflows.md`](docs/workflows.md) | The workflows and their token, the jobs started by hand, and branch previews on the site (audit O2) |
 
@@ -81,6 +81,7 @@ python3 tools/build.py --preview  # also dist/preview.html: catalog/levels.json 
 node tools/test_engine.js    # schedule checks; exits non-zero if any fail
 node tools/test_archive_check.js  # the Archive check's logic, against a fake archive.org
 python3 tools/test_snapshot.py    # the snapshot tool
+python3 tools/test_next_week.py   # next week drafted in a scratch copy, as the weekend job will, then built and its schedule checked (audit T9)
 node tools/test_check_log.js      # the log checker
 node tools/check_log.js log.txt   # check a phone's debug log (Share or Copy from ?debug=1, pasted through a chat app is fine) against Gate B; the screen may wake for up to a minute (--wake) without ending the run
 node tools/test_levels.js         # the rules for per-file levels
@@ -110,13 +111,16 @@ The build gives every page a content security policy, in a meta tag right after 
 
 ## Roadmap
 
-1. **Foundations:** this repo, hosting, a catalog split per station, a weekly check of every Archive file.
-2. **On-air fixes:** playback with the phone locked, programs on the hour, legal IDs at the top of the hour, a full program guide.
-3. **Sound and look:** a new interface, recorded announcers and jingles, a shortwave band, new stations (Mission Control, National Jukebox, Numbers & Pirates first).
-4. **Live and local:** the listener's city in station IDs, weather, schedule-driven promos, DJ segments written ahead.
-5. **Going public:** About, Credits, Terms and Privacy pages, takedown contact, donations to the Internet Archive. The privacy notice, terms of use and a takedown note are in the page's About section since 3 Dec (audit C2); until Needle & Dial has its own domain and an address, a rights holder uses the Report link, and the address comes with the domain.
-6. **Programming:** spoken word scheduled as a station would schedule it (Matt, 5 Dec 2026): a series in blocks of one to three hours, a series with few episodes once or twice a week, Story Hour in blocks by author, genre or period, and a Sunday-morning block for the Gramophone's sacred records, which wait for it (`research/gramophone/held.json`). Since 5 Dec each old-time radio series plays in air-date order, from where the week before left it.
-7. **Later:** AM and FM pirates on a station (or two) of their own. 6925 keeps to shortwave, so the AM and FM pirates its survey found wait for them: WSQT (Direct Action Radio, 90.5 FM) and the Yonkers pirates WKOV and WSEX (AM 1615 and FM, 1970–71).
+Where each part stands, as of 7 December 2026.
+
+1. **Foundations** (done, 25–26 Nov 2026): this repo, hosting, a catalog per station frozen weekly in `snapshots/`, a weekly check of every Archive file, and a code audit every Tuesday from 8 Dec.
+2. **On-air fixes** (done, 26–27 Nov): playback with the phone locked, programs on the hour, legal IDs at the top of the hour, a full program guide, loudness matched across recordings; Eastern time with daylight saving from 7 Dec.
+3. **Sound and look** (done, 30 Nov to 7 Dec): a new interface, recorded announcers and jingles, a shortwave band, and three new stations: Mission Control, the Jukebox (the National Jukebox's records) and 6925 (numbers and pirates).
+4. **Programming** (from the week of 4 Jan 2027): spoken word scheduled as a station would schedule it (Matt, 5 Dec): each series on the night of the week it first aired, weekend marathons of one series, Story Hour's evenings by kind of story with a writer of the week and poems between the stories, and the Gramophone's Sunday-morning hour of sacred records, from 10 Jan. Since 5 Dec each old-time radio series plays in air-date order, from where the week before left it. From 14 Dec, promos in the station breaks name what's coming, the Christmas programs first.
+5. **Going public** (the beta 14 Dec to 1 Jan; the launch on 1 Jan 2027, Public Domain Day): the About, Updates, Credits and What doesn't air pages (6 Dec); privacy, terms and a takedown note in the About section (3 Dec); the site's own domain, needleanddial.com, and its addresses, info@, reports@ and takedown@ (6 Dec), with the Report link writing to reports@ (7 Dec). At the launch, search engines may list the site. Still to come: a link to donate to the Internet Archive, and social links.
+6. **Live and local** (after the launch): the listener's city in station IDs, weather, DJ segments written ahead, and archival news from this date.
+7. **Apps** (after the launch): a progressive web app first, then one app for both Google Play and Apple's App Store, with what a page can't do: CarPlay and Android Auto, a clock radio, widgets, voice assistants, program reminders and casting to a speaker.
+8. **Later:** AM and FM pirates on a station (or two) of their own. 6925 keeps to shortwave, so the AM and FM pirates its survey found wait for them: WSQT (Direct Action Radio, 90.5 FM) and the Yonkers pirates WKOV and WSEX (AM 1615 and FM, 1970–71).
 
 ## Credits
 

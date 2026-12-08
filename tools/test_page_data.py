@@ -29,6 +29,16 @@ for x in NASTY:
     check('<' not in out and '\u2028' not in out and '\u2029' not in out, f'script_json leaves a < or a line separator in {x!r}: {out}')
     check(json.loads(out) == {'t': x, 'list': [x]}, f'script_json: {x!r} does not read back')
 
+# A week's levels, split for the page (tools/build.py crates_out): the Jukebox's records take theirs to the crate's
+# file, and one another station names too keeps its levels in the week as well (audit A9, 8 Dec 2026). In the week of
+# 14 Dec the Jukebox's 1904-05 records hold "O come all ye faithful", which the Gramophone plays at Christmas.
+lv = {'rec': {'f.mp3': [5.5, 0, 132.3]}, 'side': {'g.mp3': [1, 0, 10]}, 'otr': {'h.mp3': [2, 0, 20]}}
+cat = {'jukebox': {'k': 'jukebox', 'y': 1905, 'e': ['rec|f.mp3|132|O come all ye faithful', 'side|g.mp3|10|A side']},
+       'holiday': {'gramophone': {'e': ['rec|f.mp3|132|1905|O come all ye faithful']}}, 'whodunit': {'s': [{'i': 'otr', 'e': ['h.mp3|20|An episode']}]}}
+crate, week = ndlib.crate_levels(lv, {'rec', 'side'}, cat)
+check(crate == {'rec': lv['rec'], 'side': lv['side']}, f'the crate keeps its records\' levels: {crate}')
+check(week == {'rec': lv['rec'], 'otr': lv['otr']}, f'the week keeps the levels of a record another station names, and the rest: {week}')
+
 # The real template, filled with a catalog, announcements and a preview note that hold each of the strings above.
 tpl = (ndlib.ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
 catalog = [{'from': '2026-11-30', 'catalog': {'gramophone': {'k': 'gramophone', 'e': [f'item{i}|f.mp3|180|1923|{x}|{x}' for i, x in enumerate(NASTY)]}}}]

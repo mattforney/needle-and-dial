@@ -172,8 +172,11 @@ function runOrder(label, segs) {
 }
 const fmtT = (s) => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = Math.round(s % 60); return `${'MTWTFSS'[d]} ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
 // prev: for a feed, the week before's schedule (the hour a week opens with may have had its ID just before it)
-function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
-  if (S.type === 'feed') return feedAudit(label, S, segs, stats, prev);
+// opt.exact: the times of the week's holiday programs with an exact time (holTargets), which keep to it, not the clock:
+// the Taper's Section's New Year's Eve concert starts so the track with midnight in it starts a minute before. opt.week:
+// the feed's week, for its breaks (FEED_BREAKS).
+function clockAudit(label, S, segs, stats, pb = ID, prev = null, opt = {}) {
+  if (S.type === 'feed') return feedAudit(label, S, segs, stats, prev, opt.week);
   const fails = [], progs = [];
   for (let i = 0; i < segs.length; i++) {
     if (segs[i].k !== 'prog' || segs[i].pi !== 0) continue;
@@ -212,7 +215,7 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
   for (const p of progs) {
     const br = segs[p.i0 - 1], bp = breakFor(S, p.d, pb);
     if (!br || (br.k !== 'id' && br.k !== 'imaging') || br.d !== bp - p.lead) fails.push(`program at ${fmtT(p.start)} has no station break before it`);
-    if (!canStart(S, p.d, p.start - bp, bp)) fails.push(`${Math.round(p.d / 60)}-minute program starts at ${fmtT(p.start)}`);
+    if (!canStart(S, p.d, p.start - bp, bp) && !(opt.exact || []).some((a) => Math.abs(p.start - a) <= bp + 3)) fails.push(`${Math.round(p.d / 60)}-minute program starts at ${fmtT(p.start)}`);
     if (!p.long && !S.free && Math.floor((p.start - bp) / HOUR) !== Math.floor((p.end - 1) / HOUR)) fails.push(`program at ${fmtT(p.start)} runs through the top of the hour`);
     if (bp < pb && stats) stats.kept = (stats.kept || 0) + 1;
   }
@@ -239,7 +242,10 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null) {
 // where it stopped, and the tapes come in order.
 // A tape's dead air that the page closes up: the stretch it jumps over, [from, to] in the file.
 const shut = (g) => api.shutOf(g.gaps).map(([a, b]) => [a + api.CLOSE_KEEP, b - api.CLOSE_KEEP]);
-function feedAudit(label, S, segs, stats, prev) {
+function feedAudit(label, S, segs, stats, prev, week) {
+  // A break (FEED_BREAKS: Apollo 8's Christmas Eve tape) takes the air at its own time, out of the missions' order, and
+  // the tape it cut into picks up where it stopped once the break is over.
+  const W0 = week != null ? weekStart(week) - EPOCH : null, inBreak = (g) => W0 != null && api.FEED_BREAKS.some((e) => e.m === g.id && e.f === g.f && g.s >= e.at - W0 - 1 && g.s < e.at - W0 + e.d);
   const fails = [], W = api.FEED_CUT + 60, near = (x) => Math.abs(x - Math.round(x / HOUR) * HOUR) <= W;
   const Lp = prev ? lenOf(prev) : 0, last = prev && prev[prev.length - 1], astride = last && last.k === 'id' && last.s + last.d > Lp - 1e-6 && segs[0] && segs[0].k === 'id' && segs[0].s === 0;
   const ids = segs.filter((g, i) => g.k === 'id' && !(i === 0 && astride)).map((g) => g.s).concat((prev || []).filter((g) => g.k === 'id' && g.s > Lp - W).map((g) => g.s - Lp)); // an ID astride the week's start counts once, from the week before
@@ -253,13 +259,15 @@ function feedAudit(label, S, segs, stats, prev) {
     if (g.pi > 0) {
       let j = i - 1; while (j >= 0 && segs[j].pi === -1) j--; const prev = segs[j];
       const across = j >= 0 && shut(g).some(([a, b]) => Math.abs(prev.out - a) < 1e-6 && Math.abs(g.skip - b) < 1e-6); // over dead air, closed up
-      if (j >= 0 && !(prev.f === g.f && prev.pi === g.pi - 1 && (Math.abs(prev.out - g.skip) < 1e-6 || across))) fails.push(`${g.f} at ${fmtT(g.s)} doesn't pick up where it stopped`);
+      let k = i - 1; while (W0 != null && k >= 0 && segs[k].f !== g.f) k--; // after a break, the same tape's last piece before it
+      const after = k >= 0 && k < j && segs.slice(k + 1, i).some(inBreak) && (segs[k].pi === g.pi || segs[k].pi === g.pi - 1) && Math.abs(segs[k].out - g.skip) < 1e-6; // the piece it cut, or the one before
+      if (j >= 0 && !after && !(prev.f === g.f && prev.pi === g.pi - 1 && (Math.abs(prev.out - g.skip) < 1e-6 || across))) fails.push(`${g.f} at ${fmtT(g.s)} doesn't pick up where it stopped`);
       if (across && segs[i - 1].pi !== -1 && !g.jump) fails.push(`${g.f} at ${fmtT(g.s)} jumps over dead air without loading its file again`);
     }
     if (g.jump && !(segs[i - 1] && segs[i - 1].f === g.f)) fails.push(`${g.f} at ${fmtT(g.s)} loads its file again for no jump`);
     if (g.tape) for (const [a, b] of shut(g)) if (g.skip < b - 0.05 && g.out > a + 0.05) fails.push(`${g.f} at ${fmtT(g.s)} plays ${Math.round(Math.min(g.out, b) - Math.max(g.skip, a))} s of dead air it should close up (${a}–${b} s)`);
   });
-  const starts = segs.filter((g) => g.tape && g.pi === 0), all = P.tapes.length; // each mission's tapes in order, the missions in order, round again
+  const starts = segs.filter((g) => g.tape && g.pi === 0 && !inBreak(g)), all = P.tapes.length; // each mission's tapes in order, the missions in order, round again
   starts.forEach((g, i) => { if (i && g.gi !== (starts[i - 1].gi + 1) % all) fails.push(`${g.m} tape ${g.n} follows ${starts[i - 1].m} tape ${starts[i - 1].n}`); });
   if (stats) Object.assign(stats, { programs: segs.filter((g) => g.k === 'prog' && !g.pi).length, long: starts.length, filler: segs.filter((g) => g.k === 'clip' || g.k === 'interval').reduce((a, g) => a + g.d, 0) / lenOf(segs), longest: 0, worstID: { dev: Math.max(0, ...segs.filter((g) => g.k === 'id').map((g) => Math.abs(g.s - Math.round(g.s / HOUR) * HOUR))) }, intervals: 0, maxInterval: 0, imaging: 0 });
   for (const f of fails.slice(0, 5)) bad(`${label}: ${f}`);
@@ -446,7 +454,7 @@ for (const n of snaps) {
   if (n !== s.from + '.json') bad(`${n} says it starts ${s.from}`);
   if (!Number.isInteger(w)) { bad(`${n}: ${s.from} is not a schedule Monday`); continue; }
   const Ps = withBreak(excludeFiles(applyGap(applyLevels(parseCatalog(s.catalog), s.levels || {}), s.gap || 0), s.exclude), s.brk || 0);
-  for (const S of STATIONS) { if (!onAir(S, Ps)) continue; const segs = build(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? build(S, w - 1, Ps) : null); } // a feed or a music station with no records that week isn't on the air
+  for (const S of STATIONS) { if (!onAir(S, Ps)) continue; const segs = build(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? build(S, w - 1, Ps) : null, { week: w, exact: api.holTargets(S, w, Ps).filter((h) => h.exact).map((h) => h.at) }); } // a feed or a music station with no records that week isn't on the air
   console.log(`snapshot ${s.from} (week ${w}): ${s.exclude.length} files held out, levels for ${Object.values(s.levels || {}).reduce((k, o) => k + Object.keys(o || {}).length, 0)} files, ${s.gap ? s.gap + ' s load gap' : 'no load gap'}, ${s.brk ? s.brk + ' s station breaks' : 'station breaks of ' + ID + ' s'}`);
 }
 // The load gap: every recording's slot opens with it (lead), its length grows by it, station sounds and
@@ -461,6 +469,10 @@ for (const n of snaps) {
   if (applyGap(parseCatalog(CAT), 0).g78[0].lead !== undefined) bad('applyGap: no gap, no lead');
   const [a, b, c] = api.loadSnapshots([{ from: '2026-11-23', exclude: [], catalog: CAT }, { from: '2026-11-30', exclude: [], gap: 2, catalog: CAT }, { from: '2026-12-07', exclude: [], partial: true, catalog: {} }]);
   if (a.gap !== 0 || b.gap !== 2 || c.gap !== 2) bad(`loadSnapshots: gaps ${a.gap}, ${b.gap}, ${c.gap}; expected 0, 2 and 2`);
+  // A later week that drops a station's catalog (null: tools/build.py changed_catalog) hasn't it; the week before keeps it.
+  const [d0, d1] = api.loadSnapshots([{ from: '2026-11-23', exclude: [], catalog: CAT }, { from: '2026-11-30', exclude: [], partial: true, catalog: { numbers: null } }]);
+  const N6925 = STATIONS.find((x) => x.key === 'numbers');
+  if (!onAir(N6925, d0.P) || onAir(N6925, d1.P)) bad('loadSnapshots: a station\'s catalog sent as null in a later week should drop it from that week, and only from that week');
   if (a.P.g78[0].lead !== undefined || b.P.g78[0].lead !== 2 || c.P.g78[0].lead !== 2) bad('loadSnapshots: the lead should follow each week\'s gap');
   // In a week with the gap, a recording never starts less than its lead after the slot before it ends: the scheduler packs whole slots.
   for (const S of STATIONS) { const segs = build(S, 1, b.P); for (let i = 1; i < segs.length; i++) { const g = segs[i]; if (g.f && g.lead !== 2) { bad(`gap week: ${S.key} plays ${g.f} with lead ${g.lead}`); break; } } }
