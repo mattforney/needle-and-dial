@@ -1562,6 +1562,7 @@ def storytime(screen):
     cur['s'] = [{'i': i, **({'g': genre[family(cols[i]['title'])]} if family(cols[i]['title']) in genre else {}), 'e': by[i]} for i in sorted(by)]
     pkeys = {(readings.title_key(p[2]), readings.author_key(p[3])) for x in read('catalog', 'holiday.json')['storytime'].get('p', []) for p in (e.split('|') for e in x['e'])}
     cur['p'], pwhy, pheld, pwait = story_poems(cur, meas, xmas | pkeys)
+    cur['pk'] = children_poems(cur['p'])
     dump_catalog(cur, 'catalog', 'storytime.json')
     n = sum(len(x['e']) for x in cur['s'])
     print(f"storytime: {sum(1 for u in units if id(u) in keep)} stories ({n} files), "
@@ -1569,7 +1570,7 @@ def storytime(screen):
           f"{waiting} stories with more than one reading still to measure (left out: " + ', '.join(f'{k} {v}' for k, v in sorted(why.items())) + ')')
     for h in held:
         print('  held:', h)
-    print(f"storytime poems: {sum(len(x['e']) for x in cur['p'])} in {len(cur['p'])} collections; {pwait} poems with more than one reading "
+    print(f"storytime poems: {sum(len(x['e']) for x in cur['p'])} ({len(cur['pk'])} for children) in {len(cur['p'])} collections; {pwait} poems with more than one reading "
           f"still to measure (left out: " + ', '.join(f'{k} {v}' for k, v in sorted(pwhy.items())) + ')')
     for h in pheld:
         print('  held:', h)
@@ -1611,6 +1612,36 @@ POEMS_CHRISTMAS = {
     ('spc168_1706_librivox', 'spc168_christmascarol1862_cpb_64kb.mp3'),  # A Christmas Carol for 1862 (George MacDonald)
     ('spc_187_1812_librivox', 'spc187_firstchristmasapart_lcw_64kb.mp3'),  # The First Christmas Apart (Elizabeth Stuart Phelps)
 }
+# Story Hour's children's hour (its nights of children's stories, from the week of 4 Jan 2027) plays only children's
+# poems between its stories (Matt, 7 Dec 2026): poems written for children, from their poets' books for children, by
+# poet and title as the catalog has them. Belloc's from The Bad Child's Book of Beasts, More Beasts for Worse Children
+# and Cautionary Tales (not "Algernon", whose boy plays with a loaded gun: Matt's call); Stevenson's from A Child's
+# Garden of Verses; Carroll's from the Alice books; de la Mare's from Peacock Pie; Milne's from When We Were Very
+# Young; Watts's from Divine Songs for Children; and two that children's anthologies have long carried, Blake's
+# "The Lamb" and Longfellow's "The Children's Hour". Eugene Field's "Little Boy Blue" and "The Little Peach", both of
+# a child's death, wait for Matt's call too. The catalog lists them as pk (item/file); src/engine.js fills the hour
+# from them alone.
+CHILDREN_POEMS = {
+    'Hilaire Belloc': {'The Microbe', 'The Yak', 'The Frog', 'Charles Augustus Fortescue', 'Franklin Hyde', 'George', 'Godolphin Horne',
+                       'Henry King', 'Hildebrand', 'Jim', 'Lord Lundy', 'Lord Lundy II', 'Rebecca'},
+    'Robert Louis Stevenson': {'My Shadow', 'At the Sea-side', 'Bed in Summer', 'Foreign Lands', 'Pirate Story', 'Rain', 'A Thought',
+                               'To Alison Cunningham', 'Whole Duty of Children', 'Windy Nights', 'Young Night Thought'},
+    'Lewis Carroll': {'How Doth the Little Crocodile', 'The Walrus and the Carpenter', 'A-Sitting on a Gate', 'Father William', 'Jabberwocky'},
+    'Edward Lear': {'The Jumblies', 'The Owl and the Pussycat'},
+    'Eugene Field': {'Dutch Lullabye', 'The Sugar-Plum Tree', 'The Duel'},
+    'Walter de la Mare': {'Miss T.', 'Silver'},
+    'A. A. Milne': {'Vespers'},
+    'Isaac Watts': {'How Doth the Little Busy Bee'},
+    'William Blake': {'The Lamb'},
+    'Henry Wadsworth Longfellow': {"The Children's Hour"},
+}
+
+
+def children_poems(p):
+    """Story Hour's children's poems (CHILDREN_POEMS) among its poems p, as item/file."""
+    return sorted(f"{c['i']}/{e.split('|')[0]}" for c in p for e in c['e'] if e.split('|')[2] in CHILDREN_POEMS.get(e.split('|')[3], ()))
+
+
 # The Archive's tags have some titles and names wrong or cut short, and a poem's card shows them: put right here
 POEM_TITLES = {'What Soft Cerubic Creatures': 'What Soft Cherubic Creatures', 'Fame is a Food That Dead Mean Eat': 'Fame Is a Food That Dead Men Eat',
                'The Rollicking Mastadon': 'The Rollicking Mastodon', 'Waking from Drunkeness on a Spring Day': 'Waking from Drunkenness on a Spring Day',
