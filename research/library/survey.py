@@ -25,6 +25,8 @@ catalogs are planned. Each part writes two files beside this script:
   freeformmore the netlabels' albums past the first 450, in Free Form's sound (5 Dec): tracks, lengths, licence
   classicalmore Creative Commons recordings of classical works, for Nocturne (5 Dec): tracks, lengths, licence
   nocturnesources every item of the Creative Commons sources classicalmore found, read whole (5 Dec)
+  storyauthors Story Hour's stories credited to "Various" or no one (8 Dec): each one's writer, from LibriVox's catalog
+               page for its collection
   gramophone   the Great 78 Project's most downloaded records dated 1926 or earlier that aren't in the catalog, the
                Christmas records or the holds: files, lengths, label, performers. A record published in 1926 is public
                domain in the US from 1 Jan 2027 (the Music Modernization Act: 100 years for those of 1923 to 1946)
@@ -45,6 +47,7 @@ import sys
 import time
 import urllib.parse
 from collections import Counter, defaultdict
+from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -1084,10 +1087,105 @@ def nocturnesources():
     write('nocturnesources', {'pools': pools, 'items': items}, L)
 
 
+# LibriVox's catalog page for a recording, as an item's description links to it ("https://librivox.org/short-mystery-and-
+# suspense-collection-13-by-various/"), not its pages for an author, a reader or a group.
+LIBRIVOX_PAGE = re.compile(r'https?://(?:www\.)?librivox\.org/(?!(?:author|reader|group|search|category|pages)/)([\w%-]+)/?', re.I)
+
+
+class Tables(HTMLParser):
+    """A page's tables, each a list of rows, each a list of its cells' text."""
+    def __init__(self):
+        super().__init__()
+        self.tables, self.row, self.cell = [], None, None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'table':
+            self.tables.append([])
+        elif tag == 'tr' and self.tables:
+            self.row = []
+            self.tables[-1].append(self.row)
+        elif tag in ('td', 'th') and self.row is not None:
+            self.cell = []
+
+    def handle_endtag(self, tag):
+        if tag in ('td', 'th') and self.cell is not None and self.row is not None:
+            self.row.append(re.sub(r'\s+', ' ', ''.join(self.cell)).strip())
+            self.cell = None
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+
+def sections(page):
+    """A LibriVox catalog page's sections: [(number, title, author)], from its table whose head names a Section, a Chapter
+    and an Author (a compilation's; a book by one writer has no Author column, and gives nothing)."""
+    t = Tables()
+    t.feed(page)
+    for rows in t.tables:
+        head = [c.lower() for c in rows[0]] if rows else []
+        if not ({'section', 'chapter', 'author'} <= set(head)):
+            continue
+        n, c, a = head.index('section'), head.index('chapter'), head.index('author')
+        out = []
+        for r in rows[1:]:
+            m = re.match(r'\s*(\d+)', r[n]) if len(r) > max(n, c, a) else None
+            if m:
+                out.append((int(m.group(1)), r[c], r[a]))
+        return out
+    return []
+
+
+def storyauthors():
+    """Story Hour's stories credited to "Various" or to no one (Matt's ask of 8 Dec 2026: "The Premature Burial
+    (Various)" on the dial, where the Archive's tags on the file say Various), each by its writer as LibriVox's catalog
+    page for its collection gives it: the page the item's description links to, its table of sections, the section
+    whose number is the file's track, its title checked against the story's (or else the section of the story's
+    title). Writes storyauthors.json.gz, {"authors": {item: {file: writer}}, "missed": [[item, file, why]]}, which
+    research/library/build.py storytime credits them by."""
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'christmas'))
+    import readings  # noqa: E402  (a title as one work's, as the Christmas readings are keyed)
+    want = defaultdict(dict)
+    for s in catalog('storytime')['s']:
+        for e in s['e']:
+            p = e.split('|')
+            if len(p) < 4 or p[3].strip() in ('', 'Various'):
+                want[s['i']][p[0]] = p[2]
+    found, missed = defaultdict(dict), []
+    for i, fs in sorted(want.items()):
+        try:
+            md = get('https://archive.org/metadata/' + urllib.parse.quote(i))
+            m = LIBRIVOX_PAGE.search(' '.join(str(v) for v in lst(md.get('metadata', {}).get('description'))))
+            secs = sections(archive.get(m.group(0), UA, text=True)) if m else []
+        except Exception as e:  # noqa: BLE001  (one collection that won't answer leaves the others)
+            missed += [[i, f, f'unreadable: {e}'] for f in fs]
+            continue
+        if not secs:
+            missed += [[i, f, 'no LibriVox page with sections and their authors' if m else 'no LibriVox page linked'] for f in fs]
+            continue
+        tracks = {f['name']: f.get('track') for f in md.get('files', [])}
+        for f, title in fs.items():
+            k = re.match(r'\s*(\d+)', str(tracks.get(f) or '')) or re.search(r'_(\d{1,3})_', f)
+            at = [x for x in secs if k and x[0] == int(k.group(1))]
+            if not (at and readings.title_key(at[0][1]) == readings.title_key(title)):
+                at = [x for x in secs if readings.title_key(x[1]) == readings.title_key(title)]
+            who = re.sub(r'\s+', ' ', at[0][2]).strip() if len(at) == 1 else ''
+            if who and who.lower() not in ('various', 'unknown'):
+                found[i][f] = who
+            else:
+                missed.append([i, f, f'{len(at)} sections of its title' if len(at) != 1 else f'the section gives {who or "no one"}'])
+        time.sleep(PAUSE)
+    n = sum(len(v) for v in want.values())
+    lines = ['# Story Hour: writers for the stories credited to "Various" or no one', '',
+             f'{sum(len(v) for v in found.values())} of {n} stories in {len(want)} collections found on LibriVox\'s catalog pages; {len(missed)} not:', '']
+    lines += [f'- {i} {f}: {why}' for i, f, why in missed]
+    write('storyauthors', {'authors': found, 'missed': missed}, lines)
+
+
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
          'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources,
-         'poems': poems, 'sacred': sacred}
+         'poems': poems, 'sacred': sacred, 'storyauthors': storyauthors}
 
 
 def main(asked):
