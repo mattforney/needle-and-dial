@@ -1491,12 +1491,13 @@ def bare_title(t, a):
     """A story's title without its writer, where it ends by naming the one it's credited to ("A Fable by Mark Twain",
     "The Marching Morons Part 1 by Cyril M. Kornbluth", "The Eyes Have It Philip K Dick": the dial gave the writer
     twice, the credit after the title); after a "by", the same writer by surname, as readings.py keys them, or in full
-    ("by Anonymous"); without one, the writer's whole name, of two words or more. A title that ends by naming someone
+    ("by Anonymous"), an editor or translator after them left out too ("It Snows by Enrico Castelnuovo, edited by Edith
+    Wharton"); without one, the writer's whole name, of two words or more. A title that ends by naming someone
     else ("The Terror by Night", or a writer the credit doesn't give) keeps it."""
     import readings  # noqa: E402  (a writer by surname, as the Christmas readings are keyed)
     letters = lambda x: re.sub(r'[^a-z]', '', credit_name(x).lower())  # noqa: E731
     cut = lambda x: re.sub(r'[\s,;:\-–—]+$', '', x)  # noqa: E731
-    m = re.match(r'^(.*\S)\s+by\s+(.+?)\s*$', t, re.I)
+    m = re.match(r'^(.*\S)\s+by\s+(.+?)\s*$', re.sub(r',?\s+(?:edited|translated)\s+by\s+.*$', '', t, flags=re.I), re.I)
     if m:
         who = credit_name(m.group(2)).rstrip('.,;: ')
         same = letters(who) == letters(a) or (readings.author_key(a) and readings.author_key(who) == readings.author_key(a))

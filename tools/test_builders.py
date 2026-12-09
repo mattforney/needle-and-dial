@@ -267,7 +267,12 @@ tales = [e.split('|') for s in st['s'] for e in s['e']]
 doubled = [p[2] for p in tales if lib.bare_title(p[2], p[3]) != p[2]]
 dated = [p[3] for p in tales if lib.credit_name(p[3]) != p[3]]
 check(not doubled and not dated, f'catalog/storytime.json: {len(doubled)} titles that end with their writer ({doubled[:2]}), {len(dated)} credits with life dates ({dated[:2]})')
-print(f"Story Hour: {len(tales)} stories' titles without their writers, their credits without life dates")
+check(lib.titled_writer('The Sick Physician by Dorothy Canfield (1879-1958)') == 'Dorothy Canfield' and lib.titled_writer('The Wasted Gift by anonymous') == 'Anonymous'
+      and lib.titled_writer('It Snows by Enrico Castelnuovo, edited by Edith Wharton') == 'Enrico Castelnuovo' and lib.titled_writer('The Terror by Night') == '',
+      'titled_writer: a name after the last "by", an editor aside; "by Night" names no one')
+various = [p[2] for p in tales if p[3] == 'Various']
+check(not various, f'catalog/storytime.json: {len(various)} stories credited to "Various" ({various[:3]}): one story is by its writer, or no one')
+print(f"Story Hour: {len(tales)} stories' titles without their writers, their credits without life dates, none by \"Various\"")
 
 # 10. The Gramophone's sides all measured, every year's and its Sunday hour's (6 Dec); one the measuring tried and couldn't
 # read counts as measured, its error kept there for the weekly check to look at.
