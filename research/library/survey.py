@@ -1093,24 +1093,31 @@ LIBRIVOX_PAGE = re.compile(r'https?://(?:www\.)?librivox\.org/(?!(?:author|reade
 
 
 class Tables(HTMLParser):
-    """A page's tables, each a list of rows, each a list of its cells' text."""
+    """A page's tables, each a list of rows, each a list of its cells' text (a cell left open closes at the next cell or
+    at the row's end, as browsers read it)."""
     def __init__(self):
         super().__init__()
         self.tables, self.row, self.cell = [], None, None
+
+    def flush(self):
+        if self.cell is not None and self.row is not None:
+            self.row.append(re.sub(r'\s+', ' ', ''.join(self.cell)).strip())
+        self.cell = None
 
     def handle_starttag(self, tag, attrs):
         if tag == 'table':
             self.tables.append([])
         elif tag == 'tr' and self.tables:
+            self.flush()
             self.row = []
             self.tables[-1].append(self.row)
         elif tag in ('td', 'th') and self.row is not None:
+            self.flush()
             self.cell = []
 
     def handle_endtag(self, tag):
-        if tag in ('td', 'th') and self.cell is not None and self.row is not None:
-            self.row.append(re.sub(r'\s+', ' ', ''.join(self.cell)).strip())
-            self.cell = None
+        if tag in ('td', 'th', 'tr'):
+            self.flush()
 
     def handle_data(self, data):
         if self.cell is not None:
@@ -1129,9 +1136,9 @@ def sections(page):
         n, c, a = head.index('section'), head.index('chapter'), head.index('author')
         out = []
         for r in rows[1:]:
-            m = re.match(r'\s*(\d+)', r[n]) if len(r) > max(n, c, a) else None
+            m = re.search(r'\d+', r[n]) if len(r) > max(n, c, a) else None
             if m:
-                out.append((int(m.group(1)), r[c], r[a]))
+                out.append((int(m.group(0)), r[c], r[a]))
         return out
     return []
 
@@ -1162,7 +1169,7 @@ def storyauthors():
                 t = Tables()
                 t.feed(page)
                 seen_page.append(f'{m.group(0)}: {len(page)} characters, title {re.search(r"<title>(.*?)</title>", page, re.S | re.I).group(1).strip()[:80] if re.search(r"<title>(.*?)</title>", page, re.S | re.I) else "none"!r}, '
-                                 f'{len(t.tables)} tables, their first rows {[x[0][:8] for x in t.tables if x][:3]}; begins {re.sub(chr(10), " ", page[:300])!r}')
+                                 f'{len(t.tables)} tables, their first rows {[x[:3] for x in t.tables if x][:2]}')
         except Exception as e:  # noqa: BLE001  (one collection that won't answer leaves the others)
             missed += [[i, f, f'unreadable: {e}'] for f in fs]
             continue
