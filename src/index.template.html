@@ -786,12 +786,12 @@ function described(S, seg) {
       if (S.key === 'mission') return { kick: seg.x || 'From NASA', title: seg.t, line: seg.y ? yearsOf(seg.y) + ' · NASA' : 'NASA' };
       if (S.key === 'tapers') return { kick: 'Live · track ' + seg.n + ' of ' + seg.of, title: seg.t, line: seg.a + ' · ' + fmtDate(seg.y) + ' · ' + seg.x };
       if (S.key === 'nocturne') return { kick: seg.of > 1 ? 'Movement ' + seg.n + ' of ' + seg.of : 'Now playing', title: seg.w + (seg.t ? ' — ' + seg.t : ''), line: seg.a + ' · ' + seg.x };
-      if (S.key === 'storytime') { const sp = storyParts(seg); return { kick: sp ? 'Story · ' + sp.part : 'Story', title: sp ? sp.name : seg.t, line: 'by ' + seg.a + ' · read by a LibriVox volunteer' }; }
+      if (S.key === 'storytime') { const sp = storyParts(seg); return { kick: sp ? 'Story · ' + sp.part : 'Story', title: sp ? sp.name : seg.t, line: [creditOf(seg.a), 'read by a LibriVox volunteer'].filter(Boolean).join(' · ') }; }
       if (S.key === 'numbers') return { kick: seg.g === 'u' ? 'Offshore radio, the 1960s' : seg.g === 's' ? 'Pirate radio · a studio tape' : seg.g === 'o' ? 'Pirate radio · the station’s own recording' : 'Pirate radio · heard off the air', title: seg.t, line: seg.x || '' };
       if (seg.cd) return { kick: seg.a + ' · chapter ' + seg.n + ' of ' + seg.of, title: seg.t, line: 'First aired ' + fmtDate(seg.y) }; // a countdown serial's
       return { kick: seg.a, title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' };
     case 'ad': return { kick: 'A word from our sponsor', title: seg.t, line: 'Vintage radio commercial' };
-    case 'poem': return { kick: 'Poetry interlude', title: seg.t, line: 'by ' + seg.a };
+    case 'poem': return { kick: 'Poetry interlude', title: seg.t, line: creditOf(seg.a) };
     case 'clip': return { kick: 'From the NASA archive', title: seg.t, line: [seg.x, yearsOf(seg.y)].filter(Boolean).join(' · ') };
     case 'num': return { kick: 'Numbers station', title: seg.t, line: seg.x || '' };
     case 'odd': return { kick: 'Also on the band', title: seg.t, line: seg.x || '' };
@@ -812,6 +812,10 @@ const yearsOf = (y) => (/^\d{4}–\d{4}$/.test(y || '') ? y : fmtDate(y));
 const fmtMET = (x) => { const a = Math.abs(x), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60); return (x < 0 ? 'T−' : '') + h + ':' + String(m).padStart(2, '0'); };
 // The mission's day a tape starts on, counted from liftoff.
 const feedDay = (seg) => Math.floor(Math.max(0, seg.ms) / 86400) + 1;
+// A reading's credit on the card: by its author; a source rather than a writer (the Bible, "adapted from the Russian",
+// "traditional") as a source; no author, no credit (Matt's report of 8 Dec 2026: "by  · read by a LibriVox volunteer").
+const creditOf = (a) => (!a ? '' : /\bbible\b/i.test(a) && /^the\b/i.test(a) ? 'from ' + a.replace(/^The\b/, 'the')
+  : /^((adapted|translated) )?from |^traditional$/i.test(a) ? a.charAt(0).toLowerCase() + a.slice(1) : 'by ' + a);
 // A story read in parts plays as one program on Story Hour (each part a segment of it: p.items, or a Christmas serial's
 // n of `of`), so the dial's rows and the Radio Log name the story, not its first part, and the card names the story
 // with the part now playing (Matt's report of 8 Dec 2026: A Christmas Carol showed as "Preface and Stave 1").
@@ -826,7 +830,7 @@ function storyParts(seg) {
   const m = PART_OF.exec(seg.t || '');
   return m ? { name: m[1].trim(), part: m[2].charAt(0).toUpperCase() + m[2].slice(1).replace(/[\s:;\u2013\u2014-]+$/, '') } : null;
 }
-const progLabel = (S, seg) => { if (!seg) return ''; if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') { const sp = storyParts(seg); return (sp ? sp.name : seg.t) + ' (' + seg.a + ')'; } if (S.key === 'numbers') { const when = (seg.x || '').split(' · ').find((x) => /\b(19|20)\d\d\b/.test(x)); return seg.t + (when ? ', ' + when.replace(/^Heard /, '').replace(/, \d\d:\d\d UTC$/, '') : ''); } return seg.a + ': ' + seg.t; };
+const progLabel = (S, seg) => { if (!seg) return ''; if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') { const sp = storyParts(seg), n = sp ? sp.name : seg.t; return seg.a ? n + ' (' + seg.a + ')' : n; } if (S.key === 'numbers') { const when = (seg.x || '').split(' · ').find((x) => /\b(19|20)\d\d\b/.test(x)); return seg.t + (when ? ', ' + when.replace(/^Heard /, '').replace(/, \d\d:\d\d UTC$/, '') : ''); } return seg.a + ': ' + seg.t; };
 
 /* ---------- Audio ---------- */
 // One <audio> element, the carrier, plays everything a station sends: programs, station IDs,
