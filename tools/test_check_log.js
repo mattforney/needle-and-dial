@@ -262,6 +262,30 @@ const fine = [brk(2, 'legal-1 and the chime', 'id'), brk(4, 'sweeper-1 and the c
   const r = check(synth({ edit: breaks(brk(4, ''), brk(6, '', 'id')) }));
   expect('breaks: older builds have no verdict', r.ok && r.breaks === null && !/Station breaks/.test(r.report), r);
 }
+// Promos (builds from 7 Dec on), and breaks after a record that ran into them. The real thing: a friend's iPhone on
+// 9 Dec, two hours locked on KRCT on the evening of 15 Dec (the test link's clock): the 9:30 science promo played; two
+// breaks started late after records that ran long and played from their files, without the chime, as they should.
+{
+  const r = check(fs.readFileSync(path.join(__dirname, 'fixtures', 'iphone-krct-promos.log'), 'utf8'));
+  expect('iPhone promos log: Gate B and the breaks pass', r.ok && r.breaks && r.breaks.ok && /Gate B, locked phone: PASS/.test(r.report) && /Station breaks: PASS/.test(r.report), r);
+  expect('iPhone promos log: the promo played', /Promos {11}1 played \(promo-science-et\)$/m.test(r.report), r);
+  expect('iPhone promos log: late breaks from their files', /Started late {5}2 breaks after a record that ran long, up to 3 s into their slot; 2 played from their files, without the chime$/m.test(r.report), r);
+}
+{
+  const r = check(synth({ edit: breaks(...fine, brk(12, 'promo-science-et'), brk(14, 'promo-saturday-et+name-suspense and the chime')) }));
+  expect('promos: played, alone or with the chime', r.breaks.ok && /Promos {11}2 played \(promo-science-et, promo-saturday-et\+name-suspense\)$/m.test(r.report) && !/isn’t a break this checker knows/.test(r.report), r);
+}
+{
+  const late = brk(12, 'sweeper-5, straight from its file', 'imaging', 1, [[-1.5, 'letting it finish: 0.7 s to go, past its slot'], [-0.01, "WGPN imaging at 1 of 10 s: promo-serials-et doesn't fit the 9.0 s left"]]);
+  const r = check(synth({ edit: breaks(...fine, late) }));
+  expect('promos: one that gave way after a late start is listed, not failed', r.breaks.ok && /Promos {11}0 played; 1 gave way: WGPN promo-serials-et at \d\d:\d\d:\d\d \(9 s left, after a record ran into the break\)$/m.test(r.report) && /1 played from its file, without the chime/.test(r.report), r);
+}
+{
+  const unready = brk(12, 'sweeper-2 and the chime', 'imaging', 0, [[-0.01, "WGPN imaging at 0 of 10 s: promo-tonight-et wasn't ready, a sweeper instead"]]);
+  const tooLong = brk(14, 'sweeper-3 and the chime', 'imaging', 0, [[-0.01, "WGPN imaging at 0 of 10 s: promo-dollar-et doesn't fit the 10.0 s left"]]);
+  const r = check(synth({ edit: breaks(...fine, unready, tooLong) }));
+  expect('promos: not ready on time, or too long for a whole break, fail', !r.breaks.ok && /WGPN promo-tonight-et wasn't ready in time, so a sweeper took its break/.test(r.report) && /WGPN promo-dollar-et doesn't fit a whole break \(10 s\)/.test(r.report), r);
+}
 // The soft legal ID (builds from 4 Dec on): read over the music at the top of the hour, mixed in or from the second
 // player; a stop by the listener is counted, a refusal or a take not ready fails.
 {
