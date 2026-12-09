@@ -24,6 +24,9 @@ marathon's series, the writer of the week), '' for none; opener is 1 for a line 
   Dollar's line in a week the 1955-56 serial plays all five weeknights at 8, until Friday's; the Lone Ranger's on the
   days he rides at 7:30, until then. The Gramophone's sacred hour line opens with "Starting Sunday, January tenth." in
   the two weeks before its first hour.
+- Holiday greetings (Matt's calls of 9 Dec 2026), every station's: its Christmas greeting from 6 AM Eastern on Christmas
+  Eve to 3 AM Eastern on the 26th, and its New Year's from 6 AM on New Year's Eve to 3 AM on 2 January (midnight
+  Pacific), so each is heard on its two days, and only then, in all four mainland zones.
 """
 import datetime
 import json
@@ -37,6 +40,7 @@ import blocks
 
 EASTERN = blocks.EASTERN
 HOLIDAY = json.loads((ROOT / 'catalog' / 'holiday.json').read_text(encoding='utf-8'))
+STATION_KEYS = [x['key'] for x in json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations']]
 SEASON = ('whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'gramophone', 'nocturne')
 KIDS = {'rocket': 'cadets', 'saddle': 'buckaroos'}  # the line for an evening window of children's series
 OPENED = {'whodunit': ['shows'], 'midnight': ['shows'], 'rocket': ['shows'], 'saddle': ['shows'], 'laugh': ['shows'],
@@ -74,6 +78,9 @@ def windows(k, cat):
     add('mission', start, sec(et(y, 12, 24, *APOLLO)), 'apollo')
     add('tapers', sec(et(y, 12, 26)), sec(et(y, 12, 31, 21)), 'nye')
     add('tapers', sec(et(y, 12, 26)), sec(et(y + 1, 1, 1, 20)), 'newyear')
+    for key in STATION_KEYS:  # the greetings
+        add(key, sec(et(y, 12, 24, 6)), sec(et(y, 12, 26, 3)), 'christmas-greeting')
+        add(key, sec(et(y, 12, 31, 6)), sec(et(y + 1, 1, 2, 3)), 'newyear-greeting')
 
     k0 = date_week(blocks.START)
     if k == k0 - 1:  # the week before the blocks: the lines without a day of their own, after the opener

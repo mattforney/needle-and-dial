@@ -2,7 +2,9 @@
 
 // The Jukebox's records: "Archive item|file|seconds|year|title|performer", as The Gramophone's. The page gets a week's
 // in a file of their own (see loadCrates); the tools read them in the week's catalog.
-const jukeItems = (e) => (e || []).map((x) => { const [id, f, d, y, t, a] = x.split('|'); return { k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }; });
+// A side of a record in parts ends its line with its place in the set and the set's key, its first side's identifier
+// (research/jukebox/catalog.py part_sets: each Library of Congress side is its own item): see joinParts.
+const jukeItems = (e) => (e || []).map((x) => { const [id, f, d, y, t, a, pt, ps] = x.split('|'); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number), ps } : {}); });
 const OTR = ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']; // the old-time radio stations, each a crate a week
 function parseCatalog(C) {
   const P = { pw: C.pw || null }; // the week's promo windows (tools/promos.py; promoPass)
