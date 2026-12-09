@@ -778,14 +778,17 @@ for (const S of STATIONS) {
   const JB = JSON.parse(fs.readFileSync(__dirname + '/../catalog/jukebox.json', 'utf8')), jb = api.jukeItems(JB.e), jsets = new Map();
   for (const x of jb) if (x.part) { if (!x.ps) bad(`the Jukebox: ${x.id} is a part with no set's key`); if (!jsets.has(x.ps)) jsets.set(x.ps, []); jsets.get(x.ps).push(x); }
   for (const [k, ps] of jsets) if (ps.length !== ps[0].part[1] || !ps.some((x) => x.id === k && x.part[0] === 1)) bad(`the Jukebox's set ${k}: ${ps.length} of its ${ps[0].part[1]} parts, its key ${ps.some((x) => x.id === k) ? 'not its first part' : 'none of them'}`);
-  const want = ['1913 Turkey-trot dance medley', '1914 The girl from Utah', '1924 Rhapsody in blue'];
+  const want = ['1913 Turkey-trot dance medley', '1914 Mira d\'acerbe lagrime', '1914 Tangled tunes', '1914 The girl from Utah', '1915 Introduction and chorus of villagers',
+    '1915 Prelude and Siciliana', '1917 Il dolce suono', '1919 Easter hymn, part 1', '1924 Rhapsody in blue'];
   const got = [...jsets.values()].map((ps) => ps.find((x) => x.part[0] === 1)).map((x) => `${x.y} ${x.t}`).sort();
   if (got.length !== want.length || want.some((w, i) => !got[i].startsWith(w))) bad(`the Jukebox's sets: ${got.join('; ') || 'none'}; they should be ${want.join('; ')}`);
   const jj = joinParts(jb);
   if (jj.length !== jb.length - jsets.size || jj.filter((x) => x.set).length !== jsets.size) bad(`the Jukebox: joinParts makes ${jj.filter((x) => x.set).length} records of ${jsets.size} sets`);
   const JS = STATIONS.find((S) => S.songs === 'juke');
-  for (const y of ['1913', '1924']) {
-    const Px = Object.assign(Object.create(Object.getPrototypeOf(P)), P, { juke: jb.filter((x) => x.y === y) });
+  // A week's sides as tools/ndlib.py jukebox_crate gives them: a set's in its last side's year (the Mad Scene, 1917 and 1922, in 1922's).
+  const setYear = new Map([...jsets].map(([k, ps]) => [k, String(Math.max(...ps.map((x) => +x.y)))]));
+  for (const y of ['1913', '1915', '1922', '1924']) {
+    const Px = Object.assign(Object.create(Object.getPrototypeOf(P)), P, { juke: jb.filter((x) => (x.ps ? setYear.get(x.ps) : x.y) === y) });
     let n = 0;
     for (const w of [0, 1]) n += together(`the Jukebox, ${y}'s sides, week ${w}`, build(JS, w, Px));
     if (!n) bad(`the Jukebox: ${y}'s set never plays in two weeks of ${y}'s sides`);

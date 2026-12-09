@@ -308,13 +308,38 @@ got = jbc.part_sets([L('a2', 1924, 'Rhapsody in blue, part 2', 'G'), L('a1', 192
                      L('b2', 1915, 'Prelude, part 2', 'S'), L('c1', 1914, 'Medley, part 1', 'X'), L('c2', 1914, 'Medley, part 2', 'Y'),
                      L('d1', 1912, 'Dance, part 1', 'Z'), L('d3', 1912, 'Dance, part 3', 'Z')])
 check(got == {'a1': (1, 2, 'a1'), 'a2': (2, 2, 'a1')}, f'the Jukebox: part_sets should join only the whole set, keyed by its part 1: {got}')
+# A set found by its disc joins in its given order, whatever its titles say; one with a side missing is held whole, as is
+# a titled part in no set.
+SL = [L('t1', 1914, 'Tunes, part 1', 'C'), L('t2', 1914, 'Tunes', 'C'), L('m2', 1922, 'Scene, part 2', 'G'), L('u2', 1915, 'Hymn', 'E'), L('x2', 1910, 'Trio, part 3', 'K')]
+got = jbc.part_sets(SL, [('t1', 't2'), ('m1', 'm2'), ('u1', 'u2')])
+check(got == {'t1': (1, 2, 't1'), 't2': (2, 2, 't1')}, f'the Jukebox: part_sets should mark a given set only with all its sides there: {got}')
+lone = jbc.lone_parts(SL, got, [('t1', 't2'), ('m1', 'm2'), ('u1', 'u2')])
+check(lone == {'m2', 'u2', 'x2'}, f'the Jukebox: lone_parts should hold a titled part in no set and a given set\'s sides when one is missing: {sorted(lone)}')
+lib = json.loads((ROOT / 'catalog' / 'jukebox.json').read_text(encoding='utf-8'))
 sets = {}
-for line in json.loads((ROOT / 'catalog' / 'jukebox.json').read_text(encoding='utf-8'))['e']:
+for line in lib['e']:
     f = line.split('|')
     if len(f) > 6:
         sets.setdefault(f[7], []).append(f)
-check(len(sets) == 3 and all(len(v) == 2 for v in sets.values()), f"the Jukebox's catalog: {len(sets)} sets marked, not Rhapsody in Blue's, the Turkey-trot medley's and The Girl from Utah's")
-print(f"the Jukebox: {len(sets)} records in parts marked, {sum(len(v) for v in sets.values())} sides")
+want = {'Rhapsody in blue', 'Turkey-trot dance medley', 'The girl from Utah', 'Tangled tunes', "Mira d'acerbe lagrime", 'Prelude and Siciliana',
+        'Introduction and chorus of villagers', 'Easter hymn', 'Il dolce suono'}
+firsts = {next(f for f in fs if f[6].startswith('1/'))[4] for fs in sets.values()}
+check(len(sets) == len(want) and all(any(f.startswith(w) for f in firsts) for w in want) and all(len(v) == int(v[0][6].split('/')[1]) for v in sets.values()),
+      f"the Jukebox's catalog: its sets begin {sorted(firsts)}")
+left = json.loads((ROOT / 'research' / 'jukebox' / 'left-out.json').read_text(encoding='utf-8'))['left out']
+check(left.get('part alone') == 7, f"the Jukebox: {left.get('part alone')} parts alone held, not the 7 whose other parts the library doesn't have")
+check(not any(jbc.part_of(line.split('|')[4]) and len(line.split('|')) < 8 for line in lib['e']), 'the Jukebox: a titled part plays outside a set')
+# A set of two years' sides plays in its later year's week, whole: the Mad Scene (1917 and 1922) in 1922's, not 1917's.
+import ndlib  # noqa: E402
+k0 = ndlib.date_week(lib['start'])
+week_of = {g['y']: k0 + i for i, g in enumerate(lib['groups'])}
+k22 = next(k for y, k in week_of.items() if y == '1922') + len(lib['groups']) * 2  # a pass through the years well into 2027
+k17 = next(k for y, k in week_of.items() if y == '1917') + len(lib['groups']) * 2
+mad = {'loc-jukebox-20110-il-dolce-suono', 'loc-jukebox-62842-mad-scene-part-2'}
+in22 = {e.split('|')[0] for e in ndlib.jukebox_crate(lib, k22)['e']} & mad
+in17 = {e.split('|')[0] for e in ndlib.jukebox_crate(lib, k17)['e']} & mad
+check(in22 == mad and not in17, f"the Jukebox's crates: the Mad Scene's sides in 1922's week {sorted(in22)}, in 1917's {sorted(in17)}")
+print(f"the Jukebox: {len(sets)} records in parts marked, {sum(len(v) for v in sets.values())} sides; {left.get('part alone')} parts alone held")
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)

@@ -177,15 +177,24 @@ def jukebox_crate(lib, k):
     plays on Christmas Eve and Christmas Day, and every other item that file holds: the carols whose titles don't say
     Christmas ("Silent night", "Adeste fideles", "The first Nowell"; audit A12, 8 Dec 2026), which the Gramophone played
     at Christmas until Matt's calls of 8 Dec gave the Jukebox's sides back to the Jukebox, for its Christmas Eve and
-    Christmas Day (research/christmas/details.py jukebox_sides_out)."""
+    Christmas Day (research/christmas/details.py jukebox_sides_out). A record in parts (a line ending in its place in
+    the set and the set's key, research/jukebox/catalog.py part_sets) plays whole in one week: its last side's year's,
+    the year it was first whole (Galli-Curci's Mad Scene, 1917 and 1922, in 1922's), and not at all if a side can't."""
     k0 = date_week(lib['start'])
     if k < k0:
         return {'k': 'jukebox', 'y': '', 'e': []}
     g = lib['groups'][(k - k0) % len(lib['groups'])]
     year, xmas = int(week_date(k)[:4]), holiday_items()
-    yr = lambda e: int(e.split('|')[3])
-    return {'k': 'jukebox', 'y': g['y'], 'e': [e for e in lib['e'] if g['from'] <= yr(e) <= g['to'] and year >= yr(e) + 102
-                                                 and not jukebox_christmas(e.split('|')[4]) and e.split('|')[0] not in xmas]}
+    sets = {}
+    for e in lib['e']:
+        f = e.split('|')
+        if len(f) > 7:
+            sets.setdefault(f[7], []).append(f)
+    yr = lambda f: max(int(x[3]) for x in sets[f[7]]) if len(f) > 7 else int(f[3])  # noqa: E731
+    ok = lambda f: not jukebox_christmas(f[4]) and f[0] not in xmas  # noqa: E731
+    whole = {key for key, fs in sets.items() if all(ok(x) for x in fs)}
+    return {'k': 'jukebox', 'y': g['y'], 'e': [e for e in lib['e'] for f in [e.split('|')]
+                                               if g['from'] <= yr(f) <= g['to'] and year >= yr(f) + 102 and ok(f) and (len(f) <= 7 or f[7] in whole)]}
 
 
 def gramophone_crate(lib, k):
