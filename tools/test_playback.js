@@ -1066,7 +1066,9 @@ async function sleepTimer(browser) {
   const day = new Date(), ymd = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
   const pageAt = async (hm) => { const t = await weeksPage(browser, {}, '&at=' + ymd + 'T' + hm); if (!(await started(t.page, 15000))) problems.push(`at ${hm}: the radio never started`); return t; };
   const state = (page) => page.evaluate(() => ({ on: window.SKY.R.on, from: window.SKY.SLEEP.from, card: document.querySelector('#card').textContent.replace(/\s+/g, ' '),
-    gain: window.SKY.A.master ? window.SKY.A.master.gain.value : null, full: window.SKY.R.vol * window.SKY.R.vol }));
+    level: window.SKY.sleepGain(), gain: window.SKY.A.master ? window.SKY.A.master.gain.value : null, full: window.SKY.R.vol * window.SKY.R.vol }));
+  // The fade's level, and in Chromium the master gain it sets: Firefox reads an AudioParam as the last value set, not
+  // where its automation has got to (fadeNow in the page), so there only the level is read.
   const untouched = (page, s, fade) => page.evaluate(([s, fade]) => { const S = window.SKY.SLEEP; S.fade = fade; S.touched = (Date.now() + window.SKY.clock.off + window.SKY.clock.shift) / 1000 - s; }, [s, fade]);
   const close = async (t) => { logs.push(await t.page.evaluate(() => window.SKY.log())); for (const e of t.errors) problems.push('page error: ' + e); await t.ctx.close(); };
 
@@ -1076,7 +1078,7 @@ async function sleepTimer(browser) {
   await untouched(page, 3599, 3); await sleep(2000);
   let st = await state(page);
   if (!st.on || !st.from) problems.push(`at 11:30 PM, an hour after the last touch: ${st.on ? 'not fading' : 'already off'}`);
-  else if (st.gain === null || !(st.gain < 0.85 * st.full)) problems.push(`at 11:30 PM, fading: the volume is ${st.gain === null ? 'not in Web Audio' : st.gain.toFixed(3)} of ${st.full.toFixed(3)}`);
+  else if (!(st.level < 0.85) || (CHROME && !(st.gain < 0.85 * st.full))) problems.push(`at 11:30 PM, fading: the level is ${st.level.toFixed(2)}, the volume ${st.gain === null ? 'not in Web Audio' : st.gain.toFixed(3)} of ${st.full.toFixed(3)}`);
   await sleep(2500); st = await state(page);
   if (st.on) problems.push('at 11:30 PM: the radio is still on after the fade');
   if (!/The sleep timer turned the radio off at /.test(st.card)) problems.push(`the card, off by the timer: “${st.card.slice(0, 160)}”`);
@@ -1087,7 +1089,7 @@ async function sleepTimer(browser) {
   if (!(await state(page)).from) problems.push('at 11:30 PM, an hour after the last touch (again): not fading');
   await page.keyboard.press('Shift'); await sleep(3500); st = await state(page);
   if (!st.on || st.from) problems.push(`a touch while fading: ${st.on ? 'still fading' : 'the radio went off'}`);
-  else if (st.gain === null || Math.abs(st.gain - st.full) > 0.02) problems.push(`a touch while fading: the volume is ${st.gain === null ? "not in Web Audio" : st.gain.toFixed(3)}, not back to ${st.full.toFixed(3)}`);
+  else if (st.level !== 1 || (CHROME && (st.gain === null || Math.abs(st.gain - st.full) > 0.02))) problems.push(`a touch while fading: the level is ${st.level}, the volume ${st.gain === null ? 'not in Web Audio' : st.gain.toFixed(3)}, not back to ${st.full.toFixed(3)}`);
   // the rule's hours: from 10 PM at the earliest; none in the day; Always counts from the touch; Off never
   const rule = await page.evaluate(() => {
     const K = window.SKY, at = (h, m = 0, dd = 0) => { const d = new Date((Date.now() + K.clock.off + K.clock.shift)); d.setDate(d.getDate() + dd); d.setHours(h, m, 0, 0); return d.getTime() / 1000; };
