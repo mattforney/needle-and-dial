@@ -751,14 +751,17 @@ async function partsLate(browser) {
 async function weeksRetry(browser) {
   const name = "the page's weeks fail twice: it says it's waiting, asks again 2 and 10 s on, then starts";
   if (!FILES.length) return { name: name + ' (this page has its weeks written in)', ok: true, problems: [], log: '' };
-  const t = await weeksPage(browser, { fails: 2 }), { page } = t, problems = [];
+  const t0 = Date.now() / 1000, t = await weeksPage(browser, { fails: 2 }), { page } = t, problems = [];
   await sleep(1000);
   if (!/didn’t load/.test(await waitLine(page))) problems.push(`a second after the first try failed, the line at the top says: ${JSON.stringify(await waitLine(page))}`);
   if (await page.evaluate(() => !!window.SKY)) problems.push('the radio started without its weeks');
   if (!(await started(page, 20000))) problems.push(`the radio never started; asked ${t.asked.length} times`);
   else {
+    // A later week (audit P5) isn't asked for as the page starts: only the weeks it starts with are tried again.
+    const due = new Set(OWN.filter((s, i) => !i || !api.weekOf || weekStart(api.weekOf(s.from)) - 6 * 3600 <= t0).map((s) => s.src));
     for (const f of FILES) {
       const got = t.asked.filter((x) => x.u === '/' + f), gaps = got.slice(1).map((x, i) => (x.at - got[i].at) / 1000);
+      if (!due.has(f)) { if (got.length) problems.push(`${f}: a later week, asked for ${got.length} times as the page started`); continue; }
       if (got.length !== 3) problems.push(`${f}: asked for ${got.length} times; expected 3`);
       [2, 10].forEach((w, i) => { if (gaps[i] != null && gaps[i] < w * 0.8) problems.push(`${f}: try ${i + 2} came ${gaps[i].toFixed(1)} s after the last; it should wait ${w} s`); });
     }
