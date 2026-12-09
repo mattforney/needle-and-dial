@@ -1476,14 +1476,65 @@ def same_story(a, b):
     return a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.9
 
 
-def story_units(stories):
-    """A collection's stories as Story Hour plays them: ([(file, seconds, title, writer)], why it stays out or None),
+# A writer's life dates, as some of LibriVox's tags carry them: "Hans Christian Andersen (1805-1875)", "(1862 - 1924)",
+# sometimes with their brackets escaped.
+LIFE = re.compile(r'\s*\\?[(\[]\s*(?:c\.\s*)?\d{4}\s*[-–]\s*(?:c\.\s*)?\d{4}\s*\\?[)\]]')
+
+
+def credit_name(a):
+    """A writer as Story Hour credits them, without the life dates a tag carries (Matt's ask of 8 Dec 2026: the dial's
+    row gave "The Daisy By Hans Christian Andersen (Hans Christian Andersen (1805-1875))")."""
+    return re.sub(r'\s+', ' ', LIFE.sub('', a or '')).strip()
+
+
+def bare_title(t, a):
+    """A story's title without its writer, where it ends by naming the one it's credited to ("A Fable by Mark Twain",
+    "The Marching Morons Part 1 by Cyril M. Kornbluth", "The Eyes Have It Philip K Dick": the dial gave the writer
+    twice, the credit after the title); after a "by", the same writer by surname, as readings.py keys them, or in full
+    ("by Anonymous"), an editor or translator after them left out too ("It Snows by Enrico Castelnuovo, edited by Edith
+    Wharton"); without one, the writer's whole name, of two words or more. A title that ends by naming someone
+    else ("The Terror by Night", or a writer the credit doesn't give) keeps it."""
+    import readings  # noqa: E402  (a writer by surname, as the Christmas readings are keyed)
+    letters = lambda x: re.sub(r'[^a-z]', '', credit_name(x).lower())  # noqa: E731
+    cut = lambda x: re.sub(r'[\s,;:\-–—]+$', '', x)  # noqa: E731
+    m = re.match(r'^(.*\S)\s+by\s+(.+?)\s*$', re.sub(r',?\s+(?:edited|translated)\s+by\s+.*$', '', t, flags=re.I), re.I)
+    if m:
+        who = credit_name(m.group(2)).rstrip('.,;: ')
+        same = letters(who) == letters(a) or (readings.author_key(a) and readings.author_key(who) == readings.author_key(a))
+        return (cut(m.group(1)) or t) if same and letters(a) else t
+    words = t.split()
+    if len(a.split()) >= 2:
+        for k in range(1, len(words)):
+            if letters(' '.join(words[k:])) == letters(a):
+                return cut(' '.join(words[:k])) or t
+    return t
+
+
+def titled_writer(t):
+    """The writer a title names after its last "by", for a story whose file's tag names no one or "Various" and whose
+    writer LibriVox's page doesn't give ("The Sick Physician by Dorothy Canfield (1879-1958)", "The Lost Duchess by
+    Anonymous"): a name of two words or more, or Anonymous, its life dates off, an editor or translator after it left
+    out ("It Snows by Enrico Castelnuovo, edited by Edith Wharton"). A title like "The Terror by Night" names no one."""
+    m = re.match(r'^.*\S\s+by\s+(.+?)$', re.sub(r',?\s+(?:edited|translated)\s+by\s+.*$', '', t, flags=re.I), re.I)
+    who = credit_name(m.group(1)).rstrip('.,;: ') if m else ''
+    if who.lower() == 'anonymous':
+        return 'Anonymous'
+    return who if len(who.split()) >= 2 and who[:1].isupper() else ''
+
+
+def story_units(stories, found=None):
+    """A collection's stories as Story Hour plays them: ([(file, seconds, title, writer, the title and the writer as the
+    collection gives them)], why it stays out or None), title and writer as Story Hour credits them (bare_title,
+    credit_name; the writer LibriVox's catalog page gives a story the file's tag calls Various, found),
     each a story or a story read in parts, its parts in order, which plays as one program (src/engine.js). A story's
     parts are a run of the collection's files whose titles name parts 1, 2, ... of one story by one writer; a part
     without the rest stays out. A chapter on its own, with no other of its book in the collection, is read as a piece
     of its own ("Chapter 13 of Phantastes")."""
     titles = story_titles([x[2] for x in stories])
-    rows = [(x[0], x[1], t, unmangle(x[3] or '').strip()) for x, t in zip(stories, titles, strict=True)]
+    tags = [credit_name(unmangle(x[3] or '')) for x in stories]
+    writers = [credit_name((found or {}).get(x[0]) or (titled_writer(t) if g in ('', 'Various') else g)) for x, t, g in zip(stories, titles, tags, strict=True)]
+    writers = ['' if w == 'Various' else w for w in writers]  # one story isn't by "Various": no credit rather than that
+    rows = [(x[0], x[1], bare_title(t, w), w, t, g) for x, t, w, g in zip(stories, titles, writers, tags, strict=True)]
     pts = [story_part(r[2]) for r in rows]
     out, i = [], 0
     while i < len(rows):
@@ -1493,11 +1544,12 @@ def story_units(stories):
             i += 1
             continue
         j = i + 1
-        while j < len(rows) and pts[j] and rows[j][3] == rows[i][3] and pts[j][1] == pt[1] + (j - i) and same_story(pts[j][0], pt[0]):
+        while j < len(rows) and pts[j] and rows[j][5] == rows[i][5] and pts[j][1] == pt[1] + (j - i) and same_story(pts[j][0], pt[0]):
             j += 1
-        kin = sum(1 for k, q in enumerate(pts) if q and k != i and rows[k][3] == rows[i][3] and same_story(q[0], pt[0]))
+        kin = sum(1 for k, q in enumerate(pts) if q and k != i and rows[k][5] == rows[i][5] and same_story(q[0], pt[0]))
         if j - i > 1 and pt[1] == 1:
-            out.append((rows[i:j], None))
+            w = next((r[3] for r in rows[i:j] if r[3]), '')  # a story's parts by one writer, as any of them is credited
+            out.append(([(*r[:2], bare_title(r[4], w), w, *r[4:]) for r in rows[i:j]], None))
         elif j - i == 1 and pt[2] and not kin:
             out.append(([rows[i]], None))
         else:
@@ -1525,6 +1577,8 @@ def storytime(screen):
     xmas = {(readings.title_key(p[2]), readings.author_key(p[3] if len(p) > 3 and p[3] else x.get('a', ''))) for x in read('catalog', 'holiday.json')['storytime']['s']
             for p in (e.split('|') for e in x['e'])}  # the Christmas programming's stories, for the season
     cols = {i: c for i, c in d['collections'].items() if 'stories' in c}
+    fp = os.path.join(HERE, 'storyauthors.json.gz')  # the writers of stories the files' tags call Various (8 Dec)
+    found = json.load(gzip.open(fp, 'rt', encoding='utf-8'))['authors'] if os.path.exists(fp) else {}
     for s in cur['s']:  # one the survey doesn't have, as the catalog has it
         if s['i'] not in cols:
             cols[s['i']] = {'title': '', 'stories': [(*e.split('|')[:2], *e.split('|')[2:4], '') for e in s['e']]}
@@ -1535,10 +1589,14 @@ def storytime(screen):
         c = cols[i]
         if family(c['title']) in STORY_SKIP:
             continue
-        for rows, out in story_units(c['stories']):
+        for rows, out in story_units(c['stories'], found.get(i)):
             if out:
                 why[out] += len(rows)
                 continue
+            # Kept out, kept for Christmas, held for Matt to hear and one of a story's readings, by its title and writer as
+            # Story Hour credits them (bare_title; credit_name; the writer LibriVox gives one its file calls Various): Matt's
+            # call of 8 Dec, from the week of 14 Dec, so two readings of a story are known as one whether or not a title
+            # named its writer ("A Fable by Mark Twain", "A Fable"), and one by "Various" is known by its writer.
             t, a = story_part(rows[0][2])[0] if len(rows) > 1 else rows[0][2], rows[0][3]
             if not t:
                 why['untitled'] += len(rows)
@@ -1581,7 +1639,7 @@ def storytime(screen):
     for u in units:
         if id(u) in keep:
             n, name = len(u[1]), story_name(u[1])
-            by[u[0]] += [f'{f}|{round(sec)}|{t}|{a}' + (f'|{k + 1}/{n}|{name}' if n > 1 else '') for k, (f, sec, t, a) in enumerate(u[1])]
+            by[u[0]] += [f'{f}|{round(sec)}|{t}|{a}' + (f'|{k + 1}/{n}|{name}' if n > 1 else '') for k, (f, sec, t, a, _, _) in enumerate(u[1])]
     # Each collection's genre, by its title (candidates.py's families), for the genre hours of the program blocks
     # (tools/blocks.py, from 4 Jan 2027): children's, ghost and horror, science fiction, mystery and detective; any other
     # collection is the general short stories, which play the rest of the day.
