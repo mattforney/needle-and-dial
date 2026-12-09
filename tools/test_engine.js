@@ -779,7 +779,7 @@ for (const S of STATIONS) {
   for (const x of jb) if (x.part) { if (!x.ps) bad(`the Jukebox: ${x.id} is a part with no set's key`); if (!jsets.has(x.ps)) jsets.set(x.ps, []); jsets.get(x.ps).push(x); }
   for (const [k, ps] of jsets) if (ps.length !== ps[0].part[1] || !ps.some((x) => x.id === k && x.part[0] === 1)) bad(`the Jukebox's set ${k}: ${ps.length} of its ${ps[0].part[1]} parts, its key ${ps.some((x) => x.id === k) ? 'not its first part' : 'none of them'}`);
   const want = ['1913 Turkey-trot dance medley', '1914 Mira d\'acerbe lagrime', '1914 Tangled tunes', '1914 The girl from Utah', '1915 Introduction and chorus of villagers',
-    '1915 Prelude and Siciliana', '1917 Il dolce suono', '1919 Easter hymn, part 1', '1924 Rhapsody in blue'];
+    '1915 Prelude and Siciliana', '1917 Il dolce suono', '1924 Rhapsody in blue']; // the Easter hymn's waits for Easter
   const got = [...jsets.values()].map((ps) => ps.find((x) => x.part[0] === 1)).map((x) => `${x.y} ${x.t}`).sort();
   if (got.length !== want.length || want.some((w, i) => !got[i].startsWith(w))) bad(`the Jukebox's sets: ${got.join('; ') || 'none'}; they should be ${want.join('; ')}`);
   const jj = joinParts(jb);

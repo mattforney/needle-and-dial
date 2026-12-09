@@ -421,6 +421,7 @@ def left_off():
            li(jb.get('heard', 0), 'sides held after a listen, for offensive lyrics.', 'side held after a listen, for offensive lyrics.'),
            li(jb.get('cut off', 0), 'files the Archive has only the start of, cut off partway.', 'file the Archive has only the start of, cut off partway.'),
            li(jb.get('another take', 0), 'second takes of a side that plays: the most played take airs.', 'second take of a side that plays: the most played take airs.'),
+           li(jb.get('Easter', 0), 'Easter records, kept for Easter programs, as the Gramophone keeps its own.', 'Easter record, kept for Easter programs, as the Gramophone keeps its own.'),
            li(jb.get('part alone', 0), "parts of records in parts whose other parts the Library's collection doesn't have: none of a record plays without the rest.",
               "part of a record in parts whose other parts the Library's collection doesn't have: none of it plays without the rest."),
            li(jb.get('no sound', 0) + jb.get('length', 0) + jb.get('no file', 0), 'files that are silent, missing, or too short or long to be a whole side.',

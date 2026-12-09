@@ -142,6 +142,20 @@ SETS = [
     # (Spargi d'amaro pianto, B-26595)
     ('loc-jukebox-20110-il-dolce-suono', 'loc-jukebox-62842-mad-scene-part-2'),
 ]
+# Easter records wait for Easter programming, as the Gramophone's do (Matt's call, 9 Dec 2026): a title the Gramophone's
+# rule calls Easter's (research/library/build.py SACRED_EASTER, copied here as it stands: test_builders checks they
+# agree), and Cavalleria rusticana's Easter hymn by its first words, and the Easter antiphon. Not a patriotic song's
+# "resurrection" (the Gramophone reads the rule only among its sacred records; the Jukebox has no sacred list).
+EASTER = re.compile(r"\beaster\b|^the palms\b|\(the palms\)|les rameaux|palm sunday|resurrection|\bis ris(e|en)\b|crucifix|stri[fv]e is o.er|"
+                    r"jesus lives|christ arose|wsta[łl] pan|jezus [źż]yje|st\.? luke 23|^hosanna\W*$"
+                    r"|inneggiamo|regina c[ao]e?li", re.I)
+NOT_EASTER = re.compile(r'resurrection of ukraine', re.I)
+
+
+def easter(title):
+    return bool(EASTER.search(title or '')) and not NOT_EASTER.search(title or '')
+
+
 # A side the Library credits to the wrong performer: the Mad Scene's first part, to Clement Barone, the flute obbligato.
 CREDIT = {'loc-jukebox-20110-il-dolce-suono': 'Amelita Galli-Curci'}
 
@@ -234,7 +248,7 @@ def main():
     meas = {(m['id'], m['f']): m for m in (json.load(open(mp))['files'] if os.path.exists(mp) else []) if m.get('pool') == 'juke'}
     dead = {k for k, m in meas.items() if m.get('error')}
     why = {'caricature': 0, 'heard': 0, 'title': 0, 'troupe': 0, 'no file': 0, 'no sound': 0, 'length': 0, 'cut off': 0, 'year': 0, 'another take': 0,
-           'part alone': 0}
+           'Easter': 0, 'part alone': 0}
     best = {}
     for x in items:
         d = rows.get(x['identifier']) or {}
@@ -271,6 +285,9 @@ def main():
     e = sorted((y, x['identifier'], f"{x['identifier']}|{d['f']}|{round(d['secs'])}|{y}|{clean(LOST.get(x['identifier']) or d.get('loc_title') or x.get('title'))}|{clean(CREDIT.get(x['identifier']) or performers(d))}") for x, d, y in best.values())
     # A set's sides end their lines with their place in it and its key ("|1/2|loc-jukebox-70342-…"), as the Gramophone's
     # do with the first of those (one Archive item holds a whole set there, so its identifier is the key).
+    kept = [(y, i, row) for y, i, row in e if not easter(row.split('|')[4])]
+    why['Easter'] = len(e) - len(kept)
+    e = kept
     sets = part_sets([row for _, _, row in e])
     alone = lone_parts([row for _, _, row in e], sets)
     why['part alone'] = len(alone)
@@ -289,7 +306,8 @@ def main():
                             'caricature, the Library\'s "ethnic characterizations" genre; heard, held after Matt listened; title, a slur or a '
                             'minstrel-show word in the title (held.json); troupe, minstrel troupes and blackface acts, by performer; the rest, '
                             'files that are missing, silent, cut off at the Archive, too short or long, of a year outside 1900 to 1925, or a '
-                            'second take of a side that plays; part alone, one part of a record in parts whose other parts the library '
+                            'second take of a side that plays; Easter, kept for Easter programming, if there is some, as the Gramophone\'s Easter '
+                            "records are (Matt's call, 9 Dec 2026); part alone, one part of a record in parts whose other parts the library "
                             "doesn't have (Matt's call, 9 Dec 2026: none of a record plays without the rest)."),
                    'sides': len(items), 'plays': len(lib['e']), 'left out': dict(why)}, f, ensure_ascii=False, indent=1)
         f.write('\n')
