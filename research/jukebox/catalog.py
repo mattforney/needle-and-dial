@@ -121,6 +121,100 @@ LOST = {
 }
 
 
+# Sets the Library's titles don't number all through, found by their discs (the survey's issue numbers) and the
+# Discography of American Historical Recordings (DAHR), each side in playing order (Matt's call, 9 Dec 2026: add a
+# record's missing parts where the Archive has them, and play its parts together, in order). A set of two years' sides
+# plays in the later year's week, the year it was first whole (tools/ndlib.py jukebox_crate).
+SETS = [
+    # Columbia A1688, its two sides: "Tangled tunes, part 1" and "Tangled tunes" (matrices 28910 and 28965)
+    ('loc-jukebox-747773-tangled-tunes-tangled-tunes-part-1', 'loc-jukebox-747772-tangled-tunes'),
+    # Columbia A1652, its two sides: the Trovatore duet, part 1, and its end with Cesare Formichi (11300 and 11301)
+    ('loc-jukebox-747877-mira-d-acerbe-lagrime-il-trovatore-mira-d-acerbe-lacrime-par', 'loc-jukebox-747806-mira-d-acerbe-lagrime'),
+    # Victor 35680: La Scala's 1915 Cavalleria rusticana, its parts 1 and 2 by DAHR's series title: the Prelude with the
+    # Siciliana, then the Prelude's end
+    ('loc-jukebox-266440-prelude-and-siciliana', 'loc-jukebox-266441-prelude-part-2'),
+    # Victor 35681: the same opera's chorus of villagers, in two parts (3017c and 3018c)
+    ('loc-jukebox-266442-introduction-and-chorus-of-villagers', 'loc-jukebox-266443-chorus-of-villagers-part-2'),
+    # Victor 35686 and 35685: the Easter hymn as Victor issued the La Scala set, its part 1 a 1919 Victor recording
+    # (C-22529) with La Scala's 1915 part 2 (3030c)
+    ('loc-jukebox-185931-easter-hymn-part-1', 'loc-jukebox-266961-easter-hymn-part-2'),
+    # Victor 74509 (1917) and 634 (1922): Galli-Curci's Mad Scene from Lucia, "Il dolce suono" then "Mad scene, part 2"
+    # (Spargi d'amaro pianto, B-26595)
+    ('loc-jukebox-20110-il-dolce-suono', 'loc-jukebox-62842-mad-scene-part-2'),
+]
+# Easter records wait for Easter programming, as the Gramophone's do (Matt's call, 9 Dec 2026): a title the Gramophone's
+# rule calls Easter's (research/library/build.py SACRED_EASTER, copied here as it stands: test_builders checks they
+# agree), and Cavalleria rusticana's Easter hymn by its first words, and the Easter antiphon. Not a patriotic song's
+# "resurrection" (the Gramophone reads the rule only among its sacred records; the Jukebox has no sacred list).
+EASTER = re.compile(r"\beaster\b|^the palms\b|\(the palms\)|les rameaux|palm sunday|resurrection|\bis ris(e|en)\b|crucifix|stri[fv]e is o.er|"
+                    r"jesus lives|christ arose|wsta[łl] pan|jezus [źż]yje|st\.? luke 23|^hosanna\W*$"
+                    r"|inneggiamo|regina c[ao]e?li", re.I)
+NOT_EASTER = re.compile(r'resurrection of ukraine', re.I)
+
+
+def easter(title):
+    return bool(EASTER.search(title or '')) and not NOT_EASTER.search(title or '')
+
+
+# A side the Library credits to the wrong performer: the Mad Scene's first part, to Clement Barone, the flute obbligato.
+CREDIT = {'loc-jukebox-20110-il-dolce-suono': 'Amelita Galli-Curci'}
+
+
+# A record in parts plays whole: its parts back to back, and none without the others (Matt's principle of 3 Dec 2026,
+# from the Gramophone; joinParts in src/engine.js). Each Library of Congress side is its own item, so a set's sides are
+# found by their titles: the same work, numbered part 1 to part n with none missing or twice, by the same performer in
+# the same year. The work is the title's last comma-separated part once its number is off: "La gallina (Turkey-trot),
+# Turkey-trot dance medley (Part 2)" is part 2 of "Turkey-trot dance medley". A side whose other parts the library
+# doesn't have (Rhapsody in Blue's two are both here; the Mad Scene's part 2 is alone) is left as it is here.
+PART_OF = re.compile(r'(?:,\s*|\s*\(\s*|\s+)(?:part|pt\.?)\s*(\d+|[ivx]+)\s*\)?\s*\.?\s*$', re.I)
+ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9, 'x': 10}
+
+
+def part_of(title):
+    """(work, n) for a title ending in its part's number ("…, part 2", "… (Part 1)", "…, pt. 1", "…, part III"), else None."""
+    m = PART_OF.search(title or '')
+    if not m:
+        return None
+    n = int(m[1]) if m[1].isdigit() else ROMAN.get(m[1].lower())
+    work = re.sub(r'[^\w]+', ' ', title[:m.start()].split(',')[-1]).strip().lower()
+    return (work, n) if n and work else None
+
+
+def part_sets(lines, sets=SETS):
+    """{identifier: (n, of, key)} for each side of a whole set among catalog lines ("id|f|secs|year|title|performer"):
+    two or more sides of one work by one performer in one year, numbered 1 to n, and each of `sets` whose sides are all
+    there. key: the identifier of its part 1."""
+    groups, have = {}, set()
+    for line in lines:
+        i, _, _, y, t, a = line.split('|')[:6]
+        have.add(i)
+        w = part_of(t)
+        if w:
+            groups.setdefault((y, a, w[0]), []).append((w[1], i))
+    out = {}
+    for sides in groups.values():
+        sides.sort()
+        if len(sides) > 1 and [n for n, _ in sides] == list(range(1, len(sides) + 1)):
+            for n, i in sides:
+                out[i] = (n, len(sides), sides[0][1])
+    for sides in sets:
+        if all(i in have for i in sides):
+            for n, i in enumerate(sides, 1):
+                out[i] = (n, len(sides), sides[0])
+    return out
+
+
+def lone_parts(lines, marked, sets=SETS):
+    """The sides held as parts alone: titled as a part ("…, part 2") but in no whole set, and those of `sets` with a side
+    missing (none of a record plays without the rest)."""
+    have = {line.split('|')[0] for line in lines}
+    out = {line.split('|')[0] for line in lines if part_of(line.split('|')[4]) and line.split('|')[0] not in marked}
+    for sides in sets:
+        if not all(i in have for i in sides):
+            out |= {i for i in sides if i in have}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     first = next(s['start'] for s in json.load(open(os.path.join(ROOT, 'src', 'stations.json'), encoding='utf-8'))['stations'] if s['key'] == 'jukebox')
@@ -153,7 +247,8 @@ def main():
     # Its length as measured, where it has been: a file can be far shorter than the Archive lists it (1.5 s of silence).
     meas = {(m['id'], m['f']): m for m in (json.load(open(mp))['files'] if os.path.exists(mp) else []) if m.get('pool') == 'juke'}
     dead = {k for k, m in meas.items() if m.get('error')}
-    why = {'caricature': 0, 'heard': 0, 'title': 0, 'troupe': 0, 'no file': 0, 'no sound': 0, 'length': 0, 'cut off': 0, 'year': 0, 'another take': 0}
+    why = {'caricature': 0, 'heard': 0, 'title': 0, 'troupe': 0, 'no file': 0, 'no sound': 0, 'length': 0, 'cut off': 0, 'year': 0, 'another take': 0,
+           'Easter': 0, 'part alone': 0}
     best = {}
     for x in items:
         d = rows.get(x['identifier']) or {}
@@ -187,7 +282,16 @@ def main():
             if ((x.get('downloads') or 0), -int(re.match(r'loc-jukebox-(\d+)', x['identifier'])[1])) <= ((o.get('downloads') or 0), -int(re.match(r'loc-jukebox-(\d+)', o['identifier'])[1])):
                 continue
         best[k] = (x, d, y)
-    e = sorted((y, x['identifier'], f"{x['identifier']}|{d['f']}|{round(d['secs'])}|{y}|{clean(LOST.get(x['identifier']) or d.get('loc_title') or x.get('title'))}|{clean(performers(d))}") for x, d, y in best.values())
+    e = sorted((y, x['identifier'], f"{x['identifier']}|{d['f']}|{round(d['secs'])}|{y}|{clean(LOST.get(x['identifier']) or d.get('loc_title') or x.get('title'))}|{clean(CREDIT.get(x['identifier']) or performers(d))}") for x, d, y in best.values())
+    # A set's sides end their lines with their place in it and its key ("|1/2|loc-jukebox-70342-…"), as the Gramophone's
+    # do with the first of those (one Archive item holds a whole set there, so its identifier is the key).
+    kept = [(y, i, row) for y, i, row in e if not easter(row.split('|')[4])]
+    why['Easter'] = len(e) - len(kept)
+    e = kept
+    sets = part_sets([row for _, _, row in e])
+    alone = lone_parts([row for _, _, row in e], sets)
+    why['part alone'] = len(alone)
+    e = [(y, i, row + ('|%d/%d|%s' % sets[i] if i in sets else '')) for y, i, row in e if i not in alone]
     lib = {'k': 'jukebox', 'start': a.start,
            'note': "The Jukebox's library (research/jukebox/catalog.py): a year a week, from start; tools/ndlib.jukebox_crate gives a week's records.",
            'groups': [{'y': g, 'from': f, 'to': t} for g, f, t in GROUPS],
@@ -202,7 +306,9 @@ def main():
                             'caricature, the Library\'s "ethnic characterizations" genre; heard, held after Matt listened; title, a slur or a '
                             'minstrel-show word in the title (held.json); troupe, minstrel troupes and blackface acts, by performer; the rest, '
                             'files that are missing, silent, cut off at the Archive, too short or long, of a year outside 1900 to 1925, or a '
-                            'second take of a side that plays.'),
+                            'second take of a side that plays; Easter, kept for Easter programming, if there is some, as the Gramophone\'s Easter '
+                            "records are (Matt's call, 9 Dec 2026); part alone, one part of a record in parts whose other parts the library "
+                            "doesn't have (Matt's call, 9 Dec 2026: none of a record plays without the rest)."),
                    'sides': len(items), 'plays': len(lib['e']), 'left out': dict(why)}, f, ensure_ascii=False, indent=1)
         f.write('\n')
     by = {}
@@ -211,6 +317,7 @@ def main():
         by[g] = by.get(g, 0) + 1
     print(f"{len(lib['e'])} sides of {len(items)}; left out: " + ', '.join(f'{k} {v}' for k, v in why.items()))
     print('with a performer:', sum(1 for r in lib['e'] if r.split('|')[5]), '; by week: ' + ' '.join(f'{g}:{n}' for g, n in by.items()))
+    print(f'records in parts: {len(sets)} sides in {len({k for _, _, k in sets.values()})} sets, played whole; {len(alone)} parts alone, held')
 
 
 if __name__ == '__main__':

@@ -25,9 +25,20 @@ catalogs are planned. Each part writes two files beside this script:
   freeformmore the netlabels' albums past the first 450, in Free Form's sound (5 Dec): tracks, lengths, licence
   classicalmore Creative Commons recordings of classical works, for Nocturne (5 Dec): tracks, lengths, licence
   nocturnesources every item of the Creative Commons sources classicalmore found, read whole (5 Dec)
+  storyauthors Story Hour's stories credited to "Various" or no one (8 Dec): each one's writer, from LibriVox's catalog
+               page for its collection
   gramophone   the Great 78 Project's most downloaded records dated 1926 or earlier that aren't in the catalog, the
                Christmas records or the holds: files, lengths, label, performers. A record published in 1926 is public
                domain in the US from 1 Jan 2027 (the Music Modernization Act: 100 years for those of 1923 to 1946)
+  newstalk     for the night-time skywave stations to come (Matt's calls of 9 Dec 2026: distant clear-channel stations
+               in news and talk, as WABC, WGN and WRKO ran): newscasts, commentators, forums, talk hosts, the Voice of
+               America and Armed Forces Radio
+  fullservice  for the daytimer to come (9 Dec: a small-town full-service station, with news, sports, music programs,
+               talk and local programs, and gospel on Sunday mornings as the Gramophone's sacred hour): farm programs,
+               sports, country radio shows, gospel and religious radio, homemaker and morning shows, the government's
+               transcriptions and public service announcements, and what's left of small stations' own programs
+               Each candidate: how many items the Archive has, their years, collections and licences, and the 25 most
+               downloaded read whole (hours, stream-only, licence), for Matt to pick from; nothing is chosen here.
 
   <part>.json.gz   what was found, for a builder to read
   <part>.md        the summary: counts, lengths, years, and the candidates
@@ -37,6 +48,7 @@ catalogs are planned. Each part writes two files beside this script:
 Nothing here is screened by a word list: the lists are private (tools/screen.py), so what is picked is screened where
 they are kept. The troupe rule (TROUPE) marks the Gramophone candidates it would hold for Matt to hear.
 """
+import difflib
 import gzip
 import json
 import os
@@ -45,6 +57,7 @@ import sys
 import time
 import urllib.parse
 from collections import Counter, defaultdict
+from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -1084,10 +1097,242 @@ def nocturnesources():
     write('nocturnesources', {'pools': pools, 'items': items}, L)
 
 
+# LibriVox's catalog page for a recording, as an item's description links to it ("https://librivox.org/short-mystery-and-
+# suspense-collection-13-by-various/"), not its pages for an author, a reader or a group.
+LIBRIVOX_PAGE = re.compile(r'https?://(?:www\.)?librivox\.org/(?!(?:author|reader|group|search|category|pages)/)([\w%-]+)/?', re.I)
+
+
+class Tables(HTMLParser):
+    """A page's tables, each a list of rows, each a list of its cells' text (a cell left open closes at the next cell or
+    at the row's end, as browsers read it)."""
+    def __init__(self):
+        super().__init__()
+        self.tables, self.row, self.cell = [], None, None
+
+    def flush(self):
+        if self.cell is not None and self.row is not None:
+            self.row.append(re.sub(r'\s+', ' ', ''.join(self.cell)).strip())
+        self.cell = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'table':
+            self.tables.append([])
+        elif tag == 'tr' and self.tables:
+            self.flush()
+            self.row = []
+            self.tables[-1].append(self.row)
+        elif tag in ('td', 'th') and self.row is not None:
+            self.flush()
+            self.cell = []
+
+    def handle_endtag(self, tag):
+        if tag in ('td', 'th', 'tr'):
+            self.flush()
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+
+def sections(page):
+    """A LibriVox catalog page's sections: [(number, title, author)], from its table whose head names a Section and a
+    Chapter; the author from its Author column (a compilation's) or, where it has none, from the chapter's title when
+    it ends "by" a writer ("The Baron's Quarry by Egerton Castle"). A book by one writer, with neither, gives nothing."""
+    t = Tables()
+    t.feed(page)
+    for rows in t.tables:
+        head = [c.lower() for c in rows[0]] if rows else []
+        if not ({'section', 'chapter'} <= set(head)):
+            continue
+        n, c, a = head.index('section'), head.index('chapter'), head.index('author') if 'author' in head else None
+        out = []
+        for r in rows[1:]:
+            m = re.search(r'\d+', r[n]) if len(r) > max(n, c, a or 0) else None
+            if not m:
+                continue
+            if a is not None:
+                out.append((int(m.group(0)), r[c], r[a]))
+            else:
+                by = re.match(r'^(.*\S)\s+by\s+(\S.*?)\s*$', r[c], re.I)
+                if by and len(by.group(2).split()) >= 2:
+                    out.append((int(m.group(0)), by.group(1), by.group(2)))
+        return out
+    return []
+
+
+def storyauthors():
+    """Story Hour's stories credited to "Various" or to no one (Matt's ask of 8 Dec 2026: "The Premature Burial
+    (Various)" on the dial, where the Archive's tags on the file say Various), each by its writer as LibriVox's catalog
+    page for its collection gives it: the page the item's description links to, its table of sections, the section
+    whose number is the file's track, its title checked against the story's, a typist's slip or a writer's name after it aside (or
+    else the section of the story's title). Writes storyauthors.json.gz, {"authors": {item: {file: writer}}, "missed": [[item, file, why]]}, which
+    research/library/build.py storytime credits them by."""
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'christmas'))
+    import readings  # noqa: E402  (a title as one work's, as the Christmas readings are keyed)
+    want = defaultdict(dict)
+    for s in catalog('storytime')['s']:
+        for e in s['e']:
+            p = e.split('|')
+            if len(p) < 4 or p[3].strip() in ('', 'Various'):
+                want[s['i']][p[0]] = p[2]
+    found, missed, seen_page = defaultdict(dict), [], []
+    for i, fs in sorted(want.items()):
+        try:
+            md = get('https://archive.org/metadata/' + urllib.parse.quote(i))
+            m = LIBRIVOX_PAGE.search(' '.join(str(v) for v in lst(md.get('metadata', {}).get('description'))))
+            page = archive.get(m.group(0), UA, text=True) if m else ''
+            secs = sections(page)
+            if m and not secs and not seen_page:  # what a page without the table held, the first time: for the summary
+                t = Tables()
+                t.feed(page)
+                seen_page.append(f'{m.group(0)}: {len(page)} characters, title {re.search(r"<title>(.*?)</title>", page, re.S | re.I).group(1).strip()[:80] if re.search(r"<title>(.*?)</title>", page, re.S | re.I) else "none"!r}, '
+                                 f'{len(t.tables)} tables, their first rows {[x[:3] for x in t.tables if x][:2]}')
+        except Exception as e:  # noqa: BLE001  (one collection that won't answer leaves the others)
+            missed += [[i, f, f'unreadable: {e}'] for f in fs]
+            continue
+        if not secs:
+            missed += [[i, f, 'no LibriVox page with sections and their authors' if m else 'no LibriVox page linked'] for f in fs]
+            continue
+        tracks = {f['name']: f.get('track') for f in md.get('files', [])}
+        for f, title in fs.items():
+            k = re.match(r'\s*(\d+)', str(tracks.get(f) or '')) or re.search(r'_(\d{1,3})_', f)
+            at = [x for x in secs if k and x[0] == int(k.group(1))]
+            a_, b_ = (readings.title_key(at[0][1]), readings.title_key(title)) if at else ('', '')
+            if not (at and (difflib.SequenceMatcher(None, a_, b_).ratio() >= 0.85 or (len(a_) >= 6 and b_.startswith(a_)))):
+                at = [x for x in secs if readings.title_key(x[1]) == readings.title_key(title)]
+            who = re.sub(r'\s+', ' ', at[0][2]).strip() if len(at) == 1 else ''
+            if who and who.lower() not in ('various', 'unknown'):
+                found[i][f] = who
+            else:
+                missed.append([i, f, f'{len(at)} sections of its title' if len(at) != 1 else f'the section gives {who or "no one"}'])
+        time.sleep(PAUSE)
+    n = sum(len(v) for v in want.values())
+    lines = ['# Story Hour: writers for the stories credited to "Various" or no one', '',
+             f'{sum(len(v) for v in found.values())} of {n} stories in {len(want)} collections found on LibriVox\'s catalog pages; {len(missed)} not:', '']
+    lines += [f'- {i} {f}: {why}' for i, f, why in missed]
+    lines += ['', 'A page without the table: ' + seen_page[0]] if seen_page else []
+    write('storyauthors', {'authors': found, 'missed': missed}, lines)
+
+
+# ---- Stations to come: the night-time skywave stations and the daytimer (Matt's calls of 9 Dec 2026) --------------
+# Each candidate is a group, a name and an advanced-search query. The Archive is searched by title, creator, subject
+# and collection, so a query catches what is named for its kind; years and collections show what it caught.
+# Most kinds are looked for among radio's own collections (RADIO), since the Archive's podcasts and LibriVox readings
+# share their words ("round table", "farm", "breakfast club"); the first pass, without it, caught mostly those.
+RADIO = '(collection:oldtimeradio OR collection:radioprograms OR identifier:OTRR_* OR identifier:Otrr_* OR subject:"old time radio" OR subject:otr)'
+NEWSTALK = [
+    ('News', 'Newscasts', f'{RADIO} AND (title:(news OR newscast OR newscasts OR "news of the world" OR "world news" OR "news roundup") OR subject:(news OR newscasts))'),
+    ('News', 'Wartime news and documentaries', f'{RADIO} AND title:(war OR wwii OR "d-day" OR "pearl harbor" OR "v-e day" OR "v-j day") AND title:(news OR report OR words OR sound)'),
+    ('Commentary', 'Commentators', f'{RADIO} AND (title:(murrow OR kaltenborn OR heatter OR winchell OR "lowell thomas" OR "fulton lewis" OR "paul harvey" OR '
+     '"drew pearson" OR "elmer davis" OR "gram swing" OR sevareid OR "edward p. morgan" OR "morgan beatty" OR "john w. vandercook") OR creator:(murrow OR kaltenborn OR '
+     'heatter OR winchell OR "lowell thomas" OR "fulton lewis" OR "paul harvey" OR "drew pearson" OR "elmer davis" OR sevareid))'),
+    ('Forums', 'Public-affairs forums and interviews', f'{RADIO} AND title:("town meeting of the air" OR "round table" OR "meet the press" OR "capitol cloakroom" OR '
+     '"invitation to learning" OR "reviewing stand" OR "face the nation" OR "report to the nation" OR "american forum of the air" OR "people\'s platform" OR '
+     '"wake up america" OR "you and the world" OR "university of chicago")'),
+    ('Talk', 'Talk hosts', 'mediatype:audio AND (title:("long john nebel" OR "jean shepherd" OR "barry gray" OR "joe pyne" OR "barry farber" OR "bob and ray" OR '
+     '"candy jones" OR "party line") OR creator:("long john nebel" OR "jean shepherd" OR "barry gray" OR "joe pyne" OR "barry farber" OR "bob and ray"))'),
+    ('Talk', 'NBC Monitor', 'mediatype:audio AND title:monitor AND (title:nbc OR creator:nbc OR subject:nbc)'),
+    ('Public domain', 'Voice of America, before 1980', 'mediatype:audio AND (title:"voice of america" OR creator:"voice of america" OR subject:"voice of america") AND '
+     'date:[1940-01-01 TO 1979-12-31]'),
+    ('Public domain', 'Armed Forces Radio', 'mediatype:audio AND (title:afrs OR title:"armed forces radio" OR creator:"armed forces radio" OR subject:"armed forces radio")'),
+]
+FULLSERVICE = [
+    ('Farm', 'Farm and home programs', f'{RADIO} AND (title:("farm and home" OR "farm hour" OR farm OR farmer OR farmers OR "4-h" OR livestock OR grange OR '
+     '"market report" OR "aunt sammy" OR "country journal") OR subject:(agriculture OR farm OR farming))'),
+    ('Farm', 'The Department of Agriculture\'s radio', 'mediatype:audio AND (title:("aunt sammy" OR "housekeepers\' chat" OR "national farm and home") OR '
+     'creator:("department of agriculture" OR usda)) AND NOT collection:podcasts'),
+    ('Sports', 'Sports broadcasts and shows', f'{RADIO} AND (title:(baseball OR "world series" OR boxing OR football OR "sports newsreel" OR "cavalcade of sports" '
+     'OR sports) OR subject:(sports OR baseball))'),
+    ('Music programs', 'Country radio shows', f'{RADIO} AND title:("grand ole opry" OR "national barn dance" OR "louisiana hayride" OR "renfro valley" OR '
+     '"ozark jubilee" OR "town hall party" OR "country style" OR "barn dance" OR hillbilly OR jamboree OR "light crust doughboys" OR "bob wills" OR '
+     'o\'daniel OR "melody roundup" OR "town and country" OR hoedown OR "western caravan" OR "country music time")'),
+    ('Gospel', 'Gospel and religious radio', f'{RADIO} AND (title:(gospel OR "revival hour" OR "lutheran hour" OR "back to the bible" OR "hour of decision" OR '
+     '"church of the air" OR "hymns of all churches" OR "sacred heart" OR quartet OR "light and life" OR "family theater") OR subject:(gospel OR religious OR religion))'),
+    ('Talk', 'Homemaker and morning shows', f'{RADIO} AND title:("aunt sammy" OR "betty crocker" OR "mary margaret mcbride" OR "arthur godfrey" OR '
+     '"breakfast club" OR "galen drake" OR "kate smith" OR homemaker OR "home forum" OR "don mcneill" OR "house party" OR "art linkletter" OR "queen for a day")'),
+    ('Public service', 'Government transcriptions: Treasury, veterans, civil defense, recruiting', 'mediatype:audio AND title:("guest star" OR "treasury star parade" OR '
+     '"proudly we hail" OR "here\'s to veterans" OR "stars for defense" OR "country style usa" OR "navy hour" OR "army hour" OR "air force hour" OR '
+     '"civil defense" OR "savings bonds" OR "time for defense" OR "family theater" OR "army bandstand" OR "navy hoedown" OR "country music time")'),
+    ('Public service', 'Public service announcements', f'{RADIO} AND (title:("public service" OR psa OR "civil defense" OR conelrad OR smokey OR "savings bond") '
+     'OR subject:("public service announcements" OR "public service announcement"))'),
+    ('Local radio', 'AM stations\' airchecks before 1966', 'mediatype:audio AND (title:aircheck OR title:"air check" OR subject:aircheck OR subject:airchecks OR '
+     'collection:airchecks) AND date:[1930-01-01 TO 1965-12-31]'),
+    ('Local radio', 'Swap shops and call-in shows', 'mediatype:audio AND title:("swap shop" OR tradio OR "trading post" OR "party line" OR "dial a deal" OR '
+     '"bargain counter" OR "radio auction") AND date:[1930-01-01 TO 1979-12-31]'),
+]
+FORMAT_FIELDS = 'identifier,title,date,year,downloads,item_size,licenseurl,collection,creator'
+FORMAT_TOP = 500    # the most downloaded, for each candidate's years, collections and licences
+FORMAT_READ = 25    # of those, the most downloaded read whole: their files' hours, stream-only, licence
+
+
+def found_count(q):
+    """How many items the advanced search finds for q."""
+    return get('https://archive.org/advancedsearch.php?' + urllib.parse.urlencode({'q': q, 'fl[]': 'identifier', 'rows': 0, 'output': 'json'}, doseq=True)
+               ).get('response', {}).get('numFound', 0)
+
+
+def year_of(it):
+    y = str(it.get('year') or '')[:4] or str(it.get('date') or '')[:4]
+    return int(y) if y.isdigit() else int((date_of(it.get('title')) or '0')[:4] or 0)
+
+
+def formats(part, heading, intro, cands):
+    data, L = {}, [f'# {heading}', '', intro, '',
+                   '| Group | Candidate | Items | Dated before 1976 | Hours in the 25 most downloaded | Stream-only of those | Licensed (CC or PD) of those | Years | Collections |',
+                   '|---|---|---|---|---|---|---|---|---|']
+    sections = []
+    for group, label, q in cands:
+        try:
+            n, docs = found_count(q), search(q, FORMAT_FIELDS, rows=FORMAT_TOP)
+        except Exception as e:  # noqa: BLE001  (a query the Archive refuses: say so and go on)
+            data[label] = {'group': group, 'query': q, 'error': f'{type(e).__name__}: {e}'[:200]}
+            L.append(f'| {group} | {label} | error: {cell(data[label]["error"], 80)} | | | | | | |')
+            continue
+        read = fetch([d['identifier'] for d in docs[:FORMAT_READ]], f'{part}: {label}', lambda md: {'item': item(md), 'files': once(files(md))})
+        ok = {i: x for i, x in read.items() if 'error' not in x}
+        hours = sum(f['secs'] for x in ok.values() for f in x['files']) / 3600
+        stream = sum(1 for x in ok.values() if x['item']['restricted'])
+        licensed = sum(1 for x in ok.values() if x['item']['licenseurl'])
+        ys = sorted(y for y in (year_of(d) for d in docs) if 1900 <= y <= 2030)
+        old = sum(1 for y in ys if y < 1976)
+        cols = Counter(c for d in docs for c in lst(d.get('collection')) if c not in ('audio', 'opensource_audio', 'community', 'audio_music'))
+        data[label] = {'group': group, 'query': q, 'found': n, 'top': docs, 'read': read}
+        L.append(f'| {group} | {label} | {n:,} | {old} of {len(ys)} dated | {hours:,.0f} | {stream} of {len(ok)} | {licensed} of {len(ok)} | '
+                 f'{(str(ys[0]) + "–" + str(ys[-1])) if ys else ""} | {cell(", ".join(c for c, _ in cols.most_common(4)), 70)} |')
+        sections += [f'## {label} ({group})', '', f'Query: `{q}`', '', f'{n:,} items. The most downloaded, read whole:', '',
+                     '| Item | Title | Year | Downloads | Files | Hours | Stream-only | Licence |', '|---|---|---|---|---|---|---|---|']
+        for d in docs[:FORMAT_READ]:
+            x = read.get(d['identifier']) or {}
+            if 'error' in x:
+                sections.append(f'| {d["identifier"]} | {cell(d.get("title"), 60)} | {year_of(d) or ""} | {d.get("downloads") or 0} | {cell(x["error"], 40)} | | | |')
+                continue
+            sections.append(f'| {d["identifier"]} | {cell(d.get("title"), 60)} | {year_of(d) or ""} | {d.get("downloads") or 0} | {len(x.get("files", []))} | '
+                            f'{sum(f["secs"] for f in x.get("files", [])) / 3600:.1f} | {"yes" if x.get("item", {}).get("restricted") else ""} | '
+                            f'{cell(x.get("item", {}).get("licenseurl"), 50)} |')
+        sections.append('')
+    write(part, {'candidates': data}, L + [''] + sections)
+
+
+def newstalk():
+    formats('newstalk', 'Survey: news and talk for the night-time skywave stations',
+            "Matt's calls of 9 Dec 2026: after a listener's sunset, distant clear-channel stations in news and talk drift in, as WABC, WGN and WRKO "
+            "ran. What the Archive has for them, by kind. Rights differ by kind: the government's own (the Voice of America, Armed Forces Radio) are "
+            "public domain; network news and talk are the networks' and hosts', as the old-time radio the stations play now is.", NEWSTALK)
+
+
+def fullservice():
+    formats('fullservice', 'Survey: a full-service daytimer',
+            "Matt's calls of 9 Dec 2026: a small-town daytimer, full service: news, sports, music programs, talk and local programs (high school "
+            "sports, a swap shop like Dial a Deal), with gospel on Sunday mornings as the Gramophone's sacred hour. What the Archive has for it, by "
+            "kind. The government's transcriptions (Treasury, veterans, civil defense, recruiting, the Department of Agriculture) are public domain "
+            "works of the US government, though their music and guests may not be; local programs that are gone would be made here, as the "
+            "stations' own announcements are.", FULLSERVICE)
+
+
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
          'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources,
-         'poems': poems, 'sacred': sacred}
+         'poems': poems, 'sacred': sacred, 'storyauthors': storyauthors, 'newstalk': newstalk, 'fullservice': fullservice}
 
 
 def main(asked):

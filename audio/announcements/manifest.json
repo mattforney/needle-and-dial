@@ -297,81 +297,81 @@
      "kind": "promo",
      "promo": "dollar",
      "zone": "et",
-     "text": "Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "text": "Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "id": "promo-dollar-et",
-     "spoken": "Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "spoken": "Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "file": "whodunit/promo-dollar-et.mp3",
-     "seconds": 10.35,
+     "seconds": 8.8,
      "voice": [
       0.45,
-      9.53
+      7.99
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
      "promo": "dollar",
      "zone": "ct",
-     "text": "Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "text": "Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "id": "promo-dollar-ct",
-     "spoken": "Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "spoken": "Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "file": "whodunit/promo-dollar-ct.mp3",
-     "seconds": 9.97,
+     "seconds": 8.45,
      "voice": [
       0.45,
-      9.16
+      7.65
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
      "promo": "dollar",
      "zone": "mt",
-     "text": "Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "text": "Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "id": "promo-dollar-mt",
-     "spoken": "Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "spoken": "Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "file": "whodunit/promo-dollar-mt.mp3",
-     "seconds": 9.93,
+     "seconds": 8.38,
      "voice": [
       0.45,
-      9.12
+      7.57
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
      "promo": "dollar",
      "zone": "pt",
-     "text": "Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "text": "Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "id": "promo-dollar-pt",
-     "spoken": "Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "spoken": "Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "file": "whodunit/promo-dollar-pt.mp3",
-     "seconds": 9.95,
+     "seconds": 8.45,
      "voice": [
-      0.44,
-      9.14
+      0.45,
+      7.65
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
@@ -1178,6 +1178,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "Merry Christmas from Whodunit, six-forty. Even private eyes take Christmas off.",
+     "id": "promo-christmas-greeting",
+     "spoken": "Merry Christmas from Whodunit, six-forty. Even private eyes take Christmas off.",
+     "file": "whodunit/promo-christmas-greeting.mp3",
+     "seconds": 5.6,
+     "voice": [
+      0.44,
+      4.82
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "Happy New Year from Whodunit, six-forty. Another year, another case.",
+     "id": "promo-newyear-greeting",
+     "spoken": "Happy New Year from Whodunit, six-forty. Another year, another case.",
+     "file": "whodunit/promo-newyear-greeting.mp3",
+     "seconds": 4.9,
+     "voice": [
+      0.43,
+      4.15
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   },
@@ -1916,6 +1954,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "Merry Christmas from Midnight, seven-sixty. Mind what's waiting under the tree.",
+     "id": "promo-christmas-greeting",
+     "spoken": "Merry Christmas from Midnight, seven-sixty. Mind what's waiting under the tree.",
+     "file": "midnight/promo-christmas-greeting.mp3",
+     "seconds": 7.7,
+     "voice": [
+      0.41,
+      6.87
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "Happy New Year from Midnight, seven-sixty. Leave the old year behind, and don't look back.",
+     "id": "promo-newyear-greeting",
+     "spoken": "Happy New Year from Midnight, seven-sixty. Leave the old year behind, and don't look back.",
+     "file": "midnight/promo-newyear-greeting.mp3",
+     "seconds": 9.05,
+     "voice": [
+      0.4,
+      8.2
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   },
@@ -2078,81 +2154,81 @@
      "kind": "promo",
      "promo": "serials",
      "zone": "et",
-     "text": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at four Eastern, and Jonathan Thomas and His Christmas on the Moon at five. Rocket, nine hundred.",
+     "text": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at four Eastern. Rocket, nine hundred.",
      "id": "promo-serials-et",
-     "spoken": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at four Eastern, and Jonathan Thomas and His Christmas on the Moon at five. Rocket, nine hundred.",
+     "spoken": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at four Eastern. Rocket, nine hundred.",
      "file": "rocket/promo-serials-et.mp3",
-     "seconds": 9.88,
+     "seconds": 7.62,
      "voice": [
       0.41,
-      9.17
+      6.93
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
      "promo": "serials",
      "zone": "ct",
-     "text": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at three, and Jonathan Thomas and His Christmas on the Moon at four. Rocket, nine hundred.",
+     "text": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at three. Rocket, nine hundred.",
      "id": "promo-serials-ct",
-     "spoken": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at three, and Jonathan Thomas and His Christmas on the Moon at four. Rocket, nine hundred.",
+     "spoken": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at three. Rocket, nine hundred.",
      "file": "rocket/promo-serials-ct.mp3",
-     "seconds": 9.4,
+     "seconds": 7.17,
      "voice": [
-      0.41,
-      8.7
+      0.4,
+      6.5
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
      "promo": "serials",
      "zone": "mt",
-     "text": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at two, and Jonathan Thomas and His Christmas on the Moon at three. Rocket, nine hundred.",
+     "text": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at two. Rocket, nine hundred.",
      "id": "promo-serials-mt",
-     "spoken": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at two, and Jonathan Thomas and His Christmas on the Moon at three. Rocket, nine hundred.",
+     "spoken": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at two. Rocket, nine hundred.",
      "file": "rocket/promo-serials-mt.mp3",
-     "seconds": 9.32,
+     "seconds": 7.2,
      "voice": [
-      0.41,
-      8.63
+      0.4,
+      6.51
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
      "promo": "serials",
      "zone": "pt",
-     "text": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at one, and Jonathan Thomas and His Christmas on the Moon at two. Rocket, nine hundred.",
+     "text": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at one. Rocket, nine hundred.",
      "id": "promo-serials-pt",
-     "spoken": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at one, and Jonathan Thomas and His Christmas on the Moon at two. Rocket, nine hundred.",
+     "spoken": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at one. Rocket, nine hundred.",
      "file": "rocket/promo-serials-pt.mp3",
-     "seconds": 9.3,
+     "seconds": 7.2,
      "voice": [
-      0.41,
-      8.6
+      0.4,
+      6.53
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
@@ -2666,6 +2742,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "Merry Christmas to Earth and points beyond, from Rocket, nine hundred.",
+     "id": "promo-christmas-greeting",
+     "spoken": "Merry Christmas to Earth and points beyond, from Rocket, nine hundred.",
+     "file": "rocket/promo-christmas-greeting.mp3",
+     "seconds": 4.88,
+     "voice": [
+      0.4,
+      4.22
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "Happy New Year from Rocket, nine hundred. Next stop, the future.",
+     "id": "promo-newyear-greeting",
+     "spoken": "Happy New Year from Rocket, nine hundred. Next stop, the future.",
+     "file": "rocket/promo-newyear-greeting.mp3",
+     "seconds": 4.53,
+     "voice": [
+      0.38,
+      3.9
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   },
@@ -3564,6 +3678,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "Merry Christmas from Prairie, ten-seventy. Pull up a chair by the stove.",
+     "id": "promo-christmas-greeting",
+     "spoken": "Merry Christmas from Prairie, ten-seventy. Pull up a chair by the stove.",
+     "file": "saddle/promo-christmas-greeting.mp3",
+     "seconds": 5.6,
+     "voice": [
+      0.55,
+      4.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "Happy New Year from Prairie, ten-seventy. Here's to new trails.",
+     "id": "promo-newyear-greeting",
+     "spoken": "Happy New Year from Prairie, ten-seventy. Here's to new trails.",
+     "file": "saddle/promo-newyear-greeting.mp3",
+     "seconds": 5.05,
+     "voice": [
+      0.51,
+      4.37
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   },
@@ -4340,6 +4492,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "Merry Christmas from Laugh Line, twelve-forty. Our jokes keep longer than the fruitcake.",
+     "id": "promo-christmas-greeting",
+     "spoken": "Merry Christmas from Laugh Line, twelve-forty. Our jokes keep longer than the fruitcake.",
+     "file": "laugh/promo-christmas-greeting.mp3",
+     "seconds": 5.83,
+     "voice": [
+      0.46,
+      5.24
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "Happy New Year from Laugh Line, twelve-forty. New year, same old jokes.",
+     "id": "promo-newyear-greeting",
+     "spoken": "Happy New Year from Laugh Line, twelve-forty. New year, same old jokes.",
+     "file": "laugh/promo-newyear-greeting.mp3",
+     "seconds": 5.15,
+     "voice": [
+      0.44,
+      4.59
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   },
@@ -4614,6 +4804,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "A merry Christmas from The Gramophone, thirteen-forty.",
+     "id": "promo-christmas-greeting",
+     "spoken": "A merry Christmas from The Gramophone, thirteen-forty.",
+     "file": "gramophone/promo-christmas-greeting.mp3",
+     "seconds": 4.03,
+     "voice": [
+      0.41,
+      3.26
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "A happy New Year from The Gramophone, thirteen-forty.",
+     "id": "promo-newyear-greeting",
+     "spoken": "A happy New Year from The Gramophone, thirteen-forty.",
+     "file": "gramophone/promo-newyear-greeting.mp3",
+     "seconds": 4.1,
+     "voice": [
+      0.41,
+      3.2
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   },
@@ -6086,6 +6314,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "Merry Christmas from Story Hour, fifteen hundred. Settle in, there's a story coming.",
+     "id": "promo-christmas-greeting",
+     "spoken": "Merry Christmas from Story Hour, fifteen hundred. Settle in, there's a story coming.",
+     "file": "storytime/promo-christmas-greeting.mp3",
+     "seconds": 5.88,
+     "voice": [
+      0.43,
+      4.99
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "Happy New Year from Story Hour, fifteen hundred, where the new year turns a page.",
+     "id": "promo-newyear-greeting",
+     "spoken": "Happy New Year from Story Hour, fifteen hundred, where the new year turns a page.",
+     "file": "storytime/promo-newyear-greeting.mp3",
+     "seconds": 5.5,
+     "voice": [
+      0.41,
+      4.64
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   },
@@ -6262,163 +6528,239 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "Merry Christmas from Nocturne, eighty-nine point five.",
+     "id": "promo-christmas-greeting",
+     "spoken": "Merry Christmas from Nocturne, eighty-nine point five.",
+     "file": "nocturne/promo-christmas-greeting.mp3",
+     "seconds": 4.38,
+     "voice": [
+      0.42,
+      3.7
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "Happy New Year from Nocturne, eighty-nine point five.",
+     "id": "promo-newyear-greeting",
+     "spoken": "Happy New Year from Nocturne, eighty-nine point five.",
+     "file": "nocturne/promo-newyear-greeting.mp3",
+     "seconds": 4.33,
+     "voice": [
+      0.4,
+      3.67
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   },
   {
    "key": "freeform",
    "call": "KFRF",
-   "city": "Los Angeles",
    "name": "Free Form",
    "band": "FM",
    "f": "93.3",
    "fmt": "Netlabel music under Creative Commons",
    "voice": "af_bella",
    "freq": "ninety-three point three",
+   "city": "Los Angeles",
    "clips": [
     {
-     "id": "legal-1",
      "kind": "legal",
      "text": "KFRF Los Angeles. Free Form, ninety-three point three.",
+     "id": "legal-1",
+     "spoken": "K F R F [Los Angeles](/lˈɔs ˈænʤələs/). Free Form, ninety-three point three.",
      "file": "freeform/legal-1.mp3",
      "seconds": 5.5,
      "voice": [
       0.54,
       4.78
      ],
-     "approved": "2026-11-28",
-     "spoken": "K F R F [Los Angeles](/lˈɔs ˈænʤələs/). Free Form, ninety-three point three.",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-11-28"
     },
     {
-     "id": "legal-2",
      "kind": "legal",
      "text": "Free Form, ninety-three point three. KFRF Los Angeles.",
+     "id": "legal-2",
+     "spoken": "Free Form, ninety-three point three. K F R F [Los Angeles](/lˈɔs ˈænʤələs/).",
      "file": "freeform/legal-2.mp3",
      "seconds": 5.3,
      "voice": [
       0.54,
       4.63
      ],
-     "approved": "2026-11-28",
-     "spoken": "Free Form, ninety-three point three. K F R F [Los Angeles](/lˈɔs ˈænʤələs/).",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-11-28"
     },
     {
-     "id": "legal-3",
      "kind": "legal",
      "text": "This is KFRF Los Angeles, Free Form, ninety-three point three. Free to hear, free to share.",
+     "id": "legal-3",
+     "spoken": "This is K F R F [Los Angeles](/lˈɔs ˈænʤələs/), Free Form, ninety-three point three. Free to hear, free to share.",
      "file": "freeform/legal-3.mp3",
      "seconds": 7.47,
      "voice": [
       0.56,
       6.75
      ],
-     "approved": "2026-11-28",
-     "spoken": "This is K F R F [Los Angeles](/lˈɔs ˈænʤələs/), Free Form, ninety-three point three. Free to hear, free to share.",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-11-28"
     },
     {
-     "id": "sweeper-1",
      "kind": "sweeper",
      "text": "Independent music from netlabels, shared under Creative Commons. Free Form, ninety-three point three.",
+     "id": "sweeper-1",
+     "spoken": "Independent music from netlabels, shared under Creative Commons. Free Form, ninety-three point three.",
      "file": "freeform/sweeper-1.mp3",
      "seconds": 7.58,
      "voice": [
       0.55,
       6.87
      ],
-     "approved": "2026-11-28",
-     "spoken": "Independent music from netlabels, shared under Creative Commons. Free Form, ninety-three point three.",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-11-28"
     },
     {
-     "id": "sweeper-2",
      "kind": "sweeper",
      "text": "No playlist meetings. No label deals. Just the music. Free Form, ninety-three point three.",
+     "id": "sweeper-2",
+     "spoken": "No playlist meetings. No label deals. Just the music. Free Form, ninety-three point three.",
      "file": "freeform/sweeper-2.mp3",
      "seconds": 6.85,
      "voice": [
       0.57,
       6.15
      ],
-     "approved": "2026-11-28",
-     "spoken": "No playlist meetings. No label deals. Just the music. Free Form, ninety-three point three.",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-11-28"
     },
     {
-     "id": "sweeper-3",
      "kind": "sweeper",
      "text": "Music made to be passed around. Free Form, ninety-three point three.",
+     "id": "sweeper-3",
+     "spoken": "Music made to be passed around. Free Form, ninety-three point three.",
      "file": "freeform/sweeper-3.mp3",
      "seconds": 5.45,
      "voice": [
       0.57,
       4.72
      ],
-     "approved": "2026-11-28",
-     "spoken": "Music made to be passed around. Free Form, ninety-three point three.",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-11-28"
     },
     {
-     "id": "sweeper-4",
      "kind": "sweeper",
      "text": "From bedrooms, basements and back rooms all over the world. Free Form, ninety-three point three.",
+     "id": "sweeper-4",
+     "spoken": "From bedrooms, basements and back rooms all over the world. Free Form, ninety-three point three.",
      "file": "freeform/sweeper-4.mp3",
      "seconds": 7.12,
      "voice": [
       0.53,
       6.42
      ],
-     "approved": "2026-11-28",
-     "spoken": "From bedrooms, basements and back rooms all over the world. Free Form, ninety-three point three.",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-11-28"
     },
     {
-     "id": "sweeper-5",
      "kind": "sweeper",
      "text": "Turn it up. It's all yours. Free Form, ninety-three point three.",
+     "id": "sweeper-5",
+     "spoken": "Turn it up. It's all yours. Free Form, ninety-three point three.",
      "file": "freeform/sweeper-5.mp3",
      "seconds": 5.03,
      "voice": [
       0.53,
       4.3
      ],
-     "approved": "2026-11-28",
-     "spoken": "Turn it up. It's all yours. Free Form, ninety-three point three.",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-11-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "Merry Christmas from Free Form, ninety-three point three.",
+     "id": "promo-christmas-greeting",
+     "spoken": "Merry Christmas from Free Form, ninety-three point three.",
+     "file": "freeform/promo-christmas-greeting.mp3",
+     "seconds": 4.33,
+     "voice": [
+      0.57,
+      3.58
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "Happy New Year from Free Form, ninety-three point three.",
+     "id": "promo-newyear-greeting",
+     "spoken": "Happy New Year from Free Form, ninety-three point three.",
+     "file": "freeform/promo-newyear-greeting.mp3",
+     "seconds": 4.28,
+     "voice": [
+      0.56,
+      3.53
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   },
@@ -6736,6 +7078,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "Merry Christmas from The Taper's Section, one-oh-one point nine.",
+     "id": "promo-christmas-greeting",
+     "spoken": "Merry Christmas from The Taper's Section, one-oh-one point nine.",
+     "file": "tapers/promo-christmas-greeting.mp3",
+     "seconds": 4.45,
+     "voice": [
+      0.41,
+      3.82
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "Happy New Year from The Taper's Section, one-oh-one point nine. Mics up for another year.",
+     "id": "promo-newyear-greeting",
+     "spoken": "Happy New Year from The Taper's Section, one-oh-one point nine. Mics up for another year.",
+     "file": "tapers/promo-newyear-greeting.mp3",
+     "seconds": 5.83,
+     "voice": [
+      0.4,
+      5.16
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   },
@@ -6973,6 +7353,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "Merry Christmas from Mission Control, twelve hundred, to all of you on the good Earth.",
+     "id": "promo-christmas-greeting",
+     "spoken": "Merry Christmas from Mission Control, twelve hundred, to all of you on the good Earth.",
+     "file": "mission/promo-christmas-greeting.mp3",
+     "seconds": 4.92,
+     "voice": [
+      0.42,
+      4.25
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "Happy New Year from Mission Control, twelve hundred. All systems go for another year.",
+     "id": "promo-newyear-greeting",
+     "spoken": "Happy New Year from Mission Control, twelve hundred. All systems go for another year.",
+     "file": "mission/promo-newyear-greeting.mp3",
+     "seconds": 5.5,
+     "voice": [
+      0.41,
+      4.8
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   },
@@ -7473,6 +7891,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "Merry Christmas from The Jukebox, eleven seventy.",
+     "id": "promo-christmas-greeting",
+     "spoken": "Merry Christmas from The Jukebox, eleven seventy.",
+     "file": "jukebox/promo-christmas-greeting.mp3",
+     "seconds": 3.77,
+     "voice": [
+      0.37,
+      2.96
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "Happy New Year from The Jukebox, eleven seventy. A new year of old records is on the way.",
+     "id": "promo-newyear-greeting",
+     "spoken": "Happy New Year from The Jukebox, eleven seventy. A new year of old records is on the way.",
+     "file": "jukebox/promo-newyear-greeting.mp3",
+     "seconds": 6.47,
+     "voice": [
+      0.37,
+      5.57
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   },
@@ -7498,12 +7954,12 @@
       0.39,
       3.42
      ],
-     "approved": "2026-12-02",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-02"
     },
     {
      "kind": "legal",
@@ -7516,12 +7972,12 @@
       0.43,
       4.7
      ],
-     "approved": "2026-12-02",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-02"
     },
     {
      "kind": "legal",
@@ -7534,12 +7990,12 @@
       0.42,
       5.52
      ],
-     "approved": "2026-12-02",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-02"
     },
     {
      "kind": "sweeper",
@@ -7552,12 +8008,12 @@
       0.4,
       3.48
      ],
-     "approved": "2026-12-02",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-02"
     },
     {
      "kind": "sweeper",
@@ -7570,12 +8026,12 @@
       0.39,
       3.66
      ],
-     "approved": "2026-12-02",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-02"
     },
     {
      "kind": "sweeper",
@@ -7588,12 +8044,12 @@
       0.4,
       4.18
      ],
-     "approved": "2026-12-02",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-02"
     },
     {
      "kind": "sweeper",
@@ -7606,12 +8062,12 @@
       0.4,
       3.45
      ],
-     "approved": "2026-12-02",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-02"
     },
     {
      "kind": "sweeper",
@@ -7624,12 +8080,12 @@
       0.42,
       5.27
      ],
-     "approved": "2026-12-02",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-02"
     },
     {
      "kind": "sweeper",
@@ -7642,12 +8098,50 @@
       0.41,
       4.46
      ],
-     "approved": "2026-12-02",
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
-     }
+     },
+     "approved": "2026-12-02"
+    },
+    {
+     "kind": "promo",
+     "promo": "christmas-greeting",
+     "text": "Merry Christmas from sixty-nine twenty-five, wherever you are.",
+     "id": "promo-christmas-greeting",
+     "spoken": "Merry Christmas from sixty-nine twenty-five, wherever you are.",
+     "file": "numbers/promo-christmas-greeting.mp3",
+     "seconds": 4.5,
+     "voice": [
+      0.41,
+      3.62
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "newyear-greeting",
+     "text": "Happy New Year from sixty-nine twenty-five. Still no license. Still here.",
+     "id": "promo-newyear-greeting",
+     "spoken": "Happy New Year from sixty-nine twenty-five. Still no license. Still here.",
+     "file": "numbers/promo-newyear-greeting.mp3",
+     "seconds": 5.58,
+     "voice": [
+      0.4,
+      4.7
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-09"
     }
    ]
   }

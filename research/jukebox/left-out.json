@@ -1,7 +1,7 @@
 {
- "note": "Sides the Jukebox build (catalog.py) leaves out, by reason, for the site's list of what doesn't air: caricature, the Library's \"ethnic characterizations\" genre; heard, held after Matt listened; title, a slur or a minstrel-show word in the title (held.json); troupe, minstrel troupes and blackface acts, by performer; the rest, files that are missing, silent, cut off at the Archive, too short or long, of a year outside 1900 to 1925, or a second take of a side that plays.",
+ "note": "Sides the Jukebox build (catalog.py) leaves out, by reason, for the site's list of what doesn't air: caricature, the Library's \"ethnic characterizations\" genre; heard, held after Matt listened; title, a slur or a minstrel-show word in the title (held.json); troupe, minstrel troupes and blackface acts, by performer; the rest, files that are missing, silent, cut off at the Archive, too short or long, of a year outside 1900 to 1925, or a second take of a side that plays; Easter, kept for Easter programming, if there is some, as the Gramophone's Easter records are (Matt's call, 9 Dec 2026); part alone, one part of a record in parts whose other parts the library doesn't have (Matt's call, 9 Dec 2026: none of a record plays without the rest).",
  "sides": 20122,
- "plays": 17690,
+ "plays": 17645,
  "left out": {
   "caricature": 804,
   "heard": 4,
@@ -12,6 +12,8 @@
   "length": 3,
   "cut off": 972,
   "year": 0,
-  "another take": 565
+  "another take": 565,
+  "Easter": 38,
+  "part alone": 7
  }
 }

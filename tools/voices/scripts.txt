@@ -10,7 +10,7 @@
 #            station's name and frequency; call letters are optional, and mostly left out because the
 #            names are long already.
 #   promo:   a line about the station's programs (the program blocks' and the holidays', approved 7 Dec
-#            2026). "promo NAME: text" for a line with no time in it; for one that names a time, "promo NAME
+#            2026), or its holiday greetings (christmas-greeting and newyear-greeting, approved 9 Dec 2026). "promo NAME: text" for a line with no time in it; for one that names a time, "promo NAME
 #            et: text" and then ct, mt and pt, the same line once for each mainland time zone, the Eastern one
 #            saying "Eastern": the page plays the one for the listener's clock, and the Eastern one to everyone
 #            outside the four zones. It gives the station's name and frequency, as a sweeper does.
@@ -49,10 +49,12 @@ promo tonight et: Tonight from seven to eleven Eastern: detective shows as they 
 promo tonight ct: Tonight from six to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
 promo tonight mt: Tonight from five to nine: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
 promo tonight pt: Today from four to eight: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
-promo dollar et: Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.
-promo dollar ct: Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.
-promo dollar mt: Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.
-promo dollar pt: Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.
+# Johnny Dollar's line shortened 9 Dec 2026 (Matt's call): its voice ran 9.1 to 9.5 s of a 10 s break, so a break a record
+# ran into had no room for it.
+promo dollar et: Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.
+promo dollar ct: Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.
+promo dollar mt: Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.
+promo dollar pt: Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.
 promo saturday et: Whodunit, six-forty. Saturday at one Eastern:
 promo saturday ct: Whodunit, six-forty. Saturday at noon:
 promo saturday mt: Whodunit, six-forty. Saturday morning at eleven:
@@ -95,6 +97,8 @@ name philo-vance: An hour of Philo Vance.
 name whitehall-1212: An hour of Whitehall one-two-one-two.
 name the-big-story: An hour of The Big Story.
 name crime-club: An hour of Crime Club.
+promo christmas-greeting: Merry Christmas from Whodunit, six-forty. Even private eyes take Christmas off.
+promo newyear-greeting: Happy New Year from Whodunit, six-forty. Another year, another case.
 
 == midnight af_nicole seven-sixty
 legal: WGHO New York. Midnight, seven-sixty.
@@ -137,6 +141,8 @@ name strange-wills: An hour of Strange Wills.
 name dark-fantasy: An hour of Dark Fantasy.
 name the-devil-and-mr-o: An hour of The Devil and Mister O.
 name the-sealed-book: An hour of The Sealed Book.
+promo christmas-greeting: Merry Christmas from Midnight, seven-sixty. Mind what's waiting under the tree.
+promo newyear-greeting: Happy New Year from Midnight, seven-sixty. Leave the old year behind, and don't look back.
 
 == rocket bm_daniel nine hundred
 city: Los Angeles
@@ -149,10 +155,12 @@ sweeper: Ray guns, robots, and the occasional little green man. Rocket, nine hun
 sweeper: Strap in. The future's a long way off, and we leave on the hour. Rocket, nine hundred.
 sweeper: Coming to you across the void, at the speed of radio. Rocket, nine hundred.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
-promo serials et: Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at four Eastern, and Jonathan Thomas and His Christmas on the Moon at five. Rocket, nine hundred.
-promo serials ct: Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at three, and Jonathan Thomas and His Christmas on the Moon at four. Rocket, nine hundred.
-promo serials mt: Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at two, and Jonathan Thomas and His Christmas on the Moon at three. Rocket, nine hundred.
-promo serials pt: Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at one, and Jonathan Thomas and His Christmas on the Moon at two. Rocket, nine hundred.
+# The serials line shortened 9 Dec 2026 (Matt's wording): its voice ran 8.6 to 9.2 s of a 10 s break, so a break a record
+# ran into had no room for it.
+promo serials et: Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at four Eastern. Rocket, nine hundred.
+promo serials ct: Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at three. Rocket, nine hundred.
+promo serials mt: Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at two. Rocket, nine hundred.
+promo serials pt: Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at one. Rocket, nine hundred.
 promo science et: Every evening at seven Eastern, an hour of science fact: Adventures in Research, Excursions in Science and more. Rocket, nine hundred.
 promo science ct: Every evening at six, an hour of science fact: Adventures in Research, Excursions in Science and more. Rocket, nine hundred.
 promo science mt: Every evening at five, an hour of science fact: Adventures in Research, Excursions in Science and more. Rocket, nine hundred.
@@ -179,6 +187,8 @@ name x-minus-one: Two hours of X Minus One.
 name space-patrol: Two hours of Space Patrol.
 name dimension-x: An hour of Dimension X.
 name exploring-tomorrow: An hour of Exploring Tomorrow.
+promo christmas-greeting: Merry Christmas to Earth and points beyond, from Rocket, nine hundred.
+promo newyear-greeting: Happy New Year from Rocket, nine hundred. Next stop, the future.
 
 == saddle am_michael ten-seventy
 city: Los Angeles
@@ -231,6 +241,8 @@ name lightning-jim: An hour of Lightning Jim.
 name fort-laramie: An hour of Fort Laramie.
 name the-six-shooter: An hour of The Six Shooter.
 name romance-of-the-ranchos: An hour of Romance of the Ranchos.
+promo christmas-greeting: Merry Christmas from Prairie, ten-seventy. Pull up a chair by the stove.
+promo newyear-greeting: Happy New Year from Prairie, ten-seventy. Here's to new trails.
 
 == laugh af_heart twelve-forty
 legal: WHAH New York. Laugh Line, twelve-forty.
@@ -275,6 +287,8 @@ name the-mel-blanc-show: An hour of The Mel Blanc Show.
 name the-harold-peary-show: An hour of The Harold Peary Show.
 name bright-star: An hour of Bright Star.
 name old-gold-comedy-theater: An hour of Old Gold Comedy Theater.
+promo christmas-greeting: Merry Christmas from Laugh Line, twelve-forty. Our jokes keep longer than the fruitcake.
+promo newyear-greeting: Happy New Year from Laugh Line, twelve-forty. New year, same old jokes.
 
 == gramophone bf_isabella thirteen-forty
 legal: WGPN New York. The Gramophone, thirteen-forty.
@@ -292,6 +306,8 @@ promo sacred et: Sunday mornings from eight to nine Eastern: hymns, spirituals a
 promo sacred ct: Sunday mornings from seven to eight: hymns, spirituals and sacred songs, on seventy-eights. The Gramophone, thirteen-forty.
 promo sacred mt: Sunday mornings from six to seven: hymns, spirituals and sacred songs, on seventy-eights. The Gramophone, thirteen-forty.
 promo sacred pt: Sunday mornings from five to six: hymns, spirituals and sacred songs, on seventy-eights. The Gramophone, thirteen-forty.
+promo christmas-greeting: A merry Christmas from The Gramophone, thirteen-forty.
+promo newyear-greeting: A happy New Year from The Gramophone, thirteen-forty.
 
 == storytime bf_emma fifteen hundred
 legal: WPGE New York. Story Hour, fifteen hundred.
@@ -385,6 +401,8 @@ name august-derleth: August Derleth.
 name andrew-lang: Andrew Lang.
 name lafcadio-hearn: Lafcadio Hearn.
 name kate-chopin: Kate Chopin.
+promo christmas-greeting: Merry Christmas from Story Hour, fifteen hundred. Settle in, there's a story coming.
+promo newyear-greeting: Happy New Year from Story Hour, fifteen hundred, where the new year turns a page.
 
 == nocturne bm_george eighty-nine point five
 legal: WNOT New York. Nocturne, eighty-nine point five.
@@ -397,6 +415,8 @@ sweeper: Bach before breakfast, Chopin after dark. Nocturne, eighty-nine point f
 sweeper: Take your time. The music certainly will. Nocturne, eighty-nine point five.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 promo season: Bach's chorales for Advent and Christmas, and his Magnificat, through the holidays. Nocturne, eighty-nine point five.
+promo christmas-greeting: Merry Christmas from Nocturne, eighty-nine point five.
+promo newyear-greeting: Happy New Year from Nocturne, eighty-nine point five.
 
 == freeform af_bella ninety-three point three
 city: Los Angeles
@@ -408,6 +428,8 @@ sweeper: No playlist meetings. No label deals. Just the music. Free Form, ninety
 sweeper: Music made to be passed around. Free Form, ninety-three point three.
 sweeper: From bedrooms, basements and back rooms all over the world. Free Form, ninety-three point three.
 sweeper: Turn it up. It's all yours. Free Form, ninety-three point three.
+promo christmas-greeting: Merry Christmas from Free Form, ninety-three point three.
+promo newyear-greeting: Happy New Year from Free Form, ninety-three point three.
 
 == tapers bf_lily one-oh-one point nine
 city: Los Angeles
@@ -428,6 +450,8 @@ promo newyear et: New Year's Day at eight Eastern, one more New Year's concert. 
 promo newyear ct: New Year's Day at seven, one more New Year's concert. The Taper's Section, one-oh-one point nine.
 promo newyear mt: New Year's Day at six, one more New Year's concert. The Taper's Section, one-oh-one point nine.
 promo newyear pt: New Year's Day at five, one more New Year's concert. The Taper's Section, one-oh-one point nine.
+promo christmas-greeting: Merry Christmas from The Taper's Section, one-oh-one point nine.
+promo newyear-greeting: Happy New Year from The Taper's Section, one-oh-one point nine. Mics up for another year.
 
 == mission am_eric twelve hundred
 city: Houston
@@ -445,6 +469,8 @@ promo apollo et: Christmas Eve from seven-eleven Eastern: Apollo Eight in lunar 
 promo apollo ct: Christmas Eve from six-eleven: Apollo Eight in lunar orbit, as it happened, through its broadcast from the Moon. Mission Control, twelve hundred.
 promo apollo mt: Christmas Eve from five-eleven: Apollo Eight in lunar orbit, as it happened, through its broadcast from the Moon. Mission Control, twelve hundred.
 promo apollo pt: Christmas Eve from four-eleven: Apollo Eight in lunar orbit, as it happened, through its broadcast from the Moon. Mission Control, twelve hundred.
+promo christmas-greeting: Merry Christmas from Mission Control, twelve hundred, to all of you on the good Earth.
+promo newyear-greeting: Happy New Year from Mission Control, twelve hundred. All systems go for another year.
 
 == jukebox af_aoede eleven seventy
 city: Camden
@@ -478,6 +504,8 @@ year 1923: This week on the Jukebox, eleven seventy: nineteen twenty-three.
 year 1924-25: This week on the Jukebox, eleven seventy: nineteen twenty-four and nineteen twenty-five.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 promo season: Christmas Eve and Christmas Day, the Jukebox plays its Christmas records. The Jukebox, eleven seventy.
+promo christmas-greeting: Merry Christmas from The Jukebox, eleven seventy.
+promo newyear-greeting: Happy New Year from The Jukebox, eleven seventy. A new year of old records is on the way.
 
 == numbers bf_isabella sixty-nine twenty-five
 # Cast and approved 2 Dec: bf_isabella, all the audition's lines as written. A pirate named for its frequency: no
@@ -492,3 +520,5 @@ sweeper: Somewhere between the static and the signal: sixty-nine twenty-five.
 sweeper: If you can hear this, you're tuned to sixty-nine twenty-five.
 sweeper: Reception reports welcome. Return address unknown. Sixty-nine twenty-five.
 sweeper: Pirates, spies, and whatever else is out there. Sixty-nine twenty-five.
+promo christmas-greeting: Merry Christmas from sixty-nine twenty-five, wherever you are.
+promo newyear-greeting: Happy New Year from sixty-nine twenty-five. Still no license. Still here.

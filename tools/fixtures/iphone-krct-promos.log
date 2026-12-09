@@ -1,0 +1,383 @@
+Needle & Dial f7a936b 2026-12-09 03:46Z
+Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+11:21:12.554 [bg] page hidden
+11:21:16.417 page visible
+11:21:18.782 [bg] the schedule: the week of 2026-12-07, the week of 2026-12-14, in 3 ms
+11:21:18.789 [bg] the stations' records: 22 of 22 files in, in 7 ms
+11:21:19.014 [bg] page loaded · build f7a936b 2026-12-09 03:46Z · Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+11:21:19.014 [bg] clock: 6.9088104282407405 days on, for testing: the radio plays that day's schedule
+11:21:19.014 [bg] schedule: this week has a 2 s load gap before each recording, 12 s station breaks
+11:21:19.031 [bg] clock: device ahead of the server by 0.4 s (round trip 185 ms)
+11:21:19.037 [bg] the Jukebox's records for the week of 2026-12-14: 921, 1904–05
+11:21:19.037 [bg] WJBX is on the dial
+11:21:19.089 [bg] the Jukebox's records for the week of 2026-12-07: 796, 1900–03
+11:21:20.164 page visible
+11:21:25.189 audio direct, with keep-alive
+11:21:25.247 → silence (power on)
+11:21:25.257 power on
+11:21:25.285 audio engine running
+11:21:25.422 playing silence
+11:21:25.657 tuned to KRCT 900 AM
+11:21:25.659 → KRCT prog “The Kaleidoscope” at 595 of 1772 s, aiming 2.6 s ahead, -5.4 dB
+11:21:25.735 buffering
+11:21:28.041 playing media after 2.4 s, 0.2 s ahead of the schedule
+11:21:34.137 [bg] page hidden
+11:21:48.834 [bg] still here: media at 618.3 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 59/48
+11:22:19.121 [bg] still here: media at 648.5 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 89/146
+11:22:49.127 [bg] still here: media at 678.6 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 119/253
+11:23:19.352 [bg] still here: media at 708.8 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 149/344
+11:23:49.376 [bg] still here: media at 738.8 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 179/450
+11:24:19.601 [bg] still here: media at 769.0 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 209/551
+11:24:49.789 [bg] still here: media at 799.2 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 239/660
+11:25:19.832 [bg] still here: media at 829.3 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 270/768
+11:25:50.166 [bg] still here: media at 859.6 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 300/873
+11:26:20.270 [bg] still here: media at 889.7 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 330/966
+11:26:50.417 [bg] still here: media at 919.8 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 360/1071
+11:27:20.566 [bg] still here: media at 950.0 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 390/1175
+11:27:50.681 [bg] still here: media at 980.1 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 420/1284
+11:28:20.827 [bg] still here: media at 1010.2 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 450/1398
+11:28:50.836 [bg] still here: media at 1040.3 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 481/1504
+11:29:21.047 [bg] still here: media at 1070.5 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 511/1615
+11:29:51.288 [bg] still here: media at 1100.7 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 541/1723
+11:30:21.410 [bg] still here: media at 1130.8 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 571/1832
+11:30:51.521 [bg] still here: media at 1160.9 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 601/1939
+11:31:21.635 [bg] still here: media at 1191.1 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 631/2047
+11:31:51.776 [bg] still here: media at 1221.2 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 661/2150
+11:32:21.834 [bg] still here: media at 1251.3 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 692/2250
+11:32:52.095 [bg] still here: media at 1281.5 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 722/2360
+11:33:22.234 [bg] still here: media at 1311.7 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 752/2452
+11:33:52.371 [bg] still here: media at 1341.8 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 782/2550
+11:34:22.550 [bg] still here: media at 1372.0 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 812/2649
+11:34:52.602 [bg] still here: media at 1402.0 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 842/2749
+11:35:22.745 [bg] still here: media at 1432.2 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 872/2850
+11:35:52.843 [bg] still here: media at 1462.3 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 903/2947
+11:36:23.071 [bg] still here: media at 1492.5 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 933/3051
+11:36:53.213 [bg] still here: media at 1522.6 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 963/3144
+11:37:23.362 [bg] still here: media at 1552.8 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 993/3245
+11:37:53.540 [bg] still here: media at 1583.0 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 1023/3342
+11:38:23.629 [bg] still here: media at 1613.1 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 1053/3443
+11:38:53.739 [bg] still here: media at 1643.2 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 1083/3535
+11:39:23.834 [bg] still here: media at 1673.3 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 1114/3641
+11:39:54.042 [bg] still here: media at 1703.5 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 1144/3746
+11:40:24.186 [bg] still here: media at 1733.6 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 1174/3852
+11:40:54.330 [bg] still here: media at 1763.8 s, 0.2 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 1204/3965
+11:41:02.600 [bg] file ended in the gap before the next item
+11:41:02.600 [bg] → silence
+11:41:02.693 [bg] playing silence
+11:41:02.834 [bg] → KRCT interval at 0 of 16 s
+11:41:03.062 [bg] playing interval
+11:41:18.838 [bg] → KRCT imaging at 0 of 10 s: promo-science-et
+11:41:18.966 [bg] playing imaging
+11:41:24.566 [bg] still here: imaging at 5.6 s, playing, ready 4, keep-alive on, engine running, ticks 1234/4065
+11:41:28.846 [bg] → KRCT prog “Slats Looking for Dantro” at 0 of 705 s, +1 dB
+11:41:28.906 [bg] buffering
+11:41:31.912 [bg] playing media from 0.0 s (start point 0.0 s), 1.1 s behind the schedule
+11:41:54.753 [bg] still here: media at 22.8 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1264/4169
+11:42:24.833 [bg] still here: media at 52.9 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1295/4280
+11:42:54.834 [bg] still here: media at 82.9 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1325/4384
+11:43:25.140 [bg] still here: media at 113.2 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1355/4499
+11:43:55.166 [bg] still here: media at 143.2 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1385/4604
+11:44:25.312 [bg] still here: media at 173.4 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1415/4719
+11:44:55.499 [bg] still here: media at 203.5 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1445/4822
+11:45:25.534 [bg] still here: media at 233.6 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1475/4934
+11:45:55.773 [bg] still here: media at 263.8 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1505/5041
+11:46:25.834 [bg] still here: media at 293.9 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1536/5154
+11:46:55.835 [bg] still here: media at 323.9 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1566/5259
+11:47:26.043 [bg] still here: media at 354.1 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1596/5369
+11:47:56.277 [bg] still here: media at 384.3 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1626/5471
+11:48:26.502 [bg] still here: media at 414.6 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1656/5573
+11:48:56.584 [bg] still here: media at 444.6 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1686/5677
+11:49:26.617 [bg] still here: media at 474.7 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1716/5775
+11:49:56.717 [bg] still here: media at 504.8 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1746/5868
+11:50:26.834 [bg] still here: media at 534.9 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1777/5975
+11:50:57.101 [bg] still here: media at 565.2 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1807/6070
+11:51:27.345 [bg] still here: media at 595.4 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1837/6180
+11:51:57.540 [bg] still here: media at 625.6 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1867/6278
+11:52:27.572 [bg] still here: media at 655.6 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1897/6384
+11:52:57.599 [bg] still here: media at 685.7 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1927/6488
+11:53:15.828 [bg] letting it finish: 0.5 s to go, past its slot
+11:53:16.330 [bg] → KRCT ad “Autolite” at 0 of 64 s, from 0.1 s, -5.4 dB
+11:53:16.387 [bg] buffering
+11:53:18.382 [bg] playing media from 0.1 s (start point 0.1 s), 0.6 s behind the schedule
+11:53:27.667 [bg] still here: media at 9.3 s, 0.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1957/6580
+11:53:57.805 [bg] still here: media at 39.5 s, 0.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 1987/6682
+11:54:21.827 [bg] letting it finish: 0.3 s to go, past its slot
+11:54:22.078 [bg] → KRCT ad “Ingram Gasoline” at 0 of 61 s, -4.1 dB
+11:54:22.135 [bg] buffering
+11:54:24.121 [bg] playing media from 0.0 s (start point 0.0 s), 0.3 s behind the schedule
+11:54:27.833 [bg] still here: media at 3.7 s, 0.4 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2018/6783
+11:54:58.024 [bg] still here: media at 33.9 s, 0.4 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2048/6883
+11:55:24.835 [bg] letting it finish: 0.2 s to go, past its slot
+11:55:25.110 [bg] → KRCT ad “Du Pont Chemistry” at 0 of 52 s, -4.4 dB
+11:55:25.160 [bg] buffering
+11:55:27.099 [bg] playing media from 0.0 s (start point 0.0 s), 0.3 s behind the schedule
+11:55:28.068 [bg] still here: media at 0.9 s, 0.4 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2078/6992
+11:55:58.310 [bg] still here: media at 31.2 s, 0.4 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2108/7089
+11:56:18.499 [bg] file ended in the gap before the next item
+11:56:18.500 [bg] → silence
+11:56:18.586 [bg] playing silence
+11:56:18.835 [bg] → KRCT imaging at 0 of 10 s: sweeper-4 and the chime
+11:56:18.952 [bg] playing imaging
+11:56:28.471 [bg] still here: imaging at 9.5 s, playing, ready 4, keep-alive on, engine running, ticks 2138/7191
+11:56:28.835 [bg] → KRCT prog “Days Before Overthrow” at 0 of 715 s
+11:56:28.890 [bg] buffering
+11:56:32.057 [bg] network stalled
+11:56:32.316 [bg] playing media from 0.0 s (start point 0.0 s), 1.5 s behind the schedule
+11:56:58.673 [bg] still here: media at 26.3 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2168/7298
+11:57:28.790 [bg] still here: media at 56.4 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2198/7405
+11:57:58.814 [bg] still here: media at 86.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2228/7517
+11:58:28.832 [bg] still here: media at 116.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2259/7627
+11:58:59.038 [bg] still here: media at 146.7 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2289/7731
+11:59:29.092 [bg] still here: media at 176.7 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2319/7845
+11:59:59.175 [bg] still here: media at 206.8 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2349/7950
+12:00:29.364 [bg] still here: media at 237.0 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2379/8065
+12:00:59.456 [bg] still here: media at 267.1 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2409/8155
+12:01:29.601 [bg] still here: media at 297.2 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2439/8265
+12:01:59.767 [bg] still here: media at 327.4 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2469/8363
+12:02:29.827 [bg] still here: media at 357.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2499/8471
+12:02:59.832 [bg] still here: media at 387.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2530/8576
+12:03:30.192 [bg] still here: media at 417.8 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2560/8673
+12:04:00.306 [bg] still here: media at 448.0 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2590/8777
+12:04:30.441 [bg] still here: media at 478.1 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2620/8881
+12:05:00.557 [bg] still here: media at 508.2 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2650/8986
+12:05:30.570 [bg] still here: media at 538.2 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2680/9092
+12:06:00.784 [bg] still here: media at 568.4 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2710/9200
+12:06:30.833 [bg] still here: media at 598.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2741/9305
+12:07:01.094 [bg] still here: media at 628.7 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2771/9416
+12:07:31.129 [bg] still here: media at 658.8 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2801/9515
+12:08:01.281 [bg] still here: media at 688.9 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2831/9624
+12:08:25.834 [bg] letting it finish: 1.0 s to go, past its slot
+12:08:26.833 [bg] → KRCT ad “Swan Soap” at 0 of 24 s, -4.5 dB
+12:08:26.887 [bg] buffering
+12:08:28.574 [bg] playing media from 0.0 s (start point 0.0 s), 0.8 s behind the schedule
+12:08:31.340 [bg] still here: media at 2.7 s, 0.8 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2861/9719
+12:08:51.768 [bg] file ended in the gap before the next item
+12:08:51.769 [bg] → silence
+12:08:51.799 [bg] → KRCT ad “Kraft Parfait” at 0 of 33 s, -4.4 dB
+12:08:51.821 [bg] buffering
+12:08:53.699 [bg] playing media from 0.0 s (start point 0.0 s), 0.1 s ahead of the schedule
+12:09:01.476 [bg] still here: media at 7.7 s, 0.0 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 2891/9810
+12:09:26.685 [bg] file ended in the gap before the next item
+12:09:26.685 [bg] → silence
+12:09:26.839 [bg] → KRCT ad “Lipton” at 0 of 41 s, from 0.1 s, -4.4 dB
+12:09:26.845 [bg] buffering
+12:09:28.927 [bg] playing media from 0.1 s (start point 0.1 s), 0.1 s behind the schedule
+12:09:31.685 [bg] still here: media at 2.8 s, 0.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2921/9917
+12:10:01.801 [bg] still here: media at 32.9 s, 0.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2951/10017
+12:10:09.342 [bg] file ended in the gap before the next item
+12:10:09.342 [bg] → silence
+12:10:09.437 [bg] playing silence
+12:10:09.835 [bg] → KRCT ad “Jello Magic” at 0 of 40 s, from 0.1 s, -4.6 dB
+12:10:09.887 [bg] buffering
+12:10:11.838 [bg] playing media from 0.1 s (start point 0.1 s), 0.1 s behind the schedule
+12:10:31.832 [bg] still here: media at 20.1 s, 0.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 2982/10113
+12:10:51.816 [bg] → KRCT ad “Post Bran Flakes” at 0 of 25 s, -4.5 dB
+12:10:51.872 [bg] buffering
+12:10:53.412 [bg] playing media from 0.0 s (start point 0.0 s), 0.4 s ahead of the schedule
+12:11:02.190 [bg] still here: media at 8.7 s, 0.3 s ahead of the schedule, playing, ready 4, keep-alive on, engine running, ticks 3012/10228
+12:11:17.281 [bg] file ended in the gap before the next item
+12:11:17.282 [bg] → silence
+12:11:17.395 [bg] playing silence
+12:11:18.834 [bg] → KRCT id at 0 of 10 s: jingle-2
+12:11:18.959 [bg] playing id
+12:11:28.834 [bg] → KRCT prog “Something for Nothing” at 0 of 1315 s
+12:11:28.918 [bg] buffering
+12:11:32.078 [bg] network stalled
+12:11:32.319 [bg] playing media from 0.0 s (start point 0.0 s), 1.5 s behind the schedule
+12:11:32.339 [bg] still here: media at 0.0 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3042/10332
+12:12:02.556 [bg] still here: media at 30.2 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3072/10440
+12:12:32.788 [bg] still here: media at 60.4 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3102/10552
+12:13:02.832 [bg] still here: media at 90.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3133/10656
+12:13:33.055 [bg] still here: media at 120.7 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3163/10768
+12:14:03.174 [bg] still here: media at 150.8 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3193/10876
+12:14:33.243 [bg] still here: media at 180.9 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3223/10984
+12:15:03.343 [bg] still here: media at 211.0 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3253/11091
+12:15:33.524 [bg] still here: media at 241.2 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3283/11189
+12:16:03.564 [bg] still here: media at 271.2 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3313/11297
+12:16:33.639 [bg] still here: media at 301.3 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3343/11407
+12:17:03.684 [bg] still here: media at 331.3 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3373/11503
+12:17:33.740 [bg] still here: media at 361.4 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3403/11604
+12:18:03.830 [bg] still here: media at 391.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3434/11701
+12:18:34.063 [bg] still here: media at 421.7 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3464/11806
+12:19:04.128 [bg] still here: media at 451.8 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3494/11899
+12:19:34.321 [bg] still here: media at 482.0 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3524/12010
+12:20:04.561 [bg] still here: media at 512.2 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3554/12117
+12:20:34.685 [bg] still here: media at 542.3 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3584/12215
+12:21:04.799 [bg] still here: media at 572.4 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3614/12320
+12:21:34.829 [bg] still here: media at 602.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3645/12430
+12:22:04.829 [bg] still here: media at 632.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3675/12542
+12:22:35.052 [bg] still here: media at 662.7 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3705/12647
+12:23:05.290 [bg] still here: media at 692.9 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3735/12761
+12:23:35.537 [bg] still here: media at 723.2 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3765/12872
+12:24:05.669 [bg] still here: media at 753.3 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3795/12978
+12:24:35.815 [bg] still here: media at 783.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3825/13091
+12:25:05.829 [bg] still here: media at 813.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3856/13198
+12:25:36.052 [bg] still here: media at 843.7 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3886/13309
+12:26:06.235 [bg] still here: media at 873.9 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3916/13413
+12:26:36.289 [bg] still here: media at 903.9 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3946/13523
+12:27:06.441 [bg] still here: media at 934.1 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 3976/13628
+12:27:36.620 [bg] still here: media at 964.3 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4006/13742
+12:28:06.765 [bg] still here: media at 994.4 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4036/13851
+12:28:36.829 [bg] still here: media at 1024.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4067/13961
+12:29:07.045 [bg] still here: media at 1054.7 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4097/14069
+12:29:37.280 [bg] still here: media at 1084.9 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4127/14179
+12:30:07.507 [bg] still here: media at 1115.2 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4157/14291
+12:30:37.648 [bg] still here: media at 1145.3 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4187/14393
+12:31:07.827 [bg] still here: media at 1175.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4218/14498
+12:31:37.827 [bg] still here: media at 1205.5 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4248/14590
+12:32:08.093 [bg] still here: media at 1235.7 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4278/14698
+12:32:38.233 [bg] still here: media at 1265.9 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4308/14791
+12:33:08.390 [bg] still here: media at 1296.0 s, 1.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4338/14897
+12:33:25.828 [bg] letting it finish: 1.1 s to go, past its slot
+12:33:26.968 [bg] file ended in the gap before the next item
+12:33:26.968 [bg] → silence
+12:33:27.059 [bg] playing silence
+12:33:27.241 [bg] → KRCT ad “Wildroot” at 0 of 50 s, -4.7 dB
+12:33:27.288 [bg] buffering
+12:33:28.900 [bg] playing media from 0.0 s (start point 0.0 s), 1.1 s behind the schedule
+12:33:38.434 [bg] still here: media at 9.5 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4368/14987
+12:34:08.556 [bg] still here: media at 39.6 s, 1.2 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4398/15090
+12:34:17.818 [bg] letting it finish: 0.7 s to go, past its slot
+12:34:18.572 [bg] → KRCT ad “Haleys MO” at 0 of 57 s, from 0.2 s, -4.5 dB
+12:34:18.625 [bg] buffering
+12:34:20.386 [bg] playing media from 0.2 s (start point 0.2 s), 0.6 s behind the schedule
+12:34:38.690 [bg] still here: media at 18.5 s, 0.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4428/15194
+12:35:08.826 [bg] still here: media at 48.6 s, 0.6 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4459/15307
+12:35:16.793 [bg] → KRCT music “Auld Lang Syne” at 0 of 179 s, from 0.6 s, +1.7 dB
+12:35:16.851 [bg] buffering
+12:35:19.391 [bg] playing media from 0.6 s (start point 0.6 s), 0.6 s behind the schedule
+12:35:39.065 [bg] still here: media at 19.8 s, 1.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4489/15415
+12:36:09.074 [bg] still here: media at 49.8 s, 1.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4519/15525
+12:36:39.100 [bg] still here: media at 79.8 s, 1.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4549/15615
+12:37:09.113 [bg] still here: media at 109.8 s, 1.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4579/15721
+12:37:39.228 [bg] still here: media at 139.9 s, 1.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4609/15811
+12:38:09.352 [bg] still here: media at 170.0 s, 1.1 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4639/15919
+12:38:17.826 [bg] letting it finish: 0.4 s to go, past its slot
+12:38:18.321 [bg] → KRCT music “A la Luna (To the Moon)” at 0 of 179 s, from 0.3 s
+12:38:18.367 [bg] buffering
+12:38:20.517 [bg] playing media from 0.3 s (start point 0.3 s), 0.7 s behind the schedule
+12:38:39.589 [bg] still here: media at 18.8 s, 1.3 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4669/16024
+12:39:09.825 [bg] still here: media at 49.0 s, 1.3 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4700/16118
+12:39:40.057 [bg] still here: media at 79.3 s, 1.3 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4730/16230
+12:40:10.224 [bg] still here: media at 109.4 s, 1.3 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4760/16332
+12:40:40.232 [bg] still here: media at 139.4 s, 1.3 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4790/16443
+12:41:10.367 [bg] still here: media at 169.6 s, 1.3 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4820/16536
+12:41:18.826 [bg] letting it finish: 0.7 s to go, past its slot
+12:41:19.482 [bg] → KRCT imaging at 1 of 10 s: sweeper-5, straight from its file
+12:41:20.683 [bg] playing imaging
+12:41:25.985 [bg] → silence to the end of the break
+12:41:26.078 [bg] playing silence
+12:41:28.837 [bg] → KRCT prog “Space Baby” at 0 of 1202 s, from 3.0 s, -4 dB
+12:41:28.890 [bg] buffering
+12:41:32.050 [bg] network stalled
+12:41:32.198 [bg] playing media from 3.0 s (start point 3.0 s), 1.4 s behind the schedule
+12:41:40.379 [bg] still here: media at 10.9 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4850/16627
+12:42:10.583 [bg] still here: media at 41.1 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4880/16734
+12:42:40.724 [bg] still here: media at 71.2 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4910/16825
+12:43:10.825 [bg] still here: media at 101.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4941/16931
+12:43:41.208 [bg] still here: media at 131.7 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 4971/17022
+12:44:11.391 [bg] still here: media at 161.9 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5001/17131
+12:44:41.531 [bg] still here: media at 192.0 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5031/17228
+12:45:11.585 [bg] still here: media at 222.1 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5061/17331
+12:45:41.820 [bg] still here: media at 252.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5091/17440
+12:46:11.824 [bg] still here: media at 282.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5122/17533
+12:46:42.084 [bg] still here: media at 312.6 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5152/17644
+12:47:12.194 [bg] still here: media at 342.7 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5182/17739
+12:47:42.342 [bg] still here: media at 372.9 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5212/17850
+12:48:12.575 [bg] still here: media at 403.1 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5242/17949
+12:48:42.810 [bg] still here: media at 433.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5272/18059
+12:49:12.832 [bg] still here: media at 463.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5303/18158
+12:49:43.141 [bg] still here: media at 493.7 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5333/18272
+12:50:13.271 [bg] still here: media at 523.8 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5363/18381
+12:50:43.401 [bg] still here: media at 553.9 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5393/18491
+12:51:13.549 [bg] still here: media at 584.1 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5423/18602
+12:51:43.741 [bg] still here: media at 614.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5453/18707
+12:52:13.781 [bg] still here: media at 644.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5483/18818
+12:52:43.823 [bg] still here: media at 674.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5514/18928
+12:53:14.166 [bg] still here: media at 704.7 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5544/19034
+12:53:44.352 [bg] still here: media at 734.9 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5574/19145
+12:54:14.398 [bg] still here: media at 764.9 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5604/19251
+12:54:44.547 [bg] still here: media at 795.1 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5634/19361
+12:55:14.756 [bg] still here: media at 825.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5664/19465
+12:55:44.776 [bg] still here: media at 855.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5694/19576
+12:56:14.812 [bg] still here: media at 885.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5724/19688
+12:56:44.820 [bg] still here: media at 915.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5755/19787
+12:57:15.107 [bg] still here: media at 945.6 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5785/19896
+12:57:45.231 [bg] still here: media at 975.7 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5815/19990
+12:58:15.351 [bg] still here: media at 1005.9 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5845/20100
+12:58:45.592 [bg] still here: media at 1036.1 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5875/20191
+12:59:15.820 [bg] still here: media at 1066.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5906/20298
+12:59:45.821 [bg] still here: media at 1096.3 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5936/20393
+13:00:16.055 [bg] still here: media at 1126.6 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5966/20500
+13:00:46.178 [bg] still here: media at 1156.7 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 5996/20595
+13:01:16.306 [bg] still here: media at 1186.8 s, 1.7 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6026/20701
+13:01:32.822 [bg] letting it finish: 1.7 s to go, past its slot
+13:01:34.653 [bg] → KRCT ad “Dutch Cleanser” at 0 of 71 s, -4.5 dB
+13:01:34.706 [bg] buffering
+13:01:36.857 [bg] playing media from 0.0 s (start point 0.0 s), 2.1 s behind the schedule
+13:01:46.355 [bg] still here: media at 9.2 s, 2.4 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6056/20794
+13:02:16.536 [bg] still here: media at 39.4 s, 2.4 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6086/20894
+13:02:45.821 [bg] letting it finish: 2.2 s to go, past its slot
+13:02:46.583 [bg] still here: media at 69.5 s, 2.4 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6116/20992
+13:02:48.089 [bg] → KRCT ad “NBC8convention” at 0 of 45 s, from 0.3 s, -3.1 dB
+13:02:48.148 [bg] buffering
+13:02:49.657 [bg] playing media from 0.3 s (start point 0.3 s), 1.9 s behind the schedule
+13:03:16.784 [bg] still here: media at 27.4 s, 1.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6146/21086
+13:03:32.820 [bg] letting it finish: 1.5 s to go, past its slot
+13:03:34.315 [bg] → KRCT music “Blue Danube Waltz” at 0 of 287 s, from 0.7 s
+13:03:34.371 [bg] buffering
+13:03:37.534 [bg] network stalled
+13:03:37.684 [bg] playing media from 0.7 s (start point 0.7 s), 2.9 s behind the schedule
+13:03:46.818 [bg] still here: media at 9.8 s, 2.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6177/21185
+13:04:17.133 [bg] still here: media at 40.1 s, 2.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6207/21294
+13:04:47.182 [bg] still here: media at 70.2 s, 2.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6237/21389
+13:05:17.316 [bg] still here: media at 100.3 s, 2.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6267/21503
+13:05:47.498 [bg] still here: media at 130.5 s, 2.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6297/21606
+13:06:17.530 [bg] still here: media at 160.5 s, 2.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6327/21717
+13:06:47.773 [bg] still here: media at 190.8 s, 2.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6357/21827
+13:07:17.817 [bg] still here: media at 220.8 s, 2.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6388/21933
+13:07:47.820 [bg] still here: media at 250.8 s, 2.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6418/22049
+13:08:18.141 [bg] still here: media at 281.1 s, 2.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6448/22155
+13:08:21.818 [bg] letting it finish: 2.9 s to go, past its slot
+13:08:24.666 [bg] → KRCT music “Where's My Sweetie Hiding? (Donde ha ido me dulcita)” at 1 of 175 s, from 0.3 s
+13:08:24.724 [bg] buffering
+13:08:26.945 [bg] playing media from 0.3 s (start point 0.3 s), 3.2 s behind the schedule
+13:08:48.274 [bg] still here: media at 21.3 s, 3.5 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6478/22259
+13:09:18.289 [bg] still here: media at 51.3 s, 3.5 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6508/22371
+13:09:48.530 [bg] still here: media at 81.6 s, 3.5 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6538/22482
+13:10:18.655 [bg] still here: media at 111.7 s, 3.5 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6568/22590
+13:10:48.768 [bg] still here: media at 141.8 s, 3.5 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6598/22700
+13:11:18.818 [bg] still here: media at 171.9 s, 3.5 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6629/22809
+13:11:18.819 [bg] letting it finish: 3.2 s to go, past its slot
+13:11:22.168 [bg] → KRCT id at 3 of 10 s: jingle-1, straight from its file
+13:11:23.395 [bg] playing id
+13:11:28.782 [bg] → KRCT prog “A Planet in Peril” at 0 of 1468 s, -5.8 dB
+13:11:28.844 [bg] buffering
+13:11:31.688 [bg] playing media from 0.0 s (start point 0.0 s), 0.9 s behind the schedule
+13:11:49.005 [bg] still here: media at 17.3 s, 1.0 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6659/22915
+13:12:19.028 [bg] still here: media at 47.3 s, 1.0 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6689/23027
+13:12:49.262 [bg] still here: media at 77.5 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6719/23135
+13:13:19.461 [bg] still here: media at 107.7 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6749/23239
+13:13:49.596 [bg] still here: media at 137.9 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6779/23350
+13:14:19.698 [bg] still here: media at 168.0 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6809/23457
+13:14:49.816 [bg] still here: media at 198.1 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6840/23567
+13:15:20.020 [bg] still here: media at 228.3 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6870/23669
+13:15:50.077 [bg] still here: media at 258.3 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6900/23773
+13:16:20.265 [bg] still here: media at 288.5 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6930/23870
+13:16:50.293 [bg] still here: media at 318.6 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6960/23978
+13:17:20.529 [bg] still here: media at 348.8 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 6990/24088
+13:17:50.677 [bg] still here: media at 378.9 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 7020/24195
+13:18:20.815 [bg] still here: media at 409.1 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 7051/24301
+13:18:51.115 [bg] still here: media at 439.4 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 7081/24394
+13:19:21.348 [bg] still here: media at 469.6 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 7111/24502
+13:19:51.589 [bg] still here: media at 499.9 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 7141/24593
+13:20:21.813 [bg] still here: media at 530.1 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 7172/24699
+13:20:52.228 [bg] still here: media at 560.5 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 7202/24790
+13:21:19.650 [bg] a newer build is out (0719a92 2026-12-09 06:01Z): it loads when the radio is turned off
+13:21:22.349 [bg] still here: media at 590.6 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 7232/24897
+13:21:52.449 [bg] still here: media at 620.7 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 7262/24987
+13:22:22.598 [bg] still here: media at 650.9 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 7292/25095
+13:22:52.771 [bg] still here: media at 681.0 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 7322/25193
+13:23:22.811 [bg] still here: media at 711.1 s, 0.9 s behind the schedule, playing, ready 4, keep-alive on, engine running, ticks 7353/25297
+13:23:28.270 page visible
+13:23:28.830 clock: device ahead of the server by 0.1 s (round trip 555 ms)

@@ -197,6 +197,9 @@ header.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bott
 .paper{background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:14px 18px 18px;font-family:var(--serif);box-shadow:inset 0 0 0 1px var(--paper-rule)}
 .rl-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-bottom:3px double var(--paper-ink);padding-bottom:10px;margin-bottom:10px}
 .rl-days{display:flex;flex-wrap:wrap;gap:6px}
+.sleepset{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.sleepset button{font:inherit;font-size:15px;line-height:1.1;min-height:44px;padding:4px 14px;border:1px solid var(--kraft-ink);border-radius:6px;background:transparent;color:var(--kraft-ink);cursor:pointer}
+.sleepset button[aria-pressed="true"]{background:var(--kraft-ink);color:var(--kraft)}
 .rl-days button{font:inherit;font-size:15px;line-height:1.1;min-height:44px;padding:4px 10px;border:1px solid var(--paper-line);border-radius:6px;background:transparent;color:var(--paper-ink);cursor:pointer;text-align:left}
 .rl-days button small{display:block;font-size:13px;color:var(--paper-ink2)}
 @media(hover:hover){.rl-days button:hover,.rl-fold:hover{background:var(--paper-tint)}}.rl-days button[aria-pressed="true"]{background:var(--paper-ink);color:var(--paper);border-color:var(--paper-ink)}.rl-days button[aria-pressed="true"] small{color:var(--paper-rule)}
@@ -374,6 +377,9 @@ body.has-dbg .wrap{padding-bottom:42vh}
     <p>Every station runs on a fixed weekly schedule that your browser computes from the same starting moment, so anyone tuned to a station hears the same program at the same second. Dramas start on the hour or half hour; station IDs, vintage commercials and musical interludes fill the gaps, the way a real station hit its marks.</p>
     <p>The programs aren't hosted here: every one streams straight from the Internet Archive's servers, which is why the dial goes quiet if archive.org is down. Only the stations' announcements and jingles, made for this site, come from here. If you use this, <a href="https://archive.org/donate" target="_blank" rel="noopener">donate to the Archive</a>.</p>
     <p>If something sounds wrong (a broken recording, a wrong title, a long silence), press Report by email on the radio's card. It writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what's playing already filled in: say what's wrong, and send it. Without a mail app, write to that address with the station, the title and when it aired.</p>
+    <h3 id="sleeph">Sleep timer</h3>
+    <p>At night, from 10 PM to 6 AM by your device's clock, the radio turns itself off once nobody has touched it for an hour, counting from 10 PM at the earliest. The sound fades for half a minute (an iPhone just stops it), then the power goes off. Press power, or play on your lock screen, to bring it back. A press, a key or a scroll anywhere on the page counts as a touch, and so does a media key. Always turns the radio off after an untouched hour at any time of day; Off never does.</p>
+    <div class="sleepset" id="sleepSet" role="group" aria-labelledby="sleeph"><button type="button" data-sleep="night" aria-pressed="true">Night only</button><button type="button" data-sleep="always" aria-pressed="false">Always</button><button type="button" data-sleep="off" aria-pressed="false">Off</button></div>
     <h3 id="warnh">A warning about 6925</h3>
     <p>6925 plays pirate radio the way it went out: unlicensed broadcasts, recorded off the air by listeners or kept by the pirates themselves, with numbers stations and other signals heard between the shows. Some of it is crude or offensive, and so are some of the stations' names. Nothing is rated, edited or filtered by age. It's here as a record of what was on the air: Needle &amp; Dial doesn't endorse any of it, and none of it reflects the site's views. If you think a recording shouldn't be here, report it the same way.</p>
     <h3 id="jinglesh" hidden>Jingles</h3>
@@ -385,11 +391,11 @@ body.has-dbg .wrap{padding-bottom:42vh}
     <ul class="credits" id="rightsList" aria-labelledby="rightsh"></ul>
   </div>
   <div class="legal" id="legal">
-    <p class="legal-date">Privacy, terms and takedowns, as of 7 December 2026.</p>
+    <p class="legal-date">Privacy, terms and takedowns, as of 9 December 2026.</p>
     <div>
       <h3 id="privacyh">Privacy</h3>
       <p>Needle &amp; Dial has no accounts, no analytics, no advertising and no cookies, and it runs no server of its own. Nothing you do on the site is sent to us.</p>
-      <p><strong>What stays on your device.</strong> Your browser keeps a few settings in its local storage, so the radio comes back as you left it: the band and frequency you were tuned to, the volume and tone, your presets, and how long your last five tune-ins took to load (the radio uses that to land on the schedule). With the event log turned on (<code>?debug=1</code> in the address), it keeps the log too. None of this leaves your device unless you share it yourself: the log, or your presets as a link (Share, under the keys), which carries their frequencies and nothing else, after a # that browsers don’t send to the site. Clearing the site's data in your browser removes all of it.</p>
+      <p><strong>What stays on your device.</strong> Your browser keeps a few settings in its local storage, so the radio comes back as you left it: the band and frequency you were tuned to, the volume and tone, the sleep timer's setting, your presets, and how long your last five tune-ins took to load (the radio uses that to land on the schedule). With the event log turned on (<code>?debug=1</code> in the address), it keeps the log too. None of this leaves your device unless you share it yourself: the log, or your presets as a link (Share, under the keys), which carries their frequencies and nothing else, after a # that browsers don’t send to the site. Clearing the site's data in your browser removes all of it.</p>
       <p><strong>Who sees your address.</strong> Like any website's host, two services see your IP address. GitHub serves the site, and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>). The Internet Archive serves every recording you hear, and the radio checks with it from time to time that it is reachable. If you are signed in to the Archive in the same browser, it may tie these requests to your account (<a href="https://archive.org/about/terms.php" target="_blank" rel="noopener">the Archive's terms and privacy policy</a>).</p>
       <p><strong>Reports.</strong> The Report link on the radio writes an email to reports@needleanddial.com in your mail app, with what was playing filled in: the station, the recording and the time into it, when it aired, and the site's version. Nothing is sent until you send it, and it's treated like any mail to the site's addresses, below.</p>
       <p><strong>Email.</strong> Mail to the site's three addresses, <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>, <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> and <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, is forwarded to the person who runs the site. They see your address and what you write, use them only to answer you and to act on what you report, and don't share them.</p>
@@ -731,11 +737,12 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '
 // meters, 40 and 41 (the hams, more broadcasters) and 31 (the world's broadcasters).
 const BANDS = ['AM', 'FM', 'SW'];
 const RANGE = { AM: [530, 1700], FM: [87.5, 108], SW: [5800, 10000] };
-const R = { on: false, band: 'AM', f: { AM: 640, FM: 93.3, SW: 6925 }, vol: 0.75, tone: 'hifi' };
+const R = { on: false, band: 'AM', f: { AM: 640, FM: 93.3, SW: 6925 }, vol: 0.75, tone: 'hifi', sleep: 'night' };
+const SLEEP_MODES = ['night', 'always', 'off']; // the sleep timer's settings: Night only, Always, Off (sleepTick)
 // The dial as it was left: only what save() writes, and each part only if it's what it should be (audit S6), so a
 // damaged or hand-edited value leaves that part as it starts rather than breaking the page: the band one of the three,
 // each frequency on its band (a dial saved before the shortwave band came has none for it), the volume a number from
-// 0 to 1, the tone one of the two.
+// 0 to 1, the tone one of the two, the sleep timer one of its three.
 try {
   const s = JSON.parse(localStorage.getItem('needle-dial.v1') || '{}');
   if (s && typeof s === 'object') {
@@ -743,9 +750,10 @@ try {
     for (const b of BANDS) { const f = s.f && s.f[b]; if (typeof f === 'number' && f >= RANGE[b][0] && f <= RANGE[b][1]) R.f[b] = f; }
     if (typeof s.vol === 'number' && Number.isFinite(s.vol)) R.vol = Math.min(1, Math.max(0, s.vol));
     if (s.tone === 'hifi' || s.tone === 'am') R.tone = s.tone;
+    if (SLEEP_MODES.includes(s.sleep)) R.sleep = s.sleep;
   }
 } catch (e) {}
-const save = () => { try { localStorage.setItem('needle-dial.v1', JSON.stringify({ band: R.band, f: R.f, vol: R.vol, tone: R.tone })); } catch (e) {} };
+const save = () => { try { localStorage.setItem('needle-dial.v1', JSON.stringify({ band: R.band, f: R.f, vol: R.vol, tone: R.tone, sleep: R.sleep })); } catch (e) {} };
 const MUTE = !!window.__SKY_TEST_MUTE__;
 const fmtTime = (sec) => new Date(sec * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const fmtDur = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
@@ -797,7 +805,7 @@ function described(S, seg) {
     case 'odd': return { kick: 'Also on the band', title: seg.t, line: seg.x || '' };
     case 'music':
       if (S.type === 'music' && S.key === 'freeform') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now playing', title: seg.t, line: [seg.a, seg.al].filter(Boolean).join(' · ') }; // and its license, from describe
-      if (S.type === 'music') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now spinning', title: seg.t, line: [seg.a, seg.y].filter(Boolean).join(' · ') + ' · 78 rpm' };
+      if (S.type === 'music') return { kick: (seg.cut ? 'Playing us into the top of the hour' : 'Now spinning') + sideOf(seg, ' · side '), title: seg.t, line: [seg.a, seg.y].filter(Boolean).join(' · ') + ' · 78 rpm' };
       if (seg.vault) return { kick: seg.cut ? 'From the vault · playing us into the next show' : 'From the vault', title: seg.t, line: seg.a + ' · ' + fmtDate(seg.y) };
       if (seg.id === 'musopen-chopin') return { kick: 'Interlude', title: seg.t, line: seg.a + ' · ' + seg.x };
       return { kick: 'Musical interlude', title: seg.t, line: [seg.a, seg.y].filter(Boolean).join(' · ') + ' · from a 78 rpm record' };
@@ -812,6 +820,10 @@ const yearsOf = (y) => (/^\d{4}–\d{4}$/.test(y || '') ? y : fmtDate(y));
 const fmtMET = (x) => { const a = Math.abs(x), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60); return (x < 0 ? 'T−' : '') + h + ':' + String(m).padStart(2, '0'); };
 // The mission's day a tape starts on, counted from liftoff.
 const feedDay = (seg) => Math.floor(Math.max(0, seg.ms) / 86400) + 1;
+// A 78 in parts plays its sides back to back (a catalog line's part n of m, joinParts in src/engine.js): the card's top
+// line and the dial's rows say which side is on, since a record's sides can share a title (The "Daily Dozen"). Matt
+// picked this on 9 Dec 2026.
+const sideOf = (seg, pre, post = '') => (seg.part && seg.part[1] > 1 ? pre + seg.part[0] + ' of ' + seg.part[1] + post : '');
 // A reading's credit on the card: by its author; a source rather than a writer (the Bible, "adapted from the Russian",
 // "traditional") as a source; no author, no credit (Matt's report of 8 Dec 2026: "by  · read by a LibriVox volunteer").
 const creditOf = (a) => (!a ? '' : /\bbible\b/i.test(a) && /^the\b/i.test(a) ? 'from ' + a.replace(/^The\b/, 'the')
@@ -831,7 +843,7 @@ function storyParts(seg) {
   const m = seg.ser ? null : PART_OF.exec(seg.t || '');
   return { name: seg.bk, part: m ? m[2].charAt(0).toUpperCase() + m[2].slice(1).replace(/[\s:;\u2013\u2014-]+$/, '') : seg.t };
 }
-const progLabel = (S, seg) => { if (!seg) return ''; if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') { const sp = storyParts(seg), n = sp ? sp.name : seg.t; return seg.a ? n + ' (' + seg.a + ')' : n; } if (S.key === 'numbers') { const when = (seg.x || '').split(' · ').find((x) => /\b(19|20)\d\d\b/.test(x)); return seg.t + (when ? ', ' + when.replace(/^Heard /, '').replace(/, \d\d:\d\d UTC$/, '') : ''); } return seg.a + ': ' + seg.t; };
+const progLabel = (S, seg) => { if (!seg) return ''; if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + sideOf(seg, ' (side ', ')') + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') { const sp = storyParts(seg), n = sp ? sp.name : seg.t; return seg.a ? n + ' (' + seg.a + ')' : n; } if (S.key === 'numbers') { const when = (seg.x || '').split(' · ').find((x) => /\b(19|20)\d\d\b/.test(x)); return seg.t + (when ? ', ' + when.replace(/^Heard /, '').replace(/, \d\d:\d\d UTC$/, '') : ''); } return seg.a + ': ' + seg.t; };
 
 /* ---------- Audio ---------- */
 // One <audio> element, the carrier, plays everything a station sends: programs, station IDs,
@@ -992,6 +1004,10 @@ function annAhead(S, c) {
 function annStart(S, seg, c, late, what) {
   const room = late ? seg.d - c.off : seg.d, t0 = late ? nowS() : c.start;
   let pick = annChoose(ANN[S.key] || {}, seg, room, zoneAt(c.start));
+  // A break the week gave a promo whose take doesn't fit what's left of the break (a record ran into it): said in the
+  // log, which then shows what played instead, so a tester's log tells a promo that gave way (tools/check_log.js).
+  const want = seg.pr && promoTake(ANN[S.key] || {}, seg, zoneAt(c.start));
+  if (want && (!pick || pick.id !== want.id)) dlog(`${what}: ${want.id} doesn't fit the ${room.toFixed(1)} s left`);
   if (!pick) { const k = clip('id', S); carry(k.url, seg.k, t0, k.len, false, what + (annHas(S, seg) ? ': no recording fits, the chime' : ': the chime')); return; }
   let e = ANNS.get(annKey(S, pick, seg.d));
   // A promo with an opener or a name is two recordings joined, so it plays only as readied; not ready in time, the
@@ -1456,15 +1472,15 @@ function levels(S, s) {
   const am = R.band === 'AM', sw = R.band === 'SW', locked = !!(TUNED && S === TUNED), on = locked ? Math.pow(s, 1.5) : 0;
   if (A.g) { ramp(A.sig.gain, on, 0.05); ramp(A.g.gain, A.fade * A.lvl, A.fade ? 0.05 : 1.2); }
   else {
-    const v = MUTE ? 0 : Math.min(1, on * A.fade * A.lvl * R.vol * R.vol), mu = MUTE || !locked; if (Math.abs(A.el.volume - v) > 0.005) A.el.volume = v; if (A.el.muted !== mu) A.el.muted = mu;
-    const vv = MUTE ? 0 : Math.min(1, on * R.vol * R.vol); if (A.voice) { if (Math.abs(A.voice.volume - vv) > 0.005) A.voice.volume = vv; if (A.voice.muted !== mu) A.voice.muted = mu; } // the soft ID's player
+    const v = MUTE ? 0 : Math.min(1, on * A.fade * A.lvl * R.vol * R.vol * sleepGain()), mu = MUTE || !locked; if (Math.abs(A.el.volume - v) > 0.005) A.el.volume = v; if (A.el.muted !== mu) A.el.muted = mu;
+    const vv = MUTE ? 0 : Math.min(1, on * R.vol * R.vol * sleepGain()); if (A.voice) { if (Math.abs(A.voice.volume - vv) > 0.005) A.voice.volume = vv; if (A.voice.muted !== mu) A.voice.muted = mu; } // the soft ID's player
   }
   const n = (am ? (R.tone === 'am' ? 0.035 : 0) : 0) + (am ? 0.4 : sw ? 0.3 : 0.28) * Math.pow(1 - s, 1.7);
   ramp(A.ng.gain, n, 0.05);
   // Off a station's frequency, its whistle: higher the further off, loudest halfway in. Shortwave's crashes die away as it comes in.
   if ((am || sw) && S && s > 0.03 && s < 0.97) { ramp(A.wo.frequency, am ? 140 + Math.abs(R.f.AM - S.f) * 150 : 180 + Math.abs(R.f.SW - S.f) * 110, 0.05); ramp(A.wg.gain, (sw ? 0.08 : 0.1) * s * (1 - s), 0.05); } else ramp(A.wg.gain, 0, 0.05);
   A.swAmt = sw ? 0.55 * Math.pow(1 - s, 1.5) : 0; swCrashes();
-  ramp(A.master.gain, MUTE ? 0 : R.vol * R.vol, 0.08);
+  ramp(A.master.gain, MUTE ? 0 : R.vol * R.vol * sleepGain(), 0.08);
 }
 function bandStations(b) { return STATIONS.filter(S => S.band === b); }
 function signalOf(S, f) { const W = S.band === 'AM' ? 14 : S.band === 'SW' ? 25 : 0.32; const x = Math.abs(f - S.f) / W; return x >= 1 ? 0 : 1 - x * x; }
@@ -1478,6 +1494,33 @@ const TK = { timer: 0, media: 0 };
 const sched = (p) => { const lag = (A.loop && A.len ? wantPos() : nowS() - A.t0) - p; return `${Math.abs(lag).toFixed(1)} s ${lag >= 0 ? 'behind' : 'ahead of'} the schedule`; };
 // The debug log's heartbeat, every 30 s while the radio is on (tools/check_log.js reads it).
 function beat() { const el = A.el, k = A.keep; dlog(`still here: ${A.kind} at ${el.currentTime.toFixed(1)} s${A.kind === 'media' ? ', ' + sched(el.currentTime) : ''}, ${el.paused ? 'PAUSED' : 'playing'}, ready ${el.readyState}${k ? ', keep-alive ' + (k.paused ? 'PAUSED' : 'on') : ''}, engine ${A.ctx.state}, ticks ${TK.timer}/${TK.media}`); }
+// The sleep timer (Matt's calls of 9 Dec 2026): with the radio on and nobody touching it for an hour, the sound fades
+// over half a minute and the radio turns off, as if its power key were pressed; play, the power key or the lock screen's
+// play brings it back, and the card says the timer turned it off. Night only, the setting it comes with: from 10 PM to
+// 6 AM by the listener's own clock, the hour counting from 10 PM at the earliest, so someone listening through the
+// evening still has an hour once the night starts; Always: at any hour; Off. A touch is a press, a key or a wheel
+// anywhere on the page, or a lock screen's or keyboard's media key (the media session's actions). An iPhone plays the
+// files straight and won't turn their volume down, so there the sound stops without fading.
+const SLEEP = { after: 3600, fade: 30, touched: 0, from: 0, offAt: 0 };
+// The start of the night that t is in (10 PM by this device's clock), or 0 for a moment in the day.
+function nightOf(t) { const d = new Date(t * 1000), h = d.getHours(); if (h >= 6 && h < 22) return 0; if (h < 6) d.setDate(d.getDate() - 1); d.setHours(22, 0, 0, 0); return d.getTime() / 1000; }
+// When the timer turns the radio off, with the setting as it is and now as it is: 0 for not tonight (or not at all).
+function sleepAt(now) {
+  if (R.sleep === 'off' || !SLEEP.touched) return 0;
+  if (R.sleep === 'always') return SLEEP.touched + SLEEP.after;
+  const n = nightOf(now); return n ? Math.max(SLEEP.touched, n) + SLEEP.after : 0;
+}
+function touched() { SLEEP.touched = nowS(); if (SLEEP.from) { SLEEP.from = 0; dlog('sleep timer: touched while fading; playing on'); } }
+for (const ev of ['pointerdown', 'keydown', 'wheel']) addEventListener(ev, touched, { capture: true, passive: true });
+// The fade's level (levels): 1, then down to 0 over SLEEP.fade seconds once the timer is due.
+const sleepGain = () => (SLEEP.from ? Math.max(0, 1 - (nowS() - SLEEP.from) / SLEEP.fade) : 1);
+// From tick: start the fade when it's due, and turn the radio off at its end. True when it turned the radio off.
+function sleepTick(now) {
+  if (!SLEEP.from) { const at = sleepAt(now); if (!at || now < at) return false; SLEEP.from = now; dlog(`sleep timer: no touch since ${fmtTime(SLEEP.touched)}; fading out`); }
+  if (now - SLEEP.from < SLEEP.fade) return false;
+  dlog('sleep timer: turning the radio off'); SLEEP.from = 0; power(false); SLEEP.offAt = now; render(); return true;
+}
+function setSleep(m) { if (!SLEEP_MODES.includes(m)) return; R.sleep = m; save(); for (const b of document.querySelectorAll('#sleepSet button')) b.setAttribute('aria-pressed', b.dataset.sleep === m); dlog('sleep timer: ' + m); }
 function tick(src) {
   if (!R.on || !A.ctx) return;
   const t = performance.now();
@@ -1485,7 +1528,8 @@ function tick(src) {
   if (lastTick && t - lastTick > 3000) dlog('scheduler was asleep for ' + ((t - lastTick) / 1000).toFixed(1) + ' s');
   lastTick = t; TK[src === 'media' ? 'media' : 'timer']++;
   if (DBG.on && t - DBG.hb > 30000) { DBG.hb = t; beat(); }
-  const now = nowS(); const { S, s } = strongest();
+  const now = nowS(); if (sleepTick(now)) return;
+  const { S, s } = strongest();
   if (S && s > 0.15) {
     DETUNE = 0;
     if (TUNED !== S) { if (!PEND || PEND.S !== S) PEND = { S, at: now + 0.2 }; else if (now >= PEND.at) { TUNED = S; PEND = null; PLAY = { key: '' }; dlog('tuned to ' + S.call + ' ' + S.fLabel); sayTuned(S, now); } }
@@ -1533,10 +1577,13 @@ function finishing(now) {
 }
 
 /* ---------- Media Session ---------- */
-function setMediaSession(S, seg) { if (!('mediaSession' in navigator)) return; try { const d = describe(S, seg); navigator.mediaSession.metadata = new MediaMetadata({ title: d.title, artist: S.call + ' ' + S.fLabel + ' · ' + nameOf(S), album: d.line }); } catch (e) {} }
+// What the phone's lock screen and the media controls show: what's on, the station, and the station's picture (its call
+// letters, name and frequency on the cabinet, drawn by tools/icons.js; Matt picked this on 9 Dec 2026).
+const artOf = (S) => [{ src: new URL('icons/stations/' + S.key + '.jpg', document.baseURI).href, sizes: '512x512', type: 'image/jpeg' }];
+function setMediaSession(S, seg) { if (!('mediaSession' in navigator)) return; try { const d = describe(S, seg); navigator.mediaSession.metadata = new MediaMetadata({ title: d.title, artist: S.call + ' ' + S.fLabel + ' · ' + nameOf(S), album: d.line, artwork: artOf(S) }); } catch (e) {} }
 function setPlaybackState() { if (!('mediaSession' in navigator)) return; try { navigator.mediaSession.playbackState = R.on && !A.held ? 'playing' : 'paused'; } catch (e) {} }
 if ('mediaSession' in navigator) {
-  const act = (a, fn) => { try { navigator.mediaSession.setActionHandler(a, fn); } catch (e) {} };
+  const act = (a, fn) => { try { navigator.mediaSession.setActionHandler(a, () => { touched(); fn(); }); } catch (e) {} }; // each a touch, for the sleep timer
   act('play', () => { if (R.on) resume('media key'); else power(true); });
   act('pause', () => power(false));
   act('stop', () => power(false));
@@ -1615,6 +1662,7 @@ function power(on) {
   if (on && !A.ctx) { try { initAudio(); } catch (e) { $('#card').innerHTML = '<div class="trouble">This browser could not start audio.</div>'; dlog('audio failed to start: ' + e); return; } }
   R.on = on; $('#radio').dataset.on = on; $('#power').setAttribute('aria-pressed', on);
   if (on) {
+    SLEEP.touched = nowS(); SLEEP.from = SLEEP.offAt = 0;
     wake(); applyBandNoise(); warmT = nowS(); TUNE_SAY = performance.now() + 1200; TUNED = null; PEND = null; PLAY = { key: '' }; A.held = A.blocked = false;
     // Both players start inside the tap. Browsers that are strict about background audio
     // remember which players a tap started, and later let only those carry on.
@@ -1624,7 +1672,7 @@ function power(on) {
     clearInterval(power.iv); power.iv = setInterval(() => tick('timer'), 200);
     dlog('power on');
   } else {
-    clearInterval(power.iv); softStop('the power off');
+    clearInterval(power.iv); softStop('the power off'); SLEEP.from = 0;
     if (A.ctx) { A.el.pause(); if (A.keep) A.keep.pause(); ramp(A.master.gain, 0, 0.05); setTimeout(() => { if (!R.on) A.ctx.suspend(); }, 300); }
     TUNED = null; PLAY = { key: '' }; FILL = null; A.retryAt = 0; dlog('power off');
     if (UPDATE.build) { dlog('loading the newer build'); setTimeout(() => { if (!R.on) location.reload(); }, 400); } // checkBuild
@@ -1841,7 +1889,7 @@ function setTitle(t) { const full = (PREVIEW ? 'Preview · ' : '') + (t ? t + ' 
 function render() {
   const now = nowS(); $('#clock').textContent = new Date(now * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   drawFlag(); if (markRow.k !== TUNED) markRow(); const card = $('#card');
-  if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${COUNT[STATIONS.length] || STATIONS.length} stations are on the air right now.</span></div><div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>`; return; }
+  if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${COUNT[STATIONS.length] || STATIONS.length} stations are on the air right now.</span></div>${SLEEP.offAt ? `<div class="ptitle">The sleep timer turned the radio off at ${fmtTime(SLEEP.offAt)}.</div><div class="pline">Press power to listen again. <a href="#sleeph">The sleep timer</a> is under How it works.</div>` : '<div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>'}`; return; }
   const dialAt = R.band + ' ' + fqOf(R.band, R.f[R.band]);
   if (nowS() - warmT < 1.2) { setTitle(dialAt); card.dataset.key = ''; card.dataset.state = 'warm'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span></div><div class="ptitle">Warming up…</div>`; return; }
   const { S, s } = strongest();
@@ -1940,6 +1988,7 @@ $('#power').addEventListener('click', () => power());
 for (const b of BANDS) $('#b' + b).addEventListener('click', () => switchBand(b));
 $('#tHi').addEventListener('click', () => setTone('hifi'));
 $('#tAm').addEventListener('click', () => setTone('am'));
+$('#sleepSet').addEventListener('click', (e) => { const b = e.target.closest('button[data-sleep]'); if (b) setSleep(b.dataset.sleep); });
 $('#seekUp').addEventListener('click', () => seek(1));
 $('#seekDn').addEventListener('click', () => seek(-1));
 $('#undo').addEventListener('click', undoPreset);
@@ -2021,7 +2070,7 @@ if (FIXED_VOL) {
 }
 takeSharedBank();
 setBand(R.band, true);
-setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
+setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); for (const b of document.querySelectorAll('#sleepSet button')) b.setAttribute('aria-pressed', b.dataset.sleep === R.sleep); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
 renderRadioLog();
 setInterval(render, 500); setInterval(updateRadioLog, 30000);
 setInterval(() => { if (LATER.length && weekStart(weekOf(LATER[0].from)) - WEEK_LEAD <= nowS()) fetchLater(); renderLog(); if (LATE.size) stationsBack(); }, 15000);
@@ -2193,7 +2242,7 @@ if (QS.get('selftest') === '1') runSelftest();
 PARTS_LIVE = true;
 if (Object.keys(PARTS).length > PARTS_AT_START) partsSoon();
 for (const w of WEEKS) for (const src of partsMissing(w, PARTS)) fetchPart(src); // those PART_WAIT went past, still coming
-window.SKY = { R, STATIONS, SCH, A, get parts() { return Object.keys(PARTS); }, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, SOFT, SOFT_DIP, dipNow, log: () => DBG.lines.join('\n'), clock: CLOCK, get snapshots() { return SNAPS.map((s) => s.from); }, get later() { return LATER.map((s) => s.from); }, get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
+window.SKY = { R, STATIONS, SCH, A, SLEEP, sleepAt, nightOf, setSleep, sleepGain, get parts() { return Object.keys(PARTS); }, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, annStart, SOFT, SOFT_DIP, dipNow, log: () => DBG.lines.join('\n'), clock: CLOCK, get snapshots() { return SNAPS.map((s) => s.from); }, get later() { return LATER.map((s) => s.from); }, get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
 })();
 </script>
 </body>

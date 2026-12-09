@@ -134,6 +134,12 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
   for (const href of icons) if (!fs.existsSync(__dirname + '/../dist/' + href)) bad(`the icon ${href} isn't beside the page`);
   const og = fs.existsSync(__dirname + '/../dist/icons/og.png') ? fs.readFileSync(__dirname + '/../dist/icons/og.png') : null;
   if (!og || og.readUInt32BE(16) !== 1200 || og.readUInt32BE(20) !== 630) bad('dist/icons/og.png is not a 1200 × 630 PNG');
+  // Each station's picture for the lock screen (setMediaSession): beside the page, a 512 × 512 JPEG.
+  const jpegSize = (b) => { for (let i = 2; i + 9 < b.length;) { if (b[i] !== 0xff) return null; const m = b[i + 1], n = b.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xc3) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + n; } return null; };
+  for (const S of JSON.parse(fs.readFileSync(__dirname + '/../src/stations.json', 'utf8')).stations) {
+    const f = __dirname + '/../dist/icons/stations/' + S.key + '.jpg', b = fs.existsSync(f) ? fs.readFileSync(f) : null, wh = b && b[0] === 0xff && b[1] === 0xd8 ? jpegSize(b) : null;
+    if (!wh || wh[0] !== 512 || wh[1] !== 512) bad(`dist/icons/stations/${S.key}.jpg should be ${S.call}'s picture, a 512 × 512 JPEG: ${b ? (wh ? wh.join(' × ') : 'not a JPEG') : 'missing'} (node tools/icons.js)`);
+  }
 }
 // The page's content policy (audit S4): ahead of everything it governs; scripts and style only by the hashes of the
 // page's own (an inline script the build didn't hash won't run, and none from anywhere else); no unsafe-inline, no
@@ -754,13 +760,14 @@ for (const S of STATIONS) {
   for (const x of P.g78) if (x.part) { if (!sets.has(x.id)) sets.set(x.id, []); sets.get(x.id).push(x); }
   if (!sets.size) bad("records in parts: none in The Gramophone's catalog (Midsummer Night's Dream should be one)");
   for (const [id, ps] of sets) if (ps.length !== ps[0].part[1]) bad(`records in parts: ${id} lists ${ps.length} of its ${ps[0].part[1]} parts`);
+  const key = (x) => x.ps || x.id; // the set: the Gramophone's Archive item, or the Jukebox's set key (its sides are each an item)
   const together = (label, segs) => {
     let whole = 0;
     segs.forEach((g, i) => {
       if (!g.part) return;
       const p = segs[i - 1], nx = segs[i + 1], at = g.s === undefined ? `item ${i}` : `${Math.round(g.s)} s`;
-      if (g.part[0] > 1 && !(p && p.id === g.id && p.part && p.part[0] === g.part[0] - 1)) bad(`${label}: “${g.t}” at ${at} doesn't follow the part before it`);
-      if (g.part[0] < g.part[1] && !(nx && nx.id === g.id && nx.part && nx.part[0] === g.part[0] + 1)) bad(`${label}: “${g.t}” at ${at} isn't followed by its next part`);
+      if (g.part[0] > 1 && !(p && key(p) === key(g) && p.part && p.part[0] === g.part[0] - 1)) bad(`${label}: “${g.t}” at ${at} doesn't follow the part before it`);
+      if (g.part[0] < g.part[1] && !(nx && key(nx) === key(g) && nx.part && nx.part[0] === g.part[0] + 1)) bad(`${label}: “${g.t}” at ${at} isn't followed by its next part`);
       if (g.part[0] === g.part[1]) whole++;
     });
     return whole;
@@ -772,6 +779,26 @@ for (const S of STATIONS) {
     plays[S.key] = (plays[S.key] || 0) + k;
   }
   if (!plays.gramophone) bad('records in parts: The Gramophone never plays one in three weeks');
+  // The Jukebox's sets (research/jukebox/catalog.py part_sets): each Library of Congress side is its own item, so a set's
+  // lines carry its key. Its whole sets join, its lone parts stay single, and a week of a year with sets plays them whole.
+  const JB = JSON.parse(fs.readFileSync(__dirname + '/../catalog/jukebox.json', 'utf8')), jb = api.jukeItems(JB.e), jsets = new Map();
+  for (const x of jb) if (x.part) { if (!x.ps) bad(`the Jukebox: ${x.id} is a part with no set's key`); if (!jsets.has(x.ps)) jsets.set(x.ps, []); jsets.get(x.ps).push(x); }
+  for (const [k, ps] of jsets) if (ps.length !== ps[0].part[1] || !ps.some((x) => x.id === k && x.part[0] === 1)) bad(`the Jukebox's set ${k}: ${ps.length} of its ${ps[0].part[1]} parts, its key ${ps.some((x) => x.id === k) ? 'not its first part' : 'none of them'}`);
+  const want = ['1913 Turkey-trot dance medley', '1914 Mira d\'acerbe lagrime', '1914 Tangled tunes', '1914 The girl from Utah', '1915 Introduction and chorus of villagers',
+    '1915 Prelude and Siciliana', '1917 Il dolce suono', '1924 Rhapsody in blue']; // the Easter hymn's waits for Easter
+  const got = [...jsets.values()].map((ps) => ps.find((x) => x.part[0] === 1)).map((x) => `${x.y} ${x.t}`).sort();
+  if (got.length !== want.length || want.some((w, i) => !got[i].startsWith(w))) bad(`the Jukebox's sets: ${got.join('; ') || 'none'}; they should be ${want.join('; ')}`);
+  const jj = joinParts(jb);
+  if (jj.length !== jb.length - jsets.size || jj.filter((x) => x.set).length !== jsets.size) bad(`the Jukebox: joinParts makes ${jj.filter((x) => x.set).length} records of ${jsets.size} sets`);
+  const JS = STATIONS.find((S) => S.songs === 'juke');
+  // A week's sides as tools/ndlib.py jukebox_crate gives them: a set's in its last side's year (the Mad Scene, 1917 and 1922, in 1922's).
+  const setYear = new Map([...jsets].map(([k, ps]) => [k, String(Math.max(...ps.map((x) => +x.y)))]));
+  for (const y of ['1913', '1915', '1922', '1924']) {
+    const Px = Object.assign(Object.create(Object.getPrototypeOf(P)), P, { juke: jb.filter((x) => (x.ps ? setYear.get(x.ps) : x.y) === y) });
+    let n = 0;
+    for (const w of [0, 1]) n += together(`the Jukebox, ${y}'s sides, week ${w}`, build(JS, w, Px));
+    if (!n) bad(`the Jukebox: ${y}'s set never plays in two weeks of ${y}'s sides`);
+  }
   console.log(`records in parts: ${sets.size} set${sets.size === 1 ? '' : 's'}, played whole ${Object.entries(plays).map(([k, n]) => `${n}× on ${k}`).join(', ')} (three weeks, twice over)`);
   const [id, ps] = [...sets][0] || [];
   if (ps) {
