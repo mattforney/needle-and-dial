@@ -77,3 +77,5 @@
 - ssf_073_2012_librivox ssf_073_03_various_64kb.mp3: no LibriVox page with sections and their authors
 - ssf_075_2102_librivox ssf075_02_various_64kb.mp3: no LibriVox page with sections and their authors
 - ssf_082_2110_librivox ssf082_14_various_64kb.mp3: no LibriVox page with sections and their authors
+
+A page without the table: https://librivox.org/coffee-break-collection-21-fairy-tales-tall-stories-and-scams-by-various/: 31627 characters, title 'Coffee Break Collection 021 - Fairy Tales, Tall Stories and Scams | LibriVox', 1 tables, their first rows [['Section', 'Chapter', 'Author', 'Source', 'Reader', 'Time', 'Language']]; begins ' <!DOCTYPE html>  <!--[if lt IE 7 ]> <html lang="en" class="no-js ie6 ie"> <![endif]--> <!--[if IE 7 ]>    <html lang="en" class="no-js ie7 ie"> <![endif]--> <!--[if IE 8 ]>    <html lang="en" class="no-js ie8 ie"> <![endif]--> <!--[if IE 9 ]>    <html lang="en" class="no-js ie9 ie"> <![endif]--> <!'
