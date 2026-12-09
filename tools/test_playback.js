@@ -1177,8 +1177,12 @@ async function partsPlay(browser) {
   const { page } = t, problems = [];
   for (const at of [n2.start + 8, n2.start + 40]) { await until(page, at); const r = playingFiller(url(n2.seg))(await players(page)); if (r !== true) problems.push(`${Math.round(at - n2.start)} s into the second part's slot: ${r}`); }
   const log = await page.evaluate(() => window.SKY.log());
-  if (!log.includes('follows a part that wouldn’t load')) problems.push('no line for the second part following a part that wouldn’t load');
-  if (log.includes(`music “${n2.seg.t}” at`)) problems.push('the second part played');
+  // The second part's slot starts at the line that says it follows a part that wouldn't load; what plays from there on
+  // is the second part's, by its title. Before it, the first part's own try is logged, and a record whose parts share a
+  // title (The "Daily Dozen", the Gramophone's from 8 Dec) would read as its second part played.
+  const slot = log.indexOf('follows a part that wouldn’t load');
+  if (slot < 0) problems.push('no line for the second part following a part that wouldn’t load');
+  else if (log.slice(slot).includes(`music “${n2.seg.t}” at`)) problems.push('the second part played');
   return finish(t, name, problems);
 }
 // Station breaks in the station's voice, with the longer break that weeks from 7 Dec have (and with it a
