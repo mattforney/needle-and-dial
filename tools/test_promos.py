@@ -49,6 +49,7 @@ for key in ('whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'gramophone'
 for key, line in (('rocket', 'serials'), ('rocket', 'science'), ('storytime', 'carol'), ('mission', 'apollo')):
     check(wins(w, key, line) == [[0, L, line, '', 0]], f'{key}: {line} all week of 14 Dec')
 check(not wins(w, 'tapers'), 'no New Year\'s lines before 26 Dec')
+check(not any(x[2].endswith('-greeting') for ws in w['s'].values() for x in ws), 'no greetings in the week of 14 Dec')
 k = date_week('2026-12-21')
 w = promos.windows(k, {})
 check(wins(w, 'rocket', 'serials') == [[0, at(k, '2026-12-24', '16:00'), 'serials', '', 0]], 'the serials\' line until the first of them airs on Christmas Eve')
@@ -56,6 +57,12 @@ check(wins(w, 'storytime', 'carol') == [[0, at(k, '2026-12-24', '18:00'), 'carol
 check(wins(w, 'mission', 'apollo') == [[0, at(k, '2026-12-24', '19:11'), 'apollo', '', 0]], 'Apollo 8\'s line until 7:11 PM on Christmas Eve')
 check(wins(w, 'jukebox', 'season') == [[0, at(k, '2026-12-26'), 'season', '', 0]], 'the Jukebox\'s line through Christmas Day')
 check(wins(w, 'tapers', 'nye') == [[at(k, '2026-12-26'), at(k, '2026-12-28'), 'nye', '', 0]], 'the New Year\'s Eve concert\'s line from 26 Dec')
+# The greetings (Matt's calls of 9 Dec): every station's Christmas greeting on Christmas Eve and Day in all four zones
+keys = [x['key'] for x in json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations']]
+for key in keys:
+    check(wins(w, key, 'christmas-greeting') == [[at(k, '2026-12-24', '06:00'), at(k, '2026-12-26', '03:00'), 'christmas-greeting', '', 0]],
+          f'{key}: its Christmas greeting from 6 AM Eastern on Christmas Eve to midnight Pacific on Christmas Day')
+    check(not wins(w, key, 'newyear-greeting'), f'{key}: no New Year\'s greeting in Christmas week')
 
 # The week before the blocks: the lines without a day of their own, after the opener; the seasonal lines to 30 Dec
 k = date_week('2026-12-28')
@@ -64,6 +71,10 @@ L = round((week_start(k + 1) - week_start(k)).total_seconds())
 check(wins(w, 'whodunit', 'season') == [[0, at(k, '2026-12-31'), 'season', '', 0]], 'the seasonal lines through 30 Dec')
 check(wins(w, 'tapers', 'nye') == [[0, at(k, '2026-12-31', '21:00'), 'nye', '', 0]] and wins(w, 'tapers', 'newyear') == [[0, at(k, '2027-01-01', '20:00'), 'newyear', '', 0]],
       'the New Year\'s concerts\' lines until 9 PM on the 31st and 8 PM on the 1st')
+for key in keys:
+    check(wins(w, key, 'newyear-greeting') == [[at(k, '2026-12-31', '06:00'), at(k, '2027-01-02', '03:00'), 'newyear-greeting', '', 0]],
+          f'{key}: its New Year\'s greeting from 6 AM Eastern on New Year\'s Eve to midnight Pacific on New Year\'s Day')
+    check(not wins(w, key, 'christmas-greeting'), f'{key}: no Christmas greeting after Christmas week')
 opened = sorted((key, x[2]) for key in w['s'] for x in w['s'][key] if x[4])
 check(opened == sorted([(k2, ln) for k2, lines in promos.OPENED.items() for ln in lines] + [('gramophone', 'sacred')]), f'the opened lines in the week of 28 Dec: {opened}')
 check(not wins(w, 'whodunit', 'tonight') and not wins(w, 'storytime', 'mysteries'), 'no line with a day of its own before the blocks')
