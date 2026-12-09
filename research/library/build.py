@@ -1509,6 +1509,18 @@ def bare_title(t, a):
     return t
 
 
+def titled_writer(t):
+    """The writer a title names after its last "by", for a story whose file's tag names no one or "Various" and whose
+    writer LibriVox's page doesn't give ("The Sick Physician by Dorothy Canfield (1879-1958)", "The Lost Duchess by
+    Anonymous"): a name of two words or more, or Anonymous, its life dates off, an editor or translator after it left
+    out ("It Snows by Enrico Castelnuovo, edited by Edith Wharton"). A title like "The Terror by Night" names no one."""
+    m = re.match(r'^.*\S\s+by\s+(.+?)$', re.sub(r',?\s+(?:edited|translated)\s+by\s+.*$', '', t, flags=re.I), re.I)
+    who = credit_name(m.group(1)).rstrip('.,;: ') if m else ''
+    if who.lower() == 'anonymous':
+        return 'Anonymous'
+    return who if len(who.split()) >= 2 and who[:1].isupper() else ''
+
+
 def story_units(stories, found=None):
     """A collection's stories as Story Hour plays them: ([(file, seconds, title, writer, the title and the writer as the
     collection gives them)], why it stays out or None), title and writer as Story Hour credits them (bare_title,
@@ -1519,7 +1531,8 @@ def story_units(stories, found=None):
     of its own ("Chapter 13 of Phantastes")."""
     titles = story_titles([x[2] for x in stories])
     tags = [credit_name(unmangle(x[3] or '')) for x in stories]
-    writers = [credit_name((found or {}).get(x[0]) or g) for x, g in zip(stories, tags, strict=True)]
+    writers = [credit_name((found or {}).get(x[0]) or (titled_writer(t) if g in ('', 'Various') else g)) for x, t, g in zip(stories, titles, tags, strict=True)]
+    writers = ['' if w == 'Various' else w for w in writers]  # one story isn't by "Various": no credit rather than that
     rows = [(x[0], x[1], bare_title(t, w), w, t, g) for x, t, w, g in zip(stories, titles, writers, tags, strict=True)]
     pts = [story_part(r[2]) for r in rows]
     out, i = [], 0
@@ -1534,7 +1547,8 @@ def story_units(stories, found=None):
             j += 1
         kin = sum(1 for k, q in enumerate(pts) if q and k != i and rows[k][5] == rows[i][5] and same_story(q[0], pt[0]))
         if j - i > 1 and pt[1] == 1:
-            out.append((rows[i:j], None))
+            w = next((r[3] for r in rows[i:j] if r[3]), '')  # a story's parts by one writer, as any of them is credited
+            out.append(([(*r[:2], bare_title(r[4], w), w, *r[4:]) for r in rows[i:j]], None))
         elif j - i == 1 and pt[2] and not kin:
             out.append(([rows[i]], None))
         else:
