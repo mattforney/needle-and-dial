@@ -297,81 +297,81 @@
      "kind": "promo",
      "promo": "dollar",
      "zone": "et",
-     "text": "Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "text": "Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "id": "promo-dollar-et",
-     "spoken": "Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "spoken": "Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "file": "whodunit/promo-dollar-et.mp3",
-     "seconds": 10.35,
+     "seconds": 8.8,
      "voice": [
       0.45,
-      9.53
+      7.99
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
      "promo": "dollar",
      "zone": "ct",
-     "text": "Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "text": "Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "id": "promo-dollar-ct",
-     "spoken": "Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "spoken": "Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "file": "whodunit/promo-dollar-ct.mp3",
-     "seconds": 9.97,
+     "seconds": 8.45,
      "voice": [
       0.45,
-      9.16
+      7.65
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
      "promo": "dollar",
      "zone": "mt",
-     "text": "Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "text": "Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "id": "promo-dollar-mt",
-     "spoken": "Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "spoken": "Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "file": "whodunit/promo-dollar-mt.mp3",
-     "seconds": 9.93,
+     "seconds": 8.38,
      "voice": [
       0.45,
-      9.12
+      7.57
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
      "promo": "dollar",
      "zone": "pt",
-     "text": "Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "text": "Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "id": "promo-dollar-pt",
-     "spoken": "Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.",
+     "spoken": "Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.",
      "file": "whodunit/promo-dollar-pt.mp3",
-     "seconds": 9.95,
+     "seconds": 8.45,
      "voice": [
-      0.44,
-      9.14
+      0.45,
+      7.65
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
@@ -2078,81 +2078,81 @@
      "kind": "promo",
      "promo": "serials",
      "zone": "et",
-     "text": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at four Eastern, and Jonathan Thomas and His Christmas on the Moon at five. Rocket, nine hundred.",
+     "text": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at four Eastern. Rocket, nine hundred.",
      "id": "promo-serials-et",
-     "spoken": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at four Eastern, and Jonathan Thomas and His Christmas on the Moon at five. Rocket, nine hundred.",
+     "spoken": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at four Eastern. Rocket, nine hundred.",
      "file": "rocket/promo-serials-et.mp3",
-     "seconds": 9.88,
+     "seconds": 7.62,
      "voice": [
       0.41,
-      9.17
+      6.93
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
      "promo": "serials",
      "zone": "ct",
-     "text": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at three, and Jonathan Thomas and His Christmas on the Moon at four. Rocket, nine hundred.",
+     "text": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at three. Rocket, nine hundred.",
      "id": "promo-serials-ct",
-     "spoken": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at three, and Jonathan Thomas and His Christmas on the Moon at four. Rocket, nine hundred.",
+     "spoken": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at three. Rocket, nine hundred.",
      "file": "rocket/promo-serials-ct.mp3",
-     "seconds": 9.4,
+     "seconds": 7.17,
      "voice": [
-      0.41,
-      8.7
+      0.4,
+      6.5
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
      "promo": "serials",
      "zone": "mt",
-     "text": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at two, and Jonathan Thomas and His Christmas on the Moon at three. Rocket, nine hundred.",
+     "text": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at two. Rocket, nine hundred.",
      "id": "promo-serials-mt",
-     "spoken": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at two, and Jonathan Thomas and His Christmas on the Moon at three. Rocket, nine hundred.",
+     "spoken": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at two. Rocket, nine hundred.",
      "file": "rocket/promo-serials-mt.mp3",
-     "seconds": 9.32,
+     "seconds": 7.2,
      "voice": [
-      0.41,
-      8.63
+      0.4,
+      6.51
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
      "promo": "serials",
      "zone": "pt",
-     "text": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at one, and Jonathan Thomas and His Christmas on the Moon at two. Rocket, nine hundred.",
+     "text": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at one. Rocket, nine hundred.",
      "id": "promo-serials-pt",
-     "spoken": "Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at one, and Jonathan Thomas and His Christmas on the Moon at two. Rocket, nine hundred.",
+     "spoken": "Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at one. Rocket, nine hundred.",
      "file": "rocket/promo-serials-pt.mp3",
-     "seconds": 9.3,
+     "seconds": 7.2,
      "voice": [
-      0.41,
-      8.6
+      0.4,
+      6.53
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-09"
     },
     {
      "kind": "promo",
