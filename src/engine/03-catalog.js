@@ -40,14 +40,16 @@ function parseCatalog(C) {
     P['night_' + key] = (C[key].n || []).map((nt) => ({ a: nt.a, e: nt.e, x: nt.x, items: nt.p.map((q) => { const [f, d, t, y] = sp(q.e); return Object.assign({ k: 'prog', id: q.i, f, d: +d, t, a: q.n, y, gr: 1 }, q.at != null ? { fx: q.at } : {}); }) }));
   }
   // Story Hour's stories, each a program: a story, or a story read in parts (its files marked n/of after the writer,
-  // research/library/build.py), its parts in order, back to back, and none of it if a part is held out ('whole').
+  // research/library/build.py), its parts in order, back to back, and none of it if a part is held out ('whole'). A
+  // part carries its story's name after the mark (bk), which the page gives the whole program (Matt's report of 8 Dec
+  // 2026: A Christmas Carol showed as its first part); a week drafted before the name was there has none.
   // From a crate ('o', tools/ndlib.py story_crate, from the week of 7 Dec 2026) they play in the crate's order, each
   // story marked ('crate') so holding out a file keeps it.
   P.stories = [];
   for (const s of C.storytime.s) {
     let open = null; // a story in parts still taking its parts
     for (const e of s.e) {
-      const [f, d, t, a, pt] = sp(e), [n, of] = pt ? pt.split('/').map(Number) : [1, 1], it = { k: 'prog', id: s.i, f, d: +d, t, a, x: 'LibriVox' };
+      const [f, d, t, a, pt, bk] = sp(e), [n, of] = pt ? pt.split('/').map(Number) : [1, 1], it = Object.assign({ k: 'prog', id: s.i, f, d: +d, t, a, x: 'LibriVox' }, bk ? { bk } : {});
       if (open && n === open.items.length + 1 && of === open.whole) open.items.push(it);
       else P.stories.push((open = Object.assign({ items: [it], meta: null }, of > 1 ? { whole: of } : {}, C.storytime.o != null ? { crate: 1 } : {})));
       if (!open.whole || open.items.length === open.whole) open = null;

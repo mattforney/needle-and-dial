@@ -1398,9 +1398,19 @@ STORY_SKIP = {'Christmas'}  # candidates.py's families Story Hour's year doesn't
 # candidates.py DIALECT). He heard Irvin S. Cobb's and Octavus Roy Cohen's and approved them (5 Dec 2026).
 DIALECT_HEARD = re.compile(r'irvin s\. cobb|octavus roy cohen', re.I)
 TRACK = re.compile(r'^\s*(\d{1,3})\b\s*[-–.:]?\s*(?=\D)')
-NUMBER = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
-PART = re.compile(r'\b(?:part|chapter)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|[ivx]+)\b', re.I)
-ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9, 'x': 10}
+NUMBER = {w: n + 1 for n, w in enumerate('one two three four five six seven eight nine ten eleven twelve thirteen fourteen '
+                                          'fifteen sixteen seventeen eighteen nineteen twenty'.split())}
+# A part by its number: "Part 2", "Chapter XIV", "Part Eleven", or a stave, as A Christmas Carol's are (Matt's report of
+# 8 Dec 2026, of its parts on Christmas Eve: works in parts should play, and be named, whole in regular weeks too).
+PART = re.compile(r'\b(?:part|chapter|stave)\s+(\d+|' + '|'.join(NUMBER) + r'|[ivxl]+)\b', re.I)
+
+
+def roman(w):
+    """A Roman numeral's value (to 89), or None for letters that aren't one."""
+    if not w or not re.fullmatch(r'(xl|l?x{0,3})(ix|iv|v?i{0,3})', w):
+        return None
+    v = {'i': 1, 'v': 5, 'x': 10, 'l': 50}
+    return sum(-v[a] if v[a] < v.get(b, 0) else v[a] for a, b in zip(w, w[1:] + ' ', strict=True))
 
 
 def unmangle(t):
@@ -1438,9 +1448,26 @@ def story_part(title):
     if not ms:
         return None
     m, w = ms[-1], ms[-1].group(1).lower()
-    n = int(w) if w.isdigit() else NUMBER.get(w) or ROMAN.get(w)
+    n = int(w) if w.isdigit() else NUMBER.get(w) or roman(w)
     base = re.sub(r'[\s,:;.\-–("“”]+$', '', title[:m.start()]).strip()
     return (base, n, m.group(0).lower().startswith('chapter')) if base and n else None
+
+
+def story_name(rows):
+    """A story read in parts by its own name, which the page gives the whole program, the part playing on the card
+    (Matt's report of 8 Dec 2026: A Christmas Carol showed as its first part through all of it): the title its parts give
+    without the part, the one most of them give or, of as many, the longest, so a typist's slip in one ("A Scap of
+    Paper") gives way. What comes before the part loses its separators and a full stop ("It Could Be Anything. Part
+    1"), not an initial's ("Portrait of W.H. Chapter 1"), and a quotation mark it leaves open."""
+    names = []
+    for r in rows:
+        ms = list(PART.finditer(r[2])) if story_part(r[2]) else []
+        if not ms:
+            continue
+        b = re.sub(r'(?<![A-Z])\.$', '', re.sub(r'[\s,:;\-–—(]+$', '', r[2][:ms[-1].start()])).strip()
+        b = b.strip('"') if b.count('"') % 2 else b
+        names.append(b.strip('“”') if b.count('“') != b.count('”') else b)
+    return max(dict.fromkeys(names), key=lambda x: (names.count(x), len(x))) if names else ''
 
 
 def same_story(a, b):
@@ -1553,8 +1580,8 @@ def storytime(screen):
     by = defaultdict(list)
     for u in units:
         if id(u) in keep:
-            n = len(u[1])
-            by[u[0]] += [f'{f}|{round(sec)}|{t}|{a}' + (f'|{k + 1}/{n}' if n > 1 else '') for k, (f, sec, t, a) in enumerate(u[1])]
+            n, name = len(u[1]), story_name(u[1])
+            by[u[0]] += [f'{f}|{round(sec)}|{t}|{a}' + (f'|{k + 1}/{n}|{name}' if n > 1 else '') for k, (f, sec, t, a) in enumerate(u[1])]
     # Each collection's genre, by its title (candidates.py's families), for the genre hours of the program blocks
     # (tools/blocks.py, from 4 Jan 2027): children's, ghost and horror, science fiction, mystery and detective; any other
     # collection is the general short stories, which play the rest of the day.

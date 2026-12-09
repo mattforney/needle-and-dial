@@ -747,21 +747,24 @@ async function partsLate(browser) {
 }
 
 // A story read in parts plays as one program on Story Hour (Matt's report of 8 Dec 2026: A Christmas Carol showed as
-// "Preface and Stave 1" through its every stave): during its second part, the dial's row and the Radio Log name the
-// story, not its first part, and the card names the story with the part now playing. The first such second part in
-// the page's weeks, a Christmas serial's or a story's from the week's crate, the page's clock moved to it; none, no check.
-const PART_OF = /^(.+?)[\s,:;\u2013\u2014-]*\(?\b((?:part|chapter)\s+(?:\d+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b.*?)\)?$/i;
+// "Preface and Stave 1" through its every stave; and his ask that the library's stories in parts be named the same
+// way): during its second part, the dial's row and the Radio Log name the story, not its first part, and the card
+// names the story with the part now playing. The first such second part in the page's weeks, a library story's if
+// there is one (from a week drafted since its parts carry its name), else a Christmas serial's, the page's clock moved
+// to it; none, no check.
 async function storyInParts(browser) {
   const name = 'a story in parts: the dial and the Radio Log name the story, the card the story and its part';
   const S = snapshotted && api.STATIONS.find((x) => x.key === 'storytime');
-  let found = null;
-  for (let w = S ? weekAt(tnow()) : 0; S && w < weekAt(tnow()) + 4 && !found; w++) {
-    const base = weekStart(w), segs = SCH.forWeek(S, w);
-    const g = segs.find((x) => x.k === 'prog' && x.pi === 1 && (x.of > 1 || (x.p && x.p.items && x.p.items.length > 1)) && base + x.s > tnow() + 60 && (x.bk || PART_OF.test(x.t)));
-    if (g) found = { at: base + g.s + 90, seg: g, head: segs.filter((x) => x.s < g.s && x.pi === 0).pop() };
-  }
+  const pick = (want) => {
+    for (let w = weekAt(tnow()); w < weekAt(tnow()) + 4; w++) {
+      const base = weekStart(w), segs = SCH.forWeek(S, w), g = segs.find((x) => x.k === 'prog' && x.pi === 1 && x.bk && want(x) && base + x.s > tnow() + 60);
+      if (g) return { at: base + g.s + 90, seg: g, head: segs.filter((x) => x.s < g.s && x.pi === 0).pop() };
+    }
+    return null;
+  };
+  const found = S && (pick((x) => !x.hk) || pick((x) => !!x.hk));
   if (!found) return { name: name + ' (no story in parts on the page)', ok: true, problems: [], log: '' };
-  const m = found.seg.bk ? null : PART_OF.exec(found.seg.t), story = found.seg.bk || m[1].trim();
+  const story = found.seg.bk;
   const t = await weeksPage(browser, {}, '&at=' + encodeURIComponent(new Date(found.at * 1000).toISOString())), { page } = t, problems = [];
   if (!(await started(page, 15000))) problems.push('the radio never started');
   else {
