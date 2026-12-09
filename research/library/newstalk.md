@@ -4,175 +4,161 @@ Matt's calls of 9 Dec 2026: after a listener's sunset, distant clear-channel sta
 
 | Group | Candidate | Items | Dated before 1976 | Hours in the 25 most downloaded | Stream-only of those | Licensed (CC or PD) of those | Years | Collections |
 |---|---|---|---|---|---|---|---|---|
-| News | OTRR news and wartime sets | 4 | 0 of 4 dated | 51 | 0 of 4 | 3 of 4 | 2011–2018 | oldtimeradio, lumedwards, radioprograms, fav-michael_hep |
-| News | Old-time radio newscasts | 509 | 284 of 296 dated | 1,343 | 0 of 25 | 14 of 25 | 1932–2019 | radioprograms, oldtimeradio, airchecks-misc, airchecks |
-| News | World War II on the radio | 39,538 | 148 of 393 dated | 1,021 | 0 of 25 | 16 of 25 | 1930–2026 | radioprograms, audio_news, wwIIarchive-audio, stream_only |
-| Commentary | Commentators | 1,443 | 223 of 322 dated | 38 | 0 of 25 | 3 of 25 | 1911–2026 | radioprograms, oldtimeradio, 78rpm, georgeblood |
-| Forums | Public-affairs forums and interviews | 1,487 | 23 of 263 dated | 253 | 0 of 25 | 19 of 25 | 1916–2026 | podcasts, podcasts_miscellaneous, ourmedia, radioprograms |
-| Talk | Talk hosts | 2,149 | 163 of 363 dated | 1,137 | 0 of 25 | 23 of 25 | 1937–2025 | radioprograms, oldtimeradio, bobandraytoaster, hifidelity_potpourri |
+| News | Newscasts | 318,007 | 51 of 284 dated | 634 | 5 of 25 | 7 of 25 | 1920–2026 | radioprograms, airchecks, airchecks-misc, radiostationarchives |
+| News | Wartime news and documentaries | 731 | 237 of 493 dated | 223 | 0 of 25 | 18 of 25 | 1923–2026 | radioprograms, radio4all_net, oldtimeradio, fav-david_smith1967 |
+| Commentary | Commentators | 617 | 256 of 370 dated | 9 | 0 of 25 | 7 of 25 | 1921–2026 | radioprograms, oldtimeradio, radioindex, fav-user391773 |
+| Forums | Public-affairs forums and interviews | 325 | 142 of 322 dated | 47 | 0 of 25 | 20 of 25 | 1935–2025 | radioprograms, radioshowinbox, radioshowarchive, oldtimeradio |
+| Talk | Talk hosts | 2,186 | 171 of 378 dated | 1,137 | 0 of 25 | 23 of 25 | 1937–2026 | radioprograms, oldtimeradio, bobandraytoaster, hifidelity_potpourri |
 | Talk | NBC Monitor | 6 | 4 of 6 dated | 19 | 0 of 6 | 0 of 6 | 1956–2026 | fav-lemsportsinterviews, fav-eli_l, radioprograms, fav-bruglu |
-| Public domain | Voice of America | 67,188 | 8 of 390 dated | 35 | 13 of 25 | 10 of 25 | 1920–2025 | audio_news, VOANewscasts, radioprograms, stream_only |
+| Public domain | Voice of America, before 1980 | 23 | 19 of 23 dated | 17 | 2 of 23 | 6 of 23 | 1942–1979 | radioprograms, airchecks, americana, airchecks-misc |
 | Public domain | Armed Forces Radio | 481 | 204 of 221 dated | 489 | 0 of 25 | 23 of 25 | 1937–2026 | radioprograms, oldtimeradio, armedforcesradioservice, fav-djstet |
 
-## OTRR news and wartime sets (News)
+## Newscasts (News)
 
-Query: `(identifier:OTRR_* OR identifier:Otrr_*) AND (title:news OR title:newscast OR title:commentary OR title:war OR title:"d-day")`
+Query: `(collection:oldtimeradio OR collection:radioprograms OR identifier:OTRR_* OR identifier:Otrr_* OR subject:"old time radio" OR subject:otr) AND (title:(news OR newscast OR newscasts OR "news of the world" OR "world news" OR "news roundup") OR subject:(news OR newscasts))`
 
-4 items. The most downloaded, read whole:
-
-| Item | Title | Year | Downloads | Files | Hours | Stream-only | Licence |
-|---|---|---|---|---|---|---|---|
-| OTRR_Sound_of_War_Singles | The Sound of War - Single Episodes | 2011 | 56455 | 18 | 7.8 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
-| OTRR_Words_At_War_Singles | Words at War - Single Episodes | 2018 | 21865 | 90 | 42.7 |  |  |
-| OTRR_Certified_Sound_of_War | The Sound of War | 2011 | 13409 | 0 | 0.0 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
-| OTRR_Certified_Words_at_War | Words at War | 2017 | 5941 | 0 | 0.0 |  | http://creativecommons.org/licenses/by-nc-nd/4.0/ |
-
-## Old-time radio newscasts (News)
-
-Query: `mediatype:audio AND (subject:"old time radio" OR subject:otr OR collection:oldtimeradio) AND (title:newscast OR title:"news of the world" OR title:"world news" OR title:"news roundup" OR subject:news OR subject:newscasts)`
-
-509 items. The most downloaded, read whole:
+318,007 items. The most downloaded, read whole:
 
 | Item | Title | Year | Downloads | Files | Hours | Stream-only | Licence |
 |---|---|---|---|---|---|---|---|
-| news01 | News reports 01 |  | 338115 | 229 | 25.7 |  | http://creativecommons.org/licenses/publicdomain/ |
+| radio | Radio News Archive |  | 120604277 | 0 | 0.0 |  |  |
+| radio24 | Radio 24 |  | 2610306 | 0 | 0.0 |  |  |
+| Radio-KFNX-1100-AM | KFNX 1100 AM [News-Talk Radio] |  | 837607 | 0 | 0.0 | yes |  |
+| Radio-WGCH-1490-AM | WGCH 1490 AM [News Talk AM 1490] |  | 803630 | 0 | 0.0 | yes |  |
+| Radio-WDBO-96-5-FM | WDBO 96.5 FM [News 96.5 WDBO] |  | 718881 | 0 | 0.0 | yes |  |
+| Radio-KGUM-567-AM | KGUM 567 AM [News Talk K57] |  | 678760 | 0 | 0.0 | yes |  |
+| Radio-WACV-93-1-FM | WACV 93.1 FM [News Talk 93.1] |  | 665858 | 0 | 0.0 | yes |  |
+| news01 | News reports 01 |  | 337581 | 229 | 25.7 |  | http://creativecommons.org/licenses/publicdomain/ |
 | OTRR_American_History_Singles | American History Through The Eyes Of Radio - Single Episodes | 2008 | 238022 | 550 | 157.6 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/u |
 | WWII_News_1944 | WWII News and Related Sound files from 1944 | 1944 | 137700 | 206 | 38.7 |  | http://creativecommons.org/licenses/publicdomain/ |
-| 1945RadioNews | 1945 Radio News | 1945 | 106953 | 435 | 86.1 |  |  |
-| WWII_News_1945 | WWII News and Related Sound files from 1945 | 1945 | 88027 | 144 | 24.6 |  | http://creativecommons.org/licenses/publicdomain/ |
-| WWII_News_1941 | WWII News and Related Sound files from 1941 | 1941 | 86337 | 120 | 21.6 |  | http://creativecommons.org/licenses/publicdomain/ |
-| 1940RadioNews | 1940 Radio News | 1940 | 85408 | 189 | 25.8 |  |  |
-| WWII_News_1940 | WWII News and Related Sound files from 1940 | 1940 | 84464 | 117 | 11.3 |  | http://creativecommons.org/licenses/publicdomain/ |
-| 1941RadioNews | 1941 Radio News | 1941 | 83893 | 202 | 48.6 |  |  |
-| news02 | News Reports 02 |  | 76088 | 55 | 13.1 |  | http://creativecommons.org/licenses/publicdomain/ |
-| 1943RadioNews | 1943 Radio News | 1943 | 64352 | 216 | 48.6 |  |  |
-| 1942RadioNews | 1942 Radio News | 1942 | 54661 | 131 | 29.1 |  |  |
-| WWII_News_1943 | WWII News and Related Sound files from 1943 | 1943 | 50870 | 87 | 16.7 |  | http://creativecommons.org/licenses/publicdomain/ |
-| WWII_News_1939 | WWII News and Related Sound files from 1939 | 1939 | 49206 | 85 | 5.7 |  | http://creativecommons.org/licenses/publicdomain/ |
-| WWII_News_1938 | WWII News and Related Sound files from 1938 | 1938 | 49180 | 44 | 4.7 |  | http://creativecommons.org/licenses/publicdomain/ |
-| 1939RadioNews | 1939 Radio News | 1939 | 47497 | 94 | 9.9 |  |  |
-| 1950-1959RadioNews | 1950-1959 Radio News | 1950 | 42416 | 109 | 46.7 |  |  |
-| WWII_News_1942 | WWII News and Related Sound files from 1942 | 1942 | 38695 | 41 | 4.4 |  | http://creativecommons.org/licenses/publicdomain/ |
-| OTRR_Soldiers_Of_The_Press_Singles | Soldiers of the Press - Single Episodes | 2019 | 38598 | 40 | 8.3 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/u |
-| 1938RadioNews | 1938 Radio News | 1938 | 28686 | 44 | 8.5 |  |  |
-| OTRR_Certified_American_History | American History Through the Eyes of Radio | 2008 | 28404 | 0 | 0.0 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/u |
-| 1947RadioNews | 1947 Radio News | 1947 | 27414 | 58 | 17.0 |  |  |
-| OTRR_Jack_Benny_Singles_GuestStar_02 | Jack Benny - Single Episodes - As A Guest Star 2 | 2019 | 26634 | 72 | 50.1 |  |  |
-| NewsFromThe30sThroughThe70s | News From The 30's Through The 70's | 2019 | 20204 | 2374 | 607.7 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
-| OTRR_Jack_Benny_Singles_GuestStar_01 | Jack Benny - Single Episodes - As A Guest Star 1 | 2019 | 20015 | 52 | 32.4 |  |  |
-
-## World War II on the radio (News)
-
-Query: `mediatype:audio AND (subject:"world war, 1939-1945" OR subject:"world war ii" OR subject:wwii OR subject:ww2) AND (subject:radio OR subject:news OR subject:broadcasting OR subject:"old time radio")`
-
-39,538 items. The most downloaded, read whole:
-
-| Item | Title | Year | Downloads | Files | Hours | Stream-only | Licence |
-|---|---|---|---|---|---|---|---|
-| Winston_Churchill | Winston Churchill Speeches and Radio Broadcasts |  | 910091 | 105 | 22.3 |  | http://creativecommons.org/licenses/publicdomain/ |
-| news01 | News reports 01 |  | 338115 | 229 | 25.7 |  | http://creativecommons.org/licenses/publicdomain/ |
-| OTRR_American_History_Singles | American History Through The Eyes Of Radio - Single Episodes | 2008 | 238022 | 550 | 157.6 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/u |
-| OTRR_Cloak_and_Dagger_Singles | Cloak and Dagger - Single Episodes | 2011 | 219098 | 22 | 10.8 |  | http://creativecommons.org/licenses/by-nc-nd/2.5/ |
-| thewarotr | The War Old Time Radio Podcast |  | 139133 | 283 | 166.8 |  |  |
-| WWII_News_1944 | WWII News and Related Sound files from 1944 | 1944 | 137700 | 206 | 38.7 |  | http://creativecommons.org/licenses/publicdomain/ |
+| idiocracia-2006-brrip-m-720p-x-264-ac-3-es | Idiocracia ( 2006) |  | 131400 | 0 | 0.0 |  |  |
 | 1944RadioNews | 1944 Radio News | 1944 | 129543 | 484 | 103.4 |  |  |
+| workers-power-4ZZZ | Workers Power 4ZZZ |  | 124831 | 0 | 0.0 |  |  |
 | 1945RadioNews | 1945 Radio News | 1945 | 106953 | 435 | 86.1 |  |  |
-| OTRR_Pacific_Story_Singles | The Pacific Story - Single Episodes | 2007 | 91189 | 169 | 83.3 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
 | WWII_News_1945 | WWII News and Related Sound files from 1945 | 1945 | 88027 | 144 | 24.6 |  | http://creativecommons.org/licenses/publicdomain/ |
 | WWII_News_1941 | WWII News and Related Sound files from 1941 | 1941 | 86337 | 120 | 21.6 |  | http://creativecommons.org/licenses/publicdomain/ |
 | 1940RadioNews | 1940 Radio News | 1940 | 85408 | 189 | 25.8 |  |  |
 | WWII_News_1940 | WWII News and Related Sound files from 1940 | 1940 | 84464 | 117 | 11.3 |  | http://creativecommons.org/licenses/publicdomain/ |
 | 1941RadioNews | 1941 Radio News | 1941 | 83893 | 202 | 48.6 |  |  |
+| global_news_radio | Global News |  | 81607 | 0 | 0.0 |  |  |
+| news02 | News Reports 02 |  | 76054 | 55 | 13.1 |  | http://creativecommons.org/licenses/publicdomain/ |
+| dissidentisland | Dissident Island Radio |  | 67511 | 0 | 0.0 |  |  |
 | 1943RadioNews | 1943 Radio News | 1943 | 64352 | 216 | 48.6 |  |  |
-| OTRR_Sound_of_War_Singles | The Sound of War - Single Episodes | 2011 | 56455 | 18 | 7.8 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
+| hkcnews-china-team | 【Hong Kong Citizen News 眾新聞】：《眾新聞中國組》 | 2021 | 63338 | 0 | 0.0 |  |  |
 | 1942RadioNews | 1942 Radio News | 1942 | 54661 | 131 | 29.1 |  |  |
+
+## Wartime news and documentaries (News)
+
+Query: `(collection:oldtimeradio OR collection:radioprograms OR identifier:OTRR_* OR identifier:Otrr_* OR subject:"old time radio" OR subject:otr) AND title:(war OR wwii OR "d-day" OR "pearl harbor" OR "v-e day" OR "v-j day") AND title:(news OR report OR words OR sound)`
+
+731 items. The most downloaded, read whole:
+
+| Item | Title | Year | Downloads | Files | Hours | Stream-only | Licence |
+|---|---|---|---|---|---|---|---|
+| WWII_News_1944 | WWII News and Related Sound files from 1944 | 1944 | 137700 | 206 | 38.7 |  | http://creativecommons.org/licenses/publicdomain/ |
+| WWII_News_1945 | WWII News and Related Sound files from 1945 | 1945 | 88027 | 144 | 24.6 |  | http://creativecommons.org/licenses/publicdomain/ |
+| WWII_News_1941 | WWII News and Related Sound files from 1941 | 1941 | 86337 | 120 | 21.6 |  | http://creativecommons.org/licenses/publicdomain/ |
+| WWII_News_1940 | WWII News and Related Sound files from 1940 | 1940 | 84464 | 117 | 11.3 |  | http://creativecommons.org/licenses/publicdomain/ |
+| OTRR_Sound_of_War_Singles | The Sound of War - Single Episodes | 2011 | 56455 | 18 | 7.8 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
 | WWII_News_1943 | WWII News and Related Sound files from 1943 | 1943 | 50870 | 87 | 16.7 |  | http://creativecommons.org/licenses/publicdomain/ |
 | WWII_News_1939 | WWII News and Related Sound files from 1939 | 1939 | 49206 | 85 | 5.7 |  | http://creativecommons.org/licenses/publicdomain/ |
 | WWII_News_1938 | WWII News and Related Sound files from 1938 | 1938 | 49180 | 44 | 4.7 |  | http://creativecommons.org/licenses/publicdomain/ |
-| 1930-1937RadioNews | 1930-1937 Radio News | 1930 | 47543 | 85 | 41.6 |  |  |
-| 1939RadioNews | 1939 Radio News | 1939 | 47497 | 94 | 9.9 |  |  |
 | WWII_News_1942 | WWII News and Related Sound files from 1942 | 1942 | 38695 | 41 | 4.4 |  | http://creativecommons.org/licenses/publicdomain/ |
-| OTRR_Soldiers_Of_The_Press_Singles | Soldiers of the Press - Single Episodes | 2019 | 38598 | 40 | 8.3 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/u |
-| firesidechats_1705_librivox | The Fireside Chats | 2017 | 38265 | 62 | 18.1 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
+| WordsAtWar_995 | Words At War |  | 32242 | 83 | 40.4 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
+| OTRR_Words_At_War_Singles | Words at War - Single Episodes | 2018 | 21865 | 90 | 42.7 |  |  |
+| Japanese_Surrender_News_1 | WWII News 1945-08-14 19:05 Japanese Surrender | 1945 | 15849 | 1 | 0.2 |  |  |
+| WWII_News_1933 | WWII News and Related Sound files from 1933 | 1933 | 15414 | 29 | 0.8 |  | http://creativecommons.org/licenses/publicdomain/ |
+| OTRR_Certified_Sound_of_War | The Sound of War | 2011 | 13409 | 0 | 0.0 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
+| WWII_News_1932 | WWII News and Related Sound files from 1932 | 1932 | 13294 | 23 | 1.1 |  | http://creativecommons.org/licenses/publicdomain/ |
+| WWII_News_19410518_Walter_Winchell | WWII News 1941-05-18 Walter Winchell | 1941 | 12930 | 1 | 0.2 |  |  |
+| WWII_News_1936 | WWII News and Related Sound files from 1936 | 1936 | 8385 | 18 | 0.6 |  | http://creativecommons.org/licenses/publicdomain/ |
+| WWII_News_19450422_Walter_Winchell | WWII News 1945-04-22 Walter Winchell | 1945 | 8198 | 1 | 0.2 |  |  |
+| WWII_News_19450225_Walter_Winchell | WWII News 1945-02-25 Walter Winchell | 1945 | 7455 | 1 | 0.2 |  |  |
+| WWII_News_19450506_Walter_Winchell | WWII News 1945-05-06 Walter Winchell | 1945 | 6091 | 1 | 0.2 |  |  |
+| OTRR_Certified_Words_at_War | Words at War | 2017 | 5941 | 0 | 0.0 |  | http://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| WWII_News_1937 | WWII News and Related Sound files from 1937 | 1937 | 5292 | 6 | 0.3 |  | http://creativecommons.org/licenses/publicdomain/ |
+| WWII_News_1934 | WWII News and Related Sound files from 1934 | 1934 | 5263 | 6 | 0.2 |  | http://creativecommons.org/licenses/publicdomain/ |
+| NewsFlashPearlHarbor | News Flash Describing The Japanese Attack On Pearl Harbor, 1 | 1941 | 5130 | 1 | 0.2 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
+| WWII_News_19450422_Drew_Pearson | WWII News 1945-04-22 Drew Pearson | 1945 | 4707 | 1 | 0.2 |  |  |
 
 ## Commentators (Commentary)
 
-Query: `mediatype:audio AND (title:(murrow OR kaltenborn OR heatter OR winchell OR "lowell thomas" OR "fulton lewis" OR "paul harvey" OR "drew pearson" OR "elmer davis" OR "gram swing" OR sevareid OR "edward p. morgan") OR creator:(murrow OR kaltenborn OR heatter OR winchell OR "lowell thomas" OR "fulton lewis" OR "paul harvey" OR "drew pearson" OR "elmer davis" OR sevareid))`
+Query: `(collection:oldtimeradio OR collection:radioprograms OR identifier:OTRR_* OR identifier:Otrr_* OR subject:"old time radio" OR subject:otr) AND (title:(murrow OR kaltenborn OR heatter OR winchell OR "lowell thomas" OR "fulton lewis" OR "paul harvey" OR "drew pearson" OR "elmer davis" OR "gram swing" OR sevareid OR "edward p. morgan" OR "morgan beatty" OR "john w. vandercook") OR creator:(murrow OR kaltenborn OR heatter OR winchell OR "lowell thomas" OR "fulton lewis" OR "paul harvey" OR "drew pearson" OR "elmer davis" OR sevareid))`
 
-1,443 items. The most downloaded, read whole:
+617 items. The most downloaded, read whole:
 
 | Item | Title | Year | Downloads | Files | Hours | Stream-only | Licence |
 |---|---|---|---|---|---|---|---|
-| smfcc003 | ...Gives You Wanderlust and Cocaine |  | 104685 | 24 | 1.5 |  |  |
-| brewstersmillions_2207_librivox | Brewster's Millions | 2022 | 31879 | 8 | 6.5 |  |  |
-| countlucknerseadevil_2605_librivox | Count Luckner, The Sea Devil | 2026 | 29639 | 56 | 18.6 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
-| lightnin_2105_librivox | Lightnin' | 2021 | 14077 | 12 | 7.6 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
 | WWII_News_19410518_Walter_Winchell | WWII News 1941-05-18 Walter Winchell | 1941 | 12930 | 1 | 0.2 |  |  |
 | WWII_News_19450422_Walter_Winchell | WWII News 1945-04-22 Walter Winchell | 1945 | 8198 | 1 | 0.2 |  |  |
-| PaulHarveyNews1966 | Paul Harvey News 1966 | 1966 | 7684 | 1 | 0.3 |  | http://creativecommons.org/licenses/by-nc/3.0/us/ |
 | WWII_News_19450225_Walter_Winchell | WWII News 1945-02-25 Walter Winchell | 1945 | 7455 | 1 | 0.2 |  |  |
-| 78_drew-pearson-may-13-1945_drew-pearson_gbia0281433b | DREW PEARSON. (MAY 13 1945) | 1945 | 6845 | 1 | 0.2 |  |  |
-| 78_drew-pearson-jul-22-1945_drew-pearson_gbia0281449a | DREW PEARSON (JUL 22 1945) | 1945 | 6727 | 1 | 0.2 |  |  |
-| 78_lowell-thomas-tues-may-8-1945_lowell-thomas_gbia0281471a | LOWELL THOMAS (TUES, MAY 8, 1945) | 1945 | 6589 | 1 | 0.2 |  |  |
-| 78_drew-pearson-7-pm-wjz-aug-5-1945_drew-pearson_gbia0281431a | DREW PEARSON (7 P.M. W.J.Z.) - AUG 5 1945 | 1945 | 6564 | 1 | 0.2 |  |  |
-| 78_drew-pearson-may-6-1945_drew-pearson_gbia0281474a | DREW PEARSON (MAY 6, 1945) | 1945 | 6397 | 1 | 0.2 |  |  |
-| 78_drew-pearson-sun-apr-22-1945_drew-pearson_gbia0281465a | DREW PEARSON (SUN - APR. 22 - 1945) | 1945 | 6278 | 1 | 0.2 |  |  |
-| 78_subsitutes-for-walter-winchell-aug-12-1945_walter-winchell_gbia0281435a | SUBSITUTES FOR WALTER WINCHELL (AUG 12 1945) | 1945 | 6260 | 1 | 0.2 |  |  |
-| 78_drew-pearson-may-27-1945_drew-pearson_gbia0281434b | DREW PEARSON (MAY 27 - 1945) | 1945 | 6245 | 1 | 0.2 |  |  |
-| 78_walter-winchell-may-13-1945_walter-winchell_gbia0281433a | WALTER WINCHELL. (MAY 13 1945) | 1945 | 6168 | 1 | 0.2 |  |  |
 | WWII_News_19450506_Walter_Winchell | WWII News 1945-05-06 Walter Winchell | 1945 | 6091 | 1 | 0.2 |  |  |
-| 78_walter-winchell-jul-22-1945_walter-winchell_gbia0281449b | WALTER WINCHELL (JUL 22 1945) | 1945 | 6050 | 1 | 0.2 |  |  |
-| 78_drew-pearson-july-29-1945_drew-pearson_gbia0281451a | DREW PEARSON (JULY 29, 1945) | 1945 | 6010 | 1 | 0.2 |  |  |
-| 78_walter-winchell-june-17-1945_walter-winchell_gbia0281440b | WALTER WINCHELL (JUNE, 17, 1945) | 1945 | 5981 | 1 | 0.2 |  |  |
-| 78_winchell-jul-15-1945_winchell_gbia0281441b | WINCHELL (JUL 15 1945) | 1945 | 5927 | 1 | 0.2 |  |  |
-| 78_walter-winchell-sep-23-1945_walter-winchell_gbia0281482b | WALTER WINCHELL (SEP 23 1945) | 1945 | 5888 | 1 | 0.2 |  |  |
-| 78_walter-winchell-may-20-1945_walter-winchell_gbia0281458b | WALTER WINCHELL (MAY 20, 1945) | 1945 | 5838 | 1 | 0.2 |  |  |
-| 78_walter-winchell-may-27-1945_walter-winchell_gbia0281434a | WALTER WINCHELL (MAY 27 1945) | 1945 | 5821 | 1 | 0.2 |  |  |
+| WWII_News_19450422_Drew_Pearson | WWII News 1945-04-22 Drew Pearson | 1945 | 4707 | 1 | 0.2 |  |  |
+| WWII_News_19450506_Drew_Pearson | WWII News 1945-05-06 Drew Pearson | 1945 | 4403 | 1 | 0.2 |  |  |
+| alvinkarpisandcharlesmanson | Paul Harvey - Alvin Karpis And Charles Manson |  | 2532 | 1 | 0.1 |  |  |
+| WeAreNotAlone-110108-EdwardR.Murrow | We Are Not Alone - 11/01/08 - Edward R. Murrow |  | 2114 | 1 | 1.1 |  |  |
+| this-is-edward-r.-murrow | This Is Edward R. Murrow |  | 1728 | 1 | 0.7 |  |  |
+| EdwardRMurrow450415AReportFromLondon | Edward R Murrow 45 04 15 A Report From London |  | 1447 | 1 | 0.2 |  |  |
+| WalterWinchellJHMC | Walter Winchell (Jergen's Journal) | 2021 | 1322 | 1 | 0.2 |  |  |
+| 08Cs9312s20a0704I | KSDO radio aircheck Dec.1993 San Diego w/Paul Harvey trk7( 2 | 2018 | 1241 | 10 | 0.8 |  |  |
+| HVKaltenbornCollection | The H. V. Kaltenborn Collection | 1961 | 1227 | 0 | 0.0 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
+| WalterWinchell411207JapaneseNationalsAreToBeInterned | Walter Winchell 41 12 07 Japanese Nationals Are To Be Intern |  | 835 | 1 | 0.2 |  |  |
+| EuropeNow | Europe Now, A First Hand Report | 1945 | 832 | 0 | 0.0 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
+| lowell-thomas-final-broadcast-cbs-radio | Lowell Thomas Final Broadcast CBS Radio |  | 609 | 2 | 0.2 |  |  |
+| EdwardR.MurrowNews510320UNTroopsFaceStiffOpposition | Edward R. Murrow News 51 03 20 UN Troops Face Stiff Oppositi |  | 543 | 1 | 0.2 |  |  |
+| TributeToEdMurrow1965 | Tribute To Edward R Murrow (1965) | 2016 | 480 | 1 | 0.0 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
+| TurningTheTables015EdwardRMurrowInICanHearItNowApril292017 | Turning The Tables 051 Edward R Murrow In I Can Hear It Now  | 2017 | 465 | 1 | 1.0 |  | http://creativecommons.org/licenses/by-nd/3.0/ |
+| news-reel.-parsons.-winchell.-garroway.-elson.t-03 | News Reel: Louella Parsons, Walt Winchell, D.Garroway, Bob E | 2025 | 174 | 7 | 1.7 |  | https://creativecommons.org/publicdomain/zero/1.0/ |
+| joy-boys-254a | Joy Boys - October 17, 1960 - Joy Boys, Morgan Beatty newsca | 1960 | 158 | 0 | 0.0 |  |  |
+| bigstory470917 | The Big Story - 1947-09-17 Case of the Cornered Cat [Walter  | 2026 | 133 | 1 | 0.5 |  |  |
+| edward-r.-murrow-cuts-reel.t-01 | Edward R. Murrow Cuts Reel | 2025 | 76 | 1 | 0.0 |  | https://creativecommons.org/publicdomain/zero/1.0/ |
+| newsmark.-tribute-to-edward-r-murrow.-dan-rather-reel.t-01 | Newsmark. Tribute To Edward R Murrow. Dan Rather 4/12/1985 | 2025 | 47 | 1 | 0.5 |  | https://creativecommons.org/publicdomain/zero/1.0/ |
+| 1664cd25-6d23-4311-b640-62f23470f741 | Paul Harvey the Rest of the Story Fight: Rocky Marciano vs.  |  | 44 | 1 | 0.1 |  |  |
 
 ## Public-affairs forums and interviews (Forums)
 
-Query: `mediatype:audio AND title:("town meeting of the air" OR "round table" OR "meet the press" OR "capitol cloakroom" OR "invitation to learning" OR "reviewing stand" OR "face the nation" OR "report to the nation" OR "american forum of the air" OR "people's platform" OR "wake up america")`
+Query: `(collection:oldtimeradio OR collection:radioprograms OR identifier:OTRR_* OR identifier:Otrr_* OR subject:"old time radio" OR subject:otr) AND title:("town meeting of the air" OR "round table" OR "meet the press" OR "capitol cloakroom" OR "invitation to learning" OR "reviewing stand" OR "face the nation" OR "report to the nation" OR "american forum of the air" OR "people's platform" OR "wake up america" OR "you and the world" OR "university of chicago")`
 
-1,487 items. The most downloaded, read whole:
+325 items. The most downloaded, read whole:
 
 | Item | Title | Year | Downloads | Files | Hours | Stream-only | Licence |
 |---|---|---|---|---|---|---|---|
-| talesofkingarthurandtheroundtableversion2_1511_librivox | Tales of King Arthur and the Round Table (version 2) | 2015 | 53056 | 46 | 9.0 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
-| talesofkingarthurandtheroundtable_1506_librivox | Tales Of King Arthur And The Round Table | 2015 | 51397 | 48 | 8.6 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
-| storychampionsofroundtable_1610_librivox | The Story of the Champions of the Round Table | 2016 | 24916 | 60 | 25.0 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
-| prolespodarchive | Proles of the Round Table Archive |  | 15496 | 67 | 129.2 |  |  |
-| kingarthurknightsofroundtable_2507_librivox | King Arthur and the Knights of the Round Table | 2025 | 15057 | 52 | 20.0 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
 | ATMOTA | America's Town Meeting of the Air |  | 14059 | 38 | 30.1 |  | http://creativecommons.org/licenses/publicdomain/ |
-| wholetthefrog | Who Let the Frogs Out?: A Round Table Discussion on the Far- | 2020 | 4928 | 1 | 2.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
-| HarlemQuijanoandPeterNikolaidisHardyRoundTableDiscussion | Hardy Round Table Discussion | 2008 | 4235 | 1 | 0.7 |  | http://creativecommons.org/licenses/by-nc-sa/3.0/ |
-| poorrichard | Round Table Discussion on State of the Alt-Right & Its Influ | 2018 | 3810 | 1 | 2.3 |  | http://creativecommons.org/licenses/by-nc-nd/4.0/ |
 | 19450809RadioReportAtomicBomb | Radio Report to the Nation on the Dropping of the Atomic Bom | 1945 | 3660 | 1 | 0.5 |  |  |
-| fusioncenter | Manufacturing Extremism: A Round Table Discussion | 2018 | 3616 | 1 | 1.5 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
-| 42-dungeons-dragons | KendallCast Movie Round Table - 42 - Dungeons & Dragons: Hon | 2024 | 3528 | 1 | 0.9 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
-| difinterviewprisonstrike | Inside, Outside, All On the Same Side: #PrisonStrike Round T | 2018 | 3393 | 1 | 1.1 |  | http://creativecommons.org/licenses/by-nc-nd/4.0/ |
-| groovin-magic-round-table-featuring-nino | [Diebuster] Groovin' Magic / ROUND TABLE featuring Nino | 2005 | 3182 | 3 | 0.2 |  |  |
-| rt090625 | Round Table 09-06-25 | 2025 | 3100 | 2 | 1.8 |  | https://creativecommons.org/licenses/by-sa/4.0/ |
-| roundtable082325 | Round Table 08-23-25 | 2025 | 3009 | 2 | 4.0 |  | https://creativecommons.org/licenses/by-sa/4.0/ |
-| TheAmericanRoundTable | The American Round Table |  | 2982 | 9 | 5.0 |  | http://creativecommons.org/licenses/by-nc-sa/3.0/ |
-| RoundTableFeat.Nino-LetMeBeWithYou | Round Table feat. Nino - Let me be with you |  | 2905 | 1 | 0.1 |  |  |
-| abolishiceroundtable | Round Table on #AbolishICE: Blockade, Commune, Defend | 2019 | 2840 | 1 | 0.9 |  | http://creativecommons.org/licenses/by-nc-nd/4.0/ |
-| MinorityRoundTableJul052007 | Minority Round Table Jul 05 2007 |  | 2497 | 1 | 3.3 |  | http://creativecommons.org/licenses/publicdomain/ |
-| vok193_games_roundtable | VoK 193: VideoGame Round table | 2015 | 2393 | 1 | 3.2 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
-| LOSTUnlockedNerdsoftheRoundTable | Nerds of the Round Table |  | 2144 | 1 | 0.8 |  | http://creativecommons.org/licenses/by/2.5/ |
-| MinorityRoundTableJun262007 | Minority Round Table Jun 26 2007 |  | 2122 | 1 | 2.0 |  | http://creativecommons.org/licenses/publicdomain/ |
-| PaulWheatonPermaculture029RoundTableAtLabiondoFarm | paul wheaton permaculture 029 Round Table at LaBiondo Farm |  | 2070 | 1 | 0.9 |  |  |
-| MTRT75 | Episode 75: Stories from the Round Table |  | 1988 | 1 | 0.6 |  |  |
+| censorshipsucks-round-table-radio-show-24-jul-24 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 24 JUL 24 | 2024 | 296 | 1 | 1.9 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| censorshipsucks-round-table-radio-show-4-feb-24 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 4 FEB 24 | 2024 | 180 | 1 | 2.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| 150331RoundTable | Changes - 150331 - Round Table | 2015 | 176 | 1 | 0.9 |  | http://creativecommons.org/licenses/by-sa/3.0/ |
+| censorshipsucks-round-table-radio-show-9-jun-24 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 9 JUN 24 | 2024 | 174 | 1 | 2.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| rosko-round-table | Rosko Round Table 1970 | 2024 | 167 | 1 | 0.8 |  |  |
+| round-table-goodies | R1 Round Table with The Goodies | 2024 | 144 | 1 | 0.5 |  |  |
+| TWIP-200816-BennisButtu | This Week In Palestine: Diana Buttu in conversation with Phy | 2020 | 139 | 1 | 0.9 |  | https://creativecommons.org/licenses/by-nc-sa/4.0/ |
+| the-algonquin-round-table-rises-again.-t.-2023-11-08-t-04-17-47-z-3808.0k-hz | The Algonquin Round Table Rises Again. T. 2023-11-08 T 04-17 | 2023 | 137 | 1 | 0.5 |  | https://creativecommons.org/publicdomain/mark/1.0/ |
+| censorshipsucks-round-table-radio-show-10-sept-25-charlie-kirk-assasination | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 10 SEPT 25 CHARLIE KI | 2025 | 130 | 0 | 0.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| annie-nightingale | Annie Nightingale Round Table | 2024 | 126 | 1 | 0.5 |  |  |
+| the-university-of-chicago-roundtable-03-april-17-1955-nbc-the-spell-of-baseball | The University Of Chicago Roundtable - NBC - From Second Gen | 1948 | 120 | 5 | 2.5 |  |  |
+| censorshipsucks-round-table-radio-show-20-nov-24 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 20 NOV 24 | 2024 | 101 | 1 | 1.9 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| censorshipsucks-round-table-radio-show-17-nov-24 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 17 NOV 24 | 2024 | 96 | 1 | 1.9 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| censorshipsucks-round-table-radio-show-5-oct-25 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 5 OCT 25 | 2025 | 95 | 0 | 0.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| censorshipsucks-round-table-radio-show-7-sept-25 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 7 SEPT 25 | 2025 | 90 | 0 | 0.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| censorshipsucks-round-table-radio-show-3-sept-25 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 3 SEPT 25 | 2025 | 88 | 0 | 0.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| censorshipsucks-round-table-radio-show-17-aug-25 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 17 AUG 25 | 2025 | 87 | 0 | 0.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| censorshipsucks-round-table-radio-table-27-jul-25 | CENSORSHIPSUCKS ROUND TABLE RADIO TABLE 27 JUL 25 | 2025 | 87 | 0 | 0.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| censorshipsucks-round-table-radio-show-31-aug-25 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 31 AUG 25 | 2025 | 86 | 0 | 0.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| censorshipsucks-round-table-radio-show-14-sept-25 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 14 SEPT 25 | 2025 | 86 | 0 | 0.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| censorshipsucks-round-table-radio-show-16-jul-25 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 16 JUL 25 | 2025 | 86 | 0 | 0.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| censorshipsucks-round-table-radio-show-30-jul-25 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 30 JUL 25 | 2025 | 86 | 0 | 0.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| censorshipsucks-round-table-radio-show-25-may-25 | CENSORSHIPSUCKS ROUND TABLE RADIO SHOW 25 MAY 25 | 2025 | 85 | 0 | 0.0 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
 
 ## Talk hosts (Talk)
 
-Query: `mediatype:audio AND (title:("long john nebel" OR "jean shepherd" OR "barry gray" OR "joe pyne" OR "barry farber" OR "bob and ray" OR "candy jones" OR "larry king") OR creator:("long john nebel" OR "jean shepherd" OR "barry gray" OR "joe pyne" OR "barry farber" OR "bob and ray"))`
+Query: `mediatype:audio AND (title:("long john nebel" OR "jean shepherd" OR "barry gray" OR "joe pyne" OR "barry farber" OR "bob and ray" OR "candy jones" OR "party line") OR creator:("long john nebel" OR "jean shepherd" OR "barry gray" OR "joe pyne" OR "barry farber" OR "bob and ray"))`
 
-2,149 items. The most downloaded, read whole:
+2,186 items. The most downloaded, read whole:
 
 | Item | Title | Year | Downloads | Files | Hours | Stream-only | Licence |
 |---|---|---|---|---|---|---|---|
 | JeanShepherd1965Pt1 | 1965Pt1 | 1965 | 510613 | 125 | 93.5 |  | http://creativecommons.org/licenses/publicdomain/ |
-| otr_bobandray | Bob and Ray |  | 479082 | 238 | 82.1 |  |  |
+| otr_bobandray | Bob and Ray |  | 478738 | 238 | 82.1 |  |  |
 | JeanShepherd1972 | 1972 |  | 375645 | 175 | 134.1 |  | http://creativecommons.org/licenses/publicdomain/ |
 | JeanShepherd1973 | 1973 |  | 350897 | 152 | 106.2 |  | http://creativecommons.org/licenses/publicdomain/ |
 | JeanShepherd1976 | 1976 |  | 216983 | 144 | 75.5 |  | http://creativecommons.org/licenses/publicdomain/ |
@@ -205,46 +191,44 @@ Query: `mediatype:audio AND title:monitor AND (title:nbc OR creator:nbc OR subje
 
 | Item | Title | Year | Downloads | Files | Hours | Stream-only | Licence |
 |---|---|---|---|---|---|---|---|
-| nbc-monitor-nbc-1958-10-04-groucho-marx-birthday-show-1963-rebroadcast | NBC Monitor (NBC) 1958 10/04 - Groucho Marx Birthday Show (1 | 1958 | 1481 | 1 | 0.8 |  |  |
+| nbc-monitor-nbc-1958-10-04-groucho-marx-birthday-show-1963-rebroadcast | NBC Monitor (NBC) 1958 10/04 - Groucho Marx Birthday Show (1 | 1958 | 1476 | 1 | 0.8 |  |  |
 | 1989-06-16_-_1989-06-18 | 1989-06-16 to 1989-06-18 International Shortwave & Satellite | 1989 | 1391 | 4 | 8.5 |  |  |
-| nbc-monitor-first-broadcast-6-12-1955-full-recording | NBC Monitor First Broadcast (6-12-1955) Full Recording | 2026 | 100 | 1 | 7.8 |  |  |
+| nbc-monitor-first-broadcast-6-12-1955-full-recording | NBC Monitor First Broadcast (6-12-1955) Full Recording | 2026 | 95 | 1 | 7.8 |  |  |
 | file-004_202505 | Steve Allen Tonight show with Roy Eldridge 1956? 2. NBC Moni | 1956 | 57 | 1 | 0.4 |  |  |
 | 70e14659-f9ca-4cc9-a6d2-7b80eb73c858 | Monitor 1967-12-17 NBC Monitor Holiday Edition | 1967 | 2 | 1 | 0.5 |  |  |
 | 77b502e8-8f6b-4ecd-9ead-f15e6b619ae1 | Monitor 1969-12 NBC Monitor: Christmas 1969 | 1969 | 1 | 1 | 0.9 |  |  |
 
-## Voice of America (Public domain)
+## Voice of America, before 1980 (Public domain)
 
-Query: `mediatype:audio AND (title:"voice of america" OR creator:"voice of america" OR subject:"voice of america")`
+Query: `mediatype:audio AND (title:"voice of america" OR creator:"voice of america" OR subject:"voice of america") AND date:[1940-01-01 TO 1979-12-31]`
 
-67,188 items. The most downloaded, read whole:
+23 items. The most downloaded, read whole:
 
 | Item | Title | Year | Downloads | Files | Hours | Stream-only | Licence |
 |---|---|---|---|---|---|---|---|
-| VoiceOfAmericaLesson01-40 | Voice Of America Lesson 40 درس 40 تعلم اللغة الانجليزية دروس |  | 169932 | 40 | 9.1 |  |  |
-| VoiceOfAmericaLesson_40 | Voice Of America Lesson 01-40 and lesson learn apprendre eng |  | 54255 | 39 | 8.8 |  |  |
-| Stonehenge | Stonehenge |  | 10610 | 1 | 0.2 |  | http://creativecommons.org/licenses/publicdomain/ |
-| VOA_Global_English_20200331_060000 | VOA [Voice of America] Global English : March 31, 2020 02:00 | 2020 | 10407 | 1 | 1.0 | yes |  |
-| TheGiftOfTheMagi_593 | The Gift of the Magi |  | 9520 | 1 | 0.3 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
-| TheRoaringTwenties | The Roaring Twenties |  | 6212 | 1 | 0.2 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
-| GrandCanyonPartOne | Grand Canyon, Part One |  | 6017 | 1 | 0.3 |  | http://creativecommons.org/licenses/by-nd/3.0/ |
-| 19thCenturyChristmas | 19th Century Christmas |  | 5879 | 1 | 0.3 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
-| VOA_Africa_20180105_050000 | VOA [Voice of America] Africa : January 05, 2018 12:00AM-01: | 2018 | 5416 | 1 | 1.0 | yes |  |
-| VOA_Africa_20190502_150000 | VOA [Voice of America] Africa : May 02, 2019 11:00AM-12:00PM | 2019 | 5065 | 1 | 1.0 | yes |  |
-| se-nation-slavery | se-nation-slavery | 2007 | 4908 | 1 | 0.3 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
-| VOA_Africa_20190908_180000 | VOA [Voice of America] Africa : September 08, 2019 02:00PM-0 | 2019 | 4889 | 1 | 1.0 | yes |  |
-| se-tia-social-media | se-tia-social-media | 2009 | 4737 | 1 | 0.3 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
-| VOA_Africa_20200105_090000 | VOA [Voice of America] Africa : January 05, 2020 04:00AM-05: | 2020 | 4687 | 1 | 1.0 | yes |  |
-| VOA_Africa_20191021_040000 | VOA [Voice of America] Africa : October 21, 2019 12:00AM-01: | 2019 | 4551 | 1 | 1.0 | yes |  |
-| VOA_Global_English_20170803_190000 | VOA [Voice of America] Global English : August 03, 2017 03:0 | 2017 | 3957 | 1 | 1.0 | yes |  |
-| DreamsAndDreaming | Dreams and Dreaming |  | 3767 | 1 | 0.3 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
-| VOA_Africa_20171009_100000 | VOA [Voice of America] Africa : October 09, 2017 06:00AM-07: | 2017 | 3597 | 1 | 1.0 | yes |  |
-| VOA_Global_English_20190428_120000 | VOA [Voice of America] Global English : April 28, 2019 08:00 | 2019 | 3592 | 1 | 1.0 | yes |  |
-| VOA_Africa_20190826_030000 | VOA [Voice of America] Africa : August 25, 2019 11:00PM-12:0 | 2019 | 3514 | 1 | 1.0 | yes |  |
-| twiar-1198-nat | TWIAR 1198 NAT | 2022 | 3506 | 1 | 1.7 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
-| VOA_Africa_20191021_060000 | VOA [Voice of America] Africa : October 21, 2019 02:00AM-03: | 2019 | 3355 | 1 | 1.0 | yes |  |
-| VOA_Africa_20181004_060000 | VOA [Voice of America] Africa : October 04, 2018 02:00AM-03: | 2018 | 3338 | 1 | 1.0 | yes |  |
-| VOA_Africa_20190827_160000 | VOA [Voice of America] Africa : August 27, 2019 12:00PM-01:0 | 2019 | 3187 | 1 | 1.0 | yes |  |
-| TheMobilePhoneRevolution | The Mobile Phone Revolution |  | 3184 | 1 | 0.1 |  | http://creativecommons.org/licenses/by-nc-nd/3.0/ |
+| cbak_000045 | Interview with John Steinbeck | 1952 | 1664 | 1 | 0.1 | yes |  |
+| 1979-12-15-Shortwave-Radio-Broadcasts | 1979-12-15 Shortwave Radio Broadcasts - Voice of America - W | 1979 | 1218 | 11 | 2.9 |  |  |
+| voa-07-21-19691-apollo-11-international-reaction | Voice of America (VOA) Apollo 11 Coverage and Newscasts 7/21 | 1969 | 884 | 1 | 1.0 |  |  |
+| voa-world-report-newscast_1978-11-02 | VOA World Report newscast 1978-11-02 (3 Mins only) | 1978 | 491 | 1 | 0.1 |  | https://creativecommons.org/publicdomain/mark/1.0/ |
+| VOA2DVOAProject128 | 1976 Voice of America broadcast (plus other stations) | 1976 | 340 | 1 | 0.2 |  | http://creativecommons.org/licenses/by-nc/3.0/ |
+| voa-jfk-11-22-1963 | Voice of America - Coverage of President Kennedy Assassinati | 1963 | 281 | 1 | 0.1 |  |  |
+| song-of-the-sea-skaters | Song Of The Sea Skaters | 1976 | 229 | 1 | 0.1 |  |  |
+| bach-choir-1949-05-27.7.15-st-mathew-10-disc-08-02-acc | This is the Voice of America: Bach Choir 1949-05-27. BCBID-7 | 1949 | 129 | 24 | 5.6 |  | https://creativecommons.org/licenses/by-nc-nd/4.0/ |
+| voice-of-america-mhz-24-dec-1968-utc | Voice Of America MHz 24 Dec 1968 UTC | 1968 | 121 | 1 | 0.2 |  |  |
+| voa-jazz-willis-conover | Voice Of America - Jazz with Willis Conover | 1965 | 91 | 2 | 0.6 |  |  |
+| franciswhang-voa-interview | Francis Whang interview on Voice of America | 1958 | 85 | 1 | 0.3 |  |  |
+| franciswhang-voa-chopin | Francis Whang plays Chopin Andante spianato et grande polona | 1958 | 78 | 1 | 0.2 |  |  |
+| aapb-cpb-aacip-15-2683btw6 | Robert F. Kennedy Assassination (1968) | 1968 | 77 | 1 | 0.7 |  | http://creativecommons.org/licenses/by-nc/4.0/ |
+| aapb-cpb-aacip-15-58bg7q5x | Robert F. Kennedy Assassination (1968-06-05) | 1968 | 62 | 1 | 0.7 |  | http://creativecommons.org/licenses/by-nc/4.0/ |
+| franciswhang-voa-schubert | Francis Whang plays Schubert Impromptu No. 2 and Chopin Ball | 1958 | 61 | 1 | 0.2 |  |  |
+| 1942-6-13 | 독립운동가 이승만 연설 육성 ( 1942년 6월 13일) (Recording of speech by inde | 1942 | 49 | 0 | 0.0 |  |  |
+| aup-253-program-5 | AU Profiles - Kenneth Giddens - New Director of the Voice of | 1969 | 37 | 1 | 0.1 |  |  |
+| voice-of-america-breakfast-show-2-august-1975 | Voice Of America Breakfast Show 2 August 1975 | 1975 | 37 | 1 | 0.7 |  |  |
+| 52b3f051-2627-4ac0-bbc6-79ac490459ba | Deutschsprachige Nachrichten Der Stimme Amerikas 1943-01-23  | 1943 | 20 | 1 | 0.0 |  |  |
+| cdhs_000060 | Voice of America: Dr. Baker, Dr. Arneson, Dr. Dumke | 1961 | 8 | 0 | 0.0 | yes |  |
+| aapb-cpb-aacip-15-9tb0xv4s | March on Washington, Ep. 04 (1963-08-28) | 1963 | 8 | 1 | 1.1 |  | http://creativecommons.org/licenses/by-nc/4.0/ |
+| 59b05966-155d-4e80-9907-7a887b1241d7 | Historical News Radio 1963-11-22 Voice of America Worldwide  | 1963 | 1 | 1 | 0.1 |  |  |
+| klif-dallas-1963-11-22-1239-1348-logger-tape-about-shooting-john-f-kennedy | KLIF Dallas 1963 11 22 1239 1348 Logger Tape About Shooting  | 1963 | 0 | 3 | 1.9 |  |  |
 
 ## Armed Forces Radio (Public domain)
 
@@ -260,7 +244,7 @@ Query: `mediatype:audio AND (title:afrs OR title:"armed forces radio" OR creator
 | AFRS_OTR | AFRS |  | 24863 | 25 | 11.6 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
 | command-performance-1948-12-25-xx-christmas-1948 | Command Performance - 293 episodes of the Old Time Radio sho |  | 22647 | 293 | 165.3 |  |  |
 | AFRS-28 | AFRS-28 |  | 17410 | 50 | 21.6 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
-| melodyroundupafrs | Melody Roundup AFRS |  | 14328 | 22 | 5.6 |  | http://creativecommons.org/licenses/publicdomain/ |
+| melodyroundupafrs | Melody Roundup AFRS |  | 14275 | 22 | 5.6 |  | http://creativecommons.org/licenses/publicdomain/ |
 | AFRS-2 | AFRS-2 |  | 12137 | 28 | 16.0 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
 | AFRS-22 | AFRS-22 |  | 11652 | 37 | 13.1 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
 | AFRS-21 | AFRS-21 |  | 11652 | 26 | 10.4 |  | http://creativecommons.org/publicdomain/mark/1.0/ |
