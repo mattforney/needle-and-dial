@@ -134,6 +134,12 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
   for (const href of icons) if (!fs.existsSync(__dirname + '/../dist/' + href)) bad(`the icon ${href} isn't beside the page`);
   const og = fs.existsSync(__dirname + '/../dist/icons/og.png') ? fs.readFileSync(__dirname + '/../dist/icons/og.png') : null;
   if (!og || og.readUInt32BE(16) !== 1200 || og.readUInt32BE(20) !== 630) bad('dist/icons/og.png is not a 1200 × 630 PNG');
+  // Each station's picture for the lock screen (setMediaSession): beside the page, a 512 × 512 JPEG.
+  const jpegSize = (b) => { for (let i = 2; i + 9 < b.length;) { if (b[i] !== 0xff) return null; const m = b[i + 1], n = b.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xc3) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + n; } return null; };
+  for (const S of JSON.parse(fs.readFileSync(__dirname + '/../src/stations.json', 'utf8')).stations) {
+    const f = __dirname + '/../dist/icons/stations/' + S.key + '.jpg', b = fs.existsSync(f) ? fs.readFileSync(f) : null, wh = b && b[0] === 0xff && b[1] === 0xd8 ? jpegSize(b) : null;
+    if (!wh || wh[0] !== 512 || wh[1] !== 512) bad(`dist/icons/stations/${S.key}.jpg should be ${S.call}'s picture, a 512 × 512 JPEG: ${b ? (wh ? wh.join(' × ') : 'not a JPEG') : 'missing'} (node tools/icons.js)`);
+  }
 }
 // The page's content policy (audit S4): ahead of everything it governs; scripts and style only by the hashes of the
 // page's own (an inline script the build didn't hash won't run, and none from anywhere else); no unsafe-inline, no
