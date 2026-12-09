@@ -785,6 +785,35 @@ async function storyInParts(browser) {
   return { name: `${name} (${story}, during ${found.seg.t})`, ok: !problems.length, problems, log };
 }
 
+// A 78 in parts on the Gramophone, during a later side: the card's top line and the dial's row say which side is
+// on, since a record's sides can share a title (The "Daily Dozen").
+async function recordSides(browser) {
+  const name = "a record in parts: the card and the dial's row give the side";
+  const S = snapshotted && api.STATIONS.find((x) => x.key === 'gramophone');
+  let found = null;
+  for (let w = weekAt(tnow()); S && !found && w < weekAt(tnow()) + 4; w++) {
+    const base = weekStart(w), g = SCH.forWeek(S, w).find((x) => x.k === 'music' && x.part && x.part[0] > 1 && x.d > 60 && base + x.s > tnow() + 60);
+    if (g) found = { at: base + g.s + 30, seg: g };
+  }
+  if (!found) return { name: name + ' (no record in parts on the page)', ok: true, problems: [], log: '' };
+  const side = `side ${found.seg.part[0]} of ${found.seg.part[1]}`;
+  const t = await weeksPage(browser, {}, '&at=' + encodeURIComponent(new Date(found.at * 1000).toISOString())), { page } = t, problems = [];
+  if (!(await started(page, 15000))) problems.push('the radio never started');
+  else {
+    await page.evaluate(() => [...document.querySelectorAll('#rows .row')].find((el) => el.dataset.key === 'gramophone').click());
+    await sleep(2500);
+    const r = await page.evaluate(() => ({ row: document.querySelector('#rows .row[data-key="gramophone"]').textContent.replace(/\s+/g, ' '),
+      kick: (document.querySelector('#card .kicker') || {}).textContent || '', title: (document.querySelector('#card .ptitle') || {}).textContent || '' }));
+    if (!r.kick.includes(side)) problems.push(`the card's kicker is “${r.kick.trim()}”: it should say ${side}`);
+    if (r.title.trim() !== found.seg.t) problems.push(`the card's title is “${r.title.trim()}”, not ${found.seg.t}`);
+    if (!r.row.includes(`(${side})`)) problems.push(`the dial's row for the Gramophone: “${r.row.trim().slice(0, 160)}”; it should say (${side})`);
+  }
+  const log = await page.evaluate(() => (window.SKY ? window.SKY.log() : ''));
+  for (const e of t.errors) problems.push('page error: ' + e);
+  await t.ctx.close();
+  return { name: `${name} (${found.seg.t}, ${side})`, ok: !problems.length, problems, log };
+}
+
 // A week's file fails twice (GitHub Pages having a moment): the page says it's waiting, asks again 2 and 10 seconds
 // on, and on the third try the radio starts and the line goes.
 async function weeksRetry(browser) {
@@ -1808,6 +1837,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['a later week: asked for when the Radio Log or the clock needs it, not as the page starts', () => weeksLater(browser)],
     ["a station's file late: the radio starts with the others, and it comes on the dial when its file is in", () => partsLate(browser)],
     ['a story in parts: the dial and the Radio Log name the story, the card the story and its part', () => storyInParts(browser)],
+    ["a record in parts: the card and the dial's row give the side", () => recordSides(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push([n, f]);
