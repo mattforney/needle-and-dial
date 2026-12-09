@@ -49,10 +49,12 @@ promo tonight et: Tonight from seven to eleven Eastern: detective shows as they 
 promo tonight ct: Tonight from six to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
 promo tonight mt: Tonight from five to nine: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
 promo tonight pt: Today from four to eight: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
-promo dollar et: Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.
-promo dollar ct: Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.
-promo dollar mt: Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.
-promo dollar pt: Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in nineteen fifty-five and fifty-six. Whodunit, six-forty.
+# Johnny Dollar's line shortened 9 Dec 2026 (Matt's call): its voice ran 9.1 to 9.5 s of a 10 s break, so a break a record
+# ran into had no room for it.
+promo dollar et: Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.
+promo dollar ct: Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.
+promo dollar mt: Weeknights at six: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.
+promo dollar pt: Weekdays at five: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.
 promo saturday et: Whodunit, six-forty. Saturday at one Eastern:
 promo saturday ct: Whodunit, six-forty. Saturday at noon:
 promo saturday mt: Whodunit, six-forty. Saturday morning at eleven:
@@ -149,10 +151,12 @@ sweeper: Ray guns, robots, and the occasional little green man. Rocket, nine hun
 sweeper: Strap in. The future's a long way off, and we leave on the hour. Rocket, nine hundred.
 sweeper: Coming to you across the void, at the speed of radio. Rocket, nine hundred.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
-promo serials et: Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at four Eastern, and Jonathan Thomas and His Christmas on the Moon at five. Rocket, nine hundred.
-promo serials ct: Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at three, and Jonathan Thomas and His Christmas on the Moon at four. Rocket, nine hundred.
-promo serials mt: Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at two, and Jonathan Thomas and His Christmas on the Moon at three. Rocket, nine hundred.
-promo serials pt: Till Christmas Eve, two Christmas serials: Jump Jump and the Ice Queen at one, and Jonathan Thomas and His Christmas on the Moon at two. Rocket, nine hundred.
+# The serials line shortened 9 Dec 2026 (Matt's wording): its voice ran 8.6 to 9.2 s of a 10 s break, so a break a record
+# ran into had no room for it.
+promo serials et: Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at four Eastern. Rocket, nine hundred.
+promo serials ct: Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at three. Rocket, nine hundred.
+promo serials mt: Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at two. Rocket, nine hundred.
+promo serials pt: Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at one. Rocket, nine hundred.
 promo science et: Every evening at seven Eastern, an hour of science fact: Adventures in Research, Excursions in Science and more. Rocket, nine hundred.
 promo science ct: Every evening at six, an hour of science fact: Adventures in Research, Excursions in Science and more. Rocket, nine hundred.
 promo science mt: Every evening at five, an hour of science fact: Adventures in Research, Excursions in Science and more. Rocket, nine hundred.
