@@ -1217,44 +1217,48 @@ def storyauthors():
 # ---- Stations to come: the night-time skywave stations and the daytimer (Matt's calls of 9 Dec 2026) --------------
 # Each candidate is a group, a name and an advanced-search query. The Archive is searched by title, creator, subject
 # and collection, so a query catches what is named for its kind; years and collections show what it caught.
+# Most kinds are looked for among radio's own collections (RADIO), since the Archive's podcasts and LibriVox readings
+# share their words ("round table", "farm", "breakfast club"); the first pass, without it, caught mostly those.
+RADIO = '(collection:oldtimeradio OR collection:radioprograms OR identifier:OTRR_* OR identifier:Otrr_* OR subject:"old time radio" OR subject:otr)'
 NEWSTALK = [
-    ('News', 'OTRR news and wartime sets', '(identifier:OTRR_* OR identifier:Otrr_*) AND (title:news OR title:newscast OR title:commentary OR title:war OR title:"d-day")'),
-    ('News', 'Old-time radio newscasts', 'mediatype:audio AND (subject:"old time radio" OR subject:otr OR collection:oldtimeradio) AND '
-     '(title:newscast OR title:"news of the world" OR title:"world news" OR title:"news roundup" OR subject:news OR subject:newscasts)'),
-    ('News', 'World War II on the radio', 'mediatype:audio AND (subject:"world war, 1939-1945" OR subject:"world war ii" OR subject:wwii OR subject:ww2) AND '
-     '(subject:radio OR subject:news OR subject:broadcasting OR subject:"old time radio")'),
-    ('Commentary', 'Commentators', 'mediatype:audio AND (title:(murrow OR kaltenborn OR heatter OR winchell OR "lowell thomas" OR "fulton lewis" OR "paul harvey" OR '
-     '"drew pearson" OR "elmer davis" OR "gram swing" OR sevareid OR "edward p. morgan") OR creator:(murrow OR kaltenborn OR heatter OR winchell OR "lowell thomas" OR '
-     '"fulton lewis" OR "paul harvey" OR "drew pearson" OR "elmer davis" OR sevareid))'),
-    ('Forums', 'Public-affairs forums and interviews', 'mediatype:audio AND title:("town meeting of the air" OR "round table" OR "meet the press" OR "capitol cloakroom" OR '
-     '"invitation to learning" OR "reviewing stand" OR "face the nation" OR "report to the nation" OR "american forum of the air" OR "people\'s platform" OR "wake up america")'),
+    ('News', 'Newscasts', f'{RADIO} AND (title:(news OR newscast OR newscasts OR "news of the world" OR "world news" OR "news roundup") OR subject:(news OR newscasts))'),
+    ('News', 'Wartime news and documentaries', f'{RADIO} AND title:(war OR wwii OR "d-day" OR "pearl harbor" OR "v-e day" OR "v-j day") AND title:(news OR report OR words OR sound)'),
+    ('Commentary', 'Commentators', f'{RADIO} AND (title:(murrow OR kaltenborn OR heatter OR winchell OR "lowell thomas" OR "fulton lewis" OR "paul harvey" OR '
+     '"drew pearson" OR "elmer davis" OR "gram swing" OR sevareid OR "edward p. morgan" OR "morgan beatty" OR "john w. vandercook") OR creator:(murrow OR kaltenborn OR '
+     'heatter OR winchell OR "lowell thomas" OR "fulton lewis" OR "paul harvey" OR "drew pearson" OR "elmer davis" OR sevareid))'),
+    ('Forums', 'Public-affairs forums and interviews', f'{RADIO} AND title:("town meeting of the air" OR "round table" OR "meet the press" OR "capitol cloakroom" OR '
+     '"invitation to learning" OR "reviewing stand" OR "face the nation" OR "report to the nation" OR "american forum of the air" OR "people\'s platform" OR '
+     '"wake up america" OR "you and the world" OR "university of chicago")'),
     ('Talk', 'Talk hosts', 'mediatype:audio AND (title:("long john nebel" OR "jean shepherd" OR "barry gray" OR "joe pyne" OR "barry farber" OR "bob and ray" OR '
-     '"candy jones" OR "larry king") OR creator:("long john nebel" OR "jean shepherd" OR "barry gray" OR "joe pyne" OR "barry farber" OR "bob and ray"))'),
+     '"candy jones" OR "party line") OR creator:("long john nebel" OR "jean shepherd" OR "barry gray" OR "joe pyne" OR "barry farber" OR "bob and ray"))'),
     ('Talk', 'NBC Monitor', 'mediatype:audio AND title:monitor AND (title:nbc OR creator:nbc OR subject:nbc)'),
-    ('Public domain', 'Voice of America', 'mediatype:audio AND (title:"voice of america" OR creator:"voice of america" OR subject:"voice of america")'),
+    ('Public domain', 'Voice of America, before 1980', 'mediatype:audio AND (title:"voice of america" OR creator:"voice of america" OR subject:"voice of america") AND '
+     'date:[1940-01-01 TO 1979-12-31]'),
     ('Public domain', 'Armed Forces Radio', 'mediatype:audio AND (title:afrs OR title:"armed forces radio" OR creator:"armed forces radio" OR subject:"armed forces radio")'),
 ]
 FULLSERVICE = [
-    ('Farm', 'Farm and home programs', 'mediatype:audio AND (title:("farm and home" OR "farm report" OR "farm news" OR "farm hour" OR "farm program" OR "livestock" OR '
-     '"market report" OR "4-h club") OR subject:(agriculture OR farming OR "farm radio"))'),
-    ('Farm', 'The Department of Agriculture\'s radio', 'mediatype:audio AND (creator:"department of agriculture" OR creator:usda OR title:usda OR subject:usda)'),
-    ('Sports', 'Sports broadcasts and shows', 'mediatype:audio AND (subject:"old time radio" OR subject:otr OR collection:oldtimeradio OR identifier:OTRR_*) AND '
-     '(title:(baseball OR "world series" OR boxing OR football OR "sports newsreel" OR "cavalcade of sports" OR sports) OR subject:(sports OR baseball))'),
-    ('Music programs', 'Country radio shows', 'mediatype:audio AND title:("grand ole opry" OR "national barn dance" OR "louisiana hayride" OR "renfro valley" OR '
-     '"ozark jubilee" OR "town hall party" OR "country style" OR "barn dance" OR "hillbilly" OR "jamboree" OR "old dominion barn dance")'),
-    ('Gospel', 'Gospel and religious radio', 'mediatype:audio AND (subject:"old time radio" OR subject:otr OR subject:radio OR collection:oldtimeradio) AND '
-     '(subject:(gospel OR religious OR religion) OR title:(gospel OR "revival hour" OR "lutheran hour" OR "back to the bible" OR unshackled OR "hour of decision"))'),
-    ('Talk', 'Homemaker and morning shows', 'mediatype:audio AND title:("mary margaret mcbride" OR "arthur godfrey" OR "breakfast club" OR "galen drake" OR '
-     '"kate smith speaks" OR "betty crocker" OR homemaker OR "home forum")'),
+    ('Farm', 'Farm and home programs', f'{RADIO} AND (title:("farm and home" OR "farm hour" OR farm OR farmer OR farmers OR "4-h" OR livestock OR grange OR '
+     '"market report" OR "aunt sammy" OR "country journal") OR subject:(agriculture OR farm OR farming))'),
+    ('Farm', 'The Department of Agriculture\'s radio', 'mediatype:audio AND (title:("aunt sammy" OR "housekeepers\' chat" OR "national farm and home") OR '
+     'creator:("department of agriculture" OR usda)) AND NOT collection:podcasts'),
+    ('Sports', 'Sports broadcasts and shows', f'{RADIO} AND (title:(baseball OR "world series" OR boxing OR football OR "sports newsreel" OR "cavalcade of sports" '
+     'OR sports) OR subject:(sports OR baseball))'),
+    ('Music programs', 'Country radio shows', f'{RADIO} AND title:("grand ole opry" OR "national barn dance" OR "louisiana hayride" OR "renfro valley" OR '
+     '"ozark jubilee" OR "town hall party" OR "country style" OR "barn dance" OR hillbilly OR jamboree OR "light crust doughboys" OR "bob wills" OR '
+     'o\'daniel OR "melody roundup" OR "town and country" OR hoedown OR "western caravan" OR "country music time")'),
+    ('Gospel', 'Gospel and religious radio', f'{RADIO} AND (title:(gospel OR "revival hour" OR "lutheran hour" OR "back to the bible" OR "hour of decision" OR '
+     '"church of the air" OR "hymns of all churches" OR "sacred heart" OR quartet OR "light and life" OR "family theater") OR subject:(gospel OR religious OR religion))'),
+    ('Talk', 'Homemaker and morning shows', f'{RADIO} AND title:("aunt sammy" OR "betty crocker" OR "mary margaret mcbride" OR "arthur godfrey" OR '
+     '"breakfast club" OR "galen drake" OR "kate smith" OR homemaker OR "home forum" OR "don mcneill" OR "house party" OR "art linkletter" OR "queen for a day")'),
     ('Public service', 'Government transcriptions: Treasury, veterans, civil defense, recruiting', 'mediatype:audio AND title:("guest star" OR "treasury star parade" OR '
      '"proudly we hail" OR "here\'s to veterans" OR "stars for defense" OR "country style usa" OR "navy hour" OR "army hour" OR "air force hour" OR '
-     '"civil defense" OR "savings bonds" OR "time for defense" OR "family theater")'),
-    ('Public service', 'Public service announcements', 'mediatype:audio AND (title:"public service announcement" OR title:psa OR subject:"public service announcements" OR '
-     'subject:"public service announcement" OR subject:psa)'),
-    ('Local radio', 'Small stations\' airchecks', 'mediatype:audio AND (title:aircheck OR title:"air check" OR subject:aircheck OR subject:airchecks) AND '
-     'date:[1930-01-01 TO 1975-12-31]'),
-    ('Local radio', 'Swap shops and call-in trading shows', 'mediatype:audio AND title:("swap shop" OR tradio OR "trading post" OR "party line" OR "dial a deal" OR '
-     '"bargain counter" OR "radio auction")'),
+     '"civil defense" OR "savings bonds" OR "time for defense" OR "family theater" OR "army bandstand" OR "navy hoedown" OR "country music time")'),
+    ('Public service', 'Public service announcements', f'{RADIO} AND (title:("public service" OR psa OR "civil defense" OR conelrad OR smokey OR "savings bond") '
+     'OR subject:("public service announcements" OR "public service announcement"))'),
+    ('Local radio', 'AM stations\' airchecks before 1966', 'mediatype:audio AND (title:aircheck OR title:"air check" OR subject:aircheck OR subject:airchecks OR '
+     'collection:airchecks) AND date:[1930-01-01 TO 1965-12-31]'),
+    ('Local radio', 'Swap shops and call-in shows', 'mediatype:audio AND title:("swap shop" OR tradio OR "trading post" OR "party line" OR "dial a deal" OR '
+     '"bargain counter" OR "radio auction") AND date:[1930-01-01 TO 1979-12-31]'),
 ]
 FORMAT_FIELDS = 'identifier,title,date,year,downloads,item_size,licenseurl,collection,creator'
 FORMAT_TOP = 500    # the most downloaded, for each candidate's years, collections and licences
