@@ -1,81 +1,22 @@
 # Story Hour: writers for the stories credited to "Various" or no one
 
-0 of 75 stories in 52 collections found on LibriVox's catalog pages; 75 not:
+59 of 75 stories in 52 collections found on LibriVox's catalog pages; 16 not:
 
-- cb21_--_fairytales_tallstories_scams_1908_librivox cb021_11_various_64kb.mp3: no LibriVox page with sections and their authors
-- childrens_short_works_collection_vol_020_1406_librivox childrensshortworks020_10_biddysbirthday_ccs_64kb.mp3: no LibriVox page with sections and their authors
-- childrens_short_works_collection_vol_020_1406_librivox childrensshortworks020_11_newsboyshome_ccs_64kb.mp3: no LibriVox page with sections and their authors
-- childrens_short_works_vol_019_1310_librivox childrensshortworks019_15countrycallednonamia_psc_64kb.mp3: no LibriVox page with sections and their authors
-- childrensshortworks044_2104_librivox csw044_babayaga_ss_64kb.mp3: no LibriVox page with sections and their authors
-- childrensshortworks_018_1305_librivox childrensshortworks018_10_peterrabbit_ok_64kb.mp3: no LibriVox page with sections and their authors
-- childrensshortworksvolume023_1612_librivox csw023_thegirlwhoownedabear_me_64kb.mp3: no LibriVox page with sections and their authors
-- ghohor049_2102_librivox ghohor049_ghostofeugenearam_hering_rap_64kb.mp3: no LibriVox page with sections and their authors
-- ghohor050_2104_librivox ghohor050_damnedthing_bierce_jm_64kb.mp3: no LibriVox page with sections and their authors
-- ghohor050_2104_librivox ghohor050_hisunconquerableenemy_morrow_rl_64kb.mp3: no LibriVox page with sections and their authors
-- ghohor050_2104_librivox ghohor050_scarfofthebeloved_laspina_dg_64kb.mp3: no LibriVox page with sections and their authors
-- ghohor051_2105_librivox ghohor051_lastentry_beyer_dg_64kb.mp3: no LibriVox page with sections and their authors
-- ghohor058_2201_librivox ghohor058_elixeroflife_schorer_dg_64kb.mp3: no LibriVox page with sections and their authors
-- ghohor058_2201_librivox ghohor058_terrorbynight_various_cs_64kb.mp3: no LibriVox page with sections and their authors
-- ghohor059_2203_librivox ghohor059_loveddead_lovecraft_as_64kb.mp3: no LibriVox page with sections and their authors
-- ghohor071_2401_librivox ghohor071_treemanghost_prior_dg_64kb.mp3: no LibriVox page with sections and their authors
-- ghohor080_2510_librivox ghohor080_murdermask_kramer_qtn_64kb.mp3: no LibriVox page with sections and their authors
-- ghohor080_2510_librivox ghohor080_stonerider_blissett_gc_64kb.mp3: no LibriVox page with sections and their authors
-- out_of_the_closet_2202_librivox outofthecloset_12_various_64kb.mp3: no LibriVox page with sections and their authors
-- out_of_the_closet_2202_librivox outofthecloset_13_various_64kb.mp3: no LibriVox page with sections and their authors
-- out_of_the_closet_2202_librivox outofthecloset_19_various_64kb.mp3: no LibriVox page with sections and their authors
-- short_ghost_and_horror_collection_026_1504_librivox short_ghost_and_horror_collection_026_15__64kb.mp3: no LibriVox page with sections and their authors
-- short_ghost_and_horror_collection_026_1504_librivox short_ghost_and_horror_collection_026_20__64kb.mp3: no LibriVox page with sections and their authors
-- short_science_fiction_072_2011_librivox ssf072_04_various_64kb.mp3: no LibriVox page with sections and their authors
-- short_science_fiction_collection_050_1406_librivox ssf050_gloryofippling_urban_arc_64kb.mp3: no LibriVox page with sections and their authors
-- short_science_fiction_collection_052_1507_librivox ssf052_goodbyedeadman_harris_ibnp_64kb.mp3: no LibriVox page with sections and their authors
-- short_science_fiction_collection_054_1602_librivox ssf054_belltone_leftwich_ljs_64kb.mp3: no LibriVox page with sections and their authors
-- short_science_fiction_collection_054_1602_librivox ssf054_dontshoot_zacks_64kb.mp3: no LibriVox page with sections and their authors
-- short_science_fiction_collection_054_1602_librivox ssf054_whenigrowup_lowe_tc_64kb.mp3: no LibriVox page with sections and their authors
-- short_science_fiction_collection_055_1607_librivox ssf055_dumbwaiter_stamers_mp_64kb.mp3: no LibriVox page with sections and their authors
-- short_science_fiction_collection_058_1705_librivox ssf058_hourofbattle_sheckley_dg_64kb.mp3: no LibriVox page with sections and their authors
-- short_science_fiction_collection_063_1809_librivox ssf063_03_various_64kb.mp3: no LibriVox page with sections and their authors
-- short_science_fiction_collection_063_1809_librivox ssf063_10_various_64kb.mp3: no LibriVox page with sections and their authors
-- short_science_fiction_collection_063_1809_librivox ssf063_11_various_64kb.mp3: no LibriVox page with sections and their authors
-- short_science_fiction_collection_065_1905_librivox ssf065_19_various_64kb.mp3: no LibriVox page with sections and their authors
-- short_sciencefiction_059_1707_librivox ssf059_19_various_64kb.mp3: no LibriVox page with sections and their authors
-- short_story071_1805_librivox ss071_15_various_64kb.mp3: no LibriVox page with sections and their authors
-- shortstories_070_1712_librivox shortstorycollectionvol070_sickphysician_mp_64kb.mp3: no LibriVox page with sections and their authors
-- shortstory058_1405_librivox shortstory058_rabandhisfriends_ps_64kb.mp3: no LibriVox page with sections and their authors
-- smc010_2101_librivox smc010_01_various_64kb.mp3: no LibriVox page with sections and their authors
-- smc010_2101_librivox smc010_04_various_64kb.mp3: no LibriVox page with sections and their authors
-- smc010_2101_librivox smc010_05_various_64kb.mp3: no LibriVox page with sections and their authors
-- smc010_2101_librivox smc010_07_various_64kb.mp3: no LibriVox page with sections and their authors
-- sms13_2206_librivox sms13_02_various_64kb.mp3: no LibriVox page with sections and their authors
-- sms_012_2111_librivox sms_12_12_various_64kb.mp3: no LibriVox page with sections and their authors
-- smsc09_2010_librivox smsc09_11_various_64kb.mp3: no LibriVox page with sections and their authors
-- smsc09_2010_librivox smsc09_12_various_64kb.mp3: no LibriVox page with sections and their authors
-- ss074_1810_librivox SS074_17_various_64kb.mp3: no LibriVox page with sections and their authors
-- ss074_1810_librivox SS074_19_various_64kb.mp3: no LibriVox page with sections and their authors
+- childrens_short_works_collection_vol_020_1406_librivox childrensshortworks020_10_biddysbirthday_ccs_64kb.mp3: the section gives Various
+- childrens_short_works_collection_vol_020_1406_librivox childrensshortworks020_11_newsboyshome_ccs_64kb.mp3: the section gives Various
+- ghohor058_2201_librivox ghohor058_elixeroflife_schorer_dg_64kb.mp3: the section gives Various
+- ghohor058_2201_librivox ghohor058_terrorbynight_various_cs_64kb.mp3: the section gives Various
+- ghohor059_2203_librivox ghohor059_loveddead_lovecraft_as_64kb.mp3: the section gives Various
+- out_of_the_closet_2202_librivox outofthecloset_12_various_64kb.mp3: 0 sections of its title
+- short_story071_1805_librivox ss071_15_various_64kb.mp3: 0 sections of its title
+- shortstories_070_1712_librivox shortstorycollectionvol070_sickphysician_mp_64kb.mp3: the section gives no one
+- smsc09_2010_librivox smsc09_11_various_64kb.mp3: the section gives no one
+- smsc09_2010_librivox smsc09_12_various_64kb.mp3: the section gives no one
+- ss074_1810_librivox SS074_19_various_64kb.mp3: the section gives Various
 - ss075_1811_librivox ss075_16_various_64kb.mp3: no LibriVox page with sections and their authors
-- ss076_1812_librivox ss076_10__64kb.mp3: no LibriVox page with sections and their authors
-- ss081_1907_librivox ss081_07_various_64kb.mp3: no LibriVox page with sections and their authors
+- ss076_1812_librivox ss076_10__64kb.mp3: the section gives no one
 - ss083_083_1911_librivox ss083_12_various_64kb.mp3: no LibriVox page linked
-- ss084_2002_librivox ss084_13_various_64kb.mp3: no LibriVox page with sections and their authors
-- ss086_2004_librivox ss086_neophyte_ks_64kb.mp3: no LibriVox page with sections and their authors
-- ss090_2007_librivox ss090_01_various_64kb.mp3: no LibriVox page with sections and their authors
-- ss090_2007_librivox ss090_12_various_64kb.mp3: no LibriVox page with sections and their authors
-- ss092_2008_librivox ss092_01_various_64kb.mp3: no LibriVox page with sections and their authors
-- ss092_2008_librivox ss092_10_various_64kb.mp3: no LibriVox page with sections and their authors
-- ss092_2008_librivox ss092_13_various_64kb.mp3: no LibriVox page with sections and their authors
-- ss092_2008_librivox ss092_15_various_64kb.mp3: no LibriVox page with sections and their authors
-- ss_082_1910_librivox ss_082_10_various_64kb.mp3: no LibriVox page with sections and their authors
 - ssc0113_2503_librivox ssc113_20_various_64kb.mp3: no LibriVox page with sections and their authors
-- ssc098_2107_librivox ss098_follyofanne_cm_64kb.mp3: no LibriVox page with sections and their authors
-- ssc102_2206_librivox ssc102_14_various_64kb.mp3: no LibriVox page with sections and their authors
-- ssc115_2510_librivox ssc115_16_various_64kb.mp3: no LibriVox page with sections and their authors
-- ssc_101_2203_librivox ssc101_10_various_64kb.mp3: no LibriVox page with sections and their authors
-- ssc_101_2203_librivox ssc101_19_various_64kb.mp3: no LibriVox page with sections and their authors
-- ssc_103_2209_librivox ssc103_02_various_64kb.mp3: no LibriVox page with sections and their authors
-- ssc_103_2209_librivox ssc103_10_various_64kb.mp3: no LibriVox page with sections and their authors
-- ssc_105_2303_librivox ssc105_15_various_64kb.mp3: no LibriVox page with sections and their authors
-- ssf_071_2010_librivox ssf071_19_various_64kb.mp3: no LibriVox page with sections and their authors
-- ssf_073_2012_librivox ssf_073_03_various_64kb.mp3: no LibriVox page with sections and their authors
-- ssf_075_2102_librivox ssf075_02_various_64kb.mp3: no LibriVox page with sections and their authors
-- ssf_082_2110_librivox ssf082_14_various_64kb.mp3: no LibriVox page with sections and their authors
+- ssc115_2510_librivox ssc115_16_various_64kb.mp3: the section gives no one
 
-A page without the table: https://librivox.org/coffee-break-collection-21-fairy-tales-tall-stories-and-scams-by-various/: 31627 characters, title 'Coffee Break Collection 021 - Fairy Tales, Tall Stories and Scams | LibriVox', 1 tables, their first rows [['Section', 'Chapter', 'Author', 'Source', 'Reader', 'Time', 'Language']]; begins ' <!DOCTYPE html>  <!--[if lt IE 7 ]> <html lang="en" class="no-js ie6 ie"> <![endif]--> <!--[if IE 7 ]>    <html lang="en" class="no-js ie7 ie"> <![endif]--> <!--[if IE 8 ]>    <html lang="en" class="no-js ie8 ie"> <![endif]--> <!--[if IE 9 ]>    <html lang="en" class="no-js ie9 ie"> <![endif]--> <!'
+A page without the table: https://librivox.org/short-story-collection-vol-075-by-various/: 28985 characters, title 'Short Story Collection Vol. 075 | LibriVox', 1 tables, their first rows [[['Section', 'Chapter', 'Reader', 'Time'], ['Play 01', "The Baron's Quarry by Egerton Castle", 'Lynne T', '00:51:16'], ['Play 02', 'The Bat and Belfry Inn by Alan Graham', 'Peter Thomlinson (1940-2022)', '00:35:15']]]
