@@ -30,6 +30,15 @@ catalogs are planned. Each part writes two files beside this script:
   gramophone   the Great 78 Project's most downloaded records dated 1926 or earlier that aren't in the catalog, the
                Christmas records or the holds: files, lengths, label, performers. A record published in 1926 is public
                domain in the US from 1 Jan 2027 (the Music Modernization Act: 100 years for those of 1923 to 1946)
+  newstalk     for the night-time skywave stations to come (Matt's calls of 9 Dec 2026: distant clear-channel stations
+               in news and talk, as WABC, WGN and WRKO ran): newscasts, commentators, forums, talk hosts, the Voice of
+               America and Armed Forces Radio
+  fullservice  for the daytimer to come (9 Dec: a small-town full-service station, with news, sports, music programs,
+               talk and local programs, and gospel on Sunday mornings as the Gramophone's sacred hour): farm programs,
+               sports, country radio shows, gospel and religious radio, homemaker and morning shows, the government's
+               transcriptions and public service announcements, and what's left of small stations' own programs
+               Each candidate: how many items the Archive has, their years, collections and licences, and the 25 most
+               downloaded read whole (hours, stream-only, licence), for Matt to pick from; nothing is chosen here.
 
   <part>.json.gz   what was found, for a builder to read
   <part>.md        the summary: counts, lengths, years, and the candidates
@@ -1205,10 +1214,121 @@ def storyauthors():
     write('storyauthors', {'authors': found, 'missed': missed}, lines)
 
 
+# ---- Stations to come: the night-time skywave stations and the daytimer (Matt's calls of 9 Dec 2026) --------------
+# Each candidate is a group, a name and an advanced-search query. The Archive is searched by title, creator, subject
+# and collection, so a query catches what is named for its kind; years and collections show what it caught.
+NEWSTALK = [
+    ('News', 'OTRR news and wartime sets', '(identifier:OTRR_* OR identifier:Otrr_*) AND (title:news OR title:newscast OR title:commentary OR title:war OR title:"d-day")'),
+    ('News', 'Old-time radio newscasts', 'mediatype:audio AND (subject:"old time radio" OR subject:otr OR collection:oldtimeradio) AND '
+     '(title:newscast OR title:"news of the world" OR title:"world news" OR title:"news roundup" OR subject:news OR subject:newscasts)'),
+    ('News', 'World War II on the radio', 'mediatype:audio AND (subject:"world war, 1939-1945" OR subject:"world war ii" OR subject:wwii OR subject:ww2) AND '
+     '(subject:radio OR subject:news OR subject:broadcasting OR subject:"old time radio")'),
+    ('Commentary', 'Commentators', 'mediatype:audio AND (title:(murrow OR kaltenborn OR heatter OR winchell OR "lowell thomas" OR "fulton lewis" OR "paul harvey" OR '
+     '"drew pearson" OR "elmer davis" OR "gram swing" OR sevareid OR "edward p. morgan") OR creator:(murrow OR kaltenborn OR heatter OR winchell OR "lowell thomas" OR '
+     '"fulton lewis" OR "paul harvey" OR "drew pearson" OR "elmer davis" OR sevareid))'),
+    ('Forums', 'Public-affairs forums and interviews', 'mediatype:audio AND title:("town meeting of the air" OR "round table" OR "meet the press" OR "capitol cloakroom" OR '
+     '"invitation to learning" OR "reviewing stand" OR "face the nation" OR "report to the nation" OR "american forum of the air" OR "people\'s platform" OR "wake up america")'),
+    ('Talk', 'Talk hosts', 'mediatype:audio AND (title:("long john nebel" OR "jean shepherd" OR "barry gray" OR "joe pyne" OR "barry farber" OR "bob and ray" OR '
+     '"candy jones" OR "larry king") OR creator:("long john nebel" OR "jean shepherd" OR "barry gray" OR "joe pyne" OR "barry farber" OR "bob and ray"))'),
+    ('Talk', 'NBC Monitor', 'mediatype:audio AND title:monitor AND (title:nbc OR creator:nbc OR subject:nbc)'),
+    ('Public domain', 'Voice of America', 'mediatype:audio AND (title:"voice of america" OR creator:"voice of america" OR subject:"voice of america")'),
+    ('Public domain', 'Armed Forces Radio', 'mediatype:audio AND (title:afrs OR title:"armed forces radio" OR creator:"armed forces radio" OR subject:"armed forces radio")'),
+]
+FULLSERVICE = [
+    ('Farm', 'Farm and home programs', 'mediatype:audio AND (title:("farm and home" OR "farm report" OR "farm news" OR "farm hour" OR "farm program" OR "livestock" OR '
+     '"market report" OR "4-h club") OR subject:(agriculture OR farming OR "farm radio"))'),
+    ('Farm', 'The Department of Agriculture\'s radio', 'mediatype:audio AND (creator:"department of agriculture" OR creator:usda OR title:usda OR subject:usda)'),
+    ('Sports', 'Sports broadcasts and shows', 'mediatype:audio AND (subject:"old time radio" OR subject:otr OR collection:oldtimeradio OR identifier:OTRR_*) AND '
+     '(title:(baseball OR "world series" OR boxing OR football OR "sports newsreel" OR "cavalcade of sports" OR sports) OR subject:(sports OR baseball))'),
+    ('Music programs', 'Country radio shows', 'mediatype:audio AND title:("grand ole opry" OR "national barn dance" OR "louisiana hayride" OR "renfro valley" OR '
+     '"ozark jubilee" OR "town hall party" OR "country style" OR "barn dance" OR "hillbilly" OR "jamboree" OR "old dominion barn dance")'),
+    ('Gospel', 'Gospel and religious radio', 'mediatype:audio AND (subject:"old time radio" OR subject:otr OR subject:radio OR collection:oldtimeradio) AND '
+     '(subject:(gospel OR religious OR religion) OR title:(gospel OR "revival hour" OR "lutheran hour" OR "back to the bible" OR unshackled OR "hour of decision"))'),
+    ('Talk', 'Homemaker and morning shows', 'mediatype:audio AND title:("mary margaret mcbride" OR "arthur godfrey" OR "breakfast club" OR "galen drake" OR '
+     '"kate smith speaks" OR "betty crocker" OR homemaker OR "home forum")'),
+    ('Public service', 'Government transcriptions: Treasury, veterans, civil defense, recruiting', 'mediatype:audio AND title:("guest star" OR "treasury star parade" OR '
+     '"proudly we hail" OR "here\'s to veterans" OR "stars for defense" OR "country style usa" OR "navy hour" OR "army hour" OR "air force hour" OR '
+     '"civil defense" OR "savings bonds" OR "time for defense" OR "family theater")'),
+    ('Public service', 'Public service announcements', 'mediatype:audio AND (title:"public service announcement" OR title:psa OR subject:"public service announcements" OR '
+     'subject:"public service announcement" OR subject:psa)'),
+    ('Local radio', 'Small stations\' airchecks', 'mediatype:audio AND (title:aircheck OR title:"air check" OR subject:aircheck OR subject:airchecks) AND '
+     'date:[1930-01-01 TO 1975-12-31]'),
+    ('Local radio', 'Swap shops and call-in trading shows', 'mediatype:audio AND title:("swap shop" OR tradio OR "trading post" OR "party line" OR "dial a deal" OR '
+     '"bargain counter" OR "radio auction")'),
+]
+FORMAT_FIELDS = 'identifier,title,date,year,downloads,item_size,licenseurl,collection,creator'
+FORMAT_TOP = 500    # the most downloaded, for each candidate's years, collections and licences
+FORMAT_READ = 25    # of those, the most downloaded read whole: their files' hours, stream-only, licence
+
+
+def found_count(q):
+    """How many items the advanced search finds for q."""
+    return get('https://archive.org/advancedsearch.php?' + urllib.parse.urlencode({'q': q, 'fl[]': 'identifier', 'rows': 0, 'output': 'json'}, doseq=True)
+               ).get('response', {}).get('numFound', 0)
+
+
+def year_of(it):
+    y = str(it.get('year') or '')[:4] or str(it.get('date') or '')[:4]
+    return int(y) if y.isdigit() else int((date_of(it.get('title')) or '0')[:4] or 0)
+
+
+def formats(part, heading, intro, cands):
+    data, L = {}, [f'# {heading}', '', intro, '',
+                   '| Group | Candidate | Items | Dated before 1976 | Hours in the 25 most downloaded | Stream-only of those | Licensed (CC or PD) of those | Years | Collections |',
+                   '|---|---|---|---|---|---|---|---|---|']
+    sections = []
+    for group, label, q in cands:
+        try:
+            n, docs = found_count(q), search(q, FORMAT_FIELDS, rows=FORMAT_TOP)
+        except Exception as e:  # noqa: BLE001  (a query the Archive refuses: say so and go on)
+            data[label] = {'group': group, 'query': q, 'error': f'{type(e).__name__}: {e}'[:200]}
+            L.append(f'| {group} | {label} | error: {cell(data[label]["error"], 80)} | | | | | | |')
+            continue
+        read = fetch([d['identifier'] for d in docs[:FORMAT_READ]], f'{part}: {label}', lambda md: {'item': item(md), 'files': once(files(md))})
+        ok = {i: x for i, x in read.items() if 'error' not in x}
+        hours = sum(f['secs'] for x in ok.values() for f in x['files']) / 3600
+        stream = sum(1 for x in ok.values() if x['item']['restricted'])
+        licensed = sum(1 for x in ok.values() if x['item']['licenseurl'])
+        ys = sorted(y for y in (year_of(d) for d in docs) if 1900 <= y <= 2030)
+        old = sum(1 for y in ys if y < 1976)
+        cols = Counter(c for d in docs for c in lst(d.get('collection')) if c not in ('audio', 'opensource_audio', 'community', 'audio_music'))
+        data[label] = {'group': group, 'query': q, 'found': n, 'top': docs, 'read': read}
+        L.append(f'| {group} | {label} | {n:,} | {old} of {len(ys)} dated | {hours:,.0f} | {stream} of {len(ok)} | {licensed} of {len(ok)} | '
+                 f'{(str(ys[0]) + "–" + str(ys[-1])) if ys else ""} | {cell(", ".join(c for c, _ in cols.most_common(4)), 70)} |')
+        sections += [f'## {label} ({group})', '', f'Query: `{q}`', '', f'{n:,} items. The most downloaded, read whole:', '',
+                     '| Item | Title | Year | Downloads | Files | Hours | Stream-only | Licence |', '|---|---|---|---|---|---|---|---|']
+        for d in docs[:FORMAT_READ]:
+            x = read.get(d['identifier']) or {}
+            if 'error' in x:
+                sections.append(f'| {d["identifier"]} | {cell(d.get("title"), 60)} | {year_of(d) or ""} | {d.get("downloads") or 0} | {cell(x["error"], 40)} | | | |')
+                continue
+            sections.append(f'| {d["identifier"]} | {cell(d.get("title"), 60)} | {year_of(d) or ""} | {d.get("downloads") or 0} | {len(x.get("files", []))} | '
+                            f'{sum(f["secs"] for f in x.get("files", [])) / 3600:.1f} | {"yes" if x.get("item", {}).get("restricted") else ""} | '
+                            f'{cell(x.get("item", {}).get("licenseurl"), 50)} |')
+        sections.append('')
+    write(part, {'candidates': data}, L + [''] + sections)
+
+
+def newstalk():
+    formats('newstalk', 'Survey: news and talk for the night-time skywave stations',
+            "Matt's calls of 9 Dec 2026: after a listener's sunset, distant clear-channel stations in news and talk drift in, as WABC, WGN and WRKO "
+            "ran. What the Archive has for them, by kind. Rights differ by kind: the government's own (the Voice of America, Armed Forces Radio) are "
+            "public domain; network news and talk are the networks' and hosts', as the old-time radio the stations play now is.", NEWSTALK)
+
+
+def fullservice():
+    formats('fullservice', 'Survey: a full-service daytimer',
+            "Matt's calls of 9 Dec 2026: a small-town daytimer, full service: news, sports, music programs, talk and local programs (high school "
+            "sports, a swap shop like Dial a Deal), with gospel on Sunday mornings as the Gramophone's sacred hour. What the Archive has for it, by "
+            "kind. The government's transcriptions (Treasury, veterans, civil defense, recruiting, the Department of Agriculture) are public domain "
+            "works of the US government, though their music and guests may not be; local programs that are gone would be made here, as the "
+            "stations' own announcements are.", FULLSERVICE)
+
+
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
          'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources,
-         'poems': poems, 'sacred': sacred, 'storyauthors': storyauthors}
+         'poems': poems, 'sacred': sacred, 'storyauthors': storyauthors, 'newstalk': newstalk, 'fullservice': fullservice}
 
 
 def main(asked):

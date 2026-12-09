@@ -35,7 +35,7 @@ jobs:
           python3 - <<'EOF'
           import json, os, sys
           every = 'otr storytime nocturne tapers freeform gramophone'.split()
-          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors'.split()  # the second pass (5 Dec), only when asked
+          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice'.split()  # the second pass (5 Dec), only when asked
           asked = os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:
