@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred)
+        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice)
         required: false
         default: ''
 
