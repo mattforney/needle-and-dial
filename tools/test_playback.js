@@ -1885,8 +1885,8 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ["a station's file late: the radio starts with the others, and it comes on the dial when its file is in", () => partsLate(browser)],
     ['a story in parts: the dial and the Radio Log name the story, the card the story and its part', () => storyInParts(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
-    ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
     ['sleep timer: at night it fades and turns the radio off; a touch keeps it on; Always, Off, the setting kept', () => sleepTimer(browser)],
+    ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push([n, f]);
   // A check that stops on an error (a page too broken for one of its steps) or runs past ten minutes fails, and the
   // rest go on: before, it left the run waiting for good.
