@@ -121,6 +121,44 @@ LOST = {
 }
 
 
+# A record in parts plays whole: its parts back to back, and none without the others (Matt's principle of 3 Dec 2026,
+# from the Gramophone; joinParts in src/engine.js). Each Library of Congress side is its own item, so a set's sides are
+# found by their titles: the same work, numbered part 1 to part n with none missing or twice, by the same performer in
+# the same year. The work is the title's last comma-separated part once its number is off: "La gallina (Turkey-trot),
+# Turkey-trot dance medley (Part 2)" is part 2 of "Turkey-trot dance medley". A side whose other parts the library
+# doesn't have (Rhapsody in Blue's two are both here; the Mad Scene's part 2 is alone) is left as it is here.
+PART_OF = re.compile(r'(?:,\s*|\s*\(\s*|\s+)(?:part|pt\.?)\s*(\d+|[ivx]+)\s*\)?\s*\.?\s*$', re.I)
+ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9, 'x': 10}
+
+
+def part_of(title):
+    """(work, n) for a title ending in its part's number ("…, part 2", "… (Part 1)", "…, pt. 1", "…, part III"), else None."""
+    m = PART_OF.search(title or '')
+    if not m:
+        return None
+    n = int(m[1]) if m[1].isdigit() else ROMAN.get(m[1].lower())
+    work = re.sub(r'[^\w]+', ' ', title[:m.start()].split(',')[-1]).strip().lower()
+    return (work, n) if n and work else None
+
+
+def part_sets(lines):
+    """{identifier: (n, of, key)} for each side of a whole set among catalog lines ("id|f|secs|year|title|performer"):
+    two or more sides of one work by one performer in one year, numbered 1 to n. key: the identifier of its part 1."""
+    groups = {}
+    for line in lines:
+        i, _, _, y, t, a = line.split('|')[:6]
+        w = part_of(t)
+        if w:
+            groups.setdefault((y, a, w[0]), []).append((w[1], i))
+    out = {}
+    for sides in groups.values():
+        sides.sort()
+        if len(sides) > 1 and [n for n, _ in sides] == list(range(1, len(sides) + 1)):
+            for n, i in sides:
+                out[i] = (n, len(sides), sides[0][1])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     first = next(s['start'] for s in json.load(open(os.path.join(ROOT, 'src', 'stations.json'), encoding='utf-8'))['stations'] if s['key'] == 'jukebox')
@@ -188,6 +226,10 @@ def main():
                 continue
         best[k] = (x, d, y)
     e = sorted((y, x['identifier'], f"{x['identifier']}|{d['f']}|{round(d['secs'])}|{y}|{clean(LOST.get(x['identifier']) or d.get('loc_title') or x.get('title'))}|{clean(performers(d))}") for x, d, y in best.values())
+    # A set's sides end their lines with their place in it and its key ("|1/2|loc-jukebox-70342-…"), as the Gramophone's
+    # do with the first of those (one Archive item holds a whole set there, so its identifier is the key).
+    sets = part_sets([row for _, _, row in e])
+    e = [(y, i, row + ('|%d/%d|%s' % sets[i] if i in sets else '')) for y, i, row in e]
     lib = {'k': 'jukebox', 'start': a.start,
            'note': "The Jukebox's library (research/jukebox/catalog.py): a year a week, from start; tools/ndlib.jukebox_crate gives a week's records.",
            'groups': [{'y': g, 'from': f, 'to': t} for g, f, t in GROUPS],
@@ -211,6 +253,7 @@ def main():
         by[g] = by.get(g, 0) + 1
     print(f"{len(lib['e'])} sides of {len(items)}; left out: " + ', '.join(f'{k} {v}' for k, v in why.items()))
     print('with a performer:', sum(1 for r in lib['e'] if r.split('|')[5]), '; by week: ' + ' '.join(f'{g}:{n}' for g, n in by.items()))
+    print(f'records in parts: {len(sets)} sides in {len({k for _, _, k in sets.values()})} sets, played whole')
 
 
 if __name__ == '__main__':

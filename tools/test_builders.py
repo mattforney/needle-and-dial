@@ -292,5 +292,29 @@ check(not left, f"the Gramophone: {len(left)} sides not measured ({', '.join(lef
 if not left:
     print(f"the Gramophone: all {len(sides)} sides measured, every year's and its Sunday hour's")
 
+# The Jukebox's records in parts (research/jukebox/catalog.py part_sets; Matt's principle, 3 Dec: a record in parts plays
+# whole): a title's part however the Library writes it, and only whole sets, one performer's in one year, marked.
+import importlib.util  # noqa: E402
+spec = importlib.util.spec_from_file_location('jukebox_catalog', ROOT / 'research' / 'jukebox' / 'catalog.py')
+jbc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(jbc)
+for t, want in [('Rhapsody in blue, part 2', ('rhapsody in blue', 2)), ('Turkey-trot dance medley (Part 1)', ('turkey trot dance medley', 1)),
+                ('La gallina (Turkey-trot), Turkey-trot dance medley (Part 2)', ('turkey trot dance medley', 2)),
+                ('Decidi al mio destin, Pagliacci : Dúo Nedda y Silvio, pt. 1', ('pagliacci dúo nedda y silvio', 1)),
+                ('Prison scene, part III', ('prison scene', 3)), ('Apart from you', None), ('Counterpart', None), ('The departure', None)]:
+    check(jbc.part_of(t) == want, f'the Jukebox: part_of({t!r}) is {jbc.part_of(t)!r}, not {want!r}')
+L = lambda i, y, t, a: f'{i}|{i}.mp3|200|{y}|{t}|{a}'  # noqa: E731
+got = jbc.part_sets([L('a2', 1924, 'Rhapsody in blue, part 2', 'G'), L('a1', 1924, 'Rhapsody in blue, part 1', 'G'),
+                     L('b2', 1915, 'Prelude, part 2', 'S'), L('c1', 1914, 'Medley, part 1', 'X'), L('c2', 1914, 'Medley, part 2', 'Y'),
+                     L('d1', 1912, 'Dance, part 1', 'Z'), L('d3', 1912, 'Dance, part 3', 'Z')])
+check(got == {'a1': (1, 2, 'a1'), 'a2': (2, 2, 'a1')}, f'the Jukebox: part_sets should join only the whole set, keyed by its part 1: {got}')
+sets = {}
+for line in json.loads((ROOT / 'catalog' / 'jukebox.json').read_text(encoding='utf-8'))['e']:
+    f = line.split('|')
+    if len(f) > 6:
+        sets.setdefault(f[7], []).append(f)
+check(len(sets) == 3 and all(len(v) == 2 for v in sets.values()), f"the Jukebox's catalog: {len(sets)} sets marked, not Rhapsody in Blue's, the Turkey-trot medley's and The Girl from Utah's")
+print(f"the Jukebox: {len(sets)} records in parts marked, {sum(len(v) for v in sets.values())} sides")
+
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)
