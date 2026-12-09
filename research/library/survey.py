@@ -1155,7 +1155,7 @@ def storyauthors():
     """Story Hour's stories credited to "Various" or to no one (Matt's ask of 8 Dec 2026: "The Premature Burial
     (Various)" on the dial, where the Archive's tags on the file say Various), each by its writer as LibriVox's catalog
     page for its collection gives it: the page the item's description links to, its table of sections, the section
-    whose number is the file's track, its title checked against the story's, a typist's slip aside (or
+    whose number is the file's track, its title checked against the story's, a typist's slip or a writer's name after it aside (or
     else the section of the story's title). Writes storyauthors.json.gz, {"authors": {item: {file: writer}}, "missed": [[item, file, why]]}, which
     research/library/build.py storytime credits them by."""
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'christmas'))
@@ -1188,7 +1188,8 @@ def storyauthors():
         for f, title in fs.items():
             k = re.match(r'\s*(\d+)', str(tracks.get(f) or '')) or re.search(r'_(\d{1,3})_', f)
             at = [x for x in secs if k and x[0] == int(k.group(1))]
-            if not (at and difflib.SequenceMatcher(None, readings.title_key(at[0][1]), readings.title_key(title)).ratio() >= 0.85):
+            a_, b_ = (readings.title_key(at[0][1]), readings.title_key(title)) if at else ('', '')
+            if not (at and (difflib.SequenceMatcher(None, a_, b_).ratio() >= 0.85 or (len(a_) >= 6 and b_.startswith(a_)))):
                 at = [x for x in secs if readings.title_key(x[1]) == readings.title_key(title)]
             who = re.sub(r'\s+', ' ', at[0][2]).strip() if len(at) == 1 else ''
             if who and who.lower() not in ('various', 'unknown'):
