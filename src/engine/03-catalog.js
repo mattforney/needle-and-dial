@@ -105,8 +105,9 @@ function parseCatalog(C) {
     // A station's countdown serials (c: Rocket's two, Matt's call of 5 Dec 2026), a chapter a day to Christmas Eve: cdTargets.
     for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) if (Hc[key] && Hc[key].c) P['cd_' + key] = Hc[key].c.map((c) => ({ series: c.n, at: c.at, from: c.from, eps: c.e.map((e, i) => { const [f, d, t, y] = sp(e); return { k: 'prog', id: c.i, f, d: +d, t, a: c.n, y, hk: 'xm', cd: 1, n: i + 1, of: c.e.length }; }) }));
     if (Hc.storytime) {
-      // A story read in parts (ser: A Christmas Carol) plays whole and in order, on Christmas Eve.
-      P.hol_stories = Hc.storytime.s.flatMap((s) => s.e.map((e, i) => { const [f, d, t, a] = sp(e); return Object.assign({ k: 'prog', id: s.i, f, d: +d, t, a: a || s.a || '', x: 'LibriVox', hk: 'xm' }, s.serial ? { ser: s.i, n: i + 1, of: s.e.length } : {}); }));
+      // A story read in parts (ser: A Christmas Carol) plays whole and in order, on Christmas Eve; each part carries the
+      // book's name (bk), which the page shows for the whole program, its parts' own titles being the staves'.
+      P.hol_stories = Hc.storytime.s.flatMap((s) => s.e.map((e, i) => { const [f, d, t, a] = sp(e); return Object.assign({ k: 'prog', id: s.i, f, d: +d, t, a: a || s.a || '', x: 'LibriVox', hk: 'xm' }, s.serial ? { ser: s.i, n: i + 1, of: s.e.length, bk: s.n || '' } : {}); }));
       P.hol_poems = Hc.storytime.p.flatMap((s) => s.e.map((e) => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a, hk: 'xm' }; }));
     }
     if (Hc.gramophone) P.hol_g78 = Hc.gramophone.e.map((e) => { const [id, f, d, y, t, a] = sp(e); return { k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record', hk: 'xm' }; });

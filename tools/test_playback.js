@@ -746,6 +746,42 @@ async function partsLate(browser) {
   return { name, ok: !problems.length, problems, log };
 }
 
+// A story read in parts plays as one program on Story Hour (Matt's report of 8 Dec 2026: A Christmas Carol showed as
+// "Preface and Stave 1" through its every stave): during its second part, the dial's row and the Radio Log name the
+// story, not its first part, and the card names the story with the part now playing. The first such second part in
+// the page's weeks, a Christmas serial's or a story's from the week's crate, the page's clock moved to it; none, no check.
+const PART_OF = /^(.+?)[\s,:;\u2013\u2014-]*\(?\b((?:part|chapter)\s+(?:\d+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b.*?)\)?$/i;
+async function storyInParts(browser) {
+  const name = 'a story in parts: the dial and the Radio Log name the story, the card the story and its part';
+  const S = snapshotted && api.STATIONS.find((x) => x.key === 'storytime');
+  let found = null;
+  for (let w = S ? weekAt(tnow()) : 0; S && w < weekAt(tnow()) + 4 && !found; w++) {
+    const base = weekStart(w), segs = SCH.forWeek(S, w);
+    const g = segs.find((x) => x.k === 'prog' && x.pi === 1 && (x.of > 1 || (x.p && x.p.items && x.p.items.length > 1)) && base + x.s > tnow() + 60 && (x.bk || PART_OF.test(x.t)));
+    if (g) found = { at: base + g.s + 90, seg: g, head: segs.filter((x) => x.s < g.s && x.pi === 0).pop() };
+  }
+  if (!found) return { name: name + ' (no story in parts on the page)', ok: true, problems: [], log: '' };
+  const m = found.seg.bk ? null : PART_OF.exec(found.seg.t), story = found.seg.bk || m[1].trim();
+  const t = await weeksPage(browser, {}, '&at=' + encodeURIComponent(new Date(found.at * 1000).toISOString())), { page } = t, problems = [];
+  if (!(await started(page, 15000))) problems.push('the radio never started');
+  else {
+    await page.evaluate(() => [...document.querySelectorAll('#rows .row')].find((el) => el.dataset.key === 'storytime').click());
+    await sleep(2500);
+    const r = await page.evaluate(() => ({ row: document.querySelector('#rows .row[data-key="storytime"]').textContent.replace(/\s+/g, ' '),
+      kick: (document.querySelector('#card .kicker') || {}).textContent || '', title: (document.querySelector('#card .ptitle') || {}).textContent || '',
+      log: [...document.querySelectorAll('#rlBody li')].map((li) => li.textContent.replace(/\s+/g, ' ')).filter((x) => /WPGE/.test(x)) }));
+    if (!r.row.includes(story + ' (')) problems.push(`the dial's row for Story Hour during ${found.seg.t}: “${r.row.trim().slice(0, 160)}”; it should name ${story}`);
+    if (found.head && found.head.t !== story && r.row.includes(found.head.t)) problems.push(`the row still names the first part, ${found.head.t}`);
+    if (r.title.trim() !== story) problems.push(`the card's title is “${r.title.trim()}”, not ${story}`);
+    if (!/^Story · ./.test(r.kick.trim())) problems.push(`the card's kicker is “${r.kick.trim()}”: it should give the part`);
+    if (!r.log.some((x) => x.includes(story + ' ('))) problems.push(`the Radio Log doesn't name ${story} on Story Hour`);
+  }
+  const log = await page.evaluate(() => (window.SKY ? window.SKY.log() : ''));
+  for (const e of t.errors) problems.push('page error: ' + e);
+  await t.ctx.close();
+  return { name: `${name} (${story}, during ${found.seg.t})`, ok: !problems.length, problems, log };
+}
+
 // A week's file fails twice (GitHub Pages having a moment): the page says it's waiting, asks again 2 and 10 seconds
 // on, and on the third try the radio starts and the line goes.
 async function weeksRetry(browser) {
@@ -1741,6 +1777,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['a page whose weeks are gone, with a newer build out: it loads that once, not over and over', () => weeksStale(browser)],
     ['a later week: asked for when the Radio Log or the clock needs it, not as the page starts', () => weeksLater(browser)],
     ["a station's file late: the radio starts with the others, and it comes on the dial when its file is in", () => partsLate(browser)],
+    ['a story in parts: the dial and the Radio Log name the story, the card the story and its part', () => storyInParts(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push([n, f]);
