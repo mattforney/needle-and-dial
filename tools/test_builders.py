@@ -238,7 +238,25 @@ check(lib.copy_keys('ET_58-01-22_0007_First_Men_On_The_Moon_aka_The_Moon_is_New'
       "copy_keys: an aka is the episode's other name; a placeholder like (xxx) isn't a name")
 print('copies: one of each episode, the cleanest')
 
-# 8. The Gramophone's sides all measured, every year's and its Sunday hour's (6 Dec); one the measuring tried and couldn't
+# 8. Story Hour's stories in parts (Matt's report of 8 Dec 2026: A Christmas Carol showed as its first part through all of
+# it): a part by its number in any form, a stave as a Christmas Carol's are, and the name the page gives the program.
+check([lib.roman(w) for w in ('ix', 'xiv', 'xl', 'lxxxix', 'iiii', 'il', '')] == [9, 14, 40, 89, None, None, None], 'roman: numerals to 89, and only numerals')
+check(lib.story_part('The Moonstone, Chapter XIV') == ('The Moonstone', 14, True) and lib.story_part('Wake Not the Dead, Part Eleven') == ('Wake Not the Dead', 11, False)
+      and lib.story_part('A Christmas Carol, Stave 3') == ('A Christmas Carol', 3, False) and lib.story_part('Stave 2') is None,
+      'story_part: Chapter XIV, Part Eleven and Stave 3 are parts; a part with no story before it is not')
+rows = lambda *ts: [('f.mp3', 600, t, 'W') for t in ts]  # noqa: E731
+check(lib.story_name(rows('A Scap of Paper part 1', 'A Scrap of Paper part 2')) == 'A Scrap of Paper'
+      and lib.story_name(rows('It Could Be Anything. Part 1', 'It Could Be Anything. Part 2')) == 'It Could Be Anything'
+      and lib.story_name(rows('Portrait of W.H. Chapter 1', 'Portrait of W.H. Chapter 2')) == 'Portrait of W.H.'
+      and lib.story_name(rows('Two Gentlemen of Kentucky" (part one)', 'Two Gentlemen of Kentucky" (part two)')) == 'Two Gentlemen of Kentucky'
+      and lib.story_name(rows('"Aquae Multae Non––" (Part I)', '"Aquae Multae Non––" (Part II)')) == '"Aquae Multae Non––"',
+      "story_name: the parts' title without the part, a typist's slip, a full stop and an open quotation mark aside, an initial's stop kept")
+st = json.loads((ROOT / 'catalog' / 'storytime.json').read_text(encoding='utf-8'))
+parts = [e.split('|') for s in st['s'] for e in s['e'] if len(e.split('|')) > 4]
+check(parts and all(len(p) == 6 and p[5] for p in parts), f"catalog/storytime.json: every story's part names its story ({sum(1 for p in parts if len(p) < 6 or not p[5])} of {len(parts)} don't)")
+print(f'Story Hour: {len(parts)} parts, each with its story\'s name')
+
+# 9. The Gramophone's sides all measured, every year's and its Sunday hour's (6 Dec); one the measuring tried and couldn't
 # read counts as measured, its error kept there for the weekly check to look at.
 tried = {(m['id'], m['f']) for m in json.loads((ROOT / 'catalog' / 'measurements.json').read_text(encoding='utf-8'))['files']}
 g78 = json.loads((ROOT / 'catalog' / 'gramophone.json').read_text(encoding='utf-8'))

@@ -958,6 +958,14 @@ for (const S of STATIONS) {
   for (const [k, w] of Object.entries(api.FIRST)) if (!Number.isInteger(w)) bad(`FIRST.${k}: ${w} isn't a week (a Monday's)`);
   if (api.softWeek(api.FIRST.softId - 1) || !api.softWeek(api.FIRST.softId) || api.spaceWeek(api.FIRST.spacing - 1) || !api.spaceWeek(api.FIRST.spacing)) bad('the soft legal ID or spacing should begin in its first week, not before');
 }
+// Story Hour's stories in parts, each part with its story's name (bk: research/library/build.py story_name), by which
+// the page names the whole program, not by its first part (Matt's report of 8 Dec 2026).
+{
+  const parted = P.stories.filter((x) => x.items.length > 1), unnamed = parted.filter((x) => x.items.some((it) => !it.bk || it.bk !== x.items[0].bk));
+  if (!parted.length) bad('Story Hour: no story in parts in the catalog');
+  if (unnamed.length) bad(`Story Hour: ${unnamed.length} of ${parted.length} stories in parts without one name on every part: ${unnamed.slice(0, 3).map((x) => x.items[0].t).join('; ')}`);
+  if (P.stories.some((x) => x.items.length === 1 && x.items[0].bk)) bad('Story Hour: a story in one file with a name of its parts');
+}
 // URL sanity
 console.log(ia(P.works[0].items[0].id, P.works[0].items[0].f));
 console.log(ia(P.g78[0].id, P.g78[0].f));

@@ -1,13 +1,13 @@
 {
- "made": "2026-12-07",
+ "made": "2026-12-09",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
-  "cc0": 28,
-  "creative commons": 362,
-  "items": 3719,
-  "no licence stated": 1977,
-  "public domain dedication": 168,
-  "public domain mark": 1184
+  "cc0": 32,
+  "creative commons": 371,
+  "items": 4972,
+  "no licence stated": 2231,
+  "public domain dedication": 186,
+  "public domain mark": 2152
  },
  "other licences": {},
  "licences": {
@@ -203,6 +203,14 @@
   "2002-10-12SpanishNumbersStation5880Khz0521Utc": [
    "by-nc/3.0",
    "WA4CZD"
+  ],
+  "25.12.66-mike-a-and-dlt-part-1": [
+   "by-nd/4.0",
+   "Rob Chapman"
+  ],
+  "25.12.66-mike-a-and-dlt-part-2": [
+   "by-nd/4.0",
+   "Rob Chapman"
   ],
   "45rpm0362010Eugenekha-ElectricDreadlocks": [
    "by-nc-nd/3.0",
@@ -879,6 +887,10 @@
    "by-nc-sa/3.0",
    "SWLing.com"
   ],
+  "RadioCincoDeMayo6.925MHz05May1300": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
   "RadioRoninShortwave22Sep2012": [
    "by-nc-sa/3.0",
    "SWLing.com"
@@ -909,6 +921,10 @@
    "by-sa/3.0",
    "John Harrison with the Wichita State University Chamber Players, John Harriso…"
   ],
+  "UNIDPirate6.955MHz31DEC132200Z": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
   "USR-007": [
    "by/2.5",
    "Pro Audio"
@@ -928,6 +944,18 @@
   "Vkrsnl039IshtarOmbre": [
    "by-nc-nd/3.0",
    "Ishtar"
+  ],
+  "WolverineRadio6.945MHz12OCT130115": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
+  "aa-22-and-24.12.67": [
+   "by-nd/4.0",
+   "Buster Pearson"
+  ],
+  "aa-25.12.67": [
+   "by-nd/4.0",
+   "Buster Pearson"
   ],
   "ar-bsides01-dana-hilliot-2003-2005": [
    "by-nc-nd/2.5",
@@ -1216,6 +1244,9 @@
    "by-nc-nd/2.0",
    "The Grand Opening"
   ],
+  "kirktrummelcollection": [
+   "by-nd/4.0"
+  ],
   "kirktrummelpiratearchivev1": [
    "by-nd/4.0"
   ],
@@ -1302,6 +1333,9 @@
   "nivel_del_mar_vol1": [
    "by-nc-nd/3.0",
    "Various Artists"
+  ],
+  "north-american-shortwave-pirates-v1": [
+   "by-nd/4.0"
   ],
   "nws.bpm030": [
    "by-nc-nd/3.0",

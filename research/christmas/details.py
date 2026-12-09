@@ -128,7 +128,7 @@ def programs(H, picks, added=None):
     for key, serials in added.get('countdown', {}).items():  # countdown serials (c): a chapter a day to Christmas Eve
         H[key] = dict(H.get(key, {'s': []}), c=serials)
     H['storytime'] = storytime(picks, added)
-    return tidy_stories(H)
+    return credited(tidy_stories(H))
 
 
 # Readings not in English, from LibriVox's multilingual Christmas collections: Story Hour plays English (Matt's call of
@@ -225,6 +225,56 @@ def tidy_stories(H):
             s['e'] = keep
     st['s'] = [s for s in st['s'] if s['e']]
     st['p'] = [s for s in st['p'] if s['e']]
+    return H
+
+
+# The Archive's author tags on LibriVox's Christmas readings, put right where a tag has a slip a listener would see.
+AUTHOR_FIXES = {
+    'Alfred Dommett': 'Alfred Domett', 'Christina Rosetti': 'Christina Rossetti', 'Francois Coppee': 'François Coppée',
+    'Hans Christian Anderson': 'Hans Christian Andersen', 'Jogn Challing': 'John Challing',
+    'John Thomas Terrrington': 'John Thomas Terrington', 'Paul Lawrence Dunbar': 'Paul Laurence Dunbar',
+    'Willam Osborn Stoddard': 'William Osborn Stoddard',
+    'Adapted From The Russian': 'adapted from the Russian', 'From The Neopolitan': 'from the Neapolitan',
+    'Bible': 'the Bible', 'World English Bible': 'the World English Bible',
+}
+SCRIPTURE = re.compile(r'^(\w+ \d+:\d+(?:\s*[-–]\s*\d+)?)\s*\((.+)\)$')  # "Matthew 2:1-12 (Douay-Rheims)"
+
+
+def credit(tag, book, poem):
+    """A reading's author as Story Hour credits it, from its file's tag on the Archive (Matt's report of 8 Dec 2026: the
+    stories of LibriVox's Christmas collections showed as by "Various", and those of 2006 and 2007 with no one: "The
+    Conscience Pudding ()"). A tag that is a file name's ("irving_w") gives way to the book's author; "Unknown" is
+    credited Anonymous, as a work whose author isn't known usually is; a passage of scripture to the Bible, its verses
+    and translation after it; a collection's name, or "Various" on one poem, credits no one."""
+    a = re.sub(r'\s+', ' ', tag or '').strip()
+    if a and ' ' not in a and ('_' in a or a == a.lower()):
+        return book or ''
+    if a == 'Unknown':
+        return 'Anonymous'
+    m = SCRIPTURE.match(a)
+    if m:
+        return f'the Bible ({m.group(1)}, {m.group(2)})'
+    if re.search(r'\bcollection\b', a, re.I) or (poem and a == 'Various'):
+        return ''
+    return AUTHOR_FIXES.get(a, a)
+
+
+def credited(H):
+    """Story Hour's Christmas readings, each by its own author: a reading whose line names none takes its file's, as
+    the Archive tags it (readings.json's, which readings.py reads there: its creator tag, or its artist's), through
+    credit. A line that names its author keeps it."""
+    rp = os.path.join(HERE, 'readings.json')
+    authors = json.load(open(rp, encoding='utf-8')).get('authors', {}) if os.path.exists(rp) else {}
+    for kind in ('s', 'p'):
+        for s in H['storytime'][kind]:
+            for i, e in enumerate(s['e']):
+                p = e.split('|')
+                tag = authors.get(s['i'], {}).get(p[0])
+                if (len(p) > 3 and p[3]) or tag is None:
+                    continue
+                p += [''] * (4 - len(p))
+                p[3] = credit(tag, s.get('a') or '', kind == 'p')
+                s['e'][i] = '|'.join(p)
     return H
 
 
