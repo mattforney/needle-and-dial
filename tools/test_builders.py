@@ -256,7 +256,20 @@ parts = [e.split('|') for s in st['s'] for e in s['e'] if len(e.split('|')) > 4]
 check(parts and all(len(p) == 6 and p[5] for p in parts), f"catalog/storytime.json: every story's part names its story ({sum(1 for p in parts if len(p) < 6 or not p[5])} of {len(parts)} don't)")
 print(f'Story Hour: {len(parts)} parts, each with its story\'s name')
 
-# 9. The Gramophone's sides all measured, every year's and its Sunday hour's (6 Dec); one the measuring tried and couldn't
+# 9. Story Hour's credits (Matt's ask of 8 Dec 2026): a writer without the life dates a tag carries, and a title without
+# the writer it's credited to ("A Fable by Mark Twain (Mark Twain)" on the dial); a title naming someone else keeps it.
+check(lib.credit_name('Hans Christian Andersen (1805-1875)') == 'Hans Christian Andersen' and lib.credit_name('Susan Glaspell (1876 - 1948)') == 'Susan Glaspell'
+      and lib.credit_name('Mark Twain') == 'Mark Twain', 'credit_name: life dates off, a name as it is')
+check(lib.bare_title('A Fable by Mark Twain', 'Mark Twain') == 'A Fable' and lib.bare_title('1619 And The Negro in Virginia by C. Braxton Bryan', 'Braxton Bryan') == '1619 And The Negro in Virginia'
+      and lib.bare_title('The Terror by Night', 'Various') == 'The Terror by Night' and lib.bare_title('Down by the Salley Gardens', 'W. B. Yeats') == 'Down by the Salley Gardens',
+      "bare_title: the credited writer off a title's end, by surname; anyone else's by stays")
+tales = [e.split('|') for s in st['s'] for e in s['e']]
+doubled = [p[2] for p in tales if lib.bare_title(p[2], p[3]) != p[2]]
+dated = [p[3] for p in tales if lib.credit_name(p[3]) != p[3]]
+check(not doubled and not dated, f'catalog/storytime.json: {len(doubled)} titles that end with their writer ({doubled[:2]}), {len(dated)} credits with life dates ({dated[:2]})')
+print(f"Story Hour: {len(tales)} stories' titles without their writers, their credits without life dates")
+
+# 10. The Gramophone's sides all measured, every year's and its Sunday hour's (6 Dec); one the measuring tried and couldn't
 # read counts as measured, its error kept there for the weekly check to look at.
 tried = {(m['id'], m['f']) for m in json.loads((ROOT / 'catalog' / 'measurements.json').read_text(encoding='utf-8'))['files']}
 g78 = json.loads((ROOT / 'catalog' / 'gramophone.json').read_text(encoding='utf-8'))
