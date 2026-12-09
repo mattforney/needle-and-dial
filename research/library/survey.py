@@ -1151,12 +1151,18 @@ def storyauthors():
             p = e.split('|')
             if len(p) < 4 or p[3].strip() in ('', 'Various'):
                 want[s['i']][p[0]] = p[2]
-    found, missed = defaultdict(dict), []
+    found, missed, seen_page = defaultdict(dict), [], []
     for i, fs in sorted(want.items()):
         try:
             md = get('https://archive.org/metadata/' + urllib.parse.quote(i))
             m = LIBRIVOX_PAGE.search(' '.join(str(v) for v in lst(md.get('metadata', {}).get('description'))))
-            secs = sections(archive.get(m.group(0), UA, text=True)) if m else []
+            page = archive.get(m.group(0), UA, text=True) if m else ''
+            secs = sections(page)
+            if m and not secs and not seen_page:  # what a page without the table held, the first time: for the summary
+                t = Tables()
+                t.feed(page)
+                seen_page.append(f'{m.group(0)}: {len(page)} characters, title {re.search(r"<title>(.*?)</title>", page, re.S | re.I).group(1).strip()[:80] if re.search(r"<title>(.*?)</title>", page, re.S | re.I) else "none"!r}, '
+                                 f'{len(t.tables)} tables, their first rows {[x[0][:8] for x in t.tables if x][:3]}; begins {re.sub(chr(10), " ", page[:300])!r}')
         except Exception as e:  # noqa: BLE001  (one collection that won't answer leaves the others)
             missed += [[i, f, f'unreadable: {e}'] for f in fs]
             continue
@@ -1179,6 +1185,7 @@ def storyauthors():
     lines = ['# Story Hour: writers for the stories credited to "Various" or no one', '',
              f'{sum(len(v) for v in found.values())} of {n} stories in {len(want)} collections found on LibriVox\'s catalog pages; {len(missed)} not:', '']
     lines += [f'- {i} {f}: {why}' for i, f, why in missed]
+    lines += ['', 'A page without the table: ' + seen_page[0]] if seen_page else []
     write('storyauthors', {'authors': found, 'missed': missed}, lines)
 
 
