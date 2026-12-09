@@ -142,33 +142,41 @@ function recordTiming(seg, lines, out) {
 // tones", its tones in place of a chime, counted the same): the recording and the chime, the recording
 // alone where the break has no room for the chime, a jingle (a legal ID over music, never a chime after
 // it), the recording straight from its file where the page hadn't readied the break in time (no chime),
-// or the chime alone where the station has no recording that fits. Not ready in time is expected only just after a tune-in; anywhere else it means readying failed or
-// fell behind. A recording that won't load plays the chime instead. Over the log from the first power on;
+// or the chime alone where the station has no recording that fits. Not ready in time is expected just after a tune-in,
+// and after a record that ran into the break: the recording readied for the whole break, its chime with it, no longer
+// fits what's left, so it plays from its file without the chime. Anywhere else it means readying failed or fell behind.
+// A promo (builds from 7 Dec on: "promo-science-et") plays as any other break; one that gives way says why, before what
+// plays instead: "doesn't fit the 9.0 s left" (a record ran into the break; a promo that doesn't fit a whole break is
+// too long, and fails) or "wasn't ready, a sweeper instead" (its parts weren't joined in time: a failure, as a sweeper's
+// would be). A recording that won't load plays the chime instead. Over the log from the first power on;
 // report lines go into out. Null for a log from an earlier build, where the device's own voice read them.
 const BREAK = /^→ (\S+) (id|imaging) at (\d+) of (\d+) s(?:: (.+))?$/;
+const PROMO_OUT = /^(\S+) (?:id|imaging) at (\d+) of (\d+) s: (promo-[\w+-]+) (?:doesn't fit the ([\d.]+) s left|wasn't ready, a sweeper instead)$/;
 function stationBreaks(lines, out) {
   const on = lines.findIndex((L) => L.msg === 'power on'), seg = on >= 0 ? lines.slice(on) : lines;
-  const breaks = [], unready = new Map();
+  const breaks = [], unready = new Map(), gave = [];
   let tuned = null, first = false, finishing = false;
   for (const L of seg) {
     if (/^tuned to /.test(L.msg)) { tuned = L; first = true; continue; }
     if (/^letting it finish/.test(L.msg)) { finishing = true; continue; }
     const u = /^couldn't ready (\S+) (\S+) for its break: (.*)$/.exec(L.msg);
     if (u) { const k = u[1] + ' ' + u[2]; if (!unready.has(k)) unready.set(k, { at: L.at, why: u[3], times: 0 }); unready.get(k).times++; continue; }
+    const g = PROMO_OUT.exec(L.msg);
+    if (g) { gave.push({ L, call: g[1], off: +g[2], id: g[4], left: g[5] != null ? +g[5] : null, late: finishing && +g[2] > 0, grace: !!tuned && L.t - tuned.t < 15 }); continue; }
     const x = /^→ (\S+) (id|imaging): the chime instead$/.exec(L.msg), b0 = breaks[breaks.length - 1];
     if (x) { if (b0 && b0.call === x[1]) b0.instead = true; continue; }
     if (!L.msg.startsWith('→ ') || /^→ silence/.test(L.msg)) continue;
     const m = BREAK.exec(L.msg);
     if (m) {
-      const how = m[5] || '', clip = (/^((?:legal|sweeper|jingle)-\d+)\b/.exec(how) || [])[1] || null;
+      const how = m[5] || '', clip = (/^((?:legal|sweeper|jingle)-\d+|promo-[\w+-]+?)(?=$|,| and | between )/.exec(how) || [])[1] || null;
       breaks.push({ L, call: m[1], kind: m[2], off: +m[3], clip, name: `${m[1]} ${clip || (m[2] === 'id' ? 'legal ID' : 'station break')}`,
-        how: !how ? 'old' : / (and the chime|between the Quindar tones)$/.test(how) ? 'chime' : /, straight from its file$/.test(how) ? 'file' : how === 'the chime' ? 'none' : /^no recording fits/.test(how) ? 'squeezed' : /^jingle-\d+$/.test(how) ? 'jingle' : /^(legal|sweeper)-\d+$/.test(how) ? 'alone' : 'other',
+        how: !how ? 'old' : / (and the chime|between the Quindar tones)$/.test(how) ? 'chime' : /, straight from its file$/.test(how) ? 'file' : how === 'the chime' ? 'none' : /^no recording fits/.test(how) ? 'squeezed' : /^jingle-\d+$/.test(how) ? 'jingle' : /^((legal|sweeper)-\d+|promo-[\w+-]+)$/.test(how) ? 'alone' : 'other',
         grace: !!tuned && L.t - tuned.t < 15, joined: first && +m[3] > 0, late: finishing && +m[3] > 0 });
     }
     first = false; finishing = false;
   }
   const rec = breaks.filter((b) => b.how !== 'old');
-  if (!rec.length && !unready.size) return null;
+  if (!rec.length && !unready.size && !gave.length) return null;
   for (const b of rec) if (b.instead) b.how = 'instead';
   const k = (h) => rec.filter((b) => b.how === h).length, ids = rec.filter((b) => b.kind === 'id').length;
   const played = [[k('jingle'), 'a jingle'], [k('chime'), 'the recording and the chime'], [k('alone'), 'the recording alone (no room for the chime)'], [k('file'), 'the recording straight from its file'],
@@ -178,15 +186,25 @@ function stationBreaks(lines, out) {
   if (unready.size) out.push(`  Not readied      ${[...unready].map(([c, u]) => `${c}: ${u.why}${u.times > 1 ? ` (${u.times} times from ${u.at})` : ` (${u.at})`}`).join('; ')}`);
   const joined = rec.filter((b) => b.joined), late = rec.filter((b) => b.late), squeezed = rec.filter((b) => b.how === 'squeezed');
   if (joined.length) out.push(`  Joined           ${n(joined.length, 'break', 'breaks')} already under way at a tune-in`);
-  if (late.length) out.push(`  Started late     ${n(late.length, 'break', 'breaks')} after a record that ran long, up to ${Math.max(...late.map((b) => b.off))} s into ${late.length === 1 ? 'its' : 'their'} slot${squeezed.length ? `; ${squeezed.length} with too little left for any recording` : ''}`);
+  const lateFile = late.filter((b) => b.how === 'file').length;
+  if (late.length) out.push(`  Started late     ${n(late.length, 'break', 'breaks')} after a record that ran long, up to ${Math.max(...late.map((b) => b.off))} s into ${late.length === 1 ? 'its' : 'their'} slot${squeezed.length ? `; ${squeezed.length} with too little left for any recording` : ''}${lateFile ? `; ${lateFile} played from ${lateFile === 1 ? 'its file' : 'their files'}, without the chime` : ''}`);
+  const promos = rec.filter((b) => /^promo-/.test(b.clip || ''));
+  if (promos.length || gave.length) {
+    const why = (g) => (g.left == null ? 'not ready in time' : `${g.left} s left${g.late ? ', after a record ran into the break' : ''}`);
+    out.push(`  Promos           ${promos.length} played${promos.length ? ` (${[...new Set(promos.map((b) => b.clip))].join(', ')})` : ''}${gave.length ? `; ${gave.length} gave way: ${gave.map((g) => `${g.call} ${g.id} at ${g.L.at} (${why(g)})`).join('; ')}` : ''}`);
+  }
   const problems = [];
   for (const b of rec) {
-    if (b.how === 'file' && !b.grace) problems.push(`${b.L.at} ${b.name} wasn't ready in time, so it played straight from its file, without the chime`);
+    if (b.how === 'file' && !b.grace && !b.late) problems.push(`${b.L.at} ${b.name} wasn't ready in time, so it played straight from its file, without the chime`);
     if (b.how === 'instead') problems.push(`${b.L.at} ${b.name} wouldn't load, so the chime played instead`);
     if (b.how === 'none') problems.push(`${b.L.at} ${b.call} has no recorded ${b.kind === 'id' ? 'legal IDs' : 'sweepers'} on this page, so its break was the chime alone`);
     if (b.how === 'other') problems.push(`${b.L.at} ${b.call} ${b.kind}: “${(BREAK.exec(b.L.msg) || [])[5]}” isn’t a break this checker knows`);
   }
   for (const [c, u] of unready) problems.push(`${c} couldn't be readied for its break: ${u.why}`);
+  for (const g of gave) {
+    if (g.left == null && !g.grace && !g.late) problems.push(`${g.L.at} ${g.call} ${g.id} wasn't ready in time, so a sweeper took its break`);
+    if (g.left != null && !g.off) problems.push(`${g.L.at} ${g.call} ${g.id} doesn't fit a whole break (${g.left} s)`);
+  }
   return { ok: !problems.length, problems, count: rec.length };
 }
 

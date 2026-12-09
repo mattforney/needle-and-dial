@@ -992,6 +992,10 @@ function annAhead(S, c) {
 function annStart(S, seg, c, late, what) {
   const room = late ? seg.d - c.off : seg.d, t0 = late ? nowS() : c.start;
   let pick = annChoose(ANN[S.key] || {}, seg, room, zoneAt(c.start));
+  // A break the week gave a promo whose take doesn't fit what's left of the break (a record ran into it): said in the
+  // log, which then shows what played instead, so a tester's log tells a promo that gave way (tools/check_log.js).
+  const want = seg.pr && promoTake(ANN[S.key] || {}, seg, zoneAt(c.start));
+  if (want && (!pick || pick.id !== want.id)) dlog(`${what}: ${want.id} doesn't fit the ${room.toFixed(1)} s left`);
   if (!pick) { const k = clip('id', S); carry(k.url, seg.k, t0, k.len, false, what + (annHas(S, seg) ? ': no recording fits, the chime' : ': the chime')); return; }
   let e = ANNS.get(annKey(S, pick, seg.d));
   // A promo with an opener or a name is two recordings joined, so it plays only as readied; not ready in time, the
@@ -2193,7 +2197,7 @@ if (QS.get('selftest') === '1') runSelftest();
 PARTS_LIVE = true;
 if (Object.keys(PARTS).length > PARTS_AT_START) partsSoon();
 for (const w of WEEKS) for (const src of partsMissing(w, PARTS)) fetchPart(src); // those PART_WAIT went past, still coming
-window.SKY = { R, STATIONS, SCH, A, get parts() { return Object.keys(PARTS); }, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, SOFT, SOFT_DIP, dipNow, log: () => DBG.lines.join('\n'), clock: CLOCK, get snapshots() { return SNAPS.map((s) => s.from); }, get later() { return LATER.map((s) => s.from); }, get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
+window.SKY = { R, STATIONS, SCH, A, get parts() { return Object.keys(PARTS); }, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, annStart, SOFT, SOFT_DIP, dipNow, log: () => DBG.lines.join('\n'), clock: CLOCK, get snapshots() { return SNAPS.map((s) => s.from); }, get later() { return LATER.map((s) => s.from); }, get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
 })();
 </script>
 </body>
