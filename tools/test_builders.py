@@ -25,6 +25,7 @@
    that goes by what plays now (its catalog library) would leave a year's records unmeasured until they air, as it
    would have 1926's, so records added to its catalog wait for the measuring's gramophone library before they merge.
 """
+import collections
 import json
 import os
 import pathlib
@@ -270,6 +271,13 @@ check(not doubled and not dated, f'catalog/storytime.json: {len(doubled)} titles
 check(lib.titled_writer('The Sick Physician by Dorothy Canfield (1879-1958)') == 'Dorothy Canfield' and lib.titled_writer('The Wasted Gift by anonymous') == 'Anonymous'
       and lib.titled_writer('It Snows by Enrico Castelnuovo, edited by Edith Wharton') == 'Enrico Castelnuovo' and lib.titled_writer('The Terror by Night') == '',
       'titled_writer: a name after the last "by", an editor aside; "by Night" names no one')
+# One reading of each story, known by its title and writer as Story Hour credits them (Matt's call of 8 Dec, from the
+# week of 14 Dec): no two of the library's stories share both, a story in parts by its name.
+sys.path.insert(0, str(ROOT / 'research' / 'christmas'))
+import readings  # noqa: E402
+twice = collections.Counter((readings.title_key(p[5] if len(p) > 5 else p[2]), readings.author_key(p[3])) for p in tales if len(p) < 5 or p[4].startswith('1/'))
+twice = [k for k, v in twice.items() if v > 1 and k[0] and k[1]]
+check(not twice, f'catalog/storytime.json: {len(twice)} stories in more than one reading by their credited title and writer ({twice[:3]})')
 various = [p[2] for p in tales if p[3] == 'Various']
 check(not various, f'catalog/storytime.json: {len(various)} stories credited to "Various" ({various[:3]}): one story is by its writer, or no one')
 print(f"Story Hour: {len(tales)} stories' titles without their writers, their credits without life dates, none by \"Various\"")
