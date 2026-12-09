@@ -19,12 +19,13 @@ let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); };
 // the first. Parsing it as strict code turns that, and other strict-mode slips, into a failure.
 const page = html.split('<script>').pop().split('</script>')[0];
 try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' + e.message); }
-// The page carries this engine as it stands, with its station table written in (audit M2): a page built before a
-// change to src/engine.js or src/stations.json fails here, as does a build that writes them in any other way.
+// The page carries this engine as it stands, its parts joined (src/engine/; api.SOURCE), with its station table written
+// in (audit M2, M7): a page built before a change to the engine or src/stations.json fails here, as does a build that
+// writes them in any other way.
 {
   const inPage = (html.split('// ==ENGINE==\n')[1] || '').split('// ==/ENGINE==')[0];
   const table = JSON.stringify(JSON.parse(fs.readFileSync(__dirname + '/../src/stations.json', 'utf8'))).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  if (inPage !== fs.readFileSync(__dirname + '/../src/engine.js', 'utf8').replace("require('./stations.json')", table)) bad('dist/index.html does not carry src/engine.js and src/stations.json as they stand (python3 tools/build.py)');
+  if (inPage !== api.SOURCE.replace("require('./stations.json')", table)) bad('dist/index.html does not carry src/engine/ and src/stations.json as they stand (python3 tools/build.py)');
 }
 // What the build writes into the page's script elements (audit S5): its data blocks hold no '<' at all (each one is
 // written as \u003c), and no script element holds '<!--' or '<script', which would keep the browser from ending it at
@@ -41,11 +42,14 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
 // The page's weeks (audit A3, 4 Dec): each a file beside the page (dist/weeks/), named by the first 16 hex digits of
 // its content's SHA-256, so a browser's copy of an older week is never taken for it; and holding the week the page
 // says it does. The page lists just each week's Monday and its file, this week's first and whole, in its head, where
-// a script asks for the files as the head is read (audit T4: no preload, which WebKit fetched twice).
+// a script asks for the files as the head is read (audit T4: no preload, which WebKit fetched twice). Since audit P5
+// (8 Dec 2026) each station's records are a file of their own beside it too (dist/parts/), named the same way, which
+// the week's file names and the page lists after the week's (parts): a week holds just what the stations share.
 {
   const list = JSON.parse(html.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]);
   const head = html.split('</head>')[0], early = head.indexOf('window.EARLY_WEEKS');
-  if (!Array.isArray(list) || !list.length || list.some((s) => !s || typeof s.from !== 'string' || !/^weeks\/[0-9a-f]{16}\.json$/.test(s.src || '') || Object.keys(s).length !== 2)) bad(`the page's weeks should be each one's Monday and its file: ${JSON.stringify(list).slice(0, 160)}`);
+  const named = (src, dir) => new RegExp(`^${dir}/[0-9a-f]{16}\\.json$`).test(src || '');
+  if (!Array.isArray(list) || !list.length || list.some((s) => !s || typeof s.from !== 'string' || !named(s.src, 'weeks') || !Array.isArray(s.parts) || !s.parts.every((p) => named(p, 'parts')) || Object.keys(s).length !== 3)) bad(`the page's weeks should be each one's Monday and its file: ${JSON.stringify(list).slice(0, 160)}`);
   else {
     list.forEach((s, i) => {
       const f = __dirname + '/../dist/' + s.src;
@@ -55,20 +59,41 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
       let w = null;
       try { w = JSON.parse(body); } catch (e) {}
       if (!w || w.from !== s.from || !w.catalog) bad(`${s.src} doesn't hold the week of ${s.from}`);
-      else if (!i && w.partial) bad(`${s.src}, the page's first week, is partial: there is no week before it on the page`);
+      else if (w.partial) bad(`${s.src} is partial: every week's file is whole, its stations' records in their parts`);
+      else {
+        const refs = api.PART_KEYS.filter((k) => w.catalog[k]).map((k) => w.catalog[k].src);
+        if (JSON.stringify(refs) !== JSON.stringify(s.parts)) bad(`the week of ${s.from}: the page lists the parts ${s.parts.join(', ')}; its file names ${refs.join(', ')}`);
+        for (const src of s.parts) {
+          const pf = __dirname + '/../dist/' + src;
+          if (!fs.existsSync(pf)) { bad(`${src} isn't beside the page`); continue; }
+          const pb = fs.readFileSync(pf), pd = JSON.parse(pb);
+          if (require('crypto').createHash('sha256').update(pb).digest('hex').slice(0, 16) !== src.slice(6, 22)) bad(`${src} isn't named by its content`);
+          if (!api.PART_KEYS.includes(pd.k) || w.catalog[pd.k].src !== src) bad(`${src} isn't the part its week names it for (${pd.k})`);
+        }
+      }
     });
     if (!head.includes('<script id="catalog"') || early < 0 || early < head.indexOf('<script id="catalog"')) bad("the page's list of weeks and the script that asks for them aren't in its head, the list first");
     // Spacing across the week boundary (src/engine.js spacingBefore, tools/tails.js): the page's first week carries, by
     // Monday, what each program station started late in the week before each week it may build, as the committed
     // snapshots give it, so its schedules for those weeks are the snapshots' own, the same programs at the same times.
-    const dir = __dirname + '/../snapshots', weeks = list.map((s) => JSON.parse(fs.readFileSync(__dirname + '/../dist/' + s.src, 'utf8')));
+    const dir = __dirname + '/../snapshots', weeks = require('./page_weeks.js').pageWeeks(__dirname + '/../dist/index.html', api).weeks;
     const repo = loadSnapshots(fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))));
     const mine = loadSnapshots(weeks), on = Object.keys(mine.before).map(Number), want = on.length ? spacingBefore(repo, Math.max(...on)) : {};
     if (on.length !== 2 && on.length !== 3) bad(`the page's first week should carry the spacing's record for this week and the next two, from spacing's first: ${on.join(', ') || 'none'}`);
+    // The Jukebox's records, from the file beside the page each week names, as the page loads them (loadCrate).
+    for (const s of mine) if (s.juke) {
+      const d = JSON.parse(fs.readFileSync(__dirname + '/../dist/' + s.juke.src, 'utf8')), mini = { juke: api.jukeItems(d.e) };
+      excludeFiles(applyGap(applyLevels(mini, d.levels || {}), s.gap), s.exclude); s.P.juke = mini.juke;
+    }
+    // Every station's week, not only the program stations' (audit T10, 8 Dec 2026). Mission Control's week of 7 Dec
+    // is the one it was published with, its tapes' levels for three weeks from its Monday (tools/build.py
+    // airing_only), and so is any week the page plays from it; from the week of 14 Dec its weeks carry where each tape
+    // ends (schedule.feedEnds), so they are the snapshots' own too (audit A11).
     const Pof = (w) => repo.reduce((p, s) => (s.week <= w ? s.P : p), repo[0].P), sch = schedulerFor(mine), cut = (g) => [g.k, g.id, g.f, g.s, g.d];
+    const known = (S, w) => S.type === 'feed' && mine.reduce((p, s) => (s.week <= w ? s : p), mine[0]).week < weekOf(TABLE.schedule.feedEnds.from); // the page's week in effect then has no tape ends
     for (const w of on) {
       if (JSON.stringify(mine.before[w]) !== JSON.stringify(want[w])) bad(`the page's spacing record for week ${w} isn't the snapshots' (python3 tools/build.py)`);
-      for (const S of STATIONS) if (S.type === 'prog' && JSON.stringify(sch.forWeek(S, w).map(cut)) !== JSON.stringify(buildStation(S, w, Pof(w), undefined, want[w] && want[w][S.key]).map(cut))) bad(`${S.call}: the page's week ${w} isn't the one the snapshots give`);
+      for (const S of STATIONS) if (!known(S, w) && JSON.stringify(sch.forWeek(S, w).map(cut)) !== JSON.stringify(buildStation(S, w, Pof(w), undefined, want[w] && want[w][S.key]).map(cut))) bad(`${S.call}: the page's week ${w} isn't the one the snapshots give`);
     }
     // Each of the page's weeks carries the levels of every recording it plays, the snapshots' own (tools/build.py
     // named_only leaves out only the files a week doesn't name): its gain and its trims, for every station. Mission
@@ -902,6 +927,36 @@ for (const S of STATIONS) {
   const t = (y, m, d) => Date.UTC(y, m - 1, d, 18) / 1000;
   const zones = [[t(2027, 1, 4), -360, 'ct'], [t(2027, 7, 4), -360, 'mt'], [t(2027, 7, 4), -420, 'pt'], [t(2027, 1, 4), -420, 'mt'], [t(2027, 1, 4), -600, 'et'], [t(2027, 1, 4), 0, 'et'], [t(2027, 7, 4), -240, 'et']];
   for (const [when, local, want] of zones) if (promoZone(when, local) !== want) bad(`promos: a clock ${local} minutes from UTC on ${new Date(when * 1000).toISOString().slice(0, 10)} should hear ${want}, not ${promoZone(when, local)}`);
+}
+// Audit A11: with where each tape ends carried in its week (feedEndsOf, written by tools/build.py from the snapshot's
+// levels), Mission Control's week is the snapshot's whatever tape levels a page carries beyond those of the tapes
+// that air in it: here, those alone, for this week only, where the build keeps three weeks' worth.
+{
+  const dir = __dirname + '/../snapshots', S = STATIONS.find((x) => x.type === 'feed'), { airing, ends } = require('./feed_airing.js');
+  const snap = fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))).filter((x) => !x.partial && x.catalog.mission).pop();
+  if (S && snap) {
+    const k = weekOf(snap.from), t0 = weekStart(k) - EPOCH, on = new Set(airing(snap.catalog, [[t0, weekStart(k + 1) - EPOCH]])[0].map(([i, f]) => i + '|' + f));
+    const tapes = new Set(snap.catalog.mission.m.flatMap((m) => m.t.map((t) => m.i + '|' + t.split('|')[0]))), lv = {};
+    for (const [item, files] of Object.entries(snap.levels || {})) for (const [f, v] of Object.entries(files)) if (!tapes.has(item + '|' + f) || on.has(item + '|' + f)) (lv[item] = lv[item] || {})[f] = v;
+    const Pof = (o) => loadSnapshots([Object.assign({}, snap, o)])[0].P, cut = (g) => JSON.stringify([g.k, g.id, g.f, Math.round(g.s * 1000), Math.round(g.d * 1000)]);
+    const mc = Object.assign({}, snap.catalog.mission, { ends: ends(snap.catalog, snap.levels, snap.gap, snap.brk) });
+    const want = buildStation(S, k, Pof({})).map(cut), got = buildStation(S, k, Pof({ levels: lv, catalog: Object.assign({}, snap.catalog, { mission: mc }) })).map(cut);
+    const at = want.findIndex((x, j) => x !== got[j]);
+    if (on.size < 20 || on.size > tapes.size / 4) bad(`KAPO: ${on.size} of ${tapes.size} tapes air in the week of ${snap.from}?`);
+    if (at >= 0 || want.length !== got.length) bad(`KAPO: with its tapes' ends, and the levels of only those that air, the week of ${snap.from} isn't the snapshot's (from segment ${at}: ${got[at]}, not ${want[at]})`);
+    // Without the ends it isn't, or the check above would prove nothing.
+    if (JSON.stringify(buildStation(S, k, Pof({ levels: lv })).map(cut)) === JSON.stringify(want)) bad("KAPO: with the levels of only the tapes that air, and no ends, its week should differ from the snapshot's");
+  }
+}
+// Every feature's first week (FIRST, audit M7): the Monday src/stations.json gives each, as a week number, and the
+// features' rules by it: the soft legal ID and spacing from their first weeks, not before.
+{
+  const T = JSON.parse(fs.readFileSync(__dirname + '/../src/stations.json', 'utf8')), want = {};
+  for (const [k, v] of Object.entries(T.schedule)) if (v && /^\d{4}-\d{2}-\d{2}$/.test(v.from)) want[k] = weekOf(v.from);
+  for (const S of T.stations) if (S.start) want[S.key] = weekOf(S.start);
+  if (JSON.stringify(api.FIRST) !== JSON.stringify(want)) bad(`FIRST isn't the first weeks src/stations.json gives: ${JSON.stringify(api.FIRST)}, not ${JSON.stringify(want)}`);
+  for (const [k, w] of Object.entries(api.FIRST)) if (!Number.isInteger(w)) bad(`FIRST.${k}: ${w} isn't a week (a Monday's)`);
+  if (api.softWeek(api.FIRST.softId - 1) || !api.softWeek(api.FIRST.softId) || api.spaceWeek(api.FIRST.spacing - 1) || !api.spaceWeek(api.FIRST.spacing)) bad('the soft legal ID or spacing should begin in its first week, not before');
 }
 // URL sanity
 console.log(ia(P.works[0].items[0].id, P.works[0].items[0].f));

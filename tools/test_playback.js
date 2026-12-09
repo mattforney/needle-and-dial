@@ -62,9 +62,12 @@ const code = HTML.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 // schedule from them whole, as the page does once they're in.
 const OWN = JSON.parse(HTML.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]);
 const FILES = Array.isArray(OWN) ? OWN.filter((s) => s && s.src).map((s) => s.src) : [];
-const INLINE = Array.isArray(OWN) ? OWN.map((s) => (s && s.src ? JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), s.src), 'utf8')) : s)) : OWN;
-const snapshotted = Array.isArray(INLINE); // pages built before weekly snapshots inline one catalog
-const api = new Function('CAT', code + `\nreturn { STATIONS, parseCatalog, makeScheduler, ia${snapshotted ? ', loadSnapshots, schedulerFor, EPOCH, WEEK, weekOf' : ''}${/function weekStart/.test(code) ? ', weekStart, weekAt' : ''}${/function annPick/.test(code) ? ', annPick, annChime' : ''}${/const annChoose/.test(code) ? ', annChoose' : ''}${/function annSoft/.test(code) ? ', annSoft, softWeek' : ''} };`)(null);
+const snapshotted = Array.isArray(OWN); // pages built before weekly snapshots inline one catalog
+const api = new Function('CAT', code + `\nreturn { STATIONS, parseCatalog, makeScheduler, ia${/function assembleWeek/.test(code) ? ', assembleWeek' : ''}${snapshotted ? ', loadSnapshots, schedulerFor, EPOCH, WEEK, weekOf' : ''}${/function weekStart/.test(code) ? ', weekStart, weekAt' : ''}${/function annPick/.test(code) ? ', annPick, annChime' : ''}${/const annChoose/.test(code) ? ', annChoose' : ''}${/function annSoft/.test(code) ? ', annSoft, softWeek' : ''} };`)(null);
+// The weeks as the page has them once its files are in: each week's file, its stations' records from their own files
+// (dist/parts/, audit P5), put together as the page puts them (tools/page_weeks.js). The checks schedule from them.
+const INLINE = snapshotted ? require('./page_weeks.js').pageWeeks(htmlPath, api).weeks : OWN;
+const PARTS = snapshotted ? [...new Set(OWN.flatMap((s) => (s && s.parts) || []))] : [];
 // The stations' recorded announcements the page carries (tools/build.py), served from beside it.
 const ANN = HTML.includes('<script id="announcements"') ? JSON.parse(HTML.split('<script id="announcements" type="application/json">')[1].split('</script>')[0]) : null;
 // The Jukebox's records come in files beside the page (dist/jukebox/), which the page fetches once it's up: the
@@ -97,6 +100,14 @@ const inlined = (snaps) => HTML.split('<script id="catalog" type="application/js
 // it came. After the page's own route, so it comes first.
 async function serveWeeks(ctx, opt = {}) {
   const asked = [];
+  // A station's records (dist/parts/, audit P5): served as they are, after opt.partDelay(path) ms if it gives one.
+  await ctx.route('http://nd.test/parts/**', async (r) => {
+    const u = new URL(r.request().url()).pathname, f = path.join(path.dirname(htmlPath), decodeURIComponent(u)), n = asked.filter((x) => x.u === u).length + 1;
+    asked.push({ u, n, at: performance.now() });
+    const ms = opt.partDelay ? opt.partDelay(u) : 0;
+    if (ms) await sleep(ms);
+    return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
+  });
   await ctx.route('http://nd.test/weeks/**', (r) => {
     const u = new URL(r.request().url()).pathname, f = path.join(path.dirname(htmlPath), decodeURIComponent(u)), n = asked.filter((x) => x.u === u).length + 1;
     asked.push({ u, n, at: performance.now() });
@@ -614,20 +625,120 @@ async function weeksPage(browser, opt, qs = '') {
 const started = (page, ms) => page.waitForFunction(() => window.SKY, null, { timeout: ms }).then(() => true, () => false);
 const waitLine = (page) => page.evaluate(() => (document.getElementById('wait').hidden ? '' : document.getElementById('waitNote').textContent));
 
-// The page asks for each of its weeks once (its head asks, and its script takes the request over), and the radio
-// starts from them: the weeks it carries, its stations on the dial, no line saying it's waiting.
+// The page asks for each of the weeks it starts with once (its head asks, and its script takes the request over), and
+// the radio starts from them: the weeks it carries to the one on the air, and the next if its Monday is under six
+// hours off (audit P5), its stations on the dial, no line saying it's waiting. A later week isn't asked for yet.
 async function weeksLoad(browser) {
-  const name = "the page's weeks: each file asked for once, by the head, and the radio starts from them";
+  const name = "the page's weeks: each file it starts with asked for once, by the head, and the radio starts from them";
   if (!FILES.length) return { name: name + ' (this page has its weeks written in)', ok: true, problems: [], log: '' };
   const t = await weeksPage(browser, {}), { page } = t, problems = [];
+  const now = Date.now() / 1000, due = OWN.filter((s, i) => !i || !api.weekOf || weekStart(api.weekOf(s.from)) - 6 * 3600 <= now).map((s) => s.from);
   if (!(await started(page, 15000))) problems.push('the radio never started');
   else {
-    for (const f of FILES) { const n = t.asked.filter((x) => x.u === '/' + f).length; if (n !== 1) problems.push(`${f}: asked for ${n} times, not once`); }
-    const st = await page.evaluate(() => ({ weeks: window.SKY.snapshots, rows: document.querySelectorAll('#rows .row').length, log: window.SKY.log() }));
-    if (JSON.stringify(st.weeks) !== JSON.stringify(OWN.map((s) => s.from))) problems.push(`the radio has the weeks ${st.weeks.join(', ')}; the page lists ${OWN.map((s) => s.from).join(', ')}`);
+    const dueParts = new Set(OWN.filter((x) => due.includes(x.from)).flatMap((x) => x.parts || []));
+    for (const w of OWN.filter((x) => x.src)) {
+      const n = t.asked.filter((x) => x.u === '/' + w.src).length, want = due.includes(w.from) ? 1 : 0;
+      if (n !== want) problems.push(`${w.src}: asked for ${n} times, not ${want ? 'once' : 'yet'}`);
+      for (const src of w.parts || []) { const m = t.asked.filter((x) => x.u === '/' + src).length, wp = dueParts.has(src) ? 1 : 0; if (m !== wp) problems.push(`${src} (the week of ${w.from}): asked for ${m} times, not ${wp ? 'once' : 'yet'}`); }
+    }
+    await page.waitForFunction((n) => window.SKY.parts.length >= n, dueParts.size, { timeout: 10000 }).catch(() => {});
+    const st = await page.evaluate(() => ({ weeks: window.SKY.snapshots, later: window.SKY.later, parts: window.SKY.parts, rows: document.querySelectorAll('#rows .row').length, log: window.SKY.log() }));
+    if (st.parts.length !== dueParts.size) problems.push(`${st.parts.length} of the ${dueParts.size} stations' files are in`);
+    if (JSON.stringify(st.weeks) !== JSON.stringify(due)) problems.push(`the radio has the weeks ${st.weeks.join(', ')}; it should start with ${due.join(', ')}`);
+    if (JSON.stringify(st.later) !== JSON.stringify(OWN.map((s) => s.from).filter((f) => !due.includes(f)))) problems.push(`the weeks waiting: ${st.later.join(', ') || 'none'}`);
     if (!st.rows) problems.push('no station on the dial');
     if (await waitLine(page)) problems.push('the line saying the radio is waiting for its schedule shows, with the schedule in');
     if (!/the schedule: the week of [\d-]+(, the week of [\d-]+)*, in \d+ ms/.test(st.log)) problems.push('no line in the log for the weeks coming in');
+  }
+  const log = await page.evaluate(() => (window.SKY ? window.SKY.log() : ''));
+  for (const e of t.errors) problems.push('page error: ' + e);
+  await t.ctx.close();
+  return { name, ok: !problems.length, problems, log };
+}
+
+// A later week (audit P5, 8 Dec 2026): the page starts without a week whose Monday is more than six hours off, and
+// asks for it when the Radio Log shows a day of it; a page whose clock is under six hours from that Monday asks for
+// it as it starts, and one left open asks within 15 seconds of its clock passing that mark. The week here is a
+// stand-in two weeks after the page's last, its catalog unchanged, served from beside the page; the page's clock
+// moved to it (?debug=1&at=…).
+async function weeksLater(browser) {
+  const name = 'a later week: asked for when the Radio Log or the clock needs it, not as the page starts';
+  if (!FILES.length || !api.weekOf) return { name: name + ' (this page has its weeks written in)', ok: true, problems: [], log: '' };
+  const W1 = new Date(Date.parse(OWN[OWN.length - 1].from + 'T12:00:00Z') + 14 * 864e5).toISOString().slice(0, 10), src = 'weeks/later-week-stand-in.json';
+  const last = OWN[OWN.length - 1], lastFile = JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), last.src), 'utf8'));
+  const list = OWN.concat([Object.assign({ from: W1, src }, last.parts ? { parts: last.parts } : {})]), html = HTML.replace(/(<script id="catalog" type="application\/json">)[^<]*(<\/script>)/, (m, a, b) => a + JSON.stringify(list) + b);
+  const start = weekStart(api.weekOf(W1)), problems = [], logs = [];
+  const open = async (at) => {
+    const ctx = await browser.newContext(), t = { ctx, errors: [], later: [] };
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
+    await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
+    await serveWeeks(ctx);
+    await ctx.route('http://nd.test/' + src, (r) => { t.later.push(performance.now()); return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(Object.assign({}, lastFile, { from: W1 })) }); });
+    await ctx.route('http://nd.test/version.json*', (r) => r.fulfill({ status: 404, body: 'not found' }));
+    t.page = await ctx.newPage();
+    t.page.on('pageerror', pageError(t.errors));
+    await t.page.goto('http://nd.test/?debug=1&at=' + encodeURIComponent(new Date(at * 1000).toISOString()));
+    t.ok = await started(t.page, 15000);
+    t.t0 = performance.now();
+    return t;
+  };
+  const has = (t) => t.page.evaluate((w) => window.SKY.snapshots.includes(w) && !window.SKY.later.length, W1);
+  const close = async (t, label) => { logs.push(`--- ${label}\n` + (await t.page.evaluate(() => (window.SKY ? window.SKY.log() : '')))); for (const e of t.errors) problems.push(`${label}: page error: ${e}`); await t.ctx.close(); };
+  // Friday before it: not asked for; then Monday in the Radio Log asks.
+  let t = await open(start - 3 * 86400 + 12 * 3600);
+  if (!t.ok) problems.push('three days before the later week: the radio never started');
+  else {
+    if (t.later.length || (await has(t))) problems.push(`three days before the later week, the page asked for it as it started (${t.later.length} times)`);
+    await t.page.evaluate(() => document.querySelector('#rlDays button[data-day="3"]').click());
+    for (let i = 0; i < 50 && !(await has(t)); i++) await sleep(100);
+    if (!(await has(t))) problems.push(`Monday in the Radio Log: the later week isn't in (asked for ${t.later.length} times)`);
+    else if (t.later.length !== 1) problems.push(`Monday in the Radio Log: the later week asked for ${t.later.length} times, not once`);
+    const log = await t.page.evaluate(() => window.SKY.log());
+    if (!new RegExp(`the week of ${W1}: in, asked for as the clock or the Radio Log needed it`).test(log)) problems.push('no line in the log for the later week coming in');
+  }
+  await close(t, 'three days before');
+  // Two hours before it: asked for as the page starts.
+  t = await open(start - 2 * 3600);
+  if (!t.ok) problems.push('two hours before the later week: the radio never started');
+  else if (t.later.length !== 1 || !(await has(t))) problems.push(`two hours before the later week, the page started without it (asked for ${t.later.length} times)`);
+  await close(t, 'two hours before');
+  // Left open from Friday, its clock moved on to six hours before the week: asked for within 15 s or so, by the clock
+  // (or sooner, by a station's next two programs reaching into the week, as Tapers' can 6.5 hours on).
+  t = await open(start - 3 * 86400 + 12 * 3600);
+  if (!t.ok) problems.push('left open: the radio never started');
+  else {
+    await sleep(1000);
+    if (t.later.length) problems.push('three days before the later week, left open, the page asked for it with nothing needing it');
+    await t.page.evaluate((to) => { window.SKY.clock.shift += to * 1000 - Date.now() - window.SKY.clock.off - window.SKY.clock.shift; }, start - 6 * 3600 + 2);
+    for (let i = 0; i < 220 && !(await has(t)); i++) await sleep(100);
+    if (!(await has(t))) problems.push('its clock six hours before the later week, the page left open didn\'t ask for it within 22 s');
+  }
+  await close(t, 'left open, the clock moved on');
+  return { name, ok: !problems.length, problems, log: logs.join('\n') };
+}
+
+// Each station's records in a file of their own (audit P5, 8 Dec 2026): the Gramophone's held back seven seconds, the
+// radio starts without it after PART_WAIT, every other station on the dial, the needle on its frequency saying it's
+// tuning in; then it comes in and goes on the dial in its place.
+async function partsLate(browser) {
+  const name = "a station's file late: the radio starts with the others, and it comes on the dial when its file is in";
+  if (!PARTS.length) return { name: name + ' (this page has its stations written in)', ok: true, problems: [], log: '' };
+  const gp = OWN[0].parts.find((src) => JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), src), 'utf8')).k === 'gramophone');
+  const t = await weeksPage(browser, { partDelay: (u) => (u === '/' + gp ? 7000 : 0) }), { page } = t, problems = [];
+  const rows = () => page.evaluate(() => [...document.querySelectorAll('#rows .row')].map((el) => el.dataset.key));
+  if (!(await started(page, 4000))) problems.push('the radio waited for the late file: it should start after 2.5 s with the others');
+  else {
+    const before = await rows();
+    if (before.includes('gramophone')) problems.push('the Gramophone is on the dial before its file is in');
+    if (before.length !== OWN[0].parts.length - 1) problems.push(`${before.length} stations on the dial before the Gramophone's file is in; expected every other station with a part, ${OWN[0].parts.length - 1} (the Jukebox's records aren't served here)`);
+    const card = await page.evaluate(() => { window.SKY.power(true); return new Promise((ok) => setTimeout(() => { window.SKY.sweepTo('AM', 1340, 1); setTimeout(() => ok(document.querySelector('#card').textContent), 600); }, 1500)); }); // past the warm-up
+    if (!/WGPN 1340 AM: tuning in/.test(card)) problems.push(`the needle on 1340 AM before the Gramophone's file is in: “${card.slice(0, 120)}”`);
+    await page.waitForFunction(() => [...document.querySelectorAll('#rows .row')].some((el) => el.dataset.key === 'gramophone'), null, { timeout: 12000 }).catch(() => {});
+    const after = await rows();
+    if (!after.includes('gramophone')) problems.push("the Gramophone isn't on the dial once its file is in");
+    const log = await page.evaluate(() => window.SKY.log());
+    if (!/the stations' records: \d+ of \d+ files in, in \d+ ms; the rest come on the dial as they arrive/.test(log)) problems.push('no line in the log for the radio starting without a station');
+    if (!/WGPN is on the dial/.test(log)) problems.push('no line in the log for the Gramophone coming on the dial');
   }
   const log = await page.evaluate(() => (window.SKY ? window.SKY.log() : ''));
   for (const e of t.errors) problems.push('page error: ' + e);
@@ -640,14 +751,17 @@ async function weeksLoad(browser) {
 async function weeksRetry(browser) {
   const name = "the page's weeks fail twice: it says it's waiting, asks again 2 and 10 s on, then starts";
   if (!FILES.length) return { name: name + ' (this page has its weeks written in)', ok: true, problems: [], log: '' };
-  const t = await weeksPage(browser, { fails: 2 }), { page } = t, problems = [];
+  const t0 = Date.now() / 1000, t = await weeksPage(browser, { fails: 2 }), { page } = t, problems = [];
   await sleep(1000);
   if (!/didn’t load/.test(await waitLine(page))) problems.push(`a second after the first try failed, the line at the top says: ${JSON.stringify(await waitLine(page))}`);
   if (await page.evaluate(() => !!window.SKY)) problems.push('the radio started without its weeks');
   if (!(await started(page, 20000))) problems.push(`the radio never started; asked ${t.asked.length} times`);
   else {
+    // A later week (audit P5) isn't asked for as the page starts: only the weeks it starts with are tried again.
+    const due = new Set(OWN.filter((s, i) => !i || !api.weekOf || weekStart(api.weekOf(s.from)) - 6 * 3600 <= t0).map((s) => s.src));
     for (const f of FILES) {
       const got = t.asked.filter((x) => x.u === '/' + f), gaps = got.slice(1).map((x, i) => (x.at - got[i].at) / 1000);
+      if (!due.has(f)) { if (got.length) problems.push(`${f}: a later week, asked for ${got.length} times as the page started`); continue; }
       if (got.length !== 3) problems.push(`${f}: asked for ${got.length} times; expected 3`);
       [2, 10].forEach((w, i) => { if (gaps[i] != null && gaps[i] < w * 0.8) problems.push(`${f}: try ${i + 2} came ${gaps[i].toFixed(1)} s after the last; it should wait ${w} s`); });
     }
@@ -1625,6 +1739,8 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ["the page's weeks: each file asked for once, by the head, and the radio starts from them", () => weeksLoad(browser)],
     ["the page's weeks fail twice: it says it's waiting, asks again 2 and 10 s on, then starts", () => weeksRetry(browser)],
     ['a page whose weeks are gone, with a newer build out: it loads that once, not over and over', () => weeksStale(browser)],
+    ['a later week: asked for when the Radio Log or the clock needs it, not as the page starts', () => weeksLater(browser)],
+    ["a station's file late: the radio starts with the others, and it comes on the dial when its file is in", () => partsLate(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push([n, f]);

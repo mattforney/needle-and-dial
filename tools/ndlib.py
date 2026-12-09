@@ -174,9 +174,10 @@ def jukebox_crate(lib, k):
     first issued the year after it was recorded (late in 1925, say, for 1926) is in the US public domain from
     the 1 January 101 years after it was issued. Its Christmas sides are kept for Christmas (Matt's call, 6 Dec 2026),
     and none plays in its year's ordinary weeks: those its title marks (jukebox_christmas), which catalog/holiday.json
-    plays on Christmas Eve and Christmas Day, and those the Christmas programming plays on another station, the carols
-    whose titles don't say Christmas ("Silent night", "Adeste fideles", "The first Nowell": 26 of the 65 the Gramophone
-    plays at Christmas; audit A12, 8 Dec 2026)."""
+    plays on Christmas Eve and Christmas Day, and every other item that file holds: the carols whose titles don't say
+    Christmas ("Silent night", "Adeste fideles", "The first Nowell"; audit A12, 8 Dec 2026), which the Gramophone played
+    at Christmas until Matt's calls of 8 Dec gave the Jukebox's sides back to the Jukebox, for its Christmas Eve and
+    Christmas Day (research/christmas/details.py jukebox_sides_out)."""
     k0 = date_week(lib['start'])
     if k < k0:
         return {'k': 'jukebox', 'y': '', 'e': []}
@@ -622,6 +623,13 @@ def script_json(obj):
     character."""
     return (json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
             .replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
+
+
+def engine_source():
+    """The schedule engine as the page carries it: src/engine/*.js joined in their names' order into one script (audit
+    M7, 8 Dec 2026), as src/engine.js joins them for the tools."""
+    parts = sorted(p for p in (ROOT / 'src' / 'engine').glob('*.js') if re.fullmatch(r'\d\d-[a-z-]+\.js', p.name))
+    return ''.join(p.read_text(encoding='utf-8') for p in parts)
 
 
 PLACEHOLDERS = ('__HEAD__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
