@@ -108,6 +108,19 @@ if (eve.length !== 5 || eve.some((g, i) => g.n !== i + 1) || !(clock(eve[0].at) 
 if (carol.length !== eve.length) bad(`WPGE: A Christmas Carol's parts on other days: ${carol.filter((g) => day(g.at) !== '2026-12-24').length}`);
 ok(`WPGE: A Christmas Carol, its five parts in order from ${eve[0] ? clock(eve[0].at) : '?'} on Christmas Eve`);
 
+// Story Hour: each Christmas reading by its own author, as the Archive tags its file (Matt's report of 8 Dec 2026:
+// "Christmas Crackers (Various)", "The Conscience Pudding ()"): a story by its writer ("Various" only for a set of
+// hymns), a poem by its poet or, where the Archive names none, by no one.
+{
+  const xm = all(S('storytime')).filter((g) => g.hk && (g.k === 'prog' || g.k === 'poem')), tales = xm.filter((g) => g.k === 'prog'), poems = xm.filter((g) => g.k === 'poem');
+  const named = (gs) => [...new Set(gs.map((g) => `${g.t} (${g.a || 'no one'})`))].slice(0, 4).join('; ');
+  const noWriter = tales.filter((g) => !g.a || (g.a === 'Various' && !/\bhymns\b/i.test(g.t)));
+  if (noWriter.length) bad(`WPGE: ${noWriter.length} Christmas stories without their writer: ${named(noWriter)}`);
+  const poemsOdd = poems.filter((g) => g.a === 'Various' || g.a === 'Unknown');
+  if (poemsOdd.length) bad(`WPGE: ${poemsOdd.length} Christmas poems by "Various" or "Unknown": ${named(poemsOdd)}`);
+  ok(`WPGE: every Christmas story by its writer (${tales.length} on the air), and ${poems.filter((g) => g.a).length} of ${poems.length} Christmas poems by their poets`);
+}
+
 // Rocket: its Christmas countdown serials, each chapter once and in order, never before the month and day it first
 // aired, at most CD_PER_DAY a day, the day's first on its hour right after the legal ID, the last on Christmas Eve.
 const rocket = all(S('rocket'));

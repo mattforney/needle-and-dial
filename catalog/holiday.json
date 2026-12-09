@@ -593,11 +593,11 @@
     "n": "A Christmas Carol",
     "a": "Charles Dickens",
     "e": [
-     "A_Christmas_Carol_Preface_and_Stave_1_Dickens_64kb.mp3|2680|Preface and Stave 1|",
-     "A_Christmas_Carol_Stave_2_Dickens_64kb.mp3|2660|Stave 2|",
-     "A_Christmas_Carol_Stave_3_Dickens_64kb.mp3|2674|Stave 3|",
-     "A_Christmas_Carol_Stave_4_Dickens_64kb.mp3|2529|Stave 4|",
-     "A_Christmas_Carol_Stave_5_Dickens_64kb.mp3|1126|Stave 5|"
+     "A_Christmas_Carol_Preface_and_Stave_1_Dickens_64kb.mp3|2680|Preface and Stave 1|Charles Dickens",
+     "A_Christmas_Carol_Stave_2_Dickens_64kb.mp3|2660|Stave 2|Charles Dickens",
+     "A_Christmas_Carol_Stave_3_Dickens_64kb.mp3|2674|Stave 3|Charles Dickens",
+     "A_Christmas_Carol_Stave_4_Dickens_64kb.mp3|2529|Stave 4|Charles Dickens",
+     "A_Christmas_Carol_Stave_5_Dickens_64kb.mp3|1126|Stave 5|Charles Dickens"
     ],
     "serial": true
    },
@@ -606,13 +606,13 @@
     "n": "Christmas Short Works Collection 2006",
     "a": null,
     "e": [
-     "christmas_gift_that_came_to_rupert_harte_add_64kb.mp3|1144|The Christmas Gift that Came to Rupert|",
-     "christmas_story_web_mjk_64kb.mp3|652|Christmas Story, Matthew 1:28-24, Luke 1:26-38, Luke 2:1-20, John 1:1-18, Bible|",
-     "cornish_christmas_play_sandys_64kb.mp3|553|Cornish Christmas Play - 1833|",
-     "errors_of_santa_claus_leacock_wsc_64kb.mp3|481|The Errors of Santa Claus|",
-     "little_bun_rabbit_baum_jb_64kb.mp3|750|Little Bun Rabbit|",
-     "reginalds_christmas_revel_saki_dt_64kb.mp3|420|Reginald's Christmas Revel|",
-     "thin_santa_ellis_parker_butler_64kb.mp3|1643|The Thin Santa Claus|"
+     "christmas_gift_that_came_to_rupert_harte_add_64kb.mp3|1144|The Christmas Gift that Came to Rupert|Bret Harte",
+     "christmas_story_web_mjk_64kb.mp3|652|Christmas Story, Matthew 1:28-24, Luke 1:26-38, Luke 2:1-20, John 1:1-18, Bible|the World English Bible",
+     "cornish_christmas_play_sandys_64kb.mp3|553|Cornish Christmas Play - 1833|W. Sandys",
+     "errors_of_santa_claus_leacock_wsc_64kb.mp3|481|The Errors of Santa Claus|Stephen Leacock",
+     "little_bun_rabbit_baum_jb_64kb.mp3|750|Little Bun Rabbit|L. Frank Baum",
+     "reginalds_christmas_revel_saki_dt_64kb.mp3|420|Reginald's Christmas Revel|Saki (H. H. Munro)",
+     "thin_santa_ellis_parker_butler_64kb.mp3|1643|The Thin Santa Claus|Ellis Parker Butler"
     ]
    },
    {
@@ -620,23 +620,23 @@
     "n": "Christmas Short Works Collection 2022",
     "a": "Various",
     "e": [
-     "cswc2022_animalschristmastree_peters_64kb.mp3|948|The Animals’ Christmas Tree|",
-     "cswc2022_anniewilliesprayer_snow_64kb.mp3|531|Annie and Willie's Prayer|",
-     "cswc2022_bertieschristmaseve_saki_64kb.mp3|866|Bertie’s Christmas Eve|",
-     "cswc2022_brownlowschristmasparty_allen_64kb.mp3|1486|\"Mrs. Brownlow's Christmas Party\" from \"Around the Yule Log\"|",
-     "cswc2022_christmasday_irving_64kb.mp3|1848|\"Christmas Day\" from \"Old Christmas\"|",
-     "cswc2022_christmaseve_dickens_64kb.mp3|427|\"Christmas Eve at Mr. Wardle's\" from \"The Pickwick Papers\"|",
-     "cswc2022_christmassermon_stevenson_64kb.mp3|1278|A Christmas Sermon|",
-     "cswc2022_genesis49_toplady_64kb.mp3|1307|Christmas Meditations on Genesis 49:10|",
-     "cswc2022_ghostssummons_buisson_64kb.mp3|917|The Ghost's Summons|",
-     "cswc2022_gifttofthemagi_henry_64kb.mp3|753|The Gift of the Magi|",
-     "cswc2022_hollowtreeinn_paine_64kb.mp3|733|\"Christmas at the Hollow Tree Inn\" from \"The Hollow Tree and Deep Woods Book\"|",
-     "cswc2022_legendofstnicholas_faulkner_64kb.mp3|527|The Legend of St. Nicholas|",
-     "cswc2022_myths_herrick_64kb.mp3|1013|Myths and Legends of Christmastide|",
-     "cswc2022_nogifts_wright_64kb.mp3|668|No Gifts|",
-     "cswc2022_pebblycreek_stow_64kb.mp3|827|How Christmas Came to Pebbly Creek|",
-     "cswc2022_wolffswoodenshoe_coppee_64kb.mp3|604|Little Wolff's Wooden Shoes, A Christmas Story|",
-     "cswc2022_xmasrecipes_hill_64kb.mp3|1574|Seasonable and Tested Recipes|"
+     "cswc2022_animalschristmastree_peters_64kb.mp3|948|The Animals’ Christmas Tree|John P. Peters",
+     "cswc2022_anniewilliesprayer_snow_64kb.mp3|531|Annie and Willie's Prayer|Sophia P. Snow",
+     "cswc2022_bertieschristmaseve_saki_64kb.mp3|866|Bertie’s Christmas Eve|Saki",
+     "cswc2022_brownlowschristmasparty_allen_64kb.mp3|1486|\"Mrs. Brownlow's Christmas Party\" from \"Around the Yule Log\"|Willis Boyd Allen",
+     "cswc2022_christmasday_irving_64kb.mp3|1848|\"Christmas Day\" from \"Old Christmas\"|Washington Irving",
+     "cswc2022_christmaseve_dickens_64kb.mp3|427|\"Christmas Eve at Mr. Wardle's\" from \"The Pickwick Papers\"|Charles Dickens",
+     "cswc2022_christmassermon_stevenson_64kb.mp3|1278|A Christmas Sermon|Robert Louis Stevenson",
+     "cswc2022_genesis49_toplady_64kb.mp3|1307|Christmas Meditations on Genesis 49:10|Augustus M. Toplady",
+     "cswc2022_ghostssummons_buisson_64kb.mp3|917|The Ghost's Summons|Ada Buisson",
+     "cswc2022_gifttofthemagi_henry_64kb.mp3|753|The Gift of the Magi|O. Henry",
+     "cswc2022_hollowtreeinn_paine_64kb.mp3|733|\"Christmas at the Hollow Tree Inn\" from \"The Hollow Tree and Deep Woods Book\"|Albert Bigelow Paine",
+     "cswc2022_legendofstnicholas_faulkner_64kb.mp3|527|The Legend of St. Nicholas|Georgene Faulkner",
+     "cswc2022_myths_herrick_64kb.mp3|1013|Myths and Legends of Christmastide|Bertha F. Herrick",
+     "cswc2022_nogifts_wright_64kb.mp3|668|No Gifts|J. W. Wright",
+     "cswc2022_pebblycreek_stow_64kb.mp3|827|How Christmas Came to Pebbly Creek|Edith Stow",
+     "cswc2022_wolffswoodenshoe_coppee_64kb.mp3|604|Little Wolff's Wooden Shoes, A Christmas Story|François Coppée",
+     "cswc2022_xmasrecipes_hill_64kb.mp3|1574|Seasonable and Tested Recipes|Janet McKenzie Hill"
     ]
    },
    {
@@ -644,11 +644,11 @@
     "n": "Old Christmas, by Washington Irving",
     "a": "Washington Irving",
     "e": [
-     "oldchristmas_1_irving_64kb.mp3|705|Old Christmas, part 1 of 5|",
-     "oldchristmas_2_irving_64kb.mp3|1107|Old Christmas, part 2 of 5|",
-     "oldchristmas_3_irving_64kb.mp3|1265|Old Christmas, part 3 of 5|",
-     "oldchristmas_4_irving_64kb.mp3|1729|Old Christmas, part 4 of 5|",
-     "oldchristmas_5_irving_64kb.mp3|1920|Old Christmas, part 5 of 5|"
+     "oldchristmas_1_irving_64kb.mp3|705|Old Christmas, part 1 of 5|Washington Irving",
+     "oldchristmas_2_irving_64kb.mp3|1107|Old Christmas, part 2 of 5|Washington Irving",
+     "oldchristmas_3_irving_64kb.mp3|1265|Old Christmas, part 3 of 5|Washington Irving",
+     "oldchristmas_4_irving_64kb.mp3|1729|Old Christmas, part 4 of 5|Washington Irving",
+     "oldchristmas_5_irving_64kb.mp3|1920|Old Christmas, part 5 of 5|Washington Irving"
     ]
    },
    {
@@ -656,14 +656,14 @@
     "n": "A Christmas Miscellany 2020",
     "a": "Various",
     "e": [
-     "christmasmiscellany2020_01_various_64kb.mp3|1935|Christmas Eve – Polchester Winter Piece (in Hugh Walpole, The Old Ladies, 1924)|",
-     "christmasmiscellany2020_02_various_64kb.mp3|1390|Christmas Day On The High Seas (in Felix Riesenberg, Under Sail, 1918)|",
-     "christmasmiscellany2020_03_various_64kb.mp3|799|Christmas In A ‘Happy’ Ship (in Lewis R. Freeman, Stories Of The Ships, 1919)|",
-     "christmasmiscellany2020_04_various_64kb.mp3|599|An Arctic Christmas (in Alpheus Hyatt Verrill, Deep Sea Hunters In The Frozen Seas, 1923)|",
-     "christmasmiscellany2020_05_various_64kb.mp3|2240|Conscience Money (in Hugh Walpole Jeremy And Hamlet, 1923)|",
-     "christmasmiscellany2020_06_various_64kb.mp3|1151|The Christmas Trees (in Birdsall Otis Edey, Six Giants And A Griffin And Other Stories, 1903)|",
-     "christmasmiscellany2020_07_various_64kb.mp3|493|The Appositeness Of Christmas (in Arnold Bennett, The Feast Of St. Friend, 1911)|",
-     "christmasmiscellany2020_09_various_64kb.mp3|1728|Christmas Dinners – Including Christmas Cheer (in Arthur Gay Payne, Common-Sense Papers On Cookery, 1877)|"
+     "christmasmiscellany2020_01_various_64kb.mp3|1935|Christmas Eve – Polchester Winter Piece (in Hugh Walpole, The Old Ladies, 1924)|Hugh Walpole",
+     "christmasmiscellany2020_02_various_64kb.mp3|1390|Christmas Day On The High Seas (in Felix Riesenberg, Under Sail, 1918)|Felix Riesenberg",
+     "christmasmiscellany2020_03_various_64kb.mp3|799|Christmas In A ‘Happy’ Ship (in Lewis R. Freeman, Stories Of The Ships, 1919)|Lewis R. Freeman",
+     "christmasmiscellany2020_04_various_64kb.mp3|599|An Arctic Christmas (in Alpheus Hyatt Verrill, Deep Sea Hunters In The Frozen Seas, 1923)|Alpheus Hyatt Verrill",
+     "christmasmiscellany2020_05_various_64kb.mp3|2240|Conscience Money (in Hugh Walpole Jeremy And Hamlet, 1923)|Hugh Walpole",
+     "christmasmiscellany2020_06_various_64kb.mp3|1151|The Christmas Trees (in Birdsall Otis Edey, Six Giants And A Griffin And Other Stories, 1903)|Sarah Elizabeth Birdsall Otis Edey",
+     "christmasmiscellany2020_07_various_64kb.mp3|493|The Appositeness Of Christmas (in Arnold Bennett, The Feast Of St. Friend, 1911)|Arnold Bennett",
+     "christmasmiscellany2020_09_various_64kb.mp3|1728|Christmas Dinners – Including Christmas Cheer (in Arthur Gay Payne, Common-Sense Papers On Cookery, 1877)|Arthur Gay Payne"
     ]
    },
    {
@@ -671,17 +671,17 @@
     "n": "Christmas Short Works Collection 2021",
     "a": "Various",
     "e": [
-     "cswc2021_christmasaccident_trumbull_mk_64kb.mp3|1992|A Christmas Accident|",
-     "cswc2021_christmaspresents_cobb_mh_64kb.mp3|1196|Christmas Presents: Those We Give and Those We Get|",
-     "cswc2021_christmassermon_latimer_itd_64kb.mp3|1437|A Sermon made on Christmas Day at Bexterly, 25 December 1552|",
-     "cswc2021_christmastree_brown_ks_64kb.mp3|1024|Our Christmas Tree|",
-     "cswc2021_howdotheard_butterworth_gg_64kb.mp3|1257|How Dot Heard the Messiah|",
-     "cswc2021_jackfrostandsons_ballantyne_mtf_64kb.mp3|2943|Jack Frost and Sons|",
-     "cswc2021_mansion_vandyke_cb_64kb.mp3|3061|The Mansion|",
-     "cswc2021_mychristmasdinner_anonymous_mk_64kb.mp3|1164|My Christmas Dinner|",
-     "cswc2021_scrooge1920_machen_rb_64kb.mp3|496|Scrooge 1920 - A New Christmas Carol|",
-     "cswc2021_thefirstnewenglandchristmas_stonefickett_bc_64kb.mp3|1006|The First New England Christmas|",
-     "cswc2021_thepilgrimsfirstchristmas_scribner_ko_64kb.mp3|1188|The Pilgrim's First Christmas|"
+     "cswc2021_christmasaccident_trumbull_mk_64kb.mp3|1992|A Christmas Accident|Annie Eliot Trumbull",
+     "cswc2021_christmaspresents_cobb_mh_64kb.mp3|1196|Christmas Presents: Those We Give and Those We Get|Irvin S. Cobb",
+     "cswc2021_christmassermon_latimer_itd_64kb.mp3|1437|A Sermon made on Christmas Day at Bexterly, 25 December 1552|Hugh Latimer",
+     "cswc2021_christmastree_brown_ks_64kb.mp3|1024|Our Christmas Tree|Abbie Farwell Brown",
+     "cswc2021_howdotheard_butterworth_gg_64kb.mp3|1257|How Dot Heard the Messiah|Hezekiah Butterworth",
+     "cswc2021_jackfrostandsons_ballantyne_mtf_64kb.mp3|2943|Jack Frost and Sons|R. M. Ballantyne",
+     "cswc2021_mansion_vandyke_cb_64kb.mp3|3061|The Mansion|Henry van Dyke",
+     "cswc2021_mychristmasdinner_anonymous_mk_64kb.mp3|1164|My Christmas Dinner|Anonymous",
+     "cswc2021_scrooge1920_machen_rb_64kb.mp3|496|Scrooge 1920 - A New Christmas Carol|Arthur Machen",
+     "cswc2021_thefirstnewenglandchristmas_stonefickett_bc_64kb.mp3|1006|The First New England Christmas|M.G. Fickett",
+     "cswc2021_thepilgrimsfirstchristmas_scribner_ko_64kb.mp3|1188|The Pilgrim's First Christmas|Josephine Pittman Scribner"
     ]
    },
    {
@@ -689,7 +689,7 @@
     "n": "Christmas Eve, and other Poems",
     "a": "Charles Maurice Stebbins",
     "e": [
-     "christmaseve_01_stebbins_64kb.mp3|812|Christmas Eve|"
+     "christmaseve_01_stebbins_64kb.mp3|812|Christmas Eve|Charles Maurice Stebbins"
     ]
    },
    {
@@ -697,28 +697,28 @@
     "n": "Christmas Short Works Collection 2020",
     "a": "Various",
     "e": [
-     "cswc20_ambitioussnowflake_setonmoore_rap_64kb.mp3|909|The Ambitious Snowflake|",
-     "cswc20_angelssong_simeon_itd_64kb.mp3|723|The Angel's Song|",
-     "cswc20_auntcyrillaschristmasbasket_montgomery_hj_64kb.mp3|1225|Aunt Cyrilla's Christmas Basket|",
-     "cswc20_christmas_irving_gg_64kb.mp3|799|Christmas|",
-     "cswc20_christmasaunts_wells_bbs_64kb.mp3|413|Christmas Aunts|",
-     "cswc20_christmaseveryday_howells_tr_64kb.mp3|1077|Christmas Every Day|",
-     "cswc20_christmasgames_brown_bbs_64kb.mp3|979|Christmas Games for Everybody|",
-     "cswc20_christmasliving_vandyke_cm_64kb.mp3|452|Christmas Living and Christmas Giving|",
-     "cswc20_gladtidings_simeon_itd_64kb.mp3|628|Christ's Incarnation Glad Tidings to All|",
-     "cswc20_goblinschristmas_anderson_jh_64kb.mp3|422|The Goblins Christmas|",
-     "cswc20_heavenlychristmastree_dostoyevsky_gg_64kb.mp3|766|The Heavenly Christmas Tree|",
-     "cswc20_jimmyscarecrow_spatel2_64kb.mp3|789|Jimmy Scarecrow's Christmas|",
-     "cswc20_lostchild_ava_64kb.mp3|2455|The Lost Child|",
-     "cswc20_santaclauscame_stoddard_gb_64kb.mp3|750|How Santa Claus Came|",
-     "cswc20_santaclausland_faulkner_jb_64kb.mp3|941|A Visit to SantaClaus Land|",
-     "cswc20_secondlanding_floyd_jef_64kb.mp3|997|Second Landing|",
-     "cswc20_sidneymartinschristmas_pansy_tg_64kb.mp3|1352|Sidney Martin's Christmas|",
-     "cswc20_snowboundchristmas_burr_mk_64kb.mp3|1420|A Snow Bound Christmas|",
-     "cswc20_stairwaytohappiness_dimmitt_da_64kb.mp3|2556|The Stairway to Happiness|",
-     "cswc20_strangechristmasgame_riddell_rb_64kb.mp3|1486|A Strange Christmas Game|",
-     "cswc20_theygottheturkey_eytinge_gb_64kb.mp3|616|They Got the Turkey|",
-     "cswc20_wherechristmastreegrew_wilkins_mk_64kb.mp3|1213|Where the Christmas Tree Grew|"
+     "cswc20_ambitioussnowflake_setonmoore_rap_64kb.mp3|909|The Ambitious Snowflake|S. Seton-Moore",
+     "cswc20_angelssong_simeon_itd_64kb.mp3|723|The Angel's Song|Charles Simeon",
+     "cswc20_auntcyrillaschristmasbasket_montgomery_hj_64kb.mp3|1225|Aunt Cyrilla's Christmas Basket|Lucy Maud Montgomery",
+     "cswc20_christmas_irving_gg_64kb.mp3|799|Christmas|Washington Irving",
+     "cswc20_christmasaunts_wells_bbs_64kb.mp3|413|Christmas Aunts|Kate Gannett Wells",
+     "cswc20_christmaseveryday_howells_tr_64kb.mp3|1077|Christmas Every Day|William Dean Howells",
+     "cswc20_christmasgames_brown_bbs_64kb.mp3|979|Christmas Games for Everybody|Phyllis Brown",
+     "cswc20_christmasliving_vandyke_cm_64kb.mp3|452|Christmas Living and Christmas Giving|Henry van Dyke",
+     "cswc20_gladtidings_simeon_itd_64kb.mp3|628|Christ's Incarnation Glad Tidings to All|Charles Simeon",
+     "cswc20_goblinschristmas_anderson_jh_64kb.mp3|422|The Goblins Christmas|Elizabeth Anderson",
+     "cswc20_heavenlychristmastree_dostoyevsky_gg_64kb.mp3|766|The Heavenly Christmas Tree|Fyodor Dostoyevsky",
+     "cswc20_jimmyscarecrow_spatel2_64kb.mp3|789|Jimmy Scarecrow's Christmas|Mary E. Wilkins Freeman",
+     "cswc20_lostchild_ava_64kb.mp3|2455|The Lost Child|François Coppée",
+     "cswc20_santaclauscame_stoddard_gb_64kb.mp3|750|How Santa Claus Came|William Osborn Stoddard",
+     "cswc20_santaclausland_faulkner_jb_64kb.mp3|941|A Visit to SantaClaus Land|Georgene Faulkner",
+     "cswc20_secondlanding_floyd_jef_64kb.mp3|997|Second Landing|Floyd L. Wallace",
+     "cswc20_sidneymartinschristmas_pansy_tg_64kb.mp3|1352|Sidney Martin's Christmas|Pansy",
+     "cswc20_snowboundchristmas_burr_mk_64kb.mp3|1420|A Snow Bound Christmas|Della Dimmitt",
+     "cswc20_stairwaytohappiness_dimmitt_da_64kb.mp3|2556|The Stairway to Happiness|Della Dimmitt",
+     "cswc20_strangechristmasgame_riddell_rb_64kb.mp3|1486|A Strange Christmas Game|Charlotte Riddell",
+     "cswc20_theygottheturkey_eytinge_gb_64kb.mp3|616|They Got the Turkey|Margaret Winship Eytinge",
+     "cswc20_wherechristmastreegrew_wilkins_mk_64kb.mp3|1213|Where the Christmas Tree Grew|Mary E. Wilkins Freeman"
     ]
    },
    {
@@ -726,34 +726,34 @@
     "n": "The Children's Book of Christmas Stories",
     "a": "Various",
     "e": [
-     "childrensbookofchristmasstories_02__64kb.mp3|1159|The Fir-Tree|",
-     "childrensbookofchristmasstories_03__64kb.mp3|1362|The Christmas Masquerade|",
-     "childrensbookofchristmasstories_05__64kb.mp3|995|The TellTale Tile|",
-     "childrensbookofchristmasstories_06__64kb.mp3|817|Little Girl's Christmas|",
-     "childrensbookofchristmasstories_07__64kb.mp3|864|A Christmas Matinee|",
-     "childrensbookofchristmasstories_08__64kb.mp3|1474|Toinette and The Elves|",
-     "childrensbookofchristmasstories_09__64kb.mp3|765|The Voyage Of The Wee Red Cap|",
-     "childrensbookofchristmasstories_10__64kb.mp3|596|A Story Of The Christ-Child|",
-     "childrensbookofchristmasstories_12__64kb.mp3|583|Why The Chimes|",
-     "childrensbookofchristmasstories_13__64kb.mp3|490|The Birds' Christmas|",
-     "childrensbookofchristmasstories_14__64kb.mp3|1061|The Little Sister's Vacation|",
-     "childrensbookofchristmasstories_15__64kb.mp3|560|Little Wolff's Wooden Shoes|",
-     "childrensbookofchristmasstories_16__64kb.mp3|933|Christmas In The Alley|",
-     "childrensbookofchristmasstories_17__64kb.mp3|492|A Christmas Star|",
-     "childrensbookofchristmasstories_18__64kb.mp3|1041|The Queerest Christmas|",
-     "childrensbookofchristmasstories_19__64kb.mp3|1144|Old Father Christmas|",
-     "childrensbookofchristmasstories_21__64kb.mp3|1078|How Christmas Came To The Santa Maria Flats|",
-     "childrensbookofchristmasstories_23__64kb.mp3|435|Christmas In The Barn|",
-     "childrensbookofchristmasstories_24__64kb.mp3|1142|The Philanthropist's Christmas|",
-     "childrensbookofchristmasstories_27__64kb.mp3|988|The Cratchits' Christmas Dinner|",
-     "childrensbookofchristmasstories_28__64kb.mp3|727|Christmas in Seventeen Seventy-Six|",
-     "childrensbookofchristmasstories_29__64kb.mp3|972|Christmas Under The Snow|",
-     "childrensbookofchristmasstories_30__64kb.mp3|1023|Mr. Bluff's Experiences of Holidays|",
-     "childrensbookofchristmasstories_31__64kb.mp3|1217|Master Sandy's Snap-Dragon|",
-     "childrensbookofchristmasstories_32__64kb.mp3|445|A Christmas Fairy|",
-     "childrensbookofchristmasstories_33__64kb.mp3|1052|The Greatest Of These|",
-     "childrensbookofchristmasstories_34__64kb.mp3|1113|Little Gretchen And The Wooden Shoe|",
-     "childrensbookofchristmasstories_35__64kb.mp3|585|Christmas On Big Rattle|"
+     "childrensbookofchristmasstories_02__64kb.mp3|1159|The Fir-Tree|Hans Christian Andersen",
+     "childrensbookofchristmasstories_03__64kb.mp3|1362|The Christmas Masquerade|Mary E. Wilkins Freeman",
+     "childrensbookofchristmasstories_05__64kb.mp3|995|The TellTale Tile|Olive Thorne Miller",
+     "childrensbookofchristmasstories_06__64kb.mp3|817|Little Girl's Christmas|Winnifred E. Lincoln",
+     "childrensbookofchristmasstories_07__64kb.mp3|864|A Christmas Matinee|Mrs. M.A.L. Lane",
+     "childrensbookofchristmasstories_08__64kb.mp3|1474|Toinette and The Elves|Susan Coolidge",
+     "childrensbookofchristmasstories_09__64kb.mp3|765|The Voyage Of The Wee Red Cap|Ruth Sawyer Durand",
+     "childrensbookofchristmasstories_10__64kb.mp3|596|A Story Of The Christ-Child|Elizabeth Harkison",
+     "childrensbookofchristmasstories_12__64kb.mp3|583|Why The Chimes|Raymond McAlden",
+     "childrensbookofchristmasstories_13__64kb.mp3|490|The Birds' Christmas|F.E. Mann",
+     "childrensbookofchristmasstories_14__64kb.mp3|1061|The Little Sister's Vacation|Winifred M. Kirkland",
+     "childrensbookofchristmasstories_15__64kb.mp3|560|Little Wolff's Wooden Shoes|François Coppée",
+     "childrensbookofchristmasstories_16__64kb.mp3|933|Christmas In The Alley|Olive Thorne Miller",
+     "childrensbookofchristmasstories_17__64kb.mp3|492|A Christmas Star|Katherine Pyle",
+     "childrensbookofchristmasstories_18__64kb.mp3|1041|The Queerest Christmas|Grace Margaret Gallaher",
+     "childrensbookofchristmasstories_19__64kb.mp3|1144|Old Father Christmas|J.H. Ewing",
+     "childrensbookofchristmasstories_21__64kb.mp3|1078|How Christmas Came To The Santa Maria Flats|Elia W. Peattie",
+     "childrensbookofchristmasstories_23__64kb.mp3|435|Christmas In The Barn|F. Arnstein",
+     "childrensbookofchristmasstories_24__64kb.mp3|1142|The Philanthropist's Christmas|James Weber Linn",
+     "childrensbookofchristmasstories_27__64kb.mp3|988|The Cratchits' Christmas Dinner|Charles Dickens",
+     "childrensbookofchristmasstories_28__64kb.mp3|727|Christmas in Seventeen Seventy-Six|Anne Hollingsworth Wharton",
+     "childrensbookofchristmasstories_29__64kb.mp3|972|Christmas Under The Snow|Olive Thorne Miller",
+     "childrensbookofchristmasstories_30__64kb.mp3|1023|Mr. Bluff's Experiences of Holidays|Oliver Bell Bunce",
+     "childrensbookofchristmasstories_31__64kb.mp3|1217|Master Sandy's Snap-Dragon|Eldridge S. Brooks",
+     "childrensbookofchristmasstories_32__64kb.mp3|445|A Christmas Fairy|John Strange Winter",
+     "childrensbookofchristmasstories_33__64kb.mp3|1052|The Greatest Of These|Joseph Mills Hanson",
+     "childrensbookofchristmasstories_34__64kb.mp3|1113|Little Gretchen And The Wooden Shoe|Elizabeth Harrison",
+     "childrensbookofchristmasstories_35__64kb.mp3|585|Christmas On Big Rattle|Theodore Goodrich Roberts"
     ]
    },
    {
@@ -761,27 +761,27 @@
     "n": "Christmas With Lucy Maud Montgomery: A Selection Of Stories",
     "a": "Lucy Maud Montgomery",
     "e": [
-     "christmaswithlucymaud_01_montgomery_64kb.mp3|1170|The Christmas Harp (1913)|",
-     "christmaswithlucymaud_02_montgomery_64kb.mp3|1272|New Year Resolutions (1913)|",
-     "christmaswithlucymaud_03_montgomery_64kb.mp3|965|Ted's Double: A Christmas Folly (1903)|",
-     "christmaswithlucymaud_04_montgomery_64kb.mp3|428|A Christmas Of Long Ago (1906)|",
-     "christmaswithlucymaud_05_montgomery_64kb.mp3|1138|Aunt Susanna's Thanksgiving Dinner (1907)|",
-     "christmaswithlucymaud_06_montgomery_64kb.mp3|798|The Bartlett's Thanksgiving Day (1914)|",
-     "christmaswithlucymaud_07_montgomery_64kb.mp3|834|Elizabeth's Thanksgiving Dinner (1904)|",
-     "christmaswithlucymaud_09_montgomery_64kb.mp3|960|Bertie's New Year (1905)|",
-     "christmaswithlucymaud_10_montgomery_64kb.mp3|1064|Christmas At Red Butte (1909)|",
-     "christmaswithlucymaud_11_montgomery_64kb.mp3|837|A Christmas Inspiration (1901)|",
-     "christmaswithlucymaud_12_montgomery_64kb.mp3|1040|A Christmas Mistake (1899)|",
-     "christmaswithlucymaud_13_montgomery_64kb.mp3|667|The Christmas Surprise At Enderly Road (1905)|",
-     "christmaswithlucymaud_14_montgomery_64kb.mp3|692|Clorinda's Gifts (1906)|",
-     "christmaswithlucymaud_15_montgomery_64kb.mp3|997|The End Of The Young Family Feud (1907)|",
-     "christmaswithlucymaud_16_montgomery_64kb.mp3|1023|The Falsoms' Christmas Dinner (1906)|",
-     "christmaswithlucymaud_17_montgomery_64kb.mp3|772|Ida's New Year Cake (1905)|",
-     "christmaswithlucymaud_18_montgomery_64kb.mp3|767|The Josephs' Christmas (1902)|",
-     "christmaswithlucymaud_19_montgomery_64kb.mp3|1313|Matthew Insists On Puffed Sleeves - Chapter 25 of Anne Of Green Gables (1908)|",
-     "christmaswithlucymaud_20_montgomery_64kb.mp3|550|The Osbornes' Christmas (1903)|",
-     "christmaswithlucymaud_21_montgomery_64kb.mp3|532|Uncle Richard's New Year's Dinner (1910)|",
-     "christmaswithlucymaud_22_montgomery_64kb.mp3|853|The Unforgotten One (1906)|"
+     "christmaswithlucymaud_01_montgomery_64kb.mp3|1170|The Christmas Harp (1913)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_02_montgomery_64kb.mp3|1272|New Year Resolutions (1913)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_03_montgomery_64kb.mp3|965|Ted's Double: A Christmas Folly (1903)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_04_montgomery_64kb.mp3|428|A Christmas Of Long Ago (1906)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_05_montgomery_64kb.mp3|1138|Aunt Susanna's Thanksgiving Dinner (1907)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_06_montgomery_64kb.mp3|798|The Bartlett's Thanksgiving Day (1914)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_07_montgomery_64kb.mp3|834|Elizabeth's Thanksgiving Dinner (1904)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_09_montgomery_64kb.mp3|960|Bertie's New Year (1905)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_10_montgomery_64kb.mp3|1064|Christmas At Red Butte (1909)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_11_montgomery_64kb.mp3|837|A Christmas Inspiration (1901)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_12_montgomery_64kb.mp3|1040|A Christmas Mistake (1899)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_13_montgomery_64kb.mp3|667|The Christmas Surprise At Enderly Road (1905)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_14_montgomery_64kb.mp3|692|Clorinda's Gifts (1906)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_15_montgomery_64kb.mp3|997|The End Of The Young Family Feud (1907)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_16_montgomery_64kb.mp3|1023|The Falsoms' Christmas Dinner (1906)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_17_montgomery_64kb.mp3|772|Ida's New Year Cake (1905)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_18_montgomery_64kb.mp3|767|The Josephs' Christmas (1902)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_19_montgomery_64kb.mp3|1313|Matthew Insists On Puffed Sleeves - Chapter 25 of Anne Of Green Gables (1908)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_20_montgomery_64kb.mp3|550|The Osbornes' Christmas (1903)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_21_montgomery_64kb.mp3|532|Uncle Richard's New Year's Dinner (1910)|Lucy Maud Montgomery",
+     "christmaswithlucymaud_22_montgomery_64kb.mp3|853|The Unforgotten One (1906)|Lucy Maud Montgomery"
     ]
    },
    {
@@ -789,22 +789,22 @@
     "n": "Christmas Short Works Collection 2023",
     "a": "Various",
     "e": [
-     "cswc2023_angelsmessage_simeon_64kb.mp3|621|The Angel's Message to Mary|",
-     "cswc2023_christmaseve_irving_64kb.mp3|1509|Christmas Eve|",
-     "cswc2023_christmaseve_rosegger_64kb.mp3|2772|Christmas Eve|",
-     "cswc2023_christmasghost_leacock_64kb.mp3|630|The Christmas Ghost: Unemployment in One of our Oldest Industries|",
-     "cswc2023_christmaswest_lighton_64kb.mp3|1612|Christmas When the West Was Young: Stories of Far Western Christmas Days of Pioneer Times|",
-     "cswc2023_darkevening_pansy_64kb.mp3|526|A Dark Evening|",
-     "cswc2023_darling_unknown_64kb.mp3|391|Darling|",
-     "cswc2023_fatherchristmasathome_spielmann_64kb.mp3|1300|Father Christmas at Home|",
-     "cswc2023_howtowrapchristmasparcels_bailey_64kb.mp3|442|How to Wrap Christmas Parcels|",
-     "cswc2023_jackschristmas_parrish_64kb.mp3|1192|Jack's Christmas|",
-     "cswc2023_mychristmasburglary_quiller-couch_64kb.mp3|1614|My Christmas Burglary|",
-     "cswc2023_oldhookersghost_anonymous_64kb.mp3|3100|Old Hooker's Ghost; or, Christmas Gambols at Huntingfield Hall|",
-     "cswc2023_polly_ledyard_64kb.mp3|720|Polly: A Before-Christmas Story|",
-     "cswc2023_popgunplayssanta_barnes_64kb.mp3|1293|Popgun Plays Santa Claus|",
-     "cswc2023_twochristmaseves_wentworth_64kb.mp3|1596|Two Christmas Eves|",
-     "cswc2023_whitechristmas_hare_64kb.mp3|2909|The White Christmas|"
+     "cswc2023_angelsmessage_simeon_64kb.mp3|621|The Angel's Message to Mary|Charles Simeon",
+     "cswc2023_christmaseve_irving_64kb.mp3|1509|Christmas Eve|Washington Irving",
+     "cswc2023_christmaseve_rosegger_64kb.mp3|2772|Christmas Eve|Peter Rosegger",
+     "cswc2023_christmasghost_leacock_64kb.mp3|630|The Christmas Ghost: Unemployment in One of our Oldest Industries|Stephen Leacock",
+     "cswc2023_christmaswest_lighton_64kb.mp3|1612|Christmas When the West Was Young: Stories of Far Western Christmas Days of Pioneer Times|William R. Lighton",
+     "cswc2023_darkevening_pansy_64kb.mp3|526|A Dark Evening|Pansy",
+     "cswc2023_darling_unknown_64kb.mp3|391|Darling|Anonymous",
+     "cswc2023_fatherchristmasathome_spielmann_64kb.mp3|1300|Father Christmas at Home|Mabel Henrietta Spielmann",
+     "cswc2023_howtowrapchristmasparcels_bailey_64kb.mp3|442|How to Wrap Christmas Parcels|Carolyn Sherwin Bailey",
+     "cswc2023_jackschristmas_parrish_64kb.mp3|1192|Jack's Christmas|Emma K. Parrish",
+     "cswc2023_mychristmasburglary_quiller-couch_64kb.mp3|1614|My Christmas Burglary|Sir Arthur Thomas Quiller-Couch",
+     "cswc2023_oldhookersghost_anonymous_64kb.mp3|3100|Old Hooker's Ghost; or, Christmas Gambols at Huntingfield Hall|Anonymous",
+     "cswc2023_polly_ledyard_64kb.mp3|720|Polly: A Before-Christmas Story|Hope Ledyard",
+     "cswc2023_popgunplayssanta_barnes_64kb.mp3|1293|Popgun Plays Santa Claus|Will C. Barnes",
+     "cswc2023_twochristmaseves_wentworth_64kb.mp3|1596|Two Christmas Eves|Patricia Wentworth",
+     "cswc2023_whitechristmas_hare_64kb.mp3|2909|The White Christmas|Walter Ben Hare"
     ]
    },
    {
@@ -812,20 +812,20 @@
     "n": "A Christmas Miscellany 2019",
     "a": "Various",
     "e": [
-     "2019christmasmiscellany_02_various_64kb.mp3|2624|How Deacon Tubman And Parson Whitney Kept New Year's Day|",
-     "2019christmasmiscellany_03_various_64kb.mp3|1645|More William - A Busy Day|",
-     "2019christmasmiscellany_04_various_64kb.mp3|2051|How The Cat Kept Christmas|",
-     "2019christmasmiscellany_05_various_64kb.mp3|2080|More William - William's Christmas Eve|",
-     "2019christmasmiscellany_06_various_64kb.mp3|2483|The Little City Of Hope - A Christmas Story Section 1|",
-     "2019christmasmiscellany_07_various_64kb.mp3|1962|The Little City Of Hope - A Christmas Story Section 2|",
-     "2019christmasmiscellany_08_various_64kb.mp3|3035|The Little City Of Hope - A Christmas Story Section 3|",
-     "2019christmasmiscellany_09_various_64kb.mp3|1611|The Little City Of Hope - A Christmas Story Section 4|",
-     "2019christmasmiscellany_10_various_64kb.mp3|2128|When Christmas Crossed 'The Peace' Section 1|",
-     "2019christmasmiscellany_11_various_64kb.mp3|2061|When Christmas Crossed 'The Peace' Section 2|",
-     "2019christmasmiscellany_12_various_64kb.mp3|3297|Holiday Tales: Christmas In The Adirondacks: How John Norton The Trapper Kept His Christmas Section 1|",
-     "2019christmasmiscellany_13_various_64kb.mp3|3274|Holiday Tales: Christmas In The Adirondacks: How John Norton The Trapper Kept His Christmas Section 2|",
-     "2019christmasmiscellany_14_various_64kb.mp3|1836|HolidayTales: Christmas In The Adirondacks: John Norton's Vagabond Section 1|",
-     "2019christmasmiscellany_15_various_64kb.mp3|1952|HolidayTales: Christmas In The Adirondacks: John Norton's Vagabond Section 2|"
+     "2019christmasmiscellany_02_various_64kb.mp3|2624|How Deacon Tubman And Parson Whitney Kept New Year's Day|William Henry Harrison Murray",
+     "2019christmasmiscellany_03_various_64kb.mp3|1645|More William - A Busy Day|Richmal Crompton",
+     "2019christmasmiscellany_04_various_64kb.mp3|2051|How The Cat Kept Christmas|Susan Coolidge",
+     "2019christmasmiscellany_05_various_64kb.mp3|2080|More William - William's Christmas Eve|Richmal Crompton",
+     "2019christmasmiscellany_06_various_64kb.mp3|2483|The Little City Of Hope - A Christmas Story Section 1|Francis Marion Crawford",
+     "2019christmasmiscellany_07_various_64kb.mp3|1962|The Little City Of Hope - A Christmas Story Section 2|Francis Marion Crawford",
+     "2019christmasmiscellany_08_various_64kb.mp3|3035|The Little City Of Hope - A Christmas Story Section 3|Francis Marion Crawford",
+     "2019christmasmiscellany_09_various_64kb.mp3|1611|The Little City Of Hope - A Christmas Story Section 4|Francis Marion Crawford",
+     "2019christmasmiscellany_10_various_64kb.mp3|2128|When Christmas Crossed 'The Peace' Section 1|Nellie McClung",
+     "2019christmasmiscellany_11_various_64kb.mp3|2061|When Christmas Crossed 'The Peace' Section 2|Nellie McClung",
+     "2019christmasmiscellany_12_various_64kb.mp3|3297|Holiday Tales: Christmas In The Adirondacks: How John Norton The Trapper Kept His Christmas Section 1|William Henry Harrison Murray",
+     "2019christmasmiscellany_13_various_64kb.mp3|3274|Holiday Tales: Christmas In The Adirondacks: How John Norton The Trapper Kept His Christmas Section 2|William Henry Harrison Murray",
+     "2019christmasmiscellany_14_various_64kb.mp3|1836|HolidayTales: Christmas In The Adirondacks: John Norton's Vagabond Section 1|William Henry Harrison Murray",
+     "2019christmasmiscellany_15_various_64kb.mp3|1952|HolidayTales: Christmas In The Adirondacks: John Norton's Vagabond Section 2|William Henry Harrison Murray"
     ]
    },
    {
@@ -833,17 +833,17 @@
     "n": "Christmas Short Works Collection 2007",
     "a": null,
     "e": [
-     "adventures_blue_carbuncle_doyle_rs.mp3_64kb.mp3|3009|The Adventure of the Blue Carbuncle|",
-     "christmas_fairyof_strasburg_coyne_lb_64kb.mp3|534|The Christmas Fairy of Strasburg|",
-     "christmas_present_crompton.add_64kb.mp3|684|The Christmas Present|",
-     "christmas_storms_and_sunshine_gaskell_lb_64kb.mp3|2046|Christmas Storms and Sunshine|",
-     "consciencepudding_nesbit_cs_64kb.mp3|2007|The Conscience Pudding|",
-     "gift_of_the_magi_henry_pb.mp3_64kb.mp3|838|the_gift_of_the_magi_henry_pb.mp3|",
-     "little_match_girl_anderson_dmg_64kb.mp3|421|The Little Match Girl|",
-     "old_time_christmas_dunbar_add_64kb.mp3|614|An Old Time Christmas|",
-     "story_of_christmas_smith_ehl_64kb.mp3|423|The Story of Christmas|",
-     "story_that_never_ends_mrs_c_j_woodbury_ikl_64kb.mp3|862|A Story That Never Ends|",
-     "veras_first_christmas_adventure_bennett_ajm_64kb.mp3|1519|Vera's First Chrisstmas Adventure|"
+     "adventures_blue_carbuncle_doyle_rs.mp3_64kb.mp3|3009|The Adventure of the Blue Carbuncle|Sir Arthur Conan Doyle",
+     "christmas_fairyof_strasburg_coyne_lb_64kb.mp3|534|The Christmas Fairy of Strasburg|J. Stirling Coyne",
+     "christmas_present_crompton.add_64kb.mp3|684|The Christmas Present|Richmal Crompton",
+     "christmas_storms_and_sunshine_gaskell_lb_64kb.mp3|2046|Christmas Storms and Sunshine|Elizabeth Gaskell",
+     "consciencepudding_nesbit_cs_64kb.mp3|2007|The Conscience Pudding|E. Nesbit",
+     "gift_of_the_magi_henry_pb.mp3_64kb.mp3|838|the_gift_of_the_magi_henry_pb.mp3|O. Henry",
+     "little_match_girl_anderson_dmg_64kb.mp3|421|The Little Match Girl|Hans Christian Andersen",
+     "old_time_christmas_dunbar_add_64kb.mp3|614|An Old Time Christmas|Paul Laurence Dunbar",
+     "story_of_christmas_smith_ehl_64kb.mp3|423|The Story of Christmas|Nora A. Smith",
+     "story_that_never_ends_mrs_c_j_woodbury_ikl_64kb.mp3|862|A Story That Never Ends|Mrs. C.J. Woodbury",
+     "veras_first_christmas_adventure_bennett_ajm_64kb.mp3|1519|Vera's First Chrisstmas Adventure|Arnold Bennett"
     ]
    },
    {
@@ -851,14 +851,14 @@
     "n": "A Christmas Miscellany 2021",
     "a": "Various",
     "e": [
-     "christmasmiscellany2021_01_various_64kb.mp3|1046|Christmas In Southern Seas, from Into The Frozen South (Shackleton Expedition) (1923)|",
-     "christmasmiscellany2021_02_various_64kb.mp3|1172|In The Christmas Woods (1899)|",
-     "christmasmiscellany2021_03_various_64kb.mp3|860|Christmas, from The Open Polar Sea (1867)|",
-     "christmasmiscellany2021_04_various_64kb.mp3|1775|Deeds Of ‘Derring Do’ (1920)|",
-     "christmasmiscellany2021_05_various_64kb.mp3|846|Christmas, from The Observations Of Professor Maturin (1916)|",
-     "christmasmiscellany2021_06_various_64kb.mp3|1617|Vera’s First Christmas Adventure, from The Grim Smile Of The Five Towns (1907)|",
-     "christmasmiscellany2021_07_various_64kb.mp3|1670|Vera’s Second Christmas Adventure, from The Grim Smile Of The Five Towns (1907)|",
-     "christmasmiscellany2021_08_various_64kb.mp3|1072|Twelve Christmas Verses, from Dreams And Images (1917): A Christmas Song; The Angelic Chorus; Yuletide; Tryste Noel; King Arthur’s Waes-Hael; Christmas And Ireland; Unto Us A Son Is Given; The Son Of God; A Christmas Carol; Mary’s Baby; The Babe Of Bethlehem; Le Repos In Egypte: The Sphynx.|"
+     "christmasmiscellany2021_01_various_64kb.mp3|1046|Christmas In Southern Seas, from Into The Frozen South (Shackleton Expedition) (1923)|James William Slessor Marr",
+     "christmasmiscellany2021_02_various_64kb.mp3|1172|In The Christmas Woods (1899)|Adeline Knapp",
+     "christmasmiscellany2021_03_various_64kb.mp3|860|Christmas, from The Open Polar Sea (1867)|Isaac Israel Hayes",
+     "christmasmiscellany2021_04_various_64kb.mp3|1775|Deeds Of ‘Derring Do’ (1920)|Sir Wilfred Grenfell",
+     "christmasmiscellany2021_05_various_64kb.mp3|846|Christmas, from The Observations Of Professor Maturin (1916)|Clyde Furst",
+     "christmasmiscellany2021_06_various_64kb.mp3|1617|Vera’s First Christmas Adventure, from The Grim Smile Of The Five Towns (1907)|Arnold Bennett",
+     "christmasmiscellany2021_07_various_64kb.mp3|1670|Vera’s Second Christmas Adventure, from The Grim Smile Of The Five Towns (1907)|Arnold Bennett",
+     "christmasmiscellany2021_08_various_64kb.mp3|1072|Twelve Christmas Verses, from Dreams And Images (1917): A Christmas Song; The Angelic Chorus; Yuletide; Tryste Noel; King Arthur’s Waes-Hael; Christmas And Ireland; Unto Us A Son Is Given; The Son Of God; A Christmas Carol; Mary’s Baby; The Babe Of Bethlehem; Le Repos In Egypte: The Sphynx.|Joyce Kilmer"
     ]
    },
    {
@@ -866,19 +866,19 @@
     "n": "Christmas Short Works Collection 2017",
     "a": "Various",
     "e": [
-     "csw17_arrainmentchristmas_anon_mm_64kb.mp3|1115|The Arraignment Conviction and Imprisonment of Christmas [1645]|",
-     "csw17_butonceayear_ogrady_mp_64kb.mp3|1044|But Once a Year|",
-     "csw17_capturedsanta_baum_mas_64kb.mp3|1307|A Kidnapped Santa Claus|",
-     "csw17_christmastreegermanyamerica_chambers_mm_64kb.mp3|499|The Christmas Tree: Christmas Eve in Germany and America|",
-     "csw17_hollowtreeinn_paine_wt_64kb.mp3|615|Christmas at the Hollow Tree Inn|",
-     "csw17_hymnofthenativity_vizetelly_nred_64kb.mp3|471|Hymn of the Nativity|",
-     "csw17_inexhaustibilityofchristmas_hunt_pdg_64kb.mp3|526|Inexhaustibility of the Subject of Christmas|",
-     "csw17_joelstalkwithsanta_field_pdg_64kb.mp3|1017|Joel's talk with Santa Claus|",
-     "csw17_mccarthyschristmas_ohiggins_mk_64kb.mp3|475|McCarthy's Christmas Eve|",
-     "csw17_mollyryanschristmas_henderson_mk_64kb.mp3|963|Molly Ryan's Christmas Eve|",
-     "csw17_streetsatchristmas_various_bbs_64kb.mp3|1150|The Streets at Christmas|",
-     "csw17_superstitionschristmasday_vizetelly_nr_64kb.mp3|492|Superstitions regarding Christmas Day|",
-     "csw17_thealcaldesdaughter_field_pdg_64kb.mp3|1477|The Alcalde's Daughter and her Christmas Lamp|"
+     "csw17_arrainmentchristmas_anon_mm_64kb.mp3|1115|The Arraignment Conviction and Imprisonment of Christmas [1645]|Anonymous",
+     "csw17_butonceayear_ogrady_mp_64kb.mp3|1044|But Once a Year|R. O'Grady",
+     "csw17_capturedsanta_baum_mas_64kb.mp3|1307|A Kidnapped Santa Claus|L. Frank Baum",
+     "csw17_christmastreegermanyamerica_chambers_mm_64kb.mp3|499|The Christmas Tree: Christmas Eve in Germany and America|Robert Chambers",
+     "csw17_hollowtreeinn_paine_wt_64kb.mp3|615|Christmas at the Hollow Tree Inn|Albert Bigelow Paine",
+     "csw17_hymnofthenativity_vizetelly_nred_64kb.mp3|471|Hymn of the Nativity|Richard Crashaw",
+     "csw17_inexhaustibilityofchristmas_hunt_pdg_64kb.mp3|526|Inexhaustibility of the Subject of Christmas|Leigh Hunt",
+     "csw17_joelstalkwithsanta_field_pdg_64kb.mp3|1017|Joel's talk with Santa Claus|Eugene Field",
+     "csw17_mccarthyschristmas_ohiggins_mk_64kb.mp3|475|McCarthy's Christmas Eve|Brian O'Higgins",
+     "csw17_mollyryanschristmas_henderson_mk_64kb.mp3|963|Molly Ryan's Christmas Eve|William James Henderson",
+     "csw17_streetsatchristmas_various_bbs_64kb.mp3|1150|The Streets at Christmas|Anonymous",
+     "csw17_superstitionschristmasday_vizetelly_nr_64kb.mp3|492|Superstitions regarding Christmas Day|J. Tyrwhitt Brooks",
+     "csw17_thealcaldesdaughter_field_pdg_64kb.mp3|1477|The Alcalde's Daughter and her Christmas Lamp|Mary Emily Donelson Wilcox"
     ]
    },
    {
@@ -886,18 +886,18 @@
     "n": "Over The Plum Pudding",
     "a": "John Kendrick Bangs",
     "e": [
-     "plumpudding_01_bangs_64kb.mp3|1339|Over The Plum-Pudding|",
-     "plumpudding_02_bangs_64kb.mp3|1124|Bills, M.D. -- A Christmas Ghost I Have Met|",
-     "plumpudding_03_bangs_64kb.mp3|1623|The Flunking Of Watkins's Ghost|",
-     "plumpudding_04_bangs_64kb.mp3|1249|An Unmailed Letter - Being A Christmas Tale Of Some Significance|",
-     "plumpudding_05_bangs_64kb.mp3|1548|The Amalgamated Brotherhood Of Spooks - A Letter To The Editor|",
-     "plumpudding_06_bangs_64kb.mp3|2253|A Glance Ahead - Being A Christmas Tale Of A.D. 3568|",
-     "plumpudding_07_bangs_64kb.mp3|1087|Hans Pumpernickel's Vigil|",
-     "plumpudding_08_bangs_64kb.mp3|1117|The Affliction Of Baron Humpfelhimmel|",
-     "plumpudding_09_bangs_64kb.mp3|1165|A Great Composer|",
-     "plumpudding_10_bangs_64kb.mp3|967|How Fritz Becvame A Wizard|",
-     "plumpudding_11_bangs_64kb.mp3|1052|Rise And Fall Of The Poet Gregory|",
-     "plumpudding_12_bangs_64kb.mp3|1601|The Loss Of The Gretchen B. A Tale Of A Pirate Ghost, Found Floating In A Water-Bottle|"
+     "plumpudding_01_bangs_64kb.mp3|1339|Over The Plum-Pudding|John Kendrick Bangs",
+     "plumpudding_02_bangs_64kb.mp3|1124|Bills, M.D. -- A Christmas Ghost I Have Met|John Kendrick Bangs",
+     "plumpudding_03_bangs_64kb.mp3|1623|The Flunking Of Watkins's Ghost|John Kendrick Bangs",
+     "plumpudding_04_bangs_64kb.mp3|1249|An Unmailed Letter - Being A Christmas Tale Of Some Significance|John Kendrick Bangs",
+     "plumpudding_05_bangs_64kb.mp3|1548|The Amalgamated Brotherhood Of Spooks - A Letter To The Editor|John Kendrick Bangs",
+     "plumpudding_06_bangs_64kb.mp3|2253|A Glance Ahead - Being A Christmas Tale Of A.D. 3568|John Kendrick Bangs",
+     "plumpudding_07_bangs_64kb.mp3|1087|Hans Pumpernickel's Vigil|John Kendrick Bangs",
+     "plumpudding_08_bangs_64kb.mp3|1117|The Affliction Of Baron Humpfelhimmel|John Kendrick Bangs",
+     "plumpudding_09_bangs_64kb.mp3|1165|A Great Composer|John Kendrick Bangs",
+     "plumpudding_10_bangs_64kb.mp3|967|How Fritz Becvame A Wizard|John Kendrick Bangs",
+     "plumpudding_11_bangs_64kb.mp3|1052|Rise And Fall Of The Poet Gregory|John Kendrick Bangs",
+     "plumpudding_12_bangs_64kb.mp3|1601|The Loss Of The Gretchen B. A Tale Of A Pirate Ghost, Found Floating In A Water-Bottle|John Kendrick Bangs"
     ]
    },
    {
@@ -905,9 +905,9 @@
     "n": "The Christmas Book",
     "a": "Hezekiah Butterworth",
     "e": [
-     "christmasbook_07_butterworth_64kb.mp3|1364|Good Luck|",
-     "christmasbook_10_butterworth_64kb.mp3|514|The Clocks of Kenilworth|",
-     "christmasbook_17_butterworth_64kb.mp3|1067|The Pilgrims' Easter Lily|"
+     "christmasbook_07_butterworth_64kb.mp3|1364|Good Luck|Hezekiah Butterworth",
+     "christmasbook_10_butterworth_64kb.mp3|514|The Clocks of Kenilworth|Hezekiah Butterworth",
+     "christmasbook_17_butterworth_64kb.mp3|1067|The Pilgrims' Easter Lily|Hezekiah Butterworth"
     ]
    },
    {
@@ -915,21 +915,21 @@
     "n": "Christmas Short Works Collection 2024",
     "a": "Various",
     "e": [
-     "christmas2024_01_various_64kb.mp3|2989|A Christmas Carol, Stave One|",
-     "christmas2024_04_various_64kb.mp3|594|A Christmas Tale|",
-     "christmas2024_05_various_64kb.mp3|1686|Angela's Christmas|",
-     "christmas2024_09_various_64kb.mp3|400|Christmas|",
-     "christmas2024_12_various_64kb.mp3|969|Christmas Crackers|",
-     "christmas2024_17_various_64kb.mp3|434|Christmas Trees|",
-     "christmas2024_23_various_64kb.mp3|1043|The Last Dream of the Old Oak|",
-     "christmas2024_28_various_64kb.mp3|1789|The Old Man's Christmas|",
-     "christmas2024_29_various_64kb.mp3|789|On the Morning of Christ's Nativity|",
-     "christmas2024_31_various_64kb.mp3|624|The Set of Poe|",
-     "christmas2024_33_various_64kb.mp3|709|The Child's Story|",
-     "christmas2024_34_various_64kb.mp3|2042|The Dead, part 2|",
-     "christmas2024_35_various_64kb.mp3|927|The Song of the Star|",
-     "christmas2024_39_various_64kb.mp3|1767|What Christmas is in Country Places|",
-     "christmas2024_40_various_64kb.mp3|766|What Christmas Is As We Grow Older|"
+     "christmas2024_01_various_64kb.mp3|2989|A Christmas Carol, Stave One|Charles Dickens",
+     "christmas2024_04_various_64kb.mp3|594|A Christmas Tale|Eduard Pötzl",
+     "christmas2024_05_various_64kb.mp3|1686|Angela's Christmas|Julia Schayer",
+     "christmas2024_09_various_64kb.mp3|400|Christmas|Charles Williams",
+     "christmas2024_12_various_64kb.mp3|969|Christmas Crackers|Anonymous",
+     "christmas2024_17_various_64kb.mp3|434|Christmas Trees|Fred A. Watt",
+     "christmas2024_23_various_64kb.mp3|1043|The Last Dream of the Old Oak|Hans Christian Andersen",
+     "christmas2024_28_various_64kb.mp3|1789|The Old Man's Christmas|Ella Wheeler Wilcox",
+     "christmas2024_29_various_64kb.mp3|789|On the Morning of Christ's Nativity|John Milton",
+     "christmas2024_31_various_64kb.mp3|624|The Set of Poe|George Ade",
+     "christmas2024_33_various_64kb.mp3|709|The Child's Story|Charles Dickens",
+     "christmas2024_34_various_64kb.mp3|2042|The Dead, part 2|James Joyce",
+     "christmas2024_35_various_64kb.mp3|927|The Song of the Star|Rev. C. H. Mead",
+     "christmas2024_39_various_64kb.mp3|1767|What Christmas is in Country Places|Harriet Martineau",
+     "christmas2024_40_various_64kb.mp3|766|What Christmas Is As We Grow Older|Charles Dickens"
     ]
    },
    {
@@ -937,11 +937,11 @@
     "n": "A Christmas Miscellany 2022",
     "a": "Various",
     "e": [
-     "christmasmiscellany2022_02_various_64kb.mp3|1662|The Lion And The Mouse (from Modern Essays And Stories 1922)|",
-     "christmasmiscellany2022_03_various_64kb.mp3|533|Christmas At The Pyramids (from Australasia Triumphant 1916)|",
-     "christmasmiscellany2022_04_various_64kb.mp3|762|The Boy, The Best Beloved And The Christmas Present (from Windsor Magazine 1924)|",
-     "christmasmiscellany2022_06_various_64kb.mp3|953|Advent Hymns/Poems 1-13 (from The English Hymnal 1906)|",
-     "christmasmiscellany2022_07_various_64kb.mp3|2067|Christmastide Hymns/Poems 14-37 (from The English Hymnal 1906)|"
+     "christmasmiscellany2022_02_various_64kb.mp3|1662|The Lion And The Mouse (from Modern Essays And Stories 1922)|Joseph Bushnell Ames",
+     "christmasmiscellany2022_03_various_64kb.mp3|533|Christmas At The Pyramids (from Australasia Triumphant 1916)|Arthur St. John Adcock",
+     "christmasmiscellany2022_04_various_64kb.mp3|762|The Boy, The Best Beloved And The Christmas Present (from Windsor Magazine 1924)|Richmal Crompton",
+     "christmasmiscellany2022_06_various_64kb.mp3|953|Advent Hymns/Poems 1-13 (from The English Hymnal 1906)|Various",
+     "christmasmiscellany2022_07_various_64kb.mp3|2067|Christmastide Hymns/Poems 14-37 (from The English Hymnal 1906)|Various"
     ]
    },
    {
@@ -949,19 +949,19 @@
     "n": "Christmas Short Works Collection 2019",
     "a": "Various",
     "e": [
-     "csw19_achristmaseve_becke_ks_64kb.mp3|790|Christmas Eve in the Far South Seas|",
-     "csw19_christmascakes_fewell_bbs_64kb.mp3|495|Christmas Cakes|",
-     "csw19_christmascrime_bishop_rap_64kb.mp3|1624|A Christmas Crime|",
-     "csw19_christmasideas_brownfield_bbs_64kb.mp3|433|Christmas Ideas and Celebrations from Everywhere|",
-     "csw19_christmasinbiscay_anonymous_gb_64kb.mp3|553|A Christmas Dinner in the Bay of Biscay|",
-     "csw19_festivalnicholas_dodge_tp_64kb.mp3|698|The Festival of St. Nicholas|",
-     "csw19_hischristmasgift_riis_asm_64kb.mp3|537|His Christmas Gift|",
-     "csw19_holynight_lagerlof_mk_64kb.mp3|742|The Holy Night|",
-     "csw19_littlemixer_shearon_ks_64kb.mp3|1835|The Little Mixer|",
-     "csw19_nobodystory_dickens_jtvs_64kb.mp3|1017|Nobody's Story|",
-     "csw19_santa-claus-little-billie_bangs_tn_64kb.mp3|1447|Santa Claus and Little Billie|",
-     "csw19_snap-dragons_ewing_mnm_64kb.mp3|3045|Snap-Dragons|",
-     "csw19_tailorofgloucester_potter_mk_64kb.mp3|1211|The Tailor of Gloucester|"
+     "csw19_achristmaseve_becke_ks_64kb.mp3|790|Christmas Eve in the Far South Seas|Louis Becke",
+     "csw19_christmascakes_fewell_bbs_64kb.mp3|495|Christmas Cakes|William Henry Bishop",
+     "csw19_christmascrime_bishop_rap_64kb.mp3|1624|A Christmas Crime|William Henry Bishop",
+     "csw19_christmasideas_brownfield_bbs_64kb.mp3|433|Christmas Ideas and Celebrations from Everywhere|William Henry Bishop",
+     "csw19_christmasinbiscay_anonymous_gb_64kb.mp3|553|A Christmas Dinner in the Bay of Biscay|Anonymous",
+     "csw19_festivalnicholas_dodge_tp_64kb.mp3|698|The Festival of St. Nicholas|Mary Mapes Dodge",
+     "csw19_hischristmasgift_riis_asm_64kb.mp3|537|His Christmas Gift|Jacob A. Riis",
+     "csw19_holynight_lagerlof_mk_64kb.mp3|742|The Holy Night|Selma Lagerlöf",
+     "csw19_littlemixer_shearon_ks_64kb.mp3|1835|The Little Mixer|Lillian Shearon",
+     "csw19_nobodystory_dickens_jtvs_64kb.mp3|1017|Nobody's Story|Charles Dickens",
+     "csw19_santa-claus-little-billie_bangs_tn_64kb.mp3|1447|Santa Claus and Little Billie|John Kendrick Bangs",
+     "csw19_snap-dragons_ewing_mnm_64kb.mp3|3045|Snap-Dragons|William Henry Bishop",
+     "csw19_tailorofgloucester_potter_mk_64kb.mp3|1211|The Tailor of Gloucester|Beatrix Potter"
     ]
    },
    {
@@ -969,19 +969,19 @@
     "n": "Christmas Short Works Collection 2025",
     "a": "Various",
     "e": [
-     "christmas2025_angelandthestar_tg_64kb.mp3|2292|The Angel and the Star|",
-     "christmas2025_burglarschristmas_da_64kb.mp3|1554|The Burglar's Christmas|",
-     "christmas2025_candleintheforest_ka_64kb.mp3|1583|The Candle in the Forest|",
-     "christmas2025_celebratingchristmasonthemeuse_pfs_64kb.mp3|1961|Celebrating Christmas on the Meuse|",
-     "christmas2025_christmas_gln_64kb.mp3|1187|Christmas|",
-     "christmas2025_christmasdream_lml_64kb.mp3|2023|A Christmas Dream|",
-     "christmas2025_christmasevewithbruin_mas_64kb.mp3|833|Christmas Eve with Bruin|",
-     "christmas2025_christmasgoblins_mp_64kb.mp3|501|The Christmas Goblins|",
-     "christmas2025_christmastreeandawedding_pfs_64kb.mp3|1210|A Christmas Tree and a Wedding|",
-     "christmas2025_giftoflove_bwc_64kb.mp3|619|The Gift of Love|",
-     "christmas2025_otherwiseman_sp_64kb.mp3|3582|The Other Wise Man|",
-     "christmas2025_plumpuddingriots_gln_64kb.mp3|730|The Plum-Pudding Riots|",
-     "christmas2025_williamstruthfulchristmas_jb_64kb.mp3|1891|William's Truthful Christmas|"
+     "christmas2025_angelandthestar_tg_64kb.mp3|2292|The Angel and the Star|Ralph Connor",
+     "christmas2025_burglarschristmas_da_64kb.mp3|1554|The Burglar's Christmas|Willa Cather",
+     "christmas2025_candleintheforest_ka_64kb.mp3|1583|The Candle in the Forest|Temple Bailey",
+     "christmas2025_celebratingchristmasonthemeuse_pfs_64kb.mp3|1961|Celebrating Christmas on the Meuse|Clifton Lisle",
+     "christmas2025_christmas_gln_64kb.mp3|1187|Christmas|Leonard Larkin",
+     "christmas2025_christmasdream_lml_64kb.mp3|2023|A Christmas Dream|Louisa May Alcott",
+     "christmas2025_christmasevewithbruin_mas_64kb.mp3|833|Christmas Eve with Bruin|Frances Clare",
+     "christmas2025_christmasgoblins_mp_64kb.mp3|501|The Christmas Goblins|Charles Dickens",
+     "christmas2025_christmastreeandawedding_pfs_64kb.mp3|1210|A Christmas Tree and a Wedding|Fyodor Dostoyevsky",
+     "christmas2025_giftoflove_bwc_64kb.mp3|619|The Gift of Love|Georgene Faulkner",
+     "christmas2025_otherwiseman_sp_64kb.mp3|3582|The Other Wise Man|Henry van Dyke",
+     "christmas2025_plumpuddingriots_gln_64kb.mp3|730|The Plum-Pudding Riots|Constance Clyde",
+     "christmas2025_williamstruthfulchristmas_jb_64kb.mp3|1891|William's Truthful Christmas|Richmal Crompton"
     ]
    }
   ],
@@ -990,295 +990,295 @@
     "i": "christmas_poetry_hymns_librivox",
     "n": "Christmas Poetry and Hymn Collection",
     "e": [
-     "ballade_of_old_loves_wells_dda_64kb.mp3|125|A Ballade Of Old Loves|",
-     "beautiful_mother_da_Todi_dda_64kb.mp3|62|The Beautiful Mother|",
-     "blooming_of_the_white_thorn_thomas_dda_64kb.mp3|162|The Blooming Of The White Thorn|",
-     "carol_for_the_eve_evans_dda_64kb.mp3|107|A Carol for the Eve of St. Mary's Day|",
-     "carol_from_flanders_niven_dda_64kb.mp3|117|A Carol From Flanders|",
-     "child_jesus_In_the_garden_anonymous_dda_64kb.mp3|132|The Child Jesus In The Garden|",
-     "childs_song_of_christmas_pickthall_dda_64kb.mp3|100|A Child's Song Of Christmas|",
+     "ballade_of_old_loves_wells_dda_64kb.mp3|125|A Ballade Of Old Loves|Carolyn Wells",
+     "beautiful_mother_da_Todi_dda_64kb.mp3|62|The Beautiful Mother|Jacopone da Todi",
+     "blooming_of_the_white_thorn_thomas_dda_64kb.mp3|162|The Blooming Of The White Thorn|Edith Matilda Thomas",
+     "carol_for_the_eve_evans_dda_64kb.mp3|107|A Carol for the Eve of St. Mary's Day|Thomas Evans",
+     "carol_from_flanders_niven_dda_64kb.mp3|117|A Carol From Flanders|Frederick Niven",
+     "child_jesus_In_the_garden_anonymous_dda_64kb.mp3|132|The Child Jesus In The Garden|Anonymous",
+     "childs_song_of_christmas_pickthall_dda_64kb.mp3|100|A Child's Song Of Christmas|Marjorie L. C. Pickthall",
      "christmas_at_melrose_hill_dda_64kb.mp3|136|Christmas At Melrose|",
-     "christmas_carol_burke_dda_64kb.mp3|141|A Christmas Carol|",
-     "christmas_carol_chesterton_dda_64kb.mp3|76|A Christmas Carol|",
-     "christmas_carol_coleridge_dda_64kb.mp3|202|A Christmas Carol|",
-     "christmas_carol_devere_dda_64kb.mp3|92|A Christmas Carol|",
-     "christmas_carol_longfellow_dda_64kb.mp3|140|A Christmas Carol|",
-     "christmas_carol_lowell_dda_64kb.mp3|124|A Christmas Carol|",
-     "christmas_carol_luther_dda_64kb.mp3|122|A Christmas Carol For Children|",
-     "christmas_carol_neopolitan_dda_64kb.mp3|84|Christmas Carol|",
-     "christmas_carol_pickwick_dickens_dda_64kb.mp3|163|A Christmas Carol - From The Pickwick Papers|",
-     "christmas_fires_field_dda_64kb.mp3|81|The Christmas Fires|",
-     "christmas_hymn_anonymous_dda_64kb.mp3|166|A Christmas Hymn|",
-     "christmas_hymn_dommett_dda_64kb.mp3|169|A Christmas Hymn|",
-     "christmas_hymn_gilder_dda_64kb.mp3|101|A Christmas Hymn|",
-     "christmas_insurrection_field_dda_64kb.mp3|214|A Christmas Insurrection|",
-     "christmas_letter_australia_sladen_dda_64kb.mp3|230|A Christmas Letter From Australia|",
-     "christmas_lullaby_symonds_dda_64kb.mp3|107|A Christmas Lullaby|",
-     "christmas_song_bennett_dda_64kb.mp3|73|A Christmas Song|",
-     "christmas_song_jenks_dda_64kb.mp3|93|A Christmas Song|",
-     "disputation_housman_dda_64kb.mp3|237|A Disputation Between Christ And The Human Form|",
-     "from_heaven_above_luther_winkworth_dda_64kb.mp3|225|From Heaven Above To Earth I Come|",
-     "he_came_all_so_still_anonymous_dda_64kb.mp3|63|He Came All So Still|",
-     "holy_night_browning_dda_64kb.mp3|80|The Holy Night|",
-     "little_gray_lamb_sullivan_dda_64kb.mp3|239|The Little Gray Lamb|",
-     "merry_christmas_havergal_dda_64kb.mp3|67|A Merry Christmas|",
-     "offertory_dodge_dda_64kb.mp3|56|An Offertory|",
-     "peaceful_night_milton_dda_64kb.mp3|105|The Peaceful Night|",
-     "prayer_at_bethlehem_field_dda_64kb.mp3|63|A Prayer At Bethlehem|",
-     "regrets_wordsworth_dda_64kb.mp3|72|Regrets|",
-     "song_shepherd_boy_bethlehem_peabody_dda_64kb.mp3|112|The Song Of A Shepherd-Boy At Bethlehem|",
-     "star_bearer_stedman_dda_64kb.mp3|274|The Star Bearer|",
-     "tryste_noel_guiney_dda_64kb.mp3|104|Tryste Noel|"
+     "christmas_carol_burke_dda_64kb.mp3|141|A Christmas Carol|Christian Burke",
+     "christmas_carol_chesterton_dda_64kb.mp3|76|A Christmas Carol|G. K. Chesterton",
+     "christmas_carol_coleridge_dda_64kb.mp3|202|A Christmas Carol|Samuel T. Coleridge",
+     "christmas_carol_devere_dda_64kb.mp3|92|A Christmas Carol|Aubrey De Vere",
+     "christmas_carol_longfellow_dda_64kb.mp3|140|A Christmas Carol|Henry Wadsworth Longfellow",
+     "christmas_carol_lowell_dda_64kb.mp3|124|A Christmas Carol|James Russell Lowell",
+     "christmas_carol_luther_dda_64kb.mp3|122|A Christmas Carol For Children|Martin Luther",
+     "christmas_carol_neopolitan_dda_64kb.mp3|84|Christmas Carol|from the Neapolitan",
+     "christmas_carol_pickwick_dickens_dda_64kb.mp3|163|A Christmas Carol - From The Pickwick Papers|Charles Dickens",
+     "christmas_fires_field_dda_64kb.mp3|81|The Christmas Fires|Anne P. L. Field",
+     "christmas_hymn_anonymous_dda_64kb.mp3|166|A Christmas Hymn|Anonymous",
+     "christmas_hymn_dommett_dda_64kb.mp3|169|A Christmas Hymn|Alfred Domett",
+     "christmas_hymn_gilder_dda_64kb.mp3|101|A Christmas Hymn|Richard Watson Gilder",
+     "christmas_insurrection_field_dda_64kb.mp3|214|A Christmas Insurrection|Anne P. L. Field",
+     "christmas_letter_australia_sladen_dda_64kb.mp3|230|A Christmas Letter From Australia|Douglas Sladen",
+     "christmas_lullaby_symonds_dda_64kb.mp3|107|A Christmas Lullaby|John Addington Symonds",
+     "christmas_song_bennett_dda_64kb.mp3|73|A Christmas Song|William Cox Bennett",
+     "christmas_song_jenks_dda_64kb.mp3|93|A Christmas Song|Tudor Jenks",
+     "disputation_housman_dda_64kb.mp3|237|A Disputation Between Christ And The Human Form|Laurence Housman",
+     "from_heaven_above_luther_winkworth_dda_64kb.mp3|225|From Heaven Above To Earth I Come|Martin Luther (Trans. Catherine Winkworth)",
+     "he_came_all_so_still_anonymous_dda_64kb.mp3|63|He Came All So Still|Anonymous",
+     "holy_night_browning_dda_64kb.mp3|80|The Holy Night|Elizabeth Barrett Browning",
+     "little_gray_lamb_sullivan_dda_64kb.mp3|239|The Little Gray Lamb|Archibald Beresford Sullivan",
+     "merry_christmas_havergal_dda_64kb.mp3|67|A Merry Christmas|F. R. Havergal",
+     "offertory_dodge_dda_64kb.mp3|56|An Offertory|Mary Mapes Dodge",
+     "peaceful_night_milton_dda_64kb.mp3|105|The Peaceful Night|John Milton",
+     "prayer_at_bethlehem_field_dda_64kb.mp3|63|A Prayer At Bethlehem|Anne P. L. Field",
+     "regrets_wordsworth_dda_64kb.mp3|72|Regrets|William Wordsworth",
+     "song_shepherd_boy_bethlehem_peabody_dda_64kb.mp3|112|The Song Of A Shepherd-Boy At Bethlehem|Josephine Preston Peabody",
+     "star_bearer_stedman_dda_64kb.mp3|274|The Star Bearer|Edmund Clarence Stedman",
+     "tryste_noel_guiney_dda_64kb.mp3|104|Tryste Noel|Louise Imogen Guiney"
     ]
    },
    {
     "i": "christmas_2006_librivox",
     "n": "Christmas Short Works Collection 2006",
     "e": [
-     "baptism_drb_sdm_64kb.mp3|185|The Baptism of the Lord|",
-     "christmas_dunbar_dnw_64kb.mp3|85|Christmas|",
-     "christmas_in_the_heart_dunbar_dnw_64kb.mp3|103|Christmas in the Heart|",
-     "christmas_stocking_baum_jb_64kb.mp3|149|The Christmas Stocking|",
-     "flight_egypt_drb_sdm_64kb.mp3|153|The Flight into Egypt|",
-     "nativity_drb_sdm_64kb.mp3|118|The Nativity of the Lord|",
-     "nativity_kjv_wl_64kb.mp3|234|The Nativity from Luke (King James Version)|",
-     "offerings_of_wise_men_drb_sdm_64kb.mp3|144|The Offerings of the Wise Men|",
-     "speakin_o_christmas_dunbar_dnw_64kb.mp3|173|Speakin O Christmas|",
-     "yes_virginia_there_is_a_santa_claus_church_tb_64kb.mp3|223|Yes, Virginia, There is a Santa Claus|"
+     "baptism_drb_sdm_64kb.mp3|185|The Baptism of the Lord|the Bible (Matthew 3:1-17, Douay-Rheims)",
+     "christmas_dunbar_dnw_64kb.mp3|85|Christmas|Paul Laurence Dunbar",
+     "christmas_in_the_heart_dunbar_dnw_64kb.mp3|103|Christmas in the Heart|Paul Laurence Dunbar",
+     "christmas_stocking_baum_jb_64kb.mp3|149|The Christmas Stocking|L. Frank Baum",
+     "flight_egypt_drb_sdm_64kb.mp3|153|The Flight into Egypt|the Bible (Matthew 2:13-23, Douay-Rheims)",
+     "nativity_drb_sdm_64kb.mp3|118|The Nativity of the Lord|the Bible (Matthew 1:18-25, Douay-Rheims)",
+     "nativity_kjv_wl_64kb.mp3|234|The Nativity from Luke (King James Version)|Anonymous",
+     "offerings_of_wise_men_drb_sdm_64kb.mp3|144|The Offerings of the Wise Men|the Bible (Matthew 2:1-12, Douay-Rheims)",
+     "speakin_o_christmas_dunbar_dnw_64kb.mp3|173|Speakin O Christmas|Paul Laurence Dunbar",
+     "yes_virginia_there_is_a_santa_claus_church_tb_64kb.mp3|223|Yes, Virginia, There is a Santa Claus|Francis Pharcellus Church"
     ]
    },
    {
     "i": "christmasshortworks2022_2212_librivox",
     "n": "Christmas Short Works Collection 2022",
     "e": [
-     "cswc2022_advent_warfield_64kb.mp3|81|The Advent|",
-     "cswc2022_christmascarol_rossetti_64kb.mp3|79|A Christmas Carol|",
-     "cswc2022_christmasinindia_kipling_64kb.mp3|233|Christmas In India|",
-     "cswc2022_christmassymbol_monroe_64kb.mp3|202|The Christmas Symbol|",
-     "cswc2022_cubistchristmas_masterson_64kb.mp3|143|A Cubist Christmas|",
-     "cswc2022_poorchildren_middleton_64kb.mp3|109|The Carol of the Poor Children|",
-     "cswc2022_reminder_hardy_64kb.mp3|57|The Reminder|",
-     "cswc2022_ringoutwildbells_tennyson_64kb.mp3|122|Ring Out, Wild Bells|"
+     "cswc2022_advent_warfield_64kb.mp3|81|The Advent|Benjamin B. Warfield",
+     "cswc2022_christmascarol_rossetti_64kb.mp3|79|A Christmas Carol|Christina Rossetti",
+     "cswc2022_christmasinindia_kipling_64kb.mp3|233|Christmas In India|Rudyard Kipling",
+     "cswc2022_christmassymbol_monroe_64kb.mp3|202|The Christmas Symbol|Harriet Monroe",
+     "cswc2022_cubistchristmas_masterson_64kb.mp3|143|A Cubist Christmas|Kate Masterson",
+     "cswc2022_poorchildren_middleton_64kb.mp3|109|The Carol of the Poor Children|Richard Middleton",
+     "cswc2022_reminder_hardy_64kb.mp3|57|The Reminder|Thomas Hardy",
+     "cswc2022_ringoutwildbells_tennyson_64kb.mp3|122|Ring Out, Wild Bells|Alfred, Lord Tennyson"
     ]
    },
    {
     "i": "when_christmas_comes_1712.poem_librivox",
     "n": "When Christmas Comes",
     "e": [
-     "whenchristmascomes_sheard_ap_64kb.mp3|105|When Christmas Comes - Read by AP|"
+     "whenchristmascomes_sheard_ap_64kb.mp3|105|When Christmas Comes - Read by AP|Virna Sheard"
     ]
    },
    {
     "i": "to_the_next_christmas_1712.poem_librivox",
     "n": "To The Next Christmas",
     "e": [
-     "nextchristmas_crosland_al_64kb.mp3|203|To The Next Christmas - Read by AL|"
+     "nextchristmas_crosland_al_64kb.mp3|203|To The Next Christmas - Read by AL|T. W. H. Crosland"
     ]
    },
    {
     "i": "christmas_short_works_collection_2021_2112_librivox",
     "n": "Christmas Short Works Collection 2021",
     "e": [
-     "cswc2021_christmas_wither_r_64kb.mp3|256|Christmas|",
-     "cswc2021_christmaslegend_sidgwick_tp_64kb.mp3|217|A Christmas Legend|",
-     "cswc2021_christmastrees_butts_tp_64kb.mp3|106|The Christmas Trees|",
-     "cswc2021_kingcole_macdonald_da_64kb.mp3|226|King Cole|",
-     "cswc2021_oldstory_macdonald_da_64kb.mp3|182|An Old Story|",
+     "cswc2021_christmas_wither_r_64kb.mp3|256|Christmas|George Wither",
+     "cswc2021_christmaslegend_sidgwick_tp_64kb.mp3|217|A Christmas Legend|Frank Sidgwick",
+     "cswc2021_christmastrees_butts_tp_64kb.mp3|106|The Christmas Trees|Mary Francis Butts",
+     "cswc2021_kingcole_macdonald_da_64kb.mp3|226|King Cole|George MacDonald",
+     "cswc2021_oldstory_macdonald_da_64kb.mp3|182|An Old Story|George MacDonald",
      "cswc2021_thenightafterchristmas_various_ms_64kb.mp3|161|The Night After Christmas|",
-     "cswc2021_twasthenightbeforechristmasavisitfromsaintnicholas_moore_cc_64kb.mp3|232|Twas the Night Before Christmas|"
+     "cswc2021_twasthenightbeforechristmasavisitfromsaintnicholas_moore_cc_64kb.mp3|232|Twas the Night Before Christmas|Clement Clarke Moore"
     ]
    },
    {
     "i": "christmas_eve_and_other_poems_1711_librivox",
     "n": "Christmas Eve, and other Poems",
     "e": [
-     "christmaseve_02_stebbins_64kb.mp3|145|Evening on the Ohio|",
-     "christmaseve_04_stebbins_64kb.mp3|108|The Sky seems Desolate|",
-     "christmaseve_05_stebbins_64kb.mp3|96|Could I but Sing|",
-     "christmaseve_06_stebbins_64kb.mp3|122|In Harvest Time|",
-     "christmaseve_07_stebbins_64kb.mp3|92|Oliver Wendell Holmes|",
-     "christmaseve_08_stebbins_64kb.mp3|158|Autumn Notes|",
-     "christmaseve_09_stebbins_64kb.mp3|137|Song of Autumn|",
-     "christmaseve_10_stebbins_64kb.mp3|141|Sown|",
-     "christmaseve_11_stebbins_64kb.mp3|224|Love Lies A-cold|",
-     "christmaseve_12_stebbins_64kb.mp3|99|At Even-tide|",
-     "christmaseve_13_stebbins_64kb.mp3|63|Pegno D'Affetto|",
-     "christmaseve_14_stebbins_64kb.mp3|46|Time|",
-     "christmaseve_15_stebbins_64kb.mp3|60|The Poet's Prayer|",
-     "christmaseve_16_stebbins_64kb.mp3|65|Sonnet|",
-     "christmaseve_17_stebbins_64kb.mp3|71|Expectation|"
+     "christmaseve_02_stebbins_64kb.mp3|145|Evening on the Ohio|Charles Maurice Stebbins",
+     "christmaseve_04_stebbins_64kb.mp3|108|The Sky seems Desolate|Charles Maurice Stebbins",
+     "christmaseve_05_stebbins_64kb.mp3|96|Could I but Sing|Charles Maurice Stebbins",
+     "christmaseve_06_stebbins_64kb.mp3|122|In Harvest Time|Charles Maurice Stebbins",
+     "christmaseve_07_stebbins_64kb.mp3|92|Oliver Wendell Holmes|Charles Maurice Stebbins",
+     "christmaseve_08_stebbins_64kb.mp3|158|Autumn Notes|Charles Maurice Stebbins",
+     "christmaseve_09_stebbins_64kb.mp3|137|Song of Autumn|Charles Maurice Stebbins",
+     "christmaseve_10_stebbins_64kb.mp3|141|Sown|Charles Maurice Stebbins",
+     "christmaseve_11_stebbins_64kb.mp3|224|Love Lies A-cold|Charles Maurice Stebbins",
+     "christmaseve_12_stebbins_64kb.mp3|99|At Even-tide|Charles Maurice Stebbins",
+     "christmaseve_13_stebbins_64kb.mp3|63|Pegno D'Affetto|Charles Maurice Stebbins",
+     "christmaseve_14_stebbins_64kb.mp3|46|Time|Charles Maurice Stebbins",
+     "christmaseve_15_stebbins_64kb.mp3|60|The Poet's Prayer|Charles Maurice Stebbins",
+     "christmaseve_16_stebbins_64kb.mp3|65|Sonnet|Charles Maurice Stebbins",
+     "christmaseve_17_stebbins_64kb.mp3|71|Expectation|Charles Maurice Stebbins"
     ]
    },
    {
     "i": "cswc_2020_2012_librivox",
     "n": "Christmas Short Works Collection 2020",
     "e": [
-     "cswc20_christmastide_cook_tp_64kb.mp3|191|Christmas Tide|",
-     "cswc20_herchristmaspresent_thomas_cm_64kb.mp3|118|Her Christmas Present: A True Incident|",
-     "cswc20_hollyberry_miller_tp_64kb.mp3|148|The Holly Berry|",
-     "cswc20_mistletoe_bough_bayly_paula_messina_64kb.mp3|172|The Mistletoe Bough|",
-     "cswc20_mrs._k_williams_messina_64kb.mp3|123|Mrs K____, On Her Sending Me an English Christmas Plum-Cake at Paris|",
-     "cswc20_mysisterssleep_rossetti_nlb_64kb.mp3|240|My Sister's Sleep|",
-     "cswc20_poorsantaclaus_lewis_vc_64kb.mp3|242|Poor Santa Claus|",
-     "cswc20_thelegendofthechristmastree_wheelock_dn_64kb.mp3|123|The Legend of the Christmas Tree|",
-     "cswc20_undermistletoe_cook_nlb_64kb.mp3|123|Under the Mistletoe|"
+     "cswc20_christmastide_cook_tp_64kb.mp3|191|Christmas Tide|Eliza Cook",
+     "cswc20_herchristmaspresent_thomas_cm_64kb.mp3|118|Her Christmas Present: A True Incident|Edith M. Thomas",
+     "cswc20_hollyberry_miller_tp_64kb.mp3|148|The Holly Berry|Thomas Miller",
+     "cswc20_mistletoe_bough_bayly_paula_messina_64kb.mp3|172|The Mistletoe Bough|Thomas Haynes Bayly",
+     "cswc20_mrs._k_williams_messina_64kb.mp3|123|Mrs K____, On Her Sending Me an English Christmas Plum-Cake at Paris|Helen Maria Williams",
+     "cswc20_mysisterssleep_rossetti_nlb_64kb.mp3|240|My Sister's Sleep|Dante Gabriel Rossetti",
+     "cswc20_poorsantaclaus_lewis_vc_64kb.mp3|242|Poor Santa Claus|Judd Mortimer Lewis",
+     "cswc20_thelegendofthechristmastree_wheelock_dn_64kb.mp3|123|The Legend of the Christmas Tree|Lucy Wheelock",
+     "cswc20_undermistletoe_cook_nlb_64kb.mp3|123|Under the Mistletoe|Eliza Cook"
     ]
    },
    {
     "i": "christmas_stories_1207_librivox",
     "n": "The Children's Book of Christmas Stories",
     "e": [
-     "childrensbookofchristmasstories_01__64kb.mp3|262|Christmas At Fezziwig's Warehouse|",
-     "childrensbookofchristmasstories_04__64kb.mp3|134|The Shepherds and The Angels|",
-     "childrensbookofchristmasstories_22__64kb.mp3|243|The Legend of Babouscka|",
-     "childrensbookofchristmasstories_25__64kb.mp3|128|The First Christmas-Tree|"
+     "childrensbookofchristmasstories_01__64kb.mp3|262|Christmas At Fezziwig's Warehouse|Charles Dickens",
+     "childrensbookofchristmasstories_04__64kb.mp3|134|The Shepherds and The Angels|the Bible",
+     "childrensbookofchristmasstories_22__64kb.mp3|243|The Legend of Babouscka|adapted from the Russian",
+     "childrensbookofchristmasstories_25__64kb.mp3|128|The First Christmas-Tree|Lucy Wheelock"
     ]
    },
    {
     "i": "christmas_with_lucy_maud_montgomery_1909_librivox",
     "n": "Christmas With Lucy Maud Montgomery: A Selection Of Stories",
     "e": [
-     "christmaswithlucymaud_23_montgomery_64kb.mp3|119|The Christmas Night (1902)|"
+     "christmaswithlucymaud_23_montgomery_64kb.mp3|119|The Christmas Night (1902)|Lucy Maud Montgomery"
     ]
    },
    {
     "i": "cswc_2023_2312_librivox",
     "n": "Christmas Short Works Collection 2023",
     "e": [
-     "cswc2023_axmasghoststory_hardy_64kb.mp3|89|A Christmas Ghost Story|",
-     "cswc2023_carol_canton_64kb.mp3|60|Carol|",
-     "cswc2023_christmasfolksong_reese_64kb.mp3|85|Christmas Folksong|",
-     "cswc2023_christmashymn_domett_64kb.mp3|180|A Christmas Hymn, 1837|",
-     "cswc2023_christmasletter_leacock_64kb.mp3|167|A Christmas Letter|",
-     "cswc2023_cradlehymn_luther_64kb.mp3|64|Cradle Hymn|",
-     "cswc2023_houseofchristmas_chesterton_64kb.mp3|140|The House of Christmas|",
-     "cswc2023_threekings_longfellow_64kb.mp3|237|The Three Kings|"
+     "cswc2023_axmasghoststory_hardy_64kb.mp3|89|A Christmas Ghost Story|Thomas Hardy",
+     "cswc2023_carol_canton_64kb.mp3|60|Carol|William Canton",
+     "cswc2023_christmasfolksong_reese_64kb.mp3|85|Christmas Folksong|Lizette Woodworth Reese",
+     "cswc2023_christmashymn_domett_64kb.mp3|180|A Christmas Hymn, 1837|Alfred Domett",
+     "cswc2023_christmasletter_leacock_64kb.mp3|167|A Christmas Letter|Stephen Leacock",
+     "cswc2023_cradlehymn_luther_64kb.mp3|64|Cradle Hymn|Martin Luther",
+     "cswc2023_houseofchristmas_chesterton_64kb.mp3|140|The House of Christmas|G. K. Chesterton",
+     "cswc2023_threekings_longfellow_64kb.mp3|237|The Three Kings|Henry Wadsworth Longfellow"
     ]
    },
    {
     "i": "christmas_bells_librivox",
     "n": "Christmas Bells",
     "e": [
-     "christmasbells_longfellow_wh_64kb.mp3|106|Christmas Bells - Read by WH|"
+     "christmasbells_longfellow_wh_64kb.mp3|106|Christmas Bells - Read by WH|Henry Wadsworth Longfellow"
     ]
    },
    {
     "i": "christmas_short_works_2007_0712_librivox",
     "n": "Christmas Short Works Collection 2007",
     "e": [
-     "christmas_at_sea_stevenson_add_64kb.mp3|259|Christmas at Sea|",
-     "christmas_trees_frost_add_64kb.mp3|250|Christmas Trees: A Christmas Circular Letter|",
-     "god_bless_us_every_one_riley_jmm_64kb.mp3|107|God Bless Us Every One|",
-     "hang_up_the_babys_stocking_miller_jmm_64kb.mp3|112|Hang Up the Baby's Stocking|",
-     "karma_robinson_add_64kb.mp3|71|Karma|",
-     "little_tree_cummings_add_64kb.mp3|94|Little tree|",
-     "magi_yeats_add_64kb.mp3|59|The Magi|",
-     "night_after_christmas_field_jmm_64kb.mp3|238|The Night After Christmas|",
-     "rhyme_for_christmas_challing_add_64kb.mp3|163|A Rhyme for Christmas|",
-     "to_old_fogey_seaman_cs_64kb.mp3|148|To An Old Fogey|"
+     "christmas_at_sea_stevenson_add_64kb.mp3|259|Christmas at Sea|Robert Louis Stevenson",
+     "christmas_trees_frost_add_64kb.mp3|250|Christmas Trees: A Christmas Circular Letter|Robert Frost",
+     "god_bless_us_every_one_riley_jmm_64kb.mp3|107|God Bless Us Every One|James Whitcomb Riley",
+     "hang_up_the_babys_stocking_miller_jmm_64kb.mp3|112|Hang Up the Baby's Stocking|Emily Huntington Miller",
+     "karma_robinson_add_64kb.mp3|71|Karma|Edwin Arlington Robinson",
+     "little_tree_cummings_add_64kb.mp3|94|Little tree|E. E. Cummings",
+     "magi_yeats_add_64kb.mp3|59|The Magi|William Butler Yeats",
+     "night_after_christmas_field_jmm_64kb.mp3|238|The Night After Christmas|Anne P.L. Field",
+     "rhyme_for_christmas_challing_add_64kb.mp3|163|A Rhyme for Christmas|John Challing",
+     "to_old_fogey_seaman_cs_64kb.mp3|148|To An Old Fogey|Owen Seaman"
     ]
    },
    {
     "i": "csw17_1712_librivox",
     "n": "Christmas Short Works Collection 2017",
     "e": [
-     "csw17_atthesign_smith_tp_64kb.mp3|188|At the Sign of the Jolly Jack|",
-     "csw17_christmascarol_dunbar_mk_64kb.mp3|119|Christmas Carol|",
-     "csw17_christmasonce_brooks_tp_64kb.mp3|205|Christmas Once Is Christmas Still|",
-     "csw17_christmasontheofftrail_rice_ps_64kb.mp3|138|Christmas on the Off-Trail|",
-     "csw17_eddisservice_kipling_alp_el_64kb.mp3|161|Eddi's Service|",
-     "csw17_outlanderswhencecomeyelast_morris_alp_el_64kb.mp3|204|Outlanders, Whence Come Ye Last?|",
-     "csw17_oxen_hardy_ik_64kb.mp3|72|The Oxen|",
-     "csw17_wizardpeople_scollard_el_64kb.mp3|109|The Wizard People|"
+     "csw17_atthesign_smith_tp_64kb.mp3|188|At the Sign of the Jolly Jack|Geoffrey Smith",
+     "csw17_christmascarol_dunbar_mk_64kb.mp3|119|Christmas Carol|Paul Laurence Dunbar",
+     "csw17_christmasonce_brooks_tp_64kb.mp3|205|Christmas Once Is Christmas Still|Phillips Brooks",
+     "csw17_christmasontheofftrail_rice_ps_64kb.mp3|138|Christmas on the Off-Trail|Grantland Rice",
+     "csw17_eddisservice_kipling_alp_el_64kb.mp3|161|Eddi's Service|Rudyard Kipling",
+     "csw17_outlanderswhencecomeyelast_morris_alp_el_64kb.mp3|204|Outlanders, Whence Come Ye Last?|William Morris",
+     "csw17_oxen_hardy_ik_64kb.mp3|72|The Oxen|Thomas Hardy",
+     "csw17_wizardpeople_scollard_el_64kb.mp3|109|The Wizard People|Clinton Scollard"
     ]
    },
    {
     "i": "christmas_conversion_1612.poem_librivox",
     "n": "Christmas Conversion",
     "e": [
-     "conversion_blewett_bk_64kb.mp3|124|Christmas Conversion - Read by BK|"
+     "conversion_blewett_bk_64kb.mp3|124|Christmas Conversion - Read by BK|Jean McKishnie Blewett"
     ]
    },
    {
     "i": "over_plum_pudding_1305_librivox",
     "n": "Over The Plum Pudding",
     "e": [
-     "plumpudding_00_bangs_64kb.mp3|111|Dedication And Explanation|"
+     "plumpudding_00_bangs_64kb.mp3|111|Dedication And Explanation|John Kendrick Bangs"
     ]
    },
    {
     "i": "christmas_book_1812_librivox",
     "n": "The Christmas Book",
     "e": [
-     "christmasbook_02_butterworth_64kb.mp3|168|Christmas in the Catacombs, AD 176|",
-     "christmasbook_03_butterworth_64kb.mp3|225|The Vision of Constantine, AD 312|",
-     "christmasbook_04_butterworth_64kb.mp3|211|St. Patrick at Tara, AD 432|",
-     "christmasbook_05_butterworth_64kb.mp3|119|The Snow Bird|",
-     "christmasbook_06_butterworth_64kb.mp3|233|The Conversion of the Franks, AD 496|",
-     "christmasbook_08_butterworth_64kb.mp3|200|The Christmas Crowning of Charlemagne, AD 800|",
-     "christmasbook_09_butterworth_64kb.mp3|189|The Coronation of William the Conqueror, AD 1066|",
-     "christmasbook_11_butterworth_64kb.mp3|212|At Runnymede, AD 1213|",
-     "christmasbook_12_butterworth_64kb.mp3|212|'No Christmas! No Christmas!'|",
-     "christmasbook_13_butterworth_64kb.mp3|242|''Twas Christmas on the Delaware'|",
-     "christmasbook_14_butterworth_64kb.mp3|225|Christmas Eve at Santa Fé|",
-     "christmasbook_15_butterworth_64kb.mp3|215|In the Cabin of the Mayflower, AD 1620|",
-     "christmasbook_16_butterworth_64kb.mp3|122|The Christmas Hymn of Columbus in the New World, AD 1492|"
+     "christmasbook_02_butterworth_64kb.mp3|168|Christmas in the Catacombs, AD 176|Hezekiah Butterworth",
+     "christmasbook_03_butterworth_64kb.mp3|225|The Vision of Constantine, AD 312|Hezekiah Butterworth",
+     "christmasbook_04_butterworth_64kb.mp3|211|St. Patrick at Tara, AD 432|Hezekiah Butterworth",
+     "christmasbook_05_butterworth_64kb.mp3|119|The Snow Bird|Hezekiah Butterworth",
+     "christmasbook_06_butterworth_64kb.mp3|233|The Conversion of the Franks, AD 496|Hezekiah Butterworth",
+     "christmasbook_08_butterworth_64kb.mp3|200|The Christmas Crowning of Charlemagne, AD 800|Hezekiah Butterworth",
+     "christmasbook_09_butterworth_64kb.mp3|189|The Coronation of William the Conqueror, AD 1066|Hezekiah Butterworth",
+     "christmasbook_11_butterworth_64kb.mp3|212|At Runnymede, AD 1213|Hezekiah Butterworth",
+     "christmasbook_12_butterworth_64kb.mp3|212|'No Christmas! No Christmas!'|Hezekiah Butterworth",
+     "christmasbook_13_butterworth_64kb.mp3|242|''Twas Christmas on the Delaware'|Hezekiah Butterworth",
+     "christmasbook_14_butterworth_64kb.mp3|225|Christmas Eve at Santa Fé|Hezekiah Butterworth",
+     "christmasbook_15_butterworth_64kb.mp3|215|In the Cabin of the Mayflower, AD 1620|Hezekiah Butterworth",
+     "christmasbook_16_butterworth_64kb.mp3|122|The Christmas Hymn of Columbus in the New World, AD 1492|Hezekiah Butterworth"
     ]
    },
    {
     "i": "christmas2024_2412_librivox",
     "n": "Christmas Short Works Collection 2024",
     "e": [
-     "christmas2024_02_various_64kb.mp3|152|A Christmas Catch|",
-     "christmas2024_06_various_64kb.mp3|133|Angels Appearing to the Shepherds|",
-     "christmas2024_07_various_64kb.mp3|279|The Legend of Babouscka|",
-     "christmas2024_11_various_64kb.mp3|87|A Christmas Carol|",
-     "christmas2024_13_various_64kb.mp3|158|Christmas Day|",
-     "christmas2024_15_various_64kb.mp3|99|Christmas Prophecy|",
-     "christmas2024_16_various_64kb.mp3|255|Christmas Trees|",
-     "christmas2024_18_various_64kb.mp3|245|Colonial Christmases|",
-     "christmas2024_20_various_64kb.mp3|96|Glory, Glory, Now We Sing|",
-     "christmas2024_21_various_64kb.mp3|199|Keeping Christmas|",
-     "christmas2024_22_various_64kb.mp3|52|The Lamb Child|",
-     "christmas2024_24_various_64kb.mp3|168|Mid-December|",
-     "christmas2024_25_various_64kb.mp3|114|New Prince, New Pomp|",
-     "christmas2024_30_various_64kb.mp3|122|They Tell Us Only Rustic Shepherds Heard|",
-     "christmas2024_32_various_64kb.mp3|62|A Christmas snowflake: a rhyme for children|",
-     "christmas2024_36_various_64kb.mp3|176|The Trapper's Christmas Eve|",
-     "christmas2024_37_various_64kb.mp3|244|Veni Emmanuel|",
-     "christmas2024_38_various_64kb.mp3|157|We Three Kings|"
+     "christmas2024_02_various_64kb.mp3|152|A Christmas Catch|Madison Cawein",
+     "christmas2024_06_various_64kb.mp3|133|Angels Appearing to the Shepherds|John Thomas Terrington",
+     "christmas2024_07_various_64kb.mp3|279|The Legend of Babouscka|Asa Don Dickinson",
+     "christmas2024_11_various_64kb.mp3|87|A Christmas Carol|Christina Rossetti",
+     "christmas2024_13_various_64kb.mp3|158|Christmas Day|Emma Kenyon Parrish",
+     "christmas2024_15_various_64kb.mp3|99|Christmas Prophecy|Arthur Wentworth Hamilton Eaton",
+     "christmas2024_16_various_64kb.mp3|255|Christmas Trees|Robert Frost",
+     "christmas2024_18_various_64kb.mp3|245|Colonial Christmases|Alice Morse Earle",
+     "christmas2024_20_various_64kb.mp3|96|Glory, Glory, Now We Sing|Frances Mary Synge",
+     "christmas2024_21_various_64kb.mp3|199|Keeping Christmas|Henry van Dyke",
+     "christmas2024_22_various_64kb.mp3|52|The Lamb Child|John B. Tabb",
+     "christmas2024_24_various_64kb.mp3|168|Mid-December|Minnie E. Blood",
+     "christmas2024_25_various_64kb.mp3|114|New Prince, New Pomp|Robert Southwell",
+     "christmas2024_30_various_64kb.mp3|122|They Tell Us Only Rustic Shepherds Heard|Arthur Wentworth Hamilton Eaton",
+     "christmas2024_32_various_64kb.mp3|62|A Christmas snowflake: a rhyme for children|Anna Jane Granniss",
+     "christmas2024_36_various_64kb.mp3|176|The Trapper's Christmas Eve|Robert W. Service",
+     "christmas2024_37_various_64kb.mp3|244|Veni Emmanuel|Anonymous",
+     "christmas2024_38_various_64kb.mp3|157|We Three Kings|John Henry Hopkins, Jr."
     ]
    },
    {
     "i": "christmas_miscellany_2022_2209_librivox",
     "n": "A Christmas Miscellany 2022",
     "e": [
-     "christmasmiscellany2022_05_various_64kb.mp3|134|Christmas Shopping (from Modern Essays And Stories 1922))|"
+     "christmasmiscellany2022_05_various_64kb.mp3|134|Christmas Shopping (from Modern Essays And Stories 1922))|Helen Davenport Gibbons"
     ]
    },
    {
     "i": "csw_2019_1912_librivox",
     "n": "Christmas Short Works Collection 2019",
     "e": [
-     "csw19_bethlehemgate_gurney_tp_64kb.mp3|210|Bethlehem Gate|",
-     "csw19_inmemorium_tennyson_cjph_64kb.mp3|201|In Memoriam|",
-     "csw19_therockinghymn_wither_cjph_64kb.mp3|195|A Rocking Hymn|"
+     "csw19_bethlehemgate_gurney_tp_64kb.mp3|210|Bethlehem Gate|Alfred Gurney",
+     "csw19_inmemorium_tennyson_cjph_64kb.mp3|201|In Memoriam|Alfred, Lord Tennyson",
+     "csw19_therockinghymn_wither_cjph_64kb.mp3|195|A Rocking Hymn|George Wither"
     ]
    },
    {
     "i": "christmasshortworks2025_2512_librivox",
     "n": "Christmas Short Works Collection 2025",
     "e": [
-     "christmas2025_cherrytreecarol_mlm_64kb.mp3|82|The Cherry-Tree Carol|",
-     "christmas2025_christmaseve_mun_64kb.mp3|75|Christmas Eve|",
-     "christmas2025_damseldonnd_tp_64kb.mp3|179|The Damsel Donn'd Her Kirtle Sheen|",
-     "christmas2025_howthefirtreebecamethechristmastree_gf_64kb.mp3|201|How the Fir Tree Became the Christmas Tree|",
-     "christmas2025_krisskringle_sm_64kb.mp3|64|Kriss Kringle|",
-     "christmas2025_lettersfromthefront_vv_64kb.mp3|295|Christmas 1914: Letters from the Front|",
-     "christmas2025_luke2_rea_64kb.mp3|225|Luke 2:1-20|",
-     "christmas2025_mrssantaclaus_tp_64kb.mp3|286|Mrs. Santa Claus|",
-     "christmas2025_newfashionedchristmas_tg_64kb.mp3|219|A New-Fashioned Christmas|",
-     "christmas2025_starsandthechild_mlm_64kb.mp3|174|The Stars and the Child|"
+     "christmas2025_cherrytreecarol_mlm_64kb.mp3|82|The Cherry-Tree Carol|Anonymous",
+     "christmas2025_christmaseve_mun_64kb.mp3|75|Christmas Eve|Charlotte Druitt Cole",
+     "christmas2025_damseldonnd_tp_64kb.mp3|179|The Damsel Donn'd Her Kirtle Sheen|Sir Walter Scott",
+     "christmas2025_howthefirtreebecamethechristmastree_gf_64kb.mp3|201|How the Fir Tree Became the Christmas Tree|Phebe A. Curtiss",
+     "christmas2025_krisskringle_sm_64kb.mp3|64|Kriss Kringle|Thomas Bailey Aldrich",
+     "christmas2025_lettersfromthefront_vv_64kb.mp3|295|Christmas 1914: Letters from the Front|Anonymous",
+     "christmas2025_luke2_rea_64kb.mp3|225|Luke 2:1-20|the World English Bible",
+     "christmas2025_mrssantaclaus_tp_64kb.mp3|286|Mrs. Santa Claus|Charles Henry Lüders",
+     "christmas2025_newfashionedchristmas_tg_64kb.mp3|219|A New-Fashioned Christmas|Julie M. Lippmann",
+     "christmas2025_starsandthechild_mlm_64kb.mp3|174|The Stars and the Child|Andrea Hofer Proudfoot"
     ]
    },
    {
