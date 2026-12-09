@@ -1089,6 +1089,84 @@ async function reportLink(browser) {
   return finish(t, name, problems);
 }
 
+// The sleep timer (Matt's calls of 9 Dec 2026): at night, an hour after the last touch (counted from 10 PM at the
+// earliest), the sound fades and the radio turns off, and the card says so; a touch while it fades keeps it playing;
+// in the day only Always turns it off, and Off never does; the setting is kept, and a bad stored one is Night only.
+// The page's clock is set with &at= (a local time) and the hour and the fade are shortened through window.SKY.
+async function sleepTimer(browser) {
+  const name = 'sleep timer: at night it fades and turns the radio off; a touch keeps it on; Always, Off, the setting kept';
+  const problems = [], logs = [];
+  const day = new Date(), ymd = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+  const pageAt = async (hm) => { const t = await weeksPage(browser, {}, '&at=' + ymd + 'T' + hm); if (!(await started(t.page, 15000))) problems.push(`at ${hm}: the radio never started`); return t; };
+  const state = (page) => page.evaluate(() => ({ on: window.SKY.R.on, from: window.SKY.SLEEP.from, card: document.querySelector('#card').textContent.replace(/\s+/g, ' '),
+    level: window.SKY.sleepGain(), gain: window.SKY.A.master ? window.SKY.A.master.gain.value : null, full: window.SKY.R.vol * window.SKY.R.vol }));
+  // The fade's level, and in Chromium the master gain it sets: Firefox reads an AudioParam as the last value set, not
+  // where its automation has got to (fadeNow in the page), so there only the level is read.
+  const untouched = (page, s, fade) => page.evaluate(([s, fade]) => { const S = window.SKY.SLEEP; S.fade = fade; S.touched = (Date.now() + window.SKY.clock.off + window.SKY.clock.shift) / 1000 - s; }, [s, fade]);
+  const close = async (t) => { logs.push(await t.page.evaluate(() => window.SKY.log())); for (const e of t.errors) problems.push('page error: ' + e); await t.ctx.close(); };
+
+  // 11:30 PM: an hour without a touch, then a fade of 3 s and the power off
+  let t = await pageAt('23:30'), { page } = t;
+  await page.click('#power'); await sleep(1500);
+  await untouched(page, 3599, 3); await sleep(2000);
+  let st = await state(page);
+  if (!st.on || !st.from) problems.push(`at 11:30 PM, an hour after the last touch: ${st.on ? 'not fading' : 'already off'}`);
+  else if (!(st.level < 0.85) || (CHROME && !(st.gain < 0.85 * st.full))) problems.push(`at 11:30 PM, fading: the level is ${st.level.toFixed(2)}, the volume ${st.gain === null ? 'not in Web Audio' : st.gain.toFixed(3)} of ${st.full.toFixed(3)}`);
+  await sleep(2500); st = await state(page);
+  if (st.on) problems.push('at 11:30 PM: the radio is still on after the fade');
+  if (!/The sleep timer turned the radio off at /.test(st.card)) problems.push(`the card, off by the timer: “${st.card.slice(0, 160)}”`);
+  await page.click('#power'); await sleep(1500); st = await state(page);
+  if (!st.on || /sleep timer/.test(st.card)) problems.push(`power pressed after the timer: ${st.on ? 'the card still names the timer' : 'the radio is off'}`);
+  // a touch (a key) while it fades: it plays on, at its volume
+  await untouched(page, 3599, 4); await sleep(2000);
+  if (!(await state(page)).from) problems.push('at 11:30 PM, an hour after the last touch (again): not fading');
+  await page.keyboard.press('Shift'); await sleep(3500); st = await state(page);
+  if (!st.on || st.from) problems.push(`a touch while fading: ${st.on ? 'still fading' : 'the radio went off'}`);
+  else if (st.level !== 1 || (CHROME && (st.gain === null || Math.abs(st.gain - st.full) > 0.02))) problems.push(`a touch while fading: the level is ${st.level}, the volume ${st.gain === null ? 'not in Web Audio' : st.gain.toFixed(3)}, not back to ${st.full.toFixed(3)}`);
+  // the rule's hours: from 10 PM at the earliest; none in the day; Always counts from the touch; Off never
+  const rule = await page.evaluate(() => {
+    const K = window.SKY, at = (h, m = 0, dd = 0) => { const d = new Date((Date.now() + K.clock.off + K.clock.shift)); d.setDate(d.getDate() + dd); d.setHours(h, m, 0, 0); return d.getTime() / 1000; };
+    const keep = [K.R.sleep, K.SLEEP.touched], out = [];
+    const want = (mode, touched, when, expect, what) => { K.R.sleep = mode; K.SLEEP.touched = touched; const got = K.sleepAt(when); if (got !== expect) out.push(`${what}: ${got ? new Date(got * 1000).toString().slice(0, 24) : 'never'}`); };
+    want('night', at(21, 30), at(22, 30), at(23), 'touched at 9:30 PM, at 10:30 PM it should be due at 11 PM');
+    want('night', at(23, 10), at(23, 30), at(0, 10, 1), 'touched at 11:10 PM, due at 12:10 AM');
+    want('night', at(5), at(5, 30, 1), at(23), 'touched at 5 AM, untouched through the day: that night it counts from 10 PM, due at 11 PM');
+    want('night', at(5, 0, 1), at(5, 30, 1), at(6, 0, 1), 'touched at 5 AM, due at 6 AM');
+    want('night', at(5, 0, 1), at(6, 0, 1), 0, 'at 6 AM, in the day, not due');
+    want('night', at(12), at(14), 0, 'in the afternoon, not due');
+    want('always', at(12), at(14), at(13), 'Always: an hour after noon');
+    want('off', at(21), at(23, 30), 0, 'Off');
+    K.R.sleep = keep[0]; K.SLEEP.touched = keep[1];
+    return out;
+  });
+  for (const x of rule) problems.push('the timer’s hours: ' + x);
+  await close(t);
+
+  // 2 PM: Night only doesn't, Always does, Off doesn't
+  t = await pageAt('14:00'); page = t.page;
+  await page.click('#power'); await sleep(1500);
+  await untouched(page, 7200, 2); await sleep(2500);
+  st = await state(page);
+  if (!st.on || st.from) problems.push(`at 2 PM, Night only, two hours untouched: ${st.on ? 'fading' : 'turned off'}`);
+  await page.click('#sleepSet button[data-sleep="always"]'); await untouched(page, 3600, 2); await sleep(3500);
+  if ((await state(page)).on) problems.push('at 2 PM, Always, an hour untouched: still on');
+  await page.click('#power'); await sleep(1200);
+  await page.click('#sleepSet button[data-sleep="off"]'); await untouched(page, 99999, 2); await sleep(2500);
+  st = await state(page);
+  if (!st.on || st.from) problems.push(`Off: ${st.on ? 'fading' : 'turned off'}`);
+  // the setting is kept, its button pressed; a bad stored one is Night only
+  const kept = async () => page.evaluate(() => ({ mode: window.SKY.R.sleep, pressed: [...document.querySelectorAll('#sleepSet button[aria-pressed="true"]')].map((b) => b.dataset.sleep).join(','), stored: JSON.parse(localStorage.getItem('needle-dial.v1') || '{}').sleep }));
+  let k = await kept();
+  if (k.stored !== 'off') problems.push(`stored after choosing Off: ${k.stored}`);
+  await page.reload(); await started(page, 15000); k = await kept();
+  if (k.mode !== 'off' || k.pressed !== 'off') problems.push(`after a reload: ${k.mode}, pressed ${k.pressed || 'none'}`);
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('needle-dial.v1')); s.sleep = 'sometimes'; localStorage.setItem('needle-dial.v1', JSON.stringify(s)); });
+  await page.reload(); await started(page, 15000); k = await kept();
+  if (k.mode !== 'night' || k.pressed !== 'night') problems.push(`a stored setting of “sometimes”: ${k.mode}, pressed ${k.pressed || 'none'}`);
+  await close(t);
+  return { name, ok: !problems.length, problems, log: logs.join('\n') };
+}
+
 // Levels: the same page with a levels table for every 78 (start 3 s in, -6 dB), as a snapshot would carry
 // it. A tune-in lands at the skip point plus the time into the slot, the next record starts at its skip
 // point, the gain reaches the carrier, and the page schedules the trimmed lengths the engine says.
@@ -1843,6 +1921,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['a story in parts: the dial and the Radio Log name the story, the card the story and its part', () => storyInParts(browser)],
     ["a record in parts: the card and the dial's row give the side", () => recordSides(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
+    ['sleep timer: at night it fades and turns the radio off; a touch keeps it on; Always, Off, the setting kept', () => sleepTimer(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push([n, f]);
   // A check that stops on an error (a page too broken for one of its steps) or runs past ten minutes fails, and the
