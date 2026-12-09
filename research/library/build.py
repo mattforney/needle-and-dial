@@ -1476,14 +1476,39 @@ def same_story(a, b):
     return a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.9
 
 
+# A writer's life dates, as some of LibriVox's tags carry them: "Hans Christian Andersen (1805-1875)", "(1862 - 1924)",
+# sometimes with their brackets escaped.
+LIFE = re.compile(r'\s*\\?[(\[]\s*(?:c\.\s*)?\d{4}\s*[-–]\s*(?:c\.\s*)?\d{4}\s*\\?[)\]]')
+
+
+def credit_name(a):
+    """A writer as Story Hour credits them, without the life dates a tag carries (Matt's ask of 8 Dec 2026: the dial's
+    row gave "The Daisy By Hans Christian Andersen (Hans Christian Andersen (1805-1875))")."""
+    return re.sub(r'\s+', ' ', LIFE.sub('', a or '')).strip()
+
+
+def bare_title(t, a):
+    """A story's title without its writer, where it ends by naming the one it's credited to ("A Fable by Mark Twain",
+    "The Marching Morons Part 1 by Cyril M. Kornbluth": the dial gave the writer twice, the credit after the title);
+    the same writer by surname, as readings.py keys them. A title that ends by naming someone else ("The Terror by
+    Night", or a writer the credit doesn't give) keeps it."""
+    import readings  # noqa: E402  (a writer by surname, as the Christmas readings are keyed)
+    m = re.match(r'^(.*\S)\s+by\s+(.+?)\s*$', t, re.I)
+    if not m or not readings.author_key(a) or readings.author_key(credit_name(m.group(2)).rstrip('.,;: ')) != readings.author_key(a):
+        return t
+    return re.sub(r'[\s,;:\-–—]+$', '', m.group(1)) or t
+
+
 def story_units(stories):
-    """A collection's stories as Story Hour plays them: ([(file, seconds, title, writer)], why it stays out or None),
+    """A collection's stories as Story Hour plays them: ([(file, seconds, title, writer, the title as the collection gives
+    it)], why it stays out or None), title and writer as Story Hour credits them (bare_title, credit_name),
     each a story or a story read in parts, its parts in order, which plays as one program (src/engine.js). A story's
     parts are a run of the collection's files whose titles name parts 1, 2, ... of one story by one writer; a part
     without the rest stays out. A chapter on its own, with no other of its book in the collection, is read as a piece
     of its own ("Chapter 13 of Phantastes")."""
     titles = story_titles([x[2] for x in stories])
-    rows = [(x[0], x[1], t, unmangle(x[3] or '').strip()) for x, t in zip(stories, titles, strict=True)]
+    writers = [credit_name(unmangle(x[3] or '')) for x in stories]
+    rows = [(x[0], x[1], bare_title(t, a), a, t) for x, t, a in zip(stories, titles, writers, strict=True)]
     pts = [story_part(r[2]) for r in rows]
     out, i = [], 0
     while i < len(rows):
@@ -1539,12 +1564,14 @@ def storytime(screen):
             if out:
                 why[out] += len(rows)
                 continue
-            t, a = story_part(rows[0][2])[0] if len(rows) > 1 else rows[0][2], rows[0][3]
+            # Kept out, kept for Christmas and one of a story's readings by the title as the collection gives it (rows'
+            # last), so the tidied titles change no story's place on the air (Matt's ask of 8 Dec: the words only).
+            t, a = story_part(rows[0][4])[0] if len(rows) > 1 else rows[0][4], rows[0][3]
             if not t:
                 why['untitled'] += len(rows)
             elif not all(300 <= x[1] <= 3300 for x in rows):
                 why['under 5 or over 55 minutes'] += len(rows)
-            elif any(holiday_title(x[2]) for x in rows):
+            elif any(holiday_title(x[4]) for x in rows):
                 why['a holiday in its title'] += len(rows)
             elif (readings.title_key(t), readings.author_key(a)) in xmas:
                 why['in the Christmas programming'] += len(rows)
@@ -1581,7 +1608,7 @@ def storytime(screen):
     for u in units:
         if id(u) in keep:
             n, name = len(u[1]), story_name(u[1])
-            by[u[0]] += [f'{f}|{round(sec)}|{t}|{a}' + (f'|{k + 1}/{n}|{name}' if n > 1 else '') for k, (f, sec, t, a) in enumerate(u[1])]
+            by[u[0]] += [f'{f}|{round(sec)}|{t}|{a}' + (f'|{k + 1}/{n}|{name}' if n > 1 else '') for k, (f, sec, t, a, _) in enumerate(u[1])]
     # Each collection's genre, by its title (candidates.py's families), for the genre hours of the program blocks
     # (tools/blocks.py, from 4 Jan 2027): children's, ghost and horror, science fiction, mystery and detective; any other
     # collection is the general short stories, which play the rest of the day.
