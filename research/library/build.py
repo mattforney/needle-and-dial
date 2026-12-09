@@ -1593,14 +1593,16 @@ def storytime(screen):
             if out:
                 why[out] += len(rows)
                 continue
-            # Kept out, kept for Christmas and one of a story's readings by the title as the collection gives it (rows'
-            # last), so the tidied titles change no story's place on the air (Matt's ask of 8 Dec: the words only).
-            t, a = story_part(rows[0][4])[0] if len(rows) > 1 else rows[0][4], rows[0][5]
+            # Kept out, kept for Christmas, held for Matt to hear and one of a story's readings, by its title and writer as
+            # Story Hour credits them (bare_title; credit_name; the writer LibriVox gives one its file calls Various): Matt's
+            # call of 8 Dec, from the week of 14 Dec, so two readings of a story are known as one whether or not a title
+            # named its writer ("A Fable by Mark Twain", "A Fable"), and one by "Various" is known by its writer.
+            t, a = story_part(rows[0][2])[0] if len(rows) > 1 else rows[0][2], rows[0][3]
             if not t:
                 why['untitled'] += len(rows)
             elif not all(300 <= x[1] <= 3300 for x in rows):
                 why['under 5 or over 55 minutes'] += len(rows)
-            elif any(holiday_title(x[4]) for x in rows):
+            elif any(holiday_title(x[2]) for x in rows):
                 why['a holiday in its title'] += len(rows)
             elif (readings.title_key(t), readings.author_key(a)) in xmas:
                 why['in the Christmas programming'] += len(rows)
