@@ -1,0 +1,1624 @@
+{
+ "stations": [
+  {
+   "key": "n840",
+   "band": "AM",
+   "f": "840",
+   "call": "WEMP",
+   "name": "840: WEMP and KOTW",
+   "fmt": "News/Talk 840 WEMP at night, Hometown Radio 840 KOTW by day",
+   "say": "WEMP New York. News Talk eight-forty.",
+   "city": "New York"
+  }
+ ],
+ "lines": [
+  {
+   "id": "n840:wemp-legal-1",
+   "station": "n840",
+   "kind": "WEMP legal ID",
+   "text": "W E M P New York. News Talk eight-forty."
+  },
+  {
+   "id": "n840:wemp-legal-2",
+   "station": "n840",
+   "kind": "WEMP legal ID",
+   "text": "News Talk eight-forty. W E M P New York."
+  },
+  {
+   "id": "n840:wemp-legal-3",
+   "station": "n840",
+   "kind": "WEMP legal ID",
+   "text": "This is W E M P New York, News Talk eight-forty. Fifty thousand watts of news and talk."
+  },
+  {
+   "id": "n840:wemp-sweeper-1",
+   "station": "n840",
+   "kind": "WEMP sweeper",
+   "text": "News Talk eight-forty, W E M P."
+  },
+  {
+   "id": "n840:wemp-sweeper-2",
+   "station": "n840",
+   "kind": "WEMP sweeper",
+   "text": "New York's news and talk, heard coast to coast after dark. News Talk eight-forty, W E M P."
+  },
+  {
+   "id": "n840:wemp-sweeper-3",
+   "station": "n840",
+   "kind": "WEMP sweeper",
+   "text": "Fifty thousand watts from the heart of New York. News Talk eight-forty, W E M P."
+  },
+  {
+   "id": "n840:wemp-sweeper-4",
+   "station": "n840",
+   "kind": "WEMP sweeper",
+   "text": "News at the top and bottom of every hour. News Talk eight-forty, W E M P."
+  },
+  {
+   "id": "n840:wemp-sweeper-5",
+   "station": "n840",
+   "kind": "WEMP sweeper",
+   "text": "Up late? So are we. News Talk eight-forty, W E M P."
+  },
+  {
+   "id": "n840:kotw-legal-1",
+   "station": "n840",
+   "kind": "KOTW legal ID",
+   "text": "K O T W Ottumwa. Hometown Radio, eight-forty.",
+   "say": "K O T W [Ottumwa](/ətˈʌmwə/). Hometown Radio, eight-forty."
+  },
+  {
+   "id": "n840:kotw-legal-2",
+   "station": "n840",
+   "kind": "KOTW legal ID",
+   "text": "Hometown Radio, eight-forty. K O T W Ottumwa.",
+   "say": "Hometown Radio, eight-forty. K O T W [Ottumwa](/ətˈʌmwə/)."
+  },
+  {
+   "id": "n840:kotw-legal-3",
+   "station": "n840",
+   "kind": "KOTW legal ID",
+   "text": "This is K O T W Ottumwa, Hometown Radio, eight-forty, serving Wapello County and the Des Moines River valley.",
+   "say": "This is K O T W [Ottumwa](/ətˈʌmwə/), Hometown Radio, eight-forty, serving [Wapello](/wəpˈɛlO/) County and the [Des Moines](/dəmˈYn/) River valley."
+  },
+  {
+   "id": "n840:kotw-sweeper-1",
+   "station": "n840",
+   "kind": "KOTW sweeper",
+   "text": "Hometown Radio, eight-forty, K O T W."
+  },
+  {
+   "id": "n840:kotw-sweeper-2",
+   "station": "n840",
+   "kind": "KOTW sweeper",
+   "text": "News, weather, sports and music for southeast Iowa. Hometown Radio, eight-forty, K O T W."
+  },
+  {
+   "id": "n840:kotw-sweeper-3",
+   "station": "n840",
+   "kind": "KOTW sweeper",
+   "text": "Sunup to sundown. Hometown Radio, eight-forty, K O T W."
+  },
+  {
+   "id": "n840:kotw-sweeper-4",
+   "station": "n840",
+   "kind": "KOTW sweeper",
+   "text": "Your neighbors are listening. Hometown Radio, eight-forty, K O T W."
+  },
+  {
+   "id": "n840:kotw-sweeper-5",
+   "station": "n840",
+   "kind": "KOTW sweeper",
+   "text": "From the banks of the Des Moines River: Hometown Radio, eight-forty, K O T W.",
+   "say": "From the banks of the [Des Moines](/dəmˈYn/) River: Hometown Radio, eight-forty, K O T W."
+  },
+  {
+   "id": "n840:kotw-signon-1",
+   "station": "n840",
+   "kind": "KOTW sign-on",
+   "text": "Good morning. K O T W, Ottumwa, Iowa, now begins its broadcast day. K O T W is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. And now, our national anthem.",
+   "say": "Good morning. K O T W, [Ottumwa](/ətˈʌmwə/), Iowa, now begins its broadcast day. K O T W is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. And now, our national anthem."
+  },
+  {
+   "id": "n840:kotw-signoff-1",
+   "station": "n840",
+   "kind": "KOTW sign-off",
+   "text": "The sun is setting over Ottumwa, and K O T W now concludes its broadcast day. K O T W is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. Join us again tomorrow at sunrise. Good night.",
+   "say": "The sun is setting over [Ottumwa](/ətˈʌmwə/), and K O T W now concludes its broadcast day. K O T W is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. Join us again tomorrow at sunrise. Good night."
+  },
+  {
+   "id": "n840:nnd-sounder-1",
+   "station": "n840",
+   "kind": "NND News Radio sounder",
+   "text": "N N D News Radio."
+  },
+  {
+   "id": "n840:nnd-sounder-2",
+   "station": "n840",
+   "kind": "NND News Radio sounder",
+   "text": "N N D News."
+  },
+  {
+   "id": "n840:nnd-news-1",
+   "station": "n840",
+   "kind": "NND News Radio sample",
+   "text": "President Clinton was in Gaza today, the first American president to set foot on Palestinian-run territory. He watched members of the Palestine National Council raise their hands to revoke the clauses of their charter that call for Israel's destruction."
+  },
+  {
+   "id": "n840:wempnews-sounder-1",
+   "station": "n840",
+   "kind": "WEMP News sounder",
+   "text": "W E M P News."
+  },
+  {
+   "id": "n840:wempnews-news-1",
+   "station": "n840",
+   "kind": "WEMP News sample",
+   "text": "Attorney General Dennis Vacco conceded today, six weeks after the election, ending one of the closest statewide races in New York history. Vacco called Democrat Eliot Spitzer to congratulate him."
+  },
+  {
+   "id": "n840:wempnews-weather-1",
+   "station": "n840",
+   "kind": "WEMP weather sample",
+   "text": "The W E M P forecast: tonight, dry and chilly in the city, with a low of thirty-four. Tomorrow, milder, with a high of fifty."
+  },
+  {
+   "id": "n840:kotwnews-sounder-1",
+   "station": "n840",
+   "kind": "KOTW News sounder",
+   "text": "K O T W News."
+  },
+  {
+   "id": "n840:kotwnews-news-1",
+   "station": "n840",
+   "kind": "KOTW News sample",
+   "text": "Iowa hog producers are getting the lowest prices in more than thirty years. Cash hogs are bringing less than fifteen dollars a hundredweight this month, less than half of what it costs to raise one."
+  },
+  {
+   "id": "n840:kotwnews-weather-1",
+   "station": "n840",
+   "kind": "KOTW weather sample",
+   "text": "The K O T W forecast for Wapello County: today, dry and mild for December, with a high of fifty-one. Tonight, a low near thirty-three. Tomorrow, colder, with a chance of light rain or snow.",
+   "say": "The K O T W forecast for [Wapello](/wəpˈɛlO/) County: today, dry and mild for December, with a high of fifty-one. Tonight, a low near thirty-three. Tomorrow, colder, with a chance of light rain or snow."
+  }
+ ],
+ "voices": [
+  {
+   "id": "af_alloy",
+   "accent": "American",
+   "gender": "female",
+   "grade": "C",
+   "traits": "🚺",
+   "file": "af_alloy.mp3",
+   "segments": [
+    [
+     0.3,
+     3.53
+    ],
+    [
+     4.13,
+     7.35
+    ],
+    [
+     7.95,
+     13.59
+    ],
+    [
+     14.19,
+     16.835
+    ],
+    [
+     17.435,
+     23.25
+    ],
+    [
+     23.85,
+     28.885
+    ],
+    [
+     29.485,
+     34.365
+    ],
+    [
+     34.965,
+     38.585
+    ],
+    [
+     39.185,
+     42.985
+    ],
+    [
+     43.585,
+     47.305
+    ],
+    [
+     47.905,
+     54.495
+    ],
+    [
+     55.095,
+     58.035
+    ],
+    [
+     58.635,
+     64.465
+    ],
+    [
+     65.065,
+     69.285
+    ],
+    [
+     69.885,
+     74.265
+    ],
+    [
+     74.865,
+     79.505
+    ],
+    [
+     80.105,
+     94.71
+    ],
+    [
+     95.31,
+     111.035
+    ],
+    [
+     111.635,
+     113.595
+    ],
+    [
+     114.195,
+     115.645
+    ],
+    [
+     116.245,
+     130.1
+    ],
+    [
+     130.7,
+     132.68
+    ],
+    [
+     133.28,
+     144.44
+    ],
+    [
+     145.04,
+     152.13
+    ],
+    [
+     152.73,
+     154.685
+    ],
+    [
+     155.285,
+     165.53
+    ],
+    [
+     166.13,
+     176.76
+    ]
+   ],
+   "length": 177.36
+  },
+  {
+   "id": "af_jessica",
+   "accent": "American",
+   "gender": "female",
+   "grade": "D",
+   "traits": "🚺",
+   "file": "af_jessica.mp3",
+   "segments": [
+    [
+     0.3,
+     2.98
+    ],
+    [
+     3.58,
+     6.23
+    ],
+    [
+     6.83,
+     11.89
+    ],
+    [
+     12.49,
+     14.705
+    ],
+    [
+     15.305,
+     20.6
+    ],
+    [
+     21.2,
+     25.78
+    ],
+    [
+     26.38,
+     30.665
+    ],
+    [
+     31.265,
+     34.235
+    ],
+    [
+     34.835,
+     37.68
+    ],
+    [
+     38.28,
+     41.14
+    ],
+    [
+     41.74,
+     47.585
+    ],
+    [
+     48.185,
+     50.74
+    ],
+    [
+     51.34,
+     56.54
+    ],
+    [
+     57.14,
+     60.55
+    ],
+    [
+     61.15,
+     64.765
+    ],
+    [
+     65.365,
+     69.475
+    ],
+    [
+     70.075,
+     83.805
+    ],
+    [
+     84.405,
+     99.405
+    ],
+    [
+     100.005,
+     101.54
+    ],
+    [
+     102.14,
+     103.375
+    ],
+    [
+     103.975,
+     117.6
+    ],
+    [
+     118.2,
+     119.74
+    ],
+    [
+     120.34,
+     131.095
+    ],
+    [
+     131.695,
+     138.405
+    ],
+    [
+     139.005,
+     140.63
+    ],
+    [
+     141.23,
+     151.07
+    ],
+    [
+     151.67,
+     162.125
+    ]
+   ],
+   "length": 162.72
+  },
+  {
+   "id": "af_kore",
+   "accent": "American",
+   "gender": "female",
+   "grade": "C+",
+   "traits": "🚺",
+   "file": "af_kore.mp3",
+   "segments": [
+    [
+     0.3,
+     3.155
+    ],
+    [
+     3.755,
+     6.655
+    ],
+    [
+     7.255,
+     13.325
+    ],
+    [
+     13.925,
+     16.125
+    ],
+    [
+     16.725,
+     22.95
+    ],
+    [
+     23.55,
+     28.795
+    ],
+    [
+     29.395,
+     34.45
+    ],
+    [
+     35.05,
+     38.42
+    ],
+    [
+     39.02,
+     42.425
+    ],
+    [
+     43.025,
+     46.44
+    ],
+    [
+     47.04,
+     54.33
+    ],
+    [
+     54.93,
+     57.45
+    ],
+    [
+     58.05,
+     64.295
+    ],
+    [
+     64.895,
+     68.82
+    ],
+    [
+     69.42,
+     73.71
+    ],
+    [
+     74.31,
+     79.06
+    ],
+    [
+     79.66,
+     96.0
+    ],
+    [
+     96.6,
+     114.155
+    ],
+    [
+     114.755,
+     115.94
+    ],
+    [
+     116.54,
+     117.485
+    ],
+    [
+     118.085,
+     133.155
+    ],
+    [
+     133.755,
+     135.12
+    ],
+    [
+     135.72,
+     147.94
+    ],
+    [
+     148.54,
+     156.67
+    ],
+    [
+     157.27,
+     158.59
+    ],
+    [
+     159.19,
+     170.745
+    ],
+    [
+     171.345,
+     184.105
+    ]
+   ],
+   "length": 184.7
+  },
+  {
+   "id": "af_nova",
+   "accent": "American",
+   "gender": "female",
+   "grade": "C",
+   "traits": "🚺",
+   "file": "af_nova.mp3",
+   "segments": [
+    [
+     0.3,
+     3.19
+    ],
+    [
+     3.79,
+     6.745
+    ],
+    [
+     7.345,
+     12.795
+    ],
+    [
+     13.395,
+     15.85
+    ],
+    [
+     16.45,
+     22.035
+    ],
+    [
+     22.635,
+     27.445
+    ],
+    [
+     28.045,
+     32.71
+    ],
+    [
+     33.31,
+     36.74
+    ],
+    [
+     37.34,
+     40.905
+    ],
+    [
+     41.505,
+     44.98
+    ],
+    [
+     45.58,
+     51.915
+    ],
+    [
+     52.515,
+     55.29
+    ],
+    [
+     55.89,
+     61.49
+    ],
+    [
+     62.09,
+     66.035
+    ],
+    [
+     66.635,
+     70.8
+    ],
+    [
+     71.4,
+     75.83
+    ],
+    [
+     76.43,
+     90.99
+    ],
+    [
+     91.59,
+     107.09
+    ],
+    [
+     107.69,
+     109.51
+    ],
+    [
+     110.11,
+     111.47
+    ],
+    [
+     112.07,
+     126.05
+    ],
+    [
+     126.65,
+     128.465
+    ],
+    [
+     129.065,
+     140.25
+    ],
+    [
+     140.85,
+     147.825
+    ],
+    [
+     148.425,
+     150.315
+    ],
+    [
+     150.915,
+     160.885
+    ],
+    [
+     161.485,
+     172.175
+    ]
+   ],
+   "length": 172.78
+  },
+  {
+   "id": "af_river",
+   "accent": "American",
+   "gender": "female",
+   "grade": "D",
+   "traits": "🚺",
+   "file": "af_river.mp3",
+   "segments": [
+    [
+     0.3,
+     3.06
+    ],
+    [
+     3.66,
+     6.42
+    ],
+    [
+     7.02,
+     12.285
+    ],
+    [
+     12.885,
+     15.205
+    ],
+    [
+     15.805,
+     21.19
+    ],
+    [
+     21.79,
+     26.475
+    ],
+    [
+     27.075,
+     31.565
+    ],
+    [
+     32.165,
+     35.535
+    ],
+    [
+     36.135,
+     39.615
+    ],
+    [
+     40.215,
+     43.37
+    ],
+    [
+     43.97,
+     50.005
+    ],
+    [
+     50.605,
+     53.31
+    ],
+    [
+     53.91,
+     59.33
+    ],
+    [
+     59.93,
+     63.79
+    ],
+    [
+     64.39,
+     68.3
+    ],
+    [
+     68.9,
+     73.315
+    ],
+    [
+     73.915,
+     87.74
+    ],
+    [
+     88.34,
+     103.45
+    ],
+    [
+     104.05,
+     105.74
+    ],
+    [
+     106.34,
+     107.595
+    ],
+    [
+     108.195,
+     121.375
+    ],
+    [
+     121.975,
+     123.665
+    ],
+    [
+     124.265,
+     134.89
+    ],
+    [
+     135.49,
+     142.335
+    ],
+    [
+     142.935,
+     144.705
+    ],
+    [
+     145.305,
+     155.01
+    ],
+    [
+     155.61,
+     165.91
+    ]
+   ],
+   "length": 166.51
+  },
+  {
+   "id": "af_sarah",
+   "accent": "American",
+   "gender": "female",
+   "grade": "C+",
+   "traits": "🚺",
+   "file": "af_sarah.mp3",
+   "segments": [
+    [
+     0.3,
+     3.28
+    ],
+    [
+     3.88,
+     6.77
+    ],
+    [
+     7.37,
+     13.12
+    ],
+    [
+     13.72,
+     15.965
+    ],
+    [
+     16.565,
+     22.51
+    ],
+    [
+     23.11,
+     28.255
+    ],
+    [
+     28.855,
+     33.85
+    ],
+    [
+     34.45,
+     38.06
+    ],
+    [
+     38.66,
+     42.1
+    ],
+    [
+     42.7,
+     46.025
+    ],
+    [
+     46.625,
+     53.51
+    ],
+    [
+     54.11,
+     56.69
+    ],
+    [
+     57.29,
+     63.29
+    ],
+    [
+     63.89,
+     68.0
+    ],
+    [
+     68.6,
+     72.865
+    ],
+    [
+     73.465,
+     78.245
+    ],
+    [
+     78.845,
+     95.21
+    ],
+    [
+     95.81,
+     113.79
+    ],
+    [
+     114.39,
+     115.645
+    ],
+    [
+     116.245,
+     117.235
+    ],
+    [
+     117.835,
+     132.92
+    ],
+    [
+     133.52,
+     134.965
+    ],
+    [
+     135.565,
+     147.835
+    ],
+    [
+     148.435,
+     156.13
+    ],
+    [
+     156.73,
+     158.025
+    ],
+    [
+     158.625,
+     169.69
+    ],
+    [
+     170.29,
+     182.355
+    ]
+   ],
+   "length": 182.95
+  },
+  {
+   "id": "af_sky",
+   "accent": "American",
+   "gender": "female",
+   "grade": "C-",
+   "traits": "🚺",
+   "file": "af_sky.mp3",
+   "segments": [
+    [
+     0.3,
+     3.21
+    ],
+    [
+     3.81,
+     6.83
+    ],
+    [
+     7.43,
+     13.035
+    ],
+    [
+     13.635,
+     16.115
+    ],
+    [
+     16.715,
+     22.545
+    ],
+    [
+     23.145,
+     28.22
+    ],
+    [
+     28.82,
+     33.685
+    ],
+    [
+     34.285,
+     37.925
+    ],
+    [
+     38.525,
+     42.045
+    ],
+    [
+     42.645,
+     46.135
+    ],
+    [
+     46.735,
+     53.3
+    ],
+    [
+     53.9,
+     56.725
+    ],
+    [
+     57.325,
+     63.2
+    ],
+    [
+     63.8,
+     67.885
+    ],
+    [
+     68.485,
+     72.685
+    ],
+    [
+     73.285,
+     78.005
+    ],
+    [
+     78.605,
+     94.055
+    ],
+    [
+     94.655,
+     111.545
+    ],
+    [
+     112.145,
+     113.79
+    ],
+    [
+     114.39,
+     115.65
+    ],
+    [
+     116.25,
+     130.955
+    ],
+    [
+     131.555,
+     133.335
+    ],
+    [
+     133.935,
+     145.77
+    ],
+    [
+     146.37,
+     153.83
+    ],
+    [
+     154.43,
+     156.17
+    ],
+    [
+     156.77,
+     167.59
+    ],
+    [
+     168.19,
+     179.565
+    ]
+   ],
+   "length": 180.16
+  },
+  {
+   "id": "am_echo",
+   "accent": "American",
+   "gender": "male",
+   "grade": "D",
+   "traits": "🚹",
+   "file": "am_echo.mp3",
+   "segments": [
+    [
+     0.3,
+     3.505
+    ],
+    [
+     4.105,
+     7.24
+    ],
+    [
+     7.84,
+     13.5
+    ],
+    [
+     14.1,
+     16.76
+    ],
+    [
+     17.36,
+     23.165
+    ],
+    [
+     23.765,
+     28.775
+    ],
+    [
+     29.375,
+     34.305
+    ],
+    [
+     34.905,
+     38.605
+    ],
+    [
+     39.205,
+     42.95
+    ],
+    [
+     43.55,
+     47.31
+    ],
+    [
+     47.91,
+     54.695
+    ],
+    [
+     55.295,
+     58.415
+    ],
+    [
+     59.015,
+     64.945
+    ],
+    [
+     65.545,
+     69.83
+    ],
+    [
+     70.43,
+     74.91
+    ],
+    [
+     75.51,
+     80.37
+    ],
+    [
+     80.97,
+     95.84
+    ],
+    [
+     96.44,
+     112.455
+    ],
+    [
+     113.055,
+     114.97
+    ],
+    [
+     115.57,
+     117.085
+    ],
+    [
+     117.685,
+     131.855
+    ],
+    [
+     132.455,
+     134.435
+    ],
+    [
+     135.035,
+     146.125
+    ],
+    [
+     146.725,
+     153.925
+    ],
+    [
+     154.525,
+     156.48
+    ],
+    [
+     157.08,
+     167.22
+    ],
+    [
+     167.82,
+     178.71
+    ]
+   ],
+   "length": 179.31
+  },
+  {
+   "id": "am_fenrir",
+   "accent": "American",
+   "gender": "male",
+   "grade": "C+",
+   "traits": "🚹",
+   "file": "am_fenrir.mp3",
+   "segments": [
+    [
+     0.3,
+     3.155
+    ],
+    [
+     3.755,
+     6.625
+    ],
+    [
+     7.225,
+     13.385
+    ],
+    [
+     13.985,
+     16.145
+    ],
+    [
+     16.745,
+     22.94
+    ],
+    [
+     23.54,
+     28.745
+    ],
+    [
+     29.345,
+     34.405
+    ],
+    [
+     35.005,
+     38.46
+    ],
+    [
+     39.06,
+     42.485
+    ],
+    [
+     43.085,
+     46.47
+    ],
+    [
+     47.07,
+     54.51
+    ],
+    [
+     55.11,
+     57.605
+    ],
+    [
+     58.205,
+     64.55
+    ],
+    [
+     65.15,
+     69.065
+    ],
+    [
+     69.665,
+     74.035
+    ],
+    [
+     74.635,
+     79.565
+    ],
+    [
+     80.165,
+     96.595
+    ],
+    [
+     97.195,
+     114.915
+    ],
+    [
+     115.515,
+     116.685
+    ],
+    [
+     117.285,
+     118.22
+    ],
+    [
+     118.82,
+     133.76
+    ],
+    [
+     134.36,
+     135.675
+    ],
+    [
+     136.275,
+     148.41
+    ],
+    [
+     149.01,
+     157.195
+    ],
+    [
+     157.795,
+     159.07
+    ],
+    [
+     159.67,
+     171.26
+    ],
+    [
+     171.86,
+     184.705
+    ]
+   ],
+   "length": 185.3
+  },
+  {
+   "id": "am_liam",
+   "accent": "American",
+   "gender": "male",
+   "grade": "D",
+   "traits": "🚹",
+   "file": "am_liam.mp3",
+   "segments": [
+    [
+     0.3,
+     3.195
+    ],
+    [
+     3.795,
+     6.54
+    ],
+    [
+     7.14,
+     12.52
+    ],
+    [
+     13.12,
+     15.36
+    ],
+    [
+     15.96,
+     21.315
+    ],
+    [
+     21.915,
+     26.575
+    ],
+    [
+     27.175,
+     31.695
+    ],
+    [
+     32.295,
+     35.455
+    ],
+    [
+     36.055,
+     39.445
+    ],
+    [
+     40.045,
+     43.315
+    ],
+    [
+     43.915,
+     50.165
+    ],
+    [
+     50.765,
+     53.43
+    ],
+    [
+     54.03,
+     59.565
+    ],
+    [
+     60.165,
+     63.89
+    ],
+    [
+     64.49,
+     68.48
+    ],
+    [
+     69.08,
+     73.545
+    ],
+    [
+     74.145,
+     88.355
+    ],
+    [
+     88.955,
+     104.725
+    ],
+    [
+     105.325,
+     106.89
+    ],
+    [
+     107.49,
+     108.79
+    ],
+    [
+     109.39,
+     123.09
+    ],
+    [
+     123.69,
+     125.425
+    ],
+    [
+     126.025,
+     136.985
+    ],
+    [
+     137.585,
+     144.67
+    ],
+    [
+     145.27,
+     146.98
+    ],
+    [
+     147.58,
+     157.625
+    ],
+    [
+     158.225,
+     168.995
+    ]
+   ],
+   "length": 169.6
+  },
+  {
+   "id": "am_onyx",
+   "accent": "American",
+   "gender": "male",
+   "grade": "D",
+   "traits": "🚹",
+   "file": "am_onyx.mp3",
+   "segments": [
+    [
+     0.3,
+     3.115
+    ],
+    [
+     3.715,
+     6.595
+    ],
+    [
+     7.195,
+     12.445
+    ],
+    [
+     13.045,
+     15.495
+    ],
+    [
+     16.095,
+     21.645
+    ],
+    [
+     22.245,
+     26.97
+    ],
+    [
+     27.57,
+     32.225
+    ],
+    [
+     32.825,
+     36.18
+    ],
+    [
+     36.78,
+     40.255
+    ],
+    [
+     40.855,
+     44.345
+    ],
+    [
+     44.945,
+     51.47
+    ],
+    [
+     52.07,
+     54.965
+    ],
+    [
+     55.565,
+     61.235
+    ],
+    [
+     61.835,
+     65.805
+    ],
+    [
+     66.405,
+     70.44
+    ],
+    [
+     71.04,
+     75.5
+    ],
+    [
+     76.1,
+     90.655
+    ],
+    [
+     91.255,
+     106.955
+    ],
+    [
+     107.555,
+     109.34
+    ],
+    [
+     109.94,
+     111.23
+    ],
+    [
+     111.83,
+     125.94
+    ],
+    [
+     126.54,
+     128.365
+    ],
+    [
+     128.965,
+     140.19
+    ],
+    [
+     140.79,
+     147.795
+    ],
+    [
+     148.395,
+     150.485
+    ],
+    [
+     151.085,
+     161.1
+    ],
+    [
+     161.7,
+     172.445
+    ]
+   ],
+   "length": 173.04
+  },
+  {
+   "id": "am_puck",
+   "accent": "American",
+   "gender": "male",
+   "grade": "C+",
+   "traits": "🚹",
+   "file": "am_puck.mp3",
+   "segments": [
+    [
+     0.3,
+     2.98
+    ],
+    [
+     3.58,
+     6.28
+    ],
+    [
+     6.88,
+     12.875
+    ],
+    [
+     13.475,
+     15.475
+    ],
+    [
+     16.075,
+     21.935
+    ],
+    [
+     22.535,
+     27.615
+    ],
+    [
+     28.215,
+     33.0
+    ],
+    [
+     33.6,
+     36.755
+    ],
+    [
+     37.355,
+     40.54
+    ],
+    [
+     41.14,
+     44.175
+    ],
+    [
+     44.775,
+     51.805
+    ],
+    [
+     52.405,
+     54.765
+    ],
+    [
+     55.365,
+     61.785
+    ],
+    [
+     62.385,
+     66.09
+    ],
+    [
+     66.69,
+     70.935
+    ],
+    [
+     71.535,
+     76.34
+    ],
+    [
+     76.94,
+     92.82
+    ],
+    [
+     93.42,
+     110.425
+    ],
+    [
+     111.025,
+     112.145
+    ],
+    [
+     112.745,
+     113.625
+    ],
+    [
+     114.225,
+     128.645
+    ],
+    [
+     129.245,
+     130.55
+    ],
+    [
+     131.15,
+     143.075
+    ],
+    [
+     143.675,
+     151.48
+    ],
+    [
+     152.08,
+     153.305
+    ],
+    [
+     153.905,
+     164.745
+    ],
+    [
+     165.345,
+     178.11
+    ]
+   ],
+   "length": 178.71
+  }
+ ],
+ "gap": 0.6,
+ "speed": 1.0,
+ "quindar": false,
+ "levelled": true,
+ "made": {
+  "model": "hexgrad/Kokoro-82M",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "kokoro": "0.9.4"
+ }
+}

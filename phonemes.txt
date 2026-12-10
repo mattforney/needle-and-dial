@@ -1,0 +1,432 @@
+## n840:wemp-legal-1
+af_kore	dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi.
+af_alloy	dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi.
+am_puck	dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi.
+## n840:wemp-legal-2
+af_kore	nˈuz tˈɔk ˌAtfˈɔɹTi. dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk.
+af_alloy	nˈuz tˈɔk ˌAtfˈɔɹTi. dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk.
+am_puck	nˈuz tˈɔk ˌAtfˈɔɹTi. dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk.
+## n840:wemp-legal-3
+af_kore	ðˌɪs ɪz dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk, nˈuz tˈɔk ˌAtfˈɔɹTi. fˈɪfti θˈWzᵊnd wˈɑts ʌv nˈuz ænd tˈɔk.
+af_alloy	ðˌɪs ɪz dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk, nˈuz tˈɔk ˌAtfˈɔɹTi. fˈɪfti θˈWzᵊnd wˈɑts ʌv nˈuz ænd tˈɔk.
+am_puck	ðˌɪs ɪz dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk, nˈuz tˈɔk ˌAtfˈɔɹTi. fˈɪfti θˈWzᵊnd wˈɑts ʌv nˈuz ænd tˈɔk.
+## n840:wemp-sweeper-1
+af_kore	nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_alloy	nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_puck	nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-2
+af_kore	nˈu jˈɔɹks nˈuz ænd tˈɔk, hˈɜɹd kˈOst tə kˈOst ˈæftəɹ dˈɑɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_alloy	nˈu jˈɔɹks nˈuz ænd tˈɔk, hˈɜɹd kˈOst tə kˈOst ˈæftəɹ dˈɑɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_puck	nˈu jˈɔɹks nˈuz ænd tˈɔk, hˈɜɹd kˈOst tə kˈOst ˈæftəɹ dˈɑɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-3
+af_kore	fˈɪfti θˈWzᵊnd wˈɑts fɹʌm ðə hˈɑɹt ʌv nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_alloy	fˈɪfti θˈWzᵊnd wˈɑts fɹʌm ðə hˈɑɹt ʌv nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_puck	fˈɪfti θˈWzᵊnd wˈɑts fɹʌm ðə hˈɑɹt ʌv nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-4
+af_kore	nˈuz æt ðə tˈɑp ænd bˈɑTəm ʌv ˈɛvəɹi ˈWəɹ. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_alloy	nˈuz æt ðə tˈɑp ænd bˈɑTəm ʌv ˈɛvəɹi ˈWəɹ. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_puck	nˈuz æt ðə tˈɑp ænd bˈɑTəm ʌv ˈɛvəɹi ˈWəɹ. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-5
+af_kore	ˌʌp lˈAt? sˌO ɑɹ wi. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_alloy	ˌʌp lˈAt? sˌO ɑɹ wi. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_puck	ˌʌp lˈAt? sˌO ɑɹ wi. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:kotw-legal-1
+af_kore	kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi.
+af_alloy	kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi.
+am_puck	kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi.
+## n840:kotw-legal-2
+af_kore	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi. kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə.
+af_alloy	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi. kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə.
+am_puck	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi. kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə.
+## n840:kotw-legal-3
+af_kore	ðˌɪs ɪz kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə, hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, sˈɜɹvɪŋ wəpˈɛlO kˈWnti ænd ðə dəmˈYn ɹˈɪvəɹ vˈæli.
+af_alloy	ðˌɪs ɪz kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə, hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, sˈɜɹvɪŋ wəpˈɛlO kˈWnti ænd ðə dəmˈYn ɹˈɪvəɹ vˈæli.
+am_puck	ðˌɪs ɪz kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə, hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, sˈɜɹvɪŋ wəpˈɛlO kˈWnti ænd ðə dəmˈYn ɹˈɪvəɹ vˈæli.
+## n840:kotw-sweeper-1
+af_kore	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_alloy	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_puck	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-2
+af_kore	nˈuz, wˈɛðəɹ, spˈɔɹts ænd mjˈuzɪk fɔɹ sˌWθˈist ˈIəwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_alloy	nˈuz, wˈɛðəɹ, spˈɔɹts ænd mjˈuzɪk fɔɹ sˌWθˈist ˈIəwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_puck	nˈuz, wˈɛðəɹ, spˈɔɹts ænd mjˈuzɪk fɔɹ sˌWθˈist ˈIəwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-3
+af_kore	sˈʌnˌʌp tə sˈʌndˌWn. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_alloy	sˈʌnˌʌp tə sˈʌndˌWn. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_puck	sˈʌnˌʌp tə sˈʌndˌWn. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-4
+af_kore	jˌʊɹ nˈAbəɹz ɑɹ lˈɪsənɪŋ. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_alloy	jˌʊɹ nˈAbəɹz ɑɹ lˈɪsənɪŋ. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_puck	jˌʊɹ nˈAbəɹz ɑɹ lˈɪsənɪŋ. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-5
+af_kore	fɹˌʌm ðə bˈæŋks ʌv ðə dəmˈYn ɹˈɪvəɹ: hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_alloy	fɹˌʌm ðə bˈæŋks ʌv ðə dəmˈYn ɹˈɪvəɹ: hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_puck	fɹˌʌm ðə bˈæŋks ʌv ðə dəmˈYn ɹˈɪvəɹ: hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-signon-1
+af_kore	ɡˈʊd mˈɔɹnɪŋ. kˈA ˈO tˈi dˈʌbᵊlju, ətˈʌmwə, ˈIəwə, nˈW bəɡˈɪnz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ˌænd nˈW, ˌWəɹ nˈæʃənᵊl ˈænθəm.
+af_alloy	ɡˈʊd mˈɔɹnɪŋ. kˈA ˈO tˈi dˈʌbᵊlju, ətˈʌmwə, ˈIəwə, nˈW bəɡˈɪnz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ˌænd nˈW, ˌWəɹ nˈæʃənᵊl ˈænθəm.
+am_puck	ɡˈʊd mˈɔɹnɪŋ. kˈA ˈO tˈi dˈʌbᵊlju, ətˈʌmwə, ˈIəwə, nˈW bəɡˈɪnz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ˌænd nˈW, ˌWəɹ nˈæʃənᵊl ˈænθəm.
+## n840:kotw-signoff-1
+af_kore	ðə sˈʌn ɪz sˈɛTɪŋ ˈOvəɹ ətˈʌmwə, ænd kˈA ˈO tˈi dˈʌbᵊlju nˈW kənklˈudz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ʤˈYn ˌʌs əɡˈɛn təmˈɑɹO æt sˈʌnɹˌIz. ɡˈʊd nˈIt.
+af_alloy	ðə sˈʌn ɪz sˈɛTɪŋ ˈOvəɹ ətˈʌmwə, ænd kˈA ˈO tˈi dˈʌbᵊlju nˈW kənklˈudz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ʤˈYn ˌʌs əɡˈɛn təmˈɑɹO æt sˈʌnɹˌIz. ɡˈʊd nˈIt.
+am_puck	ðə sˈʌn ɪz sˈɛTɪŋ ˈOvəɹ ətˈʌmwə, ænd kˈA ˈO tˈi dˈʌbᵊlju nˈW kənklˈudz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ʤˈYn ˌʌs əɡˈɛn təmˈɑɹO æt sˈʌnɹˌIz. ɡˈʊd nˈIt.
+## n840:nnd-sounder-1
+af_kore	ˈɛn ˈɛn dˈi nˈuz ɹˈAdiO.
+af_alloy	ˈɛn ˈɛn dˈi nˈuz ɹˈAdiO.
+am_puck	ˈɛn ˈɛn dˈi nˈuz ɹˈAdiO.
+## n840:nnd-sounder-2
+af_kore	ˈɛn ˈɛn dˈi nˈuz.
+af_alloy	ˈɛn ˈɛn dˈi nˈuz.
+am_puck	ˈɛn ˈɛn dˈi nˈuz.
+## n840:nnd-news-1
+af_kore	pɹˈɛzədˌɛnt klˈɪntᵊn wʌz ɪn ɡˈɑzə tədˈA, ðə fˈɜɹst əmˈɛɹəkᵊn pɹˈɛzədˌɛnt tə sˈɛt fˈʊt ˌɔn pˌæləstˈɪniənɹˌʌn tˈɛɹətˌɔɹi. hˌi wˈɑʧt mˈɛmbəɹz ʌv ðə pˈæləstˌIn nˈæʃənᵊl kˈWnsᵊl ɹˈAz ðɛɹ hˈændz tə ɹəvˈOk ðə klˈɔzᵻz ʌv ðɛɹ ʧˈɑɹTəɹ ðæt kˈɔl fɔɹ ˈɪzɹiəlz dəstɹˈʌkʃən.
+af_alloy	pɹˈɛzədˌɛnt klˈɪntᵊn wʌz ɪn ɡˈɑzə tədˈA, ðə fˈɜɹst əmˈɛɹəkᵊn pɹˈɛzədˌɛnt tə sˈɛt fˈʊt ˌɔn pˌæləstˈɪniənɹˌʌn tˈɛɹətˌɔɹi. hˌi wˈɑʧt mˈɛmbəɹz ʌv ðə pˈæləstˌIn nˈæʃənᵊl kˈWnsᵊl ɹˈAz ðɛɹ hˈændz tə ɹəvˈOk ðə klˈɔzᵻz ʌv ðɛɹ ʧˈɑɹTəɹ ðæt kˈɔl fɔɹ ˈɪzɹiəlz dəstɹˈʌkʃən.
+am_puck	pɹˈɛzədˌɛnt klˈɪntᵊn wʌz ɪn ɡˈɑzə tədˈA, ðə fˈɜɹst əmˈɛɹəkᵊn pɹˈɛzədˌɛnt tə sˈɛt fˈʊt ˌɔn pˌæləstˈɪniənɹˌʌn tˈɛɹətˌɔɹi. hˌi wˈɑʧt mˈɛmbəɹz ʌv ðə pˈæləstˌIn nˈæʃənᵊl kˈWnsᵊl ɹˈAz ðɛɹ hˈændz tə ɹəvˈOk ðə klˈɔzᵻz ʌv ðɛɹ ʧˈɑɹTəɹ ðæt kˈɔl fɔɹ ˈɪzɹiəlz dəstɹˈʌkʃən.
+## n840:wempnews-sounder-1
+af_kore	dˈʌbᵊlju ˈi ˈɛm pˈi nˈuz.
+af_alloy	dˈʌbᵊlju ˈi ˈɛm pˈi nˈuz.
+am_puck	dˈʌbᵊlju ˈi ˈɛm pˈi nˈuz.
+## n840:wempnews-news-1
+af_kore	ətˈɜɹni ʤˈɛnəɹəl dˈɛnɪs vˈækO kənsˈidᵻd tədˈA, sˈɪks wˈiks ˈæftəɹ ði əlˈɛkʃən, ˈɛndɪŋ wˈʌn ʌv ðə klˈOsɪst stˈAtwˌId ɹˈAsᵻz ɪn nˈu jˈɔɹk hˈɪstəɹi. vˈækO kˈɔld dˈɛməkɹˌæt ˈɛliət spˈɪtsəɹ tə kənɡɹˈæʧəlˌAt hˌɪm.
+af_alloy	ətˈɜɹni ʤˈɛnəɹəl dˈɛnɪs vˈækO kənsˈidᵻd tədˈA, sˈɪks wˈiks ˈæftəɹ ði əlˈɛkʃən, ˈɛndɪŋ wˈʌn ʌv ðə klˈOsɪst stˈAtwˌId ɹˈAsᵻz ɪn nˈu jˈɔɹk hˈɪstəɹi. vˈækO kˈɔld dˈɛməkɹˌæt ˈɛliət spˈɪtsəɹ tə kənɡɹˈæʧəlˌAt hˌɪm.
+am_puck	ətˈɜɹni ʤˈɛnəɹəl dˈɛnɪs vˈækO kənsˈidᵻd tədˈA, sˈɪks wˈiks ˈæftəɹ ði əlˈɛkʃən, ˈɛndɪŋ wˈʌn ʌv ðə klˈOsɪst stˈAtwˌId ɹˈAsᵻz ɪn nˈu jˈɔɹk hˈɪstəɹi. vˈækO kˈɔld dˈɛməkɹˌæt ˈɛliət spˈɪtsəɹ tə kənɡɹˈæʧəlˌAt hˌɪm.
+## n840:wempnews-weather-1
+af_kore	ðə dˈʌbᵊlju ˈi ˈɛm pˈi fˈɔɹkˌæst: tənˈIt, dɹˈI ænd ʧˈɪli ɪn ðə sˈɪTi, wɪð ɐ lˈO ʌv θˈɜɹTifˌɔɹ. təmˈɑɹO, mˈIldəɹ, wɪð ɐ hˈI ʌv fˈɪfti.
+af_alloy	ðə dˈʌbᵊlju ˈi ˈɛm pˈi fˈɔɹkˌæst: tənˈIt, dɹˈI ænd ʧˈɪli ɪn ðə sˈɪTi, wɪð ɐ lˈO ʌv θˈɜɹTifˌɔɹ. təmˈɑɹO, mˈIldəɹ, wɪð ɐ hˈI ʌv fˈɪfti.
+am_puck	ðə dˈʌbᵊlju ˈi ˈɛm pˈi fˈɔɹkˌæst: tənˈIt, dɹˈI ænd ʧˈɪli ɪn ðə sˈɪTi, wɪð ɐ lˈO ʌv θˈɜɹTifˌɔɹ. təmˈɑɹO, mˈIldəɹ, wɪð ɐ hˈI ʌv fˈɪfti.
+## n840:kotwnews-sounder-1
+af_kore	kˈA ˈO tˈi dˈʌbᵊlju nˈuz.
+af_alloy	kˈA ˈO tˈi dˈʌbᵊlju nˈuz.
+am_puck	kˈA ˈO tˈi dˈʌbᵊlju nˈuz.
+## n840:kotwnews-news-1
+af_kore	ˈIəwə hˈɔɡ pɹədˈusəɹz ɑɹ ɡˈɛTɪŋ ðə lˈOᵻst pɹˈIsᵻz ɪn mˈɔɹ ðən θˈɜɹTi jˈɪɹz. kˈæʃ hˈɔɡz ɑɹ bɹˈɪŋɪŋ lˈɛs ðən fˌɪftˈin dˈɑləɹz ɐ hˈʌndɹədwˌAt ðɪs mˈʌnθ, lˈɛs ðən hˈæf ʌv wˌʌt ɪt kˈɔsts tə ɹˈAz wˈʌn.
+af_alloy	ˈIəwə hˈɔɡ pɹədˈusəɹz ɑɹ ɡˈɛTɪŋ ðə lˈOᵻst pɹˈIsᵻz ɪn mˈɔɹ ðən θˈɜɹTi jˈɪɹz. kˈæʃ hˈɔɡz ɑɹ bɹˈɪŋɪŋ lˈɛs ðən fˌɪftˈin dˈɑləɹz ɐ hˈʌndɹədwˌAt ðɪs mˈʌnθ, lˈɛs ðən hˈæf ʌv wˌʌt ɪt kˈɔsts tə ɹˈAz wˈʌn.
+am_puck	ˈIəwə hˈɔɡ pɹədˈusəɹz ɑɹ ɡˈɛTɪŋ ðə lˈOᵻst pɹˈIsᵻz ɪn mˈɔɹ ðən θˈɜɹTi jˈɪɹz. kˈæʃ hˈɔɡz ɑɹ bɹˈɪŋɪŋ lˈɛs ðən fˌɪftˈin dˈɑləɹz ɐ hˈʌndɹədwˌAt ðɪs mˈʌnθ, lˈɛs ðən hˈæf ʌv wˌʌt ɪt kˈɔsts tə ɹˈAz wˈʌn.
+## n840:kotwnews-weather-1
+af_kore	ðə kˈA ˈO tˈi dˈʌbᵊlju fˈɔɹkˌæst fɔɹ wəpˈɛlO kˈWnti: tədˈA, dɹˈI ænd mˈIld fɔɹ disˈɛmbəɹ, wɪð ɐ hˈI ʌv fˈɪftiwˌʌn. tənˈIt, ɐ lˈO nˌɪɹ θˈɜɹTiθɹˌi. təmˈɑɹO, kˈOldəɹ, wɪð ɐ ʧˈæns ʌv lˈIt ɹˈAn ɔɹ snˈO.
+af_alloy	ðə kˈA ˈO tˈi dˈʌbᵊlju fˈɔɹkˌæst fɔɹ wəpˈɛlO kˈWnti: tədˈA, dɹˈI ænd mˈIld fɔɹ disˈɛmbəɹ, wɪð ɐ hˈI ʌv fˈɪftiwˌʌn. tənˈIt, ɐ lˈO nˌɪɹ θˈɜɹTiθɹˌi. təmˈɑɹO, kˈOldəɹ, wɪð ɐ ʧˈæns ʌv lˈIt ɹˈAn ɔɹ snˈO.
+am_puck	ðə kˈA ˈO tˈi dˈʌbᵊlju fˈɔɹkˌæst fɔɹ wəpˈɛlO kˈWnti: tədˈA, dɹˈI ænd mˈIld fɔɹ disˈɛmbəɹ, wɪð ɐ hˈI ʌv fˈɪftiwˌʌn. tənˈIt, ɐ lˈO nˌɪɹ θˈɜɹTiθɹˌi. təmˈɑɹO, kˈOldəɹ, wɪð ɐ ʧˈæns ʌv lˈIt ɹˈAn ɔɹ snˈO.
+## n840:wemp-legal-1
+af_sarah	dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi.
+af_jessica	dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi.
+am_echo	dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi.
+## n840:wemp-legal-2
+af_sarah	nˈuz tˈɔk ˌAtfˈɔɹTi. dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk.
+af_jessica	nˈuz tˈɔk ˌAtfˈɔɹTi. dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk.
+am_echo	nˈuz tˈɔk ˌAtfˈɔɹTi. dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk.
+## n840:wemp-legal-3
+af_sarah	ðˌɪs ɪz dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk, nˈuz tˈɔk ˌAtfˈɔɹTi. fˈɪfti θˈWzᵊnd wˈɑts ʌv nˈuz ænd tˈɔk.
+af_jessica	ðˌɪs ɪz dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk, nˈuz tˈɔk ˌAtfˈɔɹTi. fˈɪfti θˈWzᵊnd wˈɑts ʌv nˈuz ænd tˈɔk.
+am_echo	ðˌɪs ɪz dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk, nˈuz tˈɔk ˌAtfˈɔɹTi. fˈɪfti θˈWzᵊnd wˈɑts ʌv nˈuz ænd tˈɔk.
+## n840:wemp-sweeper-1
+af_sarah	nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_jessica	nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_echo	nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-2
+af_sarah	nˈu jˈɔɹks nˈuz ænd tˈɔk, hˈɜɹd kˈOst tə kˈOst ˈæftəɹ dˈɑɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_jessica	nˈu jˈɔɹks nˈuz ænd tˈɔk, hˈɜɹd kˈOst tə kˈOst ˈæftəɹ dˈɑɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_echo	nˈu jˈɔɹks nˈuz ænd tˈɔk, hˈɜɹd kˈOst tə kˈOst ˈæftəɹ dˈɑɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-3
+af_sarah	fˈɪfti θˈWzᵊnd wˈɑts fɹʌm ðə hˈɑɹt ʌv nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_jessica	fˈɪfti θˈWzᵊnd wˈɑts fɹʌm ðə hˈɑɹt ʌv nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_echo	fˈɪfti θˈWzᵊnd wˈɑts fɹʌm ðə hˈɑɹt ʌv nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-4
+af_sarah	nˈuz æt ðə tˈɑp ænd bˈɑTəm ʌv ˈɛvəɹi ˈWəɹ. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_jessica	nˈuz æt ðə tˈɑp ænd bˈɑTəm ʌv ˈɛvəɹi ˈWəɹ. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_echo	nˈuz æt ðə tˈɑp ænd bˈɑTəm ʌv ˈɛvəɹi ˈWəɹ. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-5
+af_sarah	ˌʌp lˈAt? sˌO ɑɹ wi. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_jessica	ˌʌp lˈAt? sˌO ɑɹ wi. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_echo	ˌʌp lˈAt? sˌO ɑɹ wi. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:kotw-legal-1
+af_sarah	kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi.
+af_jessica	kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi.
+am_echo	kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi.
+## n840:kotw-legal-2
+af_sarah	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi. kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə.
+af_jessica	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi. kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə.
+am_echo	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi. kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə.
+## n840:kotw-legal-3
+af_sarah	ðˌɪs ɪz kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə, hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, sˈɜɹvɪŋ wəpˈɛlO kˈWnti ænd ðə dəmˈYn ɹˈɪvəɹ vˈæli.
+af_jessica	ðˌɪs ɪz kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə, hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, sˈɜɹvɪŋ wəpˈɛlO kˈWnti ænd ðə dəmˈYn ɹˈɪvəɹ vˈæli.
+am_echo	ðˌɪs ɪz kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə, hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, sˈɜɹvɪŋ wəpˈɛlO kˈWnti ænd ðə dəmˈYn ɹˈɪvəɹ vˈæli.
+## n840:kotw-sweeper-1
+af_sarah	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_jessica	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_echo	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-2
+af_sarah	nˈuz, wˈɛðəɹ, spˈɔɹts ænd mjˈuzɪk fɔɹ sˌWθˈist ˈIəwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_jessica	nˈuz, wˈɛðəɹ, spˈɔɹts ænd mjˈuzɪk fɔɹ sˌWθˈist ˈIəwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_echo	nˈuz, wˈɛðəɹ, spˈɔɹts ænd mjˈuzɪk fɔɹ sˌWθˈist ˈIəwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-3
+af_sarah	sˈʌnˌʌp tə sˈʌndˌWn. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_jessica	sˈʌnˌʌp tə sˈʌndˌWn. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_echo	sˈʌnˌʌp tə sˈʌndˌWn. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-4
+af_sarah	jˌʊɹ nˈAbəɹz ɑɹ lˈɪsənɪŋ. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_jessica	jˌʊɹ nˈAbəɹz ɑɹ lˈɪsənɪŋ. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_echo	jˌʊɹ nˈAbəɹz ɑɹ lˈɪsənɪŋ. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-5
+af_sarah	fɹˌʌm ðə bˈæŋks ʌv ðə dəmˈYn ɹˈɪvəɹ: hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_jessica	fɹˌʌm ðə bˈæŋks ʌv ðə dəmˈYn ɹˈɪvəɹ: hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_echo	fɹˌʌm ðə bˈæŋks ʌv ðə dəmˈYn ɹˈɪvəɹ: hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-signon-1
+af_sarah	ɡˈʊd mˈɔɹnɪŋ. kˈA ˈO tˈi dˈʌbᵊlju, ətˈʌmwə, ˈIəwə, nˈW bəɡˈɪnz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ˌænd nˈW, ˌWəɹ nˈæʃənᵊl ˈænθəm.
+af_jessica	ɡˈʊd mˈɔɹnɪŋ. kˈA ˈO tˈi dˈʌbᵊlju, ətˈʌmwə, ˈIəwə, nˈW bəɡˈɪnz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ˌænd nˈW, ˌWəɹ nˈæʃənᵊl ˈænθəm.
+am_echo	ɡˈʊd mˈɔɹnɪŋ. kˈA ˈO tˈi dˈʌbᵊlju, ətˈʌmwə, ˈIəwə, nˈW bəɡˈɪnz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ˌænd nˈW, ˌWəɹ nˈæʃənᵊl ˈænθəm.
+## n840:kotw-signoff-1
+af_sarah	ðə sˈʌn ɪz sˈɛTɪŋ ˈOvəɹ ətˈʌmwə, ænd kˈA ˈO tˈi dˈʌbᵊlju nˈW kənklˈudz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ʤˈYn ˌʌs əɡˈɛn təmˈɑɹO æt sˈʌnɹˌIz. ɡˈʊd nˈIt.
+af_jessica	ðə sˈʌn ɪz sˈɛTɪŋ ˈOvəɹ ətˈʌmwə, ænd kˈA ˈO tˈi dˈʌbᵊlju nˈW kənklˈudz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ʤˈYn ˌʌs əɡˈɛn təmˈɑɹO æt sˈʌnɹˌIz. ɡˈʊd nˈIt.
+am_echo	ðə sˈʌn ɪz sˈɛTɪŋ ˈOvəɹ ətˈʌmwə, ænd kˈA ˈO tˈi dˈʌbᵊlju nˈW kənklˈudz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ʤˈYn ˌʌs əɡˈɛn təmˈɑɹO æt sˈʌnɹˌIz. ɡˈʊd nˈIt.
+## n840:nnd-sounder-1
+af_sarah	ˈɛn ˈɛn dˈi nˈuz ɹˈAdiO.
+af_jessica	ˈɛn ˈɛn dˈi nˈuz ɹˈAdiO.
+am_echo	ˈɛn ˈɛn dˈi nˈuz ɹˈAdiO.
+## n840:nnd-sounder-2
+af_sarah	ˈɛn ˈɛn dˈi nˈuz.
+af_jessica	ˈɛn ˈɛn dˈi nˈuz.
+am_echo	ˈɛn ˈɛn dˈi nˈuz.
+## n840:nnd-news-1
+af_sarah	pɹˈɛzədˌɛnt klˈɪntᵊn wʌz ɪn ɡˈɑzə tədˈA, ðə fˈɜɹst əmˈɛɹəkᵊn pɹˈɛzədˌɛnt tə sˈɛt fˈʊt ˌɔn pˌæləstˈɪniənɹˌʌn tˈɛɹətˌɔɹi. hˌi wˈɑʧt mˈɛmbəɹz ʌv ðə pˈæləstˌIn nˈæʃənᵊl kˈWnsᵊl ɹˈAz ðɛɹ hˈændz tə ɹəvˈOk ðə klˈɔzᵻz ʌv ðɛɹ ʧˈɑɹTəɹ ðæt kˈɔl fɔɹ ˈɪzɹiəlz dəstɹˈʌkʃən.
+af_jessica	pɹˈɛzədˌɛnt klˈɪntᵊn wʌz ɪn ɡˈɑzə tədˈA, ðə fˈɜɹst əmˈɛɹəkᵊn pɹˈɛzədˌɛnt tə sˈɛt fˈʊt ˌɔn pˌæləstˈɪniənɹˌʌn tˈɛɹətˌɔɹi. hˌi wˈɑʧt mˈɛmbəɹz ʌv ðə pˈæləstˌIn nˈæʃənᵊl kˈWnsᵊl ɹˈAz ðɛɹ hˈændz tə ɹəvˈOk ðə klˈɔzᵻz ʌv ðɛɹ ʧˈɑɹTəɹ ðæt kˈɔl fɔɹ ˈɪzɹiəlz dəstɹˈʌkʃən.
+am_echo	pɹˈɛzədˌɛnt klˈɪntᵊn wʌz ɪn ɡˈɑzə tədˈA, ðə fˈɜɹst əmˈɛɹəkᵊn pɹˈɛzədˌɛnt tə sˈɛt fˈʊt ˌɔn pˌæləstˈɪniənɹˌʌn tˈɛɹətˌɔɹi. hˌi wˈɑʧt mˈɛmbəɹz ʌv ðə pˈæləstˌIn nˈæʃənᵊl kˈWnsᵊl ɹˈAz ðɛɹ hˈændz tə ɹəvˈOk ðə klˈɔzᵻz ʌv ðɛɹ ʧˈɑɹTəɹ ðæt kˈɔl fɔɹ ˈɪzɹiəlz dəstɹˈʌkʃən.
+## n840:wempnews-sounder-1
+af_sarah	dˈʌbᵊlju ˈi ˈɛm pˈi nˈuz.
+af_jessica	dˈʌbᵊlju ˈi ˈɛm pˈi nˈuz.
+am_echo	dˈʌbᵊlju ˈi ˈɛm pˈi nˈuz.
+## n840:wempnews-news-1
+af_sarah	ətˈɜɹni ʤˈɛnəɹəl dˈɛnɪs vˈækO kənsˈidᵻd tədˈA, sˈɪks wˈiks ˈæftəɹ ði əlˈɛkʃən, ˈɛndɪŋ wˈʌn ʌv ðə klˈOsɪst stˈAtwˌId ɹˈAsᵻz ɪn nˈu jˈɔɹk hˈɪstəɹi. vˈækO kˈɔld dˈɛməkɹˌæt ˈɛliət spˈɪtsəɹ tə kənɡɹˈæʧəlˌAt hˌɪm.
+af_jessica	ətˈɜɹni ʤˈɛnəɹəl dˈɛnɪs vˈækO kənsˈidᵻd tədˈA, sˈɪks wˈiks ˈæftəɹ ði əlˈɛkʃən, ˈɛndɪŋ wˈʌn ʌv ðə klˈOsɪst stˈAtwˌId ɹˈAsᵻz ɪn nˈu jˈɔɹk hˈɪstəɹi. vˈækO kˈɔld dˈɛməkɹˌæt ˈɛliət spˈɪtsəɹ tə kənɡɹˈæʧəlˌAt hˌɪm.
+am_echo	ətˈɜɹni ʤˈɛnəɹəl dˈɛnɪs vˈækO kənsˈidᵻd tədˈA, sˈɪks wˈiks ˈæftəɹ ði əlˈɛkʃən, ˈɛndɪŋ wˈʌn ʌv ðə klˈOsɪst stˈAtwˌId ɹˈAsᵻz ɪn nˈu jˈɔɹk hˈɪstəɹi. vˈækO kˈɔld dˈɛməkɹˌæt ˈɛliət spˈɪtsəɹ tə kənɡɹˈæʧəlˌAt hˌɪm.
+## n840:wempnews-weather-1
+af_sarah	ðə dˈʌbᵊlju ˈi ˈɛm pˈi fˈɔɹkˌæst: tənˈIt, dɹˈI ænd ʧˈɪli ɪn ðə sˈɪTi, wɪð ɐ lˈO ʌv θˈɜɹTifˌɔɹ. təmˈɑɹO, mˈIldəɹ, wɪð ɐ hˈI ʌv fˈɪfti.
+af_jessica	ðə dˈʌbᵊlju ˈi ˈɛm pˈi fˈɔɹkˌæst: tənˈIt, dɹˈI ænd ʧˈɪli ɪn ðə sˈɪTi, wɪð ɐ lˈO ʌv θˈɜɹTifˌɔɹ. təmˈɑɹO, mˈIldəɹ, wɪð ɐ hˈI ʌv fˈɪfti.
+am_echo	ðə dˈʌbᵊlju ˈi ˈɛm pˈi fˈɔɹkˌæst: tənˈIt, dɹˈI ænd ʧˈɪli ɪn ðə sˈɪTi, wɪð ɐ lˈO ʌv θˈɜɹTifˌɔɹ. təmˈɑɹO, mˈIldəɹ, wɪð ɐ hˈI ʌv fˈɪfti.
+## n840:kotwnews-sounder-1
+af_sarah	kˈA ˈO tˈi dˈʌbᵊlju nˈuz.
+af_jessica	kˈA ˈO tˈi dˈʌbᵊlju nˈuz.
+am_echo	kˈA ˈO tˈi dˈʌbᵊlju nˈuz.
+## n840:kotwnews-news-1
+af_sarah	ˈIəwə hˈɔɡ pɹədˈusəɹz ɑɹ ɡˈɛTɪŋ ðə lˈOᵻst pɹˈIsᵻz ɪn mˈɔɹ ðən θˈɜɹTi jˈɪɹz. kˈæʃ hˈɔɡz ɑɹ bɹˈɪŋɪŋ lˈɛs ðən fˌɪftˈin dˈɑləɹz ɐ hˈʌndɹədwˌAt ðɪs mˈʌnθ, lˈɛs ðən hˈæf ʌv wˌʌt ɪt kˈɔsts tə ɹˈAz wˈʌn.
+af_jessica	ˈIəwə hˈɔɡ pɹədˈusəɹz ɑɹ ɡˈɛTɪŋ ðə lˈOᵻst pɹˈIsᵻz ɪn mˈɔɹ ðən θˈɜɹTi jˈɪɹz. kˈæʃ hˈɔɡz ɑɹ bɹˈɪŋɪŋ lˈɛs ðən fˌɪftˈin dˈɑləɹz ɐ hˈʌndɹədwˌAt ðɪs mˈʌnθ, lˈɛs ðən hˈæf ʌv wˌʌt ɪt kˈɔsts tə ɹˈAz wˈʌn.
+am_echo	ˈIəwə hˈɔɡ pɹədˈusəɹz ɑɹ ɡˈɛTɪŋ ðə lˈOᵻst pɹˈIsᵻz ɪn mˈɔɹ ðən θˈɜɹTi jˈɪɹz. kˈæʃ hˈɔɡz ɑɹ bɹˈɪŋɪŋ lˈɛs ðən fˌɪftˈin dˈɑləɹz ɐ hˈʌndɹədwˌAt ðɪs mˈʌnθ, lˈɛs ðən hˈæf ʌv wˌʌt ɪt kˈɔsts tə ɹˈAz wˈʌn.
+## n840:kotwnews-weather-1
+af_sarah	ðə kˈA ˈO tˈi dˈʌbᵊlju fˈɔɹkˌæst fɔɹ wəpˈɛlO kˈWnti: tədˈA, dɹˈI ænd mˈIld fɔɹ disˈɛmbəɹ, wɪð ɐ hˈI ʌv fˈɪftiwˌʌn. tənˈIt, ɐ lˈO nˌɪɹ θˈɜɹTiθɹˌi. təmˈɑɹO, kˈOldəɹ, wɪð ɐ ʧˈæns ʌv lˈIt ɹˈAn ɔɹ snˈO.
+af_jessica	ðə kˈA ˈO tˈi dˈʌbᵊlju fˈɔɹkˌæst fɔɹ wəpˈɛlO kˈWnti: tədˈA, dɹˈI ænd mˈIld fɔɹ disˈɛmbəɹ, wɪð ɐ hˈI ʌv fˈɪftiwˌʌn. tənˈIt, ɐ lˈO nˌɪɹ θˈɜɹTiθɹˌi. təmˈɑɹO, kˈOldəɹ, wɪð ɐ ʧˈæns ʌv lˈIt ɹˈAn ɔɹ snˈO.
+am_echo	ðə kˈA ˈO tˈi dˈʌbᵊlju fˈɔɹkˌæst fɔɹ wəpˈɛlO kˈWnti: tədˈA, dɹˈI ænd mˈIld fɔɹ disˈɛmbəɹ, wɪð ɐ hˈI ʌv fˈɪftiwˌʌn. tənˈIt, ɐ lˈO nˌɪɹ θˈɜɹTiθɹˌi. təmˈɑɹO, kˈOldəɹ, wɪð ɐ ʧˈæns ʌv lˈIt ɹˈAn ɔɹ snˈO.
+## n840:wemp-legal-1
+af_nova	dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi.
+af_river	dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi.
+am_liam	dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi.
+## n840:wemp-legal-2
+af_nova	nˈuz tˈɔk ˌAtfˈɔɹTi. dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk.
+af_river	nˈuz tˈɔk ˌAtfˈɔɹTi. dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk.
+am_liam	nˈuz tˈɔk ˌAtfˈɔɹTi. dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk.
+## n840:wemp-legal-3
+af_nova	ðˌɪs ɪz dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk, nˈuz tˈɔk ˌAtfˈɔɹTi. fˈɪfti θˈWzᵊnd wˈɑts ʌv nˈuz ænd tˈɔk.
+af_river	ðˌɪs ɪz dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk, nˈuz tˈɔk ˌAtfˈɔɹTi. fˈɪfti θˈWzᵊnd wˈɑts ʌv nˈuz ænd tˈɔk.
+am_liam	ðˌɪs ɪz dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk, nˈuz tˈɔk ˌAtfˈɔɹTi. fˈɪfti θˈWzᵊnd wˈɑts ʌv nˈuz ænd tˈɔk.
+## n840:wemp-sweeper-1
+af_nova	nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_river	nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_liam	nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-2
+af_nova	nˈu jˈɔɹks nˈuz ænd tˈɔk, hˈɜɹd kˈOst tə kˈOst ˈæftəɹ dˈɑɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_river	nˈu jˈɔɹks nˈuz ænd tˈɔk, hˈɜɹd kˈOst tə kˈOst ˈæftəɹ dˈɑɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_liam	nˈu jˈɔɹks nˈuz ænd tˈɔk, hˈɜɹd kˈOst tə kˈOst ˈæftəɹ dˈɑɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-3
+af_nova	fˈɪfti θˈWzᵊnd wˈɑts fɹʌm ðə hˈɑɹt ʌv nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_river	fˈɪfti θˈWzᵊnd wˈɑts fɹʌm ðə hˈɑɹt ʌv nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_liam	fˈɪfti θˈWzᵊnd wˈɑts fɹʌm ðə hˈɑɹt ʌv nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-4
+af_nova	nˈuz æt ðə tˈɑp ænd bˈɑTəm ʌv ˈɛvəɹi ˈWəɹ. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_river	nˈuz æt ðə tˈɑp ænd bˈɑTəm ʌv ˈɛvəɹi ˈWəɹ. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_liam	nˈuz æt ðə tˈɑp ænd bˈɑTəm ʌv ˈɛvəɹi ˈWəɹ. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-5
+af_nova	ˌʌp lˈAt? sˌO ɑɹ wi. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+af_river	ˌʌp lˈAt? sˌO ɑɹ wi. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_liam	ˌʌp lˈAt? sˌO ɑɹ wi. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:kotw-legal-1
+af_nova	kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi.
+af_river	kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi.
+am_liam	kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi.
+## n840:kotw-legal-2
+af_nova	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi. kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə.
+af_river	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi. kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə.
+am_liam	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi. kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə.
+## n840:kotw-legal-3
+af_nova	ðˌɪs ɪz kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə, hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, sˈɜɹvɪŋ wəpˈɛlO kˈWnti ænd ðə dəmˈYn ɹˈɪvəɹ vˈæli.
+af_river	ðˌɪs ɪz kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə, hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, sˈɜɹvɪŋ wəpˈɛlO kˈWnti ænd ðə dəmˈYn ɹˈɪvəɹ vˈæli.
+am_liam	ðˌɪs ɪz kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə, hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, sˈɜɹvɪŋ wəpˈɛlO kˈWnti ænd ðə dəmˈYn ɹˈɪvəɹ vˈæli.
+## n840:kotw-sweeper-1
+af_nova	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_river	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_liam	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-2
+af_nova	nˈuz, wˈɛðəɹ, spˈɔɹts ænd mjˈuzɪk fɔɹ sˌWθˈist ˈIəwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_river	nˈuz, wˈɛðəɹ, spˈɔɹts ænd mjˈuzɪk fɔɹ sˌWθˈist ˈIəwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_liam	nˈuz, wˈɛðəɹ, spˈɔɹts ænd mjˈuzɪk fɔɹ sˌWθˈist ˈIəwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-3
+af_nova	sˈʌnˌʌp tə sˈʌndˌWn. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_river	sˈʌnˌʌp tə sˈʌndˌWn. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_liam	sˈʌnˌʌp tə sˈʌndˌWn. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-4
+af_nova	jˌʊɹ nˈAbəɹz ɑɹ lˈɪsənɪŋ. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_river	jˌʊɹ nˈAbəɹz ɑɹ lˈɪsənɪŋ. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_liam	jˌʊɹ nˈAbəɹz ɑɹ lˈɪsənɪŋ. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-5
+af_nova	fɹˌʌm ðə bˈæŋks ʌv ðə dəmˈYn ɹˈɪvəɹ: hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+af_river	fɹˌʌm ðə bˈæŋks ʌv ðə dəmˈYn ɹˈɪvəɹ: hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_liam	fɹˌʌm ðə bˈæŋks ʌv ðə dəmˈYn ɹˈɪvəɹ: hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-signon-1
+af_nova	ɡˈʊd mˈɔɹnɪŋ. kˈA ˈO tˈi dˈʌbᵊlju, ətˈʌmwə, ˈIəwə, nˈW bəɡˈɪnz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ˌænd nˈW, ˌWəɹ nˈæʃənᵊl ˈænθəm.
+af_river	ɡˈʊd mˈɔɹnɪŋ. kˈA ˈO tˈi dˈʌbᵊlju, ətˈʌmwə, ˈIəwə, nˈW bəɡˈɪnz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ˌænd nˈW, ˌWəɹ nˈæʃənᵊl ˈænθəm.
+am_liam	ɡˈʊd mˈɔɹnɪŋ. kˈA ˈO tˈi dˈʌbᵊlju, ətˈʌmwə, ˈIəwə, nˈW bəɡˈɪnz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ˌænd nˈW, ˌWəɹ nˈæʃənᵊl ˈænθəm.
+## n840:kotw-signoff-1
+af_nova	ðə sˈʌn ɪz sˈɛTɪŋ ˈOvəɹ ətˈʌmwə, ænd kˈA ˈO tˈi dˈʌbᵊlju nˈW kənklˈudz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ʤˈYn ˌʌs əɡˈɛn təmˈɑɹO æt sˈʌnɹˌIz. ɡˈʊd nˈIt.
+af_river	ðə sˈʌn ɪz sˈɛTɪŋ ˈOvəɹ ətˈʌmwə, ænd kˈA ˈO tˈi dˈʌbᵊlju nˈW kənklˈudz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ʤˈYn ˌʌs əɡˈɛn təmˈɑɹO æt sˈʌnɹˌIz. ɡˈʊd nˈIt.
+am_liam	ðə sˈʌn ɪz sˈɛTɪŋ ˈOvəɹ ətˈʌmwə, ænd kˈA ˈO tˈi dˈʌbᵊlju nˈW kənklˈudz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ʤˈYn ˌʌs əɡˈɛn təmˈɑɹO æt sˈʌnɹˌIz. ɡˈʊd nˈIt.
+## n840:nnd-sounder-1
+af_nova	ˈɛn ˈɛn dˈi nˈuz ɹˈAdiO.
+af_river	ˈɛn ˈɛn dˈi nˈuz ɹˈAdiO.
+am_liam	ˈɛn ˈɛn dˈi nˈuz ɹˈAdiO.
+## n840:nnd-sounder-2
+af_nova	ˈɛn ˈɛn dˈi nˈuz.
+af_river	ˈɛn ˈɛn dˈi nˈuz.
+am_liam	ˈɛn ˈɛn dˈi nˈuz.
+## n840:nnd-news-1
+af_nova	pɹˈɛzədˌɛnt klˈɪntᵊn wʌz ɪn ɡˈɑzə tədˈA, ðə fˈɜɹst əmˈɛɹəkᵊn pɹˈɛzədˌɛnt tə sˈɛt fˈʊt ˌɔn pˌæləstˈɪniənɹˌʌn tˈɛɹətˌɔɹi. hˌi wˈɑʧt mˈɛmbəɹz ʌv ðə pˈæləstˌIn nˈæʃənᵊl kˈWnsᵊl ɹˈAz ðɛɹ hˈændz tə ɹəvˈOk ðə klˈɔzᵻz ʌv ðɛɹ ʧˈɑɹTəɹ ðæt kˈɔl fɔɹ ˈɪzɹiəlz dəstɹˈʌkʃən.
+af_river	pɹˈɛzədˌɛnt klˈɪntᵊn wʌz ɪn ɡˈɑzə tədˈA, ðə fˈɜɹst əmˈɛɹəkᵊn pɹˈɛzədˌɛnt tə sˈɛt fˈʊt ˌɔn pˌæləstˈɪniənɹˌʌn tˈɛɹətˌɔɹi. hˌi wˈɑʧt mˈɛmbəɹz ʌv ðə pˈæləstˌIn nˈæʃənᵊl kˈWnsᵊl ɹˈAz ðɛɹ hˈændz tə ɹəvˈOk ðə klˈɔzᵻz ʌv ðɛɹ ʧˈɑɹTəɹ ðæt kˈɔl fɔɹ ˈɪzɹiəlz dəstɹˈʌkʃən.
+am_liam	pɹˈɛzədˌɛnt klˈɪntᵊn wʌz ɪn ɡˈɑzə tədˈA, ðə fˈɜɹst əmˈɛɹəkᵊn pɹˈɛzədˌɛnt tə sˈɛt fˈʊt ˌɔn pˌæləstˈɪniənɹˌʌn tˈɛɹətˌɔɹi. hˌi wˈɑʧt mˈɛmbəɹz ʌv ðə pˈæləstˌIn nˈæʃənᵊl kˈWnsᵊl ɹˈAz ðɛɹ hˈændz tə ɹəvˈOk ðə klˈɔzᵻz ʌv ðɛɹ ʧˈɑɹTəɹ ðæt kˈɔl fɔɹ ˈɪzɹiəlz dəstɹˈʌkʃən.
+## n840:wempnews-sounder-1
+af_nova	dˈʌbᵊlju ˈi ˈɛm pˈi nˈuz.
+af_river	dˈʌbᵊlju ˈi ˈɛm pˈi nˈuz.
+am_liam	dˈʌbᵊlju ˈi ˈɛm pˈi nˈuz.
+## n840:wempnews-news-1
+af_nova	ətˈɜɹni ʤˈɛnəɹəl dˈɛnɪs vˈækO kənsˈidᵻd tədˈA, sˈɪks wˈiks ˈæftəɹ ði əlˈɛkʃən, ˈɛndɪŋ wˈʌn ʌv ðə klˈOsɪst stˈAtwˌId ɹˈAsᵻz ɪn nˈu jˈɔɹk hˈɪstəɹi. vˈækO kˈɔld dˈɛməkɹˌæt ˈɛliət spˈɪtsəɹ tə kənɡɹˈæʧəlˌAt hˌɪm.
+af_river	ətˈɜɹni ʤˈɛnəɹəl dˈɛnɪs vˈækO kənsˈidᵻd tədˈA, sˈɪks wˈiks ˈæftəɹ ði əlˈɛkʃən, ˈɛndɪŋ wˈʌn ʌv ðə klˈOsɪst stˈAtwˌId ɹˈAsᵻz ɪn nˈu jˈɔɹk hˈɪstəɹi. vˈækO kˈɔld dˈɛməkɹˌæt ˈɛliət spˈɪtsəɹ tə kənɡɹˈæʧəlˌAt hˌɪm.
+am_liam	ətˈɜɹni ʤˈɛnəɹəl dˈɛnɪs vˈækO kənsˈidᵻd tədˈA, sˈɪks wˈiks ˈæftəɹ ði əlˈɛkʃən, ˈɛndɪŋ wˈʌn ʌv ðə klˈOsɪst stˈAtwˌId ɹˈAsᵻz ɪn nˈu jˈɔɹk hˈɪstəɹi. vˈækO kˈɔld dˈɛməkɹˌæt ˈɛliət spˈɪtsəɹ tə kənɡɹˈæʧəlˌAt hˌɪm.
+## n840:wempnews-weather-1
+af_nova	ðə dˈʌbᵊlju ˈi ˈɛm pˈi fˈɔɹkˌæst: tənˈIt, dɹˈI ænd ʧˈɪli ɪn ðə sˈɪTi, wɪð ɐ lˈO ʌv θˈɜɹTifˌɔɹ. təmˈɑɹO, mˈIldəɹ, wɪð ɐ hˈI ʌv fˈɪfti.
+af_river	ðə dˈʌbᵊlju ˈi ˈɛm pˈi fˈɔɹkˌæst: tənˈIt, dɹˈI ænd ʧˈɪli ɪn ðə sˈɪTi, wɪð ɐ lˈO ʌv θˈɜɹTifˌɔɹ. təmˈɑɹO, mˈIldəɹ, wɪð ɐ hˈI ʌv fˈɪfti.
+am_liam	ðə dˈʌbᵊlju ˈi ˈɛm pˈi fˈɔɹkˌæst: tənˈIt, dɹˈI ænd ʧˈɪli ɪn ðə sˈɪTi, wɪð ɐ lˈO ʌv θˈɜɹTifˌɔɹ. təmˈɑɹO, mˈIldəɹ, wɪð ɐ hˈI ʌv fˈɪfti.
+## n840:kotwnews-sounder-1
+af_nova	kˈA ˈO tˈi dˈʌbᵊlju nˈuz.
+af_river	kˈA ˈO tˈi dˈʌbᵊlju nˈuz.
+am_liam	kˈA ˈO tˈi dˈʌbᵊlju nˈuz.
+## n840:kotwnews-news-1
+af_nova	ˈIəwə hˈɔɡ pɹədˈusəɹz ɑɹ ɡˈɛTɪŋ ðə lˈOᵻst pɹˈIsᵻz ɪn mˈɔɹ ðən θˈɜɹTi jˈɪɹz. kˈæʃ hˈɔɡz ɑɹ bɹˈɪŋɪŋ lˈɛs ðən fˌɪftˈin dˈɑləɹz ɐ hˈʌndɹədwˌAt ðɪs mˈʌnθ, lˈɛs ðən hˈæf ʌv wˌʌt ɪt kˈɔsts tə ɹˈAz wˈʌn.
+af_river	ˈIəwə hˈɔɡ pɹədˈusəɹz ɑɹ ɡˈɛTɪŋ ðə lˈOᵻst pɹˈIsᵻz ɪn mˈɔɹ ðən θˈɜɹTi jˈɪɹz. kˈæʃ hˈɔɡz ɑɹ bɹˈɪŋɪŋ lˈɛs ðən fˌɪftˈin dˈɑləɹz ɐ hˈʌndɹədwˌAt ðɪs mˈʌnθ, lˈɛs ðən hˈæf ʌv wˌʌt ɪt kˈɔsts tə ɹˈAz wˈʌn.
+am_liam	ˈIəwə hˈɔɡ pɹədˈusəɹz ɑɹ ɡˈɛTɪŋ ðə lˈOᵻst pɹˈIsᵻz ɪn mˈɔɹ ðən θˈɜɹTi jˈɪɹz. kˈæʃ hˈɔɡz ɑɹ bɹˈɪŋɪŋ lˈɛs ðən fˌɪftˈin dˈɑləɹz ɐ hˈʌndɹədwˌAt ðɪs mˈʌnθ, lˈɛs ðən hˈæf ʌv wˌʌt ɪt kˈɔsts tə ɹˈAz wˈʌn.
+## n840:kotwnews-weather-1
+af_nova	ðə kˈA ˈO tˈi dˈʌbᵊlju fˈɔɹkˌæst fɔɹ wəpˈɛlO kˈWnti: tədˈA, dɹˈI ænd mˈIld fɔɹ disˈɛmbəɹ, wɪð ɐ hˈI ʌv fˈɪftiwˌʌn. tənˈIt, ɐ lˈO nˌɪɹ θˈɜɹTiθɹˌi. təmˈɑɹO, kˈOldəɹ, wɪð ɐ ʧˈæns ʌv lˈIt ɹˈAn ɔɹ snˈO.
+af_river	ðə kˈA ˈO tˈi dˈʌbᵊlju fˈɔɹkˌæst fɔɹ wəpˈɛlO kˈWnti: tədˈA, dɹˈI ænd mˈIld fɔɹ disˈɛmbəɹ, wɪð ɐ hˈI ʌv fˈɪftiwˌʌn. tənˈIt, ɐ lˈO nˌɪɹ θˈɜɹTiθɹˌi. təmˈɑɹO, kˈOldəɹ, wɪð ɐ ʧˈæns ʌv lˈIt ɹˈAn ɔɹ snˈO.
+am_liam	ðə kˈA ˈO tˈi dˈʌbᵊlju fˈɔɹkˌæst fɔɹ wəpˈɛlO kˈWnti: tədˈA, dɹˈI ænd mˈIld fɔɹ disˈɛmbəɹ, wɪð ɐ hˈI ʌv fˈɪftiwˌʌn. tənˈIt, ɐ lˈO nˌɪɹ θˈɜɹTiθɹˌi. təmˈɑɹO, kˈOldəɹ, wɪð ɐ ʧˈæns ʌv lˈIt ɹˈAn ɔɹ snˈO.
+## n840:wemp-legal-1
+af_sky	dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi.
+am_fenrir	dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi.
+am_onyx	dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi.
+## n840:wemp-legal-2
+af_sky	nˈuz tˈɔk ˌAtfˈɔɹTi. dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk.
+am_fenrir	nˈuz tˈɔk ˌAtfˈɔɹTi. dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk.
+am_onyx	nˈuz tˈɔk ˌAtfˈɔɹTi. dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk.
+## n840:wemp-legal-3
+af_sky	ðˌɪs ɪz dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk, nˈuz tˈɔk ˌAtfˈɔɹTi. fˈɪfti θˈWzᵊnd wˈɑts ʌv nˈuz ænd tˈɔk.
+am_fenrir	ðˌɪs ɪz dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk, nˈuz tˈɔk ˌAtfˈɔɹTi. fˈɪfti θˈWzᵊnd wˈɑts ʌv nˈuz ænd tˈɔk.
+am_onyx	ðˌɪs ɪz dˈʌbᵊlju ˈi ˈɛm pˈi nˈu jˈɔɹk, nˈuz tˈɔk ˌAtfˈɔɹTi. fˈɪfti θˈWzᵊnd wˈɑts ʌv nˈuz ænd tˈɔk.
+## n840:wemp-sweeper-1
+af_sky	nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_fenrir	nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_onyx	nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-2
+af_sky	nˈu jˈɔɹks nˈuz ænd tˈɔk, hˈɜɹd kˈOst tə kˈOst ˈæftəɹ dˈɑɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_fenrir	nˈu jˈɔɹks nˈuz ænd tˈɔk, hˈɜɹd kˈOst tə kˈOst ˈæftəɹ dˈɑɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_onyx	nˈu jˈɔɹks nˈuz ænd tˈɔk, hˈɜɹd kˈOst tə kˈOst ˈæftəɹ dˈɑɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-3
+af_sky	fˈɪfti θˈWzᵊnd wˈɑts fɹʌm ðə hˈɑɹt ʌv nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_fenrir	fˈɪfti θˈWzᵊnd wˈɑts fɹʌm ðə hˈɑɹt ʌv nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_onyx	fˈɪfti θˈWzᵊnd wˈɑts fɹʌm ðə hˈɑɹt ʌv nˈu jˈɔɹk. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-4
+af_sky	nˈuz æt ðə tˈɑp ænd bˈɑTəm ʌv ˈɛvəɹi ˈWəɹ. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_fenrir	nˈuz æt ðə tˈɑp ænd bˈɑTəm ʌv ˈɛvəɹi ˈWəɹ. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_onyx	nˈuz æt ðə tˈɑp ænd bˈɑTəm ʌv ˈɛvəɹi ˈWəɹ. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:wemp-sweeper-5
+af_sky	ˌʌp lˈAt? sˌO ɑɹ wi. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_fenrir	ˌʌp lˈAt? sˌO ɑɹ wi. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+am_onyx	ˌʌp lˈAt? sˌO ɑɹ wi. nˈuz tˈɔk ˌAtfˈɔɹTi, dˈʌbᵊlju ˈi ˈɛm pˈi .
+## n840:kotw-legal-1
+af_sky	kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi.
+am_fenrir	kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi.
+am_onyx	kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi.
+## n840:kotw-legal-2
+af_sky	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi. kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə.
+am_fenrir	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi. kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə.
+am_onyx	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi. kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə.
+## n840:kotw-legal-3
+af_sky	ðˌɪs ɪz kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə, hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, sˈɜɹvɪŋ wəpˈɛlO kˈWnti ænd ðə dəmˈYn ɹˈɪvəɹ vˈæli.
+am_fenrir	ðˌɪs ɪz kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə, hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, sˈɜɹvɪŋ wəpˈɛlO kˈWnti ænd ðə dəmˈYn ɹˈɪvəɹ vˈæli.
+am_onyx	ðˌɪs ɪz kˈA ˈO tˈi dˈʌbᵊlju ətˈʌmwə, hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, sˈɜɹvɪŋ wəpˈɛlO kˈWnti ænd ðə dəmˈYn ɹˈɪvəɹ vˈæli.
+## n840:kotw-sweeper-1
+af_sky	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_fenrir	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_onyx	hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-2
+af_sky	nˈuz, wˈɛðəɹ, spˈɔɹts ænd mjˈuzɪk fɔɹ sˌWθˈist ˈIəwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_fenrir	nˈuz, wˈɛðəɹ, spˈɔɹts ænd mjˈuzɪk fɔɹ sˌWθˈist ˈIəwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_onyx	nˈuz, wˈɛðəɹ, spˈɔɹts ænd mjˈuzɪk fɔɹ sˌWθˈist ˈIəwə. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-3
+af_sky	sˈʌnˌʌp tə sˈʌndˌWn. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_fenrir	sˈʌnˌʌp tə sˈʌndˌWn. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_onyx	sˈʌnˌʌp tə sˈʌndˌWn. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-4
+af_sky	jˌʊɹ nˈAbəɹz ɑɹ lˈɪsənɪŋ. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_fenrir	jˌʊɹ nˈAbəɹz ɑɹ lˈɪsənɪŋ. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_onyx	jˌʊɹ nˈAbəɹz ɑɹ lˈɪsənɪŋ. hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-sweeper-5
+af_sky	fɹˌʌm ðə bˈæŋks ʌv ðə dəmˈYn ɹˈɪvəɹ: hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_fenrir	fɹˌʌm ðə bˈæŋks ʌv ðə dəmˈYn ɹˈɪvəɹ: hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+am_onyx	fɹˌʌm ðə bˈæŋks ʌv ðə dəmˈYn ɹˈɪvəɹ: hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, kˈA ˈO tˈi dˈʌbᵊlju .
+## n840:kotw-signon-1
+af_sky	ɡˈʊd mˈɔɹnɪŋ. kˈA ˈO tˈi dˈʌbᵊlju, ətˈʌmwə, ˈIəwə, nˈW bəɡˈɪnz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ˌænd nˈW, ˌWəɹ nˈæʃənᵊl ˈænθəm.
+am_fenrir	ɡˈʊd mˈɔɹnɪŋ. kˈA ˈO tˈi dˈʌbᵊlju, ətˈʌmwə, ˈIəwə, nˈW bəɡˈɪnz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ˌænd nˈW, ˌWəɹ nˈæʃənᵊl ˈænθəm.
+am_onyx	ɡˈʊd mˈɔɹnɪŋ. kˈA ˈO tˈi dˈʌbᵊlju, ətˈʌmwə, ˈIəwə, nˈW bəɡˈɪnz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ˌænd nˈW, ˌWəɹ nˈæʃənᵊl ˈænθəm.
+## n840:kotw-signoff-1
+af_sky	ðə sˈʌn ɪz sˈɛTɪŋ ˈOvəɹ ətˈʌmwə, ænd kˈA ˈO tˈi dˈʌbᵊlju nˈW kənklˈudz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ʤˈYn ˌʌs əɡˈɛn təmˈɑɹO æt sˈʌnɹˌIz. ɡˈʊd nˈIt.
+am_fenrir	ðə sˈʌn ɪz sˈɛTɪŋ ˈOvəɹ ətˈʌmwə, ænd kˈA ˈO tˈi dˈʌbᵊlju nˈW kənklˈudz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ʤˈYn ˌʌs əɡˈɛn təmˈɑɹO æt sˈʌnɹˌIz. ɡˈʊd nˈIt.
+am_onyx	ðə sˈʌn ɪz sˈɛTɪŋ ˈOvəɹ ətˈʌmwə, ænd kˈA ˈO tˈi dˈʌbᵊlju nˈW kənklˈudz ɪts bɹˈɔdkˌæst dˈA. kˈA ˈO tˈi dˈʌbᵊlju ɪz hˈOmtWn ɹˈAdiO, ˌAtfˈɔɹTi, ˈɑpəɹˌATɪŋ wɪð fˈIv θˈWzᵊnd wˈɑts, dˈAtˌIm ˈOnli, æz lˈIsᵊnst bI ðə fˈɛdəɹəl kəmjˌunəkˈAʃənz kəmˈɪʃən. ʤˈYn ˌʌs əɡˈɛn təmˈɑɹO æt sˈʌnɹˌIz. ɡˈʊd nˈIt.
+## n840:nnd-sounder-1
+af_sky	ˈɛn ˈɛn dˈi nˈuz ɹˈAdiO.
+am_fenrir	ˈɛn ˈɛn dˈi nˈuz ɹˈAdiO.
+am_onyx	ˈɛn ˈɛn dˈi nˈuz ɹˈAdiO.
+## n840:nnd-sounder-2
+af_sky	ˈɛn ˈɛn dˈi nˈuz.
+am_fenrir	ˈɛn ˈɛn dˈi nˈuz.
+am_onyx	ˈɛn ˈɛn dˈi nˈuz.
+## n840:nnd-news-1
+af_sky	pɹˈɛzədˌɛnt klˈɪntᵊn wʌz ɪn ɡˈɑzə tədˈA, ðə fˈɜɹst əmˈɛɹəkᵊn pɹˈɛzədˌɛnt tə sˈɛt fˈʊt ˌɔn pˌæləstˈɪniənɹˌʌn tˈɛɹətˌɔɹi. hˌi wˈɑʧt mˈɛmbəɹz ʌv ðə pˈæləstˌIn nˈæʃənᵊl kˈWnsᵊl ɹˈAz ðɛɹ hˈændz tə ɹəvˈOk ðə klˈɔzᵻz ʌv ðɛɹ ʧˈɑɹTəɹ ðæt kˈɔl fɔɹ ˈɪzɹiəlz dəstɹˈʌkʃən.
+am_fenrir	pɹˈɛzədˌɛnt klˈɪntᵊn wʌz ɪn ɡˈɑzə tədˈA, ðə fˈɜɹst əmˈɛɹəkᵊn pɹˈɛzədˌɛnt tə sˈɛt fˈʊt ˌɔn pˌæləstˈɪniənɹˌʌn tˈɛɹətˌɔɹi. hˌi wˈɑʧt mˈɛmbəɹz ʌv ðə pˈæləstˌIn nˈæʃənᵊl kˈWnsᵊl ɹˈAz ðɛɹ hˈændz tə ɹəvˈOk ðə klˈɔzᵻz ʌv ðɛɹ ʧˈɑɹTəɹ ðæt kˈɔl fɔɹ ˈɪzɹiəlz dəstɹˈʌkʃən.
+am_onyx	pɹˈɛzədˌɛnt klˈɪntᵊn wʌz ɪn ɡˈɑzə tədˈA, ðə fˈɜɹst əmˈɛɹəkᵊn pɹˈɛzədˌɛnt tə sˈɛt fˈʊt ˌɔn pˌæləstˈɪniənɹˌʌn tˈɛɹətˌɔɹi. hˌi wˈɑʧt mˈɛmbəɹz ʌv ðə pˈæləstˌIn nˈæʃənᵊl kˈWnsᵊl ɹˈAz ðɛɹ hˈændz tə ɹəvˈOk ðə klˈɔzᵻz ʌv ðɛɹ ʧˈɑɹTəɹ ðæt kˈɔl fɔɹ ˈɪzɹiəlz dəstɹˈʌkʃən.
+## n840:wempnews-sounder-1
+af_sky	dˈʌbᵊlju ˈi ˈɛm pˈi nˈuz.
+am_fenrir	dˈʌbᵊlju ˈi ˈɛm pˈi nˈuz.
+am_onyx	dˈʌbᵊlju ˈi ˈɛm pˈi nˈuz.
+## n840:wempnews-news-1
+af_sky	ətˈɜɹni ʤˈɛnəɹəl dˈɛnɪs vˈækO kənsˈidᵻd tədˈA, sˈɪks wˈiks ˈæftəɹ ði əlˈɛkʃən, ˈɛndɪŋ wˈʌn ʌv ðə klˈOsɪst stˈAtwˌId ɹˈAsᵻz ɪn nˈu jˈɔɹk hˈɪstəɹi. vˈækO kˈɔld dˈɛməkɹˌæt ˈɛliət spˈɪtsəɹ tə kənɡɹˈæʧəlˌAt hˌɪm.
+am_fenrir	ətˈɜɹni ʤˈɛnəɹəl dˈɛnɪs vˈækO kənsˈidᵻd tədˈA, sˈɪks wˈiks ˈæftəɹ ði əlˈɛkʃən, ˈɛndɪŋ wˈʌn ʌv ðə klˈOsɪst stˈAtwˌId ɹˈAsᵻz ɪn nˈu jˈɔɹk hˈɪstəɹi. vˈækO kˈɔld dˈɛməkɹˌæt ˈɛliət spˈɪtsəɹ tə kənɡɹˈæʧəlˌAt hˌɪm.
+am_onyx	ətˈɜɹni ʤˈɛnəɹəl dˈɛnɪs vˈækO kənsˈidᵻd tədˈA, sˈɪks wˈiks ˈæftəɹ ði əlˈɛkʃən, ˈɛndɪŋ wˈʌn ʌv ðə klˈOsɪst stˈAtwˌId ɹˈAsᵻz ɪn nˈu jˈɔɹk hˈɪstəɹi. vˈækO kˈɔld dˈɛməkɹˌæt ˈɛliət spˈɪtsəɹ tə kənɡɹˈæʧəlˌAt hˌɪm.
+## n840:wempnews-weather-1
+af_sky	ðə dˈʌbᵊlju ˈi ˈɛm pˈi fˈɔɹkˌæst: tənˈIt, dɹˈI ænd ʧˈɪli ɪn ðə sˈɪTi, wɪð ɐ lˈO ʌv θˈɜɹTifˌɔɹ. təmˈɑɹO, mˈIldəɹ, wɪð ɐ hˈI ʌv fˈɪfti.
+am_fenrir	ðə dˈʌbᵊlju ˈi ˈɛm pˈi fˈɔɹkˌæst: tənˈIt, dɹˈI ænd ʧˈɪli ɪn ðə sˈɪTi, wɪð ɐ lˈO ʌv θˈɜɹTifˌɔɹ. təmˈɑɹO, mˈIldəɹ, wɪð ɐ hˈI ʌv fˈɪfti.
+am_onyx	ðə dˈʌbᵊlju ˈi ˈɛm pˈi fˈɔɹkˌæst: tənˈIt, dɹˈI ænd ʧˈɪli ɪn ðə sˈɪTi, wɪð ɐ lˈO ʌv θˈɜɹTifˌɔɹ. təmˈɑɹO, mˈIldəɹ, wɪð ɐ hˈI ʌv fˈɪfti.
+## n840:kotwnews-sounder-1
+af_sky	kˈA ˈO tˈi dˈʌbᵊlju nˈuz.
+am_fenrir	kˈA ˈO tˈi dˈʌbᵊlju nˈuz.
+am_onyx	kˈA ˈO tˈi dˈʌbᵊlju nˈuz.
+## n840:kotwnews-news-1
+af_sky	ˈIəwə hˈɔɡ pɹədˈusəɹz ɑɹ ɡˈɛTɪŋ ðə lˈOᵻst pɹˈIsᵻz ɪn mˈɔɹ ðən θˈɜɹTi jˈɪɹz. kˈæʃ hˈɔɡz ɑɹ bɹˈɪŋɪŋ lˈɛs ðən fˌɪftˈin dˈɑləɹz ɐ hˈʌndɹədwˌAt ðɪs mˈʌnθ, lˈɛs ðən hˈæf ʌv wˌʌt ɪt kˈɔsts tə ɹˈAz wˈʌn.
+am_fenrir	ˈIəwə hˈɔɡ pɹədˈusəɹz ɑɹ ɡˈɛTɪŋ ðə lˈOᵻst pɹˈIsᵻz ɪn mˈɔɹ ðən θˈɜɹTi jˈɪɹz. kˈæʃ hˈɔɡz ɑɹ bɹˈɪŋɪŋ lˈɛs ðən fˌɪftˈin dˈɑləɹz ɐ hˈʌndɹədwˌAt ðɪs mˈʌnθ, lˈɛs ðən hˈæf ʌv wˌʌt ɪt kˈɔsts tə ɹˈAz wˈʌn.
+am_onyx	ˈIəwə hˈɔɡ pɹədˈusəɹz ɑɹ ɡˈɛTɪŋ ðə lˈOᵻst pɹˈIsᵻz ɪn mˈɔɹ ðən θˈɜɹTi jˈɪɹz. kˈæʃ hˈɔɡz ɑɹ bɹˈɪŋɪŋ lˈɛs ðən fˌɪftˈin dˈɑləɹz ɐ hˈʌndɹədwˌAt ðɪs mˈʌnθ, lˈɛs ðən hˈæf ʌv wˌʌt ɪt kˈɔsts tə ɹˈAz wˈʌn.
+## n840:kotwnews-weather-1
+af_sky	ðə kˈA ˈO tˈi dˈʌbᵊlju fˈɔɹkˌæst fɔɹ wəpˈɛlO kˈWnti: tədˈA, dɹˈI ænd mˈIld fɔɹ disˈɛmbəɹ, wɪð ɐ hˈI ʌv fˈɪftiwˌʌn. tənˈIt, ɐ lˈO nˌɪɹ θˈɜɹTiθɹˌi. təmˈɑɹO, kˈOldəɹ, wɪð ɐ ʧˈæns ʌv lˈIt ɹˈAn ɔɹ snˈO.
+am_fenrir	ðə kˈA ˈO tˈi dˈʌbᵊlju fˈɔɹkˌæst fɔɹ wəpˈɛlO kˈWnti: tədˈA, dɹˈI ænd mˈIld fɔɹ disˈɛmbəɹ, wɪð ɐ hˈI ʌv fˈɪftiwˌʌn. tənˈIt, ɐ lˈO nˌɪɹ θˈɜɹTiθɹˌi. təmˈɑɹO, kˈOldəɹ, wɪð ɐ ʧˈæns ʌv lˈIt ɹˈAn ɔɹ snˈO.
+am_onyx	ðə kˈA ˈO tˈi dˈʌbᵊlju fˈɔɹkˌæst fɔɹ wəpˈɛlO kˈWnti: tədˈA, dɹˈI ænd mˈIld fɔɹ disˈɛmbəɹ, wɪð ɐ hˈI ʌv fˈɪftiwˌʌn. tənˈIt, ɐ lˈO nˌɪɹ θˈɜɹTiθɹˌi. təmˈɑɹO, kˈOldəɹ, wɪð ɐ ʧˈæns ʌv lˈIt ɹˈAn ɔɹ snˈO.
