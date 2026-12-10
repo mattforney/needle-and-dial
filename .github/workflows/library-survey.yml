@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, and read whole nightnews nighttalk dayprograms dayservice)
+        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, read whole nightnews nighttalk dayprograms dayservice, and the fourth pass artbell nighthosts spots smalltown dayshows)
         required: false
         default: ''
 
@@ -35,7 +35,7 @@ jobs:
           python3 - <<'EOF'
           import json, os, sys
           every = 'otr storytime nocturne tapers freeform gramophone'.split()
-          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice'.split()  # the second pass (5 Dec), only when asked
+          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice artbell nighthosts spots smalltown dayshows'.split()  # the second pass (5 Dec) on, only when asked
           asked = os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:
@@ -48,7 +48,7 @@ jobs:
   survey:
     needs: parts
     runs-on: ubuntu-latest
-    timeout-minutes: 120 # the Gramophone's 1,200 records take about 45 minutes, a request each
+    timeout-minutes: 300 # a request an item: the Gramophone's 1,200 records take about 45 minutes, Art Bell's 5,200 items about two hours
     strategy:
       fail-fast: false # one part failing keeps the others' results
       matrix:
