@@ -193,6 +193,15 @@ if (JSON.stringify(talkClock({ c: NO_TOP })[0]) !== JSON.stringify(TALK_TOP)) ba
     const sl = P.talk_clear.find((y) => y.items.some((it) => it.id === x.seg.id)), mine = segs.filter((g) => g.k === 'prog' && g.id === x.seg.id);
     const last = mine[mine.length - 1];
     if (x.end - base < last.s + last.d) bad(`${sl.sh} ${sl.dt}: listed as ending at ${fmt(x.end - base)}, before its last piece ends at ${fmt(last.s + last.d)}`);
+    // listed from its slot's start, the top of the hour, its opening break with it (a newspaper's radio column's 1:00)
+    if (x.at - base !== sl.a) bad(`${sl.sh} ${sl.dt}: listed from ${fmt(x.at - base)}, not its slot's start ${fmt(sl.a)}`);
+    // on now from the slot's start to its last piece's end: in its opening break, its pieces and its own breaks
+    for (const t of [sl.a + 1, sl.a + 200, ...segs.filter((g) => g.pi === -1 && g.s > sl.a && g.s < last.s).slice(0, 3).map((g) => g.s + 1), last.s + last.d - 1]) {
+      const c = sch.current(S, base + t);
+      if (!c.inProg || !c.head || c.head.id !== x.seg.id || c.at !== base + sl.a) bad(`${sl.sh} ${sl.dt}: at ${fmt(t)}, not on now from ${fmt(sl.a)} (${c.inProg ? 'on now from ' + fmt(c.at - base) : 'between programs'})`);
+    }
+    const up = sch.upcoming(S, base + sl.a + 1, 1)[0];
+    if (up && up.seg.id === x.seg.id && up.at === x.at) bad(`${sl.sh} ${sl.dt}: still listed as next once it has started`);
   }
 }
 // The same catalog, the same week.

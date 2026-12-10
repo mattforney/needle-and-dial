@@ -73,6 +73,7 @@ function frameDaytimer(S, week, P, segs) {
         Object.assign(o, { skip: at, lead: 0, joined: 1 }, g.out != null ? { out: Math.max(at, g.out) } : {});
       }
       if (isFileSeg(g) && s1 < g.s + g.d && o.out != null) o.out = Math.min(o.out, o.skip + (s1 - s0) - (o.lead || 0));
+      if (o.at0 != null && o.at0 < a) delete o.at0; // a show's listing from before the sign-on: from its first piece instead
       push(o, s0, s1 - s0);
     }
   };

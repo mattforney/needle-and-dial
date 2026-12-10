@@ -237,8 +237,13 @@ function makeScheduler(P, opt = {}) {
   // the listing before it, or a break inside it.
   const isStart = (S, g) => S.type === 'music' ? (g.k === 'music') : (g.k === 'prog' && (!g.pi || !!g.joined)) || ((g.k === 'signon' || g.k === 'signoff') && !g.n);
   const goesOn = (g) => (g.pi > 0 && !g.joined) || g.pi === -1 || ((g.k === 'signon' || g.k === 'signoff') && g.n > 0);
-  const upcoming = (S, now, n) => { const out = []; const c = at(S, now); let segs = c.segs, i = c.i + 1, base = c.base, week = c.week, guard = 0; while (out.length < n && guard++ < 60000) { if (i >= segs.length) { week++; base = weekStart(week); segs = forWeek(S, week); i = 0; } const g = segs[i]; if (isStart(S, g)) out.push({ at: base + g.s, seg: g }); i++; } return out; };
-  const current = (S, now) => { const c = at(S, now); if (S.type === 'music' || c.seg.k === 'prog') { let j = c.i; while (j > 0 && c.segs[j].pi && !c.segs[j].joined) j--; const g = c.segs[j]; return { seg: c.seg, head: g, at: c.base + g.s, inProg: c.seg.k === 'prog' }; } return { seg: c.seg, head: null, at: c.start, inProg: false }; };
+  // A listing's time: a talk show's from its slot's start, its opening break with it (at0, 06-talk.js); else its start.
+  const listAt = (g) => (g.at0 != null && !g.joined ? g.at0 : g.s);
+  // In a talk show's opening break: the show it opens, which is on now.
+  const opening = (c) => { for (let j = c.i + 1; j < c.segs.length && j <= c.i + 80; j++) { const g = c.segs[j]; if (g.k === 'prog') return !g.pi && g.at0 != null && !g.joined && g.at0 <= c.segs[c.i].s ? g : null; } return null; };
+  const upcoming = (S, now, n) => { const out = []; const c = at(S, now); let segs = c.segs, i = c.i + 1, base = c.base, week = c.week, guard = 0; while (out.length < n && guard++ < 60000) { if (i >= segs.length) { week++; base = weekStart(week); segs = forWeek(S, week); i = 0; } const g = segs[i]; if (isStart(S, g) && base + listAt(g) > now) out.push({ at: base + listAt(g), seg: g }); i++; } return out; };
+  // What's on now: the program a piece or (on a talk station) a break inside it belongs to, and when it's listed from.
+  const current = (S, now) => { const c = at(S, now), mid = S.type === 'talk' && c.seg.pi === -1; if (S.type === 'music' || c.seg.k === 'prog' || mid) { let j = c.i; while (j > 0 && c.segs[j].pi && !c.segs[j].joined) j--; const g = c.segs[j]; return { seg: c.seg, head: g, at: c.base + listAt(g), inProg: c.seg.k === 'prog' || mid }; } const h = opening(c); if (h) return { seg: c.seg, head: h, at: c.base + h.at0, inProg: true }; return { seg: c.seg, head: null, at: c.start, inProg: false }; };
   // Every start upcoming() would list in [from, to), each with the time its program ends.
   const between = (S, from, to) => {
     const out = []; let { segs, i, base, week } = at(S, from), cur = null;
@@ -247,8 +252,8 @@ function makeScheduler(P, opt = {}) {
       if (i >= segs.length) { week++; base = weekStart(week); segs = forWeek(S, week); i = 0; }
       const g = segs[i], t = base + g.s;
       if (cur && goesOn(g)) { cur.end = t + g.d; continue; } // the same program goes on
-      if (t >= to) break;
-      cur = null; if (isStart(S, g)) out.push(cur = { at: t, seg: g, end: t + g.d });
+      if (t >= to + HOUR) break; // a talk show's listing may start before its first piece (listAt)
+      cur = null; if (isStart(S, g)) { const L = base + listAt(g); if (L >= from && L < to) out.push(cur = { at: L, seg: g, end: t + g.d }); }
     }
     return out;
   };

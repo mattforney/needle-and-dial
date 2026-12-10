@@ -18,7 +18,8 @@
 // Control's programs' are; the end of a recording, where a show comes in several, is a place to stop too.
 // A show's recordings play in order, each stretch between its breaks a piece of its own: the first piece of a night's
 // show has pi 0, the rest count on, and its breaks have pi -1, so the show is one program on the card and in the
-// schedule's lists. Each piece loads its file again, its load gap (lead) before it.
+// schedule's lists. Its first piece carries the slot's start (at0): the lists give the show from there, the top of the
+// hour, its opening break with it, as a newspaper's radio column would (Coast to Coast AM at 1:00, not 1:06). Each piece loads its file again, its load gap (lead) before it.
 // A break is the week's fill (spots, PSAs and short features), as close to its length as they come, and the station's
 // liner as it ends, where the show comes back right after it: its sweeper, or a promo (promoPass). The interval signal
 // takes any seconds left. The week's draft picks each night's episode to fit its slot (tools/ndlib.py): one that runs
@@ -61,7 +62,7 @@ function buildTalk(S, week, P) {
   };
   // A night's show in its slot, from t to E, on its clock.
   const talkSlot = (sl, E, clock) => {
-    const recs = sl.items, endOf = (x) => (x.out != null ? x.out : (x.skip || 0) + x.d - (x.lead || 0));
+    const recs = sl.items, endOf = (x) => (x.out != null ? x.out : (x.skip || 0) + x.d - (x.lead || 0)), T0 = t; // T0: the slot's start
     let ri = 0, pos = recs[0].skip || 0, pi = 0;
     const done = () => ri >= recs.length;
     const from = (k) => (k === ri ? pos : recs[k].skip || 0);
@@ -71,7 +72,7 @@ function buildTalk(S, week, P) {
     const playTo = (k, p) => {
       for (let j = ri; j <= k; j++) {
         const x = recs[j], a = from(j), b = j < k ? endOf(x) : Math.min(p, endOf(x)), lead = x.lead || 0;
-        if (b - a >= 1) push(Object.assign({}, x, { skip: a, out: b, lead, pi: pi++, s0: x.skip || 0, e0: endOf(x) }), lead + Math.ceil(b - a));
+        if (b - a >= 1) { const p = pi++; push(Object.assign({}, x, { skip: a, out: b, lead, pi: p, s0: x.skip || 0, e0: endOf(x) }, p ? {} : { at0: T0 }), lead + Math.ceil(b - a)); } // at0: the show is listed from its slot's start
       }
       if (p >= endOf(recs[k]) - 0.5) { ri = k + 1; pos = done() ? 0 : recs[ri].skip || 0; } else { ri = k; pos = p; }
     };

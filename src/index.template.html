@@ -1560,7 +1560,9 @@ function tick(src) {
   const { S, s } = strongest();
   if (S && s > 0.15) {
     DETUNE = 0;
-    if (TUNED !== S) { if (!PEND || PEND.S !== S) PEND = { S, at: now + 0.2 }; else if (now >= PEND.at) { TUNED = S; PEND = null; PLAY = { key: '' }; dlog('tuned to ' + S.call + ' ' + S.fLabel); sayTuned(S, now); } }
+    // A station is tuned once the dial has rested on it a moment; when 840 changes hands under the dial, at once, so the
+    // station that has just given it up plays nothing past its time (a daytimer's night is off the air).
+    if (TUNED !== S) { const handover = !!TUNED && TUNED.band === S.band && TUNED.f === S.f; if (handover || (PEND && PEND.S === S && now >= PEND.at)) { TUNED = S; PEND = null; PLAY = { key: '' }; dlog('tuned to ' + S.call + ' ' + S.fLabel); sayTuned(S, now); } else if (!PEND || PEND.S !== S) PEND = { S, at: now + 0.2 }; }
   } else { PEND = null; if (TUNED) { if (!DETUNE) DETUNE = now; else if (now - DETUNE > 1.2) { TUNED = null; PLAY = { key: '' }; dlog('off station'); } } }
   if (A.retryAt && now >= A.retryAt) { A.retryAt = 0; if (PLAY.key === A.retryKey) { dlog('trying the recording again'); PLAY.key = ''; } }
   stallCheck(t);
