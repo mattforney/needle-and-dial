@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""WEMP's weeknights, 1 to 6 AM Eastern: Art Bell's Coast to Coast AM, each night the show of the same date.
+"""WEMP's weeknights, 1 to 5 AM Eastern: Art Bell's Coast to Coast AM, each night the show of the same date.
 
-Matt's calls of 9 and 10 Dec 2026: WEMP, News/Talk 840, New York, is a news and talk station at night; the 1 to 6 AM
-block on weeknights is Art Bell's, the hours his show aired in the 1990s; and each night is matched to a night of his
+Matt's calls of 9 and 10 Dec 2026: WEMP, News/Talk 840, New York, is a news and talk station at night; the 1 to 5 AM
+block on weeknights is Art Bell's (first 1 to 6, the hours his show aired in the 1990s; cut to 1 to 5 on 10 Dec, since
+the nights on the Archive don't fill five hours and a talk station's broadcast day begins at 5 AM); and each night is matched to a night of his
 show by date, 2026's calendar being 1998's and 2027's being 1999's. A weeknight is Monday to Friday night, its block
 the next morning (the show of Monday 14 December 1998 airs from 1 AM Tuesday), as Coast to Coast AM ran.
 
@@ -16,10 +17,10 @@ fourth pass's artbell part):
 A night counts if it is one recording of two hours or more (a shorter one is a fragment of a night; a night in
 several files isn't measured file by file yet), and no show airs twice in the draft.
 
-Under Coast to Coast AM's clock an hour of air holds 43:40 of the show, so the block holds 3 h 38 min: a typical
-night (2.7 h) runs out about an hour early. For what's left, the show plays again from the top, as the clock's own 2 AM
-Pacific hour repeated its 10 PM hour (\"file|seconds|title|from|to\", src/engine/03-catalog.js): about an hour for a
-typical night, more for a short one. The engine stops the show at its last break in the block.
+Under Coast to Coast AM's clock an hour of air holds 43:40 of the show, so the block holds 2 h 55 min: a typical
+night (2.7 h) runs out about 13 minutes early. For what's left, the show plays again from the top, as the clock's own
+2 AM Pacific hour repeated its 10 PM hour (\"file|seconds|title|from|to\", src/engine/03-catalog.js): about half an
+hour of it for a typical night, more for a short one. The engine stops the show at its last break in the block.
 
   python3 tools/wemp_draft.py 2026-12-14 --weeks 3 [--data research/library/artbell.json.gz] [--out DIR]
 
@@ -37,8 +38,8 @@ import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts th
 # in seconds after the hour, as src/engine/06-talk.js reads a clock.
 C2C_CLOCK = [[0, 360, 'top'], [480, 120, 'float'], [1790, 250, 'hard'], [2280, 120, 'float'], [3470, 130, 'hard']]
 PER_HOUR = 3600 - sum(b[1] for b in C2C_CLOCK)  # 2,620 s of the show an hour
-BLOCK = (1, 6)  # 1 to 6 AM Eastern
-HOLDS = (BLOCK[1] - BLOCK[0]) * PER_HOUR  # the show's seconds the block holds: 13,100
+BLOCK = (1, 5)  # 1 to 5 AM Eastern (Matt's call of 10 Dec 2026; 1 to 6 before)
+HOLDS = (BLOCK[1] - BLOCK[0]) * PER_HOUR  # the show's seconds the block holds: 10,480
 FULL = 2 * 3600  # a recording shorter than this is a fragment of a night
 SPARE = 900  # the first hour again runs this much past what the block holds, so the engine ends it at a break
 SHOW_ORDER = ['Coast to Coast AM', 'Dreamland', 'Somewhere in Time']
@@ -141,10 +142,10 @@ def draft(monday, weeks, best):
 
 
 def markdown(rows, monday, weeks):
-    lines = [f'# WEMP weeknights, 1 to 6 AM Eastern: a draft from {monday.isoformat()}, {weeks} week{"s" if weeks > 1 else ""}', '',
+    lines = [f'# WEMP weeknights, 1 to 5 AM Eastern: a draft from {monday.isoformat()}, {weeks} week{"s" if weeks > 1 else ""}', '',
              "Made by `tools/wemp_draft.py` from the fourth survey's every night of Art Bell on the Archive. Each weeknight's block, the "
              "morning after the night's date, plays the show of the same date in the year sharing the calendar where there is one, "
-             f"else the nearest match. Under Coast to Coast AM's clock the block holds {HOLDS // 3600} h {HOLDS % 3600 // 60} min of the show; "
+             f"else the nearest match. Under Coast to Coast AM's clock the block holds {round(HOLDS / 60) // 60} h {round(HOLDS / 60) % 60} min of the show; "
              "a night that runs short plays again from the top to fill it, as the clock's own repeated hour did.", '',
              '| Night | Show | Aired | How it matches | Guests or subject | Hours | Again from the top |', '|---|---|---|---|---|---|---|']
     for r in rows:

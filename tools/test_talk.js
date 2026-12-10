@@ -49,7 +49,7 @@ const slots = [
   { a: at(2, 1), e: at(2, 5), sh: 'bell', dt: '1998-12-16', p: episode('bell-wed', 1.4 * HOUR) }, // runs short
   { a: at(3, 1), e: at(3, 5), sh: 'bell', dt: '1998-12-17', p: episode('bell-thu', 2.8 * HOUR, 3) }, // three files, an hour's each
   { a: at(4, 1), e: at(4, 5), sh: 'bell', dt: '1998-12-18', p: episode('bell-fri', 2.6 * HOUR, 1, false) }, // no pauses measured
-  // the 1 to 6 AM block, the night's show then its first hour again, as Coast to Coast AM's clock repeated it
+  // a five-hour block, 1 to 6 AM, the night's show then its first hour again, as Coast to Coast AM's clock repeated it
   { a: at(5, 1), e: at(5, 6), sh: 'bell', dt: '1998-12-19', p: ((ep) => ep.concat([{ i: ep[0].i, e: ep[0].e.replace(/\|[^|]*$/, '|Night bell-sat, its first hour again|0|3600') }]))(episode('bell-sat', 2.7 * HOUR)) },
   { a: at(5, 22), e: at(6, 2), sh: 'half', dt: '2016-12-17', p: episode('half-sat', 3 * HOUR) },
   { a: at(6, 20), e: at(6, 22), sh: 'notop', dt: '2001-12-19', p: episode('notop-sun', 1.6 * HOUR) },

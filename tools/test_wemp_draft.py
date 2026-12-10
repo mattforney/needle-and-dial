@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """WEMP's weeknight draft (tools/wemp_draft.py), on a stand-in survey of Art Bell's nights:
-  - each weeknight's block is 1 to 6 AM Eastern the morning after the night's date, in its week's seconds;
+  - each weeknight's block is 1 to 5 AM Eastern the morning after the night's date, in its week's seconds;
   - a night takes the show of its date in the year sharing the calendar (1998 for 2026, 1999 for 2027); else the same
     date in the nearest year; else the nearest date in the shared year; never a fragment, a night in several files,
     a stream-only one, or a show already drafted;
@@ -47,11 +47,11 @@ check(got['2026-12-16'] is None, f"Wednesday took {got['2026-12-16']}: a night i
 check(got['2026-12-17'] == '1999-12-17', f"Thursday's show, its own stream-only: {got['2026-12-17']}")
 check(got['2026-12-18'] == '1998-12-18', f"Friday's show: {got['2026-12-18']}")
 check(len({d for d in got.values() if d}) == len([d for d in got.values() if d]), f'a show drafted twice: {got}')
-# The blocks: Tuesday to Saturday, 1 to 6 AM Eastern, in the week's seconds (a week of standard time).
+# The blocks: Tuesday to Saturday, 1 to 5 AM Eastern, in the week's seconds (a week of standard time).
 sl = cat['weeks']['2026-12-14']
 want = [(dt.date.fromisoformat(r['night']).weekday() + 1) * 86400 + 3600 for r in rows if r.get('date')]
 check([s['a'] for s in sl] == want, f"blocks at {[s['a'] for s in sl]}, not {want}")
-check(all(s['e'] - s['a'] == 5 * 3600 for s in sl), 'a block not five hours long')
+check(all(s['e'] - s['a'] == 4 * 3600 for s in sl), 'a block not four hours long')
 check(all(s['sh'] == 'c2c' and s['dt'] for s in sl), 'a block without its show or date')
 # Again from the top: the short night as much as the block needs, the long one not at all.
 for s in sl:
@@ -62,7 +62,7 @@ for s in sl:
         f, d, t, r0, r1 = s['p'][1]['e'].split('|')
         check(f == s['p'][0]['e'].split('|')[0] and r0 == '0', f"{s['dt']}: the repeat isn't the show's own file from the top")
         check(int(r1) == min(secs, W.HOLDS - secs + W.SPARE), f"{s['dt']}: plays {r1} s again for {secs} s of show")
-check(cat['sh']['c2c']['c'] == W.C2C_CLOCK and W.HOLDS == 13100, f"the clock holds {W.HOLDS} s of the show in the block")
+check(cat['sh']['c2c']['c'] == W.C2C_CLOCK and W.HOLDS == 10480, f"the clock holds {W.HOLDS} s of the show in the block")
 # 2027's nights take 1999's dates; the long one isn't repeated.
 cat2, rows2 = W.draft(dt.date(2026, 12, 28), 1, best)
 r = [x for x in rows2 if x['night'] == '2027-01-01'][0]
