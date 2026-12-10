@@ -295,6 +295,27 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   (`"file|seconds|title|from|to"`, which `applyLevels` keeps within the recording's sound), and stops at its last
   break in the block. `tools/test_wemp_draft.py` tests the draft; `research/wemp/weeknights.md` is the beta's three
   weeks.
+- **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
+  `src/engine/06-sun.js` says which has 840 at a moment. The page's dial, seek, presets, rows and tuning see only the
+  station that has it, so 840 changes hands on its own: a listener on 840 hears one station stop and the other start,
+  and within two seconds the dial's call letters, the presets and the rows follow (`holdersCheck`). The Radio Log lists
+  each one's programs only while it has 840.
+- **The daytimer's day** (`frameDaytimer`, the station's week as heard). Off the air from each sunset to the next
+  sunrise. Each day its sign-on (its announcement, then the national anthem) starts on the sign-on minute, its own week
+  plays between, cut to fit, and its sign-off (announcement, anthem) ends on the sign-off minute. A recording cut at
+  sign-on plays on from where it would be by then, as tuning in does, and a program cut so is listed from there; the
+  sign-on and the sign-off are a listing each. Its catalog gives them (`so`, `sf`), each `"file|seconds|title"` from an
+  Archive item. Until its announcer is cast, the anthem stands alone: the US Army Bands' recording, a work of the US
+  government. A daytimer with its sign-on and no programs yet is on the air with its legal ID each hour, the fill and
+  the interval signal.
+- **The skywave.** WEMP (`sky: true`) reaches the dial at night off the ionosphere, so its signal swells and sinks over
+  seconds, from full strength to about 7 dB down, and a little static comes up as it sinks: slow sums of sines on the
+  page's clock, the same moment for every listener (`skyFade` in the page). The recordings themselves are clean. Web
+  Audio only; a phone that plays through the plain audio element hears it steady.
+- **Still being built.** `tools/test_engine.js` lists both stations as awaiting their announcers (their breaks play
+  their own chimes) and as still being built: the hours their grids leave empty play the fill, then the interval
+  signal, past the minute the test allows other stations. Each comes off its list once it no longer applies, and the
+  test says so. The holiday greetings (`tools/promos.py`) are for stations with a voice.
 
 ## Promos
 

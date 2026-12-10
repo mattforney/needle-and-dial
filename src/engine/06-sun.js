@@ -47,3 +47,52 @@ const ottumwaDay = (t) => Math.floor((t + centralOffset(t) * 60) / DAY);
 const daytimerDay = (D) => [Math.ceil(sunAt(D, true) / 60) * 60, Math.floor(sunAt(D, false) / 60) * 60];
 // Whether the daytimer has 840 at moment t (else the night station does).
 function daytimerOn(t) { const [on, off] = daytimerDay(ottumwaDay(t)); return t >= on && t < off; }
+// Who has 840 at moment t: a station marked as the daytimer (sun 'day') between its sign-on and sign-off, one marked as
+// the night station (sun 'night') the rest of the time; any other station always. The page's dial, seek, presets and
+// tuning see only the stations that have their frequency now, so 840 changes hands on its own at sunrise and sunset.
+const holds = (S, t) => (S.sun === 'day' ? daytimerOn(t) : S.sun === 'night' ? !daytimerOn(t) : true);
+// The daytimer's week as heard: off the air from each sunset to the next sunrise (840 is the night station's then); on
+// each day, its sign-on's recordings (its announcement, then the anthem) from the first whole minute after sunrise,
+// its own week where it falls between, cut to fit, and its sign-off's recordings ending on the last whole minute
+// before sunset. A recording cut at its start plays on from where it would be by then, as tuning in does, and a
+// program cut so is listed from there, joined in progress (joined). Each sign-on and sign-off is one listing, its first
+// recording's n 0, the rest counting on, as a program's pieces do.
+const isFileSeg = (g) => typeof g.f === 'string' && typeof g.id === 'string';
+function frameDaytimer(S, week, P, segs) {
+  const base = weekStart(week), L = weekLen(week), so = P['signon_' + S.key] || [], sf = P['signoff_' + S.key] || [];
+  const lenOf = (xs) => xs.reduce((a, x) => a + x.d, 0), SO = lenOf(so), SF = lenOf(sf), out = [];
+  const push = (o, s, d) => { if (d > 0) out.push(Object.assign({}, o, { s, d })); };
+  // The station's own segments within [a, b), cut to fit.
+  const clip = (a, b) => {
+    for (const g of segs) {
+      const s0 = Math.max(a, g.s), s1 = Math.min(b, g.s + g.d);
+      if (s1 <= s0) continue;
+      const o = Object.assign({}, g);
+      if (isFileSeg(g) && s0 > g.s) {
+        const lead = g.lead || 0, at = (g.skip || 0) + Math.max(0, s0 - g.s - lead); // where the recording is by then
+        Object.assign(o, { skip: at, lead: 0, joined: 1 }, g.out != null ? { out: Math.max(at, g.out) } : {});
+      }
+      if (isFileSeg(g) && s1 < g.s + g.d && o.out != null) o.out = Math.min(o.out, o.skip + (s1 - s0) - (o.lead || 0));
+      push(o, s0, s1 - s0);
+    }
+  };
+  const series = (xs, at, k) => { let t = at; xs.forEach((x, i) => { push(Object.assign({}, x, { k, n: i }), t, x.d); t += x.d; }); };
+  let t = 0;
+  for (let D = Math.floor(base / DAY) - 1; D * DAY < base + L; D++) {
+    let [on, off] = daytimerDay(D);
+    on -= base; off -= base;
+    if (off <= 0 || on >= L) continue;
+    on = Math.max(on, 0); off = Math.min(off, L);
+    push({ k: 'off' }, t, on - t);
+    const a = on + SO <= off - SF ? on : null;
+    if (a == null) { push({ k: 'off' }, on, off - on); t = off; continue; } // a day too short for both (never at Ottumwa)
+    series(so, on, 'signon');
+    clip(on + SO, off - SF);
+    series(sf, off - SF, 'signoff');
+    t = off;
+  }
+  push({ k: 'off' }, t, L - t);
+  const n = { id: 0, imaging: 0 }; // the legal IDs and liners left, numbered through the week again, as buildTalk numbers them
+  for (const g of out) if (g.k in n) g.n = n[g.k]++;
+  return out;
+}

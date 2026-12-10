@@ -797,8 +797,12 @@ function described(S, seg) {
       if (S.key === 'storytime') { const sp = storyParts(seg); return { kick: sp ? 'Story · ' + sp.part : 'Story', title: sp ? sp.name : seg.t, line: [creditOf(seg.a), 'read by a LibriVox volunteer'].filter(Boolean).join(' · ') }; }
       if (S.key === 'numbers') return { kick: seg.g === 'u' ? 'Offshore radio, the 1960s' : seg.g === 's' ? 'Pirate radio · a studio tape' : seg.g === 'o' ? 'Pirate radio · the station’s own recording' : 'Pirate radio · heard off the air', title: seg.t, line: seg.x || '' };
       if (seg.cd) return { kick: seg.a + ' · chapter ' + seg.n + ' of ' + seg.of, title: seg.t, line: 'First aired ' + fmtDate(seg.y) }; // a countdown serial's
+      if (S.type === 'talk') return { kick: [seg.x, seg.a].filter((v, i, a) => v && a.indexOf(v) === i).join(' with '), title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : '' }; // the night station's shows
       return { kick: seg.a, title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' };
     case 'ad': return { kick: 'A word from our sponsor', title: seg.t, line: 'Vintage radio commercial' };
+    case 'signon': return { kick: S.call + ' signs on', title: seg.t || 'Sign-on', line: [seg.a, 'At sunrise in ' + (S.city || 'town')].filter(Boolean).join(' · ') };
+    case 'signoff': return { kick: S.call + ' signs off', title: seg.t || 'Sign-off', line: [seg.a, 'At sunset in ' + (S.city || 'town') + nightStation(S)].filter(Boolean).join(' · ') };
+    case 'off': return { kick: 'Off the air', title: S.name, line: 'From sunset to sunrise' + nightStation(S) };
     case 'poem': return { kick: 'Poetry interlude', title: seg.t, line: creditOf(seg.a) };
     case 'clip': return { kick: 'From the NASA archive', title: seg.t, line: [seg.x, yearsOf(seg.y)].filter(Boolean).join(' · ') };
     case 'num': return { kick: 'Numbers station', title: seg.t, line: seg.x || '' };
@@ -814,6 +818,8 @@ function described(S, seg) {
     default: return { kick: 'Stand by', title: S.name, line: 'Interval signal' };
   }
 }
+// The station that has the daytimer's frequency at night, for its card: ", when 840 is WEMP's".
+const nightStation = (S) => { const N = STATIONS.find((x) => x.sun === 'night' && x.band === S.band && x.f === S.f); return N ? ', when ' + N.fLabel.replace(/ AM$/, '') + ' is ' + N.call + '’s' : ''; };
 // A date, or a span of years as a catalog gives it ("1961–1963").
 const yearsOf = (y) => (/^\d{4}–\d{4}$/.test(y || '') ? y : fmtDate(y));
 // Mission time as NASA wrote it, hours and minutes from liftoff (T minus before it).
@@ -843,7 +849,7 @@ function storyParts(seg) {
   const m = seg.ser ? null : PART_OF.exec(seg.t || '');
   return { name: seg.bk, part: m ? m[2].charAt(0).toUpperCase() + m[2].slice(1).replace(/[\s:;\u2013\u2014-]+$/, '') : seg.t };
 }
-const progLabel = (S, seg) => { if (!seg) return ''; if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + sideOf(seg, ' (side ', ')') + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') { const sp = storyParts(seg), n = sp ? sp.name : seg.t; return seg.a ? n + ' (' + seg.a + ')' : n; } if (S.key === 'numbers') { const when = (seg.x || '').split(' · ').find((x) => /\b(19|20)\d\d\b/.test(x)); return seg.t + (when ? ', ' + when.replace(/^Heard /, '').replace(/, \d\d:\d\d UTC$/, '') : ''); } return seg.a + ': ' + seg.t; };
+const progLabel = (S, seg) => { if (!seg) return ''; if (seg.k === 'signon' || seg.k === 'signoff') return S.call + (seg.k === 'signon' ? ' signs on' : ' signs off'); if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + sideOf(seg, ' (side ', ')') + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') { const sp = storyParts(seg), n = sp ? sp.name : seg.t; return seg.a ? n + ' (' + seg.a + ')' : n; } if (S.key === 'numbers') { const when = (seg.x || '').split(' · ').find((x) => /\b(19|20)\d\d\b/.test(x)); return seg.t + (when ? ', ' + when.replace(/^Heard /, '').replace(/, \d\d:\d\d UTC$/, '') : ''); } return seg.a + ': ' + seg.t; };
 
 /* ---------- Audio ---------- */
 // One <audio> element, the carrier, plays everything a station sends: programs, station IDs,
@@ -1203,7 +1209,7 @@ function applyBandNoise() { if (!A.ctx) return; if (R.band === 'AM') { A.nf.type
 // carry their own. Scheduled up to a second ahead on the crash gain.
 function swCrashes() {
   if (!A.cg) return;
-  const t = A.ctx.currentTime, amt = R.on && R.band === 'SW' ? A.swAmt || 0 : 0;
+  const t = A.ctx.currentTime, amt = R.on && (R.band === 'SW' || (TUNED && TUNED.sky)) ? A.swAmt || 0 : 0; // and the skywave's crackle
   if (amt < 0.02) { if (A.cNext > t + 0.05) { A.cg.gain.cancelScheduledValues(t); A.cg.gain.setTargetAtTime(0, t, 0.02); } A.cNext = t; return; }
   if (!(A.cNext > t)) A.cNext = t + 0.05;
   while (A.cNext < t + 1) {
@@ -1468,21 +1474,43 @@ function maintain(S, c) {
   if (el.paused && !A.held && !A.blocked && !el.ended) restartCarrier();
   if (left < 25 && !PLAY.warm) { PLAY.warm = true; warmNext(c); }
 }
+// The skywave (Matt's call of 10 Dec 2026): WEMP reaches the dial at night off the ionosphere from New York, so its
+// signal swells and sinks over seconds, and a little static comes up as it sinks: slow sums of sines, from full
+// strength to about 7 dB down, the same moment for every listener. The recordings themselves are clean. Web Audio only.
+const skyFade = (t) => { const x = 0.5 * Math.sin(t * 0.37 + 1.3) + 0.3 * Math.sin(t * 0.153 + 0.4) + 0.2 * Math.sin(t * 0.061 + 2.1); return 0.45 + 0.55 * (0.5 + 0.5 * x); };
 function levels(S, s) {
   const am = R.band === 'AM', sw = R.band === 'SW', locked = !!(TUNED && S === TUNED), on = locked ? Math.pow(s, 1.5) : 0;
-  if (A.g) { ramp(A.sig.gain, on, 0.05); ramp(A.g.gain, A.fade * A.lvl, A.fade ? 0.05 : 1.2); }
+  const skyOn = !!(locked && S.sky && A.g), sky = skyOn ? skyFade(nowS()) : 1, sunk = skyOn ? 1 - sky : 0; // sunk: how far it has faded, 0 to 0.55
+  if (A.g) { ramp(A.sig.gain, on * sky, skyOn ? 0.25 : 0.05); ramp(A.g.gain, A.fade * A.lvl, A.fade ? 0.05 : 1.2); }
   else {
     const v = MUTE ? 0 : Math.min(1, on * A.fade * A.lvl * R.vol * R.vol * sleepGain()), mu = MUTE || !locked; if (Math.abs(A.el.volume - v) > 0.005) A.el.volume = v; if (A.el.muted !== mu) A.el.muted = mu;
     const vv = MUTE ? 0 : Math.min(1, on * R.vol * R.vol * sleepGain()); if (A.voice) { if (Math.abs(A.voice.volume - vv) > 0.005) A.voice.volume = vv; if (A.voice.muted !== mu) A.voice.muted = mu; } // the soft ID's player
   }
-  const n = (am ? (R.tone === 'am' ? 0.035 : 0) : 0) + (am ? 0.4 : sw ? 0.3 : 0.28) * Math.pow(1 - s, 1.7);
+  const n = (am ? (R.tone === 'am' ? 0.035 : 0) : 0) + (am ? 0.4 : sw ? 0.3 : 0.28) * Math.pow(1 - s, 1.7) + (skyOn ? (0.015 + 0.06 * sunk) * on : 0);
   ramp(A.ng.gain, n, 0.05);
   // Off a station's frequency, its whistle: higher the further off, loudest halfway in. Shortwave's crashes die away as it comes in.
   if ((am || sw) && S && s > 0.03 && s < 0.97) { ramp(A.wo.frequency, am ? 140 + Math.abs(R.f.AM - S.f) * 150 : 180 + Math.abs(R.f.SW - S.f) * 110, 0.05); ramp(A.wg.gain, (sw ? 0.08 : 0.1) * s * (1 - s), 0.05); } else ramp(A.wg.gain, 0, 0.05);
-  A.swAmt = sw ? 0.55 * Math.pow(1 - s, 1.5) : 0; swCrashes();
+  A.swAmt = sw ? 0.55 * Math.pow(1 - s, 1.5) : skyOn ? (0.03 + 0.1 * sunk) * on : 0; swCrashes();
   ramp(A.master.gain, MUTE ? 0 : R.vol * R.vol * sleepGain(), 0.08);
 }
-function bandStations(b) { return STATIONS.filter(S => S.band === b); }
+// The stations on a band's dial now: on 840, KOTW from its sign-on to its sign-off and WEMP the rest of the time
+// (holds, src/engine/06-sun.js), so the dial, seek, the presets and tuning hand 840 over at sunrise and sunset.
+function bandStations(b) { const t = nowS(); return STATIONS.filter((S) => S.band === b && holds(S, t)); }
+// When 840 changes hands, the dial's call letters, the presets and the rows on the dial follow (focus stays on 840's
+// row if it was there); the tuning follows on its own (tick), and the Radio Log lists each station's own hours.
+let HOLDERS = '';
+function holdersCheck() {
+  const t = nowS(), k = STATIONS.filter((S) => S.sun && holds(S, t)).map((S) => S.key).join();
+  if (k === HOLDERS) return;
+  const was = HOLDERS; HOLDERS = k;
+  if (!was) return;
+  dlog(`840 changes hands: now ${k}`);
+  const box = $('#rows'), el = document.activeElement, had = el && box.contains(el) ? STATIONS.find((S) => S.key === el.dataset.key) : null;
+  box.innerHTML = '';
+  drawDial(); renderPresets(); renderLog(); render();
+  if (had) { const S = had.sun ? STATIONS.find((x) => x.sun && x.f === had.f && x.band === had.band && holds(x, t)) : had, row = S && box.querySelector(`.row[data-key="${S.key}"]`); if (row) row.focus(); }
+}
+setInterval(holdersCheck, 2000);
 function signalOf(S, f) { const W = S.band === 'AM' ? 14 : S.band === 'SW' ? 25 : 0.32; const x = Math.abs(f - S.f) / W; return x >= 1 ? 0 : 1 - x * x; }
 function strongest() { const f = R.f[R.band]; let best = null, s = 0; for (const S of bandStations(R.band)) { const v = signalOf(S, f); if (v > s) { s = v; best = S; } } return { S: best, s }; }
 // Runs every 200 ms from a timer and, while the page is hidden, from the players' own progress
@@ -1889,7 +1917,7 @@ function setTitle(t) { const full = (PREVIEW ? 'Preview · ' : '') + (t ? t + ' 
 function render() {
   const now = nowS(); $('#clock').textContent = new Date(now * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   drawFlag(); if (markRow.k !== TUNED) markRow(); const card = $('#card');
-  if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${COUNT[STATIONS.length] || STATIONS.length} stations are on the air right now.</span></div>${SLEEP.offAt ? `<div class="ptitle">The sleep timer turned the radio off at ${fmtTime(SLEEP.offAt)}.</div><div class="pline">Press power to listen again. <a href="#sleeph">The sleep timer</a> is under How it works.</div>` : '<div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>'}`; return; }
+  if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${((n) => COUNT[n] || n)(STATIONS.filter((S) => holds(S, nowS())).length)} stations are on the air right now.</span></div>${SLEEP.offAt ? `<div class="ptitle">The sleep timer turned the radio off at ${fmtTime(SLEEP.offAt)}.</div><div class="pline">Press power to listen again. <a href="#sleeph">The sleep timer</a> is under How it works.</div>` : '<div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>'}`; return; }
   const dialAt = R.band + ' ' + fqOf(R.band, R.f[R.band]);
   if (nowS() - warmT < 1.2) { setTitle(dialAt); card.dataset.key = ''; card.dataset.state = 'warm'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span></div><div class="ptitle">Warming up…</div>`; return; }
   const { S, s } = strongest();
@@ -1923,7 +1951,7 @@ function renderLog() {
   if (!box.querySelector('.row')) box.innerHTML = BANDS.map((b) => `<h3 class="band-h">${b === 'SW' ? 'Shortwave' : b + ' band'}</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}" aria-describedby="fm-${S.key} on-${S.key}-0 on-${S.key}-1"></button>`).join('')).join('');
   for (const el of box.querySelectorAll('.row')) {
     const S = STATIONS.find((x) => x.key === el.dataset.key), cur = SCH.current(S, now), up = SCH.upcoming(S, now, 2);
-    const nowTxt = S.type === 'music' ? progLabel(S, cur.seg.k === 'music' ? cur.seg : null) || 'Station break' : (cur.inProg ? progLabel(S, cur.head) : 'Between programs');
+    const nowTxt = S.type === 'music' ? progLabel(S, cur.seg.k === 'music' ? cur.seg : null) || 'Station break' : cur.seg.k === 'signon' || cur.seg.k === 'signoff' ? progLabel(S, cur.seg) : (cur.inProg ? progLabel(S, cur.head) : 'Between programs');
     const sinceTxt = S.type === 'music' ? 'Now playing' : (cur.inProg ? 'On now · since ' + fmtTime(cur.at) : 'On now');
     // A row is named by its label as shown, call letters, frequency and name, from its own text (audit C1: a name must
     // hold the visible label, so a voice user can say what they see). The format and what's on are its description:
@@ -1947,7 +1975,7 @@ function renderRadioLog() {
   const from = dayStart(RL.day), to = dayStart(RL.day + 1), sel = RL.key ? STATIONS.find((S) => S.key === RL.key) : null;
   $('#rlDays').innerHTML = [0, 1, 2, 3, 4, 5, 6].map((k) => { const d = new Date(dayStart(k) * 1000); return `<button type="button" data-day="${k}" aria-pressed="${RL.day === k}">${k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : d.toLocaleDateString([], { weekday: 'long' })}<small>${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}</small></button>`; }).join('');
   $('#rlStation').innerHTML = `<option value="">All stations</option>` + STATIONS.map((S) => `<option value="${S.key}"${S.key === RL.key ? ' selected' : ''}>${S.call} ${esc(S.fLabel)} · ${esc(nameOf(S))}</option>`).join('');
-  const shows = (sel ? [sel] : STATIONS.filter((S) => S.type !== 'music')).flatMap((S) => SCH.between(S, from, to).map((u) => Object.assign(u, { S })))
+  const shows = (sel ? [sel] : STATIONS.filter((S) => S.type !== 'music')).flatMap((S) => SCH.between(S, from, to).filter((u) => !S.sun || holds(S, u.at) || holds(S, u.end - 1)).map((u) => Object.assign(u, { S }))) // 840's stations: what's on while each has it
     .sort((a, b) => a.at - b.at || STATIONS.indexOf(a.S) - STATIONS.indexOf(b.S));
   const hours = new Map();
   for (const u of shows) { const h = new Date(u.at * 1000).getHours(); if (!hours.has(h)) hours.set(h, []); hours.get(h).push(u); }

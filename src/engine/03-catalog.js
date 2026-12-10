@@ -110,6 +110,9 @@ function parseCatalog(C) {
       return { a: x.a, e: x.e, sh: x.sh, dt: x.dt || '', items, whole: items.length };
     });
     P['talkfill_' + key] = (T.fl || []).flatMap((g) => g.e.map((e) => { const [f, d, t, y] = sp(e); return { k: g.k || 'ad', id: g.i, f, d: +d, t: t || adName(f), y: y || '' }; }));
+    // A daytimer's sign-on and sign-off (so, sf: its announcement, then the anthem), each "file|seconds|title" from item
+    // i, n naming who reads or plays it.
+    for (const [k, list] of [['signon_', T.so], ['signoff_', T.sf]]) if (Array.isArray(list)) P[k + key] = list.flatMap((g) => g.e.map((e) => { const [f, d, t] = sp(e); return { k: 'prog', id: g.i, f, d: +d, t: t || '', a: g.n || '' }; }));
     Object.defineProperty(P, 'talkshows_' + key, { value: shows, enumerable: false }); // out of the way of what walks the lists
   }
   // 6925: pirate radio, each recording "file|seconds|station|line" (line: when and where it was heard), by group g:

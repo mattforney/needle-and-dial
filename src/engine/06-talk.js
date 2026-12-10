@@ -35,8 +35,9 @@ function talkClock(sh) {
 const talkSlots = (S, P) => (P['talk_' + S.key] || []).filter((x) => x.e > x.a && x.items && x.items.length);
 function buildTalk(S, week, P) {
   const L = weekLen(week), slots = talkSlots(S, P).slice().sort((x, y) => x.a - y.a), shows = P['talkshows_' + S.key] || {};
-  if (!slots.length) return [{ k: 'interval', s: 0, d: L }];
-  const pool = new Pool(P['talkfill_' + S.key] || [], rng(hash(S.key) ^ Math.imul(week + 7, 2654435761)));
+  if (!slots.length && S.sun !== 'day') return [{ k: 'interval', s: 0, d: L }]; // a daytimer with none yet: its IDs, the fill, the interval signal
+  // The fill: the station's own (fl), and any pools the station table names for it (fill: [['ads', 2]]: the commercials).
+  const pool = new Pool((P['talkfill_' + S.key] || []).concat(...(S.fill || []).map(([n]) => (Array.isArray(P[n]) ? P[n] : []))), rng(hash(S.key) ^ Math.imul(week + 7, 2654435761)));
   const segs = [], PB = P.brk || ID, ann = { id: 0, imaging: 0 };
   let t = 0;
   const push = (o, d) => { if (d > 0) { segs.push(Object.assign({}, o, { s: t, d })); t += d; } };

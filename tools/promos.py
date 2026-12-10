@@ -41,6 +41,9 @@ import blocks
 EASTERN = blocks.EASTERN
 HOLIDAY = json.loads((ROOT / 'catalog' / 'holiday.json').read_text(encoding='utf-8'))
 STATION_KEYS = [x['key'] for x in json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations']]
+# The stations with a voice: a section of their own in the scripts. One still waiting for its announcer (840's two,
+# auditioned 10 Dec 2026) has no lines to air yet, so no greetings.
+VOICED = set(re.findall(r'^== (\w+) ', (ROOT / 'tools' / 'voices' / 'scripts.txt').read_text(encoding='utf-8'), re.M))
 SEASON = ('whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'gramophone', 'nocturne')
 KIDS = {'rocket': 'cadets', 'saddle': 'buckaroos'}  # the line for an evening window of children's series
 OPENED = {'whodunit': ['shows'], 'midnight': ['shows'], 'rocket': ['shows'], 'saddle': ['shows'], 'laugh': ['shows'],
@@ -78,7 +81,7 @@ def windows(k, cat):
     add('mission', start, sec(et(y, 12, 24, *APOLLO)), 'apollo')
     add('tapers', sec(et(y, 12, 26)), sec(et(y, 12, 31, 21)), 'nye')
     add('tapers', sec(et(y, 12, 26)), sec(et(y + 1, 1, 1, 20)), 'newyear')
-    for key in STATION_KEYS:  # the greetings
+    for key in [k for k in STATION_KEYS if k in VOICED]:  # the greetings
         add(key, sec(et(y, 12, 24, 6)), sec(et(y, 12, 26, 3)), 'christmas-greeting')
         add(key, sec(et(y, 12, 31, 6)), sec(et(y + 1, 1, 2, 3)), 'newyear-greeting')
 

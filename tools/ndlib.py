@@ -20,7 +20,7 @@ TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
 SITE = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))  # the site's address, and whether it's listed
 _SCHEDULE = TABLE['schedule']
 STARTS = {st['key']: st['start'] for st in TABLE['stations'] if st.get('start')}  # a station's first week, if it starts later
-ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'holiday']
+ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'wemp', 'kotw', 'holiday']
 EPOCH = datetime.datetime.fromisoformat(_SCHEDULE['epoch']['at'].replace('Z', '+00:00'))
 WEEK = datetime.timedelta(days=7)
 EASTERN = datetime.date.fromisoformat(_SCHEDULE['eastern']['from'])  # weeks from this Monday on Eastern time (audit C4)
@@ -106,6 +106,8 @@ def head_catalog(week=None, left_off=True):
             out['storytime'] = story_crate(blocks.story_lib(lib, k, sn) if nights else lib, k, left.get('storytime'))
             if sn:
                 out['storytime']['n'] = sn
+    for key in [x for x in out if isinstance(out[x], dict) and isinstance(out[x].get('weeks'), dict)]:
+        out[key] = talk_week(out[key], k)
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
     elif 'holiday' in out and not holiday_in(out['holiday'], k, countdown=False):
@@ -125,6 +127,15 @@ def head_catalog(week=None, left_off=True):
         out['numbers'] = numbers_crate(lib, k)
         if 'holiday' in out and holiday_in(out['holiday'], k, countdown=False) and lib.get('h') and out['numbers']['p']:
             out['numbers']['h'] = lib['h']  # its Christmas and New Year's shows, with the other stations' holiday programs
+    return out
+
+
+def talk_week(lib, k):
+    """A talk station's catalog for schedule week k (src/engine/06-talk.js): its grid's slots drafted week by week,
+    under the Monday each week starts (weeks: {'YYYY-MM-DD': [slot, ...]}: WEMP's weeknights, tools/wemp_draft.py),
+    stand as that week's grid (sl), none in a week with no draft; its shows, fill, sign-on and sign-off as they are."""
+    out = {x: v for x, v in lib.items() if x != 'weeks'}
+    out['sl'] = lib['weeks'].get(week_date(k), [])
     return out
 
 
