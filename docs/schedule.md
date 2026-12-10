@@ -252,6 +252,40 @@ every one.
     order. Each show's place comes from a hash of its own Archive item and file, so a show added to the library or
     taken out of it moves the others by its length and leaves their order alone.
 
+## 840: the night station and the daytimer (being built)
+
+Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what is decided and what is built.
+
+- **Two stations on one frequency.** By night, 840 is WEMP, a New York clear channel in news and talk. By day it is
+  KOTW, a full-service daytimer licensed to Ottumwa, Iowa: a Class D station on the clear channel, as real daytimers
+  sat on WHAS's 840 and WABC's 770, off the air at night so the clear channel's skywave could come through. Both lean
+  on programs of the 1990s and 2000s, with the 1970s to the 2020s to fill gaps.
+- **The sun decides who has it.** KOTW signs on at the first whole minute at or after Ottumwa's sunrise and off at the
+  last whole minute at or before its sunset, each day's own ("each day of programming should be timed to Ottumwa's
+  actual sunrise and sunset that day"). From its sign-off to its next sign-on, 840 is WEMP's. The moments are the same
+  for every listener (`sunAt`, `daytimerDay` and `daytimerOn` in `src/engine/06-sun.js`, NOAA's solar calculator's
+  equations at Ottumwa's coordinates). `tools/test_sun.js` holds them to Matt's figures and to published tables for
+  Ottumwa, and Central time to the time-zone database.
+- **Grids.** WEMP's slots are in Eastern time, KOTW's in Central. The page shows both in the listener's own zone.
+- **Program clocks** (built: `src/engine/06-talk.js`, a station of type `talk`). Each of WEMP's shows keeps its own
+  clock at full length, since shows take different breaks and change them over the years. A clock is the breaks a
+  show takes each hour:
+  - **top:** the top of the hour's break, with the legal ID at :00 exactly. Every show gets one, named in its clock or
+    not. Coast to Coast AM's runs :00 to :06.
+  - **hard:** a fixed break, like Coast to Coast AM's at :29:50 and :57:50. The show stops at the pause in its talk
+    nearest the mark, within a minute, and comes back at the mark plus the break's length, so the clock keeps time.
+  - **float:** a floating break, like the network's from :08 and :38. The show stops at the first pause after the
+    mark, within three minutes, and the break runs its length from there.
+
+  A show stops and picks up where it left off, at the pauses its levels measure, as Mission Control's tapes do for
+  the hour. A break is the week's fill (spots, PSAs and short features) with the station's liner as the show comes
+  back. A station's catalog gives its shows and clocks, the grid's slots with each night's episode, and the fill.
+  `tools/test_talk.js` holds a test week to the rules.
+- **Coast to Coast AM only as Art Bell's show.** Each night is tied to one date, its Art Bell show's: 2026's calendar is
+  1998's and 2027's is 1999's, so where the library allows, a night plays the show of the same date and weekday 28 years
+  before. The night's news update (written from that date's sources, for Matt's approval) and its weather (NOAA's
+  records of that night and the next day) come from the same date. One update a night, at the top of each hour.
+
 ## Promos
 
 - From 14 December 2026 (Matt's calls of 7 Dec, in the doc "Sweepers for the program blocks: scripts"), every other
