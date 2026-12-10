@@ -734,7 +734,11 @@ async function partsLate(browser) {
   else {
     const before = await rows();
     if (before.includes('gramophone')) problems.push('the Gramophone is on the dial before its file is in');
-    if (before.length !== OWN[0].parts.length - 1) problems.push(`${before.length} stations on the dial before the Gramophone's file is in; expected every other station with a part, ${OWN[0].parts.length - 1} (the Jukebox's records aren't served here)`);
+    // and the stations whose records ride in the week's own file (840's), each while it has its frequency
+    const partKeys = OWN[0].parts.map((src) => JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), src), 'utf8')).k);
+    const inWeek = await page.evaluate((pk) => window.SKY.STATIONS.filter((S) => !pk.includes(S.key) && (!S.sun || window.SKY.holds(S, Date.now() / 1000))).map((S) => S.key), partKeys);
+    const want = OWN[0].parts.length - 1 + inWeek.length;
+    if (before.length !== want) problems.push(`${before.length} stations on the dial before the Gramophone's file is in; expected every other station with a part, ${OWN[0].parts.length - 1} (the Jukebox's records aren't served here)${inWeek.length ? ', and ' + inWeek.join(', ') + ' from the week\'s own file' : ''}`);
     const card = await page.evaluate(() => { window.SKY.power(true); return new Promise((ok) => setTimeout(() => { window.SKY.sweepTo('AM', 1340, 1); setTimeout(() => ok(document.querySelector('#card').textContent), 600); }, 1500)); }); // past the warm-up
     if (!/WGPN 1340 AM: tuning in/.test(card)) problems.push(`the needle on 1340 AM before the Gramophone's file is in: “${card.slice(0, 120)}”`);
     await page.waitForFunction(() => [...document.querySelectorAll('#rows .row')].some((el) => el.dataset.key === 'gramophone'), null, { timeout: 12000 }).catch(() => {});
