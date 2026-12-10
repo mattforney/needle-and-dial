@@ -91,6 +91,18 @@ function parseCatalog(C) {
   // the page hasn't the levels of still ends where the snapshot's does, and the page's week is the snapshot's.
   // Each tape keeps its own, out of the way of what copies a tape into a segment, so holding a tape out keeps the rest's.
   if (M.ends && M.ends.length === P.tapes.length) P.tapes.forEach((x, j) => Object.defineProperty(x, 'ends', { value: M.ends[j], enumerable: false }));
+  // A news and talk station's week (type 'talk', src/engine/06-talk.js), a catalog of its own under its key: its shows
+  // (sh: each one's name n, host a and clock c), its grid's slots (sl: each a show sh from a to e, seconds into the week,
+  // the night's episode p, its recordings in order, "file|seconds|title" from item i, and the date it aired, dt), and its
+  // fill for the breaks (fl: spots, PSAs and short features, each "file|seconds|title|year" from item i, of kind k). A
+  // slot's recordings go under items, so its levels apply to them; one held out takes the night's episode with it (whole).
+  for (const [key, T] of Object.entries(C)) {
+    if (!T || !Array.isArray(T.sl)) continue;
+    const shows = T.sh || {};
+    P['talk_' + key] = T.sl.map((x) => { const sh = shows[x.sh] || {}, items = (x.p || []).map((q) => { const [f, d, t] = sp(q.e); return { k: 'prog', id: q.i, f, d: +d, t: t || sh.n || '', a: sh.a || sh.n || '', x: sh.n || '', y: x.dt || '' }; }); return { a: x.a, e: x.e, sh: x.sh, dt: x.dt || '', items, whole: items.length }; });
+    P['talkfill_' + key] = (T.fl || []).flatMap((g) => g.e.map((e) => { const [f, d, t, y] = sp(e); return { k: g.k || 'ad', id: g.i, f, d: +d, t: t || adName(f), y: y || '' }; }));
+    Object.defineProperty(P, 'talkshows_' + key, { value: shows, enumerable: false }); // out of the way of what walks the lists
+  }
   // 6925: pirate radio, each recording "file|seconds|station|line" (line: when and where it was heard), by group g:
   // n North American pirates off the air, s pirates' studio tapes, o the pirates' own recordings of their shows, u the
   // 1960s British offshore stations. Between
