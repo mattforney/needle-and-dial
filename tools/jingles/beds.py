@@ -108,6 +108,34 @@ QUERIES = {
         'collection:netlabels AND licenseurl:*publicdomain* AND subject:(electronic OR ambient OR electronica OR downtempo)',
         'collection:netlabels AND licenseurl:*publicdomain* AND subject:(indie OR rock OR pop OR folk OR jazz)',
     ],
+    # The stations to come (Matt's calls of 10 Dec 2026): contemporary-sounding beds, not 78s. KOTW, the Ottumwa
+    # daytimer: folk or country. WEMP, the New York news/talk station, and the two newscasts' sounders (NND News Radio's
+    # national news, WEMP News's local): news-sounding. And a modern recording of the national anthem, for KOTW's
+    # sign-on and sign-off. The US military bands' recordings are works of the US government, public domain whatever
+    # their year (GOV below); the music on them still has to be: a traditional tune, or a band member's own.
+    'kotw': [
+        'mediatype:audio AND (creator:("country current") OR title:("country current"))',
+        'mediatype:audio AND creator:("air force band" OR "army band" OR "marine band" OR "navy band" OR "coast guard band" OR "army field band") AND '
+        '(title:(bluegrass OR country OR breakdown OR reel OR hoedown OR fiddle OR traveler OR "soldier\'s joy" OR "turkey in the straw" OR "old joe clark" '
+        'OR "salt creek" OR "blackberry blossom" OR "cripple creek") OR subject:(bluegrass OR country OR folk))',
+        'collection:netlabels AND licenseurl:*publicdomain* AND subject:(folk OR country OR bluegrass OR americana OR acoustic OR banjo)',
+        'mediatype:audio AND licenseurl:*publicdomain* AND (title:(bluegrass OR banjo OR fiddle OR "country") OR subject:(bluegrass OR banjo OR "country music"))',
+    ],
+    'wemp': [
+        'mediatype:audio AND licenseurl:*publicdomain* AND (title:(news OR "news theme" OR newsroom OR headlines OR bulletin OR breaking OR newscast) OR '
+        'subject:("news theme" OR "news music" OR jingle OR sting OR bumper OR "radio imaging"))',
+        'collection:netlabels AND licenseurl:*publicdomain* AND subject:(electronic OR corporate OR cinematic OR orchestral OR soundtrack)',
+        'mediatype:audio AND (description:freepd OR title:freepd OR subject:freepd)',
+    ],
+    'news': [
+        'mediatype:audio AND creator:("herald trumpets" OR "air force band" OR "army band" OR "navy band" OR "marine band" OR "army field band") AND '
+        '(title:(fanfare OR flourish OR sting OR "call to") OR subject:(fanfare))',
+        'mediatype:audio AND licenseurl:*publicdomain* AND (title:(fanfare OR stinger OR sting OR sounder OR "news intro" OR "news open") OR subject:(fanfare OR sting))',
+    ],
+    'anthem': [
+        'mediatype:audio AND title:("star spangled banner" OR "star-spangled banner" OR "national anthem") AND '
+        'creator:(navy OR army OR "air force" OR marine OR "coast guard" OR "herald trumpets")',
+    ],
     'tapers': [
         'collection:etree AND licenseurl:*publicdomain*',
         'collection:78rpm AND title:("dippermouth" OR "snake rag" OR "tiger rag" OR "royal garden blues")',
@@ -116,6 +144,22 @@ QUERIES = {
     ],
 }
 FIELDS = 'identifier,title,year,date,creator,licenseurl'
+
+# Beyond the Archive, for the stations to come (10 Dec): Wikimedia Commons, which keeps the US military bands' own
+# recordings with their sources and the reason each is public domain, searched with its API; and FreePD, whose
+# recordings their makers released into the public domain (CC0). A Commons file counts only if its licence there
+# is public domain or CC0.
+COMMONS = {
+    'anthem': ['"Star-Spangled Banner" band filetype:audio', '"Star Spangled Banner" instrumental filetype:audio'],
+    'kotw': ['bluegrass filetype:audio', 'banjo band filetype:audio', '"Arkansas Traveler" filetype:audio', '"Soldier\'s Joy" filetype:audio',
+             '"Turkey in the Straw" filetype:audio', '"Old Joe Clark" filetype:audio', 'fiddle "Air Force" filetype:audio',
+             'country "Air Force Band" filetype:audio', 'Shenandoah band filetype:audio', '"Simple Gifts" band filetype:audio'],
+    'wemp': ['fanfare "Air Force Band" filetype:audio', 'fanfare "Army Band" filetype:audio', 'fanfare "Navy Band" filetype:audio',
+             'fanfare "Marine Band" filetype:audio', '"Herald Trumpets" filetype:audio', '"Ceremonial Brass" filetype:audio'],
+}
+COMMONS['news'] = COMMONS['wemp']
+FREEPD = {'kotw': ['upbeat', 'world', 'misc', 'comedy'], 'wemp': ['epic', 'electronic', 'upbeat', 'scoring'], 'news': ['epic', 'electronic', 'scoring']}
+COMMONS_API = 'https://commons.wikimedia.org/w/api.php?'
 
 
 def get(url, tries=4):
@@ -132,9 +176,16 @@ def year_of(md):
     return None
 
 
+# A recording by one of the US military bands is a work of the US government, public domain whatever its year.
+GOV = re.compile(r"\b(united states|u\.\s?s\.)\s+(navy|army|air force|marine|coast guard)\b|\b(navy|army|air force|marine|coast guard|army field) band\b|"
+                 r"country current|herald trumpets|the president'?s own|pershing'?s own", re.I)
+
+
 def public(md):
     lic = str(md.get('licenseurl') or '')
-    return 'publicdomain' in lic, lic
+    cre = md.get('creator')
+    cre = ' '.join(cre) if isinstance(cre, list) else str(cre or '')
+    return 'publicdomain' in lic or bool(GOV.search(cre)), lic or ('US government work' if GOV.search(cre) else '')
 
 
 def audio_files(files):
@@ -151,6 +202,52 @@ def audio_files(files):
             length = int(m.group(1)) * 60 + int(m.group(2)) if m else 0
         out.append({'name': name, 'format': fmt, 'length': round(length, 1), 'source': f.get('source', '')})
     out.sort(key=lambda f: (f['name'].startswith('_'), f['source'] != 'derivative', f['name']))
+    return out
+
+
+def strip_html(x):
+    import html
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', str(x or '')))).strip()
+
+
+def commons_search(q):
+    """Audio files on Wikimedia Commons for a search, with their licence, author, source and length."""
+    url = COMMONS_API + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': q, 'gsrnamespace': 6,
+                                                'gsrlimit': 50, 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata|metadata',
+                                                'iiextmetadatafilter': 'LicenseShortName|Artist|ImageDescription|DateTimeOriginal|Credit|UsageTerms'})
+    pages = json.loads(get(url)).get('query', {}).get('pages', {})
+    out = []
+    for pg in sorted(pages.values(), key=lambda p: p.get('index', 0)):
+        ii = (pg.get('imageinfo') or [{}])[0]
+        if not str(ii.get('mime', '')).startswith(('audio/', 'application/ogg')):
+            continue
+        em = {k: strip_html(v.get('value')) for k, v in (ii.get('extmetadata') or {}).items()}
+        lic = em.get('LicenseShortName', '')
+        length = None
+        for m in ii.get('metadata') or []:
+            if m.get('name') in ('length', 'playtime_seconds', 'duration'):
+                try:
+                    length = round(float(m.get('value')), 1)
+                except (TypeError, ValueError):
+                    pass
+        out.append({'source': 'commons', 'identifier': pg['title'], 'title': pg['title'][5:], 'creator': em.get('Artist', ''),
+                    'year': (re.match(r'\d{4}', em.get('DateTimeOriginal', '')) or [None])[0], 'license': lic,
+                    'pd_mark': bool(re.search(r'public domain|^PD|CC0', lic, re.I)), 'credit': em.get('Credit', ''),
+                    'notes': em.get('ImageDescription', '')[:400], 'url': ii.get('url'), 'page': ii.get('descriptionurl'),
+                    'files': [{'name': pg['title'][5:], 'length': length or 0}]})
+    return out
+
+
+def freepd(cat):
+    """FreePD's tracks in one category: its makers released every one into the public domain (CC0)."""
+    page = get(f'https://freepd.com/{cat}.php').decode('utf-8', 'replace')
+    out = []
+    for m in re.finditer(r'(?:src|href)=["\']([^"\']*?/music/([^"\'/]+?)\.mp3)["\']', page):
+        path, name = m.group(1), urllib.parse.unquote(m.group(2))
+        after = strip_html(page[m.end():m.end() + 1500])[:300]
+        out.append({'source': 'freepd', 'identifier': 'freepd:' + name, 'title': name, 'creator': (re.search(r'by ([A-Z][\w.]+(?: [A-Z][\w.]+)*)', after) or [None, ''])[1],
+                    'year': None, 'license': 'CC0 (FreePD)', 'pd_mark': True, 'notes': after, 'category': cat,
+                    'url': urllib.parse.urljoin('https://freepd.com/', urllib.parse.quote(urllib.parse.unquote(path), safe='/')), 'page': f'https://freepd.com/{cat}.php', 'files': [{'name': name + '.mp3', 'length': 0}]})
     return out
 
 
@@ -203,6 +300,45 @@ def search(out):
                 lines.append(f"   {rec['year'] or '????'} {'PD ' if rec['pd_mark'] else ''}{ident} | {rec['title']} | {cre[:80]} | "
                              + ', '.join(f"{f['name'][:60]} ({f['length']:.0f}s)" for f in files[:3]))
                 time.sleep(0.2)
+    for station, queries in COMMONS.items():
+        if station in done:
+            continue
+        found.setdefault(station, [])
+        lines.append(f'== {station}: Wikimedia Commons')
+        for q in queries:
+            try:
+                hits = commons_search(q)
+            except Exception as e:
+                lines.append(f'-- {q}: search failed: {e}')
+                continue
+            lines.append(f'-- {q}: {len(hits)} files')
+            for rec in hits:
+                if (station, rec['identifier']) in seen:
+                    continue
+                seen.add((station, rec['identifier']))
+                rec['query'] = q
+                found[station].append(rec)
+                lines.append(f"   {'PD ' if rec['pd_mark'] else '-- '}{rec['title']} | {rec['creator'][:90]} | {rec['license']} | "
+                             f"{rec['files'][0]['length'] if rec['files'] else '?'}s | {rec['notes'][:160]}")
+            time.sleep(0.5)
+    for station, cats in FREEPD.items():
+        if station in done:
+            continue
+        found.setdefault(station, [])
+        lines.append(f'== {station}: FreePD (CC0)')
+        for cat in cats:
+            try:
+                hits = freepd(cat)
+            except Exception as e:
+                lines.append(f'-- {cat}: failed: {e}')
+                continue
+            lines.append(f'-- freepd {cat}: {len(hits)} tracks')
+            for rec in hits:
+                if (station, rec['identifier']) in seen:
+                    continue
+                seen.add((station, rec['identifier']))
+                found[station].append(rec)
+                lines.append(f"   PD {rec['title']} | {rec['creator']} | {rec['notes'][:200]}")
     with open(os.path.join(out, 'search.json'), 'w', encoding='utf-8') as f:
         json.dump(found, f, ensure_ascii=False, indent=1)
     with open(os.path.join(out, 'search.txt'), 'w', encoding='utf-8') as f:
@@ -353,10 +489,12 @@ def analyze(x, c, out):
 
 
 def fetch(c, cache):
+    """The pick's recording: from the Archive by its item and file, or from its url (Commons, FreePD)."""
     src = os.path.join(cache, re.sub(r'[^\w.-]+', '_', c['identifier'] + '__' + c['file']))
     if not os.path.exists(src):
+        url = c.get('url') or 'https://archive.org/download/' + urllib.parse.quote(c['identifier']) + '/' + urllib.parse.quote(c['file'])
         with open(src, 'wb') as f:
-            f.write(get('https://archive.org/download/' + urllib.parse.quote(c['identifier']) + '/' + urllib.parse.quote(c['file'])))
+            f.write(get(url))
     return src
 
 
@@ -426,9 +564,15 @@ def render(out):
     cache = os.path.join(tempfile.gettempdir(), 'beds-src')  # the recordings themselves stay off the branch
     os.makedirs(cache, exist_ok=True)
     for key, cands in picks.items():
-        st = stations[key]
-        legal = next(c for c in st['clips'] if c['kind'] == 'legal' and c['id'] == 'legal-1')
-        voice = decode(os.path.join(ROOT, 'audio', 'announcements', legal['file']))
+        if key in stations:
+            st = stations[key]
+            legal = next(c for c in st['clips'] if c['kind'] == 'legal' and c['id'] == 'legal-1')
+            voice = decode(os.path.join(ROOT, 'audio', 'announcements', legal['file']))
+        else:  # a station not voiced yet (the stations to come): its beds cut as they would be, under silence the length of an ID
+            import numpy as np
+            st = {'call': key.upper(), 'name': key, 'voice': None}
+            legal = {'id': 'legal-1', 'text': '(no voice yet)', 'voice': [0.3, 3.5]}
+            voice = np.zeros(int(3.8 * SR), dtype=np.float32)
         entry = {'key': key, 'call': st['call'], 'name': st['name'], 'voice': st['voice'], 'legal': {'id': legal['id'], 'text': legal['text']}, 'beds': []}
         for c in cands:
             src = fetch(c, cache)
