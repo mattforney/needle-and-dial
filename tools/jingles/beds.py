@@ -132,7 +132,7 @@ QUERIES = {
         '(title:(fanfare OR flourish OR sting OR "call to") OR subject:(fanfare))',
         'mediatype:audio AND licenseurl:*publicdomain* AND (title:(fanfare OR stinger OR sting OR sounder OR "news intro" OR "news open") OR subject:(fanfare OR sting))',
     ],
-    'anthem': [
+    'kotw-anthem': [
         'mediatype:audio AND title:("star spangled banner" OR "star-spangled banner" OR "national anthem") AND '
         'creator:(navy OR army OR "air force" OR marine OR "coast guard" OR "herald trumpets")',
     ],
@@ -150,7 +150,7 @@ FIELDS = 'identifier,title,year,date,creator,licenseurl'
 # recordings their makers released into the public domain (CC0). A Commons file counts only if its licence there
 # is public domain or CC0.
 COMMONS = {
-    'anthem': ['"Star-Spangled Banner" band filetype:audio', '"Star Spangled Banner" instrumental filetype:audio'],
+    'kotw-anthem': ['"Star-Spangled Banner" band filetype:audio', '"Star Spangled Banner" instrumental filetype:audio'],
     'kotw': ['bluegrass filetype:audio', 'banjo band filetype:audio', '"Arkansas Traveler" filetype:audio', '"Soldier\'s Joy" filetype:audio',
              '"Turkey in the Straw" filetype:audio', '"Old Joe Clark" filetype:audio', 'fiddle "Air Force" filetype:audio',
              'country "Air Force Band" filetype:audio', 'Shenandoah band filetype:audio', '"Simple Gifts" band filetype:audio'],
@@ -162,7 +162,7 @@ FREEPD = {'kotw': ['upbeat', 'world', 'misc', 'comedy'], 'wemp': ['epic', 'elect
 COMMONS_API = 'https://commons.wikimedia.org/w/api.php?'
 # What the page calls each set of picks for the stations to come, before any of them has a voice.
 STANDIN = {'kotw': ('KOTW', 'Hometown Radio 840'), 'wemp': ('WEMP', 'News/Talk 840'), 'nnd': ('NND', 'NND News Radio'),
-           'wempnews': ('WEMP', 'WEMP News'), 'anthem': ('KOTW', 'Sign-on and sign-off: the anthem')}
+           'wempnews': ('WEMP', 'WEMP News'), 'kotw-anthem': ('KOTW', 'Sign-on and sign-off: the anthem')}
 
 
 def get(url, tries=4):
@@ -535,8 +535,15 @@ def jingles(out):
     jm = os.path.join(ROOT, 'audio', 'jingles', 'manifest.json')
     stored = {s['key'] for s in json.load(open(jm, encoding='utf-8'))['stations']} if os.path.exists(jm) else set()
     picks = {k: v for k, v in picks.items() if k not in stored}
-    if not picks:  # every picked bed already has its jingles: nothing to mix, and no manifest to write
-        print('jingles: every station in jingles.json has its jingles in audio/jingles')
+    # A bed picked for something other than the legal IDs (a newscast's sounder, KOTW's anthem: its 'for'), or for a
+    # station with no voice yet (840's two until their announcers are cast, 10 Dec 2026), waits: it is mixed once its
+    # voice is recorded, by the step that makes its kind.
+    later = [k for k, v in picks.items() if v.get('for') or k not in stations]
+    for k in later:
+        print(f"jingles: {k} waits ({picks[k].get('for') or 'its voice is not recorded yet'})")
+    picks = {k: v for k, v in picks.items() if k not in later}
+    if not picks:  # nothing to mix now, and no manifest to write
+        print('jingles: nothing to mix now; every other station in jingles.json has its jingles in audio/jingles')
         return
     cache = os.path.join(tempfile.gettempdir(), 'beds-src')
     os.makedirs(cache, exist_ok=True)

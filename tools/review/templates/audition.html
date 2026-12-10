@@ -213,7 +213,7 @@ $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('#picks').textContent); $('#copied').textContent = 'Copied. Paste it into the chat.'; }
   catch (e) { const r = document.createRange(); r.selectNodeContents($('#picks')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#copied').textContent = 'Selected: copy it with your keyboard or the menu.'; }
 });
-$('#nvoices').textContent = WORDS[voices.length] || String(voices.length);
+const nv = $('#nvoices'); if (nv) nv.textContent = WORDS[voices.length] || String(voices.length); // the count in the lede, if its copy has the place for it
 renderAll();
 }
 </script>
