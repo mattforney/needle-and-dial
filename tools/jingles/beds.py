@@ -127,7 +127,7 @@ QUERIES = {
         'collection:netlabels AND licenseurl:*publicdomain* AND subject:(electronic OR corporate OR cinematic OR orchestral OR soundtrack)',
         'mediatype:audio AND (description:freepd OR title:freepd OR subject:freepd)',
     ],
-    'news': [
+    'nnd': [
         'mediatype:audio AND creator:("herald trumpets" OR "air force band" OR "army band" OR "navy band" OR "marine band" OR "army field band") AND '
         '(title:(fanfare OR flourish OR sting OR "call to") OR subject:(fanfare))',
         'mediatype:audio AND licenseurl:*publicdomain* AND (title:(fanfare OR stinger OR sting OR sounder OR "news intro" OR "news open") OR subject:(fanfare OR sting))',
@@ -157,9 +157,12 @@ COMMONS = {
     'wemp': ['fanfare "Air Force Band" filetype:audio', 'fanfare "Army Band" filetype:audio', 'fanfare "Navy Band" filetype:audio',
              'fanfare "Marine Band" filetype:audio', '"Herald Trumpets" filetype:audio', '"Ceremonial Brass" filetype:audio'],
 }
-COMMONS['news'] = COMMONS['wemp']
-FREEPD = {'kotw': ['upbeat', 'world', 'misc', 'comedy'], 'wemp': ['epic', 'electronic', 'upbeat', 'scoring'], 'news': ['epic', 'electronic', 'scoring']}
+COMMONS['nnd'] = COMMONS['wemp']
+FREEPD = {'kotw': ['upbeat', 'world', 'misc', 'comedy'], 'wemp': ['epic', 'electronic', 'upbeat', 'scoring'], 'nnd': ['epic', 'electronic', 'scoring']}
 COMMONS_API = 'https://commons.wikimedia.org/w/api.php?'
+# What the page calls each set of picks for the stations to come, before any of them has a voice.
+STANDIN = {'kotw': ('KOTW', 'Hometown Radio 840'), 'wemp': ('WEMP', 'News/Talk 840'), 'nnd': ('NND', 'NND News Radio'),
+           'wempnews': ('WEMP', 'WEMP News'), 'anthem': ('KOTW', 'Sign-on and sign-off: the anthem')}
 
 
 def get(url, tries=4):
@@ -508,7 +511,14 @@ def music_of(c, src):
 
 
 def make(x, voice, vspan, kind):
-    """A jingle and its bed alone: the voice over x cut the given way and levelled (see the top)."""
+    """A jingle and its bed alone: the voice over x cut the given way and levelled (see the top). The 'whole'
+    way is a recording that airs entire (KOTW's anthem at sign-on and sign-off): all of it, at -20 LUFS."""
+    if kind == 'whole':
+        import numpy as np
+        y = x * (10 ** ((-20 - lufs(x)) / 20))
+        peak = float(np.max(np.abs(y))) or 1.0
+        y = y * min(1.0, 10 ** (-2 / 20) / peak)  # a -2 dBFS sample ceiling, as the jingles keep
+        return y, y
     P, L, intro, (w0, w1) = plan(kind, vspan)
     part = excerpt(x, kind, L)
     level = max(lufs(part[int(w0 * SR):int(w1 * SR)]), lufs(part))  # where it plays alone, and all of it: -20 LUFS at most
@@ -570,7 +580,8 @@ def render(out):
             voice = decode(os.path.join(ROOT, 'audio', 'announcements', legal['file']))
         else:  # a station not voiced yet (the stations to come): its beds cut as they would be, under silence the length of an ID
             import numpy as np
-            st = {'call': key.upper(), 'name': key, 'voice': None}
+            call, name = STANDIN.get(key, (key.upper(), key))
+            st = {'call': call, 'name': name, 'voice': None}
             legal = {'id': 'legal-1', 'text': '(no voice yet)', 'voice': [0.3, 3.5]}
             voice = np.zeros(int(3.8 * SR), dtype=np.float32)
         entry = {'key': key, 'call': st['call'], 'name': st['name'], 'voice': st['voice'], 'legal': {'id': legal['id'], 'text': legal['text']}, 'beds': []}
