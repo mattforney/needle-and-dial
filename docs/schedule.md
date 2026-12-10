@@ -285,6 +285,16 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   1998's and 2027's is 1999's, so where the library allows, a night plays the show of the same date and weekday 28 years
   before. The night's news update (written from that date's sources, for Matt's approval) and its weather (NOAA's
   records of that night and the next day) come from the same date. One update a night, at the top of each hour.
+- **Weeknights, 1 to 6 AM Eastern, are Art Bell's** (Matt's call of 10 Dec 2026), the hours his show aired in the
+  1990s: Monday to Friday nights, each block the morning after its night's date. `tools/wemp_draft.py` drafts them from
+  the fourth survey's every night of Bell (`research/library/artbell.json.gz`): the show of the same date in the year
+  sharing the calendar; else the same date in the nearest year; else the nearest date, up to three days off, that
+  isn't another drafted night's own. A night counts if it is one recording of two hours or more, and none airs twice.
+  Under Coast to Coast AM's clock the block holds 3 h 38 min of the show, so a typical night (2.7 h) runs short: it
+  plays again from the top for what's left, as the clock's own repeated hour did, a stretch of its file
+  (`"file|seconds|title|from|to"`, which `applyLevels` keeps within the recording's sound), and stops at its last
+  break in the block. `tools/test_wemp_draft.py` tests the draft; `research/wemp/weeknights.md` is the beta's three
+  weeks.
 
 ## Promos
 
