@@ -1803,12 +1803,78 @@ def smalltown():
     inventory('smalltown', "Survey, fourth pass: the daytimer's local programs", INTRO4.format(read=INVENTORY_READ), SMALLTOWN, extra=stationmap())
 
 
+
+# ---- The stations to come, fifth pass (Matt's calls of 10 Dec 2026, evening) ------------------------------------------
+# WEMP's weekdays: Rush Limbaugh to 6 PM, Tom Leykis 6 to 10, Phil Hendrie 10 to 1 and Art Bell 1 to 5, all Eastern; its
+# mornings (5 to 9 AM) and much of its weekends are open. Matt asks what news and talk the Archive has for the mornings
+# (the 5 AM hour's network newsmagazines, First Light, America in the Morning and This Morning with Gordon Deal among
+# them, then a morning show, rotated if no one show is deep enough), and for weekend specialty hours (gardening, travel,
+# legal advice and the like). KOTW takes Paul Harvey's three a day and 60-Second Science once a day: their depth, by
+# kind and length.
+MORNINGS = [
+    ('Newsmagazines', "The 5 AM hour's network newsmagazines", 'mediatype:audio AND (title:("america in the morning" OR "americas first news" OR '
+     '"america\'s first news" OR "gordon deal" OR "wall street journal this morning" OR "wsj this morning" OR "john trout" OR "dirk van" OR '
+     '"early morning news" OR "morning in america" OR "daybreak usa" OR "first news") OR (title:"first light" AND title:(radio OR westwood OR '
+     '"dial global" OR "dirk van" OR "michael toscano")) OR creator:("gordon deal" OR "jim bohannon" OR "dirk van" OR "westwood one" OR '
+     '"dial global"))'),
+    ('Morning talk', 'Syndicated morning talk, the 1980s on', 'mediatype:audio AND title:(imus OR "bob and tom" OR "bob & tom" OR "john boy and billy" OR '
+     'mancow OR "morning sedition" OR "bill press" OR "bill bennett" OR "glenn beck" OR "stephanie miller" OR "young turks" OR "don and mike" OR '
+     '"rick and bubba" OR "lex and terry" OR "mike gallagher" OR "jim and sam" OR "opie and anthony" OR "laura ingraham" OR "neal boortz" OR "doug stephan") '
+     'AND date:[1980-01-01 TO 2029-12-31]'),
+    ('Morning talk', "New York's own mornings", 'mediatype:audio AND title:(wabc OR wor OR wcbs OR "1010 wins" OR wnbc OR wfan OR wmca OR wnew OR whn OR '
+     'wnyc OR "newsradio 88" OR "newsradio 880") AND title:(morning OR mornings OR breakfast OR "wake up" OR gambling OR imus OR curtis OR kuby OR '
+     '"a.m." OR sunrise)'),
+    ('News', 'All-news radio and newscasts, 1985 on', 'mediatype:audio AND title:("all news" OR "all-news" OR newsradio OR "news radio" OR newscast OR '
+     'newscasts OR "news update" OR "top of the hour" OR "news on the hour" OR "radio news") AND date:[1985-01-01 TO 2029-12-31] ' + NOT_PODCASTS),
+]
+WEEKENDS = [
+    ('Weekend specialty', 'Gardening and home', 'mediatype:audio AND title:("garden show" OR "garden hotline" OR "gardening show" OR "garden guy" OR '
+     '"you bet your garden" OR "mike mcgrath" OR "garden line" OR gardenline OR "dirt doctor" OR "howard garrett" OR "money pit" OR "on the house" OR '
+     '"house smarts" OR "home improvement" OR handyman OR "carey brothers" OR "tom kraeutler" OR "the home show" OR "lawn and garden") AND '
+     'date:[1980-01-01 TO 2029-12-31]'),
+    ('Weekend specialty', 'Travel, food, pets and the outdoors', 'mediatype:audio AND title:("travel show" OR "travel talk" OR "travel radio" OR "rudy maxa" OR '
+     '"peter greenberg" OR "travel guy" OR "savvy traveler" OR "food show" OR "food talk" OR "restaurant show" OR "food guy" OR "wine show" OR '
+     '"outdoor show" OR "outdoors show" OR "fishing show" OR "hunting show" OR "pet show" OR "pet talk" OR "animal talk" OR "pet radio") AND '
+     'date:[1980-01-01 TO 2029-12-31]'),
+    ('Weekend specialty', 'Legal, money, car, health and computer advice', 'mediatype:audio AND title:("legal talk" OR "law show" OR "ask the lawyer" OR '
+     '"lawyer show" OR "legally speaking" OR "handel on the law" OR "law talk" OR "car show" OR "car doctor" OR "car clinic" OR "auto talk" OR "car guy" OR '
+     '"money show" OR "money talk" OR moneytalk OR "ric edelman" OR "bob brinker" OR "real estate show" OR "health show" OR "dean edell" OR '
+     '"kim komando" OR "computer america" OR "computer show" OR "on computers") AND date:[1980-01-01 TO 2029-12-31]'),
+    ('Weekend specialty', "Weekend overnights' paranormal talk", 'mediatype:audio AND title:("midnight in the desert" OR "heather wade" OR dreamland OR '
+     '"somewhere in time" OR "dark matter" OR "ground zero" OR "beyond belief" OR "coast to coast am") AND date:[1990-01-01 TO 2029-12-31]'),
+]
+FEATURES = [
+    ('Features', "Paul Harvey: News and Comment and The Rest of the Story", 'mediatype:audio AND (title:("paul harvey" OR "rest of the story") OR '
+     'creator:"paul harvey")'),
+    ('Features', "Scientific American's 60-Second Science", 'mediatype:audio AND (title:("60-second science" OR "60 second science" OR "sixty second science") '
+     'OR creator:"scientific american")'),
+]
+INTRO5 = ("The fifth pass (Matt's calls of 10 Dec 2026, evening): WEMP's open hours (its mornings, 5 to 9 AM Eastern, and its weekends) and the "
+          "features KOTW takes. Each kind's {read} most downloaded items are read whole and grouped into series by creator, or by title without its "
+          "dates and numbers. Years come from the titles and file names. Licences are what the uploaders marked; nothing here is checked for "
+          "rights, and nothing is picked.")
+
+
+def mornings():
+    inventory('mornings', "Survey, fifth pass: WEMP's mornings, 5 to 9 AM Eastern", INTRO5.format(read=INVENTORY_READ), MORNINGS)
+
+
+def weekends():
+    inventory('weekends', "Survey, fifth pass: WEMP's weekend specialty hours", INTRO5.format(read=INVENTORY_READ), WEEKENDS)
+
+
+def features():
+    inventory('features', "Survey, fifth pass: Paul Harvey and 60-Second Science for KOTW",
+              INTRO5.format(read=INVENTORY_READ) + f' A file of {SPOT_MAX} seconds or less counts as a spot; the tables count them apart. '
+              'The data keeps every file read, with its length, to sort Harvey into his three daily kinds.', FEATURES, spot=SPOT_MAX)
+
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
          'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources,
          'poems': poems, 'sacred': sacred, 'storyauthors': storyauthors, 'newstalk': newstalk, 'fullservice': fullservice,
          'nightnews': nightnews, 'nighttalk': nighttalk, 'dayprograms': dayprograms, 'dayservice': dayservice,
-         'artbell': artbell, 'nighthosts': nighthosts, 'spots': spots, 'smalltown': smalltown, 'dayshows': dayshows}
+         'artbell': artbell, 'nighthosts': nighthosts, 'spots': spots, 'smalltown': smalltown, 'dayshows': dayshows,
+         'mornings': mornings, 'weekends': weekends, 'features': features}
 
 
 def main(asked):
