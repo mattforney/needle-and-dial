@@ -132,7 +132,7 @@ def page(name, title, desc, body, listed):
 <h1>{esc(title)}</h1>
 {body}
 </main>
-<footer class="fine">Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. <a href="./">Back to the radio</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</footer>
+<footer class="fine">Needle &amp; Dial is not affiliated with the Internet Archive. Station call letters are fictional. <a href="./">Back to the radio</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</footer>
 </div>
 </body>
 </html>
@@ -473,10 +473,12 @@ def left_off():
     return '\n'.join(x for x in out if x)
 
 
-def write_pages(dist):
+def write_pages(dist, listed=None):
+    """The four pages, listed for search engines as src/site.json says, or as `listed` says: tools/build.py keeps a
+    branch preview's out (audit C5)."""
     k = week_index(now())
     pd, last = years(k)
-    listed = SITE['listed']
+    listed = SITE['listed'] if listed is None else listed
     today = now().date().isoformat()
     pages = {
         'about.html': page('about.html', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(pd, last), listed),

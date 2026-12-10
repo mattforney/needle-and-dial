@@ -336,7 +336,7 @@ if not HOST.endswith('.github.io'):
 (ROOT / 'dist' / 'index.html').write_text(html, encoding='utf-8')
 # Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Credits and What doesn't air.
 from site_pages import write_pages  # noqa: E402
-PAGE_BYTES = write_pages(ROOT / 'dist')
+PAGE_BYTES = write_pages(ROOT / 'dist', listed=SITE['listed'] and not BRANCH)  # a branch preview's pages: never listed
 if '--debug' in sys.argv[1:]:
     (ROOT / 'dist' / 'index-debug.html').write_text(page_html(catalog, BUILD, debug=True, preview=LABEL), encoding='utf-8')
 if '--preview' in sys.argv[1:]:
