@@ -1,0 +1,480 @@
+{
+ "note": "Bed candidates for the stations' jingles, cut and mixed by tools/jingles/beds.py.",
+ "stations": [
+  {
+   "key": "kotw",
+   "call": "KOTW",
+   "name": "Hometown Radio 840",
+   "voice": null,
+   "legal": {
+    "id": "legal-1",
+    "text": "(no voice yet)"
+   },
+   "beds": [
+    {
+     "id": "dance",
+     "title": "Dance the Night Away",
+     "identifier": "File:Dance the Night Away - Silver Wings - United States Air Force Band.mp3",
+     "file": "dance.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Dance_the_Night_Away_-_Silver_Wings_-_United_States_Air_Force_Band.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:Dance_the_Night_Away_-_Silver_Wings_-_United_States_Air_Force_Band.mp3",
+     "creator": "Silver Wings, US Air Force Band (Travis James Humphrey)",
+     "year": 2000,
+     "label": "Freedom! (2000), track 4",
+     "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The song is a band member's own, written in service.",
+     "seconds": 169.7,
+     "runout_db": -58.6,
+     "ways": [
+      {
+       "kind": "ending",
+       "file": "kotw/dance-ending.mp3",
+       "bed": "kotw/dance-ending-bed.mp3",
+       "seconds": 5.7,
+       "lufs": -21.9
+      },
+      {
+       "kind": "opening",
+       "file": "kotw/dance-opening.mp3",
+       "bed": "kotw/dance-opening-bed.mp3",
+       "seconds": 6.75,
+       "lufs": -20.6
+      }
+     ]
+    },
+    {
+     "id": "crazy",
+     "title": "That's Just Me (Crazy Over You)",
+     "identifier": "File:That's Just Me (Crazy Over You) - Silver Wings - United States Air Force Band.mp3",
+     "file": "crazy.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/That%27s_Just_Me_%28Crazy_Over_You%29_-_Silver_Wings_-_United_States_Air_Force_Band.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:That%27s_Just_Me_(Crazy_Over_You)_-_Silver_Wings_-_United_States_Air_Force_Band.mp3",
+     "creator": "Silver Wings, US Air Force Band (Travis James Humphrey)",
+     "year": 2000,
+     "label": "Freedom! (2000), track 9",
+     "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The song is a band member's own, written in service.",
+     "seconds": 188.6,
+     "runout_db": -44.2,
+     "ways": [
+      {
+       "kind": "ending",
+       "file": "kotw/crazy-ending.mp3",
+       "bed": "kotw/crazy-ending-bed.mp3",
+       "seconds": 5.7,
+       "lufs": -38.4
+      },
+      {
+       "kind": "opening",
+       "file": "kotw/crazy-opening.mp3",
+       "bed": "kotw/crazy-opening-bed.mp3",
+       "seconds": 6.75,
+       "lufs": -20.4
+      }
+     ]
+    },
+    {
+     "id": "love",
+     "title": "I Love What I Do",
+     "identifier": "File:I Love What I Do - Silver Wings - United States Air Force Band.mp3",
+     "file": "love.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/I_Love_What_I_Do_-_Silver_Wings_-_United_States_Air_Force_Band.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:I_Love_What_I_Do_-_Silver_Wings_-_United_States_Air_Force_Band.mp3",
+     "creator": "Silver Wings, US Air Force Band (Travis James Humphrey)",
+     "year": 2000,
+     "label": "Freedom! (2000), track 1",
+     "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The song is a band member's own, written in service.",
+     "seconds": 254.3,
+     "runout_db": -45.1,
+     "ways": [
+      {
+       "kind": "ending",
+       "file": "kotw/love-ending.mp3",
+       "bed": "kotw/love-ending-bed.mp3",
+       "seconds": 5.7,
+       "lufs": -37.8
+      },
+      {
+       "kind": "opening",
+       "file": "kotw/love-opening.mp3",
+       "bed": "kotw/love-opening-bed.mp3",
+       "seconds": 6.75,
+       "lufs": -21.0
+      }
+     ]
+    },
+    {
+     "id": "hoedown",
+     "title": "Turkey in the Straw (American Hoe Down Medley)",
+     "identifier": "TurkeyInTheStraw",
+     "file": "turkey_in_the_straw.mp3",
+     "page": "https://archive.org/details/TurkeyInTheStraw",
+     "creator": "Air Force Strings, US Air Force Band (arr. MSgt Charles Granofsky)",
+     "year": null,
+     "label": "Undated Air Force Strings album",
+     "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The music is traditional.",
+     "seconds": 99.3,
+     "runout_db": -48.3,
+     "ways": [
+      {
+       "kind": "ending",
+       "file": "kotw/hoedown-ending.mp3",
+       "bed": "kotw/hoedown-ending-bed.mp3",
+       "seconds": 5.7,
+       "lufs": -37.9
+      },
+      {
+       "kind": "opening",
+       "file": "kotw/hoedown-opening.mp3",
+       "bed": "kotw/hoedown-opening-bed.mp3",
+       "seconds": 6.75,
+       "lufs": -21.5
+      }
+     ]
+    },
+    {
+     "id": "banjo",
+     "title": "Cripple Creek (clawhammer banjo)",
+     "identifier": "folktunes0001_forrestOliphant_clawhammerBanjo_crippleCreek",
+     "file": "folktunes0001_forrestOliphant_clawhammerBanjo_crippleCreek.mp3",
+     "page": "https://archive.org/details/folktunes0001_forrestOliphant_clawhammerBanjo_crippleCreek",
+     "creator": "Forrest Oliphant",
+     "year": 2004,
+     "label": "Folk Tunes 0001 (2004)",
+     "rights": "Released into the public domain by its player (a public-domain mark on the Archive item); the tune is traditional.",
+     "seconds": 202.4,
+     "runout_db": -41.4,
+     "ways": [
+      {
+       "kind": "opening",
+       "file": "kotw/banjo-opening.mp3",
+       "bed": "kotw/banjo-opening-bed.mp3",
+       "seconds": 6.75,
+       "lufs": -22.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "wemp",
+   "call": "WEMP",
+   "name": "News/Talk 840",
+   "voice": null,
+   "legal": {
+    "id": "legal-1",
+    "text": "(no voice yet)"
+   },
+   "beds": [
+    {
+     "id": "wings",
+     "title": "Wing of the Winds",
+     "identifier": "File:Wing of the Winds - Brass Choir - United States Air Force Band of the Rockies.mp3",
+     "file": "wings.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Wing_of_the_Winds_-_Brass_Choir_-_United_States_Air_Force_Band_of_the_Rockies.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:Wing_of_the_Winds_-_Brass_Choir_-_United_States_Air_Force_Band_of_the_Rockies.mp3",
+     "creator": "Brass Choir, US Air Force Band of the Rockies (SMSgt Ken Miller)",
+     "year": 1995,
+     "label": "American Fanfare (1995), track 11",
+     "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The song is a band member's own, written in service.",
+     "seconds": 203.8,
+     "runout_db": -104.6,
+     "ways": [
+      {
+       "kind": "ending",
+       "file": "wemp/wings-ending.mp3",
+       "bed": "wemp/wings-ending-bed.mp3",
+       "seconds": 5.7,
+       "lufs": -21.4
+      },
+      {
+       "kind": "opening",
+       "file": "wemp/wings-opening.mp3",
+       "bed": "wemp/wings-opening-bed.mp3",
+       "seconds": 6.75,
+       "lufs": -28.7
+      }
+     ]
+    },
+    {
+     "id": "uphigh",
+     "title": "Up High",
+     "identifier": "File:Up High - Concert Band - United States Air Force Band.mp3",
+     "file": "uphigh.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Up_High_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:Up_High_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+     "creator": "Concert Band, US Air Force Band (Ira Ostrowski and Matthew G. Ascione)",
+     "year": 2006,
+     "label": "Such Brave Defenders (2006), track 6",
+     "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. Whether its two composers wrote it in service isn't stated; the Air Force lists it as public domain.",
+     "seconds": 232.5,
+     "runout_db": -30.3,
+     "ways": [
+      {
+       "kind": "ending",
+       "file": "wemp/uphigh-ending.mp3",
+       "bed": "wemp/uphigh-ending-bed.mp3",
+       "seconds": 5.7,
+       "lufs": -31.3
+      },
+      {
+       "kind": "opening",
+       "file": "wemp/uphigh-opening.mp3",
+       "bed": "wemp/uphigh-opening-bed.mp3",
+       "seconds": 6.75,
+       "lufs": -20.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "nnd",
+   "call": "NND",
+   "name": "NND News Radio",
+   "voice": null,
+   "legal": {
+    "id": "legal-1",
+    "text": "(no voice yet)"
+   },
+   "beds": [
+    {
+     "id": "jubilant",
+     "title": "Jubilant Fanfare",
+     "identifier": "File:Jubilant Fanfare.mp3",
+     "file": "jubilant.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Jubilant_Fanfare.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:Jubilant_Fanfare.mp3",
+     "creator": "Ceremonial Band, US Navy Band",
+     "year": 1995,
+     "label": "Music for Honors and Ceremonies (1990s)",
+     "rights": "A recording by the US Navy Band, public domain as the government's work. Its composer isn't named.",
+     "seconds": 36.2,
+     "runout_db": -103.6,
+     "ways": [
+      {
+       "kind": "ending",
+       "file": "nnd/jubilant-ending.mp3",
+       "bed": "nnd/jubilant-ending-bed.mp3",
+       "seconds": 5.7,
+       "lufs": -22.5
+      },
+      {
+       "kind": "opening",
+       "file": "nnd/jubilant-opening.mp3",
+       "bed": "nnd/jubilant-opening-bed.mp3",
+       "seconds": 6.75,
+       "lufs": -26.1
+      }
+     ]
+    },
+    {
+     "id": "statesmanship",
+     "title": "Call to Statesmanship",
+     "identifier": "File:\"Call to Statesmanship\" and \"Presidential Processional\" (FLAC).flac",
+     "file": "statesmanship.flac",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/%22Call_to_Statesmanship%22_and_%22Presidential_Processional%22_%28FLAC%29.flac",
+     "page": "https://commons.wikimedia.org/wiki/File:%22Call_to_Statesmanship%22_and_%22Presidential_Processional%22_(FLAC).flac",
+     "creator": "US Army Herald Trumpets",
+     "year": null,
+     "label": "From a US Army Band video",
+     "rights": "A recording by the US Army Herald Trumpets, public domain as the government's work. Its composer isn't named.",
+     "seconds": 59.4,
+     "runout_db": -40.6,
+     "ways": [
+      {
+       "kind": "opening",
+       "file": "nnd/statesmanship-opening.mp3",
+       "bed": "nnd/statesmanship-opening-bed.mp3",
+       "seconds": 6.75,
+       "lufs": -28.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "wempnews",
+   "call": "WEMP",
+   "name": "WEMP News",
+   "voice": null,
+   "legal": {
+    "id": "legal-1",
+    "text": "(no voice yet)"
+   },
+   "beds": [
+    {
+     "id": "cadence",
+     "title": "Drum Cadence",
+     "identifier": "File:Drum Cadence - Ceremonial Brass - United States Air Force Band.mp3",
+     "file": "cadence.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Drum_Cadence_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:Drum_Cadence_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+     "creator": "Ceremonial Brass, US Air Force Band",
+     "year": 1993,
+     "label": "Ceremonial Music (1993), track 21",
+     "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page.",
+     "seconds": 59.8,
+     "runout_db": -72.2,
+     "ways": [
+      {
+       "kind": "opening",
+       "file": "wempnews/cadence-opening.mp3",
+       "bed": "wempnews/cadence-opening-bed.mp3",
+       "seconds": 6.75,
+       "lufs": -22.5
+      }
+     ]
+    },
+    {
+     "id": "adjutant",
+     "title": "Adjutant's Call",
+     "identifier": "File:Adjutant's Call - Ceremonial Brass - United States Air Force Band.mp3",
+     "file": "adjutant.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Adjutant%27s_Call_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:Adjutant%27s_Call_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+     "creator": "Ceremonial Brass, US Air Force Band",
+     "year": 1993,
+     "label": "Ceremonial Music (1993), track 35",
+     "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The music is a traditional bugle call.",
+     "seconds": 9.2,
+     "runout_db": -110.9,
+     "ways": [
+      {
+       "kind": "opening",
+       "file": "wempnews/adjutant-opening.mp3",
+       "bed": "wempnews/adjutant-opening-bed.mp3",
+       "seconds": 6.75,
+       "lufs": -20.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "anthem",
+   "call": "KOTW",
+   "name": "Sign-on and sign-off: the anthem",
+   "voice": null,
+   "legal": {
+    "id": "legal-1",
+    "text": "(no voice yet)"
+   },
+   "beds": [
+    {
+     "id": "af-band",
+     "title": "The Star-Spangled Banner (band)",
+     "identifier": "File:The Star-Spangled Banner (instrumental) - Concert Band - United States Air Force Band.mp3",
+     "file": "af-band.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/The_Star-Spangled_Banner_%28instrumental%29_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Star-Spangled_Banner_(instrumental)_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+     "creator": "Concert Band, US Air Force Band",
+     "year": 1997,
+     "label": "Esprit de Corps (1997), track 27",
+     "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The music is traditional.",
+     "seconds": 71.1,
+     "runout_db": -45.6,
+     "ways": [
+      {
+       "kind": "whole",
+       "file": "anthem/af-band-whole.mp3",
+       "bed": "anthem/af-band-whole-bed.mp3",
+       "seconds": 71.1,
+       "lufs": -20.0
+      }
+     ]
+    },
+    {
+     "id": "af-choral",
+     "title": "The Star-Spangled Banner (band and chorus)",
+     "identifier": "File:The Star-Spangled Banner (choral) - Concert Band - United States Air Force Band.mp3",
+     "file": "af-choral.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/The_Star-Spangled_Banner_%28choral%29_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Star-Spangled_Banner_(choral)_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+     "creator": "Concert Band, US Air Force Band",
+     "year": 1997,
+     "label": "Esprit de Corps (1997), track 28",
+     "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The music is traditional.",
+     "seconds": 73.2,
+     "runout_db": -54.8,
+     "ways": [
+      {
+       "kind": "whole",
+       "file": "anthem/af-choral-whole.mp3",
+       "bed": "anthem/af-choral-whole-bed.mp3",
+       "seconds": 73.2,
+       "lufs": -20.0
+      }
+     ]
+    },
+    {
+     "id": "navy",
+     "title": "The Star-Spangled Banner (band)",
+     "identifier": "File:\"The Star-Spangled Banner\" performed by the United States Navy Band.mp3",
+     "file": "navy.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/%22The_Star-Spangled_Banner%22_performed_by_the_United_States_Navy_Band.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:%22The_Star-Spangled_Banner%22_performed_by_the_United_States_Navy_Band.mp3",
+     "creator": "US Navy Band",
+     "year": 1995,
+     "label": "Music for Honors and Ceremonies (1990s)",
+     "rights": "A recording by the US Navy Band, public domain as the government's work. The music is traditional.",
+     "seconds": 73.6,
+     "runout_db": -103.2,
+     "ways": [
+      {
+       "kind": "whole",
+       "file": "anthem/navy-whole.mp3",
+       "bed": "anthem/navy-whole-bed.mp3",
+       "seconds": 73.6,
+       "lufs": -20.0
+      }
+     ]
+    },
+    {
+     "id": "afres",
+     "title": "The Star-Spangled Banner (band)",
+     "identifier": "File:The Star-Spangled Banner (1995) - United States Air Force Reserve Band.mp3",
+     "file": "afres.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/The_Star-Spangled_Banner_%281995%29_-_United_States_Air_Force_Reserve_Band.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Star-Spangled_Banner_(1995)_-_United_States_Air_Force_Reserve_Band.mp3",
+     "creator": "US Air Force Reserve Band",
+     "year": 1995,
+     "label": "...For Heroes Proved (1995), track 1",
+     "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The music is traditional.",
+     "seconds": 82.3,
+     "runout_db": -51.0,
+     "ways": [
+      {
+       "kind": "whole",
+       "file": "anthem/afres-whole.mp3",
+       "bed": "anthem/afres-whole-bed.mp3",
+       "seconds": 82.35,
+       "lufs": -20.0
+      }
+     ]
+    },
+    {
+     "id": "wildblue",
+     "title": "The Star-Spangled Banner (country band)",
+     "identifier": "File:The Star-Spangled Banner - Wild Blue Country - United States Air Force Academy Band.mp3",
+     "file": "wildblue.mp3",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/The_Star-Spangled_Banner_-_Wild_Blue_Country_-_United_States_Air_Force_Academy_Band.mp3",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Star-Spangled_Banner_-_Wild_Blue_Country_-_United_States_Air_Force_Academy_Band.mp3",
+     "creator": "Wild Blue Country, US Air Force Academy Band",
+     "year": 2005,
+     "label": "Wild Blue Country (2005), track 6",
+     "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The music is traditional.",
+     "seconds": 68.5,
+     "runout_db": -53.8,
+     "ways": [
+      {
+       "kind": "whole",
+       "file": "anthem/wildblue-whole.mp3",
+       "bed": "anthem/wildblue-whole-bed.mp3",
+       "seconds": 68.55,
+       "lufs": -20.0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
