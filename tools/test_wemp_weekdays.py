@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""WEMP's weekday draft (tools/wemp_weekdays.py), on stand-in surveys of two shows:
+  - the years sharing a calendar, nearest 1998 first; and the clock around a show's own length an hour, which for Coast
+    to Coast AM's length gives its own clock's breaks;
+  - a weekday takes the show of its date in a year sharing the calendar, 1998's first; else the same weekday within three
+    days of the date, an original before a repeat, then the year nearest 1998; never a day too short, with a guest host
+    named, or drafted already; and only the files the Archive gives anyone;
+  - each slot in its week's seconds, at its show's hours; a day that runs short plays again from the top, as much as the
+    slot needs and no more than the show; a long one doesn't;
+  - a show with no survey is left out, and said so.
+  python3 tools/test_wemp_weekdays.py
+"""
+import datetime as dt, os, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+import wemp_weekdays as W  # noqa: E402
+
+fails = []
+
+
+def check(ok, msg):
+    if not ok:
+        fails.append(msg)
+        print('FAIL', msg)
+
+
+check(W.twins(2026)[:3] == [1998, 2009, 1987] and 2015 in W.twins(2026), f'2026 shares its calendar with {W.twins(2026)} (of two as near 1998, the later first)')
+check(W.twins(2027)[0] == 1999 and {2010, 2021} <= set(W.twins(2027)), f'2027 shares its calendar with {W.twins(2027)}')
+c = W.clock(2620)
+check([b[1] for b in c] == [360, 120, 250, 120, 130] and W.holds(c) == 2620, f'the clock around Coast to Coast AM\'s 43:40 an hour: {c}')
+check([b[0] for b in c] == sorted(b[0] for b in c) and [b[2] for b in c].count('float') == 2, f'the clock in order: {c}')
+check(W.clock(3500)[1][1] == 60, 'a float is never under a minute')
+
+
+def day(hours, files=4, guest=False, repeat=False, private=0, item='item'):
+    secs = hours * 3600 / files
+    return {'id': item, 'files': [[f'hour{i + 1}.mp3', secs, '', i < private] for i in range(files)], 'guest': guest, 'repeat': repeat}
+
+
+leykis = {
+    '2004-12-13': day(2.6),                   # Mon 14 Dec 2026: no 1998 or 2009 show, so the same weekday nearest 1998: this one
+    '2003-12-15': day(2.6, guest=True),       # ... not this one, a guest host's
+    '2005-12-12': day(2.6),                   # ... nor this, a year further from 1998
+    '2009-12-15': day(2.4),                   # Tue: the same date in 2009, sharing 2026's calendar
+    '2004-12-16': day(1.5),                   # Wed: too short to count
+    '2004-12-15': day(2.5, repeat=True),      # Wed: the same weekday, but a repeat ...
+    '2006-12-13': day(2.5),                   # ... so this original, further from 1998
+    '2004-12-17': day(3.6, private=2),        # Fri: two of its four files private, so 1.8 h counts
+    '2005-12-16': day(2.7),
+}
+hendrie = {'1998-12-14': day(2.0, files=1), '1999-12-14': day(2.1, files=1), '1998-12-15': day(1.9, files=1)}
+cat, rows, said = W.draft(dt.date(2026, 12, 14), 1, {'leykis': leykis, 'hendrie': hendrie})
+got = {(r['show'], r['day']): r['date'] for r in rows}
+check(got[('leykis', '2026-12-14')] == '2004-12-13', f"Leykis Monday: {got[('leykis', '2026-12-14')]}")
+check(got[('leykis', '2026-12-15')] == '2009-12-15', f"Leykis Tuesday: {got[('leykis', '2026-12-15')]}")
+check(got[('leykis', '2026-12-16')] == '2006-12-13', f"Leykis Wednesday: {got[('leykis', '2026-12-16')]}")
+check(got[('leykis', '2026-12-17')] is None, f"Leykis Thursday took {got[('leykis', '2026-12-17')]}")
+check(got[('leykis', '2026-12-18')] == '2005-12-16', f"Leykis Friday: {got[('leykis', '2026-12-18')]} (2004's has too little the Archive gives)")
+check(got[('hendrie', '2026-12-14')] == '1998-12-14' and got[('hendrie', '2026-12-15')] == '1998-12-15', 'Hendrie: 1998\'s dates')
+check(not any(r['show'] == 'hendrie' and r['day'] >= '2026-12-16' and r['date'] for r in rows), 'Hendrie drew a day it has none for')
+check(set(cat['sh']) == {'leykis', 'hendrie'} and 'no survey' in said['imus'], f'the shows: {sorted(cat["sh"])}, {said}')
+sl = cat['weeks']['2026-12-14']
+ley = [s for s in sl if s['sh'] == 'leykis']
+check([s['a'] for s in ley] == [(n * 24 + 18) * 3600 for n in (0, 1, 2, 4)], f"Leykis's slots at {[s['a'] for s in ley]}")
+check(all(s['e'] - s['a'] == 4 * 3600 for s in ley), 'a Leykis slot not four hours long')
+hen = [s for s in sl if s['sh'] == 'hendrie']
+check([(s['a'], s['e']) for s in hen] == [(22 * 3600, 25 * 3600), (46 * 3600, 49 * 3600)], f"Hendrie's slots: {[(s['a'], s['e']) for s in hen]}")
+check([s['a'] for s in sl] == sorted(s['a'] for s in sl), "the week's slots out of order")
+# The pieces: the day's files in order, none private; then from the top again, as much as the slot needs and no more
+# than the show.
+room = 4 * W.holds(cat['sh']['leykis']['c'])
+for s in ley:
+    own = [x for x in s['p'] if 'again' not in x['e']]
+    again = [x for x in s['p'] if 'again' in x['e']]
+    secs = sum(int(x['e'].split('|')[1]) for x in own)
+    agains = sum(int(x['e'].split('|')[4]) if x['e'].count('|') == 4 else int(x['e'].split('|')[1]) for x in again)
+    if secs >= room:
+        check(not again, f"{s['dt']}: runs {secs} s, the slot holds {room}, and still plays again")
+    else:
+        check(0 < agains <= min(secs, room - secs + W.SPARE) and agains >= min(secs, room - secs + W.SPARE) - 1, f"{s['dt']}: {agains} s again for {room - secs} s short")
+    check(all('hour' in x['e'] for x in s['p']) and [x['e'].split('|')[0] for x in own] == sorted(x['e'].split('|')[0] for x in own), f"{s['dt']}: its files out of order")
+fri = next(s for s in ley if s['dt'] == '2005-12-16')
+check(len([x for x in fri['p'] if 'again' not in x['e']]) == 4, 'Friday: all four of its files')
+check(next(s for s in ley if s['dt'] == '2004-12-13')['p'][0]['e'].endswith('|Monday 13 December 2004, part 1 of 4'), 'a piece titled by its day and part')
+print(f'{len(fails)} FAILURES' if fails else "WEMP's weekday draft: all held")
+sys.exit(1 if fails else 0)
