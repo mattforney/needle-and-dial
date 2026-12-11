@@ -1975,8 +1975,12 @@ function dayStart(k) { const d = new Date(nowS() * 1000); d.setHours(0, 0, 0, 0)
 function renderRadioLog() {
   RL.today = dayStart(0);
   const from = dayStart(RL.day), to = dayStart(RL.day + 1), sel = RL.key ? STATIONS.find((S) => S.key === RL.key) : null;
+  // A redraw from elsewhere (a station's records arriving, 840 changing hands) keeps the keyboard where it was: on its
+  // day tab, or on the station picker.
+  const fa = document.activeElement, onDay = fa && fa.closest && fa.closest('#rlDays button[data-day]') ? fa.dataset.day : null, onPick = fa === $('#rlStation');
   $('#rlDays').innerHTML = [0, 1, 2, 3, 4, 5, 6].map((k) => { const d = new Date(dayStart(k) * 1000); return `<button type="button" data-day="${k}" aria-pressed="${RL.day === k}">${k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : d.toLocaleDateString([], { weekday: 'long' })}<small>${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}</small></button>`; }).join('');
   $('#rlStation').innerHTML = `<option value="">All stations</option>` + STATIONS.map((S) => `<option value="${S.key}"${S.key === RL.key ? ' selected' : ''}>${S.call} ${esc(S.fLabel)} · ${esc(nameOf(S))}</option>`).join('');
+  if (onDay != null) { const b = $(`#rlDays button[data-day="${onDay}"]`); if (b) b.focus(); } else if (onPick) $('#rlStation').focus();
   const shows = (sel ? [sel] : STATIONS.filter((S) => S.type !== 'music')).flatMap((S) => SCH.between(S, from, to).filter((u) => !S.sun || holds(S, u.at) || holds(S, u.end - 1)).map((u) => Object.assign(u, { S }))) // 840's stations: what's on while each has it
     .sort((a, b) => a.at - b.at || STATIONS.indexOf(a.S) - STATIONS.indexOf(b.S));
   const hours = new Map();
