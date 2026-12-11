@@ -49,15 +49,18 @@ leykis = {
     '2006-12-13': day(2.5),                   # ... so this original, further from 1998
     '2004-12-17': day(3.6, private=2),        # Fri: two of its four files private, so 1.8 h counts
     '2005-12-16': day(2.7),
+    '2009-12-21': day(10.2, files=15),       # Mon 21 Dec: ten hours under one date, a set misdated, so not this
+    '2004-12-20': day(2.5),
 }
 hendrie = {'1998-12-14': day(2.0, files=1), '1999-12-14': day(2.1, files=1), '1998-12-15': day(1.9, files=1)}
-cat, rows, said = W.draft(dt.date(2026, 12, 14), 1, {'leykis': leykis, 'hendrie': hendrie})
+cat, rows, said = W.draft(dt.date(2026, 12, 14), 2, {'leykis': leykis, 'hendrie': hendrie})
 got = {(r['show'], r['day']): r['date'] for r in rows}
 check(got[('leykis', '2026-12-14')] == '2004-12-13', f"Leykis Monday: {got[('leykis', '2026-12-14')]}")
 check(got[('leykis', '2026-12-15')] == '2009-12-15', f"Leykis Tuesday: {got[('leykis', '2026-12-15')]}")
 check(got[('leykis', '2026-12-16')] == '2006-12-13', f"Leykis Wednesday: {got[('leykis', '2026-12-16')]}")
 check(got[('leykis', '2026-12-17')] is None, f"Leykis Thursday took {got[('leykis', '2026-12-17')]}")
 check(got[('leykis', '2026-12-18')] == '2005-12-16', f"Leykis Friday: {got[('leykis', '2026-12-18')]} (2004's has too little the Archive gives)")
+check(got[('leykis', '2026-12-21')] == '2004-12-20', f"Leykis Monday 21 Dec: {got[('leykis', '2026-12-21')]} (2009's ten hours are no day)")
 check(got[('hendrie', '2026-12-14')] == '1998-12-14' and got[('hendrie', '2026-12-15')] == '1998-12-15', 'Hendrie: 1998\'s dates')
 check(not any(r['show'] == 'hendrie' and r['day'] >= '2026-12-16' and r['date'] for r in rows), 'Hendrie drew a day it has none for')
 check(set(cat['sh']) == {'leykis', 'hendrie'} and 'no survey' in said['imus'], f'the shows: {sorted(cat["sh"])}, {said}')

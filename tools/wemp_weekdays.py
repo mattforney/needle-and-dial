@@ -17,8 +17,8 @@ stream-only item, no private file). For a weekday on the air, the same rules for
      nearest to 1998 first: the same weekday too, and in 1998 the same date as Art Bell's night and the day's news;
   2. else the same weekday within three days of the date, in any year: an original before a day its files or title call
      a repeat ("best of"), then the year nearest to 1998 (of two as near, the later), then the nearest date.
-A day counts if the Archive gives at least the show's FULL of it, no guest host is named for it, and it isn't drafted
-already.
+A day counts if the Archive gives at least the show's FULL of it and no more than its slot's hours and a quarter (more
+is several days under one date, or a set misdated), no guest host is named for it, and it isn't drafted already.
 
 Each show keeps its own clock at full length (Matt's call of 9 Dec 2026). Until a show's own clock is in hand, its clock
 here is WEMP's breaks around the show's own length an hour: the top of the hour (6:00, with the legal ID, NND News Radio,
@@ -83,13 +83,18 @@ def playable(b):
     return fs, sum(f[1] for f in fs)
 
 
-def counts(b, full):
-    return bool(b) and playable(b)[1] >= full and not b.get('guest')
+def counts(b, full, most):
+    """Whether a day counts: at least full of it the Archive gives anyone, at most most (a day of ten hours under one date
+    is several days, or a set, misdated), and no guest host named."""
+    if not b:
+        return False
+    secs = playable(b)[1]
+    return full <= secs <= most and not b.get('guest')
 
 
-def pick(day, best, full, used):
+def pick(day, best, full, most, used):
     """The show's day for weekday day on the air: (its date, how it matched), or None."""
-    ok = lambda k: k not in used and counts(best.get(k), full)  # noqa: E731
+    ok = lambda k: k not in used and counts(best.get(k), full, most)  # noqa: E731
     for y in twins(day.year):
         k = f'{y}-{day:%m-%d}'
         if ok(k):
@@ -113,8 +118,13 @@ def pick(day, best, full, used):
 
 def per_hour(best, h0, h1, full):
     """What an hour of the show holds in its recordings: the median of its counted days, by the hours of its slot."""
-    xs = [playable(b)[1] / (h1 - h0) for b in best.values() if counts(b, full)]
+    xs = [playable(b)[1] / (h1 - h0) for b in best.values() if counts(b, full, most_of(h0, h1))]
     return min(max(round(statistics.median(xs)), PER_HOUR[0]), PER_HOUR[1]) if xs else None
+
+
+def most_of(h0, h1):
+    """The most of a day that counts: its slot's hours and a quarter more."""
+    return (h1 - h0) * 3600 * 1.25
 
 
 def title(day, i, n):
@@ -141,7 +151,7 @@ def draft(monday, weeks, data):
             for n in range(5):  # Monday to Friday
                 day = monday + dt.timedelta(days=7 * w + n)
                 k = ndlib.week_index(dt.datetime.combine(monday + dt.timedelta(days=7 * w), dt.time(12), tzinfo=dt.timezone.utc))
-                got = pick(day, best, full, used)
+                got = pick(day, best, full, most_of(h0, h1), used)
                 if not got:
                     rows.append({'show': key, 'day': day.isoformat(), 'date': None})
                     continue
