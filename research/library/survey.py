@@ -41,7 +41,14 @@ catalogs are planned. Each part writes two files beside this script:
                on the Archive by date; the night station's talk hosts and shows of the 1970s to the 2020s; commercials,
                PSAs and short features of every era for the breaks; small stations' own recordings, station by station,
                and local programs; the daytimer's syndicated programs
-  newstalk     for the night-time skywave stations to come (Matt's calls of 9 Dec 2026: distant clear-channel stations
+  mornings, weekends, features
+               the fifth pass (Matt's calls of 10 Dec, evening): WEMP's mornings and weekend specialty hours, and Paul
+               Harvey and 60-Second Science for KOTW, each kind's 400 most downloaded items read whole
+  deal, imus, limbaugh, leykis, hendrie, downloads
+               the sixth pass (10 Dec, night): every item of each of WEMP's weekday shows read whole, each day's show by
+               its date, as artbell does for Bell's nights; and whether the Archive gives a stream-only file to anyone
+               (a HEAD on a few files' download addresses, plain ones beside them)
+  newstalk    for the night-time skywave stations to come (Matt's calls of 9 Dec 2026: distant clear-channel stations
                in news and talk, as WABC, WGN and WRKO ran): newscasts, commentators, forums, talk hosts, the Voice of
                America and Armed Forces Radio
   fullservice  for the daytimer to come (9 Dec: a small-town full-service station, with news, sports, music programs,
@@ -1868,13 +1875,201 @@ def features():
               INTRO5.format(read=INVENTORY_READ) + f' A file of {SPOT_MAX} seconds or less counts as a spot; the tables count them apart. '
               'The data keeps every file read, with its length, to sort Harvey into his three daily kinds.', FEATURES, spot=SPOT_MAX)
 
+# ---- WEMP's weekday shows, sixth pass (Matt's calls of 10 Dec 2026, night) --------------------------------------------
+# WEMP's weekdays, Eastern time: Gordon Deal 5 to 6 AM, Imus 6 to 10, Limbaugh from WEMP's sign-on to 6 PM, Leykis 6 to
+# 10 PM, Hendrie 10 PM to 1 AM. As for Art Bell's nights (artbell), every item each show's search finds is read whole,
+# and each day's show is found by its date, so a day on the air can be matched to a day of the show and its hours put
+# in order. Guest hosts and repeats are flagged only where a file's or item's words name them.
+WEEKDAY_SHOWS = {
+    'deal': ('This Morning with Gordon Deal', 'mediatype:audio AND (title:("gordon deal" OR "wsj this morning" OR "wall street journal this morning" OR '
+             '"americas first news" OR "america\'s first news") OR creator:"gordon deal")', ''),
+    'imus': ('Imus in the Morning', 'mediatype:audio AND (title:imus OR creator:imus)', ''),
+    'limbaugh': ('The Rush Limbaugh Show', 'mediatype:audio AND (title:(limbaugh OR "rush 24/7") OR creator:limbaugh)',
+                 r'steyn|walter williams|todd herman|ken matthews|mark belling|roger hedgecock|jason lewis|buck sexton|clay travis|brian kilmeade|tom sullivan'),
+    'leykis': ('The Tom Leykis Show', 'mediatype:audio AND (title:leykis OR creator:leykis)', ''),
+    'hendrie': ('The Phil Hendrie Show', 'mediatype:audio AND (title:hendrie OR creator:hendrie)', ''),
+}
+GUEST = r'guest host|sitting in|fill(ing)?[ -]in for|in for (rush|imus|tom|phil)\b'
+MONTHS = {m: i + 1 for i, m in enumerate(('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'))}
+
+
+def day_of(s):
+    """A full date in a title or file name as YYYY-MM-DD, written with numbers (any_date) or with the month's name
+    ("June 14, 2022", "14 June 2022", "Jun 14 2022"), or ''."""
+    d = any_date(s)
+    if len(d) == 10 and real_day(d):
+        return d
+    m = re.search(r'\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+((?:19|20)\d\d)\b', str(s or '')) or re.search(r'\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+((?:19|20)\d\d)\b', str(s or ''))
+    if not m:
+        return ''
+    a, b, y = m.groups()
+    mon, dd = (a, b) if a[0].isalpha() else (b, a)
+    k = next((v for n, v in MONTHS.items() if n.startswith(mon.lower()) and len(mon) >= 3), 0)
+    d = f'{y}-{k:02d}-{int(dd):02d}' if k else ''
+    return d if d and real_day(d) else ''
+REPEAT = re.compile(r'best of|\bbest-of\b|\bencore\b|\breplay\b|rebroadcast', re.I)
+INTRO6 = ("The sixth pass (Matt's calls of 10 Dec 2026, night): WEMP's weekday shows. As for Art Bell's nights, every item the search "
+          "finds is read whole and each day's show is found by its date: its files' names and tags (in numbers, or with the month's "
+          "name), else, for an item of eight files or fewer, the item's title or its own date. A day counts as one the Archive gives anyone when its item isn't stream-only and its files aren't "
+          "private, and is played from the item holding the most of it. Guest hosts and repeats are counted only where a file or "
+          "title names them. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked.")
+
+
+def weekday_show(part):
+    """Every item a weekday show's search finds, read whole: each day's show by its date, with each item holding it,
+    its files ([name, seconds, title, private]) and how much of it the Archive gives anyone."""
+    import datetime
+    name, q, hosts = WEEKDAY_SHOWS[part]
+    guest = re.compile(GUEST + (f'|{hosts}' if hosts else ''), re.I)
+    n, docs = found_count(q), search(q, FORMAT_FIELDS, rows=1000, pages=10)
+    got = fetch([d['identifier'] for d in docs], part, lambda md: {'item': item(md), 'files': [
+        [f['name'], f['secs'], f['title'], f['album'], f['private']] for f in once(files(md))]})
+    days, undated = defaultdict(list), Counter()
+    for ident, x in got.items():
+        if 'error' in x:
+            continue
+        it, fs = x['item'], x['files']
+        # an item holding one day's show (eight files or fewer), dated by its title, else by its own date
+        own = (day_of(it['title']) or (it['date'][:10] if len(it['date']) >= 10 and real_day(it['date'][:10]) else '')) if len(fs) <= 8 else ''
+        by = defaultdict(list)
+        for f in fs:
+            d = next((d for d in (day_of(f[0]), day_of(f[2]), day_of(f[3])) if d), own)
+            if d:
+                by[d].append(f)
+            else:
+                undated[ident] += 1
+        for d, dfs in by.items():
+            dfs.sort(key=lambda f: f[0])
+            ok = [] if it['restricted'] else [f for f in dfs if not f[4]]
+            words = ' '.join(f'{f[0]} {f[2]} {f[3]}' for f in dfs) + f' {it["title"]}'
+            days[d].append({'id': ident, 'files': [[f[0], f[1], f[2], f[4]] for f in dfs], 'secs': round(sum(f[1] for f in dfs)),
+                            'playable': round(sum(f[1] for f in ok)), 'licensed': bool(it['licenseurl']),
+                            'guest': bool(guest.search(words)), 'repeat': bool(REPEAT.search(words))})
+    best = {}
+    for d, srcs in days.items():
+        ok = [s for s in srcs if s['playable']]
+        if ok:
+            best[d] = max(ok, key=lambda s: (s['playable'], -len(s['files'])))
+    read = {i: x for i, x in got.items() if 'error' not in x}
+    stream_items = [i for i, x in read.items() if x['item']['restricted']]
+    L = [f'# Survey, sixth pass: every day of {name} on the Archive', '', INTRO6, '', f'Query: `{q}`', '',
+         f'{n:,} items found, {len(docs):,} listed, {len(read):,} read ({len(docs) - len(read)} failed or gone). {len(days):,} dated days: '
+         f'{len(best):,} the Archive gives anyone, {len(days) - len(best):,} it only streams. {len(stream_items):,} item{"s are" if len(stream_items) != 1 else " is"} stream-only, '
+         f'{sum(sum(f[1] for f in read[i]["files"]) for i in stream_items) / 3600:,.0f} hours. {sum(undated.values()):,} files in '
+         f'{len(undated):,} items carry no date.', '']
+    yrs = defaultdict(list)
+    for d, s in best.items():
+        yrs[d[:4]].append(s)
+    L += ['## By year: the days the Archive gives anyone', '',
+          '| Year | Days | Hours | Median hours a day | Median files a day | Guest hosts named | Repeats named | Licensed |', '|---|---|---|---|---|---|---|---|']
+    for y, ss in sorted(yrs.items()):
+        hs, fc = sorted(s['playable'] / 3600 for s in ss), sorted(len(s['files']) for s in ss)
+        L.append(f'| {y} | {len(ss)} | {sum(hs):,.0f} | {hs[len(hs) // 2]:.1f} | {fc[len(fc) // 2]} | {sum(s["guest"] for s in ss)} | '
+                 f'{sum(s["repeat"] for s in ss)} | {sum(s["licensed"] for s in ss)} |')
+    wd = Counter(WEEKDAYS[datetime.date.fromisoformat(d).weekday()] for d in best)
+    L += ['', '## By weekday (of the date given)', '', '| ' + ' | '.join(WEEKDAYS) + ' |', '|' + '---|' * 7, '| ' + ' | '.join(str(wd[w]) for w in WEEKDAYS) + ' |']
+    bands = [(0, .5, 'Under 30 min'), (.5, 1, '30–60 min'), (1, 2, '1–2 h'), (2, 3, '2–3 h'), (3, 4, '3–4 h'), (4, 5, '4–5 h'), (5, 99, '5 h or more')]
+    hs = sorted(s['playable'] / 3600 for s in best.values())
+    L += ['', "## How long a day's show runs", '', '| ' + ' | '.join(b[2] for b in bands) + ' |', '|' + '---|' * len(bands),
+          '| ' + ' | '.join(str(sum(1 for h in hs if lo <= h < hi)) for lo, hi, _ in bands) + ' |']
+    per = defaultdict(lambda: [0, 0])
+    for s in best.values():
+        per[s['id']][0] += 1
+        per[s['id']][1] += s['playable']
+    L += ['', '## The items that hold the most days', '', '| Item | Title | Days | Hours | Collections | Licence |', '|---|---|---|---|---|---|']
+    for ident, (k, secs) in sorted(per.items(), key=lambda kv: -kv[1][1])[:30]:
+        it = read[ident]['item']
+        L.append(f'| {ident} | {cell(it["title"], 60)} | {k} | {secs / 3600:,.0f} | {cell(", ".join(it["collection"][:2]), 40)} | {cell(it["licenseurl"], 40)} |')
+    sample = sorted(best)[::max(1, len(best) // 6)][:6]
+    L += ['', '## A few days, file by file', '']
+    for d in sample:
+        s = best[d]
+        L += [f'{d} ({WEEKDAYS[datetime.date.fromisoformat(d).weekday()]}), `{s["id"]}`: ' + '; '.join(f'{cell(f[0], 70)} {f[1] / 60:.0f} min' for f in s['files'][:8]), '']
+    if undated:
+        L += ['## Items with files that carry no date', '', '| Item | Title | Undated files | Hours | Stream-only |', '|---|---|---|---|---|']
+        for ident, k in undated.most_common(15):
+            x = read[ident]
+            L.append(f'| {ident} | {cell(x["item"]["title"], 60)} | {k} | {sum(f[1] for f in x["files"]) / 3600:,.0f} | {"yes" if x["item"]["restricted"] else ""} |')
+    write(part, {'query': q, 'found': n, 'days': days, 'best': best, 'undated': dict(undated),
+                 'items': {i: {k: x['item'][k] for k in ('title', 'creator', 'date', 'licenseurl', 'restricted', 'collection')} for i, x in read.items()},
+                 'errors': {i: x['error'] for i, x in got.items() if 'error' in x}}, L)
+
+
+def deal():
+    weekday_show('deal')
+
+
+def imus():
+    weekday_show('imus')
+
+
+def limbaugh():
+    weekday_show('limbaugh')
+
+
+def leykis():
+    weekday_show('leykis')
+
+
+def hendrie():
+    weekday_show('hendrie')
+
+
+# Does the Archive give a stream-only item's file to anyone? (Matt's question of 10 Dec 2026, night: could the radio play
+# Gordon Deal's stream-only mornings, or the weekend advice shows?) One HEAD on each file's download address, as the radio
+# would ask for it, the Archive's redirect followed, with plain items beside them. Nothing else is tried: a file the
+# Archive refuses stays refused.
+PROBES = [
+    ('Gordon Deal, 2015: the item stream-only, its file private', 'the-morning-with-gordon-deal-2015-11-12', 'gd_20151112.mp3'),
+    ('Gordon Deal, 2021: the item stream-only, its file private', 'fomav4gibyfwsqiev3u09f9la6ru3h5g17rrtzuo', 'dcfjeaabte0cqjd-7828535.mp3'),
+    ('Gordon Deal, 2022: a plain podcast item', 'y7ujkc9qfruge6akxxh5cmf0w0muox03twjpdfe4', 'rxt3knzq9kksdmw-8101963.mp3'),
+    ('The Money Pit: the item stream-only, its file private', '084_audioboom.composts7432089', '084_audioboom.composts7432089.mp3'),
+    ('Rudy Maxa, 2015: the item stream-only, its file private', 'g77yrls1stln8vniqaksnvscrhsngi3l1dvclisv', 'bbo5mtjmjmsztry-rmaxa_sat_20150815a.mp3'),
+    ('Rudy Maxa, 2024: a plain podcast item', 'cetirzdy4y4vaks1uawvnawvoj5d1x8slw1x5boh', '1srce53nxgyiusy-rmaxa_sat_20241228b.mp3'),
+    ("KDMT Denver's Money Talk: the item stream-only, its file not private", 'KDMT_1690_AM_20180117_010000', 'KDMT_1690_AM_20180117_010000.mp3'),
+    ('BBC Hereford & Worcester, The Sunday Gardening Show: the item stream-only, its file not private',
+     'BBC_Hereford_Worcester_20171015_110000_The_Sunday_Gardening_Show', 'BBC_Hereford_Worcester_20171015_110000_The_Sunday_Gardening_Show.mp3'),
+    ('Heather Wade, 2018: a licensed item', 'Heather-Wade-2018-Archive', '2018/20181214 - Open Lines - Eperienced Magic.mp3'),
+    ("KOTW's anthem: a file on the air now", 'TheStarSpangledBannerInstrumental', 'the_star_spangled_banner.mp3'),
+]
+
+
+def downloads():
+    answer = {200: 'gives it', 401: 'asks for a sign-in', 403: 'refuses it', 404: "hasn't got it"}
+    rows, L = [], ['# Survey, sixth pass: does the Archive give a stream-only file to anyone?', '',
+                   "Matt's question of 10 Dec 2026: could the radio play the stream-only items (Gordon Deal's 2015 mornings, the weekend "
+                   "advice shows) if our own rule let it? One HEAD request on each file's download address, the one the radio plays, with "
+                   "the Archive's redirect followed, and plain items beside them. Nothing else is tried.", '',
+                   '| What | Item | Item stream-only | File private | The Archive | Answered from |', '|---|---|---|---|---|---|']
+    for why, ident, fname in PROBES:
+        r = {'why': why, 'id': ident, 'file': fname}
+        try:
+            md = archive.metadata(ident, UA, post=scrub)
+            f = next((f for f in md.get('files', []) if f.get('name') == fname), {})
+            r.update(restricted=str(md.get('metadata', {}).get('access-restricted-item', '')).lower() == 'true',
+                     private=str(f.get('private', '')).lower() == 'true', listed=bool(f))
+        except Exception as e:  # noqa: BLE001
+            r['meta_error'] = f'{type(e).__name__}: {e}'[:160]
+        try:
+            status, where, hs = archive.head(archive.download_url(ident, fname), UA)
+            r.update(status=status, host=urllib.parse.urlsplit(where).hostname or '', length=hs.get('Content-Length', ''), type=hs.get('Content-Type', ''))
+        except Exception as e:  # noqa: BLE001
+            r['error'] = f'{type(e).__name__}: {e}'[:160]
+        rows.append(r)
+        said = r.get('error') or f'{answer.get(r["status"], "answers")} ({r["status"]}' + (f', {r["type"]}' if r.get('type') else '') + ')'
+        L.append(f'| {why} | `{ident}` | {"yes" if r.get("restricted") else "no"} | {"yes" if r.get("private") else "no"} | {said} | {r.get("host", "")} |')
+        time.sleep(PAUSE)
+    write('downloads', {'probes': rows}, L)
+
+
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
          'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources,
          'poems': poems, 'sacred': sacred, 'storyauthors': storyauthors, 'newstalk': newstalk, 'fullservice': fullservice,
          'nightnews': nightnews, 'nighttalk': nighttalk, 'dayprograms': dayprograms, 'dayservice': dayservice,
          'artbell': artbell, 'nighthosts': nighthosts, 'spots': spots, 'smalltown': smalltown, 'dayshows': dayshows,
-         'mornings': mornings, 'weekends': weekends, 'features': features}
+         'mornings': mornings, 'weekends': weekends, 'features': features,
+         'deal': deal, 'imus': imus, 'limbaugh': limbaugh, 'leykis': leykis, 'hendrie': hendrie, 'downloads': downloads}
 
 
 def main(asked):

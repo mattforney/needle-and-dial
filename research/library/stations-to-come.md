@@ -137,3 +137,36 @@ what fills the rest: WEMP's mornings (5 to 9 AM), weekend specialty hours, and t
 **A correction to the fourth pass.** KICK-FM's morning show isn't an American station's: its items are CKIC-FM's,
 Red River College's campus station in Winnipeg (Matt's note of 10 Dec). KOTW's local programs are KDTH's, KORN's,
 WKAC's and KBND's.
+
+## The sixth pass (11 Dec): WEMP's weekday shows, read whole
+
+Matt's calls of 10 Dec (night) set WEMP's weekday mornings: This Morning with Gordon Deal 5 to 6 AM Eastern, Imus in the
+Morning 6 to 10. With Rush Limbaugh to 6 PM, Tom Leykis 6 to 10 and Phil Hendrie 10 to 1, the sixth pass read every item
+each show's search finds and found each day's show by its date, as the fourth did Art Bell's nights (`deal.md`,
+`imus.md`, `limbaugh.md`, `leykis.md`, `hendrie.md`). It also asked whether the Archive gives a stream-only file to anyone
+(`downloads.md`).
+
+**What plays.** Days the Archive gives anyone, and what a day holds:
+- Limbaugh: 3,054 days, 2005 to 2017, nearly every weekday of those years; three files a day of about 36 minutes, his
+  hours without their breaks.
+- Leykis: 1,237 days, 2003 to 2009, most of 2004 to 2008; four files a day of about 36 minutes. 49 are named as repeats.
+- Hendrie: 3,685 days, 1996 to 2013, nearly every weekday from 1999; a day is one file of about two hours, or three of
+  about 39 minutes. One "day" of ten hours under 2 January 1998 is a set misdated.
+- Imus: 2,010 days, 2010 to 2018: KCAA's podcast of the show, one file a day of about two hours (an hour from 2015). WNBC's
+  airchecks of 1971 to 1977 add about 30.
+- Gordon Deal: 34 days, 14 June to 22 July 2022, about 34 minutes each, in the Archive's podcast collection. His 2015 shows
+  (255) and four of 2021 and 2022 are stream-only.
+
+**Stream-only, tested.** A HEAD request on each file's download address, as the radio asks for a file: the Archive asks
+for a sign-in (401) or refuses (403) wherever the file itself is private, as Gordon Deal's 2015 and 2021 shows, The
+Money Pit's and Rudy Maxa's older ones are. No rule of ours can play those. Where only the item is marked stream-only and
+its file isn't private (KDMT's hours, the BBC's gardening show), the Archive gives the file (200), so those could be
+approved by the stream-only list (`catalog/review/stream-only.json`). KDMT's items are hour-long captures of a Denver
+business-talk station's air, its IDs and ads included, not one money show; the BBC's stay off WEMP as public
+broadcasting.
+
+**Drafted.** `tools/wemp_weekdays.py` (on the wemp-weekdays branch) matches each weekday on the air to a day of its show:
+the same date in a year sharing the calendar (Limbaugh's and Hendrie's 2009 for 2026), else the same weekday within three
+days, else the same weekday at the nearest time of year (Gordon Deal's summer of 2022). Every weekday of the beta's three
+weeks has its five shows.
+

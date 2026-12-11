@@ -80,3 +80,26 @@ def search(q, fields, ua, rows=500, sort='downloads desc', **kw):
 def metadata(identifier, ua, **kw):
     """An item's metadata: what the Archive knows of it and of each of its files."""
     return get('https://archive.org/metadata/' + urllib.parse.quote(identifier), ua, **kw)
+
+
+def download_url(identifier, name):
+    """A file's download address, the one the radio plays (src/engine/01-basics.js's ia())."""
+    return 'https://archive.org/download/' + urllib.parse.quote(identifier, safe='') + '/' + '/'.join(urllib.parse.quote(p, safe='') for p in name.split('/'))
+
+
+def head(url, ua, tries=3, timeout=60, pause=3):
+    """A HEAD request, the Archive's redirects followed, as a browser asks for a file: (status, the address that
+    answered, its headers). A refusal (a 4xx) is an answer, returned, not raised; what passes is retried as get does."""
+    for k in range(tries):
+        try:
+            with OPEN(urllib.request.Request(url, headers={'User-Agent': ua}, method='HEAD'), timeout=timeout) as r:
+                return r.status, r.geturl(), dict(r.headers.items())
+        except urllib.error.HTTPError as e:
+            if e.code not in BUSY or k == tries - 1:
+                return e.code, e.geturl() or url, dict(e.headers.items()) if e.headers else {}
+            wait = _retry_after(e) or pause * (k + 1)
+        except (OSError, http.client.HTTPException):
+            if k == tries - 1:
+                raise
+            wait = pause * (k + 1)
+        SLEEP(wait)
