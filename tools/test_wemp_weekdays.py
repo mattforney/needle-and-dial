@@ -53,7 +53,8 @@ leykis = {
     '2004-12-20': day(2.5),
 }
 hendrie = {'1998-12-14': day(2.0, files=1), '1999-12-14': day(2.1, files=1), '1998-12-15': day(1.9, files=1)}
-cat, rows, said = W.draft(dt.date(2026, 12, 14), 2, {'leykis': leykis, 'hendrie': hendrie})
+deal = {'2022-06-14': day(0.6, files=1), '2022-07-19': day(0.6, files=1), '2022-06-13': day(0.55, files=1)}  # a summer of mornings
+cat, rows, said = W.draft(dt.date(2026, 12, 14), 2, {'leykis': leykis, 'hendrie': hendrie, 'deal': deal})
 got = {(r['show'], r['day']): r['date'] for r in rows}
 check(got[('leykis', '2026-12-14')] == '2004-12-13', f"Leykis Monday: {got[('leykis', '2026-12-14')]}")
 check(got[('leykis', '2026-12-15')] == '2009-12-15', f"Leykis Tuesday: {got[('leykis', '2026-12-15')]}")
@@ -62,8 +63,12 @@ check(got[('leykis', '2026-12-17')] is None, f"Leykis Thursday took {got[('leyki
 check(got[('leykis', '2026-12-18')] == '2005-12-16', f"Leykis Friday: {got[('leykis', '2026-12-18')]} (2004's has too little the Archive gives)")
 check(got[('leykis', '2026-12-21')] == '2004-12-20', f"Leykis Monday 21 Dec: {got[('leykis', '2026-12-21')]} (2009's ten hours are no day)")
 check(got[('hendrie', '2026-12-14')] == '1998-12-14' and got[('hendrie', '2026-12-15')] == '1998-12-15', 'Hendrie: 1998\'s dates')
-check(not any(r['show'] == 'hendrie' and r['day'] >= '2026-12-16' and r['date'] for r in rows), 'Hendrie drew a day it has none for')
-check(set(cat['sh']) == {'leykis', 'hendrie'} and 'no survey' in said['imus'], f'the shows: {sorted(cat["sh"])}, {said}')
+check({r['day']: r['date'] for r in rows if r['show'] == 'hendrie' and r['day'] >= '2026-12-16' and r['date']} == {'2026-12-22': '1999-12-14'},
+      'Hendrie after its own dates: only the Tuesday it has, at the nearest time of year')
+check(set(cat['sh']) == {'leykis', 'hendrie', 'deal'} and 'no survey' in said['imus'], f'the shows: {sorted(cat["sh"])}, {said}')
+# A show with only a summer: the same weekday at the nearest time of year, December's nearest being July's, then June's
+check(got[('deal', '2026-12-15')] == '2022-07-19' and got[('deal', '2026-12-22')] == '2022-06-14', f"Deal's Tuesdays: {got[('deal', '2026-12-15')]}, {got[('deal', '2026-12-22')]}")
+check(got[('deal', '2026-12-14')] == '2022-06-13' and got[('deal', '2026-12-21')] is None, f"Deal's Mondays: {got[('deal', '2026-12-14')]}, {got[('deal', '2026-12-21')]}")
 sl = cat['weeks']['2026-12-14']
 ley = [s for s in sl if s['sh'] == 'leykis']
 check([s['a'] for s in ley] == [(n * 24 + 18) * 3600 for n in (0, 1, 2, 4)], f"Leykis's slots at {[s['a'] for s in ley]}")

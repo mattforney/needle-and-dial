@@ -16,7 +16,8 @@ stream-only item, no private file). For a weekday on the air, the same rules for
   1. the same date in a year that shares the calendar (2026's are 1998, 2009 and 2015; 2027's 1999, 2010 and 2021), the
      nearest to 1998 first: the same weekday too, and in 1998 the same date as Art Bell's night and the day's news;
   2. else the same weekday within three days of the date, in any year: an original before a day its files or title call
-     a repeat ("best of"), then the year nearest to 1998 (of two as near, the later), then the nearest date.
+     a repeat ("best of"), then the year nearest to 1998 (of two as near, the later), then the nearest date;
+  3. else the same weekday at the nearest time of year the show has, for a show the Archive has only a season of.
 A day counts if the Archive gives at least the show's FULL of it and no more than its slot's hours and a quarter (more
 is several days under one date, or a set misdated), no guest host is named for it, and it isn't drafted already.
 
@@ -110,10 +111,18 @@ def pick(day, best, full, most, used):
             continue
         if abs(off) <= 3:
             near.append((bool(best[k].get('repeat')), abs(d.year - ERA), -d.year, abs(off), k, off))
-    if not near:
+    if near:
+        rep, _, _, _, k, off = min(near)
+        return k, f'same weekday, {k[:4]}' + (f', {abs(off)} day{"s" if abs(off) > 1 else ""} {"later" if off > 0 else "earlier"}' if off else '') + (', a repeat' if rep else '')
+    # 3. else the same weekday at the nearest time of year it has (a show with only a season on the Archive: Gordon Deal's
+    #    playable mornings are June and July 2022's)
+    doy = lambda d: (d - dt.date(d.year, 1, 1)).days  # noqa: E731
+    far = [(bool(best[k].get('repeat')), min(abs(doy(dt.date.fromisoformat(k)) - doy(day)), 365 - abs(doy(dt.date.fromisoformat(k)) - doy(day))),
+            abs(int(k[:4]) - ERA), k) for k in best if dt.date.fromisoformat(k).weekday() == day.weekday() and ok(k)]
+    if not far:
         return None
-    rep, _, _, _, k, off = min(near)
-    return k, f'same weekday, {k[:4]}' + (f', {abs(off)} day{"s" if abs(off) > 1 else ""} {"later" if off > 0 else "earlier"}' if off else '') + (', a repeat' if rep else '')
+    rep, gap, _, k = min(far)
+    return k, f'same weekday, {dt.date.fromisoformat(k):%d %b %Y}: the nearest time of year it has, {gap} days off' + (', a repeat' if rep else '')
 
 
 def per_hour(best, h0, h1, full):

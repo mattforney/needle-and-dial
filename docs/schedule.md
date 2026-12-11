@@ -296,6 +296,18 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   (`"file|seconds|title|from|to"`, which `applyLevels` keeps within the recording's sound), and stops at its last
   break in the block. `tools/test_wemp_draft.py` tests the draft; `research/wemp/weeknights.md` is the beta's three
   weeks.
+- **WEMP's weekdays** (Matt's calls of 10 Dec 2026, night), Eastern: This Morning with Gordon Deal 5 to 6 AM, Imus in
+  the Morning 6 to 10, Rush Limbaugh 3 to 6 PM (heard from KOTW's sign-off), Tom Leykis 6 to 10 PM, Phil Hendrie 10 PM to
+  1 AM. `tools/wemp_weekdays.py` drafts them from the sixth survey pass's every day of each show
+  (`research/library/<show>.json.gz`, branch `stations-survey-6`): the same date in a year sharing the calendar (1998's
+  first, then 2009's and 2015's for 2026); else the same weekday within three days of the date, an original before a
+  repeat, the year nearest 1998 first; else the same weekday at the nearest time of year the show has (Gordon Deal's
+  playable mornings are June and July 2022's). A day counts with at least the show's least of it and no more than its
+  slot's hours and a quarter, no guest host named, and once. Until a show's own clock is in hand, its clock is WEMP's
+  breaks (the top, the bottom with the half hour's news, and 2:10 before the hour, as Coast to Coast AM's) and two
+  floats from :12 and :42 that take the rest of the hour, so an hour holds what an hour of the show holds in its
+  recordings, kept between 35 and 45 minutes. A short day plays again from the top, as Bell's nights do.
+  `tools/test_wemp_weekdays.py` tests the draft; `research/wemp/weekdays.md` is the beta's three weeks.
 
 ## Promos
 
