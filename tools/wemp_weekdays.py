@@ -172,7 +172,7 @@ def markdown(cat, rows, said, monday, weeks):
          "show of the same date in a year sharing the calendar where there is one (1998's first), else the same weekday within three "
          "days of the date, the year nearest 1998 first. A show's clock here is WEMP's breaks around what an hour of the show holds in "
          "its recordings, until its own clock is in hand; a day that runs short plays again from the top.", '']
-    for key, name, host, h0, h1, full in SHOWS:
+    for key, name, _host, h0, h1, _full in SHOWS:
         hours = f'{h0 % 12 or 12} {"AM" if h0 % 24 < 12 else "PM"} to {h1 % 12 or 12} {"AM" if h1 % 24 < 12 else "PM"}'
         L += [f'## {name}, {hours} Eastern', '', f'{said.get(key, "")}.', '']
         if key not in cat['sh']:
