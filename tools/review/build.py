@@ -7,6 +7,7 @@ artifact or opened from a local server. Nothing it writes belongs in the reposit
   python3 tools/review/build.py audition RENDER_DIR OUT_DIR --station numbers     a voice audition (voices.yml)
   python3 tools/review/build.py takes RECORDING_DIR OUT_DIR --station numbers     takes to approve (voice-package.yml)
   python3 tools/review/build.py promos RECORDING_DIR OUT_DIR --preset blocks       every station's promo takes (voice-package.yml)
+  python3 tools/review/build.py promos RECORDING_DIR OUT_DIR --preset standby      every station's please-stand-by take (voice-package.yml)
   python3 tools/review/build.py beds RUN_DIR OUT_DIR --preset jukebox             jingle beds (beds.yml)
   python3 tools/review/build.py jingles OUT_DIR --preset jukebox                  jingle takes, from audio/jingles
 
@@ -170,7 +171,7 @@ PROMOS = {'season': 'The season', 'serials': 'Christmas serials', 'science': 'Ho
           'tonight': 'Tonight', 'dollar': 'Johnny Dollar', 'cadets': 'Young space cadets', 'buckaroos': 'Young buckaroos',
           'ranger': 'The Lone Ranger', 'kinds': 'Every kind of story', 'children': "Children's stories", 'scifi': 'Science fiction',
           'ghosts': 'Ghost stories', 'mysteries': 'Mysteries', 'writer': 'Writer of the week', 'sacred': 'Sacred hour',
-          'saturday': 'Saturday marathon', 'sunday': 'Sunday marathon', 'name': 'Names'}
+          'saturday': 'Saturday marathon', 'sunday': 'Sunday marathon', 'name': 'Names', 'trouble': 'Please stand by'}
 OPENED = ('shows', 'kinds', 'children', 'scifi', 'ghosts', 'sacred')  # the lines an opener goes before
 JOIN = 0.35  # seconds between two recordings played as one line, as the page joins them
 
@@ -180,10 +181,11 @@ def promos(a):
     a timed line's four zones together, and how long a line runs with what the page joins to it (an opener before,
     a name after), against the 12-second break."""
     src, w = pathlib.Path(a.src), wording('promos', a.preset, a.copy)
+    kinds = w.pop('kinds', ['promo', 'opener', 'name'])  # a batch of another kind of line, every station's (the stand-by: trouble)
     m = json.loads((src / 'manifest.json').read_text(encoding='utf-8'))
     out, st = fresh(a.out), []
     for s in m['stations']:
-        cl = [c for c in s['clips'] if c['kind'] in ('promo', 'opener', 'name')]
+        cl = [c for c in s['clips'] if c['kind'] in kinds]
         if not cl:
             continue
         groups = {}

@@ -1325,6 +1325,7 @@ function bridge() {
 function onEnded() {
   if (!R.on) return; if (filling()) return nextFiller();
   if (A.kind === 'id' || A.kind === 'imaging') { const k = clip('silence'); return carry(k.url, 'silence', nowS(), k.len, true, 'silence to the end of the break'); }
+  if (A.kind === 'standby') return bridge(); // the interval signal again, until the Archive answers
   const it = A.it, at = A.el.currentTime, len = it ? fileEnd(it, A.skip) : 0, left = PLAY.seg ? PLAY.start + PLAY.seg.d - nowS() : 0;
   if (A.kind === 'media' && it && it === PLAY.seg && at < len - 3 && left > 3 && A.endRetry !== PLAY.key) {
     A.endRetry = PLAY.key; const src = A.src;
@@ -1377,7 +1378,7 @@ function onPause() {
 // quick check that can't reach the Archive, or the device being offline all mean the latter. Then the card says so,
 // the station's own sounds carry on, and the radio tries the program again every 30 s (and as soon as the device is
 // back online) instead of giving up on the file, until one loads.
-const OUTAGE = { fails: [], since: 0, why: '', probing: false };
+const OUTAGE = { fails: [], since: 0, why: '', probing: false, said: 0 }; // said: when the station last asked listeners to stand by
 const archiveDown = () => OUTAGE.since > 0;
 const fromArchive = (src) => /^https:\/\/archive\.org\//.test(src || '');
 function outage(why) { if (OUTAGE.since) return; OUTAGE.since = nowS(); OUTAGE.why = why; dlog('the Archive looks out of reach: ' + why); render(); }
@@ -1396,7 +1397,41 @@ function archiveFailed(src) {
 function archiveAnswered(src) {
   if (!fromArchive(src)) return;
   OUTAGE.fails = [];
-  if (OUTAGE.since) { OUTAGE.since = 0; BAD.clear(); dlog('the Archive is answering again'); render(); } // files that failed meanwhile weren't bad
+  if (OUTAGE.since) { OUTAGE.since = 0; OUTAGE.said = 0; BAD.clear(); dlog('the Archive is answering again'); render(); } // files that failed meanwhile weren't bad
+}
+// Please stand by (Matt's call of 10 Dec 2026). Once the Archive has been out of reach for a minute, the station's
+// announcer says its name and dial and "We're experiencing technical difficulties. Please stand by." (its trouble
+// take), and the interval signal carries on between; again every three minutes until the Archive answers. The take
+// comes from this site, not the Archive, and the tuned station's is kept in memory, readied a few seconds after it's
+// tuned in, since by the time it's needed the device may be off the network. Mission Control's is between its
+// Quindar tones, as its other breaks are.
+const STANDBY_AFTER = 60, STANDBY_EVERY = 180, STANDBY_READY = 5; // seconds
+const STANDBY = { key: '', url: '', len: 0, tried: 0, want: '', wantAt: 0 };
+const standbyTake = (S) => ((ANN[S.key] || {}).trouble || [])[0];
+function standbyPrep(S) {
+  const c = standbyTake(S);
+  if (!c || (STANDBY.key === S.key && (STANDBY.url || performance.now() - STANDBY.tried < 60000))) return; // one that failed: again after a minute
+  if (STANDBY.url) URL.revokeObjectURL(STANDBY.url);
+  Object.assign(STANDBY, { key: S.key, url: '', len: 0, tried: performance.now() });
+  fetch(c.file).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }).then(annDecode).then((b) => {
+    const x = b.getChannelData(0), sr = b.sampleRate, pre = c.q ? Q_PRE : 0, end = Math.min(c.end, x.length / sr);
+    const out = new Float32Array(Math.round((pre + end + (c.q ? Q_POST : ANN_TAIL)) * sr));
+    out.set(x.subarray(0, Math.min(x.length, Math.round((end + ANN_TAIL) * sr), out.length - Math.round(pre * sr))), Math.round(pre * sr));
+    if (c.q) quindar(out, sr, [[0, 2525], [pre + end + Q_POST - Q_LEN, 2475]]);
+    if (STANDBY.key !== S.key) return; // tuned elsewhere meanwhile
+    STANDBY.url = wavURL(out, sr); STANDBY.len = out.length / sr;
+  }).catch((err) => dlog(`couldn't ready ${S.call}'s please stand by: ${(err && err.message) || err}`));
+}
+function standbyTick(now) {
+  if (!TUNED) return;
+  if (STANDBY.key !== TUNED.key || !STANDBY.url) {
+    if (STANDBY.want !== TUNED.key) { STANDBY.want = TUNED.key; STANDBY.wantAt = now; }
+    if (now - STANDBY.wantAt >= STANDBY_READY || archiveDown()) standbyPrep(TUNED);
+  }
+  if (!archiveDown() || A.kind !== 'interval' || now - OUTAGE.since < STANDBY_AFTER || now - OUTAGE.said < STANDBY_EVERY) return;
+  if (STANDBY.key !== TUNED.key || !STANDBY.url) return;
+  OUTAGE.said = now;
+  carry(STANDBY.url, 'standby', now, STANDBY.len, false, `${TUNED.call} please stand by, after ${Math.round(now - OUTAGE.since)} s without the Archive`);
 }
 window.addEventListener('online', () => { if (archiveDown() && R.on && PLAY.key) { dlog('back online: trying the recording again'); PLAY.key = ''; } });
 // What the page says while a recording that wouldn't load (titled t) gets filler in the slot of seg: until the
@@ -1411,6 +1446,7 @@ function onError() {
   if (!R.on || !err) return;
   dlog(`load error ${err.code}${err.message ? ': ' + err.message : ''} (${A.kind})`);
   if (A.kind === 'silence') return;
+  if (A.kind === 'standby') return bridge();
   if (A.kind === 'media') archiveFailed(A.src);
   if (A.kind === 'media' && archiveDown()) { A.retryKey = PLAY.key; A.retryAt = nowS() + 30; FILL = null; return bridge(); } // not this file's fault: try again in 30 s
   if ((A.kind === 'id' || A.kind === 'imaging') && PLAY.S) { const k = clip('id', PLAY.S); if (A.src !== k.url) return carry(k.url, A.kind, nowS(), k.len, false, `${PLAY.S.call} ${A.kind}: the chime instead`); } // a recording that won't load
@@ -1534,8 +1570,9 @@ function tick(src) {
     DETUNE = 0;
     if (TUNED !== S) { if (!PEND || PEND.S !== S) PEND = { S, at: now + 0.2 }; else if (now >= PEND.at) { TUNED = S; PEND = null; PLAY = { key: '' }; dlog('tuned to ' + S.call + ' ' + S.fLabel); sayTuned(S, now); } }
   } else { PEND = null; if (TUNED) { if (!DETUNE) DETUNE = now; else if (now - DETUNE > 1.2) { TUNED = null; PLAY = { key: '' }; dlog('off station'); } } }
-  if (A.retryAt && now >= A.retryAt) { A.retryAt = 0; if (PLAY.key === A.retryKey) { dlog('trying the recording again'); PLAY.key = ''; } }
+  if (A.retryAt && now >= A.retryAt && A.kind !== 'standby') { A.retryAt = 0; if (PLAY.key === A.retryKey) { dlog('trying the recording again'); PLAY.key = ''; } } // not over the stand-by: after it
   stallCheck(t);
+  standbyTick(now);
   if (TUNED) { const c = SCH.at(TUNED, now); if (PLAY.key !== segKey(TUNED, c)) { if (!finishing(now)) startSeg(TUNED, c, !!PLAY.key && PLAY.S === TUNED && gapFor(c.week) > 0); } else maintain(TUNED, c); softTick(TUNED, c, now); }
   else { if (A.el.paused && !A.held && !A.blocked && !A.el.ended) restartCarrier(); if (SOFT.on) softStop('off station'); }
   levels(S, s);
@@ -2242,7 +2279,7 @@ if (QS.get('selftest') === '1') runSelftest();
 PARTS_LIVE = true;
 if (Object.keys(PARTS).length > PARTS_AT_START) partsSoon();
 for (const w of WEEKS) for (const src of partsMissing(w, PARTS)) fetchPart(src); // those PART_WAIT went past, still coming
-window.SKY = { R, STATIONS, SCH, A, SLEEP, sleepAt, nightOf, setSleep, sleepGain, get parts() { return Object.keys(PARTS); }, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, annStart, SOFT, SOFT_DIP, dipNow, log: () => DBG.lines.join('\n'), clock: CLOCK, get snapshots() { return SNAPS.map((s) => s.from); }, get later() { return LATER.map((s) => s.from); }, get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
+window.SKY = { R, STATIONS, SCH, A, SLEEP, sleepAt, nightOf, setSleep, sleepGain, get parts() { return Object.keys(PARTS); }, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, annStart, SOFT, SOFT_DIP, dipNow, log: () => DBG.lines.join('\n'), clock: CLOCK, get snapshots() { return SNAPS.map((s) => s.from); }, get later() { return LATER.map((s) => s.from); }, get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; }, OUTAGE, STANDBY };
 })();
 </script>
 </body>

@@ -91,14 +91,24 @@ with tempfile.TemporaryDirectory() as tmp:
            {'kind': 'promo', 'id': 'promo-saturday-et', 'promo': 'saturday', 'zone': 'et', 'text': 'Test, one. Saturday at one Eastern:', 'file': 'whodunit/promo-saturday-et.mp3', 'seconds': 3.0, 'voice': [0.3, 2.6]},
            {'kind': 'name', 'id': 'name-dragnet', 'name': 'dragnet', 'text': 'Three hours of Dragnet.', 'file': 'whodunit/name-dragnet.mp3', 'seconds': 2.0, 'voice': [0.3, 1.6]},
            {'kind': 'legal', 'id': 'legal-1', 'text': 'Test, one.', 'file': 'whodunit/legal-1.mp3', 'seconds': 3.0, 'voice': [0.3, 2.6]}]
-    for c in pc:
+    # and a station with no promos but its please-stand-by, for the batch of those (the standby preset)
+    sb = [{'kind': 'legal', 'id': 'legal-1', 'text': 'KFRF Los Angeles. Free Form, one.', 'file': 'freeform/legal-1.mp3', 'seconds': 3.0, 'voice': [0.3, 2.6]},
+          {'kind': 'trouble', 'id': 'trouble', 'text': "Free Form, one. We're experiencing technical difficulties. Please stand by.", 'file': 'freeform/trouble.mp3', 'seconds': 5.0, 'voice': [0.3, 4.7]}]
+    for c in pc + sb:
         mp3(vq / c['file'])
     (vq / 'manifest.json').write_text(json.dumps({'stations': [{'key': 'whodunit', 'call': 'WHOX', 'name': 'Whodunit', 'voice': 'am_adam', 'clips': pc},
-                                                              {'key': 'freeform', 'call': 'KFRF', 'name': 'Free Form', 'voice': 'af_bella', 'clips': pc[-1:]}]}), encoding='utf-8')
+                                                              {'key': 'freeform', 'call': 'KFRF', 'name': 'Free Form', 'voice': 'af_bella', 'clips': sb}]}), encoding='utf-8')
     for p in PRESETS['promos']:
         if p == 'note':
             continue
         out = tmp / f'promos-{p}'
+        if PRESETS['promos'][p].get('kinds') == ['trouble']:
+            if run('promos', vq, out, '--preset', p):
+                d = json.loads(re.search(r'const D = (.*?);\n', whole(out, f'promos {p}', r'const D = (.*?);\n'), re.S).group(1))
+                got = [(s['key'], [(g['key'], g['label'], [t['id'] for t in g['takes']]) for g in s['groups']]) for s in d['stations']]
+                check(got == [('freeform', [('trouble', 'Please stand by', ['trouble'])])], f'promos {p}: only the stand-by takes: {got}')
+                check((out / 'freeform' / 'trouble.mp3').exists() and not (out / 'freeform' / 'legal-1.mp3').exists(), f'promos {p}: the MP3s beside the page')
+            continue
         if run('promos', vq, out, '--preset', p):
             page = whole(out, f'promos {p}', r'const D = (.*?);\n')
             d = json.loads(re.search(r'const D = (.*?);\n', page, re.S).group(1))
