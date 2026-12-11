@@ -676,7 +676,7 @@ function fetchLater() {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const w = await r.json();
         if (!w || w.from !== s.from || !w.catalog) throw new Error('not that week’s schedule');
-        addWeek(w);
+        if (!(await addWeek(w))) { dlog(`the week of ${s.from}: a station's file is gone, a newer build's replaced it; playing on from the weeks in`); LATER.length = 0; checkBuild(); return; }
         dlog(`the week of ${s.from}: in${k ? ` on try ${k + 1}` : ''}, asked for as the clock or the Radio Log needed it`);
         return;
       } catch (e) {
@@ -686,13 +686,20 @@ function fetchLater() {
     }
   })().catch((e) => dlog(`the week of ${s.from}: ${e.message || e}`)).finally(() => { LATER_BUSY = null; });
 }
-function addWeek(w) {
+// A later week comes in whole: its stations' records first, then the week. Put together while they were still on their
+// way, a station whose record a holiday program names (in the week's own file) had none to play, and its week didn't
+// build (11 Dec 2026: the week of 14 Dec, asked for by Sunday in the Radio Log); the week was then added again on the
+// retry. Once in, it isn't added twice.
+async function addWeek(w) {
+  const got = await Promise.all(partsMissing(w, PARTS).map(fetchPart));
+  if (got.includes(false)) return false;
+  if (WEEKS.some((x) => x.from === w.from)) return true;
   WEEKS.push(w);
-  LATER.shift();
-  for (const src of partsMissing(w, PARTS)) fetchPart(src);
+  if (LATER.length && LATER[0].from === w.from) LATER.shift();
   partsIn();
   const s = SNAPS.find((x) => x.from === w.from);
   if (s && s.juke && !s.juke.done) loadCrate(s).then((ok) => { if (ok) stationsBack(); });
+  return true;
 }
 // A station's records in after the radio started (fetchPart), or a later week's (addWeek): every week put together
 // again from its file and the parts in (assembleWeek), the Jukebox's records kept, every station's schedules built
