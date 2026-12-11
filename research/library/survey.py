@@ -1890,10 +1890,27 @@ WEEKDAY_SHOWS = {
     'hendrie': ('The Phil Hendrie Show', 'mediatype:audio AND (title:hendrie OR creator:hendrie)', ''),
 }
 GUEST = r'guest host|sitting in|fill(ing)?[ -]in for|in for (rush|imus|tom|phil)\b'
+MONTHS = {m: i + 1 for i, m in enumerate(('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'))}
+
+
+def day_of(s):
+    """A full date in a title or file name as YYYY-MM-DD, written with numbers (any_date) or with the month's name
+    ("June 14, 2022", "14 June 2022", "Jun 14 2022"), or ''."""
+    d = any_date(s)
+    if len(d) == 10 and real_day(d):
+        return d
+    m = re.search(r'\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+((?:19|20)\d\d)\b', str(s or '')) or re.search(r'\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+((?:19|20)\d\d)\b', str(s or ''))
+    if not m:
+        return ''
+    a, b, y = m.groups()
+    mon, dd = (a, b) if a[0].isalpha() else (b, a)
+    k = next((v for n, v in MONTHS.items() if n.startswith(mon.lower()) and len(mon) >= 3), 0)
+    d = f'{y}-{k:02d}-{int(dd):02d}' if k else ''
+    return d if d and real_day(d) else ''
 REPEAT = re.compile(r'best of|\bbest-of\b|\bencore\b|\breplay\b|rebroadcast', re.I)
 INTRO6 = ("The sixth pass (Matt's calls of 10 Dec 2026, night): WEMP's weekday shows. As for Art Bell's nights, every item the search "
-          "finds is read whole and each day's show is found by its date: its files' names and tags, else, for an item of eight files or "
-          "fewer, the item's title. A day counts as one the Archive gives anyone when its item isn't stream-only and its files aren't "
+          "finds is read whole and each day's show is found by its date: its files' names and tags (in numbers, or with the month's "
+          "name), else, for an item of eight files or fewer, the item's title or its own date. A day counts as one the Archive gives anyone when its item isn't stream-only and its files aren't "
           "private, and is played from the item holding the most of it. Guest hosts and repeats are counted only where a file or "
           "title names them. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked.")
 
@@ -1912,11 +1929,11 @@ def weekday_show(part):
         if 'error' in x:
             continue
         it, fs = x['item'], x['files']
-        own = any_date(it['title'])
-        own = own if len(own) == 10 and real_day(own) and len(fs) <= 8 else ''
+        # an item holding one day's show (eight files or fewer), dated by its title, else by its own date
+        own = (day_of(it['title']) or (it['date'][:10] if len(it['date']) >= 10 and real_day(it['date'][:10]) else '')) if len(fs) <= 8 else ''
         by = defaultdict(list)
         for f in fs:
-            d = next((d for d in (any_date(f[0]), any_date(f[2]), any_date(f[3])) if len(d) == 10 and real_day(d)), own)
+            d = next((d for d in (day_of(f[0]), day_of(f[2]), day_of(f[3])) if d), own)
             if d:
                 by[d].append(f)
             else:
