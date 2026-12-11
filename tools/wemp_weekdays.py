@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""WEMP's weekday shows: each weekday on the air matched to a day of its show, a draft.
+
+Matt's calls of 10 Dec 2026 (night). WEMP's weekdays, in Eastern time:
+  5 to 6 AM        This Morning with Gordon Deal
+  6 to 10 AM       Imus in the Morning
+  3 to 6 PM        The Rush Limbaugh Show ("from sign-on until 6pm": WEMP has 840 from KOTW's sign-off, 5:38 to 9:51 PM)
+  6 to 10 PM       The Tom Leykis Show
+  10 PM to 1 AM    The Phil Hendrie Show
+Art Bell's Coast to Coast AM has 1 to 5 AM (tools/wemp_draft.py). From 10 AM to 3 PM WEMP is never heard: KOTW has 840
+then all year (its sign-on is between 6:33 and 8:47 AM Eastern, its sign-off between 5:38 and 9:51 PM).
+
+Each day's show comes from the sixth survey pass's every day of the show on the Archive (DATA/<show>.json.gz, written
+by research/library/survey.py), played from the item that holds the most of it and that the Archive gives anyone (no
+stream-only item, no private file). For a weekday on the air, the same rules for every show:
+  1. the same date in a year that shares the calendar (2026's are 1998, 2009 and 2015; 2027's 1999, 2010 and 2021), the
+     nearest to 1998 first: the same weekday too, and in 1998 the same date as Art Bell's night and the day's news;
+  2. else the same weekday within three days of the date, in any year: an original before a day its files or title call
+     a repeat ("best of"), then the year nearest to 1998 (of two as near, the later), then the nearest date;
+  3. else the same weekday at the nearest time of year the show has, for a show the Archive has only a season of.
+A day counts if the Archive gives at least the show's FULL of it and no more than its slot's hours and a quarter (more
+is several days under one date, or a set misdated), no guest host is named for it, and it isn't drafted already.
+
+Each show keeps its own clock at full length (Matt's call of 9 Dec 2026). Until a show's own clock is in hand, its clock
+here is WEMP's breaks around the show's own length an hour: the top of the hour (6:00, with the legal ID, NND News Radio,
+WEMP News, spots and the weather), the bottom (4:10 from :29:50, with the half hour's news) and 2:10 from :57:50, as
+Coast to Coast AM's clock has them; and two floating breaks, from :12 and :42, that take the rest of the hour, so an hour
+holds what an hour of the show holds in its recordings (the median of its counted days, kept between 35 and 45 minutes).
+Worked out for Coast to Coast AM, that gives its own clock's 2:00 floats. A day short of its slot plays again from the top for what's left, as Bell's
+nights do; a long one stops at its last break in the slot.
+
+  python3 tools/wemp_weekdays.py 2026-12-14 --weeks 3 --data DIR [--out DIR]
+
+writes OUT/weekdays.json (the shows, with their clocks, and each week's slots, as catalog/wemp.json has them) and
+OUT/weekdays.md (the days, for reading). A show without its survey in DATA is left out and said so. Nothing here goes
+on the air: WEMP's catalog needs its fill, its recordings' levels and the word screens first.
+"""
+import argparse, datetime as dt, gzip, json, os, statistics, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts them)
+
+# key, name, host, first and last hour (Eastern; past 24 is the next morning), FULL: the least of a day that counts (s)
+SHOWS = [
+    ('deal', 'This Morning with Gordon Deal', 'Gordon Deal', 5, 6, 25 * 60),
+    ('imus', 'Imus in the Morning', 'Don Imus', 6, 10, 90 * 60),
+    ('limbaugh', 'The Rush Limbaugh Show', 'Rush Limbaugh', 15, 18, 90 * 60),
+    ('leykis', 'The Tom Leykis Show', 'Tom Leykis', 18, 22, 120 * 60),
+    ('hendrie', 'The Phil Hendrie Show', 'Phil Hendrie', 22, 25, 90 * 60),
+]
+FIXED = [[0, 360, 'top'], [1790, 250, 'hard'], [3470, 130, 'hard']]  # WEMP's breaks around every show, as C2C's clock
+FLOATS = (720, 2520)  # the two floating breaks, from :12 and :42
+SPARE = 900  # the show again from the top runs this much past what the slot holds, so the engine ends it at a break
+ERA = 1998  # the year a show's day is matched nearest to: WEMP leans on the 1990s and 2000s, and 1998 is 2026's
+# What an hour of a show holds is kept between 35 and 45 minutes, a talk hour's usual: a show whose recordings hold less of
+# a day than its slot (Imus's run about two of his four hours, as KCAA carried them) still gets an hour's usual breaks.
+PER_HOUR = (2100, 2700)
+
+
+def clock(per_hour):
+    """WEMP's clock around a show that holds per_hour seconds an hour: the fixed breaks, and two floats sharing the rest
+    of the hour, each in whole tens of seconds and at least a minute."""
+    f = max(60, round((3600 - per_hour - sum(b[1] for b in FIXED)) / 20) * 10)
+    return sorted(FIXED + [[FLOATS[0], f, 'float'], [FLOATS[1], f, 'float']])
+
+
+def holds(c):
+    """The show's seconds an hour under clock c."""
+    return 3600 - sum(b[1] for b in c)
+
+
+def twins(year):
+    """The years from 1980 to 2025 that share year's calendar (the weekday of 1 January, and leap or not), nearest to
+    ERA first, and of two as near the later."""
+    leap = lambda y: y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)  # noqa: E731
+    same = [y for y in range(1980, 2026) if dt.date(y, 1, 1).weekday() == dt.date(year, 1, 1).weekday() and leap(y) == leap(year)]
+    return sorted(same, key=lambda y: (abs(y - ERA), -y))
+
+
+def playable(b):
+    """A day's files that the Archive gives anyone, and their seconds."""
+    fs = [f for f in b['files'] if not f[3]]
+    return fs, sum(f[1] for f in fs)
+
+
+def counts(b, full, most):
+    """Whether a day counts: at least full of it the Archive gives anyone, at most most (a day of ten hours under one date
+    is several days, or a set, misdated), and no guest host named."""
+    if not b:
+        return False
+    secs = playable(b)[1]
+    return full <= secs <= most and not b.get('guest')
+
+
+def pick(day, best, full, most, used):
+    """The show's day for weekday day on the air: (its date, how it matched), or None."""
+    ok = lambda k: k not in used and counts(best.get(k), full, most)  # noqa: E731
+    for y in twins(day.year):
+        k = f'{y}-{day:%m-%d}'
+        if ok(k):
+            return k, f'same date, {y}'
+    near = []
+    for k in best:
+        d = dt.date.fromisoformat(k)
+        if d.weekday() != day.weekday() or not ok(k):
+            continue
+        try:
+            off = (d - dt.date(d.year, day.month, day.day)).days
+        except ValueError:  # 29 February in a year without one
+            continue
+        if abs(off) <= 3:
+            near.append((bool(best[k].get('repeat')), abs(d.year - ERA), -d.year, abs(off), k, off))
+    if near:
+        rep, _, _, _, k, off = min(near)
+        return k, f'same weekday, {k[:4]}' + (f', {abs(off)} day{"s" if abs(off) > 1 else ""} {"later" if off > 0 else "earlier"}' if off else '') + (', a repeat' if rep else '')
+    # 3. else the same weekday at the nearest time of year it has (a show with only a season on the Archive: Gordon Deal's
+    #    playable mornings are June and July 2022's)
+    doy = lambda d: (d - dt.date(d.year, 1, 1)).days  # noqa: E731
+    far = [(bool(best[k].get('repeat')), min(abs(doy(dt.date.fromisoformat(k)) - doy(day)), 365 - abs(doy(dt.date.fromisoformat(k)) - doy(day))),
+            abs(int(k[:4]) - ERA), k) for k in best if dt.date.fromisoformat(k).weekday() == day.weekday() and ok(k)]
+    if not far:
+        return None
+    rep, gap, _, k = min(far)
+    return k, f'same weekday, {dt.date.fromisoformat(k):%d %b %Y}: the nearest time of year it has, {gap} days off' + (', a repeat' if rep else '')
+
+
+def per_hour(best, h0, h1, full):
+    """What an hour of the show holds in its recordings: the median of its counted days, by the hours of its slot."""
+    xs = [playable(b)[1] / (h1 - h0) for b in best.values() if counts(b, full, most_of(h0, h1))]
+    return min(max(round(statistics.median(xs)), PER_HOUR[0]), PER_HOUR[1]) if xs else None
+
+
+def most_of(h0, h1):
+    """The most of a day that counts: its slot's hours and a quarter more."""
+    return (h1 - h0) * 3600 * 1.25
+
+
+def title(day, i, n):
+    """A piece's title: the day the show aired, and which of its files."""
+    return f'{day:%A} {day.day} {day:%B %Y}' + (f', part {i + 1} of {n}' if n > 1 else '')
+
+
+def draft(monday, weeks, data):
+    """Each weekday of the weeks from monday, for each show in data ({key: its days, the survey's best}): the catalog's
+    shows and slots, and a row a day for the summary."""
+    sh, out, rows, said = {}, {}, [], {}
+    for key, name, host, h0, h1, full in SHOWS:
+        best = data.get(key)
+        ph = per_hour(best, h0, h1, full) if best else None
+        if not ph:
+            said[key] = 'no survey yet' if best is None else 'no day of it counts'
+            continue
+        c = clock(ph)
+        room = (h1 - h0) * holds(c)
+        sh[key] = {'n': name, 'a': host, 'c': c}
+        said[key] = f'{ph / 60:.1f} min an hour in its recordings: floats of {c[1][1] // 60}:{c[1][1] % 60:02d}'
+        used = set()
+        for w in range(weeks):
+            for n in range(5):  # Monday to Friday
+                day = monday + dt.timedelta(days=7 * w + n)
+                k = ndlib.week_index(dt.datetime.combine(monday + dt.timedelta(days=7 * w), dt.time(12), tzinfo=dt.timezone.utc))
+                got = pick(day, best, full, most_of(h0, h1), used)
+                if not got:
+                    rows.append({'show': key, 'day': day.isoformat(), 'date': None})
+                    continue
+                d, how = got
+                used.add(d)
+                b, aired = best[d], dt.date.fromisoformat(d)
+                fs, secs = playable(b)
+                p = [{'i': b['id'], 'e': f'{f[0]}|{round(f[1])}|{title(aired, i, len(fs))}'} for i, f in enumerate(fs)]
+                again, need = 0, (round(min(secs, room - secs + SPARE)) if secs < room else 0)
+                for i, f in enumerate(fs):  # from the top again, as much as the slot needs
+                    if need <= 0:
+                        break
+                    take = min(round(f[1]), need)
+                    p.append({'i': b['id'], 'e': f'{f[0]}|{round(f[1])}|{title(aired, i, len(fs))} (again, from the top)' + (f'|0|{take}' if take < round(f[1]) else '')})
+                    again += take
+                    need -= take
+                # A weekday's slot never spans a change of the clocks (those come on Sunday mornings), so its place in the
+                # week is its hours since Monday 00:00 Eastern.
+                a = (n * 24 + h0) * 3600
+                out.setdefault(ndlib.week_date(k), []).append({'a': a, 'e': a + (h1 - h0) * 3600, 'sh': key, 'dt': d, 'p': p})
+                rows.append({'show': key, 'day': day.isoformat(), 'date': d, 'how': how, 'hours': round(secs / 3600, 2), 'files': len(fs),
+                             'again_min': round(again / 60), 'item': b['id']})
+    for v in out.values():
+        v.sort(key=lambda s: s['a'])
+    return {'sh': sh, 'weeks': out}, rows, said
+
+
+def markdown(cat, rows, said, monday, weeks):
+    L = [f"# WEMP's weekday shows: a draft from {monday.isoformat()}, {weeks} week{'s' if weeks > 1 else ''}", '',
+         "Made by `tools/wemp_weekdays.py` from the sixth survey pass's every day of each show on the Archive. Each weekday plays the "
+         "show of the same date in a year sharing the calendar where there is one (1998's first), else the same weekday within three "
+         "days of the date, the year nearest 1998 first. A show's clock here is WEMP's breaks around what an hour of the show holds in "
+         "its recordings, until its own clock is in hand; a day that runs short plays again from the top.", '']
+    for key, name, _host, h0, h1, _full in SHOWS:
+        hours = f'{h0 % 12 or 12} {"AM" if h0 % 24 < 12 else "PM"} to {h1 % 12 or 12} {"AM" if h1 % 24 < 12 else "PM"}'
+        L += [f'## {name}, {hours} Eastern', '', f'{said.get(key, "")}.', '']
+        if key not in cat['sh']:
+            continue
+        c = cat['sh'][key]['c']
+        L += ['Clock: ' + ', '.join(f'{b[2]} {b[0] // 60}:{b[0] % 60:02d} for {b[1] // 60}:{b[1] % 60:02d}' for b in c) +
+              f'; the slot holds {(h1 - h0) * holds(c) / 3600:.2f} h of the show.', '',
+              '| Day | Show of | How it matches | Hours | Files | Again from the top |', '|---|---|---|---|---|---|']
+        for r in (r for r in rows if r['show'] == key):
+            day = dt.date.fromisoformat(r['day'])
+            if not r['date']:
+                L.append(f'| {day:%a %d %b %Y} | none found | | | | |')
+                continue
+            L.append(f"| {day:%a %d %b %Y} | {dt.date.fromisoformat(r['date']):%a %d %b %Y} | {r['how']} | {r['hours']} | {r['files']} | "
+                     f"{str(r['again_min']) + ' min' if r['again_min'] else '—'} |")
+        L.append('')
+    return '\n'.join(L)
+
+
+def load(data_dir):
+    """Each show's days from its survey, {key: best}, for the shows whose file is in data_dir."""
+    out = {}
+    for key, *_ in SHOWS:
+        f = os.path.join(data_dir, key + '.json.gz')
+        if os.path.exists(f):
+            with gzip.open(f, 'rt', encoding='utf-8') as fh:
+                out[key] = json.load(fh)['best']
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('monday', help='the Monday of the first week, YYYY-MM-DD')
+    ap.add_argument('--weeks', type=int, default=1)
+    ap.add_argument('--data', default=os.path.join(ROOT, 'research', 'library'))
+    ap.add_argument('--out', default=os.path.join(ROOT, 'research', 'wemp'))
+    a = ap.parse_args()
+    monday = dt.date.fromisoformat(a.monday)
+    if monday.weekday():
+        sys.exit(f'{a.monday} is not a Monday')
+    cat, rows, said = draft(monday, a.weeks, load(a.data))
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, 'weekdays.json'), 'w', encoding='utf-8') as f:
+        json.dump(cat, f, ensure_ascii=False, indent=1)
+    md = markdown(cat, rows, said, monday, a.weeks)
+    with open(os.path.join(a.out, 'weekdays.md'), 'w', encoding='utf-8') as f:
+        f.write(md + '\n')
+    print(md)
+
+
+if __name__ == '__main__':
+    main()
