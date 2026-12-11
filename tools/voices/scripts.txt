@@ -14,6 +14,9 @@
 #            et: text" and then ct, mt and pt, the same line once for each mainland time zone, the Eastern one
 #            saying "Eastern": the page plays the one for the listener's clock, and the Eastern one to everyone
 #            outside the four zones. It gives the station's name and frequency, as a sweeper does.
+#   trouble: what the station says while the Internet Archive can't be reached (approved 10 Dec 2026): its name and
+#            frequency, then "We're experiencing technical difficulties. Please stand by." One a station; the page plays
+#            it once the Archive has been out of reach for a minute, and again every three minutes until it answers.
 #   opener:  said just before a promo in the weeks before its programs start ("Starting January fourth.").
 #   name KEY: a name the page says straight after a promo that ends in a colon: a marathon's series, with its
 #            hours, or Story Hour's writer of the week. KEY is the name's slug.
@@ -39,6 +42,7 @@ sweeper: Private eyes, public airwaves. Whodunit, six-forty.
 sweeper: Somebody did it. Stick around, and you'll find out who. Whodunit, six-forty.
 sweeper: Keep your hands where we can see them, and your dial right where it is. Whodunit, six-forty.
 sweeper: The usual suspects, rounded up nightly. Whodunit, six-forty on your dial.
+trouble: Whodunit, six-forty. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Philo /fˈIlO/
 pron: Regan /ɹˈiɡən/
@@ -109,6 +113,7 @@ sweeper: Lock the door. Check the window. Then check it again. Midnight, seven-s
 sweeper: Stories for the hour when the house starts making noises. Midnight, seven-sixty.
 sweeper: Suspense, escape, and things that go bump in the night. Midnight, seven-sixty.
 sweeper: If you hear footsteps, it's probably just the radio. Probably. Midnight, seven-sixty.
+trouble: Midnight, seven-sixty. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Molle /mOlˈA/
 promo season: Even Midnight keeps Christmas: suspense for the season. Midnight, seven-sixty.
@@ -154,6 +159,7 @@ sweeper: Five, four, three, two, one... Rocket, nine hundred.
 sweeper: Ray guns, robots, and the occasional little green man. Rocket, nine hundred.
 sweeper: Strap in. The future's a long way off, and we leave on the hour. Rocket, nine hundred.
 sweeper: Coming to you across the void, at the speed of radio. Rocket, nine hundred.
+trouble: Rocket, nine hundred. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 # The serials line shortened 9 Dec 2026 (Matt's wording): its voice ran 8.6 to 9.2 s of a 10 s break, so a break a record
 # ran into had no room for it.
@@ -200,6 +206,7 @@ sweeper: Marshals, outlaws, and a whole lot of dust. Prairie, ten-seventy.
 sweeper: Ride out with us. The trail is long, and the stories are longer. Prairie, ten-seventy.
 sweeper: There's a new sheriff in town every half hour. Prairie, ten-seventy.
 sweeper: Out where the West is still wild, and the radio's still on. Prairie, ten-seventy.
+trouble: Prairie, ten-seventy. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Ranchos /ɹˈænʧOz/
 pron: Hopalong /hˈɑpəlˌɔŋ/
@@ -253,6 +260,7 @@ sweeper: Studio audience not included. Laughter guaranteed anyway. Laugh Line, t
 sweeper: The punchlines are vintage. The giggles are fresh. Laugh Line, twelve-forty.
 sweeper: Warning: may cause snorting. Laugh Line, twelve-forty.
 sweeper: Seventy-five years of timing, and it still kills. Laugh Line, twelve-forty.
+trouble: Laugh Line, twelve-forty. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Blanc /blˈæŋk/ /blˈaŋk/
 promo season: Christmas with Jack Benny, Gildersleeve and the gang, all through the holidays. Laugh Line, twelve-forty.
@@ -299,6 +307,7 @@ sweeper: Music from before there was radio... on the radio. The Gramophone, thir
 sweeper: Shellac, steel needles, and a century of crackle. The Gramophone, thirteen-forty.
 sweeper: Seventy-eight turns a minute, a hundred years and counting. The Gramophone, thirteen-forty.
 sweeper: Records from eighteen ninety-eight to nineteen twenty-five, one side at a time. The Gramophone, thirteen-forty.
+trouble: The Gramophone, thirteen-forty. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 promo season: Christmas on shellac: carols and Christmas songs, all through the holidays. The Gramophone, thirteen-forty.
 opener: Starting January tenth.
@@ -318,6 +327,7 @@ sweeper: Close your eyes. Someone's reading to you. Story Hour, fifteen hundred.
 sweeper: Great stories, read aloud by the volunteers who love them. Story Hour, fifteen hundred.
 sweeper: The classics, the curious, and a poem in between. Story Hour, fifteen hundred.
 sweeper: No pictures? No problem. Story Hour, fifteen hundred.
+trouble: Story Hour, fifteen hundred. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Wodehouse /wˈʊdhWs/
 pron: Guy de Maupassant /ɡˈi də mˈOpəsɑn/ /ɡˈiː də mˈQpasɒn/
@@ -413,6 +423,7 @@ sweeper: Music for the hours when the city finally goes quiet. Nocturne, eighty-
 sweeper: We never fade out a symphony. Nocturne, eighty-nine point five.
 sweeper: Bach before breakfast, Chopin after dark. Nocturne, eighty-nine point five.
 sweeper: Take your time. The music certainly will. Nocturne, eighty-nine point five.
+trouble: Nocturne, eighty-nine point five. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 promo season: Bach's chorales for Advent and Christmas, and his Magnificat, through the holidays. Nocturne, eighty-nine point five.
 promo christmas-greeting: Merry Christmas from Nocturne, eighty-nine point five.
@@ -428,6 +439,7 @@ sweeper: No playlist meetings. No label deals. Just the music. Free Form, ninety
 sweeper: Music made to be passed around. Free Form, ninety-three point three.
 sweeper: From bedrooms, basements and back rooms all over the world. Free Form, ninety-three point three.
 sweeper: Turn it up. It's all yours. Free Form, ninety-three point three.
+trouble: Free Form, ninety-three point three. We're experiencing technical difficulties. Please stand by.
 promo christmas-greeting: Merry Christmas from Free Form, ninety-three point three.
 promo newyear-greeting: Happy New Year from Free Form, ninety-three point three.
 
@@ -441,6 +453,7 @@ sweeper: Recorded by fans, from the crowd, and shared for free. The Taper's Sect
 sweeper: Somewhere behind the soundboard, there's a microphone on a very tall pole. This is The Taper's Section, one-oh-one point nine.
 sweeper: No singles. No edits. Just the night, the way it happened. The Taper's Section, one-oh-one point nine.
 sweeper: Find your spot. The band's tuning up. The Taper's Section, one-oh-one point nine.
+trouble: The Taper's Section, one-oh-one point nine. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 promo nye et: New Year's Eve, a concert that counts down to midnight Eastern. The Taper's Section, one-oh-one point nine.
 promo nye ct: New Year's Eve, a concert that counts down to midnight in New York: eleven o'clock your time. The Taper's Section, one-oh-one point nine.
@@ -464,6 +477,7 @@ sweeper: From the launch pad to the Sea of Tranquility. Mission Control, twelve 
 sweeper: We read you loud and clear. Mission Control, twelve hundred.
 sweeper: The voice of Apollo Control, around the clock. Mission Control, twelve hundred.
 sweeper: Houston, standing by. Mission Control, twelve hundred.
+trouble: Mission Control, twelve hundred. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 promo apollo et: Christmas Eve from seven-eleven Eastern: Apollo Eight in lunar orbit, as it happened, through its broadcast from the Moon. Mission Control, twelve hundred.
 promo apollo ct: Christmas Eve from six-eleven: Apollo Eight in lunar orbit, as it happened, through its broadcast from the Moon. Mission Control, twelve hundred.
@@ -484,6 +498,7 @@ sweeper: Wind it up and drop the needle. The Jukebox, eleven seventy.
 sweeper: The century's first records, a year a week. The Jukebox, eleven seventy.
 sweeper: Brand new at the record shop, a hundred years ago. The Jukebox, eleven seventy.
 sweeper: Straight from the recording horn. The Jukebox, eleven seventy.
+trouble: The Jukebox, eleven seventy. We're experiencing technical difficulties. Please stand by.
 year 1900-03: This week on the Jukebox, eleven seventy: nineteen hundred to nineteen oh three.
 year 1904-05: This week on the Jukebox, eleven seventy: nineteen oh four and nineteen oh five.
 year 1906-07: This week on the Jukebox, eleven seventy: nineteen oh six and nineteen oh seven.
@@ -520,5 +535,6 @@ sweeper: Somewhere between the static and the signal: sixty-nine twenty-five.
 sweeper: If you can hear this, you're tuned to sixty-nine twenty-five.
 sweeper: Reception reports welcome. Return address unknown. Sixty-nine twenty-five.
 sweeper: Pirates, spies, and whatever else is out there. Sixty-nine twenty-five.
+trouble: Sixty-nine twenty-five. We're experiencing technical difficulties. Please stand by.
 promo christmas-greeting: Merry Christmas from sixty-nine twenty-five, wherever you are.
 promo newyear-greeting: Happy New Year from sixty-nine twenty-five. Still no license. Still here.
