@@ -58,8 +58,8 @@ check(wins(w, 'mission', 'apollo') == [[0, at(k, '2026-12-24', '19:11'), 'apollo
 check(wins(w, 'jukebox', 'season') == [[0, at(k, '2026-12-26'), 'season', '', 0]], 'the Jukebox\'s line through Christmas Day')
 check(wins(w, 'tapers', 'nye') == [[at(k, '2026-12-26'), at(k, '2026-12-28'), 'nye', '', 0]], 'the New Year\'s Eve concert\'s line from 26 Dec')
 # The greetings (Matt's calls of 9 Dec): every station's Christmas greeting on Christmas Eve and Day in all four zones,
-# each station with a voice (one waiting for its announcer has none to air: promos.VOICED)
-keys = [x['key'] for x in json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations'] if x['key'] in promos.VOICED]
+# each station with a voice (one waiting for its announcer has none to air: promos.VOICED; nor have 840's two yet)
+keys = [x['key'] for x in json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations'] if x['key'] in promos.VOICED and x['key'] not in promos.NO_GREETINGS]
 check(len(keys) >= 13 and set(promos.STATION_KEYS) - set(keys) <= {'wemp', 'kotw'}, f'the voiced stations: {keys}')
 for key in keys:
     check(wins(w, key, 'christmas-greeting') == [[at(k, '2026-12-24', '06:00'), at(k, '2026-12-26', '03:00'), 'christmas-greeting', '', 0]],
