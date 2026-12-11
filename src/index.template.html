@@ -1966,7 +1966,7 @@ function render() {
   const c = SCH.at(TUNED, now), F = filling() && PLAY.S === TUNED ? FILL.cur : null, seg = F ? F.it : c.seg, off = F ? now - F.at : c.off;
   const d = describe(TUNED, seg), el = A.kind === 'media' && isMedia(seg) ? A.el : null;
   setTitle(TUNED.call + ' · ' + d.title);
-  const nxt = SCH.upcoming(TUNED, now, 1)[0];
+  const nxt = SCH.upcoming(TUNED, now, 1, now + DAY)[0]; // "Next at" gives a time, so only within the day ahead
   const buffering = !!(el && (el.readyState < 3 || el.seeking) && !warn);
   const key = [TUNED.key, c.week, c.i, F ? 'filler ' + FILL.i : '', warn, buffering, nxt ? nxt.at : 0].join('|');
   if (card.dataset.key !== key) {
@@ -1989,7 +1989,7 @@ function renderLog() {
   const now = nowS(), box = $('#rows');
   if (!box.querySelector('.row')) box.innerHTML = BANDS.map((b) => `<h3 class="band-h">${b === 'SW' ? 'Shortwave' : b + ' band'}</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}" aria-describedby="fm-${S.key} on-${S.key}-0 on-${S.key}-1"></button>`).join('')).join('');
   for (const el of box.querySelectorAll('.row')) {
-    const S = STATIONS.find((x) => x.key === el.dataset.key), cur = SCH.current(S, now), up = SCH.upcoming(S, now, 2);
+    const S = STATIONS.find((x) => x.key === el.dataset.key), cur = SCH.current(S, now), up = SCH.upcoming(S, now, 2, now + DAY); // times only: the day ahead
     const nowTxt = S.type === 'music' ? progLabel(S, cur.seg.k === 'music' ? cur.seg : null) || 'Station break' : cur.seg.k === 'signon' || cur.seg.k === 'signoff' ? progLabel(S, cur.seg) : (cur.inProg ? progLabel(S, cur.head) : 'Between programs');
     const sinceTxt = S.type === 'music' ? 'Now playing' : (cur.inProg ? 'On now · since ' + fmtTime(cur.at) : 'On now');
     // A row is named by its label as shown, call letters, frequency and name, from its own text (audit C1: a name must

@@ -204,6 +204,21 @@ if (JSON.stringify(talkClock({ c: NO_TOP })[0]) !== JSON.stringify(TALK_TOP)) ba
     if (up && up.seg.id === x.seg.id && up.at === x.at) bad(`${sl.sh} ${sl.dt}: still listed as next once it has started`);
   }
 }
+// What's next, up to a bound: only the starts before it, and no later week asked for unless the bound reaches into it
+// (the page's card and rows list what's next a day ahead at most, since they give its time alone, and fetch a later
+// week only when the clock or the Radio Log needs it).
+{
+  const spy = () => { const asked = []; return { asked, sch: makeScheduler(P, { wants: (w) => { asked.push(w); return false; } }) }; };
+  const base = weekStart(week), t = base + P.talk_clear[0].a + 60, all = makeScheduler(P).upcoming(S, t, 3);
+  const got = makeScheduler(P).upcoming(S, t, 3, all[1].at);
+  if (got.length !== 1 || got[0].at !== all[0].at) bad(`what's next before the second start: ${got.map((x) => fmt(x.at - base)).join(', ') || 'none'}`);
+  const end = weekStart(week + 1), a = spy();
+  a.sch.upcoming(S, end - 3600, 2, end - 60);
+  if (a.asked.some((w) => w > week)) bad(`what's next to a bound inside the week asked for week ${a.asked.join(', ')}`);
+  const b = spy();
+  b.sch.upcoming(S, end - 3600, 2, end + 2 * DAY);
+  if (!b.asked.includes(week + 1)) bad("what's next to a bound in the next week didn't ask for it");
+}
 // The same catalog, the same week.
 if (JSON.stringify(buildStation(S, week, withBreak(applyGap(applyLevels(parseCatalog(C), LV), GAP), PB))) !== JSON.stringify(segs)) bad('the same catalog gives a different week');
 // What the breaks hold: the fill, the liner where the show comes back, little interval signal.
