@@ -130,7 +130,7 @@ def beds(a):
                     shutil.copyfile(run / x[k], dst)
                 ways.append({'kind': x['kind'], 'len': x['seconds'], 'file': x['file'], 'bed': x['bed']})
             bs.append({'id': b['id'], 'title': b['title'], 'by': b['creator'] + (f", {b['year']}" if b.get('year') else ''), 'label': b['label'],
-                       'rights': b['rights'], 'url': 'https://archive.org/details/' + b['identifier'], 'ways': ways})
+                       'rights': b['rights'], 'url': b.get('page') or 'https://archive.org/details/' + b['identifier'], 'ways': ways})
         st.append({'key': s['key'], 'call': s['call'], 'name': s['name'], 'voice': s['voice'], 'legal': s['legal']['text'], 'beds': bs})
     st.sort(key=lambda x: order.index(x['key']))
     page = fill('beds.html', w)
