@@ -24,8 +24,8 @@ Each show keeps its own clock at full length (Matt's call of 9 Dec 2026). Until 
 here is WEMP's breaks around the show's own length an hour: the top of the hour (6:00, with the legal ID, NND News Radio,
 WEMP News, spots and the weather), the bottom (4:10 from :29:50, with the half hour's news) and 2:10 from :57:50, as
 Coast to Coast AM's clock has them; and two floating breaks, from :12 and :42, that take the rest of the hour, so an hour
-holds what an hour of the show holds in its recordings (the median of its counted days). Worked out for Coast to Coast
-AM, that gives its own clock's 2:00 floats. A day short of its slot plays again from the top for what's left, as Bell's
+holds what an hour of the show holds in its recordings (the median of its counted days, kept between 35 and 45 minutes).
+Worked out for Coast to Coast AM, that gives its own clock's 2:00 floats. A day short of its slot plays again from the top for what's left, as Bell's
 nights do; a long one stops at its last break in the slot.
 
   python3 tools/wemp_weekdays.py 2026-12-14 --weeks 3 --data DIR [--out DIR]
@@ -52,6 +52,9 @@ FIXED = [[0, 360, 'top'], [1790, 250, 'hard'], [3470, 130, 'hard']]  # WEMP's br
 FLOATS = (720, 2520)  # the two floating breaks, from :12 and :42
 SPARE = 900  # the show again from the top runs this much past what the slot holds, so the engine ends it at a break
 ERA = 1998  # the year a show's day is matched nearest to: WEMP leans on the 1990s and 2000s, and 1998 is 2026's
+# What an hour of a show holds is kept between 35 and 45 minutes, a talk hour's usual: a show whose recordings hold less of
+# a day than its slot (Imus's run about two of his four hours, as KCAA carried them) still gets an hour's usual breaks.
+PER_HOUR = (2100, 2700)
 
 
 def clock(per_hour):
@@ -111,7 +114,7 @@ def pick(day, best, full, used):
 def per_hour(best, h0, h1, full):
     """What an hour of the show holds in its recordings: the median of its counted days, by the hours of its slot."""
     xs = [playable(b)[1] / (h1 - h0) for b in best.values() if counts(b, full)]
-    return round(statistics.median(xs)) if xs else None
+    return min(max(round(statistics.median(xs)), PER_HOUR[0]), PER_HOUR[1]) if xs else None
 
 
 def title(day, i, n):

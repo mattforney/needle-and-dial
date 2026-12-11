@@ -30,6 +30,8 @@ c = W.clock(2620)
 check([b[1] for b in c] == [360, 120, 250, 120, 130] and W.holds(c) == 2620, f'the clock around Coast to Coast AM\'s 43:40 an hour: {c}')
 check([b[0] for b in c] == sorted(b[0] for b in c) and [b[2] for b in c].count('float') == 2, f'the clock in order: {c}')
 check(W.clock(3500)[1][1] == 60, 'a float is never under a minute')
+check(W.per_hour({'d': {'id': 'i', 'files': [['a.mp3', 2 * 3600, '', False]]}}, 6, 10, 3600) == 2100, 'two hours of a four-hour slot: 35 minutes an hour')
+check(W.per_hour({'d': {'id': 'i', 'files': [['a.mp3', 3.9 * 3600, '', False]]}}, 6, 10, 3600) == 2700, 'nearly four of four: 45 minutes an hour')
 
 
 def day(hours, files=4, guest=False, repeat=False, private=0, item='item'):
