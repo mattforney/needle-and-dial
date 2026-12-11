@@ -211,5 +211,21 @@
   "way": "whole",
   "for": "KOTW's sign-on and sign-off: the national anthem, whole, after the announcement",
   "picked": "2026-12-10"
+ },
+ "kotwnews": {
+  "identifier": "File:I Love What I Do - Silver Wings - United States Air Force Band.mp3",
+  "file": "love.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/I_Love_What_I_Do_-_Silver_Wings_-_United_States_Air_Force_Band.mp3",
+  "page": "https://commons.wikimedia.org/wiki/File:I_Love_What_I_Do_-_Silver_Wings_-_United_States_Air_Force_Band.mp3",
+  "title": "I Love What I Do",
+  "creator": "Silver Wings, US Air Force Band (Travis James Humphrey)",
+  "year": 2000,
+  "label": "Freedom! (2000), track 1",
+  "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The song is a band member's own, written in service.",
+  "band78": false,
+  "bed": "love",
+  "way": "opening",
+  "for": "KOTW News's sounder: its tag over the bed's opening, at the top of each newscast",
+  "picked": "2026-12-10"
  }
 }

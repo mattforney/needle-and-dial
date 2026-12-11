@@ -1,5 +1,13 @@
 {
  "note": "840's draft lines for the voice audition (tools/voices/audition.py --lines): WEMP, News/Talk 840, New York, at night, and KOTW, Hometown Radio 840, Ottumwa, Iowa, by day, with the three newscasts. Every voice reads every line, so each role can be cast from one page: WEMP's announcer, KOTW's announcer, NND News Radio's anchor (the national news, on both), WEMP News's anchor (local news and weather) and KOTW News's anchor (local news and weather). The news lines are samples from the night of 14 December 1998 and the day after. Once the voices and lines are approved they move to scripts.txt.",
+ "cast": {
+  "note": "Matt's casting of 10 Dec 2026 from the voice audition, every line kept. The announcers' lines move to scripts.txt in these voices; the anchors read the newscasts as the 840 doc sets them out.",
+  "wemp": {"voice": "am_liam", "role": "WEMP's announcer", "lines": "all"},
+  "kotw": {"voice": "af_river", "role": "KOTW's announcer", "lines": "all"},
+  "nnd": {"voice": "af_sarah", "role": "NND News Radio's anchor", "name": "Claire Whitmore", "lines": "all"},
+  "wempnews": {"voice": "af_sky", "role": "WEMP News's anchor", "name": "Joanna Sterling", "lines": "all"},
+  "kotwnews": {"voice": "am_fenrir", "role": "KOTW News's anchor", "name": "Dale Ostrander", "lines": "all"}
+ },
  "station": {
   "key": "n840",
   "band": "AM",
