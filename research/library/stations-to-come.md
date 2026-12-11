@@ -103,3 +103,37 @@ For Matt's calls of 9 Dec: WEMP, News/Talk 840, New York, at night; KOTW, Hometo
 - WEMP's weeknights, 1 to 6 AM: Bell's nights can fill the block by date. Under Coast to Coast AM's clock five hours hold 3 h 38 min of program, so a typical night's show runs about an hour short; the clock's own answer was to repeat an hour.
 - WEMP's evenings and weekends, by depth: Leykis, a Rush replay, Laporte on weekends, Heather Wade late on weekends, Opie and Anthony. Rights case by case.
 - KOTW: Iowa high school sports exist (KDTH, 2016–23), and a small town's commercials of 1999 (WKLC). News, weather, farm markets and the community calendar stay ours to write.
+
+## The fifth pass (10 Dec, evening)
+
+Matt's calls that evening set WEMP's weekdays (Eastern): Rush Limbaugh to 6 PM, Tom Leykis 6 to 10, Phil Hendrie 10 to 1,
+Art Bell 1 to 5. Weekends: Leo Laporte in the late afternoon, and Art Bell's weekend nights. The fifth pass looked for
+what fills the rest: WEMP's mornings (5 to 9 AM), weekend specialty hours, and the features KOTW takes (`mornings.md`,
+`weekends.md`, `features.md`). A stream-only item can't be played by the page, so it counts for nothing here.
+
+**WEMP's mornings.**
+- The 5 AM hour's network newsmagazines of the era (First Light, America in the Morning) aren't on the Archive. This
+  Morning with Gordon Deal has 255 shows, all from 2015 and all stream-only. WSJ This Morning has 34 playable half-hours,
+  2021–22.
+- Morning shows: Imus in the Morning has 137 shows, 2010–18, about 1.8 h each as KCAA carried them; WNBC's Imus of
+  1971–72 adds 50 h, and the 1980s a few hours of airchecks. Glenn Beck has 184 shows, 2018–21, about 2 h each (it aired
+  9 to noon). Bob & Tom has 45 items, mostly bits. New York's own mornings beyond Imus: Curtis and Kuby, 1.3 h.
+- All-news: VOA's newscasts and Free Speech Radio News are public or nonprofit, so they stay off WEMP.
+
+**WEMP's weekends.**
+- Specialty shows are thin. Rudy Maxa's travel show has 370 items, 2011–25, of which about 80 are playable. The Money
+  Pit, Denver's Money Talk and the BBC's gardening shows are stream-only. Car Talk is deep but NPR's.
+- Late nights: Heather Wade, 1,764 h, 2018–24, licensed; Art Bell's Midnight in the Desert, 237 h, 2015–16; Bell's
+  1990s Dreamland and Somewhere in Time are in the fourth pass's artbell part. Coast to Coast AM after Bell (3,219 h,
+  1999–2009, most of it George Noory's) stays off, by Matt's call of 9 Dec.
+
+**KOTW's features.**
+- Paul Harvey: The Rest of the Story runs to about 620 files of about four minutes, enough for one a day for more than a
+  year and a half. Whole noon editions of News and Comment (about 15 minutes) are only 9; there are 140 files of four to
+  seven minutes, and some 3,800 of two to four, which may be newscasts in parts. A daily Harvey newscast needs a
+  closer read of those.
+- 60-Second Science: 2,579 spots in one item (Scientific American's), enough for one a day for about seven years.
+
+**A correction to the fourth pass.** KICK-FM's morning show isn't an American station's: its items are CKIC-FM's,
+Red River College's campus station in Winnipeg (Matt's note of 10 Dec). KOTW's local programs are KDTH's, KORN's,
+WKAC's and KBND's.
