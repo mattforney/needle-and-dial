@@ -137,6 +137,19 @@
    "kinds": [
     "trouble"
    ]
+  },
+  "announcers-840": {
+   "title": "840's announcers: takes to approve",
+   "lede": "<p class=\"lede\">WEMP's and KOTW's lines from the audition, recorded for the air in the voices you cast on 10 December (<b>am_liam</b> for WEMP, <b>af_river</b> for KOTW) and levelled to the shows' loudness: the legal IDs, the sweepers, KOTW's sign-on and sign-off, and each station's please-stand-by. Each take is approved unless you mark it <b>Redo</b>, with a note on what to change. Then copy your picks and send them to me.</p>",
+   "key": "nd-840-takes-v1",
+   "picks": "840's announcers, recorded 11 Dec",
+   "kinds": [
+    "legal",
+    "sweeper",
+    "signon",
+    "signoff",
+    "trouble"
+   ]
   }
  }
 }

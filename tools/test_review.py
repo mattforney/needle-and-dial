@@ -102,12 +102,18 @@ with tempfile.TemporaryDirectory() as tmp:
         if p == 'note':
             continue
         out = tmp / f'promos-{p}'
-        if PRESETS['promos'][p].get('kinds') == ['trouble']:
+        if PRESETS['promos'][p].get('kinds') and 'promo' not in PRESETS['promos'][p]['kinds']:
             if run('promos', vq, out, '--preset', p):
                 d = json.loads(re.search(r'const D = (.*?);\n', whole(out, f'promos {p}', r'const D = (.*?);\n'), re.S).group(1))
                 got = [(s['key'], [(g['key'], g['label'], [t['id'] for t in g['takes']]) for g in s['groups']]) for s in d['stations']]
-                check(got == [('freeform', [('trouble', 'Please stand by', ['trouble'])])], f'promos {p}: only the stand-by takes: {got}')
-                check((out / 'freeform' / 'trouble.mp3').exists() and not (out / 'freeform' / 'legal-1.mp3').exists(), f'promos {p}: the MP3s beside the page')
+                kinds = PRESETS['promos'][p]['kinds']
+                want = [(k, [(g, lab, ids) for g, lab, ids in groups if g in kinds]) for k, groups in (
+                    ('whodunit', [('legal', 'Legal IDs', ['legal-1'])]),
+                    ('freeform', [('legal', 'Legal IDs', ['legal-1']), ('trouble', 'Please stand by', ['trouble'])]))]
+                want = [(k, gs) for k, gs in want if gs]
+                check(got == want, f'promos {p}: only the kinds it names: {got}')
+                check((out / 'freeform' / 'trouble.mp3').exists() == ('trouble' in kinds) and (out / 'freeform' / 'legal-1.mp3').exists() == ('legal' in kinds),
+                      f'promos {p}: the MP3s beside the page')
             continue
         if run('promos', vq, out, '--preset', p):
             page = whole(out, f'promos {p}', r'const D = (.*?);\n')

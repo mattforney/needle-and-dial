@@ -171,7 +171,8 @@ PROMOS = {'season': 'The season', 'serials': 'Christmas serials', 'science': 'Ho
           'tonight': 'Tonight', 'dollar': 'Johnny Dollar', 'cadets': 'Young space cadets', 'buckaroos': 'Young buckaroos',
           'ranger': 'The Lone Ranger', 'kinds': 'Every kind of story', 'children': "Children's stories", 'scifi': 'Science fiction',
           'ghosts': 'Ghost stories', 'mysteries': 'Mysteries', 'writer': 'Writer of the week', 'sacred': 'Sacred hour',
-          'saturday': 'Saturday marathon', 'sunday': 'Sunday marathon', 'name': 'Names', 'trouble': 'Please stand by'}
+          'saturday': 'Saturday marathon', 'sunday': 'Sunday marathon', 'name': 'Names', 'trouble': 'Please stand by',
+          'legal': 'Legal IDs', 'sweeper': 'Sweepers', 'signon': 'Sign-on', 'signoff': 'Sign-off'}
 OPENED = ('shows', 'kinds', 'children', 'scifi', 'ghosts', 'sacred')  # the lines an opener goes before
 JOIN = 0.35  # seconds between two recordings played as one line, as the page joins them
 
