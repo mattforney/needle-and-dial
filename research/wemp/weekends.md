@@ -2,7 +2,8 @@
 
 Made by `tools/wemp_weekends.py`. The Tech Guy has the afternoons, 4 to 7 PM Eastern, each day matched as a weekday is; RM World Travel has Saturday 7 to 9 PM and Rush Limbaugh Sunday 7 to 9 PM, Friday's first two hours again; Art Bell has Saturday 9 PM to 1 AM, a Coast to Coast AM from an earlier year, and Sunday 10 PM to midnight, a Dreamland; Heather Wade has Saturday and Sunday nights, 1 to 5 AM, each the episode of the nearest date (her shows aired on weeknights); and Friday night's Coast to Coast AM and Saturday night's Heather Wade play again from 5 to 9 AM.
 
-- laporte: no survey of The Tech Guy yet.
+- laporte: 38.1 min an hour in its recordings.
+- The Tech Guy (Leo Laporte): top 0:00 for 6:00, float 12:00 for 4:50, hard 29:50 for 4:10, float 42:00 for 4:50, hard 57:50 for 2:10; 38.0 min of the show an hour.
 - RM World Travel (Robert & Mary Carey and Rudy Maxa): top 0:00 for 6:00, float 12:00 for 1:00, hard 29:50 for 4:10, float 42:00 for 1:00, hard 57:50 for 2:10; 45.7 min of the show an hour.
 - The Rush Limbaugh Show (Rush Limbaugh): top 0:00 for 6:00, float 12:00 for 5:50, hard 29:50 for 4:10, float 42:00 for 5:50, hard 57:50 for 2:10; 36.0 min of the show an hour.
 - Coast to Coast AM (Art Bell): top 0:00 for 6:00, float 8:00 for 2:00, hard 29:50 for 4:10, float 38:00 for 2:00, hard 57:50 for 2:10; 43.7 min of the show an hour.
@@ -14,12 +15,12 @@ Made by `tools/wemp_weekends.py`. The Tech Guy has the afternoons, 4 to 7 PM Eas
 
 | Day | Show of | How it matches | Hours | Again from the top |
 |---|---|---|---|---|
-| Sat 19 Dec 2026 | none | | | |
-| Sun 20 Dec 2026 | none | | | |
-| Sat 26 Dec 2026 | none | | | |
-| Sun 27 Dec 2026 | none | | | |
-| Sat 02 Jan 2027 | none | | | |
-| Sun 03 Jan 2027 | none | | | |
+| Sat 19 Dec 2026 | Sat 16 Dec 2006 | same weekday, 2006, 3 days earlier | 1.67 | 29 min |
+| Sun 20 Dec 2026 | Sun 19 Dec 2004 | same weekday, 2004, 1 day earlier | 1.54 | 37 min |
+| Sat 26 Dec 2026 | Sat 24 Dec 2005 | same weekday, 2005, 2 days earlier | 1.94 | — |
+| Sun 27 Dec 2026 | Sun 26 Dec 2004 | same weekday, 2004, 1 day earlier | 1.8 | 21 min |
+| Sat 02 Jan 2027 | Sat 03 Jan 2004 | same weekday, 2004, 1 day later | 1.59 | 33 min |
+| Sun 03 Jan 2027 | Sun 02 Jan 2005 | same weekday, 2005, 1 day earlier | 1.99 | — |
 
 ## RM World Travel, Saturday 7 to 9 PM
 
