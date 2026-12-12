@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-jNrl7+cGq4H5SBp3ekSC+uo6SQXgx9nz6Vlt4pfJkyY='; script-src 'none'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Needle &amp; Dial · Needle &amp; Dial</title>
+<meta name="description" content="What Needle &amp; Dial is: radio stations of the Internet Archive&#x27;s sound, on one schedule every listener shares.">
+<meta name="theme-color" content="#0e0a08">
+<link rel="icon" href="icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://needleanddial.com/about.html">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader Fallback';src:local('Georgia');size-adjust:89%;ascent-override:82.6%;descent-override:29.8%;line-gap-override:0%}
+@font-face{font-family:'Oswald Fallback';src:local('Arial Narrow'),local('ArialNarrow');size-adjust:97%;ascent-override:123%;descent-override:29.8%;line-gap-override:0%}
+:root{color-scheme:dark;--serif:Newsreader,'Newsreader Fallback',Georgia,serif;--gothic:Oswald,'Oswald Fallback','Arial Narrow',sans-serif;
+  --night:#0e0a08;--room-glow:#2b1c12;--ink:#f3e9d8;--muted:#b7a68c;--brass:#d2aa60;--glass-hot:#ffd27a;
+  --kraft:#d4bf95;--kraft-ink:#2e2214;--kraft-ink2:#5a4428;--kraft-rule:#b69f74;--frame:#8a6a3f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,var(--room-glow) 0%,var(--night) 60%);color:var(--ink);font:17px/1.5 var(--serif);min-height:100%}
+a{color:var(--brass)}@media(hover:hover){a:hover{color:var(--glass-hot)}}
+:focus-visible{outline:2px solid var(--glass-hot);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,14px) 48px}
+header.top{display:flex;align-items:baseline;gap:8px 22px;flex-wrap:wrap;margin-bottom:18px}
+.home{font:500 20px/1.2 var(--gothic);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--brass)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none}
+nav a{font:500 15px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:inline-block;padding:10px 0}
+nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.sheet{position:relative;padding:24px 32px 18px;border-radius:6px 6px 0 0;background:var(--kraft);color:var(--kraft-ink)}
+.sheet::before,.fine::before{content:"";position:absolute;inset:7px 7px 0;border:1px solid var(--frame);border-bottom:0;border-radius:3px 3px 0 0;pointer-events:none}
+.sheet :focus-visible,.fine :focus-visible{outline-color:var(--kraft-ink)}
+h1{font:500 clamp(28px,4vw,40px)/1.05 var(--gothic);margin:4px 0 12px;text-wrap:balance}
+h2{font:500 20px/1.2 var(--gothic);letter-spacing:.06em;text-transform:uppercase;margin:30px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--kraft-ink);text-wrap:balance}
+h3{font:500 15px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;margin:18px 0 4px}
+p,li{text-wrap:pretty}p{margin:0 0 12px;max-width:68ch}
+.sheet a{color:var(--kraft-ink);text-decoration-thickness:1px;text-underline-offset:3px}@media(hover:hover){.sheet a:hover{text-decoration-thickness:2px}}
+.lede{font-size:19px;max-width:62ch}
+.note{font-size:15px;color:var(--kraft-ink2)}
+table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-top:1px solid var(--kraft-rule)}
+thead th{font:500 13px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;border-top:0;color:var(--kraft-ink2)}
+.call{font:600 16px/1.4 var(--gothic);letter-spacing:.03em;white-space:nowrap}
+ul.plain{list-style:none;margin:0 0 12px;padding:0}ul.plain>li{padding:6px 0;border-top:1px solid var(--kraft-rule);font-size:16px;line-height:1.4}
+ul.plain>li:last-child{border-bottom:1px solid var(--kraft-rule)}
+.when{font:500 14px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;color:var(--kraft-ink2);margin:22px 0 2px}
+details{margin:4px 0 14px}summary{cursor:pointer;font:500 15px/1.3 var(--gothic);letter-spacing:.04em;padding:10px 0}
+.count{font:600 16px/1.4 var(--gothic);white-space:nowrap}
+.fine{position:relative;padding:12px 32px 22px;border-radius:0 0 6px 6px;background:var(--kraft);color:var(--kraft-ink2);font-size:15px;line-height:1.45;border-top:1px solid var(--kraft-rule)}
+.fine::before{inset:0 7px 7px;border:1px solid var(--frame);border-top:0;border-radius:0 0 3px 3px}
+.fine a{color:var(--kraft-ink)}
+th.band{font:500 13px/1.3 var(--gothic);letter-spacing:.06em;text-transform:uppercase;color:var(--kraft-ink2);padding-top:16px}
+.cleared{font-size:16px}
+@media(max-width:600px){.sheet{padding:18px 20px 12px}.fine{padding:10px 20px 20px}
+  table.dial,.dial tbody,.dial tr,.dial td,.dial th{display:block}.dial thead{display:none}
+  .dial tr{padding:7px 0;border-top:1px solid var(--kraft-rule)}.dial td,.dial th{border:0;padding:0}
+  .dial td.call,.dial td.nm{display:inline}.dial td.nm::before{content:"  "}.dial td.fmt{font-size:15px;color:var(--kraft-ink2)}}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="home" href="./">Needle &amp; Dial</a><nav aria-label="Pages"><ul><li><a href="about.html" aria-current="page">About</a></li><li><a href="updates.html">Updates</a></li><li><a href="credits.html">Credits</a></li><li><a href="left-off.html">What doesn&#x27;t air</a></li></ul></nav></header>
+<main class="sheet">
+<h1>About Needle &amp; Dial</h1>
+<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its 15 stations keeps a format, as a real station does, and you tune them on a dial by hand.</p>
+<h2>The stations</h2>
+<table class="dial"><thead><tr><th scope="col">Station</th><th scope="col">Name</th><th scope="col">Format</th></tr></thead><tbody>
+<tr><th class="band" colspan="3" scope="colgroup">AM band</th></tr>
+<tr><td class="call">WHOX · 640 AM</td><td class="nm">Whodunit</td><td class="fmt">Crime, detectives and private eyes</td></tr>
+<tr><td class="call">WGHO · 760 AM</td><td class="nm">Midnight</td><td class="fmt">Suspense and the supernatural</td></tr>
+<tr><td class="call">WEMP · 840 AM</td><td class="nm">News/Talk</td><td class="fmt">News and talk from New York, after dark</td></tr>
+<tr><td class="call">KOTW · 840 AM</td><td class="nm">Hometown Radio</td><td class="fmt">Hometown radio from Ottumwa, Iowa, sunrise to sunset</td></tr>
+<tr><td class="call">KRCT · 900 AM</td><td class="nm">Rocket</td><td class="fmt">Science fiction from radio’s golden age, and an hour of science fact every evening</td></tr>
+<tr><td class="call">KRIE · 1070 AM</td><td class="nm">Prairie</td><td class="fmt">Westerns and frontier drama</td></tr>
+<tr><td class="call">WJBX · 1170 AM</td><td class="nm">The Jukebox</td><td class="fmt">Records from 1900 to 1925, a year a week</td></tr>
+<tr><td class="call">KAPO · 1200 AM</td><td class="nm">Mission Control</td><td class="fmt">NASA’s mission feed, launch to splashdown</td></tr>
+<tr><td class="call">WHAH · 1240 AM</td><td class="nm">Laugh Line</td><td class="fmt">Comedy from radio’s golden age</td></tr>
+<tr><td class="call">WGPN · 1340 AM</td><td class="nm">The Gramophone</td><td class="fmt">78 rpm records, 1898–1925</td></tr>
+<tr><td class="call">WPGE · 1500 AM</td><td class="nm">Story Hour</td><td class="fmt">Short stories and poems, read aloud</td></tr>
+<tr><th class="band" colspan="3" scope="colgroup">FM band</th></tr>
+<tr><td class="call">WNOT · 89.5 FM</td><td class="nm">Nocturne</td><td class="fmt">Classical, complete works</td></tr>
+<tr><td class="call">KFRF · 93.3 FM</td><td class="nm">Free Form</td><td class="fmt">Netlabel music under Creative Commons</td></tr>
+<tr><td class="call">KTPA · 101.9 FM</td><td class="nm">The Taper’s Section</td><td class="fmt">Full concerts from the Live Music Archive</td></tr>
+<tr><th class="band" colspan="3" scope="colgroup">Shortwave</th></tr>
+<tr><td class="call">6925 · 6.925 MHz</td><td class="nm">Pirate radio</td><td class="fmt">Pirate radio, and the numbers stations between the shows</td></tr>
+</tbody></table>
+<h2>One schedule for everyone</h2>
+<p>Every station runs on a fixed weekly schedule that each listener's browser works out from the same starting moment, so everyone tuned to a station hears the same program at the same second. Dramas start on the hour or the half hour, and station IDs, vintage commercials and short pieces fill the gaps between programs, with each station's legal ID near the top of every hour. A week's schedule is drawn up the Saturday before it starts, from what the Archive holds that day, and the Radio Log under the radio prints it.</p>
+<h2>Where the sound comes from</h2>
+<p>Every program and every record streams from its page on the Internet Archive, and the radio's card links each one to its page: the site itself serves only the stations' announcements and jingles. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
+<h2>What plays</h2>
+<p>Recordings their uploaders shared, under the license each gives where there is one: the radio's card names it, with the credit it asks for. On the Jukebox and the Gramophone, records published in 1925 or earlier, which are out of copyright in the US. On Nocturne, works published in 1930 or earlier, in recordings their performers put in the public domain or under Creative Commons.</p>
+<p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="left-off.html">What doesn't air</a> counts them, station by station, and says why. 6925 plays pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
+<h2>What's synthetic</h2>
+<p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site. Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every program and every piece of music is a recording from the Archive.</p>
+<h2>When something's wrong</h2>
+<p>Press Report by email on the radio's card while the recording plays: it writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what was playing filled in. Without a mail app, write to that address with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
+</main>
+<footer class="fine">Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. <a href="./">Back to the radio</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</footer>
+</div>
+</body>
+</html>

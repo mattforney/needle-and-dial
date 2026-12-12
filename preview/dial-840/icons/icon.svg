@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Needle &amp; Dial</title>
+  <defs>
+    <linearGradient id="walnut" x1="0" x2="1">
+      <stop offset="0" stop-color="#26150a"/>
+      <stop offset=".5" stop-color="#734628"/>
+      <stop offset="1" stop-color="#26150a"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".5" cy=".5" r=".75">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset=".55" stop-color="#f7e5b8"/>
+      <stop offset="1" stop-color="#d9b878"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#walnut)"/>
+  <rect x="6" y="18" width="52" height="28" rx="5" fill="url(#glass)" stroke="#8a6630" stroke-width="2"/>
+  <path d="M13 40v3M19 37v6M25 40v3M31 37v6M37 40v3M43 37v6M49 40v3" stroke="#4b2c17" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="38" y="12" width="5" height="40" rx="2.5" fill="#e2412b"/>
+</svg>
