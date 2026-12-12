@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, read whole nightnews nighttalk dayprograms dayservice, and the fourth pass artbell nighthosts spots smalltown dayshows, the fifth pass mornings weekends features, the sixth deal imus limbaugh leykis hendrie downloads, and the seventh laporte and, WEMP's shows measured for their clocks, clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa, and a show's sting under its host's voice, stings_limbaugh)
+        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, read whole nightnews nighttalk dayprograms dayservice, and the fourth pass artbell nighthosts spots smalltown dayshows, the fifth pass mornings weekends features, the sixth deal imus limbaugh leykis hendrie downloads, and the seventh laporte and, WEMP's shows measured for their clocks, clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell, and a show's sting under its host's voice, stings_limbaugh)
         required: false
         default: ''
 
@@ -35,7 +35,7 @@ jobs:
           python3 - <<'EOF'
           import json, os, sys
           every = 'otr storytime nocturne tapers freeform gramophone'.split()
-          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice artbell nighthosts spots smalltown dayshows mornings weekends features deal imus limbaugh leykis hendrie downloads laporte clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa stings_limbaugh'.split()  # the second pass (5 Dec) on, only when asked
+          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice artbell nighthosts spots smalltown dayshows mornings weekends features deal imus limbaugh leykis hendrie downloads laporte clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell stings_limbaugh'.split()  # the second pass (5 Dec) on, only when asked
           asked = os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:
