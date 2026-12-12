@@ -495,8 +495,8 @@ async function archiveOutage(browser) {
 
 // Please stand by (Matt's call of 10 Dec 2026): once the Archive has been out of reach for a minute, the tuned station
 // says so in its own voice (its trouble take), the interval signal carries on between, and it's said again three
-// minutes on, not at every retry. Until the stations' own takes are approved, the check gives the tuned station one of
-// its legal IDs as its take, and moves the minute and the three minutes back rather than waiting them out.
+// minutes on, not at every retry. The tuned station's own take (approved 11 Dec), else one of its legal IDs in its
+// place; the minute and the three minutes are moved back rather than waited out.
 async function standbyPlay(browser) {
   const sc = { at: end(a.c), first: a.c, lead: 40, failAll: true };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
@@ -506,6 +506,7 @@ async function standbyPlay(browser) {
   const times = () => page.evaluate(() => (window.SKY.log().match(/→ \S+ please stand by/g) || []).length);
   const given = await page.evaluate(() => {
     const S = window.SKY.TUNED, a = window.SKY.ANN[S.key] || {}, L = (a.legal || a.sweeper || [])[0];
+    if ((a.trouble || []).length) return S.key;
     if (!L) return '';
     a.trouble = [{ id: 'trouble', file: L.file, end: L.end }];
     window.SKY.ANN[S.key] = a;
