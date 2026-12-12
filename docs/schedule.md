@@ -281,6 +281,17 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   the hour. A break is the week's fill (spots, PSAs and short features) with the station's liner as the show comes
   back. A station's catalog gives its shows and clocks, the grid's slots with each night's episode, and the fill.
   `tools/test_talk.js` holds a test week to the rules.
+
+  **A show on its own points** (Matt's calls of 11 and 12 Dec 2026: real clocks can't be had for shows long off the
+  air, so measure the recordings and make our own). Where a slot's pieces carry `due`, the seconds after the slot's
+  start at which each is due, the show takes its breaks where its own were, not on a clock: the drafter cuts its
+  recordings at its own breaks and sets each piece due where the show came back. Each piece plays whole, the break
+  before it running until it's due, the legal ID at each top of the hour in it; a piece that would run into a top of
+  the hour stops at its pause nearest before it for the ID and the liner, and goes on. Rush Limbaugh's are the first
+  (`tools/wemp_points.py`): his podcast hours have the breaks cut out but his going-to-commercial sting still in, under
+  his voice, and `research/wemp/stings.py` finds it (five a file, four breaks and the hour's close). His first segment
+  comes back at :06, the one before the hard break ends at :29:30 for the affiliates' news at :30, and the hour's last
+  ends at :59, a minute before the top of the hour; the breaks on each side of :30 are alike.
 - **Coast to Coast AM only as Art Bell's show.** Each night is tied to one date, its Art Bell show's: 2026's calendar is
   1998's and 2027's is 1999's, so where the library allows, a night plays the show of the same date and weekday 28 years
   before. The night's news update (written from that date's sources, for Matt's approval) and its weather (NOAA's
@@ -303,7 +314,9 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   first, then 2009's and 2015's for 2026); else the same weekday within three days of the date, an original before a
   repeat, the year nearest 1998 first; else the same weekday at the nearest time of year the show has (Gordon Deal's
   playable mornings are June and July 2022's). A day counts with at least the show's least of it and no more than its
-  slot's hours and a quarter, no guest host named, and once. Until a show's own clock is in hand, its clock is WEMP's
+  slot's hours and a quarter, no guest host named, and once. A show measured for its own points plays on them, each hour
+  of its day an hour of the slot: Limbaugh's every beta day (from `research/library/stings_limbaugh.json.gz`). Until a
+  show's own clock is in hand, its clock is WEMP's
   breaks (the top, the bottom with the half hour's news, and 2:10 before the hour, as Coast to Coast AM's) and two
   floats from :12 and :42 that take the rest of the hour, so an hour holds what an hour of the show holds in its
   recordings, kept between 35 and 45 minutes. A short day plays again from the top, as Bell's nights do.
@@ -311,9 +324,13 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
 - **WEMP's weekends** (Matt's calls of 10 and 11 Dec 2026), Eastern: The Tech Guy with Leo Laporte on both afternoons, 4
   to 7 PM; RM World Travel with Robert & Mary Carey and Rudy Maxa on Saturday 7 to 9 PM; Rush Limbaugh on Sunday 7 to 9
   PM, Friday's first two hours again (the Archive has him an hour a file; WEMP's listeners hear at most the last twenty
-  minutes of his weekday third hour, 840 being KOTW's until its sign-off); Art Bell on Saturday 9 PM to 1 AM, a Coast to
-  Coast AM from an earlier year, and on Sunday 10 PM to midnight, a Dreamland (its own two hours; ending at midnight
-  keeps the slot in its week); Heather Wade on Saturday and Sunday nights, 1 to 5 AM; and from 5 to 9 AM, Friday night's
+  minutes of his weekday third hour, 840 being KOTW's until its sign-off; on his own points, those hours' segments);
+  Art Bell on Saturday 9 PM to 1 AM, a Coast to Coast AM from an earlier year, and on Sunday 10 PM to 1 AM, a Dreamland
+  (Matt's call of 12 Dec 2026: the hour after midnight carries on whichever Dreamland was playing; the week turns at
+  midnight, so that hour is the next week's Monday midnight to 1 AM, and the recording, with as much of it again from
+  the top as the three hours need, is cut where Sunday's two hours end, with two minutes to spare; the first week's hour
+  carries on the Dreamland of the Sunday before it, drafted for that hour alone); Heather Wade on Saturday and Sunday
+  nights, 1 to 5 AM; and from 5 to 9 AM, Friday night's
   Bell again on Saturday and Saturday night's Heather Wade again on Sunday. `tools/wemp_weekends.py` drafts them from the
   fourth, fifth and seventh survey passes (`artbell`, `weekends` and `laporte` in `research/library/`) and the
   weeknights' and weekdays' drafts. Heather Wade's shows aired on weeknights, so a weekend night takes the episode of the

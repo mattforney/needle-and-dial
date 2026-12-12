@@ -1,6 +1,6 @@
 # WEMP's weekends: a draft from 2026-12-14, 3 weeks
 
-Made by `tools/wemp_weekends.py`. The Tech Guy has the afternoons, 4 to 7 PM Eastern, each day matched as a weekday is; RM World Travel has Saturday 7 to 9 PM and Rush Limbaugh Sunday 7 to 9 PM, Friday's first two hours again; Art Bell has Saturday 9 PM to 1 AM, a Coast to Coast AM from an earlier year, and Sunday 10 PM to midnight, a Dreamland; Heather Wade has Saturday and Sunday nights, 1 to 5 AM, each the episode of the nearest date (her shows aired on weeknights); and Friday night's Coast to Coast AM and Saturday night's Heather Wade play again from 5 to 9 AM.
+Made by `tools/wemp_weekends.py`. The Tech Guy has the afternoons, 4 to 7 PM Eastern, each day matched as a weekday is; RM World Travel has Saturday 7 to 9 PM and Rush Limbaugh Sunday 7 to 9 PM, Friday's first two hours again; Art Bell has Saturday 9 PM to 1 AM, a Coast to Coast AM from an earlier year, and Sunday 10 PM to 1 AM, a Dreamland (the hour after midnight is the next week's, and carries on where Sunday's stopped); Heather Wade has Saturday and Sunday nights, 1 to 5 AM, each the episode of the nearest date (her shows aired on weeknights); and Friday night's Coast to Coast AM and Saturday night's Heather Wade play again from 5 to 9 AM.
 
 - laporte: 38.1 min an hour in its recordings.
 - The Tech Guy (Leo Laporte): top 0:00 for 6:00, float 12:00 for 4:50, hard 29:50 for 4:10, float 42:00 for 4:50, hard 57:50 for 2:10; 38.0 min of the show an hour.
@@ -32,13 +32,13 @@ Made by `tools/wemp_weekends.py`. The Tech Guy has the afternoons, 4 to 7 PM Eas
 
 ## The Rush Limbaugh Show, Sunday 7 to 9 PM: Friday's first two hours again
 
-| Week of | Friday's show of | Hours |
-|---|---|---|
-| 2026-12-14 | Fri 18 Dec 2009 | 1.25 |
-| 2026-12-21 | Fri 23 Dec 2005 | 1.21 |
-| 2026-12-28 | Fri 01 Jan 2010 | 1.24 |
+| Week of | Friday's show of | Hours | Played |
+|---|---|---|---|
+| 2026-12-14 | Fri 18 Dec 2009 | 1.24 | on his own points, 10 segments |
+| 2026-12-21 | Fri 23 Dec 2005 | 1.21 | on his own points, 10 segments |
+| 2026-12-28 | Fri 01 Jan 2010 | 1.24 | on his own points, 10 segments |
 
-## Art Bell, Saturday 9 PM to 1 AM and Sunday 10 PM to midnight
+## Art Bell, Saturday 9 PM to 1 AM and Sunday 10 PM to 1 AM
 
 | Day | Show | Night of | Title | How it matches | Hours |
 |---|---|---|---|---|---|
@@ -48,6 +48,14 @@ Made by `tools/wemp_weekends.py`. The Tech Guy has the afternoons, 4 to 7 PM Eas
 | Sun 27 Dec 2026 | Dreamland | Sun 29 Dec 1996 | John Hogue - Nostradamus | Sunday 29 Dec 1996, 2 days later | 1.52 |
 | Sat 02 Jan 2027 | Coast to Coast AM | Mon 05 Jan 1998 | BIG UFO Disclosure Show | 1998, 3 days later | 3.34 |
 | Sun 03 Jan 2027 | Dreamland | Sun 07 Jan 1996 | Robert Morningsky - Terra Papers | Sunday 07 Jan 1996: the nearest time of year it has, 4 days off | 1.87 |
+
+Sunday's Dreamland plays until 1:46:00 of it has played, a little before midnight; the next week's Monday midnight to 1 AM carries on from there, after the top of the hour.
+
+| Monday | Carries on | Night of | From | Then |
+|---|---|---|---|---|
+| Mon 14 Dec 2026 | Dreamland: Aliens, Abductions and More - Bud Hopkins (the Sunday before the first week, drafted for this hour) | Sun 18 Dec 1994 | 1:46:00 | its end, then again from the top |
+| Mon 21 Dec 2026 | Dreamland: Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997 | Sun 21 Dec 1997 | 1:46:00 | its end, then again from the top |
+| Mon 28 Dec 2026 | Dreamland: John Hogue - Nostradamus | Sun 29 Dec 1996 | 0:14:51 of it again from the top | until 1 AM |
 
 ## Heather Wade, Saturday and Sunday nights, 1 to 5 AM
 

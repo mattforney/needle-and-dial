@@ -21,7 +21,9 @@ stream-only item, no private file). For a weekday on the air, the same rules for
 A day counts if the Archive gives at least the show's FULL of it and no more than its slot's hours and a quarter (more
 is several days under one date, or a set misdated), no guest host is named for it, and it isn't drafted already.
 
-Each show keeps its own clock at full length (Matt's call of 9 Dec 2026). Until a show's own clock is in hand, its clock
+Each show keeps its own clock at full length (Matt's call of 9 Dec 2026). A show measured for its own points plays on
+them (tools/wemp_points.py: Rush Limbaugh's, from the stings under his voice, DATA/stings_limbaugh.json.gz), each hour of
+its day an hour of the slot, its segments due where his breaks left them. Until a show's own clock is in hand, its clock
 here is WEMP's breaks around the show's own length an hour: the top of the hour (6:00, with the legal ID, NND News Radio,
 WEMP News, spots and the weather), the bottom (4:10 from :29:50, with the half hour's news) and 2:10 from :57:50, as
 Coast to Coast AM's clock has them; and two floating breaks, from :12 and :42, that take the rest of the hour, so an hour
@@ -40,6 +42,7 @@ import argparse, datetime as dt, gzip, json, os, statistics, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts them)
+import wemp_points as WP  # noqa: E402  (a show on its own points)
 
 # key, name, host, first and last hour (Eastern; past 24 is the next morning), FULL: the least of a day that counts (s)
 SHOWS = [
@@ -141,10 +144,11 @@ def title(day, i, n):
     return f'{day:%A} {day.day} {day:%B %Y}' + (f', part {i + 1} of {n}' if n > 1 else '')
 
 
-def draft(monday, weeks, data):
+def draft(monday, weeks, data, points=None):
     """Each weekday of the weeks from monday, for each show in data ({key: its days, the survey's best}): the catalog's
-    shows and slots, and a row a day for the summary."""
-    sh, out, rows, said = {}, {}, [], {}
+    shows and slots, and a row a day for the summary. points: {key: its stings, wemp_points.load's}, for a show on its
+    own points."""
+    sh, out, rows, said, points = {}, {}, [], {}, points or {}
     for key, name, host, h0, h1, full in SHOWS:
         best = data.get(key)
         ph = per_hour(best, h0, h1, full) if best else None
@@ -168,8 +172,9 @@ def draft(monday, weeks, data):
                 used.add(d)
                 b, aired = best[d], dt.date.fromisoformat(d)
                 fs, secs = playable(b)
-                p = [{'i': b['id'], 'e': f'{f[0]}|{round(f[1])}|{title(aired, i, len(fs))}'} for i, f in enumerate(fs)]
-                again, need = 0, (round(min(secs, room - secs + SPARE)) if secs < room else 0)
+                own = WP.pieces(b['id'], [(f[0], f[1], title(aired, i, len(fs))) for i, f in enumerate(fs)], points.get(key), h1 - h0)
+                p = own or [{'i': b['id'], 'e': f'{f[0]}|{round(f[1])}|{title(aired, i, len(fs))}'} for i, f in enumerate(fs)]
+                again, need = 0, (round(min(secs, room - secs + SPARE)) if secs < room and not own else 0)
                 for i, f in enumerate(fs):  # from the top again, as much as the slot needs
                     if need <= 0:
                         break
@@ -182,7 +187,7 @@ def draft(monday, weeks, data):
                 a = (n * 24 + h0) * 3600
                 out.setdefault(ndlib.week_date(k), []).append({'a': a, 'e': a + (h1 - h0) * 3600, 'sh': key, 'dt': d, 'p': p})
                 rows.append({'show': key, 'day': day.isoformat(), 'date': d, 'how': how, 'hours': round(secs / 3600, 2), 'files': len(fs),
-                             'again_min': round(again / 60), 'item': b['id']})
+                             'again_min': round(again / 60), 'item': b['id'], 'own': len(own) if own else 0})
     for v in out.values():
         v.sort(key=lambda s: s['a'])
     return {'sh': sh, 'weeks': out}, rows, said
@@ -200,16 +205,22 @@ def markdown(cat, rows, said, monday, weeks):
         if key not in cat['sh']:
             continue
         c = cat['sh'][key]['c']
+        mine = [r for r in rows if r['show'] == key]
+        if any(r.get('own') for r in mine):
+            L += [f"On its own points (`tools/wemp_points.py`) where its recordings were measured, {sum(1 for r in mine if r.get('own'))} "
+                  f"of its {sum(1 for r in mine if r['date'])} days: each hour of the day an hour of the slot, his segments between "
+                  "his stings, the first from :06, the one before the hard break ending at :29:30 and the hour's last at :59. A day "
+                  'not measured plays on its clock:', '']
         L += ['Clock: ' + ', '.join(f'{b[2]} {b[0] // 60}:{b[0] % 60:02d} for {b[1] // 60}:{b[1] % 60:02d}' for b in c) +
               f'; the slot holds {(h1 - h0) * holds(c) / 3600:.2f} h of the show.', '',
               '| Day | Show of | How it matches | Hours | Files | Again from the top |', '|---|---|---|---|---|---|']
-        for r in (r for r in rows if r['show'] == key):
+        for r in mine:
             day = dt.date.fromisoformat(r['day'])
             if not r['date']:
                 L.append(f'| {day:%a %d %b %Y} | none found | | | | |')
                 continue
             L.append(f"| {day:%a %d %b %Y} | {dt.date.fromisoformat(r['date']):%a %d %b %Y} | {r['how']} | {r['hours']} | {r['files']} | "
-                     f"{str(r['again_min']) + ' min' if r['again_min'] else '—'} |")
+                     f"{'— (its own points: ' + str(r['own']) + ' segments)' if r.get('own') else str(r['again_min']) + ' min' if r['again_min'] else '—'} |")
         L.append('')
     return '\n'.join(L)
 
@@ -225,6 +236,11 @@ def load(data_dir):
     return out
 
 
+def load_points(data_dir):
+    """The stings of each show that has them in data_dir, {key: wemp_points.load's}."""
+    return {key: got for key, *_ in SHOWS if (got := WP.load(data_dir, key))}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('monday', help='the Monday of the first week, YYYY-MM-DD')
@@ -235,7 +251,7 @@ def main():
     monday = dt.date.fromisoformat(a.monday)
     if monday.weekday():
         sys.exit(f'{a.monday} is not a Monday')
-    cat, rows, said = draft(monday, a.weeks, load(a.data))
+    cat, rows, said = draft(monday, a.weeks, load(a.data), load_points(a.data))
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekdays.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)

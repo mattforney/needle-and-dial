@@ -54,25 +54,27 @@ Clock: top 0:00 for 6:00, float 12:00 for 6:20, hard 29:50 for 4:10, float 42:00
 
 36.1 min an hour in its recordings: floats of 5:50.
 
+On its own points (`tools/wemp_points.py`) where its recordings were measured, 15 of its 15 days: each hour of the day an hour of the slot, his segments between his stings, the first from :06, the one before the hard break ending at :29:30 and the hour's last at :59. A day not measured plays on its clock:
+
 Clock: top 0:00 for 6:00, float 12:00 for 5:50, hard 29:50 for 4:10, float 42:00 for 5:50, hard 57:50 for 2:10; the slot holds 1.80 h of the show.
 
 | Day | Show of | How it matches | Hours | Files | Again from the top |
 |---|---|---|---|---|---|
-| Mon 14 Dec 2026 | Mon 14 Dec 2009 | same date, 2009 | 1.84 | 3 | — |
-| Tue 15 Dec 2026 | Tue 15 Dec 2009 | same date, 2009 | 1.86 | 3 | — |
-| Wed 16 Dec 2026 | Wed 16 Dec 2009 | same date, 2009 | 1.86 | 3 | — |
-| Thu 17 Dec 2026 | Thu 17 Dec 2009 | same date, 2009 | 1.85 | 3 | — |
-| Fri 18 Dec 2026 | Fri 18 Dec 2009 | same date, 2009 | 1.8 | 3 | — |
-| Mon 21 Dec 2026 | Mon 21 Dec 2009 | same date, 2009 | 1.81 | 3 | — |
-| Tue 22 Dec 2026 | Tue 22 Dec 2009 | same date, 2009 | 1.83 | 3 | — |
-| Wed 23 Dec 2026 | Wed 23 Dec 2009 | same date, 2009 | 1.8 | 3 | — |
-| Thu 24 Dec 2026 | Thu 24 Dec 2009 | same date, 2009 | 1.85 | 3 | — |
-| Fri 25 Dec 2026 | Fri 23 Dec 2005 | same weekday, 2005, 2 days earlier | 1.82 | 3 | — |
-| Mon 28 Dec 2026 | Mon 28 Dec 2009 | same date, 2009 | 1.82 | 3 | — |
-| Tue 29 Dec 2026 | Tue 29 Dec 2009 | same date, 2009 | 1.82 | 3 | — |
-| Wed 30 Dec 2026 | Wed 30 Dec 2009 | same date, 2009 | 1.81 | 3 | — |
-| Thu 31 Dec 2026 | Thu 31 Dec 2009 | same date, 2009 | 1.82 | 3 | — |
-| Fri 01 Jan 2027 | Fri 01 Jan 2010 | same date, 2010 | 1.85 | 3 | — |
+| Mon 14 Dec 2026 | Mon 14 Dec 2009 | same date, 2009 | 1.84 | 3 | — (its own points: 15 segments) |
+| Tue 15 Dec 2026 | Tue 15 Dec 2009 | same date, 2009 | 1.86 | 3 | — (its own points: 15 segments) |
+| Wed 16 Dec 2026 | Wed 16 Dec 2009 | same date, 2009 | 1.86 | 3 | — (its own points: 15 segments) |
+| Thu 17 Dec 2026 | Thu 17 Dec 2009 | same date, 2009 | 1.85 | 3 | — (its own points: 15 segments) |
+| Fri 18 Dec 2026 | Fri 18 Dec 2009 | same date, 2009 | 1.8 | 3 | — (its own points: 15 segments) |
+| Mon 21 Dec 2026 | Mon 21 Dec 2009 | same date, 2009 | 1.81 | 3 | — (its own points: 15 segments) |
+| Tue 22 Dec 2026 | Tue 22 Dec 2009 | same date, 2009 | 1.83 | 3 | — (its own points: 15 segments) |
+| Wed 23 Dec 2026 | Wed 23 Dec 2009 | same date, 2009 | 1.8 | 3 | — (its own points: 15 segments) |
+| Thu 24 Dec 2026 | Thu 24 Dec 2009 | same date, 2009 | 1.85 | 3 | — (its own points: 15 segments) |
+| Fri 25 Dec 2026 | Fri 23 Dec 2005 | same weekday, 2005, 2 days earlier | 1.82 | 3 | — (its own points: 15 segments) |
+| Mon 28 Dec 2026 | Mon 28 Dec 2009 | same date, 2009 | 1.82 | 3 | — (its own points: 15 segments) |
+| Tue 29 Dec 2026 | Tue 29 Dec 2009 | same date, 2009 | 1.82 | 3 | — (its own points: 15 segments) |
+| Wed 30 Dec 2026 | Wed 30 Dec 2009 | same date, 2009 | 1.81 | 3 | — (its own points: 15 segments) |
+| Thu 31 Dec 2026 | Thu 31 Dec 2009 | same date, 2009 | 1.82 | 3 | — (its own points: 15 segments) |
+| Fri 01 Jan 2027 | Fri 01 Jan 2010 | same date, 2010 | 1.85 | 3 | — (its own points: 15 segments) |
 
 ## The Tom Leykis Show, 6 PM to 10 PM Eastern
 
