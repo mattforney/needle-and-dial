@@ -92,5 +92,17 @@ for s in ley:
 fri = next(s for s in ley if s['dt'] == '2005-12-16')
 check(len([x for x in fri['p'] if 'again' not in x['e']]) == 4, 'Friday: all four of its files')
 check(next(s for s in ley if s['dt'] == '2004-12-13')['p'][0]['e'].endswith('|Monday 13 December 2004, part 1 of 4'), 'a piece titled by its day and part')
+# Limbaugh on his own points where his stings were measured: Monday's day measured, Tuesday's not
+rush = {'2009-12-14': day(1.85, files=3, item='r14'), '2009-12-15': day(1.85, files=3, item='r15')}
+hour = 1.85 * 3600 / 3
+st = {('r14', f'hour{n}.mp3'): (hour, [[700.0, 0.8, 30], [1140.0, 0.8, 30], [1900.0, 0.8, 30], [2150.0, 0.8, 30], [hour - 4.3, 0.8, 30]]) for n in (1, 2, 3)}
+cat3, rows3, _said3 = W.draft(dt.date(2026, 12, 14), 1, {'limbaugh': rush}, {'limbaugh': (st, 4.3)})
+mon, tue = (next(s for s in cat3['weeks']['2026-12-14'] if s['dt'] == d) for d in ('2009-12-14', '2009-12-15'))
+check(len(mon['p']) == 15 and all('due' in x for x in mon['p']) and not any('again' in x['e'] for x in mon['p']), f"Monday on his own points, no again: {len(mon['p'])}")
+check([x['due'] // 3600 for x in mon['p']] == [0] * 5 + [1] * 5 + [2] * 5 and mon['p'][0]['due'] == 360, f"each hour's segments in its hour: {[x['due'] for x in mon['p']]}")
+check(mon['p'][0]['e'] == 'hour1.mp3|2220|Monday 14 December 2009, part 1 of 3|0|704.3', f"a segment's line: {mon['p'][0]['e']}")
+check(not any('due' in x for x in tue['p']) and [x['e'] for x in tue['p']][:1] == ['hour1.mp3|2220|Tuesday 15 December 2009, part 1 of 3'], "Tuesday's not measured: on the clock")
+check([r.get('own', 0) for r in rows3 if r['date']] == [15, 0], f"the rows: {[r.get('own') for r in rows3]}")
+check('On its own points' in W.markdown(cat3, rows3, _said3, dt.date(2026, 12, 14), 1), 'the summary says so')
 print(f'{len(fails)} FAILURES' if fails else "WEMP's weekday draft: all held")
 sys.exit(1 if fails else 0)

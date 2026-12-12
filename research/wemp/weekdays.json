@@ -198,15 +198,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-14",
-      "e": "rush-limbaugh-radio-show-2009-12-14-hour-1.mp3|2220|Monday 14 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-1.mp3|2220|Monday 14 December 2009, part 1 of 3|0|707.8",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-14",
-      "e": "rush-limbaugh-radio-show-2009-12-14-hour-2.mp3|2215|Monday 14 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-1.mp3|2220|Monday 14 December 2009, part 1 of 3|707.8|1146.8",
+      "due": 1331
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-14",
-      "e": "rush-limbaugh-radio-show-2009-12-14-hour-3.mp3|2207|Monday 14 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-1.mp3|2220|Monday 14 December 2009, part 1 of 3|1146.8|1985.9",
+      "due": 2004
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-14",
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-1.mp3|2220|Monday 14 December 2009, part 1 of 3|1985.9|2184.5",
+      "due": 3076
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-14",
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-1.mp3|2220|Monday 14 December 2009, part 1 of 3|2184.5|2215.8",
+      "due": 3509
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-14",
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-2.mp3|2215|Monday 14 December 2009, part 2 of 3|0|696.8",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-14",
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-2.mp3|2215|Monday 14 December 2009, part 2 of 3|696.8|1142",
+      "due": 4925
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-14",
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-2.mp3|2215|Monday 14 December 2009, part 2 of 3|1142|1893.8",
+      "due": 5604
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-14",
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-2.mp3|2215|Monday 14 December 2009, part 2 of 3|1893.8|2179.2",
+      "due": 6589
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-14",
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-2.mp3|2215|Monday 14 December 2009, part 2 of 3|2179.2|2210.8",
+      "due": 7108
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-14",
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-3.mp3|2207|Monday 14 December 2009, part 3 of 3|0|590.6",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-14",
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-3.mp3|2207|Monday 14 December 2009, part 3 of 3|590.6|1196.1",
+      "due": 8364
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-14",
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-3.mp3|2207|Monday 14 December 2009, part 3 of 3|1196.1|1896.1",
+      "due": 9224
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-14",
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-3.mp3|2207|Monday 14 December 2009, part 3 of 3|1896.1|2167.6",
+      "due": 10179
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-14",
+      "e": "rush-limbaugh-radio-show-2009-12-14-hour-3.mp3|2207|Monday 14 December 2009, part 3 of 3|2167.6|2202.9",
+      "due": 10705
      }
     ]
    },
@@ -298,15 +361,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-15",
-      "e": "rush-limbaugh-radio-show-2009-12-15-hour-1.mp3|2222|Tuesday 15 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-1.mp3|2222|Tuesday 15 December 2009, part 1 of 3|0|945.4",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-15",
-      "e": "rush-limbaugh-radio-show-2009-12-15-hour-2.mp3|2263|Tuesday 15 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-1.mp3|2222|Tuesday 15 December 2009, part 1 of 3|945.4|1147.7",
+      "due": 1568
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-15",
-      "e": "rush-limbaugh-radio-show-2009-12-15-hour-3.mp3|2201|Tuesday 15 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-1.mp3|2222|Tuesday 15 December 2009, part 1 of 3|1147.7|1733.7",
+      "due": 2003
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-15",
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-1.mp3|2222|Tuesday 15 December 2009, part 1 of 3|1733.7|2193.9",
+      "due": 2823
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-15",
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-1.mp3|2222|Tuesday 15 December 2009, part 1 of 3|2193.9|2217.8",
+      "due": 3516
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-15",
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-2.mp3|2263|Tuesday 15 December 2009, part 2 of 3|0|670.5",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-15",
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-2.mp3|2263|Tuesday 15 December 2009, part 2 of 3|670.5|1190.1",
+      "due": 4850
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-15",
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-2.mp3|2263|Tuesday 15 December 2009, part 2 of 3|1190.1|2068.3",
+      "due": 5604
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-15",
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-2.mp3|2263|Tuesday 15 December 2009, part 2 of 3|2068.3|2241.4",
+      "due": 6716
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-15",
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-2.mp3|2263|Tuesday 15 December 2009, part 2 of 3|2241.4|2258.8",
+      "due": 7123
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-15",
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-3.mp3|2201|Tuesday 15 December 2009, part 3 of 3|0|844.6",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-15",
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-3.mp3|2201|Tuesday 15 December 2009, part 3 of 3|844.6|1187.6",
+      "due": 8627
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-15",
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-3.mp3|2201|Tuesday 15 December 2009, part 3 of 3|1187.6|1894.2",
+      "due": 9224
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-15",
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-3.mp3|2201|Tuesday 15 December 2009, part 3 of 3|1894.2|2158.8",
+      "due": 10184
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-15",
+      "e": "rush-limbaugh-radio-show-2009-12-15-hour-3.mp3|2201|Tuesday 15 December 2009, part 3 of 3|2158.8|2196.8",
+      "due": 10702
      }
     ]
    },
@@ -398,15 +524,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-16",
-      "e": "rush-limbaugh-radio-show-2009-12-16-hour-1.mp3|2214|Wednesday 16 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-1.mp3|2214|Wednesday 16 December 2009, part 1 of 3|0|743.1",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-16",
-      "e": "rush-limbaugh-radio-show-2009-12-16-hour-2.mp3|2262|Wednesday 16 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-1.mp3|2214|Wednesday 16 December 2009, part 1 of 3|743.1|1142.8",
+      "due": 1370
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-16",
-      "e": "rush-limbaugh-radio-show-2009-12-16-hour-3.mp3|2204|Wednesday 16 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-1.mp3|2214|Wednesday 16 December 2009, part 1 of 3|1142.8|1996.6",
+      "due": 2004
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-16",
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-1.mp3|2214|Wednesday 16 December 2009, part 1 of 3|1996.6|2178.6",
+      "due": 3093
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-16",
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-1.mp3|2214|Wednesday 16 December 2009, part 1 of 3|2178.6|2209.7",
+      "due": 3509
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-16",
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-2.mp3|2262|Wednesday 16 December 2009, part 2 of 3|0|940.2",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-16",
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-2.mp3|2262|Wednesday 16 December 2009, part 2 of 3|940.2|1192.4",
+      "due": 5118
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-16",
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-2.mp3|2262|Wednesday 16 December 2009, part 2 of 3|1192.4|1938.6",
+      "due": 5605
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-16",
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-2.mp3|2262|Wednesday 16 December 2009, part 2 of 3|1938.6|2228.8",
+      "due": 6586
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-16",
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-2.mp3|2262|Wednesday 16 December 2009, part 2 of 3|2228.8|2258.3",
+      "due": 7110
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-16",
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-3.mp3|2204|Wednesday 16 December 2009, part 3 of 3|0|817.8",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-16",
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-3.mp3|2204|Wednesday 16 December 2009, part 3 of 3|817.8|1197.9",
+      "due": 8590
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-16",
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-3.mp3|2204|Wednesday 16 December 2009, part 3 of 3|1197.9|1877.9",
+      "due": 9226
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-16",
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-3.mp3|2204|Wednesday 16 December 2009, part 3 of 3|1877.9|2178",
+      "due": 10162
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-16",
+      "e": "rush-limbaugh-radio-show-2009-12-16-hour-3.mp3|2204|Wednesday 16 December 2009, part 3 of 3|2178|2200.4",
+      "due": 10718
      }
     ]
    },
@@ -498,15 +687,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-17",
-      "e": "rush-limbaugh-radio-show-2009-12-17-hour-1.mp3|2268|Thursday 17 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-1.mp3|2268|Thursday 17 December 2009, part 1 of 3|0|668.3",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-17",
-      "e": "rush-limbaugh-radio-show-2009-12-17-hour-2.mp3|2282|Thursday 17 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-1.mp3|2268|Thursday 17 December 2009, part 1 of 3|668.3|1202.5",
+      "due": 1236
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-17",
-      "e": "rush-limbaugh-radio-show-2009-12-17-hour-3.mp3|2120|Thursday 17 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-1.mp3|2268|Thursday 17 December 2009, part 1 of 3|1202.5|1926.4",
+      "due": 2006
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-17",
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-1.mp3|2268|Thursday 17 December 2009, part 1 of 3|1926.4|2234.1",
+      "due": 2966
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-17",
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-1.mp3|2268|Thursday 17 December 2009, part 1 of 3|2234.1|2263.8",
+      "due": 3510
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-17",
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-2.mp3|2282|Thursday 17 December 2009, part 2 of 3|0|634",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-17",
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-2.mp3|2282|Thursday 17 December 2009, part 2 of 3|634|1207.2",
+      "due": 4797
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-17",
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-2.mp3|2282|Thursday 17 December 2009, part 2 of 3|1207.2|1992.9",
+      "due": 5603
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-17",
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-2.mp3|2282|Thursday 17 December 2009, part 2 of 3|1992.9|2243.6",
+      "due": 6622
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-17",
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-2.mp3|2282|Thursday 17 December 2009, part 2 of 3|2243.6|2278.3",
+      "due": 7105
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-17",
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-3.mp3|2120|Thursday 17 December 2009, part 3 of 3|0|691",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-17",
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-3.mp3|2120|Thursday 17 December 2009, part 3 of 3|691|1198.5",
+      "due": 8462
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-17",
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-3.mp3|2120|Thursday 17 December 2009, part 3 of 3|1198.5|1869",
+      "due": 9254
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-17",
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-3.mp3|2120|Thursday 17 December 2009, part 3 of 3|1869|2076.2",
+      "due": 10209
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-17",
+      "e": "rush-limbaugh-radio-show-2009-12-17-hour-3.mp3|2120|Thursday 17 December 2009, part 3 of 3|2076.2|2116",
+      "due": 10700
      }
     ]
    },
@@ -598,15 +850,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-18",
-      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3|0|944.9",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-18",
-      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3|944.9|1141.4",
+      "due": 1574
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-18",
-      "e": "rush-limbaugh-radio-show-2009-12-18-hour-3.mp3|2012|Friday 18 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3|1141.4|1831.6",
+      "due": 2006
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3|1831.6|2169.4",
+      "due": 2933
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3|2169.4|2202.4",
+      "due": 3507
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3|0|691.3",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3|691.3|1203.9",
+      "due": 4857
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3|1203.9|1928",
+      "due": 5604
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3|1928|2233.6",
+      "due": 6562
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3|2233.6|2271.8",
+      "due": 7102
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-3.mp3|2012|Friday 18 December 2009, part 3 of 3|0|556.1",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-3.mp3|2012|Friday 18 December 2009, part 3 of 3|556.1|1104.2",
+      "due": 8422
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-3.mp3|2012|Friday 18 December 2009, part 3 of 3|1104.2|1746.9",
+      "due": 9258
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-3.mp3|2012|Friday 18 December 2009, part 3 of 3|1746.9|1973.5",
+      "due": 10190
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-3.mp3|2012|Friday 18 December 2009, part 3 of 3|1973.5|2008.9",
+      "due": 10705
      }
     ]
    },
@@ -700,15 +1015,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-21",
-      "e": "rush-limbaugh-radio-show-2009-12-21-hour-1.mp3|2114|Monday 21 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-1.mp3|2114|Monday 21 December 2009, part 1 of 3|0|685",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-21",
-      "e": "rush-limbaugh-radio-show-2009-12-21-hour-2.mp3|2195|Monday 21 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-1.mp3|2114|Monday 21 December 2009, part 1 of 3|685|1046.2",
+      "due": 1409
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-21",
-      "e": "rush-limbaugh-radio-show-2009-12-21-hour-3.mp3|2198|Monday 21 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-1.mp3|2114|Monday 21 December 2009, part 1 of 3|1046.2|1577.4",
+      "due": 2005
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-21",
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-1.mp3|2114|Monday 21 December 2009, part 1 of 3|1577.4|2069.8",
+      "due": 2772
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-21",
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-1.mp3|2114|Monday 21 December 2009, part 1 of 3|2069.8|2110.1",
+      "due": 3500
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-21",
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-2.mp3|2195|Monday 21 December 2009, part 2 of 3|0|746",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-21",
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-2.mp3|2195|Monday 21 December 2009, part 2 of 3|746|1141",
+      "due": 4975
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-21",
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-2.mp3|2195|Monday 21 December 2009, part 2 of 3|1141|1667.7",
+      "due": 5610
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-21",
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-2.mp3|2195|Monday 21 December 2009, part 2 of 3|1667.7|2173.6",
+      "due": 6376
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-21",
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-2.mp3|2195|Monday 21 December 2009, part 2 of 3|2173.6|2191.7",
+      "due": 7122
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-21",
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-3.mp3|2198|Monday 21 December 2009, part 3 of 3|0|700.7",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-21",
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-3.mp3|2198|Monday 21 December 2009, part 3 of 3|700.7|1188.1",
+      "due": 8483
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-21",
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-3.mp3|2198|Monday 21 December 2009, part 3 of 3|1188.1|2025.2",
+      "due": 9224
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-21",
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-3.mp3|2198|Monday 21 December 2009, part 3 of 3|2025.2|2163.8",
+      "due": 10316
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-21",
+      "e": "rush-limbaugh-radio-show-2009-12-21-hour-3.mp3|2198|Monday 21 December 2009, part 3 of 3|2163.8|2194.6",
+      "due": 10709
      }
     ]
    },
@@ -800,15 +1178,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-22",
-      "e": "rush-limbaugh-radio-show-2009-12-22-hour-1.mp3|2214|Tuesday 22 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-1.mp3|2214|Tuesday 22 December 2009, part 1 of 3|0|630.6",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-22",
-      "e": "rush-limbaugh-radio-show-2009-12-22-hour-2.mp3|2263|Tuesday 22 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-1.mp3|2214|Tuesday 22 December 2009, part 1 of 3|630.6|1149.1",
+      "due": 1252
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-22",
-      "e": "rush-limbaugh-radio-show-2009-12-22-hour-3.mp3|2106|Tuesday 22 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-1.mp3|2214|Tuesday 22 December 2009, part 1 of 3|1149.1|1859.2",
+      "due": 2006
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-22",
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-1.mp3|2214|Tuesday 22 December 2009, part 1 of 3|1859.2|2160",
+      "due": 2952
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-22",
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-1.mp3|2214|Tuesday 22 December 2009, part 1 of 3|2160|2210.7",
+      "due": 3489
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-22",
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-2.mp3|2263|Tuesday 22 December 2009, part 2 of 3|0|693.5",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-22",
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-2.mp3|2263|Tuesday 22 December 2009, part 2 of 3|693.5|1194.4",
+      "due": 4869
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-22",
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-2.mp3|2263|Tuesday 22 December 2009, part 2 of 3|1194.4|2012.4",
+      "due": 5605
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-22",
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-2.mp3|2263|Tuesday 22 December 2009, part 2 of 3|2012.4|2215.1",
+      "due": 6658
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-22",
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-2.mp3|2263|Tuesday 22 December 2009, part 2 of 3|2215.1|2259.5",
+      "due": 7096
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-22",
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-3.mp3|2106|Tuesday 22 December 2009, part 3 of 3|0|794.9",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-22",
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-3.mp3|2106|Tuesday 22 December 2009, part 3 of 3|794.9|1190.1",
+      "due": 8575
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-22",
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-3.mp3|2106|Tuesday 22 December 2009, part 3 of 3|1190.1|1568.3",
+      "due": 9256
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-22",
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-3.mp3|2106|Tuesday 22 December 2009, part 3 of 3|1568.3|2043.7",
+      "due": 9920
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-22",
+      "e": "rush-limbaugh-radio-show-2009-12-22-hour-3.mp3|2106|Tuesday 22 December 2009, part 3 of 3|2043.7|2102",
+      "due": 10682
      }
     ]
    },
@@ -900,15 +1341,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-23",
-      "e": "rush-limbaugh-radio-show-2009-12-23-hour-1.mp3|2223|Wednesday 23 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-1.mp3|2223|Wednesday 23 December 2009, part 1 of 3|0|788.2",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-23",
-      "e": "rush-limbaugh-radio-show-2009-12-23-hour-2.mp3|2146|Wednesday 23 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-1.mp3|2223|Wednesday 23 December 2009, part 1 of 3|788.2|1145.5",
+      "due": 1413
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-23",
-      "e": "rush-limbaugh-radio-show-2009-12-23-hour-3.mp3|2114|Wednesday 23 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-1.mp3|2223|Wednesday 23 December 2009, part 1 of 3|1145.5|1739.9",
+      "due": 2002
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-23",
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-1.mp3|2223|Wednesday 23 December 2009, part 1 of 3|1739.9|2199.5",
+      "due": 2829
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-23",
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-1.mp3|2223|Wednesday 23 December 2009, part 1 of 3|2199.5|2218.8",
+      "due": 3521
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-23",
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-2.mp3|2146|Wednesday 23 December 2009, part 2 of 3|0|750.1",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-23",
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-2.mp3|2146|Wednesday 23 December 2009, part 2 of 3|750.1|1070.1",
+      "due": 5050
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-23",
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-2.mp3|2146|Wednesday 23 December 2009, part 2 of 3|1070.1|1693.2",
+      "due": 5603
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-23",
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-2.mp3|2146|Wednesday 23 December 2009, part 2 of 3|1693.2|2073.7",
+      "due": 6458
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-23",
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-2.mp3|2146|Wednesday 23 December 2009, part 2 of 3|2073.7|2142.2",
+      "due": 7072
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-23",
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-3.mp3|2114|Wednesday 23 December 2009, part 3 of 3|0|710.4",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-23",
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-3.mp3|2114|Wednesday 23 December 2009, part 3 of 3|710.4|1105.7",
+      "due": 8575
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-23",
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-3.mp3|2114|Wednesday 23 December 2009, part 3 of 3|1105.7|1778.4",
+      "due": 9225
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-23",
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-3.mp3|2114|Wednesday 23 December 2009, part 3 of 3|1778.4|2010.8",
+      "due": 10153
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-23",
+      "e": "rush-limbaugh-radio-show-2009-12-23-hour-3.mp3|2114|Wednesday 23 December 2009, part 3 of 3|2010.8|2110.9",
+      "due": 10640
      }
     ]
    },
@@ -1000,15 +1504,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-24",
-      "e": "rush-limbaugh-radio-show-2009-12-24-hour-1.mp3|2220|Thursday 24 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-1.mp3|2220|Thursday 24 December 2009, part 1 of 3|0|716",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-24",
-      "e": "rush-limbaugh-radio-show-2009-12-24-hour-2.mp3|2212|Thursday 24 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-1.mp3|2220|Thursday 24 December 2009, part 1 of 3|716|1149.2",
+      "due": 1337
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-24",
-      "e": "rush-limbaugh-radio-show-2009-12-24-hour-3.mp3|2216|Thursday 24 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-1.mp3|2220|Thursday 24 December 2009, part 1 of 3|1149.2|1857.5",
+      "due": 2004
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-24",
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-1.mp3|2220|Thursday 24 December 2009, part 1 of 3|1857.5|2179.5",
+      "due": 2947
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-24",
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-1.mp3|2220|Thursday 24 December 2009, part 1 of 3|2179.5|2216",
+      "due": 3504
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-24",
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-2.mp3|2212|Thursday 24 December 2009, part 2 of 3|0|931.4",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-24",
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-2.mp3|2212|Thursday 24 December 2009, part 2 of 3|931.4|1139.2",
+      "due": 5162
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-24",
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-2.mp3|2212|Thursday 24 December 2009, part 2 of 3|1139.2|1739.9",
+      "due": 5604
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-24",
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-2.mp3|2212|Thursday 24 December 2009, part 2 of 3|1739.9|2166.2",
+      "due": 6438
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-24",
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-2.mp3|2212|Thursday 24 December 2009, part 2 of 3|2166.2|2208.5",
+      "due": 7098
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-24",
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-3.mp3|2216|Thursday 24 December 2009, part 3 of 3|0|988.2",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-24",
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-3.mp3|2216|Thursday 24 December 2009, part 3 of 3|988.2|1203.1",
+      "due": 8755
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-24",
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-3.mp3|2216|Thursday 24 December 2009, part 3 of 3|1203.1|1782.2",
+      "due": 9224
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-24",
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-3.mp3|2216|Thursday 24 December 2009, part 3 of 3|1782.2|2167.4",
+      "due": 10056
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-24",
+      "e": "rush-limbaugh-radio-show-2009-12-24-hour-3.mp3|2216|Thursday 24 December 2009, part 3 of 3|2167.4|2212",
+      "due": 10695
      }
     ]
    },
@@ -1104,15 +1671,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2005-12-23",
-      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3|0|658.2",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2005-12-23",
-      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3|658.2|1129",
+      "due": 1299
      },
      {
       "i": "rush-limbaugh-radio-show-2005-12-23",
-      "e": "rush-limbaugh-radio-show-2005-12-23-hour-3.mp3|2184|Friday 23 December 2005, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3|1129|1871.2",
+      "due": 2016
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3|1871.2|2086.9",
+      "due": 3004
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3|2086.9|2161.2",
+      "due": 3466
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3|0|727.6",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3|727.6|1135.9",
+      "due": 4962
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3|1135.9|1750.8",
+      "due": 5607
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3|1750.8|2184.2",
+      "due": 6459
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3|2184.2|2194.2",
+      "due": 7130
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-3.mp3|2184|Friday 23 December 2005, part 3 of 3|0|543.7",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-3.mp3|2184|Friday 23 December 2005, part 3 of 3|543.7|1118.2",
+      "due": 8396
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-3.mp3|2184|Friday 23 December 2005, part 3 of 3|1118.2|1873.5",
+      "due": 9206
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-3.mp3|2184|Friday 23 December 2005, part 3 of 3|1873.5|2166.7",
+      "due": 10197
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-3.mp3|2184|Friday 23 December 2005, part 3 of 3|2166.7|2179.9",
+      "due": 10727
      }
     ]
    },
@@ -1206,15 +1836,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-28",
-      "e": "rush-limbaugh-radio-show-2009-12-28-hour-1.mp3|2214|Monday 28 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-1.mp3|2214|Monday 28 December 2009, part 1 of 3|0|845.7",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-28",
-      "e": "rush-limbaugh-radio-show-2009-12-28-hour-2.mp3|2202|Monday 28 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-1.mp3|2214|Monday 28 December 2009, part 1 of 3|845.7|1144.8",
+      "due": 1471
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-28",
-      "e": "rush-limbaugh-radio-show-2009-12-28-hour-3.mp3|2146|Monday 28 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-1.mp3|2214|Monday 28 December 2009, part 1 of 3|1144.8|1749.3",
+      "due": 2005
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-28",
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-1.mp3|2214|Monday 28 December 2009, part 1 of 3|1749.3|2115.1",
+      "due": 2844
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-28",
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-1.mp3|2214|Monday 28 December 2009, part 1 of 3|2115.1|2210.4",
+      "due": 3445
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-28",
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-2.mp3|2202|Monday 28 December 2009, part 2 of 3|0|725.5",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-28",
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-2.mp3|2202|Monday 28 December 2009, part 2 of 3|725.5|1138.8",
+      "due": 4957
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-28",
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-2.mp3|2202|Monday 28 December 2009, part 2 of 3|1138.8|1788",
+      "due": 5607
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-28",
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-2.mp3|2202|Monday 28 December 2009, part 2 of 3|1788|2130.8",
+      "due": 6493
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-28",
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-2.mp3|2202|Monday 28 December 2009, part 2 of 3|2130.8|2198.1",
+      "due": 7073
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-28",
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-3.mp3|2146|Monday 28 December 2009, part 3 of 3|0|725",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-28",
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-3.mp3|2146|Monday 28 December 2009, part 3 of 3|725|1140.7",
+      "due": 8554
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-28",
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-3.mp3|2146|Monday 28 December 2009, part 3 of 3|1140.7|1791.9",
+      "due": 9226
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-28",
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-3.mp3|2146|Monday 28 December 2009, part 3 of 3|1791.9|2079.6",
+      "due": 10133
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-28",
+      "e": "rush-limbaugh-radio-show-2009-12-28-hour-3.mp3|2146|Monday 28 December 2009, part 3 of 3|2079.6|2142.7",
+      "due": 10677
      }
     ]
    },
@@ -1302,15 +1995,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-29",
-      "e": "rush-limbaugh-radio-show-2009-12-29-hour-1.mp3|2209|Tuesday 29 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-1.mp3|2209|Tuesday 29 December 2009, part 1 of 3|0|986.2",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-29",
-      "e": "rush-limbaugh-radio-show-2009-12-29-hour-2.mp3|2193|Tuesday 29 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-1.mp3|2209|Tuesday 29 December 2009, part 1 of 3|986.2|1137.7",
+      "due": 1618
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-29",
-      "e": "rush-limbaugh-radio-show-2009-12-29-hour-3.mp3|2151|Tuesday 29 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-1.mp3|2209|Tuesday 29 December 2009, part 1 of 3|1137.7|1697.7",
+      "due": 2004
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-29",
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-1.mp3|2209|Tuesday 29 December 2009, part 1 of 3|1697.7|2166",
+      "due": 2798
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-29",
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-1.mp3|2209|Tuesday 29 December 2009, part 1 of 3|2166|2205.2",
+      "due": 3501
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-29",
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-2.mp3|2193|Tuesday 29 December 2009, part 2 of 3|0|675.1",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-29",
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-2.mp3|2193|Tuesday 29 December 2009, part 2 of 3|675.1|1125.1",
+      "due": 4920
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-29",
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-2.mp3|2193|Tuesday 29 December 2009, part 2 of 3|1125.1|1678",
+      "due": 5605
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-29",
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-2.mp3|2193|Tuesday 29 December 2009, part 2 of 3|1678|2110",
+      "due": 6393
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-29",
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-2.mp3|2193|Tuesday 29 December 2009, part 2 of 3|2110|2189.3",
+      "due": 7061
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-29",
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-3.mp3|2151|Tuesday 29 December 2009, part 3 of 3|0|709.2",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-29",
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-3.mp3|2151|Tuesday 29 December 2009, part 3 of 3|709.2|1139.2",
+      "due": 8540
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-29",
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-3.mp3|2151|Tuesday 29 December 2009, part 3 of 3|1139.2|1716.3",
+      "due": 9224
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-29",
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-3.mp3|2151|Tuesday 29 December 2009, part 3 of 3|1716.3|2111.9",
+      "due": 10055
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-29",
+      "e": "rush-limbaugh-radio-show-2009-12-29-hour-3.mp3|2151|Tuesday 29 December 2009, part 3 of 3|2111.9|2147.4",
+      "due": 10704
      }
     ]
    },
@@ -1402,15 +2158,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-30",
-      "e": "rush-limbaugh-radio-show-2009-12-30-hour-1.mp3|2202|Wednesday 30 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-1.mp3|2202|Wednesday 30 December 2009, part 1 of 3|0|882.4",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-30",
-      "e": "rush-limbaugh-radio-show-2009-12-30-hour-2.mp3|2196|Wednesday 30 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-1.mp3|2202|Wednesday 30 December 2009, part 1 of 3|882.4|1139.6",
+      "due": 1513
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-30",
-      "e": "rush-limbaugh-radio-show-2009-12-30-hour-3.mp3|2131|Wednesday 30 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-1.mp3|2202|Wednesday 30 December 2009, part 1 of 3|1139.6|1713.4",
+      "due": 2007
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-30",
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-1.mp3|2202|Wednesday 30 December 2009, part 1 of 3|1713.4|2018.5",
+      "due": 2818
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-30",
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-1.mp3|2202|Wednesday 30 December 2009, part 1 of 3|2018.5|2198.4",
+      "due": 3360
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-30",
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-2.mp3|2196|Wednesday 30 December 2009, part 2 of 3|0|708.5",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-30",
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-2.mp3|2196|Wednesday 30 December 2009, part 2 of 3|708.5|1132.8",
+      "due": 4946
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-30",
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-2.mp3|2196|Wednesday 30 December 2009, part 2 of 3|1132.8|1827",
+      "due": 5607
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-30",
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-2.mp3|2196|Wednesday 30 December 2009, part 2 of 3|1827|2060.1",
+      "due": 6538
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-30",
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-2.mp3|2196|Wednesday 30 December 2009, part 2 of 3|2060.1|2192.4",
+      "due": 7008
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-30",
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-3.mp3|2131|Wednesday 30 December 2009, part 3 of 3|0|766.8",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-30",
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-3.mp3|2131|Wednesday 30 December 2009, part 3 of 3|766.8|1129.3",
+      "due": 8608
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-30",
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-3.mp3|2131|Wednesday 30 December 2009, part 3 of 3|1129.3|1695.6",
+      "due": 9227
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-30",
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-3.mp3|2131|Wednesday 30 December 2009, part 3 of 3|1695.6|2025.2",
+      "due": 10051
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-30",
+      "e": "rush-limbaugh-radio-show-2009-12-30-hour-3.mp3|2131|Wednesday 30 December 2009, part 3 of 3|2025.2|2127.3",
+      "due": 10638
      }
     ]
    },
@@ -1506,15 +2325,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-31",
-      "e": "rush-limbaugh-radio-show-2009-12-31-hour-1.mp3|2204|Thursday 31 December 2009, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-1.mp3|2204|Thursday 31 December 2009, part 1 of 3|0|708.3",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-31",
-      "e": "rush-limbaugh-radio-show-2009-12-31-hour-2.mp3|2203|Thursday 31 December 2009, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-1.mp3|2204|Thursday 31 December 2009, part 1 of 3|708.3|1130.9",
+      "due": 1347
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-31",
-      "e": "rush-limbaugh-radio-show-2009-12-31-hour-3.mp3|2140|Thursday 31 December 2009, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-1.mp3|2204|Thursday 31 December 2009, part 1 of 3|1130.9|1712.7",
+      "due": 2004
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-31",
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-1.mp3|2204|Thursday 31 December 2009, part 1 of 3|1712.7|2027.1",
+      "due": 2819
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-31",
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-1.mp3|2204|Thursday 31 December 2009, part 1 of 3|2027.1|2200",
+      "due": 3367
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-31",
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-2.mp3|2203|Thursday 31 December 2009, part 2 of 3|0|743.1",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-31",
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-2.mp3|2203|Thursday 31 December 2009, part 2 of 3|743.1|1130.3",
+      "due": 4983
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-31",
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-2.mp3|2203|Thursday 31 December 2009, part 2 of 3|1130.3|1642.7",
+      "due": 5604
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-31",
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-2.mp3|2203|Thursday 31 December 2009, part 2 of 3|1642.7|2161.5",
+      "due": 6350
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-31",
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-2.mp3|2203|Thursday 31 December 2009, part 2 of 3|2161.5|2199",
+      "due": 7102
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-31",
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-3.mp3|2140|Thursday 31 December 2009, part 3 of 3|0|904.2",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-31",
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-3.mp3|2140|Thursday 31 December 2009, part 3 of 3|904.2|1123.5",
+      "due": 8751
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-31",
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-3.mp3|2140|Thursday 31 December 2009, part 3 of 3|1123.5|1564.7",
+      "due": 9223
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-31",
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-3.mp3|2140|Thursday 31 December 2009, part 3 of 3|1564.7|1873.2",
+      "due": 9916
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-31",
+      "e": "rush-limbaugh-radio-show-2009-12-31-hour-3.mp3|2140|Thursday 31 December 2009, part 3 of 3|1873.2|2135.9",
+      "due": 10477
      }
     ]
    },
@@ -1602,15 +2484,78 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2010-01-01",
-      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3"
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3|0|661.4",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2010-01-01",
-      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3"
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3|661.4|1145.2",
+      "due": 1286
      },
      {
       "i": "rush-limbaugh-radio-show-2010-01-01",
-      "e": "rush-limbaugh-radio-show-2010-01-01-hour-3.mp3|2201|Friday 1 January 2010, part 3 of 3"
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3|1145.2|1960.5",
+      "due": 2004
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3|1960.5|2171.3",
+      "due": 3053
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3|2171.3|2213",
+      "due": 3498
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3|0|672.9",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3|672.9|1189.4",
+      "due": 4854
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3|1189.4|1904.1",
+      "due": 5606
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3|1904.1|2217.3",
+      "due": 6557
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3|2217.3|2251.2",
+      "due": 7106
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-3.mp3|2201|Friday 1 January 2010, part 3 of 3|0|646",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-3.mp3|2201|Friday 1 January 2010, part 3 of 3|646|1187.7",
+      "due": 8428
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-3.mp3|2201|Friday 1 January 2010, part 3 of 3|1187.7|1941.7",
+      "due": 9223
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-3.mp3|2201|Friday 1 January 2010, part 3 of 3|1941.7|2136.8",
+      "due": 10231
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-3.mp3|2201|Friday 1 January 2010, part 3 of 3|2136.8|2197.6",
+      "due": 10679
      }
     ]
    },

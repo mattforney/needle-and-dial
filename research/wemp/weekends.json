@@ -161,6 +161,22 @@
  "weeks": {
   "2026-12-14": [
    {
+    "a": 0,
+    "e": 3600,
+    "sh": "dreamland",
+    "dt": "1994-12-18",
+    "p": [
+     {
+      "i": "art-bell-2001-to-2010",
+      "e": "1994-12-18 - Dreamland with Art Bell - Aliens, Abductions and More - Bud Hopkins.mp3|7679|Aliens, Abductions and More - Bud Hopkins|6360|7679"
+     },
+     {
+      "i": "art-bell-2001-to-2010",
+      "e": "1994-12-18 - Dreamland with Art Bell - Aliens, Abductions and More - Bud Hopkins.mp3|7679|Aliens, Abductions and More - Bud Hopkins (again, from the top)|0|2941"
+     }
+    ]
+   },
+   {
     "a": 3600,
     "e": 18000,
     "sh": "nye",
@@ -292,11 +308,53 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2009-12-18",
-      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3 (replay)"
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3 (replay)|0|944.9",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2009-12-18",
-      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3 (replay)"
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3 (replay)|944.9|1141.4",
+      "due": 1574
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3 (replay)|1141.4|1831.6",
+      "due": 2006
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3 (replay)|1831.6|2169.4",
+      "due": 2933
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3 (replay)|2169.4|2202.4",
+      "due": 3507
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3 (replay)|0|691.3",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3 (replay)|691.3|1203.9",
+      "due": 4857
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3 (replay)|1203.9|1928",
+      "due": 5604
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3 (replay)|1928|2233.6",
+      "due": 6562
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3 (replay)|2233.6|2271.8",
+      "due": 7102
      }
     ]
    },
@@ -308,12 +366,28 @@
     "p": [
      {
       "i": "ultimate-ultimate-art-bell-collection",
-      "e": "1997-12-21 - Dreamland with Art Bell - Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997.mp3|6564|Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997"
+      "e": "1997-12-21 - Dreamland with Art Bell - Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997.mp3|6564|Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997|0|6360"
      }
     ]
    }
   ],
   "2026-12-21": [
+   {
+    "a": 0,
+    "e": 3600,
+    "sh": "dreamland",
+    "dt": "1997-12-21",
+    "p": [
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1997-12-21 - Dreamland with Art Bell - Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997.mp3|6564|Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997|6360|6564"
+     },
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1997-12-21 - Dreamland with Art Bell - Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997.mp3|6564|Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997 (again, from the top)|0|4056"
+     }
+    ]
+   },
    {
     "a": 3600,
     "e": 18000,
@@ -450,11 +524,53 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2005-12-23",
-      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3 (replay)"
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3 (replay)|0|658.2",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2005-12-23",
-      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3 (replay)"
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3 (replay)|658.2|1129",
+      "due": 1299
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3 (replay)|1129|1871.2",
+      "due": 2016
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3 (replay)|1871.2|2086.9",
+      "due": 3004
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3 (replay)|2086.9|2161.2",
+      "due": 3466
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3 (replay)|0|727.6",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3 (replay)|727.6|1135.9",
+      "due": 4962
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3 (replay)|1135.9|1750.8",
+      "due": 5607
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3 (replay)|1750.8|2184.2",
+      "due": 6459
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3 (replay)|2184.2|2194.2",
+      "due": 7130
      }
     ]
    },
@@ -470,12 +586,24 @@
      },
      {
       "i": "ultimate-ultimate-art-bell-collection",
-      "e": "1996-12-29 - Dreamland with Art Bell - John Hogue - Nostradamus.mp3|5469|John Hogue - Nostradamus (again, from the top)|0|1911"
+      "e": "1996-12-29 - Dreamland with Art Bell - John Hogue - Nostradamus.mp3|5469|John Hogue - Nostradamus (again, from the top)|0|891"
      }
     ]
    }
   ],
   "2026-12-28": [
+   {
+    "a": 0,
+    "e": 3600,
+    "sh": "dreamland",
+    "dt": "1996-12-29",
+    "p": [
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1996-12-29 - Dreamland with Art Bell - John Hogue - Nostradamus.mp3|5469|John Hogue - Nostradamus (again, from the top)|891|5151"
+     }
+    ]
+   },
    {
     "a": 3600,
     "e": 18000,
@@ -620,11 +748,53 @@
     "p": [
      {
       "i": "rush-limbaugh-radio-show-2010-01-01",
-      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3 (replay)"
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3 (replay)|0|661.4",
+      "due": 360
      },
      {
       "i": "rush-limbaugh-radio-show-2010-01-01",
-      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3 (replay)"
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3 (replay)|661.4|1145.2",
+      "due": 1286
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3 (replay)|1145.2|1960.5",
+      "due": 2004
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3 (replay)|1960.5|2171.3",
+      "due": 3053
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3 (replay)|2171.3|2213",
+      "due": 3498
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3 (replay)|0|672.9",
+      "due": 3960
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3 (replay)|672.9|1189.4",
+      "due": 4854
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3 (replay)|1189.4|1904.1",
+      "due": 5606
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3 (replay)|1904.1|2217.3",
+      "due": 6557
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3 (replay)|2217.3|2251.2",
+      "due": 7106
      }
     ]
    },
@@ -636,7 +806,7 @@
     "p": [
      {
       "i": "ultimate-ultimate-art-bell-collection",
-      "e": "1996-01-07 - Dreamland with Art Bell - Robert Morningsky - Terra Papers.mp3|6725|Robert Morningsky - Terra Papers"
+      "e": "1996-01-07 - Dreamland with Art Bell - Robert Morningsky - Terra Papers.mp3|6725|Robert Morningsky - Terra Papers|0|6360"
      }
     ]
    }
