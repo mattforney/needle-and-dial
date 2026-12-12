@@ -350,6 +350,10 @@ if '--preview' in sys.argv[1:]:
             "Trims and gaps change some lengths, so it won't match the live site minute for minute. Use Chrome or Firefox on a computer: an iPhone can't set levels.")
     (ROOT / 'dist' / 'preview.html').write_text(page_html(inline_for(weeks), build_id() + ' preview', preview={'note': note}), encoding='utf-8')
     print('preview: levels for', sum(len(v) for s in weeks for v in (s.get('levels') or {}).values()), 'files in', ', '.join(s['from'] for s in weeks))
+if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'library' / 'clocks_imus.json.gz').exists():
+    # dist/listen/: the seventh survey pass's listening page (research/wemp/listen.py), for checking by ear where its
+    # measurements put WEMP's shows' breaks. It plays the Archive's files, as the radio does, so it lives on the site.
+    subprocess.run([sys.executable, str(ROOT / 'research' / 'wemp' / 'listen.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
 if '--next' in sys.argv[1:]:
     # dist/next.html: the live page with the station the catalog has and the snapshots don't yet (a new station,
     # before its first week) on the dial, with its levels, for trying it on a phone before it goes on the air.

@@ -1888,6 +1888,9 @@ WEEKDAY_SHOWS = {
                  r'steyn|walter williams|todd herman|ken matthews|mark belling|roger hedgecock|jason lewis|buck sexton|clay travis|brian kilmeade|tom sullivan'),
     'leykis': ('The Tom Leykis Show', 'mediatype:audio AND (title:leykis OR creator:leykis)', ''),
     'hendrie': ('The Phil Hendrie Show', 'mediatype:audio AND (title:hendrie OR creator:hendrie)', ''),
+    # the seventh pass (11 Dec): Leo Laporte's weekend show, read as the weekday shows are (Matt's call of 10 Dec: Laporte
+    # on WEMP's weekend afternoons); "Jake the Tech Guy" is someone else's podcast
+    'laporte': ('The Tech Guy', 'mediatype:audio AND title:"tech guy" AND NOT title:jake', ''),
 }
 GUEST = r'guest host|sitting in|fill(ing)?[ -]in for|in for (rush|imus|tom|phil)\b'
 MONTHS = {m: i + 1 for i, m in enumerate(('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'))}
@@ -2015,6 +2018,10 @@ def hendrie():
     weekday_show('hendrie')
 
 
+def laporte():
+    weekday_show('laporte')
+
+
 # Does the Archive give a stream-only item's file to anyone? (Matt's question of 10 Dec 2026, night: could the radio play
 # Gordon Deal's stream-only mornings, or the weekend advice shows?) One HEAD on each file's download address, as the radio
 # would ask for it, the Archive's redirect followed, with plain items beside them. Nothing else is tried: a file the
@@ -2069,7 +2076,8 @@ PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tap
          'nightnews': nightnews, 'nighttalk': nighttalk, 'dayprograms': dayprograms, 'dayservice': dayservice,
          'artbell': artbell, 'nighthosts': nighthosts, 'spots': spots, 'smalltown': smalltown, 'dayshows': dayshows,
          'mornings': mornings, 'weekends': weekends, 'features': features,
-         'deal': deal, 'imus': imus, 'limbaugh': limbaugh, 'leykis': leykis, 'hendrie': hendrie, 'downloads': downloads}
+         'deal': deal, 'imus': imus, 'limbaugh': limbaugh, 'leykis': leykis, 'hendrie': hendrie, 'downloads': downloads,
+         'laporte': laporte}
 
 
 def main(asked):
