@@ -670,14 +670,20 @@ async function weeksLater(browser) {
   if (!FILES.length || !api.weekOf) return { name: name + ' (this page has its weeks written in)', ok: true, problems: [], log: '' };
   const W1 = new Date(Date.parse(OWN[OWN.length - 1].from + 'T12:00:00Z') + 14 * 864e5).toISOString().slice(0, 10), src = 'weeks/later-week-stand-in.json';
   const last = OWN[OWN.length - 1], lastFile = JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), last.src), 'utf8'));
-  const list = OWN.concat([Object.assign({ from: W1, src }, last.parts ? { parts: last.parts } : {})]), html = HTML.replace(/(<script id="catalog" type="application\/json">)[^<]*(<\/script>)/, (m, a, b) => a + JSON.stringify(list) + b);
+  // The stand-in is the last week's file, holiday programs and all, naming its stations' files anew, as a later week
+  // does (each week's are its own): so they're still on their way when it comes in. Put together before they were in,
+  // a station whose record a holiday program named had none to play, and its week didn't build (11 Dec 2026).
+  const rename = (p) => p.replace(/^parts\//, 'parts/later-'), standIn = JSON.parse(JSON.stringify(Object.assign({}, lastFile, { from: W1 })));
+  for (const v of Object.values(standIn.catalog || {})) if (v && typeof v.src === 'string') v.src = rename(v.src);
+  const list = OWN.concat([Object.assign({ from: W1, src }, last.parts ? { parts: last.parts.map(rename) } : {})]), html = HTML.replace(/(<script id="catalog" type="application\/json">)[^<]*(<\/script>)/, (m, a, b) => a + JSON.stringify(list) + b);
   const start = weekStart(api.weekOf(W1)), problems = [], logs = [];
   const open = async (at) => {
     const ctx = await browser.newContext(), t = { ctx, errors: [], later: [] };
     await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
     await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
     await serveWeeks(ctx);
-    await ctx.route('http://nd.test/' + src, (r) => { t.later.push(performance.now()); return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(Object.assign({}, lastFile, { from: W1 })) }); });
+    await ctx.route('http://nd.test/' + src, (r) => { t.later.push(performance.now()); return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(standIn) }); });
+    await ctx.route('http://nd.test/parts/later-*', (r) => { const f = path.join(path.dirname(htmlPath), 'parts', new URL(r.request().url()).pathname.replace('/parts/later-', '')); return r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }); });
     await ctx.route('http://nd.test/version.json*', (r) => r.fulfill({ status: 404, body: 'not found' }));
     t.page = await ctx.newPage();
     t.page.on('pageerror', pageError(t.errors));
@@ -699,6 +705,9 @@ async function weeksLater(browser) {
     else if (t.later.length !== 1) problems.push(`Monday in the Radio Log: the later week asked for ${t.later.length} times, not once`);
     const log = await t.page.evaluate(() => window.SKY.log());
     if (!new RegExp(`the week of ${W1}: in, asked for as the clock or the Radio Log needed it`).test(log)) problems.push('no line in the log for the later week coming in');
+    if (new RegExp(`the week of ${W1} didn't load`).test(log)) problems.push('the later week failed to come in at first: ' + (log.match(new RegExp(`the week of ${W1} didn't load[^\\n]*`)) || [''])[0]);
+    const weeks = await t.page.evaluate(() => window.SKY.snapshots);
+    if (weeks.filter((x) => x === W1).length !== 1) problems.push(`the radio has the weeks ${weeks.join(', ')}: the later week more than once`);
   }
   await close(t, 'three days before');
   // Two hours before it: asked for as the page starts.
