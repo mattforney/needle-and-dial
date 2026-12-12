@@ -324,15 +324,15 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   recordings, kept between 35 and 45 minutes. A short day plays again from the top, as Bell's nights do.
   `tools/test_wemp_weekdays.py` tests the draft; `research/wemp/weekdays.md` is the beta's three weeks.
 - **WEMP's weekends** (Matt's calls of 10 and 11 Dec 2026), Eastern: The Tech Guy with Leo Laporte on both afternoons, 4
-  to 7 PM; RM World Travel with Robert & Mary Carey and Rudy Maxa on Saturday 7 to 9 PM; Rush Limbaugh on Sunday 7 to 9
-  PM, Friday's first two hours again (the Archive has him an hour a file; WEMP's listeners hear at most the last twenty
-  minutes of his weekday third hour, 840 being KOTW's until its sign-off; on his own points, those hours' segments);
-  Art Bell on Saturday 9 PM to 1 AM, a Coast to Coast AM from an earlier year, and on Sunday 10 PM to 1 AM, a Dreamland
-  (Matt's call of 12 Dec 2026: the hour after midnight carries on whichever Dreamland was playing; the week turns at
-  midnight, so that hour is the next week's Monday midnight to 1 AM, and the recording, with as much of it again from
-  the top as the three hours need, is cut where Sunday's two hours end, with two minutes to spare; the first week's hour
-  carries on the Dreamland of the Sunday before it, drafted for that hour alone); Heather Wade on Saturday and Sunday
-  nights, 1 to 5 AM; and from 5 to 9 AM, Friday night's
+  to 7 PM; RM World Travel with Robert & Mary Carey and Rudy Maxa on Saturday 7 to 9 PM; Rush Limbaugh on Sunday 7 to 10
+  PM, Friday's three hours again (Matt's call of 12 Dec 2026; WEMP's listeners hear at most the last twenty minutes of
+  his weekday third hour, 840 being KOTW's until its sign-off; on his own points, Friday's segments); Art Bell on
+  Saturday 9 PM to 1 AM, a Coast to Coast AM from an earlier year, and on Sunday 10 PM to 1 AM, his Midnight in the
+  Desert (Matt's call of 12 Dec 2026, in place of Dreamland, a two-hour show in under two hours of recording: Midnight in
+  the Desert ran three, and the Archive has more of it; the week turns at midnight, so its first two hours are Sunday's
+  and its third is the next week's Monday midnight to 1 AM; the first week's that hour is the third hour of the Sunday
+  before's, drafted for it alone); Heather Wade on Saturday and Sunday nights, 1 to 5 AM; and from 5 to 9 AM, Friday
+  night's
   Bell again on Saturday and Saturday night's Heather Wade again on Sunday. `tools/wemp_weekends.py` drafts them from the
   fourth, fifth and seventh survey passes (`artbell`, `weekends` and `laporte` in `research/library/`) and the
   weeknights' and weekdays' drafts. Heather Wade's shows aired on weeknights, so a weekend night takes the episode of the
@@ -340,11 +340,15 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   year nearest 1998 first, else the nearest time of year; an episode counts at 2.5 hours or more, no more than the slot's
   hours and a quarter, with no flaw named in its title, and once. Bell's Saturday is the Coast to Coast AM of its date in
   the nearest earlier year than the one sharing the calendar, else within three days in those years; his Sunday the
-  Dreamland of its date in the year sharing the calendar, else a Sunday's within three days, else the nearest time of
-  year, else his Midnight in the Desert; never a night the weeknights have. The Tech Guy's days and RM World Travel's
-  Saturdays are matched as weekdays are. Heather Wade's and Dreamland's recordings carry their own breaks, so until their
-  clocks are measured WEMP adds only its top of the hour; RM World Travel's and The Tech Guy's clocks are WEMP's breaks
-  around what an hour of each holds. A replay is the same pieces, each titled "(replay)". `tools/test_wemp_weekends.py`
+  Midnight in the Desert of its date in a year sharing the calendar (he hosted it in 2015, 2026's twin, on weeknights),
+  else of the nearest time of year, one recording of two hours to what its three hours hold; never a night the
+  weeknights have. The Tech Guy's days and RM World Travel's Saturdays are matched as weekdays are. Heather Wade's
+  recordings carry their own breaks, so until her clock is measured WEMP adds only its top of the hour. Midnight in the
+  Desert's have the breaks cut out (2.2 to 2.6 hours of a three-hour show), so it plays on its own points
+  (`tools/wemp_points.py` `night()`): each hour of the show an hour of the slot, from where the hour opens in the
+  recording (`research/wemp/clocks.py` measured them; else its thirds), cut in three at its pauses nearest their
+  places, the first from :06 and the last ending at :59, the two breaks between alike. RM World Travel's and The Tech
+  Guy's clocks are WEMP's breaks around what an hour of each holds. A replay is the same pieces, each titled "(replay)". `tools/test_wemp_weekends.py`
   tests the draft; `research/wemp/weekends.md` is the beta's three weekends.
 
 ## Promos
