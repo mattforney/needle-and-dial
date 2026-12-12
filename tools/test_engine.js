@@ -648,7 +648,7 @@ for (const n of snaps) {
   for (const st of MAN.stations) for (const x of st.clips) if (!(Array.isArray(x.voice) && x.voice[0] > 0 && x.voice[0] < x.voice[1] && x.voice[1] <= x.seconds + 0.1)) bad(`${st.call} ${x.id}: where its voice is (${JSON.stringify(x.voice)}) should lie inside its ${x.seconds} s`);
   // A new station waits for its announcer: until its takes are approved its breaks play its own sound (Mission
   // Control's, the Quindar tones alone). Once it has takes it comes off this list, or the test says so.
-  const AWAITING = { wemp: 'its voice cast 10 Dec 2026, its takes not yet approved', kotw: 'its voice cast 10 Dec 2026, its takes not yet approved' };
+  const AWAITING = {};
   for (const S of STATIONS) {
     const has = !!(recs[S.key] && recs[S.key].legal.length && recs[S.key].sweeper.length);
     if (AWAITING[S.key]) { if (has) bad(`${S.call} has recorded announcements now: take it off AWAITING`); else console.log(`NOTE ${S.call}: no recorded announcements yet (${AWAITING[S.key]}), so its breaks play its own sound`); }
