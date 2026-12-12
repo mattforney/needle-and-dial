@@ -87,6 +87,8 @@ function fakeArchive() {
   const md = report(s, new Date(Date.UTC(2026, 10, 29, 14, 30)), 'https://example.test/run');
   for (const h of ['## Archive check, Sun, Nov 29, 2026', '### Needs fixing', '### Length changed', '### Stream-only, waiting for your review', "### Couldn't check this week", `<!-- archive-check:${s.hash} -->`, '[run log](https://example.test/run)', 'a\\|b.mp3', '[A Concert \\| Live](https://archive.org/details/restricted)'])
     ok(md.includes(h), 'report has ' + JSON.stringify(h));
+  const nItems = new Set(files.map((x) => x.id)).size;
+  ok(md.includes(` in ${nItems.toLocaleString('en-US')} Archive item${nItems === 1 ? '' : 's'}:`) && !md.includes('[object Object]'), `the report counts the Archive items (${nItems}), not prints them`);
   const clean = report(await checkAll(files.slice(0, 2), { fetch: fakeArchive().fetch, sleep: async () => {}, delay: 0 }));
   ok(clean.includes('Every file is where the catalog expects it.') && !clean.includes('###'), 'a clean run says so and has no sections');
 
@@ -205,6 +207,8 @@ function fakeArchive() {
     for (const i of [0, 1]) { const p = await checkAll(files.filter((x) => halves.get(x.id) === i), { ...opts, fetch: fakeArchive().fetch }); parts.push({ items: p.items, late: p.late, requests: p.requests, minutes: p.minutes, budget: p.budget }); }
     const joined = joinParts(files, parts, opts.approvals), pick = (x) => [x.ok, x.unchecked, x.broken, x.lengthChanged, x.contentChanged, x.problems, x.hash, x.pending.map((y) => y.id).sort().join()];
     eq(pick(joined), pick(whole), 'join: the parts report what one run does');
+    const line = (x) => report(x).split('\n')[2]; // "Checked … files in … Archive items: …"
+    ok(line(joined) === line(whole) && !report(joined).includes('[object Object]'), `join: the report's count is one run's (${line(joined)})`);
     eq(Object.fromEntries(joined.results.map((r) => [r.key, r.status]).sort()), Object.fromEntries(whole.results.map((r) => [r.key, r.status]).sort()), 'join: every file the same status');
     const lost = joinParts(files, [parts[0], null], opts.approvals), gone = files.filter((x) => halves.get(x.id) === 1);
     ok(gone.length > 0 && gone.every((x) => lost.results.find((r) => r.key === x.key).status === 'unchecked'), "join: a part that didn't finish leaves its files unchecked");
