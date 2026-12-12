@@ -6,6 +6,7 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { hashOf, write, check } = require('./pins');
+const E = require('../src/engine.js');
 
 let fail = 0;
 const expect = (name, cond, more) => { if (!cond) { fail++; console.log('FAIL', name); if (more) console.log('     | ' + JSON.stringify(more)); } };
@@ -26,7 +27,9 @@ expect('the hash ends with how many segments', / 2$/.test(hashOf([{ s: 0 }, { s:
 write(dir, [last]);
 const pin = JSON.parse(fs.readFileSync(pinFile, 'utf8'));
 expect('a pin names its week and its snapshot', pin.week === last && pin.snapshot.from === last && /^[0-9a-f]{64}$/.test(pin.snapshot.sha256), pin.snapshot);
-expect('a pin has every station on the air', Object.keys(pin.stations).length === 13 && Object.values(pin.stations).every((h) => /^[0-9a-f]{12} \d+$/.test(h)), Object.keys(pin.stations));
+const lastP = E.loadSnapshots(names.map((n) => JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')))).reduce((p, s) => (s.week <= E.weekOf(last) ? s.P : p), null);
+const airing = E.STATIONS.filter((S) => E.onAir(S, lastP)).map((S) => S.call); // the table's stations that week's snapshot carries
+expect('a pin has every station on the air', airing.length >= 13 && Object.keys(pin.stations).sort().join() === airing.sort().join() && Object.values(pin.stations).every((h) => /^[0-9a-f]{12} \d+$/.test(h)), Object.keys(pin.stations));
 let r = check(dir, onAir);
 expect('a week as pinned passes', !r.fail.length && r.ok.length === 1 && /on the air/.test(r.ok[0]), r);
 write(dir, [last]);

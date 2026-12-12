@@ -493,6 +493,49 @@ async function archiveOutage(browser) {
   return finish(t, 'the Archive out of reach: said so, then cleared', problems);
 }
 
+// Please stand by (Matt's call of 10 Dec 2026): once the Archive has been out of reach for a minute, the tuned station
+// says so in its own voice (its trouble take), the interval signal carries on between, and it's said again three
+// minutes on, not at every retry. The tuned station's own take (approved 11 Dec), else one of its legal IDs in its
+// place; the minute and the three minutes are moved back rather than waited out.
+async function standbyPlay(browser) {
+  const sc = { at: end(a.c), first: a.c, lead: 40, failAll: true };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  t.started = true; // nothing from the Archive can start: that is the point
+  const { page } = t, problems = [];
+  const state = () => page.evaluate(() => ({ kind: window.SKY.A.kind, since: window.SKY.OUTAGE.since, ready: !!window.SKY.STANDBY.url, key: window.SKY.STANDBY.key }));
+  const times = () => page.evaluate(() => (window.SKY.log().match(/→ \S+ please stand by/g) || []).length);
+  const given = await page.evaluate(() => {
+    const S = window.SKY.TUNED, a = window.SKY.ANN[S.key] || {}, L = (a.legal || a.sweeper || [])[0];
+    if ((a.trouble || []).length) return S.key;
+    if (!L) return '';
+    a.trouble = [{ id: 'trouble', file: L.file, end: L.end }];
+    window.SKY.ANN[S.key] = a;
+    return S.key;
+  });
+  if (!given) problems.push('the tuned station has no recording to stand in for its take');
+  let down = false;
+  for (let i = 0; i < 40 && !down; i++) { down = (await state()).since > 0; if (!down) await sleep(500); }
+  if (!down) problems.push('the Archive never looked out of reach');
+  await sleep(2500);
+  const early = await state();
+  if (early.kind === 'standby') problems.push('said before the minute was up');
+  if (!early.ready || early.key !== given) problems.push(`the take wasn't readied once the outage began: ${JSON.stringify(early)}`);
+  await page.evaluate(() => { window.SKY.OUTAGE.since -= 61; });
+  let said = false;
+  for (let i = 0; i < 40 && !said; i++) { said = (await state()).kind === 'standby'; if (!said) await sleep(200); }
+  if (!said) problems.push('not said a minute into the outage: ' + JSON.stringify(await state()));
+  let back = false;
+  for (let i = 0; i < 80 && !back; i++) { await sleep(250); back = (await state()).kind === 'interval'; }
+  if (!back) problems.push('the interval signal did not come back after it: ' + (await state()).kind);
+  await sleep(3000);
+  if ((await times()) !== 1) problems.push(`said ${await times()} times within three minutes`);
+  await page.evaluate(() => { window.SKY.OUTAGE.said -= 181; });
+  said = false;
+  for (let i = 0; i < 40 && !said; i++) { said = (await state()).kind === 'standby'; if (!said) await sleep(200); }
+  if (!said || (await times()) !== 2) problems.push(`not said again three minutes on (${await times()} in all)`);
+  return finish(t, 'the Archive out of reach for a minute: please stand by, again three minutes on', problems);
+}
+
 // A recording whose first request hangs, as on 30 Nov when one took 15.2 s to start: the browser reports the
 // stall, the page asks for the file again about 6 s after it began waiting, and the record plays, once.
 async function stallRetry(browser) {
@@ -670,14 +713,20 @@ async function weeksLater(browser) {
   if (!FILES.length || !api.weekOf) return { name: name + ' (this page has its weeks written in)', ok: true, problems: [], log: '' };
   const W1 = new Date(Date.parse(OWN[OWN.length - 1].from + 'T12:00:00Z') + 14 * 864e5).toISOString().slice(0, 10), src = 'weeks/later-week-stand-in.json';
   const last = OWN[OWN.length - 1], lastFile = JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), last.src), 'utf8'));
-  const list = OWN.concat([Object.assign({ from: W1, src }, last.parts ? { parts: last.parts } : {})]), html = HTML.replace(/(<script id="catalog" type="application\/json">)[^<]*(<\/script>)/, (m, a, b) => a + JSON.stringify(list) + b);
+  // The stand-in is the last week's file, holiday programs and all, naming its stations' files anew, as a later week
+  // does (each week's are its own): so they're still on their way when it comes in. Put together before they were in,
+  // a station whose record a holiday program named had none to play, and its week didn't build (11 Dec 2026).
+  const rename = (p) => p.replace(/^parts\//, 'parts/later-'), standIn = JSON.parse(JSON.stringify(Object.assign({}, lastFile, { from: W1 })));
+  for (const v of Object.values(standIn.catalog || {})) if (v && typeof v.src === 'string') v.src = rename(v.src);
+  const list = OWN.concat([Object.assign({ from: W1, src }, last.parts ? { parts: last.parts.map(rename) } : {})]), html = HTML.replace(/(<script id="catalog" type="application\/json">)[^<]*(<\/script>)/, (m, a, b) => a + JSON.stringify(list) + b);
   const start = weekStart(api.weekOf(W1)), problems = [], logs = [];
   const open = async (at) => {
     const ctx = await browser.newContext(), t = { ctx, errors: [], later: [] };
     await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
     await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
     await serveWeeks(ctx);
-    await ctx.route('http://nd.test/' + src, (r) => { t.later.push(performance.now()); return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(Object.assign({}, lastFile, { from: W1 })) }); });
+    await ctx.route('http://nd.test/' + src, (r) => { t.later.push(performance.now()); return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(standIn) }); });
+    await ctx.route('http://nd.test/parts/later-*', (r) => { const f = path.join(path.dirname(htmlPath), 'parts', new URL(r.request().url()).pathname.replace('/parts/later-', '')); return r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }); });
     await ctx.route('http://nd.test/version.json*', (r) => r.fulfill({ status: 404, body: 'not found' }));
     t.page = await ctx.newPage();
     t.page.on('pageerror', pageError(t.errors));
@@ -699,6 +748,9 @@ async function weeksLater(browser) {
     else if (t.later.length !== 1) problems.push(`Monday in the Radio Log: the later week asked for ${t.later.length} times, not once`);
     const log = await t.page.evaluate(() => window.SKY.log());
     if (!new RegExp(`the week of ${W1}: in, asked for as the clock or the Radio Log needed it`).test(log)) problems.push('no line in the log for the later week coming in');
+    if (new RegExp(`the week of ${W1} didn't load`).test(log)) problems.push('the later week failed to come in at first: ' + (log.match(new RegExp(`the week of ${W1} didn't load[^\\n]*`)) || [''])[0]);
+    const weeks = await t.page.evaluate(() => window.SKY.snapshots);
+    if (weeks.filter((x) => x === W1).length !== 1) problems.push(`the radio has the weeks ${weeks.join(', ')}: the later week more than once`);
   }
   await close(t, 'three days before');
   // Two hours before it: asked for as the page starts.
@@ -734,7 +786,11 @@ async function partsLate(browser) {
   else {
     const before = await rows();
     if (before.includes('gramophone')) problems.push('the Gramophone is on the dial before its file is in');
-    if (before.length !== OWN[0].parts.length - 1) problems.push(`${before.length} stations on the dial before the Gramophone's file is in; expected every other station with a part, ${OWN[0].parts.length - 1} (the Jukebox's records aren't served here)`);
+    // and the stations whose records ride in the week's own file (840's), each while it has its frequency
+    const partKeys = OWN[0].parts.map((src) => JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), src), 'utf8')).k);
+    const inWeek = await page.evaluate((pk) => window.SKY.STATIONS.filter((S) => !pk.includes(S.key) && (!S.sun || window.SKY.holds(S, Date.now() / 1000))).map((S) => S.key), partKeys);
+    const want = OWN[0].parts.length - 1 + inWeek.length;
+    if (before.length !== want) problems.push(`${before.length} stations on the dial before the Gramophone's file is in; expected every other station with a part, ${OWN[0].parts.length - 1} (the Jukebox's records aren't served here)${inWeek.length ? ', and ' + inWeek.join(', ') + ' from the week\'s own file' : ''}`);
     const card = await page.evaluate(() => { window.SKY.power(true); return new Promise((ok) => setTimeout(() => { window.SKY.sweepTo('AM', 1340, 1); setTimeout(() => ok(document.querySelector('#card').textContent), 600); }, 1500)); }); // past the warm-up
     if (!/WGPN 1340 AM: tuning in/.test(card)) problems.push(`the needle on 1340 AM before the Gramophone's file is in: “${card.slice(0, 120)}”`);
     await page.waitForFunction(() => [...document.querySelectorAll('#rows .row')].some((el) => el.dataset.key === 'gramophone'), null, { timeout: 12000 }).catch(() => {});
@@ -1899,7 +1955,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push([sc.name + ' · ' + opt.label, () => run(browser, sc, opt)]);
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['the Archive out of reach for a minute: please stand by, again three minutes on', () => standbyPlay(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['soft legal ID read over a concert at the top of the hour', () => softPlay(browser)], ['soft legal ID read over a concert at the top of the hour · iPhone', () => softPlay(browser, IPHONE)],
     ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away', () => softPlay(browser, null, true)], ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away · iPhone', () => softPlay(browser, IPHONE, true)],

@@ -200,7 +200,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   const toggles = await page.evaluate(() => ['#power', '#bAM', '#bFM', '#tHi', '#tAm'].map((s) => document.querySelector(s).getAttribute('aria-pressed')));
   check('power, band and tone say whether they are pressed', toggles.every((t) => t === 'true' || t === 'false'), toggles.join(','));
   const rows = await axOf(cdp, '#rows .row');
-  check('station rows have short names (8 words or fewer) and say what is on in their description', rows.length === await page.evaluate(() => window.SKY.STATIONS.length) && rows.every((n) => words(n.name) <= 8 && /On now|Now playing/.test(n.desc)), rows.map((n) => `${n.name} (${n.desc.slice(0, 40)})`).join('; '));
+  check('station rows have short names (8 words or fewer) and say what is on in their description', rows.length === await page.evaluate(() => window.SKY.STATIONS.filter((S) => !S.sun || window.SKY.holds(S, Date.now() / 1000)).length) && rows.every((n) => words(n.name) <= 8 && /On now|Now playing/.test(n.desc)), rows.map((n) => `${n.name} (${n.desc.slice(0, 40)})`).join('; '));
   const misnamed = await labelInName(page, cdp);
   check('each preset key\'s name starts with what it shows, and each station row\'s is its label as shown', !misnamed.length, misnamed.join('; '));
   const grp = live.find((n) => n.role && n.role.value === 'group' && n.name && /presets/i.test(n.name.value));

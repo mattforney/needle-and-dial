@@ -7,6 +7,7 @@ artifact or opened from a local server. Nothing it writes belongs in the reposit
   python3 tools/review/build.py audition RENDER_DIR OUT_DIR --station numbers     a voice audition (voices.yml)
   python3 tools/review/build.py takes RECORDING_DIR OUT_DIR --station numbers     takes to approve (voice-package.yml)
   python3 tools/review/build.py promos RECORDING_DIR OUT_DIR --preset blocks       every station's promo takes (voice-package.yml)
+  python3 tools/review/build.py promos RECORDING_DIR OUT_DIR --preset standby      every station's please-stand-by take (voice-package.yml)
   python3 tools/review/build.py beds RUN_DIR OUT_DIR --preset jukebox             jingle beds (beds.yml)
   python3 tools/review/build.py jingles OUT_DIR --preset jukebox                  jingle takes, from audio/jingles
 
@@ -38,11 +39,19 @@ def inline(x):
     return json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
 
 
+def js_quoted(v):
+    """Words for inside a single-quoted string in a page's script: backslashes, quotes and line ends escaped, and '<', so
+    no words can end the string or the script ("840's announcers" ended the picks' string, 11 Dec 2026)."""
+    return (v.replace('\\', '\\\\').replace("'", "\\'").replace('\n', '\\n').replace('\r', '\\r')
+            .replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
+
+
 def fill(template, words):
-    """The template with each __NAME__ replaced by words[name], every placeholder filled but the data's (__DATA__)."""
+    """The template with each __NAME__ replaced by words[name], every placeholder filled but the data's (__DATA__): as
+    written in the page's HTML, escaped inside a quoted string of its script ('__KEY__', '__PICKS__...')."""
     page = (HERE / 'templates' / template).read_text(encoding='utf-8')
     for k, v in words.items():
-        page = page.replace(f'__{k.upper()}__', v)
+        page = page.replace(f"'__{k.upper()}__", "'" + js_quoted(v)).replace(f'__{k.upper()}__', v)
     left = sorted(set(re.findall(r'__[A-Z_]+__', page)) - {'__DATA__'})
     if left:
         sys.exit(f'{template}: no wording for {", ".join(left)}')
@@ -170,7 +179,8 @@ PROMOS = {'season': 'The season', 'serials': 'Christmas serials', 'science': 'Ho
           'tonight': 'Tonight', 'dollar': 'Johnny Dollar', 'cadets': 'Young space cadets', 'buckaroos': 'Young buckaroos',
           'ranger': 'The Lone Ranger', 'kinds': 'Every kind of story', 'children': "Children's stories", 'scifi': 'Science fiction',
           'ghosts': 'Ghost stories', 'mysteries': 'Mysteries', 'writer': 'Writer of the week', 'sacred': 'Sacred hour',
-          'saturday': 'Saturday marathon', 'sunday': 'Sunday marathon', 'name': 'Names'}
+          'saturday': 'Saturday marathon', 'sunday': 'Sunday marathon', 'name': 'Names', 'trouble': 'Please stand by',
+          'legal': 'Legal IDs', 'sweeper': 'Sweepers', 'signon': 'Sign-on', 'signoff': 'Sign-off'}
 OPENED = ('shows', 'kinds', 'children', 'scifi', 'ghosts', 'sacred')  # the lines an opener goes before
 JOIN = 0.35  # seconds between two recordings played as one line, as the page joins them
 
@@ -180,10 +190,11 @@ def promos(a):
     a timed line's four zones together, and how long a line runs with what the page joins to it (an opener before,
     a name after), against the 12-second break."""
     src, w = pathlib.Path(a.src), wording('promos', a.preset, a.copy)
+    kinds = w.pop('kinds', ['promo', 'opener', 'name'])  # a batch of another kind of line, every station's (the stand-by: trouble)
     m = json.loads((src / 'manifest.json').read_text(encoding='utf-8'))
     out, st = fresh(a.out), []
     for s in m['stations']:
-        cl = [c for c in s['clips'] if c['kind'] in ('promo', 'opener', 'name')]
+        cl = [c for c in s['clips'] if c['kind'] in kinds]
         if not cl:
             continue
         groups = {}

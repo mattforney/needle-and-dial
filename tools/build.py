@@ -89,10 +89,10 @@ def announcements():
             dst = ROOT / 'dist' / 'audio' / 'announcements' / c['file']
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(body)
-            # By kind: legal IDs, sweepers (the Jukebox's year lines among them), and the promos with what the page joins
+            # By kind: legal IDs, sweepers (the Jukebox's year lines among them), the please-stand-by (trouble), and the promos with what the page joins
             # to them (src/engine.js promoTake): each promo's line and zone, the opener, each name's key; where its voice
             # starts too (v0), so the page joins two takes a breath apart.
-            kind = {'legal': 'legal', 'promo': 'promo', 'opener': 'opener', 'name': 'names'}.get(c['kind'], 'sweeper')
+            kind = {'legal': 'legal', 'promo': 'promo', 'opener': 'opener', 'name': 'names', 'trouble': 'trouble', 'signon': 'signon', 'signoff': 'signoff'}.get(c['kind'], 'sweeper')
             out.setdefault(st['key'], {}).setdefault(kind, []).append(
                 {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1], **({'yr': c['year']} if c.get('year') else {}),
                  **({'v0': c['voice'][0]} if kind in ('promo', 'opener', 'names') else {}), **({'p': c['promo'], 'z': c.get('zone', '')} if kind == 'promo' else {}),

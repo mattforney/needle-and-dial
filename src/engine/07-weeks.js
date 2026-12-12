@@ -232,9 +232,20 @@ function makeScheduler(P, opt = {}) {
   const cache = new Map(), Pfor = typeof P === 'function' ? P : () => P;
   const forWeek = (S, week) => { const k = S.key + ':' + week; let s = cache.get(k); if (!s) { s = buildStation(S, week, Pfor(week), opt.soft, opt.before && opt.before[week] && opt.before[week][S.key]); if (!(opt.wants && opt.wants(week))) { cache.set(k, s); if (cache.size > 40) cache.delete(cache.keys().next().value); } } return s; };
   const at = (S, now) => { const week = weekAt(now), base = weekStart(week), off = now - base; const segs = forWeek(S, week); let lo = 0, hi = segs.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (segs[mid].s <= off) lo = mid; else hi = mid - 1; } return { segs, i: lo, seg: segs[lo], off: off - segs[lo].s, week, base, start: base + segs[lo].s }; };
-  const isStart = (S, g) => S.type === 'music' ? (g.k === 'music') : (g.k === 'prog' && !g.pi);
-  const upcoming = (S, now, n) => { const out = []; const c = at(S, now); let segs = c.segs, i = c.i + 1, base = c.base, week = c.week, guard = 0; while (out.length < n && guard++ < 60000) { if (i >= segs.length) { week++; base = weekStart(week); segs = forWeek(S, week); i = 0; } const g = segs[i]; if (isStart(S, g)) out.push({ at: base + g.s, seg: g }); i++; } return out; };
-  const current = (S, now) => { const c = at(S, now); if (S.type === 'music' || c.seg.k === 'prog') { let j = c.i; while (j > 0 && c.segs[j].pi) j--; const g = c.segs[j]; return { seg: c.seg, head: g, at: c.base + g.s, inProg: c.seg.k === 'prog' }; } return { seg: c.seg, head: null, at: c.start, inProg: false }; };
+  // A listing's start: a record on a music station; elsewhere a program's first piece, or the piece a daytimer's sign-on
+  // joins it at (joined), and the first recording of a sign-on or a sign-off (06-sun.js). goesOn: a later piece of
+  // the listing before it, or a break inside it.
+  const isStart = (S, g) => S.type === 'music' ? (g.k === 'music') : (g.k === 'prog' && (!g.pi || !!g.joined)) || ((g.k === 'signon' || g.k === 'signoff') && !g.n);
+  const goesOn = (g) => (g.pi > 0 && !g.joined) || g.pi === -1 || ((g.k === 'signon' || g.k === 'signoff') && g.n > 0);
+  // A listing's time: a talk show's from its slot's start, its opening break with it (at0, 06-talk.js); else its start.
+  const listAt = (g) => (g.at0 != null && !g.joined ? g.at0 : g.s);
+  // In a talk show's opening break: the show it opens, which is on now.
+  const opening = (c) => { for (let j = c.i + 1; j < c.segs.length && j <= c.i + 80; j++) { const g = c.segs[j]; if (g.k === 'prog') return !g.pi && g.at0 != null && !g.joined && g.at0 <= c.segs[c.i].s ? g : null; } return null; };
+  // The next n program starts after now, before until if given: a list of what's next that names only a time stops a day
+  // on, and doesn't ask for a later week to say that a station has nothing till then (WEMP, empty from Friday's last show).
+  const upcoming = (S, now, n, until = Infinity) => { const out = []; const c = at(S, now); let segs = c.segs, i = c.i + 1, base = c.base, week = c.week, guard = 0; while (out.length < n && guard++ < 60000) { if (i >= segs.length) { week++; base = weekStart(week); if (base >= until) break; segs = forWeek(S, week); i = 0; } const g = segs[i]; if (base + listAt(g) >= until && base + g.s >= until) break; if (isStart(S, g) && base + listAt(g) > now) out.push({ at: base + listAt(g), seg: g }); i++; } return out; };
+  // What's on now: the program a piece or (on a talk station) a break inside it belongs to, and when it's listed from.
+  const current = (S, now) => { const c = at(S, now), mid = S.type === 'talk' && c.seg.pi === -1; if (S.type === 'music' || c.seg.k === 'prog' || mid) { let j = c.i; while (j > 0 && c.segs[j].pi && !c.segs[j].joined) j--; const g = c.segs[j]; return { seg: c.seg, head: g, at: c.base + listAt(g), inProg: c.seg.k === 'prog' || mid }; } const h = opening(c); if (h) return { seg: c.seg, head: h, at: c.base + h.at0, inProg: true }; return { seg: c.seg, head: null, at: c.start, inProg: false }; };
   // Every start upcoming() would list in [from, to), each with the time its program ends.
   const between = (S, from, to) => {
     const out = []; let { segs, i, base, week } = at(S, from), cur = null;
@@ -242,9 +253,9 @@ function makeScheduler(P, opt = {}) {
     for (let guard = 0; guard < 200000; guard++, i++) {
       if (i >= segs.length) { week++; base = weekStart(week); segs = forWeek(S, week); i = 0; }
       const g = segs[i], t = base + g.s;
-      if (cur && (g.pi > 0 || g.pi === -1)) { cur.end = t + g.d; continue; } // the same program goes on
-      if (t >= to) break;
-      cur = null; if (isStart(S, g)) out.push(cur = { at: t, seg: g, end: t + g.d });
+      if (cur && goesOn(g)) { cur.end = t + g.d; continue; } // the same program goes on
+      if (t >= to + HOUR) break; // a talk show's listing may start before its first piece (listAt)
+      cur = null; if (isStart(S, g)) { const L = base + listAt(g); if (L >= from && L < to) out.push(cur = { at: L, seg: g, end: t + g.d }); }
     }
     return out;
   };
@@ -254,5 +265,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { PART_KEYS, SKELETON, packPart, unpackPart, assembleWeek, partsMissing, FIRST, holTargets, feedEndsOf, jukeItems, levelOrder, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN, buildTalk, talkClock, talkSlots, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, OTTUMWA, sunAt, centralOffset, ottumwaDay, daytimerDay, daytimerOn };
+  module.exports = { PART_KEYS, SKELETON, packPart, unpackPart, assembleWeek, partsMissing, FIRST, holTargets, feedEndsOf, jukeItems, levelOrder, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN, buildTalk, talkClock, talkSlots, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, OTTUMWA, sunAt, centralOffset, ottumwaDay, daytimerDay, daytimerOn, holds, frameDaytimer };
 }

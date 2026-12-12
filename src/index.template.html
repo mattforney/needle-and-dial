@@ -676,7 +676,7 @@ function fetchLater() {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const w = await r.json();
         if (!w || w.from !== s.from || !w.catalog) throw new Error('not that week’s schedule');
-        addWeek(w);
+        if (!(await addWeek(w))) { dlog(`the week of ${s.from}: a station's file is gone, a newer build's replaced it; playing on from the weeks in`); LATER.length = 0; checkBuild(); return; }
         dlog(`the week of ${s.from}: in${k ? ` on try ${k + 1}` : ''}, asked for as the clock or the Radio Log needed it`);
         return;
       } catch (e) {
@@ -686,13 +686,20 @@ function fetchLater() {
     }
   })().catch((e) => dlog(`the week of ${s.from}: ${e.message || e}`)).finally(() => { LATER_BUSY = null; });
 }
-function addWeek(w) {
+// A later week comes in whole: its stations' records first, then the week. Put together while they were still on their
+// way, a station whose record a holiday program names (in the week's own file) had none to play, and its week didn't
+// build (11 Dec 2026: the week of 14 Dec, asked for by Sunday in the Radio Log); the week was then added again on the
+// retry. Once in, it isn't added twice.
+async function addWeek(w) {
+  const got = await Promise.all(partsMissing(w, PARTS).map(fetchPart));
+  if (got.includes(false)) return false;
+  if (WEEKS.some((x) => x.from === w.from)) return true;
   WEEKS.push(w);
-  LATER.shift();
-  for (const src of partsMissing(w, PARTS)) fetchPart(src);
+  if (LATER.length && LATER[0].from === w.from) LATER.shift();
   partsIn();
   const s = SNAPS.find((x) => x.from === w.from);
   if (s && s.juke && !s.juke.done) loadCrate(s).then((ok) => { if (ok) stationsBack(); });
+  return true;
 }
 // A station's records in after the radio started (fetchPart), or a later week's (addWeek): every week put together
 // again from its file and the parts in (assembleWeek), the Jukebox's records kept, every station's schedules built
@@ -797,8 +804,12 @@ function described(S, seg) {
       if (S.key === 'storytime') { const sp = storyParts(seg); return { kick: sp ? 'Story · ' + sp.part : 'Story', title: sp ? sp.name : seg.t, line: [creditOf(seg.a), 'read by a LibriVox volunteer'].filter(Boolean).join(' · ') }; }
       if (S.key === 'numbers') return { kick: seg.g === 'u' ? 'Offshore radio, the 1960s' : seg.g === 's' ? 'Pirate radio · a studio tape' : seg.g === 'o' ? 'Pirate radio · the station’s own recording' : 'Pirate radio · heard off the air', title: seg.t, line: seg.x || '' };
       if (seg.cd) return { kick: seg.a + ' · chapter ' + seg.n + ' of ' + seg.of, title: seg.t, line: 'First aired ' + fmtDate(seg.y) }; // a countdown serial's
+      if (S.type === 'talk') return { kick: [seg.x, seg.a].filter((v, i, a) => v && a.indexOf(v) === i).join(' with '), title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : '' }; // the night station's shows
       return { kick: seg.a, title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' };
     case 'ad': return { kick: 'A word from our sponsor', title: seg.t, line: 'Vintage radio commercial' };
+    case 'signon': return { kick: S.call + ' signs on', title: seg.t || 'Sign-on', line: [seg.a, 'At sunrise in ' + (S.city || 'town')].filter(Boolean).join(' · ') };
+    case 'signoff': return { kick: S.call + ' signs off', title: seg.t || 'Sign-off', line: [seg.a, 'At sunset in ' + (S.city || 'town') + nightStation(S)].filter(Boolean).join(' · ') };
+    case 'off': return { kick: 'Off the air', title: S.name, line: 'From sunset to sunrise' + nightStation(S) };
     case 'poem': return { kick: 'Poetry interlude', title: seg.t, line: creditOf(seg.a) };
     case 'clip': return { kick: 'From the NASA archive', title: seg.t, line: [seg.x, yearsOf(seg.y)].filter(Boolean).join(' · ') };
     case 'num': return { kick: 'Numbers station', title: seg.t, line: seg.x || '' };
@@ -814,6 +825,8 @@ function described(S, seg) {
     default: return { kick: 'Stand by', title: S.name, line: 'Interval signal' };
   }
 }
+// The station that has the daytimer's frequency at night, for its card: ", when 840 is WEMP's".
+const nightStation = (S) => { const N = STATIONS.find((x) => x.sun === 'night' && x.band === S.band && x.f === S.f); return N ? ', when ' + N.fLabel.replace(/ AM$/, '') + ' is ' + N.call + '’s' : ''; };
 // A date, or a span of years as a catalog gives it ("1961–1963").
 const yearsOf = (y) => (/^\d{4}–\d{4}$/.test(y || '') ? y : fmtDate(y));
 // Mission time as NASA wrote it, hours and minutes from liftoff (T minus before it).
@@ -843,7 +856,7 @@ function storyParts(seg) {
   const m = seg.ser ? null : PART_OF.exec(seg.t || '');
   return { name: seg.bk, part: m ? m[2].charAt(0).toUpperCase() + m[2].slice(1).replace(/[\s:;\u2013\u2014-]+$/, '') : seg.t };
 }
-const progLabel = (S, seg) => { if (!seg) return ''; if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + sideOf(seg, ' (side ', ')') + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') { const sp = storyParts(seg), n = sp ? sp.name : seg.t; return seg.a ? n + ' (' + seg.a + ')' : n; } if (S.key === 'numbers') { const when = (seg.x || '').split(' · ').find((x) => /\b(19|20)\d\d\b/.test(x)); return seg.t + (when ? ', ' + when.replace(/^Heard /, '').replace(/, \d\d:\d\d UTC$/, '') : ''); } return seg.a + ': ' + seg.t; };
+const progLabel = (S, seg) => { if (!seg) return ''; if (seg.k === 'signon' || seg.k === 'signoff') return S.call + (seg.k === 'signon' ? ' signs on' : ' signs off'); if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + sideOf(seg, ' (side ', ')') + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') { const sp = storyParts(seg), n = sp ? sp.name : seg.t; return seg.a ? n + ' (' + seg.a + ')' : n; } if (S.key === 'numbers') { const when = (seg.x || '').split(' · ').find((x) => /\b(19|20)\d\d\b/.test(x)); return seg.t + (when ? ', ' + when.replace(/^Heard /, '').replace(/, \d\d:\d\d UTC$/, '') : ''); } return seg.a + ': ' + seg.t; };
 
 /* ---------- Audio ---------- */
 // One <audio> element, the carrier, plays everything a station sends: programs, station IDs,
@@ -1203,7 +1216,7 @@ function applyBandNoise() { if (!A.ctx) return; if (R.band === 'AM') { A.nf.type
 // carry their own. Scheduled up to a second ahead on the crash gain.
 function swCrashes() {
   if (!A.cg) return;
-  const t = A.ctx.currentTime, amt = R.on && R.band === 'SW' ? A.swAmt || 0 : 0;
+  const t = A.ctx.currentTime, amt = R.on && (R.band === 'SW' || (TUNED && TUNED.sky)) ? A.swAmt || 0 : 0; // and the skywave's crackle
   if (amt < 0.02) { if (A.cNext > t + 0.05) { A.cg.gain.cancelScheduledValues(t); A.cg.gain.setTargetAtTime(0, t, 0.02); } A.cNext = t; return; }
   if (!(A.cNext > t)) A.cNext = t + 0.05;
   while (A.cNext < t + 1) {
@@ -1325,6 +1338,7 @@ function bridge() {
 function onEnded() {
   if (!R.on) return; if (filling()) return nextFiller();
   if (A.kind === 'id' || A.kind === 'imaging') { const k = clip('silence'); return carry(k.url, 'silence', nowS(), k.len, true, 'silence to the end of the break'); }
+  if (A.kind === 'standby') return bridge(); // the interval signal again, until the Archive answers
   const it = A.it, at = A.el.currentTime, len = it ? fileEnd(it, A.skip) : 0, left = PLAY.seg ? PLAY.start + PLAY.seg.d - nowS() : 0;
   if (A.kind === 'media' && it && it === PLAY.seg && at < len - 3 && left > 3 && A.endRetry !== PLAY.key) {
     A.endRetry = PLAY.key; const src = A.src;
@@ -1377,7 +1391,7 @@ function onPause() {
 // quick check that can't reach the Archive, or the device being offline all mean the latter. Then the card says so,
 // the station's own sounds carry on, and the radio tries the program again every 30 s (and as soon as the device is
 // back online) instead of giving up on the file, until one loads.
-const OUTAGE = { fails: [], since: 0, why: '', probing: false };
+const OUTAGE = { fails: [], since: 0, why: '', probing: false, said: 0 }; // said: when the station last asked listeners to stand by
 const archiveDown = () => OUTAGE.since > 0;
 const fromArchive = (src) => /^https:\/\/archive\.org\//.test(src || '');
 function outage(why) { if (OUTAGE.since) return; OUTAGE.since = nowS(); OUTAGE.why = why; dlog('the Archive looks out of reach: ' + why); render(); }
@@ -1396,7 +1410,41 @@ function archiveFailed(src) {
 function archiveAnswered(src) {
   if (!fromArchive(src)) return;
   OUTAGE.fails = [];
-  if (OUTAGE.since) { OUTAGE.since = 0; BAD.clear(); dlog('the Archive is answering again'); render(); } // files that failed meanwhile weren't bad
+  if (OUTAGE.since) { OUTAGE.since = 0; OUTAGE.said = 0; BAD.clear(); dlog('the Archive is answering again'); render(); } // files that failed meanwhile weren't bad
+}
+// Please stand by (Matt's call of 10 Dec 2026). Once the Archive has been out of reach for a minute, the station's
+// announcer says its name and dial and "We're experiencing technical difficulties. Please stand by." (its trouble
+// take), and the interval signal carries on between; again every three minutes until the Archive answers. The take
+// comes from this site, not the Archive, and the tuned station's is kept in memory, readied a few seconds after it's
+// tuned in, since by the time it's needed the device may be off the network. Mission Control's is between its
+// Quindar tones, as its other breaks are.
+const STANDBY_AFTER = 60, STANDBY_EVERY = 180, STANDBY_READY = 5; // seconds
+const STANDBY = { key: '', url: '', len: 0, tried: 0, want: '', wantAt: 0 };
+const standbyTake = (S) => ((ANN[S.key] || {}).trouble || [])[0];
+function standbyPrep(S) {
+  const c = standbyTake(S);
+  if (!c || (STANDBY.key === S.key && (STANDBY.url || performance.now() - STANDBY.tried < 60000))) return; // one that failed: again after a minute
+  if (STANDBY.url) URL.revokeObjectURL(STANDBY.url);
+  Object.assign(STANDBY, { key: S.key, url: '', len: 0, tried: performance.now() });
+  fetch(c.file).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }).then(annDecode).then((b) => {
+    const x = b.getChannelData(0), sr = b.sampleRate, pre = c.q ? Q_PRE : 0, end = Math.min(c.end, x.length / sr);
+    const out = new Float32Array(Math.round((pre + end + (c.q ? Q_POST : ANN_TAIL)) * sr));
+    out.set(x.subarray(0, Math.min(x.length, Math.round((end + ANN_TAIL) * sr), out.length - Math.round(pre * sr))), Math.round(pre * sr));
+    if (c.q) quindar(out, sr, [[0, 2525], [pre + end + Q_POST - Q_LEN, 2475]]);
+    if (STANDBY.key !== S.key) return; // tuned elsewhere meanwhile
+    STANDBY.url = wavURL(out, sr); STANDBY.len = out.length / sr;
+  }).catch((err) => dlog(`couldn't ready ${S.call}'s please stand by: ${(err && err.message) || err}`));
+}
+function standbyTick(now) {
+  if (!TUNED) return;
+  if (STANDBY.key !== TUNED.key || !STANDBY.url) {
+    if (STANDBY.want !== TUNED.key) { STANDBY.want = TUNED.key; STANDBY.wantAt = now; }
+    if (now - STANDBY.wantAt >= STANDBY_READY || archiveDown()) standbyPrep(TUNED);
+  }
+  if (!archiveDown() || A.kind !== 'interval' || now - OUTAGE.since < STANDBY_AFTER || now - OUTAGE.said < STANDBY_EVERY) return;
+  if (STANDBY.key !== TUNED.key || !STANDBY.url) return;
+  OUTAGE.said = now;
+  carry(STANDBY.url, 'standby', now, STANDBY.len, false, `${TUNED.call} please stand by, after ${Math.round(now - OUTAGE.since)} s without the Archive`);
 }
 window.addEventListener('online', () => { if (archiveDown() && R.on && PLAY.key) { dlog('back online: trying the recording again'); PLAY.key = ''; } });
 // What the page says while a recording that wouldn't load (titled t) gets filler in the slot of seg: until the
@@ -1411,6 +1459,7 @@ function onError() {
   if (!R.on || !err) return;
   dlog(`load error ${err.code}${err.message ? ': ' + err.message : ''} (${A.kind})`);
   if (A.kind === 'silence') return;
+  if (A.kind === 'standby') return bridge();
   if (A.kind === 'media') archiveFailed(A.src);
   if (A.kind === 'media' && archiveDown()) { A.retryKey = PLAY.key; A.retryAt = nowS() + 30; FILL = null; return bridge(); } // not this file's fault: try again in 30 s
   if ((A.kind === 'id' || A.kind === 'imaging') && PLAY.S) { const k = clip('id', PLAY.S); if (A.src !== k.url) return carry(k.url, A.kind, nowS(), k.len, false, `${PLAY.S.call} ${A.kind}: the chime instead`); } // a recording that won't load
@@ -1468,21 +1517,43 @@ function maintain(S, c) {
   if (el.paused && !A.held && !A.blocked && !el.ended) restartCarrier();
   if (left < 25 && !PLAY.warm) { PLAY.warm = true; warmNext(c); }
 }
+// The skywave (Matt's call of 10 Dec 2026): WEMP reaches the dial at night off the ionosphere from New York, so its
+// signal swells and sinks over seconds, and a little static comes up as it sinks: slow sums of sines, from full
+// strength to about 7 dB down, the same moment for every listener. The recordings themselves are clean. Web Audio only.
+const skyFade = (t) => { const x = 0.5 * Math.sin(t * 0.37 + 1.3) + 0.3 * Math.sin(t * 0.153 + 0.4) + 0.2 * Math.sin(t * 0.061 + 2.1); return 0.45 + 0.55 * (0.5 + 0.5 * x); };
 function levels(S, s) {
   const am = R.band === 'AM', sw = R.band === 'SW', locked = !!(TUNED && S === TUNED), on = locked ? Math.pow(s, 1.5) : 0;
-  if (A.g) { ramp(A.sig.gain, on, 0.05); ramp(A.g.gain, A.fade * A.lvl, A.fade ? 0.05 : 1.2); }
+  const skyOn = !!(locked && S.sky && A.g), sky = skyOn ? skyFade(nowS()) : 1, sunk = skyOn ? 1 - sky : 0; // sunk: how far it has faded, 0 to 0.55
+  if (A.g) { ramp(A.sig.gain, on * sky, skyOn ? 0.25 : 0.05); ramp(A.g.gain, A.fade * A.lvl, A.fade ? 0.05 : 1.2); }
   else {
     const v = MUTE ? 0 : Math.min(1, on * A.fade * A.lvl * R.vol * R.vol * sleepGain()), mu = MUTE || !locked; if (Math.abs(A.el.volume - v) > 0.005) A.el.volume = v; if (A.el.muted !== mu) A.el.muted = mu;
     const vv = MUTE ? 0 : Math.min(1, on * R.vol * R.vol * sleepGain()); if (A.voice) { if (Math.abs(A.voice.volume - vv) > 0.005) A.voice.volume = vv; if (A.voice.muted !== mu) A.voice.muted = mu; } // the soft ID's player
   }
-  const n = (am ? (R.tone === 'am' ? 0.035 : 0) : 0) + (am ? 0.4 : sw ? 0.3 : 0.28) * Math.pow(1 - s, 1.7);
+  const n = (am ? (R.tone === 'am' ? 0.035 : 0) : 0) + (am ? 0.4 : sw ? 0.3 : 0.28) * Math.pow(1 - s, 1.7) + (skyOn ? (0.015 + 0.06 * sunk) * on : 0);
   ramp(A.ng.gain, n, 0.05);
   // Off a station's frequency, its whistle: higher the further off, loudest halfway in. Shortwave's crashes die away as it comes in.
   if ((am || sw) && S && s > 0.03 && s < 0.97) { ramp(A.wo.frequency, am ? 140 + Math.abs(R.f.AM - S.f) * 150 : 180 + Math.abs(R.f.SW - S.f) * 110, 0.05); ramp(A.wg.gain, (sw ? 0.08 : 0.1) * s * (1 - s), 0.05); } else ramp(A.wg.gain, 0, 0.05);
-  A.swAmt = sw ? 0.55 * Math.pow(1 - s, 1.5) : 0; swCrashes();
+  A.swAmt = sw ? 0.55 * Math.pow(1 - s, 1.5) : skyOn ? (0.03 + 0.1 * sunk) * on : 0; swCrashes();
   ramp(A.master.gain, MUTE ? 0 : R.vol * R.vol * sleepGain(), 0.08);
 }
-function bandStations(b) { return STATIONS.filter(S => S.band === b); }
+// The stations on a band's dial now: on 840, KOTW from its sign-on to its sign-off and WEMP the rest of the time
+// (holds, src/engine/06-sun.js), so the dial, seek, the presets and tuning hand 840 over at sunrise and sunset.
+function bandStations(b) { const t = nowS(); return STATIONS.filter((S) => S.band === b && holds(S, t)); }
+// When 840 changes hands, the dial's call letters, the presets and the rows on the dial follow (focus stays on 840's
+// row if it was there); the tuning follows on its own (tick), and the Radio Log lists each station's own hours.
+let HOLDERS = '';
+function holdersCheck() {
+  const t = nowS(), k = STATIONS.filter((S) => S.sun && holds(S, t)).map((S) => S.key).join();
+  if (k === HOLDERS) return;
+  const was = HOLDERS; HOLDERS = k;
+  if (!was) return;
+  dlog(`840 changes hands: now ${k}`);
+  const box = $('#rows'), el = document.activeElement, had = el && box.contains(el) ? STATIONS.find((S) => S.key === el.dataset.key) : null;
+  box.innerHTML = '';
+  drawDial(); renderPresets(); renderLog(); render();
+  if (had) { const S = had.sun ? STATIONS.find((x) => x.sun && x.f === had.f && x.band === had.band && holds(x, t)) : had, row = S && box.querySelector(`.row[data-key="${S.key}"]`); if (row) row.focus(); }
+}
+setInterval(holdersCheck, 2000);
 function signalOf(S, f) { const W = S.band === 'AM' ? 14 : S.band === 'SW' ? 25 : 0.32; const x = Math.abs(f - S.f) / W; return x >= 1 ? 0 : 1 - x * x; }
 function strongest() { const f = R.f[R.band]; let best = null, s = 0; for (const S of bandStations(R.band)) { const v = signalOf(S, f); if (v > s) { s = v; best = S; } } return { S: best, s }; }
 // Runs every 200 ms from a timer and, while the page is hidden, from the players' own progress
@@ -1532,10 +1603,13 @@ function tick(src) {
   const { S, s } = strongest();
   if (S && s > 0.15) {
     DETUNE = 0;
-    if (TUNED !== S) { if (!PEND || PEND.S !== S) PEND = { S, at: now + 0.2 }; else if (now >= PEND.at) { TUNED = S; PEND = null; PLAY = { key: '' }; dlog('tuned to ' + S.call + ' ' + S.fLabel); sayTuned(S, now); } }
+    // A station is tuned once the dial has rested on it a moment; when 840 changes hands under the dial, at once, so the
+    // station that has just given it up plays nothing past its time (a daytimer's night is off the air).
+    if (TUNED !== S) { const handover = !!TUNED && TUNED.band === S.band && TUNED.f === S.f; if (handover || (PEND && PEND.S === S && now >= PEND.at)) { TUNED = S; PEND = null; PLAY = { key: '' }; dlog('tuned to ' + S.call + ' ' + S.fLabel); sayTuned(S, now); } else if (!PEND || PEND.S !== S) PEND = { S, at: now + 0.2 }; }
   } else { PEND = null; if (TUNED) { if (!DETUNE) DETUNE = now; else if (now - DETUNE > 1.2) { TUNED = null; PLAY = { key: '' }; dlog('off station'); } } }
-  if (A.retryAt && now >= A.retryAt) { A.retryAt = 0; if (PLAY.key === A.retryKey) { dlog('trying the recording again'); PLAY.key = ''; } }
+  if (A.retryAt && now >= A.retryAt && A.kind !== 'standby') { A.retryAt = 0; if (PLAY.key === A.retryKey) { dlog('trying the recording again'); PLAY.key = ''; } } // not over the stand-by: after it
   stallCheck(t);
+  standbyTick(now);
   if (TUNED) { const c = SCH.at(TUNED, now); if (PLAY.key !== segKey(TUNED, c)) { if (!finishing(now)) startSeg(TUNED, c, !!PLAY.key && PLAY.S === TUNED && gapFor(c.week) > 0); } else maintain(TUNED, c); softTick(TUNED, c, now); }
   else { if (A.el.paused && !A.held && !A.blocked && !A.el.ended) restartCarrier(); if (SOFT.on) softStop('off station'); }
   levels(S, s);
@@ -1889,7 +1963,7 @@ function setTitle(t) { const full = (PREVIEW ? 'Preview · ' : '') + (t ? t + ' 
 function render() {
   const now = nowS(); $('#clock').textContent = new Date(now * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   drawFlag(); if (markRow.k !== TUNED) markRow(); const card = $('#card');
-  if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${COUNT[STATIONS.length] || STATIONS.length} stations are on the air right now.</span></div>${SLEEP.offAt ? `<div class="ptitle">The sleep timer turned the radio off at ${fmtTime(SLEEP.offAt)}.</div><div class="pline">Press power to listen again. <a href="#sleeph">The sleep timer</a> is under How it works.</div>` : '<div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>'}`; return; }
+  if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${((n) => COUNT[n] || n)(STATIONS.filter((S) => holds(S, nowS())).length)} stations are on the air right now.</span></div>${SLEEP.offAt ? `<div class="ptitle">The sleep timer turned the radio off at ${fmtTime(SLEEP.offAt)}.</div><div class="pline">Press power to listen again. <a href="#sleeph">The sleep timer</a> is under How it works.</div>` : '<div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>'}`; return; }
   const dialAt = R.band + ' ' + fqOf(R.band, R.f[R.band]);
   if (nowS() - warmT < 1.2) { setTitle(dialAt); card.dataset.key = ''; card.dataset.state = 'warm'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span></div><div class="ptitle">Warming up…</div>`; return; }
   const { S, s } = strongest();
@@ -1899,7 +1973,7 @@ function render() {
   const c = SCH.at(TUNED, now), F = filling() && PLAY.S === TUNED ? FILL.cur : null, seg = F ? F.it : c.seg, off = F ? now - F.at : c.off;
   const d = describe(TUNED, seg), el = A.kind === 'media' && isMedia(seg) ? A.el : null;
   setTitle(TUNED.call + ' · ' + d.title);
-  const nxt = SCH.upcoming(TUNED, now, 1)[0];
+  const nxt = SCH.upcoming(TUNED, now, 1, now + DAY)[0]; // "Next at" gives a time, so only within the day ahead
   const buffering = !!(el && (el.readyState < 3 || el.seeking) && !warn);
   const key = [TUNED.key, c.week, c.i, F ? 'filler ' + FILL.i : '', warn, buffering, nxt ? nxt.at : 0].join('|');
   if (card.dataset.key !== key) {
@@ -1922,8 +1996,8 @@ function renderLog() {
   const now = nowS(), box = $('#rows');
   if (!box.querySelector('.row')) box.innerHTML = BANDS.map((b) => `<h3 class="band-h">${b === 'SW' ? 'Shortwave' : b + ' band'}</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}" aria-describedby="fm-${S.key} on-${S.key}-0 on-${S.key}-1"></button>`).join('')).join('');
   for (const el of box.querySelectorAll('.row')) {
-    const S = STATIONS.find((x) => x.key === el.dataset.key), cur = SCH.current(S, now), up = SCH.upcoming(S, now, 2);
-    const nowTxt = S.type === 'music' ? progLabel(S, cur.seg.k === 'music' ? cur.seg : null) || 'Station break' : (cur.inProg ? progLabel(S, cur.head) : 'Between programs');
+    const S = STATIONS.find((x) => x.key === el.dataset.key), cur = SCH.current(S, now), up = SCH.upcoming(S, now, 2, now + DAY); // times only: the day ahead
+    const nowTxt = S.type === 'music' ? progLabel(S, cur.seg.k === 'music' ? cur.seg : null) || 'Station break' : cur.seg.k === 'signon' || cur.seg.k === 'signoff' ? progLabel(S, cur.seg) : (cur.inProg ? progLabel(S, cur.head) : 'Between programs');
     const sinceTxt = S.type === 'music' ? 'Now playing' : (cur.inProg ? 'On now · since ' + fmtTime(cur.at) : 'On now');
     // A row is named by its label as shown, call letters, frequency and name, from its own text (audit C1: a name must
     // hold the visible label, so a voice user can say what they see). The format and what's on are its description:
@@ -1945,9 +2019,13 @@ function dayStart(k) { const d = new Date(nowS() * 1000); d.setHours(0, 0, 0, 0)
 function renderRadioLog() {
   RL.today = dayStart(0);
   const from = dayStart(RL.day), to = dayStart(RL.day + 1), sel = RL.key ? STATIONS.find((S) => S.key === RL.key) : null;
+  // A redraw from elsewhere (a station's records arriving, 840 changing hands) keeps the keyboard where it was: on its
+  // day tab, or on the station picker.
+  const fa = document.activeElement, onDay = fa && fa.closest && fa.closest('#rlDays button[data-day]') ? fa.dataset.day : null, onPick = fa === $('#rlStation');
   $('#rlDays').innerHTML = [0, 1, 2, 3, 4, 5, 6].map((k) => { const d = new Date(dayStart(k) * 1000); return `<button type="button" data-day="${k}" aria-pressed="${RL.day === k}">${k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : d.toLocaleDateString([], { weekday: 'long' })}<small>${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}</small></button>`; }).join('');
   $('#rlStation').innerHTML = `<option value="">All stations</option>` + STATIONS.map((S) => `<option value="${S.key}"${S.key === RL.key ? ' selected' : ''}>${S.call} ${esc(S.fLabel)} · ${esc(nameOf(S))}</option>`).join('');
-  const shows = (sel ? [sel] : STATIONS.filter((S) => S.type !== 'music')).flatMap((S) => SCH.between(S, from, to).map((u) => Object.assign(u, { S })))
+  if (onDay != null) { const b = $(`#rlDays button[data-day="${onDay}"]`); if (b) b.focus(); } else if (onPick) $('#rlStation').focus();
+  const shows = (sel ? [sel] : STATIONS.filter((S) => S.type !== 'music')).flatMap((S) => SCH.between(S, from, to).filter((u) => !S.sun || holds(S, u.at) || holds(S, u.end - 1)).map((u) => Object.assign(u, { S }))) // 840's stations: what's on while each has it
     .sort((a, b) => a.at - b.at || STATIONS.indexOf(a.S) - STATIONS.indexOf(b.S));
   const hours = new Map();
   for (const u of shows) { const h = new Date(u.at * 1000).getHours(); if (!hours.has(h)) hours.set(h, []); hours.get(h).push(u); }
@@ -2242,7 +2320,7 @@ if (QS.get('selftest') === '1') runSelftest();
 PARTS_LIVE = true;
 if (Object.keys(PARTS).length > PARTS_AT_START) partsSoon();
 for (const w of WEEKS) for (const src of partsMissing(w, PARTS)) fetchPart(src); // those PART_WAIT went past, still coming
-window.SKY = { R, STATIONS, SCH, A, SLEEP, sleepAt, nightOf, setSleep, sleepGain, get parts() { return Object.keys(PARTS); }, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, annStart, SOFT, SOFT_DIP, dipNow, log: () => DBG.lines.join('\n'), clock: CLOCK, get snapshots() { return SNAPS.map((s) => s.from); }, get later() { return LATER.map((s) => s.from); }, get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; } };
+window.SKY = { R, STATIONS, SCH, A, holds, SLEEP, sleepAt, nightOf, setSleep, sleepGain, get parts() { return Object.keys(PARTS); }, PRESETS, bankLink, posOf, fAt, fadeTo, fadeNow, power, seek, sweepTo, beat, FADE, selftest, LIMITER, LIM, makeupDb, setLimiter, hpCoeffs, ANN, annPrep, annStart, SOFT, SOFT_DIP, dipNow, log: () => DBG.lines.join('\n'), clock: CLOCK, get snapshots() { return SNAPS.map((s) => s.from); }, get later() { return LATER.map((s) => s.from); }, get PLAY() { return PLAY; }, get FILL() { return FILL; }, get TUNED() { return TUNED; }, get TROUBLE() { return TROUBLE; }, OUTAGE, STANDBY };
 })();
 </script>
 </body>

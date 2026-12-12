@@ -46,7 +46,7 @@ that branch, and commits what it made to it.
   writes `catalog/rights.json`.
 - [ ] Its announcer: draft lines as a file like `tools/voices/numbers-draft.json`, auditioned in every voice with
   `tools/voices/audition.py --lines` (the Voice audition workflow) and reviewed on a page from `tools/review/`. Then
-  its block in `tools/voices/scripts.txt`, recorded by the Voice package workflow (`tools/voices/package.py`), and the
+  its block in `tools/voices/scripts.txt`, with its please-stand-by (a `trouble:` line), recorded by the Voice package workflow (`tools/voices/package.py`), and the
   takes Matt approves put on the air with `python3 tools/voices/approve.py <recording> <key> --takes ...`.
 - [ ] Jingles, if it gets them: beds found and auditioned with `tools/jingles/beds.py` (the Jingle beds workflow), the
   pick in `tools/jingles/jingles.json`, and each jingle approved in `audio/jingles/manifest.json`.
