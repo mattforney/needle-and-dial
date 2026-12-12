@@ -8,7 +8,12 @@
     before a replay, then the year nearest 1998; never a night too short or too long, private, flawed or drafted already;
   - the slots: Sunday night on the week's Monday, Saturday night on its Sunday and again from 5 AM, marked a replay;
     Friday night's Coast to Coast AM again on Saturday from 5 AM; RM World Travel's two hours, each from its own item, on
-    Saturday at 7 PM, only a Saturday with both; Friday's first two hours of Limbaugh on Sunday at 7 PM.
+    Saturday at 7 PM, only a Saturday with both; Friday's first two hours of Limbaugh on Sunday at 7 PM;
+  - Art Bell's weekend evenings: on Saturday, a Coast to Coast AM from an earlier year than the one sharing the calendar,
+    of the same date or within three days of it across New Year too, never a weeknight's; on Sunday a Dreamland of the
+    same date, else within three days, else the nearest time of year, else his Midnight in the Desert;
+  - The Tech Guy on both afternoons, matched as a weekday is, no guest host's, again from the top for a short day; and
+    without a survey, none of these.
   python3 tools/test_wemp_weekends.py
 """
 import datetime as dt, os, sys
@@ -95,7 +100,31 @@ rush = lambda d: {'a': (4 * 24 + 15) * H, 'e': (4 * 24 + 18) * H, 'sh': 'limbaug
     {'i': 'r' + d, 'e': f'{d}-hour-{n}.mp3|2200|Friday, part {n} of 3'} for n in (1, 2, 3)]}
 weekdays = {'sh': {'limbaugh': {'n': 'The Rush Limbaugh Show', 'a': 'Rush Limbaugh', 'c': [[0, 360, 'top']]}},
             'weeks': {'2026-12-14': [rush('2009-12-18')], '2026-12-21': [rush('2005-12-23')], '2026-12-28': [rush('2010-01-01')]}}
-cat, rows = W.draft(dec, 3, survey, nights, weekdays)
+bellnight = lambda show, hours, files=1, stream=False: {'id': 'bell', 'show': show, 'files': [f'{show}-{n}.mp3' for n in range(files)],  # noqa: E731
+                                                       'secs': round(hours * H), 'stream': stream}
+artbell = {
+    '1997-12-19': bellnight('Coast to Coast AM', 2.8),     # Sat 19 Dec 2026: the same date the nearest year before 1998
+    '1996-12-19': bellnight('Coast to Coast AM', 2.9),     # ... not this, a year further
+    '1997-12-18': bellnight('Coast to Coast AM', 2.9),     # a weeknight's already: never again
+    '1997-12-26': bellnight('Dreamland', 1.8),             # Sat 26 Dec: not a Coast to Coast AM ...
+    '1996-12-26': bellnight('Coast to Coast AM', 2.9, files=2),  # ... nor a night in two files ...
+    '1995-12-27': bellnight('Coast to Coast AM', 2.5),     # ... so this, a day later
+    '1999-12-26': bellnight('Coast to Coast AM', 2.9),     # ... never a later year's
+    '1998-01-02': bellnight('Coast to Coast AM', 1.2),     # Sat 2 Jan 2027: a fragment ...
+    '1997-12-31': bellnight('Coast to Coast AM', 2.7),     # ... so 31 Dec 1997, two days earlier across New Year
+    '1998-12-20': bellnight('Dreamland', 1.85),            # Sun 20 Dec: Dreamland of the same date in 1998
+    '1998-12-27': bellnight('Dreamland', 1.0),             # Sun 27 Dec: too short ...
+    '1997-12-28': bellnight('Dreamland', 1.9),             # ... so a Sunday a day later, 1997
+    '1995-02-05': bellnight('Dreamland', 1.6),             # Sun 3 Jan 2027: none near, so the nearest time of year
+}
+tg = lambda hours, files=3, guest=False: {'id': 'tg', 'files': [[f'tg{n}.mp3', hours * H / files, '', False] for n in range(files)], 'guest': guest, 'repeat': False}  # noqa: E731
+laporte = {
+    '2009-12-19': tg(1.5),                 # Sat 19 Dec 2026: the same date in 2009, sharing the calendar
+    '2009-12-20': tg(1.8, guest=True),     # Sun 20 Dec: a guest host's, so ...
+    '2005-12-18': tg(1.6),                 # ... the same weekday two days earlier
+    '2004-12-26': tg(1.0),                 # too short a day
+}
+cat, rows, said = W.draft(dec, 3, survey, nights, weekdays, artbell, laporte)
 wade = {r['night']: r['date'] for r in rows if r['slot'] == 'wade'}
 # Sun 27 Dec has no night within three days (too short, private, flawed, or drafted), so the nearest time of year: 2 Jan
 # 2018's; Sat 2 Jan 2027 then takes 3 Jan 2021's, a day later
@@ -117,7 +146,7 @@ check(rep and [x['e'].split('|')[0] for x in rep['p']] == [x['e'].split('|')[0] 
 br = at.get(((5 * 24 + 5) * H, 'c2c'))
 check(br and br['dt'] == '1997-12-18' and br['p'][0]['e'] == '1997-12-18.mp3|9000|A Night (replay)' and br['p'][1]['e'] == '1997-12-18.mp3|9000|A Night (again, from the top)|0|1800',
       f'Saturday 5 AM: Friday night\'s Bell again, its again-from-the-top kept: {br and br["p"]}')
-check(not any(s['sh'] == 'c2c' for s in cat['weeks']['2026-12-28']) and any(r['slot'] == 'bell replay' and r['week'] == '2026-12-28' and not r['date'] for r in rows),
+check(not any(s['a'] == (5 * 24 + 5) * H for s in cat['weeks']['2026-12-28']) and any(r['slot'] == 'bell replay' and r['week'] == '2026-12-28' and not r['date'] for r in rows),
       'no Friday night, no replay')
 mx = at.get(((5 * 24 + 19) * H, 'maxa'))
 check(mx and mx['dt'] == '2024-12-21' and [x['i'] for x in mx['p']] == ['maxa21a', 'maxa21b'] and mx['p'][1]['e'].endswith('Saturday 21 December 2024, part 2 of 2'),
@@ -135,5 +164,25 @@ check(cat['sh']['limbaugh'] == weekdays['sh']['limbaugh'] and cat['sh']['mitd'][
 short = next(s for s in cat['weeks']['2026-12-28'] if s['sh'] == 'mitd' and s['a'] == H)
 room = 4 * W.WD.holds(W.TOP)
 check(int(short['p'][1]['e'].split('|')[4]) == round(min(3.23 * H, room - 3.23 * H + W.WD.SPARE)), f"a short night plays again from the top: {short['p'][1]['e']}")
+bell = {(r['slot'], r['day']): r['date'] for r in rows if r['slot'].startswith('bell ') and 'day' in r}
+check(bell == {('bell saturday', '2026-12-19'): '1997-12-19', ('bell sunday', '2026-12-20'): '1998-12-20', ('bell saturday', '2026-12-26'): '1995-12-27',
+               ('bell sunday', '2026-12-27'): '1997-12-28', ('bell saturday', '2027-01-02'): '1997-12-31', ('bell sunday', '2027-01-03'): '1995-02-05'},
+      f"Art Bell's weekend evenings: {bell}")
+sa = at.get(((5 * 24 + 21) * H, 'c2c'))
+check(sa and sa['e'] == (6 * 24 + 1) * H and sa['p'][1]['e'].endswith(f'|0|{min(round(2.8 * H), 4 * 2620 - round(2.8 * H) + W.WN.SPARE)}'),
+      f'Saturday 9 PM to 1 AM: an earlier year\'s Coast to Coast AM, again from the top for what\'s left: {sa}')
+dr = at.get(((6 * 24 + 22) * H, 'dreamland'))
+check(dr and dr['e'] == 7 * 24 * H and cat['sh']['dreamland']['n'] == 'Dreamland' and cat['sh']['dreamland']['c'] == W.TOP, f'Sunday 10 PM to midnight: Dreamland, ending as the week does: {dr}')
+check(W.pick_dreamland(dt.date(2026, 12, 20), {'2015-12-21': {'id': 'm', 'show': 'Midnight in the Desert', 'files': ['m.mp3'], 'secs': 9000}}, set())[1] == 'Midnight in the Desert',
+      'no Dreamland left: his Midnight in the Desert')
+lap = {r['day']: r['date'] for r in rows if r['slot'] == 'laporte'}
+check(lap.get('2026-12-19') == '2009-12-19' and lap.get('2026-12-20') == '2005-12-18' and not any(v == '2004-12-26' for v in lap.values()),
+      f'The Tech Guy: {lap}')
+tgs = at.get(((5 * 24 + 16) * H, 'laporte'))
+check(tgs and tgs['e'] == (5 * 24 + 19) * H and [x['e'].split('|')[2] for x in tgs['p']][:3] == [f'Saturday 19 December 2009, part {n} of 3' for n in (1, 2, 3)]
+      and any('again' in x['e'] for x in tgs['p']), f'Saturday 4 to 7 PM: The Tech Guy, its day in order, again from the top: {tgs and [x["e"] for x in tgs["p"]]}')
+check(cat['sh']['laporte']['n'] == 'The Tech Guy' and W.WD.holds(cat['sh']['laporte']['c']) == 2100, f"The Tech Guy's clock: {cat['sh']['laporte']}")
+cat2, rows2, said2 = W.draft(dec, 1, survey, nights, weekdays)
+check('laporte' not in cat2['sh'] and 'no survey' in said2['laporte'] and 'bell' in said2 and not any(r['slot'] in ('bell saturday', 'bell sunday') for r in rows2), f'no surveys, no slots: {said2}')
 print(f'{len(fails)} FAILURES' if fails else "WEMP's weekend draft: all held")
 sys.exit(1 if fails else 0)
