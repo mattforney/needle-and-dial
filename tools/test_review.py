@@ -9,6 +9,7 @@ or presets.json shows here before anyone needs the page.
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BUILD = ROOT / 'tools' / 'review' / 'build.py'
 PRESETS = json.loads((ROOT / 'tools' / 'review' / 'presets.json').read_text(encoding='utf-8'))
 fails = []
+
+
+NODE = shutil.which('node')  # to read each page's scripts; CI has it
 
 
 def check(cond, what):
@@ -36,6 +40,15 @@ def whole(out, what, data_pattern):
     check(page, f'{what}: no page')
     left = set(re.findall(r'__[A-Z_]+__', page)) | ({'/*MANIFEST*/null'} if '/*MANIFEST*/null' in page else set()) | ({'/*TAKES*/null'} if '/*TAKES*/null' in page else set())
     check(not left, f'{what}: placeholders left: {sorted(left)}')
+    # each of its scripts reads as JavaScript: the wording put into them can't break one ("840's" did, 11 Dec 2026)
+    for i, js in enumerate(re.findall(r'<script(?![^>]*\b(?:src=|type="application/json"))[^>]*>(.*?)</script>', page, re.S)):
+        if NODE:
+            f = out / f'.script-{i}.mjs'
+            f.write_text(js, encoding='utf-8')
+            r = subprocess.run([NODE, '--check', str(f)], capture_output=True, text=True)
+            why = next((ln for ln in (r.stderr or '').splitlines() if 'Error' in ln), (r.stderr or '').strip()[:200])
+            check(r.returncode == 0, f'{what}: script {i + 1} does not read: {why}')
+            f.unlink()
     m = re.search(data_pattern, page, re.S)
     check(m and '<' not in m.group(1), f'{what}: a raw < in its data (audit S5)')
     try:
