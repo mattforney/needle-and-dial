@@ -376,8 +376,10 @@ for (const k of BOUNDS) for (const S of STATIONS) {
   if (!list.length && !BUILDING[S.key]) bad(S.key + ' between: nothing listed'); // a station still being built may have nothing in a stretch
   if (list.some((u, i) => u.at < from || u.at >= to || !(u.end > u.at) || (i && u.at < list[i - 1].end - 1e-6))) bad(`${S.key} between, at week ${k}: out of order, out of range, or overlapping`);
   if (list.map((u) => u.at).join() !== want.join()) bad(`${S.key} between, at week ${k}: lists ${list.length} starts, where its two weeks have ${want.length}`);
-  const up = SCH.upcoming(S, from, 3).filter((u) => u.at < to);
-  if (up.some((u, i) => !list[i] || Math.abs(u.at - list[i].at) > 1e-6)) bad(S.key + ' between: disagrees with upcoming');
+  // upcoming() lists what starts after its moment, between() what starts in [from, to): a program starting at from
+  // exactly (WEMP's Sunday Dreamland does, in the week the clocks go back) is between's and not upcoming's
+  const up = SCH.upcoming(S, from, 3).filter((u) => u.at < to), after = list.filter((u) => u.at > from);
+  if (up.some((u, i) => !after[i] || Math.abs(u.at - after[i].at) > 1e-6)) bad(S.key + ' between: disagrees with upcoming');
 }
 // week boundary continuity
 for (const k of BOUNDS) for (const S of STATIONS) { const b = weekStart(k); const c1 = SCH.at(S, b - 0.5), c2 = SCH.at(S, b + 0.5), z = c1.segs[c1.segs.length - 1]; if (c1.week !== k - 1 || c2.week !== k || c2.seg.s !== 0 || c1.base + z.s + z.d !== b) bad(`${S.key} week boundary into week ${k}`); }
