@@ -104,5 +104,16 @@ check(mon['p'][0]['e'] == 'hour1.mp3|2220|Monday 14 December 2009, part 1 of 3|0
 check(not any('due' in x for x in tue['p']) and [x['e'] for x in tue['p']][:1] == ['hour1.mp3|2220|Tuesday 15 December 2009, part 1 of 3'], "Tuesday's not measured: on the clock")
 check([r.get('own', 0) for r in rows3 if r['date']] == [15, 0], f"the rows: {[r.get('own') for r in rows3]}")
 check('On its own points' in W.markdown(cat3, rows3, _said3, dt.date(2026, 12, 14), 1), 'the summary says so')
+# A best-of with its ads cut (research/wemp/cuts.json): the stretches around them air, and again from the top the same
+check(all(c0 < c1 for f in W.CUTS.values() for cs in f.values() for c0, c1 in cs), 'the cuts run forward')
+W.CUTS['bestof'] = {'hour1.mp3': [[100.0, 400.0], [1000.0, 1300.0]]}
+cat5, rows5, _s5 = W.draft(dt.date(2026, 12, 14), 1, {'hendrie': {'1998-12-14': day(2.0, files=1, item='bestof')}})
+p5 = next(s for s in cat5['weeks']['2026-12-14'] if s['dt'] == '1998-12-14')['p']
+lines = [x['e'].split('|') for x in p5]
+check([(x[3], x[4]) for x in lines] == [('0', '100'), ('400', '1000'), ('1300', '7200'), ('0', '100'), ('400', '1000'), ('1300', '2100')]
+      and [x[2].endswith('(again, from the top)') for x in lines] == [False] * 3 + [True] * 3, f'the ads cut, and from the top again around them: {lines}')
+r5 = next(r for r in rows5 if r['date'] == '1998-12-14')
+check(r5['cut_min'] == 10 and r5['hours'] == round(6600 / 3600, 2), f"the row counts what airs: {r5}")
+del W.CUTS['bestof']
 print(f'{len(fails)} FAILURES' if fails else "WEMP's weekday draft: all held")
 sys.exit(1 if fails else 0)

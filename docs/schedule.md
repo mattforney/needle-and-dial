@@ -314,7 +314,9 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   first, then 2009's and 2015's for 2026); else the same weekday within three days of the date, an original before a
   repeat, the year nearest 1998 first; else the same weekday at the nearest time of year the show has (Gordon Deal's
   playable mornings are June and July 2022's). A day counts with at least the show's least of it and no more than its
-  slot's hours and a quarter, no guest host named, and once. A show measured for its own points plays on them, each hour
+  slot's hours and a quarter, no guest host named, and once. A day's recordings air whole but for the stretches
+  `research/wemp/cuts.json` takes out (Matt's call of 12 Dec 2026: Tom Leykis's Christmas best-of of 26 Dec 2003 keeps
+  the show and loses its ads, nine breaks and 32 minutes as measured). A show measured for its own points plays on them, each hour
   of its day an hour of the slot: Limbaugh's every beta day (from `research/library/stings_limbaugh.json.gz`). Until a
   show's own clock is in hand, its clock is WEMP's
   breaks (the top, the bottom with the half hour's news, and 2:10 before the hour, as Coast to Coast AM's) and two
