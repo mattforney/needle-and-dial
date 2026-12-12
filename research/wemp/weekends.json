@@ -42,6 +42,48 @@
     ]
    ]
   },
+  "c2c": {
+   "n": "Coast to Coast AM",
+   "a": "Art Bell",
+   "c": [
+    [
+     0,
+     360,
+     "top"
+    ],
+    [
+     480,
+     120,
+     "float"
+    ],
+    [
+     1790,
+     250,
+     "hard"
+    ],
+    [
+     2280,
+     120,
+     "float"
+    ],
+    [
+     3470,
+     130,
+     "hard"
+    ]
+   ]
+  },
+  "dreamland": {
+   "n": "Dreamland",
+   "a": "Art Bell",
+   "c": [
+    [
+     0,
+     360,
+     "top"
+    ]
+   ]
+  },
   "mitd": {
    "n": "Midnight in the Desert",
    "a": "Heather Wade",
@@ -132,6 +174,18 @@
     ]
    },
    {
+    "a": 507600,
+    "e": 522000,
+    "sh": "c2c",
+    "dt": "1995-12-20",
+    "p": [
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1995-12-20 - Coast to Coast AM with Art Bell - Emanuel McLittle - Destiny Magazine Publisher.mp3|10505|Emanuel McLittle - Destiny Magazine Publisher"
+     }
+    ]
+   },
+   {
     "a": 522000,
     "e": 536400,
     "sh": "nye",
@@ -168,6 +222,18 @@
      {
       "i": "rush-limbaugh-radio-show-2009-12-18",
       "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3 (replay)"
+     }
+    ]
+   },
+   {
+    "a": 597600,
+    "e": 604800,
+    "sh": "dreamland",
+    "dt": "1997-12-21",
+    "p": [
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1997-12-21 - Dreamland with Art Bell - Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997.mp3|6564|Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997"
      }
     ]
    }
@@ -218,6 +284,22 @@
     ]
    },
    {
+    "a": 507600,
+    "e": 522000,
+    "sh": "c2c",
+    "dt": "1996-12-26",
+    "p": [
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1996-12-26 - Coast to Coast AM with Art Bell - HAARP - Nick Begich.mp3|10079|HAARP - Nick Begich"
+     },
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1996-12-26 - Coast to Coast AM with Art Bell - HAARP - Nick Begich.mp3|10079|HAARP - Nick Begich (again, from the top)|0|1301"
+     }
+    ]
+   },
+   {
     "a": 522000,
     "e": 536400,
     "sh": "nye",
@@ -254,6 +336,22 @@
      {
       "i": "rush-limbaugh-radio-show-2005-12-23",
       "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3 (replay)"
+     }
+    ]
+   },
+   {
+    "a": 597600,
+    "e": 604800,
+    "sh": "dreamland",
+    "dt": "1996-12-29",
+    "p": [
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1996-12-29 - Dreamland with Art Bell - John Hogue - Nostradamus.mp3|5469|John Hogue - Nostradamus"
+     },
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1996-12-29 - Dreamland with Art Bell - John Hogue - Nostradamus.mp3|5469|John Hogue - Nostradamus (again, from the top)|0|1911"
      }
     ]
    }
@@ -304,6 +402,18 @@
     ]
    },
    {
+    "a": 507600,
+    "e": 522000,
+    "sh": "c2c",
+    "dt": "1998-01-05",
+    "p": [
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1998-01-05 - Coast to Coast AM with Art Bell - BIG UFO Disclosure Show.mp3|12013|BIG UFO Disclosure Show"
+     }
+    ]
+   },
+   {
     "a": 522000,
     "e": 536400,
     "sh": "mitd",
@@ -348,6 +458,18 @@
      {
       "i": "rush-limbaugh-radio-show-2010-01-01",
       "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3 (replay)"
+     }
+    ]
+   },
+   {
+    "a": 597600,
+    "e": 604800,
+    "sh": "dreamland",
+    "dt": "1996-01-07",
+    "p": [
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1996-01-07 - Dreamland with Art Bell - Robert Morningsky - Terra Papers.mp3|6725|Robert Morningsky - Terra Papers"
      }
     ]
    }

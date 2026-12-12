@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""WEMP's weekends, a draft: Heather Wade on Saturday and Sunday nights, the morning replays, Rudy Maxa on Saturday
-evening and Rush Limbaugh on Sunday evening.
+"""WEMP's weekends, a draft: Leo Laporte in the afternoons, RM World Travel and Rush Limbaugh in the evenings, Art Bell's
+weekend shows, Heather Wade overnight, and the morning replays.
 
-Matt's calls of 11 Dec 2026. WEMP's weekends, in Eastern time:
+Matt's calls of 10 and 11 Dec 2026. WEMP's weekends, in Eastern time:
   Saturday 1 to 5 AM   Art Bell's Coast to Coast AM, Friday night's (tools/wemp_draft.py)
   Saturday 5 to 9 AM   the same night of Coast to Coast AM again, from the top: a replay
+  Saturday 4 to 7 PM   The Tech Guy with Leo Laporte, a Saturday of its own
   Saturday 7 to 9 PM   RM World Travel with Robert & Mary Carey and Rudy Maxa, a Saturday of its own
+  Saturday 9 PM to 1 AM  Art Bell, a Coast to Coast AM from an earlier year
   Sunday 1 to 5 AM     Heather Wade, Saturday night's
   Sunday 5 to 9 AM     the same night of Heather Wade again: a replay
+  Sunday 4 to 7 PM     The Tech Guy, a Sunday of its own
   Sunday 7 to 9 PM     The Rush Limbaugh Show, two hours (the Archive has him an hour a file, so two hours make a slot;
                        many of his affiliates aired a best-of on weekends)
+  Sunday 10 PM to midnight  Art Bell's Dreamland, a Sunday's (its own two hours), or his Midnight in the Desert
   Monday 1 to 5 AM     Heather Wade, Sunday night's
 The weekend's other hours are fill for now: WEMP is heard in them only before KOTW's sign-on and after its sign-off.
+Dreamland ends at midnight, not 1 AM, so its slot stays in its week (the week turns at midnight on Sunday).
 
 Sunday's Limbaugh is Friday's first two hours again. WEMP has him from 3 to 6 PM on weekdays, but 840 is KOTW's until
 its sign-off (5:38 to 9:51 PM Eastern through the year), so WEMP's listeners hear at most the last twenty minutes of his
@@ -28,19 +33,32 @@ An episode counts if it's at least FULL long and no more than the slot's hours a
 title (incomplete, truncated, minutes of audio missing, the show or an interview ended early), and it isn't drafted
 already. Her early 2018 nights are Midnight in the Desert's; from that summer her show is The Kingdom of Nye.
 
+Art Bell's weekend shows come from the fourth pass's every night of his (DATA/artbell.json.gz), as his weeknights do,
+and never a night the weeknights' draft has: Saturday evening's is the Coast to Coast AM of its date in the nearest year
+before the one sharing its calendar, else within three days of it in those years (the nearest year, then the nearest
+date); Sunday's is the Dreamland of its date in the year sharing the calendar, else a Sunday's within three days in any
+year (the year nearest 1998 first), else the nearest time of year it has, else his Midnight in the Desert of the nearest
+date. A night counts as one recording, of two hours or more for Coast to Coast AM and an hour and a quarter for
+Dreamland.
+
+The Tech Guy's days come from the seventh pass (DATA/laporte.json.gz): a weekend day is matched as a weekday is, and
+counts with at least FULL of it the Archive gives anyone and no more than its slot's hours and a quarter.
+
 Rudy Maxa's Saturdays come from the same pass: RM World Travel's two hours, a file each (45:36) in an item each, from
 May 2024 to March 2025 that the Archive gives anyone. A Saturday is matched as a weekday is (tools/wemp_weekdays.py), and
 counts if both its hours are there.
 
 The clocks, until each show's own is measured from its recordings: Heather Wade's recordings run about as long as her
-show did, her own breaks in them, so WEMP adds only its top of the hour (6:00, the legal ID and the news); RM World
-Travel's is WEMP's breaks around its hour's file, as the weekdays' are around theirs; Limbaugh keeps his weekday clock.
+show did, her own breaks in them, so WEMP adds only its top of the hour (6:00, the legal ID and the news), and so do
+Dreamland's (a two-hour show in about 1.85 hours of recording); RM World Travel's and The Tech Guy's are WEMP's breaks
+around what an hour of each holds, as the weekdays' are; Coast to Coast AM and Limbaugh keep theirs.
 A replay is the same pieces again, each marked "(replay)" in its title, from the top of its slot; the pieces that
 play the show again from the top keep their own title.
 
   python3 tools/wemp_weekends.py 2026-12-14 --weeks 3 --data DIR [--drafts research/wemp] [--out DIR]
 
-reads the weeknights' and weekdays' drafts (DRAFTS/weeknights.json, DRAFTS/weekdays.json) for Friday's Bell and
+reads DIR's weekends.json.gz, artbell.json.gz and laporte.json.gz (a show without its survey is left out, and said so),
+the weeknights' and weekdays' drafts (DRAFTS/weeknights.json, DRAFTS/weekdays.json) for Friday's Bell and
 Limbaugh, and writes OUT/weekends.json (the shows and each week's weekend slots, as catalog/wemp.json has them) and
 OUT/weekends.md (the weekends, for reading). Nothing here goes on the air: WEMP's catalog needs its fill, its recordings'
 levels and the word screens first.
@@ -50,12 +68,19 @@ import argparse, datetime as dt, gzip, json, os, re, statistics, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts them)
+import wemp_draft as WN  # noqa: E402  (Bell's weeknights: his nights' titles, clock and calendar twins)
 import wemp_weekdays as WD  # noqa: E402  (the weekdays' matching rules and clocks)
 
 SAT, SUN = 5, 6  # days after Monday
 NIGHT = (1, 5)  # Heather Wade's nights and the replays' first block: 1 to 5 AM Eastern
 REPLAY = (5, 9)  # the replays: 5 to 9 AM Eastern
 EVENING = (19, 21)  # Rudy Maxa on Saturday, Limbaugh on Sunday: 7 to 9 PM Eastern
+AFTERNOON = (16, 19)  # The Tech Guy: 4 to 7 PM Eastern
+BELL_SAT = (21, 25)  # Art Bell, an earlier year's: Saturday 9 PM to 1 AM Eastern
+BELL_SUN = (22, 24)  # Dreamland: Sunday 10 PM to midnight Eastern
+DREAM_FULL = int(1.25 * 3600)  # the least of a Dreamland that counts
+LAPORTE_FULL = 90 * 60  # the least of a day of The Tech Guy that counts
+LAPORTE = ('laporte', 'The Tech Guy', 'Leo Laporte')
 WADE_FULL = int(2.5 * 3600)  # the least of a night that counts
 MAXA_FULL = 80 * 60  # both of RM World Travel's hours
 TOP = [[0, 360, 'top']]  # WEMP's top of the hour, all it adds to a show whose recordings carry their own breaks
@@ -185,6 +210,78 @@ def pick_night(night, best, used, most):
     return k, f'{dt.date.fromisoformat(k):%d %b %Y}: the nearest time of year she has, {gap} days off'
 
 
+def near_off(d, night):
+    """How many days d falls from night's date in d's own season: across New Year too (30 December is three days before
+    2 January)."""
+    offs = []
+    for y in (d.year - 1, d.year, d.year + 1):
+        try:
+            offs.append((d - dt.date(y, night.month, night.day)).days)
+        except ValueError:  # 29 February in a year without one
+            continue
+    return min(offs, key=abs) if offs else 999
+
+
+def bell_counts(b, key, used, show, full):
+    """Whether one of Art Bell's nights counts: one recording of the show, at least full long, not stream-only, not
+    drafted already."""
+    return bool(b) and key not in used and b.get('show') == show and len(b['files']) == 1 and b['secs'] >= full and not b.get('stream')
+
+
+def pick_earlier(night, best, used):
+    """Saturday evening's Art Bell for the night of date night: (the date of a Coast to Coast AM from a year before the
+    one sharing night's calendar, how it matched), or None."""
+    y = WN.twin(night.year)
+    ok = lambda k: int(k[:4]) < y and bell_counts(best.get(k), k, used, 'Coast to Coast AM', WN.FULL)  # noqa: E731
+    for yy in range(y - 1, 1979, -1):
+        k = f'{yy}-{night:%m-%d}'
+        if ok(k):
+            return k, f'same date, {yy}'
+    near = [(y - int(k[:4]), abs(off), k, off) for k in best if ok(k) and abs(off := near_off(dt.date.fromisoformat(k), night)) <= 3]
+    if not near:
+        return None
+    _, _, k, off = min(near)
+    return k, f'{k[:4]}, {abs(off)} day{"s" if abs(off) > 1 else ""} {"later" if off > 0 else "earlier"}'
+
+
+def pick_dreamland(night, best, used):
+    """Sunday's Art Bell for the Sunday of date night: (a date, its show, how it matched): a Dreamland, else his
+    Midnight in the Desert; or None."""
+    y = WN.twin(night.year)
+    dl = lambda k: dt.date.fromisoformat(k).weekday() == 6 and bell_counts(best.get(k), k, used, 'Dreamland', DREAM_FULL)  # noqa: E731
+    k = f'{y}-{night:%m-%d}'
+    if k in best and dl(k):
+        return k, 'Dreamland', f'same date, {y}'
+    near = [(abs(int(k[:4]) - WD.ERA), -int(k[:4]), abs(off), k, off) for k in best if dl(k) and abs(off := near_off(dt.date.fromisoformat(k), night)) <= 3]
+    if near:
+        _, _, _, k, off = min(near)
+        return k, 'Dreamland', f'Sunday {dt.date.fromisoformat(k):%d %b %Y}' + (f', {abs(off)} day{"s" if abs(off) > 1 else ""} {"later" if off > 0 else "earlier"}' if off else '')
+    far = [(abs(near_off(dt.date.fromisoformat(k), night)), abs(int(k[:4]) - WD.ERA), k) for k in best if dl(k)]
+    if far:
+        gap, _, k = min(far)
+        return k, 'Dreamland', f'Sunday {dt.date.fromisoformat(k):%d %b %Y}: the nearest time of year it has, {gap} days off'
+    mitd = [(abs(near_off(dt.date.fromisoformat(k), night)), k) for k in best if bell_counts(best.get(k), k, used, 'Midnight in the Desert', WN.FULL)]
+    if mitd:
+        gap, k = min(mitd)
+        return k, 'Midnight in the Desert', f'{dt.date.fromisoformat(k):%a %d %b %Y}, {gap} days off: no Dreamland left'
+    return None
+
+
+def day_pieces(b, aired, room):
+    """A day's files the Archive gives anyone, in order, titled by the day and part, then again from the top as much
+    as room needs past them: the weekdays' pieces (tools/wemp_weekdays.py)."""
+    fs, secs = WD.playable(b)
+    p = [{'i': b['id'], 'e': f'{f[0]}|{round(f[1])}|{WD.title(aired, i, len(fs))}'} for i, f in enumerate(fs)]
+    need = round(min(secs, room - secs + WD.SPARE)) if secs < room else 0
+    for i, f in enumerate(fs):
+        if need <= 0:
+            break
+        take = min(round(f[1]), need)
+        p.append({'i': b['id'], 'e': f'{f[0]}|{round(f[1])}|{WD.title(aired, i, len(fs))} (again, from the top)' + (f'|0|{take}' if take < round(f[1]) else '')})
+        need -= take
+    return p, secs
+
+
 def again_pieces(i, f, secs, title, need):
     """The pieces that play a show's recording again from the top, up to need seconds: [(item, "file|secs|title|0|to")]."""
     take = min(round(secs), need)
@@ -202,11 +299,27 @@ def replayed(p):
     return out
 
 
-def draft(monday, weeks, survey, nights, weekdays):
-    """The weekend slots of the weeks from monday: the catalog's shows and each week's slots, and a row a slot."""
+def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None):
+    """The weekend slots of the weeks from monday: the catalog's shows and each week's slots, a row a slot, and what's
+    left out for want of a survey. artbell: the fourth pass's best night of each date; laporte: the seventh pass's best
+    day of each date of The Tech Guy."""
     wade, maxa = wade_days(survey), maxa_days(survey)
-    sh, out, rows, used, used_maxa = {}, {}, [], set(), set()
-    room = (NIGHT[1] - NIGHT[0]) * WD.holds(TOP)
+    sh, out, rows, used, used_maxa, used_lap, said = {}, {}, [], set(), set(), set(), {}
+    used_bell = {s['dt'] for wk in (nights.get('weeks') or {}).values() for s in wk}  # none of the weeknights' again
+    if artbell is None:
+        said['bell'] = "no survey of Art Bell's nights"
+    lclock = None
+    if laporte is None:
+        said['laporte'] = 'no survey of The Tech Guy yet'
+    else:
+        ph = WD.per_hour(laporte, *AFTERNOON, LAPORTE_FULL)
+        if ph:
+            lclock = WD.clock(ph)
+            sh[LAPORTE[0]] = {'n': LAPORTE[1], 'a': LAPORTE[2], 'c': lclock}
+            said['laporte'] = f'{ph / 60:.1f} min an hour in its recordings'
+        else:
+            said['laporte'] = 'no day of The Tech Guy counts' 
+    wroom = (NIGHT[1] - NIGHT[0]) * WD.holds(TOP)  # what a night of Heather Wade's holds
     mhours = [f[1] for b in maxa.values() if b['whole'] and not any(f[3] for f in b['files']) for f in b['files']]
     mclock = WD.clock(round(statistics.median(mhours))) if mhours else None
     if mclock:
@@ -226,7 +339,7 @@ def draft(monday, weeks, survey, nights, weekdays):
             used.add(d)
             b = wade[d]
             f, secs, t = b['files'][0][0], b['files'][0][1], b['files'][0][2]
-            p = [{'i': b['id'], 'e': f'{f}|{round(secs)}|{t}'}] + again_pieces(b['id'], f, secs, t, round(min(secs, room - secs + WD.SPARE)) if secs < room else 0)
+            p = [{'i': b['id'], 'e': f'{f}|{round(secs)}|{t}'}] + again_pieces(b['id'], f, secs, t, round(min(secs, wroom - secs + WD.SPARE)) if secs < wroom else 0)
             sh.setdefault(b['sh'], {'n': WADE_SHOWS[b['sh']], 'a': 'Heather Wade', 'c': TOP})
             slots.append({'a': a, 'e': e, 'sh': b['sh'], 'dt': d, 'p': p})
             rows.append({'slot': 'wade', 'week': wk, 'night': night.isoformat(), 'date': d, 'how': how, 'title': t, 'show': WADE_SHOWS[b['sh']],
@@ -264,24 +377,89 @@ def draft(monday, weeks, survey, nights, weekdays):
             rows.append({'slot': 'limbaugh', 'week': wk, 'date': fri['dt'], 'hours': round(sum(int(x['e'].split('|')[1]) for x in fri['p'][:2]) / 3600, 2)})
         else:
             rows.append({'slot': 'limbaugh', 'week': wk, 'date': None})
+        # Saturday and Sunday 4 to 7 PM: The Tech Guy
+        for days in (SAT, SUN):
+            day = mon + dt.timedelta(days=days)
+            got = WD.pick(day, laporte, LAPORTE_FULL, WD.most_of(*AFTERNOON), used_lap) if lclock else None
+            if not got:
+                rows.append({'slot': 'laporte', 'week': wk, 'day': day.isoformat(), 'date': None})
+                continue
+            d, how = got
+            used_lap.add(d)
+            a, e = span(mon, days, *AFTERNOON)
+            p, secs = day_pieces(laporte[d], dt.date.fromisoformat(d), (AFTERNOON[1] - AFTERNOON[0]) * WD.holds(lclock))
+            slots.append({'a': a, 'e': e, 'sh': LAPORTE[0], 'dt': d, 'p': p})
+            rows.append({'slot': 'laporte', 'week': wk, 'day': day.isoformat(), 'date': d, 'how': how, 'hours': round(secs / 3600, 2),
+                         'again_min': round(sum(int(x['e'].split('|')[4]) if x['e'].count('|') == 4 else int(x['e'].split('|')[1]) for x in p if 'again' in x['e']) / 60)})
+        if artbell is not None:
+            # Saturday 9 PM to 1 AM: Art Bell, a Coast to Coast AM from an earlier year
+            sat = mon + dt.timedelta(days=SAT)
+            got = pick_earlier(sat, artbell, used_bell)
+            if got:
+                d, how = got
+                used_bell.add(d)
+                b = artbell[d]
+                f, secs, t = b['files'][0], b['secs'], WN.topic(b['files'][0])
+                sroom = (BELL_SAT[1] - BELL_SAT[0]) * WN.PER_HOUR
+                p = [{'i': b['id'], 'e': f'{f}|{secs}|{t}'}] + ([{'i': b['id'], 'e': f'{f}|{secs}|{t} (again, from the top)|0|{min(secs, sroom - secs + WN.SPARE)}'}] if secs < sroom else [])
+                a, e = span(mon, SAT, *BELL_SAT)
+                slots.append({'a': a, 'e': e, 'sh': 'c2c', 'dt': d, 'p': p})
+                sh.setdefault('c2c', {'n': 'Coast to Coast AM', 'a': 'Art Bell', 'c': WN.C2C_CLOCK})
+                rows.append({'slot': 'bell saturday', 'week': wk, 'day': sat.isoformat(), 'date': d, 'how': how, 'title': t, 'hours': round(secs / 3600, 2)})
+            else:
+                rows.append({'slot': 'bell saturday', 'week': wk, 'day': sat.isoformat(), 'date': None})
+            # Sunday 10 PM to midnight: Dreamland, or Midnight in the Desert
+            sun = mon + dt.timedelta(days=SUN)
+            got = pick_dreamland(sun, artbell, used_bell)
+            if got:
+                d, show, how = got
+                used_bell.add(d)
+                b = artbell[d]
+                f, secs, t = b['files'][0], b['secs'], WN.topic(b['files'][0])
+                key = 'dreamland' if show == 'Dreamland' else 'mitdbell'
+                sh.setdefault(key, {'n': show, 'a': 'Art Bell', 'c': TOP})
+                droom = (BELL_SUN[1] - BELL_SUN[0]) * WD.holds(TOP)
+                p = [{'i': b['id'], 'e': f'{f}|{secs}|{t}'}] + ([{'i': b['id'], 'e': f'{f}|{secs}|{t} (again, from the top)|0|{min(secs, droom - secs + WD.SPARE)}'}] if secs < droom else [])
+                a, e = span(mon, SUN, *BELL_SUN)
+                slots.append({'a': a, 'e': e, 'sh': key, 'dt': d, 'p': p})
+                rows.append({'slot': 'bell sunday', 'week': wk, 'day': sun.isoformat(), 'date': d, 'how': how, 'title': t, 'show': show, 'hours': round(secs / 3600, 2)})
+            else:
+                rows.append({'slot': 'bell sunday', 'week': wk, 'day': sun.isoformat(), 'date': None})
         if slots:
             out[wk] = sorted(slots, key=lambda s: s['a'])
     if any(r['slot'] == 'limbaugh' and r['date'] for r in rows):
         sh['limbaugh'] = weekdays['sh']['limbaugh']
-    return {'sh': sh, 'weeks': out}, rows
+    return {'sh': sh, 'weeks': out}, rows, said
 
 
-def markdown(cat, rows, monday, weeks):
+def markdown(cat, rows, said, monday, weeks):
     hm = lambda s: f'{s // 60}:{s % 60:02d}'  # noqa: E731
+    day = lambda d: f'{dt.date.fromisoformat(d):%a %d %b %Y}'  # noqa: E731
     L = [f"# WEMP's weekends: a draft from {monday.isoformat()}, {weeks} week{'s' if weeks > 1 else ''}", '',
-         "Made by `tools/wemp_weekends.py`. Heather Wade has Saturday and Sunday nights, 1 to 5 AM Eastern, each the episode of the "
-         "nearest date (her shows aired on weeknights), and Saturday night's plays again on Sunday from 5 to 9 AM; Friday night's "
-         "Coast to Coast AM plays again on Saturday from 5 to 9 AM; RM World Travel has Saturday 7 to 9 PM, the Saturday matched as "
-         "a weekday is; and Rush Limbaugh has Sunday 7 to 9 PM, Friday's first two hours again.", '']
-    for key in ('mitd', 'nye', MAXA[0], 'limbaugh'):
+         "Made by `tools/wemp_weekends.py`. The Tech Guy has the afternoons, 4 to 7 PM Eastern, each day matched as a weekday is; "
+         "RM World Travel has Saturday 7 to 9 PM and Rush Limbaugh Sunday 7 to 9 PM, Friday's first two hours again; Art Bell has "
+         "Saturday 9 PM to 1 AM, a Coast to Coast AM from an earlier year, and Sunday 10 PM to midnight, a Dreamland; Heather "
+         "Wade has Saturday and Sunday nights, 1 to 5 AM, each the episode of the nearest date (her shows aired on weeknights); "
+         "and Friday night's Coast to Coast AM and Saturday night's Heather Wade play again from 5 to 9 AM.", '']
+    L += [f'- {k}: {v}.' for k, v in sorted(said.items())]
+    for key in ('laporte', 'maxa', 'limbaugh', 'c2c', 'dreamland', 'mitdbell', 'mitd', 'nye'):
         if key in cat['sh']:
             c = cat['sh'][key]['c']
-            L.append(f"- {cat['sh'][key]['n']}: " + ', '.join(f'{b[2]} {hm(b[0])} for {hm(b[1])}' for b in c) + f'; {WD.holds(c) / 60:.1f} min of the show an hour.')
+            L.append(f"- {cat['sh'][key]['n']} ({cat['sh'][key]['a']}): " + ', '.join(f'{b[2]} {hm(b[0])} for {hm(b[1])}' for b in c) +
+                     f'; {WD.holds(c) / 60:.1f} min of the show an hour.')
+    L += ['', '## The Tech Guy, Saturday and Sunday 4 to 7 PM', '', '| Day | Show of | How it matches | Hours | Again from the top |', '|---|---|---|---|---|']
+    for r in (r for r in rows if r['slot'] == 'laporte'):
+        L.append(f"| {day(r['day'])} | " + (f"{day(r['date'])} | {r['how']} | {r['hours']} | {str(r['again_min']) + ' min' if r['again_min'] else '—'} |" if r['date'] else 'none | | | |'))
+    L += ['', '## RM World Travel, Saturday 7 to 9 PM', '', '| Saturday | Show of | How it matches | Hours |', '|---|---|---|---|']
+    for r in (r for r in rows if r['slot'] == 'maxa'):
+        L.append(f"| {day(r['day'])} | " + (f"{day(r['date'])} | {r['how']} | {r['hours']} |" if r['date'] else 'none found | | |'))
+    L += ['', "## The Rush Limbaugh Show, Sunday 7 to 9 PM: Friday's first two hours again", '', "| Week of | Friday's show of | Hours |", '|---|---|---|']
+    for r in (r for r in rows if r['slot'] == 'limbaugh'):
+        L.append(f"| {r['week']} | " + (f"{day(r['date'])} | {r['hours']} |" if r['date'] else 'none | |'))
+    L += ['', '## Art Bell, Saturday 9 PM to 1 AM and Sunday 10 PM to midnight', '', '| Day | Show | Night of | Title | How it matches | Hours |', '|---|---|---|---|---|---|']
+    for r in (r for r in rows if r['slot'] in ('bell saturday', 'bell sunday')):
+        show = r.get('show', 'Coast to Coast AM')
+        L.append(f"| {day(r['day'])} | " + (f"{show} | {day(r['date'])} | {r['title']} | {r['how']} | {r['hours']} |" if r['date'] else 'none | | | | |'))
     L += ['', "## Heather Wade, Saturday and Sunday nights, 1 to 5 AM", '', '| Night | Episode | Show | How it matches | Hours | Again from the top |', '|---|---|---|---|---|---|']
     for r in (r for r in rows if r['slot'] == 'wade'):
         n = dt.date.fromisoformat(r['night'])
@@ -292,12 +470,6 @@ def markdown(cat, rows, monday, weeks):
         b = next((r for r in rows if r['slot'] == 'bell replay' and r['week'] == wk), {})
         h = next((r for r in rows if r['slot'] == 'wade replay' and r['week'] == wk), {})
         L.append(f"| {wk} | {(b['title'] + ', ' + b['date']) if b.get('date') else 'none'} | {(h['title'] + ', ' + h['date']) if h.get('date') else 'none'} |")
-    L += ['', '## RM World Travel, Saturday 7 to 9 PM', '', '| Saturday | Show of | How it matches | Hours |', '|---|---|---|---|']
-    for r in (r for r in rows if r['slot'] == 'maxa'):
-        L.append(f"| {dt.date.fromisoformat(r['day']):%a %d %b %Y} | " + (f"{dt.date.fromisoformat(r['date']):%a %d %b %Y} | {r['how']} | {r['hours']} |" if r['date'] else 'none found | | |'))
-    L += ['', "## The Rush Limbaugh Show, Sunday 7 to 9 PM: Friday's first two hours again", '', '| Week of | Friday\'s show of | Hours |', '|---|---|---|']
-    for r in (r for r in rows if r['slot'] == 'limbaugh'):
-        L.append(f"| {r['week']} | " + (f"{dt.date.fromisoformat(r['date']):%a %d %b %Y} | {r['hours']} |" if r['date'] else 'none | |'))
     return '\n'.join(L)
 
 
@@ -314,15 +486,21 @@ def main():
         sys.exit(f'{a.monday} is not a Monday')
     with gzip.open(os.path.join(a.data, 'weekends.json.gz'), 'rt', encoding='utf-8') as f:
         survey = json.load(f)
+    more = {}
+    for name in ('artbell', 'laporte'):
+        path = os.path.join(a.data, name + '.json.gz')
+        if os.path.exists(path):
+            with gzip.open(path, 'rt', encoding='utf-8') as f:
+                more[name] = json.load(f)['best']
     drafts = {}
     for name in ('weeknights', 'weekdays'):
         with open(os.path.join(a.drafts, name + '.json'), encoding='utf-8') as f:
             drafts[name] = json.load(f)
-    cat, rows = draft(monday, a.weeks, survey, drafts['weeknights'], drafts['weekdays'])
+    cat, rows, said = draft(monday, a.weeks, survey, drafts['weeknights'], drafts['weekdays'], more.get('artbell'), more.get('laporte'))
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekends.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)
-    md = markdown(cat, rows, monday, a.weeks)
+    md = markdown(cat, rows, said, monday, a.weeks)
     with open(os.path.join(a.out, 'weekends.md'), 'w', encoding='utf-8') as f:
         f.write(md + '\n')
     print(md)

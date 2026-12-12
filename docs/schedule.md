@@ -308,20 +308,25 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   floats from :12 and :42 that take the rest of the hour, so an hour holds what an hour of the show holds in its
   recordings, kept between 35 and 45 minutes. A short day plays again from the top, as Bell's nights do.
   `tools/test_wemp_weekdays.py` tests the draft; `research/wemp/weekdays.md` is the beta's three weeks.
-- **WEMP's weekends** (Matt's calls of 11 Dec 2026), Eastern: after Friday night's Bell, the same night again on
-  Saturday from 5 to 9 AM; RM World Travel with Robert & Mary Carey and Rudy Maxa on Saturday from 7 to 9 PM; Heather
-  Wade on Saturday and Sunday nights, 1 to 5 AM, and Saturday night's again on Sunday from 5 to 9 AM; Rush Limbaugh on
-  Sunday from 7 to 9 PM, Friday's first two hours again (the Archive has him an hour a file; WEMP's listeners hear at
-  most the last twenty minutes of his weekday third hour, 840 being KOTW's until its sign-off). `tools/wemp_weekends.py`
-  drafts them from the fifth survey pass (`research/library/weekends.json.gz`) and the weeknights' and weekdays' drafts.
-  Heather Wade's shows aired on weeknights, so a weekend night takes the episode of the nearest date: the same date in a
-  year sharing the calendar, else within three days in any year, an original first, the year nearest 1998 first, else
-  the nearest time of year; an episode counts at 2.5 hours or more, no more than the slot's hours and a quarter, with no
-  flaw named in its title, and once. A Saturday of RM World Travel is matched as a weekday is, and counts with both its
-  hours. Her recordings carry her own breaks, so until her clock is measured WEMP adds only its top of the hour; RM
-  World Travel's clock is WEMP's breaks around its hour's file. A replay is the same pieces, each titled "(replay)".
-  The rest of the weekend is fill for now. `tools/test_wemp_weekends.py` tests the draft; `research/wemp/weekends.md` is
-  the beta's three weekends.
+- **WEMP's weekends** (Matt's calls of 10 and 11 Dec 2026), Eastern: The Tech Guy with Leo Laporte on both afternoons, 4
+  to 7 PM; RM World Travel with Robert & Mary Carey and Rudy Maxa on Saturday 7 to 9 PM; Rush Limbaugh on Sunday 7 to 9
+  PM, Friday's first two hours again (the Archive has him an hour a file; WEMP's listeners hear at most the last twenty
+  minutes of his weekday third hour, 840 being KOTW's until its sign-off); Art Bell on Saturday 9 PM to 1 AM, a Coast to
+  Coast AM from an earlier year, and on Sunday 10 PM to midnight, a Dreamland (its own two hours; ending at midnight
+  keeps the slot in its week); Heather Wade on Saturday and Sunday nights, 1 to 5 AM; and from 5 to 9 AM, Friday night's
+  Bell again on Saturday and Saturday night's Heather Wade again on Sunday. `tools/wemp_weekends.py` drafts them from the
+  fourth, fifth and seventh survey passes (`artbell`, `weekends` and `laporte` in `research/library/`) and the
+  weeknights' and weekdays' drafts. Heather Wade's shows aired on weeknights, so a weekend night takes the episode of the
+  nearest date: the same date in a year sharing the calendar, else within three days in any year, an original first, the
+  year nearest 1998 first, else the nearest time of year; an episode counts at 2.5 hours or more, no more than the slot's
+  hours and a quarter, with no flaw named in its title, and once. Bell's Saturday is the Coast to Coast AM of its date in
+  the nearest earlier year than the one sharing the calendar, else within three days in those years; his Sunday the
+  Dreamland of its date in the year sharing the calendar, else a Sunday's within three days, else the nearest time of
+  year, else his Midnight in the Desert; never a night the weeknights have. The Tech Guy's days and RM World Travel's
+  Saturdays are matched as weekdays are. Heather Wade's and Dreamland's recordings carry their own breaks, so until their
+  clocks are measured WEMP adds only its top of the hour; RM World Travel's and The Tech Guy's clocks are WEMP's breaks
+  around what an hour of each holds. A replay is the same pieces, each titled "(replay)". `tools/test_wemp_weekends.py`
+  tests the draft; `research/wemp/weekends.md` is the beta's three weekends.
 
 ## Promos
 
