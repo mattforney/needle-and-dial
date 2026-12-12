@@ -1,0 +1,356 @@
+{
+ "sh": {
+  "maxa": {
+   "n": "RM World Travel",
+   "a": "Robert & Mary Carey and Rudy Maxa",
+   "c": [
+    [
+     0,
+     360,
+     "top"
+    ],
+    [
+     720,
+     60,
+     "float"
+    ],
+    [
+     1790,
+     250,
+     "hard"
+    ],
+    [
+     2520,
+     60,
+     "float"
+    ],
+    [
+     3470,
+     130,
+     "hard"
+    ]
+   ]
+  },
+  "nye": {
+   "n": "The Kingdom of Nye",
+   "a": "Heather Wade",
+   "c": [
+    [
+     0,
+     360,
+     "top"
+    ]
+   ]
+  },
+  "mitd": {
+   "n": "Midnight in the Desert",
+   "a": "Heather Wade",
+   "c": [
+    [
+     0,
+     360,
+     "top"
+    ]
+   ]
+  },
+  "limbaugh": {
+   "n": "The Rush Limbaugh Show",
+   "a": "Rush Limbaugh",
+   "c": [
+    [
+     0,
+     360,
+     "top"
+    ],
+    [
+     720,
+     350,
+     "float"
+    ],
+    [
+     1790,
+     250,
+     "hard"
+    ],
+    [
+     2520,
+     350,
+     "float"
+    ],
+    [
+     3470,
+     130,
+     "hard"
+    ]
+   ]
+  }
+ },
+ "weeks": {
+  "2026-12-14": [
+   {
+    "a": 3600,
+    "e": 18000,
+    "sh": "nye",
+    "dt": "2018-12-13",
+    "p": [
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20181213 - Jason Offutt - Time Travel.mp3|14321|Jason Offutt - Time Travel"
+     }
+    ]
+   },
+   {
+    "a": 450000,
+    "e": 464400,
+    "sh": "c2c",
+    "dt": "1997-12-18",
+    "p": [
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1997-12-18 - Coast to Coast AM with Art Bell - David John Oates - Reversing Harlot the Witch.mp3|8754|David John Oates - Reversing Harlot the Witch (replay)"
+     },
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1997-12-18 - Coast to Coast AM with Art Bell - David John Oates - Reversing Harlot the Witch.mp3|8754|David John Oates - Reversing Harlot the Witch (again, from the top)|0|2626"
+     }
+    ]
+   },
+   {
+    "a": 500400,
+    "e": 507600,
+    "sh": "maxa",
+    "dt": "2024-12-21",
+    "p": [
+     {
+      "i": "fsxmrm1zpdmqks3jfnn5m0h3ths1bfnmcjhzgugl",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241221a.mp3|2736|Saturday 21 December 2024, part 1 of 2"
+     },
+     {
+      "i": "dbu4mvnpvsojxm9aucqtyue7s0uwntn9qlbvqcb4",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241221b.mp3|2736|Saturday 21 December 2024, part 2 of 2"
+     }
+    ]
+   },
+   {
+    "a": 522000,
+    "e": 536400,
+    "sh": "nye",
+    "dt": "2018-12-19",
+    "p": [
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20181219 - Terry Lovelace - Incident at devils den.mp3|14370|Terry Lovelace - Incident at Devils Den"
+     }
+    ]
+   },
+   {
+    "a": 536400,
+    "e": 550800,
+    "sh": "nye",
+    "dt": "2018-12-19",
+    "p": [
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20181219 - Terry Lovelace - Incident at devils den.mp3|14370|Terry Lovelace - Incident at Devils Den (replay)"
+     }
+    ]
+   },
+   {
+    "a": 586800,
+    "e": 594000,
+    "sh": "limbaugh",
+    "dt": "2009-12-18",
+    "p": [
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-1.mp3|2206|Friday 18 December 2009, part 1 of 3 (replay)"
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3 (replay)"
+     }
+    ]
+   }
+  ],
+  "2026-12-21": [
+   {
+    "a": 3600,
+    "e": 18000,
+    "sh": "nye",
+    "dt": "2018-12-20",
+    "p": [
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20181220 - Open Lines - Life changing paranormal experiences.mp3|14373|Open Lines - Life Changing Paranormal Experiences"
+     }
+    ]
+   },
+   {
+    "a": 450000,
+    "e": 464400,
+    "sh": "c2c",
+    "dt": "2002-12-25",
+    "p": [
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "2002-12-25 - Coast to Coast AM with Art Bell -  Mel Waters - Bottomless Hole - Replay Compilation (1-29-02, 12-20-02).mp3|9738|Mel Waters - Bottomless Hole - Replay Compilation (1-29-02, 12-20-02) (replay)"
+     },
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "2002-12-25 - Coast to Coast AM with Art Bell -  Mel Waters - Bottomless Hole - Replay Compilation (1-29-02, 12-20-02).mp3|9738|Mel Waters - Bottomless Hole - Replay Compilation (1-29-02, 12-20-02) (again, from the top)|0|1642"
+     }
+    ]
+   },
+   {
+    "a": 500400,
+    "e": 507600,
+    "sh": "maxa",
+    "dt": "2024-12-28",
+    "p": [
+     {
+      "i": "qcnzem5vzblhffz0uv2uyp0pc5pae1aomolblft5",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241228a.mp3|2736|Saturday 28 December 2024, part 1 of 2"
+     },
+     {
+      "i": "cetirzdy4y4vaks1uawvnawvoj5d1x8slw1x5boh",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241228b.mp3|2736|Saturday 28 December 2024, part 2 of 2"
+     }
+    ]
+   },
+   {
+    "a": 522000,
+    "e": 536400,
+    "sh": "nye",
+    "dt": "2018-12-27",
+    "p": [
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20181227 - Dr Stephen Braude - Psychokinesis.mp3.mp3|14325|Dr Stephen Braude - Psychokinesis"
+     }
+    ]
+   },
+   {
+    "a": 536400,
+    "e": 550800,
+    "sh": "nye",
+    "dt": "2018-12-27",
+    "p": [
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20181227 - Dr Stephen Braude - Psychokinesis.mp3.mp3|14325|Dr Stephen Braude - Psychokinesis (replay)"
+     }
+    ]
+   },
+   {
+    "a": 586800,
+    "e": 594000,
+    "sh": "limbaugh",
+    "dt": "2005-12-23",
+    "p": [
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-1.mp3|2165|Friday 23 December 2005, part 1 of 3 (replay)"
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3 (replay)"
+     }
+    ]
+   }
+  ],
+  "2026-12-28": [
+   {
+    "a": 3600,
+    "e": 18000,
+    "sh": "nye",
+    "dt": "2018-12-28",
+    "p": [
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20181228 - Peter Maxwell Stattery - Eceti Australia.mp3|14321|Peter Maxwell Slattery - ECETI Australia"
+     }
+    ]
+   },
+   {
+    "a": 450000,
+    "e": 464400,
+    "sh": "c2c",
+    "dt": "1997-01-01",
+    "p": [
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1997-01-01 - Coast to Coast AM with Art Bell - Open Lines.mp3|10032|Open Lines (replay)"
+     },
+     {
+      "i": "ultimate-ultimate-art-bell-collection",
+      "e": "1997-01-01 - Coast to Coast AM with Art Bell - Open Lines.mp3|10032|Open Lines (again, from the top)|0|1348"
+     }
+    ]
+   },
+   {
+    "a": 500400,
+    "e": 507600,
+    "sh": "maxa",
+    "dt": "2025-01-04",
+    "p": [
+     {
+      "i": "jg8inp87p3fxcojydgkphccvkezeh5ssianatxvm",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20250104a.mp3|2735|Saturday 4 January 2025, part 1 of 2"
+     },
+     {
+      "i": "6gopkftavdd4y0wwzwxutjvp84qe5wphprftmblh",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20250104b.mp3|2734|Saturday 4 January 2025, part 2 of 2"
+     }
+    ]
+   },
+   {
+    "a": 522000,
+    "e": 536400,
+    "sh": "mitd",
+    "dt": "2018-01-02",
+    "p": [
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales"
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (again, from the top)|0|2247"
+     }
+    ]
+   },
+   {
+    "a": 536400,
+    "e": 550800,
+    "sh": "mitd",
+    "dt": "2018-01-02",
+    "p": [
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (replay)"
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (again, from the top)|0|2247"
+     }
+    ]
+   },
+   {
+    "a": 586800,
+    "e": 594000,
+    "sh": "limbaugh",
+    "dt": "2010-01-01",
+    "p": [
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3|2217|Friday 1 January 2010, part 1 of 3 (replay)"
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3 (replay)"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -308,6 +308,20 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   floats from :12 and :42 that take the rest of the hour, so an hour holds what an hour of the show holds in its
   recordings, kept between 35 and 45 minutes. A short day plays again from the top, as Bell's nights do.
   `tools/test_wemp_weekdays.py` tests the draft; `research/wemp/weekdays.md` is the beta's three weeks.
+- **WEMP's weekends** (Matt's calls of 11 Dec 2026), Eastern: after Friday night's Bell, the same night again on
+  Saturday from 5 to 9 AM; RM World Travel with Robert & Mary Carey and Rudy Maxa on Saturday from 7 to 9 PM; Heather
+  Wade on Saturday and Sunday nights, 1 to 5 AM, and Saturday night's again on Sunday from 5 to 9 AM; Rush Limbaugh on
+  Sunday from 7 to 9 PM, Friday's first two hours again (the Archive has him an hour a file; WEMP's listeners hear at
+  most the last twenty minutes of his weekday third hour, 840 being KOTW's until its sign-off). `tools/wemp_weekends.py`
+  drafts them from the fifth survey pass (`research/library/weekends.json.gz`) and the weeknights' and weekdays' drafts.
+  Heather Wade's shows aired on weeknights, so a weekend night takes the episode of the nearest date: the same date in a
+  year sharing the calendar, else within three days in any year, an original first, the year nearest 1998 first, else
+  the nearest time of year; an episode counts at 2.5 hours or more, no more than the slot's hours and a quarter, with no
+  flaw named in its title, and once. A Saturday of RM World Travel is matched as a weekday is, and counts with both its
+  hours. Her recordings carry her own breaks, so until her clock is measured WEMP adds only its top of the hour; RM
+  World Travel's clock is WEMP's breaks around its hour's file. A replay is the same pieces, each titled "(replay)".
+  The rest of the weekend is fill for now. `tools/test_wemp_weekends.py` tests the draft; `research/wemp/weekends.md` is
+  the beta's three weekends.
 - **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
   `src/engine/06-sun.js` says which has 840 at a moment. The page's dial, seek, presets, rows and tuning see only the
   station that has it, so 840 changes hands on its own: a listener on 840 hears one station stop and the other start,
