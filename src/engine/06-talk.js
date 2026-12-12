@@ -27,7 +27,8 @@
 // its own time. Each recording plays whole, and the break before it runs until it's due, the legal ID at each top of
 // the hour in it and the liner at its end. A recording that would run into a top of the hour stops at the pause nearest
 // before it (within TALK_HARD), the legal ID airs at :00 and the liner, and the recording goes on; one late on its due
-// plays after the liner alone; the slot's end stops the show at the pause nearest before it.
+// plays after the liner alone; the slot's end stops the show at the pause nearest before it, and a recording due at the
+// slot's end or after it (a short week clips the slot) doesn't air: the rest of the slot is fill.
 // A break is the week's fill (spots, PSAs and short features), as close to its length as they come, and the station's
 // liner as it ends, where the show comes back right after it: its sweeper, or a promo (promoPass). The interval signal
 // takes any seconds left. The week's draft picks each night's episode to fit its slot (tools/ndlib.py): one that runs
@@ -132,7 +133,7 @@ function buildTalk(S, week, P) {
     const gapTo = (U, liner) => {
       const o = pi ? { pi: -1 } : {};
       for (let h = Math.ceil(t / HOUR) * HOUR; h <= U || h === t; h += HOUR) { if (t < h) fillTo(h, o, false); if (t === h) brk('id', PB, o); }
-      if (t < U) fillTo(U, o, liner); else if (liner) brk('imaging', PB, o);
+      if (t < U) fillTo(U, o, liner); else if (liner && t + PB <= E) brk('imaging', PB, o);
     };
     // Where recording x, playing from position a now, stops before air time X: its pause nearest before X, within
     // TALK_HARD of it and TALK_EDGE clear of where it picked up and of its end; else a second before X.
@@ -143,8 +144,9 @@ function buildTalk(S, week, P) {
     };
     for (const x of recs) {
       if (t >= E) break;
-      const lead = x.lead || 0;
-      gapTo(Math.min(Math.max(t, T0 + (x.due || 0) - lead), E), true); // the break before it, to its due
+      const lead = x.lead || 0, U = Math.max(t, T0 + (x.due || 0) - lead);
+      if (U >= E) break; // due at the slot's end or after it (a short week cuts the slot): the rest of the slot is fill
+      gapTo(U, true); // the break before it, to its due
       let a = x.skip || 0;
       const b = endOf(x);
       while (b - a >= 1 && t < E) {

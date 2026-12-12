@@ -73,9 +73,12 @@ const KEPT = [[372, 1050], [1300, 1800], [1990, 2900], [3150, 3420], [3980, 4650
 // hour, the third is due before the second can end, and the last runs past the slot's end.
 const pod = [1, 2, 3].map((n) => recording('own-pod', `pod-${n}.mp3`, 2200));
 const POD = [[pod[0], 0, 700, 360], [pod[0], 700, 2200, 1300], [pod[1], 0, 900, 3200], [pod[1], 900, 1500, 3900], [pod[2], 0, 2200, 5400]];
+// A night's show cut short by its week's end (a short week clips its slot): its second hour is due after it
+const cut = recording('own-cut', 'cut.mp3', 3000);
 slots.push(
   { a: at(0, 6), e: at(0, 8), sh: 'own', dt: '2010-12-13', p: KEPT.map(([r0, r1]) => ({ i: 'own-kcaa', e: `${kcaa}|7500|A station's morning|${r0}|${r1}`, due: r0 })) },
   { a: at(1, 15), e: at(1, 17), sh: 'own', dt: '2009-12-15', p: POD.map(([f, r0, r1, due]) => ({ i: 'own-pod', e: `${f}|2200|An hour of a podcast|${r0}|${r1}`, due })) },
+  { a: L - HOUR, e: L, sh: 'own', dt: '2015-12-08', p: [[0, 1500, 360], [1500, 3000, 3960]].map(([r0, r1, due]) => ({ i: 'own-cut', e: `${cut}|3000|A night cut short|${r0}|${r1}`, due })) },
 );
 const spots = [];
 for (let i = 0; i < 80; i++) spots.push(`spot-${i}.mp3|${[30, 60, 60, 30, 15, 120][i % 6]}|Spot ${i}|199${i % 10}`);
@@ -173,6 +176,7 @@ for (const sl of P.talk_clear) {
     let j = 0;
     const itemOf = [];
     sl.items.forEach((x, k) => {
+      if (sl.a + x.due >= sl.e) return; // due past the slot's end: it doesn't air
       const first = pieces[j], due = sl.a + x.due - lead;
       if (!first || first.f !== x.f || Math.abs(first.skip - x.skip) > 1e-6) return bad(`${label}: stretch ${k} (${x.skip} to ${x.out} of ${x.f}) doesn't start where it should: ${first ? `${first.f} at ${first.skip}` : 'nothing'}`);
       const before = mine[mine.indexOf(first) - 1], prevEnd = j ? pieces[j - 1].s + pieces[j - 1].d : sl.a;
@@ -211,6 +215,10 @@ for (const sl of P.talk_clear) {
   const third = pd.find((g) => g.f === pod[1] && g.skip === 900), sl2 = P.talk_clear.find((x) => x.items[0].id === 'own-pod');
   if (!third || third.s <= sl2.a + 3900 - lead) bad(`the podcast's late stretch plays at ${third ? fmt(third.s) : 'no time'}, not after the stretch before it`);
   if (!pd.some((g) => g.f === pod[2] && g.out < 2200 - 1)) bad("the podcast's last stretch isn't cut short by its slot's end");
+  // the night cut short: its first hour plays, its second (due past the slot's end) doesn't, and nothing of it runs past the slot
+  const ct = segs.filter((g) => g.id === 'own-cut'), sl3 = P.talk_clear.find((x) => x.items[0].id === 'own-cut');
+  if (ct.length !== 1 || ct[0].out !== 1500) bad(`the night cut short plays ${ct.map((g) => `${g.skip}-${g.out}`).join(', ') || 'nothing'}, not its first hour alone`);
+  if (segs.some((g) => g.s < sl3.e && g.s + g.d > sl3.e)) bad('a segment runs across the end of the night cut short');
 }
 // The Other Side of Midnight's clock: no break near :30.
 {
