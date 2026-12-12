@@ -104,8 +104,8 @@
     ]
    ]
   },
-  "dreamland": {
-   "n": "Dreamland",
+  "mitdbell": {
+   "n": "Midnight in the Desert",
    "a": "Art Bell",
    "c": [
     [
@@ -163,16 +163,23 @@
    {
     "a": 0,
     "e": 3600,
-    "sh": "dreamland",
-    "dt": "1994-12-18",
+    "sh": "mitdbell",
+    "dt": "2015-12-03",
     "p": [
      {
-      "i": "art-bell-2001-to-2010",
-      "e": "1994-12-18 - Dreamland with Art Bell - Aliens, Abductions and More - Bud Hopkins.mp3|7679|Aliens, Abductions and More - Bud Hopkins|6360|7679"
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-03 - Art Bell MITD - Sally Vander Veer Legal Marijuana.mp3|8511|Sally Vander Veer Legal Marijuana|5656|6607.7",
+      "due": 360
      },
      {
-      "i": "art-bell-2001-to-2010",
-      "e": "1994-12-18 - Dreamland with Art Bell - Aliens, Abductions and More - Bud Hopkins.mp3|7679|Aliens, Abductions and More - Bud Hopkins (again, from the top)|0|2941"
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-03 - Art Bell MITD - Sally Vander Veer Legal Marijuana.mp3|8511|Sally Vander Veer Legal Marijuana|6607.7|7399",
+      "due": 1474
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-03 - Art Bell MITD - Sally Vander Veer Legal Marijuana.mp3|8511|Sally Vander Veer Legal Marijuana|7399|8511",
+      "due": 2428
      }
     ]
    },
@@ -302,7 +309,7 @@
    },
    {
     "a": 586800,
-    "e": 594000,
+    "e": 597600,
     "sh": "limbaugh",
     "dt": "2009-12-18",
     "p": [
@@ -355,18 +362,69 @@
       "i": "rush-limbaugh-radio-show-2009-12-18",
       "e": "rush-limbaugh-radio-show-2009-12-18-hour-2.mp3|2276|Friday 18 December 2009, part 2 of 3 (replay)|2233.6|2271.8",
       "due": 7102
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-3.mp3|2012|Friday 18 December 2009, part 3 of 3 (replay)|0|556.1",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-3.mp3|2012|Friday 18 December 2009, part 3 of 3 (replay)|556.1|1104.2",
+      "due": 8422
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-3.mp3|2012|Friday 18 December 2009, part 3 of 3 (replay)|1104.2|1746.9",
+      "due": 9258
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-3.mp3|2012|Friday 18 December 2009, part 3 of 3 (replay)|1746.9|1973.5",
+      "due": 10190
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2009-12-18",
+      "e": "rush-limbaugh-radio-show-2009-12-18-hour-3.mp3|2012|Friday 18 December 2009, part 3 of 3 (replay)|1973.5|2008.9",
+      "due": 10705
      }
     ]
    },
    {
     "a": 597600,
     "e": 604800,
-    "sh": "dreamland",
-    "dt": "1997-12-21",
+    "sh": "mitdbell",
+    "dt": "2015-12-08",
     "p": [
      {
-      "i": "ultimate-ultimate-art-bell-collection",
-      "e": "1997-12-21 - Dreamland with Art Bell - Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997.mp3|6564|Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997|0|6360"
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3|8523|Dr David Jacobs Alien Experimentation on Humans|0|908.7",
+      "due": 360
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3|8523|Dr David Jacobs Alien Experimentation on Humans|908.7|1560",
+      "due": 1496
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3|8523|Dr David Jacobs Alien Experimentation on Humans|1560|2726",
+      "due": 2374
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3|8523|Dr David Jacobs Alien Experimentation on Humans|2726|3694.9",
+      "due": 3960
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3|8523|Dr David Jacobs Alien Experimentation on Humans|3694.9|4424",
+      "due": 5066
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3|8523|Dr David Jacobs Alien Experimentation on Humans|4424|5632.6",
+      "due": 5931
      }
     ]
    }
@@ -375,16 +433,23 @@
    {
     "a": 0,
     "e": 3600,
-    "sh": "dreamland",
-    "dt": "1997-12-21",
+    "sh": "mitdbell",
+    "dt": "2015-12-08",
     "p": [
      {
-      "i": "ultimate-ultimate-art-bell-collection",
-      "e": "1997-12-21 - Dreamland with Art Bell - Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997.mp3|6564|Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997|6360|6564"
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3|8523|Dr David Jacobs Alien Experimentation on Humans|5632.6|6596.1",
+      "due": 360
      },
      {
-      "i": "ultimate-ultimate-art-bell-collection",
-      "e": "1997-12-21 - Dreamland with Art Bell - Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997.mp3|6564|Dolores Cannon - Nostradamus. LM Howe - Cosmology, Recapitulates 1997 (again, from the top)|0|4056"
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3|8523|Dr David Jacobs Alien Experimentation on Humans|6596.1|7559.5",
+      "due": 1468
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3|8523|Dr David Jacobs Alien Experimentation on Humans|7559.5|8523",
+      "due": 2576
      }
     ]
    },
@@ -518,7 +583,7 @@
    },
    {
     "a": 586800,
-    "e": 594000,
+    "e": 597600,
     "sh": "limbaugh",
     "dt": "2005-12-23",
     "p": [
@@ -571,22 +636,69 @@
       "i": "rush-limbaugh-radio-show-2005-12-23",
       "e": "rush-limbaugh-radio-show-2005-12-23-hour-2.mp3|2198|Friday 23 December 2005, part 2 of 3 (replay)|2184.2|2194.2",
       "due": 7130
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-3.mp3|2184|Friday 23 December 2005, part 3 of 3 (replay)|0|543.7",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-3.mp3|2184|Friday 23 December 2005, part 3 of 3 (replay)|543.7|1118.2",
+      "due": 8396
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-3.mp3|2184|Friday 23 December 2005, part 3 of 3 (replay)|1118.2|1873.5",
+      "due": 9206
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-3.mp3|2184|Friday 23 December 2005, part 3 of 3 (replay)|1873.5|2166.7",
+      "due": 10197
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2005-12-23",
+      "e": "rush-limbaugh-radio-show-2005-12-23-hour-3.mp3|2184|Friday 23 December 2005, part 3 of 3 (replay)|2166.7|2179.9",
+      "due": 10727
      }
     ]
    },
    {
     "a": 597600,
     "e": 604800,
-    "sh": "dreamland",
-    "dt": "1996-12-29",
+    "sh": "mitdbell",
+    "dt": "2015-12-07",
     "p": [
      {
-      "i": "ultimate-ultimate-art-bell-collection",
-      "e": "1996-12-29 - Dreamland with Art Bell - John Hogue - Nostradamus.mp3|5469|John Hogue - Nostradamus"
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-07 - Art Bell MITD - Neil Sanders Modern Mind Control.mp3|8552|Neil Sanders Modern Mind Control|0|625",
+      "due": 360
      },
      {
-      "i": "ultimate-ultimate-art-bell-collection",
-      "e": "1996-12-29 - Dreamland with Art Bell - John Hogue - Nostradamus.mp3|5469|John Hogue - Nostradamus (again, from the top)|0|891"
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-07 - Art Bell MITD - Neil Sanders Modern Mind Control.mp3|8552|Neil Sanders Modern Mind Control|625|1900.5",
+      "due": 1150
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-07 - Art Bell MITD - Neil Sanders Modern Mind Control.mp3|8552|Neil Sanders Modern Mind Control|1900.5|2850.7",
+      "due": 2590
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-07 - Art Bell MITD - Neil Sanders Modern Mind Control.mp3|8552|Neil Sanders Modern Mind Control|2850.7|3809.5",
+      "due": 3960
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-07 - Art Bell MITD - Neil Sanders Modern Mind Control.mp3|8552|Neil Sanders Modern Mind Control|3809.5|4493",
+      "due": 5071
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-07 - Art Bell MITD - Neil Sanders Modern Mind Control.mp3|8552|Neil Sanders Modern Mind Control|4493|5727.1",
+      "due": 5906
      }
     ]
    }
@@ -595,12 +707,23 @@
    {
     "a": 0,
     "e": 3600,
-    "sh": "dreamland",
-    "dt": "1996-12-29",
+    "sh": "mitdbell",
+    "dt": "2015-12-07",
     "p": [
      {
-      "i": "ultimate-ultimate-art-bell-collection",
-      "e": "1996-12-29 - Dreamland with Art Bell - John Hogue - Nostradamus.mp3|5469|John Hogue - Nostradamus (again, from the top)|891|5151"
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-07 - Art Bell MITD - Neil Sanders Modern Mind Control.mp3|8552|Neil Sanders Modern Mind Control|5727.1|6668.7",
+      "due": 360
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-07 - Art Bell MITD - Neil Sanders Modern Mind Control.mp3|8552|Neil Sanders Modern Mind Control|6668.7|7435",
+      "due": 1479
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-07 - Art Bell MITD - Neil Sanders Modern Mind Control.mp3|8552|Neil Sanders Modern Mind Control|7435|8552",
+      "due": 2423
      }
     ]
    },
@@ -742,7 +865,7 @@
    },
    {
     "a": 586800,
-    "e": 594000,
+    "e": 597600,
     "sh": "limbaugh",
     "dt": "2010-01-01",
     "p": [
@@ -795,18 +918,69 @@
       "i": "rush-limbaugh-radio-show-2010-01-01",
       "e": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3|2255|Friday 1 January 2010, part 2 of 3 (replay)|2217.3|2251.2",
       "due": 7106
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-3.mp3|2201|Friday 1 January 2010, part 3 of 3 (replay)|0|646",
+      "due": 7560
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-3.mp3|2201|Friday 1 January 2010, part 3 of 3 (replay)|646|1187.7",
+      "due": 8428
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-3.mp3|2201|Friday 1 January 2010, part 3 of 3 (replay)|1187.7|1941.7",
+      "due": 9223
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-3.mp3|2201|Friday 1 January 2010, part 3 of 3 (replay)|1941.7|2136.8",
+      "due": 10231
+     },
+     {
+      "i": "rush-limbaugh-radio-show-2010-01-01",
+      "e": "rush-limbaugh-radio-show-2010-01-01-hour-3.mp3|2201|Friday 1 January 2010, part 3 of 3 (replay)|2136.8|2197.6",
+      "due": 10679
      }
     ]
    },
    {
     "a": 597600,
     "e": 604800,
-    "sh": "dreamland",
-    "dt": "1996-01-07",
+    "sh": "mitdbell",
+    "dt": "2015-12-04",
     "p": [
      {
-      "i": "ultimate-ultimate-art-bell-collection",
-      "e": "1996-01-07 - Dreamland with Art Bell - Robert Morningsky - Terra Papers.mp3|6725|Robert Morningsky - Terra Papers|0|6360"
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-04 - Art Bell MITD - Open Lines Inhuman Encounter Line.mp3|8423|Open Lines Inhuman Encounter Line|0|860",
+      "due": 360
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-04 - Art Bell MITD - Open Lines Inhuman Encounter Line.mp3|8423|Open Lines Inhuman Encounter Line|860|1527",
+      "due": 1456
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-04 - Art Bell MITD - Open Lines Inhuman Encounter Line.mp3|8423|Open Lines Inhuman Encounter Line|1527|2707.5",
+      "due": 2360
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-04 - Art Bell MITD - Open Lines Inhuman Encounter Line.mp3|8423|Open Lines Inhuman Encounter Line|2707.5|3654.3",
+      "due": 3960
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-04 - Art Bell MITD - Open Lines Inhuman Encounter Line.mp3|8423|Open Lines Inhuman Encounter Line|3654.3|4559",
+      "due": 5077
+     },
+     {
+      "i": "Art-Bell_Midnight_In_the_Desert",
+      "e": "2015-12-04 - Art Bell MITD - Open Lines Inhuman Encounter Line.mp3|8423|Open Lines Inhuman Encounter Line|4559|5548",
+      "due": 6151
      }
     ]
    }

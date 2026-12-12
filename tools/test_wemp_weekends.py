@@ -8,10 +8,14 @@
     before a replay, then the year nearest 1998; never a night too short or too long, private, flawed or drafted already;
   - the slots: Sunday night on the week's Monday, Saturday night on its Sunday and again from 5 AM, marked a replay;
     Friday night's Coast to Coast AM again on Saturday from 5 AM; RM World Travel's two hours, each from its own item, on
-    Saturday at 7 PM, only a Saturday with both; Friday's first two hours of Limbaugh on Sunday at 7 PM;
+    Saturday at 7 PM, only a Saturday with both; Friday's three hours of Limbaugh on Sunday from 7 to 10 PM, on his
+    points when Friday's are;
   - Art Bell's weekend evenings: on Saturday, a Coast to Coast AM from an earlier year than the one sharing the calendar,
-    of the same date or within three days of it across New Year too, never a weeknight's; on Sunday a Dreamland of the
-    same date, else within three days, else the nearest time of year, else his Midnight in the Desert;
+    of the same date or within three days of it across New Year too, never a weeknight's; on Sunday his Midnight in the
+    Desert of the same date in a year sharing the calendar, else the nearest time of year, never one too long for its
+    three hours, on its own points: its first two hours to midnight, its third the next week's Monday midnight to 1 AM,
+    from where Sunday's ended; the first week's that of the Sunday before, drafted after the weeks' own; its hours where
+    the clocks survey heard them open, its segments cut at its pauses;
   - The Tech Guy on both afternoons, matched as a weekday is, no guest host's, again from the top for a short day; and
     without a survey, none of these.
   python3 tools/test_wemp_weekends.py
@@ -20,6 +24,7 @@ import datetime as dt, os, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 import wemp_weekends as W  # noqa: E402
+import wemp_points as WP  # noqa: E402
 
 fails = []
 
@@ -112,12 +117,14 @@ artbell = {
     '1999-12-26': bellnight('Coast to Coast AM', 2.9),     # ... never a later year's
     '1998-01-02': bellnight('Coast to Coast AM', 1.2),     # Sat 2 Jan 2027: a fragment ...
     '1997-12-31': bellnight('Coast to Coast AM', 2.7),     # ... so 31 Dec 1997, two days earlier across New Year
-    '1998-12-20': bellnight('Dreamland', 1.85),            # Sun 20 Dec: Dreamland of the same date in 1998
-    '1998-12-27': bellnight('Dreamland', 1.0),             # Sun 27 Dec: too short ...
-    '1997-12-28': bellnight('Dreamland', 1.6),             # ... so a Sunday a day later, 1997: short of Sunday's two hours
-    '1998-12-13': bellnight('Dreamland', 2.0),             # Sun 13 Dec, before the first week: its hour after midnight
-    '1996-01-07': bellnight('Dreamland', 1.6),             # Sun 3 Jan 2027: none within three days, so the nearest time of year
-    '1995-02-05': bellnight('Dreamland', 1.6),             # ... not this, further
+    '1998-12-20': bellnight('Dreamland', 1.85),            # Sun 20 Dec: no Dreamland now ...
+    '2015-12-20': bellnight('Midnight in the Desert', 2.4),  # ... but Midnight in the Desert of the same date in 2015
+    '2015-12-27': bellnight('Midnight in the Desert', 2.7),  # Sun 27 Dec: too long for its three hours ...
+    '2015-12-28': bellnight('Midnight in the Desert', 2.3),  # ... so the nearest time of year, a day later
+    '2015-12-24': bellnight('Midnight in the Desert', 2.3),  # ... not three days earlier
+    '2016-01-04': bellnight('Midnight in the Desert', 2.4, files=2),  # Sun 3 Jan 2027: not a night in two files ...
+    '2015-12-29': bellnight('Midnight in the Desert', 2.35),  # ... so five days earlier, across New Year
+    '2015-12-11': bellnight('Midnight in the Desert', 2.4),  # Sun 13 Dec, before the first week: its third hour after midnight
 }
 tg = lambda hours, files=3, guest=False: {'id': 'tg', 'files': [[f'tg{n}.mp3', hours * H / files, '', False] for n in range(files)], 'guest': guest, 'repeat': False}  # noqa: E731
 laporte = {
@@ -159,43 +166,53 @@ check(not any(s['sh'] == 'maxa' for s in cat['weeks']['2026-12-28']), '2 Jan 202
 check(W.WD.holds(cat['sh']['maxa']['c']) >= round(0.76 * H) and [b[1] for b in cat['sh']['maxa']['c'] if b[2] == 'float'] == [60, 60],
       f"RM World Travel's clock holds its hour: {cat['sh']['maxa']['c']}")
 li = at.get(((6 * 24 + 19) * H, 'limbaugh'))
-check(li and li['dt'] == '2009-12-18' and [x['e'] for x in li['p']] == ['2009-12-18-hour-1.mp3|2200|Friday, part 1 of 3 (replay)', '2009-12-18-hour-2.mp3|2200|Friday, part 2 of 3 (replay)'],
-      f"Sunday 7 PM: Friday's first two hours of Limbaugh: {li and li['p']}")
+check(li and li['dt'] == '2009-12-18' and li['e'] == (6 * 24 + 22) * H and [x['e'] for x in li['p']] == [f'2009-12-18-hour-{n}.mp3|2200|Friday, part {n} of 3 (replay)' for n in (1, 2, 3)],
+      f"Sunday 7 to 10 PM: Friday's three hours of Limbaugh: {li and li['p']}")
 check(cat['sh']['limbaugh'] == weekdays['sh']['limbaugh'] and cat['sh']['mitd']['n'] == 'Midnight in the Desert' and cat['sh']['nye']['c'] == W.TOP,
       f"the shows: {sorted(cat['sh'])}")
 short = next(s for s in cat['weeks']['2026-12-28'] if s['sh'] == 'mitd' and s['a'] == H)
 room = 4 * W.WD.holds(W.TOP)
 check(int(short['p'][1]['e'].split('|')[4]) == round(min(3.23 * H, room - 3.23 * H + W.WD.SPARE)), f"a short night plays again from the top: {short['p'][1]['e']}")
 bell = {(r['slot'], r['day']): r['date'] for r in rows if r['slot'].startswith('bell ') and 'day' in r}
-check(bell == {('bell saturday', '2026-12-19'): '1997-12-19', ('bell sunday', '2026-12-20'): '1998-12-20', ('bell saturday', '2026-12-26'): '1995-12-27',
-               ('bell sunday', '2026-12-27'): '1997-12-28', ('bell saturday', '2027-01-02'): '1997-12-31', ('bell sunday', '2027-01-03'): '1996-01-07'},
+check(bell == {('bell saturday', '2026-12-19'): '1997-12-19', ('bell sunday', '2026-12-20'): '2015-12-20', ('bell saturday', '2026-12-26'): '1995-12-27',
+               ('bell sunday', '2026-12-27'): '2015-12-28', ('bell saturday', '2027-01-02'): '1997-12-31', ('bell sunday', '2027-01-03'): '2015-12-29'},
       f"Art Bell's weekend evenings: {bell}")
 sa = at.get(((5 * 24 + 21) * H, 'c2c'))
 check(sa and sa['e'] == (6 * 24 + 1) * H and sa['p'][1]['e'].endswith(f'|0|{min(round(2.8 * H), 4 * 2620 - round(2.8 * H) + W.WN.SPARE)}'),
       f'Saturday 9 PM to 1 AM: an earlier year\'s Coast to Coast AM, again from the top for what\'s left: {sa}')
-dr = at.get(((6 * 24 + 22) * H, 'dreamland'))
-check(dr and dr['e'] == 7 * 24 * H and cat['sh']['dreamland']['n'] == 'Dreamland' and cat['sh']['dreamland']['c'] == W.TOP, f'Sunday 10 PM to midnight: Dreamland, ending as the week does: {dr}')
-check(W.pick_dreamland(dt.date(2026, 12, 20), {'2015-12-21': {'id': 'm', 'show': 'Midnight in the Desert', 'files': ['m.mp3'], 'secs': 9000}}, set())[1] == 'Midnight in the Desert',
-      'no Dreamland left: his Midnight in the Desert')
-# Dreamland's hour after midnight, the next week's Monday midnight to 1 AM: it carries on where Sunday's stopped
-check(dr and [x['e'] for x in dr['p']] == ['Dreamland-0.mp3|6660|0|0|6360'], f"Sunday's: SUNDAY_HOLDS of it, so it ends before midnight: {dr and dr['p']}")
-after = lambda wk: next((s for s in cat['weeks'][wk] if s['a'] == 0), None)  # noqa: E731
-m21 = after('2026-12-21')
-check(m21 and m21['e'] == H and m21['sh'] == 'dreamland' and m21['dt'] == '1998-12-20'
-      and [x['e'] for x in m21['p']] == ['Dreamland-0.mp3|6660|0|6360|6660', f'Dreamland-0.mp3|6660|0 (again, from the top)|0|{min(6660, 3 * 3240 - 6660 + W.WD.SPARE)}'],
-      f'Monday 21 Dec, midnight to 1 AM: the rest of it, then again from the top: {m21}')
-sun27 = next(s for s in cat['weeks']['2026-12-21'] if s['sh'] == 'dreamland' and s['a'] > 0)
-m28 = after('2026-12-28')
-check([x['e'] for x in sun27['p']] == ['Dreamland-0.mp3|5760|0', 'Dreamland-0.mp3|5760|0 (again, from the top)|0|600']
-      and m28 and [x['e'] for x in m28['p']] == [f'Dreamland-0.mp3|5760|0 (again, from the top)|600|{min(5760, 3 * 3240 - 5760 + W.WD.SPARE)}'],
-      f"a short one: Sunday's plays it whole and from the top again, Monday's carries on with that: {sun27['p']}, {m28 and m28['p']}")
-m14 = after('2026-12-14')
-check(m14 and m14['dt'] == '1998-12-13' and m14['p'][0]['e'] == 'Dreamland-0.mp3|7200|0|6360|7200',
-      f"the first week's hour after midnight: the Sunday before's, drafted for it: {m14}")
+# Sunday 10 PM to 1 AM: Midnight in the Desert on its own points, its third hour the next week's Monday midnight to 1 AM
+mi = at.get(((6 * 24 + 22) * H, 'mitdbell'))
+S20 = round(2.4 * H)
+span_of = lambda x: tuple(float(v) for v in x['e'].split('|')[3:5])  # noqa: E731
+check(mi and mi['e'] == 7 * 24 * H and mi['dt'] == '2015-12-20' and cat['sh']['mitdbell'] == {'n': 'Midnight in the Desert', 'a': 'Art Bell', 'c': W.TOP}
+      and 'dreamland' not in cat['sh'], f'Sunday 10 PM to midnight: Midnight in the Desert, ending as the week does: {mi}')
+check(mi and [x['due'] // H for x in mi['p']] == [0, 0, 0, 1, 1, 1] and mi['p'][0]['due'] == 360 and mi['p'][3]['due'] == H + 360
+      and span_of(mi['p'][0])[0] == 0 and abs(span_of(mi['p'][-1])[1] - S20 * 2 / 3) <= 1
+      and all(span_of(a)[1] == span_of(b)[0] for a, b in zip(mi['p'], mi['p'][1:], strict=False)), f'its first two hours, a segment of a third of an hour each: {mi and mi["p"]}')
+m21 = next((s for s in cat['weeks']['2026-12-21'] if s['a'] == 0), None)
+check(m21 and m21['e'] == H and m21['sh'] == 'mitdbell' and m21['dt'] == '2015-12-20' and [x['due'] // H for x in m21['p']] == [0, 0, 0]
+      and m21['p'][0]['due'] == 360 and span_of(m21['p'][0])[0] == span_of(mi['p'][-1])[1] and span_of(m21['p'][-1])[1] == S20,
+      f"Monday 21 Dec, midnight to 1 AM: its third hour, from where Sunday's ended to its end: {m21}")
+last = lambda p: p['due'] + span_of(p)[1] - span_of(p)[0]  # noqa: E731
+check(all(abs(last(p) % H - WP.LAST_END) <= 1 for p in (mi['p'][2], mi['p'][5], m21['p'][2])), 'each hour of it ends at :59')
+m14 = next((s for s in cat['weeks']['2026-12-14'] if s['a'] == 0), None)
+check(m14 and m14['dt'] == '2015-12-11' and span_of(m14['p'][0])[0] == round(2.4 * H * 2 / 3, 1),
+      f"the first week's hour after midnight: the third hour of the Sunday before's, drafted for it: {m14}")
 check(any(r['slot'] == 'bell after midnight' and r['week'] == '2026-12-14' and r['sunday'] == '2026-12-13' for r in rows)
-      and not any(r.get('date') == '1998-12-13' for r in rows if r['slot'] == 'bell sunday'), 'the Sunday before is no Sunday of the weeks')
-check(W.heard(W.split(m21['p'], 100)[0]) == 100 and W.split(m21['p'], 100)[1][0]['e'].endswith('|6460|6660'), 'split cuts a piece in two')
-check(W.split(m21['p'], 300) == ([m21['p'][0]], [m21['p'][1]]), "a cut at a piece's end cuts nothing")
+      and not any(r.get('date') == '2015-12-11' for r in rows if r['slot'] == 'bell sunday'), 'the Sunday before is no Sunday of the weeks')
+check(W.pick_mitd(dt.date(2026, 12, 20), {'2015-12-21': {'id': 'm', 'show': 'Midnight in the Desert', 'files': ['m.mp3'], 'secs': W.MITD_MAX + 1}}, set()) is None,
+      'one too long for its three hours never')
+# Measured (the clocks survey): its hours turn and its segments end where its bumper music starts, or a bumper plays again
+lef = [50] * S20
+for a in (1500, 2700, 2715, 4300, 5640):  # hour 1's break; its hour turning (music, a word over it); hour 2's; hour 3's
+    for t in range(a, a + 10):
+        lef[t] = 4
+clk = {'files': [{'i': 'bell', 'f': 'Midnight in the Desert-0.mp3', 'lef': lef, 'sil': [[3700, 3701, -60]], 'rec': [[1000, 1004, 7], [5630, 5636, 3]]}]}
+cat6, rows6, _s6 = W.draft(dec, 1, survey, nights, weekdays, artbell, laporte, clk)
+mi6 = next(s for s in cat6['weeks']['2026-12-14'] if s['sh'] == 'mitdbell' and s['a'] > 0)
+r6 = next(r for r in rows6 if r['slot'] == 'bell sunday' and r['date'])
+check([span_of(x)[1] for x in mi6['p']] == [1000.0, 1500.0, 2700.0, 3700.5, 4300.0, 5630.0] and r6['seams'] == [0.0, 2700.0, 5630.0] and r6['heard'] == 2,
+      f"measured: its hours turn at its music, its segments end at its breaks, else at a pause: {[x['e'] for x in mi6['p']]}, {r6}")
 lap = {r['day']: r['date'] for r in rows if r['slot'] == 'laporte'}
 check(lap.get('2026-12-19') == '2009-12-19' and lap.get('2026-12-20') == '2005-12-18' and not any(v == '2004-12-26' for v in lap.values()),
       f'The Tech Guy: {lap}')
@@ -203,13 +220,13 @@ tgs = at.get(((5 * 24 + 16) * H, 'laporte'))
 check(tgs and tgs['e'] == (5 * 24 + 19) * H and [x['e'].split('|')[2] for x in tgs['p']][:3] == [f'Saturday 19 December 2009, part {n} of 3' for n in (1, 2, 3)]
       and any('again' in x['e'] for x in tgs['p']), f'Saturday 4 to 7 PM: The Tech Guy, its day in order, again from the top: {tgs and [x["e"] for x in tgs["p"]]}')
 check(cat['sh']['laporte']['n'] == 'The Tech Guy' and W.WD.holds(cat['sh']['laporte']['c']) == 2100, f"The Tech Guy's clock: {cat['sh']['laporte']}")
-# Limbaugh on his own points: Sunday's replay is the segments of Friday's first two hours, due where they were
+# Limbaugh on his own points: Sunday's replay is the segments of Friday's three hours, due where they were
 pts = {'sh': weekdays['sh'], 'weeks': {'2026-12-14': [dict(rush('2009-12-18'), p=[
     {'i': 'r', 'e': f'h{h + 1}.mp3|2200|Friday, part {h + 1} of 3|{a}|{b}', 'due': h * H + d} for h in range(3) for a, b, d in ((0, 700, 360), (700, 1140, 1330), (1140, 2200, 2000))])]}}
 cat4, rows4, _said4 = W.draft(dec, 1, survey, nights, pts)
 li4 = next(s for s in cat4['weeks']['2026-12-14'] if s['sh'] == 'limbaugh' and s['a'] == (6 * 24 + 19) * H)
-check([x['due'] for x in li4['p']] == [360, 1330, 2000, H + 360, H + 1330, H + 2000] and all(x['e'].endswith(' (replay)|' + x['e'].split('|', 3)[3]) for x in li4['p'])
-      and next(r for r in rows4 if r['slot'] == 'limbaugh')['own'] == 6, f"Sunday's Limbaugh on his own points: {li4['p']}")
+check([x['due'] for x in li4['p']] == [h * H + d for h in range(3) for d in (360, 1330, 2000)] and all(x['e'].endswith(' (replay)|' + x['e'].split('|', 3)[3]) for x in li4['p'])
+      and next(r for r in rows4 if r['slot'] == 'limbaugh')['own'] == 9, f"Sunday's Limbaugh on his own points: {li4['p']}")
 cat2, rows2, said2 = W.draft(dec, 1, survey, nights, weekdays)
 check('laporte' not in cat2['sh'] and 'no survey' in said2['laporte'] and 'bell' in said2 and not any(r['slot'] in ('bell saturday', 'bell sunday') for r in rows2), f'no surveys, no slots: {said2}')
 print(f'{len(fails)} FAILURES' if fails else "WEMP's weekend draft: all held")

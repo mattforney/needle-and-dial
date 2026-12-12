@@ -11,22 +11,25 @@ Matt's calls of 10 and 11 Dec 2026. WEMP's weekends, in Eastern time:
   Sunday 1 to 5 AM     Heather Wade, Saturday night's
   Sunday 5 to 9 AM     the same night of Heather Wade again: a replay
   Sunday 4 to 7 PM     The Tech Guy, a Sunday of its own
-  Sunday 7 to 9 PM     The Rush Limbaugh Show, two hours (the Archive has him an hour a file, so two hours make a slot;
-                       many of his affiliates aired a best-of on weekends)
-  Sunday 10 PM to 1 AM Art Bell's Dreamland, a Sunday's, or his Midnight in the Desert
+  Sunday 7 to 10 PM    The Rush Limbaugh Show, Friday's three hours again (many of his affiliates aired a best-of
+                       on weekends)
+  Sunday 10 PM to 1 AM Art Bell's Midnight in the Desert, its three hours
   Monday 1 to 5 AM     Heather Wade, Sunday night's
 The weekend's other hours are fill for now: WEMP is heard in them only before KOTW's sign-on and after its sign-off.
-The week turns at midnight on Sunday, so Dreamland's three hours are two slots (Matt's call of 12 Dec 2026: the hour
-after midnight carries on whichever Dreamland was playing): Sunday's, 10 PM to midnight, in its week, and the next
-week's Monday midnight to 1 AM. Its recording, and as much of it again from the top as three hours need, is cut in two
-where SUNDAY_HOLDS of it has played: Sunday's two hours hold 2 x 54 minutes of it, less two minutes to spare, so it
-always ends before midnight, a little fill after it; the rest plays from the top of the next hour. The first week's
-hour after midnight carries on the Dreamland of the Sunday before it, drafted for that alone.
 
-Sunday's Limbaugh is Friday's first two hours again (on his own points, Friday's are: those hours' segments, due
-where they were). WEMP has him from 3 to 6 PM on weekdays, but 840 is KOTW's until
-its sign-off (5:38 to 9:51 PM Eastern through the year), so WEMP's listeners hear at most the last twenty minutes of his
-third hour: his first two are new to them on Sunday.
+Sunday's Limbaugh is Friday's show again, its three hours (Matt's call of 12 Dec 2026; on his own points, Friday's are:
+those hours' segments, due where they were). WEMP has him from 3 to 6 PM on weekdays, but 840 is KOTW's until its
+sign-off (5:38 to 9:51 PM Eastern through the year), so WEMP's listeners hear at most the last twenty minutes of his
+third hour: the rest is new to them on Sunday.
+
+Sunday night is Art Bell's Midnight in the Desert from 10 PM to 1 AM (Matt's call of 12 Dec 2026, in place of
+Dreamland: a two-hour show in under two hours of recording, where Midnight in the Desert ran three and the Archive has
+more of it). The week turns at midnight on Sunday, so its three hours are two slots: its first two in Sunday's, 10 PM
+to midnight, and its third in the next week's Monday midnight to 1 AM. Its recordings have the breaks cut out (2.2 to
+2.6 hours of a three-hour show), so it plays on its own points (tools/wemp_points.py night()): each hour of the show an
+hour of the slot, from where the hour begins in the recording (CLOCKS: measured by research/wemp/clocks.py where its
+hours open; else its thirds), cut in three at its pauses, from :06 to :59. The first week's hour after midnight is the
+third hour of the Midnight in the Desert of the Sunday before it, drafted for that alone.
 
 Heather Wade's episodes come from the fifth survey pass (DATA/weekends.json.gz, research/library/survey.py's weekends
 part): her own uploads, a recording a night, under CC BY-NC-ND. Her shows aired on weeknights, so a weekend night takes
@@ -42,10 +45,9 @@ already. Her early 2018 nights are Midnight in the Desert's; from that summer he
 Art Bell's weekend shows come from the fourth pass's every night of his (DATA/artbell.json.gz), as his weeknights do,
 and never a night the weeknights' draft has: Saturday evening's is the Coast to Coast AM of its date in the nearest year
 before the one sharing its calendar, else within three days of it in those years (the nearest year, then the nearest
-date); Sunday's is the Dreamland of its date in the year sharing the calendar, else a Sunday's within three days in any
-year (the year nearest 1998 first), else the nearest time of year it has, else his Midnight in the Desert of the nearest
-date. A night counts as one recording, of two hours or more for Coast to Coast AM and an hour and a quarter for
-Dreamland.
+date). Sunday's is the Midnight in the Desert of its date in a year sharing the calendar (he hosted it in 2015, which
+shares 2026's, but on weeknights), else of the nearest time of year he has. A night counts as one recording, of two
+hours or more, and for Midnight in the Desert no more than MITD_MAX, what its three hours hold on its points.
 
 The Tech Guy's days come from the seventh pass (DATA/laporte.json.gz): a weekend day is matched as a weekday is, and
 counts with at least FULL of it the Archive gives anyone and no more than its slot's hours and a quarter.
@@ -55,8 +57,8 @@ May 2024 to March 2025 that the Archive gives anyone. A Saturday is matched as a
 counts if both its hours are there.
 
 The clocks, until each show's own is measured from its recordings: Heather Wade's recordings run about as long as her
-show did, her own breaks in them, so WEMP adds only its top of the hour (6:00, the legal ID and the news), and so do
-Dreamland's (a two-hour show in about 1.85 hours of recording); RM World Travel's and The Tech Guy's are WEMP's breaks
+show did, her own breaks in them, so WEMP adds only its top of the hour (6:00, the legal ID and the news); Midnight in the
+Desert is on its own points (above); RM World Travel's and The Tech Guy's are WEMP's breaks
 around what an hour of each holds, as the weekdays' are; Coast to Coast AM and Limbaugh keep theirs.
 A replay is the same pieces again, each marked "(replay)" in its title, from the top of its slot; the pieces that
 play the show again from the top keep their own title.
@@ -81,12 +83,14 @@ import wemp_points as WP  # noqa: E402  (a show on its own points)
 SAT, SUN = 5, 6  # days after Monday
 NIGHT = (1, 5)  # Heather Wade's nights and the replays' first block: 1 to 5 AM Eastern
 REPLAY = (5, 9)  # the replays: 5 to 9 AM Eastern
-EVENING = (19, 21)  # Rudy Maxa on Saturday, Limbaugh on Sunday: 7 to 9 PM Eastern
+EVENING = (19, 21)  # Rudy Maxa on Saturday: 7 to 9 PM Eastern
+LIMBAUGH_SUN = (19, 22)  # Limbaugh on Sunday: 7 to 10 PM Eastern, Friday's three hours again
 AFTERNOON = (16, 19)  # The Tech Guy: 4 to 7 PM Eastern
 BELL_SAT = (21, 25)  # Art Bell, an earlier year's: Saturday 9 PM to 1 AM Eastern
-BELL_SUN = (22, 25)  # Dreamland: Sunday 10 PM to 1 AM Eastern, the hour after midnight the next week's
-SUNDAY_HOLDS = 2 * 3240 - 120  # what of Dreamland plays before midnight: two hours of the TOP clock, less two minutes
-DREAM_FULL = int(1.25 * 3600)  # the least of a Dreamland that counts
+BELL_SUN = (22, 25)  # Midnight in the Desert: Sunday 10 PM to 1 AM Eastern, the hour after midnight the next week's
+MITD = ('mitdbell', 'Midnight in the Desert', 'Art Bell')
+MITD_FULL = 2 * 3600  # the least of a Midnight in the Desert that counts
+MITD_MAX = 3 * (WP.LAST_END - WP.TOP_BACK - (WP.PARTS - 1) * WP.MIN_BREAK)  # the most its three hours hold: 2:33:00
 LAPORTE_FULL = 90 * 60  # the least of a day of The Tech Guy that counts
 LAPORTE = ('laporte', 'The Tech Guy', 'Leo Laporte')
 WADE_FULL = int(2.5 * 3600)  # the least of a night that counts
@@ -252,27 +256,49 @@ def pick_earlier(night, best, used):
     return k, f'{k[:4]}, {abs(off)} day{"s" if abs(off) > 1 else ""} {"later" if off > 0 else "earlier"}'
 
 
-def pick_dreamland(night, best, used):
-    """Sunday's Art Bell for the Sunday of date night: (a date, its show, how it matched): a Dreamland, else his
-    Midnight in the Desert; or None."""
-    y = WN.twin(night.year)
-    dl = lambda k: dt.date.fromisoformat(k).weekday() == 6 and bell_counts(best.get(k), k, used, 'Dreamland', DREAM_FULL)  # noqa: E731
-    k = f'{y}-{night:%m-%d}'
-    if k in best and dl(k):
-        return k, 'Dreamland', f'same date, {y}'
-    near = [(abs(int(k[:4]) - WD.ERA), -int(k[:4]), abs(off), k, off) for k in best if dl(k) and abs(off := near_off(dt.date.fromisoformat(k), night)) <= 3]
-    if near:
-        _, _, _, k, off = min(near)
-        return k, 'Dreamland', f'Sunday {dt.date.fromisoformat(k):%d %b %Y}' + (f', {abs(off)} day{"s" if abs(off) > 1 else ""} {"later" if off > 0 else "earlier"}' if off else '')
-    far = [(abs(near_off(dt.date.fromisoformat(k), night)), abs(int(k[:4]) - WD.ERA), k) for k in best if dl(k)]
-    if far:
-        gap, _, k = min(far)
-        return k, 'Dreamland', f'Sunday {dt.date.fromisoformat(k):%d %b %Y}: the nearest time of year it has, {gap} days off'
-    mitd = [(abs(near_off(dt.date.fromisoformat(k), night)), k) for k in best if bell_counts(best.get(k), k, used, 'Midnight in the Desert', WN.FULL)]
-    if mitd:
-        gap, k = min(mitd)
-        return k, 'Midnight in the Desert', f'{dt.date.fromisoformat(k):%a %d %b %Y}, {gap} days off: no Dreamland left'
-    return None
+def pick_mitd(night, best, used):
+    """Sunday's Midnight in the Desert for the Sunday of date night: (a date, how it matched), or None."""
+    ok = lambda k: bell_counts(best.get(k), k, used, MITD[1], MITD_FULL) and best[k]['secs'] <= MITD_MAX  # noqa: E731
+    for y in WD.twins(night.year):
+        if ok(k := f'{y}-{night:%m-%d}'):
+            return k, f'same date, {y}'
+    far = [(abs(near_off(dt.date.fromisoformat(k), night)), k) for k in best if ok(k)]
+    if not far:
+        return None
+    gap, k = min(far)
+    return k, f'{dt.date.fromisoformat(k):%a %d %b %Y}: the nearest time of year he has, {gap} days off'
+
+
+def hours_of(clocks, item, f, secs):
+    """Where a night's hours begin in its recording, its own breaks (where its music starts, or a recording it plays
+    again, a bumper or an ID) and its pauses, from the clocks survey's measure of the show: (seams, how many were heard,
+    marks, pauses), or Nones without it."""
+    rec = next((x for x in (clocks or {}).get('files', []) if x['i'] == item and x['f'] == f and 'lef' in x), None)
+    if not rec:
+        return None, 0, (), None
+    marks = []
+    for m in sorted({float(a) for a, _b in WP.music(rec['lef'])} | {float(a) for a, _b, _c in rec.get('rec', [])}):
+        if not marks or m - marks[-1] > WP.MUSIC_JOIN:  # one break: its music and what plays again in it, from its start
+            marks.append(m)
+    seams, heard = WP.seams_from([(m, m) for m in marks], secs, pauses=rec['sil'])
+    return seams, heard, marks, rec['sil']
+
+
+def mitd_title(f):
+    """A Midnight in the Desert's title, from its file name: its guests or subject."""
+    return re.sub(r'^MITD\s*-\s*', '', WN.topic(f))
+
+
+def mitd_night(b, clocks=None):
+    """A Sunday night's Midnight in the Desert on its own points: its three hours' pieces, due from Sunday 10 PM, and a
+    row for the summary. clocks: research/wemp/clocks.py's measure of the show, for where its hours open and its pauses."""
+    f, secs = b['files'][0], b['secs']
+    seams, heard, marks, pauses = hours_of(clocks, b['id'], f, secs)
+    p = WP.night(b['id'], f, secs, mitd_title(f), seams, pauses, marks=marks)
+    cuts = [float(x['e'].split('|')[4]) for x in p][:-1]
+    row = {'title': mitd_title(f), 'show': MITD[1], 'hours': round(secs / 3600, 2), 'heard': heard, 'measured': pauses is not None,
+           'seams': seams or [round(secs * h / 3, 1) for h in range(3)], 'at_music': sum(1 for c in cuts if c in marks)}
+    return p, row
 
 
 def day_pieces(b, aired, room):
@@ -319,42 +345,10 @@ def heard(p):
     return sum(b - a for a, b in map(stretch, p))
 
 
-def split(p, at):
-    """Pieces cut where `at` seconds of their sound have played: those before, and those after (a piece cut in two
-    plays its stretch on either side of the cut)."""
-    before, after, t = [], [], 0.0
-    for x in p:
-        a, b = stretch(x)
-        if t + b - a <= at:
-            before.append(x)
-        elif t >= at:
-            after.append(x)
-        else:
-            f, c = x['e'].split('|')[:3], round(a + at - t, 1)
-            before.append(dict(x, e='|'.join(f + [WP.num(a), WP.num(c)])))
-            after.append(dict(x, e='|'.join(f + [WP.num(c), WP.num(b)])))
-        t += b - a
-    return before, after
-
-
-def sunday_night(artbell, got):
-    """A Sunday night's Dreamland (or Midnight in the Desert), got pick_dreamland's: its recording and as much of it again
-    from the top as Sunday's three hours hold, cut where Sunday's two hours before midnight end. Returns the pieces
-    before midnight, those after it, the show's key, and a row for the summary."""
-    d, show, how = got
-    b = artbell[d]
-    f, secs, t = b['files'][0], b['secs'], WN.topic(b['files'][0])
-    droom = (BELL_SUN[1] - BELL_SUN[0]) * WD.holds(TOP)
-    p = [{'i': b['id'], 'e': f'{f}|{secs}|{t}'}] + ([{'i': b['id'], 'e': f'{f}|{secs}|{t} (again, from the top)|0|{min(secs, droom - secs + WD.SPARE)}'}] if secs < droom else [])
-    before, after = split(p, SUNDAY_HOLDS)
-    key = 'dreamland' if show == 'Dreamland' else 'mitdbell'
-    return before, after, key, {'date': d, 'how': how, 'title': t, 'show': show, 'hours': round(secs / 3600, 2)}
-
-
-def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None):
+def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, clocks=None):
     """The weekend slots of the weeks from monday: the catalog's shows and each week's slots, a row a slot, and what's
     left out for want of a survey. artbell: the fourth pass's best night of each date; laporte: the seventh pass's best
-    day of each date of The Tech Guy."""
+    day of each date of The Tech Guy; clocks: the clocks survey's measure of Midnight in the Desert."""
     wade, maxa = wade_days(survey), maxa_days(survey)
     sh, out, rows, used, used_maxa, used_lap, said, carry = {}, {}, [], set(), set(), set(), {}, {}
     used_bell = {s['dt'] for wk in (nights.get('weeks') or {}).values() for s in wk}  # none of the weeknights' again
@@ -421,17 +415,17 @@ def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None):
             rows.append({'slot': 'maxa', 'week': wk, 'day': sat.isoformat(), 'date': d, 'how': how, 'hours': round(sum(f[1] for f in b['files']) / 3600, 2)})
         else:
             rows.append({'slot': 'maxa', 'week': wk, 'day': sat.isoformat(), 'date': None})
-        # Sunday 7 to 9 PM: Friday's first two hours of Limbaugh again (on his own points, those hours' segments)
+        # Sunday 7 to 10 PM: Friday's three hours of Limbaugh again (on his own points, those hours' segments)
         fri = next((s for s in weekdays.get('weeks', {}).get(wk, []) if s['sh'] == 'limbaugh' and s['a'] == (4 * 24 + 15) * 3600), None)
-        two = None
+        hours, three = LIMBAUGH_SUN[1] - LIMBAUGH_SUN[0], None
         if fri and any('due' in x for x in fri['p']):
-            two = [x for x in fri['p'] if x.get('due', 0) < (EVENING[1] - EVENING[0]) * 3600]
-        elif fri and len(fri['p']) >= 2:
-            two = fri['p'][:2]
-        if two:
-            a, e = span(mon, SUN, *EVENING)
-            slots.append({'a': a, 'e': e, 'sh': 'limbaugh', 'dt': fri['dt'], 'p': replayed(two)})
-            rows.append({'slot': 'limbaugh', 'week': wk, 'date': fri['dt'], 'hours': round(heard(two) / 3600, 2), 'own': sum('due' in x for x in two)})
+            three = [x for x in fri['p'] if x.get('due', 0) < hours * 3600]
+        elif fri and len(fri['p']) >= hours:
+            three = fri['p'][:hours]
+        if three:
+            a, e = span(mon, SUN, *LIMBAUGH_SUN)
+            slots.append({'a': a, 'e': e, 'sh': 'limbaugh', 'dt': fri['dt'], 'p': replayed(three)})
+            rows.append({'slot': 'limbaugh', 'week': wk, 'date': fri['dt'], 'hours': round(heard(three) / 3600, 2), 'own': sum('due' in x for x in three)})
         else:
             rows.append({'slot': 'limbaugh', 'week': wk, 'date': None})
         # Saturday and Sunday 4 to 7 PM: The Tech Guy
@@ -466,42 +460,43 @@ def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None):
             else:
                 rows.append({'slot': 'bell saturday', 'week': wk, 'day': sat.isoformat(), 'date': None})
             # Sunday 10 PM to midnight: Dreamland, or Midnight in the Desert; the hour after midnight is the next week's
+            # Sunday 10 PM to midnight: Midnight in the Desert's first two hours; its third is the next week's, Monday
+            # midnight to 1 AM
             sun = mon + dt.timedelta(days=SUN)
-            got = pick_dreamland(sun, artbell, used_bell)
+            got = pick_mitd(sun, artbell, used_bell)
             if got:
                 used_bell.add(got[0])
-                before, after, key, row = sunday_night(artbell, got)
-                sh.setdefault(key, {'n': got[1], 'a': 'Art Bell', 'c': TOP})
+                p, row = mitd_night(artbell[got[0]], clocks)
+                sh.setdefault(MITD[0], {'n': MITD[1], 'a': MITD[2], 'c': TOP})
                 a, e = span(mon, SUN, BELL_SUN[0], 24)
-                slots.append({'a': a, 'e': e, 'sh': key, 'dt': got[0], 'p': before})
-                rows.append(dict(row, slot='bell sunday', week=wk, day=sun.isoformat()))
-                if after:
-                    carry[w + 1] = (key, got[0], after, row)
+                slots.append({'a': a, 'e': e, 'sh': MITD[0], 'dt': got[0], 'p': [x for x in p if x['due'] < (24 - BELL_SUN[0]) * 3600]})
+                rows.append(dict(row, slot='bell sunday', week=wk, day=sun.isoformat(), date=got[0], how=got[1]))
+                carry[w + 1] = (got[0], p, row)
             else:
                 rows.append({'slot': 'bell sunday', 'week': wk, 'day': sun.isoformat(), 'date': None})
         if slots:
             out[wk] = slots
     if artbell is not None and weeks:
-        # The first week's hour after midnight: the Dreamland of the Sunday before it, drafted for that alone (after the
+        # The first week's hour after midnight: the third hour of the Sunday before's, drafted for that alone (after the
         # weeks' own, so theirs are as they'd be without it)
-        got = pick_dreamland(monday - dt.timedelta(days=1), artbell, used_bell)
+        before = monday - dt.timedelta(days=1)
+        got = pick_mitd(before, artbell, used_bell)
         if got:
             used_bell.add(got[0])
-            _before, after, key, row = sunday_night(artbell, got)
-            if after:
-                carry[0] = (key, got[0], after, dict(row, day=(monday - dt.timedelta(days=1)).isoformat()))
-    for w, (key, d, after, row) in sorted(carry.items()):
+            p, row = mitd_night(artbell[got[0]], clocks)
+            carry[0] = (got[0], p, dict(row, day=before.isoformat(), how=got[1]))
+    for w, (d, p, row) in sorted(carry.items()):
         if w >= weeks:
             continue
         mon = monday + dt.timedelta(days=7 * w)
         wk = mon.isoformat()
-        sh.setdefault(key, {'n': row['show'], 'a': 'Art Bell', 'c': TOP})
+        sh.setdefault(MITD[0], {'n': MITD[1], 'a': MITD[2], 'c': TOP})
         a, e = span(mon, 0, 0, BELL_SUN[1] - 24)
-        out.setdefault(wk, []).append({'a': a, 'e': e, 'sh': key, 'dt': d, 'p': after})
+        late = (24 - BELL_SUN[0]) * 3600
+        after = [dict(x, due=x['due'] - late) for x in p if x['due'] >= late]
+        out.setdefault(wk, []).append({'a': a, 'e': e, 'sh': MITD[0], 'dt': d, 'p': after})
         rows.append({'slot': 'bell after midnight', 'week': wk, 'date': d, 'title': row['title'], 'show': row['show'],
-                     'from': stretch(after[0])[0], 'first_again': '(again, from the top)' in after[0]['e'],
-                     'again': any('(again, from the top)' in x['e'] for x in after[1:]), 'left': heard(after),
-                     'sunday': row.get('day')})
+                     'from': stretch(after[0])[0], 'sunday': row.get('day'), 'how': row.get('how')})
     for wk in out:
         out[wk].sort(key=lambda s: s['a'])
     if any(r['slot'] == 'limbaugh' and r['date'] for r in rows):
@@ -514,13 +509,13 @@ def markdown(cat, rows, said, monday, weeks):
     day = lambda d: f'{dt.date.fromisoformat(d):%a %d %b %Y}'  # noqa: E731
     L = [f"# WEMP's weekends: a draft from {monday.isoformat()}, {weeks} week{'s' if weeks > 1 else ''}", '',
          "Made by `tools/wemp_weekends.py`. The Tech Guy has the afternoons, 4 to 7 PM Eastern, each day matched as a weekday is; "
-         "RM World Travel has Saturday 7 to 9 PM and Rush Limbaugh Sunday 7 to 9 PM, Friday's first two hours again; Art Bell has "
-         "Saturday 9 PM to 1 AM, a Coast to Coast AM from an earlier year, and Sunday 10 PM to 1 AM, a Dreamland (the hour after "
-         "midnight is the next week's, and carries on where Sunday's stopped); Heather "
+         "RM World Travel has Saturday 7 to 9 PM and Rush Limbaugh Sunday 7 to 10 PM, Friday's three hours again; Art Bell has "
+         "Saturday 9 PM to 1 AM, a Coast to Coast AM from an earlier year, and Sunday 10 PM to 1 AM, a Midnight in the Desert on "
+         "its own points (its third hour after midnight is the next week's); Heather "
          "Wade has Saturday and Sunday nights, 1 to 5 AM, each the episode of the nearest date (her shows aired on weeknights); "
          "and Friday night's Coast to Coast AM and Saturday night's Heather Wade play again from 5 to 9 AM.", '']
     L += [f'- {k}: {v}.' for k, v in sorted(said.items())]
-    for key in ('laporte', 'maxa', 'limbaugh', 'c2c', 'dreamland', 'mitdbell', 'mitd', 'nye'):
+    for key in ('laporte', 'maxa', 'limbaugh', 'c2c', 'mitd', 'nye'):
         if key in cat['sh']:
             c = cat['sh'][key]['c']
             L.append(f"- {cat['sh'][key]['n']} ({cat['sh'][key]['a']}): " + ', '.join(f'{b[2]} {hm(b[0])} for {hm(b[1])}' for b in c) +
@@ -531,7 +526,7 @@ def markdown(cat, rows, said, monday, weeks):
     L += ['', '## RM World Travel, Saturday 7 to 9 PM', '', '| Saturday | Show of | How it matches | Hours |', '|---|---|---|---|']
     for r in (r for r in rows if r['slot'] == 'maxa'):
         L.append(f"| {day(r['day'])} | " + (f"{day(r['date'])} | {r['how']} | {r['hours']} |" if r['date'] else 'none found | | |'))
-    L += ['', "## The Rush Limbaugh Show, Sunday 7 to 9 PM: Friday's first two hours again", '', "| Week of | Friday's show of | Hours | Played |", '|---|---|---|---|']
+    L += ['', "## The Rush Limbaugh Show, Sunday 7 to 10 PM: Friday's three hours again", '', "| Week of | Friday's show of | Hours | Played |", '|---|---|---|---|']
     for r in (r for r in rows if r['slot'] == 'limbaugh'):
         L.append(f"| {r['week']} | " + (f"{day(r['date'])} | {r['hours']} | {'on his own points, ' + str(r['own']) + ' segments' if r.get('own') else 'on the clock'} |" if r['date'] else 'none | | |'))
     L += ['', '## Art Bell, Saturday 9 PM to 1 AM and Sunday 10 PM to 1 AM', '', '| Day | Show | Night of | Title | How it matches | Hours |', '|---|---|---|---|---|---|']
@@ -539,13 +534,17 @@ def markdown(cat, rows, said, monday, weeks):
         show = r.get('show', 'Coast to Coast AM')
         L.append(f"| {day(r['day'])} | " + (f"{show} | {day(r['date'])} | {r['title']} | {r['how']} | {r['hours']} |" if r['date'] else 'none | | | | |'))
     hms = lambda x: f'{int(x) // 3600}:{int(x) % 3600 // 60:02d}:{int(x) % 60:02d}'  # noqa: E731
-    L += ['', "Sunday's Dreamland plays until " + hms(SUNDAY_HOLDS) + " of it has played, a little before midnight; the next week's "
-          "Monday midnight to 1 AM carries on from there, after the top of the hour.", '',
-          '| Monday | Carries on | Night of | From | Then |', '|---|---|---|---|---|']
+    L += ['', "Midnight in the Desert plays on its own points: each hour of the show an hour of the slot, from :06 to :59, its "
+          "hours turning and its segments ending where its bumper music starts (the clocks survey's measure), else at its "
+          "thirds and its pauses:", '',
+          '| Sunday | Night of | Its hours begin | Turns heard | Segments ending at its music |', '|---|---|---|---|---|']
+    for r in (r for r in rows if r['slot'] == 'bell sunday' and r.get('date')):
+        L.append(f"| {day(r['day'])} | {day(r['date'])} | {', '.join(hms(x) for x in r['seams'])} | "
+                 f"{str(r['heard']) + ' of 2' if r['measured'] else 'not measured: its thirds'} | {str(r['at_music']) + ' of 8' if r['measured'] else '—'} |")
+    L += ['', "Its third hour is the next week's Monday midnight to 1 AM:", '', '| Monday | Its third hour | Night of | From |', '|---|---|---|---|']
     for r in (r for r in rows if r['slot'] == 'bell after midnight'):
-        L.append(f"| {day(r['week'])} | {r['show']}: {r['title']}{' (the Sunday before the first week, drafted for this hour)' if r.get('sunday') else ''} | "
-                 f"{day(r['date'])} | {hms(r['from'])}{' of it again from the top' if r['first_again'] else ''} | "
-                 f"{'its end, then again from the top' if r['again'] else 'until 1 AM' if r['left'] > WD.holds(TOP) else 'to its end'} |")
+        L.append(f"| {day(r['week'])} | {r['title']}{' (the Sunday before the first week, drafted for this hour: ' + r['how'] + ')' if r.get('sunday') else ''} | "
+                 f"{day(r['date'])} | {hms(r['from'])} |")
     L += ['', "## Heather Wade, Saturday and Sunday nights, 1 to 5 AM", '', '| Night | Episode | Show | How it matches | Hours | Again from the top |', '|---|---|---|---|---|---|']
     for r in (r for r in rows if r['slot'] == 'wade'):
         n = dt.date.fromisoformat(r['night'])
@@ -582,7 +581,12 @@ def main():
     for name in ('weeknights', 'weekdays'):
         with open(os.path.join(a.drafts, name + '.json'), encoding='utf-8') as f:
             drafts[name] = json.load(f)
-    cat, rows, said = draft(monday, a.weeks, survey, drafts['weeknights'], drafts['weekdays'], more.get('artbell'), more.get('laporte'))
+    clocks = None
+    path = os.path.join(a.data, f'clocks_{MITD[0]}.json.gz')
+    if os.path.exists(path):
+        with gzip.open(path, 'rt', encoding='utf-8') as f:
+            clocks = json.load(f)
+    cat, rows, said = draft(monday, a.weeks, survey, drafts['weeknights'], drafts['weekdays'], more.get('artbell'), more.get('laporte'), clocks)
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekends.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)
