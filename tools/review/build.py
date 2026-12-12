@@ -39,11 +39,19 @@ def inline(x):
     return json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
 
 
+def js_quoted(v):
+    """Words for inside a single-quoted string in a page's script: backslashes, quotes and line ends escaped, and '<', so
+    no words can end the string or the script ("840's announcers" ended the picks' string, 11 Dec 2026)."""
+    return (v.replace('\\', '\\\\').replace("'", "\\'").replace('\n', '\\n').replace('\r', '\\r')
+            .replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
+
+
 def fill(template, words):
-    """The template with each __NAME__ replaced by words[name], every placeholder filled but the data's (__DATA__)."""
+    """The template with each __NAME__ replaced by words[name], every placeholder filled but the data's (__DATA__): as
+    written in the page's HTML, escaped inside a quoted string of its script ('__KEY__', '__PICKS__...')."""
     page = (HERE / 'templates' / template).read_text(encoding='utf-8')
     for k, v in words.items():
-        page = page.replace(f'__{k.upper()}__', v)
+        page = page.replace(f"'__{k.upper()}__", "'" + js_quoted(v)).replace(f'__{k.upper()}__', v)
     left = sorted(set(re.findall(r'__[A-Z_]+__', page)) - {'__DATA__'})
     if left:
         sys.exit(f'{template}: no wording for {", ".join(left)}')
