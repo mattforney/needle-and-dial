@@ -1,0 +1,6 @@
+{"_": "Stretches of a recording that don't air, [from, to] in seconds, by item and file (tools/wemp_weekdays.py). Matt's call of 12 Dec 2026: Tom Leykis's Christmas best-of of 26 Dec 2003 keeps its show and loses its ads. Each cut is an ad break as research/wemp/clocks.py measured it (the 30-second spots that recur across the show's files, joined where at most a minute apart, from the quiet before the first to the quiet after the last), not yet heard.",
+"tom-leykis-klsx-show-pt-3": {
+"leykis20031226_hr1.bestof.mp3": [[397.6, 623.3], [1374.8, 1674.9], [2369.8, 2459.8], [2779.2, 2995.6]],
+"leykis20031226_hr2.bestof.mp3": [[758.1, 1032.3], [1381.6, 1681.8], [2184.8, 2280.5], [2648.3, 2828.6]],
+"leykis20031226_hr3.bestof.mp3": [[857.1, 1085.9]]
+}}

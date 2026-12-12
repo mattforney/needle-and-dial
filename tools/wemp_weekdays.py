@@ -10,6 +10,9 @@ Matt's calls of 10 Dec 2026 (night). WEMP's weekdays, in Eastern time:
 Art Bell's Coast to Coast AM has 1 to 5 AM (tools/wemp_draft.py). From 10 AM to 3 PM WEMP is never heard: KOTW has 840
 then all year (its sign-on is between 6:33 and 8:47 AM Eastern, its sign-off between 5:38 and 9:51 PM).
 
+A day's recordings play whole but for what research/wemp/cuts.json takes out of them (Tom Leykis's Christmas best-of of
+26 Dec 2003 loses its ads, as measured; the hours counted are what airs).
+
 Each day's show comes from the sixth survey pass's every day of the show on the Archive (DATA/<show>.json.gz, written
 by research/library/survey.py), played from the item that holds the most of it and that the Archive gives anyone (no
 stream-only item, no private file). For a weekday on the air, the same rules for every show:
@@ -55,6 +58,9 @@ SHOWS = [
 FIXED = [[0, 360, 'top'], [1790, 250, 'hard'], [3470, 130, 'hard']]  # WEMP's breaks around every show, as C2C's clock
 FLOATS = (720, 2520)  # the two floating breaks, from :12 and :42
 SPARE = 900  # the show again from the top runs this much past what the slot holds, so the engine ends it at a break
+# Stretches of a recording that don't air, by item and file (a best-of's ads: Matt's call of 12 Dec 2026)
+with open(os.path.join(ROOT, 'research', 'wemp', 'cuts.json'), encoding='utf-8') as _f:
+    CUTS = {k: v for k, v in json.load(_f).items() if k != '_'}
 ERA = 1998  # the year a show's day is matched nearest to: WEMP leans on the 1990s and 2000s, and 1998 is 2026's
 # What an hour of a show holds is kept between 35 and 45 minutes, a talk hour's usual: a show whose recordings hold less of
 # a day than its slot (Imus's run about two of his four hours, as KCAA carried them) still gets an hour's usual breaks.
@@ -139,6 +145,21 @@ def most_of(h0, h1):
     return (h1 - h0) * 3600 * 1.25
 
 
+def stretches(item, fs):
+    """A day's files as the stretches of them that air, in order: (index, file, from, to), each file whole but where
+    CUTS takes stretches out of it."""
+    out = []
+    for i, f in enumerate(fs):
+        a = 0.0
+        for c0, c1 in sorted(CUTS.get(item, {}).get(f[0], [])):
+            if c0 - a >= 1:
+                out.append((i, f, a, c0))
+            a = max(a, c1)
+        if f[1] - a >= 1:
+            out.append((i, f, a, f[1]))
+    return out
+
+
 def title(day, i, n):
     """A piece's title: the day the show aired, and which of its files."""
     return f'{day:%A} {day.day} {day:%B %Y}' + (f', part {i + 1} of {n}' if n > 1 else '')
@@ -173,13 +194,18 @@ def draft(monday, weeks, data, points=None):
                 b, aired = best[d], dt.date.fromisoformat(d)
                 fs, secs = playable(b)
                 own = WP.pieces(b['id'], [(f[0], f[1], title(aired, i, len(fs))) for i, f in enumerate(fs)], points.get(key), h1 - h0)
-                p = own or [{'i': b['id'], 'e': f'{f[0]}|{round(f[1])}|{title(aired, i, len(fs))}'} for i, f in enumerate(fs)]
+                st = stretches(b['id'], fs)
+                whole = lambda f, a, z: a == 0 and z == f[1]  # noqa: E731
+                p = own or [{'i': b['id'], 'e': f'{f[0]}|{round(f[1])}|{title(aired, i, len(fs))}' + ('' if whole(f, a, z) else f'|{WP.num(a)}|{WP.num(z)}')}
+                            for i, f, a, z in st]
+                cut, secs = secs - sum(z - a for _i, _f, a, z in st), sum(z - a for _i, _f, a, z in st)
                 again, need = 0, (round(min(secs, room - secs + SPARE)) if secs < room and not own else 0)
-                for i, f in enumerate(fs):  # from the top again, as much as the slot needs
+                for i, f, a, z in st:  # from the top again, as much as the slot needs
                     if need <= 0:
                         break
-                    take = min(round(f[1]), need)
-                    p.append({'i': b['id'], 'e': f'{f[0]}|{round(f[1])}|{title(aired, i, len(fs))} (again, from the top)' + (f'|0|{take}' if take < round(f[1]) else '')})
+                    take = min(round(z - a), need)
+                    t = f'{f[0]}|{round(f[1])}|{title(aired, i, len(fs))} (again, from the top)'
+                    p.append({'i': b['id'], 'e': t + ((f'|0|{take}' if take < round(f[1]) else '') if whole(f, a, z) else f'|{WP.num(a)}|{WP.num(a + take)}')})
                     again += take
                     need -= take
                 # A weekday's slot never spans a change of the clocks (those come on Sunday mornings), so its place in the
@@ -187,7 +213,7 @@ def draft(monday, weeks, data, points=None):
                 a = (n * 24 + h0) * 3600
                 out.setdefault(ndlib.week_date(k), []).append({'a': a, 'e': a + (h1 - h0) * 3600, 'sh': key, 'dt': d, 'p': p})
                 rows.append({'show': key, 'day': day.isoformat(), 'date': d, 'how': how, 'hours': round(secs / 3600, 2), 'files': len(fs),
-                             'again_min': round(again / 60), 'item': b['id'], 'own': len(own) if own else 0})
+                             'again_min': round(again / 60), 'item': b['id'], 'own': len(own) if own else 0, 'cut_min': round(cut / 60)})
     for v in out.values():
         v.sort(key=lambda s: s['a'])
     return {'sh': sh, 'weeks': out}, rows, said
@@ -219,7 +245,7 @@ def markdown(cat, rows, said, monday, weeks):
             if not r['date']:
                 L.append(f'| {day:%a %d %b %Y} | none found | | | | |')
                 continue
-            L.append(f"| {day:%a %d %b %Y} | {dt.date.fromisoformat(r['date']):%a %d %b %Y} | {r['how']} | {r['hours']} | {r['files']} | "
+            L.append(f"| {day:%a %d %b %Y} | {dt.date.fromisoformat(r['date']):%a %d %b %Y}{' (its ads cut: ' + str(r['cut_min']) + ' min)' if r.get('cut_min') else ''} | {r['how']} | {r['hours']} | {r['files']} | "
                      f"{'— (its own points: ' + str(r['own']) + ' segments)' if r.get('own') else str(r['again_min']) + ' min' if r['again_min'] else '—'} |")
         L.append('')
     return '\n'.join(L)

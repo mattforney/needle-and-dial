@@ -93,7 +93,7 @@ Clock: top 0:00 for 6:00, float 12:00 for 5:40, hard 29:50 for 4:10, float 42:00
 | Tue 22 Dec 2026 | Tue 20 Dec 2005 | same weekday, 2005, 2 days earlier | 2.39 | 4 | 17 min |
 | Wed 23 Dec 2026 | Wed 22 Dec 2004 | same weekday, 2004, 1 day earlier | 2.37 | 4 | 18 min |
 | Thu 24 Dec 2026 | Thu 22 Dec 2005 | same weekday, 2005, 2 days earlier | 2.39 | 4 | 17 min |
-| Fri 25 Dec 2026 | Fri 26 Dec 2003 | same weekday, 2003, 1 day later | 2.97 | 4 | — |
+| Fri 25 Dec 2026 | Fri 26 Dec 2003 (its ads cut: 32 min) | same weekday, 2003, 1 day later | 2.44 | 4 | — |
 | Mon 28 Dec 2026 | Mon 29 Dec 2003 | same weekday, 2003, 1 day later | 2.62 | 4 | — |
 | Tue 29 Dec 2026 | Tue 28 Dec 2004 | same weekday, 2004, 1 day earlier | 2.4 | 4 | 16 min |
 | Wed 30 Dec 2026 | Wed 29 Dec 2004 | same weekday, 2004, 1 day earlier | 2.41 | 4 | 16 min |
