@@ -96,23 +96,29 @@ def template(X, at, length):
     """The sting alone, from its instances near the heard times: each lined up on the first (within twice SLACK of it),
     and the frames where the instances agree (their mean correlation with each other at least AGREE; the voice over each
     differs, so it doesn't agree, and the sting does) taken as the sting, the longest run of them; the template is the
-    instances' median over those frames. Returns the template and each instance's start, seconds into the file."""
+    instances' median over those frames. An instance the file cuts short (a sting closing the file) isn't used. Returns
+    the template and each instance's start, seconds into the file (None for one not used)."""
     n, sl = int(round(length * FPS)), int(round(2 * SLACK * FPS))  # a wide window: the sting may run longer than heard
     first = int(round(at[0] * FPS))
     base = X[:, first - sl:first + n + sl]
     starts, wins = [], []
     for t in at:
         k = int(round(t * FPS))
-        best, bk = -1e9, k
+        best, bk = None, k
         for d in range(-sl, sl + 1):  # where this instance lines up best with the first
             a = k + d - sl
             if a < 0 or a + base.shape[1] > X.shape[1]:
                 continue
             c = float((normed(X[:, a:a + base.shape[1]]) * normed(base)).sum())
-            if c > best:
+            if best is None or c > best:
                 best, bk = c, k + d
+        if best is None:  # no whole window here: the file starts or ends inside it
+            starts.append(None)
+            continue
         starts.append(bk - sl)
         wins.append(X[:, bk - sl:bk + n + sl])
+    if len(wins) < 2:
+        raise ValueError('fewer than two whole instances of the sting at the heard times')
     W = np.stack(wins)  # instances x bands x frames
     Z = W - W.mean(1, keepdims=True)
     Z /= np.linalg.norm(Z, axis=1, keepdims=True) + 1e-9
@@ -137,7 +143,7 @@ def template(X, at, length):
         raise ValueError('the instances agree nowhere: no sting at the heard times')
     a, b = max(merged, key=lambda r: r[1] - r[0])
     M = np.median(W[:, :, a:b], axis=0)
-    return normed(M), [round((s + a) / FPS, 2) for s in starts]
+    return normed(M), [None if s is None else round((s + a) / FPS, 2) for s in starts]
 
 
 def peaks(r, apart=APART, most=PEAKS):
@@ -205,7 +211,7 @@ def main():
         json.dump(res, f, separators=(',', ':'))
     mm = lambda s: f'{int(s) // 60}:{int(s) % 60:02d}'  # noqa: E731
     L = [f"# {a.show}'s sting, found under the voice", '', f"Template: the median of the sting at {', '.join(mm(t) for t in ref['at'])} in {ref['f']} "
-         f"(lined up at {', '.join(mm(t) for t in inst)}), {T.shape[1] / FPS:.1f} s. Each file's twelve best matches, in time order: where, and r (the correlation; other music reaches about 0.5).", '']
+         f"(lined up at {', '.join('not used: the file ends' if t is None else mm(t) for t in inst)}), {T.shape[1] / FPS:.1f} s. Each file's twelve best matches, in time order: where, and r (the correlation; other music reaches about 0.5).", '']
     for rec in out:
         if 'error' in rec:
             L.append(f"- {rec['dt']} {rec['f']}: {rec['error']}")

@@ -58,10 +58,10 @@ def write(path, x, kbps):
 sting = clocks.decode(os.path.join(ROOT, 'audio', 'jingles', 'whodunit', 'jingle-1.mp3'))[: int(5.0 * SR)] * 0.6
 other = clocks.decode(os.path.join(ROOT, 'audio', 'jingles', 'rocket', 'jingle-1.mp3'))[: int(5.0 * SR)] * 0.6  # another station's (Whodunit's three share a bed)
 # hour: (bitrate, seconds, [(what, at)])
-HOURS = [(64, 900, [('s', 120), ('s', 300), ('s', 520), ('s', 700), ('s', 860)]),
+HOURS = [(64, 900, [('s', 120), ('s', 300), ('s', 520), ('s', 700), ('s', 860), ('s', 898.2)]),  # the last cut short by the file's end, as Limbaugh's 14 Dec closing sting is
          (96, 600, [('s', 90), ('s', 410), ('o', 250)]),
          (128, 600, [('s', 200), ('s', 520)])]
-HEARD = [121.0, 299.2, 521.3, 700.8, 859.5]  # the reference's stings as heard, a second or so out
+HEARD = [121.0, 299.2, 521.3, 700.8, 859.5, 898.4]  # the reference's stings as heard, a second or so out
 with tempfile.TemporaryDirectory() as tmp:
     sample = {'shows': {'test': []}}
     for n, (kbps, secs, put) in enumerate(HOURS):
@@ -69,7 +69,7 @@ with tempfile.TemporaryDirectory() as tmp:
         for what, at in put:
             clip = sting if what == 's' else other
             i = int(at * SR)
-            x[i:i + len(clip)] += clip  # the host talks on over it
+            x[i:i + len(clip)] += clip[:len(x) - i]  # the host talks on over it
         os.makedirs(os.path.join(tmp, 'in', f'item{n}'))
         write(os.path.join(tmp, 'in', f'item{n}', 'hour.mp3'), x * 0.8, kbps)
         sample['shows']['test'].append({'i': f'item{n}', 'f': 'hour.mp3', 'd': secs, 'dt': f'2009-12-1{n}'})
@@ -83,15 +83,16 @@ with tempfile.TemporaryDirectory() as tmp:
     md = open(os.path.join(tmp, 'out', 'stings_test.md'), encoding='utf-8').read()
 
 inst = got['ref']['instances']
-check(len(inst) == 5 and all(abs(a - b) <= 0.5 for a, b in zip(inst, [120, 300, 520, 700, 860], strict=True)) and max(inst[i] - [120, 300, 520, 700, 860][i] for i in range(5)) - min(inst[i] - [120, 300, 520, 700, 860][i] for i in range(5)) <= 0.15,
-      f'the template lines up on the stings, all alike (the sting\'s soft start may put them a little late): {inst}')
-for (kbps, _secs, put), rec in zip(HOURS, sorted(got['files'], key=lambda r: r['i']), strict=True):
+WANT = [120, 300, 520, 700, 860]
+check(len(inst) == 6 and inst[5] is None and all(abs(a - b) <= 0.5 for a, b in zip(inst[:5], WANT, strict=True)) and max(inst[i] - WANT[i] for i in range(5)) - min(inst[i] - WANT[i] for i in range(5)) <= 0.15,
+      f'the template lines up on the stings, all alike (the sting\'s soft start may put them a little late), and leaves out the one the file cuts short: {inst}')
+for (kbps, secs, put), rec in zip(HOURS, sorted(got['files'], key=lambda r: r['i']), strict=True):
     found = [p for p in rec['peaks'] if p[1] >= 0.6]  # any music matches the template a little (r about 0.5); the sting, much more
-    want = [at for w, at in put if w == 's']
+    want = [at for w, at in put if w == 's' and at + 5.0 <= secs]  # a sting the file cuts short can't be matched whole
     for at in want:
         check(any(abs(p[0] - at) <= 1.0 for p in found), f"{rec['i']} ({kbps} kbps): the sting at {at} s not found: {found}")
-    stray = [p for p in found if not any(abs(p[0] - at) <= 1.0 for at in want)]
+    stray = [p for p in found if not any(abs(p[0] - at) <= 1.0 for w, at in put if w == 's')]
     check(not stray, f"{rec['i']}: peaks where there's no sting: {stray}")
-check('sting, found under the voice' in md, 'the summary')
+check('sting, found under the voice' in md and 'not used: the file ends' in md, 'the summary')
 print(f'{len(fails)} FAILURES' if fails else 'stings: all held')
 sys.exit(1 if fails else 0)
