@@ -204,7 +204,7 @@ function runOrder(label, segs) {
 // Stations still being built (840, Matt's calls of 9 and 10 Dec 2026): a talk station whose grid has hours with no
 // program yet plays its fill, then the interval signal, in them (src/engine/06-talk.js), so the interval signal's
 // minute (MAX_FILLER) doesn't hold for it, and a stretch of hours may list nothing. Each comes off once its grid is full.
-const BUILDING = { wemp: 'only Art Bell’s weeknights so far', kotw: 'its sign-on and sign-off alone so far' };
+const BUILDING = { wemp: 'its weeknights, weekdays and weekends drafted, fill between them', kotw: 'its sign-on and sign-off alone so far' };
 const fmtT = (s) => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = Math.round(s % 60); return `${'MTWTFSS'[d]} ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
 // A news and talk station (src/engine/06-talk.js) keeps each show's own clock, which tools/test_talk.js holds it to: here,
 // the legal ID at :00 exactly each hour it's on the air, none anywhere else, and no recording running past the end of
@@ -646,7 +646,7 @@ for (const n of snaps) {
   for (const st of MAN.stations) for (const x of st.clips) if (!(Array.isArray(x.voice) && x.voice[0] > 0 && x.voice[0] < x.voice[1] && x.voice[1] <= x.seconds + 0.1)) bad(`${st.call} ${x.id}: where its voice is (${JSON.stringify(x.voice)}) should lie inside its ${x.seconds} s`);
   // A new station waits for its announcer: until its takes are approved its breaks play its own sound (Mission
   // Control's, the Quindar tones alone). Once it has takes it comes off this list, or the test says so.
-  const AWAITING = { wemp: 'its voices auditioned 10 Dec 2026, not yet cast', kotw: 'its voices auditioned 10 Dec 2026, not yet cast' };
+  const AWAITING = { wemp: 'its voice cast 10 Dec 2026, its takes not yet approved', kotw: 'its voice cast 10 Dec 2026, its takes not yet approved' };
   for (const S of STATIONS) {
     const has = !!(recs[S.key] && recs[S.key].legal.length && recs[S.key].sweeper.length);
     if (AWAITING[S.key]) { if (has) bad(`${S.call} has recorded announcements now: take it off AWAITING`); else console.log(`NOTE ${S.call}: no recorded announcements yet (${AWAITING[S.key]}), so its breaks play its own sound`); }
