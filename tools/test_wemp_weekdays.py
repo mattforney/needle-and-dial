@@ -7,7 +7,9 @@
     named, or drafted already; and only the files the Archive gives anyone;
   - each slot in its week's seconds, at its show's hours; a day that runs short plays again from the top, as much as the
     slot needs and no more than the show; a long one doesn't;
-  - a show with no survey is left out, and said so.
+  - a show with no survey is left out, and said so;
+  - a show on its own points: Limbaugh's from his stings; Imus's where KCAA's breaks were found, what's left of a
+    morning due where it was and again from the top two hours on, a morning not measured on the clock.
   python3 tools/test_wemp_weekdays.py
 """
 import datetime as dt, os, sys
@@ -115,5 +117,21 @@ check([(x[3], x[4]) for x in lines] == [('0', '100'), ('400', '1000'), ('1300', 
 r5 = next(r for r in rows5 if r['date'] == '1998-12-14')
 check(r5['cut_min'] == 10 and r5['hours'] == round(6600 / 3600, 2), f"the row counts what airs: {r5}")
 del W.CUTS['bestof']
+# Imus as KCAA carried it, on his own points where KCAA's breaks were found: Monday's morning measured, Tuesday's not
+imus = {'2010-12-13': day(2.08, files=1, item='k13'), '2010-12-14': day(2.08, files=1, item='k14')}
+kc = {('k13', 'hour1.mp3'): [[0, 360], [1100, 1400], [3380, 3965], [7000, 7488]], ('k14', 'hour1.mp3'): None}
+cat6, rows6, said6 = W.draft(dt.date(2026, 12, 14), 1, {'imus': imus}, None, {'imus': kc})
+mon6, tue6 = (next(s for s in cat6['weeks']['2026-12-14'] if s['dt'] == d) for d in ('2010-12-13', '2010-12-14'))
+spans6 = [tuple(float(v) for v in x['e'].split('|')[3:5]) for x in mon6['p']]
+check(spans6[:4] == [(360, 1100), (1400, 3380), (3965, 7000), (360, 1100)] and [x['due'] for x in mon6['p']][:4] == [360, 1400, 3965, 7560],
+      f"Monday: what KCAA's cuts leave, each due where it was in its hour, then again from the top two hours on: {[x['e'] for x in mon6['p']][:4]}")
+check(len(mon6['p']) == 6 and all('(again, from the top)' in x['e'] for x in mon6['p'][3:]) and all(x['due'] < 4 * 3600 for x in mon6['p']),
+      f"the slot's four hours: {[x['due'] for x in mon6['p']]}")
+check(not any('due' in x for x in tue6['p']), "Tuesday's morning not measured: on the clock")
+r6 = {r['date']: r for r in rows6 if r['date']}
+check(r6['2010-12-13']['kcaa'] and r6['2010-12-13']['own'] == 3 and r6['2010-12-13']['cut_min'] == round((360 + 300 + 585 + 488) / 60) and not r6['2010-12-14']['kcaa'],
+      f'the rows: {r6}')
+md6 = W.markdown(cat6, rows6, said6, dt.date(2026, 12, 14), 1)
+check("KCAA's breaks cut: 29 min" in md6 and 'from 8 AM (its own points: 3 stretches)' in md6, 'the summary says so')
 print(f'{len(fails)} FAILURES' if fails else "WEMP's weekday draft: all held")
 sys.exit(1 if fails else 0)
