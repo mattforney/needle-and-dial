@@ -2,7 +2,7 @@
   "week": "2026-12-14",
   "snapshot": {
     "from": "2026-12-14",
-    "sha256": "9a4851ebc09712d575ae6a86a9dcaf0771b01d1289afa25704a2963b0870af0d"
+    "sha256": "cff87b3b77e1f393e641cb5952f71874a0107b6e84e9c07d7f04bdc8f0d3d34e"
   },
   "stations": {
     "6925": "44734223a223 808",
@@ -14,7 +14,7 @@
     "KAPO": "bb882992e167 911",
     "WHAH": "cf12a598e692 1276",
     "WGPN": "328e666a7557 3788",
-    "WPGE": "f42ca7019f52 1856",
+    "WPGE": "85de2f6ce3c3 1856",
     "WNOT": "b3fec3cdcd31 2778",
     "KFRF": "7fc50c1a21f4 3106",
     "KTPA": "f4d988e06064 1855"

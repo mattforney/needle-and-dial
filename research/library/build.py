@@ -1481,10 +1481,14 @@ def same_story(a, b):
 LIFE = re.compile(r'\s*\\?[(\[]\s*(?:c\.\s*)?\d{4}\s*[-–]\s*(?:c\.\s*)?\d{4}\s*\\?[)\]]')
 
 
-# A file whose own tag names someone other than its story's writer, and the writer: the tag of "Stiffner and Jim
-# (Thirdly, Bill) by Henry Lawson", in LibriVox's Fairytales, Tall Stories & Scams 1908, gives "A Highland Seer", not
-# him (Matt's call of 12 Dec 2026).
-TAG_FIXES = {'cb021_15_various_64kb.mp3': 'Henry Lawson'}
+# A file whose own tag names someone other than its story's writer, and the writer, as its title names them (Matt's
+# calls of 12 Dec 2026): "Stiffner and Jim (Thirdly, Bill) by Henry Lawson" (LibriVox's Fairytales, Tall Stories & Scams
+# 1908) was tagged "A Highland Seer"; "The Fiend by Alexander Afanasief" (Short Story Collection 81) "Raoul Lafagette";
+# "Nourishment of the Soul by Chuang Tzu" (Short Story Collection 85) "Jin Changzu", and two of Anna Cora Mowatt's
+# there "Unknown".
+TAG_FIXES = {'cb021_15_various_64kb.mp3': 'Henry Lawson', 'ss081_06_various_64kb.mp3': 'Alexander Afanasief',
+             'ss085_14_various_64kb.mp3': 'Chuang Tzu', 'ss085_01_various_64kb.mp3': 'Anna Cora Mowatt',
+             'ss085_04_various_64kb.mp3': 'Anna Cora Mowatt'}
 
 
 def credit_name(a):
