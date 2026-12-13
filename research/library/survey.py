@@ -30,6 +30,11 @@ catalogs are planned. Each part writes two files beside this script:
   gramophone   the Great 78 Project's most downloaded records dated 1926 or earlier that aren't in the catalog, the
                Christmas records or the holds: files, lengths, label, performers. A record published in 1926 is public
                domain in the US from 1 Jan 2027 (the Music Modernization Act: 100 years for those of 1923 to 1946)
+  nightnews, nighttalk, dayprograms, dayservice
+               the third pass for the stations to come (Matt's calls of 9 Dec: read every kind whole, and leave the
+               years open, so modern programs such as Art Bell's are counted with the old): each kind's 400 most
+               downloaded items read whole and grouped into series, each series with its items, files, hours, the
+               years its titles and file names give, licences and stream-only share
   newstalk     for the night-time skywave stations to come (Matt's calls of 9 Dec 2026: distant clear-channel stations
                in news and talk, as WABC, WGN and WRKO ran): newscasts, commentators, forums, talk hosts, the Voice of
                America and Armed Forces Radio
@@ -1329,10 +1334,156 @@ def fullservice():
             "stations' own announcements are.", FULLSERVICE)
 
 
+# ---- The stations to come, read whole (third pass, Matt's calls of 9 Dec 2026) -----------------------------------
+# Every kind of the second pass, with no years left out (the Voice of America, airchecks and swap shops had been held
+# to before 1980 or 1966), and modern kinds beside them: Art Bell's Coast to Coast AM and the overnight network talk
+# of the 1970s to 2000s, news under open licences, modern farm, sports, gospel and small-station recordings, and Paul
+# Harvey's news and comment.
+NOT_PODCASTS = 'NOT collection:podcasts NOT collection:podcasts_miscellaneous NOT collection:podcasts_mirror'
+NIGHT_NEWS = [k for k in NEWSTALK if k[0] in ('News', 'Commentary', 'Forums')] + [
+    ('Commentary', 'Paul Harvey', 'mediatype:audio AND (title:"paul harvey" OR creator:"paul harvey")'),
+    ('News, open licence', 'Democracy Now! and Pacifica', 'mediatype:audio AND (title:"democracy now" OR creator:"democracy now" OR creator:pacifica OR '
+     'title:"free speech radio news" OR collection:pacificaradioarchives)'),
+]
+NIGHT_TALK = [k for k in NEWSTALK if k[0] in ('Talk', 'Public domain') and not k[1].startswith('Voice of America')] + [
+    ('Public domain', 'Voice of America', 'mediatype:audio AND (title:"voice of america" OR creator:"voice of america" OR subject:"voice of america")'),
+    ('Talk, modern', "Art Bell and Coast to Coast AM", 'mediatype:audio AND (creator:"art bell" OR title:"art bell" OR title:"coast to coast am" OR '
+     'title:"coast to coast a.m." OR creator:"coast to coast am" OR (title:dreamland AND title:bell) OR title:"midnight in the desert")'),
+    ('Talk, modern', 'Overnight and network talk, 1970s to 2000s', f'mediatype:audio AND (title:("larry king show" OR "jim bohannon" OR "bruce williams" OR '
+     f'talknet OR "joey reynolds" OR "phil hendrie" OR "bob grant" OR "sally jessy raphael" OR "neal boortz" OR "tom snyder" OR "mutual broadcasting") OR '
+     f'creator:("larry king" OR "jim bohannon" OR "bruce williams" OR "joey reynolds" OR "phil hendrie" OR "bob grant")) {NOT_PODCASTS}'),
+]
+DAY_PROGRAMS = [k for k in FULLSERVICE if k[0] in ('Farm', 'Sports', 'Music programs', 'Gospel')] + [
+    ('Farm, modern', 'Farm and market broadcasts', f'mediatype:audio AND title:("farm report" OR "farm news" OR "market report" OR "farm broadcast" OR '
+     f'"ag report" OR "farm and ranch" OR "livestock report" OR "grain report") {NOT_PODCASTS}'),
+    ('Sports, modern', 'High school and minor-league broadcasts', f'mediatype:audio AND title:("high school football" OR "high school basketball" OR '
+     f'"play-by-play" OR "play by play" OR "minor league" OR "state championship" OR "homecoming game") {NOT_PODCASTS}'),
+    ('Gospel, modern', 'Southern gospel and gospel hours', f'mediatype:audio AND title:("southern gospel" OR "gospel hour" OR "gospel quartet" OR '
+     f'"singing convention" OR "gospel time" OR "gospel jubilee") {NOT_PODCASTS}'),
+]
+DAY_SERVICE = [k for k in FULLSERVICE if k[0] in ('Talk', 'Public service')] + [
+    ('Local radio', "Stations' airchecks", 'mediatype:audio AND (title:aircheck OR title:"air check" OR subject:aircheck OR subject:airchecks OR collection:airchecks)'),
+    ('Local radio', 'Swap shops and call-in shows', 'mediatype:audio AND title:("swap shop" OR tradio OR "trading post" OR "party line" OR "dial a deal" OR '
+     '"bargain counter" OR "radio auction" OR "swap and shop" OR "buy sell trade")'),
+    ('Local radio, modern', "Today's stations, recorded (Radio Station Archives)", 'collection:radiostationarchives'),
+]
+INVENTORY_READ = 400  # each kind's most downloaded items, read whole
+
+
+def any_date(s):
+    """A date in a title or file name, any year from 1920 to 2029, as YYYY-MM-DD or YYYY; or ''. Two-digit years count
+    only in a full date (98-03-12: 1998)."""
+    s = str(s or '')
+    m = re.search(r'(?<!\d)(19[2-9]\d|20[0-2]\d)[-._ ]?(0[1-9]|1[0-2])[-._ ]?([0-2]\d|3[01])(?!\d)', s)
+    if m:
+        return '-'.join(m.groups())
+    m = re.search(r'(?<!\d)(\d\d)[-._](0[1-9]|1[0-2])[-._]([0-2]\d|3[01])(?!\d)', s)
+    if m:
+        y = int(m.group(1))
+        return f'{1900 + y if y >= 20 else 2000 + y}-{m.group(2)}-{m.group(3)}'
+    m = re.search(r'(?<!\d)(19[2-9]\d|20[0-2]\d)(?!\d)', s)
+    return m.group(1) if m else ''
+
+
+GENERIC_CREATORS = re.compile(r'^(various|unknown|n/?a|none|old time radio researchers?( group)?|otrr|otr|radio|public domain|archive)\b', re.I)
+
+
+def series_stem(t):
+    """A title with its dates, numbers, parts and volumes taken off: what an item's series is called."""
+    t = str(t or '').lower()
+    t = re.sub(r'(?<!\d)(19|20)\d\d([-/._ ]\d{1,2}([-/._ ]\d{1,2})?)?(?!\d)', ' ', t)
+    t = re.sub(r'(?<!\d)\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}(?!\d)', ' ', t)
+    t = re.sub(r'\b(pt|part|vol|volume|disc|disk|set|no|number|episode|ep|eps|show|shows|program|hour|reel|tape|cd)\.?\s*\d+\b', ' ', t)
+    t = re.sub(r'\d+', ' ', t)
+    t = re.sub(r"[^a-z&' ]+", ' ', t)
+    return re.sub(r'\s+', ' ', t).strip()[:60] or '(untitled)'
+
+
+def series_of(doc, it):
+    """An item's series: its creator, unless that's generic, else its title's stem."""
+    c = (it.get('creator') or text(doc.get('creator')) or '').strip()
+    return c[:60].strip() if c and not GENERIC_CREATORS.match(c) else series_stem(it.get('title') or doc.get('title'))
+
+
+def inventory(part, heading, intro, cands, read=INVENTORY_READ):
+    data, L = {}, [f'# {heading}', '', intro, '',
+                   '| Group | Kind | Items found | Read | Series | Hours read | Years (titles and files) | Licensed of those read | Stream-only of those read |',
+                   '|---|---|---|---|---|---|---|---|---|']
+    sections = []
+    for group, label, q in cands:
+        try:
+            n, docs = found_count(q), search(q, FORMAT_FIELDS, rows=read)
+        except Exception as e:  # noqa: BLE001  (a query the Archive refuses: say so and go on)
+            data[label] = {'group': group, 'query': q, 'error': f'{type(e).__name__}: {e}'[:200]}
+            L.append(f'| {group} | {label} | error: {cell(data[label]["error"], 80)} | | | | | | |')
+            continue
+        docs = docs[:read]
+        got = fetch([d['identifier'] for d in docs], f'{part}: {label}', lambda md: {'item': item(md), 'files': once(files(md))})
+        by = defaultdict(lambda: {'items': [], 'files': 0, 'secs': 0.0, 'years': [], 'licensed': 0, 'stream': 0, 'collections': Counter(), 'downloads': 0})
+        for d in docs:
+            x = got.get(d['identifier']) or {}
+            if 'error' in x:
+                continue
+            it, fs = x['item'], x['files']
+            sr = by[series_of(d, it)]
+            sr['items'].append(d['identifier'])
+            sr['files'] += len(fs)
+            sr['secs'] += sum(f['secs'] for f in fs)
+            sr['licensed'] += bool(it['licenseurl'])
+            sr['stream'] += it['restricted']
+            sr['downloads'] += d.get('downloads') or 0
+            sr['collections'].update(c for c in it['collection'] if c not in ('audio', 'opensource_audio', 'community', 'audio_music'))
+            ys = [any_date(f['name'])[:4] for f in fs] + [any_date(f['title'])[:4] for f in fs]
+            ys = [int(y) for y in ys if y] or [y for y in [int(any_date(it['title'])[:4] or 0) or year_of(d)] if y]
+            sr['years'] += ys
+        rows = sorted(by.items(), key=lambda kv: -kv[1]['secs'])
+        allyears = sorted(y for _, sr in rows for y in sr['years'] if 1920 <= y <= 2029)
+        hours = sum(sr['secs'] for _, sr in rows) / 3600
+        nread = sum(len(sr['items']) for _, sr in rows)
+        span = lambda ys: f'{ys[0]}–{ys[-1]} (most {ys[len(ys) // 2]})' if ys else ''  # noqa: E731
+        L.append(f'| {group} | {label} | {n:,} | {nread} | {len(rows)} | {hours:,.0f} | {span(allyears)} | '
+                 f'{sum(sr["licensed"] for _, sr in rows)} | {sum(sr["stream"] for _, sr in rows)} |')
+        data[label] = {'group': group, 'query': q, 'found': n, 'read': got,
+                       'series': {k: {**{f: v[f] for f in ('items', 'files', 'secs', 'licensed', 'stream', 'downloads')}, 'years': sorted(v['years']),
+                                      'collections': dict(v['collections'].most_common(5))} for k, v in rows}}
+        sections += [f'## {label} ({group})', '', f'Query: `{q}`', '', f'{n:,} items found; the {nread} most downloaded read whole, in {len(rows)} series '
+                     f'(an item\'s creator, or its title without dates and numbers). The 40 longest:', '',
+                     '| Series | Items | Files | Hours | Years | Licensed | Stream-only | Collections | An item |', '|---|---|---|---|---|---|---|---|---|']
+        for k, sr in rows[:40]:
+            ys = sorted(y for y in sr['years'] if 1920 <= y <= 2029)
+            sections.append(f'| {cell(k, 50)} | {len(sr["items"])} | {sr["files"]} | {sr["secs"] / 3600:,.1f} | {span(ys)} | {sr["licensed"]} | {sr["stream"]} | '
+                            f'{cell(", ".join(c for c, _ in sr["collections"].most_common(2)), 40)} | {sr["items"][0]} |')
+        sections.append('')
+    write(part, {'kinds': data}, L + [''] + sections)
+
+
+INTRO3 = ("The third pass (Matt's calls of 9 Dec 2026: every kind read whole, the years left open). Each kind's {read} most downloaded "
+          "items are read whole and grouped into series by creator, or by title without its dates and numbers. Years come from "
+          "the titles and file names, so a set uploaded in 2011 of broadcasts from 1944 counts as 1944. Licences are what the "
+          "uploaders marked; nothing here is checked for rights, and nothing is picked.")
+
+
+def nightnews():
+    inventory('nightnews', 'Survey, third pass: news for the night-time skywave stations', INTRO3.format(read=INVENTORY_READ), NIGHT_NEWS)
+
+
+def nighttalk():
+    inventory('nighttalk', 'Survey, third pass: talk for the night-time skywave stations', INTRO3.format(read=INVENTORY_READ), NIGHT_TALK)
+
+
+def dayprograms():
+    inventory('dayprograms', "Survey, third pass: the daytimer's programs (farm, sports, music, gospel)", INTRO3.format(read=INVENTORY_READ), DAY_PROGRAMS)
+
+
+def dayservice():
+    inventory('dayservice', "Survey, third pass: the daytimer's talk, public service and local radio", INTRO3.format(read=INVENTORY_READ), DAY_SERVICE)
+
+
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
          'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources,
-         'poems': poems, 'sacred': sacred, 'storyauthors': storyauthors, 'newstalk': newstalk, 'fullservice': fullservice}
+         'poems': poems, 'sacred': sacred, 'storyauthors': storyauthors, 'newstalk': newstalk, 'fullservice': fullservice,
+         'nightnews': nightnews, 'nighttalk': nighttalk, 'dayprograms': dayprograms, 'dayservice': dayservice}
 
 
 def main(asked):

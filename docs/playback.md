@@ -71,6 +71,14 @@ If a recording won't load after two retries eight seconds apart, or ends more th
 the rest of its slot with its own filler (78s and ads, poems, interludes, vault tracks or songs) instead of the
 interval signal, skipping any filler that won't load either.
 
+If the whole Archive is out of reach (three recordings failing within three minutes, a quick check that can't reach
+it, or the device offline), the card says so, the station plays its interval signal, and the radio tries the program
+again every 30 seconds. Once that has gone on for a minute, the station's announcer says its name and dial and "We're
+experiencing technical difficulties. Please stand by." (its `trouble:` take in `tools/voices/scripts.txt`), and again
+every three minutes until the Archive answers (Matt's call of 10 Dec 2026). The take comes from this site, and the
+tuned station's is readied in memory a few seconds after it's tuned in, since by the time it's needed the device may
+be off the network. A retry that falls due while it's being said waits until it ends.
+
 ## Station breaks
 
 - Station breaks are in each station's own recorded voice (`audio/announcements`): a legal ID, with the call letters
