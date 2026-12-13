@@ -182,11 +182,83 @@
     "p": [
      {
       "i": "kcaa-imus-20101213",
-      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010"
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010|358.5|981.4",
+      "due": 358
      },
      {
       "i": "kcaa-imus-20101213",
-      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010 (again, from the top)|0|1818"
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010|1296.4|1738.8",
+      "due": 1296
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010|2110.6|2920.6",
+      "due": 2111
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010|3233.4|3380.9",
+      "due": 3233
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010|3964.2|4621.9",
+      "due": 3964
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010|4933.3|5173.4",
+      "due": 4933
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010|5295.1|5637.1",
+      "due": 5295
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010|5949.3|6975.2",
+      "due": 5949
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010 (again, from the top)|358.5|981.4",
+      "due": 7558
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010 (again, from the top)|1296.4|1738.8",
+      "due": 8496
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010 (again, from the top)|2110.6|2920.6",
+      "due": 9311
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010 (again, from the top)|3233.4|3380.9",
+      "due": 10433
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010 (again, from the top)|3964.2|4621.9",
+      "due": 11164
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010 (again, from the top)|4933.3|5173.4",
+      "due": 12133
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010 (again, from the top)|5295.1|5637.1",
+      "due": 12495
+     },
+     {
+      "i": "kcaa-imus-20101213",
+      "e": "kcaa-imus-20101213.mp3|7482|Monday 13 December 2010 (again, from the top)|5949.3|6975.2",
+      "due": 13149
      }
     ]
    },
@@ -345,11 +417,83 @@
     "p": [
      {
       "i": "kcaa-imus-20101214",
-      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010"
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010|359.2|1167.1",
+      "due": 359
      },
      {
       "i": "kcaa-imus-20101214",
-      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010 (again, from the top)|0|1838"
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010|1485.4|1796",
+      "due": 1485
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010|2125.2|2912.3",
+      "due": 2125
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010|3240.5|3378.9",
+      "due": 3240
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010|3962.4|4664.2",
+      "due": 3962
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010|4982|5377.2",
+      "due": 4982
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010|5562.6|5748.1",
+      "due": 5563
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010|6041.7|6953.9",
+      "due": 6042
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010 (again, from the top)|359.2|1167.1",
+      "due": 7559
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010 (again, from the top)|1485.4|1796",
+      "due": 8685
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010 (again, from the top)|2125.2|2912.3",
+      "due": 9325
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010 (again, from the top)|3240.5|3378.9",
+      "due": 10440
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010 (again, from the top)|3962.4|4664.2",
+      "due": 11162
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010 (again, from the top)|4982|5377.2",
+      "due": 12182
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010 (again, from the top)|5562.6|5748.1",
+      "due": 12763
+     },
+     {
+      "i": "kcaa-imus-20101214",
+      "e": "kcaa-imus-20101214.mp3|7462|Tuesday 14 December 2010 (again, from the top)|6041.7|6953.9",
+      "due": 13242
      }
     ]
    },
@@ -508,11 +652,73 @@
     "p": [
      {
       "i": "kcaa-imus-20101215",
-      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010"
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010|363.1|1210.1",
+      "due": 363
      },
      {
       "i": "kcaa-imus-20101215",
-      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010 (again, from the top)|0|1818"
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010|1460.8|2068.3",
+      "due": 1461
+     },
+     {
+      "i": "kcaa-imus-20101215",
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010|2318.7|3052.7",
+      "due": 2319
+     },
+     {
+      "i": "kcaa-imus-20101215",
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010|3368.2|3435.3",
+      "due": 3368
+     },
+     {
+      "i": "kcaa-imus-20101215",
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010|3963.3|4601",
+      "due": 3963
+     },
+     {
+      "i": "kcaa-imus-20101215",
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010|4901.6|5008.5",
+      "due": 4902
+     },
+     {
+      "i": "kcaa-imus-20101215",
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010|5761.4|6973.8",
+      "due": 5761
+     },
+     {
+      "i": "kcaa-imus-20101215",
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010 (again, from the top)|363.1|1210.1",
+      "due": 7563
+     },
+     {
+      "i": "kcaa-imus-20101215",
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010 (again, from the top)|1460.8|2068.3",
+      "due": 8661
+     },
+     {
+      "i": "kcaa-imus-20101215",
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010 (again, from the top)|2318.7|3052.7",
+      "due": 9519
+     },
+     {
+      "i": "kcaa-imus-20101215",
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010 (again, from the top)|3368.2|3435.3",
+      "due": 10568
+     },
+     {
+      "i": "kcaa-imus-20101215",
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010 (again, from the top)|3963.3|4601",
+      "due": 11163
+     },
+     {
+      "i": "kcaa-imus-20101215",
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010 (again, from the top)|4901.6|5008.5",
+      "due": 12102
+     },
+     {
+      "i": "kcaa-imus-20101215",
+      "e": "kcaa-imus-20101215.mp3|7482|Wednesday 15 December 2010 (again, from the top)|5761.4|6973.8",
+      "due": 12961
      }
     ]
    },
@@ -671,11 +877,93 @@
     "p": [
      {
       "i": "kcaa-imus-20101216",
-      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010"
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010|361.7|1312.5",
+      "due": 362
      },
      {
       "i": "kcaa-imus-20101216",
-      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010 (again, from the top)|0|1818"
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010|1633.6|2012.7",
+      "due": 1634
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010|2328.9|2772",
+      "due": 2329
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010|3092.9|3438.3",
+      "due": 3093
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010|3964.8|4599.7",
+      "due": 3965
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010|4920.4|5347.7",
+      "due": 4920
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010|5409.3|5469.2",
+      "due": 5409
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010|5653.7|5934.6",
+      "due": 5654
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010|6248.6|6970.2",
+      "due": 6249
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010 (again, from the top)|361.7|1312.5",
+      "due": 7562
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010 (again, from the top)|1633.6|2012.7",
+      "due": 8834
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010 (again, from the top)|2328.9|2772",
+      "due": 9529
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010 (again, from the top)|3092.9|3438.3",
+      "due": 10293
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010 (again, from the top)|3964.8|4599.7",
+      "due": 11165
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010 (again, from the top)|4920.4|5347.7",
+      "due": 12120
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010 (again, from the top)|5409.3|5469.2",
+      "due": 12609
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010 (again, from the top)|5653.7|5934.6",
+      "due": 12854
+     },
+     {
+      "i": "kcaa-imus-20101216",
+      "e": "kcaa-imus-20101216.mp3|7482|Thursday 16 December 2010 (again, from the top)|6248.6|6970.2",
+      "due": 13449
      }
     ]
    },
@@ -834,11 +1122,83 @@
     "p": [
      {
       "i": "kcaa-imus-20111216",
-      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011"
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011|363.2|1318.5",
+      "due": 363
      },
      {
       "i": "kcaa-imus-20111216",
-      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011 (again, from the top)|0|1817"
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011|1641.4|1917.7",
+      "due": 1641
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011|2227.9|2996.5",
+      "due": 2228
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011|3314.3|3370",
+      "due": 3314
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011|3964.4|4842.6",
+      "due": 3964
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011|5169.9|5291.6",
+      "due": 5170
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011|5606.7|5852",
+      "due": 5607
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011|6160|6972.8",
+      "due": 6160
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011 (again, from the top)|363.2|1318.5",
+      "due": 7563
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011 (again, from the top)|1641.4|1917.7",
+      "due": 8841
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011 (again, from the top)|2227.9|2996.5",
+      "due": 9428
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011 (again, from the top)|3314.3|3370",
+      "due": 10514
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011 (again, from the top)|3964.4|4842.6",
+      "due": 11164
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011 (again, from the top)|5169.9|5291.6",
+      "due": 12370
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011 (again, from the top)|5606.7|5852",
+      "due": 12807
+     },
+     {
+      "i": "kcaa-imus-20111216",
+      "e": "kcaa-imus-20111216.mp3|7483|Friday 16 December 2011 (again, from the top)|6160|6972.8",
+      "due": 13360
      }
     ]
    },
@@ -999,11 +1359,83 @@
     "p": [
      {
       "i": "kcaa-imus-20101220",
-      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010"
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010|355.4|1068.3",
+      "due": 355
      },
      {
       "i": "kcaa-imus-20101220",
-      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010 (again, from the top)|0|1818"
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010|1379.5|1922.3",
+      "due": 1380
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010|2236.1|2808.6",
+      "due": 2236
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010|3123.8|3373.5",
+      "due": 3124
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010|3964.3|4808.5",
+      "due": 3964
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010|5130.7|5639.5",
+      "due": 5131
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010|5948.6|6534.3",
+      "due": 5949
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010|6784.9|6974.3",
+      "due": 6785
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010 (again, from the top)|355.4|1068.3",
+      "due": 7555
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010 (again, from the top)|1379.5|1922.3",
+      "due": 8580
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010 (again, from the top)|2236.1|2808.6",
+      "due": 9436
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010 (again, from the top)|3123.8|3373.5",
+      "due": 10324
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010 (again, from the top)|3964.3|4808.5",
+      "due": 11164
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010 (again, from the top)|5130.7|5639.5",
+      "due": 12331
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010 (again, from the top)|5948.6|6534.3",
+      "due": 13149
+     },
+     {
+      "i": "kcaa-imus-20101220",
+      "e": "kcaa-imus-20101220.mp3|7482|Monday 20 December 2010 (again, from the top)|6784.9|6974.3",
+      "due": 13985
      }
     ]
    },
@@ -1162,11 +1594,83 @@
     "p": [
      {
       "i": "kcaa-imus-20101221",
-      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010"
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010|357.5|1153.3",
+      "due": 358
      },
      {
       "i": "kcaa-imus-20101221",
-      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010 (again, from the top)|0|1818"
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010|1406.6|1887.7",
+      "due": 1407
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010|2197.4|2886.5",
+      "due": 2197
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010|3212.3|3376.4",
+      "due": 3212
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010|3962|4690.4",
+      "due": 3962
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010|5002.8|5339.6",
+      "due": 5003
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010|5647.8|6411.9",
+      "due": 5648
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010|6727.7|6971.9",
+      "due": 6728
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010 (again, from the top)|357.5|1153.3",
+      "due": 7558
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010 (again, from the top)|1406.6|1887.7",
+      "due": 8607
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010 (again, from the top)|2197.4|2886.5",
+      "due": 9397
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010 (again, from the top)|3212.3|3376.4",
+      "due": 10412
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010 (again, from the top)|3962|4690.4",
+      "due": 11162
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010 (again, from the top)|5002.8|5339.6",
+      "due": 12203
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010 (again, from the top)|5647.8|6411.9",
+      "due": 12848
+     },
+     {
+      "i": "kcaa-imus-20101221",
+      "e": "kcaa-imus-20101221.mp3|7482|Tuesday 21 December 2010 (again, from the top)|6727.7|6971.9",
+      "due": 13928
      }
     ]
    },
@@ -1325,11 +1829,83 @@
     "p": [
      {
       "i": "kcaa-imus-20101222",
-      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010"
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010|359.8|1296.1",
+      "due": 360
      },
      {
       "i": "kcaa-imus-20101222",
-      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010 (again, from the top)|0|1817"
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010|1613.8|2020",
+      "due": 1614
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010|2327.8|2804.3",
+      "due": 2328
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010|3125.2|3377.3",
+      "due": 3125
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010|3964|4771.7",
+      "due": 3964
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010|5116.2|5567.3",
+      "due": 5116
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010|5871|6445.6",
+      "due": 5871
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010|6764.5|6974.6",
+      "due": 6764
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010 (again, from the top)|359.8|1296.1",
+      "due": 7560
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010 (again, from the top)|1613.8|2020",
+      "due": 8814
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010 (again, from the top)|2327.8|2804.3",
+      "due": 9528
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010 (again, from the top)|3125.2|3377.3",
+      "due": 10325
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010 (again, from the top)|3964|4771.7",
+      "due": 11164
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010 (again, from the top)|5116.2|5567.3",
+      "due": 12316
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010 (again, from the top)|5871|6445.6",
+      "due": 13071
+     },
+     {
+      "i": "kcaa-imus-20101222",
+      "e": "kcaa-imus-20101222.mp3|7483|Wednesday 22 December 2010 (again, from the top)|6764.5|6974.6",
+      "due": 13964
      }
     ]
    },
@@ -1488,11 +2064,83 @@
     "p": [
      {
       "i": "kcaa-imus-20101223",
-      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010"
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010|363.2|1034.6",
+      "due": 363
      },
      {
       "i": "kcaa-imus-20101223",
-      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010 (again, from the top)|0|1817"
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010|1354.7|1748",
+      "due": 1355
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010|2058.9|2843.7",
+      "due": 2059
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010|3158.9|3375.3",
+      "due": 3159
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010|3963.6|4394.2",
+      "due": 3964
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010|4708.4|5142.8",
+      "due": 4708
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010|5435|6333.6",
+      "due": 5435
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010|6651.5|6973.5",
+      "due": 6652
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010 (again, from the top)|363.2|1034.6",
+      "due": 7563
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010 (again, from the top)|1354.7|1748",
+      "due": 8555
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010 (again, from the top)|2058.9|2843.7",
+      "due": 9259
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010 (again, from the top)|3158.9|3375.3",
+      "due": 10359
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010 (again, from the top)|3963.6|4394.2",
+      "due": 11164
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010 (again, from the top)|4708.4|5142.8",
+      "due": 11908
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010 (again, from the top)|5435|6333.6",
+      "due": 12635
+     },
+     {
+      "i": "kcaa-imus-20101223",
+      "e": "kcaa-imus-20101223.mp3|7483|Thursday 23 December 2010 (again, from the top)|6651.5|6973.5",
+      "due": 13852
      }
     ]
    },
@@ -1655,11 +2303,83 @@
     "p": [
      {
       "i": "kcaa-imus-20101224",
-      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010"
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010|362.6|904.6",
+      "due": 363
      },
      {
       "i": "kcaa-imus-20101224",
-      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010 (again, from the top)|0|1818"
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010|1226|1748.8",
+      "due": 1226
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010|2061.6|2761.4",
+      "due": 2062
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010|3091.8|3374.4",
+      "due": 3092
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010|3963.2|4769.4",
+      "due": 3963
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010|5087.9|5502.4",
+      "due": 5088
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010|5801.8|6421.9",
+      "due": 5802
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010|6745|6971.8",
+      "due": 6745
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010 (again, from the top)|362.6|904.6",
+      "due": 7563
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010 (again, from the top)|1226|1748.8",
+      "due": 8426
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010 (again, from the top)|2061.6|2761.4",
+      "due": 9262
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010 (again, from the top)|3091.8|3374.4",
+      "due": 10292
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010 (again, from the top)|3963.2|4769.4",
+      "due": 11163
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010 (again, from the top)|5087.9|5502.4",
+      "due": 12288
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010 (again, from the top)|5801.8|6421.9",
+      "due": 13002
+     },
+     {
+      "i": "kcaa-imus-20101224",
+      "e": "kcaa-imus-20101224.mp3|7482|Friday 24 December 2010 (again, from the top)|6745|6971.8",
+      "due": 13945
      }
     ]
    },
@@ -1856,11 +2576,83 @@
     "p": [
      {
       "i": "kcaa-imus-20101227",
-      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010"
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010|355.3|824.5",
+      "due": 355
      },
      {
       "i": "kcaa-imus-20101227",
-      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010 (again, from the top)|0|1818"
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010|1141.6|1475.5",
+      "due": 1142
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010|1790.2|2927",
+      "due": 1790
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010|3247.8|3375.1",
+      "due": 3248
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010|3965.3|4828.9",
+      "due": 3965
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010|5143.3|5540.5",
+      "due": 5143
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010|5851.1|6510.3",
+      "due": 5851
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010|6823.3|6974.5",
+      "due": 6823
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010 (again, from the top)|355.3|824.5",
+      "due": 7555
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010 (again, from the top)|1141.6|1475.5",
+      "due": 8342
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010 (again, from the top)|1790.2|2927",
+      "due": 8990
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010 (again, from the top)|3247.8|3375.1",
+      "due": 10448
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010 (again, from the top)|3965.3|4828.9",
+      "due": 11165
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010 (again, from the top)|5143.3|5540.5",
+      "due": 12343
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010 (again, from the top)|5851.1|6510.3",
+      "due": 13051
+     },
+     {
+      "i": "kcaa-imus-20101227",
+      "e": "kcaa-imus-20101227.mp3|7482|Monday 27 December 2010 (again, from the top)|6823.3|6974.5",
+      "due": 14023
      }
     ]
    },
@@ -2015,11 +2807,83 @@
     "p": [
      {
       "i": "kcaa-imus-20101228",
-      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010"
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010|360.1|1069.7",
+      "due": 360
      },
      {
       "i": "kcaa-imus-20101228",
-      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010 (again, from the top)|0|1817"
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010|1413.7|1872.8",
+      "due": 1414
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010|2054.6|2806",
+      "due": 2055
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010|3123.5|3374.2",
+      "due": 3124
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010|3964.1|4516.9",
+      "due": 3964
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010|4830.8|5240.3",
+      "due": 4831
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010|5548.5|6446.7",
+      "due": 5548
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010|6759.4|6974.6",
+      "due": 6759
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010 (again, from the top)|360.1|1069.7",
+      "due": 7560
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010 (again, from the top)|1413.7|1872.8",
+      "due": 8614
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010 (again, from the top)|2054.6|2806",
+      "due": 9255
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010 (again, from the top)|3123.5|3374.2",
+      "due": 10324
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010 (again, from the top)|3964.1|4516.9",
+      "due": 11164
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010 (again, from the top)|4830.8|5240.3",
+      "due": 12031
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010 (again, from the top)|5548.5|6446.7",
+      "due": 12748
+     },
+     {
+      "i": "kcaa-imus-20101228",
+      "e": "kcaa-imus-20101228.mp3|7483|Tuesday 28 December 2010 (again, from the top)|6759.4|6974.6",
+      "due": 13959
      }
     ]
    },
@@ -2178,11 +3042,83 @@
     "p": [
      {
       "i": "kcaa-imus-20101229",
-      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010"
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010|359.5|1162.3",
+      "due": 360
      },
      {
       "i": "kcaa-imus-20101229",
-      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010 (again, from the top)|0|1818"
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010|1473.3|1882.5",
+      "due": 1473
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010|2192|2759.9",
+      "due": 2192
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010|3091.8|3444.6",
+      "due": 3092
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010|3963|4638.4",
+      "due": 3963
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010|4955.4|5343.6",
+      "due": 4955
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010|5648.2|6432.5",
+      "due": 5648
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010|6748.3|6973.3",
+      "due": 6748
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010 (again, from the top)|359.5|1162.3",
+      "due": 7560
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010 (again, from the top)|1473.3|1882.5",
+      "due": 8673
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010 (again, from the top)|2192|2759.9",
+      "due": 9392
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010 (again, from the top)|3091.8|3444.6",
+      "due": 10292
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010 (again, from the top)|3963|4638.4",
+      "due": 11163
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010 (again, from the top)|4955.4|5343.6",
+      "due": 12155
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010 (again, from the top)|5648.2|6432.5",
+      "due": 12848
+     },
+     {
+      "i": "kcaa-imus-20101229",
+      "e": "kcaa-imus-20101229.mp3|7482|Wednesday 29 December 2010 (again, from the top)|6748.3|6973.3",
+      "due": 13948
      }
     ]
    },
@@ -2345,11 +3281,73 @@
     "p": [
      {
       "i": "kcaa-imus-20101230",
-      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010"
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010|345.1|1235.7",
+      "due": 345
      },
      {
       "i": "kcaa-imus-20101230",
-      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010 (again, from the top)|0|1818"
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010|1419|2081",
+      "due": 1419
+     },
+     {
+      "i": "kcaa-imus-20101230",
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010|2339.5|3073.5",
+      "due": 2340
+     },
+     {
+      "i": "kcaa-imus-20101230",
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010|3993.3|4630.6",
+      "due": 3993
+     },
+     {
+      "i": "kcaa-imus-20101230",
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010|4952.3|5034.5",
+      "due": 4952
+     },
+     {
+      "i": "kcaa-imus-20101230",
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010|5183.6|5344.6",
+      "due": 5184
+     },
+     {
+      "i": "kcaa-imus-20101230",
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010|5861.3|7068.7",
+      "due": 5861
+     },
+     {
+      "i": "kcaa-imus-20101230",
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010 (again, from the top)|345.1|1235.7",
+      "due": 7545
+     },
+     {
+      "i": "kcaa-imus-20101230",
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010 (again, from the top)|1419|2081",
+      "due": 8619
+     },
+     {
+      "i": "kcaa-imus-20101230",
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010 (again, from the top)|2339.5|3073.5",
+      "due": 9540
+     },
+     {
+      "i": "kcaa-imus-20101230",
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010 (again, from the top)|3993.3|4630.6",
+      "due": 11193
+     },
+     {
+      "i": "kcaa-imus-20101230",
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010 (again, from the top)|4952.3|5034.5",
+      "due": 12152
+     },
+     {
+      "i": "kcaa-imus-20101230",
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010 (again, from the top)|5183.6|5344.6",
+      "due": 12384
+     },
+     {
+      "i": "kcaa-imus-20101230",
+      "e": "kcaa-imus-20101230.mp3|7482|Thursday 30 December 2010 (again, from the top)|5861.3|7068.7",
+      "due": 13061
      }
     ]
    },

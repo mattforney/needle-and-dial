@@ -26,7 +26,11 @@ is several days under one date, or a set misdated), no guest host is named for i
 
 Each show keeps its own clock at full length (Matt's call of 9 Dec 2026). A show measured for its own points plays on
 them (tools/wemp_points.py: Rush Limbaugh's, from the stings under his voice, DATA/stings_limbaugh.json.gz), each hour of
-its day an hour of the slot, its segments due where his breaks left them. Until a show's own clock is in hand, its clock
+its day an hour of the slot, its segments due where his breaks left them. Imus in the Morning's recordings are KCAA's air
+(Matt's notes of 13 Dec 2026): where KCAA's breaks are found in a morning (DATA/clocks_imus.json.gz, from Matt's calls on
+two mornings he heard, research/wemp/imus_heard.json), they're cut, KCAA's top of each hour and its breaks within it, and
+what's left of Imus plays due where it was in its hour, so WEMP's breaks fall where KCAA's did; KCAA carried two of his
+four hours, so they play again from the top from 8 AM. Until a show's own clock is in hand, its clock
 here is WEMP's breaks around the show's own length an hour: the top of the hour (6:00, with the legal ID, NND News Radio,
 WEMP News, spots and the weather), the bottom (4:10 from :29:50, with the half hour's news) and 2:10 from :57:50, as
 Coast to Coast AM's clock has them; and two floating breaks, from :12 and :42, that take the rest of the hour, so an hour
@@ -165,11 +169,11 @@ def title(day, i, n):
     return f'{day:%A} {day.day} {day:%B %Y}' + (f', part {i + 1} of {n}' if n > 1 else '')
 
 
-def draft(monday, weeks, data, points=None):
+def draft(monday, weeks, data, points=None, kcaa=None):
     """Each weekday of the weeks from monday, for each show in data ({key: its days, the survey's best}): the catalog's
     shows and slots, and a row a day for the summary. points: {key: its stings, wemp_points.load's}, for a show on its
-    own points."""
-    sh, out, rows, said, points = {}, {}, [], {}, points or {}
+    own points; kcaa: {key: each recording's cuts, wemp_points.kcaa_load's}, for a show as KCAA carried it on its own."""
+    sh, out, rows, said, points, kcaa = {}, {}, [], {}, points or {}, kcaa or {}
     for key, name, host, h0, h1, full in SHOWS:
         best = data.get(key)
         ph = per_hour(best, h0, h1, full) if best else None
@@ -194,11 +198,14 @@ def draft(monday, weeks, data, points=None):
                 b, aired = best[d], dt.date.fromisoformat(d)
                 fs, secs = playable(b)
                 own = WP.pieces(b['id'], [(f[0], f[1], title(aired, i, len(fs))) for i, f in enumerate(fs)], points.get(key), h1 - h0)
-                st = stretches(b['id'], fs)
+                kc = kcaa.get(key, {}).get((b['id'], fs[0][0])) if len(fs) == 1 and not own else None
+                own = own or WP.kcaa(b['id'], fs[0][0], fs[0][1], title(aired, 0, 1), kc, h1 - h0)
+                st = stretches(b['id'], fs) if kc is None else [(0, fs[0], a, z) for a, z in WP.kcaa_kept(kc, fs[0][1])]
                 whole = lambda f, a, z: a == 0 and z == f[1]  # noqa: E731
                 p = own or [{'i': b['id'], 'e': f'{f[0]}|{round(f[1])}|{title(aired, i, len(fs))}' + ('' if whole(f, a, z) else f'|{WP.num(a)}|{WP.num(z)}')}
                             for i, f, a, z in st]
                 cut, secs = secs - sum(z - a for _i, _f, a, z in st), sum(z - a for _i, _f, a, z in st)
+                first = sum(1 for x in own if 'again' not in x['e']) if own else 0
                 again, need = 0, (round(min(secs, room - secs + SPARE)) if secs < room and not own else 0)
                 for i, f, a, z in st:  # from the top again, as much as the slot needs
                     if need <= 0:
@@ -213,7 +220,8 @@ def draft(monday, weeks, data, points=None):
                 a = (n * 24 + h0) * 3600
                 out.setdefault(ndlib.week_date(k), []).append({'a': a, 'e': a + (h1 - h0) * 3600, 'sh': key, 'dt': d, 'p': p})
                 rows.append({'show': key, 'day': day.isoformat(), 'date': d, 'how': how, 'hours': round(secs / 3600, 2), 'files': len(fs),
-                             'again_min': round(again / 60), 'item': b['id'], 'own': len(own) if own else 0, 'cut_min': round(cut / 60)})
+                             'again_min': round(again / 60), 'item': b['id'], 'own': first, 'cut_min': round(cut / 60), 'kcaa': kc is not None}
+                            | ({'cuts': kc} if kc is not None else {}))
     for v in out.values():
         v.sort(key=lambda s: s['a'])
     return {'sh': sh, 'weeks': out}, rows, said
@@ -232,7 +240,14 @@ def markdown(cat, rows, said, monday, weeks):
             continue
         c = cat['sh'][key]['c']
         mine = [r for r in rows if r['show'] == key]
-        if any(r.get('own') for r in mine):
+        if any(r.get('own') and r.get('kcaa') for r in mine):
+            L += [f"On its own points (`tools/wemp_points.py`'s `kcaa()`) where KCAA's breaks were found in its recordings, "
+                  f"{sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} days: from Matt's calls on two "
+                  "mornings he heard (`research/wemp/imus_heard.json`), KCAA's top of each hour cut, from its first spot after Imus's "
+                  "bumper about :56 to his intro at about :06, and its breaks, its spots and the traffic or news between them; what's "
+                  "left due where it was in its hour, so WEMP's breaks fall where KCAA's did; his two hours again from the top from "
+                  "8 AM. A day not measured plays on its clock:", '']
+        elif any(r.get('own') for r in mine):
             L += [f"On its own points (`tools/wemp_points.py`) where its recordings were measured, {sum(1 for r in mine if r.get('own'))} "
                   f"of its {sum(1 for r in mine if r['date'])} days: each hour of the day an hour of the slot, his segments between "
                   "his stings, the first from :06, the one before the hard break ending at :29:30 and the hour's last at :59. A day "
@@ -245,9 +260,16 @@ def markdown(cat, rows, said, monday, weeks):
             if not r['date']:
                 L.append(f'| {day:%a %d %b %Y} | none found | | | | |')
                 continue
-            L.append(f"| {day:%a %d %b %Y} | {dt.date.fromisoformat(r['date']):%a %d %b %Y}{' (its ads cut: ' + str(r['cut_min']) + ' min)' if r.get('cut_min') else ''} | {r['how']} | {r['hours']} | {r['files']} | "
-                     f"{'— (its own points: ' + str(r['own']) + ' segments)' if r.get('own') else str(r['again_min']) + ' min' if r['again_min'] else '—'} |")
+            cutby = "KCAA's breaks" if r.get('kcaa') else 'its ads'
+            L.append(f"| {day:%a %d %b %Y} | {dt.date.fromisoformat(r['date']):%a %d %b %Y}{f' ({cutby} cut: ' + str(r['cut_min']) + ' min)' if r.get('cut_min') else ''} | {r['how']} | {r['hours']} | {r['files']} | "
+                     f"{'from 8 AM (its own points: ' + str(r['own']) + ' stretches)' if r.get('own') and r.get('kcaa') else '— (its own points: ' + str(r['own']) + ' segments)' if r.get('own') else str(r['again_min']) + ' min' if r['again_min'] else '—'} |")
         L.append('')
+        if any(r.get('cuts') for r in mine):
+            hms = lambda s: f'{int(s) // 3600}:{int(s) % 3600 // 60:02d}:{int(s) % 60:02d}'  # noqa: E731
+            L += ["KCAA's cuts in each morning's recording, from and to, hours, minutes and seconds into the file:", '']
+            L += [f"- {dt.date.fromisoformat(r['date']):%a %d %b %Y}: " + ', '.join(f'{hms(a)}–{hms(b)}' for a, b in r['cuts'])
+                  for r in mine if r.get('cuts')]
+            L.append('')
     return '\n'.join(L)
 
 
@@ -260,6 +282,13 @@ def load(data_dir):
             with gzip.open(f, 'rt', encoding='utf-8') as fh:
                 out[key] = json.load(fh)['best']
     return out
+
+
+def load_kcaa(data_dir):
+    """Each recording's cuts for the shows KCAA carried (Imus), {key: wemp_points.kcaa_load's}, where data_dir has their
+    clocks survey."""
+    got = WP.kcaa_load(data_dir, os.path.join(ROOT, 'research', 'wemp', 'imus_heard.json'))
+    return {'imus': got} if got else {}
 
 
 def load_points(data_dir):
@@ -277,7 +306,7 @@ def main():
     monday = dt.date.fromisoformat(a.monday)
     if monday.weekday():
         sys.exit(f'{a.monday} is not a Monday')
-    cat, rows, said = draft(monday, a.weeks, load(a.data), load_points(a.data))
+    cat, rows, said = draft(monday, a.weeks, load(a.data), load_points(a.data), load_kcaa(a.data))
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekdays.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)

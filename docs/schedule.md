@@ -291,7 +291,16 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   (`tools/wemp_points.py`): his podcast hours have the breaks cut out but his going-to-commercial sting still in, under
   his voice, and `research/wemp/stings.py` finds it (five a file, four breaks and the hour's close). His first segment
   comes back at :06, the one before the hard break ends at :29:30 for the affiliates' news at :30, and the hour's last
-  ends at :59, a minute before the top of the hour; the breaks on each side of :30 are alike.
+  ends at :59, a minute before the top of the hour; the breaks on each side of :30 are alike. Imus in the Morning's
+  (Matt's notes of 13 Dec 2026) are KCAA's air, two of his four hours with the station's news, traffic, weather and
+  spots in among the show. Matt heard the recurring stretches of two mornings and called each one KCAA's or Imus's
+  (`research/wemp/imus_heard.json`); `kcaa_labels()` learns from his calls which of the clocks survey's recurring
+  stretches are which, KCAA's spreading to the recurring spots in its breaks on the other mornings, and `kcaa_cuts()`
+  cuts each morning: KCAA's top of each hour, from the end of Imus's outro bumper about :56 to a second before his intro
+  at about :06, and its breaks within the hour, from the end of his outro bumper to the end of KCAA's last spot (with
+  its traffic or two-minute news between two spots), each edge taking the dead air beside it. What's left plays due
+  where it was in its hour, so WEMP's breaks fall where KCAA's did; KCAA carried two of his four hours, so they play
+  again from the top from 8 AM. A morning whose intro can't be found (1 January 2010's, mostly music) stays on the clock.
 - **Coast to Coast AM only as Art Bell's show.** Each night is tied to one date, its Art Bell show's: 2026's calendar is
   1998's and 2027's is 1999's, so where the library allows, a night plays the show of the same date and weekday 28 years
   before. The night's news update (written from that date's sources, for Matt's approval) and its weather (NOAA's
@@ -317,7 +326,8 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   slot's hours and a quarter, no guest host named, and once. A day's recordings air whole but for the stretches
   `research/wemp/cuts.json` takes out (Matt's call of 12 Dec 2026: Tom Leykis's Christmas best-of of 26 Dec 2003 keeps
   the show and loses its ads, nine breaks and 32 minutes as measured). A show measured for its own points plays on them, each hour
-  of its day an hour of the slot: Limbaugh's every beta day (from `research/library/stings_limbaugh.json.gz`). Until a
+  of its day an hour of the slot: Limbaugh's every beta day (from `research/library/stings_limbaugh.json.gz`), Imus's
+  every beta day but 1 January (from `research/library/clocks_imus.json.gz`, its hours due where KCAA had them). Until a
   show's own clock is in hand, its clock is WEMP's
   breaks (the top, the bottom with the half hour's news, and 2:10 before the hour, as Coast to Coast AM's) and two
   floats from :12 and :42 that take the rest of the hour, so an hour holds what an hour of the show holds in its

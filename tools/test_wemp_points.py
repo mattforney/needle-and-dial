@@ -8,10 +8,14 @@
   - a day's pieces: each file's segments in order, whole and end to end, each due its hour's offset and more; an hour
     with no file of its own plays the first again from the top; a file not measured leaves the day on its clock;
   - a night's show from one recording: an hour of it to an hour of the slot, from where its hours begin (else its
-    thirds), three segments an hour cut at the pauses nearest their places, from :06 to :59.
+    thirds), three segments an hour cut at the pauses nearest their places, from :06 to :59;
+  - Imus as KCAA carried it: the recurring stretches as Matt called them, KCAA's spread to the spots in its breaks (not
+    past Imus's bumper, not to a repeated morning's show); KCAA's top of each hour cut from its first spot after Imus's
+    last to a second before his intro, its breaks with the news between their spots, edges at Imus's bumpers and in
+    pauses; what's left due where it was, then again from the top; and on Matt's two mornings as measured, his calls.
 python3 tools/test_wemp_points.py
 """
-import os, sys
+import json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wemp_points as P  # noqa: E402
@@ -89,5 +93,76 @@ check(P.seams_from([(1000, 1010), (1900, 1920)], 3000) == ([0.0, 1000.0, 1900.0]
 nt3 = P.night('m', 'n.mp3', 8550, 'A night', [0, 2700, 5600], (), marks=[900.0, 2000.0, 2690.0, 3400.0, 4700.0])
 check([float(x['e'].split('|')[4]) for x in nt3][:6] == [900.0, 2000.0, 2700.0, 3400.0, 4700.0, 5600.0],
       f"each hour's segments end at its own breaks nearest their places: {[x['e'] for x in nt3][:6]}")
+# Imus as KCAA carried it: KCAA's breaks found from what Matt heard (research/wemp/imus_heard.json) and cut
+H = 3600
+
+
+def morning(i, dt, rec, sil=()):
+    return {'i': i, 'f': i + '.mp3', 'dt': dt, 'secs': 7480.0, 'rec': rec, 'sil': list(sil)}
+
+
+# Morning a, heard: 1 his intro, 2 his bumper, 3 KCAA's spot, 9 called both ways
+heard = {('a', 'a.mp3'): [[0, 30, 'cut', ''], [365, 372, 'keep', 'intro'], [1000, 1008, 'keep', 'bumper'], [1100, 1160, 'cut', ''],
+                          [2000, 2004, 'keep', ''], [5000, 5004, 'cut', ''], [3365, 3375, 'keep', ''], [3440, 3500, 'cut', ''],
+                          [3965, 3972, 'keep', 'intro']]}
+ma = morning('a', '2010-01-04', [[0, 30, 3], [365, 372, 1], [1000, 1008, 2], [1100, 1160, 3], [2000, 2004, 9], [3365, 3375, 2],
+                                 [3440, 3500, 3], [3965, 3972, 1], [5000, 5004, 9]])
+# Morning b, not heard: its first break KCAA's spots around its two-minute news, an unknown spot after his bumper; an
+# unknown far from any spot; a short one touching a spot and a short one not; one with his bumper between it and the spot
+mb = morning('b', '2010-01-05', [
+    [0, 30, 3], [360, 366, 1],
+    [1000, 1008, 2], [1010, 1070, 4], [1100, 1160, 3], [1278, 1338, 3],
+    [1600, 1660, 5],
+    [2400, 2404, 6], [2404.5, 2465, 3],
+    [2800, 2804, 7], [2815, 2875, 3],
+    [3150, 3210, 3], [3220, 3228, 2], [3230, 3290, 8],
+    [3360, 3370, 2], [3375, 3435, 4], [3440, 3500, 3], [3962, 3970, 1],
+    [4500, 4560, 3], [4562, 4567, 2], [4568, 4628, 3],
+    [5200, 5208, 2], [5208.5, 5212, 9], [5320, 5380, 3],
+    [5800, 5808, 2], [6200, 6260, 3],
+    [6975, 7000, 3], [7040, 7045, 2], [7046, 7106, 3]], [[4498.9, 4499.7, -60], [3959.5, 3960.5, -60], [1338.2, 1344.0, -76]])
+# Mornings c and d: the one the other's show again (10 the show, long, beside a spot)
+mc = morning('c', '2010-01-06', [[1000, 2000, 10], [2001, 2061, 3]])
+md = morning('d', '2010-01-07', [[900, 1900, 10], [1901, 1961, 3]])
+lab, intro = P.kcaa_labels({'files': [ma, mb, mc, md]}, heard)
+check(lab.get(1) == 'imus' and intro == {1} and lab.get(2) == 'imus' and lab.get(3) == 'kcaa' and 9 not in lab,
+      f"as Matt called them, the intro his, and one he called both ways no one's: {lab}, {intro}")
+check(lab.get(4) == 'kcaa' and 5 not in lab and lab.get(6) == 'kcaa' and 7 not in lab and 8 not in lab and 10 not in lab,
+      f"KCAA's spread to a spot beside its spot and a short piece touching one; not far off, not past his bumper, not a repeated show: {lab}")
+cut = P.kcaa_cuts(mb, lab, intro)
+check(cut[0] == [0, 359.0], f"the first hour's top: to a second before his intro: {cut[:1]}")
+check(cut[1] == [1008, 1343.7], f"a break from the end of his bumper, its news between two spots with it, and the dead air after: {cut[1:2]}")
+check([2400, 2465] in cut and [2815, 2875] in cut and not any(a <= 1600 < b for a, b in cut) and not any(a <= 2800 < b for a, b in cut),
+      f'the short piece touching a spot cut with it; the far one and the short one off it kept: {cut}')
+check([3150, 3210] in cut and not any(a <= 3230 < b for a, b in cut), f'his bumper ends a break: {cut}')
+check([3370, 3961.0] in cut, f"the top of the hour from his bumper about :56 to a second before his intro: {cut}")
+check([4499.2, 4628] in cut, f'two cuts a scrap apart are one, its edge in the pause: {cut}')
+check([5212, 5380] in cut and [6200, 6260] in cut, f'a break from the end of his outro bumper (and the tag on it), unless the bumper is too far before it: {cut}')
+check(cut[-2:] == [[6975, 7000], [7045, 7480.0]], f"the last hour's top from KCAA's first spot after his last sounder before the hour, to the end: {cut[-2:]}")
+check(P.kcaa_cuts(morning('e', '2010-01-08', [[0, 30, 3]]), lab, intro) is None, 'no intro: the clock not measured')
+pk = P.kcaa('b', 'b.mp3', 7480, 'Tuesday', cut, 4)
+keep = [tuple(float(v) for v in x['e'].split('|')[3:5]) for x in pk]
+check(keep[0] == (359.0, 1008.0) and pk[0]['due'] == 359 and all(x['due'] == round(a) for x, (a, _b) in zip(pk[:len(pk) // 2], keep, strict=False)),
+      f'each stretch due where it was in its hour: {[x["due"] for x in pk][:4]}')
+n = len(pk) // 2
+check(len(pk) == 2 * n and all(pk[n + k]['due'] == pk[k]['due'] + 2 * H and pk[n + k]['e'].split('|')[2] == 'Tuesday (again, from the top)' for k in range(n)),
+      f"the two hours again from the top for the slot's last two: {[x['due'] for x in pk]}")
+check(P.kcaa('b', 'b.mp3', 7480, 'Tuesday', None, 4) is None, 'no cuts: no points')
+# Matt's two mornings as measured: the rule cuts what he cut and keeps what he kept, but for the one call that
+# contradicts itself as written (14 Dec's 1:31:38, "commercials/news/weather, don't cut"), which it cuts
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(root, 'tools', 'fixtures', 'kcaa-imus-two-mornings.json')) as f:
+    two = json.load(f)
+heard2 = P.kcaa_heard(os.path.join(root, 'research', 'wemp', 'imus_heard.json'))
+lab2, intro2 = P.kcaa_labels(two, heard2)
+over = lambda a, b, cs: sum(max(0, min(b, c1) - max(a, c0)) for c0, c1 in cs)  # noqa: E731
+for x in two['files']:
+    cs = P.kcaa_cuts(x, lab2, intro2)
+    for a, b, call, what in heard2[(x['i'], x['f'])]:
+        share = over(a, b, cs) / (b - a)
+        if 'as written' in what:
+            check(share > 0.95, f"{x['dt']} {a}: the call that contradicts itself is cut ({share:.2f})")
+        else:
+            check(share >= 0.85 if call == 'cut' else share <= 0.15, f"{x['dt']} {a}-{b} {call} ({what}): {share:.2f} of it cut")
 print(f'{len(fails)} FAILURES' if fails else 'own points: all held')
 sys.exit(1 if fails else 0)

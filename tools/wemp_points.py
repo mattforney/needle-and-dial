@@ -30,6 +30,10 @@ it plays again; else the pause nearest the third), cut in three at its own break
 within MARK_NEAR; else the pause nearest it), laid
 out as an hour with no hard break: from :06, the last ending at :59, the two breaks between alike. A cut falls where
 the music starts, so the music opens the segment after the break, as bumper music did.
+
+Imus in the Morning (Matt's notes of 13 Dec 2026): its Archive recordings are KCAA's air, the station's news, traffic,
+weather and spots in among the show. kcaa_labels() learns from Matt's calls on two mornings which recurring stretches
+are KCAA's and which Imus's, kcaa_cuts() cuts each morning's KCAA, and kcaa() plays what's left due where it was.
 """
 import gzip, json, os
 
@@ -186,4 +190,184 @@ def pieces(item, files, stings, hours):
         for c, d in zip(ends, dues, strict=True):
             out.append({'i': item, 'e': f'{f}|{round(secs)}|{t}|{num(a)}|{num(c)}', 'due': h * HOUR + d})
             a = c
+    return out
+
+
+# Imus in the Morning as KCAA carried it (Matt's notes of 13 Dec 2026). The Archive's recordings of Imus are KCAA's air,
+# two of his four hours from the top of KCAA's hour: its news, traffic, weather and spots at the top of each hour, to
+# Imus's intro at about :06, and its breaks within the hour, its spots, traffic and two-minute news at the half hour.
+# Matt heard the recurring stretches of two mornings (research/wemp/listen.py) and called each one KCAA's, to cut, or
+# Imus's, to keep (research/wemp/imus_heard.json); his clock is where Imus's intro and outro bumpers are, the show
+# between them, the breaks after his bumpers. The rest follows from where those are. A break begins where his bumper
+# ends: what's between it and KCAA's first spot (the network's spots, KCAA's that nothing else repeats) is no more Imus
+# than the spots are, and the stretch that KCAA's news fills between two of its spots goes with them:
+KCAA_NEAR = 65  # a recurring stretch within a minute of KCAA's spot, with nothing of Imus's between, is KCAA's too ...
+KCAA_SPOT, KCAA_TOUCH = 20, 3  # ... if it's a spot's length, or touches it
+KCAA_REPEAT = 1800  # two mornings that share this much that no other has: one is the other's show again
+KCAA_JOIN = 150  # KCAA's spots this near with nothing of Imus's between are one break (its traffic or news between two spots)
+KCAA_SNAP = 6  # a cut's end goes to the start of Imus's next piece this near it
+KCAA_BACK = 270  # a cut starts where Imus's last piece before KCAA's first spot ends, his outro bumper, if this near it
+KCAA_LAST, KCAA_FROM = 330, 230  # the top of the hour cuts from KCAA's first spot after Imus's last before the hour, within
+# 5:30 of it (his bumper at about :56, or a sounder at :57:20); none: from KCAA's first spot after :56:10
+KCAA_INTRO = (240, 480)  # his intro, four to eight minutes into the hour ...
+KCAA_LEAD = 1.0  # ... from a second before its match
+KCAA_FRAG = 15  # a scrap shorter than this between two cuts goes with them
+KCAA_QUIET, KCAA_KEEP = 1.5, 0.3  # a cut's edge goes into a pause this near it, taking all of it but this much
+
+
+def kcaa_heard(path):
+    """Matt's calls (research/wemp/imus_heard.json): {(item, file): [[from, to, call, what], ...]}."""
+    with open(path, encoding='utf-8') as f:
+        d = json.load(f)
+    return {(i, fn): v['heard'] for i, fs in d.items() if i != '_' for fn, v in fs.items()}
+
+
+def kcaa_labels(clk, heard):
+    """Which of the clocks survey's recurring stretches (research/wemp/clocks.py's clusters, in clk: its clocks_imus) are
+    Imus's and which KCAA's: {cluster: 'imus' | 'kcaa'}, and the clusters of Imus's intro. A cluster is as Matt called the
+    most of the stretches he heard it in (one he called both ways as often is no one's), else KCAA's where it sits in
+    KCAA's breaks (KCAA_NEAR, KCAA_SPOT, KCAA_TOUCH), else no one's; a repeated morning's own show is no one's."""
+    files = [x for x in clk['files'] if 'rec' in x]
+    days, lens, votes, intro = {}, {}, {}, set()
+    for x in files:
+        for s, t, c in x['rec']:
+            days.setdefault(c, set()).add(x['dt'])
+            lens.setdefault(c, []).append(t - s)
+        calls = heard.get((x['i'], x['f']))
+        for s, t, c in x['rec'] if calls else ():
+            over = lambda k, s=s, t=t: max(0.0, min(t, k[1]) - max(s, k[0]))  # noqa: E731
+            k = max(calls, key=over)
+            if over(k) >= (t - s) / 2:
+                v = votes.setdefault(c, [0, 0])
+                v[k[2] == 'cut'] += 1
+                if k[3] == 'intro':
+                    intro.add(c)
+    lab = {c: 'kcaa' if v[1] > v[0] else 'imus' for c, v in votes.items() if v[0] != v[1]}
+    shared = {}
+    for x in files:
+        for s, t, c in x['rec']:
+            if len(days[c]) == 2:
+                k = tuple(sorted(days[c]))
+                shared[k] = shared.get(k, 0) + t - s
+    pairs = [set(k) for k, v in shared.items() if v > KCAA_REPEAT]
+    nobody = {c for c in days if c in votes and c not in lab} | {c for c in days if c not in votes and any(days[c] <= p for p in pairs)}
+    size = {c: sorted(v)[len(v) // 2] for c, v in lens.items()}
+    while True:
+        new = set()
+        for x in files:
+            items = sorted(x['rec'])
+            for i, (s, t, c) in enumerate(items):
+                if c in lab or c in nobody or c in new:
+                    continue
+                for side in (range(i - 1, -1, -1), range(i + 1, len(items))):
+                    for j in side:
+                        s2, t2, c2 = items[j]
+                        gap = s - t2 if j < i else s2 - t
+                        if gap > KCAA_NEAR or lab.get(c2) == 'imus':
+                            break
+                        if lab.get(c2) == 'kcaa' and (size[c] >= KCAA_SPOT or gap <= KCAA_TOUCH):
+                            new.add(c)
+                            break
+        if not new:
+            return lab, intro
+        lab.update(dict.fromkeys(new, 'kcaa'))
+
+
+def kcaa_cuts(x, lab, intro):
+    """A morning's cuts, [[from, to], ...] in seconds into its file (x: its clocks_imus entry), from kcaa_labels' lab and
+    intro: the top of each hour, to a second before his intro (the first hour's from the file's start, the last's to its
+    end); and KCAA's breaks, its spots within KCAA_JOIN of each other with nothing of Imus's between. Each from the end
+    of Imus's last piece before KCAA's first spot, his outro bumper (with any tag on it), if within KCAA_BACK of the
+    spot, to the start of his next piece, if within KCAA_SNAP after the last; each edge taking the pause beside it,
+    but KCAA_KEEP of it. None if an hour's intro or its top's spots can't be found: then its clock isn't measured."""
+    items, end = sorted(x.get('rec', [])), x['secs']
+    imus = [[s, t] for s, t, c in items if lab.get(c) == 'imus']
+    spots = [(s, t) for s, t, c in items if lab.get(c) == 'kcaa']
+    for w in imus:  # what of no one's touches the end of Imus's piece goes with it (a tag on his bumper)
+        for s, t, c in items:
+            if c not in lab and w[1] - 0.5 <= s <= w[1] + KCAA_TOUCH:
+                w[1] = max(w[1], t)
+    back = lambda a: max([t for s, t in imus if a - KCAA_BACK <= t <= a + KCAA_SNAP and s < a], default=a)  # noqa: E731
+    on = lambda z: min([s for s, t in imus if z - KCAA_SNAP <= s <= z + KCAA_SNAP and t > z], default=z)  # noqa: E731
+    tops = []
+    for h in range(0, int(end), HOUR):
+        a = 0.0
+        if h:
+            last = [t for s, t in imus if h - KCAA_LAST <= s <= h - 30]
+            first = [s for s, t in spots if (max(last) - 1 if last else h - KCAA_FROM) <= s <= h + 60]
+            if not first:
+                return None
+            a = back(min(first))
+        its = [s for s, t, c in items if c in intro and h + KCAA_INTRO[0] <= s <= h + KCAA_INTRO[1]]
+        if its:
+            z = max(a, min(its) - KCAA_LEAD)
+        elif h + KCAA_INTRO[1] > end:
+            z = end
+        else:
+            return None
+        tops.append([a, z])
+    runs = []
+    for s, t in spots:
+        if any(a - 1 <= s and t <= z + 1 for a, z in tops):
+            continue
+        if runs and s - runs[-1][1] <= KCAA_JOIN and not any(runs[-1][1] - 1 <= i0 and i1 <= s + 1 for i0, i1 in imus):
+            runs[-1][1] = max(runs[-1][1], t)
+        else:
+            runs.append([s, t])
+    out = []
+    for w in sorted(tops + [[back(a), on(z)] for a, z in runs]):
+        if out and w[0] - out[-1][1] < KCAA_FRAG:
+            out[-1][1] = max(out[-1][1], w[1])
+        else:
+            out.append(list(w))
+    sil = x.get('sil', [])
+    for w in out:  # each edge into the pause beside it, all of it but KCAA_KEEP; never past the edge of Imus's own
+        if w[0] > 0:
+            lo = max([t for s, t in imus if t <= w[0] + 0.05], default=0.0)
+            near = [p0 for p0, p1, *_ in sil if p0 < w[0] + KCAA_QUIET and p1 > w[0] - KCAA_QUIET and p1 - p0 > KCAA_KEEP and p0 + KCAA_KEEP >= lo]
+            w[0] = min([w[0]] + [p0 + KCAA_KEEP for p0 in near])
+        if w[1] < end:
+            hi = min([s for s, t in imus if s >= w[1] - 0.05], default=end)
+            near = [p1 for p0, p1, *_ in sil if p0 < w[1] + KCAA_QUIET and p1 > w[1] - KCAA_QUIET and p1 - p0 > KCAA_KEEP and p1 - KCAA_KEEP <= hi]
+            w[1] = max([w[1]] + [p1 - KCAA_KEEP for p1 in near])
+    return [[round(a, 1), round(min(b, end), 1)] for a, b in out]
+
+
+def kcaa_load(data_dir, heard_path):
+    """Each Imus morning's cuts, {(item, file): cuts or None}, from data_dir's clocks_imus.json.gz and Matt's calls; None
+    without the survey."""
+    path = os.path.join(data_dir, 'clocks_imus.json.gz')
+    if not os.path.exists(path):
+        return None
+    with gzip.open(path, 'rt', encoding='utf-8') as f:
+        clk = json.load(f)
+    lab, intro = kcaa_labels(clk, kcaa_heard(heard_path))
+    return {(x['i'], x['f']): kcaa_cuts(x, lab, intro) for x in clk['files'] if 'rec' in x}
+
+
+def kcaa_kept(cut, secs):
+    """What cut leaves of a file secs long: [(from, to), ...], each a second or more."""
+    keep, a = [], 0.0
+    for c0, c1 in sorted(cut):
+        if c0 - a >= 1:
+            keep.append((a, c0))
+        a = max(a, c1)
+    if secs - a >= 1:
+        keep.append((a, secs))
+    return keep
+
+
+def kcaa(item, f, secs, title, cut, hours):
+    """A morning of Imus's on his own points, as KCAA carried it: the stretches of file f (secs long) that cut leaves, each
+    due where it was in its hour (the file starts at the top of KCAA's hour, as the slot does); its hours again from the
+    top for the slot's hours past them (KCAA carried two of his four). The catalog's pieces, or None without cuts."""
+    keep = kcaa_kept(cut, secs) if cut is not None else None
+    if not keep:
+        return None
+    span = -(-keep[-1][1] // HOUR)  # the hours of the file that air
+    out = []
+    for n in range(-(-hours // int(span))):
+        t = title + (' (again, from the top)' if n else '')
+        out += [{'i': item, 'e': f'{f}|{round(secs)}|{t}|{num(round(a, 1))}|{num(round(b, 1))}', 'due': round(n * span * HOUR + a)}
+                for a, b in keep if n * span * HOUR + a < hours * HOUR]
     return out
