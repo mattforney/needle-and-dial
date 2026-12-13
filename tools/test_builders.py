@@ -280,6 +280,11 @@ twice = [k for k, v in twice.items() if v > 1 and k[0] and k[1]]
 check(not twice, f'catalog/storytime.json: {len(twice)} stories in more than one reading by their credited title and writer ({twice[:3]})')
 various = [p[2] for p in tales if p[3] == 'Various']
 check(not various, f'catalog/storytime.json: {len(various)} stories credited to "Various" ({various[:3]}): one story is by its writer, or no one')
+# A file whose tag names someone other than its writer is credited to its writer (TAG_FIXES; Matt's call of 12 Dec 2026):
+# "Stiffner and Jim (Thirdly, Bill) by Henry Lawson" was "A Highland Seer"'s, its title naming him.
+fixed = {p[0]: p for p in tales if p[0] in lib.TAG_FIXES}
+check(fixed.get('cb021_15_various_64kb.mp3', [''] * 4)[2:4] == ['Stiffner and Jim (Thirdly, Bill)', 'Henry Lawson']
+      and all(p[3] == lib.TAG_FIXES[f] for f, p in fixed.items()), f"a wrong tag's story credited to its writer: {list(fixed.values())}")
 print(f"Story Hour: {len(tales)} stories' titles without their writers, their credits without life dates, none by \"Various\"")
 
 # 10. The Gramophone's sides all measured, every year's and its Sunday hour's (6 Dec); one the measuring tried and couldn't

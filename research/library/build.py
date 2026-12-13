@@ -1481,6 +1481,12 @@ def same_story(a, b):
 LIFE = re.compile(r'\s*\\?[(\[]\s*(?:c\.\s*)?\d{4}\s*[-–]\s*(?:c\.\s*)?\d{4}\s*\\?[)\]]')
 
 
+# A file whose own tag names someone other than its story's writer, and the writer: the tag of "Stiffner and Jim
+# (Thirdly, Bill) by Henry Lawson", in LibriVox's Fairytales, Tall Stories & Scams 1908, gives "A Highland Seer", not
+# him (Matt's call of 12 Dec 2026).
+TAG_FIXES = {'cb021_15_various_64kb.mp3': 'Henry Lawson'}
+
+
 def credit_name(a):
     """A writer as Story Hour credits them, without the life dates a tag carries (Matt's ask of 8 Dec 2026: the dial's
     row gave "The Daisy By Hans Christian Andersen (Hans Christian Andersen (1805-1875))")."""
@@ -1525,13 +1531,14 @@ def titled_writer(t):
 def story_units(stories, found=None):
     """A collection's stories as Story Hour plays them: ([(file, seconds, title, writer, the title and the writer as the
     collection gives them)], why it stays out or None), title and writer as Story Hour credits them (bare_title,
-    credit_name; the writer LibriVox's catalog page gives a story the file's tag calls Various, found),
+    credit_name; the writer LibriVox's catalog page gives a story the file's tag calls Various, found; the writer of a
+    file whose tag names someone else, TAG_FIXES),
     each a story or a story read in parts, its parts in order, which plays as one program (src/engine.js). A story's
     parts are a run of the collection's files whose titles name parts 1, 2, ... of one story by one writer; a part
     without the rest stays out. A chapter on its own, with no other of its book in the collection, is read as a piece
     of its own ("Chapter 13 of Phantastes")."""
     titles = story_titles([x[2] for x in stories])
-    tags = [credit_name(unmangle(x[3] or '')) for x in stories]
+    tags = [credit_name(TAG_FIXES.get(x[0]) or unmangle(x[3] or '')) for x in stories]
     writers = [credit_name((found or {}).get(x[0]) or (titled_writer(t) if g in ('', 'Various') else g)) for x, t, g in zip(stories, titles, tags, strict=True)]
     writers = ['' if w == 'Various' else w for w in writers]  # one story isn't by "Various": no credit rather than that
     rows = [(x[0], x[1], bare_title(t, w), w, t, g) for x, t, w, g in zip(stories, titles, writers, tags, strict=True)]
