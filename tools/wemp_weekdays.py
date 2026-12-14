@@ -65,6 +65,8 @@ SPARE = 900  # the show again from the top runs this much past what the slot hol
 # Stretches of a recording that don't air, by item and file (a best-of's ads: Matt's call of 12 Dec 2026)
 with open(os.path.join(ROOT, 'research', 'wemp', 'cuts.json'), encoding='utf-8') as _f:
     CUTS = {k: v for k, v in json.load(_f).items() if k != '_'}
+# Days whose recordings aren't the show at all, by show: never picked
+NOT_THE_SHOW = {'imus': {'2010-01-01': "KCAA's own programming that New Year's Day, none of it Imus (Matt heard it, 13 Dec 2026)"}}
 ERA = 1998  # the year a show's day is matched nearest to: WEMP leans on the 1990s and 2000s, and 1998 is 2026's
 # What an hour of a show holds is kept between 35 and 45 minutes, a talk hour's usual: a show whose recordings hold less of
 # a day than its slot (Imus's run about two of his four hours, as KCAA carried them) still gets an hour's usual breaks.
@@ -184,7 +186,7 @@ def draft(monday, weeks, data, points=None, kcaa=None):
         room = (h1 - h0) * holds(c)
         sh[key] = {'n': name, 'a': host, 'c': c}
         said[key] = f'{ph / 60:.1f} min an hour in its recordings: floats of {c[1][1] // 60}:{c[1][1] % 60:02d}'
-        used = set()
+        used = set(NOT_THE_SHOW.get(key, ()))
         for w in range(weeks):
             for n in range(5):  # Monday to Friday
                 day = monday + dt.timedelta(days=7 * w + n)
