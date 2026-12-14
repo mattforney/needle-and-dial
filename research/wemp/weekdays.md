@@ -37,36 +37,36 @@ Clock: top 0:00 for 6:00, float 12:00 for 6:20, hard 29:50 for 4:10, float 42:00
 | Day | Show of | How it matches | Hours | Files | Again from the top |
 |---|---|---|---|---|---|
 | Mon 14 Dec 2026 | Mon 13 Dec 2010 (KCAA's breaks cut: 53 min) | same weekday, 2010, 1 day earlier | 1.19 | 1 | from 8 AM (its own points: 8 stretches) |
-| Tue 15 Dec 2026 | Tue 14 Dec 2010 (KCAA's breaks cut: 54 min) | same weekday, 2010, 1 day earlier | 1.18 | 1 | from 8 AM (its own points: 8 stretches) |
+| Tue 15 Dec 2026 | Tue 14 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.14 | 1 | from 8 AM (its own points: 8 stretches) |
 | Wed 16 Dec 2026 | Wed 15 Dec 2010 (KCAA's breaks cut: 54 min) | same weekday, 2010, 1 day earlier | 1.17 | 1 | from 8 AM (its own points: 7 stretches) |
-| Thu 17 Dec 2026 | Thu 16 Dec 2010 (KCAA's breaks cut: 54 min) | same weekday, 2010, 1 day earlier | 1.18 | 1 | from 8 AM (its own points: 9 stretches) |
+| Thu 17 Dec 2026 | Thu 16 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.15 | 1 | from 8 AM (its own points: 8 stretches) |
 | Fri 18 Dec 2026 | Fri 16 Dec 2011 (KCAA's breaks cut: 56 min) | same weekday, 2011, 2 days earlier | 1.14 | 1 | from 8 AM (its own points: 8 stretches) |
-| Mon 21 Dec 2026 | Mon 20 Dec 2010 (KCAA's breaks cut: 55 min) | same weekday, 2010, 1 day earlier | 1.17 | 1 | from 8 AM (its own points: 8 stretches) |
+| Mon 21 Dec 2026 | Mon 20 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.15 | 1 | from 8 AM (its own points: 8 stretches) |
 | Tue 22 Dec 2026 | Tue 21 Dec 2010 (KCAA's breaks cut: 55 min) | same weekday, 2010, 1 day earlier | 1.17 | 1 | from 8 AM (its own points: 8 stretches) |
 | Wed 23 Dec 2026 | Wed 22 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.14 | 1 | from 8 AM (its own points: 8 stretches) |
 | Thu 24 Dec 2026 | Thu 23 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.15 | 1 | from 8 AM (its own points: 8 stretches) |
 | Fri 25 Dec 2026 | Fri 24 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.14 | 1 | from 8 AM (its own points: 8 stretches) |
 | Mon 28 Dec 2026 | Mon 27 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.15 | 1 | from 8 AM (its own points: 8 stretches) |
-| Tue 29 Dec 2026 | Tue 28 Dec 2010 (KCAA's breaks cut: 54 min) | same weekday, 2010, 1 day earlier | 1.18 | 1 | from 8 AM (its own points: 8 stretches) |
-| Wed 30 Dec 2026 | Wed 29 Dec 2010 (KCAA's breaks cut: 55 min) | same weekday, 2010, 1 day earlier | 1.17 | 1 | from 8 AM (its own points: 8 stretches) |
+| Tue 29 Dec 2026 | Tue 28 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.15 | 1 | from 8 AM (its own points: 8 stretches) |
+| Wed 30 Dec 2026 | Wed 29 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.15 | 1 | from 8 AM (its own points: 8 stretches) |
 | Thu 31 Dec 2026 | Thu 30 Dec 2010 (KCAA's breaks cut: 52 min) | same weekday, 2010, 1 day earlier | 1.22 | 1 | from 8 AM (its own points: 7 stretches) |
 | Fri 01 Jan 2027 | Fri 01 Jan 2010 | same date, 2010 | 2.08 | 1 | 30 min |
 
 KCAA's cuts in each morning's recording, from and to, hours, minutes and seconds into the file:
 
 - Mon 13 Dec 2010: 0:00:00–0:05:58, 0:16:21–0:21:36, 0:28:58–0:35:10, 0:48:40–0:53:53, 0:56:20–1:06:04, 1:17:01–1:22:13, 1:26:13–1:28:15, 1:33:57–1:39:09, 1:56:15–2:04:42
-- Tue 14 Dec 2010: 0:00:00–0:05:59, 0:19:27–0:24:45, 0:29:56–0:35:25, 0:48:32–0:54:00, 0:56:18–1:06:02, 1:17:44–1:23:02, 1:29:37–1:32:42, 1:35:48–1:40:41, 1:55:53–2:04:21
+- Tue 14 Dec 2010: 0:00:00–0:05:59, 0:19:27–0:24:45, 0:29:56–0:35:25, 0:48:32–0:54:00, 0:56:18–1:06:02, 1:17:44–1:23:02, 1:27:40–1:32:42, 1:35:48–1:40:41, 1:55:53–2:04:21
 - Wed 15 Dec 2010: 0:00:00–0:06:03, 0:20:10–0:24:20, 0:34:28–0:38:38, 0:50:52–0:56:08, 0:57:15–1:06:03, 1:16:41–1:21:41, 1:23:28–1:36:01, 1:56:13–2:04:42
-- Thu 16 Dec 2010: 0:00:00–0:06:01, 0:21:52–0:27:13, 0:33:32–0:38:48, 0:46:12–0:51:32, 0:57:18–1:06:04, 1:16:39–1:22:00, 1:29:07–1:30:09, 1:31:09–1:34:13, 1:38:54–1:44:08, 1:56:10–2:04:42
+- Thu 16 Dec 2010: 0:00:00–0:06:01, 0:21:52–0:27:13, 0:33:32–0:38:48, 0:46:12–0:51:32, 0:56:17–1:06:04, 1:16:39–1:22:00, 1:29:07–1:34:13, 1:38:54–1:44:08, 1:56:10–2:04:42
 - Fri 16 Dec 2011: 0:00:00–0:06:03, 0:21:58–0:27:21, 0:31:57–0:37:07, 0:49:56–0:55:14, 0:56:10–1:06:04, 1:20:42–1:26:09, 1:28:11–1:33:26, 1:37:32–1:42:40, 1:56:12–2:04:43
-- Mon 20 Dec 2010: 0:00:00–0:05:55, 0:17:48–0:22:59, 0:32:02–0:37:16, 0:46:48–0:52:03, 0:56:13–1:06:04, 1:20:08–1:25:30, 1:33:59–1:39:08, 1:48:54–1:53:04, 1:56:14–2:04:42
+- Mon 20 Dec 2010: 0:00:00–0:05:55, 0:17:48–0:22:59, 0:32:02–0:37:16, 0:46:48–0:52:03, 0:56:13–1:06:04, 1:20:08–1:25:30, 1:33:59–1:39:08, 1:47:53–1:53:04, 1:56:14–2:04:42
 - Tue 21 Dec 2010: 0:00:00–0:05:57, 0:19:13–0:23:26, 0:31:27–0:36:37, 0:48:06–0:53:32, 0:56:16–1:06:02, 1:18:10–1:23:22, 1:28:59–1:34:07, 1:46:51–1:52:07, 1:56:11–2:04:42
 - Wed 22 Dec 2010: 0:00:00–0:05:59, 0:21:36–0:26:53, 0:33:40–0:38:47, 0:46:44–0:52:05, 0:56:17–1:06:04, 1:19:31–1:25:16, 1:32:47–1:37:51, 1:47:25–1:52:44, 1:56:14–2:04:43
 - Thu 23 Dec 2010: 0:00:00–0:06:03, 0:17:14–0:22:34, 0:29:08–0:34:18, 0:47:23–0:52:38, 0:56:15–1:06:03, 1:13:14–1:18:28, 1:25:42–1:30:35, 1:45:33–1:50:51, 1:56:13–2:04:43
 - Fri 24 Dec 2010: 0:00:00–0:06:02, 0:15:04–0:20:26, 0:29:08–0:34:21, 0:46:01–0:51:31, 0:56:14–1:06:03, 1:19:29–1:24:47, 1:31:42–1:36:41, 1:47:01–1:52:25, 1:56:11–2:04:42
 - Mon 27 Dec 2010: 0:00:00–0:05:55, 0:13:44–0:19:01, 0:24:35–0:29:50, 0:48:47–0:54:07, 0:56:15–1:06:05, 1:20:28–1:25:43, 1:32:20–1:37:31, 1:48:30–1:53:43, 1:56:14–2:04:42
-- Tue 28 Dec 2010: 0:00:00–0:06:00, 0:17:49–0:23:33, 0:31:12–0:34:14, 0:46:46–0:52:03, 0:56:14–1:06:04, 1:15:16–1:20:30, 1:27:20–1:32:28, 1:47:26–1:52:39, 1:56:14–2:04:43
-- Wed 29 Dec 2010: 0:00:00–0:05:59, 0:19:22–0:24:33, 0:31:22–0:36:32, 0:45:59–0:51:31, 0:57:24–1:06:03, 1:17:18–1:22:35, 1:29:03–1:34:08, 1:47:12–1:52:28, 1:56:13–2:04:42
+- Tue 28 Dec 2010: 0:00:00–0:06:00, 0:17:49–0:23:33, 0:29:11–0:34:14, 0:46:46–0:52:03, 0:56:14–1:06:04, 1:15:16–1:20:30, 1:27:20–1:32:28, 1:47:26–1:52:39, 1:56:14–2:04:43
+- Wed 29 Dec 2010: 0:00:00–0:05:59, 0:19:22–0:24:33, 0:31:22–0:36:32, 0:45:59–0:51:31, 0:56:16–1:06:03, 1:17:18–1:22:35, 1:29:03–1:34:08, 1:47:12–1:52:28, 1:56:13–2:04:42
 - Thu 30 Dec 2010: 0:00:00–0:05:45, 0:20:35–0:23:39, 0:34:41–0:38:59, 0:51:13–1:06:33, 1:17:10–1:22:32, 1:23:54–1:26:23, 1:29:04–1:37:41, 1:57:48–2:04:42
 
 ## The Rush Limbaugh Show, 3 PM to 6 PM Eastern
