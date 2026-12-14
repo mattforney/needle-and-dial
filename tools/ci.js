@@ -22,6 +22,7 @@ const CHECKS = [
   ['Schedule checks', 'node tools/test_engine.js'],
   ["The night station's program clocks", 'node tools/test_talk.js'],
   ["Ottumwa's sunrise and sunset: who has 840", 'node tools/test_sun.js'],
+  ["WEMP's weeknights: Art Bell's show of the same date", 'python3 tools/test_wemp_draft.py'],
   ['A pinned week keeps its schedules: the week on the air, and next week once drafted', 'node tools/test_pins.js'],
   ["Christmas and New Year's schedule", 'node tools/test_holiday.js'],
   ['Program blocks: prime time, weekend marathons and Story Hour\'s evenings', 'python3 tools/test_blocks.py', { bg: true }],

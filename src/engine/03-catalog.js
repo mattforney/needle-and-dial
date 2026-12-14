@@ -93,13 +93,22 @@ function parseCatalog(C) {
   if (M.ends && M.ends.length === P.tapes.length) P.tapes.forEach((x, j) => Object.defineProperty(x, 'ends', { value: M.ends[j], enumerable: false }));
   // A news and talk station's week (type 'talk', src/engine/06-talk.js), a catalog of its own under its key: its shows
   // (sh: each one's name n, host a and clock c), its grid's slots (sl: each a show sh from a to e, seconds into the week,
-  // the night's episode p, its recordings in order, "file|seconds|title" from item i, and the date it aired, dt), and its
+  // the night's episode p, its recordings in order, "file|seconds|title" from item i, or "file|seconds|title|from|to" for a
+  // stretch of one, and the date it aired, dt), and its
   // fill for the breaks (fl: spots, PSAs and short features, each "file|seconds|title|year" from item i, of kind k). A
   // slot's recordings go under items, so its levels apply to them; one held out takes the night's episode with it (whole).
   for (const [key, T] of Object.entries(C)) {
     if (!T || !Array.isArray(T.sl)) continue;
     const shows = T.sh || {};
-    P['talk_' + key] = T.sl.map((x) => { const sh = shows[x.sh] || {}, items = (x.p || []).map((q) => { const [f, d, t] = sp(q.e); return { k: 'prog', id: q.i, f, d: +d, t: t || sh.n || '', a: sh.a || sh.n || '', x: sh.n || '', y: x.dt || '' }; }); return { a: x.a, e: x.e, sh: x.sh, dt: x.dt || '', items, whole: items.length }; });
+    // A recording may play only a stretch of its file, "file|seconds|title|from|to" (rng, kept by applyLevels): the
+    // first hour of a night's show again at its end, as Coast to Coast AM's clock repeated its first hour.
+    P['talk_' + key] = T.sl.map((x) => {
+      const sh = shows[x.sh] || {}, items = (x.p || []).map((q) => {
+        const [f, d, t, r0, r1] = sp(q.e), o = { k: 'prog', id: q.i, f, d: +d, t: t || sh.n || '', a: sh.a || sh.n || '', x: sh.n || '', y: x.dt || '' };
+        return +r1 > +r0 ? Object.assign(o, { rng: [+r0, +r1], skip: +r0, out: +r1 }) : o;
+      });
+      return { a: x.a, e: x.e, sh: x.sh, dt: x.dt || '', items, whole: items.length };
+    });
     P['talkfill_' + key] = (T.fl || []).flatMap((g) => g.e.map((e) => { const [f, d, t, y] = sp(e); return { k: g.k || 'ad', id: g.i, f, d: +d, t: t || adName(f), y: y || '' }; }));
     Object.defineProperty(P, 'talkshows_' + key, { value: shows, enumerable: false }); // out of the way of what walks the lists
   }

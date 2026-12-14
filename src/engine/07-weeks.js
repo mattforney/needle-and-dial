@@ -44,7 +44,15 @@ function applyLevels(P, LV) {
   const walk = (o) => {
     if (!o || typeof o !== 'object' || vis.has(o)) return; vis.add(o);
     if (Array.isArray(o)) return o.forEach(walk);
-    if (typeof o.id === 'string' && typeof o.f === 'string') { const v = at(o.id, o.f); if (v && v[2] > v[1]) Object.assign(o, { gain: v[0], gain0: v.length > 3 ? v[3] : v[0], skip: v[1], out: v[2], d: Math.max(1, Math.ceil(v[2] - v[1])) }, Array.isArray(v[4]) ? { pz: v[4] } : {}, Array.isArray(v[5]) ? { gaps: v[5] } : {}); return; }
+    if (typeof o.id === 'string' && typeof o.f === 'string') {
+      const v = at(o.id, o.f);
+      if (v && v[2] > v[1]) {
+        Object.assign(o, { gain: v[0], gain0: v.length > 3 ? v[3] : v[0], skip: v[1], out: v[2], d: Math.max(1, Math.ceil(v[2] - v[1])) }, Array.isArray(v[4]) ? { pz: v[4] } : {}, Array.isArray(v[5]) ? { gaps: v[5] } : {});
+        // a stretch of the file (a talk slot's rng): its sound within the stretch
+        if (o.rng) Object.assign(o, { skip: Math.max(v[1], o.rng[0]), out: Math.min(v[2], o.rng[1]) }, { d: Math.max(1, Math.ceil(Math.min(v[2], o.rng[1]) - Math.max(v[1], o.rng[0]))) });
+      }
+      return;
+    }
     for (const k of ['eps', 'items']) if (o[k]) walk(o[k]);
   };
   for (const k of Object.keys(P)) walk(P[k]);

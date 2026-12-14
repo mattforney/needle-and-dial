@@ -49,6 +49,8 @@ const slots = [
   { a: at(2, 1), e: at(2, 5), sh: 'bell', dt: '1998-12-16', p: episode('bell-wed', 1.4 * HOUR) }, // runs short
   { a: at(3, 1), e: at(3, 5), sh: 'bell', dt: '1998-12-17', p: episode('bell-thu', 2.8 * HOUR, 3) }, // three files, an hour's each
   { a: at(4, 1), e: at(4, 5), sh: 'bell', dt: '1998-12-18', p: episode('bell-fri', 2.6 * HOUR, 1, false) }, // no pauses measured
+  // a five-hour block, 1 to 6 AM, the night's show then its first hour again, as Coast to Coast AM's clock repeated it
+  { a: at(5, 1), e: at(5, 6), sh: 'bell', dt: '1998-12-19', p: ((ep) => ep.concat([{ i: ep[0].i, e: ep[0].e.replace(/\|[^|]*$/, '|Night bell-sat, its first hour again|0|3600') }]))(episode('bell-sat', 2.7 * HOUR)) },
   { a: at(5, 22), e: at(6, 2), sh: 'half', dt: '2016-12-17', p: episode('half-sat', 3 * HOUR) },
   { a: at(6, 20), e: at(6, 22), sh: 'notop', dt: '2001-12-19', p: episode('notop-sun', 1.6 * HOUR) },
 ];
@@ -96,8 +98,13 @@ for (const sl of P.talk_clear) {
   let k = 0, pos = sl.items[0].skip;
   pieces.forEach((g, i) => {
     if (g.pi !== i) bad(`${label}: piece ${i} has pi ${g.pi}`);
-    while (k < sl.items.length && sl.items[k].f !== g.f) { k++; pos = k < sl.items.length ? sl.items[k].skip : 0; }
-    if (k === sl.items.length) return bad(`${label}: ${g.f} out of order`);
+    // the piece goes on with the recording that was playing, or starts the next (a stretch of a file played again included)
+    if (!(sl.items[k].f === g.f && Math.abs(g.skip - pos) <= 1e-6)) {
+      k++;
+      while (k < sl.items.length && sl.items[k].f !== g.f) k++;
+      if (k === sl.items.length) return bad(`${label}: ${g.f} out of order`);
+      pos = sl.items[k].skip;
+    }
     if (Math.abs(g.skip - pos) > 1e-6) bad(`${label}: ${g.f} picks up at ${g.skip}, not where it stopped (${pos})`);
     if (g.d !== GAP + Math.ceil(g.out - g.skip)) bad(`${label}: a piece of ${g.d} s for ${(g.out - g.skip).toFixed(1)} s of its file and its load gap`);
     pos = g.out;
@@ -116,16 +123,17 @@ for (const sl of P.talk_clear) {
   // each stop for a break: in its window, at a pause, a recording's end or the mark; each return where the clock says
   for (let i = 0; i + 1 < pieces.length; i++) {
     const g = pieces[i], stop = g.s + g.d, next = pieces[i + 1], h = Math.floor(stop / HOUR) * HOUR, into = stop - h;
-    if (g.f !== next.f) continue; // a recording's end, played straight into the next
+    if (g.f !== next.f || next.skip < g.out - 1e-6) continue; // a recording's end, played straight into the next (or into a stretch of it again)
     const marks = clock.map(([a0, len, kind]) => ({ M: h + a0, len, kind })).concat(clock.map(([a0, len, kind]) => ({ M: h + HOUR + a0, len, kind })));
     const m = marks.find((x) => (x.kind === 'float' ? stop >= x.M && stop <= x.M + TALK_FLOAT + 1 : x.kind === 'hard' ? Math.abs(stop - x.M) <= TALK_HARD + 1 : stop <= x.M && stop >= x.M - TALK_HARD - 1));
     if (!m) { bad(`${label}: the show stops at ${fmt(stop)} (:${String(Math.floor(into / 60)).padStart(2, '0')}), in no break's window`); continue; }
     const pz = pausesOf(g), atPause = pz.some((y) => Math.abs(y - g.out) < 1e-6), atEnd = Math.abs(g.out - g.e0) < 1e-6;
-    const atMark = !pz.length && Math.abs(stop - m.M) <= 1 + (m.kind === 'top' ? 1 : 0);
-    if (!atPause && !atEnd && !atMark) bad(`${label}: the show stops at ${g.out.toFixed(1)} s into ${g.f} (${fmt(stop)}), not at a pause`);
     // the best place in the window: the pause nearest the mark (a hard break, the top of the hour), the first after it (a floating one)
     const lead = g.lead || 0, cand = pz.filter((y) => y > g.skip + TALK_EDGE && y < g.e0 - TALK_EDGE).concat([g.e0]).map((y) => g.s + lead + (y - g.skip));
     const inWin = cand.filter((c) => (m.kind === 'float' ? c >= m.M && c <= m.M + TALK_FLOAT : m.kind === 'top' ? c <= m.M - 1 && c >= m.M - TALK_HARD : Math.abs(c - m.M) <= TALK_HARD));
+    // at the mark itself only where the window holds no pause (nor the recording's end)
+    const atMark = !inWin.length && Math.abs(stop - m.M) <= 1 + (m.kind === 'top' ? 1 : 0);
+    if (!atPause && !atEnd && !atMark) bad(`${label}: the show stops at ${g.out.toFixed(1)} s into ${g.f} (${fmt(stop)}), not at a pause`);
     if (inWin.length && m.kind === 'float' && stop > Math.min(...inWin) + 1.01) bad(`${label}: the floating break at ${fmt(m.M)} waits to ${fmt(stop)}, past a pause at ${fmt(Math.ceil(Math.min(...inWin)))}`);
     if (inWin.length && m.kind !== 'float' && Math.abs(stop - m.M) > Math.min(...inWin.map((c) => Math.abs(c - m.M))) + 1.01) bad(`${label}: the break at ${fmt(m.M)} stops the show at ${fmt(stop)}, not at the pause nearest it`);
     const back = next.s;
@@ -152,6 +160,22 @@ if (JSON.stringify(talkClock({ c: NO_TOP })[0]) !== JSON.stringify(TALK_TOP)) ba
   for (const g of segs.filter((x) => x.s >= end && x.s < wed.e)) {
     if (g.k === 'ad') { run += g.d; if (run > TALK_FILL_MAX) { bad(`after the short night ends, ${run} s of fill in a row at ${fmt(g.s)}`); break; } } else run = 0;
   }
+}
+// The block's show runs its first hour again after it: the stretch from the start of its sound to 3,600 s of its file,
+// within those bounds, picking up where the show ends; the block ends in the show's last break, not in fill.
+{
+  const sl = P.talk_clear.find((x) => x.dt === '1998-12-19'), rep = sl.items[1], pieces = segs.filter((g) => g.k === 'prog' && g.id === 'bell-sat');
+  const again = pieces.filter((g, i) => i > 0 && g.skip < pieces[i - 1].out - 1e-6), k0 = pieces.indexOf(again[0]);
+  if (!rep.rng || rep.skip !== Math.max(LV['bell-sat'][rep.f][1], 0) || rep.out !== 3600) bad(`the repeat's stretch is ${rep.skip} to ${rep.out}, not its sound's start to 3,600 s`);
+  if (again.length !== 1) bad(`the show goes back to the start of its file ${again.length} times, not once`);
+  else {
+    const first = pieces.slice(0, k0), repeat = pieces.slice(k0);
+    if (Math.abs(first[first.length - 1].out - first[first.length - 1].e0) > 1e-6) bad('the show goes back to its first hour before its own end');
+    if (Math.abs(repeat[0].skip - rep.skip) > 1e-6) bad(`the first hour again starts at ${repeat[0].skip} s, not ${rep.skip}`);
+    if (repeat.some((g) => g.skip < rep.skip - 1e-6 || g.out > 3600 + 1e-6)) bad('the first hour again plays outside its stretch');
+  }
+  const last = pieces[pieces.length - 1], tail = segs.filter((g) => g.s >= last.s + last.d && g.s < sl.e && g.k === 'ad').reduce((a, g) => a + g.d, 0);
+  if (tail > 400) bad(`after the first hour again, ${tail} s of fill before the block ends at ${fmt(sl.e)}`);
 }
 // The night with no pauses measured stops at the marks themselves.
 {
