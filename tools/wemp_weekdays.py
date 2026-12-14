@@ -266,6 +266,8 @@ def markdown(cat, rows, said, monday, weeks):
             L.append(f"| {day:%a %d %b %Y} | {dt.date.fromisoformat(r['date']):%a %d %b %Y}{f' ({cutby} cut: ' + str(r['cut_min']) + ' min)' if r.get('cut_min') else ''} | {r['how']} | {r['hours']} | {r['files']} | "
                      f"{'from 8 AM (its own points: ' + str(r['own']) + ' stretches)' if r.get('own') and r.get('kcaa') else '— (its own points: ' + str(r['own']) + ' segments)' if r.get('own') else str(r['again_min']) + ' min' if r['again_min'] else '—'} |")
         L.append('')
+        if NOT_THE_SHOW.get(key):  # a recording that isn't the show at all, never picked
+            L += ['Set aside: ' + '; '.join(f'{dt.date.fromisoformat(d):%a %d %b %Y}, {why}' for d, why in sorted(NOT_THE_SHOW[key].items())) + '.', '']
         if any(r.get('cuts') for r in mine):
             hms = lambda s: f'{int(s) // 3600}:{int(s) % 3600 // 60:02d}:{int(s) % 60:02d}'  # noqa: E731
             L += ["KCAA's cuts in each morning's recording, from and to, hours, minutes and seconds into the file:", '']
