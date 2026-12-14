@@ -6,6 +6,7 @@
   - Heather Wade's nights: the longest recording of a date, Midnight in the Desert's or The Kingdom of Nye's; a weekend
     night takes the same date in a year sharing the calendar, else the nearest date within three days, an original
     before a replay, then the year nearest 1998; never a night too short or too long, private, flawed or drafted already;
+    where her breaks were found, what they leave due where it was, the replay too; else whole, on WEMP's top of the hour;
   - the slots: Sunday night on the week's Monday, Saturday night on its Sunday and again from 5 AM, marked a replay;
     Friday night's Coast to Coast AM again on Saturday from 5 AM; RM World Travel's two hours, each from its own item, on
     Saturday at 7 PM, only a Saturday with both; Friday's three hours of Limbaugh on Sunday from 7 to 10 PM, on his
@@ -227,6 +228,22 @@ cat4, rows4, _said4 = W.draft(dec, 1, survey, nights, pts)
 li4 = next(s for s in cat4['weeks']['2026-12-14'] if s['sh'] == 'limbaugh' and s['a'] == (6 * 24 + 19) * H)
 check([x['due'] for x in li4['p']] == [h * H + d for h in range(3) for d in (360, 1330, 2000)] and all(x['e'].endswith(' (replay)|' + x['e'].split('|', 3)[3]) for x in li4['p'])
       and next(r for r in rows4 if r['slot'] == 'limbaugh')['own'] == 9, f"Sunday's Limbaugh on his own points: {li4['p']}")
+# Heather Wade on her own points where her breaks were found: 19 Dec 2018's night measured, 13 Dec's not
+wc = {('Heather-Wade-2018-Archive', '2018/20181219 - Terry Lovelace - Incident at devils den.mp3'): [[1651, 1888], [3455, 3672], [5268, 5501]],
+      ('Heather-Wade-2018-Archive', '2018/20181213 - Jason Offutt - Time Travel.mp3'): None}
+cat7, rows7, _s7 = W.draft(dec, 1, survey, nights, weekdays, artbell, laporte, None, wc)
+at7 = {(s['a'], s['sh']): s for s in cat7['weeks']['2026-12-14']}
+sun7, rep7, mon7 = at7.get(((6 * 24 + 1) * H, 'nye')), at7.get(((6 * 24 + 5) * H, 'nye')), at7.get((H, 'nye'))
+spans7 = [tuple(float(v) for v in x['e'].split('|')[3:5]) for x in sun7['p']]
+check(spans7 == [(0, 1651), (1888, 3455), (3672, 5268), (5501, round(3.99 * H))] and [x['due'] for x in sun7['p']] == [0, 1888, 3672, 5501],
+      f'Saturday night: what her breaks leave, each due where it was: {[x["e"] for x in sun7["p"]]}')
+check([x['due'] for x in rep7['p']] == [x['due'] for x in sun7['p']] and all(x['e'].split('|')[2].endswith(' (replay)') for x in rep7['p']),
+      'the replay at 5 AM: the same, due the same in its slot, marked')
+check(not any('due' in x for x in mon7['p']), "13 Dec's night not measured: whole, on WEMP's top of the hour")
+r7 = next(r for r in rows7 if r['slot'] == 'wade' and r['date'] == '2018-12-19')
+check(r7['own'] == 4 and r7['breaks'] == 3 and r7['cut_min'] == round((237 + 217 + 233) / 60), f'its row: {r7}')
+md7 = W.markdown(cat7, rows7, _s7, dec, 1)
+check('(its own points: 4 stretches, her 3 breaks cut, 11 min)' in md7 and 'Wed 19 Dec 2018: 0:27:31–0:31:28' in md7, 'the summary says so')
 cat2, rows2, said2 = W.draft(dec, 1, survey, nights, weekdays)
 check('laporte' not in cat2['sh'] and 'no survey' in said2['laporte'] and 'bell' in said2 and not any(r['slot'] in ('bell saturday', 'bell sunday') for r in rows2), f'no surveys, no slots: {said2}')
 print(f'{len(fails)} FAILURES' if fails else "WEMP's weekend draft: all held")

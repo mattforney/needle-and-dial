@@ -68,12 +68,20 @@ Its third hour is the next week's Monday midnight to 1 AM:
 
 | Night | Episode | Show | How it matches | Hours | Again from the top |
 |---|---|---|---|---|---|
-| Sun 13 Dec 2026 | Jason Offutt - Time Travel | The Kingdom of Nye | Thursday 13 Dec 2018, the same date | 3.98 | — |
-| Sat 19 Dec 2026 | Terry Lovelace - Incident at Devils Den | The Kingdom of Nye | Wednesday 19 Dec 2018, the same date | 3.99 | — |
-| Sun 20 Dec 2026 | Open Lines - Life Changing Paranormal Experiences | The Kingdom of Nye | Thursday 20 Dec 2018, the same date | 3.99 | — |
-| Sat 26 Dec 2026 | Dr Stephen Braude - Psychokinesis | The Kingdom of Nye | Thursday 27 Dec 2018, 1 day later | 3.98 | — |
-| Sun 27 Dec 2026 | Peter Maxwell Slattery - ECETI Australia | The Kingdom of Nye | Friday 28 Dec 2018, 1 day later | 3.98 | — |
+| Sun 13 Dec 2026 | Jason Offutt - Time Travel | The Kingdom of Nye | Thursday 13 Dec 2018, the same date | 3.98 | — (its own points: 8 stretches, her 7 breaks cut, 26 min) |
+| Sat 19 Dec 2026 | Terry Lovelace - Incident at Devils Den | The Kingdom of Nye | Wednesday 19 Dec 2018, the same date | 3.99 | — (its own points: 8 stretches, her 7 breaks cut, 27 min) |
+| Sun 20 Dec 2026 | Open Lines - Life Changing Paranormal Experiences | The Kingdom of Nye | Thursday 20 Dec 2018, the same date | 3.99 | — (its own points: 8 stretches, her 7 breaks cut, 27 min) |
+| Sat 26 Dec 2026 | Dr Stephen Braude - Psychokinesis | The Kingdom of Nye | Thursday 27 Dec 2018, 1 day later | 3.98 | — (its own points: 8 stretches, her 7 breaks cut, 27 min) |
+| Sun 27 Dec 2026 | Peter Maxwell Slattery - ECETI Australia | The Kingdom of Nye | Friday 28 Dec 2018, 1 day later | 3.98 | — (its own points: 8 stretches, her 7 breaks cut, 26 min) |
 | Sat 02 Jan 2027 | Wayne Mallows - Vampyre Tales | Midnight in the Desert | Tuesday 2 Jan 2018, the same date | 3.23 | 37 min |
+
+Her nights on their own points (`tools/wemp_points.py`'s `pods_cuts()`, from Matt's calls on 19 Dec 2018's, `research/wemp/wade_heard.json`): each break's commercials cut, what's left due where it was, so WEMP's breaks fall where hers did. A night whose breaks weren't found keeps WEMP's top of the hour. The cuts, from and to, hours, minutes and seconds into the file:
+
+- Thu 13 Dec 2018: 0:27:53–0:31:33, 0:57:11–1:01:08, 1:26:25–1:30:39, 1:59:13–2:03:20, 2:28:05–2:30:53, 2:58:01–3:01:37, 3:27:19–3:31:17
+- Wed 19 Dec 2018: 0:27:31–0:31:28, 0:57:35–1:01:12, 1:27:48–1:31:41, 1:58:21–2:02:07, 2:28:25–2:32:10, 2:58:35–3:02:29, 3:27:53–3:31:33
+- Thu 20 Dec 2018: 0:27:38–0:31:15, 0:57:24–1:01:21, 1:28:05–1:31:42, 1:57:46–2:01:39, 2:27:52–2:31:32, 2:57:51–3:01:57, 3:27:29–3:31:41
+- Thu 27 Dec 2018: 0:27:31–0:31:11, 0:57:17–1:00:49, 1:27:45–1:31:31, 1:57:57–2:01:50, 2:28:41–2:32:26, 2:57:37–3:01:38, 3:28:02–3:31:59
+- Fri 28 Dec 2018: 0:27:45–0:31:22, 0:57:49–1:01:34, 1:27:41–1:31:35, 1:57:52–2:01:38, 2:28:32–2:32:29, 2:57:30–3:01:10, 3:27:35–3:31:08
 
 ## The replays, 5 to 9 AM
 

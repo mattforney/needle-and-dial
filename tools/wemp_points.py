@@ -33,7 +33,10 @@ the music starts, so the music opens the segment after the break, as bumper musi
 
 Imus in the Morning (Matt's notes of 13 Dec 2026): its Archive recordings are KCAA's air, the station's news, traffic,
 weather and spots in among the show. kcaa_labels() learns from Matt's calls on two mornings which recurring stretches
-are KCAA's and which Imus's, kcaa_cuts() cuts each morning's KCAA, and kcaa() plays what's left due where it was.
+are KCAA's and which Imus's, kcaa_cuts() cuts each morning's KCAA, and cut_pieces() plays what's left due where it was.
+
+Heather Wade's nights (Matt's notes of 13 Dec 2026): her breaks' commercials come in pods that recur from night to night;
+pods_model() takes the pods from Matt's calls on one night, pods_cuts() lays them over each night's breaks by loudness.
 """
 import gzip, json, os
 
@@ -215,8 +218,8 @@ KCAA_FRAG = 15  # a scrap shorter than this between two cuts goes with them
 KCAA_QUIET, KCAA_KEEP = 1.5, 0.3  # a cut's edge goes into a pause this near it, taking all of it but this much
 
 
-def kcaa_heard(path):
-    """Matt's calls (research/wemp/imus_heard.json): {(item, file): [[from, to, call, what], ...]}."""
+def heard_calls(path):
+    """Matt's calls on the recordings he heard (research/wemp/*_heard.json): {(item, file): [[from, to, call, what], ...]}."""
     with open(path, encoding='utf-8') as f:
         d = json.load(f)
     return {(i, fn): v['heard'] for i, fs in d.items() if i != '_' for fn, v in fs.items()}
@@ -341,11 +344,11 @@ def kcaa_load(data_dir, heard_path):
         return None
     with gzip.open(path, 'rt', encoding='utf-8') as f:
         clk = json.load(f)
-    lab, intro = kcaa_labels(clk, kcaa_heard(heard_path))
+    lab, intro = kcaa_labels(clk, heard_calls(heard_path))
     return {(x['i'], x['f']): kcaa_cuts(x, lab, intro) for x in clk['files'] if 'rec' in x}
 
 
-def kcaa_kept(cut, secs):
+def kept_of(cut, secs):
     """What cut leaves of a file secs long: [(from, to), ...], each a second or more."""
     keep, a = [], 0.0
     for c0, c1 in sorted(cut):
@@ -357,11 +360,12 @@ def kcaa_kept(cut, secs):
     return keep
 
 
-def kcaa(item, f, secs, title, cut, hours):
-    """A morning of Imus's on his own points, as KCAA carried it: the stretches of file f (secs long) that cut leaves, each
-    due where it was in its hour (the file starts at the top of KCAA's hour, as the slot does); its hours again from the
-    top for the slot's hours past them (KCAA carried two of his four). The catalog's pieces, or None without cuts."""
-    keep = kcaa_kept(cut, secs) if cut is not None else None
+def cut_pieces(item, f, secs, title, cut, hours):
+    """A recording on its own points once its breaks are cut (Imus's KCAA, Heather Wade's commercials): the stretches of
+    file f (secs long) that cut leaves, each due where it was in its hour (the file starts at the top of an hour, as the
+    slot does); its hours again from the top for the slot's hours past them (KCAA carried two of Imus's four). The
+    catalog's pieces, or None without cuts."""
+    keep = kept_of(cut, secs) if cut is not None else None
     if not keep:
         return None
     span = -(-keep[-1][1] // HOUR)  # the hours of the file that air
@@ -371,3 +375,106 @@ def kcaa(item, f, secs, title, cut, hours):
         out += [{'i': item, 'e': f'{f}|{round(secs)}|{t}|{num(round(a, 1))}|{num(round(b, 1))}', 'due': round(n * span * HOUR + a)}
                 for a, b in keep if n * span * HOUR + a < hours * HOUR]
     return out
+
+
+# Heather Wade's The Kingdom of Nye (Matt's notes of 13 Dec 2026): her recordings carry her breaks, twice an hour at
+# about :27:30 and :57:30, seven a night: her bumper music out, three and a half to four minutes of commercials, her
+# bumper music back. The commercials come in a few pods that recur from night to night, so the clocks survey finds
+# each break as a recurring stretch, her bumpers at its ends. Matt heard one night (research/wemp/wade_heard.json) and
+# marked where each break's commercials begin and end: those are the pods. pods_cuts() finds each night's breaks and
+# lays over each the pod heard that matches it best, second by second, by the recording's loudness; placed, it's cut
+# where Matt cut it. A break that no pod matches is cut from just after its stretch begins to just before it ends,
+# by the tightest margins of the pods heard (POD_SAFE less, to be sure of the commercials).
+POD_JOIN = 150  # a break's recurring stretches this near are one
+POD_SLACK = 40  # a pod is looked for this far either side of a break's stretch
+POD_R = 0.6  # the correlation of loudness that places a pod ...
+POD_IN = 3  # ... inside the break's stretch, but for this much
+POD_SAFE = 2  # a break that no pod matches: the pods' tightest margins, less this much
+
+
+def pods_model(clk, heard):
+    """What Matt heard of a night with recurring breaks, for pods_cuts(): the pods (each cut call's start, length and
+    loudness, second by second), the clusters the breaks are (most of their seconds in his cuts), and the tightest
+    margins of a pod inside its break's stretch (lead, tail). None if no night of clk is heard."""
+    for x in clk['files']:
+        calls = heard.get((x['i'], x['f']))
+        if not calls or 'rec' not in x:
+            continue
+        cuts = [(int(a), int(b)) for a, b, call, _w in calls if call == 'cut']
+        inside, total = {}, {}
+        for s, t, c in x['rec']:
+            total[c] = total.get(c, 0) + t - s
+            inside[c] = inside.get(c, 0) + sum(max(0, min(t, b) - max(s, a)) for a, b in cuts)
+        breaks = {c for c in total if inside[c] >= total[c] / 2}
+        blocks = pod_blocks(x, breaks)
+        pods, lead, tail = [], [], []
+        for a, b in cuts:
+            pods.append((a, b - a, x['lv'][a:b]))
+            for s, t in blocks:
+                if s - POD_IN <= a and b <= t + POD_IN:
+                    lead.append(a - s)
+                    tail.append(t - b)
+        return {'pods': pods, 'breaks': breaks, 'lead': max(0, min(lead, default=0)), 'tail': max(0, min(tail, default=0))}
+    return None
+
+
+def pod_blocks(x, breaks):
+    """A recording's breaks: the stretches of its break clusters, joined within POD_JOIN."""
+    out = []
+    for s, t, c in sorted(x.get('rec', [])):
+        if c not in breaks:
+            continue
+        if out and s - out[-1][1] <= POD_JOIN:
+            out[-1][1] = max(out[-1][1], t)
+        else:
+            out.append([s, t])
+    return out
+
+
+def pod_fit(lv, pod, s, t):
+    """Where pod (its start, length and loudness) fits best in lv around the break [s, t]: (correlation, start)."""
+    _a, n, tpl = pod
+    m0 = sum(tpl) / n
+    d0 = [v - m0 for v in tpl]
+    v0 = sum(v * v for v in d0)
+    best = (0.0, None)
+    for k in range(max(0, int(s) - POD_SLACK), min(len(lv) - n, int(t) + POD_SLACK - n) + 1):
+        w = lv[k:k + n]
+        m1 = sum(w) / n
+        v1 = sum((v - m1) ** 2 for v in w)
+        if v0 and v1:
+            r = sum(a * (b - m1) for a, b in zip(d0, w, strict=True)) / (v0 * v1) ** 0.5
+            if r > best[0]:
+                best = (r, k)
+    return best
+
+
+def pods_cuts(x, model):
+    """A night's cuts, [[from, to], ...] in seconds into its file (x: its clocks survey entry): each of its breaks, the
+    pod heard that fits it best if one fits (POD_R, inside its stretch but for POD_IN), else the stretch but for the
+    pods' tightest margins. None if no break is found: then its clock isn't measured."""
+    blocks = pod_blocks(x, model['breaks'])
+    if not blocks or 'lv' not in x:
+        return None
+    out = []
+    for s, t in blocks:
+        r, k, n = max((pod_fit(x['lv'], p, s, t) + (p[1],) for p in model['pods']), key=lambda f: f[0])
+        if r >= POD_R and k is not None and s - POD_IN <= k and k + n <= t + POD_IN:
+            out.append([float(k), float(k + n)])
+        else:
+            a, b = s + max(0, model['lead'] - POD_SAFE), t - max(0, model['tail'] - POD_SAFE)
+            if b > a:
+                out.append([round(a, 1), round(b, 1)])
+    return out
+
+
+def pods_load(data_dir, key, heard_path):
+    """Each night's cuts, {(item, file): cuts or None}, from data_dir's clocks_KEY.json.gz and Matt's calls; None
+    without the survey or a night heard."""
+    path = os.path.join(data_dir, f'clocks_{key}.json.gz')
+    if not os.path.exists(path):
+        return None
+    with gzip.open(path, 'rt', encoding='utf-8') as f:
+        clk = json.load(f)
+    model = pods_model(clk, heard_calls(heard_path))
+    return {(x['i'], x['f']): pods_cuts(x, model) for x in clk['files'] if 'rec' in x} if model else None
