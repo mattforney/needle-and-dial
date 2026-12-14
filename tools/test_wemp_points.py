@@ -12,7 +12,10 @@
   - Imus as KCAA carried it: the recurring stretches as Matt called them, KCAA's spread to the spots in its breaks (not
     past Imus's bumper, not to a repeated morning's show); KCAA's top of each hour cut from its first spot after Imus's
     last to a second before his intro, its breaks with the news between their spots, edges at Imus's bumpers and in
-    pauses; what's left due where it was, then again from the top; and on Matt's two mornings as measured, his calls.
+    pauses; what's left due where it was, then again from the top; and on Matt's two mornings as measured, his calls;
+  - Heather Wade's breaks: the pods of commercials Matt heard, their breaks and margins; each night's breaks, a pod laid
+    where it fits best by loudness (a fair likeness placed, a weak one or one past its break not: the margins); on his
+    night as measured, his calls, and on another of hers, six of its seven breaks placed from his pods.
 python3 tools/test_wemp_points.py
 """
 import json, os, sys
@@ -111,7 +114,7 @@ ma = morning('a', '2010-01-04', [[0, 30, 3], [365, 372, 1], [1000, 1008, 2], [11
 # unknown far from any spot; a short one touching a spot and a short one not; one with his bumper between it and the spot
 mb = morning('b', '2010-01-05', [
     [0, 30, 3], [360, 366, 1],
-    [1000, 1008, 2], [1010, 1070, 4], [1100, 1160, 3], [1278, 1338, 3],
+    [1000, 1008, 2], [1010, 1070, 4], [1100, 1160, 3], [1300, 1360, 3],
     [1600, 1660, 5],
     [2400, 2404, 6], [2404.5, 2465, 3],
     [2800, 2804, 7], [2815, 2875, 3],
@@ -120,7 +123,7 @@ mb = morning('b', '2010-01-05', [
     [4500, 4560, 3], [4562, 4567, 2], [4568, 4628, 3],
     [5200, 5208, 2], [5208.5, 5212, 9], [5320, 5380, 3],
     [5800, 5808, 2], [6200, 6260, 3],
-    [6975, 7000, 3], [7040, 7045, 2], [7046, 7106, 3]], [[4498.9, 4499.7, -60], [3959.5, 3960.5, -60], [1338.2, 1344.0, -76]])
+    [6975, 7000, 3], [7040, 7045, 2], [7046, 7106, 3]], [[4498.9, 4499.7, -60], [3959.5, 3960.5, -60], [1360.2, 1366.0, -76]])
 # Mornings c and d: the one the other's show again (10 the show, long, beside a spot)
 mc = morning('c', '2010-01-06', [[1000, 2000, 10], [2001, 2061, 3]])
 md = morning('d', '2010-01-07', [[900, 1900, 10], [1901, 1961, 3]])
@@ -131,7 +134,7 @@ check(lab.get(4) == 'kcaa' and 5 not in lab and lab.get(6) == 'kcaa' and 7 not i
       f"KCAA's spread to a spot beside its spot and a short piece touching one; not far off, not past his bumper, not a repeated show: {lab}")
 cut = P.kcaa_cuts(mb, lab, intro)
 check(cut[0] == [0, 359.0], f"the first hour's top: to a second before his intro: {cut[:1]}")
-check(cut[1] == [1008, 1343.7], f"a break from the end of his bumper, its news between two spots with it, and the dead air after: {cut[1:2]}")
+check(cut[1] == [1008, 1365.7], f"a break from the end of his bumper, its news between two spots with it, and the dead air after: {cut[1:2]}")
 check([2400, 2465] in cut and [2815, 2875] in cut and not any(a <= 1600 < b for a, b in cut) and not any(a <= 2800 < b for a, b in cut),
       f'the short piece touching a spot cut with it; the far one and the short one off it kept: {cut}')
 check([3150, 3210] in cut and not any(a <= 3230 < b for a, b in cut), f'his bumper ends a break: {cut}')
@@ -140,19 +143,19 @@ check([4499.2, 4628] in cut, f'two cuts a scrap apart are one, its edge in the p
 check([5212, 5380] in cut and [6200, 6260] in cut, f'a break from the end of his outro bumper (and the tag on it), unless the bumper is too far before it: {cut}')
 check(cut[-2:] == [[6975, 7000], [7045, 7480.0]], f"the last hour's top from KCAA's first spot after his last sounder before the hour, to the end: {cut[-2:]}")
 check(P.kcaa_cuts(morning('e', '2010-01-08', [[0, 30, 3]]), lab, intro) is None, 'no intro: the clock not measured')
-pk = P.kcaa('b', 'b.mp3', 7480, 'Tuesday', cut, 4)
+pk = P.cut_pieces('b', 'b.mp3', 7480, 'Tuesday', cut, 4)
 keep = [tuple(float(v) for v in x['e'].split('|')[3:5]) for x in pk]
 check(keep[0] == (359.0, 1008.0) and pk[0]['due'] == 359 and all(x['due'] == round(a) for x, (a, _b) in zip(pk[:len(pk) // 2], keep, strict=False)),
       f'each stretch due where it was in its hour: {[x["due"] for x in pk][:4]}')
 n = len(pk) // 2
 check(len(pk) == 2 * n and all(pk[n + k]['due'] == pk[k]['due'] + 2 * H and pk[n + k]['e'].split('|')[2] == 'Tuesday (again, from the top)' for k in range(n)),
       f"the two hours again from the top for the slot's last two: {[x['due'] for x in pk]}")
-check(P.kcaa('b', 'b.mp3', 7480, 'Tuesday', None, 4) is None, 'no cuts: no points')
+check(P.cut_pieces('b', 'b.mp3', 7480, 'Tuesday', None, 4) is None, 'no cuts: no points')
 # Matt's two mornings as measured: the rule cuts what he cut and keeps what he kept
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(root, 'tools', 'fixtures', 'kcaa-imus-two-mornings.json')) as f:
     two = json.load(f)
-heard2 = P.kcaa_heard(os.path.join(root, 'research', 'wemp', 'imus_heard.json'))
+heard2 = P.heard_calls(os.path.join(root, 'research', 'wemp', 'imus_heard.json'))
 lab2, intro2 = P.kcaa_labels(two, heard2)
 over = lambda a, b, cs: sum(max(0, min(b, c1) - max(a, c0)) for c0, c1 in cs)  # noqa: E731
 for x in two['files']:
@@ -160,5 +163,65 @@ for x in two['files']:
     for a, b, call, what in heard2[(x['i'], x['f'])]:
         share = over(a, b, cs) / (b - a)
         check(share >= 0.85 if call == 'cut' else share <= 0.15, f"{x['dt']} {a}-{b} {call} ({what}): {share:.2f} of it cut")
+# Heather Wade's breaks: the pods of commercials Matt heard, laid over each night's breaks by their loudness
+def noise(seed, n):  # a loudness, second by second, that nothing else repeats
+    out, v = [], seed
+    for _ in range(n):
+        v = (v * 1103515245 + 12345) % 2 ** 31
+        out.append(-30 + v % 17)
+    return out
+
+
+def night(i, rec, at):  # a night's measure: its loudness its own, but what at lays in ({from: [dB, ...]})
+    lv = noise(sum(map(ord, i)) + 7, 7200)
+    for a, v in at.items():
+        lv[a:a + len(v)] = v
+    return {'i': i, 'f': i + '.mp3', 'dt': i, 'secs': 7200.0, 'rec': rec, 'lv': lv}
+
+
+pod1, pod2 = noise(11, 270), noise(29, 255)
+blend = lambda pod, w, seed: [round(w * a + (1 - w) * b) for a, b in zip(pod, noise(seed, len(pod)), strict=True)]  # noqa: E731
+weak, fair = blend(pod1, 0.25, 5), blend(pod1, 0.5, 9)  # a pod heard, mixed with what isn't, a little and a lot
+wh = night('h', [[0, 30, 31], [100, 400, 30], [1900, 2190, 30]], {110: pod1, 1915: pod2})
+heard_w = {('h', 'h.mp3'): [[0, 30, 'keep', 'intro'], [100, 109, 'keep', 'bumper'], [110, 380, 'cut', ''], [381, 400, 'keep', 'bumper'],
+                            [1900, 1914, 'keep', 'bumper'], [1915, 2170, 'cut', ''], [2171, 2190, 'keep', 'bumper']]}
+wn = night('n', [[0, 30, 31], [500, 800, 30], [3000, 3260, 30], [3290, 3300, 30], [5000, 5300, 30], [6000, 6300, 30], [6600, 6900, 30]],
+           {512: pod1, 5070: pod2, 6010: weak, 6612: fair})
+model = P.pods_model({'files': [wh, wn]}, heard_w)
+check(model['breaks'] == {30} and model['lead'] == 10 and model['tail'] == 20 and [(a, n) for a, n, _ in model['pods']] == [(110, 270), (1915, 255)],
+      f"the heard night's pods, its break clusters and their tightest margins: {model['breaks']}, {model['lead']}, {model['tail']}")
+check(P.pods_cuts(wh, model) == [[110.0, 380.0], [1915.0, 2170.0]], f"the heard night cut as Matt cut it: {P.pods_cuts(wh, model)}")
+cn = P.pods_cuts(wn, model)
+check(cn[0] == [512.0, 782.0], f'a pod heard, laid where it fits in another night: {cn[:1]}')
+check(cn[1] == [3008, 3282], f"a break no pod fits (its two stretches one): the stretch but for the pods' margins, less {P.POD_SAFE}: {cn[1:2]}")
+check(cn[2] == [5008, 5282], f'a pod that fits only past its break: the margins again: {cn[2:3]}')
+rw, rf = (P.pod_fit(wn['lv'], model['pods'][0], a, a + 300)[0] for a in (6000, 6600))
+check(0.3 < rw < 0.5 and 0.7 < rf < 0.9 and cn[3] == [6008, 6282] and cn[4] == [6612.0, 6882.0],
+      f"a pod as like as {rf:.2f} placed, one as like as {rw:.2f} not (the margins): {cn[3:]}")
+check(P.pods_cuts(night('e', [[0, 30, 31]], {}), model) is None, 'no break found: not measured')
+check(P.pods_model({'files': [wn]}, heard_w) is None, 'no night heard: no model')
+# Matt's night as measured cut as he cut it, and another night's breaks placed from his pods
+with open(os.path.join(root, 'tools', 'fixtures', 'wade-two-nights.json')) as f:
+    two_w = json.load(f)
+for x in two_w['files']:
+    lv = [-90] * int(x['secs'] + 1)
+    for a, v in x['lv'].items():
+        lv[int(a):int(a) + len(v)] = v
+    x['lv'] = lv
+heard_w2 = P.heard_calls(os.path.join(root, 'research', 'wemp', 'wade_heard.json'))
+model2 = P.pods_model(two_w, heard_w2)
+for x in two_w['files']:
+    cs = P.pods_cuts(x, model2)
+    calls = heard_w2.get((x['i'], x['f']))
+    if calls:
+        for a, b, call, what in calls:
+            share = over(a, b, cs) / (b - a)
+            check(share >= 0.95 if call == 'cut' else share <= 0.05, f"{x['dt']} {a}-{b} {call} ({what}): {share:.2f} of it cut")
+    else:
+        fits = [max(P.pod_fit(x['lv'], p, s, t)[0] for p in model2['pods']) for s, t in P.pod_blocks(x, model2['breaks'])]
+        check(len(cs) == 7 and sum(r >= 0.85 for r in fits) == 6, f"{x['dt']}: its seven breaks, six of them a pod Matt heard: {[round(r, 2) for r in fits]}")
+        placed = [max(P.pod_fit(x['lv'], p, s, t) + (p[1],) for p in model2['pods']) for s, t in P.pod_blocks(x, model2['breaks'])]
+        check(all(c == [float(k), float(k + n)] for c, (r, k, n) in zip(cs, placed, strict=True) if r >= 0.85),
+              f"{x['dt']}: those six cut where Matt's pods lie in them: {cs}")
 print(f'{len(fails)} FAILURES' if fails else 'own points: all held')
 sys.exit(1 if fails else 0)

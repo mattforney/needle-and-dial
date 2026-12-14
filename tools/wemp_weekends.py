@@ -57,8 +57,11 @@ May 2024 to March 2025 that the Archive gives anyone. A Saturday is matched as a
 counts if both its hours are there.
 
 The clocks, until each show's own is measured from its recordings: Heather Wade's recordings run about as long as her
-show did, her own breaks in them, so WEMP adds only its top of the hour (6:00, the legal ID and the news); Midnight in the
-Desert is on its own points (above); RM World Travel's and The Tech Guy's are WEMP's breaks
+show did, her own breaks in them, twice an hour at about :27:30 and :57:30. Where the clocks survey finds them
+(DATA/clocks_wade.json.gz; Matt's calls of 13 Dec 2026 on 19 Dec 2018's night, research/wemp/wade_heard.json, give
+where each pod of commercials begins and ends: tools/wemp_points.py pods_cuts()), her commercials are cut and what's
+left plays due where it was, so WEMP's breaks fall where hers did; a night whose breaks weren't found plays whole, WEMP
+adding only its top of the hour (6:00, the legal ID and the news). Midnight in the Desert is on its own points (above); RM World Travel's and The Tech Guy's are WEMP's breaks
 around what an hour of each holds, as the weekdays' are; Coast to Coast AM and Limbaugh keep theirs.
 A replay is the same pieces again, each marked "(replay)" in its title, from the top of its slot; the pieces that
 play the show again from the top keep their own title.
@@ -66,6 +69,7 @@ play the show again from the top keep their own title.
   python3 tools/wemp_weekends.py 2026-12-14 --weeks 3 --data DIR [--drafts research/wemp] [--out DIR]
 
 reads DIR's weekends.json.gz, artbell.json.gz and laporte.json.gz (a show without its survey is left out, and said so),
+the clocks surveys' clocks_mitdbell.json.gz and clocks_wade.json.gz (without them, those shows play whole),
 the weeknights' and weekdays' drafts (DRAFTS/weeknights.json, DRAFTS/weekdays.json) for Friday's Bell and
 Limbaugh, and writes OUT/weekends.json (the shows and each week's weekend slots, as catalog/wemp.json has them) and
 OUT/weekends.md (the weekends, for reading). Nothing here goes on the air: WEMP's catalog needs its fill, its recordings'
@@ -345,10 +349,11 @@ def heard(p):
     return sum(b - a for a, b in map(stretch, p))
 
 
-def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, clocks=None):
+def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, clocks=None, wade_cuts=None):
     """The weekend slots of the weeks from monday: the catalog's shows and each week's slots, a row a slot, and what's
     left out for want of a survey. artbell: the fourth pass's best night of each date; laporte: the seventh pass's best
-    day of each date of The Tech Guy; clocks: the clocks survey's measure of Midnight in the Desert."""
+    day of each date of The Tech Guy; clocks: the clocks survey's measure of Midnight in the Desert; wade_cuts: each of
+    Heather Wade's nights' breaks, as wemp_points.pods_load() finds them ({(item, file): cuts or None})."""
     wade, maxa = wade_days(survey), maxa_days(survey)
     sh, out, rows, used, used_maxa, used_lap, said, carry = {}, {}, [], set(), set(), set(), {}, {}
     used_bell = {s['dt'] for wk in (nights.get('weeks') or {}).values() for s in wk}  # none of the weeknights' again
@@ -385,11 +390,15 @@ def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, c
             used.add(d)
             b = wade[d]
             f, secs, t = b['files'][0][0], b['files'][0][1], b['files'][0][2]
-            p = [{'i': b['id'], 'e': f'{f}|{round(secs)}|{t}'}] + again_pieces(b['id'], f, secs, t, round(min(secs, wroom - secs + WD.SPARE)) if secs < wroom else 0)
+            cut = (wade_cuts or {}).get((b['id'], f))  # her breaks found: what's left due where it was
+            p = WP.cut_pieces(b['id'], f, secs, t, cut, NIGHT[1] - NIGHT[0]) if cut else None
+            p = p or [{'i': b['id'], 'e': f'{f}|{round(secs)}|{t}'}] + again_pieces(b['id'], f, secs, t, round(min(secs, wroom - secs + WD.SPARE)) if secs < wroom else 0)
             sh.setdefault(b['sh'], {'n': WADE_SHOWS[b['sh']], 'a': 'Heather Wade', 'c': TOP})
             slots.append({'a': a, 'e': e, 'sh': b['sh'], 'dt': d, 'p': p})
             rows.append({'slot': 'wade', 'week': wk, 'night': night.isoformat(), 'date': d, 'how': how, 'title': t, 'show': WADE_SHOWS[b['sh']],
-                         'hours': round(secs / 3600, 2), 'again_min': round(sum(int(x['e'].split('|')[4]) if x['e'].count('|') == 4 else int(x['e'].split('|')[1]) for x in p[1:]) / 60), 'item': b['id']})
+                         'hours': round(secs / 3600, 2), 'item': b['id']}
+                        | ({'own': len(p), 'cut_min': round(sum(z - a for a, z in cut) / 60), 'breaks': len(cut), 'cuts': cut, 'again_min': 0} if 'due' in p[0] else
+                           {'again_min': round(sum(int(x['e'].split('|')[4]) if x['e'].count('|') == 4 else int(x['e'].split('|')[1]) for x in p[1:]) / 60)}))
             if days == SUN:  # Sunday 5 to 9 AM: the same night again
                 ra, re_ = span(mon, SUN, *REPLAY)
                 slots.append({'a': ra, 'e': re_, 'sh': b['sh'], 'dt': d, 'p': replayed(p)})
@@ -548,7 +557,16 @@ def markdown(cat, rows, said, monday, weeks):
     L += ['', "## Heather Wade, Saturday and Sunday nights, 1 to 5 AM", '', '| Night | Episode | Show | How it matches | Hours | Again from the top |', '|---|---|---|---|---|---|']
     for r in (r for r in rows if r['slot'] == 'wade'):
         n = dt.date.fromisoformat(r['night'])
-        L.append(f"| {n:%a %d %b %Y} | " + (f"{r['title']} | {r['show']} | {r['how']} | {r['hours']} | {str(r['again_min']) + ' min' if r['again_min'] else '—'} |" if r['date'] else 'none found | | | | |'))
+        again = f"— (its own points: {r['own']} stretches, her {r['breaks']} breaks cut, {r['cut_min']} min)" if r.get('own') else str(r['again_min']) + ' min' if r['again_min'] else '—'
+        L.append(f"| {n:%a %d %b %Y} | " + (f"{r['title']} | {r['show']} | {r['how']} | {r['hours']} | {again} |" if r['date'] else 'none found | | | | |'))
+    own = [r for r in rows if r['slot'] == 'wade' and r.get('cuts')]
+    if own:
+        hms = lambda x: f'{int(x) // 3600}:{int(x) % 3600 // 60:02d}:{int(x) % 60:02d}'  # noqa: E731
+        L += ['', "Her nights on their own points (`tools/wemp_points.py`'s `pods_cuts()`, from Matt's calls on 19 Dec 2018's, "
+              "`research/wemp/wade_heard.json`): each break's commercials cut, what's left due where it was, so WEMP's breaks "
+              "fall where hers did. A night whose breaks weren't found keeps WEMP's top of the hour. The cuts, from and to, "
+              "hours, minutes and seconds into the file:", '']
+        L += [f"- {dt.date.fromisoformat(r['date']):%a %d %b %Y}: " + ', '.join(f'{hms(a)}–{hms(z)}' for a, z in r['cuts']) for r in own]
     L += ['', '## The replays, 5 to 9 AM', '', '| Week of | Saturday: Coast to Coast AM | Sunday: Heather Wade |', '|---|---|---|']
     for w in range(weeks):
         wk = (monday + dt.timedelta(days=7 * w)).isoformat()
@@ -586,7 +604,8 @@ def main():
     if os.path.exists(path):
         with gzip.open(path, 'rt', encoding='utf-8') as f:
             clocks = json.load(f)
-    cat, rows, said = draft(monday, a.weeks, survey, drafts['weeknights'], drafts['weekdays'], more.get('artbell'), more.get('laporte'), clocks)
+    wade_cuts = WP.pods_load(a.data, 'wade', os.path.join(ROOT, 'research', 'wemp', 'wade_heard.json'))
+    cat, rows, said = draft(monday, a.weeks, survey, drafts['weeknights'], drafts['weekdays'], more.get('artbell'), more.get('laporte'), clocks, wade_cuts)
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekends.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)

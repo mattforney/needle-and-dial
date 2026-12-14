@@ -327,7 +327,10 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   `research/wemp/cuts.json` takes out (Matt's call of 12 Dec 2026: Tom Leykis's Christmas best-of of 26 Dec 2003 keeps
   the show and loses its ads, nine breaks and 32 minutes as measured). A show measured for its own points plays on them, each hour
   of its day an hour of the slot: Limbaugh's every beta day (from `research/library/stings_limbaugh.json.gz`), Imus's
-  every beta day but 1 January (from `research/library/clocks_imus.json.gz`, its hours due where KCAA had them). Until a
+  every beta day but 1 January (from `research/library/clocks_imus.json.gz`, its hours due where KCAA had them);
+  Heather Wade's nights of The Kingdom of Nye (from `research/library/clocks_wade.json.gz` and Matt's calls of 13 Dec
+  2026 on one night, `research/wemp/wade_heard.json`): her breaks twice an hour, at about :27:30 and :57:30, their
+  commercials cut, what's left due where it was; her Midnight in the Desert night of 2 Jan 2018 plays whole. Until a
   show's own clock is in hand, its clock is WEMP's
   breaks (the top, the bottom with the half hour's news, and 2:10 before the hour, as Coast to Coast AM's) and two
   floats from :12 and :42 that take the rest of the hour, so an hour holds what an hour of the show holds in its
@@ -353,7 +356,8 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   Midnight in the Desert of its date in a year sharing the calendar (he hosted it in 2015, 2026's twin, on weeknights),
   else of the nearest time of year, one recording of two hours to what its three hours hold; never a night the
   weeknights have. The Tech Guy's days and RM World Travel's Saturdays are matched as weekdays are. Heather Wade's
-  recordings carry their own breaks, so until her clock is measured WEMP adds only its top of the hour. Midnight in the
+  recordings carry their own breaks; on her own points (above) WEMP's breaks take their place, and a night whose breaks
+  weren't found plays whole, WEMP adding only its top of the hour. Midnight in the
   Desert's have the breaks cut out (2.2 to 2.6 hours of a three-hour show), so it plays on its own points
   (`tools/wemp_points.py` `night()`): each hour of the show an hour of the slot, from where the hour opens in the
   recording (`research/wemp/clocks.py` measured them; else its thirds), cut in three at its pauses nearest their

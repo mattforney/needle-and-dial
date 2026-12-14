@@ -199,8 +199,8 @@ def draft(monday, weeks, data, points=None, kcaa=None):
                 fs, secs = playable(b)
                 own = WP.pieces(b['id'], [(f[0], f[1], title(aired, i, len(fs))) for i, f in enumerate(fs)], points.get(key), h1 - h0)
                 kc = kcaa.get(key, {}).get((b['id'], fs[0][0])) if len(fs) == 1 and not own else None
-                own = own or WP.kcaa(b['id'], fs[0][0], fs[0][1], title(aired, 0, 1), kc, h1 - h0)
-                st = stretches(b['id'], fs) if kc is None else [(0, fs[0], a, z) for a, z in WP.kcaa_kept(kc, fs[0][1])]
+                own = own or WP.cut_pieces(b['id'], fs[0][0], fs[0][1], title(aired, 0, 1), kc, h1 - h0)
+                st = stretches(b['id'], fs) if kc is None else [(0, fs[0], a, z) for a, z in WP.kept_of(kc, fs[0][1])]
                 whole = lambda f, a, z: a == 0 and z == f[1]  # noqa: E731
                 p = own or [{'i': b['id'], 'e': f'{f[0]}|{round(f[1])}|{title(aired, i, len(fs))}' + ('' if whole(f, a, z) else f'|{WP.num(a)}|{WP.num(z)}')}
                             for i, f, a, z in st]
@@ -241,7 +241,7 @@ def markdown(cat, rows, said, monday, weeks):
         c = cat['sh'][key]['c']
         mine = [r for r in rows if r['show'] == key]
         if any(r.get('own') and r.get('kcaa') for r in mine):
-            L += [f"On its own points (`tools/wemp_points.py`'s `kcaa()`) where KCAA's breaks were found in its recordings, "
+            L += [f"On its own points (`tools/wemp_points.py`'s `kcaa_cuts()`) where KCAA's breaks were found in its recordings, "
                   f"{sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} days: from Matt's calls on two "
                   "mornings he heard (`research/wemp/imus_heard.json`), KCAA's top of each hour cut, from its first spot after Imus's "
                   "bumper about :56 to his intro at about :06, and its breaks, its spots and the traffic or news between them; what's "
