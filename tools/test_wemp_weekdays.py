@@ -10,6 +10,7 @@
   - a show with no survey is left out, and said so;
   - a show on its own points: Limbaugh's from his stings; Imus's where KCAA's breaks were found, what's left of a
     morning due where it was and again from the top two hours on, a morning not measured on the clock.
+  - a day whose recording isn't the show at all is never picked.
   python3 tools/test_wemp_weekdays.py
 """
 import datetime as dt, os, sys
@@ -132,6 +133,12 @@ r6 = {r['date']: r for r in rows6 if r['date']}
 check(r6['2010-12-13']['kcaa'] and r6['2010-12-13']['own'] == 3 and r6['2010-12-13']['cut_min'] == round((360 + 300 + 585 + 488) / 60) and not r6['2010-12-14']['kcaa'],
       f'the rows: {r6}')
 md6 = W.markdown(cat6, rows6, said6, dt.date(2026, 12, 14), 1)
+# A day whose recording isn't the show at all is never picked (1 Jan 2010's Imus was KCAA's own programming)
+was, W.NOT_THE_SHOW = W.NOT_THE_SHOW, {'imus': {'2010-12-14': 'not Imus'}}
+_c7, rows7, _s7 = W.draft(dt.date(2026, 12, 14), 1, {'imus': imus}, None, {'imus': kc})
+W.NOT_THE_SHOW = was
+check(not any(r['date'] == '2010-12-14' for r in rows7) and any(r['date'] == '2010-12-13' for r in rows7), f"a day that isn't the show set aside: {[r['date'] for r in rows7]}")
+check('2010-01-01' in W.NOT_THE_SHOW['imus'], "1 Jan 2010's Imus set aside")
 check("KCAA's breaks cut: 29 min" in md6 and 'from 8 AM (its own points: 3 stretches)' in md6, 'the summary says so')
 print(f'{len(fails)} FAILURES' if fails else "WEMP's weekday draft: all held")
 sys.exit(1 if fails else 0)

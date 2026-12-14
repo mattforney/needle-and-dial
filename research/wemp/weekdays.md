@@ -30,7 +30,7 @@ Clock: top 0:00 for 6:00, float 12:00 for 6:20, hard 29:50 for 4:10, float 42:00
 
 35.0 min an hour in its recordings: floats of 6:20.
 
-On its own points (`tools/wemp_points.py`'s `kcaa()`) where KCAA's breaks were found in its recordings, 14 of its 15 days: from Matt's calls on two mornings he heard (`research/wemp/imus_heard.json`), KCAA's top of each hour cut, from its first spot after Imus's bumper about :56 to his intro at about :06, and its breaks, its spots and the traffic or news between them; what's left due where it was in its hour, so WEMP's breaks fall where KCAA's did; his two hours again from the top from 8 AM. A day not measured plays on its clock:
+On its own points (`tools/wemp_points.py`'s `kcaa_cuts()`) where KCAA's breaks were found in its recordings, 14 of its 15 days: from Matt's calls on two mornings he heard (`research/wemp/imus_heard.json`), KCAA's top of each hour cut, from its first spot after Imus's bumper about :56 to his intro at about :06, and its breaks, its spots and the traffic or news between them; what's left due where it was in its hour, so WEMP's breaks fall where KCAA's did; his two hours again from the top from 8 AM. A day not measured plays on its clock:
 
 Clock: top 0:00 for 6:00, float 12:00 for 6:20, hard 29:50 for 4:10, float 42:00 for 6:20, hard 57:50 for 2:10; the slot holds 2.33 h of the show.
 
@@ -50,7 +50,7 @@ Clock: top 0:00 for 6:00, float 12:00 for 6:20, hard 29:50 for 4:10, float 42:00
 | Tue 29 Dec 2026 | Tue 28 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.15 | 1 | from 8 AM (its own points: 8 stretches) |
 | Wed 30 Dec 2026 | Wed 29 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.15 | 1 | from 8 AM (its own points: 8 stretches) |
 | Thu 31 Dec 2026 | Thu 30 Dec 2010 (KCAA's breaks cut: 52 min) | same weekday, 2010, 1 day earlier | 1.22 | 1 | from 8 AM (its own points: 7 stretches) |
-| Fri 01 Jan 2027 | Fri 01 Jan 2010 | same date, 2010 | 2.08 | 1 | 30 min |
+| Fri 01 Jan 2027 | Fri 04 Jan 2013 | same weekday, 2013, 3 days later | 2.08 | 1 | 30 min |
 
 KCAA's cuts in each morning's recording, from and to, hours, minutes and seconds into the file:
 

@@ -300,7 +300,8 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   at about :06, and its breaks within the hour, from the end of his outro bumper to the end of KCAA's last spot (with
   its traffic or two-minute news between two spots), each edge taking the dead air beside it. What's left plays due
   where it was in its hour, so WEMP's breaks fall where KCAA's did; KCAA carried two of his four hours, so they play
-  again from the top from 8 AM. A morning whose intro can't be found (1 January 2010's, mostly music) stays on the clock.
+  again from the top from 8 AM. A morning whose intro can't be found stays on the clock. 1 January 2010's recording
+  isn't Imus at all (KCAA's own programming that day; Matt heard it), so 1 January takes 4 January 2013's.
 - **Coast to Coast AM only as Art Bell's show.** Each night is tied to one date, its Art Bell show's: 2026's calendar is
   1998's and 2027's is 1999's, so where the library allows, a night plays the show of the same date and weekday 28 years
   before. The night's news update (written from that date's sources, for Matt's approval) and its weather (NOAA's
