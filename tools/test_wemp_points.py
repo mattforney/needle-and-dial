@@ -148,8 +148,7 @@ n = len(pk) // 2
 check(len(pk) == 2 * n and all(pk[n + k]['due'] == pk[k]['due'] + 2 * H and pk[n + k]['e'].split('|')[2] == 'Tuesday (again, from the top)' for k in range(n)),
       f"the two hours again from the top for the slot's last two: {[x['due'] for x in pk]}")
 check(P.kcaa('b', 'b.mp3', 7480, 'Tuesday', None, 4) is None, 'no cuts: no points')
-# Matt's two mornings as measured: the rule cuts what he cut and keeps what he kept, but for the one call that
-# contradicts itself as written (14 Dec's 1:31:38, "commercials/news/weather, don't cut"), which it cuts
+# Matt's two mornings as measured: the rule cuts what he cut and keeps what he kept
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(root, 'tools', 'fixtures', 'kcaa-imus-two-mornings.json')) as f:
     two = json.load(f)
@@ -160,9 +159,6 @@ for x in two['files']:
     cs = P.kcaa_cuts(x, lab2, intro2)
     for a, b, call, what in heard2[(x['i'], x['f'])]:
         share = over(a, b, cs) / (b - a)
-        if 'as written' in what:
-            check(share > 0.95, f"{x['dt']} {a}: the call that contradicts itself is cut ({share:.2f})")
-        else:
-            check(share >= 0.85 if call == 'cut' else share <= 0.15, f"{x['dt']} {a}-{b} {call} ({what}): {share:.2f} of it cut")
+        check(share >= 0.85 if call == 'cut' else share <= 0.15, f"{x['dt']} {a}-{b} {call} ({what}): {share:.2f} of it cut")
 print(f'{len(fails)} FAILURES' if fails else 'own points: all held')
 sys.exit(1 if fails else 0)
