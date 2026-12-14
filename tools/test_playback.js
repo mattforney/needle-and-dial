@@ -703,8 +703,8 @@ async function weeksLoad(browser) {
   return { name, ok: !problems.length, problems, log };
 }
 
-// A later week (audit P5, 8 Dec 2026): the page starts without a week whose Monday is more than six hours off, and
-// asks for it when the Radio Log shows a day of it; a page whose clock is under six hours from that Monday asks for
+// A later week (audit P5, 8 Dec 2026): the page starts without a week whose Monday is more than six hours off, Sunday
+// morning too, and asks for it when the Radio Log shows a day of it; a page whose clock is under six hours from that Monday asks for
 // it as it starts, and one left open asks within 15 seconds of its clock passing that mark. The week here is a
 // stand-in two weeks after the page's last, its catalog unchanged, served from beside the page; the page's clock
 // moved to it (?debug=1&at=…).
@@ -721,7 +721,8 @@ async function weeksLater(browser) {
   const list = OWN.concat([Object.assign({ from: W1, src }, last.parts ? { parts: last.parts.map(rename) } : {})]), html = HTML.replace(/(<script id="catalog" type="application\/json">)[^<]*(<\/script>)/, (m, a, b) => a + JSON.stringify(list) + b);
   const start = weekStart(api.weekOf(W1)), problems = [], logs = [];
   const open = async (at) => {
-    const ctx = await browser.newContext(), t = { ctx, errors: [], later: [] };
+    const ctx = await browser.newContext({ timezoneId: 'America/New_York' }), t = { ctx, errors: [], later: [] }; // the schedule's own time, whatever the machine's
+    // (a page west of Eastern lists Sunday to past the turn of the week, so its Radio Log asks for the week on Sunday)
     await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
     await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
     await serveWeeks(ctx);
@@ -753,6 +754,16 @@ async function weeksLater(browser) {
     if (weeks.filter((x) => x === W1).length !== 1) problems.push(`the radio has the weeks ${weeks.join(', ')}: the later week more than once`);
   }
   await close(t, 'three days before');
+  // Sunday morning before it, nine hours before the six: KOTW on the air, its next two its sign-off and Monday's sign-on
+  // (840's daytimer), which the rows list only once the week's in. Not asked for as the page starts (13 Dec 2026: CI
+  // failed on Sunday afternoons, the rows asking for the week from Sunday morning on).
+  t = await open(start - 15 * 3600);
+  if (!t.ok) problems.push('Sunday morning before the later week: the radio never started');
+  else {
+    await sleep(1500);
+    if (t.later.length || (await has(t))) problems.push(`Sunday morning before the later week, the page asked for it as it started (${t.later.length} times)`);
+  }
+  await close(t, 'Sunday morning before');
   // Two hours before it: asked for as the page starts.
   t = await open(start - 2 * 3600);
   if (!t.ok) problems.push('two hours before the later week: the radio never started');

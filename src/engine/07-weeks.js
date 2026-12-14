@@ -227,7 +227,8 @@ function fillerFor(S, P, secs, seed, skip) {
 // P is one parsed catalog, or a function from week number to the catalog that week uses.
 // opt.soft: buildStation's, for every week (the page's ?softid=1 or 0); opt.before: spacingBefore's, by week.
 // opt.wants(week): true when the page has that week, or one before it, still to fetch (audit P5, 8 Dec 2026), which
-// it asks for then: the schedule built for the week meanwhile, from the catalog before it, isn't kept.
+// it asks for then: the schedule built for the week meanwhile, from the catalog before it, isn't kept. opt.waiting(week):
+// the same, without asking for it: what's next, to a bound, stops at the turn of a week still to come (upcoming).
 function makeScheduler(P, opt = {}) {
   const cache = new Map(), Pfor = typeof P === 'function' ? P : () => P;
   const forWeek = (S, week) => { const k = S.key + ':' + week; let s = cache.get(k); if (!s) { s = buildStation(S, week, Pfor(week), opt.soft, opt.before && opt.before[week] && opt.before[week][S.key]); if (!(opt.wants && opt.wants(week))) { cache.set(k, s); if (cache.size > 40) cache.delete(cache.keys().next().value); } } return s; };
@@ -243,15 +244,20 @@ function makeScheduler(P, opt = {}) {
   const opening = (c) => { for (let j = c.i + 1; j < c.segs.length && j <= c.i + 80; j++) { const g = c.segs[j]; if (g.k === 'prog') return !g.pi && g.at0 != null && !g.joined && g.at0 <= c.segs[c.i].s ? g : null; } return null; };
   // The next n program starts after now, before until if given: a list of what's next that names only a time stops a day
   // on, and doesn't ask for a later week to say that a station has nothing till then (WEMP, empty from Friday's last show).
-  const upcoming = (S, now, n, until = Infinity) => { const out = []; const c = at(S, now); let segs = c.segs, i = c.i + 1, base = c.base, week = c.week, guard = 0; while (out.length < n && guard++ < 60000) { if (i >= segs.length) { week++; base = weekStart(week); if (base >= until) break; segs = forWeek(S, week); i = 0; } const g = segs[i]; if (base + listAt(g) >= until && base + g.s >= until) break; if (isStart(S, g) && base + listAt(g) > now) out.push({ at: base + listAt(g), seg: g }); i++; } return out; };
+  // Nor, to a bound, does it reach into a week the page is still to fetch (opt.waiting): on a Sunday KOTW's next two are
+  // its sign-off and Monday's sign-on, and the rows asked for the next week from Sunday morning on, not six hours before
+  // its Monday (13 Dec 2026); the week comes in then, and the list goes on into it.
+  const upcoming = (S, now, n, until = Infinity) => { const out = []; const c = at(S, now); let segs = c.segs, i = c.i + 1, base = c.base, week = c.week, guard = 0; while (out.length < n && guard++ < 60000) { if (i >= segs.length) { week++; base = weekStart(week); if (base >= until || (until < Infinity && opt.waiting && opt.waiting(week))) break; segs = forWeek(S, week); i = 0; } const g = segs[i]; if (base + listAt(g) >= until && base + g.s >= until) break; if (isStart(S, g) && base + listAt(g) > now) out.push({ at: base + listAt(g), seg: g }); i++; } return out; };
   // What's on now: the program a piece or (on a talk station) a break inside it belongs to, and when it's listed from.
   const current = (S, now) => { const c = at(S, now), mid = S.type === 'talk' && c.seg.pi === -1; if (S.type === 'music' || c.seg.k === 'prog' || mid) { let j = c.i; while (j > 0 && c.segs[j].pi && !c.segs[j].joined) j--; const g = c.segs[j]; return { seg: c.seg, head: g, at: c.base + listAt(g), inProg: c.seg.k === 'prog' || mid }; } const h = opening(c); if (h) return { seg: c.seg, head: h, at: c.base + h.at0, inProg: true }; return { seg: c.seg, head: null, at: c.start, inProg: false }; };
-  // Every start upcoming() would list in [from, to), each with the time its program ends.
+  // Every start upcoming() would list in [from, to), each with the time its program ends. A week that starts at to or
+  // after it lists nothing before to, so it isn't asked for: the Radio Log's Sunday, to midnight Eastern, doesn't fetch
+  // the next week (13 Dec 2026); a day that runs past the turn of the week, west of Eastern, does.
   const between = (S, from, to) => {
     const out = []; let { segs, i, base, week } = at(S, from), cur = null;
     if (base + segs[i].s < from) i++;
     for (let guard = 0; guard < 200000; guard++, i++) {
-      if (i >= segs.length) { week++; base = weekStart(week); segs = forWeek(S, week); i = 0; }
+      if (i >= segs.length) { week++; base = weekStart(week); if (base >= to) break; segs = forWeek(S, week); i = 0; }
       const g = segs[i], t = base + g.s;
       if (cur && goesOn(g)) { cur.end = t + g.d; continue; } // the same program goes on
       if (t >= to + HOUR) break; // a talk show's listing may start before its first piece (listAt)

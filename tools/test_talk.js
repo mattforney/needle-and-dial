@@ -297,6 +297,18 @@ if (JSON.stringify(talkClock({ c: NO_TOP })[0]) !== JSON.stringify(TALK_TOP)) ba
   const b = spy();
   b.sch.upcoming(S, end - 3600, 2, end + 2 * DAY);
   if (!b.asked.includes(week + 1)) bad("what's next to a bound in the next week didn't ask for it");
+  // the next week still to come (opt.waiting): what's next to a bound stops at the turn of the week, asking for nothing;
+  // with no bound (the clock's own wants) it still asks
+  const asked = [], waiting = (w) => w > week, sch = makeScheduler(P, { waiting, wants: (w) => { asked.push(w); return w > week; } });
+  const c = sch.upcoming(S, end - 3600, 2, end + 2 * DAY), d = makeScheduler(P).upcoming(S, end - 3600, 2, end + 2 * DAY).filter((x) => x.at < end);
+  if (asked.some((w) => w > week) || c.some((x) => x.at >= end) || c.length !== d.length) bad(`what's next to a bound, the next week still to come: asked for ${asked.join(', ') || 'none'}, listed ${c.map((x) => fmt(x.at - base)).join(', ')}`);
+  const e = []; makeScheduler(P, { waiting, wants: (w) => { e.push(w); return false; } }).upcoming(S, end - 3600, 2);
+  if (!e.includes(week + 1)) bad("what's next with no bound, the next week still to come, didn't ask for it");
+  // the Radio Log's day to the turn of the week lists nothing of the next and doesn't ask for it; a day past the turn does
+  const f = spy(), g = spy();
+  f.sch.between(S, end - 3 * 3600, end);
+  g.sch.between(S, end - 3 * 3600, end + 3600);
+  if (f.asked.some((w) => w > week) || !g.asked.includes(week + 1)) bad(`the Radio Log's day to the turn of the week asked for ${f.asked.join(', ') || 'none'}; past it, ${g.asked.join(', ') || 'none'}`);
 }
 // The same catalog, the same week.
 if (JSON.stringify(buildStation(S, week, withBreak(applyGap(applyLevels(parseCatalog(C), LV), GAP), PB))) !== JSON.stringify(segs)) bad('the same catalog gives a different week');
