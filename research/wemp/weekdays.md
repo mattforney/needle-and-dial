@@ -52,6 +52,8 @@ Clock: top 0:00 for 6:00, float 12:00 for 6:20, hard 29:50 for 4:10, float 42:00
 | Thu 31 Dec 2026 | Thu 30 Dec 2010 (KCAA's breaks cut: 52 min) | same weekday, 2010, 1 day earlier | 1.22 | 1 | from 8 AM (its own points: 7 stretches) |
 | Fri 01 Jan 2027 | Fri 04 Jan 2013 | same weekday, 2013, 3 days later | 2.08 | 1 | 30 min |
 
+Set aside: Fri 01 Jan 2010, KCAA's own programming that New Year's Day, none of it Imus (Matt heard it, 13 Dec 2026).
+
 KCAA's cuts in each morning's recording, from and to, hours, minutes and seconds into the file:
 
 - Mon 13 Dec 2010: 0:00:00–0:05:58, 0:16:21–0:21:36, 0:28:58–0:35:10, 0:48:40–0:53:53, 0:56:20–1:06:04, 1:17:01–1:22:13, 1:26:13–1:28:15, 1:33:57–1:39:09, 1:56:15–2:04:42

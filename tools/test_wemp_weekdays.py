@@ -140,5 +140,8 @@ W.NOT_THE_SHOW = was
 check(not any(r['date'] == '2010-12-14' for r in rows7) and any(r['date'] == '2010-12-13' for r in rows7), f"a day that isn't the show set aside: {[r['date'] for r in rows7]}")
 check('2010-01-01' in W.NOT_THE_SHOW['imus'], "1 Jan 2010's Imus set aside")
 check("KCAA's breaks cut: 29 min" in md6 and 'from 8 AM (its own points: 3 stretches)' in md6, 'the summary says so')
+md3 = W.markdown(cat3, rows3, _said3, dt.date(2026, 12, 14), 1)
+check('Set aside: Fri 01 Jan 2010, ' in md6 and md6.count('Set aside:') == 1 and 'Set aside:' not in md3,
+      'the summary names the morning set aside, under Imus alone')
 print(f'{len(fails)} FAILURES' if fails else "WEMP's weekday draft: all held")
 sys.exit(1 if fails else 0)
