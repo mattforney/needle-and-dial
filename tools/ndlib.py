@@ -560,6 +560,13 @@ def break_for(k):
     return BREAK if k >= date_week(BREAK_FROM) else 0
 
 
+def snapshot_hash(body):
+    """A week's draft, named by its snapshot file's bytes as committed. The build writes it beside each week the page
+    carries (snap), and tools/site_check.py compares it with main's, so a week drafted a second time doesn't read as
+    published while the page still carries the draft before (audit O11, 14 Dec 2026)."""
+    return hashlib.sha256(body).hexdigest()[:16]
+
+
 def load_snapshots():
     """[(week, snapshot)] for every snapshots/YYYY-MM-DD.json, oldest first."""
     out = []

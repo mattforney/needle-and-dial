@@ -52,6 +52,8 @@ jobs:
   # One publish at a time (audit O7, 8 Dec 2026): two merges a minute apart ran side by side, and the older build's
   # push sometimes landed last, taking the newer one off the site until the next publish. A newer run waits for the one
   # publishing; and a run whose commit main has already moved past, and whose successor is on the site, doesn't push.
+  # Every run waits its turn, in order (queue: max, up to 100): by default a group holds one waiting run and cancels it
+  # when another queues, as happened when six merges came in 70 seconds on 9 Dec (audit O12, 14 Dec 2026).
   publish:
     needs: build-and-test
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -60,6 +62,7 @@ jobs:
     concurrency:
       group: publish-site
       cancel-in-progress: false
+      queue: max
     permissions:
       contents: write
     steps:

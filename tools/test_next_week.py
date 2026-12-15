@@ -5,10 +5,12 @@ only then does that commit's own run check it. So a fault that shows only in a d
 turned main red after the draft and kept the site on the week before. In the week of 14 Dec, the first with the
 Christmas programs, two such faults had been on main for two days with every run green (audit A9 and A10).
 
-This copies the repository to a scratch folder and drafts there, with tools/snapshot.py, each week from next week on
-that has no snapshot yet: next week, and while a first week of something lies within the next five weeks (Christmas
-and New Year's programs, the first ordinary week after them, a setting of src/stations.json's schedule that starts,
-such as the program blocks), every week up to it, since each week's draft picks up from the one before. Then it builds
+This copies the repository to a scratch folder and drafts there, with tools/snapshot.py: next week, afresh even when
+main has a draft of it, as Saturday will draft it again (audit O10, 14 Dec 2026: a backstop GitHub started late drafted
+the week of 21 Dec six days early, and this, skipping a week with a draft, never drafted it as Saturday would); and while
+a first week of something lies within the next five weeks (Christmas and New Year's programs, the first ordinary week
+after them, a setting of src/stations.json's schedule that starts, such as the program blocks), every week up to it
+that has no snapshot yet, since each week's draft picks up from the one before. Then it builds
 the page with those weeks on it and runs the schedule and page-data checks. Nothing in the repository changes. A draft
 here leaves out only the files catalog/review/held.json holds, not those the Archive check would; that changes a
 draft's details, not its faults. Drafting ahead found, on 8 Dec, faults that would have turned the drafts of 21 and
@@ -52,10 +54,10 @@ def firsts(root):
 
 
 def weeks_to_draft(k_now, drafted, starts):
-    """Next week, and every week after it up to the latest first week within AHEAD of it, each that isn't drafted."""
+    """Next week, drafted or not, and every week after it up to the latest first week within AHEAD of it that isn't."""
     nxt = k_now + 1
     last = max([k for k in starts if nxt <= k < nxt + AHEAD], default=nxt)
-    return [k for k in range(nxt, last + 1) if k not in drafted]
+    return [k for k in range(nxt, last + 1) if k == nxt or k not in drafted]
 
 
 def copy_tree(dst):
@@ -83,9 +85,9 @@ def main(argv):
         if not in_place:
             copy_tree(root)
             weeks = weeks_to_draft(k, {w for w, _s in load_snapshots()}, firsts(root))
-            if not weeks:
-                print(f'the week of {week_date(k + 1)} is drafted already, and no first week lies ahead: CI checks the snapshots as they are')
-                return 0
+            # Next week from scratch: without its draft, the week in effect before it is what tools/snapshot.py
+            # compares with, so it writes the draft Saturday would.
+            (root / 'snapshots' / f'{week_date(k + 1)}.json').unlink(missing_ok=True)
             print(f'drafting, in a scratch copy: {", ".join(week_date(w) for w in weeks)}', flush=True)
             for w in weeks:
                 if not run(['python3', 'tools/snapshot.py', '--week', week_date(w)], root):
