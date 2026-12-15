@@ -1878,13 +1878,16 @@ async function policyRefuses(browser) {
 
 // A record whose title holds markup, and the sequence that once could swallow the rest of the page ('<!--' then
 // '<script'), written into the catalog as the build writes it, every '<' as \u003c (audit S5): the page starts,
-// plays the record, and its card shows the title as written.
+// plays the record, and its card shows the title as written. The record is the one the checks play (a): one of the
+// station's own, or in the season one of its Christmas records, which the holiday catalog's line for the station holds
+// (Silent Night, Hallowed Night on 15 Dec 2026, when the check looked only in the station's own).
 async function markupTitle(browser) {
   const name = "a record's title holds markup and <!--<script: the page plays it and shows the title as written";
   const TITLE = '<!--<script>window.__ran = 1</script> “Mary” & <i class="nd-test">Argyle</i>';
   const snaps = JSON.parse(JSON.stringify(INLINE)), [id, file] = [a.c.seg.id, a.c.seg.f];
+  const lists = (cat) => [...Object.values(cat || {}), ...Object.values((cat && cat.holiday) || {})].filter((st) => st && Array.isArray(st.e));
   let hits = 0;
-  for (const s of snaps) for (const st of Object.values(s.catalog || {})) if (st && Array.isArray(st.e)) st.e = st.e.map((x) => { const p = typeof x === 'string' ? x.split('|') : null; if (!p || p[0] !== id || p[1] !== file) return x; hits++; p[4] = TITLE; return p.join('|'); });
+  for (const s of snaps) for (const st of lists(s.catalog)) st.e = st.e.map((x) => { const p = typeof x === 'string' ? x.split('|') : null; if (!p || p[0] !== id || p[1] !== file) return x; hits++; p[4] = TITLE; return p.join('|'); });
   if (!hits) return { name, ok: false, problems: [`no catalog entry for ${id}|${file}`], log: '' };
   const t = await open(browser, { at: end(a.c), first: a.c, html: inlined(snaps) }, { strict: false, timers: 'slow' });
   const { page } = t, problems = [];
