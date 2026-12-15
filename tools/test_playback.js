@@ -252,6 +252,8 @@ async function open(browser, sc, opt) {
     if (req.method() === 'GET' && sc.stallFirst && sc.stallFirst.includes(u) && !stalled.has(u)) { stalled.add(u); await sleep(60000); try { await route.abort(); } catch (e) {} return; }
     const buf = wavFor(sc, u);
     if (req.method() === 'HEAD') return route.fulfill({ status: 200, headers: { ...h, 'content-length': String(buf.length) }, body: '' });
+    // A server that answers a range request with the whole file (audit A14): no seek into it takes.
+    if (sc.noRanges && sc.noRanges.has(u)) return route.fulfill({ status: 200, headers: { ...h, 'accept-ranges': 'none' }, body: buf });
     const m = /bytes=(\d*)-(\d*)/.exec(req.headers()['range'] || '');
     if (!m) return route.fulfill({ status: 200, headers: h, body: buf });
     // At most 512 KB an answer, as some servers do: the player asks again as it needs more. Sending whole
@@ -1141,6 +1143,30 @@ async function tuneInLead(browser) {
     if (!new RegExp(MIDNIGHT.call + ' \\w+ .*aiming \\d+\\.\\d s ahead').test(log)) problems.push('no aimed seek in the log');
   }
   return finish(t, 'tuning in starts in step with the schedule', problems);
+}
+
+// A server that answers a range request with the whole file (audit A14, 14 Dec 2026): tuned in well into a record, the
+// page's seeks to its spot don't take. It used to seek again five times a second for the rest of the slot, 300 lines a
+// minute in its log; now, after three seeks that leave the position where it was, it plays on from there and says so
+// once. A browser that buffers the whole file and can seek in it after all needs no more than the three.
+async function seekIgnored(browser) {
+  const name = 'a server that ignores ranges: three seeks, then on from where it is';
+  let c = SCH.at(S, tnow() + 120);
+  for (let k = 0; k < 400 && !(media(c) && c.seg.d >= 150); k++) c = SCH.at(S, end(c) + 0.01);
+  const into = Math.min(90, c.seg.d - 40), sc = { at: c.start + into + 14, first: c, len: { [url(c.seg)]: (c.seg.skip || 0) + c.seg.d + 5 }, noRanges: new Set([url(c.seg)]) };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  await until(page, sc.at + 12);
+  const log = await page.evaluate(() => window.SKY.log()), lines = log.split('\n');
+  const from = lines.findIndex((l) => l.includes('“' + c.seg.t + '”') || l.includes(c.seg.f)), mine = from < 0 ? lines : lines.slice(from);
+  const resyncs = mine.filter((l) => / resync \d/.test(l)).length, said = mine.filter((l) => /seeking doesn't take in this file/.test(l)).length;
+  if (resyncs > 3) problems.push(`${resyncs} resyncs in 26 s; expected no more than three`);
+  if (said > 1) problems.push(`said ${said} times that seeking doesn't take`);
+  if (resyncs === 3 && said !== 1) problems.push("three seeks that didn't take, and no line saying it plays on from there");
+  if (mine.length > 60) problems.push(`${mine.length} log lines in 26 s`);
+  const p = await page.evaluate(() => { const el = window.SKY.A.el; return { paused: el.paused, t: el.currentTime, src: el.currentSrc }; });
+  if (p.paused || p.src !== url(c.seg)) problems.push('not playing the record: ' + JSON.stringify(p));
+  return finish(t, name, problems);
 }
 
 // A false end: Safari once fired 'ended' the moment a file began playing after a seek into its middle.
@@ -2045,7 +2071,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push([sc.name + ' · ' + opt.label, () => run(browser, sc, opt)]);
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['the Archive out of reach for a minute: please stand by, again three minutes on', () => standbyPlay(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['the Archive out of reach for a minute: please stand by, again three minutes on', () => standbyPlay(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['a server that ignores ranges: three seeks, then on from where it is', () => seekIgnored(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['soft legal ID read over a concert at the top of the hour', () => softPlay(browser)], ['soft legal ID read over a concert at the top of the hour · iPhone', () => softPlay(browser, IPHONE)],
     ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away', () => softPlay(browser, null, true)], ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away · iPhone', () => softPlay(browser, IPHONE, true)],
