@@ -429,7 +429,7 @@ def christmas(screen):
              'otr': christmas_episodes(screen, picks), 'storytime': readings_added + christmas_poems(picks, readings_added), 'countdown': countdown()}
     write(added, 'research', 'christmas', 'added.json')
     H = programs(read('catalog', 'holiday.json'), picks, added)
-    order = ['from', 'to', 'note', *STATIONS, 'storytime', 'gramophone', 'tapers', 'jukebox', 'nocturne']
+    order = ['from', 'to', 'note', 'aired', *STATIONS, 'storytime', 'gramophone', 'tapers', 'jukebox', 'nocturne']
     write({k: H[k] for k in order if k in H} | {k: v for k, v in H.items() if k not in order}, 'catalog', 'holiday.json')
     n = sum(len(s['e']) for v in added['otr'].values() for s in v)
     print(f"Christmas: {n} old-time radio episodes, {sum(len(x['stories']) for x in added['storytime'])} stories and "

@@ -233,7 +233,12 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null, opt = {}) {
     if (!p) { fails.push(`no legal ID at ${fmtT(H)}`); continue; }
     const j = p.ids.reduce((b, k) => (b < 0 || Math.abs(segs[k].s - H) < Math.abs(segs[b].s - H) ? k : b), -1);
     if (j < 0) { fails.push(`no legal ID in the program running through ${fmtT(H)}`); continue; }
-    const x = segs[j].s, dev = Math.abs(x - H), closer = p.bounds.filter((b) => b !== x && b !== x + ID && Math.abs(b - H) + ID < dev);
+    // The Taper's Section's New Year's Eve concert (holTargets: clear): the track with midnight in it, the band's
+    // countdown, plays through with no ID over it, and the hour's ID goes in the break after it, whatever break came
+    // before (the order of 15 Dec gives the 31st moe.'s 1999 show, whose countdown follows a break, not a segue).
+    const x = segs[j].s, dev = Math.abs(x - H), last = segs[j - 1];
+    const countdown = S.key === 'tapers' && last && last.hk === 'ny' && last.s < H && last.s + last.d > H && last.s + last.d <= x + 1e-6;
+    const closer = countdown ? [] : p.bounds.filter((b) => b !== x && b !== x + ID && Math.abs(b - H) + ID < dev);
     const before = segs[j - 1]; if (before && before.pi > 0 && /\s*>\s*$/.test(before.t || '') && segs[j + 1] && segs[j + 1].pi > 0) fails.push(`legal ID at ${fmtT(x)} cuts into a segue`);
     if (closer.length) fails.push(`legal ID for ${fmtT(H)} at ${fmtT(x)}, but a break at ${fmtT(closer[0])} is nearer`);
     legal.add(j); if (dev > worst.dev) Object.assign(worst, { dev, at: H });
