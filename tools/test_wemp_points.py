@@ -18,7 +18,7 @@
     night as measured, his calls, and on another of hers, six of its seven breaks placed from his pods.
 python3 tools/test_wemp_points.py
 """
-import json, os, sys
+import json, os, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wemp_points as P  # noqa: E402
@@ -176,6 +176,19 @@ check(P.kcaa_cuts(e, labE, set()) is None, "no intro found and none heard: the m
 cutE = P.kcaa_cuts(e, labE, set(), [[0, 386, 'cut', ''], [386, 396, 'keep', 'intro'], [3972, 3982, 'keep', 'intro']])
 check(cutE == [[0, 386.0], [3308.0, 3972.0]], f"each hour's top to where he heard Imus begin, the second's from his bumper: {cutE}")
 check(P.kcaa_cuts(e, labE, set(), [[386, 396, 'cut', 'intro'], [3972, 3982, 'cut', 'intro']]) is None, 'only an intro he kept marks one')
+# A morning he heard through (4 Jan 2013, 15 Dec 2026): what he called to cut is cut, joined to what it touches; on
+# one he didn't, his cut calls only teach the rule (kcaa_labels)
+callsE = [[0, 386, 'cut', ''], [386, 396, 'keep', 'intro'], [2500, 2560, 'cut', 'commercials'], [2560, 2570, 'cut', 'sweeper'],
+          [3200, 3250, 'cut', 'commercials'], [3280, 3290, 'cut', 'sweeper'], [3972, 3982, 'keep', 'intro']]
+thru = P.kcaa_cuts(e, labE, set(), callsE, through=True)
+check(thru == [[0, 386.0], [2500, 2570], [3200, 3250], [3280, 3290], [3308.0, 3972.0]], f'heard through: his cuts too, those that touch joined: {thru}')
+check(P.kcaa_cuts(e, labE, set(), callsE) == [[0, 386.0], [3308.0, 3972.0]], 'not heard through: as the rule finds')
+with tempfile.TemporaryDirectory() as tmp:
+    hp = os.path.join(tmp, 'heard.json')
+    with open(hp, 'w') as f:
+        json.dump({'_': '', 'm': {'m.mp3': {'heard': [], 'through': True}, 'n.mp3': {'heard': []}}}, f)
+    check(P.heard_through(hp) == {('m', 'm.mp3')}, f'heard through as the notes mark it: {P.heard_through(hp)}')
+check(P.heard_through(os.path.join(root, 'research', 'wemp', 'imus_heard.json')) == {('kcaa-imus-20130104', '20130104.mp3')}, 'Matt heard 4 Jan 2013 through, and only that morning')
 
 # Heather Wade's breaks: the pods of commercials Matt heard, laid over each night's breaks by their loudness
 def noise(seed, n):  # a loudness, second by second, that nothing else repeats
