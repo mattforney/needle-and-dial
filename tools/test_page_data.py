@@ -96,5 +96,16 @@ BANDS = ('AM', 'FM', 'SW')
 listed = [(BANDS.index(s['band']), s['f']) for s in json.loads((ndlib.ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations']]
 check(listed == sorted(listed), 'src/stations.json lists its stations out of band order (AM, FM, shortwave, each by frequency)')
 
+# The built page names each week's draft by its snapshot file (snap), the hash tools/site_check.py compares with main's
+# so that a week drafted again reads as unpublished until the page carries that draft (audit O11, 14 Dec 2026).
+built = ndlib.ROOT / 'dist' / 'index.html'
+if built.exists():
+    weeks = json.loads(built.read_text(encoding='utf-8').split('<script id="catalog" type="application/json">', 1)[1].split('</script>', 1)[0])
+    files = {p.stem: p for p in ndlib.SNAPSHOTS.glob('*.json')}
+    for w in weeks:
+        if w['from'] in files:
+            check(w.get('snap') == ndlib.snapshot_hash(files[w['from']].read_bytes()), f'the page names the draft of the week from {w["from"]} as {w.get("snap")}, not its snapshot\'s')
+    check(any(w['from'] in files for w in weeks) or not files, 'the page carries none of the snapshots')
+
 print(f'{len(fails)} failures' if fails else 'page data: all checks passed')
 sys.exit(1 if fails else 0)
