@@ -9,7 +9,8 @@
 //   node tools/test_playback.js [path/to/index.html]
 //   ND_LOG=1 prints each page's debug log; ND_QS=audio=direct adds to the page's query string;
 //   ND_ONLY=<part of a check's name> runs just the checks that match; ND_PAR=n runs n at a time (6);
-//   ND_DAYS=n runs them n days on, against the week the page schedules then.
+//   ND_DAYS=n runs them n days on, against the week the page schedules then; ND_DAYS=turn, 25 minutes before the
+//   next week's turn (the nightly sweep through the week, .github/workflows/playback-sweep.yml, audit T12).
 //
 // The checks keep real time, so a crowded machine can make a page miss a mark by a second. A check that fails runs
 // once more, alone, after the rest (audit T8, 3 Dec): it passes only if that run passes on its own, and then says
@@ -54,8 +55,10 @@ const KNOWN_STEPS = {
 };
 if (!['chromium', 'firefox', 'webkit'].includes(ENGINE)) throw new Error(`ND_BROWSER=${ENGINE}: chromium, firefox or webkit`);
 const HTML = fs.readFileSync(htmlPath, 'utf8');
-// ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say).
-const SHIFT = (+process.env.ND_DAYS || 0) * 86400, tnow = () => Date.now() / 1000 + SHIFT;
+// ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say); ND_DAYS=turn
+// runs them 25 minutes before the next week's turn (set below, once the weeks are known).
+let SHIFT = (+process.env.ND_DAYS || 0) * 86400;
+const tnow = () => Date.now() / 1000 + SHIFT;
 const code = HTML.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 // The page's weeks (audit A3): a built page carries each week's Monday and the name of its file beside the page
 // (dist/weeks/), which it fetches as it starts; a check's own page (inlined) carries them written in. The checks
@@ -81,6 +84,14 @@ const withCrates = (snaps) => snaps.map((s) => {
 // The weeks: Monday 00:00 Eastern from 7 Dec 2026, some 167 or 169 hours long (audit C4); a page built before then
 // counted 168-hour weeks from EPOCH.
 const weekAt = api.weekAt || ((t) => Math.floor((t - api.EPOCH) / api.WEEK)), weekStart = api.weekStart || ((k) => api.EPOCH + k * api.WEEK);
+// ND_DAYS=turn: 25 minutes before the next week begins, or the one after if that's under 10 minutes off. The checks
+// that meet the break opening a week, or a station's week ending, met them only in the hour before a turn (audit T12).
+if (process.env.ND_DAYS === 'turn') {
+  const now = Date.now() / 1000;
+  let k = weekAt(now) + 1;
+  if (weekStart(k) - 25 * 60 < now + 600) k++;
+  SHIFT = weekStart(k) - 25 * 60 - now;
+}
 const SCH = snapshotted ? api.schedulerFor(api.loadSnapshots(withCrates(INLINE))) : api.makeScheduler(api.parseCatalog(INLINE));
 const S = api.STATIONS.find((s) => s.key === 'gramophone');
 const CALL = Object.fromEntries(api.STATIONS.map((x) => [x.key, x.call])); // tests name stations by key, so call letters can change
@@ -1067,8 +1078,14 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebK
 async function lockWhileLoading(browser, ua) {
   const name = 'paused while loading at lock time, restarted' + (ua ? ' · iPhone' : '');
   // A moment when Whodunit plays from a file through the whole stretch this check can tune it in: in a station
-  // break or a load gap it loads nothing, and the check failed when CI's moment fell in one (2 Dec).
-  const w = find(from, (c) => media(c) && c.seg.d > 60 && Array.from({ length: 51 }, (_, i) => SCH.at(WHODUNIT, end(c) - 45 + i)).every(media));
+  // break or a load gap it loads nothing, and the check failed when CI's moment fell in one (2 Dec). And from one
+  // file: where one ends and the next begins, the page played on into the next while the check waited for the first
+  // (the nightly sweep, at 9:49 PM Eastern on Saturday 19 Dec: "Ride of the Valkyries" at 262 of 262 s; audit T12).
+  const w = find(from, (c) => {
+    if (!(media(c) && c.seg.d > 60)) return false;
+    const span = Array.from({ length: 51 }, (_, i) => SCH.at(WHODUNIT, end(c) - 45 + i));
+    return span.every((x) => media(x) && x.start === span[0].start);
+  });
   const sc = { at: end(w.c), first: w.c, lead: 40, len: {} };
   for (let t = sc.at - 45; t < sc.at + 5; t++) { const c = SCH.at(WHODUNIT, t); if (media(c)) sc.len[url(c.seg)] = c.seg.nd || c.seg.d; }
   sc.slow = new Set(Object.keys(sc.len)); // whatever Whodunit is playing then, program or filler, loads slowly
@@ -1372,7 +1389,9 @@ async function promoGiveWay(browser) {
 async function gapPlay(browser) {
   const name = 'load gap: start points, late loads, the gap';
   if (!SCH_GAP) return { name, ok: true, problems: [], log: '' };
-  const nx = (c) => SCH_GAP.at(S, c.start + c.seg.d + 0.01), rec = (c) => c.seg.k === 'music' && c.seg.lead === 2;
+  // Four of the week's 78s, each cut to GAP_SOUND: a Christmas record isn't (it isn't among them), and its file, served
+  // at a cut one's length, ran out before its slot, so the page played the interval signal (24 and 25 Dec; audit T12).
+  const nx = (c) => SCH_GAP.at(S, c.start + c.seg.d + 0.01), rec = (c) => c.seg.k === 'music' && c.seg.lead === 2 && Math.abs(c.seg.d - (GAP_SOUND + 2)) < 0.05;
   let c = SCH_GAP.at(S, tnow() + 90), n1 = nx(c), n2 = nx(n1), n3 = nx(n2);
   for (let k = 0; k < 2000 && !(rec(c) && rec(n1) && rec(n2) && rec(n3)); k++) { c = n1; n1 = n2; n2 = n3; n3 = nx(n3); }
   const sc = { at: n1.start, first: c, lead: GAP_SOUND / 2 + 2, html: HTML_GAP, slow: new Set([url(n2.seg)]), // the page opens mid-record
@@ -2018,6 +2037,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     : ENGINE === 'firefox' ? pw.firefox.launch({ firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0, 'media.volume_scale': '0.0' } })
       : pw.webkit.launch());
   console.log(`${ENGINE} ${browser.version()}`);
+  if (SHIFT) console.log(`the checks' clock: ${new Date(tnow() * 1000).toISOString()} (ND_DAYS=${process.env.ND_DAYS}, ${(SHIFT / 86400).toFixed(4)} days on)`);
   const OPTS = [
     { label: 'unlocked', lock: false, strict: false, timers: 'slow' },
     { label: 'locked, strict browser', lock: true, strict: true, timers: 'slow' },
