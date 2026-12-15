@@ -9,7 +9,8 @@
 //   node tools/test_playback.js [path/to/index.html]
 //   ND_LOG=1 prints each page's debug log; ND_QS=audio=direct adds to the page's query string;
 //   ND_ONLY=<part of a check's name> runs just the checks that match; ND_PAR=n runs n at a time (6);
-//   ND_DAYS=n runs them n days on, against the week the page schedules then.
+//   ND_DAYS=n runs them n days on, against the week the page schedules then; ND_DAYS=turn, 25 minutes before the
+//   next week's turn (the nightly sweep through the week, .github/workflows/playback-sweep.yml, audit T12).
 //
 // The checks keep real time, so a crowded machine can make a page miss a mark by a second. A check that fails runs
 // once more, alone, after the rest (audit T8, 3 Dec): it passes only if that run passes on its own, and then says
@@ -54,8 +55,10 @@ const KNOWN_STEPS = {
 };
 if (!['chromium', 'firefox', 'webkit'].includes(ENGINE)) throw new Error(`ND_BROWSER=${ENGINE}: chromium, firefox or webkit`);
 const HTML = fs.readFileSync(htmlPath, 'utf8');
-// ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say).
-const SHIFT = (+process.env.ND_DAYS || 0) * 86400, tnow = () => Date.now() / 1000 + SHIFT;
+// ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say); ND_DAYS=turn
+// runs them 25 minutes before the next week's turn (set below, once the weeks are known).
+let SHIFT = (+process.env.ND_DAYS || 0) * 86400;
+const tnow = () => Date.now() / 1000 + SHIFT;
 const code = HTML.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 // The page's weeks (audit A3): a built page carries each week's Monday and the name of its file beside the page
 // (dist/weeks/), which it fetches as it starts; a check's own page (inlined) carries them written in. The checks
@@ -81,6 +84,14 @@ const withCrates = (snaps) => snaps.map((s) => {
 // The weeks: Monday 00:00 Eastern from 7 Dec 2026, some 167 or 169 hours long (audit C4); a page built before then
 // counted 168-hour weeks from EPOCH.
 const weekAt = api.weekAt || ((t) => Math.floor((t - api.EPOCH) / api.WEEK)), weekStart = api.weekStart || ((k) => api.EPOCH + k * api.WEEK);
+// ND_DAYS=turn: 25 minutes before the next week begins, or the one after if that's under 10 minutes off. The checks
+// that meet the break opening a week, or a station's week ending, met them only in the hour before a turn (audit T12).
+if (process.env.ND_DAYS === 'turn') {
+  const now = Date.now() / 1000;
+  let k = weekAt(now) + 1;
+  if (weekStart(k) - 25 * 60 < now + 600) k++;
+  SHIFT = weekStart(k) - 25 * 60 - now;
+}
 const SCH = snapshotted ? api.schedulerFor(api.loadSnapshots(withCrates(INLINE))) : api.makeScheduler(api.parseCatalog(INLINE));
 const S = api.STATIONS.find((s) => s.key === 'gramophone');
 const CALL = Object.fromEntries(api.STATIONS.map((x) => [x.key, x.call])); // tests name stations by key, so call letters can change
@@ -1313,7 +1324,9 @@ async function promoGiveWay(browser) {
 async function gapPlay(browser) {
   const name = 'load gap: start points, late loads, the gap';
   if (!SCH_GAP) return { name, ok: true, problems: [], log: '' };
-  const nx = (c) => SCH_GAP.at(S, c.start + c.seg.d + 0.01), rec = (c) => c.seg.k === 'music' && c.seg.lead === 2;
+  // Four of the week's 78s, each cut to GAP_SOUND: a Christmas record isn't (it isn't among them), and its file, served
+  // at a cut one's length, ran out before its slot, so the page played the interval signal (24 and 25 Dec; audit T12).
+  const nx = (c) => SCH_GAP.at(S, c.start + c.seg.d + 0.01), rec = (c) => c.seg.k === 'music' && c.seg.lead === 2 && Math.abs(c.seg.d - (GAP_SOUND + 2)) < 0.05;
   let c = SCH_GAP.at(S, tnow() + 90), n1 = nx(c), n2 = nx(n1), n3 = nx(n2);
   for (let k = 0; k < 2000 && !(rec(c) && rec(n1) && rec(n2) && rec(n3)); k++) { c = n1; n1 = n2; n2 = n3; n3 = nx(n3); }
   const sc = { at: n1.start, first: c, lead: GAP_SOUND / 2 + 2, html: HTML_GAP, slow: new Set([url(n2.seg)]), // the page opens mid-record
@@ -1959,6 +1972,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     : ENGINE === 'firefox' ? pw.firefox.launch({ firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0, 'media.volume_scale': '0.0' } })
       : pw.webkit.launch());
   console.log(`${ENGINE} ${browser.version()}`);
+  if (SHIFT) console.log(`the checks' clock: ${new Date(tnow() * 1000).toISOString()} (ND_DAYS=${process.env.ND_DAYS}, ${(SHIFT / 86400).toFixed(4)} days on)`);
   const OPTS = [
     { label: 'unlocked', lock: false, strict: false, timers: 'slow' },
     { label: 'locked, strict browser', lock: true, strict: true, timers: 'slow' },

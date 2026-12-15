@@ -33,6 +33,15 @@ does. A check that can't pass in an engine is listed in `tools/test_playback.js`
 prints what it found, but doesn't fail the run. The Self-test in other browsers workflow, started by hand, measures the
 audio chain in Firefox and WebKit on both.
 
+Playback through the week (`.github/workflows/playback-sweep.yml`, audit T12, 14 Dec 2026) runs the same checks in
+Chrome at four moments of the week ahead, every night at 07:47 UTC, on a pull request that changes the checks, and from
+the Actions tab: 25 minutes before the next week's turn (`ND_DAYS=turn`), and 1.3, 3.1 and 4.9 days on (`ND_DAYS`).
+Some checks meet what the schedule plays when they run, such as the break that opens a week, a break the week gave a
+promo or the Gramophone's Christmas records, and CI runs them only at the moment it runs: on 13 and 14 Dec 2026 seven
+checks failed that way at certain hours, and a run on main that lands there doesn't publish. A failure here shows such a
+fault a day or more before CI meets it. The job's log names the moment its checks ran at ("the checks' clock"); to run
+them there again by hand, give `ND_DAYS` the days from now to that moment.
+
 ## Branch previews
 
 A branch can be heard on the site before it's merged, at `preview/<branch>/` beside the live page (audit O2):
