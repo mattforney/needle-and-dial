@@ -184,9 +184,16 @@ def main():
     measure_list(H)
 
 
+# A reading whose title on the Archive is its file's name, where the book's name won't do: the 2007 collection's
+# Gift of the Magi, which as "the_gift_of_the_magi_henry_pb.mp3" got past the comparison of readings and played beside
+# the one it kept (the Saturday check of 12 Dec 2026; Matt's call of 15 Dec: one of them goes).
+TITLE_FIXES = {('christmas_short_works_2007_0712_librivox', 'gift_of_the_magi_henry_pb.mp3_64kb.mp3'): 'The Gift of the Magi'}
+
+
 def tidy_titles(st):
-    """A reading titled only by its file name takes its book's name (and its part, of several); a title loses the
-    track number LibriVox's files lead with ("02 - The Animals' Christmas Tree", 5 Dec)."""
+    """A reading titled only by its file name takes its book's name (and its part, of several), or its own title where
+    TITLE_FIXES has it; a title loses the track number LibriVox's files lead with ("02 - The Animals' Christmas Tree", 5
+    Dec)."""
     name = {s['i']: s.get('n') for s in st['s']}
     stem = re.compile(r'^[\w\-]+$')
     for kind in ('s', 'p'):
@@ -195,7 +202,9 @@ def tidy_titles(st):
             book = re.sub(r',\s*by .*$', '', str(book)).strip()
             for i, e in enumerate(s['e']):
                 p = e.split('|')
-                if stem.match(p[2]) and ('_' in p[2] or p[2].lower() == p[2]):
+                if (s['i'], p[0]) in TITLE_FIXES:
+                    p[2] = TITLE_FIXES[(s['i'], p[0])]
+                elif stem.match(p[2]) and ('_' in p[2] or p[2].lower() == p[2]):
                     p[2] = book if len(s['e']) == 1 or kind == 'p' else f'{book}, part {i + 1} of {len(s["e"])}'
                 p[2] = re.sub(r'^\d{1,3}\s*[-–.]\s*', '', p[2]).strip() or p[2]
                 s['e'][i] = '|'.join(p)
@@ -238,6 +247,16 @@ AUTHOR_FIXES = {
     'Bible': 'the Bible', 'World English Bible': 'the World English Bible',
 }
 SCRIPTURE = re.compile(r'^(\w+ \d+:\d+(?:\s*[-–]\s*\d+)?)\s*\((.+)\)$')  # "Matthew 2:1-12 (Douay-Rheims)"
+# Readings whose file's author tag on the Archive names another reading's writer, credited as LibriVox's catalog page
+# for the collection credits them (the Saturday check of 12 Dec 2026, Matt's call of 15 Dec; checked against the pages by
+# the library survey's christmaswriters, 15 Dec). The tags of 2019's collection give William Henry Bishop, who wrote
+# its "A Christmas Crime", to three of its other readings.
+WRITER_FIXES = {
+    ('csw_2019_1912_librivox', 'csw19_christmascakes_fewell_bbs_64kb.mp3'): 'Alice Urquhart Fewell',
+    ('csw_2019_1912_librivox', 'csw19_christmasideas_brownfield_bbs_64kb.mp3'): 'Marion Brownfield',
+    ('csw_2019_1912_librivox', 'csw19_snap-dragons_ewing_mnm_64kb.mp3'): 'Juliana Horatia Gatty Ewing',
+    ('cswc_2020_2012_librivox', 'cswc20_snowboundchristmas_burr_mk_64kb.mp3'): 'Frances Burr Cole',
+}
 
 
 def credit(tag, book, poem):
@@ -260,15 +279,20 @@ def credit(tag, book, poem):
 
 
 def credited(H):
-    """Story Hour's Christmas readings, each by its own author: a reading whose line names none takes its file's, as
-    the Archive tags it (readings.json's, which readings.py reads there: its creator tag, or its artist's), through
-    credit. A line that names its author keeps it."""
+    """Story Hour's Christmas readings, each by its own author: one WRITER_FIXES names by its writer there; a reading
+    whose line names none takes its file's, as the Archive tags it (readings.json's, which readings.py reads there: its
+    creator tag, or its artist's), through credit. A line that names its author keeps it."""
     rp = os.path.join(HERE, 'readings.json')
     authors = json.load(open(rp, encoding='utf-8')).get('authors', {}) if os.path.exists(rp) else {}
     for kind in ('s', 'p'):
         for s in H['storytime'][kind]:
             for i, e in enumerate(s['e']):
                 p = e.split('|')
+                if (s['i'], p[0]) in WRITER_FIXES:
+                    p += [''] * (4 - len(p))
+                    p[3] = WRITER_FIXES[(s['i'], p[0])]
+                    s['e'][i] = '|'.join(p)
+                    continue
                 tag = authors.get(s['i'], {}).get(p[0])
                 if (len(p) > 3 and p[3]) or tag is None:
                     continue
