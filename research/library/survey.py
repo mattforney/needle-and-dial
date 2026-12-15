@@ -2069,6 +2069,44 @@ def downloads():
     write('downloads', {'probes': rows}, L)
 
 
+# ---- copies of a recording the weekly check found gone (Matt's call of 15 Dec 2026: replace it if the Archive has
+# another copy, drop it if not) ------------------------------------------------------------------------------------
+GONE = [{'id': 'loc-jukebox-247316-ave-maria', 'loc': '247316', 'title': 'ave maria', 'who': 'hayward', 'year': '1905',
+         'what': 'Ave Maria (Gounod), Florence Hayward, Victor 4251, matrix B-2179, 30 Jan 1905: the Jukebox side gone on 12 Dec 2026'}]
+
+
+def copies():
+    """Other copies on the Archive of each recording in GONE: the same item under another identifier (its Library of
+    Congress number in the identifier or the description), or the same title by the same performer in any collection,
+    the Great 78 Project's included; each hit's date, collection and MP3s with their lengths."""
+    out, L = {}, ['# Library survey: copies of recordings the weekly check found gone', '']
+    for g in GONE:
+        qs = [f'identifier:*{g["loc"]}*', f'"jukebox-{g["loc"]}"',
+              f'title:("{g["title"]}") AND (creator:({g["who"]}) OR description:({g["who"]})) AND mediatype:audio',
+              f'collection:georgeblood AND title:("{g["title"]}") AND (creator:({g["who"]}) OR subject:({g["who"]}))']
+        hits, failed = {}, []
+        for q in qs:
+            try:
+                found = search(q, 'identifier,title,creator,date,collection,downloads', rows=200)
+            except Exception as e:  # noqa: BLE001  (a query the search refuses: say so and try the next)
+                failed.append(f'{q}: {type(e).__name__}: {e}'[:200])
+                continue
+            for r in found:
+                hits.setdefault(r['identifier'], dict(r, q=q))
+        ids = [i for i in hits if i != g['id']][:60]
+        got = fetch(ids, 'copies ' + g['loc'], lambda md: {'item': item(md), 'files': files(md)})
+        out[g['id']] = {'what': g['what'], 'queries': qs, 'failed': failed, 'hits': {i: dict(hits[i], **got[i]) for i in ids}}
+        L += [f'## {g["what"]}', '', f'Searched: {" · ".join(qs)}', '', f'Queries that failed: {" · ".join(failed) or "none"}', '',
+              f'{len(ids)} items found.', '',
+              '| Item | Title | Performer | Date | MP3s (seconds) |', '|---|---|---|---|---|']
+        for i in ids:
+            r, x = hits[i], got[i]
+            mp3 = ', '.join(f'{f["name"]} ({f["secs"]:.0f})' for f in x.get('files', [])[:4]) if 'error' not in x else x['error']
+            L.append(f'| {i} | {cell(text(r.get("title")), 50)} | {cell(text(r.get("creator")), 40)} | {text(r.get("date"))[:10]} | {cell(mp3, 120)} |')
+        L.append('')
+    write('copies', {'gone': out}, L)
+
+
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
          'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources,
@@ -2077,7 +2115,7 @@ PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tap
          'artbell': artbell, 'nighthosts': nighthosts, 'spots': spots, 'smalltown': smalltown, 'dayshows': dayshows,
          'mornings': mornings, 'weekends': weekends, 'features': features,
          'deal': deal, 'imus': imus, 'limbaugh': limbaugh, 'leykis': leykis, 'hendrie': hendrie, 'downloads': downloads,
-         'laporte': laporte}
+         'laporte': laporte, 'copies': copies}
 
 
 def main(asked):
