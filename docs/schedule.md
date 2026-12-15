@@ -34,6 +34,13 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   so a later week whose programs differ (one held out) still knows what aired. On Christmas Eve and Christmas Day a
   station plays as many as fit in its hours; one the day had no room for waits for the next time round. Story Hour has
   about 85 Christmas slots in the season and 242 stories, so about a third of them air this year.
+- A few classics play at set times instead (Matt's call of 15 Dec 2026, `HOL_SET` in `src/engine.js`): on Story
+  Hour, The Fir-Tree, The Little Match Girl and The Tailor of Gloucester at 8 PM Eastern on the 21st, 22nd and 23rd;
+  The Gift of the Magi at 10 PM on Christmas Eve, after A Christmas Carol, and A Visit from St. Nicholas at 11:55 PM;
+  Christmas Every Day at 9 AM on Christmas Day. Each starts at its minute (on the hour, right after the legal ID) and
+  plays once in the season: none is in the season's order, and the poem is no fill in its week. In that week a
+  program that would run into one gives way to another that ends before it, a holiday one on the holiday's days,
+  rather than leave the air to the fill (`tools/test_holiday.js` checks the times and the once).
 - On the nights the clocks change, a program running through 2 AM plays all of it, once: the schedule runs on real
   time from the week's start, so the hour the clock skips cuts nothing off and the hour it repeats plays nothing
   again (`tools/test_engine.js` checks both weeks).

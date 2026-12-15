@@ -28,6 +28,31 @@ function holDay(S, P, ymd) {
 // first: as catalog/holiday.json records them (aired, P.holAired), or else as the week's programs draw them.
 const HOL_ONE_ORDER = '2026-12-16';
 const holKey = (x) => (x.f ? x.id + '/' + x.f : x.items && x.items.length ? x.items[0].id + '/' + x.items[0].f : String((x.meta && (x.meta.id || x.meta.w)) || ''));
+// A few classics at set times (Matt's call of 15 Dec 2026). In the season's order the best known of Story Hour's
+// Christmas stories came round late or not at all (The Gift of the Magi 127th of 242, where the season deals about
+// 100), so these play at their own times, Eastern, to the minute: one at 8 PM each evening from the 21st, The Gift of
+// the Magi after A Christmas Carol on Christmas Eve and A Visit from St. Nicholas just before midnight, Christmas Every
+// Day on Christmas morning. One on the hour has its station break there, the legal ID, as a program at :00 does. They
+// are in no day's order (holLists), and a poem among them is no fill in its week (buildStation). A row: the month and
+// day, the time, the reading (its item and file, as holKey gives them).
+const HOL_SET = {
+  storytime: [
+    ['12-21', '20:00', 'christmas_stories_1207_librivox/childrensbookofchristmasstories_02__64kb.mp3'], // The Fir-Tree, Hans Christian Andersen
+    ['12-22', '20:00', 'christmas_short_works_2007_0712_librivox/little_match_girl_anderson_dmg_64kb.mp3'], // The Little Match Girl, Andersen
+    ['12-23', '20:00', 'csw_2019_1912_librivox/csw19_tailorofgloucester_potter_mk_64kb.mp3'], // The Tailor of Gloucester, Beatrix Potter
+    ['12-24', '22:00', 'christmasshortworks2022_2212_librivox/cswc2022_gifttofthemagi_henry_64kb.mp3'], // The Gift of the Magi, O. Henry
+    ['12-24', '23:55', 'christmas_short_works_collection_2021_2112_librivox/cswc2021_twasthenightbeforechristmasavisitfromsaintnicholas_moore_cc_64kb.mp3'], // A Visit from St. Nicholas, Clement Clarke Moore
+    ['12-25', '09:00', 'cswc_2020_2012_librivox/cswc20_christmaseveryday_howells_tr_64kb.mp3'], // Christmas Every Day, William Dean Howells
+  ],
+};
+// A station's classics at set times that its week's catalog has: each one's month and day, its time (seconds into the
+// day) and its item, from the station's holiday programs or its Christmas poems.
+function holSet(S, P) {
+  const rows = HOL_SET[S.key];
+  if (!rows) return [];
+  const by = new Map((holPoolOf(S, P) || []).concat(P.hol_poems || []).map((x) => [holKey(x), x]));
+  return rows.map(([md, hm, key]) => { const [h, m] = hm.split(':').map(Number); return { md, at: h * HOUR + m * 60, x: by.get(key) }; }).filter((s) => s.x);
+}
 // How many of a day's list play: its row's number (four records for each program on a music station), no more than a
 // third of the list, and no more than fit in its hours, each with a station break and a fill beside it (a record, with less).
 function holCount(day, list, music) {
@@ -43,6 +68,7 @@ const holConcert = (x, md) => md !== '12-31' || x.nye != null;
 function holLists(S, P, pool, upto) {
   const W = P.holWin, out = new Map(), music = S.type === 'music', tapers = S.key === 'tapers', kinds = {};
   if (!W) return out;
+  const set = new Set(holSet(S, P).map((s) => s.x)); // the classics at set times (HOL_SET), in no day's order from the gate
   for (let ymd = W.from; ymd <= upto && ymd <= W.to; ymd = nextDay(ymd)) {
     const day = holDay(S, P, ymd);
     if (!day) continue;
@@ -55,7 +81,7 @@ function holLists(S, P, pool, upto) {
       continue;
     }
     if (!k.order) {
-      const all = pool.filter((x) => x.hk === day.k && !x.ser), last = new Map(), rank = new Map(), rec = P.holAired && P.holAired[S.key];
+      const all = pool.filter((x) => x.hk === day.k && !x.ser && !set.has(x)), last = new Map(), rank = new Map(), rec = P.holAired && P.holAired[S.key];
       const byKey = rec ? new Map(all.map((x) => [holKey(x), x])) : null;
       (rec ? rec.map((key) => byKey.get(key)).filter(Boolean) : k.played).forEach((x, i) => last.set(x, i));
       for (const x of all) rank.set(x, hash(S.key + ':' + day.k + ':' + holKey(x)));
@@ -194,7 +220,7 @@ function blockTargets(S, week, P) {
 function holTargets(S, week, P) {
   const pool = holPoolOf(S, P), out = cdTargets(S, week, P).concat(blockTargets(S, week, P), nightTargets(S, week, P)), music = S.type === 'music';
   if (!pool || !pool.length) return out.sort((a, b) => a.at - b.at);
-  const lists = holLists(S, P, pool, dayOf(week, 6));
+  const lists = holLists(S, P, pool, dayOf(week, 6)), set = holSet(S, P);
   for (let d = 0; d < 7; d++) {
     const ymd = dayOf(week, d), day = holDay(S, P, ymd);
     if (!day) continue;
@@ -216,6 +242,8 @@ function holTargets(S, week, P) {
       const parts = pool.filter((x) => x.ser).sort((a, b) => (a.ser < b.ser ? -1 : a.ser > b.ser ? 1 : a.n - b.n));
       if (parts.length) out.push({ at: D + 18 * HOUR, pg: { items: parts, meta: null }, exact: true, top: true, end }); // its legal ID at 6 PM
     }
+    // The day's classics at set times (HOL_SET), each on its minute; set: the rotation fits what it can before them.
+    for (const s of set) if (s.md === md) out.push(Object.assign({ at: D + s.at, pg: { items: [s.x], meta: null }, exact: true, set: true, end: Math.max(end, D + s.at + 60) }, s.at % HOUR ? {} : { top: true }));
     // As many as fit in the day's hours (holCount), spread over them, in the day's order (holLists).
     const list = lists.get(ymd) || [], span = (day.h1 - day.h0) * HOUR, n = list.length ? holCount(day, list, music) : 0;
     for (let i = 0; i < n && i < list.length; i++) {
