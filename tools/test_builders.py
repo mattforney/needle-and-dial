@@ -19,7 +19,8 @@
    listed there as distinct passes. A new spelling of a known station fails here until it goes in the table.
 5. No show is in 6925's catalog twice (3 Dec): one file in two collections, a cleaned copy beside its original, or two
    listeners' recordings of one broadcast (research/numbers/airchecks.same_show).
-6. No title or name in any catalog has a character its source lost (4 Dec, audit T6): a U+FFFD or text decoded twice.
+6. No title or name in any catalog has a character its source lost (4 Dec, audit T6): a U+FFFD, text decoded twice, or a
+   "?" between two letters (audit T14).
 7. Of a series' copies of one episode, the radio build keeps the cleanest (5 Dec).
 8. Every side of the Gramophone's catalog has been measured (6 Dec), every year's and its Sunday hour's: the measuring
    that goes by what plays now (its catalog library) would leave a year's records unmeasured until they air, as it
@@ -200,13 +201,14 @@ print(f'6925: no show twice, among {len(shows)}')
 
 # 6. No title or name in any catalog has a character its source lost (audit T6, 4 Dec): a U+FFFD where the Library of
 # Congress's records dropped an accented letter ("Boh\ufffdme"), or text decoded twice over ("BohÃ¨me"). A builder puts
-# the right one back (research/jukebox/catalog.py's LOST) and this keeps a new one from reaching the air unseen.
-LOST = re.compile('\ufffd|Ã[\u0080-\u00bf]|â€')
+# the right one back (research/jukebox/catalog.py's LOST) and this keeps a new one from reaching the air unseen. The
+# Library's records lose a letter as a "?" too ("Karnawa?owy", audit T14), which no title has between two letters.
+LOST = re.compile('\ufffd|Ã[\u0080-\u00bf]|â€|(?<=[^\\W\\d_])\\?(?=[^\\W\\d_])')
 for path in sorted((ROOT / 'catalog').glob('*.json')):
     if path.name in ('measurements.json', 'levels.json', 'rights.json'):
         continue
     for m in re.finditer(r'"((?:[^"\\]|\\.)*)"', path.read_text(encoding='utf-8')):
-        check(not LOST.search(m.group(1)), f'catalog/{path.name}: a character lost in "{m.group(1)[:80]}"')
+        check(not LOST.search(m.group(1)) or '://' in m.group(1), f'catalog/{path.name}: a character lost in "{m.group(1)[:80]}"')
 print('catalogs: no character lost from a title or name')
 
 # 7. Of a series' copies of one episode (more.json, 5 Dec), the radio build keeps the cleanest where every copy is

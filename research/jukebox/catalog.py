@@ -100,7 +100,7 @@ def clean(t):
     return re.sub(r'\s+', ' ', str(t or '').replace('|', '/')).strip()
 
 
-# Titles whose accented letters the Library's records lost (each one a U+FFFD), as the sides' own labels give them:
+# Titles whose accented letters the Library's records lost (each one a U+FFFD, or a "?"), as the sides' own labels give them:
 # from the Discography of American Historical Recordings (adp.library.ucsb.edu) by matrix number, which keeps them,
 # where noted, and otherwise only the lost letter put back (audit T6, 4 Dec 2026). The Library's wording stands
 # otherwise ("March héroïque", not the Discography's "Marche héroïque").
@@ -118,6 +118,11 @@ LOST = {
     'loc-jukebox-63411-tele-van-av-ros': 'Tele van a város',                              # Victor B-26766 (Discography)
     'loc-jukebox-70939-emilia-kering': 'Emilia (Keringő)',                                # Victor B-30618 (Discography: Emily (Waltz))
     'loc-jukebox-71549-hunc-ut-a-l-ny-p-risban': 'Huncut a lány Párisban',                # Victor B-31029 (Discography: Parisban huncut a lany!)
+    # Three more, lost to a "?" rather than a U+FFFD (audit T14, 14 Dec 2026), each by its matrix in the Discography:
+    'loc-jukebox-24956-karnawa-owy': 'Karnawałowy',                                      # Victor B-20392 (Discography: Karnawałowy mazur)
+    'loc-jukebox-27329-jesienne-wietrzyki-val-ik': 'Jesienne wietrzyki waleczyk',          # Victor B-21280 (Discography), Victor 72201's own
+                                                                                          # title: the Library's "val?ik" leaves the letter unknown
+    'loc-jukebox-72280-vide-sk-vih-k': 'Videňský Švihák',                                 # Victor B-31562 (Discography: Vienna dandy)
 }
 
 
