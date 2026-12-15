@@ -24,16 +24,52 @@ that week. Prints the file it wrote, or nothing.
 week), with its levels, into a week already drafted, and leaves every other station's catalog and levels as
 drafted: for a station that starts, or changes, after its week was drafted. Before this (audit A4, 2 Dec) the
 week of 7 Dec was redrawn by hand five times with a script that was never saved.
+
+From the spacing's first week (7 Dec 2026) a draft also keeps what each program station started in the last hours of
+the week before (before: tools/tails.js, src/engine.js spacingBefore), so the week needs no older snapshot to be built
+and old ones can leave the tree (audit P7, 15 Dec 2026). --tail works it out again for a week drafted, on the air or
+not, and writes it where it has changed: after a week before it was redrawn, as tools/pins.js asks. Pin the week
+again after (node tools/pins.js write).
+
+    python3 tools/snapshot.py --tail 2026-12-21
 """
 import argparse
 import datetime
 import json
 import os
+import subprocess
 import sys
 
-from ndlib import GAP, ORDER, SNAPSHOTS, break_for, catalog_levels, date_week, dump_snapshot, head_catalog, held, in_effect, load_snapshots, week_date, week_index
+from ndlib import GAP, ORDER, ROOT, SNAPSHOTS, TABLE, break_for, catalog_levels, date_week, dump_snapshot, head_catalog, held, in_effect, load_snapshots, week_date, week_index
 
 HOLD = {'gone', 'missing', 'refused', 'failed', 'changed'}
+SPACING = date_week(TABLE['schedule']['spacing']['from'])  # the spacing's first week
+
+
+def tail(k):
+    """What each program station started in the last hours of the week before week k, from the snapshots of the weeks
+    before it (tools/tails.js --fresh), as a snapshot keeps it: {its Monday: {station: [[program, seconds], ...]}};
+    None before the spacing's first week."""
+    if k < SPACING:
+        return None
+    run = subprocess.run(['node', str(ROOT / 'tools' / 'tails.js'), str(k), str(k), '--fresh', '--dir', str(SNAPSHOTS)], capture_output=True, text=True, check=True)
+    return json.loads(run.stdout) or None
+
+
+def retail(k):
+    """Week k's own snapshot with what came into it worked out again (--tail)."""
+    snaps = dict(load_snapshots())
+    if k not in snaps:
+        sys.exit(f'{week_date(k)} has no snapshot of its own.')
+    old = snaps[k]
+    new = dict(old, before=tail(k))
+    if not new['before']:
+        del new['before']
+    if new == old:
+        return
+    out = SNAPSHOTS / f'{week_date(k)}.json'
+    out.write_text(dump_snapshot(new), encoding='utf-8')
+    print(out.relative_to(SNAPSHOTS.parent))
 
 
 def exclusions(path):
@@ -74,7 +110,12 @@ def main(argv):
     ap.add_argument('--week', help='the Monday (YYYY-MM-DD) the snapshot starts; default: next week')
     ap.add_argument('--exclude-from', help="an Archive check's dist/archive-check.json")
     ap.add_argument('--add', metavar='STATION', help="only this station's catalog (a file in catalog/, by name: mission, jukebox, numbers…) and levels, into the week's draft")
+    ap.add_argument('--tail', metavar='MONDAY', help='work out again what came into this drafted week (the spacing across the week before it), on the air or not')
     a = ap.parse_args(argv)
+    if a.tail:
+        if a.add or a.exclude_from or a.week:
+            sys.exit('--tail changes only what came into a drafted week; give it alone.')
+        return retail(date_week(a.tail))
     if a.add and a.exclude_from:
         sys.exit('--add takes one station into a drafted week as it stands; draft the whole week to apply an Archive check.')
     env = os.environ.get('ND_NOW')  # for tests, as in build.py
@@ -90,6 +131,9 @@ def main(argv):
     prior = in_effect([(w, s) for w, s in snaps if w < k], k)  # what week k gets without a file of its own
     existing = next((s for w, s in snaps if w == k), None)
     same = lambda s: bool(s) and s['exclude'] == draft['exclude'] and s.get('gap', 0) == draft['gap'] and s.get('brk', 0) == draft['brk'] and s['catalog'] == draft['catalog'] and s.get('levels', {}) == draft['levels']
+    before = tail(k)  # what came into the week (audit P7); a week the one before stands in for has none of its own
+    if before:
+        draft['before'] = before
     out = SNAPSHOTS / f"{draft['from']}.json"
     if same(prior):
         # The week would schedule exactly as the one before it: no file needed, and an older draft would only differ.
@@ -97,7 +141,7 @@ def main(argv):
             out.unlink()
             print(f'removed {out.relative_to(SNAPSHOTS.parent)}')
         return
-    if same(existing):
+    if same(existing) and existing.get('before') == draft.get('before'):
         return
     SNAPSHOTS.mkdir(exist_ok=True)
     out.write_text(dump_snapshot(draft), encoding='utf-8')

@@ -45,6 +45,20 @@ move, the change in the pull request is what redraws the week: its log names the
 - **This week, already on the air:** a snapshot is fixed once its week starts, and the tool won't draft one. To
   change what plays anyway, edit `snapshots/<this Monday>.json` by hand (to take a file off, add its `item/file` to
   the `exclude` list), knowing that it reshuffles that station from that moment. Pin the week again, commit and push.
+- **The week after a redrawn one:** each snapshot keeps what the week before it started in its last 12 hours (its
+  tail, so that week is built from its own snapshot). When a redraw changes that, the pins check fails on the next
+  week's snapshot and gives the commands: `python3 tools/snapshot.py --tail <next Monday>`, then pin that week again.
+
+## Old snapshots out of the tree
+
+Each week's snapshot is about 3 MB, toward the 200 MB of files that `tools/test_repo.py` allows. Since a week is built
+from its own snapshot alone (it keeps its tail, above), the snapshots of weeks that ended more than a month ago can
+move to the branch `snapshots-archive`, with their pins: `python3 tools/snapshot_archive.py` lists them, and with
+`--move` commits them there without touching what is checked out, and takes them out of the tree. Push the branch
+(`git push origin snapshots-archive`) and merge the rest as a pull request. Story Hour's nights of the weeks moved go
+to `snapshots/archived/nights.json`, so its genre hours and author round play on from them. The first move, from
+mid-January, takes the November and December weeks: before it, `tools/test_holiday.js` (the 2026 season's weeks) and
+`tools/test_engine.js`'s spacing check (weeks from 7 Dec) need to look at weeks still in the tree.
 
 ## When the weekend's job fails
 

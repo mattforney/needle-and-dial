@@ -52,9 +52,10 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # The tool end to end, against a scratch snapshots/ folder and a stand-in catalog, levels table and hold list.
 cat = {'one': {'k': 1}}
-LEVELS, HELD = {}, []
+LEVELS, HELD, TAIL = {}, [], {}
 snapshot.catalog_levels = lambda c: json.loads(json.dumps(LEVELS))
 snapshot.held = lambda: list(HELD)
+snapshot.tail = lambda k: json.loads(json.dumps(TAIL.get(k))) if TAIL.get(k) else None  # what came into week k (tools/tails.js)
 with tempfile.TemporaryDirectory() as tmp:
     snapshot.SNAPSHOTS = ndlib.SNAPSHOTS = pathlib.Path(tmp, 'snapshots')
     snapshot.head_catalog = lambda week=None: json.loads(json.dumps(cat))
@@ -163,6 +164,39 @@ with tempfile.TemporaryDirectory() as tmp:
         except SystemExit:
             pass
     check(json.loads(path.read_text())['catalog']['mission'] == head['mission'], '--add: a refusal writes nothing')
+
+# What came into a week (audit P7): a draft keeps the week before's tail, as tools/tails.js works it out; a changed one
+# updates the draft; --tail works it out again for a drafted week, on the air or not, and changes nothing else.
+with tempfile.TemporaryDirectory() as tmp:
+    snapshot.SNAPSHOTS = ndlib.SNAPSHOTS = pathlib.Path(tmp, 'snapshots')
+    snapshot.head_catalog = lambda week=None: {'one': {'k': 1}}
+    LEVELS.clear()
+    snapshot.catalog_levels = lambda c: {}
+    HELD.clear()
+    k = ndlib.date_week('2026-12-14')
+    TAIL[k] = {'2026-12-14': {'whodunit': [['abc', 300], ['def', 9000]], 'storytime': []}}
+    path = pathlib.Path(tmp, 'snapshots/2026-12-14.json')
+    check(run('--week', '2026-12-14') == 'snapshots/2026-12-14.json' and json.loads(path.read_text()).get('before') == TAIL[k], 'a draft keeps what came into its week')
+    check(path.read_text().endswith(',"before":{"2026-12-14":{\n"whodunit":[["abc",300],["def",9000]],\n"storytime":[]\n}}}\n'), 'one station a line, at the end: ' + repr(path.read_text()[-90:]))
+    check(path.read_text() == ndlib.dump_snapshot(json.loads(path.read_text())), 'and the file reads back as written')
+    check(run('--week', '2026-12-14') == '', 'the same tail writes nothing')
+    TAIL[k]['2026-12-14']['whodunit'][0][1] = 360
+    check(run('--week', '2026-12-14') == 'snapshots/2026-12-14.json' and json.loads(path.read_text())['before'] == TAIL[k], 'a changed tail updates the draft')
+    old = json.loads(path.read_text())
+    TAIL[k]['2026-12-14']['storytime'] = [['ghi', 60]]
+    check(run('--tail', '2026-12-14', now='2026-12-15T12:00Z') == 'snapshots/2026-12-14.json', '--tail works it out again, on the air too')
+    new = json.loads(path.read_text())
+    check(new['before'] == TAIL[k] and dict(new, before=None) == dict(old, before=None), '--tail changes nothing else')
+    check(run('--tail', '2026-12-14', now='2026-12-15T12:00Z') == '', '--tail again changes nothing')
+    del TAIL[k]
+    check(run('--tail', '2026-12-14', now='2026-12-15T12:00Z') == 'snapshots/2026-12-14.json' and 'before' not in json.loads(path.read_text()), '--tail: none to keep, none kept')
+    for args in (('--tail', '2026-12-21'), ('--tail', '2026-12-14', '--week', '2026-12-14')):
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                run(*args, now='2026-12-15T12:00Z')
+            check(False, '--tail should refuse ' + repr(args))
+        except SystemExit:
+            pass
 
 # The Jukebox's records for a week: a year group a week from its first week, none before it, and a side from year
 # Y only from 1 January of Y+102 (1925's from 2027).
@@ -414,6 +448,55 @@ with tempfile.TemporaryDirectory() as d:
             p, e = pl[(i + 1) % len(pl) if how == 'after' else i]
             good = good and first == f"{lib['s'][p]['i']}/{e.split('|')[0]}"
     check(good and after > 50, f"where a week left each series: every series marked ({after} after an episode it played), and the next week's share starts there")
+
+# Old snapshots out of the tree (tools/snapshot_archive.py, audit P7), in a scratch repository: those of weeks that
+# ended over a month ago, not the one last week is built from; to a branch of their own with their pins, without
+# touching what is checked out; Story Hour's nights kept for the weeks after; and not when the oldest left keeps no tail.
+import snapshot_archive  # noqa: E402
+real_root, real_snaps = ndlib.ROOT, ndlib.SNAPSHOTS
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    sh = lambda *a: subprocess.run(['git', *a], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
+    sh('init', '-q', '-b', 'main')
+    sh('config', 'user.email', 'tester')  # not an address: tools/test_privacy.py
+    sh('config', 'user.name', 'Test')
+    (root / 'snapshots' / 'pins').mkdir(parents=True)
+    nights = [{'a': 1, 'e': 2, 'x': 'Nights', 'g': 'author', 'p': []}]
+    for d, n in (('2026-12-07', None), ('2026-12-14', nights), ('2026-12-21', None), ('2026-12-28', None)):
+        snap = {'from': d, 'exclude': [], 'catalog': {'storytime': {'n': n} if n else {}}, 'before': {d: {'storytime': [['k', 60]]}}}
+        (root / 'snapshots' / f'{d}.json').write_text(ndlib.dump_snapshot(snap), encoding='utf-8')
+        (root / 'snapshots' / 'pins' / f'{d}.json').write_text('{}\n')
+    sh('add', '-A')
+    sh('commit', '-q', '-m', 'snapshots')
+    ndlib.ROOT, ndlib.SNAPSHOTS = root, root / 'snapshots'
+    try:
+        def arch(*args, now='2027-01-25T12:00:00Z'):
+            os.environ['ND_NOW'] = now
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                snapshot_archive.main(list(args))
+            return out.getvalue().strip()
+        check(arch(now='2027-01-08T12:00:00Z').startswith('no snapshot'), 'archive: none before a month has passed')
+        check(arch() == 'to move: snapshots/2026-12-07.json, snapshots/2026-12-14.json', 'archive: the weeks that ended over a month ago, not the one later weeks are built from: ' + arch())
+        msg = arch('--move')
+        files = sh('ls-tree', '-r', '--name-only', 'snapshots-archive').split()
+        check(msg.startswith('snapshots-archive at ') and files == ['snapshots/2026-12-07.json', 'snapshots/2026-12-14.json', 'snapshots/pins/2026-12-07.json', 'snapshots/pins/2026-12-14.json'], 'archive: the snapshots and their pins on their branch: ' + repr(files))
+        check(sh('rev-parse', '--abbrev-ref', 'HEAD') == 'main' and sorted(p.name for p in (root / 'snapshots').glob('*.json')) == ['2026-12-21.json', '2026-12-28.json'], 'archive: out of the tree, main still checked out')
+        check(sh('status', '--porcelain').split('\n') == ['D  snapshots/2026-12-07.json', 'D  snapshots/2026-12-14.json', 'A  snapshots/archived/nights.json', 'D  snapshots/pins/2026-12-07.json', 'D  snapshots/pins/2026-12-14.json'], 'archive: the change staged for a pull request: ' + sh('status', '--porcelain'))
+        check(json.loads((root / 'snapshots' / 'archived' / 'nights.json').read_text()) == {'2026-12-14': nights}, "archive: Story Hour's nights of the weeks moved, kept")
+        check(ndlib.story_past(ndlib.date_week('2027-01-04') + 4) == {} and ndlib.archived_nights() == {'2026-12-14': nights}, 'story_past reads them (none here in the block weeks)')
+        sh('commit', '-q', '-m', 'out')
+        snap = json.loads((root / 'snapshots' / '2026-12-28.json').read_text())
+        del snap['before']
+        (root / 'snapshots' / '2026-12-28.json').write_text(ndlib.dump_snapshot(snap), encoding='utf-8')
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                arch('--move', now='2027-03-01T12:00:00Z')
+            check(False, 'archive: should refuse to leave a snapshot without its tail as the oldest')
+        except SystemExit as e:
+            check('--tail 2026-12-28' in str(e) and len(sh('ls-tree', '-r', '--name-only', 'snapshots-archive').split()) == 4, 'archive: refused, with the way to keep the tail, and nothing moved: ' + str(e))
+    finally:
+        ndlib.ROOT, ndlib.SNAPSHOTS = real_root, real_snaps
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL SNAPSHOT TESTS PASSED')
 sys.exit(1 if fails else 0)

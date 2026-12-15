@@ -6,6 +6,7 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { hashOf, write, check } = require('./pins');
+const { weekOf } = require('../src/engine.js');
 
 let fail = 0;
 const expect = (name, cond, more) => { if (!cond) { fail++; console.log('FAIL', name); if (more) console.log('     | ' + JSON.stringify(more)); } };
@@ -63,6 +64,34 @@ expect('a week without its own snapshot is pinned from the one before', JSON.par
 fs.writeFileSync(path.join(dir, next + '.json'), JSON.stringify(Object.assign(JSON.parse(fs.readFileSync(path.join(dir, last + '.json'), 'utf8')), { from: next })));
 r = check(dir, onAir);
 expect('a new snapshot for a pinned week sets its pin aside', r.note.length === 1 && r.note[0].includes(`the week of ${next}`) && r.ok.length === 1, r);
+
+// What a snapshot keeps of the week before it (its tail, audit P7) lets the snapshots before it leave the tree: with
+// only the last two, their weeks are as pinned. And a tail that isn't what the week before leaves fails, with the way
+// to work it out again.
+{
+  const d2 = fs.mkdtempSync(path.join(os.tmpdir(), 'pins-tails-')), keep = names.slice(-2), first = keep[0].slice(0, 10), w = keep[1].slice(0, 10);
+  fs.mkdirSync(path.join(d2, 'pins'));
+  for (const n of keep) {
+    fs.copyFileSync(path.join(SNAPSHOTS, n), path.join(d2, n));
+    if (fs.existsSync(path.join(SNAPSHOTS, 'pins', n))) fs.copyFileSync(path.join(SNAPSHOTS, 'pins', n), path.join(d2, 'pins', n));
+  }
+  const pinned = fs.readdirSync(path.join(d2, 'pins')).length, onFirst = at(plus(first, 2) + 'T18:00:00Z');
+  let q = check(d2, onFirst);
+  expect('with the snapshots before them gone, the last two weeks are as pinned', pinned === 2 && !q.fail.length && !q.note.length && q.ok.length === 2, q);
+  const snap = JSON.parse(fs.readFileSync(path.join(d2, keep[1]), 'utf8')), key = Object.keys((snap.before || {})[w] || {})[0];
+  expect('a snapshot keeps what came into its week', !!key, Object.keys(snap));
+  if (key) {
+    snap.before[w][key] = snap.before[w][key].slice(1);
+    fs.writeFileSync(path.join(d2, keep[1]), JSON.stringify(snap));
+    q = check(d2, onFirst);
+    expect("a tail that isn't what the week before leaves fails, with the way to work it out again", q.fail.length === 1 && q.fail[0].startsWith(`snapshots/${keep[1]} keeps`) && q.fail[0].includes(`--tail ${w}`), q.fail);
+    // tools/tails.js gives what the snapshot keeps, and with --fresh what the week before leaves (tools/snapshot.py)
+    const tails = (...a) => JSON.parse(spawnSync(process.execPath, [path.join(__dirname, 'tails.js'), String(weekOf(w)), String(weekOf(w)), ...a, '--dir', d2], { encoding: 'utf8' }).stdout || '{}')[w] || {};
+    const was = JSON.parse(fs.readFileSync(path.join(SNAPSHOTS, keep[1]), 'utf8')).before[w];
+    expect('tails.js: the kept tail, and with --fresh the one the week before leaves', JSON.stringify(tails()[key]) === JSON.stringify(snap.before[w][key]) && JSON.stringify(tails('--fresh')) === JSON.stringify(was), { kept: tails()[key], fresh: tails('--fresh')[key], was: was[key] });
+  }
+  fs.rmSync(d2, { recursive: true, force: true });
+}
 
 let threw = '';
 try { write(dir, [plus(last, 1)]); } catch (e) { threw = e.message; }

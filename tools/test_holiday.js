@@ -54,6 +54,7 @@ ok('every station\'s weeks run end to end');
 
 // Holiday programs by station and day.
 const PLAN = { whodunit: 'prog', midnight: 'prog', saddle: 'prog', laugh: 'prog', storytime: 'prog', gramophone: 'music', jukebox: 'music', tapers: 'prog', numbers: 'prog' };
+const SET = new Set(Object.values(api.HOL_SET).flatMap((rows) => rows.map((r) => r[2]))); // the classics at set times, by item and file
 const per = {};
 for (const [key, kind] of Object.entries(PLAN)) {
   const st = S(key), days = (per[key] = {});
@@ -63,7 +64,8 @@ for (const [key, kind] of Object.entries(PLAN)) {
     if (!start) continue;
     const d = day(g.at), r = days[d] || (days[d] = { n: 0, ids: new Set(), dup: [], kinds: new Set(), first: g.at });
     const id = g.id + '/' + g.f;
-    if (r.ids.has(id)) r.dup.push(g.t); r.ids.add(id); r.n++; r.kinds.add(g.hk);
+    if (r.ids.has(id)) r.dup.push(g.t); r.ids.add(id); r.kinds.add(g.hk);
+    if (!SET.has(id)) r.n++; // a day's count is its holiday programs beside the classics at set times (checked below)
   }
   for (const [d, r] of Object.entries(days)) {
     if (!inWin(d)) bad(`${st.call} ${d}: ${r.n} holiday programs outside the holiday`);
@@ -107,6 +109,28 @@ const eve = carol.filter((g) => day(g.at) === '2026-12-24');
 if (eve.length !== 5 || eve.some((g, i) => g.n !== i + 1) || !(clock(eve[0].at) >= '18:00:00' && clock(eve[0].at) <= '18:00:30')) bad(`WPGE: A Christmas Carol on Christmas Eve: ${eve.map((g) => clock(g.at) + ' ' + g.n).join(', ')}`);
 if (carol.length !== eve.length) bad(`WPGE: A Christmas Carol's parts on other days: ${carol.filter((g) => day(g.at) !== '2026-12-24').length}`);
 ok(`WPGE: A Christmas Carol, its five parts in order from ${eve[0] ? clock(eve[0].at) : '?'} on Christmas Eve`);
+
+// A few classics at set times (Matt's call of 15 Dec 2026; HOL_SET): each on its day at its minute, Eastern, one on
+// the hour right after the legal ID at :00, one off it heard from its minute; a program of its own, once in the season
+// and never as a fill.
+{
+  const problems = [];
+  let n = 0;
+  for (const [key, rows] of Object.entries(api.HOL_SET)) {
+    const st = S(key), segs = all(st);
+    for (const [md, hm, file] of rows) {
+      n++;
+      const mark = Date.parse(`2026-${md}T${hm}:00-05:00`) / 1000, top = mark % 3600 === 0, plays = segs.filter((g) => g.id + '/' + g.f === file);
+      const g = plays.find((x) => Math.abs(x.at + (x.lead || 0) - mark) < 60), before = g ? segs[segs.indexOf(g) - 1] : null;
+      if (!g) problems.push(`${st.call} ${md} ${hm}: ${file} isn't on at its time (${plays.map((x) => day(x.at) + ' ' + clock(x.at)).join(', ') || 'never'})`);
+      else if (top ? !(before && before.k === 'id' && Math.abs(before.at - mark) < 0.01 && Math.abs(before.at + before.d - g.at) < 0.01) : Math.abs(g.at + (g.lead || 0) - mark) > 1) problems.push(`${st.call} ${md} ${hm}: ${g.t} heard from ${clock(g.at + (g.lead || 0))}${top ? ', not right after the legal ID on the hour' : ''}`);
+      if (g && g.pi !== 0) problems.push(`${st.call} ${md} ${hm}: ${g.t} isn't a program of its own`);
+      if (plays.length !== 1) problems.push(`${st.call}: ${plays.length ? plays[0].t : file} plays ${plays.length} times in the season, not once`);
+    }
+  }
+  if (problems.length) for (const m of problems.slice(0, 8)) bad(m);
+  else ok(`classics at set times: ${n}, each at its minute, a program of its own, once in the season`);
+}
 
 // Story Hour: each Christmas reading by its own author, as the Archive tags its file (Matt's report of 8 Dec 2026:
 // "Christmas Crackers (Various)", "The Conscience Pudding ()"): a story by its writer ("Various" only for a set of
@@ -188,7 +212,7 @@ ok(`KAPO: Apollo 8's Christmas Eve tape from ${first ? clock(first.at) : '?'}; $
       const P = Pw(w), pool = poolOf(st, P);
       if (!pool || !pool.length) continue;
       const lists = api.holLists(st, P, pool, day(api.weekStart(w) + 6 * 86400 + 3600));
-      const targets = api.holTargets(st, w, P).filter((h) => !h.pg || !h.pg.items[0].cd);
+      const targets = api.holTargets(st, w, P).filter((h) => (!h.pg || !h.pg.items[0].cd) && !h.set); // not the classics at set times
       for (let d = 0; d < 7; d++) {
         const ymd = day(api.weekStart(w) + d * 86400 + 3600), hd = api.holDay(st, P, ymd);
         if (!hd) continue;
@@ -205,7 +229,9 @@ ok(`KAPO: Apollo 8's Christmas Eve tape from ${first ? clock(first.at) : '?'}; $
           continue;
         }
         if (!pool.some((x) => x.hk === hd.k && !x.ser)) { if (list.length || put.length) problems.push(`${st.call} ${ymd}: programs of a kind it has none of`); continue; }
-        const k = kinds[hd.k] || (kinds[hd.k] = { dealt: [], order: null, size: pool.filter((x) => x.hk === hd.k && !x.ser).length });
+        const held = new Set(api.holSet(st, P).map((x) => x.x)); // the classics at set times: in no day's order from the gate
+        const k = kinds[hd.k] || (kinds[hd.k] = { dealt: [], order: null, size: pool.filter((x) => x.hk === hd.k && !x.ser && !held.has(x)).length });
+        if (list.some((x) => held.has(x))) problems.push(`${st.call} ${ymd}: a classic at a set time in the day's order`);
         if (st.key === 'tapers') { // its one concert a day: the 31st's with midnight in it, none twice
           if (list.length !== 1 || !ok(list[0]) || put.length !== 1 || put[0] !== list[0]) problems.push(`${st.call} ${ymd}: not one concert, the next in the order`);
           k.dealt.push(...put.map(key));
