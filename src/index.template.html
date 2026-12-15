@@ -1247,7 +1247,7 @@ const aimPos = () => Math.max(wantPos(), A.aim); // while a seek is loading, the
 // leaves it a little ahead, which is fine, and pulling it back would repeat what was just heard).
 // A recording that follows on at its slot in a week with a load gap (A.cont) loads in its lead and starts
 // from its skip point: it jumps ahead only past 4 s behind, as the resync would, and never before its skip point.
-function onMeta() { const el = A.el, want = aimPos(), d = el.currentTime - want, behind = A.cont ? 4 : 1.2; if ((want > 0.5 && (d < -behind || d > 4 + (A.cont ? A.lead : 0))) || (A.skip > 0 && el.currentTime < A.skip - 0.05)) { try { el.currentTime = Math.max(A.skip, want); } catch (e) {} } }
+function onMeta() { const el = A.el, want = aimPos(), d = el.currentTime - want, behind = A.cont ? 4 : 1.2; if (A.noSeek) return; if ((want > 0.5 && (d < -behind || d > 4 + (A.cont ? A.lead : 0))) || (A.skip > 0 && el.currentTime < A.skip - 0.05)) { try { el.currentTime = Math.max(A.skip, want); } catch (e) {} } }
 // Point the carrier at a source and keep it playing. t0 is the moment the slot starts; it, for a
 // recording, the catalog item, whose skip point (silence cut from the start) lines up with t0 and
 // whose gain the carrier applies.
@@ -1297,7 +1297,7 @@ function carry(src, kind, t0, len, loop, label, it, cont) {
   Object.assign(A, { src, kind, t0: t0 + lead - skip, len: len || 0, loop: !!loop, skip, lead, cont: !!(cont && lead), it: it || null, lvl: gainOf(it) });
   el.loop = !!loop;
   if (fresh) {
-    A.swapAt = performance.now(); A.lockRetry = 0; A.lockTries = 0; A.aim = 0; A.seekAt = 0; A.over = false; A.waitAt = 0; A.progAt = 0;
+    A.swapAt = performance.now(); A.lockRetry = 0; A.lockTries = 0; A.aim = 0; A.seekAt = 0; A.over = false; A.waitAt = 0; A.progAt = 0; A.seek = null; A.seekMiss = 0; A.noSeek = false;
     if (A.pre) { const p = A.pre.gain, t = A.ctx.currentTime, v = kind === 'media' ? 0 : 1; p.cancelScheduledValues(t); p.setValueAtTime(v, t); A.fadeAt = { from: v, to: v, at: t }; A.fadedOut = false; }
     A.shown = ''; // not started yet, even when it is the same file loaded again
     if (A.g) ramp(A.g.gain, A.fade * A.lvl, 0.03);
@@ -1510,11 +1510,26 @@ function warmNext(c) {
     if (isMedia(nx)) { const u = ia(nx.id, nx.f); if (u !== A.warmed) { A.warmed = u; try { fetch(u, { method: 'HEAD', mode: 'no-cors', credentials: ROUTE ? 'omit' : 'include' }).catch(() => {}); } catch (e) {} } return; }
   }
 }
+// A seek that doesn't take (audit A14, 14 Dec 2026): a server that answers a range request with the whole file, as a
+// proxy or a carrier stripping ranges would, leaves the position where it was, and the page used to seek again five
+// times a second for the rest of the slot (300 times a minute, its log full in three). A seek missed is one that, under
+// three seconds on, finds the position nearer where it was than where it was sent; after three, the file plays on from
+// where it is, said once in the log, and isn't sought in again.
+const SEEK_MISSES = 3;
+function resync(el, want) {
+  if (A.noSeek) return;
+  const now = performance.now(), s = A.seek, dt = s ? (now - s.at) / 1000 : 0;
+  A.seekMiss = s && dt < 3 && Math.abs(el.currentTime - (s.from + dt)) < Math.abs(el.currentTime - (s.to + dt)) ? A.seekMiss + 1 : 0;
+  if (A.seekMiss >= SEEK_MISSES) { A.noSeek = true; dlog(`seeking doesn't take in this file (${SEEK_MISSES} tries): playing it on from ${el.currentTime.toFixed(1)} s, ${sched(el.currentTime)}`); return; }
+  dlog(`resync ${el.currentTime.toFixed(1)} → ${want.toFixed(1)} s`);
+  A.seek = { at: now, from: el.currentTime, to: want };
+  try { el.currentTime = want; } catch (e) {}
+}
 function maintain(S, c) {
   const seg = c.seg, el = A.el, left = seg.d - c.off;
   if (A.kind === 'media' && !A.held) {
     const want = wantPos();
-    if (el.readyState >= 3 && !el.seeking && Math.abs(el.currentTime - want) > 4) { dlog(`resync ${el.currentTime.toFixed(1)} → ${want.toFixed(1)} s`); try { el.currentTime = want; } catch (e) {} }
+    if (el.readyState >= 3 && !el.seeking && Math.abs(el.currentTime - want) > 4) resync(el, want);
     if (seg.cut && left < 5) A.fade = 0;
     fadeOutNearEnd(left);
     // Move on before the file runs out: a player sitting at its end is a stopped player.
