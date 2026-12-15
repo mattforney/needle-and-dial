@@ -36,7 +36,7 @@ import subprocess
 import sys
 
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, page_template, script_json, snapshot_hash, week_date, week_index, week_start, with_policy
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -89,10 +89,10 @@ def announcements():
             dst = ROOT / 'dist' / 'audio' / 'announcements' / c['file']
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(body)
-            # By kind: legal IDs, sweepers (the Jukebox's year lines among them), and the promos with what the page joins
+            # By kind: legal IDs, sweepers (the Jukebox's year lines among them), the please-stand-by (trouble), and the promos with what the page joins
             # to them (src/engine.js promoTake): each promo's line and zone, the opener, each name's key; where its voice
             # starts too (v0), so the page joins two takes a breath apart.
-            kind = {'legal': 'legal', 'promo': 'promo', 'opener': 'opener', 'name': 'names'}.get(c['kind'], 'sweeper')
+            kind = {'legal': 'legal', 'promo': 'promo', 'opener': 'opener', 'name': 'names', 'trouble': 'trouble'}.get(c['kind'], 'sweeper')
             out.setdefault(st['key'], {}).setdefault(kind, []).append(
                 {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1], **({'yr': c['year']} if c.get('year') else {}),
                  **({'v0': c['voice'][0]} if kind in ('promo', 'opener', 'names') else {}), **({'p': c['promo'], 'z': c.get('zone', '')} if kind == 'promo' else {}),
@@ -146,7 +146,9 @@ ann = script_json(announcements())
 rp = ROOT / 'catalog' / 'rights.json'
 rj = json.loads(rp.read_text(encoding='utf-8')) if rp.exists() else {}
 rights = script_json({'licences': rj.get('licences', {}), 'items': rj.get('items', {})})
-tpl = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
+# The page: src/index.template.html, with its own script (src/page/, its parts joined: ndlib.page_template) written in
+# where it says __PAGE__ (audit M9), the same script byte for byte as when it was one block.
+tpl = page_template()
 # The schedule engine (src/engine/, its parts joined: ndlib.engine_source) goes in whole, between the markers
 # tools/test_playback.js finds in a built page, with its station table (src/stations.json) written in where the engine
 # require()s it (audit M2). The engine is code, written in as it is: it may not hold the sequences that would end its
@@ -322,6 +324,10 @@ def inline_for(weeks, files=False):
 
 BUILD = build_id()
 catalog = inline_for(page, files=True)
+# Each week names its draft, the hash of its snapshot file (snap), which tools/site_check.py compares with main's: a
+# week drafted again reads as unpublished until the page carries the new draft (audit O11, 14 Dec 2026).
+DRAFTS = {p.stem: snapshot_hash(p.read_bytes()) for p in SNAPSHOTS.glob('*.json')}
+catalog = [dict(w, snap=DRAFTS[w['from']]) if w['from'] in DRAFTS else w for w in catalog]
 # --branch NAME: the page as a preview of that branch, published beside the live site (tools/pages.py)
 BRANCH = sys.argv[sys.argv.index('--branch') + 1] if '--branch' in sys.argv[1:-1] else None
 LABEL = {'note': f"A preview of the branch {BRANCH}, built {BUILD}: not the live site, and gone once the branch is.", 'limiter': False} if BRANCH else None

@@ -139,16 +139,22 @@ function loadSnapshots(raw) {
 }
 const schedulerFor = (snaps, opt) => makeScheduler((w) => snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P), Object.assign({ before: snaps.before }, opt));
 // Spacing across the week boundary: for weeks from spacing's first to `upto`, what each program station started in the
-// last SPACE of the week before (its key, progKey, and how many seconds before the week's start), from that
-// week as built with its own, back to the week before spacing's first. snaps: loadSnapshots of every week from then.
-// tools/build.py writes it on the page's first week, where loadSnapshots finds it; each week's schedule is then the
-// same whichever page builds it.
+// last SPACE of the week before (its key, progKey, and how many seconds before the week's start). A week's snapshot
+// keeps what came into it, from when it was drafted (audit P7, 15 Dec 2026; snaps.before, as loadSnapshots reads it);
+// for a week whose snapshot doesn't, it is the week before as built with its own, back to the week before spacing's
+// first, or to the first week the snapshots have. So no week needs a snapshot older than its own, and old ones can
+// leave the tree. tools/build.py writes it on the page's first week, where loadSnapshots finds it; each week's
+// schedule is then the same whichever page builds it.
 function spacingBefore(snaps, upto) {
-  const Pfor = (w) => snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P), first = FIRST.spacing, out = {};
+  const Pfor = (w) => snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P), kept = snaps.before || {}, out = {};
+  const from = Math.max(FIRST.spacing - 1, snaps[0].week);
   for (const S of STATIONS) {
     if (S.type !== 'prog') continue;
-    let prev;
-    for (let w = first - 1; w < upto; w++) {
+    const own = (w) => kept[w] && kept[w][S.key]; // what came into week w, as its snapshot keeps it
+    let prev = own(from);
+    if (prev) (out[from] = out[from] || {})[S.key] = prev;
+    for (let w = from; w < upto; w++) {
+      if (own(w + 1)) { prev = own(w + 1); (out[w + 1] = out[w + 1] || {})[S.key] = prev; continue; }
       const P = Pfor(w), L = weekLen(w);
       if (!onAir(S, P)) { prev = undefined; continue; }
       const segs = buildStation(S, w, P, undefined, prev);
@@ -246,5 +252,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { PART_KEYS, SKELETON, packPart, unpackPart, assembleWeek, partsMissing, FIRST, holTargets, feedEndsOf, jukeItems, levelOrder, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN, buildTalk, talkClock, talkSlots, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, OTTUMWA, sunAt, centralOffset, ottumwaDay, daytimerDay, daytimerOn };
+  module.exports = { PART_KEYS, SKELETON, packPart, unpackPart, assembleWeek, partsMissing, FIRST, holTargets, holLists, holDay, HOL_ONE_ORDER, HOL_SET, holSet, feedEndsOf, jukeItems, levelOrder, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN, buildTalk, talkClock, talkSlots, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, OTTUMWA, sunAt, centralOffset, ottumwaDay, daytimerDay, daytimerOn };
 }

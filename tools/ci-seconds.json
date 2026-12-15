@@ -1,8 +1,11 @@
 {
- "note": "What each check of tools/ci.js usually takes on GitHub's runner, in seconds: main's run of 8 Dec 2026 (48121453721), the next-week rehearsal's from its own runs. tools/ci.js prints each check's time beside this, and warns when one takes half as long again (and 30 s more). Update it when a check's growth is wanted.",
+ "note": "What each check of tools/ci.js usually takes on GitHub's runner, in seconds: main's run of 8 Dec 2026 (48121453721), the next-week rehearsal's from its own runs, and the three checks added since from main's run of 15 Dec (49476513987; audit M8). tools/ci.js prints each check's time beside this, and warns when one takes half as long again (and 30 s more). Update it when a check's growth is wanted.",
  "checks": {
   "Build": 8,
   "Schedule checks": 18,
+  "The night station's program clocks": 0,
+  "Ottumwa's sunrise and sunset: who has 840": 1,
+  "A pinned week keeps its schedules: the week on the air, and next week once drafted": 6,
   "Christmas and New Year's schedule": 46,
   "Program blocks: prime time, weekend marathons and Story Hour's evenings": 335,
   "Promos: when each line may air, and its recordings": 0,

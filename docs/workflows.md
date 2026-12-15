@@ -33,6 +33,15 @@ does. A check that can't pass in an engine is listed in `tools/test_playback.js`
 prints what it found, but doesn't fail the run. The Self-test in other browsers workflow, started by hand, measures the
 audio chain in Firefox and WebKit on both.
 
+Playback through the week (`.github/workflows/playback-sweep.yml`, audit T12, 14 Dec 2026) runs the same checks in
+Chrome at four moments of the week ahead, every night at 07:47 UTC, on a pull request that changes the checks, and from
+the Actions tab: 25 minutes before the next week's turn (`ND_DAYS=turn`), and 1.3, 3.1 and 4.9 days on (`ND_DAYS`).
+Some checks meet what the schedule plays when they run, such as the break that opens a week, a break the week gave a
+promo or the Gramophone's Christmas records, and CI runs them only at the moment it runs: on 13 and 14 Dec 2026 seven
+checks failed that way at certain hours, and a run on main that lands there doesn't publish. A failure here shows such a
+fault a day or more before CI meets it. The job's log names the moment its checks ran at ("the checks' clock"); to run
+them there again by hand, give `ND_DAYS` the days from now to that moment.
+
 ## Branch previews
 
 A branch can be heard on the site before it's merged, at `preview/<branch>/` beside the live page (audit O2):
@@ -44,7 +53,10 @@ A branch can be heard on the site before it's merged, at `preview/<branch>/` bes
   debug copy, the levels preview and the next-station page. Search engines are asked to leave it out, and it never
   loads the live site's newer builds.
 - CI's publish replaces the site whole each time, all but the previews of branches still on GitHub, which
-  `tools/pages.py` carries over. So a preview lasts until its branch is deleted, which on merging is at once.
+  `tools/pages.py` carries over. So a preview lasts until its branch is deleted, which on merging is at once. Each
+  preview carries its own copy of the page's recordings, about 40 MB, so the publish says how big the site is, its
+  previews apart, and warns past 500 MB, half GitHub's limit for a site (`tools/pages.py size`; audit P6): delete the
+  branches whose previews are done with.
 - A preview is on the live site's address, so in a browser it shares the live page's saved settings: one that saves
   them differently can reset them.
 - Its build job reads; the one that writes touches only `preview/<branch>/` on `gh-pages` and the pull request's

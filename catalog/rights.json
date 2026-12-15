@@ -1,13 +1,13 @@
 {
- "made": "2026-12-09",
+ "made": "2026-12-14",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
   "cc0": 32,
-  "creative commons": 371,
-  "items": 4972,
-  "no licence stated": 2231,
+  "creative commons": 373,
+  "items": 5085,
+  "no licence stated": 2245,
   "public domain dedication": 186,
-  "public domain mark": 2152
+  "public domain mark": 2249
  },
  "other licences": {},
  "licences": {
@@ -290,6 +290,10 @@
    "by-nc/2.5",
    "BLUnderwood"
   ],
+  "BOCHF6.92MHz01SEP130220Z": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
   "BSMX0047": [
    "by-nc-nd/3.0",
    "Sebastian Nuszbaum"
@@ -344,6 +348,10 @@
   "COMPLETE_MOZART_PIANO_SONATAS": [
    "by-nc-nd/2.5",
    "Mr. S D Rodrian"
+  ],
+  "ChannelZ6.925MHz29NOV130940Z": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
   ],
   "Complete_Chopin_Nocturnes": [
    "by-nc-nd/2.5",
@@ -883,20 +891,12 @@
    "by-nc-nd/3.0",
    "Poodleplay Arkestra"
   ],
-  "RadioCasablanca6.939MHz10OCT13230": [
-   "by-nc-sa/3.0",
-   "SWLing.com"
-  ],
-  "RadioCasablanca6940kHz17April150000Z": [
-   "by-nc-sa/3.0",
-   "SWLing.com"
-  ],
   "RadioCincoDeMayo6.925MHz05May1300": [
    "by-nc-sa/3.0",
    "SWLing.com"
   ],
-  "RadioRoninShortwave22Sep2012": [
-   "by-nc-sa/3.0",
+  "RadioPaisano6.925MHz11OCT132330Z": [
+   "by-sa/3.0",
    "SWLing.com"
   ],
   "Ray_Garrido_-_Tropicotrip": [
@@ -952,6 +952,10 @@
   "Vkrsnl039IshtarOmbre": [
    "by-nc-nd/3.0",
    "Ishtar"
+  ],
+  "WolverineRadio-ShortwavePirateRadio-6.925Mhz-17Feb13": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
   ],
   "WolverineRadio6.945MHz12OCT130115": [
    "by-nc-sa/3.0",
@@ -1605,6 +1609,9 @@
   "uso20101204": [
    "by-nc-nd/3.0",
    "Eric Pancer"
+  ],
+  "voiceofcommunism": [
+   "by-nd/4.0"
   ],
   "waag_rel149": [
    "by-nc-nd/4.0",

@@ -52,14 +52,17 @@ jobs:
   # One publish at a time (audit O7, 8 Dec 2026): two merges a minute apart ran side by side, and the older build's
   # push sometimes landed last, taking the newer one off the site until the next publish. A newer run waits for the one
   # publishing; and a run whose commit main has already moved past, and whose successor is on the site, doesn't push.
+  # Every run waits its turn, in order (queue: max, up to 100): by default a group holds one waiting run and cancels it
+  # when another queues, as happened when six merges came in 70 seconds on 9 Dec (audit O12, 14 Dec 2026).
   publish:
     needs: build-and-test
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15 # the build, the push, and up to five minutes for GitHub Pages to serve it
     concurrency:
       group: publish-site
       cancel-in-progress: false
+      queue: max
     permissions:
       contents: write
     steps:
@@ -94,6 +97,7 @@ jobs:
               fi
             fi
             python3 tools/pages.py keep "$RUNNER_TEMP/pages" dist "$RUNNER_TEMP/branches.txt"
+            python3 tools/pages.py size dist 500 # a warning past 500 MB, half GitHub's limit for a site (audit P6)
             touch dist/.nojekyll
             git -C dist init -q -b gh-pages
             git -C dist add -A
@@ -102,6 +106,14 @@ jobs:
             sleep $((try * 10))
           done
           echo "::error::gh-pages kept moving under the publish; run CI on main again"; exit 1
+      # GitHub Pages deploys gh-pages in a run of its own, and that can fail (13 Dec 2026: "Deployment failed, try again
+      # later", the site 5 h 52 min behind its branch). So the publish isn't done until the live site serves this build,
+      # or a later one of main's: its version.json, asked past the cache every ten seconds for up to five minutes
+      # (audit O13). If it never does, the run goes red, untagged, and a re-run publishes again, so a takedown is off the
+      # air when CI says it is (docs/runbook.md).
+      - name: Wait for the site to serve it
+        if: steps.push.outputs.published == 'yes'
+        run: python3 tools/pages.py live "$GITHUB_SHA" 300
       # The tag is a rollback's bookmark, not the publish: a tag GitHub refuses (it has, with 403, for a commit main had
       # moved past to a merge that changed a workflow) is a warning, and the run, which has published, stays green.
       - name: Tag the commit it published
