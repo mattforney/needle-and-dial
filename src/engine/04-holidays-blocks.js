@@ -18,6 +18,62 @@ function holDay(S, P, ymd) {
   const md = ymd.slice(5), row = (HOL_ONLY[S.key] || HOL_DAYS).find(([a, b]) => md >= a && md <= b);
   return row ? { k: row[2], n: row[3], h0: row[4], h1: row[5] } : null;
 }
+// One order for the season (Matt's call of 15 Dec 2026). A day drew its holiday programs afresh, so in the season's
+// first week a station played some two and three times while others waited (the Saturday check of 12 Dec: the
+// Whodunit Hour's fourteen Christmas plays were ten programs, WGHO's eight). From HOL_ONE_ORDER a station's programs
+// of a kind (xm, ny) play in one order, the season's: each day takes the next ones on from where the day before
+// stopped, and when all have played the order starts again, the same. The order is the programs ranked by a hash of
+// the station, the kind and the program, so a program held out of a week leaves the rest where they were; those the
+// days before HOL_ONE_ORDER played, by their own draws (kept, as they aired), come last, the least recently played
+// first.
+const HOL_ONE_ORDER = '2026-12-16';
+const holKey = (x) => (x.f ? x.id + '/' + x.f : x.items && x.items.length ? x.items[0].id + '/' + x.items[0].f : String((x.meta && (x.meta.id || x.meta.w)) || ''));
+// How many of a day's list play: its row's number (four records for each program on a music station), no more than a
+// third of the list, and no more than fit in its hours, each with a station break and a fill beside it (a record, with less).
+function holCount(day, list, music) {
+  const span = (day.h1 - day.h0) * HOUR, extra = music ? 20 : 150;
+  let n = day.n ? Math.min(day.n * (music ? 4 : 1), Math.max(1, Math.floor(list.length / 3))) : list.length, fit = 0;
+  for (let i = 0, s = 0; i < list.length && (s += list[i].d + extra) <= span; i++) fit = i + 1;
+  return Math.min(n, Math.max(1, fit));
+}
+// The 31st's concert at The Taper's Section is one with the track that has midnight in it (nye).
+const holConcert = (x, md) => md !== '12-31' || x.nye != null;
+// Each holiday day of the season to `upto` (YYYY-MM-DD): its programs in the order they'd play (the Taper's
+// Section's: its one concert). Before HOL_ONE_ORDER, the day's own draw, as it aired; from it, the season's order.
+function holLists(S, P, pool, upto) {
+  const W = P.holWin, out = new Map(), music = S.type === 'music', tapers = S.key === 'tapers', kinds = {};
+  if (!W) return out;
+  for (let ymd = W.from; ymd <= upto && ymd <= W.to; ymd = nextDay(ymd)) {
+    const day = holDay(S, P, ymd);
+    if (!day) continue;
+    const md = ymd.slice(5), k = kinds[day.k] || (kinds[day.k] = { played: [] });
+    if (ymd < HOL_ONE_ORDER) {
+      const list = shuffle(pool.filter((x) => x.hk === day.k && !x.ser && (!tapers || holConcert(x, md))), rng(hash(S.key + ymd)));
+      const n = tapers ? Math.min(1, list.length) : holCount(day, list, music);
+      k.played.push(...list.slice(0, n));
+      out.set(ymd, tapers ? list.slice(0, 1) : list);
+      continue;
+    }
+    if (!k.order) {
+      const all = pool.filter((x) => x.hk === day.k && !x.ser), last = new Map(), rank = new Map();
+      k.played.forEach((x, i) => last.set(x, i));
+      for (const x of all) rank.set(x, hash(S.key + ':' + day.k + ':' + holKey(x)));
+      const byRank = (a, b) => rank.get(a) - rank.get(b) || (holKey(a) < holKey(b) ? -1 : holKey(a) > holKey(b) ? 1 : 0);
+      k.order = all.filter((x) => !last.has(x)).sort(byRank).concat(all.filter((x) => last.has(x)).sort((a, b) => last.get(a) - last.get(b)));
+      k.at = 0;
+    }
+    const o = k.order, c = o.length ? k.at % o.length : 0, list = o.slice(c).concat(o.slice(0, c));
+    if (tapers) {
+      const j = list.findIndex((x) => holConcert(x, md));
+      out.set(ymd, j < 0 ? [] : [list[j]]);
+      k.at = c + j + 1;
+    } else {
+      out.set(ymd, list);
+      k.at = c + holCount(day, list, music);
+    }
+  }
+  return out;
+}
 // Countdown serials (catalog/holiday.json c; Rocket's two, Matt's call of 5 Dec 2026): a chapter a day at the serial's
 // own hour, Eastern, each on the month and day it first aired, the last on Christmas Eve. From its first day this
 // season (from), the chapters whose day has passed play CD_PER_DAY a day until it has caught up, in order.
@@ -43,7 +99,8 @@ function cdTargets(S, week, P) {
 }
 // A station's holiday programs in a week: when each is due (seconds into the week) and what it is (item, or pg for
 // a concert), exact when it starts at that time to the minute. The day's choice and order are the same for every
-// listener: they come from the station and the date. Its countdown serials' chapters too (cdTargets).
+// listener: they come from the station, the date and the season's order (holLists). Its countdown serials' chapters too
+// (cdTargets).
 // A station's blocks (Matt's call of 5 Dec 2026: Rocket's nonfiction in an hour of its own every evening, the fiction
 // around it): `blocks` on its line in src/stations.json, each {name, at: the hour it starts, hours}, every day of the
 // week, where the week's catalog has series marked with its name ('b', research/library/more.json). Those series play
@@ -136,12 +193,13 @@ function blockTargets(S, week, P) {
 function holTargets(S, week, P) {
   const pool = holPoolOf(S, P), out = cdTargets(S, week, P).concat(blockTargets(S, week, P), nightTargets(S, week, P)), music = S.type === 'music';
   if (!pool || !pool.length) return out.sort((a, b) => a.at - b.at);
+  const lists = holLists(S, P, pool, dayOf(week, 6));
   for (let d = 0; d < 7; d++) {
     const ymd = dayOf(week, d), day = holDay(S, P, ymd);
     if (!day) continue;
-    const r = rng(hash(S.key + ymd)), D = d * 86400, md = ymd.slice(5);
+    const D = d * 86400, md = ymd.slice(5);
     if (S.key === 'tapers') { // a New Year's Eve concert: on the 31st, timed so the track with midnight in it starts a minute before
-      const show = shuffle(pool.filter((x) => x.hk === day.k && (md !== '12-31' || x.nye != null)), r)[0];
+      const show = (lists.get(ymd) || [])[0];
       if (!show) continue;
       const before = show.nye != null ? show.items.slice(0, show.nye).reduce((a, x) => a + x.d, 0) : null;
       const at = md === '12-31' ? (before != null ? D + 24 * HOUR - before - 60 : D + 21.5 * HOUR) : D + 20 * HOUR;
@@ -157,11 +215,8 @@ function holTargets(S, week, P) {
       const parts = pool.filter((x) => x.ser).sort((a, b) => (a.ser < b.ser ? -1 : a.ser > b.ser ? 1 : a.n - b.n));
       if (parts.length) out.push({ at: D + 18 * HOUR, pg: { items: parts, meta: null }, exact: true, top: true, end }); // its legal ID at 6 PM
     }
-    // As many as fit in the day's hours, each with a station break and a fill beside it (a record, with less).
-    const list = shuffle(pool.filter((x) => x.hk === day.k && !x.ser), r), span = (day.h1 - day.h0) * HOUR, extra = music ? 20 : 150;
-    let n = day.n ? Math.min(day.n * (music ? 4 : 1), Math.max(1, Math.floor(list.length / 3))) : list.length, fit = 0;
-    for (let i = 0, s = 0; i < list.length && (s += list[i].d + extra) <= span; i++) fit = i + 1;
-    n = Math.min(n, Math.max(1, fit));
+    // As many as fit in the day's hours (holCount), spread over them, in the day's order (holLists).
+    const list = lists.get(ymd) || [], span = (day.h1 - day.h0) * HOUR, n = list.length ? holCount(day, list, music) : 0;
     for (let i = 0; i < n && i < list.length; i++) {
       const at = D + day.h0 * HOUR + Math.floor((i * span) / n), x = list[i];
       out.push(x.items ? { at, pg: { meta: x.meta, items: x.items }, end } : { at, item: x, end }); // a work: its movements, one program
