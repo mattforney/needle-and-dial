@@ -55,16 +55,16 @@ const r4 = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 10000) / 10
 const db = (v) => 20 * Math.log10(v);
 
 // The page's limiter, read from the page itself, and the settings it is compared with.
-const PAGE_SRC = () => fs.readFileSync(path.join(ROOT, 'src', 'index.template.html'), 'utf8');
+const PAGE_SRC = () => require('./page_source').template(); // the page's script, its parts joined (audit M9)
 function pageLimiter() {
   const m = PAGE_SRC().match(/const LIMITER = (\{[^}]*\});/);
-  if (!m) throw new Error('no LIMITER in src/index.template.html');
+  if (!m) throw new Error('no LIMITER in the page\'s script (src/page/08-carrier.js)');
   return Function('return ' + m[1])();
 }
 // The page's high-pass before the gain, from the page too: its corner and its coefficients at a rate.
 function pageHighpass() {
   const src = PAGE_SRC(), m = src.match(/const HIGHPASS = (\d+(?:\.\d+)?);/), f = src.match(/function hpCoeffs\(fs, fc = HIGHPASS\) \{([^\n]*)\}\n/);
-  if (!m || !f) throw new Error('no HIGHPASS or hpCoeffs in src/index.template.html');
+  if (!m || !f) throw new Error('no HIGHPASS or hpCoeffs in the page\'s script (src/page/08-carrier.js)');
   return { fc: +m[1], coeffs: Function('HIGHPASS', 'return function (fs, fc = HIGHPASS) {' + f[1] + '}')(+m[1]) };
 }
 // That filter on interleaved samples, in place, from rest, in double precision as an IIR filter node runs it.

@@ -648,6 +648,25 @@ def engine_source():
     return ''.join(p.read_text(encoding='utf-8') for p in parts)
 
 
+def page_source():
+    """The page's own script as the page carries it: src/page/*.js joined in their names' order (audit M9, 15 Dec 2026),
+    each without its first line (its name and what it holds), and the last newline left to the template's own line."""
+    out = ''
+    for p in sorted(p for p in (ROOT / 'src' / 'page').glob('*.js') if re.fullmatch(r'\d\d-[a-z-]+\.js', p.name)):
+        head, _, body = p.read_text(encoding='utf-8').partition('\n')
+        assert head.startswith(f'// src/page/{p.name}'), f'src/page/{p.name}: its first line should name it'
+        out += body
+    return out[:-1] if out.endswith('\n') else out
+
+
+def page_template():
+    """src/index.template.html with the page's own script written in where it says __PAGE__ (page_source): the page
+    tools/build.py fills, and the page's code as the tools that read it read it."""
+    tpl = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
+    assert tpl.count('__PAGE__') == 1, 'the template should hold __PAGE__ once'
+    return tpl.replace('__PAGE__', page_source())
+
+
 PLACEHOLDERS = ('__HEAD__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
 
 

@@ -89,7 +89,7 @@ def stations():
 
 
 def years(k):
-    """{pd}: the latest year whose recordings are in the US public domain in week k (src/index.template.html pdYear);
+    """{pd}: the latest year whose recordings are in the US public domain in week k (src/page/02-weeks.js pdYear);
     {last}: the Gramophone's latest record in its crate that week."""
     pd = int(week_date(k)[:4]) - 101
     g = head_catalog(week=k).get('gramophone') or {'e': []}
