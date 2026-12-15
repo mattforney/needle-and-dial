@@ -1019,8 +1019,14 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebK
 async function lockWhileLoading(browser, ua) {
   const name = 'paused while loading at lock time, restarted' + (ua ? ' · iPhone' : '');
   // A moment when Whodunit plays from a file through the whole stretch this check can tune it in: in a station
-  // break or a load gap it loads nothing, and the check failed when CI's moment fell in one (2 Dec).
-  const w = find(from, (c) => media(c) && c.seg.d > 60 && Array.from({ length: 51 }, (_, i) => SCH.at(WHODUNIT, end(c) - 45 + i)).every(media));
+  // break or a load gap it loads nothing, and the check failed when CI's moment fell in one (2 Dec). And from one
+  // file: where one ends and the next begins, the page played on into the next while the check waited for the first
+  // (the nightly sweep, at 9:49 PM Eastern on Saturday 19 Dec: "Ride of the Valkyries" at 262 of 262 s; audit T12).
+  const w = find(from, (c) => {
+    if (!(media(c) && c.seg.d > 60)) return false;
+    const span = Array.from({ length: 51 }, (_, i) => SCH.at(WHODUNIT, end(c) - 45 + i));
+    return span.every((x) => media(x) && x.start === span[0].start);
+  });
   const sc = { at: end(w.c), first: w.c, lead: 40, len: {} };
   for (let t = sc.at - 45; t < sc.at + 5; t++) { const c = SCH.at(WHODUNIT, t); if (media(c)) sc.len[url(c.seg)] = c.seg.nd || c.seg.d; }
   sc.slow = new Set(Object.keys(sc.len)); // whatever Whodunit is playing then, program or filler, loads slowly
