@@ -163,6 +163,20 @@ for x in two['files']:
     for a, b, call, what in heard2[(x['i'], x['f'])]:
         share = over(a, b, cs) / (b - a)
         check(share >= 0.85 if call == 'cut' else share <= 0.15, f"{x['dt']} {a}-{b} {call} ({what}): {share:.2f} of it cut")
+# With their intros found, Matt's own intro calls change nothing on those mornings
+for x in two['files']:
+    check(P.kcaa_cuts(x, lab2, intro2, heard2[(x['i'], x['f'])]) == P.kcaa_cuts(x, lab2, intro2), f"{x['dt']}: his intro calls moved a cut")
+# An hour whose intro isn't the 2010 mornings' (4 Jan 2013's, KCAA's imaging new that year): with none of Matt's calls
+# its clock isn't measured; with his, its top ends where he heard Imus begin, to the second, KCAA having run over his
+# first seconds (14 Dec 2026)
+e = {'i': 'e', 'f': 'e.mp3', 'dt': '2013-01-04', 'secs': 4000, 'sil': [],
+     'rec': [[100, 110, 'kc'], [1000, 1008, 'im'], [3300, 3308, 'im'], [3400, 3460, 'kc'], [3600, 3620, 'kc']]}
+labE = {'kc': 'kcaa', 'im': 'imus'}
+check(P.kcaa_cuts(e, labE, set()) is None, "no intro found and none heard: the morning isn't measured")
+cutE = P.kcaa_cuts(e, labE, set(), [[0, 386, 'cut', ''], [386, 396, 'keep', 'intro'], [3972, 3982, 'keep', 'intro']])
+check(cutE == [[0, 386.0], [3308.0, 3972.0]], f"each hour's top to where he heard Imus begin, the second's from his bumper: {cutE}")
+check(P.kcaa_cuts(e, labE, set(), [[386, 396, 'cut', 'intro'], [3972, 3982, 'cut', 'intro']]) is None, 'only an intro he kept marks one')
+
 # Heather Wade's breaks: the pods of commercials Matt heard, laid over each night's breaks by their loudness
 def noise(seed, n):  # a loudness, second by second, that nothing else repeats
     out, v = [], seed

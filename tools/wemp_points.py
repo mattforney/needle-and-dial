@@ -276,13 +276,16 @@ def kcaa_labels(clk, heard):
         lab.update(dict.fromkeys(new, 'kcaa'))
 
 
-def kcaa_cuts(x, lab, intro):
+def kcaa_cuts(x, lab, intro, heard=None):
     """A morning's cuts, [[from, to], ...] in seconds into its file (x: its clocks_imus entry), from kcaa_labels' lab and
     intro: the top of each hour, to a second before his intro (the first hour's from the file's start, the last's to its
     end); and KCAA's breaks, its spots within KCAA_JOIN of each other with nothing of Imus's between. Each from the end
     of Imus's last piece before KCAA's first spot, his outro bumper (with any tag on it), if within KCAA_BACK of the
     spot, to the start of his next piece, if within KCAA_SNAP after the last; each edge taking the pause beside it,
-    but KCAA_KEEP of it. None if an hour's intro or its top's spots can't be found: then its clock isn't measured."""
+    but KCAA_KEEP of it. Where no intro of the 2010 mornings' is found, the hour ends where Matt heard Imus begin, if he
+    did (heard: his calls on this morning, an intro kept), to the second: on 4 Jan 2013 KCAA's imaging was new and its
+    top of the hour ran over his first seconds (Matt, 14 Dec 2026). None if an hour's intro or its top's spots can't be
+    found: then its clock isn't measured."""
     items, end = sorted(x.get('rec', [])), x['secs']
     imus = [[s, t] for s, t, c in items if lab.get(c) == 'imus']
     spots = [(s, t) for s, t, c in items if lab.get(c) == 'kcaa']
@@ -302,8 +305,11 @@ def kcaa_cuts(x, lab, intro):
                 return None
             a = back(min(first))
         its = [s for s, t, c in items if c in intro and h + KCAA_INTRO[0] <= s <= h + KCAA_INTRO[1]]
+        told = [k[0] for k in heard or () if k[2] == 'keep' and k[3] == 'intro' and h + KCAA_INTRO[0] <= k[0] <= h + KCAA_INTRO[1]]
         if its:
             z = max(a, min(its) - KCAA_LEAD)
+        elif told:
+            z = max(a, min(told))
         elif h + KCAA_INTRO[1] > end:
             z = end
         else:
@@ -344,8 +350,9 @@ def kcaa_load(data_dir, heard_path):
         return None
     with gzip.open(path, 'rt', encoding='utf-8') as f:
         clk = json.load(f)
-    lab, intro = kcaa_labels(clk, heard_calls(heard_path))
-    return {(x['i'], x['f']): kcaa_cuts(x, lab, intro) for x in clk['files'] if 'rec' in x}
+    heard = heard_calls(heard_path)
+    lab, intro = kcaa_labels(clk, heard)
+    return {(x['i'], x['f']): kcaa_cuts(x, lab, intro, heard.get((x['i'], x['f']))) for x in clk['files'] if 'rec' in x}
 
 
 def kept_of(cut, secs):

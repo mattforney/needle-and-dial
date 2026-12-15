@@ -1,4 +1,4 @@
-{"_": "Matt's listening notes of 13 Dec 2026 on two of KCAA's Imus mornings: the recurring stretches research/wemp/listen.py showed him, each [from, to, his call, what he heard], in seconds into the file; and 'top', the stretches he said to cut whole, KCAA's top-of-the-hour news, traffic, weather and spots ([from, null]: to the file's end). tools/wemp_points.py's kcaa_labels() learns from his calls which of the clocks survey's recurring stretches are Imus's and which KCAA's. With his two corrections of the same evening on 14 Dec: 1:31:38 to 1:32:43 is to be cut (his note said 'don't cut', a slip); and of 1:27:30 to 1:29:37, which he'd called bumper music, only the first ten seconds are, the rest commercials.",
+{"_": "Matt's listening notes of 13 Dec 2026 on two of KCAA's Imus mornings: the recurring stretches research/wemp/listen.py showed him, each [from, to, his call, what he heard], in seconds into the file; and 'top', the stretches he said to cut whole, KCAA's top-of-the-hour news, traffic, weather and spots ([from, null]: to the file's end). tools/wemp_points.py's kcaa_labels() learns from his calls which of the clocks survey's recurring stretches are Imus's and which KCAA's. With his two corrections of the same evening on 14 Dec: 1:31:38 to 1:32:43 is to be cut (his note said 'don't cut', a slip); and of 1:27:30 to 1:29:37, which he'd called bumper music, only the first ten seconds are, the rest commercials. And on 4 January 2013 (14 Dec, late): Imus begins at about 6:26 and 1:06:12, his first seconds cut off as KCAA's breaks ran over; KCAA's imaging that year was new, so its news and weather breaks sound nothing like 2010's; the rule ends those two hours' tops where he begins (kcaa_cuts).",
 "kcaa-imus-20100217": {"kcaa-imus-20100217.mp3": {
  "heard": [
   [0, 36, "cut", ""],
@@ -56,5 +56,10 @@
   [5869, 6039, "cut", "commercials"],
   [6944, 6954, "keep", "bumper music"],
   [6954, 7215, "cut", "commercials, news, traffic"]],
- "top": [[0, 360], [3379, 3962], [6954, null]]}}
+ "top": [[0, 360], [3379, 3962], [6954, null]]}},
+ "kcaa-imus-20130104": {"20130104.mp3": {"heard": [
+  [0, 386, "cut", "KCAA's top of the hour, its 2013 imaging"],
+  [386, 396, "keep", "intro"],
+  [3972, 3982, "keep", "intro"]],
+ "top": [[0, 386]]}}
 }
