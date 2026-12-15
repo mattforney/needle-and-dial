@@ -51,9 +51,9 @@ move, the change in the pull request is what redraws the week: its log names the
 You'll hear of it as an issue labelled `site-check`, opened when next week isn't on the live page after the run, or
 by the Live site check on Saturday night.
 
-1. Start it by hand (Actions, Weekly Archive check, Run workflow), or give it time: its backstops run at 8:17 AM and
-   7:47 PM Central on Saturday and 8:17 AM on Sunday, each doing only what's still undone, though GitHub may start each
-   one hours late.
+1. Start it by hand (Actions, Weekly Archive check, Run workflow), or give it time: its backstops run at 8:17 AM,
+   2:17 PM and 7:47 PM Central on Saturday, each doing only what's still undone, though GitHub may start each one
+   hours late. One that starts more than 48 hours before the week turns does nothing.
 2. Read the failed run (Actions, Weekly Archive check):
    - **More than a quarter of the files couldn't be checked**: the Archive was down or slow, and the run won't draft
      from so little. Run the workflow by hand later.

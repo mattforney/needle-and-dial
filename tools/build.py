@@ -36,7 +36,7 @@ import subprocess
 import sys
 
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, snapshot_hash, week_date, week_index, week_start, with_policy
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -322,6 +322,10 @@ def inline_for(weeks, files=False):
 
 BUILD = build_id()
 catalog = inline_for(page, files=True)
+# Each week names its draft, the hash of its snapshot file (snap), which tools/site_check.py compares with main's: a
+# week drafted again reads as unpublished until the page carries the new draft (audit O11, 14 Dec 2026).
+DRAFTS = {p.stem: snapshot_hash(p.read_bytes()) for p in SNAPSHOTS.glob('*.json')}
+catalog = [dict(w, snap=DRAFTS[w['from']]) if w['from'] in DRAFTS else w for w in catalog]
 # --branch NAME: the page as a preview of that branch, published beside the live site (tools/pages.py)
 BRANCH = sys.argv[sys.argv.index('--branch') + 1] if '--branch' in sys.argv[1:-1] else None
 LABEL = {'note': f"A preview of the branch {BRANCH}, built {BUILD}: not the live site, and gone once the branch is.", 'limiter': False} if BRANCH else None

@@ -9,7 +9,8 @@
 //   node tools/test_playback.js [path/to/index.html]
 //   ND_LOG=1 prints each page's debug log; ND_QS=audio=direct adds to the page's query string;
 //   ND_ONLY=<part of a check's name> runs just the checks that match; ND_PAR=n runs n at a time (6);
-//   ND_DAYS=n runs them n days on, against the week the page schedules then.
+//   ND_DAYS=n runs them n days on, against the week the page schedules then; ND_DAYS=turn, 25 minutes before the
+//   next week's turn (the nightly sweep through the week, .github/workflows/playback-sweep.yml, audit T12).
 //
 // The checks keep real time, so a crowded machine can make a page miss a mark by a second. A check that fails runs
 // once more, alone, after the rest (audit T8, 3 Dec): it passes only if that run passes on its own, and then says
@@ -54,8 +55,10 @@ const KNOWN_STEPS = {
 };
 if (!['chromium', 'firefox', 'webkit'].includes(ENGINE)) throw new Error(`ND_BROWSER=${ENGINE}: chromium, firefox or webkit`);
 const HTML = fs.readFileSync(htmlPath, 'utf8');
-// ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say).
-const SHIFT = (+process.env.ND_DAYS || 0) * 86400, tnow = () => Date.now() / 1000 + SHIFT;
+// ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say); ND_DAYS=turn
+// runs them 25 minutes before the next week's turn (set below, once the weeks are known).
+let SHIFT = (+process.env.ND_DAYS || 0) * 86400;
+const tnow = () => Date.now() / 1000 + SHIFT;
 const code = HTML.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 // The page's weeks (audit A3): a built page carries each week's Monday and the name of its file beside the page
 // (dist/weeks/), which it fetches as it starts; a check's own page (inlined) carries them written in. The checks
@@ -81,6 +84,14 @@ const withCrates = (snaps) => snaps.map((s) => {
 // The weeks: Monday 00:00 Eastern from 7 Dec 2026, some 167 or 169 hours long (audit C4); a page built before then
 // counted 168-hour weeks from EPOCH.
 const weekAt = api.weekAt || ((t) => Math.floor((t - api.EPOCH) / api.WEEK)), weekStart = api.weekStart || ((k) => api.EPOCH + k * api.WEEK);
+// ND_DAYS=turn: 25 minutes before the next week begins, or the one after if that's under 10 minutes off. The checks
+// that meet the break opening a week, or a station's week ending, met them only in the hour before a turn (audit T12).
+if (process.env.ND_DAYS === 'turn') {
+  const now = Date.now() / 1000;
+  let k = weekAt(now) + 1;
+  if (weekStart(k) - 25 * 60 < now + 600) k++;
+  SHIFT = weekStart(k) - 25 * 60 - now;
+}
 const SCH = snapshotted ? api.schedulerFor(api.loadSnapshots(withCrates(INLINE))) : api.makeScheduler(api.parseCatalog(INLINE));
 const S = api.STATIONS.find((s) => s.key === 'gramophone');
 const CALL = Object.fromEntries(api.STATIONS.map((x) => [x.key, x.call])); // tests name stations by key, so call letters can change
@@ -786,6 +797,65 @@ async function weeksLater(browser) {
   return { name, ok: !problems.length, problems, log: logs.join('\n') };
 }
 
+// The Radio Log and a week not drafted yet (audit A13, 14 Dec 2026). On a page that carries only this week, the log
+// lists this week's days, and a day of next week says when its programs come instead of listing them from this week's
+// catalog, as it did; the page whose next week is drafted lists that day. In Central time, Sunday's listings stop at
+// the week's turn, at 11 PM, and the day says the rest comes with next week's.
+async function radioLogUndrafted(browser) {
+  const name = "the Radio Log: a week not drafted yet isn't listed, and its days say when it will be";
+  const problems = [], logs = [];
+  if (!FILES.length || !api.weekOf) return { name: name + ' (this page has its weeks written in)', ok: true, problems, log: '' };
+  const only = HTML.replace(/(<script id="catalog" type="application\/json">)[^<]*(<\/script>)/, (m, a, b) => a + JSON.stringify(OWN.slice(0, 1)) + b);
+  const mon = weekStart(api.weekOf(OWN[0].from)), turn = weekStart(api.weekOf(OWN[0].from) + 1), tuesday = mon + 36 * 3600; // Tuesday noon, Eastern
+  const open = async (html, timezoneId) => {
+    const ctx = await browser.newContext({ timezoneId }), t = { ctx, errors: [] };
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
+    await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
+    await serveWeeks(ctx);
+    await ctx.route('http://nd.test/version.json*', (r) => r.fulfill({ status: 404, body: 'not found' }));
+    t.page = await ctx.newPage();
+    t.page.on('pageerror', pageError(t.errors));
+    await t.page.goto('http://nd.test/?debug=1&at=' + encodeURIComponent(new Date(tuesday * 1000).toISOString()));
+    t.ok = await started(t.page, 15000);
+    return t;
+  };
+  const day = (t, k) => t.page.evaluate((k) => {
+    document.querySelector(`#rlDays button[data-day="${k}"]`).click();
+    const body = document.querySelector('#rlBody'); // every hour's listings, the folded ones hidden
+    return { at: [...body.querySelectorAll('li')].map((li) => +li.dataset.at), text: body.textContent };
+  }, k);
+  const close = async (t, label) => { logs.push(`--- ${label}\n` + (await t.page.evaluate(() => (window.SKY ? window.SKY.log() : '')))); for (const e of t.errors) problems.push(`${label}: page error: ${e}`); await t.ctx.close(); };
+  const SOON = 'Next week’s programs are posted on Saturday.';
+  let t = await open(only, 'America/New_York');
+  if (!t.ok) problems.push('this week only, Eastern: the radio never started');
+  else {
+    const today = await day(t, 0), sunday = await day(t, 5), monday = await day(t, 6);
+    if (!today.at.length) problems.push('this week only: Tuesday lists nothing');
+    if (!sunday.at.length || sunday.text.includes(SOON)) problems.push(`this week only: Sunday lists ${sunday.at.length} programs${sunday.text.includes(SOON) ? ' and says next week\'s come on Saturday' : ''}`);
+    if (monday.at.length || !monday.text.includes(SOON)) problems.push(`this week only: next Monday lists ${monday.at.length} programs, and says ${JSON.stringify(monday.text.slice(0, 80))}`);
+  }
+  await close(t, 'this week only, Eastern');
+  t = await open(only, 'America/Chicago');
+  if (!t.ok) problems.push('this week only, Central: the radio never started');
+  else {
+    const sunday = await day(t, 5);
+    if (!sunday.at.length) problems.push('this week only, Central: Sunday lists nothing');
+    if (sunday.at.some((at) => at >= turn)) problems.push(`this week only, Central: Sunday lists ${sunday.at.filter((at) => at >= turn).length} programs from the week's turn on, next week's`);
+    if (!sunday.text.includes(SOON)) problems.push('this week only, Central: Sunday doesn\'t say the rest of it comes with next week\'s');
+  }
+  await close(t, 'this week only, Central');
+  if (OWN.length > 1 && api.weekOf(OWN[1].from) === api.weekOf(OWN[0].from) + 1) {
+    t = await open(HTML, 'America/New_York');
+    if (!t.ok) problems.push('next week drafted: the radio never started');
+    else {
+      const monday = await day(t, 6);
+      if (!monday.at.length || monday.text.includes(SOON)) problems.push(`next week drafted: next Monday lists ${monday.at.length} programs${monday.text.includes(SOON) ? ' and says they come on Saturday' : ''}`);
+    }
+    await close(t, 'next week drafted');
+  }
+  return { name, ok: !problems.length, problems, log: logs.join('\n') };
+}
+
 // Each station's records in a file of their own (audit P5, 8 Dec 2026): the Gramophone's held back seven seconds, the
 // radio starts without it after PART_WAIT, every other station on the dial, the needle on its frequency saying it's
 // tuning in; then it comes in and goes on the dial in its place.
@@ -1008,8 +1078,14 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebK
 async function lockWhileLoading(browser, ua) {
   const name = 'paused while loading at lock time, restarted' + (ua ? ' · iPhone' : '');
   // A moment when Whodunit plays from a file through the whole stretch this check can tune it in: in a station
-  // break or a load gap it loads nothing, and the check failed when CI's moment fell in one (2 Dec).
-  const w = find(from, (c) => media(c) && c.seg.d > 60 && Array.from({ length: 51 }, (_, i) => SCH.at(WHODUNIT, end(c) - 45 + i)).every(media));
+  // break or a load gap it loads nothing, and the check failed when CI's moment fell in one (2 Dec). And from one
+  // file: where one ends and the next begins, the page played on into the next while the check waited for the first
+  // (the nightly sweep, at 9:49 PM Eastern on Saturday 19 Dec: "Ride of the Valkyries" at 262 of 262 s; audit T12).
+  const w = find(from, (c) => {
+    if (!(media(c) && c.seg.d > 60)) return false;
+    const span = Array.from({ length: 51 }, (_, i) => SCH.at(WHODUNIT, end(c) - 45 + i));
+    return span.every((x) => media(x) && x.start === span[0].start);
+  });
   const sc = { at: end(w.c), first: w.c, lead: 40, len: {} };
   for (let t = sc.at - 45; t < sc.at + 5; t++) { const c = SCH.at(WHODUNIT, t); if (media(c)) sc.len[url(c.seg)] = c.seg.nd || c.seg.d; }
   sc.slow = new Set(Object.keys(sc.len)); // whatever Whodunit is playing then, program or filler, loads slowly
@@ -1313,7 +1389,9 @@ async function promoGiveWay(browser) {
 async function gapPlay(browser) {
   const name = 'load gap: start points, late loads, the gap';
   if (!SCH_GAP) return { name, ok: true, problems: [], log: '' };
-  const nx = (c) => SCH_GAP.at(S, c.start + c.seg.d + 0.01), rec = (c) => c.seg.k === 'music' && c.seg.lead === 2;
+  // Four of the week's 78s, each cut to GAP_SOUND: a Christmas record isn't (it isn't among them), and its file, served
+  // at a cut one's length, ran out before its slot, so the page played the interval signal (24 and 25 Dec; audit T12).
+  const nx = (c) => SCH_GAP.at(S, c.start + c.seg.d + 0.01), rec = (c) => c.seg.k === 'music' && c.seg.lead === 2 && Math.abs(c.seg.d - (GAP_SOUND + 2)) < 0.05;
   let c = SCH_GAP.at(S, tnow() + 90), n1 = nx(c), n2 = nx(n1), n3 = nx(n2);
   for (let k = 0; k < 2000 && !(rec(c) && rec(n1) && rec(n2) && rec(n3)); k++) { c = n1; n1 = n2; n2 = n3; n3 = nx(n3); }
   const sc = { at: n1.start, first: c, lead: GAP_SOUND / 2 + 2, html: HTML_GAP, slow: new Set([url(n2.seg)]), // the page opens mid-record
@@ -1959,6 +2037,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     : ENGINE === 'firefox' ? pw.firefox.launch({ firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0, 'media.volume_scale': '0.0' } })
       : pw.webkit.launch());
   console.log(`${ENGINE} ${browser.version()}`);
+  if (SHIFT) console.log(`the checks' clock: ${new Date(tnow() * 1000).toISOString()} (ND_DAYS=${process.env.ND_DAYS}, ${(SHIFT / 86400).toFixed(4)} days on)`);
   const OPTS = [
     { label: 'unlocked', lock: false, strict: false, timers: 'slow' },
     { label: 'locked, strict browser', lock: true, strict: true, timers: 'slow' },
@@ -1984,6 +2063,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ["the page's weeks fail twice: it says it's waiting, asks again 2 and 10 s on, then starts", () => weeksRetry(browser)],
     ['a page whose weeks are gone, with a newer build out: it loads that once, not over and over', () => weeksStale(browser)],
     ['a later week: asked for when the Radio Log or the clock needs it, not as the page starts', () => weeksLater(browser)],
+    ["the Radio Log: a week not drafted yet isn't listed, and its days say when it will be", () => radioLogUndrafted(browser)],
     ["a station's file late: the radio starts with the others, and it comes on the dial when its file is in", () => partsLate(browser)],
     ['a story in parts: the dial and the Radio Log name the story, the card the story and its part', () => storyInParts(browser)],
     ["a record in parts: the card and the dial's row give the side", () => recordSides(browser)],

@@ -3,7 +3,10 @@
 Each station's week is built from that week's catalog snapshot (see [weekly.md](weekly.md)), the same for every
 listener. `tools/test_engine.js` checks every rule below for every week the page carries. Because the week is fixed,
 the page's Radio Log can list every program on every station for the seven days ahead, by day and hour, with a
-station's full playlist on request.
+station's full playlist on request: as far as those days are drafted. A day of next week before Saturday drafts it says
+"Next week's programs are posted on Saturday" instead of listing it from this week's catalog, whose crate stations'
+episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's listings stop at the week's turn
+(audit A13, 14 Dec 2026).
 
 ## The week
 

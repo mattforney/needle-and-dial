@@ -44,12 +44,13 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
 // says it does. The page lists just each week's Monday and its file, this week's first and whole, in its head, where
 // a script asks for the files as the head is read (audit T4: no preload, which WebKit fetched twice). Since audit P5
 // (8 Dec 2026) each station's records are a file of their own beside it too (dist/parts/), named the same way, which
-// the week's file names and the page lists after the week's (parts): a week holds just what the stations share.
+// the week's file names and the page lists after the week's (parts): a week holds just what the stations share. And
+// (14 Dec 2026) the draft each week came from, by its snapshot file's hash (snap), for the live-site check (audit O11).
 {
   const list = JSON.parse(html.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]);
   const head = html.split('</head>')[0], early = head.indexOf('window.EARLY_WEEKS');
   const named = (src, dir) => new RegExp(`^${dir}/[0-9a-f]{16}\\.json$`).test(src || '');
-  if (!Array.isArray(list) || !list.length || list.some((s) => !s || typeof s.from !== 'string' || !named(s.src, 'weeks') || !Array.isArray(s.parts) || !s.parts.every((p) => named(p, 'parts')) || Object.keys(s).length !== 3)) bad(`the page's weeks should be each one's Monday and its file: ${JSON.stringify(list).slice(0, 160)}`);
+  if (!Array.isArray(list) || !list.length || list.some((s) => !s || typeof s.from !== 'string' || !named(s.src, 'weeks') || !Array.isArray(s.parts) || !s.parts.every((p) => named(p, 'parts')) || (s.snap !== undefined && !/^[0-9a-f]{16}$/.test(s.snap)) || Object.keys(s).length !== (s.snap === undefined ? 3 : 4))) bad(`the page's weeks should be each one's Monday, its file and its draft: ${JSON.stringify(list).slice(0, 160)}`);
   else {
     list.forEach((s, i) => {
       const f = __dirname + '/../dist/' + s.src;
