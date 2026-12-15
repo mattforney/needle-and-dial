@@ -66,10 +66,11 @@ r = check(dir, onAir);
 expect('a new snapshot for a pinned week sets its pin aside', r.note.length === 1 && r.note[0].includes(`the week of ${next}`) && r.ok.length === 1, r);
 
 // What a snapshot keeps of the week before it (its tail, audit P7) lets the snapshots before it leave the tree: with
-// only the last two, their weeks are as pinned. And a tail that isn't what the week before leaves fails, with the way
-// to work it out again.
-{
-  const d2 = fs.mkdtempSync(path.join(os.tmpdir(), 'pins-tails-')), keep = names.slice(-2), first = keep[0].slice(0, 10), w = keep[1].slice(0, 10);
+// only the last two that are pinned (a branch preview's later draft has no pin), their weeks are as pinned. And a tail
+// that isn't what the week before leaves fails, with the way to work it out again.
+const pinnedTwo = names.filter((n) => fs.existsSync(path.join(SNAPSHOTS, 'pins', n))).slice(-2);
+if (pinnedTwo.length === 2) {
+  const d2 = fs.mkdtempSync(path.join(os.tmpdir(), 'pins-tails-')), keep = pinnedTwo, first = keep[0].slice(0, 10), w = keep[1].slice(0, 10);
   fs.mkdirSync(path.join(d2, 'pins'));
   for (const n of keep) {
     fs.copyFileSync(path.join(SNAPSHOTS, n), path.join(d2, n));
