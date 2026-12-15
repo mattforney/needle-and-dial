@@ -158,6 +158,14 @@ def easter(title):
 
 # A side the Library credits to the wrong performer: the Mad Scene's first part, to Clement Barone, the flute obbligato.
 CREDIT = {'loc-jukebox-20110-il-dolce-suono': 'Amelita Galli-Curci'}
+# Sides gone from the Archive, by the weekly check, with no other copy there to play instead (Matt's call of 15 Dec
+# 2026: replace a gone recording if the Archive has another copy, drop it if not). The check holds a gone file out of
+# every week it drafts; this leaves it out of the library.
+GONE = {
+    # Ave Maria (Gounod), Florence Hayward, Victor 4251 (B-2179, 30 Jan 1905): gone on 12 Dec 2026; the library survey's
+    # copies part (15 Dec) found no other copy of it on the Archive, the Great 78 Project's included
+    'loc-jukebox-247316-ave-maria',
+}
 
 
 # A record in parts plays whole: its parts back to back, and none without the others (Matt's principle of 3 Dec 2026,
@@ -248,7 +256,7 @@ def main():
     meas = {(m['id'], m['f']): m for m in (json.load(open(mp))['files'] if os.path.exists(mp) else []) if m.get('pool') == 'juke'}
     dead = {k for k, m in meas.items() if m.get('error')}
     why = {'caricature': 0, 'heard': 0, 'title': 0, 'troupe': 0, 'no file': 0, 'no sound': 0, 'length': 0, 'cut off': 0, 'year': 0, 'another take': 0,
-           'Easter': 0, 'part alone': 0}
+           'Easter': 0, 'part alone': 0, 'gone': 0}
     best = {}
     for x in items:
         d = rows.get(x['identifier']) or {}
@@ -261,6 +269,8 @@ def main():
             why['title'] += 1; continue
         if TROUPE.search(performers(d)) and not ok:
             why['troupe'] += 1; continue
+        if x['identifier'] in GONE:
+            why['gone'] += 1; continue
         if not d.get('f') or not d.get('secs') or d.get('dark') or 'error' in d:
             why['no file'] += 1; continue
         if (x['identifier'], d['f']) in dead:
@@ -308,7 +318,8 @@ def main():
                             'files that are missing, silent, cut off at the Archive, too short or long, of a year outside 1900 to 1925, or a '
                             'second take of a side that plays; Easter, kept for Easter programming, if there is some, as the Gramophone\'s Easter '
                             "records are (Matt's call, 9 Dec 2026); part alone, one part of a record in parts whose other parts the library "
-                            "doesn't have (Matt's call, 9 Dec 2026: none of a record plays without the rest)."),
+                            "doesn't have (Matt's call, 9 Dec 2026: none of a record plays without the rest); gone, gone from the Archive with "
+                            "no other copy there (Matt's call, 15 Dec 2026)."),
                    'sides': len(items), 'plays': len(lib['e']), 'left out': dict(why)}, f, ensure_ascii=False, indent=1)
         f.write('\n')
     by = {}

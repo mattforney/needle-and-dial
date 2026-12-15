@@ -30,8 +30,10 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   first week some played two and three times while others waited. The order ranks the programs by a hash of the
   station, the kind and the program, so one held out of a week leaves the others where they were. It starts on 16
   December (`HOL_ONE_ORDER`): the 14th and 15th keep the draws they aired with, and what they played comes last in
-  the order, the least recently played first. On Christmas Eve and Christmas Day a station plays as many as fit in
-  its hours; one the day had no room for waits for the next time round.
+  the order, the least recently played first, as `catalog/holiday.json` records it (`aired`, which a rebuild keeps),
+  so a later week whose programs differ (one held out) still knows what aired. On Christmas Eve and Christmas Day a
+  station plays as many as fit in its hours; one the day had no room for waits for the next time round. Story Hour has
+  about 85 Christmas slots in the season and 242 stories, so about a third of them air this year.
 - On the nights the clocks change, a program running through 2 AM plays all of it, once: the schedule runs on real
   time from the week's start, so the hour the clock skips cuts nothing off and the hour it repeats plays nothing
   again (`tools/test_engine.js` checks both weeks).

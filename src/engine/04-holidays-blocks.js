@@ -25,7 +25,7 @@ function holDay(S, P, ymd) {
 // stopped, and when all have played the order starts again, the same. The order is the programs ranked by a hash of
 // the station, the kind and the program, so a program held out of a week leaves the rest where they were; those the
 // days before HOL_ONE_ORDER played, by their own draws (kept, as they aired), come last, the least recently played
-// first.
+// first: as catalog/holiday.json records them (aired, P.holAired), or else as the week's programs draw them.
 const HOL_ONE_ORDER = '2026-12-16';
 const holKey = (x) => (x.f ? x.id + '/' + x.f : x.items && x.items.length ? x.items[0].id + '/' + x.items[0].f : String((x.meta && (x.meta.id || x.meta.w)) || ''));
 // How many of a day's list play: its row's number (four records for each program on a music station), no more than a
@@ -55,8 +55,9 @@ function holLists(S, P, pool, upto) {
       continue;
     }
     if (!k.order) {
-      const all = pool.filter((x) => x.hk === day.k && !x.ser), last = new Map(), rank = new Map();
-      k.played.forEach((x, i) => last.set(x, i));
+      const all = pool.filter((x) => x.hk === day.k && !x.ser), last = new Map(), rank = new Map(), rec = P.holAired && P.holAired[S.key];
+      const byKey = rec ? new Map(all.map((x) => [holKey(x), x])) : null;
+      (rec ? rec.map((key) => byKey.get(key)).filter(Boolean) : k.played).forEach((x, i) => last.set(x, i));
       for (const x of all) rank.set(x, hash(S.key + ':' + day.k + ':' + holKey(x)));
       const byRank = (a, b) => rank.get(a) - rank.get(b) || (holKey(a) < holKey(b) ? -1 : holKey(a) > holKey(b) ? 1 : 0);
       k.order = all.filter((x) => !last.has(x)).sort(byRank).concat(all.filter((x) => last.has(x)).sort((a, b) => last.get(a) - last.get(b)));

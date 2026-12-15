@@ -13,7 +13,9 @@ are looked up there.
               when its title says so ("Auld Lang Syne", "Countdown")
   the rest    as picked: episodes, LibriVox readings and the Jukebox's Christmas sides; KAPO's Apollo 8 tape is in its
               own catalog already
-catalog/holiday.json: from, to (the window); per station, lines in the station's own catalog form.
+catalog/holiday.json: from, to (the window); aired, what each station's holiday days before the season's one order
+(16 Dec 2026) played, in the order they aired, which the page's order puts last (src/engine.js holLists), kept from the
+file as it stands; per station, lines in the station's own catalog form.
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
 
@@ -172,6 +174,9 @@ def main():
     added = json.load(open(ap, encoding='utf-8')) if os.path.exists(ap) else None
     H = {'from': '2026-12-14', 'to': '2027-01-01',
          'note': "What the stations play from 14 Dec to New Year's Day (research/christmas). Episodes: file|seconds|title|date|kind, kind xm (Christmas) or ny (New Year's)."}
+    cp = os.path.join(ROOT, 'catalog', 'holiday.json')
+    aired = json.load(open(cp, encoding='utf-8')).get('aired') if os.path.exists(cp) else None
+    if aired: H['aired'] = aired  # what aired is a record, not built: kept as it stands
     programs(H, picks, added)
     H['gramophone'] = {'e': records(picks['gramophone'])}
     H['tapers'] = {'s': concerts(picks['tapers'])}
