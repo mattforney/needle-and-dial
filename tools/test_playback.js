@@ -126,11 +126,21 @@ function find(from, pred) {
   throw new Error('pattern not found');
 }
 const media = (x) => !!x.seg.f;
+const end = (x) => x.start + x.seg.d;
 const from = tnow() + 300;
 const a = find(from, (c, n1) => media(c) && !c.seg.cut && c.seg.d > 60 && media(n1) && n1.seg.d > 60);
 const b = find(from, (c, n1, n2) => media(c) && n1.seg.k === 'id' && media(n2) && n2.seg.d > 40);
+// The same at the turn of the week, whichever day the checks run: the week's last record, the next week's legal ID at
+// midnight Monday, then its first record. The page readied a coming break only from the week on the air, so the one
+// that opens a week played straight from its file, unreadied (14 Dec 2026). The first turn on that shape, of the next four.
+const tw = (() => {
+  for (let w = weekAt(tnow()) + 1; w <= weekAt(tnow()) + 4; w++) {
+    const t = weekStart(w), c = SCH.at(S, t - 0.01), n1 = next(c), n2 = next(n1);
+    if (media(c) && Math.abs(end(c) - t) < 0.01 && n1.seg.k === 'id' && media(n2) && n2.seg.d > 40) return { c, n1, n2 };
+  }
+  return null;
+})();
 const f = find(from, (c, n1) => media(c) && !c.seg.cut && c.seg.d > 40 && media(n1) && n1.seg.d > 150);
-const end = (x) => x.start + x.seg.d;
 const isClip = (p) => p.src.startsWith('blob:');
 const playingUrl = (u, minT = 1) => (ps) => ps.some((p) => p.src === u && p.t > minT) || 'expected ' + decodeURIComponent(u.split('/').pop()).slice(0, 40) + ' to be playing';
 const playingLoop = (ps) => ps.some((p) => isClip(p) && p.loop && p.carrier) || 'expected the carrier on a looping clip';
@@ -140,6 +150,9 @@ const SCEN = [
   { name: 'record to record', at: end(a.c), first: a.c, checks: [[a.n1.start + 5, playingUrl(url(a.n1.seg))]] },
   { name: 'record, station ID, record', at: end(b.c), first: b.c, log: ANN ? new RegExp(`→ ${S.call} id at 0 of ${b.n1.seg.d} s: (jingle-\\d|legal-\\d( and the chime)?)\\n`) : null,
     checks: [[b.n1.start + 4, (ps) => ps.some((p) => p.carrier && isClip(p) && !p.loop) || 'expected the ID clip on the carrier'], [b.n2.start + 5, playingUrl(url(b.n2.seg))]] },
+  tw ? { name: 'record, station ID, record at the turn of the week', at: end(tw.c), first: tw.c, log: ANN ? new RegExp(`→ ${S.call} id at 0 of ${tw.n1.seg.d} s: (jingle-\\d|legal-\\d( and the chime)?)\\n`) : null,
+    checks: [[tw.n1.start + 4, (ps) => ps.some((p) => p.carrier && isClip(p) && !p.loop) || 'expected the ID clip on the carrier'], [tw.n2.start + 5, playingUrl(url(tw.n2.seg))]] }
+    : { name: 'record, station ID, record at the turn of the week', at: end(b.c), first: b.c, checks: [[b.c.start + 1, () => `no turn of the week in the next four with a record, ${S.call}'s legal ID and a record`]] },
   { name: 'record shorter than its slot', at: end(a.c), first: a.c, len: { [url(a.c.seg)]: a.c.seg.d - 6 },
     checks: [[end(a.c) - 3, playingLoop], [a.n1.start + 5, playingUrl(url(a.n1.seg))]] },
   // after two retries, eight seconds apart, the station's own filler takes the rest of the slot
@@ -152,7 +165,7 @@ const SCEN = [
 // ---- fake archive.org: a quiet tone of the right length for each file
 const WAVS = new Map();
 function wavFor(sc, u) {
-  const sec = (sc.len && sc.len[u]) || [a.c, a.n1, b.c, b.n2, f.c, f.n1].filter((x) => url(x.seg) === u).map((x) => x.seg.nd || x.seg.d)[0] || 240;
+  const sec = (sc.len && sc.len[u]) || [a.c, a.n1, b.c, b.n2, f.c, f.n1, ...(tw ? [tw.c, tw.n2] : [])].filter((x) => url(x.seg) === u).map((x) => x.seg.nd || x.seg.d)[0] || 240;
   if (WAVS.has(u + '|' + sec)) return WAVS.get(u + '|' + sec);
   const sr = 8000, n = Math.round(sec * sr), buf = Buffer.alloc(44 + n);
   buf.write('RIFF', 0); buf.writeUInt32LE(36 + n, 4); buf.write('WAVEfmt ', 8); buf.writeUInt32LE(16, 16);
@@ -1375,6 +1388,8 @@ async function partsPlay(browser) {
 // sweeper about every quarter hour on the music stations): this week with a 12 s break. A record, then the
 // sweeper next in turn, readied while the record played and played as one clip, with the chime after the
 // voice when there's room for it, then the next record. And a recording that won't load: the chime instead.
+// A break the week gave a promo (from the week of 14 Dec, the season's lines) is the promo checks' to look at, so
+// these take the first break after it that has none: on one, they looked for a sweeper and found the promo.
 const INLINE_BRK = snapshotted ? thisWeek({ gap: 2, brk: 12 }) : null;
 const HTML_BRK = snapshotted ? inlined(INLINE_BRK) : HTML;
 const SCH_BRK = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_BRK)) : null;
@@ -1385,7 +1400,7 @@ async function annPlay(browser, fail, qs, kind = 'imaging', attempt = 1) {
   if (!SCH_BRK || !ANN || !api.annPick || (kind === 'id' && !api.annChoose)) return { name, ok: !snapshotted, problems: snapshotted ? ['the page carries no announcements'] : [], log: '' };
   const nx = (c) => SCH_BRK.at(S, c.start + c.seg.d + 0.01);
   let c = SCH_BRK.at(S, tnow() + 120), n1 = nx(c), n2 = nx(n1);
-  for (let k = 0; k < 5000 && !(media(c) && c.seg.d > 60 && n1.seg.k === kind && media(n2)); k++) { c = n1; n1 = n2; n2 = nx(n2); }
+  for (let k = 0; k < 5000 && !(media(c) && c.seg.d > 60 && n1.seg.k === kind && !n1.seg.pr && media(n2)); k++) { c = n1; n1 = n2; n2 = nx(n2); }
   if (n1.seg.k !== kind) return { name, ok: false, problems: [`no ${kind} on ${S.call} within reach`], log: '' };
   const pick = kind === 'id' ? api.annChoose(ANN[S.key], n1.seg, n1.seg.d) : api.annPick(ANN[S.key].sweeper, n1.seg, n1.seg.d), chime = api.annChime(pick, n1.seg.d), sound = (x) => x.seg.d - (x.seg.lead || 0);
   const sc = { at: end(c), first: c, lead: 30, html: HTML_BRK, qs, annFail: !!fail, unmute: qs === 'audio=direct', len: { [url(c.seg)]: sound(c), [url(n2.seg)]: sound(n2) } };
