@@ -225,6 +225,14 @@ def heard_calls(path):
     return {(i, fn): v['heard'] for i, fs in d.items() if i != '_' for fn, v in fs.items()}
 
 
+def heard_through(path):
+    """The recordings Matt heard through, not only the stretches research/wemp/listen.py showed him ("through": true in
+    research/wemp/*_heard.json): {(item, file)}. On them, what he called to cut is cut (kcaa_cuts)."""
+    with open(path, encoding='utf-8') as f:
+        d = json.load(f)
+    return {(i, fn) for i, fs in d.items() if i != '_' for fn, v in fs.items() if v.get('through')}
+
+
 def kcaa_labels(clk, heard):
     """Which of the clocks survey's recurring stretches (research/wemp/clocks.py's clusters, in clk: its clocks_imus) are
     Imus's and which KCAA's: {cluster: 'imus' | 'kcaa'}, and the clusters of Imus's intro. A cluster is as Matt called the
@@ -276,7 +284,7 @@ def kcaa_labels(clk, heard):
         lab.update(dict.fromkeys(new, 'kcaa'))
 
 
-def kcaa_cuts(x, lab, intro, heard=None):
+def kcaa_cuts(x, lab, intro, heard=None, through=False):
     """A morning's cuts, [[from, to], ...] in seconds into its file (x: its clocks_imus entry), from kcaa_labels' lab and
     intro: the top of each hour, to a second before his intro (the first hour's from the file's start, the last's to its
     end); and KCAA's breaks, its spots within KCAA_JOIN of each other with nothing of Imus's between. Each from the end
@@ -284,8 +292,10 @@ def kcaa_cuts(x, lab, intro, heard=None):
     spot, to the start of his next piece, if within KCAA_SNAP after the last; each edge taking the pause beside it,
     but KCAA_KEEP of it. Where no intro of the 2010 mornings' is found, the hour ends where Matt heard Imus begin, if he
     did (heard: his calls on this morning, an intro kept), to the second: on 4 Jan 2013 KCAA's imaging was new and its
-    top of the hour ran over his first seconds (Matt, 14 Dec 2026). None if an hour's intro or its top's spots can't be
-    found: then its clock isn't measured."""
+    top of the hour ran over his first seconds (Matt, 14 Dec 2026). On a morning he heard through (through), what he
+    called to cut is cut too, joined to what it touches: on 4 Jan 2013, KCAA's sweepers beside its breaks and the spots
+    it ran past them (15 Dec 2026). None if an hour's intro or its top's spots can't be found: then its clock isn't
+    measured."""
     items, end = sorted(x.get('rec', [])), x['secs']
     imus = [[s, t] for s, t, c in items if lab.get(c) == 'imus']
     spots = [(s, t) for s, t, c in items if lab.get(c) == 'kcaa']
@@ -323,8 +333,9 @@ def kcaa_cuts(x, lab, intro, heard=None):
             runs[-1][1] = max(runs[-1][1], t)
         else:
             runs.append([s, t])
+    said = [[k[0], min(k[1], end)] for k in heard or () if k[2] == 'cut'] if through else []  # what Matt called to cut
     out = []
-    for w in sorted(tops + [[back(a), on(z)] for a, z in runs]):
+    for w in sorted(tops + [[back(a), on(z)] for a, z in runs] + said):
         if out and w[0] - out[-1][1] < KCAA_FRAG:
             out[-1][1] = max(out[-1][1], w[1])
         else:
@@ -350,9 +361,9 @@ def kcaa_load(data_dir, heard_path):
         return None
     with gzip.open(path, 'rt', encoding='utf-8') as f:
         clk = json.load(f)
-    heard = heard_calls(heard_path)
+    heard, through = heard_calls(heard_path), heard_through(heard_path)
     lab, intro = kcaa_labels(clk, heard)
-    return {(x['i'], x['f']): kcaa_cuts(x, lab, intro, heard.get((x['i'], x['f']))) for x in clk['files'] if 'rec' in x}
+    return {(x['i'], x['f']): kcaa_cuts(x, lab, intro, heard.get((x['i'], x['f'])), (x['i'], x['f']) in through) for x in clk['files'] if 'rec' in x}
 
 
 def kept_of(cut, secs):

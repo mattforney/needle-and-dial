@@ -50,7 +50,7 @@ Clock: top 0:00 for 6:00, float 12:00 for 6:20, hard 29:50 for 4:10, float 42:00
 | Tue 29 Dec 2026 | Tue 28 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.15 | 1 | from 8 AM (its own points: 8 stretches) |
 | Wed 30 Dec 2026 | Wed 29 Dec 2010 (KCAA's breaks cut: 56 min) | same weekday, 2010, 1 day earlier | 1.15 | 1 | from 8 AM (its own points: 8 stretches) |
 | Thu 31 Dec 2026 | Thu 30 Dec 2010 (KCAA's breaks cut: 52 min) | same weekday, 2010, 1 day earlier | 1.22 | 1 | from 8 AM (its own points: 7 stretches) |
-| Fri 01 Jan 2027 | Fri 04 Jan 2013 (KCAA's breaks cut: 48 min) | same weekday, 2013, 3 days later | 1.27 | 1 | from 8 AM (its own points: 9 stretches) |
+| Fri 01 Jan 2027 | Fri 04 Jan 2013 (KCAA's breaks cut: 55 min) | same weekday, 2013, 3 days later | 1.16 | 1 | from 8 AM (its own points: 8 stretches) |
 
 Set aside: Fri 01 Jan 2010, KCAA's own programming that New Year's Day, none of it Imus (Matt heard it, 13 Dec 2026).
 
@@ -70,7 +70,7 @@ KCAA's cuts in each morning's recording, from and to, hours, minutes and seconds
 - Tue 28 Dec 2010: 0:00:00–0:06:00, 0:17:49–0:23:33, 0:29:11–0:34:14, 0:46:46–0:52:03, 0:56:14–1:06:04, 1:15:16–1:20:30, 1:27:20–1:32:28, 1:47:26–1:52:39, 1:56:14–2:04:43
 - Wed 29 Dec 2010: 0:00:00–0:05:59, 0:19:22–0:24:33, 0:31:22–0:36:32, 0:45:59–0:51:31, 0:56:16–1:06:03, 1:17:18–1:22:35, 1:29:03–1:34:08, 1:47:12–1:52:28, 1:56:13–2:04:42
 - Thu 30 Dec 2010: 0:00:00–0:05:45, 0:20:35–0:23:39, 0:34:41–0:38:59, 0:51:13–1:06:33, 1:17:10–1:22:32, 1:23:54–1:26:23, 1:29:04–1:37:41, 1:57:48–2:04:42
-- Fri 04 Jan 2013: 0:00:00–0:06:26, 0:15:59–0:20:43, 0:25:31–0:29:59, 0:50:32–0:55:23, 0:56:10–1:06:12, 1:21:06–1:24:42, 1:26:12–1:26:17, 1:29:15–1:34:12, 1:39:49–1:44:47, 2:00:22–2:04:43
+- Fri 04 Jan 2013: 0:00:00–0:06:26, 0:15:59–0:21:16, 0:25:31–0:29:59, 0:50:32–0:55:30, 0:56:10–1:06:12, 1:21:06–1:26:17, 1:29:15–1:34:12, 1:39:49–1:44:59, 1:56:15–2:04:43
 
 ## The Rush Limbaugh Show, 3 PM to 6 PM Eastern
 

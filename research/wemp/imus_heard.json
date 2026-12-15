@@ -1,4 +1,4 @@
-{"_": "Matt's listening notes of 13 Dec 2026 on two of KCAA's Imus mornings: the recurring stretches research/wemp/listen.py showed him, each [from, to, his call, what he heard], in seconds into the file; and 'top', the stretches he said to cut whole, KCAA's top-of-the-hour news, traffic, weather and spots ([from, null]: to the file's end). tools/wemp_points.py's kcaa_labels() learns from his calls which of the clocks survey's recurring stretches are Imus's and which KCAA's. With his two corrections of the same evening on 14 Dec: 1:31:38 to 1:32:43 is to be cut (his note said 'don't cut', a slip); and of 1:27:30 to 1:29:37, which he'd called bumper music, only the first ten seconds are, the rest commercials. And on 4 January 2013 (14 Dec, late): Imus begins at about 6:26 and 1:06:12, his first seconds cut off as KCAA's breaks ran over; KCAA's imaging that year was new, so its news and weather breaks sound nothing like 2010's; the rule ends those two hours' tops where he begins (kcaa_cuts).",
+{"_": "Matt's listening notes of 13 Dec 2026 on two of KCAA's Imus mornings: the recurring stretches research/wemp/listen.py showed him, each [from, to, his call, what he heard], in seconds into the file; and 'top', the stretches he said to cut whole, KCAA's top-of-the-hour news, traffic, weather and spots ([from, null]: to the file's end). tools/wemp_points.py's kcaa_labels() learns from his calls which of the clocks survey's recurring stretches are Imus's and which KCAA's. With his two corrections of the same evening on 14 Dec: 1:31:38 to 1:32:43 is to be cut (his note said 'don't cut', a slip); and of 1:27:30 to 1:29:37, which he'd called bumper music, only the first ten seconds are, the rest commercials. And on 4 January 2013 (14 Dec, late): Imus begins at about 6:26 and 1:06:12, his first seconds cut off as KCAA's breaks ran over; KCAA's imaging that year was new, so its news and weather breaks sound nothing like 2010's; the rule ends those two hours' tops where he begins (kcaa_cuts). On 15 Dec he heard 4 January 2013 through: the eight breaks the rule found are KCAA's, all to cut (as found, to the tenth), and five stretches beside them are too, to the second (20:43 to 21:16 commercials, 55:23 to 55:30 a KCAA sweeper, 1:24:42 to 1:26:12 commercials, 1:44:47 to 1:44:59 KCAA's sweepers, 1:56:15 to 2:00:22 commercials and an astrology spot); as he heard it through ('through'), kcaa_cuts cuts what he called to cut.",
 "kcaa-imus-20100217": {"kcaa-imus-20100217.mp3": {
  "heard": [
   [0, 36, "cut", ""],
@@ -60,6 +60,19 @@
  "kcaa-imus-20130104": {"20130104.mp3": {"heard": [
   [0, 386, "cut", "KCAA's top of the hour, its 2013 imaging"],
   [386, 396, "keep", "intro"],
-  [3972, 3982, "keep", "intro"]],
- "top": [[0, 386]]}}
+  [959.4, 1243.3, "cut", "commercials"],
+  [1243.3, 1276, "cut", "commercials"],
+  [1531.1, 1799.7, "cut", "commercials, news, traffic, weather"],
+  [3032.1, 3323, "cut", "commercials"],
+  [3323, 3330, "cut", "KCAA's sweeper"],
+  [3972, 3982, "keep", "intro"],
+  [4866.8, 5082.3, "cut", "commercials"],
+  [5082.3, 5172.6, "cut", "commercials"],
+  [5172.6, 5177, "cut", "commercials"],
+  [5355.5, 5652, "cut", "commercials, news, traffic, weather"],
+  [5989.2, 6287.8, "cut", "commercials"],
+  [6287.8, 6299, "cut", "KCAA's sweepers"],
+  [6975, 7222.2, "cut", "commercials and an extended astrology spot"],
+  [7222.2, 7483, "cut", "commercials, news, traffic, weather, to the end"]],
+ "top": [[0, 386]], "through": true}}
 }

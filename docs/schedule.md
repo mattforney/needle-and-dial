@@ -305,7 +305,9 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   own programming that day; Matt heard it), so 1 January takes 4 January 2013's, where 2010's intro turns up only once,
   at 1:34:12, never at :06: KCAA's imaging was new that year. Matt heard Imus begin at 6:26 and 1:06:12, his first
   seconds cut off as KCAA's breaks ran over (14 Dec 2026), so its hours end there, and KCAA's breaks are found as on the
-  other mornings: 48 minutes cut, which wait for him to spot-check, its breaks sounding nothing like 2010's.
+  other mornings. He then heard the morning through (15 Dec): the eight breaks found are all KCAA's, and five stretches
+  beside them too, its sweepers and the spots it ran past them (`research/wemp/imus_heard.json`, `through`). On a morning
+  he heard through, what he called to cut is cut: 55 minutes of the 2 hours 5.
 - **Coast to Coast AM only as Art Bell's show.** Each night is tied to one date, its Art Bell show's: 2026's calendar is
   1998's and 2027's is 1999's, so where the library allows, a night plays the show of the same date and weekday 28 years
   before. The night's news update (written from that date's sources, for Matt's approval) and its weather (NOAA's
