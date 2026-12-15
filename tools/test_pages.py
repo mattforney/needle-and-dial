@@ -6,6 +6,7 @@ of branches still on GitHub, whole, and drops the others; and nothing but a prev
 folder named to climb out (..) or a link can't carry anything else into the site.
 """
 import pathlib
+import os
 import subprocess
 import sys
 import tempfile
@@ -83,6 +84,62 @@ with tempfile.TemporaryDirectory() as tmp:
     check(r.returncode == 0 and 'not publishing' in r.stdout, f'the command line, site newer: {r.returncode} {r.stdout} {r.stderr}')
     r = subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('pages.py')), 'newer', str(version), last], cwd=tmp, capture_output=True, text=True)
     check(r.returncode == 1, f'the command line, site the same: {r.returncode} {r.stdout} {r.stderr}')
+
+    # A publish waits for GitHub Pages to serve it (audit O13): the live version.json, fetched past the cache, names our
+    # commit or a later one of main's; a site that keeps the build before fails the wait. A stand-in site here.
+    check(pages.serves(tmp, '{"build": "%s 2026-12-15 06:00Z"}' % middle[:7], middle), 'serves: the site has our build')
+    check(pages.serves(tmp, '{"build": "%s 2026-12-15 06:00Z"}' % last[:7], middle), 'serves: the site has a later build of main\'s')
+    check(not pages.serves(tmp, '{"build": "%s 2026-12-15 06:00Z"}' % first[:7], middle), 'serves: the site keeps the build before')
+    check(not pages.serves(tmp, '', middle) and not pages.serves(tmp, 'not json', middle), 'serves: a site that answers nothing, or not JSON')
+    import http.server
+    import threading
+    said, asked = {'now': first}, []
+
+    class Site(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):  # noqa: N802
+            asked.append(self.path)
+            if len(asked) == 3:
+                said['now'] = middle  # the deployment lands on the third ask
+            body = ('{"build": "%s 2026-12-15 06:00Z"}' % said['now'][:7]).encode()
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Site)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{srv.server_address[1]}/'
+    ok, last_said = pages.live(tmp, middle, 5, url=url, pause=0.05)
+    check(ok and middle[:7] in last_said and len(asked) == 3, f'live: waits for the deployment, then says so ({len(asked)} asks)')
+    check(all(a.startswith('/version.json?pages-check=') for a in asked) and len(set(asked)) == len(asked), 'live: every ask past the cache, each its own')
+    said['now'], asked[:] = first, [None] * 5  # a deployment that never lands
+    ok, last_said = pages.live(tmp, middle, 0.3, url=url, pause=0.05)
+    check(not ok and first[:7] in last_said, 'live: a site that keeps the build before fails, saying what it serves')
+    r = subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('pages.py')), 'live', middle, '0.2'], cwd=tmp, capture_output=True, text=True,
+                       env=dict(os.environ, SITE_URL=url))
+    check(r.returncode == 1 and '::error title=Not on the site::' in r.stdout, f'the command line, not served: {r.returncode} {r.stdout} {r.stderr}')
+    said['now'] = last
+    r = subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('pages.py')), 'live', middle, '5'], cwd=tmp, capture_output=True, text=True,
+                       env=dict(os.environ, SITE_URL=url))
+    check(r.returncode == 0 and 'serves' in r.stdout, f'the command line, served (a later build): {r.returncode} {r.stdout} {r.stderr}')
+    srv.shutdown()
+
+# The site's size, its previews apart, and a warning past 500 MB (audit P6): previews carry their own copies of the
+# announcements, and GitHub allows a site 1 GB.
+with tempfile.TemporaryDirectory() as tmp:
+    site = pathlib.Path(tmp)
+    (site / 'preview' / 'a').mkdir(parents=True)
+    (site / '.git').mkdir()
+    (site / 'index.html').write_bytes(b'x' * 3000)
+    (site / 'preview' / 'a' / 'index.html').write_bytes(b'x' * 2000)
+    (site / '.git' / 'pack').write_bytes(b'x' * 9000)
+    check(pages.size(site) == (5000, 2, 2000, 1), f'size: the site and its previews, .git left out: {pages.size(site)}')
+    r = subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('pages.py')), 'size', str(site), '0.004'], capture_output=True, text=True)
+    check(r.returncode == 0 and '::warning title=Site size::' in r.stdout and 'previews 0.0 MB' in r.stdout, f'size: past the limit, a warning: {r.stdout}')
+    r = subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('pages.py')), 'size', str(site)], capture_output=True, text=True)
+    check(r.returncode == 0 and '::warning' not in r.stdout, f'size: under 500 MB, no warning: {r.stdout}')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL PREVIEW CHECKS PASSED')
 sys.exit(1 if fails else 0)
