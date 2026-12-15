@@ -84,7 +84,8 @@ Nothing comes off the air on a report alone. To take a recording off:
 2. Take it off now: add the same `<item>/<file>` to the `exclude` list of the snapshot on the air
    (`snapshots/<this Monday>.json`), and of next week's if it's already drafted. That reshuffles the station from
    that moment.
-3. Commit and push to `main`. It's off the air once CI's run passes, 10 to 15 minutes later, for a page already open as soon as that
-   page takes the new build (see step 4 of the rollback).
+3. Commit and push to `main`. It's off the air once CI's run passes, 10 to 20 minutes later, for a page already open as soon as that
+   page takes the new build (see step 4 of the rollback): the publish waits until the live site serves the build, and
+   goes red if GitHub Pages hasn't deployed it in five minutes (audit O13), when a re-run of the job publishes again.
 4. Say on the issue what was done, and close it. Removing the file from the Archive itself is between the rights
    holder and the Archive, and the page's note says how.
