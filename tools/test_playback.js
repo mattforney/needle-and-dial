@@ -1441,7 +1441,9 @@ async function gapPlay(browser) {
     if (starts.some((x) => x.sp !== SKIP || Math.abs(x.from - SKIP) > 0.2)) problems.push('a record did not start from its skip point: ' + JSON.stringify(starts));
     if (!(starts[0].lag < -1 && starts[0].lag > -2.1)) problems.push(`the first record, loading quickly, started ${starts[0].lag.toFixed(1)} s from the schedule; expected 1–2 s ahead`);
     if (!(starts[1].lag > 0.1 && starts[1].lag < 1.5)) problems.push(`the slow record started ${starts[1].lag.toFixed(1)} s from the schedule; expected a little behind`);
-    if (!(starts[2].lag < 0.5)) problems.push(`the record after it started ${starts[2].lag.toFixed(1)} s behind the schedule`);
+    // WebKit on the Mac runner plays audio 5 to 16% slow, so the slow record finishes up to a second later than
+    // elsewhere (its allowance below), and the one after it starts that much behind: 0.6 s in the nightly run of 15 Dec.
+    if (!(starts[2].lag < (ENGINE === 'webkit' ? 1.0 : 0.5))) problems.push(`the record after it started ${starts[2].lag.toFixed(1)} s behind the schedule`);
   }
   if (!new RegExp('file ended in the gap before the next item\\n[^\\n]*→ silence').test(log)) problems.push('a file ending in the gap should wait in silence');
   const fin = /letting it finish: ([\d.]+) s to go/.exec(log);
