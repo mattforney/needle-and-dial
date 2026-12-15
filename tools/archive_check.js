@@ -246,7 +246,11 @@ function report(s, when = new Date(), run = '') {
   if (s.lengthChanged) parts.push(`${s.lengthChanged} changed length`);
   if (s.contentChanged) parts.push(`${s.contentChanged} changed since measured`);
   if (s.unchecked) parts.push(`${s.unchecked} couldn't be checked`);
-  out.push(`Checked ${plural(s.files, 'file')} in ${plural(s.items, 'Archive item')}: ${parts.join(', ')}.` + (s.pending.length ? ` ${plural(s.pending.length, 'item needs', 'items need')} your stream-only review.` : ''));
+  // How many items: summarize's count, which checkAll and joinParts replace with the items themselves (the parts' files
+  // carry them to the join), so count those. Printed as they were, an array of 3,557 read "[object Object]" 3,557
+  // times: 57 KB of the issue's 65,536 characters (12 Dec 2026).
+  const items = Array.isArray(s.items) ? s.items.length : s.items;
+  out.push(`Checked ${plural(s.files, 'file')} in ${plural(items, 'Archive item')}: ${parts.join(', ')}.` + (s.pending.length ? ` ${plural(s.pending.length, 'item needs', 'items need')} your stream-only review.` : ''));
   const broken = s.results.filter((r) => PROBLEM.has(r.status) && r.status !== 'length' && r.status !== 'changed');
   if (broken.length) out.push('', '### Needs fixing', '', 'The radio fills these slots with the interval signal and a "technical difficulties" notice. Replace or remove each entry in the catalog file named.', '',
     table(broken, ['Station', 'Title', 'File', 'Problem', 'Catalog'], (r) => [who(r.file), label(r.file), link(r.file), r.note, '`' + r.file.catalog + '`']));

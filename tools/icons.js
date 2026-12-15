@@ -19,7 +19,7 @@ const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'icons');
 const font = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'fonts', f)).toString('base64')}`;
 const SCALE = ['54', '60', '70', '80', '90', '100', '120', '140', '160'];
 const STATIONS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'stations.json'), 'utf8')).stations;
-// The bands as the dial draws them (RANGE and the narrow dial's figures in src/index.template.html), and each one's name
+// The bands as the dial draws them (RANGE in src/page/03-dial-memory.js, and the narrow dial's figures), and each one's name
 // on the glass, as the link preview's card names AM's.
 const BAND = {
   AM: { range: [530, 1700], marks: [600, 800, 1000, 1200, 1400, 1600], fig: (f) => String(f / 10), minor: 50, name: 'AM · KILOCYCLES' },

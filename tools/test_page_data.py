@@ -39,8 +39,23 @@ crate, week = ndlib.crate_levels(lv, {'rec', 'side'}, cat)
 check(crate == {'rec': lv['rec'], 'side': lv['side']}, f'the crate keeps its records\' levels: {crate}')
 check(week == {'rec': lv['rec'], 'otr': lv['otr']}, f'the week keeps the levels of a record another station names, and the rest: {week}')
 
+# The page's own script in parts (audit M9): each part names itself on its first line, which the join leaves out; the
+# parts join in their names' order where the template says __PAGE__, the last line's newline the template's own, so
+# the page closes its script on the line after the last part's; and the tools' joiner (tools/page_source.js) agrees.
+import subprocess  # noqa: E402
+parts = sorted(p for p in (ndlib.ROOT / 'src' / 'page').glob('*.js'))
+texts = [p.read_text(encoding='utf-8') for p in parts]
+check(len(parts) >= 10 and all(re.fullmatch(r'\d\d-[a-z-]+\.js', p.name) for p in parts), f'src/page/: parts named NN-name.js: {[p.name for p in parts]}')
+check(all(t.startswith(f'// src/page/{p.name}, part of the page') and t.endswith('\n') for p, t in zip(parts, texts, strict=True)), 'each part names itself on its first line and ends its last')
+joined = ndlib.page_source()
+check(joined == ''.join(t.split('\n', 1)[1] for t in texts)[:-1], 'the parts join in their names\' order, each without its first line, the last newline left out')
+full = ndlib.page_template()
+check('__PAGE__' not in full and full.count(joined) == 1 and full.split(joined)[1].startswith('\n})();\n</script>'), 'the template takes the joined script once, and closes it on the next line')
+js = subprocess.run(['node', '-e', "process.stdout.write(require('./tools/page_source.js').source())"], cwd=ndlib.ROOT, capture_output=True, text=True, check=True).stdout
+check(js == joined, 'tools/page_source.js joins the parts as ndlib.page_source does')
+
 # The real template, filled with a catalog, announcements and a preview note that hold each of the strings above.
-tpl = (ndlib.ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
+tpl = ndlib.page_template()  # its own script's parts joined in (audit M9)
 catalog = [{'from': '2026-11-30', 'catalog': {'gramophone': {'k': 'gramophone', 'e': [f'item{i}|f.mp3|180|1923|{x}|{x}' for i, x in enumerate(NASTY)]}}}]
 note = {'note': ' '.join(NASTY)}
 values = {'__HEAD__': ndlib.head_tags(False), '__ENGINE__': '/* the engine */', '__CATALOG__': ndlib.script_json(catalog), '__ANNOUNCE__': ndlib.script_json({'gramophone': {'id': [{'text': x} for x in NASTY]}}),
@@ -95,6 +110,17 @@ except AssertionError:
 BANDS = ('AM', 'FM', 'SW')
 listed = [(BANDS.index(s['band']), s['f']) for s in json.loads((ndlib.ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations']]
 check(listed == sorted(listed), 'src/stations.json lists its stations out of band order (AM, FM, shortwave, each by frequency)')
+
+# The built page names each week's draft by its snapshot file (snap), the hash tools/site_check.py compares with main's
+# so that a week drafted again reads as unpublished until the page carries that draft (audit O11, 14 Dec 2026).
+built = ndlib.ROOT / 'dist' / 'index.html'
+if built.exists():
+    weeks = json.loads(built.read_text(encoding='utf-8').split('<script id="catalog" type="application/json">', 1)[1].split('</script>', 1)[0])
+    files = {p.stem: p for p in ndlib.SNAPSHOTS.glob('*.json')}
+    for w in weeks:
+        if w['from'] in files:
+            check(w.get('snap') == ndlib.snapshot_hash(files[w['from']].read_bytes()), f'the page names the draft of the week from {w["from"]} as {w.get("snap")}, not its snapshot\'s')
+    check(any(w['from'] in files for w in weeks) or not files, 'the page carries none of the snapshots')
 
 print(f'{len(fails)} failures' if fails else 'page data: all checks passed')
 sys.exit(1 if fails else 0)

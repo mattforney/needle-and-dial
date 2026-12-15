@@ -36,7 +36,7 @@ import subprocess
 import sys
 
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, script_json, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, page_template, script_json, snapshot_hash, week_date, week_index, week_start, with_policy
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -146,7 +146,9 @@ ann = script_json(announcements())
 rp = ROOT / 'catalog' / 'rights.json'
 rj = json.loads(rp.read_text(encoding='utf-8')) if rp.exists() else {}
 rights = script_json({'licences': rj.get('licences', {}), 'items': rj.get('items', {})})
-tpl = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
+# The page: src/index.template.html, with its own script (src/page/, its parts joined: ndlib.page_template) written in
+# where it says __PAGE__ (audit M9), the same script byte for byte as when it was one block.
+tpl = page_template()
 # The schedule engine (src/engine/, its parts joined: ndlib.engine_source) goes in whole, between the markers
 # tools/test_playback.js finds in a built page, with its station table (src/stations.json) written in where the engine
 # require()s it (audit M2). The engine is code, written in as it is: it may not hold the sequences that would end its
@@ -322,6 +324,10 @@ def inline_for(weeks, files=False):
 
 BUILD = build_id()
 catalog = inline_for(page, files=True)
+# Each week names its draft, the hash of its snapshot file (snap), which tools/site_check.py compares with main's: a
+# week drafted again reads as unpublished until the page carries the new draft (audit O11, 14 Dec 2026).
+DRAFTS = {p.stem: snapshot_hash(p.read_bytes()) for p in SNAPSHOTS.glob('*.json')}
+catalog = [dict(w, snap=DRAFTS[w['from']]) if w['from'] in DRAFTS else w for w in catalog]
 # --branch NAME: the page as a preview of that branch, published beside the live site (tools/pages.py)
 BRANCH = sys.argv[sys.argv.index('--branch') + 1] if '--branch' in sys.argv[1:-1] else None
 LABEL = {'note': f"A preview of the branch {BRANCH}, built {BUILD}: not the live site, and gone once the branch is.", 'limiter': False} if BRANCH else None

@@ -9,7 +9,8 @@
 //   node tools/test_playback.js [path/to/index.html]
 //   ND_LOG=1 prints each page's debug log; ND_QS=audio=direct adds to the page's query string;
 //   ND_ONLY=<part of a check's name> runs just the checks that match; ND_PAR=n runs n at a time (6);
-//   ND_DAYS=n runs them n days on, against the week the page schedules then.
+//   ND_DAYS=n runs them n days on, against the week the page schedules then; ND_DAYS=turn, 25 minutes before the
+//   next week's turn (the nightly sweep through the week, .github/workflows/playback-sweep.yml, audit T12).
 //
 // The checks keep real time, so a crowded machine can make a page miss a mark by a second. A check that fails runs
 // once more, alone, after the rest (audit T8, 3 Dec): it passes only if that run passes on its own, and then says
@@ -54,8 +55,10 @@ const KNOWN_STEPS = {
 };
 if (!['chromium', 'firefox', 'webkit'].includes(ENGINE)) throw new Error(`ND_BROWSER=${ENGINE}: chromium, firefox or webkit`);
 const HTML = fs.readFileSync(htmlPath, 'utf8');
-// ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say).
-const SHIFT = (+process.env.ND_DAYS || 0) * 86400, tnow = () => Date.now() / 1000 + SHIFT;
+// ND_DAYS=n runs every check n days on, against the schedule the page has for then (a drafted week, say); ND_DAYS=turn
+// runs them 25 minutes before the next week's turn (set below, once the weeks are known).
+let SHIFT = (+process.env.ND_DAYS || 0) * 86400;
+const tnow = () => Date.now() / 1000 + SHIFT;
 const code = HTML.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 // The page's weeks (audit A3): a built page carries each week's Monday and the name of its file beside the page
 // (dist/weeks/), which it fetches as it starts; a check's own page (inlined) carries them written in. The checks
@@ -81,6 +84,14 @@ const withCrates = (snaps) => snaps.map((s) => {
 // The weeks: Monday 00:00 Eastern from 7 Dec 2026, some 167 or 169 hours long (audit C4); a page built before then
 // counted 168-hour weeks from EPOCH.
 const weekAt = api.weekAt || ((t) => Math.floor((t - api.EPOCH) / api.WEEK)), weekStart = api.weekStart || ((k) => api.EPOCH + k * api.WEEK);
+// ND_DAYS=turn: 25 minutes before the next week begins, or the one after if that's under 10 minutes off. The checks
+// that meet the break opening a week, or a station's week ending, met them only in the hour before a turn (audit T12).
+if (process.env.ND_DAYS === 'turn') {
+  const now = Date.now() / 1000;
+  let k = weekAt(now) + 1;
+  if (weekStart(k) - 25 * 60 < now + 600) k++;
+  SHIFT = weekStart(k) - 25 * 60 - now;
+}
 const SCH = snapshotted ? api.schedulerFor(api.loadSnapshots(withCrates(INLINE))) : api.makeScheduler(api.parseCatalog(INLINE));
 const S = api.STATIONS.find((s) => s.key === 'gramophone');
 const CALL = Object.fromEntries(api.STATIONS.map((x) => [x.key, x.call])); // tests name stations by key, so call letters can change
@@ -126,11 +137,21 @@ function find(from, pred) {
   throw new Error('pattern not found');
 }
 const media = (x) => !!x.seg.f;
+const end = (x) => x.start + x.seg.d;
 const from = tnow() + 300;
 const a = find(from, (c, n1) => media(c) && !c.seg.cut && c.seg.d > 60 && media(n1) && n1.seg.d > 60);
 const b = find(from, (c, n1, n2) => media(c) && n1.seg.k === 'id' && media(n2) && n2.seg.d > 40);
+// The same at the turn of the week, whichever day the checks run: the week's last record, the next week's legal ID at
+// midnight Monday, then its first record. The page readied a coming break only from the week on the air, so the one
+// that opens a week played straight from its file, unreadied (14 Dec 2026). The first turn on that shape, of the next four.
+const tw = (() => {
+  for (let w = weekAt(tnow()) + 1; w <= weekAt(tnow()) + 4; w++) {
+    const t = weekStart(w), c = SCH.at(S, t - 0.01), n1 = next(c), n2 = next(n1);
+    if (media(c) && Math.abs(end(c) - t) < 0.01 && n1.seg.k === 'id' && media(n2) && n2.seg.d > 40) return { c, n1, n2 };
+  }
+  return null;
+})();
 const f = find(from, (c, n1) => media(c) && !c.seg.cut && c.seg.d > 40 && media(n1) && n1.seg.d > 150);
-const end = (x) => x.start + x.seg.d;
 const isClip = (p) => p.src.startsWith('blob:');
 const playingUrl = (u, minT = 1) => (ps) => ps.some((p) => p.src === u && p.t > minT) || 'expected ' + decodeURIComponent(u.split('/').pop()).slice(0, 40) + ' to be playing';
 const playingLoop = (ps) => ps.some((p) => isClip(p) && p.loop && p.carrier) || 'expected the carrier on a looping clip';
@@ -140,6 +161,9 @@ const SCEN = [
   { name: 'record to record', at: end(a.c), first: a.c, checks: [[a.n1.start + 5, playingUrl(url(a.n1.seg))]] },
   { name: 'record, station ID, record', at: end(b.c), first: b.c, log: ANN ? new RegExp(`→ ${S.call} id at 0 of ${b.n1.seg.d} s: (jingle-\\d|legal-\\d( and the chime)?)\\n`) : null,
     checks: [[b.n1.start + 4, (ps) => ps.some((p) => p.carrier && isClip(p) && !p.loop) || 'expected the ID clip on the carrier'], [b.n2.start + 5, playingUrl(url(b.n2.seg))]] },
+  tw ? { name: 'record, station ID, record at the turn of the week', at: end(tw.c), first: tw.c, log: ANN ? new RegExp(`→ ${S.call} id at 0 of ${tw.n1.seg.d} s: (jingle-\\d|legal-\\d( and the chime)?)\\n`) : null,
+    checks: [[tw.n1.start + 4, (ps) => ps.some((p) => p.carrier && isClip(p) && !p.loop) || 'expected the ID clip on the carrier'], [tw.n2.start + 5, playingUrl(url(tw.n2.seg))]] }
+    : { name: 'record, station ID, record at the turn of the week', at: end(b.c), first: b.c, checks: [[b.c.start + 1, () => `no turn of the week in the next four with a record, ${S.call}'s legal ID and a record`]] },
   { name: 'record shorter than its slot', at: end(a.c), first: a.c, len: { [url(a.c.seg)]: a.c.seg.d - 6 },
     checks: [[end(a.c) - 3, playingLoop], [a.n1.start + 5, playingUrl(url(a.n1.seg))]] },
   // after two retries, eight seconds apart, the station's own filler takes the rest of the slot
@@ -152,7 +176,7 @@ const SCEN = [
 // ---- fake archive.org: a quiet tone of the right length for each file
 const WAVS = new Map();
 function wavFor(sc, u) {
-  const sec = (sc.len && sc.len[u]) || [a.c, a.n1, b.c, b.n2, f.c, f.n1].filter((x) => url(x.seg) === u).map((x) => x.seg.nd || x.seg.d)[0] || 240;
+  const sec = (sc.len && sc.len[u]) || [a.c, a.n1, b.c, b.n2, f.c, f.n1, ...(tw ? [tw.c, tw.n2] : [])].filter((x) => url(x.seg) === u).map((x) => x.seg.nd || x.seg.d)[0] || 240;
   if (WAVS.has(u + '|' + sec)) return WAVS.get(u + '|' + sec);
   const sr = 8000, n = Math.round(sec * sr), buf = Buffer.alloc(44 + n);
   buf.write('RIFF', 0); buf.writeUInt32LE(36 + n, 4); buf.write('WAVEfmt ', 8); buf.writeUInt32LE(16, 16);
@@ -228,6 +252,8 @@ async function open(browser, sc, opt) {
     if (req.method() === 'GET' && sc.stallFirst && sc.stallFirst.includes(u) && !stalled.has(u)) { stalled.add(u); await sleep(60000); try { await route.abort(); } catch (e) {} return; }
     const buf = wavFor(sc, u);
     if (req.method() === 'HEAD') return route.fulfill({ status: 200, headers: { ...h, 'content-length': String(buf.length) }, body: '' });
+    // A server that answers a range request with the whole file (audit A14): no seek into it takes.
+    if (sc.noRanges && sc.noRanges.has(u)) return route.fulfill({ status: 200, headers: { ...h, 'accept-ranges': 'none' }, body: buf });
     const m = /bytes=(\d*)-(\d*)/.exec(req.headers()['range'] || '');
     if (!m) return route.fulfill({ status: 200, headers: h, body: buf });
     // At most 512 KB an answer, as some servers do: the player asks again as it needs more. Sending whole
@@ -784,6 +810,65 @@ async function weeksLater(browser) {
   return { name, ok: !problems.length, problems, log: logs.join('\n') };
 }
 
+// The Radio Log and a week not drafted yet (audit A13, 14 Dec 2026). On a page that carries only this week, the log
+// lists this week's days, and a day of next week says when its programs come instead of listing them from this week's
+// catalog, as it did; the page whose next week is drafted lists that day. In Central time, Sunday's listings stop at
+// the week's turn, at 11 PM, and the day says the rest comes with next week's.
+async function radioLogUndrafted(browser) {
+  const name = "the Radio Log: a week not drafted yet isn't listed, and its days say when it will be";
+  const problems = [], logs = [];
+  if (!FILES.length || !api.weekOf) return { name: name + ' (this page has its weeks written in)', ok: true, problems, log: '' };
+  const only = HTML.replace(/(<script id="catalog" type="application\/json">)[^<]*(<\/script>)/, (m, a, b) => a + JSON.stringify(OWN.slice(0, 1)) + b);
+  const mon = weekStart(api.weekOf(OWN[0].from)), turn = weekStart(api.weekOf(OWN[0].from) + 1), tuesday = mon + 36 * 3600; // Tuesday noon, Eastern
+  const open = async (html, timezoneId) => {
+    const ctx = await browser.newContext({ timezoneId }), t = { ctx, errors: [] };
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
+    await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
+    await serveWeeks(ctx);
+    await ctx.route('http://nd.test/version.json*', (r) => r.fulfill({ status: 404, body: 'not found' }));
+    t.page = await ctx.newPage();
+    t.page.on('pageerror', pageError(t.errors));
+    await t.page.goto('http://nd.test/?debug=1&at=' + encodeURIComponent(new Date(tuesday * 1000).toISOString()));
+    t.ok = await started(t.page, 15000);
+    return t;
+  };
+  const day = (t, k) => t.page.evaluate((k) => {
+    document.querySelector(`#rlDays button[data-day="${k}"]`).click();
+    const body = document.querySelector('#rlBody'); // every hour's listings, the folded ones hidden
+    return { at: [...body.querySelectorAll('li')].map((li) => +li.dataset.at), text: body.textContent };
+  }, k);
+  const close = async (t, label) => { logs.push(`--- ${label}\n` + (await t.page.evaluate(() => (window.SKY ? window.SKY.log() : '')))); for (const e of t.errors) problems.push(`${label}: page error: ${e}`); await t.ctx.close(); };
+  const SOON = 'Next week’s programs are posted on Saturday.';
+  let t = await open(only, 'America/New_York');
+  if (!t.ok) problems.push('this week only, Eastern: the radio never started');
+  else {
+    const today = await day(t, 0), sunday = await day(t, 5), monday = await day(t, 6);
+    if (!today.at.length) problems.push('this week only: Tuesday lists nothing');
+    if (!sunday.at.length || sunday.text.includes(SOON)) problems.push(`this week only: Sunday lists ${sunday.at.length} programs${sunday.text.includes(SOON) ? ' and says next week\'s come on Saturday' : ''}`);
+    if (monday.at.length || !monday.text.includes(SOON)) problems.push(`this week only: next Monday lists ${monday.at.length} programs, and says ${JSON.stringify(monday.text.slice(0, 80))}`);
+  }
+  await close(t, 'this week only, Eastern');
+  t = await open(only, 'America/Chicago');
+  if (!t.ok) problems.push('this week only, Central: the radio never started');
+  else {
+    const sunday = await day(t, 5);
+    if (!sunday.at.length) problems.push('this week only, Central: Sunday lists nothing');
+    if (sunday.at.some((at) => at >= turn)) problems.push(`this week only, Central: Sunday lists ${sunday.at.filter((at) => at >= turn).length} programs from the week's turn on, next week's`);
+    if (!sunday.text.includes(SOON)) problems.push('this week only, Central: Sunday doesn\'t say the rest of it comes with next week\'s');
+  }
+  await close(t, 'this week only, Central');
+  if (OWN.length > 1 && api.weekOf(OWN[1].from) === api.weekOf(OWN[0].from) + 1) {
+    t = await open(HTML, 'America/New_York');
+    if (!t.ok) problems.push('next week drafted: the radio never started');
+    else {
+      const monday = await day(t, 6);
+      if (!monday.at.length || monday.text.includes(SOON)) problems.push(`next week drafted: next Monday lists ${monday.at.length} programs${monday.text.includes(SOON) ? ' and says they come on Saturday' : ''}`);
+    }
+    await close(t, 'next week drafted');
+  }
+  return { name, ok: !problems.length, problems, log: logs.join('\n') };
+}
+
 // Each station's records in a file of their own (audit P5, 8 Dec 2026): the Gramophone's held back seven seconds, the
 // radio starts without it after PART_WAIT, every other station on the dial, the needle on its frequency saying it's
 // tuning in; then it comes in and goes on the dial in its place.
@@ -1010,8 +1095,14 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebK
 async function lockWhileLoading(browser, ua) {
   const name = 'paused while loading at lock time, restarted' + (ua ? ' · iPhone' : '');
   // A moment when Whodunit plays from a file through the whole stretch this check can tune it in: in a station
-  // break or a load gap it loads nothing, and the check failed when CI's moment fell in one (2 Dec).
-  const w = find(from, (c) => media(c) && c.seg.d > 60 && Array.from({ length: 51 }, (_, i) => SCH.at(WHODUNIT, end(c) - 45 + i)).every(media));
+  // break or a load gap it loads nothing, and the check failed when CI's moment fell in one (2 Dec). And from one
+  // file: where one ends and the next begins, the page played on into the next while the check waited for the first
+  // (the nightly sweep, at 9:49 PM Eastern on Saturday 19 Dec: "Ride of the Valkyries" at 262 of 262 s; audit T12).
+  const w = find(from, (c) => {
+    if (!(media(c) && c.seg.d > 60)) return false;
+    const span = Array.from({ length: 51 }, (_, i) => SCH.at(WHODUNIT, end(c) - 45 + i));
+    return span.every((x) => media(x) && x.start === span[0].start);
+  });
   const sc = { at: end(w.c), first: w.c, lead: 40, len: {} };
   for (let t = sc.at - 45; t < sc.at + 5; t++) { const c = SCH.at(WHODUNIT, t); if (media(c)) sc.len[url(c.seg)] = c.seg.nd || c.seg.d; }
   sc.slow = new Set(Object.keys(sc.len)); // whatever Whodunit is playing then, program or filler, loads slowly
@@ -1067,6 +1158,30 @@ async function tuneInLead(browser) {
     if (!new RegExp(MIDNIGHT.call + ' \\w+ .*aiming \\d+\\.\\d s ahead').test(log)) problems.push('no aimed seek in the log');
   }
   return finish(t, 'tuning in starts in step with the schedule', problems);
+}
+
+// A server that answers a range request with the whole file (audit A14, 14 Dec 2026): tuned in well into a record, the
+// page's seeks to its spot don't take. It used to seek again five times a second for the rest of the slot, 300 lines a
+// minute in its log; now, after three seeks that leave the position where it was, it plays on from there and says so
+// once. A browser that buffers the whole file and can seek in it after all needs no more than the three.
+async function seekIgnored(browser) {
+  const name = 'a server that ignores ranges: three seeks, then on from where it is';
+  let c = SCH.at(S, tnow() + 120);
+  for (let k = 0; k < 400 && !(media(c) && c.seg.d >= 150); k++) c = SCH.at(S, end(c) + 0.01);
+  const into = Math.min(90, c.seg.d - 40), sc = { at: c.start + into + 14, first: c, len: { [url(c.seg)]: (c.seg.skip || 0) + c.seg.d + 5 }, noRanges: new Set([url(c.seg)]) };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [];
+  await until(page, sc.at + 12);
+  const log = await page.evaluate(() => window.SKY.log()), lines = log.split('\n');
+  const from = lines.findIndex((l) => l.includes('“' + c.seg.t + '”') || l.includes(c.seg.f)), mine = from < 0 ? lines : lines.slice(from);
+  const resyncs = mine.filter((l) => / resync \d/.test(l)).length, said = mine.filter((l) => /seeking doesn't take in this file/.test(l)).length;
+  if (resyncs > 3) problems.push(`${resyncs} resyncs in 26 s; expected no more than three`);
+  if (said > 1) problems.push(`said ${said} times that seeking doesn't take`);
+  if (resyncs === 3 && said !== 1) problems.push("three seeks that didn't take, and no line saying it plays on from there");
+  if (mine.length > 60) problems.push(`${mine.length} log lines in 26 s`);
+  const p = await page.evaluate(() => { const el = window.SKY.A.el; return { paused: el.paused, t: el.currentTime, src: el.currentSrc }; });
+  if (p.paused || p.src !== url(c.seg)) problems.push('not playing the record: ' + JSON.stringify(p));
+  return finish(t, name, problems);
 }
 
 // A false end: Safari once fired 'ended' the moment a file began playing after a seek into its middle.
@@ -1315,7 +1430,9 @@ async function promoGiveWay(browser) {
 async function gapPlay(browser) {
   const name = 'load gap: start points, late loads, the gap';
   if (!SCH_GAP) return { name, ok: true, problems: [], log: '' };
-  const nx = (c) => SCH_GAP.at(S, c.start + c.seg.d + 0.01), rec = (c) => c.seg.k === 'music' && c.seg.lead === 2;
+  // Four of the week's 78s, each cut to GAP_SOUND: a Christmas record isn't (it isn't among them), and its file, served
+  // at a cut one's length, ran out before its slot, so the page played the interval signal (24 and 25 Dec; audit T12).
+  const nx = (c) => SCH_GAP.at(S, c.start + c.seg.d + 0.01), rec = (c) => c.seg.k === 'music' && c.seg.lead === 2 && Math.abs(c.seg.d - (GAP_SOUND + 2)) < 0.05;
   let c = SCH_GAP.at(S, tnow() + 90), n1 = nx(c), n2 = nx(n1), n3 = nx(n2);
   for (let k = 0; k < 2000 && !(rec(c) && rec(n1) && rec(n2) && rec(n3)); k++) { c = n1; n1 = n2; n2 = n3; n3 = nx(n3); }
   const sc = { at: n1.start, first: c, lead: GAP_SOUND / 2 + 2, html: HTML_GAP, slow: new Set([url(n2.seg)]), // the page opens mid-record
@@ -1339,7 +1456,9 @@ async function gapPlay(browser) {
     if (starts.some((x) => x.sp !== SKIP || Math.abs(x.from - SKIP) > 0.2)) problems.push('a record did not start from its skip point: ' + JSON.stringify(starts));
     if (!(starts[0].lag < -1 && starts[0].lag > -2.1)) problems.push(`the first record, loading quickly, started ${starts[0].lag.toFixed(1)} s from the schedule; expected 1–2 s ahead`);
     if (!(starts[1].lag > 0.1 && starts[1].lag < 1.5)) problems.push(`the slow record started ${starts[1].lag.toFixed(1)} s from the schedule; expected a little behind`);
-    if (!(starts[2].lag < 0.5)) problems.push(`the record after it started ${starts[2].lag.toFixed(1)} s behind the schedule`);
+    // WebKit on the Mac runner plays audio 5 to 16% slow, so the slow record finishes up to a second later than
+    // elsewhere (its allowance below), and the one after it starts that much behind: 0.6 s in the nightly run of 15 Dec.
+    if (!(starts[2].lag < (ENGINE === 'webkit' ? 1.0 : 0.5))) problems.push(`the record after it started ${starts[2].lag.toFixed(1)} s behind the schedule`);
   }
   if (!new RegExp('file ended in the gap before the next item\\n[^\\n]*→ silence').test(log)) problems.push('a file ending in the gap should wait in silence');
   const fin = /letting it finish: ([\d.]+) s to go/.exec(log);
@@ -1390,6 +1509,8 @@ async function partsPlay(browser) {
 // sweeper about every quarter hour on the music stations): this week with a 12 s break. A record, then the
 // sweeper next in turn, readied while the record played and played as one clip, with the chime after the
 // voice when there's room for it, then the next record. And a recording that won't load: the chime instead.
+// A break the week gave a promo (from the week of 14 Dec, the season's lines) is the promo checks' to look at, so
+// these take the first break after it that has none: on one, they looked for a sweeper and found the promo.
 const INLINE_BRK = snapshotted ? thisWeek({ gap: 2, brk: 12 }) : null;
 const HTML_BRK = snapshotted ? inlined(INLINE_BRK) : HTML;
 const SCH_BRK = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_BRK)) : null;
@@ -1400,7 +1521,7 @@ async function annPlay(browser, fail, qs, kind = 'imaging', attempt = 1) {
   if (!SCH_BRK || !ANN || !api.annPick || (kind === 'id' && !api.annChoose)) return { name, ok: !snapshotted, problems: snapshotted ? ['the page carries no announcements'] : [], log: '' };
   const nx = (c) => SCH_BRK.at(S, c.start + c.seg.d + 0.01);
   let c = SCH_BRK.at(S, tnow() + 120), n1 = nx(c), n2 = nx(n1);
-  for (let k = 0; k < 5000 && !(media(c) && c.seg.d > 60 && n1.seg.k === kind && media(n2)); k++) { c = n1; n1 = n2; n2 = nx(n2); }
+  for (let k = 0; k < 5000 && !(media(c) && c.seg.d > 60 && n1.seg.k === kind && !n1.seg.pr && media(n2)); k++) { c = n1; n1 = n2; n2 = nx(n2); }
   if (n1.seg.k !== kind) return { name, ok: false, problems: [`no ${kind} on ${S.call} within reach`], log: '' };
   const pick = kind === 'id' ? api.annChoose(ANN[S.key], n1.seg, n1.seg.d) : api.annPick(ANN[S.key].sweeper, n1.seg, n1.seg.d), chime = api.annChime(pick, n1.seg.d), sound = (x) => x.seg.d - (x.seg.lead || 0);
   const sc = { at: end(c), first: c, lead: 30, html: HTML_BRK, qs, annFail: !!fail, unmute: qs === 'audio=direct', len: { [url(c.seg)]: sound(c), [url(n2.seg)]: sound(n2) } };
@@ -1959,6 +2080,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     : ENGINE === 'firefox' ? pw.firefox.launch({ firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0, 'media.volume_scale': '0.0' } })
       : pw.webkit.launch());
   console.log(`${ENGINE} ${browser.version()}`);
+  if (SHIFT) console.log(`the checks' clock: ${new Date(tnow() * 1000).toISOString()} (ND_DAYS=${process.env.ND_DAYS}, ${(SHIFT / 86400).toFixed(4)} days on)`);
   const OPTS = [
     { label: 'unlocked', lock: false, strict: false, timers: 'slow' },
     { label: 'locked, strict browser', lock: true, strict: true, timers: 'slow' },
@@ -1966,7 +2088,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push([sc.name + ' · ' + opt.label, () => run(browser, sc, opt)]);
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['the Archive out of reach for a minute: please stand by, again three minutes on', () => standbyPlay(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['the Archive out of reach for a minute: please stand by, again three minutes on', () => standbyPlay(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['a server that ignores ranges: three seeks, then on from where it is', () => seekIgnored(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['soft legal ID read over a concert at the top of the hour', () => softPlay(browser)], ['soft legal ID read over a concert at the top of the hour · iPhone', () => softPlay(browser, IPHONE)],
     ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away', () => softPlay(browser, null, true)], ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away · iPhone', () => softPlay(browser, IPHONE, true)],
@@ -1984,6 +2106,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ["the page's weeks fail twice: it says it's waiting, asks again 2 and 10 s on, then starts", () => weeksRetry(browser)],
     ['a page whose weeks are gone, with a newer build out: it loads that once, not over and over', () => weeksStale(browser)],
     ['a later week: asked for when the Radio Log or the clock needs it, not as the page starts', () => weeksLater(browser)],
+    ["the Radio Log: a week not drafted yet isn't listed, and its days say when it will be", () => radioLogUndrafted(browser)],
     ["a station's file late: the radio starts with the others, and it comes on the dial when its file is in", () => partsLate(browser)],
     ['a story in parts: the dial and the Radio Log name the story, the card the story and its part', () => storyInParts(browser)],
     ["a record in parts: the card and the dial's row give the side", () => recordSides(browser)],

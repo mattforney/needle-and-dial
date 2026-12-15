@@ -3,7 +3,10 @@
 Each station's week is built from that week's catalog snapshot (see [weekly.md](weekly.md)), the same for every
 listener. `tools/test_engine.js` checks every rule below for every week the page carries. Because the week is fixed,
 the page's Radio Log can list every program on every station for the seven days ahead, by day and hour, with a
-station's full playlist on request.
+station's full playlist on request: as far as those days are drafted. A day of next week before Saturday drafts it says
+"Next week's programs are posted on Saturday" instead of listing it from this week's catalog, whose crate stations'
+episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's listings stop at the week's turn
+(audit A13, 14 Dec 2026).
 
 ## The week
 
@@ -21,6 +24,23 @@ station's full playlist on request.
 - Holiday programs keep to Eastern days and hours: A Christmas Carol from 6 PM on Christmas Eve, the New Year's Eve
   concert's midnight track at midnight. Apollo 8's tape airs at 7:11 PM on 24 December, the moment it began in 1968
   (6:11 PM in Houston).
+- A station's holiday programs play in one order for the season (Matt's call of 15 Dec 2026, `holLists` in
+  `src/engine.js`): each day takes the next ones on from where the day before stopped, and when all of a kind
+  (Christmas, New Year's) have played, the order starts again, the same. A day had drawn its own, so in the season's
+  first week some played two and three times while others waited. The order ranks the programs by a hash of the
+  station, the kind and the program, so one held out of a week leaves the others where they were. It starts on 16
+  December (`HOL_ONE_ORDER`): the 14th and 15th keep the draws they aired with, and what they played comes last in
+  the order, the least recently played first, as `catalog/holiday.json` records it (`aired`, which a rebuild keeps),
+  so a later week whose programs differ (one held out) still knows what aired. On Christmas Eve and Christmas Day a
+  station plays as many as fit in its hours; one the day had no room for waits for the next time round. Story Hour has
+  about 85 Christmas slots in the season and 242 stories, so about a third of them air this year.
+- A few classics play at set times instead (Matt's call of 15 Dec 2026, `HOL_SET` in `src/engine.js`): on Story
+  Hour, The Fir-Tree, The Little Match Girl and The Tailor of Gloucester at 8 PM Eastern on the 21st, 22nd and 23rd;
+  The Gift of the Magi at 10 PM on Christmas Eve, after A Christmas Carol, and A Visit from St. Nicholas at 11:55 PM;
+  Christmas Every Day at 9 AM on Christmas Day. Each starts at its minute (on the hour, right after the legal ID) and
+  plays once in the season: none is in the season's order, and the poem is no fill in its week. In that week a
+  program that would run into one gives way to another that ends before it, a holiday one on the holiday's days,
+  rather than leave the air to the fill (`tools/test_holiday.js` checks the times and the once).
 - On the nights the clocks change, a program running through 2 AM plays all of it, once: the schedule runs on real
   time from the week's start, so the hour the clock skips cuts nothing off and the hour it repeats plays nothing
   again (`tools/test_engine.js` checks both weeks).
@@ -48,7 +68,10 @@ station's full playlist on request.
     round's final half.
   - It holds across the week boundary: the page's first week carries what each station started in the last 12 hours
     of the week before (`spacingBefore`, worked out by `tools/tails.js` when the page is built), so a program from late
-    on a Sunday isn't played again early on the Monday.
+    on a Sunday isn't played again early on the Monday. Each week's snapshot keeps that tail of the week before, from
+    when it is drafted (`before`, audit P7), so a week is built from its own snapshot alone and older snapshots can
+    leave the tree (`tools/snapshot_archive.py`); `tools/pins.js` checks that what a snapshot keeps is what the week
+    before leaves.
   - Where every program the station could start next has played within 12 hours, the one that played longest ago goes.
     Over the eight weeks from 7 December that happens six times (four on KRCT, two on KTPA), never sooner than eight
     hours.

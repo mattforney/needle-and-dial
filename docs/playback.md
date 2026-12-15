@@ -42,6 +42,10 @@
 - Tuning in seeks into the middle of a file, and that seek takes a few seconds to load on a phone, so the page aims it
   ahead by the median of this device's last five tune-in load times (3 seconds until it has one). Otherwise the
   station would run that far behind the schedule and lose the end of the program.
+- A file more than 4 seconds off the schedule is sought back into step. Where a seek doesn't take (a server or a
+  proxy that answers a range request with the whole file), the page tries three times, then plays the file on from
+  where it is and says so once in its log, rather than seeking five times a second for the rest of the slot (audit
+  A14; the playback check "a server that ignores ranges").
 
 ## Levels
 
@@ -88,7 +92,8 @@ be off the network. A retry that falls due while it's being said waits until it 
   recording's voice ends rather than by the silence after it.
 - The page decodes the recording and adds the station's chime after the voice, when the break has room for all of it,
   into one WAV for the whole break, so the carrier still changes source just once a break. Each break is readied while
-  what comes before it plays.
+  what comes before it plays, the one that opens a week too: the page looks for it among the next week's first pieces
+  once it has that week, never asking for a week early to do so (14 Dec 2026).
 - A break that isn't ready (tuned in just before it) plays its recording straight from its file, and a station with no
   recording that fits, or one that won't load, plays the chime alone.
 - A promo (`docs/schedule.md`) plays the take for the listener's own clock. One with an opener before it or a name

@@ -147,6 +147,10 @@ function parseCatalog(C) {
     if (Hc.nocturne && C.nocturne) P.hol_nocturne = Hc.nocturne.w.map((w) => Object.assign(workOf(w, 'xm'), { hk: 'xm', d: w.t.reduce((a, e) => a + +sp(e)[1], 0) }));
     if (Hc.tapers) P.hol_shows = Hc.tapers.s.map((s) => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, nye: s.nye, hk: 'ny', items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length, hk: 'ny' }; }) }));
     Object.defineProperty(P, 'holWin', { value: { from: Hc.from, to: Hc.to }, enumerable: false }); // out of the way of what walks the lists
+    // What each station's holiday days before the season's one order played, in the order they aired (aired: "item/file"
+    // by station): the order puts them last (holLists). Recorded, not drawn again, since a week whose programs differ
+    // (one held out, one taken off) would draw those days otherwise.
+    Object.defineProperty(P, 'holAired', { value: Hc.aired || null, enumerable: false });
   }
   return P;
 }

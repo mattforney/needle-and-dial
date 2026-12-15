@@ -19,7 +19,8 @@
    listed there as distinct passes. A new spelling of a known station fails here until it goes in the table.
 5. No show is in 6925's catalog twice (3 Dec): one file in two collections, a cleaned copy beside its original, or two
    listeners' recordings of one broadcast (research/numbers/airchecks.same_show).
-6. No title or name in any catalog has a character its source lost (4 Dec, audit T6): a U+FFFD or text decoded twice.
+6. No title or name in any catalog has a character its source lost (4 Dec, audit T6): a U+FFFD, text decoded twice, or a
+   "?" between two letters (audit T14).
 7. Of a series' copies of one episode, the radio build keeps the cleanest (5 Dec).
 8. Every side of the Gramophone's catalog has been measured (6 Dec), every year's and its Sunday hour's: the measuring
    that goes by what plays now (its catalog library) would leave a year's records unmeasured until they air, as it
@@ -200,13 +201,14 @@ print(f'6925: no show twice, among {len(shows)}')
 
 # 6. No title or name in any catalog has a character its source lost (audit T6, 4 Dec): a U+FFFD where the Library of
 # Congress's records dropped an accented letter ("Boh\ufffdme"), or text decoded twice over ("BohÃ¨me"). A builder puts
-# the right one back (research/jukebox/catalog.py's LOST) and this keeps a new one from reaching the air unseen.
-LOST = re.compile('\ufffd|Ã[\u0080-\u00bf]|â€')
+# the right one back (research/jukebox/catalog.py's LOST) and this keeps a new one from reaching the air unseen. The
+# Library's records lose a letter as a "?" too ("Karnawa?owy", audit T14), which no title has between two letters.
+LOST = re.compile('\ufffd|Ã[\u0080-\u00bf]|â€|(?<=[^\\W\\d_])\\?(?=[^\\W\\d_])')
 for path in sorted((ROOT / 'catalog').glob('*.json')):
     if path.name in ('measurements.json', 'levels.json', 'rights.json'):
         continue
     for m in re.finditer(r'"((?:[^"\\]|\\.)*)"', path.read_text(encoding='utf-8')):
-        check(not LOST.search(m.group(1)), f'catalog/{path.name}: a character lost in "{m.group(1)[:80]}"')
+        check(not LOST.search(m.group(1)) or '://' in m.group(1), f'catalog/{path.name}: a character lost in "{m.group(1)[:80]}"')
 print('catalogs: no character lost from a title or name')
 
 # 7. Of a series' copies of one episode (more.json, 5 Dec), the radio build keeps the cleanest where every copy is
@@ -280,6 +282,12 @@ twice = [k for k, v in twice.items() if v > 1 and k[0] and k[1]]
 check(not twice, f'catalog/storytime.json: {len(twice)} stories in more than one reading by their credited title and writer ({twice[:3]})')
 various = [p[2] for p in tales if p[3] == 'Various']
 check(not various, f'catalog/storytime.json: {len(various)} stories credited to "Various" ({various[:3]}): one story is by its writer, or no one')
+# A file whose tag names someone other than its writer is credited to its writer, as its title names them, and the
+# title is then without them (TAG_FIXES; Matt's calls of 12 Dec 2026): "Stiffner and Jim (Thirdly, Bill) by Henry
+# Lawson" was "A Highland Seer"'s, two of Anna Cora Mowatt's "Unknown"'s.
+fixed = {p[0]: p for p in tales if p[0] in lib.TAG_FIXES}
+check(len(fixed) == len(lib.TAG_FIXES) and fixed['cb021_15_various_64kb.mp3'][2:4] == ['Stiffner and Jim (Thirdly, Bill)', 'Henry Lawson']
+      and all(p[3] == lib.TAG_FIXES[f] and ' by ' not in p[2] for f, p in fixed.items()), f"a wrong tag's story credited to its writer: {list(fixed.values())}")
 print(f"Story Hour: {len(tales)} stories' titles without their writers, their credits without life dates, none by \"Various\"")
 
 # 10. The Gramophone's sides all measured, every year's and its Sunday hour's (6 Dec); one the measuring tried and couldn't

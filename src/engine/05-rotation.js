@@ -156,11 +156,15 @@ function buildWeek(S, week, P, soft, before) {
   const aired = new Map(spaced && before ? before.map(([k, ago]) => [k, -ago]) : []);
   const next = programStream(S, P, r, spaced, spaced && before ? before.map(([k]) => k) : []), who = (b) => b.pg.items[0].a, waiting = [];
   const hq = holTargets(S, week, P).map((h) => (h.pg ? h : { at: h.at, end: h.end, pg: { items: [h.item], meta: null }, exact: h.exact }));
+  // a week with classics at set times (HOL_SET), and those classics
+  const setWeek = hq.some((h) => h.set), setKeys = new Set(hq.filter((h) => h.set).map((h) => holKey(h.pg.items[0])));
   const wins = blockWindows(S, week, P); // the block's hours (blockTargets fills them), out of bounds to the rest
   const nightsOn = !!(P['night_' + S.key] && P['night_' + S.key].length); // a week of program blocks' nights (from 4 Jan 2027)
   // From noon on Christmas Eve to the end of Christmas Day the fills between programs are Christmas ones where the
-  // station has them (78s, poems).
-  const xfill = S.fill.some(([name]) => P['hol_' + name] && P['hol_' + name].length) ? S.fill.map(([name, max], i) => (P['hol_' + name] && P['hol_' + name].length ? poolOf('hol_' + name, max, 48) : pools[i])) : null;
+  // station has them (78s, poems). A classic at a set time is none of them in its week: taken out of the pool once the
+  // pool is drawn, so the others come in the order they would have.
+  const xpool = (name, max) => { const pl = poolOf('hol_' + name, max, 48); if (setKeys.size) { pl.pool.a = pl.pool.a.filter((x) => !setKeys.has(holKey(x))); pl.long = pl.pool.a.reduce((m, x) => Math.max(m, x.d), 0); } return pl; };
+  const xfill = S.fill.some(([name]) => P['hol_' + name] && P['hol_' + name].length) ? S.fill.map(([name, max], i) => (P['hol_' + name] && P['hol_' + name].length ? xpool(name, max) : pools[i])) : null;
   // Story Hour's children's hour (its nights of children's stories, from the week of 4 Jan 2027) has only children's
   // poems between its stories (Matt, 7 Dec 2026): the poems the catalog lists as its children's (P.kidPoems), and only in
   // a week that has such a night, so no other week's draws change.
@@ -198,10 +202,11 @@ function buildWeek(S, week, P, soft, before) {
     // starting at :00 does)
     const holStart = (h, hd, hpb) => (h.exact ? Math.max(Math.ceil(t), h.top ? h.at : h.at - hpb) : startFor(S, { pg: h.pg, d: hd }, t, least, hpb, soft, wins));
     for (let i = 0; i < hq.length; ) { const h = hq[i], hd = span(h); if (holStart(h, hd, breakFor(S, hd, PB)) < h.end) i++; else hq.splice(i, 1); }
-    // In a week of program blocks, a pick that would run into the next program with an exact time (a night's) gives way
-    // to the cheapest of the others waiting that ends before it, where one does, rather than leave the air until then
-    // to the fill (Story Hour's 7 PM hour, between its genre hours, would go to poems behind a story of an hour and a half).
-    if (nightsOn && pick >= 0) {
+    // In a week of program blocks, or one with classics at set times, a pick that would run into the next program with
+    // an exact time (a night's, a classic's) gives way to the cheapest of the others waiting that ends before it, where
+    // one does, rather than leave the air until then to the fill (Story Hour's 7 PM hour, between its genre hours, would
+    // go to poems behind a story of an hour and a half).
+    if ((nightsOn || setWeek) && pick >= 0) {
       const ex = hq.find((x) => x.exact);
       const endOf = (w) => { const wpb = breakFor(S, w.d, PB); return startFor(S, w, t, least, wpb, soft, wins) + wpb + w.d; };
       const exB = ex ? (ex.top ? ex.at : ex.at - breakFor(S, span(ex), PB)) : Infinity;
@@ -226,8 +231,16 @@ function buildWeek(S, week, P, soft, before) {
         else { const w = waiting[pick], wpb = breakFor(S, w.d, PB), WB = startFor(S, w, t, least, wpb, soft, wins), WE = WB + wpb + w.d; due = WB >= h.at - 900 || WE > h.at + 900; if (!due) nextE = WE; }
         if (due) { next = h; nextE = hB + hpb + hd; }
       } else if (pick >= 0) { const w = waiting[pick], wpb = breakFor(S, w.d, PB); nextE = startFor(S, w, t, least, wpb, soft, wins) + wpb + w.d; }
+      // So too, in a week with classics at set times, a holiday program due next that would run into one: another of
+      // the day's goes first, the first that ends before it, where one does (on Christmas Eve and Day every hour is the
+      // holiday's).
+      if (setWeek && ex && next && nextE > exB) {
+        const endAt = (h) => { const hd = span(h), hpb = breakFor(S, hd, PB); return holStart(h, hd, hpb) + hpb + hd; };
+        const alt = hq.find((x) => x !== next && !x.exact && x.end === ex.end && endAt(x) <= exB);
+        if (alt) { next = alt; nextE = endAt(alt); }
+      }
       if (ex && nextE > exB) { hq.splice(hq.indexOf(ex), 1); b = { pg: ex.pg, d: span(ex), passed: 0, at: ex.at, top: ex.top }; }
-      else if (next) { hq.shift(); b = { pg: next.pg, d: span(next), passed: 0, at: null }; }
+      else if (next) { hq.splice(hq.indexOf(next), 1); b = { pg: next.pg, d: span(next), passed: 0, at: null }; }
       else if (pick < 0) hq.length = 0; // none of the rest fit before the week ends
     }
     if (!b && pick < 0) { // nothing fits before the week ends: filler, hour by hour
