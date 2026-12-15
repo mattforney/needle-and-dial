@@ -354,11 +354,20 @@ def _otr_places(lib):
 
 def story_past(k):
     """Story Hour's genre hours and author hour as the snapshots of the block weeks before week k carry them (the
-    nights the page played): {week: [night, ...]}, a week without blocks an empty list. blocks.story_nights picks up
-    from them."""
+    nights the page played), or for a week whose snapshot has left the tree, as it was recorded then (archived_nights):
+    {week: [night, ...]}, a week without blocks an empty list. blocks.story_nights picks up from them."""
     import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
     k0 = date_week(blocks.START)
-    return {w: (s['catalog'].get('storytime') or {}).get('n', []) for w, s in load_snapshots() if k0 <= w < k}
+    past = {date_week(d): n for d, n in archived_nights().items()}  # weeks whose snapshots have left the tree
+    past.update({w: (s['catalog'].get('storytime') or {}).get('n', []) for w, s in load_snapshots()})
+    return {w: n for w, n in past.items() if k0 <= w < k}
+
+
+def archived_nights():
+    """Story Hour's nights of the weeks whose snapshots tools/snapshot_archive.py moved to their branch, as they aired:
+    {Monday: [night, ...]} (snapshots/archived/nights.json), so the weeks after them play on from them (story_past)."""
+    p = SNAPSHOTS / 'archived' / 'nights.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
 
 
 def otr_left_off(week, snapshots=None):
@@ -585,7 +594,8 @@ def in_effect(snaps, k):
 
 
 def dump_snapshot(snap):
-    """One station per line, and one Archive item's levels per line, so a diff shows what changed."""
+    """One station per line, and one Archive item's levels per line, so a diff shows what changed; and what came into
+    the week, one station a line (before: tools/snapshot.py)."""
     cat = snap['catalog']
     head = {'from': snap['from'], 'exclude': snap['exclude'], **{k: snap[k] for k in ('gap', 'brk') if snap.get(k)}}
     lines = [json.dumps(head, ensure_ascii=False, separators=(',', ':'))[:-1] + ',"catalog":{']
@@ -595,6 +605,9 @@ def dump_snapshot(snap):
     if lv:
         ids = sorted(lv)
         out += ',"levels":{\n' + '\n'.join(json.dumps(i, ensure_ascii=False) + ':' + json.dumps(lv[i], ensure_ascii=False, separators=(',', ':')) + (',' if n < len(ids) - 1 else '') for n, i in enumerate(ids)) + '\n}'
+    bf = snap.get('before')
+    if bf:
+        out += ',"before":{' + ','.join(json.dumps(d) + ':{\n' + ',\n'.join(json.dumps(k, ensure_ascii=False) + ':' + json.dumps(v, ensure_ascii=False, separators=(',', ':')) for k, v in bf[d].items()) + '\n}' for d in sorted(bf)) + '}'
     return out + '}\n'
 
 

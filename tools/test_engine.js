@@ -80,7 +80,9 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
     const dir = __dirname + '/../snapshots', weeks = require('./page_weeks.js').pageWeeks(__dirname + '/../dist/index.html', api).weeks;
     const repo = loadSnapshots(fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))));
     const mine = loadSnapshots(weeks), on = Object.keys(mine.before).map(Number), want = on.length ? spacingBefore(repo, Math.max(...on)) : {};
-    if (on.length !== 2 && on.length !== 3) bad(`the page's first week should carry the spacing's record for this week and the next two, from spacing's first: ${on.join(', ') || 'none'}`);
+    // (A later week drafted brings its own too, kept in its snapshot: audit P7.)
+    const k0 = mine[0].week, need = [k0, k0 + 1, k0 + 2].filter((w) => w >= api.FIRST.spacing);
+    if (!need.every((w) => on.includes(w))) bad(`the page's first week should carry the spacing's record for this week and the next two, from spacing's first: ${on.join(', ') || 'none'}`);
     // The Jukebox's records, from the file beside the page each week names, as the page loads them (loadCrate).
     for (const s of mine) if (s.juke) {
       const d = JSON.parse(fs.readFileSync(__dirname + '/../dist/' + s.juke.src, 'utf8')), mini = { juke: api.jukeItems(d.e) };

@@ -10,7 +10,8 @@ checks the files themselves:
 2. No file over 5 MB, but catalog/measurements.json, under 25 MB (12 MB for some 26,000 files on 4 Dec). Bulky
    research data goes in as .json.gz, as research/*/details.json.gz does.
 3. The files come to under 200 MB in all (120 MB until 8 Dec, when they were 88 MB: audit P4; each week's snapshot adds
-   about 3 MB, and the build replays every week since 7 Dec, so none leaves the tree yet).
+   about 3 MB. A week's snapshot keeps the tail of the week before, so old ones can move to a branch of their own:
+   tools/snapshot_archive.py, audit P7).
 4. catalog/measurements.json keeps a measured file a line (Matt's call, 5 Dec): 23 MB a field a line for 48,000
    files, 17.6 MB so, and a week's change still a few lines. Not gzipped: git can't diff a compressed file, so each
    change would store a whole new copy, 3.5 MB, where now it stores a few KB. tools/loudness_survey.js writes it so.
