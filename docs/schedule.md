@@ -68,7 +68,10 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     round's final half.
   - It holds across the week boundary: the page's first week carries what each station started in the last 12 hours
     of the week before (`spacingBefore`, worked out by `tools/tails.js` when the page is built), so a program from late
-    on a Sunday isn't played again early on the Monday.
+    on a Sunday isn't played again early on the Monday. Each week's snapshot keeps that tail of the week before, from
+    when it is drafted (`before`, audit P7), so a week is built from its own snapshot alone and older snapshots can
+    leave the tree (`tools/snapshot_archive.py`); `tools/pins.js` checks that what a snapshot keeps is what the week
+    before leaves.
   - Where every program the station could start next has played within 12 hours, the one that played longest ago goes.
     Over the eight weeks from 7 December that happens six times (four on KRCT, two on KTPA), never sooner than eight
     hours.
