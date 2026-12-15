@@ -786,6 +786,65 @@ async function weeksLater(browser) {
   return { name, ok: !problems.length, problems, log: logs.join('\n') };
 }
 
+// The Radio Log and a week not drafted yet (audit A13, 14 Dec 2026). On a page that carries only this week, the log
+// lists this week's days, and a day of next week says when its programs come instead of listing them from this week's
+// catalog, as it did; the page whose next week is drafted lists that day. In Central time, Sunday's listings stop at
+// the week's turn, at 11 PM, and the day says the rest comes with next week's.
+async function radioLogUndrafted(browser) {
+  const name = "the Radio Log: a week not drafted yet isn't listed, and its days say when it will be";
+  const problems = [], logs = [];
+  if (!FILES.length || !api.weekOf) return { name: name + ' (this page has its weeks written in)', ok: true, problems, log: '' };
+  const only = HTML.replace(/(<script id="catalog" type="application\/json">)[^<]*(<\/script>)/, (m, a, b) => a + JSON.stringify(OWN.slice(0, 1)) + b);
+  const mon = weekStart(api.weekOf(OWN[0].from)), turn = weekStart(api.weekOf(OWN[0].from) + 1), tuesday = mon + 36 * 3600; // Tuesday noon, Eastern
+  const open = async (html, timezoneId) => {
+    const ctx = await browser.newContext({ timezoneId }), t = { ctx, errors: [] };
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
+    await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
+    await serveWeeks(ctx);
+    await ctx.route('http://nd.test/version.json*', (r) => r.fulfill({ status: 404, body: 'not found' }));
+    t.page = await ctx.newPage();
+    t.page.on('pageerror', pageError(t.errors));
+    await t.page.goto('http://nd.test/?debug=1&at=' + encodeURIComponent(new Date(tuesday * 1000).toISOString()));
+    t.ok = await started(t.page, 15000);
+    return t;
+  };
+  const day = (t, k) => t.page.evaluate((k) => {
+    document.querySelector(`#rlDays button[data-day="${k}"]`).click();
+    const body = document.querySelector('#rlBody'); // every hour's listings, the folded ones hidden
+    return { at: [...body.querySelectorAll('li')].map((li) => +li.dataset.at), text: body.textContent };
+  }, k);
+  const close = async (t, label) => { logs.push(`--- ${label}\n` + (await t.page.evaluate(() => (window.SKY ? window.SKY.log() : '')))); for (const e of t.errors) problems.push(`${label}: page error: ${e}`); await t.ctx.close(); };
+  const SOON = 'Next week’s programs are posted on Saturday.';
+  let t = await open(only, 'America/New_York');
+  if (!t.ok) problems.push('this week only, Eastern: the radio never started');
+  else {
+    const today = await day(t, 0), sunday = await day(t, 5), monday = await day(t, 6);
+    if (!today.at.length) problems.push('this week only: Tuesday lists nothing');
+    if (!sunday.at.length || sunday.text.includes(SOON)) problems.push(`this week only: Sunday lists ${sunday.at.length} programs${sunday.text.includes(SOON) ? ' and says next week\'s come on Saturday' : ''}`);
+    if (monday.at.length || !monday.text.includes(SOON)) problems.push(`this week only: next Monday lists ${monday.at.length} programs, and says ${JSON.stringify(monday.text.slice(0, 80))}`);
+  }
+  await close(t, 'this week only, Eastern');
+  t = await open(only, 'America/Chicago');
+  if (!t.ok) problems.push('this week only, Central: the radio never started');
+  else {
+    const sunday = await day(t, 5);
+    if (!sunday.at.length) problems.push('this week only, Central: Sunday lists nothing');
+    if (sunday.at.some((at) => at >= turn)) problems.push(`this week only, Central: Sunday lists ${sunday.at.filter((at) => at >= turn).length} programs from the week's turn on, next week's`);
+    if (!sunday.text.includes(SOON)) problems.push('this week only, Central: Sunday doesn\'t say the rest of it comes with next week\'s');
+  }
+  await close(t, 'this week only, Central');
+  if (OWN.length > 1 && api.weekOf(OWN[1].from) === api.weekOf(OWN[0].from) + 1) {
+    t = await open(HTML, 'America/New_York');
+    if (!t.ok) problems.push('next week drafted: the radio never started');
+    else {
+      const monday = await day(t, 6);
+      if (!monday.at.length || monday.text.includes(SOON)) problems.push(`next week drafted: next Monday lists ${monday.at.length} programs${monday.text.includes(SOON) ? ' and says they come on Saturday' : ''}`);
+    }
+    await close(t, 'next week drafted');
+  }
+  return { name, ok: !problems.length, problems, log: logs.join('\n') };
+}
+
 // Each station's records in a file of their own (audit P5, 8 Dec 2026): the Gramophone's held back seven seconds, the
 // radio starts without it after PART_WAIT, every other station on the dial, the needle on its frequency saying it's
 // tuning in; then it comes in and goes on the dial in its place.
@@ -1984,6 +2043,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ["the page's weeks fail twice: it says it's waiting, asks again 2 and 10 s on, then starts", () => weeksRetry(browser)],
     ['a page whose weeks are gone, with a newer build out: it loads that once, not over and over', () => weeksStale(browser)],
     ['a later week: asked for when the Radio Log or the clock needs it, not as the page starts', () => weeksLater(browser)],
+    ["the Radio Log: a week not drafted yet isn't listed, and its days say when it will be", () => radioLogUndrafted(browser)],
     ["a station's file late: the radio starts with the others, and it comes on the dial when its file is in", () => partsLate(browser)],
     ['a story in parts: the dial and the Radio Log name the story, the card the story and its part', () => storyInParts(browser)],
     ["a record in parts: the card and the dial's row give the side", () => recordSides(browser)],
