@@ -3492,11 +3492,68 @@
     "p": [
      {
       "i": "kcaa-imus-20130104",
-      "e": "20130104.mp3|7483|Friday 4 January 2013"
+      "e": "20130104.mp3|7483|Friday 4 January 2013|386|959.4",
+      "due": 386
      },
      {
       "i": "kcaa-imus-20130104",
-      "e": "20130104.mp3|7483|Friday 4 January 2013 (again, from the top)|0|1817"
+      "e": "20130104.mp3|7483|Friday 4 January 2013|1243.3|1531.1",
+      "due": 1243
+     },
+     {
+      "i": "kcaa-imus-20130104",
+      "e": "20130104.mp3|7483|Friday 4 January 2013|1799.7|3032.1",
+      "due": 1800
+     },
+     {
+      "i": "kcaa-imus-20130104",
+      "e": "20130104.mp3|7483|Friday 4 January 2013|3323|3370.7",
+      "due": 3323
+     },
+     {
+      "i": "kcaa-imus-20130104",
+      "e": "20130104.mp3|7483|Friday 4 January 2013|3972|4866.8",
+      "due": 3972
+     },
+     {
+      "i": "kcaa-imus-20130104",
+      "e": "20130104.mp3|7483|Friday 4 January 2013|5082.3|5172.6",
+      "due": 5082
+     },
+     {
+      "i": "kcaa-imus-20130104",
+      "e": "20130104.mp3|7483|Friday 4 January 2013|5177|5355.5",
+      "due": 5177
+     },
+     {
+      "i": "kcaa-imus-20130104",
+      "e": "20130104.mp3|7483|Friday 4 January 2013|5652|5989.2",
+      "due": 5652
+     },
+     {
+      "i": "kcaa-imus-20130104",
+      "e": "20130104.mp3|7483|Friday 4 January 2013|6287.8|7222.2",
+      "due": 6288
+     },
+     {
+      "i": "kcaa-imus-20130104",
+      "e": "20130104.mp3|7483|Friday 4 January 2013 (again, from the top)|386|959.4",
+      "due": 11186
+     },
+     {
+      "i": "kcaa-imus-20130104",
+      "e": "20130104.mp3|7483|Friday 4 January 2013 (again, from the top)|1243.3|1531.1",
+      "due": 12043
+     },
+     {
+      "i": "kcaa-imus-20130104",
+      "e": "20130104.mp3|7483|Friday 4 January 2013 (again, from the top)|1799.7|3032.1",
+      "due": 12600
+     },
+     {
+      "i": "kcaa-imus-20130104",
+      "e": "20130104.mp3|7483|Friday 4 January 2013 (again, from the top)|3323|3370.7",
+      "due": 14123
      }
     ]
    },
