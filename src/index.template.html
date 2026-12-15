@@ -997,12 +997,21 @@ function annPrep(S, c, room) {
   }).catch((err) => { e.failed = performance.now(); dlog(`couldn't ready ${S.call} ${c.id} for its break: ${(err && err.message) || err}`); });
   return e;
 }
-// The station's next break, among what's coming up, readied for its slot.
+// The station's next break, among what's coming up, readied for its slot: past the week's end, among the next week's
+// first pieces, once the page has that week (not one still in LATER, whose schedule is only drafted till it's in).
+// Looking only in the week on the air, the break that opens a week played straight from its file (14 Dec 2026).
 function annAhead(S, c) {
-  for (let j = c.i + 1; j < Math.min(c.segs.length, c.i + 16); j++) {
-    const g = c.segs[j];
+  let segs = c.segs, base = c.base, j = c.i + 1;
+  for (let n = 0; n < 15; n++, j++) {
+    if (j >= segs.length) {
+      const w = c.week + 1;
+      if (segs !== c.segs || (LATER.length && weekOf(LATER[0].from) <= w)) return;
+      segs = SCH.forWeek(S, w); base = weekStart(w); j = 0;
+      if (!segs.length) return;
+    }
+    const g = segs[j];
     if (g.k !== 'id' && g.k !== 'imaging') continue;
-    const pick = annChoose(ANN[S.key] || {}, g, g.d, zoneAt(c.base + g.s));
+    const pick = annChoose(ANN[S.key] || {}, g, g.d, zoneAt(base + g.s));
     if (pick) annPrep(S, pick, g.d);
     return;
   }
