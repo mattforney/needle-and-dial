@@ -31,7 +31,7 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
 // written as \u003c), and no script element holds '<!--' or '<script', which would keep the browser from ending it at
 // its '</script>'. So the page has the script elements the template has, each ending where the template ends it.
 {
-  const tpl = fs.readFileSync(__dirname + '/../src/index.template.html', 'utf8'), opens = (h) => (h.match(/<script\b/gi) || []).length;
+  const tpl = require('./page_source').template(), opens = (h) => (h.match(/<script\b/gi) || []).length;
   if (opens(html) !== opens(tpl)) bad(`the page has ${opens(html)} script elements; the template, ${opens(tpl)}`);
   for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script/gi)) {
     const what = (/id="([^"]+)"/.exec(attrs) || [])[1] || 'the page script';

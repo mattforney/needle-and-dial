@@ -1,6 +1,6 @@
 # The form behind the Report link on the radio's card. The link fills in every field from station
 # down with what was playing when it was pressed; the listener picks a reason and may add a note.
-# The page fills fields by their ids (reportURL in src/index.template.html), so keep the two in step;
+# The page fills fields by their ids (reportURL in src/page/15-report.js), so keep the two in step;
 # tools/test_report_form.js and the playback checks test that.
 name: Report a broadcast
 description: Flag something that played on Needle & Dial for review, such as offensive content, a rights problem or a broken recording.
