@@ -113,7 +113,7 @@ The build gives every page a content security policy, in a meta tag right after 
 
 Where each part stands, as of 7 December 2026.
 
-1. **Foundations** (done, 25–26 Nov 2026): this repo, hosting, a catalog per station frozen weekly in `snapshots/`, a weekly check of every Archive file, and a code audit every Tuesday from 8 Dec.
+1. **Foundations** (done, 25–26 Nov 2026): this repo, hosting, a catalog per station frozen weekly in `snapshots/`, a weekly check of every Archive file, and a code audit every week (Tuesdays from 8 Dec, Monday afternoons from 14 Dec).
 2. **On-air fixes** (done, 26–27 Nov): playback with the phone locked, programs on the hour, legal IDs at the top of the hour, a full program guide, loudness matched across recordings; Eastern time with daylight saving from 7 Dec.
 3. **Sound and look** (done, 30 Nov to 7 Dec): a new interface, recorded announcers and jingles, a shortwave band, and three new stations: Mission Control, the Jukebox (the National Jukebox's records) and 6925 (numbers and pirates).
 4. **Programming** (from the week of 4 Jan 2027): spoken word scheduled as a station would schedule it (Matt, 5 Dec): each series on the night of the week it first aired, weekend marathons of one series, Story Hour's evenings by kind of story with a writer of the week and poems between the stories, and the Gramophone's Sunday-morning hour of sacred records, from 10 Jan. Since 5 Dec each old-time radio series plays in air-date order, from where the week before left it. From 14 Dec, promos in the station breaks name what's coming, the Christmas programs first.

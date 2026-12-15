@@ -169,5 +169,83 @@ const stop = before ? (before.skip || 0) + (at - before.at) - (before.lead || 0)
 if (!after || Math.abs((after.skip || 0) - stop) > 5) bad(`KAPO: the tape it broke into (${before ? before.f : '?'}, stopped at ${stop}) resumes ${after ? 'at ' + after.skip + ' from ' + clock(after.at) : 'never'}`);
 ok(`KAPO: Apollo 8's Christmas Eve tape from ${first ? clock(first.at) : '?'}; ${before ? before.id + ' ' + before.f : '?'} picks up at ${after ? clock(after.at) : '?'} where it stopped`);
 
+// One order for the season (Matt's call of 15 Dec 2026; holLists): the days before HOL_ONE_ORDER keep the draws they
+// aired with; from it a station's programs of a kind come in one order, each day the next ones on from where the day
+// before stopped (across the weeks too), none twice before all have come round, what the days before played last.
+{
+  const poolOf = (st, P) => ({ storytime: P.hol_stories, gramophone: P.hol_g78, jukebox: P.hol_juke, tapers: P.hol_shows })[st.key] || P['hol_' + st.key];
+  const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+  const key = (x) => (x.f ? x.id + '/' + x.f : x.items[0].id + '/' + x.items[0].f);
+  const Pw = (w) => snaps.reduce((p, s) => (s.week <= w ? s.P : p), snaps[0].P);
+  const gate = api.HOL_ONE_ORDER, problems = [];
+  if (!(gate >= '2026-12-16' && gate <= '2026-12-23')) problems.push(`HOL_ONE_ORDER ${gate}: the 14th and 15th aired with their own draws, and keep them; the order starts before Christmas Eve`);
+  let stations = 0, days = 0;
+  for (const st of api.STATIONS) {
+    if (!W.some((w) => (poolOf(st, Pw(w)) || []).length)) continue;
+    stations++;
+    const kinds = {}, before = {}; // per kind: the dealt programs from the gate, in order, and the order's length; what the days before it played
+    for (const w of W) {
+      const P = Pw(w), pool = poolOf(st, P);
+      if (!pool || !pool.length) continue;
+      const lists = api.holLists(st, P, pool, day(api.weekStart(w) + 6 * 86400 + 3600));
+      const targets = api.holTargets(st, w, P).filter((h) => !h.pg || !h.pg.items[0].cd);
+      for (let d = 0; d < 7; d++) {
+        const ymd = day(api.weekStart(w) + d * 86400 + 3600), hd = api.holDay(st, P, ymd);
+        if (!hd) continue;
+        days++;
+        const list = lists.get(ymd) || [], md = ymd.slice(5);
+        const ok = (x) => x.hk === hd.k && !x.ser && (st.key !== 'tapers' || md !== '12-31' || x.nye != null);
+        // what holTargets put on the day, from the season's programs (not the countdown serials, nor A Christmas Carol's parts)
+        const put = targets.filter((h) => day(api.weekStart(w) + h.at) === ymd).map((h) => (h.item && pool.includes(h.item) ? h.item : pool.find((x) => x.items && h.pg && x.items[0] === h.pg.items[0]))).filter(Boolean);
+        if (ymd < gate) {
+          const rec = P.holAired && P.holAired[st.key]; // what aired, as recorded; else as drawn here
+          for (const x of rec ? pool.filter((y) => y.hk === hd.k && rec.includes(key(y))) : put) (before[hd.k] || (before[hd.k] = new Set())).add(key(x));
+          const drawn = shuf(pool.filter(ok), api.rng(api.hash(st.key + ymd)));
+          if (list.map(key).join() !== (st.key === 'tapers' ? drawn.slice(0, 1) : drawn).map(key).join()) problems.push(`${st.call} ${ymd}: not the day's own draw`);
+          continue;
+        }
+        if (!pool.some((x) => x.hk === hd.k && !x.ser)) { if (list.length || put.length) problems.push(`${st.call} ${ymd}: programs of a kind it has none of`); continue; }
+        const k = kinds[hd.k] || (kinds[hd.k] = { dealt: [], order: null, size: pool.filter((x) => x.hk === hd.k && !x.ser).length });
+        if (st.key === 'tapers') { // its one concert a day: the 31st's with midnight in it, none twice
+          if (list.length !== 1 || !ok(list[0]) || put.length !== 1 || put[0] !== list[0]) problems.push(`${st.call} ${ymd}: not one concert, the next in the order`);
+          k.dealt.push(...put.map(key));
+          continue;
+        }
+        if (!k.order) k.order = list.map(key);
+        const at = k.order.indexOf(list.length ? key(list[0]) : '');
+        const rot = at < 0 ? null : k.order.slice(at).concat(k.order.slice(0, at));
+        if (!rot || rot.join() !== list.map(key).join()) problems.push(`${st.call} ${ymd}: its list isn't the season's order from where it starts`);
+        if (put.map(key).join() !== list.slice(0, put.length).map(key).join()) problems.push(`${st.call} ${ymd}: the day's programs aren't the next ones in the order`);
+        if (k.next != null && list.length && key(list[0]) !== k.next) problems.push(`${st.call} ${ymd}: starts at ${key(list[0])}, not where the day before stopped (${k.next})`);
+        k.next = rot && rot.length ? rot[put.length % rot.length] : null;
+        k.dealt.push(...put.map(key));
+      }
+    }
+    for (const [kind, k] of Object.entries(kinds)) {
+      const first = k.dealt.slice(0, k.size);
+      if (new Set(first).size !== first.length) problems.push(`${st.call} ${kind}: a program again before all ${k.size} had come round (${first.length - new Set(first).size} of the first ${first.length})`);
+      const early = first.slice(0, k.size - (before[kind] ? before[kind].size : 0)).filter((x) => before[kind] && before[kind].has(x));
+      if (early.length) problems.push(`${st.call} ${kind}: ${early.length} the days before ${gate} played came round again before the rest (${early[0]})`);
+    }
+  }
+  // What aired before the order (catalog/holiday.json aired) is what the live week of 14 Dec drew on those days, from
+  // its own snapshot: the record the order puts last.
+  const live = path.join(ROOT, 'snapshots', '2026-12-14.json');
+  let recorded = 0;
+  if (fs.existsSync(live) && H.aired) {
+    const ls = api.loadSnapshots([JSON.parse(fs.readFileSync(live, 'utf8'))]), w14 = ls[0].week, P14 = ls[0].P;
+    for (const st of api.STATIONS) {
+      const pool = poolOf(st, P14);
+      if (!pool || !pool.length) continue;
+      const drew = api.holTargets(st, w14, P14).filter((h) => day(api.weekStart(w14) + h.at) < gate)
+        .map((h) => (h.item && pool.includes(h.item) ? h.item : pool.find((x) => x.items && h.pg && x.items[0] === h.pg.items[0]))).filter(Boolean).map(key);
+      recorded += drew.length;
+      if (drew.join() !== (H.aired[st.key] || []).join()) problems.push(`${st.call}: catalog/holiday.json's aired isn't what 14 Dec's snapshot drew before ${gate} (${drew.length} drawn, ${(H.aired[st.key] || []).length} recorded)`);
+    }
+  }
+  if (problems.length) for (const m of problems.slice(0, 12)) bad(m);
+  else ok(`one order for the season: ${stations} stations, ${days} holiday days, the days before ${gate} as drawn (${recorded} programs, as recorded), from it each day the next in the order, none twice before all had come round`);
+}
+
 console.log(fail ? `${fail} HOLIDAY CHECKS FAILED` : 'ALL HOLIDAY CHECKS PASSED');
 process.exitCode = fail ? 1 : 0;

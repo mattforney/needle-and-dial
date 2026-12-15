@@ -42,6 +42,10 @@
 - Tuning in seeks into the middle of a file, and that seek takes a few seconds to load on a phone, so the page aims it
   ahead by the median of this device's last five tune-in load times (3 seconds until it has one). Otherwise the
   station would run that far behind the schedule and lose the end of the program.
+- A file more than 4 seconds off the schedule is sought back into step. Where a seek doesn't take (a server or a
+  proxy that answers a range request with the whole file), the page tries three times, then plays the file on from
+  where it is and says so once in its log, rather than seeking five times a second for the rest of the slot (audit
+  A14; the playback check "a server that ignores ranges").
 
 ## Levels
 

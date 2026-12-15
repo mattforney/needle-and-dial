@@ -53,7 +53,10 @@ A branch can be heard on the site before it's merged, at `preview/<branch>/` bes
   debug copy, the levels preview and the next-station page. Search engines are asked to leave it out, and it never
   loads the live site's newer builds.
 - CI's publish replaces the site whole each time, all but the previews of branches still on GitHub, which
-  `tools/pages.py` carries over. So a preview lasts until its branch is deleted, which on merging is at once.
+  `tools/pages.py` carries over. So a preview lasts until its branch is deleted, which on merging is at once. Each
+  preview carries its own copy of the page's recordings, about 40 MB, so the publish says how big the site is, its
+  previews apart, and warns past 500 MB, half GitHub's limit for a site (`tools/pages.py size`; audit P6): delete the
+  branches whose previews are done with.
 - A preview is on the live site's address, so in a browser it shares the live page's saved settings: one that saves
   them differently can reset them.
 - Its build job reads; the one that writes touches only `preview/<branch>/` on `gh-pages` and the pull request's
