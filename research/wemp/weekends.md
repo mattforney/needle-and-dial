@@ -75,13 +75,13 @@ Its third hour is the next week's Monday midnight to 1 AM:
 | Sun 27 Dec 2026 | Peter Maxwell Slattery - ECETI Australia | The Kingdom of Nye | Friday 28 Dec 2018, 1 day later | 3.98 | — (its own points: 8 stretches, her 7 breaks cut, 26 min) |
 | Sat 02 Jan 2027 | Wayne Mallows - Vampyre Tales | Midnight in the Desert | Tuesday 2 Jan 2018, the same date | 3.23 | 37 min |
 
-Her nights on their own points (`tools/wemp_points.py`'s `pods_cuts()`, from Matt's calls on 19 Dec 2018's, `research/wemp/wade_heard.json`): each break's commercials cut, what's left due where it was, so WEMP's breaks fall where hers did. A night whose breaks weren't found keeps WEMP's top of the hour. The cuts, from and to, hours, minutes and seconds into the file:
+Her nights on their own points (`tools/wemp_points.py`'s `pods_cuts()`, from Matt's calls in `research/wemp/wade_heard.json`: a break he heard as he called it, the others where the commercials he cut lie in them): each break's commercials cut, what's left due where it was, so WEMP's breaks fall where hers did. A night whose breaks weren't found keeps WEMP's top of the hour. The cuts, from and to, hours, minutes and seconds into the file:
 
-- Thu 13 Dec 2018: 0:27:53–0:31:33, 0:57:11–1:01:08, 1:26:25–1:30:39, 1:59:13–2:03:20, 2:28:05–2:30:53, 2:58:01–3:01:37, 3:27:19–3:31:17
-- Wed 19 Dec 2018: 0:27:31–0:31:28, 0:57:35–1:01:12, 1:27:48–1:31:41, 1:58:21–2:02:07, 2:28:25–2:32:10, 2:58:35–3:02:29, 3:27:53–3:31:33
-- Thu 20 Dec 2018: 0:27:38–0:31:15, 0:57:24–1:01:21, 1:28:05–1:31:42, 1:57:46–2:01:39, 2:27:52–2:31:32, 2:57:51–3:01:57, 3:27:29–3:31:41
-- Thu 27 Dec 2018: 0:27:31–0:31:11, 0:57:17–1:00:49, 1:27:45–1:31:31, 1:57:57–2:01:50, 2:28:41–2:32:26, 2:57:37–3:01:38, 3:28:02–3:31:59
-- Fri 28 Dec 2018: 0:27:45–0:31:22, 0:57:49–1:01:34, 1:27:41–1:31:35, 1:57:52–2:01:38, 2:28:32–2:32:29, 2:57:30–3:01:10, 3:27:35–3:31:08
+- Thu 13 Dec 2018: 0:27:53–0:31:34, 0:57:11–1:01:07, 1:26:25–1:30:27, 1:59:13–2:03:17, 2:28:04–2:30:56, 2:58:02–3:01:35, 3:27:18–3:31:19
+- Wed 19 Dec 2018: 0:27:31–0:31:27, 0:57:35–1:01:13, 1:27:48–1:31:42, 1:58:21–2:02:08, 2:28:25–2:32:11, 2:58:35–3:02:30, 3:27:53–3:31:34
+- Thu 20 Dec 2018: 0:27:38–0:31:16, 0:57:24–1:01:20, 1:28:05–1:31:43, 1:57:46–2:01:40, 2:27:52–2:31:33, 2:57:51–3:01:55, 3:27:29–3:31:31
+- Thu 27 Dec 2018: 0:27:31–0:31:12, 0:57:17–1:00:50, 1:27:45–1:31:32, 1:57:57–2:01:51, 2:28:41–2:32:27, 2:57:37–3:01:35, 3:28:02–3:31:58
+- Fri 28 Dec 2018: 0:27:45–0:31:23, 0:57:49–1:01:35, 1:27:41–1:31:36, 1:57:52–2:01:39, 2:28:32–2:32:28, 2:57:30–3:01:11, 3:27:35–3:31:09
 
 ## The replays, 5 to 9 AM
 
