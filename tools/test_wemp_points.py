@@ -13,9 +13,11 @@
     past Imus's bumper, not to a repeated morning's show); KCAA's top of each hour cut from its first spot after Imus's
     last to a second before his intro, its breaks with the news between their spots, edges at Imus's bumpers and in
     pauses; what's left due where it was, then again from the top; and on Matt's two mornings as measured, his calls;
-  - Heather Wade's breaks: the pods of commercials Matt heard, their breaks and margins; each night's breaks, a pod laid
-    where it fits best by loudness (a fair likeness placed, a weak one or one past its break not: the margins); on his
-    night as measured, his calls, and on another of hers, six of its seven breaks placed from his pods.
+  - Heather Wade's breaks: Matt's calls read from the first second named to the end of the last, what he kept kept; the
+    pods of commercials he heard, on every night he heard, their breaks (judged where he heard them) and margins; each
+    night's breaks, a break he heard cut as he called it, the others a pod laid where it fits best by loudness (a fair
+    likeness placed, a weak one or one past its break not: the margins); notes held aren't used; on his nights as
+    measured, his calls, and on 28 Dec 2018's, the six breaks he didn't hear placed from his pods.
 python3 tools/test_wemp_points.py
 """
 import json, os, sys, tempfile
@@ -214,20 +216,39 @@ heard_w = {('h', 'h.mp3'): [[0, 30, 'keep', 'intro'], [100, 109, 'keep', 'bumper
                             [1900, 1914, 'keep', 'bumper'], [1915, 2170, 'cut', ''], [2171, 2190, 'keep', 'bumper']]}
 wn = night('n', [[0, 30, 31], [500, 800, 30], [3000, 3260, 30], [3290, 3300, 30], [5000, 5300, 30], [6000, 6300, 30], [6600, 6900, 30]],
            {512: pod1, 5070: pod2, 6010: weak, 6612: fair})
+calls_cut = P.called_cuts([[100, 109, 'keep', ''], [110, 379, 'cut', ''], [380, 399, 'cut', ''], [400, 410, 'keep', ''],
+                           [600, 700, 'cut', ''], [695, 697, 'keep', '']])
+check(calls_cut == [[110, 400], [600, 695], [698, 701]],
+      f"a call from the second it names first to the end of its last, two that meet one, a keep inside a cut kept: {calls_cut}")
 model = P.pods_model({'files': [wh, wn]}, heard_w)
-check(model['breaks'] == {30} and model['lead'] == 10 and model['tail'] == 20 and [(a, n) for a, n, _ in model['pods']] == [(110, 270), (1915, 255)],
+check(model['breaks'] == {30} and model['lead'] == 10 and model['tail'] == 19 and [(a, n) for a, n, _ in model['pods']] == [(110, 271), (1915, 256)],
       f"the heard night's pods, its break clusters and their tightest margins: {model['breaks']}, {model['lead']}, {model['tail']}")
-check(P.pods_cuts(wh, model) == [[110.0, 380.0], [1915.0, 2170.0]], f"the heard night cut as Matt cut it: {P.pods_cuts(wh, model)}")
+check(P.pods_cuts(wh, model, heard_w[('h', 'h.mp3')]) == [[110.0, 381.0], [1915.0, 2171.0]],
+      f"the heard night cut as Matt cut it: {P.pods_cuts(wh, model, heard_w[('h', 'h.mp3')])}")
 cn = P.pods_cuts(wn, model)
-check(cn[0] == [512.0, 782.0], f'a pod heard, laid where it fits in another night: {cn[:1]}')
-check(cn[1] == [3008, 3282], f"a break no pod fits (its two stretches one): the stretch but for the pods' margins, less {P.POD_SAFE}: {cn[1:2]}")
-check(cn[2] == [5008, 5282], f'a pod that fits only past its break: the margins again: {cn[2:3]}')
+check(cn[0] == [512.0, 783.0], f'a pod heard, laid where it fits in another night: {cn[:1]}')
+check(cn[1] == [3008, 3283], f"a break no pod fits (its two stretches one): the stretch but for the pods' margins, less {P.POD_SAFE}: {cn[1:2]}")
+check(cn[2] == [5008, 5283], f'a pod that fits only past its break: the margins again: {cn[2:3]}')
 rw, rf = (P.pod_fit(wn['lv'], model['pods'][0], a, a + 300)[0] for a in (6000, 6600))
-check(0.3 < rw < 0.5 and 0.7 < rf < 0.9 and cn[3] == [6008, 6282] and cn[4] == [6612.0, 6882.0],
+check(0.3 < rw < 0.5 and 0.7 < rf < 0.9 and cn[3] == [6008, 6283] and cn[4] == [6612.0, 6883.0],
       f"a pod as like as {rf:.2f} placed, one as like as {rw:.2f} not (the margins): {cn[3:]}")
 check(P.pods_cuts(night('e', [[0, 30, 31]], {}), model) is None, 'no break found: not measured')
 check(P.pods_model({'files': [wn]}, heard_w) is None, 'no night heard: no model')
-# Matt's night as measured cut as he cut it, and another night's breaks placed from his pods
+# a night he heard some of: the breaks he heard as he called them, though a pod fits them; the rest from the pods
+cs = P.pods_cuts(wn, model, [[505, 790, 'cut', ''], [791, 800, 'keep', ''], [3001, 3010, 'keep', '']])
+check(cs[0] == [505.0, 791.0] and cs[1] == [3011, 3283] and cs[2:] == cn[2:],
+      f"a break he heard cut as he called it, not where its pod fits; his keep kept from a break he didn't hear: {cs[:2]}")
+# a second night heard: its pods join the first's, and its breaks are judged only where he heard them
+wm = night('m', [[0, 30, 31], [900, 1200, 30]] + [[s, s + 300, 30] for s in (2000, 3000, 4000, 5000)], {912: noise(41, 260)})
+model_m = P.pods_model({'files': [wh, wm]}, {**heard_w, ('m', 'm.mp3'): [[905, 1180, 'cut', ''], [1181, 1200, 'keep', '']]})
+check([(a, n) for a, n, _ in model_m['pods']] == [(110, 271), (1915, 256), (905, 276)] and model_m['breaks'] == {30} and model_m['tail'] == 19,
+      f"pods from both nights heard, the break unheard on the second not counted against its cluster: {[(a, n) for a, n, _ in model_m['pods']]}, {model_m['breaks']}")
+with tempfile.TemporaryDirectory() as td:
+    hp = os.path.join(td, 'w_heard.json')
+    with open(hp, 'w', encoding='utf-8') as f:
+        json.dump({'_': '', 'w': {'a.mp3': {'heard': [[1, 2, 'cut', '']]}, 'b.mp3': {'hold': 'asked', 'heard': [[1, 2, 'cut', '']], 'through': True}}}, f)
+    check(set(P.heard_calls(hp)) == {('w', 'a.mp3')} and P.heard_through(hp) == set(), f'notes held are not used: {set(P.heard_calls(hp))}')
+# Matt's nights as measured cut as he cut them, and the breaks of 28 Dec 2018's he didn't hear placed from his pods
 with open(os.path.join(root, 'tools', 'fixtures', 'wade-two-nights.json')) as f:
     two_w = json.load(f)
 for x in two_w['files']:
@@ -238,17 +259,19 @@ for x in two_w['files']:
 heard_w2 = P.heard_calls(os.path.join(root, 'research', 'wemp', 'wade_heard.json'))
 model2 = P.pods_model(two_w, heard_w2)
 for x in two_w['files']:
-    cs = P.pods_cuts(x, model2)
-    calls = heard_w2.get((x['i'], x['f']))
-    if calls:
-        for a, b, call, what in calls:
-            share = over(a, b, cs) / (b - a)
-            check(share >= 0.95 if call == 'cut' else share <= 0.05, f"{x['dt']} {a}-{b} {call} ({what}): {share:.2f} of it cut")
+    calls = heard_w2.get((x['i'], x['f'])) or []
+    cs, mine = P.pods_cuts(x, model2, calls), P.called_cuts(calls)
+    for a, b, call, what in calls:  # a cut call all cut but what he kept of it (19 Dec's 31:27-31:28), a keep call none
+        share = over(a, b + 1, cs) / (over(a, b + 1, mine) if call == 'cut' else b + 1 - a)
+        check(share == 1 if call == 'cut' else share == 0, f"{x['dt']} {a}-{b} {call} ({what}): {share:.2f} of it cut")
+    rest = [(s, t) for s, t in P.pod_blocks(x, model2['breaks']) if not any(a < t and s < b for a, b in mine)]
+    if x['dt'] == '2018-12-28':
+        fits = [max(P.pod_fit(x['lv'], p, s, t)[0] for p in model2['pods']) for s, t in rest]
+        check(len(cs) == 7 and len(rest) == 6 and all(r >= 0.85 for r in fits),
+              f"{x['dt']}: its seven breaks, the six he didn't hear each a pod he heard: {[round(r, 2) for r in fits]}")
+        placed = [max(P.pod_fit(x['lv'], p, s, t) + (p[1],) for p in model2['pods']) for s, t in rest]
+        check(all([float(k), float(k + n)] in cs for r, k, n in placed), f"{x['dt']}: those six cut where his pods lie in them: {cs}")
     else:
-        fits = [max(P.pod_fit(x['lv'], p, s, t)[0] for p in model2['pods']) for s, t in P.pod_blocks(x, model2['breaks'])]
-        check(len(cs) == 7 and sum(r >= 0.85 for r in fits) == 6, f"{x['dt']}: its seven breaks, six of them a pod Matt heard: {[round(r, 2) for r in fits]}")
-        placed = [max(P.pod_fit(x['lv'], p, s, t) + (p[1],) for p in model2['pods']) for s, t in P.pod_blocks(x, model2['breaks'])]
-        check(all(c == [float(k), float(k + n)] for c, (r, k, n) in zip(cs, placed, strict=True) if r >= 0.85),
-              f"{x['dt']}: those six cut where Matt's pods lie in them: {cs}")
+        check(not rest and len(cs) == 7, f"{x['dt']}: every break heard: {cs}")
 print(f'{len(fails)} FAILURES' if fails else 'own points: all held')
 sys.exit(1 if fails else 0)

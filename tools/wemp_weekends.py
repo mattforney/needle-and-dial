@@ -58,9 +58,9 @@ counts if both its hours are there.
 
 The clocks, until each show's own is measured from its recordings: Heather Wade's recordings run about as long as her
 show did, her own breaks in them, twice an hour at about :27:30 and :57:30. Where the clocks survey finds them
-(DATA/clocks_wade.json.gz; Matt's calls of 13 Dec 2026 on 19 Dec 2018's night, research/wemp/wade_heard.json, give
-where each pod of commercials begins and ends: tools/wemp_points.py pods_cuts()), her commercials are cut and what's
-left plays due where it was, so WEMP's breaks fall where hers did; a night whose breaks weren't found plays whole, WEMP
+(DATA/clocks_wade.json.gz; Matt's calls, research/wemp/wade_heard.json, give where each pod of commercials begins
+and ends, and a break he heard is cut as he called it: tools/wemp_points.py pods_cuts()), her commercials are cut and
+what's left plays due where it was, so WEMP's breaks fall where hers did; a night whose breaks weren't found plays whole, WEMP
 adding only its top of the hour (6:00, the legal ID and the news). Midnight in the Desert is on its own points (above); RM World Travel's and The Tech Guy's are WEMP's breaks
 around what an hour of each holds, as the weekdays' are; Coast to Coast AM and Limbaugh keep theirs.
 A replay is the same pieces again, each marked "(replay)" in its title, from the top of its slot; the pieces that
@@ -562,8 +562,9 @@ def markdown(cat, rows, said, monday, weeks):
     own = [r for r in rows if r['slot'] == 'wade' and r.get('cuts')]
     if own:
         hms = lambda x: f'{int(x) // 3600}:{int(x) % 3600 // 60:02d}:{int(x) % 60:02d}'  # noqa: E731
-        L += ['', "Her nights on their own points (`tools/wemp_points.py`'s `pods_cuts()`, from Matt's calls on 19 Dec 2018's, "
-              "`research/wemp/wade_heard.json`): each break's commercials cut, what's left due where it was, so WEMP's breaks "
+        L += ['', "Her nights on their own points (`tools/wemp_points.py`'s `pods_cuts()`, from Matt's calls in "
+              "`research/wemp/wade_heard.json`: a break he heard as he called it, the others where the commercials he cut lie in "
+              "them): each break's commercials cut, what's left due where it was, so WEMP's breaks "
               "fall where hers did. A night whose breaks weren't found keeps WEMP's top of the hour. The cuts, from and to, "
               "hours, minutes and seconds into the file:", '']
         L += [f"- {dt.date.fromisoformat(r['date']):%a %d %b %Y}: " + ', '.join(f'{hms(a)}–{hms(z)}' for a, z in r['cuts']) for r in own]
