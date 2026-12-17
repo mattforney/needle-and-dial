@@ -40,6 +40,10 @@ night; pods_model() takes the pods from Matt's calls, pods_cuts() cuts the break
 pods over the others by loudness. Her Midnight in the Desert (his notes of 17 Dec 2026): the recording has her breaks cut
 out, each a join where her bumper music going out is cut to the music coming back; joined() puts it on its own points
 from the joins he heard, two segments an hour, laid out as night() lays an hour.
+
+RM World Travel (Matt's notes of 17 Dec 2026): an hour a file (45:36), its three breaks of commercials at the same
+seconds every week and a fourth cut out of the recording; pods_cuts() finds the commercials he cut in each Saturday's
+hours, hour_points() lays an hour out on its own points.
 """
 import gzip, json, os
 
@@ -191,6 +195,24 @@ def joined(item, f, secs, title, joins, hours, per_hour=2):
             out.append({'i': item, 'e': f'{f}|{round(secs)}|{t}|{num(round(x, 1))}|{num(c)}', 'due': h * HOUR + d})
             x = c
     return out
+
+
+def hour_points(item, f, secs, title, cut, joins, h):
+    """An hour of a show in a file of its own (RM World Travel's) on its own points in hour h of the slot: the stretches
+    cut leaves, the first from :06 and each due where it was after it, but for the breaks cut out of the recording
+    (joins, seconds into it, where Matt heard them), which take what the hour lacks, alike, so its last stretch ends at
+    :59. The catalog's pieces."""
+    joins = sorted(float(j) for j in joins or [] if 0 < j < secs)
+    pieces = []
+    for a, b in kept_of(cut or [], secs):
+        for j in joins:
+            if a < j < b:
+                pieces.append((a, j))
+                a = j
+        pieces.append((a, b))
+    share = max(0.0, LAST_END - TOP_BACK - secs) / len(joins) if joins else 0.0
+    return [{'i': item, 'e': f'{f}|{round(secs)}|{title}|{num(round(a, 1))}|{num(round(b, 1))}',
+             'due': round(h * HOUR + TOP_BACK + a + share * sum(1 for j in joins if j <= a))} for a, b in pieces]
 
 
 def num(x):
@@ -529,11 +551,13 @@ def pod_fit(lv, pod, s, t):
     return best
 
 
-def pods_cuts(x, model, calls=None):
+def pods_cuts(x, model, calls=None, at=None):
     """A night's cuts, [[from, to], ...] in seconds into its file (x: its clocks survey entry): each break Matt heard as he
-    called it (calls: his on this night), each of the others the pod heard that fits it best if one fits (POD_R, inside
-    its stretch but for POD_IN), else the stretch but for the pods' tightest margins; what he called to keep stays. None
-    if no break is found: then its clock isn't measured."""
+    called it (calls: his on this night), each of the others the pod heard that fits it best of those that fit (POD_R,
+    inside its stretch but for POD_IN, and at least half as long as it, as a break's commercials are: a shorter one's
+    fit is loudness alike by chance), else where its break was cut in the hour he heard (at: those cuts, for a show
+    whose breaks come at the same seconds every week, RM World Travel's), else the stretch but for the pods' tightest
+    margins; what he called to keep stays. None if no break is found: then its clock isn't measured."""
     blocks = pod_blocks(x, model['breaks'])
     if not blocks or 'lv' not in x:
         return None
@@ -542,9 +566,14 @@ def pods_cuts(x, model, calls=None):
     for s, t in blocks:
         if any(a < t and s < b for a, b in mine):  # he heard this break
             continue
-        r, k, n = max((pod_fit(x['lv'], p, s, t) + (p[1],) for p in model['pods']), key=lambda f: f[0])
-        if r >= POD_R and k is not None and s - POD_IN <= k and k + n <= t + POD_IN:
+        fits = [f for f in (pod_fit(x['lv'], p, s, t) + (p[1],) for p in model['pods'] if 2 * p[1] >= t - s)
+                if f[0] >= POD_R and f[1] is not None and s - POD_IN <= f[1] and f[1] + f[2] <= t + POD_IN]
+        same = [[float(a), float(b)] for a, b in at or [] if a < t and s < b]
+        if fits:
+            _r, k, n = max(fits, key=lambda f: f[0])
             out.append([float(k), float(k + n)])
+        elif same:
+            out += same
         else:
             a, b = s + max(0, model['lead'] - POD_SAFE), t - max(0, model['tail'] - POD_SAFE)
             if b > a:

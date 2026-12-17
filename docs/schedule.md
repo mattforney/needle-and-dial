@@ -372,8 +372,12 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   Desert's have the breaks cut out (2.2 to 2.6 hours of a three-hour show), so it plays on its own points
   (`tools/wemp_points.py` `night()`): each hour of the show an hour of the slot, from where the hour opens in the
   recording (`research/wemp/clocks.py` measured them; else its thirds), cut in three at its pauses nearest their
-  places, the first from :06 and the last ending at :59, the two breaks between alike. RM World Travel's and The Tech
-  Guy's clocks are WEMP's breaks around what an hour of each holds. A replay is the same pieces, each titled "(replay)". `tools/test_wemp_weekends.py`
+  places, the first from :06 and the last ending at :59, the two breaks between alike. RM World Travel's breaks come at
+  the same seconds every week, so it plays on its own points from Matt's calls of 17 Dec 2026 on 21 Dec 2024's two hours
+  (`research/wemp/maxa_heard.json`): each hour from :06, its stretches due where they were, WEMP's breaks where its
+  three breaks of commercials are cut (in each Saturday's hours where the commercials he cut are found, else where his
+  hour had them), and at the break cut out of the recording (38:47) what the hour lacks, so its last stretch ends at
+  :59. The Tech Guy's clock is WEMP's breaks around what an hour of it holds. A replay is the same pieces, each titled "(replay)". `tools/test_wemp_weekends.py`
   tests the draft; `research/wemp/weekends.md` is the beta's three weekends.
 
 ## Promos
