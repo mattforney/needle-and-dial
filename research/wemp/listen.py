@@ -20,6 +20,8 @@ PICKS = [
     ('wade', 'Heather Wade, The Kingdom of Nye', ['2018-12-19'], 'Sat 19 Dec’s night: a 4½-minute stretch recurs about every half hour.'),
     ('maxa', 'RM World Travel', ['2024-12-21'], 'Sat 19 Dec’s show: the same stretches at the same minutes every week.'),
     ('deal', 'This Morning with Gordon Deal', ['2022-06-14'], 'Half-minute stretches that recur on most days.'),
+    ('deal', 'This Morning with Gordon Deal', ['2022-07-12'], 'Tue 22 Dec’s morning: a half-minute stretch that 14 June hasn’t, heard twice.'),
+    ('deal', 'This Morning with Gordon Deal', ['2022-06-20'], 'Mon 28 Dec’s morning: one of 14 June’s two spots recurs in it, not the other.'),
     ('hendrie', 'The Phil Hendrie Show', ['1999-12-23'], 'Short stretches about 10, 18 and 32 minutes into each hour.'),
     ('leykis', 'The Tom Leykis Show', ['2003-12-26'], 'A best-of (its files say so): half-minute stretches in runs.'),
     ('leykis', 'The Tom Leykis Show', ['2004-12-13'], 'An ordinary day.'),
