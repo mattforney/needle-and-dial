@@ -10,7 +10,8 @@
     on its own points where Matt heard them; else whole, on WEMP's top of the hour;
   - the slots: Sunday night on the week's Monday, Saturday night on its Sunday and again from 5 AM, marked a replay;
     Friday night's Coast to Coast AM again on Saturday from 5 AM; RM World Travel's two hours, each from its own item, on
-    Saturday at 7 PM, only a Saturday with both; Friday's three hours of Limbaugh on Sunday from 7 to 10 PM, on his
+    Saturday at 7 PM, only a Saturday with both, on its own points where its hours' breaks are found (else WEMP's clock),
+    found from Matt's calls on one Saturday's hours; Friday's three hours of Limbaugh on Sunday from 7 to 10 PM, on his
     points when Friday's are;
   - Art Bell's weekend evenings: on Saturday, a Coast to Coast AM from an earlier year than the one sharing the calendar,
     of the same date or within three days of it across New Year too, never a weeknight's; on Sunday his Midnight in the
@@ -22,7 +23,7 @@
     without a survey, none of these.
   python3 tools/test_wemp_weekends.py
 """
-import datetime as dt, os, sys
+import datetime as dt, os, sys, tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 import wemp_weekends as W  # noqa: E402
@@ -167,6 +168,45 @@ check([s['dt'] for s in cat['weeks']['2026-12-21'] if s['sh'] == 'maxa'] == ['20
 check(not any(s['sh'] == 'maxa' for s in cat['weeks']['2026-12-28']), '2 Jan 2027: none left')
 check(W.WD.holds(cat['sh']['maxa']['c']) >= round(0.76 * H) and [b[1] for b in cat['sh']['maxa']['c'] if b[2] == 'float'] == [60, 60],
       f"RM World Travel's clock holds its hour: {cat['sh']['maxa']['c']}")
+# RM World Travel on its own points, where its hours' breaks are found (maxa_points()): 21 Dec 2024's; 4 Jan 2025's aren't
+ca, cb = [[540, 659], [1308, 1367], [1787, 1966]], [[540, 658], [1308, 1367], [1787, 1966]]
+pts = {('maxa21a', 'x-rmaxa_sat_20241221a.mp3'): (ca, [2327.0]), ('maxa21b', 'x-rmaxa_sat_20241221b.mp3'): (cb, [2327.0]),
+       ('maxa04a', 'x-rmaxa_sat_20250104a.mp3'): (None, [2327.0])}
+catm, rowsm, _sm = W.draft(dec, 3, survey, nights, weekdays, artbell, laporte, None, None, None, pts)
+mo = next(s for s in catm['weeks']['2026-12-14'] if s['sh'] == 'maxa')
+check([x['due'] for x in mo['p']] == [360, 1019, 1727, 2326, 3131, H + 360, H + 1018, H + 1727, H + 2326, H + 3131]
+      and mo['p'][4]['e'].endswith('|2327|2736') and mo['p'][1]['e'].endswith('Saturday 21 December 2024, part 1 of 2|659|1308'),
+      f"Sat 19 Dec: each hour from :06, due where it was but the break cut out, its last stretch ending at :59: {[(x['due'], x['e']) for x in mo['p']]}")
+m4 = next(s for s in catm['weeks']['2026-12-21'] if s['sh'] == 'maxa')
+rm = [r for r in rowsm if r['slot'] == 'maxa' and r['date']]
+check(not any('due' in x for x in m4['p']) and [bool(r.get('own')) for r in rm] == [True, False],
+      f"Sat 26 Dec: an hour whose breaks weren't found, on WEMP's clock as before: {m4['p']}")
+mdm = W.markdown(catm, rowsm, _sm, dec, 3)
+check('on its own points: 6.0, 5.9 min cut' in mdm and "on WEMP's clock" in mdm and 'hour 1 9:00–10:59, 21:48–22:47, 29:47–32:46, break at 38:47' in mdm,
+      'the summary says how each Saturday plays')
+# maxa_points(): his calls on one Saturday's hours, the commercials laid over another's, else cut where his hour had them
+with tempfile.TemporaryDirectory() as td:
+    import gzip, json, random
+    rnd = random.Random(4)
+    loud = lambda n: [rnd.randint(-30, -10) for _ in range(n)]  # noqa: E731
+    pod = loud(119)
+    def hr(i, f, at):  # an hour's measure: its breaks' stretches recurring, at laid into its loudness
+        lv = loud(2736)
+        for a, v in at.items():
+            lv[a:a + len(v)] = v
+        return {'i': i, 'f': f, 'dt': f[-13:-5], 'secs': 2736.0, 'lv': lv, 'rec': [[528, 681, 2], [1298, 1394, 2]]}
+    clk = {'files': [hr('A', 'x-rmaxa_sat_20241221a.mp3', {540: pod}), hr('C', 'x-rmaxa_sat_20241228a.mp3', {542: pod})]}
+    with gzip.open(os.path.join(td, 'clocks_maxa.json.gz'), 'wt') as fz:
+        json.dump(clk, fz)
+    with open(os.path.join(td, 'maxa_heard.json'), 'w') as fz:
+        json.dump({'_': '', 'A': {'x-rmaxa_sat_20241221a.mp3': {'heard': [[528, 539, 'keep', ''], [540, 658, 'cut', ''], [659, 681, 'keep', ''],
+                                                                        [1298, 1307, 'keep', ''], [1308, 1366, 'cut', ''], [1367, 1394, 'keep', ''],
+                                                                        [2326, 2327, 'break', '']]}}}, fz)
+    mp = W.maxa_points(td, os.path.join(td, 'maxa_heard.json'))
+    check(mp[('A', 'x-rmaxa_sat_20241221a.mp3')] == ([[540.0, 659.0], [1308.0, 1367.0]], [2327.0])
+          and mp[('C', 'x-rmaxa_sat_20241228a.mp3')] == ([[542.0, 661.0], [1308.0, 1367.0]], [2327.0]),
+          f"his hour as he called it; another week's: its commercials where they fit, a break they don't fit where his had it, his break cut out: {mp}")
+    check(W.maxa_points(os.path.join(td, 'none'), os.path.join(td, 'maxa_heard.json')) is None, 'no survey: none')
 li = at.get(((6 * 24 + 19) * H, 'limbaugh'))
 check(li and li['dt'] == '2009-12-18' and li['e'] == (6 * 24 + 22) * H and [x['e'] for x in li['p']] == [f'2009-12-18-hour-{n}.mp3|2200|Friday, part {n} of 3 (replay)' for n in (1, 2, 3)],
       f"Sunday 7 to 10 PM: Friday's three hours of Limbaugh: {li and li['p']}")

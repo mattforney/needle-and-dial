@@ -271,11 +271,53 @@
     "p": [
      {
       "i": "fsxmrm1zpdmqks3jfnn5m0h3ths1bfnmcjhzgugl",
-      "e": "1srce53nxgyiusy-rmaxa_sat_20241221a.mp3|2736|Saturday 21 December 2024, part 1 of 2"
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241221a.mp3|2736|Saturday 21 December 2024, part 1 of 2|0|540",
+      "due": 360
+     },
+     {
+      "i": "fsxmrm1zpdmqks3jfnn5m0h3ths1bfnmcjhzgugl",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241221a.mp3|2736|Saturday 21 December 2024, part 1 of 2|659|1308",
+      "due": 1019
+     },
+     {
+      "i": "fsxmrm1zpdmqks3jfnn5m0h3ths1bfnmcjhzgugl",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241221a.mp3|2736|Saturday 21 December 2024, part 1 of 2|1367|1787",
+      "due": 1727
+     },
+     {
+      "i": "fsxmrm1zpdmqks3jfnn5m0h3ths1bfnmcjhzgugl",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241221a.mp3|2736|Saturday 21 December 2024, part 1 of 2|1966|2327",
+      "due": 2326
+     },
+     {
+      "i": "fsxmrm1zpdmqks3jfnn5m0h3ths1bfnmcjhzgugl",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241221a.mp3|2736|Saturday 21 December 2024, part 1 of 2|2327|2736",
+      "due": 3131
      },
      {
       "i": "dbu4mvnpvsojxm9aucqtyue7s0uwntn9qlbvqcb4",
-      "e": "1srce53nxgyiusy-rmaxa_sat_20241221b.mp3|2736|Saturday 21 December 2024, part 2 of 2"
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241221b.mp3|2736|Saturday 21 December 2024, part 2 of 2|0|540",
+      "due": 3960
+     },
+     {
+      "i": "dbu4mvnpvsojxm9aucqtyue7s0uwntn9qlbvqcb4",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241221b.mp3|2736|Saturday 21 December 2024, part 2 of 2|658|1308",
+      "due": 4618
+     },
+     {
+      "i": "dbu4mvnpvsojxm9aucqtyue7s0uwntn9qlbvqcb4",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241221b.mp3|2736|Saturday 21 December 2024, part 2 of 2|1367|1787",
+      "due": 5327
+     },
+     {
+      "i": "dbu4mvnpvsojxm9aucqtyue7s0uwntn9qlbvqcb4",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241221b.mp3|2736|Saturday 21 December 2024, part 2 of 2|1966|2327",
+      "due": 5926
+     },
+     {
+      "i": "dbu4mvnpvsojxm9aucqtyue7s0uwntn9qlbvqcb4",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241221b.mp3|2736|Saturday 21 December 2024, part 2 of 2|2327|2735.8",
+      "due": 6731
      }
     ]
    },
@@ -653,11 +695,53 @@
     "p": [
      {
       "i": "qcnzem5vzblhffz0uv2uyp0pc5pae1aomolblft5",
-      "e": "1srce53nxgyiusy-rmaxa_sat_20241228a.mp3|2736|Saturday 28 December 2024, part 1 of 2"
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241228a.mp3|2736|Saturday 28 December 2024, part 1 of 2|0|540",
+      "due": 360
+     },
+     {
+      "i": "qcnzem5vzblhffz0uv2uyp0pc5pae1aomolblft5",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241228a.mp3|2736|Saturday 28 December 2024, part 1 of 2|659|1308",
+      "due": 1019
+     },
+     {
+      "i": "qcnzem5vzblhffz0uv2uyp0pc5pae1aomolblft5",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241228a.mp3|2736|Saturday 28 December 2024, part 1 of 2|1367|1787",
+      "due": 1727
+     },
+     {
+      "i": "qcnzem5vzblhffz0uv2uyp0pc5pae1aomolblft5",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241228a.mp3|2736|Saturday 28 December 2024, part 1 of 2|1966|2327",
+      "due": 2326
+     },
+     {
+      "i": "qcnzem5vzblhffz0uv2uyp0pc5pae1aomolblft5",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241228a.mp3|2736|Saturday 28 December 2024, part 1 of 2|2327|2736",
+      "due": 3131
      },
      {
       "i": "cetirzdy4y4vaks1uawvnawvoj5d1x8slw1x5boh",
-      "e": "1srce53nxgyiusy-rmaxa_sat_20241228b.mp3|2736|Saturday 28 December 2024, part 2 of 2"
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241228b.mp3|2736|Saturday 28 December 2024, part 2 of 2|0|540",
+      "due": 3960
+     },
+     {
+      "i": "cetirzdy4y4vaks1uawvnawvoj5d1x8slw1x5boh",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241228b.mp3|2736|Saturday 28 December 2024, part 2 of 2|658|1308",
+      "due": 4618
+     },
+     {
+      "i": "cetirzdy4y4vaks1uawvnawvoj5d1x8slw1x5boh",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241228b.mp3|2736|Saturday 28 December 2024, part 2 of 2|1367|1787",
+      "due": 5327
+     },
+     {
+      "i": "cetirzdy4y4vaks1uawvnawvoj5d1x8slw1x5boh",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241228b.mp3|2736|Saturday 28 December 2024, part 2 of 2|1966|2327",
+      "due": 5926
+     },
+     {
+      "i": "cetirzdy4y4vaks1uawvnawvoj5d1x8slw1x5boh",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20241228b.mp3|2736|Saturday 28 December 2024, part 2 of 2|2327|2735.9",
+      "due": 6731
      }
     ]
    },
@@ -1043,11 +1127,53 @@
     "p": [
      {
       "i": "jg8inp87p3fxcojydgkphccvkezeh5ssianatxvm",
-      "e": "1srce53nxgyiusy-rmaxa_sat_20250104a.mp3|2735|Saturday 4 January 2025, part 1 of 2"
+      "e": "1srce53nxgyiusy-rmaxa_sat_20250104a.mp3|2735|Saturday 4 January 2025, part 1 of 2|0|540",
+      "due": 360
+     },
+     {
+      "i": "jg8inp87p3fxcojydgkphccvkezeh5ssianatxvm",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20250104a.mp3|2735|Saturday 4 January 2025, part 1 of 2|659|1307",
+      "due": 1019
+     },
+     {
+      "i": "jg8inp87p3fxcojydgkphccvkezeh5ssianatxvm",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20250104a.mp3|2735|Saturday 4 January 2025, part 1 of 2|1366|1787",
+      "due": 1726
+     },
+     {
+      "i": "jg8inp87p3fxcojydgkphccvkezeh5ssianatxvm",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20250104a.mp3|2735|Saturday 4 January 2025, part 1 of 2|1966|2327",
+      "due": 2326
+     },
+     {
+      "i": "jg8inp87p3fxcojydgkphccvkezeh5ssianatxvm",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20250104a.mp3|2735|Saturday 4 January 2025, part 1 of 2|2327|2735.4",
+      "due": 3132
      },
      {
       "i": "6gopkftavdd4y0wwzwxutjvp84qe5wphprftmblh",
-      "e": "1srce53nxgyiusy-rmaxa_sat_20250104b.mp3|2734|Saturday 4 January 2025, part 2 of 2"
+      "e": "1srce53nxgyiusy-rmaxa_sat_20250104b.mp3|2734|Saturday 4 January 2025, part 2 of 2|0|540",
+      "due": 3960
+     },
+     {
+      "i": "6gopkftavdd4y0wwzwxutjvp84qe5wphprftmblh",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20250104b.mp3|2734|Saturday 4 January 2025, part 2 of 2|658|1309",
+      "due": 4618
+     },
+     {
+      "i": "6gopkftavdd4y0wwzwxutjvp84qe5wphprftmblh",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20250104b.mp3|2734|Saturday 4 January 2025, part 2 of 2|1368|1787",
+      "due": 5328
+     },
+     {
+      "i": "6gopkftavdd4y0wwzwxutjvp84qe5wphprftmblh",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20250104b.mp3|2734|Saturday 4 January 2025, part 2 of 2|1966|2327",
+      "due": 5926
+     },
+     {
+      "i": "6gopkftavdd4y0wwzwxutjvp84qe5wphprftmblh",
+      "e": "1srce53nxgyiusy-rmaxa_sat_20250104b.mp3|2734|Saturday 4 January 2025, part 2 of 2|2327|2733.9",
+      "due": 6733
      }
     ]
    },

@@ -1,0 +1,34 @@
+{"_": "Matt's listening notes on RM World Travel, each [from, to, his call, what he heard] in seconds into the file, from the second a thing is first heard in to the second it's last heard in: his notes of 17 Dec 2026 on both hours of 21 Dec 2024's show, the stretches research/wemp/listen.py showed him. Its commercials come at the same seconds every week: tools/wemp_points.py takes each stretch he cut as a pod and lays it over the other Saturdays' breaks (pods_cuts()), and a \"break\" call, a break cut out of the recording, comes at the same second in every hour of its letter (a, b). Two calls are read by what he heard, not the word after it, until he says otherwise: hour one's 32:46-33:12, \"Maxa's bumper music, cut\" (kept, as hour two's at 32:46 and every bumper is), and hour two's 9:00-10:57, \"commercials, don't cut\" (cut, as hour one's at 9:00 and every commercial is).",
+"fsxmrm1zpdmqks3jfnn5m0h3ths1bfnmcjhzgugl": {"1srce53nxgyiusy-rmaxa_sat_20241221a.mp3": {
+ "heard": [
+  [0, 45, "keep", "Maxa's opening music"],
+  [528, 539, "keep", "Maxa's bumper music"],
+  [540, 658, "cut", "commercials"],
+  [659, 681, "keep", "Maxa's bumper music"],
+  [1298, 1307, "keep", "Maxa's bumper music"],
+  [1308, 1366, "cut", "commercials"],
+  [1367, 1394, "keep", "Maxa's bumper music"],
+  [1778, 1786, "keep", "Maxa's bumper music"],
+  [1787, 1965, "cut", "commercials"],
+  [1966, 1992, "keep", "Maxa's bumper music (he wrote \"cut\")"],
+  [2317, 2326, "keep", "Maxa's bumper music"],
+  [2326, 2327, "break", "the commercials removed from the recording"],
+  [2327, 2344, "keep", "Maxa's bumper music returning from the break"],
+  [2725, 2736, "keep", "Maxa's bumper music"]]}},
+"dbu4mvnpvsojxm9aucqtyue7s0uwntn9qlbvqcb4": {"1srce53nxgyiusy-rmaxa_sat_20241221b.mp3": {
+ "heard": [
+  [0, 45, "keep", "Maxa's opening music"],
+  [525, 539, "keep", "Maxa's bumper music"],
+  [540, 657, "cut", "commercials (he wrote \"don't cut\")"],
+  [658, 681, "keep", "Maxa's bumper music"],
+  [1297, 1307, "keep", "Maxa's bumper music"],
+  [1308, 1366, "cut", "commercials"],
+  [1367, 1394, "keep", "Maxa's bumper music"],
+  [1777, 1786, "keep", "Maxa's bumper music"],
+  [1787, 1965, "cut", "commercials"],
+  [1966, 1991, "keep", "Maxa's bumper music"],
+  [2320, 2326, "keep", "Maxa's bumper music"],
+  [2326, 2327, "break", "the commercials removed from the recording"],
+  [2327, 2344, "keep", "Maxa's bumper music returning from the break"],
+  [2723, 2736, "keep", "Maxa's bumper music"]]}}
+}

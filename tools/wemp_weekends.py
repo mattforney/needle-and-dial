@@ -64,8 +64,12 @@ what's left plays due where it was, so WEMP's breaks fall where hers did. A reco
 Midnight in the Desert of 2 Jan 2018) plays on its own points where Matt heard each break ("break" in
 research/wemp/wade_heard.json: tools/wemp_points.py joined()): an hour of hers to an hour of the slot, from :06, her
 half-hour break between its two segments, the last ending at :59. A night whose breaks weren't found plays whole, WEMP
-adding only its top of the hour (6:00, the legal ID and the news). Midnight in the Desert is on its own points (above); RM World Travel's and The Tech Guy's are WEMP's breaks
-around what an hour of each holds, as the weekdays' are; Coast to Coast AM and Limbaugh keep theirs.
+adding only its top of the hour (6:00, the legal ID and the news). Midnight in the Desert is on its own points (above).
+RM World Travel is on its own points too, its breaks at the same seconds every week: Matt's calls on one Saturday's two
+hours (research/wemp/maxa_heard.json) cut its commercials in every Saturday's (maxa_points()), each hour from :06 with
+its stretches due where they were, the break cut out of the recording taking what the hour lacks (tools/wemp_points.py
+hour_points()); a Saturday whose breaks weren't found has WEMP's breaks around what an hour of it holds, as The Tech
+Guy's days do, as the weekdays' do; Coast to Coast AM and Limbaugh keep theirs.
 A replay is the same pieces again, each marked "(replay)" in its title, from the top of its slot; the pieces that
 play the show again from the top keep their own title.
 
@@ -191,6 +195,30 @@ def maxa_days(survey):
         days[d] = {'id': hours[0][0], 'ids': [h[0] for h in hours], 'files': [[h[1], h[2], '', h[3]] for h in hours],
                    'whole': len(hours) == 2, 'guest': False, 'repeat': False}
     return days
+
+
+def maxa_points(data, heard_path):
+    """RM World Travel's cuts and joins for each hour the clocks survey measured ({(item, file): (cuts, joins)}): Matt's
+    calls on one Saturday's two hours (research/wemp/maxa_heard.json), the commercials he cut laid as pods over each
+    hour's breaks, else cut where the same hour of his (a, b) had them, and the break cut out of the recording at his
+    second in every hour of its letter, its breaks coming at the same seconds every week. None without the survey or his
+    calls."""
+    path = os.path.join(data, 'clocks_maxa.json.gz')
+    if not os.path.exists(path):
+        return None
+    with gzip.open(path, 'rt', encoding='utf-8') as f:
+        clk = json.load(f)
+    heard = WP.heard_calls(heard_path)
+    model = WP.pods_model(clk, heard)
+    if not model:
+        return None
+    letter = {fn[-5]: calls for (_i, fn), calls in heard.items()}  # ...rmaxa_sat_20241221a.mp3: hour a
+    out = {}
+    for x in clk['files']:
+        calls = letter.get(x['f'][-5])
+        cuts = WP.pods_cuts(x, model, heard.get((x['i'], x['f'])), WP.called_cuts(calls) if calls else None)
+        out[(x['i'], x['f'])] = (cuts, WP.called_breaks(calls) if calls else [])
+    return out
 
 
 def counts_night(b, most):
@@ -352,12 +380,13 @@ def heard(p):
     return sum(b - a for a, b in map(stretch, p))
 
 
-def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, clocks=None, wade_cuts=None, wade_joins=None):
+def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, clocks=None, wade_cuts=None, wade_joins=None, maxa_pts=None):
     """The weekend slots of the weeks from monday: the catalog's shows and each week's slots, a row a slot, and what's
     left out for want of a survey. artbell: the fourth pass's best night of each date; laporte: the seventh pass's best
     day of each date of The Tech Guy; clocks: the clocks survey's measure of Midnight in the Desert; wade_cuts: each of
     Heather Wade's nights' breaks, as wemp_points.pods_load() finds them ({(item, file): cuts or None}); wade_joins:
-    where Matt heard her breaks in a recording that has them cut out ({(item, file): [seconds, ...]})."""
+    where Matt heard her breaks in a recording that has them cut out ({(item, file): [seconds, ...]}); maxa_pts: RM
+    World Travel's hours' cuts and joins, as maxa_points() finds them."""
     wade, maxa = wade_days(survey), maxa_days(survey)
     sh, out, rows, used, used_maxa, used_lap, said, carry = {}, {}, [], set(), set(), set(), {}, {}
     used_bell = {s['dt'] for wk in (nights.get('weeks') or {}).values() for s in wk}  # none of the weeknights' again
@@ -426,9 +455,13 @@ def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, c
             used_maxa.add(d)
             b, aired = maxa[d], dt.date.fromisoformat(d)
             a, e = span(mon, SAT, *EVENING)
-            p = [{'i': b['ids'][n], 'e': f"{f[0]}|{round(f[1])}|{WD.title(aired, n, len(b['files']))}"} for n, f in enumerate(b['files'])]
+            pts = [(maxa_pts or {}).get((b['ids'][n], f[0])) for n, f in enumerate(b['files'])]
+            own = all(q and q[0] is not None for q in pts)  # each hour's breaks found: on its own points
+            p = ([q for n, f in enumerate(b['files']) for q in WP.hour_points(b['ids'][n], f[0], f[1], WD.title(aired, n, len(b['files'])), *pts[n], n)]
+                 if own else [{'i': b['ids'][n], 'e': f"{f[0]}|{round(f[1])}|{WD.title(aired, n, len(b['files']))}"} for n, f in enumerate(b['files'])])
             slots.append({'a': a, 'e': e, 'sh': MAXA[0], 'dt': d, 'p': p})
-            rows.append({'slot': 'maxa', 'week': wk, 'day': sat.isoformat(), 'date': d, 'how': how, 'hours': round(sum(f[1] for f in b['files']) / 3600, 2)})
+            rows.append({'slot': 'maxa', 'week': wk, 'day': sat.isoformat(), 'date': d, 'how': how, 'hours': round(sum(f[1] for f in b['files']) / 3600, 2)}
+                        | ({'own': len(p), 'cuts': [q[0] for q in pts], 'joins': [q[1] for q in pts]} if own else {}))
         else:
             rows.append({'slot': 'maxa', 'week': wk, 'day': sat.isoformat(), 'date': None})
         # Sunday 7 to 10 PM: Friday's three hours of Limbaugh again (on his own points, those hours' segments)
@@ -539,9 +572,19 @@ def markdown(cat, rows, said, monday, weeks):
     L += ['', '## The Tech Guy, Saturday and Sunday 4 to 7 PM', '', '| Day | Show of | How it matches | Hours | Again from the top |', '|---|---|---|---|---|']
     for r in (r for r in rows if r['slot'] == 'laporte'):
         L.append(f"| {day(r['day'])} | " + (f"{day(r['date'])} | {r['how']} | {r['hours']} | {str(r['again_min']) + ' min' if r['again_min'] else '—'} |" if r['date'] else 'none | | | |'))
-    L += ['', '## RM World Travel, Saturday 7 to 9 PM', '', '| Saturday | Show of | How it matches | Hours |', '|---|---|---|---|']
+    L += ['', '## RM World Travel, Saturday 7 to 9 PM', '', '| Saturday | Show of | How it matches | Hours | Played |', '|---|---|---|---|---|']
     for r in (r for r in rows if r['slot'] == 'maxa'):
-        L.append(f"| {day(r['day'])} | " + (f"{day(r['date'])} | {r['how']} | {r['hours']} |" if r['date'] else 'none found | | |'))
+        cut = f"on its own points: {', '.join(f'{sum(b - a for a, b in c) / 60:.1f}' for c in r['cuts'])} min cut" if r.get('own') else "on WEMP's clock"
+        L.append(f"| {day(r['day'])} | " + (f"{day(r['date'])} | {r['how']} | {r['hours']} | {cut} |" if r['date'] else 'none found | | | |'))
+    own = [r for r in rows if r['slot'] == 'maxa' and r.get('own')]
+    if own:
+        ms = lambda x: f'{int(x) // 60}:{int(x) % 60:02d}'  # noqa: E731
+        L += ['', "On its own points (`tools/wemp_weekends.py`'s `maxa_points()`, `tools/wemp_points.py`'s `hour_points()`, from "
+              "Matt's calls on 21 Dec 2024's two hours, `research/wemp/maxa_heard.json`): each hour from :06, its stretches due "
+              "where they were, WEMP's breaks where its commercials are cut, and at the break cut out of the recording what the "
+              "hour lacks, so its last stretch ends at :59. Cut, minutes and seconds into each hour, and the break cut out:", '']
+        L += [f"- {day(r['day'])}: " + '; '.join(f"hour {n + 1} " + ', '.join(f'{ms(a)}–{ms(b)}' for a, b in c) + ''.join(f', break at {ms(j)}' for j in js)
+                                                for n, (c, js) in enumerate(zip(r['cuts'], r['joins'], strict=True))) for r in own]
     L += ['', "## The Rush Limbaugh Show, Sunday 7 to 10 PM: Friday's three hours again", '', "| Week of | Friday's show of | Hours | Played |", '|---|---|---|---|']
     for r in (r for r in rows if r['slot'] == 'limbaugh'):
         L.append(f"| {r['week']} | " + (f"{day(r['date'])} | {r['hours']} | {'on his own points, ' + str(r['own']) + ' segments' if r.get('own') else 'on the clock'} |" if r['date'] else 'none | | |'))
@@ -626,8 +669,9 @@ def main():
     heard = os.path.join(ROOT, 'research', 'wemp', 'wade_heard.json')
     wade_cuts = WP.pods_load(a.data, 'wade', heard)
     wade_joins = {k: j for k, calls in WP.heard_calls(heard).items() if (j := WP.called_breaks(calls))}
+    maxa_pts = maxa_points(a.data, os.path.join(ROOT, 'research', 'wemp', 'maxa_heard.json'))
     cat, rows, said = draft(monday, a.weeks, survey, drafts['weeknights'], drafts['weekdays'], more.get('artbell'), more.get('laporte'), clocks,
-                            wade_cuts, wade_joins)
+                            wade_cuts, wade_joins, maxa_pts)
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekends.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)

@@ -21,6 +21,9 @@
   - A recording with its breaks cut out (her Midnight in the Desert): a break call's join at the second of its two; two
     segments an hour, its hours turning at every second join, each hour from :06, the last ending at :59, a slot's hour
     past the show's its first again; joins that make no whole hours, or none, nothing.
+  - RM World Travel's hours: a pod too short for a break isn't laid in it; a break no pod fits, cut where the hour
+    heard cut it; an hour on its own points, from :06, each stretch due where it was but for the breaks cut out of the
+    recording, which take what the hour lacks so its last stretch ends at :59.
 python3 tools/test_wemp_points.py
 """
 import json, os, sys, tempfile
@@ -262,6 +265,21 @@ check([x['due'] for x in jp] == [360, 3540 - 250, H + 360, H + 3540 - 1300, 2 * 
       f'each hour from :06, the last ending at :59, its break between: {[x["due"] for x in jp]}')
 check(P.joined('j', 'j.mp3', 2000, 'J', [200, 450], 3) is None and P.joined('j', 'j.mp3', 2000, 'J', [], 3) is None and P.joined('j', 'j.mp3', 600, 'J', [200, 450, 700], 3) is None,
       'joins that make no whole hours, none, or one past the end: none')
+# a pod too short for its break isn't laid in it, though its loudness fits best: the margins, or where the hour heard cut it
+short = (1000, 60, wn['lv'][512:572])  # pod1's first minute, as it lies in the other night
+ms = {**model, 'pods': model['pods'] + [short]}
+check(P.pods_cuts(wn, ms)[0] == [512.0, 783.0], f"a break's pod, not a shorter one fitting a part of it: {P.pods_cuts(wn, ms)[:1]}")
+check(P.pods_cuts(wn, model, at=[[3010, 3270]])[1] == [3010.0, 3270.0] and P.pods_cuts(wn, model, at=[[3010, 3270]])[2] == [5008, 5283],
+      f"a break no pod fits, cut where the hour heard cut it, if it did: {P.pods_cuts(wn, model, at=[[3010, 3270]])[1:3]}")
+# an hour of a show in a file of its own (RM World Travel's), on its own points
+hp = P.hour_points('m', 'm.mp3', 2736, 'M', [[540, 659], [1308, 1367], [1787, 1966]], [2327], 1)
+check([x['e'] for x in hp] == ['m.mp3|2736|M|0|540', 'm.mp3|2736|M|659|1308', 'm.mp3|2736|M|1367|1787', 'm.mp3|2736|M|1966|2327', 'm.mp3|2736|M|2327|2736'],
+      f"what its cuts leave, split at the break cut out of it: {[x['e'] for x in hp]}")
+check([x['due'] - H for x in hp] == [360, 360 + 659, 360 + 1367, 360 + 1966, 3540 - 409],
+      f"from :06 each due where it was, the break cut out taking what the hour lacks, the last ending at :59: {[x['due'] - H for x in hp]}")
+h2 = P.hour_points('m', 'm.mp3', 2736, 'M', [], [1000, 2000], 0)
+check([x['due'] for x in h2] == [360, 360 + 1000 + 222, 360 + 2000 + 444] and P.hour_points('m', 'm.mp3', 2736, 'M', [], [], 0)[0]['due'] == 360,
+      f"two breaks cut out share what the hour lacks; none, the hour from :06 as it is: {[x['due'] for x in h2]}")
 # Matt's nights as measured cut as he cut them, and the breaks of 28 Dec 2018's he didn't hear placed from his pods
 with open(os.path.join(root, 'tools', 'fixtures', 'wade-two-nights.json')) as f:
     two_w = json.load(f)
