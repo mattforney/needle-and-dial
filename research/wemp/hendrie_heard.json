@@ -1,0 +1,32 @@
+{"_": "Matt's listening notes on The Phil Hendrie Show, each [from, to, his call, what he heard] in seconds into the hour's file, from the second a thing is first heard in to the second it's last heard in: his notes of 17 Dec 2026 on 23 Dec 1999's three hours, the stretches research/wemp/listen.py showed him. Each hour has its breaks cut out of the recording, each a join where Hendrie's bumper music going out jumps to the music coming back; a \"break\" call names the two seconds a join falls between. Nothing in them is cut. tools/wemp_weekdays.py heard_hours() puts a day whose every hour he heard on its own points.",
+"phs1999": {
+ "Phil Hendrie Show - 1999-12-23 - Hour 1.mp3": {
+  "heard": [
+   [0, 17, "keep", "Hendrie's intro music and announcer"],
+   [647, 648, "break", "the commercials removed from the recording: the music jumps from one song to another"],
+   [653, 661, "keep", "Hendrie's bumper music, then Hendrie"],
+   [1068, 1098, "keep", "Hendrie's bumper music and announcer, then Hendrie"],
+   [1074, 1075, "break", "the commercials removed from the recording: the music ends abruptly, the next bumper and announcer start"],
+   [1914, 1915, "break", "the break point between segments, where the music itself changes"],
+   [1915, 1934, "keep", "Hendrie's bumper music"],
+   [2315, 2324, "keep", "Hendrie's end-of-hour bumper music"]]},
+ "Phil Hendrie Show - 1999-12-23 - Hour 2.mp3": {
+  "heard": [
+   [0, 28, "keep", "Hendrie's intro music and announcer"],
+   [653, 672, "keep", "Hendrie's bumper music"],
+   [664, 665, "break", "the break point, where the music abruptly changes"],
+   [1076, 1077, "break", "the break point"],
+   [1083, 1097, "keep", "Hendrie's bumper, intro announcer and music"],
+   [1952, 1953, "break", "the break point"],
+   [1953, 1976, "keep", "Hendrie's bumper, intro announcer and music"],
+   [2323, 2335, "keep", "Hendrie's end-of-hour bumper music"]]},
+ "Phil Hendrie Show - 1999-12-23 - Hour 3.mp3": {
+  "heard": [
+   [0, 11, "keep", "Hendrie's intro music and announcer"],
+   [593, 620, "keep", "Hendrie's bumper music"],
+   [605, 606, "break", "the break point, where the music abruptly changes"],
+   [1074, 1075, "break", "the break point, where the music abruptly changes"],
+   [1080, 1086, "keep", "Hendrie's bumper music"],
+   [1866, 1891, "keep", "Hendrie's bumper music"],
+   [1871, 1872, "break", "the break point, where the music abruptly changes"]]}}
+}

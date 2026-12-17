@@ -340,6 +340,12 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   his two breaks cut out of the recording are found again), its commercials cut, from :06 each stretch due where it
   was, the two breaks cut out taking what the hour lacks so its last stretch ends at :59 (his July mornings, and 20
   June's, carry spots or breaks his day doesn't, so they keep the clock);
+  Phil Hendrie's of 23 Dec 1999 on Thursday 24 December (Matt's notes of 17 Dec 2026 on its three hours,
+  `research/wemp/hendrie_heard.json`): an hour a file with its breaks cut out of the recording, each a join where his
+  bumper music going out jumps to the music coming back; from :06 each stretch due where it was, the three joins an hour
+  taking what the hour lacks so its closing bumper ends at :59, each hour as long as
+  `research/library/clocks_hendrie.json.gz` measured it (the Archive lists 1999's hours 11 seconds short); his nights
+  not heard keep the clock;
   Heather Wade's nights of The Kingdom of Nye (from `research/library/clocks_wade.json.gz` and Matt's calls of 13 and
   16 Dec 2026, `research/wemp/wade_heard.json`: every break of one night, and on three others the breaks his first
   night's commercials didn't fit; his notes on 13 Dec 2018's are held): her breaks twice an hour, at about :27:30 and
