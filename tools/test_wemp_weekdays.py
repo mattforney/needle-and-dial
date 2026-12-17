@@ -10,10 +10,13 @@
   - a show with no survey is left out, and said so;
   - a show on its own points: Limbaugh's from his stings; Imus's where KCAA's breaks were found, what's left of a
     morning due where it was and again from the top two hours on, a morning not measured on the clock.
+  - Gordon Deal's days on their own points where Matt's calls account for them (deal_points()): his day as he called it,
+    a day his commercials and his breaks' stretches are found in, and not one short of them; from :06, each stretch due
+    where it was, the breaks cut out of the recording taking what the hour lacks;
   - a day whose recording isn't the show at all is never picked.
   python3 tools/test_wemp_weekdays.py
 """
-import datetime as dt, os, sys
+import datetime as dt, os, sys, tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 import wemp_weekdays as W  # noqa: E402
@@ -143,5 +146,39 @@ check("KCAA's breaks cut: 29 min" in md6 and 'from 8 AM (its own points: 3 stret
 md3 = W.markdown(cat3, rows3, _said3, dt.date(2026, 12, 14), 1)
 check('Set aside: Fri 01 Jan 2010, ' in md6 and md6.count('Set aside:') == 1 and 'Set aside:' not in md3,
       'the summary names the morning set aside, under Imus alone')
+# Gordon Deal on his own points where Matt's calls account for a day's breaks: Tuesday's measured, Monday's not
+dm = {'2022-06-14': day(0.6, files=1, item='d14'), '2022-06-13': day(0.55, files=1, item='d13')}
+hp = {('d14', 'hour1.mp3'): ([[533.0, 563.0], [1711.0, 1741.0]], [1148.0, 1515.0])}
+cat8, rows8, said8 = W.draft(dt.date(2026, 12, 14), 1, {'deal': dm}, None, None, {'deal': hp})
+tu8, mo8 = (next(s for s in cat8['weeks']['2026-12-14'] if s['dt'] == d) for d in ('2022-06-14', '2022-06-13'))
+check([x['due'] for x in tu8['p']] == [360, 360 + 563, 360 + 1148 + (3540 - 360 - 2160) // 2, 360 + 1515 + (3540 - 360 - 2160), 360 + 1741 + (3540 - 360 - 2160)]
+      and tu8['p'][-1]['e'].endswith('|1741|2160') and not any('due' in x for x in mo8['p']),
+      f"Tuesday from :06, due where it was but the two breaks cut out, its last stretch ending at :59; Monday on the clock: {[(x['due'], x['e']) for x in tu8['p']]}")
+md8 = W.markdown(cat8, rows8, said8, dt.date(2026, 12, 14), 1)
+check('1 of its 2 days' in md8 and '— (its own points: 5 segments)' in md8 and 'breaks at 19:08, 25:15' in md8, 'the summary says so')
+# deal_points(): his day as he called it; another day his commercials and breaks are found in, on its points; one short of them not
+with tempfile.TemporaryDirectory() as td:
+    import gzip, json, random
+    rnd = random.Random(8)
+    loud = lambda n: [rnd.randint(-30, -10) for _ in range(n)]  # noqa: E731
+    s1, s2 = loud(30), loud(31)
+    def dy(i, at, rec):  # a day's measure: its spots laid into its loudness, its recurring stretches
+        lv = loud(2075)
+        for a, v in at.items():
+            lv[a:a + len(v)] = v
+        return {'i': i, 'f': i + '.mp3', 'dt': i, 'secs': 2075.0, 'lv': lv, 'rec': rec}
+    heard_day = dy('h', {533: s1, 1711: s2}, [[532.6, 562.6, 4], [1710.8, 1741.4, 6], [1075.0, 1147.6, 7], [1506.7, 1514.5, 10]])
+    same_day = dy('s', {600: s1, 1800: s2}, [[600.0, 630.0, 4], [1800.0, 1831.0, 6], [1100.0, 1172.5, 7], [1600.0, 1608.0, 10], [300.0, 305.0, 7]])
+    short_day = dy('n', {600: s1}, [[600.0, 630.0, 4], [1100.0, 1172.5, 7], [1600.0, 1608.0, 10]])
+    with gzip.open(os.path.join(td, 'clocks_deal.json.gz'), 'wt') as fz:
+        json.dump({'files': [heard_day, same_day, short_day]}, fz)
+    with open(os.path.join(td, 'deal_heard.json'), 'w') as fz:
+        json.dump({'_': '', 'h': {'h.mp3': {'heard': [[533, 562, 'cut', ''], [1075, 1147, 'keep', ''], [1147, 1148, 'break', ''], [1507, 1514, 'keep', ''],
+                                                      [1514, 1515, 'break', ''], [1711, 1741, 'cut', '']]}}}, fz)
+    dp = W.deal_points(td, os.path.join(td, 'deal_heard.json'))
+    check(dp[('h', 'h.mp3')] == ([[532.6, 562.6], [1710.8, 1741.4]], [1148.0, 1515.0]),
+          f"his day as he called it, each cut the spot as measured: {dp[('h', 'h.mp3')]}")
+    check(dp.get(('s', 's.mp3')) == ([[600.0, 630.0], [1800.0, 1831.0]], [1172.9, 1608.5]) and ('n', 'n.mp3') not in dp,
+          f"a day with his commercials and his breaks' stretches found; one without a commercial of his not: {dp}")
 print(f'{len(fails)} FAILURES' if fails else "WEMP's weekday draft: all held")
 sys.exit(1 if fails else 0)

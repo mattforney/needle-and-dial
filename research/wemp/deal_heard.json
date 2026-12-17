@@ -1,0 +1,19 @@
+{"_": "Matt's listening notes on This Morning with Gordon Deal, each [from, to, his call, what he heard] in seconds into the file, from the second a thing is first heard in to the second it's last heard in: his notes of 17 Dec 2026 on 14 Jun 2022's show, the stretches research/wemp/listen.py showed him. A \"break\" call names the two seconds a break cut out of the recording falls between. tools/wemp_weekdays.py deal_points() takes each stretch he cut as a commercial and finds it again in the other days, and finds his breaks by the recurring stretch that ends at each; a day in which every one of his is found plays on its own points.",
+"y7ujkc9qfruge6akxxh5cmf0w0muox03twjpdfe4": {"rxt3knzq9kksdmw-8101963.mp3": {
+ "heard": [
+  [0, 87, "keep", "Deal's opening music"],
+  [152, 154, "keep", "Deal's music sting"],
+  [533, 562, "cut", "commercials"],
+  [625, 629, "keep", "Deal's music sting"],
+  [768, 796, "cut", "commercials"],
+  [797, 831, "keep", "Deal's show"],
+  [1075, 1147, "keep", "Deal's show"],
+  [1147, 1148, "break", "the commercials removed from the recording"],
+  [1148, 1199, "keep", "Deal returning from the break"],
+  [1507, 1514, "keep", "Deal's show"],
+  [1514, 1515, "break", "the commercials removed from the recording"],
+  [1711, 1740, "cut", "commercials"],
+  [1813, 1817, "keep", "Deal's music sting"],
+  [1951, 1981, "cut", "commercials"],
+  [2051, 2075, "keep", "Deal's bumper music"]]}}
+}
