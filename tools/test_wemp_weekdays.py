@@ -14,7 +14,8 @@
     a day his commercials and his breaks' stretches are found in, and not one short of them; from :06, each stretch due
     where it was, the breaks cut out of the recording taking what the hour lacks;
   - Phil Hendrie's hours, a file each, on their own points where Matt heard every hour of a day (heard_hours()): each
-    from :06 as Deal's hour is, as long as the clocks survey measured it; a day with an hour he hasn't heard on the clock;
+    from :06 as Deal's hour is; a day with an hour he hasn't heard on the clock;
+  - each file as long as the clocks survey measured it, where it did (load_lengths()), on its own points or the clock;
   - a day whose recording isn't the show at all is never picked.
   python3 tools/test_wemp_weekdays.py
 """
@@ -183,11 +184,13 @@ with tempfile.TemporaryDirectory() as td:
     check(dp.get(('s', 's.mp3')) == ([[600.0, 630.0], [1800.0, 1831.0]], [1172.9, 1608.5]) and ('n', 'n.mp3') not in dp,
           f"a day with his commercials and his breaks' stretches found; one without a commercial of his not: {dp}")
 # Phil Hendrie's hours, a file each, on their own points where Matt heard every hour of a day: each from :06, due where it
-# was but for the breaks cut out, as long as the clocks survey measured it; a day with an hour he hasn't heard on the clock
+# was but for the breaks cut out; a day with an hour he hasn't heard on the clock; each file as long as it measured, where
+# it was measured, and as long as listed where it wasn't
 hm = {'1999-12-16': day(1.92, files=3, item='hThu'), '1999-12-15': day(1.92, files=3, item='hWed')}  # 2304 s an hour, as listed
-hh = {('hThu', 'hour1.mp3'): ([], [648.0, 1075.0, 1915.0], 2326.4), ('hThu', 'hour2.mp3'): ([], [665.0], None),
-      ('hThu', 'hour3.mp3'): ([[100, 130]], [606.0], 2321.4), ('hWed', 'hour1.mp3'): ([], [600.0], 2310.0), ('hWed', 'hour2.mp3'): ([], [610.0], 2310.0)}
-cat9, rows9, said9 = W.draft(dt.date(2026, 12, 14), 1, {'hendrie': hm}, None, None, {'hendrie': hh})
+hh = {('hThu', 'hour1.mp3'): ([], [648.0, 1075.0, 1915.0]), ('hThu', 'hour2.mp3'): ([], [665.0]),
+      ('hThu', 'hour3.mp3'): ([[100, 130]], [606.0]), ('hWed', 'hour1.mp3'): ([], [600.0]), ('hWed', 'hour2.mp3'): ([], [610.0])}
+ln = {('hThu', 'hour1.mp3'): 2326.4, ('hThu', 'hour3.mp3'): 2321.4, ('hWed', 'hour1.mp3'): 2314.9, ('hWed', 'hour3.mp3'): 2314.9}
+cat9, rows9, said9 = W.draft(dt.date(2026, 12, 14), 1, {'hendrie': hm}, None, None, {'hendrie': hh}, ln)
 th9, we9 = (next(s for s in cat9['weeks']['2026-12-14'] if s['dt'] == d) for d in ('1999-12-16', '1999-12-15'))
 s1, s2, s3 = (3540 - 360 - 2326.4) / 3, 3540 - 360 - 2304, 3540 - 360 - 2321.4
 check([x['due'] for x in th9['p']] == [360, round(360 + 648 + s1), round(360 + 1075 + 2 * s1), round(360 + 1915 + 3 * s1),
@@ -195,23 +198,28 @@ check([x['due'] for x in th9['p']] == [360, round(360 + 648 + s1), round(360 + 1
       and th9['p'][3]['e'] == 'hour1.mp3|2326|Thursday 16 December 1999, part 1 of 3|1915|2326.4' and th9['p'][5]['e'].endswith('|2304|Thursday 16 December 1999, part 2 of 3|665|2304')
       and not any('due' in x for x in we9['p']),
       f"Thursday's hours from :06, due where they were but their breaks, each as long as it measured; Wednesday on the clock: {[(x['due'], x['e']) for x in th9['p']]}")
+check([x['e'] for x in we9['p']] == [f'hour{n}.mp3|{s}|Wednesday 15 December 1999, part {n} of 3' for n, s in ((1, 2315), (2, 2304), (3, 2315))],
+      f"Wednesday on the clock, each hour whole, as long as it measured where it was: {[x['e'] for x in we9['p']]}")
 r9 = next(r for r in rows9 if r['date'] == '1999-12-16')
 check(r9['own'] == 9 and r9['joins'] == [[648.0, 1075.0, 1915.0], [665.0], [606.0]], f"Thursday's row: {r9}")
 md9 = W.markdown(cat9, rows9, said9, dt.date(2026, 12, 14), 1)
 check('where Matt heard its breaks, 1 of its 2 days' in md9 and '- Thu 16 Dec 1999: hour 1, breaks at 10:48, 17:55, 31:55; hour 2, breaks at 11:05; hour 3, 1:40–2:10; breaks at 10:06' in md9,
       'the summary says so, hour by hour')
-# heard_hours(): his calls on each hour (a held one not), what they cut and where the breaks were, and its measured length
+# heard_hours(): his calls on each hour (a held one not), what they cut and where the breaks were; load_lengths(): every
+# clocks survey's recordings as measured, but one it couldn't read
 with tempfile.TemporaryDirectory() as td:
     import gzip, json
-    with gzip.open(os.path.join(td, 'clocks_hendrie.json.gz'), 'wt') as fz:
-        json.dump({'files': [{'i': 'p', 'f': 'h1.mp3', 'dt': 'x', 'secs': 2326.4}, {'i': 'p', 'f': 'h2.mp3', 'dt': 'x', 'error': 'unread'}]}, fz)
     with open(os.path.join(td, 'hendrie_heard.json'), 'w') as fz:
         json.dump({'_': '', 'p': {'h1.mp3': {'heard': [[0, 17, 'keep', ''], [647, 648, 'break', ''], [1074, 1075, 'break', '']]},
                                   'h2.mp3': {'heard': [[664, 665, 'break', ''], [700, 729, 'cut', '']]},
                                   'h3.mp3': {'heard': [[1, 2, 'break', '']], 'hold': 'not yet'}}}, fz)
-    got9 = W.heard_hours(td, os.path.join(td, 'hendrie_heard.json'), 'hendrie')
-    check(got9 == {('p', 'h1.mp3'): ([], [648.0, 1075.0], 2326.4), ('p', 'h2.mp3'): ([[700, 730]], [665.0], None)},
-          f'each hour he heard as he called it, as long as it measured where it was: {got9}')
-    check(W.heard_hours(td, os.path.join(td, 'none.json'), 'hendrie') == {}, 'no calls, no hours')
+    got9 = W.heard_hours(os.path.join(td, 'hendrie_heard.json'))
+    check(got9 == {('p', 'h1.mp3'): ([], [648.0, 1075.0]), ('p', 'h2.mp3'): ([[700, 730]], [665.0])}, f'each hour he heard as he called it: {got9}')
+    check(W.heard_hours(os.path.join(td, 'none.json')) == {}, 'no calls, no hours')
+    for show, fl in (('hendrie', [{'i': 'p', 'f': 'h1.mp3', 'dt': 'x', 'secs': 2326.4}, {'i': 'p', 'f': 'h2.mp3', 'dt': 'x', 'error': 'unread'}]),
+                     ('leykis', [{'i': 'l', 'f': 'a.mp3', 'dt': 'y', 'secs': 2468.4}])):
+        with gzip.open(os.path.join(td, f'clocks_{show}.json.gz'), 'wt') as fz:
+            json.dump({'files': fl}, fz)
+    check(W.load_lengths(td) == {('p', 'h1.mp3'): 2326.4, ('l', 'a.mp3'): 2468.4}, f'the measured lengths: {W.load_lengths(td)}')
 print(f'{len(fails)} FAILURES' if fails else "WEMP's weekday draft: all held")
 sys.exit(1 if fails else 0)
