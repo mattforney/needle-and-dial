@@ -2253,19 +2253,63 @@
     "p": [
      {
       "i": "phs1999",
-      "e": "Phil Hendrie Show - 1999-12-23 - Hour 1.mp3|2316|Thursday 23 December 1999, part 1 of 3"
+      "e": "Phil Hendrie Show - 1999-12-23 - Hour 1.mp3|2326|Thursday 23 December 1999, part 1 of 3|0|648",
+      "due": 360
      },
      {
       "i": "phs1999",
-      "e": "Phil Hendrie Show - 1999-12-23 - Hour 2.mp3|2325|Thursday 23 December 1999, part 2 of 3"
+      "e": "Phil Hendrie Show - 1999-12-23 - Hour 1.mp3|2326|Thursday 23 December 1999, part 1 of 3|648|1075",
+      "due": 1293
      },
      {
       "i": "phs1999",
-      "e": "Phil Hendrie Show - 1999-12-23 - Hour 3.mp3|2311|Thursday 23 December 1999, part 3 of 3"
+      "e": "Phil Hendrie Show - 1999-12-23 - Hour 1.mp3|2326|Thursday 23 December 1999, part 1 of 3|1075|1915",
+      "due": 2004
      },
      {
       "i": "phs1999",
-      "e": "Phil Hendrie Show - 1999-12-23 - Hour 1.mp3|2316|Thursday 23 December 1999, part 1 of 3 (again, from the top)|0|1028"
+      "e": "Phil Hendrie Show - 1999-12-23 - Hour 1.mp3|2326|Thursday 23 December 1999, part 1 of 3|1915|2326.4",
+      "due": 3129
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-23 - Hour 2.mp3|2336|Thursday 23 December 1999, part 2 of 3|0|665",
+      "due": 3960
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-23 - Hour 2.mp3|2336|Thursday 23 December 1999, part 2 of 3|665|1077",
+      "due": 4906
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-23 - Hour 2.mp3|2336|Thursday 23 December 1999, part 2 of 3|1077|1953",
+      "due": 5599
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-23 - Hour 2.mp3|2336|Thursday 23 December 1999, part 2 of 3|1953|2336.3",
+      "due": 6757
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-23 - Hour 3.mp3|2322|Thursday 23 December 1999, part 3 of 3|0|606",
+      "due": 7560
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-23 - Hour 3.mp3|2322|Thursday 23 December 1999, part 3 of 3|606|1075",
+      "due": 8452
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-23 - Hour 3.mp3|2322|Thursday 23 December 1999, part 3 of 3|1075|1872",
+      "due": 9207
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-23 - Hour 3.mp3|2322|Thursday 23 December 1999, part 3 of 3|1872|2321.5",
+      "due": 10290
      }
     ]
    },

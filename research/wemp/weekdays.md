@@ -135,6 +135,8 @@ Clock: top 0:00 for 6:00, float 12:00 for 5:40, hard 29:50 for 4:10, float 42:00
 
 39.3 min an hour in its recordings: floats of 4:10.
 
+On its own points (`tools/wemp_weekdays.py`'s `heard_hours()`, `tools/wemp_points.py`'s `hour_points()`) where Matt heard its breaks, 1 of its 15 days: an hour a file, its breaks cut out of the recording, each a join where the bumper music going out jumps to the music coming back (his calls on 23 Dec 1999's three hours, `research/wemp/hendrie_heard.json`); from :06, each stretch due where it was, the breaks taking what the hour lacks, its last stretch, the closing bumper, ending at :59; each hour as long as the clocks survey measured it, past the length the Archive lists. A day he hasn't heard plays on its clock:
+
 Clock: top 0:00 for 6:00, float 12:00 for 4:10, hard 29:50 for 4:10, float 42:00 for 4:10, hard 57:50 for 2:10; the slot holds 1.97 h of the show.
 
 | Day | Show of | How it matches | Hours | Files | Again from the top |
@@ -147,11 +149,15 @@ Clock: top 0:00 for 6:00, float 12:00 for 4:10, hard 29:50 for 4:10, float 42:00
 | Mon 21 Dec 2026 | Mon 21 Dec 2009 | same date, 2009 | 2.05 | 3 | — |
 | Tue 22 Dec 2026 | Tue 22 Dec 2009 | same date, 2009 | 2.05 | 3 | — |
 | Wed 23 Dec 2026 | Wed 23 Dec 2009 | same date, 2009 | 2.06 | 3 | — |
-| Thu 24 Dec 2026 | Thu 23 Dec 1999 | same weekday, 1999, 1 day earlier | 1.93 | 3 | 17 min |
+| Thu 24 Dec 2026 | Thu 23 Dec 1999 | same weekday, 1999, 1 day earlier | 1.94 | 3 | — (its own points: 12 segments) |
 | Fri 25 Dec 2026 | Fri 22 Dec 2000 | same weekday, 2000, 3 days earlier | 1.94 | 3 | 16 min |
 | Mon 28 Dec 2026 | Mon 28 Dec 2009 | same date, 2009 | 2.06 | 3 | — |
 | Tue 29 Dec 2026 | Tue 29 Dec 2009 | same date, 2009 | 2.05 | 3 | — |
 | Wed 30 Dec 2026 | Wed 29 Dec 1999 | same weekday, 1999, 1 day earlier | 1.96 | 3 | 15 min |
 | Thu 31 Dec 2026 | Thu 31 Dec 1998 | same date, 1998 | 1.78 | 1 | 26 min |
 | Fri 01 Jan 2027 | Fri 04 Jan 2002 | same weekday, 2002, 3 days later | 1.96 | 3 | 16 min |
+
+What's cut and the breaks cut out of the recording, minutes and seconds into each hour's file:
+
+- Thu 23 Dec 1999: hour 1, breaks at 10:48, 17:55, 31:55; hour 2, breaks at 11:05, 17:57, 32:33; hour 3, breaks at 10:06, 17:55, 31:12
 
