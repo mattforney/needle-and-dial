@@ -2781,11 +2781,38 @@
     "p": [
      {
       "i": "y7ujkc9qfruge6akxxh5cmf0w0muox03twjpdfe4",
-      "e": "rxt3knzq9kksdmw-8101963.mp3|2075|Tuesday 14 June 2022"
+      "e": "rxt3knzq9kksdmw-8101963.mp3|2075|Tuesday 14 June 2022|0|532.6",
+      "due": 360
      },
      {
       "i": "y7ujkc9qfruge6akxxh5cmf0w0muox03twjpdfe4",
-      "e": "rxt3knzq9kksdmw-8101963.mp3|2075|Tuesday 14 June 2022 (again, from the top)|0|925"
+      "e": "rxt3knzq9kksdmw-8101963.mp3|2075|Tuesday 14 June 2022|562|767.8",
+      "due": 922
+     },
+     {
+      "i": "y7ujkc9qfruge6akxxh5cmf0w0muox03twjpdfe4",
+      "e": "rxt3knzq9kksdmw-8101963.mp3|2075|Tuesday 14 June 2022|797|1148",
+      "due": 1157
+     },
+     {
+      "i": "y7ujkc9qfruge6akxxh5cmf0w0muox03twjpdfe4",
+      "e": "rxt3knzq9kksdmw-8101963.mp3|2075|Tuesday 14 June 2022|1148|1515",
+      "due": 2060
+     },
+     {
+      "i": "y7ujkc9qfruge6akxxh5cmf0w0muox03twjpdfe4",
+      "e": "rxt3knzq9kksdmw-8101963.mp3|2075|Tuesday 14 June 2022|1515|1710.8",
+      "due": 2980
+     },
+     {
+      "i": "y7ujkc9qfruge6akxxh5cmf0w0muox03twjpdfe4",
+      "e": "rxt3knzq9kksdmw-8101963.mp3|2075|Tuesday 14 June 2022|1740.4|1951.4",
+      "due": 3205
+     },
+     {
+      "i": "y7ujkc9qfruge6akxxh5cmf0w0muox03twjpdfe4",
+      "e": "rxt3knzq9kksdmw-8101963.mp3|2075|Tuesday 14 June 2022|1980.7|2075",
+      "due": 3446
      }
     ]
    },
@@ -3016,11 +3043,38 @@
     "p": [
      {
       "i": "lpufbcknxszlrhvicaaz8dxtlvabrreihvzrphqm",
-      "e": "rxt3knzq9kksdmw-8102760.mp3|2046|Wednesday 15 June 2022"
+      "e": "rxt3knzq9kksdmw-8102760.mp3|2046|Wednesday 15 June 2022|0|547.5",
+      "due": 360
      },
      {
       "i": "lpufbcknxszlrhvicaaz8dxtlvabrreihvzrphqm",
-      "e": "rxt3knzq9kksdmw-8102760.mp3|2046|Wednesday 15 June 2022 (again, from the top)|0|954"
+      "e": "rxt3knzq9kksdmw-8102760.mp3|2046|Wednesday 15 June 2022|577|812.5",
+      "due": 937
+     },
+     {
+      "i": "lpufbcknxszlrhvicaaz8dxtlvabrreihvzrphqm",
+      "e": "rxt3knzq9kksdmw-8102760.mp3|2046|Wednesday 15 June 2022|842.1|1144.1",
+      "due": 1202
+     },
+     {
+      "i": "lpufbcknxszlrhvicaaz8dxtlvabrreihvzrphqm",
+      "e": "rxt3knzq9kksdmw-8102760.mp3|2046|Wednesday 15 June 2022|1144.1|1491.5",
+      "due": 2071
+     },
+     {
+      "i": "lpufbcknxszlrhvicaaz8dxtlvabrreihvzrphqm",
+      "e": "rxt3knzq9kksdmw-8102760.mp3|2046|Wednesday 15 June 2022|1491.5|1694.2",
+      "due": 2985
+     },
+     {
+      "i": "lpufbcknxszlrhvicaaz8dxtlvabrreihvzrphqm",
+      "e": "rxt3knzq9kksdmw-8102760.mp3|2046|Wednesday 15 June 2022|1723.5|1947.4",
+      "due": 3217
+     },
+     {
+      "i": "lpufbcknxszlrhvicaaz8dxtlvabrreihvzrphqm",
+      "e": "rxt3knzq9kksdmw-8102760.mp3|2046|Wednesday 15 June 2022|1976.9|2046.2",
+      "due": 3471
      }
     ]
    },
@@ -3255,11 +3309,38 @@
     "p": [
      {
       "i": "iim5uyssd77x07oun48mz4z7zbplqqiar2wrpgxn",
-      "e": "rxt3knzq9kksdmw-8103417.mp3|1974|Thursday 16 June 2022"
+      "e": "rxt3knzq9kksdmw-8103417.mp3|1974|Thursday 16 June 2022|0|506.1",
+      "due": 360
      },
      {
       "i": "iim5uyssd77x07oun48mz4z7zbplqqiar2wrpgxn",
-      "e": "rxt3knzq9kksdmw-8103417.mp3|1974|Thursday 16 June 2022 (again, from the top)|0|1026"
+      "e": "rxt3knzq9kksdmw-8103417.mp3|1974|Thursday 16 June 2022|535.6|767.2",
+      "due": 896
+     },
+     {
+      "i": "iim5uyssd77x07oun48mz4z7zbplqqiar2wrpgxn",
+      "e": "rxt3knzq9kksdmw-8103417.mp3|1974|Thursday 16 June 2022|796.8|1058.4",
+      "due": 1157
+     },
+     {
+      "i": "iim5uyssd77x07oun48mz4z7zbplqqiar2wrpgxn",
+      "e": "rxt3knzq9kksdmw-8103417.mp3|1974|Thursday 16 June 2022|1058.4|1433.6",
+      "due": 2021
+     },
+     {
+      "i": "iim5uyssd77x07oun48mz4z7zbplqqiar2wrpgxn",
+      "e": "rxt3knzq9kksdmw-8103417.mp3|1974|Thursday 16 June 2022|1433.6|1647.8",
+      "due": 2999
+     },
+     {
+      "i": "iim5uyssd77x07oun48mz4z7zbplqqiar2wrpgxn",
+      "e": "rxt3knzq9kksdmw-8103417.mp3|1974|Thursday 16 June 2022|1677.3|1856.9",
+      "due": 3243
+     },
+     {
+      "i": "iim5uyssd77x07oun48mz4z7zbplqqiar2wrpgxn",
+      "e": "rxt3knzq9kksdmw-8103417.mp3|1974|Thursday 16 June 2022|1886.4|1974.2",
+      "due": 3452
      }
     ]
    },
@@ -3476,11 +3557,38 @@
     "p": [
      {
       "i": "7xbbeulcmakdu9qcg6vw9hpfdqeexpyayoidombg",
-      "e": "rxt3knzq9kksdmw-8104469.mp3|2078|Friday 17 June 2022"
+      "e": "rxt3knzq9kksdmw-8104469.mp3|2078|Friday 17 June 2022|0|282.4",
+      "due": 360
      },
      {
       "i": "7xbbeulcmakdu9qcg6vw9hpfdqeexpyayoidombg",
-      "e": "rxt3knzq9kksdmw-8104469.mp3|2078|Friday 17 June 2022 (again, from the top)|0|922"
+      "e": "rxt3knzq9kksdmw-8104469.mp3|2078|Friday 17 June 2022|312.1|786.5",
+      "due": 672
+     },
+     {
+      "i": "7xbbeulcmakdu9qcg6vw9hpfdqeexpyayoidombg",
+      "e": "rxt3knzq9kksdmw-8104469.mp3|2078|Friday 17 June 2022|816.1|1143.9",
+      "due": 1176
+     },
+     {
+      "i": "7xbbeulcmakdu9qcg6vw9hpfdqeexpyayoidombg",
+      "e": "rxt3knzq9kksdmw-8104469.mp3|2078|Friday 17 June 2022|1143.9|1550",
+      "due": 2055
+     },
+     {
+      "i": "7xbbeulcmakdu9qcg6vw9hpfdqeexpyayoidombg",
+      "e": "rxt3knzq9kksdmw-8104469.mp3|2078|Friday 17 June 2022|1550|1733.6",
+      "due": 3012
+     },
+     {
+      "i": "7xbbeulcmakdu9qcg6vw9hpfdqeexpyayoidombg",
+      "e": "rxt3knzq9kksdmw-8104469.mp3|2078|Friday 17 June 2022|1763.2|1955.4",
+      "due": 3225
+     },
+     {
+      "i": "7xbbeulcmakdu9qcg6vw9hpfdqeexpyayoidombg",
+      "e": "rxt3knzq9kksdmw-8104469.mp3|2078|Friday 17 June 2022|1985.1|2077.8",
+      "due": 3447
      }
     ]
    },

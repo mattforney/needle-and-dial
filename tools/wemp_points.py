@@ -463,6 +463,7 @@ POD_SLACK = 40  # a pod is looked for this far either side of a break's stretch
 POD_R = 0.6  # the correlation of loudness that places a pod ...
 POD_IN = 3  # ... inside the break's stretch, but for this much
 POD_SAFE = 2  # a break that no pod matches: the pods' tightest margins, less this much
+POD_SNAP = 1.5  # a cut this near a break's recurring stretch at both ends is the stretch, measured to the tenth
 
 
 def called_cuts(calls):
@@ -557,7 +558,9 @@ def pods_cuts(x, model, calls=None, at=None):
     inside its stretch but for POD_IN, and at least half as long as it, as a break's commercials are: a shorter one's
     fit is loudness alike by chance), else where its break was cut in the hour he heard (at: those cuts, for a show
     whose breaks come at the same seconds every week, RM World Travel's), else the stretch but for the pods' tightest
-    margins; what he called to keep stays. None if no break is found: then its clock isn't measured."""
+    margins; a cut within POD_SNAP of a break's recurring stretch at both ends is that stretch (a spot, as the survey
+    measured it, Matt's notes going by the second); what he called to keep stays. None if no break is found: then its
+    clock isn't measured."""
     blocks = pod_blocks(x, model['breaks'])
     if not blocks or 'lv' not in x:
         return None
@@ -578,6 +581,8 @@ def pods_cuts(x, model, calls=None, at=None):
             a, b = s + max(0, model['lead'] - POD_SAFE), t - max(0, model['tail'] - POD_SAFE)
             if b > a:
                 out.append([round(a, 1), round(b, 1)])
+    spots = [(s, t) for s, t, c in x['rec'] if c in model['breaks']]  # a stretch he cut, or its pod, that is a whole spot
+    out = [next(([float(s), float(t)] for s, t in spots if abs(s - c0) <= POD_SNAP and abs(t - c1) <= POD_SNAP), [c0, c1]) for c0, c1 in out]
     keep = [(int(a), int(b) + 1) for a, b, call, _w in calls or [] if call == 'keep']
     for a, b in keep:  # a cut never takes what he called to keep
         out = [p for c0, c1 in out for p in ([c0, min(c1, a)], [max(c0, b), c1]) if p[1] - p[0] >= 1]

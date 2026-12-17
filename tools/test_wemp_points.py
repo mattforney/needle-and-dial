@@ -21,6 +21,7 @@
   - A recording with its breaks cut out (her Midnight in the Desert): a break call's join at the second of its two; two
     segments an hour, its hours turning at every second join, each hour from :06, the last ending at :59, a slot's hour
     past the show's its first again; joins that make no whole hours, or none, nothing.
+  - A cut that is a whole spot as measured, cut as measured.
   - RM World Travel's hours: a pod too short for a break isn't laid in it; a break no pod fits, cut where the hour
     heard cut it; an hour on its own points, from :06, each stretch due where it was but for the breaks cut out of the
     recording, which take what the hour lacks so its last stretch ends at :59.
@@ -271,6 +272,12 @@ ms = {**model, 'pods': model['pods'] + [short]}
 check(P.pods_cuts(wn, ms)[0] == [512.0, 783.0], f"a break's pod, not a shorter one fitting a part of it: {P.pods_cuts(wn, ms)[:1]}")
 check(P.pods_cuts(wn, model, at=[[3010, 3270]])[1] == [3010.0, 3270.0] and P.pods_cuts(wn, model, at=[[3010, 3270]])[2] == [5008, 5283],
       f"a break no pod fits, cut where the hour heard cut it, if it did: {P.pods_cuts(wn, model, at=[[3010, 3270]])[1:3]}")
+# a cut that is a whole spot as the survey measured it, to within POD_SNAP at both ends, is cut as measured
+sp = noise(77, 30)
+spm = {'pods': [(0, 30, sp)], 'breaks': {30}, 'lead': 0, 'tail': 0}
+snap1 = P.pods_cuts(night('s1', [[600.3, 629.6, 30]], {600: sp}), spm)
+snap2 = P.pods_cuts(night('s2', [[590, 640, 30]], {600: sp}), spm)
+check(snap1 == [[600.3, 629.6]] and snap2 == [[600.0, 630.0]], f"a spot cut as measured, a pod inside a longer stretch where it lies: {snap1}, {snap2}")
 # an hour of a show in a file of its own (RM World Travel's), on its own points
 hp = P.hour_points('m', 'm.mp3', 2736, 'M', [[540, 659], [1308, 1367], [1787, 1966]], [2327], 1)
 check([x['e'] for x in hp] == ['m.mp3|2736|M|0|540', 'm.mp3|2736|M|659|1308', 'm.mp3|2736|M|1367|1787', 'm.mp3|2736|M|1966|2327', 'm.mp3|2736|M|2327|2736'],

@@ -6,6 +6,8 @@ Made by `tools/wemp_weekdays.py` from the sixth survey pass's every day of each 
 
 35.0 min an hour in its recordings: floats of 6:20.
 
+On its own points (`tools/wemp_weekdays.py`'s `deal_points()`, `tools/wemp_points.py`'s `hour_points()`) where Matt's calls account for its breaks, 4 of its 15 days: from his calls on one day (`research/wemp/deal_heard.json`), the commercials he cut found again by loudness and cut, the two breaks cut out of the recording found by the recurring stretch that ends at each; from :06, each stretch due where it was, the breaks cut out taking what the hour lacks, its last stretch ending at :59. A day short of any of his plays on its clock:
+
 Clock: top 0:00 for 6:00, float 12:00 for 6:20, hard 29:50 for 4:10, float 42:00 for 6:20, hard 57:50 for 2:10; the slot holds 0.58 h of the show.
 
 | Day | Show of | How it matches | Hours | Files | Again from the top |
@@ -21,10 +23,17 @@ Clock: top 0:00 for 6:00, float 12:00 for 6:20, hard 29:50 for 4:10, float 42:00
 | Thu 24 Dec 2026 | Thu 14 Jul 2022 | same weekday, 14 Jul 2022: the nearest time of year it has, 163 days off | 0.55 | 1 | 17 min |
 | Fri 25 Dec 2026 | Fri 15 Jul 2022 | same weekday, 15 Jul 2022: the nearest time of year it has, 163 days off | 0.54 | 1 | 17 min |
 | Mon 28 Dec 2026 | Mon 20 Jun 2022 | same weekday, 20 Jun 2022: the nearest time of year it has, 174 days off | 0.56 | 1 | 17 min |
-| Tue 29 Dec 2026 | Tue 14 Jun 2022 | same weekday, 14 Jun 2022: the nearest time of year it has, 167 days off | 0.58 | 1 | 15 min |
-| Wed 30 Dec 2026 | Wed 15 Jun 2022 | same weekday, 15 Jun 2022: the nearest time of year it has, 167 days off | 0.57 | 1 | 16 min |
-| Thu 31 Dec 2026 | Thu 16 Jun 2022 | same weekday, 16 Jun 2022: the nearest time of year it has, 167 days off | 0.55 | 1 | 17 min |
-| Fri 01 Jan 2027 | Fri 17 Jun 2022 | same weekday, 17 Jun 2022: the nearest time of year it has, 167 days off | 0.58 | 1 | 15 min |
+| Tue 29 Dec 2026 | Tue 14 Jun 2022 (its ads cut: 2 min) | same weekday, 14 Jun 2022: the nearest time of year it has, 167 days off | 0.54 | 1 | — (its own points: 7 segments) |
+| Wed 30 Dec 2026 | Wed 15 Jun 2022 (its ads cut: 2 min) | same weekday, 15 Jun 2022: the nearest time of year it has, 167 days off | 0.54 | 1 | — (its own points: 7 segments) |
+| Thu 31 Dec 2026 | Thu 16 Jun 2022 (its ads cut: 2 min) | same weekday, 16 Jun 2022: the nearest time of year it has, 167 days off | 0.52 | 1 | — (its own points: 7 segments) |
+| Fri 01 Jan 2027 | Fri 17 Jun 2022 (its ads cut: 2 min) | same weekday, 17 Jun 2022: the nearest time of year it has, 167 days off | 0.54 | 1 | — (its own points: 7 segments) |
+
+Its commercials cut and its breaks cut out of the recording, minutes and seconds into each day:
+
+- Tue 14 Jun 2022: 8:52–9:22, 12:47–13:17, 28:30–29:00, 32:31–33:00; breaks at 19:08, 25:15
+- Wed 15 Jun 2022: 9:07–9:37, 13:32–14:02, 28:14–28:43, 32:27–32:56; breaks at 19:04, 24:51
+- Thu 16 Jun 2022: 8:26–8:55, 12:47–13:16, 27:27–27:57, 30:56–31:26; breaks at 17:38, 23:53
+- Fri 17 Jun 2022: 4:42–5:12, 13:06–13:36, 28:53–29:23, 32:35–33:05; breaks at 19:03, 25:50
 
 ## Imus in the Morning, 6 AM to 10 AM Eastern
 

@@ -335,6 +335,11 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   the show and loses its ads, nine breaks and 32 minutes as measured). A show measured for its own points plays on them, each hour
   of its day an hour of the slot: Limbaugh's every beta day (from `research/library/stings_limbaugh.json.gz`), Imus's
   every beta day but 1 January (from `research/library/clocks_imus.json.gz`, its hours due where KCAA had them);
+  Gordon Deal's from 29 December to 1 January (from `research/library/clocks_deal.json.gz` and Matt's calls of 17 Dec
+  2026 on 14 Jun 2022's, `research/wemp/deal_heard.json`: the days in which his commercials and the stretches before
+  his two breaks cut out of the recording are found again), its commercials cut, from :06 each stretch due where it
+  was, the two breaks cut out taking what the hour lacks so its last stretch ends at :59 (his July mornings, and 20
+  June's, carry spots or breaks his day doesn't, so they keep the clock);
   Heather Wade's nights of The Kingdom of Nye (from `research/library/clocks_wade.json.gz` and Matt's calls of 13 and
   16 Dec 2026, `research/wemp/wade_heard.json`: every break of one night, and on three others the breaks his first
   night's commercials didn't fit; his notes on 13 Dec 2018's are held): her breaks twice an hour, at about :27:30 and

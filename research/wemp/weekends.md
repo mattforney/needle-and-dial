@@ -32,8 +32,8 @@ Made by `tools/wemp_weekends.py`. The Tech Guy has the afternoons, 4 to 7 PM Eas
 On its own points (`tools/wemp_weekends.py`'s `maxa_points()`, `tools/wemp_points.py`'s `hour_points()`, from Matt's calls on 21 Dec 2024's two hours, `research/wemp/maxa_heard.json`): each hour from :06, its stretches due where they were, WEMP's breaks where its commercials are cut, and at the break cut out of the recording what the hour lacks, so its last stretch ends at :59. Cut, minutes and seconds into each hour, and the break cut out:
 
 - Sat 19 Dec 2026: hour 1 9:00–10:59, 21:48–22:47, 29:47–32:46, break at 38:47; hour 2 9:00–10:58, 21:48–22:47, 29:47–32:46, break at 38:47
-- Sat 26 Dec 2026: hour 1 9:00–10:59, 21:48–22:47, 29:47–32:46, break at 38:47; hour 2 9:00–10:58, 21:48–22:47, 29:47–32:46, break at 38:47
-- Sat 02 Jan 2027: hour 1 9:00–10:59, 21:47–22:46, 29:47–32:46, break at 38:47; hour 2 9:00–10:58, 21:49–22:48, 29:47–32:46, break at 38:47
+- Sat 26 Dec 2026: hour 1 9:00–10:59, 21:48–22:47, 29:46–32:45, break at 38:47; hour 2 9:00–10:58, 21:48–22:47, 29:46–32:45, break at 38:47
+- Sat 02 Jan 2027: hour 1 9:00–10:59, 21:47–22:46, 29:47–32:46, break at 38:47; hour 2 9:00–10:58, 21:48–22:47, 29:47–32:46, break at 38:47
 
 ## The Rush Limbaugh Show, Sunday 7 to 10 PM: Friday's three hours again
 
