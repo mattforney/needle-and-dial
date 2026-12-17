@@ -1071,11 +1071,43 @@
     "p": [
      {
       "i": "Heather-Wade-2018-Archive",
-      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales"
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales|0|1452",
+      "due": 360
      },
      {
       "i": "Heather-Wade-2018-Archive",
-      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (again, from the top)|0|2247"
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales|1452|2855",
+      "due": 2137
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales|2855|4309",
+      "due": 3960
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales|4309|5733",
+      "due": 5716
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales|5733|7157",
+      "due": 7560
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales|7157|8601",
+      "due": 9296
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales|8601|10047",
+      "due": 11160
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales|10047|11613.2",
+      "due": 12774
      }
     ]
    },
@@ -1087,11 +1119,43 @@
     "p": [
      {
       "i": "Heather-Wade-2018-Archive",
-      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (replay)"
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (replay)|0|1452",
+      "due": 360
      },
      {
       "i": "Heather-Wade-2018-Archive",
-      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (again, from the top)|0|2247"
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (replay)|1452|2855",
+      "due": 2137
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (replay)|2855|4309",
+      "due": 3960
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (replay)|4309|5733",
+      "due": 5716
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (replay)|5733|7157",
+      "due": 7560
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (replay)|7157|8601",
+      "due": 9296
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (replay)|8601|10047",
+      "due": 11160
+     },
+     {
+      "i": "Heather-Wade-2018-Archive",
+      "e": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3|11613|Wayne Mallows - Vampyre Tales (replay)|10047|11613.2",
+      "due": 12774
      }
     ]
    },

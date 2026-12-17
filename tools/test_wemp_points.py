@@ -18,6 +18,9 @@
     night's breaks, a break he heard cut as he called it, the others a pod laid where it fits best by loudness (a fair
     likeness placed, a weak one or one past its break not: the margins); notes held aren't used; on his nights as
     measured, his calls, and on 28 Dec 2018's, the six breaks he didn't hear placed from his pods.
+  - A recording with its breaks cut out (her Midnight in the Desert): a break call's join at the second of its two; two
+    segments an hour, its hours turning at every second join, each hour from :06, the last ending at :59, a slot's hour
+    past the show's its first again; joins that make no whole hours, or none, nothing.
 python3 tools/test_wemp_points.py
 """
 import json, os, sys, tempfile
@@ -248,6 +251,17 @@ with tempfile.TemporaryDirectory() as td:
     with open(hp, 'w', encoding='utf-8') as f:
         json.dump({'_': '', 'w': {'a.mp3': {'heard': [[1, 2, 'cut', '']]}, 'b.mp3': {'hold': 'asked', 'heard': [[1, 2, 'cut', '']], 'through': True}}}, f)
     check(set(P.heard_calls(hp)) == {('w', 'a.mp3')} and P.heard_through(hp) == set(), f'notes held are not used: {set(P.heard_calls(hp))}')
+# a recording with its breaks cut out, on its own points where he heard them (her Midnight in the Desert)
+jb = P.called_breaks([[1451, 1452, 'break', ''], [10, 20, 'keep', ''], [200, 201, 'break', ''], [450, 451, 'break', '']])
+check(jb == [201.0, 451.0, 1452.0], f"a break call's join, at the second of its two: {jb}")
+jp = P.joined('j', 'j.mp3', 2000, 'J', [200, 450, 700], 3)
+check([x['e'] for x in jp] == ['j.mp3|2000|J|0|200', 'j.mp3|2000|J|200|450', 'j.mp3|2000|J|450|700', 'j.mp3|2000|J|700|2000',
+                               'j.mp3|2000|J (again, from the top)|0|200', 'j.mp3|2000|J (again, from the top)|200|450'],
+      f"two segments an hour, its hours turning at every second join, a slot's third hour its first again: {[x['e'] for x in jp]}")
+check([x['due'] for x in jp] == [360, 3540 - 250, H + 360, H + 3540 - 1300, 2 * H + 360, 2 * H + 3540 - 250],
+      f'each hour from :06, the last ending at :59, its break between: {[x["due"] for x in jp]}')
+check(P.joined('j', 'j.mp3', 2000, 'J', [200, 450], 3) is None and P.joined('j', 'j.mp3', 2000, 'J', [], 3) is None and P.joined('j', 'j.mp3', 600, 'J', [200, 450, 700], 3) is None,
+      'joins that make no whole hours, none, or one past the end: none')
 # Matt's nights as measured cut as he cut them, and the breaks of 28 Dec 2018's he didn't hear placed from his pods
 with open(os.path.join(root, 'tools', 'fixtures', 'wade-two-nights.json')) as f:
     two_w = json.load(f)

@@ -339,7 +339,9 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   16 Dec 2026, `research/wemp/wade_heard.json`: every break of one night, and on three others the breaks his first
   night's commercials didn't fit; his notes on 13 Dec 2018's are held): her breaks twice an hour, at about :27:30 and
   :57:30, their commercials cut (a break he heard as he called it, the others where the commercials he cut lie in
-  them), what's left due where it was; her Midnight in the Desert night of 2 Jan 2018 plays whole. Until a
+  them), what's left due where it was; her Midnight in the Desert night of 2 Jan 2018, its breaks cut out of the
+  recording, on the joins Matt heard (his notes of 17 Dec 2026), an hour of hers to an hour of the slot from :06,
+  her half-hour break between its two segments, the last ending at :59. Until a
   show's own clock is in hand, its clock is WEMP's
   breaks (the top, the bottom with the half hour's news, and 2:10 before the hour, as Coast to Coast AM's) and two
   floats from :12 and :42 that take the rest of the hour, so an hour holds what an hour of the show holds in its

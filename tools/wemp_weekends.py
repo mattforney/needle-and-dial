@@ -60,7 +60,10 @@ The clocks, until each show's own is measured from its recordings: Heather Wade'
 show did, her own breaks in them, twice an hour at about :27:30 and :57:30. Where the clocks survey finds them
 (DATA/clocks_wade.json.gz; Matt's calls, research/wemp/wade_heard.json, give where each pod of commercials begins
 and ends, and a break he heard is cut as he called it: tools/wemp_points.py pods_cuts()), her commercials are cut and
-what's left plays due where it was, so WEMP's breaks fall where hers did; a night whose breaks weren't found plays whole, WEMP
+what's left plays due where it was, so WEMP's breaks fall where hers did. A recording with her breaks cut out of it (her
+Midnight in the Desert of 2 Jan 2018) plays on its own points where Matt heard each break ("break" in
+research/wemp/wade_heard.json: tools/wemp_points.py joined()): an hour of hers to an hour of the slot, from :06, her
+half-hour break between its two segments, the last ending at :59. A night whose breaks weren't found plays whole, WEMP
 adding only its top of the hour (6:00, the legal ID and the news). Midnight in the Desert is on its own points (above); RM World Travel's and The Tech Guy's are WEMP's breaks
 around what an hour of each holds, as the weekdays' are; Coast to Coast AM and Limbaugh keep theirs.
 A replay is the same pieces again, each marked "(replay)" in its title, from the top of its slot; the pieces that
@@ -349,11 +352,12 @@ def heard(p):
     return sum(b - a for a, b in map(stretch, p))
 
 
-def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, clocks=None, wade_cuts=None):
+def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, clocks=None, wade_cuts=None, wade_joins=None):
     """The weekend slots of the weeks from monday: the catalog's shows and each week's slots, a row a slot, and what's
     left out for want of a survey. artbell: the fourth pass's best night of each date; laporte: the seventh pass's best
     day of each date of The Tech Guy; clocks: the clocks survey's measure of Midnight in the Desert; wade_cuts: each of
-    Heather Wade's nights' breaks, as wemp_points.pods_load() finds them ({(item, file): cuts or None})."""
+    Heather Wade's nights' breaks, as wemp_points.pods_load() finds them ({(item, file): cuts or None}); wade_joins:
+    where Matt heard her breaks in a recording that has them cut out ({(item, file): [seconds, ...]})."""
     wade, maxa = wade_days(survey), maxa_days(survey)
     sh, out, rows, used, used_maxa, used_lap, said, carry = {}, {}, [], set(), set(), set(), {}, {}
     used_bell = {s['dt'] for wk in (nights.get('weeks') or {}).values() for s in wk}  # none of the weeknights' again
@@ -391,13 +395,16 @@ def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, c
             b = wade[d]
             f, secs, t = b['files'][0][0], b['files'][0][1], b['files'][0][2]
             cut = (wade_cuts or {}).get((b['id'], f))  # her breaks found: what's left due where it was
+            joins = None if cut else (wade_joins or {}).get((b['id'], f))  # her breaks cut out where Matt heard them: its own points
             p = WP.cut_pieces(b['id'], f, secs, t, cut, NIGHT[1] - NIGHT[0]) if cut else None
+            p = p or (WP.joined(b['id'], f, secs, t, joins, NIGHT[1] - NIGHT[0]) if joins else None)
             p = p or [{'i': b['id'], 'e': f'{f}|{round(secs)}|{t}'}] + again_pieces(b['id'], f, secs, t, round(min(secs, wroom - secs + WD.SPARE)) if secs < wroom else 0)
             sh.setdefault(b['sh'], {'n': WADE_SHOWS[b['sh']], 'a': 'Heather Wade', 'c': TOP})
             slots.append({'a': a, 'e': e, 'sh': b['sh'], 'dt': d, 'p': p})
             rows.append({'slot': 'wade', 'week': wk, 'night': night.isoformat(), 'date': d, 'how': how, 'title': t, 'show': WADE_SHOWS[b['sh']],
                          'hours': round(secs / 3600, 2), 'item': b['id']}
-                        | ({'own': len(p), 'cut_min': round(sum(z - a for a, z in cut) / 60), 'breaks': len(cut), 'cuts': cut, 'again_min': 0} if 'due' in p[0] else
+                        | ({'own': len(p), 'cut_min': round(sum(z - a for a, z in cut) / 60), 'breaks': len(cut), 'cuts': cut, 'again_min': 0} if cut and 'due' in p[0] else
+                           {'own': len(p), 'joins': joins, 'again_min': 0} if joins and 'due' in p[0] else
                            {'again_min': round(sum(int(x['e'].split('|')[4]) if x['e'].count('|') == 4 else int(x['e'].split('|')[1]) for x in p[1:]) / 60)}))
             if days == SUN:  # Sunday 5 to 9 AM: the same night again
                 ra, re_ = span(mon, SUN, *REPLAY)
@@ -557,7 +564,9 @@ def markdown(cat, rows, said, monday, weeks):
     L += ['', "## Heather Wade, Saturday and Sunday nights, 1 to 5 AM", '', '| Night | Episode | Show | How it matches | Hours | Again from the top |', '|---|---|---|---|---|---|']
     for r in (r for r in rows if r['slot'] == 'wade'):
         n = dt.date.fromisoformat(r['night'])
-        again = f"— (its own points: {r['own']} stretches, her {r['breaks']} breaks cut, {r['cut_min']} min)" if r.get('own') else str(r['again_min']) + ' min' if r['again_min'] else '—'
+        again = (f"— (its own points: {r['own']} stretches, her {r['breaks']} breaks cut, {r['cut_min']} min)" if r.get('cuts') else
+                 f"— (its own points: {r['own']} segments, her {len(r['joins'])} breaks as Matt heard them)" if r.get('joins') else
+                 str(r['again_min']) + ' min' if r['again_min'] else '—')
         L.append(f"| {n:%a %d %b %Y} | " + (f"{r['title']} | {r['show']} | {r['how']} | {r['hours']} | {again} |" if r['date'] else 'none found | | | | |'))
     own = [r for r in rows if r['slot'] == 'wade' and r.get('cuts')]
     if own:
@@ -568,6 +577,15 @@ def markdown(cat, rows, said, monday, weeks):
               "fall where hers did. A night whose breaks weren't found keeps WEMP's top of the hour. The cuts, from and to, "
               "hours, minutes and seconds into the file:", '']
         L += [f"- {dt.date.fromisoformat(r['date']):%a %d %b %Y}: " + ', '.join(f'{hms(a)}–{hms(z)}' for a, z in r['cuts']) for r in own]
+    joined = [r for r in rows if r['slot'] == 'wade' and r.get('joins')]
+    if joined:
+        hms = lambda x: f'{int(x) // 3600}:{int(x) % 3600 // 60:02d}:{int(x) % 60:02d}'  # noqa: E731
+        L += ['', "Her recordings with her breaks cut out, on their own points (`tools/wemp_points.py`'s `joined()`, from where "
+              "Matt heard each break, `research/wemp/wade_heard.json`): an hour of hers to an hour of the slot, from :06, her "
+              "half-hour break between its two segments, the last ending at :59, WEMP's top of the hour where hers was. Her "
+              "breaks, hours, minutes and seconds into the file, each hour turning at the second of a pair:", '']
+        L += [f"- {dt.date.fromisoformat(r['date']):%a %d %b %Y}: " + ', '.join(f"{hms(j)}{' (the hour)' if k % 2 else ''}" for k, j in enumerate(r['joins']))
+              for r in joined]
     L += ['', '## The replays, 5 to 9 AM', '', '| Week of | Saturday: Coast to Coast AM | Sunday: Heather Wade |', '|---|---|---|']
     for w in range(weeks):
         wk = (monday + dt.timedelta(days=7 * w)).isoformat()
@@ -605,8 +623,11 @@ def main():
     if os.path.exists(path):
         with gzip.open(path, 'rt', encoding='utf-8') as f:
             clocks = json.load(f)
-    wade_cuts = WP.pods_load(a.data, 'wade', os.path.join(ROOT, 'research', 'wemp', 'wade_heard.json'))
-    cat, rows, said = draft(monday, a.weeks, survey, drafts['weeknights'], drafts['weekdays'], more.get('artbell'), more.get('laporte'), clocks, wade_cuts)
+    heard = os.path.join(ROOT, 'research', 'wemp', 'wade_heard.json')
+    wade_cuts = WP.pods_load(a.data, 'wade', heard)
+    wade_joins = {k: j for k, calls in WP.heard_calls(heard).items() if (j := WP.called_breaks(calls))}
+    cat, rows, said = draft(monday, a.weeks, survey, drafts['weeknights'], drafts['weekdays'], more.get('artbell'), more.get('laporte'), clocks,
+                            wade_cuts, wade_joins)
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekends.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)
