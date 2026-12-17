@@ -355,7 +355,11 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   playable mornings are June and July 2022's). A day counts with at least the show's least of it and no more than its
   slot's hours and a quarter, no guest host named, and once. A day's recordings air whole but for the stretches
   `research/wemp/cuts.json` takes out (Matt's call of 12 Dec 2026: Tom Leykis's Christmas best-of of 26 Dec 2003 keeps
-  the show and loses its ads, nine breaks and 32 minutes as measured). A show measured for its own points plays on them, each hour
+  the show and loses its ads, nine breaks and 32 minutes as measured). Each file plays as long as the clocks survey
+  measured it where it did (`research/library/clocks_<show>.json.gz`, each file decoded whole; Matt's call of 17 Dec
+  2026), not as long as the Archive lists it: 1999's Hendrie hours run 11 seconds past their listed length and his Rose
+  Parade of 1998 30, three of Leykis's days 10 to 15 seconds a file, and Limbaugh's hours end 4 seconds short of theirs;
+  which day plays, and each show's clock, still go by the listed lengths. A show measured for its own points plays on them, each hour
   of its day an hour of the slot: Limbaugh's every beta day (from `research/library/stings_limbaugh.json.gz`), Imus's
   every beta day but 1 January (from `research/library/clocks_imus.json.gz`, its hours due where KCAA had them);
   Gordon Deal's from 29 December to 1 January (from `research/library/clocks_deal.json.gz` and Matt's calls of 17 Dec
@@ -366,9 +370,7 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   Phil Hendrie's of 23 Dec 1999 on Thursday 24 December (Matt's notes of 17 Dec 2026 on its three hours,
   `research/wemp/hendrie_heard.json`): an hour a file with its breaks cut out of the recording, each a join where his
   bumper music going out jumps to the music coming back; from :06 each stretch due where it was, the three joins an hour
-  taking what the hour lacks so its closing bumper ends at :59, each hour as long as
-  `research/library/clocks_hendrie.json.gz` measured it (the Archive lists 1999's hours 11 seconds short); his nights
-  not heard keep the clock;
+  taking what the hour lacks so its closing bumper ends at :59; his nights not heard keep the clock;
   Heather Wade's nights of The Kingdom of Nye (from `research/library/clocks_wade.json.gz` and Matt's calls of 13 and
   16 Dec 2026, `research/wemp/wade_heard.json`: every break of one night, and on three others the breaks his first
   night's commercials didn't fit; his notes on 13 Dec 2018's are held): her breaks twice an hour, at about :27:30 and

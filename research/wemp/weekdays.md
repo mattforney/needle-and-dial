@@ -1,6 +1,6 @@
 # WEMP's weekday shows: a draft from 2026-12-14, 3 weeks
 
-Made by `tools/wemp_weekdays.py` from the sixth survey pass's every day of each show on the Archive. Each weekday plays the show of the same date in a year sharing the calendar where there is one (1998's first), else the same weekday within three days of the date, the year nearest 1998 first. A show's clock here is WEMP's breaks around what an hour of the show holds in its recordings, until its own clock is in hand; a day that runs short plays again from the top.
+Made by `tools/wemp_weekdays.py` from the sixth survey pass's every day of each show on the Archive. Each weekday plays the show of the same date in a year sharing the calendar where there is one (1998's first), else the same weekday within three days of the date, the year nearest 1998 first. A show's clock here is WEMP's breaks around what an hour of the show holds in its recordings, until its own clock is in hand; a day that runs short plays again from the top. Each file plays as long as the clocks survey measured it, where it did, not as long as the Archive lists it.
 
 ## This Morning with Gordon Deal, 5 AM to 6 AM Eastern
 
@@ -92,14 +92,14 @@ Clock: top 0:00 for 6:00, float 12:00 for 5:50, hard 29:50 for 4:10, float 42:00
 | Day | Show of | How it matches | Hours | Files | Again from the top |
 |---|---|---|---|---|---|
 | Mon 14 Dec 2026 | Mon 14 Dec 2009 | same date, 2009 | 1.84 | 3 | — (its own points: 15 segments) |
-| Tue 15 Dec 2026 | Tue 15 Dec 2009 | same date, 2009 | 1.86 | 3 | — (its own points: 15 segments) |
-| Wed 16 Dec 2026 | Wed 16 Dec 2009 | same date, 2009 | 1.86 | 3 | — (its own points: 15 segments) |
+| Tue 15 Dec 2026 | Tue 15 Dec 2009 | same date, 2009 | 1.85 | 3 | — (its own points: 15 segments) |
+| Wed 16 Dec 2026 | Wed 16 Dec 2009 | same date, 2009 | 1.85 | 3 | — (its own points: 15 segments) |
 | Thu 17 Dec 2026 | Thu 17 Dec 2009 | same date, 2009 | 1.85 | 3 | — (its own points: 15 segments) |
 | Fri 18 Dec 2026 | Fri 18 Dec 2009 | same date, 2009 | 1.8 | 3 | — (its own points: 15 segments) |
-| Mon 21 Dec 2026 | Mon 21 Dec 2009 | same date, 2009 | 1.81 | 3 | — (its own points: 15 segments) |
+| Mon 21 Dec 2026 | Mon 21 Dec 2009 | same date, 2009 | 1.8 | 3 | — (its own points: 15 segments) |
 | Tue 22 Dec 2026 | Tue 22 Dec 2009 | same date, 2009 | 1.83 | 3 | — (its own points: 15 segments) |
 | Wed 23 Dec 2026 | Wed 23 Dec 2009 | same date, 2009 | 1.8 | 3 | — (its own points: 15 segments) |
-| Thu 24 Dec 2026 | Thu 24 Dec 2009 | same date, 2009 | 1.85 | 3 | — (its own points: 15 segments) |
+| Thu 24 Dec 2026 | Thu 24 Dec 2009 | same date, 2009 | 1.84 | 3 | — (its own points: 15 segments) |
 | Fri 25 Dec 2026 | Fri 23 Dec 2005 | same weekday, 2005, 2 days earlier | 1.82 | 3 | — (its own points: 15 segments) |
 | Mon 28 Dec 2026 | Mon 28 Dec 2009 | same date, 2009 | 1.82 | 3 | — (its own points: 15 segments) |
 | Tue 29 Dec 2026 | Tue 29 Dec 2009 | same date, 2009 | 1.82 | 3 | — (its own points: 15 segments) |
@@ -124,18 +124,18 @@ Clock: top 0:00 for 6:00, float 12:00 for 5:40, hard 29:50 for 4:10, float 42:00
 | Tue 22 Dec 2026 | Tue 20 Dec 2005 | same weekday, 2005, 2 days earlier | 2.39 | 4 | 17 min |
 | Wed 23 Dec 2026 | Wed 22 Dec 2004 | same weekday, 2004, 1 day earlier | 2.37 | 4 | 18 min |
 | Thu 24 Dec 2026 | Thu 22 Dec 2005 | same weekday, 2005, 2 days earlier | 2.39 | 4 | 17 min |
-| Fri 25 Dec 2026 | Fri 26 Dec 2003 (its ads cut: 32 min) | same weekday, 2003, 1 day later | 2.44 | 4 | — |
-| Mon 28 Dec 2026 | Mon 29 Dec 2003 | same weekday, 2003, 1 day later | 2.62 | 4 | — |
+| Fri 25 Dec 2026 | Fri 26 Dec 2003 (its ads cut: 32 min) | same weekday, 2003, 1 day later | 2.45 | 4 | — |
+| Mon 28 Dec 2026 | Mon 29 Dec 2003 | same weekday, 2003, 1 day later | 2.64 | 4 | — |
 | Tue 29 Dec 2026 | Tue 28 Dec 2004 | same weekday, 2004, 1 day earlier | 2.4 | 4 | 16 min |
 | Wed 30 Dec 2026 | Wed 29 Dec 2004 | same weekday, 2004, 1 day earlier | 2.41 | 4 | 16 min |
 | Thu 31 Dec 2026 | Thu 30 Dec 2004 | same weekday, 2004, 1 day earlier | 2.38 | 4 | 18 min |
-| Fri 01 Jan 2027 | Fri 02 Jan 2004 | same weekday, 2004, 1 day later | 2.35 | 4 | 19 min |
+| Fri 01 Jan 2027 | Fri 02 Jan 2004 | same weekday, 2004, 1 day later | 2.36 | 4 | 19 min |
 
 ## The Phil Hendrie Show, 10 PM to 1 AM Eastern
 
 39.3 min an hour in its recordings: floats of 4:10.
 
-On its own points (`tools/wemp_weekdays.py`'s `heard_hours()`, `tools/wemp_points.py`'s `hour_points()`) where Matt heard its breaks, 1 of its 15 days: an hour a file, its breaks cut out of the recording, each a join where the bumper music going out jumps to the music coming back (his calls on 23 Dec 1999's three hours, `research/wemp/hendrie_heard.json`); from :06, each stretch due where it was, the breaks taking what the hour lacks, its last stretch, the closing bumper, ending at :59; each hour as long as the clocks survey measured it, past the length the Archive lists. A day he hasn't heard plays on its clock:
+On its own points (`tools/wemp_weekdays.py`'s `heard_hours()`, `tools/wemp_points.py`'s `hour_points()`) where Matt heard its breaks, 1 of its 15 days: an hour a file, its breaks cut out of the recording, each a join where the bumper music going out jumps to the music coming back (his calls on 23 Dec 1999's three hours, `research/wemp/hendrie_heard.json`); from :06, each stretch due where it was, the breaks taking what the hour lacks, its last stretch, the closing bumper, ending at :59. A day he hasn't heard plays on its clock:
 
 Clock: top 0:00 for 6:00, float 12:00 for 4:10, hard 29:50 for 4:10, float 42:00 for 4:10, hard 57:50 for 2:10; the slot holds 1.97 h of the show.
 
@@ -153,8 +153,8 @@ Clock: top 0:00 for 6:00, float 12:00 for 4:10, hard 29:50 for 4:10, float 42:00
 | Fri 25 Dec 2026 | Fri 22 Dec 2000 | same weekday, 2000, 3 days earlier | 1.94 | 3 | 16 min |
 | Mon 28 Dec 2026 | Mon 28 Dec 2009 | same date, 2009 | 2.06 | 3 | — |
 | Tue 29 Dec 2026 | Tue 29 Dec 2009 | same date, 2009 | 2.05 | 3 | — |
-| Wed 30 Dec 2026 | Wed 29 Dec 1999 | same weekday, 1999, 1 day earlier | 1.96 | 3 | 15 min |
-| Thu 31 Dec 2026 | Thu 31 Dec 1998 | same date, 1998 | 1.78 | 1 | 26 min |
+| Wed 30 Dec 2026 | Wed 29 Dec 1999 | same weekday, 1999, 1 day earlier | 1.97 | 3 | — |
+| Thu 31 Dec 2026 | Thu 31 Dec 1998 | same date, 1998 | 1.79 | 1 | 26 min |
 | Fri 01 Jan 2027 | Fri 04 Jan 2002 | same weekday, 2002, 3 days later | 1.96 | 3 | 16 min |
 
 What's cut and the breaks cut out of the recording, minutes and seconds into each hour's file:

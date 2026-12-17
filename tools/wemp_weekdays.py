@@ -11,7 +11,11 @@ Art Bell's Coast to Coast AM has 1 to 5 AM (tools/wemp_draft.py). From 10 AM to 
 then all year (its sign-on is between 6:33 and 8:47 AM Eastern, its sign-off between 5:38 and 9:51 PM).
 
 A day's recordings play whole but for what research/wemp/cuts.json takes out of them (Tom Leykis's Christmas best-of of
-26 Dec 2003 loses its ads, as measured; the hours counted are what airs).
+26 Dec 2003 loses its ads, as measured; the hours counted are what airs), each file as long as the clocks survey measured
+it where it did (DATA/clocks_<show>.json.gz, each file decoded whole; Matt's call of 17 Dec 2026), not as long as the
+Archive lists it: the Archive lists 1999's Hendrie hours 11 seconds short and his Rose Parade of 1998 30, three of
+Leykis's days 10 to 15 seconds an hour short, and Limbaugh's hours 4 seconds long. Which day plays, and each show's
+clock, go by the lengths listed, as for every day of a show the survey hasn't measured.
 
 Each day's show comes from the sixth survey pass's every day of the show on the Archive (DATA/<show>.json.gz, written
 by research/library/survey.py), played from the item that holds the most of it and that the Archive gives anyone (no
@@ -38,7 +42,7 @@ what the hour lacks so its last stretch ends at :59 (tools/wemp_points.py hour_p
 a file with its breaks cut out, each a join where his bumper music going out jumps to the music coming back (Matt's notes
 of 17 Dec 2026 on 23 Dec 1999's three hours, research/wemp/hendrie_heard.json): a day whose every hour he heard plays each
 on its own points as Deal's hour does (heard_hours()), from :06 to its closing bumper at :59, each hour as long as the
-clocks survey measured it (the Archive lists 1999's hours 11 seconds short). Until a show's own clock is in hand, its clock
+clocks survey measured it. Until a show's own clock is in hand, its clock
 here is WEMP's breaks around the show's own length an hour: the top of the hour (6:00, with the legal ID, NND News Radio,
 WEMP News, spots and the weather), the bottom (4:10 from :29:50, with the half hour's news) and 2:10 from :57:50, as
 Coast to Coast AM's clock has them; and two floating breaks, from :12 and :42, that take the rest of the hour, so an hour
@@ -180,13 +184,14 @@ def title(day, i, n):
     return f'{day:%A} {day.day} {day:%B %Y}' + (f', part {i + 1} of {n}' if n > 1 else '')
 
 
-def draft(monday, weeks, data, points=None, kcaa=None, hours=None):
+def draft(monday, weeks, data, points=None, kcaa=None, hours=None, lengths=None):
     """Each weekday of the weeks from monday, for each show in data ({key: its days, the survey's best}): the catalog's
     shows and slots, and a row a day for the summary. points: {key: its stings, wemp_points.load's}, for a show on its
     own points; kcaa: {key: each recording's cuts, wemp_points.kcaa_load's}, for a show as KCAA carried it on its own;
-    hours: {key: {(item, file): (cuts, joins[, secs])}}, for a day an hour a file whose every hour of the slot is among them,
-    each on its own points, secs its file's length as measured if not None (deal_points()'s, heard_hours()'s)."""
-    sh, out, rows, said, points, kcaa, hours = {}, {}, [], {}, points or {}, kcaa or {}, hours or {}
+    hours: {key: {(item, file): (cuts, joins)}}, for a day an hour a file whose every hour of the slot is among them, each
+    on its own points (deal_points()'s, heard_hours()'s); lengths: {(item, file): seconds}, each file's measured length,
+    which it plays to in place of the length listed (load_lengths()'s)."""
+    sh, out, rows, said, points, kcaa, hours, lengths = {}, {}, [], {}, points or {}, kcaa or {}, hours or {}, lengths or {}
     for key, name, host, h0, h1, full in SHOWS:
         best = data.get(key)
         ph = per_hour(best, h0, h1, full) if best else None
@@ -210,14 +215,14 @@ def draft(monday, weeks, data, points=None, kcaa=None, hours=None):
                 used.add(d)
                 b, aired = best[d], dt.date.fromisoformat(d)
                 fs, secs = playable(b)
+                fs = [[f[0], lengths.get((b['id'], f[0]), f[1]), *f[2:]] for f in fs]  # each as long as it measured, where it was
                 own = WP.pieces(b['id'], [(f[0], f[1], title(aired, i, len(fs))) for i, f in enumerate(fs)], points.get(key), h1 - h0)
                 kc = kcaa.get(key, {}).get((b['id'], fs[0][0])) if len(fs) == 1 and not own else None
                 own = own or WP.cut_pieces(b['id'], fs[0][0], fs[0][1], title(aired, 0, 1), kc, h1 - h0)
-                # An hour a file, the slot's every hour accounted for: each on its own points, as long as it measured
+                # An hour a file, the slot's every hour accounted for: each on its own points
                 hp = [hours.get(key, {}).get((b['id'], f[0])) for f in fs] if len(fs) == h1 - h0 and not own else None
                 hp = hp if hp and all(hp) else None
                 if hp:
-                    fs = [[f[0], q[2] if len(q) > 2 and q[2] else f[1], *f[2:]] for f, q in zip(fs, hp, strict=True)]
                     own = [x for n, f in enumerate(fs) for x in WP.hour_points(b['id'], f[0], f[1], title(aired, n, len(fs)), hp[n][0], hp[n][1], n)]
                 st = (stretches(b['id'], fs) if kc is None and not hp else [(0, fs[0], a, z) for a, z in WP.kept_of(kc, fs[0][1])] if kc is not None
                       else [(n, f, a, z) for n, f in enumerate(fs) for a, z in WP.kept_of(hp[n][0], f[1])])
@@ -252,7 +257,8 @@ def markdown(cat, rows, said, monday, weeks):
          "Made by `tools/wemp_weekdays.py` from the sixth survey pass's every day of each show on the Archive. Each weekday plays the "
          "show of the same date in a year sharing the calendar where there is one (1998's first), else the same weekday within three "
          "days of the date, the year nearest 1998 first. A show's clock here is WEMP's breaks around what an hour of the show holds in "
-         "its recordings, until its own clock is in hand; a day that runs short plays again from the top.", '']
+         "its recordings, until its own clock is in hand; a day that runs short plays again from the top. Each file plays as long as the "
+         "clocks survey measured it, where it did, not as long as the Archive lists it.", '']
     for key, name, _host, h0, h1, _full in SHOWS:
         hours = f'{h0 % 12 or 12} {"AM" if h0 % 24 < 12 else "PM"} to {h1 % 12 or 12} {"AM" if h1 % 24 < 12 else "PM"}'
         L += [f'## {name}, {hours} Eastern', '', f'{said.get(key, "")}.', '']
@@ -272,9 +278,8 @@ def markdown(cat, rows, said, monday, weeks):
                   f"Matt heard its breaks, {sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} days: an hour "
                   "a file, its breaks cut out of the recording, each a join where the bumper music going out jumps to the music "
                   "coming back (his calls on 23 Dec 1999's three hours, `research/wemp/hendrie_heard.json`); from :06, each stretch "
-                  "due where it was, the breaks taking what the hour lacks, its last stretch, the closing bumper, ending at :59; each "
-                  "hour as long as the clocks survey measured it, past the length the Archive lists. A day he hasn't heard plays on "
-                  "its clock:", '']
+                  "due where it was, the breaks taking what the hour lacks, its last stretch, the closing bumper, ending at :59. A day "
+                  "he hasn't heard plays on its clock:", '']
         elif any(r.get('joins') for r in mine):
             L += [f"On its own points (`tools/wemp_weekdays.py`'s `deal_points()`, `tools/wemp_points.py`'s `hour_points()`) where "
                   f"Matt's calls account for its breaks, {sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} "
@@ -372,25 +377,31 @@ def deal_points(data_dir, heard_path):
     return out
 
 
-def heard_hours(data_dir, heard_path, show):
-    """A show's hours, a file each, that Matt heard ({(item, file): (cuts, joins, secs)}): what his calls in heard_path
-    cut, where they put the breaks cut out of the recording, and the file's length as the clocks survey measured it
-    (data_dir's clocks_<show>.json.gz; None without it). His seconds are that measure's, and the Archive lists some files
-    short of it: 23 Dec 1999's Hendrie hours by 11 seconds, their closing bumper music. Empty without his calls."""
+def heard_hours(heard_path):
+    """A show's hours, a file each, that Matt heard ({(item, file): (cuts, joins)}): what his calls in heard_path cut, and
+    where they put the breaks cut out of the recording. Empty without his calls."""
     if not os.path.exists(heard_path):
         return {}
-    lens, path = {}, os.path.join(data_dir, f'clocks_{show}.json.gz')
-    if os.path.exists(path):
-        with gzip.open(path, 'rt', encoding='utf-8') as f:
-            lens = {(x['i'], x['f']): x['secs'] for x in json.load(f)['files'] if 'error' not in x}
-    return {k: (WP.called_cuts(calls), WP.called_breaks(calls), lens.get(k)) for k, calls in WP.heard_calls(heard_path).items()}
+    return {k: (WP.called_cuts(calls), WP.called_breaks(calls)) for k, calls in WP.heard_calls(heard_path).items()}
+
+
+def load_lengths(data_dir):
+    """Each recording of the shows' clocks surveys in data_dir (clocks_<show>.json.gz, research/wemp/clocks.py decoding
+    each file whole), its length as measured: {(item, file): seconds}."""
+    out = {}
+    for key, *_ in SHOWS:
+        path = os.path.join(data_dir, f'clocks_{key}.json.gz')
+        if os.path.exists(path):
+            with gzip.open(path, 'rt', encoding='utf-8') as f:
+                out.update({(x['i'], x['f']): x['secs'] for x in json.load(f)['files'] if 'error' not in x and x.get('secs')})
+    return out
 
 
 def load_hours(data_dir):
     """Each recording's cuts and breaks for the shows whose hour is a file of its own on its own points, {key: ...}:
     Gordon Deal's (deal_points(), where data_dir has his clocks survey) and Phil Hendrie's (heard_hours())."""
     got = {'deal': deal_points(data_dir, os.path.join(ROOT, 'research', 'wemp', 'deal_heard.json')),
-           'hendrie': heard_hours(data_dir, os.path.join(ROOT, 'research', 'wemp', 'hendrie_heard.json'), 'hendrie')}
+           'hendrie': heard_hours(os.path.join(ROOT, 'research', 'wemp', 'hendrie_heard.json'))}
     return {k: v for k, v in got.items() if v}
 
 
@@ -409,7 +420,7 @@ def main():
     monday = dt.date.fromisoformat(a.monday)
     if monday.weekday():
         sys.exit(f'{a.monday} is not a Monday')
-    cat, rows, said = draft(monday, a.weeks, load(a.data), load_points(a.data), load_kcaa(a.data), load_hours(a.data))
+    cat, rows, said = draft(monday, a.weeks, load(a.data), load_points(a.data), load_kcaa(a.data), load_hours(a.data), load_lengths(a.data))
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekdays.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)
