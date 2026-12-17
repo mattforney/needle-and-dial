@@ -23,21 +23,46 @@ PICKS = [
     ('deal', 'This Morning with Gordon Deal', ['2022-07-12'], 'Tue 22 Dec’s morning: a half-minute stretch that 14 June hasn’t, heard twice.'),
     ('deal', 'This Morning with Gordon Deal', ['2022-06-20'], 'Mon 28 Dec’s morning: one of 14 June’s two spots recurs in it, not the other.'),
     ('hendrie', 'The Phil Hendrie Show', ['1999-12-23'], 'Short stretches about 10, 18 and 32 minutes into each hour.'),
+    ('hendrie', 'The Phil Hendrie Show', ['1999-12-29'], 'Wed 30 Dec’s night: 23 Dec’s bumpers again. Hour one has about three minutes '
+     'before Hendrie’s open, and nothing marks its first break.', 'music'),
+    ('hendrie', 'The Phil Hendrie Show', ['2009-12-21'], 'Mon 21 Dec’s night, a 2009 one: a 4-second stretch about 20½ minutes into every '
+     '2009 hour and at its end.', 'music'),
     ('leykis', 'The Tom Leykis Show', ['2003-12-26'], 'A best-of (its files say so): half-minute stretches in runs.'),
     ('leykis', 'The Tom Leykis Show', ['2004-12-13'], 'An ordinary day.'),
     ('limbaugh', 'The Rush Limbaugh Show', ['2009-12-14'], 'Nothing recurs but the first hour’s open, and no music: his joins need another way.'),
 ]
 GAP = 45  # stretches this close are one
+# Music, for a recording marked 'music' in PICKS: a break that nothing recurs at may still have its bumper music. A run
+# of seconds under MUSIC_LEF percent low-energy frames (research/wemp/clocks.py's lef) through gaps of MUSIC_GAP,
+# MUSIC_MIN seconds or longer, runs MUSIC_JOIN or less apart joined: the measure Midnight in the Desert's breaks were
+# first found by. Marked where no stretch is within GAP of it.
+MUSIC_LEF, MUSIC_GAP, MUSIC_MIN, MUSIC_JOIN = 18, 2, 8, 30
 
 
 def url(item, name):
     return 'https://archive.org/download/' + urllib.parse.quote(item, safe='') + '/' + '/'.join(urllib.parse.quote(p, safe='') for p in name.split('/'))
 
 
+def music(lef):
+    """Where a recording's music is, from its low-energy rate a second: [[start, end), ...] in seconds."""
+    runs, cur, last = [], None, None
+    for t, v in enumerate(list(lef) + [None] * (MUSIC_GAP + 1)):
+        if v is not None and v < MUSIC_LEF:
+            cur, last = (t if cur is None else cur), t
+        elif cur is not None and t - last > MUSIC_GAP:
+            if last + 1 - cur >= MUSIC_MIN:
+                if runs and cur - runs[-1][1] <= MUSIC_JOIN:
+                    runs[-1][1] = last + 1
+                else:
+                    runs.append([cur, last + 1])
+            cur = None
+    return runs
+
+
 def recordings(data):
     out = []
     cache = {}
-    for show, name, days, note in PICKS:
+    for show, name, days, note, *more in PICKS:
         if show not in cache:
             with gzip.open(os.path.join(data, f'clocks_{show}.json.gz'), 'rt', encoding='utf-8') as f:
                 cache[show] = json.load(f)
@@ -62,6 +87,9 @@ def recordings(data):
                 n = max(len(dates[c]) for c in cs)
                 cue = show == 'imus' and 18 in cs
                 rows.append([round(s, 1), round(t, 1), n, 'the hour’s return cue' if cue else ''])
+            if 'music' in more:  # music on this day alone, away from every stretch
+                rows = sorted(rows + [[float(a), float(b), 1, 'music'] for a, b in music(x['lef'])
+                                      if all(b + GAP < s or t + GAP < a for s, t, _cs in blocks)])
             out.append({'show': name, 'day': x['dt'], 'file': x['f'], 'url': url(x['i'], x['f']), 'secs': x['secs'], 'note': note,
                         'days': alldays, 'rows': rows})
     return out
@@ -87,7 +115,7 @@ button:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
 </style></head><body><main>
 <h1>Where WEMP's shows break, by ear</h1>
 <p>Each bar is one recording. The marks on it are stretches heard again on other days (a spot, a jingle, an ID, a bumper), which is what the measurements take for the show's breaks. <b>In</b> plays from four seconds before a stretch begins, <b>out</b> from eight before it ends. Fourteen seconds each.</p>
-<p class="mute">The recordings play from the Internet Archive. A stretch's "days" is how many of the beta's days of the show have it.</p>
+<p class="mute">The recordings play from the Internet Archive. A stretch's "days" is how many of the beta's days of the show have it. A claret mark is music on that day alone, where a break that nothing else marks may be, or, on Imus's mornings, the hour's return cue.</p>
 <style>
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
 .bar{position:relative;height:44px;margin:12px 0 6px;border-radius:6px;background:light-dark(#f3d3c9,#3a2d27);overflow:hidden}
