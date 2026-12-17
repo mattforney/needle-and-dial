@@ -37,7 +37,9 @@ are KCAA's and which Imus's, kcaa_cuts() cuts each morning's KCAA, and cut_piece
 
 Heather Wade's nights (Matt's notes of 13 and 16 Dec 2026): her breaks' commercials come in pods that recur from night to
 night; pods_model() takes the pods from Matt's calls, pods_cuts() cuts the breaks he heard as he called them and lays the
-pods over the others by loudness.
+pods over the others by loudness. Her Midnight in the Desert (his notes of 17 Dec 2026): the recording has her breaks cut
+out, each a join where her bumper music going out is cut to the music coming back; joined() puts it on its own points
+from the joins he heard, two segments an hour, laid out as night() lays an hour.
 """
 import gzip, json, os
 
@@ -159,6 +161,34 @@ def night(item, f, secs, title, seams=None, pauses=(), hours=3, marks=()):
         x = a
         for c, d in zip(cuts, hour_dues(lens, None), strict=True):
             out.append({'i': item, 'e': f'{f}|{round(secs)}|{title}|{num(round(x, 1))}|{num(c)}', 'due': h * HOUR + d})
+            x = c
+    return out
+
+
+def joined(item, f, secs, title, joins, hours, per_hour=2):
+    """A recording with the show's breaks cut out, on its own points from where Matt heard each break (joins, seconds
+    into it): an hour of the show to an hour of the slot (hours, the slot's), its hours turning at every per_hour-th
+    join, each segment ending at a join or the recording's end, laid out as hour_dues lays an hour with no hard break
+    (from :06, the last ending at :59, the breaks between alike); a slot's hour past the show's plays its first again,
+    from the top. None unless the joins make whole hours. Returns the catalog's pieces, due from the slot's start."""
+    joins = sorted(float(j) for j in joins)
+    if not joins or (len(joins) + 1) % per_hour or joins[-1] >= secs:
+        return None
+    ends = joins + [round(float(secs), 1)]
+    n = len(ends) // per_hour
+    out = []
+    for h in range(hours):
+        k = h % n
+        seg = ends[k * per_hour:(k + 1) * per_hour]
+        a = ends[k * per_hour - 1] if k else 0.0
+        t = title + (' (again, from the top)' if h >= n else '')
+        lens, x = [], a
+        for c in seg:
+            lens.append(c - x)
+            x = c
+        x = a
+        for c, d in zip(seg, hour_dues(lens, None), strict=True):
+            out.append({'i': item, 'e': f'{f}|{round(secs)}|{t}|{num(round(x, 1))}|{num(c)}', 'due': h * HOUR + d})
             x = c
     return out
 
@@ -431,6 +461,12 @@ def called_cuts(calls):
         else:
             out.append([s, s + 1])
     return out
+
+
+def called_breaks(calls):
+    """Where Matt heard a show's breaks in a recording that has them cut out: [seconds into it, ...], each "break" call
+    naming the two seconds its join falls between ("24:11-24:12": at 24:12)."""
+    return sorted(float(b) for a, b, call, _w in calls if call == 'break')
 
 
 def pods_model(clk, heard):

@@ -6,7 +6,8 @@
   - Heather Wade's nights: the longest recording of a date, Midnight in the Desert's or The Kingdom of Nye's; a weekend
     night takes the same date in a year sharing the calendar, else the nearest date within three days, an original
     before a replay, then the year nearest 1998; never a night too short or too long, private, flawed or drafted already;
-    where her breaks were found, what they leave due where it was, the replay too; else whole, on WEMP's top of the hour;
+    where her breaks were found, what they leave due where it was, the replay too; a recording with her breaks cut out,
+    on its own points where Matt heard them; else whole, on WEMP's top of the hour;
   - the slots: Sunday night on the week's Monday, Saturday night on its Sunday and again from 5 AM, marked a replay;
     Friday night's Coast to Coast AM again on Saturday from 5 AM; RM World Travel's two hours, each from its own item, on
     Saturday at 7 PM, only a Saturday with both; Friday's three hours of Limbaugh on Sunday from 7 to 10 PM, on his
@@ -244,6 +245,18 @@ r7 = next(r for r in rows7 if r['slot'] == 'wade' and r['date'] == '2018-12-19')
 check(r7['own'] == 4 and r7['breaks'] == 3 and r7['cut_min'] == round((237 + 217 + 233) / 60), f'its row: {r7}')
 md7 = W.markdown(cat7, rows7, _s7, dec, 1)
 check('(its own points: 4 stretches, her 3 breaks cut, 11 min)' in md7 and 'Wed 19 Dec 2018: 0:27:31–0:31:28' in md7, 'the summary says so')
+# Her Midnight in the Desert, its breaks cut out of the recording, on its own points where Matt heard them (17 Dec 2026)
+mitd = ('Heather-Wade-2018-Archive', '2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3')
+joins = WP.called_breaks(WP.heard_calls(os.path.join(W.ROOT, 'research', 'wemp', 'wade_heard.json'))[mitd])
+cat8, rows8, _s8 = W.draft(dec, 3, survey, nights, weekdays, artbell, laporte, None, None, {mitd: joins})
+m8 = next(s for s in cat8['weeks']['2026-12-28'] if s['sh'] == 'mitd' and s['a'] == H)
+ends8 = [float(x['e'].split('|')[4]) for x in m8['p']]
+check(len(joins) == 7 and [x['due'] // H for x in m8['p']] == [0, 0, 1, 1, 2, 2, 3, 3] and all(x['due'] % H == 360 for x in m8['p'][::2])
+      and ends8 == joins + [round(3.23 * H, 1)] and all(abs(x['due'] % H + b - a - 3540) < 1 for x, (a, b) in zip(m8['p'][1::2], list(zip([0.0] + ends8, ends8, strict=False))[1::2], strict=True)),
+      f"Sun 27 Dec's night of 2 Jan 2018: an hour of hers an hour of the slot, from :06, the last ending at :59, cut at her breaks: {[(x['due'], x['e']) for x in m8['p']]}")
+r8 = next(r for r in rows8 if r['slot'] == 'wade' and r['date'] == '2018-01-02')
+md8 = W.markdown(cat8, rows8, _s8, dec, 3)
+check(r8['own'] == 8 and '(its own points: 8 segments, her 7 breaks as Matt heard them)' in md8 and '0:47:35 (the hour)' in md8, f'its row, and the summary: {r8}')
 cat2, rows2, said2 = W.draft(dec, 1, survey, nights, weekdays)
 check('laporte' not in cat2['sh'] and 'no survey' in said2['laporte'] and 'bell' in said2 and not any(r['slot'] in ('bell saturday', 'bell sunday') for r in rows2), f'no surveys, no slots: {said2}')
 print(f'{len(fails)} FAILURES' if fails else "WEMP's weekend draft: all held")
