@@ -346,17 +346,21 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   them on 14 June; from :06 each stretch due where it was, the two breaks taking what the hour lacks so its last
   stretch ends at :59. His mornings of 21 and 25 December lack the 8-second stretch, so they keep the clock, their
   commercials cut;
-  Phil Hendrie's of 21 Dec 2009, 23 Dec 1999 and 29 Dec 1999 on Monday 21, Thursday 24 and Wednesday 30 December
-  (Matt's notes of 17 and 18 Dec 2026 on their three hours, `research/wemp/hendrie_heard.json`): an hour a file with
+  Phil Hendrie's of 21, 22 and 23 Dec 2009, 23 Dec 1999 and 29 Dec 1999 on Monday 21, Tuesday 22, Wednesday 23,
+  Thursday 24 and Wednesday 30 December (Matt's notes of 17 and 18 Dec 2026 on their three hours,
+  `research/wemp/hendrie_heard.json`): an hour a file with
   its breaks cut out of the recording, in 1999 each a join where his bumper music going out jumps to the music coming
   back, in 2009 where the music fades and a new song starts, the bottom of the hour's after his sweeper; from :06 each
   stretch due where it was, the three breaks an hour taking what the hour lacks so its closing bumper ends at :59, 29
-  Dec 1999's first three minutes, off the air, trimmed. Two breaks Matt didn't name are found from what he did: 29 Dec
-  1999's hour one's second, where he said the hour's second half begins, and 21 Dec 2009's hour three's first, which he
+  Dec 1999's first three minutes, off the air, trimmed. Four breaks Matt didn't name are found from what he did: 29 Dec
+  1999's hour one's second, where he said the hour's second half begins; 21 Dec 2009's hour three's first, which he
   asked to be found from the hours before (at 11:47, the only second past those hours' openings, but for six of his eight
-  break points, where the sound dips between music on both sides with no pause near). His later program (from 2007, 1
-  to 4 AM Eastern, his original format back only in 2009) ran on another clock than the original run, which ended in
-  2006 (his note of 18 Dec 2026). His nights not heard keep the clock;
+  break points, where the sound dips between music on both sides with no pause near); 22 Dec 2009's hour three's third
+  (38:07-38:08, such a dip, between the bumper going out and the music coming back); and 23 Dec 2009's hour two's first
+  (12:27-12:28, where the bumper he heard at 12:25 ends, the same 3 seconds whose end was 22 December's hour three's
+  first break). 23 Dec 2009's hour three has the two breaks he named. All his shows from 2007 on (1 to 4 AM Eastern, a
+  traditional talk show until his original format came back in 2009) ran on another clock than those of 2006 and
+  before, the original run's (his notes of 18 Dec 2026). His nights not heard keep the clock;
   Heather Wade's nights of The Kingdom of Nye (from `research/library/clocks_wade.json.gz` and Matt's calls of 13 and
   16 Dec 2026, `research/wemp/wade_heard.json`: every break of one night, and on three others the breaks his first
   night's commercials didn't fit; his notes on 13 Dec 2018's are held): her breaks twice an hour, at about :27:30 and
