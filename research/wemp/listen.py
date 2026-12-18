@@ -14,13 +14,9 @@ import argparse, collections, gzip, json, os, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # (show, its name, the days to list, a note): the recordings on the page. One leaves it once Matt has heard it and its
-# clock is adjusted (his call of 17 Dec 2026): Imus's, Heather Wade's, RM World Travel's, Gordon Deal's, Hendrie's of 23
-# Dec 1999 and Limbaugh's have.
+# clock is adjusted (his call of 17 Dec 2026): Imus's, Heather Wade's, RM World Travel's, Gordon Deal's, Hendrie's three
+# nights and Limbaugh's have.
 PICKS = [
-    ('hendrie', 'The Phil Hendrie Show', ['1999-12-29'], 'Wed 30 Dec’s night: 23 Dec’s bumpers again. Hour one has about three minutes '
-     'before Hendrie’s open, and nothing marks its first break.', 'music'),
-    ('hendrie', 'The Phil Hendrie Show', ['2009-12-21'], 'Mon 21 Dec’s night, a 2009 one: a 4-second stretch about 20½ minutes into every '
-     '2009 hour and at its end.', 'music'),
     ('leykis', 'The Tom Leykis Show', ['2003-12-26'], 'A best-of (its files say so): half-minute stretches in runs.'),
     ('leykis', 'The Tom Leykis Show', ['2004-12-13'], 'An ordinary day.'),
 ]
