@@ -35,10 +35,12 @@ its day an hour of the slot, its segments due where his breaks left them. Imus i
 two mornings he heard, research/wemp/imus_heard.json), they're cut, KCAA's top of each hour and its breaks within it, and
 what's left of Imus plays due where it was in its hour, so WEMP's breaks fall where KCAA's did; KCAA carried two of his
 four hours, so they play again from the top from 8 AM. This Morning with Gordon Deal's recordings (Matt's notes of 17
-Dec 2026 on 14 Jun 2022's, research/wemp/deal_heard.json) carry a few commercials and have two breaks cut out of them:
-a day in which his commercials and his breaks are found again (deal_points(): DATA/clocks_deal.json.gz) has the
-commercials cut and plays on its own points from :06, each stretch due where it was, the two breaks cut out taking
-what the hour lacks so its last stretch ends at :59 (tools/wemp_points.py hour_points()). The Phil Hendrie Show's are an hour
+Dec 2026 on 14 Jun, 20 Jun and 12 Jul 2022's, research/wemp/deal_heard.json) carry commercials, the same 72-second ad
+and closing 14 seconds on every morning among them, and have two breaks cut out of them: every kind of stretch he cut is
+cut wherever it recurs (deal_points(): DATA/clocks_deal.json.gz), and a morning whose two breaks are found, after the ad
+and after the 8-second stretch that ended them on 14 June, plays on its own points from :06, each stretch due where it
+was, the two breaks taking what the hour lacks so its last stretch ends at :59 (tools/wemp_points.py hour_points()); a
+morning short of a break, or with an ad he hasn't heard, plays on the clock with its commercials cut. The Phil Hendrie Show's are an hour
 a file with its breaks cut out, each a join where his bumper music going out jumps to the music coming back (Matt's notes
 of 17 Dec 2026 on 23 Dec 1999's three hours, research/wemp/hendrie_heard.json): a day whose every hour he heard plays each
 on its own points as Deal's hour does (heard_hours()), from :06 to its closing bumper at :59, each hour as long as the
@@ -80,6 +82,8 @@ with open(os.path.join(ROOT, 'research', 'wemp', 'cuts.json'), encoding='utf-8')
 # Days whose recordings aren't the show at all, by show: never picked
 NOT_THE_SHOW = {'imus': {'2010-01-01': "KCAA's own programming that New Year's Day, none of it Imus (Matt heard it, 13 Dec 2026)"}}
 MARK_SLACK = 3  # a break cut out of a recording is found again by the recurring stretch that ends at it, as long as it but for this
+JOIN_SNAP = 1.0  # a break cut out of a recording this near past the end of a cut is at it
+UNHEARD_AD = 10  # a recurring stretch this long, of a kind Matt hasn't heard, that other mornings have too: an ad not yet heard
 ERA = 1998  # the year a show's day is matched nearest to: WEMP leans on the 1990s and 2000s, and 1998 is 2026's
 # What an hour of a show holds is kept between 35 and 45 minutes, a talk hour's usual: a show whose recordings hold less of
 # a day than its slot (Imus's run about two of his four hours, as KCAA carried them) still gets an hour's usual breaks.
@@ -164,13 +168,13 @@ def most_of(h0, h1):
     return (h1 - h0) * 3600 * 1.25
 
 
-def stretches(item, fs):
+def stretches(item, fs, more=None):
     """A day's files as the stretches of them that air, in order: (index, file, from, to), each file whole but where
-    CUTS takes stretches out of it."""
+    CUTS, or more ({file: [[from, to], ...]}, the commercials found in it), takes stretches out of it."""
     out = []
     for i, f in enumerate(fs):
         a = 0.0
-        for c0, c1 in sorted(CUTS.get(item, {}).get(f[0], [])):
+        for c0, c1 in sorted(CUTS.get(item, {}).get(f[0], []) + list((more or {}).get(f[0], []))):
             if c0 - a >= 1:
                 out.append((i, f, a, c0))
             a = max(a, c1)
@@ -184,14 +188,16 @@ def title(day, i, n):
     return f'{day:%A} {day.day} {day:%B %Y}' + (f', part {i + 1} of {n}' if n > 1 else '')
 
 
-def draft(monday, weeks, data, points=None, kcaa=None, hours=None, lengths=None):
+def draft(monday, weeks, data, points=None, kcaa=None, hours=None, lengths=None, cuts=None):
     """Each weekday of the weeks from monday, for each show in data ({key: its days, the survey's best}): the catalog's
     shows and slots, and a row a day for the summary. points: {key: its stings, wemp_points.load's}, for a show on its
     own points; kcaa: {key: each recording's cuts, wemp_points.kcaa_load's}, for a show as KCAA carried it on its own;
     hours: {key: {(item, file): (cuts, joins)}}, for a day an hour a file whose every hour of the slot is among them, each
     on its own points (deal_points()'s, heard_hours()'s); lengths: {(item, file): seconds}, each file's measured length,
-    which it plays to in place of the length listed (load_lengths()'s)."""
-    sh, out, rows, said, points, kcaa, hours, lengths = {}, {}, [], {}, points or {}, kcaa or {}, hours or {}, lengths or {}
+    which it plays to in place of the length listed (load_lengths()'s); cuts: {key: {(item, file): [[from, to], ...]}}, the
+    commercials cut from a day that plays on WEMP's clock (load_cuts()'s)."""
+    sh, out, rows, said, points, kcaa, hours, lengths, cuts = ({}, {}, [], {}, points or {}, kcaa or {}, hours or {}, lengths or {},
+                                                              cuts or {})
     for key, name, host, h0, h1, full in SHOWS:
         best = data.get(key)
         ph = per_hour(best, h0, h1, full) if best else None
@@ -224,7 +230,7 @@ def draft(monday, weeks, data, points=None, kcaa=None, hours=None, lengths=None)
                 hp = hp if hp and all(hp) else None
                 if hp:
                     own = [x for n, f in enumerate(fs) for x in WP.hour_points(b['id'], f[0], f[1], title(aired, n, len(fs)), hp[n][0], hp[n][1], n)]
-                st = (stretches(b['id'], fs) if kc is None and not hp else [(0, fs[0], a, z) for a, z in WP.kept_of(kc, fs[0][1])] if kc is not None
+                st = (stretches(b['id'], fs, {f[0]: cuts.get(key, {}).get((b['id'], f[0]), []) for f in fs}) if kc is None and not hp else [(0, fs[0], a, z) for a, z in WP.kept_of(kc, fs[0][1])] if kc is not None
                       else [(n, f, a, z) for n, f in enumerate(fs) for a, z in WP.kept_of(hp[n][0], f[1])])
                 whole = lambda f, a, z: a == 0 and z == f[1]  # noqa: E731
                 p = own or [{'i': b['id'], 'e': f'{f[0]}|{round(f[1])}|{title(aired, i, len(fs))}' + ('' if whole(f, a, z) else f'|{WP.num(a)}|{WP.num(z)}')}
@@ -283,10 +289,11 @@ def markdown(cat, rows, said, monday, weeks):
         elif any(r.get('joins') for r in mine):
             L += [f"On its own points (`tools/wemp_weekdays.py`'s `deal_points()`, `tools/wemp_points.py`'s `hour_points()`) where "
                   f"Matt's calls account for its breaks, {sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} "
-                  "days: from his calls on one day (`research/wemp/deal_heard.json`), the commercials he cut found again by loudness and "
-                  "cut, the two breaks cut out of the recording found by the recurring stretch that ends at each; from :06, each "
-                  "stretch due where it was, the breaks cut out taking what the hour lacks, its last stretch ending at :59. A day "
-                  "short of any of his plays on its clock:", '']
+                  "days: from his calls on three mornings (`research/wemp/deal_heard.json`), every kind of stretch he cut cut wherever "
+                  "it recurs (the same 72-second ad and closing 14 seconds on every morning among them), the two breaks cut out of the "
+                  "recording found after the ad and after the 8-second stretch that ended them on 14 June; from :06, each stretch due "
+                  "where it was, the breaks taking what the hour lacks, its last stretch ending at :59. A morning short of a break, or "
+                  "with an ad he hasn't heard, plays on its clock with its commercials cut:", '']
         elif any(r.get('own') for r in mine):
             L += [f"On its own points (`tools/wemp_points.py`) where its recordings were measured, {sum(1 for r in mine if r.get('own'))} "
                   f"of its {sum(1 for r in mine if r['date'])} days: each hour of the day an hour of the slot, his segments between "
@@ -344,12 +351,48 @@ def load_kcaa(data_dir):
     return {'imus': got} if got else {}
 
 
+def deal_cuts(x, model, whole, calls=None):
+    """A morning's commercials, [[from, to], ...] in seconds into its file (x: its clocks survey entry): what Matt called
+    to cut in it (calls: his on this morning), each the recurring stretch within POD_SNAP of it at both ends if one is (as
+    the survey measured it, his notes going by the second); each recurring stretch of a kind he cut whole (whole:
+    {(cluster, length)}), as long but for POD_SNAP; and in a longer stretch of a commercial's kind (model: pods_model()'s;
+    20 June's 72 seconds and the 8 after them), the commercial he cut where its loudness fits best (pod_fit(), POD_R,
+    inside the stretch but for POD_IN). What he called to keep stays."""
+    rec = x['rec']
+    near = lambda a, b: next(([float(s), float(t)] for s, t, _c in rec if abs(s - a) <= WP.POD_SNAP and abs(t - b) <= WP.POD_SNAP),  # noqa: E731
+                             [float(a), float(b)])
+    out = [near(a, b) for a, b in WP.called_cuts(calls or [])]
+    for s, t, c in rec:
+        ns = [n for k, n in whole if k == c]
+        if any(abs(t - s - n) <= WP.POD_SNAP for n in ns):
+            out.append([float(s), float(t)])
+        elif ns and c in model['breaks'] and t - s > max(ns) + WP.POD_SNAP and 'lv' in x:
+            fits = [WP.pod_fit(x['lv'], p, s, t) + (p[1],) for p in model['pods'] if any(abs(p[1] - n) <= WP.POD_SNAP + 1 for n in ns)]
+            fits = [f for f in fits if f[0] >= WP.POD_R and f[1] is not None and s - WP.POD_IN <= f[1] and f[1] + f[2] <= t + WP.POD_IN]
+            if fits:
+                _r, k, n = max(fits)
+                out.append([float(k), float(k + n)])
+    merged = []
+    for a, b in sorted(out):
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    for a, b in [(int(a), int(b) + 1) for a, b, call, _w in calls or [] if call == 'keep']:  # a cut never takes what he kept
+        merged = [q for c0, c1 in merged for q in ([c0, min(c1, a)], [max(c0, b), c1]) if q[1] - q[0] >= 1]
+    return merged
+
+
 def deal_points(data_dir, heard_path):
-    """Gordon Deal's days that Matt's calls account for, {(item, file): (cuts, joins)}: the day he heard as he called it
-    (research/wemp/deal_heard.json), and each other day in which every commercial he cut is found again by loudness
-    (wemp_points.pods_cuts(), as many as he cut) and each break cut out of the recording is found by the recurring stretch
-    that ends at it on his day (its cluster, as long but for MARK_SLACK, the only one): the break where it ends, as far
-    past as on his day. A day short of any isn't here, and plays on WEMP's clock. None without the survey or his calls."""
+    """Gordon Deal's mornings that Matt's calls account for (research/wemp/deal_heard.json): ({(item, file): (cuts,
+    joins)}, the mornings on their own points; {(item, file): cuts}, the others, which play on WEMP's clock with their
+    commercials cut). Each morning's commercials are deal_cuts()'s: every kind of stretch he cut, wherever it recurs. Its
+    breaks cut out of the recording are where he heard them, else where a morning he heard them in had them: at the end
+    of the commercial that ended at one there (the 72 seconds on every morning), or past the end of the recurring stretch
+    that did (its kind, as long but for MARK_SLACK, the only one), as far past as there. A break within JOIN_SNAP past a
+    cut's end is at it. A morning goes on its own points whose breaks are all found and which has no recurring stretch of
+    a kind he hasn't heard, UNHEARD_AD seconds or longer, that another morning has too (an ad not yet heard). None without
+    the survey or his calls."""
     path = os.path.join(data_dir, 'clocks_deal.json.gz')
     if not os.path.exists(path):
         return None
@@ -359,22 +402,51 @@ def deal_points(data_dir, heard_path):
     model = WP.pods_model(clk, heard)
     if not model:
         return None
-    out = {}
-    for x in clk['files']:
+    days = [x for x in clk['files'] if 'rec' in x]
+    whole, known, kinds = set(), set(), {}
+    for x in days:
+        for _s, _t, c in x['rec']:
+            kinds.setdefault(c, set()).add(x['dt'])
         calls = heard.get((x['i'], x['f']))
-        if not calls or 'rec' not in x:
+        if not calls:
             continue
-        joins, n = WP.called_breaks(calls), len(WP.called_cuts(calls))
-        out[(x['i'], x['f'])] = (WP.pods_cuts(x, model, calls), joins)
-        marks = [min(((c, t - s, j - t) for s, t, c in x['rec'] if abs(t - j) <= 1), key=lambda m: abs(m[2]), default=None) for j in joins]
-        for y in clk['files']:
-            if (y['i'], y['f']) in heard or 'rec' not in y or None in marks:
-                continue
-            cuts = WP.pods_cuts(y, model)
-            ends = [[t + past for s, t, cc in y['rec'] if cc == c and abs(t - s - long) <= MARK_SLACK] for c, long, past in marks]
-            if cuts and len(cuts) == n and all(len(e) == 1 for e in ends):
-                out[(y['i'], y['f'])] = (cuts, sorted(round(e[0], 1) for e in ends))
-    return out
+        cut, spans = WP.called_cuts(calls), WP.called_cuts([[a, b, 'cut', w] for a, b, _c, w in calls])
+        for s, t, c in x['rec']:
+            whole |= {(c, round(t - s, 1)) for a, b in cut if abs(s - a) <= WP.POD_SNAP and abs(t - b) <= WP.POD_SNAP}
+            known |= {c for a, b in spans if s < b and a < t}
+    marks = []  # what ended each break he heard: ('cut', its kind) or ('rec', its kind, length, how far past)
+    for x in days:
+        calls = heard.get((x['i'], x['f']))
+        if not calls or not WP.called_breaks(calls):
+            continue
+        cuts = deal_cuts(x, model, whole, calls)
+        for j in WP.called_breaks(calls):
+            ad = next(([a, b] for a, b in cuts if 0 <= j - b <= JOIN_SNAP), None)
+            if ad:
+                marks.append(('cut', next((c for s, t, c in x['rec'] if abs(t - ad[1]) <= WP.POD_SNAP and s < ad[1]), None)))
+            else:
+                marks.append(min((('rec', c, t - s, j - t) for s, t, c in x['rec'] if abs(t - j) <= 1), key=lambda m: abs(m[3]), default=None))
+        break  # the first such morning's
+    if not marks or any(m is None or m[1] is None for m in marks):
+        return None
+    own, clock = {}, {}
+    for x in days:
+        calls = heard.get((x['i'], x['f']))
+        cuts = deal_cuts(x, model, whole, calls)
+        joins = WP.called_breaks(calls or [])
+        if not joins:
+            for m in marks:
+                got = ([b for a, b in cuts if any(c == m[1] and s < b and a < t for s, t, c in x['rec'])] if m[0] == 'cut'
+                       else [t + m[3] for s, t, c in x['rec'] if c == m[1] and abs(t - s - m[2]) <= MARK_SLACK])
+                joins.append(got[0] if len(got) == 1 else None)
+        unheard = [c for s, t, c in x['rec'] if c not in known and t - s >= UNHEARD_AD and len(kinds[c]) > 1]
+        if None in joins or unheard:
+            if cuts:
+                clock[(x['i'], x['f'])] = cuts
+            continue
+        joins = sorted(round(next((b for a, b in cuts if 0 <= j - b <= JOIN_SNAP), j), 1) for j in joins)
+        own[(x['i'], x['f'])] = (cuts, joins)
+    return own, clock
 
 
 def heard_hours(heard_path):
@@ -400,9 +472,16 @@ def load_lengths(data_dir):
 def load_hours(data_dir):
     """Each recording's cuts and breaks for the shows whose hour is a file of its own on its own points, {key: ...}:
     Gordon Deal's (deal_points(), where data_dir has his clocks survey) and Phil Hendrie's (heard_hours())."""
-    got = {'deal': deal_points(data_dir, os.path.join(ROOT, 'research', 'wemp', 'deal_heard.json')),
-           'hendrie': heard_hours(os.path.join(ROOT, 'research', 'wemp', 'hendrie_heard.json'))}
+    deal = deal_points(data_dir, os.path.join(ROOT, 'research', 'wemp', 'deal_heard.json'))
+    got = {'deal': deal and deal[0], 'hendrie': heard_hours(os.path.join(ROOT, 'research', 'wemp', 'hendrie_heard.json'))}
     return {k: v for k, v in got.items() if v}
+
+
+def load_cuts(data_dir):
+    """The commercials cut from the days that play on WEMP's clock, {key: {(item, file): cuts}}: Gordon Deal's mornings
+    not on their own points (deal_points()'s)."""
+    deal = deal_points(data_dir, os.path.join(ROOT, 'research', 'wemp', 'deal_heard.json'))
+    return {'deal': deal[1]} if deal and deal[1] else {}
 
 
 def load_points(data_dir):
@@ -420,7 +499,8 @@ def main():
     monday = dt.date.fromisoformat(a.monday)
     if monday.weekday():
         sys.exit(f'{a.monday} is not a Monday')
-    cat, rows, said = draft(monday, a.weeks, load(a.data), load_points(a.data), load_kcaa(a.data), load_hours(a.data), load_lengths(a.data))
+    cat, rows, said = draft(monday, a.weeks, load(a.data), load_points(a.data), load_kcaa(a.data), load_hours(a.data), load_lengths(a.data),
+                            load_cuts(a.data))
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekdays.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)
