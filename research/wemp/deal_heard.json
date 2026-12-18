@@ -1,4 +1,4 @@
-{"_": "Matt's listening notes on This Morning with Gordon Deal, each [from, to, his call, what he heard] in seconds into the file, from the second a thing is first heard in to the second it's last heard in: his notes of 17 Dec 2026 on 14 Jun 2022's show, the stretches research/wemp/listen.py showed him. A \"break\" call names the two seconds a break cut out of the recording falls between. tools/wemp_weekdays.py deal_points() takes each stretch he cut as a commercial and finds it again in the other days, and finds his breaks by the recurring stretch that ends at each; a day in which every one of his is found plays on its own points.",
+{"_": "Matt's listening notes on This Morning with Gordon Deal, each [from, to, his call, what he heard] in seconds into the file, from the second a thing is first heard in to the second it's last heard in: his notes of 17 Dec 2026 on 14 Jun 2022's show, and of the same evening on 20 Jun and 12 Jul 2022's, the stretches research/wemp/listen.py showed him. A \"break\" call names the two seconds a break cut out of the recording falls between. With his answers of the same evening: the 72 seconds he called a commercial on 20 Jun and 12 Jul are the same recording on every morning, 14 Jun's 17:55-19:07 too, which his first note called Deal's show; and the 14 seconds after the bumper that he called commercials are too, 14 Jun's 34:21-34:35, which his first note kept with the bumper: both cut on every morning. 20 Jun's and 12 Jul's breaks are where 14 Jun's were, after the 72 seconds and after the 8 seconds at 25:07-25:15 (his answer: he called none on those mornings). tools/wemp_weekdays.py deal_points() cuts each kind of stretch he cut on every morning it's found in, and finds his breaks by what ended each on 14 Jun.",
 "y7ujkc9qfruge6akxxh5cmf0w0muox03twjpdfe4": {"rxt3knzq9kksdmw-8101963.mp3": {
  "heard": [
   [0, 87, "keep", "Deal's opening music"],
@@ -7,7 +7,7 @@
   [625, 629, "keep", "Deal's music sting"],
   [768, 796, "cut", "commercials"],
   [797, 831, "keep", "Deal's show"],
-  [1075, 1147, "keep", "Deal's show"],
+  [1075, 1147, "cut", "a commercial, the same 72 seconds on every morning (his answer of 17 Dec 2026; his note called it Deal's show)"],
   [1147, 1148, "break", "the commercials removed from the recording"],
   [1148, 1199, "keep", "Deal returning from the break"],
   [1507, 1514, "keep", "Deal's show"],
@@ -15,5 +15,37 @@
   [1711, 1740, "cut", "commercials"],
   [1813, 1817, "keep", "Deal's music sting"],
   [1951, 1981, "cut", "commercials"],
-  [2051, 2075, "keep", "Deal's bumper music"]]}}
+  [2051, 2060, "keep", "Deal's bumper music"],
+  [2061, 2075, "cut", "commercials, the same 14 seconds on every morning (his answer of 17 Dec 2026; his note kept them with the bumper)"]]}},
+"sm07rofc9ephmfoorzxfi1toufupzqrxvqy17jxw": {"rxt3knzq9kksdmw-8105485.mp3": {
+ "heard": [
+  [0, 90, "keep", "the beginning of Deal's show"],
+  [156, 158, "keep", "Deal's music sting"],
+  [220, 224, "keep", "Deal's music sting"],
+  [553, 583, "cut", "a commercial"],
+  [657, 661, "keep", "Deal's music sting"],
+  [1032, 1104, "cut", "a commercial"],
+  [1105, 1210, "keep", "the next segment of Deal's show"],
+  [1453, 1461, "keep", "Deal's show"],
+  [1681, 1711, "cut", "a commercial"],
+  [1771, 1775, "keep", "Deal's music sting"],
+  [1974, 1984, "keep", "Deal's bumper music"],
+  [1985, 2000, "cut", "commercials"]]}},
+"b0k2oj80el85vc61yh2xeufub180h8plpfasnsph": {"rxt3knzq9kksdmw-8119278.mp3": {
+ "heard": [
+  [0, 88, "keep", "the beginning of Deal's show, a guest host's that morning"],
+  [150, 152, "keep", "Deal's music sting"],
+  [453, 457, "keep", "Deal's music sting"],
+  [528, 557, "cut", "a commercial"],
+  [631, 636, "keep", "Deal's music sting"],
+  [789, 819, "cut", "a commercial"],
+  [883, 897, "keep", "Deal's show"],
+  [1012, 1083, "cut", "a commercial"],
+  [1084, 1130, "keep", "a segment of Deal's show"],
+  [1445, 1453, "keep", "Deal's show"],
+  [1658, 1688, "cut", "a commercial"],
+  [1750, 1754, "keep", "Deal's music sting"],
+  [1893, 1922, "cut", "a commercial"],
+  [1990, 1995, "keep", "Deal's bumper music"],
+  [1996, 2010, "cut", "commercials"]]}}
 }

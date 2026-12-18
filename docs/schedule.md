@@ -339,11 +339,13 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   which day plays, and each show's clock, still go by the listed lengths. A show measured for its own points plays on them, each hour
   of its day an hour of the slot: Limbaugh's every beta day (from `research/library/stings_limbaugh.json.gz`), Imus's
   every beta day but 1 January (from `research/library/clocks_imus.json.gz`, its hours due where KCAA had them);
-  Gordon Deal's from 29 December to 1 January (from `research/library/clocks_deal.json.gz` and Matt's calls of 17 Dec
-  2026 on 14 Jun 2022's, `research/wemp/deal_heard.json`: the days in which his commercials and the stretches before
-  his two breaks cut out of the recording are found again), its commercials cut, from :06 each stretch due where it
-  was, the two breaks cut out taking what the hour lacks so its last stretch ends at :59 (his July mornings, and 20
-  June's, carry spots or breaks his day doesn't, so they keep the clock);
+  Gordon Deal's from 22 to 24 December and from 28 December to 1 January (from `research/library/clocks_deal.json.gz`
+  and Matt's calls of 17 Dec 2026 on 14 Jun, 20 Jun and 12 Jul 2022's, `research/wemp/deal_heard.json`): every kind of
+  stretch he cut cut wherever it recurs, the same 72-second ad and closing 14 seconds on every morning among them; the
+  two breaks cut out of the recording where he heard them, else after the ad and after the 8-second stretch that ended
+  them on 14 June; from :06 each stretch due where it was, the two breaks taking what the hour lacks so its last
+  stretch ends at :59. His mornings of 21 and 25 December lack the 8-second stretch, so they keep the clock, their
+  commercials cut;
   Phil Hendrie's of 23 Dec 1999 on Thursday 24 December (Matt's notes of 17 Dec 2026 on its three hours,
   `research/wemp/hendrie_heard.json`): an hour a file with its breaks cut out of the recording, each a join where his
   bumper music going out jumps to the music coming back; from :06 each stretch due where it was, the three joins an hour
