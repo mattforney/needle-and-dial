@@ -13,23 +13,19 @@ can't play another site's audio.
 import argparse, collections, gzip, json, os, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# (show, its name, the days to list, a note): the recordings on the page
+# (show, its name, the days to list, a note): the recordings on the page. One leaves it once Matt has heard it and its
+# clock is adjusted (his call of 17 Dec 2026): Imus's, Heather Wade's, RM World Travel's, Hendrie's of 23 Dec 1999 and
+# Limbaugh's have.
 PICKS = [
-    ('imus', 'Imus in the Morning, as KCAA carried it', ['2010-02-17'], "Matt's example: Imus begins about 6:05 in."),
-    ('imus', 'Imus in the Morning, as KCAA carried it', ['2010-12-14'], 'An ordinary day of the beta’s.'),
-    ('wade', 'Heather Wade, The Kingdom of Nye', ['2018-12-19'], 'Sat 19 Dec’s night: a 4½-minute stretch recurs about every half hour.'),
-    ('maxa', 'RM World Travel', ['2024-12-21'], 'Sat 19 Dec’s show: the same stretches at the same minutes every week.'),
     ('deal', 'This Morning with Gordon Deal', ['2022-06-14'], 'Half-minute stretches that recur on most days.'),
     ('deal', 'This Morning with Gordon Deal', ['2022-07-12'], 'Tue 22 Dec’s morning: a half-minute stretch that 14 June hasn’t, heard twice.'),
     ('deal', 'This Morning with Gordon Deal', ['2022-06-20'], 'Mon 28 Dec’s morning: one of 14 June’s two spots recurs in it, not the other.'),
-    ('hendrie', 'The Phil Hendrie Show', ['1999-12-23'], 'Short stretches about 10, 18 and 32 minutes into each hour.'),
     ('hendrie', 'The Phil Hendrie Show', ['1999-12-29'], 'Wed 30 Dec’s night: 23 Dec’s bumpers again. Hour one has about three minutes '
      'before Hendrie’s open, and nothing marks its first break.', 'music'),
     ('hendrie', 'The Phil Hendrie Show', ['2009-12-21'], 'Mon 21 Dec’s night, a 2009 one: a 4-second stretch about 20½ minutes into every '
      '2009 hour and at its end.', 'music'),
     ('leykis', 'The Tom Leykis Show', ['2003-12-26'], 'A best-of (its files say so): half-minute stretches in runs.'),
     ('leykis', 'The Tom Leykis Show', ['2004-12-13'], 'An ordinary day.'),
-    ('limbaugh', 'The Rush Limbaugh Show', ['2009-12-14'], 'Nothing recurs but the first hour’s open, and no music: his joins need another way.'),
 ]
 GAP = 45  # stretches this close are one
 # Music, for a recording marked 'music' in PICKS: a break that nothing recurs at may still have its bumper music. A run
@@ -115,7 +111,7 @@ button:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
 </style></head><body><main>
 <h1>Where WEMP's shows break, by ear</h1>
 <p>Each bar is one recording. The marks on it are stretches heard again on other days (a spot, a jingle, an ID, a bumper), which is what the measurements take for the show's breaks. <b>In</b> plays from four seconds before a stretch begins, <b>out</b> from eight before it ends. Fourteen seconds each.</p>
-<p class="mute">The recordings play from the Internet Archive. A stretch's "days" is how many of the beta's days of the show have it. A claret mark is music on that day alone, where a break that nothing else marks may be, or, on Imus's mornings, the hour's return cue.</p>
+<p class="mute">The recordings play from the Internet Archive. A stretch's "days" is how many of the beta's days of the show have it. A claret mark is music heard on that day alone, where a break that nothing else marks may be.</p>
 <style>
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
 .bar{position:relative;height:44px;margin:12px 0 6px;border-radius:6px;background:light-dark(#f3d3c9,#3a2d27);overflow:hidden}
