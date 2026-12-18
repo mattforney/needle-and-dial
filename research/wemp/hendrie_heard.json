@@ -1,4 +1,4 @@
-{"_": "Matt's listening notes on The Phil Hendrie Show, each [from, to, his call, what he heard] in seconds into the hour's file, from the second a thing is first heard in to the second it's last heard in: his notes of 17 Dec 2026 on 23 Dec 1999's three hours, and of 18 Dec 2026 on 29 Dec 1999's and 21 Dec 2009's, the stretches research/wemp/listen.py showed him. Each hour has its breaks cut out of the recording, a join each: in 1999, where Hendrie's bumper music going out jumps to the music coming back; in 2009, where the music fades out and a new song starts, the bottom of the hour's after the sweeper he played before it and before the top of the hour. A \"break\" call names the two seconds a join falls between, or the one it falls at. \"found\": a break Matt didn't name, found here from what he did: 29 Dec 1999's hour one, where he said its second half begins; 21 Dec 2009's hour three's first, which he asked to be found from how its hours before were laid out. His note of 18 Dec 2026: the original run of his show ended in 2006; the program he began in 2007 aired 1 to 4 AM Eastern, not 10 PM to 1 AM, as a traditional talk show until he brought back his original format in 2009, so its shows ran on another clock. tools/wemp_weekdays.py heard_hours() puts a day whose every hour he heard on its own points.",
+{"_": "Matt's listening notes on The Phil Hendrie Show, each [from, to, his call, what he heard] in seconds into the hour's file, from the second a thing is first heard in to the second it's last heard in: his notes of 17 Dec 2026 on 23 Dec 1999's three hours, and of 18 Dec 2026 on 29 Dec 1999's and 21, 22 and 23 Dec 2009's, the stretches research/wemp/listen.py showed him. Each hour has its breaks cut out of the recording, a join each: in 1999, where Hendrie's bumper music going out jumps to the music coming back; in 2009, where the music fades out and a new song starts, the bottom of the hour's after the sweeper he played before it and before the top of the hour. A \"break\" call names the two seconds a join falls between, or the one it falls at. \"found\": a break Matt didn't name, found here from what he did: 29 Dec 1999's hour one, where he said its second half begins; 21 Dec 2009's hour three's first, which he asked to be found from how its hours before were laid out; 22 Dec 2009's hour three's third and 23 Dec 2009's hour two's first, which he didn't name. His notes of 18 Dec 2026: the original run of his show ended in 2006; the program he began in 2007 aired 1 to 4 AM Eastern, not 10 PM to 1 AM, as a traditional talk show until he brought back his original format in 2009; all his shows from 2007 on ran on another clock than those of 2006 and before. tools/wemp_weekdays.py heard_hours() puts a day whose every hour he heard on its own points.",
 "phs1999": {
  "Phil Hendrie Show - 1999-12-23 - Hour 1.mp3": {
   "heard": [
@@ -93,5 +93,78 @@
    [2243, 2254, "keep", "bumper music"],
    [2458, 2461, "keep", "the end-of-hour bumper music and sweeper"]],
   "found": [
-   [707, 708, "break", "the first break, which Matt asked to be found from how the hours before were laid out: inside a stretch without a pause in it (11:14-11:59), at 11:47 the only second in the three hours, past their openings and but for six of his eight break points, where the sound dips between music on both sides with no pause near"]]}}
+   [707, 708, "break", "the first break, which Matt asked to be found from how the hours before were laid out: inside a stretch without a pause in it (11:14-11:59), at 11:47 the only second in the three hours, past their openings and but for six of his eight break points, where the sound dips between music on both sides with no pause near"]]},
+ "Phil Hendrie Show - 2009-12-22 - Hour 1.mp3": {
+  "heard": [
+   [1, 36, "keep", "Hendrie's opening"],
+   [230, 321, "keep", "part of the show"],
+   [911, 911, "break", "the break point"],
+   [916, 927, "keep", "bumper music"],
+   [1221, 1224, "keep", "the bottom-of-the-hour bumper"],
+   [1228, 1229, "break", "the break point"],
+   [2047, 2048, "break", "the break point"],
+   [2050, 2061, "keep", "bumper music"],
+   [2456, 2461, "keep", "the end-of-hour bumper"]]},
+ "Phil Hendrie Show - 2009-12-22 - Hour 2.mp3": {
+  "heard": [
+   [0, 36, "keep", "Hendrie's opening"],
+   [262, 266, "keep", "part of the show"],
+   [678, 681, "keep", "part of the show"],
+   [915, 937, "keep", "bumper music"],
+   [921, 922, "break", "the break point"],
+   [1111, 1114, "keep", "part of the show"],
+   [1165, 1253, "keep", "the show, with the bottom-of-the-hour bumper near its end"],
+   [1237, 1238, "break", "the break point"],
+   [2117, 2149, "keep", "bumper music"],
+   [2134, 2135, "break", "the break point"],
+   [2460, 2469, "keep", "the end-of-hour bumper"]]},
+ "Phil Hendrie Show - 2009-12-22 - Hour 3.mp3": {
+  "heard": [
+   [0, 53, "keep", "Hendrie's opening"],
+   [804, 827, "keep", "bumper music"],
+   [805, 806, "break", "the break point"],
+   [1226, 1256, "keep", "the bottom-of-the-hour bumper"],
+   [1233, 1233, "break", "the break point"],
+   [2307, 2310, "keep", "part of the show"],
+   [2455, 2459, "keep", "the end-of-hour bumper"]],
+  "found": [
+   [2287, 2288, "break", "the third break, which Matt didn't name: between the bumper music going out (37:56-38:07) and the music coming back (38:09-38:20) before the show he heard at 38:27, the sound dips at 38:07-38:08, a pause of a third of a second, music on both sides"]]},
+ "Phil Hendrie Show - 2009-12-23 - Hour 1.mp3": {
+  "heard": [
+   [23, 33, "keep", "Hendrie's opening"],
+   [879, 880, "break", "the break point"],
+   [881, 892, "keep", "bumper music"],
+   [1243, 1263, "keep", "the bottom-of-the-hour bumper"],
+   [1250, 1251, "break", "the break point"],
+   [2194, 2215, "keep", "bumper music"],
+   [2199, 2200, "break", "the break point"],
+   [2304, 2307, "keep", "part of the show"],
+   [2482, 2485, "keep", "the end-of-hour bumper"]]},
+ "Phil Hendrie Show - 2009-12-23 - Hour 2.mp3": {
+  "heard": [
+   [0, 35, "keep", "Hendrie's opening"],
+   [308, 311, "keep", "part of the show"],
+   [588, 591, "keep", "part of the show"],
+   [745, 747, "keep", "bumper music"],
+   [950, 952, "keep", "part of the show"],
+   [1229, 1247, "keep", "the bottom-of-the-hour bumper"],
+   [1236, 1237, "break", "the break point"],
+   [1394, 1396, "keep", "part of the show"],
+   [1780, 1792, "keep", "bumper music"],
+   [1793, 1794, "break", "the break point"],
+   [2467, 2471, "keep", "the end-of-hour bumper"]],
+  "found": [
+   [747, 748, "break", "the first break, which Matt didn't name: where the bumper music he heard at 12:25-12:27 ends, the same 3 seconds (recurring in the clocks survey) whose end was 22 Dec's hour three's first break (13:25-13:26); at 12:28 something 3 dB louder and more like music starts, and, as at this hour's third break, which he heard a second after its bumper ended, the sound doesn't dip"]]},
+ "Phil Hendrie Show - 2009-12-23 - Hour 3.mp3": {
+  "heard": [
+   [3, 7, "keep", "Hendrie's opening"],
+   [821, 823, "keep", "part of the show"],
+   [1227, 1235, "keep", "the bottom-of-the-hour bumper"],
+   [1235, 1235, "break", "the break point"],
+   [1439, 1442, "keep", "part of the show"],
+   [1497, 1499, "keep", "part of the show"],
+   [1625, 1628, "keep", "part of the show"],
+   [1920, 1920, "break", "the break point, around 32:00 (the music fades to its lowest at 32:00)"],
+   [1934, 2121, "keep", "bumper music"],
+   [2207, 2469, "keep", "an extended Christmas song closing the show"]]}}
 }
