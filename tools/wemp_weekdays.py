@@ -41,10 +41,13 @@ cut wherever it recurs (deal_points(): DATA/clocks_deal.json.gz), and a morning 
 and after the 8-second stretch that ended them on 14 June, plays on its own points from :06, each stretch due where it
 was, the two breaks taking what the hour lacks so its last stretch ends at :59 (tools/wemp_points.py hour_points()); a
 morning short of a break, or with an ad he hasn't heard, plays on the clock with its commercials cut. The Phil Hendrie Show's are an hour
-a file with its breaks cut out, each a join where his bumper music going out jumps to the music coming back (Matt's notes
-of 17 Dec 2026 on 23 Dec 1999's three hours, research/wemp/hendrie_heard.json): a day whose every hour he heard plays each
-on its own points as Deal's hour does (heard_hours()), from :06 to its closing bumper at :59, each hour as long as the
-clocks survey measured it. Until a show's own clock is in hand, its clock
+a file with its breaks cut out (Matt's notes of 17 and 18 Dec 2026 on 23 and 29 Dec 1999's three hours and 21 Dec 2009's,
+research/wemp/hendrie_heard.json): in 1999, joins where his bumper music going out jumps to the music coming back; in
+2009, where the music fades and a new song starts, the bottom of the hour's after the sweeper he played before it. His
+program from 2007 aired 1 to 4 AM Eastern, a traditional talk show until he brought back his format in 2009, so its
+shows ran on another clock than the original run's, which ended in 2006 (his note of 18 Dec 2026). A day whose every hour
+he heard plays each on its own points as Deal's hour does (heard_hours()), from :06 to its closing bumper at :59; an off-air
+start he cut is trimmed, the hour opening at :06 with the show. Until a show's own clock is in hand, its clock
 here is WEMP's breaks around the show's own length an hour: the top of the hour (6:00, with the legal ID, NND News Radio,
 WEMP News, spots and the weather), the bottom (4:10 from :29:50, with the half hour's news) and 2:10 from :57:50, as
 Coast to Coast AM's clock has them; and two floating breaks, from :12 and :42, that take the rest of the hour, so an hour
@@ -282,10 +285,11 @@ def markdown(cat, rows, said, monday, weeks):
         elif key == 'hendrie' and any(r.get('joins') for r in mine):
             L += [f"On its own points (`tools/wemp_weekdays.py`'s `heard_hours()`, `tools/wemp_points.py`'s `hour_points()`) where "
                   f"Matt heard its breaks, {sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} days: an hour "
-                  "a file, its breaks cut out of the recording, each a join where the bumper music going out jumps to the music "
-                  "coming back (his calls on 23 Dec 1999's three hours, `research/wemp/hendrie_heard.json`); from :06, each stretch "
-                  "due where it was, the breaks taking what the hour lacks, its last stretch, the closing bumper, ending at :59. A day "
-                  "he hasn't heard plays on its clock:", '']
+                  "a file, its breaks cut out of the recording (his calls on 23 and 29 Dec 1999's and 21 Dec 2009's three hours, "
+                  "`research/wemp/hendrie_heard.json`): in 1999 each a join where the bumper music going out jumps to the music coming "
+                  "back, in 2009 where the music fades and a new song starts; from :06, each stretch due where it was, the breaks taking "
+                  "what the hour lacks, its last stretch, the closing bumper, ending at :59; an off-air start he cut trimmed. A day he "
+                  "hasn't heard plays on its clock:", '']
         elif any(r.get('joins') for r in mine):
             L += [f"On its own points (`tools/wemp_weekdays.py`'s `deal_points()`, `tools/wemp_points.py`'s `hour_points()`) where "
                   f"Matt's calls account for its breaks, {sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} "
@@ -307,8 +311,8 @@ def markdown(cat, rows, said, monday, weeks):
             if not r['date']:
                 L.append(f'| {day:%a %d %b %Y} | none found | | | | |')
                 continue
-            cutby = "KCAA's breaks" if r.get('kcaa') else 'its ads'
-            L.append(f"| {day:%a %d %b %Y} | {dt.date.fromisoformat(r['date']):%a %d %b %Y}{f' ({cutby} cut: ' + str(r['cut_min']) + ' min)' if r.get('cut_min') else ''} | {r['how']} | {r['hours']} | {r['files']} | "
+            cutby = "KCAA's breaks cut" if r.get('kcaa') else 'what Matt cut' if key == 'hendrie' else 'its ads cut'
+            L.append(f"| {day:%a %d %b %Y} | {dt.date.fromisoformat(r['date']):%a %d %b %Y}{f' ({cutby}: ' + str(r['cut_min']) + ' min)' if r.get('cut_min') else ''} | {r['how']} | {r['hours']} | {r['files']} | "
                      f"{'from 8 AM (its own points: ' + str(r['own']) + ' stretches)' if r.get('own') and r.get('kcaa') else '— (its own points: ' + str(r['own']) + ' segments)' if r.get('own') else str(r['again_min']) + ' min' if r['again_min'] else '—'} |")
         L.append('')
         if NOT_THE_SHOW.get(key):  # a recording that isn't the show at all, never picked
@@ -451,10 +455,13 @@ def deal_points(data_dir, heard_path):
 
 def heard_hours(heard_path):
     """A show's hours, a file each, that Matt heard ({(item, file): (cuts, joins)}): what his calls in heard_path cut, and
-    where they put the breaks cut out of the recording. Empty without his calls."""
+    where they put the breaks cut out of the recording, with the breaks found from what he called ("found"). Empty
+    without his calls."""
     if not os.path.exists(heard_path):
         return {}
-    return {k: (WP.called_cuts(calls), WP.called_breaks(calls)) for k, calls in WP.heard_calls(heard_path).items()}
+    with open(heard_path, encoding='utf-8') as f:
+        found = {(i, fn): v.get('found', []) for i, fs in json.load(f).items() if i != '_' for fn, v in fs.items()}
+    return {k: (WP.called_cuts(calls), WP.called_breaks(calls + found.get(k, []))) for k, calls in WP.heard_calls(heard_path).items()}
 
 
 def load_lengths(data_dir):
