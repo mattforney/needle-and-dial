@@ -15,8 +15,23 @@ import argparse, collections, gzip, json, os, urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # (show, its name, the days to list, a note): the recordings on the page. One leaves it once Matt has heard it and its
 # clock is adjusted (his call of 17 Dec 2026): Imus's, Heather Wade's, RM World Travel's, Gordon Deal's, Hendrie's three
-# nights and Limbaugh's have.
+# nights and Limbaugh's have. Hendrie's six still on WEMP's clock went on at his call of 18 Dec 2026.
+# A stretch of a kind his calls named, labelled in its row: what it was where he heard it
+LABELS = {('imus', 18): 'the hour’s return cue', ('hendrie', 27): 'Hendrie’s sweeper',
+          **{('hendrie', c): 'a bumper at one of 21 Dec 2009’s breaks' for c in (55, 63, 83, 100, 103, 104)}}
 PICKS = [
+    ('hendrie', 'The Phil Hendrie Show', ['2009-12-22'], 'Tue 22 Dec’s night: the sweeper marks each bottom-of-the-hour break; the others '
+     'should come about 14 and 35 minutes in, mostly where music is marked.', 'music'),
+    ('hendrie', 'The Phil Hendrie Show', ['2009-12-23'], 'Wed 23 Dec’s night: the sweeper marks each bottom-of-the-hour break; hour two has '
+     'no music marked for its others.', 'music'),
+    ('hendrie', 'The Phil Hendrie Show', ['2000-12-22'], 'Fri 25 Dec’s night, from the original run: nothing in it recurs on another night. '
+     '1999’s breaks came about 10, 18 and 32 minutes into each hour.', 'music'),
+    ('hendrie', 'The Phil Hendrie Show', ['2009-12-28'], 'Mon 28 Dec’s night: the sweeper marks each bottom-of-the-hour break; the others '
+     'should be near the marks about 14 and 35 minutes in.', 'music'),
+    ('hendrie', 'The Phil Hendrie Show', ['2009-12-29'], 'Tue 29 Dec’s night: the sweeper marks the bottom of hours two and three, music '
+     'hour one’s; a bumper from 21 Dec’s 15:41 break plays in hour three at 33:48.', 'music'),
+    ('hendrie', 'The Phil Hendrie Show', ['2002-01-04'], 'Fri 1 Jan’s night, from the original run: nothing in it recurs on another night. '
+     '1999’s breaks came about 10, 18 and 32 minutes into each hour.', 'music'),
     ('leykis', 'The Tom Leykis Show', ['2003-12-26'], 'A best-of (its files say so): half-minute stretches in runs.'),
     ('leykis', 'The Tom Leykis Show', ['2004-12-13'], 'An ordinary day.'),
 ]
@@ -74,8 +89,7 @@ def recordings(data):
             rows = []
             for s, t, cs in blocks:
                 n = max(len(dates[c]) for c in cs)
-                cue = show == 'imus' and 18 in cs
-                rows.append([round(s, 1), round(t, 1), n, 'the hour’s return cue' if cue else ''])
+                rows.append([round(s, 1), round(t, 1), n, next((LABELS[(show, c)] for c in sorted(cs) if (show, c) in LABELS), '')])
             if 'music' in more:  # music on this day alone, away from every stretch
                 rows = sorted(rows + [[float(a), float(b), 1, 'music'] for a, b in music(x['lef'])
                                       if all(b + GAP < s or t + GAP < a for s, t, _cs in blocks)])
@@ -104,7 +118,7 @@ button:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
 </style></head><body><main>
 <h1>Where WEMP's shows break, by ear</h1>
 <p>Each bar is one recording. The marks on it are stretches heard again on other days (a spot, a jingle, an ID, a bumper), which is what the measurements take for the show's breaks. <b>In</b> plays from four seconds before a stretch begins, <b>out</b> from eight before it ends. Fourteen seconds each.</p>
-<p class="mute">The recordings play from the Internet Archive. A stretch's "days" is how many of the beta's days of the show have it. A claret mark is music heard on that day alone, where a break that nothing else marks may be.</p>
+<p class="mute">The recordings play from the Internet Archive. A stretch's "days" is how many of the beta's days of the show have it. A claret mark is a stretch named in its row, of a kind heard at a break before, or music heard on that day alone, where a break that nothing else marks may be.</p>
 <style>
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
 .bar{position:relative;height:44px;margin:12px 0 6px;border-radius:6px;background:light-dark(#f3d3c9,#3a2d27);overflow:hidden}
