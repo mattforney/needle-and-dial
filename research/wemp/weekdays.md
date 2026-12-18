@@ -139,7 +139,7 @@ Clock: top 0:00 for 6:00, float 12:00 for 5:40, hard 29:50 for 4:10, float 42:00
 
 39.3 min an hour in its recordings: floats of 4:10.
 
-On its own points (`tools/wemp_weekdays.py`'s `heard_hours()`, `tools/wemp_points.py`'s `hour_points()`) where Matt heard its breaks, 1 of its 15 days: an hour a file, its breaks cut out of the recording, each a join where the bumper music going out jumps to the music coming back (his calls on 23 Dec 1999's three hours, `research/wemp/hendrie_heard.json`); from :06, each stretch due where it was, the breaks taking what the hour lacks, its last stretch, the closing bumper, ending at :59. A day he hasn't heard plays on its clock:
+On its own points (`tools/wemp_weekdays.py`'s `heard_hours()`, `tools/wemp_points.py`'s `hour_points()`) where Matt heard its breaks, 3 of its 15 days: an hour a file, its breaks cut out of the recording (his calls on 23 and 29 Dec 1999's and 21 Dec 2009's three hours, `research/wemp/hendrie_heard.json`): in 1999 each a join where the bumper music going out jumps to the music coming back, in 2009 where the music fades and a new song starts; from :06, each stretch due where it was, the breaks taking what the hour lacks, its last stretch, the closing bumper, ending at :59; an off-air start he cut trimmed. A day he hasn't heard plays on its clock:
 
 Clock: top 0:00 for 6:00, float 12:00 for 4:10, hard 29:50 for 4:10, float 42:00 for 4:10, hard 57:50 for 2:10; the slot holds 1.97 h of the show.
 
@@ -150,18 +150,20 @@ Clock: top 0:00 for 6:00, float 12:00 for 4:10, hard 29:50 for 4:10, float 42:00
 | Wed 16 Dec 2026 | Wed 16 Dec 2009 | same date, 2009 | 2.04 | 3 | — |
 | Thu 17 Dec 2026 | Thu 17 Dec 2009 | same date, 2009 | 2.05 | 3 | — |
 | Fri 18 Dec 2026 | Fri 18 Dec 2009 | same date, 2009 | 2.06 | 3 | — |
-| Mon 21 Dec 2026 | Mon 21 Dec 2009 | same date, 2009 | 2.05 | 3 | — |
+| Mon 21 Dec 2026 | Mon 21 Dec 2009 | same date, 2009 | 2.05 | 3 | — (its own points: 12 segments) |
 | Tue 22 Dec 2026 | Tue 22 Dec 2009 | same date, 2009 | 2.05 | 3 | — |
 | Wed 23 Dec 2026 | Wed 23 Dec 2009 | same date, 2009 | 2.06 | 3 | — |
 | Thu 24 Dec 2026 | Thu 23 Dec 1999 | same weekday, 1999, 1 day earlier | 1.94 | 3 | — (its own points: 12 segments) |
 | Fri 25 Dec 2026 | Fri 22 Dec 2000 | same weekday, 2000, 3 days earlier | 1.94 | 3 | 16 min |
 | Mon 28 Dec 2026 | Mon 28 Dec 2009 | same date, 2009 | 2.06 | 3 | — |
 | Tue 29 Dec 2026 | Tue 29 Dec 2009 | same date, 2009 | 2.05 | 3 | — |
-| Wed 30 Dec 2026 | Wed 29 Dec 1999 | same weekday, 1999, 1 day earlier | 1.97 | 3 | — |
+| Wed 30 Dec 2026 | Wed 29 Dec 1999 (what Matt cut: 3 min) | same weekday, 1999, 1 day earlier | 1.92 | 3 | — (its own points: 12 segments) |
 | Thu 31 Dec 2026 | Thu 31 Dec 1998 | same date, 1998 | 1.79 | 1 | 26 min |
 | Fri 01 Jan 2027 | Fri 04 Jan 2002 | same weekday, 2002, 3 days later | 1.96 | 3 | 16 min |
 
 What's cut and the breaks cut out of the recording, minutes and seconds into each hour's file:
 
+- Mon 21 Dec 2009: hour 1, breaks at 14:20, 20:33, 32:14; hour 2, breaks at 15:41, 20:36, 34:35; hour 3, breaks at 11:48, 20:26, 37:23
 - Thu 23 Dec 1999: hour 1, breaks at 10:48, 17:55, 31:55; hour 2, breaks at 11:05, 17:57, 32:33; hour 3, breaks at 10:06, 17:55, 31:12
+- Wed 29 Dec 1999: hour 1, 0:00–2:57; breaks at 13:51, 20:38, 35:26; hour 2, breaks at 9:58, 17:55, 33:17; hour 3, breaks at 9:55, 17:50, 29:41
 

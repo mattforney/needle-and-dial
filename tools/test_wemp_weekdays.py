@@ -233,10 +233,11 @@ with tempfile.TemporaryDirectory() as td:
     import gzip, json
     with open(os.path.join(td, 'hendrie_heard.json'), 'w') as fz:
         json.dump({'_': '', 'p': {'h1.mp3': {'heard': [[0, 17, 'keep', ''], [647, 648, 'break', ''], [1074, 1075, 'break', '']]},
-                                  'h2.mp3': {'heard': [[664, 665, 'break', ''], [700, 729, 'cut', '']]},
+                                  'h2.mp3': {'heard': [[664, 665, 'break', ''], [700, 729, 'cut', '']], 'found': [[300, 301, 'break', '']]},
                                   'h3.mp3': {'heard': [[1, 2, 'break', '']], 'hold': 'not yet'}}}, fz)
     got9 = W.heard_hours(os.path.join(td, 'hendrie_heard.json'))
-    check(got9 == {('p', 'h1.mp3'): ([], [648.0, 1075.0]), ('p', 'h2.mp3'): ([[700, 730]], [665.0])}, f'each hour he heard as he called it: {got9}')
+    check(got9 == {('p', 'h1.mp3'): ([], [648.0, 1075.0]), ('p', 'h2.mp3'): ([[700, 730]], [301.0, 665.0])},
+          f'each hour he heard as he called it, with a break found from his calls: {got9}')
     check(W.heard_hours(os.path.join(td, 'none.json')) == {}, 'no calls, no hours')
     for show, fl in (('hendrie', [{'i': 'p', 'f': 'h1.mp3', 'dt': 'x', 'secs': 2326.4}, {'i': 'p', 'f': 'h2.mp3', 'dt': 'x', 'error': 'unread'}]),
                      ('leykis', [{'i': 'l', 'f': 'a.mp3', 'dt': 'y', 'secs': 2468.4}])):

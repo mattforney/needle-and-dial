@@ -201,18 +201,21 @@ def hour_points(item, f, secs, title, cut, joins, h):
     """An hour of a show in a file of its own (RM World Travel's) on its own points in hour h of the slot: the stretches
     cut leaves, the first from :06 and each due where it was after it, but for the breaks cut out of the recording
     (joins, seconds into it, where Matt heard them), which take what the hour lacks, alike, so its last stretch ends at
-    :59. The catalog's pieces."""
+    :59. A cut from the file's start trims it: the hour opens at :06 with what follows (29 Dec 1999's Hendrie, whose
+    first three minutes are off the air). The catalog's pieces."""
     joins = sorted(float(j) for j in joins or [] if 0 < j < secs)
+    kept = kept_of(cut or [], secs)
+    lead = kept[0][0] if kept and any(c0 <= 0 for c0, _c1 in cut or []) else 0.0
     pieces = []
-    for a, b in kept_of(cut or [], secs):
+    for a, b in kept:
         for j in joins:
             if a < j < b:
                 pieces.append((a, j))
                 a = j
         pieces.append((a, b))
-    share = max(0.0, LAST_END - TOP_BACK - secs) / len(joins) if joins else 0.0
+    share = max(0.0, LAST_END - TOP_BACK - (secs - lead)) / len(joins) if joins else 0.0
     return [{'i': item, 'e': f'{f}|{round(secs)}|{title}|{num(round(a, 1))}|{num(round(b, 1))}',
-             'due': round(h * HOUR + TOP_BACK + a + share * sum(1 for j in joins if j <= a))} for a, b in pieces]
+             'due': round(h * HOUR + TOP_BACK + a - lead + share * sum(1 for j in joins if j <= a))} for a, b in pieces]
 
 
 def num(x):

@@ -287,6 +287,11 @@ check([x['due'] - H for x in hp] == [360, 360 + 659, 360 + 1367, 360 + 1966, 354
 h2 = P.hour_points('m', 'm.mp3', 2736, 'M', [], [1000, 2000], 0)
 check([x['due'] for x in h2] == [360, 360 + 1000 + 222, 360 + 2000 + 444] and P.hour_points('m', 'm.mp3', 2736, 'M', [], [], 0)[0]['due'] == 360,
       f"two breaks cut out share what the hour lacks; none, the hour from :06 as it is: {[x['due'] for x in h2]}")
+h3 = P.hour_points('m', 'm.mp3', 2479, 'M', [[0, 177]], [831, 1238, 2126], 2)  # its first three minutes off the air
+s3 = (3540 - 360 - (2479 - 177)) / 3
+check([x['e'].split('|', 3)[3] for x in h3] == ['177|831', '831|1238', '1238|2126', '2126|2479']
+      and [x['due'] - 2 * H for x in h3] == [360, round(360 + 831 - 177 + s3), round(360 + 1238 - 177 + 2 * s3), round(360 + 2126 - 177 + 3 * s3)],
+      f"a cut from the start trims the hour, which opens at :06 with what follows: {[(x['due'] - 2 * H, x['e']) for x in h3]}")
 # Matt's nights as measured cut as he cut them, and the breaks of 28 Dec 2018's he didn't hear placed from his pods
 with open(os.path.join(root, 'tools', 'fixtures', 'wade-two-nights.json')) as f:
     two_w = json.load(f)

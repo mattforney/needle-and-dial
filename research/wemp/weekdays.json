@@ -1704,15 +1704,63 @@
     "p": [
      {
       "i": "2009-01-26-phil-hendrie-show",
-      "e": "Phil Hendrie Show - 2009-12-21 - Hour 1.mp3|2455|Monday 21 December 2009, part 1 of 3"
+      "e": "Phil Hendrie Show - 2009-12-21 - Hour 1.mp3|2455|Monday 21 December 2009, part 1 of 3|0|860",
+      "due": 360
      },
      {
       "i": "2009-01-26-phil-hendrie-show",
-      "e": "Phil Hendrie Show - 2009-12-21 - Hour 2.mp3|2466|Monday 21 December 2009, part 2 of 3"
+      "e": "Phil Hendrie Show - 2009-12-21 - Hour 1.mp3|2455|Monday 21 December 2009, part 1 of 3|860|1233",
+      "due": 1462
      },
      {
       "i": "2009-01-26-phil-hendrie-show",
-      "e": "Phil Hendrie Show - 2009-12-21 - Hour 3.mp3|2463|Monday 21 December 2009, part 3 of 3"
+      "e": "Phil Hendrie Show - 2009-12-21 - Hour 1.mp3|2455|Monday 21 December 2009, part 1 of 3|1233|1934",
+      "due": 2076
+     },
+     {
+      "i": "2009-01-26-phil-hendrie-show",
+      "e": "Phil Hendrie Show - 2009-12-21 - Hour 1.mp3|2455|Monday 21 December 2009, part 1 of 3|1934|2455",
+      "due": 3019
+     },
+     {
+      "i": "2009-01-26-phil-hendrie-show",
+      "e": "Phil Hendrie Show - 2009-12-21 - Hour 2.mp3|2466|Monday 21 December 2009, part 2 of 3|0|941",
+      "due": 3960
+     },
+     {
+      "i": "2009-01-26-phil-hendrie-show",
+      "e": "Phil Hendrie Show - 2009-12-21 - Hour 2.mp3|2466|Monday 21 December 2009, part 2 of 3|941|1236",
+      "due": 5139
+     },
+     {
+      "i": "2009-01-26-phil-hendrie-show",
+      "e": "Phil Hendrie Show - 2009-12-21 - Hour 2.mp3|2466|Monday 21 December 2009, part 2 of 3|1236|2075",
+      "due": 5672
+     },
+     {
+      "i": "2009-01-26-phil-hendrie-show",
+      "e": "Phil Hendrie Show - 2009-12-21 - Hour 2.mp3|2466|Monday 21 December 2009, part 2 of 3|2075|2465.8",
+      "due": 6749
+     },
+     {
+      "i": "2009-01-26-phil-hendrie-show",
+      "e": "Phil Hendrie Show - 2009-12-21 - Hour 3.mp3|2463|Monday 21 December 2009, part 3 of 3|0|708",
+      "due": 7560
+     },
+     {
+      "i": "2009-01-26-phil-hendrie-show",
+      "e": "Phil Hendrie Show - 2009-12-21 - Hour 3.mp3|2463|Monday 21 December 2009, part 3 of 3|708|1226",
+      "due": 8507
+     },
+     {
+      "i": "2009-01-26-phil-hendrie-show",
+      "e": "Phil Hendrie Show - 2009-12-21 - Hour 3.mp3|2463|Monday 21 December 2009, part 3 of 3|1226|2243",
+      "due": 9264
+     },
+     {
+      "i": "2009-01-26-phil-hendrie-show",
+      "e": "Phil Hendrie Show - 2009-12-21 - Hour 3.mp3|2463|Monday 21 December 2009, part 3 of 3|2243|2463.3",
+      "due": 10520
      }
     ]
    },
@@ -3623,15 +3671,63 @@
     "p": [
      {
       "i": "phs1999",
-      "e": "Phil Hendrie Show - 1999-12-29 - Hour 1.mp3|2479|Wednesday 29 December 1999, part 1 of 3"
+      "e": "Phil Hendrie Show - 1999-12-29 - Hour 1.mp3|2479|Wednesday 29 December 1999, part 1 of 3|177|831",
+      "due": 360
      },
      {
       "i": "phs1999",
-      "e": "Phil Hendrie Show - 1999-12-29 - Hour 2.mp3|2315|Wednesday 29 December 1999, part 2 of 3"
+      "e": "Phil Hendrie Show - 1999-12-29 - Hour 1.mp3|2479|Wednesday 29 December 1999, part 1 of 3|831|1238",
+      "due": 1307
      },
      {
       "i": "phs1999",
-      "e": "Phil Hendrie Show - 1999-12-29 - Hour 3.mp3|2311|Wednesday 29 December 1999, part 3 of 3"
+      "e": "Phil Hendrie Show - 1999-12-29 - Hour 1.mp3|2479|Wednesday 29 December 1999, part 1 of 3|1238|2126",
+      "due": 2006
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-29 - Hour 1.mp3|2479|Wednesday 29 December 1999, part 1 of 3|2126|2479.4",
+      "due": 3187
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-29 - Hour 2.mp3|2315|Wednesday 29 December 1999, part 2 of 3|0|598",
+      "due": 3960
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-29 - Hour 2.mp3|2315|Wednesday 29 December 1999, part 2 of 3|598|1075",
+      "due": 4846
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-29 - Hour 2.mp3|2315|Wednesday 29 December 1999, part 2 of 3|1075|1997",
+      "due": 5612
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-29 - Hour 2.mp3|2315|Wednesday 29 December 1999, part 2 of 3|1997|2315.2",
+      "due": 6822
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-29 - Hour 3.mp3|2311|Wednesday 29 December 1999, part 3 of 3|0|595",
+      "due": 7560
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-29 - Hour 3.mp3|2311|Wednesday 29 December 1999, part 3 of 3|595|1070",
+      "due": 8445
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-29 - Hour 3.mp3|2311|Wednesday 29 December 1999, part 3 of 3|1070|1781",
+      "due": 9209
+     },
+     {
+      "i": "phs1999",
+      "e": "Phil Hendrie Show - 1999-12-29 - Hour 3.mp3|2311|Wednesday 29 December 1999, part 3 of 3|1781|2310.9",
+      "due": 10210
      }
     ]
    },
