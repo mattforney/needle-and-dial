@@ -14,16 +14,12 @@ import argparse, collections, gzip, json, os, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # (show, its name, the days to list, a note): the recordings on the page. One leaves it once Matt has heard it and its
-# clock is adjusted (his call of 17 Dec 2026): Imus's, Heather Wade's, RM World Travel's, Gordon Deal's, Hendrie's three
-# nights and Limbaugh's have. Hendrie's six still on WEMP's clock went on at his call of 18 Dec 2026.
+# clock is adjusted (his call of 17 Dec 2026): Imus's, Heather Wade's, RM World Travel's, Gordon Deal's, Hendrie's five
+# nights and Limbaugh's have. Hendrie's six then on WEMP's clock went on at his call of 18 Dec 2026.
 # A stretch of a kind his calls named, labelled in its row: what it was where he heard it
 LABELS = {('imus', 18): 'the hour’s return cue', ('hendrie', 27): 'Hendrie’s sweeper',
           **{('hendrie', c): 'a bumper at one of 21 Dec 2009’s breaks' for c in (55, 63, 83, 100, 103, 104)}}
 PICKS = [
-    ('hendrie', 'The Phil Hendrie Show', ['2009-12-22'], 'Tue 22 Dec’s night: the sweeper marks each bottom-of-the-hour break; the others '
-     'should come about 14 and 35 minutes in, mostly where music is marked.', 'music'),
-    ('hendrie', 'The Phil Hendrie Show', ['2009-12-23'], 'Wed 23 Dec’s night: the sweeper marks each bottom-of-the-hour break; hour two has '
-     'no music marked for its others.', 'music'),
     ('hendrie', 'The Phil Hendrie Show', ['2000-12-22'], 'Fri 25 Dec’s night, from the original run: nothing in it recurs on another night. '
      '1999’s breaks came about 10, 18 and 32 minutes into each hour.', 'music'),
     ('hendrie', 'The Phil Hendrie Show', ['2009-12-28'], 'Mon 28 Dec’s night: the sweeper marks each bottom-of-the-hour break; the others '
