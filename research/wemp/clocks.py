@@ -12,6 +12,11 @@ in research/wemp/clocks_sample.json, downloaded once, decoded to 8 kHz mono and 
   lef   each second's share of quiet 20 ms frames (under half the second's mean energy), in percent: talk has many, the
         gaps between syllables, music few (Scheirer and Slaney's low-energy rate)
   sil   its silences: 0.3 s or more under -50 dBFS, or 25 dB under the file's median level: [from, to, its lowest dBFS]
+  chg   how much what's playing changes at each second, in whole percent: 1 less the correlation of the sound's make-up
+        (its spectrum's shape, log energy in 24 bands from 100 to 3,900 Hz less their mean, so loudness doesn't count)
+        over the 3 seconds before and the 3 from it; a song jumping to another changes it at once, a song going on or a
+        voice little (Matt's go-ahead of 18 Dec 2026: Hendrie's 1999 joins jump from song to song at one level, which
+        lv and lef can't see). 0 where the seconds compared run off the file
   rec   what in it recurs, in another of the show's files or later in itself: [from, to, cluster]. Matched by audio
         fingerprint (Haitsma and Kalker's: 32 bits for each frame of 0.37 s, every 50 ms, from 33 bands between 300 and
         3,400 Hz), so only the same recording heard twice matches: a station's jingles and IDs, a spot that ran all week,
@@ -44,6 +49,8 @@ WIN = int(1.5 * FPS)
 SHORTEST = 2.0  # seconds: a shorter match is chance
 EXTEND = int(30 * FPS)  # how far past its hits a match is followed at a time
 SIL_DB, SIL_REL, SIL_MIN = -50.0, 25.0, 3  # silence: under -50 dBFS, or 25 dB under the median, for 3 level frames
+CHG_FRAME, CHG_NFFT, CHG_W = SR // 4, 2048, 3  # what's playing: 0.25 s frames, and the seconds compared either side
+CHG_EDGES = np.round(np.geomspace(100, 3900, 25) / SR * CHG_NFFT).astype(int)  # 24 bands' FFT bins
 UA = 'needle-and-dial clocks survey (https://github.com/mattforney/needle-and-dial)'
 
 
@@ -88,6 +95,27 @@ def per_second(x):
     lv = 10 * np.log10(e.mean(1) + 1e-10)
     lef = (e < 0.5 * e.mean(1, keepdims=True)).mean(1) * 100
     return np.round(lv).astype(int).tolist(), np.round(lef).astype(int).tolist()
+
+
+def change(x):
+    """How much what's playing changes at each second (the docstring's chg), whole percent."""
+    n = len(x) // SR
+    out = np.zeros(n)
+    if n < 2 * CHG_W + 1:
+        return out.astype(int).tolist()
+    X = x[:n * SR].reshape(n * 4, CHG_FRAME)
+    win = np.hanning(CHG_FRAME).astype(np.float32)
+    L = np.empty((len(X), len(CHG_EDGES) - 1))
+    for a in range(0, len(X), 4096):
+        c = np.cumsum(np.abs(np.fft.rfft(X[a:a + 4096] * win, CHG_NFFT)) ** 2, axis=1)
+        L[a:a + 4096] = np.log10(c[:, CHG_EDGES[1:] - 1] - c[:, CHG_EDGES[:-1] - 1] + 1e-9)
+    S = L.reshape(n, 4, -1).mean(1)
+    C = np.vstack([np.zeros(S.shape[1]), np.cumsum(S - S.mean(1, keepdims=True), axis=0)])
+    t = np.arange(CHG_W, n - CHG_W + 1)
+    A, B = (C[t] - C[t - CHG_W]) / CHG_W, (C[t + CHG_W] - C[t]) / CHG_W
+    A, B = A - A.mean(1, keepdims=True), B - B.mean(1, keepdims=True)
+    out[t] = 100 * (1 - (A * B).sum(1) / (np.sqrt((A * A).sum(1) * (B * B).sum(1)) + 1e-12))
+    return np.round(out).astype(int).tolist()
 
 
 def silences(db):
@@ -320,7 +348,7 @@ def main():
                 db = levels(x)
                 lv, lef = per_second(x)
                 fp, q = fingerprint(x)
-                rec.update(secs=round(len(x) / SR, 1), lv=lv, lef=lef, sil=silences(db))
+                rec.update(secs=round(len(x) / SR, 1), lv=lv, lef=lef, sil=silences(db), chg=change(x))
                 fps.append(fp)
                 quiet.append(q)
                 del x
