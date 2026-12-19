@@ -369,8 +369,9 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   26 Dec 2003's other hours, 29 Dec 2003's first and the station's last seconds in 2 Jan 2004's third, the breaks
   `research/wemp/leykis_find.py` finds from his calls, where the station's commercials and jingles recur: every start
   and end of the twelve it found he marked right on the listening page that afternoon, and two stretches it left
-  unsure a break, around which it finds one more in 29 Dec 2003's first hour, its start and end clips to mark; the days
-  posted with their breaks edited out have nothing to cut). Each file plays as long as the clocks survey
+  unsure a break, around which it found one more in 29 Dec 2003's first hour, which his marks that evening put at 35:38
+  to 38:56: every break of the beta's airchecks is his call; the days posted with their breaks edited out have nothing
+  to cut). Each file plays as long as the clocks survey
   measured it where it did (`research/library/clocks_<show>.json.gz`, each file decoded whole; Matt's call of 17 Dec
   2026), not as long as the Archive lists it: 1999's Hendrie hours run 11 seconds past their listed length and his Rose
   Parade of 1998 30, three of Leykis's days 10 to 15 seconds a file, and Limbaugh's hours end 4 seconds short of theirs;
