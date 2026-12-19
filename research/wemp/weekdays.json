@@ -2989,19 +2989,63 @@
     "p": [
      {
       "i": "phil-hendrie-show-2000-02-18-hour-1",
-      "e": "Phil Hendrie Show - 2000-12-22 - Hour 1.mp3|2336|Friday 22 December 2000, part 1 of 3"
+      "e": "Phil Hendrie Show - 2000-12-22 - Hour 1.mp3|2336|Friday 22 December 2000, part 1 of 3|0|696",
+      "due": 360
      },
      {
       "i": "phil-hendrie-show-2000-02-18-hour-1",
-      "e": "Phil Hendrie Show - 2000-12-22 - Hour 2.mp3|2336|Friday 22 December 2000, part 2 of 3"
+      "e": "Phil Hendrie Show - 2000-12-22 - Hour 1.mp3|2336|Friday 22 December 2000, part 1 of 3|696|1199",
+      "due": 1337
      },
      {
       "i": "phil-hendrie-show-2000-02-18-hour-1",
-      "e": "Phil Hendrie Show - 2000-12-22 - Hour 3.mp3|2324|Friday 22 December 2000, part 3 of 3"
+      "e": "Phil Hendrie Show - 2000-12-22 - Hour 1.mp3|2336|Friday 22 December 2000, part 1 of 3|1199|2009",
+      "due": 2122
      },
      {
       "i": "phil-hendrie-show-2000-02-18-hour-1",
-      "e": "Phil Hendrie Show - 2000-12-22 - Hour 1.mp3|2336|Friday 22 December 2000, part 1 of 3 (again, from the top)|0|983"
+      "e": "Phil Hendrie Show - 2000-12-22 - Hour 1.mp3|2336|Friday 22 December 2000, part 1 of 3|2009|2336.1",
+      "due": 3213
+     },
+     {
+      "i": "phil-hendrie-show-2000-02-18-hour-1",
+      "e": "Phil Hendrie Show - 2000-12-22 - Hour 2.mp3|2336|Friday 22 December 2000, part 2 of 3|0|632",
+      "due": 3960
+     },
+     {
+      "i": "phil-hendrie-show-2000-02-18-hour-1",
+      "e": "Phil Hendrie Show - 2000-12-22 - Hour 2.mp3|2336|Friday 22 December 2000, part 2 of 3|632|1204",
+      "due": 4873
+     },
+     {
+      "i": "phil-hendrie-show-2000-02-18-hour-1",
+      "e": "Phil Hendrie Show - 2000-12-22 - Hour 2.mp3|2336|Friday 22 December 2000, part 2 of 3|1204|1824",
+      "due": 5726
+     },
+     {
+      "i": "phil-hendrie-show-2000-02-18-hour-1",
+      "e": "Phil Hendrie Show - 2000-12-22 - Hour 2.mp3|2336|Friday 22 December 2000, part 2 of 3|1824|2336.3",
+      "due": 6628
+     },
+     {
+      "i": "phil-hendrie-show-2000-02-18-hour-1",
+      "e": "Phil Hendrie Show - 2000-12-22 - Hour 3.mp3|2324|Friday 22 December 2000, part 3 of 3|0|641",
+      "due": 7560
+     },
+     {
+      "i": "phil-hendrie-show-2000-02-18-hour-1",
+      "e": "Phil Hendrie Show - 2000-12-22 - Hour 3.mp3|2324|Friday 22 December 2000, part 3 of 3|641|1195",
+      "due": 8486
+     },
+     {
+      "i": "phil-hendrie-show-2000-02-18-hour-1",
+      "e": "Phil Hendrie Show - 2000-12-22 - Hour 3.mp3|2324|Friday 22 December 2000, part 3 of 3|1195|1715",
+      "due": 9325
+     },
+     {
+      "i": "phil-hendrie-show-2000-02-18-hour-1",
+      "e": "Phil Hendrie Show - 2000-12-22 - Hour 3.mp3|2324|Friday 22 December 2000, part 3 of 3|1715|2324.3",
+      "due": 10131
      }
     ]
    }
@@ -4421,19 +4465,63 @@
     "p": [
      {
       "i": "phil-hendrie-show-2002-08-20",
-      "e": "Phil Hendrie Show - 2002-01-04 - Hour 1.mp3|2328|Friday 4 January 2002, part 1 of 3"
+      "e": "Phil Hendrie Show - 2002-01-04 - Hour 1.mp3|2328|Friday 4 January 2002, part 1 of 3|0|803",
+      "due": 360
      },
      {
       "i": "phil-hendrie-show-2002-08-20",
-      "e": "Phil Hendrie Show - 2002-01-04 - Hour 2.mp3|2355|Friday 4 January 2002, part 2 of 3"
+      "e": "Phil Hendrie Show - 2002-01-04 - Hour 1.mp3|2328|Friday 4 January 2002, part 1 of 3|803|1185",
+      "due": 1447
      },
      {
       "i": "phil-hendrie-show-2002-08-20",
-      "e": "Phil Hendrie Show - 2002-01-04 - Hour 3.mp3|2357|Friday 4 January 2002, part 3 of 3"
+      "e": "Phil Hendrie Show - 2002-01-04 - Hour 1.mp3|2328|Friday 4 January 2002, part 1 of 3|1185|1943",
+      "due": 2113
      },
      {
       "i": "phil-hendrie-show-2002-08-20",
-      "e": "Phil Hendrie Show - 2002-01-04 - Hour 1.mp3|2328|Friday 4 January 2002, part 1 of 3 (again, from the top)|0|940"
+      "e": "Phil Hendrie Show - 2002-01-04 - Hour 1.mp3|2328|Friday 4 January 2002, part 1 of 3|1943|2327.9",
+      "due": 3155
+     },
+     {
+      "i": "phil-hendrie-show-2002-08-20",
+      "e": "Phil Hendrie Show - 2002-01-04 - Hour 2.mp3|2355|Friday 4 January 2002, part 2 of 3|0|632",
+      "due": 3960
+     },
+     {
+      "i": "phil-hendrie-show-2002-08-20",
+      "e": "Phil Hendrie Show - 2002-01-04 - Hour 2.mp3|2355|Friday 4 January 2002, part 2 of 3|632|1210",
+      "due": 4867
+     },
+     {
+      "i": "phil-hendrie-show-2002-08-20",
+      "e": "Phil Hendrie Show - 2002-01-04 - Hour 2.mp3|2355|Friday 4 January 2002, part 2 of 3|1210|1588",
+      "due": 5720
+     },
+     {
+      "i": "phil-hendrie-show-2002-08-20",
+      "e": "Phil Hendrie Show - 2002-01-04 - Hour 2.mp3|2355|Friday 4 January 2002, part 2 of 3|1588|2355",
+      "due": 6373
+     },
+     {
+      "i": "phil-hendrie-show-2002-08-20",
+      "e": "Phil Hendrie Show - 2002-01-04 - Hour 3.mp3|2357|Friday 4 January 2002, part 3 of 3|0|596",
+      "due": 7560
+     },
+     {
+      "i": "phil-hendrie-show-2002-08-20",
+      "e": "Phil Hendrie Show - 2002-01-04 - Hour 3.mp3|2357|Friday 4 January 2002, part 3 of 3|596|1214",
+      "due": 8430
+     },
+     {
+      "i": "phil-hendrie-show-2002-08-20",
+      "e": "Phil Hendrie Show - 2002-01-04 - Hour 3.mp3|2357|Friday 4 January 2002, part 3 of 3|1214|1774",
+      "due": 9323
+     },
+     {
+      "i": "phil-hendrie-show-2002-08-20",
+      "e": "Phil Hendrie Show - 2002-01-04 - Hour 3.mp3|2357|Friday 4 January 2002, part 3 of 3|1774|2356.9",
+      "due": 10157
      }
     ]
    }
