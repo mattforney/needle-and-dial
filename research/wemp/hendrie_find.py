@@ -28,8 +28,8 @@ first and 6 third, all three on 4 hours, one of them the 29th's, none the 28th's
 those at his breaks, and their joins don't dip between music on both sides as cleanly. His shows of 2006 and before can't
 be found this way at all: 1999's joins, where one song jumps to the next, don't dip or change level (his calls on 23
 and 29 Dec 1999). The clocks survey's measure of what's playing (chg, added at his go-ahead of 18 Dec 2026) doesn't
-find them either: the biggest change with music near, in each of the windows his 1999 breaks fall in, is within 5 to
-20 seconds of 13 of his 18 joins but at the join on only 2, too far to break on.
+find them either: the biggest change with music near, in each of the windows his 1999 breaks fall in, is 4 to 17
+seconds from 14 of his 18 joins, at the join (within 3 seconds) on only 2, and farther on 2: too far to break on.
 """
 import argparse, gzip, json, os, statistics as st
 
