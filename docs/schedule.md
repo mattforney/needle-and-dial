@@ -385,7 +385,8 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   marks and note that night on three hours' third breaks, the 29th's hour two's at 39:03-39:04, its segment running long), and his of 22 Dec 2000 and 4 Jan 2002 on Friday 25
   December and Friday 1 January (Matt's notes of 19 Dec 2026 on the music the listening page showed in their hours: nine
   breaks, where the music fades out and fades into a new song; the other nine found the same way, as he asked for 22 Dec
-  2000's hour one, three an hour about 10, 20 and 30 minutes in): an hour a file with
+  2000's hour one, three an hour about 10, 20 and 30 minutes in, and all marked right on the page's clips that afternoon):
+  an hour a file with
   its breaks cut out of the recording, in 1999 each a join where his bumper music going out jumps to the music coming
   back, in 2000 and 2002 where the music fades into a moment's silence and a new song starts, in 2009 where the music
   fades and a new song starts, the bottom of the hour's after his sweeper; from :06 each
