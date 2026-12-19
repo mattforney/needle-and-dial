@@ -74,6 +74,25 @@ for f, want in [('1992-12-12 - Coast to Coast AM with Art Bell - Area 51 - John 
                 ('1998-12-14 art bell-peter gersten attorney for ufologists.mp3', 'Peter Gersten Attorney For Ufologists')]:
     check(W.topic(f) == want, f'{f!r} -> {W.topic(f)!r}, not {want!r}')
 
+# Art Bell's own breaks: a measured night cut where its seven breaks were, each hour's first part due at :06, its second
+# at :34; the parts fill the block's eight halves exactly, so nothing plays again.
+mon_f = best['1998-12-14']['files'][0]
+brk = [1200, 2500, 3750, 5000, 6250, 7500, 8750]
+cat3, rows3 = W.draft(dt.date(2026, 12, 14), 1, best, {('item-1998-12-14', mon_f): (brk, 9990.4)})
+s3 = next(s for s in cat3['weeks']['2026-12-14'] if s['dt'] == '1998-12-14')
+got = [(x['due'], x['e'].split('|')[3:]) for x in s3['p']]
+want = [(h * 3600 + d, [str(a), str(b)]) for (h, d), (a, b) in zip([(h, d) for h in range(4) for d in (360, 2040)],
+                                                                    zip([0] + brk, brk + [9990], strict=True), strict=True)]
+check(got == want, f'own breaks: {got}')
+check(all(x['e'].split('|')[1] == '9990' and 'again' not in x['e'] for x in s3['p']), 'own breaks: the length, or a part played again')
+check(next(r for r in rows3 if r.get('date') == '1998-12-14')['own'] == 7 and '| his own, 7 |' in W.markdown(rows3, dt.date(2026, 12, 14), 1),
+      'own breaks: the summary')
+check(all(not x.get('due') for s in cat3['weeks']['2026-12-14'] if s['dt'] != '1998-12-14' for x in s['p']), 'a night not measured lost its clock')
+# A shorter night's parts come round again from the top, on the same breaks.
+p4 = W.own_pieces('it', 'f.mp3', 'T', [1000, 2200], 3300, 2)
+check([(x['due'], x['e'].split('|')[2:]) for x in p4] == [(360, ['T', '0', '1000']), (2040, ['T', '1000', '2200']), (3960, ['T', '2200', '3300']),
+                                                          (5640, ['T (again, from the top)', '0', '1000'])], f'own breaks again: {p4}')
+
 if fails:
     print('\n'.join('FAIL ' + f for f in fails))
     sys.exit(1)

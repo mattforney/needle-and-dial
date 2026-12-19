@@ -19,6 +19,16 @@
 // A show's recordings play in order, each stretch between its breaks a piece of its own: the first piece of a night's
 // show has pi 0, the rest count on, and its breaks have pi -1, so the show is one program on the card and in the
 // schedule's lists. Each piece loads its file again, its load gap (lead) before it.
+// A show on its own points (Matt's call of 11 Dec 2026: real clocks can't be had for shows no longer on the air, so
+// measure the recordings and make our own; the engine change approved 12 Dec): where a slot's recordings carry due,
+// the seconds after the slot's start at which each one's sound is due, the show takes its breaks where its own were,
+// not on a clock. The drafter cuts a show's recordings at its own breaks (a station's recording, its spots and local
+// news; a podcast, at the stings where its breaks were) and sets each piece due where the show came back, so it keeps
+// its own time. Each recording plays whole, and the break before it runs until it's due, the legal ID at each top of
+// the hour in it and the liner at its end. A recording that would run into a top of the hour stops at the pause nearest
+// before it (within TALK_HARD), the legal ID airs at :00 and the liner, and the recording goes on; one late on its due
+// plays after the liner alone; the slot's end stops the show at the pause nearest before it, and a recording due at the
+// slot's end or after it (a short week clips the slot) doesn't air: the rest of the slot is fill.
 // A break is the week's fill (spots, PSAs and short features), as close to its length as they come, and the station's
 // liner as it ends, where the show comes back right after it: its sweeper, or a promo (promoPass). The interval signal
 // takes any seconds left. The week's draft picks each night's episode to fit its slot (tools/ndlib.py): one that runs
@@ -112,11 +122,50 @@ function buildTalk(S, week, P) {
     });
     rest(E);
   };
+  // A show on its own points, from t to E: each recording due at its point, the breaks between them.
+  const ownSlot = (sl, E) => {
+    const recs = sl.items, T0 = t, endOf = (x) => (x.out != null ? x.out : (x.skip || 0) + x.d - (x.lead || 0));
+    let pi = 0;
+    // A piece: recording x from position a to b, its load gap first.
+    const piece = (x, a, b) => { const lead = x.lead || 0, p = pi++; push(Object.assign({}, x, { skip: a, out: b, lead, pi: p, s0: x.skip || 0, e0: endOf(x) }, p ? {} : { at0: T0 }), lead + Math.ceil(b - a)); };
+    // The air from t to U: fill, the legal ID at each top of the hour from now to U, and the liner where the show
+    // comes back (liner); a break inside the show is the show's (pi -1).
+    const gapTo = (U, liner) => {
+      const o = pi ? { pi: -1 } : {};
+      for (let h = Math.ceil(t / HOUR) * HOUR; h <= U || h === t; h += HOUR) { if (t < h) fillTo(h, o, false); if (t === h) brk('id', PB, o); }
+      if (t < U) fillTo(U, o, liner); else if (liner && t + PB <= E) brk('imaging', PB, o);
+    };
+    // Where recording x, playing from position a now, stops before air time X: its pause nearest before X, within
+    // TALK_HARD of it and TALK_EDGE clear of where it picked up and of its end; else a second before X.
+    const stopBefore = (x, a, X) => {
+      const lead = x.lead || 0, b = endOf(x), w = (p) => t + lead + Math.ceil(p - a);
+      const pz = (x.pz || []).filter((y) => y > a + TALK_EDGE && y < b - TALK_EDGE && w(y) <= X - 1 && w(y) >= X - TALK_HARD);
+      return pz.length ? Math.max(...pz) : a + Math.max(0, X - 1 - t - lead);
+    };
+    for (const x of recs) {
+      if (t >= E) break;
+      const lead = x.lead || 0, U = Math.max(t, T0 + (x.due || 0) - lead);
+      if (U >= E) break; // due at the slot's end or after it (a short week cuts the slot): the rest of the slot is fill
+      gapTo(U, true); // the break before it, to its due
+      let a = x.skip || 0;
+      const b = endOf(x);
+      while (b - a >= 1 && t < E) {
+        const h = (Math.floor(t / HOUR) + 1) * HOUR, X = Math.min(h, E); // the next top of the hour, or the slot's end
+        if (t + lead + Math.ceil(b - a) <= X - 1) { piece(x, a, b); break; }
+        const p = stopBefore(x, a, X);
+        if (p - a >= 1) { piece(x, a, p); a = p; }
+        if (X === E) break; // the slot's end: the rest doesn't air
+        gapTo(h, true); // the legal ID at :00, the liner, and the recording goes on
+      }
+    }
+    rest(E);
+  };
   for (const sl of slots) {
     const a = Math.max(sl.a, t), e = Math.min(sl.e, L);
     if (a >= e) continue;
     if (a > t) rest(a);
-    talkSlot(sl, e, talkClock(shows[sl.sh]));
+    if (sl.items.some((x) => x.due != null)) ownSlot(sl, e);
+    else talkSlot(sl, e, talkClock(shows[sl.sh]));
   }
   if (t < L) rest(L);
   return segs;

@@ -12,6 +12,10 @@
 //   - a clock with no break near :30 (The Other Side of Midnight's) has none there;
 //   - a show that runs long stops before its slot's end; one that runs short leaves fill to it, the ID at each hour;
 //   - the same catalog gives the same week.
+//   - a show on its own points (pieces due at seconds after its slot's start, where its own breaks were): each piece's
+//     sound starts at its due where the show got there in time, else after the liner alone; nothing of a station's
+//     recording is lost between its cuts; a piece that would run into a top of the hour stops at its pause nearest
+//     before :00 and goes on after the legal ID and the liner; the slot's end stops the show at a pause before it.
 //   node tools/test_talk.js
 'use strict';
 const api = require('../src/engine.js');
@@ -54,11 +58,33 @@ const slots = [
   { a: at(5, 22), e: at(6, 2), sh: 'half', dt: '2016-12-17', p: episode('half-sat', 3 * HOUR) },
   { a: at(6, 20), e: at(6, 22), sh: 'notop', dt: '2001-12-19', p: episode('notop-sun', 1.6 * HOUR) },
 ];
+// A recording of secs seconds for a show on its own points, its pauses about every minute: its file name.
+function recording(id, f, secs) {
+  const pz = [];
+  for (let x = 30 + rnd() * 20; x < secs - 20; x += 45 + rnd() * 30) pz.push(Math.round(x * 10) / 10);
+  (LV[id] = LV[id] || {})[f] = [-1.5, 0, secs, -1.5, pz];
+  return f;
+}
+// A station's recording kept on its own time (Imus as KCAA carried it): its stretches between the station's breaks,
+// each due where it was in the recording; the tops of the hour fall in the cuts (0 to 372, 3420 to 3980, 7150 on).
+const kcaa = recording('own-kcaa', 'kcaa.mp3', 7500);
+const KEPT = [[372, 1050], [1300, 1800], [1990, 2900], [3150, 3420], [3980, 4650], [4900, 5600], [5800, 6500], [6700, 7150]];
+// A podcast's hours (breaks taken out), each stretch due where the drafter put it: the second runs into the top of the
+// hour, the third is due before the second can end, and the last runs past the slot's end.
+const pod = [1, 2, 3].map((n) => recording('own-pod', `pod-${n}.mp3`, 2200));
+const POD = [[pod[0], 0, 700, 360], [pod[0], 700, 2200, 1300], [pod[1], 0, 900, 3200], [pod[1], 900, 1500, 3900], [pod[2], 0, 2200, 5400]];
+// A night's show cut short by its week's end (a short week clips its slot): its second hour is due after it
+const cut = recording('own-cut', 'cut.mp3', 3000);
+slots.push(
+  { a: at(0, 6), e: at(0, 8), sh: 'own', dt: '2010-12-13', p: KEPT.map(([r0, r1]) => ({ i: 'own-kcaa', e: `${kcaa}|7500|A station's morning|${r0}|${r1}`, due: r0 })) },
+  { a: at(1, 15), e: at(1, 17), sh: 'own', dt: '2009-12-15', p: POD.map(([f, r0, r1, due]) => ({ i: 'own-pod', e: `${f}|2200|An hour of a podcast|${r0}|${r1}`, due })) },
+  { a: L - HOUR, e: L, sh: 'own', dt: '2015-12-08', p: [[0, 1500, 360], [1500, 3000, 3960]].map(([r0, r1, due]) => ({ i: 'own-cut', e: `${cut}|3000|A night cut short|${r0}|${r1}`, due })) },
+);
 const spots = [];
 for (let i = 0; i < 80; i++) spots.push(`spot-${i}.mp3|${[30, 60, 60, 30, 15, 120][i % 6]}|Spot ${i}|199${i % 10}`);
 const C = Object.assign({ ads: { e: [] } }, SKELETON, {
   clear: {
-    sh: { bell: { n: 'Coast to Coast AM', a: 'Art Bell', c: C2C }, half: { n: 'The Other Side of Midnight', a: 'Frank Morano', c: NO_HALF }, notop: { n: 'A show', a: 'A host', c: NO_TOP } },
+    sh: { bell: { n: 'Coast to Coast AM', a: 'Art Bell', c: C2C }, half: { n: 'The Other Side of Midnight', a: 'Frank Morano', c: NO_HALF }, notop: { n: 'A show', a: 'A host', c: NO_TOP }, own: { n: 'A show on its own points', a: 'A host', c: C2C } },
     sl: slots,
     fl: [{ i: 'spots', k: 'ad', e: spots }],
   },
@@ -112,16 +138,16 @@ for (const sl of P.talk_clear) {
   // between the first piece and the last, nothing but the show's own breaks
   const first = inSlot.indexOf(pieces[0]), last = inSlot.indexOf(pieces[pieces.length - 1]);
   for (const g of inSlot.slice(first, last + 1)) if (g.k !== 'prog' && g.pi !== -1) bad(`${label}: a ${g.k} at ${fmt(g.s)} inside the show isn't marked the show's (pi -1)`);
-  // no piece in a top of the hour's break, nor past the slot's end
-  const top = clock.find((b) => b[2] === 'top');
+  // no piece in a top of the hour's break (on a clock), nor past the slot's end
+  const top = clock.find((b) => b[2] === 'top'), own = sl.items.some((x) => x.due != null);
   for (const g of pieces) {
     const h = Math.floor(g.s / HOUR) * HOUR;
-    if (g.s < h + top[1] && g.s >= h) bad(`${label}: the show plays at ${fmt(g.s)}, inside the top of the hour's break`);
+    if (!own && g.s < h + top[1] && g.s >= h) bad(`${label}: the show plays at ${fmt(g.s)}, inside the top of the hour's break`);
     if (g.s + g.d > sl.e) bad(`${label}: the show runs past its slot's end, to ${fmt(g.s + g.d)}`);
     if (Math.floor((g.s + g.d - 1) / HOUR) > Math.floor(g.s / HOUR)) bad(`${label}: a piece at ${fmt(g.s)} runs through the top of the hour`);
   }
   // each stop for a break: in its window, at a pause, a recording's end or the mark; each return where the clock says
-  for (let i = 0; i + 1 < pieces.length; i++) {
+  for (let i = 0; i + 1 < pieces.length && !own; i++) {
     const g = pieces[i], stop = g.s + g.d, next = pieces[i + 1], h = Math.floor(stop / HOUR) * HOUR, into = stop - h;
     if (g.f !== next.f || next.skip < g.out - 1e-6) continue; // a recording's end, played straight into the next (or into a stretch of it again)
     const marks = clock.map(([a0, len, kind]) => ({ M: h + a0, len, kind })).concat(clock.map(([a0, len, kind]) => ({ M: h + HOUR + a0, len, kind })));
@@ -140,6 +166,59 @@ for (const sl of P.talk_clear) {
     if (m.kind === 'hard' && m.M + m.len < h + HOUR && back !== m.M + m.len && back < sl.e) bad(`${label}: back at ${fmt(back)} from the hard break at ${fmt(m.M)}, not at ${fmt(m.M + m.len)}`);
     if (m.kind === 'float' && back !== stop + m.len) bad(`${label}: back at ${fmt(back)} from a floating break of ${m.len} s that began at ${fmt(stop)}`);
   }
+}
+// The shows on their own points.
+{
+  const lead = GAP;
+  for (const sl of P.talk_clear.filter((x) => x.items.some((y) => y.due != null))) {
+    const label = `${fmt(sl.a)} on its own points (${sl.items[0].id})`, mine = segs.filter((g) => g.s >= sl.a && g.s < sl.e), pieces = mine.filter((g) => g.k === 'prog');
+    // each planned stretch: where its first piece starts, and all of it played, in pieces that pick up where the last stopped
+    let j = 0;
+    const itemOf = [];
+    sl.items.forEach((x, k) => {
+      if (sl.a + x.due >= sl.e) return; // due past the slot's end: it doesn't air
+      const first = pieces[j], due = sl.a + x.due - lead;
+      if (!first || first.f !== x.f || Math.abs(first.skip - x.skip) > 1e-6) return bad(`${label}: stretch ${k} (${x.skip} to ${x.out} of ${x.f}) doesn't start where it should: ${first ? `${first.f} at ${first.skip}` : 'nothing'}`);
+      const before = mine[mine.indexOf(first) - 1], prevEnd = j ? pieces[j - 1].s + pieces[j - 1].d : sl.a;
+      if (prevEnd + PB <= due && first.s !== due) bad(`${label}: stretch ${k} starts at ${fmt(first.s)}, not when it's due (${fmt(due)})`);
+      if (prevEnd + PB > due && !(before && before.k === 'imaging' && first.s === prevEnd + (mine.indexOf(first) - mine.indexOf(pieces[j - 1]) > 2 ? first.s - prevEnd : PB))) {
+        if (!(before && (before.k === 'imaging' || before.k === 'id'))) bad(`${label}: stretch ${k}, late on its due, comes in without the liner`);
+      }
+      let pos = x.skip, end = first.s;
+      while (pieces[j] && pieces[j].f === x.f && Math.abs(pieces[j].skip - pos) < 1e-6 && pos < x.out - 0.5) { pos = pieces[j].out; end = pieces[j].s + pieces[j].d; itemOf[j++] = k; }
+      if (pos < x.out - 1 && end < sl.e - TALK_HARD - lead - 1) bad(`${label}: stretch ${k} stops at ${pos.toFixed(1)} of ${x.out}, ${fmt(end)}, before the slot's end`);
+    });
+    if (j !== pieces.length) bad(`${label}: ${pieces.length - j} pieces play that no stretch planned`);
+    // a stretch split for a top of the hour: at a pause within TALK_HARD before :00; the ID at :00 and the liner, and the same stretch goes on
+    pieces.forEach((g, i) => {
+      const next = pieces[i + 1], stop = g.s + g.d, h = Math.ceil(stop / HOUR) * HOUR;
+      if (!next || itemOf[i] !== itemOf[i + 1]) return;
+      if (stop > h - 1 || stop < h - TALK_HARD - 1) bad(`${label}: a stretch stops at ${fmt(stop)} for the top of the hour, not within ${TALK_HARD} s before it`);
+      const pz = pausesOf(g), atPause = pz.some((y) => Math.abs(y - g.out) < 1e-6);
+      const can = pz.filter((y) => y > g.skip + TALK_EDGE && y < g.e0 - TALK_EDGE && g.s + lead + Math.ceil(y - g.skip) <= h - 1 && g.s + lead + Math.ceil(y - g.skip) >= h - TALK_HARD);
+      if (can.length && !atPause) bad(`${label}: a stretch stops at ${g.out.toFixed(1)} of ${g.f} for the top of the hour, not at a pause`);
+      const ins = mine.slice(mine.indexOf(g) + 1, mine.indexOf(next));
+      if (!ins.some((x) => x.k === 'id' && x.s === h) || ins[ins.length - 1].k !== 'imaging') bad(`${label}: around the top of the hour at ${fmt(h)}, ${ins.map((x) => x.k).join(', ')}`);
+    });
+    // nothing past the slot's end
+    const last = pieces[pieces.length - 1];
+    if (last.s + last.d > sl.e - 1) bad(`${label}: the show runs to ${fmt(last.s + last.d)}, past a second before its slot's end`);
+  }
+  // the station's recording: every second of its stretches plays, each where it was (its cuts the breaks)
+  const st = P.talk_clear.find((x) => x.items[0].id === 'own-kcaa'), got = segs.filter((g) => g.k === 'prog' && g.id === 'own-kcaa');
+  const played = got.reduce((a, g) => a + (g.out - g.skip), 0), planned = KEPT.reduce((a, [r0, r1]) => a + (r1 - r0), 0);
+  if (Math.abs(played - planned) > 1) bad(`the station's recording plays ${played.toFixed(1)} s of its ${planned} s between its cuts`);
+  for (const [r0] of KEPT) { const g = got.find((x) => Math.abs(x.skip - r0) < 1e-6); if (!g || g.s + lead !== st.a + r0) bad(`the station's recording from ${r0} s plays at ${g ? fmt(g.s + lead) : 'no time'}, not ${fmt(st.a + r0)}`); }
+  // the podcast: its second stretch runs into 16:00 and goes on after it; its third, due before the second ends, comes in late; its last stops before 17:00
+  const pd = segs.filter((g) => g.k === 'prog' && g.id === 'own-pod');
+  if (!pd.some((g, i) => pd[i + 1] && g.f === pod[1] && pd[i + 1].f === pod[1] && pd[i + 1].skip === g.out && pd[i + 1].skip < 900)) bad("the podcast's stretch that runs into the top of the hour isn't split there");
+  const third = pd.find((g) => g.f === pod[1] && g.skip === 900), sl2 = P.talk_clear.find((x) => x.items[0].id === 'own-pod');
+  if (!third || third.s <= sl2.a + 3900 - lead) bad(`the podcast's late stretch plays at ${third ? fmt(third.s) : 'no time'}, not after the stretch before it`);
+  if (!pd.some((g) => g.f === pod[2] && g.out < 2200 - 1)) bad("the podcast's last stretch isn't cut short by its slot's end");
+  // the night cut short: its first hour plays, its second (due past the slot's end) doesn't, and nothing of it runs past the slot
+  const ct = segs.filter((g) => g.id === 'own-cut'), sl3 = P.talk_clear.find((x) => x.items[0].id === 'own-cut');
+  if (ct.length !== 1 || ct[0].out !== 1500) bad(`the night cut short plays ${ct.map((g) => `${g.skip}-${g.out}`).join(', ') || 'nothing'}, not its first hour alone`);
+  if (segs.some((g) => g.s < sl3.e && g.s + g.d > sl3.e)) bad('a segment runs across the end of the night cut short');
 }
 // The Other Side of Midnight's clock: no break near :30.
 {
@@ -205,5 +284,5 @@ if (JSON.stringify(buildStation(S, week, withBreak(applyGap(applyLevels(parseCat
   if (liners < returns) bad(`${returns} returns from a break, ${liners} with the liner before them`);
 }
 const n = segs.filter((g) => g.k === 'prog').length;
-console.log(fail ? `${fail} failures` : `talk: ${P.talk_clear.length} nights on their clocks, ${n} pieces, ${segs.filter((g) => g.k === 'id').length} legal IDs: all held`);
+console.log(fail ? `${fail} failures` : `talk: ${P.talk_clear.length} nights on their clocks or own points, ${n} pieces, ${segs.filter((g) => g.k === 'id').length} legal IDs: all held`);
 process.exit(fail ? 1 : 0);

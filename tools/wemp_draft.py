@@ -32,7 +32,9 @@ import argparse, datetime as dt, gzip, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+sys.path.insert(0, os.path.join(ROOT, 'research', 'wemp'))
 import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts them)
+import c2c_find  # noqa: E402  (Art Bell's breaks, measured)
 
 # Coast to Coast AM's clock (Premiere Networks, effective 12 Oct 2011; Matt's upload of 9 Dec 2026), [at, len, kind]
 # in seconds after the hour, as src/engine/06-talk.js reads a clock.
@@ -112,7 +114,37 @@ def block_start(night):
     return dt.datetime.combine(morning, dt.time(BLOCK[0]), tzinfo=tz), k
 
 
-def draft(monday, weeks, best):
+# Art Bell's own breaks (Matt's check of 18 Dec 2026: every break on 25 Dec 2002 and a break of each other measured night
+# right): a measured night's recording cut where its breaks were, the bottom of the hour's and the top's in turn, each
+# hour's first part due at :06 after the top and its second at :34, where the clock's bottom break ends; the breaks
+# between fill what the parts leave. The clock's two floats go: his recordings break twice an hour.
+HALVES = (360, 2040)
+
+
+def own_breaks(clocks_dir):
+    """{(item, file): (breaks, seconds)}: the nights research/wemp/c2c_find.py measures, from clocks_c2c.json.gz in
+    clocks_dir (the clocks survey's); {} without it."""
+    path = os.path.join(clocks_dir, 'clocks_c2c.json.gz')
+    if not os.path.exists(path):
+        return {}
+    with gzip.open(path, 'rt', encoding='utf-8') as f:
+        return c2c_find.measured_nights([x for x in json.load(f)['files'] if 'error' not in x])
+
+
+def own_pieces(item, f, title, breaks, secs, hours):
+    """A block of hours on the night's own breaks: its parts, each due at :06 or :34 of its hour, again from the top as
+    the block needs."""
+    cuts = [0] + [int(t) for t in breaks] + [int(secs)]
+    parts = list(zip(cuts, cuts[1:], strict=False))
+    p = []
+    for n in range(2 * hours):
+        a, b = parts[n % len(parts)]
+        again = ' (again, from the top)' if n >= len(parts) else ''
+        p.append({'i': item, 'e': f'{f}|{int(secs)}|{title}{again}|{a}|{b}', 'due': (n // 2) * 3600 + HALVES[n % 2]})
+    return p
+
+
+def draft(monday, weeks, best, measured=None):
     used, out, rows = set(), {}, []
     nights = [monday + dt.timedelta(days=7 * w + n) for w in range(weeks) for n in range(5)]
     reserved = {own(x) for x in nights}
@@ -130,14 +162,17 @@ def draft(monday, weeks, best):
             f, secs, t = b['files'][0], b['secs'], topic(b['files'][0])
             p = [{'i': b['id'], 'e': f'{f}|{secs}|{t}'}]
             again = 0
-            if secs < HOLDS:  # from the top again, as much as the block needs
+            ob = (measured or {}).get((b['id'], f))
+            if ob:  # on his own breaks
+                p = own_pieces(b['id'], f, t, ob[0], ob[1], BLOCK[1] - BLOCK[0])
+            elif secs < HOLDS:  # from the top again, as much as the block needs
                 again = min(secs, HOLDS - secs + SPARE)
                 p.append({'i': b['id'], 'e': f'{f}|{secs}|{t} (again, from the top)|0|{again}'})
             a = int((start - ndlib.week_start(k)).total_seconds())
             sl = {'a': a, 'e': a + (BLOCK[1] - BLOCK[0]) * 3600, 'sh': 'c2c', 'dt': key, 'p': p}
             out.setdefault(ndlib.week_date(k), []).append(sl)
             rows.append({'night': night.isoformat(), 'block': start.isoformat(), 'show': b['show'], 'date': key, 'how': how, 'topic': t,
-                         'hours': round(secs / 3600, 2), 'again_min': round(again / 60), 'item': b['id']})
+                         'hours': round(secs / 3600, 2), 'again_min': round(again / 60), 'item': b['id'], 'own': len(ob[0]) if ob else 0})
     return {'sh': {'c2c': {'n': 'Coast to Coast AM', 'a': 'Art Bell', 'c': C2C_CLOCK}}, 'weeks': out}, rows
 
 
@@ -146,16 +181,19 @@ def markdown(rows, monday, weeks):
              "Made by `tools/wemp_draft.py` from the fourth survey's every night of Art Bell on the Archive. Each weeknight's block, the "
              "morning after the night's date, plays the show of the same date in the year sharing the calendar where there is one, "
              f"else the nearest match. Under Coast to Coast AM's clock the block holds {round(HOLDS / 60) // 60} h {round(HOLDS / 60) % 60} min of the show; "
-             "a night that runs short plays again from the top to fill it, as the clock's own repeated hour did.", '',
-             '| Night | Show | Aired | How it matches | Guests or subject | Hours | Again from the top |', '|---|---|---|---|---|---|---|']
+             "a night that runs short plays again from the top to fill it, as the clock's own repeated hour did. A night whose breaks "
+             "the clocks survey measures (`research/wemp/c2c_find.py`; Matt's check of 18 Dec 2026) plays on Art Bell's own breaks "
+             "instead: cut where they were, the bottom of the hour's and the top's in turn, each hour's first part from :06 and "
+             "its second from :34.", '',
+             '| Night | Show | Aired | How it matches | Guests or subject | Hours | Again from the top | Breaks |', '|---|---|---|---|---|---|---|---|']
     for r in rows:
         night = dt.date.fromisoformat(r['night'])
         if not r['show']:
-            lines.append(f"| {night:%a %d %b %Y} | none found | | | | | |")
+            lines.append(f"| {night:%a %d %b %Y} | none found | | | | | | |")
             continue
         aired = dt.date.fromisoformat(r['date'])
         lines.append(f"| {night:%a %d %b %Y} | {r['show']} | {aired:%a %d %b %Y} | {r['how']} | {r['topic'].replace('|', '/')} | {r['hours']} | "
-                     f"{str(r['again_min']) + ' min' if r['again_min'] else '—'} |")
+                     f"{str(r['again_min']) + ' min' if r['again_min'] else '—'} | {'his own, ' + str(r['own']) if r.get('own') else 'the clock'} |")
     return '\n'.join(lines) + '\n'
 
 
@@ -165,12 +203,13 @@ def main():
     ap.add_argument('--weeks', type=int, default=1)
     ap.add_argument('--data', default=os.path.join(ROOT, 'research', 'library', 'artbell.json.gz'))
     ap.add_argument('--out', default=os.path.join(ROOT, 'research', 'wemp'))
+    ap.add_argument('--clocks', default=os.path.join(ROOT, 'research', 'library'), help="clocks_c2c.json.gz, the clocks survey's, is here")
     a = ap.parse_args()
     monday = dt.date.fromisoformat(a.monday)
     if monday.weekday():
         sys.exit(f'{a.monday} is not a Monday')
     best = json.load(gzip.open(a.data, 'rt', encoding='utf-8'))['best']
-    cat, rows = draft(monday, a.weeks, best)
+    cat, rows = draft(monday, a.weeks, best, own_breaks(a.clocks))
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weeknights.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)
