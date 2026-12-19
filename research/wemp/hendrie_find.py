@@ -17,7 +17,9 @@ A break is right within 2 seconds of his call.
   python3 research/wemp/hendrie_find.py --data DIR
 
 prints the test forward (from his first night, on the others), with each night left out in turn (from the others), and
-what the finder places on the 2009 hours he hasn't heard.
+what the finder places on the 2009 hours he hasn't heard. With --checks OUT --nights D,D it writes, for those nights,
+what the listening page asks Matt about: each break it places, to mark right or wrong, and where it places none, the
+three likeliest seconds (the deepest dips with music on one side or both), to mark a break or not.
 
 On 18 Dec 2026, from his calls on 21, 22 and 23 Dec 2009 (24 breaks named): forward from the 21st, 10 right, 1 wrong
 and 5 not placed of the 16 the 22nd and 23rd's calls name; each night left out in turn, 17 right, none wrong, 7 not
@@ -122,6 +124,17 @@ def place(x, m):
     return out
 
 
+def unsure(x, m, i, n=3):
+    """Where the finder places no break in window i: its n likeliest seconds."""
+    lo, hi = m['win'].get(i, BOTTOM)
+    fs = [f for t in range(int(lo), int(hi)) if (f := feats(x, t)) and f['depth'] >= 3 and f['pauses'] <= 1 and min(f['lefb'], f['lefa']) <= 35]
+    out = []
+    for f in sorted(fs, key=lambda f: -f['depth']):
+        if all(abs(f['t'] - g['t']) > 20 for g in out):
+            out.append(f)
+    return out[:n]
+
+
 def test(C, X, train_nights, test_nights):
     m = model({k: v for k, v in C.items() if X[k]['dt'] in train_nights}, X)
     got = {'right': 0, 'wrong': 0, 'none': 0}
@@ -136,6 +149,8 @@ def test(C, X, train_nights, test_nights):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data', default=os.path.join(ROOT, 'research', 'library'))
+    ap.add_argument('--checks')
+    ap.add_argument('--nights', default='')
     a = ap.parse_args()
     with gzip.open(os.path.join(a.data, 'clocks_hendrie.json.gz'), 'rt', encoding='utf-8') as f:
         X = {(x['i'], x['f']): x for x in json.load(f)['files'] if 'error' not in x and x['dt'] >= '2007'}
@@ -151,6 +166,23 @@ def main():
     print('each night left out in turn:', tot)
     m = model(C, X)
     ms = lambda s: f'{int(s) // 60}:{int(s) % 60:02d}'
+    if a.checks:
+        names = {0: 'first', 1: 'bottom of the hour', 2: 'third'}
+        out = []
+        for k in sorted((k for k in X if X[k]['dt'] in a.nights.split(',')), key=lambda k: k[1]):
+            items = []
+            for i, p in enumerate(place(X[k], m)):
+                if p:
+                    items.append({'t': p[0], 'kind': 'placed', 'why': f"the {names[i]} break, from {'the sweeper' if p[1] == 'sweeper' else 'a bumper at one of your breaks' if p[1] == 'bumper' else 'a dip between music on both sides'}"})
+                elif not unsure(X[k], m, i):
+                    lo, hi = m['win'].get(i, BOTTOM)
+                    items.append({'t': int(lo), 'end': int(hi), 'kind': 'none', 'why': f'the {names[i]} break: nothing likely found between {ms(lo)} and {ms(hi)}'})
+                else:
+                    items += [{'t': f['t'], 'kind': 'unsure', 'why': f"the {names[i]} break? a dip, music {'on both sides' if max(f['lefb'], f['lefa']) <= 35 else 'before it' if f['lefb'] <= 35 else 'after it'}"} for f in unsure(X[k], m, i)]
+            out.append({'i': k[0], 'f': k[1], 'dt': X[k]['dt'], 'secs': X[k]['secs'], 'items': sorted(items, key=lambda it: it['t'])})
+        with open(a.checks, 'w', encoding='utf-8') as f:
+            json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+            f.write('\n')
     for k in sorted(set(X) - set(C), key=lambda k: (X[k]['dt'], k[1])):
         p = place(X[k], m)
         print(X[k]['dt'], k[1][-10:-4], ' | '.join(f'{ms(b[0])} {b[1]}' if b else '-' for b in p))
