@@ -2,13 +2,13 @@
   "week": "2026-12-21",
   "snapshot": {
     "from": "2026-12-21",
-    "sha256": "6da6f584c6fc3496562d016395f09dcbf19c1ce0967d339803338193fb4e81fc"
+    "sha256": "8431f7d6bbba20f3e18a012bca5c74e32c1d14b74bfe7c4dccf60e748e551701"
   },
   "stations": {
     "6925": "0a419a53d3a2 752",
     "WHOX": "c29ae8ed8f9c 1540",
     "WGHO": "ca2242201b39 1454",
-    "WEMP": "bbeb7b7dd482 4144",
+    "WEMP": "907c23182363 4149",
     "KOTW": "07d3f65dbf36 556",
     "KRCT": "4a36867b5fff 1846",
     "KRIE": "558f5175fdbb 1525",
