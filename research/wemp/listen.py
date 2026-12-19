@@ -12,7 +12,7 @@ writes DIR/index.html. The page plays each recording from archive.org's download
 lives on the site (a branch preview's build writes it, tools/build.py --preview), not as an artifact, whose pages
 can't play another site's audio.
 """
-import argparse, collections, gzip, json, os, urllib.parse
+import argparse, collections, gzip, json, os, random, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # (show, its name, the days to list, a note): the recordings on the page. One leaves it once Matt has heard it and its
@@ -20,8 +20,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # nights and Limbaugh's have. Hendrie's six then on WEMP's clock went on at his call of 18 Dec 2026; his 28 and 29 Dec
 # 2009 moved to the clips to mark (research/wemp/hendrie_checks.json, own-clocks' research/wemp/hendrie_find.py --checks).
 # The clips: Art Bell's breaks on the night below, to check his measured clock (research/wemp/c2c_breaks.json) before
-# the other measured nights are placed by it, then Hendrie's.
+# the other measured nights are placed by it, and a sample of theirs; then Hendrie's.
 CHECK_C2C = ['2002-12-25']
+SAMPLE = 1  # and from each other measured night, this many of its breaks, at random (the same ones each build)
 C2C_HOW = {'pause': 'the longest pause in his bumper music', 'dip': 'the deepest dip in his bumper music',
            'start': 'where his bumper music starts'}
 # A stretch of a kind his calls named, labelled in its row: what it was where he heard it
@@ -112,6 +113,15 @@ def checks(data):
         out.append({'show': 'Coast to Coast AM with Art Bell', 'day': day, 'part': '', 'url': url(x['i'], x['f']), 'secs': x['secs'],
                     'note': f'His breaks, measured: every one of this night’s {len(bs)} where his bumper music lasts, about 21 minutes apart. '
                             'If they’re right, his other measured nights go on their own breaks the same way.', 'items': items})
+    for day, v in sorted(cb.items()):
+        if day in CHECK_C2C or not v['measured']:
+            continue
+        x = c2c[day]
+        picks = sorted(random.Random(day).sample(range(len(v['breaks'])), SAMPLE))
+        items = [{'t': v['breaks'][n][0], 'kind': 'placed', 'why': ('the bottom of hour ' + str(n // 2 + 1) if n % 2 == 0 else 'the top of hour ' + str(n // 2 + 2))
+                  + ': ' + C2C_HOW[v['breaks'][n][1].split(', ')[1]] + ', one of this night’s at random'} for n in picks]
+        out.append({'show': 'Coast to Coast AM with Art Bell', 'day': day, 'part': '', 'url': url(x['i'], x['f']), 'secs': x['secs'],
+                    'note': 'Another measured night: one of its breaks, at random.', 'items': items})
     with open(os.path.join(here, 'hendrie_checks.json'), encoding='utf-8') as f:
         for h in json.load(f):
             out.append({'show': 'The Phil Hendrie Show', 'day': h['dt'], 'part': h['f'].rsplit(' - ', 1)[-1].removesuffix('.mp3'),
