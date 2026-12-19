@@ -26,7 +26,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # same way, came on as clips, and his marks that afternoon called all nine right. Leykis's 26 Dec 2003 and 13 Dec 2004 left
 # at his notes of 19 Dec 2026 on the first's first hour: the breaks own-clocks' research/wemp/leykis_find.py finds from
 # them on the KLSX airchecks he hasn't heard are clips to mark (research/wemp/leykis_checks.json, its --checks), and the
-# days posted with their breaks edited out, 13 Dec 2004's among them, have none to hear.
+# days posted with their breaks edited out, 13 Dec 2004's among them, have none to hear. His marks that afternoon called
+# every start and end it found right, and two stretches it left unsure a break: the clips left are the break it then
+# finds around those two.
 # A night the measuring run measures from now on comes on with one of its breaks, at random (SAMPLE), to keep checking.
 CHECK_C2C = []
 CHECKED_C2C = {'1995-12-20', '1996-12-26', '1997-12-17', '1998-12-29', '1999-01-06', '1999-01-08', '2002-12-25'}
@@ -198,7 +200,7 @@ list.innerHTML = !R.length ? '<p class="mute">None right now: the clips above ta
 }).join('');
 const K = JSON.parse(document.getElementById('cdata').textContent);
 const box = document.getElementById('checks');
-const STORE = 'wemp-checks-4'; // a new key for each round of clips, so last round's marks don't count
+const STORE = 'wemp-checks-5'; // a new key for each round of clips, so last round's marks don't count
 let marks = {};
 try { marks = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { marks = {}; }
 const keep = () => { try { localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { /* kept for this visit only */ } };

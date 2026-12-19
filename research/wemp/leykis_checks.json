@@ -2,150 +2,25 @@
  {
   "show": "The Tom Leykis Show",
   "i": "tom-leykis-klsx-show-pt-3",
-  "f": "leykis20031226_hr2.bestof.mp3",
-  "dt": "2003-12-26",
-  "secs": 3179.3,
-  "note": "KLSX’s breaks the scan found from your notes on 26 Dec 2003’s first hour: 5 here, where its commercials and jingles recur. Is each start and end right? Where one’s wrong, tell me where it is.",
-  "items": [
-   {
-    "t": 771,
-    "kind": "placed",
-    "why": "the break’s start? 6 s after the sweeper at 12:38"
-   },
-   {
-    "t": 1074,
-    "kind": "placed",
-    "why": "Leykis back? 41 s after its last jingle, for the traffic report after it"
-   },
-   {
-    "t": 1357,
-    "kind": "placed",
-    "why": "the break’s start? at a pause just before its first commercial or jingle"
-   },
-   {
-    "t": 1686,
-    "kind": "placed",
-    "why": "Leykis back? 4 s after its last commercial"
-   },
-   {
-    "t": 2162,
-    "kind": "placed",
-    "why": "the break’s start? at a pause just before its first commercial or jingle"
-   },
-   {
-    "t": 2322,
-    "kind": "placed",
-    "why": "Leykis back? 41 s after its last jingle, for the traffic report after it"
-   },
-   {
-    "t": 2632,
-    "kind": "placed",
-    "why": "the break’s start? at a pause just before its first commercial or jingle"
-   },
-   {
-    "t": 2833,
-    "kind": "placed",
-    "why": "Leykis back? 4 s after its last commercial"
-   },
-   {
-    "t": 3150,
-    "kind": "placed",
-    "why": "the break’s start? 10 s before its first commercial or jingle"
-   }
-  ]
- },
- {
-  "show": "The Tom Leykis Show",
-  "i": "tom-leykis-klsx-show-pt-3",
-  "f": "leykis20031226_hr3.bestof.mp3",
-  "dt": "2003-12-26",
-  "secs": 2468.4,
-  "note": "KLSX’s breaks the scan found from your notes on 26 Dec 2003’s first hour: 2 here, where its commercials and jingles recur. Is each start and end right? Where one’s wrong, tell me where it is.",
-  "items": [
-   {
-    "t": 871,
-    "kind": "placed",
-    "why": "the break’s start? 6 s after the sweeper at 14:17"
-   },
-   {
-    "t": 1174,
-    "kind": "placed",
-    "why": "Leykis back? 41 s after its last jingle, for the traffic report after it"
-   },
-   {
-    "t": 2438,
-    "kind": "placed",
-    "why": "the break’s start? 10 s before its first commercial or jingle"
-   }
-  ]
- },
- {
-  "show": "The Tom Leykis Show",
-  "i": "tom-leykis-klsx-show-pt-3",
   "f": "leykis20031229_hr1.commitment.mp3",
   "dt": "2003-12-29",
   "secs": 3179.2,
-  "note": "KLSX’s breaks the scan found from your notes on 26 Dec 2003’s first hour: 4 here, where its commercials and jingles recur. Is each start and end right? Where one’s wrong, tell me where it is.",
+  "note": "A break the scan found from your notes and marks that they don’t settle yet: its start and end. Is each right? Where one’s wrong, tell me where it is.",
   "items": [
    {
-    "t": 764,
-    "kind": "placed",
-    "why": "the break’s start? 6 s after the sweeper at 12:34"
+    "t": 2138,
+    "kind": "unsure",
+    "why": "the break already on here? the last pause in the talk before it, 102 s before the start the scan gives it; its commercials don’t recur"
    },
    {
-    "t": 1031,
-    "kind": "placed",
-    "why": "Leykis back? 41 s after its last jingle, for the traffic report after it"
-   },
-   {
-    "t": 1376,
+    "t": 2239,
     "kind": "placed",
     "why": "the break’s start? 10 s before its first commercial or jingle"
    },
    {
-    "t": 1734,
+    "t": 2336,
     "kind": "placed",
     "why": "Leykis back? 41 s after its last jingle, for the traffic report after it"
-   },
-   {
-    "t": 2249,
-    "kind": "unsure",
-    "why": "a break the scan missed? 7 s here recur only on KLSX’s airchecks, away from the breaks it found"
-   },
-   {
-    "t": 2288,
-    "kind": "unsure",
-    "why": "a break the scan missed? 7 s here recur only on KLSX’s airchecks, away from the breaks it found"
-   },
-   {
-    "t": 2701,
-    "kind": "placed",
-    "why": "the break’s start? at a pause just before its first commercial or jingle"
-   },
-   {
-    "t": 2885,
-    "kind": "placed",
-    "why": "Leykis back? 4 s after its last commercial"
-   },
-   {
-    "t": 3133,
-    "kind": "placed",
-    "why": "the break’s start? at a pause just before its first commercial or jingle"
-   }
-  ]
- },
- {
-  "show": "The Tom Leykis Show",
-  "i": "TomLeykis",
-  "f": "leykis20040102_hr3.bestof.mp3",
-  "dt": "2004-01-02",
-  "secs": 2150.0,
-  "note": "KLSX’s breaks the scan found from your notes on 26 Dec 2003’s first hour: 1 here, where its commercials and jingles recur. Is each start and end right? Where one’s wrong, tell me where it is.",
-  "items": [
-   {
-    "t": 2105,
-    "kind": "placed",
-    "why": "the break’s start? at a pause just before its first commercial or jingle"
    }
   ]
  }
