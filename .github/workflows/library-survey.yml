@@ -13,6 +13,12 @@ on:
         description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, read whole nightnews nighttalk dayprograms dayservice, and the fourth pass artbell nighthosts spots smalltown dayshows, the fifth pass mornings weekends features, the sixth deal imus limbaugh leykis hendrie downloads, and the seventh laporte and, WEMP's shows measured for their clocks, clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c, a show's sting under its host's voice, stings_limbaugh, copies of a recording the weekly check found gone, copies, and the Christmas stories' writers against LibriVox, christmaswriters)
         required: false
         default: ''
+      week:
+        # The weekly measuring run (Matt's go-ahead of 18 Dec 2026): a Monday, YYYY-MM-DD. The recordings WEMP's drafts
+        # (own-clocks' tools) play that week that the clocks survey hasn't measured join its sample
+        # (research/wemp/week_plan.py), and their shows' parts run, each measuring all its recordings again with them.
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -24,19 +30,49 @@ concurrency:
 jobs:
   parts:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     outputs:
       parts: ${{ steps.parts.outputs.parts }}
     steps:
+      - if: ${{ inputs.week != '' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - if: ${{ inputs.week != '' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: own-clocks
+          path: oc
+          persist-credentials: false
+      - id: week
+        if: ${{ inputs.week != '' }}
+        env:
+          WEEK: ${{ inputs.week }}
+        run: |
+          [[ "$WEEK" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "week: a Monday, YYYY-MM-DD, not $WEEK"; exit 1; }
+          d="$RUNNER_TEMP/drafts"; mkdir -p "$d"
+          python3 oc/tools/wemp_draft.py "$WEEK" --data research/library/artbell.json.gz --out "$d"
+          python3 oc/tools/wemp_weekdays.py "$WEEK" --data research/library --out "$d"
+          python3 oc/tools/wemp_weekends.py "$WEEK" --data research/library --drafts "$d" --out "$d"
+          python3 research/wemp/week_plan.py --week "$WEEK" --drafts "$d" --output "$GITHUB_OUTPUT"
+          mkdir -p sample/research/wemp && cp research/wemp/clocks_sample.json sample/research/wemp/
+      - if: ${{ inputs.week != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: library-sample
+          path: sample/
       - id: parts
         env:
           PARTS: ${{ inputs.parts }}
+          WEEK: ${{ inputs.week }}
+          WEEKPARTS: ${{ steps.week.outputs.parts }}
         run: |
           python3 - <<'EOF'
           import json, os, sys
           every = 'otr storytime nocturne tapers freeform gramophone'.split()
-          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice artbell nighthosts spots smalltown dayshows mornings weekends features deal imus limbaugh leykis hendrie downloads laporte clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c stings_limbaugh copies christmaswriters'.split()  # the second pass (5 Dec) on, only when asked
-          asked = os.environ['PARTS'].split() or every
+          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice artbell nighthosts spots smalltown dayshows mornings weekends features deal imus limbaugh leykis hendrie downloads laporte clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c clocks_laporte stings_limbaugh copies christmaswriters'.split()  # the second pass (5 Dec) on, only when asked
+          asked = json.loads(os.environ['WEEKPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:
               sys.exit(f'unknown part {" ".join(bad)}: one or more of {" ".join(every + later)}')
@@ -47,6 +83,7 @@ jobs:
 
   survey:
     needs: parts
+    if: ${{ needs.parts.outputs.parts != '[]' }} # a week with nothing new to measure
     runs-on: ubuntu-latest
     timeout-minutes: 300 # a request an item: the Gramophone's 1,200 records take about 45 minutes, Art Bell's 5,200 items about two hours
     strategy:
@@ -58,6 +95,11 @@ jobs:
         with:
           ref: ${{ github.ref }}
           persist-credentials: false
+      - if: ${{ inputs.week != '' }} # the sample with the week's recordings in it
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: library-sample
+          path: .
       # The seventh pass's parts measure recordings (research/wemp/clocks.py): ffmpeg to decode them, numpy to measure.
       - name: Install ffmpeg and numpy
         if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') }}
@@ -88,5 +130,5 @@ jobs:
     uses: ./.github/workflows/save-results.yml
     with:
       artifact: library-*
-      files: research/library/*.json.gz research/library/*.md
+      files: research/library/*.json.gz research/library/*.md research/wemp/clocks_sample.json
       message: 'Library survey results [skip ci]'
