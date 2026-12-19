@@ -20,7 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # nights and Limbaugh's have. Hendrie's six then on WEMP's clock went on at his call of 18 Dec 2026; his 28 and 29 Dec
 # 2009 moved to the clips to mark (research/wemp/hendrie_checks.json, own-clocks' research/wemp/hendrie_find.py --checks).
 # His marks of 18 Dec 2026 settled 25 Dec 2002's every break (CHECK_C2C, the night checked whole) and one of each other
-# measured night (CHECKED_C2C), and placed Hendrie's 28 and 29 Dec but for three hours' third breaks, the clips left.
+# measured night (CHECKED_C2C), and placed Hendrie's 28 and 29 Dec but for three hours' third breaks, which his marks
+# and note later that night settled: no clips are left.
 # A night the measuring run measures from now on comes on with one of its breaks, at random (SAMPLE), to keep checking.
 CHECK_C2C = []
 CHECKED_C2C = {'1995-12-20', '1996-12-26', '1997-12-17', '1998-12-29', '1999-01-06', '1999-01-08', '2002-12-25'}
@@ -201,13 +202,13 @@ const keep = () => { try { localStorage.setItem(STORE, JSON.stringify(marks)); }
 const kid = (g, it) => g.day + '|' + g.part + '|' + it.t;
 const WORDS = { placed: [['right', 'Right'], ['wrong', 'Wrong']], unsure: [['break', 'A break'], ['no', 'Not a break']] };
 const total = K.reduce((n, g) => n + g.items.filter((it) => it.kind !== 'none').length, 0);
-box.innerHTML = `<section><h2>Clips to mark</h2><p>Each clip plays 20 seconds: ten before the spot, ten after. Mark a break the finder placed <b>right</b> or <b>wrong</b>; a spot it couldn’t decide, <b>a break</b> or <b>not a break</b>. Your marks stay in this browser; when you’re done, copy them and paste them to me.</p>
+box.innerHTML = !K.length ? `<section><h2>Clips to mark</h2><p>None right now. A night the weekly measuring run measures comes on here with one of its breaks to check.</p></section>` : `<section><h2>Clips to mark</h2><p>Each clip plays 20 seconds: ten before the spot, ten after. Mark a break the finder placed <b>right</b> or <b>wrong</b>; a spot it couldn’t decide, <b>a break</b> or <b>not a break</b>. Your marks stay in this browser; when you’re done, copy them and paste them to me.</p>
   <div class="tally"><span id="count"></span><button type="button" id="copy">Copy my marks</button></div><textarea id="out" readonly hidden aria-label="Your marks"></textarea></section>` +
   K.map((g, i) => `<section><h2>${esc(g.show)} · ${esc(g.day)}${g.part ? ' · ' + esc(g.part) : ''}</h2><p class="mute">${esc(g.note)} ${hms(g.secs)} long; <a href="${esc(g.url)}">the file</a>.</p>
     <table class="stack"><thead><tr><th>Spot</th><th>Why there</th><th>Listen</th><th>Mark</th></tr></thead><tbody>${g.items.map((it, j) => it.kind === 'none'
       ? `<tr><td class="k" data-l="Between">${hms(it.t)}–${hms(it.end)}</td><td colspan="3" data-l="Nothing found">${esc(it.why)}: if you hear the break there, tell me where.</td></tr>`
       : `<tr><td class="k" data-l="Spot">${hms(it.t)}</td><td data-l="Why there">${esc(it.why)}</td><td class="btn" data-l="Listen"><button type="button" data-c="${i}" data-j="${j}">Play</button></td><td class="btn" data-l="Mark">${WORDS[it.kind].map(([v, w]) => `<button type="button" class="${v === 'wrong' || v === 'no' ? 'no' : ''}" data-m="${i}" data-j="${j}" data-v="${v}" aria-pressed="${marks[kid(g, it)] === v}">${w}</button>`).join('')}</td></tr>`).join('')}</tbody></table></section>`).join('');
-const count = () => { document.getElementById('count').textContent = K.reduce((n, g) => n + g.items.filter((it) => marks[kid(g, it)]).length, 0) + ' of ' + total + ' marked'; };
+const count = () => { if (!K.length) return; document.getElementById('count').textContent = K.reduce((n, g) => n + g.items.filter((it) => marks[kid(g, it)]).length, 0) + ' of ' + total + ' marked'; };
 count();
 const a = document.getElementById('a'), now = document.getElementById('now');
 let stopAt = null, label = '';
