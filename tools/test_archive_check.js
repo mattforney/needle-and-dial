@@ -180,7 +180,11 @@ function fakeArchive() {
   const late = await paced({ concurrency: 1, delay: 0, budget: 0.11 });
   eq([late.s.ok, late.s.late, late.s.unchecked], [6, 10, 10], 'out of time after 6.6 s: the big item and one more checked, ten files not reached');
   ok(late.s.results.filter((r) => r.status === 'unchecked').every((r) => r.note === 'out of time'), 'the files not reached say why');
-  ok(report(late.s).includes('**Out of time.**') && report(late.s).includes('split the check across machines'), 'the report says the check ran out of time, and what to do');
+  ok(report(late.s).includes('**Out of time.**') && report(late.s).includes('The check starts no new item after') && report(late.s).includes('outgrown the one machine it runs on: give the check another part'),
+    'the report says the check ran out of time, and what to do if it keeps happening');
+  const split = report({ ...late.s, parts: 2 });
+  ok(split.includes("Each of the check's 2 parts starts no new item") && split.includes("outgrown the 2 machines it's split across") && !split.includes('split the check across machines'),
+    'split across two machines, the report says another part, not a split');
 
   // The real catalog: every file found, placed on a station and in a catalog file.
   const real = loadCatalog();
