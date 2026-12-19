@@ -12,7 +12,7 @@ writes DIR/index.html. The page plays each recording from archive.org's download
 lives on the site (a branch preview's build writes it, tools/build.py --preview), not as an artifact, whose pages
 can't play another site's audio.
 """
-import argparse, collections, gzip, json, os, random, urllib.parse
+import argparse, collections, gzip, json, os, random, re, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # (show, its name, the days to list, a note): the recordings on the page. One leaves it once Matt has heard it and its
@@ -23,7 +23,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # measured night (CHECKED_C2C), and placed Hendrie's 28 and 29 Dec but for three hours' third breaks, which his marks
 # and note later that night settled. Hendrie's 22 Dec 2000 and 4 Jan 2002 left at his notes of 19 Dec 2026 on their music,
 # their hours on their own breaks (own-clocks' research/wemp/hendrie_heard.json); the breaks he didn't name, found the
-# same way, came on as clips, and his marks that afternoon called all nine right: no clips are left.
+# same way, came on as clips, and his marks that afternoon called all nine right. Leykis's 26 Dec 2003 and 13 Dec 2004 left
+# at his notes of 19 Dec 2026 on the first's first hour: the breaks own-clocks' research/wemp/leykis_find.py finds from
+# them on the KLSX airchecks he hasn't heard are clips to mark (research/wemp/leykis_checks.json, its --checks), and the
+# days posted with their breaks edited out, 13 Dec 2004's among them, have none to hear.
 # A night the measuring run measures from now on comes on with one of its breaks, at random (SAMPLE), to keep checking.
 CHECK_C2C = []
 CHECKED_C2C = {'1995-12-20', '1996-12-26', '1997-12-17', '1998-12-29', '1999-01-06', '1999-01-08', '2002-12-25'}
@@ -33,10 +36,7 @@ C2C_HOW = {'pause': 'the longest pause in his bumper music', 'dip': 'the deepest
 # A stretch of a kind his calls named, labelled in its row: what it was where he heard it
 LABELS = {('imus', 18): 'the hour’s return cue', ('hendrie', 27): 'Hendrie’s sweeper',
           **{('hendrie', c): 'a bumper at one of 21 Dec 2009’s breaks' for c in (55, 63, 83, 100, 103, 104)}}
-PICKS = [
-    ('leykis', 'The Tom Leykis Show', ['2003-12-26'], 'A best-of (its files say so): half-minute stretches in runs.'),
-    ('leykis', 'The Tom Leykis Show', ['2004-12-13'], 'An ordinary day.'),
-]
+PICKS = []
 GAP = 45  # stretches this close are one
 # Music, for a recording marked 'music' in PICKS: a break that nothing recurs at may still have its bumper music. A run
 # of seconds under MUSIC_LEF percent low-energy frames (research/wemp/clocks.py's lef) through gaps of MUSIC_GAP,
@@ -128,6 +128,11 @@ def checks(data):
             out.append({'show': 'The Phil Hendrie Show', 'day': h['dt'], 'part': h['f'].rsplit(' - ', 1)[-1].removesuffix('.mp3'),
                         'url': url(h['i'], h['f']), 'secs': h['secs'], 'items': h['items'],
                         'note': h.get('note') or 'From your calls on 21 to 23 Dec 2009: the breaks the finder places, and where it can’t decide, its likeliest spots.'})
+    with open(os.path.join(here, 'leykis_checks.json'), encoding='utf-8') as f:
+        for h in json.load(f):
+            hr = re.search(r'(?i)_hr(\d)', h['f'])
+            out.append({'show': h.get('show', 'The Tom Leykis Show'), 'day': h['dt'], 'part': f'Hour {hr.group(1)}' if hr else '',
+                        'url': url(h['i'], h['f']), 'secs': h['secs'], 'items': h['items'], 'note': h['note']})
     return out
 
 
@@ -182,7 +187,7 @@ const R = JSON.parse(document.getElementById('data').textContent);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const hms = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
 const list = document.getElementById('list');
-list.innerHTML = R.map((r, i) => {
+list.innerHTML = !R.length ? '<p class="mute">None right now: the clips above take their place.</p>' : R.map((r, i) => {
   const ticks = []; for (let t = 0; t <= r.secs; t += (r.secs > 5400 ? 1800 : 600)) ticks.push(t);
   const marks = r.rows.map(([s, t, n, cue]) => `<i class="${cue ? 'cue' : ''}" style="left:${(100 * s / r.secs).toFixed(3)}%;width:${Math.max(0.25, 100 * (t - s) / r.secs).toFixed(3)}%" title="${hms(s)}–${hms(t)}"></i>`).join('');
   const lines = ticks.map((t) => `<b style="left:${(100 * t / r.secs).toFixed(3)}%"></b>`).join('');
@@ -193,7 +198,7 @@ list.innerHTML = R.map((r, i) => {
 }).join('');
 const K = JSON.parse(document.getElementById('cdata').textContent);
 const box = document.getElementById('checks');
-const STORE = 'wemp-checks-3'; // a new key for each round of clips, so last round's marks don't count
+const STORE = 'wemp-checks-4'; // a new key for each round of clips, so last round's marks don't count
 let marks = {};
 try { marks = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { marks = {}; }
 const keep = () => { try { localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { /* kept for this visit only */ } };
