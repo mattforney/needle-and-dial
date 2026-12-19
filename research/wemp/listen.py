@@ -21,7 +21,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # 2009 moved to the clips to mark (research/wemp/hendrie_checks.json, own-clocks' research/wemp/hendrie_find.py --checks).
 # His marks of 18 Dec 2026 settled 25 Dec 2002's every break (CHECK_C2C, the night checked whole) and one of each other
 # measured night (CHECKED_C2C), and placed Hendrie's 28 and 29 Dec but for three hours' third breaks, which his marks
-# and note later that night settled: no clips are left.
+# and note later that night settled. Hendrie's 22 Dec 2000 and 4 Jan 2002 left at his notes of 19 Dec 2026 on their music,
+# their hours on their own breaks (own-clocks' research/wemp/hendrie_heard.json): the breaks he didn't name, found the
+# same way, are the clips to mark now.
 # A night the measuring run measures from now on comes on with one of its breaks, at random (SAMPLE), to keep checking.
 CHECK_C2C = []
 CHECKED_C2C = {'1995-12-20', '1996-12-26', '1997-12-17', '1998-12-29', '1999-01-06', '1999-01-08', '2002-12-25'}
@@ -32,10 +34,6 @@ C2C_HOW = {'pause': 'the longest pause in his bumper music', 'dip': 'the deepest
 LABELS = {('imus', 18): 'the hour’s return cue', ('hendrie', 27): 'Hendrie’s sweeper',
           **{('hendrie', c): 'a bumper at one of 21 Dec 2009’s breaks' for c in (55, 63, 83, 100, 103, 104)}}
 PICKS = [
-    ('hendrie', 'The Phil Hendrie Show', ['2000-12-22'], 'Fri 25 Dec’s night, from the original run: nothing in it recurs on another night. '
-     '1999’s breaks came about 10, 18 and 32 minutes into each hour.', 'music'),
-    ('hendrie', 'The Phil Hendrie Show', ['2002-01-04'], 'Fri 1 Jan’s night, from the original run: nothing in it recurs on another night. '
-     '1999’s breaks came about 10, 18 and 32 minutes into each hour.', 'music'),
     ('leykis', 'The Tom Leykis Show', ['2003-12-26'], 'A best-of (its files say so): half-minute stretches in runs.'),
     ('leykis', 'The Tom Leykis Show', ['2004-12-13'], 'An ordinary day.'),
 ]
@@ -195,7 +193,7 @@ list.innerHTML = R.map((r, i) => {
 }).join('');
 const K = JSON.parse(document.getElementById('cdata').textContent);
 const box = document.getElementById('checks');
-const STORE = 'wemp-checks-2'; // a new key for each round of clips, so last round's marks don't count
+const STORE = 'wemp-checks-3'; // a new key for each round of clips, so last round's marks don't count
 let marks = {};
 try { marks = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { marks = {}; }
 const keep = () => { try { localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { /* kept for this visit only */ } };

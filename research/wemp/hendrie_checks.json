@@ -1,1 +1,101 @@
-[]
+[
+ {
+  "i": "phil-hendrie-show-2000-02-18-hour-1",
+  "f": "Phil Hendrie Show - 2000-12-22 - Hour 1.mp3",
+  "dt": "2000-12-22",
+  "secs": 2336.1,
+  "note": "Your break at 11:36 is in, from your note. Two more were found the same way, as you asked: where the music fades into a moment’s silence and the next song starts. Are they right?",
+  "items": [
+   {
+    "t": 1199,
+    "kind": "placed",
+    "why": "the hour’s second break? the music fades into silence at 19:59 and the next song starts"
+   },
+   {
+    "t": 2009,
+    "kind": "placed",
+    "why": "the hour’s third break? the music fades into silence at 33:29 and the next song starts"
+   }
+  ]
+ },
+ {
+  "i": "phil-hendrie-show-2000-02-18-hour-1",
+  "f": "Phil Hendrie Show - 2000-12-22 - Hour 2.mp3",
+  "dt": "2000-12-22",
+  "secs": 2336.3,
+  "note": "Your breaks at 10:32 and 30:24 are in, from your notes. A third was found the same way: where the music fades into a moment’s silence and the next song starts. Is it right?",
+  "items": [
+   {
+    "t": 1204,
+    "kind": "placed",
+    "why": "the hour’s second break? the music fades into silence at 20:04 and the next song starts"
+   }
+  ]
+ },
+ {
+  "i": "phil-hendrie-show-2000-02-18-hour-1",
+  "f": "Phil Hendrie Show - 2000-12-22 - Hour 3.mp3",
+  "dt": "2000-12-22",
+  "secs": 2324.3,
+  "note": "Your breaks at 19:55 and 28:35 are in, from your notes. A third was found the same way: where the music fades into a moment’s silence and the next song starts. Is it right?",
+  "items": [
+   {
+    "t": 641,
+    "kind": "placed",
+    "why": "the hour’s first break? the music fades into silence at 10:41 and the next song starts"
+   }
+  ]
+ },
+ {
+  "i": "phil-hendrie-show-2002-08-20",
+  "f": "Phil Hendrie Show - 2002-01-04 - Hour 1.mp3",
+  "dt": "2002-01-04",
+  "secs": 2327.9,
+  "note": "Your breaks at 13:23 and 32:23 are in, from your notes. A third was found the same way: where the music fades into a moment’s silence and the next song starts. Is it right?",
+  "items": [
+   {
+    "t": 1185,
+    "kind": "placed",
+    "why": "the hour’s second break? the music fades into silence at 19:45 and the next song starts"
+   }
+  ]
+ },
+ {
+  "i": "phil-hendrie-show-2002-08-20",
+  "f": "Phil Hendrie Show - 2002-01-04 - Hour 2.mp3",
+  "dt": "2002-01-04",
+  "secs": 2355.0,
+  "note": "Your break at 20:10 is in, from your note. Two more were found the same way: where the music fades into a moment’s silence and the next song starts. Are they right?",
+  "items": [
+   {
+    "t": 632,
+    "kind": "placed",
+    "why": "the hour’s first break? the music fades into silence at 10:32 and the next song starts"
+   },
+   {
+    "t": 1588,
+    "kind": "placed",
+    "why": "the hour’s third break? the music fades into silence at 26:28 and the next song starts"
+   }
+  ]
+ },
+ {
+  "i": "phil-hendrie-show-2002-08-20",
+  "f": "Phil Hendrie Show - 2002-01-04 - Hour 3.mp3",
+  "dt": "2002-01-04",
+  "secs": 2356.9,
+  "note": "Your break at 20:14 is in, from your note. Two more were found the same way: where the music fades into a moment’s silence and the next song starts. Are they right?",
+  "items": [
+   {
+    "t": 596,
+    "kind": "placed",
+    "why": "the hour’s first break? the sound fades into a digital silence at 9:56, as three of the four breaks you heard that night do, though no music is beside it"
+   },
+   {
+    "t": 1774,
+    "kind": "placed",
+    "why": "the hour’s third break? the music fades into silence at 29:34 and the next song starts"
+   }
+  ]
+ }
+]
