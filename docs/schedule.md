@@ -358,7 +358,7 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   break points, where the sound dips between music on both sides with no pause near); 22 Dec 2009's hour three's third
   (38:07-38:08, such a dip, between the bumper going out and the music coming back); and 23 Dec 2009's hour two's first
   (12:27-12:28, where the bumper he heard at 12:25 ends, the same 3 seconds whose end was 22 December's hour three's
-  first break). 23 Dec 2009's hour three has the two breaks he named. All his shows from 2007 on (1 to 4 AM Eastern, a
+  first break). All his shows from 2007 on (1 to 4 AM Eastern, a
   traditional talk show until his original format came back in 2009) ran on another clock than those of 2006 and
   before, the original run's (his notes of 18 Dec 2026). His nights not heard keep the clock;
   Heather Wade's nights of The Kingdom of Nye (from `research/library/clocks_wade.json.gz` and Matt's calls of 13 and

@@ -19,11 +19,11 @@ A break is right within 2 seconds of his call.
 prints the test forward (from his first night, on the others), with each night left out in turn (from the others), and
 what the finder places on the 2009 hours he hasn't heard.
 
-On 18 Dec 2026, from his calls on 21, 22 and 23 Dec 2009 (23 breaks named): forward from the 21st, 10 right, 1 wrong
-and 4 not placed of the 15 the 22nd and 23rd's calls name; each night left out in turn, 16 right, none wrong, 7 not
-placed of 23. On the 21 hours of 2009 he hasn't heard (14 to 18 and 28 and 29 December) it places 15 bottom breaks, 8
-first and 6 third, all three on 2 hours, none on the 28th's or the 29th's: most of their bumpers aren't among those
-at his breaks, and their joins don't dip between music on both sides as cleanly. His shows of 2006 and before can't
+On 18 Dec 2026, from his calls on 21, 22 and 23 Dec 2009 (24 breaks named): forward from the 21st, 10 right, 1 wrong
+and 5 not placed of the 16 the 22nd and 23rd's calls name; each night left out in turn, 17 right, none wrong, 7 not
+placed of 24. On the 21 hours of 2009 he hasn't heard (14 to 18 and 28 and 29 December) it places 15 bottom breaks, 8
+first and 6 third, all three on 4 hours, one of them the 29th's, none the 28th's: most of their bumpers aren't among
+those at his breaks, and their joins don't dip between music on both sides as cleanly. His shows of 2006 and before can't
 be found this way at all: 1999's joins, where one song jumps to the next, don't dip or change level (his calls on 23
 and 29 Dec 1999), so they want another measure, of what the music is, not how loud.
 """
