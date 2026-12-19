@@ -43,7 +43,7 @@ was, the two breaks taking what the hour lacks so its last stretch ends at :59 (
 morning short of a break, or with an ad he hasn't heard, plays on the clock with its commercials cut. The Phil Hendrie Show's are an hour
 a file with its breaks cut out (Matt's notes of 17 and 18 Dec 2026 on 23 and 29 Dec 1999's three hours and 21, 22 and 23
 Dec 2009's, his marks on the listening page's clips of 28 and 29 Dec 2009's, and his notes of 19 Dec 2026 on the music it
-showed in 22 Dec 2000's and 4 Jan 2002's, research/wemp/hendrie_heard.json): in 1999, joins where his bumper music going out jumps to the music coming back; in
+showed in 22 Dec 2000's and 4 Jan 2002's and his marks on its clips of their other breaks, research/wemp/hendrie_heard.json): in 1999, joins where his bumper music going out jumps to the music coming back; in
 2000 and 2002, where the music fades into a moment's silence and a new song starts; in 2009, where the music fades and a
 new song starts, the bottom of the hour's after the sweeper he played before it. His
 program from 2007 aired 1 to 4 AM Eastern, a traditional talk show until he brought back his format in 2009, and all his
