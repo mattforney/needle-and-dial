@@ -36,8 +36,9 @@ On his own hour, each break left out in turn and found from the rest (19 Dec 202
 and 14 seconds from his where the break opens with a commercial or a sweeper, but 6 and 72 seconds late where it opens
 with the news or traffic, which don't recur; the ends 0 to 14 seconds from his. Of the twelve breaks it then found on
 the other airchecks, he marked every start and end right, and two stretches it left unsure a break: from them it
-finds one more in 29 Dec 2003's first hour, 37:19 to 38:55, its start a guess (the last pause in the talk before it is
-35:38), whose start and end are the listening page's clips now.
+found one more in 29 Dec 2003's first hour, 37:19 to 38:55, its start a guess, and he marked the last pause in the talk
+before it, 35:38, a break and its end right, so that break runs from 35:38 to 38:56. Every break of the beta's airchecks
+is his call now: none left to mark.
 
   python3 research/wemp/leykis_find.py --data DIR [--cuts] [--checks OUT]
 
@@ -166,6 +167,8 @@ def breaks(x, rec, M, aircheck):
         sure = SPOT[0] <= t - s <= SPOT[1] or c in M['marked']  # a commercial, or what he marked part of a break
         if runs and (s - runs[-1][1] <= GAP or news_on):
             runs[-1][1], runs[-1][3], runs[-1][5] = max(runs[-1][1], t), (s, t, c), runs[-1][5] or sure
+            if runs[-1][4] is None and c in M['news']:  # the news's opening, after a jingle before it
+                runs[-1][4] = s
         else:
             runs.append([s, t, (s, t, c), (s, t, c), s if c in M['news'] else None, sure])
     secs = x['secs']
