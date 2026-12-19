@@ -45,14 +45,16 @@ On its own points (`tools/wemp_weekends.py`'s `maxa_points()`, `tools/wemp_point
 
 ## Art Bell, Saturday 9 PM to 1 AM and Sunday 10 PM to 1 AM
 
-| Day | Show | Night of | Title | How it matches | Hours |
-|---|---|---|---|---|---|
-| Sat 19 Dec 2026 | Coast to Coast AM | Wed 20 Dec 1995 | Emanuel McLittle - Destiny Magazine Publisher | 1995, 1 day later | 2.92 |
-| Sun 20 Dec 2026 | Midnight in the Desert | Tue 08 Dec 2015 | Dr David Jacobs Alien Experimentation on Humans | Tue 08 Dec 2015: the nearest time of year he has, 12 days off | 2.37 |
-| Sat 26 Dec 2026 | Coast to Coast AM | Thu 26 Dec 1996 | HAARP - Nick Begich | same date, 1996 | 2.8 |
-| Sun 27 Dec 2026 | Midnight in the Desert | Mon 07 Dec 2015 | Neil Sanders Modern Mind Control | Mon 07 Dec 2015: the nearest time of year he has, 20 days off | 2.38 |
-| Sat 02 Jan 2027 | Coast to Coast AM | Mon 05 Jan 1998 | BIG UFO Disclosure Show | 1998, 3 days later | 3.34 |
-| Sun 03 Jan 2027 | Midnight in the Desert | Fri 04 Dec 2015 | Open Lines Inhuman Encounter Line | Fri 04 Dec 2015: the nearest time of year he has, 30 days off | 2.34 |
+A Saturday's Coast to Coast AM whose breaks the clocks survey measures plays on Art Bell's own breaks (`tools/wemp_draft.py`'s `own_pieces()`); the others, on Coast to Coast AM's clock.
+
+| Day | Show | Night of | Title | How it matches | Hours | Breaks |
+|---|---|---|---|---|---|---|
+| Sat 19 Dec 2026 | Coast to Coast AM | Wed 20 Dec 1995 | Emanuel McLittle - Destiny Magazine Publisher | 1995, 1 day later | 2.92 | his own, 7 |
+| Sun 20 Dec 2026 | Midnight in the Desert | Tue 08 Dec 2015 | Dr David Jacobs Alien Experimentation on Humans | Tue 08 Dec 2015: the nearest time of year he has, 12 days off | 2.37 | its own points |
+| Sat 26 Dec 2026 | Coast to Coast AM | Thu 26 Dec 1996 | HAARP - Nick Begich | same date, 1996 | 2.8 | his own, 7 |
+| Sun 27 Dec 2026 | Midnight in the Desert | Mon 07 Dec 2015 | Neil Sanders Modern Mind Control | Mon 07 Dec 2015: the nearest time of year he has, 20 days off | 2.38 | its own points |
+| Sat 02 Jan 2027 | Coast to Coast AM | Mon 05 Jan 1998 | BIG UFO Disclosure Show | 1998, 3 days later | 3.34 | the clock |
+| Sun 03 Jan 2027 | Midnight in the Desert | Fri 04 Dec 2015 | Open Lines Inhuman Encounter Line | Fri 04 Dec 2015: the nearest time of year he has, 30 days off | 2.34 | its own points |
 
 Midnight in the Desert plays on its own points: each hour of the show an hour of the slot, from :06 to :59, its hours turning and its segments ending where its bumper music starts (the clocks survey's measure), else at its thirds and its pauses:
 

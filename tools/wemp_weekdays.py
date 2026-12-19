@@ -42,7 +42,7 @@ and after the 8-second stretch that ended them on 14 June, plays on its own poin
 was, the two breaks taking what the hour lacks so its last stretch ends at :59 (tools/wemp_points.py hour_points()); a
 morning short of a break, or with an ad he hasn't heard, plays on the clock with its commercials cut. The Phil Hendrie Show's are an hour
 a file with its breaks cut out (Matt's notes of 17 and 18 Dec 2026 on 23 and 29 Dec 1999's three hours and 21, 22 and 23
-Dec 2009's, research/wemp/hendrie_heard.json): in 1999, joins where his bumper music going out jumps to the music coming back; in
+Dec 2009's, and his marks on the listening page's clips of 28 and 29 Dec 2009's, research/wemp/hendrie_heard.json): in 1999, joins where his bumper music going out jumps to the music coming back; in
 2009, where the music fades and a new song starts, the bottom of the hour's after the sweeper he played before it. His
 program from 2007 aired 1 to 4 AM Eastern, a traditional talk show until he brought back his format in 2009, and all his
 shows from 2007 on ran on another clock than those of 2006 and before, the original run's (his notes of 18 Dec 2026). A day whose every hour
@@ -285,7 +285,7 @@ def markdown(cat, rows, said, monday, weeks):
         elif key == 'hendrie' and any(r.get('joins') for r in mine):
             L += [f"On its own points (`tools/wemp_weekdays.py`'s `heard_hours()`, `tools/wemp_points.py`'s `hour_points()`) where "
                   f"Matt heard its breaks, {sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} days: an hour "
-                  "a file, its breaks cut out of the recording (his calls on 23 and 29 Dec 1999's and 21, 22 and 23 Dec 2009's three hours, "
+                  "a file, its breaks cut out of the recording (his calls on 23 and 29 Dec 1999's and 21, 22, 23, 28 and 29 Dec 2009's three hours, "
                   "`research/wemp/hendrie_heard.json`): in 1999 each a join where the bumper music going out jumps to the music coming "
                   "back, in 2009 where the music fades and a new song starts; from :06, each stretch due where it was, the breaks taking "
                   "what the hour lacks, its last stretch, the closing bumper, ending at :59; an off-air start he cut trimmed. A day he "

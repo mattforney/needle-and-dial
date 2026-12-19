@@ -380,7 +380,7 @@ def heard(p):
     return sum(b - a for a, b in map(stretch, p))
 
 
-def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, clocks=None, wade_cuts=None, wade_joins=None, maxa_pts=None):
+def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, clocks=None, wade_cuts=None, wade_joins=None, maxa_pts=None, own_c2c=None):
     """The weekend slots of the weeks from monday: the catalog's shows and each week's slots, a row a slot, and what's
     left out for want of a survey. artbell: the fourth pass's best night of each date; laporte: the seventh pass's best
     day of each date of The Tech Guy; clocks: the clocks survey's measure of Midnight in the Desert; wade_cuts: each of
@@ -502,10 +502,14 @@ def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, c
                 f, secs, t = b['files'][0], b['secs'], WN.topic(b['files'][0])
                 sroom = (BELL_SAT[1] - BELL_SAT[0]) * WN.PER_HOUR
                 p = [{'i': b['id'], 'e': f'{f}|{secs}|{t}'}] + ([{'i': b['id'], 'e': f'{f}|{secs}|{t} (again, from the top)|0|{min(secs, sroom - secs + WN.SPARE)}'}] if secs < sroom else [])
+                ob = (own_c2c or {}).get((b['id'], f))
+                if ob:  # on his own breaks (tools/wemp_draft.py's own_pieces())
+                    p = WN.own_pieces(b['id'], f, t, ob[0], ob[1], BELL_SAT[1] - BELL_SAT[0])
                 a, e = span(mon, SAT, *BELL_SAT)
                 slots.append({'a': a, 'e': e, 'sh': 'c2c', 'dt': d, 'p': p})
                 sh.setdefault('c2c', {'n': 'Coast to Coast AM', 'a': 'Art Bell', 'c': WN.C2C_CLOCK})
-                rows.append({'slot': 'bell saturday', 'week': wk, 'day': sat.isoformat(), 'date': d, 'how': how, 'title': t, 'hours': round(secs / 3600, 2)})
+                rows.append({'slot': 'bell saturday', 'week': wk, 'day': sat.isoformat(), 'date': d, 'how': how, 'title': t, 'hours': round(secs / 3600, 2),
+                             'own': len(ob[0]) if ob else 0})
             else:
                 rows.append({'slot': 'bell saturday', 'week': wk, 'day': sat.isoformat(), 'date': None})
             # Sunday 10 PM to midnight: Dreamland, or Midnight in the Desert; the hour after midnight is the next week's
@@ -588,10 +592,14 @@ def markdown(cat, rows, said, monday, weeks):
     L += ['', "## The Rush Limbaugh Show, Sunday 7 to 10 PM: Friday's three hours again", '', "| Week of | Friday's show of | Hours | Played |", '|---|---|---|---|']
     for r in (r for r in rows if r['slot'] == 'limbaugh'):
         L.append(f"| {r['week']} | " + (f"{day(r['date'])} | {r['hours']} | {'on his own points, ' + str(r['own']) + ' segments' if r.get('own') else 'on the clock'} |" if r['date'] else 'none | | |'))
-    L += ['', '## Art Bell, Saturday 9 PM to 1 AM and Sunday 10 PM to 1 AM', '', '| Day | Show | Night of | Title | How it matches | Hours |', '|---|---|---|---|---|---|']
+    L += ['', '## Art Bell, Saturday 9 PM to 1 AM and Sunday 10 PM to 1 AM', '',
+          "A Saturday's Coast to Coast AM whose breaks the clocks survey measures plays on Art Bell's own breaks "
+          "(`tools/wemp_draft.py`'s `own_pieces()`); the others, on Coast to Coast AM's clock.", '',
+          '| Day | Show | Night of | Title | How it matches | Hours | Breaks |', '|---|---|---|---|---|---|---|']
     for r in (r for r in rows if r['slot'] in ('bell saturday', 'bell sunday')):
         show = r.get('show', 'Coast to Coast AM')
-        L.append(f"| {day(r['day'])} | " + (f"{show} | {day(r['date'])} | {r['title']} | {r['how']} | {r['hours']} |" if r['date'] else 'none | | | | |'))
+        brk = ('his own, ' + str(r['own'])) if r.get('own') else ('the clock' if r['slot'] == 'bell saturday' else 'its own points')
+        L.append(f"| {day(r['day'])} | " + (f"{show} | {day(r['date'])} | {r['title']} | {r['how']} | {r['hours']} | {brk} |" if r['date'] else 'none | | | | | |'))
     hms = lambda x: f'{int(x) // 3600}:{int(x) % 3600 // 60:02d}:{int(x) % 60:02d}'  # noqa: E731
     L += ['', "Midnight in the Desert plays on its own points: each hour of the show an hour of the slot, from :06 to :59, its "
           "hours turning and its segments ending where its bumper music starts (the clocks survey's measure), else at its "
@@ -671,7 +679,7 @@ def main():
     wade_joins = {k: j for k, calls in WP.heard_calls(heard).items() if (j := WP.called_breaks(calls))}
     maxa_pts = maxa_points(a.data, os.path.join(ROOT, 'research', 'wemp', 'maxa_heard.json'))
     cat, rows, said = draft(monday, a.weeks, survey, drafts['weeknights'], drafts['weekdays'], more.get('artbell'), more.get('laporte'), clocks,
-                            wade_cuts, wade_joins, maxa_pts)
+                            wade_cuts, wade_joins, maxa_pts, own_c2c=WN.own_breaks(a.data))
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekends.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)
