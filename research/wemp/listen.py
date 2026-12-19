@@ -19,10 +19,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # clock is adjusted (his call of 17 Dec 2026): Imus's, Heather Wade's, RM World Travel's, Gordon Deal's, Hendrie's five
 # nights and Limbaugh's have. Hendrie's six then on WEMP's clock went on at his call of 18 Dec 2026; his 28 and 29 Dec
 # 2009 moved to the clips to mark (research/wemp/hendrie_checks.json, own-clocks' research/wemp/hendrie_find.py --checks).
-# The clips: Art Bell's breaks on the night below, to check his measured clock (research/wemp/c2c_breaks.json) before
-# the other measured nights are placed by it, and a sample of theirs; then Hendrie's.
-CHECK_C2C = ['2002-12-25']
-SAMPLE = 1  # and from each other measured night, this many of its breaks, at random (the same ones each build)
+# His marks of 18 Dec 2026 settled 25 Dec 2002's every break (CHECK_C2C, the night checked whole) and one of each other
+# measured night (CHECKED_C2C), and placed Hendrie's 28 and 29 Dec but for three hours' third breaks, the clips left.
+# A night the measuring run measures from now on comes on with one of its breaks, at random (SAMPLE), to keep checking.
+CHECK_C2C = []
+CHECKED_C2C = {'1995-12-20', '1996-12-26', '1997-12-17', '1998-12-29', '1999-01-06', '1999-01-08', '2002-12-25'}
+SAMPLE = 1  # from each measured night not yet checked, this many of its breaks, at random (the same ones each build)
 C2C_HOW = {'pause': 'the longest pause in his bumper music', 'dip': 'the deepest dip in his bumper music',
            'start': 'where his bumper music starts'}
 # A stretch of a kind his calls named, labelled in its row: what it was where he heard it
@@ -114,7 +116,7 @@ def checks(data):
                     'note': f'His breaks, measured: every one of this night’s {len(bs)} where his bumper music lasts, about 21 minutes apart. '
                             'If they’re right, his other measured nights go on their own breaks the same way.', 'items': items})
     for day, v in sorted(cb.items()):
-        if day in CHECK_C2C or not v['measured']:
+        if day in CHECK_C2C or day in CHECKED_C2C or not v['measured']:
             continue
         x = c2c[day]
         picks = sorted(random.Random(day).sample(range(len(v['breaks'])), SAMPLE))
@@ -126,7 +128,7 @@ def checks(data):
         for h in json.load(f):
             out.append({'show': 'The Phil Hendrie Show', 'day': h['dt'], 'part': h['f'].rsplit(' - ', 1)[-1].removesuffix('.mp3'),
                         'url': url(h['i'], h['f']), 'secs': h['secs'], 'items': h['items'],
-                        'note': 'From your calls on 21 to 23 Dec 2009: the breaks the finder places, and where it can’t decide, its likeliest spots.'})
+                        'note': h.get('note') or 'From your calls on 21 to 23 Dec 2009: the breaks the finder places, and where it can’t decide, its likeliest spots.'})
     return out
 
 
@@ -164,7 +166,7 @@ details summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:44px
 #player{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
 #player button{border-color:var(--bg);color:var(--bg)}#now{flex:1;min-width:12em}
 button[aria-pressed=true]{background:var(--teal);color:var(--card)}button.no[aria-pressed=true]{background:var(--claret);border-color:var(--claret)}
-.tally{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}#out{display:block;width:100%;min-height:7em;font:14px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.tally{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}#out[hidden]{display:none}#out{display:block;width:100%;min-height:7em;font:14px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 </style>
 <div id="checks"></div>
@@ -192,7 +194,7 @@ list.innerHTML = R.map((r, i) => {
 }).join('');
 const K = JSON.parse(document.getElementById('cdata').textContent);
 const box = document.getElementById('checks');
-const STORE = 'wemp-checks-1';
+const STORE = 'wemp-checks-2'; // a new key for each round of clips, so last round's marks don't count
 let marks = {};
 try { marks = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { marks = {}; }
 const keep = () => { try { localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { /* kept for this visit only */ } };
@@ -205,7 +207,7 @@ box.innerHTML = `<section><h2>Clips to mark</h2><p>Each clip plays 20 seconds: t
     <table class="stack"><thead><tr><th>Spot</th><th>Why there</th><th>Listen</th><th>Mark</th></tr></thead><tbody>${g.items.map((it, j) => it.kind === 'none'
       ? `<tr><td class="k" data-l="Between">${hms(it.t)}–${hms(it.end)}</td><td colspan="3" data-l="Nothing found">${esc(it.why)}: if you hear the break there, tell me where.</td></tr>`
       : `<tr><td class="k" data-l="Spot">${hms(it.t)}</td><td data-l="Why there">${esc(it.why)}</td><td class="btn" data-l="Listen"><button type="button" data-c="${i}" data-j="${j}">Play</button></td><td class="btn" data-l="Mark">${WORDS[it.kind].map(([v, w]) => `<button type="button" class="${v === 'wrong' || v === 'no' ? 'no' : ''}" data-m="${i}" data-j="${j}" data-v="${v}" aria-pressed="${marks[kid(g, it)] === v}">${w}</button>`).join('')}</td></tr>`).join('')}</tbody></table></section>`).join('');
-const count = () => { document.getElementById('count').textContent = Object.keys(marks).length + ' of ' + total + ' marked'; };
+const count = () => { document.getElementById('count').textContent = K.reduce((n, g) => n + g.items.filter((it) => marks[kid(g, it)]).length, 0) + ' of ' + total + ' marked'; };
 count();
 const a = document.getElementById('a'), now = document.getElementById('now');
 let stopAt = null, label = '';

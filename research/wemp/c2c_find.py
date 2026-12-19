@@ -111,6 +111,24 @@ def measured(x, bs):
     return 3 * sum(h.startswith('music') for _t, h in bs) >= 2 * len(bs) and all(17 * 60 <= b - a <= 25 * 60 for a, b in zip(ts, ts[1:], strict=False))
 
 
+def period_of(files):
+    """The spacing of the breaks music marks, on all the nights together (seconds), or None."""
+    found = [[t for t, how in breaks(x) if how.startswith('music')] for x in files]
+    gs = [b - a for ts in found for a, b in zip(ts, ts[1:], strict=False) if 15 * 60 <= b - a <= 26 * 60]
+    return st.median(gs) if gs else None
+
+
+def measured_nights(files):
+    """{(item, file): (breaks, seconds)}: each measured night's breaks, seconds into it, and its decoded length (the
+    drafts place Coast to Coast AM on them, tools/wemp_draft.py's own_pieces())."""
+    period, out = period_of(files), {}
+    for x in files:
+        bs = breaks(x, period)
+        if measured(x, bs):
+            out[(x['i'], x['f'])] = ([t for t, _how in bs], x['secs'])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data', default=os.path.join(ROOT, 'research', 'library'))
@@ -118,8 +136,7 @@ def main():
     a = ap.parse_args()
     with gzip.open(os.path.join(a.data, 'clocks_c2c.json.gz'), 'rt', encoding='utf-8') as f:
         files = sorted((x for x in json.load(f)['files'] if 'error' not in x), key=lambda x: x['dt'])
-    found = [[t for t, how in breaks(x) if how.startswith('music')] for x in files]
-    period = st.median([b - a for ts in found for a, b in zip(ts, ts[1:], strict=False) if 15 * 60 <= b - a <= 26 * 60])
+    period = period_of(files)
     hm = lambda s: f'{int(s) // 3600}:{int(s) % 3600 // 60:02d}:{int(s) % 60:02d}'
     print(f'the nights together: a break every {period / 60:.1f} minutes of recording')
     out = {}
