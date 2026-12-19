@@ -128,6 +128,28 @@
    "lede": "<p class=\"lede\">The promo lines you approved on 7 December, recorded for the air in each station's voice and levelled to the shows' loudness: the Christmas lines first, then the January ones, then the names. A line that names a time has four takes, one for each mainland zone; the Eastern one says <b>Eastern</b>, for everyone outside the four. Each take is approved unless you mark it <b>Redo</b>, with a note on what to change. Then copy your picks and send them to me.</p>",
    "key": "nd-promo-takes-v1",
    "picks": "Promo takes, recorded 7 Dec"
+  },
+  "standby": {
+   "title": "Please stand by: takes to approve",
+   "lede": "<p class=\"lede\">The line you approved on 10 December for when the Internet Archive can't be reached, recorded in each station's voice and levelled to the shows' loudness: the station's name and dial, then <b>We're experiencing technical difficulties. Please stand by.</b> The radio plays it once the Archive has been out of reach for a minute, with the interval signal between, and again every three minutes until the Archive answers. Each take is approved unless you mark it <b>Redo</b>, with a note on what to change. Then copy your picks and send them to me.</p>",
+   "key": "nd-standby-takes-v1",
+   "picks": "Please stand by, recorded 11 Dec",
+   "kinds": [
+    "trouble"
+   ]
+  },
+  "announcers-840": {
+   "title": "840's announcers: takes to approve",
+   "lede": "<p class=\"lede\">WEMP's and KOTW's lines from the audition, recorded for the air in the voices you cast on 10 December (<b>am_liam</b> for WEMP, <b>af_river</b> for KOTW) and levelled to the shows' loudness: the legal IDs, the sweepers, KOTW's sign-on and sign-off, and each station's please-stand-by. Each take is approved unless you mark it <b>Redo</b>, with a note on what to change. Then copy your picks and send them to me.</p>",
+   "key": "nd-840-takes-v1",
+   "picks": "840's announcers, recorded 11 Dec",
+   "kinds": [
+    "legal",
+    "sweeper",
+    "signon",
+    "signoff",
+    "trouble"
+   ]
   }
  }
 }

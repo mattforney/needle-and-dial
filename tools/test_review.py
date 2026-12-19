@@ -9,6 +9,7 @@ or presets.json shows here before anyone needs the page.
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BUILD = ROOT / 'tools' / 'review' / 'build.py'
 PRESETS = json.loads((ROOT / 'tools' / 'review' / 'presets.json').read_text(encoding='utf-8'))
 fails = []
+
+
+NODE = shutil.which('node')  # to read each page's scripts; CI has it
 
 
 def check(cond, what):
@@ -36,6 +40,15 @@ def whole(out, what, data_pattern):
     check(page, f'{what}: no page')
     left = set(re.findall(r'__[A-Z_]+__', page)) | ({'/*MANIFEST*/null'} if '/*MANIFEST*/null' in page else set()) | ({'/*TAKES*/null'} if '/*TAKES*/null' in page else set())
     check(not left, f'{what}: placeholders left: {sorted(left)}')
+    # each of its scripts reads as JavaScript: the wording put into them can't break one ("840's" did, 11 Dec 2026)
+    for i, js in enumerate(re.findall(r'<script(?![^>]*\b(?:src=|type="application/json"))[^>]*>(.*?)</script>', page, re.S)):
+        if NODE:
+            f = out / f'.script-{i}.mjs'
+            f.write_text(js, encoding='utf-8')
+            r = subprocess.run([NODE, '--check', str(f)], capture_output=True, text=True)
+            why = next((ln for ln in (r.stderr or '').splitlines() if 'Error' in ln), (r.stderr or '').strip()[:200])
+            check(r.returncode == 0, f'{what}: script {i + 1} does not read: {why}')
+            f.unlink()
     m = re.search(data_pattern, page, re.S)
     check(m and '<' not in m.group(1), f'{what}: a raw < in its data (audit S5)')
     try:
@@ -91,14 +104,30 @@ with tempfile.TemporaryDirectory() as tmp:
            {'kind': 'promo', 'id': 'promo-saturday-et', 'promo': 'saturday', 'zone': 'et', 'text': 'Test, one. Saturday at one Eastern:', 'file': 'whodunit/promo-saturday-et.mp3', 'seconds': 3.0, 'voice': [0.3, 2.6]},
            {'kind': 'name', 'id': 'name-dragnet', 'name': 'dragnet', 'text': 'Three hours of Dragnet.', 'file': 'whodunit/name-dragnet.mp3', 'seconds': 2.0, 'voice': [0.3, 1.6]},
            {'kind': 'legal', 'id': 'legal-1', 'text': 'Test, one.', 'file': 'whodunit/legal-1.mp3', 'seconds': 3.0, 'voice': [0.3, 2.6]}]
-    for c in pc:
+    # and a station with no promos but its please-stand-by, for the batch of those (the standby preset)
+    sb = [{'kind': 'legal', 'id': 'legal-1', 'text': 'KFRF Los Angeles. Free Form, one.', 'file': 'freeform/legal-1.mp3', 'seconds': 3.0, 'voice': [0.3, 2.6]},
+          {'kind': 'trouble', 'id': 'trouble', 'text': "Free Form, one. We're experiencing technical difficulties. Please stand by.", 'file': 'freeform/trouble.mp3', 'seconds': 5.0, 'voice': [0.3, 4.7]}]
+    for c in pc + sb:
         mp3(vq / c['file'])
     (vq / 'manifest.json').write_text(json.dumps({'stations': [{'key': 'whodunit', 'call': 'WHOX', 'name': 'Whodunit', 'voice': 'am_adam', 'clips': pc},
-                                                              {'key': 'freeform', 'call': 'KFRF', 'name': 'Free Form', 'voice': 'af_bella', 'clips': pc[-1:]}]}), encoding='utf-8')
+                                                              {'key': 'freeform', 'call': 'KFRF', 'name': 'Free Form', 'voice': 'af_bella', 'clips': sb}]}), encoding='utf-8')
     for p in PRESETS['promos']:
         if p == 'note':
             continue
         out = tmp / f'promos-{p}'
+        if PRESETS['promos'][p].get('kinds') and 'promo' not in PRESETS['promos'][p]['kinds']:
+            if run('promos', vq, out, '--preset', p):
+                d = json.loads(re.search(r'const D = (.*?);\n', whole(out, f'promos {p}', r'const D = (.*?);\n'), re.S).group(1))
+                got = [(s['key'], [(g['key'], g['label'], [t['id'] for t in g['takes']]) for g in s['groups']]) for s in d['stations']]
+                kinds = PRESETS['promos'][p]['kinds']
+                want = [(k, [(g, lab, ids) for g, lab, ids in groups if g in kinds]) for k, groups in (
+                    ('whodunit', [('legal', 'Legal IDs', ['legal-1'])]),
+                    ('freeform', [('legal', 'Legal IDs', ['legal-1']), ('trouble', 'Please stand by', ['trouble'])]))]
+                want = [(k, gs) for k, gs in want if gs]
+                check(got == want, f'promos {p}: only the kinds it names: {got}')
+                check((out / 'freeform' / 'trouble.mp3').exists() == ('trouble' in kinds) and (out / 'freeform' / 'legal-1.mp3').exists() == ('legal' in kinds),
+                      f'promos {p}: the MP3s beside the page')
+            continue
         if run('promos', vq, out, '--preset', p):
             page = whole(out, f'promos {p}', r'const D = (.*?);\n')
             d = json.loads(re.search(r'const D = (.*?);\n', page, re.S).group(1))

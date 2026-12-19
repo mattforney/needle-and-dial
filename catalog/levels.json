@@ -1,4 +1,4 @@
-{"made":"2026-12-09","target":-20,"peak":-1,"limit":6,"pad":0.3,"files":52222,"items":{
+{"made":"2026-12-14","target":-20,"peak":-1,"limit":6,"pad":0.3,"files":52223,"items":{
 "001netlabel-jazz-01-recorcholis":{"01-recorcholis.mp3":[-4.7,0.2,434.5],"02-flujo.mp3":[-7.5,0,393],"03-linea.mp3":[-7.3,0.3,499],"04-telonio.mp3":[-5.9,3.1,552.9],"05-siametico.mp3":[-6.6,0.2,436],"06-adoradores-del-sol.mp3":[-4.7,0.8,587.9],"07-el-inutil.mp3":[-3.5,0.3,403.1]},
 "003-john-peel-perfumed-garden-radio-london-18.07.67-11.22.23":{"003 John Peel Perfumed Garden Radio London 18.07.67 11.22.23.mp3":[-5.7,0.1,5955.6]},
 "006-john-peel-show-radio-london-11-08-67":{"006 John Peel Show Radio London 11 08 67.mp3":[-7.3,0,2343.8]},
@@ -4138,6 +4138,7 @@
 "loc-jukebox-122418-under-the-harvest-moon":{"jukebox-122418_under-the-harvest-moon.mp3":[8.2,0,163.5,2.4]},
 "loc-jukebox-122422-the-buffalo-rag":{"jukebox-122422_the-buffalo-rag.mp3":[6.4,0,147.4,0.4]},
 "loc-jukebox-122427-happy-heinie":{"jukebox-122427_happy-heinie.mp3":[0.4,0,155.1]},
+"loc-jukebox-122431-plantation-echoes":{"jukebox-122431_plantation-echoes.mp3":[-2.7,0,220]},
 "loc-jukebox-12244-the-wedding-of-the-winds":{"jukebox-12244_the-wedding-of-the-winds.mp3":[-1.8,0,164.4]},
 "loc-jukebox-122444-ariele-grand-finale":{"jukebox-122444_ariele-grand-finale.mp3":[-2.3,0,202.6]},
 "loc-jukebox-12245-sirens-waltz":{"jukebox-12245_sirens-waltz.mp3":[-5,0,175.1]},

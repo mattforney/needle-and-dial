@@ -94,7 +94,8 @@ function parseCatalog(C) {
   // A news and talk station's week (type 'talk', src/engine/06-talk.js), a catalog of its own under its key: its shows
   // (sh: each one's name n, host a and clock c), its grid's slots (sl: each a show sh from a to e, seconds into the week,
   // the night's episode p, its recordings in order, "file|seconds|title" from item i, or "file|seconds|title|from|to" for a
-  // stretch of one, and the date it aired, dt), and its
+  // stretch of one, each due seconds after the slot's start where the show takes its own breaks, and the date it aired,
+  // dt), and its
   // fill for the breaks (fl: spots, PSAs and short features, each "file|seconds|title|year" from item i, of kind k). A
   // slot's recordings go under items, so its levels apply to them; one held out takes the night's episode with it (whole).
   for (const [key, T] of Object.entries(C)) {
@@ -105,11 +106,15 @@ function parseCatalog(C) {
     P['talk_' + key] = T.sl.map((x) => {
       const sh = shows[x.sh] || {}, items = (x.p || []).map((q) => {
         const [f, d, t, r0, r1] = sp(q.e), o = { k: 'prog', id: q.i, f, d: +d, t: t || sh.n || '', a: sh.a || sh.n || '', x: sh.n || '', y: x.dt || '' };
+        if (Number.isFinite(q.due) && q.due >= 0) o.due = q.due; // a show on its own points: when its sound is due (06-talk.js)
         return +r1 > +r0 ? Object.assign(o, { rng: [+r0, +r1], skip: +r0, out: +r1 }) : o;
       });
       return { a: x.a, e: x.e, sh: x.sh, dt: x.dt || '', items, whole: items.length };
     });
     P['talkfill_' + key] = (T.fl || []).flatMap((g) => g.e.map((e) => { const [f, d, t, y] = sp(e); return { k: g.k || 'ad', id: g.i, f, d: +d, t: t || adName(f), y: y || '' }; }));
+    // A daytimer's sign-on and sign-off (so, sf: its announcement, then the anthem), each "file|seconds|title" from item
+    // i, n naming who reads or plays it.
+    for (const [k, list] of [['signon_', T.so], ['signoff_', T.sf]]) if (Array.isArray(list)) P[k + key] = list.flatMap((g) => g.e.map((e) => { const [f, d, t] = sp(e); return { k: 'prog', id: g.i, f, d: +d, t: t || '', a: g.n || '' }; }));
     Object.defineProperty(P, 'talkshows_' + key, { value: shows, enumerable: false }); // out of the way of what walks the lists
   }
   // 6925: pirate radio, each recording "file|seconds|station|line" (line: when and where it was heard), by group g:
@@ -142,6 +147,10 @@ function parseCatalog(C) {
     if (Hc.nocturne && C.nocturne) P.hol_nocturne = Hc.nocturne.w.map((w) => Object.assign(workOf(w, 'xm'), { hk: 'xm', d: w.t.reduce((a, e) => a + +sp(e)[1], 0) }));
     if (Hc.tapers) P.hol_shows = Hc.tapers.s.map((s) => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, nye: s.nye, hk: 'ny', items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length, hk: 'ny' }; }) }));
     Object.defineProperty(P, 'holWin', { value: { from: Hc.from, to: Hc.to }, enumerable: false }); // out of the way of what walks the lists
+    // What each station's holiday days before the season's one order played, in the order they aired (aired: "item/file"
+    // by station): the order puts them last (holLists). Recorded, not drawn again, since a week whose programs differ
+    // (one held out, one taken off) would draw those days otherwise.
+    Object.defineProperty(P, 'holAired', { value: Hc.aired || null, enumerable: false });
   }
   return P;
 }

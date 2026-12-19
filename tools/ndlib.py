@@ -20,7 +20,7 @@ TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
 SITE = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))  # the site's address, and whether it's listed
 _SCHEDULE = TABLE['schedule']
 STARTS = {st['key']: st['start'] for st in TABLE['stations'] if st.get('start')}  # a station's first week, if it starts later
-ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'holiday']
+ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'wemp', 'kotw', 'holiday']
 EPOCH = datetime.datetime.fromisoformat(_SCHEDULE['epoch']['at'].replace('Z', '+00:00'))
 WEEK = datetime.timedelta(days=7)
 EASTERN = datetime.date.fromisoformat(_SCHEDULE['eastern']['from'])  # weeks from this Monday on Eastern time (audit C4)
@@ -106,6 +106,8 @@ def head_catalog(week=None, left_off=True):
             out['storytime'] = story_crate(blocks.story_lib(lib, k, sn) if nights else lib, k, left.get('storytime'))
             if sn:
                 out['storytime']['n'] = sn
+    for key in [x for x in out if isinstance(out[x], dict) and isinstance(out[x].get('weeks'), dict)]:
+        out[key] = talk_week(out[key], k)
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
     elif 'holiday' in out and not holiday_in(out['holiday'], k, countdown=False):
@@ -125,6 +127,15 @@ def head_catalog(week=None, left_off=True):
         out['numbers'] = numbers_crate(lib, k)
         if 'holiday' in out and holiday_in(out['holiday'], k, countdown=False) and lib.get('h') and out['numbers']['p']:
             out['numbers']['h'] = lib['h']  # its Christmas and New Year's shows, with the other stations' holiday programs
+    return out
+
+
+def talk_week(lib, k):
+    """A talk station's catalog for schedule week k (src/engine/06-talk.js): its grid's slots drafted week by week,
+    under the Monday each week starts (weeks: {'YYYY-MM-DD': [slot, ...]}: WEMP's weeknights, tools/wemp_draft.py),
+    stand as that week's grid (sl), none in a week with no draft; its shows, fill, sign-on and sign-off as they are."""
+    out = {x: v for x, v in lib.items() if x != 'weeks'}
+    out['sl'] = lib['weeks'].get(week_date(k), [])
     return out
 
 
@@ -354,11 +365,20 @@ def _otr_places(lib):
 
 def story_past(k):
     """Story Hour's genre hours and author hour as the snapshots of the block weeks before week k carry them (the
-    nights the page played): {week: [night, ...]}, a week without blocks an empty list. blocks.story_nights picks up
-    from them."""
+    nights the page played), or for a week whose snapshot has left the tree, as it was recorded then (archived_nights):
+    {week: [night, ...]}, a week without blocks an empty list. blocks.story_nights picks up from them."""
     import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
     k0 = date_week(blocks.START)
-    return {w: (s['catalog'].get('storytime') or {}).get('n', []) for w, s in load_snapshots() if k0 <= w < k}
+    past = {date_week(d): n for d, n in archived_nights().items()}  # weeks whose snapshots have left the tree
+    past.update({w: (s['catalog'].get('storytime') or {}).get('n', []) for w, s in load_snapshots()})
+    return {w: n for w, n in past.items() if k0 <= w < k}
+
+
+def archived_nights():
+    """Story Hour's nights of the weeks whose snapshots tools/snapshot_archive.py moved to their branch, as they aired:
+    {Monday: [night, ...]} (snapshots/archived/nights.json), so the weeks after them play on from them (story_past)."""
+    p = SNAPSHOTS / 'archived' / 'nights.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
 
 
 def otr_left_off(week, snapshots=None):
@@ -560,6 +580,13 @@ def break_for(k):
     return BREAK if k >= date_week(BREAK_FROM) else 0
 
 
+def snapshot_hash(body):
+    """A week's draft, named by its snapshot file's bytes as committed. The build writes it beside each week the page
+    carries (snap), and tools/site_check.py compares it with main's, so a week drafted a second time doesn't read as
+    published while the page still carries the draft before (audit O11, 14 Dec 2026)."""
+    return hashlib.sha256(body).hexdigest()[:16]
+
+
 def load_snapshots():
     """[(week, snapshot)] for every snapshots/YYYY-MM-DD.json, oldest first."""
     out = []
@@ -578,7 +605,8 @@ def in_effect(snaps, k):
 
 
 def dump_snapshot(snap):
-    """One station per line, and one Archive item's levels per line, so a diff shows what changed."""
+    """One station per line, and one Archive item's levels per line, so a diff shows what changed; and what came into
+    the week, one station a line (before: tools/snapshot.py)."""
     cat = snap['catalog']
     head = {'from': snap['from'], 'exclude': snap['exclude'], **{k: snap[k] for k in ('gap', 'brk') if snap.get(k)}}
     lines = [json.dumps(head, ensure_ascii=False, separators=(',', ':'))[:-1] + ',"catalog":{']
@@ -588,6 +616,9 @@ def dump_snapshot(snap):
     if lv:
         ids = sorted(lv)
         out += ',"levels":{\n' + '\n'.join(json.dumps(i, ensure_ascii=False) + ':' + json.dumps(lv[i], ensure_ascii=False, separators=(',', ':')) + (',' if n < len(ids) - 1 else '') for n, i in enumerate(ids)) + '\n}'
+    bf = snap.get('before')
+    if bf:
+        out += ',"before":{' + ','.join(json.dumps(d) + ':{\n' + ',\n'.join(json.dumps(k, ensure_ascii=False) + ':' + json.dumps(v, ensure_ascii=False, separators=(',', ':')) for k, v in bf[d].items()) + '\n}' for d in sorted(bf)) + '}'
     return out + '}\n'
 
 
@@ -639,6 +670,25 @@ def engine_source():
     M7, 8 Dec 2026), as src/engine.js joins them for the tools."""
     parts = sorted(p for p in (ROOT / 'src' / 'engine').glob('*.js') if re.fullmatch(r'\d\d-[a-z-]+\.js', p.name))
     return ''.join(p.read_text(encoding='utf-8') for p in parts)
+
+
+def page_source():
+    """The page's own script as the page carries it: src/page/*.js joined in their names' order (audit M9, 15 Dec 2026),
+    each without its first line (its name and what it holds), and the last newline left to the template's own line."""
+    out = ''
+    for p in sorted(p for p in (ROOT / 'src' / 'page').glob('*.js') if re.fullmatch(r'\d\d-[a-z-]+\.js', p.name)):
+        head, _, body = p.read_text(encoding='utf-8').partition('\n')
+        assert head.startswith(f'// src/page/{p.name}'), f'src/page/{p.name}: its first line should name it'
+        out += body
+    return out[:-1] if out.endswith('\n') else out
+
+
+def page_template():
+    """src/index.template.html with the page's own script written in where it says __PAGE__ (page_source): the page
+    tools/build.py fills, and the page's code as the tools that read it read it."""
+    tpl = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
+    assert tpl.count('__PAGE__') == 1, 'the template should hold __PAGE__ once'
+    return tpl.replace('__PAGE__', page_source())
 
 
 PLACEHOLDERS = ('__HEAD__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')

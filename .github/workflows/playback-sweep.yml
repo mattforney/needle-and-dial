@@ -1,0 +1,44 @@
+# The playback checks (tools/test_playback.js) in Chrome at four moments of the week ahead (audit T12, 14 Dec 2026):
+# every night, on a pull request that changes the checks or this file, and from the Actions tab. Some checks meet
+# what the schedule plays when they run: the break that opens a week, a break the week gave a promo, the Gramophone's
+# Christmas records. CI runs them at the moment it runs, so a fault that shows only at another hour turned main red
+# when CI happened on it, and a run on main that lands there doesn't publish: on 13 and 14 Dec 2026 seven checks failed
+# that way, and an eighth would have on 24 Dec. This runs them days ahead (ND_DAYS), and just before the week's turn,
+# so such a fault shows a day or more before CI meets it.
+name: Playback through the week
+
+on:
+  schedule:
+    - cron: '47 7 * * *' # 1:47 AM Central Standard Time
+  pull_request:
+    paths: [tools/test_playback.js, .github/workflows/playback-sweep.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  playback:
+    strategy:
+      fail-fast: false
+      matrix:
+        # 25 minutes before the next week's turn, then three moments spread over the days ahead, at different hours.
+        days: [turn, '1.3', '3.1', '4.9']
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: python3 tools/build.py --preview # with the levels preview, as CI builds
+      - name: Playback checks, ${{ matrix.days }} days on
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          # Four pages at a time on the runner's four cores, as CI: the playback checks keep real time (audit T8).
+          ND_PAR: '4'
+          ND_DAYS: ${{ matrix.days }}
+        run: node tools/test_playback.js

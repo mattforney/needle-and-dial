@@ -31,7 +31,7 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
 // written as \u003c), and no script element holds '<!--' or '<script', which would keep the browser from ending it at
 // its '</script>'. So the page has the script elements the template has, each ending where the template ends it.
 {
-  const tpl = fs.readFileSync(__dirname + '/../src/index.template.html', 'utf8'), opens = (h) => (h.match(/<script\b/gi) || []).length;
+  const tpl = require('./page_source').template(), opens = (h) => (h.match(/<script\b/gi) || []).length;
   if (opens(html) !== opens(tpl)) bad(`the page has ${opens(html)} script elements; the template, ${opens(tpl)}`);
   for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script/gi)) {
     const what = (/id="([^"]+)"/.exec(attrs) || [])[1] || 'the page script';
@@ -44,12 +44,13 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
 // says it does. The page lists just each week's Monday and its file, this week's first and whole, in its head, where
 // a script asks for the files as the head is read (audit T4: no preload, which WebKit fetched twice). Since audit P5
 // (8 Dec 2026) each station's records are a file of their own beside it too (dist/parts/), named the same way, which
-// the week's file names and the page lists after the week's (parts): a week holds just what the stations share.
+// the week's file names and the page lists after the week's (parts): a week holds just what the stations share. And
+// (14 Dec 2026) the draft each week came from, by its snapshot file's hash (snap), for the live-site check (audit O11).
 {
   const list = JSON.parse(html.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]);
   const head = html.split('</head>')[0], early = head.indexOf('window.EARLY_WEEKS');
   const named = (src, dir) => new RegExp(`^${dir}/[0-9a-f]{16}\\.json$`).test(src || '');
-  if (!Array.isArray(list) || !list.length || list.some((s) => !s || typeof s.from !== 'string' || !named(s.src, 'weeks') || !Array.isArray(s.parts) || !s.parts.every((p) => named(p, 'parts')) || Object.keys(s).length !== 3)) bad(`the page's weeks should be each one's Monday and its file: ${JSON.stringify(list).slice(0, 160)}`);
+  if (!Array.isArray(list) || !list.length || list.some((s) => !s || typeof s.from !== 'string' || !named(s.src, 'weeks') || !Array.isArray(s.parts) || !s.parts.every((p) => named(p, 'parts')) || (s.snap !== undefined && !/^[0-9a-f]{16}$/.test(s.snap)) || Object.keys(s).length !== (s.snap === undefined ? 3 : 4))) bad(`the page's weeks should be each one's Monday, its file and its draft: ${JSON.stringify(list).slice(0, 160)}`);
   else {
     list.forEach((s, i) => {
       const f = __dirname + '/../dist/' + s.src;
@@ -79,7 +80,9 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
     const dir = __dirname + '/../snapshots', weeks = require('./page_weeks.js').pageWeeks(__dirname + '/../dist/index.html', api).weeks;
     const repo = loadSnapshots(fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))));
     const mine = loadSnapshots(weeks), on = Object.keys(mine.before).map(Number), want = on.length ? spacingBefore(repo, Math.max(...on)) : {};
-    if (on.length !== 2 && on.length !== 3) bad(`the page's first week should carry the spacing's record for this week and the next two, from spacing's first: ${on.join(', ') || 'none'}`);
+    // (A later week drafted brings its own too, kept in its snapshot: audit P7.)
+    const k0 = mine[0].week, need = [k0, k0 + 1, k0 + 2].filter((w) => w >= api.FIRST.spacing);
+    if (!need.every((w) => on.includes(w))) bad(`the page's first week should carry the spacing's record for this week and the next two, from spacing's first: ${on.join(', ') || 'none'}`);
     // The Jukebox's records, from the file beside the page each week names, as the page loads them (loadCrate).
     for (const s of mine) if (s.juke) {
       const d = JSON.parse(fs.readFileSync(__dirname + '/../dist/' + s.juke.src, 'utf8')), mini = { juke: api.jukeItems(d.e) };
@@ -201,13 +204,40 @@ function runOrder(label, segs) {
   }
   return true;
 }
+// Stations still being built (840, Matt's calls of 9 and 10 Dec 2026): a talk station whose grid has hours with no
+// program yet plays its fill, then the interval signal, in them (src/engine/06-talk.js), so the interval signal's
+// minute (MAX_FILLER) doesn't hold for it, and a stretch of hours may list nothing. Each comes off once its grid is full.
+const BUILDING = { wemp: 'its weeknights, weekdays and weekends drafted, fill between them', kotw: 'its sign-on and sign-off alone so far' };
 const fmtT = (s) => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = Math.round(s % 60); return `${'MTWTFSS'[d]} ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
+// A news and talk station (src/engine/06-talk.js) keeps each show's own clock, which tools/test_talk.js holds it to: here,
+// the legal ID at :00 exactly each hour it's on the air, none anywhere else, and no recording running past the end of
+// its stretch. A daytimer (sun 'day') is off the air from sunset to sunrise, and its sign-on and sign-off stand for the
+// hour's ID when they take its top (tools/test_sun.js frames its days).
+function talkAudit(label, S, segs, stats) {
+  const fails = [], L = lenOf(segs), at = (x) => segs.find((g) => g.s <= x && x < g.s + g.d);
+  const onAir = (x) => { const g = at(Math.min(Math.max(x, 0), L - 1)); return !!g && !['off', 'signon', 'signoff'].includes(g.k); };
+  for (let H = 0; H < L; H += HOUR) if (onAir(H - 1) && onAir(H) && !segs.some((g) => g.k === 'id' && g.s === H)) fails.push(`no legal ID at ${fmtT(H)}`);
+  segs.forEach((g) => {
+    if (g.k === 'id' && g.s % HOUR) fails.push(`legal ID away from the top of the hour at ${fmtT(g.s)}`);
+    if (g.f && g.out != null && Math.ceil(g.out - (g.skip || 0) + (g.lead || 0)) < g.d - 1) fails.push(`${g.f} at ${fmtT(g.s)} is given ${g.d} s for ${Math.round(g.out - (g.skip || 0))} s of sound`);
+  });
+  if (stats) {
+    let run = 0, longest = 0, filler = 0;
+    for (const g of segs) { if (g.k === 'ad' || g.k === 'interval') { run += g.d; filler += g.d; longest = Math.max(longest, run); } else if (g.k === 'prog') run = 0; }
+    const ints = segs.filter((g) => g.k === 'interval').map((g) => g.d);
+    Object.assign(stats, { programs: segs.filter((g) => g.k === 'prog' && (!g.pi || g.joined)).length, long: 0, filler: filler / L, longest, worstID: { dev: 0, at: 0 }, intervals: ints.length, maxInterval: Math.max(0, ...ints), imaging: segs.filter((g) => g.k === 'imaging').length, soft: 0 });
+  }
+  for (const f of fails.slice(0, 5)) bad(`${label}: ${f}`);
+  if (fails.length > 5) bad(`${label}: ${fails.length - 5} more`);
+  return fails.length;
+}
 // prev: for a feed, the week before's schedule (the hour a week opens with may have had its ID just before it)
 // opt.exact: the times of the week's holiday programs with an exact time (holTargets), which keep to it, not the clock:
 // the Taper's Section's New Year's Eve concert starts so the track with midnight in it starts a minute before. opt.week:
 // the feed's week, for its breaks (FEED_BREAKS).
 function clockAudit(label, S, segs, stats, pb = ID, prev = null, opt = {}) {
   if (S.type === 'feed') return feedAudit(label, S, segs, stats, prev, opt.week);
+  if (S.type === 'talk') return talkAudit(label, S, segs, stats);
   const fails = [], progs = [];
   for (let i = 0; i < segs.length; i++) {
     if (segs[i].k !== 'prog' || segs[i].pi !== 0) continue;
@@ -232,7 +262,12 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null, opt = {}) {
     if (!p) { fails.push(`no legal ID at ${fmtT(H)}`); continue; }
     const j = p.ids.reduce((b, k) => (b < 0 || Math.abs(segs[k].s - H) < Math.abs(segs[b].s - H) ? k : b), -1);
     if (j < 0) { fails.push(`no legal ID in the program running through ${fmtT(H)}`); continue; }
-    const x = segs[j].s, dev = Math.abs(x - H), closer = p.bounds.filter((b) => b !== x && b !== x + ID && Math.abs(b - H) + ID < dev);
+    // The Taper's Section's New Year's Eve concert (holTargets: clear): the track with midnight in it, the band's
+    // countdown, plays through with no ID over it, and the hour's ID goes in the break after it, whatever break came
+    // before (the order of 15 Dec gives the 31st moe.'s 1999 show, whose countdown follows a break, not a segue).
+    const x = segs[j].s, dev = Math.abs(x - H), last = segs[j - 1];
+    const countdown = S.key === 'tapers' && last && last.hk === 'ny' && last.s < H && last.s + last.d > H && last.s + last.d <= x + 1e-6;
+    const closer = countdown ? [] : p.bounds.filter((b) => b !== x && b !== x + ID && Math.abs(b - H) + ID < dev);
     const before = segs[j - 1]; if (before && before.pi > 0 && /\s*>\s*$/.test(before.t || '') && segs[j + 1] && segs[j + 1].pi > 0) fails.push(`legal ID at ${fmtT(x)} cuts into a segue`);
     if (closer.length) fails.push(`legal ID for ${fmtT(H)} at ${fmtT(x)}, but a break at ${fmtT(closer[0])} is nearer`);
     legal.add(j); if (dev > worst.dev) Object.assign(worst, { dev, at: H });
@@ -323,9 +358,14 @@ for (const S of STATIONS) {
     if (keep.size > played.size + 2) bad(`feed_airing week ${w}: ${keep.size} tapes kept for ${played.size} that play`);
   }
 }
-// No filler runs past a minute: the interval signal is a station's dead air.
+// No filler runs past a minute: the interval signal is a station's dead air. A station still being built (BUILDING) is
+// let off, and says so; once it has none past a minute, the test says to take it off the list.
 const MAX_FILLER = 60;
-for (const S of STATIONS) for (const w of [0, 1]) for (const g of w ? build(S, 1, P) : all[S.key]) if (g.k === 'interval' && g.d > MAX_FILLER) bad(`${S.key} week ${w}: ${Math.round(g.d)} s of interval signal at ${Math.round(g.s)} s (limit ${MAX_FILLER} s)`);
+for (const S of STATIONS) {
+  const long = [0, 1].flatMap((w) => (w ? build(S, 1, P) : all[S.key]).filter((g) => g.k === 'interval' && g.d > MAX_FILLER).map((g) => ({ w, g })));
+  if (BUILDING[S.key]) { if (long.length) console.log(`NOTE ${S.call}: still being built (${BUILDING[S.key]}), so the interval signal takes the hours its grid leaves empty`); else bad(`${S.call} has no interval signal past a minute now: take it off BUILDING`); continue; }
+  for (const { w, g } of long) bad(`${S.key} week ${w}: ${Math.round(g.d)} s of interval signal at ${Math.round(g.s)} s (limit ${MAX_FILLER} s)`);
+}
 // determinism
 for (const S of STATIONS) { const a = JSON.stringify(build(S, 0, P)), b = JSON.stringify(all[S.key]); if (a !== b) bad(S.key + ' not deterministic'); }
 // week-to-week variety
@@ -340,19 +380,21 @@ for (const S of STATIONS) { const c = SCH.at(S, now); const up = SCH.upcoming(S,
 const BOUNDS = [1, 2, 15, 16, 49, 50];
 for (const k of BOUNDS) for (const S of STATIONS) {
   const b = weekStart(k), from = b - 3 * 3600, to = b + 3 * 3600, list = SCH.between(S, from, to);
-  const want = [k - 1, k].flatMap((w) => SCH.forWeek(S, w).filter((g) => (S.type === 'music' ? g.k === 'music' : g.k === 'prog' && !g.pi)).map((g) => weekStart(w) + g.s)).filter((t) => t >= from && t < to);
-  if (!list.length) bad(S.key + ' between: nothing listed');
+  const want = [k - 1, k].flatMap((w) => SCH.forWeek(S, w).filter((g) => (S.type === 'music' ? g.k === 'music' : (g.k === 'prog' && (!g.pi || g.joined)) || ((g.k === 'signon' || g.k === 'signoff') && !g.n))).map((g) => weekStart(w) + (g.at0 != null && !g.joined ? g.at0 : g.s))).filter((t) => t >= from && t < to); // a talk show from its slot's start
+  if (!list.length && !BUILDING[S.key]) bad(S.key + ' between: nothing listed'); // a station still being built may have nothing in a stretch
   if (list.some((u, i) => u.at < from || u.at >= to || !(u.end > u.at) || (i && u.at < list[i - 1].end - 1e-6))) bad(`${S.key} between, at week ${k}: out of order, out of range, or overlapping`);
   if (list.map((u) => u.at).join() !== want.join()) bad(`${S.key} between, at week ${k}: lists ${list.length} starts, where its two weeks have ${want.length}`);
-  const up = SCH.upcoming(S, from, 3).filter((u) => u.at < to);
-  if (up.some((u, i) => !list[i] || Math.abs(u.at - list[i].at) > 1e-6)) bad(S.key + ' between: disagrees with upcoming');
+  // upcoming() lists what starts after its moment, between() what starts in [from, to): a program starting at from
+  // exactly (WEMP's Sunday Dreamland does, in the week the clocks go back) is between's and not upcoming's
+  const up = SCH.upcoming(S, from, 3).filter((u) => u.at < to), after = list.filter((u) => u.at > from);
+  if (up.some((u, i) => !after[i] || Math.abs(u.at - after[i].at) > 1e-6)) bad(S.key + ' between: disagrees with upcoming');
 }
 // week boundary continuity
 for (const k of BOUNDS) for (const S of STATIONS) { const b = weekStart(k); const c1 = SCH.at(S, b - 0.5), c2 = SCH.at(S, b + 0.5), z = c1.segs[c1.segs.length - 1]; if (c1.week !== k - 1 || c2.week !== k || c2.seg.s !== 0 || c1.base + z.s + z.d !== b) bad(`${S.key} week boundary into week ${k}`); }
 // Snapshots: every frozen week builds a clean schedule for that week.
 const audit = (label, S, segs) => {
   if (segs[0].s !== 0) bad(label + ' first seg not at 0');
-  for (let i = 0; i < segs.length; i++) { const g = segs[i]; if (!(g.d > 0)) bad(`${label} seg ${i} non-positive d`); if (i && Math.abs(segs[i - 1].s + segs[i - 1].d - g.s) > 1e-6) bad(`${label} gap/overlap at ${i}`); if (g.k === 'interval' && g.d > MAX_FILLER) bad(`${label}: ${Math.round(g.d)} s of interval signal`); }
+  for (let i = 0; i < segs.length; i++) { const g = segs[i]; if (!(g.d > 0)) bad(`${label} seg ${i} non-positive d`); if (i && Math.abs(segs[i - 1].s + segs[i - 1].d - g.s) > 1e-6) bad(`${label} gap/overlap at ${i}`); if (g.k === 'interval' && g.d > MAX_FILLER && !BUILDING[S.key]) bad(`${label}: ${Math.round(g.d)} s of interval signal`); }
   const last = segs[segs.length - 1]; if (Math.abs(last.s + last.d - lenOf(segs)) > 1e-6) bad(`${label} does not end at its week's end, ${lenOf(segs) / HOUR} hours`);
 };
 // The soft legal ID (src/stations.json schedule.softId: from the week of 7 Dec 2026, on the Taper's Section and
@@ -644,6 +686,7 @@ for (const n of snaps) {
     for (let i = 0; i < segs.length; i++) {
       const g = segs[i], nx = segs[i + 1];
       if (g.k !== 'id' && g.k !== 'imaging') continue;
+      if (S.type === 'talk') break; // a talk station's breaks keep its shows' clocks (tools/test_talk.js)
       if ((i === 0 && g.s === 0) || g.s + g.d > lenOf(segs) - 1e-6) continue; // astride the week's start or end: the week keeps its own part
       // a legal ID inside a program or atop a music station's hour: ID; a break before a program or a record: the
       // week's, less the load gap after it (or ID's, where clockAudit finds the program needed it: breakFor)

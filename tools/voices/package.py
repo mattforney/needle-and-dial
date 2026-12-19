@@ -58,7 +58,7 @@ def read_scripts(path=SCRIPTS):
                 continue
             cur = {'station': by_key[parts[0]], 'voice': parts[1], 'freq': ' '.join(parts[2:]), 'lines': []}
             out.append(cur)
-        elif cur and re.match(r'(legal|sweeper):', line):
+        elif cur and re.match(r'(legal|sweeper|trouble|signon|signoff):', line):  # trouble: the please-stand-by; signon, signoff: a daytimer's, one each
             kind, text = (x.strip() for x in line.split(':', 1))
             cur['lines'].append({'kind': kind, 'text': text})
         elif cur and re.match(r'year [\w-]+:', line):  # a sweeper for one year's week only (the Jukebox plays a year a week)
@@ -73,13 +73,13 @@ def read_scripts(path=SCRIPTS):
             p = head.split()
             cur['lines'].append({'kind': p[0], **({'name': p[1]} if len(p) > 1 else {}), 'text': text})
         else:
-            problems.append(f'line {n}: not a station, a legal ID, a sweeper, a year\'s line, a promo, an opener or a name: "{line}"')
+            problems.append(f'line {n}: not a station, a legal ID, a sweeper, a stand-by, a year\'s line, a promo, an opener or a name: "{line}"')
     if not city:
         problems.append('no "city:" line')
     for b in out:
         b.setdefault('city', city)
         S, k = b['station'], {'legal': 0, 'sweeper': 0}
-        name = S['name'].replace('\u2019', "'")
+        name = S['name'].replace('\u2019', "'").replace('/', ' ')  # WEMP's News/Talk is said News Talk
         seen, zones = set(), {}
         for L in b['lines']:
             if L.get('year'):
@@ -91,6 +91,8 @@ def read_scripts(path=SCRIPTS):
                 L['id'] = 'opener'
             elif L['kind'] == 'name':
                 L['id'] = f"name-{L['name']}"
+            elif L['kind'] in ('trouble', 'signon', 'signoff'):
+                L['id'] = L['kind']
             else:
                 k[L['kind']] += 1
                 L['id'] = f"{L['kind']}-{k[L['kind']]}"

@@ -1,7 +1,7 @@
 // Checks the repository's report form, .github/ISSUE_TEMPLATE/report.yml, against GitHub's form schema as
 // documented (GitHub only reports a bad form once it is on the default branch), for anyone with a GitHub account; and
 // that the radio's Report link, which writes an email instead (7 Dec 2026: no GitHub account needed), writes it to
-// reports@ with the lines tools/test_playback.js reads back (reportFields and reportURL in src/index.template.html).
+// reports@ with the lines tools/test_playback.js reads back (reportFields and reportURL in src/page/15-report.js).
 //
 //   node tools/test_report_form.js
 //
@@ -71,7 +71,7 @@ body.forEach((el, i) => {
 for (const k of ['reason', 'station', 'aired']) { const el = body.find((x) => x && x.id === k); if (!el || !(el.validations && el.validations.required)) bad(`"${k}" should be a required field`); }
 
 // ---- the radio's Report link: an email to reports@, with these lines, in this order
-const tpl = fs.readFileSync(path.join(ROOT, 'src/index.template.html'), 'utf8');
+const tpl = require('./page_source').template(); // the page, its script's parts joined (audit M9)
 const to = /const REPORT_TO = '([^']+)'/.exec(tpl);
 if (!to || to[1] !== 'reports@needleanddial.com') bad('REPORT_TO should be reports@needleanddial.com');
 if (!/function reportURL\(\) \{[\s\S]*?'mailto:' \+ REPORT_TO \+ '\?subject=' \+ encodeURIComponent\([\s\S]*?'&body='/.test(tpl)) bad('reportURL should write a mailto: link to REPORT_TO, its subject and body encoded');

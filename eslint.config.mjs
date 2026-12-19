@@ -5,8 +5,9 @@ import globals from 'globals';
 import js from '@eslint/js';
 const rules = { 'no-empty': 'off', 'no-unused-vars': ['warn', { args: 'none', caughtErrors: 'none' }] };
 export default [
-  // src/engine/*.js are one script, each using the others' names: ESLint reads them joined, in the page's script (page.js).
-  { ignores: ['dist/**', 'node_modules/**', 'src/engine/**'] },
+  // src/engine/*.js are one script, each using the others' names, and src/page/*.js the page's own (audit M9): ESLint
+  // reads them joined, in the page's script (page.js).
+  { ignores: ['dist/**', 'node_modules/**', 'src/engine/**', 'src/page/**'] },
   js.configs.recommended,
   // module: the engine's export to the tools, which it makes only where there is one (typeof module === 'object').
   { files: ['page.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, module: 'readonly' } }, rules },
