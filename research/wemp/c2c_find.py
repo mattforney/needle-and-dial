@@ -9,7 +9,7 @@ research/library/clocks_c2c.json.gz). So, for each night:
           else its deepest dip, else where the music starts;
   filled  where those leave a gap of one or more breaks (the night's own spacing, else the nights' together), the
           longest stretch of music, at least 6 seconds, within 4 minutes of where a break would be, at the same point.
-A night is measured when at least two in three of its breaks are music's, each is 15 to 27 minutes from the next (and the
+A night is measured when at least two in three of its breaks are music's, each is 17 to 25 minutes from the next (and the
 last as near the end), and no more than 12 in 100 of its seconds are music-like (a recording whose talk the measure
 can't tell from music can't be read this way); any other night keeps Coast to Coast AM's clock.
 
@@ -18,10 +18,11 @@ can't tell from music can't be read this way); any other night keeps Coast to Co
 prints each night's breaks and the spacing between them; --json writes them, {date: {"breaks": [[second, how], ...],
 "measured": true or false}}.
 
-On 18 Dec 2026 (the 18 nights the beta plays): a break every 21.0 minutes of recording, the nights together; 5 nights
-measured (20 Dec 1995, 26 Dec 1996, 17 Dec 1997, 29 Dec 1998, 25 Dec 2002), their breaks 18.4 to 23.4 minutes apart.
-The others keep the clock: on most, too few of the breaks have music that lasts (some, none at all: 23 and 24 Dec
-2006's; 14 Dec 1998's last hour has none), and 16 and 31 Dec 1999's sound too much like music throughout.
+On 18 Dec 2026 (the 18 nights the beta plays and the 6 of the week of 4 January): a break every 20.8 minutes of
+recording, the nights together; 7 nights measured (20 Dec 1995, 26 Dec 1996, 17 Dec 1997, 29 Dec 1998, 6 and 8 Jan 1999,
+25 Dec 2002), their breaks 18.4 to 23.4 minutes apart. The others keep the clock: on most, too few of the breaks have music that lasts (some, none at all:
+23 and 24 Dec 2006's; 14 Dec 1998's last hour has none), and 16 and 31 Dec 1999's and 4 Jan 2000's sound too much like
+music throughout or break too often.
 """
 import argparse, gzip, json, os, statistics as st
 
@@ -107,7 +108,7 @@ def measured(x, bs):
     if not bs or sum(v <= MUSIC_LEF for v in lef) > 0.12 * len(lef):
         return False
     ts = [t for t, _how in bs] + [len(x['lv'])]
-    return 3 * sum(h.startswith('music') for _t, h in bs) >= 2 * len(bs) and all(15 * 60 <= b - a <= 27 * 60 for a, b in zip(ts, ts[1:], strict=False))
+    return 3 * sum(h.startswith('music') for _t, h in bs) >= 2 * len(bs) and all(17 * 60 <= b - a <= 25 * 60 for a, b in zip(ts, ts[1:], strict=False))
 
 
 def main():
