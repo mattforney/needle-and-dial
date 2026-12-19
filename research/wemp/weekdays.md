@@ -152,7 +152,7 @@ Clock: top 0:00 for 6:00, float 12:00 for 4:10, hard 29:50 for 4:10, float 42:00
 | Fri 18 Dec 2026 | Fri 18 Dec 2009 | same date, 2009 | 2.06 | 3 | — |
 | Mon 21 Dec 2026 | Mon 21 Dec 2009 | same date, 2009 | 2.05 | 3 | — (its own points: 12 segments) |
 | Tue 22 Dec 2026 | Tue 22 Dec 2009 | same date, 2009 | 2.05 | 3 | — (its own points: 12 segments) |
-| Wed 23 Dec 2026 | Wed 23 Dec 2009 | same date, 2009 | 2.06 | 3 | — (its own points: 11 segments) |
+| Wed 23 Dec 2026 | Wed 23 Dec 2009 | same date, 2009 | 2.06 | 3 | — (its own points: 12 segments) |
 | Thu 24 Dec 2026 | Thu 23 Dec 1999 | same weekday, 1999, 1 day earlier | 1.94 | 3 | — (its own points: 12 segments) |
 | Fri 25 Dec 2026 | Fri 22 Dec 2000 | same weekday, 2000, 3 days earlier | 1.94 | 3 | 16 min |
 | Mon 28 Dec 2026 | Mon 28 Dec 2009 | same date, 2009 | 2.06 | 3 | — |
@@ -165,7 +165,7 @@ What's cut and the breaks cut out of the recording, minutes and seconds into eac
 
 - Mon 21 Dec 2009: hour 1, breaks at 14:20, 20:33, 32:14; hour 2, breaks at 15:41, 20:36, 34:35; hour 3, breaks at 11:48, 20:26, 37:23
 - Tue 22 Dec 2009: hour 1, breaks at 15:11, 20:29, 34:08; hour 2, breaks at 15:22, 20:38, 35:35; hour 3, breaks at 13:26, 20:33, 38:08
-- Wed 23 Dec 2009: hour 1, breaks at 14:40, 20:51, 36:40; hour 2, breaks at 12:28, 20:37, 29:54; hour 3, breaks at 20:35, 32:00
+- Wed 23 Dec 2009: hour 1, breaks at 14:40, 20:51, 36:40; hour 2, breaks at 12:28, 20:37, 29:54; hour 3, breaks at 14:23, 20:35, 32:00
 - Thu 23 Dec 1999: hour 1, breaks at 10:48, 17:55, 31:55; hour 2, breaks at 11:05, 17:57, 32:33; hour 3, breaks at 10:06, 17:55, 31:12
 - Wed 29 Dec 1999: hour 1, 0:00–2:57; breaks at 13:51, 20:38, 35:26; hour 2, breaks at 9:58, 17:55, 33:23; hour 3, breaks at 9:55, 17:50, 29:41
 

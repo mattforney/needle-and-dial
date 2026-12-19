@@ -159,6 +159,7 @@
   "heard": [
    [3, 7, "keep", "Hendrie's opening"],
    [821, 823, "keep", "part of the show"],
+   [863, 863, "break", "the break point, where the music fades out (his call of 18 Dec 2026, evening)"],
    [1227, 1235, "keep", "the bottom-of-the-hour bumper"],
    [1235, 1235, "break", "the break point"],
    [1439, 1442, "keep", "part of the show"],
