@@ -328,7 +328,9 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   measured when two in three of its breaks are music's and each is 17 to 25 minutes from the next). Cut there, each
   hour's first part plays from :06 and its second from :34, where the clock's bottom break ends; the breaks between
   fill what the parts leave, and the clock's two floats go (`own_pieces()`). Of the beta's nights, 25 and 29 Dec play
-  so, and Saturday 26 Dec's 1996 night; 17 and 20 Dec, in the week on the air, kept the clock. `tools/test_wemp_draft.py` tests the draft;
+  so, and Saturday 26 Dec's 1996 night; in the week on the air, 17 Dec had played on the clock, and Saturday 19 Dec's
+  20 Dec 1995 went on his own breaks at Matt's word of 18 Dec 2026 (night), in `catalog/wemp.json` and the week's
+  snapshot. `tools/test_wemp_draft.py` tests the draft;
   `research/wemp/weeknights.md` is the beta's three weeks.
 - **WEMP's weekdays** (Matt's calls of 10 Dec 2026, night), Eastern: This Morning with Gordon Deal 5 to 6 AM, Imus in
   the Morning 6 to 10, Rush Limbaugh 3 to 6 PM (heard from KOTW's sign-off), Tom Leykis 6 to 10 PM, Phil Hendrie 10 PM to
@@ -356,8 +358,8 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   Phil Hendrie's of 21, 22 and 23 Dec 2009, 23 Dec 1999 and 29 Dec 1999 on Monday 21, Tuesday 22, Wednesday 23,
   Thursday 24 and Wednesday 30 December (Matt's notes of 17 and 18 Dec 2026 on their three hours,
   `research/wemp/hendrie_heard.json`), and his of 28 and 29 Dec 2009 on Monday 28 and Tuesday 29 December (Matt's marks
-  of 18 Dec 2026 on the listening page's clips, where its finder had placed their breaks or couldn't decide; three of
-  their hours, the 28th's third and the 29th's first and second, have only their first two breaks yet): an hour a file with
+  of 18 Dec 2026 on the listening page's clips, where its finder had placed their breaks or couldn't decide, and his
+  marks and note that night on three hours' third breaks, the 29th's hour two's at 39:03-39:04, its segment running long): an hour a file with
   its breaks cut out of the recording, in 1999 each a join where his bumper music going out jumps to the music coming
   back, in 2009 where the music fades and a new song starts, the bottom of the hour's after his sweeper; from :06 each
   stretch due where it was, the three breaks an hour taking what the hour lacks so its closing bumper ends at :59, 29
