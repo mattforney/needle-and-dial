@@ -359,9 +359,13 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   Thursday 24 and Wednesday 30 December (Matt's notes of 17 and 18 Dec 2026 on their three hours,
   `research/wemp/hendrie_heard.json`), and his of 28 and 29 Dec 2009 on Monday 28 and Tuesday 29 December (Matt's marks
   of 18 Dec 2026 on the listening page's clips, where its finder had placed their breaks or couldn't decide, and his
-  marks and note that night on three hours' third breaks, the 29th's hour two's at 39:03-39:04, its segment running long): an hour a file with
+  marks and note that night on three hours' third breaks, the 29th's hour two's at 39:03-39:04, its segment running long), and his of 22 Dec 2000 and 4 Jan 2002 on Friday 25
+  December and Friday 1 January (Matt's notes of 19 Dec 2026 on the music the listening page showed in their hours: nine
+  breaks, where the music fades out and fades into a new song; the other nine found the same way, as he asked for 22 Dec
+  2000's hour one, three an hour about 10, 20 and 30 minutes in): an hour a file with
   its breaks cut out of the recording, in 1999 each a join where his bumper music going out jumps to the music coming
-  back, in 2009 where the music fades and a new song starts, the bottom of the hour's after his sweeper; from :06 each
+  back, in 2000 and 2002 where the music fades into a moment's silence and a new song starts, in 2009 where the music
+  fades and a new song starts, the bottom of the hour's after his sweeper; from :06 each
   stretch due where it was, the three breaks an hour taking what the hour lacks so its closing bumper ends at :59, 29
   Dec 1999's first three minutes, off the air, trimmed. Four breaks Matt didn't name are found from what he did: 29 Dec
   1999's hour one's second, where he said the hour's second half begins; 21 Dec 2009's hour three's first, which he

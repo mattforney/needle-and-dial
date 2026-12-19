@@ -139,7 +139,7 @@ Clock: top 0:00 for 6:00, float 12:00 for 5:40, hard 29:50 for 4:10, float 42:00
 
 39.3 min an hour in its recordings: floats of 4:10.
 
-On its own points (`tools/wemp_weekdays.py`'s `heard_hours()`, `tools/wemp_points.py`'s `hour_points()`) where Matt heard its breaks, 7 of its 15 days: an hour a file, its breaks cut out of the recording (his calls on 23 and 29 Dec 1999's and 21, 22, 23, 28 and 29 Dec 2009's three hours, `research/wemp/hendrie_heard.json`): in 1999 each a join where the bumper music going out jumps to the music coming back, in 2009 where the music fades and a new song starts; from :06, each stretch due where it was, the breaks taking what the hour lacks, its last stretch, the closing bumper, ending at :59; an off-air start he cut trimmed. A day he hasn't heard plays on its clock:
+On its own points (`tools/wemp_weekdays.py`'s `heard_hours()`, `tools/wemp_points.py`'s `hour_points()`) where Matt heard its breaks, 9 of its 15 days: an hour a file, its breaks cut out of the recording (his calls on 23 and 29 Dec 1999's, 22 Dec 2000's, 4 Jan 2002's and 21, 22, 23, 28 and 29 Dec 2009's three hours, `research/wemp/hendrie_heard.json`): in 1999 each a join where the bumper music going out jumps to the music coming back, in 2000 and 2002 where the music fades into a moment's silence and a new song starts, in 2009 where the music fades and a new song starts; from :06, each stretch due where it was, the breaks taking what the hour lacks, its last stretch, the closing bumper, ending at :59; an off-air start he cut trimmed. A day he hasn't heard plays on its clock:
 
 Clock: top 0:00 for 6:00, float 12:00 for 4:10, hard 29:50 for 4:10, float 42:00 for 4:10, hard 57:50 for 2:10; the slot holds 1.97 h of the show.
 
@@ -154,12 +154,12 @@ Clock: top 0:00 for 6:00, float 12:00 for 4:10, hard 29:50 for 4:10, float 42:00
 | Tue 22 Dec 2026 | Tue 22 Dec 2009 | same date, 2009 | 2.05 | 3 | — (its own points: 12 segments) |
 | Wed 23 Dec 2026 | Wed 23 Dec 2009 | same date, 2009 | 2.06 | 3 | — (its own points: 12 segments) |
 | Thu 24 Dec 2026 | Thu 23 Dec 1999 | same weekday, 1999, 1 day earlier | 1.94 | 3 | — (its own points: 12 segments) |
-| Fri 25 Dec 2026 | Fri 22 Dec 2000 | same weekday, 2000, 3 days earlier | 1.94 | 3 | 16 min |
+| Fri 25 Dec 2026 | Fri 22 Dec 2000 | same weekday, 2000, 3 days earlier | 1.94 | 3 | — (its own points: 12 segments) |
 | Mon 28 Dec 2026 | Mon 28 Dec 2009 | same date, 2009 | 2.06 | 3 | — (its own points: 12 segments) |
 | Tue 29 Dec 2026 | Tue 29 Dec 2009 | same date, 2009 | 2.05 | 3 | — (its own points: 12 segments) |
 | Wed 30 Dec 2026 | Wed 29 Dec 1999 (what Matt cut: 3 min) | same weekday, 1999, 1 day earlier | 1.92 | 3 | — (its own points: 12 segments) |
 | Thu 31 Dec 2026 | Thu 31 Dec 1998 | same date, 1998 | 1.79 | 1 | 26 min |
-| Fri 01 Jan 2027 | Fri 04 Jan 2002 | same weekday, 2002, 3 days later | 1.96 | 3 | 16 min |
+| Fri 01 Jan 2027 | Fri 04 Jan 2002 | same weekday, 2002, 3 days later | 1.96 | 3 | — (its own points: 12 segments) |
 
 What's cut and the breaks cut out of the recording, minutes and seconds into each hour's file:
 
@@ -167,7 +167,9 @@ What's cut and the breaks cut out of the recording, minutes and seconds into eac
 - Tue 22 Dec 2009: hour 1, breaks at 15:11, 20:29, 34:08; hour 2, breaks at 15:22, 20:38, 35:35; hour 3, breaks at 13:26, 20:33, 38:08
 - Wed 23 Dec 2009: hour 1, breaks at 14:40, 20:51, 36:40; hour 2, breaks at 12:28, 20:37, 29:54; hour 3, breaks at 14:23, 20:35, 32:00
 - Thu 23 Dec 1999: hour 1, breaks at 10:48, 17:55, 31:55; hour 2, breaks at 11:05, 17:57, 32:33; hour 3, breaks at 10:06, 17:55, 31:12
+- Fri 22 Dec 2000: hour 1, breaks at 11:36, 19:59, 33:29; hour 2, breaks at 10:32, 20:04, 30:24; hour 3, breaks at 10:41, 19:55, 28:35
 - Mon 28 Dec 2009: hour 1, breaks at 13:09, 20:35, 36:03; hour 2, breaks at 14:02, 20:29, 34:18; hour 3, breaks at 14:20, 20:59, 37:51
 - Tue 29 Dec 2009: hour 1, breaks at 15:19, 20:24, 38:53; hour 2, breaks at 14:38, 20:35, 39:04; hour 3, breaks at 15:47, 20:25, 33:47
 - Wed 29 Dec 1999: hour 1, 0:00–2:57; breaks at 13:51, 20:38, 35:26; hour 2, breaks at 9:58, 17:55, 33:23; hour 3, breaks at 9:55, 17:50, 29:41
+- Fri 04 Jan 2002: hour 1, breaks at 13:23, 19:45, 32:23; hour 2, breaks at 10:32, 20:10, 26:28; hour 3, breaks at 9:56, 20:14, 29:34
 

@@ -1,4 +1,4 @@
-{"_": "Matt's listening notes on The Phil Hendrie Show, each [from, to, his call, what he heard] in seconds into the hour's file, from the second a thing is first heard in to the second it's last heard in: his notes of 17 Dec 2026 on 23 Dec 1999's three hours, and of 18 Dec 2026 on 29 Dec 1999's and 21, 22 and 23 Dec 2009's, and his marks of 18 Dec 2026 on the listening page's clips of 28 and 29 Dec 2009 (the finder's breaks he marked right; spots it couldn't decide he marked a break, or not; where he said the songs switch a few seconds past a clip, the join found there), and his marks and note later that night on their three hours' third breaks, the stretches research/wemp/listen.py showed him. Each hour has its breaks cut out of the recording, a join each: in 1999, where Hendrie's bumper music going out jumps to the music coming back; in 2009, where the music fades out and a new song starts, the bottom of the hour's after the sweeper he played before it and before the top of the hour. A \"break\" call names the two seconds a join falls between, or the one it falls at. \"found\": a break Matt didn't name, found here from what he did: 29 Dec 1999's hour one, where he said its second half begins; 21 Dec 2009's hour three's first, which he asked to be found from how its hours before were laid out; 22 Dec 2009's hour three's third and 23 Dec 2009's hour two's first, which he didn't name. His notes of 18 Dec 2026: the original run of his show ended in 2006; the program he began in 2007 aired 1 to 4 AM Eastern, not 10 PM to 1 AM, as a traditional talk show until he brought back his original format in 2009; all his shows from 2007 on ran on another clock than those of 2006 and before. tools/wemp_weekdays.py heard_hours() puts a day whose every hour he heard on its own points.",
+{"_": "Matt's listening notes on The Phil Hendrie Show, each [from, to, his call, what he heard] in seconds into the hour's file, from the second a thing is first heard in to the second it's last heard in: his notes of 17 Dec 2026 on 23 Dec 1999's three hours, and of 18 Dec 2026 on 29 Dec 1999's and 21, 22 and 23 Dec 2009's, and his marks of 18 Dec 2026 on the listening page's clips of 28 and 29 Dec 2009 (the finder's breaks he marked right; spots it couldn't decide he marked a break, or not; where he said the songs switch a few seconds past a clip, the join found there), and his marks and note later that night on their three hours' third breaks, the stretches research/wemp/listen.py showed him; and his notes of 19 Dec 2026 on the music that page showed in 22 Dec 2000's and 4 Jan 2002's three hours (where the music fades out and fades into a new song, a commercial break; their intro music, and 22 Dec 2000's hour three's outro, not to cut). Each hour has its breaks cut out of the recording, a join each: in 1999, where Hendrie's bumper music going out jumps to the music coming back; in 2000 and 2002, where the music fades into a moment's silence (-72 dB or under; in 2002 mostly digital silence) and a new song starts; in 2009, where the music fades out and a new song starts, the bottom of the hour's after the sweeper he played before it and before the top of the hour. A \"break\" call names the two seconds a join falls between, or the one it falls at. \"found\": a break Matt didn't name, found here from what he did: 29 Dec 1999's hour one, where he said its second half begins; 21 Dec 2009's hour three's first, which he asked to be found from how its hours before were laid out; 22 Dec 2009's hour three's third and 23 Dec 2009's hour two's first, which he didn't name; and 22 Dec 2000's and 4 Jan 2002's others, found the same way, as he asked for 22 Dec 2000's hour one: in each hour, the other places where the music fades steadily over a few seconds into such a silence and the next song starts, three breaks an hour about 10, 20 and 30 minutes in, as 1999's and 2009's hours have (4 Jan 2002's hour three's first has no music beside it, but its silence is digital, as three of the four joins he heard that night are). His notes of 18 Dec 2026: the original run of his show ended in 2006; the program he began in 2007 aired 1 to 4 AM Eastern, not 10 PM to 1 AM, as a traditional talk show until he brought back his original format in 2009; all his shows from 2007 on ran on another clock than those of 2006 and before. tools/wemp_weekdays.py heard_hours() puts a day whose every hour he heard on its own points.",
 "phs1999": {
  "Phil Hendrie Show - 1999-12-23 - Hour 1.mp3": {
   "heard": [
@@ -205,5 +205,46 @@
    [1225, 1225, "break", "the break point: the finder placed it there and he marked it right on the listening page"],
    [2027, 2027, "break", "the break point: a spot the finder couldn’t decide, which he marked a break on the listening page"]],
   "found": [
-   [946, 947, "break", "the first break's join: he heard the music fade out and switch songs a few seconds after his 15:36 clip (15:26-15:46); at 15:46 the sound dips 4 dB between the music and a recurring bumper starting at 15:47"]]}}
+   [946, 947, "break", "the first break's join: he heard the music fade out and switch songs a few seconds after his 15:36 clip (15:26-15:46); at 15:46 the sound dips 4 dB between the music and a recurring bumper starting at 15:47"]]}},
+"phil-hendrie-show-2000-02-18-hour-1": {
+ "Phil Hendrie Show - 2000-12-22 - Hour 1.mp3": {
+  "heard": [
+   [695, 696, "break", "the break point, from his note of 19 Dec 2026 on the music at 11:37-11:47: the music fades out and fades into another song, a commercial break; it fades into silence at 11:36 (-72 dB), the next song after it"]],
+  "found": [
+   [1198, 1199, "break", "found the same way, as he asked: the music fades into silence at 19:58 (-76 dB), the next song after it; the hour's second break"],
+   [2008, 2009, "break", "found the same way, as he asked: the music fades into silence at 33:29 (-72 dB), the next song after it; the hour's third break"]]},
+ "Phil Hendrie Show - 2000-12-22 - Hour 2.mp3": {
+  "heard": [
+   [1, 15, "keep", "intro music, not to cut (his note)"],
+   [631, 632, "break", "the break point, from his note of 19 Dec 2026 on the music at 10:25-10:43: the music fades out and fades into a new song, a commercial break; it fades into silence at 10:32 (-78 dB), the next song after it"],
+   [1823, 1824, "break", "the break point, from his note of 19 Dec 2026 on the music at 30:18-30:32: the music fades out and fades into a new song, a commercial break; it fades into silence at 30:24 (-79 dB), the next song after it"]],
+  "found": [
+   [1203, 1204, "break", "found the same way: the music fades into silence at 20:03 (-76 dB), the next song after it; the hour's second break"]]},
+ "Phil Hendrie Show - 2000-12-22 - Hour 3.mp3": {
+  "heard": [
+   [1, 19, "keep", "intro music, not to cut (his note)"],
+   [1194, 1195, "break", "the break point, from his note of 19 Dec 2026 on the music at 19:57-20:05: the music fades out and fades into a new song, a commercial break; it fades into silence at 19:55 (-72 dB), the next song after it"],
+   [1714, 1715, "break", "the break point, from his note of 19 Dec 2026 on the music at 28:36-28:45: the music fades out and fades into a new song, a commercial break; it fades into silence at 28:34 (-79 dB), the next song after it"],
+   [2297, 2312, "keep", "what sounds like the hour's outro music, not to cut (his note)"]],
+  "found": [
+   [640, 641, "break", "found the same way: the music fades into silence at 10:40 (-74 dB), the next song after it; the hour's first break"]]}},
+"phil-hendrie-show-2002-08-20": {
+ "Phil Hendrie Show - 2002-01-04 - Hour 1.mp3": {
+  "heard": [
+   [802, 803, "break", "the break point, from his note of 19 Dec 2026 on the music at 13:26-13:37: the music fades out and fades into a new song, a commercial break; it fades into silence at 13:22 (-77 dB), the next song after it"],
+   [1942, 1943, "break", "the break point, from his note of 19 Dec 2026 on the music at 32:08-32:20: the music fades out and fades into a new song, a commercial break; it fades into silence at 32:23 (-94 dB), the next song after it"]],
+  "found": [
+   [1184, 1185, "break", "found the same way: the music fades into silence at 19:45 (-84 dB), the next song after it; the hour's second break"]]},
+ "Phil Hendrie Show - 2002-01-04 - Hour 2.mp3": {
+  "heard": [
+   [1209, 1210, "break", "the break point, from his note of 19 Dec 2026 on the music at 19:56-20:22: the music fades out and fades into a new song, a commercial break; it fades into silence at 20:09 (-100 dB), the next song after it"]],
+  "found": [
+   [631, 632, "break", "found the same way: the music fades into silence at 10:31 (-96 dB), the next song after it; the hour's first break"],
+   [1587, 1588, "break", "found the same way: the music fades into silence at 26:28 (-83 dB), the next song after it; the hour's third break"]]},
+ "Phil Hendrie Show - 2002-01-04 - Hour 3.mp3": {
+  "heard": [
+   [1213, 1214, "break", "the break point, from his note of 19 Dec 2026 on the music at 20:16-20:35: the music fades out and fades into a new song, a commercial break; it fades into silence at 20:14 (-99 dB), the next song after it"]],
+  "found": [
+   [595, 596, "break", "found the same way: the sound fades into a digital silence at 9:55 (-97 dB), as three of the four joins he heard that night do, though no music is beside it; the hour's first break, about 10 minutes in"],
+   [1773, 1774, "break", "found the same way: the music fades into silence at 29:34 (-81 dB), the next song after it; the hour's third break"]]}}
 }
