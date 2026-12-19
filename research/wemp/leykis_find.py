@@ -175,7 +175,7 @@ def breaks(x, rec, M, aircheck):
         if e0 >= secs - 1:
             end, why = secs, 'to the end of the file'
         elif back:
-            end, why = back[0][0], f'where a stretch of the show starts'
+            end, why = back[0][0], 'where a stretch of the show starts'
         else:
             end = e0 + (M['tail_short'] if short else M['tail_spot'])
             why = (f'{M["tail_short"]:.0f} s after its last jingle, for the traffic report after it' if short
@@ -262,7 +262,7 @@ def checks(files, K, air, found, calls):
                 items.append({'t': round(a), 'kind': 'placed', 'why': f'the break’s start? {how}'})
             if b < x['secs']:
                 items.append({'t': round(b), 'kind': 'placed', 'why': f'Leykis back? {why}'})
-        for s, t, c, _kd in unsure(x, K[k], found[k], k in air, occ):
+        for s, t, _c, _kd in unsure(x, K[k], found[k], k in air, occ):
             items.append({'t': round(s), 'kind': 'unsure', 'why': f'a break the scan missed? {round(t - s)} s here recur only on KLSX’s airchecks, '
                           'away from the breaks it found'})
         if items:
