@@ -22,8 +22,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # His marks of 18 Dec 2026 settled 25 Dec 2002's every break (CHECK_C2C, the night checked whole) and one of each other
 # measured night (CHECKED_C2C), and placed Hendrie's 28 and 29 Dec but for three hours' third breaks, which his marks
 # and note later that night settled. Hendrie's 22 Dec 2000 and 4 Jan 2002 left at his notes of 19 Dec 2026 on their music,
-# their hours on their own breaks (own-clocks' research/wemp/hendrie_heard.json): the breaks he didn't name, found the
-# same way, are the clips to mark now.
+# their hours on their own breaks (own-clocks' research/wemp/hendrie_heard.json); the breaks he didn't name, found the
+# same way, came on as clips, and his marks that afternoon called all nine right: no clips are left.
 # A night the measuring run measures from now on comes on with one of its breaks, at random (SAMPLE), to keep checking.
 CHECK_C2C = []
 CHECKED_C2C = {'1995-12-20', '1996-12-26', '1997-12-17', '1998-12-29', '1999-01-06', '1999-01-08', '2002-12-25'}
