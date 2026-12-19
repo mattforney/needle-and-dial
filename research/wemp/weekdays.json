@@ -2929,55 +2929,67 @@
     "p": [
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4|0|397.6"
+      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4|0|411"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4|623.3|1374.8"
+      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4|671|1369"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4|1674.9|2369.8"
+      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4|1682|2298"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4|2459.8|2779.2"
+      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4|2498|2801"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4|2995.6|3178.9"
+      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4|2997|3133"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031226_hr2.bestof.mp3|3179|Friday 26 December 2003, part 2 of 4|0|758.1"
+      "e": "leykis20031226_hr2.bestof.mp3|3179|Friday 26 December 2003, part 2 of 4|0|771.3"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031226_hr2.bestof.mp3|3179|Friday 26 December 2003, part 2 of 4|1032.3|1381.6"
+      "e": "leykis20031226_hr2.bestof.mp3|3179|Friday 26 December 2003, part 2 of 4|1073.5|1357.1"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031226_hr2.bestof.mp3|3179|Friday 26 December 2003, part 2 of 4|1681.8|2184.8"
+      "e": "leykis20031226_hr2.bestof.mp3|3179|Friday 26 December 2003, part 2 of 4|1686|2161.9"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031226_hr2.bestof.mp3|3179|Friday 26 December 2003, part 2 of 4|2280.5|2648.3"
+      "e": "leykis20031226_hr2.bestof.mp3|3179|Friday 26 December 2003, part 2 of 4|2321.7|2632"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031226_hr2.bestof.mp3|3179|Friday 26 December 2003, part 2 of 4|2828.6|3179.3"
+      "e": "leykis20031226_hr2.bestof.mp3|3179|Friday 26 December 2003, part 2 of 4|2832.8|3149.7"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031226_hr3.bestof.mp3|2468|Friday 26 December 2003, part 3 of 4|0|857.1"
+      "e": "leykis20031226_hr3.bestof.mp3|2468|Friday 26 December 2003, part 3 of 4|0|871.2"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031226_hr3.bestof.mp3|2468|Friday 26 December 2003, part 3 of 4|1085.9|2468.4"
+      "e": "leykis20031226_hr3.bestof.mp3|2468|Friday 26 December 2003, part 3 of 4|1174.3|2438.4"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
       "e": "leykis20031226_hr4.bestof.mp3|1902|Friday 26 December 2003, part 4 of 4"
+     },
+     {
+      "i": "tom-leykis-klsx-show-pt-3",
+      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4 (again, from the top)|0|411"
+     },
+     {
+      "i": "tom-leykis-klsx-show-pt-3",
+      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4 (again, from the top)|671|1369"
+     },
+     {
+      "i": "tom-leykis-klsx-show-pt-3",
+      "e": "leykis20031226_hr1.bestof.mp3|3179|Friday 26 December 2003, part 1 of 4 (again, from the top)|1682|1834"
      }
     ]
    },
@@ -3263,7 +3275,19 @@
     "p": [
      {
       "i": "tom-leykis-klsx-show-pt-3",
-      "e": "leykis20031229_hr1.commitment.mp3|3179|Monday 29 December 2003, part 1 of 4"
+      "e": "leykis20031229_hr1.commitment.mp3|3179|Monday 29 December 2003, part 1 of 4|0|763.6"
+     },
+     {
+      "i": "tom-leykis-klsx-show-pt-3",
+      "e": "leykis20031229_hr1.commitment.mp3|3179|Monday 29 December 2003, part 1 of 4|1031.1|1375.9"
+     },
+     {
+      "i": "tom-leykis-klsx-show-pt-3",
+      "e": "leykis20031229_hr1.commitment.mp3|3179|Monday 29 December 2003, part 1 of 4|1734.5|2701.2"
+     },
+     {
+      "i": "tom-leykis-klsx-show-pt-3",
+      "e": "leykis20031229_hr1.commitment.mp3|3179|Monday 29 December 2003, part 1 of 4|2884.9|3133"
      },
      {
       "i": "tom-leykis-klsx-show-pt-3",
@@ -3276,6 +3300,14 @@
      {
       "i": "tom-leykis-klsx-show-pt-3",
       "e": "leykis20031229_hr4.previouslygay.mp3|2025|Monday 29 December 2003, part 4 of 4"
+     },
+     {
+      "i": "tom-leykis-klsx-show-pt-3",
+      "e": "leykis20031229_hr1.commitment.mp3|3179|Monday 29 December 2003, part 1 of 4 (again, from the top)|0|764"
+     },
+     {
+      "i": "tom-leykis-klsx-show-pt-3",
+      "e": "leykis20031229_hr1.commitment.mp3|3179|Monday 29 December 2003, part 1 of 4 (again, from the top)|1031.1|1255.1"
      }
     ]
    },
@@ -4445,7 +4477,7 @@
      },
      {
       "i": "TomLeykis",
-      "e": "leykis20040102_hr3.bestof.mp3|2150|Friday 2 January 2004, part 3 of 4"
+      "e": "leykis20040102_hr3.bestof.mp3|2150|Friday 2 January 2004, part 3 of 4|0|2104.6"
      },
      {
       "i": "TomLeykis",
@@ -4453,7 +4485,7 @@
      },
      {
       "i": "TomLeykis",
-      "e": "leykis20040102_hr1.bestof.mp3|2158|Friday 2 January 2004, part 1 of 4 (again, from the top)|0|1118"
+      "e": "leykis20040102_hr1.bestof.mp3|2158|Friday 2 January 2004, part 1 of 4 (again, from the top)|0|1164"
      }
     ]
    },

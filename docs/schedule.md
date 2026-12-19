@@ -341,7 +341,11 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   playable mornings are June and July 2022's). A day counts with at least the show's least of it and no more than its
   slot's hours and a quarter, no guest host named, and once. A day's recordings air whole but for the stretches
   `research/wemp/cuts.json` takes out (Matt's call of 12 Dec 2026: Tom Leykis's Christmas best-of of 26 Dec 2003 keeps
-  the show and loses its ads, nine breaks and 32 minutes as measured). Each file plays as long as the clocks survey
+  the show and loses its ads; from his notes of 19 Dec 2026, each break of its first hour, from its exact break point to
+  where the recording returns to Leykis, `research/wemp/leykis_heard.json`; and on the KLSX airchecks he hasn't heard,
+  26 Dec 2003's other hours, 29 Dec 2003's first and the station's last seconds in 2 Jan 2004's third, the breaks
+  `research/wemp/leykis_find.py` finds from his calls, where the station's commercials and jingles recur, each start and
+  end a clip on the listening page to mark; the days posted with their breaks edited out have nothing to cut). Each file plays as long as the clocks survey
   measured it where it did (`research/library/clocks_<show>.json.gz`, each file decoded whole; Matt's call of 17 Dec
   2026), not as long as the Archive lists it: 1999's Hendrie hours run 11 seconds past their listed length and his Rose
   Parade of 1998 30, three of Leykis's days 10 to 15 seconds a file, and Limbaugh's hours end 4 seconds short of theirs;

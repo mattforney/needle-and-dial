@@ -10,8 +10,9 @@ Matt's calls of 10 Dec 2026 (night). WEMP's weekdays, in Eastern time:
 Art Bell's Coast to Coast AM has 1 to 5 AM (tools/wemp_draft.py). From 10 AM to 3 PM WEMP is never heard: KOTW has 840
 then all year (its sign-on is between 6:33 and 8:47 AM Eastern, its sign-off between 5:38 and 9:51 PM).
 
-A day's recordings play whole but for what research/wemp/cuts.json takes out of them (Tom Leykis's Christmas best-of of
-26 Dec 2003 loses its ads, as measured; the hours counted are what airs), each file as long as the clocks survey measured
+A day's recordings play whole but for what research/wemp/cuts.json takes out of them (Tom Leykis's KLSX airchecks lose the
+station's breaks: 26 Dec 2003's first hour as Matt called them, the rest as research/wemp/leykis_find.py finds them from
+his calls; the hours counted are what airs), each file as long as the clocks survey measured
 it where it did (DATA/clocks_<show>.json.gz, each file decoded whole; Matt's call of 17 Dec 2026), not as long as the
 Archive lists it: the Archive lists 1999's Hendrie hours 11 seconds short and his Rose Parade of 1998 30, three of
 Leykis's days 10 to 15 seconds an hour short, and Limbaugh's hours 4 seconds long. Which day plays, and each show's
