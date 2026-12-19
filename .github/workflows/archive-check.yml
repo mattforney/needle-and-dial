@@ -11,11 +11,13 @@ on:
   # starts this repository's timed runs hours late or not at all (7½ to 17 hours late, every one from 29 Nov to 6 Dec,
   # and Sunday 6 Dec's not at all), while one started by hand starts at once. The timed runs are backstops, for a
   # Saturday the task doesn't run: each does only what is still undone, so nothing once next week is drafted and on
-  # the site, and the earliest still lands before Monday when GitHub is 17 hours late.
+  # the site, and nothing at all unless next week starts within 48 hours. All three start before the week turns on
+  # Monday even 17 hours late. The third was at 14:17 UTC on Sunday, which crosses the turn whenever GitHub is more
+  # than 14 h 43 min late; a run that started seven minutes into the week of 14 Dec drafted the week after (audit O10).
   schedule:
     - cron: '17 14 * * 6' # Saturdays 14:17 UTC (8:17 AM Central)
+    - cron: '17 20 * * 6' # Saturdays 20:17 UTC (2:17 PM Central)
     - cron: '47 1 * * 0'  # Sundays 01:47 UTC (Saturday 7:47 PM Central)
-    - cron: '17 14 * * 0' # Sundays 14:17 UTC (8:17 AM Central)
   workflow_dispatch:
     inputs:
       items:
@@ -35,9 +37,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Everything, for a run started by hand (Saturday's, by the weekly task). A timed run, a backstop, runs the whole
-  # check only if next week has no snapshot on main, only the republishing if the live page lacks one main has, and
-  # nothing otherwise, so one GitHub starts hours late can't draft next week again after it was looked over.
+  # Everything, for a run started by hand (Saturday's, by the weekly task). A timed run, a backstop, does nothing unless
+  # next week starts within 48 hours; then it runs the whole check only if next week has no snapshot on main, only the
+  # republishing if the live page lacks main's draft of a week, and nothing otherwise (tools/site_check.py, backstop).
+  # So one GitHub starts after the week has turned can't take the week after for next week and draft it days early, as
+  # Monday 14 Dec's did (audit O10).
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -54,8 +58,8 @@ jobs:
         run: |
           if [ "$EVENT" != schedule ]; then todo=all
           else
-            status=$(python3 tools/site_check.py --report dist/site-check.md > /dev/null; grep -o 'site-check:[a-z]*' dist/site-check.md | cut -d: -f2)
-            case "$status" in ok) todo=none ;; undrafted) todo=all ;; *) todo=publish ;; esac
+            todo=$(python3 tools/site_check.py --report dist/site-check.md --plan)
+            case "$todo" in all|publish|none) ;; *) echo "The site check gave no plan: $todo"; exit 1 ;; esac
           fi
           echo "todo=$todo" >> "$GITHUB_OUTPUT"
           echo "This run: $todo"

@@ -1888,6 +1888,9 @@ WEEKDAY_SHOWS = {
                  r'steyn|walter williams|todd herman|ken matthews|mark belling|roger hedgecock|jason lewis|buck sexton|clay travis|brian kilmeade|tom sullivan'),
     'leykis': ('The Tom Leykis Show', 'mediatype:audio AND (title:leykis OR creator:leykis)', ''),
     'hendrie': ('The Phil Hendrie Show', 'mediatype:audio AND (title:hendrie OR creator:hendrie)', ''),
+    # the seventh pass (11 Dec): Leo Laporte's weekend show, read as the weekday shows are (Matt's call of 10 Dec: Laporte
+    # on WEMP's weekend afternoons); "Jake the Tech Guy" is someone else's podcast
+    'laporte': ('The Tech Guy', 'mediatype:audio AND title:"tech guy" AND NOT title:jake', ''),
 }
 GUEST = r'guest host|sitting in|fill(ing)?[ -]in for|in for (rush|imus|tom|phil)\b'
 MONTHS = {m: i + 1 for i, m in enumerate(('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'))}
@@ -2015,6 +2018,10 @@ def hendrie():
     weekday_show('hendrie')
 
 
+def laporte():
+    weekday_show('laporte')
+
+
 # Does the Archive give a stream-only item's file to anyone? (Matt's question of 10 Dec 2026, night: could the radio play
 # Gordon Deal's stream-only mornings, or the weekend advice shows?) One HEAD on each file's download address, as the radio
 # would ask for it, the Archive's redirect followed, with plain items beside them. Nothing else is tried: a file the
@@ -2062,6 +2069,95 @@ def downloads():
     write('downloads', {'probes': rows}, L)
 
 
+# ---- copies of a recording the weekly check found gone (Matt's call of 15 Dec 2026: replace it if the Archive has
+# another copy, drop it if not) ------------------------------------------------------------------------------------
+GONE = [{'id': 'loc-jukebox-247316-ave-maria', 'loc': '247316', 'title': 'ave maria', 'who': 'hayward', 'year': '1905',
+         'what': 'Ave Maria (Gounod), Florence Hayward, Victor 4251, matrix B-2179, 30 Jan 1905: the Jukebox side gone on 12 Dec 2026'}]
+
+
+def copies():
+    """Other copies on the Archive of each recording in GONE: the same item under another identifier (its Library of
+    Congress number in the identifier or the description), or the same title by the same performer in any collection,
+    the Great 78 Project's included; each hit's date, collection and MP3s with their lengths."""
+    out, L = {}, ['# Library survey: copies of recordings the weekly check found gone', '']
+    for g in GONE:
+        # The most exact first, each with its own share of the items looked at (the run of 15 Dec: a bare number in
+        # the identifier matched 200 web crawls and court files, and they took every place).
+        qs = [f'collection:georgeblood AND title:("{g["title"]}") AND (creator:({g["who"]}) OR subject:({g["who"]}))',
+              f'title:("{g["title"]}") AND (creator:({g["who"]}) OR description:({g["who"]})) AND mediatype:audio',
+              f'"jukebox-{g["loc"]}" AND mediatype:audio', f'identifier:*jukebox*{g["loc"]}*']
+        hits, failed = {}, []
+        for q in qs:
+            try:
+                found = search(q, 'identifier,title,creator,date,collection,downloads', rows=200)
+            except Exception as e:  # noqa: BLE001  (a query the search refuses: say so and try the next)
+                failed.append(f'{q}: {type(e).__name__}: {e}'[:200])
+                continue
+            for r in [r for r in found if r['identifier'] != g['id']][:25]:
+                hits.setdefault(r['identifier'], dict(r, q=q))
+        ids = list(hits)
+        got = fetch(ids, 'copies ' + g['loc'], lambda md: {'item': item(md), 'files': files(md)})
+        out[g['id']] = {'what': g['what'], 'queries': qs, 'failed': failed, 'hits': {i: dict(hits[i], **got[i]) for i in ids}}
+        L += [f'## {g["what"]}', '', f'Searched: {" · ".join(qs)}', '', f'Queries that failed: {" · ".join(failed) or "none"}', '',
+              f'{len(ids)} items found.', '',
+              '| Item | Title | Performer | Date | MP3s (seconds) | Query |', '|---|---|---|---|---|---|']
+        for i in ids:
+            r, x = hits[i], got[i]
+            mp3 = ', '.join(f'{f["name"]} ({f["secs"]:.0f})' for f in x.get('files', [])[:4]) if 'error' not in x else x['error']
+            L.append(f'| {i} | {cell(text(r.get("title")), 50)} | {cell(text(r.get("creator")), 40)} | {text(r.get("date"))[:10]} | {cell(mp3, 120)} | {qs.index(r["q"]) + 1} |')
+        L.append('')
+    write('copies', {'gone': out}, L)
+
+
+def christmaswriters():
+    """Every Christmas story and poem of Story Hour's (catalog/holiday.json) by the writer LibriVox's catalog page for
+    its collection names (the Saturday check of 12 Dec 2026 found four credited to a neighbour's writer, where the
+    Archive's tags on the file name the wrong one): the page the item's description links to, its section by the file's
+    track or else by its title, as storyauthors finds them. Writes christmaswriters.json.gz, {"rows": [[item, file,
+    title, credited, LibriVox's writer or '', why not found]]}, the ones that differ listed first in the summary."""
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'christmas'))
+    import readings  # noqa: E402  (a title as one work's, as the Christmas readings are keyed)
+    with open(os.path.join(ROOT, 'catalog', 'holiday.json'), encoding='utf-8') as f:
+        H = json.load(f)
+    want = defaultdict(dict)
+    for part in ('s', 'p'):
+        for s in H.get('storytime', {}).get(part, []):
+            for e in s['e']:
+                x = e.split('|')
+                want[s['i']][x[0]] = (x[2] if len(x) > 2 else '', x[3] if len(x) > 3 else '')
+    rows = []
+    for i, fs in sorted(want.items()):
+        try:
+            md = get('https://archive.org/metadata/' + urllib.parse.quote(i))
+            m = LIBRIVOX_PAGE.search(' '.join(str(v) for v in lst(md.get('metadata', {}).get('description'))))
+            secs = sections(archive.get(m.group(0), UA, text=True)) if m else []
+        except Exception as e:  # noqa: BLE001  (one collection that won't answer leaves the others)
+            rows += [[i, f, t, a, '', f'unreadable: {e}'[:120]] for f, (t, a) in fs.items()]
+            continue
+        tracks = {f['name']: f.get('track') for f in md.get('files', [])}
+        for f, (title, credited) in fs.items():
+            k = re.match(r'\s*(\d+)', str(tracks.get(f) or '')) or re.search(r'_(\d{1,3})_', f)
+            at = [x for x in secs if k and x[0] == int(k.group(1))]
+            a_, b_ = (readings.title_key(at[0][1]), readings.title_key(title)) if at else ('', '')
+            if not (at and (difflib.SequenceMatcher(None, a_, b_).ratio() >= 0.85 or (len(a_) >= 6 and b_.startswith(a_)))):
+                at = [x for x in secs if readings.title_key(x[1]) == readings.title_key(title)]
+            who = re.sub(r'\s+', ' ', at[0][2]).strip() if len(at) == 1 else ''
+            why = '' if who else ('no LibriVox page with sections and their authors' if not secs else f'{len(at)} sections of its title')
+            rows.append([i, f, title, credited, who, why])
+        time.sleep(PAUSE)
+
+    def same(a, b):  # the same writer, as far as names go: a surname of one in the other
+        wa, wb = (set(re.findall(r'[a-z]{3,}', readings.title_key(x))) for x in (a, b))
+        return bool(wa & wb)
+    differ = [r for r in rows if r[4] and not same(r[3], r[4])]
+    lines = ['# Story Hour: the Christmas stories\' writers against LibriVox\'s catalog pages', '',
+             f'{len(rows)} stories and poems in {len(want)} collections; {sum(1 for r in rows if r[4])} found on a catalog page, '
+             f'{len(differ)} credited to someone else:', '', '| Item | File | Title | Credited | LibriVox |', '|---|---|---|---|---|']
+    lines += [f'| {r[0]} | {r[1]} | {cell(r[2], 60)} | {r[3]} | {r[4]} |' for r in differ]
+    lines += ['', 'Not found:', ''] + [f'- {r[0]} {r[1]}: {r[5]}' for r in rows if not r[4]]
+    write('christmaswriters', {'rows': rows}, lines)
+
+
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
          'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources,
@@ -2069,7 +2165,8 @@ PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tap
          'nightnews': nightnews, 'nighttalk': nighttalk, 'dayprograms': dayprograms, 'dayservice': dayservice,
          'artbell': artbell, 'nighthosts': nighthosts, 'spots': spots, 'smalltown': smalltown, 'dayshows': dayshows,
          'mornings': mornings, 'weekends': weekends, 'features': features,
-         'deal': deal, 'imus': imus, 'limbaugh': limbaugh, 'leykis': leykis, 'hendrie': hendrie, 'downloads': downloads}
+         'deal': deal, 'imus': imus, 'limbaugh': limbaugh, 'leykis': leykis, 'hendrie': hendrie, 'downloads': downloads,
+         'laporte': laporte, 'copies': copies, 'christmaswriters': christmaswriters}
 
 
 def main(asked):

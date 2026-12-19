@@ -1,0 +1,123 @@
+// src/engine/06-talk.js, part of the schedule engine (src/engine.js): the night station (type 'talk'): a news and talk
+// station's week, each show in its slot of the week's grid and on its own program clock.
+//
+// Matt's calls of 9 Dec 2026: at night, a New York clear channel in news and talk, its grid in Eastern time (the week
+// itself starts at Monday 00:00 Eastern), the same for every listener. Its shows keep their own clocks, at full length:
+// not every show takes the same breaks, and a show's clock changes over the years. A clock is the breaks a show takes
+// each hour, [at, len, kind], at seconds after the hour:
+//   top    the top of the hour's local break, at :00 (Coast to Coast AM's runs to :06): the legal ID at :00 exactly,
+//          then spots to its end, when the show comes back. Every show gets one ("pretty universal"): a clock that
+//          doesn't name it gets TALK_TOP, and the show stops for it at the pause nearest before :00.
+//   hard   a fixed break (Coast to Coast AM's at :29:50 and :57:50): the show stops at the pause in its talk nearest
+//          the mark, within TALK_HARD of it, and comes back at the mark plus the break's length, wherever it stopped,
+//          so the clock keeps time; the break is that much longer or shorter.
+//   float  a floating break (the network's, no earlier than :08 and :38): the show stops at the first pause at or
+//          after the mark, within TALK_FLOAT of it, and the break runs its length from there.
+// Where nothing in the talk is near enough, the show stops at the mark itself. The pauses are measured with the
+// recording's levels (tools/loudness_survey.js, 'spread': the quietest moment in each 90 seconds), as Mission
+// Control's programs' are; the end of a recording, where a show comes in several, is a place to stop too.
+// A show's recordings play in order, each stretch between its breaks a piece of its own: the first piece of a night's
+// show has pi 0, the rest count on, and its breaks have pi -1, so the show is one program on the card and in the
+// schedule's lists. Each piece loads its file again, its load gap (lead) before it.
+// A break is the week's fill (spots, PSAs and short features), as close to its length as they come, and the station's
+// liner as it ends, where the show comes back right after it: its sweeper, or a promo (promoPass). The interval signal
+// takes any seconds left. The week's draft picks each night's episode to fit its slot (tools/ndlib.py): one that runs
+// short leaves the rest of its slot to the fill, the legal ID at each top of the hour; one that runs long stops at its
+// last break in the slot. An hour the grid leaves empty is fill, the legal ID at its top.
+const TALK_HARD = 60, TALK_FLOAT = 180, TALK_EDGE = 30, TALK_TOP = [0, 360, 'top'];
+// The longest stretch of fill before the interval signal takes the rest: a slot whose show ran short, an empty hour.
+const TALK_FILL_MAX = 360;
+// A show's clock, in order, the top of the hour's break first: its own, or TALK_TOP added to it.
+function talkClock(sh) {
+  const c = (sh && Array.isArray(sh.c) ? sh.c : []).filter((b) => Array.isArray(b) && b.length >= 3 && b[1] > 0 && ['top', 'hard', 'float'].includes(b[2]));
+  return (c.some((b) => b[2] === 'top') ? c : [TALK_TOP].concat(c)).slice().sort((x, y) => x[0] - y[0]);
+}
+const talkSlots = (S, P) => (P['talk_' + S.key] || []).filter((x) => x.e > x.a && x.items && x.items.length);
+function buildTalk(S, week, P) {
+  const L = weekLen(week), slots = talkSlots(S, P).slice().sort((x, y) => x.a - y.a), shows = P['talkshows_' + S.key] || {};
+  if (!slots.length) return [{ k: 'interval', s: 0, d: L }];
+  const pool = new Pool(P['talkfill_' + S.key] || [], rng(hash(S.key) ^ Math.imul(week + 7, 2654435761)));
+  const segs = [], PB = P.brk || ID, ann = { id: 0, imaging: 0 };
+  let t = 0;
+  const push = (o, d) => { if (d > 0) { segs.push(Object.assign({}, o, { s: t, d })); t += d; } };
+  const brk = (k, d, o) => push(Object.assign({ k, n: ann[k]++ }, o), d);
+  // Fill to U: the closest fit of the week's fill, no more than `most` of it; the liner last where the show comes back
+  // at U; the interval signal for what's left.
+  const fillTo = (U, o, liner, most = Infinity) => {
+    const room = Math.min(U - t - (liner ? PB : 0), most);
+    if (room >= 15 && pool.a.length) pool.use(pool.closest(room, Math.min(48, pool.a.length))).forEach((x) => push(Object.assign({}, x, o), x.d));
+    const left = U - t - (liner ? PB : 0);
+    if (left > 0) push(Object.assign({ k: 'interval' }, o), left);
+    if (liner && U > t) brk('imaging', U - t, o);
+  };
+  // The air with no show: fill, the legal ID at each top of the hour.
+  const rest = (E) => {
+    while (t < E) {
+      const h = Math.ceil(t / HOUR) * HOUR;
+      if (h === t) { brk('id', Math.min(PB, E - t)); continue; }
+      fillTo(Math.min(h, E), {}, false, TALK_FILL_MAX);
+    }
+  };
+  // A night's show in its slot, from t to E, on its clock.
+  const talkSlot = (sl, E, clock) => {
+    const recs = sl.items, endOf = (x) => (x.out != null ? x.out : (x.skip || 0) + x.d - (x.lead || 0));
+    let ri = 0, pos = recs[0].skip || 0, pi = 0;
+    const done = () => ri >= recs.length;
+    const from = (k) => (k === ri ? pos : recs[k].skip || 0);
+    // When position p of recording k would play, if the show came back now and played on without a stop.
+    const when = (k, p) => { let w = t; for (let j = ri; j <= k; j++) w += (recs[j].lead || 0) + (j < k ? Math.ceil(endOf(recs[j]) - from(j)) : p - from(j)); return w; };
+    // Play on to position p of recording k: a piece of each recording on the way.
+    const playTo = (k, p) => {
+      for (let j = ri; j <= k; j++) {
+        const x = recs[j], a = from(j), b = j < k ? endOf(x) : Math.min(p, endOf(x)), lead = x.lead || 0;
+        if (b - a >= 1) push(Object.assign({}, x, { skip: a, out: b, lead, pi: pi++, s0: x.skip || 0, e0: endOf(x) }), lead + Math.ceil(b - a));
+      }
+      if (p >= endOf(recs[k]) - 0.5) { ri = k + 1; pos = done() ? 0 : recs[ri].skip || 0; } else { ri = k; pos = p; }
+    };
+    // Where the show stops for a break at mark M: a pause (or a recording's end) in the break's window, nearest the
+    // mark (top, hard) or first after it (float); else the mark itself.
+    const stopFor = (M, kind) => {
+      const lo = kind === 'float' ? M : M - TALK_HARD, hi = kind === 'float' ? M + TALK_FLOAT : kind === 'top' ? M - 1 : M + TALK_HARD; // a second clear of :00, for the pieces' whole seconds
+      let best = null;
+      for (let k = ri; k < recs.length; k++) {
+        const a = from(k), b = endOf(recs[k]);
+        if (when(k, a) > hi) break;
+        const consider = (p) => { const w = when(k, p); if (w < lo || w > hi) return; const sc = kind === 'float' ? w - M : Math.abs(w - M); if (!best || sc < best.sc) best = { k, p, sc }; };
+        for (const y of recs[k].pz || []) if (y > a + TALK_EDGE && y < b - TALK_EDGE) consider(y);
+        consider(b);
+      }
+      if (best) return best;
+      let w = t; // nowhere quiet near it: the mark itself (for the top of the hour, a second before it, so the ID keeps :00)
+      const X = kind === 'top' ? M - 1 : M;
+      for (let k = ri; k < recs.length; k++) {
+        const a = from(k), lead = recs[k].lead || 0, len = Math.ceil(endOf(recs[k]) - a);
+        if (w + lead + len > X) return { k, p: Math.max(a, a + (X - w - lead)) };
+        w += lead + len;
+      }
+      return { k: recs.length - 1, p: endOf(recs[recs.length - 1]) };
+    };
+    const marks = [];
+    for (let h = Math.floor(t / HOUR) * HOUR; h < E; h += HOUR) for (const [at, len, kind] of clock) if (h + at >= t && h + at < E) marks.push({ M: h + at, len, kind });
+    marks.push({ M: E, len: 0, kind: 'end' }); // the slot's end, a top of the hour that is the next slot's: the show stops before it
+    marks.sort((x, y) => x.M - y.M);
+    marks.forEach((m, i) => {
+      if (done()) return;
+      if ((m.kind === 'hard' && t > m.M + TALK_HARD) || (m.kind === 'float' && t > m.M + TALK_FLOAT)) return; // passed in a break that ran long
+      if (t < m.M) { const c = stopFor(m.M, m.kind === 'end' ? 'top' : m.kind); playTo(c.k, c.p); }
+      if (done() || m.kind === 'end') return;
+      const next = marks[i + 1], top = marks.find((x, j) => j > i && (x.kind === 'top' || x.kind === 'end')), o = pi ? { pi: -1 } : {}; // o: a break inside the show is the show's
+      const R = Math.min(m.kind === 'float' ? t + m.len : Math.max(t, m.M + m.len), top ? top.M : Infinity), back = !next || next.M > R; // back: the show comes back right after
+      if (m.kind === 'top') { if (t < m.M) fillTo(m.M, o, false); brk('id', Math.min(PB, R - t), o); }
+      fillTo(R, o, back);
+    });
+    rest(E);
+  };
+  for (const sl of slots) {
+    const a = Math.max(sl.a, t), e = Math.min(sl.e, L);
+    if (a >= e) continue;
+    if (a > t) rest(a);
+    talkSlot(sl, e, talkClock(shows[sl.sh]));
+  }
+  if (t < L) rest(L);
+  return segs;
+}

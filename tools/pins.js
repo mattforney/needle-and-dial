@@ -59,9 +59,27 @@ function write(dir, weeks) {
   });
 }
 
-// { fail: [...], note: [...], ok: [...] } for every pin of the week at `now` (seconds) or a later week.
+// What a snapshot of the week at `now` or a later one keeps of the week before it (its tail: what each program station
+// started in that week's last hours, audit P7), where it isn't what the week before now leaves: a problem a line.
+function tails(dir, now) {
+  const names = dated(dir), cur = weekAt(now), out = [];
+  if (!names.length) return out;
+  const snaps = loadSnapshots(names.map((n) => JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8'))));
+  for (const n of names) {
+    const w = weekOf(n.slice(0, 10)), kept = snaps.before[w];
+    if (w < cur || !kept || w - 1 < snaps[0].week) continue; // the week before's snapshot gone: the tail is all there is
+    const others = Object.fromEntries(Object.entries(snaps.before).filter(([k]) => +k !== w));
+    const fresh = spacingBefore(Object.assign(snaps.slice(), { before: others }), w)[w] || {};
+    const off = [...new Set([...Object.keys(kept), ...Object.keys(fresh)])].filter((key) => JSON.stringify(kept[key]) !== JSON.stringify(fresh[key]));
+    if (off.length) out.push(`snapshots/${n} keeps what came into its week as the week before no longer leaves it (${off.map((key) => (STATIONS.find((S) => S.key === key) || { call: key }).call).join(', ')}). Work it out again, then pin the week again: python3 tools/snapshot.py --tail ${n.slice(0, 10)} && node tools/pins.js write ${n.slice(0, 10)}`);
+  }
+  return out;
+}
+
+// { fail: [...], note: [...], ok: [...] } for every pin of the week at `now` (seconds) or a later week, and every
+// snapshot's tail from then on (tails).
 function check(dir, now) {
-  const pdir = path.join(dir, 'pins'), names = dated(dir), cur = weekAt(now), out = { fail: [], note: [], ok: [] };
+  const pdir = path.join(dir, 'pins'), names = dated(dir), cur = weekAt(now), out = { fail: tails(dir, now), note: [], ok: [] };
   const pins = dated(pdir).map((n) => JSON.parse(fs.readFileSync(path.join(pdir, n), 'utf8'))).filter((p) => weekOf(p.week) >= cur);
   const live = pins.filter((p) => {
     const from = inEffect(names, p.week);
@@ -84,7 +102,7 @@ function check(dir, now) {
   return out;
 }
 
-module.exports = { hashOf, pinsOf, write, check };
+module.exports = { hashOf, pinsOf, write, check, tails };
 
 if (require.main === module) {
   const args = process.argv.slice(2), opt = (name) => { const i = args.indexOf(name); return i < 0 ? null : args.splice(i, 2)[1]; };

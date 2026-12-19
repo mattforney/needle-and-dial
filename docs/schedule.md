@@ -3,7 +3,10 @@
 Each station's week is built from that week's catalog snapshot (see [weekly.md](weekly.md)), the same for every
 listener. `tools/test_engine.js` checks every rule below for every week the page carries. Because the week is fixed,
 the page's Radio Log can list every program on every station for the seven days ahead, by day and hour, with a
-station's full playlist on request.
+station's full playlist on request: as far as those days are drafted. A day of next week before Saturday drafts it says
+"Next week's programs are posted on Saturday" instead of listing it from this week's catalog, whose crate stations'
+episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's listings stop at the week's turn
+(audit A13, 14 Dec 2026).
 
 ## The week
 
@@ -21,6 +24,23 @@ station's full playlist on request.
 - Holiday programs keep to Eastern days and hours: A Christmas Carol from 6 PM on Christmas Eve, the New Year's Eve
   concert's midnight track at midnight. Apollo 8's tape airs at 7:11 PM on 24 December, the moment it began in 1968
   (6:11 PM in Houston).
+- A station's holiday programs play in one order for the season (Matt's call of 15 Dec 2026, `holLists` in
+  `src/engine.js`): each day takes the next ones on from where the day before stopped, and when all of a kind
+  (Christmas, New Year's) have played, the order starts again, the same. A day had drawn its own, so in the season's
+  first week some played two and three times while others waited. The order ranks the programs by a hash of the
+  station, the kind and the program, so one held out of a week leaves the others where they were. It starts on 16
+  December (`HOL_ONE_ORDER`): the 14th and 15th keep the draws they aired with, and what they played comes last in
+  the order, the least recently played first, as `catalog/holiday.json` records it (`aired`, which a rebuild keeps),
+  so a later week whose programs differ (one held out) still knows what aired. On Christmas Eve and Christmas Day a
+  station plays as many as fit in its hours; one the day had no room for waits for the next time round. Story Hour has
+  about 85 Christmas slots in the season and 242 stories, so about a third of them air this year.
+- A few classics play at set times instead (Matt's call of 15 Dec 2026, `HOL_SET` in `src/engine.js`): on Story
+  Hour, The Fir-Tree, The Little Match Girl and The Tailor of Gloucester at 8 PM Eastern on the 21st, 22nd and 23rd;
+  The Gift of the Magi at 10 PM on Christmas Eve, after A Christmas Carol, and A Visit from St. Nicholas at 11:55 PM;
+  Christmas Every Day at 9 AM on Christmas Day. Each starts at its minute (on the hour, right after the legal ID) and
+  plays once in the season: none is in the season's order, and the poem is no fill in its week. In that week a
+  program that would run into one gives way to another that ends before it, a holiday one on the holiday's days,
+  rather than leave the air to the fill (`tools/test_holiday.js` checks the times and the once).
 - On the nights the clocks change, a program running through 2 AM plays all of it, once: the schedule runs on real
   time from the week's start, so the hour the clock skips cuts nothing off and the hour it repeats plays nothing
   again (`tools/test_engine.js` checks both weeks).
@@ -48,7 +68,10 @@ station's full playlist on request.
     round's final half.
   - It holds across the week boundary: the page's first week carries what each station started in the last 12 hours
     of the week before (`spacingBefore`, worked out by `tools/tails.js` when the page is built), so a program from late
-    on a Sunday isn't played again early on the Monday.
+    on a Sunday isn't played again early on the Monday. Each week's snapshot keeps that tail of the week before, from
+    when it is drafted (`before`, audit P7), so a week is built from its own snapshot alone and older snapshots can
+    leave the tree (`tools/snapshot_archive.py`); `tools/pins.js` checks that what a snapshot keeps is what the week
+    before leaves.
   - Where every program the station could start next has played within 12 hours, the one that played longest ago goes.
     Over the eight weeks from 7 December that happens six times (four on KRCT, two on KTPA), never sooner than eight
     hours.
@@ -251,6 +274,40 @@ every one.
   - Its library outlasts a week many times over, so each week's snapshot takes the next 180 hours of shows in a fixed
     order. Each show's place comes from a hash of its own Archive item and file, so a show added to the library or
     taken out of it moves the others by its length and leaves their order alone.
+
+## 840: the night station and the daytimer (being built)
+
+Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what is decided and what is built.
+
+- **Two stations on one frequency.** By night, 840 is WEMP, a New York clear channel in news and talk. By day it is
+  KOTW, a full-service daytimer licensed to Ottumwa, Iowa: a Class D station on the clear channel, as real daytimers
+  sat on WHAS's 840 and WABC's 770, off the air at night so the clear channel's skywave could come through. Both lean
+  on programs of the 1990s and 2000s, with the 1970s to the 2020s to fill gaps.
+- **The sun decides who has it.** KOTW signs on at the first whole minute at or after Ottumwa's sunrise and off at the
+  last whole minute at or before its sunset, each day's own ("each day of programming should be timed to Ottumwa's
+  actual sunrise and sunset that day"). From its sign-off to its next sign-on, 840 is WEMP's. The moments are the same
+  for every listener (`sunAt`, `daytimerDay` and `daytimerOn` in `src/engine/06-sun.js`, NOAA's solar calculator's
+  equations at Ottumwa's coordinates). `tools/test_sun.js` holds them to Matt's figures and to published tables for
+  Ottumwa, and Central time to the time-zone database.
+- **Grids.** WEMP's slots are in Eastern time, KOTW's in Central. The page shows both in the listener's own zone.
+- **Program clocks** (built: `src/engine/06-talk.js`, a station of type `talk`). Each of WEMP's shows keeps its own
+  clock at full length, since shows take different breaks and change them over the years. A clock is the breaks a
+  show takes each hour:
+  - **top:** the top of the hour's break, with the legal ID at :00 exactly. Every show gets one, named in its clock or
+    not. Coast to Coast AM's runs :00 to :06.
+  - **hard:** a fixed break, like Coast to Coast AM's at :29:50 and :57:50. The show stops at the pause in its talk
+    nearest the mark, within a minute, and comes back at the mark plus the break's length, so the clock keeps time.
+  - **float:** a floating break, like the network's from :08 and :38. The show stops at the first pause after the
+    mark, within three minutes, and the break runs its length from there.
+
+  A show stops and picks up where it left off, at the pauses its levels measure, as Mission Control's tapes do for
+  the hour. A break is the week's fill (spots, PSAs and short features) with the station's liner as the show comes
+  back. A station's catalog gives its shows and clocks, the grid's slots with each night's episode, and the fill.
+  `tools/test_talk.js` holds a test week to the rules.
+- **Coast to Coast AM only as Art Bell's show.** Each night is tied to one date, its Art Bell show's: 2026's calendar is
+  1998's and 2027's is 1999's, so where the library allows, a night plays the show of the same date and weekday 28 years
+  before. The night's news update (written from that date's sources, for Matt's approval) and its weather (NOAA's
+  records of that night and the next day) come from the same date. One update a night, at the top of each hour.
 
 ## Promos
 

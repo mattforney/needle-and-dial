@@ -1,0 +1,185 @@
+// The night station's week (type 'talk', src/engine/06-talk.js): each show in its slot of the grid, on its own program
+// clock (Matt's calls of 9 Dec 2026). A week built from a catalog made here, with recordings of known lengths and
+// pauses, held to the clock's rules:
+//   - the week is whole, each segment after the last, and the legal ID is at every top of the hour, at :00 exactly,
+//     once, and nowhere else;
+//   - a show plays its recordings in order, each piece where the last stopped, the first piece its start (pi 0) and the
+//     breaks between them the show's (pi -1), so the schedule's lists give it as one program from its start to its end;
+//   - the top of the hour's break runs from :00 to its length's end on every clock, one that names it or not;
+//   - a hard break stops the show within TALK_HARD of its mark and the show comes back at the mark plus its length; a
+//     floating break stops it within TALK_FLOAT after its mark and runs its length; each stop is at a pause, or at the
+//     end of a recording, or at the mark itself where the talk has no pause near it;
+//   - a clock with no break near :30 (The Other Side of Midnight's) has none there;
+//   - a show that runs long stops before its slot's end; one that runs short leaves fill to it, the ID at each hour;
+//   - the same catalog gives the same week.
+//   node tools/test_talk.js
+'use strict';
+const api = require('../src/engine.js');
+const { parseCatalog, applyLevels, applyGap, withBreak, buildStation, makeScheduler, weekStart, weekLen, weekOf, HOUR, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, talkClock, SKELETON } = api;
+let fail = 0;
+const bad = (m) => { fail++; console.log('FAIL', m); };
+const DAY = 86400;
+// Coast to Coast AM's clock (Premiere Networks, effective 12 Oct 2011, Matt's upload of 9 Dec 2026): the local break at
+// :00 to :06, a network break of two minutes floating from :08, a fixed one at :29:50 (the 10-second liner and four
+// minutes), another floating from :38, and a fixed one at :57:50 to the top of the hour.
+const C2C = [[0, 360, 'top'], [480, 120, 'float'], [1790, 250, 'hard'], [2280, 120, 'float'], [3470, 130, 'hard']];
+// A show with no break at the bottom of the hour, as The Other Side of Midnight (WABC) takes none.
+const NO_HALF = [[0, 360, 'top'], [960, 180, 'float'], [2400, 240, 'float']];
+// A clock that doesn't name the top of the hour's break: it gets TALK_TOP anyway.
+const NO_TOP = [[1500, 120, 'float']];
+const week = weekOf('2026-12-14'), L = weekLen(week);
+let seed = 12345;
+const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+// An episode of secs seconds in n files, its pauses about every 70 seconds; none at all when quiet is false.
+const LV = {};
+function episode(id, secs, n = 1, quiet = true) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const f = `${id}-${i + 1}.mp3`, d = Math.round(secs / n), skip = 0.4, end = d - 0.6, pz = [];
+    if (quiet) for (let x = skip + 40 + rnd() * 40; x < end - 20; x += 50 + rnd() * 40) pz.push(Math.round(x * 10) / 10);
+    (LV[id] = LV[id] || {})[f] = [-1.5, skip, end, -1.5, pz];
+    out.push({ i: id, e: `${f}|${d}|Night ${id}, part ${i + 1}` });
+  }
+  return out;
+}
+const at = (day, h) => day * DAY + h * HOUR; // seconds into the week: day 0 is Monday, the hour Eastern
+const slots = [
+  { a: at(0, 1), e: at(0, 5), sh: 'bell', dt: '1998-12-14', p: episode('bell-mon', 2.7 * HOUR) }, // fits: about 3 h 43 min of air
+  { a: at(1, 1), e: at(1, 5), sh: 'bell', dt: '1998-12-15', p: episode('bell-tue', 4.2 * HOUR) }, // runs long
+  { a: at(2, 1), e: at(2, 5), sh: 'bell', dt: '1998-12-16', p: episode('bell-wed', 1.4 * HOUR) }, // runs short
+  { a: at(3, 1), e: at(3, 5), sh: 'bell', dt: '1998-12-17', p: episode('bell-thu', 2.8 * HOUR, 3) }, // three files, an hour's each
+  { a: at(4, 1), e: at(4, 5), sh: 'bell', dt: '1998-12-18', p: episode('bell-fri', 2.6 * HOUR, 1, false) }, // no pauses measured
+  { a: at(5, 22), e: at(6, 2), sh: 'half', dt: '2016-12-17', p: episode('half-sat', 3 * HOUR) },
+  { a: at(6, 20), e: at(6, 22), sh: 'notop', dt: '2001-12-19', p: episode('notop-sun', 1.6 * HOUR) },
+];
+const spots = [];
+for (let i = 0; i < 80; i++) spots.push(`spot-${i}.mp3|${[30, 60, 60, 30, 15, 120][i % 6]}|Spot ${i}|199${i % 10}`);
+const C = Object.assign({ ads: { e: [] } }, SKELETON, {
+  clear: {
+    sh: { bell: { n: 'Coast to Coast AM', a: 'Art Bell', c: C2C }, half: { n: 'The Other Side of Midnight', a: 'Frank Morano', c: NO_HALF }, notop: { n: 'A show', a: 'A host', c: NO_TOP } },
+    sl: slots,
+    fl: [{ i: 'spots', k: 'ad', e: spots }],
+  },
+});
+const GAP = 2, PB = 12;
+const P = withBreak(applyGap(applyLevels(parseCatalog(C), LV), GAP), PB);
+const S = { key: 'clear', type: 'talk', call: 'WXXX', name: 'The night station', fill: [] };
+const segs = buildStation(S, week, P);
+const fmt = (s) => `${'MTWTFSS'[Math.floor(s / DAY)]} ${String(Math.floor((s % DAY) / HOUR)).padStart(2, '0')}:${String(Math.floor((s % HOUR) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+// The week whole, in order, in whole seconds.
+{
+  let t = 0;
+  for (const g of segs) {
+    if (g.s !== t) { bad(`a segment at ${fmt(g.s)} where the last ended at ${fmt(t)}`); break; }
+    if (!(g.d > 0) || g.d !== Math.round(g.d)) { bad(`a segment of ${g.d} s at ${fmt(g.s)}`); break; }
+    t = g.s + g.d;
+  }
+  if (t !== L) bad(`the week ends at ${t} s, not ${L}`);
+}
+// The legal ID at each top of the hour, at :00 exactly, once, and nowhere else.
+{
+  const ids = segs.filter((g) => g.k === 'id').map((g) => g.s), want = [];
+  for (let h = 0; h < L; h += HOUR) want.push(h);
+  const off = ids.filter((s) => s % HOUR), missing = want.filter((h) => !ids.includes(h));
+  if (off.length) bad(`legal IDs away from :00: ${off.slice(0, 3).map(fmt).join(', ')}`);
+  if (missing.length) bad(`tops of the hour with no legal ID: ${missing.slice(0, 3).map(fmt).join(', ')}`);
+  if (ids.length !== want.length) bad(`${ids.length} legal IDs for ${want.length} hours`);
+}
+// Each slot's show: in order, piece after piece, one program; its breaks on its clock.
+const pausesOf = (g) => (LV[g.id] && LV[g.id][g.f] ? LV[g.id][g.f][4] : []);
+for (const sl of P.talk_clear) {
+  const clock = talkClock(P.talkshows_clear[sl.sh]), inSlot = segs.filter((g) => g.s >= sl.a && g.s < sl.e), pieces = inSlot.filter((g) => g.k === 'prog');
+  const label = `${fmt(sl.a)} ${sl.sh} (${sl.items[0].id})`;
+  if (!pieces.length) { bad(`${label}: nothing of the show plays`); continue; }
+  // in order, each piece where the last stopped
+  let k = 0, pos = sl.items[0].skip;
+  pieces.forEach((g, i) => {
+    if (g.pi !== i) bad(`${label}: piece ${i} has pi ${g.pi}`);
+    while (k < sl.items.length && sl.items[k].f !== g.f) { k++; pos = k < sl.items.length ? sl.items[k].skip : 0; }
+    if (k === sl.items.length) return bad(`${label}: ${g.f} out of order`);
+    if (Math.abs(g.skip - pos) > 1e-6) bad(`${label}: ${g.f} picks up at ${g.skip}, not where it stopped (${pos})`);
+    if (g.d !== GAP + Math.ceil(g.out - g.skip)) bad(`${label}: a piece of ${g.d} s for ${(g.out - g.skip).toFixed(1)} s of its file and its load gap`);
+    pos = g.out;
+  });
+  // between the first piece and the last, nothing but the show's own breaks
+  const first = inSlot.indexOf(pieces[0]), last = inSlot.indexOf(pieces[pieces.length - 1]);
+  for (const g of inSlot.slice(first, last + 1)) if (g.k !== 'prog' && g.pi !== -1) bad(`${label}: a ${g.k} at ${fmt(g.s)} inside the show isn't marked the show's (pi -1)`);
+  // no piece in a top of the hour's break, nor past the slot's end
+  const top = clock.find((b) => b[2] === 'top');
+  for (const g of pieces) {
+    const h = Math.floor(g.s / HOUR) * HOUR;
+    if (g.s < h + top[1] && g.s >= h) bad(`${label}: the show plays at ${fmt(g.s)}, inside the top of the hour's break`);
+    if (g.s + g.d > sl.e) bad(`${label}: the show runs past its slot's end, to ${fmt(g.s + g.d)}`);
+    if (Math.floor((g.s + g.d - 1) / HOUR) > Math.floor(g.s / HOUR)) bad(`${label}: a piece at ${fmt(g.s)} runs through the top of the hour`);
+  }
+  // each stop for a break: in its window, at a pause, a recording's end or the mark; each return where the clock says
+  for (let i = 0; i + 1 < pieces.length; i++) {
+    const g = pieces[i], stop = g.s + g.d, next = pieces[i + 1], h = Math.floor(stop / HOUR) * HOUR, into = stop - h;
+    if (g.f !== next.f) continue; // a recording's end, played straight into the next
+    const marks = clock.map(([a0, len, kind]) => ({ M: h + a0, len, kind })).concat(clock.map(([a0, len, kind]) => ({ M: h + HOUR + a0, len, kind })));
+    const m = marks.find((x) => (x.kind === 'float' ? stop >= x.M && stop <= x.M + TALK_FLOAT + 1 : x.kind === 'hard' ? Math.abs(stop - x.M) <= TALK_HARD + 1 : stop <= x.M && stop >= x.M - TALK_HARD - 1));
+    if (!m) { bad(`${label}: the show stops at ${fmt(stop)} (:${String(Math.floor(into / 60)).padStart(2, '0')}), in no break's window`); continue; }
+    const pz = pausesOf(g), atPause = pz.some((y) => Math.abs(y - g.out) < 1e-6), atEnd = Math.abs(g.out - g.e0) < 1e-6;
+    const atMark = !pz.length && Math.abs(stop - m.M) <= 1 + (m.kind === 'top' ? 1 : 0);
+    if (!atPause && !atEnd && !atMark) bad(`${label}: the show stops at ${g.out.toFixed(1)} s into ${g.f} (${fmt(stop)}), not at a pause`);
+    // the best place in the window: the pause nearest the mark (a hard break, the top of the hour), the first after it (a floating one)
+    const lead = g.lead || 0, cand = pz.filter((y) => y > g.skip + TALK_EDGE && y < g.e0 - TALK_EDGE).concat([g.e0]).map((y) => g.s + lead + (y - g.skip));
+    const inWin = cand.filter((c) => (m.kind === 'float' ? c >= m.M && c <= m.M + TALK_FLOAT : m.kind === 'top' ? c <= m.M - 1 && c >= m.M - TALK_HARD : Math.abs(c - m.M) <= TALK_HARD));
+    if (inWin.length && m.kind === 'float' && stop > Math.min(...inWin) + 1.01) bad(`${label}: the floating break at ${fmt(m.M)} waits to ${fmt(stop)}, past a pause at ${fmt(Math.ceil(Math.min(...inWin)))}`);
+    if (inWin.length && m.kind !== 'float' && Math.abs(stop - m.M) > Math.min(...inWin.map((c) => Math.abs(c - m.M))) + 1.01) bad(`${label}: the break at ${fmt(m.M)} stops the show at ${fmt(stop)}, not at the pause nearest it`);
+    const back = next.s;
+    if (m.kind === 'hard' && m.M + m.len < h + HOUR && back !== m.M + m.len && back < sl.e) bad(`${label}: back at ${fmt(back)} from the hard break at ${fmt(m.M)}, not at ${fmt(m.M + m.len)}`);
+    if (m.kind === 'float' && back !== stop + m.len) bad(`${label}: back at ${fmt(back)} from a floating break of ${m.len} s that began at ${fmt(stop)}`);
+  }
+}
+// The Other Side of Midnight's clock: no break near :30.
+{
+  const sl = P.talk_clear.find((x) => x.sh === 'half'), pieces = segs.filter((g) => g.k === 'prog' && g.s >= sl.a && g.s < sl.e);
+  for (const g of pieces) { const into = (g.s + g.d) % HOUR; if (g.s + g.d < sl.e && into > 1700 && into < 1900) bad(`the show without a bottom-of-the-hour break stops at ${fmt(g.s + g.d)}`); }
+}
+// The clock that doesn't name the top of the hour's break gets it.
+if (JSON.stringify(talkClock({ c: NO_TOP })[0]) !== JSON.stringify(TALK_TOP)) bad(`a clock without a top of the hour's break: ${JSON.stringify(talkClock({ c: NO_TOP }))}`);
+// The long night stops before its slot's end, and its next hour opens with the legal ID; the short night's slot is
+// fill after it, no stretch of it longer than TALK_FILL_MAX before the interval signal.
+{
+  const tue = P.talk_clear[1], after = segs.find((g) => g.s === tue.e);
+  if (!after || after.k !== 'id') bad(`the long night's slot isn't followed by the legal ID at ${fmt(tue.e)}`);
+  const played = segs.filter((g) => g.k === 'prog' && g.id === 'bell-tue').reduce((a, g) => a + (g.out - g.skip), 0);
+  if (played > 4 * (HOUR - 360 - 120 - 250 - 120) + 120) bad(`the long night played ${(played / 3600).toFixed(2)} h of its 4.2, more than its slot holds`);
+  const wed = P.talk_clear[2], end = Math.max(...segs.filter((g) => g.k === 'prog' && g.id === 'bell-wed').map((g) => g.s + g.d));
+  let run = 0;
+  for (const g of segs.filter((x) => x.s >= end && x.s < wed.e)) {
+    if (g.k === 'ad') { run += g.d; if (run > TALK_FILL_MAX) { bad(`after the short night ends, ${run} s of fill in a row at ${fmt(g.s)}`); break; } } else run = 0;
+  }
+}
+// The night with no pauses measured stops at the marks themselves.
+{
+  const pieces = segs.filter((g) => g.k === 'prog' && g.id === 'bell-fri');
+  const stops = pieces.slice(0, -1).map((g) => (g.s + g.d) % HOUR), want = [480, 1790, 2280, 3469];
+  const off = stops.filter((x) => !want.some((w) => Math.abs(x - w) <= 1));
+  if (off.length) bad(`the night without pauses stops away from the marks: ${off.slice(0, 4).join(', ')} s into the hour`);
+}
+// One program a slot, in the schedule's lists, from its first piece to its last.
+{
+  const sch = makeScheduler(P), base = weekStart(week), list = sch.between(S, base, base + L);
+  const progs = list.filter((x) => x.seg.k === 'prog');
+  if (progs.length !== P.talk_clear.length) bad(`the schedule lists ${progs.length} programs for ${P.talk_clear.length} slots`);
+  for (const x of progs) {
+    const sl = P.talk_clear.find((y) => y.items.some((it) => it.id === x.seg.id)), mine = segs.filter((g) => g.k === 'prog' && g.id === x.seg.id);
+    const last = mine[mine.length - 1];
+    if (x.end - base < last.s + last.d) bad(`${sl.sh} ${sl.dt}: listed as ending at ${fmt(x.end - base)}, before its last piece ends at ${fmt(last.s + last.d)}`);
+  }
+}
+// The same catalog, the same week.
+if (JSON.stringify(buildStation(S, week, withBreak(applyGap(applyLevels(parseCatalog(C), LV), GAP), PB))) !== JSON.stringify(segs)) bad('the same catalog gives a different week');
+// What the breaks hold: the fill, the liner where the show comes back, little interval signal.
+{
+  const inShow = segs.filter((g) => g.pi === -1), interval = inShow.filter((g) => g.k === 'interval').reduce((a, g) => a + g.d, 0), all = inShow.reduce((a, g) => a + g.d, 0);
+  if (interval > 0.05 * all) bad(`${interval} s of the shows' ${all} s of breaks is the interval signal`);
+  const liners = segs.filter((g, i) => g.k === 'imaging' && segs[i + 1] && segs[i + 1].k === 'prog').length, returns = segs.filter((g, i) => g.k === 'prog' && g.pi > 0 && segs[i - 1].k !== 'prog').length;
+  if (liners < returns) bad(`${returns} returns from a break, ${liners} with the liner before them`);
+}
+const n = segs.filter((g) => g.k === 'prog').length;
+console.log(fail ? `${fail} failures` : `talk: ${P.talk_clear.length} nights on their clocks, ${n} pieces, ${segs.filter((g) => g.k === 'id').length} legal IDs: all held`);
+process.exit(fail ? 1 : 0);

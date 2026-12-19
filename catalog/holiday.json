@@ -2,6 +2,68 @@
  "from": "2026-12-14",
  "to": "2027-01-01",
  "note": "What the stations play from 14 Dec to New Year's Day (research/christmas). Episodes: file|seconds|title|date|kind, kind xm (Christmas) or ny (New Year's).",
+ "aired": {
+  "whodunit": [
+   "OTRR_Casey_Crime_Photographer_Singles/Casey46-12-19164ChristmasShopping.mp3",
+   "OTRR_Let_George_Do_It_Singles/LGDI 50-12-25 (224) Santa Claus in Glass.mp3",
+   "OTRR_Falcon_Singles/The Falcon 50-12-24 (313) TCOT Unwelcome Christmas Present.mp3",
+   "OTRR_Let_George_Do_It_Singles/LGDI 50-12-25 (224) Santa Claus in Glass.mp3"
+  ],
+  "midnight": [
+   "OTRR_Suspense_Singles/Suspense 431223 071 Back for Christmas (128-44) 28057 29m12s.mp3",
+   "OTRR_Suspense_Singles/Suspense 531221 531 'Twas The Night Before Christmas (132-44) 29051 29m53s.mp3",
+   "OTRR_Whistler_Singles/Whistler_44-12-25_ep135_Christmas_Bonus.mp3",
+   "OTRR_Suspense_Singles/Suspense 501221 408 Christmas for Carole (136-44) 29616 29m40s.mp3"
+  ],
+  "saddle": [
+   "OTRR_LoneRanger_Singles/TheLoneRanger55-12-232799TheChristmasTree.mp3",
+   "OTRR_Challenge_of_the_Yukon_Singles/COTY 45-12-18 (0411) Christmas Present.mp3",
+   "OTRR_LoneRanger_Singles/TheLoneRanger55-12-232799TheChristmasTree.mp3",
+   "OTRR_Ranger_Bill_Singles/Ranger_Bill_58-07-16_ep028_Jimmys_Christmas_Miracle_aka_Faith_The_Grain_Of_A_Mustard_Seed.mp3"
+  ],
+  "laugh": [
+   "OTRR_Jack_Benny_Singles_1940-1941/JB 1941-01-05 Christmas Gift Exchange.mp3",
+   "Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 42-12-20 (061) Christmas Program.mp3",
+   "OTRR_Jack_Benny_Singles_1948-1949/JB 1948-12-19 Christmas shopping for a wallet for Don.mp3",
+   "OTRR_Father_Knows_Best_Singles/Father Knows Best (152) 1952-12-25 Shared Christmas Gifts.mp3"
+  ],
+  "gramophone": [
+   "78_jesus-my-lord-my-god-my-all_john-mccormack_gbia0044042a/Jesus, My Lord, My God, My All - John McCormack-restored.mp3",
+   "78_by-the-fireside-glow-christmas-eve_the-two-old-sports-penrose-whitlock-grey-whitloc_gbia0539062a/BY THE FIRESIDE GLOW (CHRISTMAS EVE) - THE TWO OLD SPORTS.mp3",
+   "78_christmas-in-camp-with-kitcheners-boys-part-2_j-p-harrington-m-scott_gbia3034023b/CHRISTMAS IN CAMP WITH KITCH - J. P. Harrington & M. Scott.mp3",
+   "78_adeste-fideles-oh-come-all-ye-faithful_john-mccormack-marcas-portugal_gbia0115180a/Adeste Fideles (Oh, Come, All Ye Faithful - John McCormack.mp3",
+   "78_holy-night-peaceful-night_music-lovers-quartette_gbia0168214b/HOLY NIGHT PEACEFUL NIGHT - Music Lovers Quartette.mp3",
+   "78_stille-nacht-heilige-nacht-silent-night-holy-night_julia-culp-franz-gruber_gbia0480655a/Stille Nacht, Heilige Nacht (Silent Night, Ho - Julia Culp.mp3",
+   "78_around-the-christmas-tree_standard-orchestra_gbia0319100a/AROUND THE CHRISTMAS TREE - Standard Orchestra.mp3",
+   "78_nol-o-holy-night_marcel-journet-adolphe-adam_gbia0520384a/Noël (O Holy Night) - Marcel Journet - Adolphe Adam.mp3",
+   "78_silent-night-hallowed-night_shannon-quartet-gruber_gbia0388435a/SILENT NIGHT, HALLOWED NIGHT - Shannon Quartet.mp3",
+   "78_holy-night_hackel-berge-trio-adams_gbia0016346a/Holy Night - Hackel Berge Trio - Adams.mp3",
+   "78_adeste-fideles-oh-come-all-ye-faithful_regal-male-quartette-j-reading_gbia0177355a/ADESTE FIDELES (OH COME ALL YE FAIT - REGAL MALE QUARTETTE.mp3",
+   "78_christmas-eve-at-grandmas_peerless-male-quartet_gbia0072795a/Christmas Eve at Grandma's - Peerless Male Quartet.mp3",
+   "78_nearer-my-god-to-thee_trinity-mixed-quartette_gbia0330097a/NEARER MY GOD TO THEE - TRINITY MIXED QUARTETTE.mp3",
+   "78_noel-o-holy-night_turner-roe-adam_gbia0365972a/Noel (O Holy Night) - Turner Roe - Adam.mp3",
+   "78_jesus-my-lord-my-god-my-all_john-mccormack_gbia0044042a/Jesus, My Lord, My God, My All - John McCormack-restored.mp3",
+   "78_silent-night_franz-gruber_gbia0313711b/\"Silent Night\" - Franz Gruber.mp3"
+  ],
+  "storytime": [
+   "cswc_2020_2012_librivox/cswc20_theygottheturkey_eytinge_gb_64kb.mp3",
+   "oldchristmas/oldchristmas_4_irving_64kb.mp3",
+   "christmasshortworks2022_2212_librivox/cswc2022_xmasrecipes_hill_64kb.mp3",
+   "christmas_stories_1207_librivox/childrensbookofchristmasstories_23__64kb.mp3"
+  ],
+  "nocturne": [
+   "BachOrganWorksByJamesKibbie/BWV0613.mp3",
+   "BachOrganWorksByJamesKibbie/BWV0696.mp3",
+   "BachOrganWorksByJamesKibbie/BWV0603.mp3",
+   "Handel_Celebration_FirstPresbyterianChurchBryanTexas/11_Hymn-Joy_to_the_World.mp3"
+  ],
+  "numbers": [
+   "2006OffAirPirates/IronMan122406.mp3",
+   "Httparchive.orgdetailsShortwavePirateRadioCont2/Wolverine Radio 6950 USB 0056z-0206z 12-24-23.mp3",
+   "2010OffAirPirateRecordings/122510WTCR.mp3",
+   "NorthwoodsRadio/Redneck Christmas 05.mp3"
+  ]
+ },
  "whodunit": {
   "s": [
    {
@@ -714,7 +776,7 @@
      "cswc20_santaclausland_faulkner_jb_64kb.mp3|941|A Visit to SantaClaus Land|Georgene Faulkner",
      "cswc20_secondlanding_floyd_jef_64kb.mp3|997|Second Landing|Floyd L. Wallace",
      "cswc20_sidneymartinschristmas_pansy_tg_64kb.mp3|1352|Sidney Martin's Christmas|Pansy",
-     "cswc20_snowboundchristmas_burr_mk_64kb.mp3|1420|A Snow Bound Christmas|Della Dimmitt",
+     "cswc20_snowboundchristmas_burr_mk_64kb.mp3|1420|A Snow Bound Christmas|Frances Burr Cole",
      "cswc20_stairwaytohappiness_dimmitt_da_64kb.mp3|2556|The Stairway to Happiness|Della Dimmitt",
      "cswc20_strangechristmasgame_riddell_rb_64kb.mp3|1486|A Strange Christmas Game|Charlotte Riddell",
      "cswc20_theygottheturkey_eytinge_gb_64kb.mp3|616|They Got the Turkey|Margaret Winship Eytinge",
@@ -838,7 +900,6 @@
      "christmas_present_crompton.add_64kb.mp3|684|The Christmas Present|Richmal Crompton",
      "christmas_storms_and_sunshine_gaskell_lb_64kb.mp3|2046|Christmas Storms and Sunshine|Elizabeth Gaskell",
      "consciencepudding_nesbit_cs_64kb.mp3|2007|The Conscience Pudding|E. Nesbit",
-     "gift_of_the_magi_henry_pb.mp3_64kb.mp3|838|the_gift_of_the_magi_henry_pb.mp3|O. Henry",
      "little_match_girl_anderson_dmg_64kb.mp3|421|The Little Match Girl|Hans Christian Andersen",
      "old_time_christmas_dunbar_add_64kb.mp3|614|An Old Time Christmas|Paul Laurence Dunbar",
      "story_of_christmas_smith_ehl_64kb.mp3|423|The Story of Christmas|Nora A. Smith",
@@ -950,9 +1011,9 @@
     "a": "Various",
     "e": [
      "csw19_achristmaseve_becke_ks_64kb.mp3|790|Christmas Eve in the Far South Seas|Louis Becke",
-     "csw19_christmascakes_fewell_bbs_64kb.mp3|495|Christmas Cakes|William Henry Bishop",
+     "csw19_christmascakes_fewell_bbs_64kb.mp3|495|Christmas Cakes|Alice Urquhart Fewell",
      "csw19_christmascrime_bishop_rap_64kb.mp3|1624|A Christmas Crime|William Henry Bishop",
-     "csw19_christmasideas_brownfield_bbs_64kb.mp3|433|Christmas Ideas and Celebrations from Everywhere|William Henry Bishop",
+     "csw19_christmasideas_brownfield_bbs_64kb.mp3|433|Christmas Ideas and Celebrations from Everywhere|Marion Brownfield",
      "csw19_christmasinbiscay_anonymous_gb_64kb.mp3|553|A Christmas Dinner in the Bay of Biscay|Anonymous",
      "csw19_festivalnicholas_dodge_tp_64kb.mp3|698|The Festival of St. Nicholas|Mary Mapes Dodge",
      "csw19_hischristmasgift_riis_asm_64kb.mp3|537|His Christmas Gift|Jacob A. Riis",
@@ -960,7 +1021,7 @@
      "csw19_littlemixer_shearon_ks_64kb.mp3|1835|The Little Mixer|Lillian Shearon",
      "csw19_nobodystory_dickens_jtvs_64kb.mp3|1017|Nobody's Story|Charles Dickens",
      "csw19_santa-claus-little-billie_bangs_tn_64kb.mp3|1447|Santa Claus and Little Billie|John Kendrick Bangs",
-     "csw19_snap-dragons_ewing_mnm_64kb.mp3|3045|Snap-Dragons|William Henry Bishop",
+     "csw19_snap-dragons_ewing_mnm_64kb.mp3|3045|Snap-Dragons|Juliana Horatia Gatty Ewing",
      "csw19_tailorofgloucester_potter_mk_64kb.mp3|1211|The Tailor of Gloucester|Beatrix Potter"
     ]
    },

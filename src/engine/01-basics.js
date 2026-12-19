@@ -46,17 +46,19 @@ function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^=
 const progKey = (it) => hash(it.id + '/' + it.f).toString(36);
 function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 // A record in parts (each part's catalog line ends with its place in the set: "1/2", "2/2"; one set to an
-// Archive item) goes into a rotation as one record, its parts in `set`, which plays them back to back, in
-// order (push and fillerFor). With a part missing (held out that week, or skipped as unplayable) none of it
-// plays. Matt's call, 3 Dec: the two parts of Edna Bailey's Story of Midsummer Night's Dream always play
-// together.
+// Archive item on the Gramophone, a set's key on its lines on the Jukebox, whose sides are each an item: setOf)
+// goes into a rotation as one record, its parts in `set`, which plays them back to back, in order (push and
+// fillerFor). With a part missing (held out that week, or skipped as unplayable) none of it plays. Matt's call,
+// 3 Dec: the two parts of Edna Bailey's Story of Midsummer Night's Dream always play together.
+const setOf = (x) => x.ps || x.id;
 function joinParts(list) {
   if (!list.some((x) => x.part)) return list;
   const out = [], sets = new Map();
   for (const x of list) {
     if (!x.part) { out.push(x); continue; }
-    if (!sets.has(x.id)) { sets.set(x.id, []); out.push(sets.get(x.id)); }
-    sets.get(x.id).push(x);
+    const k = setOf(x);
+    if (!sets.has(k)) { sets.set(k, []); out.push(sets.get(k)); }
+    sets.get(k).push(x);
   }
   return out.flatMap((x) => {
     if (!Array.isArray(x)) return [x];
@@ -70,7 +72,7 @@ function joinParts(list) {
 function lostPart(segs, i, bad) {
   const g = segs[i];
   if (!(g && g.part && g.part[0] > 1)) return null;
-  for (let j = Math.max(0, i - g.part[0] + 1); j < i; j++) if (segs[j].id === g.id && segs[j].part && bad.has(ia(segs[j].id, segs[j].f))) return segs[j];
+  for (let j = Math.max(0, i - g.part[0] + 1); j < i; j++) if (setOf(segs[j]) === setOf(g) && segs[j].part && bad.has(ia(segs[j].id, segs[j].f))) return segs[j];
   return null;
 }
 const tkey = (x) => x.g || x.t;

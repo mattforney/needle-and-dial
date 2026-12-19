@@ -42,6 +42,10 @@
 - Tuning in seeks into the middle of a file, and that seek takes a few seconds to load on a phone, so the page aims it
   ahead by the median of this device's last five tune-in load times (3 seconds until it has one). Otherwise the
   station would run that far behind the schedule and lose the end of the program.
+- A file more than 4 seconds off the schedule is sought back into step. Where a seek doesn't take (a server or a
+  proxy that answers a range request with the whole file), the page tries three times, then plays the file on from
+  where it is and says so once in its log, rather than seeking five times a second for the rest of the slot (audit
+  A14; the playback check "a server that ignores ranges").
 
 ## Levels
 
@@ -71,6 +75,14 @@ If a recording won't load after two retries eight seconds apart, or ends more th
 the rest of its slot with its own filler (78s and ads, poems, interludes, vault tracks or songs) instead of the
 interval signal, skipping any filler that won't load either.
 
+If the whole Archive is out of reach (three recordings failing within three minutes, a quick check that can't reach
+it, or the device offline), the card says so, the station plays its interval signal, and the radio tries the program
+again every 30 seconds. Once that has gone on for a minute, the station's announcer says its name and dial and "We're
+experiencing technical difficulties. Please stand by." (its `trouble:` take in `tools/voices/scripts.txt`), and again
+every three minutes until the Archive answers (Matt's call of 10 Dec 2026). The take comes from this site, and the
+tuned station's is readied in memory a few seconds after it's tuned in, since by the time it's needed the device may
+be off the network. A retry that falls due while it's being said waits until it ends.
+
 ## Station breaks
 
 - Station breaks are in each station's own recorded voice (`audio/announcements`): a legal ID, with the call letters
@@ -80,7 +92,8 @@ interval signal, skipping any filler that won't load either.
   recording's voice ends rather than by the silence after it.
 - The page decodes the recording and adds the station's chime after the voice, when the break has room for all of it,
   into one WAV for the whole break, so the carrier still changes source just once a break. Each break is readied while
-  what comes before it plays.
+  what comes before it plays, the one that opens a week too: the page looks for it among the next week's first pieces
+  once it has that week, never asking for a week early to do so (14 Dec 2026).
 - A break that isn't ready (tuned in just before it) plays its recording straight from its file, and a station with no
   recording that fits, or one that won't load, plays the chime alone.
 - A promo (`docs/schedule.md`) plays the take for the listener's own clock. One with an opener before it or a name

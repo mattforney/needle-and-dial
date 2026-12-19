@@ -31,7 +31,7 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
 // written as \u003c), and no script element holds '<!--' or '<script', which would keep the browser from ending it at
 // its '</script>'. So the page has the script elements the template has, each ending where the template ends it.
 {
-  const tpl = fs.readFileSync(__dirname + '/../src/index.template.html', 'utf8'), opens = (h) => (h.match(/<script\b/gi) || []).length;
+  const tpl = require('./page_source').template(), opens = (h) => (h.match(/<script\b/gi) || []).length;
   if (opens(html) !== opens(tpl)) bad(`the page has ${opens(html)} script elements; the template, ${opens(tpl)}`);
   for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script/gi)) {
     const what = (/id="([^"]+)"/.exec(attrs) || [])[1] || 'the page script';
@@ -44,12 +44,13 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
 // says it does. The page lists just each week's Monday and its file, this week's first and whole, in its head, where
 // a script asks for the files as the head is read (audit T4: no preload, which WebKit fetched twice). Since audit P5
 // (8 Dec 2026) each station's records are a file of their own beside it too (dist/parts/), named the same way, which
-// the week's file names and the page lists after the week's (parts): a week holds just what the stations share.
+// the week's file names and the page lists after the week's (parts): a week holds just what the stations share. And
+// (14 Dec 2026) the draft each week came from, by its snapshot file's hash (snap), for the live-site check (audit O11).
 {
   const list = JSON.parse(html.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]);
   const head = html.split('</head>')[0], early = head.indexOf('window.EARLY_WEEKS');
   const named = (src, dir) => new RegExp(`^${dir}/[0-9a-f]{16}\\.json$`).test(src || '');
-  if (!Array.isArray(list) || !list.length || list.some((s) => !s || typeof s.from !== 'string' || !named(s.src, 'weeks') || !Array.isArray(s.parts) || !s.parts.every((p) => named(p, 'parts')) || Object.keys(s).length !== 3)) bad(`the page's weeks should be each one's Monday and its file: ${JSON.stringify(list).slice(0, 160)}`);
+  if (!Array.isArray(list) || !list.length || list.some((s) => !s || typeof s.from !== 'string' || !named(s.src, 'weeks') || !Array.isArray(s.parts) || !s.parts.every((p) => named(p, 'parts')) || (s.snap !== undefined && !/^[0-9a-f]{16}$/.test(s.snap)) || Object.keys(s).length !== (s.snap === undefined ? 3 : 4))) bad(`the page's weeks should be each one's Monday, its file and its draft: ${JSON.stringify(list).slice(0, 160)}`);
   else {
     list.forEach((s, i) => {
       const f = __dirname + '/../dist/' + s.src;
@@ -79,7 +80,9 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
     const dir = __dirname + '/../snapshots', weeks = require('./page_weeks.js').pageWeeks(__dirname + '/../dist/index.html', api).weeks;
     const repo = loadSnapshots(fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))));
     const mine = loadSnapshots(weeks), on = Object.keys(mine.before).map(Number), want = on.length ? spacingBefore(repo, Math.max(...on)) : {};
-    if (on.length !== 2 && on.length !== 3) bad(`the page's first week should carry the spacing's record for this week and the next two, from spacing's first: ${on.join(', ') || 'none'}`);
+    // (A later week drafted brings its own too, kept in its snapshot: audit P7.)
+    const k0 = mine[0].week, need = [k0, k0 + 1, k0 + 2].filter((w) => w >= api.FIRST.spacing);
+    if (!need.every((w) => on.includes(w))) bad(`the page's first week should carry the spacing's record for this week and the next two, from spacing's first: ${on.join(', ') || 'none'}`);
     // The Jukebox's records, from the file beside the page each week names, as the page loads them (loadCrate).
     for (const s of mine) if (s.juke) {
       const d = JSON.parse(fs.readFileSync(__dirname + '/../dist/' + s.juke.src, 'utf8')), mini = { juke: api.jukeItems(d.e) };
@@ -232,7 +235,12 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null, opt = {}) {
     if (!p) { fails.push(`no legal ID at ${fmtT(H)}`); continue; }
     const j = p.ids.reduce((b, k) => (b < 0 || Math.abs(segs[k].s - H) < Math.abs(segs[b].s - H) ? k : b), -1);
     if (j < 0) { fails.push(`no legal ID in the program running through ${fmtT(H)}`); continue; }
-    const x = segs[j].s, dev = Math.abs(x - H), closer = p.bounds.filter((b) => b !== x && b !== x + ID && Math.abs(b - H) + ID < dev);
+    // The Taper's Section's New Year's Eve concert (holTargets: clear): the track with midnight in it, the band's
+    // countdown, plays through with no ID over it, and the hour's ID goes in the break after it, whatever break came
+    // before (the order of 15 Dec gives the 31st moe.'s 1999 show, whose countdown follows a break, not a segue).
+    const x = segs[j].s, dev = Math.abs(x - H), last = segs[j - 1];
+    const countdown = S.key === 'tapers' && last && last.hk === 'ny' && last.s < H && last.s + last.d > H && last.s + last.d <= x + 1e-6;
+    const closer = countdown ? [] : p.bounds.filter((b) => b !== x && b !== x + ID && Math.abs(b - H) + ID < dev);
     const before = segs[j - 1]; if (before && before.pi > 0 && /\s*>\s*$/.test(before.t || '') && segs[j + 1] && segs[j + 1].pi > 0) fails.push(`legal ID at ${fmtT(x)} cuts into a segue`);
     if (closer.length) fails.push(`legal ID for ${fmtT(H)} at ${fmtT(x)}, but a break at ${fmtT(closer[0])} is nearer`);
     legal.add(j); if (dev > worst.dev) Object.assign(worst, { dev, at: H });
@@ -760,13 +768,14 @@ for (const S of STATIONS) {
   for (const x of P.g78) if (x.part) { if (!sets.has(x.id)) sets.set(x.id, []); sets.get(x.id).push(x); }
   if (!sets.size) bad("records in parts: none in The Gramophone's catalog (Midsummer Night's Dream should be one)");
   for (const [id, ps] of sets) if (ps.length !== ps[0].part[1]) bad(`records in parts: ${id} lists ${ps.length} of its ${ps[0].part[1]} parts`);
+  const key = (x) => x.ps || x.id; // the set: the Gramophone's Archive item, or the Jukebox's set key (its sides are each an item)
   const together = (label, segs) => {
     let whole = 0;
     segs.forEach((g, i) => {
       if (!g.part) return;
       const p = segs[i - 1], nx = segs[i + 1], at = g.s === undefined ? `item ${i}` : `${Math.round(g.s)} s`;
-      if (g.part[0] > 1 && !(p && p.id === g.id && p.part && p.part[0] === g.part[0] - 1)) bad(`${label}: “${g.t}” at ${at} doesn't follow the part before it`);
-      if (g.part[0] < g.part[1] && !(nx && nx.id === g.id && nx.part && nx.part[0] === g.part[0] + 1)) bad(`${label}: “${g.t}” at ${at} isn't followed by its next part`);
+      if (g.part[0] > 1 && !(p && key(p) === key(g) && p.part && p.part[0] === g.part[0] - 1)) bad(`${label}: “${g.t}” at ${at} doesn't follow the part before it`);
+      if (g.part[0] < g.part[1] && !(nx && key(nx) === key(g) && nx.part && nx.part[0] === g.part[0] + 1)) bad(`${label}: “${g.t}” at ${at} isn't followed by its next part`);
       if (g.part[0] === g.part[1]) whole++;
     });
     return whole;
@@ -778,6 +787,26 @@ for (const S of STATIONS) {
     plays[S.key] = (plays[S.key] || 0) + k;
   }
   if (!plays.gramophone) bad('records in parts: The Gramophone never plays one in three weeks');
+  // The Jukebox's sets (research/jukebox/catalog.py part_sets): each Library of Congress side is its own item, so a set's
+  // lines carry its key. Its whole sets join, its lone parts stay single, and a week of a year with sets plays them whole.
+  const JB = JSON.parse(fs.readFileSync(__dirname + '/../catalog/jukebox.json', 'utf8')), jb = api.jukeItems(JB.e), jsets = new Map();
+  for (const x of jb) if (x.part) { if (!x.ps) bad(`the Jukebox: ${x.id} is a part with no set's key`); if (!jsets.has(x.ps)) jsets.set(x.ps, []); jsets.get(x.ps).push(x); }
+  for (const [k, ps] of jsets) if (ps.length !== ps[0].part[1] || !ps.some((x) => x.id === k && x.part[0] === 1)) bad(`the Jukebox's set ${k}: ${ps.length} of its ${ps[0].part[1]} parts, its key ${ps.some((x) => x.id === k) ? 'not its first part' : 'none of them'}`);
+  const want = ['1913 Turkey-trot dance medley', '1914 Mira d\'acerbe lagrime', '1914 Tangled tunes', '1914 The girl from Utah', '1915 Introduction and chorus of villagers',
+    '1915 Prelude and Siciliana', '1917 Il dolce suono', '1924 Rhapsody in blue']; // the Easter hymn's waits for Easter
+  const got = [...jsets.values()].map((ps) => ps.find((x) => x.part[0] === 1)).map((x) => `${x.y} ${x.t}`).sort();
+  if (got.length !== want.length || want.some((w, i) => !got[i].startsWith(w))) bad(`the Jukebox's sets: ${got.join('; ') || 'none'}; they should be ${want.join('; ')}`);
+  const jj = joinParts(jb);
+  if (jj.length !== jb.length - jsets.size || jj.filter((x) => x.set).length !== jsets.size) bad(`the Jukebox: joinParts makes ${jj.filter((x) => x.set).length} records of ${jsets.size} sets`);
+  const JS = STATIONS.find((S) => S.songs === 'juke');
+  // A week's sides as tools/ndlib.py jukebox_crate gives them: a set's in its last side's year (the Mad Scene, 1917 and 1922, in 1922's).
+  const setYear = new Map([...jsets].map(([k, ps]) => [k, String(Math.max(...ps.map((x) => +x.y)))]));
+  for (const y of ['1913', '1915', '1922', '1924']) {
+    const Px = Object.assign(Object.create(Object.getPrototypeOf(P)), P, { juke: jb.filter((x) => (x.ps ? setYear.get(x.ps) : x.y) === y) });
+    let n = 0;
+    for (const w of [0, 1]) n += together(`the Jukebox, ${y}'s sides, week ${w}`, build(JS, w, Px));
+    if (!n) bad(`the Jukebox: ${y}'s set never plays in two weeks of ${y}'s sides`);
+  }
   console.log(`records in parts: ${sets.size} set${sets.size === 1 ? '' : 's'}, played whole ${Object.entries(plays).map(([k, n]) => `${n}× on ${k}`).join(', ')} (three weeks, twice over)`);
   const [id, ps] = [...sets][0] || [];
   if (ps) {
