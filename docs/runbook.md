@@ -72,7 +72,10 @@ by the Live site check on Saturday night.
    - **More than a quarter of the files couldn't be checked**: the Archive was down or slow, and the run won't draft
      from so little. Run the workflow by hand later.
    - **Out of time**: the check stops starting new items after 50 minutes, and its log says how many files it didn't
-     reach. If that's more than a quarter, the catalog has outgrown the two machines the check splits across (since
+     reach. A slow week at the Archive does this (19 Dec 2026: 1,411 files, the catalog no bigger than the week before's,
+     which finished in 33 minutes): start the check by hand with their Archive identifiers, from the log's `unchecked`
+     lines, comma-separated in its items box; it checks only those, and drafts and files nothing. If it's more than a
+     quarter, or happens week after week, the catalog has outgrown the two machines the check splits across (since
      6 Dec): give it a third part: a third entry in the check-part job's matrix in `.github/workflows/archive-check.yml`, and 3 for 2 in its `--part` and `--join`.
    - **The snapshot is on `main` but not on the site**: CI failed after the commit. Fix it, or re-run it if a check
      was only flaky (Actions, CI, Re-run failed jobs); publishing follows, and the backstops see to the rest.
