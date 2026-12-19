@@ -2,7 +2,9 @@
 """A listening page for the seventh pass's measurements (research/wemp/clocks.py): a few recordings of each WEMP show,
 each a timeline of the stretches heard again on other days (a spot, a jingle, an ID, a bumper), every stretch with
 buttons that play the moments around its start and its end from the Archive. For checking by ear what the measurements
-say are breaks, before the shows' own clocks are built on them.
+say are breaks, before the shows' own clocks are built on them. Above them, short clips to mark (Matt's go-ahead of 18
+Dec 2026, so he needn't hear whole recordings): each break a finder places, right or wrong, and where it can't decide,
+its likeliest spots, a break or not; the marks are kept in the browser and copied out to paste back.
 
   python3 research/wemp/listen.py [--data research/library] [--out DIR]
 
@@ -15,17 +17,19 @@ import argparse, collections, gzip, json, os, urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # (show, its name, the days to list, a note): the recordings on the page. One leaves it once Matt has heard it and its
 # clock is adjusted (his call of 17 Dec 2026): Imus's, Heather Wade's, RM World Travel's, Gordon Deal's, Hendrie's five
-# nights and Limbaugh's have. Hendrie's six then on WEMP's clock went on at his call of 18 Dec 2026.
+# nights and Limbaugh's have. Hendrie's six then on WEMP's clock went on at his call of 18 Dec 2026; his 28 and 29 Dec
+# 2009 moved to the clips to mark (research/wemp/hendrie_checks.json, own-clocks' research/wemp/hendrie_find.py --checks).
+# The clips: Art Bell's breaks on the night below, to check his measured clock (research/wemp/c2c_breaks.json) before
+# the other measured nights are placed by it, then Hendrie's.
+CHECK_C2C = ['2002-12-25']
+C2C_HOW = {'pause': 'the longest pause in his bumper music', 'dip': 'the deepest dip in his bumper music',
+           'start': 'where his bumper music starts'}
 # A stretch of a kind his calls named, labelled in its row: what it was where he heard it
 LABELS = {('imus', 18): 'the hour’s return cue', ('hendrie', 27): 'Hendrie’s sweeper',
           **{('hendrie', c): 'a bumper at one of 21 Dec 2009’s breaks' for c in (55, 63, 83, 100, 103, 104)}}
 PICKS = [
     ('hendrie', 'The Phil Hendrie Show', ['2000-12-22'], 'Fri 25 Dec’s night, from the original run: nothing in it recurs on another night. '
      '1999’s breaks came about 10, 18 and 32 minutes into each hour.', 'music'),
-    ('hendrie', 'The Phil Hendrie Show', ['2009-12-28'], 'Mon 28 Dec’s night: the sweeper marks each bottom-of-the-hour break; the others '
-     'should be near the marks about 14 and 35 minutes in.', 'music'),
-    ('hendrie', 'The Phil Hendrie Show', ['2009-12-29'], 'Tue 29 Dec’s night: the sweeper marks the bottom of hours two and three, music '
-     'hour one’s; a bumper from 21 Dec’s 15:41 break plays in hour three at 33:48.', 'music'),
     ('hendrie', 'The Phil Hendrie Show', ['2002-01-04'], 'Fri 1 Jan’s night, from the original run: nothing in it recurs on another night. '
      '1999’s breaks came about 10, 18 and 32 minutes into each hour.', 'music'),
     ('leykis', 'The Tom Leykis Show', ['2003-12-26'], 'A best-of (its files say so): half-minute stretches in runs.'),
@@ -94,6 +98,28 @@ def recordings(data):
     return out
 
 
+def checks(data):
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = []
+    with open(os.path.join(here, 'c2c_breaks.json'), encoding='utf-8') as f:
+        cb = json.load(f)
+    with gzip.open(os.path.join(data, 'clocks_c2c.json.gz'), 'rt', encoding='utf-8') as f:
+        c2c = {x['dt']: x for x in json.load(f)['files']}
+    for day in CHECK_C2C:
+        x, bs = c2c[day], cb[day]['breaks']
+        items = [{'t': t, 'kind': 'placed', 'why': ('the bottom of hour ' + str(n // 2 + 1) if n % 2 == 0 else 'the top of hour ' + str(n // 2 + 2))
+                  + ': ' + C2C_HOW[how.split(', ')[1]] + ('' if how.startswith('music') else ', where a break would be')} for n, (t, how) in enumerate(bs)]
+        out.append({'show': 'Coast to Coast AM with Art Bell', 'day': day, 'part': '', 'url': url(x['i'], x['f']), 'secs': x['secs'],
+                    'note': f'His breaks, measured: every one of this night’s {len(bs)} where his bumper music lasts, about 21 minutes apart. '
+                            'If they’re right, his other measured nights go on their own breaks the same way.', 'items': items})
+    with open(os.path.join(here, 'hendrie_checks.json'), encoding='utf-8') as f:
+        for h in json.load(f):
+            out.append({'show': 'The Phil Hendrie Show', 'day': h['dt'], 'part': h['f'].rsplit(' - ', 1)[-1].removesuffix('.mp3'),
+                        'url': url(h['i'], h['f']), 'secs': h['secs'], 'items': h['items'],
+                        'note': 'From your calls on 21 to 23 Dec 2009: the breaks the finder places, and where it can’t decide, its likeliest spots.'})
+    return out
+
+
 PAGE = '''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where WEMP's shows break</title>
@@ -113,7 +139,7 @@ button:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <h1>Where WEMP's shows break, by ear</h1>
-<p>Each bar is one recording. The marks on it are stretches heard again on other days (a spot, a jingle, an ID, a bumper), which is what the measurements take for the show's breaks. <b>In</b> plays from four seconds before a stretch begins, <b>out</b> from eight before it ends. Fourteen seconds each.</p>
+<p>First, clips to mark: the breaks the finders place, and the spots they can’t decide. Then, as before, whole recordings: each bar is one recording. The marks on it are stretches heard again on other days (a spot, a jingle, an ID, a bumper), which is what the measurements take for the show's breaks. <b>In</b> plays from four seconds before a stretch begins, <b>out</b> from eight before it ends. Fourteen seconds each.</p>
 <p class="mute">The recordings play from the Internet Archive. A stretch's "days" is how many of the beta's days of the show have it. A claret mark is a stretch named in its row, of a kind heard at a break before, or music heard on that day alone, where a break that nothing else marks may be.</p>
 <style>
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
@@ -127,13 +153,18 @@ td.k{white-space:nowrap;font-variant-numeric:tabular-nums}td.btn{white-space:now
 details summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:44px;display:flex;align-items:center}
 #player{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
 #player button{border-color:var(--bg);color:var(--bg)}#now{flex:1;min-width:12em}
+button[aria-pressed=true]{background:var(--teal);color:var(--card)}button.no[aria-pressed=true]{background:var(--claret);border-color:var(--claret)}
+.tally{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}#out{display:block;width:100%;min-height:7em;font:14px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 </style>
+<div id="checks"></div>
+<h2 style="margin-top:28px">Whole recordings</h2>
 <div id="list"></div>
 </main>
 <div id="player"><span id="now">Nothing playing</span><button id="stop" type="button">Stop</button></div>
 <audio id="a" preload="none"></audio>
 <script type="application/json" id="data">__DATA__</script>
+<script type="application/json" id="cdata">__CHECKS__</script>
 <script>
 {
 const R = JSON.parse(document.getElementById('data').textContent);
@@ -149,15 +180,50 @@ list.innerHTML = R.map((r, i) => {
     <div class="bar">${lines}${marks}</div><div class="ticks">${ticks.map((t) => `<span style="left:${(100 * t / r.secs).toFixed(3)}%">${hms(t)}</span>`).join('')}</div>
     <details${i < 2 ? ' open' : ''}><summary>${r.rows.length} stretches</summary><table class="stack"><thead><tr><th>Stretch</th><th>Length</th><th>Days with it</th><th>Listen</th></tr></thead><tbody>${rows}</tbody></table></details></section>`;
 }).join('');
+const K = JSON.parse(document.getElementById('cdata').textContent);
+const box = document.getElementById('checks');
+const STORE = 'wemp-checks-1';
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { marks = {}; }
+const keep = () => { try { localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { /* kept for this visit only */ } };
+const kid = (g, it) => g.day + '|' + g.part + '|' + it.t;
+const WORDS = { placed: [['right', 'Right'], ['wrong', 'Wrong']], unsure: [['break', 'A break'], ['no', 'Not a break']] };
+const total = K.reduce((n, g) => n + g.items.filter((it) => it.kind !== 'none').length, 0);
+box.innerHTML = `<section><h2>Clips to mark</h2><p>Each clip plays 20 seconds: ten before the spot, ten after. Mark a break the finder placed <b>right</b> or <b>wrong</b>; a spot it couldn’t decide, <b>a break</b> or <b>not a break</b>. Your marks stay in this browser; when you’re done, copy them and paste them to me.</p>
+  <div class="tally"><span id="count"></span><button type="button" id="copy">Copy my marks</button></div><textarea id="out" readonly hidden aria-label="Your marks"></textarea></section>` +
+  K.map((g, i) => `<section><h2>${esc(g.show)} · ${esc(g.day)}${g.part ? ' · ' + esc(g.part) : ''}</h2><p class="mute">${esc(g.note)} ${hms(g.secs)} long; <a href="${esc(g.url)}">the file</a>.</p>
+    <table class="stack"><thead><tr><th>Spot</th><th>Why there</th><th>Listen</th><th>Mark</th></tr></thead><tbody>${g.items.map((it, j) => it.kind === 'none'
+      ? `<tr><td class="k" data-l="Between">${hms(it.t)}–${hms(it.end)}</td><td colspan="3" data-l="Nothing found">${esc(it.why)}: if you hear the break there, tell me where.</td></tr>`
+      : `<tr><td class="k" data-l="Spot">${hms(it.t)}</td><td data-l="Why there">${esc(it.why)}</td><td class="btn" data-l="Listen"><button type="button" data-c="${i}" data-j="${j}">Play</button></td><td class="btn" data-l="Mark">${WORDS[it.kind].map(([v, w]) => `<button type="button" class="${v === 'wrong' || v === 'no' ? 'no' : ''}" data-m="${i}" data-j="${j}" data-v="${v}" aria-pressed="${marks[kid(g, it)] === v}">${w}</button>`).join('')}</td></tr>`).join('')}</tbody></table></section>`).join('');
+const count = () => { document.getElementById('count').textContent = Object.keys(marks).length + ' of ' + total + ' marked'; };
+count();
 const a = document.getElementById('a'), now = document.getElementById('now');
 let stopAt = null, label = '';
-const play = (src, t, what) => {
+const play = (src, t, what, secs = 14) => {
   clearTimeout(stopAt);
   label = what;
-  const go = () => { a.currentTime = t; a.play().catch(() => { now.textContent = 'The browser kept it from playing: press again.'; }); stopAt = setTimeout(() => a.pause(), 14000); };
+  const go = () => { a.currentTime = t; a.play().catch(() => { now.textContent = 'The browser kept it from playing: press again.'; }); stopAt = setTimeout(() => a.pause(), secs * 1000); };
   if (a.dataset.src !== src) { a.dataset.src = src; a.src = src; now.textContent = 'Loading ' + what + '…'; a.addEventListener('loadedmetadata', go, { once: true }); a.load(); } else go();
 };
 list.addEventListener('click', (e) => { const b = e.target.closest('button[data-r]'); if (!b) return; const r = R[+b.dataset.r]; play(r.url, +b.dataset.t, r.show + ', ' + r.day + ', ' + b.dataset.w); });
+box.addEventListener('click', (e) => {
+  const p = e.target.closest('button[data-c]');
+  if (p) { const g = K[+p.dataset.c], it = g.items[+p.dataset.j]; play(g.url, Math.max(0, it.t - 10), g.show + ', ' + g.day + (g.part ? ', ' + g.part : '') + ', ' + hms(it.t), 20); return; }
+  const m = e.target.closest('button[data-m]');
+  if (m) {
+    const g = K[+m.dataset.m], it = g.items[+m.dataset.j], k = kid(g, it);
+    if (marks[k] === m.dataset.v) delete marks[k]; else marks[k] = m.dataset.v;
+    m.closest('td').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(marks[k] === b.dataset.v)));
+    keep(); count(); return;
+  }
+  if (e.target.closest('#copy')) {
+    const lines = [];
+    K.forEach((g) => g.items.forEach((it) => { const v = marks[kid(g, it)]; if (v) lines.push(`${g.show}, ${g.day}${g.part ? ', ' + g.part : ''}, ${hms(it.t)}: ${({ right: 'right', wrong: 'wrong', break: 'a break', no: 'not a break' })[v]}`); }));
+    const out = document.getElementById('out');
+    out.value = lines.join('\\n') || 'Nothing marked yet.'; out.hidden = false; out.select();
+    try { navigator.clipboard.writeText(out.value).then(() => { now.textContent = 'Copied ' + lines.length + ' marks'; }, () => { now.textContent = 'Select the text and copy it'; }); } catch (err) { now.textContent = 'Select the text and copy it'; }
+  }
+});
 a.addEventListener('timeupdate', () => { if (!a.paused) now.textContent = label + ' · at ' + hms(a.currentTime); });
 a.addEventListener('error', () => { now.textContent = 'The Archive did not give the file just now.'; });
 document.getElementById('stop').addEventListener('click', () => { clearTimeout(stopAt); a.pause(); now.textContent = 'Stopped'; });
@@ -175,9 +241,12 @@ def main():
     recs = recordings(a.data)
     os.makedirs(a.out, exist_ok=True)
     data = json.dumps(recs, ensure_ascii=False).replace('<', '\\u003c')
+    ks = checks(a.data)
+    cdata = json.dumps(ks, ensure_ascii=False).replace('<', '\\u003c')
     with open(os.path.join(a.out, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(PAGE.replace('__DATA__', data))
-    print(os.path.join(a.out, 'index.html'), sum(len(r['rows']) for r in recs), 'stretches in', len(recs), 'recordings')
+        f.write(PAGE.replace('__DATA__', data).replace('__CHECKS__', cdata))
+    print(os.path.join(a.out, 'index.html'), sum(len(k['items']) for k in ks), 'clips in', len(ks), 'groups;',
+          sum(len(r['rows']) for r in recs), 'stretches in', len(recs), 'recordings')
 
 
 if __name__ == '__main__':
