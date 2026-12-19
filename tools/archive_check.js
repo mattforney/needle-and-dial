@@ -18,7 +18,8 @@
 // Several items at once (--concurrency), but the requests of all of them together start at most one per --delay ms,
 // four a second by default, so the Archive sees the same few a second however many wait on slow replies (audit P3).
 // After --budget minutes no new item starts, so the measuring and drafting after it still fit in the job's 90: what
-// is left is listed as couldn't check, and the report says the check has outgrown one machine.
+// is left is listed as couldn't check, and the report says how many files weren't reached, and what to do if that keeps
+// happening.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -269,7 +270,11 @@ function report(s, when = new Date(), run = '') {
   const unchecked = s.results.filter((r) => r.status === 'unchecked');
   if (unchecked.length) out.push('', "### Couldn't check this week", '', 'Archive errors or timeouts, not necessarily broken files. They are checked again next week.', '',
     table(unchecked, ['Station', 'Title', 'File', 'Error'], (r) => [who(r.file), label(r.file), link(r.file), esc(r.note)], 20));
-  if (s.late) out.push('', `**Out of time.** The check starts no new item after ${s.budget} minutes, so the measuring and drafting after it fit in the run, and ${plural(s.late, 'file')} weren't reached: they are among those it couldn't check. The catalog has outgrown one machine at a few requests a second; split the check across machines, as the measuring is (audit P3).`);
+  // Out of time. The check has been split across machines since 6 Dec (audit P3), so the advice is another part, not
+  // a split; and a slow week at the Archive runs it out of time as surely as a bigger catalog does (19 Dec 2026: 1,411
+  // files not reached, the catalog no bigger than the week before's, which finished in 33 minutes).
+  const machines = (s.parts || 1) > 1 ? `the ${s.parts} machines it's split across` : 'the one machine it runs on';
+  if (s.late) out.push('', `**Out of time.** ${(s.parts || 1) > 1 ? `Each of the check's ${s.parts} parts` : 'The check'} starts no new item after ${s.budget} minutes, so the measuring and drafting after it fit in the run, and ${plural(s.late, 'file')} weren't reached: they are among those it couldn't check, and a run started by hand with their Archive identifiers checks them now. A slow week at the Archive does this; if it happens week after week, the catalog has outgrown ${machines}: give the check another part (the check-part job's matrix in \`.github/workflows/archive-check.yml\`, and its \`--part\` and \`--join\`; \`docs/runbook.md\`).`);
   if (!s.problems && !s.unchecked) out.push('', 'Every file is where the catalog expects it.');
   const pace = s.requests ? ` · ${plural(s.requests, 'request')} in ${plural(Math.max(1, Math.round(s.minutes)), 'minute')}` : '';
   out.push('', `<sub>Weekly Archive check${pace}${run ? ` · [run log](${run})` : ''}</sub>`, `<!-- archive-check:${s.hash} -->`);
