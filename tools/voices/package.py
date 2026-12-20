@@ -58,7 +58,7 @@ def read_scripts(path=SCRIPTS):
                 continue
             cur = {'station': by_key[parts[0]], 'voice': parts[1], 'freq': ' '.join(parts[2:]), 'lines': []}
             out.append(cur)
-        elif cur and re.match(r'(legal|sweeper|trouble):', line):  # trouble: the station's please-stand-by, one a station
+        elif cur and re.match(r'(legal|sweeper|trouble|signon|signoff):', line):  # trouble: the please-stand-by; signon, signoff: a daytimer's, one each
             kind, text = (x.strip() for x in line.split(':', 1))
             cur['lines'].append({'kind': kind, 'text': text})
         elif cur and re.match(r'year [\w-]+:', line):  # a sweeper for one year's week only (the Jukebox plays a year a week)
@@ -79,7 +79,7 @@ def read_scripts(path=SCRIPTS):
     for b in out:
         b.setdefault('city', city)
         S, k = b['station'], {'legal': 0, 'sweeper': 0}
-        name = S['name'].replace('\u2019', "'")
+        name = S['name'].replace('\u2019', "'").replace('/', ' ')  # WEMP's News/Talk is said News Talk
         seen, zones = set(), {}
         for L in b['lines']:
             if L.get('year'):
@@ -91,8 +91,8 @@ def read_scripts(path=SCRIPTS):
                 L['id'] = 'opener'
             elif L['kind'] == 'name':
                 L['id'] = f"name-{L['name']}"
-            elif L['kind'] == 'trouble':
-                L['id'] = 'trouble'
+            elif L['kind'] in ('trouble', 'signon', 'signoff'):
+                L['id'] = L['kind']
             else:
                 k[L['kind']] += 1
                 L['id'] = f"{L['kind']}-{k[L['kind']]}"

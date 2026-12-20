@@ -8378,6 +8378,392 @@
      "approved": "2026-12-09"
     }
    ]
+  },
+  {
+   "key": "wemp",
+   "call": "WEMP",
+   "name": "News/Talk",
+   "band": "AM",
+   "f": "840",
+   "fmt": "News and talk from New York, after dark",
+   "voice": "am_liam",
+   "freq": "eight-forty",
+   "city": "New York",
+   "clips": [
+    {
+     "kind": "legal",
+     "text": "WEMP New York. News Talk eight-forty.",
+     "id": "legal-1",
+     "spoken": "W E M P New York. News Talk eight-forty.",
+     "file": "wemp/legal-1.mp3",
+     "seconds": 3.98,
+     "voice": [
+      0.39,
+      3.29
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "legal",
+     "text": "News Talk eight-forty. WEMP New York.",
+     "id": "legal-2",
+     "spoken": "News Talk eight-forty. W E M P New York.",
+     "file": "wemp/legal-2.mp3",
+     "seconds": 3.83,
+     "voice": [
+      0.39,
+      3.16
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "legal",
+     "text": "This is WEMP New York, News Talk eight-forty. Fifty thousand watts of news and talk.",
+     "id": "legal-3",
+     "spoken": "This is W E M P New York, News Talk eight-forty. Fifty thousand watts of news and talk.",
+     "file": "wemp/legal-3.mp3",
+     "seconds": 6.47,
+     "voice": [
+      0.4,
+      5.79
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "sweeper",
+     "text": "News Talk eight-forty, WEMP.",
+     "id": "sweeper-1",
+     "spoken": "News Talk eight-forty, W E M P .",
+     "file": "wemp/sweeper-1.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.39,
+      2.65
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "sweeper",
+     "text": "New York's news and talk, heard coast to coast after dark. News Talk eight-forty, WEMP.",
+     "id": "sweeper-2",
+     "spoken": "New York's news and talk, heard coast to coast after dark. News Talk eight-forty, W E M P .",
+     "file": "wemp/sweeper-2.mp3",
+     "seconds": 6.45,
+     "voice": [
+      0.4,
+      5.76
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Fifty thousand watts from the heart of New York. News Talk eight-forty, WEMP.",
+     "id": "sweeper-3",
+     "spoken": "Fifty thousand watts from the heart of New York. News Talk eight-forty, W E M P .",
+     "file": "wemp/sweeper-3.mp3",
+     "seconds": 5.75,
+     "voice": [
+      0.37,
+      5.04
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "sweeper",
+     "text": "News at the top and bottom of every hour. News Talk eight-forty, WEMP.",
+     "id": "sweeper-4",
+     "spoken": "News at the top and bottom of every hour. News Talk eight-forty, W E M P .",
+     "file": "wemp/sweeper-4.mp3",
+     "seconds": 5.62,
+     "voice": [
+      0.4,
+      4.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Up late? So are we. News Talk eight-forty, WEMP.",
+     "id": "sweeper-5",
+     "spoken": "Up late? So are we. News Talk eight-forty, W E M P .",
+     "file": "wemp/sweeper-5.mp3",
+     "seconds": 4.28,
+     "voice": [
+      0.4,
+      3.56
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "trouble",
+     "text": "News Talk eight-forty, WEMP. We're experiencing technical difficulties. Please stand by.",
+     "id": "trouble",
+     "spoken": "News Talk eight-forty, W E M P . We're experiencing technical difficulties. Please stand by.",
+     "file": "wemp/trouble.mp3",
+     "seconds": 6.8,
+     "voice": [
+      0.4,
+      6.1
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "key": "kotw",
+   "call": "KOTW",
+   "name": "Hometown Radio",
+   "band": "AM",
+   "f": "840",
+   "fmt": "Hometown radio from Ottumwa, Iowa, sunrise to sunset",
+   "voice": "af_river",
+   "freq": "eight-forty",
+   "city": "Ottumwa",
+   "clips": [
+    {
+     "kind": "legal",
+     "text": "KOTW Ottumwa. Hometown Radio, eight-forty.",
+     "id": "legal-1",
+     "spoken": "K O T W [Ottumwa](/ətˈʌmwə/). Hometown Radio, eight-forty.",
+     "file": "kotw/legal-1.mp3",
+     "seconds": 4.58,
+     "voice": [
+      0.4,
+      3.88
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "legal",
+     "text": "Hometown Radio, eight-forty. KOTW Ottumwa.",
+     "id": "legal-2",
+     "spoken": "Hometown Radio, eight-forty. K O T W [Ottumwa](/ətˈʌmwə/).",
+     "file": "kotw/legal-2.mp3",
+     "seconds": 4.25,
+     "voice": [
+      0.38,
+      3.55
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "legal",
+     "text": "This is KOTW Ottumwa, Hometown Radio, eight-forty, serving Wapello County and the Des Moines River valley.",
+     "id": "legal-3",
+     "spoken": "This is K O T W [Ottumwa](/ətˈʌmwə/), Hometown Radio, eight-forty, serving [Wapello](/wəpˈɛlO/) County and the [Des Moines](/dəmˈYn/) River valley.",
+     "file": "kotw/legal-3.mp3",
+     "seconds": 7.15,
+     "voice": [
+      0.4,
+      6.44
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Hometown Radio, eight-forty, KOTW.",
+     "id": "sweeper-1",
+     "spoken": "Hometown Radio, eight-forty, K O T W .",
+     "file": "kotw/sweeper-1.mp3",
+     "seconds": 3.8,
+     "voice": [
+      0.38,
+      3.1
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "sweeper",
+     "text": "News, weather, sports and music for southeast Iowa. Hometown Radio, eight-forty, KOTW.",
+     "id": "sweeper-2",
+     "spoken": "News, weather, sports and music for southeast Iowa. Hometown Radio, eight-forty, K O T W .",
+     "file": "kotw/sweeper-2.mp3",
+     "seconds": 6.53,
+     "voice": [
+      0.4,
+      5.84
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Sunup to sundown. Hometown Radio, eight-forty, KOTW.",
+     "id": "sweeper-3",
+     "spoken": "Sunup to sundown. Hometown Radio, eight-forty, K O T W .",
+     "file": "kotw/sweeper-3.mp3",
+     "seconds": 4.95,
+     "voice": [
+      0.38,
+      4.25
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Your neighbors are listening. Hometown Radio, eight-forty, KOTW.",
+     "id": "sweeper-4",
+     "spoken": "Your neighbors are listening. Hometown Radio, eight-forty, K O T W .",
+     "file": "kotw/sweeper-4.mp3",
+     "seconds": 5.0,
+     "voice": [
+      0.4,
+      4.32
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "sweeper",
+     "text": "From the banks of the Des Moines River: Hometown Radio, eight-forty, KOTW.",
+     "id": "sweeper-5",
+     "spoken": "From the banks of the [Des Moines](/dəmˈYn/) River: Hometown Radio, eight-forty, K O T W .",
+     "file": "kotw/sweeper-5.mp3",
+     "seconds": 5.5,
+     "voice": [
+      0.38,
+      4.81
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "signon",
+     "text": "Good morning. KOTW, Ottumwa, Iowa, now begins its broadcast day. KOTW is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. And now, our national anthem.",
+     "id": "signon",
+     "spoken": "Good morning. K O T W, [Ottumwa](/ətˈʌmwə/), Iowa, now begins its broadcast day. K O T W is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. And now, our national anthem.",
+     "file": "kotw/signon.mp3",
+     "seconds": 14.93,
+     "voice": [
+      0.42,
+      14.26
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "signoff",
+     "text": "The sun is setting over Ottumwa, and KOTW now concludes its broadcast day. KOTW is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. Join us again tomorrow at sunrise. Good night.",
+     "id": "signoff",
+     "spoken": "The sun is setting over [Ottumwa](/ətˈʌmwə/), and K O T W now concludes its broadcast day. K O T W is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. Join us again tomorrow at sunrise. Good night.",
+     "file": "kotw/signoff.mp3",
+     "seconds": 16.25,
+     "voice": [
+      0.41,
+      15.53
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    },
+    {
+     "kind": "trouble",
+     "text": "Hometown Radio, eight-forty, KOTW. We're experiencing technical difficulties. Please stand by.",
+     "id": "trouble",
+     "spoken": "Hometown Radio, eight-forty, K O T W . We're experiencing technical difficulties. Please stand by.",
+     "file": "kotw/trouble.mp3",
+     "seconds": 6.92,
+     "voice": [
+      0.4,
+      6.26
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-12"
+    }
+   ]
   }
  ]
 }

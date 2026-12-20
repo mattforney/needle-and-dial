@@ -180,7 +180,7 @@ function applyBandNoise() { if (!A.ctx) return; if (R.band === 'AM') { A.nf.type
 // carry their own. Scheduled up to a second ahead on the crash gain.
 function swCrashes() {
   if (!A.cg) return;
-  const t = A.ctx.currentTime, amt = R.on && R.band === 'SW' ? A.swAmt || 0 : 0;
+  const t = A.ctx.currentTime, amt = R.on && (R.band === 'SW' || (TUNED && TUNED.sky)) ? A.swAmt || 0 : 0; // and the skywave's crackle
   if (amt < 0.02) { if (A.cNext > t + 0.05) { A.cg.gain.cancelScheduledValues(t); A.cg.gain.setTargetAtTime(0, t, 0.02); } A.cNext = t; return; }
   if (!(A.cNext > t)) A.cNext = t + 0.05;
   while (A.cNext < t + 1) {
