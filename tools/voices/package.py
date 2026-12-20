@@ -193,14 +193,15 @@ def say(text, call, pron=None, lang='a'):
     return spoken(re.sub(rf'\b{call}\b', ' '.join(call), text))
 
 
-def level(wav, mp3):
-    """Two-pass loudness normalisation to LUFS, as one fixed gain (linear), then MP3."""
+def level(wav, mp3, rate='96k'):
+    """Two-pass loudness normalisation to LUFS, as one fixed gain (linear), then MP3 (the news's at a lower rate:
+    tools/news/record.py)."""
     r = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', f'loudnorm=I={LUFS}:TP={PEAK}:LRA=11:print_format=json', '-f', 'null', '-'],
                        capture_output=True, text=True, check=True)
     m = json.loads(r.stderr[r.stderr.rindex('{'):r.stderr.rindex('}') + 1])
     af = (f"loudnorm=I={LUFS}:TP={PEAK}:LRA=11:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
           f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']},aresample={SR}")
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', af, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '96k', mp3], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', af, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', rate, mp3], check=True)
     return float(m['input_i'])
 
 

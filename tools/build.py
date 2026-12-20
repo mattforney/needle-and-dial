@@ -7,7 +7,7 @@ dist/catalog.json the catalog as it stands in catalog/, which the tools and chec
 dist/audio/announcements/  the stations' approved announcements (audio/announcements, from tools/voices),
                  listed on the page by station and kind with where each one's voice ends
 dist/audio/jingles/  the approved jingles (audio/jingles, from tools/jingles): legal IDs over a music bed
-dist/audio/news/  the newscasts the page's weeks air (audio/news, named in catalog/news.json): see news_audio
+dist/audio/news/  the newscasts the page's weeks air (named in catalog/news.json, from the news-audio branch): see news_audio
 dist/fonts/       the page's fonts (fonts/), self-hosted
 dist/about.html, updates.html, credits.html, left-off.html  the site's pages beside the radio (tools/site_pages.py)
 
@@ -171,16 +171,22 @@ ann = script_json(announcements())
 
 def news_audio(cats):
     """The newscasts the page's weeks air (catalog/news.json, each week's in its snapshot: ndlib.news_week), copied to
-    dist/audio/news/ from audio/news/, where the run that records them leaves them, each named by its content as the
-    takes are. A week that names a newscast the build can't find isn't published: its station would play the interval
-    signal in the news's place. The site on the air keeps the build before, until the newscast is there."""
+    dist/audio/news/ from audio/news/, which the build fills from the news-audio branch, where the run that records them
+    keeps them (tools/news/store.py; audio/news/ itself isn't committed), each named by its content as the takes are. A
+    week that names a newscast the build can't find isn't published: its station would play the interval signal in the
+    news's place. The site on the air keeps the build before, until the newscast is there."""
     want = set().union(*(news_files(c) for c in cats)) if cats else set()
     if not want:
         return
     src, dst = ROOT / 'audio' / 'news', ROOT / 'dist' / 'audio' / 'news'
-    missing = sorted(f for f in want if not (src / f).is_file())
+    missing, err = sorted(f for f in want if not (src / f).is_file()), ''
     if missing:
-        sys.exit(f"news: {len(missing)} of the {len(want)} newscasts the page's weeks name aren't in audio/news/: {', '.join(missing[:5])}{' …' if len(missing) > 5 else ''}")
+        sys.path.insert(0, str(ROOT / 'tools' / 'news'))
+        import store  # noqa: E402
+        missing, err = store.get(missing, src)
+    if missing:
+        sys.exit(f"news: {len(missing)} of the {len(want)} newscasts the page's weeks name aren't on the news-audio branch: "
+                 f"{', '.join(missing[:5])}{' …' if len(missing) > 5 else ''}{f' ({err})' if err else ''}")
     dst.mkdir(parents=True, exist_ok=True)
     for f in sorted(want):
         shutil.copyfile(src / f, dst / f)

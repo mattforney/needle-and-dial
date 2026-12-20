@@ -323,8 +323,10 @@ if (JSON.stringify(buildStation(S, week, withBreak(applyGap(applyLevels(parseCat
 // newscast. The shows play exactly as they did without it: the news takes the place of fill alone. At each top of the
 // hour whose break runs at least 5:20 past :00, right after the legal ID: the network's 2:00, the station's 2:00, the
 // commercials, its weather 1:00, then the fill or the liner; at the half hour, in a break that holds it from :29:50 (or
-// its own start, up to :31:00): the network's 1:00, the station's 1:00, the commercials, the weather 1:00. Every piece
-// on the day it airs, Eastern, and the times its takes say within 90 seconds of when they're said; none on a day
+// its own start, up to :31:00): the network's 1:00, the station's 1:00, the commercials, the weather 1:00. Every other
+// day's pieces run short of those (their recordings' lengths, as tools/news/record.py lists them): each takes its own
+// length, the commercials the rest, and the weather ends where it does on a day whose pieces fill their slots. Every
+// piece on the day it airs, Eastern, and the times its takes say within 90 seconds of when they're said; none on a day
 // without news, none at the half hour on a clock with no break there, none on a station whose line names no newscast.
 let newsSegs = 0;
 const NEWS_KEYS = ['nnd-top', 'nnd-bottom', 'wx1-top', 'wx1-bottom', 'wx1-wx'];
@@ -335,12 +337,20 @@ function newsWeek(wk, label) {
   const base = weekStart(wk), Lw = weekLen(wk), d = {};
   for (let i = -1; i <= 8; i++) {
     const dy = wall(base + i * DAY + 12 * HOUR).dy;
-    if (i !== 2) d[dy] = { src: dy.replace(/^\d{4}/, '1999'), p: Object.fromEntries(NEWS_KEYS.filter((k) => i !== 3 || k !== 'wx1-wx').map((k) => [k, `${dy}/${k}.mp3|${k.endsWith('top') ? 114 : 56}`])) };
+    // every other day's pieces shorter than their slots: 107.3 s at the top, 51 and 47.2 at the half hour and the weather
+    const short = i % 2 === 0, took = (k) => (k.endsWith('top') ? '|107.3' : k.endsWith('wx') ? '|47.2' : '|51');
+    if (i !== 2) d[dy] = { src: dy.replace(/^\d{4}/, '1999'), p: Object.fromEntries(NEWS_KEYS.filter((k) => i !== 3 || k !== 'wx1-wx').map((k) => [k, `${dy}/${k}.mp3|${k.endsWith('top') ? 104 : 44}${short ? took(k) : ''}`])) };
   }
   const full = (dy) => !!d[dy] && NEWS_KEYS.every((k) => d[dy].p[k]); // Thursday's without its weather: no news either
-  const CN = Object.assign({}, C, { news: { d } }), PN = withBreak(applyGap(applyLevels(parseCatalog(CN), LV), GAP), PB);
+  const lenOf = (g, most) => { const l = +d[g.dy].p[g.nw].split('|')[2]; return l ? Math.min(most, Math.ceil(l)) : most; };
+  const withNews = (days) => withBreak(applyGap(applyLevels(parseCatalog(Object.assign({}, C, { news: { d: days } })), LV), GAP), PB);
+  const PN = withNews(d), filled = JSON.parse(JSON.stringify(d).replace(/(\.mp3\|\d+)\|[\d.]+/g, '$1')); // every piece its slot
   const SN = Object.assign({}, S, { news: 'wx1' }), plain = buildStation(S, wk, withBreak(applyGap(applyLevels(parseCatalog(C), LV), GAP), PB));
   const got = buildStation(SN, wk, PN), fmtW = (s) => { const w = wall(base + s); return `${w.dy} ${String(w.h).padStart(2, '0')}:${String(w.m).padStart(2, '0')}:${String(w.s).padStart(2, '0')}`; };
+  // the weather ends where it does on days whose pieces fill their slots: the commercials before it take up the rest
+  const wxEnds = (list) => list.filter((g) => g.nw === 'wx1-wx').map((g) => g.s + g.d);
+  if (JSON.stringify(wxEnds(got)) !== JSON.stringify(wxEnds(buildStation(SN, wk, withNews(filled))))) bad(`${label}: a short piece moves the weather's end`);
+  if (!got.some((g) => g.k === 'news' && g.d % 60)) bad(`${label}: no piece shorter than its slot`);
   if (buildStation(S, wk, PN).some((g) => g.k === 'news')) bad(`${label}: news on a station whose line names no newscast`);
   // the week whole, the legal ID at every top of the hour
   let t = 0;
@@ -361,11 +371,12 @@ function newsWeek(wk, label) {
     if (!['nnd-top', 'nnd-bottom'].includes(g.nw)) return;
     // the block: network, station, commercials, weather
     const top = g.nw === 'nnd-top', len = top ? 120 : 60, own = got[i + 1];
-    if (g.d !== len || !own || own.k !== 'news' || own.nw !== (top ? 'wx1-top' : 'wx1-bottom') || own.d !== len) return bad(`${label}: at ${fmtW(g.s)}, ${g.nw} (${g.d} s) then ${own ? own.nw || own.k : 'nothing'}`);
+    if (g.d !== lenOf(g, len) || !own || own.k !== 'news' || own.nw !== (top ? 'wx1-top' : 'wx1-bottom') || own.d !== lenOf(own, len)) return bad(`${label}: at ${fmtW(g.s)}, ${g.nw} (${g.d} s) then ${own ? own.nw || own.k : 'nothing'}`);
     let j = i + 2; while (got[j] && isFill(got[j])) j++;
     const wx = got[j];
-    if (!wx || wx.nw !== 'wx1-wx' || wx.d !== 60 || wx.h !== g.h) return bad(`${label}: the ${g.h} of the hour's news at ${fmtW(g.s)} ends without its weather (${wx ? wx.nw || wx.k : 'nothing'})`);
-    if (got[j - 1] && isFill(got[j - 1]) && wx.s - (own.s + own.d) > 60) bad(`${label}: ${wx.s - (own.s + own.d)} s of commercials before the weather at ${fmtW(wx.s)}`);
+    if (!wx || wx.nw !== 'wx1-wx' || wx.d !== lenOf(wx, 60) || wx.h !== g.h) return bad(`${label}: the ${g.h} of the hour's news at ${fmtW(g.s)} ends without its weather (${wx ? wx.nw || wx.k : 'nothing'})`);
+    const slack = 2 * len + 60 - (g.d + own.d + wx.d); // what the pieces leave of their slots, for the commercials
+    if (got[j - 1] && isFill(got[j - 1]) && wx.s - (own.s + own.d) > 60 + slack) bad(`${label}: ${wx.s - (own.s + own.d)} s of commercials before the weather at ${fmtW(wx.s)}`);
     // where it starts: right after the legal ID at :00, or in the half hour's window
     const start = wall(base + g.s), into = start.m * 60 + start.s;
     if (top && !(got[i - 1].k === 'id' && into === PB)) bad(`${label}: the top of the hour's news at ${fmtW(g.s)}, not right after the legal ID`);
