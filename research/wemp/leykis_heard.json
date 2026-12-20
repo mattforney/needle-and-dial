@@ -1,0 +1,43 @@
+{"_": "Matt's listening notes on The Tom Leykis Show, each [from, to, his call, what he heard] in seconds into the hour's file, from the second a thing is first heard in to the second it's last heard in: his notes of 19 Dec 2026 on 26 Dec 2003's first hour, a KLSX aircheck with the station's breaks in it, the stretches research/wemp/listen.py showed him; and his marks that afternoon on the page's clips of the breaks research/wemp/leykis_find.py found from those notes on the airchecks he hadn't heard, every start and end right, and two stretches of 29 Dec 2003's first hour, away from the breaks it found, a break; and his marks that evening on the break it found around those two: the last pause in the talk before it a break, its end right. A \"cut\" call is a station break (commercials, traffic, news), from its exact break point to where the recording returns to Leykis; a \"keep\" call is the show's; a \"station\" call is part of a station break whose start and end he hasn't called. \"whole\": every break in the hour is called. research/wemp/leykis_find.py learns from them which of the clocks survey's recurring stretches are the station's and where its breaks begin and end, and finds the breaks he hasn't called.",
+"tom-leykis-klsx-show-pt-3": {
+ "leykis20031226_hr1.bestof.mp3": {
+  "whole": true,
+  "heard": [
+   [411, 670, "cut", "a commercial/traffic break, from its exact break point at 6:51 (the stretch the listening page showed from 6:42 to 10:30 begins with it); the recording returns to Leykis at 11:11"],
+   [1369, 1681, "cut", "a commercial/news break, from its exact break point at 22:48-22:49, a bit of silence between the end of Leykis's segment and the news; the recording returns to Leykis around 28:02-28:03 (the stretch the page showed at 22:59-23:03 is part of it)"],
+   [1437, 1675, "cut", "a commercial break, the stretch the page showed from 23:57 to 27:55"],
+   [2298, 2497, "cut", "a commercial/traffic break, from its exact break point at 38:18 (the stretch the page showed at 38:14-38:22 is its beginning); the recording returns to Leykis at 41:38"],
+   [2370, 2497, "cut", "a commercial/traffic break, the stretch the page showed from 39:30 to 41:48 but for its last ten seconds"],
+   [2498, 2508, "keep", "the bumper music leading into Leykis's next segment, 41:38-41:48"],
+   [2801, 2996, "cut", "a commercial/traffic break, from its exact break point at 46:41 (the stretch the page showed from 46:24 to 49:56 begins it); the recording returns to Leykis at 49:57"],
+   [3091, 3093, "keep", "part of Leykis's show, the stretch the page showed at 51:31-51:33, not to cut"],
+   [3133, 3178, "cut", "a commercial and traffic break: everything after 52:12-52:14 (the stretch the page showed at 52:34-52:39 is in it), to the end of the file"]]},
+ "leykis20031226_hr2.bestof.mp3": {
+  "whole": true,
+  "heard": [
+   [771, 1073, "cut", "the break the scan found, its start and end the clips he marked right on the listening page (his marks of 19 Dec 2026, afternoon): 12:51 to 17:54"],
+   [1357, 1685, "cut", "the break the scan found, its start and end the clips he marked right on the listening page (his marks of 19 Dec 2026, afternoon): 22:37 to 28:06"],
+   [2162, 2321, "cut", "the break the scan found, its start and end the clips he marked right on the listening page (his marks of 19 Dec 2026, afternoon): 36:02 to 38:42"],
+   [2632, 2832, "cut", "the break the scan found, its start and end the clips he marked right on the listening page (his marks of 19 Dec 2026, afternoon): 43:52 to 47:13"],
+   [3150, 3179, "cut", "the break the scan found, its start the clip he marked right on the listening page (his marks of 19 Dec 2026, afternoon), to the end of the file: 52:30"]]},
+ "leykis20031226_hr3.bestof.mp3": {
+  "whole": true,
+  "heard": [
+   [871, 1173, "cut", "the break the scan found, its start and end the clips he marked right on the listening page (his marks of 19 Dec 2026, afternoon): 14:31 to 19:34"],
+   [2438, 2468, "cut", "the break the scan found, its start the clip he marked right on the listening page (his marks of 19 Dec 2026, afternoon), to the end of the file: 40:38"]]},
+ "leykis20031229_hr1.commitment.mp3": {
+  "whole": true,
+  "heard": [
+   [764, 1030, "cut", "the break the scan found, its start and end the clips he marked right on the listening page (his marks of 19 Dec 2026, afternoon): 12:44 to 17:11"],
+   [1376, 1733, "cut", "the break the scan found, its start and end the clips he marked right on the listening page (his marks of 19 Dec 2026, afternoon): 22:56 to 28:54"],
+   [2138, 2335, "cut", "a station break, from the last pause in Leykis's talk at 35:38, which he marked a break on the listening page (the break already on there), to 38:56, where Leykis is back, which he marked right; the clip at 37:19, where the scan began it, he marked right too, inside it (his marks of 19 Dec 2026, evening)"],
+   [2249, 2256, "station", "part of a station break: the clip at 37:29, seven seconds that recur only on KLSX's airchecks, he marked a break"],
+   [2287, 2294, "station", "part of a station break: the clip at 38:08, seven seconds that recur only on KLSX's airchecks, he marked a break"],
+   [2701, 2884, "cut", "the break the scan found, its start and end the clips he marked right on the listening page (his marks of 19 Dec 2026, afternoon): 45:01 to 48:05"],
+   [3133, 3179, "cut", "the break the scan found, its start the clip he marked right on the listening page (his marks of 19 Dec 2026, afternoon), to the end of the file: 52:13"]]}},
+"TomLeykis": {
+ "leykis20040102_hr3.bestof.mp3": {
+  "whole": true,
+  "heard": [
+   [2105, 2150, "cut", "the break the scan found, its start the clip he marked right on the listening page (his marks of 19 Dec 2026, afternoon), to the end of the file: 35:05"]]}}
+}

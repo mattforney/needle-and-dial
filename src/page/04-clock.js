@@ -38,8 +38,12 @@ function described(S, seg) {
       if (S.key === 'storytime') { const sp = storyParts(seg); return { kick: sp ? 'Story · ' + sp.part : 'Story', title: sp ? sp.name : seg.t, line: [creditOf(seg.a), 'read by a LibriVox volunteer'].filter(Boolean).join(' · ') }; }
       if (S.key === 'numbers') return { kick: seg.g === 'u' ? 'Offshore radio, the 1960s' : seg.g === 's' ? 'Pirate radio · a studio tape' : seg.g === 'o' ? 'Pirate radio · the station’s own recording' : 'Pirate radio · heard off the air', title: seg.t, line: seg.x || '' };
       if (seg.cd) return { kick: seg.a + ' · chapter ' + seg.n + ' of ' + seg.of, title: seg.t, line: 'First aired ' + fmtDate(seg.y) }; // a countdown serial's
+      if (S.type === 'talk') return { kick: [seg.x, seg.a].filter((v, i, a) => v && a.indexOf(v) === i).join(' with '), title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : '' }; // the night station's shows
       return { kick: seg.a, title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' };
     case 'ad': return { kick: 'A word from our sponsor', title: seg.t, line: 'Vintage radio commercial' };
+    case 'signon': return { kick: S.call + ' signs on', title: seg.t || 'Sign-on', line: [seg.a, 'At sunrise in ' + (S.city || 'town')].filter(Boolean).join(' · ') };
+    case 'signoff': return { kick: S.call + ' signs off', title: seg.t || 'Sign-off', line: [seg.a, 'At sunset in ' + (S.city || 'town') + nightStation(S)].filter(Boolean).join(' · ') };
+    case 'off': return { kick: 'Off the air', title: S.name, line: 'From sunset to sunrise' + nightStation(S) };
     case 'poem': return { kick: 'Poetry interlude', title: seg.t, line: creditOf(seg.a) };
     case 'clip': return { kick: 'From the NASA archive', title: seg.t, line: [seg.x, yearsOf(seg.y)].filter(Boolean).join(' · ') };
     case 'num': return { kick: 'Numbers station', title: seg.t, line: seg.x || '' };
@@ -55,3 +59,5 @@ function described(S, seg) {
     default: return { kick: 'Stand by', title: S.name, line: 'Interval signal' };
   }
 }
+// The station that has the daytimer's frequency at night, for its card: ", when 840 is WEMP's".
+const nightStation = (S) => { const N = STATIONS.find((x) => x.sun === 'night' && x.band === S.band && x.f === S.f); return N ? ', when ' + N.fLabel.replace(/ AM$/, '') + ' is ' + N.call + '’s' : ''; };
