@@ -151,6 +151,10 @@ for st in json.loads((ROOT / 'audio' / 'jingles' / 'manifest.json').read_text(en
     if any(c.get('approved') for c in st['clips']):
         b = st['bed']  # an Archive item, or a file's page on Wikimedia Commons (840's)
         check(f'href="{b["page"]}"' in cred if b.get('page') else b['identifier'] in linked, f"credits.html: {st['call']}'s jingle bed not credited")
+sm = ROOT / 'audio' / 'sounders' / 'manifest.json'
+for st in json.loads(sm.read_text(encoding='utf-8'))['stations'] if sm.exists() else []:
+    if any(c.get('approved') for c in st['clips']):
+        check(f'href="{st["bed"]["page"]}"' in cred, f"credits.html: {st['name']}'s sounder not credited")
 for li in re.findall(r'<li>(.*?)</li>', cred):
     m = re.match(r'<a href="' + re.escape(ARCHIVE) + r'([^"]+)"', li)
     r = m and rights['items'].get(m[1].replace('&amp;', '&'))

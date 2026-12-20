@@ -131,6 +131,27 @@ def announcements():
         print('jingles:', jn, 'approved for', sum(1 for k in out.values() if k.get('top')), 'stations'
               + (f"; waiting for approval: {', '.join(jwait)}" if jwait else '')
               + (f"; the voice alone in its turn at the top of the hour: {', '.join(plain)}" if plain else ''))
+    # Sounders: a newscast's opens over its sounder (tools/jingles/beds.py sounders). Each approved one airs in its open's
+    # place, under the same id, the whole of it, music and voice, before the day's stories (src/page/06-sounds.js
+    # newsPick); an open without one airs as the voice alone.
+    ssrc, sn, swait = ROOT / 'audio' / 'sounders', 0, []
+    if (ssrc / 'manifest.json').exists():
+        for st in json.loads((ssrc / 'manifest.json').read_text(encoding='utf-8'))['stations']:
+            got = {}
+            for c in st['clips']:
+                if not c.get('approved'):
+                    swait.append(f"{st['call']} {c['id']}")
+                    continue
+                body = (ssrc / c['file']).read_bytes()
+                dst = ROOT / 'dist' / 'audio' / 'sounders' / c['file']
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(body)
+                got[c['id']] = {'id': c['id'], 'file': f"audio/sounders/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['seconds'], 'sounder': True}
+            a = out.get(st['key'], {})
+            sn += sum(1 for x in a.get('news', []) if x['id'] in got)
+            if got and a.get('news'):
+                a['news'] = [got.get(x['id'], x) for x in a['news']]
+        print('sounders:', sn, 'approved, each in its open\'s place' + (f"; waiting for approval: {', '.join(swait)}" if swait else ''))
     return out
 
 

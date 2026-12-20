@@ -10,6 +10,7 @@ artifact or opened from a local server. Nothing it writes belongs in the reposit
   python3 tools/review/build.py promos RECORDING_DIR OUT_DIR --preset standby      every station's please-stand-by take (voice-package.yml)
   python3 tools/review/build.py beds RUN_DIR OUT_DIR --preset jukebox             jingle beds (beds.yml)
   python3 tools/review/build.py jingles OUT_DIR --preset jukebox                  jingle takes, from audio/jingles
+  python3 tools/review/build.py sounders RUN_DIR OUT_DIR --preset 840             newscasts' opens over their sounders (beds.yml)
 
 --station and --preset name the wording in tools/review/presets.json; a new station's page takes its wording from a
 file of the same shape instead (--copy FILE.json).
@@ -173,6 +174,36 @@ def jingles(a):
     print('wrote', out / 'index.html', sum(len(s['takes']) for s in st), 'takes')
 
 
+def sounders(a):
+    """Each newscast's opens over its sounder, from a run of tools/jingles/beds.py sounders (beds.yml, the bed-audition
+    branch): a rack a newscast, each open labelled with the time it gives."""
+    sys.path.insert(0, str(ROOT / 'tools' / 'voices'))
+    from package import NEWS  # noqa: PLC0415 (the newscasts' names and anchors)
+    w = wording('sounders', a.preset, a.copy)
+    keys = w.pop('newscasts')
+    run = pathlib.Path(a.src) / 'sounders'
+    man = json.loads((run / 'manifest.json').read_text(encoding='utf-8'))
+    ann = {s['key']: s for s in json.loads((ROOT / 'audio/announcements/manifest.json').read_text(encoding='utf-8'))['stations']}
+    out, st = fresh(a.out), []
+    for s in sorted((x for x in man['stations'] if x['key'] in keys), key=lambda x: keys.index(x['key'])):
+        b, ts = s['bed'], []
+        for c in s['clips']:
+            dst = out / c['file']
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(run / c['file'], dst)
+            at = c['id'].split('-')[1] if '-' in c['id'] else ''
+            ts.append({'id': c['id'], 'label': at_label(at) or 'Open', 'at': int(at) % 1200 if at else -1, 'text': c['text'], 'file': c['file'], 'len': c['seconds'], 'voice': c['voice'], 'kept': c['approved']})
+        ts.sort(key=lambda t: t['at'])  # twelve o'clock first, as the newscasts' script has them
+        st.append({'key': s['key'], 'call': s['call'], 'name': NEWS[s['key']]['name'], 'anchor': NEWS[s['key']]['anchor'], 'voice': ann[s['key']]['voice'],
+                   'bed': {'title': b['title'], 'by': b['creator'], 'year': b.get('year'), 'rights': b['rights'], 'way': {'ending': 'its ending', 'opening': 'its opening'}.get(b['way'], b['way']),
+                           'url': b.get('page') or 'https://archive.org/details/' + b['identifier']},
+                   'takes': ts})
+    page = fill('sounders.html', w)
+    assert page.count('__DATA__') == 1
+    (out / 'index.html').write_text(page.replace('__DATA__', inline(st)), encoding='utf-8')
+    print('wrote', out / 'index.html', sum(len(s['takes']) for s in st), 'takes')
+
+
 ZONES = {'et': 'Eastern', 'ct': 'Central', 'mt': 'Mountain', 'pt': 'Pacific'}
 NEWS = {'open': "The newscast's open", 'close': "The newscast's close", 'wxopen': "The weather's open", 'wxclose': "The weather's close"}
 
@@ -231,7 +262,7 @@ def promos(a):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__.split('\n\n', 1)[1])
     sub = ap.add_subparsers(dest='kind', required=True)
-    for kind, fn, src in [('audition', audition, 'RENDER_DIR'), ('takes', takes, 'RECORDING_DIR'), ('beds', beds, 'RUN_DIR'), ('jingles', jingles, None), ('promos', promos, 'RECORDING_DIR')]:
+    for kind, fn, src in [('audition', audition, 'RENDER_DIR'), ('takes', takes, 'RECORDING_DIR'), ('beds', beds, 'RUN_DIR'), ('jingles', jingles, None), ('promos', promos, 'RECORDING_DIR'), ('sounders', sounders, 'RUN_DIR')]:
         p = sub.add_parser(kind)
         if src:
             p.add_argument('src', metavar=src)

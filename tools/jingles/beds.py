@@ -16,6 +16,10 @@ archive.org; the results go to the bed-audition branch.
                                             for it, and which way), mixes every legal ID of the station over
                                             that bed: OUT/jingles/<station>/jingle-N.mp3 for legal-N, and
                                             OUT/jingles/manifest.json, to copy into audio/jingles once heard
+  python tools/jingles/beds.py sounders OUT for each newscast in tools/jingles/jingles.json (a bed picked 'for'
+                                            its sounder), mixes each of its approved opens over that bed:
+                                            OUT/sounders/<newscast>/<open>.mp3, and OUT/sounders/manifest.json,
+                                            to copy into audio/sounders once heard
 
 A bed has to be public domain in the US, both the recording and the music on it: a recording published in
 1925 or earlier (its year on the Archive, checked against the label where the Archive has none), music
@@ -573,6 +577,48 @@ def jingles(out):
         json.dump(man, f, ensure_ascii=False, indent=1)
 
 
+def sounders(out):
+    """Each newscast's opens over its sounder (Matt's picks of 10 Dec 2026, in the 840 doc): NND News Radio's tag over
+    the end of its fanfare, WEMP News' over the start of its drum cadence, the way its pick in tools/jingles/jingles.json
+    names. A newscast is a news service in audio/announcements (fmt news: nnd, wempnews), its pick under the same key
+    with what it's 'for'; every one of its approved opens is mixed, as a legal ID is over its jingle's bed, and keeps the
+    take's id, so the page plays it in the take's place (tools/build.py). A newscast whose sounders are already in
+    audio/sounders, or with no opens approved yet (KOTW News), waits."""
+    picks = json.load(open(os.path.join(ROOT, 'tools', 'jingles', 'jingles.json'), encoding='utf-8'))
+    ann = json.load(open(os.path.join(ROOT, 'audio', 'announcements', 'manifest.json'), encoding='utf-8'))
+    news = {s['key']: s for s in ann['stations'] if s.get('fmt') == 'news'}
+    sm = os.path.join(ROOT, 'audio', 'sounders', 'manifest.json')
+    stored = {s['key'] for s in json.load(open(sm, encoding='utf-8'))['stations']} if os.path.exists(sm) else set()
+    cache = os.path.join(tempfile.gettempdir(), 'beds-src')
+    os.makedirs(cache, exist_ok=True)
+    man = {'note': "Each newscast's opens over its sounder, made by tools/jingles/beds.py sounders; approved: the day a take was heard and kept.", 'stations': []}
+    for key, c in picks.items():
+        if 'sounder' not in (c.get('for') or ''):
+            continue
+        opens = [x for x in (news[key]['clips'] if key in news else []) if x['kind'] == 'open' and x.get('approved')]
+        if key in stored or not opens:
+            print(f"sounders: {key} waits ({'its sounders are in audio/sounders' if key in stored else 'no opens approved yet'})")
+            continue
+        st = news[key]
+        x, _ = music_of(c, fetch(c, cache))
+        entry = {'key': key, 'call': st['call'], 'name': st['name'], 'bed': {k: c[k] for k in c if k not in ('band78', 'for')}, 'clips': []}
+        for o in opens:
+            P = plan(c['way'], o['voice'])[0]
+            mixed, _ = make(x, decode(os.path.join(ROOT, 'audio', 'announcements', o['file'])), o['voice'], c['way'])
+            rel = f"{key}/{o['id']}.mp3"
+            write_mp3(mixed, os.path.join(out, 'sounders', rel))
+            entry['clips'].append({'id': o['id'], 'text': o['text'], 'file': rel, 'seconds': round(len(mixed) / SR, 2),
+                                   'voice': [round(P + o['voice'][0], 2), round(P + o['voice'][1], 2)], 'lufs': round(float(lufs(mixed)), 1), 'approved': None})
+            print(key, o['id'], round(len(mixed) / SR, 2), 's')
+        man['stations'].append(entry)
+    if not man['stations']:
+        print('sounders: nothing to mix now')
+        return
+    os.makedirs(os.path.join(out, 'sounders'), exist_ok=True)
+    with open(os.path.join(out, 'sounders', 'manifest.json'), 'w', encoding='utf-8') as f:
+        json.dump(man, f, ensure_ascii=False, indent=1)
+
+
 def render(out):
     picks = json.load(open(os.path.join(ROOT, 'tools', 'jingles', 'picks.json'), encoding='utf-8'))
     ann = json.load(open(os.path.join(ROOT, 'audio', 'announcements', 'manifest.json'), encoding='utf-8'))
@@ -615,4 +661,4 @@ def render(out):
 
 if __name__ == '__main__':
     mode, out = sys.argv[1], sys.argv[2]
-    {'search': search, 'render': render, 'jingles': jingles}[mode](out)
+    {'search': search, 'render': render, 'jingles': jingles, 'sounders': sounders}[mode](out)
