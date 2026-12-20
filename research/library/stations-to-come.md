@@ -68,3 +68,105 @@ How to read the numbers:
   - **Modern:** high school football, bluegrass and gospel hours, and a farm talk show.
 
   Its local half (farm and market reports, a swap shop, homemaker talk, the community calendar) barely exists on the Archive at all. It would be ours to write and voice, as the stations' promos are.
+
+## The fourth pass (10 Dec): Art Bell's nights, the night talk, spots, the daytimer's programs
+
+For Matt's calls of 9 Dec: WEMP, News/Talk 840, New York, at night; KOTW, Hometown Radio 840, Ottumwa, by day; both leaning on the 1990s and 2000s. The tables are in `artbell.md`, `nighthosts.md`, `spots.md`, `smalltown.md` and `dayshows.md`. Hours in sets overlap where uploaders' sets do.
+
+**Art Bell, every night.** 5,198 items, every one read.
+- 1,606 nights are Bell's: dated, and either named for him or before 2003 (when George Noory took the weeknights) and named for no one. Another 986 are other hosts', and 3,632 from 2003 on name no host.
+- 1,493 of his nights are one file. The median runs 2.7 h; half run 2.4 to 2.9 h, and 269 run over 3 h.
+- Most fall in 1996–2002, 127 to 192 nights a year (48 in 2000, the year he stepped away). 1998 has 152 and 1999 has 135.
+- The same date in the year sharing the calendar: 17 of December's nights in 1998 (for 2026), 12 of January's in 1999 (for 2027). Every date of the year has a Bell night in some year, but one day in June.
+- One item, The Ultimate Ultimate Art Bell Collection, holds 1,010 of the nights (2,563 h).
+
+**Night talk beyond Bell.**
+- Deep: Tom Leykis (about 2,250 h in sets, 1990–2012, most from his KLSX years); Rush Limbaugh (628 h, 2005–17); Opie and Anthony (1,156 h in this pass's sample, 1998–2002); Leo Laporte's The Tech Guy (504 h, 2004–09, 98 items with a licence); Heather Wade (1,973 h, 2015–24, licensed); Car Talk (about 950 h, NPR's).
+- Thin: Bob Grant (about 9 h of best-ofs), David Brudnoy on WBZ, Bruce Williams (8 h), Ray Briem (7 h), Joey Reynolds, Larry King and Jim Bohannon (a few hours each); Frank Morano on WCCO (82 h, 2025); WWL's Road Gang with Dave Nemo (about 10 h, 1978–98).
+- Not for the air: Jeff Rense's archive (428 h) comes with a white nationalist's program from his network, and Tom Metzger's items are his own.
+- Network news since the 1970s: nothing commercial in quantity, only NPR's hourly newscasts (576 h, 2009–20) and VOA's. NND News Radio is ours to write.
+- Sports: Jim Rome (44 h, 2005–12) and WFAN in fragments; play-by-play since the 1970s, almost none.
+
+**Spots and fillers.**
+- 1940s–50s: Old Radio Adverts (374 spots, 1955–57, marked public domain), Radio Commercials Shows (213, 1948–58), two 1940s–50s sets (124).
+- 1960s–80s: the Ad Council's PSAs (about 360, 1963–89, Smokey Bear among them), Coca-Cola's pop commercials (107), psychedelic-era promos and spots (516, most from 1967), a 1975 aircheck's spots (29).
+- 1990s: WKLC's local commercials, West Virginia, 1999 (355 spots): the one small-town set of the era.
+- Features: Paul Harvey (about 190 h of The Rest of the Story and News and Comment); 60-Second Science (2,209 spots, Scientific American's).
+- NOAA Weather Radio (about 1,900 h, 2015–26), public domain.
+
+**The daytimer's programs.**
+- Small stations' own archives: KDTH, Dubuque, Iowa (2016–23: high school football 58 items, basketball 92, baseball 63); KORN, Mitchell, S.D. (2001–25: basketball 585, football 181, baseball 109); WKAC, Athens, Ala. (2012–25: church services, high school sports, talk); KICK-FM's morning show, Beer for Breakfast (294 h, 2008–12, licensed); Quicksie 98.3, Kentucky (1,450 news items, mostly 2021); KBND, Bend, Ore. (news 293, talk 163, 2010–13); KSKQ's farm talk (272 items).
+- Syndicated: Paul Harvey; Sunday's religious hours (Turning Point 1,052 h, 2004–21; Back to the Bible 170 h; Thru the Bible 110 h; Unshackled and Focus on the Family, 22 h each); American Country Countdown (130 h, 2020–21); Rick Dees (about 2,000 h, 1982–2026); Casey Kasem (about 41 h); the Grand Ole Opry (160 h of the old shows, 19 h of 2025–26).
+- Thin: swap shops (about 4 h), farm networks (one item), obituaries and calendars (one 1963–77 set, 8 h), weekend sports (two Indy 500 broadcasts).
+
+**What it changes.**
+- WEMP's weeknights, 1 to 6 AM: Bell's nights can fill the block by date. Under Coast to Coast AM's clock five hours hold 3 h 38 min of program, so a typical night's show runs about an hour short; the clock's own answer was to repeat an hour.
+- WEMP's evenings and weekends, by depth: Leykis, a Rush replay, Laporte on weekends, Heather Wade late on weekends, Opie and Anthony. Rights case by case.
+- KOTW: Iowa high school sports exist (KDTH, 2016–23), and a small town's commercials of 1999 (WKLC). News, weather, farm markets and the community calendar stay ours to write.
+
+## The fifth pass (10 Dec, evening)
+
+Matt's calls that evening set WEMP's weekdays (Eastern): Rush Limbaugh to 6 PM, Tom Leykis 6 to 10, Phil Hendrie 10 to 1,
+Art Bell 1 to 5. Weekends: Leo Laporte in the late afternoon, and Art Bell's weekend nights. The fifth pass looked for
+what fills the rest: WEMP's mornings (5 to 9 AM), weekend specialty hours, and the features KOTW takes (`mornings.md`,
+`weekends.md`, `features.md`). A stream-only item can't be played by the page, so it counts for nothing here.
+
+**WEMP's mornings.**
+- The 5 AM hour's network newsmagazines of the era (First Light, America in the Morning) aren't on the Archive. This
+  Morning with Gordon Deal has 255 shows, all from 2015 and all stream-only. WSJ This Morning has 34 playable half-hours,
+  2021–22.
+- Morning shows: Imus in the Morning has 137 shows, 2010–18, about 1.8 h each as KCAA carried them; WNBC's Imus of
+  1971–72 adds 50 h, and the 1980s a few hours of airchecks. Glenn Beck has 184 shows, 2018–21, about 2 h each (it aired
+  9 to noon). Bob & Tom has 45 items, mostly bits. New York's own mornings beyond Imus: Curtis and Kuby, 1.3 h.
+- All-news: VOA's newscasts and Free Speech Radio News are public or nonprofit, so they stay off WEMP.
+
+**WEMP's weekends.**
+- Specialty shows are thin. Rudy Maxa's travel show has 370 items, 2011–25, of which about 80 are playable. The Money
+  Pit, Denver's Money Talk and the BBC's gardening shows are stream-only. Car Talk is deep but NPR's.
+- Late nights: Heather Wade, 1,764 h, 2018–24, licensed; Art Bell's Midnight in the Desert, 237 h, 2015–16; Bell's
+  1990s Dreamland and Somewhere in Time are in the fourth pass's artbell part. Coast to Coast AM after Bell (3,219 h,
+  1999–2009, most of it George Noory's) stays off, by Matt's call of 9 Dec.
+
+**KOTW's features.**
+- Paul Harvey: The Rest of the Story runs to about 620 files of about four minutes, enough for one a day for more than a
+  year and a half. Whole noon editions of News and Comment (about 15 minutes) are only 9; there are 140 files of four to
+  seven minutes, and some 3,800 of two to four, which may be newscasts in parts. A daily Harvey newscast needs a
+  closer read of those.
+- 60-Second Science: 2,579 spots in one item (Scientific American's), enough for one a day for about seven years.
+
+**A correction to the fourth pass.** KICK-FM's morning show isn't an American station's: its items are CKIC-FM's,
+Red River College's campus station in Winnipeg (Matt's note of 10 Dec). KOTW's local programs are KDTH's, KORN's,
+WKAC's and KBND's.
+
+## The sixth pass (11 Dec): WEMP's weekday shows, read whole
+
+Matt's calls of 10 Dec (night) set WEMP's weekday mornings: This Morning with Gordon Deal 5 to 6 AM Eastern, Imus in the
+Morning 6 to 10. With Rush Limbaugh to 6 PM, Tom Leykis 6 to 10 and Phil Hendrie 10 to 1, the sixth pass read every item
+each show's search finds and found each day's show by its date, as the fourth did Art Bell's nights (`deal.md`,
+`imus.md`, `limbaugh.md`, `leykis.md`, `hendrie.md`). It also asked whether the Archive gives a stream-only file to anyone
+(`downloads.md`).
+
+**What plays.** Days the Archive gives anyone, and what a day holds:
+- Limbaugh: 3,054 days, 2005 to 2017, nearly every weekday of those years; three files a day of about 36 minutes, his
+  hours without their breaks.
+- Leykis: 1,237 days, 2003 to 2009, most of 2004 to 2008; four files a day of about 36 minutes. 49 are named as repeats.
+- Hendrie: 3,685 days, 1996 to 2013, nearly every weekday from 1999; a day is one file of about two hours, or three of
+  about 39 minutes. One "day" of ten hours under 2 January 1998 is a set misdated.
+- Imus: 2,010 days, 2010 to 2018: KCAA's podcast of the show, one file a day of about two hours (an hour from 2015). WNBC's
+  airchecks of 1971 to 1977 add about 30.
+- Gordon Deal: 34 days, 14 June to 22 July 2022, about 34 minutes each, in the Archive's podcast collection. His 2015 shows
+  (255) and four of 2021 and 2022 are stream-only.
+
+**Stream-only, tested.** A HEAD request on each file's download address, as the radio asks for a file: the Archive asks
+for a sign-in (401) or refuses (403) wherever the file itself is private, as Gordon Deal's 2015 and 2021 shows, The
+Money Pit's and Rudy Maxa's older ones are. No rule of ours can play those. Where only the item is marked stream-only and
+its file isn't private (KDMT's hours, the BBC's gardening show), the Archive gives the file (200), so those could be
+approved by the stream-only list (`catalog/review/stream-only.json`). KDMT's items are hour-long captures of a Denver
+business-talk station's air, its IDs and ads included, not one money show; the BBC's stay off WEMP as public
+broadcasting.
+
+**Drafted.** `tools/wemp_weekdays.py` (on the wemp-weekdays branch) matches each weekday on the air to a day of its show:
+the same date in a year sharing the calendar (Limbaugh's and Hendrie's 2009 for 2026), else the same weekday within three
+days, else the same weekday at the nearest time of year (Gordon Deal's summer of 2022). Every weekday of the beta's three
+weeks has its five shows.
+

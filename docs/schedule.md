@@ -277,7 +277,12 @@ every one.
 
 ## 840: the night station and the daytimer (being built)
 
-Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what is decided and what is built.
+Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what is decided and what is built. WEMP
+comes on first, by night, in the public beta's first week (Matt's call of 19 Dec 2026), and KOTW after it, once its
+grid, Matt's calls on it and its news are ready; until then 840 is static by day. Each is on the air only in the weeks
+drafted for it: a talk station's catalog holds its weeks (`weeks`, under each week's Monday), and a week with no draft
+carries none of the station, not even a daytimer's sign-on and sign-off (`talk_week` in `tools/ndlib.py`). Both
+catalogs hold no weeks yet.
 
 - **Two stations on one frequency.** By night, 840 is WEMP, a New York clear channel in news and talk. By day it is
   KOTW, a full-service daytimer licensed to Ottumwa, Iowa: a Class D station on the clear channel, as real daytimers
@@ -304,10 +309,184 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   the hour. A break is the week's fill (spots, PSAs and short features) with the station's liner as the show comes
   back. A station's catalog gives its shows and clocks, the grid's slots with each night's episode, and the fill.
   `tools/test_talk.js` holds a test week to the rules.
+
+  **A show on its own points** (Matt's calls of 11 and 12 Dec 2026: real clocks can't be had for shows long off the
+  air, so measure the recordings and make our own). Where a slot's pieces carry `due`, the seconds after the slot's
+  start at which each is due, the show takes its breaks where its own were, not on a clock: the drafter cuts its
+  recordings at its own breaks and sets each piece due where the show came back. Each piece plays whole, the break
+  before it running until it's due, the legal ID at each top of the hour in it; a piece that would run into a top of
+  the hour stops at its pause nearest before it for the ID and the liner, and goes on. Rush Limbaugh's are the first
+  (`tools/wemp_points.py`): his podcast hours have the breaks cut out but his going-to-commercial sting still in, under
+  his voice, and `research/wemp/stings.py` finds it (five a file, four breaks and the hour's close). His first segment
+  comes back at :06, the one before the hard break ends at :29:30 for the affiliates' news at :30, and the hour's last
+  ends at :59, a minute before the top of the hour; the breaks on each side of :30 are alike. Imus in the Morning's
+  (Matt's notes of 13 Dec 2026) are KCAA's air, two of his four hours with the station's news, traffic, weather and
+  spots in among the show. Matt heard the recurring stretches of two mornings and called each one KCAA's or Imus's
+  (`research/wemp/imus_heard.json`); `kcaa_labels()` learns from his calls which of the clocks survey's recurring
+  stretches are which, KCAA's spreading to the recurring spots in its breaks on the other mornings, and `kcaa_cuts()`
+  cuts each morning: KCAA's top of each hour, from the end of Imus's outro bumper about :56 to a second before his intro
+  at about :06, and its breaks within the hour, from the end of his outro bumper to the end of KCAA's last spot (with
+  its traffic or two-minute news between two spots), each edge taking the dead air beside it. What's left plays due
+  where it was in its hour, so WEMP's breaks fall where KCAA's did; KCAA carried two of his four hours, so they play
+  again from the top from 8 AM. A morning whose intro can't be found stays on the clock, unless Matt heard where Imus
+  begins on it: then that hour's top ends there, to the second. 1 January 2010's recording isn't Imus at all (KCAA's
+  own programming that day; Matt heard it), so 1 January takes 4 January 2013's, where 2010's intro turns up only once,
+  at 1:34:12, never at :06: KCAA's imaging was new that year. Matt heard Imus begin at 6:26 and 1:06:12, his first
+  seconds cut off as KCAA's breaks ran over (14 Dec 2026), so its hours end there, and KCAA's breaks are found as on the
+  other mornings. He then heard the morning through (15 Dec): the eight breaks found are all KCAA's, and five stretches
+  beside them too, its sweepers and the spots it ran past them (`research/wemp/imus_heard.json`, `through`). On a morning
+  he heard through, what he called to cut is cut: 55 minutes of the 2 hours 5.
 - **Coast to Coast AM only as Art Bell's show.** Each night is tied to one date, its Art Bell show's: 2026's calendar is
   1998's and 2027's is 1999's, so where the library allows, a night plays the show of the same date and weekday 28 years
   before. The night's news update (written from that date's sources, for Matt's approval) and its weather (NOAA's
   records of that night and the next day) come from the same date. One update a night, at the top of each hour.
+- **Weeknights, 1 to 5 AM Eastern, are Art Bell's** (Matt's calls of 10 Dec 2026: 1 to 6 AM, the hours his show aired in
+  the 1990s; then 1 to 5, since the nights on the Archive don't fill five hours and a talk station's broadcast day
+  begins at 5 AM): Monday to Friday nights, each block the morning after its night's date. `tools/wemp_draft.py` drafts them from
+  the fourth survey's every night of Bell (`research/library/artbell.json.gz`): the show of the same date in the year
+  sharing the calendar; else the same date in the nearest year; else the nearest date, up to three days off, that
+  isn't another drafted night's own. A night counts if it is one recording of two hours or more, and none airs twice.
+  Under Coast to Coast AM's clock the block holds 2 h 55 min of the show, so a typical night (2.7 h) runs about 13
+  minutes short: it plays again from the top for what's left, as the clock's own repeated hour did, a stretch of its file
+  (`"file|seconds|title|from|to"`, which `applyLevels` keeps within the recording's sound), and stops at its last
+  break in the block. A night whose own breaks the clocks survey measures plays on them instead (Matt's check of 18
+  Dec 2026: every break on 25 Dec 2002 and one of each other measured night, all right): his recordings have their
+  breaks cut out, and where his bumper music lasts, a break comes every 21 minutes of recording, the bottom of the
+  hour's and the top's in turn (`research/wemp/c2c_find.py`, from `research/library/clocks_c2c.json.gz`: a night is
+  measured when two in three of its breaks are music's and each is 17 to 25 minutes from the next). Cut there, each
+  hour's first part plays from :06 and its second from :34, where the clock's bottom break ends; the breaks between
+  fill what the parts leave, and the clock's two floats go (`own_pieces()`). Of the beta's nights, 25 and 29 Dec play
+  so, and Saturday 26 Dec's 1996 night; in the week on the air, 17 Dec had played on the clock, and Saturday 19 Dec's
+  20 Dec 1995 went on his own breaks at Matt's word of 18 Dec 2026 (night), in `catalog/wemp.json` and the week's
+  snapshot. `tools/test_wemp_draft.py` tests the draft;
+  `research/wemp/weeknights.md` is the beta's three weeks.
+- **WEMP's weekdays** (Matt's calls of 10 Dec 2026, night), Eastern: This Morning with Gordon Deal 5 to 6 AM, Imus in
+  the Morning 6 to 10, Rush Limbaugh 3 to 6 PM (heard from KOTW's sign-off), Tom Leykis 6 to 10 PM, Phil Hendrie 10 PM to
+  1 AM. `tools/wemp_weekdays.py` drafts them from the sixth survey pass's every day of each show
+  (`research/library/<show>.json.gz`, branch `stations-survey-6`): the same date in a year sharing the calendar (1998's
+  first, then 2009's and 2015's for 2026); else the same weekday within three days of the date, an original before a
+  repeat, the year nearest 1998 first; else the same weekday at the nearest time of year the show has (Gordon Deal's
+  playable mornings are June and July 2022's). A day counts with at least the show's least of it and no more than its
+  slot's hours and a quarter, no guest host named, and once. A day's recordings air whole but for the stretches
+  `research/wemp/cuts.json` takes out (Matt's call of 12 Dec 2026: Tom Leykis's Christmas best-of of 26 Dec 2003 keeps
+  the show and loses its ads; from his notes of 19 Dec 2026, each break of its first hour, from its exact break point to
+  where the recording returns to Leykis, `research/wemp/leykis_heard.json`; and on the KLSX airchecks he hasn't heard,
+  26 Dec 2003's other hours, 29 Dec 2003's first and the station's last seconds in 2 Jan 2004's third, the breaks
+  `research/wemp/leykis_find.py` finds from his calls, where the station's commercials and jingles recur: every start
+  and end of the twelve it found he marked right on the listening page that afternoon, and two stretches it left
+  unsure a break, around which it found one more in 29 Dec 2003's first hour, which his marks that evening put at 35:38
+  to 38:56: every break of the beta's airchecks is his call; the days posted with their breaks edited out have nothing
+  to cut). Each file plays as long as the clocks survey
+  measured it where it did (`research/library/clocks_<show>.json.gz`, each file decoded whole; Matt's call of 17 Dec
+  2026), not as long as the Archive lists it: 1999's Hendrie hours run 11 seconds past their listed length and his Rose
+  Parade of 1998 30, three of Leykis's days 10 to 15 seconds a file, and Limbaugh's hours end 4 seconds short of theirs;
+  which day plays, and each show's clock, still go by the listed lengths. A show measured for its own points plays on them, each hour
+  of its day an hour of the slot: Limbaugh's every beta day (from `research/library/stings_limbaugh.json.gz`), Imus's
+  every beta day but 1 January (from `research/library/clocks_imus.json.gz`, its hours due where KCAA had them);
+  Gordon Deal's from 22 to 24 December and from 28 December to 1 January (from `research/library/clocks_deal.json.gz`
+  and Matt's calls of 17 Dec 2026 on 14 Jun, 20 Jun and 12 Jul 2022's, `research/wemp/deal_heard.json`): every kind of
+  stretch he cut cut wherever it recurs, the same 72-second ad and closing 14 seconds on every morning among them; the
+  two breaks cut out of the recording where he heard them, else after the ad and after the 8-second stretch that ended
+  them on 14 June; from :06 each stretch due where it was, the two breaks taking what the hour lacks so its last
+  stretch ends at :59. His mornings of 21 and 25 December lack the 8-second stretch, so they keep the clock, their
+  commercials cut;
+  Phil Hendrie's of 21, 22 and 23 Dec 2009, 23 Dec 1999 and 29 Dec 1999 on Monday 21, Tuesday 22, Wednesday 23,
+  Thursday 24 and Wednesday 30 December (Matt's notes of 17 and 18 Dec 2026 on their three hours,
+  `research/wemp/hendrie_heard.json`), and his of 28 and 29 Dec 2009 on Monday 28 and Tuesday 29 December (Matt's marks
+  of 18 Dec 2026 on the listening page's clips, where its finder had placed their breaks or couldn't decide, and his
+  marks and note that night on three hours' third breaks, the 29th's hour two's at 39:03-39:04, its segment running long), and his of 22 Dec 2000 and 4 Jan 2002 on Friday 25
+  December and Friday 1 January (Matt's notes of 19 Dec 2026 on the music the listening page showed in their hours: nine
+  breaks, where the music fades out and fades into a new song; the other nine found the same way, as he asked for 22 Dec
+  2000's hour one, three an hour about 10, 20 and 30 minutes in, and all marked right on the page's clips that afternoon):
+  an hour a file with
+  its breaks cut out of the recording, in 1999 each a join where his bumper music going out jumps to the music coming
+  back, in 2000 and 2002 where the music fades into a moment's silence and a new song starts, in 2009 where the music
+  fades and a new song starts, the bottom of the hour's after his sweeper; from :06 each
+  stretch due where it was, the three breaks an hour taking what the hour lacks so its closing bumper ends at :59, 29
+  Dec 1999's first three minutes, off the air, trimmed. Four breaks Matt didn't name are found from what he did: 29 Dec
+  1999's hour one's second, where he said the hour's second half begins; 21 Dec 2009's hour three's first, which he
+  asked to be found from the hours before (at 11:47, the only second past those hours' openings, but for six of his eight
+  break points, where the sound dips between music on both sides with no pause near); 22 Dec 2009's hour three's third
+  (38:07-38:08, such a dip, between the bumper going out and the music coming back); and 23 Dec 2009's hour two's first
+  (12:27-12:28, where the bumper he heard at 12:25 ends, the same 3 seconds whose end was 22 December's hour three's
+  first break). All his shows from 2007 on (1 to 4 AM Eastern, a
+  traditional talk show until his original format came back in 2009) ran on another clock than those of 2006 and
+  before, the original run's (his notes of 18 Dec 2026). His nights not heard keep the clock;
+  Heather Wade's nights of The Kingdom of Nye (from `research/library/clocks_wade.json.gz` and Matt's calls of 13 and
+  16 Dec 2026, `research/wemp/wade_heard.json`: every break of one night, and on three others the breaks his first
+  night's commercials didn't fit; his notes on 13 Dec 2018's are held): her breaks twice an hour, at about :27:30 and
+  :57:30, their commercials cut (a break he heard as he called it, the others where the commercials he cut lie in
+  them), what's left due where it was; her Midnight in the Desert night of 2 Jan 2018, its breaks cut out of the
+  recording, on the joins Matt heard (his notes of 17 Dec 2026), an hour of hers to an hour of the slot from :06,
+  her half-hour break between its two segments, the last ending at :59. Until a
+  show's own clock is in hand, its clock is WEMP's
+  breaks (the top, the bottom with the half hour's news, and 2:10 before the hour, as Coast to Coast AM's) and two
+  floats from :12 and :42 that take the rest of the hour, so an hour holds what an hour of the show holds in its
+  recordings, kept between 35 and 45 minutes. A short day plays again from the top, as Bell's nights do.
+  `tools/test_wemp_weekdays.py` tests the draft; `research/wemp/weekdays.md` is the beta's three weeks.
+- **WEMP's weekends** (Matt's calls of 10 and 11 Dec 2026), Eastern: The Tech Guy with Leo Laporte on both afternoons, 4
+  to 7 PM; RM World Travel with Robert & Mary Carey and Rudy Maxa on Saturday 7 to 9 PM; Rush Limbaugh on Sunday 7 to 10
+  PM, Friday's three hours again (Matt's call of 12 Dec 2026; WEMP's listeners hear at most the last twenty minutes of
+  his weekday third hour, 840 being KOTW's until its sign-off; on his own points, Friday's segments); Art Bell on
+  Saturday 9 PM to 1 AM, a Coast to Coast AM from an earlier year, and on Sunday 10 PM to 1 AM, his Midnight in the
+  Desert (Matt's call of 12 Dec 2026, in place of Dreamland, a two-hour show in under two hours of recording: Midnight in
+  the Desert ran three, and the Archive has more of it; the week turns at midnight, so its first two hours are Sunday's
+  and its third is the next week's Monday midnight to 1 AM; the first week's that hour is the third hour of the Sunday
+  before's, drafted for it alone); Heather Wade on Saturday and Sunday nights, 1 to 5 AM; and from 5 to 9 AM, Friday
+  night's
+  Bell again on Saturday and Saturday night's Heather Wade again on Sunday. `tools/wemp_weekends.py` drafts them from the
+  fourth, fifth and seventh survey passes (`artbell`, `weekends` and `laporte` in `research/library/`) and the
+  weeknights' and weekdays' drafts. Heather Wade's shows aired on weeknights, so a weekend night takes the episode of the
+  nearest date: the same date in a year sharing the calendar, else within three days in any year, an original first, the
+  year nearest 1998 first, else the nearest time of year; an episode counts at 2.5 hours or more, no more than the slot's
+  hours and a quarter, with no flaw named in its title, and once. Bell's Saturday is the Coast to Coast AM of its date in
+  the nearest earlier year than the one sharing the calendar, else within three days in those years; his Sunday the
+  Midnight in the Desert of its date in a year sharing the calendar (he hosted it in 2015, 2026's twin, on weeknights),
+  else of the nearest time of year, one recording of two hours to what its three hours hold; never a night the
+  weeknights have. The Tech Guy's days and RM World Travel's Saturdays are matched as weekdays are. Heather Wade's
+  recordings carry their own breaks; on her own points (above) WEMP's breaks take their place, and a night whose breaks
+  weren't found plays whole, WEMP adding only its top of the hour. Midnight in the
+  Desert's have the breaks cut out (2.2 to 2.6 hours of a three-hour show), so it plays on its own points
+  (`tools/wemp_points.py` `night()`): each hour of the show an hour of the slot, from where the hour opens in the
+  recording (`research/wemp/clocks.py` measured them; else its thirds), cut in three at its pauses nearest their
+  places, the first from :06 and the last ending at :59, the two breaks between alike. RM World Travel's breaks come at
+  the same seconds every week, so it plays on its own points from Matt's calls of 17 Dec 2026 on 21 Dec 2024's two hours
+  (`research/wemp/maxa_heard.json`): each hour from :06, its stretches due where they were, WEMP's breaks where its
+  three breaks of commercials are cut (in each Saturday's hours where the commercials he cut are found, else where his
+  hour had them), and at the break cut out of the recording (38:47) what the hour lacks, so its last stretch ends at
+  :59. The Tech Guy's clock is WEMP's breaks around what an hour of it holds. A replay is the same pieces, each titled "(replay)". `tools/test_wemp_weekends.py`
+  tests the draft; `research/wemp/weekends.md` is the beta's three weekends.
+- **Each week's draft** (`tools/wemp_week.py`; Matt's go-ahead of 19 Dec 2026). From WEMP's first week (its `start` in
+  the station table), each week is drafted on its own, from the weeks before it in its catalog, taken as aired: the
+  three drafts run from that Monday alone with them (`--aired`), so no show's day that aired plays again (Art Bell's
+  nights one store, Heather Wade's another), and the week's Monday midnight hour goes on with the Midnight in the Desert
+  the week before aired on its Sunday. The week goes into `catalog/wemp.json` under its Monday once it passes its checks
+  (each slot within the week, none overlapping another, each show with its clock, no day aired before), and the weeks
+  before are left as they were. A week isn't drafted again once its snapshot is, nor while a later week drafted from it
+  is in the catalog. `research/wemp/week.md` is the last week drafted, for reading. Drafted one week at a time, a week's
+  choices can differ from what one run over several weeks gives: the run picks the first week's Monday midnight hour
+  after its own Sundays, and a week drafted alone picks it first, so its Sundays keep clear of it.
+- **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
+  `src/engine/06-sun.js` says which has 840 at a moment. The page's dial, seek, presets, rows and tuning see only the
+  station that has it, so 840 changes hands on its own: a listener on 840 hears one station stop and the other start,
+  and within two seconds the dial's call letters, the presets and the rows follow (`holdersCheck`). The Radio Log lists
+  each one's programs only while it has 840.
+- **The daytimer's day** (`frameDaytimer`, the station's week as heard). Off the air from each sunset to the next
+  sunrise. Each day its sign-on (its announcement, then the national anthem) starts on the sign-on minute, its own week
+  plays between, cut to fit, and its sign-off (announcement, anthem) ends on the sign-off minute. A recording cut at
+  sign-on plays on from where it would be by then, as tuning in does, and a program cut so is listed from there; the
+  sign-on and the sign-off are a listing each. Its catalog gives them (`so`, `sf`), each `"file|seconds|title"` from an
+  Archive item. Until its announcer is cast, the anthem stands alone: the US Army Bands' recording, a work of the US
+  government. In a week drafted for it, a daytimer with its sign-on and no programs yet is on the air with its legal ID
+  each hour, the fill and the interval signal.
+- **The skywave.** WEMP (`sky: true`) reaches the dial at night off the ionosphere, so its signal swells and sinks over
+  seconds, from full strength to about 7 dB down, and a little static comes up as it sinks: slow sums of sines on the
+  page's clock, the same moment for every listener (`skyFade` in the page). The recordings themselves are clean. Web
+  Audio only; a phone that plays through the plain audio element hears it steady.
+- **Still being built.** `tools/test_engine.js` lists both stations as awaiting their announcers (their breaks play
+  their own chimes) and as still being built: the hours their grids leave empty play the fill, then the interval
+  signal, past the minute the test allows other stations. Each comes off its list once it no longer applies, and the
+  test says so. The holiday greetings (`tools/promos.py`) are for stations with a voice.
 
 ## Promos
 
