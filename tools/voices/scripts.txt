@@ -571,3 +571,90 @@ sweeper: From the banks of the Des Moines River: Hometown Radio, eight-forty, KO
 signon: Good morning. KOTW, Ottumwa, Iowa, now begins its broadcast day. KOTW is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. And now, our national anthem.
 signoff: The sun is setting over Ottumwa, and KOTW now concludes its broadcast day. KOTW is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. Join us again tomorrow at sunrise. Good night.
 trouble: Hometown Radio, eight-forty, KOTW. We're experiencing technical difficulties. Please stand by.
+
+# 840's newscasts (Matt's calls of 10 Dec 2026, in the 840 doc), each read by its anchor, as cast that day: a block
+# "== news KEY voice", then the newscast's own lines, recorded once and reused every day, around the day's stories:
+#   open, close:      the newscast's opens and closes; a newscast that gives the time (WEMP News, Eastern) has one for
+#                     each half hour, "open 702" read "seven oh two", on a twelve-hour clock, the same at 7 AM and 7 PM
+#   wxopen, wxclose:  its weather's, after it, read by its anchor; the closes give the time too
+# Each newscast opens with its sounder (tools/jingles/jingles.json): NND News Radio's under Claire Whitmore's open, WEMP
+# News's before Joanna Sterling's. The renderer checks each block: an open names the service and its anchor, a time is
+# said in words, and every half hour has its lines.
+== news nnd af_sarah
+open: NND News Radio, I'm Claire Whitmore.
+close: This is NND News Radio.
+
+== news wempnews af_sky
+wxopen: Your WEMP forecast.
+open 1202: WEMP News, I'm Joanna Sterling. It's twelve oh two, here are our top stories.
+close 1204: It's twelve oh four, weather next.
+wxclose 1206: It's twelve oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 1231: WEMP News, I'm Joanna Sterling. It's twelve thirty-one, here are our top stories.
+close 1232: It's twelve thirty-two, weather next.
+wxclose 1234: It's twelve thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 102: WEMP News, I'm Joanna Sterling. It's one oh two, here are our top stories.
+close 104: It's one oh four, weather next.
+wxclose 106: It's one oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 131: WEMP News, I'm Joanna Sterling. It's one thirty-one, here are our top stories.
+close 132: It's one thirty-two, weather next.
+wxclose 134: It's one thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 202: WEMP News, I'm Joanna Sterling. It's two oh two, here are our top stories.
+close 204: It's two oh four, weather next.
+wxclose 206: It's two oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 231: WEMP News, I'm Joanna Sterling. It's two thirty-one, here are our top stories.
+close 232: It's two thirty-two, weather next.
+wxclose 234: It's two thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 302: WEMP News, I'm Joanna Sterling. It's three oh two, here are our top stories.
+close 304: It's three oh four, weather next.
+wxclose 306: It's three oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 331: WEMP News, I'm Joanna Sterling. It's three thirty-one, here are our top stories.
+close 332: It's three thirty-two, weather next.
+wxclose 334: It's three thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 402: WEMP News, I'm Joanna Sterling. It's four oh two, here are our top stories.
+close 404: It's four oh four, weather next.
+wxclose 406: It's four oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 431: WEMP News, I'm Joanna Sterling. It's four thirty-one, here are our top stories.
+close 432: It's four thirty-two, weather next.
+wxclose 434: It's four thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 502: WEMP News, I'm Joanna Sterling. It's five oh two, here are our top stories.
+close 504: It's five oh four, weather next.
+wxclose 506: It's five oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 531: WEMP News, I'm Joanna Sterling. It's five thirty-one, here are our top stories.
+close 532: It's five thirty-two, weather next.
+wxclose 534: It's five thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 602: WEMP News, I'm Joanna Sterling. It's six oh two, here are our top stories.
+close 604: It's six oh four, weather next.
+wxclose 606: It's six oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 631: WEMP News, I'm Joanna Sterling. It's six thirty-one, here are our top stories.
+close 632: It's six thirty-two, weather next.
+wxclose 634: It's six thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 702: WEMP News, I'm Joanna Sterling. It's seven oh two, here are our top stories.
+close 704: It's seven oh four, weather next.
+wxclose 706: It's seven oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 731: WEMP News, I'm Joanna Sterling. It's seven thirty-one, here are our top stories.
+close 732: It's seven thirty-two, weather next.
+wxclose 734: It's seven thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 802: WEMP News, I'm Joanna Sterling. It's eight oh two, here are our top stories.
+close 804: It's eight oh four, weather next.
+wxclose 806: It's eight oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 831: WEMP News, I'm Joanna Sterling. It's eight thirty-one, here are our top stories.
+close 832: It's eight thirty-two, weather next.
+wxclose 834: It's eight thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 902: WEMP News, I'm Joanna Sterling. It's nine oh two, here are our top stories.
+close 904: It's nine oh four, weather next.
+wxclose 906: It's nine oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 931: WEMP News, I'm Joanna Sterling. It's nine thirty-one, here are our top stories.
+close 932: It's nine thirty-two, weather next.
+wxclose 934: It's nine thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 1002: WEMP News, I'm Joanna Sterling. It's ten oh two, here are our top stories.
+close 1004: It's ten oh four, weather next.
+wxclose 1006: It's ten oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 1031: WEMP News, I'm Joanna Sterling. It's ten thirty-one, here are our top stories.
+close 1032: It's ten thirty-two, weather next.
+wxclose 1034: It's ten thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 1102: WEMP News, I'm Joanna Sterling. It's eleven oh two, here are our top stories.
+close 1104: It's eleven oh four, weather next.
+wxclose 1106: It's eleven oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+open 1131: WEMP News, I'm Joanna Sterling. It's eleven thirty-one, here are our top stories.
+close 1132: It's eleven thirty-two, weather next.
+wxclose 1134: It's eleven thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.

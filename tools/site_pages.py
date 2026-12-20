@@ -327,7 +327,8 @@ def credits(pd):
     beds = {st['key']: st['bed'] for st in (json.loads(jm.read_text(encoding='utf-8'))['stations'] if jm.exists() else [])
             if st.get('bed') and any(c.get('approved') for c in st['clips'])}
     if beds:
-        lines = [f'<li><span class="call">{esc(st["call"])}</span> <a href="{ARCHIVE}{esc(beds[st["key"]]["identifier"])}">{esc(beds[st["key"]]["title"])}</a>, '
+        # A bed from the Archive links to its item; 840's, from Wikimedia Commons, to their file's page there.
+        lines = [f'<li><span class="call">{esc(st["call"])}</span> <a href="{esc(beds[st["key"]].get("page") or ARCHIVE + beds[st["key"]]["identifier"])}">{esc(beds[st["key"]]["title"])}</a>, '
                  + esc(', '.join(str(x) for x in (beds[st['key']]['creator'], beds[st['key']].get('year')) if x)) + '</li>' for st in stations() if st['key'] in beds]
         out.append(f'<h2 id="jingles">Jingles</h2><p>{NUMBER.get(len(beds), str(len(beds)))} stations read their legal IDs over a few seconds of a public-domain recording, '
                    'which the site mixes with the voice and serves itself:</p><ul class="plain">' + ''.join(lines) + '</ul>')

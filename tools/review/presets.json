@@ -119,6 +119,16 @@
    ],
    "intro": "<p class=\"lede\">WJBX's second legal ID over Castle Walk, mixed exactly as take 1: the voice at the programs' loudness, the record 18 dB under it, then the record's last chord in the two seconds after the voice. These are the files that would air. Take 1 is the mix you picked on the audition, kept, and here to compare.</p>\n<p class=\"lede\">Mark take 2 Good or Change, add a note if it helps, and send me the line at the bottom.</p>",
    "notes": "<p>The bars show each jingle against the 10 seconds a top-of-hour break gives it: the voice, then the last chord. Both fit with room to spare. The third legal ID is 8 seconds of voice, too long to end on the record's last chord inside a jingle, so it airs as the voice alone in its turn, as WGHO's long one does.</p>\n<p>A take marked Change, or not marked, stays off the air: its line keeps airing in its turn as the voice alone, as it does now.</p>"
+  },
+  "840": {
+   "title": "840's jingles",
+   "key": "nd-jingles-840",
+   "stations": [
+    "wemp",
+    "kotw"
+   ],
+   "intro": "<p class=\"lede\">WEMP's three legal IDs over Wing of the Winds, and KOTW's over That's Just Me, the beds and the way you picked on 10 December: the voice at the programs' loudness, the record 18 dB under it, then the record's last chord in the seconds after the voice. These are the files that would air at the top of each hour, the legal ID over its jingle.</p>\n<p class=\"lede\">Mark each take Good or Change, add a note if it helps, and send me the line at the bottom.</p>",
+   "notes": "<p>The bars show each jingle against the 12 seconds a station break gives it: the voice, then the last chord. All six fit. KOTW's go on the air with KOTW, after WEMP.</p>\n<p>A take marked Change, or not marked, stays off the air: its line airs in its turn as the voice alone, as it does now.</p>"
   }
  },
  "promos": {
@@ -149,6 +159,18 @@
     "signon",
     "signoff",
     "trouble"
+   ]
+  },
+  "newscasts-840": {
+   "title": "840's newscasts: opens and closes to approve",
+   "lede": "<p class=\"lede\">The newscasts' own lines from the 840 doc, recorded for the air in the voices you cast on 10 December and levelled to the shows' loudness: NND News Radio's open and close in <b>af_sarah</b> (Claire Whitmore), and WEMP News's in <b>af_sky</b> (Joanna Sterling), with its weather's. WEMP News gives the time, Eastern, so each of its opens, closes and weather closes is recorded once for each half hour, on a twelve-hour clock: the same take airs at 7 AM and 7 PM, every day. The day's stories go between them. Each newscast's sounder comes later, mixed under the approved open. Each take is approved unless you mark it <b>Redo</b>, with a note on what to change.</p>",
+   "key": "nd-840-news-v1",
+   "picks": "840's newscasts, recorded 20 Dec",
+   "kinds": [
+    "open",
+    "close",
+    "wxopen",
+    "wxclose"
    ]
   }
  }
