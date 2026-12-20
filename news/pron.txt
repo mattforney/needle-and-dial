@@ -7,3 +7,12 @@
 # 15 Dec 2026's sample day (Matt, 20 Dec 2026): Giuliani was "jih-YOO-lee-AH-nee", LoBiondo "low-bye-ON-doh"
 pron: Giuliani /ʤuliˈɑni/
 pron: LoBiondo /lObiˈɑndO/
+
+# 11 to 17 Jan 2027's news (1999's), checked with misaki before recording, 20 Dec 2026
+pron: Testaverde /tˌɛstəvˈɜɹdi/
+pron: Parcells /pɑɹsˈɛlz/
+pron: Safir /səfˈɪɹ/
+pron: McCollum /məkˈɑləm/
+pron: Schmalensee /ʃmˈɑlənsi/
+pron: Racak /ɹˈɑʧɑk/
+pron: East Tremont /ˈist tɹˈimɑnt/
