@@ -456,6 +456,16 @@ catalogs hold no weeks yet.
   hour had them), and at the break cut out of the recording (38:47) what the hour lacks, so its last stretch ends at
   :59. The Tech Guy's clock is WEMP's breaks around what an hour of it holds. A replay is the same pieces, each titled "(replay)". `tools/test_wemp_weekends.py`
   tests the draft; `research/wemp/weekends.md` is the beta's three weekends.
+- **Each week's draft** (`tools/wemp_week.py`; Matt's go-ahead of 19 Dec 2026). From WEMP's first week (its `start` in
+  the station table), each week is drafted on its own, from the weeks before it in its catalog, taken as aired: the
+  three drafts run from that Monday alone with them (`--aired`), so no show's day that aired plays again (Art Bell's
+  nights one store, Heather Wade's another), and the week's Monday midnight hour goes on with the Midnight in the Desert
+  the week before aired on its Sunday. The week goes into `catalog/wemp.json` under its Monday once it passes its checks
+  (each slot within the week, none overlapping another, each show with its clock, no day aired before), and the weeks
+  before are left as they were. A week isn't drafted again once its snapshot is, nor while a later week drafted from it
+  is in the catalog. `research/wemp/week.md` is the last week drafted, for reading. Drafted one week at a time, a week's
+  choices can differ from what one run over several weeks gives: the run picks the first week's Monday midnight hour
+  after its own Sundays, and a week drafted alone picks it first, so its Sundays keep clear of it.
 - **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
   `src/engine/06-sun.js` says which has 840 at a moment. The page's dial, seek, presets, rows and tuning see only the
   station that has it, so 840 changes hands on its own: a listener on 840 hears one station stop and the other start,

@@ -61,7 +61,8 @@ nights do; a long one stops at its last break in the slot.
   python3 tools/wemp_weekdays.py 2026-12-14 --weeks 3 --data DIR [--out DIR]
 
 writes OUT/weekdays.json (the shows, with their clocks, and each week's slots, as catalog/wemp.json has them) and
-OUT/weekdays.md (the days, for reading). A show without its survey in DATA is left out and said so. Nothing here goes
+OUT/weekdays.md (the days, for reading). With --aired CATALOG (catalog/wemp.json's form), the weeks it holds before the
+first Monday count as aired: no show's day they played is drafted again (tools/wemp_week.py). A show without its survey in DATA is left out and said so. Nothing here goes
 on the air: WEMP's catalog needs its fill, its recordings' levels and the word screens first.
 """
 import argparse, datetime as dt, gzip, json, os, statistics, sys
@@ -194,14 +195,15 @@ def title(day, i, n):
     return f'{day:%A} {day.day} {day:%B %Y}' + (f', part {i + 1} of {n}' if n > 1 else '')
 
 
-def draft(monday, weeks, data, points=None, kcaa=None, hours=None, lengths=None, cuts=None):
+def draft(monday, weeks, data, points=None, kcaa=None, hours=None, lengths=None, cuts=None, history=None):
     """Each weekday of the weeks from monday, for each show in data ({key: its days, the survey's best}): the catalog's
     shows and slots, and a row a day for the summary. points: {key: its stings, wemp_points.load's}, for a show on its
     own points; kcaa: {key: each recording's cuts, wemp_points.kcaa_load's}, for a show as KCAA carried it on its own;
     hours: {key: {(item, file): (cuts, joins)}}, for a day an hour a file whose every hour of the slot is among them, each
     on its own points (deal_points()'s, heard_hours()'s); lengths: {(item, file): seconds}, each file's measured length,
     which it plays to in place of the length listed (load_lengths()'s); cuts: {key: {(item, file): [[from, to], ...]}}, the
-    commercials cut from a day that plays on WEMP's clock (load_cuts()'s)."""
+    commercials cut from a day that plays on WEMP's clock (load_cuts()'s); history: {key: {date, ...}}, the days of each show
+    the weeks before have played (wemp_points.aired()), not drafted again."""
     sh, out, rows, said, points, kcaa, hours, lengths, cuts = ({}, {}, [], {}, points or {}, kcaa or {}, hours or {}, lengths or {},
                                                               cuts or {})
     for key, name, host, h0, h1, full in SHOWS:
@@ -214,7 +216,7 @@ def draft(monday, weeks, data, points=None, kcaa=None, hours=None, lengths=None,
         room = (h1 - h0) * holds(c)
         sh[key] = {'n': name, 'a': host, 'c': c}
         said[key] = f'{ph / 60:.1f} min an hour in its recordings: floats of {c[1][1] // 60}:{c[1][1] % 60:02d}'
-        used = set(NOT_THE_SHOW.get(key, ()))
+        used = set(NOT_THE_SHOW.get(key, ())) | set((history or {}).get(key, ()))
         for w in range(weeks):
             for n in range(5):  # Monday to Friday
                 day = monday + dt.timedelta(days=7 * w + n)
@@ -506,12 +508,13 @@ def main():
     ap.add_argument('--weeks', type=int, default=1)
     ap.add_argument('--data', default=os.path.join(ROOT, 'research', 'library'))
     ap.add_argument('--out', default=os.path.join(ROOT, 'research', 'wemp'))
+    ap.add_argument('--aired', help="a catalog whose weeks before the first Monday count as aired (catalog/wemp.json's form)")
     a = ap.parse_args()
     monday = dt.date.fromisoformat(a.monday)
     if monday.weekday():
         sys.exit(f'{a.monday} is not a Monday')
     cat, rows, said = draft(monday, a.weeks, load(a.data), load_points(a.data), load_kcaa(a.data), load_hours(a.data), load_lengths(a.data),
-                            load_cuts(a.data))
+                            load_cuts(a.data), WP.aired(a.aired, monday, 'mitdbell')[0])
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekdays.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)
