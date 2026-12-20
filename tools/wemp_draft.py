@@ -25,7 +25,8 @@ hour of it for a typical night, more for a short one. The engine stops the show 
   python3 tools/wemp_draft.py 2026-12-14 --weeks 3 [--data research/library/artbell.json.gz] [--out DIR]
 
 writes DIR/weeknights.json (the catalog's shows and each week's slots, sh and sl, in the night station's form) and
-DIR/weeknights.md (the nights, for reading). Nothing here goes on the air: WEMP's catalog needs its fill, its
+DIR/weeknights.md (the nights, for reading). With --aired CATALOG (catalog/wemp.json's form), the weeks it holds before
+the first Monday count as aired: none of Art Bell's nights they played is drafted again (tools/wemp_week.py). Nothing here goes on the air: WEMP's catalog needs its fill, its
 recordings' levels and the word screens first.
 """
 import argparse, datetime as dt, gzip, json, os, re, sys
@@ -35,6 +36,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 sys.path.insert(0, os.path.join(ROOT, 'research', 'wemp'))
 import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts them)
 import c2c_find  # noqa: E402  (Art Bell's breaks, measured)
+import wemp_points as WP  # noqa: E402  (what a catalog has aired)
 
 # Coast to Coast AM's clock (Premiere Networks, effective 12 Oct 2011; Matt's upload of 9 Dec 2026), [at, len, kind]
 # in seconds after the hour, as src/engine/06-talk.js reads a clock.
@@ -47,6 +49,7 @@ SPARE = 900  # the first hour again runs this much past what the block holds, so
 SHOW_ORDER = ['Coast to Coast AM', 'Dreamland', 'Somewhere in Time']
 EASTERN = dt.timezone(dt.timedelta(hours=-5))  # the block's hours: standard time; a weeknight block never spans a change
 EDT = dt.timezone(dt.timedelta(hours=-4))
+BELL_SHOWS = ('c2c', 'mitdbell')  # the catalog's shows from his nights here: weeknights and Saturdays, Sundays' Midnight in the Desert
 
 
 def twin(year):
@@ -144,8 +147,10 @@ def own_pieces(item, f, title, breaks, secs, hours):
     return p
 
 
-def draft(monday, weeks, best, measured=None):
-    used, out, rows = set(), {}, []
+def draft(monday, weeks, best, measured=None, history=None):
+    """history: {show: {date, ...}}, what the weeks before have played (wemp_points.aired()): Bell's nights among them
+    aren't drafted again."""
+    used, out, rows = {d for k in BELL_SHOWS for d in (history or {}).get(k, ())}, {}, []
     nights = [monday + dt.timedelta(days=7 * w + n) for w in range(weeks) for n in range(5)]
     reserved = {own(x) for x in nights}
     for w in range(weeks):
@@ -204,12 +209,13 @@ def main():
     ap.add_argument('--data', default=os.path.join(ROOT, 'research', 'library', 'artbell.json.gz'))
     ap.add_argument('--out', default=os.path.join(ROOT, 'research', 'wemp'))
     ap.add_argument('--clocks', default=os.path.join(ROOT, 'research', 'library'), help="clocks_c2c.json.gz, the clocks survey's, is here")
+    ap.add_argument('--aired', help="a catalog whose weeks before the first Monday count as aired (catalog/wemp.json's form)")
     a = ap.parse_args()
     monday = dt.date.fromisoformat(a.monday)
     if monday.weekday():
         sys.exit(f'{a.monday} is not a Monday')
     best = json.load(gzip.open(a.data, 'rt', encoding='utf-8'))['best']
-    cat, rows = draft(monday, a.weeks, best, own_breaks(a.clocks))
+    cat, rows = draft(monday, a.weeks, best, own_breaks(a.clocks), WP.aired(a.aired, monday, BELL_SHOWS[1])[0])
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weeknights.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)

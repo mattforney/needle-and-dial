@@ -45,7 +45,7 @@ RM World Travel (Matt's notes of 17 Dec 2026): an hour a file (45:36), its three
 seconds every week and a fourth cut out of the recording; pods_cuts() finds the commercials he cut in each Saturday's
 hours, hour_points() lays an hour out on its own points.
 """
-import gzip, json, os
+import datetime, gzip, json, os
 
 TOP_BACK = 360  # the show comes back from the top of the hour's break at :06
 HARD_END, LAST_END = 1770, 3540  # the segment before the hard break ends at :29:30, the hour's last at :59
@@ -55,6 +55,29 @@ EDGE = 8  # a sting ending this near a file's start or end makes no break (the o
 MIN_BREAK = 60
 HOUR = 3600
 FPS = 8000 / 256  # research/wemp/stings.py's frames a second
+
+
+def aired(path, monday, sunday_show):
+    """What a catalog in catalog/wemp.json's form already holds before the week of `monday` (a date), taken as aired, so
+    a week is drafted from what aired before it (tools/wemp_week.py): (used, sunday). used: {show: {date, ...}}, the days
+    of each show the weeks before have played; sunday: the date of the show `sunday_show` that the week before played
+    on its Sunday night (the latest of its slots from Sunday on), whose next hour opens this week, '' if that week
+    played none, None if the catalog doesn't hold that week. No path, or no file there, holds nothing."""
+    if not path or not os.path.exists(path):
+        return {}, None
+    with open(path, encoding='utf-8') as f:
+        weeks = json.load(f).get('weeks') or {}
+    used, mon = {}, monday.isoformat()
+    for wk, slots in weeks.items():
+        if wk < mon:
+            for s in slots:
+                if s.get('dt'):
+                    used.setdefault(s['sh'], set()).add(s['dt'])
+    prev = weeks.get((monday - datetime.timedelta(days=7)).isoformat())
+    if prev is None:
+        return used, None
+    sun = [s for s in prev if s['sh'] == sunday_show and s['a'] >= 6 * 86400 and s.get('dt')]
+    return used, (max(sun, key=lambda s: s['a'])['dt'] if sun else '')
 
 
 def load(data_dir, show):

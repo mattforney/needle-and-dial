@@ -26,6 +26,7 @@ const CHECKS = [
   ["WEMP's weekdays: each matched to a day of its show", 'python3 tools/test_wemp_weekdays.py'],
   ["WEMP's weekends: Heather Wade, the replays, RM World Travel and Sunday's Limbaugh", 'python3 tools/test_wemp_weekends.py'],
   ["A show on its own points: Limbaugh's segments between his stings", 'python3 tools/test_wemp_points.py'],
+  ["WEMP's week, drafted from what aired before it", 'python3 tools/test_wemp_week.py'],
   ['A pinned week keeps its schedules: the week on the air, and next week once drafted', 'node tools/test_pins.js'],
   ["Christmas and New Year's schedule", 'node tools/test_holiday.js'],
   ['Program blocks: prime time, weekend marathons and Story Hour\'s evenings', 'python3 tools/test_blocks.py', { bg: true }],

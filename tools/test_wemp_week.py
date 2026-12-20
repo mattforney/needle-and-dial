@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""WEMP's week, drafted from what aired before it (tools/wemp_week.py), on the surveys in research/library and a catalog
+of its own in a scratch folder:
+  - what a catalog has aired (wemp_points.aired()): each show's days in the weeks before a Monday, and the Midnight in
+    the Desert the week before played on its Sunday night ('' none, None no such week; no file, nothing);
+  - the checks before writing: a slot outside the week, one overlapping another, a show without a clock, a day aired in
+    a week before (Art Bell's nights all one store, Heather Wade's one), and a Monday midnight hour that isn't the third
+    hour of the Sunday before's, each said;
+  - three weeks drafted one after another, the third across the change to daylight time: each week's own slots, in
+    time order, none of a day an earlier week played, its Monday midnight hour the Sunday before's; the weeks before
+    left as they were; drafting the last week again changes nothing;
+  - what it won't draft: a week before WEMP's first, one with its snapshot (but with --force), one with a later week in
+    the catalog, any week with no first week set; --next says why and does nothing, with no error; --check writes
+    nothing and keeps the drafts where asked.
+  python3 tools/test_wemp_week.py
+"""
+import json, os, shutil, subprocess, sys, tempfile, datetime as dt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import wemp_points as WP  # noqa: E402
+import wemp_week as WW  # noqa: E402
+
+fails = []
+
+
+def check(ok, msg):
+    if not ok:
+        fails.append(msg)
+        print('FAIL', msg)
+
+
+def slot(a, e, sh, d):
+    return {'a': a, 'e': e, 'sh': sh, 'dt': d, 'p': []}
+
+
+tmp = tempfile.mkdtemp()
+try:
+    # What a catalog has aired
+    cat = {'k': 'wemp', 'sh': {}, 'weeks': {
+        '2027-03-01': [slot(0, 3600, 'mitdbell', '2015-12-01'), slot(3600, 18000, 'c2c', '1999-03-01'), slot(6 * 86400 + 79200, 7 * 86400, 'mitdbell', '2016-03-06')],
+        '2027-03-08': [slot(3600, 18000, 'deal', '2022-07-11')],
+    }}
+    path = os.path.join(tmp, 'aired.json')
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(cat, f)
+    used, sun = WP.aired(path, dt.date(2027, 3, 8), 'mitdbell')
+    check(used == {'mitdbell': {'2015-12-01', '2016-03-06'}, 'c2c': {'1999-03-01'}} and sun == '2016-03-06', f'the week before 8 Mar: {used}, {sun!r}')
+    used, sun = WP.aired(path, dt.date(2027, 3, 15), 'mitdbell')
+    check('deal' in used and sun == '', f'the week before 15 Mar played no Sunday night: {sun!r}')
+    used, sun = WP.aired(path, dt.date(2027, 3, 1), 'mitdbell')
+    check(used == {} and sun is None, f'nothing before 1 Mar, and no week before it: {used}, {sun!r}')
+    check(WP.aired(os.path.join(tmp, 'none.json'), dt.date(2027, 3, 8), 'mitdbell') == ({}, None) and WP.aired(None, dt.date(2027, 3, 8), 'mitdbell') == ({}, None),
+          'no catalog, nothing aired')
+
+    # The checks before writing
+    sh = {'c2c': {}, 'mitdbell': {}, 'deal': {}, 'nye': {}}
+    week = 168 * 3600
+    ok = [slot(0, 3600, 'mitdbell', '2016-03-06'), slot(3600, 18000, 'c2c', '1999-03-09'), slot(18000, 21600, 'deal', '2022-07-12')]
+    check(WW.checks('2027-03-15', ok, sh, {'c2c': {'1999-03-01'}}, '2016-03-06') == [], 'a good week passes')
+    say = lambda bad: ' | '.join(bad)  # noqa: E731
+    bad = WW.checks('2027-03-15', ok + [slot(week - 60, week + 60, 'deal', '2022-07-13')], sh, {}, '2016-03-06')
+    check(any('outside the week' in b for b in bad), f'a slot past the week\'s end: {say(bad)}')
+    bad = WW.checks('2027-03-15', [ok[0], ok[1], slot(17000, 21600, 'deal', '2022-07-12')], sh, {}, '2016-03-06')
+    check(any('before the slot before it ends' in b for b in bad), f'overlapping slots: {say(bad)}')
+    bad = WW.checks('2027-03-15', ok + [slot(21600, 25200, 'imus', '2010-03-15')], sh, {}, '2016-03-06')
+    check(any('no clock' in b for b in bad), f'a show without a clock: {say(bad)}')
+    bad = WW.checks('2027-03-15', ok, sh, {'mitdbell': {'1999-03-09'}}, '2016-03-06')
+    check(any('1999-03-09: aired in a week before' in b for b in bad), f"a night aired as Midnight in the Desert, as Coast to Coast AM again: {say(bad)}")
+    bad = WW.checks('2027-03-15', ok + [slot(25200, 39600, 'nye', '2018-03-15')], sh, {'mitd': {'2018-03-15'}}, '2016-03-06')
+    check(any('2018-03-15: aired in a week before' in b for b in bad), f"Heather Wade's night again under her other show: {say(bad)}")
+    check(WW.checks('2027-03-15', ok, sh, {'mitdbell': {'2016-03-06'}}, '2016-03-06') == [], "the Monday midnight hour goes on with the Sunday before's, aired")
+    bad = WW.checks('2027-03-15', ok, sh, {}, '2016-03-13')
+    check(any("Monday's midnight hour" in b for b in bad), f"a Monday midnight hour not the Sunday before's: {say(bad)}")
+    bad = WW.checks('2027-03-15', ok, sh, {}, '')
+    check(any('aired no Midnight' in b for b in bad), f'a Monday midnight hour after a Sunday with none: {say(bad)}')
+
+    # Three weeks drafted one after another, on the surveys, into a catalog of their own
+    with open(os.path.join(os.path.dirname(HERE), 'catalog', 'wemp.json'), encoding='utf-8') as f:
+        base = json.load(f)
+    catp, snaps, rep = os.path.join(tmp, 'wemp.json'), os.path.join(tmp, 'snapshots'), os.path.join(tmp, 'week.md')
+    os.makedirs(snaps)
+    with open(catp, 'w', encoding='utf-8') as f:
+        f.write(WW.dumps(dict(base, weeks={})))
+
+    def run(*args, env=None):
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'wemp_week.py'), *args, '--catalog', catp, '--snapshots', snaps, '--report', rep],
+                           capture_output=True, text=True, env=env)
+        return r.returncode, r.stdout + r.stderr
+
+    weeks = ['2027-03-01', '2027-03-08', '2027-03-15']
+    seen, kept = {}, {}
+    for n, w in enumerate(weeks):
+        code, out = run(w, '--first', weeks[0])
+        check(code == 0 and 'written' in out, f'the week of {w}: {out[-600:]}')
+        with open(catp, encoding='utf-8') as f:
+            got = json.load(f)
+        sl = got['weeks'].get(w, [])
+        check(len(sl) >= 30 and [s['a'] for s in sl] == sorted(s['a'] for s in sl), f'{w}: {len(sl)} slots, in time order')
+        for x, before in kept.items():
+            check(got['weeks'][x] == before, f'{w}: the week of {x} left as it was')
+        group = lambda s: WW.GROUPS.get(s, s)  # noqa: E731
+        head = next((s for s in sl if s['a'] == 0 and s['sh'] == 'mitdbell'), None)
+        again = [(s['sh'], s['dt']) for s in sl if s.get('dt') and s is not head and s['dt'] in seen.get(group(s['sh']), ())]
+        check(not again, f'{w}: days an earlier week played: {again}')
+        if n:
+            prev = got['weeks'][weeks[n - 1]]
+            sun = max((s for s in prev if s['sh'] == 'mitdbell' and s['a'] >= 6 * 86400), key=lambda s: s['a'], default=None)
+            check(head is not None and sun is not None and head['dt'] == sun['dt'], f"{w}: Monday's midnight hour {head and head['dt']}, the Sunday before's {sun and sun['dt']}")
+        for s in sl:
+            if s.get('dt'):
+                seen.setdefault(group(s['sh']), set()).add(s['dt'])
+        kept[w] = sl
+    with open(rep, encoding='utf-8') as f:
+        md = f.read()
+    check(md.startswith(f'# WEMP, the week of {weeks[-1]}') and '## WEMP weeknights' in md and 'taken as aired' in md, f'the report: {md[:200]}')
+    with open(catp, encoding='utf-8') as f:
+        before = f.read()
+    code, out = run(weeks[-1], '--first', weeks[0])
+    with open(catp, encoding='utf-8') as f:
+        check(code == 0 and f.read() == before, f'the last week drafted again: the catalog unchanged ({out[-300:]})')
+
+    # What it won't draft
+    code, out = run('2027-02-22', '--first', weeks[0])
+    check(code and "before WEMP's first week" in out, f'a week before the first: {out[-200:]}')
+    code, out = run(weeks[1], '--first', weeks[0])
+    check(code and 'a later week' in out and '2027-03-15' in out, f'a week with a later one in the catalog: {out[-200:]}')
+    shutil.copyfile(catp, catp + '.0')
+    with open(os.path.join(snaps, '2027-03-22.json'), 'w', encoding='utf-8') as f:
+        f.write('{}')
+    code, out = run('2027-03-22', '--first', weeks[0])
+    check(code and 'its snapshot' in out, f'a week with its snapshot: {out[-200:]}')
+    code, out = run('2027-03-22', '--first', weeks[0], '--force')
+    with open(catp, encoding='utf-8') as f:
+        check(code == 0 and '2027-03-22' in json.load(f)['weeks'], f'--force drafts it: {out[-200:]}')
+    shutil.copyfile(catp + '.0', catp)
+    if not WW.first_week():
+        code, out = run('2027-03-22')
+        check(code and "first week isn't set" in out, f'no first week set: {out[-200:]}')
+        env = dict(os.environ, ND_NOW='2027-03-17T12:00:00Z')
+        code, out = run('--next', env=env)
+        check(code == 0 and 'nothing drafted' in out and '2027-03-22' in out, f'--next with no first week: said, no error: {out[-200:]}')
+    drafts = os.path.join(tmp, 'drafts')
+    code, out = run('2027-03-22', '--check', '--drafts', drafts)
+    with open(catp, encoding='utf-8') as f:
+        check(code == 0 and 'nothing written' in out and '2027-03-22' not in json.load(f)['weeks'], f'--check writes nothing: {out[-200:]}')
+    check(sorted(os.listdir(drafts)) == sorted(f'{n}.{x}' for n in WW.DRAFTS for x in ('json', 'md')), f'--check keeps the drafts: {os.listdir(drafts)}')
+finally:
+    shutil.rmtree(tmp)
+
+print(f'{len(fails)} FAILURES' if fails else "WEMP's week, drafted from what aired before it: all held")
+sys.exit(1 if fails else 0)
