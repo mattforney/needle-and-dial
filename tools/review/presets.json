@@ -150,6 +150,18 @@
     "signoff",
     "trouble"
    ]
+  },
+  "newscasts-840": {
+   "title": "840's newscasts: opens and closes to approve",
+   "lede": "<p class=\"lede\">The newscasts' own lines from the 840 doc, recorded for the air in the voices you cast on 10 December and levelled to the shows' loudness: NND News Radio's open and close in <b>af_sarah</b> (Claire Whitmore), and WEMP News's in <b>af_sky</b> (Joanna Sterling), with its weather's. WEMP News gives the time, Eastern, so each of its opens, closes and weather closes is recorded once for each half hour, on a twelve-hour clock: the same take airs at 7 AM and 7 PM, every day. The day's stories go between them. Each newscast's sounder comes later, mixed under the approved open. Each take is approved unless you mark it <b>Redo</b>, with a note on what to change.</p>",
+   "key": "nd-840-news-v1",
+   "picks": "840's newscasts, recorded 20 Dec",
+   "kinds": [
+    "open",
+    "close",
+    "wxopen",
+    "wxclose"
+   ]
   }
  }
 }

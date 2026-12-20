@@ -174,6 +174,12 @@ def jingles(a):
 
 
 ZONES = {'et': 'Eastern', 'ct': 'Central', 'mt': 'Mountain', 'pt': 'Pacific'}
+NEWS = {'open': "The newscast's open", 'close': "The newscast's close", 'wxopen': "The weather's open", 'wxclose': "The weather's close"}
+
+
+def at_label(at):
+    """A newscast line's time, "702", as the page shows it: "7:02"."""
+    return f'{int(at[:-2])}:{at[-2:]}' if at else ''
 PROMOS = {'season': 'The season', 'serials': 'Christmas serials', 'science': 'Hour of science', 'carol': 'A Christmas Carol',
           'apollo': 'Apollo Eight', 'nye': "New Year's Eve", 'newyear': "New Year's Day", 'opener': 'Opener', 'shows': 'The shows',
           'tonight': 'Tonight', 'dollar': 'Johnny Dollar', 'cadets': 'Young space cadets', 'buckaroos': 'Young buckaroos',
@@ -203,7 +209,7 @@ def promos(a):
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src / c['file'], dst)
             g = c.get('promo') or c['kind']
-            groups.setdefault(g, []).append({'id': c['id'], 'zone': ZONES.get(c.get('zone'), ''), 'text': c['text'], 'file': c['file'],
+            groups.setdefault(g, []).append({'id': c['id'], 'zone': ZONES.get(c.get('zone'), '') or at_label(c.get('at')), 'text': c['text'], 'file': c['file'],
                                              'end': (c.get('voice') or [0, c['seconds']])[1]})
         longest = {g: max(t['end'] for t in ts) for g, ts in groups.items()}
         gs = []
@@ -214,7 +220,7 @@ def promos(a):
             elif g == 'opener':
                 after = [longest[x] for x in OPENED if x in groups]
                 note = f"Before its longest line: up to {ts[0]['end'] + JOIN + max(after):.1f} s" if after else ''
-            gs.append({'key': g, 'label': PROMOS.get(g, g), 'note': note, 'takes': ts})
+            gs.append({'key': g, 'label': PROMOS.get(g) or NEWS.get(g, g), 'note': note, 'takes': ts})
         st.append({'key': s['key'], 'call': s['call'], 'name': s['name'], 'voice': s['voice'], 'groups': gs})
     page = fill('takes-promos.html', w)
     assert page.count('/*TAKES*/null') == 1
