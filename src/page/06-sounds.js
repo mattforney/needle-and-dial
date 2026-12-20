@@ -136,7 +136,7 @@ function annPrep(S, c, room) {
       e.url = wavURL(out, sr); e.ready = true; return;
     }
     out.set(x.subarray(0, Math.min(x.length, out.length, Math.round((end + ANN_TAIL) * sr))));
-    e.chime = annChime({ end, jingle: c.jingle }, room);
+    e.chime = !c.news && annChime({ end, jingle: c.jingle }, room); // no chime after the news
     if (e.chime) { const k = idPCM(S, CHIME_LEN + 0.05, sr), at = Math.round((end + CHIME_GAP) * sr); for (let i = 0; i < k.length && at + i < out.length; i++) out[at + i] += k[i]; }
     e.used = e.chime ? end + CHIME_GAP + CHIME_LEN : end + (c.jingle ? 0 : ANN_TAIL);
     if (ANNS.get(key) !== e) return; // put aside meanwhile
@@ -147,9 +147,11 @@ function annPrep(S, c, room) {
 // The station's next break, among what's coming up, readied for its slot: past the week's end, among the next week's
 // first pieces, once the page has that week (not one still in LATER, whose schedule is only drafted till it's in).
 // Looking only in the week on the air, the break that opens a week played straight from its file (14 Dec 2026).
+// The station's next newscast too (a break's news follows its legal ID by seconds): each a minute or two, so readied
+// while what's on before it plays.
 function annAhead(S, c) {
-  let segs = c.segs, base = c.base, j = c.i + 1;
-  for (let n = 0; n < 15; n++, j++) {
+  let segs = c.segs, base = c.base, j = c.i + 1, ann = false, news = false;
+  for (let n = 0; n < 15 && !(ann && news); n++, j++) {
     if (j >= segs.length) {
       const w = c.week + 1;
       if (segs !== c.segs || (LATER.length && weekOf(LATER[0].from) <= w)) return;
@@ -157,11 +159,36 @@ function annAhead(S, c) {
       if (!segs.length) return;
     }
     const g = segs[j];
-    if (g.k !== 'id' && g.k !== 'imaging') continue;
+    if (g.k === 'news') { if (!news) annPrep(S, newsPick(S, g), g.d); news = true; continue; }
+    if ((g.k !== 'id' && g.k !== 'imaging') || ann) continue;
+    ann = true;
     const pick = annChoose(ANN[S.key] || {}, g, g.d, zoneAt(base + g.s));
     if (pick) annPrep(S, pick, g.d);
-    return;
   }
+}
+// The news (src/engine/06-talk.js newsBlock): a piece is the day's stories in their file (audio/news/, named by its
+// content), with its service's takes around them, from its anchor's recordings (ANN[service], by id: the network's,
+// nnd, and the station's own, S.news): the open before the stories and the close after them, and the weather's open
+// and close around the forecast. WEMP News gives the time in its takes, so they are the ones for the half hour the
+// piece airs in: the open for :02 or :31, the close for :04 or :32, the weather's close for :06 or :34; NND News
+// Radio's are the same every hour. Joined a breath apart as a promo's parts are. Without all of its takes (not
+// recorded or approved yet), a piece is the stories alone.
+function newsPick(S, seg) {
+  const body = { id: 'news/' + seg.nf, file: 'audio/news/' + seg.nf, end: seg.ne, news: true };
+  const a = (ANN[seg.nw.slice(0, seg.nw.lastIndexOf('-'))] || {}).news || [], wx = /-wx$/.test(seg.nw), at = (top, half) => seg.hr + (seg.h === 'top' ? top : half);
+  const take = (...ids) => ids.map((id) => a.find((x) => x.id === id)).find(Boolean);
+  const pre = wx ? take('wxopen') : take('open-' + at('02', '31'), 'open'), post = wx ? take('wxclose-' + at('06', '34'), 'wxclose') : take('close-' + at('04', '32'), 'close');
+  if (!pre || !post) return body;
+  let end = 0;
+  const parts = [pre, body, post].map((x, i) => { const o = i ? end + PROMO_JOIN - (x.v0 || 0) : 0; end = o + x.end; return Object.assign({}, x, { at: Math.max(0, o) }); });
+  return { id: parts.map((x) => x.id).join('+'), parts, end, news: true };
+}
+// A newscast plays as readied, joined to its takes; not ready in time, its day's file straight, the stories alone.
+function newsStart(S, seg, c, what) {
+  const pick = newsPick(S, seg), e = ANNS.get(annKey(S, pick, seg.d));
+  if (e && e.ready) { carry(e.url, 'news', c.start, e.len, false, `${what}: ${pick.id}`); return; }
+  carry('audio/news/' + seg.nf, 'news', c.start, 0, false, `${what}: news/${seg.nf}, straight from its file`);
+  annPrep(S, pick, seg.d);
 }
 // late: a recording that ran into the break finished just now, so the break starts here, that much shorter.
 function annStart(S, seg, c, late, what) {

@@ -327,10 +327,20 @@ def credits(pd):
     beds = {st['key']: st['bed'] for st in (json.loads(jm.read_text(encoding='utf-8'))['stations'] if jm.exists() else [])
             if st.get('bed') and any(c.get('approved') for c in st['clips'])}
     if beds:
-        lines = [f'<li><span class="call">{esc(st["call"])}</span> <a href="{ARCHIVE}{esc(beds[st["key"]]["identifier"])}">{esc(beds[st["key"]]["title"])}</a>, '
+        # A bed from the Archive links to its item; 840's, from Wikimedia Commons, to their file's page there.
+        lines = [f'<li><span class="call">{esc(st["call"])}</span> <a href="{esc(beds[st["key"]].get("page") or ARCHIVE + beds[st["key"]]["identifier"])}">{esc(beds[st["key"]]["title"])}</a>, '
                  + esc(', '.join(str(x) for x in (beds[st['key']]['creator'], beds[st['key']].get('year')) if x)) + '</li>' for st in stations() if st['key'] in beds]
         out.append(f'<h2 id="jingles">Jingles</h2><p>{NUMBER.get(len(beds), str(len(beds)))} stations read their legal IDs over a few seconds of a public-domain recording, '
                    'which the site mixes with the voice and serves itself:</p><ul class="plain">' + ''.join(lines) + '</ul>')
+    # The newscasts' sounders (audio/sounders, tools/jingles/beds.py sounders): each newscast's bed, once one of its
+    # opens over it is approved.
+    sm = ROOT / 'audio' / 'sounders' / 'manifest.json'
+    sb = [st for st in (json.loads(sm.read_text(encoding='utf-8'))['stations'] if sm.exists() else []) if any(c.get('approved') for c in st['clips'])]
+    if sb:
+        lines = [f'<li><span class="call">{esc(st["name"])}</span> <a href="{esc(st["bed"].get("page") or ARCHIVE + st["bed"]["identifier"])}">{esc(st["bed"]["title"])}</a>, '
+                 + esc(', '.join(str(x) for x in (st['bed']['creator'], st['bed'].get('year')) if x)) + '</li>' for st in sb]
+        out.append('<h2 id="sounders">Sounders</h2><p>840\'s newscasts open over a few seconds of a public-domain recording, '
+                   'which the site mixes with the anchor\'s voice and serves itself:</p><ul class="plain">' + ''.join(lines) + '</ul>')
     hol = catalog('holiday') or {}
     seen = set()
     for s in stations():

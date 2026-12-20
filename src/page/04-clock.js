@@ -41,6 +41,8 @@ function described(S, seg) {
       if (S.type === 'talk') return { kick: [seg.x, seg.a].filter((v, i, a) => v && a.indexOf(v) === i).join(' with '), title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : '' }; // the night station's shows
       return { kick: seg.a, title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' };
     case 'ad': return { kick: 'A word from our sponsor', title: seg.t, line: 'Vintage radio commercial' };
+    case 'news': return /-wx$/.test(seg.nw) ? { kick: 'Weather', title: S.call + ' weather', line: seg.ns ? 'The forecast as of ' + fmtDate(seg.ns) : '' } // src/engine/06-talk.js newsBlock
+      : { kick: seg.h === 'top' ? 'News at the top of the hour' : 'News at the half hour', title: seg.nw.indexOf(S.news + '-') === 0 ? S.call + ' News' : NEWS_NET, line: seg.ns ? 'The news as of ' + fmtDate(seg.ns) : '' };
     case 'signon': return { kick: S.call + ' signs on', title: seg.t || 'Sign-on', line: [seg.a, 'At sunrise in ' + (S.city || 'town')].filter(Boolean).join(' · ') };
     case 'signoff': return { kick: S.call + ' signs off', title: seg.t || 'Sign-off', line: [seg.a, 'At sunset in ' + (S.city || 'town') + nightStation(S)].filter(Boolean).join(' · ') };
     case 'off': return { kick: 'Off the air', title: S.name, line: 'From sunset to sunrise' + nightStation(S) };
