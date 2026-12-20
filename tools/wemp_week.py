@@ -17,8 +17,9 @@ or a test), and not once it has a snapshot (snapshots/<Monday>.json): from then 
 Nor while the catalog holds a later week, drafted from this one as it was. --force drafts such a week all the same, for
 a preview, which adds WEMP to a week with a snapshot with tools/snapshot.py --add wemp. --next:
 next week, the Monday after this one (Eastern); a week it may not draft is said and left, with no error, so the weekly
-chain can always call it. --check drafts and checks without writing anything, any week: the measuring run's plan
-(research/wemp/week_plan.py reads the drafts it keeps with --drafts DIR).
+chain can always call it. --due says whether the week may be drafted now, and why not: exit 0 if it may, 1 if not.
+--check drafts and checks without writing anything, any week: the measuring run's plan (research/wemp/week_plan.py
+reads the drafts it keeps with --drafts DIR).
 
 Before anything is written the week is checked: each slot within the week, none overlapping another, each with a show
 the clocks know; no show's day that aired in a week before plays again (Art Bell's nights all one show, as are
@@ -111,6 +112,7 @@ def main():
     ap.add_argument('--report', default=os.path.join(ROOT, 'research', 'wemp', 'week.md'))
     ap.add_argument('--first', help="WEMP's first week, in place of src/stations.json's")
     ap.add_argument('--check', action='store_true', help='draft and check, writing nothing')
+    ap.add_argument('--due', action='store_true', help='say whether the week may be drafted now: exit 0 if so, else 1')
     ap.add_argument('--force', action='store_true', help='draft a week that has its snapshot (a preview)')
     ap.add_argument('--drafts', help='keep the three drafts in this folder')
     a = ap.parse_args()
@@ -140,6 +142,9 @@ def main():
     later = sorted(w for w in cat['weeks'] if w > monday)
     if later and not a.check and not a.force:
         leave(f"the catalog holds a later week, drafted from this one as it was ({', '.join(later)})")
+    if a.due:
+        print(f'WEMP, the week of {monday}: may be drafted')
+        return
     day = dt.date.fromisoformat(monday)
     history, sunday = WP.aired(a.catalog, day, SUNDAY_SHOW)
     with tempfile.TemporaryDirectory() as tmp:
