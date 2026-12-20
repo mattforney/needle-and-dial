@@ -7,6 +7,7 @@ dist/catalog.json the catalog as it stands in catalog/, which the tools and chec
 dist/audio/announcements/  the stations' approved announcements (audio/announcements, from tools/voices),
                  listed on the page by station and kind with where each one's voice ends
 dist/audio/jingles/  the approved jingles (audio/jingles, from tools/jingles): legal IDs over a music bed
+dist/audio/news/  the newscasts the page's weeks air (audio/news, named in catalog/news.json): see news_audio
 dist/fonts/       the page's fonts (fonts/), self-hosted
 dist/about.html, updates.html, credits.html, left-off.html  the site's pages beside the radio (tools/site_pages.py)
 
@@ -36,7 +37,7 @@ import subprocess
 import sys
 
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, page_template, script_json, snapshot_hash, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, news_files, page_template, script_json, snapshot_hash, week_date, week_index, week_start, with_policy
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -75,7 +76,9 @@ def build_id():
 def announcements():
     """The approved takes in audio/announcements, copied to dist/, by station: legal IDs and sweepers, each
     with its file (named by its content, so a new take is never an old one from a cache) and where its
-    voice ends. A take waiting for approval stays off the air."""
+    voice ends. A take waiting for approval stays off the air. The newscasts' takes too, under their service's key
+    (fmt news: NND News Radio's, nnd, and WEMP News', which WEMP names in src/stations.json news): the opens and
+    closes the page joins around a day's newscast (src/page/06-sounds.js newsPick), WEMP News' giving the time."""
     src = ROOT / 'audio' / 'announcements'
     if not (src / 'manifest.json').exists():
         return {}
@@ -91,13 +94,15 @@ def announcements():
             dst.write_bytes(body)
             # By kind: legal IDs, sweepers (the Jukebox's year lines among them), the please-stand-by (trouble), and the promos with what the page joins
             # to them (src/engine.js promoTake): each promo's line and zone, the opener, each name's key; where its voice
-            # starts too (v0), so the page joins two takes a breath apart.
-            kind = {'legal': 'legal', 'promo': 'promo', 'opener': 'opener', 'name': 'names', 'trouble': 'trouble', 'signon': 'signon', 'signoff': 'signoff'}.get(c['kind'], 'sweeper')
+            # starts too (v0), so the page joins two takes a breath apart; and the newscasts' opens and closes (news), joined the same way.
+            kind = {'legal': 'legal', 'promo': 'promo', 'opener': 'opener', 'name': 'names', 'trouble': 'trouble', 'signon': 'signon', 'signoff': 'signoff',
+                    'open': 'news', 'close': 'news', 'wxopen': 'news', 'wxclose': 'news'}.get(c['kind'], 'sweeper')
             out.setdefault(st['key'], {}).setdefault(kind, []).append(
                 {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1], **({'yr': c['year']} if c.get('year') else {}),
-                 **({'v0': c['voice'][0]} if kind in ('promo', 'opener', 'names') else {}), **({'p': c['promo'], 'z': c.get('zone', '')} if kind == 'promo' else {}),
+                 **({'v0': c['voice'][0]} if kind in ('promo', 'opener', 'names', 'news') else {}), **({'p': c['promo'], 'z': c.get('zone', '')} if kind == 'promo' else {}),
                  **({'nm': c['name']} if kind == 'names' else {})})
-    bare = [st['call'] for st in json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['stations'] if not out.get(st['key'], {}).get('legal')]
+    # A newscast's takes are a news service's, not a station's: no legal ID to miss.
+    bare = [st['call'] for st in json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['stations'] if st.get('fmt') != 'news' and not out.get(st['key'], {}).get('legal')]
     print('announcements:', sum(len(v) for k in out.values() for v in k.values()), 'approved takes for', len(out), 'stations'
           + (f"; waiting for approval: {', '.join(waiting)}" if waiting else '') + (f"; no legal ID yet, so the chime alone at the top of the hour: {', '.join(bare)}" if bare else ''))
     # Jingles: a station's legal IDs over its music bed. A station with any approved jingle airs its legal
@@ -141,6 +146,27 @@ shutil.copytree(ROOT / 'icons', ROOT / 'dist' / 'icons')
 # Everything the build writes into the page's scripts is JSON from script_json, with every '<' escaped (audit S5), and
 # goes in with fill_page, in one pass over the template (page_html, below).
 ann = script_json(announcements())
+
+
+def news_audio(cats):
+    """The newscasts the page's weeks air (catalog/news.json, each week's in its snapshot: ndlib.news_week), copied to
+    dist/audio/news/ from audio/news/, where the run that records them leaves them, each named by its content as the
+    takes are. A week that names a newscast the build can't find isn't published: its station would play the interval
+    signal in the news's place. The site on the air keeps the build before, until the newscast is there."""
+    want = set().union(*(news_files(c) for c in cats)) if cats else set()
+    if not want:
+        return
+    src, dst = ROOT / 'audio' / 'news', ROOT / 'dist' / 'audio' / 'news'
+    missing = sorted(f for f in want if not (src / f).is_file())
+    if missing:
+        sys.exit(f"news: {len(missing)} of the {len(want)} newscasts the page's weeks name aren't in audio/news/: {', '.join(missing[:5])}{' …' if len(missing) > 5 else ''}")
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in sorted(want):
+        shutil.copyfile(src / f, dst / f)
+    print('news:', len(want), 'newscasts for', ', '.join(sorted({dy for c in cats for dy in (c.get('news') or {}).get('d', {})})))
+
+
+news_audio([s['catalog'] for s in page] + ([cat] if {'--preview', '--next'} & set(sys.argv[1:]) else []))
 # Licences and credits for the cards (tools/rights.py, audit C3): the items under a Creative Commons licence, and the
 # licences' names and links.
 rp = ROOT / 'catalog' / 'rights.json'

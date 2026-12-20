@@ -20,7 +20,7 @@ TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
 SITE = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))  # the site's address, and whether it's listed
 _SCHEDULE = TABLE['schedule']
 STARTS = {st['key']: st['start'] for st in TABLE['stations'] if st.get('start')}  # a station's first week, if it starts later
-ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'wemp', 'kotw', 'holiday']
+ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'wemp', 'kotw', 'news', 'holiday']
 EPOCH = datetime.datetime.fromisoformat(_SCHEDULE['epoch']['at'].replace('Z', '+00:00'))
 WEEK = datetime.timedelta(days=7)
 EASTERN = datetime.date.fromisoformat(_SCHEDULE['eastern']['from'])  # weeks from this Monday on Eastern time (audit C4)
@@ -108,6 +108,10 @@ def head_catalog(week=None, left_off=True):
                 out['storytime']['n'] = sn
     for key in [x for x in out if isinstance(out[x], dict) and isinstance(out[x].get('weeks'), dict)]:
         out[key] = talk_week(out[key], k)
+    if 'news' in out:
+        out['news'] = news_week(out['news'], k)
+        if not out['news']['d']:
+            del out['news']  # a week with no newscasts carries none: its week as it was before the news
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
     elif 'holiday' in out and not holiday_in(out['holiday'], k, countdown=False):
@@ -141,6 +145,22 @@ def talk_week(lib, k):
     out = {x: v for x, v in lib.items() if x != 'weeks' and (drafted or x not in ('so', 'sf'))}
     out['sl'] = lib['weeks'].get(week_date(k), [])
     return out
+
+
+def news_week(lib, k):
+    """The news for schedule week k (catalog/news.json, src/engine/06-talk.js newsBlock): the days of the week, by the
+    Eastern date they air on (d: 'YYYY-MM-DD' to the date the news is as of, src, and its pieces, p: 'file|seconds' under
+    each piece's key, the file in audio/news/ and the seconds where its voice ends). A talk station's news is written a
+    week ahead, and each week's read by Matt before it airs (his call of 19 Dec 2026); a day not in the catalog airs
+    without news, its breaks filled as before."""
+    first = datetime.date.fromisoformat(week_date(k))
+    days = {(first + datetime.timedelta(days=i)).isoformat() for i in range(7)}
+    return {x: v for x, v in lib.items() if x != 'd'} | {'d': {dy: v for dy, v in sorted(lib.get('d', {}).items()) if dy in days}}
+
+
+def news_files(cat):
+    """The files a week's news names (news_week), in audio/news/."""
+    return {e.split('|')[0] for day in (cat.get('news') or {}).get('d', {}).values() for e in day.get('p', {}).values()}
 
 
 def holiday_in(h, k, countdown=True):

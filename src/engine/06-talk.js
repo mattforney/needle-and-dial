@@ -38,6 +38,23 @@
 const TALK_HARD = 60, TALK_FLOAT = 180, TALK_EDGE = 30, TALK_TOP = [0, 360, 'top'];
 // The longest stretch of fill before the interval signal takes the rest: a slot whose show ran short, an empty hour.
 const TALK_FILL_MAX = 360;
+// The news (Matt's calls of 10 Dec 2026, in the doc "840: WEMP and KOTW, imaging and a sample news day"; the engine's
+// part of "voices and news", his go-ahead of 19 Dec). Each day's newscasts are written as of midnight Eastern and air in
+// every break that day they fit, from midnight to the 11:30 PM news (P.news, by the day's Eastern date: each piece's file
+// and where its voice ends). A station whose table line names its newscast (news: WEMP's "wempnews") takes, after the
+// network's (NND News Radio, "nnd"):
+//   top     after the legal ID at :00: NND News Radio 2:00, its own news 2:00, commercials, its weather 1:00;
+//   bottom  in the break at the half hour: NND News Radio 1:00, its own news 1:00, commercials, its weather 1:00;
+// then the liner, where the show comes back. Each piece has a slot of its length (NEWS_TOP, NEWS_BOTTOM, NEWS_WX):
+// the copy is written to run just under it, and the page plays it from the slot's start, between its anchor's open
+// and close (src/page/06-sounds.js newsPick). WEMP News gives the time, Eastern, in takes recorded for :02, :04 and :06 and for :31, :32 and :34
+// (tools/voices/scripts.txt), and the blocks keep those times: the top's starts right after the ID at :00, and the
+// bottom's at :29:50, Coast to Coast AM's mark, or where a break that starts after it does, up to :31:00 (NEWS_HALF).
+// So a break gets the news only where it holds all of it then: at the top of the hour, a show that comes back at
+// least 5:20 after :00; at the half hour, a break from no later than :31:00 to the block's end. The commercials between
+// the local news and the weather run to the weather, which ends where the show comes back, or NEWS_ADS after the
+// news where the break runs longer, the fill after it. A day without news, and a break it doesn't fit, keep the fill.
+const NEWS_TOP = 120, NEWS_BOTTOM = 60, NEWS_WX = 60, NEWS_ADS = 60, NEWS_HALF = [1790, 1860], NEWS_NET = 'NND News Radio';
 // A show's clock, in order, the top of the hour's break first: its own, or TALK_TOP added to it.
 function talkClock(sh) {
   const c = (sh && Array.isArray(sh.c) ? sh.c : []).filter((b) => Array.isArray(b) && b.length >= 3 && b[1] > 0 && ['top', 'hard', 'float'].includes(b[2]));
@@ -62,11 +79,34 @@ function buildTalk(S, week, P) {
     if (left > 0) push(Object.assign({ k: 'interval' }, o), left);
     if (liner && U > t) brk('imaging', U - t, o);
   };
-  // The air with no show: fill, the legal ID at each top of the hour.
+  // The Eastern clock at x seconds into the week: its date, its hour on a twelve-hour clock and its seconds past the hour.
+  const W0 = weekStart(week), eastern = (x) => {
+    const T = W0 + x, d = new Date((T + easternOffset(T) * 60) * 1000);
+    return { dy: d.toISOString().slice(0, 10), hr: d.getUTCHours() % 12 || 12, sec: d.getUTCMinutes() * 60 + d.getUTCSeconds() };
+  };
+  // The news in a break from t, where the show comes back at R (the liner before it, if liner): the top of the hour's
+  // block (h 'top', t right after the legal ID) or the half hour's ('bottom', where the break holds it); else nothing.
+  const newsBlock = (h, R, o, liner) => {
+    const own = S.news, news = P.news;
+    if (!own || !news) return;
+    const top = h === 'top', len = top ? NEWS_TOP : NEWS_BOTTOM, c = eastern(t), B = top ? t : t + Math.max(0, NEWS_HALF[0] - c.sec);
+    if (!top && (c.sec > NEWS_HALF[1] || c.sec < NEWS_HALF[0] - HOUR / 4)) return; // not the half hour's break
+    const at = eastern(B), day = news[at.dy], keys = ['nnd-' + h, own + '-' + h, own + '-wx'], stop = R - (liner ? PB : 0), need = 2 * len + NEWS_WX;
+    if (!day || keys.some((k) => !day[k]) || stop - B < need) return;
+    // A piece: its key (nw), its file and where its voice ends (nf, ne: not f, which is an Archive file's), the date its
+    // news is as of (ns), and the top or the half hour, the day and the hour it airs in, for the takes that give the time.
+    const piece = (k, d) => push(Object.assign({ k: 'news', nw: k, nf: day[k].nf, ne: day[k].end, ns: day.src, h, dy: at.dy, hr: at.hr }, o), d);
+    if (B > t) fillTo(B, o, false);
+    piece(keys[0], len);
+    piece(keys[1], len);
+    fillTo(Math.min(stop, B + need + NEWS_ADS) - NEWS_WX, o, false);
+    piece(keys[2], NEWS_WX);
+  };
+  // The air with no show: fill, the legal ID and the news at each top of the hour.
   const rest = (E) => {
     while (t < E) {
       const h = Math.ceil(t / HOUR) * HOUR;
-      if (h === t) { brk('id', Math.min(PB, E - t)); continue; }
+      if (h === t) { brk('id', Math.min(PB, E - t)); newsBlock('top', Math.min(E, h + HOUR), {}, false); continue; }
       fillTo(Math.min(h, E), {}, false, TALK_FILL_MAX);
     }
   };
@@ -120,6 +160,7 @@ function buildTalk(S, week, P) {
       const next = marks[i + 1], top = marks.find((x, j) => j > i && (x.kind === 'top' || x.kind === 'end')), o = pi ? { pi: -1 } : {}; // o: a break inside the show is the show's
       const R = Math.min(m.kind === 'float' ? t + m.len : Math.max(t, m.M + m.len), top ? top.M : Infinity), back = !next || next.M > R; // back: the show comes back right after
       if (m.kind === 'top') { if (t < m.M) fillTo(m.M, o, false); brk('id', Math.min(PB, R - t), o); }
+      newsBlock(m.kind === 'top' ? 'top' : 'bottom', R, o, back);
       fillTo(R, o, back);
     });
     rest(E);
@@ -133,8 +174,9 @@ function buildTalk(S, week, P) {
     // The air from t to U: fill, the legal ID at each top of the hour from now to U, and the liner where the show
     // comes back (liner); a break inside the show is the show's (pi -1).
     const gapTo = (U, liner) => {
-      const o = pi ? { pi: -1 } : {};
-      for (let h = Math.ceil(t / HOUR) * HOUR; h <= U || h === t; h += HOUR) { if (t < h) fillTo(h, o, false); if (t === h) brk('id', PB, o); }
+      const o = pi ? { pi: -1 } : {}, next = Math.ceil(t / HOUR) * HOUR;
+      if (next > t) newsBlock('bottom', Math.min(U, next), o, liner && U <= next); // where the break is the half hour's
+      for (let h = next; h <= U || h === t; h += HOUR) { if (t < h) fillTo(h, o, false); if (t === h) { brk('id', PB, o); newsBlock('top', Math.min(U, h + HOUR), o, liner && U <= h + HOUR); } }
       if (t < U) fillTo(U, o, liner); else if (liner && t + PB <= E) brk('imaging', PB, o);
     };
     // Where recording x, playing from position a now, stops before air time X: its pause nearest before X, within

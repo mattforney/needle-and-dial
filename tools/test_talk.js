@@ -319,6 +319,85 @@ if (JSON.stringify(buildStation(S, week, withBreak(applyGap(applyLevels(parseCat
   const liners = segs.filter((g, i) => g.k === 'imaging' && segs[i + 1] && segs[i + 1].k === 'prog').length, returns = segs.filter((g, i) => g.k === 'prog' && g.pi > 0 && segs[i - 1].k !== 'prog').length;
   if (liners < returns) bad(`${returns} returns from a break, ${liners} with the liner before them`);
 }
+// The news (newsBlock): the same week with each day's newscasts but Wednesday's, on a station whose line names its own
+// newscast. The shows play exactly as they did without it: the news takes the place of fill alone. At each top of the
+// hour whose break runs at least 5:20 past :00, right after the legal ID: the network's 2:00, the station's 2:00, the
+// commercials, its weather 1:00, then the fill or the liner; at the half hour, in a break that holds it from :29:50 (or
+// its own start, up to :31:00): the network's 1:00, the station's 1:00, the commercials, the weather 1:00. Every piece
+// on the day it airs, Eastern, and the times its takes say within 90 seconds of when they're said; none on a day
+// without news, none at the half hour on a clock with no break there, none on a station whose line names no newscast.
+let newsSegs = 0;
+const NEWS_KEYS = ['nnd-top', 'nnd-bottom', 'wx1-top', 'wx1-bottom', 'wx1-wx'];
+// The Eastern wall clock at moment T, from the platform's own time zone data (not the engine's arithmetic).
+const ET = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+const wall = (T) => { const p = Object.fromEntries(ET.formatToParts(new Date(T * 1000)).map((x) => [x.type, x.value])); return { dy: `${p.year}-${p.month}-${p.day}`, h: +p.hour, m: +p.minute, s: +p.second }; };
+function newsWeek(wk, label) {
+  const base = weekStart(wk), Lw = weekLen(wk), d = {};
+  for (let i = -1; i <= 8; i++) {
+    const dy = wall(base + i * DAY + 12 * HOUR).dy;
+    if (i !== 2) d[dy] = { src: dy.replace(/^\d{4}/, '1999'), p: Object.fromEntries(NEWS_KEYS.filter((k) => i !== 3 || k !== 'wx1-wx').map((k) => [k, `${dy}/${k}.mp3|${k.endsWith('top') ? 114 : 56}`])) };
+  }
+  const full = (dy) => !!d[dy] && NEWS_KEYS.every((k) => d[dy].p[k]); // Thursday's without its weather: no news either
+  const CN = Object.assign({}, C, { news: { d } }), PN = withBreak(applyGap(applyLevels(parseCatalog(CN), LV), GAP), PB);
+  const SN = Object.assign({}, S, { news: 'wx1' }), plain = buildStation(S, wk, withBreak(applyGap(applyLevels(parseCatalog(C), LV), GAP), PB));
+  const got = buildStation(SN, wk, PN), fmtW = (s) => { const w = wall(base + s); return `${w.dy} ${String(w.h).padStart(2, '0')}:${String(w.m).padStart(2, '0')}:${String(w.s).padStart(2, '0')}`; };
+  if (buildStation(S, wk, PN).some((g) => g.k === 'news')) bad(`${label}: news on a station whose line names no newscast`);
+  // the week whole, the legal ID at every top of the hour
+  let t = 0;
+  for (const g of got) { if (g.s !== t) { bad(`${label}: a segment at ${fmtW(g.s)} where the last ended at ${fmtW(t)}`); break; } t = g.s + g.d; }
+  if (t !== Lw) bad(`${label}: the week ends at ${t} s, not ${Lw}`);
+  const ids = got.filter((g) => g.k === 'id');
+  if (ids.length !== Lw / HOUR || ids.some((g) => g.s % HOUR)) bad(`${label}: ${ids.length} legal IDs, not one at each of ${Lw / HOUR} tops of the hour`);
+  // the shows as they were
+  const progs = (list) => JSON.stringify(list.filter((g) => g.k === 'prog').map((g) => [g.s, g.d, g.f, g.skip, g.out]));
+  if (progs(got) !== progs(plain)) bad(`${label}: the news moves the shows`);
+  const isFill = (g) => g.k === 'ad' || g.k === 'interval';
+  got.forEach((g, i) => {
+    if (g.k !== 'news') return;
+    newsSegs++;
+    const w = wall(base + g.s), hr = w.h % 12 || 12;
+    if (g.dy !== w.dy || g.hr !== hr) bad(`${label}: ${g.nw} at ${fmtW(g.s)} says it's the news of ${g.dy} at ${g.hr} o'clock`);
+    if (!full(g.dy)) bad(`${label}: ${g.nw} at ${fmtW(g.s)} on a day without all its news`);
+    if (!['nnd-top', 'nnd-bottom'].includes(g.nw)) return;
+    // the block: network, station, commercials, weather
+    const top = g.nw === 'nnd-top', len = top ? 120 : 60, own = got[i + 1];
+    if (g.d !== len || !own || own.k !== 'news' || own.nw !== (top ? 'wx1-top' : 'wx1-bottom') || own.d !== len) return bad(`${label}: at ${fmtW(g.s)}, ${g.nw} (${g.d} s) then ${own ? own.nw || own.k : 'nothing'}`);
+    let j = i + 2; while (got[j] && isFill(got[j])) j++;
+    const wx = got[j];
+    if (!wx || wx.nw !== 'wx1-wx' || wx.d !== 60 || wx.h !== g.h) return bad(`${label}: the ${g.h} of the hour's news at ${fmtW(g.s)} ends without its weather (${wx ? wx.nw || wx.k : 'nothing'})`);
+    if (got[j - 1] && isFill(got[j - 1]) && wx.s - (own.s + own.d) > 60) bad(`${label}: ${wx.s - (own.s + own.d)} s of commercials before the weather at ${fmtW(wx.s)}`);
+    // where it starts: right after the legal ID at :00, or in the half hour's window
+    const start = wall(base + g.s), into = start.m * 60 + start.s;
+    if (top && !(got[i - 1].k === 'id' && into === PB)) bad(`${label}: the top of the hour's news at ${fmtW(g.s)}, not right after the legal ID`);
+    if (!top && (into < 1790 || into > 1860)) bad(`${label}: the half hour's news at ${fmtW(g.s)}`);
+    // what comes before it at the half hour: nothing of the show since the break began
+    if (!top && !(isFill(got[i - 1]) || got[i - 1].k === 'prog')) bad(`${label}: the half hour's news at ${fmtW(g.s)} after a ${got[i - 1].k}`);
+    // the times the station's takes say: the open as it starts, the close as it ends, the weather's close as it ends
+    const said = (mm, T) => { const w2 = wall(base + T), at = (w2.m * 60 + w2.s) - mm * 60; return Math.abs(at) <= 90; };
+    if (!said(top ? 2 : 31, own.s) || !said(top ? 4 : 32, own.s + own.d) || !said(top ? 6 : 34, wx.s + wx.d)) bad(`${label}: the ${g.h} of the hour's takes at ${fmtW(own.s)} to ${fmtW(wx.s + wx.d)} say :${top ? '02, :04 and :06' : '31, :32 and :34'}`);
+    // after the weather: the liner and the show, or the fill
+    const after = got[j + 1];
+    if (after && !(after.k === 'imaging' || isFill(after) || after.k === 'id')) bad(`${label}: a ${after.k} right after the weather at ${fmtW(wx.s)}`);
+  });
+  // a top of the hour on a day with news, its break long enough, has its news; one too short, or on a day without, has none
+  for (const g of ids) {
+    const i = got.indexOf(g), w = wall(base + g.s), next = got.findIndex((x, k) => k > i && (x.k === 'prog' || x.k === 'id'));
+    const back = next < 0 ? Lw : got[next].s, liner = next > 0 && got[next].k === 'prog' && got[next - 1].k === 'imaging' ? PB : 0;
+    const room = back - liner - (g.s + g.d), has = got[i + 1] && got[i + 1].nw === 'nnd-top';
+    if (full(w.dy) && room >= 300 && !has) bad(`${label}: no news at ${fmtW(g.s)}, its break ${room} s past the ID`);
+    if ((!full(w.dy) || room < 300) && has) bad(`${label}: news at ${fmtW(g.s)}, ${full(w.dy) ? `its break ${room} s past the ID` : 'a day without all its news'}`);
+  }
+  // the half hour: the clock with no break there has no news there; a clock with one has it on each day with news
+  const slotsOf = (sh) => P.talk_clear.filter((x) => x.sh === sh && x.e <= Lw);
+  for (const sl of slotsOf('half')) if (got.some((g) => g.nw === 'nnd-bottom' && g.s >= sl.a && g.s < sl.e)) bad(`${label}: news at the half hour in ${sl.sh}, whose clock has no break there`);
+  const fri = P.talk_clear.find((x) => x.dt === '1998-12-18'); // no pauses: it stops at the marks themselves, :29:50 its break
+  if (fri.e <= Lw && full(wall(base + fri.a).dy) && got.filter((g) => g.nw === 'nnd-bottom' && g.s >= fri.a && g.s < fri.e).length < 3) bad(`${label}: Friday's night, on its marks, hasn't the half hour's news in its hours`);
+  return got;
+}
+const newsDec = newsWeek(week, 'the news');
+if (!newsDec.some((g) => g.nw === 'nnd-top') || !newsDec.some((g) => g.nw === 'nnd-bottom')) bad('the news: no top or no half hour of the hour news in the week');
+// the week the clocks change (Sunday 14 March 2027, 2 AM Eastern): 167 hours, the hours after it an hour on
+newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
 const n = segs.filter((g) => g.k === 'prog').length;
-console.log(fail ? `${fail} failures` : `talk: ${P.talk_clear.length} nights on their clocks or own points, ${n} pieces, ${segs.filter((g) => g.k === 'id').length} legal IDs: all held`);
+console.log(fail ? `${fail} failures` : `talk: ${P.talk_clear.length} nights on their clocks or own points, ${n} pieces, ${segs.filter((g) => g.k === 'id').length} legal IDs, ${newsSegs} newscasts: all held`);
 process.exit(fail ? 1 : 0);
