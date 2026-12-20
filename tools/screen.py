@@ -8,7 +8,7 @@
   commercials  catalog/ads.json          ~/screen/commercials.txt  ND_COMMERCIALS_SCREEN built in the browser, 25 Nov
 
 with their Christmas and New Year's records (catalog/holiday.json) for the Jukebox and the Gramophone. The other
-stations' catalogs were never screened by a word list. The lists stay outside the repository; Matt keeps them.
+stations' catalogs were never screened by a word list, and 840's (WEMP and KOTW) have none either (Matt, 20 Dec 2026). The lists stay outside the repository; Matt keeps them.
 
 The Jukebox and the Gramophone share one list since 2 Dec, word for word; this warns when the two files differ (above
 a "# Gramophone only" line, should the Gramophone ever need a section of its own again). That list reads titles, not
