@@ -165,7 +165,7 @@ def jingles(a):
             ts.append({'id': c['id'], 'n': int(c['id'].split('-')[1]), 'text': c['text'], 'file': c['file'], 'len': c['seconds'], 'voice': c['voice'], 'kept': c['approved']})
         st.append({'key': s['key'], 'call': s['call'], 'name': s['name'], 'dial': an['f'], 'voice': an['voice'], 'music': music(s['key']),
                    'voice_only': [v['legal'] for v in s.get('voice_only', [])],
-                   'bed': {'title': b['title'], 'by': b['creator'], 'year': b.get('year'), 'rights': b['rights'], 'url': 'https://archive.org/details/' + b['identifier']},
+                   'bed': {'title': b['title'], 'by': b['creator'], 'year': b.get('year'), 'rights': b['rights'], 'url': b.get('page') or 'https://archive.org/details/' + b['identifier']},
                    'takes': ts})
     page = fill('jingles.html', w)
     assert page.count('__DATA__') == 1
