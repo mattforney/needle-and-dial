@@ -11,16 +11,20 @@ artifact or opened from a local server. Nothing it writes belongs in the reposit
   python3 tools/review/build.py beds RUN_DIR OUT_DIR --preset jukebox             jingle beds (beds.yml)
   python3 tools/review/build.py jingles OUT_DIR --preset jukebox                  jingle takes, from audio/jingles
   python3 tools/review/build.py sounders RUN_DIR OUT_DIR --preset 840             newscasts' opens over their sounders (beds.yml)
+  python3 tools/review/build.py news STORE_DIR OUT_DIR --preset week --days 2027-01-11..2027-01-17
+                                                                                  a week's news, its copy and as it airs (news.yml)
 
 --station and --preset name the wording in tools/review/presets.json; a new station's page takes its wording from a
 file of the same shape instead (--copy FILE.json).
 """
 import argparse
+import datetime
 import json
 import os
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -204,6 +208,79 @@ def sounders(a):
     print('wrote', out / 'index.html', sum(len(s['takes']) for s in st), 'takes')
 
 
+HOUR = 7  # the hour whose takes a review plays the news between: WEMP News gives the time (7:02, 7:31)
+PIECE_NAMES = {'top': 'Top of the hour', 'bottom': 'The half hour', 'wx': 'The weather'}
+
+
+def pcm(f):
+    """A recording as float samples at the takes' rate, mono."""
+    import numpy as np
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-f', 'f32le', '-ac', '1', '-ar', '24000', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
+def news(a):
+    """A week's news as Matt reads and hears it before it airs (docs/news.md): each day's pieces, the copy and its sources,
+    and each piece between its open and close as the page joins them (src/page/06-sounds.js newsPick), at HOUR's takes,
+    from the news-audio branch (tools/news/store.py get STORE_DIR)."""
+    import numpy as np
+    sys.path.insert(0, str(ROOT / 'tools' / 'news'))
+    sys.path.insert(0, str(ROOT / 'tools' / 'voices'))
+    import newscopy  # noqa: PLC0415
+    from package import NEWS as SERVICES  # noqa: PLC0415
+    days = newscopy.days_of(a.days)
+    d0, d1 = (datetime.date.fromisoformat(x) for x in (days[0], days[-1]))
+    span = f'{d0.day} {d0:%B}' if d0 == d1 else f'{d0.day} to {d1.day} {d1:%B}' if d0.month == d1.month else f'{d0.day} {d0:%B} to {d1.day} {d1:%B}'
+    w = {k: v.replace('{days}', span).replace('{first}', days[0]) if isinstance(v, str) else v for k, v in wording('news', a.preset, a.copy).items()}
+    src, out = pathlib.Path(a.src), fresh(a.out)
+    rec = json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['days']
+    ann = {s['key']: s for s in json.loads((ROOT / 'audio/announcements/manifest.json').read_text(encoding='utf-8'))['stations']}
+    snd = {}
+    sp = ROOT / 'audio/sounders/manifest.json'
+    for st in json.loads(sp.read_text(encoding='utf-8'))['stations'] if sp.exists() else []:
+        snd.update({(st['key'], c['id']): c for c in st['clips'] if c.get('approved')})
+    slots, join = newscopy.engine_numbers()
+    take = lambda who, i: next(c for c in ann[who]['clips'] if c['id'] == i)  # noqa: E731
+    ids = {'top': ('open-702', 'close-704'), 'bottom': ('open-731', 'close-732'), 'wx': ('wxopen', 'wxclose-706')}
+    order = ['nnd-top', 'wempnews-top', 'wempnews-wx', 'nnd-bottom', 'wempnews-bottom']
+    out_days = []
+    for day in days:
+        r = rec.get(day)
+        if not r:
+            sys.exit(f'{day}: not on the news-audio branch: record it first (news.yml)')
+        copy, bad = newscopy.read(day)
+        pieces = []
+        for key in order:
+            p, (who, part) = r['pieces'][key], newscopy.PIECES[key]
+            o, c = ids[part] if who == 'wempnews' else ('open', 'close')
+            pre, post = take(who, o), take(who, c)
+            pre_file = ROOT / 'audio/sounders' / snd[(who, o)]['file'] if (who, o) in snd else ROOT / 'audio/announcements' / pre['file']
+            pre_end = snd[(who, o)]['seconds'] if (who, o) in snd else pre['voice'][1]
+            at_body = pre_end + join
+            at_post = at_body + p['voice'][1] + join - post['voice'][0]
+            parts = [(0, pcm(pre_file)), (at_body, pcm(src / p['file'])), (at_post, pcm(ROOT / 'audio/announcements' / post['file']))]
+            n = max(int(t * 24000) + len(x) for t, x in parts)
+            mix = np.zeros(n, dtype=np.float32)
+            for t, x in parts:
+                mix[int(t * 24000):int(t * 24000) + len(x)] += x
+            rel = f'{day}/{key}.mp3'
+            (out / day).mkdir(exist_ok=True)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '96k', str(out / rel)],
+                           input=np.clip(mix, -1, 1).tobytes(), check=True)
+            stale = p['copy'] != copy['p'][key]['hash']
+            pieces.append({'key': key, 'name': SERVICES[who]['name'], 'when': PIECE_NAMES[part], 'anchor': SERVICES[who]['anchor'], 'voice': p.get('voice_name', ''),
+                           'open': pre['text'], 'close': post['text'], 'sounder': (who, o) in snd, 'text': p['text'].split('\n'), 'sources': p['sources'],
+                           'file': rel, 'opens': round(pre_end, 2), 'stories': round(p['voice'][1] - p['voice'][0], 1), 'took': p['took'], 'slot': slots[part],
+                           'speed': p.get('speed', 1.0), 'over': p.get('over', 0), 'stale': stale, 'len': round(at_post + post['voice'][1], 1)})
+        d, s = datetime.date.fromisoformat(day), datetime.date.fromisoformat(r['src'])
+        out_days.append({'day': day, 'airs': f"{d.strftime('%A')} {d.day} {d.strftime('%B %Y')}", 'src': f"{s.strftime('%A')} {s.day} {s.strftime('%B %Y')}",
+                         'problems': bad, 'pieces': pieces})
+    page = fill('news.html', w)
+    assert page.count('__DATA__') == 1
+    (out / 'index.html').write_text(page.replace('__DATA__', inline({'hour': HOUR, 'days': out_days})), encoding='utf-8')
+    print('wrote', out / 'index.html', sum(len(d['pieces']) for d in out_days), 'pieces for', len(out_days), 'days')
+
+
 ZONES = {'et': 'Eastern', 'ct': 'Central', 'mt': 'Mountain', 'pt': 'Pacific'}
 NEWS = {'open': "The newscast's open", 'close': "The newscast's close", 'wxopen': "The weather's open", 'wxclose': "The weather's close"}
 
@@ -262,7 +339,8 @@ def promos(a):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__.split('\n\n', 1)[1])
     sub = ap.add_subparsers(dest='kind', required=True)
-    for kind, fn, src in [('audition', audition, 'RENDER_DIR'), ('takes', takes, 'RECORDING_DIR'), ('beds', beds, 'RUN_DIR'), ('jingles', jingles, None), ('promos', promos, 'RECORDING_DIR'), ('sounders', sounders, 'RUN_DIR')]:
+    for kind, fn, src in [('audition', audition, 'RENDER_DIR'), ('takes', takes, 'RECORDING_DIR'), ('beds', beds, 'RUN_DIR'), ('jingles', jingles, None), ('promos', promos, 'RECORDING_DIR'), ('sounders', sounders, 'RUN_DIR'),
+                          ('news', news, 'STORE_DIR')]:
         p = sub.add_parser(kind)
         if src:
             p.add_argument('src', metavar=src)
@@ -270,6 +348,8 @@ if __name__ == '__main__':
         p.add_argument('--station' if kind in ('audition', 'takes') else '--preset', dest='station' if kind in ('audition', 'takes') else 'preset',
                        help="the wording in presets.json: a station's key, or a batch's name")
         p.add_argument('--copy', help="a new page's wording, a JSON file shaped like its entry in presets.json")
+        if kind == 'news':
+            p.add_argument('--days', required=True, help='2027-01-11..2027-01-17, or days separated by commas')
         p.set_defaults(fn=fn)
     a = ap.parse_args()
     a.fn(a)

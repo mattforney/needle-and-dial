@@ -32,8 +32,9 @@ as in `tools/voices/scripts.txt`, whose own lines apply too.
 
 Each piece runs to the most its slot leaves it, its longest open and close taken off: about 1:52 for NND News Radio at
 the top of the hour, 0:52 at the half hour, 1:48 and 0:47 for WEMP News, 0:49 for the weather. Written to run just under
-that, at about 150 words a minute: some 270 words, 130, 260, 115 and 120. A piece can run shorter: it takes the time it
-needs, and the commercials before the weather take up the rest.
+that, at the anchors' own pace (Claire Whitmore reads about 158 words a minute, Joanna Sterling about 178): some 290
+words, 135, 310, 135 and 140. A piece can run shorter: it takes the time it needs, and the commercials before the
+weather take up the rest.
 
     python3 tools/news/newscopy.py 2027-01-11..2027-01-17
 
@@ -57,7 +58,13 @@ and the time the piece takes in its break. Each run replaces the branch with wha
 ## Matt's read, then the air
 
 Matt reads each week's batch, the copy and its sources, and hears it, before it airs (the first week whole, then spot
-checks). Once he's OK'd it:
+checks), on a review page: each day's pieces in the order they air, each mixed between its 7 o'clock open and close as
+the radio joins them:
+
+    python3 tools/news/store.py get /tmp/store
+    python3 tools/review/build.py news /tmp/store /tmp/news-review --preset week --days 2027-01-11..2027-01-17
+
+Once he's OK'd it:
 
     python3 tools/news/approve.py --days 2027-01-11..2027-01-17 --date <the day he OK'd it>
 

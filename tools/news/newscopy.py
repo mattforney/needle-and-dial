@@ -29,7 +29,9 @@ import datetime, hashlib, json, math, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COPY = os.path.join(ROOT, 'news')
 YEARS = 28  # the Gregorian calendar repeats every 28 years from 1901 to 2099: 11 January 2027 is a Monday, as in 1999
-WPM = 150  # the copy's reading rate, for an estimate before it's recorded (the 10 Dec doc's scripts were timed at it)
+# Each anchor's pace, words a minute, for an estimate before the copy is recorded: as the voices read the 10 Dec doc's
+# sample day (20 Dec 2026), NND News Radio's 156 to 160, WEMP News' 169 to 181 for the stories and 195 for the weather.
+WPM = {'nnd': 158, 'wempnews': 178}
 MARGIN = 0.3  # seconds a piece keeps clear of the end of its slot
 SHORT = 15  # seconds under the most a piece can take where the check says it's short (the rhythm of the clock, not a rule)
 # The pieces a day has, by key: whose newscast (its anchor reads it), and which part of the break. The engine's keys
@@ -220,9 +222,10 @@ def main():
             p = c['p'].get(k)
             if not p or not p['text']:
                 continue
-            most, est = budget(k, have, numbers), words(p['text']) / WPM * 60
+            wpm = WPM[PIECES[k][0]]
+            most, est = budget(k, have, numbers), words(p['text']) / wpm * 60
             say = 'long: cut' if est > most + 4 else 'short: add' if est < most - SHORT else 'about right'
-            print(f"  {k}: {words(p['text'])} words, about {est:.0f} s read at {WPM} a minute, of at most {most:.0f} s ({say})")
+            print(f"  {k}: {words(p['text'])} words, about {est:.0f} s at {wpm} a minute, of at most {most:.0f} s ({say}: about {most * wpm / 60:.0f} words fill it)")
         for x in problems:
             print('  problem:', x)
         bad += bool(problems)
