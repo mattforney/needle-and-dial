@@ -44,8 +44,9 @@ is his call now: none left to mark.
 
 prints the test and what it finds on every recording with a break; --cuts writes the breaks into research/wemp/cuts.json
 (his calls, and the breaks found that his calls don't settle), the stretches the weekday draft takes out of each
-recording; --checks OUT writes the listening page's clips (research/wemp/listen.py's checks): on the beta's days, the
-start and end of each break found that his calls don't settle, and the unsure stretches.
+recording; --checks OUT writes the listening page's clips (research/wemp/listen.py's checks): on the beta's days, or
+those --days D,D names (the weekly measuring run's: the week's), the start and end of each break found that his calls
+don't settle, and the unsure stretches.
 """
 import argparse, collections, gzip, json, os, statistics as st, sys
 
@@ -297,13 +298,14 @@ def write_cuts(files, calls, whole, found):
         f.write('}\n')
 
 
-def checks(files, K, air, found, calls, whole):
-    """The listening page's clips: on the beta's days, the start and end of each break found that his calls don't settle
-    (and where its start is a guess before a jingle, the last pause in the talk before it), and the unsure stretches."""
+def checks(files, K, air, found, calls, whole, days=BETA):
+    """The listening page's clips: on the days (the beta's), the start and end of each break found that his calls don't
+    settle (and where its start is a guess before a jingle, the last pause in the talk before it), and the unsure
+    stretches."""
     out, occ = [], recordings_of(files)
     for x in sorted(files, key=lambda x: (x['dt'], x['f'])):
         k = (x['i'], x['f'])
-        if x['dt'] not in BETA or k in whole:
+        if x['dt'] not in days or k in whole:
             continue
         items, bs = [], open_breaks(x, calls, whole, found)
         for a, b, how, why, alt in bs:
@@ -332,6 +334,7 @@ def main():
     ap.add_argument('--data', default=os.path.join(ROOT, 'research', 'library'), help='where clocks_leykis.json.gz is')
     ap.add_argument('--cuts', action='store_true', help='write the breaks into research/wemp/cuts.json')
     ap.add_argument('--checks', help="write the listening page's clips here")
+    ap.add_argument('--days', help="the clips' days, D,D (YYYY-MM-DD), in place of the beta's")
     a = ap.parse_args()
     files = load(a.data)
     calls = WP.heard_calls(HEARD)
@@ -358,7 +361,8 @@ def main():
         write_cuts(files, calls, whole, found)
     if a.checks:
         with open(a.checks, 'w', encoding='utf-8') as f:
-            json.dump(checks(files, K, air, found, calls, whole), f, ensure_ascii=False, indent=1)
+            json.dump(checks(files, K, air, found, calls, whole, set(filter(None, a.days.split(','))) if a.days is not None else BETA), f,
+                      ensure_ascii=False, indent=1)
             f.write('\n')
 
 
