@@ -40,14 +40,16 @@ const TALK_HARD = 60, TALK_FLOAT = 180, TALK_EDGE = 30, TALK_TOP = [0, 360, 'top
 const TALK_FILL_MAX = 360;
 // The news (Matt's calls of 10 Dec 2026, in the doc "840: WEMP and KOTW, imaging and a sample news day"; the engine's
 // part of "voices and news", his go-ahead of 19 Dec). Each day's newscasts are written as of midnight Eastern and air in
-// every break that day they fit, from midnight to the 11:30 PM news (P.news, by the day's Eastern date: each piece's file
-// and where its voice ends). A station whose table line names its newscast (news: WEMP's "wempnews") takes, after the
-// network's (NND News Radio, "nnd"):
+// every break that day they fit, from midnight to the 11:30 PM news (P.news, by the day's Eastern date: each piece's file,
+// where its voice ends and the time it takes). A station whose table line names its newscast (news: WEMP's "wempnews")
+// takes, after the network's (NND News Radio, "nnd"):
 //   top     after the legal ID at :00: NND News Radio 2:00, its own news 2:00, commercials, its weather 1:00;
 //   bottom  in the break at the half hour: NND News Radio 1:00, its own news 1:00, commercials, its weather 1:00;
-// then the liner, where the show comes back. Each piece has a slot of its length (NEWS_TOP, NEWS_BOTTOM, NEWS_WX):
-// the copy is written to run just under it, and the page plays it from the slot's start, between its anchor's open
-// and close (src/page/06-sounds.js newsPick). WEMP News gives the time, Eastern, in takes recorded for :02, :04 and :06 and for :31, :32 and :34
+// then the liner, where the show comes back. Those are the most each piece takes (NEWS_TOP, NEWS_BOTTOM, NEWS_WX): the
+// copy is written to run just under it, and a piece takes the time its recording needs, its open and close with it
+// (catalog/news.json, from tools/news/record.py), the commercials taking up the rest, so the weather still ends on its
+// mark (the 10 Dec doc). The page plays each piece between its anchor's open and close (src/page/06-sounds.js
+// newsPick). WEMP News gives the time, Eastern, in takes recorded for :02, :04 and :06 and for :31, :32 and :34
 // (tools/voices/scripts.txt), and the blocks keep those times: the top's starts right after the ID at :00, and the
 // bottom's at :29:50, Coast to Coast AM's mark, or where a break that starts after it does, up to :31:00 (NEWS_HALF).
 // So a break gets the news only where it holds all of it then: at the top of the hour, a show that comes back at
@@ -94,12 +96,14 @@ function buildTalk(S, week, P) {
     const at = eastern(B), day = news[at.dy], keys = ['nnd-' + h, own + '-' + h, own + '-wx'], stop = R - (liner ? PB : 0), need = 2 * len + NEWS_WX;
     if (!day || keys.some((k) => !day[k]) || stop - B < need) return;
     // A piece: its key (nw), its file and where its voice ends (nf, ne: not f, which is an Archive file's), the date its
-    // news is as of (ns), and the top or the half hour, the day and the hour it airs in, for the takes that give the time.
-    const piece = (k, d) => push(Object.assign({ k: 'news', nw: k, nf: day[k].nf, ne: day[k].end, ns: day.src, h, dy: at.dy, hr: at.hr }, o), d);
+    // news is as of (ns), and the top or the half hour, the day and the hour it airs in, for the takes that give the time;
+    // as long as its recording takes, up to its slot (a day recorded before the lengths were kept takes the slot).
+    const took = (k, most) => Math.min(most, Math.ceil(day[k].len) || most); // whole seconds, as every segment is
+    const piece = (k, most) => push(Object.assign({ k: 'news', nw: k, nf: day[k].nf, ne: day[k].end, ns: day.src, h, dy: at.dy, hr: at.hr }, o), took(k, most));
     if (B > t) fillTo(B, o, false);
     piece(keys[0], len);
     piece(keys[1], len);
-    fillTo(Math.min(stop, B + need + NEWS_ADS) - NEWS_WX, o, false);
+    fillTo(Math.min(stop, B + need + NEWS_ADS) - took(keys[2], NEWS_WX), o, false); // the weather ends on its mark
     piece(keys[2], NEWS_WX);
   };
   // The air with no show: fill, the legal ID and the news at each top of the hour.

@@ -149,8 +149,9 @@ def talk_week(lib, k):
 
 def news_week(lib, k):
     """The news for schedule week k (catalog/news.json, src/engine/06-talk.js newsBlock): the days of the week, by the
-    Eastern date they air on (d: 'YYYY-MM-DD' to the date the news is as of, src, and its pieces, p: 'file|seconds' under
-    each piece's key, the file in audio/news/ and the seconds where its voice ends). A talk station's news is written a
+    Eastern date they air on (d: 'YYYY-MM-DD' to the date the news is as of, src, and its pieces, p: 'file|seconds|length'
+    under each piece's key: the file in audio/news/, the seconds where its voice ends, and the time the piece takes in its
+    break, its open and close with it: tools/news/approve.py). A talk station's news is written a
     week ahead, and each week's read by Matt before it airs (his call of 19 Dec 2026); a day not in the catalog airs
     without news, its breaks filled as before."""
     first = datetime.date.fromisoformat(week_date(k))

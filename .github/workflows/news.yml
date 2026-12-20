@@ -1,0 +1,65 @@
+# Records the news (tools/news/record.py): each day asked for, from its copy in news/, read by the anchors in their
+# Kokoro voices, and adds the recordings to the news-audio branch (tools/news/store.py), which holds only the days still
+# to air and the last few. catalog/news.json names the ones that air, once Matt has read them (tools/news/approve.py,
+# docs/news.md). The recording holds a token that can only read, with its packages pinned by hash
+# (requirements/voices.txt) and the model at the commit tools/voices/model.py pins; the last job (save-results.yml)
+# replaces the branch with the store as this run leaves it.
+name: Record the news
+
+on:
+  # Started by hand (Actions, then Run workflow), on main once the copy is there, or on a branch with copy to try.
+  workflow_dispatch:
+    inputs:
+      days:
+        description: The days to record, by the date they air (2027-01-11..2027-01-17, or days separated by commas)
+        required: true
+
+permissions:
+  contents: read
+
+# One recording at a time: each starts from the branch as the last one left it.
+concurrency:
+  group: news-audio
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check the copy
+        env:
+          DAYS: ${{ inputs.days }}
+        run: python tools/news/newscopy.py "$DAYS"
+      - name: Install Kokoro, on the CPU
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+          pip install -q --require-hashes -r requirements/voices.txt
+      - name: The news-audio branch as it is
+        run: python tools/news/store.py get store
+      - name: Record
+        env:
+          DAYS: ${{ inputs.days }}
+        run: python tools/news/record.py out --days "$DAYS"
+      - name: Into the store
+        run: python tools/news/store.py add out store
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: news-audio
+          path: store/
+
+  save:
+    needs: record
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: news-audio
+      branch: news-audio
+      message: The news, run ${{ github.run_id }} from ${{ github.sha }}

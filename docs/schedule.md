@@ -314,10 +314,13 @@ catalogs hold no weeks yet.
   KOTW, imaging and a sample news day"). A station whose line in `src/stations.json` names its newscast (`news`: WEMP's
   `wempnews`) takes the day's news in its breaks. At the top of the hour, after the legal ID: NND News Radio 2:00, WEMP
   News 2:00, commercials, the weather 1:00, then the liner. At the half hour, in the break that holds it from :29:50
-  (or from where a break starting later does, up to :31:00): the same with 1:00 of each. Each day's newscasts are
-  written as of midnight Eastern and air that day, from `catalog/news.json` (a week's days go into its snapshot:
-  `tools/ndlib.py news_week`); the page plays each between its anchor's open and close, WEMP News' giving the time
-  (:02, :04 and :06; :31, :32 and :34), and the build carries the files from `audio/news/`. So a break gets the news
+  (or from where a break starting later does, up to :31:00): the same with 1:00 of each. Those are the most each piece
+  takes: its copy is written to run just under it, and it takes the time its recording needs, the commercials taking
+  up the rest, so the weather still ends on its mark. Each day's newscasts are written as of midnight Eastern and air
+  that day, from `catalog/news.json` (a week's days go into its snapshot: `tools/ndlib.py news_week`); the page plays
+  each between its anchor's open and close, WEMP News' giving the time (:02, :04 and :06; :31, :32 and :34), and the
+  build carries the files from the `news-audio` branch (how a day is written, recorded and put on the air:
+  `docs/news.md`). So a break gets the news
   only where it holds the whole block at those times; a break that can't, and a day without news, keeps its fill, and
   the shows never move for it. In the draft of the week of 21 Dec 2026, most hours get both. The exceptions: the half
   hour's news fits no break in Heather Wade's, Midnight in the Desert's or RM World Travel's hours, and only 6 of
