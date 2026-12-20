@@ -145,20 +145,42 @@ function maintain(S, c) {
   if (el.paused && !A.held && !A.blocked && !el.ended) restartCarrier();
   if (left < 25 && !PLAY.warm) { PLAY.warm = true; warmNext(c); }
 }
+// The skywave (Matt's call of 10 Dec 2026): WEMP reaches the dial at night off the ionosphere from New York, so its
+// signal swells and sinks over seconds, and a little static comes up as it sinks: slow sums of sines, from full
+// strength to about 7 dB down, the same moment for every listener. The recordings themselves are clean. Web Audio only.
+const skyFade = (t) => { const x = 0.5 * Math.sin(t * 0.37 + 1.3) + 0.3 * Math.sin(t * 0.153 + 0.4) + 0.2 * Math.sin(t * 0.061 + 2.1); return 0.45 + 0.55 * (0.5 + 0.5 * x); };
 function levels(S, s) {
   const am = R.band === 'AM', sw = R.band === 'SW', locked = !!(TUNED && S === TUNED), on = locked ? Math.pow(s, 1.5) : 0;
-  if (A.g) { ramp(A.sig.gain, on, 0.05); ramp(A.g.gain, A.fade * A.lvl, A.fade ? 0.05 : 1.2); }
+  const skyOn = !!(locked && S.sky && A.g), sky = skyOn ? skyFade(nowS()) : 1, sunk = skyOn ? 1 - sky : 0; // sunk: how far it has faded, 0 to 0.55
+  if (A.g) { ramp(A.sig.gain, on * sky, skyOn ? 0.25 : 0.05); ramp(A.g.gain, A.fade * A.lvl, A.fade ? 0.05 : 1.2); }
   else {
     const v = MUTE ? 0 : Math.min(1, on * A.fade * A.lvl * R.vol * R.vol * sleepGain()), mu = MUTE || !locked; if (Math.abs(A.el.volume - v) > 0.005) A.el.volume = v; if (A.el.muted !== mu) A.el.muted = mu;
     const vv = MUTE ? 0 : Math.min(1, on * R.vol * R.vol * sleepGain()); if (A.voice) { if (Math.abs(A.voice.volume - vv) > 0.005) A.voice.volume = vv; if (A.voice.muted !== mu) A.voice.muted = mu; } // the soft ID's player
   }
-  const n = (am ? (R.tone === 'am' ? 0.035 : 0) : 0) + (am ? 0.4 : sw ? 0.3 : 0.28) * Math.pow(1 - s, 1.7);
+  const n = (am ? (R.tone === 'am' ? 0.035 : 0) : 0) + (am ? 0.4 : sw ? 0.3 : 0.28) * Math.pow(1 - s, 1.7) + (skyOn ? (0.015 + 0.06 * sunk) * on : 0);
   ramp(A.ng.gain, n, 0.05);
   // Off a station's frequency, its whistle: higher the further off, loudest halfway in. Shortwave's crashes die away as it comes in.
   if ((am || sw) && S && s > 0.03 && s < 0.97) { ramp(A.wo.frequency, am ? 140 + Math.abs(R.f.AM - S.f) * 150 : 180 + Math.abs(R.f.SW - S.f) * 110, 0.05); ramp(A.wg.gain, (sw ? 0.08 : 0.1) * s * (1 - s), 0.05); } else ramp(A.wg.gain, 0, 0.05);
-  A.swAmt = sw ? 0.55 * Math.pow(1 - s, 1.5) : 0; swCrashes();
+  A.swAmt = sw ? 0.55 * Math.pow(1 - s, 1.5) : skyOn ? (0.03 + 0.1 * sunk) * on : 0; swCrashes();
   ramp(A.master.gain, MUTE ? 0 : R.vol * R.vol * sleepGain(), 0.08);
 }
-function bandStations(b) { return STATIONS.filter(S => S.band === b); }
+// The stations on a band's dial now: on 840, KOTW from its sign-on to its sign-off and WEMP the rest of the time
+// (holds, src/engine/06-sun.js), so the dial, seek, the presets and tuning hand 840 over at sunrise and sunset.
+function bandStations(b) { const t = nowS(); return STATIONS.filter((S) => S.band === b && holds(S, t)); }
+// When 840 changes hands, the dial's call letters, the presets and the rows on the dial follow (focus stays on 840's
+// row if it was there); the tuning follows on its own (tick), and the Radio Log lists each station's own hours.
+let HOLDERS = '';
+function holdersCheck() {
+  const t = nowS(), k = STATIONS.filter((S) => S.sun && holds(S, t)).map((S) => S.key).join();
+  if (k === HOLDERS) return;
+  const was = HOLDERS; HOLDERS = k;
+  if (!was) return;
+  dlog(`840 changes hands: now ${k}`);
+  const box = $('#rows'), el = document.activeElement, had = el && box.contains(el) ? STATIONS.find((S) => S.key === el.dataset.key) : null;
+  box.innerHTML = '';
+  drawDial(); renderPresets(); renderLog(); render();
+  if (had) { const S = had.sun ? STATIONS.find((x) => x.sun && x.f === had.f && x.band === had.band && holds(x, t)) : had, row = S && box.querySelector(`.row[data-key="${S.key}"]`); if (row) row.focus(); }
+}
+setInterval(holdersCheck, 2000);
 function signalOf(S, f) { const W = S.band === 'AM' ? 14 : S.band === 'SW' ? 25 : 0.32; const x = Math.abs(f - S.f) / W; return x >= 1 ? 0 : 1 - x * x; }
 function strongest() { const f = R.f[R.band]; let best = null, s = 0; for (const S of bandStations(R.band)) { const v = signalOf(S, f); if (v > s) { s = v; best = S; } } return { S: best, s }; }

@@ -35,6 +35,12 @@ catalogs are planned. Each part writes two files beside this script:
                years open, so modern programs such as Art Bell's are counted with the old): each kind's 400 most
                downloaded items read whole and grouped into series, each series with its items, files, hours, the
                years its titles and file names give, licences and stream-only share
+  artbell, nighthosts, spots, smalltown, dayshows
+               the fourth pass (Matt's calls of 9 Dec, evening: a New York clear channel in news and talk at night, a
+               full-service daytimer in Ottumwa, Iowa, by day, both leaning on the 1990s and 2000s): every Art Bell night
+               on the Archive by date; the night station's talk hosts and shows of the 1970s to the 2020s; commercials,
+               PSAs and short features of every era for the breaks; small stations' own recordings, station by station,
+               and local programs; the daytimer's syndicated programs
   newstalk     for the night-time skywave stations to come (Matt's calls of 9 Dec 2026: distant clear-channel stations
                in news and talk, as WABC, WGN and WRKO ran): newscasts, commentators, forums, talk hosts, the Voice of
                America and Armed Forces Radio
@@ -1405,10 +1411,13 @@ def series_of(doc, it):
     return c[:60].strip() if c and not GENERIC_CREATORS.match(c) else series_stem(it.get('title') or doc.get('title'))
 
 
-def inventory(part, heading, intro, cands, read=INVENTORY_READ):
+def inventory(part, heading, intro, cands, read=INVENTORY_READ, spot=None, extra=None):
+    """Each kind's read most downloaded items, read whole and grouped into series. spot: also count the files that
+    short (seconds), for spots and PSAs. extra: (data, lines) another survey adds after the kinds."""
+    sp = f' Spots ({spot} s or less) |' if spot else ''
     data, L = {}, [f'# {heading}', '', intro, '',
-                   '| Group | Kind | Items found | Read | Series | Hours read | Years (titles and files) | Licensed of those read | Stream-only of those read |',
-                   '|---|---|---|---|---|---|---|---|---|']
+                   '| Group | Kind | Items found | Read | Series | Hours read | Years (titles and files) | Licensed of those read | Stream-only of those read |' + sp,
+                   '|---|---|---|---|---|---|---|---|---|' + ('---|' if spot else '')]
     sections = []
     for group, label, q in cands:
         try:
@@ -1419,7 +1428,7 @@ def inventory(part, heading, intro, cands, read=INVENTORY_READ):
             continue
         docs = docs[:read]
         got = fetch([d['identifier'] for d in docs], f'{part}: {label}', lambda md: {'item': item(md), 'files': once(files(md))})
-        by = defaultdict(lambda: {'items': [], 'files': 0, 'secs': 0.0, 'years': [], 'licensed': 0, 'stream': 0, 'collections': Counter(), 'downloads': 0})
+        by = defaultdict(lambda: {'items': [], 'files': 0, 'secs': 0.0, 'years': [], 'licensed': 0, 'stream': 0, 'collections': Counter(), 'downloads': 0, 'spots': 0})
         for d in docs:
             x = got.get(d['identifier']) or {}
             if 'error' in x:
@@ -1429,6 +1438,7 @@ def inventory(part, heading, intro, cands, read=INVENTORY_READ):
             sr['items'].append(d['identifier'])
             sr['files'] += len(fs)
             sr['secs'] += sum(f['secs'] for f in fs)
+            sr['spots'] += sum(1 for f in fs if spot and f['secs'] <= spot)
             sr['licensed'] += bool(it['licenseurl'])
             sr['stream'] += it['restricted']
             sr['downloads'] += d.get('downloads') or 0
@@ -1442,19 +1452,21 @@ def inventory(part, heading, intro, cands, read=INVENTORY_READ):
         nread = sum(len(sr['items']) for _, sr in rows)
         span = lambda ys: f'{ys[0]}–{ys[-1]} (most {ys[len(ys) // 2]})' if ys else ''  # noqa: E731
         L.append(f'| {group} | {label} | {n:,} | {nread} | {len(rows)} | {hours:,.0f} | {span(allyears)} | '
-                 f'{sum(sr["licensed"] for _, sr in rows)} | {sum(sr["stream"] for _, sr in rows)} |')
+                 f'{sum(sr["licensed"] for _, sr in rows)} | {sum(sr["stream"] for _, sr in rows)} |' + (f' {sum(sr["spots"] for _, sr in rows):,} |' if spot else ''))
         data[label] = {'group': group, 'query': q, 'found': n, 'read': got,
-                       'series': {k: {**{f: v[f] for f in ('items', 'files', 'secs', 'licensed', 'stream', 'downloads')}, 'years': sorted(v['years']),
+                       'series': {k: {**{f: v[f] for f in ('items', 'files', 'secs', 'licensed', 'stream', 'downloads', 'spots')}, 'years': sorted(v['years']),
                                       'collections': dict(v['collections'].most_common(5))} for k, v in rows}}
         sections += [f'## {label} ({group})', '', f'Query: `{q}`', '', f'{n:,} items found; the {nread} most downloaded read whole, in {len(rows)} series '
                      f'(an item\'s creator, or its title without dates and numbers). The 40 longest:', '',
-                     '| Series | Items | Files | Hours | Years | Licensed | Stream-only | Collections | An item |', '|---|---|---|---|---|---|---|---|---|']
+                     '| Series | Items | Files | Hours | Years | Licensed | Stream-only | Collections | An item |' + (' Spots |' if spot else ''),
+                     '|---|---|---|---|---|---|---|---|---|' + ('---|' if spot else '')]
         for k, sr in rows[:40]:
             ys = sorted(y for y in sr['years'] if 1920 <= y <= 2029)
             sections.append(f'| {cell(k, 50)} | {len(sr["items"])} | {sr["files"]} | {sr["secs"] / 3600:,.1f} | {span(ys)} | {sr["licensed"]} | {sr["stream"]} | '
-                            f'{cell(", ".join(c for c, _ in sr["collections"].most_common(2)), 40)} | {sr["items"][0]} |')
+                            f'{cell(", ".join(c for c, _ in sr["collections"].most_common(2)), 40)} | {sr["items"][0]} |' + (f' {sr["spots"]} |' if spot else ''))
         sections.append('')
-    write(part, {'kinds': data}, L + [''] + sections)
+    xdata, xlines = extra or ({}, [])
+    write(part, {'kinds': data, **xdata}, L + [''] + sections + xlines)
 
 
 INTRO3 = ("The third pass (Matt's calls of 9 Dec 2026: every kind read whole, the years left open). Each kind's {read} most downloaded "
@@ -1479,11 +1491,324 @@ def dayservice():
     inventory('dayservice', "Survey, third pass: the daytimer's talk, public service and local radio", INTRO3.format(read=INVENTORY_READ), DAY_SERVICE)
 
 
+# ---- The stations to come, fourth pass (Matt's calls of 9 Dec 2026, evening) ------------------------------------------
+# The night station is a New York clear channel in news and talk, the daytimer a full-service station in Ottumwa, Iowa.
+# Both lean on the 1990s and 2000s, with the 1970s to the 2020s to fill gaps. Coast to Coast AM airs only as Art Bell's
+# show. Breaks run each show's own clock at full length, so the stations need commercials and PSAs of every era.
+ARTBELL_Q = ('mediatype:audio AND (creator:"art bell" OR title:"art bell" OR title:"coast to coast am" OR title:"coast to coast a.m." OR '
+             'creator:"coast to coast am" OR (title:dreamland AND title:bell) OR title:"midnight in the desert" OR '
+             '(title:"somewhere in time" AND title:bell) OR (title:"dark matter" AND title:bell))')
+# Who hosts a night, from its file's own name and tags first, then its item's: Art Bell's guest and later hosts by name,
+# and Dreamland after 1999 was Whitley Strieber's. A Coast to Coast AM night before 2003 that names no one was Bell's
+# show (George Noory took the weeknights in January 2003); after that, unnamed, it's counted apart.
+OTHER_HOST = re.compile(r'noory|punnett|knapp|rollye|siegel|hilly ?rose|barbara simpson|strieber|connie willis|john b\.? ?wells|lisa garr|'
+                        r'dave schrader|richard syrett|jimmy church|heather wade|david ?icke ?show', re.I)
+BELL = re.compile(r'art\W{0,2}bell|artbell|\bab\b|midnight in the desert|dark matter|somewhere in time|dreamland', re.I)
+WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+
+
+def real_day(d):
+    """Whether YYYY-MM-DD is a day the calendar has (a file name can say 1997-02-30)."""
+    import datetime
+    try:
+        datetime.date.fromisoformat(d)
+        return True
+    except ValueError:
+        return False
+
+
+def bell_show(name):
+    n = name.lower()
+    return ('Dreamland' if 'dreamland' in n else 'Somewhere in Time' if 'somewhere in time' in n else
+            'Midnight in the Desert' if 'midnight in the desert' in n else 'Dark Matter' if 'dark matter' in n else 'Coast to Coast AM')
+
+
+def bell_host(f, it, ident, d):
+    """'bell', 'other' or 'unnamed' for a file dated d."""
+    own = ' '.join(str(f.get(k) or '') for k in ('name', 'title', 'artist', 'album'))
+    whole = f'{it["title"]} {it["creator"]} {ident}'
+    for t in (own, whole):
+        if OTHER_HOST.search(t) and not (t is whole and BELL.search(own)):
+            return 'other'
+        if BELL.search(t):
+            return 'other' if 'dreamland' in t.lower() and d >= '2000' and 'bell' not in t.lower() else 'bell'
+    return 'bell' if d < '2003' else 'unnamed'
+
+
+def artbell():
+    """Every item the Art Bell search finds, read whole: each night's show by its date, the items that hold it, its
+    files and length, so a night on the air can be matched to a night of the show."""
+    import datetime
+    n, docs = found_count(ARTBELL_Q), search(ARTBELL_Q, FORMAT_FIELDS, rows=1000, pages=9)
+    got = fetch([d['identifier'] for d in docs], 'artbell', lambda md: {'item': item(md), 'files': [
+        [f['name'], f['secs'], f['title'], f['album']] for f in once(files(md))]})
+    nights = defaultdict(list)  # date -> [{id, show, host, files, secs, licensed, stream}]
+    for ident, x in got.items():
+        if 'error' in x:
+            continue
+        it, by = x['item'], defaultdict(list)
+        for name, secs, title, album in x['files']:
+            d = any_date(name) or any_date(title)
+            if len(d) == 10 and real_day(d):
+                by[d].append({'name': name, 'secs': secs, 'title': title, 'album': album})
+        for d, fs in by.items():
+            hosts = Counter(bell_host(f, it, ident, d) for f in fs)
+            nights[d].append({'id': ident, 'show': bell_show(' '.join(f['name'] + ' ' + f['title'] for f in fs) + ' ' + it['title']),
+                              'host': hosts.most_common(1)[0][0], 'files': [f['name'] for f in sorted(fs, key=lambda f: f['name'])],
+                              'secs': round(sum(f['secs'] for f in fs)), 'licensed': bool(it['licenseurl']), 'stream': it['restricted']})
+    best = {}  # a night's Bell show: the playable item holding the most of it
+    for d, srcs in nights.items():
+        ok = [s for s in srcs if s['host'] == 'bell' and not s['stream']]
+        if ok:
+            best[d] = max(ok, key=lambda s: (s['secs'], -len(s['files'])))
+    hosts = Counter()
+    for d, srcs in nights.items():
+        hosts['Art Bell' if d in best else 'other hosts' if any(s['host'] == 'other' for s in srcs) else
+              'stream-only' if any(s['host'] == 'bell' for s in srcs) else 'unnamed, 2003 on'] += 1
+    ok = [x for x in got.values() if 'error' not in x]
+    L = ['# Survey, fourth pass: every night of Art Bell on the Archive', '',
+         "Matt's calls of 9 Dec 2026: Coast to Coast AM airs only as Art Bell's show, and each night on the air is matched to a night of "
+         "it (2026's calendar is 1998's and 2027's is 1999's, so many nights can be the same date and weekday). Every item the search "
+         "finds is read whole. A night's date comes from its file names or tags (uploaders differ on whether a show is dated by its "
+         "evening or its morning); its host from the file's own name and tags first, then its item's. A night before 2003 that names "
+         "no one counts as Bell's, since George Noory took the weeknights in January 2003. Each of Bell's nights is played from "
+         "the item that holds the most of it, never a stream-only one.", '',
+         f'Query: `{ARTBELL_Q}`', '',
+         f'{n:,} items found, {len(docs):,} listed, {len(ok):,} read ({len(docs) - len(ok)} failed or gone). Dated nights: '
+         + ', '.join(f'{k} {v:,}' for k, v in hosts.most_common()) + '.', '']
+    yrs = defaultdict(lambda: {'n': 0, 'secs': 0, 'shows': Counter()})
+    for d, s in best.items():
+        y = yrs[d[:4]]
+        y['n'] += 1
+        y['secs'] += s['secs']
+        y['shows'][s['show']] += 1
+    L += ['## By year', '', '| Year | Nights | Hours | Shows |', '|---|---|---|---|']
+    L += [f'| {y} | {v["n"]} | {v["secs"] / 3600:,.0f} | {", ".join(f"{k} {c}" for k, c in v["shows"].most_common())} |' for y, v in sorted(yrs.items())]
+    days = Counter(WEEKDAYS[datetime.date.fromisoformat(d).weekday()] for d in best)
+    L += ['', '## By weekday (of the date given)', '', '| ' + ' | '.join(WEEKDAYS) + ' |', '|' + '---|' * 7, '| ' + ' | '.join(str(days[w]) for w in WEEKDAYS) + ' |']
+    hs = sorted(s['secs'] / 3600 for s in best.values())
+    q = lambda p: hs[min(len(hs) - 1, int(p * len(hs)))] if hs else 0  # noqa: E731
+    bands = Counter(min(int(h), 5) for h in hs)
+    one = sum(1 for s in best.values() if len(s['files']) == 1)
+    L += ['', "## How long a night's show runs", '',
+          f'{one:,} of {len(best):,} nights are one file. Hours: tenth percentile {q(.1):.1f}, quarter {q(.25):.1f}, median {q(.5):.1f}, '
+          f'three quarters {q(.75):.1f}, ninetieth {q(.9):.1f}.', '',
+          '| Under 1 h | 1–2 h | 2–3 h | 3–4 h | 4–5 h | 5 h or more |', '|---|---|---|---|---|---|',
+          '| ' + ' | '.join(str(bands[b]) for b in range(6)) + ' |']
+    L += ['', '## The calendar matches', '', "Nights with a Bell show on the same date in the year that shares the calendar (2026: 1998; 2027: 1999), and on "
+          "the same date in any year.", '', '| Month | 1998 (2026) | 1999 (2027) | Any year, of the month\'s days |', '|---|---|---|---|']
+    for m in range(1, 13):
+        n98 = sum(1 for d in best if d.startswith(f'1998-{m:02d}'))
+        n99 = sum(1 for d in best if d.startswith(f'1999-{m:02d}'))
+        md = {d[5:] for d in best if d[5:7] == f'{m:02d}'}
+        L.append(f'| {datetime.date(2001, m, 1):%B} | {n98} | {n99} | {len(md)} of {(datetime.date(2001 + m // 12, m % 12 + 1, 1) - datetime.date(2001, m, 1)).days + (m == 2)} |')
+    items_by = defaultdict(lambda: [0, 0])
+    for s in best.values():
+        items_by[s['id']][0] += 1
+        items_by[s['id']][1] += s['secs']
+    L += ['', '## The items that hold the most nights', '', '| Item | Title | Nights | Hours | Licence |', '|---|---|---|---|---|']
+    for ident, (k, secs) in sorted(items_by.items(), key=lambda kv: -kv[1][1])[:40]:
+        it = got[ident]['item']
+        L.append(f'| {ident} | {cell(it["title"], 60)} | {k} | {secs / 3600:,.0f} | {cell(it["licenseurl"], 40)} |')
+    write('artbell', {'query': ARTBELL_Q, 'found': n, 'nights': nights, 'best': best,
+                      'items': {i: x['item'] for i, x in got.items() if 'error' not in x}, 'errors': {i: x['error'] for i, x in got.items() if 'error' in x}}, L)
+
+
+# The night station's talk, the 1970s to the 2020s: hosts by name (a podcast copy of a radio show is still the show, so
+# podcasts aren't left out here; the collections column shows where each lives).
+NIGHT_HOSTS = [
+    ('Talk, network', 'Network talk, evenings and overnight', 'mediatype:audio AND (title:("larry king" OR "jim bohannon" OR "bruce williams" OR talknet OR '
+     '"sally jessy raphael" OR "bernard meltzer" OR "joey reynolds" OR "ray briem" OR "john batchelor" OR "other side of midnight" OR "frank morano" OR '
+     '"red eye radio" OR "doug stephan" OR "joy browne" OR "tom leykis") OR creator:("larry king" OR "jim bohannon" OR "bruce williams" OR "joey reynolds" OR '
+     '"ray briem" OR "john batchelor" OR "frank morano" OR "joy browne" OR "tom leykis"))'),
+    ('Talk, local', 'Clear-channel and big-city hosts', 'mediatype:audio AND title:(brudnoy OR "larry glick" OR "extension 720" OR "milt rosenberg" OR '
+     'nightside OR "steve and johnnie" OR "ed schwartz" OR "barry gray" OR "bob grant" OR "barry farber" OR "gene burns" OR "jerry williams" OR '
+     '"john gambling" OR "rambling with gambling" OR "joan hamburg" OR "curtis and kuby" OR "curtis sliwa" OR "jim eason" OR "michael jackson show")'),
+    ('Stations', 'The clear-channel stations recorded', f'mediatype:audio AND title:(wabc OR wor OR wgn OR wbz OR kmox OR wlw OR wbap OR wwl OR kdka OR wcco OR '
+     f'whas OR wjr OR wsb OR koa OR kfi OR kgo OR wtic OR wtam OR wrva OR wsm OR wcbs OR wnbc OR wmca OR wnew OR whn OR wfan OR kyw OR wls OR wbbm OR wham OR '
+     f'wbt OR kfab OR kvoo OR wwva OR woai OR ksl OR kex OR wowo OR "1010 wins") {NOT_PODCASTS}'),
+    ('Talk, trucking', 'Overnight trucker shows', 'mediatype:audio AND title:("bill mack" OR "midnight cowboy" OR "road gang" OR "dave nemo" OR '
+     '"charlie douglas" OR "truckin bozo" OR "truckin\' bozo" OR "dale sommers" OR "midnight trucking" OR "trucking network" OR "interstate radio network" OR '
+     '"country crossroads")'),
+    ('Sports', 'Sports talk', 'mediatype:audio AND title:("sports byline" OR "ron barr" OR "sports babe" OR "jim rome" OR "steve somers" OR "mike and the mad dog" OR '
+     '"mike & the mad dog" OR wfan OR "espn radio" OR "fox sports radio" OR "sporting news radio" OR "sports talk" OR sportstalk OR "sports phone")'),
+    ('Sports', 'Play-by-play, 1970s on', 'mediatype:audio AND title:("radio broadcast" OR "radio call" OR "play-by-play" OR "play by play" OR "full game" OR '
+     '"complete game") AND title:(yankees OR mets OR cubs OR "white sox" OR cardinals OR reds OR tigers OR braves OR orioles OR "red sox" OR phillies OR '
+     'pirates OR knicks OR nets OR celtics OR lakers OR bulls OR pistons OR rangers OR islanders OR devils OR bruins OR "red wings" OR blackhawks OR giants OR '
+     'jets OR football OR basketball OR hockey OR baseball) AND date:[1970-01-01 TO 2029-12-31]'),
+    ('Talk, late night', 'Late-night and paranormal talk beyond Art Bell', 'mediatype:audio AND title:("jeff rense" OR "sightings on the radio" OR '
+     '"whitley strieber" OR "unknown country" OR "clyde lewis" OR "heather wade" OR "jimmy church" OR "the paracast" OR "darkness radio" OR "after hours am" OR '
+     '"x zone" OR "rob mcconnell" OR "hilly rose" OR "mike siegel")'),
+    ('Talk, issues', 'Political and issues talk', 'mediatype:audio AND (title:("rush limbaugh" OR "sean hannity" OR "michael savage" OR "savage nation" OR '
+     '"mark levin" OR "gordon liddy" OR "neal boortz" OR "michael medved" OR "dennis prager" OR "laura ingraham" OR "hugh hewitt" OR "radio factor" OR '
+     '"alan colmes" OR "jim hightower" OR "thom hartmann" OR "randi rhodes" OR "al franken show" OR "ed schultz" OR "mike malloy" OR "stephanie miller" OR '
+     '"air america" OR "mike gallagher" OR "bill press") OR creator:("rush limbaugh" OR "sean hannity" OR "michael savage" OR "mark levin" OR '
+     '"thom hartmann" OR "randi rhodes" OR "mike malloy"))'),
+    ('Talk, advice', 'Advice, money, health and tech talk', 'mediatype:audio AND title:("clark howard" OR "dave ramsey" OR "dean edell" OR "dr. laura" OR '
+     '"laura schlessinger" OR "kim komando" OR "leo laporte" OR "the tech guy" OR "bob brinker" OR moneytalk OR "handel on the law" OR "joy browne" OR '
+     '"toni grant" OR "ric edelman" OR "the garden show" OR "computer america" OR "car talk")'),
+    ('News, network', 'Network newscasts, 1970s on', 'mediatype:audio AND title:("cbs news" OR "abc news" OR "nbc news" OR "mutual news" OR "cnn radio" OR '
+     '"ap network news" OR "world news roundup" OR "news on the hour" OR "westwood one news" OR "fox news radio" OR "abc information network" OR newscast) '
+     'AND date:[1970-01-01 TO 2029-12-31]'),
+]
+# Commercials and PSAs of every era, from the old-time ones the stations play now to today's, and the short features
+# stations filled breaks with (Coast to Coast AM's clock fills its local breaks with a consumer feature and PSAs).
+SPOTS = [
+    ('Commercials', 'Old-time radio commercials', f'{RADIO} AND title:(commercial OR commercials OR advert OR adverts OR advertisement OR advertisements OR '
+     'jingles OR sponsor)'),
+    ('Commercials', 'Radio commercials, any era', 'mediatype:audio AND (title:("radio commercial" OR "radio commercials" OR "radio ad" OR "radio ads" OR '
+     '"radio spot" OR "radio spots" OR "radio advertising" OR "radio advertisement" OR "old commercials" OR "vintage commercials" OR "classic commercials" OR '
+     '"commercial jingles") OR subject:("radio commercials" OR "radio advertising" OR "radio commercial" OR "radio ads"))'),
+    ('Commercials', 'Commercials by decade', 'mediatype:audio AND title:(commercial OR commercials OR ads OR adverts OR spots) AND title:(1960s OR 1970s OR '
+     '1980s OR 1990s OR 2000s OR 2010s OR sixties OR seventies OR eighties OR nineties OR "60s" OR "70s" OR "80s" OR "90s")'),
+    ('Commercials', 'Spots in the airchecks', 'mediatype:audio AND collection:airchecks AND title:(commercials OR commercial OR spots OR ads OR breaks)'),
+    ('PSAs', 'Public service announcements, any era', 'mediatype:audio AND (title:("public service announcement" OR "public service announcements" OR psa OR '
+     'psas OR "ad council" OR "public service spots") OR subject:("public service announcements" OR "public service announcement" OR psa OR "ad council"))'),
+    ('PSAs', "The government's spots", 'mediatype:audio AND title:(census OR "savings bond" OR "savings bonds" OR "selective service" OR "social security" OR '
+     'medicare OR "smokey bear" OR "forest service" OR fema OR "national guard" OR "army reserve" OR "navy recruiting" OR "peace corps" OR noaa OR cdc) AND '
+     'title:(psa OR psas OR spot OR spots OR announcement OR announcements OR radio)'),
+    ('Features', 'Short features stations filled breaks with', 'mediatype:audio AND title:("earth and sky" OR "earth & sky" OR stardate OR "star date" OR '
+     '"osgood file" OR "pulse of the planet" OR "moment of science" OR "science update" OR "rest of the story" OR "health minute" OR "medical minute" OR '
+     '"digital minute" OR "consumer minute" OR "daily consumer" OR "this day in history" OR "60-second science")'),
+]
+SPOT_MAX = 125  # a file this short is a spot, a PSA or a short feature: a 30 or a 60, or a two-minute feature
+# The daytimer's own programs, wherever they are: swap shops, morning shows, obituaries and local news, winter sports
+# (it's basketball and wrestling season through the beta), church services, polka and old-time hours.
+SMALLTOWN = [
+    ('Local programs', 'Swap shops and Tradio, any era', 'mediatype:audio AND title:(tradio OR "swap shop" OR "swap and shop" OR "swap n shop" OR '
+     '"trading post" OR "dial a deal" OR "bargain counter" OR "buy sell trade" OR "radio auction" OR "party line" OR "want ads")'),
+    ('Local programs', "Small stations' morning shows", 'mediatype:audio AND (collection:radiostationarchives OR collection:airchecks) AND '
+     'title:(morning OR "wake up" OR breakfast OR sunrise OR coffee)'),
+    ('Local programs', 'Obituaries, community calendars and local news', 'mediatype:audio AND (collection:radiostationarchives OR collection:airchecks) AND '
+     'title:(obituaries OR obituary OR funeral OR "community calendar" OR "bulletin board" OR "local news" OR "news update" OR "school lunch" OR birthday OR '
+     '"lost and found" OR closings OR cancellations)'),
+    ('Local sports', 'High school basketball, wrestling and winter sports', 'mediatype:audio AND title:(basketball OR wrestling OR volleyball) AND '
+     'title:("high school" OR hs OR varsity OR "state tournament" OR district OR regional OR substate OR conference OR girls OR boys)'),
+    ('Local sports', 'College and state-network sports', 'mediatype:audio AND title:(hawkeyes OR cyclones OR "iowa state" OR "university of iowa" OR '
+     '"northern iowa" OR huskers OR badgers OR gophers OR illini) AND title:(football OR basketball OR wrestling OR game OR radio)'),
+    ('Local religion', 'Church services and religious hours on small stations', 'mediatype:audio AND (collection:radiostationarchives OR collection:airchecks) '
+     'AND title:(church OR "worship service" OR "sunday service" OR sermon OR mass OR revival OR chapel OR "gospel hour")'),
+    ('Music, local', 'Polka, old-time and ethnic hours', 'mediatype:audio AND (collection:radiostationarchives OR collection:airchecks OR '
+     'collection:radioprograms) AND title:(polka OR "old time music" OR "barn dance" OR czech OR slovak OR german OR irish OR norwegian OR "big band")'),
+]
+# The daytimer's syndicated programs, the 1970s to the 2020s.
+DAY_SHOWS = [
+    ('Daytime talk', 'Daytime talk and features small stations carried', 'mediatype:audio AND title:("paul harvey" OR "rest of the story" OR "dean edell" OR '
+     '"dr. laura" OR "laura schlessinger" OR "clark howard" OR "dave ramsey" OR "kim komando" OR "osgood file" OR "charles osgood" OR "bruce williams" OR '
+     '"doug stephan")'),
+    ('Farm', 'Farm networks and market reports, 1970s on', 'mediatype:audio AND title:(brownfield OR agritalk OR "agri-talk" OR "farm report" OR '
+     '"market report" OR "farm news" OR "ag news" OR "agriculture usa" OR "farm progress" OR "orion samuelson" OR "farm director" OR "grain markets" OR '
+     '"livestock markets" OR "cattle report" OR "hog report" OR "market line" OR rfd) AND date:[1970-01-01 TO 2029-12-31]'),
+    ('Religious', 'Religious programs small stations carried', 'mediatype:audio AND title:("thru the bible" OR "through the bible" OR "vernon mcgee" OR '
+     '"lutheran hour" OR "back to the bible" OR unshackled OR "focus on the family" OR "haven of rest" OR "insight for living" OR "charles stanley" OR '
+     '"hour of decision" OR "radio bible class" OR "gospel greats" OR "bible hour" OR "chapel of the air" OR "old fashioned revival hour" OR "hour of power" OR '
+     '"grace to you" OR "turning point")'),
+    ('Music', 'Syndicated country, standards and oldies shows', 'mediatype:audio AND title:("american country countdown" OR "country gold" OR "crook & chase" OR '
+     '"crook and chase" OR "grand ole opry" OR "midnite jamboree" OR "midnight jamboree" OR "music of your life" OR "big band jump" OR "swingin\' years" OR '
+     '"rock, roll and remember" OR "rock roll & remember" OR "american top 40" OR "casey kasem" OR "classic country" OR "country countdown" OR "polka party" OR '
+     '"hometown polka" OR "rick dees" OR "solid gold saturday night")'),
+    ('Sports', 'Afternoon and weekend sports: day baseball, college football, racing', 'mediatype:audio AND title:("radio broadcast" OR "radio call" OR '
+     '"play-by-play" OR "play by play" OR "radio network" OR "full game" OR "complete game") AND title:(baseball OR cubs OR cardinals OR hawkeyes OR cyclones OR '
+     '"college football" OR nascar OR "motor racing network" OR "performance racing network" OR "indianapolis 500" OR "indy 500" OR "daytona 500" OR '
+     '"kentucky derby" OR "world series" OR "rose bowl")'),
+]
+INTRO4 = ("The fourth pass (Matt's calls of 9 Dec 2026, evening): the night station is a New York clear channel in news and talk and the "
+          "daytimer a full-service station in Ottumwa, Iowa, both leaning on the 1990s and 2000s, with the 1970s to the 2020s to fill gaps. "
+          "Each kind's {read} most downloaded items are read whole and grouped into series by creator, or by title without its dates and "
+          "numbers. Years come from the titles and file names. Licences are what the uploaders marked; nothing here is checked for rights, "
+          "and nothing is picked.")
+
+
+def nighthosts():
+    inventory('nighthosts', "Survey, fourth pass: the night station's talk, the 1970s to the 2020s", INTRO4.format(read=INVENTORY_READ), NIGHT_HOSTS)
+
+
+def spots():
+    inventory('spots', 'Survey, fourth pass: commercials, PSAs and short features of every era',
+              INTRO4.format(read=INVENTORY_READ) + f' Here a file of {SPOT_MAX} seconds or less counts as a spot: a 30, a 60, or a short feature; '
+              'the tables count them apart.', SPOTS, spot=SPOT_MAX)
+
+
+def dayshows():
+    inventory('dayshows', "Survey, fourth pass: the daytimer's syndicated programs, the 1970s to the 2020s", INTRO4.format(read=INVENTORY_READ), DAY_SHOWS)
+
+
+# What each kind of local program looks like in a title, for the station map.
+LOCAL_KINDS = [('swap shop', r'tradio|swap|trading post|dial.?a.?deal|bargain|buy.?sell|want ads'), ('morning show', r'morning|wake.?up|breakfast|sunrise'),
+               ('news', r'\bnews\b|newscast|\bupdate\b'), ('obituaries', r'obituar|funeral'),
+               ('farm', r'\bfarm|\bmarkets?\b|grain|livestock|cattle|\bhogs?\b|\bag\b|agri'), ('football', r'football'), ('basketball', r'basketball|hoops'),
+               ('wrestling', r'wrestl'), ('baseball', r'baseball|softball'), ('church', r'church|worship|sermon|\bmass\b|chapel|revival|gospel|bible'),
+               ('polka and ethnic', r'polka|czech|slovak|german|irish|norweg'), ('talk', r'\btalk|call.?in|open line')]
+LOCAL_RX = [(k, re.compile(p, re.I)) for k, p in LOCAL_KINDS]
+CALL = re.compile(r'(?<![A-Za-z])([KW][A-Z]{2,3})(?:[- ]?(AM|FM|LP|LPFM))?(?![A-Za-z])')
+US_STATE = re.compile(r'\b(Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|'
+                      r'Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|'
+                      r'New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|'
+                      r'South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming)\b')
+GENERIC_COLLECTIONS = {'radiostationarchives', 'audio', 'opensource_audio', 'community', 'audio_music', 'fav-*', 'radioprograms', 'podcasts'}
+
+
+def stationmap():
+    """Every item in the Radio Station Archives, counted by the station collection it sits in, with what its titles say it
+    is; then each of the biggest stations' own page, to tell a small American station from the rest."""
+    by, cursor, total, t0 = defaultdict(lambda: {'items': 0, 'downloads': 0, 'years': Counter(), 'kinds': Counter()}), None, 0, time.time()
+    while True:
+        d = get('https://archive.org/services/search/v1/scrape?' + urllib.parse.urlencode(
+            {'q': 'collection:radiostationarchives', 'fields': 'identifier,collection,title,date,downloads', 'count': 10000, **({'cursor': cursor} if cursor else {})}))
+        for r in d.get('items', []):
+            cs = [c for c in lst(r.get('collection')) if c not in GENERIC_COLLECTIONS and not c.startswith('fav-')]
+            s = by[cs[0] if cs else '(the archive itself)']
+            s['items'] += 1
+            s['downloads'] += int(r.get('downloads') or 0)
+            y = str(r.get('date') or '')[:4]
+            if y.isdigit():
+                s['years'][int(y)] += 1
+            t = text(r.get('title'))
+            s['kinds'].update(k for k, rx in LOCAL_RX if rx.search(t))
+        total += len(d.get('items', []))
+        cursor = d.get('cursor')
+        print(f'stationmap: {total:,} of {d.get("total")} items, {time.time() - t0:.0f} s', flush=True)
+        if not cursor:
+            break
+    top = sorted(by.items(), key=lambda kv: -kv[1]['items'])[:400]
+    pages = fetch([c for c, _ in top if not c.startswith('(')], 'stationmap: station pages', lambda md: {k: text(md.get('metadata', {}).get(k))[:400] for k in ('title', 'description')})
+    rows = []
+    for c, s in top:
+        pg = pages.get(c) or {}
+        about = f'{pg.get("title", "")} {pg.get("description", "")} {c}'
+        call = CALL.search(pg.get('title', '') + ' ' + c.upper())
+        state = US_STATE.search(about)
+        ys = sorted(s['years'].elements())
+        rows.append({'collection': c, 'title': pg.get('title', ''), 'call': call.group(1) if call else '', 'state': state.group(1) if state else '',
+                     'items': s['items'], 'downloads': s['downloads'], 'years': [ys[0], ys[len(ys) // 2], ys[-1]] if ys else [], 'kinds': dict(s['kinds'])})
+    us = [r for r in rows if r['state'] or (r['call'] and not re.search(r'\b(radio\s+\w+\s+(de|del|la|el)|españa|méxico|argentina)\b', r['title'], re.I))]
+    head = '| Collection | Station | Call | State | Items | Years (most) | ' + ' | '.join(k for k, _ in LOCAL_KINDS) + ' |'
+    sep = '|' + '---|' * (6 + len(LOCAL_KINDS))
+    line = lambda r: (f'| {r["collection"]} | {cell(r["title"], 40)} | {r["call"]} | {r["state"]} | {r["items"]:,} | '  # noqa: E731
+                      f'{(str(r["years"][0]) + "–" + str(r["years"][2]) + " (" + str(r["years"][1]) + ")") if r["years"] else ""} | '
+                      + ' | '.join(str(r['kinds'].get(k, '')) for k, _ in LOCAL_KINDS) + ' |')
+    L = ["## Small stations' own recordings, station by station", '',
+         "Matt's calls of 9 Dec 2026: the daytimer is a full-service station in Ottumwa, Iowa, and its local half (swap shops, farm and "
+         "market reports, obituaries, high school sports, church services) is what the earlier passes found least of. Stations upload "
+         "their own recordings to the Archive's Radio Station Archives, each into a collection of its own. Every item there is counted "
+         "by that collection, with how many of its titles name each kind of local program (a title can name several). Each of the 400 "
+         "biggest collections' own pages gives its name; the call letters and state come from it. Years are the items' dates.", '',
+         f'{total:,} items in {len(by):,} collections.', '',
+         f'### Stations that look American: {len(us)} of the 400 biggest', '', head, sep] + [line(r) for r in us] + [
+         '', '### The 400 biggest collections', '', head, sep] + [line(r) for r in rows]
+    return {'stationmap': {'total': total, 'collections': len(by), 'stations': rows}}, L
+
+
+def smalltown():
+    inventory('smalltown', "Survey, fourth pass: the daytimer's local programs", INTRO4.format(read=INVENTORY_READ), SMALLTOWN, extra=stationmap())
+
+
 PARTS = {'otr': otr, 'storytime': storytime, 'nocturne': nocturne, 'tapers': tapers, 'freeform': freeform, 'gramophone': gramophone,
          'otrmore': otrmore, 'storymore': storymore, 'classical': classical, 'tapersmore': tapersmore, 'netlabels': netlabels,
          'otrsets': otrsets, 'rocketfact': rocketfact, 'rocketsf': rocketsf, 'freeformmore': freeformmore, 'classicalmore': classicalmore, 'nocturnesources': nocturnesources,
          'poems': poems, 'sacred': sacred, 'storyauthors': storyauthors, 'newstalk': newstalk, 'fullservice': fullservice,
-         'nightnews': nightnews, 'nighttalk': nighttalk, 'dayprograms': dayprograms, 'dayservice': dayservice}
+         'nightnews': nightnews, 'nighttalk': nighttalk, 'dayprograms': dayprograms, 'dayservice': dayservice,
+         'artbell': artbell, 'nighthosts': nighthosts, 'spots': spots, 'smalltown': smalltown, 'dayshows': dayshows}
 
 
 def main(asked):

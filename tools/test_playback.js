@@ -729,8 +729,8 @@ async function weeksLoad(browser) {
   return { name, ok: !problems.length, problems, log };
 }
 
-// A later week (audit P5, 8 Dec 2026): the page starts without a week whose Monday is more than six hours off, and
-// asks for it when the Radio Log shows a day of it; a page whose clock is under six hours from that Monday asks for
+// A later week (audit P5, 8 Dec 2026): the page starts without a week whose Monday is more than six hours off, Sunday
+// morning too, and asks for it when the Radio Log shows a day of it; a page whose clock is under six hours from that Monday asks for
 // it as it starts, and one left open asks within 15 seconds of its clock passing that mark. The week here is a
 // stand-in two weeks after the page's last, its catalog unchanged, served from beside the page; the page's clock
 // moved to it (?debug=1&at=…).
@@ -747,7 +747,8 @@ async function weeksLater(browser) {
   const list = OWN.concat([Object.assign({ from: W1, src }, last.parts ? { parts: last.parts.map(rename) } : {})]), html = HTML.replace(/(<script id="catalog" type="application\/json">)[^<]*(<\/script>)/, (m, a, b) => a + JSON.stringify(list) + b);
   const start = weekStart(api.weekOf(W1)), problems = [], logs = [];
   const open = async (at) => {
-    const ctx = await browser.newContext(), t = { ctx, errors: [], later: [] };
+    const ctx = await browser.newContext({ timezoneId: 'America/New_York' }), t = { ctx, errors: [], later: [] }; // the schedule's own time, whatever the machine's
+    // (a page west of Eastern lists Sunday to past the turn of the week, so its Radio Log asks for the week on Sunday)
     await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
     await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
     await serveWeeks(ctx);
@@ -779,6 +780,16 @@ async function weeksLater(browser) {
     if (weeks.filter((x) => x === W1).length !== 1) problems.push(`the radio has the weeks ${weeks.join(', ')}: the later week more than once`);
   }
   await close(t, 'three days before');
+  // Sunday morning before it, nine hours before the six: KOTW on the air, its next two its sign-off and Monday's sign-on
+  // (840's daytimer), which the rows list only once the week's in. Not asked for as the page starts (13 Dec 2026: CI
+  // failed on Sunday afternoons, the rows asking for the week from Sunday morning on).
+  t = await open(start - 15 * 3600);
+  if (!t.ok) problems.push('Sunday morning before the later week: the radio never started');
+  else {
+    await sleep(1500);
+    if (t.later.length || (await has(t))) problems.push(`Sunday morning before the later week, the page asked for it as it started (${t.later.length} times)`);
+  }
+  await close(t, 'Sunday morning before');
   // Two hours before it: asked for as the page starts.
   t = await open(start - 2 * 3600);
   if (!t.ok) problems.push('two hours before the later week: the radio never started');
@@ -871,7 +882,11 @@ async function partsLate(browser) {
   else {
     const before = await rows();
     if (before.includes('gramophone')) problems.push('the Gramophone is on the dial before its file is in');
-    if (before.length !== OWN[0].parts.length - 1) problems.push(`${before.length} stations on the dial before the Gramophone's file is in; expected every other station with a part, ${OWN[0].parts.length - 1} (the Jukebox's records aren't served here)`);
+    // and the stations whose records ride in the week's own file (840's), each while it has its frequency
+    const partKeys = OWN[0].parts.map((src) => JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), src), 'utf8')).k);
+    const inWeek = await page.evaluate((pk) => window.SKY.STATIONS.filter((S) => !pk.includes(S.key) && (!S.sun || window.SKY.holds(S, Date.now() / 1000))).map((S) => S.key), partKeys);
+    const want = OWN[0].parts.length - 1 + inWeek.length;
+    if (before.length !== want) problems.push(`${before.length} stations on the dial before the Gramophone's file is in; expected every other station with a part, ${OWN[0].parts.length - 1} (the Jukebox's records aren't served here)${inWeek.length ? ', and ' + inWeek.join(', ') + ' from the week\'s own file' : ''}`);
     const card = await page.evaluate(() => { window.SKY.power(true); return new Promise((ok) => setTimeout(() => { window.SKY.sweepTo('AM', 1340, 1); setTimeout(() => ok(document.querySelector('#card').textContent), 600); }, 1500)); }); // past the warm-up
     if (!/WGPN 1340 AM: tuning in/.test(card)) problems.push(`the needle on 1340 AM before the Gramophone's file is in: “${card.slice(0, 120)}”`);
     await page.waitForFunction(() => [...document.querySelectorAll('#rows .row')].some((el) => el.dataset.key === 'gramophone'), null, { timeout: 12000 }).catch(() => {});

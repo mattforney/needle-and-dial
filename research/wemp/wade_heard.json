@@ -1,0 +1,71 @@
+{"_": "Matt's listening notes on Heather Wade's nights (The Kingdom of Nye; one of Midnight in the Desert), each [from, to, his call, what he heard] in seconds into the file, from the second a thing is first heard in to the second it's last heard in. 19 Dec 2018 (his notes of 13 Dec 2026): every break, the recurring stretches research/wemp/listen.py showed him. 13, 20, 27 and 28 Dec 2018 (his notes of 16 Dec 2026): the breaks no pod of 19 Dec's fit, as research/wemp/weekends.md listed them. Midnight in the Desert of 2 Jan 2018 (his notes of 17 Dec 2026): where each of her breaks was cut out of the recording (\"break\"); tools/wemp_points.py joined() puts the night on its own points from them. tools/wemp_points.py cuts a break he heard as he called it and takes each stretch he cut as a pod of commercials, the pods recurring in her breaks from night to night (pods_model(), pods_cuts()). A night's notes marked \"hold\" aren't used until he's asked about them.",
+"Heather-Wade-2018-Archive": {
+"2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3": {
+ "note": "Matt's notes of 17 Dec 2026, heard through: the recording has her commercials and some of the music cut out. A break is where her bumper music, starting under her voice and slowly getting louder, is cut to the music coming back (softer as she returns); she doesn't use the same music every break. Each \"break\" call names the two seconds its join falls between.",
+ "through": true,
+ "heard": [
+  [1451, 1452, "break", "23:49 \"we gotta take us a break right now\" as music slowly starts to swell; 24:11 \"We'll be right back\""],
+  [2854, 2855, "break", "47:08 \"we gotta take a break here Wayne, we're about to head up to the top of the hour\" as music slowly starts to swell; 47:23 \"when we come back from the break\"; 47:34 \"We'll be right back\""],
+  [4308, 4309, "break", "1:11:07 music begins swelling; 1:11:40 \"we gotta take a break here\"; 1:11:48 \"we'll be right back\""],
+  [5732, 5733, "break", "1:35:03 music begins swelling; 1:35:16 \"when we come back\"; 1:35:32 \"we'll be right back\""],
+  [7156, 7157, "break", "1:59:50 (as he wrote it) music begins swelling; 1:59:06 \"we gotta take another break\"; 1:59:16 \"we'll be right back\""],
+  [8600, 8601, "break", "2:22:40 \"we gotta take us another break\" and music starts swelling; 2:23:18 \"we'll be right back with more of Wayne Mallows\""],
+  [10046, 10047, "break", "2:47:09 music begins swelling; 2:47:21 \"when we come back from the break, last break of the evening, we'll be right back, find us out a little bit about Wayne\""]]},
+ "2018/20181213 - Jason Offutt - Time Travel.mp3": {
+ "hold": "Held (16 Dec 2026): where 13 Dec's commercials recur on other nights, his times here fall 28 to 50 seconds later in the file than his calls there on the same audio (1:26:25 here is 3:27:29 of 20 Dec, 2:58:01 here 0:57:16 of 27 Dec). His check of 16 Dec: at those two times his player played different things (a bumper song here, commercials on 20 Dec), where the files hold the same audio, so the player's place in this file was off; the bumper song he heard at 1:26:25 to 1:26:59 is the music the survey finds at 1:26:06 to 1:26:23, about 35 seconds before.",
+ "heard": [
+  [5185, 5219, "keep", "Wade's bumper music"],
+  [5220, 5439, "cut", "commercials"],
+  [5440, 5459, "cut", "commercials"],
+  [7153, 7202, "keep", "Wade's bumper music"],
+  [7203, 7400, "cut", "commercials"],
+  [7401, 7441, "cut", "commercials"],
+  [8859, 9075, "cut", "commercials"],
+  [10681, 10709, "keep", "Wade's bumper music"],
+  [10710, 10897, "cut", "commercials"],
+  [10898, 10916, "cut", "commercials"],
+  [12439, 12465, "keep", "Wade's bumper music"],
+  [12466, 12677, "cut", "commercials"],
+  [12678, 12694, "cut", "commercials"]]},
+ "2018/20181219 - Terry Lovelace - Incident at devils den.mp3": {
+ "heard": [
+  [4, 36, "keep", "intro music"],
+  [1635, 1650, "keep", "bumper music"],
+  [1651, 1888, "cut", "commercials"],
+  [1887, 1991, "keep", "bumper music"],
+  [3449, 3454, "keep", "bumper music"],
+  [3455, 3672, "cut", "commercials"],
+  [3673, 3765, "keep", "bumper music"],
+  [5252, 5267, "keep", "bumper music"],
+  [5268, 5501, "cut", "commercials"],
+  [5502, 5519, "keep", "bumper music"],
+  [5606, 5608, "keep", "bumper music"],
+  [7091, 7100, "keep", "bumper music"],
+  [7101, 7327, "cut", "commercials"],
+  [7328, 7350, "keep", "bumper music"],
+  [8836, 8904, "keep", "bumper music"],
+  [8905, 9130, "cut", "commercials"],
+  [9131, 9151, "keep", "bumper music"],
+  [10703, 10714, "keep", "bumper music"],
+  [10715, 10949, "cut", "commercials"],
+  [10950, 11045, "keep", "bumper music"],
+  [12470, 12472, "keep", "bumper music"],
+  [12473, 12693, "cut", "commercials"],
+  [12694, 12734, "keep", "bumper music"],
+  [12823, 12836, "keep", "Wade speaking"],
+  [14338, 14370, "keep", "bumper music"]]},
+ "2018/20181220 - Open Lines - Life changing paranormal experiences.mp3": {
+ "heard": [
+  [10671, 10914, "cut", "commercials"],
+  [10915, 10917, "keep", "the beginning of Wade's bumper music"],
+  [12449, 12690, "cut", "commercials"],
+  [12691, 12701, "keep", "the beginning of Wade's bumper music"]]},
+ "2018/20181227 - Dr Stephen Braude - Psychokinesis.mp3.mp3": {
+ "heard": [
+  [3437, 3649, "cut", "commercials"],
+  [10657, 10894, "cut", "commercials"],
+  [10895, 10898, "keep", "the beginning of Wade's bumper music"]]},
+ "2018/20181228 - Peter Maxwell Stattery - Eceti Australia.mp3": {
+ "heard": [
+  [12455, 12668, "cut", "commercials"]]}}
+}

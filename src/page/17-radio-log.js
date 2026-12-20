@@ -22,7 +22,7 @@ function renderRadioLog() {
   $('#rlStation').innerHTML = `<option value="">All stations</option>` + STATIONS.map((S) => `<option value="${S.key}"${S.key === RL.key ? ' selected' : ''}>${S.call} ${esc(S.fLabel)} · ${esc(nameOf(S))}</option>`).join('');
   if (onDay != null) { const b = $(`#rlDays button[data-day="${onDay}"]`); if (b) b.focus(); } else if (onPick) $('#rlStation').focus();
   const until = logUntil(from, to), soon = '<p class="rl-empty">Next week\u2019s programs are posted on Saturday.</p>';
-  const shows = until === null ? [] : (sel ? [sel] : STATIONS.filter((S) => S.type !== 'music')).flatMap((S) => SCH.between(S, from, until).map((u) => Object.assign(u, { S })))
+  const shows = until === null ? [] : (sel ? [sel] : STATIONS.filter((S) => S.type !== 'music')).flatMap((S) => SCH.between(S, from, until).filter((u) => !S.sun || holds(S, u.at) || holds(S, u.end - 1)).map((u) => Object.assign(u, { S }))) // 840's stations: what's on while each has it
     .sort((a, b) => a.at - b.at || STATIONS.indexOf(a.S) - STATIONS.indexOf(b.S));
   const hours = new Map();
   for (const u of shows) { const h = new Date(u.at * 1000).getHours(); if (!hours.has(h)) hours.set(h, []); hours.get(h).push(u); }
