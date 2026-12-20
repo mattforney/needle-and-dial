@@ -8764,6 +8764,1382 @@
      "approved": "2026-12-12"
     }
    ]
+  },
+  {
+   "key": "nnd",
+   "call": "NND",
+   "name": "NND News Radio",
+   "band": "",
+   "f": "",
+   "fmt": "news",
+   "voice": "af_sarah",
+   "freq": "",
+   "city": "New York",
+   "clips": [
+    {
+     "kind": "open",
+     "text": "NND News Radio, I'm Claire Whitmore.",
+     "id": "open",
+     "spoken": "N N D News Radio, I'm Claire Whitmore.",
+     "file": "nnd/open.mp3",
+     "seconds": 3.65,
+     "voice": [
+      0.63,
+      2.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "This is NND News Radio.",
+     "id": "close",
+     "spoken": "This is N N D News Radio.",
+     "file": "nnd/close.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.62,
+      2.29
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "key": "wempnews",
+   "call": "WEMP",
+   "name": "WEMP News",
+   "band": "",
+   "f": "",
+   "fmt": "news",
+   "voice": "af_sky",
+   "freq": "",
+   "city": "New York",
+   "clips": [
+    {
+     "kind": "wxopen",
+     "text": "Your WEMP forecast.",
+     "id": "wxopen",
+     "spoken": "Your W E M P forecast.",
+     "file": "wempnews/wxopen.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.55,
+      2.66
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's twelve oh two, here are our top stories.",
+     "id": "open-1202",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's twelve oh two, here are our top stories.",
+     "file": "wempnews/open-1202.mp3",
+     "seconds": 6.3,
+     "voice": [
+      0.59,
+      5.69
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's twelve oh four, weather next.",
+     "id": "close-1204",
+     "spoken": "It's twelve oh four, weather next.",
+     "file": "wempnews/close-1204.mp3",
+     "seconds": 2.92,
+     "voice": [
+      0.54,
+      2.38
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's twelve oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-1206",
+     "spoken": "It's twelve oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-1206.mp3",
+     "seconds": 7.65,
+     "voice": [
+      0.56,
+      6.99
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's twelve thirty-one, here are our top stories.",
+     "id": "open-1231",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's twelve thirty-one, here are our top stories.",
+     "file": "wempnews/open-1231.mp3",
+     "seconds": 6.4,
+     "voice": [
+      0.59,
+      5.78
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's twelve thirty-two, weather next.",
+     "id": "close-1232",
+     "spoken": "It's twelve thirty-two, weather next.",
+     "file": "wempnews/close-1232.mp3",
+     "seconds": 3.1,
+     "voice": [
+      0.54,
+      2.55
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's twelve thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-1234",
+     "spoken": "It's twelve thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-1234.mp3",
+     "seconds": 7.8,
+     "voice": [
+      0.56,
+      7.15
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's one oh two, here are our top stories.",
+     "id": "open-102",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's one oh two, here are our top stories.",
+     "file": "wempnews/open-102.mp3",
+     "seconds": 6.1,
+     "voice": [
+      0.6,
+      5.49
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's one oh four, weather next.",
+     "id": "close-104",
+     "spoken": "It's one oh four, weather next.",
+     "file": "wempnews/close-104.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.55,
+      2.35
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's one oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-106",
+     "spoken": "It's one oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-106.mp3",
+     "seconds": 7.42,
+     "voice": [
+      0.55,
+      6.76
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's one thirty-one, here are our top stories.",
+     "id": "open-131",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's one thirty-one, here are our top stories.",
+     "file": "wempnews/open-131.mp3",
+     "seconds": 6.42,
+     "voice": [
+      0.59,
+      5.81
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's one thirty-two, weather next.",
+     "id": "close-132",
+     "spoken": "It's one thirty-two, weather next.",
+     "file": "wempnews/close-132.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.56,
+      2.6
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's one thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-134",
+     "spoken": "It's one thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-134.mp3",
+     "seconds": 7.7,
+     "voice": [
+      0.56,
+      7.03
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's two oh two, here are our top stories.",
+     "id": "open-202",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's two oh two, here are our top stories.",
+     "file": "wempnews/open-202.mp3",
+     "seconds": 6.17,
+     "voice": [
+      0.6,
+      5.56
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's two oh four, weather next.",
+     "id": "close-204",
+     "spoken": "It's two oh four, weather next.",
+     "file": "wempnews/close-204.mp3",
+     "seconds": 2.73,
+     "voice": [
+      0.54,
+      2.19
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's two oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-206",
+     "spoken": "It's two oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-206.mp3",
+     "seconds": 7.5,
+     "voice": [
+      0.55,
+      6.83
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's two thirty-one, here are our top stories.",
+     "id": "open-231",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's two thirty-one, here are our top stories.",
+     "file": "wempnews/open-231.mp3",
+     "seconds": 6.3,
+     "voice": [
+      0.6,
+      5.68
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's two thirty-two, weather next.",
+     "id": "close-232",
+     "spoken": "It's two thirty-two, weather next.",
+     "file": "wempnews/close-232.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.54,
+      2.52
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's two thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-234",
+     "spoken": "It's two thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-234.mp3",
+     "seconds": 7.6,
+     "voice": [
+      0.55,
+      6.93
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's three oh two, here are our top stories.",
+     "id": "open-302",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's three oh two, here are our top stories.",
+     "file": "wempnews/open-302.mp3",
+     "seconds": 6.22,
+     "voice": [
+      0.6,
+      5.61
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's three oh four, weather next.",
+     "id": "close-304",
+     "spoken": "It's three oh four, weather next.",
+     "file": "wempnews/close-304.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.54,
+      2.3
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's three oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-306",
+     "spoken": "It's three oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-306.mp3",
+     "seconds": 7.47,
+     "voice": [
+      0.56,
+      6.81
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's three thirty-one, here are our top stories.",
+     "id": "open-331",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's three thirty-one, here are our top stories.",
+     "file": "wempnews/open-331.mp3",
+     "seconds": 6.45,
+     "voice": [
+      0.59,
+      5.84
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's three thirty-two, weather next.",
+     "id": "close-332",
+     "spoken": "It's three thirty-two, weather next.",
+     "file": "wempnews/close-332.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.55,
+      2.6
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's three thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-334",
+     "spoken": "It's three thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-334.mp3",
+     "seconds": 7.62,
+     "voice": [
+      0.56,
+      6.96
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's four oh two, here are our top stories.",
+     "id": "open-402",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's four oh two, here are our top stories.",
+     "file": "wempnews/open-402.mp3",
+     "seconds": 6.15,
+     "voice": [
+      0.59,
+      5.54
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's four oh four, weather next.",
+     "id": "close-404",
+     "spoken": "It's four oh four, weather next.",
+     "file": "wempnews/close-404.mp3",
+     "seconds": 2.75,
+     "voice": [
+      0.54,
+      2.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's four oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-406",
+     "spoken": "It's four oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-406.mp3",
+     "seconds": 7.53,
+     "voice": [
+      0.55,
+      6.86
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's four thirty-one, here are our top stories.",
+     "id": "open-431",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's four thirty-one, here are our top stories.",
+     "file": "wempnews/open-431.mp3",
+     "seconds": 6.35,
+     "voice": [
+      0.59,
+      5.73
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's four thirty-two, weather next.",
+     "id": "close-432",
+     "spoken": "It's four thirty-two, weather next.",
+     "file": "wempnews/close-432.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.54,
+      2.5
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's four thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-434",
+     "spoken": "It's four thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-434.mp3",
+     "seconds": 7.58,
+     "voice": [
+      0.55,
+      6.91
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's five oh two, here are our top stories.",
+     "id": "open-502",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's five oh two, here are our top stories.",
+     "file": "wempnews/open-502.mp3",
+     "seconds": 6.3,
+     "voice": [
+      0.59,
+      5.69
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's five oh four, weather next.",
+     "id": "close-504",
+     "spoken": "It's five oh four, weather next.",
+     "file": "wempnews/close-504.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.55,
+      2.26
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's five oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-506",
+     "spoken": "It's five oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-506.mp3",
+     "seconds": 7.55,
+     "voice": [
+      0.55,
+      6.88
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's five thirty-one, here are our top stories.",
+     "id": "open-531",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's five thirty-one, here are our top stories.",
+     "file": "wempnews/open-531.mp3",
+     "seconds": 6.4,
+     "voice": [
+      0.59,
+      5.79
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's five thirty-two, weather next.",
+     "id": "close-532",
+     "spoken": "It's five thirty-two, weather next.",
+     "file": "wempnews/close-532.mp3",
+     "seconds": 3.1,
+     "voice": [
+      0.55,
+      2.55
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's five thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-534",
+     "spoken": "It's five thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-534.mp3",
+     "seconds": 7.67,
+     "voice": [
+      0.55,
+      7.0
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's six oh two, here are our top stories.",
+     "id": "open-602",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's six oh two, here are our top stories.",
+     "file": "wempnews/open-602.mp3",
+     "seconds": 6.17,
+     "voice": [
+      0.59,
+      5.58
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's six oh four, weather next.",
+     "id": "close-604",
+     "spoken": "It's six oh four, weather next.",
+     "file": "wempnews/close-604.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.54,
+      2.34
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's six oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-606",
+     "spoken": "It's six oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-606.mp3",
+     "seconds": 7.45,
+     "voice": [
+      0.55,
+      6.79
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's six thirty-one, here are our top stories.",
+     "id": "open-631",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's six thirty-one, here are our top stories.",
+     "file": "wempnews/open-631.mp3",
+     "seconds": 6.4,
+     "voice": [
+      0.59,
+      5.79
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's six thirty-two, weather next.",
+     "id": "close-632",
+     "spoken": "It's six thirty-two, weather next.",
+     "file": "wempnews/close-632.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.54,
+      2.43
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's six thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-634",
+     "spoken": "It's six thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-634.mp3",
+     "seconds": 7.6,
+     "voice": [
+      0.55,
+      6.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's seven oh two, here are our top stories.",
+     "id": "open-702",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's seven oh two, here are our top stories.",
+     "file": "wempnews/open-702.mp3",
+     "seconds": 6.28,
+     "voice": [
+      0.59,
+      5.66
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's seven oh four, weather next.",
+     "id": "close-704",
+     "spoken": "It's seven oh four, weather next.",
+     "file": "wempnews/close-704.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.55,
+      2.46
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's seven oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-706",
+     "spoken": "It's seven oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-706.mp3",
+     "seconds": 7.55,
+     "voice": [
+      0.55,
+      6.89
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's seven thirty-one, here are our top stories.",
+     "id": "open-731",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's seven thirty-one, here are our top stories.",
+     "file": "wempnews/open-731.mp3",
+     "seconds": 6.53,
+     "voice": [
+      0.59,
+      5.91
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's seven thirty-two, weather next.",
+     "id": "close-732",
+     "spoken": "It's seven thirty-two, weather next.",
+     "file": "wempnews/close-732.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.55,
+      2.61
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's seven thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-734",
+     "spoken": "It's seven thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-734.mp3",
+     "seconds": 7.8,
+     "voice": [
+      0.55,
+      7.15
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's eight oh two, here are our top stories.",
+     "id": "open-802",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's eight oh two, here are our top stories.",
+     "file": "wempnews/open-802.mp3",
+     "seconds": 6.1,
+     "voice": [
+      0.59,
+      5.49
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's eight oh four, weather next.",
+     "id": "close-804",
+     "spoken": "It's eight oh four, weather next.",
+     "file": "wempnews/close-804.mp3",
+     "seconds": 2.92,
+     "voice": [
+      0.55,
+      2.37
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's eight oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-806",
+     "spoken": "It's eight oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-806.mp3",
+     "seconds": 7.53,
+     "voice": [
+      0.55,
+      6.86
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's eight thirty-one, here are our top stories.",
+     "id": "open-831",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's eight thirty-one, here are our top stories.",
+     "file": "wempnews/open-831.mp3",
+     "seconds": 6.3,
+     "voice": [
+      0.59,
+      5.69
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's eight thirty-two, weather next.",
+     "id": "close-832",
+     "spoken": "It's eight thirty-two, weather next.",
+     "file": "wempnews/close-832.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.55,
+      2.48
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's eight thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-834",
+     "spoken": "It's eight thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-834.mp3",
+     "seconds": 7.6,
+     "voice": [
+      0.55,
+      6.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's nine oh two, here are our top stories.",
+     "id": "open-902",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's nine oh two, here are our top stories.",
+     "file": "wempnews/open-902.mp3",
+     "seconds": 6.12,
+     "voice": [
+      0.6,
+      5.51
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's nine oh four, weather next.",
+     "id": "close-904",
+     "spoken": "It's nine oh four, weather next.",
+     "file": "wempnews/close-904.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.55,
+      2.41
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's nine oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-906",
+     "spoken": "It's nine oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-906.mp3",
+     "seconds": 7.62,
+     "voice": [
+      0.56,
+      6.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's nine thirty-one, here are our top stories.",
+     "id": "open-931",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's nine thirty-one, here are our top stories.",
+     "file": "wempnews/open-931.mp3",
+     "seconds": 6.4,
+     "voice": [
+      0.59,
+      5.79
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's nine thirty-two, weather next.",
+     "id": "close-932",
+     "spoken": "It's nine thirty-two, weather next.",
+     "file": "wempnews/close-932.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.55,
+      2.61
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's nine thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-934",
+     "spoken": "It's nine thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-934.mp3",
+     "seconds": 7.67,
+     "voice": [
+      0.56,
+      7.0
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's ten oh two, here are our top stories.",
+     "id": "open-1002",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's ten oh two, here are our top stories.",
+     "file": "wempnews/open-1002.mp3",
+     "seconds": 6.3,
+     "voice": [
+      0.59,
+      5.69
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's ten oh four, weather next.",
+     "id": "close-1004",
+     "spoken": "It's ten oh four, weather next.",
+     "file": "wempnews/close-1004.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.54,
+      2.31
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's ten oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-1006",
+     "spoken": "It's ten oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-1006.mp3",
+     "seconds": 7.58,
+     "voice": [
+      0.55,
+      6.91
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's ten thirty-one, here are our top stories.",
+     "id": "open-1031",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's ten thirty-one, here are our top stories.",
+     "file": "wempnews/open-1031.mp3",
+     "seconds": 6.45,
+     "voice": [
+      0.6,
+      5.83
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's ten thirty-two, weather next.",
+     "id": "close-1032",
+     "spoken": "It's ten thirty-two, weather next.",
+     "file": "wempnews/close-1032.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.54,
+      2.51
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's ten thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-1034",
+     "spoken": "It's ten thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-1034.mp3",
+     "seconds": 7.62,
+     "voice": [
+      0.55,
+      6.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's eleven oh two, here are our top stories.",
+     "id": "open-1102",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's eleven oh two, here are our top stories.",
+     "file": "wempnews/open-1102.mp3",
+     "seconds": 6.33,
+     "voice": [
+      0.59,
+      5.73
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's eleven oh four, weather next.",
+     "id": "close-1104",
+     "spoken": "It's eleven oh four, weather next.",
+     "file": "wempnews/close-1104.mp3",
+     "seconds": 3.1,
+     "voice": [
+      0.55,
+      2.53
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's eleven oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-1106",
+     "spoken": "It's eleven oh six. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-1106.mp3",
+     "seconds": 7.83,
+     "voice": [
+      0.56,
+      7.18
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "open",
+     "text": "WEMP News, I'm Joanna Sterling. It's eleven thirty-one, here are our top stories.",
+     "id": "open-1131",
+     "spoken": "W E M P News, I'm Joanna Sterling. It's eleven thirty-one, here are our top stories.",
+     "file": "wempnews/open-1131.mp3",
+     "seconds": 6.58,
+     "voice": [
+      0.59,
+      5.96
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "close",
+     "text": "It's eleven thirty-two, weather next.",
+     "id": "close-1132",
+     "spoken": "It's eleven thirty-two, weather next.",
+     "file": "wempnews/close-1132.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.56,
+      2.71
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    },
+    {
+     "kind": "wxclose",
+     "text": "It's eleven thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.",
+     "id": "wxclose-1134",
+     "spoken": "It's eleven thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, W E M P .",
+     "file": "wempnews/wxclose-1134.mp3",
+     "seconds": 8.0,
+     "voice": [
+      0.56,
+      7.35
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-20"
+    }
+   ]
   }
  ]
 }
