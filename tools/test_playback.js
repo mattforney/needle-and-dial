@@ -1404,6 +1404,53 @@ async function promoJoin(browser) {
   }
   return finish(t, name, problems);
 }
+// The news (src/engine/06-talk.js newsBlock, src/page/06-sounds.js newsPick): WEMP News' newscast is the day's file
+// with the takes that give the time around it, joined into one recording as a promo's parts are: the open for :02,
+// the stories, the close for :04, quiet after it (no chime after the news); the weather between its open and its close
+// for :34 at the half hour; the network's between its own open and close; one whose takes aren't all there, the day's
+// file alone. Whodunit's sweepers stand in for the takes, and a tone for the day's file.
+async function newsJoin(browser) {
+  const sc = { at: end(a.c), first: a.c, lead: 40, len: {} };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [], name = 'news: each newscast between its open and close, WEMP News’ timed for the half hour';
+  const BODY = 20, sr = 24000, n = BODY * sr, body = Buffer.alloc(44 + 2 * n);
+  body.write('RIFF', 0); body.writeUInt32LE(36 + 2 * n, 4); body.write('WAVEfmt ', 8); body.writeUInt32LE(16, 16); body.writeUInt16LE(1, 20); body.writeUInt16LE(1, 22);
+  body.writeUInt32LE(sr, 24); body.writeUInt32LE(2 * sr, 28); body.writeUInt16LE(2, 32); body.writeUInt16LE(16, 34); body.write('data', 36); body.writeUInt32LE(2 * n, 40);
+  for (let i = 0; i < n; i++) body.writeInt16LE(Math.round(9000 * Math.sin(2 * Math.PI * 330 * i / sr)), 44 + 2 * i);
+  await t.ctx.route('http://nd.test/audio/news/**', (r) => r.fulfill({ status: 200, contentType: 'audio/wav', body }));
+  const w = await page.evaluate(async (BODY) => {
+    const K = window.SKY, S = K.STATIONS_ALL.find((s) => s.key === 'wemp'), sw = (K.ANN.whodunit || {}).sweeper || [];
+    if (!S || !S.news) return { err: 'WEMP has no newscast of its own in the station table (news)' };
+    if (sw.length < 3) return { err: 'Whodunit has fewer than three sweepers' };
+    const take = (id, x) => ({ id, file: x.file, end: x.end, v0: 0 });
+    K.ANN[S.news] = { news: [take('wxopen', sw[0]), take('open-702', sw[0]), take('close-704', sw[1]), take('wxclose-706', sw[2]), take('open-731', sw[0]), take('close-732', sw[1]), take('wxclose-734', sw[2]), take('open-802', sw[0])] };
+    K.ANN.nnd = { news: [take('open', sw[1]), take('close', sw[2])] };
+    const seg = (nw, h, hr) => ({ k: 'news', nw, nf: 'test-day.wav', ne: BODY, h, hr, d: 120, dy: '2027-01-11', ns: '1999-01-11' });
+    const ids = (p) => (p.parts ? p.parts.map((x) => x.id) : [p.id]).join(' + ');
+    const top = K.newsPick(S, seg(S.news + '-top', 'top', 7));
+    const picks = { top: ids(top), wx: ids(K.newsPick(S, seg(S.news + '-wx', 'bottom', 7))), net: ids(K.newsPick(S, seg('nnd-top', 'top', 7))), none: ids(K.newsPick(S, seg(S.news + '-top', 'top', 8))) };
+    const e = K.annPrep(S, top, 120);
+    for (let i = 0; i < 200 && !e.ready && !e.failed; i++) await new Promise((r) => setTimeout(r, 100));
+    if (!e.ready) return { err: 'the joined newscast was never ready', picks };
+    const b = new DataView(await window.__T.bytes(e.url)), rate = b.getUint32(24, true), len = (b.byteLength - 44) / 2;
+    const peak = (t0, t1) => { let m = 0; for (let i = Math.max(0, Math.round(t0 * rate)); i < Math.min(len, Math.round(t1 * rate)); i++) m = Math.max(m, Math.abs(b.getInt16(44 + 2 * i, true)) / 32768); return m; };
+    const [o, d, c] = top.parts;
+    K.newsStart(S, seg(S.news + '-top', 'top', 7), { start: Date.now() / 1000 }, 'WEMP news at 0 of 120 s');
+    return { picks, len: len / rate, rate, at: top.parts.map((x) => x.at), end: top.end, open: peak(0.4, o.end - 0.3), gap: peak(o.end + 0.05, d.at - 0.05), day: peak(d.at + 0.5, d.at + BODY - 0.5),
+      gap2: peak(d.at + BODY + 0.05, c.at - 0.05), close: peak(c.at + 0.4, c.at + c.end - 0.3), after: peak(top.end + 0.35, len / rate), chime: e.chime, playing: K.A.src === e.url, log: K.log() };
+  }, BODY).catch((e) => ({ err: String(e) }));
+  if (w.err) problems.push(w.err + (w.picks ? ' ' + JSON.stringify(w.picks) : ''));
+  else {
+    const want = { top: 'open-702 + news/test-day.wav + close-704', wx: 'wxopen + news/test-day.wav + wxclose-734', net: 'open + news/test-day.wav + close', none: 'news/test-day.wav' };
+    for (const [k, v] of Object.entries(want)) if (w.picks[k] !== v) problems.push(`${k}: ${w.picks[k]}, not ${v}`);
+    if (Math.abs(w.len - 122) > 0.01 || w.rate !== 24000) problems.push(`the newscast's recording runs ${w.len.toFixed(2)} s at ${w.rate} Hz; expected 122 s, its slot and 2 s, at 24000`);
+    if (!(w.open > 0.1) || !(w.day > 0.1) || !(w.close > 0.1)) problems.push(`a part missing: open ${w.open.toFixed(3)}, the day's news ${w.day.toFixed(3)}, close ${w.close.toFixed(3)}`);
+    if (!(w.gap < 0.01) || !(w.gap2 < 0.01)) problems.push(`no quiet between the parts: ${w.gap.toFixed(3)}, ${w.gap2.toFixed(3)}`);
+    if (w.chime || !(w.after < 0.002)) problems.push(`sound after the close (a chime?): peak ${w.after.toFixed(4)}`);
+    if (!w.playing || !/→ WEMP news at 0 of 120 s: open-702\+news\/test-day\.wav\+close-704/.test(w.log)) problems.push('the readied newscast should play, and the log say so: ' + (w.log.split('\n').filter((l) => /WEMP news/.test(l)).join(' | ') || 'no line for it'));
+  }
+  return finish(t, name, problems);
+}
 // A promo whose take doesn't fit what's left of its break, a record having run into it (a friend's iPhone, 9 Dec 2026:
 // KRCT's serials promo gave way at 10:30 PM, its voice 9.2 s of the 10 s break): the page says so in its log, which
 // tools/check_log.js reads, and a sweeper takes the break.
@@ -2091,7 +2138,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push([sc.name + ' · ' + opt.label, () => run(browser, sc, opt)]);
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['the Archive out of reach for a minute: please stand by, again three minutes on', () => standbyPlay(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['a server that ignores ranges: three seeks, then on from where it is', () => seekIgnored(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['the Archive out of reach for a minute: please stand by, again three minutes on', () => standbyPlay(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['a server that ignores ranges: three seeks, then on from where it is', () => seekIgnored(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)], ['news: each newscast between its open and close, WEMP News’ timed for the half hour', () => newsJoin(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['soft legal ID read over a concert at the top of the hour', () => softPlay(browser)], ['soft legal ID read over a concert at the top of the hour · iPhone', () => softPlay(browser, IPHONE)],
     ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away', () => softPlay(browser, null, true)], ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away · iPhone', () => softPlay(browser, IPHONE, true)],

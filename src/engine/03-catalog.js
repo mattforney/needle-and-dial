@@ -152,6 +152,15 @@ function parseCatalog(C) {
     // (one held out, one taken off) would draw those days otherwise.
     Object.defineProperty(P, 'holAired', { value: Hc.aired || null, enumerable: false });
   }
+  // The news (src/engine/06-talk.js newsBlock): the week's days with newscasts, by the Eastern date they air (d), each
+  // with the date its news is as of (src) and its pieces (p: "file|seconds" under the piece's key, the seconds where its
+  // voice ends), from catalog/news.json (tools/ndlib.py news_week). Out of the way of what walks the lists, as brk is:
+  // a piece is the station's own recording, played from the site, not an Archive item.
+  if (C.news && C.news.d) {
+    const days = {};
+    for (const [dy, x] of Object.entries(C.news.d)) days[dy] = Object.assign({ src: x.src || '' }, Object.fromEntries(Object.entries(x.p || {}).map(([k, e]) => { const [f, d] = sp(e); return [k, { nf: f, end: +d }]; })));
+    Object.defineProperty(P, 'news', { value: days, enumerable: false });
+  }
   return P;
 }
 

@@ -76,6 +76,7 @@ function onError() {
   if (A.kind === 'media') archiveFailed(A.src);
   if (A.kind === 'media' && archiveDown()) { A.retryKey = PLAY.key; A.retryAt = nowS() + 30; FILL = null; return bridge(); } // not this file's fault: try again in 30 s
   if ((A.kind === 'id' || A.kind === 'imaging') && PLAY.S) { const k = clip('id', PLAY.S); if (A.src !== k.url) return carry(k.url, A.kind, nowS(), k.len, false, `${PLAY.S.call} ${A.kind}: the chime instead`); } // a recording that won't load
+  if (A.kind === 'news' && PLAY.seg && PLAY.seg.k === 'news') { const f = 'audio/news/' + PLAY.seg.nf; if (A.src !== f) return carry(f, 'news', PLAY.start, 0, false, `${PLAY.S.call} news: its day's file straight, the joined newscast wouldn't play`); } // then the interval signal
   if (filling() && A.src === ia(FILL.cur.it.id, FILL.cur.it.f)) { BAD.add(A.src); return startFiller(FILL.why, FILL.done); } // plan the rest again without it
   if (A.kind === 'media' && isMedia(PLAY.seg) && A.src === ia(PLAY.seg.id, PLAY.seg.f)) {
     const n = A.retries[PLAY.key] = (A.retries[PLAY.key] || 0) + 1;
@@ -103,6 +104,7 @@ function startSeg(S, c, cont) {
   if (lost) TROUBLE = troubleFor(S, seg, lost.t);
   else if (isMedia(seg)) carry(ia(seg.id, seg.f), 'media', c.start, 0, false, what, seg, cont);
   else if (seg.k === 'id' || seg.k === 'imaging') annStart(S, seg, c, cont && c.off > 0.5, what); // after a recording that ran late, from the start
+  else if (seg.k === 'news') newsStart(S, seg, c, what);
   else { const k = clip('interval', S); carry(k.url, 'interval', c.start, k.len, true, what); }
   clip('id', S); clip('interval', S); annAhead(S, c);
   setMediaSession(S, seg);

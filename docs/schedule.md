@@ -310,6 +310,19 @@ catalogs hold no weeks yet.
   back. A station's catalog gives its shows and clocks, the grid's slots with each night's episode, and the fill.
   `tools/test_talk.js` holds a test week to the rules.
 
+  **The news** (built: `newsBlock` in `src/engine/06-talk.js`; Matt's calls of 10 Dec 2026, in the doc "840: WEMP and
+  KOTW, imaging and a sample news day"). A station whose line in `src/stations.json` names its newscast (`news`: WEMP's
+  `wempnews`) takes the day's news in its breaks. At the top of the hour, after the legal ID: NND News Radio 2:00, WEMP
+  News 2:00, commercials, the weather 1:00, then the liner. At the half hour, in the break that holds it from :29:50
+  (or from where a break starting later does, up to :31:00): the same with 1:00 of each. Each day's newscasts are
+  written as of midnight Eastern and air that day, from `catalog/news.json` (a week's days go into its snapshot:
+  `tools/ndlib.py news_week`); the page plays each between its anchor's open and close, WEMP News' giving the time
+  (:02, :04 and :06; :31, :32 and :34), and the build carries the files from `audio/news/`. So a break gets the news
+  only where it holds the whole block at those times; a break that can't, and a day without news, keeps its fill, and
+  the shows never move for it. In the draft of the week of 21 Dec 2026, most hours get both. The exceptions: the half
+  hour's news fits no break in Heather Wade's, Midnight in the Desert's or RM World Travel's hours, and only 6 of
+  Imus's 15; and the top of the hour's fits only about half of Heather Wade's hours, where her own breaks are short.
+
   **A show on its own points** (Matt's calls of 11 and 12 Dec 2026: real clocks can't be had for shows long off the
   air, so measure the recordings and make our own). Where a slot's pieces carry `due`, the seconds after the slot's
   start at which each is due, the show takes its breaks where its own were, not on a clock: the drafter cuts its
@@ -338,8 +351,8 @@ catalogs hold no weeks yet.
   he heard through, what he called to cut is cut: 55 minutes of the 2 hours 5.
 - **Coast to Coast AM only as Art Bell's show.** Each night is tied to one date, its Art Bell show's: 2026's calendar is
   1998's and 2027's is 1999's, so where the library allows, a night plays the show of the same date and weekday 28 years
-  before. The night's news update (written from that date's sources, for Matt's approval) and its weather (NOAA's
-  records of that night and the next day) come from the same date. One update a night, at the top of each hour.
+  before. The day's news (written from that date's sources, for Matt's approval) and its weather (NOAA's records of
+  that night and the next day) come from the same date: at the top of each hour and at the half hour (The news, above).
 - **Weeknights, 1 to 5 AM Eastern, are Art Bell's** (Matt's calls of 10 Dec 2026: 1 to 6 AM, the hours his show aired in
   the 1990s; then 1 to 5, since the nights on the Archive don't fill five hours and a talk station's broadcast day
   begins at 5 AM): Monday to Friday nights, each block the morning after its night's date. `tools/wemp_draft.py` drafts them from
