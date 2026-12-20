@@ -13,7 +13,7 @@
 //   - Central time as the time-zone database has it (America/Chicago), for 30 years.
 //   node tools/test_sun.js
 'use strict';
-const { sunAt, centralOffset, ottumwaDay, daytimerDay, daytimerOn, DAY } = require('../src/engine.js');
+const { sunAt, centralOffset, ottumwaDay, daytimerDay, daytimerOn, holds, frameDaytimer, weekStart, weekLen, weekOf, DAY } = require('../src/engine.js');
 let fail = 0;
 const bad = (m) => { fail++; console.log('FAIL', m); };
 const dayOf = (y, m, d) => Date.UTC(y, m - 1, d) / 1000 / DAY;
@@ -75,5 +75,46 @@ for (let D = dayOf(2026, 1, 1); D < dayOf(2031, 1, 1); D++) {
     }
   }
 }
-console.log(fail ? `${fail} failures` : `sun: Ottumwa's sunrise and sunset, KOTW's sign-on and sign-off every day for five years, Central time for 30: all held`);
+// Who has 840: the daytimer from its sign-on to its sign-off, the night station the rest, any other station always.
+{
+  const D = dayOf(2026, 12, 14), [on, off] = daytimerDay(D), day = { sun: 'day' }, night = { sun: 'night' }, other = {};
+  for (const t of [on - 1, on, off - 1, off]) {
+    if (holds(day, t) === holds(night, t)) bad(`${clock(local(t))}: both stations, or neither, have 840`);
+    if (!holds(other, t)) bad('a station off the sun-shared frequency is off the air');
+  }
+  if (!holds(day, on) || holds(day, off) || holds(night, on) || !holds(night, off)) bad('840 changes hands the wrong way round');
+}
+// The daytimer's week as heard: off the air outside its days; each day its sign-on from the minute it may sign on, its
+// own week between, cut to fit, its sign-off ending on the minute it must be off; a recording cut at its start plays
+// on from where it would be by then. Weeks on standard time and on daylight time, and the week the clocks go back.
+for (const monday of ['2026-12-14', '2027-06-21', '2027-11-01']) {
+  const week = weekOf(monday), base = weekStart(week), L = weekLen(week);
+  const so = [{ k: 'prog', id: 'so', f: 'announce.mp3', d: 40 }, { k: 'prog', id: 'so', f: 'anthem.mp3', d: 75 }];
+  const sf = [{ k: 'prog', id: 'sf', f: 'announce-off.mp3', d: 35 }, { k: 'prog', id: 'sf', f: 'anthem.mp3', d: 75 }];
+  // the station's own week: an hour-long recording each hour, starting 2 s into it after a 2 s load gap
+  const own = [];
+  for (let s = 0; s < L; s += 3600) own.push({ k: 'prog', id: 'show', f: `hour-${s / 3600}.mp3`, s, d: Math.min(3600, L - s), skip: 2, out: 3600, lead: 2 });
+  const P = { signon_kotw: so, signoff_kotw: sf }, segs = frameDaytimer({ key: 'kotw', sun: 'day' }, week, P, own);
+  let t = 0, days = 0;
+  for (const g of segs) { if (g.s !== t || !(g.d > 0)) { bad(`${monday}: the week breaks at ${g.s} (want ${t})`); break; } t = g.s + g.d; }
+  if (t !== L) bad(`${monday}: the week ends at ${t}, not ${L}`);
+  for (let D = Math.floor(base / DAY) - 1; D * DAY < base + L; D++) {
+    const [on, off] = daytimerDay(D).map((x) => x - base);
+    if (off <= 0 || on >= L) continue;
+    days++;
+    const at = (x) => segs.find((g) => g.s <= x && x < g.s + g.d);
+    if (at(on - 1).k !== 'off' || at(off).k !== 'off' && off < L) bad(`${ymd(D)}: on the air outside its sign-on and sign-off`);
+    const first = segs.find((g) => g.s === on), last = segs.find((g) => g.s + g.d === off);
+    if (!first || first.k !== 'signon' || first.f !== 'announce.mp3') bad(`${ymd(D)}: the day doesn't open with its sign-on at ${clock(local(on + base))}`);
+    if (!last || last.k !== 'signoff' || last.f !== 'anthem.mp3') bad(`${ymd(D)}: the day doesn't end with the sign-off's anthem at ${clock(local(off + base))}`);
+    const inner = segs.filter((g) => g.s >= on + 115 && g.s + g.d <= off - 110);
+    if (inner.some((g) => g.k !== 'prog' || g.id !== 'show')) bad(`${ymd(D)}: something other than its own week between sign-on and sign-off`);
+    const cut = inner[0];
+    if (cut) { const o = own.find((g) => g.f === cut.f), want = o.skip + Math.max(0, cut.s - o.s - o.lead); if (Math.abs(cut.skip - want) > 1e-6 || cut.lead) bad(`${ymd(D)}: the recording cut at sign-on picks up at ${cut.skip}, not ${want}`); }
+    const end = inner[inner.length - 1];
+    if (end && end.out != null && end.out - end.skip > end.d + 1e-6) bad(`${ymd(D)}: the recording cut at sign-off runs past its stretch`);
+  }
+  if (days !== 7) bad(`${monday}: ${days} days on the air`);
+}
+console.log(fail ? `${fail} failures` : `sun: Ottumwa's sunrise and sunset, KOTW's sign-on and sign-off every day for five years, Central time for 30, who has 840, the daytimer's framed week: all held`);
 process.exit(fail ? 1 : 0);

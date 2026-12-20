@@ -119,7 +119,7 @@ const SNAPS = loadSnapshots(WEEKS.map((w) => assembleWeek(w, PARTS))), PARTS_AT_
 // ?softid=1 or 0: every week with the soft legal ID (src/engine.js softWeek) or without it, to hear it before its week
 // comes, or the old way after. This listener's schedule for its stations then differs from everyone else's.
 const SOFTID = QS.get('softid') === '1' ? true : QS.get('softid') === '0' ? false : null;
-const SCH = schedulerFor(SNAPS, { soft: SOFTID, wants: (w) => { if (!LATER.length || weekOf(LATER[0].from) > w) return false; fetchLater(); return true; } });
+const SCH = schedulerFor(SNAPS, { soft: SOFTID, wants: (w) => { if (!LATER.length || weekOf(LATER[0].from) > w) return false; fetchLater(); return true; }, waiting: (w) => LATER.length > 0 && weekOf(LATER[0].from) <= w });
 if (SOFTID != null) dlog(`the soft legal ID ${SOFTID ? 'on' : 'off'} in every week (?softid=${SOFTID ? 1 : 0})`);
 // A new station whose catalog this week's snapshot doesn't carry yet (Mission Control or the Jukebox, before its
 // first week) isn't on the air: it stays off the dial until a week that has it. The Jukebox's records come in a

@@ -140,8 +140,22 @@ def main():
     if a.lines:
         d = json.load(open(os.path.join(ROOT, a.lines), encoding='utf-8'))
         S0 = d['station']; st = [S0]
-        lines = [{'id': S0['key'] + ':' + L['id'], 'station': S0['key'], 'kind': L['kind'],
-                  'text': re.sub(rf"\b{S0['call']}\b", ' '.join(S0['call']), L['text'])} for L in d['lines']]
+        # A draft for several stations at once (840's two, and their newscasts) names every set of call letters
+        # in "calls"; "pron" gives Kokoro's phonemes for words its own guess gets wrong ("Ottumwa"), used only
+        # for what the voice says, so the page shows the words as written.
+        calls, pron = d.get('calls') or [S0['call']], d.get('pron') or {}
+
+        def spell(t):
+            for c in calls:
+                t = re.sub(rf"\b{c}\b", ' '.join(c), t)
+            return t
+
+        def say(t):
+            for w, ph in pron.items():
+                t = re.sub(rf"\b{re.escape(w)}\b", f'[{w}](/{ph}/)', t)
+            return t
+        lines = [{'id': S0['key'] + ':' + L['id'], 'station': S0['key'], 'kind': L['kind'], 'text': spell(L['text']),
+                  **({'say': say(spell(L['text']))} if say(L['text']) != L['text'] else {})} for L in d['lines']]
     else:
         st = stations()
         lines = [{'id': 'lineup', 'station': None, 'kind': 'lineup', 'text': LINEUP}]
@@ -175,7 +189,7 @@ def render(v, lines, kokoro, phon, manifest, notes, a, np, sf):
     voices = []
     for L in lines:
         parts, ps = [], []
-        for r in pipe(spoken(L['text']), voice=voice, speed=a.speed):
+        for r in pipe(spoken(L.get('say') or L['text']), voice=voice, speed=a.speed):
             if r.audio is not None:
                 parts.append(r.audio.detach().cpu().numpy() if hasattr(r.audio, 'detach') else np.asarray(r.audio))
             ps.append(r.phonemes)

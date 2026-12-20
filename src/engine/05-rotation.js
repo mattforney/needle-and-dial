@@ -7,7 +7,7 @@ STATIONS.forEach(S => { S.fLabel = S.band === 'AM' ? String(S.f) + ' AM' : S.ban
 const nameOf = (S) => (S.name === S.call ? S.tag : S.name);
 // Whether a week's catalog gives a station anything to play: Mission Control's tapes, a music station's records,
 // 6925's shows (pool); the old-time radio stations always have theirs.
-const onAir = (S, P) => (S.type === 'feed' ? (P.tapes || []).length : S.type === 'talk' ? talkSlots(S, P).length : S.songs ? (P[S.songs] || []).length : S.pool ? (P[S.pool] || []).length : 1) > 0;
+const onAir = (S, P) => (S.type === 'feed' ? (P.tapes || []).length : S.type === 'talk' ? talkSlots(S, P).length || (S.sun === 'day' ? (P['signon_' + S.key] || []).length : 0) : S.songs ? (P[S.songs] || []).length : S.pool ? (P[S.pool] || []).length : 1) > 0;
 
 // spaced (spaceWeek): each new round of a station's programs starts with half of them that weren't among the last
 // round's final half, so none comes back sooner than half a round on (an old-time radio series' episodes, within
@@ -56,7 +56,10 @@ function programStream(S, P, r, spaced, recent = []) {
 // soft: whether a program running through the top of the hour has its legal ID read over it, on a station marked
 // softId (softWeek); true or false whatever the week's date, or left out for the week's own. before: what the station
 // started late in the week before (spacingBefore), which the spacing keeps from coming back too soon after the boundary.
-function buildStation(S, week, P, soft, before) { return promoPass(S, week, P, S.type === 'feed' ? buildFeed(S, week, P) : S.type === 'talk' ? buildTalk(S, week, P) : buildWeek(S, week, P, soft, before)); }
+function buildStation(S, week, P, soft, before) {
+  const w = promoPass(S, week, P, S.type === 'feed' ? buildFeed(S, week, P) : S.type === 'talk' ? buildTalk(S, week, P) : buildWeek(S, week, P, soft, before));
+  return S.sun === 'day' ? frameDaytimer(S, week, P, w) : w; // the daytimer: on the air from sunrise to sunset (06-sun.js)
+}
 function buildWeek(S, week, P, soft, before) {
   const L = weekLen(week); // 168 hours, or 167 or 169 in a week the clocks change
   soft = !!S.softId && (soft == null ? softWeek(week) : !!soft);

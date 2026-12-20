@@ -10,7 +10,24 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, and read whole nightnews nighttalk dayprograms dayservice)
+        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, read whole nightnews nighttalk dayprograms dayservice, and the fourth pass artbell nighthosts spots smalltown dayshows, the fifth pass mornings weekends features, the sixth deal imus limbaugh leykis hendrie downloads, and the seventh laporte and, WEMP's shows measured for their clocks, clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c, a show's sting under its host's voice, stings_limbaugh, copies of a recording the weekly check found gone, copies, and the Christmas stories' writers against LibriVox, christmaswriters)
+        required: false
+        default: ''
+      week:
+        # The weekly measuring run (Matt's go-ahead of 18 Dec 2026): a Monday, YYYY-MM-DD, the week after next. WEMP's
+        # week is drafted as it would be, from the weeks before it in catalog/wemp.json (tools/wemp_week.py --check), and
+        # the recordings it plays that the clocks survey hasn't measured join its sample (research/wemp/week_plan.py):
+        # their shows' parts run, each measuring all its recordings again with them, and Limbaugh's stings with his.
+        # Every recording it plays is measured for its level too (tools/loudness_survey.js). Once that's saved, the week
+        # is drafted for the air (Matt's go-ahead of 19 Dec 2026, "make WEMP's week build itself"): Leykis's station
+        # breaks found (research/wemp/leykis_find.py --cuts), the listening page's clips for the week's days where a
+        # finder can't decide, the week into catalog/wemp.json from WEMP's first week on, checked as the Saturday chain
+        # will draft it (tools/test_next_week.py), and saved to the branch the run is on.
+        required: false
+        default: ''
+      first:
+        # For a test or a preview on a branch: WEMP's first week, in place of src/stations.json's "start".
+        description: "With week: WEMP's first week, in place of the station table's (a test or a preview on a branch)"
         required: false
         default: ''
 
@@ -24,19 +41,50 @@ concurrency:
 jobs:
   parts:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     outputs:
       parts: ${{ steps.parts.outputs.parts }}
+      leykis_days: ${{ steps.week.outputs.leykis_days }}
+      hendrie_days: ${{ steps.week.outputs.hendrie_days }}
     steps:
+      - if: ${{ inputs.week != '' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - id: week
+        if: ${{ inputs.week != '' }}
+        env:
+          WEEK: ${{ inputs.week }}
+        run: |
+          [[ "$WEEK" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "week: a Monday, YYYY-MM-DD, not $WEEK"; exit 1; }
+          d="$RUNNER_TEMP/drafts"; mkdir -p "$d"
+          # The week as it would be drafted, from the weeks before it; one that fails its checks is measured all the same
+          python3 tools/wemp_week.py "$WEEK" --check --drafts "$d" || echo "::warning::WEMP's week of $WEEK fails its checks as drafted: its recordings are measured all the same"
+          mkdir -p sample/research/wemp levels
+          python3 research/wemp/week_plan.py --week "$WEEK" --drafts "$d" --output "$GITHUB_OUTPUT" --days --levels levels/levels.json
+          cp research/wemp/clocks_sample.json sample/research/wemp/
+      - if: ${{ inputs.week != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: library-sample
+          path: sample/
+      - if: ${{ inputs.week != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: week-levels
+          path: levels/
       - id: parts
         env:
           PARTS: ${{ inputs.parts }}
+          WEEK: ${{ inputs.week }}
+          WEEKPARTS: ${{ steps.week.outputs.parts }}
         run: |
           python3 - <<'EOF'
           import json, os, sys
           every = 'otr storytime nocturne tapers freeform gramophone'.split()
-          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice'.split()  # the second pass (5 Dec), only when asked
-          asked = os.environ['PARTS'].split() or every
+          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice artbell nighthosts spots smalltown dayshows mornings weekends features deal imus limbaugh leykis hendrie downloads laporte clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c clocks_laporte stings_limbaugh copies christmaswriters'.split()  # the second pass (5 Dec) on, only when asked
+          asked = json.loads(os.environ['WEEKPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:
               sys.exit(f'unknown part {" ".join(bad)}: one or more of {" ".join(every + later)}')
@@ -47,8 +95,9 @@ jobs:
 
   survey:
     needs: parts
+    if: ${{ needs.parts.outputs.parts != '[]' }} # a week with nothing new to measure
     runs-on: ubuntu-latest
-    timeout-minutes: 120 # the Gramophone's 1,200 records take about 45 minutes, a request each
+    timeout-minutes: 300 # a request an item: the Gramophone's 1,200 records take about 45 minutes, Art Bell's 5,200 items about two hours
     strategy:
       fail-fast: false # one part failing keeps the others' results
       matrix:
@@ -58,7 +107,19 @@ jobs:
         with:
           ref: ${{ github.ref }}
           persist-credentials: false
-      - run: python3 research/library/survey.py "$PART"
+      - if: ${{ inputs.week != '' }} # the sample with the week's recordings in it
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: library-sample
+          path: .
+      # The seventh pass's parts measure recordings (research/wemp/clocks.py): ffmpeg to decode them, numpy to measure.
+      - name: Install ffmpeg and numpy
+        if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') }}
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg python3-numpy
+      - run: |
+          if [[ "$PART" == clocks_* ]]; then python3 research/wemp/clocks.py "${PART#clocks_}"
+          elif [[ "$PART" == stings_* ]]; then python3 research/wemp/stings.py "${PART#stings_}"
+          else python3 research/library/survey.py "$PART"; fi
         env:
           PART: ${{ matrix.part }}
       - name: Gather the results
@@ -73,13 +134,109 @@ jobs:
           path: results/
           if-no-files-found: ignore
 
+  # Every recording WEMP's week plays, measured for its level (tools/loudness_survey.js: one at a time, skipping any
+  # measured before), into catalog/measurements.json, so the Saturday chain's Archive check finds them measured: it
+  # measures what's new in next week, and a week of WEMP is some 80 hours of recordings.
+  levels:
+    needs: parts
+    if: ${{ inputs.week != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: week-levels
+          path: ${{ runner.temp }}/levels
+      - name: Measure the week's recordings
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+          node tools/loudness_survey.js selftest
+          node tools/loudness_survey.js measure "$RUNNER_TEMP/levels/levels.json" catalog/measurements.json --retry-errors
+          mkdir -p results/catalog && cp catalog/measurements.json results/catalog/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: library-levels
+          path: results/
+
   save:
-    needs: survey
+    needs: [survey, levels]
     if: ${{ !cancelled() }} # what the parts that finished found, even when one didn't
     permissions:
       contents: write
     uses: ./.github/workflows/save-results.yml
     with:
       artifact: library-*
-      files: research/library/*.json.gz research/library/*.md
+      files: research/library/*.json.gz research/library/*.md research/wemp/clocks_sample.json catalog/measurements.json
       message: 'Library survey results [skip ci]'
+
+  # The week drafted for the air, from what's just been saved: Leykis's station breaks found from Matt's calls (his
+  # airchecks' breaks cut), the listening page's clips for the week's days where the finders can't decide (a day not
+  # checked keeps WEMP's clock), and the week into catalog/wemp.json from WEMP's first week on (tools/wemp_week.py:
+  # before then, or once the week has its snapshot, it says so and drafts nothing). The week is drafted and checked
+  # as the Saturday chain will draft it, in a scratch copy, before anything is saved: a week that fails isn't saved, so
+  # it can't hold up the chain's snapshot of every station.
+  week:
+    needs: [parts, save]
+    if: ${{ !cancelled() && inputs.week != '' && needs.parts.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }} # as saved just now
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Find the breaks, and draft the week
+        id: draft
+        env:
+          WEEK: ${{ inputs.week }}
+          FIRST: ${{ inputs.first }}
+          LEYKIS_DAYS: ${{ needs.parts.outputs.leykis_days }}
+          HENDRIE_DAYS: ${{ needs.parts.outputs.hendrie_days }}
+        run: |
+          python3 tools/wemp_week.py "$WEEK" --due ${FIRST:+--first "$FIRST"} || { echo "Nothing to draft."; exit 0; }
+          python3 research/wemp/leykis_find.py --data research/library --cuts --checks research/wemp/leykis_checks.json --days "$LEYKIS_DAYS"
+          python3 research/wemp/hendrie_find.py --data research/library --checks research/wemp/hendrie_checks.json --nights "$HENDRIE_DAYS"
+          python3 tools/wemp_week.py "$WEEK" ${FIRST:+--first "$FIRST"}
+          echo "drafted=yes" >> "$GITHUB_OUTPUT"
+      - name: Check the week as the Saturday chain will draft it
+        if: steps.draft.outputs.drafted == 'yes'
+        env:
+          WEEK: ${{ inputs.week }}
+        run: |
+          # The Saturday before the week, at noon UTC: its next week is this one
+          sat=$(python3 -c 'import datetime, os; print(datetime.date.fromisoformat(os.environ["WEEK"]) - datetime.timedelta(days=2))')
+          ND_NOW="${sat}T12:00:00Z" python3 tools/test_next_week.py
+      - name: Hand the week to the job that saves it
+        if: steps.draft.outputs.drafted == 'yes'
+        run: |
+          mkdir -p results
+          cp --parents catalog/wemp.json research/wemp/week.md research/wemp/cuts.json research/wemp/leykis_checks.json research/wemp/hendrie_checks.json results/ 2>/dev/null || true
+          ls -R results
+      - if: steps.draft.outputs.drafted == 'yes'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wemp-week
+          path: results/
+    outputs:
+      drafted: ${{ steps.draft.outputs.drafted }}
+
+  save-week:
+    needs: week
+    if: ${{ !cancelled() && needs.week.outputs.drafted == 'yes' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: wemp-week
+      files: catalog/wemp.json research/wemp/week.md research/wemp/cuts.json research/wemp/leykis_checks.json research/wemp/hendrie_checks.json
+      message: "WEMP's week of ${{ inputs.week }}, drafted, and its clips [skip ci]"
