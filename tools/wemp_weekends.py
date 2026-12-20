@@ -29,7 +29,8 @@ to midnight, and its third in the next week's Monday midnight to 1 AM. Its recor
 2.6 hours of a three-hour show), so it plays on its own points (tools/wemp_points.py night()): each hour of the show an
 hour of the slot, from where the hour begins in the recording (CLOCKS: measured by research/wemp/clocks.py where its
 hours open; else its thirds), cut in three at its pauses, from :06 to :59. The first week's hour after midnight is the
-third hour of the Midnight in the Desert of the Sunday before it, drafted for that alone.
+third hour of the Midnight in the Desert of the Sunday before it, drafted for that alone, or, with --aired, the one the
+week before aired.
 
 Heather Wade's episodes come from the fifth survey pass (DATA/weekends.json.gz, research/library/survey.py's weekends
 part): her own uploads, a recording a night, under CC BY-NC-ND. Her shows aired on weeknights, so a weekend night takes
@@ -79,7 +80,10 @@ reads DIR's weekends.json.gz, artbell.json.gz and laporte.json.gz (a show withou
 the clocks surveys' clocks_mitdbell.json.gz and clocks_wade.json.gz (without them, those shows play whole),
 the weeknights' and weekdays' drafts (DRAFTS/weeknights.json, DRAFTS/weekdays.json) for Friday's Bell and
 Limbaugh, and writes OUT/weekends.json (the shows and each week's weekend slots, as catalog/wemp.json has them) and
-OUT/weekends.md (the weekends, for reading). Nothing here goes on the air: WEMP's catalog needs its fill, its recordings'
+OUT/weekends.md (the weekends, for reading). With --aired CATALOG (catalog/wemp.json's form), the weeks it holds before
+the first Monday count as aired (tools/wemp_week.py): no night or day they played is drafted again, and the first
+week's hour after midnight goes on with the Midnight in the Desert the week before played on its Sunday (none, if it
+played none; if the catalog doesn't hold that week, one drafted for that alone, as without it). Nothing here goes on the air: WEMP's catalog needs its fill, its recordings'
 levels and the word screens first.
 """
 import argparse, datetime as dt, gzip, json, os, re, statistics, sys
@@ -380,16 +384,22 @@ def heard(p):
     return sum(b - a for a, b in map(stretch, p))
 
 
-def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, clocks=None, wade_cuts=None, wade_joins=None, maxa_pts=None, own_c2c=None):
+def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, clocks=None, wade_cuts=None, wade_joins=None, maxa_pts=None, own_c2c=None,
+          history=None, sunday=None):
     """The weekend slots of the weeks from monday: the catalog's shows and each week's slots, a row a slot, and what's
     left out for want of a survey. artbell: the fourth pass's best night of each date; laporte: the seventh pass's best
     day of each date of The Tech Guy; clocks: the clocks survey's measure of Midnight in the Desert; wade_cuts: each of
     Heather Wade's nights' breaks, as wemp_points.pods_load() finds them ({(item, file): cuts or None}); wade_joins:
     where Matt heard her breaks in a recording that has them cut out ({(item, file): [seconds, ...]}); maxa_pts: RM
-    World Travel's hours' cuts and joins, as maxa_points() finds them."""
+    World Travel's hours' cuts and joins, as maxa_points() finds them; history, sunday: what the weeks before played, and
+    the Midnight in the Desert the week before played on its Sunday ('' none, None no week before), wemp_points.aired()'s."""
     wade, maxa = wade_days(survey), maxa_days(survey)
-    sh, out, rows, used, used_maxa, used_lap, said, carry = {}, {}, [], set(), set(), set(), {}, {}
+    history = history or {}
+    used = {d for k in WADE_SHOWS for d in history.get(k, ())}
+    used_maxa, used_lap = set(history.get(MAXA[0], ())), set(history.get(LAPORTE[0], ()))
+    sh, out, rows, said, carry = {}, {}, [], {}, {}
     used_bell = {s['dt'] for wk in (nights.get('weeks') or {}).values() for s in wk}  # none of the weeknights' again
+    used_bell |= {d for k in WN.BELL_SHOWS for d in history.get(k, ())}  # nor any night the weeks before played
     if artbell is None:
         said['bell'] = "no survey of Art Bell's nights"
     lclock = None
@@ -529,7 +539,13 @@ def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, c
                 rows.append({'slot': 'bell sunday', 'week': wk, 'day': sun.isoformat(), 'date': None})
         if slots:
             out[wk] = slots
-    if artbell is not None and weeks:
+    if artbell is not None and weeks and sunday:
+        # The first week's hour after midnight: the third hour of the one the week before aired on its Sunday
+        if sunday not in artbell:
+            raise SystemExit(f'the Midnight in the Desert aired the Sunday before {monday}, {sunday}, is not in the survey of his nights')
+        p, row = mitd_night(artbell[sunday], clocks)
+        carry[0] = (sunday, p, row)
+    elif artbell is not None and weeks and sunday is None:
         # The first week's hour after midnight: the third hour of the Sunday before's, drafted for that alone (after the
         # weeks' own, so theirs are as they'd be without it)
         before = monday - dt.timedelta(days=1)
@@ -653,10 +669,12 @@ def main():
     ap.add_argument('--data', default=os.path.join(ROOT, 'research', 'library'), help="the fifth survey pass's weekends.json.gz is here")
     ap.add_argument('--drafts', default=os.path.join(ROOT, 'research', 'wemp'), help='weeknights.json and weekdays.json are here')
     ap.add_argument('--out', default=os.path.join(ROOT, 'research', 'wemp'))
+    ap.add_argument('--aired', help="a catalog whose weeks before the first Monday count as aired (catalog/wemp.json's form)")
     a = ap.parse_args()
     monday = dt.date.fromisoformat(a.monday)
     if monday.weekday():
         sys.exit(f'{a.monday} is not a Monday')
+    history, sunday = WP.aired(a.aired, monday, MITD[0])
     with gzip.open(os.path.join(a.data, 'weekends.json.gz'), 'rt', encoding='utf-8') as f:
         survey = json.load(f)
     more = {}
@@ -679,7 +697,7 @@ def main():
     wade_joins = {k: j for k, calls in WP.heard_calls(heard).items() if (j := WP.called_breaks(calls))}
     maxa_pts = maxa_points(a.data, os.path.join(ROOT, 'research', 'wemp', 'maxa_heard.json'))
     cat, rows, said = draft(monday, a.weeks, survey, drafts['weeknights'], drafts['weekdays'], more.get('artbell'), more.get('laporte'), clocks,
-                            wade_cuts, wade_joins, maxa_pts, own_c2c=WN.own_breaks(a.data))
+                            wade_cuts, wade_joins, maxa_pts, own_c2c=WN.own_breaks(a.data), history=history, sunday=sunday)
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekends.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)
