@@ -6,7 +6,8 @@ the last KEEP_DAYS days, and their manifest (tools/news/record.py's, a day at a 
 the files a day airs (tools/news/approve.py), and the build fetches those from the branch (tools/build.py news_audio).
 
   python3 tools/news/store.py get STORE_DIR              # the branch as it is, into a directory (approve.py's)
-  python3 tools/news/store.py todo STORE_DIR DAY ...     # "days=" the days whose copy the store hasn't recorded as it stands
+  python3 tools/news/store.py todo STORE_DIR [DAY ...]   # "days=" the days whose copy the store hasn't recorded as it stands
+                                                         # (every day with copy from KEEP_DAYS back, without DAYs)
   python3 tools/news/store.py add RUN_DIR STORE_DIR      # a recording into the store (.github/workflows/news.yml)
 """
 import datetime, json, os, re, shutil, subprocess, sys, tempfile
@@ -42,7 +43,7 @@ def add(run, store, today=None, catalog=None):
     new = json.load(open(os.path.join(run, 'manifest.json'), encoding='utf-8'))
     days = {dy: x for dy, x in old.get('days', {}).items() if dy >= first}
     for dy, x in new['days'].items():
-        days[dy] = dict(x, made=new.get('made'))
+        days[dy] = dict(x, made=new.get('made') or old.get('days', {}).get(dy, {}).get('made'))  # a day kept whole keeps its own
         for p in x['pieces'].values():
             shutil.copyfile(os.path.join(run, p['file']), os.path.join(store, p['file']))
     named = aired(catalog)
@@ -104,19 +105,27 @@ def get_all(dest):
         subprocess.run(['tar', '-xf', tar, '-C', dest], check=True)
 
 
+def recorded(where, day, c):
+    """The pieces of a day the store has recorded from its copy as it stands (newscopy.read: the same stories, their
+    names said the same way), by key: their manifest entries."""
+    sm = os.path.join(where, 'manifest.json')
+    rec = json.load(open(sm, encoding='utf-8'))['days'].get(day, {}).get('pieces', {}) if os.path.exists(sm) else {}
+    return {k: e for k, e in rec.items() if k in c['p'] and e.get('copy') == c['p'][k]['hash'] and os.path.exists(os.path.join(where, e['file']))}
+
+
 def todo(where, days):
-    """The days whose copy the store hasn't recorded as it stands: a piece missing, or recorded from other copy."""
+    """The days whose copy the store hasn't recorded as it stands: a piece missing or recorded from other copy, or the
+    day's date line changed."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import newscopy
     sm = os.path.join(where, 'manifest.json')
     have = json.load(open(sm, encoding='utf-8'))['days'] if os.path.exists(sm) else {}
-    out = []
+    said, out = newscopy.voices(), []
     for day in days:
         if not os.path.exists(newscopy.path(day)):
             continue
-        c, _ = newscopy.read(day)
-        rec = have.get(day, {}).get('pieces', {})
-        if any(rec.get(k, {}).get('copy') != p.get('hash') for k, p in c['p'].items()) or set(rec) != set(c['p']):
+        c, _ = newscopy.read(day, said)
+        if set(recorded(where, day, c)) != set(c['p']) or have.get(day, {}).get('src') != c['src']:
             out.append(day)
     return out
 
@@ -134,9 +143,10 @@ def main():
 
 
 def newscopy_days(args):
+    """The days asked for, or every day with copy from KEEP_DAYS back (a change to news/pron.txt can touch any)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import newscopy
-    return newscopy.days_of(' '.join(args))
+    return newscopy.days_of(' '.join(args)) if args else newscopy.copy_days((eastern_today() - datetime.timedelta(days=KEEP_DAYS)).isoformat())
 
 
 if __name__ == '__main__':

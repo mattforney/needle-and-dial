@@ -1,0 +1,9 @@
+# How the anchors say names their voices would get wrong, for every day's news (docs/news.md). A line a name, as in
+# tools/voices/scripts.txt: "pron: Words /phonemes/", in Kokoro's phonemes (misaki's: O is the "oh" of "go", ɑ the "ah"
+# of "father", ˈ before the stressed syllable), and a second /.../ for British voices where it differs. A day's own
+# "pron:" lines (before its first piece) win over these, and these over the scripts'. A piece is recorded again when a
+# line here changes how a name in it is said (newscopy.read's hash).
+
+# 15 Dec 2026's sample day (Matt, 20 Dec 2026): Giuliani was "jih-YOO-lee-AH-nee", LoBiondo "low-bye-ON-doh"
+pron: Giuliani /ʤuliˈɑni/
+pron: LoBiondo /lObiˈɑndO/

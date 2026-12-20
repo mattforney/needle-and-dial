@@ -16,18 +16,24 @@ sounders under the opens, audio/sounders), so a piece's copy is its stories alon
 
     Sources: AP, 10 Jan · ...
 
+How a name is said: tools/voices/scripts.txt's "pron:" lines for every station and the anchor's own (voices()), then
+news/pron.txt's for every day, then the day's own before its first piece, each winning over the one before. A piece's
+hash is of its stories and how the names in them are said, so a recording is known to be of the copy as it stands
+(tools/news/store.py todo) and a name said differently records it again.
+
 A piece is its open, a breath, the stories, a breath, its close (src/page/06-sounds.js newsPick), and takes the time
 that needs in its break, up to its slot (src/engine/06-talk.js newsBlock: 2:00 at the top of the hour, 1:00 at the half
 hour and for the weather), the commercials taking up the rest. So the stories can run as long as the slot less the
 longest open and close the piece can have (budget(), from the approved takes), and are written to run just under it;
 the recorder (record.py) measures each piece and works out the time it takes (took()).
 
-  python3 tools/news/newscopy.py [DAYS]     # check the copy: each day's pieces and their estimated length
+  python3 tools/news/newscopy.py [DAYS]     # check the copy and news/pron.txt: each day's pieces and their estimated length
 """
 import datetime, hashlib, json, math, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COPY = os.path.join(ROOT, 'news')
+SHARED = os.path.join(COPY, 'pron.txt')  # how names are said, for every day
 YEARS = 28  # the Gregorian calendar repeats every 28 years from 1901 to 2099: 11 January 2027 is a Monday, as in 1999
 # Each anchor's pace, words a minute, for an estimate before the copy is recorded: as the voices read the 10 Dec doc's
 # sample day (20 Dec 2026), NND News Radio's 156 to 160, WEMP News' 169 to 181 for the stories and 195 for the weather.
@@ -111,6 +117,45 @@ def took(key, end, have=None, numbers=None):
     return math.ceil((around_most(key, have, numbers) + end + MARGIN) * 10) / 10
 
 
+def pron_line(line):
+    """A "pron:" line's words and phonemes, American and British ({'a', 'b'}), or None."""
+    m = PRON.fullmatch(line)
+    return (m[1], {'a': m[2], 'b': m[3] or m[2]}) if m else None
+
+
+def shared():
+    """news/pron.txt: how names are said in every day's news, and its problems."""
+    out, problems = {}, []
+    if not os.path.exists(SHARED):
+        return out, problems
+    for n, raw in enumerate(open(SHARED, encoding='utf-8'), 1):
+        line = raw.strip()
+        if not line or line.startswith('#'):
+            continue
+        got = pron_line(line) if line.startswith('pron:') else None
+        if got:
+            out[got[0]] = got[1]
+        else:
+            problems.append(f'news/pron.txt line {n}: "{line}" should be "pron: Words /phonemes/"')
+    return out, problems
+
+
+def voices():
+    """The scripts' pronunciations for each anchor's voice: every station's, then the newscast's own block's
+    (tools/voices/scripts.txt, as the takes are read)."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'voices'))
+    from package import read_scripts  # noqa: PLC0415
+    _, blocks, problems = read_scripts()
+    if problems:
+        sys.exit('\n'.join(['tools/voices/scripts.txt:'] + problems))
+    return {b['station']['key']: {**read_scripts.pron, **b.get('pron', {})} for b in blocks if b.get('news')}
+
+
+def applies(words, text):
+    """Whether a pronunciation is for words in the text, as the voice's markup finds them (tools/voices/package.py say)."""
+    return re.search(rf"(?<![\w\[]){re.escape(words)}(?![\w\]])", text) is not None
+
+
 def air_src(day):
     """The date a day's news is as of, for the date it airs."""
     d = datetime.date.fromisoformat(day)
@@ -149,9 +194,9 @@ def parse(text, day):
             out['src'] = d.isoformat() if d else ''
         elif line.startswith('pron:'):
             flush()
-            m = PRON.fullmatch(line)
-            if m and cur is None:
-                out['pron'][m[1]] = {'a': m[2], 'b': m[3] or m[2]}
+            got = pron_line(line)
+            if got and cur is None:
+                out['pron'][got[0]] = got[1]
             else:
                 problems.append(f'"{line}" should be "pron: Words /phonemes/", before the first piece')
         elif line.startswith('## '):
@@ -183,13 +228,20 @@ def path(day):
     return os.path.join(COPY, f'{day}.md')
 
 
-def read(day):
-    """A day's copy from news/, with a hash of what its anchors read, for knowing a recording is of it."""
+def read(day, said=None):
+    """A day's copy from news/, each piece with the pronunciations for the names in it (its anchor's from the scripts,
+    news/pron.txt's, the day's own, each winning over the one before) and a hash of its stories and those, for knowing
+    a recording is of the copy as it stands."""
     text = open(path(day), encoding='utf-8').read()
     out, problems = parse(text, day)
-    for p in out['p'].values():
-        p['hash'] = hashlib.sha256(json.dumps([p['text'], sorted(out['pron'].items())], ensure_ascii=False).encode()).hexdigest()[:12]
-    return out, problems
+    common, bad = shared()
+    said = voices() if said is None else said
+    out['pron'] = {**common, **out['pron']}
+    for k, p in out['p'].items():
+        every = {**said.get(PIECES.get(k, ('',))[0], {}), **out['pron']}
+        p['pron'] = {w: ph for w, ph in every.items() if applies(w, p['text'])}
+        p['hash'] = hashlib.sha256(json.dumps([p['text'], sorted(p['pron'].items())], ensure_ascii=False).encode()).hexdigest()[:12]
+    return out, problems + bad
 
 
 def days_of(spec):
@@ -203,20 +255,32 @@ def days_of(spec):
     return sorted(set(out))
 
 
+def copy_days(since=''):
+    """The days news/ has copy for, from since on."""
+    if not os.path.isdir(COPY):
+        return []
+    return sorted(f[:-3] for f in os.listdir(COPY) if re.fullmatch(r'\d{4}-\d\d-\d\d\.md', f) and f[:-3] >= since)
+
+
 def words(text):
     return len(re.findall(r"[\w'’-]+", text))
 
 
 def main():
     spec = ' '.join(sys.argv[1:])
-    days = days_of(spec) if spec else sorted(f[:-3] for f in os.listdir(COPY) if re.fullmatch(r'\d{4}-\d\d-\d\d\.md', f)) if os.path.isdir(COPY) else []
-    have, numbers, bad = takes(), engine_numbers(), 0
+    days = days_of(spec) if spec else copy_days()
+    have, numbers, said = takes(), engine_numbers(), voices()
+    _, bad = shared()
+    for x in bad:
+        print('problem:', x)
+    bad = len(bad)
     for day in days:
         if not os.path.exists(path(day)):
             print(f'{day}: no copy (news/{day}.md)')
             bad += 1
             continue
-        c, problems = read(day)
+        c, problems = read(day, said)
+        problems = [x for x in problems if not x.startswith('news/pron.txt')]  # said once, above
         print(f"{day}, as of {c['src']}:")
         for k in PIECES:
             p = c['p'].get(k)

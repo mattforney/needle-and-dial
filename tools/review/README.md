@@ -34,7 +34,7 @@ A new station's page takes a file of the same shape as its nearest entry: `--cop
   year lines; `audition-pilots.html` is the first audition, every pilot station on one page.
 - `takes.html`: one station's takes (6925's). `takes-promos.html` is every station's promo takes on one page. `takes-years.html` adds a year line section (the Jukebox's);
   `takes-mission.html` is Mission Control's, its takes between the Quindar tones.
-- `beds.html`, `jingles.html`, `aired.html`: any stations, in the order given. `sounders.html`: any newscasts, in the order given. `news.html`: any days of news, the pieces in the order they air.
+- `beds.html`, `jingles.html`, `aired.html`: any stations, in the order given. `sounders.html`: any newscasts, in the order given. `news.html`: any days of news, the pieces in the order they air; a mark stays with the recording it was made on (each piece's mix is named by its recording), so a piece recorded again comes back unmarked.
 
 `python3 tools/test_review.py` builds every preset from small stand-in runs, and the jingles from the repository, and
 CI runs it, so a change to a manifest's shape shows there first.

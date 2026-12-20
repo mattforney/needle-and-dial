@@ -112,23 +112,27 @@ __NOTES__
     ${group(d, 'At the top of the hour, after the legal ID', ['nnd-top', 'wempnews-top', 'wempnews-wx'], 0)}
     ${group(d, 'At the half hour, the weather after it again', ['nnd-bottom', 'wempnews-bottom'], 1)}
   </section>`).join('');
-  const ALL = D.days.flatMap((d) => d.pieces.map((p) => ({ k: `${d.day}/${p.key}`, day: d.day, key: p.key })));
+  // A mark stays with the recording it was made on: a piece recorded again comes back unmarked.
+  const ALL = D.days.flatMap((d) => d.pieces.map((p) => ({ k: `${d.day}/${p.key}`, day: d.day, key: p.key, rec: p.rec })));
+  const BY = Object.fromEntries(ALL.map((x) => [x.k, x]));
+  const mk = (x) => { const m = marks[x.k]; return m && m.rec === x.rec ? m : {}; };
+  const set = (k, v) => { marks[k] = Object.assign({}, mk(BY[k]), v, { rec: BY[k].rec }); save(); paint(); };
   const sum = document.getElementById('sum');
   const span = (() => { const f = (x) => new Date(x + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }); const a = D.days[0].day, b = D.days[D.days.length - 1].day; return a === b ? f(a) : `${f(a)} to ${f(b)}`; })();
   function paint() {
     for (const x of ALL) {
-      const m = marks[x.k] || {};
+      const m = mk(x);
       document.querySelectorAll(`input[data-k="${x.k}"]`).forEach((i) => { i.checked = i.value === m.mark; });
       const n = document.querySelector(`[data-note="${x.k}"]`); if (n.value !== (m.note || '')) n.value = m.note || '';
       document.querySelector(`[data-sheet="${x.k}"]`).classList.toggle('change', m.mark === 'change');
     }
-    const c = (v) => ALL.filter((x) => (marks[x.k] || {}).mark === v).length, good = c('good'), chg = c('change');
-    const more = ALL.filter((x) => { const m = marks[x.k] || {}; return m.mark === 'change' || (m.note || '').trim(); })
-      .map((x) => { const m = marks[x.k] || {}; return `${x.day} ${x.key}: ${m.mark || 'not marked'}${(m.note || '').trim() ? ` (${m.note.trim()})` : ''}`; });
+    const c = (v) => ALL.filter((x) => mk(x).mark === v).length, good = c('good'), chg = c('change');
+    const more = ALL.filter((x) => { const m = mk(x); return m.mark === 'change' || (m.note || '').trim(); })
+      .map((x) => { const m = mk(x); return `${x.day} ${x.key}: ${m.mark || 'not marked'}${(m.note || '').trim() ? ` (${m.note.trim()})` : ''}`; });
     sum.textContent = `News review, ${span}: ${good} good, ${chg} to change, ${ALL.length - good - chg} not marked, of ${ALL.length}` + (more.length ? '; ' + more.join('; ') : '');
   }
-  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.k) { marks[t.dataset.k] = Object.assign({}, marks[t.dataset.k], { mark: t.value }); save(); paint(); } });
-  document.addEventListener('input', (e) => { const t = e.target; if (t.dataset.note) { marks[t.dataset.note] = Object.assign({}, marks[t.dataset.note], { note: t.value }); save(); paint(); } });
+  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.k) set(t.dataset.k, { mark: t.value }); });
+  document.addEventListener('input', (e) => { const t = e.target; if (t.dataset.note) set(t.dataset.note, { note: t.value }); });
   const el = new Audio(); let cur = null, queue = [], allBtn = null, wait = 0;
   const stop = () => { clearTimeout(wait); el.pause(); if (cur) cur.setAttribute('aria-pressed', 'false'); cur = null; queue = []; if (allBtn) { allBtn.setAttribute('aria-pressed', 'false'); allBtn.textContent = 'Play in turn'; } allBtn = null; };
   const start = (b) => { cur = b; b.setAttribute('aria-pressed', 'true'); el.src = b.dataset.src; const p = el.play(); if (p && p.catch) p.catch(stop); };
