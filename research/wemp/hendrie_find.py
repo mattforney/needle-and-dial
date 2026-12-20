@@ -19,7 +19,8 @@ A break is right within 2 seconds of his call.
 prints the test forward (from his first night, on the others), with each night left out in turn (from the others), and
 what the finder places on the 2009 hours he hasn't heard. With --checks OUT --nights D,D it writes, for those nights,
 what the listening page asks Matt about: each break it places, to mark right or wrong, and where it places none, the
-three likeliest seconds (the deepest dips with music on one side or both), to mark a break or not.
+three likeliest seconds (the deepest dips with music on one side or both), to mark a break or not; a break he has
+settled (his call, or one found that he marked right) gets no clip, and an hour with all three settled none at all.
 
 On 18 Dec 2026, from his calls on 21, 22 and 23 Dec 2009 (24 breaks named): forward from the 21st, 10 right, 1 wrong
 and 5 not placed of the 16 the 22nd and 23rd's calls name; each night left out in turn, 17 right, none wrong, 7 not
@@ -69,6 +70,23 @@ def calls(heard_path):
             if ' - 2009-' not in fn:
                 continue
             bs = sorted((a, b) for a, b, c, _w in v['heard'] if c == 'break')
+            bot = [b for b in bs if BOTTOM[0] <= b[1] <= BOTTOM[1]]
+            out[(i, fn)] = [next((b for b in bs if b[1] < BOTTOM[0]), None), bot[0] if bot else None,
+                            next((b for b in bs if b[1] > BOTTOM[1]), None)]
+    return out
+
+
+def settled(heard_path):
+    """Each 2009 hour's breaks settled, his "break" calls and the breaks found that he marked right ("found"):
+    {(item, file): [first, bottom, third]}, each (from, to) or None. The clips leave these out."""
+    with open(heard_path, encoding='utf-8') as f:
+        d = json.load(f)
+    out = {}
+    for i, fs in d.items():
+        for fn, v in ({} if i == '_' else fs).items():
+            if ' - 2009-' not in fn:
+                continue
+            bs = sorted((a, b) for a, b, c, _w in v.get('heard', []) + v.get('found', []) if c == 'break')
             bot = [b for b in bs if BOTTOM[0] <= b[1] <= BOTTOM[1]]
             out[(i, fn)] = [next((b for b in bs if b[1] < BOTTOM[0]), None), bot[0] if bot else None,
                             next((b for b in bs if b[1] > BOTTOM[1]), None)]
@@ -170,10 +188,15 @@ def main():
     ms = lambda s: f'{int(s) // 60}:{int(s) % 60:02d}'
     if a.checks:
         names = {0: 'first', 1: 'bottom of the hour', 2: 'third'}
+        done = settled(os.path.join(ROOT, 'research', 'wemp', 'hendrie_heard.json'))  # what he's settled: no clip for it
         out = []
         for k in sorted((k for k in X if X[k]['dt'] in a.nights.split(',')), key=lambda k: k[1]):
-            items = []
+            items, have = [], done.get(k, [None] * 3)
+            if all(have):
+                continue
             for i, p in enumerate(place(X[k], m)):
+                if have[i]:
+                    continue
                 if p:
                     items.append({'t': p[0], 'kind': 'placed', 'why': f"the {names[i]} break, from {'the sweeper' if p[1] == 'sweeper' else 'a bumper at one of your breaks' if p[1] == 'bumper' else 'a dip between music on both sides'}"})
                 elif not unsure(X[k], m, i):
@@ -181,7 +204,8 @@ def main():
                     items.append({'t': int(lo), 'end': int(hi), 'kind': 'none', 'why': f'the {names[i]} break: nothing likely found between {ms(lo)} and {ms(hi)}'})
                 else:
                     items += [{'t': f['t'], 'kind': 'unsure', 'why': f"the {names[i]} break? a dip, music {'on both sides' if max(f['lefb'], f['lefa']) <= 35 else 'before it' if f['lefb'] <= 35 else 'after it'}"} for f in unsure(X[k], m, i)]
-            out.append({'i': k[0], 'f': k[1], 'dt': X[k]['dt'], 'secs': X[k]['secs'], 'items': sorted(items, key=lambda it: it['t'])})
+            if items:
+                out.append({'i': k[0], 'f': k[1], 'dt': X[k]['dt'], 'secs': X[k]['secs'], 'items': sorted(items, key=lambda it: it['t'])})
         with open(a.checks, 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
             f.write('\n')
