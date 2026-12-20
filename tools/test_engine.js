@@ -12,8 +12,10 @@ const P = parseCatalog(CAT);
 const builtFor = new WeakMap();
 const build = (S, w, Px) => { const segs = buildStation(S, w, Px); builtFor.set(segs, w); return segs; };
 const lenOf = (segs) => { if (!builtFor.has(segs)) throw new Error('a schedule not built with build()'); return weekLen(builtFor.get(segs)); };
-// A station whose records this catalog doesn't carry (the Jukebox, before its first week) is off the dial, as on the page.
-for (let i = STATIONS.length - 1; i >= 0; i--) if ((STATIONS[i].songs || STATIONS[i].pool) && !onAir(STATIONS[i], P)) STATIONS.splice(i, 1);
+// A station whose records this catalog doesn't carry (the Jukebox before its first week; 840's two before theirs are
+// drafted, tools/ndlib.py talk_week) is off the dial, as on the page. tools/test_talk.js and tools/test_sun.js hold a
+// talk station's clocks and a daytimer's days to catalogs of their own, on the air or not.
+for (let i = STATIONS.length - 1; i >= 0; i--) if (!onAir(STATIONS[i], P)) STATIONS.splice(i, 1);
 let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); };
 // The page script runs in sloppy mode, where a second function with the same name silently replaces
 // the first. Parsing it as strict code turns that, and other strict-mode slips, into a failure.
