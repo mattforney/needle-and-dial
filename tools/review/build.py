@@ -263,14 +263,14 @@ def news(a):
             mix = np.zeros(n, dtype=np.float32)
             for t, x in parts:
                 mix[int(t * 24000):int(t * 24000) + len(x)] += x
-            rel = f'{day}/{key}.mp3'
+            rel = f"{day}/{p['file'][len(day) + 1:]}"  # named by its recording, so one recorded again is a new file to the browser
             (out / day).mkdir(exist_ok=True)
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '96k', str(out / rel)],
                            input=np.clip(mix, -1, 1).tobytes(), check=True)
             stale = p['copy'] != copy['p'][key]['hash']
             pieces.append({'key': key, 'name': SERVICES[who]['name'], 'when': PIECE_NAMES[part], 'anchor': SERVICES[who]['anchor'], 'voice': p.get('voice_name', ''),
-                           'open': pre['text'], 'close': post['text'], 'sounder': (who, o) in snd, 'text': p['text'].split('\n'), 'sources': p['sources'],
-                           'file': rel, 'opens': round(pre_end, 2), 'stories': round(p['voice'][1] - p['voice'][0], 1), 'took': p['took'], 'slot': slots[part],
+                           'open': pre['text'], 'close': post['text'], 'sounder': (who, o) in snd, 'text': p['text'].split('\n'),
+                           'sources': copy['p'].get(key, p)['sources'], 'file': rel, 'rec': p['file'], 'opens': round(pre_end, 2), 'stories': round(p['voice'][1] - p['voice'][0], 1), 'took': p['took'], 'slot': slots[part],
                            'speed': p.get('speed', 1.0), 'over': p.get('over', 0), 'stale': stale, 'len': round(at_post + post['voice'][1], 1)})
         d, s = datetime.date.fromisoformat(day), datetime.date.fromisoformat(r['src'])
         out_days.append({'day': day, 'airs': f"{d.strftime('%A')} {d.day} {d.strftime('%B %Y')}", 'src': f"{s.strftime('%A')} {s.day} {s.strftime('%B %Y')}",

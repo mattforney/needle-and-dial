@@ -7,12 +7,14 @@
 name: Record the news
 
 on:
-  # A pull request with a week's copy: each day it adds or changes that the branch hasn't recorded as it stands, at
-  # each push (a push that changes no copy records nothing).
+  # A pull request with a week's copy, or a change to how names are said (news/pron.txt): at each push, every day from
+  # three weeks back whose copy the branch hasn't recorded as it stands, and in each only the pieces that changed (a
+  # push that changes nothing the anchors read records nothing).
   pull_request:
     paths:
       - 'news/*.md'
-  # By hand (Actions, then Run workflow): the days asked for, recorded again whatever the branch has.
+      - 'news/pron.txt'
+  # By hand (Actions, then Run workflow): the days asked for, every piece recorded again whatever the branch has.
   workflow_dispatch:
     inputs:
       days:
@@ -33,7 +35,6 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: read
-      pull-requests: read # the pull request's files, for its days
     outputs:
       days: ${{ steps.days.outputs.days }}
     steps:
@@ -49,14 +50,11 @@ jobs:
         id: days
         env:
           DAYS: ${{ inputs.days }}
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
         run: |
           if [ -n "$DAYS" ]; then
             python -c 'import sys; sys.path.insert(0, "tools/news"); import newscopy; print("days=" + " ".join(newscopy.days_of(sys.argv[1])))' "$DAYS" >> "$GITHUB_OUTPUT"
           else
-            changed=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[] | select(.status != "removed") | .filename' | sed -n 's#^news/\([0-9]\{4\}-[0-9][0-9]-[0-9][0-9]\)\.md$#\1#p')
-            python tools/news/store.py todo store $changed >> "$GITHUB_OUTPUT"
+            python tools/news/store.py todo store >> "$GITHUB_OUTPUT"
           fi
           cat "$GITHUB_OUTPUT"
       - name: Check the copy
@@ -73,7 +71,13 @@ jobs:
         if: steps.days.outputs.days != ''
         env:
           DAYS: ${{ steps.days.outputs.days }}
-        run: python tools/news/record.py out --days "$DAYS"
+          BY_HAND: ${{ inputs.days }}
+        run: |
+          if [ -n "$BY_HAND" ]; then
+            python tools/news/record.py out --days "$DAYS"
+          else
+            python tools/news/record.py out --days "$DAYS" --keep store
+          fi
       - name: Into the store
         if: steps.days.outputs.days != ''
         run: python tools/news/store.py add out store

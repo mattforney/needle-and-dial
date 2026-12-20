@@ -188,7 +188,7 @@ with tempfile.TemporaryDirectory() as tmp:
         for k, p in c['p'].items():
             f = f'2026-12-15-{k}-0123456789.mp3'
             subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=2', '-ar', '24000', '-ac', '1', str(ns / f)], check=True)
-            rec[k] = {'file': f, 'text': p['text'], 'sources': p['sources'] + ' </script>', 'copy': p['hash'], 'voice': [0.05, 2.0], 'took': 12.0, 'speed': 1.0}
+            rec[k] = {'file': f, 'text': p['text'] + ' </script>', 'sources': 'older sources', 'copy': p['hash'], 'voice': [0.05, 2.0], 'took': 12.0, 'speed': 1.0}
         (ns / 'manifest.json').write_text(json.dumps({'days': {'2026-12-15': {'src': '1998-12-15', 'pieces': rec}}}), encoding='utf-8')
         for p in PRESETS['news']:
             out = tmp / f'news-{p}'
@@ -198,6 +198,9 @@ with tempfile.TemporaryDirectory() as tmp:
                 got = [x['key'] for x in d['days'][0]['pieces']]
                 check(got == ['nnd-top', 'wempnews-top', 'wempnews-wx', 'nnd-bottom', 'wempnews-bottom'], f'news {p}: the pieces in the order they air: {got}')
                 check(all((out / x['file']).stat().st_size > 1000 for x in d['days'][0]['pieces']), f'news {p}: each piece mixed with its open and close')
+                check(all(x['file'] == f"2026-12-15/{x['rec'][11:]}" and x['rec'] == rec[x['key']]['file'] for x in d['days'][0]['pieces']),
+                      f"news {p}: each piece's mix named by its recording, so one recorded again is new to the browser and its marks start over")
+                check(all(x['sources'] == c['p'][x['key']]['sources'] for x in d['days'][0]['pieces']), f'news {p}: the sources as the copy has them now')
                 wt = next((x for x in d['days'][0]['pieces'] if x['key'] == 'wempnews-top'), {})
                 check(wt.get('sounder') and "seven oh two" in wt.get('open', '') and wt.get('len', 0) > 12, f"news {p}: WEMP News at the top of the hour opens over its sounder at 7:02: {wt.get('open')}")
     else:
