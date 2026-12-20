@@ -41,9 +41,11 @@ checks the copy and estimates each piece's length against its most.
 
 ## Recording
 
-The Record the news workflow (Actions, Record the news, Run workflow, on `main` once the copy is merged, or on a branch
-with copy to try) reads the days asked for in the anchors' Kokoro voices (`tools/news/record.py`), a breath between
-stories, levelled as the takes are, at 64 kbit/s. A piece that runs past its most is read again a little quicker, up
+The Record the news workflow (`news.yml`) runs on each push to a pull request that adds or changes copy: it records
+each day of the pull request's whose copy the `news-audio` branch hasn't recorded as it stands, so a push that changes
+no copy records nothing. By hand (Actions, Record the news, Run workflow), it records the days asked for again. It
+reads each day in the anchors' Kokoro voices (`tools/news/record.py`), a breath between stories, levelled as the takes
+are, at 64 kbit/s. A piece that runs past its most is read again a little quicker, up
 to 6%; one still too long is listed as over, to cut and record again. Each piece's file is named by its day, its key
 and its content.
 

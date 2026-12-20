@@ -5,8 +5,9 @@ that holds only what it needs, replaced each time). So the branch holds the reco
 the last KEEP_DAYS days, and their manifest (tools/news/record.py's, a day at a time); catalog/news.json on main names
 the files a day airs (tools/news/approve.py), and the build fetches those from the branch (tools/build.py news_audio).
 
-  python3 tools/news/store.py add RUN_DIR STORE_DIR    # a recording into the store (.github/workflows/news.yml)
-  python3 tools/news/store.py get STORE_DIR             # the branch as it is, into a directory (approve.py's)
+  python3 tools/news/store.py get STORE_DIR              # the branch as it is, into a directory (approve.py's)
+  python3 tools/news/store.py todo STORE_DIR DAY ...     # "days=" the days whose copy the store hasn't recorded as it stands
+  python3 tools/news/store.py add RUN_DIR STORE_DIR      # a recording into the store (.github/workflows/news.yml)
 """
 import datetime, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -103,14 +104,39 @@ def get_all(dest):
         subprocess.run(['tar', '-xf', tar, '-C', dest], check=True)
 
 
+def todo(where, days):
+    """The days whose copy the store hasn't recorded as it stands: a piece missing, or recorded from other copy."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import newscopy
+    sm = os.path.join(where, 'manifest.json')
+    have = json.load(open(sm, encoding='utf-8'))['days'] if os.path.exists(sm) else {}
+    out = []
+    for day in days:
+        if not os.path.exists(newscopy.path(day)):
+            continue
+        c, _ = newscopy.read(day)
+        rec = have.get(day, {}).get('pieces', {})
+        if any(rec.get(k, {}).get('copy') != p.get('hash') for k, p in c['p'].items()) or set(rec) != set(c['p']):
+            out.append(day)
+    return out
+
+
 def main():
-    if len(sys.argv) == 4 and sys.argv[1] == 'add':
+    if len(sys.argv) >= 3 and sys.argv[1] == 'todo':
+        print('days=' + ' '.join(todo(sys.argv[2], newscopy_days(sys.argv[3:]))))
+    elif len(sys.argv) == 4 and sys.argv[1] == 'add':
         os.makedirs(sys.argv[3], exist_ok=True)
         add(sys.argv[2], sys.argv[3])
     elif len(sys.argv) == 3 and sys.argv[1] == 'get':
         get_all(sys.argv[2])
     else:
         sys.exit(__doc__)
+
+
+def newscopy_days(args):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import newscopy
+    return newscopy.days_of(' '.join(args))
 
 
 if __name__ == '__main__':

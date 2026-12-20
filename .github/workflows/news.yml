@@ -1,13 +1,18 @@
-# Records the news (tools/news/record.py): each day asked for, from its copy in news/, read by the anchors in their
-# Kokoro voices, and adds the recordings to the news-audio branch (tools/news/store.py), which holds only the days still
-# to air and the last few. catalog/news.json names the ones that air, once Matt has read them (tools/news/approve.py,
-# docs/news.md). The recording holds a token that can only read, with its packages pinned by hash
-# (requirements/voices.txt) and the model at the commit tools/voices/model.py pins; the last job (save-results.yml)
-# replaces the branch with the store as this run leaves it.
+# Records the news (tools/news/record.py): each day's copy in news/, read by the anchors in their Kokoro voices, and adds
+# the recordings to the news-audio branch (tools/news/store.py), which holds only the days still to air and the last
+# few. catalog/news.json names the ones that air, once Matt has read them (tools/news/approve.py, docs/news.md). The
+# recording holds a token that can only read, with its packages pinned by hash (requirements/voices.txt) and the model
+# at the commit tools/voices/model.py pins; the last job (save-results.yml) replaces the branch with the store as this
+# run leaves it.
 name: Record the news
 
 on:
-  # Started by hand (Actions, then Run workflow), on main once the copy is there, or on a branch with copy to try.
+  # A pull request with a week's copy: each day it adds or changes that the branch hasn't recorded as it stands, at
+  # each push (a push that changes no copy records nothing).
+  pull_request:
+    paths:
+      - 'news/*.md'
+  # By hand (Actions, then Run workflow): the days asked for, recorded again whatever the branch has.
   workflow_dispatch:
     inputs:
       days:
@@ -26,6 +31,11 @@ jobs:
   record:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    permissions:
+      contents: read
+      pull-requests: read # the pull request's files, for its days
+    outputs:
+      days: ${{ steps.days.outputs.days }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,29 +43,49 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Check the copy
+      - name: The news-audio branch as it is
+        run: python tools/news/store.py get store
+      - name: The days to record
+        id: days
         env:
           DAYS: ${{ inputs.days }}
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -n "$DAYS" ]; then
+            python -c 'import sys; sys.path.insert(0, "tools/news"); import newscopy; print("days=" + " ".join(newscopy.days_of(sys.argv[1])))' "$DAYS" >> "$GITHUB_OUTPUT"
+          else
+            changed=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[] | select(.status != "removed") | .filename' | sed -n 's#^news/\([0-9]\{4\}-[0-9][0-9]-[0-9][0-9]\)\.md$#\1#p')
+            python tools/news/store.py todo store $changed >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
+      - name: Check the copy
+        if: steps.days.outputs.days != ''
+        env:
+          DAYS: ${{ steps.days.outputs.days }}
         run: python tools/news/newscopy.py "$DAYS"
       - name: Install Kokoro, on the CPU
+        if: steps.days.outputs.days != ''
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
           pip install -q --require-hashes -r requirements/voices.txt
-      - name: The news-audio branch as it is
-        run: python tools/news/store.py get store
       - name: Record
+        if: steps.days.outputs.days != ''
         env:
-          DAYS: ${{ inputs.days }}
+          DAYS: ${{ steps.days.outputs.days }}
         run: python tools/news/record.py out --days "$DAYS"
       - name: Into the store
+        if: steps.days.outputs.days != ''
         run: python tools/news/store.py add out store
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.days.outputs.days != ''
         with:
           name: news-audio
           path: store/
 
   save:
     needs: record
+    if: needs.record.outputs.days != ''
     permissions:
       contents: write
     uses: ./.github/workflows/save-results.yml

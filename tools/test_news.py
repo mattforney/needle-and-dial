@@ -6,7 +6,7 @@
 2. Each piece's time: the most its stories can run leaves room for its longest open and close in its slot, from the
    approved takes and the engine's numbers, and a piece read to that takes its slot and no more.
 3. The store (the news-audio branch): a recording replaces its days, old days go, and a file catalog/news.json names
-   stays while its day might air.
+   stays while its day might air; a pull request's run records only the days whose copy the store hasn't as it stands.
 4. Approval: a day goes on the air whole and as its copy stands, as 'file|seconds|length', the engine's format.
 """
 import datetime, json, os, pathlib, sys, tempfile
@@ -90,6 +90,16 @@ with tempfile.TemporaryDirectory() as t:
     check(sorted(m['days']) == ['2027-01-11', '2027-01-12'] and m['days']['2027-01-11']['pieces']['nnd-top']['file'] == 'new.mp3' and m['days']['2027-01-11']['made'] == {'model': 'k'},
           f"the store: the day recorded replaces its entry, the old day goes: {m['days'].keys()}")
     check(files == ['aired.mp3', 'later.mp3', 'new.mp3'], f'the store keeps the new recording, the one on the air and the later day: {files}')
+
+# What a pull request's run records: a day whose copy the store hasn't recorded as it stands, none it has
+with tempfile.TemporaryDirectory() as t:
+    rec = {'days': {SAMPLE: {'src': c['src'], 'pieces': {k: {'copy': p['hash']} for k, p in c['p'].items()}}}}
+    pathlib.Path(t, 'manifest.json').write_text(json.dumps(rec))
+    check(store.todo(t, [SAMPLE, '2026-12-14']) == [], 'todo: a day recorded as its copy stands, and a day with no copy, record nothing')
+    rec['days'][SAMPLE]['pieces']['wempnews-wx']['copy'] = 'changed'
+    pathlib.Path(t, 'manifest.json').write_text(json.dumps(rec))
+    check(store.todo(t, [SAMPLE]) == [SAMPLE], 'todo: a day whose copy changed is recorded again')
+    check(store.todo(os.path.join(t, 'none'), [SAMPLE]) == [SAMPLE], 'todo: a day the store has never had')
 
 # 4. Approval
 with tempfile.TemporaryDirectory() as t:
