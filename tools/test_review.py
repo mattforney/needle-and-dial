@@ -160,6 +160,23 @@ with tempfile.TemporaryDirectory() as tmp:
         out = tmp / f'jingles-{p}'
         if run('jingles', out, '--preset', p):
             whole(out, f'jingles {p}', r'<script id="data" type="application/json">(.*?)</script>')
+    # the newscasts' sounders, from a stand-in run of beds.py sounders: each open labelled with its time, twelve first
+    so = tmp / 'so'
+    news = []
+    for k, ids in (('nnd', ['open']), ('wempnews', ['open-131', 'open-1202', 'open-702'])):
+        for i in ids:
+            mp3(so / 'sounders' / k / f'{i}.mp3')
+        news.append({'key': k, 'call': k.upper(), 'name': k, 'bed': {'identifier': 'File:A.mp3', 'page': 'https://commons.wikimedia.org/wiki/File:A.mp3', 'title': 'A </script> fanfare',
+                     'creator': 'A band', 'year': 1995, 'rights': 'public domain', 'way': 'ending' if k == 'nnd' else 'opening'},
+                     'clips': [{'id': i, 'text': f'Test, {i}.', 'file': f'{k}/{i}.mp3', 'seconds': 8.5, 'voice': [2.1, 7.2], 'approved': None} for i in ids]})
+    (so / 'sounders').mkdir(parents=True, exist_ok=True)
+    (so / 'sounders' / 'manifest.json').write_text(json.dumps({'stations': news}), encoding='utf-8')
+    for p in PRESETS['sounders']:
+        out = tmp / f'sounders-{p}'
+        if run('sounders', so, out, '--preset', p):
+            m = re.search(r'<script id="data" type="application/json">(.*?)</script>', whole(out, f'sounders {p}', r'<script id="data" type="application/json">(.*?)</script>'), re.S)
+            got = [(s['key'], [t['label'] for t in s['takes']]) for s in json.loads(m.group(1))] if m else []
+            check(got == [('nnd', ['Open']), ('wempnews', ['12:02', '1:31', '7:02'])], f'sounders {p}: each open by its time, twelve first: {got}')
     # a new station's wording from a file
     copy = tmp / 'copy.json'
     copy.write_text(json.dumps({k: v for k, v in PRESETS['beds']['jukebox'].items()}), encoding='utf-8')

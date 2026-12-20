@@ -173,5 +173,17 @@
     "wxclose"
    ]
   }
+ },
+ "sounders": {
+  "840": {
+   "title": "840's sounders",
+   "key": "nd-sounders-840",
+   "newscasts": [
+    "nnd",
+    "wempnews"
+   ],
+   "intro": "<p class=\"lede\">The newscasts' opens over their sounders, the beds you picked on 10 December: NND News Radio's over the end of Jubilant Fanfare, WEMP News' over the start of Drum Cadence, one for each half hour. The voice is at the programs' loudness, the music 18 dB under it where they meet. Each open plays at the top of its newscast, and the day's stories follow a breath after the music.</p>\n<p class=\"lede\">Mark each take Good or Change, add a note if it helps, and send me the line at the bottom.</p>",
+   "notes": "<p>The bars show where the music and the voice fall in each open. A take marked Change, or not marked, stays off the air: its newscast opens with the voice alone, as approved on 20 December.</p>"
+  }
  }
 }
