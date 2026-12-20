@@ -1,0 +1,347 @@
+{
+ "note": "Each newscast's opens over its sounder, made by tools/jingles/beds.py sounders; approved: the day a take was heard and kept.",
+ "stations": [
+  {
+   "key": "nnd",
+   "call": "NND",
+   "name": "NND News Radio",
+   "bed": {
+    "identifier": "File:Jubilant Fanfare.mp3",
+    "file": "jubilant.mp3",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Jubilant_Fanfare.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Jubilant_Fanfare.mp3",
+    "title": "Jubilant Fanfare",
+    "creator": "Ceremonial Band, US Navy Band",
+    "year": 1995,
+    "label": "Music for Honors and Ceremonies (1990s)",
+    "rights": "A recording by the US Navy Band, public domain as the government's work. Its composer isn't named.",
+    "bed": "jubilant",
+    "way": "ending",
+    "picked": "2026-12-10"
+   },
+   "clips": [
+    {
+     "id": "open",
+     "text": "NND News Radio, I'm Claire Whitmore.",
+     "file": "nnd/open.mp3",
+     "seconds": 4.64,
+     "voice": [
+      0.5,
+      2.64
+     ],
+     "lufs": -20.7,
+     "approved": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "key": "wempnews",
+   "call": "WEMP",
+   "name": "WEMP News",
+   "bed": {
+    "identifier": "File:Drum Cadence - Ceremonial Brass - United States Air Force Band.mp3",
+    "file": "cadence.mp3",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Drum_Cadence_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Drum_Cadence_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+    "title": "Drum Cadence",
+    "creator": "Ceremonial Brass, US Air Force Band",
+    "year": 1993,
+    "label": "Ceremonial Music (1993), track 21",
+    "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page.",
+    "bed": "cadence",
+    "way": "opening",
+    "picked": "2026-12-10"
+   },
+   "clips": [
+    {
+     "id": "open-1202",
+     "text": "WEMP News, I'm Joanna Sterling. It's twelve oh two, here are our top stories.",
+     "file": "wempnews/open-1202.mp3",
+     "seconds": 8.65,
+     "voice": [
+      2.15,
+      7.25
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-1231",
+     "text": "WEMP News, I'm Joanna Sterling. It's twelve thirty-one, here are our top stories.",
+     "file": "wempnews/open-1231.mp3",
+     "seconds": 8.74,
+     "voice": [
+      2.15,
+      7.34
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-102",
+     "text": "WEMP News, I'm Joanna Sterling. It's one oh two, here are our top stories.",
+     "file": "wempnews/open-102.mp3",
+     "seconds": 8.44,
+     "voice": [
+      2.15,
+      7.04
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-131",
+     "text": "WEMP News, I'm Joanna Sterling. It's one thirty-one, here are our top stories.",
+     "file": "wempnews/open-131.mp3",
+     "seconds": 8.77,
+     "voice": [
+      2.15,
+      7.37
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-202",
+     "text": "WEMP News, I'm Joanna Sterling. It's two oh two, here are our top stories.",
+     "file": "wempnews/open-202.mp3",
+     "seconds": 8.51,
+     "voice": [
+      2.15,
+      7.11
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-231",
+     "text": "WEMP News, I'm Joanna Sterling. It's two thirty-one, here are our top stories.",
+     "file": "wempnews/open-231.mp3",
+     "seconds": 8.63,
+     "voice": [
+      2.15,
+      7.23
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-302",
+     "text": "WEMP News, I'm Joanna Sterling. It's three oh two, here are our top stories.",
+     "file": "wempnews/open-302.mp3",
+     "seconds": 8.56,
+     "voice": [
+      2.15,
+      7.16
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-331",
+     "text": "WEMP News, I'm Joanna Sterling. It's three thirty-one, here are our top stories.",
+     "file": "wempnews/open-331.mp3",
+     "seconds": 8.8,
+     "voice": [
+      2.15,
+      7.4
+     ],
+     "lufs": -20.6,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-402",
+     "text": "WEMP News, I'm Joanna Sterling. It's four oh two, here are our top stories.",
+     "file": "wempnews/open-402.mp3",
+     "seconds": 8.5,
+     "voice": [
+      2.15,
+      7.1
+     ],
+     "lufs": -20.6,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-431",
+     "text": "WEMP News, I'm Joanna Sterling. It's four thirty-one, here are our top stories.",
+     "file": "wempnews/open-431.mp3",
+     "seconds": 8.69,
+     "voice": [
+      2.15,
+      7.29
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-502",
+     "text": "WEMP News, I'm Joanna Sterling. It's five oh two, here are our top stories.",
+     "file": "wempnews/open-502.mp3",
+     "seconds": 8.65,
+     "voice": [
+      2.15,
+      7.25
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-531",
+     "text": "WEMP News, I'm Joanna Sterling. It's five thirty-one, here are our top stories.",
+     "file": "wempnews/open-531.mp3",
+     "seconds": 8.75,
+     "voice": [
+      2.15,
+      7.35
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-602",
+     "text": "WEMP News, I'm Joanna Sterling. It's six oh two, here are our top stories.",
+     "file": "wempnews/open-602.mp3",
+     "seconds": 8.54,
+     "voice": [
+      2.15,
+      7.14
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-631",
+     "text": "WEMP News, I'm Joanna Sterling. It's six thirty-one, here are our top stories.",
+     "file": "wempnews/open-631.mp3",
+     "seconds": 8.75,
+     "voice": [
+      2.15,
+      7.35
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-702",
+     "text": "WEMP News, I'm Joanna Sterling. It's seven oh two, here are our top stories.",
+     "file": "wempnews/open-702.mp3",
+     "seconds": 8.62,
+     "voice": [
+      2.15,
+      7.22
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-731",
+     "text": "WEMP News, I'm Joanna Sterling. It's seven thirty-one, here are our top stories.",
+     "file": "wempnews/open-731.mp3",
+     "seconds": 8.87,
+     "voice": [
+      2.15,
+      7.47
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-802",
+     "text": "WEMP News, I'm Joanna Sterling. It's eight oh two, here are our top stories.",
+     "file": "wempnews/open-802.mp3",
+     "seconds": 8.45,
+     "voice": [
+      2.15,
+      7.05
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-831",
+     "text": "WEMP News, I'm Joanna Sterling. It's eight thirty-one, here are our top stories.",
+     "file": "wempnews/open-831.mp3",
+     "seconds": 8.65,
+     "voice": [
+      2.15,
+      7.25
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-902",
+     "text": "WEMP News, I'm Joanna Sterling. It's nine oh two, here are our top stories.",
+     "file": "wempnews/open-902.mp3",
+     "seconds": 8.46,
+     "voice": [
+      2.15,
+      7.06
+     ],
+     "lufs": -20.6,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-931",
+     "text": "WEMP News, I'm Joanna Sterling. It's nine thirty-one, here are our top stories.",
+     "file": "wempnews/open-931.mp3",
+     "seconds": 8.75,
+     "voice": [
+      2.15,
+      7.35
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-1002",
+     "text": "WEMP News, I'm Joanna Sterling. It's ten oh two, here are our top stories.",
+     "file": "wempnews/open-1002.mp3",
+     "seconds": 8.65,
+     "voice": [
+      2.15,
+      7.25
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-1031",
+     "text": "WEMP News, I'm Joanna Sterling. It's ten thirty-one, here are our top stories.",
+     "file": "wempnews/open-1031.mp3",
+     "seconds": 8.78,
+     "voice": [
+      2.15,
+      7.38
+     ],
+     "lufs": -20.6,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-1102",
+     "text": "WEMP News, I'm Joanna Sterling. It's eleven oh two, here are our top stories.",
+     "file": "wempnews/open-1102.mp3",
+     "seconds": 8.69,
+     "voice": [
+      2.15,
+      7.29
+     ],
+     "lufs": -20.4,
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "open-1131",
+     "text": "WEMP News, I'm Joanna Sterling. It's eleven thirty-one, here are our top stories.",
+     "file": "wempnews/open-1131.mp3",
+     "seconds": 8.92,
+     "voice": [
+      2.15,
+      7.52
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-20"
+    }
+   ]
+  }
+ ]
+}
