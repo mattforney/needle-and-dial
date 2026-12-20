@@ -282,7 +282,7 @@ comes on first, by night, in the public beta's first week (Matt's call of 19 Dec
 grid, Matt's calls on it and its news are ready; until then 840 is static by day. Each is on the air only in the weeks
 drafted for it: a talk station's catalog holds its weeks (`weeks`, under each week's Monday), and a week with no draft
 carries none of the station, not even a daytimer's sign-on and sign-off (`talk_week` in `tools/ndlib.py`). Both
-catalogs hold no weeks yet; to listen before then, the preview branch dial-840 drafts them into the weeks on the air.
+catalogs hold no weeks yet.
 
 - **Two stations on one frequency.** By night, 840 is WEMP, a New York clear channel in news and talk. By day it is
   KOTW, a full-service daytimer licensed to Ottumwa, Iowa: a Class D station on the clear channel, as real daytimers
