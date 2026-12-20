@@ -277,7 +277,12 @@ every one.
 
 ## 840: the night station and the daytimer (being built)
 
-Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what is decided and what is built.
+Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what is decided and what is built. WEMP
+comes on first, by night, in the public beta's first week (Matt's call of 19 Dec 2026), and KOTW after it, once its
+grid, Matt's calls on it and its news are ready; until then 840 is static by day. Each is on the air only in the weeks
+drafted for it: a talk station's catalog holds its weeks (`weeks`, under each week's Monday), and a week with no draft
+carries none of the station, not even a daytimer's sign-on and sign-off (`talk_week` in `tools/ndlib.py`). Both
+catalogs hold no weeks yet.
 
 - **Two stations on one frequency.** By night, 840 is WEMP, a New York clear channel in news and talk. By day it is
   KOTW, a full-service daytimer licensed to Ottumwa, Iowa: a Class D station on the clear channel, as real daytimers
@@ -462,8 +467,8 @@ Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what 
   sign-on plays on from where it would be by then, as tuning in does, and a program cut so is listed from there; the
   sign-on and the sign-off are a listing each. Its catalog gives them (`so`, `sf`), each `"file|seconds|title"` from an
   Archive item. Until its announcer is cast, the anthem stands alone: the US Army Bands' recording, a work of the US
-  government. A daytimer with its sign-on and no programs yet is on the air with its legal ID each hour, the fill and
-  the interval signal.
+  government. In a week drafted for it, a daytimer with its sign-on and no programs yet is on the air with its legal ID
+  each hour, the fill and the interval signal.
 - **The skywave.** WEMP (`sky: true`) reaches the dial at night off the ionosphere, so its signal swells and sinks over
   seconds, from full strength to about 7 dB down, and a little static comes up as it sinks: slow sums of sines on the
   page's clock, the same moment for every listener (`skyFade` in the page). The recordings themselves are clean. Web

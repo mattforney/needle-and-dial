@@ -111,6 +111,48 @@ archive.OPEN, seen = fake({'metadata': {}})
 archive.metadata('a b/c', UA)
 check(seen[0][0] == 'https://archive.org/metadata/a%20b/c', 'an identifier quoted: ' + seen[0][0])
 
+# A HEAD on a file's download address, as the radio asks for it: the status and the server that answered; a refusal
+# is an answer, asked once; what passes is asked again
+class Headed(Answer):
+    status, url = 200, 'https://dn1.us.archive.org/0/items/a%20b/c%2Fd.mp3'
+
+    def __init__(self, length='12'):
+        super().__init__(b'')
+        h = email.message.Message()
+        h['Content-Length'] = length
+        self.headers = h
+
+    def geturl(self):
+        return self.url
+
+
+def fake_head(*answers):
+    seen, left = [], list(answers)
+
+    def open_(req, timeout=None):
+        seen.append((req.full_url, req.get_method(), dict(req.header_items())))
+        a = left.pop(0)
+        if isinstance(a, BaseException):
+            raise a
+        return a
+    return open_, seen
+
+
+url = archive.download_url('a b', 'c/d e.mp3')
+check(url == 'https://archive.org/download/a%20b/c/d%20e.mp3', 'a download address, its folders kept: ' + url)
+archive.OPEN, seen = fake_head(Headed())
+got = archive.head(url, UA)
+check(got[0] == 200 and got[1].startswith('https://dn1.') and got[2].get('Content-Length') == '12', 'what answered: ' + repr(got))
+check(seen[0][1] == 'HEAD' and seen[0][2].get('User-agent') == UA, 'a HEAD, with the user agent: ' + repr(seen[0]))
+archive.OPEN, seen = fake_head(http_error(403))
+got = archive.head(url, UA)
+check(got[0] == 403 and len(seen) == 1, 'a refusal returned, asked once: ' + repr((got, len(seen))))
+waits.clear()
+archive.OPEN, seen = fake_head(http_error(503), socket.timeout('slow'), Headed())
+check(archive.head(url, UA)[0] == 200 and len(seen) == 3 and waits == [3, 6], 'a 503 and a timeout asked again: ' + repr(waits))
+archive.OPEN, seen = fake_head(http_error(503), http_error(503), http_error(503))
+check(archive.head(url, UA)[0] == 503 and len(seen) == 3, 'busy every time: the last answer')
+
 # The stations' scripts go through it, each with its own user agent; 6925's and the Jukebox's scrub every answer
 ADDRESS = 'someone' + '@' + 'example.com'
 for script, scrubbed in [('research/numbers/survey.py', True), ('research/jukebox/survey.py', True), ('research/mission/survey.py', True), ('research/library/survey.py', True),
