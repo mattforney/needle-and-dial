@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="A listening and reading page for a radio site's daily newscasts. Each day's pieces are laid out as typed script sheets, the anchor's open, the stories and the close, with their sources, a bar showing how much of the slot each fills, a play button for the piece as it airs, and buttons to mark it good or for a change with a note, and a summary line to copy. A newsroom copy review, like a news director's read of the day's scripts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the station's newsroom at the end of the day: plain, exact, warm.
+   IDEA: the script sheets on the news director's desk: a day a desk, a typed sheet a piece, in the order they air.
+   PICTURE: the sheets themselves: the open, the stories and the close as the anchor reads them, the sources under a rule,
+   and a bar of the slot each fills, a play key and the marks.
+   COLOUR and TYPE: the radio's night, as on the other review pages: walnut and brass, paper sheets, needle red for a
+   change, green for playing; Limelight, Oswald, Inter, and Courier Prime for the copy.
+   LAYOUT: modest title and how to mark, then each day: the top of the hour's three sheets, the half hour's two; sheets
+   wrap, one column under 760px; the summary line sticks to the bottom. */
+:root{color-scheme:dark;--bg:#0e0a08;--ink:#f3e9d8;--muted:#b7a68c;--brass:#d2aa60;--paper:#f1e6cc;--paperink:#24170c;--red:#e2412b;--eye:#4cf28f;--line:#3a2a1f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-bottom:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+header.band{padding-bottom:8px}
+h1{font:400 clamp(32px,5vw,48px)/1.05 Limelight,Georgia,serif;margin:0 0 10px;color:var(--brass);text-wrap:balance}
+.lede{max-width:70ch;margin:0 0 8px}
+main{display:grid;gap:28px}
+.desk{border:1px solid var(--line);border-radius:12px;background:linear-gradient(#20160f,#160f0a);padding:16px 16px 18px}
+.desk>h2{margin:0;font:600 28px/1.1 Oswald,sans-serif;letter-spacing:.03em;color:var(--brass)}
+.desk>p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.desk .warn{color:#ffb39f}
+h3{margin:18px 0 10px;font:500 18px Oswald,sans-serif;letter-spacing:.04em;color:var(--ink);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+.sheet{background:var(--paper);color:var(--paperink);border-radius:4px;padding:14px 16px 12px;box-shadow:0 2px 0 #c9b48a,0 10px 24px #0008;display:flex;flex-direction:column;gap:10px}
+.sheet.change{outline:3px solid var(--red);outline-offset:3px}
+.slug{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:baseline;border-bottom:2px solid var(--paperink);padding-bottom:6px}
+.slug b{font:600 20px/1.15 Oswald,sans-serif;letter-spacing:.03em}
+.slug span{font:500 15px Oswald,sans-serif;white-space:nowrap}
+.slug small{grid-column:1/-1;font-size:13px;color:#5b4632}
+.copy-text{font:16.5px/1.6 'Courier Prime','Courier New',monospace}
+.copy-text p{margin:0 0 10px}
+.copy-text .take{font-style:italic;color:#5b4632}
+.src{font-size:13px;color:#5b4632;border-top:1px dashed #a88d63;padding-top:6px;margin:0}
+.fit{position:relative;height:12px;border-radius:6px;background:repeating-linear-gradient(135deg,#d8c7a2 0 4px,#e8dcc0 4px 8px)}
+.fit i{position:absolute;top:0;bottom:0;border-radius:6px}
+.fit .t{background:#8a6338}
+.fit .v{background:var(--paperink)}
+.cap{font-size:13px;color:#5b4632;margin-top:-4px}
+.cap b{color:var(--paperink)}
+.cap .warn,.sheet .warn{color:#b0230f;font-weight:600}
+button{font:inherit;cursor:pointer}
+.play{min-height:44px;border-radius:8px;border:1px solid #8a6338;background:#fbf4e4;color:var(--paperink);font-size:15px;padding:0 12px}
+.play[aria-pressed=true]{background:#120c08;color:var(--eye);border-color:var(--eye)}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mark{position:relative}
+.mark input{position:absolute;opacity:0;inset:0;margin:0}
+.mark span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;border:1px solid #a88d63;background:#fbf4e4;color:var(--paperink);font-size:15px}
+.mark input:checked+span{background:var(--paperink);color:var(--paper);border-color:var(--paperink);font-weight:600}
+.mark.bad input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.play:focus-visible,.mark input:focus-visible+span,textarea:focus-visible,.copy:focus-visible,.all:focus-visible{outline:3px solid var(--eye);outline-offset:2px}
+textarea{font:16px Inter,sans-serif;background:#fbf4e4;color:var(--paperink);border:1px solid #a88d63;border-radius:8px;padding:9px 10px;width:100%;min-height:44px;resize:vertical}
+.all{min-height:44px;border-radius:8px;border:1px solid var(--brass);background:transparent;color:var(--brass);padding:0 14px;font:500 15px Oswald,sans-serif;letter-spacing:.02em}
+.all[aria-pressed=true]{color:var(--eye);border-color:var(--eye)}
+.sum{position:sticky;bottom:0;background:#0e0a08ee;border-top:1px solid var(--line);padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sum output{flex:1 1 320px;font-size:15px}
+.copy{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--brass);background:#3a2615;color:var(--ink);font:500 15px Oswald,sans-serif}
+footer.band{color:var(--muted);font-size:14px;max-width:84ch;padding-top:4px}
+footer p{margin:0 0 8px}
+@media(prefers-reduced-motion:no-preference){.play,.mark span{transition:background-color .15s,color .15s}}
+</style></head><body>
+<header class="band">
+<h1>__TITLE__</h1>
+__INTRO__
+</header>
+<main class="band" id="days" aria-label="The news, day by day"></main>
+<footer class="band">
+__NOTES__
+</footer>
+<div class="sum"><output id="sum" aria-live="polite"></output><button type="button" class="copy" id="copy">Copy the line</button></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+  const D = JSON.parse(document.getElementById('data').textContent), KEY = '__KEY__';
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  let marks = {};
+  try { marks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { marks = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} };
+  const mmss = (x) => `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, '0')}`;
+  const pct = (x, of) => (Math.max(0, Math.min(x, of)) / of * 100).toFixed(2) + '%';
+  // The slot: the open (over its sounder), the stories, the close, and what's left, which the commercials take.
+  const fit = (p) => {
+    const s0 = p.opens + 0.35, s1 = s0 + p.stories;
+    return `<div class="fit" role="img" aria-label="${esc(`${mmss(p.len)} of a ${mmss(p.slot)} slot: the open to ${p.opens} s, the stories to ${s1.toFixed(1)} s, the close to ${p.len} s`)}"><i class="t" style="left:0;width:${pct(p.opens, p.slot)}"></i><i class="v" style="left:${pct(s0, p.slot)};width:${pct(p.stories, p.slot)}"></i><i class="t" style="left:${pct(s1, p.slot)};width:${pct(p.len - s1, p.slot)}"></i></div>`
+      + `<div class="cap"><b>${mmss(p.len)}</b> of its ${mmss(p.slot)}, the stories ${mmss(p.stories)}${p.speed !== 1 ? `, read at ${p.speed.toFixed(2)}×` : ''}; the commercials take the rest`
+      + `${p.over ? ` <span class="warn">${p.over} s too long: cut</span>` : ''}${p.stale ? ' <span class="warn">recorded from older copy</span>' : ''}</div>`;
+  };
+  const sheet = (d, p) => { const k = `${d.day}/${p.key}`; return `<article class="sheet" data-sheet="${esc(k)}">
+      <div class="slug"><b>${esc(p.name)}</b><span>${esc(p.when)}</span><small>${esc(p.anchor)}${p.voice ? ' · ' + esc(p.voice) : ''}</small></div>
+      ${fit(p)}
+      <button type="button" class="play" data-src="${esc(p.file)}" aria-pressed="false">Play ${esc(p.name)}, ${esc(p.when.toLowerCase())}</button>
+      <div class="copy-text"><p class="take">${esc(p.open)}${p.sounder ? ' (over its sounder)' : ''}</p>${p.text.map((x) => `<p>${esc(x)}</p>`).join('')}<p class="take">${esc(p.close)}</p></div>
+      <p class="src">Sources: ${esc(p.sources)}</p>
+      <fieldset><legend>${esc(d.airs)}, ${esc(p.name)}, ${esc(p.when)}</legend>
+        <label class="mark"><input type="radio" name="m-${esc(k)}" value="good" data-k="${esc(k)}"><span>Good</span></label>
+        <label class="mark bad"><input type="radio" name="m-${esc(k)}" value="change" data-k="${esc(k)}"><span>Change</span></label></fieldset>
+      <textarea rows="1" aria-label="Note on ${esc(p.name)}, ${esc(p.when)}, ${esc(d.airs)} (optional)" placeholder="Note (optional)" data-note="${esc(k)}"></textarea>
+    </article>`; };
+  const group = (d, title, keys, gi) => `<h3>${esc(title)}<button type="button" class="all" data-group="${esc(d.day)}-${gi}" aria-pressed="false">Play in turn</button></h3>
+    <div class="sheets" data-g="${esc(d.day)}-${gi}">${d.pieces.filter((p) => keys.includes(p.key)).map((p) => sheet(d, p)).join('')}</div>`;
+  document.getElementById('days').innerHTML = D.days.map((d) => `<section class="desk" aria-label="${esc(d.src)}">
+    <h2>${esc(d.src)}</h2><p>Airs ${esc(d.airs)}, from midnight to the 11:30 PM news, Eastern. The takes around each piece are the ${D.hour} o'clock ones.</p>
+    ${d.problems.length ? `<p class="warn">The copy as it stands: ${esc(d.problems.join('; '))}</p>` : ''}
+    ${group(d, 'At the top of the hour, after the legal ID', ['nnd-top', 'wempnews-top', 'wempnews-wx'], 0)}
+    ${group(d, 'At the half hour, the weather after it again', ['nnd-bottom', 'wempnews-bottom'], 1)}
+  </section>`).join('');
+  // A mark stays with the recording it was made on: a piece recorded again comes back unmarked.
+  const ALL = D.days.flatMap((d) => d.pieces.map((p) => ({ k: `${d.day}/${p.key}`, day: d.day, key: p.key, rec: p.rec })));
+  const BY = Object.fromEntries(ALL.map((x) => [x.k, x]));
+  const mk = (x) => { const m = marks[x.k]; return m && m.rec === x.rec ? m : {}; };
+  const set = (k, v) => { marks[k] = Object.assign({}, mk(BY[k]), v, { rec: BY[k].rec }); save(); paint(); };
+  const sum = document.getElementById('sum');
+  const span = (() => { const f = (x) => new Date(x + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }); const a = D.days[0].day, b = D.days[D.days.length - 1].day; return a === b ? f(a) : `${f(a)} to ${f(b)}`; })();
+  function paint() {
+    for (const x of ALL) {
+      const m = mk(x);
+      document.querySelectorAll(`input[data-k="${x.k}"]`).forEach((i) => { i.checked = i.value === m.mark; });
+      const n = document.querySelector(`[data-note="${x.k}"]`); if (n.value !== (m.note || '')) n.value = m.note || '';
+      document.querySelector(`[data-sheet="${x.k}"]`).classList.toggle('change', m.mark === 'change');
+    }
+    const c = (v) => ALL.filter((x) => mk(x).mark === v).length, good = c('good'), chg = c('change');
+    const more = ALL.filter((x) => { const m = mk(x); return m.mark === 'change' || (m.note || '').trim(); })
+      .map((x) => { const m = mk(x); return `${x.day} ${x.key}: ${m.mark || 'not marked'}${(m.note || '').trim() ? ` (${m.note.trim()})` : ''}`; });
+    sum.textContent = `News review, ${span}: ${good} good, ${chg} to change, ${ALL.length - good - chg} not marked, of ${ALL.length}` + (more.length ? '; ' + more.join('; ') : '');
+  }
+  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.k) set(t.dataset.k, { mark: t.value }); });
+  document.addEventListener('input', (e) => { const t = e.target; if (t.dataset.note) set(t.dataset.note, { note: t.value }); });
+  const el = new Audio(); let cur = null, queue = [], allBtn = null, wait = 0;
+  const stop = () => { clearTimeout(wait); el.pause(); if (cur) cur.setAttribute('aria-pressed', 'false'); cur = null; queue = []; if (allBtn) { allBtn.setAttribute('aria-pressed', 'false'); allBtn.textContent = 'Play in turn'; } allBtn = null; };
+  const start = (b) => { cur = b; b.setAttribute('aria-pressed', 'true'); el.src = b.dataset.src; const p = el.play(); if (p && p.catch) p.catch(stop); };
+  el.addEventListener('ended', () => { if (cur) cur.setAttribute('aria-pressed', 'false'); cur = null; if (queue.length) wait = setTimeout(() => start(queue.shift()), 1200); else stop(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.play');
+    if (b) { if (cur === b) { stop(); return; } stop(); start(b); return; }
+    const a = e.target.closest('.all');
+    if (a) { const was = allBtn === a; stop(); if (was) return; allBtn = a; a.setAttribute('aria-pressed', 'true'); a.textContent = 'Stop'; queue = [...document.querySelectorAll(`[data-g="${a.dataset.group}"] .play`)]; start(queue.shift()); return; }
+    if (e.target.closest('#copy')) {
+      const btn = document.getElementById('copy'), done = (t) => { btn.textContent = t; setTimeout(() => (btn.textContent = 'Copy the line'), 1800); };
+      const pick = () => { const r = document.createRange(); r.selectNodeContents(sum); getSelection().removeAllRanges(); getSelection().addRange(r); done('Selected: copy it'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sum.textContent).then(() => done('Copied'), pick); else pick();
+    }
+  });
+  paint();
+}
+</script>
+</body></html>

@@ -119,6 +119,16 @@
    ],
    "intro": "<p class=\"lede\">WJBX's second legal ID over Castle Walk, mixed exactly as take 1: the voice at the programs' loudness, the record 18 dB under it, then the record's last chord in the two seconds after the voice. These are the files that would air. Take 1 is the mix you picked on the audition, kept, and here to compare.</p>\n<p class=\"lede\">Mark take 2 Good or Change, add a note if it helps, and send me the line at the bottom.</p>",
    "notes": "<p>The bars show each jingle against the 10 seconds a top-of-hour break gives it: the voice, then the last chord. Both fit with room to spare. The third legal ID is 8 seconds of voice, too long to end on the record's last chord inside a jingle, so it airs as the voice alone in its turn, as WGHO's long one does.</p>\n<p>A take marked Change, or not marked, stays off the air: its line keeps airing in its turn as the voice alone, as it does now.</p>"
+  },
+  "840": {
+   "title": "840's jingles",
+   "key": "nd-jingles-840",
+   "stations": [
+    "wemp",
+    "kotw"
+   ],
+   "intro": "<p class=\"lede\">WEMP's three legal IDs over Wing of the Winds, and KOTW's over That's Just Me, the beds and the way you picked on 10 December: the voice at the programs' loudness, the record 18 dB under it, then the record's last chord in the seconds after the voice. These are the files that would air at the top of each hour, the legal ID over its jingle.</p>\n<p class=\"lede\">Mark each take Good or Change, add a note if it helps, and send me the line at the bottom.</p>",
+   "notes": "<p>The bars show each jingle against the 12 seconds a station break gives it: the voice, then the last chord. All six fit. KOTW's go on the air with KOTW, after WEMP.</p>\n<p>A take marked Change, or not marked, stays off the air: its line airs in its turn as the voice alone, as it does now.</p>"
   }
  },
  "promos": {
@@ -150,6 +160,44 @@
     "signoff",
     "trouble"
    ]
+  },
+  "newscasts-840": {
+   "title": "840's newscasts: opens and closes to approve",
+   "lede": "<p class=\"lede\">The newscasts' own lines from the 840 doc, recorded for the air in the voices you cast on 10 December and levelled to the shows' loudness: NND News Radio's open and close in <b>af_sarah</b> (Claire Whitmore), and WEMP News's in <b>af_sky</b> (Joanna Sterling), with its weather's. WEMP News gives the time, Eastern, so each of its opens, closes and weather closes is recorded once for each half hour, on a twelve-hour clock: the same take airs at 7 AM and 7 PM, every day. The day's stories go between them. Each newscast's sounder comes later, mixed under the approved open. Each take is approved unless you mark it <b>Redo</b>, with a note on what to change.</p>",
+   "key": "nd-840-news-v1",
+   "picks": "840's newscasts, recorded 20 Dec",
+   "kinds": [
+    "open",
+    "close",
+    "wxopen",
+    "wxclose"
+   ]
+  }
+ },
+ "sounders": {
+  "840": {
+   "title": "840's sounders",
+   "key": "nd-sounders-840",
+   "newscasts": [
+    "nnd",
+    "wempnews"
+   ],
+   "intro": "<p class=\"lede\">The newscasts' opens over their sounders, the beds you picked on 10 December: NND News Radio's over the end of Jubilant Fanfare, WEMP News' over the start of Drum Cadence, one for each half hour. The voice is at the programs' loudness, the music 18 dB under it where they meet. Each open plays at the top of its newscast, and the day's stories follow a breath after the music.</p>\n<p class=\"lede\">Mark each take Good or Change, add a note if it helps, and send me the line at the bottom.</p>",
+   "notes": "<p>The bars show where the music and the voice fall in each open. A take marked Change, or not marked, stays off the air: its newscast opens with the voice alone, as approved on 20 December.</p>"
+  }
+ },
+ "news": {
+  "sample": {
+   "title": "840's news: the sample day",
+   "key": "nd-news-sample",
+   "intro": "<p class=\"lede\">The sample day from the 10 December doc, Tuesday 15 December 1998, recorded the way each day's news will be: the anchors read the stories, a breath between them, and each piece plays between its open and close as the radio joins them, here at the 7 o'clock takes. It's the doc's copy as written, shorter than the slots, so each piece takes less than its 2:00 or 1:00 and the commercials before the weather take up the rest.</p>\n<p class=\"lede\">Listen for the pace, the breaths between stories and how the pieces sit between the opens and closes. Mark each Good or Change, add a note if it helps, and send me the line at the bottom.</p>",
+   "notes": "<p>Recorded again on 20 December with Giuliani and LoBiondo said as they say them: WEMP News' two pieces are new recordings, and the other three are the ones you marked good. A mark now stays with the recording it was made on, so the page starts unmarked; the two WEMP News pieces are the ones to hear.</p>\n<p>Nothing here goes on the air: the sample day aired nowhere. Each week's news comes on a page like this one, its copy and sources with it, before it airs.</p>"
+  },
+  "week": {
+   "title": "840's news, {days}",
+   "key": "nd-news-{first}",
+   "intro": "<p class=\"lede\">The week's news as it will air: each day's copy and its sources, and each piece as the radio plays it, between its open and close at the 7 o'clock takes. Each runs up to its slot, 2:00 at the top of the hour and 1:00 at the half hour and for the weather; the commercials take up what it leaves.</p>\n<p class=\"lede\">Read and listen, mark each piece Good or Change, add a note if it helps, and send me the line at the bottom. A day goes on the air once all its pieces are good.</p>",
+   "notes": "<p>The copy is written as of midnight Eastern on the same date in 1999, from what was public by then. A piece marked Change is rewritten or said differently and recorded again, alone, and comes back on a page like this one, unmarked; the pieces you've marked keep their recordings and their marks.</p>"
   }
  }
 }

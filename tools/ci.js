@@ -31,6 +31,7 @@ const CHECKS = [
   ["Christmas and New Year's schedule", 'node tools/test_holiday.js'],
   ['Program blocks: prime time, weekend marathons and Story Hour\'s evenings', 'python3 tools/test_blocks.py', { bg: true }],
   ['Promos: when each line may air, and its recordings', 'python3 tools/test_promos.py'],
+  ["The announcers' and newscasts' scripts keep their rules", 'python3 tools/voices/package.py --check'],
   ['Archive check logic', 'node tools/test_archive_check.js'],
   ['Snapshot tool', 'python3 tools/test_snapshot.py'],
   // On main a failure here only warns: a publish, a takedown's say, never waits for next week's fault. A pull request
@@ -46,6 +47,7 @@ const CHECKS = [
   ["What the build writes into the page's scripts", 'python3 tools/test_page_data.py'],
   ['The review pages build', 'python3 tools/test_review.py'],
   ['The voice model is pinned', 'python3 tools/test_voice_model.py'],
+  ['The news: its copy, its time in the break, where its recordings are kept and what goes on the air', 'python3 tools/test_news.py'],
   ["The catalog builders make what is committed, and 6925's rules hold", 'python3 tools/test_builders.py', { warnOnly: 'workflow_dispatch' }],
   ['The live-site check', 'python3 tools/test_site_check.py'],
   ['Branch previews', 'python3 tools/test_pages.py'],

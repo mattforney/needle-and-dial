@@ -25,6 +25,46 @@ from audition import SR, log, spoken, stations  # noqa: E402
 LUFS, PEAK = -20.0, -2.0
 PAD = 0.15  # seconds of silence kept before and after each recording
 SCRIPTS = os.path.join(HERE, 'scripts.txt')
+# The newscasts (Matt's calls of 10 Dec 2026, in the 840 doc), each read by its anchor in a block "== news KEY voice": not
+# stations, so not in the station table. NND News Radio is the network both 840 stations carry; WEMP News is WEMP's own,
+# and its weather is read by its anchor, closing with WEMP's name and frequency.
+NEWS = {'nnd': {'name': 'NND News Radio', 'call': 'NND', 'anchor': 'Claire Whitmore'},
+        'wempnews': {'name': 'WEMP News', 'call': 'WEMP', 'anchor': 'Joanna Sterling', 'says': 'News Talk eight-forty'}}
+HOURS = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven']
+MINUTES = {'02': 'oh two', '04': 'oh four', '06': 'oh six', '31': 'thirty-one', '32': 'thirty-two', '34': 'thirty-four'}
+TIMES = {'open': ('02', '31'), 'close': ('04', '32'), 'wxclose': ('06', '34')}  # WEMP News gives the time, Eastern, at these
+
+
+def said_time(at):
+    """A newscast's time, "702", as its anchor says it: "seven oh two"."""
+    h, mm = int(at[:-2]), at[-2:]
+    return f"{HOURS[h % 12]} {MINUTES[mm]}"
+
+
+def news_problems(b):
+    """What's wrong with a newscast's block: each open names the service and the anchor; each line with a time says it
+    in words, and a newscast that gives the time has every half hour's opens, closes and weather closes, on a twelve-hour
+    clock; its weather closes name the anchor and the station's name and frequency."""
+    S, n, out = b['station'], NEWS[b['station']['key']], []
+    timed = {}
+    for L in b['lines']:
+        where = f"{S['key']} {L['id']}"
+        if L['kind'] == 'open' and not (n['name'] in L['text'] and n['anchor'] in L['text']):
+            out.append(f"{where}: an open names the service and its anchor (\"{n['name']}\", \"{n['anchor']}\")")
+        if L.get('at'):
+            timed.setdefault(L['kind'], set()).add(L['at'])
+            if L['at'][-2:] not in MINUTES or not 1 <= int(L['at'][:-2]) <= 12:
+                out.append(f"{where}: a time on a twelve-hour clock, at :02, :04, :06, :31, :32 or :34")
+            elif said_time(L['at']) not in L['text']:
+                out.append(f"{where}: doesn't say its time, \"{said_time(L['at'])}\"")
+        if L['kind'] == 'wxclose' and not (n['anchor'] in L['text'] and n.get('says', '') in L['text']):
+            out.append(f"{where}: the weather's close names the anchor and the station (\"{n['anchor']}\", \"{n.get('says')}\")")
+    if timed:
+        for kind, marks in TIMES.items():
+            want = {f'{h}{mm}' for h in range(1, 13) for mm in marks}
+            if timed.get(kind, set()) != want:
+                out.append(f"{S['key']}: {kind} lines for every half hour, {len(want)}, not {len(timed.get(kind, ()))}")
+    return out
 
 
 def read_scripts(path=SCRIPTS):
@@ -50,6 +90,19 @@ def read_scripts(path=SCRIPTS):
                 (cur.setdefault('pron', {}) if cur else pron)[m.group(1)] = {'a': m.group(2), 'b': m.group(3) or m.group(2)}
             else:
                 problems.append(f'line {n}: "{line}" should be "pron: Words /phonemes/" or "pron: Words /American/ /British/"')
+        elif line.startswith('== news '):
+            parts = line[8:].split()
+            if len(parts) != 2 or parts[0] not in NEWS or not re.fullmatch(r'[ab][fm]_\w+', parts[1]):
+                problems.append(f'line {n}: "{line}" should be "== news KEY voice", KEY one of {", ".join(NEWS)}')
+                cur = None
+                continue
+            S = {'key': parts[0], 'band': '', 'f': '', 'call': NEWS[parts[0]]['call'], 'name': NEWS[parts[0]]['name'], 'fmt': 'news', 'say': ''}
+            cur = {'station': S, 'voice': parts[1], 'freq': '', 'lines': [], 'news': True}
+            out.append(cur)
+        elif cur and cur.get('news') and re.match(r'(open|close|wxopen|wxclose)(?: \d{3,4})?:', line):  # a newscast's, at a time or not
+            head, text = (x.strip() for x in line.split(':', 1))
+            p = head.split()
+            cur['lines'].append({'kind': p[0], **({'at': p[1]} if len(p) > 1 else {}), 'text': text})
         elif line.startswith('== '):
             parts = line[3:].split()
             if len(parts) < 3 or parts[0] not in by_key or not re.fullmatch(r'[ab][fm]_\w+', parts[1]):
@@ -73,11 +126,20 @@ def read_scripts(path=SCRIPTS):
             p = head.split()
             cur['lines'].append({'kind': p[0], **({'name': p[1]} if len(p) > 1 else {}), 'text': text})
         else:
-            problems.append(f'line {n}: not a station, a legal ID, a sweeper, a stand-by, a year\'s line, a promo, an opener or a name: "{line}"')
+            problems.append(f'line {n}: not a station, a legal ID, a sweeper, a stand-by, a year\'s line, a promo, an opener, a name or a newscast\'s line: "{line}"')
     if not city:
         problems.append('no "city:" line')
     for b in out:
         b.setdefault('city', city)
+        if b.get('news'):
+            seen = set()
+            for L in b['lines']:
+                L['id'] = L['kind'] + (f"-{L['at']}" if L.get('at') else '')
+                if L['id'] in seen:
+                    problems.append(f"{b['station']['key']} {L['id']}: a second line with this id")
+                seen.add(L['id'])
+            problems += news_problems(b)
+            continue
         S, k = b['station'], {'legal': 0, 'sweeper': 0}
         name = S['name'].replace('\u2019', "'").replace('/', ' ')  # WEMP's News/Talk is said News Talk
         seen, zones = set(), {}
@@ -131,14 +193,15 @@ def say(text, call, pron=None, lang='a'):
     return spoken(re.sub(rf'\b{call}\b', ' '.join(call), text))
 
 
-def level(wav, mp3):
-    """Two-pass loudness normalisation to LUFS, as one fixed gain (linear), then MP3."""
+def level(wav, mp3, rate='96k'):
+    """Two-pass loudness normalisation to LUFS, as one fixed gain (linear), then MP3 (the news's at a lower rate:
+    tools/news/record.py)."""
     r = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', f'loudnorm=I={LUFS}:TP={PEAK}:LRA=11:print_format=json', '-f', 'null', '-'],
                        capture_output=True, text=True, check=True)
     m = json.loads(r.stderr[r.stderr.rindex('{'):r.stderr.rindex('}') + 1])
     af = (f"loudnorm=I={LUFS}:TP={PEAK}:LRA=11:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
           f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']},aresample={SR}")
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', af, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '96k', mp3], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', af, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', rate, mp3], check=True)
     return float(m['input_i'])
 
 
