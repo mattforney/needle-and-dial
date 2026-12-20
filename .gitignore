@@ -3,3 +3,5 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
+# the news's recordings, which the build fetches from the news-audio branch (tools/news/store.py)
+audio/news/

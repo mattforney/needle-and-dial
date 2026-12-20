@@ -160,6 +160,51 @@ with tempfile.TemporaryDirectory() as tmp:
         out = tmp / f'jingles-{p}'
         if run('jingles', out, '--preset', p):
             whole(out, f'jingles {p}', r'<script id="data" type="application/json">(.*?)</script>')
+    # the newscasts' sounders, from a stand-in run of beds.py sounders: each open labelled with its time, twelve first
+    so = tmp / 'so'
+    news = []
+    for k, ids in (('nnd', ['open']), ('wempnews', ['open-131', 'open-1202', 'open-702'])):
+        for i in ids:
+            mp3(so / 'sounders' / k / f'{i}.mp3')
+        news.append({'key': k, 'call': k.upper(), 'name': k, 'bed': {'identifier': 'File:A.mp3', 'page': 'https://commons.wikimedia.org/wiki/File:A.mp3', 'title': 'A </script> fanfare',
+                     'creator': 'A band', 'year': 1995, 'rights': 'public domain', 'way': 'ending' if k == 'nnd' else 'opening'},
+                     'clips': [{'id': i, 'text': f'Test, {i}.', 'file': f'{k}/{i}.mp3', 'seconds': 8.5, 'voice': [2.1, 7.2], 'approved': None} for i in ids]})
+    (so / 'sounders').mkdir(parents=True, exist_ok=True)
+    (so / 'sounders' / 'manifest.json').write_text(json.dumps({'stations': news}), encoding='utf-8')
+    for p in PRESETS['sounders']:
+        out = tmp / f'sounders-{p}'
+        if run('sounders', so, out, '--preset', p):
+            m = re.search(r'<script id="data" type="application/json">(.*?)</script>', whole(out, f'sounders {p}', r'<script id="data" type="application/json">(.*?)</script>'), re.S)
+            got = [(s['key'], [t['label'] for t in s['takes']]) for s in json.loads(m.group(1))] if m else []
+            check(got == [('nnd', ['Open']), ('wempnews', ['12:02', '1:31', '7:02'])], f'sounders {p}: each open by its time, twelve first: {got}')
+    # a week's news, from a stand-in of the news-audio branch: the sample day's pieces in the order they air, each
+    # between its open and close (it mixes them: ffmpeg, where there is one)
+    if shutil.which('ffmpeg'):
+        sys.path.insert(0, str(ROOT / 'tools' / 'news'))
+        import newscopy
+        ns, c = tmp / 'ns', newscopy.read('2026-12-15')[0]
+        ns.mkdir()
+        rec = {}
+        for k, p in c['p'].items():
+            f = f'2026-12-15-{k}-0123456789.mp3'
+            subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=2', '-ar', '24000', '-ac', '1', str(ns / f)], check=True)
+            rec[k] = {'file': f, 'text': p['text'] + ' </script>', 'sources': 'older sources', 'copy': p['hash'], 'voice': [0.05, 2.0], 'took': 12.0, 'speed': 1.0}
+        (ns / 'manifest.json').write_text(json.dumps({'days': {'2026-12-15': {'src': '1998-12-15', 'pieces': rec}}}), encoding='utf-8')
+        for p in PRESETS['news']:
+            out = tmp / f'news-{p}'
+            if run('news', ns, out, '--preset', p, '--days', '2026-12-15'):
+                m = re.search(r'<script id="data" type="application/json">(.*?)</script>', whole(out, f'news {p}', r'<script id="data" type="application/json">(.*?)</script>'), re.S)
+                d = json.loads(m.group(1)) if m else {'days': [{'pieces': []}]}
+                got = [x['key'] for x in d['days'][0]['pieces']]
+                check(got == ['nnd-top', 'wempnews-top', 'wempnews-wx', 'nnd-bottom', 'wempnews-bottom'], f'news {p}: the pieces in the order they air: {got}')
+                check(all((out / x['file']).stat().st_size > 1000 for x in d['days'][0]['pieces']), f'news {p}: each piece mixed with its open and close')
+                check(all(x['file'] == f"2026-12-15/{x['rec'][11:]}" and x['rec'] == rec[x['key']]['file'] for x in d['days'][0]['pieces']),
+                      f"news {p}: each piece's mix named by its recording, so one recorded again is new to the browser and its marks start over")
+                check(all(x['sources'] == c['p'][x['key']]['sources'] for x in d['days'][0]['pieces']), f'news {p}: the sources as the copy has them now')
+                wt = next((x for x in d['days'][0]['pieces'] if x['key'] == 'wempnews-top'), {})
+                check(wt.get('sounder') and "seven oh two" in wt.get('open', '') and wt.get('len', 0) > 12, f"news {p}: WEMP News at the top of the hour opens over its sounder at 7:02: {wt.get('open')}")
+    else:
+        print('news: no ffmpeg here, so its page is left unbuilt')
     # a new station's wording from a file
     copy = tmp / 'copy.json'
     copy.write_text(json.dumps({k: v for k, v in PRESETS['beds']['jukebox'].items()}), encoding='utf-8')

@@ -110,7 +110,7 @@ function bridge() {
 // end well before it is loaded again, once per slot, before the slot is filled; a second one stands.
 function onEnded() {
   if (!R.on) return; if (filling()) return nextFiller();
-  if (A.kind === 'id' || A.kind === 'imaging') { const k = clip('silence'); return carry(k.url, 'silence', nowS(), k.len, true, 'silence to the end of the break'); }
+  if (A.kind === 'id' || A.kind === 'imaging' || A.kind === 'news') { const k = clip('silence'); return carry(k.url, 'silence', nowS(), k.len, true, A.kind === 'news' ? 'silence to the end of the newscast' : 'silence to the end of the break'); }
   if (A.kind === 'standby') return bridge(); // the interval signal again, until the Archive answers
   const it = A.it, at = A.el.currentTime, len = it ? fileEnd(it, A.skip) : 0, left = PLAY.seg ? PLAY.start + PLAY.seg.d - nowS() : 0;
   if (A.kind === 'media' && it && it === PLAY.seg && at < len - 3 && left > 3 && A.endRetry !== PLAY.key) {

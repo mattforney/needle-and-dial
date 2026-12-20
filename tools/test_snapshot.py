@@ -38,6 +38,15 @@ except ValueError:
 check(ndlib.break_for(ndlib.date_week('2026-11-30')) == 0 and ndlib.break_for(ndlib.date_week(ndlib.BREAK_FROM)) == ndlib.BREAK == 12 and ndlib.break_for(9) == 12, 'the longer station break from the week of 7 Dec')
 check(ndlib.in_effect([(0, 'a'), (2, 'b')], 1) == 'a' and ndlib.in_effect([(0, 'a'), (2, 'b')], 2) == 'b' and ndlib.in_effect([(3, 'c')], 1) == 'c' and ndlib.in_effect([], 1) is None, 'in_effect')
 
+# The news (catalog/news.json, src/engine/06-talk.js newsBlock): a week carries its own seven days' newscasts, by the
+# Eastern date they air, and the files they name; a week with none carries no news at all (head_catalog drops it).
+NEWS = {'note': 'n', 'd': {dy: {'src': '1999' + dy[4:], 'p': {'nnd-top': f'{dy}-a.mp3|118', 'wempnews-wx': f'{dy}-b.mp3|55'}}
+                         for dy in ('2027-01-10', '2027-01-11', '2027-01-14', '2027-01-17', '2027-01-18')}}
+nw = ndlib.news_week(NEWS, ndlib.date_week('2027-01-11'))
+check(sorted(nw['d']) == ['2027-01-11', '2027-01-14', '2027-01-17'] and nw['note'] == 'n' and nw['d']['2027-01-14'] == NEWS['d']['2027-01-14'], f'news: the week of 11 Jan carries its own days: {sorted(nw["d"])}')
+check(ndlib.news_files({'news': nw}) == {'2027-01-11-a.mp3', '2027-01-11-b.mp3', '2027-01-14-a.mp3', '2027-01-14-b.mp3', '2027-01-17-a.mp3', '2027-01-17-b.mp3'}, 'news: the files a week names')
+check(ndlib.news_week(NEWS, ndlib.date_week('2027-01-25'))['d'] == {} and ndlib.news_files({}) == set(), 'news: a week without any')
+
 # What an Archive check holds out: broken files, files changed since they were measured (audit S7) and unapproved
 # stream-only items, nothing else.
 with tempfile.TemporaryDirectory() as tmp:

@@ -173,5 +173,31 @@
     "wxclose"
    ]
   }
+ },
+ "sounders": {
+  "840": {
+   "title": "840's sounders",
+   "key": "nd-sounders-840",
+   "newscasts": [
+    "nnd",
+    "wempnews"
+   ],
+   "intro": "<p class=\"lede\">The newscasts' opens over their sounders, the beds you picked on 10 December: NND News Radio's over the end of Jubilant Fanfare, WEMP News' over the start of Drum Cadence, one for each half hour. The voice is at the programs' loudness, the music 18 dB under it where they meet. Each open plays at the top of its newscast, and the day's stories follow a breath after the music.</p>\n<p class=\"lede\">Mark each take Good or Change, add a note if it helps, and send me the line at the bottom.</p>",
+   "notes": "<p>The bars show where the music and the voice fall in each open. A take marked Change, or not marked, stays off the air: its newscast opens with the voice alone, as approved on 20 December.</p>"
+  }
+ },
+ "news": {
+  "sample": {
+   "title": "840's news: the sample day",
+   "key": "nd-news-sample",
+   "intro": "<p class=\"lede\">The sample day from the 10 December doc, Tuesday 15 December 1998, recorded the way each day's news will be: the anchors read the stories, a breath between them, and each piece plays between its open and close as the radio joins them, here at the 7 o'clock takes. It's the doc's copy as written, shorter than the slots, so each piece takes less than its 2:00 or 1:00 and the commercials before the weather take up the rest.</p>\n<p class=\"lede\">Listen for the pace, the breaths between stories and how the pieces sit between the opens and closes. Mark each Good or Change, add a note if it helps, and send me the line at the bottom.</p>",
+   "notes": "<p>Recorded again on 20 December with Giuliani and LoBiondo said as they say them: WEMP News' two pieces are new recordings, and the other three are the ones you marked good. A mark now stays with the recording it was made on, so the page starts unmarked; the two WEMP News pieces are the ones to hear.</p>\n<p>Nothing here goes on the air: the sample day aired nowhere. Each week's news comes on a page like this one, its copy and sources with it, before it airs.</p>"
+  },
+  "week": {
+   "title": "840's news, {days}",
+   "key": "nd-news-{first}",
+   "intro": "<p class=\"lede\">The week's news as it will air: each day's copy and its sources, and each piece as the radio plays it, between its open and close at the 7 o'clock takes. Each runs up to its slot, 2:00 at the top of the hour and 1:00 at the half hour and for the weather; the commercials take up what it leaves.</p>\n<p class=\"lede\">Read and listen, mark each piece Good or Change, add a note if it helps, and send me the line at the bottom. A day goes on the air once all its pieces are good.</p>",
+   "notes": "<p>The copy is written as of midnight Eastern on the same date in 1999, from what was public by then. A piece marked Change is rewritten or said differently and recorded again, alone, and comes back on a page like this one, unmarked; the pieces you've marked keep their recordings and their marks.</p>"
+  }
  }
 }

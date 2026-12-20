@@ -1,7 +1,7 @@
 # Music beds for the stations' jingles (tools/jingles/beds.py): searches the Internet Archive for
 # public-domain candidates and, once tools/jingles/picks.json names some, cuts each into a bed and mixes
 # the station's legal ID over it; and, for each station in tools/jingles/jingles.json, mixes all its legal
-# IDs over the bed picked for it. Puts the results on the bed-audition branch, which holds nothing but the
+# IDs over the bed picked for it, and each newscast's opens over its sounder. Puts the results on the bed-audition branch, which holds nothing but the
 # latest run, for the audition page. The work holds a token that can only read, with its packages pinned by hash
 # (requirements/beds.txt); the last job (save-results.yml) replaces the branch.
 name: Jingle beds
@@ -37,6 +37,9 @@ jobs:
       - name: Mix every legal ID over each station's picked bed
         if: hashFiles('tools/jingles/jingles.json') != ''
         run: python tools/jingles/beds.py jingles out
+      - name: Mix each newscast's opens over its sounder
+        if: hashFiles('tools/jingles/jingles.json') != ''
+        run: python tools/jingles/beds.py sounders out
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: beds
