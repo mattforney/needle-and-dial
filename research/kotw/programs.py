@@ -15,12 +15,20 @@ research/library/kotw_<part>.json.gz, for a builder to read, and kotw_<part>.md,
   names     the programs a small-town daytimer carried, searched for by name: how many items, and the 100 most downloaded
   podcasts  American stations' own shows among the Archive's podcasts, counted by the station
 
+And the shows worth a slot, read whole, item by item: each show's episodes, their days and lengths, and which of them the
+Archive gives anyone (a stream-only item or a private file can't play on the radio):
+
+  kdth korn wkac kbnd wjzm quicksie kskq   each station's own shows, told apart by their titles
+  music drama features sundays games       the programs the names search found, and small stations' own recordings
+
     python3 research/kotw/programs.py PART [PART ...]
 
 Licences are what the uploaders marked. Nothing here is checked for rights, and nothing is picked.
 """
+import datetime
 import os
 import re
+import statistics
 import sys
 import time
 import urllib.parse
@@ -33,7 +41,8 @@ import survey as library  # noqa: E402  (its requests, its readings of an item, 
 library.UA = 'radio-program-survey/1.0'  # what the Archive is told is asking: the script, and no one's name
 
 # The small stations' own collections in the Archive's Radio Station Archives (the fourth pass's station map), and two
-# or three others there whose shows would suit a small station.
+# or three others there whose shows would suit a small station. (WTFR's, which the first run listed too, is left out: it's a
+# white-supremacist network's, and nothing in it is for any station here.)
 STATIONS = {
     'kdthradio': 'KDTH 1370, Dubuque, Iowa',
     'kornradio': 'KORN 1490 and KQRN, Mitchell, South Dakota',
@@ -42,16 +51,15 @@ STATIONS = {
     'kbndarchive': 'KBND 1110, Bend, Oregon',
     'quicksie983': 'Quicksie 98.3, Elizabethtown, Kentucky',
     'wjzmarchive': 'WJZM 1400, Clarksville, Tennessee',
-    'wjms-radio': 'WJMS',
+    'wjms-radio': 'WWOZ, New Orleans (community)',
     'kskqradio': 'KSKQ, Ashland, Oregon (community)',
     'crapfromthepast': 'Crap From the Past, KFAI, Minneapolis (community)',
-    'danradiosports': 'Dan Radio Sports',
+    'danradiosports': 'Dan Radio Sports (in French)',
     'radiofreecrockett': 'Radio Free Crockett: Small Town, Big Vibes',
     'dougthethug': 'Doug the Thug, Minnesota (community)',
     'wmbcradio': 'WMBC',
-    'wtfrarchive': 'WTFR',
-    'greenlightradio': 'Green Light Radio, Colorado',
-    'ksav-radio': 'KSAV',
+    'greenlightradio': 'Green Light Radio, Denver (music)',
+    'ksav-radio': 'KSAV (Internet radio: standards and big bands)',
 }
 
 # Call letters of small and middling stations around Ottumwa, as titles and creators would give them; those that are
@@ -277,7 +285,339 @@ def podcasts():
     library.write('kotw_podcasts', {'query': PODCASTS_Q, 'read': total, 'creators': {k: {**v, 'years': dict(v['years'])} for k, v in rows}}, L)
 
 
-PARTS = {'titles': titles, 'names': names, 'podcasts': podcasts}
+# --- The shows worth a slot, read whole -------------------------------------------------------------------------------
+#
+# What the lists above can't say: how long an episode is, how many days a show has, and whether the radio can play it.
+# Each part reads every one of its items' metadata and tells its episodes' days, from the item's title or its files'
+# names. The stations write a day in every way there is ("VOTTS MAY 122022", "wjzm092016sop", "1110 KBND Your Town
+# 2/13/12: ...", "Classifieds 12-11-10", "votts-jul22"), so the survey's any_date, which reads the Archive's own 98-03-12
+# as a year first, won't do here: day_in reads them as an American station writes them, month first.
+MONTH = r'(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)'
+ISO = re.compile(r'(?<!\d)((?:19|20)\d\d)[-._ ]?(0[1-9]|1[0-2])[-._ ]?(0[1-9]|[12]\d|3[01])(?:\d{4})?(?!\d)')  # and its hour (KSKQ's 202009291000)
+NAMED = re.compile(r'(?<![a-z])' + MONTH + r'[a-z]{0,6}[\s.,_:-]*(\d{1,2})(?:st|nd|rd|th)?(?:\s?-\s?\d{1,2})?[\s,._-]*((?:19|20)\d\d)(?!\d)')  # [a-z]{0,6}: KDTH's "Novermber"
+NUMBERS = re.compile(r'(?<!\d)(\d{1,2})\s?[-/._ ]\s?(\d{1,2})\s?[-/._ ]\s?((?:19|20)\d\d|\d\d)(?!\d)')
+RUN = re.compile(r'(?<!\d)(\d\d)(\d\d)((?:19|20)\d\d)(?!\d)|(?<!\d)(\d\d)(\d\d)[-._ ]?(\d\d)(?:\d|\d{3})?(?!\d)|(?<!\d)(\d)(\d\d)(\d\d)(?!\d)')  # 09212018, 092018 (and WJZM's 100213101), 92616
+NO_YEAR = re.compile(r'(?<![a-z])' + MONTH + r'[\s.,_-]*(\d{1,2})(?:st|nd|rd|th)?(?![\d:])')
+MONTH_YEAR = re.compile(r'(?<![a-z])' + MONTH + r'[\s,._-]+((?:19|20)\d\d)(?!\d)')
+MONTH_OF = {m: i + 1 for i, m in enumerate(('jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'))}
+
+
+def real(y, m, d):
+    """The day, if the calendar has it, as YYYY-MM-DD; a two-digit year from 40 up is the 1900s'."""
+    y = int(y)
+    try:
+        return datetime.date(y if y > 99 else y + (1900 if y >= 40 else 2000), int(m), int(d)).isoformat()
+    except ValueError:
+        return ''
+
+
+def day_in(s, uploaded=''):
+    """The day a title or a file's name gives, as YYYY-MM-DD; a day without its year ("votts-jul22") is the last one by
+    the day it was uploaded. Else the month or the year it gives, or ''."""
+    s = re.sub(r'votts|(?:mon|tue|wed|thu|fri|sat|sun)(?=' + MONTH + r')', ' ', str(s or '').lower())  # words run into the month: VOTTSJUL, tihpodcastFriMar062020
+    for m in ISO.finditer(s):
+        if real(*m.groups()):
+            return real(*m.groups())
+    for m in NAMED.finditer(s):
+        if real(m[3], MONTH_OF[m[1][:3]], m[2]):
+            return real(m[3], MONTH_OF[m[1][:3]], m[2])
+    for m in NUMBERS.finditer(s):
+        if real(m[3], m[1], m[2]):
+            return real(m[3], m[1], m[2])
+    for m in RUN.finditer(s):
+        a, b, c = [g for g in m.groups() if g]
+        if real(c, a, b) or real(a, b, c):  # month first, else KBND's year first (130213)
+            return real(c, a, b) or real(a, b, c)
+    if len(uploaded) == 10:
+        for m in NO_YEAR.finditer(s):
+            for y in (int(uploaded[:4]), int(uploaded[:4]) - 1):
+                d = real(y, MONTH_OF[m[1][:3]], m[2])
+                if d and d <= uploaded:
+                    return d
+    m = MONTH_YEAR.search(s)
+    if m:
+        return f'{m[2]}-{MONTH_OF[m[1][:3]]:02d}'
+    m = re.search(r'(?<!\d)(19[2-9]\d|20[0-2]\d)(?!\d)', s)
+    return m[1] if m else ''
+
+
+FILES_KEPT = 2500  # of one item, at most: a few hold thousands
+
+
+def read_whole(md):
+    """An item as these parts keep it: its episodes (one take of each track) with their days, and whether it plays."""
+    it, up = library.item(md), library.text(md.get('metadata', {}).get('publicdate'))[:10]
+    takes, whole = library.once(library.files(md)), day_in(it['title'], up)
+    eps = []
+    for f in takes[:FILES_KEPT]:
+        own = day_in(re.sub(r'(_vbr)?\.mp3$', '', f['name'].split('/')[-1], flags=re.I), up)
+        # Several files in an item, each by its own name; one, by the item's title, which says more
+        day = (own if len(own) >= len(whole) else whole) if len(takes) > 1 else (whole if len(whole) >= len(own) else own)
+        eps.append([f['name'], round(f['secs']), day, int(f['private'])])
+    return {'title': it['title'][:140], 'date': it['date'][:10], 'uploaded': up, 'stream_only': it['restricted'], 'licensed': bool(it['licenseurl']), 'files': eps, 'more': max(0, len(takes) - FILES_KEPT),
+            'about': it['description'][:300], 'tags': sorted({t for f in takes[:3] for t in (f['title'], f['album'], f['artist']) if t})[:6]}
+
+
+def length(secs):
+    return f'{secs // 3600}:{secs % 3600 // 60:02d}:{secs % 60:02d}' if secs >= 3600 else f'{secs // 60}:{secs % 60:02d}'
+
+
+def tally(items):
+    """What a show's items come to: its episodes the radio can play, their hours and lengths, and the days they're from."""
+    eps = [e for r in items if 'files' in r and not r['stream_only'] for e in r['files'] if not e[3] and e[1] >= 20]
+    secs, days = sorted(e[1] for e in eps), sorted({e[2] for e in eps if len(e[2]) == 10})
+    on = Counter(datetime.date.fromisoformat(d).strftime('%a') for d in days)
+    return {'items': len(items), 'errors': sum('error' in r for r in items), 'stream_only': sum(bool(r.get('stream_only')) for r in items), 'licensed': sum(bool(r.get('licensed')) for r in items),
+            'episodes': len(eps), 'hours': round(sum(secs) / 3600, 1), 'median': round(statistics.median(secs)) if secs else 0, 'low': secs[len(secs) // 10] if secs else 0, 'high': secs[len(secs) * 9 // 10] if secs else 0,
+            'days': len(days), 'first': days[0] if days else '', 'last': days[-1] if days else '', 'weekdays': {d: on[d] for d in ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun') if on[d]}}
+
+
+def whole(part, heading, note, shows):
+    """Reads each show's items whole and writes them: shows is a list of (use, name, how many items were found, identifiers)."""
+    idents = list(dict.fromkeys(i for *_, ids in shows for i in ids))
+    got = library.fetch(idents, part, read_whole)
+    data = {}
+    L = [f"# KOTW's programs: {heading}", '', note, '',
+         "An episode is a recording the radio can play: an MP3 of 20 seconds or more, neither stream-only nor private. Its day is the one its title or its file's name gives. Typical lengths are the middle one, and the tenth and "
+         'the ninetieth in a hundred. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked.', '',
+         '| Use | Show | Items (read) | Episodes | Hours | Typical length | Days | From | To | On | Licensed | Stream-only |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
+    abouts = []
+    for use, name, found, ids in shows:
+        items = [{'id': i, **got[i]} for i in ids]
+        t = tally(items)
+        data[name] = {'use': use, 'found': found, 'tally': t, 'items': items}
+        L.append(f'| {use} | {library.cell(name, 70)} | {found:,}{f" ({len(ids):,})" if len(ids) != found else ""} | {t["episodes"]:,} | {t["hours"]:,} | {length(t["median"])} ({length(t["low"])} to {length(t["high"])}) | {t["days"]:,} | '
+                 f'{t["first"]} | {t["last"]} | {" ".join(f"{d} {n}" for d, n in t["weekdays"].items())} | {t["licensed"]:,} | {t["stream_only"]:,} |')
+        says = Counter(r['about'] for r in items if r.get('about')).most_common(3)
+        tags = Counter(x for r in items for x in r.get('tags', [])).most_common(5)
+        abouts += ['', f'**{library.cell(name, 90)}**: ' + '; '.join([f'"{library.cell(a, 260)}" ({n})' for a, n in says] + [f'tagged {library.cell(x, 60)} ({n})' for x, n in tags] or ['nothing said'])]
+        print(f'{name}: {t["episodes"]} episodes, {t["hours"]} h', flush=True)
+    library.write(f'kotw_{part}', {'shows': data}, L + ['', '## What their items say of them'] + abouts)
+
+
+# Each station's shows, told apart by their titles: the first pattern that fits a title (in lower case) has it, and an
+# empty pattern takes what's left.
+STATION_SHOWS = {
+    'kdth': (('kdthradio',), 'KDTH 1370, Dubuque, Iowa', [
+        ('Talk', 'Voices of the Tri-States', r'vo+t+s?\b|votts|vtts|otts july|tts may|voices of the tri'),
+        ('Religious', 'Father Time (Father Andy)', r'father time'),
+        ('To hear', 'Big Broadcast', r'big ?bo?ro?adcast'),
+        ('Health', 'Hartig Drug For Your Health', r'hartig|for your health'),
+        ('Sports talk', "Coaches Show and Key City College reports", r'coach|key city|kccr|kccs|kccb|kcc?fb|hscs|preview show|preseason'),
+        ('Sports', 'High school football', r'hsfb|football'),
+        ('Sports', 'High school softball', r'softball|hssb|\bsb\b'),
+        ('Sports', 'High school baseball', r'baseball|bsb'),
+        ('Sports', 'High school basketball', r'basketball|bball|h?sg?bb|kcbb|wendy'),
+        ('Everything else', "KDTH: everything else", ''),
+    ]),
+    'korn': (('kornradio', 'kornamradio'), 'KORN 1490, Mitchell, South Dakota (its two collections)', [
+        ('Quiz', 'Quiz Bowl', r'quiz\s*bowl|bowl match|sodak 16 quiz'),
+        ('Local government', 'Inside State Government', r'inside state gov|^isg\b'),
+        ('Religious', 'Pathways to Peace', r'pathways to peace'),
+        ('Talk', "Let's Talk (the mayor, Joe Childs and others)", r"let'?s talk|^lt\b|^joe childs"),
+        ('Talk', 'Newsmakers', r'newsmakers?'),
+        ('Talk', "Interviews with AAA's Shawn Steward and others, one at a time", r'steward|madc|avera|interview'),
+        ('News', 'KORN News, a month at a time', r'korn news|news report|midday news'),
+        ('Sports talk', 'KORN Sports, a month at a time', r'korn sports'),
+        ('Sports talk', 'The Sports Block and The Sports Lounge', r'sports (?:block|lounge)|^segment|vandrovec|kolbe nelson|gaskins|travis kriens'),
+        ('Sports talk', '5th Quarter Show', r'5th quarter|fifth quarter|quarter show'),
+        ('Sports talk', 'Coaches shows', r'coach'),
+        ('Talk', 'Taking Time with Travis', r'taking time'),
+        ('Local government', 'Forums and debates', r'forum|debate|candidate|legislat|cracker ?barrel'),
+        ('Sports', 'High school football', r'football'),
+        ('Sports', 'High school volleyball', r'volleyball'),
+        ('Sports', 'High school wrestling', r'wrestling'),
+        ('Sports', 'Baseball: high school, Legion, state amateur', r'baseball|legion|amateur'),
+        ('Sports', 'Softball', r'softball'),
+        ('Sports', 'High school basketball', r'basketball|\b[gb]bb\b|sodak|classic'),
+        ('Matches, sport not said', "KORN: matches whose titles don't say the sport", r'\bvs\b|\bat\b|\bversus\b'),
+        ('Everything else', 'KORN: everything else', ''),
+    ]),
+    'wkac': (('wkacarchive',), 'WKAC 1080, Athens, Alabama', [
+        ('Swap shop?', 'Classifieds', r'classified'),
+        ('Sports talk', 'Tailgate Talk', r'tailgate talk'),
+        ('Talk', 'WKAC Monday', r'wkac monday'),
+        ('Farm and home', 'All About Horses', r'about horses'),
+        ('Talk', 'Tennessee Valley Spotlight', r'valley spotlight'),
+        ('Local government', 'Monday Morning with the Mayor', r'with the mayor'),
+        ('Home', 'Two Thrifty Sisters', r'thrifty sisters'),
+        ('Sports talk', 'PlayAction Sports Report', r'play ?action'),
+        ('Sports talk', 'Coaches shows', r"coach"),
+        ('Religious', 'New Hope Church of Christ', r'new hope'),
+        ('Religious', 'Stephen Moll', r'moll\b'),
+        ('Religious', 'Hays Mill', r'hays mill'),
+        ('Religious', 'Other churches and ministries', r'intimacy with|lifeline|sandlin|crossroads|heart of the matter|church|ministr|baptist|gospel|vincent'),
+        ('To hear', 'Mark White', r'mark white'),
+        ('To hear', 'Cody Gross', r'cody gross'),
+        ('To hear', 'Dan Williams, Ken Creel, Ben Harrison, Jerrod Hester, Collin Daly, Jim Swanner, Allen Creasy', r'dan williams|ken creel|ben harrison|hester|collin daly|swanner|creasy'),
+        ('Sports', 'High school games', r'\bvs?\b|athens|limestone|ardmore|clements|elkmont|tanner|clemens|\babs\b|lauderdale|football|basketball|baseball|softball'),
+        ('Everything else', 'WKAC: everything else', ''),
+    ]),
+    'kbnd': (('kbndarchive',), 'KBND 1110, Bend, Oregon', [
+        ('Home', 'Cooking with Julia', r'julia'),
+        ('Farm and home', 'Garden Talk with Doug Stott', r'garden'),
+        ('Features', 'Central Oregon Insights', r'insights'),
+        ('Arts', 'Heart of the Arts', r'heart of the arts'),
+        ('Features', 'Take Five', r'take\s*(?:five|5)'),
+        ('Talk', 'Your Town', r'[yt]?our ?t?o[wqe]+n|\byt\b'),
+        ('Sports talk', 'KBND Sports', r'sports'),
+        ('News', "KBND's newscasts", r'news'),
+        ('Everything else', 'KBND: everything else', ''),
+    ]),
+    'wjzm': (('wjzmarchive',), 'WJZM 1400, Clarksville, Tennessee (its shows are named by letters)', [
+        ('To hear', 'GMC', r'gmc'), ('To hear', 'ST, Sports Talk', r'(?<![a-z])st(?![a-z])|sports? ?talk'), ('To hear', 'TWT', r'twt'), ('To hear', 'CIR', r'(?<![a-z])cir(?![a-z])'), ('To hear', 'LONG', r'(?<![a-z])long'),
+        ('Talk', 'MYB, Mind Your Business', r'myb|mind your business'), ('To hear', 'Grace', r'grace'), ('To hear', 'MWR', r'mwr'), ('To hear', 'TLOR', r'tlo?r'), ('Music', 'CC, a countdown a year', r'(?<![a-z])cc|classic ?countdown'),
+        ('To hear', 'BTB', r'btb'), ('To hear', 'CA', r'(?<![a-z])ca(?![a-z])'), ('To hear', 'AP', r'(?<![a-z])ap(?![a-z])'), ('To hear', 'RR', r'(?<![a-z])rr(?![a-z])'), ('To hear', 'JPS', r'jps'), ('To hear', 'TRR', r'trr'),
+        ('To hear', 'SOC', r'(?<![a-z])soc(?![a-z])'), ('Religious?', 'The Spirit', r'the ?spirit'), ('To hear', 'DD', r'(?<![a-z])dd(?![a-z])'), ('Sports talk', 'SSS, Saturday Sports Splash', r'sss|sports splash'),
+        ('To hear', 'OR', r'(?<![a-z])or(?![a-z])'), ('To hear', 'Top Spot', r'tsp|top ?spot'), ('To hear', 'SOP', r'(?<![a-z])sop(?![a-z])'), ('Sports', 'Clarksville High games', r'chs|prep|vs'), ('Music', 'Countdowns of artists and years', r'greatest|pops|gaoat'),
+        ('Everything else', 'WJZM: everything else', ''),
+    ]),
+    'quicksie': (('quicksie983',), 'Quicksie 98.3, Elizabethtown, Kentucky: its features that would suit another town', [
+        ('Features', "Let's Talk About Bugs, Amy!", r'bugs'), ('Features', 'Random Facts', r'random fact'), ('Features', 'Feel Good Story of the Day', r'feel good'), ('Features', 'Showtime with Scott (the movies)', r'showtime|movie preview'),
+        ('Features', 'Furever Friends (pets to adopt)', r'furever|animal shelter'), ('Features', 'Weekly Ramble with A.J. Brammer', r'ramble'), ('Features', 'Crime Stoppers', r'crime ?stopper'), ('Local', 'Chamber Matters', r'chamber matters'),
+        ('Local', 'Community Forum, United Way, CASA', r'community forum|united way|casa of|\bcasa\b'), ('Local', 'The county fair', r'county fair|state fair'), ('Religious', 'Praise & Shine', r'praise & shine|praise and shine'),
+    ]),
+    'kskq': (('kskqradio', 'ksav-radio'), "KSKQ, Ashland, Oregon (community) and KSAV: the shows that would suit", [
+        ('Farm', 'Farm Talk (KSKQ)', r'farm talk'), ('Music, standards', 'Perfectly Frank (KSAV)', r'perfectly frank|ksav pf|sinatra'), ('Music, standards', 'Mostly Music and the rest (KSAV)', r'mostly music|dave white|real good radio|dusty records|swing museum|eight to the bar|rockin'),
+    ]),
+}
+
+
+def station(part):
+    """A station's own shows, read whole."""
+    collections, name, shows = STATION_SHOWS[part]
+    rows = [(r['identifier'], library.text(r.get('title')).lower()) for c in collections for r in library.scrape(f'collection:{c} AND mediatype:audio', 'identifier,title')]
+    by = defaultdict(list)
+    for ident, title in sorted(rows):
+        k = next((i for i, (_, _, pattern) in enumerate(shows) if re.search(pattern, title)), None)
+        if k is not None:
+            by[k].append(ident)
+    whole(part, f'{name}, read whole', f"{name}: every item of the shows below, told apart by their titles ({sum(map(len, by.values())):,} of its {len(rows):,}).", [(use, show, len(by[i]), by[i]) for i, (use, show, _) in enumerate(shows) if by[i]])
+
+
+# The programs the names search found, and small stations' own recordings: a search, or the items themselves.
+A = 'mediatype:audio AND '
+FOUND = {
+    'music': ("music programs, read whole", [
+        ('Music, bluegrass', "Music for the Mountain Bluegrass, Chip Colcord", A + 'collection:musicforthemountain'),
+        ('Music, bluegrass', 'Bluegrass Preservation Society', ['bluegrass-radio-show']),
+        ('Music, bluegrass', 'Clay County Country Bluegrass', A + 'title:"clay county country bluegrass"'),
+        ('Music, old-time', 'Old Time Music Hour, Bill Smedley', A + 'collection:old-time-music-hour'),
+        ('Music, country', 'Riders Radio Theater', A + 'title:"riders radio theater"'),
+        ('Music, country', 'American Country Countdown', A + '(title:"american country countdown" OR identifier:acc-*) AND NOT title:theme'),
+        ('Music, country', 'Solid Gold Country', A + 'title:"solid gold country"'),
+        ('Music, country', 'The Ralph Emery Show', A + 'title:"ralph emery"'),
+        ('Music, country', 'Silver Eagle', A + 'title:"silver eagle" AND (subject:radio OR collection:radioprograms OR title:radio)'),
+        ('Music, country', 'Public-service country: Country Music Time, Country Cookin\', Country Crossroads', A + 'title:("country music time" OR "country cookin" OR "country crossroads") AND NOT collection:album_recordings'),
+        ('Music, country', 'Live from Gilley\'s, on the radio', A + "title:(\"live from gilley's\" OR \"live from gilleys\") AND NOT collection:album_recordings"),
+        ('Music, polka', 'Polka programs, three sets', ['polka-audycje-radiowe-0', 'polka-audycje-radiowe-1', 'polka-audycje-radiowe-2']),
+        ('Music, polka', 'Polka shows by name', A + 'title:("polka party" OR "polka show" OR "polka hour" OR "polka parade" OR "polka time" OR "polka jamboree") AND (subject:radio OR collection:(radioprograms OR radioshowarchive OR airchecks))'),
+        ('Music, standards', 'The Sounds of Sinatra, Sid Mark', A + 'title:"sounds of sinatra"'),
+        ('Music, standards', 'Big Band Jump, Don Kennedy', A + 'title:"big band jump"'),
+        ('Music, standards', 'Music of Your Life', A + 'title:"music of your life"'),
+        ('Music, oldies', "Dick Clark's National Music Survey and Rock, Roll and Remember", A + 'title:("national music survey" OR "rock roll and remember" OR "rock roll & remember") AND NOT collection:album_recordings'),
+        ('Music, oldies', 'Dick Bartley, Cousin Brucie and the oldies shows', A + 'title:("dick bartley" OR "cousin brucie" OR "solid gold saturday night" OR "true oldies channel" OR "america\'s greatest hits" OR "lost 45s") AND (subject:radio OR collection:(radioprograms OR airchecks))'),
+        ('Music, free', "The Air Force's Silver Wings and the Navy's Country Current", A + 'title:("silver wings" OR "country current") AND (creator:(navy OR "air force" OR band) OR title:(navy OR "air force"))'),
+        ('Music, free', "The Airmen of Note", A + 'title:"airmen of note" OR (mediatype:audio AND creator:"airmen of note")'),
+    ]),
+    'drama': ("radio drama for a daytimer's afternoons, read whole", [
+        ('Nostalgia', 'When Radio Was', A + 'title:"when radio was"'),
+        ('Drama', 'CBS Radio Mystery Theater, the complete set', ['cbsrmt-74-02-08-33-conspiracy-to-defraud']),
+        ('Drama', 'CBS Radio Mystery Theater as WBBM aired it, 1978 and 1979', ['CbsRadioMysteryTheaterWbbm1978', 'CBSRadioMysteryTheater1979WBBM']),
+        ('Drama', 'General Mills (CBS) Radio Adventure Theater', A + 'title:("general mills radio adventure theater" OR "cbs radio adventure theater" OR "radio adventure theater")'),
+        ('Drama', 'Sears Radio Theater', ['OTRR_Sears_Radio_Theater_Singles']),
+        ('Drama', 'Mutual Radio Theater', A + 'title:"mutual radio theater"'),
+        ('Drama', 'The Zero Hour', A + 'title:"zero hour" AND collection:(oldtimeradio OR radioprograms)'),
+        ('Drama', 'Imagination Theatre', A + 'title:("imagination theatre" OR "imagination theater")'),
+    ]),
+    'features': ("features, farm shows and small stations' own hours, read whole", [
+        ('Features', 'Today in History, Matt Greene', A + '(collection:todayinhistory OR creator:"matt greene") AND title:"today in history"'),
+        ('Features', 'The Rest of the Story', ['whipped-cream-delight']),
+        ('Features', 'Chickenman', ['chickenman-complete']),
+        ('Features', 'Burning Rubber Racing Report', A + 'title:"burning rubber"'),
+        ('Farm', "Pam Jahnke's farm reports, Wisconsin", A + 'creator:"pam jahnke"'),
+        ('Farm', 'Farm shows by name', A + 'title:("farm report" OR "farm show" OR "farm hour" OR "farm talk" OR "ag report" OR "farm news" OR "farm and home" OR "farm & home") AND (subject:radio OR collection:(radioprograms OR radioshowarchive OR airchecks OR podcasts)) AND NOT collection:(kskqradio OR oldtimeradio)'),
+        ('Iowa', "WHO's Iowa Notebook", A + 'title:"iowa notebook"'),
+        ('Iowa', "Ottumwa's KOTM and Iowa's other airchecks", A + 'collection:airchecks AND title:(ottumwa OR "ia" OR iowa OR dubuque OR "des moines" OR davenport OR waterloo OR "cedar rapids" OR burlington OR "mason city" OR "sioux city") AND NOT title:(ontario OR belgium)'),
+        ('Swap shop', 'Trading posts, swap shops and party lines', A + 'title:("trading post" OR "swap shop" OR "swap and shop" OR tradio OR "party line" OR "telephone time" OR "dial a deal" OR "radio auction") AND collection:(airchecks OR radiostationarchives OR radioprograms OR radioshowarchive OR opensource_audio)'),
+        ('Local', 'WPXN 104.9, Paxton, Illinois', A + 'creator:wpxn'),
+        ('Local', 'WDWS 1400, Champaign, Illinois: Standard Time', A + 'creator:wdws'),
+        ('Local', 'WZOE, Princeton, Illinois: Open Line', A + 'title:wzoe'),
+        ('Local', 'WMWV, North Conway, New Hampshire, 1996', A + 'title:wmwv'),
+        ('Local', 'KGAL Valley Talk, Oregon', A + '(title:kgal OR title:"valley talk" OR creator:kgal)'),
+        ('Local', 'Garage Logic at the fair', A + 'title:"garage logic" AND (title:fair OR identifier:garage_logic_at_the_fair*)'),
+    ]),
+    'sundays': ("Sunday programs, read whole", [
+        ('Religious', "Let's Talk Catholic, Fr. Scott Lawler", ['LetsTalkCatholic']),
+        ('Religious', 'Back to the Bible', A + 'title:("back to the bible") AND NOT collection:(librivoxaudio OR album_recordings)'),
+        ('Religious', 'Thru the Bible, J. Vernon McGee', A + '(title:("thru the bible") OR creator:"vernon mcgee")'),
+        ('Religious', 'Unshackled', A + 'title:unshackled AND (creator:("pacific garden mission" OR unshackled) OR subject:(radio OR christian OR "pacific garden mission") OR description:"pacific garden" OR collection:(radioprograms OR oldtimeradio OR cloister))'),
+        ('Religious', 'The Voice of Prophecy', A + 'title:("voice of prophecy" OR "voice-of-prophecy")'),
+        ('Religious', 'International Gospel Hour', ['international-gospel-hour-356343']),
+        ('Religious', 'The Gospel Hour, Oliver B. Greene', A + 'creator:"the gospel hour"'),
+        ('Religious', "The Children's Bible Hour", A + 'title:("children\'s bible hour" OR "childrens bible hour")'),
+        ('Religious', 'The Lutheran Hour', A + 'title:"lutheran hour"'),
+        ('Religious', 'Music and the Spoken Word', A + 'title:"music and the spoken word"'),
+        ('Gospel music', 'Sunday Morning Gospel Jubilee, WBYW, 1993', A + '(title:wbyw OR title:"sunday morning gospel jubilee")'),
+        ('Gospel music', "Momma T's Gospel Hour", A + 'title:("momma t\'s" OR "momma ts")'),
+        ('Gospel music', 'Southern gospel programs', A + 'title:("southern gospel") AND (title:(radio OR show OR hour OR today OR program) OR subject:radio) AND NOT collection:(album_recordings OR librivoxaudio OR etree)'),
+        ('Gospel music', 'The Gospel Greats, Paul Heil', A + '(title:"gospel greats" OR creator:"paul heil")'),
+    ]),
+    'games': ("games for the daytime, read whole", [
+        ('Baseball', 'Chicago White Sox games, the 1970s', ['chicago-ws-1970s']),
+        ('Baseball', 'Old games in sets', ['cbotrarchive', 'vintagebaseballradio', 'classicmlbbaseballradio']),
+        ('High school and youth', "Rob Adams's games, Connecticut", A + 'collection:rob-adams-archive'),
+        ('High school and youth', 'Middle Tennessee Sports', A + 'creator:"middle tennessee sports"'),
+        ('High school and youth', 'DLC Media, Washington, Indiana', A + 'creator:"dlc media"'),
+        ('High school and youth', 'WNPV, Lansdale, Pennsylvania', A + 'creator:wnpv'),
+        ('High school and youth', 'Golden West Media', A + 'creator:"golden west media"'),
+        ('High school and youth', 'Ted Leroux, Wisconsin', A + 'creator:"ted leroux"'),
+        ('High school and youth', 'WMNZ, Montezuma, Georgia', A + '(creator:wmnz OR title:wmnz)'),
+        ('Racing', 'The Indianapolis 500 on the radio', A + 'title:("indianapolis 500" OR "indy 500") AND (title:(radio OR broadcast OR race) OR subject:radio)'),
+    ]),
+}
+MOST = 700  # of one show's items, at most: past that, every second or third, evenly
+
+
+def found(part):
+    """The programs found by name, read whole."""
+    heading, asked = FOUND[part]
+    shows = []
+    for use, name, q in asked:
+        try:
+            ids = q if isinstance(q, list) else sorted(r['identifier'] for r in library.scrape(q, 'identifier'))
+        except Exception as e:  # noqa: BLE001  (a query the Archive refuses: say so and go on)
+            print(f'{name}: {type(e).__name__}: {e}', flush=True)
+            ids = []
+        shows.append((use, name, len(ids), [ids[i * len(ids) // MOST] for i in range(MOST)] if len(ids) > MOST else ids))
+    whole(part, heading, 'What the search by name found (research/library/kotw_names.md), read whole.', shows)
+
+
+# A daytimer's music hours, as stations played them: the airchecks with an American station's call letters, from 1980 to
+# 2015, that give their format as one a small full-service station had, or say they're unscoped (the songs left in).
+AIR_YEARS = range(1980, 2016)
+FORMATS = re.compile(r'country|oldies|gold|nostalgia|standards|music of your life|full[ -]?service|adult contemporary|\bmor\b|easy listening|beautiful|big band|hometown|farm|classic hits|memories|swap|tradio|bluegrass|gospel|polka', re.I)
+UNSCOPED = re.compile(r'un-?scoped|unedited|full (?:hour|show)|complete', re.I)
+
+
+def airchecks():
+    """Every aircheck of a kind a small station played, by title; and the unscoped ones and the long ones, read whole."""
+    rows = []
+    for r in library.scrape('collection:airchecks AND mediatype:audio', 'identifier,title,creator,date,item_size,licenseurl'):
+        t = library.text(r.get('title'))
+        day = day_in(t) or library.text(r.get('date'))[:10]
+        if CALL_LETTERS.search(t) and day[:4].isdigit() and int(day[:4]) in AIR_YEARS and (FORMATS.search(t) or UNSCOPED.search(t)):
+            rows.append([r['identifier'], t[:140], library.text(r.get('creator'))[:60], day, round(int(r.get('item_size') or 0) / 1e6, 1), int(bool(r.get('licenseurl')))])
+    rows.sort(key=lambda r: -r[4])
+    kept = [r for r in rows if UNSCOPED.search(r[1]) or r[4] >= 40][:1500]
+    use = {r[0]: ('Country' if re.search(r'country|bluegrass', r[1], re.I) else 'Oldies, gold and standards' if re.search(r'oldies|gold|nostalgia|standards|music of your|big band|classic hits|memories', r[1], re.I)
+                  else 'Gospel and polka' if re.search(r'gospel|polka', r[1], re.I) else 'Other formats, unscoped') for r in kept}
+    print(f'airchecks: {len(rows)} of the kind, {len(kept)} to read whole', flush=True)
+    whole('airchecks', "music hours as stations played them, 1980 to 2015: the airchecks", f"{len(rows):,} of the Archive's airchecks have an American station's call letters, a year from 1980 to 2015, and either a format a small full-service station had or the "
+          f"word unscoped (the songs left in); the {len(kept):,} that are unscoped or of 40 MB or more are read whole.", [('Music hours', k, sum(v == k for v in use.values()), sorted(i for i, v in use.items() if v == k)) for k in sorted(set(use.values()))])
+
+
+PARTS = {'titles': titles, 'names': names, 'podcasts': podcasts, **{k: (lambda k=k: station(k)) for k in STATION_SHOWS}, **{k: (lambda k=k: found(k)) for k in FOUND}, 'airchecks': airchecks}
 
 
 def main(asked):
