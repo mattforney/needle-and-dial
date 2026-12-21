@@ -43,3 +43,5 @@ pron: Amman /əmˈɑn/
 pron: Chirac /ʃɪɹˈɑk/
 pron: Diallo /diˈɑlO/
 pron: Amadou /ˈɑmədˌu/
+# Matt, 21 Dec 2026: "amateur" was said wrong (misaki's flapped AM-uh-der); AM-uh-chur
+pron: amateur /ˈæməʧəɹ/
