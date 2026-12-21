@@ -25,3 +25,15 @@ pron: Rehnquist /ɹˈɛnkwɪst/
 pron: Byrd /bˈɜɹd/
 pron: Sprewell /spɹˈiwɛl/
 pron: Latrell /lətɹˈɛl/
+# 25 to 31 Jan 2027's news (1999's), checked with misaki before recording, 21 Dec 2026
+pron: Blumenthal /blˈumənθˌɔl/
+pron: Abdullah /æbdˈʌlə/
+pron: Hassan /həsˈɑn/
+pron: Feingold /fˈIŋɡOld/
+pron: Lemieux /ləmjˈu/
+pron: CUNY /kjˈuni/
+pron: Asa /ˈAsə/
+pron: Pereira /pəɹˈAɹə/
+pron: Estefan /ɛstˈɛfən/
+pron: Summerall /sˈʌməɹˌɔl/
+pron: Rambouillet /ɹˌɑmbuˈjA/
