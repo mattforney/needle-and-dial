@@ -123,6 +123,11 @@ for name, _title in PAGES:
 for f, _ in PAGES:
     check(f in index.links, f'index.html: no link to {f}')
 
+# Every page asks for the Archive, in its footer: a link to its donate page.
+for name, text in [('index.html', (DIST / 'index.html').read_text(encoding='utf-8')), *texts.items()]:
+    footer = re.search(r'<footer.*?</footer>', text, re.S)
+    check(footer and 'href="https://archive.org/donate"' in footer.group(0), f'{name}: no link in its footer to the Archive\'s donate page')
+
 # 3. About and Updates
 about = texts.get('about.html', '')
 for s in TABLE['stations']:

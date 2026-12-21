@@ -132,7 +132,7 @@ def page(name, title, desc, body, listed):
 <h1>{esc(title)}</h1>
 {body}
 </main>
-<footer class="fine">Needle &amp; Dial is not affiliated with the Internet Archive. Station call letters are fictional. <a href="./">Back to the radio</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</footer>
+<footer class="fine">Needle &amp; Dial is not affiliated with the Internet Archive. Station call letters are fictional. <a href="./">Back to the radio</a> · <a href="https://archive.org/donate">Donate to the Internet Archive</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</footer>
 </div>
 </body>
 </html>
