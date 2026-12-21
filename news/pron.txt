@@ -16,3 +16,12 @@ pron: McCollum /məkˈɑləm/
 pron: Schmalensee /ʃmˈɑlənsi/
 pron: Racak /ɹˈɑʧɑk/
 pron: East Tremont /ˈist tɹˈimɑnt/
+
+# 18 to 24 Jan 2027's news (1999's), checked with misaki before recording, 21 Dec 2026
+pron: Milosevic /mɪlˈOʃəvɪʧ/
+pron: Slobodan /slˈObədˌɑn/
+pron: Hussein /husˈAn/
+pron: Rehnquist /ɹˈɛnkwɪst/
+pron: Byrd /bˈɜɹd/
+pron: Sprewell /spɹˈiwɛl/
+pron: Latrell /lətɹˈɛl/
