@@ -231,6 +231,83 @@
     "wempnews-wx": "2027-01-31-wempnews-wx-5a83dc3d20.mp3|19.41|29.9"
    },
    "approved": "2026-12-21"
+  },
+  "2027-02-01": {
+   "src": "1999-02-01",
+   "p": {
+    "nnd-top": "2027-02-01-nnd-top-61fc62586a.mp3|90.26|97.6",
+    "nnd-bottom": "2027-02-01-nnd-bottom-a4a65843b6.mp3|19.48|26.8",
+    "wempnews-top": "2027-02-01-wempnews-top-07ca90306f.mp3|68.76|80.5",
+    "wempnews-bottom": "2027-02-01-wempnews-bottom-695cffcd8c.mp3|17.27|29.4",
+    "wempnews-wx": "2027-02-01-wempnews-wx-1451167d9f.mp3|19.37|29.9"
+   },
+   "approved": "2026-12-21"
+  },
+  "2027-02-02": {
+   "src": "1999-02-02",
+   "p": {
+    "nnd-top": "2027-02-02-nnd-top-f1a305a1e4.mp3|81.41|88.8",
+    "nnd-bottom": "2027-02-02-nnd-bottom-09e73e2e39.mp3|18.65|26.0",
+    "wempnews-top": "2027-02-02-wempnews-top-6c2be442d5.mp3|71.09|82.8",
+    "wempnews-bottom": "2027-02-02-wempnews-bottom-3cc6e416e4.mp3|18.35|30.5",
+    "wempnews-wx": "2027-02-02-wempnews-wx-166573c58b.mp3|19.86|30.4"
+   },
+   "approved": "2026-12-21"
+  },
+  "2027-02-03": {
+   "src": "1999-02-03",
+   "p": {
+    "nnd-top": "2027-02-03-nnd-top-e49bf3eca5.mp3|87.54|94.9",
+    "nnd-bottom": "2027-02-03-nnd-bottom-6483ada6ab.mp3|20.75|28.1",
+    "wempnews-top": "2027-02-03-wempnews-top-22f2024d19.mp3|67.92|79.6",
+    "wempnews-bottom": "2027-02-03-wempnews-bottom-7b481e9219.mp3|17.06|29.2",
+    "wempnews-wx": "2027-02-03-wempnews-wx-8d589a0fe5.mp3|19.36|29.9"
+   },
+   "approved": "2026-12-21"
+  },
+  "2027-02-04": {
+   "src": "1999-02-04",
+   "p": {
+    "nnd-top": "2027-02-04-nnd-top-daec5fc70a.mp3|79.19|86.5",
+    "nnd-bottom": "2027-02-04-nnd-bottom-19a6a4372f.mp3|20.6|28.0",
+    "wempnews-top": "2027-02-04-wempnews-top-5a1a30b13b.mp3|66.99|78.7",
+    "wempnews-bottom": "2027-02-04-wempnews-bottom-3f98c01f52.mp3|18.76|30.9",
+    "wempnews-wx": "2027-02-04-wempnews-wx-a878c78640.mp3|19.44|29.9"
+   },
+   "approved": "2026-12-21"
+  },
+  "2027-02-05": {
+   "src": "1999-02-05",
+   "p": {
+    "nnd-top": "2027-02-05-nnd-top-94520c3609.mp3|88.0|95.4",
+    "nnd-bottom": "2027-02-05-nnd-bottom-91595645fc.mp3|20.13|27.5",
+    "wempnews-top": "2027-02-05-wempnews-top-acd2afd32b.mp3|66.77|78.5",
+    "wempnews-bottom": "2027-02-05-wempnews-bottom-6a43890fb5.mp3|17.3|29.4",
+    "wempnews-wx": "2027-02-05-wempnews-wx-d9d8b02183.mp3|19.66|30.2"
+   },
+   "approved": "2026-12-21"
+  },
+  "2027-02-06": {
+   "src": "1999-02-06",
+   "p": {
+    "nnd-top": "2027-02-06-nnd-top-bd1d60df35.mp3|86.26|93.6",
+    "nnd-bottom": "2027-02-06-nnd-bottom-0bbadebe73.mp3|19.4|26.8",
+    "wempnews-top": "2027-02-06-wempnews-top-31fe611cdf.mp3|69.53|81.2",
+    "wempnews-bottom": "2027-02-06-wempnews-bottom-71d5a7440e.mp3|17.2|29.3",
+    "wempnews-wx": "2027-02-06-wempnews-wx-3f453cc8a8.mp3|19.68|30.2"
+   },
+   "approved": "2026-12-21"
+  },
+  "2027-02-07": {
+   "src": "1999-02-07",
+   "p": {
+    "nnd-top": "2027-02-07-nnd-top-8f53a88ed5.mp3|82.53|89.9",
+    "nnd-bottom": "2027-02-07-nnd-bottom-3df65233b8.mp3|20.37|27.7",
+    "wempnews-top": "2027-02-07-wempnews-top-f272506685.mp3|65.53|77.2",
+    "wempnews-bottom": "2027-02-07-wempnews-bottom-98dce65a9a.mp3|17.79|29.9",
+    "wempnews-wx": "2027-02-07-wempnews-wx-b6f08a4513.mp3|19.32|29.8"
+   },
+   "approved": "2026-12-21"
   }
  }
 }

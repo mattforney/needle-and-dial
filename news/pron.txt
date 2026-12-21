@@ -37,3 +37,11 @@ pron: Pereira /pəɹˈAɹə/
 pron: Estefan /ɛstˈɛfən/
 pron: Summerall /sˈʌməɹˌɔl/
 pron: Rambouillet /ɹˌɑmbuˈjA/
+# 1 to 7 Feb 2027's news (1999's), checked with misaki before recording, 21 Dec 2026
+pron: DeKalb /dəkˈæb/
+pron: Amman /əmˈɑn/
+pron: Chirac /ʃɪɹˈɑk/
+pron: Diallo /diˈɑlO/
+pron: Amadou /ˈɑmədˌu/
+# Matt, 21 Dec 2026: "amateur" was said wrong (misaki's flapped AM-uh-der); AM-uh-chur
+pron: amateur /ˈæməʧəɹ/
