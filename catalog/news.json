@@ -1,0 +1,82 @@
+{
+ "note": "Each day's news, by the Eastern date it airs: the date it's written as of (src), and its pieces (p), each 'file|seconds|length': its recording on the news-audio branch, where its voice ends, and the time it takes in its break. Put here by tools/news/approve.py once Matt has read the day (docs/news.md).",
+ "d": {
+  "2027-01-11": {
+   "src": "1999-01-11",
+   "p": {
+    "nnd-top": "2027-01-11-nnd-top-fad9726ba3.mp3|99.99|107.3",
+    "nnd-bottom": "2027-01-11-nnd-bottom-65daed1ccb.mp3|34.4|41.8",
+    "wempnews-top": "2027-01-11-wempnews-top-db6db6d63d.mp3|88.28|100.0",
+    "wempnews-bottom": "2027-01-11-wempnews-bottom-4d79732236.mp3|23.86|36.0",
+    "wempnews-wx": "2027-01-11-wempnews-wx-19cc48a0a0.mp3|17.9|28.4"
+   },
+   "approved": "2026-12-20"
+  },
+  "2027-01-12": {
+   "src": "1999-01-12",
+   "p": {
+    "nnd-top": "2027-01-12-nnd-top-c1b71c2e5a.mp3|81.98|89.3",
+    "nnd-bottom": "2027-01-12-nnd-bottom-14091d19c1.mp3|34.96|42.3",
+    "wempnews-top": "2027-01-12-wempnews-top-b99093fed8.mp3|88.92|100.6",
+    "wempnews-bottom": "2027-01-12-wempnews-bottom-17f3030bde.mp3|29.06|41.2",
+    "wempnews-wx": "2027-01-12-wempnews-wx-af44c20e1f.mp3|21.47|32.0"
+   },
+   "approved": "2026-12-20"
+  },
+  "2027-01-13": {
+   "src": "1999-01-13",
+   "p": {
+    "nnd-top": "2027-01-13-nnd-top-c30afd3d6a.mp3|76.2|83.6",
+    "nnd-bottom": "2027-01-13-nnd-bottom-6af39b353a.mp3|25.97|33.3",
+    "wempnews-top": "2027-01-13-wempnews-top-710d6f05ae.mp3|75.55|87.3",
+    "wempnews-bottom": "2027-01-13-wempnews-bottom-dd9ef29087.mp3|21.59|33.7",
+    "wempnews-wx": "2027-01-13-wempnews-wx-b97e51003b.mp3|19.07|29.6"
+   },
+   "approved": "2026-12-20"
+  },
+  "2027-01-14": {
+   "src": "1999-01-14",
+   "p": {
+    "nnd-top": "2027-01-14-nnd-top-96e17af26f.mp3|106.5|113.9",
+    "nnd-bottom": "2027-01-14-nnd-bottom-6f560592be.mp3|27.41|34.8",
+    "wempnews-top": "2027-01-14-wempnews-top-ad9a136eb2.mp3|57.97|69.7",
+    "wempnews-bottom": "2027-01-14-wempnews-bottom-6f21123965.mp3|19.54|31.7",
+    "wempnews-wx": "2027-01-14-wempnews-wx-038d069933.mp3|21.65|32.1"
+   },
+   "approved": "2026-12-20"
+  },
+  "2027-01-15": {
+   "src": "1999-01-15",
+   "p": {
+    "nnd-top": "2027-01-15-nnd-top-323b39cbd0.mp3|95.74|103.1",
+    "nnd-bottom": "2027-01-15-nnd-bottom-7f09ce5f54.mp3|26.48|33.8",
+    "wempnews-top": "2027-01-15-wempnews-top-1ebf152dd9.mp3|82.73|94.4",
+    "wempnews-bottom": "2027-01-15-wempnews-bottom-cdcd965d4f.mp3|21.23|33.3",
+    "wempnews-wx": "2027-01-15-wempnews-wx-35ca4b8a32.mp3|19.74|30.2"
+   },
+   "approved": "2026-12-20"
+  },
+  "2027-01-16": {
+   "src": "1999-01-16",
+   "p": {
+    "nnd-top": "2027-01-16-nnd-top-4d726ad857.mp3|83.97|91.3",
+    "nnd-bottom": "2027-01-16-nnd-bottom-df01d89fdf.mp3|23.73|31.1",
+    "wempnews-top": "2027-01-16-wempnews-top-65dee365bf.mp3|88.76|100.5",
+    "wempnews-bottom": "2027-01-16-wempnews-bottom-6a0f54526a.mp3|20.45|32.6",
+    "wempnews-wx": "2027-01-16-wempnews-wx-08f926836b.mp3|18.65|29.1"
+   },
+   "approved": "2026-12-20"
+  },
+  "2027-01-17": {
+   "src": "1999-01-17",
+   "p": {
+    "nnd-top": "2027-01-17-nnd-top-99e08e09d2.mp3|81.3|88.7",
+    "nnd-bottom": "2027-01-17-nnd-bottom-e46912ab6b.mp3|24.53|31.9",
+    "wempnews-top": "2027-01-17-wempnews-top-8c6a3b6025.mp3|70.86|82.6",
+    "wempnews-bottom": "2027-01-17-wempnews-bottom-2012655018.mp3|17.18|29.3",
+    "wempnews-wx": "2027-01-17-wempnews-wx-53028750f0.mp3|18.39|28.9"
+   },
+   "approved": "2026-12-20"
+  }
+ }
+}
