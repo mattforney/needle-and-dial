@@ -20,6 +20,11 @@ Archive gives anyone (a stream-only item or a private file can't play on the rad
 
   kdth korn wkac kbnd wjzm quicksie kskq   each station's own shows, told apart by their titles
   music drama features sundays games       the programs the names search found, and small stations' own recordings
+  airchecks                                music hours as American stations played them, 1980 to 2015
+
+And one more way in, shows their makers post for any station to air:
+
+  offered   the A-Infos Radio Project's (radio4all.net), counted by the series, and the ones that would suit sampled
 
     python3 research/kotw/programs.py PART [PART ...]
 
@@ -617,7 +622,54 @@ def airchecks():
           f"word unscoped (the songs left in); the {len(kept):,} that are unscoped or of 40 MB or more are read whole.", [('Music hours', k, sum(v == k for v in use.values()), sorted(i for i, v in use.items() if v == k)) for k in sorted(set(use.values()))])
 
 
-PARTS = {'titles': titles, 'names': names, 'podcasts': podcasts, **{k: (lambda k=k: station(k)) for k in STATION_SHOWS}, **{k: (lambda k=k: found(k)) for k in FOUND}, 'airchecks': airchecks}
+# Shows made for any station to air: the A-Infos Radio Project (radio4all.net), where their makers post them for stations
+# to take. The Archive keeps them an item a show, titled "SERIES - EPISODE".
+OFFERED_Q = 'collection:radio4all_net AND mediatype:audio'
+SUITS = re.compile(r'country|bluegrass|blue grass|old[- ]?time|\bfolk|americana|\broots|honky|western swing|polka|oldies|golden|vintage|nostalgi|big band|\bswing|standards|crooner|gospel|hymn|\bfarm|garden|rural|\bbarn|jamboree|'
+                   r'hometown|heartland|\b78s?\b|vinyl|jukebox|\bpicking|banjo|fiddle|celtic|radio theat|old radio', re.I)
+SERIES_SHOWS, SERIES_READ, SHOWS_READ = 12, 90, 6  # a series has at least this many shows; of those that would suit, the longest this many are read, this many shows of each
+
+
+def offered():
+    """The series posted for any station to air, by how many shows each has; and of those that would suit KOTW, how long a show runs."""
+    by = defaultdict(list)
+    for r in library.scrape(OFFERED_Q, 'identifier,title,creator,date,subject,item_size,licenseurl'):
+        title = library.text(r.get('title'))
+        by[title.split(' - ')[0].strip()[:90]].append((library.text(r.get('date'))[:10], r['identifier'], title, r))
+    rows = []
+    for name, shows in by.items():
+        if len(shows) < SERIES_SHOWS:
+            continue
+        shows.sort(key=lambda x: x[:2])
+        makers, subjects = (Counter(library.text(x)[:60] for *_, r in shows for x in library.lst(r.get(k)) if library.text(x)) for k in ('creator', 'subject'))
+        says = ' '.join([name, *(m for m, _ in makers.most_common(2)), *(t for t, n in subjects.most_common(12) if n * 4 >= len(shows))])
+        suits = bool(SUITS.search(says)) or sum(bool(SUITS.search(t)) for *_, t, _ in shows) * 3 >= len(shows)
+        days = [d for d, *_ in shows if d]
+        rows.append({'series': name, 'makers': [m for m, _ in makers.most_common(2)], 'shows': len(shows), 'first': days[0] if days else '', 'last': days[-1] if days else '', 'licensed': sum(bool(r.get('licenseurl')) for *_, r in shows),
+                     'mb': round(statistics.median(int(r.get('item_size') or 0) for *_, r in shows) / 1e6, 1), 'subjects': [t for t, _ in subjects.most_common(6)], 'suits': suits,
+                     'items': [[i, t[:140], d] for d, i, t, _ in shows] if suits else []})
+    rows.sort(key=lambda r: -r['shows'])
+    print(f'{sum(map(len, by.values()))} shows, {len(rows)} series of {SERIES_SHOWS} or more, {sum(r["suits"] for r in rows)} that would suit', flush=True)
+    asked = {r['series']: [r['items'][k * len(r['items']) // SHOWS_READ][0] for k in range(SHOWS_READ)] for r in [r for r in rows if r['suits']][:SERIES_READ]}
+    got = library.fetch(list(dict.fromkeys(i for ids in asked.values() for i in ids)), 'offered', read_whole)
+    for r in rows:
+        if r['series'] in asked:
+            r['read'] = [{'id': i, **got[i]} for i in asked[r['series']]]
+            r['tally'] = tally(r['read'])
+
+    def line(r):
+        t = r.get('tally')
+        long = f'{length(t["median"])} ({length(t["low"])} to {length(t["high"])}); {t["episodes"]} files in {t["items"]} items' if t else ''
+        return (f'| {library.cell(r["series"], 60)} | {library.cell("; ".join(r["makers"]), 50)} | {r["shows"]:,} | {r["first"]} | {r["last"]} | {r["licensed"]:,} | {r["mb"]:,} | {long} | {library.cell("; ".join(r["subjects"]), 90)} |')
+    head = ['| Series | Maker | Shows | From | To | Licensed | MB a show | Length of those read | Subjects |', '|---|---|---|---|---|---|---|---|---|']
+    library.write('kotw_offered', {'series': rows}, [
+        "# KOTW's programs: shows their makers post for any station to air", '',
+        f"The A-Infos Radio Project (radio4all.net) is where the makers of radio shows post them for stations to take, and the Archive keeps a copy. Its series of {SERIES_SHOWS} shows or more: first those whose name, maker, subjects or "
+        f'titles say they would suit a small-town daytimer (country, bluegrass, folk, oldies, standards, gospel, farm and garden), with the length of {SHOWS_READ} shows of each, then the 150 longest of the rest. Dates are the items\' own. '
+        'Nothing is checked for rights, and nothing is picked.', '', '## Would suit', '', *head, *(line(r) for r in rows if r['suits']), '', '## The rest', '', *head, *(line(r) for r in [r for r in rows if not r['suits']][:150])])
+
+
+PARTS = {'titles': titles, 'names': names, 'podcasts': podcasts, **{k: (lambda k=k: station(k)) for k in STATION_SHOWS}, **{k: (lambda k=k: found(k)) for k in FOUND}, 'airchecks': airchecks, 'offered': offered}
 
 
 def main(asked):
