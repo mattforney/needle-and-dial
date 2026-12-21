@@ -45,3 +45,7 @@ pron: Diallo /diˈɑlO/
 pron: Amadou /ˈɑmədˌu/
 # Matt, 21 Dec 2026: "amateur" was said wrong (misaki's flapped AM-uh-der); AM-uh-chur
 pron: amateur /ˈæməʧəɹ/
+# 8 to 14 Feb 2027's news (1999's), checked with misaki before recording, 21 Dec 2026
+pron: Holbrooke /hˈOlbɹʊk/
+pron: Zedillo /sɛdˈijO/
+pron: LaGuardia /ləɡwˈɑɹdiə/
