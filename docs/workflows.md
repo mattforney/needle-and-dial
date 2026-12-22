@@ -7,8 +7,8 @@
   credentials, and upload what they make.
 - One small last job writes it to the repository, usually through `.github/workflows/save-results.yml`, which commits
   only the files the workflow names, after checking that its JSON parses.
-- Actions are pinned to commit hashes (the release each one follows is noted beside it), and the Python packages the
-  voice, jingle-bed and Mission Control jobs install come from lock files in `requirements/`, every file pinned by
+- Actions are pinned to commit hashes (the release each one follows is noted beside it), and the Python packages CI and
+  the voice, jingle-bed and Mission Control jobs install come from lock files in `requirements/`, every file pinned by
   hash. To change those, edit the `.in` file and push it: the Lock the Python packages workflow compiles the `.txt`
   locks on a runner, checks that each installs, and commits them to that branch.
 - A ruleset on `main` (Settings, Rules, Rulesets) blocks force pushes and deletion.

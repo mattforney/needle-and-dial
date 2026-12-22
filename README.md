@@ -74,7 +74,7 @@ wrong, are in `docs/` (audit M3):
 
 ## Build and test
 
-Needs Python 3.12 and Node 20.19 or later. The playback test and Gate C also need Google Chrome, and they, the report form check and the lint need `npm ci` (the dev packages: `playwright-core`, `pngjs`, `yaml`, `axe-core`, which Gate C runs over the page, and ESLint with its two config packages). The lint also needs Ruff, at the version `requirements/lint.txt` pins.
+Needs Python 3.12 and Node 20.19 or later. The playback test and Gate C also need Google Chrome, and they, the report form check and the lint need `npm ci` (the dev packages: `playwright-core`, `pngjs`, `yaml`, `axe-core`, which Gate C runs over the page, and ESLint with its two config packages). The lint also needs Ruff, at the version `requirements/lint.txt` pins, and the news review page's check needs ffmpeg and numpy (`requirements/review.txt`): without ffmpeg it says so and passes the page by.
 
 ```
 npm run ci                   # everything CI runs, as CI runs it (tools/ci.js); npm test, the same without the checks that need Chrome

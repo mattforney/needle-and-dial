@@ -38,6 +38,13 @@ jobs:
         run: |
           npm ci
           python -m pip install -q --require-hashes -r requirements/lint.txt
+          python -m pip install -q --require-hashes -r requirements/review.txt
+      # The news review page's checks mix a day's news with it (tools/test_review.py; audit T16, 21 Dec 2026). A pull
+      # request fails without it; on main the run says so and goes on, so an outage of Ubuntu's mirrors holds no publish.
+      - name: Install ffmpeg
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        timeout-minutes: 5
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
       # Everything else is one list, tools/ci.js, which npm run ci runs here and anywhere else (audit T7): each check
       # is a group in this step's log, a failure an annotation.
       - name: Build, test and lint (npm run ci)
