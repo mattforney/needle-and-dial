@@ -21,6 +21,9 @@ async function syncClock() {
 
 function describe(S, seg) {
   const d = described(S, seg), R = seg && isMedia(seg) ? rightsOf(seg) : null;
+  // A newscast is the site's own, written as of its date: the card says so where a recording's license goes. Between real
+  // shows of the 1990s it would pass for a broadcast of its day (audit C9, 21 Dec 2026).
+  if (seg && seg.k === 'news') return Object.assign(d, { lic: { name: 'Written for Needle & Dial' }, credit: '' });
   if (!R) return d;
   // Free Form's line credits each track's own artist; elsewhere the Archive's creator, unless the card already names it.
   // A line of its own, the license last, so a narrow card cuts the credit short before the license.

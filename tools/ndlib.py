@@ -147,11 +147,17 @@ def talk_week(lib, k):
     return out
 
 
+def on_dial(st, k):
+    """Whether a station of the table has its place on the dial in schedule week k: from its first week (start), if it
+    has one. A talk station without one isn't on yet: its weeks are drafted from there (talk_week)."""
+    return date_week(st['start']) <= k if st.get('start') else st['type'] != 'talk'
+
+
 def no_lineup(cat, k):
-    """The talk stations on the air by schedule week k (src/stations.json, start) whose catalog for it has no slot
-    (talk_week): each would be off the air all week. WEMP's weeks are drafted one at a time (tools/wemp_week.py), and
-    a week without its draft went by unsaid (audit O15, 21 Dec 2026)."""
-    return [st for st in TABLE['stations'] if st['type'] == 'talk' and st.get('start') and date_week(st['start']) <= k and not (cat.get(st['key']) or {}).get('sl')]
+    """The talk stations on the dial by schedule week k whose catalog for it has no slot (talk_week): each would be off
+    the air all week. WEMP's weeks are drafted one at a time (tools/wemp_week.py), and a week without its draft went by
+    unsaid (audit O15, 21 Dec 2026)."""
+    return [st for st in TABLE['stations'] if st['type'] == 'talk' and on_dial(st, k) and not (cat.get(st['key']) or {}).get('sl')]
 
 
 def news_week(lib, k):
