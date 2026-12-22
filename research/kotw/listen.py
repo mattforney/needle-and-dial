@@ -3,15 +3,15 @@
 
 Many of the small stations' shows are known only by a host's name or by letters (WJZM's GMC, TWT and CIR), and whether a
 show plays records, runs commercials or says whose town it's in decides if it suits KOTW. Matt can't hear them all (his
-word of 18 Dec 2026), so this reads research/kotw/listen.json, a list of [what it is, the Archive's item], takes the
-opening and two later stretches of each item's longest MP3, and writes down what is said there, with how much of each
-stretch is speech: a stretch of music mostly isn't.
+word of 18 Dec 2026), so this reads the last round in research/kotw/listen.json, a list of [what it is, the Archive's
+item] (the rounds before it have been heard), takes the opening and two later stretches of each item's longest MP3, and
+writes down what is said there, with how much of each stretch is speech: a stretch of music mostly isn't.
 
 The words go to the run's log and nowhere else. They are the broadcasters', their callers' and now and then a song's, and
 nothing here needs them once a show is known, so none of them is committed. Telephone numbers are blotted even there: a
 swap shop's callers give their own.
 
-    python3 research/kotw/listen.py 2 6     # the second of six shares of the list (library-survey.yml's listen_ parts)
+    python3 research/kotw/listen.py 2 6     # the second of six shares of the round (library-survey.yml's listen_ parts)
 
 Runs on GitHub's servers, which can reach the Archive and the recognizer's model. Needs ffmpeg and requirements/listen.txt.
 """
@@ -76,7 +76,7 @@ def longest(md):
 
 def main(k, of):
     with open(os.path.join(HERE, 'listen.json'), encoding='utf-8') as f:
-        todo = json.load(f)[k - 1::of]
+        todo = json.load(f)[-1][k - 1::of]
     listener, t0 = Listener(), time.time()
     for what, ident in todo:
         try:
