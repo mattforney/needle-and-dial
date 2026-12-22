@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
-<meta name="claude:search" content="A listening page for a radio site's recorded promo announcements, station by station. Each line plays in up to four time-zone versions, with buttons to approve a take or mark it for a redo with a note, and a summary to copy. A review sheet for voice-over takes.">
+<meta name="claude:search" content="__SEARCH__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -113,7 +113,7 @@ function render() {
 function picks() {
   const redo = ALL.filter((t) => S.redo[t.uid]);
   $('#picks').textContent = '__PICKS__\n' + (redo.length ? `Redo:\n${redo.map((t) => `  ${t.st.call} ${t.id}: ${S.note[t.uid] || '(redo)'}`).join('\n')}\nApproved: the other ${ALL.length - redo.length}` : `Approved: all ${ALL.length}`);
-  $('#stats').textContent = `${ALL.length} takes on ${D.stations.length} stations \u00b7 ${ALL.length - redo.length} approved \u00b7 ${redo.length} to redo`;
+  $('#stats').textContent = `${ALL.length} takes on ${D.stations.length} station${D.stations.length === 1 ? '' : 's'} \u00b7 ${ALL.length - redo.length} approved \u00b7 ${redo.length} to redo`;
 }
 document.addEventListener('click', (e) => {
   const p = e.target.closest('.play');

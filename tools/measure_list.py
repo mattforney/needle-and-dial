@@ -17,8 +17,10 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
             every reading of one the same way (6 Dec)
   more      every copy of the series Matt asked to have, or have more of (research/library/more.json): those on the air
             and those in the uploads named, with the voice and floor that choose one of each episode (vo)
-  spots     the commercials and announcements for WEMP's breaks (catalog/wemp.json's fl, from research/spots), which its
-            weeks carry only once they're drafted
+  spots     the commercials and announcements for WEMP's and KOTW's breaks (their catalogs' fl, from research/spots),
+            which their weeks carry only once they're drafted
+  kotw      the recordings of the weeks being drafted for KOTW (research/kotw/clocks_sample.json, tools/kotw_week.py's
+            --sample); a ball game's with its pauses, where the legal ID stops it on the hour
 
 Each library's list was made a different way in each of four copies of the measuring workflow; this is the one place.
 """
@@ -30,7 +32,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
-LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'otr', 'storytime', 'more', 'spots')
+LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'otr', 'storytime', 'more', 'spots', 'kotw')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 
 
@@ -92,10 +94,23 @@ def write(library):
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': 'more', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in more}, 'files': files}, f)
     elif library == 'spots':
-        lib = json.load(open(os.path.join(ROOT, 'catalog', 'wemp.json'), encoding='utf-8'))
-        files = [{'pool': 'talkfill_wemp', 'id': g['i'], 'f': p[0], 'd': int(p[1]), 't': p[2]} for g in lib['fl'] for p in (e.split('|') for e in g['e'])]
+        files, seen = [], set()  # KOTW shares some of WEMP's announcements: each file once
+        for key in ('wemp', 'kotw'):
+            lib = json.load(open(os.path.join(ROOT, 'catalog', f'{key}.json'), encoding='utf-8'))
+            for g in lib['fl']:
+                for f, secs, title, *_ in (e.split('|') for e in g['e']):
+                    if (g['i'], f) not in seen:
+                        seen.add((g['i'], f))
+                        files.append({'pool': f'talkfill_{key}', 'id': g['i'], 'f': f, 'd': int(secs), 't': title})
         with open(OUT, 'w', encoding='utf-8') as f:
-            json.dump({'made': 'spots', 'seed': 0, 'pools': {'talkfill_wemp': {'files': len(files)}}, 'files': files}, f)
+            json.dump({'made': 'spots', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in ('talkfill_wemp', 'talkfill_kotw')}, 'files': files}, f)
+    elif library == 'kotw':
+        groups = json.load(open(os.path.join(ROOT, 'research', 'kotw', 'clocks_sample.json'), encoding='utf-8'))['groups']
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        from kotw_shows import SHOWS
+        files = [{'pool': 'talk_kotw', 'id': x['i'], 'f': x['f'], 'd': int(x['d']), 't': f"{SHOWS[x['sh']]['n']} {x['dt'] or ''}".strip(), **({'cm': 'spread'} if SHOWS[x['sh']].get('nn') else {})} for g in groups for x in g['files']]
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump({'made': 'kotw', 'seed': 0, 'pools': {'talk_kotw': {'files': len(files)}}, 'files': files}, f)
     else:
         sys.exit(f'measure_list.py: no library {library!r}; one of {", ".join(LIBRARIES)}')
     n = len(json.load(open(OUT, encoding='utf-8'))['files'])

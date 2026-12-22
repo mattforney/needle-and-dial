@@ -212,10 +212,11 @@ function crateLeftOff(snaps, w) {
 }
 // Filler for the rest of a slot whose recording can't play (it won't load, or it ends early): the
 // station's own filler, packed like a scheduled gap, without the files in `skip` (URLs), and the same
-// choice for the same seed.
+// choice for the same seed. A talk station's is what its breaks draw on, but for what airs on days of its own (days: a
+// Christmas commercial).
 function fillerFor(S, P, secs, seed, skip) {
-  const names = S.type === 'music' ? [S.songs] : S.fill.map(([name]) => name);
-  const items = names.flatMap((n) => P[n] || []).filter((x) => !(skip && skip.has(ia(x.id, x.f))));
+  const pools = S.type === 'music' ? P[S.songs] || [] : S.type === 'talk' ? talkFill(S, P).filter((x) => !x.days) : S.fill.flatMap(([name]) => P[name] || []);
+  const items = pools.filter((x) => !(skip && skip.has(ia(x.id, x.f))));
   const pool = new Pool(items, rng(seed)), long = pool.a.reduce((m, x) => Math.max(m, x.d), 0), used = new Set(), out = [];
   const add = (it) => { out.push(...(it.set || [it])); used.add(it.t); left -= it.d; }; // a record in parts: its parts, in order
   let left = secs;
@@ -277,5 +278,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { PART_KEYS, SKELETON, packPart, unpackPart, assembleWeek, partsMissing, FIRST, holTargets, holLists, holDay, HOL_ONE_ORDER, HOL_SET, holSet, feedEndsOf, jukeItems, levelOrder, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN, buildTalk, talkClock, talkSlots, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, NEWS_TOP, NEWS_BOTTOM, NEWS_WX, NEWS_ADS, NEWS_HALF, NEWS_NET, OTTUMWA, sunAt, centralOffset, ottumwaDay, daytimerDay, daytimerOn, holds, frameDaytimer };
+  module.exports = { PART_KEYS, SKELETON, packPart, unpackPart, assembleWeek, partsMissing, FIRST, holTargets, holLists, holDay, HOL_ONE_ORDER, HOL_SET, holSet, feedEndsOf, jukeItems, levelOrder, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, annOwn, introTake, INTRO_JOIN, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN, buildTalk, talkClock, talkSlots, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, NEWS_TOP, NEWS_BOTTOM, NEWS_WX, NEWS_ADS, NEWS_HALF, NEWS_NET, OTTUMWA, sunAt, centralOffset, ottumwaDay, daytimerDay, daytimerOn, holds, frameDaytimer };
 }

@@ -108,7 +108,8 @@ function annDecode(buf) {
   if (!ANN_CTX) ANN_CTX = new OAC(1, ANN_SR, ANN_SR);
   return new Promise((ok, no) => { try { const p = ANN_CTX.decodeAudioData(buf, ok, no); if (p && p.catch) p.catch(no); } catch (e) { no(e); } });
 }
-// A promo's parts (src/engine.js promoTake: an opener, the line, a name), decoded, as one recording: each at its place.
+// A promo's parts (src/engine.js promoTake: an opener, the line, a name), or an introduction's (introTake: a town, a year,
+// what's said after them), decoded, as one recording: each at its place.
 function annJoin(bs, parts) {
   const sr = bs[0].sampleRate, len = Math.max(...bs.map((b, i) => Math.round(parts[i].at * sr) + b.length)), out = new Float32Array(len);
   bs.forEach((b, i) => { const x = b.getChannelData(0), o = Math.round(parts[i].at * sr); for (let j = 0; j < x.length && o + j < len; j++) out[o + j] += x[j]; });
@@ -194,17 +195,18 @@ function newsStart(S, seg, c, what) {
 function annStart(S, seg, c, late, what) {
   const room = late ? seg.d - c.off : seg.d, t0 = late ? nowS() : c.start;
   let pick = annChoose(ANN[S.key] || {}, seg, room, zoneAt(c.start));
-  // A break the week gave a promo whose take doesn't fit what's left of the break (a record ran into it): said in the
-  // log, which then shows what played instead, so a tester's log tells a promo that gave way (tools/check_log.js).
-  const want = seg.pr && promoTake(ANN[S.key] || {}, seg, zoneAt(c.start));
+  // A break with a take of its own, a promo or a show's introduction, that doesn't fit what's left of the break (a record
+  // ran into it): said in the log, which then shows what played instead, so a tester's log tells one that gave way
+  // (tools/check_log.js).
+  const want = annOwn(ANN[S.key] || {}, seg, zoneAt(c.start));
   if (want && (!pick || pick.id !== want.id)) dlog(`${what}: ${want.id} doesn't fit the ${room.toFixed(1)} s left`);
   if (!pick) { const k = clip('id', S); carry(k.url, seg.k, t0, k.len, false, what + (annHas(S, seg) ? ': no recording fits, the chime' : ': the chime')); return; }
   let e = ANNS.get(annKey(S, pick, seg.d));
-  // A promo with an opener or a name is two recordings joined, so it plays only as readied; not ready in time, the
-  // station's sweeper takes the break.
+  // A promo with an opener or a name is two recordings joined, and an introduction two or three, so it plays only as
+  // readied; not ready in time, the station's sweeper takes the break.
   if (pick.parts && !(e && e.ready && e.used <= room + 0.05)) {
     dlog(`${what}: ${pick.id} wasn't ready, a sweeper instead`);
-    pick = annChoose(ANN[S.key] || {}, Object.assign({}, seg, { pr: null }), room);
+    pick = annChoose(ANN[S.key] || {}, Object.assign({}, seg, { pr: null, fr: null }), room);
     if (!pick) { const k = clip('id', S); carry(k.url, seg.k, t0, k.len, false, what + ': the chime'); return; }
     e = ANNS.get(annKey(S, pick, seg.d));
   }
