@@ -988,5 +988,21 @@
 ["Tailgate Talk, 2016-01-02", "TailgateTalk01-02-16", {"file": "Tailgate Talk.mp3", "edges": [[1813.1, 1813.1]]}],
 ["Standard Time, 2010-01-03", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "edges": [[null, 5582.5]]}],
 ["Rockin' in Rhythm, 2019-01-10", "RockinInRhythm", {"file": "ksav-cummings-011019.mp3", "edges": [[1298.8, 1298.8], [2180.8, 2180.8]]}]
+],
+[
+["Good Morning Clarksville, 2013-12-23", "Wjzm122313gmc", {"file": "wjzm122313gmc.mp3", "edges": [[null, 4865.6]]}],
+["Good Morning Clarksville, 2014-12-23", "WJZM122314gmc", {"file": "WJZM122314gmc.mp3", "edges": [[null, 4798.7]]}],
+["Good Morning Clarksville, 2013-12-25", "122413gmc", {"file": "122413gmc.mp3", "edges": [[null, 5790.5], [6369.5, 6369.5], [6806.8, 6806.8]]}],
+["Your Town, 2012-12-28", "1110KbndYourTown122812", {"file": "Yt121228Veterans.mp3", "edges": [[467.4, 467.4]]}],
+["Standard Time, 2009-12-27", "WdwsStandardTimeDec.27th2009", {"file": "12-27-09WDWS1400AMChampaignIllinois0559CST.MP3", "edges": [[null, 5825.9], [7178.3, null]]}],
+["Your Town, 2012-01-04", "1110KbndYourTown01-04-12KyleFrickMid-oregonCreditUnion", {"file": "Yt120104KyleFrick.mp3", "edges": [[441.2, 441.2]]}],
+["Standard Time, 2010-01-03", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "edges": [[null, 5881.6]]}],
+["Good Morning Clarksville, 2014-12-24", "wjzm122414gmc", {"file": "wjzm122414gmc.mp3", "parts": [[5820, 5870]]}],
+["Oldies and soft hits, 2015-02-16", "chuck-mackin-wlng-fm-sag-harbor-ny-february-16-2015-unscoped", {"file": "Chuck Mackin, WLNG-FM Sag Harbor, NY February 16, 2015 Pt.1 (Unscoped).mp3", "parts": [[2880, 2925]]}],
+["Standard Time, 2009-12-27", "WdwsStandardTimeDec.27th2009", {"file": "12-27-09WDWS1400AMChampaignIllinois0559CST.MP3", "parts": [[5670, 5970]]}],
+["Standard Time, 2010-01-03", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "parts": [[5860, 5910]]}],
+["Good Morning Clarksville, 2014-12-23", "WJZM122314gmc", {"file": "WJZM122314gmc.mp3", "parts": [[4710, 4980]]}],
+["Good Morning Clarksville, 2013-12-23", "Wjzm122313gmc", {"file": "wjzm122313gmc.mp3", "parts": [[4830, 4920]]}],
+["Good Morning Clarksville, 2013-12-24", "122413gmc", {"file": "122413gmc.mp3", "parts": [[5730, 5880]]}]
 ]
 ]

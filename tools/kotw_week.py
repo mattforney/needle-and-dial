@@ -602,6 +602,8 @@ class Day:
         at, begins = own_clock(key, ep, self.points), self.opens(a) if a >= self.on else self.on - 600
         xs = [x for x in atoms(key, ep, self.points) if at + x['b'] > begins - LY.TOP and at + x['a'] < e]
         if xs:
+            if a < self.on:  # under way by then, and on time
+                begins = min(begins, math.ceil(at + xs[0]['a']))
             lines, _ = LY.live(xs, lambda x: at + x['a'], marks(self.day, max(a, begins), e), begins, e - (0 if e == self.off else LY.TAIL))
             self.put(xs, lines)
 
