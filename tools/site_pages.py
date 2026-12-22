@@ -299,6 +299,14 @@ def uploads(key, c):
         for x in c.get('so', []) + c.get('sf', []):  # a daytimer's sign-on and sign-off
             for e in x['e']:
                 add(x['i'], e.split('|')[2])
+        spots = {}  # and what its breaks play: whose commercials and announcements, and of which years
+        for g in c.get('fl', []):
+            spots.setdefault((g['i'], g['k']), []).extend(e.split('|') for e in g['e'])
+        for (i, k), es in spots.items():
+            what = {'ad': 'commercial', 'psa': 'public service announcement'}[k]
+            ys = sorted({p[3] for p in es if p[3]})
+            when = f", {' to '.join(dict.fromkeys((ys[0], ys[-1])))}" if ys else ''
+            add(i, (f'{what.capitalize()}s' if len(es) > 1 else f'A {what}') + f"{when}: {short([p[2].split(': ')[0] for p in es], 3)}")
     return out
 
 

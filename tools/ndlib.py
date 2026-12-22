@@ -139,10 +139,11 @@ def talk_week(lib, k):
     under the Monday each week starts (weeks: {'YYYY-MM-DD': [slot, ...]}: WEMP's, tools/wemp_draft.py and the
     drafts after it), stand as that week's grid (sl); its shows and fill as they are. A station is on the air only in
     the weeks drafted for it: a week with no draft carries no slots, nor a daytimer's sign-on and sign-off (so, sf),
-    which would put it on the air by themselves (src/engine/05-rotation.js onAir). So 840's two stay off the dial
-    until their first weeks are drafted (Matt's call of 19 Dec 2026: WEMP first, KOTW after it)."""
+    which would put it on the air by themselves (src/engine/05-rotation.js onAir), nor the fill for its breaks (fl),
+    which nothing would play. So 840's two stay off the dial until their first weeks are drafted (Matt's call of
+    19 Dec 2026: WEMP first, KOTW after it)."""
     drafted = week_date(k) in lib['weeks']
-    out = {x: v for x, v in lib.items() if x != 'weeks' and (drafted or x not in ('so', 'sf'))}
+    out = {x: v for x, v in lib.items() if x != 'weeks' and (drafted or x not in ('so', 'sf', 'fl'))}
     out['sl'] = lib['weeks'].get(week_date(k), [])
     return out
 

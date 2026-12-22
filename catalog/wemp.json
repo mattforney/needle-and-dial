@@ -1,4 +1,400 @@
 {"k":"wemp",
 "sh":{"c2c":{"n":"Coast to Coast AM","a":"Art Bell","c":[[0,360,"top"],[480,120,"float"],[1790,250,"hard"],[2280,120,"float"],[3470,130,"hard"]]},"deal":{"n":"This Morning with Gordon Deal","a":"Gordon Deal","c":[[0,360,"top"],[720,380,"float"],[1790,250,"hard"],[2520,380,"float"],[3470,130,"hard"]]},"imus":{"n":"Imus in the Morning","a":"Don Imus","c":[[0,360,"top"],[720,380,"float"],[1790,250,"hard"],[2520,380,"float"],[3470,130,"hard"]]},"limbaugh":{"n":"The Rush Limbaugh Show","a":"Rush Limbaugh","c":[[0,360,"top"],[720,350,"float"],[1790,250,"hard"],[2520,350,"float"],[3470,130,"hard"]]},"leykis":{"n":"The Tom Leykis Show","a":"Tom Leykis","c":[[0,360,"top"],[720,340,"float"],[1790,250,"hard"],[2520,340,"float"],[3470,130,"hard"]]},"hendrie":{"n":"The Phil Hendrie Show","a":"Phil Hendrie","c":[[0,360,"top"],[720,250,"float"],[1790,250,"hard"],[2520,250,"float"],[3470,130,"hard"]]},"maxa":{"n":"RM World Travel","a":"Robert & Mary Carey and Rudy Maxa","c":[[0,360,"top"],[720,60,"float"],[1790,250,"hard"],[2520,60,"float"],[3470,130,"hard"]]},"nye":{"n":"The Kingdom of Nye","a":"Heather Wade","c":[[0,360,"top"]]},"mitd":{"n":"Midnight in the Desert","a":"Heather Wade","c":[[0,360,"top"]]},"laporte":{"n":"The Tech Guy","a":"Leo Laporte","c":[[0,360,"top"],[720,290,"float"],[1790,250,"hard"],[2520,290,"float"],[3470,130,"hard"]]},"mitdbell":{"n":"Midnight in the Desert","a":"Art Bell","c":[[0,360,"top"]]}},
+"fl":[
+{"i":"02-dishwalla","k":"psa","e":[
+"GIVE UP THE KEYS - Designate Before You Celebrate! (November 1997)/01 - Jeff Foxworthy.mp3|40|Don’t Drink and Drive: Jeff Foxworthy|1997",
+"GIVE UP THE KEYS - Designate Before You Celebrate! (November 1997)/15 - Clint Black.mp3|43|Don’t Drink and Drive: Clint Black|1997",
+"GIVE UP THE KEYS - Designate Before You Celebrate! (November 1997)/41 - John Larroquette.mp3|27|Don’t Drink and Drive: John Larroquette|1997"]},
+{"i":"02-michael-delashmit","k":"psa","e":[
+"Get the Keys! Friends Don't Let Friends Drive Drunk (December 1998)/Disc 1/10 - Shaquille O'Neal.mp3|29|Don’t Drink and Drive: Shaquille O’Neal|1998",
+"Get the Keys! Friends Don't Let Friends Drive Drunk (December 1998)/Disc 2/03 - Hootie & The Blowfish.mp3|34|Don’t Drink and Drive: Hootie & the Blowfish|1998",
+"Get the Keys! Friends Don't Let Friends Drive Drunk (December 1998)/Disc 2/07 - The B-52's.mp3|36|Don’t Drink and Drive: The B-52’s|1998",
+"Get the Keys! Friends Don't Let Friends Drive Drunk (December 1998)/Disc 2/35 - Ringo Starr.mp3|34|Don’t Drink and Drive: Ringo Starr|1998"]},
+{"i":"27-joe-satriani","k":"psa","e":[
+"Friends Don't Let Friends Drive Drunk (November 2000)/04 - Aerosmith.mp3|35|Don’t Drink and Drive: Aerosmith|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/05 - Alice Cooper.mp3|35|Don’t Drink and Drive: Alice Cooper|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/07 - Brooks & Dunn.mp3|36|Don’t Drink and Drive: Brooks & Dunn|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/12 - Dennis Franz.mp3|35|Don’t Drink and Drive: Dennis Franz|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/15 - Edward James Olmos.mp3|35|Don’t Drink and Drive: Edward James Olmos|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/16 - Faith Hill.mp3|35|Don’t Drink and Drive: Faith Hill|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/19 - Flea.mp3|36|Don’t Drink and Drive: Flea|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/21 - Heavy D.mp3|35|Don’t Drink and Drive: Heavy D|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/24 - Jackson Browne.mp3|35|Don’t Drink and Drive: Jackson Browne|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/25 - Jamie Lee Curtis.mp3|35|Don’t Drink and Drive: Jamie Lee Curtis|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/29 - Kiss.mp3|35|Don’t Drink and Drive: Kiss|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/30 - Marc Anthony.mp3|35|Don’t Drink and Drive: Marc Anthony|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/35 - No Doubt.mp3|35|Don’t Drink and Drive: No Doubt|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/36 - Ozzy Osbourne.mp3|35|Don’t Drink and Drive: Ozzy Osbourne|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/38 - Paul McCartney (Drive My Car).mp3|34|Don’t Drink and Drive: Paul McCartney|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/40 - Reba McEntire.mp3|35|Don’t Drink and Drive: Reba McEntire|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/41 - R.E.M..mp3|35|Don’t Drink and Drive: R.E.M.|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/43 - Ron Wood.mp3|35|Don’t Drink and Drive: Ron Wood|2000",
+"Friends Don't Let Friends Drive Drunk (November 2000)/54 - Wynonna.mp3|37|Don’t Drink and Drive: Wynonna|2000"]},
+{"i":"YaketyYakTakeItBack","k":"psa","e":[
+"07 Take It Back (Littering-Bette).mp3|32|Yakety Yak, Take It Back: Littering|1991",
+"08 Take It Back (Federal Government-Quincy).mp3|33|Yakety Yak, Take It Back: Federal Government|1991",
+"10 Take It Back (Used Motor Oil-B.B.).mp3|33|Yakety Yak, Take It Back: Used Motor Oil|1991",
+"11 Take It Back (Junk Mail-Ricky).mp3|33|Yakety Yak, Take It Back: Junk Mail|1991",
+"13 Take It Back (Rechargeable Batteries-Natalie).mp3|33|Yakety Yak, Take It Back: Rechargeable Batteries|1991",
+"17 Take It Back (Buy It Back-Al B. Sure!).mp3|33|Yakety Yak, Take It Back: Buy It Back|1991",
+"19 Take It Back (Get With The Program (Curbside Recycling)-Kenny).mp3|33|Yakety Yak, Take It Back: Curbside Recycling|1991",
+"24 Take It Back (Recycling Definitions-Kids, Queen).mp3|33|Yakety Yak, Take It Back: Recycling Definitions|1991",
+"26 Take It Back (Don't Be No Square, Don't Be No Chump-Barry).mp3|31|Yakety Yak, Take It Back: Don’t Be No Chump|1991"]},
+{"i":"rtv_rtvapsasxl_2003","k":"psa","e":[
+"(2003) - RTVA PSAs XM [FLAC]/01 - Alanis Morrisette.mp3|25|Rock the Vote: Alanis Morissette|2003",
+"(2003) - RTVA PSAs XM [FLAC]/03 - Bootsy Collins.mp3|42|Rock the Vote: Bootsy Collins|2003",
+"(2003) - RTVA PSAs XM [FLAC]/07 - Gov't Mule.mp3|29|Rock the Vote: Gov’t Mule|2003",
+"(2003) - RTVA PSAs XM [FLAC]/13 - A. Kidjo.mp3|29|Rock the Vote: Angélique Kidjo|2003",
+"(2003) - RTVA PSAs XM [FLAC]/17 - Robbie Williams.mp3|31|Rock the Vote: Robbie Williams|2003"]},
+{"i":"psa-tapes","k":"psa","e":[
+"PSA HIV.mp3|31|Centers for Disease Control: Preventing HIV|",
+"PSA american heart association.mp3|31|American Heart Association: Healthy Kids|",
+"PSA clean air.mp3|31|Clean Air: The Moose|",
+"PSA selective service.mp3|30|Selective Service: About to Turn 18|"]},
+{"i":"1-a.-the-crying-trees","k":"psa","e":[
+"Smokey Bear Radio Spots - The Limeliters Sing for Forest Fire Prevention (1963)/1B. Ernie Ford.mp3|58|Smokey Bear: Ernie Ford|1963",
+"Smokey Bear Radio Spots - The Limeliters Sing for Forest Fire Prevention (1963)/6B. Raymond Burr.mp3|21|Smokey Bear: Raymond Burr|1963"]},
+{"i":"3-a.-smokeys-a-b-cs","k":"psa","e":[
+"Smokey Bear Radio Spots - Smokey Bear Speaks for Forest Fire Prevention (1966)/4B. James Mason.mp3|32|Smokey Bear: James Mason|1966"]},
+{"i":"img-20240809-143110965","k":"psa","e":[
+"Smokey Bear Radio Spots - 7 Spot Announcements to Help Prevent Forest Fires (1967)/3A. Jimmy Rogers Sings a New Smokey Bear Song.mp3|62|Smokey Bear: Jimmie Rodgers|1967"]},
+{"i":"smokey-bear-radio-psas-1969","k":"psa","e":[
+"2B. America the Ugly (ft. Judy Collins) (30 sec).mp3|32|Smokey Bear: Judy Collins, America the Ugly|1969",
+"3A. A Commercial for Squirrels (60 sec).mp3|62|Smokey Bear: A Commercial for Squirrels|1969",
+"6B. Take a Bear to Lunch (ft. Carol Burnett).mp3|32|Smokey Bear: Carol Burnett, Take a Bear to Lunch|1969"]},
+{"i":"3-b.-canned-heat_202504","k":"psa","e":[
+"Smokey Bear Radio Spots - Give the Bear a Break on Your Station This Year (1970)/4A. Symphony.mp3|30|Smokey Bear: Symphony|1970"]},
+{"i":"5-b.-buck-i","k":"psa","e":[
+"Smokey Bear Radio Spots - Got Time For an Old Friend (1971)/2B. Homer & Jethro.mp3|32|Smokey Bear: Homer & Jethro|1971"]},
+{"i":"4-a.-the-big-news-smokey-and-ecology","k":"psa","e":[
+"Smokey Bear Radio Spots - Got Time For an Old Friend (1972)/3B. Glen Campbell.mp3|31|Smokey Bear: Glen Campbell|1972"]},
+{"i":"3-b.-canned-heat","k":"psa","e":[
+"Smokey Bear Radio Spots - There Are Babes in the Woods, And They Need Your Help (1973)/3A. Languages.mp3|31|Smokey Bear: Languages|1973"]},
+{"i":"smokey-bear-radio-psas-1974","k":"psa","e":[
+"1A. Lone Ranger.mp3|61|Smokey Bear: The Lone Ranger|1974",
+"3B. Sobbing (ft. Rod Serling).mp3|31|Smokey Bear: Rod Serling|1974"]},
+{"i":"smokey-bear-radio-psas-1975","k":"psa","e":[
+"2A. Chipmunks (ft. Alvin and the Chipmunks).mp3|61|Smokey Bear: Alvin and the Chipmunks|1975",
+"3B. Ray Charles.mp3|61|Smokey Bear: Ray Charles|1975"]},
+{"i":"smokey-bear-radio-psas-1977-1978","k":"psa","e":[
+"1B. Roots (ft. Etta James).mp3|61|Smokey Bear: Etta James, Roots|1977",
+"2B. Smokey the Cop (ft. C.W. McCall).mp3|61|Smokey Bear: C.W. McCall, Smokey the Cop|1977",
+"4B. Doin' Time (ft. Jerry Reed).mp3|61|Smokey Bear: Jerry Reed, Doin’ Time|1977"]},
+{"i":"smokey-bear-radio-psas-october-1977","k":"psa","e":[
+"2B. Linger Awhile (ft. Rudy Vallee).mp3|61|Smokey Bear: Rudy Vallee, Linger Awhile|1977",
+"3A. Jack Webb.mp3|31|Smokey Bear: Jack Webb|1977"]},
+{"i":"smokey-bear-radio-psas-1979_202402","k":"psa","e":[
+"4A. Kareem Abdul-Jabaar.mp3|61|Smokey Bear: Kareem Abdul-Jabbar|1979",
+"4B. Hockey (ft. Marv Albert).mp3|60|Smokey Bear: Marv Albert|1979"]},
+{"i":"smokey-bear-radio-spots-fall-1980","k":"psa","e":[
+"3A. Mel Blanc (60 sec).mp3|60|Smokey Bear: Mel Blanc|1980"]},
+{"i":"smokey-bear-radio-psas-1981","k":"psa","e":[
+"1A. Only You (ft. The Platters).mp3|61|Smokey Bear: The Platters, Only You|1981",
+"4B. Bluegrass (ft. Sonny Curtis).mp3|61|Smokey Bear: Sonny Curtis|1981"]},
+{"i":"1-a.-dan","k":"psa","e":[
+"Smokey Bear Radio Spots - It's Time to Help Smokey. Please Play These Spots. (1983)/1A. Dan.mp3|62|Smokey Bear: Country Dan|1983"]},
+{"i":"2-b.-fire-on-the-mountain","k":"psa","e":[
+"Smokey Bear Radio Spots - One Message Is Worth A Thousand Trees (1989)/2A. Evacuation.mp3|30|Smokey Bear: Evacuation|1988",
+"Smokey Bear Radio Spots - One Message Is Worth A Thousand Trees (1989)/2B. Fire on the Mountain.mp3|60|Smokey Bear: Mickey Hart, Fire on the Mountain|1988"]},
+{"i":"2-a.-car-thief","k":"psa","e":[
+"Lock Your Car, Take Your Keys (1967)/1A. Jack Webb.mp3|61|Lock Your Car: Jack Webb|1967",
+"Lock Your Car, Take Your Keys (1967)/2B. Car Thief.mp3|34|Lock Your Car: Car Thief|1967",
+"Lock Your Car, Take Your Keys (1967)/6B. Police Station.mp3|25|Lock Your Car: Police Station|1967",
+"Lock Your Car, Take Your Keys (1967)/4B. Drums.mp3|31|Lock Your Car: Drums|1967"]},
+{"i":"1-a.-dale-sturdley","k":"psa","e":[
+"Bob & Ray Buckle Up (1967)/1A. Dale Sturdley.mp3|61|National Safety Council: Bob and Ray, Dale Sturdley|1967",
+"Bob & Ray Buckle Up (1967)/2A. Mary Magoon.mp3|61|National Safety Council: Bob and Ray, Mary Magoon|1967",
+"Bob & Ray Buckle Up (1967)/3A. Jeremy Slagg.mp3|31|National Safety Council: Bob and Ray, Jeremy Slagg|1967",
+"Bob & Ray Buckle Up (1967)/4A. Larry Whistley.mp3|31|National Safety Council: Bob and Ray, Larry Whistley|1967",
+"Bob & Ray Buckle Up (1967)/5A. Slogans for Sale.mp3|21|National Safety Council: Bob and Ray, Slogans for Sale|1967",
+"Bob & Ray Buckle Up (1967)/6A. Thoughts.mp3|21|National Safety Council: Bob and Ray, Thoughts|1967",
+"Bob & Ray Buckle Up (1967)/8A. Hearing Aid.mp3|21|National Safety Council: Bob and Ray, Uncle Harry|1967",
+"Bob & Ray Buckle Up (1967)/9A. Broken Glasses.mp3|21|National Safety Council: Bob and Ray, Aunt Frieda|1967"]},
+{"i":"2-a.-packing-car","k":"psa","e":[
+"Jonathan Winters Speaks Up For Safety (1967)/1B. Railroad Crossing.mp3|31|National Safety Council: Jonathan Winters, Railroad Crossings|1967",
+"Jonathan Winters Speaks Up For Safety (1967)/2A. Packing Car.mp3|61|National Safety Council: Jonathan Winters, Packing the Car|1967",
+"Jonathan Winters Speaks Up For Safety (1967)/2B. Inspect Tires.mp3|31|National Safety Council: Jonathan Winters, Tires|1967",
+"Jonathan Winters Speaks Up For Safety (1967)/3B. Check Car Frequently.mp3|31|National Safety Council: Jonathan Winters, Check the Car|1967",
+"Jonathan Winters Speaks Up For Safety (1967)/4A. Expressway Driving (Don't Sightsee).mp3|31|National Safety Council: Jonathan Winters, Don’t Sightsee|1967",
+"Jonathan Winters Speaks Up For Safety (1967)/5A. Entering Expressway.mp3|31|National Safety Council: Jonathan Winters, Entering the Expressway|1967"]},
+{"i":"2-a.-yuh-know","k":"psa","e":[
+"What's Your Excuse Radio PSA (October 1968)/2A. Yuh Know.mp3|61|Seat Belts: What’s Your Excuse?|1968",
+"What's Your Excuse Radio PSA (October 1968)/4A. Behind the Wheel.mp3|31|Seat Belts: Behind the Wheel|1968",
+"What's Your Excuse Radio PSA (October 1968)/6A. Million Miles.mp3|21|Seat Belts: A Million Miles|1968"]},
+{"i":"lp_a-disability-isnt-always-a-handicap_unknown-artist-itzhak-perlman-harold-ru","k":"psa","e":[
+"disc1/01.01. The Right Way.mp3|66|A Disability Isn’t Always a Handicap: The Right Way|",
+"disc1/01.03. Last Act.mp3|37|A Disability Isn’t Always a Handicap: Last Act|",
+"disc1/01.04. Itzhak Perlman.mp3|37|A Disability Isn’t Always a Handicap: Beethoven, with Itzhak Perlman|",
+"disc1/01.05. Itzhak Perlman.mp3|37|A Disability Isn’t Always a Handicap: Itzhak Perlman|",
+"disc1/01.09. Dull Life.mp3|35|A Disability Isn’t Always a Handicap: Dull Life|",
+"disc1/01.10. Harold Russell.mp3|38|A Disability Isn’t Always a Handicap: Harold Russell|"]},
+{"i":"lp_this-is-it-public-service-announcements-fr_unknown-artist","k":"psa","e":[
+"disc1/01.02. Rose Garden.mp3|65|The Marine Corps: Rose Garden|",
+"disc1/01.04. Ground, Air, Law.mp3|34|The Marine Corps: Ground, Air, Law|",
+"disc1/01.06. Directions.mp3|36|The Marine Corps: Directions|",
+"disc1/01.08. Tough Club.mp3|27|The Marine Corps: Tough Club|",
+"disc1/01.09. You Women.mp3|25|The Marine Corps: You, a Woman|"]},
+{"i":"AudieMurphyArmyRecruitingRadioSpots","k":"psa","e":[
+"AM_Recruit2.mp3|45|US Army: Audie Murphy, the Women’s Army Corps|",
+"AM_Recruit3.mp3|48|US Army: Audie Murphy, the Job You Do|",
+"AM_Recruit4.mp3|60|US Army: Audie Murphy, Strength Through Unity|"]},
+{"i":"ARRLRadioCommercialBobHope1977","k":"psa","e":[
+"ARRL-radio-commercial-Bob-Hope-1977.mp3|62|Amateur Radio: Bob Hope|1977"]},
+{"i":"MelcherTschiemerMarchToJuly1994","k":"psa","e":[
+"1994 March to July - 17 - Selective Service PSA (on WPRK).mp3|61|Selective Service: Rites of Passage|1994"]},
+{"i":"StarTrekVoyagerClassifiedRadioSpots","k":"ad","e":[
+"(Star Trek Voyager - Classified Radio Spots - Disc 1) 07 - Track07.mp3|38|Star Trek: Voyager, “Eye of the Needle”|1995",
+"(Star Trek Voyager - Classified Radio Spots - Disc 1) 22 - Track22.mp3|38|Star Trek: Voyager, “Non Sequitur”|1995",
+"(Star Trek Voyager - Classified Radio Spots - Disc 1) 34 - Track34.mp3|39|Star Trek: Voyager, “Dreadnought”|1996",
+"(Star Trek Voyager - Classified Radio Spots - Disc 1) 37 - Track37.mp3|39|Star Trek: Voyager, “Deadlock”|1996",
+"(Star Trek Voyager - Classified Radio Spots - Disc 1) 55 - Track55.mp3|40|Star Trek: Voyager, “Alter Ego”|1997",
+"(Star Trek Voyager - Classified Radio Spots - Disc 1) 76 - Track76.mp3|40|Star Trek: Voyager, “Year of Hell”|1997",
+"(Star Trek Voyager - Classified Radio Spots - Disc 1) 79 - Track79.mp3|40|Star Trek: Voyager, “Concerning Flight”|1997",
+"(Star Trek Voyager - Classified Radio Spots - Disc 1) 82 - Track82.mp3|39|Star Trek: Voyager, “Waking Moments”|1998",
+"(Star Trek Voyager - Classified Radio Spots - Disc 1) 94 - Track94.mp3|40|Star Trek: Voyager, “Hope and Fear”|1998",
+"(Star Trek Voyager - Classified Radio Spots - Disc 1) 97 - Track97.mp3|38|Star Trek: Voyager, “Extreme Risk”|1998",
+"(Star Trek Voyager - Classified Radio Spots - Disc 2) 07 - Track07.mp3|40|Star Trek: Voyager, “Latent Image”|1999",
+"(Star Trek Voyager - Classified Radio Spots - Disc 2) 10 - Track10.mp3|40|Star Trek: Voyager, “Bliss”|1999",
+"(Star Trek Voyager - Classified Radio Spots - Disc 2) 13 - Track13.mp3|40|Star Trek: Voyager, “Dark Frontier”|1999",
+"(Star Trek Voyager - Classified Radio Spots - Disc 2) 16 - Track16.mp3|38|Star Trek: Voyager, “Juggernaut”|1999",
+"(Star Trek Voyager - Classified Radio Spots - Disc 2) 19 - Track19.mp3|39|Star Trek: Voyager, “Relativity”|1999",
+"(Star Trek Voyager - Classified Radio Spots - Disc 2) 28 - Track28.mp3|39|Star Trek: Voyager, “Riddles”|1999",
+"(Star Trek Voyager - Classified Radio Spots - Disc 2) 31 - Track31.mp3|38|Star Trek: Voyager, “Pathfinder”|1999",
+"(Star Trek Voyager - Classified Radio Spots - Disc 2) 34 - Track34.mp3|39|Star Trek: Voyager, “Blink of an Eye”|2000"]},
+{"i":"McDonalds1981BrkfstRadio","k":"ad","e":[
+"1981 McDonalds Nobody - 2nd Pool Breakfast Reel No.1/01 Wake-Up Service.mp3|33|McDonald’s: Wake-Up Service|1981",
+"1981 McDonalds Nobody - 2nd Pool Breakfast Reel No.1/02 Driving Break.mp3|32|McDonald’s: Driving Break|1981",
+"1981 McDonalds Nobody - 2nd Pool Breakfast Reel No.1/05 Big Breakfast.mp3|32|McDonald’s: Big Breakfast|1981",
+"1981 McDonalds Nobody - 2nd Pool Breakfast Reel No.1/06 Egg McMuffin Temptation.mp3|33|McDonald’s: Penny Loafers|1981",
+"1981 McDonalds Nobody - 2nd Pool Breakfast Reel No.1/07 Weekend Drive-Through.mp3|33|McDonald’s: Weekend Drive-Thru|1981",
+"1981 McDonalds Nobody - 2nd Pool Breakfast Reel No.1/09 Egg McMuffin Taste.mp3|32|McDonald’s: Egg McMuffin|1981",
+"1981 McDonalds Nobody - 2nd Pool Breakfast Reel No.1/12 Mom Break.mp3|33|McDonald’s: Morning, Mom|1981",
+"1981 McDonalds Nobody - 2nd Pool Breakfast Reel No.1/13 Hotcakes & Sausage Temptation.mp3|32|McDonald’s: Hotcakes and Sausage|1981"]},
+{"i":"cocacola125thvarious1980sradiospots","k":"ad","e":[
+"COKE-Official Soft Drink Of Summer-88-113-30.mp3|31|Coca-Cola: Official Soft Drink of Summer|1988",
+"DIET COKE-Whitney Houston-60-US.mp3|58|Coca-Cola: Whitney Houston for Diet Coke|1980s"]},
+{"i":"01-spot-1-buy-the-world-a-coke-60","k":"ad","e":[
+"01 Spot 1 - Buy The World A Coke 60.mp3|65|Coca-Cola: I’d Like to Buy the World a Coke|",
+"02 Spot 2 - Buy The World A Coke 30.mp3|34|Coca-Cola: I’d Like to Buy the World a Coke|"]},
+{"i":"ComputerLand_Radio_Commercials","k":"ad","e":[
+"ComputerLand Accounting Radio.mp3|90|ComputerLand: Payroll|1985",
+"ComputerLand Homework 1989-10.mp3|61|ComputerLand: Homework|1989"]},
+{"i":"maxwellhseitstheway","k":"ad","e":[
+"Maxwell House-1987-1.mp3|59|Maxwell House: It’s the Way We Start the Morning|1987",
+"Maxwell House-1987-3.mp3|60|Maxwell House: It’s the Way We Set a Star|1987"]},
+{"i":"ShastaRadioSpot","k":"ad","e":[
+"Shasta radio spot ver 1.mp3|30|Shasta: I Want a Shasta|1985",
+"Shasta radio spot ver 2.mp3|31|Shasta: I Want a Shasta|1985"]},
+{"i":"7-up-commercial-radio-spot-1974-wcousin-brucie","k":"ad","e":[
+"7-UP Commercial Radio Spot 1974.mp3|63|7-Up: Cousin Brucie|1974"]},
+{"i":"rock-stars-sell-out-broadcast-ads-60s-90s","k":"ad","e":[
+"01 The Rolling Stones - 1964 Rice Krispies TV Commercial.mp3|27|Rice Krispies: The Rolling Stones|1964",
+"04 Iron Butterfly - 1967 BAN Roll-On Commercial.mp3|62|Ban: Iron Butterfly|1967",
+"05 The Yardbirds - 1967 Great Shakes U.S. Commercial.mp3|61|Great Shakes: The Yardbirds|1967",
+"07 Jefferson Airplane - 1968 Levis Commercial #1.mp3|64|Levi’s: Jefferson Airplane, Stretch Levi’s|1968",
+"08 Jefferson Airplane - 1968 Levis Commercial #2.mp3|58|Levi’s: Jefferson Airplane, I Am a Duck|1968",
+"09 Jefferson Airplane - 1968 Levis Commercial #3.mp3|50|Levi’s: Jefferson Airplane, Twig City|1968",
+"10 Paul Revere & The Raiders - 1969 Pontiac GTO Ad.mp3|60|Pontiac GTO: Paul Revere & the Raiders, The Judge|1969",
+"11 Cream - 1969 Falstaff Beer Commercial - The Thirst Slaker.mp3|59|Falstaff Beer: Cream|1969",
+"13 Elton John - 1984 Sasson Jeans Commercial.mp3|31|Sasson Jeans: Elton John|1984",
+"15 Elton John - 1991 Diet Coke Commercial.mp3|31|Coca-Cola: Elton John for Diet Coke|1991",
+"16 Bob Seger - 1991 Chevrolet Trucks Like A Rock Commercial.mp3|31|Chevrolet Trucks: Bob Seger, Like a Rock|1991",
+"17 Little Richard - 1991 Taco Bell Commercial - 59 Cents Menu.mp3|30|Taco Bell: Little Richard|1991",
+"17 Ringo Micky Davy & Peter - 1995 Pizza Hut Commercial.mp3|31|Pizza Hut: Ringo and the Monkees|1995",
+"19 Johnny Cash -  1992 Taco Bell Commercial.mp3|30|Taco Bell: Johnny Cash|1992"]},
+{"i":"015-dave-dee-dozy-beaky-mick-tich-things-go-better-with-coke","k":"ad","e":[
+"003)Aretha Franklin - Things Go Better with Coke #1.mp3|61|Coca-Cola: Aretha Franklin|1960s",
+"006)B.J. Thomas - Things Go Better with Coke #1.mp3|58|Coca-Cola: B.J. Thomas|1960s",
+"008)The Bee Gees - Things Go Better with Coke #1.mp3|56|Coca-Cola: The Bee Gees|1960s",
+"010)The Box Tops - Things Go Better with Coke #1.mp3|59|Coca-Cola: The Box Tops|1960s",
+"016)The Drifters - Things Go Better with Coke.mp3|61|Coca-Cola: The Drifters|1960s",
+"021)The 5th Dimension - Things Go Better with Coke #1.mp3|61|Coca-Cola: The 5th Dimension|1960s",
+"027)Freddy Cannon - Things Go Better with Coke #1.mp3|60|Coca-Cola: Freddy Cannon|1960s",
+"032)Gladys Knight and the Pips - Things Go Better with Coke #1.mp3|61|Coca-Cola: Gladys Knight & the Pips|1960s",
+"035)Jan and Dean - Things Go Better with Coke.mp3|60|Coca-Cola: Jan and Dean|1960s",
+"039)Jerry Butler - Things Go Better with Coke.mp3|61|Coca-Cola: Jerry Butler|1960s",
+"041)Joe Tex - Things Go Better with Coke.mp3|58|Coca-Cola: Joe Tex|1960s",
+"046)Lesley Gore - Things Go Better with Coke #2 (Short).mp3|64|Coca-Cola: Lesley Gore|1960s",
+"051)Lulu - Things Go Better with Coke #1.mp3|61|Coca-Cola: Lulu|1960s",
+"054)Marvin Gaye & Tammi Terrell - Things Go Better with Coke.mp3|61|Coca-Cola: Marvin Gaye & Tammi Terrell|1960s",
+"056)The Moody Blues - Things Go Better with Coke #1 (Short).mp3|62|Coca-Cola: The Moody Blues|1960s",
+"060)Nancy Sinatra - Things Go Better with Coke (Short).mp3|62|Coca-Cola: Nancy Sinatra|1960s",
+"062)Neil Diamond - Things Go Better with Coke #1.mp3|53|Coca-Cola: Neil Diamond|1960s",
+"067)Petula Clark - Things Go Better with Coke #1 (Short).mp3|59|Coca-Cola: Petula Clark|1960s",
+"072)Ray Charles - Things Go Better with Coke #1.mp3|62|Coca-Cola: Ray Charles|1960s",
+"076)Roy Orbison - Things Go Better with Coke #1 (Short).mp3|62|Coca-Cola: Roy Orbison|1960s",
+"086)The Seekers - Things Go Better with Coke #1.mp3|60|Coca-Cola: The Seekers|1960s",
+"089)The Supremes - Things Go Better with Coke #1 (Short).mp3|61|Coca-Cola: The Supremes|1960s",
+"092)Tom Jones - Things Go Better with Coke #1.mp3|60|Coca-Cola: Tom Jones|1960s",
+"100)Vanilla Fudge - Things Go Better with Coke #1.mp3|59|Coca-Cola: Vanilla Fudge|1960s"]},
+{"i":"StanFrebergContadina","k":"ad","e":[
+"03 Toast of Broadway.mp3|63|Contadina: Toast of Broadway|1958",
+"04 Taste Survey.mp3|63|Contadina: Taste Survey|1958",
+"05 Little Bigger Can.mp3|63|Contadina: The Little Bigger Can|1958",
+"06 Art Pop.mp3|62|Contadina: Art Pop|1958",
+"07 The Cabinet.mp3|62|Contadina: The Cabinet|1958",
+"08 Symphony Hall.mp3|63|Contadina: Symphony Hall|1958",
+"09 Musical Stylings.mp3|56|Contadina: Musical Stylings|1958"]},
+{"i":"lp_more-here-than-meets-the-ear-some-new_stan-freberg-sarah-vaughan","k":"ad","e":[
+"disc1/01. The Disaster Corporation Of America.mp3|108|Radio: Stan Freberg, the Disaster Corporation of America|1967",
+"disc1/02. The Disaster Corporation Revisited.mp3|107|Radio: Stan Freberg, the Disaster Corporation Revisited|1967",
+"disc1/06. Sarah Vaughan In Person! \"Who Listens To Radio?\".mp3|58|Radio: Sarah Vaughan, Who Listens to Radio?|1967"]},
+{"i":"Delta050664S1T3X","k":"ad","e":[
+"Delta 050664 S1T3-X.mp3|59|Delta Air Lines: Dream Vacations|1964",
+"Delta050664S1t1-xVictorJory.mp3|51|Delta Air Lines: Victor Jory on the Oscars|1964",
+"Delta050664S1t4-x.mp3|57|Delta Air Lines: Say Where, Say When|1964",
+"Delta050664S2t1.mp3|60|Delta Air Lines: It’s Delightful to Fly Delta|1964",
+"Delta050664s1t2-xVictorJory.mp3|50|Delta Air Lines: Victor Jory on a Friend|1964"]},
+{"i":"Delta112364Track2","k":"ad","e":[
+"Delta 112364 track 1.mp3|58|Delta Air Lines: Most People Jet Delta to Florida|1964"]},
+{"i":"Deta063064Track1SayWhereSayWhenSayDelta","k":"ad","e":[
+"Deta 063064 track1 Say Where Say When Say Delta.mp3|58|Delta Air Lines: The Family Fare|1964"]},
+{"i":"PSA-catch-our-smile","k":"ad","e":[
+"Catch Our Smile - Full.mp3|66|Pacific Southwest Airlines: Catch Our Smile|1981"]},
+{"i":"totally-hot-radio-spot-olivia-newton-john","k":"ad","e":[
+"Totally Hot radio spot - Olivia Newton-John.mp3|64|Olivia Newton-John: Totally Hot|1978"]},
+{"i":"dawn-of-the-dead-2","k":"ad","e":[
+"Dawn of the Dead 1.mp3|55|Dawn of the Dead|1978",
+"Dawn of the Dead 7.mp3|27|Dawn of the Dead: The Master of Horror|1978"]},
+{"i":"rocky-horror-picture-show-radiospots","k":"ad","e":[
+"Rocky Horror Picture Show (Get Your Mother).mp3|27|The Rocky Horror Picture Show: Get Your Mother|1975",
+"Rocky Horror Picture Show Riff-Raff Trailer #1.mp3|55|The Rocky Horror Picture Show: The Time Warp|1975",
+"Rocky Horror Picture Show(Riff-Raff).mp3|30|The Rocky Horror Picture Show: Riff Raff|1975"]},
+{"i":"halloween-radiospots","k":"ad","e":[
+"Halloween 01.mp3|29|Halloween|1978"]},
+{"i":"phantasm-radiospots","k":"ad","e":[
+"Phantasm01.mp3|28|Phantasm|1979"]},
+{"i":"suspiria-radiospots","k":"ad","e":[
+"Suspiria-1.mp3|30|Suspiria: You Can Run|1977",
+"Suspiria-3.mp3|28|Suspiria: Roses Are Red|1977"]},
+{"i":"basket-case-02","k":"ad","e":[
+"Basket Case01.mp3|48|Basket Case|1982"]},
+{"i":"ruby-don-dunn","k":"ad","e":[
+"03 Ruby - 30 Second Radio Spot.mp3|28|Ruby|1977"]},
+{"i":"TheHauntedMansion-1969RadioSpots_201208","k":"ad","e":[
+"A Human Story - 1969 Radio Spot.mp3|28|Disneyland’s Haunted Mansion: A Human Story|1969",
+"Ghost Host - 1969 Radio Spot.mp3|31|Disneyland’s Haunted Mansion: The Ghost Host|1969",
+"Granny Ghoul - 1969 Radio Spot.mp3|64|Disneyland’s Haunted Mansion: Granny Ghoul|1969",
+"Phineas Pock - 1969 Radio Spot.mp3|28|Disneyland’s Haunted Mansion: Phineas Pock|1969",
+"Willie-The-Wisp - 1969 Radio Spot.mp3|29|Disneyland’s Haunted Mansion: Willie the Wisp|1969"]},
+{"i":"AuntJanesPickles","k":"ad","e":[
+"02 Tongue Twister.mp3|30|Aunt Jane’s Pickles: Tongue Twister|"]},
+{"i":"FranklinSugar","k":"ad","e":[
+"Be Sweet to Cereals.mp3|63|Franklin Sugar: Be Sweet to Cereals Week|",
+"Be Sweet to Tea.mp3|65|Franklin Sugar: Be Sweet to Tea Week|"]},
+{"i":"1960-dodge-dart-radio-advertisement","k":"ad","e":[
+"1960 dodge dart radio advertisement.mp3|58|Dodge: The 1960 Dart|1960"]},
+{"i":"AlMichaelsRadioCommercialForLangendorfBread1975","k":"ad","e":[
+"AlMichaels-AdForLangendorfBread1975.mp3|58|Langendorf Bread: Al Michaels|1975"]},
+{"i":"PsychedelicPromosRadioSpotsVol.1","k":"ad","e":[
+"04. The Litter - 7-Up Spot.mp3|63|7-Up: The Litter|1960s",
+"07. Electric Prunes - Vox Wah Wah Spot.mp3|64|Vox Wah-Wah Pedal: The Electric Prunes|1960s",
+"09. Sopwith Camel - Levis Spot # 1 (Funny Fabric).mp3|65|Levi’s: Sopwith Camel, Funny Fabric|1960s",
+"13. 1966 Plymouth Baracuda Spot.mp3|62|Plymouth: The 1966 Barracuda|1966",
+"14. Jefferson Airplane - Levis Spot # 1 (Grace - White Levis).mp3|71|Levi’s: Jefferson Airplane, White Levi’s|1960s",
+"21. Quicksilver - Chevy Camaro Spot.mp3|70|Chevrolet Camaro: Quicksilver Messenger Service|1960s",
+"33. The Who - Great Shakes Spot.mp3|66|Great Shakes: The Who|1960s",
+"37. Charlatans - Groom & Clean Spot.mp3|44|Groom & Clean: The Charlatans|1960s",
+"46. Sopwith Camel - Levis Spot # 3 (Levis Strauss Waltz).mp3|64|Levi’s: Sopwith Camel, the Levi Strauss Waltz|1960s",
+"51. The Zombies - 'Time Of The Season' Promo Spot.mp3|57|The Zombies: Time of the Season|1969",
+"61. The First Edition - Alcoa Aluminum Pull-Top Spot.mp3|66|Alcoa: The First Edition|1960s",
+"64. The Troggs - H.I.S. Spot.mp3|42|H.I.S. Slacks: The Troggs|1960s"]},
+{"i":"PsychedelicPromosRadioSpotsVol.1","k":"psa","e":[
+"67. Ravi Shankar - Anti Drug Spot.mp3|35|Drug Abuse Prevention: Ravi Shankar|1960s",
+"68. The McCoy's - Heart Association Spot.mp3|37|The Heart Fund: The McCoys|1960s"]},
+{"i":"PsychedelicPromosRadioSpotsVol.2","k":"ad","e":[
+"06. 'Green Slime' MGM Movie Promo.mp3|61|The Green Slime|1969",
+"07. Chad & Jeremy 'Of Cabbages & Kings' LP Promo.mp3|63|Chad & Jeremy: Of Cabbages and Kings|1967",
+"09. Lee Jeans, Jeans by Lee Radio Spot.mp3|65|Lee Jeans|1960s",
+"12. The Zombies 'Bunny Lake Is Missing' Movie Promo.mp3|58|Bunny Lake Is Missing: The Zombies|1965",
+"29. Left Banke Hertz Rent-A-Car Spot.mp3|64|Hertz: The Left Banke|1960s",
+"40. Lefte Banke Toni Hair Spray Radio Spot.mp3|63|Toni Hair Spray: The Left Banke|1960s",
+"47. Booker T. & The MGs McLemore Avenue LP Promo.mp3|60|Booker T. & the MG’s: McLemore Avenue|1970"]},
+{"i":"PsychedelicPromosRadioSpotsVol.3","k":"ad","e":[
+"03. 'Wild In The Streets' - Movie Promo.mp3|61|Wild in the Streets|1968",
+"05. Frank Zappa - Remington Electric Razor.mp3|56|Remington Razors: Frank Zappa|1960s",
+"06. The Cowsills - Milk Spot.mp3|105|Milk: The Cowsills|1960s",
+"08. Beatles - 'Help' Promo 1.mp3|55|Help!: The Beatles|1965",
+"13. Love Generation - Hormel Hot Dogs.mp3|53|Hormel Hot Dogs: The Love Generation|1960s",
+"17. Neil Young - 1st LP Promo.mp3|53|Neil Young: His First Album|1960s",
+"18. American Breed - Alone Phone 1 (NY Telephone).mp3|40|New York Telephone: The American Breed|1960s",
+"22. 'Thunderball' - Movie Promo.mp3|54|Thunderball|1965",
+"24. Byrds - 'Ballad Of Easy Rider' 1.mp3|58|The Byrds: Ballad of Easy Rider|1969",
+"27. Stone Ponies - Pepsi Spot.mp3|64|Pepsi-Cola: The Stone Poneys|1960s",
+"28. Spencer Davis Group - Great Shakes.mp3|62|Great Shakes: The Spencer Davis Group|1960s",
+"32. Jay & The Americans - HIS Slacks.mp3|48|H.I.S. Slacks: Jay & the Americans|1960s",
+"36. Canned Heat - Levis Spot.mp3|51|Levi’s: Canned Heat|1960s",
+"43. Harry Nillson - Ban Roll On.mp3|61|Ban: Harry Nilsson|1960s",
+"45. Tokens - Great Shakes.mp3|62|Great Shakes: The Tokens|1960s",
+"47. Janis Joplin - 'I Got Dem Ol' Cosmic Blues Again' LP Ad.mp3|54|Janis Joplin: I Got Dem Ol’ Kozmic Blues Again Mama!|1969",
+"48. Shindig Television Show Ad.mp3|31|Shindig!|1960s",
+"50. Diet Pepsi 'Girl Watchers' Ad.mp3|62|Diet Pepsi: Music to Watch Girls By|1960s",
+"51. He's Got The Knack - Unknown Gillette Commercial.mp3|62|Gillette: He’s Got the Knack|1960s",
+"52. Peter & Gordon - MaCleans Toothpaste.mp3|34|Macleans Toothpaste: Peter & Gordon|1960s"]},
+{"i":"PsychedelicPromosRadioSpotsVol.3","k":"psa","e":[
+"25. The Who - US Air Force Promo.mp3|29|US Air Force: Pete Townshend|1960s",
+"41. Mitch Ryder - Family Spot.mp3|33|Attitude at Home: Mitch Ryder|1960s"]},
+{"i":"PsychedelicPromosRadioSpotsVol.4","k":"ad","e":[
+"02. Monkees - 'Head' Spot # 2.mp3|63|Head: The Monkees|1968",
+"05. The Spats - Go Go Yamaha Spot.mp3|43|Yamaha: The Spats|1960s",
+"09. Monkees - Kelloggs Spot - Same as TV.mp3|19|Kellogg’s: The Monkees|1960s",
+"10. 1965 Rambler Unknown.mp3|52|Rambler: The 1965 Models|1965",
+"23. Hondells - Honda Holiday Spot # 1.mp3|45|Honda: The Hondells, On Our Holiday|1960s",
+"51. Hondells - Pepsi Generation Spot.mp3|69|Pepsi-Cola: The Hondells|1960s",
+"52. Four Seasons Brunswick Bowling Spot.mp3|69|Brunswick Bowling: The Four Seasons|1960s",
+"53. Tackle After Shave - Unknown.mp3|43|Tackle|1960s"]},
+{"i":"PsychedelicPromosRadioSpotsVol.4","k":"psa","e":[
+"22. The Cyrkle - United Way Spot.mp3|43|United Way: The Cyrkle|1960s",
+"67. Bob Seger System - Air Force Promo Spot.mp3|45|US Air Force: The Bob Seger System|1960s"]},
+{"i":"PsychedelicPromosRadioSpotsVol.5","k":"ad","e":[
+"05. Beatles - Yellow Submarine Promo.mp3|94|Yellow Submarine: The Beatles|1968",
+"07. Donovan - The Pied Piper Movie Promo.mp3|61|The Pied Piper: Donovan|1972",
+"13. Grass Roots - Alone Phone # 1.mp3|64|New York Telephone: The Grass Roots|1960s",
+"14. Hondells Honda Spot.mp3|64|Honda: The Hondells, the Nicest People|1960s",
+"27. Van Dyke Parks - Datsun Spot.mp3|64|Datsun: Van Dyke Parks|1960s",
+"43. Thom MaCann Shoes, The Dutchess.mp3|60|Thom McAn: The Duchess|1966",
+"64. Tommy Roe - McLeans Spot.mp3|38|Macleans Toothpaste: Tommy Roe|1960s",
+"72. Tokens - McLeans Spot.mp3|36|Macleans Toothpaste: The Tokens|1960s"]},
+{"i":"PsychedelicPromosRadioSpotsVol.5","k":"psa","e":[
+"09. Royal Guardsmen - Army Spot.mp3|33|US Army: The Royal Guardsmen|1960s",
+"50. Shangri-Las - Dating Courtesy PSA (Full Version).mp3|61|Dating Courtesy: The Shangri-Las|1960s"]},
+{"i":"PsychedelicPromosRadioSpotsVol.6","k":"ad","e":[
+"04. Tommy James & Shondells Real Girl Make-Up Spot 12767.mp3|70|Real Girl Make-Up: Tommy James & the Shondells|1967",
+"06. Tom McCans Shoes Wide Trackin Unknown Band 12567.mp3|69|Thom McAn: Wide Trackers|1967",
+"13. 7-Up Spot Unknown Band 61665.mp3|32|7-Up: Sizzling Steak or Slice of Pizza|1965",
+"36. Carnation Instant Breakfast Spot Turned On World- 5369.mp3|64|Carnation Instant Breakfast|1969",
+"42. Eager Beavers Hamms Beer Spot - 61667.mp3|64|Hamm’s Beer: The Eager Beavers|1967",
+"67. Windsong Perfume Unknown Band 12767.mp3|70|Wind Song Perfume|1967",
+"74. Easy Rider Movie Promo Spot.mp3|60|Easy Rider|1969",
+"77. Macys - Peter Max Place-Mats & Towels (Meet Peter Max) (1970s).mp3|40|Macy’s: Peter Max|",
+"79. Tom McCans  Monkee Boots  Spot # 2.mp3|53|Thom McAn: Monkee Boots|1967",
+"80. Ban Deodorant Spot The Repulsives.mp3|30|Ban: The Repulsives|1960s"]},
+{"i":"PsychedelicPromosRadioSpotsVol.7","k":"ad","e":[
+"10. Troggs  Miller Beer Spot # 1 (Special Place).mp3|68|Miller Beer: The Troggs, Special Place|1960s",
+"11. Flying Nun TV Show Promo Spot.mp3|52|The Flying Nun|1967",
+"14. Color Foam, By DuBerry Color Foam Party.mp3|60|DuBarry: Color Foam Party|1960s",
+"31. Lively Set Coffee Promo.mp3|91|Coffee: The Lively Set|1960s",
+"36. Mod Squad - TV Promo Spot # 1.mp3|16|The Mod Squad|1968",
+"39. Monkees  Kool-Aid Spot # 1.mp3|30|Kool-Aid: The Monkees|1960s",
+"50. Sunrays Kentucky Fried Chicken Spot.mp3|50|Kentucky Fried Chicken: The Sunrays|1960s",
+"55. Troggs Miller Beer Spot # 3 (Invitation).mp3|65|Miller Beer: The Troggs, Invitation|1960s",
+"64. Four Seasons Beachnut Gum Spot.mp3|32|Beech-Nut Gum: The Four Seasons|1960s",
+"69. William Penn & His Pals PSA Airlines Spot.mp3|64|Pacific Southwest Airlines: William Penn & His Pals|1960s",
+"81. Turtles Pepsi Spot.mp3|46|Pepsi-Cola: The Turtles|1960s"]},
+{"i":"PsychedelicPromosRadioSpotsVol.7","k":"psa","e":[
+"21. James Brown  Dept. Of Labor Spot.mp3|36|The Department of Labor: James Brown|1960s",
+"63. Aorta & Cryan Shames Ensemble Navy Promo Spot.mp3|64|US Navy: Aorta and the Cryan’ Shames|1960s"]},
+{"i":"PsychedelicPromosRadioSpotsVol.8","k":"ad","e":[
+"08 - Warner Bros. record ad - it's the plastic.mp3|62|Warner Bros. Records: It’s the Plastic|",
+"09 - Hohner harmonica ad.mp3|55|Hohner Harmonicas|1960s",
+"15 - Fresca ad.mp3|62|Fresca|1960s",
+"19 - Panasonic car and home stereo ad.mp3|64|Panasonic: Car and Home Stereo|",
+"34 - Neil Diamond - Buick car ad.mp3|62|Buick: Neil Diamond|1960s",
+"40 - 7-Up Uncola 'uncommercial'(with sitar).mp3|31|7-Up: The Uncola’s Uncommercial|1960s",
+"48 - The Ventures - 'Hawaii 5-0' LP ad.mp3|56|The Ventures: Hawaii Five-O|1969"]},
+{"i":"PsychedelicPromosRadioSpotsVol.8","k":"psa","e":[
+"05 - 4-H Club ad.mp3|64|4-H: What It’s All About|1960s",
+"12 - National Institute of Mental Health Anti-drug PSA.mp3|63|National Institute of Mental Health: When the Music Stops|1960s"]}],
 "weeks":{
+
 }}

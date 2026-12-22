@@ -19,7 +19,7 @@ const breaks = (api2, P2, label) => {
     for (const g of segs) {
       if (g.k === 'interval') iv.push(g.d);
       const filler = g.k !== 'prog' && g.k !== 'id' || (g.k === 'prog' && false);
-      if (g.k === 'ad') ads++;
+      if (g.k === 'ad' || g.k === 'psa') ads++;
       if (g.k === 'id' && inBreak) { nBreaks++; maxAds = Math.max(maxAds, ads); if (ads >= 3) ge3++; ads = 0; inBreak = false; }
       if (filler) inBreak = true;
     }
