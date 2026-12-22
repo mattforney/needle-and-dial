@@ -5,7 +5,9 @@ Many of the small stations' shows are known only by a host's name or by letters 
 show plays records, runs commercials or says whose town it's in decides if it suits KOTW. Matt can't hear them all (his
 word of 18 Dec 2026), so this reads the last round in research/kotw/listen.json, a list of [what it is, the Archive's
 item] (the rounds before it have been heard), takes the opening and two later stretches of each item's longest MP3, and
-writes down what is said there, with how much of each stretch is speech: a stretch of music mostly isn't.
+writes down what is said there, with how much of each stretch is speech: a stretch of music mostly isn't. A round may ask
+more of an item in a third place: {"file": "..."}, one recording of a set, by its name, and {"every": 360}, a closer
+listen: a minute every so many seconds, and the last minute, which says whether a recording is whole.
 
 The words go to the run's log and nowhere else. They are the broadcasters', their callers' and now and then a song's, and
 nothing here needs them once a show is known, so none of them is committed. Telephone numbers are blotted even there: a
@@ -32,6 +34,7 @@ UA = 'radio-program-survey/1.0'
 MODEL, REVISION = 'Systran/faster-distil-whisper-small.en', 'ef77d90526ccd62cde3808ee70626a01e5cf83e4'
 SR = 16000
 OPENING, STRETCH, LATER = 150, 75, (0.35, 0.7)  # seconds of the opening, seconds of each later stretch, and how far in those start
+MINUTE = 60  # seconds of each stretch of a closer listen
 DIGIT = r'(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)'
 PHONE = re.compile(r'(?<!\d)(?:\+?1[-. ,]{1,2})?(?:\(?\d{3}\)?[-. ,]{0,2})?\d{3}[-. ,]{1,2}\d{4}(?!\d)|(?<!\d)\d{7,11}(?!\d)|\b' + DIGIT + r'(?:[-, ]+' + DIGIT + r'){6,}\b', re.I)
 
@@ -40,9 +43,12 @@ def blot(text):
     return PHONE.sub('[number]', text)
 
 
-def stretches(secs):
+def stretches(secs, every=0):
     """Where to listen: (start, seconds) of the opening and, in a recording long enough, of the later stretches."""
     out = [(0, min(OPENING, secs))]
+    if every:
+        end = int(secs) - MINUTE
+        return out + [(t, MINUTE) for t in range(every, end - MINUTE, every)] + ([(end, MINUTE)] if end > OPENING else [])
     return out + [(round(secs * at), STRETCH) for at in LATER if secs * at > OPENING and secs * at + STRETCH < secs]
 
 
@@ -68,9 +74,9 @@ class Listener:
         return ' '.join(s.text.strip() for s in said), speech
 
 
-def longest(md):
-    """An item's longest recording that anyone may play."""
-    can = [f for f in library.once(library.files(md)) if not f['private']]
+def longest(md, named=''):
+    """An item's longest recording that anyone may play, or the longest of those with this in their names."""
+    can = [f for f in library.once(library.files(md)) if not f['private'] and named in f['name']]
     return max(can, key=lambda f: f['secs']) if can else None
 
 
@@ -78,15 +84,16 @@ def main(k, of):
     with open(os.path.join(HERE, 'listen.json'), encoding='utf-8') as f:
         todo = json.load(f)[-1][k - 1::of]
     listener, t0 = Listener(), time.time()
-    for what, ident in todo:
+    for what, ident, *more in todo:
+        ask = more[0] if more else {}
         try:
             md = archive.metadata(ident, UA, post=library.scrub)
-            f = longest(md)
+            f = longest(md, ask.get('file', ''))
             if not f:
                 print(f'\n## {what} | {ident} | nothing in it plays', flush=True)
                 continue
             print(f'\n## {what} | {ident} | {library.item(md)["title"][:90]} | {f["name"][:90]} | {int(f["secs"] // 60)}:{int(f["secs"] % 60):02d}', flush=True)
-            for start, secs in stretches(f['secs']):
+            for start, secs in stretches(f['secs'], ask.get('every', 0)):
                 said, speech = listener.hear(audio(ident, f['name'], start, secs))
                 print(f'[{int(start // 60)}:{int(start % 60):02d}, {speech:.0%} speech] {blot(said)}', flush=True)
         except Exception as e:  # noqa: BLE001  (an item gone, or a file that won't decode: say so and go on)
