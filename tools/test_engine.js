@@ -789,7 +789,7 @@ for (const S of STATIONS) {
 // (on 3 Dec CI found WGPN playing 136 s of interval signal after a record that wouldn't load: before this, about one
 // short gap in seven on the Gramophone and one in four on the Jukebox got none).
 for (const S of STATIONS) {
-  const items = (S.type === 'music' ? [S.songs] : S.fill.map(([name]) => name)).flatMap((n) => P[n] || []);
+  const items = (S.type === 'music' ? [S.songs] : S.fill.map(([name]) => name)).flatMap((n) => P[n] || []).concat((P['talkfill_' + S.key] || []).filter((x) => !x.days)); // a talk station's own commercials too
   let none = 0, tries = 0;
   for (const secs of [60, 90, 120, 150, 240]) if (items.some((x) => x.d <= secs)) for (let seed = 1; seed <= 100; seed++) { tries++; if (!fillerFor(S, P, secs, seed).length) none++; }
   if (none) bad(`fillerFor ${S.key}: no filler in ${none} of ${tries} short gaps that something in the pool fits`);

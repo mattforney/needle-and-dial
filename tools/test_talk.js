@@ -18,11 +18,12 @@
 //     sound starts at its due where the show got there in time, else after the liner alone; nothing of a station's
 //     recording is lost between its cuts; a piece that would run into a top of the hour stops at its pause nearest
 //     before :00 and goes on after the legal ID and the liner; the slot's end stops the show at a pause before it;
-//   - the news, on the night station and in the daytimer's own order (below).
+//   - the news, on the night station and in the daytimer's own order (below);
+//   - a recording that won't play is stood in for by the station's own commercials and announcements.
 //   node tools/test_talk.js
 'use strict';
 const api = require('../src/engine.js');
-const { parseCatalog, applyLevels, applyGap, withBreak, buildStation, makeScheduler, weekStart, weekLen, weekOf, HOUR, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, talkClock, SKELETON } = api;
+const { parseCatalog, applyLevels, applyGap, withBreak, buildStation, fillerFor, makeScheduler, weekStart, weekLen, weekOf, HOUR, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, talkClock, SKELETON } = api;
 let fail = 0;
 const bad = (m) => { fail++; console.log('FAIL', m); };
 const DAY = 86400;
@@ -506,6 +507,15 @@ newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
   if (!e.length || e.some((g) => g.dy < '12-26') || e[0].dy !== '12-26') bad(`the New Year's Eve spot airs on ${e.map((g) => g.dy).join(', ') || 'no day'}, not from 26 December`);
   const shows = (list) => JSON.stringify(list.filter((g) => g.k === 'prog').map((g) => [g.s, g.f, g.skip, g.out]));
   if (shows(got) !== shows(buildStation(S, wkX, P))) bad('spots with days of their own move the shows');
+  // What stands in for a recording that won't play (fillerFor) is what the breaks draw on, close to the gap's length, a
+  // slate cut off as in a break; none of those with days of their own, as it isn't told the day.
+  const PX = applyLevels(parseCatalog(CX), LV), SA = Object.assign({}, S, { fill: [['ads', 2]] }), PA = Object.assign(Object.create(PX), { ads: [{ k: 'ad', id: 'old', f: 'old.mp3', d: 61, t: 'An old commercial' }] });
+  for (const secs of [90, 300, 900, 1700]) {
+    const a = fillerFor(S, PX, secs, 7), total = a.reduce((x, g) => x + g.d, 0);
+    if (total > secs || secs - total > 60) bad(`a stand-in for ${secs} s runs ${total} s`);
+    if (a.some((g) => !isSpot(g) || g.days || (g.id === 'slates' && g.skip < SLATE[0]))) bad(`a stand-in for ${secs} s: ${a.filter((g) => !isSpot(g) || g.days || g.id === 'slates').map((g) => g.f).join(', ')}`);
+  }
+  if (![...Array(400).keys()].some((i) => fillerFor(SA, PA, 1700, i).some((g) => g.id === 'old')) || !fillerFor(SA, PA, 1700, 7).some((g) => g.id !== 'old')) bad("a stand-in leaves out the station's own commercials, or the pools its line names");
 }
 const n = segs.filter((g) => g.k === 'prog').length;
 console.log(fail ? `${fail} failures` : `talk: ${P.talk_clear.length} nights on their clocks or own points, ${n} pieces, ${segs.filter((g) => g.k === 'id').length} legal IDs, ${newsSegs} newscasts: all held`);

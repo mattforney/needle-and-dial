@@ -212,10 +212,11 @@ function crateLeftOff(snaps, w) {
 }
 // Filler for the rest of a slot whose recording can't play (it won't load, or it ends early): the
 // station's own filler, packed like a scheduled gap, without the files in `skip` (URLs), and the same
-// choice for the same seed.
+// choice for the same seed. A talk station's is what its breaks draw on, but for what airs on days of its own (days: a
+// Christmas commercial).
 function fillerFor(S, P, secs, seed, skip) {
-  const names = S.type === 'music' ? [S.songs] : S.fill.map(([name]) => name);
-  const items = names.flatMap((n) => P[n] || []).filter((x) => !(skip && skip.has(ia(x.id, x.f))));
+  const pools = S.type === 'music' ? P[S.songs] || [] : S.type === 'talk' ? talkFill(S, P).filter((x) => !x.days) : S.fill.flatMap(([name]) => P[name] || []);
+  const items = pools.filter((x) => !(skip && skip.has(ia(x.id, x.f))));
   const pool = new Pool(items, rng(seed)), long = pool.a.reduce((m, x) => Math.max(m, x.d), 0), used = new Set(), out = [];
   const add = (it) => { out.push(...(it.set || [it])); used.add(it.t); left -= it.d; }; // a record in parts: its parts, in order
   let left = secs;
