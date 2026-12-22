@@ -11,9 +11,15 @@ group n in clocks_sample.json, one station's as far as they fit, each downloaded
     second (lv, lef), how much what's playing changes (chg), its silences (sil), and what in it recurs in the group's
     other recordings or later in itself (rec): a commercial that ran all week, a jingle, a show's theme. The seconds'
     figures are rounded (COARSE), which halves the file: a week is some 70 hours;
+  - for its songs, compared over a longer stretch: how unlike the 12 seconds before each second are to the 12 from it, in
+    their sound (mix, chg's measure) and in their notes (key), whole percent. A song's own verses and solos are in one
+    key, played by one band; the next song seldom is both;
   - heard by the speech recognizer (listen.py), of which only when each sentence was said is kept, never what: say has
-    [from, to, words, letters, clock] for each, the number of its words, a letter for each kind of thing it says (KINDS),
-    and the time it gives where it gives one, in minutes after twelve.
+    [from, to, words, letters, clock] for each: when its first word starts, the quietest moment between its last word and
+    the next sentence's first, where a show can stop after it; the number of its words; a letter for each kind of thing
+    it says (KINDS) and how it stands to its neighbours (ASKS, UNDONE, GOES_ON); and the time it gives where it gives
+    one, in minutes after twelve. how has [the pause after it in seconds, how sure the recognizer was of its words in
+    percent] for each: it's surer of talk than of singing.
 The words go to the run's log and nowhere else, as listen.py's do: each sentence with a letter, and the first of each
 minute, telephone numbers blotted. Times are seconds into the file. research/library/kotwclocks_<n>.json.gz has the rest.
 
@@ -43,7 +49,9 @@ import listen  # noqa: E402  (the recognizer)
 
 clocks.UA = listen.UA
 SHOWN = 16  # words of a sentence in the log
-COARSE = {'lv': 2, 'lef': 5, 'chg': 10}  # what each second's figures are rounded to: decibels, percent and percent
+COARSE = {'lv': 2, 'lef': 5, 'chg': 10, 'mix': 5, 'key': 5}  # what each second's figures are rounded to: decibels, and percent
+WIDE = 12  # seconds compared either side of each for mix and key
+NOTES = (200, 2000)  # the notes compared, in hertz
 
 NUM = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve'.split())}
 MINS = {**NUM, 'fifteen': 15, 'quarter': 15, 'a quarter': 15, 'twenty': 20, 'twenty-five': 25, 'twenty five': 25, 'half': 30}
@@ -90,6 +98,11 @@ KINDS = {
                     r"|\bthat'?s (?:our|the|it for|all for) (?:the )?(?:show|today|time)", re.I),
 }
 
+# How a sentence stands to its neighbours: a question, whose answer comes next; one that isn't over where the recognizer
+# broke it off, or that the next goes on from in the same breath; and one that goes on from the one before it.
+ASKS, UNDONE, GOES_ON = 'q', 'u', 'c'
+GOING_ON = re.compile(r"(?:and|but|or|so|because|'?cause|which|who|that'?s|then|yeah|yes|yep|no|right|well|exactly|uh|um|oh|okay|absolutely|sure)\b", re.I)
+
 
 def clock_of(text):
     """The time a sentence gives, in minutes after twelve (0 to 719); None if it gives none."""
@@ -111,20 +124,67 @@ def letters(text):
     return ''.join(k for k, rx in KINDS.items() if rx.search(text))
 
 
-def hear(listener, path, secs, start=0, stop=None):
-    """What's said in a file from start to stop: each sentence's [from, to, words, letters, clock], and its line for the log."""
+def quietest(lev, a, b):
+    """The quietest moment from a to b, seconds, by the level of each tenth of one (clocks.levels)."""
+    i, j = max(1, int(a * 10)), min(len(lev) - 1, int(b * 10) + 1)
+    if j <= i:
+        return a
+    near = [lev[k - 1] + 2 * lev[k] + lev[k + 1] for k in range(i, j)]
+    return (i + int(np.argmin(near))) / 10 + 0.05
+
+
+def unlike(x, w=WIDE):
+    """How unlike the w seconds before each second are to the w from it, whole percent: (in their sound, in their notes),
+    1 less the correlation of the two stretches' means. Their sound is clocks.change's, the shape of the spectrum; their
+    notes are how the energy of each quarter second falls on the scale's twelve, whatever the octave."""
+    n, per = len(x) // clocks.SR, 4
+    if n < 2 * w + 1:
+        return [0] * n, [0] * n
+    frame = clocks.SR // per
+    X, win = x[:n * clocks.SR].reshape(n * per, frame), np.hanning(frame).astype(np.float32)
+    hz = np.arange(clocks.CHG_NFFT // 2 + 1) * clocks.SR / clocks.CHG_NFFT
+    bins = np.nonzero((hz >= NOTES[0]) & (hz <= NOTES[1]))[0]
+    note = np.round(12 * np.log2(hz[bins] / 440)).astype(int) % 12
+    onto = np.zeros((len(bins), 12), np.float32)
+    onto[np.arange(len(bins)), note] = 1
+    sound, notes = np.empty((len(X), len(clocks.CHG_EDGES) - 1)), np.empty((len(X), 12))
+    for a in range(0, len(X), 4096):
+        P = np.abs(np.fft.rfft(X[a:a + 4096] * win, clocks.CHG_NFFT)) ** 2
+        c = np.cumsum(P, axis=1)
+        sound[a:a + 4096] = np.log10(c[:, clocks.CHG_EDGES[1:] - 1] - c[:, clocks.CHG_EDGES[:-1] - 1] + 1e-9)
+        q = P[:, bins] @ onto
+        notes[a:a + 4096] = q / (q.sum(1, keepdims=True) + 1e-9)
+    out, t = [], np.arange(w, n - w + 1)
+    for F in (sound - sound.mean(1, keepdims=True), notes):
+        C = np.vstack([np.zeros(F.shape[1]), np.cumsum(F.reshape(n, per, -1).mean(1), axis=0)])
+        A, B = C[t] - C[t - w], C[t + w] - C[t]
+        A, B = A - A.mean(1, keepdims=True), B - B.mean(1, keepdims=True)
+        v = np.zeros(n + 1)
+        v[t] = 100 * (1 - (A * B).sum(1) / (np.sqrt((A * A).sum(1) * (B * B).sum(1)) + 1e-12))
+        out.append(np.round(v[:n]).astype(int).tolist())
+    return tuple(out)
+
+
+def hear(listener, path, secs, lev, start=0, stop=None):
+    """What's said in a file from start to stop: each sentence's [from, to, words, letters, clock], how it was said, and its
+    line for the log."""
     stamp = lambda t: f'{int(t // 60)}:{int(t % 60):02d}'  # noqa: E731
     end, minute = min(secs, stop or secs), -1
     for at in range(int(start), int(end), listen.CHUNK):
-        said, _ = listener.model.transcribe(listen.audio('', path, at, min(listen.CHUNK, end - at)), language='en', beam_size=1, condition_on_previous_text=False, vad_filter=True)
-        for s in said:
-            a, b, text = at + s.start, at + s.end, listen.blot(s.text.strip())
+        said, _ = listener.model.transcribe(listen.audio('', path, at, min(listen.CHUNK, end - at)), language='en', beam_size=1, condition_on_previous_text=False, vad_filter=True, word_timestamps=True)
+        said = listen.sentences(said)
+        for k, (a, b, text, sure, over) in enumerate(said):
+            text, then = listen.blot(text), said[k + 1] if k + 1 < len(said) else None
+            pause = min(9.9, max(0.0, then[0] - b if then else min(listen.CHUNK, end - at) - b))
+            a, b = at + a, at + b
             kinds, clock = letters(text), clock_of(text)
             line = None
             if kinds or clock is not None or int(a // 60) > minute:
                 line = f"[{stamp(a)} {kinds or '-'}{'' if clock is None else f' {clock // 60 or 12}:{clock % 60:02d}'}] {' '.join(text.split()[:SHOWN])}"
             minute = max(minute, int(a // 60))
-            yield [round(a, 1), round(b, 1), len(text.split()), kinds] + ([] if clock is None else [clock]), line
+            kinds += (ASKS if text.endswith('?') else '') + ('' if over else UNDONE) + (GOES_ON if GOING_ON.match(text) or not text[:1].isupper() else '')
+            yield ([round(a, 1), round(quietest(lev, b - 0.1, b + min(pause, 1.5) + 0.1), 1), len(text.split()), kinds] + ([] if clock is None else [clock]),
+                   [round(pause, 1), round(100 * sure)], line)
 
 
 def measure(files, listener=None, local=None):
@@ -141,15 +201,18 @@ def measure(files, listener=None, local=None):
                 x = clocks.decode(path)
                 rec['secs'] = round(len(x) / clocks.SR, 1)
                 rec['lv'], rec['lef'] = clocks.per_second(x)
-                rec['chg'], rec['sil'] = clocks.change(x), clocks.silences(clocks.levels(x))
+                lev = clocks.levels(x)
+                rec['chg'], rec['sil'] = clocks.change(x), clocks.silences(lev)
+                rec['mix'], rec['key'] = unlike(x)
                 for k, n in COARSE.items():
                     rec[k] = [round(v / n) * n for v in rec[k]]
                 fp, q = clocks.fingerprint(x)
                 del x
-                t1, rec['say'] = time.time(), []
+                t1, rec['say'], rec['how'] = time.time(), [], []
                 if listener:
-                    for said, line in hear(listener, path, rec['secs'], s.get('from', 0), s.get('to')):
+                    for said, how, line in hear(listener, path, rec['secs'], lev, s.get('from', 0), s.get('to')):
                         rec['say'].append(said)
+                        rec['how'].append(how)
                         if line:
                             print(line, flush=True)
                 print(f"-- {rec['secs']:.0f} s: measured in {t1 - t0:.0f} s, heard in {time.time() - t1:.0f} s", flush=True)

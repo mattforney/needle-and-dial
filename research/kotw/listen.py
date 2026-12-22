@@ -45,12 +45,33 @@ MINUTE = 60  # seconds of each stretch of a closer listen
 EDGE = 10  # seconds heard on either side of a stop
 CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
 CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
+FULLSTOP = re.compile(r"[.?!][\"')\]\u2019\u201d]*$")
+SHORTENED = re.compile(r"[A-Z]\.|(?:[ap]\.m|[A-Z]\.[A-Z]|mr|mrs|ms|dr|st|jr|sr|vs|rev|sgt|capt|col|gen|lt|prof|sen|gov|rep|ft|mt|etc)\.|.*\.\.\.", re.I)  # a full stop that needn't end a sentence
+BREATH, RUNS_ON = 0.5, 15  # seconds between two words that are a pause; and how long a sentence goes on without a full stop
 DIGIT = r'(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)'
 PHONE = re.compile(r'(?<!\d)(?:\+?1[-. ,]{1,2})?(?:\(?\d{3}\)?[-. ,]{0,2})?\d{3}[-. ,]{1,2}\d{4}(?!\d)|(?<!\d)\d{7,11}(?!\d)|\b' + DIGIT + r'(?:[-, ]+' + DIGIT + r'){6,}\b', re.I)
 
 
 def blot(text):
     return PHONE.sub('[number]', text)
+
+
+def sentences(segments):
+    """What the recognizer heard, its segments with each word's time, as sentences: [when the first word starts, when the
+    last ends, the text, how sure it was of the words (0 to 1), whether the sentence is over there]. Its segments stop
+    where it lost count as often as where the speaker stopped, so a sentence runs on through them to a full stop with a
+    new one after it; one without is broken off at a pause between two of them, or once it has gone on a while."""
+    words = [(w, k == len(s.words) - 1) for s in segments for k, w in enumerate(s.words or ())]
+    out, run = [], []
+    for k, (w, last) in enumerate(words):
+        run.append(w)
+        text, then = w.word.strip(), words[k + 1][0] if k + 1 < len(words) else None
+        pause = then.start - w.end if then else HUSH
+        over = bool(FULLSTOP.search(text)) and (then is None or not then.word.strip()[:1].islower()) and (pause >= BREATH or not SHORTENED.fullmatch(text))
+        if over or then is None or (last and (pause >= BREATH or w.end - run[0].start >= RUNS_ON)):
+            out.append([run[0].start, w.end, ''.join(x.word for x in run).strip(), sum(x.probability for x in run) / len(run), over])
+            run = []
+    return out
 
 
 def stretches(secs, every=0):
