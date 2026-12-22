@@ -602,12 +602,12 @@ def midnight(day, monday):
 
 
 def shows(slots, old=None):
-    """The catalog's shows (sh): each one's name, nn for a ball game, and the lines that introduce one from another town
-    (fr, its town's; af, what's said after its year)."""
+    """The catalog's shows (sh): each one's name and where it's from (of, for the Credits page), nn for a ball game, and
+    the lines that introduce one from another town (fr, its town's; af, what's said after its year)."""
     out = dict(old or {})
     for key in {s['sh'] for s in slots}:
         fr, af = KS.town(key) or (None, None)
-        out[key] = {'n': KS.SHOWS[key]['n'], **({'nn': 1} if KS.SHOWS[key].get('nn') else {}), **({'fr': fr} if fr else {}), **({'af': af} if af else {})}
+        out[key] = {'n': KS.SHOWS[key]['n'], 'of': KS.SHOWS[key]['of'], **({'nn': 1} if KS.SHOWS[key].get('nn') else {}), **({'fr': fr} if fr else {}), **({'af': af} if af else {})}
     return dict(sorted(out.items()))
 
 

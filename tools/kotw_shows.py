@@ -271,6 +271,18 @@ def in_order(recs, part=True):
     return sorted((r for r in out if of(r) == best[number(r)]), key=number)
 
 
+# A date in a title: "Mitchell vs Huron Volleyball: October 4, 2016", "volleyball 090513"
+DATE = rf'(?i)[\s,:-]*\b(?:{"|".join(MONTHS)})[a-z]*\.?,? \d{{1,2}}\b(?:,? (?:19|20)\d{{0,2}}\b)?[\s,:-]*|[\s,:-]+(?:\d{{6}}|20\d\d)$|\s*\((?:-\d+)+\)'
+
+
+def teams(own):
+    """A game's title without its station's letters for the sport ("BHSBB", "KDTH HS Football:") and its date, which the
+    card gives beside it; none where nothing else is left."""
+    own = re.sub(r'(?i)^[\W\d]*(?:KDTH\W+)?(?:[BG]?HS[BFGS]{1,2}B?(?![A-Z])|[BGS]B(?=\))|(?:Dubuque )?(?:HS|High School)(?: Boys| Girls)? (?:Basket|Foot|Base|Soft)ball)\W*', '', own)
+    own = re.sub(r':(?=\w)', ': ', re.sub(DATE, ', ', own).strip(' ,'))
+    return '' if re.fullmatch(r'(?i)[\W\d]*(?:game)?[\W\d]*', own) else re.sub(r'(?<=\w )At\b', 'at', own)
+
+
 def card(key, file, said=''):
     """What the card calls an episode: its own title, a play's, a talk's subject, a game's teams, from its item's title
     (said) or its file's name, without its date; else where the show is from."""
@@ -280,11 +292,15 @@ def card(key, file, said=''):
         own = m and re.sub(r'(?i)\(?\b\d{1,2}[-/. ]\d{1,2}[-/. ]\d{2,4}\b\)?|\(fixed\)|\.mp3$', '', m[1]).strip(' -.,:')
         if own and own.endswith('Goldscri'):  # its set's file names stop at 30 letters
             own += 'pt'
+        own = own and (teams(own) if s.get('nn') else re.sub(r'^\d (?=\d?[A-Z])|^\d\d - | for$', '', own))  # a tape's number, and "Edge of Americana for 7/21/2009"
+        if own and re.sub(DATE, '', own) in ('', s['n']):
+            continue
         if own and ' ' not in own:  # BillieHoliday-LesterYoung
-            own = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', own).replace('-', ' and ').replace('Lens Horne', 'Lena Horne')
+            own = re.sub(r'(?<=[a-z])-(?=[A-Z])', ' and ', re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', own)).replace('Lens Horne', 'Lena Horne')
         if own and own.isupper():  # HEMPSTEAD AT SENIOR
             own = ' '.join(w.lower() if w.lower() in small else w if len(w) < 3 or re.search(r'\d', w) else w.capitalize() for w in own.split())
-        if own and re.search(r'[A-Za-z][a-z]', own) and not re.fullmatch(r'(?i)[bg]?hs[bfgs]?b|\d+ unscoped', own):
+        if own and re.search(r'[A-Za-z][a-z]', own) and not re.fullmatch(r'(?i)[\d ]*unscoped', own):
+            own = re.sub(r'(?<=\w )Vs(?=\.? )', 'vs', re.sub(r' \((\d)\)$', r' (Game \1)', own))
             return re.sub(r' {2,}', ' ', own)
     return f"From {s['of']}" if ' in ' in s['of'] else s['of']
 
