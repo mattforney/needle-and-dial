@@ -80,7 +80,7 @@ CLEAR, MOSTLY = 3.7, 2.0  # what a run's words score as talk (spoken()) in a sho
 SPEAKS, OPENS = 3.5, 20  # and the first sentence of someone back after a song, within this many seconds of the run's first: a sung line can come before it
 OTHER, ANOTHER = 75, 110  # how unlike the sound either side is, and its notes, together, where a song gives way to talk; and where one gives way to another with no silence
 GUESTS = {'votts', 'yourtown', 'newsmakers', 'valley'}  # interviews: one with a politician stays out, as tools/kotw_shows.py's OFFICE has it by its title
-NAMED, OFTEN = 90, 8  # an office or an election spoken of in the first so many seconds, as the guest is introduced; or in so many of a hundred sentences
+NAMED, OFTEN, AWHILE = 90, 5, 300  # an office or an election spoken of in the first so many seconds, as the guest is introduced; or this often in so many
 REJOIN = 45  # seconds from "we'll be right back" to "welcome back" where the break between was cut out of the file
 
 
@@ -376,9 +376,9 @@ def own(x):
 
 def office(x):
     """Whether an interview is with someone who holds an office or is running for one, by what's said in it: an office or an
-    election spoken of as it opens, or all through it."""
-    says = [s for s in x.get('say', []) if 'o' in s[3]]
-    return x['sh'] in GUESTS and bool(says) and (says[0][0] <= NAMED or 100 * len(says) >= OFTEN * len(x['say']))
+    election spoken of as it opens, or again and again in a few minutes of it, as when a second guest is one."""
+    at = [s[0] for s in x.get('say', []) if 'o' in s[3]] if x['sh'] in GUESTS else []
+    return bool(at) and (at[0] <= NAMED or any(b - a <= AWHILE for a, b in zip(at, at[OFTEN - 1:], strict=False)))
 
 
 def measured(data=DATA):

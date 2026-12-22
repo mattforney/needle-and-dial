@@ -237,9 +237,9 @@ for x in days:
         h[2] = m
 check(KP.twins(days) == {'an-item/one.mp3': [[300.0, 316.0]], 'an-item/two.mp3': [[510.0, 526.0]]}, f'a commercial that ran on two days: {KP.twins(days)}')
 
-# An interview with a politician: an office named as the guest is introduced, or all through it; not one named in passing
+# An interview with a politician: an office named as the guest is introduced, or again and again in a few minutes; not one named in passing, or now and then
 talk = lambda *o: measured([[10.0 * k, 10.0 * k + 9, 20, 'o' if k in o else ''] for k in range(100)], 1000, 'votts')  # noqa: E731
-outs = [KP.points(talk(*o), {}, h).get('out', False) for o, h in (((1,), {}), (range(20, 30), {}), ((40, 70), {}), ((1,), {'out': False}), ((), {'out': True}))]
+outs = [KP.points(talk(*o), {}, h).get('out', False) for o, h in (((1,), {}), (range(50, 55), {}), (range(10, 100, 15), {}), ((1,), {'out': False}), ((), {'out': True}))]
 check(outs == [True, True, False, False, True] and 'out' not in KP.points(dict(talk(1), sh='mayor'), {}), f'interviews with politicians left out: {outs}')
 some = KS.episodes('votts', {})[0]['p'][0]
 check(all(some not in e['p'] for e in KW.Airing({}, {f'{some[0]}/{some[1]}': {'out': True}}).episodes('votts')), 'an interview marked out can air')
