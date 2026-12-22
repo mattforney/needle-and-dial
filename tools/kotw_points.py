@@ -384,11 +384,11 @@ def places(x, away, records=False):
             if k is not None:
                 change = unlike(x, say[k][0])
                 found.append((begins(x, k), 0.5 if change >= SURELY else 4.0 if change >= OTHER else 5.5))
-        if then - b >= SUNG:  # someone talking, and the song they brought on
-            found.append((b, 4.5))
+        if then - b >= SUNG:  # someone talking, and the song they brought on, which belongs with it, unless a break was to come first
+            found.append((b, 2.0 if 'b' in say[q][3] else 7.5))
     for a, b in quiet:  # between two songs, with nobody heard near: in a talk show, for the length of one, as a word can be missed
         before, after = max((s[1] for s in say if s[0] < a), default=0.0), min((s[0] for s in say if s[0] > a), default=x['secs'])
-        if before + 1 <= a and after - 1.5 >= b and (records or after - before >= SUNG):
+        if before + 1 <= a and after - 1.5 >= b and (records or (after - before >= SUNG and music(x, before, after))):
             other = unlike(x, (a + b) / 2)
             if other >= ANOTHER or (b - a >= 1 and other >= OTHER):
                 found.append(((a + b) / 2, 1.0))
