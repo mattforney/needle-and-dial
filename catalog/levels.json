@@ -1,4 +1,4 @@
-{"made":"2026-12-22","target":-20,"peak":-1,"limit":6,"pad":0.3,"files":52993,"items":{
+{"made":"2026-12-22","target":-20,"peak":-1,"limit":6,"pad":0.3,"files":52997,"items":{
 "001netlabel-jazz-01-recorcholis":{"01-recorcholis.mp3":[-4.7,0.2,434.5],"02-flujo.mp3":[-7.5,0,393],"03-linea.mp3":[-7.3,0.3,499],"04-telonio.mp3":[-5.9,3.1,552.9],"05-siametico.mp3":[-6.6,0.2,436],"06-adoradores-del-sol.mp3":[-4.7,0.8,587.9],"07-el-inutil.mp3":[-3.5,0.3,403.1]},
 "003-john-peel-perfumed-garden-radio-london-18.07.67-11.22.23":{"003 John Peel Perfumed Garden Radio London 18.07.67 11.22.23.mp3":[-5.7,0.1,5955.6]},
 "006-john-peel-show-radio-london-11-08-67":{"006 John Peel Show Radio London 11 08 67.mp3":[-7.3,0,2343.8]},
@@ -22,6 +22,10 @@
 "07ed03f7-8530-4500-95ae-0957e1449215":{"23d1ec4e7b672a6ec196b48b30844e33c0ae1e558102117e22b775242eae431f.mp3":[0.8,1.8,1349.9],"53063e5a10820055b3708bdf98add5e90e5e7c5b3b362d3353418070ca54cfa6.mp3":[-1.5,0.9,1416.7]},
 "08.1-vince-rusty-allen-radio-270-1967-part-1":{"#08.1 Vince 'Rusty' Allen Radio 270 1967 Part 1.mp3":[-8,0,5272]},
 "08.2-vince-rusty-allen-radio-270-1967-part-2":{"#08.2 Vince 'Rusty' Allen Radio 270 1967 part 2.mp3":[-7,0.1,5193.4]},
+"082112KgalRadioValleyTalkAbcHousePumpkinHalfMarathon_willametteValley":{"082112KgalValleyTalkAbcHousePumpkinHalfMarathon_willametteLivingMagazine.mp3":[-5.6,0,3243]},
+"082212KgalValleyTalkRhodesWardenInsurance_vetsHelpingVets":{"082212KgalValleyTalkRhodesWardenInsurance_vetsHelpingVetsPicnic_northwestArtAndAirFestival.mp3":[-6.1,0,3239.2]},
+"082312KgalValleyTalkVetsHelpingVetsPicnic_oregonStateFair":{"082312KgalValleyTalkVetsHelpingVetsHqPicnic_oregonStateFair.mp3":[-5.7,0,2870.8]},
+"082712KgalValleyTalkBootstrapEconomics_willametteValleySpeedway":{"082712BootstrapEconomics_willametteSpeedway.mp3":[-5.5,0,3241.2]},
 "082912KgalValleyTalkOregonRevenueForecast_boysAndGirlsClub_friendsOf":{"082912KgalValleyTalkStateRevenueForecast_boysAndGirlsClub_friendsOfTheJeffersonLibrary.mp3":[-5.5,0,3241.9]},
 "083012KgalRadioValleyTalkForTheLoveOfService_albanyChamberBusiness":{"083012KgalValleyTalkForTheLoveOfService_albanyBusinessExtravaganza.mp3":[-5.1,0,3233.1]},
 "09-ron-o-quinn-johnnie-walker-britain-radio-06-11-66":{"#09 Ron O'Quinn, Johnnie Walker Britain Radio 06 11 66.mp3":[-7.3,0,2744.3]},
