@@ -3,7 +3,7 @@
 week build itself").
 
   python3 tools/wemp_week.py 2027-01-11 [--data research/library] [--catalog catalog/wemp.json] [--check] [--drafts DIR]
-  python3 tools/wemp_week.py --next [...]
+  python3 tools/wemp_week.py --next [--missing] [...]
 
 drafts the week of a Monday with tools/wemp_draft.py, tools/wemp_weekdays.py and tools/wemp_weekends.py, each from that
 Monday alone, the weeks the catalog already holds before it taken as aired (their --aired): no show's day that aired
@@ -13,11 +13,14 @@ weeks stay as they are. The shows' clocks (sh) are the catalog's with the draft'
 research/wemp/week.md is the week's three drafts, for reading.
 
 A week is drafted only from WEMP's first week on (src/stations.json, its "start"; --first stands in for it, for a preview
-or a test), and not once it has a snapshot (snapshots/<Monday>.json): from then the week is fixed, as the page has it.
+or a test), and not once it has a snapshot (snapshots/<Monday>.json) with a lineup of WEMP's: from then the week is fixed,
+as the page has it. A snapshot drafted without one leaves the week open (audit O15): draft it, then draft the snapshot again.
 Nor while the catalog holds a later week, drafted from this one as it was. --force drafts such a week all the same, for
 a preview, which adds WEMP to a week with a snapshot with tools/snapshot.py --add wemp. --next:
 next week, the Monday after this one (Eastern); a week it may not draft is said and left, with no error, so the weekly
-chain can always call it. --due says whether the week may be drafted now, and why not: exit 0 if it may, 1 if not.
+chain can always call it. --missing drafts the week only where the catalog hasn't it, and otherwise says so with no error:
+the Saturday chain's backstop for a Sunday run that never drafted it (.github/workflows/archive-check.yml; audit O15,
+21 Dec 2026). --due says whether the week may be drafted now, and why not: exit 0 if it may, 1 if not.
 --check drafts and checks without writing anything, any week: the measuring run's plan (research/wemp/week_plan.py
 reads the drafts it keeps with --drafts DIR).
 
@@ -42,6 +45,14 @@ GROUPS = {'c2c': 'bell', 'mitdbell': 'bell', 'mitd': 'wade', 'nye': 'wade'}  # s
 def first_week():
     """WEMP's first week, from the station table ("start"), or None."""
     return ndlib.STARTS.get('wemp')
+
+
+def has_lineup(path):
+    """Whether a week's snapshot is there and gives WEMP any slot."""
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding='utf-8') as f:
+        return bool((json.load(f).get('catalog', {}).get('wemp') or {}).get('sl'))
 
 
 def dumps(cat):
@@ -106,6 +117,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('monday', nargs='?', help='the week, its Monday: YYYY-MM-DD')
     ap.add_argument('--next', action='store_true', help='next week, the Monday after this one (Eastern)')
+    ap.add_argument('--missing', action='store_true', help="draft the week only where the catalog hasn't it")
     ap.add_argument('--data', default=os.path.join(ROOT, 'research', 'library'), help="the surveys' results (research/library)")
     ap.add_argument('--catalog', default=os.path.join(ROOT, 'catalog', 'wemp.json'))
     ap.add_argument('--snapshots', default=os.path.join(ROOT, 'snapshots'))
@@ -125,7 +137,7 @@ def main():
         ap.error(str(e))
 
     def leave(why):
-        if a.next:  # the weekly chain's call: said, and no error
+        if a.next or a.missing:  # the weekly chain's call: said, and no error
             print(f'WEMP, the week of {monday}: {why}; nothing drafted')
             sys.exit(0)
         sys.exit(f'the week of {monday}: {why}')
@@ -135,10 +147,12 @@ def main():
             leave("WEMP's first week isn't set (src/stations.json, its \"start\")")
         if monday < first:
             leave(f"before WEMP's first week, {first}")
-        if os.path.exists(os.path.join(a.snapshots, monday + '.json')) and not a.force:
+        if has_lineup(os.path.join(a.snapshots, monday + '.json')) and not a.force:
             leave('it has its snapshot, so it is fixed')
     with open(a.catalog, encoding='utf-8') as f:
         cat = json.load(f)
+    if a.missing and monday in cat['weeks']:
+        leave('the catalog has it')
     later = sorted(w for w in cat['weeks'] if w > monday)
     if later and not a.check and not a.force:
         leave(f"the catalog holds a later week, drafted from this one as it was ({', '.join(later)})")

@@ -733,9 +733,10 @@ async function weeksLoad(browser) {
 // morning too, and asks for it when the Radio Log shows a day of it; a page whose clock is under six hours from that Monday asks for
 // it as it starts, and one left open asks within 15 seconds of its clock passing that mark. The week here is a
 // stand-in two weeks after the page's last, its catalog unchanged, served from beside the page; the page's clock
-// moved to it (?debug=1&at=…).
+// moved to it (?debug=1&at=…). On the page left open it is one station's first week too (audit A17): the page's own
+// weeks are served without 6925, which is off the dial until the later week starts, and then on it.
 async function weeksLater(browser) {
-  const name = 'a later week: asked for when the Radio Log or the clock needs it, not as the page starts';
+  const name = 'a later week: asked for when the Radio Log or the clock needs it, not as the page starts, and a new station with it';
   if (!FILES.length || !api.weekOf) return { name: name + ' (this page has its weeks written in)', ok: true, problems: [], log: '' };
   const W1 = new Date(Date.parse(OWN[OWN.length - 1].from + 'T12:00:00Z') + 14 * 864e5).toISOString().slice(0, 10), src = 'weeks/later-week-stand-in.json';
   const last = OWN[OWN.length - 1], lastFile = JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), last.src), 'utf8'));
@@ -743,15 +744,18 @@ async function weeksLater(browser) {
   // does (each week's are its own): so they're still on their way when it comes in. Put together before they were in,
   // a station whose record a holiday program named had none to play, and its week didn't build (11 Dec 2026).
   const rename = (p) => p.replace(/^parts\//, 'parts/later-'), standIn = JSON.parse(JSON.stringify(Object.assign({}, lastFile, { from: W1 })));
+  const NEW = 'numbers', NEW_CALL = api.STATIONS.find((s) => s.key === NEW).call, ownFiles = OWN.map((w) => ({ src: w.src, body: JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), w.src), 'utf8')) }));
+  standIn.catalog[NEW] = JSON.parse(JSON.stringify(ownFiles.map((x) => x.body.catalog[NEW]).filter(Boolean).pop()));
   for (const v of Object.values(standIn.catalog || {})) if (v && typeof v.src === 'string') v.src = rename(v.src);
   const list = OWN.concat([Object.assign({ from: W1, src }, last.parts ? { parts: last.parts.map(rename) } : {})]), html = HTML.replace(/(<script id="catalog" type="application\/json">)[^<]*(<\/script>)/, (m, a, b) => a + JSON.stringify(list) + b);
   const start = weekStart(api.weekOf(W1)), problems = [], logs = [];
-  const open = async (at) => {
+  const open = async (at, without) => { // without: a station the page's own weeks leave out
     const ctx = await browser.newContext({ timezoneId: 'America/New_York' }), t = { ctx, errors: [], later: [] }; // the schedule's own time, whatever the machine's
     // (a page west of Eastern lists Sunday to past the turn of the week, so its Radio Log asks for the week on Sunday)
     await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
     await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
     await serveWeeks(ctx);
+    for (const x of without ? ownFiles : []) { const body = JSON.stringify(Object.assign({}, x.body, { catalog: Object.fromEntries(Object.entries(x.body.catalog).filter(([k]) => k !== without)) })); await ctx.route('http://nd.test/' + x.src, (r) => r.fulfill({ status: 200, contentType: 'application/json', body })); }
     await ctx.route('http://nd.test/' + src, (r) => { t.later.push(performance.now()); return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(standIn) }); });
     await ctx.route('http://nd.test/parts/later-*', (r) => { const f = path.join(path.dirname(htmlPath), 'parts', new URL(r.request().url()).pathname.replace('/parts/later-', '')); return r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }); });
     await ctx.route('http://nd.test/version.json*', (r) => r.fulfill({ status: 404, body: 'not found' }));
@@ -797,14 +801,22 @@ async function weeksLater(browser) {
   await close(t, 'two hours before');
   // Left open from Friday, its clock moved on to six hours before the week: asked for within 15 s or so, by the clock
   // (or sooner, by a station's next two programs reaching into the week, as Tapers' can 6.5 hours on).
-  t = await open(start - 3 * 86400 + 12 * 3600);
+  t = await open(start - 3 * 86400 + 12 * 3600, NEW);
+  const moveTo = (at) => t.page.evaluate((to) => { window.SKY.clock.shift += to * 1000 - Date.now() - window.SKY.clock.off - window.SKY.clock.shift; }, at);
   if (!t.ok) problems.push('left open: the radio never started');
   else {
     await sleep(1000);
+    if ((await dialCalls(t.page)).includes(NEW_CALL)) problems.push(`${NEW_CALL} is on the dial before the first week that has it`);
     if (t.later.length) problems.push('three days before the later week, left open, the page asked for it with nothing needing it');
-    await t.page.evaluate((to) => { window.SKY.clock.shift += to * 1000 - Date.now() - window.SKY.clock.off - window.SKY.clock.shift; }, start - 6 * 3600 + 2);
+    await moveTo(start - 6 * 3600 + 2);
     for (let i = 0; i < 220 && !(await has(t)); i++) await sleep(100);
     if (!(await has(t))) problems.push('its clock six hours before the later week, the page left open didn\'t ask for it within 22 s');
+    else {
+      if ((await dialCalls(t.page)).includes(NEW_CALL)) problems.push(`${NEW_CALL} came on the dial with its first week's file, not on its Monday`);
+      await moveTo(start + 30);
+      for (let i = 0; i < 180 && !(await dialCalls(t.page)).includes(NEW_CALL); i++) await sleep(100);
+      if (!(await dialCalls(t.page)).includes(NEW_CALL)) problems.push(`its first week begun, ${NEW_CALL} isn't on the dial of a page left open within 18 s`);
+    }
   }
   await close(t, 'left open, the clock moved on');
   return { name, ok: !problems.length, problems, log: logs.join('\n') };
@@ -2155,7 +2167,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ["the page's weeks: each file asked for once, by the head, and the radio starts from them", () => weeksLoad(browser)],
     ["the page's weeks fail twice: it says it's waiting, asks again 2 and 10 s on, then starts", () => weeksRetry(browser)],
     ['a page whose weeks are gone, with a newer build out: it loads that once, not over and over', () => weeksStale(browser)],
-    ['a later week: asked for when the Radio Log or the clock needs it, not as the page starts', () => weeksLater(browser)],
+    ['a later week: asked for when the Radio Log or the clock needs it, not as the page starts, and a new station with it', () => weeksLater(browser)],
     ["the Radio Log: a week not drafted yet isn't listed, and its days say when it will be", () => radioLogUndrafted(browser)],
     ["a station's file late: the radio starts with the others, and it comes on the dial when its file is in", () => partsLate(browser)],
     ['a story in parts: the dial and the Radio Log name the story, the card the story and its part', () => storyInParts(browser)],

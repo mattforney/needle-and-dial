@@ -10,8 +10,9 @@ of its own in a scratch folder:
     time order, none of a day an earlier week played, its Monday midnight hour the Sunday before's; the weeks before
     left as they were; drafting the last week again changes nothing;
   - what it won't draft: a week before WEMP's first, one with its snapshot (but with --force), one with a later week in
-    the catalog, any week with no first week set; --next says why and does nothing, with no error; --check writes
-    nothing and keeps the drafts where asked.
+    the catalog, any week with no first week set; --next says why and does nothing, with no error; --missing drafts a
+    week only where the catalog hasn't it, one whose snapshot went without it included; --check writes nothing and keeps
+    the drafts where asked.
   python3 tools/test_wemp_week.py
 """
 import json, os, shutil, subprocess, sys, tempfile, datetime as dt
@@ -126,13 +127,31 @@ try:
     code, out = run(weeks[1], '--first', weeks[0])
     check(code and 'a later week' in out and '2027-03-15' in out, f'a week with a later one in the catalog: {out[-200:]}')
     shutil.copyfile(catp, catp + '.0')
-    with open(os.path.join(snaps, '2027-03-22.json'), 'w', encoding='utf-8') as f:
-        f.write('{}')
+    snap = os.path.join(snaps, '2027-03-22.json')
+    with open(snap, 'w', encoding='utf-8') as f:
+        json.dump({'catalog': {'wemp': {'k': 'wemp', 'sl': [slot(0, 3600, 'mitdbell', '2016-03-20')]}}}, f)
     code, out = run('2027-03-22', '--first', weeks[0])
     check(code and 'its snapshot' in out, f'a week with its snapshot: {out[-200:]}')
+    code, out = run('2027-03-22', '--first', weeks[0], '--missing')
+    check(code == 0 and 'its snapshot' in out and 'nothing drafted' in out, f'--missing, a week with its snapshot: said, no error: {out[-200:]}')
     code, out = run('2027-03-22', '--first', weeks[0], '--force')
     with open(catp, encoding='utf-8') as f:
         check(code == 0 and '2027-03-22' in json.load(f)['weeks'], f'--force drafts it: {out[-200:]}')
+    # The Saturday chain's backstop (audit O15): a week the catalog has is left as it is, one it hasn't is drafted, and so
+    # is one whose snapshot was drafted without it; a week before the first is said and left
+    with open(catp, encoding='utf-8') as f:
+        before = f.read()
+    code, out = run('2027-03-22', '--first', weeks[0], '--missing')
+    with open(catp, encoding='utf-8') as f:
+        check(code == 0 and 'nothing drafted' in out and f.read() == before, f'--missing, a week the catalog has: {out[-200:]}')
+    shutil.copyfile(catp + '.0', catp)
+    with open(snap, 'w', encoding='utf-8') as f:
+        json.dump({'catalog': {'wemp': {'k': 'wemp', 'sl': []}}}, f)
+    code, out = run('--next', '--missing', '--first', weeks[0], env=dict(os.environ, ND_NOW='2027-03-20T12:43:00Z'))
+    with open(catp, encoding='utf-8') as f:
+        check(code == 0 and 'written' in out and len(json.load(f)['weeks'].get('2027-03-22', [])) >= 30, f'--next --missing on the Saturday, a snapshot without WEMP: {out[-300:]}')
+    code, out = run('--next', '--missing', '--first', '2027-04-05', env=dict(os.environ, ND_NOW='2027-03-20T12:43:00Z'))
+    check(code == 0 and "before WEMP's first week" in out, f"--next --missing before WEMP's first week: {out[-200:]}")
     shutil.copyfile(catp + '.0', catp)
     if not WW.first_week():
         code, out = run('2027-03-22')
