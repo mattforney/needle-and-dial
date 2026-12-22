@@ -186,7 +186,7 @@ for (const S of STATIONS) {
   for (const g of segs) { by[g.k] = (by[g.k] || 0) + g.d; if (g.k === 'interval') maxInt = Math.max(maxInt, g.d); if (g.k === 'prog' && !g.pi) { progs++; const k = g.f; titles.set(k, (titles.get(k) || 0) + 1); } if (g.cut) cuts++; }
   const pct = (k) => ((by[k] || 0) / lenOf(segs) * 100).toFixed(1) + '%';
   const reps = [...titles.values()]; const maxRep = reps.length ? Math.max(...reps) : 0;
-  console.log(`${S.call} ${S.key.padEnd(10)} segs=${String(segs.length).padStart(5)} prog=${pct('prog')} music=${pct('music')} ad=${pct('ad')} poem=${pct('poem')} id=${pct('id')} interval=${pct('interval')} maxInterval=${Math.round(maxInt)}s programs/wk=${progs} uniquePrograms=${titles.size} maxRepeats=${maxRep} cuts=${cuts}`);
+  console.log(`${S.call} ${S.key.padEnd(10)} segs=${String(segs.length).padStart(5)} prog=${pct('prog')} music=${pct('music')} ad=${pct('ad')} psa=${pct('psa')} poem=${pct('poem')} id=${pct('id')} interval=${pct('interval')} maxInterval=${Math.round(maxInt)}s programs/wk=${progs} uniquePrograms=${titles.size} maxRepeats=${maxRep} cuts=${cuts}`);
 }
 // Hour clocks, the schedule half of Gate B. Every top of the hour has the legal ID, at :00 exactly
 // or, inside a program longer than an hour, in the break between its items nearest the hour, or read
@@ -225,7 +225,7 @@ function talkAudit(label, S, segs, stats) {
   });
   if (stats) {
     let run = 0, longest = 0, filler = 0;
-    for (const g of segs) { if (g.k === 'ad' || g.k === 'interval') { run += g.d; filler += g.d; longest = Math.max(longest, run); } else if (g.k === 'prog') run = 0; }
+    for (const g of segs) { if (g.k === 'ad' || g.k === 'psa' || g.k === 'interval') { run += g.d; filler += g.d; longest = Math.max(longest, run); } else if (g.k === 'prog') run = 0; }
     const ints = segs.filter((g) => g.k === 'interval').map((g) => g.d);
     Object.assign(stats, { programs: segs.filter((g) => g.k === 'prog' && (!g.pi || g.joined)).length, long: 0, filler: filler / L, longest, worstID: { dev: 0, at: 0 }, intervals: ints.length, maxInterval: Math.max(0, ...ints), imaging: segs.filter((g) => g.k === 'imaging').length, soft: 0 });
   }
@@ -295,7 +295,7 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null, opt = {}) {
   if (stats) {
     // the longest run of filler between two programs, and how much of the week is filler
     let run = 0, longest = 0, filler = 0;
-    for (const g of segs) { const f = g.k === 'ad' || g.k === 'poem' || g.k === 'interval' || (g.k === 'music' && S.type !== 'music'); if (f) { run += g.d; filler += g.d; longest = Math.max(longest, run); } else if (g.k === 'prog' || g.k === 'music') run = 0; }
+    for (const g of segs) { const f = g.k === 'ad' || g.k === 'psa' || g.k === 'poem' || g.k === 'interval' || (g.k === 'music' && S.type !== 'music'); if (f) { run += g.d; filler += g.d; longest = Math.max(longest, run); } else if (g.k === 'prog' || g.k === 'music') run = 0; }
     const ints = segs.filter((g) => g.k === 'interval').map((g) => g.d);
     Object.assign(stats, { programs: progs.length, long: progs.filter((p) => p.through).length, filler: filler / lenOf(segs), longest, worstID: worst, intervals: ints.length, maxInterval: Math.max(0, ...ints), imaging: segs.filter((g) => g.k === 'imaging').length, soft: softs.length });
   }
