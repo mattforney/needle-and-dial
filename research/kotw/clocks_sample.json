@@ -248,4 +248,34 @@
 {"sh": "valley", "dt": "2012-09-05", "i": "090512KgalValleyTalkGasPrices_westernUniversity_kirksFerryTrading", "f": "090512KgalValleyTalkWesternUniversity_kirksFerryTradingPost_sublimityHarvestFestival.mp3", "d": 3240}]},
 {"name":"WRIR in Richmond, Virginia","hours":4.0,"files":[
 {"sh": "edge", "dt": "2011-01-04", "i": "radio4all-48412", "f": "4265-1-edge_of_am_-_january_4_2011.mp3", "d": 7141},
-{"sh": "edge", "dt": "2011-12-27", "i": "radio4all-56737", "f": "4420-1-edge_of_am_20111227.mp3", "d": 7409}]}]}
+{"sh": "edge", "dt": "2011-12-27", "i": "radio4all-56737", "f": "4420-1-edge_of_am_20111227.mp3", "d": 7409}]},
+{"name":"WJZM in Clarksville, Tennessee; WKAC in Athens, Alabama (more)","hours":4.4,"files":[
+{"sh": "gmc", "dt": "2014-12-24", "i": "wjzm122414gmc", "f": "wjzm122414gmc.mp3", "d": 10970, "from": 4380, "to": 10970},
+{"sh": "gmc", "dt": "2015-01-05", "i": "wjzm010515gmc", "f": "wjzm010515gmc.mp3", "d": 10258, "from": 4500, "to": 10258},
+{"sh": "horses", "dt": "2015-12-21", "i": "AllAboutHorses12-21-15", "f": "All About Horses.mp3", "d": 1822},
+{"sh": "horses", "dt": "2016-12-26", "i": "WKACMonday12-26-16", "f": "All About Horses.mp3", "d": 1840}]},
+{"name":"WLNG in Sag Harbor, New York; WJZM","hours":4.1,"files":[
+{"sh": "sportstalk", "dt": "2014-01-02", "i": "Wjzm010214st", "f": "wjzm010214st.mp3", "d": 7987, "to": 2760},
+{"sh": "wlng", "dt": "2015-01-17", "i": "scotty-hart-wlng-fm-sag-harbor-ny-january-17-2015-may-30-2015-unscoped", "f": "Scotty Hart, WLNG-FM Sag Harbor, NY January 17, 2015-May 30, 2015 (Unscoped).mp3", "d": 6142},
+{"sh": "wlng", "dt": "2015-02-06", "i": "chris-buckhout-brian-bannon-scotty-hart-wlng-fm-sag-harbor-ny-june-2-6-15-2015-unscoped", "f": "Chris Buckhout, Brian Bannon, Scotty Hart, WLNG-FM Sag Harbor, NY June 2-6-15, 2015 (Unscoped).mp3", "d": 5860}]},
+{"name":"shows posted whole (more)","hours":4.2,"files":[
+{"sh": "appalachian", "dt": "2020-01-05", "i": "radio4all-104672", "f": "5053-1-The_Appalachian_Sunday_Morning_1-5-2010.mp3", "d": 7146},
+{"sh": "chamber", "dt": "2020-11-24", "i": "chamber-matters-112420", "f": "ChamberMatters112420.mp3", "d": 289},
+{"sh": "father", "dt": "2021-12-23", "i": "father-time-december-23-2021", "f": "Father Time December 23, 2021.mp3", "d": 678},
+{"sh": "newsmakers", "dt": null, "i": "FredHarrisNewsmakers", "f": "Fred Harris Newsmakers.mp3", "d": 638},
+{"sh": "science", "dt": "2007-12-24", "i": "sciam60s", "f": "sciam_0330.mp3", "d": 74},
+{"sh": "science", "dt": "2008-12-24", "i": "sciam60s", "f": "sciam_0590.mp3", "d": 74},
+{"sh": "swing", "dt": "2012-12-22", "i": "TheSwingMuseumWithJanEberle", "f": "BobCrosby-122212.mp3", "d": 3478},
+{"sh": "votts", "dt": "2018-12-24", "i": "VOTTSDECEMBER242018", "f": "VOTTS-DECEMBER 24, 2018.mp3", "d": 1453},
+{"sh": "votts", "dt": "2018-12-31", "i": "VOTTSDECEMBER312018", "f": "VOTTS-DECEMBER 31, 2018.mp3", "d": 1329}]},
+{"name":"shows posted whole (more, 2)","hours":4.2,"files":[
+{"sh": "garden", "dt": "2013-12-21", "i": "GT122113Both", "f": "GT 122113  both.mp3", "d": 4627},
+{"sh": "history", "dt": "2020-12-30", "i": "tihpodcastWedDec302020", "f": "today-in-history-e2022-Wed-Dec-30-2020.mp3", "d": 121},
+{"sh": "julia", "dt": "2014-01-04", "i": "140104ME", "f": "140104 ME.mp3", "d": 2446},
+{"sh": "newsmakers", "dt": null, "i": "HinkleyHouse2", "f": "HinkleyHouse.mp3", "d": 657},
+{"sh": "science", "dt": "2007-12-31", "i": "sciam60s", "f": "sciam_0334.mp3", "d": 74},
+{"sh": "science", "dt": "2008-01-01", "i": "sciam60s", "f": "sciam_0335.mp3", "d": 77},
+{"sh": "swing", "dt": "2011-12-23", "i": "TheSwingMuseumWithJanEberle", "f": "ChristmasShowAiring122311.mp3", "d": 3528},
+{"sh": "unshackled", "dt": "1978-01-08", "i": "8849c8b4-e876-46f0-94ec-2432093487df", "f": "unshackled_1978-01-08_phil_thatcher - 1ac834a5b889c9e3.mp3", "d": 1770},
+{"sh": "votts", "dt": "2020-12-24", "i": "votts-december-24-2020", "f": "VOTTS-DECEMBER 24, 2020.mp3", "d": 1326},
+{"sh": "yourtown", "dt": "2013-02-18", "i": "1110KbndYourTown21813", "f": "Yt021813Cocc.mp3", "d": 491}]}]}

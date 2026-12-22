@@ -67,7 +67,9 @@ KINDS = {
     # It's back from one
     'r': re.compile(r"\bwelcome back|\b(?:we'?re|we are|i'?m|and|now) back\b(?! (?:and forth|then|home|when))"
                     r"|\bback (?:in )?(?:with (?:more|us|you|our)|to (?:more|our|the show|the program|good morning)|on (?:the|our)|here (?:on|at|with|in)|at (?:our|the)|in (?:our|the studio|we))\b"
-                    r"|\byou'?re (?:listening|tuned) (?:to|in)|\bthanks for (?:joining|listening|tuning)|\bgood (?:morning|afternoon|evening)\b", re.I),
+                    r"|\byou'?re (?:listening|tuned) (?:to|in)|\bthanks for (?:joining|listening|tuning)|\bgood morning,? clark", re.I),
+    # Hello, as a host coming back says, and to every caller
+    'h': re.compile(r"\bgood (?:morning|afternoon|evening)\b(?!,? clark)|\bhello\b|\byou'?re on (?:the|with)\b", re.I),
     # A commercial's words
     'a': re.compile(r"\[number\]|\bdot ?com\b|\w\.(?:com|org|net)\b|\bwww\b|\blocated\b|\bopen (?:monday|daily|seven|tuesday|24|every)"
                     r"|\b(?:call|visit|stop by|stop in|come (?:see|by|in|on))\b[^.?!]{0,30}\b(?:today|us|our|at|now)\b"
