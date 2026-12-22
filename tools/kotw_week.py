@@ -48,6 +48,7 @@ FILL = {8: ('newsmakers', 'chamber'), 9: ('pets', 'chamber'), 10: ('yourtown', '
 HOUR = 49  # minutes of an hour's programs, between its news and its breaks
 REST = 120  # days before a show's episode may air again
 HOLIDAYS = {(12, 24), (12, 25), (12, 31), (1, 1), (7, 4)}  # days whose own shows talk of nothing else
+SEASON = 45  # days, at most, between a filler's own date and the day it airs: an interview is about what's coming up
 AGAIN = 21  # days' distance added to an episode as long, to the second, as one just aired: often the same show, posted again for a week off
 
 # The weekday's half hour at 10:30, its hour at 11 and its music, Monday to Friday.
@@ -173,6 +174,11 @@ def apart(day, was):
     return 0 if holiday and not n else n + (0 if day.weekday() == was.weekday() else 1.5) + (5 if holiday else 0)
 
 
+def in_season(day, ep):
+    """Whether an episode is near enough its own time of year to fill out an hour."""
+    return not ep['dt'] or apart(day, dt.date.fromisoformat(ep['dt'])) <= SEASON
+
+
 def day_of(monday):
     return [dt.date.fromisoformat(monday) + dt.timedelta(days=i) for i in range(7)]
 
@@ -266,7 +272,7 @@ def filling(day, a, e, got, air):
     for key in FILL.get(a // 60, ()):
         if any(key == k for k, _, _ in got):
             continue
-        found = air.pick(key, day, lambda x, most=60 * (room + 2): x['secs'] <= most, fill=True) if room > 3 else None
+        found = air.pick(key, day, lambda x, most=60 * (room + 2): x['secs'] <= most and in_season(day, x), fill=True) if room > 3 else None
         if found:
             out.append((*found, True))
             air.aired(key, found[1]['p'], day)
@@ -391,7 +397,7 @@ class Day:
             begins = max([over + 45, *(m.back(over) for m in news if m.t < over + LY.EARLY)])  # KOTW News, first in the break
             room = end - begins - 15
             for least in (0.6, 0.3, 0):  # most of it, or some
-                found = air.pick(FEATURES, self.day, lambda x, a=least * room, b=room: a <= x['secs'] <= b, fill=True)
+                found = air.pick(FEATURES, self.day, lambda x, a=least * room, b=room: a <= x['secs'] <= b and in_season(self.day, x), fill=True)
                 xs = atoms(*found, self.points) if found else []
                 got = xs and LY.lay(xs, begins, marks(self.day, begins, end), end, loose=True)
                 rows = [(t, t + math.ceil(xs[q - 1]['b'] - xs[i]['a']), xs[i:q]) for i, q, t in got[1]] if got else []

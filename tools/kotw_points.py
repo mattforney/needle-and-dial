@@ -12,7 +12,8 @@ the sentences on either side of it. The places to stop in what's left are a song
 research/kotw/points.json has what it finds, a recording a line: {"item/file": {"d": its seconds, "cut": [[from, to],
 ...], the stretches that aren't the show, "at": [[seconds, cost], ...], where it may stop, "own": for a tape that keeps its
 own clock, when it started, in seconds after midnight, by the times its hosts give (own())}}; tools/kotw_week.py lays the
-week out from it. heard.json beside it has the calls made by ear or from the transcripts, which stand over these.
+week out from it. heard.json beside it has the calls made by ear or from the transcripts, which stand over these: "cut"
+and "own" as here, and "end", where a tape's own show is over and it runs on into something else.
 
   python3 tools/kotw_points.py [--data DIR] [--show KEY] [--write]
 """
@@ -202,15 +203,14 @@ def places(key, x, away):
             found.append(((a + b) / 2, (0.5 if now < 20 else 1.5) if song else 6.0 if now < 20 else 4.0))
     for n, (p, q) in enumerate(zip(say, say[1:], strict=False)):  # a pause in the talk
         gap = q[0] - p[1]
-        if gap < 0.5:
-            continue
-        # where the show's own break was, cut out by whoever posted it: "we'll be right back", and soon "welcome back"
-        back = next((k for k in range(n + 1, min(n + 9, len(say))) if 'r' in say[k][3] and say[k][0] - p[1] < REJOIN), None)
-        if 'b' in p[3] and back is not None:
-            cost = 0.5
-        else:
-            cost = (3.0 if 'b' in p[3] else 7 - 3 * min(1, gap / 1.5)) + (2 if key in RECORDS else 0)
-        found.append((at_quiet(quiet, p[1], q[0]), cost))
+        # where the show's own break was, cut out by whoever posted it: "we'll be right back", and soon "welcome back" or
+        # a good morning, with or without a pause between. The last such words before it: "you're listening to" the show,
+        # "we'll be right back" once more, doesn't count
+        soon = [s for s in say[n + 1:n + 16] if s[0] - p[1] < REJOIN and set(s[3]) & set('brh')] if 'b' in p[3] else []
+        if soon and set(soon[0][3]) & set('rh') and not any('b' in s[3] and s[0] - soon[0][1] < 15 for s in soon[1:]):
+            found.append((at_return(x, quiet, p[1], soon[0][0]), 0.5))
+        elif gap >= 0.5:
+            found.append((at_quiet(quiet, p[1], q[0]), (3.0 if 'b' in p[3] else 7 - 3 * min(1, gap / 1.5)) + (2 if key in RECORDS else 0)))
     if key not in RECORDS:
         found += [((a + b) / 2, 5.0) for a, b in quiet if b - a >= 0.5]
     out = []
@@ -230,6 +230,16 @@ def at_quiet(quiet, a, b):
     recognizer's times are a few tenths out); without one, just after the first."""
     near = [(min(v, b + 0.4) - max(u, a - 0.4), max(u, a - 0.4), min(v, b + 0.4)) for u, v in quiet if v > a - 0.4 and u < b + 0.4]
     return (max(near)[1] + max(near)[2]) / 2 if near and max(near)[0] > 0.1 else a + min(0.4, (b - a) / 2)
+
+
+def at_return(x, quiet, a, b):
+    """Where a show whose break was cut out goes from its host's last words before it, over about a, to the first after it,
+    begun about b: at the jingle it comes back with, a run heard elsewhere too; at the longest silence; or as the host
+    comes back, where neither tells."""
+    jingle = min((u for u, *_ in x.get('rec', []) if a - 0.5 <= u <= b + 0.5), default=None)
+    if jingle is not None:
+        return max(a, jingle)
+    return at_quiet(quiet, a, b) if any(u < b + 0.4 and v > a - 0.4 and v - u >= 0.3 for u, v in quiet) else b
 
 
 def own(x):
@@ -261,6 +271,8 @@ def points(x, clusters, heard=None):
     """A recording's line: its seconds, its cuts and its places to stop."""
     heard = heard or {}
     away = heard['cut'] if 'cut' in heard else cuts(x['sh'], x, clusters)
+    if 'end' in heard:  # its tape runs on into something else
+        away = [[a, min(b, heard['end'])] for a, b in away if a < heard['end']] + [[heard['end'], round(x['secs'], 1)]]
     at = heard.get('own', own(x) if x['sh'] in OWN else None)
     return {'d': x['secs'], 'cut': away, 'at': places(x['sh'], x, away), **({'own': at} if at is not None else {})}
 
