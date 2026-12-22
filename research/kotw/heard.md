@@ -1,6 +1,6 @@
 # What KOTW's candidate shows are
 
-A few minutes from each of 158 recordings (`listen.json`) were turned into text on GitHub's servers (`listen.py`) and read on 21 December 2026, to learn what each show is and what its file names mean. Nobody has listened to a whole show yet. The words themselves aren't kept: callers give out their phone numbers, and a song's words aren't ours to print.
+A few minutes from each of 196 recordings (`listen.json`, in three rounds) were turned into text on GitHub's servers (`listen.py`) and read on 21 and 22 December 2026, to learn what each show is and what its file names mean. Nobody has listened to a whole show yet. The words themselves aren't kept: callers give out their phone numbers, and a song's words aren't ours to print.
 
 Lengths are the typical ones in `research/library/kotw_*.md`, where the counts are. "Its own time" is when the show's hosts say it aired, or its dates show; a show with time checks sounds right only at the same hour. The days and times KOTW would use, and Matt's calls on them, are in the lineup, not here.
 
@@ -101,6 +101,36 @@ Not for KOTW: The Sports Block and The Sports Lounge (a campus station's), Takin
 
 Not for KOTW: Farm Talk, KSKQ, Ashland, Oregon (its files run on into other shows).
 
+## Small towns' music hours
+
+Tapes of small stations with the records left in, most of them posted by collectors. The first seven are the nearest thing on the Archive to KOTW itself in the years it's meant to sound like: whole hours of a small town's station from 1990 to 2005.
+
+| Station and tape | What it is | Length | Its own time |
+| --- | --- | --- | --- |
+| WLBK 1360, DeKalb, Illinois, May 1995 (two tapes, one with its records cut short) | A full-service daytimer, posted by its own program director: hits with weather, birthdays, farm prices, a contest, word of a buy-and-sell show later on | 1:35 each | Weekdays, 11 AM to 2 PM |
+| WLBK, Partyline, 23 October 1991 | National news, the organizers of a town festival, then a realtors' half hour | 1:03 | Wednesday, 9 to 10 AM |
+| WLBK, Radio Auction, 28 April 1990 | Listeners bid by phone on local shops' goods, for the American Cancer Society | 0:57 | Saturday |
+| KRCS, Sturgis, South Dakota, 9 August 1991 | Country, a birthday club, local news at 8, the motorcycle rally and a stock show | 1:33 | A Friday morning |
+| WKAN 1320, Kankakee, Illinois, 1994 | Hits and a cash game with local callers | 1:02 | A weekday, about 9:30 AM |
+| WSBS 860, Great Barrington, Massachusetts, 14 October 2004 and 15 February 2005 | A two-man morning show: national and town news, weather, a history quiz, hits. A tape of 8 January 2004 is a late morning of hits | 0:50, 1:24 | Weekday mornings |
+| WNNJ 1360, Newton, New Jersey, 2005 | Max Kinkel's oldies mornings: the local paper, requests by phone | 4:24, and a shorter tape | Weekday mornings |
+| Rock and Roll Memory Time, WHAI, Greenfield, Massachusetts, 1991 to 1998 | Aaron Mintz's oldies: a theme a week, requests, and Greenfield's weather and scores at the start | about 3:45 a night, in 3 or 4 files | Sunday, 6:10 to about 10 PM |
+| KVIK 104.7, Decorah, Iowa, May 2007 | Oldies and soft hits with five local announcers and farm-store commercials | 8 files of about an hour | |
+| WLNG, Sag Harbor, New York, 1993 to 2018 | Oldies with jingles, local commercials, weather, CNN Radio news | 1:33 to 2:59 | Middays and evenings |
+| WKTX, Cortland, Ohio, 1999 | "Mad Daddy" Jack Corey, a rhyming rhythm-and-blues oldies host | 1:30 | |
+| WMWV, North Conway, New Hampshire, 21 January 1996 | Dennis Quinn: album rock | 0:47 a file | Sunday, 2:15 PM |
+| WGQR, Elizabethtown, North Carolina, 2 April 1999 | Beach music and oldies with local commercials | 1:01 to 1:20 a file | A Friday evening |
+| WVCO, Myrtle Beach, South Carolina, 2002 and 2003 | Beach music, hardly a word between records | 0:46 to 1:34 a file | |
+| WLUS 980, Gainesville, Florida, 1988 to 1991 | Music of Your Life: standards | 0:46 to 1:34 | |
+| WATD, Marshfield, Massachusetts, 30 September 2006 | Yesterday's Memories: an eight-hour oldies special with interviews | 4 files | A Saturday |
+| KTHO 590, South Lake Tahoe, California, June 1981 | Soft hits, golf scores, network features | 0:20 to 0:47 a file | Afternoons |
+| KCLN 1390, Clinton, Iowa, May 2024 | Oldies, local weather and commercials, farm news | 3:56 | |
+| KWPC 860, Muscatine, Iowa, March 2024 | Older country, local news, today's national commercials | 0:17 to 0:37 a file | |
+| KWMT, Fort Dodge, Iowa, 2023 and 2025 | Older country, few breaks | 1:03 | |
+| KKOW 860, Pittsburg, Kansas, 28 November 2012 | Older country by request, feed-store commercials, a Christmas song | 1:03 | Weekdays, noon |
+
+Not for KOTW: KYTC, Northwood, Iowa (its long file is an American Top 40 rerun), KSOU, Sioux Center, Iowa (current hits, late at night), the item called KDCQ, Coos Bay (its longest file is a Knoxville station).
+
 ## Music shows
 
 | Show | What it is | Length |
@@ -115,8 +145,14 @@ Not for KOTW: Farm Talk, KSKQ, Ashland, Oregon (its files run on into other show
 | Mostly Music, Dusty Records, Perfectly Frank (KSAV, Internet radio) | A theme a week; comic oldies; Sinatra | 1:00 |
 | Sunday Morning Gospel Jubilee, WBYW, Grand Rapids, Michigan, 1993 | Southern gospel records | 3:14 |
 | Southern Gospel Today, 2018 | Southern gospel records | 1:01 |
+| The Appalachian Sunday Morning, Danny Hensley | Southern and bluegrass gospel records, made live on Sunday mornings around Claxton, Tennessee | 2:00 |
+| The Gospel Gold Radio Hour, Danny Hensley | Gospel records, little talk | 1:00 |
+| Today's Bluegrass; Roots of My Heritage, Danny Hensley | New bluegrass records; older ones and folk | 1:00 |
+| The Country Jamboree, 2018 and 2019 | Older country records with one or two hosts, a singer at a time | 0:59, in two files |
+| Swingin' with Dr. Jazz; the Dr. Jazz Hour, KCHW 102.7, Chewelah, Washington | Big-band swing of the 1930s and 1940s, each record introduced | 0:58 |
+| Country Music Time | The Air Force's quarter hour: country played live, with recruiting words | 0:15 |
 
-Not for KOTW: the polka sets (internet parties, some of them crude), Silver Eagle (a file a song), Momma T's Gospel Hour (community radio, only partly gospel), the 2025 Sounds of Sinatra recording (mostly commercials), Iowa Basement Tapes (punk).
+Not for KOTW: the polka sets (internet parties, some of them crude), Silver Eagle (a file a song), Momma T's Gospel Hour (community radio, only partly gospel), the 2025 Sounds of Sinatra recording (mostly commercials), Iowa Basement Tapes (punk), Sagebrush Variety Show (satire and politics, from Boise).
 
 ## Sundays
 
