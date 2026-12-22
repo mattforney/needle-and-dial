@@ -1,6 +1,6 @@
 # What KOTW's candidate shows are
 
-A few minutes from each of 196 recordings (`listen.json`, in three rounds) were turned into text on GitHub's servers (`listen.py`) and read on 21 and 22 December 2026, to learn what each show is and what its file names mean. Nobody has listened to a whole show yet. The words themselves aren't kept: callers give out their phone numbers, and a song's words aren't ours to print.
+A few minutes from each of 208 recordings (`listen.json`, in four rounds) were turned into text on GitHub's servers (`listen.py`) and read on 21 and 22 December 2026, to learn what each show is and what its file names mean. Nobody has listened to a whole show yet. The words themselves aren't kept: callers give out their phone numbers, and a song's words aren't ours to print.
 
 Lengths are the typical ones in `research/library/kotw_*.md`, where the counts are. "Its own time" is when the show's hosts say it aired, or its dates show; a show with time checks sounds right only at the same hour. The days and times KOTW would use, and Matt's calls on them, are in the lineup, not here.
 
@@ -148,8 +148,10 @@ Not for KOTW: KYTC, Northwood, Iowa (its long file is an American Top 40 rerun),
 | The Appalachian Sunday Morning, Danny Hensley | Southern and bluegrass gospel records, made live on Sunday mornings around Claxton, Tennessee | 2:00 |
 | The Gospel Gold Radio Hour, Danny Hensley | Gospel records, little talk | 1:00 |
 | Today's Bluegrass; Roots of My Heritage, Danny Hensley | New bluegrass records; older ones and folk | 1:00 |
-| The Country Jamboree, 2018 and 2019 | Older country records with one or two hosts, a singer at a time | 0:59, in two files |
+| The Country Jamboree, Berkeley, California, 2018 and 2019 | Older country records with one or two hosts, a singer at a time | 0:59, in two files |
 | Swingin' with Dr. Jazz; the Dr. Jazz Hour, KCHW 102.7, Chewelah, Washington | Big-band swing of the 1930s and 1940s, each record introduced | 0:58 |
+| Edge of Americana, WRIR 97.3, Richmond, Virginia, 2009 to 2012 | String bands, bluegrass and old country records, with two hosts who say who's playing; a bawdy old song now and then. It aired in the evening, from 7 | 2:00 |
+| Out of the Woods, Concord, New Hampshire, 2011 to 2019 | New songs by folk singers and songwriters, with a few comedy bits | 2:52, in six files |
 | Country Music Time | The Air Force's quarter hour: country played live, with recruiting words | 0:15 |
 
 Not for KOTW: the polka sets (internet parties, some of them crude), Silver Eagle (a file a song), Momma T's Gospel Hour (community radio, only partly gospel), the 2025 Sounds of Sinatra recording (mostly commercials), Iowa Basement Tapes (punk), Sagebrush Variety Show (satire and politics, from Boise).
