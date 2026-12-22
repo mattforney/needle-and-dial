@@ -13,6 +13,7 @@ the files a day airs (tools/news/approve.py), and the build fetches those from t
 import datetime, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REPO = os.environ.get('ND_REPO') or ROOT  # the clone to ask git in: a scratch copy of the tree (tools/test_next_week.py) has none of its own
 BRANCH = 'news-audio'
 REF = 'refs/remotes/origin/' + BRANCH
 KEEP_DAYS = 21  # days back a recording stays: a week whose snapshot is late still finds its news (tools/build.py in_effect)
@@ -63,7 +64,7 @@ def add(run, store, today=None, catalog=None):
 
 def fetch_branch():
     """The branch from GitHub, as REF in this clone (a shallow fetch: one commit, the branch holds no history)."""
-    r = subprocess.run(['git', '-C', ROOT, 'fetch', '-q', '--depth=1', 'origin', f'+refs/heads/{BRANCH}:{REF}'], capture_output=True, text=True)
+    r = subprocess.run(['git', '-C', REPO, 'fetch', '-q', '--depth=1', 'origin', f'+refs/heads/{BRANCH}:{REF}'], capture_output=True, text=True)
     return r.returncode == 0, r.stderr.strip()
 
 
@@ -78,7 +79,7 @@ def get(names, dest):
         if not re.fullmatch(r'[\w.-]+\.(mp3|json)', n):
             missing.append(n)
             continue
-        r = subprocess.run(['git', '-C', ROOT, 'show', f'{REF}:{n}'], capture_output=True)
+        r = subprocess.run(['git', '-C', REPO, 'show', f'{REF}:{n}'], capture_output=True)
         if r.returncode:
             missing.append(n)
             continue
@@ -92,7 +93,7 @@ def get_all(dest):
     recording). Nothing, if the branch isn't there yet; a failure to reach it stops, so a store is never replaced by a
     recording alone."""
     os.makedirs(dest, exist_ok=True)
-    r = subprocess.run(['git', '-C', ROOT, 'ls-remote', '--exit-code', 'origin', f'refs/heads/{BRANCH}'], capture_output=True, text=True)
+    r = subprocess.run(['git', '-C', REPO, 'ls-remote', '--exit-code', 'origin', f'refs/heads/{BRANCH}'], capture_output=True, text=True)
     if r.returncode == 2:
         print(f'store: no {BRANCH} branch yet')
         return
@@ -101,7 +102,7 @@ def get_all(dest):
         sys.exit(f"can't fetch the {BRANCH} branch: {r.stderr.strip() or err}")
     with tempfile.TemporaryDirectory() as t:
         tar = os.path.join(t, 'store.tar')
-        subprocess.run(['git', '-C', ROOT, 'archive', '-o', tar, REF], check=True)
+        subprocess.run(['git', '-C', REPO, 'archive', '-o', tar, REF], check=True)
         subprocess.run(['tar', '-xf', tar, '-C', dest], check=True)
 
 

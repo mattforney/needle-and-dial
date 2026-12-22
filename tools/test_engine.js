@@ -930,7 +930,7 @@ for (const S of STATIONS) {
   const S = STATIONS.find((x) => x.key === 'storytime'), PS = parseCatalog(CAT);
   if (CAT.storytime.o == null) bad("Story Hour's crate: next week's storytime isn't a crate ('o')");
   else {
-    const at = new Map(PS.stories.map((x, i) => [x.items[0].id + '/' + x.items[0].f, i])), segs = build(S, 0, PS), progs = segs.filter((g) => g.k === 'prog' && !g.hk);
+    const at = new Map(PS.stories.map((x, i) => [x.items[0].id + '/' + x.items[0].f, i])), segs = build(S, 0, PS), progs = segs.filter((g) => g.k === 'prog' && !g.hk && !g.gr);
     const firsts = progs.filter((g) => g.pi === 0).map((g) => at.get(g.id + '/' + g.f)), twice = firsts.length - new Set(firsts).size;
     let behind = 0; // stories passed over: before the furthest one played, not yet played themselves
     firsts.forEach((i, n) => { const seen = new Set(firsts.slice(0, n + 1)); behind = Math.max(behind, [...Array(Math.max(...firsts.slice(0, n + 1)) + 1).keys()].filter((j) => !seen.has(j)).length); });

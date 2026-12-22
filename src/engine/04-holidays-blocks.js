@@ -149,7 +149,7 @@ function blockWindows(S, week, P) {
 function nightTargets(S, week, P) {
   const nights = P['night_' + S.key];
   if (!nights || !nights.length) return [];
-  const out = [], PB = P.brk || ID, wins = blockWindows(S, week, P);
+  const out = [], PB = P.brk || ID, wins = blockWindows(S, week, P), L = weekLen(week);
   // What fills a gap: the station's fill, or Story Hour's poems.
   const pools = S.fill ? S.fill.map(([name]) => P[name] || []) : S.key === 'storytime' ? [P.poems || []] : [];
   const least = Math.min(...pools.map((pool) => { const a = pool.map((x) => x.d).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 5)] : Infinity; }));
@@ -157,7 +157,7 @@ function nightTargets(S, week, P) {
   for (const nt of nights) {
     const taken = wins.map(([a, e]) => [a, e]), done = new Set();
     const clear = (B, E) => !taken.some(([a, e]) => B < e && E > a) && !taken.some(([a, e]) => (e <= B && bad(B - e)) || (a >= E && bad(a - E)));
-    const fits = (it, B) => { const span = it.d - (it.lead || 0), pb = breakFor(S, span, PB); return B + pb + span <= nt.x && canStart(S, span, B, pb) && clear(B, B + pb + span) ? [pb, span] : null; };
+    const fits = (it, B) => { const span = it.d - (it.lead || 0), pb = breakFor(S, span, PB); return B + pb + span <= Math.min(nt.x, L) && canStart(S, span, B, pb) && clear(B, B + pb + span) ? [pb, span] : null; };
     const put = (it, B, [pb, span]) => { out.push({ at: B % HOUR ? B + pb : B, top: B % HOUR === 0, pg: { items: [it], meta: null }, exact: true, end: B + 120 }); taken.push([B, B + pb + span]); done.add(it); };
     for (const it of nt.items) { const f = it.fx != null && fits(it, it.fx); if (f) put(it, it.fx, f); }
     for (const fx of nt.items.filter((it) => done.has(it) && stepFor(it.d - (it.lead || 0), breakFor(S, it.d - (it.lead || 0), PB)) === QH)) {
