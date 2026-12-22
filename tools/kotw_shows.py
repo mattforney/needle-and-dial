@@ -32,13 +32,23 @@ KDTH, KORN, WQXE = 'KDTH in Dubuque, Iowa', 'KORN in Mitchell, South Dakota', 'W
 KSAV = 'KSAV, an internet station'
 # Interviews with politicians, candidates' debates and ballot measures, which the local interview shows had too: they stay out
 OFFICE = (r'(?i)senat|congress|governor|candidate|debate|representative|treasurer|minority leader|ballot|ballor|measure|election|room ?tax'
-          r'|conger|telfer|knopp|whisnant|walden|merkley|wyden|stiegler|chapman')
+          r'|commissioner|mayor(?!eg)|council(?:or|man|woman)|city ?council|lt\.? ?gov|immigration'
+          r'|conger|telfer|knopp|whisnant|walden|merkley|wyden|stiegler|chapman|baney|unger|de ?bone|endicott|capell|dennis ?luke|dave ?hu[nt]|tom ?greene')
+# The Tennessee Valley Spotlight's hours with Ali Turner alone that are about people and places in Athens: each was read a minute
+# in seven (research/kotw/listen.py), and those on politics, the pandemic or cures stay out (Matt's call of 22 Dec 2026).
+TURNER = '''
+2019-04-29 2019-05-06 2019-05-13 2019-05-20 2019-05-27 2019-06-02 2019-06-17 2019-07-08 2019-07-22 2019-08-19
+2019-09-23 2019-11-04 2019-12-02 2019-12-09 2019-12-16 2020-01-06 2020-01-20 2020-02-03 2020-02-10 2020-02-24
+2020-03-09 2020-04-13 2020-06-22 2020-07-13 2020-07-27 2020-08-10 2020-09-21 2020-10-12 2021-01-04 2021-03-29
+2021-04-12 2021-05-03 2021-05-10 2021-05-24 2021-05-31 2021-06-07 2021-06-14 2021-06-28 2021-07-12 2021-08-02
+2021-08-09 2021-11-01 2021-11-22 2021-12-13 2021-12-20
+'''.split()
 MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
 
 # A show: its name; where it's from, as the card says it; the survey's lists its files are in (part, and the names of
 # its shows there, or None for all of them); the file names that are its own, and any to leave out by its file's name or
 # its item's title ('skip'), or 'id', the items it's in; the least and most minutes of an episode; 'yrs', the first and
-# last year of it there; 'on', a file played as another day's; 'days', the weekdays it aired on (0 Monday), and
+# last year of it there; 'only', the days of it that play; 'on', a file played as another day's; 'days', the weekdays it aired on (0 Monday), and
 # 'months', where a date tells an episode from another show of the same name;
 # 'join', a day's several files one after another (True, by name; a pattern, by the number it finds in each: in_order()),
 # or 'item', an item's; 'title', where its item's title or its file's name
@@ -55,10 +65,13 @@ SHOWS = {
     'thrifty': dict(n='Two Thrifty Sisters', of=WKAC, src=[('wkac', ['Two Thrifty Sisters'])], f=r'Thrifty|^MorningShow', len=(20, 34)),
     'playaction': dict(n='The PlayAction Sports Report', of=WKAC, src=[('wkac', ['PlayAction Sports Report'])], f=r'Report', len=(20, 38)),
     'father': dict(n='Father Time', of=KDTH, src=[('kdth', ['Father Time (Father Andy)'])], f=r'Father', len=(6, 16)),
-    'campbell': dict(n='Fort Campbell Fridays', of=WJZM, src=[('wjzm', None)], f=r'(?:mwr|rer)\.mp3$', len=(18, 36), days=[4]),
+    'campbell': dict(n='Fort Campbell Fridays', of=WJZM, src=[('wjzm', None)], f=r'mwr\.mp3$', len=(18, 36), days=[4]),  # that day's Real Estate Radio (rer) is another show
     'mayor': dict(n='Monday Morning with the Mayor', of=WKAC, src=[('wkac', ['Monday Morning with the Mayor', 'Two Thrifty Sisters'])], f=r'Mayor', len=(45, 63)),
     'danw': dict(n='Dan Williams', of=WKAC, src=[('wkac', ['Classifieds', 'Dan Williams, Ken Creel, Ben Harrison, Jerrod Hester, Collin Daly, Jim Swanner, Allen Creasy'])],
                  f=r'Dan ?Williams|^MorningShow', len=(45, 63), days=[0]),
+    'turner': dict(n='Tennessee Valley Spotlight', of=WKAC, src=[('wkac', ['WKAC Monday', 'Tennessee Valley Spotlight'])], f=r'(?i)Spotlight', len=(42, 61), only=TURNER,
+                   on={'wkac-monday-12-14-20-and-12-21-20/Tennessee Valley Spotlight.mp3': '2020-12-21', 'tennessee-valley-spotlight-03-08-21-and-03-15-21/Tennessee Valley Spotlight.mp3': '2021-03-15',
+                       'tennessee-valley-spotlight-12-20-21-and-122721/Tennessee Valley Spotlight.mp3': '2021-12-27'}),  # two weeks posted together, the second under its first's day
     'valley': dict(n='Valley Talk', of='KGAL in Lebanon, Oregon', src=[('features', ['KGAL Valley Talk, Oregon'])], f=r'.', len=(45, 63), yrs=(2012, 2012),
                    skip=r'(?i)sidelines|vet ?talk|skin ?talk|real ?estate ?talk|sluggers|olson|cordier|debate'),
     'myb': dict(n='Mind Your Business', of=WJZM, src=[('wjzm', None)], f=r'myb|MindYourBusiness', len=(45, 70)),
@@ -116,7 +129,7 @@ SHOWS = {
     'countdown': dict(n='Classic Countdown', of=WJZM, src=[('wjzm', None)], f=r'(?i)^cc ?\d{4,8}(?:short)?\.mp3$', len=(28, 130), order='name'),
     'bigbroadcast': dict(n='The Big Broadcast', of=KDTH, src=[('kdth', ['Big Broadcast'])], f=r'(?i)bi[g ]*broadcast', len=(290, 345), days=[6]),
     # The noon half hour, four o'clock, and what fills out an hour
-    'farm': dict(n='The farm report', of='Pam Jahnke, Wisconsin', src=[('features', ["Pam Jahnke's farm reports, Wisconsin"])], f=r'.', len=(2, 11)),
+    'farm': dict(n='The farm report', of='Pam Jahnke, Wisconsin', src=[('features', ["Pam Jahnke's farm reports, Wisconsin"])], f=r'.', len=(2, 11), skip=OFFICE),
     'bugs': dict(n="Let's Talk About Bugs, Amy!", of=WQXE, src=[('quicksie', ["Let's Talk About Bugs, Amy!"])], f=r'.', len=(3, 9)),
     'pets': dict(n='Furever Friends', of=WQXE, src=[('quicksie', ['Furever Friends (pets to adopt)'])], f=r'(?i)furever', len=(2, 7)),
     'chamber': dict(n='Chamber Matters', of=WQXE, src=[('quicksie', ['Chamber Matters'])], f=r'.', len=(2, 7)),
@@ -224,7 +237,7 @@ def episodes(key, surveys=None):
     """A show's episodes, in order: {'dt': its day or None, 'p': [(item, file, seconds), ...], 'secs': their sum}."""
     s, surveys = SHOWS[key], {} if surveys is None else surveys
     lo, hi = (60 * x for x in s['len'])
-    days, loose, whole = {}, [], []
+    days, loose, whole, posted = {}, [], [], {}
     for part, names in s['src']:
         if part not in surveys:
             surveys[part] = survey(part)
@@ -246,9 +259,11 @@ def episodes(key, surveys=None):
                         continue
                     if s.get('day'):
                         day = file_day(file, s['day'])
-                    day = s.get('on', {}).get(file, day)
+                    day = s.get('on', {}).get(file) or s.get('on', {}).get(f"{it['id']}/{file}", day)
                     day = day if day and re.fullmatch(r'\d{4}-\d\d-\d\d', day) else None
                     if s.get('days') is not None and (not day or weekday(day) not in s['days']):
+                        continue
+                    if s.get('only') and day not in s['only']:
                         continue
                     if s.get('yrs') and day and not s['yrs'][0] <= int(day[:4]) <= s['yrs'][1]:
                         continue
@@ -260,7 +275,8 @@ def episodes(key, surveys=None):
                     if day and not s.get('order'):
                         if rec not in days.setdefault(day, []):
                             days[day].append(rec)
-                    elif not any(plain(r[1]) == plain(file) and abs(r[2] - secs) <= 0.1 * secs for r in loose):  # posted twice, once
+                    elif not any(abs(r - secs) <= 0.1 * secs for r in posted.setdefault(plain(file), [])):  # posted twice, once
+                        posted[plain(file)].append(secs)
                         loose.append(rec)
     out = sorted((e for e in whole if e['dt']), key=lambda e: e['dt']) + [e for e in whole if not e['dt']]
     for day in sorted(days):

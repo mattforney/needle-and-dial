@@ -8,10 +8,10 @@ item] (the rounds before it have been heard), takes the opening and two later st
 writes down what is said there, with how much of each stretch is speech: a stretch of music mostly isn't. A round may ask
 more of an item in a third place: {"file": "..."}, one recording of a set, by its name; {"every": 360}, a closer
 listen: a minute every so many seconds, and the last minute, which says whether a recording is whole; {"last": 600}, its
-last so many seconds, every sentence with its time: where a ball game ends and something else on the tape begins; and
-{"through": true}, the whole recording heard, and its outline written down, for the show's clock: the first words of
-each minute, the sentences that say where a show breaks, what time it is or what's coming, and the stretches with no
-words in them.
+last so many seconds, every sentence with its time: where a ball game ends and something else on the tape begins;
+{"parts": [[5460, 6180]]}, the same of some stretches of it, from and to in seconds; and {"through": true}, the whole
+recording heard, and its outline written down, for the show's clock: the first words of each minute, the sentences that
+say where a show breaks, what time it is or what's coming, and the stretches with no words in them.
 
 The words go to the run's log and nowhere else. They are the broadcasters', their callers' and now and then a song's, and
 nothing here needs them once a show is known, so none of them is committed. Telephone numbers are blotted even there: a
@@ -121,10 +121,10 @@ def main(k, of):
                 print(f'\n## {what} | {ident} | nothing in it plays', flush=True)
                 continue
             print(f'\n## {what} | {ident} | {library.item(md)["title"][:90]} | {f["name"][:90]} | {int(f["secs"] // 60)}:{int(f["secs"] % 60):02d}', flush=True)
-            if ask.get('through') or ask.get('last'):
-                start = 0 if ask.get('through') else max(0, int(f['secs']) - ask['last'])
-                for line in outline(listener, ident, f['name'], f['secs'], start, every=bool(ask.get('last'))):
-                    print(line, flush=True)
+            if ask.get('through') or ask.get('last') or ask.get('parts'):
+                for start, end in ask.get('parts') or [(0 if ask.get('through') else max(0, int(f['secs']) - ask['last']), f['secs'])]:
+                    for line in outline(listener, ident, f['name'], min(end, f['secs']), start, every=not ask.get('through')):
+                        print(line, flush=True)
                 continue
             for start, secs in stretches(f['secs'], ask.get('every', 0)):
                 said, speech = listener.hear(audio(ident, f['name'], start, secs))

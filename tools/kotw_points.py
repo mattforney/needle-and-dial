@@ -36,7 +36,8 @@ HEARD = os.path.join(ROOT, 'research', 'kotw', 'heard.json')
 # Shows posted without their station's breaks: all of the recording is the show. A ball game keeps its own, whole.
 WHOLE = {'bps', 'drjazz', 'jamboree', 'mostly', 'rhythm', 'swing', 'frank', 'dusty', 'countdown', 'appalachian', 'edge', 'cmt', 'solidgold', 'harvey', 'science', 'history', 'bugs', 'pets', 'chamber', 'farm',
          'newsmakers', 'father', 'yourtown', 'votts', 'garden', 'julia', 'riders', 'quizbowl', 'sears', 'mutual', 'mystery', 'genmills', 'unshackled', 'gospel', 'moll', 'haysmill', 'newhope', 'kornsports',
-         'basketball', 'football', 'baseball', 'softball', 'volleyball', 'legion', 'sox'}
+         'basketball', 'football', 'baseball', 'softball', 'volleyball', 'legion', 'sox',
+         'clay'}  # its host thanks each sponsor for "that good word", so the spots belong to it
 # Shows that are mostly records: a song's end is the place to stop.
 RECORDS = {'bps', 'drjazz', 'jamboree', 'mostly', 'rhythm', 'swing', 'frank', 'dusty', 'countdown', 'appalachian', 'edge', 'cmt', 'solidgold', 'mintz', 'clay', 'standard', 'wpxn', 'bigbroadcast', 'riders',
            'wlng', 'maddaddy', 'kvik', 'kcln', 'wgqr', 'kinkel'}
@@ -45,36 +46,84 @@ NEWS = {'standard', 'wpxn', 'wlng', 'mintz'}  # tapes with a newscast in them, w
 # in several files, which play in the order of it.
 OWN = {'gmc', 'standard', 'wpxn', 'mintz'}
 
-# What a second is worth, as evidence that it isn't the show: talk; a stretch heard elsewhere in the group; near a
-# commercial's words; near a newscast's, where the show has none of its own; music with nobody talking.
+# What a second is worth, as evidence that it isn't the show: talk; a stretch heard elsewhere in the group; a commercial's
+# words, or a newscast's where the show has none of its own.
 TALK, AGAIN, SELLS, READS = -0.25, 1.2, 1.0, 1.0
+LONE = 0.45  # a commercial's words with none near them: a guest's phone number, or a price in the talk
+PATTER = {'dial', 'dialsat', 'thrifty'}  # shows that are prices and phone numbers themselves: a commercial's words tell nothing there
 NEAR = 6  # seconds either side of a sentence that sells, or reads the news
+CAST = 300  # seconds between two sentences of a newscast's words within which all of it is the newscast
+PAIR = 25  # seconds from one such sentence to the next that make each other likelier
+JOINED = 4  # seconds between two stretches heard elsewhere that are one run of them
+RUN, SAME = 15, 480  # the shortest run that is a commercial by itself; and one this long is the show itself, posted twice
+SONG = 90  # and one this long with nobody selling anything in it is a song two tapes have
+THEME = 45  # seconds from either end of a recording within which a run is the show's own opening or closing
 TURN = 14.0  # what going to a break or coming back costs, so a word or two doesn't make one
 CUED = 4.0  # and where the host says so
-LEAST, APART = 20, 25  # the shortest break, and the shortest stretch of show between two
+HELLO = 9.0  # and where someone says hello, as a host coming back does, and every caller
+LEAST, BRIEF = 20, 50  # the shortest break; and one shorter than this has to have been heard elsewhere, or be the host's word
+APART = {'valley': 125}  # the shortest stretch of show between two breaks, seconds: 25, or a show's own (Valley Talk's
+# station puts a network's commentary between two halves of a break)
+PAIRED, BETWEEN = 0.5, (45, 360)  # what's between "we'll be back" and "we're back", this many seconds apart, is likelier a break,
+FILLED, BARE = 0.3, 130  # where at least this much of it already looks like one, and no stretch longer than this (seconds) doesn't
 REJOIN = 45  # seconds from "we'll be right back" to "welcome back" where the break between was cut out of the file
+
+
+def again(x, clusters):
+    """The runs of a recording heard elsewhere in its group, or more than once in it: [[from, to], ...]. A hum or a tone that
+    recurs in hundreds of scraps isn't one, nor is the show's own opening or closing."""
+    sizes, runs, sells = {}, [], [s[0] for s in x.get('say', []) if 'a' in s[3]]
+    for a, b, c in x.get('rec', []):
+        sizes.setdefault(c, []).append(b - a)
+    for a, b, c in sorted(x.get('rec', [])):
+        v = clusters.get(str(c), {})
+        if (v.get('files', 0) < 2 and v.get('times', 0) < 2) or (v.get('times', 0) > 100 and statistics.mean(sizes[c]) < 12):
+            continue
+        if b - a >= SONG and not any(a - 2 <= t <= b for t in sells):
+            continue
+        if runs and a - runs[-1][1] <= JOINED:
+            runs[-1][1] = max(b, runs[-1][1])
+        else:
+            runs.append([a, b])
+    return [r for r in runs if NEAR <= r[1] - r[0] < SAME and r[1] > THEME and r[0] < x['secs'] - THEME]
 
 
 def evidence(x, clusters, news=False):
     """What each second of a recording is worth (above), and what turning at each costs: (worth, to a break, back)."""
     n = int(x['secs']) + 1
     ev, away, back = [TALK] * n, [TURN] * n, [TURN] * n
-    for a, b, c in x.get('rec', []):
-        v = clusters.get(str(c), {})
-        if b - a >= NEAR and (v.get('files', 0) >= 2 or v.get('times', 0) >= 2):
-            for t in range(max(0, int(a)), min(n, int(b) + 1)):
-                ev[t] = AGAIN
-    for a, b, _, kinds, *_ in x.get('say', []):
-        sells = 'a' in kinds and not set(kinds) & set('br')
-        if sells or (news and 'n' in kinds):
-            for t in range(max(0, int(a) - NEAR), min(n, int(b) + NEAR + 1)):
-                ev[t] = max(ev[t], SELLS if sells else READS)
+    for a, b in again(x, clusters):
+        for t in range(max(0, int(a)), min(n, int(b) + 1)):
+            ev[t] = AGAIN if b - a >= RUN else AGAIN / 2
+    say = x.get('say', [])
+    sells = [] if x['sh'] in PATTER else [s for s in say if 'a' in s[3] and not set(s[3]) & set('br')]
+    for k, s in enumerate(sells):
+        near = (k and s[0] - sells[k - 1][1] <= PAIR) or (k + 1 < len(sells) and sells[k + 1][0] - s[1] <= PAIR)
+        for t in range(max(0, int(s[0]) - NEAR), min(n, int(s[1]) + NEAR + 1)):
+            ev[t] = max(ev[t], SELLS if near else LONE)
+    reads = [s for s in say if news and 'n' in s[3]]
+    for s, then in zip(reads, [*reads[1:], None][:len(reads)], strict=True):
+        for t in range(int(s[0]), min(n, int(then[1] if then and then[0] - s[1] <= CAST else s[1]) + NEAR + 1)):
+            ev[t] = max(ev[t], READS)
+    for a, b, _, kinds, *_ in say:
         if 'b' in kinds:  # it's going to a break: from its last word to a few seconds on
             for t in range(max(0, int(b) - 1), min(n, int(b) + 9)):
                 away[t] = CUED
-        if 'r' in kinds:  # it's back: from a few seconds before to its first word
+        if set(kinds) & set('rh'):  # it's back: from a few seconds before to its first word
             for t in range(max(0, int(a) - 8), min(n, int(a) + 2)):
-                back[t] = CUED
+                back[t] = min(back[t], CUED if 'r' in kinds else HELLO)
+    seems = [e > 0 for e in ev]
+    for k, went in enumerate(say):
+        if 'b' not in went[3]:
+            continue
+        came = next((s for s in say[k + 1:] if 'r' in s[3] and s[0] - went[1] >= BETWEEN[0]), None)
+        if came is None or came[0] - went[1] > BETWEEN[1]:
+            continue
+        a, b = int(went[1]), int(came[0])
+        bare = max((len(r) for r in ''.join('x' if e else '-' for e in seems[a:b]).split('x')), default=0)
+        if sum(seems[a:b]) >= FILLED * (b - a) and bare <= BARE:
+            for t in range(a, b):
+                ev[t] = max(ev[t], ev[t] + PAIRED if ev[t] < 0 else ev[t])
     return ev, away, back
 
 
@@ -118,12 +167,16 @@ def cuts(key, x, clusters):
     """The stretches of a recording that aren't the show, by its measurements."""
     if key in WHOLE:
         return []
-    out = []
+    out, runs = [], again(x, clusters)
     for a, b in split(*evidence(x, clusters, key in NEWS)):
+        heard = sum(max(0, min(b, v) - max(a, u)) for u, v in runs)
+        said = any('b' in s[3] and abs(s[1] - a) < 12 for s in x.get('say', [])) or any('r' in s[3] and abs(s[0] - b) < 12 for s in x.get('say', []))
+        if a > 1 and b < x['secs'] - 1 and (b - a < LEAST or (b - a < BRIEF and heard < (b - a) / 2 and not said)):
+            continue
         a, b = edges(x, a, b)
-        if out and a - out[-1][1] < APART:
+        if out and a - out[-1][1] < APART.get(key, 25):
             out[-1][1] = max(b, out[-1][1])
-        elif b - a >= LEAST or a < 1 or b > x['secs'] - 1:
+        else:
             out.append([a, b])
     return [c for c in out if c[1] - c[0] >= 3]
 

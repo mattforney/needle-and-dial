@@ -325,7 +325,7 @@ OWN_NEWS = (6 * 60 + 45, 7 * 60 + 45, 8 * 60 + 45, 12 * 60 + 15)  # KOTW News, M
 WITH_NEWS = (16, 17)  # and the tops of the hour it joins
 OPEN = 90  # seconds of break before a block that doesn't start on the hour
 GAME = 120  # and from the top of the hour to a ball game's first sound: the legal ID and commercials, no news
-GAP = 390  # seconds without a show, not counting the news at the top of an hour, that a feature goes into
+GAP = 390  # seconds without a show, not counting its news, that a feature goes into
 GOOD = 2  # what a break may cost at most (tools/kotw_points.py) at a place to leave a stretch of a show out from, or to
 
 
@@ -385,18 +385,20 @@ class Day:
         while n < len(self.rows):
             over, then = self.rows[n][1], self.rows[n + 1][0] - LY.JOIN if n + 1 < len(self.rows) else self.off
             end, n = min(then, (over // 3600 + 1) * 3600 - LY.TAIL), n + 1
-            if end - over < GAP:
+            news = [m for m in marks(self.day, over - LY.LATE, end) if m.news]
+            if end - over - sum(m.hold for m in news) < GAP:
                 continue
-            held = [m.back(over) for m in marks(self.day, over - LY.LATE, over + LY.EARLY) if m.news]  # KOTW News, first in the break
-            begins = max([over + 45, *held])
+            begins = max([over + 45, *(m.back(over) for m in news if m.t < over + LY.EARLY)])  # KOTW News, first in the break
+            room = end - begins - 15
             for least in (0.6, 0.3, 0):  # most of it, or some
-                room = end - begins - 15
                 found = air.pick(FEATURES, self.day, lambda x, a=least * room, b=room: a <= x['secs'] <= b, fill=True)
                 xs = atoms(*found, self.points) if found else []
                 got = xs and LY.lay(xs, begins, marks(self.day, begins, end), end, loose=True)
-                if got:
+                rows = [(t, t + math.ceil(xs[q - 1]['b'] - xs[i]['a']), xs[i:q]) for i, q, t in got[1]] if got else []
+                breaks = [*zip([over, *(r[1] for r in rows)], [*(r[0] for r in rows), end + LY.JOIN], strict=True)]
+                if rows and all(any(u <= m.t + LY.LATE and m.back(u) <= v for u, v in breaks) for m in news):  # it leaves KOTW News its break
                     air.aired(found[0], found[1]['p'], self.day)
-                    self.rows[n:n] = [(t, t + math.ceil(xs[q - 1]['b'] - xs[i]['a']), xs[i:q]) for i, q, t in got[1]]
+                    self.rows[n:n] = rows
                     break
 
     def put(self, xs, lines):

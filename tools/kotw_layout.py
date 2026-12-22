@@ -17,6 +17,7 @@ lay() places them between marks, the times the station's own news is due: the le
 by dynamic programming. live() keeps a tape that gives the time to its own clock.
 """
 import math
+from operator import add
 
 LEAD, LINER = 2, 12  # seconds a piece loads before it sounds, and the liner before a show comes back (src/engine)
 JOIN = LEAD + LINER  # the least there can be between two pieces
@@ -87,39 +88,39 @@ class Sums:
             self.D.append(self.D[-1] + secs(x))
             self.G.append(self.G[-1] + (JOIN if x['hard'] else 0))
             self.U.append(self.U[-1] + (x.get('keep', 0) if x['hard'] else 0))
-        self.ways = {}
+        self.ways, self.to = {}, {}
 
-    def run(self, p, q):
-        """Atoms p to q - 1 played with no break: (seconds, cost)."""
-        s = self.D[q] - self.D[p] + self.G[q - 1] - self.G[p]
-        return s, stretch_cost(s, self.music) + self.U[q - 1] - self.U[p]
+    def length(self, p, q):
+        """Seconds of atoms p to q - 1 played with no break, the liner between those that can't run on."""
+        return self.D[q] - self.D[p] + self.G[q - 1] - self.G[p]
+
+    def runs(self, q):
+        """What playing atoms p to q - 1 with no break costs, for each p below q."""
+        if q not in self.to:
+            self.to[q] = [stretch_cost(self.length(p, q), self.music) + self.U[q - 1] - self.U[p] for p in range(q)]
+        return self.to[q]
 
     def least(self, i, most):
         """From atom i, the least cost of each way to play on to atom q with k breaks between, up to `most` seconds of
         sound: {q: [(cost, seconds of sound and joins, the atoms the breaks come before), ...] by k}."""
         if i in self.ways and self.ways[i][0] >= most:
             return self.ways[i][1]
-        n, best = len(self.atoms), {}
-        q = i + 1
+        n, best, q = len(self.atoms), {}, i + 1
+        went = [[] for _ in range(MOST)]  # by the breaks so far: the least cost to each atom from i + 1, and of a break before it
         while q <= n and self.D[q] - self.D[i] <= most:
-            s, c = self.run(i, q)
-            row = [(c, s, ())]
-            for k in range(1, MOST + 1):
-                top = None
-                for p in range(i + 1, q):
-                    if len(best[p]) < k:
-                        continue
-                    c0, s0, at = best[p][k - 1]
-                    c0 += self.atoms[p - 1]['q']
-                    if top and c0 >= top[0]:
-                        continue
-                    s1, c1 = self.run(p, q)
-                    if not top or c0 + c1 < top[0]:
-                        top = (c0 + c1, s0 + s1, (*at, p))
-                if not top:
+            on = self.runs(q)
+            row = [(on[i], self.length(i, q), ())]
+            for so_far in went:
+                ways = list(map(add, so_far, on[i + 1:q]))
+                c = min(ways, default=math.inf)
+                if c == math.inf:
                     break
-                row.append(top)
+                p = ways.index(c) + i + 1
+                _, s, at = best[p][len(row) - 1]
+                row.append((c, s + self.length(p, q), (*at, p)))
             best[q] = row
+            for k, so_far in enumerate(went):
+                so_far.append(row[k][0] + self.atoms[q - 1]['q'] if k < len(row) else math.inf)
             q += 1
         self.ways[i] = (most, best)
         return best
