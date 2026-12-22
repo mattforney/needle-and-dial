@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""A page to hear the commercials and announcements for WEMP's breaks on (catalog/wemp.json's fl, from build.py), each
-with a button that plays it as the station will, past its slate where it has one, and one that marks it to leave out
-(audit A16, 22 Dec 2026). The marks stay in the browser and are copied out as a list to paste back.
+"""The pages to hear the commercials and announcements for 840's breaks on, WEMP's and KOTW's (their catalogs' fl, from
+build.py), each with a button that plays it as the station will, past its slate where it has one, and one that marks it
+to leave out (audit A16, 22 Dec 2026). The marks stay in the browser and are copied out as a list to paste back.
 
-    python3 research/spots/page.py [--out DIR]     # writes DIR/spots.html
+    python3 research/spots/page.py [--out DIR]     # writes DIR/spots.html, WEMP's, and DIR/spots-kotw.html, KOTW's
 
-The spots play from the Archive, as the radio's do, so the page lives on the site (a branch preview's build writes it,
-tools/build.py --preview, at listen/spots.html) and not as an artifact, whose pages can't play another site's audio.
+The spots play from the Archive, as the radio's do, so the pages live on the site (a branch preview's build writes it,
+tools/build.py --preview, in listen/) and not as artifacts, whose pages can't play another site's audio.
 """
 import argparse
+import datetime
 import json
 import os
 import sys
@@ -19,7 +20,7 @@ import archive  # noqa: E402
 
 PAGE = '''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The spots for WEMP's breaks</title>
+<title>The spots for __CALL__'s breaks</title>
 <meta name="robots" content="noindex">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f2,#2a201b);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5e5450,#b8aaa3);--teal:light-dark(#0d7680,#4fb3bc);--claret:light-dark(#990f3d,#e0638f);--line:light-dark(#e8c6bc,#4a3a33)}
@@ -44,9 +45,9 @@ li small{display:block;color:var(--mute);font-size:14px}li[hidden]{display:none}
 #out{display:block;width:100%;min-height:8em;font:14px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}#out[hidden]{display:none}
 @media(max-width:560px){li{grid-template-columns:auto auto minmax(0,1fr)}li>div{grid-column:1/-1}}
 </style></head><body><main>
-<h1>The spots for WEMP's breaks</h1>
+<h1>The spots for __CALL__'s breaks</h1>
 <p>__SAID__ <b>Play</b> starts one and goes on to the next, so you can let them run and press <b>Leave out</b> on any you don't want. Your marks stay in this browser; <b>Copy my list</b> gives them to paste back.</p>
-<p class="mute">They play from the Internet Archive, before WEMP's levels are applied, so some are louder than others here and won't be on the air.</p>
+<p class="mute">They play from the Internet Archive, before __CALL__'s levels are applied, so some are louder than others here and won't be on the air.</p>
 <div class="tools"><input id="find" type="search" placeholder="Find a sponsor, a name or a year" aria-label="Find a spot"><button type="button" id="copy">Copy my list</button><span id="count" role="status"></span></div>
 <textarea id="out" readonly hidden aria-label="The spots to leave out"></textarea>
 <div id="list"></div>
@@ -59,7 +60,7 @@ li small{display:block;color:var(--mute);font-size:14px}li[hidden]{display:none}
 const S = JSON.parse(document.getElementById('data').textContent), $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ms = (s) => Math.floor(s / 60) + ':' + String(Math.round(s) % 60).padStart(2, '0');
-const STORE = 'wemp-spots-1', KINDS = { ad: 'Commercials', psa: 'Public service announcements' };
+const STORE = '__KEY__-spots-1', KINDS = { ad: 'Commercials', psa: 'Public service announcements' };
 let marks = {};
 try { marks = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { marks = {}; }
 const line = (x) => x.t + ' (' + [x.y, ms(x.d)].filter(Boolean).join(', ') + ')';
@@ -88,13 +89,17 @@ $('pause').addEventListener('click', () => { if (on < 0) { next(); return; } if 
 $('next').addEventListener('click', next);
 $('drop').addEventListener('click', () => mark(on));
 a.addEventListener('loadedmetadata', () => { if (on >= 0 && S[on].s && a.currentTime < S[on].s) a.currentTime = S[on].s; });
-a.addEventListener('timeupdate', () => { if (on >= 0 && !a.paused) $('now').textContent = S[on].t + ' · ' + ms(Math.max(0, a.currentTime - S[on].s)) + ' of ' + ms(S[on].d); });
+a.addEventListener('timeupdate', () => {
+  if (on < 0 || a.paused) return;
+  if (S[on].e && a.currentTime >= S[on].e) { next(); return; } // it ends before its file does
+  $('now').textContent = S[on].t + ' · ' + ms(Math.max(0, a.currentTime - S[on].s)) + ' of ' + ms(S[on].d);
+});
 a.addEventListener('ended', next);
 a.addEventListener('error', () => { if (on >= 0) $('now').textContent = 'The Archive did not give ' + S[on].t + ' just now.'; });
 $('find').addEventListener('input', () => { const q = $('find').value.trim().toLowerCase(); S.forEach((x, i) => { $('s' + i).hidden = !!q && !line(x).toLowerCase().includes(q); }); });
 $('copy').addEventListener('click', () => {
   const list = order.filter((i) => marks[S[i].u]).map((i) => line(S[i])), out = $('out');
-  out.value = list.length ? 'Leave these out of WEMP\\u2019s breaks:\\n' + list.join('\\n') : 'Nothing marked yet.'; out.hidden = false; out.select();
+  out.value = list.length ? 'Leave these out of __CALL__\\u2019s breaks:\\n' + list.join('\\n') : 'Nothing marked yet.'; out.hidden = false; out.select();
   const said = (m) => { $('count').textContent = m; };
   try { navigator.clipboard.writeText(out.value).then(() => said('Copied ' + list.length), () => said('Select the text and copy it')); } catch (e) { said('Select the text and copy it'); }
 });
@@ -105,15 +110,18 @@ show();
 '''
 
 
-def spots():
-    """Each spot in WEMP's catalog: its kind, title, year, seconds, address, and where past its slate it starts."""
-    with open(os.path.join(ROOT, 'catalog', 'wemp.json'), encoding='utf-8') as f:
+def spots(key):
+    """Each spot in a station's catalog: its kind, title, year (and days, where it has its own), seconds, address, where
+    past its slate it starts, and where it ends if its file goes on."""
+    with open(os.path.join(ROOT, 'catalog', f'{key}.json'), encoding='utf-8') as f:
         fill = json.load(f).get('fl', [])
+    day = lambda x: datetime.date(2000, *map(int, x.split('-'))).strftime('%-d %b')  # noqa: E731
     out = []
     for g in fill:
+        when = f"{day(g['w'][0])} to {day(g['w'][1])} only" if g.get('w') else ''
         for f, secs, title, year, *cut in (e.split('|') for e in g['e']):
             start, end = map(float, cut or (0, secs))
-            out.append({'k': g['k'], 't': title, 'y': year, 'd': round(end - start), 'u': archive.download_url(g['i'], f), 's': start})
+            out.append({'k': g['k'], 't': title, 'y': ', '.join(x for x in (year, when) if x), 'd': round(end - start), 'u': archive.download_url(g['i'], f), 's': start, 'e': end if end < float(secs) else 0})
     return sorted(out, key=lambda x: (x['t'].casefold(), x['y'], x['d']))
 
 
@@ -121,14 +129,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=os.path.join(ROOT, 'out', 'listen'))
     a = ap.parse_args()
-    rows = spots()
-    n = {k: sum(1 for x in rows if x['k'] == k) for k in ('ad', 'psa')}
-    said = f"{n['ad']} commercials and {n['psa']} public service announcements, {sum(x['d'] for x in rows) / 3600:.1f} hours in all."
     os.makedirs(a.out, exist_ok=True)
-    path = os.path.join(a.out, 'spots.html')
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(PAGE.replace('__SAID__', said).replace('__DATA__', json.dumps(rows, ensure_ascii=False).replace('<', '\\u003c')))
-    print(path, said)
+    for key, name in (('wemp', 'spots.html'), ('kotw', 'spots-kotw.html')):
+        rows = spots(key)
+        n = {k: sum(1 for x in rows if x['k'] == k) for k in ('ad', 'psa')}
+        said = f"{n['ad']} commercials and {n['psa']} public service announcements, {sum(x['d'] for x in rows) / 3600:.1f} hours in all."
+        path = os.path.join(a.out, name)
+        page = PAGE.replace('__CALL__', key.upper()).replace('__KEY__', key).replace('__SAID__', said)
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(page.replace('__DATA__', json.dumps(rows, ensure_ascii=False).replace('<', '\\u003c')))
+        print(path, said)
 
 
 if __name__ == '__main__':

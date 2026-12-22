@@ -8,6 +8,7 @@ artifact or opened from a local server. Nothing it writes belongs in the reposit
   python3 tools/review/build.py takes RECORDING_DIR OUT_DIR --station numbers     takes to approve (voice-package.yml)
   python3 tools/review/build.py promos RECORDING_DIR OUT_DIR --preset blocks       every station's promo takes (voice-package.yml)
   python3 tools/review/build.py promos RECORDING_DIR OUT_DIR --preset standby      every station's please-stand-by take (voice-package.yml)
+  python3 tools/review/build.py intros RECORDING_DIR OUT_DIR --preset kotw         another town's shows, as they're introduced (voice-package.yml)
   python3 tools/review/build.py beds RUN_DIR OUT_DIR --preset jukebox             jingle beds (beds.yml)
   python3 tools/review/build.py jingles OUT_DIR --preset jukebox                  jingle takes, from audio/jingles
   python3 tools/review/build.py sounders RUN_DIR OUT_DIR --preset 840             newscasts' opens over their sounders (beds.yml)
@@ -19,6 +20,7 @@ file of the same shape instead (--copy FILE.json).
 """
 import argparse
 import datetime
+import functools
 import json
 import os
 import pathlib
@@ -212,6 +214,7 @@ HOUR = 7  # the hour whose takes a review plays the news between: WEMP News give
 PIECE_NAMES = {'top': 'Top of the hour', 'bottom': 'The half hour', 'wx': 'The weather'}
 
 
+@functools.lru_cache(maxsize=None)
 def pcm(f):
     """A recording as float samples at the takes' rate, mono."""
     import numpy as np
@@ -219,11 +222,22 @@ def pcm(f):
     return np.frombuffer(raw, dtype=np.float32)
 
 
+def mixed(parts, path):
+    """Recordings as one MP3, each from its second: [(at, file), ...]."""
+    import numpy as np
+    parts = [(int(t * 24000), pcm(f)) for t, f in parts]
+    mix = np.zeros(max(i + len(x) for i, x in parts), dtype=np.float32)
+    for i, x in parts:
+        mix[i:i + len(x)] += x
+    path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '96k', str(path)],
+                   input=np.clip(mix, -1, 1).tobytes(), check=True)
+
+
 def news(a):
     """A week's news as Matt reads and hears it before it airs (docs/news.md): each day's pieces, the copy and its sources,
     and each piece between its open and close as the page joins them (src/page/06-sounds.js newsPick), at HOUR's takes,
     from the news-audio branch (tools/news/store.py get STORE_DIR)."""
-    import numpy as np
     sys.path.insert(0, str(ROOT / 'tools' / 'news'))
     sys.path.insert(0, str(ROOT / 'tools' / 'voices'))
     import newscopy  # noqa: PLC0415
@@ -258,15 +272,8 @@ def news(a):
             pre_end = snd[(who, o)]['seconds'] if (who, o) in snd else pre['voice'][1]
             at_body = pre_end + join
             at_post = at_body + p['voice'][1] + join - post['voice'][0]
-            parts = [(0, pcm(pre_file)), (at_body, pcm(src / p['file'])), (at_post, pcm(ROOT / 'audio/announcements' / post['file']))]
-            n = max(int(t * 24000) + len(x) for t, x in parts)
-            mix = np.zeros(n, dtype=np.float32)
-            for t, x in parts:
-                mix[int(t * 24000):int(t * 24000) + len(x)] += x
             rel = f"{day}/{p['file'][len(day) + 1:]}"  # named by its recording, so one recorded again is a new file to the browser
-            (out / day).mkdir(exist_ok=True)
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '96k', str(out / rel)],
-                           input=np.clip(mix, -1, 1).tobytes(), check=True)
+            mixed([(0, pre_file), (at_body, src / p['file']), (at_post, ROOT / 'audio/announcements' / post['file'])], out / rel)
             stale = p['copy'] != copy['p'][key]['hash']
             pieces.append({'key': key, 'name': SERVICES[who]['name'], 'when': PIECE_NAMES[part], 'anchor': SERVICES[who]['anchor'], 'voice': p.get('voice_name', ''),
                            'open': pre['text'], 'close': post['text'], 'sounder': (who, o) in snd, 'text': p['text'].split('\n'),
@@ -279,6 +286,71 @@ def news(a):
     assert page.count('__DATA__') == 1
     (out / 'index.html').write_text(page.replace('__DATA__', inline({'hour': HOUR, 'days': out_days})), encoding='utf-8')
     print('wrote', out / 'index.html', sum(len(d['pieces']) for d in out_days), 'pieces for', len(out_days), 'days')
+
+
+def heard_once(pairs):
+    """Introductions, (town, year) pairs that some show has, in which every town and every year is heard: a year of its own
+    for each town, then a town for each year left over, the ones heard least."""
+    by_town = {t: sorted(y for u, y in pairs if u == t) for t in sorted({t for t, _ in pairs}, key=lambda t: sum(u == t for u, _ in pairs))}
+    of = {}  # the town each year is heard with
+
+    def seat(town, tried):
+        for y in by_town[town]:
+            if y not in tried:
+                tried.add(y)
+                if y not in of or seat(of[y], tried):
+                    of[y] = town
+                    return True
+        return False
+    alone = [(t, by_town[t][0]) for t in by_town if not seat(t, set())]  # more towns than years to go round
+    rest, times = [], {t: 1 for t in by_town}
+    for y in sorted({y for _, y in pairs} - set(of)):
+        t = min((t for t, z in pairs if z == y), key=lambda t: (times[t], t))
+        times[t] += 1
+        rest.append((t, y))
+    return [(t, y) for y, t in of.items()] + alone, rest
+
+
+def intros(a):
+    """A station's introductions to shows from other towns, joined as the page joins them (src/engine/02-breaks.js introTake),
+    from a recording of voice-package.yml (the voice-package branch): every town's line, every year's and every line said
+    after them at least once, each with one that some show of the station's has (tools/kotw_shows.py)."""
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import kotw_shows as shows  # noqa: PLC0415
+    import ndlib  # noqa: PLC0415
+    src, w = pathlib.Path(a.src), wording('intros', a.preset, a.copy)
+    s = next(x for x in json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['stations'] if x['key'] == a.preset)
+    takes = {(c['kind'], c['name']): c for c in s['clips'] if c['kind'] in ('from', 'aired', 'after')}
+    engine = ndlib.engine_source()
+    near, apart = (float(re.search(rf'\b{n} = ([\d.]+)', engine)[1]) for n in ('INTRO_JOIN', 'PROMO_JOIN'))
+    pairs, asks, surveys = set(), {}, {}
+    for key in shows.SHOWS:
+        town, after = shows.town(key) or (None, None)
+        for e in shows.episodes(key, surveys) if town else ():
+            pairs.add((town, e['dt'][:4] if e['dt'] else 'archive'))
+            if after:
+                asks[after] = (town, e['dt'][:4])
+    towns, years = heard_once(pairs)
+    out = fresh(a.out)
+
+    def take(town, year, after=None):
+        parts, at = [], 0.0
+        for kind, name, gap in (('from', town, 0), ('aired', year, near), ('after', after, apart)):
+            if name:
+                c = takes[kind, name]
+                start = max(0, at + gap - c['voice'][0]) if parts else 0
+                parts.append((start, c))
+                at = start + c['voice'][1]
+        rel = f"{a.preset}/{'-'.join(filter(None, (town, year, after)))}.mp3"
+        mixed([(t, src / c['file']) for t, c in parts], out / rel)
+        return {'id': '+'.join(c['id'] for _, c in parts), 'zone': f"{town.upper()} + {year}", 'text': ' '.join(c['text'] for _, c in parts), 'file': rel, 'end': round(at, 2)}
+    order = [c['name'] for c in s['clips'] if c['kind'] == 'from']
+    groups = [('town', sorted(towns, key=lambda x: order.index(x[0]))), ('year', years), ('ask', [(*asks[k], k) for k in sorted(asks)])]
+    gs = [{'key': k, 'label': w.pop(k), 'note': '', 'takes': [take(*x) for x in xs]} for k, xs in groups]
+    page = fill('takes-promos.html', w)
+    assert page.count('/*TAKES*/null') == 1
+    (out / 'index.html').write_text(page.replace('/*TAKES*/null', inline({'stations': [{'key': s['key'], 'call': s['call'], 'name': s['name'], 'voice': s['voice'], 'groups': gs}]})), encoding='utf-8')
+    print(sum(len(g['takes']) for g in gs), 'introductions in', out)
 
 
 ZONES = {'et': 'Eastern', 'ct': 'Central', 'mt': 'Mountain', 'pt': 'Pacific'}
@@ -297,6 +369,9 @@ PROMOS = {'season': 'The season', 'serials': 'Christmas serials', 'science': 'Ho
           'legal': 'Legal IDs', 'sweeper': 'Sweepers', 'signon': 'Sign-on', 'signoff': 'Sign-off'}
 OPENED = ('shows', 'kinds', 'children', 'scifi', 'ghosts', 'sacred')  # the lines an opener goes before
 JOIN = 0.35  # seconds between two recordings played as one line, as the page joins them
+PROMO_SEARCH = ("A listening page for a radio site's recorded promo announcements, station by station. "
+                "Each line plays in up to four time-zone versions, "
+                "with buttons to approve a take or mark it for a redo with a note, and a summary to copy. A review sheet for voice-over takes.")  # what the page is, for the artifacts' search
 
 
 def promos(a):
@@ -330,7 +405,7 @@ def promos(a):
                 note = f"Before its longest line: up to {ts[0]['end'] + JOIN + max(after):.1f} s" if after else ''
             gs.append({'key': g, 'label': PROMOS.get(g) or NEWS.get(g, g), 'note': note, 'takes': ts})
         st.append({'key': s['key'], 'call': s['call'], 'name': s['name'], 'voice': s['voice'], 'groups': gs})
-    page = fill('takes-promos.html', w)
+    page = fill('takes-promos.html', {'search': PROMO_SEARCH, **w})
     assert page.count('/*TAKES*/null') == 1
     (out / 'index.html').write_text(page.replace('/*TAKES*/null', inline({'stations': st})), encoding='utf-8')
     print(sum(len(t['takes']) for s in st for t in s['groups']), 'takes for', len(st), 'stations in', out)
@@ -339,7 +414,7 @@ def promos(a):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__.split('\n\n', 1)[1])
     sub = ap.add_subparsers(dest='kind', required=True)
-    for kind, fn, src in [('audition', audition, 'RENDER_DIR'), ('takes', takes, 'RECORDING_DIR'), ('beds', beds, 'RUN_DIR'), ('jingles', jingles, None), ('promos', promos, 'RECORDING_DIR'), ('sounders', sounders, 'RUN_DIR'),
+    for kind, fn, src in [('audition', audition, 'RENDER_DIR'), ('takes', takes, 'RECORDING_DIR'), ('beds', beds, 'RUN_DIR'), ('jingles', jingles, None), ('promos', promos, 'RECORDING_DIR'), ('intros', intros, 'RECORDING_DIR'), ('sounders', sounders, 'RUN_DIR'),
                           ('news', news, 'STORE_DIR')]:
         p = sub.add_parser(kind)
         if src:

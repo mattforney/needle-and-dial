@@ -317,6 +317,9 @@ catalogs hold no weeks yet.
   it is, then a colon, and no stretch of spots plays two of the same sponsor's. One that opens with a slate (a voice
   naming the spot for the station's engineer, never meant for the air) starts past it. A week drafted keeps the spots it
   was drafted with, in its snapshot, and one with no draft carries none.
+  KOTW's are its own alone: 71 of the commercials WKLC in West Virginia ran in 1999 (`picks_kotw.json`), and the
+  announcements of WEMP's from 1977 on, nearer its years. A run of spots for one time of the year carries its days (`w`)
+  and airs only on them: KOTW's Christmas commercials, from 20 November to 24 December.
 
   **The news** (built: `newsBlock` in `src/engine/06-talk.js`; Matt's calls of 10 Dec 2026, in the doc "840: WEMP and
   KOTW, imaging and a sample news day"). A station whose line in `src/stations.json` names its newscast (`news`: WEMP's
@@ -333,6 +336,15 @@ catalogs hold no weeks yet.
   the shows never move for it. In the draft of the week of 21 Dec 2026, most hours get both. The exceptions: the half
   hour's news fits no break in Heather Wade's, Midnight in the Desert's or RM World Travel's hours, and only 6 of
   Imus's 15; and the top of the hour's fits only about half of Heather Wade's hours, where her own breaks are short.
+
+  **The daytimer's news** (built: `dayNews` in the same file; Matt's calls of 10 and 11 Dec 2026 for KOTW). A station
+  whose line gives its newscast's times too (`newsAt`, Central, Monday to Friday) keeps a small-town station's order. At
+  every top of the hour, after the legal ID: NND News Radio 2:00, about a minute of commercials, its own news 3:00 where
+  the hour is one of its times (KOTW's 4 and 5 PM), its weather 1:00, and then whatever fill the program's break has room
+  for. At its other times (6:45, 7:45, 8:45 AM and 12:15 PM) its own newscast airs in the break that holds it there. A
+  show marked `nn`, a ball game, carries none of it, as a real station's games preempt the network: the legal ID on the
+  hour, and the news again once the game is over. A newscast that sign-on or sign-off would cut doesn't play. KOTW's line
+  doesn't name its newscast yet: it waits for KOTW News's recorded opens and closes and its first week of copy.
 
   **A show on its own points** (Matt's calls of 11 and 12 Dec 2026: real clocks can't be had for shows long off the
   air, so measure the recordings and make our own). Where a slot's pieces carry `due`, the seconds after the slot's
@@ -490,6 +502,88 @@ catalogs hold no weeks yet.
   is in the catalog. `research/wemp/week.md` is the last week drafted, for reading. Drafted one week at a time, a week's
   choices can differ from what one run over several weeks gives: the run picks the first week's Monday midnight hour
   after its own Sundays, and a week drafted alone picks it first, so its Sundays keep clear of it.
+- **KOTW's lineup** (Matt's calls of 9 to 12 Dec 2026, and of 22 Dec on the six questions in the doc "KOTW's daytime
+  lineup"), Central: a small town's full-service station, made of other small towns' own shows, music for much of the
+  day. `blocks()` in `tools/kotw_week.py` is the week, as the season and the sun have it, and `tools/kotw_shows.py` says
+  which of the survey's recordings are each show's (`research/kotw/heard.md` is what each show is).
+  - *Weekdays:* Good Morning Clarksville (WJZM, Clarksville, Tennessee, 2013 to 2016) to 9 AM, joined in progress at the
+    sign-on; Dial a Deal, WKAC's swap shop (Athens, Alabama, 2010 and 2011), at 9; Your Town's interviews (KBND, Bend,
+    Oregon) and the day's half hour at 10; the day's local hour at 11 (Valley Talk only from mid-April to September, the
+    months all its recordings are from; till then WJZM's Mind Your Business has its Tuesdays, and a football coach or the
+    kitchen its Thursdays); a farm report, Today in History, a local feature and Voices of the Tri-States (KDTH,
+    Dubuque, Iowa) at noon; the day's records from 1 to 4, a
+    kind a day (every other Monday tapes of other small towns' stations, 1993 to 2024, and every other Wednesday an old
+    tape of a country station's first, 1991 to 2012); The Rest of the Story, KORN's sports (Mitchell, South Dakota) and
+    60-Second Science at 4; Sports Talk (WJZM) on Monday and Thursday, the day's records on the others; and as the days
+    lengthen, a radio play at 6, or an Iowa ball game on summer Tuesdays and Fridays.
+  - *Saturday:* bluegrass, KDTH's high school coaches at 8 while their teams play (late August to mid-February), the
+    swap shop, the kitchen, the garden, Tailgate Talk, the season's high school game at 1, and records after it.
+    *Sunday:* Standard Time, church and gospel records from 8 to 10, old records, a game at 1 (from April to early
+    October a White Sox broadcast of the 1970s, near the date it was played: Matt's call of 22 Dec 2026), then a
+    countdown or more old records, by turns, and from March The Big Broadcast.
+  - *Left out:* interviews with politicians, candidates' debates and ballot measures, by what each recording's own
+    description says as well as its title (`OFFICE`), and by what's said in it once it's measured; Tennessee Valley
+    Spotlight's years of three hosts, mostly one-sided politics (Matt took Ali Turner's own hours, each checked first:
+    47 of 91 stay); hours argued on medical claims; and five of the 44 White Sox tapes, which aren't a whole game.
+- **Which episode airs** (`pick()`). The one dated nearest the day in the year, on its own weekday where it can be, so a
+  show talks of the season it's heard in; a holiday's own shows stay with the holiday; one dated later in the month is
+  kept for its own week, and one from before Christmas isn't played after it, where there's another (`apart()`); and a
+  set with no dates goes on in its order. What fills out an hour is from within 45 days of the day in the year
+  (`SEASON`), or it isn't played: an interview is about what's coming up. So is a farm report, and a Chamber of Commerce
+  note (`TIMELY`): there are 40 of the one and 46 of the other, and noon goes without rather than hear one again within
+  four months. Five of WPXN's 23 tapes cover its afternoon at their own hours; between those, one from the middle of the
+  day plays as records do (`MIDDAY`). A show heard on several days of a week has its episodes given out together
+  (`strips()`). None airs again until all of its show has, and four months on. Many a recording is on the Archive two or
+  more times over, under other names or in other items: `tools/kotw_shows.py` keeps one of each.
+- **Where a show stops** (Matt's calls of 11 and 18 Dec 2026: he can't hear every recording to set its breaks, so
+  they're measured, and he hears short clips). `research/kotw/measure.py` measures each recording on GitHub's servers
+  (`library-survey.yml`'s `kotwclocks_` parts): its level and its silences, how unlike the sound and the notes before
+  each second are to those after it, what in it recurs in the station's other recordings, and from a speech recognizer
+  when each sentence starts and ends, how surely it was heard and what kind of thing it says (a break coming, a price, a
+  forecast, the time, an office or an election). The words themselves aren't kept, only a mark for each sentence by
+  which the same one is known in another recording. `tools/kotw_points.py` finds from those what isn't the show (its own
+  station's commercials and the network's news) and the places where KOTW may break in, each with what stopping there
+  costs: least where the show's own breaks were, where a song gives way to the host, and between one song and the next,
+  whether there's a silence there or one fades into the other (`faded()`); more at the end of a sentence, by how long
+  the pause after it is; most after the words that bring a song on, which belong with it; and never inside a song or a
+  sentence. It tells talk from singing by how surely the recognizer heard the words, how fast they came and the quiet
+  between them (`spoken()`). Its findings are in `research/kotw/points.json`; `heard.json` beside it has the calls made
+  from the transcripts or by ear, which stand over them: a recording's breaks (`cut`, all of them, the finder's put
+  aside), where it ends (`end`), its first second's own time of day (`own`), a talk show's day of nothing but records
+  (`records`), a place to stop, or one not to (`at`: a song's spoken lines sound like a host back after it), and one to
+  leave out, with why, or to keep though the finder would leave it out (`out`). The finder takes about one place in ten
+  wrong, so a drafted week's stops are read, the words on either side of each, before it airs (a round of `edges` in
+  `research/kotw/listen.json`), and the bad ones put right there. A morning show's local news goes with its breaks where
+  it names people in trouble with the police, in an accident or lately dead: it was that week's news in that town, and
+  they are private people. A show its station posted without its breaks isn't cut; but some of Your Town's have KBND's
+  left in, so whatever reads like one there is marked (`ask`), and a week that plays it doesn't pass the test until
+  someone has read it and settled it in `heard.json`. An interview whose guest turns out to hold an office, or to be
+  running for one, is marked too (`out`, `office()`), and the drafter passes it over.
+- **How an hour is laid out** (`tools/kotw_layout.py`). Matt's rule: the news, a minute of commercials and the weather,
+  "then adding commercials and fillers as necessary so the programming fits within hour-long blocks". Every stretch of a
+  show gets the second it's due (`due`, above), with the hour's news, KOTW News' own times and the breaks between them:
+  no break under 44 seconds or over five and a half minutes where it can be helped, no more than six in an hour, and no
+  less than a minute of a show between two. A show too long for its hour goes without a stretch between two good places
+  to stop, or without its end; one too short is filled out by a feature. A morning show and an all-day tape keep their
+  own clocks, so the time a host gives is right to a few minutes. One already under way at the sign-on comes in at the
+  best place of the next few minutes, after commercials (`joined()`). A feature fills five minutes or more their own
+  breaks leave empty (one from near its own time of year, or pets for adoption from any); a ball game plays whole, the
+  legal ID alone on the hour, unless the sunset ends it.
+- **Introductions** (Matt's call of 22 Dec 2026). Those shows say their own call letters and run their own towns' local
+  commercials, so the break before each one introduces it, every time: "From WKAC in Athens, Alabama, as it aired in
+  2011." It's two recordings of KOTW's announcer, joined as a promo's parts are (`introTake` in
+  `src/engine/02-breaks.js`): the town's (`from`, from the show's `fr` in the catalog) and the year's (`aired`, from the
+  slot's date), or for a show with no date "by way of the Internet Archive"; and after the swap shop's, a third asking
+  not to call (`after`, the show's `af`), as its callers gave their own phone numbers. `town()` in
+  `tools/kotw_shows.py` says which shows have one: not a network's or a syndicated show, made to be heard anywhere. The
+  lines are in `tools/voices/scripts.txt`, one for every town and year those shows have (`tools/test_kotw_week.py` holds
+  the two together), and `tools/review/build.py intros` makes the page Matt hears them on. Until they're approved, or
+  where one is missing, the break has its sweeper.
+- **Checking it.** `python3 tools/kotw_week.py MONDAY` drafts a week into `catalog/kotw.json` and writes
+  `research/kotw/week.md`, for reading. `tools/test_kotw_week.py` holds a year of days to the rules and drafts three
+  whole weeks, which `tools/test_kotw_air.js` plays through the engine, every stretch of every show to its second.
+  `research/kotw/clips.py` makes the page Matt checks a week by, in a branch preview's build at `listen/kotw.html`: the
+  seconds on either side of a few of each show's stops, one clip after another.
 - **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
   `src/engine/06-sun.js` says which has 840 at a moment. The page's dial, seek, presets, rows and tuning see only the
   station that has it, so 840 changes hands on its own: a listener on 840 hears one station stop and the other start,

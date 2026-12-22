@@ -789,7 +789,7 @@ for (const S of STATIONS) {
 // (on 3 Dec CI found WGPN playing 136 s of interval signal after a record that wouldn't load: before this, about one
 // short gap in seven on the Gramophone and one in four on the Jukebox got none).
 for (const S of STATIONS) {
-  const items = (S.type === 'music' ? [S.songs] : S.fill.map(([name]) => name)).flatMap((n) => P[n] || []);
+  const items = (S.type === 'music' ? [S.songs] : S.fill.map(([name]) => name)).flatMap((n) => P[n] || []).concat((P['talkfill_' + S.key] || []).filter((x) => !x.days)); // a talk station's own commercials too
   let none = 0, tries = 0;
   for (const secs of [60, 90, 120, 150, 240]) if (items.some((x) => x.d <= secs)) for (let seed = 1; seed <= 100; seed++) { tries++; if (!fillerFor(S, P, secs, seed).length) none++; }
   if (none) bad(`fillerFor ${S.key}: no filler in ${none} of ${tries} short gaps that something in the pool fits`);
@@ -1001,6 +1001,14 @@ for (const S of STATIONS) {
   if (!op || op.id !== 'opener+promo-shows' || Math.abs(op.parts[1].at - (1.7 + PROMO_JOIN - 0.3)) > 1e-9 || Math.abs(op.end - (op.parts[1].at + 5)) > 1e-9) bad(`promos: the opener before its line, a breath apart (${op && op.id})`);
   if (promoTake(a, { pr: ['saturday', 'dragnet', 0] }, 'et') !== null || promoTake({ ...a, promo: [...a.promo, { id: 'promo-saturday-et', p: 'saturday', z: 'et', end: 2.6, v0: 0.3 }] }, { pr: ['saturday', 'suspense', 0] }, 'et') !== null) bad('promos: no promo without its line or its name');
   if (annChoose(a, { k: 'imaging', n: 0, pr: ['shows', '', 1] }, 11).id !== 'opener+promo-shows' || annChoose(a, { k: 'imaging', n: 0, pr: ['shows', '', 1] }, 6).id !== 'sweeper-1') bad('promos: a promo that fits its break, the sweeper where it doesn\'t');
+  // Introductions (KOTW's, Matt's call of 22 Dec 2026): a town, its year closer after it than a promo's parts, and what's
+  // said after them; a show with no year by way of the Archive; the sweeper where a recording is missing or they don't fit.
+  const { introTake, INTRO_JOIN } = api, at0 = (x) => x.toFixed(3);
+  const kn = { from: [{ id: 'from-wkac', nm: 'wkac', end: 2.8, v0: 0.2 }], aired: [{ id: 'aired-2011', nm: '2011', end: 2.1, v0: 0.2 }, { id: 'aired-archive', nm: 'archive', end: 2.2, v0: 0.2 }], after: [{ id: 'after-dial', nm: 'dial', end: 3, v0: 0.2 }], sweeper: a.sweeper };
+  const it = introTake(kn, { fr: ['wkac', '2011', 'dial'] }), says = (fr, room) => annChoose(kn, { k: 'imaging', n: 0, fr }, room).id;
+  if (!it || it.id !== 'from-wkac+aired-2011+after-dial' || at0(it.parts[1].at) !== at0(2.8 + INTRO_JOIN - 0.2) || at0(it.parts[2].at) !== at0(it.parts[1].at + 2.1 + PROMO_JOIN - 0.2) || at0(it.end) !== at0(it.parts[2].at + 3)) bad(`introductions: the town, its year and what's after them, in turn (${it && it.id})`);
+  if (says(['wkac', '', ''], 12) !== 'from-wkac+aired-archive') bad('introductions: a show with no year comes by way of the Archive');
+  if (says(['wkac', '1999', ''], 12) !== 'sweeper-1' || says(['kdth', '2011', ''], 12) !== 'sweeper-1' || says(['wkac', '2011', 'other'], 12) !== 'sweeper-1' || says(['wkac', '2011', 'dial'], 7) !== 'sweeper-1') bad('introductions: the sweeper where one isn\'t recorded, or doesn\'t fit');
   const t = (y, m, d) => Date.UTC(y, m - 1, d, 18) / 1000;
   const zones = [[t(2027, 1, 4), -360, 'ct'], [t(2027, 7, 4), -360, 'mt'], [t(2027, 7, 4), -420, 'pt'], [t(2027, 1, 4), -420, 'mt'], [t(2027, 1, 4), -600, 'et'], [t(2027, 1, 4), 0, 'et'], [t(2027, 7, 4), -240, 'et']];
   for (const [when, local, want] of zones) if (promoZone(when, local) !== want) bad(`promos: a clock ${local} minutes from UTC on ${new Date(when * 1000).toISOString().slice(0, 10)} should hear ${want}, not ${promoZone(when, local)}`);

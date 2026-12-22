@@ -10,6 +10,7 @@ import base64
 import datetime
 import hashlib
 import json
+import math
 import os
 import pathlib
 import re
@@ -141,9 +142,14 @@ def talk_week(lib, k):
     the weeks drafted for it: a week with no draft carries no slots, nor a daytimer's sign-on and sign-off (so, sf),
     which would put it on the air by themselves (src/engine/05-rotation.js onAir), nor the fill for its breaks (fl),
     which nothing would play. So 840's two stay off the dial until their first weeks are drafted (Matt's call of
-    19 Dec 2026: WEMP first, KOTW after it)."""
+    19 Dec 2026: WEMP first, KOTW after it). A run of spots with days of its own (w, "MM-DD" to "MM-DD") is in the weeks
+    it has a day in, and the engine keeps it to those days."""
+    first = datetime.date.fromisoformat(week_date(k))
+    days = [(first + datetime.timedelta(days=i)).isoformat()[5:] for i in range(7)]
     drafted = week_date(k) in lib['weeks']
     out = {x: v for x, v in lib.items() if x != 'weeks' and (drafted or x not in ('so', 'sf', 'fl'))}
+    if 'fl' in out:
+        out['fl'] = [g for g in out['fl'] if not g.get('w') or any(g['w'][0] <= d <= g['w'][1] for d in days)]
     out['sl'] = lib['weeks'].get(week_date(k), [])
     return out
 
@@ -589,6 +595,34 @@ def week_start(k):
     if monday < EASTERN:
         return EPOCH + k * WEEK
     return datetime.datetime.combine(monday, datetime.time(4 if _daylight_time(monday) else 5), tzinfo=datetime.timezone.utc)
+
+
+def sun_at(day, up, lat=41.0161, lon=-92.4114):
+    """When the sun rises (up) or sets at Ottumwa, Iowa, on a date there: NOAA's equations, worked as the engine works
+    them (src/engine/06-sun.js, sunAt)."""
+    D, m = (day - datetime.date(1970, 1, 1)).days, 720.0  # m: minutes after 00:00 UTC of the day
+    rad, deg = math.radians, math.degrees
+    for _ in range(4):
+        t = (D + 2440587.5 + m / 1440 - 2451545) / 36525  # Julian centuries from J2000
+        L0, M = (280.46646 + t * (36000.76983 + t * 0.0003032)) % 360, 357.52911 + t * (35999.05029 - 0.0001537 * t)
+        e, om = 0.016708634 - t * (0.000042037 + 0.0000001267 * t), 125.04 - 1934.136 * t
+        C = math.sin(rad(M)) * (1.914602 - t * (0.004817 + 0.000014 * t)) + math.sin(rad(2 * M)) * (0.019993 - 0.000101 * t) + math.sin(rad(3 * M)) * 0.000289
+        lam = L0 + C - 0.00569 - 0.00478 * math.sin(rad(om))
+        eps = 23 + (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60 + 0.00256 * math.cos(rad(om))
+        dec, y = deg(math.asin(math.sin(rad(eps)) * math.sin(rad(lam)))), math.tan(rad(eps / 2)) ** 2
+        eqt = 4 * deg(y * math.sin(2 * rad(L0)) - 2 * e * math.sin(rad(M)) + 4 * e * y * math.sin(rad(M)) * math.cos(2 * rad(L0))
+                      - 0.5 * y * y * math.sin(4 * rad(L0)) - 1.25 * e * e * math.sin(2 * rad(M)))
+        ha = deg(math.acos(math.cos(rad(90.833)) / (math.cos(rad(lat)) * math.cos(rad(dec))) - math.tan(rad(lat)) * math.tan(rad(dec))))
+        m = 720 - 4 * (lon + (ha if up else -ha)) - eqt
+    return datetime.datetime(1970, 1, 1, tzinfo=datetime.timezone.utc) + datetime.timedelta(days=D, minutes=m)
+
+
+def daytimer_day(day):
+    """KOTW's day on the air for a date in Ottumwa: its sign-on and sign-off (UTC), the first whole minute at or after
+    sunrise and the last at or before sunset (src/engine/06-sun.js, daytimerDay)."""
+    up, down = sun_at(day, True), sun_at(day, False)
+    whole = up.replace(second=0, microsecond=0)
+    return whole if whole == up else whole + datetime.timedelta(minutes=1), down.replace(second=0, microsecond=0)
 
 
 def week_index(when):

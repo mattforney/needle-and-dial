@@ -5,7 +5,16 @@ Many of the small stations' shows are known only by a host's name or by letters 
 show plays records, runs commercials or says whose town it's in decides if it suits KOTW. Matt can't hear them all (his
 word of 18 Dec 2026), so this reads the last round in research/kotw/listen.json, a list of [what it is, the Archive's
 item] (the rounds before it have been heard), takes the opening and two later stretches of each item's longest MP3, and
-writes down what is said there, with how much of each stretch is speech: a stretch of music mostly isn't.
+writes down what is said there, with how much of each stretch is speech: a stretch of music mostly isn't. A round may ask
+more of an item in a third place: {"file": "..."}, one recording of a set, by its name; {"every": 360}, a closer
+listen: a minute every so many seconds, and the last minute, which says whether a recording is whole; {"last": 600}, its
+last so many seconds, every sentence with its time: where a ball game ends and something else on the tape begins;
+{"parts": [[5460, 6180]]}, the same of some stretches of it, from and to in seconds; {"edges": [[892.0, 1025.3]]}, the
+places KOTW stops it and brings it back: the words of the last seconds before each stop and of the first after each
+return, which say whether someone is cut off or a commercial left in (null for the side of an opening or an end that
+has none); and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the
+first words of each minute, the sentences that say where a show breaks, what time it is or what's coming, and the
+stretches with no words in them.
 
 The words go to the run's log and nowhere else. They are the broadcasters', their callers' and now and then a song's, and
 nothing here needs them once a show is known, so none of them is committed. Telephone numbers are blotted even there: a
@@ -32,6 +41,13 @@ UA = 'radio-program-survey/1.0'
 MODEL, REVISION = 'Systran/faster-distil-whisper-small.en', 'ef77d90526ccd62cde3808ee70626a01e5cf83e4'
 SR = 16000
 OPENING, STRETCH, LATER = 150, 75, (0.35, 0.7)  # seconds of the opening, seconds of each later stretch, and how far in those start
+MINUTE = 60  # seconds of each stretch of a closer listen
+EDGE = 10  # seconds heard on either side of a stop
+CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
+CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
+FULLSTOP = re.compile(r"[.?!][\"')\]\u2019\u201d]*$")
+SHORTENED = re.compile(r"[A-Z]\.|(?:[ap]\.m|[A-Z]\.[A-Z]|mr|mrs|ms|dr|st|jr|sr|vs|rev|sgt|capt|col|gen|lt|prof|sen|gov|rep|ft|mt|etc)\.|.*\.\.\.", re.I)  # a full stop that needn't end a sentence
+BREATH, RUNS_ON = 0.5, 15  # seconds between two words that are a pause; and how long a sentence goes on without a full stop
 DIGIT = r'(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)'
 PHONE = re.compile(r'(?<!\d)(?:\+?1[-. ,]{1,2})?(?:\(?\d{3}\)?[-. ,]{0,2})?\d{3}[-. ,]{1,2}\d{4}(?!\d)|(?<!\d)\d{7,11}(?!\d)|\b' + DIGIT + r'(?:[-, ]+' + DIGIT + r'){6,}\b', re.I)
 
@@ -40,9 +56,30 @@ def blot(text):
     return PHONE.sub('[number]', text)
 
 
-def stretches(secs):
+def sentences(segments):
+    """What the recognizer heard, its segments with each word's time, as sentences: [when the first word starts, when the
+    last ends, the text, how sure it was of the words (0 to 1), whether the sentence is over there]. Its segments stop
+    where it lost count as often as where the speaker stopped, so a sentence runs on through them to a full stop with a
+    new one after it; one without is broken off at a pause between two of them, or once it has gone on a while."""
+    words = [(w, k == len(s.words) - 1) for s in segments for k, w in enumerate(s.words or ())]
+    out, run = [], []
+    for k, (w, last) in enumerate(words):
+        run.append(w)
+        text, then = w.word.strip(), words[k + 1][0] if k + 1 < len(words) else None
+        pause = then.start - w.end if then else HUSH
+        over = bool(FULLSTOP.search(text)) and (then is None or not then.word.strip()[:1].islower()) and (pause >= BREATH or not SHORTENED.fullmatch(text))
+        if over or then is None or (last and (pause >= BREATH or w.end - run[0].start >= RUNS_ON)):
+            out.append([run[0].start, w.end, ''.join(x.word for x in run).strip(), sum(x.probability for x in run) / len(run), over])
+            run = []
+    return out
+
+
+def stretches(secs, every=0):
     """Where to listen: (start, seconds) of the opening and, in a recording long enough, of the later stretches."""
     out = [(0, min(OPENING, secs))]
+    if every:
+        end = int(secs) - MINUTE
+        return out + [(t, MINUTE) for t in range(every, end - MINUTE, every)] + ([(end, MINUTE)] if end > OPENING else [])
     return out + [(round(secs * at), STRETCH) for at in LATER if secs * at > OPENING and secs * at + STRETCH < secs]
 
 
@@ -68,25 +105,66 @@ class Listener:
         return ' '.join(s.text.strip() for s in said), speech
 
 
-def longest(md):
-    """An item's longest recording that anyone may play."""
-    can = [f for f in library.once(library.files(md)) if not f['private']]
-    return max(can, key=lambda f: f['secs']) if can else None
+def outline(listener, ident, name, secs, start=0, every=False):
+    """A recording heard through from start, a line at a time: [minutes:seconds] and the first words of each minute, a
+    sentence that marks a break, the time or what's next (starred), and each stretch without words; or every sentence."""
+    stamp = lambda t: f'{int(t // 60)}:{t % 60:04.1f}' if every else f'{int(t // 60)}:{int(t % 60):02d}'  # noqa: E731
+    minute, last = -1, float(start)
+    for at in range(int(start), int(secs), CHUNK):
+        said, _ = listener.model.transcribe(audio(ident, name, at, min(CHUNK, secs - at)), language='en', beam_size=1, condition_on_previous_text=False, vad_filter=True, word_timestamps=True)
+        for a, b, text, *_ in sentences(said):
+            a, b, text = at + a, at + b, blot(text)
+            if a - last >= HUSH:
+                yield f'[{stamp(last)} to {stamp(a)}, no words]'
+            if CUE.search(text):
+                yield f'[{stamp(a)}*] {text}'
+            elif every:
+                yield f'[{stamp(a)}] {text}'
+            elif int(a // 60) > minute:
+                yield f'[{stamp(a)}] {" ".join(text.split()[:WORDS])}'
+            minute, last = max(minute, int(a // 60)), b
+    if secs - last >= HUSH:
+        yield f'[{stamp(last)} to {stamp(secs)}, no words]'
+
+
+def edge(listener, ident, name, stop, back):
+    """A line for one place KOTW stops a recording and brings it back: when, and the words on either side with the share of
+    those seconds that is speech."""
+    stamp = lambda t: f'{int(t // 60)}:{t % 60:04.1f}'  # noqa: E731
+    sides = [None if stop is None else (max(0, stop - EDGE), min(EDGE, stop)), None if back is None else (back, EDGE)]
+    heard = [listener.hear(audio(ident, name, *x)) if x else None for x in sides]
+    return f"[{stamp(stop) if stop is not None else 'opens'} > {stamp(back) if back is not None else 'ends'}] " + ' || '.join(f'({x[1]:.0%}) {blot(x[0])}' if x else '-' for x in heard)
+
+
+def longest(md, named=''):
+    """An item's longest recording that anyone may play, or the one of this name, or the longest of those with it in theirs."""
+    can = [f for f in library.once(library.files(md)) if not f['private'] and named in f['name']]
+    return max(can, key=lambda f: (f['name'] == named, f['secs'])) if can else None
 
 
 def main(k, of):
     with open(os.path.join(HERE, 'listen.json'), encoding='utf-8') as f:
         todo = json.load(f)[-1][k - 1::of]
     listener, t0 = Listener(), time.time()
-    for what, ident in todo:
+    for what, ident, *more in todo:
+        ask = more[0] if more else {}
         try:
             md = archive.metadata(ident, UA, post=library.scrub)
-            f = longest(md)
+            f = longest(md, ask.get('file', ''))
             if not f:
                 print(f'\n## {what} | {ident} | nothing in it plays', flush=True)
                 continue
             print(f'\n## {what} | {ident} | {library.item(md)["title"][:90]} | {f["name"][:90]} | {int(f["secs"] // 60)}:{int(f["secs"] % 60):02d}', flush=True)
-            for start, secs in stretches(f['secs']):
+            if ask.get('edges'):
+                for stop, back in ask['edges']:
+                    print(edge(listener, ident, f['name'], stop, back), flush=True)
+                continue
+            if ask.get('through') or ask.get('last') or ask.get('parts'):
+                for start, end in ask.get('parts') or [(0 if ask.get('through') else max(0, int(f['secs']) - ask['last']), f['secs'])]:
+                    for line in outline(listener, ident, f['name'], min(end, f['secs']), start, every=not ask.get('through')):
+                        print(line, flush=True)
+                continue
+            for start, secs in stretches(f['secs'], ask.get('every', 0)):
                 said, speech = listener.hear(audio(ident, f['name'], start, secs))
                 print(f'[{int(start // 60)}:{int(start % 60):02d}, {speech:.0%} speech] {blot(said)}', flush=True)
         except Exception as e:  # noqa: BLE001  (an item gone, or a file that won't decode: say so and go on)
