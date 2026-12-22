@@ -968,6 +968,12 @@
 ["Tailgate Talk, 2016-01-02", "TailgateTalk01-02-16", {"file": "Tailgate Talk.mp3", "parts": [[1140, 1440], [1590, 2190]]}],
 ["Voices of the Tri-States, 2019-12-30", "vottsdecember302019", {"file": "VOTTS-DECEMBER 30, 2019.mp3", "parts": [[276, 470]]}],
 ["Your Town, 2011-12-06", "1110KbndYourTown12-6-11MountainViewHighSchoolFootball", {"file": "Yt1206MtnViewFootball.mp3", "parts": [[70, 125], [1140, 1153]]}],
-["Oldies and soft hits, 2015-01-17", "scotty-hart-wlng-fm-sag-harbor-ny-january-17-2015-may-30-2015-unscoped", {"file": "Scotty Hart, WLNG-FM Sag Harbor, NY January 17, 2015-May 30, 2015 (Unscoped).mp3", "parts": [[2720, 2805], [2940, 2995], [5145, 5205]]}]
+["Oldies and soft hits, 2015-01-17", "scotty-hart-wlng-fm-sag-harbor-ny-january-17-2015-may-30-2015-unscoped", {"file": "Scotty Hart, WLNG-FM Sag Harbor, NY January 17, 2015-May 30, 2015 (Unscoped).mp3", "parts": [[2720, 2805], [2940, 2995], [5145, 5205]]}],
+["Rock and Roll Memory Time, 1994-01-02", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94-2  Rockabilly Unscoped.mp3", "edges": [[2021.3, 2088.2]]}],
+["The Bluegrass Preservation Society", "bluegrass-radio-show", {"file": "Bluegrass_RadioShow_006.mp3", "edges": [[1854.5, null], [null, 1854.5], [3211.3, null]]}],
+["Standard Time, 2010-01-03", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "edges": [[null, 5463.2]]}],
+["Cooking with Julia, 2013-12-28", "131228GARLING", {"file": "131228 GARLING.mp3", "edges": [[1237.1, 1237.1]]}],
+["Your Town, 2013-01-15", "1110KbndYourTown11513", {"file": "Yt130115Odot.mp3", "edges": [[285.3, 285.3]]}],
+["Rockin' in Rhythm, 2019-01-10", "RockinInRhythm", {"file": "ksav-cummings-011019.mp3", "edges": [[1000.5, 1000.5], [2010.1, 2010.1]]}]
 ]
 ]
