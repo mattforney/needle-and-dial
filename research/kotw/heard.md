@@ -129,6 +129,8 @@ Tapes of small stations with the records left in, most of them posted by collect
 | KWPC 860, Muscatine, Iowa, March 2024 | Older country, local news, today's national commercials | 0:17 to 0:37 a file | |
 | KWMT, Fort Dodge, Iowa, 2023 and 2025 | Older country, few breaks | 1:03 | |
 | KKOW 860, Pittsburg, Kansas, 28 November 2012 | Older country by request, feed-store commercials, a Christmas song | 1:03 | Weekdays, noon |
+| WXXQ 98.5, Freeport and Rockford, Illinois, 1996 and 1997 | Hot country with contests, callers' requests and local commercials: a Friday night and a countdown posted by their host, and a breakfast show with a forecast every ten minutes | 1:30 to 2:04 | Evenings, and a weekday from 7 AM |
+| WOW, Omaha, Nebraska, August 1991 | Radio Ranch: country late on a Sunday, local news at 11 | 1:33 | Sunday, 10:30 PM to midnight |
 
 Not for KOTW: KYTC, Northwood, Iowa (its long file is an American Top 40 rerun), KSOU, Sioux Center, Iowa (current hits, late at night), the item called KDCQ, Coos Bay (its longest file is a Knoxville station).
 
