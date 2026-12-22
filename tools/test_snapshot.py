@@ -102,6 +102,22 @@ with tempfile.TemporaryDirectory() as tmp:
         pass
     check(ndlib.dump_snapshot({'from': 'x', 'exclude': [], 'catalog': {'a': 1, 'b': {'c': '|'}}}).count('\n') == 4, 'one station per line')
 
+    # A talk station on the air by a week with no lineup for it (WEMP's weeks are drafted one at a time) is said, and the
+    # week drafted all the same; not before its first week, nor with a lineup (audit O15, 21 Dec 2026).
+    def said(k, lineup):
+        err = io.StringIO()
+        cat['wemp'] = {'k': 'wemp', 'sl': lineup}
+        with contextlib.redirect_stderr(err):
+            made = run('--week', ndlib.week_date(k), now='2027-01-01T12:00Z')
+        del cat['wemp']
+        (snapshot.SNAPSHOTS / f'{ndlib.week_date(k)}.json').unlink()
+        return bool(made), err.getvalue()
+    first = ndlib.date_week(ndlib.STARTS['wemp'])
+    made, text = said(first, [])
+    check(made and f'WEMP has no lineup for the week of {ndlib.week_date(first)}' in text, f'a week with WEMP on the air and no lineup says so, and is drafted: {made}, {text!r}')
+    for k, lineup, what in ((first, [{'a': 0}], "WEMP's first week with its lineup"), (first - 1, [], "the week before WEMP's first")):
+        check(said(k, lineup) == (True, ''), f'{what} says nothing: {said(k, lineup)}')
+
 # Levels and the hold list in drafts: carried, compared, and written one Archive item per line.
 with tempfile.TemporaryDirectory() as tmp:
     snapshot.SNAPSHOTS = ndlib.SNAPSHOTS = pathlib.Path(tmp, 'snapshots')
@@ -130,6 +146,11 @@ with tempfile.TemporaryDirectory() as tmp:
     lv.write_text(json.dumps({'items': {'item-a': {'x.mp3': [1, 0, 9]}, 'item-z': {'y.mp3': [1, 0, 9]}}}))
     check(ndlib.catalog_levels({'one': {'i': 'item-a', 'e': ['x.mp3|60']}}, lv) == {'item-a': {'x.mp3': [1, 0, 9]}}, 'catalog_levels keeps only the items the catalog plays')
     check(ndlib.catalog_levels({}, pathlib.Path(tmp, 'none.json')) == {}, 'no levels table, no levels')
+    # The items a catalog names, however it names them: a field of a line, part of one, a short name; not one that shares
+    # only its two ends with others.
+    text = json.dumps({'a': ['a-long-item-name-1|x', 'http://x/another-long-item-name-2/f.mp3|9'], 'b': {'i': 'abc'}})
+    names = ['a-long-item-name-1', 'a-long-item-name-2', 'abc', 'abd', 'another-long-item-name-2', 'nowhere-in-the-catalog']
+    check(ndlib.named_in(text, names) == [n for n in names if n in text] == ['a-long-item-name-1', 'abc', 'another-long-item-name-2'], f'named_in finds the names in the text, as a search would: {ndlib.named_in(text, names)}')
     hp = pathlib.Path(tmp, 'held.json')
     hp.write_text(json.dumps({'files': {'b/2.mp3': 'damaged', 'a/1.mp3': 'upheld report'}}))
     check(ndlib.held(hp) == ['a/1.mp3', 'b/2.mp3'] and ndlib.held(pathlib.Path(tmp, 'none.json')) == [], 'held reads the hold list')

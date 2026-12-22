@@ -72,7 +72,8 @@ and its content.
 The recordings go on the `news-audio` branch (`tools/news/store.py`), not on `main`: a day is some 3 MB, every day of
 the year, more than `main` could hold for long (`tools/test_repo.py`). The branch holds the days still to air and the
 last three weeks, with a manifest of each day's pieces: the text read, the copy's hash, the file, where its voice ends,
-and the time the piece takes in its break. Each run replaces the branch with what it keeps, so it has no history.
+and the time the piece takes in its break. A recording replaced after its week was drafted stays too, until that week is
+over, since the draft still names it. Each run replaces the branch with what it keeps, so it has no history.
 
 ## Matt's read, then the air
 
@@ -92,8 +93,10 @@ lists each day in `catalog/news.json` (a pull request, merged by Matt): its piec
 recording, where its voice ends, and the time it takes. A day goes in only whole, recorded from its copy as it stands
 (its hash), with no piece too long. The weekend job's snapshot of the week takes the week's days in
 (`tools/ndlib.py news_week`), and the build fetches the files they name from the `news-audio` branch into
-`audio/news/`, which isn't committed (`tools/build.py news_audio`). A week naming a file the branch hasn't isn't
-published; the site keeps the build before.
+`audio/news/`, which isn't committed (`tools/build.py news_audio`). It checks each file's content against the digits in its
+name, so what airs is the recording Matt heard, and takes one the branch has lost or changed from the copy the site already
+serves (audits S10 and A15, 21 Dec 2026). A week naming a file neither has isn't published; the site keeps the build before,
+and [runbook.md](runbook.md#when-the-build-cant-find-a-newscast) says what to do.
 
 So a week's news is in `catalog/news.json` before the Saturday check that drafts the week: the copy by the Wednesday
 before, Matt's read, the recording, then approval.

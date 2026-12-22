@@ -1,0 +1,3 @@
+# tools/review/build.py news, which mixes each piece of a week's news with its open and close: CI checks the page it
+# makes (tools/test_review.py, audit T16). Python 3.12 on Linux.
+numpy

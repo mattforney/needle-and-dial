@@ -34,8 +34,10 @@ on:
 permissions:
   contents: read
 
+# One survey at a time, on any branch; WEMP's weekly run waits in a line of its own (audit O15, 21 Dec 2026). GitHub keeps
+# one run waiting in a group and cancels it when another queues, so a survey elsewhere could hold the week up or cancel it.
 concurrency:
-  group: library-survey
+  group: library-survey${{ inputs.week != '' && '-week' || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -182,7 +184,8 @@ jobs:
   # checked keeps WEMP's clock), and the week into catalog/wemp.json from WEMP's first week on (tools/wemp_week.py:
   # before then, or once the week has its snapshot, it says so and drafts nothing). The week is drafted and checked
   # as the Saturday chain will draft it, in a scratch copy, before anything is saved: a week that fails isn't saved, so
-  # it can't hold up the chain's snapshot of every station.
+  # it can't hold up the chain's snapshot of every station. A week this never drafts, the Saturday chain drafts itself
+  # (archive-check.yml; docs/runbook.md says what else to do).
   week:
     needs: [parts, save]
     if: ${{ !cancelled() && inputs.week != '' && needs.parts.result == 'success' }}
