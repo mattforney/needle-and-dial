@@ -1004,5 +1004,15 @@
 ["Good Morning Clarksville, 2014-12-23", "WJZM122314gmc", {"file": "WJZM122314gmc.mp3", "parts": [[4710, 4980]]}],
 ["Good Morning Clarksville, 2013-12-23", "Wjzm122313gmc", {"file": "wjzm122313gmc.mp3", "parts": [[4830, 4920]]}],
 ["Good Morning Clarksville, 2013-12-24", "122413gmc", {"file": "122413gmc.mp3", "parts": [[5730, 5880]]}]
+],
+[
+["Your Town, 2012-12-07", "1110KbndYourTown12712", {"file": "Yt121207HighDesMuseum.mp3", "edges": [[null, 28.9]]}],
+["Good Morning Clarksville, 2014-12-24", "wjzm122414gmc", {"file": "wjzm122414gmc.mp3", "edges": [[null, 5835.8]]}],
+["Good Morning Clarksville, 2013-12-25", "122413gmc", {"file": "122413gmc.mp3", "edges": [[6792.6, 6792.6]]}],
+["Your Town, 2012-12-28", "1110KbndYourTown122812", {"file": "Yt121228Veterans.mp3", "edges": [[516.6, 516.6]]}],
+["Standard Time, 2009-12-27", "WdwsStandardTimeDec.27th2009", {"file": "12-27-09WDWS1400AMChampaignIllinois0559CST.MP3", "edges": [[7166.3, null]]}],
+["Oldies and soft hits, 2015-01-17", "scotty-hart-wlng-fm-sag-harbor-ny-january-17-2015-may-30-2015-unscoped", {"file": "Scotty Hart, WLNG-FM Sag Harbor, NY January 17, 2015-May 30, 2015 (Unscoped).mp3", "edges": [[2961.3, 2961.3]]}],
+["Standard Time, 2010-01-03", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "edges": [[null, 5880.6]]}],
+["Standard Time, 2009-12-27", "WdwsStandardTimeDec.27th2009", {"file": "12-27-09WDWS1400AMChampaignIllinois0559CST.MP3", "parts": [[7115, 7190]]}]
 ]
 ]

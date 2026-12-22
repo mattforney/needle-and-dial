@@ -452,7 +452,7 @@ class Day:
         self.t = self.on  # when the last sound was over
         for a, e, how, got in planned:
             getattr(self, how)(a * 60, min(e * 60, self.off), got)
-        self.rows = [r for r in self.rows if r[1] > self.on + 60]  # not a tape's stretches from before the sign-on
+        self.rows = [r for r in self.rows if r[1] >= self.on + LY.JOIN + LY.BRIEF]  # not a tape's stretches from before the sign-on
         if self.rows and self.rows[0][0] < self.on + LY.JOIN:
             self.rows[0] = joined(*self.rows[0], self.on + LY.JOIN)
 
