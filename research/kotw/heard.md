@@ -1,6 +1,6 @@
 # What KOTW's candidate shows are
 
-A few minutes from each of 208 recordings (`listen.json`, in four rounds) were turned into text on GitHub's servers (`listen.py`) and read on 21 and 22 December 2026, to learn what each show is and what its file names mean. Nobody has listened to a whole show yet. The words themselves aren't kept: callers give out their phone numbers, and a song's words aren't ours to print.
+A few minutes from each of some 400 recordings (`listen.json`, in nine rounds), and the last minutes or the whole of a few, were turned into text on GitHub's servers (`listen.py`) and read on 21 and 22 December 2026, to learn what each show is and what its file names mean. Nobody has listened to a whole show yet. The words themselves aren't kept: callers give out their phone numbers, and a song's words aren't ours to print.
 
 Lengths are the typical ones in `research/library/kotw_*.md`, where the counts are. "Its own time" is when the show's hosts say it aired, or its dates show; a show with time checks sounds right only at the same hour. The days and times KOTW would use, and Matt's calls on them, are in the lineup, not here.
 
@@ -38,6 +38,7 @@ Not for KOTW: LONG (politics and hard news), Grace (a Bible call-in on one churc
 | Collin Daly, Ben Harrison | The county commission | 0:55 | Weekdays, 10 AM, about twice a month |
 | Cody Gross, Allen Creasy | A high school football coach's hour | 0:55 | Thursday, 10 AM, in season |
 | Mark White | Volunteers and good works; some hours are heavy | 0:29 to 0:59 | Friday morning |
+| Tennessee Valley Spotlight, Ali Turner's hours (2019 to 2021; some posted as WKAC Monday) | Local people, history and faith, with a guest at the half hour | 0:54 | Monday, 10 AM |
 | All About Horses | Horses, with a local host and commercials | 0:30 | Monday |
 | Two Thrifty Sisters | Saving money | 0:29 | Tuesday |
 | PlayAction | Local athletes and coaches | 0:30 | Wednesday |
@@ -46,7 +47,7 @@ Not for KOTW: LONG (politics and hard news), Grace (a Bible call-in on one churc
 | Hays Mill, Stephen Moll, New Hope | Churches of Christ, a Bible lesson each | 0:28 to 0:30 | Sunday |
 | Jerrod Hester | Money and investing | 0:19 | Friday, about 9:45 AM |
 
-Not for KOTW: WKAC Monday, which is Tennessee Valley Spotlight by another name (party politics, most weeks).
+Not for KOTW: Tennessee Valley Spotlight's years with three hosts, to the spring of 2019 (party politics, most weeks); and 44 of the 91 hours Turner did alone, which argue politics, the pandemic or cures, or have a candidate or an office holder on. The other 47 are listed in `tools/kotw_shows.py`.
 
 ## KDTH 1370, Dubuque, Iowa
 
@@ -142,7 +143,7 @@ Not for KOTW: KYTC, Northwood, Iowa (its long file is an American Top 40 rerun),
 | Solid Gold Country | Older country records with short lives of the singers | 1:59 |
 | Riders Radio Theater | Riders in the Sky's western songs and comedy serial | 0:29 |
 | Country Cookin' | The Army Reserve's show: an interview, records and recruiting spots | 0:24 |
-| Mostly Music, Dusty Records, Perfectly Frank (KSAV, Internet radio) | A theme a week; comic oldies; Sinatra | 1:00 |
+| Mostly Music; Rockin' in Rhythm; The Swing Museum, Jan Eberle; Dusty Records; Perfectly Frank (KSAV, Internet radio) | A theme a week, in the first two; swing; comic oldies; Sinatra | 1:00 |
 | Sunday Morning Gospel Jubilee, WBYW, Grand Rapids, Michigan, 1993 | Southern gospel records | 3:14 |
 | Southern Gospel Today, 2018 | Southern gospel records | 1:01 |
 | The Appalachian Sunday Morning, Danny Hensley | Southern and bluegrass gospel records, made live on Sunday mornings around Claxton, Tennessee | 2:00 |
@@ -155,6 +156,10 @@ Not for KOTW: KYTC, Northwood, Iowa (its long file is an American Top 40 rerun),
 | Country Music Time | The Air Force's quarter hour: country played live, with recruiting words | 0:15 |
 
 Not for KOTW: the polka sets (internet parties, some of them crude), Silver Eagle (a file a song), Momma T's Gospel Hour (community radio, only partly gospel), the 2025 Sounds of Sinatra recording (mostly commercials), Iowa Basement Tapes (punk), Sagebrush Variety Show (satire and politics, from Boise).
+
+## The Chicago White Sox, 1970 to 1979
+
+Forty-four broadcasts in one item, some from the other team's station, most with their commercials and the talk before and after. Each was heard at its start, its middle and its end: 39 are whole. The other five: 13 April 1978 is too faint to follow; 20 September 1974, 15 April 1978 and 20 August 1972 stop before the last out (the last with two out in the ninth); and the tape of 9 April 1977 has six innings of its game and then the end of another. Fifteen of the whole ones run on into something else, and `heard.json` says where the game is over.
 
 ## Sundays
 

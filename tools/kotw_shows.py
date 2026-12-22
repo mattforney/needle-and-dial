@@ -143,9 +143,9 @@ SHOWS = {
     'softball': dict(n='High school softball', of=KDTH, src=[('kdth', ['High school softball'])], f=r'(?i)hssb|ghsbb', len=(80, 140), months=(5, 6, 7), nn=1, title=GAME),
     'volleyball': dict(n='High school volleyball', of=KORN, src=[('korn', ['High school volleyball'])], f=r'.', up=1, on={'Mitchell vs Yankton set 1 09-12.MP3': '2014-09-12'}, len=(55, 130), join='item', nn=1, title=GAME),
     'legion': dict(n='Baseball', of=KORN, src=[('korn', ['Baseball: high school, Legion, state amateur'])], f=r'.', up=1, len=(80, 175), join='item', nn=1, title=GAME),
-    # The 1970s White Sox (Matt's call of 22 Dec 2026), all 44 heard: 40 whole, one too faint to follow, and three that
-    # stop before the last out or may.
-    'sox': dict(n='Chicago White Sox baseball', of='the 1970s', src=[('games', ['Chicago White Sox games, the 1970s'])], f=r'.', skip=r'1978 04-13|1974 09-20|1978 04-15|1978 06-05', len=(95, 200), nn=1,
+    # The 1970s White Sox (Matt's call of 22 Dec 2026), all 44 heard: 39 whole, one too faint to follow, three that stop
+    # before the last out, and a tape with halves of two games.
+    'sox': dict(n='Chicago White Sox baseball', of='the 1970s', src=[('games', ['Chicago White Sox games, the 1970s'])], f=r'.', skip=r'1978 04-13|1974 09-20|1978 04-15|1972 08-20|1977 04-09', len=(95, 200), nn=1,
                 title=r'^\d{4} \d\d-\d\d (.+)\.mp3$'),
 }
 

@@ -13,18 +13,23 @@ out (kotw_layout.py) and where a recording may stop (kotw_points.py).
     posted again).
   - A break is found where the evidence for it is, a show posted without its breaks has none and stops best where they
     were, and a tape's clock is what most of the times its hosts give agree on.
-  - Every week in catalog/kotw.json passes the drafter's own checks, on recordings that are measured.
+  - Three whole weeks drafted, what isn't measured on made-up points, pass the drafter's own checks and play through the
+    engine as they were laid out (tools/test_kotw_air.js): the winter's shortest days, the week the clocks change in, and
+    one whose sunrise is about the top of the hour and whose ball games run up to the sunset.
+  - Every week in catalog/kotw.json does too, on recordings that are measured.
 
   python3 tools/test_kotw_week.py
 """
 import datetime as dt
 import json
 import math
+import multiprocessing
 import os
 import random
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -188,10 +193,59 @@ tape = {'sh': 'standard', 'f': '12-27-09WDWS1400AMChampaignIllinois0559CST.MP3',
 check(abs((KP.points(tape, {}).get('own') or 0) - (5 * 3600 + 59 * 60 + 30)) <= 30, f"a tape from 5:59:30 AM, found to start at {KP.points(tape, {}).get('own')} s")
 check('own' not in KP.points(dict(tape, sh='wlng'), {}), "a tape that keeps no clock has a start of its own")
 
-# ---- What's drafted
+# ---- Whole weeks, drafted and played
+class Made:
+    """The points of what's measured, and made-up ones for the rest: a place to stop every minute or so, one in six good."""
+
+    def __init__(self, known, lengths):
+        self.known, self.lengths = known, lengths
+
+    def get(self, key, other=None):
+        if key not in self.known and key in self.lengths:
+            r, at, t = random.Random(key), [], 30.0
+            while t < self.lengths[key] - 30:
+                at.append([round(t, 1), r.choice((0.5, 2, 3, 4, 5, 6))])
+                t += r.uniform(30, 110)
+            self.known[key] = {'d': self.lengths[key] - 1, 'cut': [], 'at': at}
+        return self.known.get(key, other)
+
+
+def played(path, *mondays):
+    """What the engine makes of a catalog's weeks: the failures, a line each."""
+    r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'test_kotw_air.js'), path, *mondays], capture_output=True, text=True)
+    return [line for line in (r.stdout + r.stderr).splitlines() if line] if r.returncode else []
+
+
+def whole(monday):
+    """A week drafted on its own, nothing aired before it: what's wrong with it."""
+    air = KW.Airing(surveys)
+    lengths = {f'{f[0]}/{f[1]}': f[2] for key in KS.SHOWS for e in air.episodes(key) for f in e['p']}
+    slots, days = KW.draft(monday, air, Made(KW.read_points(), lengths))
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, 'kotw.json')
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(dict(cat, sh=KW.shows(slots), weeks={monday: slots}), f)
+        bad = KW.checks(monday, slots) + played(path)
+    for day, _, laid_out in days:
+        rows = [(0, laid_out.on), *((t, over) for t, over, _ in laid_out.rows), (laid_out.off, 0)]
+        for (_, over), (t, _) in zip(rows, rows[1:], strict=False):
+            if t - over > 15 * 60:
+                bad.append(f'{day}: {(t - over) / 60:.0f} minutes without a show from {over // 3600}:{over % 3600 // 60:02d}')
+    return bad
+
+
 with open(os.path.join(ROOT, 'catalog', 'kotw.json'), encoding='utf-8') as f:
     cat = json.load(f)
+WHOLE = ('2026-12-28', '2027-03-08', '2027-07-19')
+with multiprocessing.get_context('fork').Pool(len(WHOLE)) as pool:
+    for monday, wrong in zip(WHOLE, pool.map(whole, WHOLE, chunksize=1), strict=True):
+        for bad in wrong:
+            check(False, f'the week of {monday}, drafted whole: {bad}')
+
+# ---- What's in the catalog
 known = KW.read_points()
+for bad in played(os.path.join(ROOT, 'catalog', 'kotw.json')) if cat.get('weeks') else ():
+    check(False, f'catalog/kotw.json: {bad}')
 for monday, slots in sorted(cat.get('weeks', {}).items()):
     for bad in KW.checks(monday, slots):
         check(False, f'catalog/kotw.json, {monday}: {bad}')
@@ -200,5 +254,5 @@ for monday, slots in sorted(cat.get('weeks', {}).items()):
         for p in s['p']:
             check(f"{p['i']}/{p['e'].split('|')[0]}" in known, f"catalog/kotw.json, {monday}: {s['sh']} plays {p['e'].split('|')[0]}, which isn't measured")
 
-print(f'{len(fails)} failures' if fails else f"KOTW's week: all held; {laid} made-up hours laid out, {len(seen)} episodes planned over eight weeks, {len(cat.get('weeks', {}))} weeks drafted")
+print(f'{len(fails)} failures' if fails else f"KOTW's week: all held; {laid} made-up hours laid out, {len(seen)} episodes planned over eight weeks, {len(WHOLE)} weeks drafted and played, {len(cat.get('weeks', {}))} in the catalog")
 sys.exit(1 if fails else 0)

@@ -21,6 +21,7 @@ from operator import add
 
 LEAD, LINER = 2, 12  # seconds a piece loads before it sounds, and the liner before a show comes back (src/engine)
 JOIN = LEAD + LINER  # the least there can be between two pieces
+HOURLY = 1 + 12 + LINER + LEAD  # what the top of the hour takes out of a ball game: the legal ID and the liner, a second lost before them
 TAIL = 3  # the least a piece ends before a top of the hour (its length on the air is a whole number of seconds, rounded up)
 TOP, TOP_NEWS, NEWS = 305, 485, 200  # from the top of the hour to a show's sound: the news, commercials and the weather (of 290 to 330, the length that leaves its commercials the least dead air); with KOTW News too; and what KOTW News takes in a break of its own
 EARLY, LATE = 120, 170  # how long before a newscast's time its break may start, and after (src/engine's NEWS_LATE, 180)

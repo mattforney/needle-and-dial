@@ -518,11 +518,13 @@ catalogs hold no weeks yet.
     April to early October a White Sox broadcast of the 1970s, near the date it was played: Matt's call of 22 Dec 2026),
     then a countdown, or from March The Big Broadcast.
   - *Left out:* interviews with politicians and candidates' debates; Tennessee Valley Spotlight's years of three hosts,
-    mostly one-sided politics (Matt took Ali Turner's own hours, each checked first); hours argued on medical claims.
+    mostly one-sided politics (Matt took Ali Turner's own hours, each checked first: 47 of 91 stay); hours argued on
+    medical claims; and five of the 44 White Sox tapes, which aren't a whole game.
 - **Which episode airs** (`pick()`). The one dated nearest the day in the year, on its own weekday where it can be, so a
   show talks of the season it's heard in; a holiday's own shows stay with the holiday, and a set with no dates goes on in
-  its order. A show heard on several days of a week has its episodes given out together (`strips()`). None airs again
-  until all of its show has, and four months on.
+  its order. What fills out an hour is from within 45 days of the day in the year (`SEASON`), or it isn't played: an
+  interview is about what's coming up. A show heard on several days of a week has its episodes given out together
+  (`strips()`). None airs again until all of its show has, and four months on.
 - **Where a show stops** (Matt's calls of 11 and 18 Dec 2026: he can't hear every recording to set its breaks, so they're
   measured, and he hears short clips). `research/kotw/measure.py` measures each recording on GitHub's servers
   (`library-survey.yml`'s `kotwclocks_` parts): its level and its silences, what in it recurs in the station's other
@@ -537,10 +539,10 @@ catalogs hold no weeks yet.
   no break under 44 seconds or over five and a half minutes where it can be helped, no more than six in an hour. A show
   too long for its hour goes without a stretch between two good places to stop, or without its end; one too short is
   filled out by a feature. A morning show and an all-day tape keep their own clocks, so the time a host gives is right to
-  a few minutes; a ball game plays whole, the legal ID alone on the hour.
+  a few minutes; a ball game plays whole, the legal ID alone on the hour, unless the sunset ends it.
 - **Checking it.** `python3 tools/kotw_week.py MONDAY` drafts a week into `catalog/kotw.json` and writes
-  `research/kotw/week.md`, for reading. `tools/test_kotw_week.py` holds a year of weeks to the rules, and
-  `tools/test_kotw_air.js` plays the drafted ones through the engine, every stretch of every show to its second.
+  `research/kotw/week.md`, for reading. `tools/test_kotw_week.py` holds a year of days to the rules and drafts three
+  whole weeks, which `tools/test_kotw_air.js` plays through the engine, every stretch of every show to its second.
   `research/kotw/clips.py` makes the page Matt checks a week by, in a branch preview's build at `listen/kotw.html`: the
   seconds on either side of a few of each show's stops, one clip after another.
 - **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
