@@ -95,12 +95,13 @@ def announcements():
             # By kind: legal IDs, sweepers (the Jukebox's year lines among them), the please-stand-by (trouble), and the promos with what the page joins
             # to them (src/engine.js promoTake): each promo's line and zone, the opener, each name's key; where its voice
             # starts too (v0), so the page joins two takes a breath apart; and the newscasts' opens and closes (news), joined the same way.
+            # An introduction's parts (introTake) are joined so too: its town (from), its year (aired) and what's said after them (after), each by its key.
             kind = {'legal': 'legal', 'promo': 'promo', 'opener': 'opener', 'name': 'names', 'trouble': 'trouble', 'signon': 'signon', 'signoff': 'signoff',
-                    'open': 'news', 'close': 'news', 'wxopen': 'news', 'wxclose': 'news'}.get(c['kind'], 'sweeper')
+                    'open': 'news', 'close': 'news', 'wxopen': 'news', 'wxclose': 'news', 'from': 'from', 'aired': 'aired', 'after': 'after'}.get(c['kind'], 'sweeper')
             out.setdefault(st['key'], {}).setdefault(kind, []).append(
                 {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1], **({'yr': c['year']} if c.get('year') else {}),
-                 **({'v0': c['voice'][0]} if kind in ('promo', 'opener', 'names', 'news') else {}), **({'p': c['promo'], 'z': c.get('zone', '')} if kind == 'promo' else {}),
-                 **({'nm': c['name']} if kind == 'names' else {})})
+                 **({'v0': c['voice'][0]} if kind in ('promo', 'opener', 'names', 'news', 'from', 'aired', 'after') else {}), **({'p': c['promo'], 'z': c.get('zone', '')} if kind == 'promo' else {}),
+                 **({'nm': c['name']} if kind in ('names', 'from', 'aired', 'after') else {})})
     # A newscast's takes are a news service's, not a station's: no legal ID to miss.
     bare = [st['call'] for st in json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['stations'] if st.get('fmt') != 'news' and not out.get(st['key'], {}).get('legal')]
     print('announcements:', sum(len(v) for k in out.values() for v in k.values()), 'approved takes for', len(out), 'stations'
@@ -415,8 +416,12 @@ if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'library' / 'clocks_imus
     # measurements put WEMP's shows' breaks. It plays the Archive's files, as the radio does, so it lives on the site.
     subprocess.run([sys.executable, str(ROOT / 'research' / 'wemp' / 'listen.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
 if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'spots' / 'page.py').exists():
-    # dist/listen/spots.html: the commercials and announcements for WEMP's breaks, to hear and to mark any to leave out
+    # dist/listen/spots.html and spots-kotw.html: the commercials and announcements for WEMP's breaks and KOTW's, to hear
+    # and to mark any to leave out
     subprocess.run([sys.executable, str(ROOT / 'research' / 'spots' / 'page.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
+if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'kotw' / 'clips.py').exists():
+    # dist/listen/kotw.html: short clips of the places KOTW's drafted weeks stop their shows, to spot-check by ear
+    subprocess.run([sys.executable, str(ROOT / 'research' / 'kotw' / 'clips.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
 if '--next' in sys.argv[1:]:
     # dist/next.html: the live page with the station the catalog has and the snapshots don't yet (a new station,
     # before its first week) on the dial, with its levels, for trying it on a phone before it goes on the air.

@@ -1,0 +1,433 @@
+#!/usr/bin/env python3
+"""KOTW's week, 840's daytimer's: the planner (tools/kotw_week.py), its shows' episodes (kotw_shows.py), the hour laid
+out (kotw_layout.py) and where a recording may stop (kotw_points.py).
+
+  - Ottumwa's sunrise and sunset are the engine's to the minute, every day of two years.
+  - Laid out on some hundred hours of made-up shows: every stretch plays once and in order; none sounds over a top of the
+    hour, or before the news there is over; each of KOTW's newscasts has its break; no break is shorter than the liner;
+    and the last ends in time. A tape that keeps its own clock is never ahead of it.
+  - Over a year, each day's blocks follow one another from the sign-on to the sign-off, each show in them is one the
+    survey found, and a game is in its season.
+  - Eight weeks in a row play no episode twice, none with a politician or a candidate in its title, a holiday's morning
+    show only on that holiday, and never two weeks running a show as long to the second as the last (often the same one,
+    posted again).
+  - A break is found where the evidence for it is; a show posted without its breaks has none cut, only asked about, and
+    stops best where they were; and a tape's clock is what most of the times its hosts give agree on.
+  - Every town and year the shows from other towns can be introduced by has its line in the announcer's scripts, each line
+    there is some show's, and the recordings approved so far fit the break before a show.
+  - Three whole weeks drafted, what isn't measured on made-up points, pass the drafter's own checks and play through the
+    engine as they were laid out (tools/test_kotw_air.js): the winter's shortest days, the week the clocks change in, and
+    one whose sunrise is about the top of the hour and whose ball games run up to the sunset.
+  - Every week in catalog/kotw.json does too, on recordings that are measured, with nothing in them still to read.
+
+  python3 tools/test_kotw_week.py
+"""
+import collections
+import datetime as dt
+import json
+import math
+import multiprocessing
+import os
+import random
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import kotw_layout as LY  # noqa: E402
+import kotw_points as KP  # noqa: E402
+import kotw_shows as KS  # noqa: E402
+import kotw_week as KW  # noqa: E402
+import ndlib  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'research', 'kotw'))
+import listen  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'voices'))
+import package as VP  # noqa: E402
+
+fails = []
+
+
+def check(ok, what):
+    if not ok:
+        fails.append(what)
+        print('FAIL', what)
+
+
+# ---- The sun: the week's drafter and the engine agree on when KOTW is on the air
+first, days = dt.date(2026, 12, 1), 730
+js = subprocess.run(['node', '-e', f"const {{ daytimerDay, DAY }} = require('./src/engine.js'); const d0 = Date.UTC({first.year}, {first.month - 1}, {first.day}) / 1000 / DAY;"
+                     f"console.log(JSON.stringify(Array.from({{ length: {days} }}, (_, i) => daytimerDay(d0 + i))))"], cwd=ROOT, capture_output=True, text=True, check=True)
+for i, (on, off) in enumerate(json.loads(js.stdout)):
+    mine = [int(t.timestamp()) for t in ndlib.daytimer_day(first + dt.timedelta(days=i))]
+    check(mine == [on, off], f'{first + dt.timedelta(days=i)}: KOTW on the air {mine}, the engine says {[on, off]}')
+
+# ---- The layout
+rng = random.Random(840)
+
+
+def made_up(name, secs, every, own=0, keep=0.85):
+    """A made-up show's atoms: a place to stop about every so many seconds, and `own` breaks of its own cut out."""
+    ends, t = [], 0.0
+    while t < secs:
+        t = min(secs, t + every * rng.uniform(0.5, 1.6))
+        ends.append(round(t, 1))
+    hard = {round(len(ends) * (n + 1) / (own + 1)) for n in range(own)}
+    out, u, gone = [], 0.0, 0.0
+    for n, e in enumerate(ends):
+        cut = n + 1 in hard and n + 1 < len(ends)
+        out.append({'x': (name, 0), 'a': round(u + gone, 1), 'b': round(e + gone, 1), 'q': 0 if cut or n == len(ends) - 1 else rng.uniform(1, 7), 'hard': cut or n == len(ends) - 1, 'keep': 5})
+        u, gone = e, gone + (secs * (1 - keep) / own if cut else 0)
+    return out
+
+
+def held(name, atoms, lines, marks, t0, end, whole=True, used=None):
+    """A layout's lines against the rules every one keeps."""
+    over, at = None, 0
+    for i, q, t in lines:
+        check(i == at, f'{name}: atom {i} plays where {at} is next')
+        stop = t + math.ceil(atoms[q - 1]['b'] - atoms[i]['a'])
+        check(t >= (t0 if over is None else over + LY.JOIN), f'{name}: a stretch at {t}, {t - (over or t0)} s after the one before')
+        check(stop <= end + 1, f'{name}: sounds to {stop}, the block ends at {end}')
+        for m in marks:
+            if m.news:
+                check(not (t < m.t + LY.NEWS - LY.LATE and stop > m.t + LY.LATE + 1), f'{name}: no break for the news at {m.t}')
+                if over is not None and over <= m.t + LY.LATE + 1 and t > m.t and over >= m.t - LY.EARLY:
+                    check(t >= max(m.t, over) + LY.NEWS, f'{name}: back at {t}, the news at {m.t} not over')
+            else:
+                check(not (t < m.t + m.hold and stop > m.t - 1), f'{name}: {t} to {stop} sounds over the hour at {m.t}')
+        over, at = stop, q
+    check(at == (len(atoms) if whole else used), f'{name}: {at} of {len(atoms)} atoms played')
+
+
+laid = 0
+for n in range(60):  # an hour's shows, or two hours', with the noon newscast in some
+    hours, noon = rng.choice((1, 1, 2)), n % 3 == 0
+    marks = [LY.Mark(3600, LY.TOP)] if hours == 2 else []
+    marks = [LY.Mark(900, LY.NEWS, True), *marks] if noon else marks
+    room, atoms = hours * 3600 - hours * LY.TOP - (LY.NEWS if noon else 0) - hours * 420, []
+    while room > 240:
+        secs = min(room, rng.uniform(200, 3000))
+        atoms += made_up(f'show {len(atoms)}', secs, 45, own=int(secs // 900))
+        room -= secs * 1.04 + 20
+    got = LY.lay(atoms, LY.TOP, marks, hours * 3600 - LY.TAIL)
+    if got:
+        laid += 1
+        held(f'layout {n}', atoms, got[1], marks, LY.TOP, hours * 3600 - LY.TAIL)
+check(laid >= 54, f"{laid} of 60 made-up hours could be laid out")
+for n in range(15):  # an afternoon of records, stopped by the sunset
+    atoms = [x for k in range(4) for x in made_up(f'records {k}', 3500, 190)]
+    marks, end = [LY.Mark(3600, LY.TOP), LY.Mark(7200, LY.TOP_NEWS)], rng.randrange(9000, 10800)
+    got = LY.lay(atoms, LY.TOP, marks, end, whole=False, music=True)
+    check(got, f'records {n}: nothing laid out')
+    if got:
+        held(f'records {n}', atoms, got[1], marks, LY.TOP, end, whole=False, used=got[2])
+        air = sum(atoms[q - 1]['b'] - atoms[i]['a'] for i, q, _ in got[1])
+        check(air > 0.72 * (end - LY.TOP * 2 - LY.TOP_NEWS), f'records {n}: {air:.0f} s of records in {end}')
+for n in range(25):  # a morning show on its own clock, from 6:15
+    atoms, zero = made_up('morning', 9000, 40, own=11, keep=0.75), 900
+    marks = sorted([LY.Mark(h * 3600, LY.TOP) for h in (1, 2)] + [LY.Mark(h * 3600 + 2700, LY.NEWS, True) for h in (0, 1, 2)], key=lambda m: m.t)
+    lines, _ = LY.live(atoms, lambda x, zero=zero: zero + x['a'], marks, 1500, 10800 - LY.TAIL)
+    check(lines, f'morning {n}: nothing laid out')
+    over = None
+    for i, q, t in lines:
+        own = zero + atoms[i]['a']
+        check(t >= own - 1 or (t == over + LY.JOIN and own - over < LY.SHORT), f'morning {n}: atom {i} at {t}, before its own time {own:.0f}, {t - (over or 0)} s after the one before')
+        over = t + math.ceil(atoms[q - 1]['b'] - atoms[i]['a'])
+        for m in marks:
+            check(m.news or not (t < m.t + m.hold and over > m.t - 1), f'morning {n}: {t} to {over} sounds over the hour at {m.t}')
+tape = lambda *ends: [{'x': ('tape', 0), 'a': a, 'b': b, 'q': q, 'hard': q == 0, 'keep': 5} for a, b, q in ends]  # noqa: E731
+brief = tape((0, 40, 0.5), (40, 700, 3), (700, 1400, 3), (1400, 2100, 3), (2100, 3000, 0))
+check(all(q - i > 1 for i, q, _ in LY.lay(brief, LY.TOP, [], 3600 - LY.TAIL)[1] if i == 0), 'an hour with a break 40 seconds into its show')
+morning = tape((0, 1700, 0), (2640, 2680, 3), (2680, 3200, 0), (3480, 3520, 0), (3700, 4000, 0))
+poor = tape((0, 1700, 0), (3300, 3420, 6), (3420, 3700, 0))
+lines, _ = LY.live(poor, lambda x: x['a'], [LY.Mark(3600, LY.TOP)], 0, 7200 - LY.TAIL)
+check(lines == [(0, 1, 0), (1, 3, 3600 + LY.TOP)], f'a tape on for two minutes before the hour, with only a poor place to stop: {lines}')
+lines, _ = LY.live(morning, lambda x: x['a'], [LY.Mark(2700, LY.NEWS, True)], 0, 3600 - LY.TAIL)
+check(lines == [(0, 1, 0), (1, 3, 2900)], f'a tape on its own clock, on for 40 seconds before the news, and with a scrap left before the hour: {lines}')
+
+# ---- The planner
+day = dt.date(2027, 1, 1)
+while day.year == 2027:
+    on, off = KW.sun(day)
+    bs = KW.blocks(day, on, off)
+    check(bs[0][0] <= on and bs[-1][1] >= off, f'{day}: blocks from {bs[0][0]} to {bs[-1][1]} minutes, on the air {on} to {off}')
+    for (_, e, *_), (a, *_) in zip(bs, bs[1:], strict=False):
+        check(a <= e, f'{day}: nothing from {e} to {a} minutes after midnight')
+    for a, e, how, shows in bs:
+        check(how in ('hour', 'music', 'live', 'game') and a < e, f'{day}: a block {how} from {a} to {e}')
+        for want in shows:
+            for key in want if isinstance(want, tuple) else (want,):
+                check(key in KS.SHOWS, f'{day}: no show {key}')
+                check(bool(KS.SHOWS.get(key, {}).get('nn')) == (how == 'game' and want == shows[0]), f'{day}: {key} in a block {how}')
+    day += dt.timedelta(days=1)
+surveys, air = {}, None
+for key in KS.SHOWS:
+    check(len(KS.episodes(key, surveys)) > 0, f'{key}: the survey has no episode')
+air, seen, titles, long = KW.Airing(surveys, KW.read_points()), {}, KW.names(surveys), {}
+office = re.compile(KS.OFFICE)
+for k in range(8):
+    monday = (dt.date(2026, 12, 21) + dt.timedelta(days=7 * k)).isoformat()
+    for day, _, got in KW.plan(monday, air):
+        for key, ep, _ in got:
+            first = ep['p'][0][:2]
+            check(first not in seen, f'{day}: {key} {first} again, aired {seen.get(first)}')
+            seen[first] = day
+            if key == 'gmc' and (int(ep['dt'][5:7]), int(ep['dt'][8:])) in KW.HOLIDAYS:
+                check(ep['dt'][5:] == f'{day:%m-%d}', f"{day}: the morning show is {ep['dt']}'s")
+            if key in ('horses', 'danw', 'markw', 'tailgate', 'julia', 'garden'):  # once a week
+                check(long.get(key) != round(ep['secs']), f"{day}: {key} {ep['dt']} is as long, to the second, as the week before's")
+                long[key] = round(ep['secs'])
+            if key in ('yourtown', 'newsmakers'):
+                check(not office.search(titles.get(first[0], '')), f'{day}: {key} has {titles.get(first[0])}')
+spare = KW.Airing(surveys)  # an episode there turned out to be no room for goes back
+one = spare.pick('pets', dt.date(2026, 12, 21))[1]
+spare.aired('pets', one['p'], dt.date(2026, 12, 21))
+two = spare.pick('pets', dt.date(2026, 12, 21))[1]
+spare.dropped('pets', one['p'])
+check(two is not one and spare.pick('pets', dt.date(2026, 12, 21))[1] is one, 'an episode its hour had no room for stays aired')
+# In a gap in December, June's pets for adoption can go, and June's Chamber of Commerce notes can't
+class Only:
+    def __init__(self, key):
+        self.has = (key, {'dt': '2019-06-20', 'secs': 200, 'p': [(key, 'a file.mp3', 200)]})
+
+    def pick(self, keys, _, ok, fill):
+        return self.has if self.has[0] in keys and ok(self.has[1]) else None
+
+    def aired(self, *_):
+        pass
+
+
+filled = {k: bool(KW.Day(dt.date(2026, 12, 30), [], {}).feature(33600, 34800, 45, Only(k))) for k in ('pets', 'chamber')}
+check(filled == {'pets': True, 'chamber': False}, f'a gap on 30 December filled from June: {filled}')
+again = KW.Day(dt.date(2026, 12, 30), [], {})
+again.rows = [(33000, 33200, [{'key': 'pets'}])]
+check(not again.feature(33600, 34800, 45, Only('pets')) and again.feature(35100, 35900, 45, Only('pets')), 'pets for adoption twice in half an hour, or not even an hour after')
+
+for key, eps in ((k, KS.episodes(k, surveys)) for k in KS.SHOWS):
+    for e in eps:
+        said = KS.card(key, e['p'][0][1], titles.get(e['p'][0][0], ''))
+        check(said and '|' not in said and len(said) < 160 and not re.search(r'\.mp3|_', said, re.I), f'{key} {e["dt"]}: its card says {said!r}')
+
+# ---- A tape under way at the sign-on comes in at a good place near it
+def tape(*stops):
+    """Its first 1,000 seconds, as the layout has them: the places it may stop, and what each costs."""
+    ends = [*stops, (1000, 0)]
+    return [{'a': a, 'b': b, 'q': q} for (a, _), (b, q) in zip([(0, 0), *ends], ends, strict=False)]
+
+
+for why, stops, want in (  # it was at its first second at 27000, and KOTW comes on at 27100
+        ('a song later, after commercials', [(150, 5), (260.5, 0.5)], (27260, 28000, 260.5)),
+        ('at once, a few seconds on', [(110.4, 1), (260, 0.5)], (27100, 27990, 110.4)),
+        ('at the second it had reached, with nowhere good for five minutes', [(90, 0.5), (430, 0.5)], (27100, 28000, 100)),
+        ('sooner than its last half minute', [(150, 6), (970, 0)], (27150, 28000, 150))):
+    t, over, xs = KW.joined(27000, 28000, tape(*stops), 27100)
+    check((t, over, xs[0]['a']) == want and xs[-1]['b'] == 1000, f"a tape under way at the sign-on is to come in {why}: {(t, over, xs[0]['a'])}, not {want}")
+
+# ---- The recognizer's words as sentences: one runs on from a segment to the next, unless someone pauses there
+Word, Segment = collections.namedtuple('Word', 'start end word probability'), collections.namedtuple('Segment', 'words')
+said, t = [], 10.0
+for text, pause in (("We'll be right back. Right after this, it's Mr. Jones with", 0.1), ('the farm report. And he said that', 0.8), ('corn was up', 0)):
+    words = [Word(t + 0.35 * k, t + 0.35 * k + 0.3, ' ' + w, 0.9) for k, w in enumerate(text.split())]
+    said.append(Segment(words))
+    t = words[-1].end + pause
+got = [(text, over) for _, _, text, _, over in listen.sentences(said)]
+check(got == [("We'll be right back.", True), ("Right after this, it's Mr. Jones with the farm report.", True), ('And he said that', False), ('corn was up', False)], f'sentences from words: {got}')
+
+
+# ---- The points: a break found where its words and its commercials are
+def measured(say, secs, sh='mayor', **more):
+    """A made-up recording as research/kotw/measure.py leaves it: talk all through, each sentence surely heard."""
+    how = [[round(max(0.0, b[0] - a[1]), 1), 90, 0] for a, b in zip(say, [*say[1:], [secs]], strict=True)]
+    return {'sh': sh, 'i': 'an-item', 'f': 'a file.mp3', 'secs': secs, 'say': say, 'how': how, 'rec': [], 'sil': [], **{k: [v] * (secs + 1) for k, v in (('lef', 40), ('mix', 0), ('key', 0))}, **more}
+
+
+say, rec, t = [], [], 0.0
+while t < 3300:  # an hour's talk, a break at 15 and 40 minutes: commercials that recur, a host who says so
+    if any(a <= t < a + 180 for a in (900, 2400)):
+        a = t
+        say.append([t, t + 8, 20, 'a'])
+        rec.append([a, a + 30, 7])
+        t += 30
+    else:
+        say.append([t, t + 9.0, 25, 'b' if any(0 < a - t <= 10 for a in (900, 2400)) else 'r' if any(0 <= t - a - 180 < 10 for a in (900, 2400)) else ''])
+        t += 10 if not any(0 < a - t <= 10 for a in (900, 2400)) else next(a for a in (900, 2400) if a > t) - t
+x = measured(say, 3300, rec=rec)
+got = KP.points(x, {'7': {'files': 5, 'times': 20}})
+check(len(got['cut']) == 2 and all(abs(a - u) < 15 and abs(b - u - 180) < 15 for (a, b), u in zip(got['cut'], (900, 2400), strict=False)), f"two breaks at 900 and 2400 s, found {got['cut']}")
+check(got['at'] and not any(a < t < b for t, _ in got['at'] for a, b in got['cut']), 'a place to stop inside a break')
+whole = KP.points(dict(x, sh='yourtown'), {'7': {'files': 5, 'times': 20}})
+check(whole['cut'] == [] and [round(a) for a, _ in whole.get('ask', [])] == [round(a) for a, _ in got['cut']], f"a show posted without its breaks: cut at {whole['cut']}, to read at {whole.get('ask')}")
+check('ask' not in KP.points(dict(x, sh='yourtown'), {'7': {'files': 5, 'times': 20}}, {'cut': []}), 'a recording someone has read is asked about again')
+near = KP.points(x, {}, {'cut': [[898.4, 1081.5]]})['cut']  # by hand, a second or so out: at the sentence's end, and the next one's start
+check(all(abs(u - v) <= 0.3 for u, v in zip(near[0], (899, 1080), strict=True)), f'a break set by hand at 898.4 to 1081.5 s goes to {near}')
+
+gap = measured([[t, t + 9.2, 20, {400: 'b', 410: 'r'}.get(t, '')] for t in range(0, 900, 10)], 900, 'yourtown', sil=[[409.3, 409.9, -60]])
+best = min(KP.points(gap, {})['at'], key=lambda x: x[1])
+check(abs(best[0] - 409.6) < 0.1 and best[1] < 1, f'the show\'s own break, cut out at 409.6 s, is the best place to stop: found {best}')
+said = [[m * 60.0, m * 60 + 4.0, 9, '', (359 + m + (0 if m % 3 else 47)) % 720] for m in range(4, 200, 7)]  # a tape from 5:59:30, one time in three misheard
+tape = dict(measured(said, 12507, 'standard'), f='12-27-09WDWS1400AMChampaignIllinois0559CST.MP3')
+check(abs((KP.points(tape, {}).get('own') or 0) - (5 * 3600 + 59 * 60 + 30)) <= 30, f"a tape from 5:59:30 AM, found to start at {KP.points(tape, {}).get('own')} s")
+check('own' not in KP.points(dict(tape, sh='wlng'), {}), "a tape that keeps no clock has a start of its own")
+
+# Three songs, the host talking after the first, and a hush in the middle of the second: a record show stops at a song's end
+songs = measured([[60.0, 66.0, 7, ''], [200.0, 204.0, 14, ''], [204.6, 209.0, 15, ''], [209.8, 215.0, 16, ''], [260.0, 266.0, 8, '']], 600, 'bps', sil=[[199.2, 199.9, -70], [300.0, 300.5, -60], [400.0, 400.7, -80]],
+                 lef=[40 if 199 <= t <= 215 else 10 for t in range(601)], key=[120 if abs(t - 400) < 6 else 110 if abs(t - 200) < 6 else 5 for t in range(601)])
+songs['how'][0][1] = songs['how'][-1][1] = 45  # sung
+at = KP.points(songs, {})['at']
+cost = lambda t: min((c for u, c in at if abs(u - t) <= 1.5), default=99)  # noqa: E731
+check(cost(199.6) <= 1 and cost(400.3) <= 1 and cost(300.2) >= 8 and cost(66) == cost(266) == 99, f"a record show's places to stop: {at}")
+check(any(abs(t - 199.55) <= 0.06 for t, _ in at), f'a host heard from 200 s, after a silence from 199.2 to 199.9: back at {[t for t, _ in at if 190 < t < 205]}')
+# not between a song and the words that bring it on, unless they say a break comes first
+due = {k: dict(KP.points(dict(songs, say=[[*s[:3], k if s[1] == 215 else ''] for s in songs['say']]), {})['at']).get(215.0, 99) for k in ('', 'b')}
+check(due[''] >= 7 and due['b'] <= 2, f'a song brought on at 215 s, and after a break: stopping there costs {due}')
+# By hand, a break's edges go to the sentences they part, not to one that is all on their other side, nor to a sung line near them
+tight = measured([[10.0, 20.0, 30, ''], [20.4, 21.2, 3, ''], [50.0, 51.5, 5, ''], [52.0, 60.0, 25, ''], [100.0, 110.0, 4, ''], [150.0, 160.0, 4, '']], 200)
+tight['how'][4][1] = tight['how'][5][1] = 45  # sung
+near = [KP.snapped(tight, a, b) for a, b in ((20.3, 51.6), (111.4, 148.7), (110.3, 149.8))]
+check(near == [[20.0, 51.5], [111.4, 148.7], [110.0, 149.8]], f'breaks set by hand near short sentences and songs: {near}')
+# A song that fades into the next with no silence: the greatest change, where the level is low; not one as loud as the rest
+level = [-20 if 296 <= t <= 303 else -8 for t in range(601)]
+fades = measured([[10.0, 14.0, 14, '']], 600, 'bps', lv=level, mix=[95 if abs(t - k) < 4 else 5 for t in range(601) for k in (300 if t < 400 else 500,)], key=[90 if t in (300, 500) else 5 for t in range(601)])
+at = KP.points(fades, {})['at']
+check([round(t) for t, _ in at] == [300], f'one song fading into another at 300 s, and a loud change at 500: places to stop at {at}')
+# The host's first few words, less surely heard over a song's last notes, are the host's too: the show comes back at them
+back = measured([[60.0, 66.0, 7, ''], [197.0, 199.6, 5, ''], [200.0, 204.0, 14, ''], [204.6, 209.0, 15, ''], [209.8, 215.0, 16, '']], 400, 'bps', lef=[40 if 196 <= t <= 215 else 10 for t in range(401)], key=[120 if abs(t - 198) < 3 else 5 for t in range(401)])
+back['how'][0][1], back['how'][1][1] = 45, 80
+at = [t for t, c in KP.points(back, {})['at'] if c <= 1]
+check(len(at) == 1 and abs(at[0] - 196.8) < 0.3, f'a host back at 197 s, a few words before the first surely heard: {at}')
+# and where the sound changes most some seconds before anyone's surely heard, whatever was said there is the host's as well
+sooner = measured([[60.0, 66.0, 7, ''], [193.0, 196.0, 5, ''], [200.0, 204.0, 14, ''], [204.6, 209.0, 15, ''], [209.8, 215.0, 16, '']], 400, 'bps', lef=[40 if 192 <= t <= 215 else 10 for t in range(401)], key=[150 if abs(t - 192) < 3 else 80 if abs(t - 200) < 3 else 5 for t in range(401)])
+sooner['how'][0][1], sooner['how'][1][1] = 45, 65
+at = [t for t, c in KP.points(sooner, {})['at'] if c <= 1]
+check(len(at) == 1 and abs(at[0] - 192.8) < 0.3, f'a host back at 193 s, heard surely only from 200 s: {at}')
+chat = measured([[10.0 * k, 10.0 * k + 9, 20, ''] for k in range(60)], 600, 'gmc')
+costs = [{c for _, c in KP.points(chat, {}, h)['at']} for h in ({}, {'records': True})]
+check(all(costs) and min(costs[1]) > max(costs[0]), f"a talk show's day of records stops in what's said as readily as on any other day: {costs}")
+
+# A pause in the talk with sound in it all through is words the recognizer missed, where the recording has silences; and so is a
+# minute with no words that sounds like talk, not a song a host comes back after
+said = [[10.0 * k, 10.0 * k + (4 if k in (20, 30) else 9), 14, ''] for k in range(60) if not 40 <= k < 46]
+missed = {quiet: KP.points(measured(said, 600, 'gmc', sil=[*([s[1], s[0] + 10, -60] for s in said if s[0] != 300), [430.0, 430.5, -60]], lef=[quiet if 400 <= t < 460 else 40 for t in range(601)], key=[120 if min(abs(t - 430), abs(t - 460)) < 3 else 5 for t in range(601)]), {})['at']
+          for quiet in (40, 5)}
+cost = lambda at, t: min((c for u, c in at if abs(u - t) <= 1), default=99)  # noqa: E731
+check(all(cost(at, 204) <= 3.5 and cost(at, 304) >= 7 for at in missed.values()), f'a silence after 204 s, and words missed after 304 s: places to stop at {missed[40]}')
+check(cost(missed[40], 459.8) == 99 and cost(missed[5], 459.8) <= 1, f'back at 460 s from a minute of talk with no words heard, and from a song: {missed}')
+check(cost(missed[40], 430.2) == 99 and cost(missed[5], 430.2) <= 1, f'a hush at 430 s in a minute of talk with no words heard, and between two songs: {missed}')
+run_on = measured([[0.0, 100.0, 200, ''], [100.1, 190.0, 200, '']], 200, 'mayor')  # the next one's first word, a tenth of a second after the quiet: not heard
+run_on['how'][0][0] = 0.6
+check(KP.over(run_on, 0) == 99.9 and KP.over(run_on, 1) == 190.0, f'over at {KP.over(run_on, 0)} s, the next word at 100.1')
+hand = [dict(KP.points(chat, {}, {'at': at})['at']) for at in ([[205.0, 0.5]], [[205.0, None]])]
+check(hand[0].get(205.0) == 0.5 and all(not 195 < t < 215 or t == 205 for h in hand for t in h) and 219.0 in hand[1], f'places to stop set by hand, at 205 s and at none near it: {hand}')
+
+# A commercial's three sentences on two days, and one thing the host says every day
+spot = lambda at, marks: [[at + 6 * k, at + 6 * k + 4, 12, ''] for k in range(len(marks))]  # noqa: E731
+days = [measured([[10.0, 14.0, 9, ''], *spot(at, (1, 2, 3)), [900.0, 904.0, 9, '']], 1000, f=f) for at, f in ((300.0, 'one.mp3'), (510.0, 'two.mp3'))]
+for x in days:
+    for h, m in zip(x['how'], (77, 1, 2, 3, 78), strict=True):
+        h[2] = m
+check(KP.twins(days) == {'an-item/one.mp3': [[300.0, 316.0]], 'an-item/two.mp3': [[510.0, 526.0]]}, f'a commercial that ran on two days: {KP.twins(days)}')
+
+# An interview with a politician: an office named as the guest is introduced, as a second guest is greeted, or again and again
+# in a few minutes; not one named in passing, or now and then, or in a commercial before the show
+talk = lambda *o, greet=(): measured([[10.0 * k, 10.0 * k + 9, 20, 'o' * (k in o) + 'h' * (k in greet)] for k in range(100)], 1000, 'votts')  # noqa: E731
+outs = [KP.points(x, {}, h).get('out', False) for x, h in ((talk(1), {}), (talk(50, greet=(50,)), {}), (talk(*range(50, 55)), {}), (talk(*range(10, 100, 15), greet=(0, 1)), {}),
+                                                         (talk(1), {'cut': [[0, 30]]}), (talk(1), {'out': False}), (talk(), {'out': True}))]
+check(outs == [True, True, True, False, False, False, True] and 'out' not in KP.points(dict(talk(1), sh='mayor'), {}), f'interviews with politicians left out: {outs}')
+some = KS.episodes('votts', {})[0]['p'][0]
+check(all(some not in e['p'] for e in KW.Airing({}, {f'{some[0]}/{some[1]}': {'out': True}}).episodes('votts')), 'an interview marked out can air')
+
+# ---- Whole weeks, drafted and played
+class Made:
+    """The points of what's measured, and made-up ones for the rest: a place to stop every minute or so, one in six good."""
+
+    def __init__(self, known, lengths):
+        self.known, self.lengths = known, lengths
+
+    def get(self, key, other=None):
+        if key not in self.known and key in self.lengths:
+            r, at, t = random.Random(key), [], 30.0
+            while t < self.lengths[key] - 30:
+                at.append([round(t, 1), r.choice((0.5, 2, 3, 4, 5, 6))])
+                t += r.uniform(30, 110)
+            self.known[key] = {'d': self.lengths[key] - 1, 'cut': [], 'at': at}
+        return self.known.get(key, other)
+
+
+def played(path, *mondays):
+    """What the engine makes of a catalog's weeks: the failures, a line each."""
+    r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'test_kotw_air.js'), path, *mondays], capture_output=True, text=True)
+    return [line for line in (r.stdout + r.stderr).splitlines() if line] if r.returncode else []
+
+
+def whole(monday):
+    """A week drafted on its own, nothing aired before it: what's wrong with it."""
+    air = KW.Airing(surveys, KW.read_points())
+    lengths = {f'{f[0]}/{f[1]}': f[2] for key in KS.SHOWS for e in air.episodes(key) for f in e['p']}
+    points = Made(KW.read_points(), lengths)
+    slots, days = KW.draft(monday, air, points)
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, 'kotw.json')
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(dict(cat, sh=KW.shows(slots), weeks={monday: slots}), f)
+        bad = KW.checks(monday, slots) + played(path)
+    for day, _, laid_out in days:
+        rows = [(0, laid_out.on), *((t, over) for t, over, _ in laid_out.rows), (laid_out.off, 0)]
+        for (_, over), (t, _) in zip(rows, rows[1:], strict=False):
+            if t - over > 12 * 60:
+                bad.append(f'{day}: {(t - over) / 60:.0f} minutes without a show from {over // 3600}:{over % 3600 // 60:02d}')
+        t, over, xs = laid_out.rows[0]
+        if over - t < KW.LY.BRIEF:
+            bad.append(f'{day} opens with {over - t} seconds of a show')
+        if xs[0]['key'] in ('gmc', 'standard') and not KW.marks(day, laid_out.on, t):  # its hosts give the time
+            late = t - KW.own_clock(xs[0]['key'], xs[0]['ep'], points) - xs[0]['a']
+            if not -KW.LY.SHORT < late <= 1:
+                bad.append(f'{day} opens with a morning show {late:.0f} seconds behind its own clock')
+    return bad
+
+
+with open(os.path.join(ROOT, 'catalog', 'kotw.json'), encoding='utf-8') as f:
+    cat = json.load(f)
+WHOLE = ('2026-12-28', '2027-03-08', '2027-07-19')
+with multiprocessing.get_context('fork').Pool(len(WHOLE)) as pool:
+    for monday, wrong in zip(WHOLE, pool.map(whole, WHOLE, chunksize=1), strict=True):
+        for bad in wrong:
+            check(False, f'the week of {monday}, drafted whole: {bad}')
+
+# ---- The introductions: "From WKAC in Athens, Alabama," "as it aired in twenty-eleven."
+_, blocks, problems = VP.read_scripts()
+lines = next(b['lines'] for b in blocks if b['station']['key'] == 'kotw')
+asked, air = {'from': set(), 'aired': {'archive'}, 'after': set()}, KW.Airing(surveys, KW.read_points())
+for key in KS.SHOWS:
+    town, after = KS.town(key) or (None, None)
+    if town:
+        asked['from'].add(town)
+        asked['after'] |= {after} - {None}
+        asked['aired'] |= {e['dt'][:4] for e in air.episodes(key) if e['dt']}
+for kind, want in asked.items():
+    have = {L['name'] for L in lines if L['kind'] == kind}
+    check(have == want, f'scripts.txt, KOTW\'s "{kind}" lines: none for {sorted(want - have)}; no show asks for {sorted(have - want)}')
+engine = ndlib.engine_source()
+near, apart, tail = (float(re.search(rf'\b{n} = ([\d.]+)', engine)[1]) for n in ('INTRO_JOIN', 'PROMO_JOIN', 'ANN_TAIL'))
+with open(os.path.join(ROOT, 'audio', 'announcements', 'manifest.json'), encoding='utf-8') as f:
+    clips = [c for s in json.load(f)['stations'] if s['key'] == 'kotw' for c in s['clips'] if c.get('approved')]
+long = {k: max((c['voice'][1] - c['voice'][0] for c in clips if c['kind'] == k), default=0) for k in asked}
+check(sum(long.values()) + near + apart + tail + 0.3 <= LY.LINER, f"an introduction could run {sum(long.values()) + near + apart + tail + 0.3:.1f} s, past the {LY.LINER} s before a show")
+
+# ---- What's in the catalog
+known = KW.read_points()
+for bad in played(os.path.join(ROOT, 'catalog', 'kotw.json')) if cat.get('weeks') else ():
+    check(False, f'catalog/kotw.json: {bad}')
+for monday, slots in sorted(cat.get('weeks', {}).items()):
+    for bad in KW.checks(monday, slots):
+        check(False, f'catalog/kotw.json, {monday}: {bad}')
+    for s in slots:
+        check(cat['sh'].get(s['sh'], {}).get('n') == KS.SHOWS[s['sh']]['n'], f"catalog/kotw.json: {s['sh']} isn't named as the shows have it")
+        for p in s['p']:
+            file = p['e'].split('|')[0]
+            check(f"{p['i']}/{file}" in known, f"catalog/kotw.json, {monday}: {s['sh']} plays {file}, which isn't measured")
+            check('ask' not in known.get(f"{p['i']}/{file}", ()), f"catalog/kotw.json, {monday}: {s['sh']} plays {file}, which may have its station's commercials left in: read it, and say in research/kotw/heard.json")
+
+print(f'{len(fails)} failures' if fails else f"KOTW's week: all held; {laid} made-up hours laid out, {len(seen)} episodes planned over eight weeks, {len(WHOLE)} weeks drafted and played, {len(cat.get('weeks', {}))} in the catalog")
+sys.exit(1 if fails else 0)

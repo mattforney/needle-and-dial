@@ -286,13 +286,13 @@ def uploads(key, c):
         for x in c['p'] + c['f'] + c.get('h', []):
             for e in x['e']:
                 add(x['i'], e.split('|')[2])
-    elif 'weeks' in c:  # a talk station's (ndlib.talk_week): each show, by its name and host, and the days of it that air
+    elif 'weeks' in c:  # a talk station's (ndlib.talk_week): each show, by its name and its host or where it's from, and the days of it that air
         days = {}
         for slot in (x for _, w in sorted(c['weeks'].items()) for x in w):
             show = c['sh'][slot['sh']]
-            host = '' if show['a'].split()[-1] in show['n'] else ' with ' + show['a']
+            by = ', ' + show['of'] if 'a' not in show else '' if show['a'].split()[-1] in show['n'] else ' with ' + show['a']
             for p in slot['p']:
-                days.setdefault((p['i'], show['n'] + host), set()).add(slot.get('dt') or '')
+                days.setdefault((p['i'], show['n'] + by), set()).add(slot.get('dt') or '')
         for (i, show), ds in days.items():
             on = short([taped(d) for d in sorted(ds)])
             add(i, show + (': ' + on if on else ''))

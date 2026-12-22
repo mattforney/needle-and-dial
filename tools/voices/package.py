@@ -35,6 +35,34 @@ MINUTES = {'02': 'oh two', '04': 'oh four', '06': 'oh six', '31': 'thirty-one', 
 TIMES = {'open': ('02', '31'), 'close': ('04', '32'), 'wxclose': ('06', '34')}  # WEMP News gives the time, Eastern, at these
 
 
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = [None, None, 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+
+
+def said_year(year):
+    """A year as an announcer says it: "nineteen seventy-seven", "two thousand five", "twenty-eleven", "twenty twenty-one"."""
+    c, y = divmod(int(year), 100)
+    two = ONES[y] if y < 20 else TENS[y // 10] + (f'-{ONES[y % 10]}' if y % 10 else '')
+    if year[:3] == '200':
+        return 'two thousand' + (f' {two}' if y else '')
+    return f'nineteen {two}' if c == 19 else f"twenty{' ' if '-' in two else '-'}{two}"
+
+
+def intro_problems(b):
+    """What's wrong with a station's introductions, a town, a year and what's said after them, each recorded once and joined
+    (src/engine/02-breaks.js introTake): a town's line stops at a comma, for the year to follow; a year's says its year in
+    words and ends the sentence; and there's one for a show with no year ("aired archive")."""
+    key, out = b['station']['key'], []
+    of = {k: [L for L in b['lines'] if L['kind'] == k] for k in ('from', 'aired', 'after')}
+    if any(of.values()) and not (of['from'] and any(L['name'] == 'archive' for L in of['aired'])):
+        out.append(f'{key}: introductions need their towns ("from KEY:") and a line for a show with no year ("aired archive:")')
+    out += [f"{key} {L['id']}: a town's line ends with a comma, for its year to follow" for L in of['from'] if not L['text'].endswith(',')]
+    out += [f"{key} {L['id']}: ends the sentence, with a period" for L in of['aired'] + of['after'] if not L['text'].endswith('.')]
+    out += [f"{key} {L['id']}: doesn't say its year, \"{said_year(L['name'])}\"" for L in of['aired']
+            if L['name'] != 'archive' and not (re.fullmatch(r'(?:19|20)\d\d', L['name']) and L['text'].endswith(f" {said_year(L['name'])}."))]
+    return out
+
+
 def said_time(at):
     """A newscast's time, "702", as its anchor says it: "seven oh two"."""
     h, mm = int(at[:-2]), at[-2:]
@@ -121,12 +149,12 @@ def read_scripts(path=SCRIPTS):
             head, text = (x.strip() for x in line.split(':', 1))
             p = head.split()
             cur['lines'].append({'kind': 'promo', 'promo': p[1], **({'zone': p[2]} if len(p) > 2 else {}), 'text': text})
-        elif cur and re.match(r'(opener|name [a-z0-9-]+):', line):  # said before a promo (opener) or after one ending in a colon (name)
+        elif cur and re.match(r'(opener|(?:name|from|aired|after) [a-z0-9-]+):', line):  # said before a promo (opener) or after one ending in a colon (name); an introduction's town, its year, and what's said after them
             head, text = (x.strip() for x in line.split(':', 1))
             p = head.split()
             cur['lines'].append({'kind': p[0], **({'name': p[1]} if len(p) > 1 else {}), 'text': text})
         else:
-            problems.append(f'line {n}: not a station, a legal ID, a sweeper, a stand-by, a year\'s line, a promo, an opener, a name or a newscast\'s line: "{line}"')
+            problems.append(f'line {n}: not a station, a legal ID, a sweeper, a stand-by, a year\'s line, a promo, an opener, a name, an introduction\'s or a newscast\'s line: "{line}"')
     if not city:
         problems.append('no "city:" line')
     for b in out:
@@ -151,8 +179,8 @@ def read_scripts(path=SCRIPTS):
                 zones.setdefault(L['promo'], []).append(L.get('zone'))
             elif L['kind'] == 'opener':
                 L['id'] = 'opener'
-            elif L['kind'] == 'name':
-                L['id'] = f"name-{L['name']}"
+            elif L['kind'] in ('name', 'from', 'aired', 'after'):
+                L['id'] = f"{L['kind']}-{L['name']}"
             elif L['kind'] in ('trouble', 'signon', 'signoff'):
                 L['id'] = L['kind']
             else:
@@ -162,7 +190,7 @@ def read_scripts(path=SCRIPTS):
             if L['id'] in seen:
                 problems.append(f'{where}: a second line with this id')
             seen.add(L['id'])
-            if L['kind'] in ('opener', 'name'):  # said beside a promo, which names the station
+            if L['kind'] in ('opener', 'name', 'from', 'aired', 'after'):  # said beside a promo, which names the station, or before another town's show
                 continue
             # A station named for its frequency (6925, a pirate) has no call letters or city of license: its top-of-hour
             # ID gives the name, which is the frequency, the way pirates identify; the frequency rule below covers both.
@@ -178,19 +206,20 @@ def read_scripts(path=SCRIPTS):
                 problems.append(f"{S['key']} promo-{p}: either one line with no time in it, or one each for et, ct, mt and pt")
             elif zs != [None] and 'Eastern' not in next(L['text'] for L in b['lines'] if L.get('promo') == p and L.get('zone') == 'et'):
                 problems.append(f"{S['key']} promo-{p}-et: the Eastern line should say \"Eastern\", for listeners outside the four zones")
+        problems += intro_problems(b)
         if not k['legal']:
             problems.append(f"{S['key']}: no legal ID")
     read_scripts.pron = pron
     return city, out, problems
 
 
-def say(text, call, pron=None, lang='a'):
+def say(text, call, pron=None, lang='a', others=False):
     """The text as the voice should read it: words with a set pronunciation (the scripts' "pron:" lines,
     in the voice's accent) in Kokoro's markup for one, and the call letters spelled out, as on the page's
-    own IDs."""
+    own IDs; any station's (others) in a line that names one from another town."""
     for words, ph in (pron or {}).items():
         text = re.sub(rf"(?<![\w\[])({re.escape(words)})(?![\w\]])", rf"[\1](/{ph[lang]}/)", text)
-    return spoken(re.sub(rf'\b{call}\b', ' '.join(call), text))
+    return spoken(re.sub(r'\b[KW][A-Z]{2,3}\b' if others else rf'\b{call}\b', lambda m: ' '.join(m[0]), text))
 
 
 def level(wav, mp3, rate='96k'):
@@ -253,7 +282,7 @@ def main():
         os.makedirs(os.path.join(a.out, S['key']), exist_ok=True)
         clips = []
         for L in b['lines']:
-            L['spoken'] = say(L['text'], S['call'], {**read_scripts.pron, **b.get('pron', {})}, lang)
+            L['spoken'] = say(L['text'], S['call'], {**read_scripts.pron, **b.get('pron', {})}, lang, L['kind'] == 'from')
             kept = takes.get((S['key'], v, L['id'], L['spoken']))
             if kept and a.speed == 1.0:
                 rel = f"{S['key']}/{L['id']}.mp3"
