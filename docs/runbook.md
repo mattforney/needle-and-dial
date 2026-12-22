@@ -51,14 +51,18 @@ move, the change in the pull request is what redraws the week: its log names the
 
 ## Old snapshots out of the tree
 
-Each week's snapshot is about 3 MB, toward the 200 MB of files that `tools/test_repo.py` allows. Since a week is built
-from its own snapshot alone (it keeps its tail, above), the snapshots of weeks that ended more than a month ago can
-move to the branch `snapshots-archive`, with their pins: `python3 tools/snapshot_archive.py` lists them, and with
+Each week's snapshot is about 3 MB, toward the 200 MB of files that `tools/test_repo.py` allows (it warns from 160).
+Since a week is built from its own snapshot alone (it keeps its tail, above), the snapshots of weeks that ended more
+than a month ago can move to the branch `snapshots-archive`, with their pins. CI's repository check warns once four are
+due ("Snapshots due to move"), first on 21 January 2027. `python3 tools/snapshot_archive.py` lists them, and with
 `--move` commits them there without touching what is checked out, and takes them out of the tree. Push the branch
 (`git push origin snapshots-archive`) and merge the rest as a pull request. Story Hour's nights of the weeks moved go
-to `snapshots/archived/nights.json`, so its genre hours and author round play on from them. The first move, from
-mid-January, takes the November and December weeks: before it, `tools/test_holiday.js` (the 2026 season's weeks) and
-`tools/test_engine.js`'s spacing check (weeks from 7 Dec) need to look at weeks still in the tree.
+to `snapshots/archived/nights.json`, so its genre hours and author round play on from them. The first move was tried on
+22 Dec 2026 in a copy with the clock at 23 January: every check passes without the four weeks it takes.
+
+Survey data that nothing on `main` reads can go too: its summary stays, and git's history keeps the data. The night
+station's five passes went on 22 Dec 2026 (`research/library/stations-to-come.md`). The daytimer's (`dayprograms`,
+`dayservice`, `dayshows`, `fullservice`, `smalltown` and `features`, 3.6 MB) can follow once KOTW's lineup is built.
 
 ## When the weekend's job fails
 
