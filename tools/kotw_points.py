@@ -14,8 +14,9 @@ research/kotw/points.json has what it finds, a recording a line: {"item/file": {
 own clock, when it started, in seconds after midnight, by the times its hosts give (own()), "ask": [[from, to], ...], in
 a show posted without its station's breaks, what reads like one left in all the same (doubts()), "out": an interview with
 someone who holds an office or is running for one (office())}}; tools/kotw_week.py lays the week out from it. heard.json
-beside it has the calls made by ear or from the transcripts, which stand over these: "cut", "own" and "out" as here, and
-"end", where a tape's own show is over and it runs on into something else.
+beside it has the calls made by ear or from the transcripts, which stand over these: "cut", "own" and "out" as here,
+"end", where a tape's own show is over and it runs on into something else, and "records", a talk show's day of nothing
+but records, or the other way round.
 
   python3 tools/kotw_points.py [--data DIR] [--show KEY] [--write]
 """
@@ -297,9 +298,10 @@ def unlike(x, t):
     return max(x['mix'][near], default=0) + max(x['key'][near], default=0)
 
 
-def places(key, x, away):
-    """Where a recording may stop outside its cuts: [[seconds, cost], ...], one at most in ten seconds, the cheapest."""
-    say, how, quiet, found, records = x.get('say', []), x.get('how', []), [q[:2] for q in x.get('sil', [])], [], key in RECORDS
+def places(x, away, records=False):
+    """Where a recording may stop outside its cuts: [[seconds, cost], ...], one at most in ten seconds, the cheapest.
+    records: it's mostly those."""
+    say, how, quiet, found = x.get('say', []), x.get('how', []), [q[:2] for q in x.get('sil', [])], []
     runs, score = talks(x, CLEAR if records else MOSTLY), spoken(x)
     for p, q in runs:
         for k in range(p, q):  # a sentence's end in the talk
@@ -403,7 +405,7 @@ def points(x, clusters, heard=None, also=()):
     at = heard.get('own', own(x) if x['sh'] in OWN else None)
     ask = [] if 'cut' in heard else doubts(x, clusters, also)
     out = heard.get('out', office(x, away))
-    return {'d': x['secs'], 'cut': away, 'at': places(x['sh'], x, away), **({'own': at} if at is not None else {}), **({'ask': ask} if ask else {}), **({'out': True} if out else {})}
+    return {'d': x['secs'], 'cut': away, 'at': places(x, away, heard.get('records', x['sh'] in RECORDS)), **({'own': at} if at is not None else {}), **({'ask': ask} if ask else {}), **({'out': True} if out else {})}
 
 
 def dumps(found):

@@ -547,7 +547,11 @@ catalogs hold no weeks yet.
   more at the end of a sentence, by how long the pause after it is; and never inside a song or a sentence. It tells talk
   from singing by how surely the recognizer heard the words, how fast they came and the quiet between them (`spoken()`).
   Its findings are in `research/kotw/points.json`; `heard.json` beside it has the calls made from the transcripts or by
-  ear, which stand over them. A show its station posted without its breaks isn't cut; but some of Your Town's have
+  ear, which stand over them: a recording's breaks (`cut`, all of them, the finder's put aside), where it ends (`end`),
+  its first second's own time of day (`own`), a talk show's day of nothing but records (`records`), and one to leave out,
+  with why, or to keep though the finder would leave it out (`out`). A morning show's local news goes with its breaks
+  where it names people in trouble with the police, in an accident or lately dead: it was that week's news in that town,
+  and they are private people. A show its station posted without its breaks isn't cut; but some of Your Town's have
   KBND's left in, so whatever reads like one there is marked (`ask`), and a week that plays it doesn't pass the test
   until someone has read it and settled it in `heard.json`. An interview whose guest turns out to hold an office, or to
   be running for one, is marked too (`out`, `office()`), and the drafter passes it over.

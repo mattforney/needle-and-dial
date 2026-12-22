@@ -390,5 +390,33 @@
 ]},
 {"name": "Your Town, 10 January 2013", "hours": 0.3, "files": [
 {"sh": "yourtown", "dt": "2013-01-10", "i": "1110KbndYourTown11013", "f": "Yt130110Both.mp3", "d": 932}
+]},
+{"name": "KDTH in Dubuque, Iowa: more noon interviews, for those left out", "hours": 4.5, "files": [
+{"sh": "votts", "dt": "2017-12-21", "i": "VOTTSDECEMBER212017", "f": "VOTTS-DECEMBER 21, 2017.mp3", "d": 1405},
+{"sh": "votts", "dt": "2017-12-22", "i": "VOTTSDECEMBER222017", "f": "VOTTS-DECEMBER 22, 2017.mp3", "d": 1441},
+{"sh": "votts", "dt": "2017-12-27", "i": "VOTTSDECEMBER272017", "f": "VOTTS-DECEMBER 27, 2017.mp3", "d": 1590},
+{"sh": "votts", "dt": "2017-12-28", "i": "VOTTSDECEMBER282017", "f": "VOTTS-DECEMBER 28, 2017.mp3", "d": 1606},
+{"sh": "votts", "dt": "2018-12-26", "i": "VOTTSDECEMBER262018", "f": "VOTTS-DECEMBER 26, 2018.mp3", "d": 1535},
+{"sh": "votts", "dt": "2018-12-28", "i": "VOTTSDECEMBER282018", "f": "VOTTS-DECEMBER 28, 2018.mp3", "d": 1381},
+{"sh": "votts", "dt": "2019-12-27", "i": "vottsdecember272019", "f": "VOTTS-DECEMBER 27, 2019.mp3", "d": 1574},
+{"sh": "votts", "dt": "2019-12-30", "i": "vottsdecember302019", "f": "VOTTS-DECEMBER 30, 2019.mp3", "d": 1482},
+{"sh": "votts", "dt": "2021-12-28", "i": "votts-dec28", "f": "votts-dec28.mp3", "d": 1444},
+{"sh": "votts", "dt": "2021-12-29", "i": "votts-dec29", "f": "votts-dec29.mp3", "d": 1284},
+{"sh": "votts", "dt": "2021-12-30", "i": "votts-dec30", "f": "votts-dec30.mp3", "d": 1300}
+]},
+{"name": "KBND in Bend, Oregon: more interviews, for those left out", "hours": 3.1, "files": [
+{"sh": "yourtown", "dt": "2011-12-06", "i": "1110KbndYourTown12-6-11MountainViewHighSchoolFootball", "f": "Yt1206MtnViewFootball.mp3", "d": 1153},
+{"sh": "yourtown", "dt": "2011-12-07", "i": "1110KbndYourTown12-7-11MidOregonCreditUnion", "f": "Yt1207MidOregonCu.mp3", "d": 724},
+{"sh": "yourtown", "dt": "2012-01-10", "i": "1110KbndYourTown1-10-12BillValentine", "f": "Yt120110BillValentine.mp3", "d": 1054},
+{"sh": "yourtown", "dt": "2012-01-18", "i": "1110KbndYourTown1-18-12CityOfBendTransportationProjects", "f": "Yt120118BendTransportation.mp3", "d": 690},
+{"sh": "yourtown", "dt": "2012-01-19", "i": "1110KbndYourTown1-19-12BendChamberOfCommerce", "f": "Yt120119BendChamber.mp3", "d": 781},
+{"sh": "yourtown", "dt": "2012-01-23", "i": "1110KbndYourTown1-23-12JimDiegelScmc", "f": "Yt120123Scmc.mp3", "d": 730},
+{"sh": "yourtown", "dt": "2012-12-03", "i": "1110KbndYourTown12-3-12", "f": "Yt121203Both.mp3", "d": 871},
+{"sh": "yourtown", "dt": "2012-12-06", "i": "1110KbndYourTown12612", "f": "Yt121206Both.mp3", "d": 1010},
+{"sh": "yourtown", "dt": "2012-12-07", "i": "1110KbndYourTown12712", "f": "Yt121207HighDesMuseum.mp3", "d": 758},
+{"sh": "yourtown", "dt": "2012-12-10", "i": "1110KbndsYourTown121012", "f": "Yt121210Both.mp3", "d": 1110},
+{"sh": "yourtown", "dt": "2012-12-12", "i": "1110KbndYourTown121212", "f": "Yt121212Both.mp3", "d": 974},
+{"sh": "yourtown", "dt": "2013-01-18", "i": "1110KbndYourTown11813", "f": "Yt130117Both.mp3", "d": 805},
+{"sh": "yourtown", "dt": "2013-01-18", "i": "1110KbndYourTown11813_211", "f": "Yt130118RonSchools.mp3", "d": 680}
 ]}
 ]}

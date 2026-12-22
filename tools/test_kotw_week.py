@@ -228,6 +228,9 @@ songs['how'][0][1] = songs['how'][-1][1] = 45  # sung
 at = KP.points(songs, {})['at']
 cost = lambda t: min((c for u, c in at if abs(u - t) <= 1.5), default=99)  # noqa: E731
 check(cost(199.6) <= 1 and cost(400.3) <= 1 and cost(300.2) >= 8 and cost(66) == cost(266) == 99, f"a record show's places to stop: {at}")
+chat = measured([[10.0 * k, 10.0 * k + 9, 20, ''] for k in range(60)], 600, 'gmc')
+costs = [{c for _, c in KP.points(chat, {}, h)['at']} for h in ({}, {'records': True})]
+check(all(costs) and min(costs[1]) > max(costs[0]), f"a talk show's day of records stops in what's said as readily as on any other day: {costs}")
 
 # A commercial's three sentences on two days, and one thing the host says every day
 spot = lambda at, marks: [[at + 6 * k, at + 6 * k + 4, 12, ''] for k in range(len(marks))]  # noqa: E731
