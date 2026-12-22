@@ -56,11 +56,12 @@ def has_lineup(path):
 
 
 def dumps(cat):
-    """The catalog in its own layout: a week's slots a line."""
+    """The catalog in its own layout: a spot for the breaks a line (fl, from research/spots/build.py), a week's slots a line."""
     c = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))  # noqa: E731
+    fill = ['{"i":' + c(g['i']) + ',"k":' + c(g['k']) + ',"e":[\n' + ',\n'.join(map(c, g['e'])) + ']}' for g in cat.get('fl', [])]
     weeks = sorted(cat['weeks'].items())
-    return ('{"k":' + c(cat['k']) + ',\n"sh":' + c(cat['sh']) + ',\n"weeks":{\n' + ',\n'.join(c(w) + ':' + c(v) for w, v in weeks)
-            + '\n}}\n')
+    return ('{"k":' + c(cat['k']) + ',\n"sh":' + c(cat['sh']) + (',\n"fl":[\n' + ',\n'.join(fill) + ']' if fill else '')
+            + ',\n"weeks":{\n' + ',\n'.join(c(w) + ':' + c(v) for w, v in weeks) + '\n}}\n')
 
 
 def run_drafts(monday, data, catalog, out):

@@ -8,9 +8,11 @@
 2. Each page's navigation names the four pages and marks its own; every link to a page of the site, or to a place on
    one, finds it; a page the site doesn't list asks not to be indexed. So does every other page the build writes (a
    preview's radio, its listening page), and none takes a style, a script or a font from another site.
-3. About lists every station. Updates has every entry, once: what's coming soonest first, then the rest newest first.
-4. Credits links every upload a station plays (the Jukebox's by their collection) and every jingle's bed, and where an
-   upload carries a Creative Commons license the license follows it.
+3. About lists every station on the dial, and one from the week before its first, with its date; its newscasts are among
+   what's synthetic from then too. Updates has every entry, once: what's coming soonest first, then the rest newest first.
+4. Credits links every upload a station on About's list plays (the Jukebox's by their collection) and every jingle's bed,
+   and where an upload carries a Creative Commons license the license follows it. A talk station's line names each of its
+   shows, by the host or by name.
 5. What doesn't air adds up, and no page names a recording that's held: neither its identifier nor its file.
 """
 import base64
@@ -23,8 +25,8 @@ from html.parser import HTMLParser
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from ndlib import ROOT, SITE, TABLE  # noqa: E402
-from site_pages import ARCHIVE, PAGES, uploads  # noqa: E402
+from ndlib import ROOT, SITE, TABLE, date_week, now, on_dial, week_index  # noqa: E402
+from site_pages import ARCHIVE, PAGES, about as about_page, credits as credits_page, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
 problems = []
@@ -140,9 +142,22 @@ for name, text in [('index.html', (DIST / 'index.html').read_text(encoding='utf-
     check(footer and 'href="https://archive.org/donate"' in footer.group(0), f'{name}: no link in its footer to the Archive\'s donate page')
 
 # 3. About and Updates
-about = texts.get('about.html', '')
+about, week = texts.get('about.html', ''), week_index(now())
+on = {s['key'] for s in TABLE['stations'] if on_dial(s, week + 1)}
 for s in TABLE['stations']:
-    check(f'>{s["call"]} · ' in about, f'about.html: no row for {s["call"]}')
+    row = f'>{s["call"]} · ' in about
+    check(row == (s['key'] in on), f"about.html: {'a' if row else 'no'} row for {s['call']}, {'on' if s['key'] in on else 'not on'} the dial by next week")
+# A station with a first week of its own (src/stations.json, start) comes onto the pages the week before it, with its date
+# (audit C9), and its newscasts, if it has any, with it.
+for s in TABLE['stations']:
+    for n in (2, 1, 0) if s.get('start') else ():  # weeks before its first
+        k = date_week(s['start']) - n
+        a, c = about_page(k, 1926, 1926), credits_page(k, 1926)
+        row = re.search(rf'<tr><td class="call">{re.escape(s["call"])} · .*?</tr>', a)
+        check(bool(row) == (f'<h2 id="{s["key"]}"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: on About or Credits too soon, or not in time")
+        check(bool(row and '(from ' in row[0]) == ('On the air from ' in c) == (n == 1), f"{s['call']}, {n} weeks before its first: its date missing, or still there")
+        if s.get('news'):
+            check((f"{s['call']}'s newscasts" in a) == ('id="sounders"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its newscasts there too soon, or not in time")
 up = texts.get('updates.html', '')
 for e in json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']:
     check(re.fullmatch(r'\d{4}-\d\d-\d\d', e['date']) and e['title'] and e['text'], f'updates.json: an entry without a date, title or text ({e.get("title")})')
@@ -160,16 +175,22 @@ for s in TABLE['stations']:
     c = ROOT / 'catalog' / f'{s["key"]}.json'
     if s['key'] == 'jukebox' or not c.exists():
         continue
-    missing = [i for i in uploads(s['key'], json.loads(c.read_text(encoding='utf-8'))) if i.replace('&', '&amp;') not in linked]
+    lib = json.loads(c.read_text(encoding='utf-8'))
+    if s['type'] == 'talk':
+        unnamed = [x['n'] for x in lib['sh'].values() if x['a'] not in s['rights'] and x['n'] not in s['rights']]
+        check(not unnamed, f"stations.json: {s['call']}'s rights line names neither {unnamed} nor their hosts")
+    if s['key'] not in on:
+        continue
+    missing = [i for i in uploads(s['key'], lib) if i.replace('&', '&amp;') not in linked]
     check(not missing, f'credits.html: {len(missing)} of {s["key"]}\'s uploads not linked ({missing[:3]})')
 check('https://archive.org/details/hessel-digital-library' in cred, 'credits.html: the Jukebox\'s collection not credited')
 for st in json.loads((ROOT / 'audio' / 'jingles' / 'manifest.json').read_text(encoding='utf-8'))['stations']:
-    if any(c.get('approved') for c in st['clips']):
+    if st['key'] in on and any(c.get('approved') for c in st['clips']):
         b = st['bed']  # an Archive item, or a file's page on Wikimedia Commons (840's)
         check(f'href="{b["page"]}"' in cred if b.get('page') else b['identifier'] in linked, f"credits.html: {st['call']}'s jingle bed not credited")
 sm = ROOT / 'audio' / 'sounders' / 'manifest.json'
 for st in json.loads(sm.read_text(encoding='utf-8'))['stations'] if sm.exists() else []:
-    if any(c.get('approved') for c in st['clips']):
+    if any(x.get('news') and x['key'] in on for x in TABLE['stations']) and any(c.get('approved') for c in st['clips']):
         check(f'href="{st["bed"]["page"]}"' in cred, f"credits.html: {st['name']}'s sounder not credited")
 for li in re.findall(r'<li>(.*?)</li>', cred):
     m = re.match(r'<a href="' + re.escape(ARCHIVE) + r'([^"]+)"', li)

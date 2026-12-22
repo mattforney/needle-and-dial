@@ -11,6 +11,8 @@
 //     end of a recording, or at the mark itself where the talk has no pause near it;
 //   - a clock with no break near :30 (The Other Side of Midnight's) has none there;
 //   - a show that runs long stops before its slot's end; one that runs short leaves fill to it, the ID at each hour;
+//   - no stretch of commercials and announcements plays two of one sponsor's, and one that opens with a slate starts
+//     past it, to its end;
 //   - the same catalog gives the same week.
 //   - a show on its own points (pieces due at seconds after its slot's start, where its own breaks were): each piece's
 //     sound starts at its due where the show got there in time, else after the liner alone; nothing of a station's
@@ -82,13 +84,21 @@ slots.push(
 );
 const spots = [];
 for (let i = 0; i < 80; i++) spots.push(`spot-${i}.mp3|${[30, 60, 60, 30, 15, 120][i % 6]}|Spot ${i}|199${i % 10}`);
+// Spots that open with a slate of 5.2 seconds ("Episode 134, Dreadnought"), which the catalog cuts off, half of them
+// measured, the sound of one starting past the cut; and a dozen of one sponsor's.
+const SLATE = [5.2, 37], slates = [], cola = [];
+for (let i = 0; i < 6; i++) slates.push(`slate-${i}.mp3|37|Show ${i}: its next episode|1999|${SLATE[0]}|${SLATE[1]}`);
+LV.slates = { 'slate-0.mp3': [-1.5, 0.3, 36.4, -1.5], 'slate-1.mp3': [-1.5, 5.9, 35.2, -1.5], 'slate-2.mp3': [-1.5, 0, 37, -1.5] };
+for (let i = 0; i < 12; i++) cola.push(`cola-${i}.mp3|60|Cola: a song, number ${i}|1960s`);
 const C = Object.assign({ ads: { e: [] } }, SKELETON, {
   clear: {
     sh: { bell: { n: 'Coast to Coast AM', a: 'Art Bell', c: C2C }, half: { n: 'The Other Side of Midnight', a: 'Frank Morano', c: NO_HALF }, notop: { n: 'A show', a: 'A host', c: NO_TOP }, own: { n: 'A show on its own points', a: 'A host', c: C2C } },
     sl: slots,
-    fl: [{ i: 'spots', k: 'ad', e: spots }],
+    // commercials, and public service announcements
+    fl: [{ i: 'spots', k: 'ad', e: spots.slice(0, 40) }, { i: 'psas', k: 'psa', e: spots.slice(40) }, { i: 'slates', k: 'ad', e: slates }, { i: 'colas', k: 'ad', e: cola }],
   },
 });
+const isSpot = (g) => g.k === 'ad' || g.k === 'psa';
 const GAP = 2, PB = 12;
 const P = withBreak(applyGap(applyLevels(parseCatalog(C), LV), GAP), PB);
 const S = { key: 'clear', type: 'talk', call: 'WXXX', name: 'The night station', fill: [] };
@@ -237,7 +247,7 @@ if (JSON.stringify(talkClock({ c: NO_TOP })[0]) !== JSON.stringify(TALK_TOP)) ba
   const wed = P.talk_clear[2], end = Math.max(...segs.filter((g) => g.k === 'prog' && g.id === 'bell-wed').map((g) => g.s + g.d));
   let run = 0;
   for (const g of segs.filter((x) => x.s >= end && x.s < wed.e)) {
-    if (g.k === 'ad') { run += g.d; if (run > TALK_FILL_MAX) { bad(`after the short night ends, ${run} s of fill in a row at ${fmt(g.s)}`); break; } } else run = 0;
+    if (isSpot(g)) { run += g.d; if (run > TALK_FILL_MAX) { bad(`after the short night ends, ${run} s of fill in a row at ${fmt(g.s)}`); break; } } else run = 0;
   }
 }
 // The block's show runs its first hour again after it: the stretch from the start of its sound to 3,600 s of its file,
@@ -253,7 +263,7 @@ if (JSON.stringify(talkClock({ c: NO_TOP })[0]) !== JSON.stringify(TALK_TOP)) ba
     if (Math.abs(repeat[0].skip - rep.skip) > 1e-6) bad(`the first hour again starts at ${repeat[0].skip} s, not ${rep.skip}`);
     if (repeat.some((g) => g.skip < rep.skip - 1e-6 || g.out > 3600 + 1e-6)) bad('the first hour again plays outside its stretch');
   }
-  const last = pieces[pieces.length - 1], tail = segs.filter((g) => g.s >= last.s + last.d && g.s < sl.e && g.k === 'ad').reduce((a, g) => a + g.d, 0);
+  const last = pieces[pieces.length - 1], tail = segs.filter((g) => g.s >= last.s + last.d && g.s < sl.e && isSpot(g)).reduce((a, g) => a + g.d, 0);
   if (tail > 400) bad(`after the first hour again, ${tail} s of fill before the block ends at ${fmt(sl.e)}`);
 }
 // The night with no pauses measured stops at the marks themselves.
@@ -262,6 +272,22 @@ if (JSON.stringify(talkClock({ c: NO_TOP })[0]) !== JSON.stringify(TALK_TOP)) ba
   const stops = pieces.slice(0, -1).map((g) => (g.s + g.d) % HOUR), want = [480, 1790, 2280, 3469];
   const off = stops.filter((x) => !want.some((w) => Math.abs(x - w) <= 1));
   if (off.length) bad(`the night without pauses stops away from the marks: ${off.slice(0, 4).join(', ')} s into the hour`);
+}
+// The spots: one sponsor's once in a stretch of them, and past the slate where one opens with it.
+{
+  let run = [], twice = 0;
+  for (const g of segs) {
+    if (!isSpot(g)) { run = []; continue; }
+    const whose = g.t.split(': ')[0];
+    if (run.includes(whose) && !twice++) bad(`two of ${whose}'s in one stretch of spots at ${fmt(g.s)}`);
+    run.push(whose);
+  }
+  const heard = segs.filter((g) => g.id === 'slates');
+  if (new Set(heard.map((g) => g.f)).size !== slates.length || !segs.some((g) => g.id === 'colas')) bad(`the week plays ${heard.length} spots cut off a slate`);
+  for (const g of heard) {
+    const lv = LV.slates[g.f] || [0, 0, SLATE[1]], from = Math.max(SLATE[0], lv[1]), to = Math.min(SLATE[1], lv[2]);
+    if (g.skip !== from || g.out !== to || g.d !== Math.ceil(to - from) + GAP) { bad(`${g.f} plays from ${g.skip} to ${g.out} s in ${g.d} s, not from ${from} to ${to}`); break; }
+  }
 }
 // One program a slot, in the schedule's lists, from its first piece to its last.
 {
@@ -361,7 +387,7 @@ function newsWeek(wk, label) {
   // the shows as they were
   const progs = (list) => JSON.stringify(list.filter((g) => g.k === 'prog').map((g) => [g.s, g.d, g.f, g.skip, g.out]));
   if (progs(got) !== progs(plain)) bad(`${label}: the news moves the shows`);
-  const isFill = (g) => g.k === 'ad' || g.k === 'interval';
+  const isFill = (g) => isSpot(g) || g.k === 'interval';
   got.forEach((g, i) => {
     if (g.k !== 'news') return;
     newsSegs++;

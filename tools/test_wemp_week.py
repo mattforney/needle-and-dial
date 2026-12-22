@@ -8,7 +8,8 @@ of its own in a scratch folder:
     hour of the Sunday before's, each said;
   - three weeks drafted one after another, the third across the change to daylight time: each week's own slots, in
     time order, none of a day an earlier week played, its Monday midnight hour the Sunday before's; the weeks before
-    left as they were; drafting the last week again changes nothing;
+    left as they were, and the commercials and announcements for its breaks, which a drafted week carries and no other
+    (ndlib.talk_week); drafting the last week again changes nothing;
   - what it won't draft: a week before WEMP's first, one with its snapshot (but with --force), one with a later week in
     the catalog, any week with no first week set; --next says why and does nothing, with no error; --missing drafts a
     week only where the catalog hasn't it, one whose snapshot went without it included; --check writes nothing and keeps
@@ -19,6 +20,7 @@ import json, os, shutil, subprocess, sys, tempfile, datetime as dt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import ndlib  # noqa: E402
 import wemp_points as WP  # noqa: E402
 import wemp_week as WW  # noqa: E402
 
@@ -112,6 +114,10 @@ try:
             if s.get('dt'):
                 seen.setdefault(group(s['sh']), set()).add(s['dt'])
         kept[w] = sl
+    k = ndlib.date_week(weeks[0])
+    on, off = ndlib.talk_week(got, k), ndlib.talk_week(got, k - 1)
+    check(base['fl'] and got['fl'] == on['fl'] == base['fl'], 'the spots for the breaks, kept by the drafts and carried by a drafted week')
+    check(off['sl'] == [] and 'fl' not in off, f'a week not drafted: no slots, nor spots for the breaks ({sorted(off)})')
     with open(rep, encoding='utf-8') as f:
         md = f.read()
     check(md.startswith(f'# WEMP, the week of {weeks[-1]}') and '## WEMP weeknights' in md and 'taken as aired' in md, f'the report: {md[:200]}')

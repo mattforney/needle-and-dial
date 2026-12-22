@@ -1,0 +1,3 @@
+# research/spots/listen.py, on GitHub's runners (library-survey.yml's spotwords_ parts): Python 3.12 on Linux. Its model
+# comes from Hugging Face, at the commit listen.py names.
+faster-whisper==1.2.1
