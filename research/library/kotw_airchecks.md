@@ -1,0 +1,22 @@
+# KOTW's programs: music hours as stations played them, 1980 to 2015: the airchecks
+
+1,634 of the Archive's airchecks have an American station's call letters, a year from 1980 to 2015, and either a format a small full-service station had or the word unscoped (the songs left in); the 1,500 that are unscoped or of 40 MB or more are read whole.
+
+An episode is a recording the radio can play: an MP3 of 20 seconds or more, neither stream-only nor private. Its day is the one its title or its file's name gives. Typical lengths are the middle one, and the tenth and the ninetieth in a hundred. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked.
+
+| Use | Show | Items (read) | Episodes | Hours | Typical length | Days | From | To | On | Licensed | Stream-only |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Music hours | Country | 31 | 32 | 43.0 | 1:26:36 (45:59 to 2:00:57) | 16 | 1980-11-28 | 2012-11-28 | Mon 2 Tue 3 Wed 2 Thu 1 Fri 7 Sun 1 | 0 | 0 |
+| Music hours | Gospel and polka | 4 | 8 | 15.5 | 1:30:42 (1:19:07 to 4:03:11) | 3 | 1997-03-29 | 2020-04-07 | Tue 1 Sat 2 | 0 | 0 |
+| Music hours | Oldies, gold and standards | 240 | 367 | 442.0 | 1:20:41 (31:25 to 1:33:31) | 207 | 1985-04-06 | 2024-04-14 | Mon 24 Tue 18 Wed 17 Thu 17 Fri 12 Sat 74 Sun 45 | 3 | 0 |
+| Music hours | Other formats, unscoped | 1,225 | 3,407 | 4,167.2 | 1:13:06 (44:42 to 1:32:49) | 1,153 | 1976-02-29 | 2030-01-05 | Mon 131 Tue 74 Wed 104 Thu 81 Fri 79 Sat 226 Sun 458 | 15 | 0 |
+
+## What their items say of them
+
+**Country**: "Bluegrass, St. Louis" (1); "Off-air unscoped recording of KUSA-AM in St Louis, playing a "country oldies" format" (1); "Off-air unscoped recording of country music programming from WUSN "US-99" FM radio station in the summer of 1990" (1); tagged KCEZ- 94.9 FM KC-95 Country Music Kansas City, MO. 1983-10-1 (1); tagged KCFM - 107.3 Kansas City, MO. Austin and Company 7-19-1989 (1); tagged KFRC, J.J. Stone, Top 40 KNEW, Frank Carey,Country KABL, Jan (1); tagged KYCW Seattle Classic Country Buffalo Phil 11-03 Unscoped (1); tagged WHAI Aaron Mintz Country Crossovers . 3 10 96-1 Unscoped (1)
+
+**Gospel and polka**: "Radio, aircheck, Austin, KUT, African American, Full Gospel On Twine Time, Easter Eve, 1996, Paul Ray. Unscoped" (1); "Radio , aircheck , full gospel , soul-gospel, religious, praise, Austin , KUT , Paul Ray , Twine Time , 3-26 - 05 , Unscoped" (1); "Radio , aircheck , full gospel , soul-gospel, religious, praise, Austin , KUT , Paul Ray , Twine Time , 3-29 -97 , Unscoped" (1); tagged KUT African American Full Gospel on Twine TIme Easter Eve 19 (1); tagged KUT Twine Time (1); tagged KUT Twine Time Apr 07 (1); tagged Replay AV Recording (1); tagged KUT Full Gospel Twine Time Paul Ray 3-29-97 Unscoped (1)
+
+**Oldies, gold and standards**: "Radio, aircheck, oldies, 1955-1963, KOOL Gold Network, 1992, Unscoped" (2); "Radio, aircheck, 11-20-05, Akron, oldies, Akron Sunday Oldies Jukebox, WSTB, Unscoped" (2); "Here is the entire show of the Top 500 Oldies Countdown on WCBS-FM from Thanksgiving 1995, saved and posted in its original unscoped format. Legal Note: I do not own anything in this post. Nor are any of these recorded airchecks mine. All credit goes out to JT" (1); tagged Denon S-Port High 100min. Type 2 Black, Red, & Blue Analogue (2); tagged Jo Anne London (22) (2); tagged Sds.1&2 LMW 1991 Celtic Traditions Take 2, Nostalgia WERS Ap (2); tagged 0_Replay Radio (2); tagged WDNR Obscure Oldies (2)
+
+**Other formats, unscoped**: "This is an unscoped aircheck of "Peace Tribe Radio" hosted by Barefoot Jaime. A perfect mix of 1960's, 1970's, and modern era hippie music. Originally aired on the now-defunct WXLV 90.3 FM which broadcasted to the greater Lehigh Valley, PA area." (13); "This is an unscoped aircheck of "Peace Tribe Radio" hosted by Barefoot Jaime. A perfect mix of 1960's, 1970's, and modern era hippie music. Originally aired on the now-defunct WXLV 90.3 FM which broadcast to the greater Lehigh Valley, PA area." (7); "This aircheck is part of a "Trifecta" of storm-related airchecks. It's Friday, September 27, 1985, Hurricane Gloria is bearing down on the Southern New England coast, I recorded 2-90 minute cassette tapes of Boston area radio stations: WMJX-FM, WBZ-AM and WBCN" (2); tagged New York City - WCBS-FM (68); tagged Barefoot Jaime (32); tagged Peace Tribe Radio (30); tagged Radio (25); tagged WBCN (6)
