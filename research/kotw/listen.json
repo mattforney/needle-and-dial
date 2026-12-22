@@ -801,5 +801,21 @@
 ["Stephen Moll, 2021-01-03", "stephen-moll-january-2021", {"file": "Stephen Moll 01-03-21.mp3", "edges": [[478.2, 478.2]]}],
 ["Unshackled, 1978-01-01", "efa162f6-6e97-407e-85c3-da8196ea1b80", {"file": "unshackled_1978-01-01_lee_reeves - 35e548366dc8407e.mp3", "edges": [[981.6, 981.6]]}],
 ["The Swing Museum, 2012-01-13", "TheSwingMuseumWithJanEberle", {"file": "JansBunnyShow011312.mp3", "edges": [[939.0, 939.0], [1686.3, null]]}]
+],
+[
+["Mark White, 2017-12-22", "MarkWhite12-22-17", {"file": "Mark White.mp3", "parts": [[1126, 1160]]}],
+["Mind Your Business, 2015-01-07", "wjzm010715MYB", {"file": "wjzm010715MYB.mp3", "parts": [[3840, 3888]]}],
+["Good Morning Clarksville, 2014-01-03", "Wjzm010314gmc", {"file": "wjzm010314gmc.mp3", "parts": [[9380, 9440]]}],
+["Good Morning Clarksville, 2015-12-23", "GMC122315", {"file": "GMC122315.mp3", "parts": [[10430, 10490]]}],
+["Good Morning Clarksville, 2013-12-23", "Wjzm122313gmc", {"file": "wjzm122313gmc.mp3", "parts": [[4770, 4820], [5540, 5590]]}],
+["Good Morning Clarksville, 2016-01-04", "wjzm010416gmc", {"file": "wjzm010416gmc.mp3", "parts": [[8860, 8920]]}],
+["Standard Time, 2009-12-27", "WdwsStandardTimeDec.27th2009", {"file": "12-27-09WDWS1400AMChampaignIllinois0559CST.MP3", "parts": [[5375, 5480], [6200, 6255], [6295, 6360]]}],
+["Standard Time, 2010-01-03", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "parts": [[6790, 6900]]}],
+["Dial a Deal, 2011-01-03", "Classifieds01-03-11", {"file": "Classifieds.mp3", "parts": [[825, 900], [3135, 3220]]}],
+["The Country Jamboree, 2018-12-13", "radio4all-100470", {"file": "4461-1-Country_Jamboree_December_13_2018_part_1.mp3", "parts": [[1260, 1410]]}],
+["The PlayAction Sports Report, 2021-12-29", "playaction-sports-report-12-29-21", {"file": "PlayAction Sports Report.mp3", "parts": [[415, 470]]}],
+["Oldies and soft hits, 2015-02-16", "chuck-mackin-wlng-fm-sag-harbor-ny-february-16-2015-unscoped", {"file": "Chuck Mackin, WLNG-FM Sag Harbor, NY February 16, 2015 Pt.1 (Unscoped).mp3", "parts": [[620, 710], [1335, 1450]]}],
+["Oldies and soft hits, 2015-01-17", "scotty-hart-wlng-fm-sag-harbor-ny-january-17-2015-may-30-2015-unscoped", {"file": "Scotty Hart, WLNG-FM Sag Harbor, NY January 17, 2015-May 30, 2015 (Unscoped).mp3", "parts": [[595, 640], [4620, 4640]]}],
+["Good Morning Clarksville, 2014-12-24", "wjzm122414gmc", {"file": "wjzm122414gmc.mp3", "parts": [[9820, 9870]]}]
 ]
 ]
