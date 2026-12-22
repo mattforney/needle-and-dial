@@ -508,24 +508,28 @@ catalogs hold no weeks yet.
   which of the survey's recordings are each show's (`research/kotw/heard.md` is what each show is).
   - *Weekdays:* Good Morning Clarksville (WJZM, Clarksville, Tennessee, 2013 to 2016) to 9 AM, joined in progress at the
     sign-on; Dial a Deal, WKAC's swap shop (Athens, Alabama, 2010 and 2011), at 9; Your Town's interviews (KBND, Bend,
-    Oregon) and the day's half hour at 10; the day's local hour at 11; a farm report, Today in History, a local feature
-    and Voices of the Tri-States (KDTH, Dubuque, Iowa) at noon; the day's records from 1 to 4, a kind a day; The Rest of
-    the Story, KORN's sports (Mitchell, South Dakota) and 60-Second Science at 4; Sports Talk (WJZM) on Monday and
-    Thursday, the day's records on the others; and as the days lengthen, a radio play at 6, or an Iowa ball game on
-    summer Tuesdays and Fridays.
-  - *Saturday:* bluegrass, the swap shop, the kitchen, the garden, Tailgate Talk, the season's high school game at 1, and
-    records after it. *Sunday:* Standard Time, church and gospel records from 8 to 10, old records, a game at 1 (from
+    Oregon) and the day's half hour at 10; the day's local hour at 11 (Valley Talk only from mid-April to September, the
+    months all its recordings are from, and WJZM's Mind Your Business in its place till then); a farm report, Today in
+    History, a local feature and Voices of the Tri-States (KDTH, Dubuque, Iowa) at noon; the day's records from 1 to 4, a
+    kind a day (every other Monday tapes of other small towns' stations, 1993 to 2024, and every other Wednesday an old
+    tape of a country station's first, 1991 to 2012); The Rest of the Story, KORN's sports (Mitchell, South Dakota) and
+    60-Second Science at 4; Sports Talk (WJZM) on Monday and Thursday, the day's records on the others; and as the days
+    lengthen, a radio play at 6, or an Iowa ball game on summer Tuesdays and Fridays.
+  - *Saturday:* bluegrass, KDTH's high school coaches at 8 while their teams play (late August to mid-February), the swap
+    shop, the kitchen, the garden, Tailgate Talk, the season's high school game at 1, and records after it. *Sunday:* Standard Time, church and gospel records from 8 to 10, old records, a game at 1 (from
     April to early October a White Sox broadcast of the 1970s, near the date it was played: Matt's call of 22 Dec 2026),
-    then a countdown, or from March The Big Broadcast.
+    then a countdown or more old records, by turns, and from March The Big Broadcast.
   - *Left out:* interviews with politicians, candidates' debates and ballot measures, by what each recording's own
     description says as well as its title (`OFFICE`); Tennessee Valley Spotlight's years of three hosts, mostly one-sided
     politics (Matt took Ali Turner's own hours, each checked first: 47 of 91 stay); hours argued on medical claims; and
     five of the 44 White Sox tapes, which aren't a whole game.
 - **Which episode airs** (`pick()`). The one dated nearest the day in the year, on its own weekday where it can be, so a
-  show talks of the season it's heard in; a holiday's own shows stay with the holiday, and a set with no dates goes on in
-  its order. What fills out an hour is from within 45 days of the day in the year (`SEASON`), or it isn't played: an
+  show talks of the season it's heard in; a holiday's own shows stay with the holiday; one dated later in the month is
+  kept for its own week, and one from before Christmas isn't played after it, where there's another (`apart()`); and a
+  set with no dates goes on in its order. What fills out an hour is from within 45 days of the day in the year (`SEASON`), or it isn't played: an
   interview is about what's coming up. A show heard on several days of a week has its episodes given out together
-  (`strips()`). None airs again until all of its show has, and four months on.
+  (`strips()`). None airs again until all of its show has, and four months on. Many a recording is on the Archive two or
+  more times over, under other names or in other items: `tools/kotw_shows.py` keeps one of each.
 - **Where a show stops** (Matt's calls of 11 and 18 Dec 2026: he can't hear every recording to set its breaks, so they're
   measured, and he hears short clips). `research/kotw/measure.py` measures each recording on GitHub's servers
   (`library-survey.yml`'s `kotwclocks_` parts): its level and its silences, what in it recurs in the station's other

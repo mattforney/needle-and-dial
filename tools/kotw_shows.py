@@ -63,10 +63,10 @@ MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oc
 GAME = r'(?i)^(?:(?:boys |girls )?(?:high school|[bg]?hs)[^:]*: *)?(.+)$'  # a ball game's title: its teams, after what it is
 SHOWS = {
     # Weekdays
-    'gmc': dict(n='Good Morning Clarksville', of=WJZM, src=[('wjzm', None)], f=r'gmc', len=(90, 200), days=range(5),
+    'gmc': dict(n='Good Morning Clarksville', of=WJZM, src=[('wjzm', None)], f=r'(?i)gmc', len=(90, 200), days=range(5),
                 skip=r'010214',  # that day's guest argues against vaccines
                 on={'122413gmc.mp3': '2013-12-25',  # three hours of Christmas songs, and no talk: Christmas Day's
-                    'wjzm092414gmc.mp3': '2014-03-24'}),  # posted that day, its month mistyped
+                    'wjzm092414gmc/wjzm092414gmc.mp3': '2014-03-24', 'wjzm0422116GMC.mp3': '2016-04-21'}),  # posted those days, mistyped
     'dial': dict(n='Dial a Deal', of=WKAC, src=[('wkac', ['Classifieds'])], f=r'^Classifieds', len=(50, 63), days=range(5), af='dial'),
     'yourtown': dict(n='Your Town', of=KBND, src=[('kbnd', ['Your Town'])], f=r'.', len=(4, 32), days=range(5), join=True, yrs=(2010, 2014),
                      skip=OFFICE + r'|AmShow110110',  # that one opens on the shooting in Tucson two days before
@@ -77,7 +77,7 @@ SHOWS = {
     'thrifty': dict(n='Two Thrifty Sisters', of=WKAC, src=[('wkac', ['Two Thrifty Sisters'])], f=r'Thrifty|^MorningShow', len=(20, 34)),
     'playaction': dict(n='The PlayAction Sports Report', of=WKAC, src=[('wkac', ['PlayAction Sports Report'])], f=r'Report', len=(20, 38)),
     'father': dict(n='Father Time', of=KDTH, src=[('kdth', ['Father Time (Father Andy)'])], f=r'Father', len=(6, 16)),
-    'campbell': dict(n='Fort Campbell Fridays', of=WJZM, src=[('wjzm', None)], f=r'mwr\.mp3$', len=(18, 36), days=[4]),  # that day's Real Estate Radio (rer) is another show
+    'campbell': dict(n='Fort Campbell Fridays', of=WJZM, src=[('wjzm', None)], f=r'(?i)mwr\.mp3$', len=(18, 36), days=[4]),  # that day's Real Estate Radio (rer) is another show
     'mayor': dict(n='Monday Morning with the Mayor', of=WKAC, src=[('wkac', ['Monday Morning with the Mayor', 'Two Thrifty Sisters'])], f=r'Mayor', len=(45, 63)),
     'danw': dict(n='Dan Williams', of=WKAC, src=[('wkac', ['Classifieds', 'Dan Williams, Ken Creel, Ben Harrison, Jerrod Hester, Collin Daly, Jim Swanner, Allen Creasy'])],
                  f=r'Dan ?Williams|^MorningShow', len=(45, 63), days=[0]),
@@ -87,11 +87,11 @@ SHOWS = {
     'valley': dict(n='Valley Talk', of='KGAL in Lebanon, Oregon', src=[('features', ['KGAL Valley Talk, Oregon'])], f=r'.', len=(45, 63), yrs=(2012, 2012),
                    skip=OFFICE + r'|capital ?watch|petunia|initiative|town ?(?:hall|meeting)|lands back|misconduct|sidelines|vet ?talk|skin ?talk|real ?estate ?talk|sluggers|olson|cordier',
                    on={'060512KgalValleyTalkWingsOfFreedom_getInvolvedNow_evergreenHospice.mp3': '2012-06-05'}),  # its title has the day and the month the wrong way round
-    'myb': dict(n='Mind Your Business', of=WJZM, src=[('wjzm', None)], f=r'myb|MindYourBusiness', len=(45, 70)),
+    'myb': dict(n='Mind Your Business', of=WJZM, src=[('wjzm', None)], f=r'(?i)myb|MindYourBusiness', len=(45, 70)),
     'coach': dict(n='The Cody Gross Show', of=WKAC, src=[('wkac', ['Cody Gross'])], f=r'.', up=1, len=(45, 63)),
     'markw': dict(n='Mark White', of=WKAC, src=[('wkac', ['Mark White'])], f=r'^Mark White', len=(24, 63)),
     'votts': dict(n='Voices of the Tri-States', of=KDTH, src=[('kdth', ['Voices of the Tri-States'])], f=r'.', len=(17, 27), days=range(5)),
-    'sportstalk': dict(n='Sports Talk', of=WJZM, src=[('wjzm', None)], f=r'(?:\d|\b)st\.mp3$|SportsTalk', len=(90, 135), days=range(5), yrs=(2013, 2016)),
+    'sportstalk': dict(n='Sports Talk', of=WJZM, src=[('wjzm', None)], f=r'(?i)(?:\d|\b)st\.mp3$|SportsTalk', len=(90, 135), days=range(5), yrs=(2013, 2016)),
     'kornsports': dict(n='KORN Sports', of=KORN, src=[('korn', ['KORN Sports, a month at a time'])], f=r'.', len=(3, 11)),
     'harvey': dict(n='The Rest of the Story', of='Paul Harvey', src=[('features', ['The Rest of the Story'])], f=r'^TROTS', len=(2, 6), order='name'),
     'history': dict(n='Today in History', of='Matt Greene', src=[('features', ['Today in History, Matt Greene'])], f=r'.', len=(2, 6), day='file', skip=r'(?i)trump|covid', title=r'(?i)^today in history[ -]+(.+)$'),
@@ -101,7 +101,7 @@ SHOWS = {
     # Weekday music, 1 to 4
     'wpxn': dict(n='Oldies and soft hits', of='WPXN in Paxton, Illinois', src=[('features', ['WPXN 104.9, Paxton, Illinois'])], f=r'(?i)wpxn', len=(180, 270), days=range(5)),
     'bps': dict(n='The Bluegrass Preservation Society', of='Gassaway, West Virginia', fr='bps', src=[('music', ['Bluegrass Preservation Society'])], f=r'.', len=(50, 63), order='name'),
-    'jamboree': dict(n='The Country Jamboree', of='Berkeley, California', fr='jamboree', src=[('music', ['The Country Jamboree, Out of the Woods Radio'])], f=r'Jamboree', len=(24, 36), join=True, yrs=(2018, 2025)),
+    'jamboree': dict(n='The Country Jamboree', of='Berkeley, California', fr='jamboree', src=[('music', ['The Country Jamboree, Out of the Woods Radio'])], f=r'(?i)Jamboree', len=(24, 36), join=True, yrs=(2018, 2025)),
     'solidgold': dict(n='Solid Gold Country', of='Country records of the 1950s to the 1980s', src=[('music', ['Solid Gold Country'])], f=r'(?i)solid', len=(100, 180)),
     'cmt': dict(n='Country Music Time', of='the United States Air Force', src=[('music', ["Public-service country: Country Music Time, Country Cookin', Country Crossroads"])],
                 f=CMT, len=(12, 16), order='name'),
@@ -134,7 +134,7 @@ SHOWS = {
     'wsbs': dict(n='Small-town radio', of='WSBS in Great Barrington, Massachusetts', src=[('airchecks', ['Other formats, unscoped'])], f=r'^WSBS', len=(50, 90)),
     # Saturday
     'clay': dict(n='Clay County Country Bluegrass', of='WNOI in Flora, Illinois', src=[('music', ['Clay County Country Bluegrass'])], f=r'.', len=(52, 68)),
-    'coaches': dict(n='The Coaches Show', of=KDTH, src=[('kdth', ['Coaches Show and Key City College reports'])], f=r'(?i)^(?:HSCS|KCCS)|coaches', up=1, len=(48, 66)),
+    'coaches': dict(n='The Coaches Show', of=KDTH, src=[('kdth', ['Coaches Show and Key City College reports'])], f=r'(?i)^(?:HSCS|KCCS)|coach(?:es)? ?show', up=1, len=(48, 66)),
     'dialsat': dict(n='Dial a Deal', of=WKAC, src=[('wkac', ['Classifieds'])], f=r'^SaturdayClassifieds|^Classifieds', len=(50, 63), days=[5], af='dial'),
     'julia': dict(n='Cooking with Julia', of=KBND, src=[('kbnd', ['Cooking with Julia'])], f=r'.', up=1, len=(34, 62),
                   on={'130713Sienkos.mp3': '2013-07-13', '140118 TIM GARLING.mp3': '2014-01-18'}),  # as Your Town's

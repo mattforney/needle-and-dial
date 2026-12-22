@@ -49,6 +49,7 @@ HOUR = 49  # minutes of an hour's programs, between its news and its breaks
 REST = 120  # days before a show's episode may air again
 HOLIDAYS = {(12, 24), (12, 25), (12, 31), (1, 1), (7, 4)}  # days whose own shows talk of nothing else
 SEASON = 45  # days, at most, between a filler's own date and the day it airs: an interview is about what's coming up
+LATER = 7  # days' distance added to an episode better kept for its own week, still to come, or one from before Christmas after it
 AGAIN = 21  # days' distance added to an episode as long, to the second, as one just aired: often the same show, posted again for a week off
 
 # The weekday's half hour at 10:30, its hour at 11 and its music, Monday to Friday.
@@ -77,11 +78,12 @@ def odd(day):
 
 def eleven(day):
     """The weekday's hour at 11. Monday's is the mayor's show, and the one Dan Williams kept up after it, in turn with Ali
-    Turner's; Thursday's is a football coach's in season, and Valley Talk the rest of the year, as on Tuesday."""
-    wd = day.weekday()
+    Turner's; Wednesday's, Clarksville's businesses, is Tuesday's too for the half of the year Valley Talk has no shows from
+    (all of them are from a May to September); Thursday's is a football coach's in season, then the kitchen's until spring."""
+    wd, summer = day.weekday(), within(day, (4, 15), (9, 30))
     if wd == 0:
         return ('turner',) if odd(day) else ('mayor', 'danw')
-    return {1: ('valley',), 2: ('myb',), 3: ('coach',) if within(day, (8, 20), (11, 10)) else ('valley',), 4: ('markw',)}[wd]
+    return {1: ('valley',) if summer else ('myb',), 2: ('myb',), 3: ('coach',) if within(day, (8, 20), (11, 10)) else ('valley',) if summer else ('julia',), 4: ('markw',)}[wd]
 
 
 def music_of(day):
@@ -116,7 +118,7 @@ def blocks(day, on, off):
         else:
             b.append((T(18), T(19), 'music', [evening]))
     elif wd == 5:
-        coaches = within(day, (8, 25), (11, 10))
+        coaches = within(day, (8, 20), (2, 20))  # football's, then the winter teams'
         b = [(T(5), T(8), 'music', ['clay']), (T(8), T(9), 'hour', ['coaches']) if coaches else (T(8), T(9), 'music', ['clay']), (T(9), T(10), 'hour', ['dialsat']),
              (T(10), T(12), 'hour', ['julia', 'garden']), (T(12), T(13), 'hour', ['tailgate'])]
         game = next((g for a, e, g in GAMES[5] if within(day, a, e)), None)
@@ -128,10 +130,11 @@ def blocks(day, on, off):
         b += [(T(18), T(18, 35), 'hour', ['riders']), (T(18, 35), T(21), 'music', ['clay'])] if within(day, (3, 1), (11, 10)) else [(T(18), T(21), 'music', ['clay'])]
     else:
         game = next((g for a, e, g in GAMES[6] if within(day, a, e)), None)
+        late = 'countdown' if odd(day) else RECORDS
         b = [(T(5, 30), T(6), 'hour', ['cmt']), (T(6), T(8), 'live', ['standard']), (T(8), T(8, 36), 'hour', [('haysmill', 'moll', 'newhope')]), (T(8, 36), T(9, 27), 'music', ['appalachian']),
              (T(9, 27), T(10), 'hour', [('gospel', 'unshackled')]), (T(10), T(13), 'music', [RECORDS])]
-        b.append((T(13), T(17), 'game', [game, 'countdown']) if game else (T(13), T(17), 'music', ['countdown']))
-        b.append((T(17), T(21), 'music', ['bigbroadcast'] if within(day, (3, 1), (11, 10)) else ['countdown']))
+        b.append((T(13), T(17), 'game', [game, late]) if game else (T(13), T(17), 'music', [late]))
+        b.append((T(17), T(21), 'music', ['bigbroadcast'] if within(day, (3, 1), (11, 10)) else [late]))
     return [x for x in b if x[1] > on and x[0] < off]
 
 
@@ -177,10 +180,14 @@ class Airing:
 
 def apart(day, was):
     """How far an episode's date is from a day of the year, in days, a day and a half more off its weekday. A holiday's
-    show is that day's, whatever its weekday, and five days further off from any other."""
-    n = abs(day.timetuple().tm_yday - was.timetuple().tm_yday)
-    n, holiday = min(n, 365 - n), (was.month, was.day) in HOLIDAYS
-    return 0 if holiday and not n else n + (0 if day.weekday() == was.weekday() else 1.5) + (5 if holiday else 0)
+    show is that day's, whatever its weekday, and five days further off from any other. One whose own week is still to
+    come this month is LATER more, kept for it; and so is one from the weeks before Christmas, once that's over."""
+    ahead = (was.timetuple().tm_yday - day.timetuple().tm_yday) % 365
+    n, holiday = min(ahead, 365 - ahead), (was.month, was.day) in HOLIDAYS
+    if holiday and not n:
+        return 0
+    wrong = 3 <= ahead <= 30 or (within(was, (12, 5), (12, 25)) and within(day, (12, 26), (1, 31)))
+    return n + (0 if day.weekday() == was.weekday() else 1.5) + (5 if holiday else 0) + (LATER if wrong else 0)
 
 
 def in_season(day, ep):

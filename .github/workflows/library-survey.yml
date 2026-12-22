@@ -87,7 +87,7 @@ jobs:
           import json, os, sys
           every = 'otr storytime nocturne tapers freeform gramophone'.split()
           later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice artbell nighthosts spots smalltown dayshows mornings weekends features deal imus limbaugh leykis hendrie downloads laporte clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c clocks_laporte stings_limbaugh copies christmaswriters kotw_titles kotw_names kotw_podcasts kotw_kdth kotw_korn kotw_wkac kotw_kbnd kotw_wjzm kotw_quicksie kotw_kskq kotw_music kotw_drama kotw_features kotw_sundays kotw_games kotw_airchecks kotw_offered kotw_americana listen_1 listen_2 listen_3 listen_4 listen_5 listen_6 listen_7 listen_8 listen_9 listen_10 listen_11 listen_12 spotwords_1 spotwords_2 spotwords_3 spotwords_4 spotwords_5 spotwords_6 spotwklc_1 spotwklc_2 spotwklc_3 spotwklc_4 spotwklc_5 spotwklc_6'.split()  # the second pass (5 Dec) on, only when asked
-          later += [f'kotwclocks_{n}' for n in range(1, 31)]  # the groups of research/kotw/clocks_sample.json
+          later += [f'kotwclocks_{n}' for n in range(1, 41)]  # the groups of research/kotw/clocks_sample.json
           asked = json.loads(os.environ['WEEKPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:

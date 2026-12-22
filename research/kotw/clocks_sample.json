@@ -356,4 +356,30 @@
 {"sh": "wlbk", "dt": "1995-05-00", "i": "wlbk-am-dekalb-illinois-may-1995-middays-mark-charvat-full-service-ac-radio", "f": "WLBK-AM Dekalb Illinois May 1995 MIDDAYS Mark Charvat Full service AC radio .mp3", "d": 5706},
 {"sh": "wsbs", "dt": "2004-01-08", "i": "wsbs-01082004", "f": "WSBS 01082004.mp3", "d": 5202},
 {"sh": "wsbs", "dt": "2004-10-14", "i": "wsbs-nick-and-tom-october-2004", "f": "WSBS Nick and Tom October 2004.mp3", "d": 3017},
-{"sh": "wsbs", "dt": "2005-02-15", "i": "wsbs-nick-and-tom-february-2005", "f": "WSBS Nick and Tom February 2005.mp3", "d": 5048}]}]}
+{"sh": "wsbs", "dt": "2005-02-15", "i": "wsbs-nick-and-tom-february-2005", "f": "WSBS Nick and Tom February 2005.mp3", "d": 5048}]},
+{"name":"WJZM, December 2014","hours":3.8,"files":[
+{"sh": "myb", "dt": "2014-12-10", "i": "WJZM121014MYB", "f": "WJZM121014MYB.mp3", "d": 3722},
+{"sh": "myb", "dt": "2014-12-17", "i": "wjzm121714MYB", "f": "wjzm121714MYB.mp3", "d": 3658},
+{"sh": "myb", "dt": "2015-01-07", "i": "wjzm010715MYB", "f": "wjzm010715MYB.mp3", "d": 3953},
+{"sh": "sportstalk", "dt": "2014-12-22", "i": "WJZM122214ST", "f": "WJZM122214ST.mp3", "d": 7238, "to": 2340}
+]},
+{"name":"WJZM, December 2015","hours":3.5,"files":[
+{"sh": "gmc", "dt": "2015-12-23", "i": "GMC122315", "f": "GMC122315.mp3", "d": 10776, "from": 4380, "to": 10776},
+{"sh": "myb", "dt": "2015-12-30", "i": "WJZM123015MYB", "f": "WJZM123015MYB.mp3", "d": 3558},
+{"sh": "sportstalk", "dt": "2015-12-28", "i": "wjzm122815LONG", "f": "wjzm122815ST.mp3", "d": 7406, "to": 2580}
+]},
+{"name":"WPXN in Paxton, Illinois; KDTH in Dubuque, Iowa (more)","hours":5.2,"files":[
+{"sh": "coaches", "dt": "2019-01-05", "i": "HSCS01052019", "f": "HSCS 01-05-2019.mp3", "d": 3764},
+{"sh": "coaches", "dt": "2022-12-17", "i": "12-17-22-kdth-coach-show", "f": "12-17-22KDTH COACH SHOW.mp3", "d": 3329},
+{"sh": "wpxn", "dt": "2009-11-24", "i": "Wpxn104.9FmNov.24th2009", "f": "11-24-09WPXN104.9FMPaxtonIllinois1205CST.MP3", "d": 13751, "from": 2100, "to": 13751}
+]},
+{"name":"WLNG in Sag Harbor, New York; and one more each of five shows","hours":4.7,"files":[
+{"sh": "julia", "dt": "2011-12-24", "i": "CookingWithJuliaJohnGottbergAnderson", "f": "12-24Anderson.mp3", "d": 2372},
+{"sh": "kornsports", "dt": "2016-12-17", "i": "December2015KORNSports", "f": "Sports Update Dec 17.mp3", "d": 338},
+{"sh": "swing", "dt": "2012-01-13", "i": "TheSwingMuseumWithJanEberle", "f": "JansBunnyShow011312.mp3", "d": 3812},
+{"sh": "wlng", "dt": "2015-02-16", "i": "chuck-mackin-wlng-fm-sag-harbor-ny-february-16-2015-unscoped", "f": "Chuck Mackin, WLNG-FM Sag Harbor, NY February 16, 2015 Pt.1 (Unscoped).mp3", "d": 4669},
+{"sh": "wlng", "dt": "2015-02-16", "i": "chuck-mackin-wlng-fm-sag-harbor-ny-february-16-2015-unscoped", "f": "Chuck Mackin, WLNG-FM Sag Harbor, NY February 16, 2015 Pt.2 (Unscoped).mp3", "d": 4570},
+{"sh": "yourtown", "dt": "2012-01-12", "i": "1110KbndYourTown1-12-12TimBoyle", "f": "011212YourTownTimBoyle.mp3", "d": 629},
+{"sh": "yourtown", "dt": "2013-01-15", "i": "1110KbndYourTown11513", "f": "Yt130115Odot.mp3", "d": 664}
+]}
+]}
