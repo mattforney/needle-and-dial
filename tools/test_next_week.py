@@ -9,12 +9,19 @@ This copies the repository to a scratch folder and drafts there, with tools/snap
 main has a draft of it, as Saturday will draft it again (audit O10, 14 Dec 2026: a backstop GitHub started late drafted
 the week of 21 Dec six days early, and this, skipping a week with a draft, never drafted it as Saturday would); and while
 a first week of something lies within the next five weeks (Christmas and New Year's programs, the first ordinary week
-after them, a setting of src/stations.json's schedule that starts, such as the program blocks), every week up to it
-that has no snapshot yet, since each week's draft picks up from the one before. Then it builds
+after them, a station's first week, a setting of src/stations.json's schedule that starts, such as the program blocks),
+every week up to it that has no snapshot yet, since each week's draft picks up from the one before. A week of WEMP's that
+isn't in its catalog yet is drafted first (tools/wemp_week.py), as the Sunday run will have drafted it by then
+(.github/workflows/library-survey.yml). Then it builds
 the page with those weeks on it and runs the schedule and page-data checks. Nothing in the repository changes. A draft
 here leaves out only the files catalog/review/held.json holds, not those the Archive check would; that changes a
 draft's details, not its faults. Drafting ahead found, on 8 Dec, faults that would have turned the drafts of 21 and
 28 Dec and 4 Jan red on their Saturdays.
+
+It builds and checks them again for each of those first weeks after next week, with the clock (ND_NOW) at noon Eastern on
+the Monday before it, so that it is next week to every check (audit T15, 21 Dec 2026). The checks read next week's
+catalog by the clock, so a first week drafted here still met some of them only once the week before it began: on 21 Dec
+the week of 4 Jan passed here, and would have failed them on main from the 28th, holding back every publish (audit O16).
 
     python3 tools/test_next_week.py              # in a scratch copy: CI
     python3 tools/test_next_week.py --in-place   # the tree as it is, its draft made: the weekend job, before it commits
@@ -29,7 +36,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from ndlib import _SCHEDULE, ROOT, date_week, load_snapshots, week_date, week_index  # noqa: E402
+from ndlib import _SCHEDULE, ROOT, STARTS, date_week, load_snapshots, week_date, week_index, week_start  # noqa: E402
 
 AHEAD = 5  # weeks: how far ahead a first week makes the weeks up to it drafted too
 CHECKS = [['python3', 'tools/build.py', '--preview'], ['node', 'tools/test_engine.js'], ['python3', 'tools/test_page_data.py']]
@@ -41,9 +48,9 @@ def now_week():
 
 
 def firsts(root):
-    """The weeks something starts: Christmas and New Year's programs, the first ordinary week after them, and every
-    setting of the schedule that has a first week."""
-    out = {date_week(v['from']) for v in _SCHEDULE.values() if isinstance(v, dict) and v.get('from')}
+    """The weeks something starts: Christmas and New Year's programs, the first ordinary week after them, every
+    station with a first week of its own, and every setting of the schedule that has one."""
+    out = {date_week(v['from']) for v in _SCHEDULE.values() if isinstance(v, dict) and v.get('from')} | {date_week(v) for v in STARTS.values()}
     hol = root / 'catalog' / 'holiday.json'
     if hol.exists():
         h = json.loads(hol.read_text(encoding='utf-8'))
@@ -60,6 +67,13 @@ def weeks_to_draft(k_now, drafted, starts):
     return [k for k in range(nxt, last + 1) if k == nxt or k not in drafted]
 
 
+def clocks(k_now, starts):
+    """The clocks to check the drafted weeks at: None, the clock as it is, with next week next; and for each first week
+    after that one within AHEAD, noon Eastern on the Monday before it."""
+    nxt = k_now + 1
+    return [None] + [f'{week_start(k - 1) + datetime.timedelta(hours=12):%Y-%m-%dT%H:%MZ}' for k in sorted(starts) if nxt < k < nxt + AHEAD]
+
+
 def copy_tree(dst):
     """The repository as it stands, uncommitted changes too, without .git, dist/ or node_modules/ (linked instead)."""
     files = subprocess.run(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, check=True).stdout.decode('utf-8').split('\0')
@@ -72,28 +86,40 @@ def copy_tree(dst):
         (dst / 'node_modules').symlink_to(ROOT / 'node_modules')
 
 
-def run(cmd, cwd):
-    print('$', ' '.join(cmd), flush=True)
-    return subprocess.run(cmd, cwd=cwd).returncode == 0
+def run(cmd, cwd, clock=None):
+    """A command in cwd, with the clock at `clock` if there is one (ND_NOW). A scratch copy has no .git: ND_REPO is the
+    clone the build fetches the week's newscasts through (tools/news/store.py; audit O17)."""
+    print('$', *([f'ND_NOW={clock}'] if clock else []), ' '.join(cmd), flush=True)
+    return subprocess.run(cmd, cwd=cwd, env=dict(os.environ, ND_REPO=str(ROOT), **({'ND_NOW': clock} if clock else {}))).returncode == 0
+
+
+def draft(k, root):
+    """Week k's snapshot in root, WEMP's own week first where its catalog hasn't it."""
+    day, start = week_date(k), STARTS.get('wemp')
+    if start and day >= start and day not in json.loads((root / 'catalog' / 'wemp.json').read_text(encoding='utf-8'))['weeks']:
+        if not run(['python3', 'tools/wemp_week.py', day], root):
+            return False
+    return run(['python3', 'tools/snapshot.py', '--week', day], root)
 
 
 def main(argv):
     in_place = '--in-place' in argv
     k = now_week()
     with tempfile.TemporaryDirectory(prefix='next-week-') as tmp:
-        root = ROOT if in_place else pathlib.Path(tmp)
+        root, at = ROOT if in_place else pathlib.Path(tmp), [None]
         if not in_place:
             copy_tree(root)
-            weeks = weeks_to_draft(k, {w for w, _s in load_snapshots()}, firsts(root))
+            starts = firsts(root)
+            weeks, at = weeks_to_draft(k, {w for w, _s in load_snapshots()}, starts), clocks(k, starts)
             # Next week from scratch: without its draft, the week in effect before it is what tools/snapshot.py
             # compares with, so it writes the draft Saturday would.
             (root / 'snapshots' / f'{week_date(k + 1)}.json').unlink(missing_ok=True)
             print(f'drafting, in a scratch copy: {", ".join(week_date(w) for w in weeks)}', flush=True)
             for w in weeks:
-                if not run(['python3', 'tools/snapshot.py', '--week', week_date(w)], root):
+                if not draft(w, root):
                     print(f'FAIL the week of {week_date(w)} would not draft')
                     return 1
-        failed = [' '.join(c) for c in CHECKS if not run(c, root)]
+        failed = [' '.join(c) + (f', with the clock at {clock}' if clock else '') for clock in at for c in CHECKS if not run(c, root, clock)]
     for c in failed:
         print('FAIL', c)
     print(f'{len(failed)} FAILURES on the drafted weeks' if failed else 'THE DRAFTED WEEKS PASS THEIR CHECKS')

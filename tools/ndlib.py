@@ -647,6 +647,15 @@ def dump_snapshot(snap):
     return out + '}\n'
 
 
+def named_in(text, items):
+    """The items of a list whose names come anywhere in text (a catalog, as JSON): most are a whole field of one of its
+    lines. A search of the whole text for each of the 23,000 with levels took 7 s a week; one is searched for only where
+    its first and last twelve characters are both in the text (22 Dec 2026)."""
+    fields, runs = set(re.split(r'["|]', text)), {text[j:j + 12] for j in range(len(text) - 11)}
+    names = ((i, json.dumps(i, ensure_ascii=False)[1:-1]) for i in items)
+    return [i for i, q in names if q in fields or ((len(q) < 12 or (q[:12] in runs and q[-12:] in runs)) and q in text)]
+
+
 def catalog_levels(cat, path=None):
     """The rows of catalog/levels.json (tools/levels.js) for the Archive items this catalog plays."""
     p = path or ROOT / 'catalog' / 'levels.json'
@@ -654,7 +663,7 @@ def catalog_levels(cat, path=None):
         return {}
     items = json.loads(p.read_text(encoding='utf-8'))['items']
     text = json.dumps(cat, ensure_ascii=False)
-    out = {i: items[i] for i in sorted(items) if json.dumps(i, ensure_ascii=False)[1:-1] in text}
+    out = {i: items[i] for i in named_in(text, sorted(items))}
     # 6925's items can hold hundreds of a listener's recordings, a few of them in a week's crate, and Story Hour's
     # collections dozens of stories, a few of them in a week's (its crate's, its genre hours' and author hour's): their
     # levels only, where no other station plays the item

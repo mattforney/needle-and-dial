@@ -7,12 +7,13 @@
    approved takes and the engine's numbers, and a piece read to that takes its slot and no more.
 3. The store (the news-audio branch): a recording replaces its days, old days go, and a file catalog/news.json names
    stays while its day might air; a pull request's run records only the days whose copy the store hasn't as it stands,
-   and in them only the pieces that changed, keeping the rest as they are (record.py --keep).
+   and in them only the pieces that changed, keeping the rest as they are (record.py --keep). A copy of the tree with
+   no .git of its own fetches a newscast through the clone ND_REPO names.
 5. How names are said: news/pron.txt for every day, a day's own winning, and the scripts'; a piece is recorded again when
    how a name in it is said changes, and only then.
 4. Approval: a day goes on the air whole and as its copy stands, as 'file|seconds|length', the engine's format.
 """
-import datetime, json, os, pathlib, subprocess, sys, tempfile
+import datetime, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools' / 'news'))
@@ -93,6 +94,32 @@ with tempfile.TemporaryDirectory() as t:
     check(sorted(m['days']) == ['2027-01-11', '2027-01-12'] and m['days']['2027-01-11']['pieces']['nnd-top']['file'] == 'new.mp3' and m['days']['2027-01-11']['made'] == {'model': 'k'},
           f"the store: the day recorded replaces its entry, the old day goes: {m['days'].keys()}")
     check(files == ['aired.mp3', 'later.mp3', 'new.mp3'], f'the store keeps the new recording, the one on the air and the later day: {files}')
+
+# The build in a scratch copy of the tree, which has no .git (tools/test_next_week.py): the week's newscasts come through
+# the clone ND_REPO names, and without one the build can't find them (audit O17, 21 Dec 2026)
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t)
+    body = b'a newscast'
+    name = f'2027-01-11-nnd-top-{hashlib.sha256(body).hexdigest()[:10]}.mp3'
+
+    def git(where, *a):
+        subprocess.run(['git', '-C', str(t / where), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True)
+    for d in ('origin', 'clone', 'copy/tools/news'):
+        (t / d).mkdir(parents=True)
+    git('origin', 'init', '-q', '-b', store.BRANCH)
+    (t / 'origin' / name).write_bytes(body)
+    git('origin', 'add', '-A')
+    git('origin', 'commit', '-q', '-m', 'the recordings')
+    git('clone', 'init', '-q')
+    git('clone', 'remote', 'add', 'origin', str(t / 'origin'))
+    (t / 'copy' / 'tools' / 'news' / 'store.py').write_bytes((ROOT / 'tools' / 'news' / 'store.py').read_bytes())
+    for repo, want in ((t / 'clone', []), (None, [name])):
+        env = {k: v for k, v in os.environ.items() if k != 'ND_REPO'} | ({'ND_REPO': str(repo)} if repo else {})
+        r = subprocess.run([sys.executable, '-c', f'import json, store; print(json.dumps(store.get([{name!r}], "got")[0]))'], cwd=t / 'copy' / 'tools' / 'news', env=env, capture_output=True, text=True)
+        got = t / 'copy' / 'tools' / 'news' / 'got' / name
+        check(r.returncode == 0 and json.loads(r.stdout) == want and got.exists() == (not want) and (bool(want) or got.read_bytes() == body),
+              f"a scratch copy's newscast, {'through the clone ND_REPO names' if repo else 'with no clone to ask'}: {r.stdout.strip()} {r.stderr[-300:]}")
+        shutil.rmtree(got.parent, ignore_errors=True)
 
 # What a pull request's run records: a day whose copy the store hasn't recorded as it stands, none it has, and in it
 # only the pieces that changed
