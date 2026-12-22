@@ -311,6 +311,13 @@ catalogs hold no weeks yet.
   back. A station's catalog gives its shows and clocks, the grid's slots with each night's episode, and the fill.
   `tools/test_talk.js` holds a test week to the rules.
 
+  **The spots** (Matt's call of 10 Dec 2026, built for audit A16). WEMP's breaks draw on two pools: its own, the
+  commercials and public service announcements of the 1950s to 2003 picked in `research/spots/` from the library
+  survey, and the old-time radio stations' commercials (`fill` in `src/stations.json`). A spot's title opens with whose
+  it is, then a colon, and no stretch of spots plays two of the same sponsor's. One that opens with a slate (a voice
+  naming the spot for the station's engineer, never meant for the air) starts past it. A week drafted keeps the spots it
+  was drafted with, in its snapshot, and one with no draft carries none.
+
   **The news** (built: `newsBlock` in `src/engine/06-talk.js`; Matt's calls of 10 Dec 2026, in the doc "840: WEMP and
   KOTW, imaging and a sample news day"). A station whose line in `src/stations.json` names its newscast (`news`: WEMP's
   `wempnews`) takes the day's news in its breaks. At the top of the hour, after the legal ID: NND News Radio 2:00, WEMP
