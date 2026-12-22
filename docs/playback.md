@@ -72,8 +72,8 @@ Each file plays from its level entry (`catalog/levels.json`, frozen into each we
 ## When a recording fails
 
 If a recording won't load after two retries eight seconds apart, or ends more than a minute early, the station fills
-the rest of its slot with its own filler (78s and ads, poems, interludes, vault tracks or songs) instead of the
-interval signal, skipping any filler that won't load either.
+the rest of its slot with its own filler (78s and ads, poems, interludes, vault tracks, songs, or on 840 its breaks'
+commercials and announcements) instead of the interval signal, skipping any filler that won't load either.
 
 If the whole Archive is out of reach (three recordings failing within three minutes, a quick check that can't reach
 it, or the device offline), the card says so, the station plays its interval signal, and the radio tries the program

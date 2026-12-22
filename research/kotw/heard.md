@@ -1,6 +1,6 @@
 # What KOTW's candidate shows are
 
-A few minutes from each of some 400 recordings (`listen.json`, in nine rounds), and the last minutes or the whole of a few, were turned into text on GitHub's servers (`listen.py`) and read on 21 and 22 December 2026, to learn what each show is and what its file names mean. Nobody has listened to a whole show yet. The words themselves aren't kept: callers give out their phone numbers, and a song's words aren't ours to print.
+A few minutes from each of some 400 recordings (`listen.json`, in twelve rounds), and the last minutes or the whole of a few, were turned into text on GitHub's servers (`listen.py`) and read on 21 and 22 December 2026, to learn what each show is and what its file names mean. The 344 recordings measured for KOTW's first weeks (`clocks_sample.json`) were turned into text whole, to find their own breaks. Nobody has listened to a whole show yet. The words themselves aren't kept: callers give out their phone numbers, and a song's words aren't ours to print.
 
 Lengths are the typical ones in `research/library/kotw_*.md`, where the counts are. "Its own time" is when the show's hosts say it aired, or its dates show; a show with time checks sounds right only at the same hour. The days and times KOTW would use, and Matt's calls on them, are in the lineup, not here.
 
@@ -131,6 +131,9 @@ Tapes of small stations with the records left in, most of them posted by collect
 | KKOW 860, Pittsburg, Kansas, 28 November 2012 | Older country by request, feed-store commercials, a Christmas song | 1:03 | Weekdays, noon |
 | WXXQ 98.5, Freeport and Rockford, Illinois, 1996 and 1997 | Hot country with contests, callers' requests and local commercials: a Friday night and a countdown posted by their host, and a breakfast show with a forecast every ten minutes | 1:30 to 2:04 | Evenings, and a weekday from 7 AM |
 | WOW, Omaha, Nebraska, August 1991 | Radio Ranch: country late on a Sunday, local news at 11 | 1:33 | Sunday, 10:30 PM to midnight |
+| KBCW 1470, Brooklyn Park, Minnesota, 14 October 1991 | "Real Country": nearly all records, a feature album, a few callers' requests | 1:25 | |
+| KCLC 89.1, St. Charles, Missouri, 10 and 12 June 2002 | Bluegrass by request from Lindenwood University's station, with a calendar of the area's festivals, weather, and a minute or two of ABC News in the Monday tape | 3:03 each | Monday and Wednesday evenings |
+| WOLT 103.3, Greer, South Carolina, December 2009 | Country Earl, who also runs a restaurant: classic country, his sponsors on the phone or in his own words. Cut (`heard.json`): two rounds of jokes, a quarrel over Christmas greetings, and the two plugs in which he gives his home number | 1:20 | A Sunday evening |
 
 Not for KOTW: KYTC, Northwood, Iowa (its long file is an American Top 40 rerun), KSOU, Sioux Center, Iowa (current hits, late at night), the item called KDCQ, Coos Bay (its longest file is a Knoxville station).
 
