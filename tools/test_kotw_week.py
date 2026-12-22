@@ -259,6 +259,7 @@ songs['how'][0][1] = songs['how'][-1][1] = 45  # sung
 at = KP.points(songs, {})['at']
 cost = lambda t: min((c for u, c in at if abs(u - t) <= 1.5), default=99)  # noqa: E731
 check(cost(199.6) <= 1 and cost(400.3) <= 1 and cost(300.2) >= 8 and cost(66) == cost(266) == 99, f"a record show's places to stop: {at}")
+check(any(abs(t - 199.55) <= 0.06 for t, _ in at), f'a host heard from 200 s, after a silence from 199.2 to 199.9: back at {[t for t, _ in at if 190 < t < 205]}')
 # not between a song and the words that bring it on, unless they say a break comes first
 due = {k: dict(KP.points(dict(songs, say=[[*s[:3], k if s[1] == 215 else ''] for s in songs['say']]), {})['at']).get(215.0, 99) for k in ('', 'b')}
 check(due[''] >= 7 and due['b'] <= 2, f'a song brought on at 215 s, and after a break: stopping there costs {due}')

@@ -545,8 +545,8 @@ catalogs hold no weeks yet.
   station's commercials and the network's news) and the places where KOTW may break in, each with what stopping there
   costs: least where the show's own breaks were, where a song gives way to the host, and between one song and the next,
   whether there's a silence there or one fades into the other (`faded()`); more at the end of a sentence, by how long the
-  pause after it is; and never inside a song or a sentence. It tells talk
-  from singing by how surely the recognizer heard the words, how fast they came and the quiet between them (`spoken()`).
+  pause after it is; most after the words that bring a song on, which belong with it; and never inside a song or a
+  sentence. It tells talk from singing by how surely the recognizer heard the words, how fast they came and the quiet between them (`spoken()`).
   Its findings are in `research/kotw/points.json`; `heard.json` beside it has the calls made from the transcripts or by
   ear, which stand over them: a recording's breaks (`cut`, all of them, the finder's put aside), where it ends (`end`),
   its first second's own time of day (`own`), a talk show's day of nothing but records (`records`), a place to stop, or
@@ -566,7 +566,7 @@ catalogs hold no weeks yet.
   less than a minute of a show between two. A show too long for its hour goes without a stretch between two good places
   to stop, or without its end; one too short is filled out by a feature. A morning show and an all-day tape keep their
   own clocks, so the time a host gives is right to a few minutes, and a feature fills five minutes or more their own
-  breaks leave empty; a ball game plays whole, the legal ID alone on the hour, unless the sunset ends it.
+  breaks leave empty (one from near its own time of year, or pets for adoption from any); a ball game plays whole, the legal ID alone on the hour, unless the sunset ends it.
 - **Introductions** (Matt's call of 22 Dec 2026). Those shows say their own call letters and run their own towns' local
   commercials, so the break before each one introduces it, every time: "From WKAC in Athens, Alabama, as it aired in
   2011." It's two recordings of KOTW's announcer, joined as a promo's parts are (`introTake` in

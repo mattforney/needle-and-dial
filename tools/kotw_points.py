@@ -206,10 +206,14 @@ def split(ev, away, back):
 
 
 def begins(x, k):
-    """Where a recording can come back to the show at sentence k: the quiet before it, just before its first word where
-    the one before it is long over or runs into it."""
+    """Where a recording can come back to the show at sentence k: the quiet before it. Where the one before it is long
+    over, that's a silence in the last second or so, which a first word the recognizer missed can come after ("That
+    was"), or just before the first word it heard; and just before that where one runs into the other."""
     a, before = x['say'][k][0], x['say'][k - 1][1] if k else 0.0
-    return round(min(before, a - 0.1) if a - 1.2 <= before <= a else max(0.0, a - 0.2), 1)
+    if a - 1.2 <= before <= a:
+        return round(min(before, a - 0.1), 1)
+    hush = next(((u + v) / 2 for u, v, *_ in x.get('sil', []) if u >= before and a - 1.2 <= v <= a + 0.2), a - 0.2)
+    return round(max(0.0, min(hush, a - 0.1)), 1)
 
 
 def over(x, k):
