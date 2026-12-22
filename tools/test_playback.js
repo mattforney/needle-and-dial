@@ -1420,7 +1420,8 @@ async function promoJoin(browser) {
 // with the takes that give the time around it, joined into one recording as a promo's parts are: the open for :02,
 // the stories, the close for :04, quiet after it (no chime after the news); the weather between its open and its close
 // for :34 at the half hour; the network's between its own open and close; one whose takes aren't all there, the day's
-// file alone. Whodunit's sweepers stand in for the takes, and a tone for the day's file.
+// file alone. Whodunit's sweepers stand in for the takes, and a tone for the day's file. The card marks each as written
+// for the site (audit C9).
 async function newsJoin(browser) {
   const sc = { at: end(a.c), first: a.c, lead: 40, len: {} };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
@@ -1448,7 +1449,8 @@ async function newsJoin(browser) {
     const peak = (t0, t1) => { let m = 0; for (let i = Math.max(0, Math.round(t0 * rate)); i < Math.min(len, Math.round(t1 * rate)); i++) m = Math.max(m, Math.abs(b.getInt16(44 + 2 * i, true)) / 32768); return m; };
     const [o, d, c] = top.parts;
     K.newsStart(S, seg(S.news + '-top', 'top', 7), { start: Date.now() / 1000 }, 'WEMP news at 0 of 120 s');
-    return { picks, len: len / rate, rate, at: top.parts.map((x) => x.at), end: top.end, open: peak(0.4, o.end - 0.3), gap: peak(o.end + 0.05, d.at - 0.05), day: peak(d.at + 0.5, d.at + BODY - 0.5),
+    const marks = ['nnd-top', S.news + '-bottom', S.news + '-wx'].map((nw) => (K.describe(S, seg(nw, 'top', 7)).lic || {}).name);
+    return { marks, picks, len: len / rate, rate, at: top.parts.map((x) => x.at), end: top.end, open: peak(0.4, o.end - 0.3), gap: peak(o.end + 0.05, d.at - 0.05), day: peak(d.at + 0.5, d.at + BODY - 0.5),
       gap2: peak(d.at + BODY + 0.05, c.at - 0.05), close: peak(c.at + 0.4, c.at + c.end - 0.3), after: peak(top.end + 0.35, len / rate), chime: e.chime, playing: K.A.src === e.url, log: K.log() };
   }, BODY).catch((e) => ({ err: String(e) }));
   if (w.err) problems.push(w.err + (w.picks ? ' ' + JSON.stringify(w.picks) : ''));
@@ -1459,6 +1461,7 @@ async function newsJoin(browser) {
     if (!(w.open > 0.1) || !(w.day > 0.1) || !(w.close > 0.1)) problems.push(`a part missing: open ${w.open.toFixed(3)}, the day's news ${w.day.toFixed(3)}, close ${w.close.toFixed(3)}`);
     if (!(w.gap < 0.01) || !(w.gap2 < 0.01)) problems.push(`no quiet between the parts: ${w.gap.toFixed(3)}, ${w.gap2.toFixed(3)}`);
     if (w.chime || !(w.after < 0.002)) problems.push(`sound after the close (a chime?): peak ${w.after.toFixed(4)}`);
+    if (w.marks.some((x) => x !== 'Written for Needle & Dial')) problems.push('a newscast the card doesn’t mark as written for the site: ' + JSON.stringify(w.marks));
     if (!w.playing || !/→ WEMP news at 0 of 120 s: open-702\+news\/test-day\.wav\+close-704/.test(w.log)) problems.push('the readied newscast should play, and the log say so: ' + (w.log.split('\n').filter((l) => /WEMP news/.test(l)).join(' | ') || 'no line for it'));
   }
   return finish(t, name, problems);

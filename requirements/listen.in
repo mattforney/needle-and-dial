@@ -1,3 +1,3 @@
-# research/kotw/listen.py, on GitHub's runners (library-survey.yml's listen_ parts): Python 3.12 on Linux. Its model
-# comes from Hugging Face, at the commit listen.py names.
+# research/kotw/listen.py and research/spots/listen.py, on GitHub's runners (library-survey.yml's listen_ and
+# spotwords_ parts): Python 3.12 on Linux. The model comes from Hugging Face, at the commit each script names.
 faster-whisper==1.2.1
