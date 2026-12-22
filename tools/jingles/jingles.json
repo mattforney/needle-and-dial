@@ -165,20 +165,20 @@
   "picked": "2026-12-10"
  },
  "nnd": {
-  "identifier": "File:Jubilant Fanfare.mp3",
-  "file": "jubilant.mp3",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Jubilant_Fanfare.mp3",
-  "page": "https://commons.wikimedia.org/wiki/File:Jubilant_Fanfare.mp3",
-  "title": "Jubilant Fanfare",
-  "creator": "Ceremonial Band, US Navy Band",
-  "year": 1995,
-  "label": "Music for Honors and Ceremonies (1990s)",
-  "rights": "A recording by the US Navy Band, public domain as the government's work. Its composer isn't named.",
+  "identifier": "File:The Washington Post - Ceremonial Brass - United States Air Force Band.mp3",
+  "file": "post.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/The_Washington_Post_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Washington_Post_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+  "title": "The Washington Post",
+  "creator": "Ceremonial Brass, US Air Force Band",
+  "year": 1993,
+  "label": "Ceremonial Music (1993), track 6",
+  "rights": "A recording by the US Air Force's bands, public domain as the government's work. The march is John Philip Sousa's, published in 1889.",
   "band78": false,
-  "bed": "jubilant",
+  "bed": "post",
   "way": "ending",
   "for": "NND News Radio's sounder: its tag over the bed's ending, at the top of each update",
-  "picked": "2026-12-10"
+  "picked": "2026-12-21"
  },
  "wempnews": {
   "identifier": "File:Drum Cadence - Ceremonial Brass - United States Air Force Band.mp3",

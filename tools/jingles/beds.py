@@ -8,8 +8,9 @@ archive.org; the results go to the bed-audition branch.
                                             date, licence and audio files
   python tools/jingles/beds.py render OUT   for each pick in tools/jingles/picks.json, cuts a bed from its
                                             recording (or from range [start, end] s of it, for a record of
-                                            several sides) and mixes the station's first legal ID over it,
-                                            two ways, and writes OUT/<station>/*.mp3 and OUT/manifest.json;
+                                            several sides) and mixes the station's first legal ID (a newscast's
+                                            open) over it, two ways, and writes OUT/<station>/*.mp3 and
+                                            OUT/manifest.json;
                                             a pick marked "analyze" only gets its silences and loudness
                                             second by second, in OUT/analysis/, to choose a range from
   python tools/jingles/beds.py jingles OUT  for each station in tools/jingles/jingles.json (the bed picked
@@ -578,12 +579,13 @@ def jingles(out):
 
 
 def sounders(out):
-    """Each newscast's opens over its sounder (Matt's picks of 10 Dec 2026, in the 840 doc): NND News Radio's tag over
-    the end of its fanfare, WEMP News' over the start of its drum cadence, the way its pick in tools/jingles/jingles.json
-    names. A newscast is a news service in audio/announcements (fmt news: nnd, wempnews), its pick under the same key
-    with what it's 'for'; every one of its approved opens is mixed, as a legal ID is over its jingle's bed, and keeps the
-    take's id, so the page plays it in the take's place (tools/build.py). A newscast whose sounders are already in
-    audio/sounders, or with no opens approved yet (KOTW News), waits."""
+    """Each newscast's opens over its sounder (Matt's picks of 10 Dec 2026, in the 840 doc; NND News Radio's of 21 Dec,
+    as nobody names who wrote the fanfare it had before: audit D5): NND News Radio's tag over the end of its march, WEMP
+    News' over the start of its drum cadence, the way its pick in tools/jingles/jingles.json names. A newscast is a news
+    service in audio/announcements (fmt news: nnd, wempnews), its pick under the same key with what it's 'for'; every one
+    of its approved opens is mixed, as a legal ID is over its jingle's bed, and keeps the take's id, so the page plays it
+    in the take's place (tools/build.py). A newscast whose sounders are already in audio/sounders, or with no opens
+    approved yet (KOTW News), waits."""
     picks = json.load(open(os.path.join(ROOT, 'tools', 'jingles', 'jingles.json'), encoding='utf-8'))
     ann = json.load(open(os.path.join(ROOT, 'audio', 'announcements', 'manifest.json'), encoding='utf-8'))
     news = {s['key']: s for s in ann['stations'] if s.get('fmt') == 'news'}
@@ -627,9 +629,9 @@ def render(out):
     cache = os.path.join(tempfile.gettempdir(), 'beds-src')  # the recordings themselves stay off the branch
     os.makedirs(cache, exist_ok=True)
     for key, cands in picks.items():
-        if key in stations:
+        if key in stations:  # its first legal ID or, for a news service (nnd, wempnews), its first approved open
             st = stations[key]
-            legal = next(c for c in st['clips'] if c['kind'] == 'legal' and c['id'] == 'legal-1')
+            legal = next(c for c in st['clips'] if (c['kind'] == 'open' and c.get('approved') if st.get('fmt') == 'news' else c['id'] == 'legal-1'))
             voice = decode(os.path.join(ROOT, 'audio', 'announcements', legal['file']))
         else:  # a station not voiced yet (the stations to come): its beds cut as they would be, under silence the length of an ID
             import numpy as np

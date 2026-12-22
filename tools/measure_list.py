@@ -17,6 +17,8 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
             every reading of one the same way (6 Dec)
   more      every copy of the series Matt asked to have, or have more of (research/library/more.json): those on the air
             and those in the uploads named, with the voice and floor that choose one of each episode (vo)
+  spots     the commercials and announcements for WEMP's breaks (catalog/wemp.json's fl, from research/spots), which its
+            weeks carry only once they're drafted
 
 Each library's list was made a different way in each of four copies of the measuring workflow; this is the one place.
 """
@@ -28,7 +30,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
-LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'otr', 'storytime', 'more')
+LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'otr', 'storytime', 'more', 'spots')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 
 
@@ -89,6 +91,11 @@ def write(library):
                       if (i, e[0]) not in seen and e[1]]
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': 'more', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in more}, 'files': files}, f)
+    elif library == 'spots':
+        lib = json.load(open(os.path.join(ROOT, 'catalog', 'wemp.json'), encoding='utf-8'))
+        files = [{'pool': 'talkfill_wemp', 'id': g['i'], 'f': p[0], 'd': int(p[1]), 't': p[2]} for g in lib['fl'] for p in (e.split('|') for e in g['e'])]
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump({'made': 'spots', 'seed': 0, 'pools': {'talkfill_wemp': {'files': len(files)}}, 'files': files}, f)
     else:
         sys.exit(f'measure_list.py: no library {library!r}; one of {", ".join(LIBRARIES)}')
     n = len(json.load(open(OUT, encoding='utf-8'))['files'])

@@ -1,13 +1,13 @@
 {
- "made": "2026-12-19",
+ "made": "2026-12-22",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
   "cc0": 32,
-  "creative commons": 373,
-  "items": 5085,
-  "no licence stated": 2245,
-  "public domain dedication": 186,
-  "public domain mark": 2249
+  "creative commons": 386,
+  "items": 5314,
+  "no licence stated": 2291,
+  "public domain dedication": 188,
+  "public domain mark": 2417
  },
  "other licences": {},
  "licences": {
@@ -102,6 +102,10 @@
   "by-nc/3.0/us": [
    "CC BY-NC 3.0 US",
    "https://creativecommons.org/licenses/by-nc/3.0/us/"
+  ],
+  "by-nc/4.0": [
+   "CC BY-NC 4.0",
+   "https://creativecommons.org/licenses/by-nc/4.0/"
   ],
   "by-nd-nc/1.0": [
    "CC BY-ND-NC 1.0",
@@ -290,6 +294,10 @@
    "by-nc/2.5",
    "BLUnderwood"
   ],
+  "BOCHF6.925MHz30AUG132315Z": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
   "BOCHF6.92MHz01SEP130220Z": [
    "by-nc-sa/3.0",
    "SWLing.com"
@@ -448,6 +456,15 @@
    "by-nc-nd/4.0",
    "Jazz One Beats"
   ],
+  "Delta050664S1T3X": [
+   "by/3.0"
+  ],
+  "Delta112364Track2": [
+   "by/3.0"
+  ],
+  "Deta063064Track1SayWhereSayWhenSayDelta": [
+   "by/3.0"
+  ],
   "EAR010": [
    "by-nc-nd/2.5",
    "Wrexsoul"
@@ -581,6 +598,10 @@
   "Mam135-Evenings-NorthDormEp": [
    "by-nc-nd/3.0",
    "Evenings"
+  ],
+  "MelcherTschiemerMarchToJuly1994": [
+   "by-nc/3.0",
+   "Melcher Tschiemer"
   ],
   "NS019": [
    "by-nc-sa/4.0",
@@ -891,10 +912,6 @@
    "by-nc-nd/3.0",
    "Poodleplay Arkestra"
   ],
-  "RadioCincoDeMayo6.925MHz05May1300": [
-   "by-nc-sa/3.0",
-   "SWLing.com"
-  ],
   "RadioPaisano6.925MHz11OCT132330Z": [
    "by-sa/3.0",
    "SWLing.com"
@@ -957,9 +974,9 @@
    "by-nc-sa/3.0",
    "SWLing.com"
   ],
-  "WolverineRadio6.945MHz12OCT130115": [
-   "by-nc-sa/3.0",
-   "SWLing.com"
+  "aa-14.12.67": [
+   "by-nd/4.0",
+   "Buster Pearson"
   ],
   "aa-22-and-24.12.67": [
    "by-nd/4.0",
@@ -1000,6 +1017,10 @@
   "badpanda096": [
    "by-nc-sa/3.0",
    "memotone"
+  ],
+  "basket-case-02": [
+   "by-nc-nd/4.0",
+   "Demolition Kitchen Video"
   ],
   "bd0001": [
    "by-nc-nd/2.5",
@@ -1089,6 +1110,10 @@
    "by-nc-nd/3.0",
    "Diversion Voice"
   ],
+  "cocacola125thvarious1980sradiospots": [
+   "by-nc-nd/4.0",
+   "Mccann Erickson Ltd"
+  ],
   "csr027": [
    "by-nc/1.0",
    "Edith Frost"
@@ -1104,6 +1129,10 @@
   "csr070": [
    "by-nc/2.5",
    "the wades"
+  ],
+  "dawn-of-the-dead-2": [
+   "by-nc-nd/4.0",
+   "Demolition Kitchen Video"
   ],
   "diginet006": [
    "by-nc-nd/2.5",
@@ -1244,6 +1273,10 @@
    "by-nc-nd/2.0",
    "[frec007]"
   ],
+  "halloween-radiospots": [
+   "by-nc-nd/4.0",
+   "Demolition Kitchen Video"
+  ],
   "headphonica.hpcd096": [
    "by-nc-sa/3.0",
    "The Plastic Jazz Orchestra"
@@ -1255,9 +1288,6 @@
   "iatmp3002": [
    "by-nc-nd/2.0",
    "The Grand Opening"
-  ],
-  "kirktrummelcollection": [
-   "by-nd/4.0"
   ],
   "kirktrummelpiratearchivev1": [
    "by-nd/4.0"
@@ -1290,6 +1320,10 @@
   "losttigres": [
    "by-nc-nd/2.5",
    "Lost Tigres"
+  ],
+  "maxwellhseitstheway": [
+   "by-nc-nd/4.0",
+   "Maxwell House"
   ],
   "messian_dread_-_reasonings_in_dub_-_2006_net_album": [
    "by-nc-nd/2.5",
@@ -1369,6 +1403,14 @@
    "by-nd/3.0/de",
    "E. Davydov"
   ],
+  "perfumed-garden-22-jul-67": [
+   "by-nd/4.0",
+   "Monni Aldous/Andy Lewis"
+  ],
+  "phantasm-radiospots": [
+   "by-nc-nd/4.0",
+   "Demolition Kitchen Video"
+  ],
   "phoke41": [
    "by-nc-nd/3.0/de",
    "Christian Bjoerklund"
@@ -1401,6 +1443,9 @@
    "by-nc-nd/2.5",
    "Various Artists"
   ],
+  "psa-tapes": [
+   "by-nc/4.0"
+  ],
   "qd-4218": [
    "by-nc-nd/2.0",
    "David Chen"
@@ -1419,6 +1464,10 @@
   "rco20101205": [
    "by-nc-nd/3.0/us",
    "Eric Pancer"
+  ],
+  "rocky-horror-picture-show-radiospots": [
+   "by-nc-nd/4.0",
+   "Demolition Kitchen Video"
   ],
   "s-11a-cherta-6433khz-13-nov-2013-1020-utc": [
    "by-sa/4.0",
@@ -1489,6 +1538,10 @@
   "suredread": [
    "by-nc-nd/2.5",
    "Sure Dread"
+  ],
+  "suspiria-radiospots": [
+   "by-nc-nd/4.0",
+   "Demolition Kitchen Video"
   ],
   "tA_A_pnov30": [
    "by-nc-nd/2.5",

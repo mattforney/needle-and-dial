@@ -20,7 +20,7 @@ import html
 import json
 import re
 
-from ndlib import ROOT, SITE, TABLE, head_catalog, jukebox_christmas, now, week_date, week_index
+from ndlib import ROOT, SITE, TABLE, head_catalog, jukebox_christmas, now, on_dial, week_date, week_index
 
 esc = html.escape
 BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
@@ -83,9 +83,17 @@ def name_of(s):
     return s.get('tag') or s['name'] if s['name'] == s['call'] else s['name']
 
 
-def stations():
-    """The stations in dial order: AM, FM and shortwave, each by frequency."""
-    return sorted(TABLE['stations'], key=lambda s: ([b for b, _ in BANDS].index(s['band']), s['f']))
+def stations(k):
+    """The stations the pages list in schedule week k, in dial order: AM, FM and shortwave, each by frequency. Those on
+    the dial by the start it goes by (ndlib.on_dial), and any whose first week is the next, with its date (since): a
+    page built one week is read the next. Before (audit C9, 21 Dec 2026) the pages listed every station in the table,
+    840's two weeks before their first."""
+    return sorted((s for s in TABLE['stations'] if on_dial(s, k + 1)), key=lambda s: ([b for b, _ in BANDS].index(s['band']), s['f']))
+
+
+def since(s, k):
+    """The day a station listed before its first week comes on the air ('11 January 2027'), or None once it's on."""
+    return None if on_dial(s, k) else taped(s['start'])
 
 
 def years(k):
@@ -142,14 +150,17 @@ def page(name, title, desc, body, listed):
 
 
 # ---- About -----------------------------------------------------------------------------------------------------------
-def about(pd, last):
-    rows = []
+def about(k, pd, last):
+    listed, rows = stations(k), []
+    news = next((s for s in listed if s.get('news')), None)  # the station whose newscasts are written for the site
     for band, label in BANDS:
-        ss = [s for s in stations() if s['band'] == band]
+        ss = [s for s in listed if s['band'] == band]
         rows.append(f'<tr><th class="band" colspan="3" scope="colgroup">{esc(label)}</th></tr>')
         rows += [f'<tr><td class="call">{esc(s["call"])} · {esc(flabel(s))}</td><td class="nm">{esc(name_of(s))}</td>'
-                 f'<td class="fmt">{esc(s["fmt"].replace("{last}", str(last)))}</td></tr>' for s in ss]
-    return f"""<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its {len(TABLE['stations'])} stations keeps a format, as a real station does, and you tune them on a dial by hand.</p>
+                 f'<td class="fmt">{esc(s["fmt"].replace("{last}", str(last)))}{f" (from {since(s, k)})" if since(s, k) else ""}</td></tr>' for s in ss]
+    written = (f" So are {esc(news['call'])}'s newscasts: each day's are written as the news stood on the same date in 1999, from the reporting of the time, "
+               "and the radio's card marks them as written for the site.") if news else ''
+    return f"""<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its stations keeps a format, as a real station does, and you tune them on a dial by hand.</p>
 <h2>The stations</h2>
 <table class="dial"><thead><tr><th scope="col">Station</th><th scope="col">Name</th><th scope="col">Format</th></tr></thead><tbody>
 {chr(10).join(rows)}
@@ -157,12 +168,12 @@ def about(pd, last):
 <h2>One schedule for everyone</h2>
 <p>Every station runs on a fixed weekly schedule that each listener's browser works out from the same starting moment, so everyone tuned to a station hears the same program at the same second. Dramas start on the hour or the half hour, and station IDs, vintage commercials and short pieces fill the gaps between programs, with each station's legal ID near the top of every hour. A week's schedule is drawn up the Saturday before it starts, from what the Archive holds that day, and the Radio Log under the radio prints it.</p>
 <h2>Where the sound comes from</h2>
-<p>Every program and every record streams from its page on the Internet Archive, and the radio's card links each one to its page: the site itself serves only the stations' announcements and jingles. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
+<p>Every program and every record streams from its page on the Internet Archive, and the radio's card links each one to its page: the site itself serves only the stations' announcements, jingles and newscasts. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
 <h2>What plays</h2>
 <p>Recordings their uploaders shared, under the license each gives where there is one: the radio's card names it, with the credit it asks for. On the Jukebox and the Gramophone, records published in {pd} or earlier, which are out of copyright in the US. On Nocturne, works published in {pd + 5} or earlier, in recordings their performers put in the public domain or under Creative Commons.</p>
 <p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="left-off.html">What doesn't air</a> counts them, station by station, and says why. 6925 plays pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
 <h2>What's synthetic</h2>
-<p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site. Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every program and every piece of music is a recording from the Archive.</p>
+<p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site.{written} Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
 <h2>When something's wrong</h2>
 <p>Press Report by email on the radio's card while the recording plays: it writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what was playing filled in. Without a mail app, write to that address with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>"""
 
@@ -275,6 +286,27 @@ def uploads(key, c):
         for x in c['p'] + c['f'] + c.get('h', []):
             for e in x['e']:
                 add(x['i'], e.split('|')[2])
+    elif 'weeks' in c:  # a talk station's (ndlib.talk_week): each show, by its name and host, and the days of it that air
+        days = {}
+        for slot in (x for _, w in sorted(c['weeks'].items()) for x in w):
+            show = c['sh'][slot['sh']]
+            host = '' if show['a'].split()[-1] in show['n'] else ' with ' + show['a']
+            for p in slot['p']:
+                days.setdefault((p['i'], show['n'] + host), set()).add(slot.get('dt') or '')
+        for (i, show), ds in days.items():
+            on = short([taped(d) for d in sorted(ds)])
+            add(i, show + (': ' + on if on else ''))
+        for x in c.get('so', []) + c.get('sf', []):  # a daytimer's sign-on and sign-off
+            for e in x['e']:
+                add(x['i'], e.split('|')[2])
+        spots = {}  # and what its breaks play: whose commercials and announcements, and of which years
+        for g in c.get('fl', []):
+            spots.setdefault((g['i'], g['k']), []).extend(e.split('|') for e in g['e'])
+        for (i, k), es in spots.items():
+            what = {'ad': 'commercial', 'psa': 'public service announcement'}[k]
+            ys = sorted({p[3] for p in es if p[3]})
+            when = f", {' to '.join(dict.fromkeys((ys[0], ys[-1])))}" if ys else ''
+            add(i, (f'{what.capitalize()}s' if len(es) > 1 else f'A {what}') + f"{when}: {short([p[2].split(': ')[0] for p in es], 3)}")
     return out
 
 
@@ -301,15 +333,16 @@ def credit_line(i, whats, rights):
     return out + '</li>'
 
 
-def credits(pd):
+def credits(k, pd):
+    listed = stations(k)
     rights = json.loads((ROOT / 'catalog' / 'rights.json').read_text(encoding='utf-8'))
     out = ['<p class="lede">Every recording on the dial comes from the <a href="https://archive.org/">Internet Archive</a>, uploaded by the people and collections below. '
            'Each upload is linked to its page; where it carries a Creative Commons license, the credit and the license follow it, as on the radio\'s card.</p>']
-    for s in stations():
+    for s in listed:
         c = catalog(s['key'])
         if not c:
             continue
-        out.append(f'<h2 id="{esc(s["key"])}">{esc(s["call"])} · {esc(name_of(s))}</h2><p>{esc(s["rights"].replace("{pd}", str(pd)))}</p>')
+        out.append(f'<h2 id="{esc(s["key"])}">{esc(s["call"])} · {esc(name_of(s))}</h2><p>{esc(s["rights"].replace("{pd}", str(pd)))}{f" On the air from {since(s, k)}." if since(s, k) else ""}</p>')
         if s['key'] == 'jukebox':
             out.append(f'<p>{len(c["e"]):,} sides, each its own upload: the copies of the Library of Congress\'s <a href="https://www.loc.gov/collections/national-jukebox/">National Jukebox</a> '
                        'that the <a href="https://archive.org/details/hessel-digital-library">Hessel Digital Library</a> put in the Archive\'s 78 rpm collection, with the Library\'s details of each record. '
@@ -325,25 +358,25 @@ def credits(pd):
         out.append(f'<h2 id="ads">Commercials</h2><p>Vintage commercials between the programs, from the Archive\'s <a href="{ARCHIVE}{esc(ads["i"])}">Old Time Radio Advertisements</a> collection.</p>')
     jm = ROOT / 'audio' / 'jingles' / 'manifest.json'
     beds = {st['key']: st['bed'] for st in (json.loads(jm.read_text(encoding='utf-8'))['stations'] if jm.exists() else [])
-            if st.get('bed') and any(c.get('approved') for c in st['clips'])}
+            if st.get('bed') and any(c.get('approved') for c in st['clips']) and any(s['key'] == st['key'] for s in listed)}
     if beds:
         # A bed from the Archive links to its item; 840's, from Wikimedia Commons, to their file's page there.
         lines = [f'<li><span class="call">{esc(st["call"])}</span> <a href="{esc(beds[st["key"]].get("page") or ARCHIVE + beds[st["key"]]["identifier"])}">{esc(beds[st["key"]]["title"])}</a>, '
-                 + esc(', '.join(str(x) for x in (beds[st['key']]['creator'], beds[st['key']].get('year')) if x)) + '</li>' for st in stations() if st['key'] in beds]
+                 + esc(', '.join(str(x) for x in (beds[st['key']]['creator'], beds[st['key']].get('year')) if x)) + '</li>' for st in listed if st['key'] in beds]
         out.append(f'<h2 id="jingles">Jingles</h2><p>{NUMBER.get(len(beds), str(len(beds)))} stations read their legal IDs over a few seconds of a public-domain recording, '
                    'which the site mixes with the voice and serves itself:</p><ul class="plain">' + ''.join(lines) + '</ul>')
     # The newscasts' sounders (audio/sounders, tools/jingles/beds.py sounders): each newscast's bed, once one of its
-    # opens over it is approved.
+    # opens over it is approved, and a station with newscasts is listed.
     sm = ROOT / 'audio' / 'sounders' / 'manifest.json'
     sb = [st for st in (json.loads(sm.read_text(encoding='utf-8'))['stations'] if sm.exists() else []) if any(c.get('approved') for c in st['clips'])]
-    if sb:
+    if sb and any(s.get('news') for s in listed):
         lines = [f'<li><span class="call">{esc(st["name"])}</span> <a href="{esc(st["bed"].get("page") or ARCHIVE + st["bed"]["identifier"])}">{esc(st["bed"]["title"])}</a>, '
                  + esc(', '.join(str(x) for x in (st['bed']['creator'], st['bed'].get('year')) if x)) + '</li>' for st in sb]
         out.append('<h2 id="sounders">Sounders</h2><p>840\'s newscasts open over a few seconds of a public-domain recording, '
                    'which the site mixes with the anchor\'s voice and serves itself:</p><ul class="plain">' + ''.join(lines) + '</ul>')
     hol = catalog('holiday') or {}
     seen = set()
-    for s in stations():
+    for s in listed:
         c = catalog(s['key'])
         if c and s['key'] != 'jukebox':
             seen.update(uploads(s['key'], c))
@@ -489,9 +522,9 @@ def write_pages(dist):
     listed = SITE['listed']
     today = now().date().isoformat()
     pages = {
-        'about.html': page('about.html', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(pd, last), listed),
+        'about.html': page('about.html', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(k, pd, last), listed),
         'updates.html': page('updates.html', 'Updates', "What's new on Needle & Dial.", updates(today), listed),
-        'credits.html': page('credits.html', 'Credits', 'Where every recording on Needle & Dial comes from, station by station.', credits(pd), listed),
+        'credits.html': page('credits.html', 'Credits', 'Where every recording on Needle & Dial comes from, station by station.', credits(k, pd), listed),
         'left-off.html': page('left-off.html', "What doesn't air", 'What Needle & Dial keeps off the air, and why, station by station.', left_off(), listed),
     }
     for name, body in pages.items():
