@@ -474,5 +474,10 @@
 ["Turner, 2021-03-15", "tennessee-valley-spotlight-03-08-21-and-03-15-21", {"file": "Tennessee Valley Spotlight.mp3", "every": 420}],
 ["White Sox, 1977-04-09, the end", "chicago-ws-1970s", {"file": "1977 04-09 White Sox at Blue Jays.mp3", "last": 1210}],
 ["Good Morning Clarksville, 2015-01-05", "wjzm010515gmc", {"parts": [[5459, 6190], [6370, 6890], [7920, 8000]]}]
+],
+[
+["White Sox, 1977-04-09, the second hour", "chicago-ws-1970s", {"file": "1977 04-09 White Sox at Blue Jays.mp3", "parts": [[3600, 5460]]}],
+["White Sox, 1977-04-09, up to the 14th inning", "chicago-ws-1970s", {"file": "1977 04-09 White Sox at Blue Jays.mp3", "parts": [[5460, 7330]]}],
+["White Sox, 1972-08-20, the last minutes", "chicago-ws-1970s", {"file": "1972 08-20 Red Sox at White Sox Game 1.mp3", "parts": [[10560, 10757]]}]
 ]
 ]
