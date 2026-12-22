@@ -381,5 +381,11 @@
 {"sh": "wlng", "dt": "2015-02-16", "i": "chuck-mackin-wlng-fm-sag-harbor-ny-february-16-2015-unscoped", "f": "Chuck Mackin, WLNG-FM Sag Harbor, NY February 16, 2015 Pt.2 (Unscoped).mp3", "d": 4570},
 {"sh": "yourtown", "dt": "2012-01-12", "i": "1110KbndYourTown1-12-12TimBoyle", "f": "011212YourTownTimBoyle.mp3", "d": 629},
 {"sh": "yourtown", "dt": "2013-01-15", "i": "1110KbndYourTown11513", "f": "Yt130115Odot.mp3", "d": 664}
+]},
+{"name": "Two shows' days put right: Your Town, and KORN's sports", "hours": 0.6, "files": [
+{"sh": "kornsports", "dt": "2017-12-20", "i": "Decmeber2017KORNSports", "f": "Sports Update Decmeber 20.mp3", "d": 338},
+{"sh": "kornsports", "dt": "2017-12-21", "i": "Decmeber2017KORNSports", "f": "Sports Update Decmeber 21.mp3", "d": 252},
+{"sh": "kornsports", "dt": "2017-12-28", "i": "Decmeber2017KORNSports", "f": "Sports Update Decmeber 28.mp3", "d": 282},
+{"sh": "yourtown", "dt": "2010-12-23", "i": "YourTown12-23RedCrossPronghorn", "f": "AmShow101223PronghornRedCross.mp3", "d": 1195}
 ]}
 ]}
