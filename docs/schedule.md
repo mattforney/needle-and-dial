@@ -516,34 +516,41 @@ catalogs hold no weeks yet.
     tape of a country station's first, 1991 to 2012); The Rest of the Story, KORN's sports (Mitchell, South Dakota) and
     60-Second Science at 4; Sports Talk (WJZM) on Monday and Thursday, the day's records on the others; and as the days
     lengthen, a radio play at 6, or an Iowa ball game on summer Tuesdays and Fridays.
-  - *Saturday:* bluegrass, KDTH's high school coaches at 8 while their teams play (late August to mid-February), the swap
-    shop, the kitchen, the garden, Tailgate Talk, the season's high school game at 1, and records after it. *Sunday:* Standard Time, church and gospel records from 8 to 10, old records, a game at 1 (from
-    April to early October a White Sox broadcast of the 1970s, near the date it was played: Matt's call of 22 Dec 2026),
-    then a countdown or more old records, by turns, and from March The Big Broadcast.
+  - *Saturday:* bluegrass, KDTH's high school coaches at 8 while their teams play (late August to mid-February), the
+    swap shop, the kitchen, the garden, Tailgate Talk, the season's high school game at 1, and records after it.
+    *Sunday:* Standard Time, church and gospel records from 8 to 10, old records, a game at 1 (from April to early
+    October a White Sox broadcast of the 1970s, near the date it was played: Matt's call of 22 Dec 2026), then a
+    countdown or more old records, by turns, and from March The Big Broadcast.
   - *Left out:* interviews with politicians, candidates' debates and ballot measures, by what each recording's own
-    description says as well as its title (`OFFICE`); Tennessee Valley Spotlight's years of three hosts, mostly one-sided
-    politics (Matt took Ali Turner's own hours, each checked first: 47 of 91 stay); hours argued on medical claims; and
-    five of the 44 White Sox tapes, which aren't a whole game.
+    description says as well as its title (`OFFICE`), and by what's said in it once it's measured; Tennessee Valley
+    Spotlight's years of three hosts, mostly one-sided politics (Matt took Ali Turner's own hours, each checked first:
+    47 of 91 stay); hours argued on medical claims; and five of the 44 White Sox tapes, which aren't a whole game.
 - **Which episode airs** (`pick()`). The one dated nearest the day in the year, on its own weekday where it can be, so a
   show talks of the season it's heard in; a holiday's own shows stay with the holiday; one dated later in the month is
   kept for its own week, and one from before Christmas isn't played after it, where there's another (`apart()`); and a
-  set with no dates goes on in its order. What fills out an hour is from within 45 days of the day in the year (`SEASON`), or it isn't played: an
-  interview is about what's coming up. So is a farm report, and a Chamber of Commerce note (`TIMELY`): there are 40 of
-  the one and 46 of the other, and noon goes without rather than hear one again within four months. Five of WPXN's 23
-  tapes cover its afternoon at their own hours; between those, one from the middle of the day plays as records do
-  (`MIDDAY`). A show heard on several days of a week has its episodes given out together
+  set with no dates goes on in its order. What fills out an hour is from within 45 days of the day in the year
+  (`SEASON`), or it isn't played: an interview is about what's coming up. So is a farm report, and a Chamber of Commerce
+  note (`TIMELY`): there are 40 of the one and 46 of the other, and noon goes without rather than hear one again within
+  four months. Five of WPXN's 23 tapes cover its afternoon at their own hours; between those, one from the middle of the
+  day plays as records do (`MIDDAY`). A show heard on several days of a week has its episodes given out together
   (`strips()`). None airs again until all of its show has, and four months on. Many a recording is on the Archive two or
   more times over, under other names or in other items: `tools/kotw_shows.py` keeps one of each.
 - **Where a show stops** (Matt's calls of 11 and 18 Dec 2026: he can't hear every recording to set its breaks, so they're
   measured, and he hears short clips). `research/kotw/measure.py` measures each recording on GitHub's servers
-  (`library-survey.yml`'s `kotwclocks_` parts): its level and its silences, what in it recurs in the station's other
-  recordings, and from a speech recognizer when each sentence is said and what kind of thing it says (a break coming, a
-  price, a forecast, the time), never the words themselves. `tools/kotw_points.py` finds from those what isn't the show
-  (its own station's commercials and the network's news) and the places where KOTW may break in, a song's end or a pause
-  in the talk, each with what stopping there costs. Its findings are in `research/kotw/points.json`; `heard.json` beside
-  it has the calls made from the transcripts or by ear, which stand over them. A show its station posted without its
-  breaks isn't cut; but some of Your Town's have KBND's left in, so whatever reads like one there is marked (`ask`), and
-  a week that plays it doesn't pass the test until someone has read it and settled it in `heard.json`.
+  (`library-survey.yml`'s `kotwclocks_` parts): its level and its silences, how unlike the sound and the notes before
+  each second are to those after it, what in it recurs in the station's other recordings, and from a speech recognizer
+  when each sentence starts and ends, how surely it was heard and what kind of thing it says (a break coming, a price, a
+  forecast, the time, an office or an election). The words themselves aren't kept, only a mark for each sentence by which
+  the same one is known in another recording. `tools/kotw_points.py` finds from those what isn't the show (its own
+  station's commercials and the network's news) and the places where KOTW may break in, each with what stopping there
+  costs: least where the show's own breaks were, where a song gives way to the host, and between one song and the next;
+  more at the end of a sentence, by how long the pause after it is; and never inside a song or a sentence. It tells talk
+  from singing by how surely the recognizer heard the words, how fast they came and the quiet between them (`spoken()`).
+  Its findings are in `research/kotw/points.json`; `heard.json` beside it has the calls made from the transcripts or by
+  ear, which stand over them. A show its station posted without its breaks isn't cut; but some of Your Town's have
+  KBND's left in, so whatever reads like one there is marked (`ask`), and a week that plays it doesn't pass the test
+  until someone has read it and settled it in `heard.json`. An interview whose guest turns out to hold an office, or to
+  be running for one, is marked too (`out`, `office()`), and the drafter passes it over.
 - **How an hour is laid out** (`tools/kotw_layout.py`). Matt's rule: the news, a minute of commercials and the weather,
   "then adding commercials and fillers as necessary so the programming fits within hour-long blocks". Every stretch of a
   show gets the second it's due (`due`, above), with the hour's news, KOTW News' own times and the breaks between them:

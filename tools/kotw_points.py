@@ -12,9 +12,10 @@ the sentences on either side of it. The places to stop in what's left are a song
 research/kotw/points.json has what it finds, a recording a line: {"item/file": {"d": its seconds, "cut": [[from, to],
 ...], the stretches that aren't the show, "at": [[seconds, cost], ...], where it may stop, "own": for a tape that keeps its
 own clock, when it started, in seconds after midnight, by the times its hosts give (own()), "ask": [[from, to], ...], in
-a show posted without its station's breaks, what reads like one left in all the same (doubts())}}; tools/kotw_week.py lays
-the week out from it. heard.json beside it has the calls made by ear or from the transcripts, which stand over these:
-"cut" and "own" as here, and "end", where a tape's own show is over and it runs on into something else.
+a show posted without its station's breaks, what reads like one left in all the same (doubts()), "out": an interview with
+someone who holds an office or is running for one (office())}}; tools/kotw_week.py lays the week out from it. heard.json
+beside it has the calls made by ear or from the transcripts, which stand over these: "cut", "own" and "out" as here, and
+"end", where a tape's own show is over and it runs on into something else.
 
   python3 tools/kotw_points.py [--data DIR] [--show KEY] [--write]
 """
@@ -59,6 +60,7 @@ PATTER = {'dial', 'dialsat', 'thrifty'}  # shows that are prices and phone numbe
 NEAR = 6  # seconds either side of a sentence that sells, or reads the news
 CAST = 300  # seconds between two sentences of a newscast's words within which all of it is the newscast
 PAIR = 25  # seconds from one such sentence to the next that make each other likelier
+COMMON, NEXT = 60, 30  # a mark on more sentences than this is a figure of speech; and seconds between two sentences in common that make one recording
 JOINED = 4  # seconds between two stretches heard elsewhere that are one run of them
 RUN, SAME = 15, 480  # the shortest run that is a commercial by itself; and one this long is the show itself, posted twice
 SONG = 90  # and one this long with nobody selling anything in it is a song two tapes have
@@ -73,18 +75,58 @@ BOTTOM = {'turner': (1380, 1800)}  # a show whose station had the state's news b
 # the hour, and when that break's halves begin, seconds in: what's between them isn't the show either
 PAIRED, BETWEEN = 0.5, (45, 360)  # what's between "we'll be back" and "we're back", this many seconds apart, is likelier a break,
 FILLED, BARE = 0.3, 130  # where at least this much of it already looks like one, and no stretch longer than this (seconds) doesn't
+PAUSED, FEW, SUNG = 6, 6, 40  # seconds between two sentences that end a run of talk; words in one, at least; and seconds without talk that are a song
+CLEAR, MOSTLY = 3.7, 2.0  # what a run's words score as talk (spoken()) in a show of records, where a sung verse scores up to 3.6; and in any other
+SPEAKS, OPENS = 3.5, 20  # and the first sentence of someone back after a song, within this many seconds of the run's first: a sung line can come before it
+OTHER, ANOTHER = 75, 110  # how unlike the sound either side is, and its notes, together, where a song gives way to talk; and where one gives way to another with no silence
+GUESTS = {'votts', 'yourtown', 'newsmakers', 'valley'}  # interviews: one with a politician stays out, as tools/kotw_shows.py's OFFICE has it by its title
+NAMED, OFTEN = 90, 8  # an office or an election spoken of in the first so many seconds, as the guest is introduced; or in so many of a hundred sentences
 REJOIN = 45  # seconds from "we'll be right back" to "welcome back" where the break between was cut out of the file
 
 
-def again(x, clusters):
-    """The runs of a recording heard elsewhere in its group, or more than once in it: [[from, to], ...]. A hum or a tone that
-    recurs in hundreds of scraps isn't one, nor is the show's own opening or closing."""
+def twins(recordings):
+    """What each recording has in common with others of its station, or with itself a minute or more on, by its sentences'
+    marks (research/kotw/measure.py's mark()), whatever group each was measured in: {'item/file': [[from, to], ...]}. One
+    sentence in common is a host's habit; two or more, as many seconds apart in both, are a recording: a commercial, a
+    promo, the network's news."""
+    by, hits, found = {}, [], {}
+    for n, x in enumerate(recordings):
+        for s, (_, _, mark) in zip(x['say'], x['how'], strict=True):
+            if mark:
+                by.setdefault((KS.SHOWS[x['sh']]['of'], mark), []).append((n, s[0], s[1]))
+    for same in by.values():
+        for k, (n, a, b) in enumerate(same if len(same) <= COMMON else []):
+            hits += [(n, m, c - a, a, b, c, d) for m, c, d in same[k + 1:] if (m != n or c - a >= 60) and abs((d - c) - (b - a)) <= 2]
+    hits.sort()
+    lines = []  # the hits of two recordings at one offset, or of one with itself
+    for h in hits:
+        if lines and lines[-1][-1][:2] == h[:2] and h[2] - lines[-1][-1][2] <= 0.7:
+            lines[-1].append(h)
+        else:
+            lines.append([h])
+    for line in lines:
+        run = []
+        for h in [*sorted(line, key=lambda h: h[3]), None]:
+            if run and (h is None or h[3] - run[-1][4] > NEXT):
+                if len({r[3] for r in run}) > 1:
+                    for n, a, b in ((run[0][0], run[0][3], run[-1][4]), (run[0][1], run[0][5], run[-1][6])):
+                        found.setdefault(n, []).append([a, b])
+                run = []
+            if h:
+                run.append(h)
+    return {f"{recordings[n]['i']}/{recordings[n]['f']}": sorted(v) for n, v in found.items()}
+
+
+def again(x, clusters, also=()):
+    """The runs of a recording heard elsewhere in its group, or more than once in it, and those of its words heard in
+    others of its station (also: twins()'): [[from, to], ...]. A hum or a tone that recurs in hundreds of scraps isn't
+    one, nor is the show's own opening or closing."""
     sizes, runs, sells = {}, [], [s[0] for s in x.get('say', []) if 'a' in s[3]]
     for a, b, c in x.get('rec', []):
         sizes.setdefault(c, []).append(b - a)
-    for a, b, c in sorted(x.get('rec', [])):
-        v = clusters.get(str(c), {})
-        if (v.get('files', 0) < 2 and v.get('times', 0) < 2) or (v.get('times', 0) > 100 and statistics.mean(sizes[c]) < 12):
+    known = [(a, b, clusters.get(str(c), {}), c) for a, b, c in x.get('rec', [])] + [(a, b, None, None) for a, b in also]
+    for a, b, v, c in sorted(known, key=lambda r: r[:2]):
+        if v is not None and ((v.get('files', 0) < 2 and v.get('times', 0) < 2) or (v.get('times', 0) > 100 and statistics.mean(sizes[c]) < 12)):
             continue
         if b - a >= SONG and not any(a - 2 <= t <= b for t in sells):
             continue
@@ -95,11 +137,11 @@ def again(x, clusters):
     return [r for r in runs if NEAR <= r[1] - r[0] < SAME and r[1] > THEME and r[0] < x['secs'] - THEME]
 
 
-def evidence(x, clusters, news=False):
+def evidence(x, clusters, news=False, also=()):
     """What each second of a recording is worth (above), and what turning at each costs: (worth, to a break, back)."""
     n = int(x['secs']) + 1
     ev, away, back = [TALK] * n, [TURN] * n, [TURN] * n
-    for a, b in again(x, clusters):
+    for a, b in again(x, clusters, also):
         for t in range(max(0, int(a)), min(n, int(b) + 1)):
             ev[t] = AGAIN if b - a >= RUN else AGAIN / 2
     say = x.get('say', [])
@@ -157,34 +199,59 @@ def split(ev, away, back):
     return out[::-1]
 
 
+def begins(x, k):
+    """Where a recording can come back to the show at sentence k: the quiet before it, just before its first word where
+    the one before it is long over or runs into it."""
+    a, before = x['say'][k][0], x['say'][k - 1][1] if k else 0.0
+    return round(before if a - 1.2 <= before <= a else max(0.0, a - 0.2), 1)
+
+
 def edges(x, a, b):
-    """A break's edges put where the talk stops and starts again: after the show's last sentence before it, and before
-    its first one after."""
-    say, end = x.get('say', []), x['secs']
-    before = [s for s in say if s[1] <= a + 6 and s[1] >= a - 12 and 'a' not in s[3]]
-    cue = [s for s in before if 'b' in s[3]]
-    a = (cue or before or [[0, a]])[-1][1] + 0.3 if a > 1 else 0.0
-    after = [s for s in say if s[0] >= b - 10 and s[0] <= b + 10 and 'a' not in s[3]]
-    cue = [s for s in after if 'r' in s[3]]
-    b = (cue or after or [[b]])[0][0] - 0.3 if b < end - 2 else end
-    return round(a, 1), round(b, 1)
+    """A break's edges, whole seconds, put where the talk stops and starts again: after the show's last sentence before it,
+    the one that says a break is coming where one does, and before its first after it, where someone says they're back."""
+    say, how, end = x.get('say', []), x.get('how', []), x['secs']
+    out, near = [a, b], lambda t, at, back, on: at - back <= t <= at + on
+    before = [k for k, s in enumerate(say) if near(s[1], a, 14, 8)]
+    if a <= 1:
+        out[0] = 0.0
+    elif before:
+        cue = [k for k in before if 'b' in say[k][3] and 'a' not in say[k][3]]
+        cue = [k for n, k in enumerate(cue) if n == 0 or not any('a' in s[3] for s in say[cue[n - 1] + 1:k])]
+        k = cue[-1] if cue else max(before, key=lambda k: min(1.0, how[k][0]) - abs(say[k][1] - a) / 6 - 2 * ('a' in say[k][3]) - 1.5 * ('u' in say[k][3]))
+        out[0] = say[k][1]
+    after = [k for k, s in enumerate(say) if near(s[0], b, 10, 12)]
+    if b >= end - 2:
+        out[1] = end
+    elif after:
+        k = max(after, key=lambda k: 3 * ('r' in say[k][3]) + 1.5 * ('h' in say[k][3]) - 2 * ('a' in say[k][3]) + (min(1.0, how[k - 1][0]) if k else 1) - abs(say[k][0] - b) / 6)
+        out[1] = begins(x, k)
+    return round(out[0], 1), round(out[1], 1)
 
 
-def cuts(key, x, clusters):
+def snapped(x, a, b, reach=2.0):
+    """A break set by hand, its edges put at the end of the sentence and the start of the one nearest them: its times were
+    read from a transcript, to a second or so."""
+    say = x.get('say', [])
+    ends = [s[1] for s in say if abs(s[1] - a) <= reach and 'u' not in s[3]] or [s[1] for s in say if abs(s[1] - a) <= reach]
+    starts = [begins(x, k) for k, s in enumerate(say) if abs(s[0] - b) <= reach]
+    return [min(ends, key=lambda t: abs(t - a), default=a) if a > 0 else a, min(starts, key=lambda t: abs(t - b), default=b) if b < x['secs'] else b]
+
+
+def cuts(key, x, clusters, also=()):
     """The stretches of a recording that aren't the show: none of one posted whole."""
-    return [] if key in WHOLE else breaks(key, x, clusters, key in NEWS)
+    return [] if key in WHOLE else breaks(key, x, clusters, key in NEWS, also)
 
 
-def doubts(x, clusters):
+def doubts(x, clusters, also=()):
     """The stretches of a recording posted whole that read like its station's commercials or news all the same, for
     someone to read and put in heard.json: as cuts, or none."""
-    return [c for c in breaks(x['sh'], x, clusters, True) if c[1] - c[0] >= DOUBT] if x['sh'] in ASKED else []
+    return [c for c in breaks(x['sh'], x, clusters, True, also) if c[1] - c[0] >= DOUBT] if x['sh'] in ASKED else []
 
 
-def breaks(key, x, clusters, news=False):
+def breaks(key, x, clusters, news=False, also=()):
     """The stretches of a recording that aren't the show, by its measurements: a newscast's among them (news)."""
-    out, runs, (first, last) = [], again(x, clusters), BOTTOM.get(key, (0, 0))
-    for a, b in split(*evidence(x, clusters, news)):
+    out, runs, (first, last) = [], again(x, clusters, also), BOTTOM.get(key, (0, 0))
+    for a, b in split(*evidence(x, clusters, news, also)):
         heard = sum(max(0, min(b, v) - max(a, u)) for u, v in runs)
         said = any('b' in s[3] and abs(s[1] - a) < 12 for s in x.get('say', [])) or any('r' in s[3] and abs(s[0] - b) < 12 for s in x.get('say', []))
         if a > 1 and b < x['secs'] - 1 and (b - a < LEAST or (b - a < BRIEF and heard < (b - a) / 2 and not said)):
@@ -197,37 +264,72 @@ def breaks(key, x, clusters, news=False):
     return [c for c in out if c[1] - c[0] >= 3]
 
 
-def speech(x, w=4):
-    """Each second's share of low-energy frames, smoothed over w seconds either side: high where someone talks, low in
-    music."""
-    lef = x['lef']
-    c = [0]
-    for v in lef:
-        c.append(c[-1] + v)
-    return [(c[min(len(lef), t + w + 1)] - c[max(0, t - w)]) / (min(len(lef), t + w + 1) - max(0, t - w)) for t in range(len(lef))]
+def spoken(x):
+    """How much each of a recording's sentences is like someone talking (over 0) and not singing (under it), to about 6: the
+    recognizer is surer of its words, they come faster, and there's more quiet between their syllables, against the
+    surest and fastest of the recording's own, since a tape's hiss fills that in."""
+    say, how = x.get('say', []), x.get('how', [])
+    low = [statistics.mean(x['lef'][int(s[0]):int(s[1]) + 1] or [0]) for s in say]
+    pace = [s[2] / max(0.5, s[1] - s[0]) for s in say]
+    surest = sorted(v for v, r, s, h in zip(low, pace, say, how, strict=True) if h[1] >= 85 and r >= 2.2 and s[2] >= 4)
+    usual = max(1, surest[int(0.6 * (len(surest) - 1))]) if surest else 45
+    return [min(2, max(-2, (h[1] - 78) / 8)) + min(2, max(-2, (r - 1.8) / 0.5)) + min(2.5, max(-2.5, (v / usual - 0.72) / 0.1)) for v, r, h in zip(low, pace, how, strict=True)]
+
+
+def talks(x, least=MOSTLY):
+    """The runs of talk in a recording: [[its first sentence, its last], ...], with no more than PAUSED seconds between two
+    of its sentences, whose words score at least this on average; not one of a word or two, which a song has too."""
+    say, runs, score = x.get('say', []), [], spoken(x)
+    for k, v in enumerate(score):
+        if v <= 0:
+            continue
+        if runs and say[k][0] - say[runs[-1][1]][1] <= PAUSED:
+            runs[-1][1] = k
+        else:
+            runs.append([k, k])
+    words = lambda p, q: sum(s[2] for s in say[p:q + 1])  # noqa: E731
+    return [[p, q] for p, q in runs if words(p, q) >= FEW and sum(score[k] * say[k][2] for k in range(p, q + 1)) >= least * words(p, q)]
+
+
+def unlike(x, t):
+    """How unlike what's before a second and after it are, in sound and in notes together (research/kotw/measure.py's mix and key)."""
+    near = slice(max(0, int(t) - 1), int(t) + 2)
+    return max(x['mix'][near], default=0) + max(x['key'][near], default=0)
 
 
 def places(key, x, away):
     """Where a recording may stop outside its cuts: [[seconds, cost], ...], one at most in ten seconds, the cheapest."""
-    say, quiet, found = x.get('say', []), [(a, b) for a, b, *_ in x.get('sil', [])], []
-    if key in RECORDS:
-        sp = speech(x)
-        for a, b in quiet:  # between two songs, or a song and the talk after it
-            was, now = sp[max(0, int(a) - 8)], sp[min(len(sp) - 1, int(b) + 8)]
-            song = was < 20
-            found.append(((a + b) / 2, (0.5 if now < 20 else 1.5) if song else 6.0 if now < 20 else 4.0))
-    for n, (p, q) in enumerate(zip(say, say[1:], strict=False)):  # a pause in the talk
-        gap = q[0] - p[1]
-        # where the show's own break was, cut out by whoever posted it: "we'll be right back", and soon "welcome back" or
-        # a good morning, with or without a pause between. The last such words before it: "you're listening to" the show,
-        # "we'll be right back" once more, doesn't count
-        soon = [s for s in say[n + 1:n + 16] if s[0] - p[1] < REJOIN and set(s[3]) & set('brh')] if 'b' in p[3] else []
-        if soon and set(soon[0][3]) & set('rh') and not any('b' in s[3] and s[0] - soon[0][1] < 15 for s in soon[1:]):
-            found.append((at_return(x, quiet, p[1], soon[0][0]), 0.5))
-        elif gap >= 0.5:
-            found.append((at_quiet(quiet, p[1], q[0]), (3.0 if 'b' in p[3] else 7 - 3 * min(1, gap / 1.5)) + (2 if key in RECORDS else 0)))
-    if key not in RECORDS:
-        found += [((a + b) / 2, 5.0) for a, b in quiet if b - a >= 0.5]
+    say, how, quiet, found, records = x.get('say', []), x.get('how', []), [q[:2] for q in x.get('sil', [])], [], key in RECORDS
+    runs, score = talks(x, CLEAR if records else MOSTLY), spoken(x)
+    for p, q in runs:
+        for k in range(p, q):  # a sentence's end in the talk
+            s, then = say[k], say[k + 1]
+            # where the show's own break was, cut out by whoever posted it: "we'll be right back", and soon "welcome back"
+            # or a good morning, with or without a pause between. The last such words before it: "you're listening to" the
+            # show, "we'll be right back" once more, doesn't count
+            soon = [v for v in say[k + 1:k + 24] if v[0] - s[1] < REJOIN and set(v[3]) & set('brh')] if 'b' in s[3] else []
+            if soon and set(soon[0][3]) & set('rh') and not any('b' in v[3] and v[0] - soon[0][1] < 15 for v in soon[1:]):
+                found.append((at_return(x, quiet, s[1], soon[0][0]), 0.5))
+                continue
+            cost = 6.5 - 3 * min(1, how[k][0] / 1.2) + 1.5 * ('q' in s[3]) + 1.5 * ('c' in then[3]) - 1.5 * bool(set(then[3]) & set('rh')) + (3 if how[k][0] < 1 else 1.5) * ('u' in s[3])
+            found.append((s[1], cost + (1.5 if records else 0)))
+    bounds = [(0.0, None), *((say[p][0], say[q][1]) for p, q in runs), (x['secs'], None)]
+    for n, (p, q) in enumerate(runs):
+        a, b, was, then = say[p][0], say[q][1], bounds[n][1] or 0.0, bounds[n + 2][0]
+        if a - was >= SUNG:  # a song, and someone talking after it: from the first who's surely talking, where the sound changes
+            first = [k for k in range(p, q + 1) if say[k][0] - a <= OPENS and score[k] >= SPEAKS]
+            turn = next((k for k in first if unlike(x, say[k][0]) >= OTHER), None)
+            if first:
+                found.append((begins(x, first[0] if turn is None else turn), 3.0 if turn is None else 0.5))
+        if then - b >= SUNG:  # someone talking, and the song they brought on
+            found.append((b, 4.5))
+    for a, b in quiet:  # between two songs, with nobody heard near
+        if not any(s[0] - 1.5 < b and a < s[1] + 1 for s in say):
+            other = unlike(x, (a + b) / 2)
+            if other >= ANOTHER or (b - a >= 1 and other >= OTHER):
+                found.append(((a + b) / 2, 1.0))
+            elif b - a >= 1.5:
+                found.append(((a + b) / 2, 4.0))
     out = []
     for t, c in sorted(found):
         if any(a - 5 < t < b + 5 for a, b in away) or t < 20 or t > x['secs'] - 20:
@@ -272,6 +374,13 @@ def own(x):
     return round(statistics.median(agree)) if len(agree) >= (3 if x['secs'] > 3600 else 2) else None
 
 
+def office(x):
+    """Whether an interview is with someone who holds an office or is running for one, by what's said in it: an office or an
+    election spoken of as it opens, or all through it."""
+    says = [s for s in x.get('say', []) if 'o' in s[3]]
+    return x['sh'] in GUESTS and bool(says) and (says[0][0] <= NAMED or 100 * len(says) >= OFTEN * len(x['say']))
+
+
 def measured(data=DATA):
     """The measured recordings, each with its group's clusters."""
     for path in sorted(glob.glob(os.path.join(data, 'kotwclocks_*.json.gz')), key=lambda p: int(re.search(r'_(\d+)\.', p)[1])):
@@ -282,15 +391,17 @@ def measured(data=DATA):
                 yield x, d['clusters']
 
 
-def points(x, clusters, heard=None):
-    """A recording's line: its seconds, its cuts and its places to stop."""
+def points(x, clusters, heard=None, also=()):
+    """A recording's line: its seconds, its cuts and its places to stop. also: what of it others have (twins())."""
     heard = heard or {}
-    away = heard['cut'] if 'cut' in heard else cuts(x['sh'], x, clusters)
+    away = [snapped(x, a, b) for a, b in heard['cut']] if 'cut' in heard else cuts(x['sh'], x, clusters, also)
     if 'end' in heard:  # its tape runs on into something else
-        away = [[a, min(b, heard['end'])] for a, b in away if a < heard['end']] + [[heard['end'], round(x['secs'], 1)]]
+        end, _ = snapped(x, heard['end'], x['secs'])
+        away = [[a, min(b, end)] for a, b in away if a < end] + [[end, round(x['secs'], 1)]]
     at = heard.get('own', own(x) if x['sh'] in OWN else None)
-    ask = [] if 'cut' in heard else doubts(x, clusters)
-    return {'d': x['secs'], 'cut': away, 'at': places(x['sh'], x, away), **({'own': at} if at is not None else {}), **({'ask': ask} if ask else {})}
+    ask = [] if 'cut' in heard else doubts(x, clusters, also)
+    out = heard.get('out', office(x))
+    return {'d': x['secs'], 'cut': away, 'at': places(x['sh'], x, away), **({'own': at} if at is not None else {}), **({'ask': ask} if ask else {}), **({'out': True} if out else {})}
 
 
 def dumps(found):
@@ -305,14 +416,16 @@ def main():
     a = ap.parse_args()
     heard = json.load(open(HEARD, encoding='utf-8')) if os.path.exists(HEARD) else {}
     found, hms = {}, lambda s: f'{int(s) // 60}:{int(s) % 60:02d}'
-    for x, clusters in measured(a.data):
+    known = list(measured(a.data))
+    shared = twins([x for x, _ in known])
+    for x, clusters in known:
         if a.show and x['sh'] != a.show:
             continue
         key = f"{x['i']}/{x['f']}"
-        p = found[key] = points(x, clusters, heard.get(key))
+        p = found[key] = points(x, clusters, heard.get(key), shared.get(key, ()))
         kept = p['d'] - sum(v - u for u, v in p['cut'])
         print(f"{x['sh']:11} {x.get('dt') or '':10} {x['f'][:44]:44} {hms(p['d']):>7}, {kept / p['d']:4.0%} the show; breaks " + (', '.join(f'{hms(u)}-{hms(v)}' for u, v in p['cut']) or 'none')
-              + (f"; to read: {', '.join(f'{hms(u)}-{hms(v)}' for u, v in p['ask'])}" if 'ask' in p else '') + f"; {len(p['at'])} places to stop")
+              + (f"; to read: {', '.join(f'{hms(u)}-{hms(v)}' for u, v in p['ask'])}" if 'ask' in p else '') + f"; {len(p['at'])} places to stop" + ('; left out, a politician' if 'out' in p else ''))
     if a.write:
         old = json.load(open(POINTS, encoding='utf-8')) if os.path.exists(POINTS) else {}
         with open(POINTS, 'w', encoding='utf-8') as f:

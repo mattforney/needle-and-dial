@@ -22,6 +22,7 @@ out (kotw_layout.py) and where a recording may stop (kotw_points.py).
 
   python3 tools/test_kotw_week.py
 """
+import collections
 import datetime as dt
 import json
 import math
@@ -40,6 +41,8 @@ import kotw_points as KP  # noqa: E402
 import kotw_shows as KS  # noqa: E402
 import kotw_week as KW  # noqa: E402
 import ndlib  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'research', 'kotw'))
+import listen  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'voices'))
 import package as VP  # noqa: E402
 
@@ -151,7 +154,7 @@ while day.year == 2027:
 surveys, air = {}, None
 for key in KS.SHOWS:
     check(len(KS.episodes(key, surveys)) > 0, f'{key}: the survey has no episode')
-air, seen, titles, long = KW.Airing(surveys), {}, KW.names(surveys), {}
+air, seen, titles, long = KW.Airing(surveys, KW.read_points()), {}, KW.names(surveys), {}
 office = re.compile(KS.OFFICE)
 for k in range(8):
     monday = (dt.date(2026, 12, 21) + dt.timedelta(days=7 * k)).isoformat()
@@ -172,7 +175,24 @@ for key, eps in ((k, KS.episodes(k, surveys)) for k in KS.SHOWS):
         said = KS.card(key, e['p'][0][1], titles.get(e['p'][0][0], ''))
         check(said and '|' not in said and len(said) < 160 and not re.search(r'\.mp3|_', said, re.I), f'{key} {e["dt"]}: its card says {said!r}')
 
+# ---- The recognizer's words as sentences: one runs on from a segment to the next, unless someone pauses there
+Word, Segment = collections.namedtuple('Word', 'start end word probability'), collections.namedtuple('Segment', 'words')
+said, t = [], 10.0
+for text, pause in (("We'll be right back. Right after this, it's Mr. Jones with", 0.1), ('the farm report. And he said that', 0.8), ('corn was up', 0)):
+    words = [Word(t + 0.35 * k, t + 0.35 * k + 0.3, ' ' + w, 0.9) for k, w in enumerate(text.split())]
+    said.append(Segment(words))
+    t = words[-1].end + pause
+got = [(text, over) for _, _, text, _, over in listen.sentences(said)]
+check(got == [("We'll be right back.", True), ("Right after this, it's Mr. Jones with the farm report.", True), ('And he said that', False), ('corn was up', False)], f'sentences from words: {got}')
+
+
 # ---- The points: a break found where its words and its commercials are
+def measured(say, secs, sh='mayor', **more):
+    """A made-up recording as research/kotw/measure.py leaves it: talk all through, each sentence surely heard."""
+    how = [[round(max(0.0, b[0] - a[1]), 1), 90, 0] for a, b in zip(say, [*say[1:], [secs]], strict=True)]
+    return {'sh': sh, 'i': 'an-item', 'f': 'a file.mp3', 'secs': secs, 'say': say, 'how': how, 'rec': [], 'sil': [], **{k: [v] * (secs + 1) for k, v in (('lef', 40), ('mix', 0), ('key', 0))}, **more}
+
+
 say, rec, t = [], [], 0.0
 while t < 3300:  # an hour's talk, a break at 15 and 40 minutes: commercials that recur, a host who says so
     if any(a <= t < a + 180 for a in (900, 2400)):
@@ -183,21 +203,46 @@ while t < 3300:  # an hour's talk, a break at 15 and 40 minutes: commercials tha
     else:
         say.append([t, t + 9.0, 25, 'b' if any(0 < a - t <= 10 for a in (900, 2400)) else 'r' if any(0 <= t - a - 180 < 10 for a in (900, 2400)) else ''])
         t += 10 if not any(0 < a - t <= 10 for a in (900, 2400)) else next(a for a in (900, 2400) if a > t) - t
-x = {'sh': 'mayor', 'secs': 3300, 'say': say, 'rec': rec, 'sil': [], 'lef': [40] * 3301}
+x = measured(say, 3300, rec=rec)
 got = KP.points(x, {'7': {'files': 5, 'times': 20}})
 check(len(got['cut']) == 2 and all(abs(a - u) < 15 and abs(b - u - 180) < 15 for (a, b), u in zip(got['cut'], (900, 2400), strict=False)), f"two breaks at 900 and 2400 s, found {got['cut']}")
 check(got['at'] and not any(a < t < b for t, _ in got['at'] for a, b in got['cut']), 'a place to stop inside a break')
 whole = KP.points(dict(x, sh='yourtown'), {'7': {'files': 5, 'times': 20}})
 check(whole['cut'] == [] and [round(a) for a, _ in whole.get('ask', [])] == [round(a) for a, _ in got['cut']], f"a show posted without its breaks: cut at {whole['cut']}, to read at {whole.get('ask')}")
 check('ask' not in KP.points(dict(x, sh='yourtown'), {'7': {'files': 5, 'times': 20}}, {'cut': []}), 'a recording someone has read is asked about again')
+near = KP.points(x, {}, {'cut': [[898.4, 1081.5]]})['cut']  # by hand, a second or so out: at the sentence's end, and the next one's start
+check(all(abs(u - v) <= 0.3 for u, v in zip(near[0], (899, 1080), strict=True)), f'a break set by hand at 898.4 to 1081.5 s goes to {near}')
 
-gap = {'sh': 'yourtown', 'secs': 900, 'say': [[t, t + 9.2, 20, {400: 'b', 410: 'r'}.get(t, '')] for t in range(0, 900, 10)], 'rec': [], 'sil': [[409.3, 409.9, -60]], 'lef': [40] * 901}
+gap = measured([[t, t + 9.2, 20, {400: 'b', 410: 'r'}.get(t, '')] for t in range(0, 900, 10)], 900, 'yourtown', sil=[[409.3, 409.9, -60]])
 best = min(KP.points(gap, {})['at'], key=lambda x: x[1])
 check(abs(best[0] - 409.6) < 0.1 and best[1] < 1, f'the show\'s own break, cut out at 409.6 s, is the best place to stop: found {best}')
 said = [[m * 60.0, m * 60 + 4.0, 9, '', (359 + m + (0 if m % 3 else 47)) % 720] for m in range(4, 200, 7)]  # a tape from 5:59:30, one time in three misheard
-tape = {'sh': 'standard', 'f': '12-27-09WDWS1400AMChampaignIllinois0559CST.MP3', 'secs': 12507, 'say': said, 'rec': [], 'sil': [], 'lef': [40] * 12508}
+tape = dict(measured(said, 12507, 'standard'), f='12-27-09WDWS1400AMChampaignIllinois0559CST.MP3')
 check(abs((KP.points(tape, {}).get('own') or 0) - (5 * 3600 + 59 * 60 + 30)) <= 30, f"a tape from 5:59:30 AM, found to start at {KP.points(tape, {}).get('own')} s")
 check('own' not in KP.points(dict(tape, sh='wlng'), {}), "a tape that keeps no clock has a start of its own")
+
+# Three songs, the host talking after the first, and a hush in the middle of the second: a record show stops at a song's end
+songs = measured([[60.0, 66.0, 7, ''], [200.0, 204.0, 14, ''], [204.6, 209.0, 15, ''], [209.8, 215.0, 16, ''], [260.0, 266.0, 8, '']], 600, 'bps', sil=[[199.2, 199.9, -70], [300.0, 300.5, -60], [400.0, 400.7, -80]],
+                 lef=[40 if 199 <= t <= 215 else 10 for t in range(601)], key=[120 if abs(t - 400) < 6 else 90 if abs(t - 200) < 6 else 5 for t in range(601)])
+songs['how'][0][1] = songs['how'][-1][1] = 45  # sung
+at = KP.points(songs, {})['at']
+cost = lambda t: min((c for u, c in at if abs(u - t) <= 1.5), default=99)  # noqa: E731
+check(cost(199.6) <= 1 and cost(400.3) <= 1 and cost(300.2) >= 8 and cost(66) == cost(266) == 99, f"a record show's places to stop: {at}")
+
+# A commercial's three sentences on two days, and one thing the host says every day
+spot = lambda at, marks: [[at + 6 * k, at + 6 * k + 4, 12, ''] for k in range(len(marks))]  # noqa: E731
+days = [measured([[10.0, 14.0, 9, ''], *spot(at, (1, 2, 3)), [900.0, 904.0, 9, '']], 1000, f=f) for at, f in ((300.0, 'one.mp3'), (510.0, 'two.mp3'))]
+for x in days:
+    for h, m in zip(x['how'], (77, 1, 2, 3, 78), strict=True):
+        h[2] = m
+check(KP.twins(days) == {'an-item/one.mp3': [[300.0, 316.0]], 'an-item/two.mp3': [[510.0, 526.0]]}, f'a commercial that ran on two days: {KP.twins(days)}')
+
+# An interview with a politician: an office named as the guest is introduced, or all through it; not one named in passing
+talk = lambda *o: measured([[10.0 * k, 10.0 * k + 9, 20, 'o' if k in o else ''] for k in range(100)], 1000, 'votts')  # noqa: E731
+outs = [KP.points(talk(*o), {}, h).get('out', False) for o, h in (((1,), {}), (range(20, 30), {}), ((40, 70), {}), ((1,), {'out': False}), ((), {'out': True}))]
+check(outs == [True, True, False, False, True] and 'out' not in KP.points(dict(talk(1), sh='mayor'), {}), f'interviews with politicians left out: {outs}')
+some = KS.episodes('votts', {})[0]['p'][0]
+check(all(some not in e['p'] for e in KW.Airing({}, {f'{some[0]}/{some[1]}': {'out': True}}).episodes('votts')), 'an interview marked out can air')
 
 # ---- Whole weeks, drafted and played
 class Made:
@@ -224,7 +269,7 @@ def played(path, *mondays):
 
 def whole(monday):
     """A week drafted on its own, nothing aired before it: what's wrong with it."""
-    air = KW.Airing(surveys)
+    air = KW.Airing(surveys, KW.read_points())
     lengths = {f'{f[0]}/{f[1]}': f[2] for key in KS.SHOWS for e in air.episodes(key) for f in e['p']}
     slots, days = KW.draft(monday, air, Made(KW.read_points(), lengths))
     with tempfile.TemporaryDirectory() as d:
@@ -251,7 +296,7 @@ with multiprocessing.get_context('fork').Pool(len(WHOLE)) as pool:
 # ---- The introductions: "From WKAC in Athens, Alabama," "as it aired in twenty-eleven."
 _, blocks, problems = VP.read_scripts()
 lines = next(b['lines'] for b in blocks if b['station']['key'] == 'kotw')
-asked, air = {'from': set(), 'aired': {'archive'}, 'after': set()}, KW.Airing(surveys)
+asked, air = {'from': set(), 'aired': {'archive'}, 'after': set()}, KW.Airing(surveys, KW.read_points())
 for key in KS.SHOWS:
     town, after = KS.town(key) or (None, None)
     if town:

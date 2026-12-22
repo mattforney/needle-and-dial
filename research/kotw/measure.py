@@ -178,13 +178,32 @@ def unlike(x, w=WIDE):
     return tuple(out)
 
 
+def voiced(x, every=60, lap=3):
+    """The stretches of a sound with a voice in them, [from, to, from, to, ...] in seconds, by the recognizer's own
+    detector, started afresh each minute: run on through ten, it stops hearing the talk that comes after a few of music."""
+    from faster_whisper.vad import VadOptions, get_speech_timestamps
+    found, every, lap = [], every * listen.SR, lap * listen.SR
+    for at in range(0, len(x), every):
+        for s in get_speech_timestamps(x[max(0, at - lap):at + every], VadOptions(min_speech_duration_ms=200)):
+            a, b = (max(0, at - lap) + v for v in (s['start'], s['end']))
+            if found and a - found[-1][1] <= 2 * listen.SR:
+                found[-1] = [min(a, found[-1][0]), max(b, found[-1][1])]
+            else:
+                found.append([a, b])
+    return [round(v / listen.SR, 2) for f in found for v in f]
+
+
 def hear(listener, path, secs, lev, start=0, stop=None):
     """What's said in a file from start to stop: each sentence's [from, to, words, letters, clock], how it was said, and its
     line for the log."""
     stamp = lambda t: f'{int(t // 60)}:{int(t % 60):02d}'  # noqa: E731
     end, minute = min(secs, stop or secs), -1
     for at in range(int(start), int(end), listen.CHUNK):
-        said, _ = listener.model.transcribe(listen.audio('', path, at, min(listen.CHUNK, end - at)), language='en', beam_size=1, condition_on_previous_text=False, vad_filter=True, word_timestamps=True)
+        x = listen.audio('', path, at, min(listen.CHUNK, end - at))
+        voices = voiced(x)
+        if not voices:
+            continue
+        said, _ = listener.model.transcribe(x, language='en', beam_size=1, condition_on_previous_text=False, clip_timestamps=voices, word_timestamps=True)
         said = listen.sentences(said)
         for k, (a, b, text, sure, over) in enumerate(said):
             text, then = listen.blot(text), said[k + 1] if k + 1 < len(said) else None

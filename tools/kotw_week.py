@@ -141,14 +141,16 @@ def blocks(day, on, off):
 
 
 class Airing:
-    """What has aired, and what airs next: each show's episodes, and those played."""
+    """What has aired, and what airs next: each show's episodes, and those played. Not one whose recording, once measured,
+    turned out to be an interview with a politician (points: tools/kotw_points.py's 'out')."""
 
-    def __init__(self, surveys=None):
+    def __init__(self, surveys=None, points=None):
         self.surveys, self.eps, self.used = surveys if surveys is not None else {}, {}, {}
+        self.out = {k for k, p in (points or {}).items() if p.get('out')}
 
     def episodes(self, key):
         if key not in self.eps:
-            self.eps[key] = KS.episodes(key, self.surveys) if key in KS.SHOWS else []
+            self.eps[key] = [e for e in KS.episodes(key, self.surveys) if not any(f'{i}/{f}' in self.out for i, f, _ in e['p'])] if key in KS.SHOWS else []
         return self.eps[key]
 
     def aired(self, key, files, day):
@@ -710,7 +712,7 @@ def main():
     with open(a.catalog, encoding='utf-8') as f:
         cat = json.load(f)
     if a.sample:
-        air = Airing()
+        air = Airing(points=read_points(a.points))
         aired(cat, a.monday[0], air)
         plans = [x for m in a.monday for x in plan(m, air)]
         for day, (x, e, how), got in plans:
@@ -723,7 +725,7 @@ def main():
         return
     points, surveys, texts, bad = read_points(a.points), {}, [], []
     for monday in a.monday:
-        air = Airing(surveys)
+        air = Airing(surveys, points)
         aired(cat, monday, air)
         slots, days = draft(monday, air, points)
         wrong = checks(monday, slots)
