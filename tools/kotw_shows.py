@@ -29,6 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'research', 'library')
 WJZM, WKAC, KBND = 'WJZM in Clarksville, Tennessee', 'WKAC in Athens, Alabama', 'KBND in Bend, Oregon'
 KDTH, KORN, WQXE = 'KDTH in Dubuque, Iowa', 'KORN in Mitchell, South Dakota', 'WQXE in Elizabethtown, Kentucky'
+KSAV = 'KSAV, an internet station'
 # Interviews with politicians, candidates' debates and ballot measures, which the local interview shows had too: they stay out
 OFFICE = (r'(?i)senat|congress|governor|candidate|debate|representative|treasurer|minority leader|ballot|ballor|measure|election|room ?tax'
           r'|conger|telfer|knopp|whisnant|walden|merkley|wyden|stiegler|chapman')
@@ -38,8 +39,9 @@ MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oc
 # its shows there, or None for all of them); the file names that are its own, and any to leave out by its file's name or
 # its item's title ('skip'); the least and most minutes of an episode; 'yrs', the first and last year of it there; 'days',
 # the weekdays it aired on (0 Monday), and 'months', where a date tells an episode from another show of the same name;
-# 'join', a day's several files one after another, or 'item', an item's; 'title', an episode's own, from its file's name;
-# and 'nn', a ball game, which carries none of the hour's news (src/engine/06-talk.js).
+# 'join', a day's several files one after another, or 'item', an item's; 'title', where its item's title or its file's name
+# has an episode's own (card()); and 'nn', a ball game, which carries none of the hour's news (src/engine/06-talk.js).
+GAME = r'(?i)^(?:(?:boys |girls )?(?:high school|[bg]?hs)[^:]*: *)?(.+)$'  # a ball game's title: its teams, after what it is
 SHOWS = {
     # Weekdays
     'gmc': dict(n='Good Morning Clarksville', of=WJZM, src=[('wjzm', None)], f=r'gmc', len=(90, 200), days=range(5)),
@@ -62,9 +64,9 @@ SHOWS = {
     'sportstalk': dict(n='Sports Talk', of=WJZM, src=[('wjzm', None)], f=r'(?:\d|\b)st\.mp3$|SportsTalk', len=(90, 135), days=range(5), yrs=(2013, 2016)),
     'kornsports': dict(n='KORN Sports', of=KORN, src=[('korn', ['KORN Sports, a month at a time'])], f=r'.', len=(3, 11)),
     'harvey': dict(n='The Rest of the Story', of='Paul Harvey', src=[('features', ['The Rest of the Story'])], f=r'^TROTS', len=(2, 6), order='name'),
-    'history': dict(n='Today in History', of='Matt Greene', src=[('features', ['Today in History, Matt Greene'])], f=r'.', len=(2, 6), day='file'),
+    'history': dict(n='Today in History', of='Matt Greene', src=[('features', ['Today in History, Matt Greene'])], f=r'.', len=(2, 6), day='file', title=r'(?i)^today in history[ -]+(.+)$'),
     'sears': dict(n='Sears Radio Theater', of='CBS', src=[('drama', ['Sears Radio Theater'])], f=r'^Sears', len=(30, 55), day='yymmdd', title=r'\(\d+\) (.+)\.mp3$'),
-    'mutual': dict(n='Mutual Radio Theater', of='Mutual', src=[('drama', ['Mutual Radio Theater'])], f=r'(?i)^mutual', len=(30, 55)),
+    'mutual': dict(n='Mutual Radio Theater', of='Mutual', src=[('drama', ['Mutual Radio Theater'])], f=r'(?i)^mutual', len=(30, 55), title=r'\d{4}-\d\d-\d\d (.+)$'),
     'mystery': dict(n='CBS Radio Mystery Theater', of='CBS', src=[('drama', ['CBS Radio Mystery Theater, the complete set'])], f=r'^CBSRMT', len=(35, 55), day='yymmdd', title=r'\(\d+\) (.+)\.mp3$'),
     # Weekday music, 1 to 4
     'wpxn': dict(n='Oldies and soft hits', of='WPXN in Paxton, Illinois', src=[('features', ['WPXN 104.9, Paxton, Illinois'])], f=r'(?i)wpxn', len=(180, 270), days=range(5)),
@@ -73,8 +75,8 @@ SHOWS = {
     'solidgold': dict(n='Solid Gold Country', of='', src=[('music', ['Solid Gold Country'])], f=r'(?i)solid', len=(100, 180)),
     'cmt': dict(n='Country Music Time', of='the United States Air Force', src=[('music', ["Public-service country: Country Music Time, Country Cookin', Country Crossroads"])],
                 f=r'(?i)country.?music.?time', len=(13, 16), order='name'),
-    'drjazz': dict(n="Swingin' with Dr. Jazz", of='KCHW in Chewelah, Washington', src=[('music', ["The Dr. Jazz Hour and Swingin' with Dr. Jazz, KCHW"])], f=r'SWDJ|DJH', len=(52, 62), order='number'),
-    'mintz': dict(n='Rock and Roll Memory Time', of='WHAI in Greenfield, Massachusetts', src=[('music', ['Aaron Mintz on WHAI'])], f=r'(?i)whai', len=(30, 100), join=True, days=[6]),
+    'drjazz': dict(n="Swingin' with Dr. Jazz", of='KCHW in Chewelah, Washington', src=[('music', ["The Dr. Jazz Hour and Swingin' with Dr. Jazz, KCHW"])], f=r'SWDJ|DJH', len=(52, 62), order='number', title=r'(?:DJH|SWDJ) \d+ (.+)$'),
+    'mintz': dict(n='Rock and Roll Memory Time', of='WHAI in Greenfield, Massachusetts', src=[('music', ['Aaron Mintz on WHAI'])], f=r'(?i)whai', len=(30, 100), join=True, days=[6], title=r'(?i)^WHAI Aaron Mintz (.+?)(?: Unscoped)?$'),
     # Saturday
     'clay': dict(n='Clay County Country Bluegrass', of='WNOI in Flora, Illinois', src=[('music', ['Clay County Country Bluegrass'])], f=r'.', len=(52, 68)),
     'coaches': dict(n='The Coaches Show', of=KDTH, src=[('kdth', ['Coaches Show and Key City College reports'])], f=r'(?i)^(?:HSCS|KCCS)|coaches', len=(48, 66)),
@@ -83,10 +85,10 @@ SHOWS = {
     'garden': dict(n='Garden Talk', of=KBND, src=[('kbnd', ['Garden Talk with Doug Stott'])], f=r'.', len=(40, 90), yrs=(2009, 2014)),
     'tailgate': dict(n='Tailgate Talk', of=WKAC, src=[('wkac', ['Tailgate Talk'])], f=r'(?i)^tailgate ?talk', len=(55, 66), days=[5]),
     'cir': dict(n='Clarksville in Review', of=WJZM, src=[('wjzm', None)], f=r'(?i)cir\d*\.mp3$|^CIR', len=(95, 125), days=[5]),
-    'edge': dict(n='Edge of Americana', of='WRIR in Richmond, Virginia', src=[('americana', ['Edge of Americana, WRIR'])], f=r'.', len=(100, 125), yrs=(2009, 2012)),
-    'quizbowl': dict(n='Quiz Bowl', of=KORN, src=[('korn', ['Quiz Bowl'])], f=r'.', len=(2, 13), order='name'),
-    'genmills': dict(n='General Mills Radio Adventure Theater', of='CBS', src=[('drama', ['General Mills (CBS) Radio Adventure Theater'])], f=r'.', len=(34, 50), yrs=(1977, 1978)),
-    'riders': dict(n='Riders Radio Theater', of='Riders in the Sky', src=[('music', ['Riders Radio Theater'])], f=r'.', len=(24, 34), order='name'),
+    'edge': dict(n='Edge of Americana', of='WRIR in Richmond, Virginia', src=[('americana', ['Edge of Americana, WRIR'])], f=r'.', len=(100, 125), yrs=(2009, 2012), title=r'(?i)^Edge of Americana - (.+)$'),
+    'quizbowl': dict(n='Quiz Bowl', of=KORN, src=[('korn', ['Quiz Bowl'])], f=r'.', len=(2, 13), order='name', title=r'(?i)(\w[\w ]* vs\.? [\w ]+?)(?= Q107| Quiz|$)'),
+    'genmills': dict(n='General Mills Radio Adventure Theater', of='CBS', src=[('drama', ['General Mills (CBS) Radio Adventure Theater'])], f=r'.', len=(34, 50), yrs=(1977, 1978), title=r'(?:\d{4}-\d\d-\d\d|^\d{6} \d\d) (.+)$'),
+    'riders': dict(n='Riders Radio Theater', of='Riders in the Sky', src=[('music', ['Riders Radio Theater'])], f=r'.', len=(24, 34), order='name', title=r'^(?:\d+|Riders Radio Theater(?: \d{4}(?:-\d\d-\d\d)?)?) (.+?)(?:\.mp3)?$'),
     # Sunday
     'standard': dict(n='Standard Time', of='WDWS in Champaign, Illinois', src=[('features', ['WDWS 1400, Champaign, Illinois: Standard Time'])], f=r'WDWS1400', len=(170, 220), days=[6]),
     'haysmill': dict(n='Hays Mill Church of Christ', of=WKAC, src=[('wkac', ['Hays Mill'])], f=r'.', len=(20, 34), days=[6]),
@@ -95,7 +97,11 @@ SHOWS = {
     'gospel': dict(n='The Gospel Hour', of='Oliver B. Greene', src=[('sundays', ['The Gospel Hour, Oliver B. Greene'])], f=r'(?i)sun', len=(24, 32), order='name'),
     'unshackled': dict(n='Unshackled', of='Pacific Garden Mission, Chicago', src=[('sundays', ['Unshackled'])], f=r'.', len=(24, 36)),
     'appalachian': dict(n='The Appalachian Sunday Morning', of='Danny Hensley, Claxton, Tennessee', src=[('music', ['The Appalachian Sunday Morning, Danny Hensley'])], f=r'.', len=(105, 125), days=[6]),
-    'mostly': dict(n='Mostly Music', of='KSAV', src=[('kskq', ['Mostly Music and the rest (KSAV)', 'Perfectly Frank (KSAV)'])], f=r'(?i)^ksav', len=(52, 62)),
+    'mostly': dict(n='Mostly Music', of=KSAV, src=[('kskq', ['Mostly Music and the rest (KSAV)'])], f=r'(?i)^ksav-cummings-\d{4}1[0-7]', len=(52, 62)),
+    'rhythm': dict(n="Rockin' in Rhythm", of=KSAV, src=[('kskq', ['Mostly Music and the rest (KSAV)'])], f=r'(?i)^ksav-cummings-\d{4}1[89]', len=(52, 62)),
+    'swing': dict(n='The Swing Museum', of=KSAV, src=[('kskq', ['Mostly Music and the rest (KSAV)'])], f=r'(?i)^ksav-swing', len=(52, 62)),
+    'frank': dict(n='Perfectly Frank', of=KSAV, src=[('kskq', ['Mostly Music and the rest (KSAV)', 'Perfectly Frank (KSAV)'])], f=r'(?i)^ksav-pf', len=(52, 62)),
+    'dusty': dict(n='Dusty Records', of=KSAV, src=[('kskq', ['Mostly Music and the rest (KSAV)'])], f=r'(?i)^ksav-dusty', len=(52, 62)),
     'countdown': dict(n='Classic Countdown', of=WJZM, src=[('wjzm', None)], f=r'(?i)^cc ?\d{4,8}(?:short)?\.mp3$', len=(28, 130), order='name'),
     'bigbroadcast': dict(n='The Big Broadcast', of=KDTH, src=[('kdth', ['Big Broadcast'])], f=r'(?i)bi[g ]*broadcast', len=(290, 345), days=[6]),
     # The noon half hour, four o'clock, and what fills out an hour
@@ -106,15 +112,16 @@ SHOWS = {
     'newsmakers': dict(n='Newsmakers', of='KQAD in Luverne, Minnesota', src=[('korn', ['Newsmakers'])], f=r'.', len=(6, 14), skip=OFFICE + r'|pipeline|violence|crisis|measles'),
     'science': dict(n='60-Second Science', of='Scientific American', src=[('science', None)], f=r'^sciam', len=(1, 2)),
     # Games. KDTH calls baseball and basketball both HSBB: the month tells which.
-    'basketball': dict(n='High school basketball', of=KDTH, src=[('kdth', ['High school basketball', 'KDTH: everything else'])], f=r'(?i)hs?g?bb|gbb|wendys|gwc', len=(70, 160), months=(11, 12, 1, 2, 3), nn=1),
-    'football': dict(n='High school football', of=KDTH, src=[('kdth', ['High school football', 'KDTH: everything else'])], f=r'(?i)hsfb', len=(140, 210), months=(8, 9, 10, 11), nn=1),
-    'baseball': dict(n='High school baseball', of=KDTH, src=[('kdth', ['High school baseball', 'High school basketball', 'KDTH: everything else'])], f=r'(?i)bb', len=(100, 205), months=(5, 6, 7), nn=1),
-    'softball': dict(n='High school softball', of=KDTH, src=[('kdth', ['High school softball'])], f=r'(?i)hssb|ghsbb', len=(80, 140), months=(5, 6, 7), nn=1),
-    'volleyball': dict(n='High school volleyball', of=KORN, src=[('korn', ['High school volleyball'])], f=r'.', len=(55, 130), join='item', nn=1),
-    'legion': dict(n='Baseball', of=KORN, src=[('korn', ['Baseball: high school, Legion, state amateur'])], f=r'.', len=(80, 175), join='item', nn=1),
+    'basketball': dict(n='High school basketball', of=KDTH, src=[('kdth', ['High school basketball', 'KDTH: everything else'])], f=r'(?i)hs?g?bb|gbb|wendys|gwc', len=(70, 160), months=(11, 12, 1, 2, 3), nn=1, title=GAME),
+    'football': dict(n='High school football', of=KDTH, src=[('kdth', ['High school football', 'KDTH: everything else'])], f=r'(?i)hsfb', len=(140, 210), months=(8, 9, 10, 11), nn=1, title=GAME),
+    'baseball': dict(n='High school baseball', of=KDTH, src=[('kdth', ['High school baseball', 'High school basketball', 'KDTH: everything else'])], f=r'(?i)bb', len=(100, 205), months=(5, 6, 7), nn=1, title=GAME),
+    'softball': dict(n='High school softball', of=KDTH, src=[('kdth', ['High school softball'])], f=r'(?i)hssb|ghsbb', len=(80, 140), months=(5, 6, 7), nn=1, title=GAME),
+    'volleyball': dict(n='High school volleyball', of=KORN, src=[('korn', ['High school volleyball'])], f=r'.', len=(55, 130), join='item', nn=1, title=GAME),
+    'legion': dict(n='Baseball', of=KORN, src=[('korn', ['Baseball: high school, Legion, state amateur'])], f=r'.', len=(80, 175), join='item', nn=1, title=GAME),
     # The 1970s White Sox (Matt's call of 22 Dec 2026), all 44 heard: 40 whole, one too faint to follow, and three that
     # stop before the last out or may.
-    'sox': dict(n='Chicago White Sox baseball', of='the 1970s', src=[('games', ['Chicago White Sox games, the 1970s'])], f=r'.', skip=r'1978 04-13|1974 09-20|1978 04-15|1978 06-05', len=(95, 200), nn=1),
+    'sox': dict(n='Chicago White Sox baseball', of='the 1970s', src=[('games', ['Chicago White Sox games, the 1970s'])], f=r'.', skip=r'1978 04-13|1974 09-20|1978 04-15|1978 06-05', len=(95, 200), nn=1,
+                title=r'^\d{4} \d\d-\d\d (.+)\.mp3$'),
 }
 
 
@@ -153,6 +160,20 @@ def natural(s):
 def plain(name):
     """A file's name without its folder, its spaces and its marks, to tell the same recording posted twice."""
     return re.sub(r'[\W_]+', '', re.sub(r'^.*/|\.\w+$', '', name)).lower()
+
+
+def card(key, file, said=''):
+    """What the card calls an episode: its own title, a play's, a talk's subject, a game's teams, from its item's title
+    (said) or its file's name, without its date; else where the show is from."""
+    s, small = SHOWS[key], ('at', 'vs', 'vs.', 'of', 'and', 'the', 'in')
+    for text in (said, file) if s.get('title') else ():
+        m = re.search(s['title'], text.replace('_', ' '))
+        own = m and re.sub(r'(?i)\(?\b\d{1,2}[-/. ]\d{1,2}[-/. ]\d{2,4}\b\)?|\(fixed\)|\.mp3$', '', m[1]).strip(' -.,:')
+        if own and own.isupper():  # HEMPSTEAD AT SENIOR
+            own = ' '.join(w.lower() if w.lower() in small else w if len(w) < 3 or re.search(r'\d', w) else w.capitalize() for w in own.split())
+        if own and re.search(r'[A-Za-z][a-z]', own) and not re.fullmatch(r'(?i)[bg]?hs[bfgs]?b|\d+ unscoped', own):
+            return re.sub(r' {2,}', ' ', own)
+    return f"From {s['of']}" if ' in ' in s['of'] else s['of']
 
 
 def weekday(day):

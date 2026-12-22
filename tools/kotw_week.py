@@ -20,6 +20,7 @@ research/kotw/measure.py reads on GitHub's servers).
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 import sys
@@ -27,11 +28,14 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import kotw_layout as LY  # noqa: E402  (an hour's programs between its news and its breaks)
 import kotw_shows as KS  # noqa: E402  (the shows and their episodes)
 import ndlib  # noqa: E402  (the schedule's weeks, and Ottumwa's sun)
+from wemp_week import dumps  # noqa: E402  (840's catalogs in their own layout)
 
 CENTRAL = ZoneInfo('America/Chicago')
 SAMPLE = os.path.join(ROOT, 'research', 'kotw', 'clocks_sample.json')
+POINTS = os.path.join(ROOT, 'research', 'kotw', 'points.json')
 
 # What's left of a show once its own station's commercials are cut out of it, roughly: enough to plan an hour by. The
 # measured recordings say how much, when the hour is laid out. 1 for a show not named: posted without them.
@@ -49,6 +53,8 @@ REST = 120  # days before a show's episode may air again
 HALF = ('horses', 'thrifty', 'playaction', 'father', 'campbell')
 MUSIC = ('wpxn', 'bps', 'jamboree', 'drjazz', 'mintz')
 NOON = ('bugs', 'pets', 'chamber', 'pets', 'bugs')  # the noon half hour's local feature, by weekday
+RECORDS = ('mostly', 'rhythm', 'swing', 'frank', 'dusty')  # Sunday's old records, an hour at a time
+FEATURES = ('yourtown', 'newsmakers', 'chamber', 'pets')  # what fills a stretch a show left by ending early
 GAMES = {5: (((8, 25), (11, 10), 'football'), ((12, 1), (3, 8), 'basketball'), ((4, 1), (8, 15), 'legion')),  # Saturday's and Sunday's game, by season
          6: (((4, 1), (10, 7), 'sox'), ((10, 8), (11, 25), 'volleyball'), ((12, 1), (3, 8), 'basketball'))}
 
@@ -72,15 +78,16 @@ def blocks(day, on, off):
     """A day's blocks, in order, that the sun reaches between on and off (minutes after midnight, Central): (from, to, how,
     shows), the times in minutes too. how: 'hour', shows that fit their hours whole; 'live', a morning show or a day's tape
     that keeps its own clock; 'music', a day's records, as many shows as it takes, the last going on in its next block and
-    left at a song's end where the day has no other; 'game', a ball game, and what follows it to the block's end. A show
-    may be a tuple: whichever of them has the episode nearest the day."""
+    left at a song's end where the day has no other; 'game', a ball game, and what follows it to the block's end. A block
+    that starts between hours starts once the one before it has ended. A show may be a tuple: whichever of them has the
+    episode nearest the day."""
     wd, T = day.weekday(), lambda h, m=0: h * 60 + m
     if wd < 5:
         music, talk = MUSIC[wd], wd in (0, 3)  # Sports Talk's afternoons
         b = [(T(5, 30), T(6), 'hour', ['cmt', 'cmt']), (T(6), T(9), 'live', ['gmc']), (T(9), T(10), 'hour', ['dial']),
              (T(10), T(11), 'hour', [HALF[wd]]), (T(11), T(12), 'hour', [eleven(day)]),
              (T(12), T(13), 'hour', ['farm', 'history', NOON[wd], 'votts']), (T(13), T(16), 'live' if music == 'wpxn' else 'music', [music]),
-             (T(16), T(16, 20), 'hour', ['harvey', 'kornsports', 'science'])]
+             (T(16), T(16, 30), 'hour', ['harvey', 'kornsports', 'science'])]
         b.append((T(16, 20), T(18), 'hour', ['sportstalk']) if talk else (T(16, 20), T(18), 'music', [music]))
         evening = 'cmt' if music == 'wpxn' else music
         if within(day, (3, 14), (9, 26)):
@@ -104,8 +111,8 @@ def blocks(day, on, off):
         b += [(T(18), T(18, 35), 'hour', ['riders']), (T(18, 35), T(21), 'music', ['clay'])] if within(day, (3, 1), (11, 10)) else [(T(18), T(21), 'music', ['clay'])]
     else:
         game = next((g for a, e, g in GAMES[6] if within(day, a, e)), None)
-        b = [(T(5), T(8), 'live', ['standard']), (T(8), T(9), 'hour', [('haysmill', 'moll', 'newhope'), ('gospel', 'unshackled')]),
-             (T(9), T(10), 'music', ['appalachian']), (T(10), T(13), 'music', ['mostly'])]
+        b = [(T(5), T(8), 'live', ['standard']), (T(8), T(8, 36), 'hour', [('haysmill', 'moll', 'newhope')]), (T(8, 36), T(9, 27), 'music', ['appalachian']),
+             (T(9, 27), T(10), 'hour', [('gospel', 'unshackled')]), (T(10), T(13), 'music', [RECORDS])]
         b.append((T(13), T(17), 'game', [game, 'countdown']) if game else (T(13), T(17), 'music', ['countdown']))
         b.append((T(17), T(21), 'music', ['bigbroadcast'] if within(day, (3, 1), (11, 10)) else ['countdown']))
     return [x for x in b if x[1] > on and x[0] < off]
@@ -166,7 +173,7 @@ def sun(day):
 
 
 def plan(monday, air):
-    """The week's blocks and the episodes they play: [(day, block, [(show, episode), ...]), ...]."""
+    """The week's blocks and the episodes they play: [(day, block, [(show, episode, whether it's only filling), ...]), ...]."""
     out = []
     for day in day_of(monday):
         on, off = sun(day)
@@ -174,21 +181,22 @@ def plan(monday, air):
         for a, e, how, shows in blocks(day, on, off):
             got, need = [], min(e, off + 5) - max(a, on - 15)
             for n, want in enumerate(shows):
-                if how == 'music' or (how == 'game' and n):
+                if how == 'music' or (how == 'game' and n and n == len(shows) - 1):
                     # as many as the block holds, with its hours' news and commercials, less what's left from before
-                    room = need - sum(x['secs'] for _, x in got) / 60 - going.get(want, 0)
+                    room = need - sum(x['secs'] for _, x, _ in got) / 60 - going.get(want, 0)
                     while room > 0:
                         found = air.pick(want, day)
                         if not found:
                             break
-                        got.append(found)
+                        got.append((*found, False))
                         air.aired(found[0], found[1]['p'], day)
                         room -= found[1]['secs'] / 60 * 1.12
                     going[want] = -room
                     continue
-                found = air.pick(want, day, covers(want, max(a, on), min(e, off)) if how == 'live' else lambda x: True)
+                ok = covers(want, max(a, on), min(e, off)) if how == 'live' else within_block(a, e) if how == 'hour' and len(shows) == 1 else lambda x: True
+                found = air.pick(want, day, ok)
                 if found:
-                    got.append(found)
+                    got.append((*found, False))
                     air.aired(found[0], found[1]['p'], day)
             if how == 'hour' and e - a >= 60:
                 more = filling(day, a, e, got, air)
@@ -197,14 +205,21 @@ def plan(monday, air):
     return out
 
 
+def within_block(a, e):
+    """Whether an episode is short enough for a block of less than an hour, after its news or the break before it."""
+    return lambda ep: e - a >= 60 or ep['secs'] <= (e - a) * 60 - (LY.TOP if a % 60 == 0 else OPEN) - LY.TAIL
+
+
 def filling(day, a, e, got, air):
     """What fills out an hour (or two) whose shows leave it short, a few minutes at least: each filler show's nearest
-    episode that fits what's left, while more than a few minutes are."""
-    room, out = HOUR * (e - a) / 60 - (3 if a <= 735 < e else 0) - sum(ep['secs'] / 60 * KEEP.get(key, 1) for key, ep in got), []
+    episode that fits what's left, while more than a few minutes are. None of a show the hour has already."""
+    room, out = HOUR * (e - a) / 60 - (3 if a <= 735 < e else 0) - sum(ep['secs'] / 60 * KEEP.get(key, 1) for key, ep, _ in got), []
     for key in FILL.get(a // 60, ()):
+        if any(key == k for k, _, _ in got):
+            continue
         found = air.pick(key, day, lambda x, most=60 * (room + 2): x['secs'] <= most, fill=True) if room > 3 else None
         if found:
-            out.append(found)
+            out.append((*found, True))
             air.aired(key, found[1]['p'], day)
             room -= found[1]['secs'] / 60
     return out
@@ -233,7 +248,7 @@ def sample(plans, most=8.0):
     seen, by = set(), {}
     for day, (a, e, how), got in plans:
         on, off = sun(day)
-        for key, ep in got:
+        for key, ep, _ in got:
             for item, file, secs in ep['p']:
                 if (item, file) in seen:
                     continue
@@ -264,21 +279,373 @@ def sample(plans, most=8.0):
     return groups
 
 
+# ---- The week laid out: each day's shows between the news, second by second (tools/kotw_layout.py).
+
+OWN_NEWS = (6 * 60 + 45, 7 * 60 + 45, 8 * 60 + 45, 12 * 60 + 15)  # KOTW News, Monday to Friday, in breaks of its own (Matt's times)
+WITH_NEWS = (16, 17)  # and the tops of the hour it joins
+OPEN = 90  # seconds of break before a block that doesn't start on the hour
+GAME = 120  # and from the top of the hour to a ball game's first sound: the legal ID and commercials, no news
+GAP = 390  # seconds without a show, not counting the news at the top of an hour, that a feature goes into
+GOOD = 2  # what a break may cost at most (tools/kotw_points.py) at a place to leave a stretch of a show out from, or to
+
+
+def marks(day, a, e):
+    """The times KOTW's own news is due between a and e, seconds after the day's midnight, neither counted."""
+    weekday, out = day.weekday() < 5, [LY.Mark(h * 3600, LY.TOP_NEWS if day.weekday() < 5 and h in WITH_NEWS else LY.TOP) for h in range(24)]
+    if weekday:
+        out += [LY.Mark(m * 60, LY.NEWS, True) for m in OWN_NEWS]
+    return sorted((m for m in out if a < m.t < e), key=lambda m: m.t)
+
+
+def atoms(key, ep, points, filler=False):
+    """An episode as the layout's atoms (tools/kotw_layout.py): the stretches of its recordings between the places they
+    may stop, their own station's breaks cut out (points: tools/kotw_points.py's; a recording not measured plays whole)."""
+    out = []
+    for n, (item, file, secs) in enumerate(ep['p']):
+        p = points.get(f'{item}/{file}') or {'d': secs - 1, 'cut': [], 'at': []}
+        u = 0.0
+        for a, b in [*p['cut'], [round(min(p['d'], secs) - 0.2, 1), None]]:  # to a tenth of a second, as the catalog has them
+            if a - u > 1:
+                for t, q in [*([t, q] for t, q in p['at'] if u + 20 < t < a - 20), [a, 0]]:
+                    out.append({'x': (key, n), 'a': u, 'b': t, 'q': q, 'hard': t == a, 'keep': 5, 'ep': ep, 'key': key, 'filler': filler})
+                    u = t
+            u = b
+    if out:
+        out[-1].update(q=0, hard=True, keep=0.5)  # its end
+    return out
+
+
+def own_clock(key, ep, points):
+    """When a tape that keeps its own clock started, seconds after midnight: by the times its hosts give, where it's
+    measured, else its name's or its show's hour."""
+    item, file, _ = ep['p'][0]
+    at, named = (points.get(f'{item}/{file}') or {}).get('own'), starts(key, file)
+    return at if at is not None else None if named is None else named * 60
+
+
+class Day:
+    """A day laid out from its plan's blocks: rows, a line for each stretch of sound, (when it starts, when it's over, its
+    atoms), in seconds after midnight; and notes, what didn't fit."""
+
+    def __init__(self, day, planned, points, air, anthem=80):
+        self.day, self.points, self.rows, self.notes, self.left = day, points, [], [], {}
+        on, off = sun(day)
+        self.on, self.off = on * 60 + anthem, off * 60 - anthem - LY.TAIL  # between the sign-on's anthem and the sign-off's
+        self.t = self.on  # when the last sound was over
+        for a, e, how, got in planned:
+            getattr(self, how)(a * 60, min(e * 60, self.off), got)
+        self.rows = [r for r in self.rows if r[1] > self.on + 60]  # a tape's stretches from before the sign-on
+        self.gaps(air)
+
+    def gaps(self, air):
+        """A feature in each stretch a show that ended early left without one, longer than a break should be."""
+        n = 0
+        while n < len(self.rows):
+            over, then = self.rows[n][1], self.rows[n + 1][0] - LY.JOIN if n + 1 < len(self.rows) else self.off
+            end, n = min(then, (over // 3600 + 1) * 3600 - LY.TAIL), n + 1
+            if end - over < GAP:
+                continue
+            held = [m.back(over) for m in marks(self.day, over - LY.LATE, over + LY.EARLY) if m.news]  # KOTW News, first in the break
+            begins = max([over + 45, *held])
+            for least in (0.6, 0.3, 0):  # most of it, or some
+                room = end - begins - 15
+                found = air.pick(FEATURES, self.day, lambda x, a=least * room, b=room: a <= x['secs'] <= b, fill=True)
+                xs = atoms(*found, self.points) if found else []
+                got = xs and LY.lay(xs, begins, marks(self.day, begins, end), end, loose=True)
+                if got:
+                    air.aired(found[0], found[1]['p'], self.day)
+                    self.rows[n:n] = [(t, t + math.ceil(xs[q - 1]['b'] - xs[i]['a']), xs[i:q]) for i, q, t in got[1]]
+                    break
+
+    def put(self, xs, lines):
+        """A block's lines, as the layout gives them, onto the day."""
+        for i, q, t in lines:
+            self.t = t + math.ceil(xs[q - 1]['b'] - xs[i]['a'])
+            self.rows.append((t, self.t, xs[i:q]))
+
+    def opens(self, a, game=False):
+        """When a block may first sound: after the news at the top of its hour (before a game, the legal ID and
+        commercials), or a break after the block before it; at the sign-on, right after the anthem."""
+        if a % 3600 == 0 and self.t <= a:
+            return a + (GAME if game else LY.TOP_NEWS if self.day.weekday() < 5 and a // 3600 in WITH_NEWS else LY.TOP)
+        return self.t + (OPEN if self.rows else LY.JOIN)
+
+    def lay(self, xs, a, e, **how):
+        """Atoms laid out in a block's time, or None: tools/kotw_layout.py's lay(), between the news due in it."""
+        t0 = self.opens(a)
+        return LY.lay(xs, t0, marks(self.day, min(t0, max(a, self.t)), e), e - (0 if e == self.off else LY.TAIL), **how) if xs and t0 < e - 60 else None
+
+    def hour(self, a, e, got):
+        """Shows that fit their hours whole, with the least left out where they can't be: every filler, or fewer; then
+        a stretch of one show, from one good place to stop to another; then its end. One the sunset ends stops at a good
+        place before the sign-off."""
+        xs = [x for key, ep, filler in got for x in atoms(key, ep, self.points, filler)]
+        short, loose = e == self.off, e % 3600 != 0 and e != self.off
+        tries, fillers = [], list(dict.fromkeys(id(x['ep']) for x in xs if x['filler']))
+        for n in range(2 ** len(fillers)):
+            drop = {x for k, x in enumerate(fillers) if n >> k & 1}
+            some = [x for x in xs if id(x['ep']) not in drop]
+            got = self.lay(some, a, e, whole=not short, loose=loose)
+            if got:
+                tries.append((got[0] + 3 * len(drop), some, got[1], ''))
+        if not tries or min(tries, key=lambda x: x[0])[0] > 60:
+            tries += self.shorter([x for x in xs if not x['filler']], a, e, loose)
+        if tries:
+            _, xs, lines, why = min(tries, key=lambda x: x[0])
+            self.put(xs, lines)
+            if why:
+                self.notes.append(f'{a // 3600}:{a % 3600 // 60:02d}: {why}')
+        elif xs:
+            self.notes.append(f'{a // 3600}:{a % 3600 // 60:02d}: nothing fits')
+
+    def shorter(self, xs, a, e, loose):
+        """Ways to fit shows too long for their hours: without a stretch of one of them, the least that lets the rest fit,
+        from one good place to stop to another, not its opening nor its close; or stopping before its end."""
+        tries, begins = [], self.opens(a)
+        room = e - begins - sum(m.hold + (0 if m.news else LY.TAIL) for m in marks(self.day, max(a, begins), e))
+        over = sum(map(LY.secs, xs)) - room
+        joints = [0, *(n + 1 for n, x in enumerate(xs) if x['hard'] or x['q'] <= GOOD)]
+        for p, u in enumerate(joints):
+            tried = 0
+            for v in joints[p + 1:]:
+                lost = sum(map(LY.secs, xs[u:v]))
+                if xs[v - 1]['ep'] is not xs[u]['ep'] or tried == 3:
+                    break
+                if lost < over:
+                    continue
+                tried += 1
+                own = [n for n, x in enumerate(xs) if x['ep'] is xs[u]['ep']]
+                before, after = sum(map(LY.secs, xs[own[0]:u])), sum(map(LY.secs, xs[v:own[-1] + 1]))
+                some = [*xs[:u], *xs[v:]]
+                if before:
+                    some[u - 1] = dict(some[u - 1], hard=True)  # the sound can't run on over what's left out
+                got = self.lay(some, a, e, loose=loose)
+                if got:
+                    tries.append((got[0] + 12 + lost / 60 + (30 if before < 240 else 0) + (15 if after < 60 else 0), some, got[1], f"{xs[u]['key']} without {lost / 60:.0f} of its minutes"))
+        got = None if tries else self.lay(xs, a, e, whole=False)
+        if got:
+            tries.append((got[0], xs, got[1], f"{xs[-1]['key']} stops {sum(map(LY.secs, xs[got[2]:])) / 60:.0f} minutes early"))
+        return tries
+
+    def music(self, a, e, got):
+        """Records: as much of the day's shows as fits, the last left at a song's end, to go on in the day's next block."""
+        key = got[-1][0] if got else next(reversed(self.left), None)
+        xs = [*self.left.get(key, ()), *(x for k, ep, _ in got for x in atoms(k, ep, self.points))]
+        best = self.lay(xs, a, e, whole=False, music=True)
+        if best:
+            self.put(xs, best[1])
+            self.left[key] = xs[best[2]:]
+
+    def game(self, a, e, got):
+        """A ball game, its broadcast whole, which the engine stops for the legal ID alone on the hour; then what follows."""
+        if not got:
+            return
+        t = self.opens(a, game=True)
+        for part in LY.parts(atoms(*got[0][:2], self.points)):
+            whole = dict(part[0], b=part[-1]['b'])
+            over = t + math.ceil(LY.secs(whole))
+            for _ in range(2):  # the legal ID and the liner at each top of the hour it crosses
+                over = t + math.ceil(LY.secs(whole)) + LY.JOIN * (over // 3600 - t // 3600)
+            self.rows.append((t, over, [whole]))
+            self.t, t = over, over + LY.JOIN
+        if e - self.t > 600:
+            self.music(self.t, e, got[1:])
+
+    def live(self, a, e, got):
+        """A tape on its own clock, joined in progress at the sign-on, or after the news at the top of its hour."""
+        if not got:
+            return
+        key, ep, _ = got[0]
+        at, begins = own_clock(key, ep, self.points), self.opens(a) if a >= self.on else self.on - 600
+        xs = [x for x in atoms(key, ep, self.points) if at + x['b'] > begins - LY.TOP and at + x['a'] < e]
+        if xs:
+            lines, _ = LY.live(xs, lambda x: at + x['a'], marks(self.day, max(a, begins), e), begins, e - (0 if e == self.off else LY.TAIL))
+            self.put(xs, lines)
+
+    def slots(self):
+        """The day's slots, a program each: [{'a', 'e', 'sh', 'dt', 'ep', 'p': [(recording, from, to, due)]}], seconds
+        after midnight. A program is listed from its slot's start: the top of the hour whose news it follows, or where
+        the one before it ended. Where another came between, it goes on in a slot of its own."""
+        out = []
+        for t, over, xs in self.rows:
+            piece = (xs[0]['x'][1], xs[0]['a'], xs[-1]['b'], t)
+            if not out or out[-1]['ep'] is not xs[0]['ep']:
+                before, top = out[-1]['e'] if out else min(self.on, t - LY.JOIN), t // 3600 * 3600
+                out.append({'a': top if before <= top < t <= top + 900 else before, 'sh': xs[0]['key'], 'dt': xs[0]['ep']['dt'], 'ep': xs[0]['ep'], 'p': []})
+            out[-1]['p'].append(piece)
+            out[-1]['e'] = over
+        if out and self.off - out[-1]['e'] < 900:
+            out[-1]['e'] = self.off + LY.TAIL  # the breaks after it run to the sign-off
+        return out
+
+
+def names(surveys):
+    """Each item's title, from the survey's lists read so far."""
+    return {it['id']: it.get('title') or '' for part in surveys.values() for s in part.values() for it in s['items']}
+
+
+def write(day_slots, day, monday, titles):
+    """A day's slots as the catalog has them: seconds into the Eastern week, and each recording's line."""
+    zero, out = midnight(day, monday), []
+    for s in day_slots:
+        item, file, _ = s['ep']['p'][s['p'][0][0]]
+        head, p = KS.card(s['sh'], file, titles.get(item, '')).replace('|', '/'), []
+        for n, a, b, t in s['p']:
+            item, file, secs = s['ep']['p'][n]
+            p.append({'i': item, 'e': f'{file}|{math.ceil(secs)}|{head}|{a:g}|{b:g}', 'due': t - s['a']})
+        out.append({'a': zero + s['a'], 'e': zero + s['e'], 'sh': s['sh'], **({'dt': s['dt']} if s['dt'] else {}), 'p': p})
+    return out
+
+
+def midnight(day, monday):
+    """A day's midnight in Central time, in seconds from the start of its Eastern week: by its noon, so a day the clocks
+    change on is counted as its afternoon has it (KOTW is never on the air before the change)."""
+    return int((dt.datetime(day.year, day.month, day.day, 12, tzinfo=CENTRAL) - ndlib.week_start(ndlib.date_week(monday))).total_seconds()) - 12 * 3600
+
+
+def shows(slots, old=None):
+    """The catalog's shows (sh): each one's name, and nn for a ball game."""
+    out = dict(old or {})
+    for s in slots:
+        out[s['sh']] = {'n': KS.SHOWS[s['sh']]['n'], **({'nn': 1} if KS.SHOWS[s['sh']].get('nn') else {})}
+    return dict(sorted(out.items()))
+
+
+def aired(cat, before, air):
+    """Note what the catalog's weeks before a Monday played, so it doesn't come round again too soon."""
+    for monday in sorted(w for w in cat.get('weeks', {}) if w < before):
+        for s in cat['weeks'][monday]:
+            day = (ndlib.week_start(ndlib.date_week(monday)) + dt.timedelta(seconds=s['a'])).astimezone(CENTRAL).date()
+            air.aired(s['sh'], [(s['p'][0]['i'], s['p'][0]['e'].split('|')[0])], day)
+
+
+def draft(monday, air, points):
+    """A week drafted: (its slots as the catalog has them, its days for the report)."""
+    planned = {}
+    for day, (a, e, how), got in plan(monday, air):
+        planned.setdefault(day, []).append((a, e, how, got))
+    titles, days, out = names(air.surveys), [], []
+    for day, xs in planned.items():
+        d = Day(day, xs, points, air)
+        mine = d.slots()
+        days.append((day, mine, d))
+        out += write(mine, day, monday, titles)
+    return out, days
+
+
+def checks(monday, slots):
+    """What's wrong with a week's slots, a line each: none if it may be written."""
+    bad, end, seen, hms = [], 0, {}, lambda t: f'{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}'
+    k = ndlib.date_week(monday)
+    length = int((ndlib.week_start(k + 1) - ndlib.week_start(k)).total_seconds())
+    for s in slots:
+        day = (ndlib.week_start(k) + dt.timedelta(seconds=(s['a'] + s['e']) / 2)).astimezone(CENTRAL).date()
+        zero, (on, off), weekday = midnight(day, monday), (60 * x for x in sun(day)), day.weekday() < 5
+        name, nn = f"{day:%a} {hms(s['a'] - zero)} {s['sh']} {s.get('dt', '')}", KS.SHOWS[s['sh']].get('nn')
+        if not 0 <= s['a'] < s['e'] <= length:
+            bad.append(f'{name}: outside the week')
+        if s['a'] < end:
+            bad.append(f'{name}: starts before the slot before it ends')
+        end = max(end, s['e'])
+        if s['e'] - zero > off - 80 or s['a'] - zero > off or s['e'] - zero < on:
+            bad.append(f'{name}: out of the day KOTW is on the air ({hms(on)} to {hms(off)})')
+        last = s['a'] - zero
+        for p in s['p']:
+            f = p['e'].split('|')
+            a, b = float(f[3]), float(f[4])
+            t, was = s['a'] - zero + p['due'], last
+            last = t + math.ceil(b - a)
+            if not 0 <= a < b <= float(f[1]):
+                bad.append(f'{name}: plays {a:g} to {b:g} s of {f[1]}')
+            if t < was + LY.JOIN:
+                bad.append(f'{name}: {hms(t)} is too soon after what ended at {hms(was)}')
+            top = t // 3600 * 3600
+            if not nn and top >= was:  # the first sound after a top of the hour: past its news
+                hold = LY.TOP_NEWS if weekday and top // 3600 in WITH_NEWS else LY.TOP
+                if t < top + hold and t > on + 80 + LY.JOIN:
+                    bad.append(f'{name}: {hms(t)}, before the news from {hms(top)} is over')
+            if not nn and last > top + 3600 - 1:
+                bad.append(f'{name}: sounds over the top of the hour at {hms(top + 3600)}')
+            for m in OWN_NEWS if weekday and not nn else ():
+                if t < 60 * m + LY.NEWS - 6 and last > 60 * m + 180 and t > on + 80:
+                    bad.append(f'{name}: no break for KOTW News at {hms(60 * m)}')
+        if last > s['e'] - zero:
+            bad.append(f"{name}: ends at {hms(last)}, after its slot")
+        first = (s['sh'], s['p'][0]['i'], s['p'][0]['e'])
+        if first in seen:
+            bad.append(f'{name}: aired already on {seen[first]}')
+        seen[first] = f'{day:%a}'
+    return bad
+
+
+def report(monday, days):
+    """The drafted days, to read: each program's stretches, and what didn't fit."""
+    hms, L = lambda t: f'{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}', [f'# KOTW, the week of {monday}', '', 'Drafted by `tools/kotw_week.py`. Times are Central; a program\'s stretches of sound, its breaks between them.', '']
+    for day, slots, d in days:
+        breaks = d.off - max(d.on, slots[0]['p'][0][3]) - sum(math.ceil(b - max(a, a + d.on - t)) for s in slots for _, a, b, t in s['p'])
+        L += [f'## {day:%A, %d %B %Y}', '', f'On the air {hms(d.on)} to {hms(d.off)}, {breaks / (d.off - d.on):.0%} of it breaks and news.', '']
+        for s in slots:
+            L.append(f"- {hms(s['a'])} **{KS.SHOWS[s['sh']]['n']}**{', ' + s['dt'] if s['dt'] else ''}: " + ', '.join(f'{hms(t)} to {hms(t + math.ceil(b - a))}' for _, a, b, t in s['p']))
+        L += [*(['', 'Cut to fit: ' + '; '.join(d.notes) + '.'] if d.notes else []), '']
+    return '\n'.join(L)
+
+
+def read_points(path=POINTS):
+    """Each measured recording's own breaks and the places it may stop (tools/kotw_points.py), by item/file."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('monday', nargs='+', help='the weeks, in order, each its Monday: YYYY-MM-DD')
-    ap.add_argument('--sample', nargs='?', const=SAMPLE, help='write the recordings the weeks play, for the measuring run')
+    ap.add_argument('--sample', nargs='?', const=SAMPLE, help='write the recordings the weeks play, for the measuring run, and draft nothing')
+    ap.add_argument('--catalog', default=os.path.join(ROOT, 'catalog', 'kotw.json'))
+    ap.add_argument('--points', default=POINTS, help="the recordings' breaks and stops, from tools/kotw_points.py")
+    ap.add_argument('--report', default=os.path.join(ROOT, 'research', 'kotw', 'week.md'))
+    ap.add_argument('--check', action='store_true', help='draft and check, writing nothing')
     a = ap.parse_args()
-    air = Airing()
-    plans = [x for m in a.monday for x in plan(m, air)]
-    for day, (x, e, how), got in plans:
-        print(f"{day:%a %d %b} {x // 60}:{x % 60:02d}-{e // 60}:{e % 60:02d} {how:5} " + '; '.join(f"{k} {ep['dt'] or ep['p'][0][1][:40]} ({ep['secs'] / 60:.0f} min)" for k, ep in got))
+    with open(a.catalog, encoding='utf-8') as f:
+        cat = json.load(f)
     if a.sample:
+        air = Airing()
+        aired(cat, a.monday[0], air)
+        plans = [x for m in a.monday for x in plan(m, air)]
+        for day, (x, e, how), got in plans:
+            print(f"{day:%a %d %b} {x // 60}:{x % 60:02d}-{e // 60}:{e % 60:02d} {how:5} " + '; '.join(f"{k} {ep['dt'] or ep['p'][0][1][:40]} ({ep['secs'] / 60:.0f} min)" for k, ep, _ in got))
         groups = sample(plans)
         with open(a.sample, 'w', encoding='utf-8') as f:
             f.write('{"weeks":' + json.dumps(a.monday) + ',\n"groups":[\n' + ',\n'.join(
                 '{"name":' + json.dumps(g['name']) + f',"hours":{g["hours"]},"files":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in g['files']) + ']}' for g in groups) + ']}\n')
         print(f"{sum(len(g['files']) for g in groups)} recordings, {sum(g['hours'] for g in groups):.0f} hours to hear, in {len(groups)} groups: " + ', '.join(f"{g['hours']}" for g in groups))
+        return
+    points, surveys, texts, bad = read_points(a.points), {}, [], []
+    for monday in a.monday:
+        air = Airing(surveys)
+        aired(cat, monday, air)
+        slots, days = draft(monday, air, points)
+        wrong = checks(monday, slots)
+        cat = dict(cat, sh=shows(slots, cat['sh']), weeks=dict(cat.get('weeks', {}), **{monday: slots}))
+        unmeasured = sorted({f"{p['i']}/{p['e'].split('|')[0]}" for s in slots for p in s['p']} - set(points))
+        print(f"KOTW, the week of {monday}: {len(slots)} programs, {sum(len(s['p']) for s in slots)} stretches of sound; {len(unmeasured)} recordings not measured" + (f", {', '.join(unmeasured[:6])}" if unmeasured else ''))
+        for day, _, d in days:
+            for n in d.notes:
+                print(f'  {day:%a} {n}')
+        texts.append(report(monday, days))
+        bad += wrong
+    if bad:
+        sys.exit('not written:\n  ' + '\n  '.join(bad))
+    if a.check:
+        print('checked: nothing written')
+        return
+    with open(a.catalog, 'w', encoding='utf-8') as f:
+        f.write(dumps(cat))
+    if a.report:
+        with open(a.report, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(texts).rstrip() + '\n')
+    print(f'written: {os.path.relpath(a.catalog, ROOT)}' + (f', {os.path.relpath(a.report, ROOT)}' if a.report else ''))
 
 
 if __name__ == '__main__':
