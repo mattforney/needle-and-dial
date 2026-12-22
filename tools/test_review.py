@@ -205,6 +205,25 @@ with tempfile.TemporaryDirectory() as tmp:
                 check(all(x['sources'] == c['p'][x['key']]['sources'] for x in d['days'][0]['pieces']), f'news {p}: the sources as the copy has them now')
                 wt = next((x for x in d['days'][0]['pieces'] if x['key'] == 'wempnews-top'), {})
                 check(wt.get('sounder') and "seven oh two" in wt.get('open', '') and wt.get('len', 0) > 12, f"news {p}: WEMP News at the top of the hour opens over its sounder at 7:02: {wt.get('open')}")
+        # another town's shows as KOTW introduces them, from a stand-in recording of its lines: every town, every year and
+        # what's said after them heard, a breath apart (it mixes them too)
+        sys.path.insert(0, str(ROOT / 'tools' / 'voices'))
+        import package
+        lines = [L for b in package.read_scripts()[1] if b['station']['key'] == 'kotw' for L in b['lines']]
+        vi = tmp / 'vi'
+        (vi / 'kotw').mkdir(parents=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=2', '-ar', '24000', '-ac', '1', str(vi / 'kotw' / 'tone.mp3')], check=True)
+        (vi / 'manifest.json').write_text(json.dumps({'stations': [{'key': 'kotw', 'call': 'KOTW', 'name': 'Hometown Radio', 'voice': 'af_river',
+                                                                    'clips': [dict(L, file='kotw/tone.mp3', seconds=2.0, voice=[0.2, 1.8]) for L in lines]}]}), encoding='utf-8')
+        out = tmp / 'intros-kotw'
+        if run('intros', vi, out, '--preset', 'kotw'):
+            d = json.loads(re.search(r'const D = (.*?);\n', whole(out, 'intros kotw', r'const D = (.*?);\n'), re.S).group(1))
+            takes = {g['key']: g['takes'] for g in d['stations'][0]['groups']}
+            heard = {i for ts in takes.values() for t in ts for i in t['id'].split('+')}
+            want = {L['id'] for L in lines if L['kind'] in ('from', 'aired', 'after')}
+            check(heard == want, f'intros: every town, year and line after them is heard: {sorted(heard ^ want)}')
+            check(len(takes['town']) == len({t['id'].split('+')[0] for t in takes['town']}), 'intros: a row for each town first')
+            check(takes['town'][0]['end'] == 3.6 and all((out / t['file']).stat().st_size > 1000 for ts in takes.values() for t in ts), f"intros: its parts joined, their voices a breath apart: {takes['town'][0]['end']} s")
     else:
         check(os.environ.get('GITHUB_EVENT_NAME') != 'pull_request', "news: no ffmpeg on this runner, so its page goes unchecked (.github/workflows/ci.yml installs it)")
         print(('::warning::' if os.environ.get('GITHUB_ACTIONS') else '') + 'news: no ffmpeg here, so its page is left unbuilt')
