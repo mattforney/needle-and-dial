@@ -113,7 +113,7 @@ for n in range(15):  # an afternoon of records, stopped by the sunset
 for n in range(25):  # a morning show on its own clock, from 6:15
     atoms, zero = made_up('morning', 9000, 40, own=11, keep=0.75), 900
     marks = sorted([LY.Mark(h * 3600, LY.TOP) for h in (1, 2)] + [LY.Mark(h * 3600 + 2700, LY.NEWS, True) for h in (0, 1, 2)], key=lambda m: m.t)
-    lines, _ = LY.live(atoms, lambda x: zero + x['a'], marks, 1500, 10800 - LY.TAIL)
+    lines, _ = LY.live(atoms, lambda x, zero=zero: zero + x['a'], marks, 1500, 10800 - LY.TAIL)
     check(lines, f'morning {n}: nothing laid out')
     for i, q, t in lines:
         check(t >= zero + atoms[i]['a'] - 1, f'morning {n}: atom {i} at {t}, before its own time {zero + atoms[i]["a"]:.0f}')

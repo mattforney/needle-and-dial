@@ -19,6 +19,8 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
             and those in the uploads named, with the voice and floor that choose one of each episode (vo)
   spots     the commercials and announcements for WEMP's and KOTW's breaks (their catalogs' fl, from research/spots),
             which their weeks carry only once they're drafted
+  kotw      the recordings of the weeks being drafted for KOTW (research/kotw/clocks_sample.json, tools/kotw_week.py's
+            --sample); a ball game's with its pauses, where the legal ID stops it on the hour
 
 Each library's list was made a different way in each of four copies of the measuring workflow; this is the one place.
 """
@@ -30,7 +32,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
-LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'otr', 'storytime', 'more', 'spots')
+LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'otr', 'storytime', 'more', 'spots', 'kotw')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 
 
@@ -102,6 +104,13 @@ def write(library):
                         files.append({'pool': f'talkfill_{key}', 'id': g['i'], 'f': f, 'd': int(secs), 't': title})
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': 'spots', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in ('talkfill_wemp', 'talkfill_kotw')}, 'files': files}, f)
+    elif library == 'kotw':
+        groups = json.load(open(os.path.join(ROOT, 'research', 'kotw', 'clocks_sample.json'), encoding='utf-8'))['groups']
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        from kotw_shows import SHOWS
+        files = [{'pool': 'talk_kotw', 'id': x['i'], 'f': x['f'], 'd': int(x['d']), 't': f"{SHOWS[x['sh']]['n']} {x['dt'] or ''}".strip(), **({'cm': 'spread'} if SHOWS[x['sh']].get('nn') else {})} for g in groups for x in g['files']]
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump({'made': 'kotw', 'seed': 0, 'pools': {'talk_kotw': {'files': len(files)}}, 'files': files}, f)
     else:
         sys.exit(f'measure_list.py: no library {library!r}; one of {", ".join(LIBRARIES)}')
     n = len(json.load(open(OUT, encoding='utf-8'))['files'])
