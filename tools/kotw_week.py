@@ -44,7 +44,7 @@ KEEP = {'dial': 0.84, 'dialsat': 0.84, 'horses': 0.87, 'thrifty': 0.84, 'playact
 # interview of ten minutes to half an hour, or several, and features of a few minutes each. Your Town goes before the
 # hour's own show at 10 (its place in the lineup), the rest after.
 FILL = {8: ('newsmakers', 'chamber'), 9: ('pets', 'chamber'), 10: ('yourtown', 'yourtown', 'yourtown', 'chamber'),
-        11: ('yourtown', 'newsmakers', 'yourtown', 'newsmakers'), 12: ('newsmakers', 'chamber', 'newsmakers')}
+        11: ('yourtown', 'newsmakers', 'yourtown', 'newsmakers'), 12: ('newsmakers', 'chamber', 'newsmakers', 'yourtown', 'pets')}
 HOUR = 49  # minutes of an hour's programs, between its news and its breaks
 REST = 120  # days before a show's episode may air again
 HOLIDAYS = {(12, 24), (12, 25), (12, 31), (1, 1), (7, 4)}  # days whose own shows talk of nothing else
@@ -145,7 +145,7 @@ class Airing:
     turned out to be an interview with a politician (points: tools/kotw_points.py's 'out')."""
 
     def __init__(self, surveys=None, points=None):
-        self.surveys, self.eps, self.used = surveys if surveys is not None else {}, {}, {}
+        self.surveys, self.eps, self.used, self.last = surveys if surveys is not None else {}, {}, {}, {}
         self.out = {k for k, p in (points or {}).items() if p.get('out')}
 
     def episodes(self, key):
@@ -155,7 +155,18 @@ class Airing:
 
     def aired(self, key, files, day):
         """Note an episode's recordings, (item, file, ...) each, as played on a day."""
-        self.used.setdefault(key, {}).update((tuple(f[:2]), day) for f in files)
+        used = self.used.setdefault(key, {})
+        for f in files:
+            self.last[key, *f[:2]], used[tuple(f[:2])] = used.get(tuple(f[:2])), day
+
+    def dropped(self, key, files):
+        """Take that back, for an episode there turned out to be no room for: it's free again."""
+        for f in files:
+            before = self.last.get((key, *f[:2]))
+            if before:
+                self.used[key][tuple(f[:2])] = before
+            else:
+                self.used[key].pop(tuple(f[:2]), None)
 
     def pick(self, keys, day, ok=lambda e: True, fill=False):
         """The episode for a day from a show, or from several (a tuple): (show, episode), or None. Of those not aired, the
@@ -370,7 +381,8 @@ ANTHEM = 80  # seconds of sign-on, and of sign-off
 OPEN = 90  # seconds of break before a block that doesn't start on the hour
 SOON = 240  # and what there has to be between that and the top of the hour for the block to start before the news
 GAME = 120  # and from the top of the hour to a ball game's first sound: the legal ID and commercials, no news
-GAP = 390  # seconds without a show, not counting its news, that a feature goes into
+GAP = 300  # seconds without a show, not counting its news, that a feature goes into
+WHOLE = 360  # a show shorter than this has no breaks but its own
 GOOD = 2  # what a break may cost at most (tools/kotw_points.py) at a place to leave a stretch of a show out from, or to
 
 
@@ -385,7 +397,8 @@ def marks(day, a, e):
 def atoms(key, ep, points, filler=False):
     """An episode as the layout's atoms (tools/kotw_layout.py): the stretches of its recordings between the places they
     may stop, their own station's breaks cut out (points: tools/kotw_points.py's; a recording not measured plays whole).
-    A day in several recordings goes in the order its hosts' times put them in, where all of them give it."""
+    A day in several recordings goes in the order its hosts' times put them in, where all of them give it. A short feature
+    stops nowhere else."""
     out, at = [], [(points.get(f'{item}/{file}') or {}).get('own') for item, file, _ in ep['p']]
     for n in sorted(range(len(at)), key=lambda n: at[n] if None not in at else n):
         item, file, secs = ep['p'][n]
@@ -393,7 +406,7 @@ def atoms(key, ep, points, filler=False):
         u = 0.0
         for a, b in [*p['cut'], [round(min(p['d'], secs) - 0.2, 1), None]]:  # to a tenth of a second, as the catalog has them
             if a - u > 1:
-                for t, q in [*([t, q] for t, q in p['at'] if u + 20 < t < a - 20), [a, 0]]:
+                for t, q in [*([t, q] for t, q in p['at'] if u + 20 < t < a - 20 and ep['secs'] >= WHOLE), [a, 0]]:
                     out.append({'x': (key, n), 'a': u, 'b': t, 'q': q, 'hard': t == a, 'keep': 5, 'ep': ep, 'key': key, 'filler': filler})
                     u = t
             u = b
@@ -414,7 +427,7 @@ class Day:
     """A day laid out from its plan's blocks: rows, a line for each stretch of sound, (when it starts, when it's over, its
     atoms), in seconds after midnight; and notes, what didn't fit."""
 
-    def __init__(self, day, planned, points, air):
+    def __init__(self, day, planned, points):
         self.day, self.points, self.rows, self.notes, self.left = day, points, [], [], {}
         on, off = sun(day)
         self.on, self.off = on * 60 + ANTHEM, off * 60 - ANTHEM - LY.TAIL  # between the sign-on's anthem and the sign-off's
@@ -426,29 +439,39 @@ class Day:
             (t, over, xs), begins = self.rows[0], self.on + LY.JOIN
             gone = [n for n, x in enumerate(xs) if t + x['b'] - xs[0]['a'] > begins][0]
             self.rows[0] = (begins, over, [dict(xs[gone], a=round(xs[0]['a'] + begins - t, 1)), *xs[gone + 1:]])
-        self.gaps(air)
 
     def gaps(self, air):
-        """A feature in each stretch a show that ended early left without one, longer than a break should be."""
+        """A feature in each stretch a show that ended early left without one, longer than a break should be: before the
+        top of the hour it runs to, or after its news."""
         n = 0  # the row after the stretch: the first is from the sign-on
         while n <= len(self.rows):
             over, then = self.rows[n - 1][1] if n else self.on, self.rows[n][0] - LY.JOIN if n < len(self.rows) else self.off
-            end, first, n = min(then, (over // 3600 + 1) * 3600 - LY.TAIL), n == 0, n + 1
-            news = [m for m in marks(self.day, over - LY.LATE, end) if m.news]
-            if end - over - sum(m.hold for m in news) < GAP:
-                continue
-            begins = max([over + (LY.JOIN if first else 45), *(m.back(over) for m in news if m.t < over + LY.EARLY)])  # KOTW News, first in the break
-            room = end - begins - 15
-            for least in (0.6, 0.3, 0):  # most of it, or some
-                found = air.pick(FEATURES, self.day, lambda x, a=least * room, b=room: a <= x['secs'] <= b and in_season(self.day, x), fill=True)
-                xs = atoms(*found, self.points) if found else []
-                got = xs and LY.lay(xs, begins, marks(self.day, begins, end), end, loose=True)
-                rows = [(t, t + math.ceil(xs[q - 1]['b'] - xs[i]['a']), xs[i:q]) for i, q, t in got[1]] if got else []
-                breaks = [*zip([over, *(r[1] for r in rows)], [*(r[0] for r in rows), end + LY.JOIN], strict=True)]
-                if rows and all(any(u <= m.t + LY.LATE and m.back(u) <= v for u, v in breaks) for m in news):  # it leaves KOTW News its break
-                    air.aired(found[0], found[1]['p'], self.day)
+            top, first, n = (over // 3600 + 1) * 3600, n == 0, n + 1
+            back = top + (LY.TOP_NEWS if self.day.weekday() < 5 and top // 3600 in WITH_NEWS else LY.TOP)
+            for a, e in ((over, min(then, top - LY.TAIL)), (back, min(then, top + 3600 - LY.TAIL))):
+                rows = self.feature(a, e, 0 if a == back else LY.JOIN if first else 45, air) if e > a else []
+                if rows:
                     self.rows[n - 1:n - 1] = rows
                     break
+
+    def feature(self, over, end, after, air):
+        """The rows of a feature to fill the time from over to end, none sounding for a while after over; none where it's
+        too short for one, or nothing fits."""
+        news = [m for m in marks(self.day, over - LY.LATE, end) if m.news]
+        if end - over - sum(m.hold for m in news) < GAP:
+            return []
+        begins = max([over + after, *(m.back(over) for m in news if m.t < over + LY.EARLY)])  # KOTW News, first in the break
+        rooms = [end - begins - 15, *(m.t - begins - 1 for m in news if m.t > begins + 60)]
+        for room, least in ((r, x) for r in rooms for x in (0.6, 0.3, 0)):  # most of it, or some; or up to the newscast
+            found = air.pick(FEATURES, self.day, lambda x, a=least * room, b=room: a <= x['secs'] <= b and in_season(self.day, x), fill=True)
+            xs = atoms(*found, self.points) if found else []
+            got = xs and LY.lay(xs, begins, marks(self.day, begins, end), end, loose=True)
+            rows = [(t, t + math.ceil(xs[q - 1]['b'] - xs[i]['a']), xs[i:q]) for i, q, t in got[1]] if got else []
+            breaks = [*zip([over, *(r[1] for r in rows)], [*(r[0] for r in rows), end + LY.JOIN], strict=True)]
+            if rows and all(any(u <= m.t + LY.LATE and m.back(u) <= v for u, v in breaks) for m in news):  # it leaves KOTW News its break
+                air.aired(found[0], found[1]['p'], self.day)
+                return rows
+        return []
 
     def put(self, xs, lines):
         """A block's lines, as the layout gives them, onto the day."""
@@ -526,7 +549,9 @@ class Day:
     def music(self, a, e, got):
         """Records: as much of the day's shows as fits, the last left at a song's end, to go on in the day's next block."""
         key = KIN.get(got[-1][0], got[-1][0]) if got else next(reversed(self.left), None)
-        xs = [*self.left.get(key, ()), *(x for k, ep, _ in got for x in atoms(k, ep, self.points))]
+        left = LY.parts(self.left.get(key, ()))
+        left = [x for part in left for u, v in LY.pieces(part, 0, len(part)) if sum(map(LY.secs, part[u:v])) >= LY.BRIEF for x in part[u:v]]
+        xs = [*left, *(x for k, ep, _ in got for x in atoms(k, ep, self.points))]
         best = self.lay(xs, a, e, whole=False, music=True)
         if best:
             self.put(xs, best[1])
@@ -626,9 +651,14 @@ def draft(monday, air, points):
     planned = {}
     for day, (a, e, how), got in plan(monday, air):
         planned.setdefault(day, []).append((a, e, how, got))
+    laid = {day: Day(day, xs, points) for day, xs in planned.items()}
+    for day, xs in planned.items():  # a filler its hour had no room for can go elsewhere
+        played = {id(x['ep']) for _, _, on in laid[day].rows for x in on}
+        for key, ep in ((key, ep) for _, _, _, got in xs for key, ep, filler in got if filler and id(ep) not in played):
+            air.dropped(key, ep['p'])
     titles, days, out = names(air.surveys), [], []
-    for day, xs in planned.items():
-        d = Day(day, xs, points, air)
+    for day, d in laid.items():
+        d.gaps(air)
         mine = d.slots()
         days.append((day, mine, d))
         out += write(mine, day, monday, titles)

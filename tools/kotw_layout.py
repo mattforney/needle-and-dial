@@ -27,6 +27,7 @@ TOP, TOP_NEWS, NEWS = 305, 485, 200  # from the top of the hour to a show's soun
 EARLY, LATE = 120, 170  # how long before a newscast's time its break may start, and after (src/engine's NEWS_LATE, 180)
 SHORT, LONG = 44, 330  # a break worth stopping for, and the longest there should be
 MOST = 6  # breaks between two marks, at most
+BRIEF, AHEAD = 60, 90  # a stretch of a show shorter than this between two breaks is hardly there; nor is what a tape on its own clock has before a newscast
 AIR = 0.5  # what a minute of break costs in an hour of records
 
 
@@ -54,7 +55,7 @@ def stretch_cost(s, music=False):
     """What s seconds of a show without a break cost: too short to settle into, or longer than a station would go."""
     least, most = (300, 1080) if music else (300, 1260)
     if s < least:
-        return 3 + 5 * (1 - s / least)
+        return 3 + 5 * (1 - s / least) + (8 if s < BRIEF else 0)
     if s <= most:
         return 0.0
     return (s - most) / 60 if s <= most + 600 else 10 + (s - most - 600) / 30
@@ -254,8 +255,9 @@ def pieces(atoms, p, r):
 def live(atoms, own, marks, start, end):
     """A tape that gives the time, kept to its own clock: own(atom) is when its first second was on the air there. Each
     stretch between its own breaks starts when it did, or as soon after as KOTW's own news lets it, and the lateness goes
-    in its next breaks. It stops for a mark at the best place near it. The same lines as lay()'s, and the seconds late at
-    its end."""
+    in its next breaks; under a minute sooner, where waiting for it would leave a break too short to be one. It stops for
+    a mark at the best place near it, or waits until after it where that would be almost at once. The same lines as
+    lay()'s, and the seconds late at its end."""
     out, t, n = [], start, 0
     marks = [m for m in marks if m.t + (m.hold if not m.news else 0) > start]
     while n < len(atoms) and t < end:
@@ -267,14 +269,17 @@ def live(atoms, own, marks, start, end):
         while marks and due >= marks[0].t + (0 if marks[0].news else -TAIL):
             k = marks.pop(0)  # the break the tape was in holds it: the news first
             due = max(due, k.back(max(t - JOIN, k.t if k.news else 0)))
+        if out and JOIN < due - t + JOIN < SHORT:
+            due = t
         if due >= end:
             break
         stop = due + sum(map(secs, atoms[n:m + 1]))
         k = marks[0] if marks else None
         limit = min(end, k.t + LATE if k and k.news else k.t - TAIL if k else end)
         if stop <= (min(end, k.t - EARLY) if k and k.news else limit):  # it ends before the next mark
-            out.append((n, m + 1, due))
-            t = math.ceil(stop) + JOIN
+            if stop - due >= BRIEF or limit - stop > AHEAD:  # else a few words between the liner and the news
+                out.append((n, m + 1, due))
+                t = math.ceil(stop) + JOIN
             n = m + 1
             continue
         # the places it may stop near the mark: the best of them, as near it as they come
@@ -287,7 +292,7 @@ def live(atoms, own, marks, start, end):
             c = (atoms[x]['q'] if x < m else 0) + near + (8 if k and k.news and w < k.t - EARLY else 0)
             if best is None or c <= best[0]:
                 best = (c, x, w)
-        if best is None:  # nowhere to stop: the piece is left for after the mark
+        if best is None or best[2] - due < AHEAD:  # nowhere to stop, or no sooner on than off: the piece is left for after the mark
             if not k:
                 break
             t = marks.pop(0).back(due)

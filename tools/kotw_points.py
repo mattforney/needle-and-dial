@@ -80,6 +80,7 @@ PAUSED, FEW, SUNG = 6, 6, 40  # seconds between two sentences that end a run of 
 CLEAR, MOSTLY = 3.7, 2.0  # what a run's words score as talk (spoken()) in a show of records, where a sung verse scores up to 3.6; and in any other
 SPEAKS, OPENS = 3.5, 20  # and the first sentence of someone back after a song, within this many seconds of the run's first: a sung line can come before it
 OTHER, ANOTHER = 75, 110  # how unlike the sound either side is, and its notes, together, where a song gives way to talk; and where one gives way to another with no silence
+FADED, UNDER = 160, 6  # and where one fades into another: that, at the greatest of it, in seconds this many decibels under the minute around them
 GUESTS = {'votts', 'yourtown', 'newsmakers', 'valley'}  # interviews: one with a politician stays out, as tools/kotw_shows.py's OFFICE has it by its title
 NAMED, OFTEN, AWHILE = 90, 5, 300  # an office or an election spoken of in the first so many seconds, as the guest is introduced; or this often in so many
 REJOIN = 45  # seconds from "we'll be right back" to "welcome back" where the break between was cut out of the file
@@ -231,10 +232,12 @@ def edges(x, a, b):
 
 def snapped(x, a, b, reach=2.0):
     """A break set by hand, its edges put at the end of the sentence and the start of the one nearest them: its times were
-    read from a transcript, to a second or so."""
-    say = x.get('say', [])
-    ends = [s[1] for s in say if abs(s[1] - a) <= reach and 'u' not in s[3]] or [s[1] for s in say if abs(s[1] - a) <= reach]
-    starts = [begins(x, k) for k, s in enumerate(say) if abs(s[0] - b) <= reach]
+    read from a transcript, to a second or so. Not a sentence begun only then, or over by then, which is on the other
+    side of it, nor a line of a song, which can end anywhere, unless it's right there."""
+    say, talk = x.get('say', []), spoken(x)
+    near = [s for s, t in zip(say, talk, strict=True) if abs(s[1] - a) <= (reach if t > 0 else 0.5) and s[0] < a - 0.5]
+    ends = [s[1] for s in near if 'u' not in s[3]] or [s[1] for s in near]
+    starts = [begins(x, k) for k, s in enumerate(say) if abs(s[0] - b) <= (reach if talk[k] > 0 else 0.5) and s[1] > b + 0.5]
     return [min(ends, key=lambda t: abs(t - a), default=a) if a > 0 else a, min(starts, key=lambda t: abs(t - b), default=b) if b < x['secs'] else b]
 
 
@@ -298,6 +301,21 @@ def unlike(x, t):
     return max(x['mix'][near], default=0) + max(x['key'][near], default=0)
 
 
+def faded(x):
+    """Where one song gives way to another with no silence between: the second of the greatest change (unlike()), in a few
+    seconds well below how loud the minute around them is, as the first fades or the other begins."""
+    lv, change, out = x.get('lv', []), [a + b for a, b in zip(x.get('mix', []), x.get('key', []), strict=True)], []
+    for t, v in enumerate(change):
+        if v < FADED or v < max(change[max(0, t - 20):t + 21]) or (out and t - out[-1] < 20):
+            continue
+        low = [k <= statistics.median(lv[max(0, t - 60):t + 61]) - UNDER for k in lv[max(0, t - 6):t + 7]]
+        runs = [n for n in range(len(low) - 2) if all(low[n:n + 3])]
+        if runs:
+            near = min(runs, key=lambda n: abs(n + 1 - min(t, 6)))
+            out.append(max(0, t - 6) + min(max(min(t, 6), near), near + 2) + 0.5)
+    return out
+
+
 def places(x, away, records=False):
     """Where a recording may stop outside its cuts: [[seconds, cost], ...], one at most in ten seconds, the cheapest.
     records: it's mostly those."""
@@ -332,6 +350,8 @@ def places(x, away, records=False):
                 found.append(((a + b) / 2, 1.0))
             elif b - a >= 1.5:
                 found.append(((a + b) / 2, 4.0))
+    if records:  # and where one fades into another, or a segue leaves no silence, nobody heard near
+        found += [(t, 2.5) for t in faded(x) if not any(s[0] - 3 < t < s[1] + 2 and v > 0 for s, v in zip(say, score, strict=True))]
     out = []
     for t, c in sorted(found):
         if any(a - 5 < t < b + 5 for a, b in away) or t < 20 or t > x['secs'] - 20:

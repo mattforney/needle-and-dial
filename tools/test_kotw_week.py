@@ -130,11 +130,19 @@ for n in range(25):  # a morning show on its own clock, from 6:15
     marks = sorted([LY.Mark(h * 3600, LY.TOP) for h in (1, 2)] + [LY.Mark(h * 3600 + 2700, LY.NEWS, True) for h in (0, 1, 2)], key=lambda m: m.t)
     lines, _ = LY.live(atoms, lambda x, zero=zero: zero + x['a'], marks, 1500, 10800 - LY.TAIL)
     check(lines, f'morning {n}: nothing laid out')
+    over = None
     for i, q, t in lines:
-        check(t >= zero + atoms[i]['a'] - 1, f'morning {n}: atom {i} at {t}, before its own time {zero + atoms[i]["a"]:.0f}')
-        stop = t + math.ceil(atoms[q - 1]['b'] - atoms[i]['a'])
+        own = zero + atoms[i]['a']
+        check(t >= own - 1 or (t == over + LY.JOIN and own - over < LY.SHORT), f'morning {n}: atom {i} at {t}, before its own time {own:.0f}, {t - (over or 0)} s after the one before')
+        over = t + math.ceil(atoms[q - 1]['b'] - atoms[i]['a'])
         for m in marks:
-            check(m.news or not (t < m.t + m.hold and stop > m.t - 1), f'morning {n}: {t} to {stop} sounds over the hour at {m.t}')
+            check(m.news or not (t < m.t + m.hold and over > m.t - 1), f'morning {n}: {t} to {over} sounds over the hour at {m.t}')
+tape = lambda *ends: [{'x': ('tape', 0), 'a': a, 'b': b, 'q': q, 'hard': q == 0, 'keep': 5} for a, b, q in ends]  # noqa: E731
+brief = tape((0, 40, 0.5), (40, 700, 3), (700, 1400, 3), (1400, 2100, 3), (2100, 3000, 0))
+check(all(q - i > 1 for i, q, _ in LY.lay(brief, LY.TOP, [], 3600 - LY.TAIL)[1] if i == 0), 'an hour with a break 40 seconds into its show')
+morning = tape((0, 1700, 0), (2640, 2680, 3), (2680, 3200, 0), (3480, 3520, 0), (3700, 4000, 0))
+lines, _ = LY.live(morning, lambda x: x['a'], [LY.Mark(2700, LY.NEWS, True)], 0, 3600 - LY.TAIL)
+check(lines == [(0, 1, 0), (1, 3, 2900)], f'a tape on its own clock, on for 40 seconds before the news, and with a scrap left before the hour: {lines}')
 
 # ---- The planner
 day = dt.date(2027, 1, 1)
@@ -170,6 +178,12 @@ for k in range(8):
                 long[key] = round(ep['secs'])
             if key in ('yourtown', 'newsmakers'):
                 check(not office.search(titles.get(first[0], '')), f'{day}: {key} has {titles.get(first[0])}')
+spare = KW.Airing(surveys)  # an episode there turned out to be no room for goes back
+one = spare.pick('pets', dt.date(2026, 12, 21))[1]
+spare.aired('pets', one['p'], dt.date(2026, 12, 21))
+two = spare.pick('pets', dt.date(2026, 12, 21))[1]
+spare.dropped('pets', one['p'])
+check(two is not one and spare.pick('pets', dt.date(2026, 12, 21))[1] is one, 'an episode its hour had no room for stays aired')
 for key, eps in ((k, KS.episodes(k, surveys)) for k in KS.SHOWS):
     for e in eps:
         said = KS.card(key, e['p'][0][1], titles.get(e['p'][0][0], ''))
@@ -228,6 +242,16 @@ songs['how'][0][1] = songs['how'][-1][1] = 45  # sung
 at = KP.points(songs, {})['at']
 cost = lambda t: min((c for u, c in at if abs(u - t) <= 1.5), default=99)  # noqa: E731
 check(cost(199.6) <= 1 and cost(400.3) <= 1 and cost(300.2) >= 8 and cost(66) == cost(266) == 99, f"a record show's places to stop: {at}")
+# By hand, a break's edges go to the sentences they part, not to one that is all on their other side, nor to a sung line near them
+tight = measured([[10.0, 20.0, 30, ''], [20.4, 21.2, 3, ''], [50.0, 51.5, 5, ''], [52.0, 60.0, 25, ''], [100.0, 110.0, 4, ''], [150.0, 160.0, 4, '']], 200)
+tight['how'][4][1] = tight['how'][5][1] = 45  # sung
+near = [KP.snapped(tight, a, b) for a, b in ((20.3, 51.6), (111.4, 148.7), (110.3, 149.8))]
+check(near == [[20.0, 51.5], [111.4, 148.7], [110.0, 149.8]], f'breaks set by hand near short sentences and songs: {near}')
+# A song that fades into the next with no silence: the greatest change, where the level is low; not one as loud as the rest
+level = [-20 if 296 <= t <= 303 else -8 for t in range(601)]
+fades = measured([[10.0, 14.0, 14, '']], 600, 'bps', lv=level, mix=[95 if abs(t - k) < 4 else 5 for t in range(601) for k in (300 if t < 400 else 500,)], key=[90 if t in (300, 500) else 5 for t in range(601)])
+at = KP.points(fades, {})['at']
+check([round(t) for t, _ in at] == [300], f'one song fading into another at 300 s, and a loud change at 500: places to stop at {at}')
 chat = measured([[10.0 * k, 10.0 * k + 9, 20, ''] for k in range(60)], 600, 'gmc')
 costs = [{c for _, c in KP.points(chat, {}, h)['at']} for h in ({}, {'records': True})]
 check(all(costs) and min(costs[1]) > max(costs[0]), f"a talk show's day of records stops in what's said as readily as on any other day: {costs}")
@@ -285,7 +309,7 @@ def whole(monday):
     for day, _, laid_out in days:
         rows = [(0, laid_out.on), *((t, over) for t, over, _ in laid_out.rows), (laid_out.off, 0)]
         for (_, over), (t, _) in zip(rows, rows[1:], strict=False):
-            if t - over > 15 * 60:
+            if t - over > 12 * 60:
                 bad.append(f'{day}: {(t - over) / 60:.0f} minutes without a show from {over // 3600}:{over % 3600 // 60:02d}')
     return bad
 
