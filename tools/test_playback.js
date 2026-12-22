@@ -66,7 +66,7 @@ const code = HTML.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 const OWN = JSON.parse(HTML.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]);
 const FILES = Array.isArray(OWN) ? OWN.filter((s) => s && s.src).map((s) => s.src) : [];
 const snapshotted = Array.isArray(OWN); // pages built before weekly snapshots inline one catalog
-const api = new Function('CAT', code + `\nreturn { STATIONS, parseCatalog, makeScheduler, ia${/function assembleWeek/.test(code) ? ', assembleWeek' : ''}${snapshotted ? ', loadSnapshots, schedulerFor, EPOCH, WEEK, weekOf' : ''}${/function weekStart/.test(code) ? ', weekStart, weekAt' : ''}${/function annPick/.test(code) ? ', annPick, annChime' : ''}${/const annChoose/.test(code) ? ', annChoose' : ''}${/function annSoft/.test(code) ? ', annSoft, softWeek' : ''} };`)(null);
+const api = new Function('CAT', code + `\nreturn { STATIONS, parseCatalog, makeScheduler, ia${/function introTake/.test(code) ? ', introTake' : ''}${/function assembleWeek/.test(code) ? ', assembleWeek' : ''}${snapshotted ? ', loadSnapshots, schedulerFor, EPOCH, WEEK, weekOf' : ''}${/function weekStart/.test(code) ? ', weekStart, weekAt' : ''}${/function annPick/.test(code) ? ', annPick, annChime' : ''}${/const annChoose/.test(code) ? ', annChoose' : ''}${/function annSoft/.test(code) ? ', annSoft, softWeek' : ''} };`)(null);
 // The weeks as the page has them once its files are in: each week's file, its stations' records from their own files
 // (dist/parts/, audit P5), put together as the page puts them (tools/page_weeks.js). The checks schedule from them.
 const INLINE = snapshotted ? require('./page_weeks.js').pageWeeks(htmlPath, api).weeks : OWN;
@@ -1489,6 +1489,37 @@ async function promoGiveWay(browser) {
   }
   return finish(t, name, problems);
 }
+// The break before another town's show plays its introduction (src/engine.js introTake): its town and its year, two
+// recordings joined, the chime after them; not ready in time, the station's sweeper. KOTW, whose own takes may not be
+// approved yet, with Whodunit's sweepers standing in for them.
+async function introPlay(browser) {
+  const sc = { at: end(a.c), first: a.c, lead: 40, len: {} };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [], name = 'introduction: a show from another town, by its town and year; a sweeper when it isn’t ready';
+  const sw = await page.evaluate(() => (window.SKY.ANN.whodunit || {}).sweeper || []);
+  const ann = { sweeper: sw.slice(0, 1), from: [Object.assign({}, sw[1], { id: 'from-wkac', nm: 'wkac' })], aired: [Object.assign({}, sw[2], { id: 'aired-2011', nm: '2011' })] };
+  const seg = { k: 'imaging', d: 30, n: 0, fr: ['wkac', '2011', ''] }, pick = sw.length > 2 && api.introTake(ann, seg);
+  const r = !pick ? { err: 'no introduction from Whodunit’s sweepers' } : await page.evaluate(async ([ann, seg, pick]) => {
+    const K = window.SKY, S = K.STATIONS_ALL.find((s) => s.key === 'kotw');
+    if (!S) return { err: 'KOTW isn’t in the station table' };
+    K.ANN.kotw = ann;
+    const start = () => K.annStart(S, seg, { start: Date.now() / 1000 }, false, 'KOTW imaging at 0 of 30 s');
+    start();
+    const e = K.annPrep(S, pick, seg.d);
+    for (let i = 0; i < 150 && !e.ready && !e.failed; i++) await new Promise((r) => setTimeout(r, 100));
+    if (!e.ready) return { err: 'the introduction was never ready' };
+    start();
+    return { playing: K.A.src === e.url, log: K.log(), sweeper: ann.sweeper[0].id };
+  }, [ann, seg, pick]).catch((e) => ({ err: String(e) }));
+  if (r.err) problems.push(r.err);
+  else {
+    const said = r.log.split('\n').filter((l) => /KOTW imaging/.test(l)), at = (re) => said.findIndex((l) => re.test(l));
+    const late = at(/from-wkac\+aired-2011 wasn't ready, a sweeper instead/), instead = at(new RegExp(`→ KOTW imaging at 0 of 30 s: ${r.sweeper}`)), ready = at(/→ KOTW imaging at 0 of 30 s: from-wkac\+aired-2011 and the chime/);
+    if (late < 0 || instead < late) problems.push('not ready yet, a sweeper should take the break, and the log say so: ' + (said.join(' | ') || 'nothing for KOTW'));
+    if (ready < instead || ready < 0 || !r.playing) problems.push('once ready, the introduction should play, and the log say so: ' + (said.join(' | ') || 'nothing for KOTW'));
+  }
+  return finish(t, name, problems);
+}
 async function gapPlay(browser) {
   const name = 'load gap: start points, late loads, the gap';
   if (!SCH_GAP) return { name, ok: true, problems: [], log: '' };
@@ -2153,7 +2184,8 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push([sc.name + ' · ' + opt.label, () => run(browser, sc, opt)]);
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['the Archive out of reach for a minute: please stand by, again three minutes on', () => standbyPlay(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['a server that ignores ranges: three seeks, then on from where it is', () => seekIgnored(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)], ['news: each newscast between its open and close, WEMP News’ timed for the half hour', () => newsJoin(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['the Archive out of reach for a minute: please stand by, again three minutes on', () => standbyPlay(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['a server that ignores ranges: three seeks, then on from where it is', () => seekIgnored(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)],
+    ['introduction: a show from another town, by its town and year; a sweeper when it isn’t ready', () => introPlay(browser)], ['news: each newscast between its open and close, WEMP News’ timed for the half hour', () => newsJoin(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['soft legal ID read over a concert at the top of the hour', () => softPlay(browser)], ['soft legal ID read over a concert at the top of the hour · iPhone', () => softPlay(browser, IPHONE)],
     ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away', () => softPlay(browser, null, true)], ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away · iPhone', () => softPlay(browser, IPHONE, true)],
