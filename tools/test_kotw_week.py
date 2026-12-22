@@ -201,6 +201,9 @@ class Only:
 
 filled = {k: bool(KW.Day(dt.date(2026, 12, 30), [], {}).feature(33600, 34800, 45, Only(k))) for k in ('pets', 'chamber')}
 check(filled == {'pets': True, 'chamber': False}, f'a gap on 30 December filled from June: {filled}')
+again = KW.Day(dt.date(2026, 12, 30), [], {})
+again.rows = [(33000, 33200, [{'key': 'pets'}])]
+check(not again.feature(33600, 34800, 45, Only('pets')) and again.feature(35100, 35900, 45, Only('pets')), 'pets for adoption twice in half an hour, or not even an hour after')
 for key, eps in ((k, KS.episodes(k, surveys)) for k in KS.SHOWS):
     for e in eps:
         said = KS.card(key, e['p'][0][1], titles.get(e['p'][0][0], ''))
