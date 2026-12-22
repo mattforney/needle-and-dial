@@ -58,11 +58,14 @@ def get(url, ua, tries=4, timeout=90, pause=3, raw=False, text=False, headers=No
         SLEEP(wait)
 
 
-def scrape(q, fields, ua, count=10000, progress=False, **kw):
-    """Every result of a query on the scrape API, page after page by its cursor."""
+def scrape(q, fields, ua, count=10000, progress=False, most=None, **kw):
+    """Every result of a query on the scrape API, page after page by its cursor. With most, a query that more items than
+    that match is refused at its first page: the Archive read it some other way than it was meant."""
     out, cursor = [], None
     while True:
         d = get('https://archive.org/services/search/v1/scrape?' + urllib.parse.urlencode({'q': q, 'fields': fields, 'count': count, **({'cursor': cursor} if cursor else {})}), ua, **kw)
+        if most and (d.get('total') or 0) > most:
+            raise ValueError(f"{d['total']:,} items match, more than {most:,}: {q}")
         out += d.get('items', [])
         cursor = d.get('cursor')
         if progress:

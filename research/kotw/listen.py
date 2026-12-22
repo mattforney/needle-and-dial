@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""What KOTW's candidate shows are: a few minutes of a few recordings of each, written down by a speech recognizer.
+
+Many of the small stations' shows are known only by a host's name or by letters (WJZM's GMC, TWT and CIR), and whether a
+show plays records, runs commercials or says whose town it's in decides if it suits KOTW. Matt can't hear them all (his
+word of 18 Dec 2026), so this reads the last round in research/kotw/listen.json, a list of [what it is, the Archive's
+item] (the rounds before it have been heard), takes the opening and two later stretches of each item's longest MP3, and
+writes down what is said there, with how much of each stretch is speech: a stretch of music mostly isn't.
+
+The words go to the run's log and nowhere else. They are the broadcasters', their callers' and now and then a song's, and
+nothing here needs them once a show is known, so none of them is committed. Telephone numbers are blotted even there: a
+swap shop's callers give their own.
+
+    python3 research/kotw/listen.py 2 6     # the second of six shares of the round (library-survey.yml's listen_ parts)
+
+Runs on GitHub's servers, which can reach the Archive and the recognizer's model. Needs ffmpeg and requirements/listen.txt.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'library'))
+import survey as library  # noqa: E402  (its requests, and its readings of an item)
+
+archive = library.archive
+UA = 'radio-program-survey/1.0'
+# Whisper small.en, distilled (MIT licence), as faster-whisper reads it, at one commit of its repository
+MODEL, REVISION = 'Systran/faster-distil-whisper-small.en', 'ef77d90526ccd62cde3808ee70626a01e5cf83e4'
+SR = 16000
+OPENING, STRETCH, LATER = 150, 75, (0.35, 0.7)  # seconds of the opening, seconds of each later stretch, and how far in those start
+DIGIT = r'(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)'
+PHONE = re.compile(r'(?<!\d)(?:\+?1[-. ,]{1,2})?(?:\(?\d{3}\)?[-. ,]{0,2})?\d{3}[-. ,]{1,2}\d{4}(?!\d)|(?<!\d)\d{7,11}(?!\d)|\b' + DIGIT + r'(?:[-, ]+' + DIGIT + r'){6,}\b', re.I)
+
+
+def blot(text):
+    return PHONE.sub('[number]', text)
+
+
+def stretches(secs):
+    """Where to listen: (start, seconds) of the opening and, in a recording long enough, of the later stretches."""
+    out = [(0, min(OPENING, secs))]
+    return out + [(round(secs * at), STRETCH) for at in LATER if secs * at > OPENING and secs * at + STRETCH < secs]
+
+
+def audio(ident, name, start, secs):
+    """A stretch of a recording as mono samples, asked of the Archive for that stretch alone."""
+    import numpy as np
+    url = name if os.path.isfile(name) else archive.download_url(ident, name)
+    agent = [] if os.path.isfile(name) else ['-user_agent', UA]
+    r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', *agent, '-ss', str(start), '-t', str(secs), '-i', url, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True, timeout=300)
+    return np.frombuffer(r.stdout, np.int16).astype(np.float32) / 32768
+
+
+class Listener:
+    def __init__(self):
+        from faster_whisper import WhisperModel
+        self.model = WhisperModel(MODEL, revision=REVISION, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
+
+    def hear(self, x):
+        """What a stretch says, and the share of it that is speech."""
+        from faster_whisper.vad import get_speech_timestamps
+        speech = sum(s['end'] - s['start'] for s in get_speech_timestamps(x)) / max(1, len(x))
+        said, _ = self.model.transcribe(x, language='en', beam_size=1, condition_on_previous_text=False)
+        return ' '.join(s.text.strip() for s in said), speech
+
+
+def longest(md):
+    """An item's longest recording that anyone may play."""
+    can = [f for f in library.once(library.files(md)) if not f['private']]
+    return max(can, key=lambda f: f['secs']) if can else None
+
+
+def main(k, of):
+    with open(os.path.join(HERE, 'listen.json'), encoding='utf-8') as f:
+        todo = json.load(f)[-1][k - 1::of]
+    listener, t0 = Listener(), time.time()
+    for what, ident in todo:
+        try:
+            md = archive.metadata(ident, UA, post=library.scrub)
+            f = longest(md)
+            if not f:
+                print(f'\n## {what} | {ident} | nothing in it plays', flush=True)
+                continue
+            print(f'\n## {what} | {ident} | {library.item(md)["title"][:90]} | {f["name"][:90]} | {int(f["secs"] // 60)}:{int(f["secs"] % 60):02d}', flush=True)
+            for start, secs in stretches(f['secs']):
+                said, speech = listener.hear(audio(ident, f['name'], start, secs))
+                print(f'[{int(start // 60)}:{int(start % 60):02d}, {speech:.0%} speech] {blot(said)}', flush=True)
+        except Exception as e:  # noqa: BLE001  (an item gone, or a file that won't decode: say so and go on)
+            print(f'[{what}, {ident}, not heard: {type(e).__name__}: {str(e)[:120]}]', flush=True)
+        time.sleep(library.PAUSE)
+    print(f'\n{len(todo)} heard in {time.time() - t0:.0f} s', flush=True)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 3 or not all(a.isdigit() for a in sys.argv[1:]) or not 1 <= int(sys.argv[1]) <= int(sys.argv[2]):
+        sys.exit('which share, and of how many? listen.py 2 6')
+    main(int(sys.argv[1]), int(sys.argv[2]))

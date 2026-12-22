@@ -62,7 +62,8 @@ to `snapshots/archived/nights.json`, so its genre hours and author round play on
 
 Survey data that nothing on `main` reads can go too: its summary stays, and git's history keeps the data. The night
 station's five passes went on 22 Dec 2026 (`research/library/stations-to-come.md`). The daytimer's (`dayprograms`,
-`dayservice`, `dayshows`, `fullservice`, `smalltown` and `features`, 3.6 MB) can follow once KOTW's lineup is built.
+`dayservice`, `dayshows`, `fullservice`, `smalltown` and `features`, 3.6 MB, and KOTW's own, `kotw_*`, 2.3 MB) can follow
+once KOTW's lineup is built.
 
 ## When the weekend's job fails
 
