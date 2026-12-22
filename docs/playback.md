@@ -98,7 +98,8 @@ be off the network. A retry that falls due while it's being said waits until it 
   recording that fits, or one that won't load, plays the chime alone.
 - A promo (`docs/schedule.md`) plays the take for the listener's own clock. One with an opener before it or a name
   after it is two recordings joined into one WAV (`annJoin`), readied ahead like any break; not ready when its break
-  comes, it gives way to the station's sweeper, logged as such.
+  comes, it gives way to the station's sweeper, logged as such. KOTW's introduction before another town's show, its town
+  and its year, is made and gives way the same.
 - A station with jingles (`audio/jingles`: its legal IDs over a public-domain record that comes in under the voice and
   rises for the record's last chord) takes its legal IDs in turn at the top of the hour, each as its jingle, or as the
   voice alone for a line too long for its bed or whose jingle awaits approval. A jingle needs its whole length to fit

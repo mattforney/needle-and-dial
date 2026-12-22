@@ -540,6 +540,16 @@ catalogs hold no weeks yet.
   too long for its hour goes without a stretch between two good places to stop, or without its end; one too short is
   filled out by a feature. A morning show and an all-day tape keep their own clocks, so the time a host gives is right to
   a few minutes; a ball game plays whole, the legal ID alone on the hour, unless the sunset ends it.
+- **Introductions** (Matt's call of 22 Dec 2026). Those shows say their own call letters and run their own towns' local
+  commercials, so the break before each one introduces it, every time: "From WKAC in Athens, Alabama, as it aired in
+  2011." It's two recordings of KOTW's announcer, joined as a promo's parts are (`introTake` in
+  `src/engine/02-breaks.js`): the town's (`from`, from the show's `fr` in the catalog) and the year's (`aired`, from the
+  slot's date), or for a show with no date "by way of the Internet Archive"; and after the swap shop's, a third asking
+  not to call (`after`, the show's `af`), as its callers gave their own phone numbers. `town()` in
+  `tools/kotw_shows.py` says which shows have one: not a network's or a syndicated show, made to be heard anywhere. The
+  lines are in `tools/voices/scripts.txt`, one for every town and year those shows have (`tools/test_kotw_week.py` holds
+  the two together), and `tools/review/build.py intros` makes the page Matt hears them on. Until they're approved, or
+  where one is missing, the break has its sweeper.
 - **Checking it.** `python3 tools/kotw_week.py MONDAY` drafts a week into `catalog/kotw.json` and writes
   `research/kotw/week.md`, for reading. `tools/test_kotw_week.py` holds a year of days to the rules and drafts three
   whole weeks, which `tools/test_kotw_air.js` plays through the engine, every stretch of every show to its second.

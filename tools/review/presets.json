@@ -178,12 +178,13 @@
   "note": "A station's introductions to shows from other towns, joined as the radio joins them (templates/takes-promos.html).",
   "kotw": {
    "title": "KOTW's introductions: takes to approve",
-   "lede": "<p class=\"lede\">Your call of 22 December: KOTW introduces every show from another town by its town and the year it aired. Each introduction is two recordings joined, a town and a year, in the voice you cast for KOTW (<b>af_river</b>), as the radio will play them just before the show. Every town and every year is here at least once, with a show that has both. A show with no date comes <b>by way of the Internet Archive</b>, and the swap shop asks listeners not to call. Each is approved unless you mark it <b>Redo</b>, with a note on what to change: the town, or the year.</p>",
+   "lede": "<p class=\"lede\">Your call of 22 December: KOTW introduces every show from another town by its town and the year it aired. Each of these is two recordings, a town and a year, joined as the radio will play them just before the show, in the voice you cast for KOTW (<b>af_river</b>). Every town and every year is here at least once. A show with no date comes <b>by way of the Internet Archive</b>, and the swap shop asks listeners not to call. Each is approved unless you mark it <b>Redo</b>, with a note on which part to change.</p>",
    "key": "nd-kotw-intros-v1",
    "picks": "KOTW's introductions, recorded 22 Dec",
    "town": "Every town",
    "year": "The other years",
-   "ask": "The swap shop"
+   "ask": "The swap shop",
+   "search": "A listening page for a small-town radio station's introductions to shows from other towns. Each row plays an announcer naming the station, the town and the year, with buttons to approve it or mark it for a redo with a note, and a summary to copy. A review sheet for voice-over takes."
   }
  },
  "sounders": {

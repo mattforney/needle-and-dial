@@ -343,7 +343,7 @@ def intros(a):
                 at = start + c['voice'][1]
         rel = f"{a.preset}/{'-'.join(filter(None, (town, year, after)))}.mp3"
         mixed([(t, src / c['file']) for t, c in parts], out / rel)
-        return {'id': '+'.join(c['id'] for _, c in parts), 'zone': '', 'text': ' '.join(c['text'] for _, c in parts), 'file': rel, 'end': round(at, 2)}
+        return {'id': '+'.join(c['id'] for _, c in parts), 'zone': f"{town.upper()} + {year}", 'text': ' '.join(c['text'] for _, c in parts), 'file': rel, 'end': round(at, 2)}
     order = [c['name'] for c in s['clips'] if c['kind'] == 'from']
     groups = [('town', sorted(towns, key=lambda x: order.index(x[0]))), ('year', years), ('ask', [(*asks[k], k) for k in sorted(asks)])]
     gs = [{'key': k, 'label': w.pop(k), 'note': '', 'takes': [take(*x) for x in xs]} for k, xs in groups]
@@ -369,6 +369,9 @@ PROMOS = {'season': 'The season', 'serials': 'Christmas serials', 'science': 'Ho
           'legal': 'Legal IDs', 'sweeper': 'Sweepers', 'signon': 'Sign-on', 'signoff': 'Sign-off'}
 OPENED = ('shows', 'kinds', 'children', 'scifi', 'ghosts', 'sacred')  # the lines an opener goes before
 JOIN = 0.35  # seconds between two recordings played as one line, as the page joins them
+PROMO_SEARCH = ("A listening page for a radio site's recorded promo announcements, station by station. "
+                "Each line plays in up to four time-zone versions, "
+                "with buttons to approve a take or mark it for a redo with a note, and a summary to copy. A review sheet for voice-over takes.")  # what the page is, for the artifacts' search
 
 
 def promos(a):
@@ -402,7 +405,7 @@ def promos(a):
                 note = f"Before its longest line: up to {ts[0]['end'] + JOIN + max(after):.1f} s" if after else ''
             gs.append({'key': g, 'label': PROMOS.get(g) or NEWS.get(g, g), 'note': note, 'takes': ts})
         st.append({'key': s['key'], 'call': s['call'], 'name': s['name'], 'voice': s['voice'], 'groups': gs})
-    page = fill('takes-promos.html', w)
+    page = fill('takes-promos.html', {'search': PROMO_SEARCH, **w})
     assert page.count('/*TAKES*/null') == 1
     (out / 'index.html').write_text(page.replace('/*TAKES*/null', inline({'stations': st})), encoding='utf-8')
     print(sum(len(t['takes']) for s in st for t in s['groups']), 'takes for', len(st), 'stations in', out)
