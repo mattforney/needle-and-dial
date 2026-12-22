@@ -11,16 +11,15 @@ KOTW is a small-town, full-service daytimer in Ottumwa, Iowa. Its local half has
 | kbndarchive | KBND 1110, Bend, Oregon | 1,599 | 0 | 184 | 52 | 2001–2020 (most 2007) |
 | quicksie983 | Quicksie 98.3, Elizabethtown, Kentucky | 4,466 | 0 | 0 | 37 | 1922–2025 (most 2021) |
 | wjzmarchive | WJZM 1400, Clarksville, Tennessee | 2,167 | 0 | 0 | 520 | 1956–2016 (most 1979) |
-| wjms-radio | WJMS | 2,288 | 0 | 0 | 3,108 | 2019–2026 (most 2023) |
+| wjms-radio | WWOZ, New Orleans (community) | 2,288 | 0 | 0 | 3,108 | 2019–2026 (most 2023) |
 | kskqradio | KSKQ, Ashland, Oregon (community) | 2,386 | 0 | 204 | 239 | 2010–2025 (most 2017) |
 | crapfromthepast | Crap From the Past, KFAI, Minneapolis (community) | 2,035 | 0 | 0 | 1,859 | 1972–2026 (most 2009) |
-| danradiosports | Dan Radio Sports | 4,555 | 0 | 0 | 66 | 2011–2022 (most 2018) |
+| danradiosports | Dan Radio Sports (in French) | 4,555 | 0 | 0 | 66 | 2011–2022 (most 2018) |
 | radiofreecrockett | Radio Free Crockett: Small Town, Big Vibes | 1,622 | 0 | 0 | 1,286 | 1930–2023 (most 2020) |
 | dougthethug | Doug the Thug, Minnesota (community) | 336 | 0 | 4 | 748 | 1948–2016 (most 2013) |
 | wmbcradio | WMBC | 114 | 0 | 0 | 217 |  |
-| wtfrarchive | WTFR | 313 | 0 | 0 | 24 | 2000–2021 (most 2020) |
-| greenlightradio | Green Light Radio, Colorado | 205 | 0 | 16 | 481 | 2008–2020 (most 2016) |
-| ksav-radio | KSAV | 59 | 0 | 0 | 44 | 2006–2016 (most 2013) |
+| greenlightradio | Green Light Radio, Denver (music) | 205 | 0 | 16 | 481 | 2008–2020 (most 2016) |
+| ksav-radio | KSAV (Internet radio: standards and big bands) | 59 | 0 | 0 | 44 | 2006–2016 (most 2013) |
 
 ## KDTH 1370, Dubuque, Iowa (kdthradio)
 
@@ -477,7 +476,7 @@ KOTW is a small-town, full-service daytimer in Ottumwa, Iowa. Its local half has
 | the greatest artists of all time | 2 |  | 4.0 | GAOAT_201610 |
 | wjzm prep | 2 |  | 0.2 | WJZM101415Prep |
 
-## WJMS (wjms-radio)
+## WWOZ, New Orleans (community) (wjms-radio)
 
 | Program | Items | Years | GB | An item |
 |---|---|---|---|---|
@@ -615,7 +614,7 @@ KOTW is a small-town, full-service daytimer in Ottumwa, Iowa. Its local half has
 | crap from the past december the best of the s according to m | 2 | 1999–2001 (most 2001) | 2.2 | cftp-1999-12-20 |
 | crap from the past june prince's birthday | 2 | 1999–2003 (most 2003) | 1.9 | cftp-1999-06-07 |
 
-## Dan Radio Sports (danradiosports)
+## Dan Radio Sports (in French) (danradiosports)
 
 | Program | Items | Years | GB | An item |
 |---|---|---|---|---|
@@ -875,72 +874,7 @@ KOTW is a small-town, full-service daytimer in Ottumwa, Iowa. Its local half has
 | wmbc nonchalant b e l zuu hpn ybkztrec bek | 1 |  | 1.2 | wmbc-nonchalant |
 | wmbc not a phase b e l zuu hpzwd exbhalprzzg | 1 |  | 3.7 | wmbc-not-a-phase |
 
-## WTFR (wtfrarchive)
-
-| Program | Items | Years | GB | An item |
-|---|---|---|---|---|
-| wtfr tcta | 108 | 2017–2020 (most 2019) | 13.6 | wtfr-tcta-2017-06-30 |
-| wtfr white wellness | 17 | 2019–2020 (most 2019) | 1.8 | wtfrwhitewellness20190101 |
-| wtfr shaun tidbit | 14 | 2020–2020 (most 2020) | 0.1 | wtfrshauntidbit20200125 |
-| wtfr nwcu | 11 | 2019–2020 (most 2019) | 1.1 | wtfrnwcu20191108 |
-| wtfr tabis tidbits | 11 | 2019–2020 (most 2019) | 0.5 | wtfrtabistidbits20191128 |
-| wtfr tcta jan | 5 | 2021–2021 (most 2021) | 0.6 | wtfr-tcta-2021-jan-03 |
-| wtfr tcta may | 5 | 2021–2021 (most 2021) | 0.4 | wtfr-tcta-2021-may-02 |
-| wtfr tcta dec | 4 | 2020–2020 (most 2020) | 0.4 | wtfr-tcta-2020-dec-13-17-00-00 |
-| wtfr tcta apr | 4 | 2021–2021 (most 2021) | 0.4 | wtfr-tcta-2021-apr-04 |
-| wtfr tcta aug | 4 | 2021–2021 (most 2021) | 0.3 | wtfr-tcta-2021-aug-08 |
-| wtfr tcta feb | 4 | 2021–2021 (most 2021) | 0.3 | wtfr-tcta-2021-feb-07 |
-| wtfr tcta jul | 4 | 2021–2021 (most 2021) | 0.3 | wtfr-tcta-2021-jul-04 |
-| rbn incendiary radio | 3 | 2019–2019 (most 2019) | 0.2 | RBNIncendiaryRadio20190210 |
-| wtfr tcta mar | 3 | 2021–2021 (most 2021) | 0.3 | wtfr-tcta-2021-mar-07 |
-| wtfr gaming corner | 2 | 2018–2020 (most 2020) | 0.2 | wtfr-gaming-corner-2018-04-19 |
-| wtfr music request | 2 | 2019–2019 (most 2019) | 0.5 | wtfrmusicrequest20190101 |
-| major dick | 2 | 2019–2019 (most 2019) | 0.0 | majordick |
-| wtfr tcta jun | 2 | 2021–2021 (most 2021) | 0.1 | wtfr-tcta-2021-jun-06 |
-| castle of wings | 1 | 2000–2000 (most 2000) | 0.0 | castleofwings |
-| radio x k | 1 | 2010–2010 (most 2010) | 0.0 | radiox.2010071116k |
-| lee rogers alex jones and ben fuchs talk with lee about the | 1 | 2012–2012 (most 2012) | 0.0 | leerogersalexjonesandbenfuchstalkwithleeabouttheinfowarsmoneybomb2012 |
-| renegade tcta | 1 | 2016–2016 (most 2016) | 0.1 | renegade-tcta-2016-02-12 |
-| respect | 1 | 2017–2017 (most 2017) | 0.0 | respect_201911 |
-| the mentally ill | 1 | 2017–2017 (most 2017) | 0.0 | thementallyill |
-| another cronulla | 1 | 2019–2019 (most 2019) | 0.0 | AnotherCronulla |
-| wtfr candour hour | 1 | 2019–2019 (most 2019) | 0.1 | WTFRCandourHour20190228 |
-| mallificus hitchcock | 1 | 2019–2019 (most 2019) | 0.1 | MallificusHitchcock |
-| reverend ted pike | 1 | 2019–2019 (most 2019) | 0.0 | ReverendTedPike |
-| daughter update | 1 | 2019–2019 (most 2019) | 0.0 | daughterupdate |
-| life is crap | 1 | 2019–2019 (most 2019) | 0.0 | lifeiscrap |
-| information corner shaun | 1 | 2019–2019 (most 2019) | 0.1 | informationcornershaun |
-| traffic filter | 1 | 2019–2019 (most 2019) | 0.0 | trafficfilter |
-| fuck micro oft | 1 | 2019–2019 (most 2019) | 0.0 | fuckmicrosoft |
-| ginger nig | 1 | 2019–2019 (most 2019) | 0.0 | gingernig |
-| handpicked | 1 | 2019–2019 (most 2019) | 0.0 | Handpicked |
-| precious | 1 | 2019–2019 (most 2019) | 0.0 | precious_201910 |
-| pussy vince | 1 | 2019–2019 (most 2019) | 0.0 | pussyvince |
-| tab shaun | 1 | 2019–2019 (most 2019) | 0.1 | tabshaun20191012 |
-| record | 1 | 2019–2019 (most 2019) | 0.0 | record20191015013459 |
-| kermit and siniggy | 1 | 2019–2019 (most 2019) | 0.0 | kermitandsiniggy |
-| reaping the whirlwind | 1 | 2019–2019 (most 2019) | 0.0 | reapingthewhirlwind |
-| how it is | 1 | 2019–2019 (most 2019) | 0.0 | howitis_201911 |
-| shauny meth | 1 | 2019–2019 (most 2019) | 0.0 | shaunymeth |
-| dumb shit tinea | 1 | 2019–2019 (most 2019) | 0.0 | dumbshittinea |
-| black southern sambo | 1 | 2019–2019 (most 2019) | 0.0 | blacksouthernsambo |
-| wtfr maidens potatoe pie | 1 | 2019–2019 (most 2019) | 0.0 | wtfrmaidenspotatoepie20191128 |
-| what made who | 1 | 2019–2019 (most 2019) | 0.0 | whatmadewho |
-| cheers jimfire | 1 | 2019–2019 (most 2019) | 0.0 | cheersjimfire |
-| cosmo | 1 | 2019–2019 (most 2019) | 0.0 | cosmo_201912 |
-| plebeian | 1 | 2019–2019 (most 2019) | 0.0 | Plebeian |
-| fight club | 1 | 2019–2019 (most 2019) | 0.0 | fightclub_201912 |
-| vegetarian hitler | 1 | 2019–2019 (most 2019) | 0.0 | vegetarianhitler |
-| coony strikes back | 1 | 2019–2019 (most 2019) | 0.0 | coonystrikesback |
-| nekkid aussie | 1 | 2019–2019 (most 2019) | 0.0 | nekkidaussie |
-| coony hitchhooker | 1 | 2019–2019 (most 2019) | 0.0 | coonyhitchhooker |
-| wtfr tabis tidbits milk | 1 | 2019–2019 (most 2019) | 0.1 | wtfrtabistidbits20191217milk |
-| middle ground | 1 | 2019–2019 (most 2019) | 0.0 | middleground |
-| le roy and gus | 1 | 2019–2019 (most 2019) | 0.0 | leroyandgus |
-| kfc stacker | 1 | 2019–2019 (most 2019) | 0.0 | kfcstacker |
-| wtfr terence mc kenna jews | 1 | 2019–2019 (most 2019) | 0.0 | wtfrterencemckennajews |
-
-## Green Light Radio, Colorado (greenlightradio)
+## Green Light Radio, Denver (music) (greenlightradio)
 
 | Program | Items | Years | GB | An item |
 |---|---|---|---|---|
@@ -1005,7 +939,7 @@ KOTW is a small-town, full-service daytimer in Ottumwa, Iowa. Its local half has
 | mallorys birthday party recording | 1 |  | 5.7 | NowakSocietyJan212017 |
 | mid morning funkra | 1 |  | 0.1 | MidMorningFunkraEpisode1 |
 
-## KSAV (ksav-radio)
+## KSAV (Internet radio: standards and big bands) (ksav-radio)
 
 | Program | Items | Years | GB | An item |
 |---|---|---|---|---|
