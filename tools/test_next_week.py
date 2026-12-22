@@ -11,8 +11,9 @@ the week of 21 Dec six days early, and this, skipping a week with a draft, never
 a first week of something lies within the next five weeks (Christmas and New Year's programs, the first ordinary week
 after them, a station's first week, a setting of src/stations.json's schedule that starts, such as the program blocks),
 every week up to it that has no snapshot yet, since each week's draft picks up from the one before. A week of WEMP's that
-isn't in its catalog yet is drafted first (tools/wemp_week.py), as the Sunday run will have drafted it by then
-(.github/workflows/library-survey.yml). Then it builds
+isn't in its catalog yet is drafted first (tools/wemp_week.py --missing), as the Sunday run will have drafted it by then
+(.github/workflows/library-survey.yml) or, failing that, the weekend job will; a week drafted with a station on the air
+and no lineup for it fails here (audit O15, 21 Dec 2026). Then it builds
 the page with those weeks on it and runs the schedule and page-data checks. Nothing in the repository changes. A draft
 here leaves out only the files catalog/review/held.json holds, not those the Archive check would; that changes a
 draft's details, not its faults. Drafting ahead found, on 8 Dec, faults that would have turned the drafts of 21 and
@@ -36,7 +37,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from ndlib import _SCHEDULE, ROOT, STARTS, date_week, load_snapshots, week_date, week_index, week_start  # noqa: E402
+from ndlib import _SCHEDULE, ROOT, STARTS, date_week, load_snapshots, no_lineup, week_date, week_index, week_start  # noqa: E402
 
 AHEAD = 5  # weeks: how far ahead a first week makes the weeks up to it drafted too
 CHECKS = [['python3', 'tools/build.py', '--preview'], ['node', 'tools/test_engine.js'], ['python3', 'tools/test_page_data.py']]
@@ -94,12 +95,15 @@ def run(cmd, cwd, clock=None):
 
 
 def draft(k, root):
-    """Week k's snapshot in root, WEMP's own week first where its catalog hasn't it."""
-    day, start = week_date(k), STARTS.get('wemp')
-    if start and day >= start and day not in json.loads((root / 'catalog' / 'wemp.json').read_text(encoding='utf-8'))['weeks']:
-        if not run(['python3', 'tools/wemp_week.py', day], root):
-            return False
-    return run(['python3', 'tools/snapshot.py', '--week', day], root)
+    """Week k's snapshot in root, WEMP's own week first where its catalog hasn't it, as the Saturday chain's backstop does
+    (.github/workflows/archive-check.yml)."""
+    return run(['python3', 'tools/wemp_week.py', week_date(k), '--missing'], root) and run(['python3', 'tools/snapshot.py', '--week', week_date(k)], root)
+
+
+def silent(k, root):
+    """The stations a drafted week has on the air with no lineup (ndlib.no_lineup)."""
+    p = root / 'snapshots' / f'{week_date(k)}.json'
+    return [st['call'] for st in no_lineup(json.loads(p.read_text(encoding='utf-8'))['catalog'], k)] if p.exists() else []
 
 
 def main(argv):
@@ -118,6 +122,9 @@ def main(argv):
             for w in weeks:
                 if not draft(w, root):
                     print(f'FAIL the week of {week_date(w)} would not draft')
+                    return 1
+                if silent(w, root):
+                    print(f'FAIL the week of {week_date(w)} drafts with no lineup for {", ".join(silent(w, root))}: off the air all week (docs/runbook.md)')
                     return 1
         failed = [' '.join(c) + (f', with the clock at {clock}' if clock else '') for clock in at for c in CHECKS if not run(c, root, clock)]
     for c in failed:
