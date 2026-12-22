@@ -147,6 +147,13 @@ def talk_week(lib, k):
     return out
 
 
+def no_lineup(cat, k):
+    """The talk stations on the air by schedule week k (src/stations.json, start) whose catalog for it has no slot
+    (talk_week): each would be off the air all week. WEMP's weeks are drafted one at a time (tools/wemp_week.py), and
+    a week without its draft went by unsaid (audit O15, 21 Dec 2026)."""
+    return [st for st in TABLE['stations'] if st['type'] == 'talk' and st.get('start') and date_week(st['start']) <= k and not (cat.get(st['key']) or {}).get('sl')]
+
+
 def news_week(lib, k):
     """The news for schedule week k (catalog/news.json, src/engine/06-talk.js newsBlock): the days of the week, by the
     Eastern date they air on (d: 'YYYY-MM-DD' to the date the news is as of, src, and its pieces, p: 'file|seconds|length'

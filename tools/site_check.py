@@ -11,6 +11,8 @@ missing:
                week's draft by its snapshot file's hash, so a week drafted a second time isn't taken for published
                while the page still has the draft before: audit O11, 14 Dec 2026)
   unreadable   the live page couldn't be loaded or read
+  silent       next week is drafted and on the site, but a station on the air by then has no lineup in it: WEMP, whose
+               weeks are drafted one at a time (tools/wemp_week.py; audit O15, 21 Dec 2026)
   ok           next week is drafted and on the site
 
 It runs on Saturday evening, Central (.github/workflows/site-check.yml), and after the Archive check republishes, and
@@ -33,7 +35,7 @@ import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ndlib import SITE, SNAPSHOTS, snapshot_hash, week_date, week_index, week_start  # noqa: E402
+from ndlib import SITE, SNAPSHOTS, date_week, no_lineup, snapshot_hash, week_date, week_index, week_start  # noqa: E402
 
 URL = os.environ.get('SITE_URL', SITE['url'])  # src/site.json
 OPEN = '<script id="catalog" type="application/json">'
@@ -64,9 +66,10 @@ def fetch(url):
         return r.read().decode('utf-8')
 
 
-def check(now, snaps, html, drafts=None):
+def check(now, snaps, html, drafts=None, silent=()):
     """(status, problems) for the page's HTML (None: it couldn't be loaded) against the snapshots on main, given by
-    their Mondays (snaps) and their drafts' hashes ({Monday: hash}, drafts)."""
+    their Mondays (snaps) and their drafts' hashes ({Monday: hash}, drafts); silent: the stations on the air next week
+    that its snapshot gives no lineup."""
     drafts = drafts or {}
     k = week_index(now)
     this, nxt = week_date(k), week_date(k + 1)
@@ -95,7 +98,9 @@ def check(now, snaps, html, drafts=None):
     if unnamed:
         problems.append('The live page doesn\'t name its draft of ' + ', '.join(f'the week from {s}' for s in unnamed) +
                         ' (it was built before pages named their drafts), so it can\'t be told from main\'s.')
-    status = 'undrafted' if nxt not in snaps else 'unpublished' if missing or older or unnamed else 'ok'
+    if silent:
+        problems.append(f'Next week, from {nxt}, has no lineup for {" or ".join(silent)}: off the air all week.')
+    status = 'undrafted' if nxt not in snaps else 'unpublished' if missing or older or unnamed else 'silent' if silent else 'ok'
     return status, problems
 
 
@@ -107,10 +112,10 @@ def backstop(now, status):
     all (the check and a draft), publish (republish main) or none. Only within BACKSTOP_HOURS of next week's start: a
     run GitHub starts after the week has turned counts "next week" from then and found the week after undrafted, so on
     Monday 14 Dec 2026 at 05:07 UTC, seven minutes into the week, one ran the whole check and drafted 21 Dec's six days
-    early (audit O10)."""
+    early (audit O10). A week with a silent station needs someone to see why (docs/runbook.md), not another run."""
     if week_start(week_index(now) + 1) - now > datetime.timedelta(hours=BACKSTOP_HOURS):
         return 'none'
-    return {'ok': 'none', 'undrafted': 'all'}.get(status, 'publish')
+    return {'ok': 'none', 'silent': 'none', 'undrafted': 'all'}.get(status, 'publish')
 
 
 def main(argv):
@@ -128,26 +133,30 @@ def main(argv):
     files = sorted(pathlib.Path(a.snapshots).glob('*.json'))
     snaps = [p.stem for p in files]
     drafts = {p.stem: snapshot_hash(p.read_bytes()) for p in files}
+    nxt = week_date(week_index(now) + 1)
+    silent = [st['call'] for p in files if p.stem == nxt for st in no_lineup(json.loads(p.read_text(encoding='utf-8')).get('catalog', {}), date_week(nxt))]
     for t in range(max(1, a.tries)):
         try:
             html = pathlib.Path(a.page).read_text(encoding='utf-8') if a.page else fetch(a.url)
         except OSError as e:
             print(f'could not load {a.url}: {e}', file=sys.stderr)
             html = None
-        status, problems = check(now, snaps, html, drafts)
+        status, problems = check(now, snaps, html, drafts, silent)
         # Only what republishing can fix is worth waiting for: the page catching up with main.
-        if status in ('ok', 'undrafted') or t == a.tries - 1:
+        if status in ('ok', 'undrafted', 'silent') or t == a.tries - 1:
             break
         print(f'{status}; trying again in {a.wait:.0f} s', file=sys.stderr)
         time.sleep(a.wait)
-    nxt = week_date(week_index(now) + 1)
     title = (f'Next week ({nxt}) is drafted and on the site' if status == 'ok' else
+             f'Next week ({nxt}) is on the site with no lineup for {" or ".join(silent)}' if status == 'silent' else
              f'Next week ({nxt}) isn\'t on the site: ' + {'undrafted': 'not drafted', 'unpublished': 'not published',
                                                           'unreadable': 'the page couldn\'t be read'}[status])
     body = [f'# {title}', '', f'Checked {now.astimezone(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC") if now.tzinfo else now.isoformat()} against {a.url}.', '']
     body += [f'- {p}' for p in problems] or ['Every snapshot on main from this week on is on the live page.']
     if status == 'undrafted':
         body += ['', 'Run the Weekly Archive check by hand (Actions, Weekly Archive check, Run workflow): it drafts the week, commits it and republishes.']
+    elif status == 'silent':
+        body += ['', 'docs/runbook.md, "When WEMP has no lineup", says what to do before the week starts.']
     elif status != 'ok':
         body += ['', 'Run CI on main by hand (Actions, CI, Run workflow): it republishes the site from main.']
     body += ['', f'<!-- site-check:{status} -->']

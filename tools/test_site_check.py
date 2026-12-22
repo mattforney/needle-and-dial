@@ -8,7 +8,7 @@ import datetime, json, os, pathlib, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from ndlib import snapshot_hash  # noqa: E402
+from ndlib import STARTS, date_week, snapshot_hash, week_date  # noqa: E402
 from site_check import backstop  # noqa: E402
 
 BODY = '{}'  # each test snapshot's file, unless a test gives another
@@ -89,6 +89,29 @@ expect('a page that doesn\'t name its drafts', run(ALL, page(['2026-11-30', '202
        1, 'unpublished', 'doesn\'t name its draft of the week from 2026-11-30, the week from 2026-12-07')
 
 
+# A station on the air with no lineup next week (audit O15, 21 Dec 2026): WEMP, from its first week (src/stations.json),
+# when no run drafted its week. Everything else is on the site, so only this says it.
+WEMP = STARTS['wemp']
+BEFORE, AFTER = (week_date(date_week(WEMP) + n) for n in (-1, 1))
+QUIET, TALKS = '{"catalog":{"wemp":{"k":"wemp","sl":[]}}}', '{"catalog":{"wemp":{"k":"wemp","sl":[{"a":0}]}}}'
+
+
+def night(monday):
+    # late on the Sunday before a Monday, Eastern
+    return f'{datetime.date.fromisoformat(monday) - datetime.timedelta(days=1)}T21:37:00-05:00'
+
+
+def wemp_page(monday, body):
+    before = week_date(date_week(monday) - 1)
+    return run([before, monday], page([before, monday], files=True, drafts={monday: snapshot_hash(body.encode())}), night(monday), bodies={monday: body})
+
+
+expect("WEMP's first week with no lineup", wemp_page(WEMP, QUIET), 1, 'silent', f'Next week ({WEMP}) is on the site with no lineup for WEMP', 'off the air all week', 'docs/runbook.md')
+expect("WEMP's second week with no catalog of its own", wemp_page(AFTER, '{"catalog":{}}'), 1, 'silent', 'no lineup for WEMP')
+expect("WEMP's first week with its lineup", wemp_page(WEMP, TALKS), 0, 'ok')
+expect("the week before WEMP's first", wemp_page(BEFORE, QUIET), 0, 'ok')
+
+
 # A timed run acts only within 48 hours of next week (audit O10, 14 Dec 2026): one GitHub started at 05:07 UTC on
 # Monday 14 Dec, seven minutes into the week, took 21 Dec's for next week and drafted it six days early.
 def utc(text):
@@ -105,7 +128,8 @@ for when, status, want in [('2026-12-14T05:07', 'undrafted', 'none'),      # the
                            ('2026-12-14T04:59', 'undrafted', 'all'),       # a minute before the week turns
                            ('2026-12-12T05:00', 'undrafted', 'all'),       # 48 hours before it, to the minute
                            ('2026-12-12T04:59', 'undrafted', 'none'),      # a minute more
-                           ('2026-12-10T12:00', 'undrafted', 'none')]:    # a Thursday
+                           ('2026-12-10T12:00', 'undrafted', 'none'),     # a Thursday
+                           ('2026-12-12T14:17', 'silent', 'none')]:       # for someone to look at: another run would draft the same
     if backstop(utc(when), status) != want:
         fails.append(f'backstop at {when} UTC, {status}: {backstop(utc(when), status)}, not {want}')
 for name, got, want in [('--plan, Monday 05:07 UTC, next week undrafted', run(ALL + ['2026-12-14'], page(['2026-12-14']), '2026-12-14T05:07:00+00:00', plan=True), (0, 'none')),

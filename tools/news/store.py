@@ -2,19 +2,23 @@
 """Where the news's recordings are kept: the news-audio branch, not main. A day's news is some 3 MB, every day of the
 year, which main's 200 MB (tools/test_repo.py) couldn't hold for long, nor its history (audit P2: clips go to a branch
 that holds only what it needs, replaced each time). So the branch holds the recordings of the days still to air and
-the last KEEP_DAYS days, and their manifest (tools/news/record.py's, a day at a time); catalog/news.json on main names
-the files a day airs (tools/news/approve.py), and the build fetches those from the branch (tools/build.py news_audio).
+the last KEEP_DAYS days, those a week drafted and not yet over names, and their manifest (tools/news/record.py's, a day
+at a time); catalog/news.json on main names the files a day airs (tools/news/approve.py), and the build fetches those
+from the branch (tools/build.py news_audio). The branch keeps no history and nothing protects its content, so each file
+is checked against the hash in its name as it's fetched, and one the branch has lost, or has with other content, comes
+from the copy the site serves (gh-pages; audits S10 and A15, 21 Dec 2026).
 
   python3 tools/news/store.py get STORE_DIR              # the branch as it is, into a directory (approve.py's)
   python3 tools/news/store.py todo STORE_DIR [DAY ...]   # "days=" the days whose copy the store hasn't recorded as it stands
                                                          # (every day with copy from KEEP_DAYS back, without DAYs)
   python3 tools/news/store.py add RUN_DIR STORE_DIR      # a recording into the store (.github/workflows/news.yml)
 """
-import datetime, json, os, re, shutil, subprocess, sys, tempfile
+import datetime, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REPO = os.environ.get('ND_REPO') or ROOT  # the clone to ask git in: a scratch copy of the tree (tools/test_next_week.py) has none of its own
 BRANCH = 'news-audio'
+SITE = 'gh-pages'  # the site as it is on the air, its newscasts in audio/news/
 REF = 'refs/remotes/origin/' + BRANCH
 KEEP_DAYS = 21  # days back a recording stays: a week whose snapshot is late still finds its news (tools/build.py in_effect)
 NOTE = ('The news\'s recordings (tools/news/store.py): each day\'s pieces as tools/news/record.py made them, for the days '
@@ -34,9 +38,25 @@ def aired(catalog=None):
     return {dy: {e.split('|')[0] for e in x.get('p', {}).values()} for dy, x in json.load(open(p, encoding='utf-8')).get('d', {}).items()}
 
 
-def add(run, store, today=None, catalog=None):
+def drafted(today, snapshots=None):
+    """The files named by the weeks drafted (snapshots/) and not yet over. A piece recorded and approved again after its
+    week was drafted leaves the draft naming the recording before, which the store dropped (audit A15)."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    from ndlib import news_files
+    out = set()
+    for p in sorted(glob.glob(os.path.join(snapshots or os.path.join(ROOT, 'snapshots'), '????-??-??.json'))):
+        if datetime.date.fromisoformat(os.path.basename(p)[:10]) + datetime.timedelta(days=7) > today:
+            with open(p, encoding='utf-8') as f:
+                out |= news_files(json.load(f)['catalog'])
+    return out
+
+
+def add(run, store, today=None, catalog=None, snapshots=None):
     """A recording's days into the store: each day recorded replaces the day's entry, and the files of days before the
-    last KEEP_DAYS go, as does a replaced recording that catalog/news.json doesn't name."""
+    last KEEP_DAYS go, as does a replaced recording that neither catalog/news.json nor a week drafted and not yet over
+    names. One the store should keep and hasn't comes from the site's copy. Where the site hasn't it either, the run stops;
+    but a recording just replaced, or one that only a drafted week names, is said to be gone, so a day lost can be
+    recorded again (docs/runbook.md)."""
     today = today or eastern_today()
     first = (today - datetime.timedelta(days=KEEP_DAYS)).isoformat()
     sm = os.path.join(store, 'manifest.json')
@@ -48,44 +68,64 @@ def add(run, store, today=None, catalog=None):
         for p in x['pieces'].values():
             shutil.copyfile(os.path.join(run, p['file']), os.path.join(store, p['file']))
     named = aired(catalog)
-    keep = {p['file'] for x in days.values() for p in x['pieces'].values()} | {f for dy, fs in named.items() if dy >= first for f in fs}
+    must = {p['file'] for x in days.values() for p in x['pieces'].values()} | {f for dy, fs in named.items() if dy >= first and dy not in new['days'] for f in fs}
+    keep = must | {f for dy, fs in named.items() if dy >= first for f in fs} | drafted(today, snapshots)
     gone = 0
     for f in os.listdir(store):
         if f.endswith('.mp3') and f not in keep:
             os.remove(os.path.join(store, f))
             gone += 1
-    missing = sorted(f for f in keep if not os.path.exists(os.path.join(store, f)))
+    missing, _ = get([f for f in keep if not os.path.exists(os.path.join(store, f))], store, (SITE,))
+    if must & set(missing):
+        sys.exit(f"the store hasn't {', '.join(sorted(must & set(missing))[:5])}, which it should keep")
     if missing:
-        sys.exit(f"the store hasn't {', '.join(missing[:5])}, which it should keep")
+        print(f"store: named by a drafted week, or replaced, and nowhere to be found: {', '.join(missing)}")
     with open(sm, 'w', encoding='utf-8') as fh:
         json.dump({'note': NOTE, 'days': dict(sorted(days.items()))}, fh, ensure_ascii=False, indent=1)
-    print(f"store: {len(new['days'])} days recorded, {len(days)} kept, {len(keep)} files, {gone} gone")
+    print(f"store: {len(new['days'])} days recorded, {len(days)} kept, {len(keep) - len(missing)} files, {gone} gone")
 
 
-def fetch_branch():
-    """The branch from GitHub, as REF in this clone (a shallow fetch: one commit, the branch holds no history)."""
-    r = subprocess.run(['git', '-C', REPO, 'fetch', '-q', '--depth=1', 'origin', f'+refs/heads/{BRANCH}:{REF}'], capture_output=True, text=True)
+def fetch_branch(branch=BRANCH):
+    """A branch from GitHub, as refs/remotes/origin/<branch> in this clone (a shallow fetch: one commit; the news-audio
+    branch holds no history)."""
+    r = subprocess.run(['git', '-C', REPO, 'fetch', '-q', '--depth=1', 'origin', f'+refs/heads/{branch}:refs/remotes/origin/{branch}'], capture_output=True, text=True)
     return r.returncode == 0, r.stderr.strip()
 
 
-def get(names, dest):
-    """Files from the branch into dest; the names it hasn't."""
-    ok, err = fetch_branch()
-    if not ok:
-        return sorted(names), err
+def as_named(name, body):
+    """Whether a file is the recording its name was given for: record.py ends each name with the first ten digits of its
+    content's SHA-256. What Matt approved is a name, in catalog/news.json."""
+    m = re.fullmatch(r'[\w.-]+-([0-9a-f]{10})\.mp3', name)
+    return bool(m) and hashlib.sha256(body).hexdigest().startswith(m.group(1))
+
+
+def get(names, dest, branches=(BRANCH, SITE)):
+    """Recordings into dest by their names, each as its name says (as_named), from the news-audio branch or, failing
+    that, from the copy the site serves: the names neither has, and what git said."""
     os.makedirs(dest, exist_ok=True)
-    missing = []
-    for n in sorted(names):
-        if not re.fullmatch(r'[\w.-]+\.(mp3|json)', n):
-            missing.append(n)
+    missing, said = sorted(names), []
+    for branch in branches:
+        if not missing:
+            break
+        ok, err = fetch_branch(branch)
+        if not ok:
+            said.append(err)
             continue
-        r = subprocess.run(['git', '-C', REPO, 'show', f'{REF}:{n}'], capture_output=True)
-        if r.returncode:
-            missing.append(n)
-            continue
-        with open(os.path.join(dest, n), 'wb') as f:
-            f.write(r.stdout)
-    return missing, ''
+        got = []
+        for n in missing:
+            r = subprocess.run(['git', '-C', REPO, 'show', f"refs/remotes/origin/{branch}:{'audio/news/' if branch == SITE else ''}{n}"], capture_output=True)
+            if r.returncode:
+                continue
+            if not as_named(n, r.stdout):
+                print(f"{'::warning::' if os.environ.get('GITHUB_ACTIONS') else ''}news: {n} on the {branch} branch isn't the recording its name was given for")
+                continue
+            with open(os.path.join(dest, n), 'wb') as f:
+                f.write(r.stdout)
+            got.append(n)
+        if got and branch == SITE:
+            print(f"{'::warning::' if os.environ.get('GITHUB_ACTIONS') else ''}news: {len(got)} from the site's own copy, which the {BRANCH} branch hasn't: {', '.join(got[:5])}{' …' if len(got) > 5 else ''}")
+        missing = [n for n in missing if n not in got]
+    return missing, '; '.join(said)
 
 
 def get_all(dest):

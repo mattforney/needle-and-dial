@@ -141,25 +141,19 @@ def checks(data):
 PAGE = '''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where WEMP's shows break</title>
+<meta name="robots" content="noindex">
 <meta name="claude:search" content="A listening page for checking where measurements found breaks in WEMP's talk-show recordings. Each recording is a timeline with the stretches heard again on other days marked; buttons play the moments around each stretch's start or end from the Internet Archive. Like a radio editor's cue sheet.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f2,#2a201b);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5e5450,#b8aaa3);--teal:light-dark(#0d7680,#4fb3bc);--claret:light-dark(#990f3d,#e0638f);--line:light-dark(#e8c6bc,#4a3a33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 main{max-width:1240px;margin:0 auto;padding:0 16px}
 h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:28px 0 10px}
 h2{font-weight:800;font-size:22px;line-height:1.2;margin:0 0 4px}
 p{max-width:70ch}.mute{color:var(--mute)}
-button{font:600 15px "Libre Franklin",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+button{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
 button:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><main>
-<h1>Where WEMP's shows break, by ear</h1>
-<p>First, clips to mark: the breaks the finders place, and the spots they can’t decide. Then, as before, whole recordings: each bar is one recording. The marks on it are stretches heard again on other days (a spot, a jingle, an ID, a bumper), which is what the measurements take for the show's breaks. <b>In</b> plays from four seconds before a stretch begins, <b>out</b> from eight before it ends. Fourteen seconds each.</p>
-<p class="mute">The recordings play from the Internet Archive. A stretch's "days" is how many of the beta's days of the show have it. A claret mark is a stretch named in its row, of a kind heard at a break before, or music heard on that day alone, where a break that nothing else marks may be.</p>
-<style>
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
 .bar{position:relative;height:44px;margin:12px 0 6px;border-radius:6px;background:light-dark(#f3d3c9,#3a2d27);overflow:hidden}
 .bar i{position:absolute;top:0;bottom:0;background:var(--teal);opacity:.85}
@@ -174,7 +168,11 @@ details summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:44px
 button[aria-pressed=true]{background:var(--teal);color:var(--card)}button.no[aria-pressed=true]{background:var(--claret);border-color:var(--claret)}
 .tally{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}#out[hidden]{display:none}#out{display:block;width:100%;min-height:7em;font:14px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
-</style>
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Where WEMP's shows break, by ear</h1>
+<p>First, clips to mark: the breaks the finders place, and the spots they can’t decide. Then, as before, whole recordings: each bar is one recording. The marks on it are stretches heard again on other days (a spot, a jingle, an ID, a bumper), which is what the measurements take for the show's breaks. <b>In</b> plays from four seconds before a stretch begins, <b>out</b> from eight before it ends. Fourteen seconds each.</p>
+<p class="mute">The recordings play from the Internet Archive. A stretch's "days" is how many of the beta's days of the show have it. A claret mark is a stretch named in its row, of a kind heard at a break before, or music heard on that day alone, where a break that nothing else marks may be.</p>
 <div id="checks"></div>
 <h2 style="margin-top:28px">Whole recordings</h2>
 <div id="list"></div>

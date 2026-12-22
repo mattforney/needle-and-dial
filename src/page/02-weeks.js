@@ -218,7 +218,8 @@ async function addWeek(w) {
 }
 // A station's records in after the radio started (fetchPart), or a later week's (addWeek): every week put together
 // again from its file and the parts in (assembleWeek), the Jukebox's records kept, every station's schedules built
-// again, and a station whose records came in on the dial.
+// again, and a station whose records came in on the dial. A station set aside (OFF) that a later week brings waits for
+// it from here on (audit A17, 21 Dec 2026): a page opened before that week was loaded never put it on the dial.
 function partsIn() {
   const fresh = loadSnapshots(WEEKS.map((w) => assembleWeek(w, PARTS)));
   for (const s of fresh) {
@@ -227,7 +228,7 @@ function partsIn() {
     if (c) { s.P.juke = c; s.juke.done = true; } else if (old && old.juke) s.juke = old.juke; // a crate still coming: loadCrate finds the week as it is then
   }
   SNAPS.splice(0, SNAPS.length, ...fresh);
-  for (const S of STATIONS_ALL) SCH.forget(S);
+  for (const S of STATIONS_ALL) { SCH.forget(S); if (OFF.has(S.key) && brought(S, weekAt(nowS()))) { OFF.delete(S.key); LATE.set(S.key, S); } }
   stationsBack(); renderLog(); renderRadioLog(); render();
 }
 // A station waiting (LATE) comes on the dial, in its place, once this week has it: its records in (the Jukebox's),
@@ -243,15 +244,20 @@ function stationsBack() {
   drawDial(); renderPresets(); renderLog(); renderRadioLog(); renderRights(); render();
   if (had) { const el = box.querySelector(`.row[data-key="${had}"]`); if (el) el.focus(); }
 }
+// Whether week w0 or a later one on the page brings a station: its records are in, or in a file still to come.
+function brought(S, w0) {
+  const s0 = snapFor(w0);
+  const waiting = (s) => { const w = WEEKS.find((x) => x.from === s.from), ref = w && w.catalog && w.catalog[S.key]; return !!(ref && typeof ref.src === 'string' && !PARTS[ref.src]); };
+  return SNAPS.some((s) => (s === s0 || s.week > w0) && (onAir(S, s.P) || (S.songs === 'juke' && !!s.juke) || waiting(s)));
+}
 // A station a later week on the page brings (a page left open into Monday) waits off the dial too, and comes on
-// with that week (stationsBack, every 15 s).
-{ const w0 = weekAt(Date.now() / 1000), s0 = snapFor(w0);
-  const waiting = (S, s) => { const w = WEEKS.find((x) => x.from === s.from), ref = w && w.catalog && w.catalog[S.key]; return !!(ref && typeof ref.src === 'string' && !PARTS[ref.src]); }; // its part still coming
-  const coming = (S, s) => onAir(S, s.P) || (S.songs === 'juke' && !!s.juke) || waiting(S, s); // its records on the page, or in a file to fetch
+// with that week (stationsBack, every 15 s). The week is the page's own, a test's shift with it (TEST_SHIFT; nowS isn't
+// set yet), or a rehearsal of a week to come sorted the stations by the real one.
+{ const w0 = weekAt((Date.now() + TEST_SHIFT) / 1000), P0 = snapFor(w0).P;
   for (let i = STATIONS.length - 1; i >= 0; i--) {
     const S = STATIONS[i];
-    if (onAir(S, s0.P)) continue;
-    if (SNAPS.some((s) => (s === s0 || s.week > w0) && coming(S, s))) LATE.set(S.key, S); else OFF.add(S.key);
+    if (onAir(S, P0)) continue;
+    if (brought(S, w0)) LATE.set(S.key, S); else OFF.add(S.key);
     STATIONS.splice(i, 1);
   } }
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

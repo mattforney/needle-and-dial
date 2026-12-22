@@ -7,8 +7,9 @@
    approved takes and the engine's numbers, and a piece read to that takes its slot and no more.
 3. The store (the news-audio branch): a recording replaces its days, old days go, and a file catalog/news.json names
    stays while its day might air; a pull request's run records only the days whose copy the store hasn't as it stands,
-   and in them only the pieces that changed, keeping the rest as they are (record.py --keep). A copy of the tree with
-   no .git of its own fetches a newscast through the clone ND_REPO names.
+   and in them only the pieces that changed, keeping the rest as they are (record.py --keep). A newscast is fetched as
+   its name says, from the branch or else the site's copy, through the clone ND_REPO names where the tree has no .git; a
+   replaced recording stays while a drafted week names it.
 5. How names are said: news/pron.txt for every day, a day's own winning, and the scripts'; a piece is recorded again when
    how a name in it is said changes, and only then.
 4. Approval: a day goes on the air whole and as its copy stands, as 'file|seconds|length', the engine's format.
@@ -88,38 +89,89 @@ with tempfile.TemporaryDirectory() as t:
                                                            '2027-01-11': {'src': '1999-01-11', 'pieces': {'nnd-top': piece('aired.mp3'), 'nnd-bottom': piece('replaced.mp3')}},
                                                            '2027-01-12': {'src': '1999-01-12', 'pieces': {'nnd-top': piece('later.mp3')}}}}))
     cat.write_text(json.dumps({'d': {'2027-01-11': {'src': '1999-01-11', 'p': {'nnd-top': 'aired.mp3|50|60'}}}}))
-    store.add(str(run), str(st), today=datetime.date(2027, 1, 5), catalog=str(cat))
+    store.add(str(run), str(st), today=datetime.date(2027, 1, 5), catalog=str(cat), snapshots=str(t / 'none'))
     m = json.loads((st / 'manifest.json').read_text())
     files = sorted(p.name for p in st.glob('*.mp3'))
     check(sorted(m['days']) == ['2027-01-11', '2027-01-12'] and m['days']['2027-01-11']['pieces']['nnd-top']['file'] == 'new.mp3' and m['days']['2027-01-11']['made'] == {'model': 'k'},
           f"the store: the day recorded replaces its entry, the old day goes: {m['days'].keys()}")
     check(files == ['aired.mp3', 'later.mp3', 'new.mp3'], f'the store keeps the new recording, the one on the air and the later day: {files}')
 
-# The build in a scratch copy of the tree, which has no .git (tools/test_next_week.py): the week's newscasts come through
-# the clone ND_REPO names, and without one the build can't find them (audit O17, 21 Dec 2026)
+# Where the build finds a newscast: on the news-audio branch, as its name says (its content's hash: audit S10, 21 Dec 2026),
+# or else in the copy the site serves (gh-pages; audit A15). And in a scratch copy of the tree, which has no .git
+# (tools/test_next_week.py), through the clone ND_REPO names (audit O17).
 with tempfile.TemporaryDirectory() as t:
     t = pathlib.Path(t)
-    body = b'a newscast'
-    name = f'2027-01-11-nnd-top-{hashlib.sha256(body).hexdigest()[:10]}.mp3'
+
+    def named(day, body):
+        return f'2027-01-{day}-nnd-top-{hashlib.sha256(body).hexdigest()[:10]}.mp3'
 
     def git(where, *a):
         subprocess.run(['git', '-C', str(t / where), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True)
-    for d in ('origin', 'clone', 'copy/tools/news'):
+    kept, altered, lost, nowhere = (named(d, d.encode()) for d in ('11', '12', '13', '14'))
+    for d in ('origin', 'clone', 'copy/tools/news', 'run'):
         (t / d).mkdir(parents=True)
     git('origin', 'init', '-q', '-b', store.BRANCH)
-    (t / 'origin' / name).write_bytes(body)
+    (t / 'origin' / kept).write_bytes(b'11')
+    (t / 'origin' / altered).write_bytes(b'someone else\'s')
+    (t / 'origin' / 'unnamed.mp3').write_bytes(b'x')
     git('origin', 'add', '-A')
     git('origin', 'commit', '-q', '-m', 'the recordings')
+    git('origin', 'checkout', '-q', '--orphan', store.SITE)
+    git('origin', 'rm', '-rfq', '.')
+    (t / 'origin' / 'audio' / 'news').mkdir(parents=True)
+    for f, body in ((kept, b'11'), (altered, b'12'), (lost, b'13')):
+        (t / 'origin' / 'audio' / 'news' / f).write_bytes(body)
+    git('origin', 'add', '-A')
+    git('origin', 'commit', '-q', '-m', 'the site')
     git('clone', 'init', '-q')
     git('clone', 'remote', 'add', 'origin', str(t / 'origin'))
     (t / 'copy' / 'tools' / 'news' / 'store.py').write_bytes((ROOT / 'tools' / 'news' / 'store.py').read_bytes())
-    for repo, want in ((t / 'clone', []), (None, [name])):
+
+    def fetched(names, repo):
         env = {k: v for k, v in os.environ.items() if k != 'ND_REPO'} | ({'ND_REPO': str(repo)} if repo else {})
-        r = subprocess.run([sys.executable, '-c', f'import json, store; print(json.dumps(store.get([{name!r}], "got")[0]))'], cwd=t / 'copy' / 'tools' / 'news', env=env, capture_output=True, text=True)
-        got = t / 'copy' / 'tools' / 'news' / 'got' / name
-        check(r.returncode == 0 and json.loads(r.stdout) == want and got.exists() == (not want) and (bool(want) or got.read_bytes() == body),
-              f"a scratch copy's newscast, {'through the clone ND_REPO names' if repo else 'with no clone to ask'}: {r.stdout.strip()} {r.stderr[-300:]}")
-        shutil.rmtree(got.parent, ignore_errors=True)
+        here = t / 'copy' / 'tools' / 'news'
+        r = subprocess.run([sys.executable, '-c', f'import json, store; print(json.dumps(store.get({names!r}, "got")[0]))'], cwd=here, env=env, capture_output=True, text=True)
+        got = {p.name: p.read_bytes() for p in (here / 'got').glob('*')} if (here / 'got').exists() else {}
+        shutil.rmtree(here / 'got', ignore_errors=True)
+        return json.loads(r.stdout.strip().split('\n')[-1]) if r.returncode == 0 else r.stderr, got, r.stdout
+    miss, got, out = fetched([kept, altered, lost, nowhere, 'unnamed.mp3'], t / 'clone')
+    check(miss == sorted([nowhere, 'unnamed.mp3']), f'only the newscast in neither place, and one whose name gives no hash, are missing: {miss}')
+    check(got == {kept: b'11', altered: b'12', lost: b'13'}, f"each newscast fetched is the one its name was given for: {got}")
+    check(f"{altered} on the {store.BRANCH} branch isn't the recording" in out and f"2 from the site's own copy, which the {store.BRANCH} branch hasn't" in out, f'what the branch lost or changed is said: {out}')
+    miss, got, _ = fetched([kept], None)
+    check(miss == [kept] and not got, f'a scratch copy with no clone to ask has no newscast: {miss}')
+
+    # Housekeeping (audit A15): a take of the 14th's recorded and approved again leaves the week drafted before naming the
+    # one it replaced, which stays until that week is over; and a day lost everywhere can be recorded again
+    old, new = named('14', b'the first take'), named('14', b'the second')
+    (t / 'snapshots').mkdir()
+    (t / 'snapshots' / '2027-01-11.json').write_text(json.dumps({'from': '2027-01-11', 'catalog': {'news': {'d': {'2027-01-14': {'src': '1999-01-14', 'p': {'nnd-top': f'{old}|50|60'}}}}}}))
+    (t / 'news.json').write_text(json.dumps({'d': {'2027-01-14': {'src': '1999-01-14', 'p': {'nnd-top': f'{new}|50|60'}}}}))
+    (t / 'run' / 'manifest.json').write_text(json.dumps({'made': {'model': 'k'}, 'days': {'2027-01-20': {'src': '1999-01-20', 'pieces': {}}}}))
+    for today, want in ((datetime.date(2027, 1, 17), [old, new]), (datetime.date(2027, 1, 18), [new])):
+        st = t / f'store-{today}'
+        st.mkdir()
+        (st / old).write_bytes(b'the first take')
+        (st / new).write_bytes(b'the second')
+        (st / 'manifest.json').write_text(json.dumps({'days': {'2027-01-14': {'src': '1999-01-14', 'pieces': {'nnd-top': {'file': new}}}}}))
+        store.add(str(t / 'run'), str(st), today=today, catalog=str(t / 'news.json'), snapshots=str(t / 'snapshots'))
+        check(sorted(p.name for p in st.glob('*.mp3')) == sorted(want), f'{today}: the store keeps {len(want)}, the replaced take while the week that names it is not over: {[p.name for p in st.glob("*.mp3")]}')
+    store.REPO, real = str(t / 'clone'), store.REPO
+    try:
+        for f, day, there in ((lost, '2027-01-13', True), (nowhere, '2027-01-14', False)):
+            st = t / f'lost-{day}'
+            st.mkdir()
+            (t / 'news.json').write_text(json.dumps({'d': {day: {'src': '1999', 'p': {'nnd-top': f'{f}|50|60'}}}}))
+            for again in (False, True):
+                (t / 'run' / 'manifest.json').write_text(json.dumps({'days': {day if again else '2027-01-20': {'src': '1999', 'pieces': {}}}}))
+                try:
+                    store.add(str(t / 'run'), str(st), today=datetime.date(2027, 1, 12), catalog=str(t / 'news.json'), snapshots=str(t / 'none'))
+                    stopped = False
+                except SystemExit:
+                    stopped = True
+                check(stopped == (not there and not again) and (st / f).exists() == there, f"a recording the branch lost, {'on the site' if there else 'nowhere'}, {'its day recorded again' if again else 'another day recorded'}: {'stopped' if stopped else 'went on'}")
+    finally:
+        store.REPO = real
 
 # What a pull request's run records: a day whose copy the store hasn't recorded as it stands, none it has, and in it
 # only the pieces that changed
@@ -143,7 +195,7 @@ with tempfile.TemporaryDirectory() as t:
     check(kept and all(e['took'] == newscopy.took(k, 40.12, have) and e['most'] == newscopy.budget(k, have) and 'over' not in e for k, e in kept.items()),
           f"record --keep: a kept piece's time worked out again: {[(k, e.get('took'), e.get('over')) for k, e in kept.items()]}")
     check('kokoro' not in r.stderr.lower() and got.get('made') is None, 'record --keep: no voice loaded when nothing is recorded')
-    store.add(str(out), t, today=datetime.date(2026, 12, 20), catalog=os.path.join(t, 'none.json'))
+    store.add(str(out), t, today=datetime.date(2026, 12, 20), catalog=os.path.join(t, 'none.json'), snapshots=os.path.join(t, 'none'))
     check(json.loads(pathlib.Path(t, 'manifest.json').read_text())['days'][SAMPLE]['made'] == {'model': 'k'}, 'the store: a day kept whole keeps the model it was made with')
     rec['days'][SAMPLE]['pieces']['wempnews-wx']['copy'] = 'changed'
     pathlib.Path(t, 'manifest.json').write_text(json.dumps(rec))
@@ -184,7 +236,6 @@ for k, p in c['p'].items():
     names = {'Giuliani', 'LoBiondo'} if k in ('wempnews-top', 'wempnews-bottom') else set()
     check(set(p['pron']) == names, f"the sample's {k}: said with {sorted(p['pron'])}, not {sorted(names)}")
 # A piece with no name to say keeps the hash it had before news/pron.txt (its recording stays as Matt heard it)
-import hashlib  # noqa: E402
 check(c['p']['nnd-top']['hash'] == hashlib.sha256(json.dumps([c['p']['nnd-top']['text'], []]).encode()).hexdigest()[:12] == '088f555b89d2',
       "the sample's nnd-top: the hash it was recorded with")
 check(newscopy.applies('Giuliani', "Mayor Giuliani's office") and not newscopy.applies('Giuliani', 'the Giulianis') and newscopy.applies('Los Angeles', 'in Los Angeles.'),

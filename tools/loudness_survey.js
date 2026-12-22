@@ -267,6 +267,9 @@ function plan(samplePath, outPath, { retryErrors = false, redoTapes = false } = 
   return { files: sample.files.length, todo: todo.length, hours, machines: todo.length ? Math.min(20, Math.max(1, Math.ceil(hours / 10))) : 0 };
 }
 
+// The record written whole or not at all: a run stopped while it writes (a step's time limit) keeps the one before.
+const writeWhole = (p, text) => { fs.writeFileSync(p + '.part', text); fs.renameSync(p + '.part', p); };
+
 async function survey(samplePath, outPath, { max = Infinity, retryErrors = false, redoFrom = null, redoTapes = false, shard = null } = {}) {
   const sample = JSON.parse(fs.readFileSync(samplePath, 'utf8')), existed = fs.existsSync(outPath);
   const out = existed ? JSON.parse(fs.readFileSync(outPath, 'utf8'))
@@ -293,12 +296,12 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
     } catch (e) { rec.error = String((e && e.message) || e).slice(0, 300); }
     fs.rmSync(file, { force: true });
     out.files.push(rec);
-    fs.writeFileSync(outPath, dumpRecord(out));
+    writeWhole(outPath, dumpRecord(out));
     console.log(`${String(k).padStart(3)}/${sample.files.length} ${s.pool.padEnd(9)} ${rec.error ? 'ERROR ' + rec.error : `${rec.I} LUFS, lead ${rec.lead_quiet} s, tail ${rec.tail_quiet} s`}  ${s.f.slice(0, 60)}`);
     await sleep(1000);
   }
   const have = new Set(out.files.map((x) => x.id + '/' + x.f)), left = sample.files.filter((s) => !have.has(s.id + '/' + s.f)).length;
-  if (n || dropped || adopted || !existed) { if (!left) out.finished = new Date().toISOString(); fs.writeFileSync(outPath, dumpRecord(out)); }
+  if (n || dropped || adopted || !existed) { if (!left) out.finished = new Date().toISOString(); writeWhole(outPath, dumpRecord(out)); }
   console.log(`${Math.min(n, sample.files.length)} measured this run; ${out.files.length} in all (${out.files.filter((x) => x.error).length} failed), ${left} left`);
 }
 
