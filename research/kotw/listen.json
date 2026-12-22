@@ -963,5 +963,10 @@
 ["The Swing Museum, 2012-01-13", "TheSwingMuseumWithJanEberle", {"file": "JansBunnyShow011312.mp3", "edges": [[938.0, 938.0]]}],
 ["Classic Countdown", "cc1972_201905", {"file": "cc1965.mp3", "edges": [[407.9, 407.9], [1362.2, 1362.2], [2543.2, 2543.2]]}],
 ["Classic Countdown", "cc1966", {"file": "cc1966.mp3", "edges": [[802.0, 802.0]]}]
+],
+[
+["Tailgate Talk, 2016-01-02", "TailgateTalk01-02-16", {"file": "Tailgate Talk.mp3", "parts": [[1140, 1440], [1590, 2190]]}],
+["Voices of the Tri-States, 2019-12-30", "vottsdecember302019", {"file": "VOTTS-DECEMBER 30, 2019.mp3", "parts": [[276, 470]]}],
+["Your Town, 2011-12-06", "1110KbndYourTown12-6-11MountainViewHighSchoolFootball", {"file": "Yt1206MtnViewFootball.mp3", "parts": [[70, 125], [1140, 1153]]}]
 ]
 ]
