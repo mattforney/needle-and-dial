@@ -496,5 +496,11 @@
 ["WPXN, 24 November 2009, its edges", "Wpxn104.9FmNov.24th2009", {"file": "11-24-09WPXN104.9FMPaxtonIllinois1205CST.MP3", "parts": [[3025, 3045], [3140, 3200], [3410, 3590], [4230, 4260], [4530, 4560], [5900, 5935], [6055, 6090], [6745, 6770], [7095, 7160], [8240, 8350], [8450, 8480], [8590, 8650], [8850, 8880], [9450, 9500], [9640, 9670], [9860, 9910], [10690, 10760], [11340, 11440], [11560, 11600], [12140, 12185], [12260, 12290], [12990, 13030], [13110, 13140]]}],
 ["Country Earl, around the two jokes", "wolt-greer-south-carolina-country-earl", {"parts": [[3030, 3050], [3135, 3165], [4180, 4290]]}],
 ["Your Town, 15 January 2013, its ends", "1110KbndYourTown11513", {"parts": [[0, 30], [620, 664]]}]
+],
+[
+["Country Earl, whole, part 1 of 4", "wolt-greer-south-carolina-country-earl", {"parts": [[0, 1205]]}],
+["Country Earl, whole, part 2 of 4", "wolt-greer-south-carolina-country-earl", {"parts": [[1200, 2405]]}],
+["Country Earl, whole, part 3 of 4", "wolt-greer-south-carolina-country-earl", {"parts": [[2400, 3605]]}],
+["Country Earl, whole, part 4 of 4", "wolt-greer-south-carolina-country-earl", {"parts": [[3600, 4794]]}]
 ]
 ]
