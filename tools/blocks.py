@@ -255,7 +255,7 @@ def nights(key, lib, k, pb0):
             if not mine:
                 continue
             a, e = _span(k, d, w['from'], w['to'])
-            x = max(e, _span(k, d, w['from'], w['over'])[1])
+            x = min(max(e, _span(k, d, w['from'], w['over'])[1]), int((week_start(k + 1) - week_start(k)).total_seconds()))  # a night ends with its week
             items = []
             for name, i, line in mine:
                 f = fixed.get(name)
@@ -379,21 +379,16 @@ def writers(lib):
     return sorted((a for a in n if n[a] >= SH.get('authors', 15)), key=lambda a: (-hours[a], a))
 
 
-def _story_fits(u, genre, k, pb, least):
-    """Whether a story fits its genre's roomiest window of week k on its own, by _fill's rules: one that never would
+@lru_cache(maxsize=8)
+def _fitting(blob, genre, k, pb):
+    """The stories that fit their genre's roomiest window of week k on their own, by _fill's rules: one that never would
     plays in the rest of the day instead."""
     wins = [(a, e, x) for a, e, x, g in story_windows(k) if g == genre]
     if not wins:
-        return False
+        return frozenset()
     a, e, x = max(wins, key=lambda w: (w[2] - w[0], -w[0]))
-    return bool(_fill([u], [0], a, e, x, pb, least=least))
-
-
-@lru_cache(maxsize=8)
-def _fitting(blob, genre, k, pb):
-    lib = json.loads(blob)
-    least = poem_least(lib)
-    return frozenset(u['key'] for u in _stories(json.dumps({'s': lib['s'], 'p': lib.get('p', [])}, sort_keys=True)) if (u['g'] == genre or genre == 'author') and _story_fits(u, genre, k, pb, least))
+    least = poem_least(json.loads(blob))
+    return frozenset(u['key'] for u in _stories(blob) if (u['g'] == genre or genre == 'author') and _fill([u], [0], a, e, x, pb, least=least))
 
 
 def story_break(k):
@@ -589,8 +584,9 @@ def story_lib(lib, k, sn):
     k0, gone = date_week(START), {p['i'] + '/' + p['e'].split('|')[0] for nt in sn for p in nt['p']}
     rnd, author = writers(lib), next((nt['p'][0]['n'] for nt in sn if nt['g'] == 'author' and nt['p']), None)
     near = {rnd[(rnd.index(author) + d) % len(rnd)] for d in range(-NEAR, NEAR + 1)} if author in rnd else set()
+    fit = {g: fitting(lib, g, k0) for g in {u['g'] for u in stories(lib)} if g}
     for u in stories(lib):
-        if (u['g'] and u['key'] in fitting(lib, u['g'], k0)) or u['a'] in near:
+        if (u['g'] and u['key'] in fit[u['g']]) or u['a'] in near:
             gone.add(u['key'])
     drop = set()
     for u in stories(lib):

@@ -51,14 +51,19 @@ move, the change in the pull request is what redraws the week: its log names the
 
 ## Old snapshots out of the tree
 
-Each week's snapshot is about 3 MB, toward the 200 MB of files that `tools/test_repo.py` allows. Since a week is built
-from its own snapshot alone (it keeps its tail, above), the snapshots of weeks that ended more than a month ago can
-move to the branch `snapshots-archive`, with their pins: `python3 tools/snapshot_archive.py` lists them, and with
+Each week's snapshot is about 3 MB, toward the 200 MB of files that `tools/test_repo.py` allows (it warns from 160).
+Since a week is built from its own snapshot alone (it keeps its tail, above), the snapshots of weeks that ended more
+than a month ago can move to the branch `snapshots-archive`, with their pins. CI's repository check warns once four are
+due ("Snapshots due to move"), first on 21 January 2027. `python3 tools/snapshot_archive.py` lists them, and with
 `--move` commits them there without touching what is checked out, and takes them out of the tree. Push the branch
 (`git push origin snapshots-archive`) and merge the rest as a pull request. Story Hour's nights of the weeks moved go
-to `snapshots/archived/nights.json`, so its genre hours and author round play on from them. The first move, from
-mid-January, takes the November and December weeks: before it, `tools/test_holiday.js` (the 2026 season's weeks) and
-`tools/test_engine.js`'s spacing check (weeks from 7 Dec) need to look at weeks still in the tree.
+to `snapshots/archived/nights.json`, so its genre hours and author round play on from them. The first move was tried on
+22 Dec 2026 in a copy with the clock at 23 January: every check passes without the four weeks it takes.
+
+Survey data that nothing on `main` reads can go too: its summary stays, and git's history keeps the data. The night
+station's five passes went on 22 Dec 2026 (`research/library/stations-to-come.md`). The daytimer's (`dayprograms`,
+`dayservice`, `dayshows`, `fullservice`, `smalltown` and `features`, 3.6 MB, and KOTW's own, `kotw_*`, 2.3 MB) can follow
+once KOTW's lineup is built.
 
 ## When the weekend's job fails
 
@@ -77,10 +82,54 @@ by the Live site check on Saturday night.
      lines, comma-separated in its items box; it checks only those, and drafts and files nothing. If it's more than a
      quarter, or happens week after week, the catalog has outgrown the two machines the check splits across (since
      6 Dec): give it a third part: a third entry in the check-part job's matrix in `.github/workflows/archive-check.yml`, and 3 for 2 in its `--part` and `--join`.
+   - **WEMP has no lineup**: see the next section.
    - **The snapshot is on `main` but not on the site**: CI failed after the commit. Fix it, or re-run it if a check
      was only flaky (Actions, CI, Re-run failed jobs); publishing follows, and the backstops see to the rest.
 3. If Monday comes with nothing drafted, nothing goes quiet: a week without a snapshot of its own keeps the one
    before, so the stations play on from last week's catalog. Next Saturday drafts the week after as usual.
+
+## When WEMP has no lineup
+
+WEMP's weeks are drafted one at a time, eight days ahead, by a run of their own every Sunday
+([weekly.md](weekly.md#wemps-week)). A week without one plays nothing on 840 at night: static on a page opened that
+week, the interval signal on one left open. You'll hear of it as an issue labelled `site-check`, "Next week is on the site
+with no lineup for WEMP", opened on Saturday.
+
+1. **Sunday's run failed or never started, and Saturday is still to come:** start it again (Actions, Library survey, Run
+   workflow, on `main`, with `week` the Monday it's for, the one after next). Or leave it: Saturday's Archive check drafts
+   a week `catalog/wemp.json` hasn't, from what `main` holds, and measures its recordings (audit O15). It skips only
+   Sunday's search for the shows' own breaks, so a show the search had nothing on keeps WEMP's clock.
+2. **Saturday couldn't draft it either:** the step "WEMP's next week, if Sunday's run didn't draft it" in its log says why
+   (`tools/wemp_week.py`: a slot outside the week, a day that has aired before, a show with no days left). Put that right on
+   `main`, then run the Weekly Archive check by hand before the week starts, Sunday at 11 PM Central: it drafts WEMP's week,
+   drafts the snapshot again and republishes. From a terminal, without a fresh check: `python3 tools/wemp_week.py <Monday>`,
+   `python3 tools/snapshot.py --add wemp --week <Monday>`, `node tools/pins.js write <Monday>`; commit `catalog/wemp.json`,
+   `research/wemp/week.md`, the snapshot and its pin, and push.
+3. **The week has started:** its snapshot is fixed, and no tool adds a station to it. WEMP is back the Monday after, once
+   that week has its lineup.
+
+## When the build can't find a newscast
+
+The newscasts aren't on `main`: `catalog/news.json` names each file a day airs, and the build fetches it from the
+`news-audio` branch, or from the copy the site already serves if the branch hasn't it, and checks its content against the
+digits in its name (`tools/news/store.py`). A line in the build's log, "from the site's own copy", means the branch has lost
+some: the next recording puts back those it should keep. When a file is in neither place, every CI run on `main` stops at
+Build, "N of the M newscasts the page's weeks name are neither on the news-audio branch nor on the site", and nothing
+publishes, a takedown included. So first take the lost newscasts off their week (below), which lets everything else
+publish. Then record them again: Actions, Record the news, Run workflow, with their days. Each recording gets a new name, so
+Matt hears it and `tools/news/approve.py` lists it ([news.md](news.md)) before it airs, and
+`python3 tools/snapshot.py --add news --week <Monday>` puts it into a week already drafted; pin that week again.
+
+## Take a newscast off the air
+
+A day's news is five pieces, and a break airs its news only whole: without a piece, the breaks that would have used it play
+commercials, and without the weather, which is in all of them, none of that day's has news. The shows don't move.
+
+1. Take the piece, or the day, out of `catalog/news.json`, so no week drafted after this has it.
+2. A week already drafted: `python3 tools/snapshot.py --add news --week <Monday>`, then `node tools/pins.js write <Monday>`.
+   The week on the air: take the same lines out of `snapshots/<this Monday>.json` by hand (`catalog`, `news`, `d`), knowing
+   WEMP's commercials are dealt again from that moment, and pin it.
+3. Commit those files and push to `main`: off the air once CI's run passes, as for a takedown (below).
 
 ## Act on a takedown or a report
 

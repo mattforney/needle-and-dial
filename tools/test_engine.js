@@ -433,26 +433,31 @@ const audit = (label, S, segs) => {
 }
 // Spacing (src/stations.json schedule.spacing: from the week of 7 Dec 2026, Matt's call, 4 Dec): a program doesn't start
 // again within 12 hours of its last start on its station where another could start instead, across the week boundary
-// too, each week taking what the week before started late in it (spacingBefore). Over the eight weeks from 7 Dec, chained
-// as the page's weeks are, from the committed snapshots: none comes back within six hours, and the few within twelve
-// are where every program the station could start had played within them. Before 7 Dec a week is as it was.
+// too, each week taking what the week before started late in it (spacingBefore). Over nine weeks from spacing's first,
+// or from the oldest week in the tree once those before it have moved to their branch (audit P8), chained as the page's
+// weeks are, from the committed snapshots: none comes back within six hours, and the few within twelve are where every
+// program the station could start had played within them. Before 7 Dec a week is as it was.
 {
   if (weekOf(TABLE.schedule.spacing.from) !== 2 || spaceWeek(1) || !spaceWeek(2) || SPACE !== 12 * HOUR) bad('spacing: twelve hours, from the week of 7 Dec 2026');
   const dir = __dirname + '/../snapshots', repo = loadSnapshots(fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))));
-  const before = spacingBefore(repo, 10), sch = schedulerFor(repo, { before }), report = [];
-  if (Object.keys(before).map(Number).join() !== '2,3,4,5,6,7,8,9,10') bad(`spacingBefore: weeks ${Object.keys(before).join(', ')}, not 2 to 10`);
+  const w0 = Math.max(api.FIRST.spacing, repo[0].week), end = w0 + 8, before = spacingBefore(repo, end), sch = schedulerFor(repo, { before }), report = [];
+  if (Object.keys(before).map(Number).join() !== Array.from({ length: 9 }, (_, i) => w0 + i).join()) bad(`spacingBefore: weeks ${Object.keys(before).join(', ')}, not ${w0} to ${end}`);
+  const key = (g) => api.hash(g.id + '/' + g.f).toString(36); // as a week's tail names a program (progKey)
   for (const S of STATIONS) {
     if (S.type !== 'prog') continue;
-    const last = new Map(); let in12 = 0, closest = Infinity;
-    for (let w = 1; w <= 10; w++) for (const g of sch.forWeek(S, w)) {
+    // The week before the first as its own schedule has it, or, with its snapshot gone, as the first week's tail does.
+    const from = repo[0].week < w0 ? w0 - 1 : w0, last = new Map(from < w0 ? [] : ((before[w0] || {})[S.key] || []).map(([k, s]) => [k, weekStart(w0) - s]));
+    let in12 = 0, closest = Infinity;
+    for (let w = from; w <= end; w++) for (const g of sch.forWeek(S, w)) {
       if (g.k !== 'prog' || g.pi !== 0) continue;
-      const k = g.id + '/' + g.f, t = weekStart(w) + g.s;
-      if (w >= 2 && last.has(k)) { const gap = (t - last.get(k)) / HOUR; if (gap < 6) bad(`spacing: ${S.call} starts “${g.t}” again ${gap.toFixed(1)} hours on, in week ${w}`); if (gap < 12) in12++; closest = Math.min(closest, gap); }
+      const k = key(g), t = weekStart(w) + g.s;
+      if (w >= w0 && last.has(k)) { const gap = (t - last.get(k)) / HOUR; if (gap < 6) bad(`spacing: ${S.call} starts “${g.t}” again ${gap.toFixed(1)} hours on, in week ${w}`); if (gap < 12) in12++; closest = Math.min(closest, gap); }
       last.set(k, t);
     }
     report.push(`${S.call} ${in12 ? in12 + ' within 12 h, ' : ''}closest ${closest === Infinity ? 'never' : closest.toFixed(1) + ' h'}`);
   }
-  console.log('spacing, weeks of 7 Dec to 8 Feb with their boundaries: ' + report.join('; '));
+  const on = (w) => new Date(weekStart(w) * 1000).toISOString().slice(0, 10);
+  console.log(`spacing, the nine weeks of ${on(w0)} to ${on(end)} with their boundaries: ${report.join('; ')}`);
 }
 // The weeks (audit C4). Before 7 Dec 2026 a week starts at Monday 00:00 Central Standard Time, 06:00 UTC; from it, at
 // Monday 00:00 Eastern time as the time-zone database has it (America/New_York), daylight saving time and all, for
@@ -930,7 +935,7 @@ for (const S of STATIONS) {
   const S = STATIONS.find((x) => x.key === 'storytime'), PS = parseCatalog(CAT);
   if (CAT.storytime.o == null) bad("Story Hour's crate: next week's storytime isn't a crate ('o')");
   else {
-    const at = new Map(PS.stories.map((x, i) => [x.items[0].id + '/' + x.items[0].f, i])), segs = build(S, 0, PS), progs = segs.filter((g) => g.k === 'prog' && !g.hk);
+    const at = new Map(PS.stories.map((x, i) => [x.items[0].id + '/' + x.items[0].f, i])), segs = build(S, 0, PS), progs = segs.filter((g) => g.k === 'prog' && !g.hk && !g.gr);
     const firsts = progs.filter((g) => g.pi === 0).map((g) => at.get(g.id + '/' + g.f)), twice = firsts.length - new Set(firsts).size;
     let behind = 0; // stories passed over: before the furthest one played, not yet played themselves
     firsts.forEach((i, n) => { const seen = new Set(firsts.slice(0, n + 1)); behind = Math.max(behind, [...Array(Math.max(...firsts.slice(0, n + 1)) + 1).keys()].filter((j) => !seen.has(j)).length); });

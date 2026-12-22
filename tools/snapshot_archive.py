@@ -26,6 +26,7 @@ import ndlib
 from ndlib import date_week, load_snapshots, week_index
 
 BRANCH = 'snapshots-archive'
+DAYS = 31  # how long after its week ends a snapshot stays in the tree
 DAY = datetime.timedelta(days=1)
 
 
@@ -95,7 +96,7 @@ def move(root, moving):
 
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('--days', type=int, default=31, help='how long after its week ends a snapshot stays (default 31)')
+    ap.add_argument('--days', type=int, default=DAYS, help=f'how long after its week ends a snapshot stays (default {DAYS})')
     ap.add_argument('--move', action='store_true', help='commit them to the branch snapshots-archive and take them out of the tree')
     a = ap.parse_args(argv)
     env = os.environ.get('ND_NOW')  # for tests, as in tools/snapshot.py

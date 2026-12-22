@@ -160,10 +160,11 @@ old-time radio stations' evenings play their series as they first aired, and Sto
 (below). `tools/blocks.py` works each week out, `tools/ndlib.py head_catalog` puts it in the week's snapshot (`n`, a
 station's nights), and the engine plays each item at its time (`nightTargets` in `src/engine.js`); the rotation plays
 the rest of the week as before, without what the blocks play that week. `python3 tools/blocks.py --week 2027-01-04`
-prints a week's nights; `tools/test_blocks.py` checks a year of them, and `tools/test_nights.js` that the engine places
-every one.
+prints a week's nights; `tools/test_blocks.py` checks a year of them, and with `tools/test_nights.js` that the engine
+places every one and every station's week ends when it should.
 
-- **Prime time** (Eastern; a window's `over` is how late a crowded night may run):
+- **Prime time** (Eastern; a window's `over` is how late a crowded night may run, a Sunday's no later than midnight,
+  when its week ends: audit O16, 21 Dec 2026):
 
   | Station | Evening | Earlier, for children |
   |---|---|---|

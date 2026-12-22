@@ -19,6 +19,8 @@ per-file levels from catalog/levels.json (gain, and silence cut from each end) f
 plays, the load gap before each recording (ndlib.GAP) and, from the week of 7 Dec 2026, the longer
 station break (ndlib.BREAK). Writes nothing when the draft matches the snapshot already in effect for
 that week. Prints the file it wrote, or nothing.
+A station whose first week has come and whose catalog has no lineup for the week is said on the error output (audit O15,
+21 Dec 2026): the draft stands, and tools/site_check.py keeps an issue open until the week has one.
 
 --add puts one station's catalog as it stands in catalog/ (the Jukebox's and 6925's: their records for that
 week), with its levels, into a week already drafted, and leaves every other station's catalog and levels as
@@ -40,7 +42,7 @@ import os
 import subprocess
 import sys
 
-from ndlib import GAP, ORDER, ROOT, SNAPSHOTS, TABLE, break_for, catalog_levels, date_week, dump_snapshot, head_catalog, held, in_effect, load_snapshots, week_date, week_index
+from ndlib import GAP, ORDER, ROOT, SNAPSHOTS, TABLE, break_for, catalog_levels, date_week, dump_snapshot, head_catalog, held, in_effect, load_snapshots, no_lineup, week_date, week_index
 
 HOLD = {'gone', 'missing', 'refused', 'failed', 'changed'}
 SPACING = date_week(TABLE['schedule']['spacing']['from'])  # the spacing's first week
@@ -126,6 +128,8 @@ def main(argv):
     if a.add:
         return add(a.add, k)
     cat = head_catalog(k)  # the Jukebox's records for week k
+    for st in no_lineup(cat, k):
+        print(f"{'::warning::' if os.environ.get('GITHUB_ACTIONS') else ''}{st['call']} has no lineup for the week of {week_date(k)} (catalog/{st['key']}.json): drafted so, it is off the air all week (docs/runbook.md)", file=sys.stderr)
     draft = {'from': week_date(k), 'exclude': sorted(set(exclusions(a.exclude_from) if a.exclude_from else []) | set(held())), 'gap': GAP, 'brk': break_for(k), 'catalog': cat, 'levels': catalog_levels(cat)}
     snaps = load_snapshots()
     prior = in_effect([(w, s) for w, s in snaps if w < k], k)  # what week k gets without a file of its own
