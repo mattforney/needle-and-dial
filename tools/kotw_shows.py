@@ -28,18 +28,23 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'research', 'library')
 WJZM, WKAC, KBND = 'WJZM in Clarksville, Tennessee', 'WKAC in Athens, Alabama', 'KBND in Bend, Oregon'
-KDTH, KORN = 'KDTH in Dubuque, Iowa', 'KORN in Mitchell, South Dakota'
+KDTH, KORN, WQXE = 'KDTH in Dubuque, Iowa', 'KORN in Mitchell, South Dakota', 'WQXE in Elizabethtown, Kentucky'
+# Interviews with politicians, candidates' debates and ballot measures, which the local interview shows had too: they stay out
+OFFICE = (r'(?i)senat|congress|governor|candidate|debate|representative|treasurer|minority leader|ballot|ballor|measure|election|room ?tax'
+          r'|conger|telfer|knopp|whisnant|walden|merkley|wyden|stiegler|chapman')
 MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
 
 # A show: its name; where it's from, as the card says it; the survey's lists its files are in (part, and the names of
-# its shows there, or None for all of them); the file names that are its own, and any of those to leave out ('skip');
-# the least and most minutes of an episode; 'yrs', the first and last year of it there; and 'days', the weekdays it aired on (0 Monday), where a date tells an
-# episode from another show of the same name.
+# its shows there, or None for all of them); the file names that are its own, and any to leave out by its file's name or
+# its item's title ('skip'); the least and most minutes of an episode; 'yrs', the first and last year of it there; 'days',
+# the weekdays it aired on (0 Monday), and 'months', where a date tells an episode from another show of the same name;
+# 'join', a day's several files one after another, or 'item', an item's; 'title', an episode's own, from its file's name;
+# and 'nn', a ball game, which carries none of the hour's news (src/engine/06-talk.js).
 SHOWS = {
     # Weekdays
     'gmc': dict(n='Good Morning Clarksville', of=WJZM, src=[('wjzm', None)], f=r'gmc', len=(90, 200), days=range(5)),
     'dial': dict(n='Dial a Deal', of=WKAC, src=[('wkac', ['Classifieds'])], f=r'^Classifieds', len=(50, 63), days=range(5)),
-    'yourtown': dict(n='Your Town', of=KBND, src=[('kbnd', ['Your Town'])], f=r'.', len=(4, 32), days=range(5), join=True, yrs=(2010, 2014)),
+    'yourtown': dict(n='Your Town', of=KBND, src=[('kbnd', ['Your Town'])], f=r'.', len=(4, 32), days=range(5), join=True, yrs=(2010, 2014), skip=OFFICE),
     'horses': dict(n='All About Horses', of=WKAC, src=[('wkac', None)], f=r'Horses|Swanner', len=(24, 34), days=[0]),
     'thrifty': dict(n='Two Thrifty Sisters', of=WKAC, src=[('wkac', ['Two Thrifty Sisters'])], f=r'Thrifty|^MorningShow', len=(20, 34)),
     'playaction': dict(n='The PlayAction Sports Report', of=WKAC, src=[('wkac', ['PlayAction Sports Report'])], f=r'Report', len=(20, 38)),
@@ -48,7 +53,8 @@ SHOWS = {
     'mayor': dict(n='Monday Morning with the Mayor', of=WKAC, src=[('wkac', ['Monday Morning with the Mayor', 'Two Thrifty Sisters'])], f=r'Mayor', len=(45, 63)),
     'danw': dict(n='Dan Williams', of=WKAC, src=[('wkac', ['Classifieds', 'Dan Williams, Ken Creel, Ben Harrison, Jerrod Hester, Collin Daly, Jim Swanner, Allen Creasy'])],
                  f=r'Dan ?Williams|^MorningShow', len=(45, 63), days=[0]),
-    'valley': dict(n='Valley Talk', of='KGAL in Lebanon, Oregon', src=[('features', ['KGAL Valley Talk, Oregon'])], f=r'.', len=(45, 63), yrs=(2012, 2012)),
+    'valley': dict(n='Valley Talk', of='KGAL in Lebanon, Oregon', src=[('features', ['KGAL Valley Talk, Oregon'])], f=r'.', len=(45, 63), yrs=(2012, 2012),
+                   skip=r'(?i)sidelines|vet ?talk|skin ?talk|real ?estate ?talk|sluggers|olson|cordier|debate'),
     'myb': dict(n='Mind Your Business', of=WJZM, src=[('wjzm', None)], f=r'myb|MindYourBusiness', len=(45, 70)),
     'coach': dict(n='The Cody Gross Show', of=WKAC, src=[('wkac', ['Cody Gross'])], f=r'.', len=(45, 63)),
     'markw': dict(n='Mark White', of=WKAC, src=[('wkac', ['Mark White'])], f=r'^Mark White', len=(24, 63)),
@@ -57,9 +63,9 @@ SHOWS = {
     'kornsports': dict(n='KORN Sports', of=KORN, src=[('korn', ['KORN Sports, a month at a time'])], f=r'.', len=(3, 11)),
     'harvey': dict(n='The Rest of the Story', of='Paul Harvey', src=[('features', ['The Rest of the Story'])], f=r'^TROTS', len=(2, 6), order='name'),
     'history': dict(n='Today in History', of='Matt Greene', src=[('features', ['Today in History, Matt Greene'])], f=r'.', len=(2, 6), day='file'),
-    'sears': dict(n='Sears Radio Theater', of='CBS', src=[('drama', ['Sears Radio Theater'])], f=r'^Sears', len=(30, 55), day='yymmdd'),
+    'sears': dict(n='Sears Radio Theater', of='CBS', src=[('drama', ['Sears Radio Theater'])], f=r'^Sears', len=(30, 55), day='yymmdd', title=r'\(\d+\) (.+)\.mp3$'),
     'mutual': dict(n='Mutual Radio Theater', of='Mutual', src=[('drama', ['Mutual Radio Theater'])], f=r'(?i)^mutual', len=(30, 55)),
-    'mystery': dict(n='CBS Radio Mystery Theater', of='CBS', src=[('drama', ['CBS Radio Mystery Theater, the complete set'])], f=r'^CBSRMT', len=(35, 55), day='yymmdd'),
+    'mystery': dict(n='CBS Radio Mystery Theater', of='CBS', src=[('drama', ['CBS Radio Mystery Theater, the complete set'])], f=r'^CBSRMT', len=(35, 55), day='yymmdd', title=r'\(\d+\) (.+)\.mp3$'),
     # Weekday music, 1 to 4
     'wpxn': dict(n='Oldies and soft hits', of='WPXN in Paxton, Illinois', src=[('features', ['WPXN 104.9, Paxton, Illinois'])], f=r'(?i)wpxn', len=(180, 270), days=range(5)),
     'bps': dict(n='The Bluegrass Preservation Society', of='Gassaway, West Virginia', src=[('music', ['Bluegrass Preservation Society'])], f=r'.', len=(50, 63), order='name'),
@@ -90,9 +96,22 @@ SHOWS = {
     'unshackled': dict(n='Unshackled', of='Pacific Garden Mission, Chicago', src=[('sundays', ['Unshackled'])], f=r'.', len=(24, 36)),
     'appalachian': dict(n='The Appalachian Sunday Morning', of='Danny Hensley, Claxton, Tennessee', src=[('music', ['The Appalachian Sunday Morning, Danny Hensley'])], f=r'.', len=(105, 125), days=[6]),
     'mostly': dict(n='Mostly Music', of='KSAV', src=[('kskq', ['Mostly Music and the rest (KSAV)', 'Perfectly Frank (KSAV)'])], f=r'(?i)^ksav', len=(52, 62)),
-    'countdown': dict(n='Classic Countdown', of=WJZM, src=[('wjzm', None)], f=r'(?i)^cc ?\d{4}(?:edit)?\.mp3$', len=(48, 62), order='name'),
+    'countdown': dict(n='Classic Countdown', of=WJZM, src=[('wjzm', None)], f=r'(?i)^cc ?\d{4,8}(?:short)?\.mp3$', len=(28, 130), order='name'),
     'bigbroadcast': dict(n='The Big Broadcast', of=KDTH, src=[('kdth', ['Big Broadcast'])], f=r'(?i)bi[g ]*broadcast', len=(290, 345), days=[6]),
-    # Games
+    # The noon half hour, four o'clock, and what fills out an hour
+    'farm': dict(n='The farm report', of='Pam Jahnke, Wisconsin', src=[('features', ["Pam Jahnke's farm reports, Wisconsin"])], f=r'.', len=(2, 11)),
+    'bugs': dict(n="Let's Talk About Bugs, Amy!", of=WQXE, src=[('quicksie', ["Let's Talk About Bugs, Amy!"])], f=r'.', len=(3, 9)),
+    'pets': dict(n='Furever Friends', of=WQXE, src=[('quicksie', ['Furever Friends (pets to adopt)'])], f=r'(?i)furever', len=(2, 7)),
+    'chamber': dict(n='Chamber Matters', of=WQXE, src=[('quicksie', ['Chamber Matters'])], f=r'.', len=(2, 7)),
+    'newsmakers': dict(n='Newsmakers', of='KQAD in Luverne, Minnesota', src=[('korn', ['Newsmakers'])], f=r'.', len=(6, 14), skip=OFFICE + r'|pipeline|violence|crisis|measles'),
+    'science': dict(n='60-Second Science', of='Scientific American', src=[('science', None)], f=r'^sciam', len=(1, 2)),
+    # Games. KDTH calls baseball and basketball both HSBB: the month tells which.
+    'basketball': dict(n='High school basketball', of=KDTH, src=[('kdth', ['High school basketball', 'KDTH: everything else'])], f=r'(?i)hs?g?bb|gbb|wendys|gwc', len=(70, 160), months=(11, 12, 1, 2, 3), nn=1),
+    'football': dict(n='High school football', of=KDTH, src=[('kdth', ['High school football', 'KDTH: everything else'])], f=r'(?i)hsfb', len=(140, 210), months=(8, 9, 10, 11), nn=1),
+    'baseball': dict(n='High school baseball', of=KDTH, src=[('kdth', ['High school baseball', 'High school basketball', 'KDTH: everything else'])], f=r'(?i)bb', len=(100, 205), months=(5, 6, 7), nn=1),
+    'softball': dict(n='High school softball', of=KDTH, src=[('kdth', ['High school softball'])], f=r'(?i)hssb|ghsbb', len=(80, 140), months=(5, 6, 7), nn=1),
+    'volleyball': dict(n='High school volleyball', of=KORN, src=[('korn', ['High school volleyball'])], f=r'.', len=(55, 130), join='item', nn=1),
+    'legion': dict(n='Baseball', of=KORN, src=[('korn', ['Baseball: high school, Legion, state amateur'])], f=r'.', len=(80, 175), join='item', nn=1),
     # The 1970s White Sox (Matt's call of 22 Dec 2026), all 44 heard: 40 whole, one too faint to follow, and three that
     # stop before the last out or may.
     'sox': dict(n='Chicago White Sox baseball', of='the 1970s', src=[('games', ['Chicago White Sox games, the 1970s'])], f=r'.', skip=r'1978 04-13|1974 09-20|1978 04-15|1978 06-05', len=(95, 200), nn=1),
@@ -100,9 +119,20 @@ SHOWS = {
 
 
 def survey(part, data=DATA):
-    """A survey list's shows, by name."""
+    """A survey list's shows, by name; for 'science', the one item of 60-Second Science, from the survey that found it
+    (features.json.gz), an episode's date in its title."""
+    if part == 'science':
+        with gzip.open(os.path.join(data, 'features.json.gz'), 'rt', encoding='utf-8') as f:
+            read = json.load(f)['kinds']["Scientific American's 60-Second Science"]['read']
+        return {'60-Second Science': {'items': [{'id': i, 'files': [[x['name'], round(x['secs']), said_day(x['title']), int(x['private'])] for x in v['files']]} for i, v in read.items()]}}
     with gzip.open(os.path.join(data, f'kotw_{part}.json.gz'), 'rt', encoding='utf-8') as f:
         return json.load(f)['shows']
+
+
+def said_day(text):
+    """The date a title gives in words (Episode 1001 July 23, 2010), YYYY-MM-DD; None where there's none."""
+    m = re.search(r'(?i)(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? (\d\d?),? (\d{4})', text)
+    return f'{m[3]}-{MONTHS[m[1].lower()]:02d}-{int(m[2]):02d}' if m else None
 
 
 def file_day(name, how):
@@ -120,6 +150,11 @@ def natural(s):
     return [int(x) if x.isdigit() else x.lower() for x in re.split(r'(\d+)', s)]
 
 
+def plain(name):
+    """A file's name without its folder, its spaces and its marks, to tell the same recording posted twice."""
+    return re.sub(r'[\W_]+', '', re.sub(r'^.*/|\.\w+$', '', name)).lower()
+
+
 def weekday(day):
     return datetime.date.fromisoformat(day).weekday()
 
@@ -128,7 +163,7 @@ def episodes(key, surveys=None):
     """A show's episodes, in order: {'dt': its day or None, 'p': [(item, file, seconds), ...], 'secs': their sum}."""
     s, surveys = SHOWS[key], {} if surveys is None else surveys
     lo, hi = (60 * x for x in s['len'])
-    days, loose = {}, []
+    days, loose, whole = {}, [], []
     for part, names in s['src']:
         if part not in surveys:
             surveys[part] = survey(part)
@@ -137,9 +172,16 @@ def episodes(key, surveys=None):
             for it in (shows.get(name) or {}).get('items', []):
                 if it.get('stream_only') or it.get('error'):
                     continue
+                if s.get('join') == 'item':
+                    fs = [f for f in it.get('files', []) if not (len(f) > 3 and f[3]) and re.search(s['f'], f[0])]
+                    p = [(it['id'], f[0], f[1]) for f in sorted(fs, key=lambda f: natural(f[0]))]
+                    if lo <= sum(r[2] for r in p) <= hi and p not in [e['p'] for e in whole]:
+                        day = next((f[2] for f in fs if f[2] and re.fullmatch(r'\d{4}-\d\d-\d\d', f[2])), None)
+                        whole.append({'dt': day, 'p': p, 'secs': sum(r[2] for r in p)})
+                    continue
                 for f in it.get('files', []):
                     file, secs, day = f[0], f[1], f[2]
-                    if (len(f) > 3 and f[3]) or not re.search(s['f'], file) or (s.get('skip') and re.search(s['skip'], file)):
+                    if (len(f) > 3 and f[3]) or not re.search(s['f'], file) or (s.get('skip') and re.search(s['skip'], f"{file} {it.get('title', '')}")):
                         continue
                     if s.get('day'):
                         day = file_day(file, s['day'])
@@ -148,15 +190,17 @@ def episodes(key, surveys=None):
                         continue
                     if s.get('yrs') and day and not s['yrs'][0] <= int(day[:4]) <= s['yrs'][1]:
                         continue
+                    if s.get('months') and (not day or int(day[5:7]) not in s['months']):
+                        continue
                     if not lo <= secs <= hi:
                         continue
                     rec = (it['id'], file, secs)
                     if day and not s.get('order'):
                         if rec not in days.setdefault(day, []):
                             days[day].append(rec)
-                    elif rec not in loose:
+                    elif not any(plain(r[1]) == plain(file) and abs(r[2] - secs) <= 0.1 * secs for r in loose):  # posted twice, once
                         loose.append(rec)
-    out = []
+    out = sorted((e for e in whole if e['dt']), key=lambda e: e['dt']) + [e for e in whole if not e['dt']]
     for day in sorted(days):
         recs = days[day]
         if s.get('join'):  # a day's several files, one after another; the same file under two items once
