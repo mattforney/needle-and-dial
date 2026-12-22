@@ -387,7 +387,11 @@ class Day:
         self.t = self.on  # when the last sound was over
         for a, e, how, got in planned:
             getattr(self, how)(a * 60, min(e * 60, self.off), got)
-        self.rows = [r for r in self.rows if r[1] > self.on + 60]  # a tape's stretches from before the sign-on
+        self.rows = [r for r in self.rows if r[1] > self.on + 60]  # not a tape's stretches from before the sign-on
+        if self.rows and self.rows[0][0] < self.on + LY.JOIN:  # joined in progress, right after the anthem
+            (t, over, xs), begins = self.rows[0], self.on + LY.JOIN
+            gone = [n for n, x in enumerate(xs) if t + x['b'] - xs[0]['a'] > begins][0]
+            self.rows[0] = (begins, over, [dict(xs[gone], a=round(xs[0]['a'] + begins - t, 1)), *xs[gone + 1:]])
         self.gaps(air)
 
     def gaps(self, air):
@@ -523,9 +527,6 @@ class Day:
         if xs:
             lines, _ = LY.live(xs, lambda x: at + x['a'], marks(self.day, max(a, begins), e), begins, e - (0 if e == self.off else LY.TAIL))
             self.put(xs, lines)
-            t, over, first = self.rows[0]
-            if t < self.on + LY.JOIN < over:  # joined in progress, right after the anthem
-                self.rows[0] = (self.on + LY.JOIN, over, [dict(first[0], a=round(first[0]['a'] + self.on + LY.JOIN - t, 1)), *first[1:]])
 
     def slots(self):
         """The day's slots, a program each: [{'a', 'e', 'sh', 'dt', 'ep', 'p': [(recording, from, to, due)]}], seconds

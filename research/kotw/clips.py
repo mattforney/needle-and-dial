@@ -7,8 +7,9 @@ marks are copied out as a list to paste back.
 
     python3 research/kotw/clips.py [--out DIR] [--weeks N]     # writes DIR/kotw.html, from catalog/kotw.json's last N weeks
 
-A few of each show: where its own station's break was cut out, where KOTW breaks in at a song's or a sentence's end,
-and where a recording's own opening or end was cut. Which ones is chosen at random, the same each time for a week.
+One of each show, and more of those that stop the most: where its own station's break was cut out, where KOTW breaks in
+at a song's or a sentence's end, and where a recording's own opening or end was cut. Which ones is chosen at random, the
+same each time for a week.
 The recordings play from the Archive, as the radio's do, so the page lives on the site (a branch preview's build writes
 it, tools/build.py --preview, in listen/).
 """
@@ -29,7 +30,8 @@ import ndlib  # noqa: E402
 import page  # noqa: E402  (the commercials' page, whose look this has)
 
 BEFORE, AFTER = 8, 9  # seconds of a clip before the stop, and after the show's back
-EACH = {'cut': 2, 'stop': 1, 'open': 1, 'end': 1}  # clips of a show, at most, of each kind
+MOST = 40  # clips in all, about twelve minutes: one of every show, then more of those that stop the most
+ORDER = ('cut', 'stop', 'open', 'cut', 'end')  # a show's clips, the likeliest to be wrong first
 SAID = {'cut': 'Its own break, cut out', 'stop': 'KOTW breaks in here', 'open': 'Where it starts', 'end': 'Where it ends'}
 
 BODY = '''<h1>Where KOTW’s shows stop</h1>
@@ -122,16 +124,22 @@ def clips(cat, weeks):
                     found.setdefault((s['sh'], 'cut' if to > b + 3 else 'stop'), []).append({**base, 'at': at(due + b - a), 'a': [max(0, b - BEFORE), b], 'b': [to, to + AFTER]})
                 elif b < float(secs) - 5 and (not then or then[:2] != (item, file)):
                     found.setdefault((s['sh'], 'end'), []).append({**base, 'at': at(due + b - a), 'a': [max(0, b - BEFORE), b], 'b': None})
-    out, rng = [], random.Random(max(cat.get('weeks', {}), default=''))
-    for (key, kind), xs in found.items():
+    out, rng, queues, stops = [], random.Random(max(cat.get('weeks', {}), default='')), {}, {}
+    for (key, kind), xs in sorted(found.items()):
+        stops[key] = stops.get(key, 0) + len(xs)
         rng.shuffle(xs)
-        days = {}
+        episodes = {}
         for x in xs:  # of different episodes, first
-            days.setdefault(x['f'], x)
-        for x in list(days.values())[:EACH[kind]]:
-            out.append((list(KS.SHOWS).index(key), x['at'], {
-                'id': f"{x['f']}@{x['a'][1] if x['a'] else x['b'][0]:g}", 'n': x['n'], 'k': SAID[kind], 'w': f"{x['at']:%A} {x['at'].strftime('%-I:%M %p')}", 'o': f"first aired {x['dt']}" if x['dt'] else '',
-                'u': archive.download_url(x['i'], x['f']), 'f': x['f'], 'a': x['a'], 'b': x['b']}))
+            episodes.setdefault(x['f'], x)
+        queues.setdefault(key, {})[kind] = [*episodes.values()]
+    shows = sorted(queues, key=lambda key: (-stops[key], key))
+    for kind in ORDER:
+        for key in shows:
+            if queues[key].get(kind) and (len(out) < MOST or not any(k == key for k, _, _ in out)):
+                out.append((key, kind, queues[key][kind].pop(0)))
+    out = [(list(KS.SHOWS).index(key), x['at'], {
+        'id': f"{x['f']}@{x['a'][1] if x['a'] else x['b'][0]:g}", 'n': x['n'], 'k': SAID[kind], 'w': x['at'].strftime('%A %-d %b, %-I:%M %p'), 'o': f"first aired {x['dt']}" if x['dt'] else '',
+        'u': archive.download_url(x['i'], x['f']), 'f': x['f'], 'a': x['a'], 'b': x['b']}) for key, kind, x in out]
     return [x for _, _, x in sorted(out, key=lambda x: x[:2])]
 
 
