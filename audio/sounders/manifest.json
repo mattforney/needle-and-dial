@@ -2,6 +2,39 @@
  "note": "Each newscast's opens over its sounder, made by tools/jingles/beds.py sounders; approved: the day a take was heard and kept.",
  "stations": [
   {
+   "key": "nnd",
+   "call": "NND",
+   "name": "NND News Radio",
+   "bed": {
+    "identifier": "File:The Washington Post - Ceremonial Brass - United States Air Force Band.mp3",
+    "file": "post.mp3",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/The_Washington_Post_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Washington_Post_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+    "title": "The Washington Post",
+    "creator": "Ceremonial Brass, US Air Force Band",
+    "year": 1993,
+    "label": "Ceremonial Music (1993), track 6",
+    "rights": "A recording by the US Air Force's bands, public domain as the government's work. The march is John Philip Sousa's, published in 1889.",
+    "bed": "post",
+    "way": "ending",
+    "picked": "2026-12-21"
+   },
+   "clips": [
+    {
+     "id": "open",
+     "text": "NND News Radio, I'm Claire Whitmore.",
+     "file": "nnd/open.mp3",
+     "seconds": 4.64,
+     "voice": [
+      0.5,
+      2.64
+     ],
+     "lufs": -20.5,
+     "approved": "2026-12-21"
+    }
+   ]
+  },
+  {
    "key": "wempnews",
    "call": "WEMP",
    "name": "WEMP News",
