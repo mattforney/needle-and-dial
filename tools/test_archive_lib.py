@@ -102,6 +102,15 @@ q = [urllib.parse.parse_qs(urllib.parse.urlsplit(u).query) for u, _, _ in seen]
 check(got == [{'identifier': 'a', 'p': 1}, {'identifier': 'b', 'p': 1}], 'every page, each through post: ' + repr(got))
 check(q[0] == {'q': ['collection:x'], 'fields': ['identifier,title'], 'count': ['10000']} and q[1].get('cursor') == ['C1'], 'the query, then the cursor: ' + repr(q))
 
+# A query that matches more than it may is refused at its first page, not read to its end
+for most, pages in ((2, 2), (1, 1)):
+    archive.OPEN, seen = fake({'items': [{'identifier': 'a'}], 'cursor': 'C1', 'total': 2}, {'items': [{'identifier': 'b'}], 'total': 2})
+    try:
+        n = len(archive.scrape('collection:x', 'identifier', UA, most=most))
+    except ValueError as e:
+        n = str(e)
+    check(n == (2 if most == 2 else '2 items match, more than 1: collection:x') and len(seen) == pages, f'most={most}: {n!r}, {len(seen)} pages')
+
 # The advanced search: each field a fl[], most downloaded first
 archive.OPEN, seen = fake({'response': {'docs': [{'identifier': 'z'}]}})
 check(archive.search('title:(xmas)', 'identifier,title', UA, rows=50) == [{'identifier': 'z'}], 'the docs')

@@ -92,8 +92,8 @@ def get(url, tries=4):
     return archive.get(url, UA, tries=tries, post=scrub)
 
 
-def scrape(q, fields):
-    return archive.scrape(q, fields, UA, progress=True, post=scrub)
+def scrape(q, fields, most=None):
+    return archive.scrape(q, fields, UA, progress=True, most=most, post=scrub)
 
 
 def search(q, fields, rows=1000, pages=1):
