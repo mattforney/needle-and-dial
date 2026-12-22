@@ -88,11 +88,11 @@ def twins(recordings):
     """What each recording has in common with others of its station, or with itself a minute or more on, by its sentences'
     marks (research/kotw/measure.py's mark()), whatever group each was measured in: {'item/file': [[from, to], ...]}. One
     sentence in common is a host's habit; two or more, as many seconds apart in both, are a recording: a commercial, a
-    promo, the network's news."""
+    promo, the network's news. Not what's sung: two tapes can have the same song."""
     by, hits, found = {}, [], {}
     for n, x in enumerate(recordings):
-        for s, (_, _, mark) in zip(x['say'], x['how'], strict=True):
-            if mark:
+        for s, (_, _, mark), talk in zip(x['say'], x['how'], spoken(x), strict=True):
+            if mark and talk > 0:
                 by.setdefault((KS.SHOWS[x['sh']]['of'], mark), []).append((n, s[0], s[1]))
     for same in by.values():
         for k, (n, a, b) in enumerate(same if len(same) <= COMMON else []):
