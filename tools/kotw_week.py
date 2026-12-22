@@ -425,6 +425,22 @@ def own_clock(key, ep, points):
     return at if at is not None else None if named is None else named * 60
 
 
+def joined(t, over, xs, begins):
+    """A tape's stretch already under way at the sign-on, joined in progress: at the best place over the next few minutes, a
+    minute's wait counting as much as a place one worse. Commercials fill the wait, unless it's too short for a break: then
+    the tape comes in there at once, that far ahead of its clock. With no such place, it's joined at the very second it had
+    reached."""
+    at = xs[0]['a'] + begins - t  # what the tape had reached
+    waits = [(xs[n - 1]['q'] + (x['a'] - at) / 60, x['a'] - at, n) for n, x in enumerate(xs) if n and x['a'] >= at]
+    waits = [w for w in waits if w[1] <= LY.LONG - LY.JOIN and xs[-1]['b'] - xs[w[2]]['a'] >= LY.BRIEF]
+    if waits:
+        _, wait, n = min(waits)
+        begins, xs = begins + (int(wait) if LY.JOIN + wait >= LY.SHORT else 0), xs[n:]
+        return begins, begins + math.ceil(xs[-1]['b'] - xs[0]['a']), xs
+    n = next(n for n, x in enumerate(xs) if x['b'] > at)
+    return begins, over, [dict(xs[n], a=round(at, 1)), *xs[n + 1:]]
+
+
 class Day:
     """A day laid out from its plan's blocks: rows, a line for each stretch of sound, (when it starts, when it's over, its
     atoms), in seconds after midnight; and notes, what didn't fit."""
@@ -437,10 +453,8 @@ class Day:
         for a, e, how, got in planned:
             getattr(self, how)(a * 60, min(e * 60, self.off), got)
         self.rows = [r for r in self.rows if r[1] > self.on + 60]  # not a tape's stretches from before the sign-on
-        if self.rows and self.rows[0][0] < self.on + LY.JOIN:  # joined in progress, right after the anthem
-            (t, over, xs), begins = self.rows[0], self.on + LY.JOIN
-            gone = [n for n, x in enumerate(xs) if t + x['b'] - xs[0]['a'] > begins][0]
-            self.rows[0] = (begins, over, [dict(xs[gone], a=round(xs[0]['a'] + begins - t, 1)), *xs[gone + 1:]])
+        if self.rows and self.rows[0][0] < self.on + LY.JOIN:
+            self.rows[0] = joined(*self.rows[0], self.on + LY.JOIN)
 
     def gaps(self, air):
         """A feature in each stretch a show that ended early left without one, longer than a break should be: before the

@@ -565,7 +565,8 @@ catalogs hold no weeks yet.
   no break under 44 seconds or over five and a half minutes where it can be helped, no more than six in an hour, and no
   less than a minute of a show between two. A show too long for its hour goes without a stretch between two good places
   to stop, or without its end; one too short is filled out by a feature. A morning show and an all-day tape keep their
-  own clocks, so the time a host gives is right to a few minutes, and a feature fills five minutes or more their own
+  own clocks, so the time a host gives is right to a few minutes. One already under way at the sign-on comes in at the
+  best place of the next few minutes, after commercials (`joined()`). A feature fills five minutes or more their own
   breaks leave empty (one from near its own time of year, or pets for adoption from any); a ball game plays whole, the
   legal ID alone on the hour, unless the sunset ends it.
 - **Introductions** (Matt's call of 22 Dec 2026). Those shows say their own call letters and run their own towns' local

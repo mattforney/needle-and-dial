@@ -975,5 +975,18 @@
 ["Cooking with Julia, 2013-12-28", "131228GARLING", {"file": "131228 GARLING.mp3", "edges": [[1237.1, 1237.1]]}],
 ["Your Town, 2013-01-15", "1110KbndYourTown11513", {"file": "Yt130115Odot.mp3", "edges": [[285.3, 285.3]]}],
 ["Rockin' in Rhythm, 2019-01-10", "RockinInRhythm", {"file": "ksav-cummings-011019.mp3", "edges": [[1000.5, 1000.5], [2010.1, 2010.1]]}]
+],
+[
+["Good Morning Clarksville, 2014-12-24", "wjzm122414gmc", {"file": "wjzm122414gmc.mp3", "edges": [[null, 5741.6]]}],
+["Good Morning Clarksville, 2013-12-25", "122413gmc", {"file": "122413gmc.mp3", "edges": [[null, 5290.5]]}],
+["Standard Time, 2009-12-27", "WdwsStandardTimeDec.27th2009", {"file": "12-27-09WDWS1400AMChampaignIllinois0559CST.MP3", "edges": [[null, 5154.2]]}],
+["Oldies and soft hits, 2015-01-17", "scotty-hart-wlng-fm-sag-harbor-ny-january-17-2015-may-30-2015-unscoped", {"file": "Scotty Hart, WLNG-FM Sag Harbor, NY January 17, 2015-May 30, 2015 (Unscoped).mp3", "edges": [[2960.4, 2960.4], [5171.4, 5171.4], [6115.0, 6115.0]]}],
+["Oldies and soft hits, 2015-02-16", "chuck-mackin-wlng-fm-sag-harbor-ny-february-16-2015-unscoped", {"file": "Chuck Mackin, WLNG-FM Sag Harbor, NY February 16, 2015 Pt.1 (Unscoped).mp3", "edges": [[2051.9, 2051.9], [2902.4, null]]}],
+["Good Morning Clarksville, 2016-01-04", "wjzm010416gmc", {"file": "wjzm010416gmc.mp3", "edges": [[null, 4938.9]]}],
+["Your Town, 2012-12-27", "1110KbndYourTown122712", {"file": "Yt121227Both.mp3", "edges": [[611.5, 611.5]]}],
+["Voices of the Tri-States, 2019-12-30", "vottsdecember302019", {"file": "VOTTS-DECEMBER 30, 2019.mp3", "edges": [[285.2, 285.2]]}],
+["Tailgate Talk, 2016-01-02", "TailgateTalk01-02-16", {"file": "Tailgate Talk.mp3", "edges": [[1813.1, 1813.1]]}],
+["Standard Time, 2010-01-03", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "edges": [[null, 5582.5]]}],
+["Rockin' in Rhythm, 2019-01-10", "RockinInRhythm", {"file": "ksav-cummings-011019.mp3", "edges": [[1298.8, 1298.8], [2180.8, 2180.8]]}]
 ]
 ]

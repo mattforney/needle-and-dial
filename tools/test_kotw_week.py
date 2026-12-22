@@ -204,10 +204,26 @@ check(filled == {'pets': True, 'chamber': False}, f'a gap on 30 December filled 
 again = KW.Day(dt.date(2026, 12, 30), [], {})
 again.rows = [(33000, 33200, [{'key': 'pets'}])]
 check(not again.feature(33600, 34800, 45, Only('pets')) and again.feature(35100, 35900, 45, Only('pets')), 'pets for adoption twice in half an hour, or not even an hour after')
+
 for key, eps in ((k, KS.episodes(k, surveys)) for k in KS.SHOWS):
     for e in eps:
         said = KS.card(key, e['p'][0][1], titles.get(e['p'][0][0], ''))
         check(said and '|' not in said and len(said) < 160 and not re.search(r'\.mp3|_', said, re.I), f'{key} {e["dt"]}: its card says {said!r}')
+
+# ---- A tape under way at the sign-on comes in at a good place near it
+def tape(*stops):
+    """Its first 1,000 seconds, as the layout has them: the places it may stop, and what each costs."""
+    ends = [*stops, (1000, 0)]
+    return [{'a': a, 'b': b, 'q': q} for (a, _), (b, q) in zip([(0, 0), *ends], ends, strict=False)]
+
+
+for why, stops, want in (  # it was at its first second at 27000, and KOTW comes on at 27100
+        ('a song later, after commercials', [(150, 5), (260.5, 0.5)], (27260, 28000, 260.5)),
+        ('at once, a few seconds on', [(110.4, 1), (260, 0.5)], (27100, 27990, 110.4)),
+        ('at the second it had reached, with nowhere good for five minutes', [(90, 0.5), (430, 0.5)], (27100, 28000, 100)),
+        ('sooner than its last half minute', [(150, 6), (970, 0)], (27150, 28000, 150))):
+    t, over, xs = KW.joined(27000, 28000, tape(*stops), 27100)
+    check((t, over, xs[0]['a']) == want and xs[-1]['b'] == 1000, f"a tape under way at the sign-on is to come in {why}: {(t, over, xs[0]['a'])}, not {want}")
 
 # ---- The recognizer's words as sentences: one runs on from a segment to the next, unless someone pauses there
 Word, Segment = collections.namedtuple('Word', 'start end word probability'), collections.namedtuple('Segment', 'words')
