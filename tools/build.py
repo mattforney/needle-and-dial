@@ -418,6 +418,9 @@ if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'spots' / 'page.py').exi
     # dist/listen/spots.html and spots-kotw.html: the commercials and announcements for WEMP's breaks and KOTW's, to hear
     # and to mark any to leave out
     subprocess.run([sys.executable, str(ROOT / 'research' / 'spots' / 'page.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
+if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'kotw' / 'clips.py').exists():
+    # dist/listen/kotw.html: short clips of the places KOTW's drafted weeks stop their shows, to spot-check by ear
+    subprocess.run([sys.executable, str(ROOT / 'research' / 'kotw' / 'clips.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
 if '--next' in sys.argv[1:]:
     # dist/next.html: the live page with the station the catalog has and the snapshots don't yet (a new station,
     # before its first week) on the dial, with its levels, for trying it on a phone before it goes on the air.

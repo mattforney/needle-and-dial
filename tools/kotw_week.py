@@ -51,7 +51,8 @@ REST = 120  # days before a show's episode may air again
 
 # The weekday's half hour at 10:30, its hour at 11 and its music, Monday to Friday.
 HALF = ('horses', 'thrifty', 'playaction', 'father', 'campbell')
-MUSIC = ('wpxn', 'bps', 'jamboree', 'drjazz', 'mintz')
+MUSIC = ('wpxn', 'bps', ('jamboree', 'solidgold'), 'drjazz', 'mintz')
+TOWNS = ('wlng', 'maddaddy', 'kvik', 'kcln', 'wgqr', 'kinkel')  # every other Monday, one of these stations' tapes in WPXN's place
 NOON = ('bugs', 'pets', 'chamber', 'pets', 'bugs')  # the noon half hour's local feature, by weekday
 RECORDS = ('mostly', 'rhythm', 'swing', 'frank', 'dusty')  # Sunday's old records, an hour at a time
 FEATURES = ('yourtown', 'newsmakers', 'chamber', 'pets')  # what fills a stretch a show left by ending early
@@ -74,6 +75,11 @@ def eleven(day):
     return {1: ('valley',), 2: ('myb',), 3: ('coach',) if within(day, (8, 20), (11, 10)) else ('valley',), 4: ('markw',)}[wd]
 
 
+def music_of(day):
+    """The weekday's records, 1 to 4. Monday's are WPXN's days, in turn with a tape or two of another small town's station."""
+    return TOWNS if day.weekday() == 0 and ndlib.date_week(day.isoformat()) % 2 else MUSIC[day.weekday()]
+
+
 def blocks(day, on, off):
     """A day's blocks, in order, that the sun reaches between on and off (minutes after midnight, Central): (from, to, how,
     shows), the times in minutes too. how: 'hour', shows that fit their hours whole; 'live', a morning show or a day's tape
@@ -83,13 +89,13 @@ def blocks(day, on, off):
     episode nearest the day."""
     wd, T = day.weekday(), lambda h, m=0: h * 60 + m
     if wd < 5:
-        music, talk = MUSIC[wd], wd in (0, 3)  # Sports Talk's afternoons
+        music, talk = music_of(day), wd in (0, 3)  # Sports Talk's afternoons
         b = [(T(5, 30), T(6), 'hour', ['cmt', 'cmt']), (T(6), T(9), 'live', ['gmc']), (T(9), T(10), 'hour', ['dial']),
              (T(10), T(11), 'hour', [HALF[wd]]), (T(11), T(12), 'hour', [eleven(day)]),
              (T(12), T(13), 'hour', ['farm', 'history', NOON[wd], 'votts']), (T(13), T(16), 'live' if music == 'wpxn' else 'music', [music]),
              (T(16), T(16, 30), 'hour', ['harvey', 'kornsports', 'science'])]
         b.append((T(16, 20), T(18), 'hour', ['sportstalk']) if talk else (T(16, 20), T(18), 'music', [music]))
-        evening = 'cmt' if music == 'wpxn' else music
+        evening = 'cmt' if wd == 0 else music
         if within(day, (3, 14), (9, 26)):
             if wd in (1, 4) and within(day, (5, 24), (7, 31)):
                 b.append((T(18), T(21), 'game', [('baseball', 'softball') if wd == 1 else ('softball', 'baseball')]))
@@ -177,7 +183,7 @@ def plan(monday, air):
     out = []
     for day in day_of(monday):
         on, off = sun(day)
-        going = {}  # the day's records: what's left of the last show in the block before
+        going, station = {}, {}  # the day's records: what's left of the last show in the block before, and whose tapes a day of TOWNS has
         for a, e, how, shows in blocks(day, on, off):
             got, need = [], min(e, off + 5) - max(a, on - 15)
             for n, want in enumerate(shows):
@@ -185,9 +191,11 @@ def plan(monday, air):
                     # as many as the block holds, with its hours' news and commercials, less what's left from before
                     room = need - sum(x['secs'] for _, x, _ in got) / 60 - going.get(want, 0)
                     while room > 0:
-                        found = air.pick(want, day)
+                        found = (air.pick(station[want], day, fill=True) if want in station else None) or air.pick(want, day)
                         if not found:
                             break
+                        if want is TOWNS:
+                            station[want] = found[0]
                         got.append((*found, False))
                         air.aired(found[0], found[1]['p'], day)
                         room -= found[1]['secs'] / 60 * 1.12
