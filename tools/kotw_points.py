@@ -374,11 +374,13 @@ def own(x):
     return round(statistics.median(agree)) if len(agree) >= (3 if x['secs'] > 3600 else 2) else None
 
 
-def office(x):
-    """Whether an interview is with someone who holds an office or is running for one, by what's said in it: an office or an
-    election spoken of as it opens, or again and again in a few minutes of it, as when a second guest is one."""
-    at = [s[0] for s in x.get('say', []) if 'o' in s[3]] if x['sh'] in GUESTS else []
-    return bool(at) and (at[0] <= NAMED or any(b - a <= AWHILE for a, b in zip(at, at[OFTEN - 1:], strict=False)))
+def office(x, away=()):
+    """Whether an interview is with someone who holds an office or is running for one, by what's said in it, its cuts aside:
+    an office or an election spoken of as it opens, in a greeting later on, as a second guest comes in, or again and again
+    in a few minutes of it."""
+    says = [s for s in x.get('say', []) if not any(a <= s[0] < b for a, b in away)] if x['sh'] in GUESTS else []
+    at = [s[0] for s in says if 'o' in s[3]]
+    return bool(at) and (at[0] - says[0][0] <= NAMED or any('h' in s[3] and 'o' in s[3] for s in says) or any(b - a <= AWHILE for a, b in zip(at, at[OFTEN - 1:], strict=False)))
 
 
 def measured(data=DATA):
@@ -400,7 +402,7 @@ def points(x, clusters, heard=None, also=()):
         away = [[a, min(b, end)] for a, b in away if a < end] + [[end, round(x['secs'], 1)]]
     at = heard.get('own', own(x) if x['sh'] in OWN else None)
     ask = [] if 'cut' in heard else doubts(x, clusters, also)
-    out = heard.get('out', office(x))
+    out = heard.get('out', office(x, away))
     return {'d': x['secs'], 'cut': away, 'at': places(x['sh'], x, away), **({'own': at} if at is not None else {}), **({'ask': ask} if ask else {}), **({'out': True} if out else {})}
 
 
