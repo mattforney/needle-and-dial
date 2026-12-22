@@ -8,7 +8,9 @@ out (kotw_layout.py) and where a recording may stop (kotw_points.py).
     and the last ends in time. A tape that keeps its own clock is never ahead of it.
   - Over a year, each day's blocks follow one another from the sign-on to the sign-off, each show in them is one the
     survey found, and a game is in its season.
-  - Eight weeks in a row play no episode twice, and none with a politician or a candidate in its title.
+  - Eight weeks in a row play no episode twice, none with a politician or a candidate in its title, a holiday's morning
+    show only on that holiday, and never two weeks running a show as long to the second as the last (often the same one,
+    posted again).
   - A break is found where the evidence for it is, a show posted without its breaks has none and stops best where they
     were, and a tape's clock is what most of the times its hosts give agree on.
   - Every week in catalog/kotw.json passes the drafter's own checks, on recordings that are measured.
@@ -140,7 +142,7 @@ while day.year == 2027:
 surveys, air = {}, None
 for key in KS.SHOWS:
     check(len(KS.episodes(key, surveys)) > 0, f'{key}: the survey has no episode')
-air, seen, titles = KW.Airing(surveys), {}, KW.names(surveys)
+air, seen, titles, long = KW.Airing(surveys), {}, KW.names(surveys), {}
 office = re.compile(KS.OFFICE)
 for k in range(8):
     monday = (dt.date(2026, 12, 21) + dt.timedelta(days=7 * k)).isoformat()
@@ -149,6 +151,11 @@ for k in range(8):
             first = ep['p'][0][:2]
             check(first not in seen, f'{day}: {key} {first} again, aired {seen.get(first)}')
             seen[first] = day
+            if key == 'gmc' and (int(ep['dt'][5:7]), int(ep['dt'][8:])) in KW.HOLIDAYS:
+                check(ep['dt'][5:] == f'{day:%m-%d}', f"{day}: the morning show is {ep['dt']}'s")
+            if key in ('horses', 'danw', 'markw', 'tailgate', 'julia', 'garden'):  # once a week
+                check(long.get(key) != round(ep['secs']), f"{day}: {key} {ep['dt']} is as long, to the second, as the week before's")
+                long[key] = round(ep['secs'])
             if key in ('yourtown', 'newsmakers'):
                 check(not office.search(titles.get(first[0], '')), f'{day}: {key} has {titles.get(first[0])}')
 for key, eps in ((k, KS.episodes(k, surveys)) for k in KS.SHOWS):
