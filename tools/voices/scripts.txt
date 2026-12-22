@@ -577,17 +577,21 @@ trouble: Hometown Radio, eight-forty, KOTW. We're experiencing technical difficu
 # Its introductions (Matt's call of 22 Dec 2026, in the doc "KOTW's daytime lineup"): "From WKAC in Athens, Alabama, as it aired
 # in 2011." before each show from another town, every time; the swap shop's adds not to call, as its callers gave their own
 # numbers. A year's line for every year those shows aired in (tools/test_kotw_week.py holds the two together).
+pron: Barrington /bˈæɹɪŋtən/
 pron: Champaign /ʃæmpˈAn/
 pron: Chewelah /ʧəwˈilə/
 pron: Claxton /klˈækstən/
 pron: Decorah /dəkˈɔɹə/
+pron: DeKalb /dəkˈælb/
 pron: Elizabethtown /əlˈɪzəbəθtˌWn/
 pron: Gassaway /ɡˈæsəwˌA/
+pron: Greer /ɡɹˈɪɹ/
 pron: Hensley /hˈɛnzli/
 pron: Lebanon /lˈɛbənən/
 pron: Luverne /luvˈɜɹn/
 pron: Oregon /ˈɔɹəɡən/
 pron: Paxton /pˈækstən/
+pron: Sturgis /stˈɜɹʤəs/
 from wjzm: From WJZM in Clarksville, Tennessee,
 from wkac: From WKAC in Athens, Alabama,
 from kbnd: From KBND in Bend, Oregon,
@@ -608,6 +612,15 @@ from wgqr: From WGQR in Elizabethtown, North Carolina,
 from wnnj: From WNNJ in Newton, New Jersey,
 from whai: From WHAI in Greenfield, Massachusetts,
 from wrir: From WRIR in Richmond, Virginia,
+from wxxq: From WXXQ in Rockford, Illinois,
+from wow: From WOW in Omaha, Nebraska,
+from krcs: From KRCS in Sturgis, South Dakota,
+from kbcw: From KBCW in Brooklyn Park, Minnesota,
+from wolt: From WOLT in Greer, South Carolina,
+from kkow: From KKOW in Pittsburg, Kansas,
+from kclc: From KCLC in Saint Charles, Missouri,
+from wlbk: From WLBK in DeKalb, Illinois,
+from wsbs: From WSBS in Great Barrington, Massachusetts,
 from kchw: From KCHW in Chewelah, Washington,
 from bps: From the Bluegrass Preservation Society in Gassaway, West Virginia,
 from jamboree: From Out of the Woods Radio in Berkeley, California,
@@ -624,6 +637,7 @@ aired 1976: as it aired in nineteen seventy-six.
 aired 1977: as it aired in nineteen seventy-seven.
 aired 1978: as it aired in nineteen seventy-eight.
 aired 1979: as it aired in nineteen seventy-nine.
+aired 1990: as it aired in nineteen ninety.
 aired 1991: as it aired in nineteen ninety-one.
 aired 1992: as it aired in nineteen ninety-two.
 aired 1993: as it aired in nineteen ninety-three.
@@ -634,6 +648,8 @@ aired 1997: as it aired in nineteen ninety-seven.
 aired 1998: as it aired in nineteen ninety-eight.
 aired 1999: as it aired in nineteen ninety-nine.
 aired 2001: as it aired in two thousand one.
+aired 2002: as it aired in two thousand two.
+aired 2004: as it aired in two thousand four.
 aired 2005: as it aired in two thousand five.
 aired 2006: as it aired in two thousand six.
 aired 2008: as it aired in two thousand eight.

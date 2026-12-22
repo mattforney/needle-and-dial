@@ -44,6 +44,10 @@ TURNER = '''
 2021-04-12 2021-05-03 2021-05-10 2021-05-24 2021-05-31 2021-06-07 2021-06-14 2021-06-28 2021-07-12 2021-08-02
 2021-08-09 2021-11-01 2021-11-22 2021-12-13 2021-12-20 2021-12-27
 '''.split()
+# Country Music Time, posted two to five times over by several people under other names: one good copy of each show, by its number
+# or by the start of the code its file's name ends in (or is). The Navy's of 1951 and 1952, under the same name, aren't among them.
+CMT = (r'^CountryMusicTime\d+\w*\.|^country_music_time_\d+\.|^(?:c743c2|f52893|a744f5|0e4d77)'
+       r'| - (?:2266b7|55e42b|7d4620|0ee452|05b869|fb575a|74dff9|7ce50d|0af9b1|b33271|4d4f70|ad90c9|990761|3c2288|4509e2|0849ff|82bb27|50d64c|e8eb34)')
 MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
 
 # A show: its name; where it's from, as the card says it; the survey's lists its files are in (part, and the names of
@@ -100,16 +104,34 @@ SHOWS = {
     'jamboree': dict(n='The Country Jamboree', of='Berkeley, California', fr='jamboree', src=[('music', ['The Country Jamboree, Out of the Woods Radio'])], f=r'Jamboree', len=(24, 36), join=True, yrs=(2018, 2025)),
     'solidgold': dict(n='Solid Gold Country', of='Country records of the 1950s to the 1980s', src=[('music', ['Solid Gold Country'])], f=r'(?i)solid', len=(100, 180)),
     'cmt': dict(n='Country Music Time', of='the United States Air Force', src=[('music', ["Public-service country: Country Music Time, Country Cookin', Country Crossroads"])],
-                f=r'(?i)country.?music.?time', len=(13, 16), order='name'),
+                f=CMT, len=(12, 16), order='name'),
     'drjazz': dict(n="Swingin' with Dr. Jazz", of='KCHW in Chewelah, Washington', src=[('music', ["The Dr. Jazz Hour and Swingin' with Dr. Jazz, KCHW"])], f=r'SWDJ|DJH', len=(52, 62), order='number', title=r'(?:DJH|SWDJ) \d+ (.+)$'),
     'mintz': dict(n='Rock and Roll Memory Time', of='WHAI in Greenfield, Massachusetts', src=[('music', ['Aaron Mintz on WHAI'])], f=r'(?i)whai', len=(30, 100), join=r'(?:\d+[ -]+){2}\d\d[ -]+(\d)[ab]?\b', days=[6], title=r'(?i)^WHAI Aaron Mintz (.+?)(?: Unscoped)?$'),
     # The other Mondays' oldies: tapes of other small towns' stations, their own breaks in them
-    'wlng': dict(n='Oldies and soft hits', of='WLNG in Sag Harbor, New York', src=[('airchecks', None)], f=r'(?i)wlng', len=(35, 185)),
+    'wlng': dict(n='Oldies and soft hits', of='WLNG in Sag Harbor, New York', src=[('airchecks', None)], f=r'(?i)wlng', len=(35, 185), join=r'(?:pt\.? ?|10-19-99-)(\d)\b',
+                 on={'Chris Buckhout, Brian Bannon, Scotty Hart, WLNG-FM Sag Harbor, NY June 2-6-15, 2015 (Unscoped).mp3': '2015-06-02',  # three days of a month
+                     'Brian Bannon, Chuck Mackin, WLNG-FM Sag Harbor, NY June 23-24-30, 2015 (Unscoped).mp3': '2015-06-23'}),
     'maddaddy': dict(n='“Mad Daddy” Jack Corey', of='WKTX in Cortland, Ohio', src=[('airchecks', None)], f=r'(?i)mad daddy', len=(28, 95)),
     'kvik': dict(n='Oldies and soft hits', of='KVIK in Decorah, Iowa', src=[('features', ["Ottumwa's KOTM and Iowa's other airchecks"])], f=r'^FILE\d|^Cori Waters', len=(50, 65), order='name'),
     'kcln': dict(n='Oldies', of='KCLN in Clinton, Iowa', src=[('features', ["Ottumwa's KOTM and Iowa's other airchecks"])], f=r'^24\.mp3$', len=(230, 240)),
     'wgqr': dict(n='Beach music and oldies', of='WGQR in Elizabethtown, North Carolina', src=[('airchecks', None)], f=r'(?i)wgqr', len=(55, 85), join=r'(?:\d+[ -]+){2}\d\d[ -]+(\d)\b'),
     'kinkel': dict(n='Max Kinkel', of='WNNJ in Newton, New Jersey', src=[('airchecks', None)], f=r'^WNNJ.*Kinkel', len=(44, 95)),
+    # Every other Wednesday's: tapes of country stations, their own breaks in them too. A day of 00 is a month's, no day given.
+    'wxxq': dict(n='Hot country', of='WXXQ in Rockford, Illinois', src=[('airchecks', ['Country'])], f=r'(?i)^(?=.*wxxq).*uns?coped', len=(85, 130),
+                 on={'AIRCHECK WXXQ FM 98.5 FM ROCKFORD, IL 8pm-midnight September 1996 UNSCOPED.mp3': '1996-09-00'}),
+    'wow': dict(n='Radio Ranch', of='WOW in Omaha, Nebraska', fr='wow', src=[('airchecks', ['Country'])], f=r'\bWOW\b', len=(85, 100),
+                on={"1991-08-00 WOW Omaha aircheck 'Radio Ranch' Country Music (92min).mp3": '1991-08-00'}),
+    'krcs': dict(n='Country music', of='KRCS in Sturgis, South Dakota', src=[('airchecks', ['Country'])], f=r'KRCS', len=(85, 100)),
+    'kbcw': dict(n='Real country', of='KBCW in Brooklyn Park, Minnesota', src=[('airchecks', ['Country'])], f=r'KBCW', len=(80, 90)),
+    'wolt': dict(n='Country Earl', of='WOLT in Greer, South Carolina', src=[('airchecks', ['Country'])], f=r'WOLT', len=(75, 90), on={'WOLT Greer South Carolina - Country Earl.mp3': '2009-12-00'}),
+    'kkow': dict(n='Classic country', of='KKOW in Pittsburg, Kansas', src=[('airchecks', ['Country'])], f=r'KKOW', len=(60, 70)),
+    'kclc': dict(n='Bluegrass', of='KCLC in St. Charles, Missouri', src=[('airchecks', ['Country'])], f=r'KCLC', len=(175, 190),
+                 on={'057-KCLC 10 June 2002 (Bluegrass Show).mp3': '2002-06-10', '058-KCLC 12 June 2002 (Bluegrass Show).mp3': '2002-06-12'}),
+    # For KOTW's first week, once it has one: tapes of two other towns' full-service stations
+    'wlbk': dict(n='Small-town radio', of='WLBK in DeKalb, Illinois', src=[('airchecks', ['Other formats, unscoped'])], f=r'(?i)wlbk', skip=r'\(SCOPED\)', len=(55, 100),
+                 on={'AIRCHECK WLBK 1360am Dekalb, IL October 1991 Partyline Show Topic Sycamore Pumpkin festival Dick Kliesch UNSCOPED.mp3': '1991-10-23',
+                     'WLBK-AM Dekalb Illinois May 1995 MIDDAYS Mark Charvat Full service AC radio .mp3': '1995-05-00'}),
+    'wsbs': dict(n='Small-town radio', of='WSBS in Great Barrington, Massachusetts', src=[('airchecks', ['Other formats, unscoped'])], f=r'^WSBS', len=(50, 90)),
     # Saturday
     'clay': dict(n='Clay County Country Bluegrass', of='WNOI in Flora, Illinois', src=[('music', ['Clay County Country Bluegrass'])], f=r'.', len=(52, 68)),
     'coaches': dict(n='The Coaches Show', of=KDTH, src=[('kdth', ['Coaches Show and Key City College reports'])], f=r'(?i)^(?:HSCS|KCCS)|coaches', up=1, len=(48, 66)),
@@ -122,7 +144,8 @@ SHOWS = {
     'edge': dict(n='Edge of Americana', of='WRIR in Richmond, Virginia', src=[('americana', ['Edge of Americana, WRIR'])], f=r'.', up=1, len=(100, 125), yrs=(2009, 2012), title=r'(?i)^Edge of Americana - (.+)$'),
     'quizbowl': dict(n='Quiz Bowl', of=KORN, src=[('korn', ['Quiz Bowl'])], f=r'.', len=(2, 13), order='name', title=r'(?i)(\w[\w ]* vs\.? [\w ]+?)(?= Q107| Quiz|$)'),
     'genmills': dict(n='General Mills Radio Adventure Theater', of='CBS', src=[('drama', ['General Mills (CBS) Radio Adventure Theater'])], f=r'.', len=(34, 50), yrs=(1977, 1978), title=r'(?:\d{4}-\d\d-\d\d|^\d{6} \d\d) (.+)$'),
-    'riders': dict(n='Riders Radio Theater', of='Riders in the Sky', src=[('music', ['Riders Radio Theater'])], f=r'.', len=(24, 34), order='name', title=r'^(?:\d+|Riders Radio Theater(?: \d{4}(?:-\d\d-\d\d)?)?) (.+?)(?:\.mp3)?$'),
+    'riders': dict(n='Riders Radio Theater', of='Riders in the Sky', src=[('music', ['Riders Radio Theater'])], id=r'^riders-radio-theater$', f=r'.', skip=r'(?i)christmas', len=(24, 34), order='name',
+                   title=r'^(?:\d+|Bonus Episode) (.+?)(?:\.mp3)?$'),  # the one item with all of it
     # Sunday
     'standard': dict(n='Standard Time', of='WDWS in Champaign, Illinois', src=[('features', ['WDWS 1400, Champaign, Illinois: Standard Time'])], f=r'WDWS1400', len=(170, 220), days=[6]),
     'haysmill': dict(n='Hays Mill Church of Christ', of=WKAC, src=[('wkac', ['Hays Mill'])], f=r'.', len=(20, 34), days=[6]),
@@ -152,7 +175,8 @@ SHOWS = {
     'baseball': dict(n='High school baseball', of=KDTH, src=[('kdth', ['High school baseball', 'High school basketball', 'KDTH: everything else'])], f=r'(?i)bb', len=(100, 205), months=(5, 6, 7), nn=1, title=GAME,
                      on={'BHSBB 07-26-2018.mp3': '2016-07-26'}),  # posted three days after that
     'softball': dict(n='High school softball', of=KDTH, src=[('kdth', ['High school softball'])], f=r'(?i)hssb|ghsbb', len=(80, 140), months=(5, 6, 7), nn=1, title=GAME),
-    'volleyball': dict(n='High school volleyball', of=KORN, src=[('korn', ['High school volleyball'])], f=r'.', up=1, on={'Mitchell vs Yankton set 1 09-12.MP3': '2014-09-12', 'MheVsBv10908Game1.mp3': '2008-10-09'}, len=(55, 130), join='item', nn=1, title=GAME),
+    'volleyball': dict(n='High school volleyball', of=KORN, src=[('korn', ['High school volleyball'])], f=r'.', up=1, on={'Mitchell vs Yankton set 1 09-12.MP3': '2014-09-12', 'MheVsBv10908Game1.mp3': '2008-10-09', 'Mitchell vs Pierre 2nd Set 9-2-18.mp3': '2018-09-22'}, len=(55, 130), join='item', nn=1, title=GAME,
+                       skip=r'Huron.*/MheVs\.Pierre11-08|/MitchellVsSufuRooseveltVb\.mp3|/MheVsPierre11-08-08Game1Part1|/POSTMATCH #[24]'),  # another game's, or the same set twice
     'legion': dict(n='Baseball', of=KORN, src=[('korn', ['Baseball: high school, Legion, state amateur'])], f=r'.', up=1, len=(80, 175), join='item', nn=1, title=GAME),
     # The 1970s White Sox (Matt's call of 22 Dec 2026), all 44 heard: 39 whole, one too faint to follow, three that stop
     # before the last out, and a tape with halves of two games.
@@ -198,6 +222,25 @@ def plain(name):
     return re.sub(r'[\W_]+', '', re.sub(r'^.*/|\.\w+$', '', name)).lower()
 
 
+def inning(name):
+    """Which of a game's files one is: (the first of the sets, games or innings its name says it has, its part of it), each
+    0 where it says none, as a game's first file often doesn't. Set12 and 1st-3rd Innings are 1, Gm3pt2 (3, 2); the talk
+    after the game is last."""
+    if re.search(r'(?i)^(?:post ?(?:game|match)|reaction)', name):
+        return 99, 0
+    n, out = r'(\d|one|two|three|four|five)', []
+    for ways in ((rf'\b{n}(?:st|nd|rd|th)[^a-z]*(?:\d(?:st|nd|rd|th)[^a-z]*)*(?:set|inn)', rf'(?:set|game|gm|match|inn(?:ings?)?)s?[\W_]*{n}(?!-\d\d?-\d\d(?!-))', r'\b(\d)-\d inn'),
+                 (rf'(?:part|pt)[\W_]*{n}', r'\d[pm](\d)\b', r'\bm(\d)\b', r' #(\d)\.')):
+        m = next((m for w in ways for m in [re.search('(?i)' + w, name)] if m), None)
+        out.append(0 if not m else int(m[1]) if m[1].isdigit() else ('one', 'two', 'three', 'four', 'five').index(m[1].lower()) + 1)
+    return tuple(out)
+
+
+def same(p, q):
+    """Whether two items have the same files: their names, and as long to a couple of seconds."""
+    return len(p) == len(q) and all(a[1] == b[1] and abs(a[2] - b[2]) <= 2 for a, b in zip(p, q, strict=True))
+
+
 def in_order(recs, part=True):
     """A day's several files as one episode, in order: by their names, or by the number `part` finds in each, those
     without one last (or first, where no other is the first). The same file posted twice plays once; and of two sets of
@@ -223,6 +266,8 @@ def card(key, file, said=''):
     for text in (said, file) if s.get('title') else ():
         m = re.search(s['title'], text.replace('_', ' '))
         own = m and re.sub(r'(?i)\(?\b\d{1,2}[-/. ]\d{1,2}[-/. ]\d{2,4}\b\)?|\(fixed\)|\.mp3$', '', m[1]).strip(' -.,:')
+        if own and own.endswith('Goldscri'):  # its set's file names stop at 30 letters
+            own += 'pt'
         if own and ' ' not in own:  # BillieHoliday-LesterYoung
             own = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', own).replace('-', ' and ').replace('Lens Horne', 'Lena Horne')
         if own and own.isupper():  # HEMPSTEAD AT SENIOR
@@ -248,6 +293,11 @@ def starts(key, name):
         return 360
     m = re.search(r'(?i)(\d\d)(\d\d)c[sd]t', name)
     return int(m[1]) * 60 + int(m[2]) if m else None
+
+
+def aired_on(day):
+    """The date in an episode's day; the middle of the month where only that is known (1996-09-00)."""
+    return datetime.date.fromisoformat(re.sub('-00$', '-15', day))
 
 
 def weekday(day):
@@ -294,9 +344,9 @@ def episodes(key, surveys=None):
                 if it.get('stream_only') or it.get('error') or not re.search(s.get('id', ''), it['id']):
                     continue
                 if s.get('join') == 'item':
-                    fs = [f for f in it.get('files', []) if not (len(f) > 3 and f[3]) and re.search(s['f'], f[0])]
-                    p = [(it['id'], f[0], f[1]) for f in sorted(fs, key=lambda f: natural(f[0]))]
-                    if lo <= sum(r[2] for r in p) <= hi and p not in [e['p'] for e in whole]:
+                    fs = [f for f in it.get('files', []) if not (len(f) > 3 and f[3]) and re.search(s['f'], f[0]) and not (s.get('skip') and re.search(s['skip'], f"{it['id']}/{f[0]}"))]
+                    p = [(it['id'], f[0], f[1]) for f in sorted(fs, key=lambda f: (inning(f[0]), natural(f[0])))]
+                    if lo <= sum(r[2] for r in p) <= hi and not any(same(p, e['p']) for e in whole):  # a game posted twice, once
                         day = s.get('on', {}).get(fs[0][0]) or day_of(s, it, fs[0][0], next((f[2] for f in fs if f[2]), None))[0]
                         whole.append({'dt': day, 'p': p, 'secs': sum(r[2] for r in p)})
                     continue

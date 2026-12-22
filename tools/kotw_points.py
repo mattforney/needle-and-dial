@@ -45,7 +45,7 @@ WHOLE = {'bps', 'drjazz', 'jamboree', 'mostly', 'rhythm', 'swing', 'frank', 'dus
 ASKED, DOUBT = {'yourtown'}, 60
 # Shows that are mostly records: a song's end is the place to stop.
 RECORDS = {'bps', 'drjazz', 'jamboree', 'mostly', 'rhythm', 'swing', 'frank', 'dusty', 'countdown', 'appalachian', 'edge', 'cmt', 'solidgold', 'mintz', 'clay', 'standard', 'wpxn', 'bigbroadcast', 'riders',
-           'wlng', 'maddaddy', 'kvik', 'kcln', 'wgqr', 'kinkel'}
+           'wlng', 'maddaddy', 'kvik', 'kcln', 'wgqr', 'kinkel', 'wxxq', 'wow', 'krcs', 'kbcw', 'wolt', 'kkow', 'kclc', 'wlbk', 'wsbs'}
 NEWS = {'standard', 'wpxn', 'wlng', 'mintz'}  # tapes with a newscast in them, which KOTW's own takes the place of
 # Tapes whose hosts give the time: those that keep their own clock on KOTW (tools/kotw_week.py's 'live'), and an evening's
 # in several files, which play in the order of it.
@@ -69,6 +69,8 @@ HELLO = 9.0  # and where someone says hello, as a host coming back does, and eve
 LEAST, BRIEF = 20, 50  # the shortest break; and one shorter than this has to have been heard elsewhere, or be the host's word
 APART = {'valley': 125}  # the shortest stretch of show between two breaks, seconds: 25, or a show's own (Valley Talk's
 # station puts a network's commentary between two halves of a break)
+BOTTOM = {'turner': (1380, 1800)}  # a show whose station had the state's news between the halves of its break at the bottom of
+# the hour, and when that break's halves begin, seconds in: what's between them isn't the show either
 PAIRED, BETWEEN = 0.5, (45, 360)  # what's between "we'll be back" and "we're back", this many seconds apart, is likelier a break,
 FILLED, BARE = 0.3, 130  # where at least this much of it already looks like one, and no stretch longer than this (seconds) doesn't
 REJOIN = 45  # seconds from "we'll be right back" to "welcome back" where the break between was cut out of the file
@@ -181,14 +183,14 @@ def doubts(x, clusters):
 
 def breaks(key, x, clusters, news=False):
     """The stretches of a recording that aren't the show, by its measurements: a newscast's among them (news)."""
-    out, runs = [], again(x, clusters)
+    out, runs, (first, last) = [], again(x, clusters), BOTTOM.get(key, (0, 0))
     for a, b in split(*evidence(x, clusters, news)):
         heard = sum(max(0, min(b, v) - max(a, u)) for u, v in runs)
         said = any('b' in s[3] and abs(s[1] - a) < 12 for s in x.get('say', [])) or any('r' in s[3] and abs(s[0] - b) < 12 for s in x.get('say', []))
         if a > 1 and b < x['secs'] - 1 and (b - a < LEAST or (b - a < BRIEF and heard < (b - a) / 2 and not said)):
             continue
         a, b = edges(x, a, b)
-        if out and a - out[-1][1] < APART.get(key, 25):
+        if out and (a - out[-1][1] < APART.get(key, 25) or first <= out[-1][0] < a <= last):
             out[-1][1] = max(b, out[-1][1])
         else:
             out.append([a, b])

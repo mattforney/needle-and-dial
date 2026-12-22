@@ -335,4 +335,25 @@
 {"sh": "valley", "dt": "2012-08-21", "i": "082112KgalRadioValleyTalkAbcHousePumpkinHalfMarathon_willametteValley", "f": "082112KgalValleyTalkAbcHousePumpkinHalfMarathon_willametteLivingMagazine.mp3", "d": 3243},
 {"sh": "valley", "dt": "2012-08-22", "i": "082212KgalValleyTalkRhodesWardenInsurance_vetsHelpingVets", "f": "082212KgalValleyTalkRhodesWardenInsurance_vetsHelpingVetsPicnic_northwestArtAndAirFestival.mp3", "d": 3239},
 {"sh": "valley", "dt": "2012-08-23", "i": "082312KgalValleyTalkVetsHelpingVetsPicnic_oregonStateFair", "f": "082312KgalValleyTalkVetsHelpingVetsHqPicnic_oregonStateFair.mp3", "d": 2870},
-{"sh": "valley", "dt": "2012-08-27", "i": "082712KgalValleyTalkBootstrapEconomics_willametteValleySpeedway", "f": "082712BootstrapEconomics_willametteSpeedway.mp3", "d": 3241}]}]}
+{"sh": "valley", "dt": "2012-08-27", "i": "082712KgalValleyTalkBootstrapEconomics_willametteValleySpeedway", "f": "082712BootstrapEconomics_willametteSpeedway.mp3", "d": 3241}]},
+{"name":"WOLT in Greer, South Carolina; KKOW in Pittsburg, Kansas; KBCW in Brooklyn Park, Minnesota","hours":3.8,"files":[
+{"sh": "wolt", "dt": "2009-12-00", "i": "wolt-greer-south-carolina-country-earl", "f": "WOLT Greer South Carolina - Country Earl.mp3", "d": 4794},
+{"sh": "kkow", "dt": "2012-11-28", "i": "kkow-860-am-justin-clark-classic-country-pittsburg-ks-11-28-12", "f": "KKOW 860 AM Justin Clark Classic Country Pittsburg KS 11-28-12.mp3", "d": 3800},
+{"sh": "kbcw", "dt": "1991-10-14", "i": "kbcw-1470-oct-1991", "f": "KBCW 1470 Brooklyn Park MN 10-14-1991.mp3", "d": 5096}]},
+{"name":"WXXQ in Rockford, Illinois","hours":5.1,"files":[
+{"sh": "wxxq", "dt": "1996-08-02", "i": "aircheck-uncoped-mark-charvat-wxxq-fm-q-98.5-rockford-il-08.02.1996", "f": "AIRCHECK Uncoped Mark Charvat WXXQ FM Q98.5 Rockford IL 08.02.1996.mp3", "d": 5428},
+{"sh": "wxxq", "dt": "1996-09-00", "i": "aircheck-wxxq-fm-98.5-fm-rockford-il-8pm-midnight-september-1996-unscoped", "f": "AIRCHECK WXXQ FM 98.5 FM ROCKFORD, IL 8pm-midnight September 1996 UNSCOPED.mp3", "d": 5510},
+{"sh": "wxxq", "dt": "1997-07-25", "i": "wxxq-98.5-fm-rockford-freeport-il-country-aircheck-unscoped-steve-summers-jesse-", "f": "WXXQ 98.5 FM ROCKFORD FREEPORT IL  Country Aircheck (UNSCOPED) - Steve Summers, Jesse garcia JohnStrandon The Gerbil July25, 1997.mp3", "d": 7370}]},
+{"name":"KCLC in St. Charles, Missouri","hours":6.1,"files":[
+{"sh": "kclc", "dt": "2002-06-10", "i": "058-kclc-12-june-2002-bluegrass-show", "f": "057-KCLC 10 June 2002 (Bluegrass Show).mp3", "d": 10979},
+{"sh": "kclc", "dt": "2002-06-12", "i": "058-kclc-12-june-2002-bluegrass-show", "f": "058-KCLC 12 June 2002 (Bluegrass Show).mp3", "d": 11042}]},
+{"name":"WOW in Omaha, Nebraska; KRCS in Sturgis, South Dakota","hours":3.1,"files":[
+{"sh": "wow", "dt": "1991-08-00", "i": "1991-08-00-wow-omaha-aircheck-radio-ranch-country-music-92min", "f": "1991-08-00 WOW Omaha aircheck 'Radio Ranch' Country Music (92min).mp3", "d": 5566},
+{"sh": "krcs", "dt": "1991-08-09", "i": "1991-08-09-krcs-sturgis-sd-country-radio-bobby-gay-c-90", "f": "1991-08-09 KRCS Sturgis SD country radio [Bobby Gay] C-90.mp3", "d": 5555}]},
+{"name":"WLBK in DeKalb, Illinois; WSBS in Great Barrington, Massachusetts","hours":7.3,"files":[
+{"sh": "wlbk", "dt": "1990-04-28", "i": "wlbk-wdek-de-kalb-il-silmulcast-dekalb-radio-auction-april-28-1990-mark-baldin-c", "f": "WLBK WDEK DeKalb, IL  Silmulcast Dekalb Radio Auction April 28, 1990 Mark Baldin Charvat Ken Huske Dave bavido Mayor Greg Sparrow .mp3", "d": 3429},
+{"sh": "wlbk", "dt": "1991-10-23", "i": "aircheck-wlbk-1360am-dekalb-il-october-1991-partyline-show-topic-sycamore-pumpki", "f": "AIRCHECK WLBK 1360am Dekalb, IL October 1991 Partyline Show Topic Sycamore Pumpkin festival Dick Kliesch UNSCOPED.mp3", "d": 3769},
+{"sh": "wlbk", "dt": "1995-05-00", "i": "wlbk-am-dekalb-illinois-may-1995-middays-mark-charvat-full-service-ac-radio", "f": "WLBK-AM Dekalb Illinois May 1995 MIDDAYS Mark Charvat Full service AC radio .mp3", "d": 5706},
+{"sh": "wsbs", "dt": "2004-01-08", "i": "wsbs-01082004", "f": "WSBS 01082004.mp3", "d": 5202},
+{"sh": "wsbs", "dt": "2004-10-14", "i": "wsbs-nick-and-tom-october-2004", "f": "WSBS Nick and Tom October 2004.mp3", "d": 3017},
+{"sh": "wsbs", "dt": "2005-02-15", "i": "wsbs-nick-and-tom-february-2005", "f": "WSBS Nick and Tom February 2005.mp3", "d": 5048}]}]}

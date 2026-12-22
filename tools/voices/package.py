@@ -219,7 +219,7 @@ def say(text, call, pron=None, lang='a', others=False):
     own IDs; any station's (others) in a line that names one from another town."""
     for words, ph in (pron or {}).items():
         text = re.sub(rf"(?<![\w\[])({re.escape(words)})(?![\w\]])", rf"[\1](/{ph[lang]}/)", text)
-    return spoken(re.sub(r'\b[KW][A-Z]{3}\b' if others else rf'\b{call}\b', lambda m: ' '.join(m[0]), text))
+    return spoken(re.sub(r'\b[KW][A-Z]{2,3}\b' if others else rf'\b{call}\b', lambda m: ' '.join(m[0]), text))
 
 
 def level(wav, mp3, rate='96k'):

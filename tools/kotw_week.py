@@ -55,9 +55,10 @@ AGAIN = 21  # days' distance added to an episode as long, to the second, as one 
 HALF = ('horses', 'thrifty', 'playaction', 'father', 'campbell')
 MUSIC = ('wpxn', 'bps', ('jamboree', 'solidgold'), 'drjazz', 'mintz')
 TOWNS = ('wlng', 'maddaddy', 'kvik', 'kcln', 'wgqr', 'kinkel')  # every other Monday, one of these stations' tapes in WPXN's place
+COUNTRY = ('wxxq', 'wow', 'krcs', 'kbcw', 'wolt', 'kkow', 'kclc')  # and every other Wednesday one of these country stations' first, the weeks between
 NOON = ('bugs', 'pets', 'chamber', 'pets', 'bugs')  # the noon half hour's local feature, by weekday
 RECORDS = ('mostly', 'rhythm', 'swing', 'frank', 'dusty')  # Sunday's old records, an hour at a time
-KIN = {k: want for want in (*MUSIC, TOWNS, RECORDS) if isinstance(want, tuple) for k in want}  # the shows one day's records are from, where they're several
+KIN = {k: want for want in (*MUSIC, TOWNS, COUNTRY, RECORDS) if isinstance(want, tuple) for k in want}  # the shows one day's records are from, where they're several
 FEATURES = ('yourtown', 'newsmakers', 'chamber', 'pets')  # what fills a stretch a show left by ending early
 GAMES = {5: (((8, 25), (11, 10), 'football'), ((12, 1), (3, 8), 'basketball'), ((4, 1), (8, 15), 'legion')),  # Saturday's and Sunday's game, by season
          6: (((4, 1), (10, 7), 'sox'), ((10, 8), (11, 25), 'volleyball'), ((12, 1), (3, 8), 'basketball'))}
@@ -69,18 +70,25 @@ def within(day, a, b):
     return a <= x <= b if a <= b else x >= a or x <= b
 
 
+def odd(day):
+    """Whether a day is in one of the schedule's odd weeks: what takes turns, takes them by the week."""
+    return ndlib.date_week((day - dt.timedelta(days=day.weekday())).isoformat()) % 2 == 1
+
+
 def eleven(day):
     """The weekday's hour at 11. Monday's is the mayor's show, and the one Dan Williams kept up after it, in turn with Ali
     Turner's; Thursday's is a football coach's in season, and Valley Talk the rest of the year, as on Tuesday."""
     wd = day.weekday()
     if wd == 0:
-        return ('mayor', 'danw') if ndlib.date_week(day.isoformat()) % 2 == 0 else ('turner',)
+        return ('turner',) if odd(day) else ('mayor', 'danw')
     return {1: ('valley',), 2: ('myb',), 3: ('coach',) if within(day, (8, 20), (11, 10)) else ('valley',), 4: ('markw',)}[wd]
 
 
 def music_of(day):
-    """The weekday's records, 1 to 4. Monday's are WPXN's days, in turn with a tape or two of another small town's station."""
-    return TOWNS if day.weekday() == 0 and ndlib.date_week(day.isoformat()) % 2 else MUSIC[day.weekday()]
+    """The weekday's records, 1 to 4, a list of shows. Monday's are WPXN's days, in turn with a tape or two of another small
+    town's station; Wednesday's two shows of country have an old tape of a country station before them every other week."""
+    wd = day.weekday()
+    return [TOWNS] if wd == 0 and odd(day) else [COUNTRY, MUSIC[wd]] if wd == 2 and not odd(day) else [MUSIC[wd]]
 
 
 def blocks(day, on, off):
@@ -95,10 +103,10 @@ def blocks(day, on, off):
         music, talk = music_of(day), wd in (0, 3)  # Sports Talk's afternoons
         b = [(T(5, 30), T(6), 'hour', ['cmt']), (T(6), T(9), 'live', ['gmc']), (T(9), T(10), 'hour', ['dial']),
              (T(10), T(11), 'hour', [HALF[wd]]), (T(11), T(12), 'hour', [eleven(day)]),
-             (T(12), T(13), 'hour', ['farm', 'history', NOON[wd], 'votts']), (T(13), T(16), 'live' if music == 'wpxn' else 'music', [music]),
+             (T(12), T(13), 'hour', ['farm', 'history', NOON[wd], 'votts']), (T(13), T(16), 'live' if music == ['wpxn'] else 'music', music),
              (T(16), T(16, 30), 'hour', ['harvey', 'kornsports', 'science'])]
-        b.append((T(16, 20), T(18), 'hour', ['sportstalk']) if talk else (T(16, 20), T(18), 'music', [music]))
-        evening = 'cmt' if wd == 0 else music
+        evening = {0: 'bps', 2: 'edge'}[wd] if wd in (0, 2) and off >= T(17, 30) else music[-1]  # a second show for a long Wednesday
+        b.append((T(16, 20), T(18), 'hour', ['sportstalk']) if talk else (T(16, 20), T(18), 'music', [evening]))
         if within(day, (3, 14), (9, 26)):
             if wd in (1, 4) and within(day, (5, 24), (7, 31)):
                 b.append((T(18), T(21), 'game', [('baseball', 'softball') if wd == 1 else ('softball', 'baseball')]))
@@ -160,7 +168,7 @@ class Airing:
                 rank = 0 if last is None else 1 if (day - last).days >= REST else 2
                 if rank == 2 and fill:
                     continue
-                near = (apart(day, dt.date.fromisoformat(e['dt'])) + (AGAIN if round(e['secs']) in lately else 0), e['dt']) if e['dt'] else (60 + (n - at - 1) % len(eps) / 1000, '')
+                near = (apart(day, KS.aired_on(e['dt'])) + (AGAIN if round(e['secs']) in lately else 0), e['dt']) if e['dt'] else (60 + (n - at - 1) % len(eps) / 1000, '')
                 cost = (rank, last.toordinal() if rank == 2 else 0, *near)
                 if best is None or cost < best[0]:
                     best = (cost, key, e)
@@ -177,7 +185,7 @@ def apart(day, was):
 
 def in_season(day, ep):
     """Whether an episode is near enough its own time of year to fill out an hour."""
-    return not ep['dt'] or apart(day, dt.date.fromisoformat(ep['dt'])) <= SEASON
+    return not ep['dt'] or apart(day, KS.aired_on(ep['dt'])) <= SEASON
 
 
 def day_of(monday):
@@ -198,7 +206,7 @@ def fits(how, shows, want, a, e, on, off):
 def strips(monday, air):
     """The shows a week has on several days, their episodes given out together: each day's nearest, then two days' changed
     places wherever that brings them nearer their own dates (Christmas Eve's to Christmas Eve). {(day, from, show): (show, episode)}."""
-    at, out, far = {}, {}, lambda slot, x: apart(slot[0], dt.date.fromisoformat(x[1]['dt']))
+    at, out, far = {}, {}, lambda slot, x: apart(slot[0], KS.aired_on(x[1]['dt']))
     for day in day_of(monday):
         on, off = sun(day)
         for a, e, how, shows in blocks(day, on, off):
@@ -248,7 +256,10 @@ def plan(monday, air):
                         got.append((*found, False))
                         air.aired(found[0], found[1]['p'], day)
                         room -= found[1]['secs'] / 60 * 1.12
-                    going[want] = -room
+                        if want is COUNTRY:  # one tape: there are ten
+                            break
+                    if want is not COUNTRY:
+                        going[want] = -room
                     continue
                 found = given.get((day, a, want)) or air.pick(want, day, fits(how, shows, want, a, e, on, off))
                 if found:
