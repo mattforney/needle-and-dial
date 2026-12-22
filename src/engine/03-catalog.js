@@ -92,7 +92,7 @@ function parseCatalog(C) {
   // Each tape keeps its own, out of the way of what copies a tape into a segment, so holding a tape out keeps the rest's.
   if (M.ends && M.ends.length === P.tapes.length) P.tapes.forEach((x, j) => Object.defineProperty(x, 'ends', { value: M.ends[j], enumerable: false }));
   // A news and talk station's week (type 'talk', src/engine/06-talk.js), a catalog of its own under its key: its shows
-  // (sh: each one's name n, host a and clock c), its grid's slots (sl: each a show sh from a to e, seconds into the week,
+  // (sh: each one's name n, host a and clock c, and the lines that introduce another town's, fr and af, 02-breaks.js), its grid's slots (sl: each a show sh from a to e, seconds into the week,
   // the night's episode p, its recordings in order, "file|seconds|title" from item i, or "file|seconds|title|from|to" for a
   // stretch of one, each due seconds after the slot's start where the show takes its own breaks, and the date it aired,
   // dt), and its fill for the breaks (fl: commercials, ad, and public service announcements, psa, by their kind k, each

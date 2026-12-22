@@ -286,6 +286,13 @@ const fine = [brk(2, 'legal-1 and the chime', 'id'), brk(4, 'sweeper-1 and the c
   const r = check(synth({ edit: breaks(...fine, unready, tooLong) }));
   expect('promos: not ready on time, or too long for a whole break, fail', !r.breaks.ok && /WGPN promo-tonight-et wasn't ready in time, so a sweeper took its break/.test(r.report) && /WGPN promo-dollar-et doesn't fit a whole break \(10 s\)/.test(r.report), r);
 }
+// Introductions (KOTW's, before another town's show): a break as a promo is, listed on a line of their own.
+{
+  const unready = brk(16, 'sweeper-2 and the chime', 'imaging', 0, [[-0.01, "WGPN imaging at 0 of 10 s: from-sox+aired-1977 wasn't ready, a sweeper instead"]]);
+  const r = check(synth({ edit: breaks(...fine, brk(12, 'from-wkac+aired-2011+after-dial and the chime'), brk(14, 'promo-science-et')) })), f = check(synth({ edit: breaks(...fine, unready) }));
+  expect('introductions: played', r.breaks.ok && /Introductions {4}1 played \(from-wkac\+aired-2011\+after-dial\)$/m.test(r.report) && /Promos {11}1 played \(promo-science-et\)$/m.test(r.report), r);
+  expect('introductions: not ready on time fails', !f.breaks.ok && /WGPN from-sox\+aired-1977 wasn't ready in time, so a sweeper took its break/.test(f.report) && !/Promos/.test(f.report), f);
+}
 // The soft legal ID (builds from 4 Dec on): read over the music at the top of the hour, mixed in or from the second
 // player; a stop by the listener is counted, a refusal or a take not ready fails.
 {

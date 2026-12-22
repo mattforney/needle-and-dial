@@ -13,6 +13,8 @@ out (kotw_layout.py) and where a recording may stop (kotw_points.py).
     posted again).
   - A break is found where the evidence for it is, a show posted without its breaks has none and stops best where they
     were, and a tape's clock is what most of the times its hosts give agree on.
+  - Every town and year the shows from other towns can be introduced by has its line in the announcer's scripts, each line
+    there is some show's, and the recordings approved so far fit the break before a show.
   - Three whole weeks drafted, what isn't measured on made-up points, pass the drafter's own checks and play through the
     engine as they were laid out (tools/test_kotw_air.js): the winter's shortest days, the week the clocks change in, and
     one whose sunrise is about the top of the hour and whose ball games run up to the sunset.
@@ -38,6 +40,8 @@ import kotw_points as KP  # noqa: E402
 import kotw_shows as KS  # noqa: E402
 import kotw_week as KW  # noqa: E402
 import ndlib  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'voices'))
+import package as VP  # noqa: E402
 
 fails = []
 
@@ -241,6 +245,26 @@ with multiprocessing.get_context('fork').Pool(len(WHOLE)) as pool:
     for monday, wrong in zip(WHOLE, pool.map(whole, WHOLE, chunksize=1), strict=True):
         for bad in wrong:
             check(False, f'the week of {monday}, drafted whole: {bad}')
+
+# ---- The introductions: "From WKAC in Athens, Alabama," "as it aired in twenty-eleven."
+_, blocks, problems = VP.read_scripts()
+lines = next(b['lines'] for b in blocks if b['station']['key'] == 'kotw')
+asked, air = {'from': set(), 'aired': {'archive'}, 'after': set()}, KW.Airing(surveys)
+for key in KS.SHOWS:
+    town, after = KS.town(key) or (None, None)
+    if town:
+        asked['from'].add(town)
+        asked['after'] |= {after} - {None}
+        asked['aired'] |= {e['dt'][:4] for e in air.episodes(key) if e['dt']}
+for kind, want in asked.items():
+    have = {L['name'] for L in lines if L['kind'] == kind}
+    check(have == want, f'scripts.txt, KOTW\'s "{kind}" lines: none for {sorted(want - have)}; no show asks for {sorted(have - want)}')
+engine = ndlib.engine_source()
+near, apart, tail = (float(re.search(rf'\b{n} = ([\d.]+)', engine)[1]) for n in ('INTRO_JOIN', 'PROMO_JOIN', 'ANN_TAIL'))
+with open(os.path.join(ROOT, 'audio', 'announcements', 'manifest.json'), encoding='utf-8') as f:
+    clips = [c for s in json.load(f)['stations'] if s['key'] == 'kotw' for c in s['clips'] if c.get('approved')]
+long = {k: max((c['voice'][1] - c['voice'][0] for c in clips if c['kind'] == k), default=0) for k in asked}
+check(sum(long.values()) + near + apart + tail + 0.3 <= LY.LINER, f"an introduction could run {sum(long.values()) + near + apart + tail + 0.3:.1f} s, past the {LY.LINER} s before a show")
 
 # ---- What's in the catalog
 known = KW.read_points()

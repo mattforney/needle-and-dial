@@ -6,6 +6,7 @@
 //   - the week is whole, each segment after the last;
 //   - every stretch of a show sounds at the second the draft gives it, and stops where the draft stops it (a ball game
 //     stops for the legal ID alone; sign-on joins a show in progress);
+//   - the break before a show from another town introduces it, by its town and the year it aired;
 //   - KOTW News airs once at each of its times the sun is up for, Monday to Friday, but for one in a game;
 //   - no stretch of a day goes more than QUIET seconds on the interval signal, what the breaks have when nothing fits.
 //
@@ -27,7 +28,7 @@ const cat = JSON.parse(fs.readFileSync(process.argv[2] || path.join(ROOT, 'catal
 const table = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'stations.json'), 'utf8')), line = (table.stations || table).find((s) => s.key === 'kotw');
 const S = Object.assign({ news: 'kotwnews', newsAt: TIMES }, line);
 const mondays = process.argv.length > 3 ? process.argv.slice(3) : Object.keys(cat.weeks || {}).sort();
-let pieces = 0, newscasts = 0, longest = 0;
+let pieces = 0, newscasts = 0, longest = 0, introduced = 0;
 for (const monday of mondays) {
   const week = weekOf(monday), base = weekStart(week), L = weekLen(week), slots = cat.weeks[monday];
   const central = (x) => new Date((base + x + centralOffset(base + x) * 60) * 1000), dayOf = (x) => central(x).toISOString().slice(0, 10);
@@ -55,6 +56,10 @@ for (const monday of mondays) {
       if (g && g.s + (g.lead || 0) !== at) bad(`${of}: sounds at ${clock(g.s + (g.lead || 0))}`);
       if (!show.nn && Math.abs((g || late).out - to) > 1.5) bad(`${of}: stops at ${(g || late).out} s of its recording, not ${to}`);
     }
+    const first = segs.findIndex((g) => g.k === 'prog' && g.id === s.p[0].i && g.s + g.d > s.a && g.s < s.e), liner = segs[first - 1] || {}; // the break its first sound follows
+    const said = JSON.stringify(liner.fr || null), want = JSON.stringify(show.fr ? [show.fr, (s.dt || '').slice(0, 4), show.af || ''] : null);
+    if (liner.k !== 'imaging' || said !== want) bad(`${clock(s.a)} ${s.sh}: introduced as ${said} (${liner.k}), not ${want}`);
+    introduced += show.fr ? 1 : 0;
   }
   const own = segs.filter((g) => g.k === 'news' && g.nw === `${S.news}-day`).map((g) => g.s);
   for (let i = 0; i < 7; i++) {
@@ -76,5 +81,5 @@ for (const monday of mondays) {
     if (run > QUIET) bad(`${clock(g.s)}: ${run} s of the interval signal`);
   }
 }
-console.log(fail ? `${fail} failures` : mondays.length ? `KOTW on the air: ${mondays.length} week${mondays.length > 1 ? 's' : ''}, ${pieces} stretches of its shows each at its second, ${newscasts} newscasts, at most ${longest} s of the interval signal at once: all held` : 'KOTW on the air: no week is drafted yet');
+console.log(fail ? `${fail} failures` : mondays.length ? `KOTW on the air: ${mondays.length} week${mondays.length > 1 ? 's' : ''}, ${pieces} stretches of its shows each at its second, ${introduced} of its programs introduced, ${newscasts} newscasts, at most ${longest} s of the interval signal at once: all held` : 'KOTW on the air: no week is drafted yet');
 process.exit(fail ? 1 : 0);

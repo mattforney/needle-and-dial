@@ -219,9 +219,11 @@ function buildTalk(S, week, P) {
   // A show on its own points, from t to E: each recording due at its point, the breaks between them.
   const ownSlot = (sl, E) => {
     const recs = sl.items, T0 = t, endOf = (x) => (x.out != null ? x.out : (x.skip || 0) + x.d - (x.lead || 0));
+    const sh = shows[sl.sh] || {}, from = sh.fr ? [sh.fr, (sl.dt || '').slice(0, 4), sh.af || ''] : null;
     let pi = 0;
-    // A piece: recording x from position a to b, its load gap first.
-    const piece = (x, a, b) => { const lead = x.lead || 0, p = pi++; push(Object.assign({}, x, { skip: a, out: b, lead, pi: p, s0: x.skip || 0, e0: endOf(x) }, p ? {} : { at0: T0 }), lead + Math.ceil(b - a)); };
+    // A piece: recording x from position a to b, its load gap first. The liner before another town's show introduces it:
+    // the town, the year it aired, and what goes after them (02-breaks.js introTake).
+    const piece = (x, a, b) => { const lead = x.lead || 0, p = pi++, g = segs[segs.length - 1]; if (!p && from && g && g.k === 'imaging') g.fr = from; push(Object.assign({}, x, { skip: a, out: b, lead, pi: p, s0: x.skip || 0, e0: endOf(x) }, p ? {} : { at0: T0 }), lead + Math.ceil(b - a)); };
     // The air from t to U: fill, the legal ID at each top of the hour from now to U, and the liner where the show
     // comes back (liner); a break inside the show is the show's (pi -1).
     const gapTo = (U, liner) => {
