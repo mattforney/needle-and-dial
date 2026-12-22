@@ -14,6 +14,7 @@ The recordings play from the Archive, as the radio's do, so the page lives on th
 it, tools/build.py --preview, in listen/).
 """
 import argparse
+import calendar
 import datetime as dt
 import json
 import os
@@ -103,6 +104,12 @@ show();
 '''
 
 
+def day(date):
+    """A catalog's date as the page says it: "24 December 2014", or "December 2009" for one whose day isn't known (-00)."""
+    y, m, d = map(int, date.split('-'))
+    return f"{d or ''} {calendar.month_name[m]} {y}".strip()
+
+
 def clips(cat, weeks):
     """The clips of the catalog's last weeks: {'n': show, 'k': what it is, 'w': when KOTW stops it, 'a': [from, to] before
     the stop, 'b': after the show's back, either None where the recording's own opening or end was cut}."""
@@ -138,7 +145,7 @@ def clips(cat, weeks):
             if queues[key].get(kind) and (len(out) < MOST or not any(k == key for k, _, _ in out)):
                 out.append((key, kind, queues[key][kind].pop(0)))
     out = [(list(KS.SHOWS).index(key), x['at'], {
-        'id': f"{x['f']}@{x['a'][1] if x['a'] else x['b'][0]:g}", 'n': x['n'], 'k': SAID[kind], 'w': x['at'].strftime('%A %-d %b, %-I:%M %p'), 'o': f"first aired {x['dt']}" if x['dt'] else '',
+        'id': f"{x['f']}@{x['a'][1] if x['a'] else x['b'][0]:g}", 'n': x['n'], 'k': SAID[kind], 'w': x['at'].strftime('%A %-d %b, %-I:%M %p'), 'o': f"first aired {day(x['dt'])}" if x['dt'] else '',
         'u': archive.download_url(x['i'], x['f']), 'f': x['f'], 'a': x['a'], 'b': x['b']}) for key, kind, x in out]
     return [x for _, _, x in sorted(out, key=lambda x: x[:2])]
 
