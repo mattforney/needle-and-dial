@@ -112,11 +112,13 @@ for (const [name, cmd, o = {}] of list) {
 
 if (!done.some(([s]) => s === 'FAIL')) joinAll();
 for (const job of bg) try { process.kill(-job.pid); } catch (e) { /* done already */ } // stopped at a failure: no orphans
-// Each check's seconds beside what it usually takes (tools/ci-seconds.json, the runs on main of 8 Dec 2026), so a
-// pull request that makes one much slower says so in its run (audit O9). Update the file when the growth is wanted.
+// Each check's seconds beside what it usually takes (tools/ci-seconds.json), so a pull request that makes one much
+// slower says so in its run (audit O9), as does one that brings a check with no time in the file (audit M10: seven came
+// without). Update the file when the growth is wanted.
 const USUAL = JSON.parse(fs.readFileSync(path.join(__dirname, 'ci-seconds.json'), 'utf8')).checks;
-const slow = done.filter(([s, name, secs]) => s === 'pass' && USUAL[name] && secs > Math.max(1.5 * USUAL[name], USUAL[name] + 30));
+const slow = done.filter(([s, name, secs]) => s === 'pass' && secs > Math.max(1.5 * USUAL[name], USUAL[name] + 30));
 for (const [, name, secs] of slow) console.log(GHA ? `::warning title=${name}::took ${secs} s, where it usually takes ${USUAL[name]} s (tools/ci-seconds.json)` : `${name}: ${secs} s, usually ${USUAL[name]} s`);
+for (const [, name, secs] of done.filter(([, n]) => !(n in USUAL))) console.log(GHA ? `::warning title=${name}::took ${secs} s and has no usual time: add it to tools/ci-seconds.json` : `${name}: ${secs} s, with no usual time in tools/ci-seconds.json`);
 const failed = done.some(([s]) => s === 'FAIL'), warned = done.filter(([s]) => s === 'warn').length;
 console.log('\n' + done.map(([s, name, secs]) => `${s.padEnd(4)}  ${name}  (${secs} s${USUAL[name] ? `, usually ${USUAL[name]}` : ''})`).join('\n'));
 const left = list.length - done.length;
