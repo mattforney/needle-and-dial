@@ -9,9 +9,12 @@ writes down what is said there, with how much of each stretch is speech: a stret
 more of an item in a third place: {"file": "..."}, one recording of a set, by its name; {"every": 360}, a closer
 listen: a minute every so many seconds, and the last minute, which says whether a recording is whole; {"last": 600}, its
 last so many seconds, every sentence with its time: where a ball game ends and something else on the tape begins;
-{"parts": [[5460, 6180]]}, the same of some stretches of it, from and to in seconds; and {"through": true}, the whole
-recording heard, and its outline written down, for the show's clock: the first words of each minute, the sentences that
-say where a show breaks, what time it is or what's coming, and the stretches with no words in them.
+{"parts": [[5460, 6180]]}, the same of some stretches of it, from and to in seconds; {"edges": [[892.0, 1025.3]]}, the
+places KOTW stops it and brings it back: the words of the last seconds before each stop and of the first after each
+return, which say whether someone is cut off or a commercial left in (null for the side of an opening or an end that
+has none); and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the
+first words of each minute, the sentences that say where a show breaks, what time it is or what's coming, and the
+stretches with no words in them.
 
 The words go to the run's log and nowhere else. They are the broadcasters', their callers' and now and then a song's, and
 nothing here needs them once a show is known, so none of them is committed. Telephone numbers are blotted even there: a
@@ -39,6 +42,7 @@ MODEL, REVISION = 'Systran/faster-distil-whisper-small.en', 'ef77d90526ccd62cde3
 SR = 16000
 OPENING, STRETCH, LATER = 150, 75, (0.35, 0.7)  # seconds of the opening, seconds of each later stretch, and how far in those start
 MINUTE = 60  # seconds of each stretch of a closer listen
+EDGE = 10  # seconds heard on either side of a stop
 CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
 CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
 DIGIT = r'(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)'
@@ -102,10 +106,19 @@ def outline(listener, ident, name, secs, start=0, every=False):
         yield f'[{stamp(last)} to {stamp(secs)}, no words]'
 
 
+def edge(listener, ident, name, stop, back):
+    """A line for one place KOTW stops a recording and brings it back: when, and the words on either side with the share of
+    those seconds that is speech."""
+    stamp = lambda t: f'{int(t // 60)}:{t % 60:04.1f}'  # noqa: E731
+    sides = [None if stop is None else (max(0, stop - EDGE), min(EDGE, stop)), None if back is None else (back, EDGE)]
+    heard = [listener.hear(audio(ident, name, *x)) if x else None for x in sides]
+    return f"[{stamp(stop) if stop is not None else 'opens'} > {stamp(back) if back is not None else 'ends'}] " + ' || '.join(f'({x[1]:.0%}) {blot(x[0])}' if x else '-' for x in heard)
+
+
 def longest(md, named=''):
-    """An item's longest recording that anyone may play, or the longest of those with this in their names."""
+    """An item's longest recording that anyone may play, or the one of this name, or the longest of those with it in theirs."""
     can = [f for f in library.once(library.files(md)) if not f['private'] and named in f['name']]
-    return max(can, key=lambda f: f['secs']) if can else None
+    return max(can, key=lambda f: (f['name'] == named, f['secs'])) if can else None
 
 
 def main(k, of):
@@ -121,6 +134,10 @@ def main(k, of):
                 print(f'\n## {what} | {ident} | nothing in it plays', flush=True)
                 continue
             print(f'\n## {what} | {ident} | {library.item(md)["title"][:90]} | {f["name"][:90]} | {int(f["secs"] // 60)}:{int(f["secs"] % 60):02d}', flush=True)
+            if ask.get('edges'):
+                for stop, back in ask['edges']:
+                    print(edge(listener, ident, f['name'], stop, back), flush=True)
+                continue
             if ask.get('through') or ask.get('last') or ask.get('parts'):
                 for start, end in ask.get('parts') or [(0 if ask.get('through') else max(0, int(f['secs']) - ask['last']), f['secs'])]:
                     for line in outline(listener, ident, f['name'], min(end, f['secs']), start, every=not ask.get('through')):
