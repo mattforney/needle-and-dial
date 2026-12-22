@@ -83,11 +83,20 @@ function buildTalk(S, week, P) {
   let t = 0, noNews = false, ownAired = -1; // noNews: in a show that carries none (nn); ownAired: the last of the daytimer's own news
   const push = (o, d) => { if (d > 0) { segs.push(Object.assign({}, o, { s: t, d })); t += d; } };
   const brk = (k, d, o) => push(Object.assign({ k, n: ann[k]++ }, o), d);
-  // Fill to U: the closest fit of the week's fill, no more than `most` of it; the liner last where the show comes back
-  // at U; the interval signal for what's left.
+  // The week's fill for a stretch of `room` seconds, as close to it as it comes. A spot with days of its own (days: its
+  // first and last, MM-DD, a Christmas commercial's) airs on those alone, and waits for them at the head of the rotation.
+  const dated = pool.a.some((x) => x.days);
+  const spots = (room, o) => {
+    const md = dated ? eastern(t).dy.slice(5) : '', off = pool.a.filter((x) => x.days && (md < x.days[0] || md > x.days[1]));
+    if (off.length) pool.a = pool.a.filter((x) => !off.includes(x));
+    if (pool.a.length) pool.use(pool.closest(room, Math.min(48, pool.a.length))).forEach((x) => push(Object.assign({}, x, o), x.d));
+    pool.a.unshift(...off);
+  };
+  // Fill to U: the week's fill, no more than `most` of it; the liner last where the show comes back at U; the interval
+  // signal for what's left.
   const fillTo = (U, o, liner, most = Infinity) => {
     const room = Math.min(U - t - (liner ? PB : 0), most);
-    if (room >= 15 && pool.a.length) pool.use(pool.closest(room, Math.min(48, pool.a.length))).forEach((x) => push(Object.assign({}, x, o), x.d));
+    if (room >= 15) spots(room, o);
     const left = U - t - (liner ? PB : 0);
     if (left > 0) push(Object.assign({ k: 'interval' }, o), left);
     if (liner && U > t) brk('imaging', U - t, o);
@@ -116,7 +125,7 @@ function buildTalk(S, week, P) {
       const run = [['nnd-top', NEWS_TOP], [times.includes(sec - (sec % HOUR)) && own, NEWS_DAY], [S.news + '-wx', NEWS_WX]].filter(([k]) => k && day[k]), { piece } = newsOf(day, h, at, o);
       if (!run.length || stop - t < run.reduce((a, [, most]) => a + most, NEWS_ADS)) return;
       if (run.some(([k]) => k === own)) ownAired = t - (sec % HOUR);
-      run.forEach(([k, most], i) => { piece(k, most); if (!i && pool.a.length) pool.use(pool.closest(NEWS_ADS + 6, Math.min(48, pool.a.length))).forEach((x) => push(Object.assign({}, x, o), x.d)); });
+      run.forEach(([k, most], i) => { piece(k, most); if (!i) spots(NEWS_ADS + 6, o); });
       return;
     }
     const due = times.map((x) => t + x - sec).find((x) => x >= t - NEWS_LATE && x > ownAired && Math.max(x, t) + NEWS_DAY <= stop);

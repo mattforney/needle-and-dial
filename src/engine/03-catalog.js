@@ -97,7 +97,8 @@ function parseCatalog(C) {
   // stretch of one, each due seconds after the slot's start where the show takes its own breaks, and the date it aired,
   // dt), and its fill for the breaks (fl: commercials, ad, and public service announcements, psa, by their kind k, each
   // "file|seconds|title|year" from item i, or "file|seconds|title|year|from|to" past the slate it opens with; its title
-  // opens with whose it is, then a colon, and g keeps two of one sponsor's out of a stretch of them). A slot's recordings
+  // opens with whose it is, then a colon, and g keeps two of one sponsor's out of a stretch of them; a run's w is the
+  // days it airs, its first and last, "MM-DD": Christmas commercials). A slot's recordings
   // go under items, so its levels apply to them; one held out takes the night's episode with it (whole).
   for (const [key, T] of Object.entries(C)) {
     if (!T || !Array.isArray(T.sl)) continue;
@@ -113,7 +114,7 @@ function parseCatalog(C) {
       return { a: x.a, e: x.e, sh: x.sh, dt: x.dt || '', items, whole: items.length };
     });
     P['talkfill_' + key] = (T.fl || []).flatMap((g) => g.e.map((e) => {
-      const [f, d, t, y, r0, r1] = sp(e), n = t || adName(f), o = { k: g.k || 'ad', id: g.i, f, d: +d, t: n, y: y || '', g: n.split(': ')[0] };
+      const [f, d, t, y, r0, r1] = sp(e), n = t || adName(f), o = { k: g.k || 'ad', id: g.i, f, d: +d, t: n, y: y || '', g: n.split(': ')[0], ...(Array.isArray(g.w) && { days: g.w }) };
       return +r1 > +r0 ? Object.assign(o, { rng: [+r0, +r1], skip: +r0, out: +r1, d: Math.ceil(r1 - r0) }) : o;
     }));
     // A daytimer's sign-on and sign-off (so, sf: its announcement, then the anthem), each "file|seconds|title" from item

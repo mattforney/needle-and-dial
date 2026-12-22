@@ -317,6 +317,9 @@ catalogs hold no weeks yet.
   it is, then a colon, and no stretch of spots plays two of the same sponsor's. One that opens with a slate (a voice
   naming the spot for the station's engineer, never meant for the air) starts past it. A week drafted keeps the spots it
   was drafted with, in its snapshot, and one with no draft carries none.
+  KOTW's are its own alone: 71 of the commercials WKLC in West Virginia ran in 1999 (`picks_kotw.json`), and the
+  announcements of WEMP's from 1977 on, nearer its years. A run of spots for one time of the year carries its days (`w`)
+  and airs only on them: KOTW's Christmas commercials, from 20 November to 24 December.
 
   **The news** (built: `newsBlock` in `src/engine/06-talk.js`; Matt's calls of 10 Dec 2026, in the doc "840: WEMP and
   KOTW, imaging and a sample news day"). A station whose line in `src/stations.json` names its newscast (`news`: WEMP's

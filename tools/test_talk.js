@@ -495,6 +495,18 @@ newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
   if (owns !== 5 * 6) bad(`the daytimer: ${owns} of its own newscasts in the week, not 30`);
   if (tops < 7 * 24 - 8) bad(`the daytimer: news at ${tops} tops of the hour`);
 }
+// A run of spots with days of its own (w, a Christmas commercial's) airs on them alone, every one of them, soon after
+// they begin; the week's other spots air as they would, and nothing of the shows moves.
+{
+  const wkX = weekOf('2026-12-21'), xmas = [0, 1, 2].map((i) => `xmas-${i}.mp3|30|Store ${i}: Christmas|1999`), eve = ['eve.mp3|30|Hotel: New Year’s Eve|1999'];
+  const CX = Object.assign({}, C, { clear: Object.assign({}, C.clear, { fl: C.clear.fl.concat({ i: 'xmas', k: 'ad', w: ['11-20', '12-24'], e: xmas }, { i: 'eve', k: 'ad', w: ['12-26', '12-31'], e: eve }) }) });
+  const got = buildStation(S, wkX, withBreak(applyGap(applyLevels(parseCatalog(CX), LV), GAP), PB)), base = weekStart(wkX);
+  const days = (id) => got.filter((g) => g.id === id).map((g) => ({ f: g.f, dy: wall(base + g.s).dy.slice(5) })), x = days('xmas'), e = days('eve');
+  if (x.some((g) => g.dy > '12-24') || new Set(x.map((g) => g.f)).size !== 3) bad(`the Christmas spots air on ${[...new Set(x.map((g) => g.dy))].join(', ')}, ${new Set(x.map((g) => g.f)).size} of 3`);
+  if (!e.length || e.some((g) => g.dy < '12-26') || e[0].dy !== '12-26') bad(`the New Year's Eve spot airs on ${e.map((g) => g.dy).join(', ') || 'no day'}, not from 26 December`);
+  const shows = (list) => JSON.stringify(list.filter((g) => g.k === 'prog').map((g) => [g.s, g.f, g.skip, g.out]));
+  if (shows(got) !== shows(buildStation(S, wkX, P))) bad('spots with days of their own move the shows');
+}
 const n = segs.filter((g) => g.k === 'prog').length;
 console.log(fail ? `${fail} failures` : `talk: ${P.talk_clear.length} nights on their clocks or own points, ${n} pieces, ${segs.filter((g) => g.k === 'id').length} legal IDs, ${newsSegs} newscasts: all held`);
 process.exit(fail ? 1 : 0);

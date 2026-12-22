@@ -415,7 +415,8 @@ if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'library' / 'clocks_imus
     # measurements put WEMP's shows' breaks. It plays the Archive's files, as the radio does, so it lives on the site.
     subprocess.run([sys.executable, str(ROOT / 'research' / 'wemp' / 'listen.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
 if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'spots' / 'page.py').exists():
-    # dist/listen/spots.html: the commercials and announcements for WEMP's breaks, to hear and to mark any to leave out
+    # dist/listen/spots.html and spots-kotw.html: the commercials and announcements for WEMP's breaks and KOTW's, to hear
+    # and to mark any to leave out
     subprocess.run([sys.executable, str(ROOT / 'research' / 'spots' / 'page.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
 if '--next' in sys.argv[1:]:
     # dist/next.html: the live page with the station the catalog has and the snapshots don't yet (a new station,

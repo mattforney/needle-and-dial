@@ -141,9 +141,14 @@ def talk_week(lib, k):
     the weeks drafted for it: a week with no draft carries no slots, nor a daytimer's sign-on and sign-off (so, sf),
     which would put it on the air by themselves (src/engine/05-rotation.js onAir), nor the fill for its breaks (fl),
     which nothing would play. So 840's two stay off the dial until their first weeks are drafted (Matt's call of
-    19 Dec 2026: WEMP first, KOTW after it)."""
+    19 Dec 2026: WEMP first, KOTW after it). A run of spots with days of its own (w, "MM-DD" to "MM-DD") is in the weeks
+    it has a day in, and the engine keeps it to those days."""
+    first = datetime.date.fromisoformat(week_date(k))
+    days = [(first + datetime.timedelta(days=i)).isoformat()[5:] for i in range(7)]
     drafted = week_date(k) in lib['weeks']
     out = {x: v for x, v in lib.items() if x != 'weeks' and (drafted or x not in ('so', 'sf', 'fl'))}
+    if 'fl' in out:
+        out['fl'] = [g for g in out['fl'] if not g.get('w') or any(g['w'][0] <= d <= g['w'][1] for d in days)]
     out['sl'] = lib['weeks'].get(week_date(k), [])
     return out
 

@@ -56,12 +56,13 @@ def has_lineup(path):
 
 
 def dumps(cat):
-    """The catalog in its own layout: a spot for the breaks a line (fl, from research/spots/build.py), a week's slots a line."""
+    """The catalog of one of 840's two stations in its own layout: a spot for the breaks a line (fl, from
+    research/spots/build.py, a run's days with it, w), a week's slots a line, a daytimer's sign-on and sign-off (so, sf)."""
     c = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))  # noqa: E731
-    fill = ['{"i":' + c(g['i']) + ',"k":' + c(g['k']) + ',"e":[\n' + ',\n'.join(map(c, g['e'])) + ']}' for g in cat.get('fl', [])]
+    fill = ['{"i":' + c(g['i']) + ',"k":' + c(g['k']) + (',"w":' + c(g['w']) if g.get('w') else '') + ',"e":[\n' + ',\n'.join(map(c, g['e'])) + ']}' for g in cat.get('fl', [])]
     weeks = sorted(cat['weeks'].items())
     return ('{"k":' + c(cat['k']) + ',\n"sh":' + c(cat['sh']) + (',\n"fl":[\n' + ',\n'.join(fill) + ']' if fill else '')
-            + ',\n"weeks":{\n' + ',\n'.join(c(w) + ':' + c(v) for w, v in weeks) + '\n}}\n')
+            + ',\n"weeks":{\n' + ',\n'.join(c(w) + ':' + c(v) for w, v in weeks) + '\n}' + ''.join(f',\n"{k}":' + c(cat[k]) for k in ('so', 'sf') if k in cat) + '}\n')
 
 
 def run_drafts(monday, data, catalog, out):

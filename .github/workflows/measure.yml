@@ -22,7 +22,8 @@ on:
           Jukebox's whole library; gramophone: the Gramophone's whole library, its Sunday hour's records and every
           year's; holiday: the Christmas and New Year's programs; otr: the old-time radio stations'
           whole libraries, not only a week's crate; storytime: Story Hour's whole library; more: every copy of the series
-          Matt asked for more of (research/library/more.json); spots: the commercials and announcements for WEMP's breaks
+          Matt asked for more of (research/library/more.json); spots: the commercials and announcements for WEMP's and
+          KOTW's breaks
         type: choice
         options: [catalog, numbers, jukebox, gramophone, holiday, otr, storytime, more, spots]
         default: catalog
