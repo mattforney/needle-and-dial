@@ -330,4 +330,9 @@
 {"sh": "turner", "dt": "2021-12-27", "i": "tennessee-valley-spotlight-12-20-21-and-122721", "f": "Tennessee Valley Spotlight.mp3", "d": 3272},
 {"sh": "votts", "dt": "2019-12-24", "i": "vottsdecember242019", "f": "VOTTS-DECEMBER 24, 2019.mp3", "d": 1241},
 {"sh": "votts", "dt": "2019-12-31", "i": "vottsdecember312019", "f": "VOTTS-DECEMBER 31, 2019.mp3", "d": 1256},
-{"sh": "votts", "dt": "2021-12-31", "i": "votts-dec31", "f": "votts-dec31.mp3", "d": 1300}]}]}
+{"sh": "votts", "dt": "2021-12-31", "i": "votts-dec31", "f": "votts-dec31.mp3", "d": 1300}]},
+{"name":"Valley Talk: four more hours, for those left out","hours":3.5,"files":[
+{"sh": "valley", "dt": "2012-08-21", "i": "082112KgalRadioValleyTalkAbcHousePumpkinHalfMarathon_willametteValley", "f": "082112KgalValleyTalkAbcHousePumpkinHalfMarathon_willametteLivingMagazine.mp3", "d": 3243},
+{"sh": "valley", "dt": "2012-08-22", "i": "082212KgalValleyTalkRhodesWardenInsurance_vetsHelpingVets", "f": "082212KgalValleyTalkRhodesWardenInsurance_vetsHelpingVetsPicnic_northwestArtAndAirFestival.mp3", "d": 3239},
+{"sh": "valley", "dt": "2012-08-23", "i": "082312KgalValleyTalkVetsHelpingVetsPicnic_oregonStateFair", "f": "082312KgalValleyTalkVetsHelpingVetsHqPicnic_oregonStateFair.mp3", "d": 2870},
+{"sh": "valley", "dt": "2012-08-27", "i": "082712KgalValleyTalkBootstrapEconomics_willametteValleySpeedway", "f": "082712BootstrapEconomics_willametteSpeedway.mp3", "d": 3241}]}]}

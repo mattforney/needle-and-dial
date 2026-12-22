@@ -11,9 +11,10 @@ the sentences on either side of it. The places to stop in what's left are a song
 
 research/kotw/points.json has what it finds, a recording a line: {"item/file": {"d": its seconds, "cut": [[from, to],
 ...], the stretches that aren't the show, "at": [[seconds, cost], ...], where it may stop, "own": for a tape that keeps its
-own clock, when it started, in seconds after midnight, by the times its hosts give (own())}}; tools/kotw_week.py lays the
-week out from it. heard.json beside it has the calls made by ear or from the transcripts, which stand over these: "cut"
-and "own" as here, and "end", where a tape's own show is over and it runs on into something else.
+own clock, when it started, in seconds after midnight, by the times its hosts give (own()), "ask": [[from, to], ...], in
+a show posted without its station's breaks, what reads like one left in all the same (doubts())}}; tools/kotw_week.py lays
+the week out from it. heard.json beside it has the calls made by ear or from the transcripts, which stand over these:
+"cut" and "own" as here, and "end", where a tape's own show is over and it runs on into something else.
 
   python3 tools/kotw_points.py [--data DIR] [--show KEY] [--write]
 """
@@ -39,6 +40,9 @@ WHOLE = {'bps', 'drjazz', 'jamboree', 'mostly', 'rhythm', 'swing', 'frank', 'dus
          'newsmakers', 'father', 'yourtown', 'votts', 'garden', 'julia', 'riders', 'quizbowl', 'sears', 'mutual', 'mystery', 'genmills', 'unshackled', 'gospel', 'moll', 'haysmill', 'newhope', 'kornsports',
          'basketball', 'football', 'baseball', 'softball', 'volleyball', 'legion', 'sox',
          'clay'}  # its host thanks each sponsor for "that good word", so the spots belong to it
+# Of those, one whose station left its breaks in some: a stretch that reads like one, this many seconds or longer, is for
+# someone to read (doubts()), since a banker's advice does too.
+ASKED, DOUBT = {'yourtown'}, 60
 # Shows that are mostly records: a song's end is the place to stop.
 RECORDS = {'bps', 'drjazz', 'jamboree', 'mostly', 'rhythm', 'swing', 'frank', 'dusty', 'countdown', 'appalachian', 'edge', 'cmt', 'solidgold', 'mintz', 'clay', 'standard', 'wpxn', 'bigbroadcast', 'riders',
            'wlng', 'maddaddy', 'kvik', 'kcln', 'wgqr', 'kinkel'}
@@ -165,11 +169,20 @@ def edges(x, a, b):
 
 
 def cuts(key, x, clusters):
-    """The stretches of a recording that aren't the show, by its measurements."""
-    if key in WHOLE:
-        return []
+    """The stretches of a recording that aren't the show: none of one posted whole."""
+    return [] if key in WHOLE else breaks(key, x, clusters, key in NEWS)
+
+
+def doubts(x, clusters):
+    """The stretches of a recording posted whole that read like its station's commercials or news all the same, for
+    someone to read and put in heard.json: as cuts, or none."""
+    return [c for c in breaks(x['sh'], x, clusters, True) if c[1] - c[0] >= DOUBT] if x['sh'] in ASKED else []
+
+
+def breaks(key, x, clusters, news=False):
+    """The stretches of a recording that aren't the show, by its measurements: a newscast's among them (news)."""
     out, runs = [], again(x, clusters)
-    for a, b in split(*evidence(x, clusters, key in NEWS)):
+    for a, b in split(*evidence(x, clusters, news)):
         heard = sum(max(0, min(b, v) - max(a, u)) for u, v in runs)
         said = any('b' in s[3] and abs(s[1] - a) < 12 for s in x.get('say', [])) or any('r' in s[3] and abs(s[0] - b) < 12 for s in x.get('say', []))
         if a > 1 and b < x['secs'] - 1 and (b - a < LEAST or (b - a < BRIEF and heard < (b - a) / 2 and not said)):
@@ -274,7 +287,8 @@ def points(x, clusters, heard=None):
     if 'end' in heard:  # its tape runs on into something else
         away = [[a, min(b, heard['end'])] for a, b in away if a < heard['end']] + [[heard['end'], round(x['secs'], 1)]]
     at = heard.get('own', own(x) if x['sh'] in OWN else None)
-    return {'d': x['secs'], 'cut': away, 'at': places(x['sh'], x, away), **({'own': at} if at is not None else {})}
+    ask = [] if 'cut' in heard else doubts(x, clusters)
+    return {'d': x['secs'], 'cut': away, 'at': places(x['sh'], x, away), **({'own': at} if at is not None else {}), **({'ask': ask} if ask else {})}
 
 
 def dumps(found):
@@ -295,7 +309,8 @@ def main():
         key = f"{x['i']}/{x['f']}"
         p = found[key] = points(x, clusters, heard.get(key))
         kept = p['d'] - sum(v - u for u, v in p['cut'])
-        print(f"{x['sh']:11} {x.get('dt') or '':10} {x['f'][:44]:44} {hms(p['d']):>7}, {kept / p['d']:4.0%} the show; breaks " + (', '.join(f'{hms(u)}-{hms(v)}' for u, v in p['cut']) or 'none') + f"; {len(p['at'])} places to stop")
+        print(f"{x['sh']:11} {x.get('dt') or '':10} {x['f'][:44]:44} {hms(p['d']):>7}, {kept / p['d']:4.0%} the show; breaks " + (', '.join(f'{hms(u)}-{hms(v)}' for u, v in p['cut']) or 'none')
+              + (f"; to read: {', '.join(f'{hms(u)}-{hms(v)}' for u, v in p['ask'])}" if 'ask' in p else '') + f"; {len(p['at'])} places to stop")
     if a.write:
         old = json.load(open(POINTS, encoding='utf-8')) if os.path.exists(POINTS) else {}
         with open(POINTS, 'w', encoding='utf-8') as f:

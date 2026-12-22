@@ -517,9 +517,10 @@ catalogs hold no weeks yet.
     records after it. *Sunday:* Standard Time, church and gospel records from 8 to 10, old records, a game at 1 (from
     April to early October a White Sox broadcast of the 1970s, near the date it was played: Matt's call of 22 Dec 2026),
     then a countdown, or from March The Big Broadcast.
-  - *Left out:* interviews with politicians and candidates' debates; Tennessee Valley Spotlight's years of three hosts,
-    mostly one-sided politics (Matt took Ali Turner's own hours, each checked first: 47 of 91 stay); hours argued on
-    medical claims; and five of the 44 White Sox tapes, which aren't a whole game.
+  - *Left out:* interviews with politicians, candidates' debates and ballot measures, by what each recording's own
+    description says as well as its title (`OFFICE`); Tennessee Valley Spotlight's years of three hosts, mostly one-sided
+    politics (Matt took Ali Turner's own hours, each checked first: 47 of 91 stay); hours argued on medical claims; and
+    five of the 44 White Sox tapes, which aren't a whole game.
 - **Which episode airs** (`pick()`). The one dated nearest the day in the year, on its own weekday where it can be, so a
   show talks of the season it's heard in; a holiday's own shows stay with the holiday, and a set with no dates goes on in
   its order. What fills out an hour is from within 45 days of the day in the year (`SEASON`), or it isn't played: an
@@ -532,7 +533,9 @@ catalogs hold no weeks yet.
   price, a forecast, the time), never the words themselves. `tools/kotw_points.py` finds from those what isn't the show
   (its own station's commercials and the network's news) and the places where KOTW may break in, a song's end or a pause
   in the talk, each with what stopping there costs. Its findings are in `research/kotw/points.json`; `heard.json` beside
-  it has the calls made from the transcripts or by ear, which stand over them.
+  it has the calls made from the transcripts or by ear, which stand over them. A show its station posted without its
+  breaks isn't cut; but some of Your Town's have KBND's left in, so whatever reads like one there is marked (`ask`), and
+  a week that plays it doesn't pass the test until someone has read it and settled it in `heard.json`.
 - **How an hour is laid out** (`tools/kotw_layout.py`). Matt's rule: the news, a minute of commercials and the weather,
   "then adding commercials and fillers as necessary so the programming fits within hour-long blocks". Every stretch of a
   show gets the second it's due (`due`, above), with the hour's news, KOTW News' own times and the breaks between them:

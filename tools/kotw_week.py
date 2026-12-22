@@ -698,6 +698,9 @@ def main():
         cat = dict(cat, sh=shows(slots, cat['sh']), weeks=dict(cat.get('weeks', {}), **{monday: slots}))
         unmeasured = sorted({f"{p['i']}/{p['e'].split('|')[0]}" for s in slots for p in s['p']} - set(points))
         print(f"KOTW, the week of {monday}: {len(slots)} programs, {sum(len(s['p']) for s in slots)} stretches of sound; {len(unmeasured)} recordings not measured" + (f", {', '.join(unmeasured[:6])}" if unmeasured else ''))
+        for file in sorted({f"{p['i']}/{p['e'].split('|')[0]}" for s in slots for p in s['p']}):
+            if 'ask' in points.get(file, ()):  # its station's commercials may be in it still (tools/kotw_points.py, doubts())
+                print(f"  to read, and settle in research/kotw/heard.json: {file}, " + ', '.join(f'{a / 60:.1f} to {b / 60:.1f} minutes in' for a, b in points[file]['ask']))
         for day, _, d in days:
             for n in d.notes:
                 print(f'  {day:%a} {n}')

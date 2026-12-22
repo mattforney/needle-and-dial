@@ -11,14 +11,14 @@ out (kotw_layout.py) and where a recording may stop (kotw_points.py).
   - Eight weeks in a row play no episode twice, none with a politician or a candidate in its title, a holiday's morning
     show only on that holiday, and never two weeks running a show as long to the second as the last (often the same one,
     posted again).
-  - A break is found where the evidence for it is, a show posted without its breaks has none and stops best where they
-    were, and a tape's clock is what most of the times its hosts give agree on.
+  - A break is found where the evidence for it is; a show posted without its breaks has none cut, only asked about, and
+    stops best where they were; and a tape's clock is what most of the times its hosts give agree on.
   - Every town and year the shows from other towns can be introduced by has its line in the announcer's scripts, each line
     there is some show's, and the recordings approved so far fit the break before a show.
   - Three whole weeks drafted, what isn't measured on made-up points, pass the drafter's own checks and play through the
     engine as they were laid out (tools/test_kotw_air.js): the winter's shortest days, the week the clocks change in, and
     one whose sunrise is about the top of the hour and whose ball games run up to the sunset.
-  - Every week in catalog/kotw.json does too, on recordings that are measured.
+  - Every week in catalog/kotw.json does too, on recordings that are measured, with nothing in them still to read.
 
   python3 tools/test_kotw_week.py
 """
@@ -187,7 +187,9 @@ x = {'sh': 'mayor', 'secs': 3300, 'say': say, 'rec': rec, 'sil': [], 'lef': [40]
 got = KP.points(x, {'7': {'files': 5, 'times': 20}})
 check(len(got['cut']) == 2 and all(abs(a - u) < 15 and abs(b - u - 180) < 15 for (a, b), u in zip(got['cut'], (900, 2400), strict=False)), f"two breaks at 900 and 2400 s, found {got['cut']}")
 check(got['at'] and not any(a < t < b for t, _ in got['at'] for a, b in got['cut']), 'a place to stop inside a break')
-check(KP.points(dict(x, sh='yourtown'), {'7': {'files': 5, 'times': 20}})['cut'] == [], 'a show posted without its breaks has one cut')
+whole = KP.points(dict(x, sh='yourtown'), {'7': {'files': 5, 'times': 20}})
+check(whole['cut'] == [] and [round(a) for a, _ in whole.get('ask', [])] == [round(a) for a, _ in got['cut']], f"a show posted without its breaks: cut at {whole['cut']}, to read at {whole.get('ask')}")
+check('ask' not in KP.points(dict(x, sh='yourtown'), {'7': {'files': 5, 'times': 20}}, {'cut': []}), 'a recording someone has read is asked about again')
 
 gap = {'sh': 'yourtown', 'secs': 900, 'say': [[t, t + 9.2, 20, {400: 'b', 410: 'r'}.get(t, '')] for t in range(0, 900, 10)], 'rec': [], 'sil': [[409.3, 409.9, -60]], 'lef': [40] * 901}
 best = min(KP.points(gap, {})['at'], key=lambda x: x[1])
@@ -276,7 +278,9 @@ for monday, slots in sorted(cat.get('weeks', {}).items()):
     for s in slots:
         check(cat['sh'].get(s['sh'], {}).get('n') == KS.SHOWS[s['sh']]['n'], f"catalog/kotw.json: {s['sh']} isn't named as the shows have it")
         for p in s['p']:
-            check(f"{p['i']}/{p['e'].split('|')[0]}" in known, f"catalog/kotw.json, {monday}: {s['sh']} plays {p['e'].split('|')[0]}, which isn't measured")
+            file = p['e'].split('|')[0]
+            check(f"{p['i']}/{file}" in known, f"catalog/kotw.json, {monday}: {s['sh']} plays {file}, which isn't measured")
+            check('ask' not in known.get(f"{p['i']}/{file}", ()), f"catalog/kotw.json, {monday}: {s['sh']} plays {file}, which may have its station's commercials left in: read it, and say in research/kotw/heard.json")
 
 print(f'{len(fails)} failures' if fails else f"KOTW's week: all held; {laid} made-up hours laid out, {len(seen)} episodes planned over eight weeks, {len(WHOLE)} weeks drafted and played, {len(cat.get('weeks', {}))} in the catalog")
 sys.exit(1 if fails else 0)
