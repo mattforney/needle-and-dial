@@ -256,8 +256,8 @@ def live(atoms, own, marks, start, end):
     """A tape that gives the time, kept to its own clock: own(atom) is when its first second was on the air there. Each
     stretch between its own breaks starts when it did, or as soon after as KOTW's own news lets it, and the lateness goes
     in its next breaks; under a minute sooner, where waiting for it would leave a break too short to be one. It stops for
-    a mark at the best place near it, or waits until after it where that would be almost at once. The same lines as
-    lay()'s, and the seconds late at its end."""
+    a mark at the best place near it, or waits until after it where that would be almost at once, or in a few minutes at a
+    poor one. The same lines as lay()'s, and the seconds late at its end."""
     out, t, n = [], start, 0
     marks = [m for m in marks if m.t + (m.hold if not m.news else 0) > start]
     while n < len(atoms) and t < end:
@@ -292,7 +292,8 @@ def live(atoms, own, marks, start, end):
             c = (atoms[x]['q'] if x < m else 0) + near + (8 if k and k.news and w < k.t - EARLY else 0)
             if best is None or c <= best[0]:
                 best = (c, x, w)
-        if best is None or best[2] - due < AHEAD:  # nowhere to stop, or no sooner on than off: the piece is left for after the mark
+        # nowhere to stop, no sooner on than off, or a few minutes of it with only a poor place: it's left for after the mark
+        if best is None or best[2] - due < max(AHEAD, 60 * (atoms[best[1]]['q'] - 1) if best[1] < m else 0):
             if not k:
                 break
             t = marks.pop(0).back(due)

@@ -141,6 +141,9 @@ tape = lambda *ends: [{'x': ('tape', 0), 'a': a, 'b': b, 'q': q, 'hard': q == 0,
 brief = tape((0, 40, 0.5), (40, 700, 3), (700, 1400, 3), (1400, 2100, 3), (2100, 3000, 0))
 check(all(q - i > 1 for i, q, _ in LY.lay(brief, LY.TOP, [], 3600 - LY.TAIL)[1] if i == 0), 'an hour with a break 40 seconds into its show')
 morning = tape((0, 1700, 0), (2640, 2680, 3), (2680, 3200, 0), (3480, 3520, 0), (3700, 4000, 0))
+poor = tape((0, 1700, 0), (3300, 3420, 6), (3420, 3700, 0))
+lines, _ = LY.live(poor, lambda x: x['a'], [LY.Mark(3600, LY.TOP)], 0, 7200 - LY.TAIL)
+check(lines == [(0, 1, 0), (1, 3, 3600 + LY.TOP)], f'a tape on for two minutes before the hour, with only a poor place to stop: {lines}')
 lines, _ = LY.live(morning, lambda x: x['a'], [LY.Mark(2700, LY.NEWS, True)], 0, 3600 - LY.TAIL)
 check(lines == [(0, 1, 0), (1, 3, 2900)], f'a tape on its own clock, on for 40 seconds before the news, and with a scrap left before the hour: {lines}')
 
@@ -237,7 +240,7 @@ check('own' not in KP.points(dict(tape, sh='wlng'), {}), "a tape that keeps no c
 
 # Three songs, the host talking after the first, and a hush in the middle of the second: a record show stops at a song's end
 songs = measured([[60.0, 66.0, 7, ''], [200.0, 204.0, 14, ''], [204.6, 209.0, 15, ''], [209.8, 215.0, 16, ''], [260.0, 266.0, 8, '']], 600, 'bps', sil=[[199.2, 199.9, -70], [300.0, 300.5, -60], [400.0, 400.7, -80]],
-                 lef=[40 if 199 <= t <= 215 else 10 for t in range(601)], key=[120 if abs(t - 400) < 6 else 90 if abs(t - 200) < 6 else 5 for t in range(601)])
+                 lef=[40 if 199 <= t <= 215 else 10 for t in range(601)], key=[120 if abs(t - 400) < 6 else 110 if abs(t - 200) < 6 else 5 for t in range(601)])
 songs['how'][0][1] = songs['how'][-1][1] = 45  # sung
 at = KP.points(songs, {})['at']
 cost = lambda t: min((c for u, c in at if abs(u - t) <= 1.5), default=99)  # noqa: E731
@@ -252,9 +255,32 @@ level = [-20 if 296 <= t <= 303 else -8 for t in range(601)]
 fades = measured([[10.0, 14.0, 14, '']], 600, 'bps', lv=level, mix=[95 if abs(t - k) < 4 else 5 for t in range(601) for k in (300 if t < 400 else 500,)], key=[90 if t in (300, 500) else 5 for t in range(601)])
 at = KP.points(fades, {})['at']
 check([round(t) for t, _ in at] == [300], f'one song fading into another at 300 s, and a loud change at 500: places to stop at {at}')
+# The host's first few words, less surely heard over a song's last notes, are the host's too: the show comes back at them
+back = measured([[60.0, 66.0, 7, ''], [197.0, 199.6, 5, ''], [200.0, 204.0, 14, ''], [204.6, 209.0, 15, ''], [209.8, 215.0, 16, '']], 400, 'bps', lef=[40 if 196 <= t <= 215 else 10 for t in range(401)], key=[120 if abs(t - 198) < 3 else 5 for t in range(401)])
+back['how'][0][1], back['how'][1][1] = 45, 80
+at = [t for t, c in KP.points(back, {})['at'] if c <= 1]
+check(len(at) == 1 and abs(at[0] - 196.8) < 0.3, f'a host back at 197 s, a few words before the first surely heard: {at}')
+# and where the sound changes most some seconds before anyone's surely heard, whatever was said there is the host's as well
+sooner = measured([[60.0, 66.0, 7, ''], [193.0, 196.0, 5, ''], [200.0, 204.0, 14, ''], [204.6, 209.0, 15, ''], [209.8, 215.0, 16, '']], 400, 'bps', lef=[40 if 192 <= t <= 215 else 10 for t in range(401)], key=[150 if abs(t - 192) < 3 else 80 if abs(t - 200) < 3 else 5 for t in range(401)])
+sooner['how'][0][1], sooner['how'][1][1] = 45, 65
+at = [t for t, c in KP.points(sooner, {})['at'] if c <= 1]
+check(len(at) == 1 and abs(at[0] - 192.8) < 0.3, f'a host back at 193 s, heard surely only from 200 s: {at}')
 chat = measured([[10.0 * k, 10.0 * k + 9, 20, ''] for k in range(60)], 600, 'gmc')
 costs = [{c for _, c in KP.points(chat, {}, h)['at']} for h in ({}, {'records': True})]
 check(all(costs) and min(costs[1]) > max(costs[0]), f"a talk show's day of records stops in what's said as readily as on any other day: {costs}")
+
+# A pause in the talk with sound in it all through is words the recognizer missed, where the recording has silences; and so is a
+# minute with no words that sounds like talk, not a song a host comes back after
+said = [[10.0 * k, 10.0 * k + (4 if k in (20, 30) else 9), 14, ''] for k in range(60) if not 40 <= k < 46]
+missed = {quiet: KP.points(measured(said, 600, 'gmc', sil=[[s[1], s[0] + 10, -60] for s in said if s[0] != 300], lef=[quiet if 400 <= t < 460 else 40 for t in range(601)], key=[120 if abs(t - 460) < 3 else 5 for t in range(601)]), {})['at'] for quiet in (40, 5)}
+cost = lambda at, t: min((c for u, c in at if abs(u - t) <= 1), default=99)  # noqa: E731
+check(all(cost(at, 204) <= 3.5 and cost(at, 304) >= 7 for at in missed.values()), f'a silence after 204 s, and words missed after 304 s: places to stop at {missed[40]}')
+check(cost(missed[40], 459.8) == 99 and cost(missed[5], 459.8) <= 1, f'back at 460 s from a minute of talk with no words heard, and from a song: {missed}')
+run_on = measured([[0.0, 100.0, 200, ''], [100.1, 190.0, 200, '']], 200, 'mayor')  # the next one's first word, a tenth of a second after the quiet: not heard
+run_on['how'][0][0] = 0.6
+check(KP.over(run_on, 0) == 99.9 and KP.over(run_on, 1) == 190.0, f'over at {KP.over(run_on, 0)} s, the next word at 100.1')
+hand = [dict(KP.points(chat, {}, {'at': at})['at']) for at in ([[205.0, 0.5]], [[205.0, None]])]
+check(hand[0].get(205.0) == 0.5 and all(not 195 < t < 215 or t == 205 for h in hand for t in h) and 219.0 in hand[1], f'places to stop set by hand, at 205 s and at none near it: {hand}')
 
 # A commercial's three sentences on two days, and one thing the host says every day
 spot = lambda at, marks: [[at + 6 * k, at + 6 * k + 4, 12, ''] for k in range(len(marks))]  # noqa: E731

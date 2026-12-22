@@ -543,13 +543,17 @@ catalogs hold no weeks yet.
   forecast, the time, an office or an election). The words themselves aren't kept, only a mark for each sentence by which
   the same one is known in another recording. `tools/kotw_points.py` finds from those what isn't the show (its own
   station's commercials and the network's news) and the places where KOTW may break in, each with what stopping there
-  costs: least where the show's own breaks were, where a song gives way to the host, and between one song and the next;
-  more at the end of a sentence, by how long the pause after it is; and never inside a song or a sentence. It tells talk
+  costs: least where the show's own breaks were, where a song gives way to the host, and between one song and the next,
+  whether there's a silence there or one fades into the other (`faded()`); more at the end of a sentence, by how long the
+  pause after it is; and never inside a song or a sentence. It tells talk
   from singing by how surely the recognizer heard the words, how fast they came and the quiet between them (`spoken()`).
   Its findings are in `research/kotw/points.json`; `heard.json` beside it has the calls made from the transcripts or by
   ear, which stand over them: a recording's breaks (`cut`, all of them, the finder's put aside), where it ends (`end`),
-  its first second's own time of day (`own`), a talk show's day of nothing but records (`records`), and one to leave out,
-  with why, or to keep though the finder would leave it out (`out`). A morning show's local news goes with its breaks
+  its first second's own time of day (`own`), a talk show's day of nothing but records (`records`), a place to stop, or
+  one not to (`at`: a song's spoken lines sound like a host back after it), and one to leave out, with why, or to keep
+  though the finder would leave it out (`out`). The finder takes about one place in ten wrong, so a drafted week's stops
+  are read, the words on either side of each, before it airs (a round of `edges` in `research/kotw/listen.json`), and
+  the bad ones put right there. A morning show's local news goes with its breaks
   where it names people in trouble with the police, in an accident or lately dead: it was that week's news in that town,
   and they are private people. A show its station posted without its breaks isn't cut; but some of Your Town's have
   KBND's left in, so whatever reads like one there is marked (`ask`), and a week that plays it doesn't pass the test
@@ -558,10 +562,11 @@ catalogs hold no weeks yet.
 - **How an hour is laid out** (`tools/kotw_layout.py`). Matt's rule: the news, a minute of commercials and the weather,
   "then adding commercials and fillers as necessary so the programming fits within hour-long blocks". Every stretch of a
   show gets the second it's due (`due`, above), with the hour's news, KOTW News' own times and the breaks between them:
-  no break under 44 seconds or over five and a half minutes where it can be helped, no more than six in an hour. A show
-  too long for its hour goes without a stretch between two good places to stop, or without its end; one too short is
-  filled out by a feature. A morning show and an all-day tape keep their own clocks, so the time a host gives is right to
-  a few minutes; a ball game plays whole, the legal ID alone on the hour, unless the sunset ends it.
+  no break under 44 seconds or over five and a half minutes where it can be helped, no more than six in an hour, and no
+  less than a minute of a show between two. A show too long for its hour goes without a stretch between two good places
+  to stop, or without its end; one too short is filled out by a feature. A morning show and an all-day tape keep their
+  own clocks, so the time a host gives is right to a few minutes, and a feature fills five minutes or more their own
+  breaks leave empty; a ball game plays whole, the legal ID alone on the hour, unless the sunset ends it.
 - **Introductions** (Matt's call of 22 Dec 2026). Those shows say their own call letters and run their own towns' local
   commercials, so the break before each one introduces it, every time: "From WKAC in Athens, Alabama, as it aired in
   2011." It's two recordings of KOTW's announcer, joined as a promo's parts are (`introTake` in

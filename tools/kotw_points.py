@@ -15,8 +15,9 @@ own clock, when it started, in seconds after midnight, by the times its hosts gi
 a show posted without its station's breaks, what reads like one left in all the same (doubts()), "out": an interview with
 someone who holds an office or is running for one (office())}}; tools/kotw_week.py lays the week out from it. heard.json
 beside it has the calls made by ear or from the transcripts, which stand over these: "cut", "own" and "out" as here,
-"end", where a tape's own show is over and it runs on into something else, and "records", a talk show's day of nothing
-but records, or the other way round.
+"end", where a tape's own show is over and it runs on into something else, "records", a talk show's day of nothing but
+records, or the other way round, and "at", places to stop in place of the finder's within ten seconds of them, or where it
+may not stop near (null for the cost).
 
   python3 tools/kotw_points.py [--data DIR] [--show KEY] [--write]
 """
@@ -80,6 +81,9 @@ PAUSED, FEW, SUNG = 6, 6, 40  # seconds between two sentences that end a run of 
 CLEAR, MOSTLY = 3.7, 2.0  # what a run's words score as talk (spoken()) in a show of records, where a sung verse scores up to 3.6; and in any other
 SPEAKS, OPENS = 3.5, 20  # and the first sentence of someone back after a song, within this many seconds of the run's first: a sung line can come before it
 OTHER, ANOTHER = 75, 110  # how unlike the sound either side is, and its notes, together, where a song gives way to talk; and where one gives way to another with no silence
+SURELY = 100  # and where it's surely someone talking after a song, and not the song's own spoken lines
+LIKE = 0.72  # how much quiet there is between its syllables, of what the recording's surest talk has, for a sound to be talk
+MISSED = 2.5  # seconds between two sentences with some sound in them, in a recording with silences: words the recognizer missed
 FADED, UNDER = 160, 6  # and where one fades into another: that, at the greatest of it, in seconds this many decibels under the minute around them
 GUESTS = {'votts', 'yourtown', 'newsmakers', 'valley'}  # interviews: one with a politician stays out, as tools/kotw_shows.py's OFFICE has it by its title
 NAMED, OFTEN, AWHILE = 90, 5, 300  # an office or an election spoken of in the first so many seconds, as the guest is introduced; or this often in so many
@@ -205,7 +209,14 @@ def begins(x, k):
     """Where a recording can come back to the show at sentence k: the quiet before it, just before its first word where
     the one before it is long over or runs into it."""
     a, before = x['say'][k][0], x['say'][k - 1][1] if k else 0.0
-    return round(before if a - 1.2 <= before <= a else max(0.0, a - 0.2), 1)
+    return round(min(before, a - 0.1) if a - 1.2 <= before <= a else max(0.0, a - 0.2), 1)
+
+
+def over(x, k):
+    """Where a recording can stop after sentence k: the quiet after its last word, not so near the next one's first word
+    that the start of it is heard."""
+    end = x['say'][k][1]
+    return round(min(end, x['say'][k + 1][0] - min(0.2, x['how'][k][0] / 2)), 1) if k + 1 < len(x['say']) else end
 
 
 def edges(x, a, b):
@@ -220,7 +231,7 @@ def edges(x, a, b):
         cue = [k for k in before if 'b' in say[k][3] and 'a' not in say[k][3]]
         cue = [k for n, k in enumerate(cue) if n == 0 or not any('a' in s[3] for s in say[cue[n - 1] + 1:k])]
         k = cue[-1] if cue else max(before, key=lambda k: min(1.0, how[k][0]) - abs(say[k][1] - a) / 6 - 2 * ('a' in say[k][3]) - 1.5 * ('u' in say[k][3]))
-        out[0] = say[k][1]
+        out[0] = over(x, k)
     after = [k for k, s in enumerate(say) if near(s[0], b, 10, 12)]
     if b >= end - 2:
         out[1] = end
@@ -235,8 +246,8 @@ def snapped(x, a, b, reach=2.0):
     read from a transcript, to a second or so. Not a sentence begun only then, or over by then, which is on the other
     side of it, nor a line of a song, which can end anywhere, unless it's right there."""
     say, talk = x.get('say', []), spoken(x)
-    near = [s for s, t in zip(say, talk, strict=True) if abs(s[1] - a) <= (reach if t > 0 else 0.5) and s[0] < a - 0.5]
-    ends = [s[1] for s in near if 'u' not in s[3]] or [s[1] for s in near]
+    near = [k for k, s in enumerate(say) if abs(s[1] - a) <= (reach if talk[k] > 0 else 0.5) and s[0] < a - 0.5]
+    ends = [over(x, k) for k in near if 'u' not in say[k][3]] or [over(x, k) for k in near]
     starts = [begins(x, k) for k, s in enumerate(say) if abs(s[0] - b) <= (reach if talk[k] > 0 else 0.5) and s[1] > b + 0.5]
     return [min(ends, key=lambda t: abs(t - a), default=a) if a > 0 else a, min(starts, key=lambda t: abs(t - b), default=b) if b < x['secs'] else b]
 
@@ -268,16 +279,26 @@ def breaks(key, x, clusters, news=False, also=()):
     return [c for c in out if c[1] - c[0] >= 3]
 
 
-def spoken(x):
-    """How much each of a recording's sentences is like someone talking (over 0) and not singing (under it), to about 6: the
-    recognizer is surer of its words, they come faster, and there's more quiet between their syllables, against the
-    surest and fastest of the recording's own, since a tape's hiss fills that in."""
+def quiets(x):
+    """How much quiet there is between the syllables of each of a recording's sentences, how fast its words come, and the
+    first of those as the surest and fastest have it, since a tape's hiss fills that in."""
     say, how = x.get('say', []), x.get('how', [])
     low = [statistics.mean(x['lef'][int(s[0]):int(s[1]) + 1] or [0]) for s in say]
     pace = [s[2] / max(0.5, s[1] - s[0]) for s in say]
     surest = sorted(v for v, r, s, h in zip(low, pace, say, how, strict=True) if h[1] >= 85 and r >= 2.2 and s[2] >= 4)
-    usual = max(1, surest[int(0.6 * (len(surest) - 1))]) if surest else 45
-    return [min(2, max(-2, (h[1] - 78) / 8)) + min(2, max(-2, (r - 1.8) / 0.5)) + min(2.5, max(-2.5, (v / usual - 0.72) / 0.1)) for v, r, h in zip(low, pace, how, strict=True)]
+    return low, pace, max(1, surest[int(0.6 * (len(surest) - 1))]) if surest else 45
+
+
+def spoken(x):
+    """How much each of a recording's sentences is like someone talking (over 0) and not singing (under it), to about 6: the
+    recognizer is surer of its words, they come faster, and there's more quiet between their syllables."""
+    low, pace, usual = quiets(x)
+    return [min(2, max(-2, (h[1] - 78) / 8)) + min(2, max(-2, (r - 1.8) / 0.5)) + min(2.5, max(-2.5, (v / usual - LIKE) / 0.1)) for v, r, h in zip(low, pace, x.get('how', []), strict=True)]
+
+
+def music(x, a, b):
+    """Whether what's between two times, with no words heard in it, is music, and not talk the recognizer missed."""
+    return statistics.mean(x['lef'][int(a) + 1:int(b)] or [0]) < LIKE * quiets(x)[2]
 
 
 def talks(x, least=MOSTLY):
@@ -299,6 +320,25 @@ def unlike(x, t):
     """How unlike what's before a second and after it are, in sound and in notes together (research/kotw/measure.py's mix and key)."""
     near = slice(max(0, int(t) - 1), int(t) + 2)
     return max(x['mix'][near], default=0) + max(x['key'][near], default=0)
+
+
+def comes_back(x, p, q, was, score):
+    """The sentence a host comes back with after a song (over since `was`, at the earliest), in a run of talk, its first
+    sentence to its last: the first who's surely talking, where the sound changes; or one before that, less surely heard
+    over the song's last notes, where it changes more. None where nobody surely is."""
+    say = x['say']
+    first = [k for k in range(p, q + 1) if say[k][0] - say[p][0] <= OPENS and score[k] >= SPEAKS]
+    if not first:
+        return None
+    k = next((k for k in first if unlike(x, say[k][0]) >= OTHER), first[0])
+    while k > p and score[k - 1] > 1 and say[k][0] - say[k - 1][1] < 0.8 and unlike(x, say[k - 1][0]) >= max(OTHER, unlike(x, say[k][0])):
+        k -= 1
+    t0 = int(max(was, say[p][0] - 8))
+    change = [a + b for a, b in zip(x['mix'][t0:int(say[k][0])], x['key'][t0:int(say[k][0])], strict=True)]
+    most = max(change, default=0)
+    if most >= max(ANOTHER, unlike(x, say[k][0]) + 30):
+        return next(j for j, s in enumerate(say) if s[0] >= max(was, t0 + change.index(most) - 2.5))
+    return k
 
 
 def faded(x):
@@ -331,20 +371,24 @@ def places(x, away, records=False):
             if soon and set(soon[0][3]) & set('rh') and not any('b' in v[3] and v[0] - soon[0][1] < 15 for v in soon[1:]):
                 found.append((at_return(x, quiet, s[1], soon[0][0]), 0.5))
                 continue
-            cost = 6.5 - 3 * min(1, how[k][0] / 1.2) + 1.5 * ('q' in s[3]) + 1.5 * ('c' in then[3]) - 1.5 * bool(set(then[3]) & set('rh')) + (3 if how[k][0] < 1 else 1.5) * ('u' in s[3])
-            found.append((s[1], cost + (1.5 if records else 0)))
+            pause = how[k][0]
+            missed = len(quiet) * 120 > x['secs'] and pause - sum(max(0, min(v, then[0]) - max(u, then[0] - pause)) for u, v in quiet) >= MISSED
+            pause = 0 if missed else pause
+            cost = 6.5 - 3 * min(1, pause / 1.2) + 1.5 * ('q' in s[3]) + 1.5 * ('c' in then[3]) - 1.5 * bool(set(then[3]) & set('rh')) + (3 if pause < 1 else 1.5) * ('u' in s[3])
+            found.append((over(x, k), cost + 1.5 * missed + (1.5 if records else 0)))
     bounds = [(0.0, None), *((say[p][0], say[q][1]) for p, q in runs), (x['secs'], None)]
     for n, (p, q) in enumerate(runs):
         a, b, was, then = say[p][0], say[q][1], bounds[n][1] or 0.0, bounds[n + 2][0]
-        if a - was >= SUNG:  # a song, and someone talking after it: from the first who's surely talking, where the sound changes
-            first = [k for k in range(p, q + 1) if say[k][0] - a <= OPENS and score[k] >= SPEAKS]
-            turn = next((k for k in first if unlike(x, say[k][0]) >= OTHER), None)
-            if first:
-                found.append((begins(x, first[0] if turn is None else turn), 3.0 if turn is None else 0.5))
+        if a - was >= SUNG and (records or music(x, was, a)):  # a song, and someone talking after it
+            k = comes_back(x, p, q, was, score)
+            if k is not None:
+                change = unlike(x, say[k][0])
+                found.append((begins(x, k), 0.5 if change >= SURELY else 4.0 if change >= OTHER else 5.5))
         if then - b >= SUNG:  # someone talking, and the song they brought on
             found.append((b, 4.5))
-    for a, b in quiet:  # between two songs, with nobody heard near
-        if not any(s[0] - 1.5 < b and a < s[1] + 1 for s in say):
+    for a, b in quiet:  # between two songs, with nobody heard near: in a talk show, for the length of one, as a word can be missed
+        before, after = max((s[1] for s in say if s[0] < a), default=0.0), min((s[0] for s in say if s[0] > a), default=x['secs'])
+        if before + 1 <= a and after - 1.5 >= b and (records or after - before >= SUNG):
             other = unlike(x, (a + b) / 2)
             if other >= ANOTHER or (b - a >= 1 and other >= OTHER):
                 found.append(((a + b) / 2, 1.0))
@@ -422,10 +466,13 @@ def points(x, clusters, heard=None, also=()):
     if 'end' in heard:  # its tape runs on into something else
         end, _ = snapped(x, heard['end'], x['secs'])
         away = [[a, min(b, end)] for a, b in away if a < end] + [[end, round(x['secs'], 1)]]
-    at = heard.get('own', own(x) if x['sh'] in OWN else None)
+    zero = heard.get('own', own(x) if x['sh'] in OWN else None)
     ask = [] if 'cut' in heard else doubts(x, clusters, also)
     out = heard.get('out', office(x, away))
-    return {'d': x['secs'], 'cut': away, 'at': places(x, away, heard.get('records', x['sh'] in RECORDS)), **({'own': at} if at is not None else {}), **({'ask': ask} if ask else {}), **({'out': True} if out else {})}
+    at = places(x, away, heard.get('records', x['sh'] in RECORDS))
+    for t, cost in heard.get('at', []):
+        at = sorted([p for p in at if abs(p[0] - t) >= 10] + ([[t, cost]] if cost is not None else []))
+    return {'d': x['secs'], 'cut': away, 'at': at, **({'own': zero} if zero is not None else {}), **({'ask': ask} if ask else {}), **({'out': True} if out else {})}
 
 
 def dumps(found):
