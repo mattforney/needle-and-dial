@@ -3,8 +3,8 @@ name: Weekly Archive check
 # Checks every Archive file the stations play, measures new ones, drafts next week's snapshot and republishes the
 # site with it. Three jobs (audit S1 and O1, 2 Dec 2026): plan decides what this run has to do; check reads the
 # Archive and runs ffmpeg on its files, with a token that can only read; save, the one job that can write, takes
-# check's results (the snapshots and three catalog files, nothing else, each checked to be JSON), files the
-# report, commits, starts CI, waits for it and reads the live page to see that next week is on it.
+# check's results (the snapshots, four catalog files and WEMP's week for reading, nothing else, the JSON checked to be
+# JSON), files the report, commits, starts CI, waits for it and reads the live page to see that next week is on it.
 
 on:
   # Started by hand on Saturday mornings at 7:43 AM Central, by a weekly task of Matt's (his call of 6 Dec 2026): GitHub
@@ -83,6 +83,12 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      # WEMP's next week, where the Sunday run (library-survey.yml) never drafted it (audit O15, 21 Dec 2026): each part
+      # drafts the same week from what main holds, so its recordings are checked with the rest. The check job saves it.
+      - name: WEMP's next week, if Sunday's run didn't draft it
+        if: ${{ !inputs.items }}
+        continue-on-error: true
+        run: python3 tools/wemp_week.py --next --missing
       - name: Build the catalog
         run: python3 tools/build.py
       - name: Check this part's Archive files
@@ -101,7 +107,9 @@ jobs:
     needs: [plan, check-part]
     if: always() && needs.plan.outputs.todo == 'all'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # 43 minutes on 19 Dec 2026, all but one of them the licenses, on a slow day at the Archive; a week of WEMP's that
+    # Sunday's run never measured adds about 33 (audit O15).
+    timeout-minutes: 150
     outputs:
       checked: ${{ steps.check.outcome }}
       drafted: ${{ steps.snap.outcome != 'success' && steps.snap.outcome || steps.rehearse.outcome }}
@@ -116,6 +124,13 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      # Saturday is the backstop for WEMP's week (audit O15): drafted here, from what main holds, where Sunday's run never
+      # did. If it can't be, the other stations' week goes on without it, the snapshot says WEMP has no lineup, and the
+      # site check at the end turns the run red and opens its issue (docs/runbook.md).
+      - name: WEMP's next week, if Sunday's run didn't draft it
+        if: ${{ !inputs.items }}
+        continue-on-error: true
+        run: python3 tools/wemp_week.py --next --missing
       - name: Build the catalog
         run: python3 tools/build.py
       - name: Fetch the parts' findings
@@ -132,14 +147,17 @@ jobs:
         run: node tools/archive_check.js --items "$ITEMS" --join 2
       # New catalog files, files whose length changed, and any on the list that failed last time get measured, one at
       # a time; the levels table is rebuilt from the measurements, and the snapshot below carries it.
-      - name: Measure new and changed files, and rebuild the levels
+      - name: Measure new and changed files
         if: always() && steps.check.outcome == 'success' && !inputs.items
+        timeout-minutes: 60 # what it measured by then is kept, a file at a time; the rest is measured next week
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
           node tools/loudness_survey.js selftest
           node tools/loudness_survey.js pick all dist/all.json
           node tools/loudness_survey.js measure dist/all.json catalog/measurements.json --retry-errors --redo-from dist/archive-check.json
-          node tools/levels.js catalog/measurements.json catalog/levels.json
+      - name: Rebuild the levels
+        if: always() && steps.check.outcome == 'success' && !inputs.items
+        run: node tools/levels.js catalog/measurements.json catalog/levels.json
       - name: Draft next week's snapshot
         id: snap
         if: always() && steps.check.outcome == 'success' && !inputs.items
@@ -168,6 +186,8 @@ jobs:
             catalog/measurements.json
             catalog/levels.json
             catalog/rights.json
+            catalog/wemp.json
+            research/wemp/week.md
           retention-days: 7
 
   save:
@@ -207,7 +227,7 @@ jobs:
         id: save
         if: ${{ !cancelled() && steps.fetch.outcome == 'success' && needs.check.outputs.drafted == 'success' }}
         run: |
-          # From the job that read the Archive, only these files, each as JSON, and snapshots only for weeks that
+          # From the job that read the Archive, only these files, the JSON ones as JSON, and snapshots only for weeks that
           # haven't started (a week on the air is fixed).
           python3 - <<'EOF'
           import datetime, json, os, pathlib, shutil, subprocess, sys
@@ -215,11 +235,12 @@ jobs:
           from ndlib import week_date, week_index
           r = pathlib.Path(os.environ['RUNNER_TEMP']) / 'results'
           first = week_date(week_index(datetime.datetime.now(datetime.timezone.utc)) + 1)
-          take = [pathlib.Path('catalog/measurements.json'), pathlib.Path('catalog/levels.json'), pathlib.Path('catalog/rights.json')]
+          take = [pathlib.Path(p) for p in ('catalog/measurements.json', 'catalog/levels.json', 'catalog/rights.json', 'catalog/wemp.json', 'research/wemp/week.md')]
           take += [p.relative_to(r) for p in sorted((r / 'snapshots').glob('*.json')) if len(p.stem) == 10 and p.stem >= first]
           take = [p for p in take if (r / p).exists()]
           for rel in take:
-              json.loads((r / rel).read_text(encoding='utf-8'))
+              if rel.suffix == '.json':
+                  json.loads((r / rel).read_text(encoding='utf-8'))
               shutil.copyfile(r / rel, rel)
           print('taken:', ', '.join(map(str, take)))
           # Each week saved, pinned beside its snapshot: every station's week as it gives it, which CI then holds
@@ -228,12 +249,14 @@ jobs:
           if weeks:
               subprocess.run(['node', 'tools/pins.js', 'write', *weeks], check=True)
           EOF
-          if [ -z "$(git status --porcelain -- snapshots catalog/measurements.json catalog/levels.json catalog/rights.json)" ]; then echo "Next week schedules from the snapshot already in place."; exit 0; fi
+          saved=(snapshots catalog/measurements.json catalog/levels.json catalog/rights.json catalog/wemp.json)
+          if [ -e research/wemp/week.md ]; then saved+=(research/wemp/week.md); fi # there once a week of WEMP's is drafted
+          if [ -z "$(git status --porcelain -- "${saved[@]}")" ]; then echo "Next week schedules from the snapshot already in place."; exit 0; fi
           week=$(cd tools && python3 -c 'import datetime, ndlib; print(ndlib.week_date(ndlib.week_index(datetime.datetime.now(datetime.timezone.utc)) + 1))')
           snap=$(git status --porcelain -- snapshots)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A snapshots catalog/measurements.json catalog/levels.json catalog/rights.json
+          git add -A "${saved[@]}"
           git commit -m "$([ -n "$snap" ] && echo "Snapshot for the week of $week" || echo "Levels and licenses for new and changed catalog files")"
           # To the branch this run is on: main, at the weekend.
           git pull --rebase -q origin "$GITHUB_REF_NAME"

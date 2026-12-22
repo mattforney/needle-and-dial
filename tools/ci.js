@@ -10,8 +10,8 @@
 // before the first that needs Chrome. In GitHub Actions each check is a group in the log and
 // a failure is an annotation. On the weekly Archive check's run (workflow_dispatch) the catalog builders' check
 // only warns, as before: a file measured for the first time, or again, can change what the 6925 and Jukebox
-// builders make, and the publish shouldn't wait for that. Rebuild and commit. On a push to main the next-week
-// rehearsal only warns too.
+// builders make, and the publish shouldn't wait for that. Rebuild and commit. On those runs and on a push to main the
+// next-week rehearsal only warns too.
 const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
@@ -34,10 +34,11 @@ const CHECKS = [
   ["The announcers' and newscasts' scripts keep their rules", 'python3 tools/voices/package.py --check'],
   ['Archive check logic', 'node tools/test_archive_check.js'],
   ['Snapshot tool', 'python3 tools/test_snapshot.py'],
-  // On main a failure here only warns: a publish, a takedown's say, never waits for next week's fault. A pull request
-  // fails on it, and the weekend job won't commit a draft that fails it.
+  // On main a failure here only warns: a publish, a takedown's say, never waits for next week's fault, nor does the
+  // publish the weekend job starts by hand for a week it has just checked and saved (audits O17 and O15, 21 Dec 2026).
+  // A pull request fails on it, and the weekend job won't commit a draft that fails it.
   ['Next week, drafted as the weekend job will draft it: its schedule checks', 'python3 tools/test_next_week.py',
-    { warnOnly: 'push', why: "next week's draft fails its checks: fix it before the weekend job drafts it, which won't commit a draft that fails" }],
+    { warnOnly: ['push', 'workflow_dispatch'], why: "next week's draft fails its checks: fix it before the weekend job drafts it, which won't commit a draft that fails" }],
   ["The catalog builders' slur screens fail closed", 'python3 tools/test_screens.py'],
   ['No e-mail address in the repository', 'python3 tools/test_privacy.py'],
   ['The repository stays small', 'python3 tools/test_repo.py'],
@@ -111,11 +112,13 @@ for (const [name, cmd, o = {}] of list) {
 
 if (!done.some(([s]) => s === 'FAIL')) joinAll();
 for (const job of bg) try { process.kill(-job.pid); } catch (e) { /* done already */ } // stopped at a failure: no orphans
-// Each check's seconds beside what it usually takes (tools/ci-seconds.json, the runs on main of 8 Dec 2026), so a
-// pull request that makes one much slower says so in its run (audit O9). Update the file when the growth is wanted.
+// Each check's seconds beside what it usually takes (tools/ci-seconds.json), so a pull request that makes one much
+// slower says so in its run (audit O9), as does one that brings a check with no time in the file (audit M10: seven came
+// without). Update the file when the growth is wanted.
 const USUAL = JSON.parse(fs.readFileSync(path.join(__dirname, 'ci-seconds.json'), 'utf8')).checks;
-const slow = done.filter(([s, name, secs]) => s === 'pass' && USUAL[name] && secs > Math.max(1.5 * USUAL[name], USUAL[name] + 30));
+const slow = done.filter(([s, name, secs]) => s === 'pass' && secs > Math.max(1.5 * USUAL[name], USUAL[name] + 30));
 for (const [, name, secs] of slow) console.log(GHA ? `::warning title=${name}::took ${secs} s, where it usually takes ${USUAL[name]} s (tools/ci-seconds.json)` : `${name}: ${secs} s, usually ${USUAL[name]} s`);
+for (const [, name, secs] of done.filter(([, n]) => !(n in USUAL))) console.log(GHA ? `::warning title=${name}::took ${secs} s and has no usual time: add it to tools/ci-seconds.json` : `${name}: ${secs} s, with no usual time in tools/ci-seconds.json`);
 const failed = done.some(([s]) => s === 'FAIL'), warned = done.filter(([s]) => s === 'warn').length;
 console.log('\n' + done.map(([s, name, secs]) => `${s.padEnd(4)}  ${name}  (${secs} s${USUAL[name] ? `, usually ${USUAL[name]}` : ''})`).join('\n'));
 const left = list.length - done.length;

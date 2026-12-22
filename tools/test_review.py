@@ -4,9 +4,11 @@
 tools/review/build.py makes every page in presets.json from small stand-in runs (an audition render, a recording,
 a bed run, with silent stand-ins for their MP3s) and the jingles from the repository, and each page must come out
 whole: every placeholder filled, its data readable, its MP3s beside it. A change to a manifest's shape, a template
-or presets.json shows here before anyone needs the page.
+or presets.json shows here before anyone needs the page. The news page's pieces are mixed as it's built, so it takes
+ffmpeg and numpy: a pull request's run on GitHub fails without ffmpeg (audit T16: CI had none, and passed the page by).
 """
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -204,7 +206,8 @@ with tempfile.TemporaryDirectory() as tmp:
                 wt = next((x for x in d['days'][0]['pieces'] if x['key'] == 'wempnews-top'), {})
                 check(wt.get('sounder') and "seven oh two" in wt.get('open', '') and wt.get('len', 0) > 12, f"news {p}: WEMP News at the top of the hour opens over its sounder at 7:02: {wt.get('open')}")
     else:
-        print('news: no ffmpeg here, so its page is left unbuilt')
+        check(os.environ.get('GITHUB_EVENT_NAME') != 'pull_request', "news: no ffmpeg on this runner, so its page goes unchecked (.github/workflows/ci.yml installs it)")
+        print(('::warning::' if os.environ.get('GITHUB_ACTIONS') else '') + 'news: no ffmpeg here, so its page is left unbuilt')
     # a new station's wording from a file
     copy = tmp / 'copy.json'
     copy.write_text(json.dumps({k: v for k, v in PRESETS['beds']['jukebox'].items()}), encoding='utf-8')

@@ -172,21 +172,22 @@ ann = script_json(announcements())
 def news_audio(cats):
     """The newscasts the page's weeks air (catalog/news.json, each week's in its snapshot: ndlib.news_week), copied to
     dist/audio/news/ from audio/news/, which the build fills from the news-audio branch, where the run that records them
-    keeps them (tools/news/store.py; audio/news/ itself isn't committed), each named by its content as the takes are. A
-    week that names a newscast the build can't find isn't published: its station would play the interval signal in the
-    news's place. The site on the air keeps the build before, until the newscast is there."""
+    keeps them, or from the copy the site serves (tools/news/store.py; audio/news/ itself isn't committed), each named by
+    its content as the takes are, and checked against its name. A week that names a newscast the build can't find isn't
+    published: its station would play the interval signal in the news's place. The site on the air keeps the build before,
+    until the newscast is there (docs/runbook.md)."""
     want = set().union(*(news_files(c) for c in cats)) if cats else set()
     if not want:
         return
+    sys.path.insert(0, str(ROOT / 'tools' / 'news'))
+    import store  # noqa: E402
     src, dst = ROOT / 'audio' / 'news', ROOT / 'dist' / 'audio' / 'news'
-    missing, err = sorted(f for f in want if not (src / f).is_file()), ''
+    missing, err = sorted(f for f in want if not (src / f).is_file() or not store.as_named(f, (src / f).read_bytes())), ''
     if missing:
-        sys.path.insert(0, str(ROOT / 'tools' / 'news'))
-        import store  # noqa: E402
         missing, err = store.get(missing, src)
     if missing:
-        sys.exit(f"news: {len(missing)} of the {len(want)} newscasts the page's weeks name aren't on the news-audio branch: "
-                 f"{', '.join(missing[:5])}{' …' if len(missing) > 5 else ''}{f' ({err})' if err else ''}")
+        sys.exit(f"news: {len(missing)} of the {len(want)} newscasts the page's weeks name are neither on the news-audio branch nor on the site, as their names say: "
+                 f"{', '.join(missing[:5])}{' …' if len(missing) > 5 else ''}{f' ({err})' if err else ''}. docs/runbook.md says what to do")
     dst.mkdir(parents=True, exist_ok=True)
     for f in sorted(want):
         shutil.copyfile(src / f, dst / f)

@@ -6,7 +6,9 @@
 1. Each page is there, with one content policy that lets in only its own style block and fonts and pictures from the
    site, and no script but Updates' own few lines, each by hash.
 2. Each page's navigation names the four pages and marks its own; every link to a page of the site, or to a place on
-   one, finds it; a page the site doesn't list asks not to be indexed, and so does a branch preview's copy.
+   one, finds it; a page the site doesn't list asks not to be indexed, and so does a branch preview's copy. So does
+   every other page the build writes (a preview's radio, its listening page), and none takes a style, a script or a
+   font from another site.
 3. About lists every station. Updates has every entry, once: what's coming soonest first, then the rest newest first.
 4. Credits links every upload a station plays (the Jukebox's by their collection) and every jingle's bed, and where an
    upload carries a Creative Commons license the license follows it.
@@ -118,6 +120,16 @@ for name, _title in PAGES:
             check(frag in target.ids, f'{name}: a link to {href}, which has no #{frag}')
     robots = [m.get('content') for m in p.metas if m.get('name') == 'robots']
     check(robots == ([] if SITE['listed'] else ['noindex']), f'{name}: robots {robots}, listed {SITE["listed"]}')
+
+# Every page of the build, those only a preview publishes too (audit C10: its listening page asked for a font from
+# Google, and had no noindex).
+for path in sorted(DIST.rglob('*.html')):
+    name, text = path.relative_to(DIST).as_posix(), path.read_text(encoding='utf-8')
+    listed = SITE['listed'] and name in {'index.html', *(f for f, _ in PAGES)}
+    check(('<meta name="robots" content="noindex">' in text) != listed, f'{name}: {"asks not to be indexed" if listed else "no noindex"}')
+    away = re.findall(r'<(?:link(?=[^>]*rel="(?:stylesheet|preload|preconnect|modulepreload)")|script|img|iframe)[^>]*(?:href|src)="(?:https?:)?//([^/"]+)', text)
+    away += re.findall(r'@import[^;]*?//([^/"\')]+)', text)
+    check(not away, f'{name}: takes something from {sorted(set(away))}')
 
 # The radio links the four pages.
 for f, _ in PAGES:

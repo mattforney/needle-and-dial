@@ -4,7 +4,7 @@ The third pass of the survey (9 Dec 2026), for Matt's calls of that day:
 - Night-time skywave stations: distant clear-channel stations in news and talk.
 - A daytimer: a small-town full-service station (news, sports, music programs, talk, local programs, gospel on Sunday mornings).
 
-No years were left out. The full tables are in `nightnews.md`, `nighttalk.md`, `dayprograms.md` and `dayservice.md`, and the data is in their `.json.gz` files.
+No years were left out. The full tables are in `nightnews.md`, `nighttalk.md`, `dayprograms.md` and `dayservice.md`, and the data is in their `.json.gz` files. Those of the night station's own passes (`nightnews`, `nighttalk`, `nighthosts`, `newstalk` and `mornings`, 7.4 MB) left the tree on 22 Dec 2026, WEMP's lineup being drawn from the later ones (audit P8): `git show 1e089bb:research/library/nightnews.json.gz > nightnews.json.gz` gives one back.
 
 How to read the numbers:
 - **What was read.** Each kind's 400 most downloaded items were read whole, every file, and grouped into series by creator, or by title without its dates and numbers. Reading every item of the broadest kinds would take days: the newscast search alone matches 318,007 items.
