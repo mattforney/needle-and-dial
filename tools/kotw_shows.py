@@ -37,15 +37,18 @@ MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oc
 
 # A show: its name; where it's from, as the card says it; the survey's lists its files are in (part, and the names of
 # its shows there, or None for all of them); the file names that are its own, and any to leave out by its file's name or
-# its item's title ('skip'); the least and most minutes of an episode; 'yrs', the first and last year of it there; 'days',
-# the weekdays it aired on (0 Monday), and 'months', where a date tells an episode from another show of the same name;
+# its item's title ('skip'), or 'id', the items it's in; the least and most minutes of an episode; 'yrs', the first and
+# last year of it there; 'on', a file played as another day's; 'days', the weekdays it aired on (0 Monday), and
+# 'months', where a date tells an episode from another show of the same name;
 # 'join', a day's several files one after another (True, by name; a pattern, by the number it finds in each: in_order()),
 # or 'item', an item's; 'title', where its item's title or its file's name
 # has an episode's own (card()); and 'nn', a ball game, which carries none of the hour's news (src/engine/06-talk.js).
 GAME = r'(?i)^(?:(?:boys |girls )?(?:high school|[bg]?hs)[^:]*: *)?(.+)$'  # a ball game's title: its teams, after what it is
 SHOWS = {
     # Weekdays
-    'gmc': dict(n='Good Morning Clarksville', of=WJZM, src=[('wjzm', None)], f=r'gmc', len=(90, 200), days=range(5)),
+    'gmc': dict(n='Good Morning Clarksville', of=WJZM, src=[('wjzm', None)], f=r'gmc', len=(90, 200), days=range(5),
+                skip=r'010214',  # that day's guest argues against vaccines
+                on={'122413gmc.mp3': '2013-12-25'}),  # three hours of Christmas songs, and no talk: Christmas Day's
     'dial': dict(n='Dial a Deal', of=WKAC, src=[('wkac', ['Classifieds'])], f=r'^Classifieds', len=(50, 63), days=range(5)),
     'yourtown': dict(n='Your Town', of=KBND, src=[('kbnd', ['Your Town'])], f=r'.', len=(4, 32), days=range(5), join=True, yrs=(2010, 2014), skip=OFFICE),
     'horses': dict(n='All About Horses', of=WKAC, src=[('wkac', None)], f=r'Horses|Swanner', len=(24, 34), days=[0]),
@@ -107,7 +110,7 @@ SHOWS = {
     'appalachian': dict(n='The Appalachian Sunday Morning', of='Danny Hensley, Claxton, Tennessee', src=[('music', ['The Appalachian Sunday Morning, Danny Hensley'])], f=r'.', len=(105, 125), days=[6]),
     'mostly': dict(n='Mostly Music', of=KSAV, src=[('kskq', ['Mostly Music and the rest (KSAV)'])], f=r'(?i)^ksav-cummings-\d{4}1[0-7]', len=(52, 62)),
     'rhythm': dict(n="Rockin' in Rhythm", of=KSAV, src=[('kskq', ['Mostly Music and the rest (KSAV)'])], f=r'(?i)^ksav-cummings-\d{4}1[89]', len=(52, 62)),
-    'swing': dict(n='The Swing Museum', of=KSAV, src=[('kskq', ['Mostly Music and the rest (KSAV)'])], f=r'(?i)^ksav-swing', len=(52, 62)),
+    'swing': dict(n='The Swing Museum', of=KSAV, src=[('kskq', ['Mostly Music and the rest (KSAV)'])], id=r'^TheSwingMuseum', f=r'.', len=(52, 66), title=r'^(?!ksav)([A-Za-z-]+?)\d?-\d{6}'),
     'frank': dict(n='Perfectly Frank', of=KSAV, src=[('kskq', ['Mostly Music and the rest (KSAV)', 'Perfectly Frank (KSAV)'])], f=r'(?i)^ksav-pf', len=(52, 62)),
     'dusty': dict(n='Dusty Records', of=KSAV, src=[('kskq', ['Mostly Music and the rest (KSAV)'])], f=r'(?i)^ksav-dusty', len=(52, 62)),
     'countdown': dict(n='Classic Countdown', of=WJZM, src=[('wjzm', None)], f=r'(?i)^cc ?\d{4,8}(?:short)?\.mp3$', len=(28, 130), order='name'),
@@ -195,6 +198,8 @@ def card(key, file, said=''):
     for text in (said, file) if s.get('title') else ():
         m = re.search(s['title'], text.replace('_', ' '))
         own = m and re.sub(r'(?i)\(?\b\d{1,2}[-/. ]\d{1,2}[-/. ]\d{2,4}\b\)?|\(fixed\)|\.mp3$', '', m[1]).strip(' -.,:')
+        if own and ' ' not in own:  # BillieHoliday-LesterYoung
+            own = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', own).replace('-', ' and ').replace('Lens Horne', 'Lena Horne')
         if own and own.isupper():  # HEMPSTEAD AT SENIOR
             own = ' '.join(w.lower() if w.lower() in small else w if len(w) < 3 or re.search(r'\d', w) else w.capitalize() for w in own.split())
         if own and re.search(r'[A-Za-z][a-z]', own) and not re.fullmatch(r'(?i)[bg]?hs[bfgs]?b|\d+ unscoped', own):
@@ -226,7 +231,7 @@ def episodes(key, surveys=None):
         shows = surveys[part]
         for name in names or list(shows):
             for it in (shows.get(name) or {}).get('items', []):
-                if it.get('stream_only') or it.get('error'):
+                if it.get('stream_only') or it.get('error') or not re.search(s.get('id', ''), it['id']):
                     continue
                 if s.get('join') == 'item':
                     fs = [f for f in it.get('files', []) if not (len(f) > 3 and f[3]) and re.search(s['f'], f[0])]
@@ -241,6 +246,7 @@ def episodes(key, surveys=None):
                         continue
                     if s.get('day'):
                         day = file_day(file, s['day'])
+                    day = s.get('on', {}).get(file, day)
                     day = day if day and re.fullmatch(r'\d{4}-\d\d-\d\d', day) else None
                     if s.get('days') is not None and (not day or weekday(day) not in s['days']):
                         continue

@@ -47,6 +47,8 @@ FILL = {8: ('newsmakers', 'chamber'), 9: ('pets', 'chamber'), 10: ('yourtown', '
         11: ('yourtown', 'newsmakers', 'yourtown', 'newsmakers'), 12: ('newsmakers', 'chamber', 'newsmakers')}
 HOUR = 49  # minutes of an hour's programs, between its news and its breaks
 REST = 120  # days before a show's episode may air again
+HOLIDAYS = {(12, 24), (12, 25), (12, 31), (1, 1), (7, 4)}  # days whose own shows talk of nothing else
+AGAIN = 21  # days' distance added to an episode as long, to the second, as one just aired: often the same show, posted again for a week off
 
 # The weekday's half hour at 10:30, its hour at 11 and its music, Monday to Friday.
 HALF = ('horses', 'thrifty', 'playaction', 'father', 'campbell')
@@ -140,14 +142,15 @@ class Airing:
 
     def pick(self, keys, day, ok=lambda e: True, fill=False):
         """The episode for a day from a show, or from several (a tuple): (show, episode), or None. Of those not aired, the
-        nearest to the day in the year, a day and a half more off its weekday; an undated one, in its set's order after
-        the last aired, before any more than two months off. Where all have aired, the nearest of those not heard for REST
-        days; and failing that the one heard longest ago, but not to fill out an hour (fill)."""
+        nearest to the day in the year (apart()), and AGAIN more where it may be one just aired; an undated one, in its
+        set's order after the last aired, before any more than two months off. Where all have aired, the nearest of those
+        not heard for REST days; and failing that the one heard longest ago, but not to fill out an hour (fill)."""
         best = None
         for key in keys if isinstance(keys, tuple) else (keys,):
             eps, used = self.episodes(key), self.used.get(key, {})
             heard = [max((used[f[:2]] for f in e['p'] if f[:2] in used), default=None) for e in eps]
             at = max((n for n, x in enumerate(heard) if x and not eps[n]['dt']), default=-1)
+            lately = {round(e['secs']) for e, x in zip(eps, heard, strict=True) if x and (day - x).days < REST and e['secs'] > 1200}
             for n, e in enumerate(eps):
                 if not ok(e):
                     continue
@@ -155,7 +158,7 @@ class Airing:
                 rank = 0 if last is None else 1 if (day - last).days >= REST else 2
                 if rank == 2 and fill:
                     continue
-                near = (apart(day, dt.date.fromisoformat(e['dt'])), e['dt']) if e['dt'] else (60 + (n - at - 1) % len(eps) / 1000, '')
+                near = (apart(day, dt.date.fromisoformat(e['dt'])) + (AGAIN if round(e['secs']) in lately else 0), e['dt']) if e['dt'] else (60 + (n - at - 1) % len(eps) / 1000, '')
                 cost = (rank, last.toordinal() if rank == 2 else 0, *near)
                 if best is None or cost < best[0]:
                     best = (cost, key, e)
@@ -163,9 +166,11 @@ class Airing:
 
 
 def apart(day, was):
-    """How far an episode's date is from a day of the year, in days, a day and a half more off its weekday."""
+    """How far an episode's date is from a day of the year, in days, a day and a half more off its weekday. A holiday's
+    show is that day's, whatever its weekday, and five days further off from any other."""
     n = abs(day.timetuple().tm_yday - was.timetuple().tm_yday)
-    return min(n, 365 - n) + (0 if day.weekday() == was.weekday() else 1.5)
+    n, holiday = min(n, 365 - n), (was.month, was.day) in HOLIDAYS
+    return 0 if holiday and not n else n + (0 if day.weekday() == was.weekday() else 1.5) + (5 if holiday else 0)
 
 
 def day_of(monday):
@@ -177,9 +182,47 @@ def sun(day):
     return [t.astimezone(CENTRAL).hour * 60 + t.astimezone(CENTRAL).minute for t in ndlib.daytimer_day(day)]
 
 
+def fits(how, shows, want, a, e, on, off):
+    """What a block asks of an episode: a tape that keeps its own clock is on all through it, and a show alone in less
+    than an hour is short enough."""
+    return covers(want, max(a, on), min(e, off)) if how == 'live' else within_block(a, e) if how == 'hour' and len(shows) == 1 else lambda x: True
+
+
+def strips(monday, air):
+    """The shows a week has on several days, their episodes given out together: each day's nearest, then two days' changed
+    places wherever that brings them nearer their own dates (Christmas Eve's to Christmas Eve). {(day, from, show): (show, episode)}."""
+    at, out, far = {}, {}, lambda slot, x: apart(slot[0], dt.date.fromisoformat(x[1]['dt']))
+    for day in day_of(monday):
+        on, off = sun(day)
+        for a, e, how, shows in blocks(day, on, off):
+            for want in shows if how in ('hour', 'live') else ():
+                at.setdefault(want, []).append((day, a, fits(how, shows, want, a, e, on, off)))
+    for want, days in at.items():
+        if len({day for day, _, _ in days}) < 2:
+            continue
+        got = []
+        for day, _, ok in days:
+            got.append(air.pick(want, day, ok))
+            if got[-1]:
+                air.aired(got[-1][0], got[-1][1]['p'], day)
+        better = True
+        while better:
+            better = False
+            for n in range(len(got)):
+                for m in range(n):
+                    x, y = got[n], got[m]
+                    if x and y and x[1]['dt'] and y[1]['dt'] and days[n][2](y[1]) and days[m][2](x[1]) and far(days[n], y) + far(days[m], x) < far(days[n], x) + far(days[m], y):
+                        got[n], got[m], better = y, x, True
+        for (day, a, _), found in zip(days, got, strict=True):
+            if found:
+                air.aired(found[0], found[1]['p'], day)
+                out[day, a, want] = found
+    return out
+
+
 def plan(monday, air):
     """The week's blocks and the episodes they play: [(day, block, [(show, episode, whether it's only filling), ...]), ...]."""
-    out = []
+    out, given = [], strips(monday, air)
     for day in day_of(monday):
         on, off = sun(day)
         going, station = {}, {}  # the day's records: what's left of the last show in the block before, and whose tapes a day of TOWNS has
@@ -200,8 +243,7 @@ def plan(monday, air):
                         room -= found[1]['secs'] / 60 * 1.12
                     going[want] = -room
                     continue
-                ok = covers(want, max(a, on), min(e, off)) if how == 'live' else within_block(a, e) if how == 'hour' and len(shows) == 1 else lambda x: True
-                found = air.pick(want, day, ok)
+                found = given.get((day, a, want)) or air.pick(want, day, fits(how, shows, want, a, e, on, off))
                 if found:
                     got.append((*found, False))
                     air.aired(found[0], found[1]['p'], day)
