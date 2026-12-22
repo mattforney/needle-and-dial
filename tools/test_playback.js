@@ -461,7 +461,11 @@ async function bankTools(browser) {
   const link = await page.evaluate(() => window.SKY.bankLink('FM')), fq = (k) => api.STATIONS.find((x) => x.key === k).f.toFixed(1);
   if (!link.endsWith(`#FM=${fq('nocturne')},${fq('freeform')},${fq('tapers')},${fq('freeform')}`)) problems.push('the FM link is ' + link);
   await page.click('#presetShare'); await sleep(400);
-  if (!/Link copied|address bar/.test(await page.evaluate(() => document.querySelector('#sr').textContent))) problems.push('Share did not say where the link went');
+  const heard = () => page.evaluate(() => document.querySelector('#sr').textContent);
+  if (!/Link copied|address bar/.test(await heard())) problems.push('Share did not say where the link went');
+  // pressed as the dial comes to rest, before the station there has been named: its name, a moment later, stays unsaid
+  await page.click('#presets button[data-slot="0"]'); await sleep(700); await page.click('#presetShare'); await sleep(2500);
+  if (!/Link copied|address bar/.test(await heard())) problems.push('the station’s name took the place of what Share said: ' + (await heard()));
   await page.click('#presetReset'); await sleep(300);
   const reset = await bank(), r = await page.evaluate(() => ({ undo: !document.querySelector('.undo-box').hidden, focus: document.activeElement.id }));
   if (reset !== [CALL.nocturne, CALL.freeform, CALL.tapers, 4, 5, 6].join()) problems.push('Reset left the FM bank as ' + reset);
