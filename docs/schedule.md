@@ -334,6 +334,15 @@ catalogs hold no weeks yet.
   hour's news fits no break in Heather Wade's, Midnight in the Desert's or RM World Travel's hours, and only 6 of
   Imus's 15; and the top of the hour's fits only about half of Heather Wade's hours, where her own breaks are short.
 
+  **The daytimer's news** (built: `dayNews` in the same file; Matt's calls of 10 and 11 Dec 2026 for KOTW). A station
+  whose line gives its newscast's times too (`newsAt`, Central, Monday to Friday) keeps a small-town station's order. At
+  every top of the hour, after the legal ID: NND News Radio 2:00, about a minute of commercials, its own news 3:00 where
+  the hour is one of its times (KOTW's 4 and 5 PM), its weather 1:00, and then whatever fill the program's break has room
+  for. At its other times (6:45, 7:45, 8:45 AM and 12:15 PM) its own newscast airs in the break that holds it there. A
+  show marked `nn`, a ball game, carries none of it, as a real station's games preempt the network: the legal ID on the
+  hour, and the news again once the game is over. A newscast that sign-on or sign-off would cut doesn't play. KOTW's line
+  doesn't name its newscast yet: it waits for KOTW News's recorded opens and closes and its first week of copy.
+
   **A show on its own points** (Matt's calls of 11 and 12 Dec 2026: real clocks can't be had for shows long off the
   air, so measure the recordings and make our own). Where a slot's pieces carry `due`, the seconds after the slot's
   start at which each is due, the show takes its breaks where its own were, not on a clock: the drafter cuts its

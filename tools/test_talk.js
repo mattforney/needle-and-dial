@@ -17,7 +17,8 @@
 //   - a show on its own points (pieces due at seconds after its slot's start, where its own breaks were): each piece's
 //     sound starts at its due where the show got there in time, else after the liner alone; nothing of a station's
 //     recording is lost between its cuts; a piece that would run into a top of the hour stops at its pause nearest
-//     before :00 and goes on after the legal ID and the liner; the slot's end stops the show at a pause before it.
+//     before :00 and goes on after the legal ID and the liner; the slot's end stops the show at a pause before it;
+//   - the news, on the night station and in the daytimer's own order (below).
 //   node tools/test_talk.js
 'use strict';
 const api = require('../src/engine.js');
@@ -435,6 +436,65 @@ const newsDec = newsWeek(week, 'the news');
 if (!newsDec.some((g) => g.nw === 'nnd-top') || !newsDec.some((g) => g.nw === 'nnd-bottom')) bad('the news: no top or no half hour of the hour news in the week');
 // the week the clocks change (Sunday 14 March 2027, 2 AM Eastern): 167 hours, the hours after it an hour on
 newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
+// The daytimer's news (dayNews, Matt's calls for KOTW): a station whose line gives its newscast's times too (newsAt,
+// Central, Monday to Friday). At each top of the hour whose break holds it, right after the legal ID: the network's 2:00,
+// 30 to 66 seconds of commercials, the station's own 3:00 where the hour is one of its times, its weather 1:00. At each
+// of its other times a break holds, its own newscast, from the time to three minutes past it, once; none on a weekend.
+// None at all in a game (nn), only the legal ID on the hour, and again once it's over. A day airs what it has: one
+// without the weather has the rest. The shows play exactly as they do without it.
+{
+  const wkD = weekOf('2027-04-26'), base = weekStart(wkD), Lw = weekLen(wkD), ct = (day, h, m = 0) => day * DAY + (h + 1) * HOUR + m * 60; // Central, an hour behind Eastern
+  const CT = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+  const central = (x) => { const p = Object.fromEntries(CT.formatToParts(new Date((base + x) * 1000)).map((y) => [y.type, y.value])); return { wd: p.weekday, m: +p.hour * 60 + +p.minute, s: +p.second, at: `${p.weekday} ${p.hour}:${p.minute}:${p.second}` }; };
+  const morning = recording('day-morning', 'morning.mp3', 3 * HOUR), noon = recording('day-noon', 'noon.mp3', 1500), long = recording('day-game', 'game.mp3', 9400), short = recording('day-game', 'short.mp3', 7800);
+  const own = (i, f, d, cuts) => cuts.map(([r0, r1, due]) => ({ i, e: `${f}|${d}|A recording|${r0}|${r1}`, due }));
+  const sl = [];
+  for (let d = 0; d < 5; d++) sl.push({ a: ct(d, 6), e: ct(d, 9), sh: 'morning', dt: `2014-04-2${8 + d % 2}`, p: own('day-morning', morning, 3 * HOUR, [0, 1, 2].flatMap((h) => [[h * HOUR + 300, h * HOUR + 2670, h * HOUR + 300], [h * HOUR + 2900, h * HOUR + 3540, h * HOUR + 2900]])) });
+  sl.push({ a: ct(0, 9), e: ct(0, 11), sh: 'talk', dt: '2011-04-25', p: episode('day-talk', 6400) }); // on its clock, no break at :15 or :45
+  sl.push({ a: ct(1, 12), e: ct(1, 13), sh: 'morning', dt: '2011-04-26', p: own('day-noon', noon, 1500, [[0, 540, 330], [540, 1500, 1150]]) }); // its break from :14:32 to :19:10
+  sl.push({ a: ct(1, 18), e: ct(1, 21), sh: 'game', dt: '2012-04-26', p: own('day-game', long, 9400, [[0, 9400, 300]]) });
+  sl.push({ a: ct(5, 13), e: ct(5, 17), sh: 'game', dt: '2012-04-28', p: own('day-game', short, 7800, [[0, 7800, 300]]) }); // over at 3:15, an hour and three quarters before its slot
+  const CD = Object.assign({ ads: { e: [] } }, SKELETON, { day: { sh: { morning: { n: 'A morning show', a: 'Two hosts', c: [[0, 300, 'top']] }, talk: { n: 'A talk hour', a: 'A host', c: [[0, 300, 'top']] }, game: { n: 'A game', a: 'KXXX Sports', nn: 1 } }, sl, fl: C.clear.fl } });
+  const KEYS = ['nnd-top', 'loc-day', 'loc-wx'], days = {};
+  for (let i = 0; i < 7; i++) days[wall(base + i * DAY + 12 * HOUR).dy] = { src: '1999-04-26', p: Object.fromEntries(KEYS.filter((k) => (k !== 'loc-day' || i < 5) && !(i === 3 && k === 'loc-wx')).map((k) => [k, `${i}/${k}.mp3|50${i % 2 ? '|' + { 'nnd-top': 111.2, 'loc-day': 171.8, 'loc-wx': 52.1 }[k] : ''}`])) };
+  const SD = { key: 'day', type: 'talk', call: 'KXXX', name: 'The daytimer', fill: [], news: 'loc', newsAt: ['06:45', '07:45', '08:45', '12:15', '16:00', '17:00'] };
+  const parts = (cat) => withBreak(applyGap(applyLevels(parseCatalog(cat), LV), GAP), PB), got = buildStation(SD, wkD, parts(Object.assign({}, CD, { news: { d: days } }))), plain = buildStation(SD, wkD, parts(CD));
+  const progs = (list) => JSON.stringify(list.filter((g) => g.k === 'prog').map((g) => [g.s, g.d, g.f, g.skip, g.out]));
+  if (progs(got) !== progs(plain)) bad('the daytimer: its news moves its shows');
+  if (plain.some((g) => g.k === 'news')) bad('the daytimer: news in a week without any');
+  let t = 0;
+  for (const g of got) { if (g.s !== t || !(g.d > 0)) { bad(`the daytimer: a segment at ${central(g.s).at} where the last ended at ${central(t).at}`); break; } t = g.s + g.d; }
+  if (t !== Lw) bad(`the daytimer: the week ends at ${t} s, not ${Lw}`);
+  const took = (g) => Math.ceil(+(days[g.dy].p[g.nw].split('|')[2] || { 'nnd-top': 120, 'loc-day': 180, 'loc-wx': 60 }[g.nw]));
+  const inGame = (x) => sl.filter((y) => y.sh === 'game').some((y) => { const ps = got.filter((g) => g.k === 'prog' && g.s >= y.a && g.s < y.e); return x >= y.a && x < ps[ps.length - 1].s + ps[ps.length - 1].d; });
+  let tops = 0, owns = 0;
+  got.forEach((g, i) => {
+    if (g.k === 'news') {
+      newsSegs++;
+      if (g.d !== took(g)) bad(`the daytimer: ${g.nw} at ${central(g.s).at} takes ${g.d} s, not ${took(g)}`);
+      if (inGame(g.s)) bad(`the daytimer: ${g.nw} at ${central(g.s).at}, in a game`);
+      if (g.nw === 'loc-day') {
+        const w = central(g.s), want = SD.newsAt.map((x) => +x.slice(0, 2) * 60 + +x.slice(3)).find((m) => { const late = w.m * 60 + w.s - m * 60; return late >= 0 && late <= (m % 60 ? 180 : 12 + 120 + 68); });
+        owns++;
+        if (want == null || /Sat|Sun/.test(w.wd)) bad(`the daytimer: its own news at ${w.at}`);
+      }
+    }
+    if (g.k !== 'id' || inGame(g.s)) return;
+    const w = central(g.s), dy = wall(base + g.s).dy, next = got.findIndex((x, k) => k > i && (x.k === 'prog' || x.k === 'id')), back = next < 0 ? Lw : got[next].s - (got[next].k === 'prog' ? PB : 0);
+    const own = !/Sat|Sun/.test(w.wd) && [960, 1020].includes(w.m), want = KEYS.filter((k) => days[dy].p[k] && (k !== 'loc-day' || own)), need = want.reduce((a, k) => a + { 'nnd-top': 120, 'loc-day': 180, 'loc-wx': 60 }[k], 60);
+    if (back - (g.s + g.d) < need) return;
+    tops++;
+    if (got[i + 1].nw !== 'nnd-top') { bad(`the daytimer: ${w.at}, the network's news not right after the legal ID`); return; }
+    let j = i + 2, ads = 0; const seen = ['nnd-top'];
+    while (got[j] && isSpot(got[j]) && ads + got[j].d <= 66) ads += got[j++].d;
+    while (got[j] && got[j].k === 'news') seen.push(got[j++].nw);
+    if (seen.join() !== want.join()) bad(`the daytimer: at ${w.at}, ${seen.join(', ')}, not ${want.join(', ')}`);
+    if (ads < 30) bad(`the daytimer: ${ads} s of commercials after the network's news at ${w.at}`);
+  });
+  // its own news: 6:45, 7:45 and 8:45 in the morning show's breaks, 12:15 in Tuesday's and in the empty noons, 4 and 5 PM
+  if (owns !== 5 * 6) bad(`the daytimer: ${owns} of its own newscasts in the week, not 30`);
+  if (tops < 7 * 24 - 8) bad(`the daytimer: news at ${tops} tops of the hour`);
+}
 const n = segs.filter((g) => g.k === 'prog').length;
 console.log(fail ? `${fail} failures` : `talk: ${P.talk_clear.length} nights on their clocks or own points, ${n} pieces, ${segs.filter((g) => g.k === 'id').length} legal IDs, ${newsSegs} newscasts: all held`);
 process.exit(fail ? 1 : 0);
