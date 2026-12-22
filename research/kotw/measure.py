@@ -19,7 +19,8 @@ group n in clocks_sample.json, one station's as far as they fit, each downloaded
     the next sentence's first, where a show can stop after it; the number of its words; a letter for each kind of thing
     it says (KINDS) and how it stands to its neighbours (ASKS, UNDONE, GOES_ON); and the time it gives where it gives
     one, in minutes after twelve. how has [the pause after it in seconds, how sure the recognizer was of its words in
-    percent] for each: it's surer of talk than of singing.
+    percent, its mark] for each: it's surer of talk than of singing; and two sentences with the same words have the same
+    mark (mark()), so a commercial that ran on another day is known by them, whatever group that day was measured in.
 The words go to the run's log and nowhere else, as listen.py's do: each sentence with a letter, and the first of each
 minute, telephone numbers blotted. Times are seconds into the file. research/library/kotwclocks_<n>.json.gz has the rest.
 
@@ -30,6 +31,7 @@ requirements/listen.txt.
 """
 import argparse
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -92,6 +94,10 @@ KINDS = {
     # A forecast's
     'w': re.compile(r"\bforecast\b|\bhighs?(?: today| tomorrow)? (?:near|of|in|around|will|about)\b|\blows?(?: tonight)? (?:near|of|in|around|about)\b"
                     r"|(?:\bpercent|%) chance\b|\bchance of (?:rain|snow|showers|thunder)|\b(?:partly|mostly) (?:cloudy|sunny)\b|\bdegrees\b|\bwind chill\b", re.I),
+    # An office or an election: interviews with politicians stay out (tools/kotw_shows.py)
+    'o': re.compile(r"\bmayor\b|\bsenat(?:e|or)\b|\bcongress|\bgovernor\b|\blawmaker|\blegislat|\bstate (?:house|rep\b|representative)|\brepresentative[- ]elect|\bsupervisors?\b(?! of)"
+                    r"|\b(?:county|city) (?:board|commission|council)|\bcommissioners?\b|\bcouncil ?(?:man|woman|member|person)|\balder(?:man|woman)|\bsheriff\b|\bcandidate|\bcampaign|\belect(?:ed|ion|ions)\b"
+                    r"|\brepublican|\bdemocrat|\bconservatives?\b|\bliberals?\b|\bcaucus|\bballot|\bvoters?\b|\bvote for\b|\bpolitic|\bthe president\b", re.I),
     # Goodbye
     'g': re.compile(r"\bsee you (?:next|tomorrow|monday|again|then)\b|\b(?:until|till) (?:next|tomorrow)\b|\bso long\b|\bgood ?-?bye\b|\bsigning off\b"
                     r"|\bhave a (?:great|good|wonderful|nice|blessed) (?:day|weekend|week|one|afternoon|morning)\b"
@@ -122,6 +128,13 @@ def clock_of(text):
 
 def letters(text):
     return ''.join(k for k, rx in KINDS.items() if rx.search(text))
+
+
+def mark(text, run=4):
+    """A sentence's mark, from 1 to 16 million, 0 for one of under four words: the least of the numbers its runs of four
+    words make, so most sentences heard twice have the same one, a word or two misheard in one or not."""
+    words = re.sub(r"[^a-z0-9 ]", '', text.lower()).split()
+    return min((int(hashlib.blake2b(' '.join(words[k:k + run]).encode(), digest_size=3).hexdigest(), 16) or 1 for k in range(len(words) - run + 1)), default=0)
 
 
 def quietest(lev, a, b):
@@ -184,7 +197,7 @@ def hear(listener, path, secs, lev, start=0, stop=None):
             minute = max(minute, int(a // 60))
             kinds += (ASKS if text.endswith('?') else '') + ('' if over else UNDONE) + (GOES_ON if GOING_ON.match(text) or not text[:1].isupper() else '')
             yield ([round(a, 1), round(quietest(lev, b - 0.1, b + min(pause, 1.5) + 0.1), 1), len(text.split()), kinds] + ([] if clock is None else [clock]),
-                   [round(pause, 1), round(100 * sure)], line)
+                   [round(pause, 1), round(100 * sure), mark(text)], line)
 
 
 def measure(files, listener=None, local=None):
