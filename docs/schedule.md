@@ -509,8 +509,9 @@ catalogs hold no weeks yet.
   - *Weekdays:* Good Morning Clarksville (WJZM, Clarksville, Tennessee, 2013 to 2016) to 9 AM, joined in progress at the
     sign-on; Dial a Deal, WKAC's swap shop (Athens, Alabama, 2010 and 2011), at 9; Your Town's interviews (KBND, Bend,
     Oregon) and the day's half hour at 10; the day's local hour at 11 (Valley Talk only from mid-April to September, the
-    months all its recordings are from, and WJZM's Mind Your Business in its place till then); a farm report, Today in
-    History, a local feature and Voices of the Tri-States (KDTH, Dubuque, Iowa) at noon; the day's records from 1 to 4, a
+    months all its recordings are from; till then WJZM's Mind Your Business has its Tuesdays, and a football coach or the
+    kitchen its Thursdays); a farm report, Today in History, a local feature and Voices of the Tri-States (KDTH,
+    Dubuque, Iowa) at noon; the day's records from 1 to 4, a
     kind a day (every other Monday tapes of other small towns' stations, 1993 to 2024, and every other Wednesday an old
     tape of a country station's first, 1991 to 2012); The Rest of the Story, KORN's sports (Mitchell, South Dakota) and
     60-Second Science at 4; Sports Talk (WJZM) on Monday and Thursday, the day's records on the others; and as the days
@@ -527,7 +528,10 @@ catalogs hold no weeks yet.
   show talks of the season it's heard in; a holiday's own shows stay with the holiday; one dated later in the month is
   kept for its own week, and one from before Christmas isn't played after it, where there's another (`apart()`); and a
   set with no dates goes on in its order. What fills out an hour is from within 45 days of the day in the year (`SEASON`), or it isn't played: an
-  interview is about what's coming up. A show heard on several days of a week has its episodes given out together
+  interview is about what's coming up. So is a farm report, and a Chamber of Commerce note (`TIMELY`): there are 40 of
+  the one and 46 of the other, and noon goes without rather than hear one again within four months. Five of WPXN's 23
+  tapes cover its afternoon at their own hours; between those, one from the middle of the day plays as records do
+  (`MIDDAY`). A show heard on several days of a week has its episodes given out together
   (`strips()`). None airs again until all of its show has, and four months on. Many a recording is on the Archive two or
   more times over, under other names or in other items: `tools/kotw_shows.py` keeps one of each.
 - **Where a show stops** (Matt's calls of 11 and 18 Dec 2026: he can't hear every recording to set its breaks, so they're

@@ -49,6 +49,7 @@ HOUR = 49  # minutes of an hour's programs, between its news and its breaks
 REST = 120  # days before a show's episode may air again
 HOLIDAYS = {(12, 24), (12, 25), (12, 31), (1, 1), (7, 4)}  # days whose own shows talk of nothing else
 SEASON = 45  # days, at most, between a filler's own date and the day it airs: an interview is about what's coming up
+TIMELY = ('farm', 'chamber')  # features held to that too, and to REST, though the day has a place for them: there are few
 LATER = 7  # days' distance added to an episode better kept for its own week, still to come, or one from before Christmas after it
 AGAIN = 21  # days' distance added to an episode as long, to the second, as one just aired: often the same show, posted again for a week off
 
@@ -56,6 +57,7 @@ AGAIN = 21  # days' distance added to an episode as long, to the second, as one 
 HALF = ('horses', 'thrifty', 'playaction', 'father', 'campbell')
 MUSIC = ('wpxn', 'bps', ('jamboree', 'solidgold'), 'drjazz', 'mintz')
 TOWNS = ('wlng', 'maddaddy', 'kvik', 'kcln', 'wgqr', 'kinkel')  # every other Monday, one of these stations' tapes in WPXN's place
+MIDDAY = {'wpxn': (10 * 60, 15 * 60 + 30)}  # few of WPXN's tapes cover its block at their own hours: once those have aired lately, one that began between these times plays as records do
 COUNTRY = ('wxxq', 'wow', 'krcs', 'kbcw', 'wolt', 'kkow', 'kclc')  # and every other Wednesday one of these country stations' first, the weeks between
 NOON = ('bugs', 'pets', 'chamber', 'pets', 'bugs')  # the noon half hour's local feature, by weekday
 RECORDS = ('mostly', 'rhythm', 'swing', 'frank', 'dusty')  # Sunday's old records, an hour at a time
@@ -204,10 +206,14 @@ def sun(day):
     return [t.astimezone(CENTRAL).hour * 60 + t.astimezone(CENTRAL).minute for t in ndlib.daytimer_day(day)]
 
 
-def fits(how, shows, want, a, e, on, off):
-    """What a block asks of an episode: a tape that keeps its own clock is on all through it, and a show alone in less
-    than an hour is short enough."""
-    return covers(want, max(a, on), min(e, off)) if how == 'live' else within_block(a, e, on) if how == 'hour' and len(shows) == 1 else lambda x: True
+def fits(day, how, shows, want, a, e, on, off):
+    """What a day's block asks of an episode: a tape that keeps its own clock is on all through it, a show alone in less
+    than an hour is short enough, and a farm report is from near its own time of year (TIMELY)."""
+    if how == 'live':
+        return covers(want, max(a, on), min(e, off))
+    if how == 'hour' and len(shows) == 1:
+        return within_block(a, e, on)
+    return (lambda ep: in_season(day, ep)) if want in TIMELY else lambda ep: True
 
 
 def strips(monday, air):
@@ -218,13 +224,13 @@ def strips(monday, air):
         on, off = sun(day)
         for a, e, how, shows in blocks(day, on, off):
             for want in shows if how in ('hour', 'live') else ():
-                at.setdefault(want, []).append((day, a, fits(how, shows, want, a, e, on, off)))
+                at.setdefault(want, []).append((day, a, fits(day, how, shows, want, a, e, on, off)))
     for want, days in at.items():
         if len({day for day, _, _ in days}) < 2:
             continue
         got = []
         for day, _, ok in days:
-            got.append(air.pick(want, day, ok))
+            got.append(air.pick(want, day, ok, fill=want in TIMELY))
             if got[-1]:
                 air.aired(got[-1][0], got[-1][1]['p'], day)
         better = True
@@ -249,13 +255,15 @@ def plan(monday, air):
         on, off = sun(day)
         going, station = {}, {}  # the day's records: what's left of the last show in the block before, and whose tapes a day of TOWNS has
         for a, e, how, shows in blocks(day, on, off):
+            if how == 'live' and shows[0] in MIDDAY and not air.pick(shows[0], day, fits(day, how, shows, shows[0], a, e, on, off), fill=True):
+                how = 'music'
             got, need = [], min(e, off + 5) - max(a, on - 15)
             for n, want in enumerate(shows):
                 if how == 'music' or (how == 'game' and n and n == len(shows) - 1):
                     # as many as the block holds, with its hours' news and commercials, less what's left from before
                     room = need - sum(x['secs'] for _, x, _ in got) / 60 - going.get(want, 0)
                     while room > 0:
-                        found = (air.pick(station[want], day, fill=True) if want in station else None) or air.pick(want, day)
+                        found = (air.pick(station[want], day, fill=True) if want in station else None) or air.pick(want, day, midday(want))
                         if not found:
                             break
                         if want is TOWNS:
@@ -268,7 +276,7 @@ def plan(monday, air):
                     if want is not COUNTRY:
                         going[want] = -room
                     continue
-                found = given.get((day, a, want)) or air.pick(want, day, fits(how, shows, want, a, e, on, off))
+                found = given.get((day, a, want)) or air.pick(want, day, fits(day, how, shows, want, a, e, on, off), fill=want in TIMELY)
                 if found:
                     got.append((*found, False))
                     air.aired(found[0], found[1]['p'], day)
@@ -299,6 +307,12 @@ def filling(day, a, e, got, air):
             air.aired(key, found[1]['p'], day)
             room -= found[1]['secs'] / 60
     return out
+
+
+def midday(want):
+    """What a day's records ask of a tape that has a clock of its own (MIDDAY): that it's not from the morning or the night."""
+    a, b = MIDDAY.get(want, (0, 0))
+    return lambda ep: not b or a <= KS.starts(want, ep['p'][0][1]) <= b
 
 
 def covers(key, a, e):
