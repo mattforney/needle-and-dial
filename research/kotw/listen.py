@@ -6,8 +6,10 @@ show plays records, runs commercials or says whose town it's in decides if it su
 word of 18 Dec 2026), so this reads the last round in research/kotw/listen.json, a list of [what it is, the Archive's
 item] (the rounds before it have been heard), takes the opening and two later stretches of each item's longest MP3, and
 writes down what is said there, with how much of each stretch is speech: a stretch of music mostly isn't. A round may ask
-more of an item in a third place: {"file": "..."}, one recording of a set, by its name, and {"every": 360}, a closer
-listen: a minute every so many seconds, and the last minute, which says whether a recording is whole.
+more of an item in a third place: {"file": "..."}, one recording of a set, by its name; {"every": 360}, a closer
+listen: a minute every so many seconds, and the last minute, which says whether a recording is whole; and {"through":
+true}, the whole recording heard, and its outline written down, for the show's clock: the first words of each minute,
+the sentences that say where a show breaks, what time it is or what's coming, and the stretches with no words in them.
 
 The words go to the run's log and nowhere else. They are the broadcasters', their callers' and now and then a song's, and
 nothing here needs them once a show is known, so none of them is committed. Telephone numbers are blotted even there: a
@@ -35,6 +37,8 @@ MODEL, REVISION = 'Systran/faster-distil-whisper-small.en', 'ef77d90526ccd62cde3
 SR = 16000
 OPENING, STRETCH, LATER = 150, 75, (0.35, 0.7)  # seconds of the opening, seconds of each later stretch, and how far in those start
 MINUTE = 60  # seconds of each stretch of a closer listen
+CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
+CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
 DIGIT = r'(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)'
 PHONE = re.compile(r'(?<!\d)(?:\+?1[-. ,]{1,2})?(?:\(?\d{3}\)?[-. ,]{0,2})?\d{3}[-. ,]{1,2}\d{4}(?!\d)|(?<!\d)\d{7,11}(?!\d)|\b' + DIGIT + r'(?:[-, ]+' + DIGIT + r'){6,}\b', re.I)
 
@@ -74,6 +78,26 @@ class Listener:
         return ' '.join(s.text.strip() for s in said), speech
 
 
+def outline(listener, ident, name, secs):
+    """A recording heard through, a line at a time: [minutes:seconds] and the first words of each minute, a sentence that
+    marks a break, the time or what's next (starred), and each stretch without words."""
+    stamp = lambda t: f'{int(t // 60)}:{int(t % 60):02d}'  # noqa: E731
+    minute, last = -1, 0.0
+    for at in range(0, int(secs), CHUNK):
+        said, _ = listener.model.transcribe(audio(ident, name, at, min(CHUNK, secs - at)), language='en', beam_size=1, condition_on_previous_text=False, vad_filter=True)
+        for s in said:
+            a, b, text = at + s.start, at + s.end, blot(s.text.strip())
+            if a - last >= HUSH:
+                yield f'[{stamp(last)} to {stamp(a)}, no words]'
+            if CUE.search(text):
+                yield f'[{stamp(a)}*] {text}'
+            elif int(a // 60) > minute:
+                yield f'[{stamp(a)}] {" ".join(text.split()[:WORDS])}'
+            minute, last = max(minute, int(a // 60)), b
+    if secs - last >= HUSH:
+        yield f'[{stamp(last)} to {stamp(secs)}, no words]'
+
+
 def longest(md, named=''):
     """An item's longest recording that anyone may play, or the longest of those with this in their names."""
     can = [f for f in library.once(library.files(md)) if not f['private'] and named in f['name']]
@@ -93,6 +117,10 @@ def main(k, of):
                 print(f'\n## {what} | {ident} | nothing in it plays', flush=True)
                 continue
             print(f'\n## {what} | {ident} | {library.item(md)["title"][:90]} | {f["name"][:90]} | {int(f["secs"] // 60)}:{int(f["secs"] % 60):02d}', flush=True)
+            if ask.get('through'):
+                for line in outline(listener, ident, f['name'], f['secs']):
+                    print(line, flush=True)
+                continue
             for start, secs in stretches(f['secs'], ask.get('every', 0)):
                 said, speech = listener.hear(audio(ident, f['name'], start, secs))
                 print(f'[{int(start // 60)}:{int(start % 60):02d}, {speech:.0%} speech] {blot(said)}', flush=True)
