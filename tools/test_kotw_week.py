@@ -187,6 +187,20 @@ spare.aired('pets', one['p'], dt.date(2026, 12, 21))
 two = spare.pick('pets', dt.date(2026, 12, 21))[1]
 spare.dropped('pets', one['p'])
 check(two is not one and spare.pick('pets', dt.date(2026, 12, 21))[1] is one, 'an episode its hour had no room for stays aired')
+# In a gap in December, June's pets for adoption can go, and June's Chamber of Commerce notes can't
+class Only:
+    def __init__(self, key):
+        self.has = (key, {'dt': '2019-06-20', 'secs': 200, 'p': [(key, 'a file.mp3', 200)]})
+
+    def pick(self, keys, _, ok, fill):
+        return self.has if self.has[0] in keys and ok(self.has[1]) else None
+
+    def aired(self, *_):
+        pass
+
+
+filled = {k: bool(KW.Day(dt.date(2026, 12, 30), [], {}).feature(33600, 34800, 45, Only(k))) for k in ('pets', 'chamber')}
+check(filled == {'pets': True, 'chamber': False}, f'a gap on 30 December filled from June: {filled}')
 for key, eps in ((k, KS.episodes(k, surveys)) for k in KS.SHOWS):
     for e in eps:
         said = KS.card(key, e['p'][0][1], titles.get(e['p'][0][0], ''))
@@ -245,6 +259,9 @@ songs['how'][0][1] = songs['how'][-1][1] = 45  # sung
 at = KP.points(songs, {})['at']
 cost = lambda t: min((c for u, c in at if abs(u - t) <= 1.5), default=99)  # noqa: E731
 check(cost(199.6) <= 1 and cost(400.3) <= 1 and cost(300.2) >= 8 and cost(66) == cost(266) == 99, f"a record show's places to stop: {at}")
+# not between a song and the words that bring it on, unless they say a break comes first
+due = {k: dict(KP.points(dict(songs, say=[[*s[:3], k if s[1] == 215 else ''] for s in songs['say']]), {})['at']).get(215.0, 99) for k in ('', 'b')}
+check(due[''] >= 7 and due['b'] <= 2, f'a song brought on at 215 s, and after a break: stopping there costs {due}')
 # By hand, a break's edges go to the sentences they part, not to one that is all on their other side, nor to a sung line near them
 tight = measured([[10.0, 20.0, 30, ''], [20.4, 21.2, 3, ''], [50.0, 51.5, 5, ''], [52.0, 60.0, 25, ''], [100.0, 110.0, 4, ''], [150.0, 160.0, 4, '']], 200)
 tight['how'][4][1] = tight['how'][5][1] = 45  # sung
@@ -272,10 +289,12 @@ check(all(costs) and min(costs[1]) > max(costs[0]), f"a talk show's day of recor
 # A pause in the talk with sound in it all through is words the recognizer missed, where the recording has silences; and so is a
 # minute with no words that sounds like talk, not a song a host comes back after
 said = [[10.0 * k, 10.0 * k + (4 if k in (20, 30) else 9), 14, ''] for k in range(60) if not 40 <= k < 46]
-missed = {quiet: KP.points(measured(said, 600, 'gmc', sil=[[s[1], s[0] + 10, -60] for s in said if s[0] != 300], lef=[quiet if 400 <= t < 460 else 40 for t in range(601)], key=[120 if abs(t - 460) < 3 else 5 for t in range(601)]), {})['at'] for quiet in (40, 5)}
+missed = {quiet: KP.points(measured(said, 600, 'gmc', sil=[*([s[1], s[0] + 10, -60] for s in said if s[0] != 300), [430.0, 430.5, -60]], lef=[quiet if 400 <= t < 460 else 40 for t in range(601)], key=[120 if min(abs(t - 430), abs(t - 460)) < 3 else 5 for t in range(601)]), {})['at']
+          for quiet in (40, 5)}
 cost = lambda at, t: min((c for u, c in at if abs(u - t) <= 1), default=99)  # noqa: E731
 check(all(cost(at, 204) <= 3.5 and cost(at, 304) >= 7 for at in missed.values()), f'a silence after 204 s, and words missed after 304 s: places to stop at {missed[40]}')
 check(cost(missed[40], 459.8) == 99 and cost(missed[5], 459.8) <= 1, f'back at 460 s from a minute of talk with no words heard, and from a song: {missed}')
+check(cost(missed[40], 430.2) == 99 and cost(missed[5], 430.2) <= 1, f'a hush at 430 s in a minute of talk with no words heard, and between two songs: {missed}')
 run_on = measured([[0.0, 100.0, 200, ''], [100.1, 190.0, 200, '']], 200, 'mayor')  # the next one's first word, a tenth of a second after the quiet: not heard
 run_on['how'][0][0] = 0.6
 check(KP.over(run_on, 0) == 99.9 and KP.over(run_on, 1) == 190.0, f'over at {KP.over(run_on, 0)} s, the next word at 100.1')
