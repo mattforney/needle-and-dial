@@ -63,6 +63,7 @@ NOON = ('bugs', 'pets', 'chamber', 'pets', 'bugs')  # the noon half hour's local
 RECORDS = ('mostly', 'rhythm', 'swing', 'frank', 'dusty')  # Sunday's old records, an hour at a time
 KIN = {k: want for want in (*MUSIC, TOWNS, COUNTRY, RECORDS) if isinstance(want, tuple) for k in want}  # the shows one day's records are from, where they're several
 FEATURES = ('yourtown', 'newsmakers', 'chamber', 'pets')  # what fills a stretch a show left by ending early
+ANYTIME = ('pets',)  # and, where none of those is near enough its own time of year, one that needn't be
 GAMES = {5: (((8, 25), (11, 10), 'football'), ((12, 1), (3, 8), 'basketball'), ((4, 1), (8, 15), 'legion')),  # Saturday's and Sunday's game, by season
          6: (((4, 1), (10, 7), 'sox'), ((10, 8), (11, 25), 'volleyball'), ((12, 1), (3, 8), 'basketball'))}
 
@@ -462,8 +463,9 @@ class Day:
             return []
         begins = max([over + after, *(m.back(over) for m in news if m.t < over + LY.EARLY)])  # KOTW News, first in the break
         rooms = [end - begins - 15, *(m.t - begins - 1 for m in news if m.t > begins + 60)]
-        for room, least in ((r, x) for r in rooms for x in (0.6, 0.3, 0)):  # most of it, or some; or up to the newscast
-            found = air.pick(FEATURES, self.day, lambda x, a=least * room, b=room: a <= x['secs'] <= b and in_season(self.day, x), fill=True)
+        tries = [(FEATURES, r, x * r) for r in rooms for x in (0.6, 0.3, 0)] + [(ANYTIME, r, 0) for r in rooms]
+        for keys, room, least in tries:  # most of it, or some; or up to the newscast
+            found = air.pick(keys, self.day, lambda x, a=least, b=room, k=keys: a <= x['secs'] <= b and (k == ANYTIME or in_season(self.day, x)), fill=True)
             xs = atoms(*found, self.points) if found else []
             got = xs and LY.lay(xs, begins, marks(self.day, begins, end), end, loose=True)
             rows = [(t, t + math.ceil(xs[q - 1]['b'] - xs[i]['a']), xs[i:q]) for i, q, t in got[1]] if got else []
