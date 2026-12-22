@@ -15,7 +15,9 @@ Over a year of block weeks, on every old-time radio station:
    meets no prime time.
 7. Before the first block week, and in a week with Christmas or New Year's programs, no blocks.
 8. The engine places every episode the snapshot gives it (Story Hour's stories too), in its window, a fixed one on its
-   mark, and plays it once that week (node tools/test_nights.js).
+   mark, and plays it once that week, and every station's schedule ends when its week does (node tools/test_nights.js):
+   every week of the year (audit T15, 21 Dec 2026; three of them before, so the three that ran past their Sunday
+   midnight went unseen).
 9. On Story Hour, each window holds its genre's stories (the author hour, the week's writer's), each part on a mark the
    engine can start it on; nothing plays twice in a week, nor in the rest of the day; each genre goes round its stories,
    none again before all but blocks.LOOK - 1 of the rest have played, and over a year every one of them plays; a story
@@ -261,15 +263,21 @@ for g, ks in fits.items():
     whole = sum(u['d'] for u in UNITS if u['key'] in ks)
     check(aired[g] < 1.25 * whole or not ks - set(seq[g]), f'story: {len(ks - set(seq[g]))} {g} stories never played in {WEEKS} weeks')
 
-# 8. The engine places what the snapshot gives it
-for k in (K0, K0 + 1, K0 + 9):
-    cat = ndlib.head_catalog(week=k, left_off=False)
-    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
-        json.dump({'from': ndlib.week_date(k), 'brk': ndlib.break_for(k), 'gap': ndlib.GAP, 'catalog': cat, 'levels': ndlib.catalog_levels(cat)}, f, ensure_ascii=False)
-    r = subprocess.run(['node', os.path.join(HERE, 'test_nights.js'), f.name], capture_output=True, text=True)
-    os.unlink(f.name)
+# 8. The engine places what the snapshot gives it, every week of the year, and every station's week ends when the week does
+with tempfile.TemporaryDirectory() as t:
+    files = []
+    for k in range(K0, K0 + WEEKS):
+        if not blocks.blocks_week(k):
+            continue
+        files.append(os.path.join(t, ndlib.week_date(k) + '.json'))
+        with open(files[-1], 'w', encoding='utf-8') as f:
+            json.dump({'from': ndlib.week_date(k), 'brk': ndlib.break_for(k), 'gap': ndlib.GAP, 'catalog': ndlib.head_catalog(week=k, left_off=False)}, f, ensure_ascii=False)
+    check(len(files) > WEEKS - 4, f'only {len(files)} of the {WEEKS} weeks have blocks')
+    r = subprocess.run(['node', os.path.join(HERE, 'test_nights.js'), *files], capture_output=True, text=True)
     if r.returncode:
-        problems.append(f'test_nights.js, week of {ndlib.week_date(k)}: ' + (r.stdout + r.stderr).strip()[-2000:])
+        problems.append('test_nights.js: ' + (r.stdout + r.stderr).strip()[-6000:])
+    else:
+        print(r.stdout.strip())
 
 if problems:
     print('\n'.join(problems[:60]) + (f'\n... and {len(problems) - 60} more' if len(problems) > 60 else ''))
