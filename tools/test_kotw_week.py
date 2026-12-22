@@ -365,7 +365,8 @@ def whole(monday):
     """A week drafted on its own, nothing aired before it: what's wrong with it."""
     air = KW.Airing(surveys, KW.read_points())
     lengths = {f'{f[0]}/{f[1]}': f[2] for key in KS.SHOWS for e in air.episodes(key) for f in e['p']}
-    slots, days = KW.draft(monday, air, Made(KW.read_points(), lengths))
+    points = Made(KW.read_points(), lengths)
+    slots, days = KW.draft(monday, air, points)
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, 'kotw.json')
         with open(path, 'w', encoding='utf-8') as f:
@@ -376,6 +377,13 @@ def whole(monday):
         for (_, over), (t, _) in zip(rows, rows[1:], strict=False):
             if t - over > 12 * 60:
                 bad.append(f'{day}: {(t - over) / 60:.0f} minutes without a show from {over // 3600}:{over % 3600 // 60:02d}')
+        t, over, xs = laid_out.rows[0]
+        if over - t < KW.LY.BRIEF:
+            bad.append(f'{day} opens with {over - t} seconds of a show')
+        if xs[0]['key'] in ('gmc', 'standard') and not KW.marks(day, laid_out.on, t):  # its hosts give the time
+            late = t - KW.own_clock(xs[0]['key'], xs[0]['ep'], points) - xs[0]['a']
+            if not -KW.LY.SHORT < late <= 1:
+                bad.append(f'{day} opens with a morning show {late:.0f} seconds behind its own clock')
     return bad
 
 
