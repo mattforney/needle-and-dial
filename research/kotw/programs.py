@@ -509,7 +509,7 @@ FOUND = {
         ('Music, bluegrass', 'Clay County Country Bluegrass', A + 'title:"clay county country bluegrass"'),
         ('Music, old-time', 'Old Time Music Hour, Bill Smedley', A + 'collection:old-time-music-hour'),
         ('Music, country', 'Riders Radio Theater', A + 'title:"riders radio theater"'),
-        ('Music, country', 'American Country Countdown', A + '(title:"american country countdown" OR identifier:acc-*) AND NOT title:theme'),
+        ('Music, country', 'American Country Countdown', A + 'title:"american country countdown" AND NOT title:theme'),
         ('Music, country', 'Solid Gold Country', A + 'title:"solid gold country"'),
         ('Music, country', 'The Ralph Emery Show', A + 'title:"ralph emery"'),
         ('Music, country', 'Silver Eagle', A + 'title:"silver eagle" AND (subject:radio OR collection:radioprograms OR title:radio)'),
@@ -523,7 +523,16 @@ FOUND = {
         ('Music, oldies', "Dick Clark's National Music Survey and Rock, Roll and Remember", A + 'title:("national music survey" OR "rock roll and remember" OR "rock roll & remember") AND NOT collection:album_recordings'),
         ('Music, oldies', 'Dick Bartley, Cousin Brucie and the oldies shows', A + 'title:("dick bartley" OR "cousin brucie" OR "solid gold saturday night" OR "true oldies channel" OR "america\'s greatest hits" OR "lost 45s") AND (subject:radio OR collection:(radioprograms OR airchecks))'),
         ('Music, free', "The Air Force's Silver Wings and the Navy's Country Current", A + 'title:("silver wings" OR "country current") AND (creator:(navy OR "air force" OR band) OR title:(navy OR "air force"))'),
-        ('Music, free', "The Airmen of Note", A + 'title:"airmen of note" OR (mediatype:audio AND creator:"airmen of note")'),
+        ('Music, free', "The Airmen of Note", A + '(title:"airmen of note" OR creator:"airmen of note")'),
+        # Shows their makers post for any station (kotw_offered), and a small-town host's own Sundays of oldies.
+        ('Music, gospel', 'The Appalachian Sunday Morning, Danny Hensley', A + 'title:"appalachian sunday morning"'),
+        ('Music, gospel', 'The Gospel Gold Radio Hour, Danny Hensley', A + 'title:"gospel gold radio hour"'),
+        ('Music, bluegrass', "Today's Bluegrass, Danny Hensley", A + 'creator:"danny hensley" AND title:bluegrass'),
+        ('Music, bluegrass', 'Roots of My Heritage, Danny Hensley', A + 'title:"roots of my heritage"'),
+        ('Music, country', 'The Country Jamboree, Out of the Woods Radio', A + 'title:"country jamboree" AND creator:"out of the woods radio"'),
+        ('Music, standards', "The Dr. Jazz Hour and Swingin' with Dr. Jazz, KCHW", A + 'creator:"kchw fm" AND title:jazz AND NOT title:electronic'),
+        ('Music, variety', 'Sagebrush Variety Show', A + 'title:"sagebrush variety show"'),
+        ('Music, oldies', 'Aaron Mintz on WHAI', A + 'title:"aaron mintz"'),
     ]),
     'drama': ("radio drama for a daytimer's afternoons, read whole", [
         ('Nostalgia', 'When Radio Was', A + 'title:"when radio was"'),
@@ -590,8 +599,8 @@ def found(part):
     shows = []
     for use, name, q in asked:
         try:
-            ids = q if isinstance(q, list) else sorted(r['identifier'] for r in library.scrape(q, 'identifier'))
-        except Exception as e:  # noqa: BLE001  (a query the Archive refuses: say so and go on)
+            ids = q if isinstance(q, list) else sorted(r['identifier'] for r in library.scrape(q, 'identifier', most=20000))
+        except Exception as e:  # noqa: BLE001  (a query the Archive refuses, or one that matches nearly everything: say so and go on)
             print(f'{name}: {type(e).__name__}: {e}', flush=True)
             ids = []
         shows.append((use, name, len(ids), [ids[i * len(ids) // MOST] for i in range(MOST)] if len(ids) > MOST else ids))
