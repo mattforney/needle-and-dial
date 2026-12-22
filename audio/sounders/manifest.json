@@ -2,39 +2,6 @@
  "note": "Each newscast's opens over its sounder, made by tools/jingles/beds.py sounders; approved: the day a take was heard and kept.",
  "stations": [
   {
-   "key": "nnd",
-   "call": "NND",
-   "name": "NND News Radio",
-   "bed": {
-    "identifier": "File:Jubilant Fanfare.mp3",
-    "file": "jubilant.mp3",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Jubilant_Fanfare.mp3",
-    "page": "https://commons.wikimedia.org/wiki/File:Jubilant_Fanfare.mp3",
-    "title": "Jubilant Fanfare",
-    "creator": "Ceremonial Band, US Navy Band",
-    "year": 1995,
-    "label": "Music for Honors and Ceremonies (1990s)",
-    "rights": "A recording by the US Navy Band, public domain as the government's work. Its composer isn't named.",
-    "bed": "jubilant",
-    "way": "ending",
-    "picked": "2026-12-10"
-   },
-   "clips": [
-    {
-     "id": "open",
-     "text": "NND News Radio, I'm Claire Whitmore.",
-     "file": "nnd/open.mp3",
-     "seconds": 4.64,
-     "voice": [
-      0.5,
-      2.64
-     ],
-     "lufs": -20.7,
-     "approved": "2026-12-20"
-    }
-   ]
-  },
-  {
    "key": "wempnews",
    "call": "WEMP",
    "name": "WEMP News",
