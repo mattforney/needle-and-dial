@@ -22,7 +22,6 @@ import datetime as dt
 import json
 import math
 import os
-import re
 import sys
 from zoneinfo import ZoneInfo
 
@@ -136,8 +135,8 @@ class Airing:
         return self.eps[key]
 
     def aired(self, key, files, day):
-        """Note an episode as played on a day, by its first recording."""
-        self.used.setdefault(key, {})[tuple(files[0][:2])] = day
+        """Note an episode's recordings, (item, file, ...) each, as played on a day."""
+        self.used.setdefault(key, {}).update((tuple(f[:2]), day) for f in files)
 
     def pick(self, keys, day, ok=lambda e: True, fill=False):
         """The episode for a day from a show, or from several (a tuple): (show, episode), or None. Of those not aired, the
@@ -147,12 +146,12 @@ class Airing:
         best = None
         for key in keys if isinstance(keys, tuple) else (keys,):
             eps, used = self.episodes(key), self.used.get(key, {})
-            ids = [tuple(e['p'][0][:2]) for e in eps]
-            at = max((n for n, x in enumerate(ids) if x in used and not eps[n]['dt']), default=-1)
+            heard = [max((used[f[:2]] for f in e['p'] if f[:2] in used), default=None) for e in eps]
+            at = max((n for n, x in enumerate(heard) if x and not eps[n]['dt']), default=-1)
             for n, e in enumerate(eps):
                 if not ok(e):
                     continue
-                last = used.get(ids[n])
+                last = heard[n]
                 rank = 0 if last is None else 1 if (day - last).days >= REST else 2
                 if rank == 2 and fill:
                     continue
@@ -233,19 +232,10 @@ def filling(day, a, e, got, air):
     return out
 
 
-def starts(key, name):
-    """When a tape that keeps its own clock starts, minutes after midnight, Central: from its name (WPXN's and WDWS's
-    ..0559CST), or the show's own hour (Good Morning Clarksville's 6:00)."""
-    if key == 'gmc':
-        return 360
-    m = re.search(r'(?i)(\d\d)(\d\d)c[sd]t', name)
-    return int(m[1]) * 60 + int(m[2]) if m else None
-
-
 def covers(key, a, e):
     """Whether an episode that keeps its own clock is on from a to e, a quarter hour short at most at either end."""
     def ok(ep):
-        at = starts(key, ep['p'][0][1])
+        at = KS.starts(key, ep['p'][0][1])
         return at is not None and at <= a + 15 and at + ep['secs'] / 60 >= e - 15
     return ok
 
@@ -263,7 +253,7 @@ def sample(plans, most=8.0):
                 seen.add((item, file))
                 x = {'sh': key, 'dt': ep['dt'], 'i': item, 'f': file, 'd': secs}
                 if how == 'live':
-                    at = starts(key, file)
+                    at = KS.starts(key, file)
                     x['from'], x['to'] = max(0, (max(a, on) - 20 - at) * 60), min(secs, (min(e, off) + 10 - at) * 60)
                 elif e > off and secs > (off + 15 - a) * 60:  # sunset ends it early
                     x['to'] = (off + 15 - a) * 60
@@ -307,9 +297,11 @@ def marks(day, a, e):
 
 def atoms(key, ep, points, filler=False):
     """An episode as the layout's atoms (tools/kotw_layout.py): the stretches of its recordings between the places they
-    may stop, their own station's breaks cut out (points: tools/kotw_points.py's; a recording not measured plays whole)."""
-    out = []
-    for n, (item, file, secs) in enumerate(ep['p']):
+    may stop, their own station's breaks cut out (points: tools/kotw_points.py's; a recording not measured plays whole).
+    A day in several recordings goes in the order its hosts' times put them in, where all of them give it."""
+    out, at = [], [(points.get(f'{item}/{file}') or {}).get('own') for item, file, _ in ep['p']]
+    for n in sorted(range(len(at)), key=lambda n: at[n] if None not in at else n):
+        item, file, secs = ep['p'][n]
         p = points.get(f'{item}/{file}') or {'d': secs - 1, 'cut': [], 'at': []}
         u = 0.0
         for a, b in [*p['cut'], [round(min(p['d'], secs) - 0.2, 1), None]]:  # to a tenth of a second, as the catalog has them
@@ -327,7 +319,7 @@ def own_clock(key, ep, points):
     """When a tape that keeps its own clock started, seconds after midnight: by the times its hosts give, where it's
     measured, else its name's or its show's hour."""
     item, file, _ = ep['p'][0]
-    at, named = (points.get(f'{item}/{file}') or {}).get('own'), starts(key, file)
+    at, named = (points.get(f'{item}/{file}') or {}).get('own'), KS.starts(key, file)
     return at if at is not None else None if named is None else named * 60
 
 
@@ -524,7 +516,7 @@ def aired(cat, before, air):
     for monday in sorted(w for w in cat.get('weeks', {}) if w < before):
         for s in cat['weeks'][monday]:
             day = (ndlib.week_start(ndlib.date_week(monday)) + dt.timedelta(seconds=s['a'])).astimezone(CENTRAL).date()
-            air.aired(s['sh'], [(s['p'][0]['i'], s['p'][0]['e'].split('|')[0])], day)
+            air.aired(s['sh'], [(p['i'], p['e'].split('|')[0]) for p in s['p']], day)
 
 
 def draft(monday, air, points):

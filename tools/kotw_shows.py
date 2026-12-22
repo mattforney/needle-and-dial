@@ -39,7 +39,8 @@ MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oc
 # its shows there, or None for all of them); the file names that are its own, and any to leave out by its file's name or
 # its item's title ('skip'); the least and most minutes of an episode; 'yrs', the first and last year of it there; 'days',
 # the weekdays it aired on (0 Monday), and 'months', where a date tells an episode from another show of the same name;
-# 'join', a day's several files one after another, or 'item', an item's; 'title', where its item's title or its file's name
+# 'join', a day's several files one after another (True, by name; a pattern, by the number it finds in each: in_order()),
+# or 'item', an item's; 'title', where its item's title or its file's name
 # has an episode's own (card()); and 'nn', a ball game, which carries none of the hour's news (src/engine/06-talk.js).
 GAME = r'(?i)^(?:(?:boys |girls )?(?:high school|[bg]?hs)[^:]*: *)?(.+)$'  # a ball game's title: its teams, after what it is
 SHOWS = {
@@ -76,13 +77,13 @@ SHOWS = {
     'cmt': dict(n='Country Music Time', of='the United States Air Force', src=[('music', ["Public-service country: Country Music Time, Country Cookin', Country Crossroads"])],
                 f=r'(?i)country.?music.?time', len=(13, 16), order='name'),
     'drjazz': dict(n="Swingin' with Dr. Jazz", of='KCHW in Chewelah, Washington', src=[('music', ["The Dr. Jazz Hour and Swingin' with Dr. Jazz, KCHW"])], f=r'SWDJ|DJH', len=(52, 62), order='number', title=r'(?:DJH|SWDJ) \d+ (.+)$'),
-    'mintz': dict(n='Rock and Roll Memory Time', of='WHAI in Greenfield, Massachusetts', src=[('music', ['Aaron Mintz on WHAI'])], f=r'(?i)whai', len=(30, 100), join=True, days=[6], title=r'(?i)^WHAI Aaron Mintz (.+?)(?: Unscoped)?$'),
+    'mintz': dict(n='Rock and Roll Memory Time', of='WHAI in Greenfield, Massachusetts', src=[('music', ['Aaron Mintz on WHAI'])], f=r'(?i)whai', len=(30, 100), join=r'(?:\d+[ -]+){2}\d\d[ -]+(\d)[ab]?\b', days=[6], title=r'(?i)^WHAI Aaron Mintz (.+?)(?: Unscoped)?$'),
     # The other Mondays' oldies: tapes of other small towns' stations, their own breaks in them
     'wlng': dict(n='Oldies and soft hits', of='WLNG in Sag Harbor, New York', src=[('airchecks', None)], f=r'(?i)wlng', len=(35, 185)),
     'maddaddy': dict(n='“Mad Daddy” Jack Corey', of='WKTX in Cortland, Ohio', src=[('airchecks', None)], f=r'(?i)mad daddy', len=(28, 95)),
     'kvik': dict(n='Oldies and soft hits', of='KVIK in Decorah, Iowa', src=[('features', ["Ottumwa's KOTM and Iowa's other airchecks"])], f=r'^FILE\d|^Cori Waters', len=(50, 65), order='name'),
     'kcln': dict(n='Oldies', of='KCLN in Clinton, Iowa', src=[('features', ["Ottumwa's KOTM and Iowa's other airchecks"])], f=r'^24\.mp3$', len=(230, 240)),
-    'wgqr': dict(n='Beach music and oldies', of='WGQR in Elizabethtown, North Carolina', src=[('airchecks', None)], f=r'(?i)wgqr', len=(55, 85), join=True),
+    'wgqr': dict(n='Beach music and oldies', of='WGQR in Elizabethtown, North Carolina', src=[('airchecks', None)], f=r'(?i)wgqr', len=(55, 85), join=r'(?:\d+[ -]+){2}\d\d[ -]+(\d)\b'),
     'kinkel': dict(n='Max Kinkel', of='WNNJ in Newton, New Jersey', src=[('airchecks', None)], f=r'^WNNJ.*Kinkel', len=(44, 95)),
     # Saturday
     'clay': dict(n='Clay County Country Bluegrass', of='WNOI in Flora, Illinois', src=[('music', ['Clay County Country Bluegrass'])], f=r'.', len=(52, 68)),
@@ -169,6 +170,24 @@ def plain(name):
     return re.sub(r'[\W_]+', '', re.sub(r'^.*/|\.\w+$', '', name)).lower()
 
 
+def in_order(recs, part=True):
+    """A day's several files as one episode, in order: by their names, or by the number `part` finds in each, those
+    without one last (or first, where no other is the first). The same file posted twice plays once; and of two sets of
+    a day, numbered alike, the longer."""
+    stem = lambda r: re.sub(r'[\W_]+', ' ', re.sub(r'^.*/|\.\w+$', '', r[1])).strip().lower()  # noqa: E731
+    out = []
+    for r in sorted(recs, key=lambda r: natural(stem(r))):
+        if not any(abs(r[2] - x[2]) <= 2 and re.sub(r' \d$', '', stem(r)) == re.sub(r' \d$', '', stem(x)) for x in out):
+            out.append(r)
+    if part is True:
+        return out
+    found = {r[1]: int(m[1]) for r in out for m in [re.search(part, r[1].lower())] if m}
+    number = lambda r: found.get(r[1], 99 if min(found.values(), default=0) < 2 else 1)  # noqa: E731
+    of = lambda r: stem((0, re.sub(part, ' ', r[1].lower())))  # noqa: E731  (which set it's in: its name without the date and the number)
+    best = {n: max({of(r) for r in out if number(r) == n}, key=lambda x: sum(r[2] for r in out if of(r) == x)) for n in {number(r) for r in out}}
+    return sorted((r for r in out if of(r) == best[number(r)]), key=number)
+
+
 def card(key, file, said=''):
     """What the card calls an episode: its own title, a play's, a talk's subject, a game's teams, from its item's title
     (said) or its file's name, without its date; else where the show is from."""
@@ -181,6 +200,15 @@ def card(key, file, said=''):
         if own and re.search(r'[A-Za-z][a-z]', own) and not re.fullmatch(r'(?i)[bg]?hs[bfgs]?b|\d+ unscoped', own):
             return re.sub(r' {2,}', ' ', own)
     return f"From {s['of']}" if ' in ' in s['of'] else s['of']
+
+
+def starts(key, name):
+    """When a tape that keeps its own clock starts, minutes after midnight, Central: from its name (WPXN's and WDWS's
+    ..0559CST), or the show's own hour (Good Morning Clarksville's 6:00). None for one that doesn't say."""
+    if key == 'gmc':
+        return 360
+    m = re.search(r'(?i)(\d\d)(\d\d)c[sd]t', name)
+    return int(m[1]) * 60 + int(m[2]) if m else None
 
 
 def weekday(day):
@@ -230,15 +258,7 @@ def episodes(key, surveys=None):
                         loose.append(rec)
     out = sorted((e for e in whole if e['dt']), key=lambda e: e['dt']) + [e for e in whole if not e['dt']]
     for day in sorted(days):
-        recs = days[day]
-        if s.get('join'):  # a day's several files, one after another; the same file under two items once
-            seen, p = set(), []
-            for r in sorted(recs, key=lambda r: natural(r[1])):
-                if (r[1].lower(), r[2]) not in seen:
-                    seen.add((r[1].lower(), r[2]))
-                    p.append(r)
-        else:
-            p = [max(recs, key=lambda r: r[2])]
+        p = in_order(days[day], s['join']) if s.get('join') else [max(days[day], key=lambda r: r[2])]
         out.append({'dt': day, 'p': p, 'secs': sum(r[2] for r in p)})
     loose.sort(key=lambda r: natural(re.sub(r'^.*/', '', r[1]) if s.get('order') != 'number' else re.sub(r'^\d+-\d+-', '', r[1])))
     out += [{'dt': None, 'p': [r], 'secs': r[2]} for r in loose]

@@ -9,7 +9,8 @@ out (kotw_layout.py) and where a recording may stop (kotw_points.py).
   - Over a year, each day's blocks follow one another from the sign-on to the sign-off, each show in them is one the
     survey found, and a game is in its season.
   - Eight weeks in a row play no episode twice, and none with a politician or a candidate in its title.
-  - A break is found where the evidence for it is, and a show posted without its breaks has none.
+  - A break is found where the evidence for it is, a show posted without its breaks has none and stops best where they
+    were, and a tape's clock is what most of the times its hosts give agree on.
   - Every week in catalog/kotw.json passes the drafter's own checks, on recordings that are measured.
 
   python3 tools/test_kotw_week.py
@@ -171,6 +172,14 @@ got = KP.points(x, {'7': {'files': 5, 'times': 20}})
 check(len(got['cut']) == 2 and all(abs(a - u) < 15 and abs(b - u - 180) < 15 for (a, b), u in zip(got['cut'], (900, 2400), strict=False)), f"two breaks at 900 and 2400 s, found {got['cut']}")
 check(got['at'] and not any(a < t < b for t, _ in got['at'] for a, b in got['cut']), 'a place to stop inside a break')
 check(KP.points(dict(x, sh='yourtown'), {'7': {'files': 5, 'times': 20}})['cut'] == [], 'a show posted without its breaks has one cut')
+
+gap = {'sh': 'yourtown', 'secs': 900, 'say': [[t, t + 9.2, 20, {400: 'b', 410: 'r'}.get(t, '')] for t in range(0, 900, 10)], 'rec': [], 'sil': [[409.3, 409.9, -60]], 'lef': [40] * 901}
+best = min(KP.points(gap, {})['at'], key=lambda x: x[1])
+check(abs(best[0] - 409.6) < 0.1 and best[1] < 1, f'the show\'s own break, cut out at 409.6 s, is the best place to stop: found {best}')
+said = [[m * 60.0, m * 60 + 4.0, 9, '', (359 + m + (0 if m % 3 else 47)) % 720] for m in range(4, 200, 7)]  # a tape from 5:59:30, one time in three misheard
+tape = {'sh': 'standard', 'f': '12-27-09WDWS1400AMChampaignIllinois0559CST.MP3', 'secs': 12507, 'say': said, 'rec': [], 'sil': [], 'lef': [40] * 12508}
+check(abs((KP.points(tape, {}).get('own') or 0) - (5 * 3600 + 59 * 60 + 30)) <= 30, f"a tape from 5:59:30 AM, found to start at {KP.points(tape, {}).get('own')} s")
+check('own' not in KP.points(dict(tape, sh='wlng'), {}), "a tape that keeps no clock has a start of its own")
 
 # ---- What's drafted
 with open(os.path.join(ROOT, 'catalog', 'kotw.json'), encoding='utf-8') as f:
