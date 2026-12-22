@@ -7,7 +7,12 @@ const CALM = matchMedia('(prefers-reduced-motion: reduce)'); // asked for less m
 // A station reached from a button (a preset, seek, a list, the band switch, power) is announced with what's on, for
 // screen readers; on the dial or the knob their value already says where they are.
 let TUNE_SAY = 0;
-function sayTuned(S, now) { if (performance.now() - TUNE_SAY > 4000) return; TUNE_SAY = 0; const d = describe(S, SCH.at(S, now).seg); $('#sr').textContent = `${S.call} ${S.fLabel}, ${nameOf(S)}. ${d.kick ? d.kick + ': ' : ''}${d.title}`; }
+function sayTuned(S, now) { if (performance.now() - TUNE_SAY > 4000 || justTold()) return; TUNE_SAY = 0; const d = describe(S, SCH.at(S, now).seg); $('#sr').textContent = `${S.call} ${S.fLabel}, ${nameOf(S)}. ${d.kick ? d.kick + ': ' : ''}${d.title}`; }
+// What a listener has just done to the presets is said at once, and stands a few seconds: the station they tuned a moment
+// before, naming itself or its program then, would take its place.
+let TOLD = -Infinity;
+function tell(text) { TOLD = performance.now(); $('#sr').textContent = text; }
+const justTold = () => performance.now() - TOLD < 3000;
 function sweepTo(band, f, ms) { TUNE_SAY = performance.now(); setBand(band); cancelAnimationFrame(SWEEP); const f0 = R.f[band], t0 = performance.now(); ms = CALM.matches ? 1 : ms || 650; const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; R.f[band] = f0 + (f - f0) * e; drawNeedle(); if (k < 1) SWEEP = requestAnimationFrame(step); else { save(); renderPresets(); } }; SWEEP = requestAnimationFrame(step); }
 function seek(dir) { const list = bandStations(R.band).sort((a, b) => a.f - b.f), f = R.f[R.band]; const tgt = dir > 0 ? (list.find(S => S.f > f + 0.05) || list[0]) : ([...list].reverse().find(S => S.f < f - 0.05) || list[list.length - 1]); sweepTo(R.band, tgt.f, 500 + Math.min(1100, Math.abs(tgt.f - f) / (RANGE[R.band][1] - RANGE[R.band][0]) * 2400)); }
 // The band switch, and the B key, change the scale under the pointer, and say where it stands there.

@@ -12,9 +12,14 @@ The words go to the run's log and nowhere else: they are the advertisers', and n
 picked or left out. Telephone numbers are blotted even there.
 
     python3 research/spots/listen.py 2 6     # the second of six shares (library-survey.yml's spotwords_ parts)
+    python3 research/spots/listen.py 2 6 WKLC-WV-Radio-Spots     # and of every spot in one of the survey's items, to pick from
+
+The second is for a set whose files' names say little: WKLC's, 383 recordings of a West Virginia station's own commercials
+of about 1999, half of them named "No title", which Matt gave KOTW's breaks on 10 Dec 2026 (its spotwklc_ parts).
 
 Runs on GitHub's servers, which can reach the Archive and the recognizer's model. Needs ffmpeg and requirements/listen.txt.
 """
+import gzip
 import json
 import os
 import re
@@ -30,6 +35,7 @@ UA = 'radio-program-survey/1.0'
 # Whisper small.en, distilled (MIT licence), as faster-whisper reads it, at one commit of its repository
 MODEL, REVISION = 'Systran/faster-distil-whisper-small.en', 'ef77d90526ccd62cde3808ee70626a01e5cf83e4'
 SR, PAUSE = 16000, 0.5
+SHORT, LONG = 8, 125  # seconds: how long a spot runs (build.py)
 OPENING, QUIET, SHORTEST = 10, 35, 0.25  # a spot's opening, in seconds; decibels under its loudest there; seconds
 DIGIT = r'(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)'
 PHONE = re.compile(r'(?<!\d)(?:\+?1[-. ,]{1,2})?(?:\(?\d{3}\)?[-. ,]{0,2})?\d{3}[-. ,]{1,2}\d{4}(?!\d)|(?<!\d)\d{7,11}(?!\d)|\b' + DIGIT + r'(?:[-, ]+' + DIGIT + r'){6,}\b', re.I)
@@ -39,8 +45,13 @@ def blot(text):
     return PHONE.sub('[number]', text)
 
 
-def spots():
-    """Every spot picked: its item, its file and its title."""
+def spots(item=None):
+    """Every spot picked: its item, its file and its title; or every recording of an item of the survey's as long as a
+    spot runs, picked or not."""
+    if item:
+        with gzip.open(os.path.join(os.path.dirname(HERE), 'library', 'spots.json.gz'), 'rt', encoding='utf-8') as f:
+            read = [v['read'][item]['files'] for v in json.load(f)['kinds'].values() if item in v['read']]
+        return [(item, x['name'], x['name'].rsplit('/', 1)[-1]) for x in read[0] if SHORT <= x['secs'] <= LONG and not x['private']]
     with open(os.path.join(HERE, 'picks.json'), encoding='utf-8') as f:
         return [(g['i'], e[0], e[1]) for g in json.load(f) for e in g['e']]
 
@@ -68,10 +79,10 @@ def quiet(x):
     return out
 
 
-def main(k, of):
+def main(k, of, item=None):
     from faster_whisper import WhisperModel
     model = WhisperModel(MODEL, revision=REVISION, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
-    todo, t0, missed = spots()[k - 1::of], time.time(), 0
+    todo, t0, missed = spots(item)[k - 1::of], time.time(), 0
     for ident, name, title in todo:
         try:
             x = audio(ident, name)
@@ -89,6 +100,6 @@ def main(k, of):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3 or not all(a.isdigit() for a in sys.argv[1:]) or not 1 <= int(sys.argv[1]) <= int(sys.argv[2]):
-        sys.exit('which share, and of how many? listen.py 2 6')
-    main(int(sys.argv[1]), int(sys.argv[2]))
+    if len(sys.argv) not in (3, 4) or not all(a.isdigit() for a in sys.argv[1:3]) or not 1 <= int(sys.argv[1]) <= int(sys.argv[2]):
+        sys.exit('which share, and of how many? listen.py 2 6 [ITEM]')
+    main(int(sys.argv[1]), int(sys.argv[2]), *sys.argv[3:])

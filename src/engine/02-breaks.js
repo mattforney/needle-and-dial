@@ -23,8 +23,11 @@ function annPick(list, seg, room) { for (let j = 0; j < list.length; j++) { cons
 // A sweeper for one year only (the Jukebox names each week's year) airs only in a week of that year (seg.yr).
 // A break the week gave a promo (seg.pr, promoPass) plays it, in the listener's zone's take (zone, promoZone), where
 // the station has every recording it needs and they fit; otherwise the station's sweeper, as before.
+// So does the break before another town's show (seg.fr, 06-talk.js), with its introduction (introTake).
 const annChoose = (a, seg, room, zone) => (seg.k === 'id' ? annPick(a.top || [], seg, room) || annPick(a.legal || [], seg, room)
-  : (seg.pr && ((x) => x && annFits(x, room) ? x : null)(promoTake(a, seg, zone))) || annPick((a.sweeper || []).filter((c) => !c.yr || c.yr === seg.yr), seg, room));
+  : ((x) => (x && annFits(x, room) ? x : null))(annOwn(a, seg, zone)) || annPick((a.sweeper || []).filter((c) => !c.yr || c.yr === seg.yr), seg, room));
+// The take a break has of its own, if the station has every recording it needs: its show's introduction, or its promo.
+const annOwn = (a, seg, zone) => (seg.fr ? introTake(a, seg) : seg.pr ? promoTake(a, seg, zone) : null);
 // Promos (Matt's calls of 7 Dec 2026, in the doc "Sweepers for the program blocks: scripts"). tools/promos.py works out,
 // from each week's snapshot, when each of a station's lines may air (the catalog's pw: [start, end, line, name, opener],
 // seconds into the week): Christmas's until their moments, a "tonight" line on the days its block plays, until it
@@ -51,10 +54,26 @@ function promoTake(a, seg, z) {
   const pre = opener ? find('opener', () => true) : null, post = name ? find('names', (c) => c.nm === name) : null;
   if (!take || (opener && !pre) || (name && !post)) return null;
   const parts = [pre, take, post].filter(Boolean);
-  if (parts.length === 1) return take;
+  return parts.length === 1 ? take : annJoined(parts);
+}
+// Recordings said one after another as one pick, whose parts the page joins (their at: seconds into the pick), each voice
+// starting its gap after the one before it: PROMO_JOIN, or gaps[i] before part i.
+function annJoined(parts, gaps = []) {
   let at = 0;
-  const placed = parts.map((c, i) => { const o = i ? at + PROMO_JOIN - (c.v0 || 0) : 0; at = o + c.end; return Object.assign({}, c, { at: Math.max(0, o) }); });
+  const placed = parts.map((c, i) => { const o = i ? at + (gaps[i] || PROMO_JOIN) - (c.v0 || 0) : 0; at = o + c.end; return Object.assign({}, c, { at: Math.max(0, o) }); });
   return { id: parts.map((c) => c.id).join('+'), parts: placed, end: at };
+}
+// Introductions (Matt's call of 22 Dec 2026, in the doc "KOTW's daytime lineup"): a show from another town is introduced
+// every time by its town and the year it aired, as those shows say their own call letters and run their own stations' local
+// commercials: "From WKAC in Athens, Alabama," "as it aired in 2011." seg.fr is [town, year, after]: the town's
+// recording (from), the year's (aired), INTRO_JOIN after it, or for a show with no date "by way of the Internet Archive"
+// (aired's archive); and what the show asks for after them (after: the swap shop's, not to call). Null if the station
+// lacks any of them.
+const INTRO_JOIN = 0.2;
+function introTake(a, seg) {
+  const [town, year, after] = seg.fr, find = (list, nm) => (a[list] || []).find((c) => c.nm === nm);
+  const parts = [find('from', town), find('aired', year || 'archive'), ...(after ? [find('after', after)] : [])];
+  return parts.every(Boolean) ? annJoined(parts, [0, INTRO_JOIN]) : null;
 }
 // Gives every other sweeper break in a station's week (segs, built) to the line that aired longest ago among those whose
 // windows hold its moment (P.pw for week `week`), none again within PROMO_SPACE: the break's pr is [line, name, opener].

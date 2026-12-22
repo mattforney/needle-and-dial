@@ -12,7 +12,7 @@
    what's synthetic from then too. Updates has every entry, once: what's coming soonest first, then the rest newest first.
 4. Credits links every upload a station on About's list plays (the Jukebox's by their collection) and every jingle's bed,
    and where an upload carries a Creative Commons license the license follows it. A talk station's line names each of its
-   shows, by the host or by name.
+   shows that has a host, by the host or by name; one without has where it's from in the station's list.
 5. What doesn't air adds up, and no page names a recording that's held: neither its identifier nor its file.
 """
 import base64
@@ -177,12 +177,16 @@ for s in TABLE['stations']:
         continue
     lib = json.loads(c.read_text(encoding='utf-8'))
     if s['type'] == 'talk':
-        unnamed = [x['n'] for x in lib['sh'].values() if x['a'] not in s['rights'] and x['n'] not in s['rights']]
+        unnamed = [x['n'] for x in lib['sh'].values() if 'a' in x and x['a'] not in s['rights'] and x['n'] not in s['rights']]
         check(not unnamed, f"stations.json: {s['call']}'s rights line names neither {unnamed} nor their hosts")
+        adrift = [x['n'] for x in lib['sh'].values() if not x.get('a') and not x.get('of')]
+        check(not adrift, f'catalog/{s["key"]}.json: {adrift} have neither a host nor where they\'re from')
     if s['key'] not in on:
         continue
     missing = [i for i in uploads(s['key'], lib) if i.replace('&', '&amp;') not in linked]
     check(not missing, f'credits.html: {len(missing)} of {s["key"]}\'s uploads not linked ({missing[:3]})')
+made = {'sh': {'gmc': {'n': 'Good Morning Clarksville', 'of': 'WJZM in Clarksville, Tennessee'}}, 'weeks': {'2026-12-21': [{'sh': 'gmc', 'dt': '2015-12-23', 'p': [{'i': 'GMC122315'}]}]}}
+check(uploads('kotw', made) == {'GMC122315': ['Good Morning Clarksville, WJZM in Clarksville, Tennessee: 23 December 2015']}, f'credits.html: a show from another town as {uploads("kotw", made)}')
 check('https://archive.org/details/hessel-digital-library' in cred, 'credits.html: the Jukebox\'s collection not credited')
 for st in json.loads((ROOT / 'audio' / 'jingles' / 'manifest.json').read_text(encoding='utf-8'))['stations']:
     if st['key'] in on and any(c.get('approved') for c in st['clips']):

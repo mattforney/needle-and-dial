@@ -22,6 +22,9 @@
 #   opener:  said just before a promo in the weeks before its programs start ("Starting January fourth.").
 #   name KEY: a name the page says straight after a promo that ends in a colon: a marathon's series, with its
 #            hours, or Story Hour's writer of the week. KEY is the name's slug.
+#   from KEY, aired YEAR, after KEY: an introduction's parts, for a show from another town (Matt's call of 22 Dec 2026, for
+#            KOTW): the page says the town's line, then the year's ("aired archive" where a show has no year), then what
+#            the show asks for, if anything, as one. KEY is the show's town, or the show, in tools/kotw_shows.py.
 # Write call letters as they look ("WHOX"); the renderer spells them out for the voice. Write numbers as
 # words ("six-forty"). The renderer checks every line against these rules before recording anything.
 #
@@ -571,6 +574,104 @@ sweeper: From the banks of the Des Moines River: Hometown Radio, eight-forty, KO
 signon: Good morning. KOTW, Ottumwa, Iowa, now begins its broadcast day. KOTW is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. And now, our national anthem.
 signoff: The sun is setting over Ottumwa, and KOTW now concludes its broadcast day. KOTW is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. Join us again tomorrow at sunrise. Good night.
 trouble: Hometown Radio, eight-forty, KOTW. We're experiencing technical difficulties. Please stand by.
+# Its introductions (Matt's call of 22 Dec 2026, in the doc "KOTW's daytime lineup"): "From WKAC in Athens, Alabama, as it aired
+# in 2011." before each show from another town, every time; the swap shop's adds not to call, as its callers gave their own
+# numbers. A year's line for every year those shows aired in (tools/test_kotw_week.py holds the two together).
+pron: Barrington /bˈæɹɪŋtən/
+pron: Champaign /ʃæmpˈAn/
+pron: Chewelah /ʧəwˈilə/
+pron: Claxton /klˈækstən/
+pron: Decorah /dəkˈɔɹə/
+pron: DeKalb /dəkˈælb/
+pron: Elizabethtown /əlˈɪzəbəθtˌWn/
+pron: Gassaway /ɡˈæsəwˌA/
+pron: Greer /ɡɹˈɪɹ/
+pron: Hensley /hˈɛnzli/
+pron: Lebanon /lˈɛbənən/
+pron: Luverne /luvˈɜɹn/
+pron: Oregon /ˈɔɹəɡən/
+pron: Paxton /pˈækstən/
+pron: Sturgis /stˈɜɹʤəs/
+from wjzm: From WJZM in Clarksville, Tennessee,
+from wkac: From WKAC in Athens, Alabama,
+from kbnd: From KBND in Bend, Oregon,
+from kdth: From KDTH in Dubuque, Iowa,
+from korn: From KORN in Mitchell, South Dakota,
+from wqxe: From WQXE in Elizabethtown, Kentucky,
+from kqad: From KQAD in Luverne, Minnesota,
+from kgal: From KGAL in Lebanon, Oregon,
+from ksav: From KSAV, an internet station,
+from kvik: From KVIK in Decorah, Iowa,
+from kcln: From KCLN in Clinton, Iowa,
+from wpxn: From WPXN in Paxton, Illinois,
+from wnoi: From WNOI in Flora, Illinois,
+from wdws: From WDWS in Champaign, Illinois,
+from wlng: From WLNG in Sag Harbor, New York,
+from wktx: From WKTX in Cortland, Ohio,
+from wgqr: From WGQR in Elizabethtown, North Carolina,
+from wnnj: From WNNJ in Newton, New Jersey,
+from whai: From WHAI in Greenfield, Massachusetts,
+from wrir: From WRIR in Richmond, Virginia,
+from wxxq: From WXXQ in Rockford, Illinois,
+from wow: From WOW in Omaha, Nebraska,
+from krcs: From KRCS in Sturgis, South Dakota,
+from kbcw: From KBCW in Brooklyn Park, Minnesota,
+from wolt: From WOLT in Greer, South Carolina,
+from kkow: From KKOW in Pittsburg, Kansas,
+from kclc: From KCLC in Saint Charles, Missouri,
+from wlbk: From WLBK in DeKalb, Illinois,
+from wsbs: From WSBS in Great Barrington, Massachusetts,
+from kchw: From KCHW in Chewelah, Washington,
+from bps: From the Bluegrass Preservation Society in Gassaway, West Virginia,
+from jamboree: From Out of the Woods Radio in Berkeley, California,
+from hensley: From Danny Hensley in Claxton, Tennessee,
+from farm: Farm news from Wisconsin,
+from sox: Chicago White Sox baseball,
+aired archive: by way of the Internet Archive.
+aired 1970: as it aired in nineteen seventy.
+aired 1971: as it aired in nineteen seventy-one.
+aired 1972: as it aired in nineteen seventy-two.
+aired 1974: as it aired in nineteen seventy-four.
+aired 1975: as it aired in nineteen seventy-five.
+aired 1976: as it aired in nineteen seventy-six.
+aired 1977: as it aired in nineteen seventy-seven.
+aired 1978: as it aired in nineteen seventy-eight.
+aired 1979: as it aired in nineteen seventy-nine.
+aired 1990: as it aired in nineteen ninety.
+aired 1991: as it aired in nineteen ninety-one.
+aired 1992: as it aired in nineteen ninety-two.
+aired 1993: as it aired in nineteen ninety-three.
+aired 1994: as it aired in nineteen ninety-four.
+aired 1995: as it aired in nineteen ninety-five.
+aired 1996: as it aired in nineteen ninety-six.
+aired 1997: as it aired in nineteen ninety-seven.
+aired 1998: as it aired in nineteen ninety-eight.
+aired 1999: as it aired in nineteen ninety-nine.
+aired 2001: as it aired in two thousand one.
+aired 2002: as it aired in two thousand two.
+aired 2004: as it aired in two thousand four.
+aired 2005: as it aired in two thousand five.
+aired 2006: as it aired in two thousand six.
+aired 2008: as it aired in two thousand eight.
+aired 2009: as it aired in two thousand nine.
+aired 2010: as it aired in twenty-ten.
+aired 2011: as it aired in twenty-eleven.
+aired 2012: as it aired in twenty-twelve.
+aired 2013: as it aired in twenty-thirteen.
+aired 2014: as it aired in twenty-fourteen.
+aired 2015: as it aired in twenty-fifteen.
+aired 2016: as it aired in twenty-sixteen.
+aired 2017: as it aired in twenty-seventeen.
+aired 2018: as it aired in twenty-eighteen.
+aired 2019: as it aired in twenty-nineteen.
+aired 2020: as it aired in twenty-twenty.
+aired 2021: as it aired in twenty twenty-one.
+aired 2022: as it aired in twenty twenty-two.
+aired 2023: as it aired in twenty twenty-three.
+aired 2024: as it aired in twenty twenty-four.
+aired 2025: as it aired in twenty twenty-five.
+aired 2026: as it aired in twenty twenty-six.
+after dial: Those deals are long gone, so please don't call.
 
 # 840's newscasts (Matt's calls of 10 Dec 2026, in the 840 doc), each read by its anchor, as cast that day: a block
 # "== news KEY voice", then the newscast's own lines, recorded once and reused every day, around the day's stories:

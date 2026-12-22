@@ -41,7 +41,7 @@ function savePreset(k) {
   renderPresets();
   const btn = $(`#presets button[data-slot="${k}"]`); if (btn) { btn.classList.add('saved'); setTimeout(() => btn.classList.remove('saved'), 700); }
   const was = prev != null && Math.abs(prev - f) > 1e-6 ? prev : null, P = was != null ? stationAt(b, was) : null, name = (x, F) => (F ? F.call + ' ' : '') + fLabelOf(b, x);
-  $('#sr').textContent = `Saved ${name(f, S)} to preset ${k + 1}.` + (was != null ? ` It held ${name(was, P)}; Undo, under the presets, puts it back.` : '');
+  tell(`Saved ${name(f, S)} to preset ${k + 1}.` + (was != null ? ` It held ${name(was, P)}; Undo, under the presets, puts it back.` : ''));
   if (was == null) { undoDone(); return; }
   offerUndo({ b, k, prev: was }, `Saved ${S ? S.call : fLabelOf(b, f)} to key ${k + 1}`);
 }
@@ -60,8 +60,8 @@ function undoPreset() {
   if (k === BANK) PRESETS[b] = prev.slice(); else PRESETS[b][k] = prev;
   storePresets();
   undoDone(); if (b === R.band) renderPresets();
-  if (k === BANK) $('#sr').textContent = `The ${bandName(b)} presets are yours again.`;
-  else { const P = stationAt(b, prev); $('#sr').textContent = `Preset ${k + 1} is ${P ? P.call + ' ' : ''}${fLabelOf(b, prev)} again.`; }
+  if (k === BANK) tell(`The ${bandName(b)} presets are yours again.`);
+  else { const P = stationAt(b, prev); tell(`Preset ${k + 1} is ${P ? P.call + ' ' : ''}${fLabelOf(b, prev)} again.`); }
   if (back) { const kb = $(`#presets button[data-slot="${k === BANK ? 0 : k}"]`); if (kb) kb.focus(); }
 }
 // Power first (Matt's idea; roadmap, Phase 2): a key pressed with the set off moves the pointer, as a mechanical push
@@ -77,7 +77,7 @@ function resetBank() {
   const b = R.band, prev = PRESETS[b].slice();
   PRESETS[b] = defaultBank(b); storePresets(); renderPresets();
   offerUndo({ b, k: BANK, prev }, `${bandName(b)} presets reset`);
-  $('#sr').textContent = `The ${bandName(b)} presets are back to the stations they came with. Undo, under the presets, puts yours back.`;
+  tell(`The ${bandName(b)} presets are back to the stations they came with. Undo, under the presets, puts yours back.`);
   $('#undo').focus();
 }
 // Share puts the band's keys in a link, the page's address with #AM=640,1110,… (each key's figure, an empty key blank),
@@ -98,7 +98,7 @@ async function shareBank() {
   if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Needle & Dial', text: `My ${bandName(b)} presets on Needle & Dial`, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   let said = 'Link copied';
   if (!(await copyText(url))) { try { history.replaceState(null, '', url); } catch (e) {} said = 'The link is in the address bar'; }
-  btn.textContent = said; $('#sr').textContent = `${said}. It sets the ${bandName(b)} presets on another phone or a friend’s.`;
+  btn.textContent = said; tell(`${said}. It sets the ${bandName(b)} presets on another phone or a friend’s.`);
   clearTimeout(shareBank.t); shareBank.t = setTimeout(() => { btn.textContent = 'Share'; }, 2500);
 }
 // A bank from a link: the dial shows that band, and a line under the keys asks whether to use the link's presets, with
