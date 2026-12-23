@@ -577,8 +577,8 @@ catalogs hold no weeks yet.
   not to call (`after`, the show's `af`), as its callers gave their own phone numbers. `town()` in
   `tools/kotw_shows.py` says which shows have one: not a network's or a syndicated show, made to be heard anywhere. The
   lines are in `tools/voices/scripts.txt`, one for every town and year those shows have (`tools/test_kotw_week.py` holds
-  the two together), and `tools/review/build.py intros` makes the page Matt hears them on. Until they're approved, or
-  where one is missing, the break has its sweeper.
+  the two together), and `tools/review/build.py intros` makes the page Matt hears them on; he approved all of them on
+  23 Dec 2026. Where one is missing or not approved, as a new town's or year's is at first, the break has its sweeper.
 - **Checking it.** `python3 tools/kotw_week.py MONDAY` drafts a week into `catalog/kotw.json` and writes
   `research/kotw/week.md`, for reading. `tools/test_kotw_week.py` holds a year of days to the rules and drafts three
   whole weeks, which `tools/test_kotw_air.js` plays through the engine, every stretch of every show to its second.
