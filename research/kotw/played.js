@@ -35,7 +35,8 @@ const TAP = () => {
   // What was recorded, before the page's fades and after them
   T.all = () => {
     const b64 = (x) => { const v = new Uint8Array(Int16Array.from(x, (s) => Math.max(-1, Math.min(1, s)) * 32767).buffer); let s = ''; for (let k = 0; k < v.length; k += 32768) s += String.fromCharCode(...v.subarray(k, k + 32768)); return btoa(s); };
-    const join = (k) => { const x = new Float32Array(T.blocks.length * 4096); T.blocks.forEach((b, n) => x.set(b[k], n * 4096)); return x; };
+    let n = 0; const at = T.blocks.map((b, k) => { const g = k ? b[0] - T.blocks[k - 1][0] - 4096 / T.rate : 0; n += (k ? 4096 : 0) + (g > 0.01 ? Math.round(g * T.rate) : 0); return n; }); // a block that a busy machine never handed over leaves silence
+    const join = (k) => { const x = new Float32Array(n + 4096); T.blocks.forEach((b, j) => x.set(b[k], at[j])); return x; };
     return { rate: T.rate, events: T.events, at: T.blocks.map((b) => b[0]), before: b64(join(1)), after: b64(join(2)) };
   };
   AudioContext.prototype.createMediaElementSource = function (el) { source = made.call(this, el); T.el = el; for (const k of ['playing', 'waiting', 'stalled', 'ended', 'pause', 'emptied']) el.addEventListener(k, () => T.events.push([k, this.currentTime, el.currentTime, el.src])); return source; };
@@ -108,7 +109,7 @@ function against(B, A, real, [from, to], over = 0) {
   return { from, to, starts, ends, quiet: [still(X, place(from), place(starts - 0.01)), still(X, place(ends + 0.01), place(to - 0.06))], alike: [ra, rb], slip: (fb - pb) / RATE - (fa - pa) / RATE, last: sec(pb, fb, off) };
 }
 // What a page's tap has, at RATE, with where in it a moment of its clock is
-const taken = (R) => ({ ...R, before: slower(pcm(R.before), R.rate), after: slower(pcm(R.after), R.rate), idx: (t) => Math.round((t - R.at[0]) * RATE) });
+const taken = (R) => ({ ...R, before: slower(pcm(R.before), R.rate), after: slower(pcm(R.after), R.rate), idx: (t) => Math.round((t - R.at[0]) * RATE), lost: (a, b) => R.at.slice(1).reduce((n, t, k) => { const g = t - R.at[k] - 4096 / R.rate, q = (R.at[k] - R.at[0]) * RATE; return n + (g > 0.002 && q > a - RATE / 4 && q < b ? g : 0); }, 0) }); // lost: the seconds of it that weren't recorded, from sample a to b
 
 // The radio at one of its stops or returns (aired.js's pick), or through a short show, recorded as it airs, on a page of its own
 async function onAir(browser, x, real, first) {
@@ -125,8 +126,9 @@ async function onAir(browser, x, real, first) {
     if (!mine.length || (stop ? !(whole || on.piece.last) || !(e || next) : !e)) throw new Error(`its stretch ${stop ? 'never ended' : 'never played'}: ${R.events.slice(-6).map((v) => `${v[0]} at ${v[2].toFixed(2)} s of ${plain(v[3]).split('/').pop().slice(0, 40)}`).join(', ') || 'nothing came from the player'}`);
     const z = R.idx((e || next)[1]), [a, b] = stop ? [Math.max(0, z - 8 * RATE), z + RATE / 2] : [Math.max(0, z - RATE / 2), z + 7 * RATE], span = stop ? [x.out - 7.85, x.out] : [x.skip, x.skip + 6.85], got = whole ? await ALL(first, on.u, x.out) : await real(on.u, x.by, span);
     if (got.error) throw new Error(got.error);
-    Object.assign(row, against(R.before.subarray(a, b), R.after.subarray(a, b), got, span, stop ? z - a : 0));
-  } catch (e) { row.error = e.message.split('\n')[0]; row.log = (await page.evaluate(() => window.SKY.log()).catch(() => '')).split('\n').slice(-20); }
+    Object.assign(row, against(R.before.subarray(a, b), R.after.subarray(a, b), got, span, stop ? z - a : 0), { lost: R.lost(a, b) });
+  } catch (e) { row.error = e.message.split('\n')[0]; }
+  row.log = (await page.evaluate(() => window.SKY.log()).catch(() => '')).split('\n').slice(-20); // shown if it's wrong
   await close();
   return row;
 }
@@ -139,15 +141,14 @@ async function onAir(browser, x, real, first) {
   await Promise.all(Array.from({ length: Math.ceil(S.length / each) }, async (_, n) => {
     const mine = S.slice(n * each, (n + 1) * each), halves = mine.flatMap((x, k) => [['stop', x.a, x.p], ['return', x.b, x.q]].filter((h) => h[1]).map((h) => ({ x, i: n * each + k, which: h[0], span: h[1], by: h[2] })));
     const page = await open(); await page.click(`[data-p="${n * each}"]`); // a press like a listener's: no browser lets a page make a sound without one
-    const R = taken(await page.evaluate(RUN, halves.length)), gap = R.at.slice(1).findIndex((t, k) => Math.abs(t - R.at[k] - 4096 / R.rate) > 0.002), starts = R.events.filter((e) => e[0] === 'playing'), ends = R.events.filter((e) => e[0] === 'ended');
-    if (gap >= 0) console.log(`page ${n + 1}: the recording of it has a gap of ${(R.at[gap + 1] - R.at[gap] - 4096 / R.rate).toFixed(3)} s, ${(R.at[gap] - R.at[0]).toFixed(1)} s in`);
+    const R = taken(await page.evaluate(RUN, halves.length)), starts = R.events.filter((e) => e[0] === 'playing'), ends = R.events.filter((e) => e[0] === 'ended');
     for (const [k, h] of halves.entries()) {
       const row = { i: h.i, what: `${h.x.n}, ${h.x.w}, ${h.which}` }; rows.push(row);
       if (!ends[k]) { row.error = 'it never ended'; continue; }
       if (!R.rate || ends[k][1] === 0) { row.error = 'nothing of it could be recorded'; continue; }
       const s = starts.filter((e) => e[1] < ends[k][1] && (!k || e[1] > ends[k - 1][1])), a = Math.max(0, R.idx(s[0][1]) - RATE / 2), b = R.idx(ends[k][1]) + RATE / 2, A = R.after.subarray(a, b);
       const got = await real(h.x.u, h.by, h.span); if (got.error) { row.error = got.error; continue; }
-      Object.assign(row, against(R.before.subarray(a, b), A, got, h.span), { stalls: R.events.filter((e) => (e[0] === 'waiting' || e[0] === 'stalled') && e[1] > s[0][1] && e[1] < ends[k][1]).length });
+      Object.assign(row, against(R.before.subarray(a, b), A, got, h.span), { lost: R.lost(a, b), stalls: R.events.filter((e) => (e[0] === 'waiting' || e[0] === 'stalled') && e[1] > s[0][1] && e[1] < ends[k][1]).length });
       if (out) fs.writeFileSync(path.join(out, `${String(h.i).padStart(2, '0')}_${h.which}.wav`), wav(A));
     }
     await page.context().close();
@@ -163,7 +164,8 @@ async function onAir(browser, x, real, first) {
     if (r.error) { wrong++; console.log(`FAIL ${r.what}: ${r.error}`); for (const l of r.log || []) console.log('      ' + l); continue; }
     const a = r.starts - r.from, b = r.ends - r.to, sign = (s) => (s >= 0 ? '+' : '') + s.toFixed(3) + ' s', from = Math.abs(a) < LATE + 0.05 || (a > 0 && r.quiet[0]), slack = r.slack || 0, to = b < LATE + slack && (b > -0.06 - LATE - slack || r.quiet[1]);
     const good = r.radio ? (r.which === 'stop' ? to : from) : Math.abs(r.slip) < SLIP && from && to, unsure = !good && Math.min(...r.alike) < ALIKE; if (!good && !unsure) wrong++;
-    console.log(`${good ? 'ok  ' : unsure ? 'WHAT' : 'FAIL'} ${r.what}: heard ${r.radio ? (r.which === 'stop' ? 'to ' + sign(b) : 'from ' + sign(a)) : `from ${sign(a)} to ${sign(b)}`} of what it was given; alike ${r.alike.map((x) => x.toFixed(3)).join(' and ')}, slipped ${r.slip.toFixed(3)} s in between; the player's own sound ends at ${(r.last - r.to).toFixed(3)}${r.radio ? '' : `; stalls ${r.stalls}`}`);
+    console.log(`${good ? 'ok  ' : unsure ? 'WHAT' : 'FAIL'} ${r.what}: heard ${r.radio ? (r.which === 'stop' ? 'to ' + sign(b) : 'from ' + sign(a)) : `from ${sign(a)} to ${sign(b)}`} of what it was given; alike ${r.alike.map((x) => x.toFixed(3)).join(' and ')}, slipped ${r.slip.toFixed(3)} s in between; the player's own sound ends at ${(r.last - r.to).toFixed(3)}${r.radio ? '' : `; stalls ${r.stalls}`}${r.lost > 0.01 ? `; ${r.lost.toFixed(2)} s of it weren't recorded` : ''}`);
+    if (!good) for (const l of r.log || []) console.log('      ' + l);
   }
   console.log(wrong ? `${wrong} of ${rows.length} WRONG` : `all ${rows.length} are heard on their seconds`);
   process.exit(wrong ? 1 : 0);
