@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MPL-2.0
 // Checks a Needle & Dial debug log against the locked-phone half of Gate B: two hours with the
 // screen locked and the radio on, program changes included, every change starting within a few
 // seconds, and nothing stopping the sound. Open the site with ?debug=1, run the test, then save

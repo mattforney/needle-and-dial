@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Playback test: does the radio keep going across program changes with the screen locked?
 //
 // It drives the built page in headless Chrome and imitates a phone browser that is strict

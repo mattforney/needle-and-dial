@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/07-weeks.js, part of the schedule engine (src/engine.js): The weeks: snapshots, levels, the load gap and breaks, the scheduler the page and the tools ask, and the
 // engine's names for the tools.
 

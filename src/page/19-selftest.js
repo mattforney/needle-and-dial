@@ -1,4 +1,5 @@
 // src/page/19-selftest.js, part of the page's own script (audit M9): the self-test (?selftest=1).
+// SPDX-License-Identifier: MPL-2.0
 /* ---------- Self-test: ?selftest=1 ---------- */
 // The audio chain's measurements in this browser, rendered offline: the limiter (level unchanged below it,
 // a tone over it held, clicks kept under full scale, music back right after a click), the 20 Hz high-pass

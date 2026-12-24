@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Christmas picks: from the survey (found.json), what each station plays from 14 Dec to New Year's Day.
 
 Matt's calls (1 Dec 2026): 14 Dec to New Year's Day; a few holiday programs a day, building to Christmas Eve and

@@ -1,7 +1,9 @@
+// SPDX-License-Identifier: MPL-2.0
 // Lint (audit T5): ESLint's recommended rules over every JavaScript file in the repository and the page's own script
 // (eslint.config.mjs), and Ruff's pyflakes and bugbear rules over the Python (ruff.toml), as the 2 Dec audit ran
 // them. Each must be clean: an unused variable fails it too. The page's script is read from the built page
 // (python3 tools/build.py first), every inline script that isn't JSON data, and handed to ESLint as page.js.
+// And every source file has the license line at its top (LICENSING.md), which a new file is easily left without.
 // ESLint comes with npm ci (package.json pins it); Ruff is the version requirements/lint.txt pins, with its hashes:
 //
 //   python3 -m pip install --require-hashes -r requirements/lint.txt
@@ -32,6 +34,13 @@ const want = (/^ruff==([\d.]+)/m.exec(fs.readFileSync(path.join(ROOT, 'requireme
 const have = ((spawnSync('python3', ['-m', 'ruff', '--version'], { encoding: 'utf8' }).stdout || '').match(/ruff ([\d.]+)/) || [])[1];
 if (have !== want) { fail++; console.log(`FAIL  Ruff: CI runs ${want}, and this has ${have || 'none'} (python3 -m pip install --require-hashes -r requirements/lint.txt)`); }
 else run('Ruff: the Python files', 'python3', ['-m', 'ruff', 'check', '--no-cache', '--quiet', '.']);
+
+// The license line: in a file's first ten lines, under a shebang, a page's doctype and charset, or a part's own name.
+const LICENSE = 'SPDX-License-Identifier: MPL-2.0';
+const sources = spawnSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.js', '*.mjs', '*.py', '*.sh', '*.html'], { cwd: ROOT, encoding: 'utf8' }).stdout.split('\0')
+  .filter((f) => f && fs.existsSync(path.join(ROOT, f)));
+const bare = sources.filter((f) => !fs.readFileSync(path.join(ROOT, f), 'utf8').split('\n', 10).join('\n').includes(LICENSE));
+if (bare.length) { fail++; console.log(`FAIL  The license line: add "${LICENSE}", as a comment, at the top of ${bare.join(', ')}`); } else console.log(`clean The license line: ${sources.length} source files`);
 
 console.log(fail ? `lint: ${fail} failed` : 'lint: all clean');
 process.exitCode = fail ? 1 : 0;

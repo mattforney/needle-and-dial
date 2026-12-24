@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 # Candidate stations for a future Skywave prototype.
 # key: matches the readiness probe run in the browser (same IA query).
 # Fields: group, name, dial (suggested), plays, rights (summary), verdict, note

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Library survey: what the Internet Archive holds to add to the original ten stations (Matt's call, 4 Dec 2026).
 
 The ten play the libraries chosen in the browser on 25 Nov (research/prototype/README.md): the five old-time radio

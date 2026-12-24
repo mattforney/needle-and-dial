@@ -1,4 +1,5 @@
 // src/page/07-soft-id.js, part of the page's own script (audit M9): the soft legal ID over a program of music, the limiter switch, shortwave's static.
+// SPDX-License-Identifier: MPL-2.0
 /* The soft legal ID (src/engine.js softWeek; Matt's idea and call, 30 Nov). Where a program of music runs through the
    top of the hour, the recording playing then carries the moment (sid), and the station's plain legal ID is read over
    it at :00 (annSoft), the voice alone, while the program plays on. Through Web Audio the voice is mixed into the

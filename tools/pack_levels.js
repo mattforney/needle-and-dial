@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // A page's weeks' levels, each item's as a list in the order the page reads them in (src/engine.js levelOrder;
 // audit P5, 8 Dec 2026), for tools/build.py: the file names are in the week's catalog already, and keyed by them the
 // levels were nearly half a week's file. A file the catalog names without levels is 0 in its item's list; an item

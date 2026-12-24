@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """6925's library, step 2: from details.json.gz (details.py), the station's catalog, catalog/numbers.json, and the
 list for review, curate.md.
 

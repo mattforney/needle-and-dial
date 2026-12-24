@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Tests for the weekly snapshot tool, in a scratch folder: python3 tools/test_snapshot.py"""
 import contextlib
 import datetime

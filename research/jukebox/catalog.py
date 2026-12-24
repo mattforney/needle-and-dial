@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Builds catalog/jukebox.json, the Jukebox's library: every side it can play, from the survey of the Archive's
 copies of the Library of Congress's National Jukebox (items.json.gz) and their details (details.json.gz: the
 Archive file and its length, the Library's primary performer and the issue).

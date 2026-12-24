@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """The site's pages beside the radio (6 Dec 2026, for the beta): About, Updates, Credits and What doesn't air. Each
 is a sheet of kraft paper on the radio's dark table, as the label on the back of the set is (DESIGN.md: printed matter
 below the cabinet, in ink, never lit), and each is static: its content policy lets nothing run but, on Updates, a few
@@ -5,7 +6,7 @@ lines that move an entry from Coming up to the updates on its day. tools/build.p
 radio's page.
 
   about.html      what Needle & Dial is, its stations, how the schedule works, where the sound comes from, what is
-                  synthetic, and what plays
+                  synthetic, what plays, and where the code is
   updates.html    src/updates.json: what's new, newest first, and what's coming (an entry dated after the build)
   credits.html    each station's sources: every Archive upload it plays, linked, with the credit and licence its
                   card shows (catalog/rights.json); the Jukebox's sides, too many to list, by their collection
@@ -175,7 +176,9 @@ def about(k, pd, last):
 <h2>What's synthetic</h2>
 <p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site.{written} Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
 <h2>When something's wrong</h2>
-<p>Press Report by email on the radio's card while the recording plays: it writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what was playing filled in. Without a mail app, write to that address with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>"""
+<p>Press Report by email on the radio's card while the recording plays: it writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what was playing filled in. Without a mail app, write to that address with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
+<h2>The code</h2>
+<p>Needle &amp; Dial's code is open source, under the <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>: anyone can read it, reuse it or suggest a change <a href="https://github.com/mattforney/needle-and-dial">on GitHub</a>. The license doesn't cover the announcements, jingles and newscasts, the site's name and logo, or the recordings, which belong to their owners.</p>"""
 
 
 # ---- Updates ---------------------------------------------------------------------------------------------------------

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Moves the snapshots of weeks gone by out of the tree, to a branch of their own, with their pins (audit P7, 15 Dec
 2026). A week's snapshot keeps what came into it (its tail, tools/snapshot.py), so no week needs an older snapshot to be
 built, and the tree can keep only the last month: each week's snapshot is about 3 MB, toward the 200 MB that

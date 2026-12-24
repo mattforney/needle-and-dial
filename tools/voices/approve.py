@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Puts a station's approved takes on the air: copies them from a recording (the voice-package branch, made by
 tools/voices/package.py) into audio/announcements/, and lists them in its manifest with the day they were
 approved. Takes not named stay out. A station already in the manifest has its entry replaced.

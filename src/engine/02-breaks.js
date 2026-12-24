@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/02-breaks.js, part of the schedule engine (src/engine.js): Station breaks: the recorded voices, chimes, jingles and Quindar tones; the promos and their windows; where a
 // program may start after a break.
 

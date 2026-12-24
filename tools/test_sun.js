@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Ottumwa's sun (src/engine/06-sun.js): when KOTW signs on and off, and when 840 is WEMP's (Matt's calls of 9 Dec 2026).
 //   - Matt's figures: 21 June 2026, up about 5:37 AM and down about 8:45 PM; 21 December, up about 7:31 AM. (His 4:41 PM
 //     for December's sunset is the year's earliest, about 8 December; the 21st's is 4:44.)

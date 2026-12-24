@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Program blocks in the engine (src/engine.js nightTargets): every episode a block week's snapshot gives a station's
 // nights and marathons is placed, in its window (or no later than the latest a crowded night may run), a fixed one on
 // its mark, and once: the rotation doesn't play it again that week; and the rotation leaves no dead air round them.

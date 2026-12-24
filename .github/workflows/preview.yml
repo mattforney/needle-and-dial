@@ -17,8 +17,10 @@ on:
 permissions:
   contents: read
 
+# A newer run of a branch cancels the one before it. A pull request from a fork gets no preview (build, below), and its
+# run has a group of its own: its branch can have the name of one of this repository's, whose preview it would cancel.
 concurrency:
-  group: preview-${{ github.head_ref || github.ref_name }}
+  group: preview-${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && github.run_id || github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 env:

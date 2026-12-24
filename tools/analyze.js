@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Lists every distinct media URL in the parsed catalog and summarizes station breaks.
 const fs = require('fs');
 const CAT = JSON.parse(fs.readFileSync(__dirname + '/../dist/catalog.json', 'utf8'));

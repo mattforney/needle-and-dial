@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MPL-2.0
 // The limiter on real recordings. The files that lean on it most go one at a time through the
 // browser's own limiter (Chrome's DynamicsCompressorNode, rendered offline) with the gain the levels
 // table gives them, at the page's settings and at a few others for comparison.

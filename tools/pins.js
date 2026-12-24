@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // A week on the air is fixed (audit T10, 8 Dec 2026). When the weekend job saves a week's snapshot it writes, beside
 // it, that week's pin: a short hash of every station's week as the snapshots give it (snapshots/pins/<Monday>.json).
 // CI then checks that the engine still gives each station the week pinned for it (tools/test_pins.js), so a change

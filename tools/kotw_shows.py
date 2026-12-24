@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """KOTW's shows: which recordings the survey found for each, an episode a day, as the week's draft takes them
 (tools/kotw_week.py).
 

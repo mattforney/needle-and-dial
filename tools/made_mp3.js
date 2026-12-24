@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Made-up MP3s for the tests of a stretch loaded by its bytes (src/page/08-bytes.js): silence, each frame with its number
 // in it, so a test can tell which it was given.
 'use strict';

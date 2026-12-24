@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // What the audit's browser scripts share (tools/audit/): a server for the built site, Chrome, and the Archive
 // answered offline, so a run needs no network and measures the page, not the Archive.
 const http = require('http');

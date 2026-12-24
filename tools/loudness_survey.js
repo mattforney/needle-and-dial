@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Loudness survey: how loud each sampled catalog file is (EBU R128) and how much quiet sits at each
 // end, to scope level matching and trims before building them (roadmap: "Loudness and trims").
 //
