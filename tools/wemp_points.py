@@ -44,9 +44,16 @@ from the joins he heard, two segments an hour, laid out as night() lays an hour.
 RM World Travel (Matt's notes of 17 Dec 2026): an hour a file (45:36), its three breaks of commercials at the same
 seconds every week and a fourth cut out of the recording; pods_cuts() finds the commercials he cut in each Saturday's
 hours, hour_points() lays an hour out on its own points.
+
+Any show whose recordings have been listened through (24 Dec 2026): a show stops only where it takes a break itself, never
+in the middle of a sentence or a song (Matt's marks on KOTW's clips, 23 and 24 Dec 2026), and of 56 of WEMP's stops 22
+did. research/wemp/breaks.json has each recording's own breaks, from its last word before one to its first sound after it,
+as checked with the voice and the music taken apart; on_breaks() lays a day out on them, whatever show it is.
 """
 import datetime, gzip, json, os
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BREAKS = os.path.join(ROOT, 'research', 'wemp', 'breaks.json')  # each recording's own breaks, as checked
 TOP_BACK = 360  # the show comes back from the top of the hour's break at :06
 HARD_END, LAST_END = 1770, 3540  # the segment before the hard break ends at :29:30, the hour's last at :59
 HARD_AT, HARD_NEAR = 1140, 150  # the hard break's sting: the one nearest 19:00 into the hour's file, within 2:30 of it
@@ -54,6 +61,7 @@ R_MIN = 0.4  # a match this good is the sting
 EDGE = 8  # a sting ending this near a file's start or end makes no break (the one closing the hour ends with the file)
 MIN_BREAK = 60
 HOUR = 3600
+AGAIN = ' (again, from the top)'  # what a piece's title says where the slot plays the show again
 FPS = 8000 / 256  # research/wemp/stings.py's frames a second
 
 
@@ -208,7 +216,7 @@ def joined(item, f, secs, title, joins, hours, per_hour=2):
         k = h % n
         seg = ends[k * per_hour:(k + 1) * per_hour]
         a = ends[k * per_hour - 1] if k else 0.0
-        t = title + (' (again, from the top)' if h >= n else '')
+        t = title + (AGAIN if h >= n else '')
         lens, x = [], a
         for c in seg:
             lens.append(c - x)
@@ -241,6 +249,127 @@ def hour_points(item, f, secs, title, cut, joins, h):
              'due': round(h * HOUR + TOP_BACK + a - lead + share * sum(1 for j in joins if j <= a))} for a, b in pieces]
 
 
+HOLD = 2500  # seconds of a night's show an hour of the slot holds, about, where one recording is the whole night
+HALF, HALF_NEEDS = (1790, 1845), 200  # a break has the half hour's news if it's on before :31 and this long from :29:50 (src/engine/06-talk.js)
+WAIT = 480  # the longest break within an hour: an hour with little talk, or few breaks, ends the sooner for it
+
+
+def load_breaks(path=BREAKS):
+    """Each recording's own breaks, as checked: {(item, file): (seconds, [[stop, return], ...])}, how long it is and where it
+    stops and comes back, seconds into it, one from 0 or to its end where it opens or closes on something else. {} without
+    the file."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as f:
+        return {(i, fn): (v['d'], v['set']) for i, fs in json.load(f).items() if i != '_' for fn, v in fs.items()}
+
+
+def dues_of(lens):
+    """Each segment's due in its hour, from :06 to :59, the breaks between as near alike as they come with one of them at the
+    half hour, where its news goes; all alike where the talk leaves no room for that. None is longer than WAIT, the hour
+    ending the sooner for it, or shorter than MIN_BREAK, the hour running over."""
+    n = len(lens) - 1
+    if n < 1:
+        return [TOP_BACK] * len(lens)
+    spare = LAST_END - TOP_BACK - sum(lens)
+    even = min(WAIT, max(MIN_BREAK, spare / n))
+    best = (float('inf'), [even] * n)
+    for k in range(n):  # the break after segment k at the half hour: those before it alike, and those after it
+        for before in range(MIN_BREAK, WAIT + 1, 10) if k else (0,):
+            end = TOP_BACK + sum(lens[:k + 1]) + k * before
+            least = max(HALF[0] - end, 0) + HALF_NEEDS
+            if end > HALF[1] or least > WAIT:
+                continue
+            for half in range(int(-(-least // 10)) * 10, WAIT + 1, 10):
+                after = min(WAIT, (spare - k * before - half) / (n - k - 1)) if n - k - 1 else 0
+                if k * before + half > spare or (n - k - 1 and after < MIN_BREAK):
+                    break
+                gaps = [before] * k + [half] + [after] * (n - k - 1)
+                best = min(best, (sum((g - even) ** 2 for g in gaps), gaps))
+    due = [float(TOP_BACK)]
+    for length, gap in zip(lens, best[1], strict=False):
+        due.append(due[-1] + length + gap)
+    return [round(d) for d in due]
+
+
+def in_hours(lens, hold=HOLD):
+    """A night's segments shared out to hours of it, each as near alike as they come and none more than an hour of the slot
+    takes with its breaks: [[index, ...], ...]. None where a segment is too long for that."""
+    total, most = sum(lens), LAST_END - TOP_BACK
+    for n in range(max(1, round(total / hold)), len(lens) + 1):
+        best = {(0, 0): (0.0, None)}  # (hours filled, segments used): (the cost, the segments used before the last hour)
+        for h in range(n):
+            for i in range(len(lens)):
+                if (h, i) not in best:
+                    continue
+                for j in range(i + 1, len(lens) + 1):
+                    talk = sum(lens[i:j])
+                    if talk + MIN_BREAK * (j - i - 1) > most:
+                        break
+                    cost = best[h, i][0] + (talk - total / n) ** 2
+                    if (h + 1, j) not in best or cost < best[h + 1, j][0]:
+                        best[h + 1, j] = (cost, i)
+        if (n, len(lens)) in best:
+            out, j = [], len(lens)
+            for h in range(n, 0, -1):
+                i = best[h, j][1]
+                out.append(list(range(i, j)))
+                j = i
+            return out[::-1]
+    return None
+
+
+def on_breaks(files, breaks, hours):
+    """A day's recordings stopped only at the show's own breaks: files [(item, file, title)] in order, an hour of the show
+    each, or one that is the whole of it; breaks as load_breaks() gives them; hours the slot's. An hour of the show to an hour
+    of the slot, laid out by dues_of(); the slot's hours past the show's play it again, from the top. The catalog's pieces,
+    or None where a recording's breaks haven't been checked, or leave a segment longer than an hour holds."""
+    if not files or any((i, f) not in breaks for i, f, _title in files):
+        return None
+    kept = [[(i, f, secs, t, a, b) for a, b in kept_of(cut, secs)] for i, f, t in files for secs, cut in [breaks[i, f]]]
+    if len(files) == 1 and hours > 1:
+        shared = in_hours([b - a for *_, a, b in kept[0]])
+        if not shared:
+            return None
+        kept = [[kept[0][k] for k in group] for group in shared]
+    out = []
+    for h in range(hours):
+        segs, again = kept[h % len(kept)], AGAIN if h >= len(kept) else ''
+        for (i, f, secs, t, a, b), due in zip(segs, dues_of([b - a for *_, a, b in segs]), strict=True):
+            out.append({'i': i, 'e': f'{f}|{round(secs)}|{t}{again}|{exact(a)}|{exact(b)}', 'due': h * HOUR + due})
+    return out
+
+
+IN_TIME = ('imus', 'nye')  # a station's air as it was, its breaks in it: what's left once they're cut keeps its place in the hour
+NIGHT_OF = {'mitdbell': 3}  # a night split between two slots, Sunday's from 10 PM and Monday's first hour: its hours
+
+
+def relaid(slots, breaks):
+    """A week's slots with each day whose recordings' own breaks have been checked (load_breaks()) laid out on them, in place
+    of what it was drafted with: in the slots themselves. Returns the slots so laid."""
+    done = []
+    for s in slots:
+        files = list(dict.fromkeys((p['i'], *(x.replace(AGAIN, '') for x in p['e'].split('|')[:3:2])) for p in s['p']))
+        hours = round((s['e'] - s['a']) / HOUR)
+        if s['sh'] in IN_TIME:
+            (i, f, title), known = files[0], len(files) == 1 and breaks.get(files[0][:2])
+            own = cut_pieces(i, f, known[0], title, known[1], hours) if known else None
+        else:
+            own = on_breaks(files, breaks, NIGHT_OF.get(s['sh'], hours))
+        if own and s['sh'] in NIGHT_OF:
+            first = (NIGHT_OF[s['sh']] - hours) * HOUR if s['a'] == 0 else 0
+            own = [dict(x, due=x['due'] - first) for x in own if first <= x['due'] < first + hours * HOUR]
+        if own:
+            s['p'] = own
+            done.append(s)
+    return done
+
+
+def exact(x):
+    """A position for a piece's line to the hundredth of a second, where a break was placed to it."""
+    return f'{x:.2f}'.rstrip('0').rstrip('.')
+
+
 def num(x):
     """A position for a piece's line: whole seconds bare, else a tenth."""
     return str(int(x)) if float(x) == int(x) else f'{x:.1f}'
@@ -267,7 +396,7 @@ def pieces(item, files, stings, hours):
             lens.append(c - a)
             a = c
         dues = hour_dues(lens, hard_of(ends, length))
-        t = title + (' (again, from the top)' if h >= len(files) else '')
+        t = title + (AGAIN if h >= len(files) else '')
         a = 0.0
         for c, d in zip(ends, dues, strict=True):
             out.append({'i': item, 'e': f'{f}|{round(secs)}|{t}|{num(a)}|{num(c)}', 'due': h * HOUR + d})
@@ -469,8 +598,8 @@ def cut_pieces(item, f, secs, title, cut, hours):
     span = -(-keep[-1][1] // HOUR)  # the hours of the file that air
     out = []
     for n in range(-(-hours // int(span))):
-        t = title + (' (again, from the top)' if n else '')
-        out += [{'i': item, 'e': f'{f}|{round(secs)}|{t}|{num(round(a, 1))}|{num(round(b, 1))}', 'due': round(n * span * HOUR + a)}
+        t = title + (AGAIN if n else '')
+        out += [{'i': item, 'e': f'{f}|{round(secs)}|{t}|{exact(a)}|{exact(b)}', 'due': round(n * span * HOUR + a)}
                 for a, b in keep if n * span * HOUR + a < hours * HOUR]
     return out
 
