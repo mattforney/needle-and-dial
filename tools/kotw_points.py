@@ -21,8 +21,8 @@ without its station's breaks, what reads like one left in all the same (doubts()
 holds an office or is running for one (office()), "read": its breaks were placed by someone who read the words around
 them}}; tools/kotw_week.py lays the week out from it. heard.json beside it has the calls made by ear or from the
 transcripts, which stand over these: "set", all of a show's own breaks, each from its last word before it to its first
-after it, placed by the words themselves (research/kotw/listen.py's "words") and used as they are; "cut", the same read
-to a second or so, which go to the sentences nearest; "own" and "out" as here; "end", where a tape's own show is over and
+after it, placed by the words themselves (research/kotw/listen.py's "words") and used as they are ("part": some of them are
+still the finder's, in a part that hasn't aired); "cut", the same read to a second or so, which go to the sentences nearest; "own" and "out" as here; "end", where a tape's own show is over and
 it runs on into something else; "records", a talk show's day of nothing but records, or the other way round; and "at",
 places to stop in place of the finder's within ten seconds of them, or where it may not stop near (null for the kind).
 
@@ -458,7 +458,7 @@ def points(x, clusters, heard=None, also=()):
     if 'set' not in heard:  # else they're there, those cut out too
         away = sorted([*away, *([t, t] for t, kind in at if kind == 'own')])
     at = [p for p in at if p[1] != 'own']
-    return {'d': x['secs'], 'cut': away, 'at': at, **({'own': zero} if zero is not None else {}), **({'ask': ask} if ask else {}), **({'out': True} if out else {}), **({'read': True} if 'set' in heard else {})}
+    return {'d': x['secs'], 'cut': away, 'at': at, **({'own': zero} if zero is not None else {}), **({'ask': ask} if ask else {}), **({'out': True} if out else {}), **({'read': True} if 'set' in heard and 'part' not in heard else {})}
 
 
 def dumps(found):

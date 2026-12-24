@@ -67,11 +67,12 @@ COUNTRY = ('wxxq', 'wow', 'krcs', 'kbcw', 'wolt', 'kkow', 'kclc')  # and every o
 NOON = ('bugs', 'pets', 'chamber', 'pets', 'bugs')  # the noon half hour's local feature, by weekday
 RECORDS = ('mostly', 'rhythm', 'swing', 'frank', 'dusty')  # Sunday's old records, an hour at a time
 KIN = {k: want for want in (*MUSIC, TOWNS, COUNTRY, RECORDS) if isinstance(want, tuple) for k in want}  # the shows one day's records are from, where they're several
-FEATURES = ('yourtown', 'newsmakers', 'chamber', 'pets')  # what fills a stretch a show left by ending early
+FEATURES = ('yourtown', 'newsmakers', 'chamber', 'pets', 'bugs')  # what fills a stretch a show left by ending early
 ANYTIME = ('pets',)  # and, where none of those is near enough its own time of year, one that needn't be
+LAST = ('pets', 'bugs')  # and one of these before minutes of nothing, heard in the last half hour or not
 TUNES = ('cmt',)  # and first, among the records, a quarter hour of more
 CLOCKED = ('gmc', 'standard', 'wpxn')  # the shows on their own clock, which a feature may come in the middle of
-SPACED = ('chamber', 'pets')  # the shortest of them, the same voice every time: not twice in half an hour
+SPACED = ('chamber', 'pets', 'bugs')  # the shortest of them, the same voice every time: not twice in half an hour
 GAMES = {5: (((8, 25), (11, 10), 'football'), ((12, 1), (3, 8), 'basketball'), ((4, 1), (8, 15), 'legion')),  # Saturday's and Sunday's game, by season
          6: (((4, 1), (10, 7), 'sox'), ((10, 8), (11, 25), 'volleyball'), ((12, 1), (3, 8), 'basketball'))}
 
@@ -405,6 +406,7 @@ OPEN = 90  # seconds of break before a block that doesn't start on the hour
 SOON = 240  # and what there has to be between that and the top of the hour for the block to start before the news
 GAME = 120  # and from the top of the hour to a ball game's first sound: the legal ID and commercials, no news
 GAP = 300  # seconds without a show, not counting its news, that a feature goes into
+NOTHING = 345  # and with its news, seconds that one has to: past 360 the engine's commercials stop (src/engine's TALK_FILL_MAX)
 WHOLE = 360  # a show shorter than this has no breaks but its own
 COSTS = {'song': 1.0, 'last': math.inf}  # what a break costs at each kind of place but a show's own breaks (tools/kotw_points.py)
 
@@ -479,16 +481,18 @@ class Day:
 
     def feature(self, over, end, after, air, tuned=False):
         """The rows of a feature to fill the time from over to end, none sounding for a while after over; none where it's
-        too short for one, or nothing fits. One that's been measured, where there is one. tuned: it's among records."""
-        news = [m for m in marks(self.day, over - LY.LATE, end) if m.news]
-        if end - over - sum(m.hold for m in news) < GAP:
+        too short for one, or nothing fits. One that's been measured, where there is one; and where there would be nothing
+        else for minutes on end, even a voice heard in the last half hour. tuned: it's among records."""
+        news, long = [m for m in marks(self.day, over - LY.LATE, end) if m.news], end - over > NOTHING
+        if end - over - sum(m.hold for m in news) < GAP and not long:
             return []
         begins = max([over + after, *(m.back(over) for m in news if m.t < over + LY.EARLY)])  # KOTW News, first in the break
         rooms = [end - begins - 15, *(m.t - begins - 1 for m in news if m.t > begins + 60)]
         near = {x['key'] for a, b, xs in self.rows if b > over - 1800 and a < end + 1800 for x in xs if x['key'] in SPACED}
-        tries = [(TUNES, r, 0.6 * r) for r in rooms if tuned] + [(FEATURES, r, x * r) for r in rooms for x in (0.6, 0.3, 0)] + [(ANYTIME, r, 0) for r in rooms]
-        for known, (keys, room, least) in itertools.product((True, False), tries):  # most of it, or some; or up to the newscast
-            found = air.pick(tuple(k for k in keys if k not in near), self.day, lambda x, a=least, b=room, k=keys, sure=known: a <= x['secs'] <= b and (k != FEATURES or in_season(self.day, x)) and (air.known(x) or not sure), fill=True)
+        tries = [(TUNES, r, 0.6 * r, near) for r in rooms if tuned] + [(FEATURES, r, x * r, near) for r in rooms for x in (0.6, 0.3, 0)] + [(ANYTIME, r, 0, near) for r in rooms]
+        tries = [*itertools.product((True, False), tries), *((known, (LAST, r, 0, ())) for known in (True, False) for r in rooms if long)]
+        for known, (keys, room, least, spoken) in tries:  # most of it, or some; or up to the newscast
+            found = air.pick(tuple(k for k in keys if k not in spoken), self.day, lambda x, a=least, b=room, k=keys, sure=known: a <= x['secs'] <= b and (k != FEATURES or in_season(self.day, x)) and (air.known(x) or not sure), fill=True)
             xs = atoms(*found, self.points) if found else []
             got = xs and LY.lay(xs, begins, marks(self.day, begins, end), end, loose=True)
             rows = [(t, t + math.ceil(xs[q - 1]['b'] - xs[i]['a']), xs[i:q]) for i, q, t in got[1]] if got else []

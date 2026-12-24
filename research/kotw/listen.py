@@ -14,9 +14,12 @@ places KOTW stops it and brings it back: the words of the last seconds before ea
 return, which say whether someone is cut off or a commercial left in (null for the side of an opening or an end that
 has none); {"words": [[424, 456]]}, stretches from and to in seconds, every word of them placed to a tenth of a second by a
 larger recognizer, a line for each run of words with no pause in it, and how loud each half second is: where a break's
-edges belong, which the end of a sentence alone doesn't say; and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the
-first words of each minute, the sentences that say where a show breaks, what time it is or what's coming, and the
-stretches with no words in them.
+edges belong, which the end of a sentence alone doesn't say; {"sides": [[442.8, "stop"]]}, the edges of what a drafted
+week plays, each heard for some seconds either side out of the bytes the radio itself loads it by (tools/mp3_marks.py):
+every word's place and how loud each fiftieth of a second is, counted from the edge, the last check before a week airs;
+and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the first words of
+each minute, the sentences that say where a show breaks, what time it is or what's coming, and the stretches with no
+words in them.
 
 The words go to the run's log and nowhere else. They are the broadcasters', their callers' and now and then a song's, and
 nothing here needs them once a show is known, so none of them is committed. Telephone numbers are blotted even there: a
@@ -36,6 +39,8 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'library'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'tools'))
+import mp3_marks as MM  # noqa: E402
 import survey as library  # noqa: E402  (its requests, and its readings of an item)
 
 archive = library.archive
@@ -48,6 +53,7 @@ SR = 16000
 OPENING, STRETCH, LATER = 150, 75, (0.35, 0.7)  # seconds of the opening, seconds of each later stretch, and how far in those start
 MINUTE = 60  # seconds of each stretch of a closer listen
 EDGE = 10  # seconds heard on either side of a stop
+SIDE, BESIDE = 12, 0.8  # and of one a drafted week has, and how near it the sound's level is written down
 CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
 CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
 FULLSTOP = re.compile(r"[.?!][\"')\]\u2019\u201d]*$")
@@ -176,6 +182,30 @@ def closely(model, x, start, end):
             run = []
 
 
+def nearby(ident, name, kept, start, end, folder):
+    """A stretch of a recording as samples, from the bytes it lies between by its marks (kept) and no others, which is how
+    the radio loads one: a mark that's wrong shows here as it would on the air."""
+    import numpy as np
+    n, at, *on = MM.by_bytes(kept, start, end)
+    size, path, zero = on[1] if on[0] < 0 else sum(on), os.path.join(folder, 'stretch'), n * MM.MARK
+    subprocess.run(['curl', '-sSfL', '--retry', '4', '--retry-all-errors', '--max-time', '300', '-A', UA, '-r', f'{at}-{at + size - 1}', '-o', path, archive.download_url(ident, name)], check=True)
+    r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'mp3', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True, timeout=300)
+    return np.frombuffer(r.stdout, np.int16)[int((start - zero) * SR):int((end - zero) * SR)].astype(np.float32) / 32768
+
+
+def side(model, x, before):
+    """What's heard around an edge that is `before` seconds into these samples: {"w": its words, each [when it starts, when
+    it ends, the word], "l": the level of each fiftieth of a second nearest it}, times in hundredths of a second from the
+    edge, levels in decibels below full scale. Numbers are blotted where a telephone number is among them."""
+    import numpy as np
+    said, _ = model.transcribe(x, language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True)
+    words = [w for s in said for w in s.words or ()]
+    hide = blot(''.join(w.word for w in words)) != ''.join(w.word for w in words)
+    step, near = SR // 50, np.pad(x, SR)[int((before - BESIDE + 1) * SR):int((before + BESIDE + 1) * SR)]
+    return {'w': [[round(100 * (w.start - before)), round(100 * (w.end - before)), '#' if hide and NUMERAL.search(w.word) else w.word.strip()] for w in words],
+            'l': [round(-20 * float(np.log10(max(1e-4, np.sqrt(np.mean(near[k:k + step] ** 2)))))) for k in range(0, len(near) - step + 1, step)]}
+
+
 def longest(md, named=''):
     """An item's longest recording that anyone may play, or the one of this name, or the longest of those with it in theirs."""
     can = [f for f in library.once(library.files(md)) if not f['private'] and named in f['name']]
@@ -202,6 +232,13 @@ def main(k, of):
                     for start, end in ask['words']:
                         for line in closely(fine, x, max(0, start), min(end, len(x) / SR)):
                             print(line, flush=True)
+                continue
+            if ask.get('sides'):
+                fine, kept = fine or Listener(FINE, FINE_REVISION).model, MM.known()[f"{ident}/{f['name']}"]
+                with tempfile.TemporaryDirectory() as folder:
+                    for t, kind in ask['sides']:
+                        start = max(0, t - SIDE)
+                        print(f'[{int(t // 60)}:{t % 60:04.1f} {kind}] {json.dumps(side(fine, nearby(ident, f["name"], kept, start, min(t + SIDE, f["secs"]), folder), t - start), ensure_ascii=False)}', flush=True)
                 continue
             listener = listener or Listener()
             if ask.get('edges'):

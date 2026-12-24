@@ -37,7 +37,7 @@ BREAK, REST = 100, 300  # seconds of the break between two shows of records; and
 AIR, HOLE = 0.5, 8  # what a minute of break costs in an hour of records, and three times that past so many minutes
 LEFT, SKIPS, UNPLAYED, PASSED = 8.0, 2.0, 0.1, 3.0  # what leaving a show of records for good costs, or going on from further into it; each minute of it that doesn't play; and passing one over for the next
 ROOMY = 345  # seconds before the top of the hour that a feature goes into (tools/kotw_week.py, gaps()), after a break
-MISSED = 25  # what it costs for a newscast to have no break near its time
+MISSED = 60  # what it costs for a newscast to have no break near its time
 
 
 def break_cost(s):
@@ -309,7 +309,7 @@ def off_cost(s):
     """What a stretch of a tape costs that starts s seconds after its own time there (before it, under 0): its hosts give the
     time, and a minute or two out is what a listener's own clock may be."""
     m = abs(s) / 60
-    return 0.2 * m if m <= 2 else 0.4 + 1.5 * (m - 2) if s > 0 and m <= 8 else 9.4 + 4 * (m - 8) if s > 0 else 0.4 + 4 * (m - 2)
+    return 0.2 * m if m <= 2 else 0.4 + 1.5 * (m - 2) if s > 0 and m <= 8 else 9.4 + 12 * (m - 8) if s > 0 else 0.4 + 4 * (m - 2)
 
 
 def segments(atoms):
@@ -364,14 +364,14 @@ def live(atoms, own, marks, start, end, keep=150):
                     if c is None:
                         continue
                     new = {k: over - m.t for k, m in enumerate(news) if not goes_on and k not in had and over <= m.t + LATE and t >= m.back(over)}
-                    c += 3 if d < BRIEF and not goes_on else 0
+                    c += (3 if d < BRIEF and not goes_on else 0) + sum(MISSED for k, m in enumerate(news) if k not in had and k not in new and over <= m.t + LATE < stop)
                     then = (*lines[:-1], (lines[-1][0], q, lines[-1][2])) if goes_on else (*lines, (i, q, t))
                     put((stop, had.union(new), q == z and not atoms[z - 1]['hard']), cost + c + off_cost(t - due) + lost + sum(map(news_cost, new.values())), then)
         states = dict(sorted(out.items(), key=lambda kv: kv[1][0] + wait_cost(max(0, min(end, due + size) - kv[0][0])) / 2)[:keep])
 
     def total(state):
-        (over, had, _), (cost, lines) = state
-        return cost + (gap(over, end, last=True) or 0) + sum(MISSED for k, m in enumerate(news) if k not in had and over > m.t + LATE)
+        (over, *_), (cost, _) = state
+        return cost + (gap(over, end, last=True) or 0)
 
     (over, *_), (_, lines) = min(states.items(), key=total)
     return list(lines), over

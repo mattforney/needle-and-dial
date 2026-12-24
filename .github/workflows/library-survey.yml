@@ -36,9 +36,10 @@ permissions:
 
 # One survey at a time, on any branch; WEMP's weekly run waits in a line of its own (audit O15, 21 Dec 2026). GitHub keeps
 # one run waiting in a group and cancels it when another queues, so a survey elsewhere could hold the week up or cancel it.
-# Listening to KOTW's shows or to the spots asks the Archive for little, so it has a line of its own too.
+# Listening to KOTW's shows or to the spots asks the Archive for little and writes nothing down but its log, so no such run
+# waits for another.
 concurrency:
-  group: library-survey${{ inputs.week != '' && '-week' || (startsWith(inputs.parts, 'listen_') || startsWith(inputs.parts, 'spotwords_') || startsWith(inputs.parts, 'jumps_')) && '-listen' || '' }}
+  group: library-survey${{ inputs.week != '' && '-week' || (startsWith(inputs.parts, 'listen_') || startsWith(inputs.parts, 'spotwords_') || startsWith(inputs.parts, 'jumps_')) && format('-listen-{0}', github.run_id) || '' }}
   cancel-in-progress: false
 
 jobs:
