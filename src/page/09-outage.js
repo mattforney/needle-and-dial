@@ -134,7 +134,7 @@ function resync(el, want) {
   A.seekMiss = s && dt < 3 && Math.abs(el.currentTime - (s.from + dt)) < Math.abs(el.currentTime - (s.to + dt)) ? A.seekMiss + 1 : 0;
   if (A.seekMiss >= SEEK_MISSES) { A.noSeek = true; dlog(`seeking doesn't take in this file (${SEEK_MISSES} tries): playing it on from ${el.currentTime.toFixed(1)} s, ${sched(el.currentTime)}`); return; }
   dlog(`resync ${el.currentTime.toFixed(1)} → ${want.toFixed(1)} s`);
-  A.seek = { at: now, from: el.currentTime, to: want };
+  A.seek = { at: now, from: el.currentTime, to: want }; A.sought = true;
   try { el.currentTime = want; } catch (e) {}
 }
 function maintain(S, c) {

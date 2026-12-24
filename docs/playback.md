@@ -83,11 +83,15 @@ middle many times a day (`src/page/08-bytes.js`; Matt's marks on KOTW's clips, 2
   thirteen stations in the week of 21 December 2026). Those fade over their last hundredths of a second and run out by
   themselves (`toLast`), as does whatever 840 plays with its seconds given (`rng`). Until 24 December 2026 the page left
   up to the last half second off them all, and with it the last word off many of KOTW's shows.
+- Once the player has sought to a second in the file, as when a listener tunes in partway, its clock can be a second or
+  more from the sound (above), and a fade by that clock takes the end off. So such a recording isn't faded then: it runs
+  out by itself, up to 4 s past its slot (`byItself`, `finishing`), and only then is it cut, as any late one is.
 - With a phone's screen locked (or its browser behind another app), a recording like that is still left up to half a
   second early, for the same reason. 840's shows aren't: they say their last word in that half second.
 - The playback checks play made-up recordings to their ends. `library-survey.yml`'s parts `played_13` to `played_18`
-  record a dozen of the Archive's as a branch's preview plays them, in the six browsers `played_1` to `played_6` use, and
-  find the last second heard of each (`research/kotw/played.js --others`).
+  record a dozen of the Archive's as a branch's preview plays them, half from their start and half tuned in to partway,
+  in the six browsers `played_1` to `played_6` use, and find the last second heard of each (`research/kotw/played.js
+  --others`).
 
 ## Levels
 

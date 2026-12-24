@@ -13,7 +13,7 @@ const aimPos = () => Math.max(wantPos(), A.aim); // while a seek is loading, the
 // leaves it a little ahead, which is fine, and pulling it back would repeat what was just heard).
 // A recording that follows on at its slot in a week with a load gap (A.cont) loads in its lead and starts
 // from its skip point: it jumps ahead only past 4 s behind, as the resync would, and never before its skip point.
-function onMeta() { const el = A.el, want = aimPos(), d = el.currentTime - want, behind = A.cont ? 4 : 1.2; if (A.noSeek || A.piece) return; if ((want > 0.5 && (d < -behind || d > 4 + (A.cont ? A.lead : 0))) || (A.skip > 0 && el.currentTime < A.skip - 0.05)) { try { el.currentTime = Math.max(A.skip, want); } catch (e) {} } }
+function onMeta() { if (!A.dur) A.dur = A.el.duration; const el = A.el, want = aimPos(), d = el.currentTime - want, behind = A.cont ? 4 : 1.2; if (A.noSeek || A.piece) return; if ((want > 0.5 && (d < -behind || d > 4 + (A.cont ? A.lead : 0))) || (A.skip > 0 && el.currentTime < A.skip - 0.05)) { A.sought = true; try { el.currentTime = Math.max(A.skip, want); } catch (e) {} } }
 // Point the carrier at a source and keep it playing. t0 is the moment the slot starts; it, for a
 // recording, the catalog item, whose skip point (silence cut from the start) lines up with t0 and
 // whose gain the carrier applies.
@@ -54,7 +54,7 @@ const fadeIn = () => (A.piece ? fadeTo(1, Math.max(0, A.piece.at - 2 * QUICK - h
 // than 0.6 s away (the ticks come every 0.2 s or so, more slowly in the background), to be down by then and no sooner.
 function fadeOutNearEnd(left) {
   const it = A.it; if (!A.pre || A.fadedOut || A.kind !== 'media' || !it || A.el.paused) return;
-  const to = Math.min(fileEnd(it, A.skip) - here(), it.lead ? Infinity : left), tc = toLast(it) ? QUICK : FADE;
+  const to = Math.min(byItself(it) ? Infinity : fileEnd(it, A.skip) - here(), it.lead ? Infinity : left), tc = toLast(it) ? QUICK : FADE;
   if (to < 0.6) fadeTo(0, Math.max(0, to - 4 * tc), tc);
 }
 const dbOf = (it) => (!it ? 0 : LIM.on || it.gain0 == null ? it.gain || 0 : it.gain0);
@@ -64,8 +64,14 @@ const fileEnd = (it, skip) => (it.out != null ? it.out : skip + it.d - (it.lead 
 // Whether its sound goes on to its file's last moment, or near it: the levels keep 0.3 s of the quiet after a recording
 // (tools/levels.js), so one they end where its file does, or a moment before, has about that or less. More than a quarter
 // of what airs in a week has next to none (24 Dec 2026). A stretch of a recording, and a show whose last second its catalog
-// gives (840's rng), end on their moment too.
-const toLast = (it) => !!(it.by || it.rng) || (A.el.duration > 0 && isFinite(A.el.duration) && fileEnd(it, A.skip) > A.el.duration - 0.3);
+// gives (840's rng), end on their moment too. The file's length is as its head gives it (A.dur, from onMeta): Chrome works it
+// out again when it comes to the end of a file it has sought in.
+const atFileEnd = (it) => A.dur > 0 && isFinite(A.dur) && fileEnd(it, A.skip) > A.dur - 0.3;
+const toLast = (it) => !!(it.by || it.rng) || atFileEnd(it);
+// Whether such a recording is left to run out by itself, whatever the player says it's at: once it has sought to a second in
+// an MP3, as it does when the listener tunes in partway, its clock can be a second or more from the sound (docs/playback.md,
+// A stretch out of a recording), and a fade by it took the end off (24 Dec 2026).
+const byItself = (it) => A.sought && !A.piece && atFileEnd(it);
 // cont: the next item of the station being heard, started at its slot, in a week with a load gap. piece: the sound of the
 // recording from its second piece.from to piece.to, a file of its own (src/page/08-bytes.js), which plays in its place.
 function carry(src, kind, t0, len, loop, label, it, cont, piece) {
@@ -73,7 +79,7 @@ function carry(src, kind, t0, len, loop, label, it, cont, piece) {
   Object.assign(A, { src, kind, t0: t0 + lead - skip, len: len || 0, loop: !!loop, skip, lead, cont: !!(cont && lead), it: it || null, lvl: gainOf(it), piece: piece || null, off: piece ? piece.from : 0 });
   el.loop = !!loop;
   if (fresh) {
-    A.swapAt = performance.now(); A.lockRetry = 0; A.lockTries = 0; A.aim = 0; A.seekAt = 0; A.over = false; A.waitAt = 0; A.progAt = 0; A.seek = null; A.seekMiss = 0; A.noSeek = false;
+    A.swapAt = performance.now(); A.lockRetry = 0; A.lockTries = 0; A.aim = 0; A.seekAt = 0; A.over = false; A.waitAt = 0; A.progAt = 0; A.seek = null; A.seekMiss = 0; A.noSeek = false; A.dur = 0;
     if (A.pre) { const p = A.pre.gain, t = A.ctx.currentTime, v = kind === 'media' ? 0 : 1; p.cancelScheduledValues(t); p.setValueAtTime(v, t); A.fadeAt = { from: v, to: v, at: t, tc: FADE }; A.fadedOut = false; }
     A.shown = ''; // not started yet, even when it is the same file loaded again
     if (A.g) ramp(A.g.gain, A.fade * A.lvl, 0.03);
@@ -83,7 +89,8 @@ function carry(src, kind, t0, len, loop, label, it, cont, piece) {
     const want = wantPos(), into = want - skip; // into: how far into the recording (below 0 in its lead)
     if (into > 0.5 && kind === 'media' && !A.cont && !piece) { A.aim = Math.max(want, Math.min(want + loadLead(), it ? fileEnd(it, skip) - 1 : Infinity)); A.seekAt = A.swapAt; }
     const pos = A.cont ? skip : Math.max(skip, want, A.aim);
-    if (!piece && (pos > 0.5 || skip > 0)) { try { el.currentTime = pos; } catch (e) {} }
+    A.sought = !piece && (pos > 0.5 || skip > 0);
+    if (A.sought) { try { el.currentTime = pos; } catch (e) {} }
     dlog('→ ' + label + (A.aim > want + 0.05 ? `, aiming ${(A.aim - want).toFixed(1)} s ahead` : '') + (piece ? `, its bytes from ${piece.at.toFixed(1)} s${piece.last ? '' : ' to ' + piece.to.toFixed(1)}` : skip ? `, from ${skip.toFixed(1)} s` : '') + (dbOf(it) ? `, ${dbOf(it) > 0 ? '+' : ''}${dbOf(it)} dB` + (LIM.on && it.gain0 != null && it.gain0 !== it.gain ? ' with the limiter' : '') : ''));
   } else onMeta();
   playCarrier(kind);

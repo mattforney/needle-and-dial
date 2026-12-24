@@ -2212,27 +2212,29 @@ async function bytesPlay(browser, ua) {
 // a second off every one, and the last word off nearly every show of KOTW's): the page's own fade waits for its end, and the
 // player goes on to it, though its slot has most of a second to spare after that. One of 840's shows, which its catalog
 // gives its last second (rng), and any other station's recording. With a phone's screen locked, another station's is left
-// just before its file runs out, so the player never stops.
+// just before its file runs out, so the player never stops. Tuned in to partway, in a file whose second half has fewer
+// bytes to a second than its first, Chrome's clock is some 2.8 s ahead of the sound: it runs out by itself then.
 async function wholePlay(browser, how, ua) {
-  const name = { show: 'a whole show of 840\'s: to its last second', rec: 'a recording with no quiet after it: to its last second', locked: 'a recording with no quiet after it, the screen locked: left just before its file runs out' }[how] + (ua ? ' · iPhone' : '');
-  const show = made(20.2, { rates: [9], tag: 'Info' }), file = 'A whole show.mp3', url = api.ia(TAPE_ID, file), out = 20.2;
+  const name = { show: 'a whole show of 840\'s: to its last second', rec: 'a recording with no quiet after it: to its last second', locked: 'a recording with no quiet after it, the screen locked: left just before its file runs out', partway: 'a recording with no quiet after it, tuned in to partway: to its last second, whatever the player\'s clock says' }[how] + (ua ? ' · iPhone' : '');
+  const partway = how === 'partway', show = partway ? made(90, { rates: [9], late: [7], tag: 'Xing', toc: false }) : made(20.2, { rates: [9], tag: 'Info' }), file = 'A whole show.mp3', url = api.ia(TAPE_ID, file), out = partway ? 90 : 20.2;
   const rec = (n) => Object.assign({}, [a.n1, b.c][n - 1].seg, { d: 14 + n, lead: 0, skip: 0, out: undefined });
   const segs = [rec(1), Object.assign({ k: 'prog', id: TAPE_ID, f: file, t: 'A whole show', a: 'A host', d: 2 + Math.ceil(out), lead: 2, skip: 0, out, gain: -3 }, how === 'show' ? { rng: [0, out] } : {}), rec(2)];
   const t = await open(browser, { at: end(a.c), first: a.c, lead: 30, mp3: { [url]: show.all } }, { strict: !!ua, timers: 'slow', ua }), { page } = t, problems = [];
-  const t0 = (await pageNow(page)) + 1, starts = t0 + segs[0].d;
+  const t0 = (await pageNow(page)) + 1 - (partway ? segs[0].d + segs[1].d - 18 : 0), starts = t0 + segs[0].d; // partway: 17 s before its slot is over
   await putOn(page, segs, t0);
   await page.evaluate(() => { const A = window.SKY.A, s = window.__at = {}; window.__over = []; A.el.addEventListener('ended', () => window.__over.push([A.src, A.el.currentTime]), true); const at = () => { if (A.kind === 'media' && !A.el.seeking) s[A.src] = A.el.currentTime; }; setInterval(at, 20); A.el.addEventListener('timeupdate', at); }); // where each recording was left: a locked screen slows the timer down, not the event
-  await until(page, starts + 8);
+  await until(page, partway ? starts + segs[1].d - 8 : starts + 8);
   if (how === 'locked') await page.evaluate(() => window.__lock());
   const p = await pieceNow(page);
   if (p.src !== url || p.paused || p.piece) problems.push(`the recording isn't playing whole: ${JSON.stringify({ kind: p.kind, src: p.src, paused: p.paused, piece: p.piece })}`);
-  await until(page, starts + segs[1].d + 3);
+  await until(page, starts + segs[1].d + (partway ? 6 : 3));
   const q = await pieceNow(page), over = (await page.evaluate(() => window.__over)).find((x) => x[0] === url), last = await page.evaluate((u) => window.__at[u], url);
   if (how === 'locked') {
     if (over) problems.push(`the file ran out, at ${over[1].toFixed(2)} s, with the screen locked`);
     if (!(last > show.secs - 1.2)) problems.push(`the recording, ${show.secs.toFixed(2)} s long, was left at ${last && last.toFixed(2)} s`);
-  } else if (!over || over[1] < show.secs - 0.1) problems.push(`the recording, ${show.secs.toFixed(2)} s long, ${over ? `was over at ${over[1].toFixed(2)} s` : `was left at ${last && last.toFixed(2)} s`}`);
-  if (!ua && !(q.faded && q.faded.src === url && q.faded.at > out - 0.12 && q.faded.at <= out)) problems.push(`it should fade in its last tenth of a second, before ${out} s: ${JSON.stringify(q.faded)}`);
+  } else if (!over || (!partway && over[1] < show.secs - 0.1)) problems.push(`the recording, ${show.secs.toFixed(2)} s long, ${over ? `was over at ${over[1].toFixed(2)} s` : `was left at ${last && last.toFixed(2)} s`}`);
+  if (partway && q.faded && q.faded.src === url) problems.push(`it was faded out by the player's clock: ${JSON.stringify(q.faded)}`);
+  if (!ua && !partway && !(q.faded && q.faded.src === url && q.faded.at > out - 0.12 && q.faded.at <= out)) problems.push(`it should fade in its last tenth of a second, before ${out} s: ${JSON.stringify(q.faded)}`);
   if (q.src === url) problems.push('the recording was still on after its slot');
   return finish(t, name, problems);
 }
@@ -2337,7 +2339,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
     ["a whole show of 840's: to its last second", () => wholePlay(browser, 'show')], ["a whole show of 840's: to its last second · iPhone", () => wholePlay(browser, 'show', IPHONE)],
     ['a recording with no quiet after it: to its last second', () => wholePlay(browser, 'rec')], ['a recording with no quiet after it: to its last second · iPhone', () => wholePlay(browser, 'rec', IPHONE)],
-    ['a recording with no quiet after it, the screen locked · iPhone', () => wholePlay(browser, 'locked', IPHONE)],
+    ['a recording with no quiet after it, the screen locked · iPhone', () => wholePlay(browser, 'locked', IPHONE)], ['a recording with no quiet after it, tuned in to partway', () => wholePlay(browser, 'partway')],
     ['a stretch of a tape: loaded ahead by its bytes', () => bytesPlay(browser)], ['a stretch of a tape: loaded ahead by its bytes · iPhone', () => bytesPlay(browser, IPHONE)],
     ['a stretch of a tape, tuned in to partway, on a slow line', () => bytesTuneIn(browser, 'slow')], ['a stretch of a tape, tuned in to partway, from a server that ignores ranges', () => bytesTuneIn(browser, 'whole')], ['a stretch of a tape, tuned in to partway, its bytes refused', () => bytesTuneIn(browser, 'gone')], ['a stretch of a tape, tuned in to partway, its sound refused twice', () => bytesTuneIn(browser, 'twice')],
     ['sleep timer: at night it fades and turns the radio off; a touch keeps it on; Always, Off, the setting kept', () => sleepTimer(browser)],
