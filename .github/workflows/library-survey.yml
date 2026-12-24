@@ -39,7 +39,7 @@ permissions:
 # Listening to KOTW's shows or to the spots asks the Archive for little and writes nothing down but its log, so no such run
 # waits for another.
 concurrency:
-  group: library-survey${{ inputs.week != '' && '-week' || (startsWith(inputs.parts, 'listen_') || startsWith(inputs.parts, 'spotwords_') || startsWith(inputs.parts, 'jumps_')) && format('-listen-{0}', github.run_id) || '' }}
+  group: library-survey${{ inputs.week != '' && '-week' || (startsWith(inputs.parts, 'listen_') || startsWith(inputs.parts, 'spotwords_') || startsWith(inputs.parts, 'jumps_') || startsWith(inputs.parts, 'aired_')) && format('-listen-{0}', github.run_id) || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -92,7 +92,7 @@ jobs:
           later += [f'listen_{n}' for n in range(13, 21)]  # more shares of a long listening round
           later += [f'jumps_{n}' for n in range(1, 21)]  # a share each of research/kotw/jumps.json
           later += [f'marks_{n}' for n in range(1, 21)]  # a share each of the recordings measured and not marked (tools/mp3_marks.py)
-          later += ['ranges_1']  # whether each browser can load a stretch of a recording by its bytes (research/kotw/ranges.js)
+          later += [f'aired_{n}' for n in range(1, 5)]  # 840's preview as published, in Chrome, Firefox and WebKit, on a Mac (3) and on Linux (4) (research/kotw/aired.js)
           asked = json.loads(os.environ['WEEKPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:
@@ -105,7 +105,7 @@ jobs:
   survey:
     needs: parts
     if: ${{ needs.parts.outputs.parts != '[]' }} # a week with nothing new to measure
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.part == 'aired_3' && 'macos-latest' || 'ubuntu-latest' }} # Safari's engine as a Mac has it, with Apple's own player
     timeout-minutes: 300 # a request an item: the Gramophone's 1,200 records take about 45 minutes, Art Bell's 5,200 items about two hours
     strategy:
       fail-fast: false # one part failing keeps the others' results
@@ -126,7 +126,7 @@ jobs:
         if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') || startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'marks_') }}
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg python3-numpy
       - name: Install what drives Chrome
-        if: ${{ startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'ranges_') }}
+        if: ${{ startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'aired_') }}
         run: npm ci --ignore-scripts --no-audit --no-fund
       # What KOTW's shows say, a few minutes of each (research/kotw/listen.py), the spots picked for the breaks, and WKLC's,
       # to pick KOTW's from (research/spots/listen.py), and where its recordings break (research/kotw/measure.py): a speech
@@ -146,7 +146,7 @@ jobs:
           elif [[ "$PART" == listen_* ]]; then python3 research/kotw/listen.py "${PART#listen_}" "$SHARES"
           elif [[ "$PART" == jumps_* ]]; then python3 research/kotw/jumps.py "${PART#jumps_}" "$SHARES"
           elif [[ "$PART" == marks_* ]]; then python3 tools/mp3_marks.py "${PART#marks_}" "$SHARES"
-          elif [[ "$PART" == ranges_* ]]; then npx playwright-core install --with-deps chromium firefox webkit && node research/kotw/ranges.js chromium firefox webkit
+          elif [[ "$PART" == aired_* ]]; then B=$(cut -d" " -f"${PART#aired_}" <<< "chromium firefox webkit webkit"); npx playwright-core install --with-deps "$B" && node research/kotw/aired.js "$B"
           elif [[ "$PART" == spotwords_* ]]; then python3 research/spots/listen.py "${PART#spotwords_}" 6
           elif [[ "$PART" == spotwklc_* ]]; then python3 research/spots/listen.py "${PART#spotwklc_}" 6 WKLC-WV-Radio-Spots
           else python3 research/library/survey.py "$PART"; fi
@@ -198,7 +198,7 @@ jobs:
 
   save:
     needs: [survey, levels]
-    if: ${{ !cancelled() && !startsWith(inputs.parts, 'listen_') && !startsWith(inputs.parts, 'spotw') && !startsWith(inputs.parts, 'jumps_') && !startsWith(inputs.parts, 'ranges_') }} # what the parts that finished found, even when one didn't; what the listening parts hear stays in the log
+    if: ${{ !cancelled() && !startsWith(inputs.parts, 'listen_') && !startsWith(inputs.parts, 'spotw') && !startsWith(inputs.parts, 'jumps_') && !startsWith(inputs.parts, 'aired_') }} # what the parts that finished found, even when one didn't; what the listening parts hear stays in the log
     permissions:
       contents: write
     uses: ./.github/workflows/save-results.yml
