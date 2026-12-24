@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/05-rotation.js, part of the schedule engine (src/engine.js): The stations and their rotations: each station's week, program by program and record by record (buildWeek).
 
 const STATIONS = TABLE.stations; // src/stations.json, one station a line

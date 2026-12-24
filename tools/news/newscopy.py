@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The news's copy: a day a file, news/YYYY-MM-DD.md, named by the Eastern date it airs (docs/news.md).
 
 Each day is written as of midnight Eastern on the same date 28 years before (2027's calendar is 1999's): its first line

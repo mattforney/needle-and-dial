@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """National Jukebox survey: what the Library of Congress's National Jukebox recordings on the Internet Archive
 hold, and how they're described, for planning the station.
 

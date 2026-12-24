@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Are the stations' call letters still fictional?
 
 Checks every call sign the page uses (the `call` entries in src/stations.json), and any extra

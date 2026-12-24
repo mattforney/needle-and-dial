@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """WEMP's weekend draft (tools/wemp_weekends.py), on a stand-in survey and stand-in weeknight and weekday drafts:
   - Eastern time across the changes of the clocks, and each weekend slot's place in its week: a Sunday night across a
     change runs an hour short or long, as the air does;

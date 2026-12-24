@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Program blocks (tools/blocks.py, src/engine.js nightTargets): offline checks.
 
   python3 tools/test_blocks.py

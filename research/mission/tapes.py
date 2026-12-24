@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Each mission's Mission Commentary tapes in the order they air, with their files and mission times.
 
 From tapetimes.json (the tape log's rows, timed by the commentary transcripts) and the Archive's files

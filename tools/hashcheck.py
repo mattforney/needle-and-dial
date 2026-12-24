@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 import json, hashlib, sys, pathlib
 expected = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
 for p in sorted((pathlib.Path(__file__).resolve().parent.parent / 'catalog').glob('*.json')):

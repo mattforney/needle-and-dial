@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // The site's icons and its link preview's picture (audit C5), drawn in headless Chrome into icons/ from icons/icon.svg
 // and the card below, in the radio's own colours and type (DESIGN.md): the walnut cabinet, the badge on its grille
 // cloth, the lit dial glass and its red needle.

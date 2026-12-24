@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Turns the loudness measurements (tools/loudness_survey.js measure) into catalog/levels.json, the
 // per-file table that weekly snapshots carry and the page applies:
 //

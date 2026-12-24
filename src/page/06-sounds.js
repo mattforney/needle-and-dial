@@ -1,4 +1,5 @@
 // src/page/06-sounds.js, part of the page's own script (audit M9): the audio elements, the station's own sounds, its breaks in its own voice, promos, the next break readied.
+// SPDX-License-Identifier: MPL-2.0
 /* ---------- Audio ---------- */
 // One <audio> element, the carrier, plays everything a station sends: programs, station IDs,
 // interval signals, even silence. Between segments it changes source; it never stops. Phone

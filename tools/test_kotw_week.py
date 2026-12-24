@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """KOTW's week, 840's daytimer's: the planner (tools/kotw_week.py), its shows' episodes (kotw_shows.py), the hour laid
 out (kotw_layout.py) and where a recording may stop (kotw_points.py).
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Tests for tools/pins.js (audit T10, 8 Dec 2026), on copies of the committed snapshots: a pinned week passes; a
 // station whose week differs fails, on the air and before it; a snapshot that has changed since sets its pin aside;
 // a week gone by is left alone; and then the pins committed in snapshots/pins/ hold today.

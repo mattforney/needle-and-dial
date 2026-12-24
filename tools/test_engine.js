@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const fs = require('fs');
 // The page's schedule engine, the file the build writes into the page (audit M2), and the built page itself, for the
 // checks of the page's script as a whole (python3 tools/build.py first, as for dist/catalog.json).

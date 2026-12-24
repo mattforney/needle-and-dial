@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/04-holidays-blocks.js, part of the schedule engine (src/engine.js): Christmas and New Year's, the countdown serials, the program blocks and the nights (holTargets).
 
 // Christmas and New Year's (Matt's calls, 1 Dec 2026). From the holiday's first day to its last (holWin), a station

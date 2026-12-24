@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // node tools/tails.js FIRST LAST [--fresh] [--dir DIR]: for each week from FIRST to LAST (week numbers, as src/engine.js counts
 // them), what each program station started in the last hours of the week before (spacingBefore), from the committed
 // snapshots, as JSON keyed by each week's Monday. tools/build.py writes it on the page's first week, so a program that

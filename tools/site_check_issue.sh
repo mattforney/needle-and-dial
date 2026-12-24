@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MPL-2.0
 # Files tools/site_check.py's verdict in one GitHub issue, labelled site-check (audit O1): opened, or brought up to
 # date with a comment (which emails the repository's watchers), when next week isn't on the live site; closed, with
 # a comment, once it is.

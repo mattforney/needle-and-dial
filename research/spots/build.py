@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The commercials and public service announcements for the breaks of 840's two stations (audit A16, 22 Dec 2026; Matt's
 calls of 10 Dec: WEMP can use the ones the survey found, and WKLC's of 1999 are KOTW's), into their catalogs as their
 fill (fl).

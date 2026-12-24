@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/06-feed.js, part of the schedule engine (src/engine.js): Mission Control: the feed's tapes in their slots, the fill between them, the breaks from the missions' order.
 
 // Mission Control (type 'feed'): NASA's commentary tapes back to back, a mission at a time, in mission order.

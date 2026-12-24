@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Numbers & Pirates survey: what the Internet Archive holds for a shortwave station of numbers stations and pirate
 radio (the original survey's "Numbers & Pirates", SW 6.925 MHz), for planning it.
 

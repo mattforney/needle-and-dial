@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Library candidates: the library survey's findings (survey.py) sorted into what could go on each of the original ten
 stations, for Matt to pick from (4 Dec 2026). It reads the survey's data beside it and the catalogs, and writes
 candidates.json (every candidate with its counts and flags) and candidates.md (the summary).

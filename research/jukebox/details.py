@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The Jukebox's record details: who performs on each side (apart from its composers and lyricists, which the
 Archive's copies list together), its issue number, and the Archive file the station plays, with its length.
 

@@ -1,4 +1,5 @@
 // src/page/01-debug-log.js, part of the page's own script (audit M9): the debug log (?debug=1), kept across a reload, and the page's own failures in it.
+// SPDX-License-Identifier: MPL-2.0
 /* Debug log: add ?debug=1 to the address. Kept in localStorage so it survives a reload. It comes first, so the page's
    weeks loading (below), and any failure meanwhile, go into it too. */
 const $ = (s) => document.querySelector(s);

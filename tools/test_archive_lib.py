@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Offline tests for research/archive.py, the Archive requests every survey and lookup script makes (audit M4):
 python3 tools/test_archive_lib.py
 

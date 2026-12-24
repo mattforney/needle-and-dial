@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Voice audition: every English Kokoro voice reads every station's lines.
 
 Kokoro is an open text-to-speech model (Apache-2.0, 82M parameters). Its weights and voices come from

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Station breaks as they air (audit M1, 3 Dec 2026): every station's announcements composed by the page itself
 // (SKY.annPrep), the voice, the jingle or the chime as a 10 s break plays them, read back from the page, trimmed to
 // the end of the chime or voice, and laid out on a review page with the take's text.

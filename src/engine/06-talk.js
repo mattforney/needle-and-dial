@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/06-talk.js, part of the schedule engine (src/engine.js): the night station (type 'talk'): a news and talk
 // station's week, each show in its slot of the week's grid and on its own program clock.
 //

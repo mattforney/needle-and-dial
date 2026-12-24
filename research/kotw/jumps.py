@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Where a browser really lands when it jumps to a second of a recording, against the second it was asked for.
 
 The radio starts a stretch of a show by jumping into its recording, and stops it by the recording's clock. In an MP3 of
