@@ -90,13 +90,15 @@ async function moment(browser, x) {
     await page.click('#power');
     await page.evaluate(() => window.SKY.sweepTo('AM', 840, 1));
     const name = encodeURIComponent(x.f.split('/').pop()), ours = (s) => decodeURIComponent(s.src).endsWith(decodeURIComponent(name));
+    if (x.what === 'end') await page.evaluate(() => { const A = window.SKY.A; window.out = []; A.el.addEventListener('ended', () => window.out.push({ src: A.src, at: A.piece ? A.piece.to : A.el.currentTime }), true); }); // where a file ran out
     if (x.what === 'return') await until(x.t + x.lead + 6); else await sleep(18000);
     const p = await page.evaluate(state), off = p.here - p.want;
     let good = p.kind === 'media' && !!p.piece && !p.paused && ours(p) && Math.abs(off) < 2 && (x.what !== 'return' || Math.abs(p.piece.at - x.skip) < 0.03), line = `${what}: ${p.kind}${p.piece ? `, by its bytes from ${p.piece.at.toFixed(2)} s` : ', not by its bytes'}, ${off.toFixed(1)} s from the schedule`;
     if (x.what === 'end') {
       await until(x.t + x.d + 1.5);
-      const q = await page.evaluate(state), stop = q.faded ? q.faded.at - x.out : NaN;
-      good = good && !(q.kind === 'media' && ours(q)) && Math.abs(stop) < 0.15; line += `; faded ${stop.toFixed(2)} s from its last second, then ${q.kind}`;
+      // The last it was heard: faded out by the page, or run out, where the page had no moment to in its last 0.6 s
+      const q = await page.evaluate(state), ran = (await page.evaluate(() => window.out)).filter(ours).pop(), faded = q.faded && ours(q.faded) ? q.faded : null, stop = (faded || ran || { at: NaN }).at - x.out;
+      good = good && !(q.kind === 'media' && ours(q)) && Math.abs(stop) < 0.15; line += `; ${faded ? 'faded' : 'ran out'} ${stop.toFixed(2)} s from its last second, then ${q.kind}`;
     }
     say(good, line);
     if (!good) { console.log('     ', JSON.stringify(p)); console.log((await page.evaluate(() => window.SKY.log())).split('\n').slice(-25).map((l) => '      ' + l).join('\n')); }
