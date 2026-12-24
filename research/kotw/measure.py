@@ -15,6 +15,8 @@ group n in clocks_sample.json, one station's as far as they fit, each downloaded
   - for its songs, compared over a longer stretch: how unlike the 12 seconds before each second are to the 12 from it, in
     their sound (mix, chg's measure) and in their notes (key), whole percent. A song's own verses and solos are in one
     key, played by one band; the next song seldom is both;
+  - told apart, each second by what it sounds like, speech, singing or music, in hundredths (like: listen.py's Namer; from
+    24 Dec 2026): the music a host goes to a break over, under his voice too, which the low-energy rate can't tell;
   - heard by the speech recognizer (listen.py), of which only when each sentence was said is kept, never what: say has
     [from, to, words, letters, clock] for each: when its first word starts, the quietest moment between its last word and
     the next sentence's first, where a show can stop after it; the number of its words; a letter for each kind of thing
@@ -55,7 +57,7 @@ import mp3_marks  # noqa: E402  (which byte each half minute starts at)
 
 clocks.UA = listen.UA
 SHOWN = 16  # words of a sentence in the log
-COARSE = {'lv': 2, 'lef': 5, 'chg': 10, 'mix': 5, 'key': 5}  # what each second's figures are rounded to: decibels, and percent
+COARSE = {'lv': 2, 'lef': 5, 'chg': 10, 'mix': 5, 'key': 5, 'like': 5}  # what each second's figures are rounded to: decibels, and percent
 WIDE = 12  # seconds compared either side of each for mix and key
 NOTES = (200, 2000)  # the notes compared, in hertz
 
@@ -224,7 +226,7 @@ def hear(listener, path, secs, lev, start=0, stop=None):
                    [round(pause, 1), round(100 * sure), mark(text)], line)
 
 
-def measure(files, listener=None, local=None):
+def measure(files, listener=None, local=None, namer=None):
     """The group's recordings measured, and the recurrences' clusters."""
     out, fps, quiet = [], [], []
     with tempfile.TemporaryDirectory() as tmp:
@@ -243,9 +245,13 @@ def measure(files, listener=None, local=None):
                 rec['chg'], rec['sil'] = clocks.change(x), clocks.silences(lev)
                 rec['mix'], rec['key'] = unlike(x)
                 for k, n in COARSE.items():
-                    rec[k] = [round(v / n) * n for v in rec[k]]
+                    if k in rec:
+                        rec[k] = [round(v / n) * n for v in rec[k]]
                 fp, q = clocks.fingerprint(x)
                 del x
+                if namer:
+                    parts = [namer.seconds(listen.audio('', path, at, min(listen.CHUNK, rec['secs'] - at))) for at in range(0, int(rec['secs']), listen.CHUNK)]
+                    rec['like'] = [[round(v / COARSE['like']) * COARSE['like'] for part in parts for v in part[k]] for k in range(len(listen.KINDS))]
                 t1, rec['say'], rec['how'] = time.time(), [], []
                 if listener:
                     for said, how, line in hear(listener, path, rec['secs'], lev, s.get('from', 0), s.get('to')):
@@ -281,7 +287,7 @@ def main():
     if not 1 <= a.group <= len(groups):
         print(f'the sample has {len(groups)} groups: nothing to measure in {a.group}')
         return
-    files, found = measure(groups[a.group - 1]['files'], listen.Listener(), a.local)
+    files, found = measure(groups[a.group - 1]['files'], listen.Listener(), a.local, listen.Namer())
     os.makedirs(a.out, exist_ok=True)
     with gzip.open(os.path.join(a.out, f'{a.name}_{a.group}.json.gz'), 'wt', encoding='utf-8') as f:
         json.dump({'group': groups[a.group - 1]['name'], 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': files, 'clusters': found}, f, ensure_ascii=False, separators=(',', ':'))
