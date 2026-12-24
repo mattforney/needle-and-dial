@@ -3183,5 +3183,21 @@
 ["wemp-leykis", "tom-leykis-klsx-show-pt-3", {"file": "leykis20031229_hr2.hitwomen.mp3", "spelled": [[1973.6, "stop"]]}],
 ["wemp-c2c", "ultimate-ultimate-art-bell-collection", {"file": "1998-12-29 - Coast to Coast AM with Art Bell - Robert Ghostwolf - Hopi Prophecies - Seven Thunders.mp3", "spelled": [[8064.79, "return"]]}],
 ["wemp-leykis", "TomLeykis", {"file": "leykis20040102_hr4.bestof.mp3", "spelled": [[403.06, "stop"], [403.09, "return"], [1101.22, "stop"], [1101.23, "return"]]}]
+],
+[
+["wemp-hendrie", "phs1999", {"file": "Phil Hendrie Show - 1999-12-29 - Hour 1.mp3", "around": [[2453, 2480.0]]}],
+["wemp-hendrie", "phs1999", {"file": "Phil Hendrie Show - 1999-12-29 - Hour 2.mp3", "around": [[2290, 2316.0]]}],
+["wemp-hendrie", "phs1999", {"file": "Phil Hendrie Show - 1999-12-29 - Hour 3.mp3", "around": [[2286, 2312.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "leykis20040102_hr2.bestof.mp3", "around": [[2082, 2108.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "leykis20040102_hr3.bestof.mp3", "around": [[2126, 2151.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "leykis20040102_hr1.bestof.mp3", "around": [[2133, 2159.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "leykis20040102_hr4.bestof.mp3", "around": [[2063, 2089.0]]}],
+["wemp-leykis", "tom-leykis-klsx-show-pt-3", {"file": "leykis20031229_hr4.previouslygay.mp3", "around": [[2001, 2026.0]]}],
+["wemp-leykis", "tom-leykis-klsx-show-pt-3", {"file": "leykis20031229_hr2.hitwomen.mp3", "around": [[2147, 2173.0]]}],
+["wemp-leykis", "tom-leykis-klsx-show-pt-3", {"file": "leykis20031229_hr2.hitwomen.mp3", "spelled": [[1119.86, "stop"], [1125.42, "return"]]}],
+["wemp-leykis", "tom-leykis-klsx-show-pt-3", {"file": "leykis20031229_hr3.sexyatoffice.mp3", "around": [[2087, 2112.0]]}],
+["wemp-leykis", "tom-leykis-klsx-show-pt-3", {"file": "leykis20031229_hr1.commitment.mp3", "around": [[3150, 3180.0]]}],
+["wemp-c2c", "ultimate-ultimate-art-bell-collection", {"file": "1998-12-28 - Coast to Coast AM with Art Bell - Dr. Jonathan Reed & Robert Raith - Encounter with Alien.mp3", "spelled": [[2142.11, "stop"], [2142.2, "return"], [7608.9, "stop"], [7609.2, "return"]]}],
+["wemp-hendrie", "phskfi1998", {"file": "1998-12-31 - Rose Parade 1998 - Color Commentary by Harvey Weirman, Margaret Gray and Others.mp3", "around": [[6402, 6428], [6426, 6447.0]]}]
 ]
 ]
