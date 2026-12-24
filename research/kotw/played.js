@@ -14,6 +14,7 @@ const fs = require('fs'), path = require('path'), pw = require('playwright-core'
 const args = process.argv.slice(2), out = args.includes('--out') ? args.splice(args.indexOf('--out'), 2)[1] : '';
 const [engine = 'chromium', SITE = 'https://needleanddial.com/preview/dial-840/'] = args;
 const PAGES = 3, RATE = 16000, LATE = 0.03, ALIKE = 0.5; // pages at a time; samples a second compared; seconds an edge may be off; and how alike the sound must be to say where it is, if it isn't where it should be
+const NEAR = 0.3, SLIP = 0.1; // seconds either side of where it should be that it's looked for first; and seconds that may go missing in a half: a machine with no sound card drops a few hundredths
 const LOADING = fs.readFileSync(path.join(__dirname, '../../src/page/08-bytes.js'), 'utf8').split("// ---- the radio's own part")[0]; // the page of clips' own
 const LAUNCH = { firefox: { firefoxUserPrefs: { 'media.autoplay.default': 0 } }, webkit: {} }[engine] || { args: ['--autoplay-policy=no-user-gesture-required'], ...(engine === 'chromium' ? {} : { channel: engine }) };
 
@@ -53,13 +54,16 @@ const REAL = `(async ([u, by, from, to, rate]) => {
 const pcm = (b) => { const v = Buffer.from(b, 'base64'); return Float32Array.from(new Int16Array(v.buffer, v.byteOffset, v.length >> 1), (s) => s / 32768); };
 // Fewer samples a second, each the mean of those it stands for
 const slower = (x, rate) => { const n = Math.floor(x.length * RATE / rate), y = new Float32Array(n); for (let k = 0; k < n; k++) { const a = Math.floor(k * rate / RATE), b = Math.max(a + 1, Math.floor((k + 1) * rate / RATE)); let s = 0; for (let j = a; j < b; j++) s += x[j]; y[k] = s / (b - a); } return y; };
-// Where in x the samples y lie: [how many samples in, how alike they are, 0 to 1]
-function find(y, x) {
-  let best = [0, -1], yy = 0; for (const s of y) yy += s * s;
+// Where in x the samples y lie: [how many samples in, how alike they are, 0 to 1]. Where they should be (near), if they're
+// about as alike there as anywhere: a tune plays the same bar again
+function find(y, x, near) {
+  let best = [0, -1], close = [0, -1], yy = 0; for (const s of y) yy += s * s;
   const step = 4, at = (k, j) => { let xy = 0, xx = 0; for (let i = 0; i < y.length; i += j) { xy += y[i] * x[k + i]; xx += x[k + i] * x[k + i]; } return xy / Math.sqrt(xx * yy / j + 1e-12); };
-  for (let k = 0; k + y.length <= x.length; k += 1) { const r = at(k, step); if (r > best[1]) best = [k, r]; }
-  return [best[0], at(best[0], 1)];
+  for (let k = 0; k + y.length <= x.length; k += 1) { const r = at(k, step); if (r > best[1]) best = [k, r]; if (Math.abs(k - near) < NEAR * RATE && r > close[1]) close = [k, r]; }
+  const k = close[1] > 0.8 * best[1] ? close[0] : best[0]; return [k, at(k, 1)];
 }
+// Whether x has nothing to hear from sample a to sample b
+const still = (x, a, b) => { const w = RATE / 200; for (let k = a; k < b; k += w) if (level(x, k, k + w) > 4e-4) return false; return true; };
 const level = (x, a, b) => { let e = 0; for (let k = Math.max(0, a); k < Math.min(b, x.length); k++) e += x[k] * x[k]; return Math.sqrt(e / Math.max(1, b - a)); };
 const wav = (x) => { const h = Buffer.alloc(44); h.write('RIFF'); h.writeUInt32LE(36 + x.length * 2, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(RATE, 24); h.writeUInt32LE(RATE * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(x.length * 2, 40); return Buffer.concat([h, Buffer.from(Int16Array.from(x, (s) => Math.max(-1, Math.min(1, s)) * 32767).buffer)]); };
 
@@ -84,12 +88,13 @@ const wav = (x) => { const h = Buffer.alloc(44); h.write('RIFF'); h.writeUInt32L
       // The player's sound, a second and a half of it near each end, in the recording's
       const loud = (from, dir) => { let best = from; for (let j = 0; j < 8; j++) { const p = from + dir * j * RATE / 4; if (p >= 0 && p + 1.5 * RATE <= B.length && level(B, p, p + 1.5 * RATE) > 0.004) return p; best = p; } return Math.max(0, best); };
       let on = 0; while (on < B.length && Math.abs(B[on]) < 1e-4) on++; let off = B.length; while (off > 0 && Math.abs(B[off - 1]) < 1e-4) off--;
-      const pa = loud(on + 0.3 * RATE | 0, 1), pb = loud(Math.max(0, off - 1.7 * RATE | 0), -1), [fa, ra] = find(B.subarray(pa, pa + 1.5 * RATE), X), [fb, rb] = find(B.subarray(pb, pb + 1.5 * RATE), X);
+      const pa = loud(on + 0.3 * RATE | 0, 1), pb = loud(Math.max(0, off - 1.7 * RATE | 0), -1), place = (s) => Math.round((s - real.from) * RATE), [fa, ra] = find(B.subarray(pa, pa + 1.5 * RATE), X, place(h.span[0] - 0.15) + pa - on), [fb, rb] = find(B.subarray(pb, pb + 1.5 * RATE), X, place(h.span[1]) + pb - off);
       const sec = (p, f, q) => real.from + (f - p + q) / RATE; // the recording's second at sample q of the half as heard
       // The page's sound against the player's: where it comes up to half, and goes under half
       const ratio = (q) => { const w = RATE / 200, x = level(B, q - w, q + w); return x < 2e-4 ? NaN : level(A, q - w, q + w) / x; };
       let up = NaN, down = NaN, met = false; for (let q = on; q < off; q += RATE / 200) { const r = ratio(q); if (isNaN(r)) continue; if (isNaN(up) && r > 0.5) up = met ? q : on; met = true; if (r > 0.5) down = q; } // up from the start, where the recording has nothing to hear there
-      Object.assign(row, { from: h.span[0], to: h.span[1], starts: sec(pa, fa, up), ends: sec(pb, fb, down), alike: [ra, rb], slip: (fb - pb) / RATE - (fa - pa) / RATE, last: sec(pb, fb, off), stalls: R.events.filter((e) => (e[0] === 'waiting' || e[0] === 'stalled') && e[1] > s[0][1] && e[1] < ends[k][1]).length, heard: (ends[k][1] - s[0][1]) - want });
+      const heardFrom = sec(pa, fa, up), heardTo = sec(pb, fb, down);
+      Object.assign(row, { from: h.span[0], to: h.span[1], starts: heardFrom, ends: heardTo, quiet: [still(X, place(h.span[0]), place(heardFrom)), still(X, place(heardTo), place(h.span[1] - 0.06))], alike: [ra, rb], slip: (fb - pb) / RATE - (fa - pa) / RATE, last: sec(pb, fb, off), stalls: R.events.filter((e) => (e[0] === 'waiting' || e[0] === 'stalled') && e[1] > s[0][1] && e[1] < ends[k][1]).length, heard: (ends[k][1] - s[0][1]) - want });
       if (out) fs.writeFileSync(path.join(out, `${String(h.i).padStart(2, '0')}_${h.which}.wav`), wav(A));
     }
     await page.context().close();
@@ -99,7 +104,7 @@ const wav = (x) => { const h = Buffer.alloc(44); h.write('RIFF'); h.writeUInt32L
   let wrong = 0;
   for (const r of rows) {
     if (r.error) { wrong++; console.log(`FAIL ${r.what}: ${r.error}`); continue; }
-    const a = r.starts - r.from, b = r.ends - r.to, good = Math.abs(r.slip) < 0.02 && Math.abs(a) < LATE + 0.05 && b > -0.06 - LATE && b < LATE, unsure = !good && Math.min(...r.alike) < ALIKE; if (!good && !unsure) wrong++;
+    const a = r.starts - r.from, b = r.ends - r.to, good = Math.abs(r.slip) < SLIP && (Math.abs(a) < LATE + 0.05 || (a > 0 && r.quiet[0])) && b < LATE && (b > -0.06 - LATE || r.quiet[1]), unsure = !good && Math.min(...r.alike) < ALIKE; if (!good && !unsure) wrong++;
     console.log(`${good ? 'ok  ' : unsure ? 'WHAT' : 'FAIL'} ${r.what}: heard from ${a >= 0 ? '+' : ''}${a.toFixed(3)} s to ${b >= 0 ? '+' : ''}${b.toFixed(3)} s of what it was given; alike ${r.alike.map((x) => x.toFixed(3)).join(' and ')}, slipped ${r.slip.toFixed(3)} s in between; the player's own sound ends at ${(r.last - r.to).toFixed(3)}; stalls ${r.stalls}`);
   }
   console.log(wrong ? `${wrong} of ${rows.length} WRONG` : `all ${rows.length} halves are heard on their seconds`);
