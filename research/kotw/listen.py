@@ -53,9 +53,11 @@ CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we
 FULLSTOP = re.compile(r"[.?!][\"')\]\u2019\u201d]*$")
 SHORTENED = re.compile(r"[A-Z]\.|(?:[ap]\.m|[A-Z]\.[A-Z]|mr|mrs|ms|dr|st|jr|sr|vs|rev|sgt|capt|col|gen|lt|prof|sen|gov|rep|ft|mt|etc)\.|.*\.\.\.", re.I)  # a full stop that needn't end a sentence
 APART = 0.25  # seconds between two words that end a run of them, in a stretch heard word by word
+MARKED = 2.5  # and seconds of one after which the next word's time is given, whether or not a sentence ends there
 BREATH, RUNS_ON = 0.5, 15  # seconds between two words that are a pause; and how long a sentence goes on without a full stop
-DIGIT = r'(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)'
-PHONE = re.compile(r'(?<!\d)(?:\+?1[-. ,]{1,2})?(?:\(?\d{3}\)?[-. ,]{0,2})?\d{3}[-. ,]{1,2}\d{4}(?!\d)|(?<!\d)\d{7,11}(?!\d)|\b' + DIGIT + r'(?:[-, ]+' + DIGIT + r'){6,}\b', re.I)
+DIGIT = r'(?:zero|oh|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)'
+PHONE = re.compile(r'(?<!\d)(?:\+?1[-. ,]{1,2})?(?:\(?\d{3}\)?[-. ,]{0,2})?\d{3}[-. ,]{1,2}\d{4}(?!\d)|(?<!\d)\d{7,11}(?!\d)|(?<!\d)\d(?:[-. ]\d){6,}(?!\d)|\b' + DIGIT + r'(?:[-, ]+' + DIGIT + r'){6,}\b', re.I)
+NUMERAL = re.compile(r'\d|\b' + DIGIT + r'\b', re.I)  # a word that could be part of one: no time goes in beside it, or the number would go unseen
 
 
 def blot(text):
@@ -154,17 +156,22 @@ def decoded(ident, name, folder):
 
 def closely(model, x, start, end):
     """A stretch of a recording's samples to the word: its loudness each half second, in decibels below full scale, then a
-    line for each run of words, from when its first starts to when its last ends, and in it <when> the next sentence starts."""
+    line for each run of words, from when its first starts to when its last ends, and in it <when> the next sentence starts,
+    or the next word in one that has gone on for MARKED seconds."""
     import numpy as np
     stamp = lambda t: f'{int(t // 60)}:{t % 60:04.1f}'  # noqa: E731
     y, half = np.array(x[int(start * SR):int(end * SR)], np.float32) / 32768, SR // 2
     yield f'[{stamp(start)} loud] ' + ' '.join(f'{-20 * np.log10(max(1e-4, float(np.sqrt(np.mean(y[k:k + half] ** 2))))):.0f}' for k in range(0, len(y) - half + 1, half))
     said, _ = model.transcribe(y, language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True)
     words, run = [w for s in said for w in s.words or ()], []
-    for w, then in zip(words, [*words[1:], None], strict=True):
+    for w, then in zip(words, [*words[1:], None], strict=False):  # none, in a stretch of nothing but music
         run.append(w)
         if then is None or then.start - w.end >= APART:
-            text = ''.join(v.word + (f' <{stamp(start + u.start)}>' if u and FULLSTOP.search(v.word) else '') for v, u in zip(run, [*run[1:], None], strict=True))
+            text, last = '', run[0].start
+            for v, u in zip(run, [*run[1:], None], strict=True):
+                text += v.word
+                if u and (FULLSTOP.search(v.word) or u.start - last >= MARKED) and not (NUMERAL.search(v.word) or NUMERAL.search(u.word)):
+                    text, last = f'{text} <{stamp(start + u.start)}>', u.start
             yield f'[{stamp(start + run[0].start)}-{stamp(start + w.end)}] {blot(text.strip())}'
             run = []
 
