@@ -238,6 +238,9 @@ def main():
         if m:
             found[key] = m
     out = os.path.join(DATA, f'marks_{a.share}.json.gz')
+    if os.path.exists(out):  # with those of the rounds before
+        with gzip.open(out, 'rt', encoding='utf-8') as f:
+            found = json.load(f) | found
     with open(out, 'wb') as raw, gzip.GzipFile(filename='', fileobj=raw, mode='wb', mtime=0) as f:
         f.write(json.dumps(dict(sorted(found.items())), ensure_ascii=False, separators=(',', ':')).encode('utf-8'))
     print(f'{len(found)} recordings marked, {wrong} not', flush=True)

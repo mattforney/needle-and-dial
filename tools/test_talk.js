@@ -440,7 +440,7 @@ newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
 // The daytimer's news (dayNews, Matt's calls for KOTW): a station whose line gives its newscast's times too (newsAt,
 // Central, Monday to Friday). At each top of the hour whose break holds it, right after the legal ID: the network's 2:00,
 // 30 to 66 seconds of commercials, the station's own 3:00 where the hour is one of its times, its weather 1:00. At each
-// of its other times a break holds, its own newscast, from the time to three minutes past it, once; none on a weekend.
+// of its other times a break holds, its own newscast, from the time to eight minutes past it, once; none on a weekend.
 // None at all in a game (nn), only the legal ID on the hour, and again once it's over. A day airs what it has: one
 // without the weather has the rest. The shows play exactly as they do without it.
 {
@@ -475,7 +475,7 @@ newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
       if (g.d !== took(g)) bad(`the daytimer: ${g.nw} at ${central(g.s).at} takes ${g.d} s, not ${took(g)}`);
       if (inGame(g.s)) bad(`the daytimer: ${g.nw} at ${central(g.s).at}, in a game`);
       if (g.nw === 'loc-day') {
-        const w = central(g.s), want = SD.newsAt.map((x) => +x.slice(0, 2) * 60 + +x.slice(3)).find((m) => { const late = w.m * 60 + w.s - m * 60; return late >= 0 && late <= (m % 60 ? 180 : 12 + 120 + 68); });
+        const w = central(g.s), want = SD.newsAt.map((x) => +x.slice(0, 2) * 60 + +x.slice(3)).find((m) => { const late = w.m * 60 + w.s - m * 60; return late >= 0 && late <= (m % 60 ? 480 : 12 + 120 + 68); });
         owns++;
         if (want == null || /Sat|Sun/.test(w.wd)) bad(`the daytimer: its own news at ${w.at}`);
       }

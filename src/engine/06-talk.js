@@ -62,12 +62,13 @@ const NEWS_TOP = 120, NEWS_BOTTOM = 60, NEWS_WX = 60, NEWS_ADS = 60, NEWS_HALF =
 //   top     after the legal ID at :00, every hour: NND News Radio 2:00, about a minute of commercials, its own news 3:00
 //           in an hour that is one of its times, its weather 1:00; then the fill to where the show comes back;
 //   within  its own news at its other times (:45, 12:15): in the break that holds it there, from the time itself or from
-//           where a break that starts after it does, up to NEWS_LATE later.
+//           where a break that starts after it does, up to NEWS_LATE later: a show is stopped only where it takes a break
+//           itself (his marks on KOTW's first clips, 23 Dec 2026), so the newscast waits for the one nearest its time.
 // The break is as long as the program leaves it ("so the programming fits within hour-long blocks"), so nothing here
 // ends on a mark: the commercials are as near a minute as they come, and the weather follows them. A day's pieces air as
 // it has them (a weekend has no newscast of its own). A show marked nn, a ball game, carries none of it, as a real
 // station's games preempt the network's news: the legal ID at :00, and the game goes on.
-const NEWS_DAY = 180, NEWS_LATE = 180;
+const NEWS_DAY = 180, NEWS_LATE = 480;
 // A show's clock, in order, the top of the hour's break first: its own, or TALK_TOP added to it.
 function talkClock(sh) {
   const c = (sh && Array.isArray(sh.c) ? sh.c : []).filter((b) => Array.isArray(b) && b.length >= 3 && b[1] > 0 && ['top', 'hard', 'float'].includes(b[2]));

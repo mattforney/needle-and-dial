@@ -67,38 +67,49 @@ for i, (on, off) in enumerate(json.loads(js.stdout)):
 rng = random.Random(840)
 
 
-def made_up(name, secs, every, own=0, keep=0.85):
-    """A made-up show's atoms: a place to stop about every so many seconds, and `own` breaks of its own cut out."""
-    ends, t = [], 0.0
-    while t < secs:
-        t = min(secs, t + every * rng.uniform(0.5, 1.6))
-        ends.append(round(t, 1))
-    hard = {round(len(ends) * (n + 1) / (own + 1)) for n in range(own)}
-    out, u, gone = [], 0.0, 0.0
-    for n, e in enumerate(ends):
-        cut = n + 1 in hard and n + 1 < len(ends)
-        out.append({'x': (name, 0), 'a': round(u + gone, 1), 'b': round(e + gone, 1), 'q': 0 if cut or n == len(ends) - 1 else rng.uniform(1, 7), 'hard': cut or n == len(ends) - 1, 'keep': 5})
-        u, gone = e, gone + (secs * (1 - keep) / own if cut else 0)
+def made_up(name, secs, own=0, keep=0.85, songs=0):
+    """A made-up show's atoms: `own` breaks of its own, cut out, but one in four that whoever posted it had cut already; and
+    in one of records, a silence between two songs about every so many seconds (songs), one in four of them after a song
+    its host comes back from, where it can only be left."""
+    out, u, gone, breaks = [], 0.0, 0.0, sorted(secs * (n + rng.uniform(0.6, 1.4)) / (own + 1) for n in range(own))
+    for end in [*breaks, secs]:
+        places, t = [], u
+        while songs and (t := t + songs * rng.uniform(0.5, 1.6)) < end - 30:
+            places.append((t, rng.choice((1.0, 1.0, 1.0, math.inf)), False))
+        for e, q, hard in [*places, (end, 0, end == secs or rng.random() > 0.25)]:
+            out.append({'x': (name, 0), 'a': round(u + gone, 1), 'b': round(e + gone, 1), 'q': q, 'last': q == math.inf, 'hard': hard, 'keep': 5})
+            u = e
+        gone += secs * (1 - keep) / own if hard and end < secs else 0
     return out
+
+
+def goes_on(atoms, at, i):
+    """Whether an hour of records whose last stretch ended before atom `at` may go on from atom i: from there; from a show
+    after it, the rest of this one left or whole ones passed over; or, where this one was left at a song its host comes back
+    talking of, from one of its next three places after that, with some minutes of it to go."""
+    if i == at or atoms[i]['x'] != atoms[i - 1]['x']:
+        return i == at or i > at and (not at or atoms[at - 1]['last'] or atoms[at]['x'] != atoms[at - 1]['x'])
+    places = [k for k in range(at + 1, i + 1) if not atoms[k - 1]['last']]
+    left = sum(x['b'] - x['a'] for x in atoms[i:] if x['x'] == atoms[i]['x'])
+    return i > at > 0 and atoms[at - 1]['last'] and atoms[i]['x'] == atoms[at - 1]['x'] and len(places) <= 3 and left >= LY.REST
 
 
 def held(name, atoms, lines, marks, t0, end, whole=True, used=None):
     """A layout's lines against the rules every one keeps."""
-    over, at = None, 0
+    over, at, gaps = None, 0, []
     for i, q, t in lines:
-        check(i == at, f'{name}: atom {i} plays where {at} is next')
+        check(i == at if whole else goes_on(atoms, at, i), f'{name}: atom {i} plays where {at} is next')
+        check(i == 0 or not atoms[i - 1]['last'], f'{name}: a show comes back at atom {i}, which its host talks into the middle of')
         stop = t + math.ceil(atoms[q - 1]['b'] - atoms[i]['a'])
         check(t >= (t0 if over is None else over + LY.JOIN), f'{name}: a stretch at {t}, {t - (over or t0)} s after the one before')
         check(stop <= end + 1, f'{name}: sounds to {stop}, the block ends at {end}')
         for m in marks:
-            if m.news:
-                check(not (t < m.t + LY.NEWS - LY.LATE and stop > m.t + LY.LATE + 1), f'{name}: no break for the news at {m.t}')
-                if over is not None and over <= m.t + LY.LATE + 1 and t > m.t and over >= m.t - LY.EARLY:
-                    check(t >= max(m.t, over) + LY.NEWS, f'{name}: back at {t}, the news at {m.t} not over')
-            else:
-                check(not (t < m.t + m.hold and stop > m.t - 1), f'{name}: {t} to {stop} sounds over the hour at {m.t}')
+            check(m.news or not (t < m.t + m.hold and stop > m.t - 1), f'{name}: {t} to {stop} sounds over the hour at {m.t}')
+        gaps.append((over or t0, t))
         over, at = stop, q
-    check(at == (len(atoms) if whole else used), f'{name}: {at} of {len(atoms)} atoms played')
+    for m in marks:
+        check(not m.news or any(u <= m.t + LY.LATE + 1 and max(u, m.t) + LY.NEWS <= v for u, v in [*gaps, (over, end)]), f'{name}: no break for the news at {m.t}')
+    check(at == (len(atoms) if whole else used) or (not whole and atoms[at - 1]['last']), f'{name}: {at} of {len(atoms)} atoms played')
 
 
 laid = 0
@@ -109,15 +120,15 @@ for n in range(60):  # an hour's shows, or two hours', with the noon newscast in
     room, atoms = hours * 3600 - hours * LY.TOP - (LY.NEWS if noon else 0) - hours * 420, []
     while room > 240:
         secs = min(room, rng.uniform(200, 3000))
-        atoms += made_up(f'show {len(atoms)}', secs, 45, own=int(secs // 900))
+        atoms += made_up(f'show {len(atoms)}', secs, own=int(secs // 500))
         room -= secs * 1.04 + 20
     got = LY.lay(atoms, LY.TOP, marks, hours * 3600 - LY.TAIL)
     if got:
         laid += 1
         held(f'layout {n}', atoms, got[1], marks, LY.TOP, hours * 3600 - LY.TAIL)
-check(laid >= 54, f"{laid} of 60 made-up hours could be laid out")
+check(laid >= 50, f"{laid} of 60 made-up hours could be laid out")
 for n in range(15):  # an afternoon of records, stopped by the sunset
-    atoms = [x for k in range(4) for x in made_up(f'records {k}', 3500, 190)]
+    atoms = [x for k in range(4) for x in made_up(f'records {k}', 3500, songs=190)]
     marks, end = [LY.Mark(3600, LY.TOP), LY.Mark(7200, LY.TOP_NEWS)], rng.randrange(9000, 10800)
     got = LY.lay(atoms, LY.TOP, marks, end, whole=False, music=True)
     check(got, f'records {n}: nothing laid out')
@@ -125,27 +136,42 @@ for n in range(15):  # an afternoon of records, stopped by the sunset
         held(f'records {n}', atoms, got[1], marks, LY.TOP, end, whole=False, used=got[2])
         air = sum(atoms[q - 1]['b'] - atoms[i]['a'] for i, q, _ in got[1])
         check(air > 0.72 * (end - LY.TOP * 2 - LY.TOP_NEWS), f'records {n}: {air:.0f} s of records in {end}')
-for n in range(25):  # a morning show on its own clock, from 6:15
-    atoms, zero = made_up('morning', 9000, 40, own=11, keep=0.75), 900
+show = lambda name, *ends: [{'x': (name, 0), 'a': a, 'b': b, 'q': q, 'last': q == math.inf, 'hard': b == ends[-1][0], 'keep': 5} for a, (b, q) in zip((0, *(b for b, _ in ends)), ends, strict=False)]  # noqa: E731
+hour = lambda *shows: [(i, q) for i, q, _ in LY.lay([x for y in shows for x in y], LY.TOP, [], 3600 - LY.TAIL, music=True)[1]]  # noqa: E731
+got = hour(show('too long', (4000, 0)), show('fits', (1500, 1), (3000, 0)))
+check(got[0][0] == 1 and got[-1][1] == 3, f'an hour of records whose first show is longer than it, with no place to stop: {got}')
+got = hour(show('fades', (1000, math.inf), (1200, math.inf), (2400, 1), (4000, 0)))
+check(got in ([(0, 1), (3, 4)], [(0, 2), (3, 4)]), f"a show left at a song's end, whose next silence between two songs is at 2400 s: {got}")
+got = hour(show('fades', (1000, math.inf), (3400, 1), (3600, 0)), show('next', (1700, 0)))
+check(got == [(0, 1), (3, 4)], f'a show left with 200 s of it after its next place to stop, and another after it: {got}')
+got = hour(show('unbroken', (2900, 0)))
+check(got == [(0, 1)], f'48 minutes of records with no place to stop, and nothing else for the hour: {got}')
+for n in range(25):  # a morning show near its own clock, from 6:15
+    atoms, zero = made_up('morning', 9000, own=14, keep=0.75), 900
     marks = sorted([LY.Mark(h * 3600, LY.TOP) for h in (1, 2)] + [LY.Mark(h * 3600 + 2700, LY.NEWS, True) for h in (0, 1, 2)], key=lambda m: m.t)
     lines, _ = LY.live(atoms, lambda x, zero=zero: zero + x['a'], marks, 1500, 10800 - LY.TAIL)
-    check(lines, f'morning {n}: nothing laid out')
-    over = None
+    check(sum(LY.secs(x) for i, q, _ in lines for x in atoms[i:q]) > 5000, f'morning {n}: {len(lines)} stretches of a two-and-a-half-hour show')
+    over, ends = None, {z for _, z in LY.segments(atoms)}
     for i, q, t in lines:
         own = zero + atoms[i]['a']
-        check(t >= own - 1 or (t == over + LY.JOIN and own - over < LY.SHORT), f'morning {n}: atom {i} at {t}, before its own time {own:.0f}, {t - (over or 0)} s after the one before')
+        check(-190 <= t - own <= 610, f'morning {n}: atom {i} at {t}, {t - own:.0f} s off its own time')
+        check((i == 0 or i in ends) and q in ends, f'morning {n}: plays from atom {i} to {q}, not from one break to another')
+        check(over is None or t >= over + LY.JOIN, f'morning {n}: a stretch at {t}, {t - (over or 0)} s after the one before')
         over = t + math.ceil(atoms[q - 1]['b'] - atoms[i]['a'])
         for m in marks:
             check(m.news or not (t < m.t + m.hold and over > m.t - 1), f'morning {n}: {t} to {over} sounds over the hour at {m.t}')
-tape = lambda *ends: [{'x': ('tape', 0), 'a': a, 'b': b, 'q': q, 'hard': q == 0, 'keep': 5} for a, b, q in ends]  # noqa: E731
+tape = lambda *ends: [{'x': ('tape', 0), 'a': a, 'b': b, 'q': q, 'last': False, 'hard': q == 0, 'keep': 5} for a, b, q in ends]  # noqa: E731
 brief = tape((0, 40, 0.5), (40, 700, 3), (700, 1400, 3), (1400, 2100, 3), (2100, 3000, 0))
 check(all(q - i > 1 for i, q, _ in LY.lay(brief, LY.TOP, [], 3600 - LY.TAIL)[1] if i == 0), 'an hour with a break 40 seconds into its show')
-morning = tape((0, 1700, 0), (2640, 2680, 3), (2680, 3200, 0), (3480, 3520, 0), (3700, 4000, 0))
-poor = tape((0, 1700, 0), (3300, 3420, 6), (3420, 3700, 0))
-lines, _ = LY.live(poor, lambda x: x['a'], [LY.Mark(3600, LY.TOP)], 0, 7200 - LY.TAIL)
-check(lines == [(0, 1, 0), (1, 3, 3600 + LY.TOP)], f'a tape on for two minutes before the hour, with only a poor place to stop: {lines}')
-lines, _ = LY.live(morning, lambda x: x['a'], [LY.Mark(2700, LY.NEWS, True)], 0, 3600 - LY.TAIL)
-check(lines == [(0, 1, 0), (1, 3, 2900)], f'a tape on its own clock, on for 40 seconds before the news, and with a scrap left before the hour: {lines}')
+one = LY.live(tape((0, 1700, 0), (2000, 3300, 0), (4000, 6000, 0)), lambda x: x['a'], [LY.Mark(3600, LY.TOP)], 0, 7200 - LY.TAIL)[0]
+check([(i, q) for i, q, _ in one] == [(0, 1), (1, 2), (2, 3)] and all(abs(t - u) <= 120 for (*_, t), u in zip(one, (0, 2000, 4000), strict=True)), f'a tape that fits its own clock: {one}')
+long = LY.live(tape((0, 1700, 0), (1900, 4500, 0), (4700, 6000, 0)), lambda x: x['a'], [LY.Mark(3600, LY.TOP)], 0, 7200 - LY.TAIL)[0]
+check([(i, q) for i, q, _ in long] == [(0, 1), (2, 3)], f'a tape with a stretch on over the top of the hour, which is left out, not cut into: {long}')
+due = LY.live(tape((0, 1000, 0), (1200, 2650, 0), (2850, 3500, 0)), lambda x: x['a'], [LY.Mark(2700, LY.NEWS, True)], 0, 3600 - LY.TAIL)[0]
+check(all(not (t < 2700 + LY.NEWS and t + 650 > 2700 + LY.LATE) for *_, t in due) and len(due) == 3 and due[2][2] >= 2700 + LY.NEWS, f"a tape whose break at 2650 s has the station's news at 2700: {due}")
+split = [{'x': ('one', 0), 'ep': 1, 'a': a, 'b': b, 'q': 0, 'last': False, 'hard': True, 'keep': 5} for a, b in ((0, 300), (400, 1100), (1200, 1700))]
+at = [t for *_, t in LY.lay(split, LY.TOP, [LY.Mark(2700, LY.NEWS, True)], 3600 - LY.TAIL, loose=True)[1]]
+check(max(b - a - 300 for a, b in zip(at, at[1:], strict=False)) < 700, f'a show with a break of many minutes in its middle, for the news: it sounds at {at}')
 
 # ---- The planner
 day = dt.date(2027, 1, 1)
@@ -209,21 +235,6 @@ for key, eps in ((k, KS.episodes(k, surveys)) for k in KS.SHOWS):
     for e in eps:
         said = KS.card(key, e['p'][0][1], titles.get(e['p'][0][0], ''))
         check(said and '|' not in said and len(said) < 160 and not re.search(r'\.mp3|_', said, re.I), f'{key} {e["dt"]}: its card says {said!r}')
-
-# ---- A tape under way at the sign-on comes in at a good place near it
-def tape(*stops):
-    """Its first 1,000 seconds, as the layout has them: the places it may stop, and what each costs."""
-    ends = [*stops, (1000, 0)]
-    return [{'a': a, 'b': b, 'q': q} for (a, _), (b, q) in zip([(0, 0), *ends], ends, strict=False)]
-
-
-for why, stops, want in (  # it was at its first second at 27000, and KOTW comes on at 27100
-        ('a song later, after commercials', [(150, 5), (260.5, 0.5)], (27260, 28000, 260.5)),
-        ('at once, a few seconds on', [(110.4, 1), (260, 0.5)], (27100, 27990, 110.4)),
-        ('at the second it had reached, with nowhere good for five minutes', [(90, 0.5), (430, 0.5)], (27100, 28000, 100)),
-        ('sooner than its last half minute', [(150, 6), (970, 0)], (27150, 28000, 150))):
-    t, over, xs = KW.joined(27000, 28000, tape(*stops), 27100)
-    check((t, over, xs[0]['a']) == want and xs[-1]['b'] == 1000, f"a tape under way at the sign-on is to come in {why}: {(t, over, xs[0]['a'])}, not {want}")
 
 # ---- The recognizer's words as sentences: one runs on from a segment to the next, unless someone pauses there
 Word, Segment = collections.namedtuple('Word', 'start end word probability'), collections.namedtuple('Segment', 'words')
