@@ -1248,5 +1248,30 @@
 ["Swingin' with Dr. Jazz", "radio4all-113517", {"file": "DJH 099 Time of Day Jazz.mp3", "words": [[1106.8, 1136.7], [3574.2, 3604.1]]}],
 ["Garden Talk, 2013-12-21", "GT122113Both", {"file": "GT 122113  both.mp3", "words": [[4590.0, 4619.9], [4617.0, 4627.3]]}],
 ["Rock and Roll Memory Time, 1997-01-12", "whai-aaron-mintz-1-12-97-1-unscoped", {"file": "WHAI Aaron MIntz 1-12-97-2 Unscoped.mp3", "words": [[5508.0, 5512.7]]}]
+],
+[
+["Oldies and soft hits, 2009-11-24", "Wpxn104.9FmNov.24th2009", {"file": "11-24-09WPXN104.9FMPaxtonIllinois1205CST.MP3", "words": [[3475.0, 3504.9], [3502.0, 3531.9], [4226.0, 4255.9], [4536.0, 4565.9], [6050.0, 6079.9], [12960.0, 12989.9], [12987.0, 13016.9]]}],
+["Rock and Roll Memory Time, 1994-01-02", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94- 0  Rockabilly Unscoped.mp3", "words": [[1286.0, 1315.9], [1800.0, 1829.9], [1827.0, 1856.9], [1854.0, 1883.9], [2266.0, 2295.9], [2974.0, 3003.9]]}],
+["Mind Your Business, 2015-01-06", "wjzm010615Long", {"file": "wjzm010615myb.mp3", "words": [[88.0, 117.9], [938.0, 967.9], [965.0, 994.9], [1915.0, 1944.9], [1942.0, 1971.9]]}],
+["Rock and Roll Memory Time, 1994-01-02", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94-2  Rockabilly Unscoped.mp3", "words": [[1532.0, 1561.9], [1803.0, 1832.9], [2006.0, 2035.9], [2616.0, 2645.9]]}],
+["Sports Talk, 2015-12-28", "wjzm122815LONG", {"file": "wjzm122815ST.mp3", "words": [[418.0, 447.9], [636.0, 665.9], [2480.0, 2509.9]]}],
+["Good Morning Clarksville, 2014-01-03", "Wjzm010314gmc", {"file": "wjzm010314gmc.mp3", "words": [[7220.0, 7249.9], [7247.0, 7276.9], [7274.0, 7303.9]]}],
+["Good Morning Clarksville, 2014-12-23", "WJZM122314gmc", {"file": "WJZM122314gmc.mp3", "words": [[4370.0, 4399.9], [4397.0, 4426.9], [4424.0, 4453.9]]}],
+["Rock and Roll Memory Time, 1994-01-02", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94-3  Rockabilly Unscoped.mp3", "words": [[370.0, 399.9], [822.0, 851.9], [1316.0, 1345.9]]}],
+["Rock and Roll Memory Time, 1994-01-02", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94-5  Rockabilly Unscoped.mp3", "words": [[152.0, 181.9], [278.0, 307.9], [1530.0, 1559.9]]}],
+["Dial a Deal, 2010-12-27", "Classifieds12-27-10", {"file": "Classifieds.mp3", "words": [[1822.0, 1851.9], [1849.0, 1878.9]]}],
+["Dial a Deal, 2011-01-08", "Classifieds01-08-11", {"file": "SaturdayClassifieds.mp3", "words": [[2490.0, 2519.9], [2517.0, 2546.9]]}],
+["Your Town, 2011-12-19", "1110KbndYourTown12-19-11OsuCascades", {"file": "Yt1219OsuCascades.mp3", "words": [[408.0, 437.9], [435.0, 464.9]]}],
+["Your Town, 2010-12-23", "YourTown12-23RedCrossPronghorn", {"file": "AmShow101223PronghornRedCross.mp3", "words": [[470.0, 499.9], [497.0, 526.9]]}],
+["The Coaches Show, 2022-12-17", "12-17-22-kdth-coach-show", {"file": "12-17-22KDTH COACH SHOW.mp3", "words": [[1364.0, 1393.9], [2030.0, 2059.9]]}],
+["Good Morning Clarksville, 2013-12-30", "Wjzm123013gmc", {"file": "wjzm123013gmc.mp3", "words": [[7174.0, 7203.9], [7201.0, 7230.9]]}],
+["Dial a Deal, 2010-12-22", "Classifieds12-22-10", {"file": "Classifieds.mp3", "words": [[3105.0, 3134.9]]}],
+["Dial a Deal, 2010-12-31", "Classifieds12-31-10", {"file": "Classifieds.mp3", "words": [[2952.0, 2981.9]]}],
+["Dial a Deal, 2011-01-01", "Classifieds01-01-11", {"file": "SaturdayClassifieds.mp3", "words": [[746.0, 775.9]]}],
+["Your Town, 2011-12-27", "1110KbndYourTown12-27-11KeithCyrusOregonAgricultureHallOfFame", {"file": "Yt1227KeithCyrus.mp3", "words": [[470.0, 499.9]]}],
+["Your Town, 2012-01-03", "1110KbndYourTown1-3-12CerfConference1-18-21", {"file": "Yt120103.mp3", "words": [[360.0, 389.9]]}],
+["Good Morning Clarksville, 2015-01-05", "wjzm010515gmc", {"file": "wjzm010515gmc.mp3", "words": [[4590.0, 4619.9]]}],
+["Good Morning Clarksville, 2013-12-23", "Wjzm122313gmc", {"file": "wjzm122313gmc.mp3", "words": [[8370.0, 8399.9]]}],
+["The PlayAction Sports Report, 2021-12-22", "playaction-sports-report-12-22-21", {"file": "PlayAction Sports Report.mp3", "words": [[1578.0, 1607.9]]}]
 ]
 ]
