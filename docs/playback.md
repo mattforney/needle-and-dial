@@ -71,10 +71,30 @@ middle many times a day (`src/page/08-bytes.js`; Matt's marks on KOTW's clips, 2
   `library-survey.yml`'s parts `late_1` and `late_2`).
 - KOTW's ball games have no `by`: at an hour or more a stretch, they're too much for a phone to hold. Nor does a
   recording that plays from its first second to its last with nothing stopping it, which needs none.
-- Those end on their last second all the same. Many tapes are cut tight to a host's last word, so whatever 840 plays with
-  its seconds given (`rng`) fades out over the last hundredths of one, and its file runs out by itself; any other
-  recording starts to fade up to 0.4 s before its sound ends, and can be left with half a second of its file to go
-  (`fadeOutNearEnd`, `maintain`). Until 24 Dec 2026 that took the last word off many of KOTW's shows.
+- Those end on their last second all the same, as every recording does (below).
+
+## How a recording ends
+
+- A recording fades out just as its sound ends, in the 0.3 s of quiet the levels leave after it (`fadeOutNearEnd`,
+  `FADE`). The page then moves on, before the last half second of the file: a player sitting at its end is a stopped
+  player, and a phone with its screen locked may not let a stopped one start again.
+- More than a quarter of what airs in a week has next to no quiet after it: a 78 cut tight, a concert's track that runs
+  on into the next, a talk show whose host's last word is its last sound (6,005 of the 20,554 recordings on the other
+  thirteen stations in the week of 21 December 2026). Those fade over their last hundredths of a second and run out by
+  themselves (`toLast`), as does whatever 840 plays with its seconds given (`rng`). Until 24 December 2026 the page left
+  up to the last half second off them all, and with it the last word off many of KOTW's shows.
+- Once the player has sought to a second in the file, as when a listener tunes in partway, its clock can be a second or
+  more from the sound (above), and a fade by that clock takes the end off. So such a recording isn't faded then: it runs
+  out by itself, up to 4 s past its slot (`byItself`, `finishing`), and only then is it cut, as any late one is. It's
+  over when the player's `ended` event comes: in WebKit `el.ended` is true as soon as its clock is at the file's length.
+- A file shorter than it's listed at runs out by itself too, and isn't taken for one that Safari says has ended when it
+  hasn't, which is loaded again (`onEnded`): that rule goes by the length the file's own head gives.
+- With a phone's screen locked (or its browser behind another app), a recording like that is still left up to half a
+  second early, for the same reason. 840's shows aren't: they say their last word in that half second.
+- The playback checks play made-up recordings to their ends. `library-survey.yml`'s parts `played_13` to `played_18`
+  record a dozen of the Archive's as a branch's preview plays them, half from their start and half tuned in to partway,
+  in the six browsers `played_1` to `played_6` use, and find the last second heard of each (`research/kotw/played.js
+  --others`).
 
 ## Levels
 

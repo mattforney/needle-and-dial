@@ -61,11 +61,12 @@ async function clips(browser) {
   await page.close();
 }
 
-// The page at a moment, its clock set to it (?debug=1&at=); before: what to run in it ahead of its own script.
-async function radio(browser, at, { site = SITE, before = null } = {}) {
+// The page at a moment, its clock set to it (?debug=1&at=), once the station (key) has its week; before: what to run in it
+// ahead of its own script.
+async function radio(browser, at, { site = SITE, before = null, key = 'kotw' } = {}) {
   const ctx = await browser.newContext(), page = await ctx.newPage(); if (before) await page.addInitScript(before); page.on('pageerror', (e) => say(false, 'an error in the page: ' + e.message));
   await page.goto(`${site}?debug=1&at=${new Date(at * 1000).toISOString()}`, { waitUntil: 'load' });
-  await page.waitForFunction((t) => { try { return !!window.SKY.SCH.at(window.SKY.STATIONS.find((S) => S.key === 'kotw'), t); } catch (e) { return false; } }, at, { timeout: 30000 });
+  await page.waitForFunction(([key, t]) => { try { return !!window.SKY.SCH.at(window.SKY.STATIONS.find((S) => S.key === key), t); } catch (e) { return false; } }, [key, at], { timeout: 30000 });
   return { page, close: () => ctx.close() };
 }
 // What to look at: of the station's stretches from now on in the week, a few returns from a break, a few long enough to be
