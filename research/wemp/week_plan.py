@@ -4,7 +4,7 @@ survey (research/wemp/clocks.py) hasn't measured yet, added to its sample so the
 is scheduled.
 
   python3 research/wemp/week_plan.py --week 2027-01-04 --drafts DIR [--sample research/wemp/clocks_sample.json] [--output F]
-                                     [--levels LIST] [--days F]
+                                     [--levels LIST] [--days] [--talk research/wemp/talk_sample.json]
 
 reads the week's three drafts in DIR (weeknights.json, weekdays.json, weekends.json: tools/wemp_week.py --check --drafts
 DIR, the week drafted from the weeks before it in catalog/wemp.json), adds each recording they play that the sample
@@ -14,13 +14,16 @@ the sample's files of his). A show's part measures all its recordings again, the
 stretches are found across every week. --levels LIST writes every recording the week plays as a list for
 tools/loudness_survey.js measure, so each is measured for its level before the week is scheduled (the Archive check
 measures only next week's, and WEMP's recordings run for hours); --days adds to F the days each show plays the week
-(leykis_days=D,D and so on), for the finders' clips.
+(leykis_days=D,D and so on), for the finders' clips. --talk SAMPLE adds the recordings nobody has listened through yet to
+that sample, in groups, and their parts to the rest: research/kotw/measure.py hears each (the survey's wemptalk_<n>
+parts), for where its host goes to a break and comes back from one.
 """
 import argparse, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SHOW = {'mitd': 'wade'}  # the catalog's show to the sample's, where they differ: Heather Wade's Midnight in the Desert
 STINGS = {'limbaugh'}  # shows whose stings research/wemp/stings.py finds (the library survey's stings_<show> parts)
+TALK_HOURS = 4.2  # hours of recordings, about, that one job listens through
 
 
 def dumps(d):
@@ -73,6 +76,37 @@ def levels_list(week, slots):
     return {'made': week, 'seed': 0, 'pools': {'wemp': {'files': len(files), 'items': len({x['id'] for x in files}), 'sampled': len(files)}}, 'files': files}
 
 
+def talk(slots, sample):
+    """The recordings a week's slots play that nobody has listened through yet, added to the sample in groups a job takes at
+    once, each one show's, a day's recordings together. The new groups' numbers, from 1."""
+    have = {(r['i'], r['f']) for g in sample['groups'] for r in g['files']}
+    shows, first = {}, len(sample['groups']) + 1
+    for s in sorted(slots, key=lambda s: s['a']):
+        for p in s.get('p', []):
+            f_, secs = p['e'].split('|')[:2]
+            if (p['i'], f_) not in have:
+                have.add((p['i'], f_))
+                days = shows.setdefault(s['sh'], {})
+                days.setdefault(s.get('dt', ''), []).append({'sh': s['sh'], 'dt': s.get('dt', ''), 'i': p['i'], 'f': f_, 'd': int(float(secs))})
+    long = lambda rows: sum(r['d'] for r in rows) / 3600  # noqa: E731
+    for sh, days in sorted(shows.items()):
+        groups = []
+        for rows in days.values():
+            if groups and long(groups[-1] + rows) <= TALK_HOURS:
+                groups[-1] += rows
+            else:
+                groups.append(rows)
+        sample['groups'] += [{'name': f"{sh}, {', '.join(dict.fromkeys(r['dt'] for r in g))}", 'hours': round(long(g), 1), 'files': g} for g in groups]
+    return list(range(first, len(sample['groups']) + 1))
+
+
+def talk_dumps(d):
+    """The sample of recordings to listen through, a recording a line."""
+    j = lambda v: json.dumps(v, ensure_ascii=False)  # noqa: E731
+    return ('{"note": ' + j(d['note']) + ',\n"groups": [' + ',\n'.join(
+        f'{{"name": {j(g["name"])}, "hours": {g["hours"]}, "files": [\n' + ',\n'.join(j(r) for r in g['files']) + ']}' for g in d['groups']) + ']}\n')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--week', required=True, help='the Monday, YYYY-MM-DD')
@@ -81,6 +115,7 @@ def main():
     ap.add_argument('--output')
     ap.add_argument('--levels', help='write every recording the week plays here, for tools/loudness_survey.js measure')
     ap.add_argument('--days', action='store_true', help="add each show's days in the week to the output (leykis_days=D,D, ...)")
+    ap.add_argument('--talk', help='add the recordings nobody has listened through to this sample, and their parts to the rest')
     a = ap.parse_args()
     with open(a.sample, encoding='utf-8') as f:
         sample = json.load(f)
@@ -90,8 +125,16 @@ def main():
     parts = ['clocks_' + s for s in sorted(new)] + ['stings_' + s for s in sorted(new) if s in STINGS]
     for s in sorted(new):
         print(f'{s}: {len(new[s])} new recordings')
-    lines = ['parts=' + json.dumps(parts)]
     slots = week_slots(a.week, a.drafts)
+    if a.talk:
+        with open(a.talk, encoding='utf-8') as f:
+            heard = json.load(f)
+        groups = talk(slots, heard)
+        with open(a.talk, 'w', encoding='utf-8') as f:
+            f.write(talk_dumps(heard))
+        parts += [f'wemptalk_{n}' for n in groups]
+        print(f'to listen through: {len(groups)} groups')
+    lines = ['parts=' + json.dumps(parts)]
     if a.days:
         shows = sorted({s['sh'] for s in slots})
         lines += [f"{sh}_days=" + ','.join(sorted({s['dt'] for s in slots if s['sh'] == sh and s.get('dt')})) for sh in shows]

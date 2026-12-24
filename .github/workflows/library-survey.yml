@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, read whole nightnews nighttalk dayprograms dayservice, and the fourth pass artbell nighthosts spots smalltown dayshows, the fifth pass mornings weekends features, the sixth deal imus limbaugh leykis hendrie downloads, and the seventh laporte and, WEMP's shows measured for their clocks, clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c, a show's sting under its host's voice, stings_limbaugh, copies of a recording the weekly check found gone, copies, the Christmas stories' writers against LibriVox, christmaswriters, KOTW's programs, the eighth pass, kotw_titles kotw_names kotw_podcasts, its shows read whole, kotw_kdth kotw_korn kotw_wkac kotw_kbnd kotw_wjzm kotw_quicksie kotw_kskq kotw_music kotw_drama kotw_features kotw_sundays kotw_games kotw_airchecks, the shows their makers post for any station, kotw_offered, one of them read whole, kotw_americana, and, in the log alone and run on their own, a few minutes of each of KOTW's shows, or the whole of one, listen_1 to listen_6 or to listen_12 (as many shares as are asked for), and what the spots picked for the breaks say, spotwords_1 to spotwords_6, or WKLC's, to pick from, spotwklc_1 to spotwklc_6, and KOTW's recordings measured for its clocks, a group of its sample each, kotwclocks_1 on)
+        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, read whole nightnews nighttalk dayprograms dayservice, and the fourth pass artbell nighthosts spots smalltown dayshows, the fifth pass mornings weekends features, the sixth deal imus limbaugh leykis hendrie downloads, and the seventh laporte and, WEMP's shows measured for their clocks, clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c, a show's sting under its host's voice, stings_limbaugh, copies of a recording the weekly check found gone, copies, the Christmas stories' writers against LibriVox, christmaswriters, KOTW's programs, the eighth pass, kotw_titles kotw_names kotw_podcasts, its shows read whole, kotw_kdth kotw_korn kotw_wkac kotw_kbnd kotw_wjzm kotw_quicksie kotw_kskq kotw_music kotw_drama kotw_features kotw_sundays kotw_games kotw_airchecks, the shows their makers post for any station, kotw_offered, one of them read whole, kotw_americana, and, in the log alone and run on their own, a few minutes of each of KOTW's shows, or the whole of one, listen_1 to listen_6 or to listen_12 (as many shares as are asked for), and what the spots picked for the breaks say, spotwords_1 to spotwords_6, or WKLC's, to pick from, spotwklc_1 to spotwklc_6, KOTW's recordings measured for its clocks, a group of its sample each, kotwclocks_1 on, and WEMP's listened through for where their hosts go to a break, wemptalk_1 on)
         required: false
         default: ''
       week:
@@ -18,6 +18,8 @@ on:
         # week is drafted as it would be, from the weeks before it in catalog/wemp.json (tools/wemp_week.py --check), and
         # the recordings it plays that the clocks survey hasn't measured join its sample (research/wemp/week_plan.py):
         # their shows' parts run, each measuring all its recordings again with them, and Limbaugh's stings with his.
+        # The recordings nobody has listened through yet are, for where their hosts go to a break and come back
+        # (research/kotw/measure.py, the wemptalk parts; 24 Dec 2026).
         # Every recording it plays is measured for its level too (tools/loudness_survey.js). Once that's saved, the week
         # is drafted for the air (Matt's go-ahead of 19 Dec 2026, "make WEMP's week build itself"): Leykis's station
         # breaks found (research/wemp/leykis_find.py --cuts), the listening page's clips for the week's days where a
@@ -66,8 +68,8 @@ jobs:
           # The week as it would be drafted, from the weeks before it; one that fails its checks is measured all the same
           python3 tools/wemp_week.py "$WEEK" --check --drafts "$d" || echo "::warning::WEMP's week of $WEEK fails its checks as drafted: its recordings are measured all the same"
           mkdir -p sample/research/wemp levels
-          python3 research/wemp/week_plan.py --week "$WEEK" --drafts "$d" --output "$GITHUB_OUTPUT" --days --levels levels/levels.json
-          cp research/wemp/clocks_sample.json sample/research/wemp/
+          python3 research/wemp/week_plan.py --week "$WEEK" --drafts "$d" --output "$GITHUB_OUTPUT" --days --levels levels/levels.json --talk research/wemp/talk_sample.json
+          cp research/wemp/clocks_sample.json research/wemp/talk_sample.json sample/research/wemp/
       - if: ${{ inputs.week != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -89,6 +91,7 @@ jobs:
           every = 'otr storytime nocturne tapers freeform gramophone'.split()
           later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice artbell nighthosts spots smalltown dayshows mornings weekends features deal imus limbaugh leykis hendrie downloads laporte clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c clocks_laporte stings_limbaugh copies christmaswriters kotw_titles kotw_names kotw_podcasts kotw_kdth kotw_korn kotw_wkac kotw_kbnd kotw_wjzm kotw_quicksie kotw_kskq kotw_music kotw_drama kotw_features kotw_sundays kotw_games kotw_airchecks kotw_offered kotw_americana listen_1 listen_2 listen_3 listen_4 listen_5 listen_6 listen_7 listen_8 listen_9 listen_10 listen_11 listen_12 spotwords_1 spotwords_2 spotwords_3 spotwords_4 spotwords_5 spotwords_6 spotwklc_1 spotwklc_2 spotwklc_3 spotwklc_4 spotwklc_5 spotwklc_6'.split()  # the second pass (5 Dec) on, only when asked
           later += [f'kotwclocks_{n}' for n in range(1, 81)]  # the groups of research/kotw/clocks_sample.json
+          later += [f'wemptalk_{n}' for n in range(1, 401)]  # the groups of research/wemp/talk_sample.json
           later += [f'listen_{n}' for n in range(13, 21)]  # more shares of a long listening round
           later += [f'jumps_{n}' for n in range(1, 21)]  # a share each of research/kotw/jumps.json
           later += [f'marks_{n}' for n in range(1, 21)]  # a share each of the recordings measured and not marked (tools/mp3_marks.py)
@@ -125,7 +128,7 @@ jobs:
           path: .
       # The seventh pass's parts measure recordings (research/wemp/clocks.py): ffmpeg to decode them, numpy to measure.
       - name: Install ffmpeg and numpy
-        if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') || startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'marks_') }}
+        if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') || startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') || startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'marks_') }}
         run: |
           # Ubuntu's servers left jobs hanging for a quarter of an hour (24 Dec 2026): two and a half minutes a try, and three of them
           for try in 1 2 3; do sudo timeout 150 sh -c 'dpkg --configure -a; apt-get update -q && apt-get install -y -q ffmpeg python3-numpy' && break; done
@@ -137,17 +140,18 @@ jobs:
       # to pick KOTW's from (research/spots/listen.py), and where its recordings break (research/kotw/measure.py): a speech
       # recognizer, pinned by hash.
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        if: ${{ startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') }}
+        if: ${{ startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') }}
         with:
           python-version: '3.12'
       - name: Install the speech recognizer
-        if: ${{ startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') }}
+        if: ${{ startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') }}
         run: pip install -q --require-hashes -r requirements/listen.txt
       - shell: bash
         run: |
           if [[ "$PART" == clocks_* ]]; then python3 research/wemp/clocks.py "${PART#clocks_}"
           elif [[ "$PART" == stings_* ]]; then python3 research/wemp/stings.py "${PART#stings_}"
           elif [[ "$PART" == kotwclocks_* ]]; then python3 research/kotw/measure.py "${PART#kotwclocks_}"
+          elif [[ "$PART" == wemptalk_* ]]; then python3 research/kotw/measure.py "${PART#wemptalk_}" --sample research/wemp/talk_sample.json --as wemptalk
           elif [[ "$PART" == kotw_* ]]; then python3 research/kotw/programs.py "${PART#kotw_}"
           elif [[ "$PART" == listen_* ]]; then python3 research/kotw/listen.py "${PART#listen_}" "$SHARES"
           elif [[ "$PART" == jumps_* ]]; then python3 research/kotw/jumps.py "${PART#jumps_}" "$SHARES"
@@ -213,7 +217,7 @@ jobs:
     uses: ./.github/workflows/save-results.yml
     with:
       artifact: library-*
-      files: research/library/*.json.gz research/library/*.md research/wemp/clocks_sample.json catalog/measurements.json
+      files: research/library/*.json.gz research/library/*.md research/wemp/clocks_sample.json research/wemp/talk_sample.json catalog/measurements.json
       message: 'Library survey results [skip ci]'
 
   # The week drafted for the air, from what's just been saved: Leykis's station breaks found from Matt's calls (his

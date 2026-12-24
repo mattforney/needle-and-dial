@@ -26,6 +26,9 @@ import ndlib  # noqa: E402
 import wemp_points as WP  # noqa: E402
 import wemp_week as WW  # noqa: E402
 
+sys.path.insert(1, os.path.join(os.path.dirname(HERE), 'research', 'wemp'))
+import week_plan  # noqa: E402
+
 fails = []
 
 
@@ -79,6 +82,15 @@ try:
     check(any("Monday's midnight hour" in b for b in bad), f"a Monday midnight hour not the Sunday before's: {say(bad)}")
     bad = WW.checks('2027-03-15', ok, sh, {}, '')
     check(any('aired no Midnight' in b for b in bad), f'a Monday midnight hour after a Sunday with none: {say(bad)}')
+
+    # The recordings to listen through: a day's together, as many days as a job takes at once, and none twice
+    day = lambda a, sh, d, files, h: dict(slot(a, a + 3600, sh, d), p=[{'i': 'it', 'e': f'{f_}|{h * 3600}|x'} for f_ in files])  # noqa: E731
+    heard = {'note': 'x', 'groups': [{'name': 'old', 'hours': 1, 'files': [{'sh': 'imus', 'dt': '', 'i': 'it', 'f': 'heard.mp3', 'd': 3600}]}]}
+    slots = [day(90000, 'imus', 'd2', ['c.mp3', 'd.mp3'], 1), day(0, 'imus', 'd1', ['a.mp3', 'b.mp3', 'b.mp3', 'heard.mp3'], 1), day(200000, 'imus', 'd3', ['e.mp3'], 1), day(300000, 'c2c', 'd4', ['long.mp3'], 8)]
+    groups = week_plan.talk(slots, heard)
+    got = [[r['f'] for r in g['files']] for g in heard['groups']]
+    check(groups == [2, 3, 4] and got == [['heard.mp3'], ['long.mp3'], ['a.mp3', 'b.mp3', 'c.mp3', 'd.mp3'], ['e.mp3']], f'the recordings to listen through, by show and day: {groups}, {got}')
+    check(week_plan.talk(slots, heard) == [] and json.loads(week_plan.talk_dumps(heard)) == heard, 'nothing new to listen through the second time, and the list written as it is')
 
     # Three weeks drafted one after another, on the surveys, into a catalog of their own
     with open(os.path.join(os.path.dirname(HERE), 'catalog', 'wemp.json'), encoding='utf-8') as f:

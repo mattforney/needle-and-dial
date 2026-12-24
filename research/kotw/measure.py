@@ -25,10 +25,11 @@ group n in clocks_sample.json, one station's as far as they fit, each downloaded
 The words go to the run's log and nowhere else, as listen.py's do: each sentence with a letter, and the first of each
 minute, telephone numbers blotted. Times are seconds into the file. research/library/kotwclocks_<n>.json.gz has the rest.
 
-  python3 research/kotw/measure.py N [--sample FILE] [--local DIR] [--out DIR]
+  python3 research/kotw/measure.py N [--sample FILE] [--as NAME] [--local DIR] [--out DIR]
 
---local DIR reads each file from DIR/<item>/<file> instead of the Archive (a test's). Needs ffmpeg and
-requirements/listen.txt.
+WEMP's recordings are listened through by it too, for where their hosts go to a break and come back (24 Dec 2026):
+--sample research/wemp/talk_sample.json --as wemptalk, for research/library/wemptalk_<n>.json.gz. --local DIR reads each
+file from DIR/<item>/<file> instead of the Archive (a test's). Needs ffmpeg and requirements/listen.txt.
 """
 import argparse
 import gzip
@@ -271,6 +272,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('group', type=int, help='the group of the sample, from 1')
     ap.add_argument('--sample', default=os.path.join(HERE, 'clocks_sample.json'))
+    ap.add_argument('--as', dest='name', default='kotwclocks', help="what the measurements' file is called, before the group's number")
     ap.add_argument('--local', help='read the files from here, not the Archive')
     ap.add_argument('--out', default=os.path.join(ROOT, 'research', 'library'))
     a = ap.parse_args()
@@ -281,7 +283,7 @@ def main():
         return
     files, found = measure(groups[a.group - 1]['files'], listen.Listener(), a.local)
     os.makedirs(a.out, exist_ok=True)
-    with gzip.open(os.path.join(a.out, f'kotwclocks_{a.group}.json.gz'), 'wt', encoding='utf-8') as f:
+    with gzip.open(os.path.join(a.out, f'{a.name}_{a.group}.json.gz'), 'wt', encoding='utf-8') as f:
         json.dump({'group': groups[a.group - 1]['name'], 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': files, 'clusters': found}, f, ensure_ascii=False, separators=(',', ':'))
     print(f"\n{sum('error' not in x for x in files)} of {len(files)} measured, {len(found)} stretches that recur", flush=True)
 
