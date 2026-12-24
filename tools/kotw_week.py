@@ -406,7 +406,7 @@ OPEN = 90  # seconds of break before a block that doesn't start on the hour
 SOON = 240  # and what there has to be between that and the top of the hour for the block to start before the news
 GAME = 120  # and from the top of the hour to a ball game's first sound: the legal ID and commercials, no news
 GAP = 300  # seconds without a show, not counting its news, that a feature goes into
-NOTHING = 345  # and with its news, seconds that one has to: past 360 the engine's commercials stop (src/engine's TALK_FILL_MAX)
+NOTHING = 344  # and with its news, seconds that one has to: past 360 the engine's commercials stop (src/engine's TALK_FILL_MAX)
 WHOLE = 360  # a show shorter than this has no breaks but its own
 COSTS = {'song': 1.0, 'last': math.inf}  # what a break costs at each kind of place but a show's own breaks (tools/kotw_points.py)
 
@@ -427,9 +427,9 @@ def atoms(key, ep, points, filler=False):
     out, at = [], [(points.get(f'{item}/{file}') or {}).get('own') for item, file, _ in ep['p']]
     for n in sorted(range(len(at)), key=lambda n: at[n] if None not in at else n):
         item, file, secs = ep['p'][n]
-        p = points.get(f'{item}/{file}') or {'d': secs - 1, 'cut': [], 'at': []}
+        p = points.get(f'{item}/{file}') or {'d': round(secs - 1.2, 1), 'cut': [], 'at': []}
         u, places = 0.0, p['at'] if ep['secs'] >= WHOLE else []
-        for a, b in [*p['cut'], [round(min(p['d'], secs) - 0.2, 1), None]]:
+        for a, b in [*p['cut'], [p['d'], None]]:  # to its very end, as measured: many are cut tight to a last word
             if a - u > 1:
                 for t, kind in [*([t, kind] for t, kind in places if u + 20 < t < a - 20), [a, 'own']]:
                     # its sound can go on over a break whoever posted it had cut out, and between two songs
@@ -652,17 +652,19 @@ def names(surveys):
     return {it['id']: it.get('title') or '' for part in surveys.values() for s in part.values() for it in s['items']}
 
 
-def write(day_slots, day, monday, titles, marked=None):
-    """A day's slots as the catalog has them: seconds into the Eastern week, and each recording's line, with the bytes of a
-    stretch cut out of one (by), so that it starts and stops on its second in every browser (marked: tools/mp3_marks.py's);
-    but none for one of over an hour, a ball game, which is too much for a phone to hold."""
+def write(day_slots, day, monday, titles, points, marked=None):
+    """A day's slots as the catalog has them: seconds into the Eastern week, and each recording's line, its length as
+    measured where the Archive's is short of that, with the bytes of a stretch cut out of one (by), so that it starts and
+    stops on its second in every browser (marked: tools/mp3_marks.py's); but none for one of over an hour, a ball game,
+    which is too much for a phone to hold."""
     zero, out = midnight(day, monday), []
     for s in day_slots:
         item, file, _ = s['ep']['p'][s['p'][0][0]]
         head, p = KS.card(s['sh'], file, titles.get(item, '')).replace('|', '/'), []
         for n, a, b, t in s['p']:
             item, file, secs = s['ep']['p'][n]
-            p.append({'i': item, 'e': f'{file}|{math.ceil(secs)}|{head}|{a:.8g}|{b:.8g}', 'due': t - s['a']})
+            long = math.ceil(max(secs, (points.get(f'{item}/{file}') or {}).get('d', 0)))
+            p.append({'i': item, 'e': f'{file}|{long}|{head}|{a:.8g}|{b:.8g}', 'due': t - s['a']})
         out.append({'a': zero + s['a'], 'e': zero + s['e'], 'sh': s['sh'], **({'dt': s['dt']} if s['dt'] else {}), 'p': p})
     MM.give(out, marked or {}, 3600)
     return out
@@ -714,7 +716,7 @@ def draft(monday, air, points, since=None, marked=None):
         d.gaps(air)
         mine = d.slots()
         days.append((day, mine, d))
-        out += write(mine, day, monday, titles, marked)
+        out += write(mine, day, monday, titles, points, marked)
     return out, days
 
 

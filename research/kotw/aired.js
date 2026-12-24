@@ -61,20 +61,21 @@ async function clips(browser) {
   await page.close();
 }
 
-// The page at a moment, its clock set to it (?debug=1&at=).
-async function radio(browser, at) {
-  const ctx = await browser.newContext(), page = await ctx.newPage(); page.on('pageerror', (e) => say(false, 'an error in the page: ' + e.message));
-  await page.goto(`${SITE}?debug=1&at=${new Date(at * 1000).toISOString()}`, { waitUntil: 'load' });
+// The page at a moment, its clock set to it (?debug=1&at=); before: what to run in it ahead of its own script.
+async function radio(browser, at, { site = SITE, before = null } = {}) {
+  const ctx = await browser.newContext(), page = await ctx.newPage(); if (before) await page.addInitScript(before); page.on('pageerror', (e) => say(false, 'an error in the page: ' + e.message));
+  await page.goto(`${site}?debug=1&at=${new Date(at * 1000).toISOString()}`, { waitUntil: 'load' });
   await page.waitForFunction((t) => { try { return !!window.SKY.SCH.at(window.SKY.STATIONS.find((S) => S.key === 'kotw'), t); } catch (e) { return false; } }, at, { timeout: 30000 });
   return { page, close: () => ctx.close() };
 }
 // What to look at: of the station's stretches from now on in the week, a few returns from a break, a few long enough to be
-// tuned in to partway, and a few ends that a break follows.
-const pick = ({ key, now, many }) => {
-  const { SCH, STATIONS } = window.SKY, S = STATIONS.find((x) => x.key === key), c = SCH.at(S, now), all = []; let t = c.start - c.segs.slice(0, c.i).reduce((s, g) => s + g.d, 0);
-  c.segs.forEach((g, i) => { if (g.by && t > now + 60) all.push({ key, t, d: g.d, lead: g.lead || 0, skip: g.skip, out: g.out, f: g.f, back: g.skip > 1 && i > 0 && c.segs[i - 1].k !== 'prog', ends: !!c.segs[i + 1] && c.segs[i + 1].k !== 'prog' }); t += g.d; });
-  const some = (list, what) => Array.from({ length: Math.min(many, list.length) }, (_, k) => ({ ...list[Math.floor((k + 0.5) * list.length / Math.min(many, list.length))], what }));
-  return [...some(all.filter((x) => x.back), 'return'), ...some(all.filter((x) => x.d > 240), 'partway'), ...some(all.filter((x) => x.ends && x.d > 60), 'end')];
+// tuned in to partway, and a few ends that a break follows; and so many (whole) of the short shows played whole, for how
+// each is over.
+const pick = ({ key, now, many, whole = 0 }) => {
+  const { SCH, STATIONS } = window.SKY, S = STATIONS.find((x) => x.key === key), c = SCH.at(S, now), all = [], short = []; let t = c.start - c.segs.slice(0, c.i).reduce((s, g) => s + g.d, 0);
+  c.segs.forEach((g, i) => { if (g.by && t > now + 60) all.push({ key, t, d: g.d, lead: g.lead || 0, skip: g.skip, out: g.out, f: g.f, by: g.by, back: g.skip > 1 && i > 0 && c.segs[i - 1].k !== 'prog', ends: !!c.segs[i + 1] && c.segs[i + 1].k !== 'prog' }); if (g.rng && !g.by && !g.skip && g.d < 160 && t > now + 60) short.push({ key, t, d: g.d, lead: g.lead || 0, skip: 0, out: g.out, f: g.f }); t += g.d; });
+  const some = (list, what, n = Math.min(many, list.length)) => Array.from({ length: n }, (_, k) => ({ ...list[Math.floor((k + 0.5) * list.length / n)], what }));
+  return [...some(all.filter((x) => x.back), 'return'), ...some(all.filter((x) => x.d > 240), 'partway'), ...some(all.filter((x) => x.ends && x.d > 60), 'end'), ...some(short, 'over', Math.min(whole, short.length))];
 };
 const state = () => {
   const K = window.SKY, A = K.A, now = (Date.now() + K.clock.shift) / 1000;
@@ -102,7 +103,8 @@ async function moment(browser, x) {
   await close();
 }
 
-(async () => {
+if (require.main !== module) module.exports = { radio, pick }; // for played.js, which records it
+else (async () => {
   const browser = await pw[engine].launch(LAUNCH[engine]);
   console.log(engine, browser.version(), SITE);
   const now = Date.now() / 1000, { page, close } = await radio(browser, now), jobs = [];

@@ -42,7 +42,7 @@ NAMED = os.path.join(ROOT, 'research', 'kotw', 'clips.json')
 MOST = 40  # clips in all, about twelve minutes: one of every show, then more of those that stop the most
 PRE = 0.15  # seconds: a stretch's bytes start this long before it, as the radio's do
 ORDER = ('cut', 'gap', 'song', 'open', 'cut', 'end', 'part')  # a show's clips, the likeliest to be wrong first
-SAID = {'cut': 'Its own break, cut out', 'gap': 'Its own break, already cut out when it was posted', 'song': 'Between two songs', 'part': 'Its own break, with a part of the show left out after it', 'open': 'Where it starts', 'end': 'Where it’s left'}
+SAID = {'cut': 'Its own break, cut out', 'gap': 'Its own break, already cut out when it was posted', 'song': 'Between two songs', 'part': 'Its own break, with a part of the show left out after it', 'open': 'Where it starts', 'end': 'Where it’s left', 'over': 'Its end'}
 with open(os.path.join(ROOT, 'src', 'page', '08-bytes.js'), encoding='utf-8') as _f:
     LOADING = _f.read().split("// ---- the radio's own part")[0].rstrip()
 
@@ -79,11 +79,15 @@ const mark = (i, j) => { if (i < 0) return; const m = (marks[S[i].id] || [0, 0])
 const span = () => (part ? S[on].b : S[on].a);
 // The sound of a clip's half: its bytes, asked for once, and let go of when the clips have moved on
 const got = new Map(), half = (i, j) => { const x = S[i], p = x && (j ? x.b : x.a), k = i + '/' + j; if (!p) return null; if (!got.has(k)) got.set(k, loadBytes(x.u, j ? x.q : x.p, Math.max(0, p[0] - __PRE__), p[1])); return got.get(k); };
-let ctx = null, gain = null, at = 0; // at: the second of the recording that what's playing starts at
-const fades = () => { // in just before its first moment, and out just before its last, as the radio's are
-  const g = gain.gain, t = ctx.currentTime, till = (s) => t + Math.max(0, s - at - a.currentTime), [from, to] = span();
-  g.cancelScheduledValues(0); g.setValueAtTime(a.currentTime + at < from - 0.03 ? 0 : 1, t); g.setTargetAtTime(1, till(from - 0.03), 0.015); g.setTargetAtTime(0, till(to - 0.06), 0.015);
+let ctx = null, gain = null, at = 0, ending = false; // at: the second of the recording that what's playing starts at; ending: its fade out is set
+const when = (s) => ctx.currentTime + Math.max(0, s - at - a.currentTime); // when the recording's second s is heard, by the player's clock
+const fadeIn = () => { // just before its first moment, as the radio's is
+  const g = gain.gain, from = span()[0]; ending = false;
+  g.cancelScheduledValues(0); g.setValueAtTime(a.currentTime + at < from - 0.03 ? 0 : 1, ctx.currentTime); g.setTargetAtTime(1, when(from - 0.03), 0.015);
 };
+// And out just before its last, set only once that's near, as the radio's is: Safari's engine on a Mac says it's playing 0.4 s
+// before any sound comes, and a fade out set then came that much too soon (24 Dec 2026)
+const fadeOut = () => { const to = span()[1]; if (ending || to - at - a.currentTime > 0.6) return; ending = true; gain.gain.setTargetAtTime(0, when(to - 0.06), 0.015); };
 const start = () => { // this half, once its bytes are here
   clearTimeout(wait); const i = on, j = part, L = half(i, j), [from, to] = span();
   if (!tendBytes(L)) { got.delete(i + '/' + j); $('now').textContent = 'The Archive did not give ' + S[i].n + ' just now. Press Play to try again.'; $('pause').textContent = 'Play'; return; }
@@ -112,9 +116,9 @@ document.addEventListener('click', (e) => { const p = e.target.closest('[data-p]
 $('pause').addEventListener('click', () => { if (on < 0) { next(); return; } clearTimeout(wait); if (!a.paused) { a.pause(); $('pause').textContent = 'Go on'; } else if (a.src && !a.ended) { a.play(); $('pause').textContent = 'Pause'; } else start(); });
 $('next').addEventListener('click', next);
 [0, 1].forEach((j) => $('m' + j).addEventListener('click', () => mark(on, j)));
-a.addEventListener('playing', fades);
+a.addEventListener('playing', fadeIn);
 a.addEventListener('pause', () => { if (gain && !a.ended) gain.gain.cancelScheduledValues(0); });
-a.addEventListener('timeupdate', () => { if (on >= 0 && !a.paused) $('now').textContent = S[on].n + ' · ' + (part ? 'back' : 'stopping in ' + Math.max(0, Math.ceil(span()[1] - at - a.currentTime))); });
+a.addEventListener('timeupdate', () => { if (on < 0 || a.paused) return; fadeOut(); $('now').textContent = S[on].n + ' · ' + (part ? 'back' : 'stopping in ' + Math.max(0, Math.ceil(span()[1] - at - a.currentTime))); });
 a.addEventListener('ended', () => { if (on >= 0) over(); });
 a.addEventListener('error', () => { if (on >= 0) $('now').textContent = S[on].n + ' would not play.'; });
 $('copy').addEventListener('click', () => {
@@ -154,15 +158,17 @@ def clips(cat, weeks, points, marked, named=None):
     for monday in sorted(cat.get('weeks', {}))[-weeks:]:
         zero = ndlib.week_start(ndlib.date_week(monday))
         for s in cat['weeks'][monday]:
-            if KS.SHOWS[s['sh']].get('nn'):
+            if KS.SHOWS[s['sh']].get('nn') and not named:
                 continue
             plays = [(p['i'], *p['e'].split('|'), p['due'], p.get('by')) for p in s['p']]
             for n, (item, file, secs, _, a, b, due, by) in enumerate(plays):
                 a, b, then = float(a), float(b), plays[n + 1] if n + 1 < len(plays) else None
-                if not by:
-                    continue  # it plays whole, or was drafted before a stretch had its bytes
                 base = {'n': KS.SHOWS[s['sh']]['n'], 'i': item, 'f': file, 'dt': s.get('dt')}
                 at = lambda x, z=zero, s0=s['a']: (z + dt.timedelta(seconds=s0 + x)).astimezone(KW.CENTRAL)  # noqa: E731
+                if named and (not then or then[:2] != (item, file)) and not (by and b < float(secs) - 5):
+                    found.setdefault((s['sh'], 'over'), []).append({**base, 'at': at(due + b - a), 'a': [max(0, b - BEFORE), b], 'b': None})  # a show's end, if it's asked for
+                if not by:
+                    continue  # it plays whole, or was drafted before a stretch had its bytes
                 if n == 0 and a > 5:
                     found.setdefault((s['sh'], 'open'), []).append({**base, 'at': at(due), 'a': None, 'b': [a, a + AFTER]})
                 if then and then[:2] == (item, file):
