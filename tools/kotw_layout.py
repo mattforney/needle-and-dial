@@ -1,21 +1,26 @@
 """KOTW's hour, laid out: where each recording stops for the station's news, weather and commercials, and when it goes on.
 
 Matt's calls of 11 Dec 2026: every hour NND News Radio, at least a minute of commercials and a minute of weather, "then
-adding commercials and fillers as necessary so the programming fits within hour-long blocks". So nothing here is a
-network's clock: a show stops where its own breaks were (they're cut out, tools/kotw_points.py), or at the end of a song
-or of a sentence, and the breaks take what an hour's programs leave, shared out among them.
+adding commercials and fillers as necessary so the programming fits within hour-long blocks". And his marks on KOTW's
+first clips (23 Dec 2026): a show is never stopped in the middle of a segment. So a show stops where its own breaks were
+(tools/kotw_points.py), and one of records between two songs too; a show with none of those plays through; and the breaks
+take what an hour's programs leave, shared out among them.
 
 Times are whole seconds, counted from wherever the caller counts them (tools/kotw_week.py: from the day's midnight,
 Central). What a day plays is a list of atoms, in order: a stretch of a recording between two places it may stop,
   {'a', 'b'}    from and to, seconds into its file; x, which recording it's from (any key: the next atom goes straight on
                 from this one only where x is the same and its a is this one's b);
-  {'q'}         what a break after it costs, 0 a natural one (its own break, a program's end) to 10 a poor one;
+  {'q'}         what a break after it costs: 0 its own break, or a program's end; a little between two songs;
+  {'last'}      whether it can only be left there: a song's end whose host comes back talking of it, so the show may stop
+                there, but goes on, if it does, only from the next place that isn't one (no break goes there: its q is
+                infinite);
   {'hard'}      whether the sound can't run on into the next atom (its own break cut out, a file's or a program's end):
                 without a break there, the station's liner goes between;
   {'keep'}      what leaving it with the liner alone costs.
 lay() places them between marks, the times the station's own news is due: the least cost over the whole stretch of day,
-by dynamic programming. live() keeps a tape that gives the time to its own clock.
+by dynamic programming. live() keeps a tape that gives the time near its own clock.
 """
+import functools
 import math
 from operator import add
 
@@ -24,11 +29,15 @@ JOIN = LEAD + LINER  # the least there can be between two pieces
 HOURLY = 1 + 12 + LINER + LEAD  # what the top of the hour takes out of a ball game: the legal ID and the liner, a second lost before them
 TAIL = 3  # the least a piece ends before a top of the hour (its length on the air is a whole number of seconds, rounded up)
 TOP, TOP_NEWS, NEWS = 305, 485, 200  # from the top of the hour to a show's sound: the news, commercials and the weather (of 290 to 330, the length that leaves its commercials the least dead air); with KOTW News too; and what KOTW News takes in a break of its own
-EARLY, LATE = 120, 170  # how long before a newscast's time its break may start, and after (src/engine's NEWS_LATE, 180)
+EARLY, LATE = 120, 470  # how long before a newscast's time its break may start, and after: the show's own break nearest it (src/engine's NEWS_LATE, 480)
 SHORT, LONG = 44, 330  # a break worth stopping for, and the longest there should be
 MOST = 6  # breaks between two marks, at most
 BRIEF, AHEAD = 60, 90  # a stretch of a show shorter than this between two breaks is hardly there; nor is what a tape on its own clock has before a newscast
-AIR = 0.5  # what a minute of break costs in an hour of records
+BREAK, REST = 100, 300  # seconds of the break between two shows of records; and what's left of one, at least, to go on with it from further in
+AIR, HOLE = 0.5, 8  # what a minute of break costs in an hour of records, and three times that past so many minutes
+LEFT, SKIPS, UNPLAYED, PASSED = 8.0, 2.0, 0.1, 3.0  # what leaving a show of records for good costs, or going on from further into it; each minute of it that doesn't play; and passing one over for the next
+ROOMY = 345  # seconds before the top of the hour that a feature goes into (tools/kotw_week.py, gaps()), after a break
+MISSED = 60  # what it costs for a newscast to have no break near its time
 
 
 def break_cost(s):
@@ -44,21 +53,28 @@ def break_cost(s):
     return 4 + 16 * (s - 240) / 90 if s <= LONG else 20 + (s - LONG) / 6
 
 
-def tail_cost(s):
-    """What s seconds of commercials before the top of the hour cost, the news following."""
+def tail_cost(s, inside=False):
+    """What s seconds of commercials before the station's news cost; or, where there's room, of a break and a feature,
+    which can't go inside a show (inside)."""
     if s <= 125:
         return 0.0
-    return 4 * (s - 125) / 115 if s <= 240 else 4 + (s - 240) / 15
+    return 4 * (s - 125) / 115 if s <= 240 else 4 + (s - 240) / 15 if inside or s < ROOMY else 8 + (s - ROOMY) / 300
+
+
+def news_cost(late):
+    """What a newscast costs whose break starts `late` seconds after its time: nothing up to three minutes."""
+    return max(0, late - 170) / 40
 
 
 def stretch_cost(s, music=False):
-    """What s seconds of a show without a break cost: too short to settle into, or longer than a station would go."""
+    """What s seconds of a show without a break cost: too short to settle into, or longer than a station would go; records
+    go on longer than talk does."""
     least, most = (300, 1080) if music else (300, 1260)
     if s < least:
         return 3 + 5 * (1 - s / least) + (8 if s < BRIEF else 0)
     if s <= most:
         return 0.0
-    return (s - most) / 60 if s <= most + 600 else 10 + (s - most - 600) / 30
+    return (s - most) / 60 if s <= most + 600 else 10 + (s - most - 600) / (300 if music else 30)
 
 
 class Mark:
@@ -74,6 +90,11 @@ class Mark:
 
     def __repr__(self):
         return f'Mark({self.t}, {self.hold}{", news" if self.news else ""})'
+
+
+def same(x, y):
+    """Whether two atoms are of one show's episode."""
+    return x['ep'] is y['ep'] if 'ep' in x else x['x'] == y['x']
 
 
 def secs(x):
@@ -128,17 +149,28 @@ class Sums:
         return best
 
 
+def air_cost(s):
+    """What s seconds without a record cost, in an hour of them."""
+    return AIR * (s / 60 + 2 * max(0, s / 60 - HOLE))
+
+
+def none_cost(s, music=False):
+    """What s seconds up to a mark cost with nothing in them."""
+    return tail_cost(s) + 6 + (air_cost(s) if music else 0)
+
+
+@functools.lru_cache(maxsize=None)
 def share(free, k, tail, music=False):
     """free seconds shared among k breaks and what's left before the mark (tail, whether there may be any): (cost, a
     break's seconds, the tail's). None where there's not enough for the breaks. music: an hour of records, which has more
     of them to play, so every minute of break costs a little."""
     if music:
         got = share(free, k, tail)
-        return got and (got[0] + free / 60 * AIR, *got[1:])
+        return got and (got[0] + air_cost(free), *got[1:])
     if k == 0:
         return (tail_cost(free), 0, free)
     best = None
-    for te in ((0, 30, 60, 90, 120, 180, 240) if tail else (0,)):
+    for te in sorted({0, 30, 60, 90, 120, 180, 240, *(free - b * k for b in (90, 120, 150) if free - b * k >= ROOMY)}) if tail else (0,):
         b = (free - te) / k
         if b < JOIN + 1:
             break
@@ -151,64 +183,80 @@ def share(free, k, tail, music=False):
 def lay(atoms, t0, marks, end, whole=True, music=False, loose=False, keep=50):
     """Atoms laid out from t0, when the first may sound, around the marks to the block's end (a time no sound passes):
     (cost, [(first atom, the atom after its last, when its sound starts), ...], atoms used), a line for each stretch
-    between breaks. whole: all of them must play; else as many as fit, the rest left for later. loose: the block after
-    this one starts when it ends, so it need not fill its time. None where they can't be laid."""
-    sums = Sums(atoms, music)
+    between breaks. whole: all of them must play; else as many as fit, the rest left for later. music: they're records,
+    which are to fill the block, as many as fit: a show may be passed over for the next, or left at a song's end, and after
+    a break it goes on from further in, or the next begins. loose: the block after this one starts when it ends, so it need not fill its time.
+    None where they can't be laid."""
+    whole, sums, n = whole and not music, Sums(atoms, music), len(atoms)
+    after, on = [n] * (n + 2), [()] * (n + 1)  # the next show's first atom, from each (its own, for a show's first); and the next few this show can go on from
+    for k in range(n - 1, 0, -1):
+        mine = same(atoms[k], atoms[k - 1])
+        after[k] = after[k + 1] if mine else k
+        on[k] = () if not mine or sums.D[after[k]] - sums.D[k] < REST else on[k + 1] if atoms[k - 1].get('last') else (k, *on[k + 1][:2])
+
+    def put(where, key, cost, trail):
+        if where.get(key, (1e9,))[0] > cost:
+            where[key] = (cost, trail)
+
     states = {(0, t0): (0.0, ())}
-    stops = [*marks, None]
-    for m in stops:
-        out = {}
-        for (i, t), (cost, trail) in states.items():
-            if i >= len(atoms):  # everything has played: the rest of the block is fill, for the caller to mind
-                if out.get((i, t), (1e9,))[0] > cost:
-                    out[i, t] = (cost, trail)
-                continue
-            last = end if m is None else m.t + LATE if m.news else m.t - TAIL
-            room = last - t
-            if room <= 0:
-                if out.get((i, t), (1e9,))[0] > cost:  # the mark passed in the break before
-                    out[i, t] = (cost, trail)
-                continue
-            if m is not None:  # nothing before the mark: the break runs on to it
-                back = m.back(max(t - JOIN, m.t if m.news else 0))
-                c = cost + tail_cost(room) + 6
-                if out.get((i, back), (1e9,))[0] > c:
-                    out[i, back] = (c, trail)
-            for q, row in sums.least(i, room).items():
-                if m is None and whole and q < len(atoms):
+    for m in [*marks, None]:
+        out, last = {}, end if m is None else m.t + LATE if m.news else m.t - TAIL
+        while states:
+            i = min(i for i, _ in states)
+            now = {k: states.pop(k) for k in [k for k in states if k[0] == i]}
+            for (_, t), (cost, trail) in sorted(now.items(), key=lambda kv: kv[1][0])[:10 if music else keep]:
+                room = last - t
+                if i >= n and not music or room <= 0:  # everything has played, and the rest is for the caller to fill; or the mark passed in the break before
+                    put(out, (i, t), cost, trail)
                     continue
-                at_end = atoms[q - 1]['q'] if q < len(atoms) else 0
-                for k, (c0, s, at) in enumerate(row):
-                    free = room - s
-                    if free < 0:
+                if m is not None or music:  # nothing before the mark: the break runs on to it
+                    put(out, (i, m.back(max(t - JOIN, m.t if m.news else 0)) if m is not None else 0), cost + none_cost(room, music), trail)
+                if i >= n:
+                    continue
+                if music and after[i + 1] < n and (i == 0 or not same(atoms[i], atoms[i - 1])):
+                    put(states, (after[i + 1], t), cost + PASSED, trail)
+                for q, row in sums.least(i, room).items():
+                    if m is None and whole and q < n:
                         continue
-                    if m is not None and m.news:
-                        # the break may start from EARLY before the newscast to LATE after: about two minutes to each break before it
-                        b = min(130, free / k) if k else 0
-                        stop = t + s + k * b
-                        if stop < m.t - EARLY:
-                            b = (m.t - EARLY - t - s) / k if k else 0
+                    leaves, goes_on = q < n and atoms[q - 1].get('last'), q == n or same(atoms[q - 1], atoms[q])
+                    if leaves and whole:
+                        continue
+                    ways = [(q, atoms[q - 1]['q'] if q < n else 0)]  # where the sound goes on from, and what that costs
+                    if leaves:
+                        ways = [(z, c + UNPLAYED * (sums.D[z] - sums.D[q]) / 60) for z, c in ((after[q], LEFT), *((z, SKIPS) for z in on[q]))]
+                    if music and q < n and (leaves or not goes_on):  # it does so after a break, or the next show, or the one after that
+                        c, s, at, k = min((c0 + AIR * BREAK / 60 * (k + 1), s, at, k + 1) for k, (c0, s, at) in enumerate(row))
+                        for then, at_end in ways if room - s > BREAK * k + BRIEF else ():
+                            put(states, (then, math.ceil(t + s + BREAK * k)), cost + c + at_end, (*trail, (i, q, at, t, BREAK)))
+                    for k, (c0, s, at) in enumerate(row):
+                        free = room - s
+                        if free < 0:
+                            continue
+                        if m is not None and m.news:
+                            # the break may start from EARLY before the newscast to LATE after: about two minutes to each break before it
+                            b = min(130, free / k) if k else 0
                             stop = t + s + k * b
-                        wait = max(0, m.t - stop)
-                        if k and b < JOIN + 1:
-                            continue
-                        c = (k * break_cost(b) if k else 0) + tail_cost(wait) + (0 if stop >= m.t - EARLY else 6)
-                    else:
-                        got = share(min(free, 90 * k) if loose and m is None else free, k, True, music)
-                        if not got:
-                            continue
-                        c, b, tail = got
-                        if loose and m is None:
-                            tail = free - k * b
-                        stop = last - tail
-                    c += cost + c0 + (at_end if m is not None or not whole else 0)
-                    key = (q, m.back(stop) if m is not None else 0)
-                    if out.get(key, (1e9,))[0] > c:
-                        out[key] = (c, (*trail, (i, q, at, t, b)))
+                            if stop < m.t - EARLY:
+                                b = (m.t - EARLY - t - s) / k if k else 0
+                                stop = t + s + k * b
+                            wait = max(0, m.t - stop)
+                            if k and b < JOIN + 1:
+                                continue
+                            c = (k * break_cost(b) if k else 0) + tail_cost(wait, 0 < q < n and same(atoms[q - 1], atoms[q])) + news_cost(stop - m.t) + (0 if stop >= m.t - EARLY else 6)
+                        else:
+                            got = share(min(free, 90 * k) if loose and m is None else math.floor(free) if music else free, k, True, music)
+                            if not got:
+                                continue
+                            c, b, tail = got
+                            if loose and m is None:
+                                tail = free - k * b
+                            stop = last - tail
+                        for then, at_end in ways:
+                            put(out, (then, m.back(stop) if m is not None else 0), cost + c0 + c + (at_end if m is not None or not whole else 0), (*trail, (i, q, at, t, b)))
         if not out:
             return None
         states = dict(sorted(out.items(), key=lambda kv: kv[1][0])[:keep])
-    done = [(c, trail, i) for (i, _), (c, trail) in states.items() if not whole or i >= len(atoms)]
+    done = [(c, trail, i) for (i, _), (c, trail) in states.items() if not whole or i >= n]
     if not done:
         return None
     cost, trail, used = min(done, key=lambda x: x[0])
@@ -252,55 +300,78 @@ def pieces(atoms, p, r):
     return out
 
 
-def live(atoms, own, marks, start, end):
-    """A tape that gives the time, kept to its own clock: own(atom) is when its first second was on the air there. Each
-    stretch between its own breaks starts when it did, or as soon after as KOTW's own news lets it, and the lateness goes
-    in its next breaks; under a minute sooner, where waiting for it would leave a break too short to be one. It stops for
-    a mark at the best place near it, or waits until after it where that would be almost at once, or in a few minutes at a
-    poor one. The same lines as lay()'s, and the seconds late at its end."""
-    out, t, n = [], start, 0
-    marks = [m for m in marks if m.t + (m.hold if not m.news else 0) > start]
-    while n < len(atoms) and t < end:
-        # the stretch of sound from atom n: up to its own next break
-        m = n
-        while m < len(atoms) - 1 and not atoms[m]['hard']:
-            m += 1
-        due = max(math.ceil(own(atoms[n])), t)
-        while marks and due >= marks[0].t + (0 if marks[0].news else -TAIL):
-            k = marks.pop(0)  # the break the tape was in holds it: the news first
-            due = max(due, k.back(max(t - JOIN, k.t if k.news else 0)))
-        if out and JOIN < due - t + JOIN < SHORT:
-            due = t
-        if due >= end:
-            break
-        stop = due + sum(map(secs, atoms[n:m + 1]))
-        k = marks[0] if marks else None
-        limit = min(end, k.t + LATE if k and k.news else k.t - TAIL if k else end)
-        if stop <= (min(end, k.t - EARLY) if k and k.news else limit):  # it ends before the next mark
-            if stop - due >= BRIEF or limit - stop > AHEAD:  # else a few words between the liner and the news
-                out.append((n, m + 1, due))
-                t = math.ceil(stop) + JOIN
-            n = m + 1
+def wait_cost(s):
+    """What s seconds with nothing of a tape cost: a break, or, where it's longer than one, a feature's room."""
+    return break_cost(s) if s <= LONG else 6 + (s - LONG) / 120
+
+
+def off_cost(s):
+    """What a stretch of a tape costs that starts s seconds after its own time there (before it, under 0): its hosts give the
+    time, and a minute or two out is what a listener's own clock may be."""
+    m = abs(s) / 60
+    return 0.2 * m if m <= 2 else 0.4 + 1.5 * (m - 2) if s > 0 and m <= 8 else 9.4 + 12 * (m - 8) if s > 0 else 0.4 + 4 * (m - 2)
+
+
+def segments(atoms):
+    """What a tape played between two places it may stop and go on from, as (first atom, the atom after its last)."""
+    ends = [n + 1 for n, x in enumerate(atoms) if n == len(atoms) - 1 or not x.get('last')]
+    return list(zip([0, *ends], ends, strict=False))
+
+
+def live(atoms, own, marks, start, end, keep=150):
+    """A tape that gives the time, near its own clock: own(atom) is when its first second was on the air there. Each of its
+    segments() plays whole, as near its own time as the station's news lets it, or is left out, or is left at a song's
+    end where it can be; the least cost of all that, over the tape. Of the station's newscasts, each goes in a break that
+    starts before its time or soon after, and lasts it out. The same lines as lay()'s, and when the last is over."""
+    tops, news = [m for m in marks if not m.news], [m for m in marks if m.news]
+    states = {(start, frozenset(), False): (0.0, ())}  # when the last sound was over, the newscasts there have been, and whether it can run on into the next atom: the cost, the lines
+
+    def gap(over, t, first=False, last=False):
+        """What the time from over to t costs, its tops of the hour holding their news; None where they can't. first, last:
+        it's before the tape's first sound, or after its last, up to the block's end."""
+        c, u = 0.0, over
+        for m in tops:
+            if over <= m.t - TAIL and t > m.t:
+                if t < m.t + m.hold:
+                    return None
+                c, u = c + min(tail_cost(m.t - u), wait_cost(m.t - u)), m.t + m.hold
+        rest = t - u
+        if last:
+            return c + min(tail_cost(rest), wait_cost(rest))
+        return c + (0.0 if rest <= 20 and u != over else wait_cost(rest) if rest >= SHORT or not first else 0.0)
+
+    for i, z in segments(atoms):
+        size, due = sum(map(secs, atoms[i:z])), own(atoms[i])
+        if due + size <= start - 480 or due >= end:
             continue
-        # the places it may stop near the mark: the best of them, as near it as they come
-        best, w = None, due
-        for x in range(n, m + 1):
-            w += secs(atoms[x])
-            if w > limit:
-                break
-            near = abs(w - k.t) / 60 if k and k.news else (limit - w) / 30
-            c = (atoms[x]['q'] if x < m else 0) + near + (8 if k and k.news and w < k.t - EARLY else 0)
-            if best is None or c <= best[0]:
-                best = (c, x, w)
-        # nowhere to stop, no sooner on than off, or a few minutes of it with only a poor place: it's left for after the mark
-        if best is None or best[2] - due < max(AHEAD, 60 * (atoms[best[1]]['q'] - 1) if best[1] < m else 0):
-            if not k:
-                break
-            t = marks.pop(0).back(due)
-            continue
-        out.append((n, best[1] + 1, due))
-        n, t = best[1] + 1, math.ceil(best[2]) + JOIN
-        if k and (not k.news or best[2] >= k.t - EARLY):
-            marks.pop(0)
-            t = k.back(best[2])
-    return out, t
+        ways, out = [q for q in range(i + 1, z + 1) if q == z or atoms[q - 1].get('last')], {}
+
+        def put(key, cost, lines, out=out):
+            if key not in out or out[key][0] > cost:
+                out[key] = (cost, lines)
+
+        for (over, had, on), (cost, lines) in states.items():
+            put((over, had, False), cost + (0 if due + size < start or size < BRIEF else size / 60), lines)  # left out
+            first = over + (JOIN if lines else 0)
+            for q in ways:
+                d = sum(map(secs, atoms[i:q]))
+                lost = LEFT + (size - d) / 60 if q < z else 0
+                for t in {first, *(math.ceil(due + 30 * k) for k in range(-6, 21)), *(m.t + m.hold for m in tops), *(math.floor(m.t - TAIL - d) for m in tops), math.floor(end - d), *([over] if on else [])}:
+                    stop, goes_on = math.ceil(t + d), on and t == over
+                    if (t < first and not goes_on) or stop > end or any(t < m.t + m.hold and stop > m.t - TAIL for m in tops):
+                        continue
+                    c = 0.0 if goes_on else gap(over, t, not lines)
+                    if c is None:
+                        continue
+                    new = {k: over - m.t for k, m in enumerate(news) if not goes_on and k not in had and over <= m.t + LATE and t >= m.back(over)}
+                    c += (3 if d < BRIEF and not goes_on else 0) + sum(MISSED for k, m in enumerate(news) if k not in had and k not in new and over <= m.t + LATE < stop)
+                    then = (*lines[:-1], (lines[-1][0], q, lines[-1][2])) if goes_on else (*lines, (i, q, t))
+                    put((stop, had.union(new), q == z and not atoms[z - 1]['hard']), cost + c + off_cost(t - due) + lost + sum(map(news_cost, new.values())), then)
+        states = dict(sorted(out.items(), key=lambda kv: kv[1][0] + wait_cost(max(0, min(end, due + size) - kv[0][0])) / 2)[:keep])
+
+    def total(state):
+        (over, *_), (cost, _) = state
+        return cost + (gap(over, end, last=True) or 0)
+
+    (over, *_), (_, lines) = min(states.items(), key=total)
+    return list(lines), over

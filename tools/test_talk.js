@@ -11,6 +11,8 @@
 //     end of a recording, or at the mark itself where the talk has no pause near it;
 //   - a clock with no break near :30 (The Other Side of Midnight's) has none there;
 //   - a show that runs long stops before its slot's end; one that runs short leaves fill to it, the ID at each hour;
+//   - the bytes a recording is loaded by (tools/mp3_marks.py) go with every piece of it, which has its own first and last
+//     second, for the page to load it by (src/page/08-bytes.js);
 //   - no stretch of commercials and announcements plays two of one sponsor's, and one that opens with a slate starts
 //     past it, to its end;
 //   - the same catalog gives the same week.
@@ -52,7 +54,7 @@ function episode(id, secs, n = 1, quiet = true) {
 }
 const at = (day, h) => day * DAY + h * HOUR; // seconds into the week: day 0 is Monday, the hour Eastern
 const slots = [
-  { a: at(0, 1), e: at(0, 5), sh: 'bell', dt: '1998-12-14', p: episode('bell-mon', 2.7 * HOUR) }, // fits: about 3 h 43 min of air
+  { a: at(0, 1), e: at(0, 5), sh: 'bell', dt: '1998-12-14', p: episode('bell-mon', 2.7 * HOUR).map((x) => Object.assign(x, { by: [0, 0, -324, 155520000] })) }, // fits: about 3 h 43 min of air; it's loaded by its bytes
   { a: at(1, 1), e: at(1, 5), sh: 'bell', dt: '1998-12-15', p: episode('bell-tue', 4.2 * HOUR) }, // runs long
   { a: at(2, 1), e: at(2, 5), sh: 'bell', dt: '1998-12-16', p: episode('bell-wed', 1.4 * HOUR) }, // runs short
   { a: at(3, 1), e: at(3, 5), sh: 'bell', dt: '1998-12-17', p: episode('bell-thu', 2.8 * HOUR, 3) }, // three files, an hour's each
@@ -147,6 +149,7 @@ for (const sl of P.talk_clear) {
     if (g.d !== GAP + Math.ceil(g.out - g.skip)) bad(`${label}: a piece of ${g.d} s for ${(g.out - g.skip).toFixed(1)} s of its file and its load gap`);
     pos = g.out;
   });
+  for (const g of pieces) if (sl.items[0].by && !(g.by === sl.items[0].by && g.skip >= 0 && g.out > g.skip)) bad(`${label}: the piece at ${fmt(g.s)}, ${g.skip} to ${g.out} s, without its recording's bytes`);
   // between the first piece and the last, nothing but the show's own breaks
   const first = inSlot.indexOf(pieces[0]), last = inSlot.indexOf(pieces[pieces.length - 1]);
   for (const g of inSlot.slice(first, last + 1)) if (g.k !== 'prog' && g.pi !== -1) bad(`${label}: a ${g.k} at ${fmt(g.s)} inside the show isn't marked the show's (pi -1)`);
@@ -440,7 +443,7 @@ newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
 // The daytimer's news (dayNews, Matt's calls for KOTW): a station whose line gives its newscast's times too (newsAt,
 // Central, Monday to Friday). At each top of the hour whose break holds it, right after the legal ID: the network's 2:00,
 // 30 to 66 seconds of commercials, the station's own 3:00 where the hour is one of its times, its weather 1:00. At each
-// of its other times a break holds, its own newscast, from the time to three minutes past it, once; none on a weekend.
+// of its other times a break holds, its own newscast, from the time to eight minutes past it, once; none on a weekend.
 // None at all in a game (nn), only the legal ID on the hour, and again once it's over. A day airs what it has: one
 // without the weather has the rest. The shows play exactly as they do without it.
 {
@@ -475,7 +478,7 @@ newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
       if (g.d !== took(g)) bad(`the daytimer: ${g.nw} at ${central(g.s).at} takes ${g.d} s, not ${took(g)}`);
       if (inGame(g.s)) bad(`the daytimer: ${g.nw} at ${central(g.s).at}, in a game`);
       if (g.nw === 'loc-day') {
-        const w = central(g.s), want = SD.newsAt.map((x) => +x.slice(0, 2) * 60 + +x.slice(3)).find((m) => { const late = w.m * 60 + w.s - m * 60; return late >= 0 && late <= (m % 60 ? 180 : 12 + 120 + 68); });
+        const w = central(g.s), want = SD.newsAt.map((x) => +x.slice(0, 2) * 60 + +x.slice(3)).find((m) => { const late = w.m * 60 + w.s - m * 60; return late >= 0 && late <= (m % 60 ? 480 : 12 + 120 + 68); });
         owns++;
         if (want == null || /Sat|Sun/.test(w.wd)) bad(`the daytimer: its own news at ${w.at}`);
       }

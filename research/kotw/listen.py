@@ -12,9 +12,16 @@ last so many seconds, every sentence with its time: where a ball game ends and s
 {"parts": [[5460, 6180]]}, the same of some stretches of it, from and to in seconds; {"edges": [[892.0, 1025.3]]}, the
 places KOTW stops it and brings it back: the words of the last seconds before each stop and of the first after each
 return, which say whether someone is cut off or a commercial left in (null for the side of an opening or an end that
-has none); and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the
-first words of each minute, the sentences that say where a show breaks, what time it is or what's coming, and the
-stretches with no words in them.
+has none); {"words": [[424, 456]]}, stretches from and to in seconds, every word of them placed to a tenth of a second by a
+larger recognizer, a line for each run of words with no pause in it, and how loud each half second is: where a break's
+edges belong, which the end of a sentence alone doesn't say; {"sides": [[442.8, "stop"]]}, the edges of what a drafted
+week plays, each heard for some seconds either side out of the bytes the radio itself loads it by (tools/mp3_marks.py):
+every word's place and how loud each fiftieth of a second is, counted from the edge, and what's heard of what plays alone,
+the last check before a week airs ("look" in place of "stop" or "return", with the loudness of four seconds either side:
+where should this one go?);
+and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the first words of
+each minute, the sentences that say where a show breaks, what time it is or what's coming, and the stretches with no
+words in them.
 
 The words go to the run's log and nowhere else. They are the broadcasters', their callers' and now and then a song's, and
 nothing here needs them once a show is known, so none of them is committed. Telephone numbers are blotted even there: a
@@ -29,27 +36,36 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'library'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'tools'))
+import mp3_marks as MM  # noqa: E402
 import survey as library  # noqa: E402  (its requests, and its readings of an item)
 
 archive = library.archive
 UA = 'radio-program-survey/1.0'
 # Whisper small.en, distilled (MIT licence), as faster-whisper reads it, at one commit of its repository
 MODEL, REVISION = 'Systran/faster-distil-whisper-small.en', 'ef77d90526ccd62cde3808ee70626a01e5cf83e4'
+# and for the words just either side of a break, the full medium.en (MIT licence too), slower, and surer of a word's place
+FINE, FINE_REVISION = 'Systran/faster-whisper-medium.en', 'a29b04bd15381511a9af671baec01072039215e3'
 SR = 16000
 OPENING, STRETCH, LATER = 150, 75, (0.35, 0.7)  # seconds of the opening, seconds of each later stretch, and how far in those start
 MINUTE = 60  # seconds of each stretch of a closer listen
 EDGE = 10  # seconds heard on either side of a stop
+SIDE, BESIDE, LOOK, ALONE = 12, 0.8, 4, 9  # and of one a drafted week has; how near it the sound's level is written down; and how much of what plays is heard alone
 CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
 CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
 FULLSTOP = re.compile(r"[.?!][\"')\]\u2019\u201d]*$")
 SHORTENED = re.compile(r"[A-Z]\.|(?:[ap]\.m|[A-Z]\.[A-Z]|mr|mrs|ms|dr|st|jr|sr|vs|rev|sgt|capt|col|gen|lt|prof|sen|gov|rep|ft|mt|etc)\.|.*\.\.\.", re.I)  # a full stop that needn't end a sentence
+APART = 0.25  # seconds between two words that end a run of them, in a stretch heard word by word
+MARKED = 2.5  # and seconds of one after which the next word's time is given, whether or not a sentence ends there
 BREATH, RUNS_ON = 0.5, 15  # seconds between two words that are a pause; and how long a sentence goes on without a full stop
-DIGIT = r'(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)'
-PHONE = re.compile(r'(?<!\d)(?:\+?1[-. ,]{1,2})?(?:\(?\d{3}\)?[-. ,]{0,2})?\d{3}[-. ,]{1,2}\d{4}(?!\d)|(?<!\d)\d{7,11}(?!\d)|\b' + DIGIT + r'(?:[-, ]+' + DIGIT + r'){6,}\b', re.I)
+DIGIT = r'(?:zero|oh|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)'
+PHONE = re.compile(r'(?<!\d)(?:\+?1[-. ,]{1,2})?(?:\(?\d{3}\)?[-. ,]{0,2})?\d{3}[-. ,]{1,2}\d{4}(?!\d)|(?<!\d)\d{7,11}(?!\d)|(?<!\d)\d(?:[-. ]\d){6,}(?!\d)|\b' + DIGIT + r'(?:[-, ]+' + DIGIT + r'){6,}\b', re.I)
+NUMERAL = re.compile(r'\d|\b' + DIGIT + r'\b', re.I)  # a word that could be part of one: no time goes in beside it, or the number would go unseen
 
 
 def blot(text):
@@ -93,9 +109,9 @@ def audio(ident, name, start, secs):
 
 
 class Listener:
-    def __init__(self):
+    def __init__(self, model=MODEL, revision=REVISION):
         from faster_whisper import WhisperModel
-        self.model = WhisperModel(MODEL, revision=REVISION, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
+        self.model = WhisperModel(model, revision=revision, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
 
     def hear(self, x):
         """What a stretch says, and the share of it that is speech."""
@@ -136,6 +152,67 @@ def edge(listener, ident, name, stop, back):
     return f"[{stamp(stop) if stop is not None else 'opens'} > {stamp(back) if back is not None else 'ends'}] " + ' || '.join(f'({x[1]:.0%}) {blot(x[0])}' if x else '-' for x in heard)
 
 
+def decoded(ident, name, folder):
+    """A whole recording as samples, played through from its start, so a second in it is that second whatever its bitrate
+    does (a jump into an MP3 of varying bitrate can land elsewhere: research/kotw/jumps.py)."""
+    import numpy as np
+    path, raw = os.path.join(folder, 'recording'), os.path.join(folder, 'samples')
+    subprocess.run(['curl', '-sSfL', '--retry', '4', '--retry-all-errors', '--max-time', '900', '-A', UA, '-o', path, archive.download_url(ident, name)], check=True)
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 's16le', raw], check=True)
+    return np.memmap(raw, np.int16, 'r')
+
+
+def closely(model, x, start, end):
+    """A stretch of a recording's samples to the word: its loudness each half second, in decibels below full scale, then a
+    line for each run of words, from when its first starts to when its last ends, and in it <when> the next sentence starts,
+    or the next word in one that has gone on for MARKED seconds."""
+    import numpy as np
+    stamp = lambda t: f'{int(t // 60)}:{t % 60:04.1f}'  # noqa: E731
+    y, half = np.array(x[int(start * SR):int(end * SR)], np.float32) / 32768, SR // 2
+    yield f'[{stamp(start)} loud] ' + ' '.join(f'{-20 * np.log10(max(1e-4, float(np.sqrt(np.mean(y[k:k + half] ** 2))))):.0f}' for k in range(0, len(y) - half + 1, half))
+    said, _ = model.transcribe(y, language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True)
+    words, run = [w for s in said for w in s.words or ()], []
+    for w, then in zip(words, [*words[1:], None], strict=False):  # none, in a stretch of nothing but music
+        run.append(w)
+        if then is None or then.start - w.end >= APART:
+            text, last = '', run[0].start
+            for v, u in zip(run, [*run[1:], None], strict=True):
+                text += v.word
+                if u and (FULLSTOP.search(v.word) or u.start - last >= MARKED) and not (NUMERAL.search(v.word) or NUMERAL.search(u.word)):
+                    text, last = f'{text} <{stamp(start + u.start)}>', u.start
+            yield f'[{stamp(start + run[0].start)}-{stamp(start + w.end)}] {blot(text.strip())}'
+            run = []
+
+
+def nearby(ident, name, kept, start, end, folder):
+    """A stretch of a recording as samples, from the bytes it lies between by its marks (kept) and no others, which is how
+    the radio loads one: a mark that's wrong shows here as it would on the air."""
+    import numpy as np
+    n, at, *on = MM.by_bytes(kept, start, end)
+    size, path, zero = on[1] if on[0] < 0 else sum(on), os.path.join(folder, 'stretch'), n * MM.MARK
+    subprocess.run(['curl', '-sSfL', '--retry', '4', '--retry-all-errors', '--max-time', '300', '-A', UA, '-r', f'{at}-{at + size - 1}', '-o', path, archive.download_url(ident, name)], check=True)
+    r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'mp3', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True, timeout=300)
+    return np.frombuffer(r.stdout, np.int16)[int((start - zero) * SR):int((end - zero) * SR)].astype(np.float32) / 32768
+
+
+def side(model, x, before, kind):
+    """What's heard around an edge that is `before` seconds into these samples: {"w": its words, each [when it starts, when
+    it ends, the word], "l": the level of each fiftieth of a second nearest it, "c": the words of the last seconds before a
+    stop or the first after a return with the rest taken away, as they air, so a word cut short shows}, times in hundredths
+    of a second from the edge, levels in decibels below full scale. Numbers are blotted where a telephone number is among
+    them."""
+    import numpy as np
+    said, _ = model.transcribe(x, language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True)
+    words = [w for s in said for w in s.words or ()]
+    hide = blot(''.join(w.word for w in words)) != ''.join(w.word for w in words)
+    at, beside = int(before * SR), LOOK if kind == 'look' else BESIDE
+    alone = {'stop': x[max(0, at - ALONE * SR):at], 'return': x[at:at + ALONE * SR]}.get(kind)
+    step, near = SR // 50, np.pad(x, SR)[int((before - beside + 1) * SR):int((before + beside + 1) * SR)]
+    return {**({} if alone is None else {'c': blot(' '.join(s.text.strip() for s in model.transcribe(alone, language='en', beam_size=5, condition_on_previous_text=False)[0]))}),
+            'w': [[round(100 * (w.start - before)), round(100 * (w.end - before)), '#' if hide and NUMERAL.search(w.word) else w.word.strip()] for w in words],
+            'l': [round(-20 * float(np.log10(max(1e-4, np.sqrt(np.mean(near[k:k + step] ** 2)))))) for k in range(0, len(near) - step + 1, step)]}
+
+
 def longest(md, named=''):
     """An item's longest recording that anyone may play, or the one of this name, or the longest of those with it in theirs."""
     can = [f for f in library.once(library.files(md)) if not f['private'] and named in f['name']]
@@ -145,7 +222,7 @@ def longest(md, named=''):
 def main(k, of):
     with open(os.path.join(HERE, 'listen.json'), encoding='utf-8') as f:
         todo = json.load(f)[-1][k - 1::of]
-    listener, t0 = Listener(), time.time()
+    listener, fine, t0 = None, None, time.time()
     for what, ident, *more in todo:
         ask = more[0] if more else {}
         try:
@@ -155,6 +232,22 @@ def main(k, of):
                 print(f'\n## {what} | {ident} | nothing in it plays', flush=True)
                 continue
             print(f'\n## {what} | {ident} | {library.item(md)["title"][:90]} | {f["name"][:90]} | {int(f["secs"] // 60)}:{int(f["secs"] % 60):02d}', flush=True)
+            if ask.get('words'):
+                fine = fine or Listener(FINE, FINE_REVISION).model
+                with tempfile.TemporaryDirectory() as folder:
+                    x = decoded(ident, f['name'], folder)
+                    for start, end in ask['words']:
+                        for line in closely(fine, x, max(0, start), min(end, len(x) / SR)):
+                            print(line, flush=True)
+                continue
+            if ask.get('sides'):
+                fine, kept = fine or Listener(FINE, FINE_REVISION).model, MM.known()[f"{ident}/{f['name']}"]
+                with tempfile.TemporaryDirectory() as folder:
+                    for t, kind in ask['sides']:
+                        start = max(0, t - SIDE)
+                        print(f'[{int(t // 60)}:{t % 60:05.2f} {kind}] {json.dumps(side(fine, nearby(ident, f["name"], kept, start, min(t + SIDE, f["secs"]), folder), t - start, kind), ensure_ascii=False)}', flush=True)
+                continue
+            listener = listener or Listener()
             if ask.get('edges'):
                 for stop, back in ask['edges']:
                     print(edge(listener, ident, f['name'], stop, back), flush=True)

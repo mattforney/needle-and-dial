@@ -185,7 +185,9 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   await page.selectOption('#rlStation', ''); await sleep(200);
   const tune = await page.evaluate(() => { const b = [...document.querySelectorAll('#rlBody .rl-call')].find((e) => e.getClientRects().length); if (!b) return null; b.focus(); return { key: b.dataset.tune }; });
   if (tune) await page.keyboard.press('Enter');
-  const tcall = tune && await page.evaluate((k) => window.SKY.STATIONS.find((S) => S.key === k).call, tune.key);
+  // 840 is two stations' place on the dial, each on the air in its own hours: KOTW's call letters, pressed after its
+  // sunset, tune to WEMP. So the station to expect is the one on the air there now.
+  const tcall = tune && await page.evaluate((k) => { const { STATIONS, holds } = window.SKY, at = STATIONS.find((S) => S.key === k); return STATIONS.find((S) => S.band === at.band && S.f === at.f && holds(S, Date.now() / 1000)).call; }, tune.key);
   check('Enter on a Radio Log call letters tunes that station', tune && (await until(async () => (await tuned()) === tcall, 6000)), 'tuned to ' + (await tuned()));
 
   // ---- Screen reader: the accessibility tree.
