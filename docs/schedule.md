@@ -575,9 +575,17 @@ catalogs hold no weeks yet.
   the instruments either side of each edge apart, with how loud each is and what each second sounds like, and every stop
   with anything sounding at it is looked at. It's right as the host's voice ends, even with the show's own music still
   playing under it (he passed five of the six such he heard). Where the host has named a record and it has started, the
-  stop goes before the naming; where the next thing on the tape cuts into a jingle's last chord, it goes before the
-  jingle, after the host's last word; and where the next thing cuts into a song, there's no stop there at all. An edge
-  moved is heard, spelled out and taken apart again where it now is.
+  stop goes before the naming; and where the next thing cuts into a song, there's no stop there at all. An edge moved is
+  heard, spelled out and taken apart again where it now is.
+- **A stop wants quiet.** Six of the 16 clips on the fifth page (24 Dec 2026) still sounded cut short. In three, a jingle
+  or a commercial starts right on the host's last word; in the others the host, or the station's own line, was going on.
+  Of the 96 stops Matt had heard by then, 45 of the 53 with the whole sound at least 12 dB under the show for a tenth of
+  a second before them passed, and 24 of the 43 without. So a stop goes where the host has finished, isn't going
+  straight on, and there is such a quiet. Without one it's right only on a break announced and finished ("right back
+  after this", the station's name). Where something starts on the last word, the stop goes after it, if that ends in a
+  quiet: a station's own forecast or scores and the line after them air whole, then the show stops with nothing left out
+  (a pair of the same second twice in `set`). Or there's no stop there, and the tape's own commercials air. A breath
+  after the last word gives a cut away too.
 - **A host who goes on hasn't taken a break.** The forecast, a score, the time or a prize, given between two records by
   the same voice, stays in, old as it is: the show was introduced with its town and year, and cutting in and out of
   someone's talk is what Matt hears as a mistake. A tape that itself cuts its host off is stopped a sentence sooner, if

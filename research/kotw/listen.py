@@ -24,7 +24,9 @@ knows no words, since the others write a word they can tell must be coming even 
 other side of the cut (Matt heard hosts cut off at stops the others had passed, 24 Dec 2026), with how loud it is; {"apart": [[442.8,
 "stop"]]}, the voices and the music there taken apart, how loud each is and what each second sounds like, speech, singing or
 music: is the host's voice in front at a stop, or a song that hasn't ended (Matt heard five stops in the middle of one that
-the others had passed, 24 Dec 2026)? {"pictures": [442.8]}, the sound for some seconds either side of each of those, drawn: where a
+the others had passed, 24 Dec 2026)? {"around": [[424, 456]]}, stretches from and to in seconds with all of that at once, for a
+break nobody has looked at yet: every word's place, the letters of the voices alone, how loud the voices and all the rest are
+each 25th of a second, what it sounds like, and the voices and the rest drawn; {"pictures": [442.8]}, the sound for some seconds either side of each of those, drawn: where a
 song really ends, or a voice runs on, which the words don't say (Matt heard two songs stopped short that way, 24 Dec 2026);
 and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the first words of
 each minute, the sentences that say where a show breaks, what time it is or what's coming, and the stretches with no
@@ -286,19 +288,41 @@ def edge_spelled(speller, x, before, kind):
             'l': [round(-20 * float(np.log10(max(1e-4, np.sqrt(np.mean(near[k:k + step] ** 2)))))) for k in range(0, len(near) - step + 1, step)]}
 
 
-class Parter:
-    """A sound's voices and its instruments told apart, and what each second of it sounds like."""
+class Namer:
+    """What each second of a sound is like: someone speaking, singing, music."""
 
     def __init__(self):
         import csv
 
         import onnxruntime
         from huggingface_hub import hf_hub_download
-        self.parter, self.namer = (onnxruntime.InferenceSession(hf_hub_download(m, f, revision=r), providers=['CPUExecutionProvider'])
-                                   for m, f, r in ((PARTER, 'htdemucs.onnx', PARTER_REVISION), (NAMER, 'yamnet.onnx', NAMER_REVISION)))
+        self.namer = onnxruntime.InferenceSession(hf_hub_download(NAMER, 'yamnet.onnx', revision=NAMER_REVISION), providers=['CPUExecutionProvider'])
         with open(hf_hub_download(NAMER, 'yamnet_class_map.csv', revision=NAMER_REVISION), encoding='utf-8', newline='') as f:
             named = [r['display_name'] for r in csv.DictReader(f)]
         self.kinds = [named.index(k) for k in KINDS]
+
+    def seconds(self, x, every=120):
+        """How much each second of these samples sounds like each of KINDS, in hundredths, a list for each."""
+        import numpy as np
+        n = -(-len(x) // SR)
+        heard = np.zeros((n, len(KINDS)))
+        for at in range(0, n, every):
+            got = self.namer.run(None, {'waveform': np.pad(x[at * SR:(at + every + 1) * SR].astype(np.float32), (0, SR))})[0][:, self.kinds]
+            for k, row in enumerate(got):  # it hears 0.96 s, from every 0.48
+                t = int(at + 0.48 * (k + 1))
+                if t < min(n, at + every):
+                    heard[t] = np.maximum(heard[t], row)
+        return np.round(100 * heard).astype(int).T.tolist()
+
+
+class Parter(Namer):
+    """A sound's voices and its instruments told apart, and what each second of it sounds like."""
+
+    def __init__(self):
+        import onnxruntime
+        from huggingface_hub import hf_hub_download
+        super().__init__()
+        self.parter = onnxruntime.InferenceSession(hf_hub_download(PARTER, 'htdemucs.onnx', revision=PARTER_REVISION), providers=['CPUExecutionProvider'])
 
     def apart(self, x):
         """Left and right samples as two sounds, (the voices, all the rest), taken a piece at a time, each fading into the next."""
@@ -328,16 +352,42 @@ def edge_apart(parter, x, before):
     the last, from NAMED seconds before the edge to as many after it, "a": the same of the voices alone, "pv" and "pm": the
     two drawn, as picture() does it}."""
     import numpy as np
-
-    def slower(y):
-        n = round(len(y) * SR / HIFI)
-        return np.fft.irfft(np.fft.rfft(y)[:n // 2 + 1], n) * n / len(y)
-
     parts = [slower(y) for y in parter.apart(x)]
-    step, first, last = SR // 25, int((before - NAMED[0]) * SR), int((before + NAMED[1]) * SR)
+    first, last = int((before - NAMED[0]) * SR), int((before + NAMED[1]) * SR)
     near = lambda y: np.pad(y, (max(0, -first), max(0, last - len(y))))[max(0, first):max(0, first) + last - first]  # noqa: E731
-    return {**{k: [round(-20 * float(np.log10(max(1e-4, np.sqrt(np.mean(y[j:j + step] ** 2)))))) for j in range(0, len(y) - step + 1, step)] for k, y in zip('vm', parts, strict=True)},
+    return {**{k: levels(y) for k, y in zip('vm', parts, strict=True)},
             'k': parter.names(near(slower(x.mean(0)))), 'a': parter.names(near(parts[0])), 'pv': picture(parts[0]), 'pm': picture(parts[1])}
+
+
+def slower(y):
+    """Samples taken HIFI a second, SR a second."""
+    import numpy as np
+    n = round(len(y) * SR / HIFI)
+    return np.fft.irfft(np.fft.rfft(y)[:n // 2 + 1], n) * n / len(y)
+
+
+def levels(y, per=25):
+    """How loud samples are, per times a second, in decibels below full scale."""
+    import numpy as np
+    step = SR // per
+    return [round(-20 * float(np.log10(max(1e-4, np.sqrt(np.mean(y[j:j + step] ** 2)))))) for j in range(0, len(y) - step + 1, step)]
+
+
+def heard_apart(model, speller, parter, x, start):
+    """All that's heard in a stretch of a recording (left and right samples, HIFI a second, from `start` seconds into it),
+    where a show goes to a break or comes back from one: {"w": its words, each [when it starts, when it ends, the word],
+    "s": the letters of its voices alone, the same, "v" and "m": how loud the voices are, and all the rest, each 25th of a
+    second, "k": what each 0.96 s sounds like, EACH after the last, and "a": the same of the voices alone}; and the voices
+    and the rest drawn, as picture() does it: where one tune is cut into another, which their levels alone may not show."""
+    voices, rest = (slower(y) for y in parter.apart(x))
+    mix = slower(x.mean(0)).astype(voices.dtype)
+    said, _ = model.transcribe(mix.astype('float32'), language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True)
+    words = [w for s in said for w in s.words or ()]
+    hide = blot(''.join(w.word for w in words)) != ''.join(w.word for w in words)
+    shown = lambda w: '#' if hide and NUMERAL.search(w) else w.strip()  # noqa: E731
+    return {'w': [[round(start + w.start, 2), round(start + w.end, 2), shown(w.word)] for w in words],
+            's': [[round(start + a, 2), round(start + b, 2), shown(w)] for a, b, w, _sure in speller.spell(voices.astype('float32'))],
+            'v': levels(voices), 'm': levels(rest), 'k': parter.names(mix), 'a': parter.names(voices)}, picture(voices), picture(rest)
 
 
 def picture(x):
@@ -401,6 +451,16 @@ def main(k, of):
                         start = max(0, t - PARTED[0])
                         x = nearby(ident, f['name'], kept, start, min(t + PARTED[1], f['secs']), folder, HIFI, 2)
                         print(f'[{int(t // 60)}:{t % 60:05.2f} {kind} apart {t - start:.2f}] {json.dumps(edge_apart(parter, x, t - start))}', flush=True)
+                continue
+            if ask.get('around'):
+                fine, speller, parter = fine or Listener(FINE, FINE_REVISION).model, speller or Speller(), parter or Parter()
+                kept = MM.known()[f"{ident}/{f['name']}"]
+                with tempfile.TemporaryDirectory() as folder:
+                    for start, end in ask['around']:
+                        start, end = max(0, start), min(end, f['secs'])
+                        got, *drawn = heard_apart(fine, speller, parter, nearby(ident, f['name'], kept, start, end, folder, HIFI, 2), start)
+                        at = f'{int(start // 60)}:{start % 60:05.2f} to {int(end // 60)}:{end % 60:05.2f}'
+                        print(f'[{at} apart] {json.dumps(got, ensure_ascii=False, separators=(",", ":"))}\n[{at} voices] {drawn[0]}\n[{at} rest] {drawn[1]}', flush=True)
                 continue
             if ask.get('pictures'):
                 kept = MM.known()[f"{ident}/{f['name']}"]

@@ -106,8 +106,53 @@ check(P.seams_from([(1000, 1010), (1900, 1920)], 3000) == ([0.0, 1000.0, 1900.0]
 nt3 = P.night('m', 'n.mp3', 8550, 'A night', [0, 2700, 5600], (), marks=[900.0, 2000.0, 2690.0, 3400.0, 4700.0])
 check([float(x['e'].split('|')[4]) for x in nt3][:6] == [900.0, 2000.0, 2700.0, 3400.0, 4700.0, 5600.0],
       f"each hour's segments end at its own breaks nearest their places: {[x['e'] for x in nt3][:6]}")
-# Imus as KCAA carried it: KCAA's breaks found from what Matt heard (research/wemp/imus_heard.json) and cut
 H = 3600
+# Any show on its own breaks, as checked (research/wemp/breaks.json): an hour's breaks as near alike as they come, one of them
+# at the half hour for its news, none under a minute, or over eight unless there's so little talk that the top's is as long
+# (and half an hour's talk in three segments: four minutes, the news in the middle of twelve, and twelve at the top)
+def breaks_of(lens):
+    due = P.dues_of(lens)
+    return due, [(d + n, then) for d, n, then in zip(due, lens, due[1:], strict=False)]
+for lens in ([700, 500, 500, 460], [600, 500, 420, 300, 340], [500, 400, 400, 400, 400], [1250, 1250], [300, 900, 900], [615, 615, 615]):
+    due, gaps = breaks_of(lens)
+    top = H + due[0] - due[-1] - lens[-1]
+    check(due[0] == 360 and top >= 419 and all(59 <= b - a <= max(481, top + 1) for a, b in gaps), f'{lens}: from :06, over by :59, its breaks one to eight minutes, or as long as the top of the hour\'s: {due}')
+    check(any(a <= 1860 and b - max(a, 1790) >= 180 for a, b in gaps), f'{lens}: a break at the half hour that holds its news: {gaps}')
+due, gaps = breaks_of([1400, 900, 700])
+check(abs(gaps[0][1] - gaps[0][0] - 90) <= 1 and abs(gaps[1][1] - gaps[1][0] - 90) <= 1, f'no room for the news at the half hour: the breaks alike: {gaps}')
+check(P.dues_of([2000]) == [360] and P.dues_of([600] * 5) == [360, 1020, 1680, 2340, 3000], 'one segment from :06; talk that fills the hour, a minute a break')
+# A night in one recording, shared out to hours of it
+halves = [[0, 1], [2, 3], [4, 5], [6, 7]]
+check(P.in_hours([1200, 1300, 1250, 1250, 1200, 1300, 1300, 1200], 4) == P.in_hours([1440] * 8, 4) == halves, 'a night of eight halves: four hours')
+check(P.in_hours([1261] * 7, 4) == halves, f'one short: from the top again after it, and no hour half empty: {P.in_hours([1261] * 7, 4)}')
+check(P.in_hours([1300] * 8 + [400], 4) == [[0, 1], [2, 3], [4, 5], [6, 7, 8]] and P.in_hours([1270] * 23, 4) == halves, 'its last few minutes kept where the hours hold them; a night twice as long as its slot, its first half')
+check(P.in_hours([900, 400, 1200, 300, 2300, 700, 1700], 3) == [[0, 1, 2], [3, 4], [5, 6]], f'each hour as near alike as they come: {P.in_hours([900, 400, 1200, 300, 2300, 700, 1700], 3)}')
+check(P.in_hours([1000, 3300, 1000], 3) is None, 'a segment no hour holds')
+# A day of hour files, and a night in one: whole but for its breaks, an opening that isn't the show's left out, again from the top
+known = {('it', 'h1.mp3'): (2200.5, [[600.25, 604], [1500, 1500]]), ('it', 'h2.mp3'): (2100, [[0, 12.5], [900, 1000]]), ('n', 'n.mp3'): (7400, [[1200, 1210], [2500, 2500], [3700, 3720], [5000, 5000], [6200, 6200]])}
+pd = P.on_breaks([('it', 'h1.mp3', 'Monday, part 1 of 2'), ('it', 'h2.mp3', 'Monday, part 2 of 2')], known, 3)
+check([x['e'].split('|')[3:] for x in pd] == [['0', '600.25'], ['604', '1500'], ['1500', '2200.5'], ['12.5', '900'], ['1000', '2100']] + [['0', '600.25'], ['604', '1500'], ['1500', '2200.5']], f"a day on its breaks: {[x['e'] for x in pd]}")
+check([x['due'] // 3600 for x in pd] == [0] * 3 + [1] * 2 + [2] * 3 and pd[5]['e'].split('|')[2] == 'Monday, part 1 of 2 (again, from the top)', 'an hour of it to an hour, the third the first again')
+pn = P.on_breaks([('n', 'n.mp3', 'x')], known, 4)
+check([x['due'] // 3600 for x in pn] == [0, 0, 1, 1, 2, 2, 3, 3] and [x['e'].split('|')[3] for x in pn[::2]] == ['0', '2500', '5000', '0'], f"a night on its breaks: {[(x['due'], x['e']) for x in pn]}")
+check(P.on_breaks([('it', 'h1.mp3', 'x'), ('it', 'h3.mp3', 'x')], known, 2) is None and P.on_breaks([], known, 2) is None, 'a recording not checked: the day as it was')
+# A week's slots laid out on them: a weekday's hours, a station's air in its own time, a night split between Sunday and Monday
+known |= {('k', 'k.mp3'): (7200, [[0, 360], [1000.25, 1200], [3300, 4000]]), ('m', 'm.mp3'): (8400, [[1300, 1310], [2800, 2800], [4100, 4110], [5600, 5600], [7000, 7010]])}
+slots = [{'a': 0, 'e': H, 'sh': 'mitdbell', 'dt': 'd0', 'p': [{'i': 'm', 'e': 'm.mp3|8400|x|5600|8400', 'due': 360}]},
+         {'a': 15 * H, 'e': 18 * H, 'sh': 'limbaugh', 'dt': 'd1', 'p': [{'i': 'it', 'e': 'h1.mp3|2200|one', 'due': 360}, {'i': 'it', 'e': 'h2.mp3|2100|two|0|900', 'due': 3960}, {'i': 'it', 'e': 'h2.mp3|2100|two|900|2100', 'due': 5000}, {'i': 'it', 'e': 'h1.mp3|2200|one (again, from the top)', 'due': 7560}]},
+         {'a': 30 * H, 'e': 34 * H, 'sh': 'imus', 'dt': 'd2', 'p': [{'i': 'k', 'e': 'k.mp3|7200|air|361|7200', 'due': 361}]},
+         {'a': 40 * H, 'e': 44 * H, 'sh': 'c2c', 'dt': 'd3', 'p': [{'i': 'n', 'e': 'other.mp3|7400|x'}]},
+         {'a': 6 * 24 * H + 22 * H, 'e': 7 * 24 * H, 'sh': 'mitdbell', 'dt': 'd4', 'p': [{'i': 'm', 'e': 'm.mp3|8400|x|0|2800', 'due': 360}]},
+         {'a': 53 * H, 'e': 57 * H, 'sh': 'c2c', 'dt': 'd5', 'p': [{'i': 'n', 'e': 'n.mp3|7400|x (replay)'}, {'i': 'n', 'e': 'n.mp3|7400|x|0|3000'}]}]
+laid = P.relaid(slots, known)
+check([s['dt'] for s in laid] == ['d0', 'd1', 'd2', 'd4', 'd5'] and slots[3]['p'] == [{'i': 'n', 'e': 'other.mp3|7400|x'}], f"the days checked, and no other: {[s['dt'] for s in laid]}")
+check([x['e'].split('|')[2] for x in slots[1]['p']] == ['one'] * 3 + ['two'] * 2 + ['one (again, from the top)'] * 3, f"each file's own title: {[x['e'] for x in slots[1]['p']]}")
+check([(x['due'], x['e'].split('|')[3:]) for x in slots[2]['p'][:3]] == [(360, ['360', '1000.25']), (1200, ['1200', '3300']), (4000, ['4000', '7200'])] and slots[2]['p'][3]['due'] == 7560,
+      f"a station's air keeps its place in the hour: {[(x['due'], x['e']) for x in slots[2]['p']]}")
+check([x['e'].split('|')[3] for x in slots[4]['p']] == ['0', '1310', '2800', '4110'] and all(0 <= x['due'] < 2 * H for x in slots[4]['p']), f"Sunday's two hours: {[(x['due'], x['e']) for x in slots[4]['p']]}")
+check([x['due'] // H for x in slots[5]['p']] == [0, 0, 1, 1, 2, 2, 3, 3] and [x['e'].split('|')[2] for x in slots[5]['p']] == ['x (replay)'] * 6 + ['x (replay) (again, from the top)'] * 2, f"a replay whose piece from the top was titled another way: one recording all the same: {[(x['due'], x['e']) for x in slots[5]['p']]}")
+check([x['e'].split('|')[3] for x in slots[0]['p']] == ['5600', '7010'] and slots[0]['p'][0]['due'] == 360, f"and Monday's first, the night's third: {[(x['due'], x['e']) for x in slots[0]['p']]}")
+# Imus as KCAA carried it: KCAA's breaks found from what Matt heard (research/wemp/imus_heard.json) and cut
 
 
 def morning(i, dt, rec, sil=()):

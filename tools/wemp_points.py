@@ -45,9 +45,16 @@ from the joins he heard, two segments an hour, laid out as night() lays an hour.
 RM World Travel (Matt's notes of 17 Dec 2026): an hour a file (45:36), its three breaks of commercials at the same
 seconds every week and a fourth cut out of the recording; pods_cuts() finds the commercials he cut in each Saturday's
 hours, hour_points() lays an hour out on its own points.
+
+Any show whose recordings have been listened through (24 Dec 2026): a show stops only where it takes a break itself, never
+in the middle of a sentence or a song (Matt's marks on KOTW's clips, 23 and 24 Dec 2026), and of 56 of WEMP's stops 22
+did. research/wemp/breaks.json has each recording's own breaks, from its last word before one to its first sound after it,
+as checked with the voice and the music taken apart; on_breaks() lays a day out on them, whatever show it is.
 """
 import datetime, gzip, json, os
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BREAKS = os.path.join(ROOT, 'research', 'wemp', 'breaks.json')  # each recording's own breaks, as checked
 TOP_BACK = 360  # the show comes back from the top of the hour's break at :06
 HARD_END, LAST_END = 1770, 3540  # the segment before the hard break ends at :29:30, the hour's last at :59
 HARD_AT, HARD_NEAR = 1140, 150  # the hard break's sting: the one nearest 19:00 into the hour's file, within 2:30 of it
@@ -55,6 +62,7 @@ R_MIN = 0.4  # a match this good is the sting
 EDGE = 8  # a sting ending this near a file's start or end makes no break (the one closing the hour ends with the file)
 MIN_BREAK = 60
 HOUR = 3600
+AGAIN = ' (again, from the top)'  # what a piece's title says where the slot plays the show again
 FPS = 8000 / 256  # research/wemp/stings.py's frames a second
 
 
@@ -209,7 +217,7 @@ def joined(item, f, secs, title, joins, hours, per_hour=2):
         k = h % n
         seg = ends[k * per_hour:(k + 1) * per_hour]
         a = ends[k * per_hour - 1] if k else 0.0
-        t = title + (' (again, from the top)' if h >= n else '')
+        t = title + (AGAIN if h >= n else '')
         lens, x = [], a
         for c in seg:
             lens.append(c - x)
@@ -242,6 +250,132 @@ def hour_points(item, f, secs, title, cut, joins, h):
              'due': round(h * HOUR + TOP_BACK + a - lead + share * sum(1 for j in joins if j <= a))} for a, b in pieces]
 
 
+TALK = 2620  # seconds of a night's show an hour of the slot holds, about, as Coast to Coast AM's own clock left it
+HALF, HALF_NEEDS = (1790, 1845), 200  # a break has the half hour's news if it's on before :31 and this long from :29:50 (src/engine/06-talk.js)
+
+
+def load_breaks(path=BREAKS):
+    """Each recording's own breaks, as checked: {(item, file): (seconds, [[stop, return], ...])}, how long it is and where it
+    stops and comes back, seconds into it, one from 0 or to its end where it opens or closes on something else. {} without
+    the file."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as f:
+        return {(i, fn): (v['d'], v['set']) for i, fs in json.load(f).items() if i != '_' for fn, v in fs.items()}
+
+
+def dues_of(lens):
+    """Each segment's due in its hour, from :06 to :59, its breaks and the top of the hour's after it as near alike as they
+    come with one of them at the half hour, where its news goes; whatever the talk leaves where there's no room for that.
+    None is shorter than MIN_BREAK, the hour running over. An hour with little talk ends sooner than :59, so that the top of
+    the hour's break takes its share."""
+    n, talk = len(lens) - 1, sum(lens)
+    if n < 1:
+        return [TOP_BACK] * len(lens)
+    least_top = HOUR + TOP_BACK - LAST_END
+    even = max(MIN_BREAK, min((HOUR - talk - least_top) / n, (HOUR - talk) / (n + 1)))
+    want = max(even, least_top)  # and of the top of the hour's
+    best = (float('inf'), [even] * n)
+    for k in range(n):  # the break after segment k at the half hour: those before it alike, and those after it
+        after = n - k - 1
+        for before in range(MIN_BREAK, HOUR, 10) if k else (0,):
+            end = TOP_BACK + sum(lens[:k + 1]) + k * before
+            if end > HALF[1]:
+                break
+            for half in range(int(-(-(max(HALF[0] - end, 0) + HALF_NEEDS) // 10)) * 10, HOUR, 10):
+                left = HOUR - talk - k * before - half  # for the breaks after it and the top of the hour's
+                if left < least_top + after * MIN_BREAK:
+                    break
+                each = max(MIN_BREAK, min((even + left - want) / (1 + after), (left - least_top) / after)) if after else 0
+                cost = k * (before - even) ** 2 + (half - even) ** 2 + after * (each - even) ** 2 + (left - after * each - want) ** 2
+                best = min(best, (cost, [before] * k + [half] + [each] * after))
+    due = [float(TOP_BACK)]
+    for length, gap in zip(lens, best[1], strict=False):
+        due.append(due[-1] + length + gap)
+    return [round(d) for d in due]
+
+
+def in_hours(lens, hours):
+    """A night's segments shared out to its slot's hours, in order, and again from the top once it's over: each hour as near
+    TALK as they come, none more than an hour takes with its breaks, and the night's end not lost if the hours can hold it.
+    [[index, ...], ...], an index past the last segment's one heard again. None where a segment is too long for an hour."""
+    most, n = LAST_END - TOP_BACK, len(lens)
+    again = lens * (1 + hours * (most // max(1, int(sum(lens))) + 1))
+    best = {0: (0.0, [])}  # segments used: (the cost, each hour's)
+    for _ in range(hours):
+        then = {}
+        for i, (cost, had) in best.items():
+            for j in range(i + 1, len(again) + 1):
+                talk = sum(again[i:j])
+                if talk + MIN_BREAK * (j - i - 1) > most:
+                    break
+                new = cost + (talk - TALK) ** 2
+                if j not in then or new < then[j][0]:
+                    then[j] = (new, [*had, list(range(i, j))])
+        best = then
+    if not best:
+        return None
+    lost = lambda j: min(sum(lens[j:]), TALK) if j < n else 0  # noqa: E731  (of the night's own end; a night far longer than its slot loses it anyway)
+    return min((cost + lost(j) ** 2, had) for j, (cost, had) in best.items())[1]
+
+
+def on_breaks(files, breaks, hours):
+    """A day's recordings stopped only at the show's own breaks: files [(item, file, title)] in order, an hour of the show
+    each, or one that is the whole of it; breaks as load_breaks() gives them; hours the slot's. An hour of the show to an hour
+    of the slot, laid out by dues_of(); the slot's hours past the show's play it again, from the top. The catalog's pieces,
+    or None where a recording's breaks haven't been checked, or leave a segment longer than an hour holds."""
+    if not files or any((i, f) not in breaks for i, f, _title in files):
+        return None
+    kept = [[(i, f, secs, t, a, b) for a, b in kept_of(cut, secs)] for i, f, t in files for secs, cut in [breaks[i, f]]]
+    if len(files) == 1 and hours > 1:
+        night = kept[0]
+        shared = in_hours([b - a for *_, a, b in night], hours)
+        if not shared:
+            return None
+        plays = [[(night[k % len(night)], k >= len(night)) for k in group] for group in shared]
+    else:
+        plays = [[(x, h >= len(kept)) for x in kept[h % len(kept)]] for h in range(hours)]
+    out = []
+    for h, hour in enumerate(plays):
+        for ((i, f, secs, t, a, b), again), due in zip(hour, dues_of([x[5] - x[4] for x, _ in hour]), strict=True):
+            out.append({'i': i, 'e': f"{f}|{round(secs)}|{t}{AGAIN if again else ''}|{exact(a)}|{exact(b)}", 'due': h * HOUR + due})
+    return out
+
+
+IN_TIME = ('imus', 'nye')  # a station's air as it was, its breaks in it: what's left once they're cut keeps its place in the hour
+NIGHT_OF = {'mitdbell': 3}  # a night split between two slots, Sunday's from 10 PM and Monday's first hour: its hours
+
+
+def relaid(slots, breaks):
+    """A week's slots with each day whose recordings' own breaks have been checked (load_breaks()) laid out on them, in place
+    of what it was drafted with: in the slots themselves. Returns the slots so laid."""
+    done = []
+    for s in slots:
+        titles = {}
+        for p in s['p']:
+            f, _, t, *_ = p['e'].split('|')
+            titles.setdefault((p['i'], f), t.replace(AGAIN, ''))
+        files = [(*k, t) for k, t in titles.items()]
+        hours = round((s['e'] - s['a']) / HOUR)
+        if s['sh'] in IN_TIME:
+            (i, f, title), known = files[0], len(files) == 1 and breaks.get(files[0][:2])
+            own = cut_pieces(i, f, known[0], title, known[1], hours) if known else None
+        else:
+            own = on_breaks(files, breaks, NIGHT_OF.get(s['sh'], hours))
+        if own and s['sh'] in NIGHT_OF:
+            first = (NIGHT_OF[s['sh']] - hours) * HOUR if s['a'] == 0 else 0
+            own = [dict(x, due=x['due'] - first) for x in own if first <= x['due'] < first + hours * HOUR]
+        if own:
+            s['p'] = own
+            done.append(s)
+    return done
+
+
+def exact(x):
+    """A position for a piece's line to the hundredth of a second, where a break was placed to it."""
+    return f'{x:.2f}'.rstrip('0').rstrip('.')
+
+
 def num(x):
     """A position for a piece's line: whole seconds bare, else a tenth."""
     return str(int(x)) if float(x) == int(x) else f'{x:.1f}'
@@ -268,7 +402,7 @@ def pieces(item, files, stings, hours):
             lens.append(c - a)
             a = c
         dues = hour_dues(lens, hard_of(ends, length))
-        t = title + (' (again, from the top)' if h >= len(files) else '')
+        t = title + (AGAIN if h >= len(files) else '')
         a = 0.0
         for c, d in zip(ends, dues, strict=True):
             out.append({'i': item, 'e': f'{f}|{round(secs)}|{t}|{num(a)}|{num(c)}', 'due': h * HOUR + d})
@@ -470,8 +604,8 @@ def cut_pieces(item, f, secs, title, cut, hours):
     span = -(-keep[-1][1] // HOUR)  # the hours of the file that air
     out = []
     for n in range(-(-hours // int(span))):
-        t = title + (' (again, from the top)' if n else '')
-        out += [{'i': item, 'e': f'{f}|{round(secs)}|{t}|{num(round(a, 1))}|{num(round(b, 1))}', 'due': round(n * span * HOUR + a)}
+        t = title + (AGAIN if n else '')
+        out += [{'i': item, 'e': f'{f}|{round(secs)}|{t}|{exact(a)}|{exact(b)}', 'due': round(n * span * HOUR + a)}
                 for a, b in keep if n * span * HOUR + a < hours * HOUR]
     return out
 
