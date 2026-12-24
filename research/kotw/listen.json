@@ -2907,5 +2907,18 @@
 ["gmc", "wjzm010515gmc", {"file": "wjzm010515gmc.mp3", "around": [[6172, 6200], [6866, 6894]]}],
 ["standard", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "around": [[6858, 6886]]}],
 ["turner", "tennessee-valley-spotlight-12-20-21-and-122721", {"file": "Tennessee Valley Spotlight.mp3", "around": [[2818, 2846]]}]
+],
+[
+["gmc", "Wjzm123013gmc", {"file": "wjzm123013gmc.mp3", "around": [[6560, 6588], [6586, 6602], [6735, 6763]]}],
+["gmc", "Wjzm123013gmc", {"file": "wjzm123013gmc.mp3", "around": [[6761, 6789], [6787, 6815]]}],
+["gmc", "Wjzm123013gmc", {"file": "wjzm123013gmc.mp3", "around": [[6813, 6841], [6836, 6860]]}],
+["gmc", "Wjzm123113gmc", {"file": "wjzm123113gmc.mp3", "around": [[9983, 10011], [10009, 10037]]}],
+["gmc", "Wjzm123113gmc", {"file": "wjzm123113gmc.mp3", "around": [[10035, 10063], [10061, 10089]]}],
+["gmc", "Wjzm123113gmc", {"file": "wjzm123113gmc.mp3", "around": [[10087, 10115], [10113, 10141], [10128, 10151.9]]}],
+["gmc", "Wjzm123013gmc", {"file": "wjzm123013gmc.mp3", "spelled": [[8843.45, "stop"]]}],
+["gmc", "Wjzm123113gmc", {"file": "wjzm123113gmc.mp3", "spelled": [[9993.75, "stop"]]}],
+["gmc", "Wjzm010314gmc", {"file": "wjzm010314gmc.mp3", "spelled": [[8766.1, "stop"]]}],
+["wlng", "chuck-mackin-wlng-fm-sag-harbor-ny-february-16-2015-unscoped", {"file": "Chuck Mackin, WLNG-FM Sag Harbor, NY February 16, 2015 Pt.1 (Unscoped).mp3", "spelled": [[1428.64, "stop"], [1428.64, "return"], [3429.2, "stop"], [3429.34, "return"]]}],
+["coaches", "HSCS01052019", {"file": "HSCS 01-05-2019.mp3", "spelled": [[3611.5, "stop"]]}]
 ]
 ]
