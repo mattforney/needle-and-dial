@@ -457,7 +457,7 @@ catalogs hold no weeks yet.
   them), what's left due where it was; her Midnight in the Desert night of 2 Jan 2018, its breaks cut out of the
   recording, on the joins Matt heard (his notes of 17 Dec 2026), an hour of hers to an hour of the slot from :06,
   her half-hour break between its two segments, the last ending at :59. Until a
-  show's own clock is in hand, its clock is WEMP's
+  show's own clock is in hand, or the breaks in its recordings are (Where WEMP's shows stop, below), its clock is WEMP's
   breaks (the top, the bottom with the half hour's news, and 2:10 before the hour, as Coast to Coast AM's) and two
   floats from :12 and :42 that take the rest of the hour, so an hour holds what an hour of the show holds in its
   recordings, kept between 35 and 45 minutes. A short day plays again from the top, as Bell's nights do.
@@ -504,6 +504,27 @@ catalogs hold no weeks yet.
   is in the catalog. `research/wemp/week.md` is the last week drafted, for reading. Drafted one week at a time, a week's
   choices can differ from what one run over several weeks gives: the run picks the first week's Monday midnight hour
   after its own Sundays, and a week drafted alone picks it first, so its Sundays keep clear of it.
+- **Where WEMP's shows stop** (24 Dec 2026). Matt's marks on KOTW's clips, that day and the night before, gave the rule: a
+  show never stops or comes back in the middle of a segment, a sentence, a song or a commercial. Of 56 of WEMP's stops
+  heard that afternoon, 22 did. A show on a clock stops at the pause nearest a mark, often in the middle of a word, and
+  two on points of their own, Midnight in the Desert and the Kingdom of Nye, had been cut where their breaks weren't. So
+  a week's recordings are listened through before it airs, and each show stops only where it takes a break itself.
+  - `research/wemp/breaks.json` has those places in each recording, as checked, to a hundredth of a second: [where the
+    show stops, where it comes back], next to each other where the breaks are already cut out of the tape. Where a tape
+    ends in the middle of a sentence, the show ends at its last break instead, or on the last line that's finished
+    and followed by silence. [How they're found](weekly.md#where-its-shows-stop) is part of making the week.
+  - A day whose recordings all have theirs is laid out on them, whatever its draft above made of it (`relaid()` in
+    `tools/wemp_points.py`). The stretches between are shared out to the slot's hours, in order: an hour of the show to an
+    hour where its recordings come an hour at a time, or else as near 43:40 of talk to each as they come, and from the top
+    again where the show runs short. In each hour the first is due at :06 and the last ends by :59. The breaks between are
+    a minute or more and as near alike as they can be with one at the half hour that holds its news, unless that one would
+    then last over 12 minutes.
+  - Imus's stretches and the Kingdom of Nye's keep their own times in the hour, KCAA's breaks and Heather Wade's becoming
+    WEMP's, unless that would leave a break that long, as on 30 Dec 2010, when KCAA ran a quarter of an hour of
+    its own news at a time: then each hour's breaks are alike.
+  - A day with a recording not listened through yet stays as drafted. The run and `research/wemp/week.md` name each one.
+  - Matt checks a week by a page of clips, as he does KOTW's (Checking it, below): `listen/wemp.html` in the 840 preview,
+    about 40 of its stops, or those `research/wemp/clips.json` names on the preview's branch.
 - **KOTW's lineup** (Matt's calls of 9 to 12 Dec 2026, and of 22 Dec on the six questions in the doc "KOTW's daytime
   lineup"), Central: a small town's full-service station, made of other small towns' own shows, music for much of the
   day. `blocks()` in `tools/kotw_week.py` is the week, as the season and the sun have it, and `tools/kotw_shows.py` says
@@ -637,7 +658,8 @@ catalogs hold no weeks yet.
   `research/kotw/played.js` records what each half of each clip really sounds like in a browser, and the radio itself at
   a few of its stops and returns and through a few short shows, and finds it in the recording, to say to a twentieth of
   a second where it starts and stops (`played_1` to `played_6`, Edge and Chrome on Windows among them; `played_7` to
-  `played_12` do the radio alone).
+  `played_12` do the radio alone). For WEMP's page and its shows it's `aired_5` to `aired_8`, and `played_19` to
+  `played_24`.
 - **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
   `src/engine/06-sun.js` says which has 840 at a moment. The page's dial, seek, presets, rows and tuning see only the
   station that has it, so 840 changes hands on its own: a listener on 840 hears one station stop and the other start,

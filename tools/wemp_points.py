@@ -252,6 +252,7 @@ def hour_points(item, f, secs, title, cut, joins, h):
 
 TALK = 2620  # seconds of a night's show an hour of the slot holds, about, as Coast to Coast AM's own clock left it
 HALF, HALF_NEEDS = (1790, 1845), 200  # a break has the half hour's news if it's on before :31 and this long from :29:50 (src/engine/06-talk.js)
+LONGEST = 720  # seconds: no break is stretched past this for the half hour's news, or left longer in a recording of a station's own air
 
 
 def load_breaks(path=BREAKS):
@@ -264,11 +265,12 @@ def load_breaks(path=BREAKS):
         return {(i, fn): (v['d'], v['set']) for i, fs in json.load(f).items() if i != '_' for fn, v in fs.items()}
 
 
-def dues_of(lens):
+def dues_of(lens, half=True):
     """Each segment's due in its hour, from :06 to :59, its breaks and the top of the hour's after it as near alike as they
-    come with one of them at the half hour, where its news goes; whatever the talk leaves where there's no room for that.
-    None is shorter than MIN_BREAK, the hour running over. An hour with little talk ends sooner than :59, so that the top of
-    the hour's break takes its share."""
+    come with one of them at the half hour, where its news goes; whatever the talk leaves where there's no room for that, or
+    where it would take a break longer than LONGEST. None is shorter than MIN_BREAK, the hour running over. An hour with
+    little talk ends sooner than :59, so that the top of the hour's break takes its share. With half False the half hour
+    isn't looked to."""
     n, talk = len(lens) - 1, sum(lens)
     if n < 1:
         return [TOP_BACK] * len(lens)
@@ -276,7 +278,7 @@ def dues_of(lens):
     even = max(MIN_BREAK, min((HOUR - talk - least_top) / n, (HOUR - talk) / (n + 1)))
     want = max(even, least_top)  # and of the top of the hour's
     best = (float('inf'), [even] * n)
-    for k in range(n):  # the break after segment k at the half hour: those before it alike, and those after it
+    for k in range(n if half else 0):  # the break after segment k at the half hour: those before it alike, and those after it
         after = n - k - 1
         for before in range(MIN_BREAK, HOUR, 10) if k else (0,):
             end = TOP_BACK + sum(lens[:k + 1]) + k * before
@@ -284,7 +286,7 @@ def dues_of(lens):
                 break
             for half in range(int(-(-(max(HALF[0] - end, 0) + HALF_NEEDS) // 10)) * 10, HOUR, 10):
                 left = HOUR - talk - k * before - half  # for the breaks after it and the top of the hour's
-                if left < least_top + after * MIN_BREAK:
+                if left < least_top + after * MIN_BREAK or half > max(LONGEST, even + 10):
                     break
                 each = max(MIN_BREAK, min((even + left - want) / (1 + after), (left - least_top) / after)) if after else 0
                 cost = k * (before - even) ** 2 + (half - even) ** 2 + after * (each - even) ** 2 + (left - after * each - want) ** 2
@@ -342,8 +344,22 @@ def on_breaks(files, breaks, hours):
     return out
 
 
-IN_TIME = ('imus', 'nye')  # a station's air as it was, its breaks in it: what's left once they're cut keeps its place in the hour
+IN_TIME = ('imus', 'nye')  # a station's air as it was, its breaks in it: what's left once they're cut keeps its place in the hour (spaced())
 NIGHT_OF = {'mitdbell': 3}  # a night split between two slots, Sunday's from 10 PM and Monday's first hour: its hours
+
+
+def spaced(pieces):
+    """A recording's pieces at their own times in the hour (cut_pieces()), as they are, or, where a break between two would last
+    longer than LONGEST, as where the station had half an hour of its own news and talk, each hour's own pieces with its
+    breaks alike."""
+    lens = [b - a for p in pieces for a, b in [map(float, p['e'].split('|')[3:5])]]
+    if all(q['due'] - p['due'] - long <= LONGEST for p, q, long in zip(pieces, pieces[1:], lens, strict=False)):
+        return pieces
+    out = []
+    for h in sorted({p['due'] // HOUR for p in pieces}):
+        its = [(p, long) for p, long in zip(pieces, lens, strict=True) if p['due'] // HOUR == h]
+        out += [dict(p, due=h * HOUR + due) for (p, _), due in zip(its, dues_of([long for _, long in its], half=False), strict=True)]
+    return out
 
 
 def relaid(slots, breaks):
@@ -359,7 +375,7 @@ def relaid(slots, breaks):
         hours = round((s['e'] - s['a']) / HOUR)
         if s['sh'] in IN_TIME:
             (i, f, title), known = files[0], len(files) == 1 and breaks.get(files[0][:2])
-            own = cut_pieces(i, f, known[0], title, known[1], hours) if known else None
+            own = spaced(cut_pieces(i, f, known[0], title, known[1], hours) or []) if known else None
         else:
             own = on_breaks(files, breaks, NIGHT_OF.get(s['sh'], hours))
         if own and s['sh'] in NIGHT_OF:

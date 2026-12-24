@@ -21,6 +21,16 @@ WEMP's shows are drafted a week at a time, so its week comes first. Every Sunday
 
 Saturday's Archive check, below, is its backstop (audit O15, 21 Dec 2026): it begins by drafting WEMP's next week where the catalog hasn't it (`tools/wemp_week.py --next --missing`), checks and measures its recordings with the rest, and commits it beside the snapshot. If the week can't be drafted, the other stations' week goes ahead without it. `tools/snapshot.py` says that WEMP has no lineup, CI's rehearsal fails on the next pull request, and the check of the live site opens its issue, because WEMP would be off the air for the week: [runbook.md](runbook.md#when-wemp-has-no-lineup) says what to do.
 
+### Where its shows stop
+
+A show stops only where it takes a break itself ([schedule.md](schedule.md), "Where WEMP's shows stop"), so between Sunday's run and Saturday's snapshot the week's recordings are read for those places. This part isn't automatic yet: a day not read plays as Sunday drafted it, and most shows then stop by the clock.
+
+1. Sunday's run listens through each recording the week plays for the first time (`research/wemp/talk_sample.json`, the survey's `wemptalk_` parts) and saves, in `research/library/wemptalk_<n>.json.gz`, how loud each second is, its silences, where one sound is cut into another, and where a host seems to go to a break or come back from one. What's said isn't kept, only what kind of line it is.
+2. The likely places are heard more closely, with the voice and the music taken apart: a round of them goes at the end of `research/kotw/listen.json`, each recording's stretches of up to 40 seconds as `around`, and the survey runs it on the branch (`listen_1` on, as many parts as it needs). What's heard goes only to the run's log.
+3. A break is the host's own last line before one, finished, then the show's music or a silence. In a silence between two sounds, the show stops 0.15 seconds after it starts and comes back 0.06 before it ends; where two pieces of tape are joined, it stops and comes back at the join. Where a jingle or a commercial starts on the host's last word, there's no clean place, and the break is left out: one fewer is better than one that cuts someone off.
+4. A last round spells out the letters on both sides of each stop and return (`spelled`), because a transcript fills in a word the tape cuts short.
+5. The breaks go into `research/wemp/breaks.json`, and `python3 tools/wemp_week.py <Monday>` drafts the week again on them.
+
 ## Weekly snapshots
 
 Each week's schedule comes from a frozen copy of the catalog, so the program guide never shifts mid-week. `snapshots/2026-11-30.json` is the catalog in effect from Monday 30 November, 00:00 Central, until the next snapshot's Monday, which from 7 December starts at 00:00 Eastern ([schedule.md](schedule.md#the-week)); a week without a file of its own keeps the one before. Edits to `catalog/` therefore reach the air the following Monday.
