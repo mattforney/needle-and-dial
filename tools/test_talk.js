@@ -19,7 +19,8 @@
 //   - a show on its own points (pieces due at seconds after its slot's start, where its own breaks were): each piece's
 //     sound starts at its due where the show got there in time, else after the liner alone; nothing of a station's
 //     recording is lost between its cuts; a piece that would run into a top of the hour stops at its pause nearest
-//     before :00 and goes on after the legal ID and the liner; the slot's end stops the show at a pause before it;
+//     before :00 and goes on after the legal ID and the liner; the slot's end stops the show at a pause before it, but one
+//     that's over right as its slot is plays whole;
 //   - the news, on the night station and in the daytimer's own order (below);
 //   - a recording that won't play is stood in for by the station's own commercials and announcements.
 //   node tools/test_talk.js
@@ -81,9 +82,12 @@ const pod = [1, 2, 3].map((n) => recording('own-pod', `pod-${n}.mp3`, 2200));
 const POD = [[pod[0], 0, 700, 360], [pod[0], 700, 2200, 1300], [pod[1], 0, 900, 3200], [pod[1], 900, 1500, 3900], [pod[2], 0, 2200, 5400]];
 // A night's show cut short by its week's end (a short week clips its slot): its second hour is due after it
 const cut = recording('own-cut', 'cut.mp3', 3000);
+// A short show that's over right as its slot is, its last second tight to its host's last word
+const fit = recording('own-fit', 'fit.mp3', 1491.6);
 slots.push(
   { a: at(0, 6), e: at(0, 8), sh: 'own', dt: '2010-12-13', p: KEPT.map(([r0, r1]) => ({ i: 'own-kcaa', e: `${kcaa}|7500|A station's morning|${r0}|${r1}`, due: r0 })) },
   { a: at(1, 15), e: at(1, 17), sh: 'own', dt: '2009-12-15', p: POD.map(([f, r0, r1, due]) => ({ i: 'own-pod', e: `${f}|2200|An hour of a podcast|${r0}|${r1}`, due })) },
+  { a: at(2, 15), e: at(2, 15.5), sh: 'own', dt: '2011-12-16', p: [{ i: 'own-fit', e: `${fit}|1492|A show that fits its slot|0|1491.6`, due: 308 }] },
   { a: L - HOUR, e: L, sh: 'own', dt: '2015-12-08', p: [[0, 1500, 360], [1500, 3000, 3960]].map(([r0, r1, due]) => ({ i: 'own-cut', e: `${cut}|3000|A night cut short|${r0}|${r1}`, due })) },
 );
 const spots = [];
@@ -215,9 +219,9 @@ for (const sl of P.talk_clear) {
       const ins = mine.slice(mine.indexOf(g) + 1, mine.indexOf(next));
       if (!ins.some((x) => x.k === 'id' && x.s === h) || ins[ins.length - 1].k !== 'imaging') bad(`${label}: around the top of the hour at ${fmt(h)}, ${ins.map((x) => x.k).join(', ')}`);
     });
-    // nothing past the slot's end
+    // nothing past the slot's end, nor past a second before it where that cuts the show short
     const last = pieces[pieces.length - 1];
-    if (last.s + last.d > sl.e - 1) bad(`${label}: the show runs to ${fmt(last.s + last.d)}, past a second before its slot's end`);
+    if (last.s + last.d > sl.e - (last.out < last.e0 ? 1 : 0)) bad(`${label}: the show runs to ${fmt(last.s + last.d)}, past ${last.out < last.e0 ? "a second before its slot's end" : "its slot's end"}`);
   }
   // the station's recording: every second of its stretches plays, each where it was (its cuts the breaks)
   const st = P.talk_clear.find((x) => x.items[0].id === 'own-kcaa'), got = segs.filter((g) => g.k === 'prog' && g.id === 'own-kcaa');
@@ -230,6 +234,9 @@ for (const sl of P.talk_clear) {
   const third = pd.find((g) => g.f === pod[1] && g.skip === 900), sl2 = P.talk_clear.find((x) => x.items[0].id === 'own-pod');
   if (!third || third.s <= sl2.a + 3900 - lead) bad(`the podcast's late stretch plays at ${third ? fmt(third.s) : 'no time'}, not after the stretch before it`);
   if (!pd.some((g) => g.f === pod[2] && g.out < 2200 - 1)) bad("the podcast's last stretch isn't cut short by its slot's end");
+  // the show that's over right as its slot is: to its last second
+  const ft = segs.filter((g) => g.k === 'prog' && g.id === 'own-fit'), sl4 = P.talk_clear.find((x) => x.items[0].id === 'own-fit');
+  if (ft.length !== 1 || ft[0].out !== 1491.6 || ft[0].s + ft[0].d !== sl4.e) bad(`the show that fits its slot plays ${ft.map((g) => `${g.skip}-${g.out} until ${fmt(g.s + g.d)}`).join(', ') || 'nothing'}, not 0-1491.6 until ${fmt(sl4.e)}`);
   // the night cut short: its first hour plays, its second (due past the slot's end) doesn't, and nothing of it runs past the slot
   const ct = segs.filter((g) => g.id === 'own-cut'), sl3 = P.talk_clear.find((x) => x.items[0].id === 'own-cut');
   if (ct.length !== 1 || ct[0].out !== 1500) bad(`the night cut short plays ${ct.map((g) => `${g.skip}-${g.out}`).join(', ') || 'nothing'}, not its first hour alone`);

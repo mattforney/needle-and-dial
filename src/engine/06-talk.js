@@ -28,7 +28,7 @@
 // its own time. Each recording plays whole, and the break before it runs until it's due, the legal ID at each top of
 // the hour in it and the liner at its end. A recording that would run into a top of the hour stops at the pause nearest
 // before it (within TALK_HARD), the legal ID airs at :00 and the liner, and the recording goes on; one late on its due
-// plays after the liner alone; the slot's end stops the show at the pause nearest before it, and a recording due at the
+// plays after the liner alone; a show not over at the slot's end stops at the pause nearest before it, and a recording due at the
 // slot's end or after it (a short week clips the slot) doesn't air: the rest of the slot is fill.
 // A break is the week's fill (spots, PSAs and short features), as close to its length as they come, and the station's
 // liner as it ends, where the show comes back right after it: its sweeper, or a promo (promoPass). The interval signal
@@ -252,7 +252,7 @@ function buildTalk(S, week, P) {
       const b = endOf(x);
       while (b - a >= 1 && t < E) {
         const h = (Math.floor(t / HOUR) + 1) * HOUR, X = Math.min(h, E); // the next top of the hour, or the slot's end
-        if (t + lead + Math.ceil(b - a) <= X - 1) { piece(x, a, b); break; }
+        if (t + lead + Math.ceil(b - a) <= (X === E ? E : X - 1)) { piece(x, a, b); break; } // whole to its slot's very end; a second clear of any other top of the hour
         const p = stopBefore(x, a, X);
         if (p - a >= 1) { piece(x, a, p); a = p; }
         if (X === E) break; // the slot's end: the rest doesn't air

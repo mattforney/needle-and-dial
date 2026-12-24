@@ -145,8 +145,9 @@ function maintain(S, c) {
     if (seg.cut && left < 5) A.fade = 0;
     fadeOutNearEnd(left);
     // Move on before the file runs out: a player sitting at its end is a stopped player.
-    // (a piece's length is a guess, where a browser gives one, and it goes on to its last frame: onEnded)
-    if (!A.piece && el.duration > 0 && isFinite(el.duration) && !el.paused && el.duration - el.currentTime < 0.5 && left > 1) { if (filling()) nextFiller(); else if (inGap()) { dlog('file ended in the gap before the next item'); bridge(); } else { dlog('file is shorter than its slot'); endedEarly(); } }
+    // (a piece's length is a guess, where a browser gives one, and it goes on to its last frame: onEnded. So does a show of
+    // 840's, which can say its last word in that half second)
+    if (!A.piece && !(A.it && A.it.rng) && el.duration > 0 && isFinite(el.duration) && !el.paused && el.duration - el.currentTime < 0.5 && left > 1) { if (filling()) nextFiller(); else if (inGap()) { dlog('file ended in the gap before the next item'); bridge(); } else { dlog('file is shorter than its slot'); endedEarly(); } }
     else if (filling() && nowS() > FILL.cur.at + FILL.cur.it.d + 1) nextFiller(); // past its listed length: keep to the plan
   }
   if (el.paused && !A.held && !A.blocked && !el.ended) restartCarrier();
