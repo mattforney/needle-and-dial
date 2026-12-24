@@ -5,8 +5,9 @@
 // library-survey.yml's parts aired_1 (Chrome), aired_2 (Firefox), aired_3 (WebKit, Safari's engine, on a Mac) and aired_4
 // (WebKit on Linux, which plays through other code).
 //
-//   node research/kotw/aired.js chromium|firefox|webkit [https://needleanddial.com/preview/dial-840/]
+//   node research/kotw/aired.js chromium|firefox|webkit [https://needleanddial.com/preview/dial-840/] [--clips wemp]
 //
+// --clips wemp: WEMP's page of clips instead of KOTW's, and the radio's WEMP alone (the parts aired_5 to aired_8).
 // - The page of clips (listen/kotw.html): each half of every clip comes by its bytes, is as long as it should be, has
 //   sound in it and plays; and Play goes from one to the next by itself.
 // - The radio, a few moments of the next days of each of 840's two stations: a show's return from a break, a stretch tuned
@@ -14,7 +15,9 @@
 // It says what it finds of each, and fails if one is wrong.
 'use strict';
 const fs = require('fs'), path = require('path'), pw = require('playwright-core');
-const [engine = 'chromium', SITE = 'https://needleanddial.com/preview/dial-840/'] = process.argv.slice(2);
+const ARGS = process.argv.slice(2), CLIPS = ARGS.includes('--clips') ? ARGS.splice(ARGS.indexOf('--clips'), 2)[1] : 'kotw'; // whose page of clips
+const RADIO = CLIPS === 'kotw' ? [['kotw', 4], ['wemp', 2]] : [[CLIPS, 6]]; // and of which stations how many moments of each kind
+const [engine = 'chromium', SITE = 'https://needleanddial.com/preview/dial-840/'] = ARGS;
 const LAUNCH = { chromium: { args: ['--autoplay-policy=no-user-gesture-required'] }, firefox: { firefoxUserPrefs: { 'media.autoplay.default': 0 } }, webkit: {} };
 const LOADING = fs.readFileSync(path.join(__dirname, '../../src/page/08-bytes.js'), 'utf8').split("// ---- the radio's own part")[0]; // the page of clips' own
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -47,7 +50,7 @@ const HALVES = `(async () => {
 })()`;
 async function clips(browser) {
   const page = await browser.newPage();
-  await page.goto(new URL('listen/kotw.html', SITE).href, { waitUntil: 'load' });
+  await page.goto(new URL(`listen/${CLIPS}.html`, SITE).href, { waitUntil: 'load' });
   const all = await page.evaluate(HALVES), bad = all.filter((r) => r.error || !(r.off < 0.03) || !(r.at > 0.15) || (r.db != null && (r.db < -55 || Math.abs(r.long - r.secs) > 0.12)));
   for (const r of bad) console.log('     ', JSON.stringify(r));
   const took = all.map((r) => r.took || 0).sort((x, y) => x - y);
@@ -112,7 +115,7 @@ else (async () => {
   const browser = await pw[engine].launch(LAUNCH[engine]);
   console.log(engine, browser.version(), SITE);
   const now = Date.now() / 1000, { page, close } = await radio(browser, now), jobs = [];
-  for (const [key, many] of [['kotw', 4], ['wemp', 2]]) jobs.push(...await page.evaluate(pick, { key, now, many }));
+  for (const [key, many] of RADIO) jobs.push(...await page.evaluate(pick, { key, now, many }));
   await close();
   await Promise.all([clips(browser), ...[0, 1, 2].map(async () => { for (let j; (j = jobs.shift());) await moment(browser, j); })]);
   await browser.close();
