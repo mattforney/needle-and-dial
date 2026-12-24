@@ -8,7 +8,8 @@
 // It presses Play as a listener does, several pages at a time each with a run of the clips, and records what goes to the
 // speakers and what the player gives it before the page's fades (Web Audio, no microphone and no speakers needed). Then it
 // decodes the same stretch from the Archive's bytes, a little more of it either side, and finds the one in the other.
-// Then the radio itself, the same way: a few of the next days' stops and returns on 840, each played as it airs.
+// Then the radio itself, the same way: a few of the next days' stops and returns on 840, each played as it airs, and a few
+// short shows played whole, to hear each to its last second.
 // --out keeps each half as heard (WAV, 16,000 samples a second), for listen.py to say what words are in it.
 'use strict';
 const fs = require('fs'), path = require('path'), pw = require('playwright-core'), { radio, pick } = require('./aired.js');
@@ -55,6 +56,16 @@ const REAL = `(async ([u, by, from, to, rate]) => {
   const v = new Uint8Array(Int16Array.from(m, (s) => Math.max(-1, Math.min(1, s)) * 32767).buffer); let s = ''; for (let k = 0; k < v.length; k += 32768) s += String.fromCharCode(...v.subarray(k, k + 32768));
   return { from: x.s, to: y.s, pcm: btoa(s) };
 })`;
+// The end of a recording the radio plays whole, which has no bytes given: its last ones, decoded, its last sample at the
+// second it was measured to end at (to)
+const tail = async (page, u, to) => {
+  const r = await fetch(u, { headers: { range: 'bytes=-400000', 'user-agent': 'radio-program-survey/1.0' } }); if (!r.ok) return { error: `the recording's end: ${r.status}` };
+  return page.evaluate(`(async ([b, to, rate]) => {
+    const d = await new OfflineAudioContext(1, 1, rate).decodeAudioData(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)).buffer), m = new Float32Array(d.length); for (let c = 0; c < d.numberOfChannels; c++) d.getChannelData(c).forEach((s, k) => { m[k] += s / d.numberOfChannels; });
+    const v = new Uint8Array(Int16Array.from(m, (s) => Math.max(-1, Math.min(1, s)) * 32767).buffer); let s = ''; for (let k = 0; k < v.length; k += 32768) s += String.fromCharCode(...v.subarray(k, k + 32768));
+    return { from: to - d.length / rate, to, pcm: btoa(s) };
+  })(${JSON.stringify([Buffer.from(await r.arrayBuffer()).subarray(-400000).toString('base64'), to, RATE])})`);
+};
 const pcm = (b) => { const v = Buffer.from(b, 'base64'); return Float32Array.from(new Int16Array(v.buffer, v.byteOffset, v.length >> 1), (s) => s / 32768); };
 // Fewer samples a second, each the mean of those it stands for
 const slower = (x, rate) => { const n = Math.floor(x.length * RATE / rate), y = new Float32Array(n); for (let k = 0; k < n; k++) { const a = Math.floor(k * rate / RATE), b = Math.max(a + 1, Math.floor((k + 1) * rate / RATE)); let s = 0; for (let j = a; j < b; j++) s += x[j]; y[k] = s / (b - a); } return y; };
@@ -94,20 +105,20 @@ function against(B, A, real, [from, to], over = 0) {
 // What a page's tap has, at RATE, with where in it a moment of its clock is
 const taken = (R) => ({ ...R, before: slower(pcm(R.before), R.rate), after: slower(pcm(R.after), R.rate), idx: (t) => Math.round((t - R.at[0]) * RATE) });
 
-// The radio at one of its stops or returns (aired.js's pick), recorded as it airs, on a page of its own
-async function onAir(browser, x, real) {
-  const stop = x.what === 'end', day = new Date(x.t * 1000).toLocaleString('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: '2-digit' }), row = { radio: true, which: stop ? 'stop' : 'return', what: `the radio, ${x.key} ${day}, ${stop ? 'stop' : 'return'}, ${x.f}` };
-  const { page, close } = await radio(browser, stop ? x.t + x.d - 25 : x.t - 15, { site: SITE, before: TAP }), until = async (t) => { const now = await page.evaluate(() => (Date.now() + window.SKY.clock.shift) / 1000); await new Promise((ok) => setTimeout(ok, Math.max(0, t - now) * 1000)); };
+// The radio at one of its stops or returns (aired.js's pick), or through a short show, recorded as it airs, on a page of its own
+async function onAir(browser, x, real, first) {
+  const whole = x.what === 'over', stop = whole || x.what === 'end', day = new Date(x.t * 1000).toLocaleString('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: '2-digit' }), row = { radio: true, which: stop ? 'stop' : 'return', what: `the radio, ${x.key} ${day}, ${whole ? 'whole, its end' : stop ? 'stop' : 'return'}, ${x.f}`, slack: whole ? 0.05 : 0 }; // a whole one's end is measured to a tenth of a second
+  const { page, close } = await radio(browser, stop && !whole ? x.t + x.d - 25 : x.t - 15, { site: SITE, before: TAP }), until = async (t) => { const now = await page.evaluate(() => (Date.now() + window.SKY.clock.shift) / 1000); await new Promise((ok) => setTimeout(ok, Math.max(0, t - now) * 1000)); };
   try {
     await page.click('#power'); await page.evaluate(() => { window.SKY.sweepTo('AM', 840, 1); window.tap.listen(window.SKY.A.pre); });
     await until(stop ? x.t + x.d - 3 : x.t + x.lead + 8.5);
     const on = await page.evaluate(() => { const A = window.SKY.A; return { u: A.src, piece: A.piece && { url: A.piece.url, last: A.piece.last } }; });
     if (stop) await until(x.t + x.d + 2);
-    if (!on.piece) throw new Error('not by its bytes');
+    if (!on.piece && !whole) throw new Error('not by its bytes');
     // Its events, and the first of what the player has after it, which can follow at once: a jingle's sound is in the page
-    const R = taken(await page.evaluate(() => window.tap.all())), mine = R.events.filter((v) => v[3] === on.piece.url), e = stop ? mine.find((v) => v[0] === 'ended') : mine.find((v) => v[0] === 'playing'), next = R.events[R.events.lastIndexOf(mine[mine.length - 1]) + 1];
-    if (!mine.length || (stop ? !on.piece.last || !(e || next) : !e)) throw new Error('its stretch ' + (stop ? 'never ended' : 'never played'));
-    const z = R.idx((e || next)[1]), [a, b] = stop ? [Math.max(0, z - 8 * RATE), z + RATE / 2] : [Math.max(0, z - RATE / 2), z + 7 * RATE], span = stop ? [x.out - 7.85, x.out] : [x.skip, x.skip + 6.85], got = await real(on.u, x.by, span);
+    const R = taken(await page.evaluate(() => window.tap.all())), plain = (s) => { try { return decodeURIComponent(s); } catch { return s; } }, mine = R.events.filter((v) => plain(v[3]) === plain(whole ? on.u : on.piece.url)), e = stop ? mine.find((v) => v[0] === 'ended') : mine.find((v) => v[0] === 'playing'), next = R.events[R.events.lastIndexOf(mine[mine.length - 1]) + 1];
+    if (!mine.length || (stop ? !(whole || on.piece.last) || !(e || next) : !e)) throw new Error('its stretch ' + (stop ? 'never ended' : 'never played'));
+    const z = R.idx((e || next)[1]), [a, b] = stop ? [Math.max(0, z - 8 * RATE), z + RATE / 2] : [Math.max(0, z - RATE / 2), z + 7 * RATE], span = stop ? [x.out - 7.85, x.out] : [x.skip, x.skip + 6.85], got = whole ? await tail(first, on.u, x.out) : await real(on.u, x.by, span);
     if (got.error) throw new Error(got.error);
     Object.assign(row, against(R.before.subarray(a, b), R.after.subarray(a, b), got, span, stop ? z - a : 0));
   } catch (e) { row.error = e.message.split('\n')[0]; }
@@ -138,14 +149,14 @@ async function onAir(browser, x, real) {
   }));
   rows.sort((x, y) => x.i - y.i);
   const now = Date.now() / 1000, start = await radio(browser, now, { site: SITE }), jobs = [];
-  for (const [key, many] of [['kotw', 4], ['wemp', 2]]) jobs.push(...(await start.page.evaluate(pick, { key, now, many })).filter((x) => x.what !== 'partway'));
+  for (const [key, many, whole] of [['kotw', 4, 4], ['wemp', 2, 0]]) jobs.push(...(await start.page.evaluate(pick, { key, now, many, whole })).filter((x) => x.what !== 'partway'));
   await start.close();
-  await Promise.all([0, 1, 2].map(async () => { for (let j; (j = jobs.shift());) rows.push(await onAir(browser, j, real)); }));
+  await Promise.all([0, 1, 2].map(async () => { for (let j; (j = jobs.shift());) rows.push(await onAir(browser, j, real, first)); }));
   await browser.close();
   let wrong = 0;
   for (const r of rows) {
     if (r.error) { wrong++; console.log(`FAIL ${r.what}: ${r.error}`); continue; }
-    const a = r.starts - r.from, b = r.ends - r.to, sign = (s) => (s >= 0 ? '+' : '') + s.toFixed(3) + ' s', from = Math.abs(a) < LATE + 0.05 || (a > 0 && r.quiet[0]), to = b < LATE && (b > -0.06 - LATE || r.quiet[1]);
+    const a = r.starts - r.from, b = r.ends - r.to, sign = (s) => (s >= 0 ? '+' : '') + s.toFixed(3) + ' s', from = Math.abs(a) < LATE + 0.05 || (a > 0 && r.quiet[0]), slack = r.slack || 0, to = b < LATE + slack && (b > -0.06 - LATE - slack || r.quiet[1]);
     const good = r.radio ? (r.which === 'stop' ? to : from) : Math.abs(r.slip) < SLIP && from && to, unsure = !good && Math.min(...r.alike) < ALIKE; if (!good && !unsure) wrong++;
     console.log(`${good ? 'ok  ' : unsure ? 'WHAT' : 'FAIL'} ${r.what}: heard ${r.radio ? (r.which === 'stop' ? 'to ' + sign(b) : 'from ' + sign(a)) : `from ${sign(a)} to ${sign(b)}`} of what it was given; alike ${r.alike.map((x) => x.toFixed(3)).join(' and ')}, slipped ${r.slip.toFixed(3)} s in between; the player's own sound ends at ${(r.last - r.to).toFixed(3)}${r.radio ? '' : `; stalls ${r.stalls}`}`);
   }
