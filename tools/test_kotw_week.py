@@ -11,8 +11,11 @@ out (kotw_layout.py) and where a recording may stop (kotw_points.py).
   - Eight weeks in a row play no episode twice, none with a politician or a candidate in its title, a holiday's morning
     show only on that holiday, and never two weeks running a show as long to the second as the last (often the same one,
     posted again).
-  - A break is found where the evidence for it is; a show posted without its breaks has none cut, only asked about, and
-    stops best where they were; and a tape's clock is what most of the times its hosts give agree on.
+  - A show stops at its own breaks and nowhere else, one of records at a silence between two songs too. A break is found
+    where the evidence for it is, or is where someone who read the words set it, to the hundredth of a second; a show
+    posted without its breaks has none cut, only asked about. A tape's clock is what most of the times its hosts give
+    agree on.
+  - The catalog has the bytes of every stretch cut out of a recording that's marked, by which the page loads it.
   - Every town and year the shows from other towns can be introduced by has its line in the announcer's scripts, each line
     there is some show's, and the recordings approved so far fit the break before a show.
   - Three whole weeks drafted, what isn't measured on made-up points, pass the drafter's own checks and play through the
@@ -40,6 +43,7 @@ import kotw_layout as LY  # noqa: E402
 import kotw_points as KP  # noqa: E402
 import kotw_shows as KS  # noqa: E402
 import kotw_week as KW  # noqa: E402
+import mp3_marks as MM  # noqa: E402
 import ndlib  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'research', 'kotw'))
 import listen  # noqa: E402
@@ -352,6 +356,18 @@ outs = [KP.points(x, {}, h).get('out', False) for x, h in ((talk(1), {}), (talk(
 check(outs == [True, True, True, False, False, False, True] and 'out' not in KP.points(dict(talk(1), sh='mayor'), {}), f'interviews with politicians left out: {outs}')
 some = KS.episodes('votts', {})[0]['p'][0]
 check(all(some not in e['p'] for e in KW.Airing({}, {f'{some[0]}/{some[1]}': {'out': True}}).episodes('votts')), 'an interview marked out can air')
+
+# ---- What a day's lines in the catalog say
+# An hour is about 55 minutes of show: one goes as far as a stretch that's longer, and is left there for good
+stretch = lambda a, b: {'x': ('one', 0), 'a': a, 'b': b, 'q': 0, 'last': False, 'hard': b == 9000, 'keep': 5}  # noqa: E731
+got = [KW.Day.playable(xs) for xs in ([stretch(0, 600), stretch(700, 1500), stretch(1500, 5000), stretch(5100, 9000)], [stretch(0, 4000), stretch(4000, 9000)], [stretch(0, 600), stretch(700, 1500)])]
+check([len(x) for x in got] == [2, 0, 2] and got[0][-1]['last'] and got[0][-1]['hard'] and got[0][-1]['q'] == math.inf and not got[2][-1]['last'], f"a show up to its first stretch that's too long for any hour: {got}")
+# A stretch cut out of a marked recording has its bytes, unless it's over an hour (a ball game); its seconds keep their hundredths
+kept, files = [500, *[480000] * 400], [('an-item', 'marked.mp3', 12000.0), ('an-item', 'other.mp3', 900.0)]
+slot = {'a': 36000, 'e': 43200, 'sh': 'yourtown', 'dt': '2011-12-28', 'ep': {'p': files}, 'p': [(0, 0, 11999.8, 36000), (0, 10718.76, 11000.2, 36300), (0, 100, 3800, 36700), (0, 0, 200.05, 40500), (1, 20.5, 400, 40800)]}
+got = KW.write([slot], dt.date(2026, 12, 28), '2026-12-28', {}, {'an-item/marked.mp3': kept})[0]['p']
+check([x.get('by') for x in got] == [None, MM.by_bytes(kept, 10718.76, 11000.2), None, MM.by_bytes(kept, 0, 200.05), None], f"the bytes of a day's stretches: {[x.get('by') for x in got]}")
+check([x['e'].split('|')[3:] for x in got] == [['0', '11999.8'], ['10718.76', '11000.2'], ['100', '3800'], ['0', '200.05'], ['20.5', '400']], f"a day's stretches, from and to: {[x['e'] for x in got]}")
 
 # ---- Whole weeks, drafted and played
 class Made:

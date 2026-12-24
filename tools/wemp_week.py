@@ -28,12 +28,14 @@ Before anything is written the week is checked: each slot within the week, none 
 the clocks know; no show's day that aired in a week before plays again (Art Bell's nights all one show, as are
 Heather Wade's), but the Monday midnight hour, which goes on with the Sunday night before it; and that hour is the one
 the week before aired on its Sunday, where the catalog holds that week. A week that fails isn't written, and the run
-fails, saying why.
+fails, saying why. Each piece is written with the bytes it's loaded by (by, from tools/mp3_marks.py), so that it comes
+back from a break on its second; recordings not marked yet are named.
 """
 import argparse, datetime as dt, json, os, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import mp3_marks as MM  # noqa: E402  (the bytes a recording's stretches are loaded by)
 import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts them)
 import wemp_points as WP  # noqa: E402  (what a catalog has aired)
 
@@ -187,6 +189,9 @@ def main():
     print(f"WEMP, the week of {monday}: {len(slots)} slots ({', '.join(f'{k} {v}' for k, v in sorted(shows.items()))})"
           + (f"; the clocks of {', '.join(changed)} change" if changed else '')
           + (f"; the weeks before it in the catalog, {', '.join(sorted(w for w in cat['weeks'] if w < monday))}, taken as aired" if history else ''))
+    MM.give(slots, MM.known(a.data))
+    if bare := sorted({f"{p['i']}/{p['e'].split('|')[0]}" for s in slots for p in s['p'] if 'by' not in p and 'due' not in p}):
+        print(f"  not marked, so a browser may come back from a break some seconds off in them (tools/mp3_marks.py): {', '.join(bare)}")
     if bad:
         sys.exit('not written:\n  ' + '\n  '.join(bad))
     if a.check:

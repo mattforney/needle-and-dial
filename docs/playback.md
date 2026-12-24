@@ -64,7 +64,8 @@ middle many times a day (`src/page/08-bytes.js`; Matt's marks on KOTW's clips, 2
   frame.
 - Three requests that fail, or a server that answers with the whole file, and the recording itself plays, from where the
   browser puts the second.
-- A stretch from a recording's first second to its last needs no `by`, and one over an hour (a ball game) has none.
+- KOTW's ball games have no `by`: at an hour or more a stretch, they're too much for a phone to hold. Nor does a
+  recording that plays from its first second to its last with nothing stopping it, which needs none.
 
 ## Levels
 

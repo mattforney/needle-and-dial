@@ -9,7 +9,7 @@ the 395 recordings 840's first four drafted weeks play, Chrome was more than 0.3
 24 Dec 2026). Shows came back in the middle of a sentence, or of a commercial. That's what Matt heard in KOTW's first
 clips (23 Dec).
 
-So the catalog says which bytes each stretch is (by, from by_bytes()), and the page asks the Archive for them alone and
+So the catalog says which bytes each stretch is (by, from give()), and the page asks the Archive for them alone and
 finds the frame the second is in (src/page/08-bytes.js), the same in every browser. This makes the marks: it goes through
 a recording's frames, each 1,152 samples (576 in the slower formats), so the n-th starts at a time that's known exactly.
 
@@ -146,6 +146,17 @@ def by_bytes(kept, a, b):
         return [first, at(first), -(last - first), at(last) - at(first)] if last > first and b <= n * MARK else [first, at(first), *(at(k + 1) - at(k) for k in range(first, n)), rest]
     last = min(len(kept) - 1, math.ceil(b / MARK))
     return [first, sum(kept[:first + 1]), *kept[first + 1:last + 1]]
+
+
+def give(slots, marked, most=math.inf):
+    """Gives each piece of a week's slots, as the catalog has them, the bytes it's loaded by (by): those of recordings that
+    are marked, but one played whole on its own points (due), which nothing stops, and any longer than `most` seconds."""
+    for p in (p for s in slots for p in s['p']):
+        file, secs, _, *cut = p['e'].split('|')
+        a, b = map(float, cut or (0, secs))
+        kept = marked.get(f"{p['i']}/{file}")
+        if kept and b - a <= most and (a > 0 or b < float(secs) - 2 or 'due' not in p):
+            p['by'] = by_bytes(kept, a, b)
 
 
 def measured(data=DATA):

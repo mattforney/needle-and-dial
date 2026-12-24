@@ -21,10 +21,11 @@ without its station's breaks, what reads like one left in all the same (doubts()
 holds an office or is running for one (office()), "read": its breaks were placed by someone who read the words around
 them}}; tools/kotw_week.py lays the week out from it. heard.json beside it has the calls made by ear or from the
 transcripts, which stand over these: "set", all of a show's own breaks, each from its last word before it to its first
-after it, placed by the words themselves (research/kotw/listen.py's "words") and used as they are ("part": some of them are
-still the finder's, in a part that hasn't aired); "cut", the same read to a second or so, which go to the sentences nearest; "own" and "out" as here; "end", where a tape's own show is over and
-it runs on into something else; "records", a talk show's day of nothing but records, or the other way round; and "at",
-places to stop in place of the finder's within ten seconds of them, or where it may not stop near (null for the kind).
+after it, placed by the words themselves (research/kotw/listen.py's "words") and used as they are ("part": some of them
+are still the finder's, in a part that hasn't aired); "cut", the same read to a second or so, which go to the sentences
+nearest; "own" and "out" as here; "end", where a tape's own show is over and it runs on into something else; "records",
+a talk show's day of nothing but records, or the other way round; and "at", places to stop in place of the finder's
+within ten seconds of them, or where it may not stop near (null for the kind).
 
   python3 tools/kotw_points.py [--data DIR] [--show KEY] [--write]
 """

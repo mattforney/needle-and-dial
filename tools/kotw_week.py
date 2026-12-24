@@ -654,16 +654,17 @@ def names(surveys):
 
 def write(day_slots, day, monday, titles, marked=None):
     """A day's slots as the catalog has them: seconds into the Eastern week, and each recording's line, with the bytes of a
-    stretch cut out of one (by), so that it starts and stops on its second in every browser (marked: tools/mp3_marks.py's)."""
+    stretch cut out of one (by), so that it starts and stops on its second in every browser (marked: tools/mp3_marks.py's);
+    but none for one of over an hour, a ball game, which is too much for a phone to hold."""
     zero, out = midnight(day, monday), []
     for s in day_slots:
         item, file, _ = s['ep']['p'][s['p'][0][0]]
         head, p = KS.card(s['sh'], file, titles.get(item, '')).replace('|', '/'), []
         for n, a, b, t in s['p']:
             item, file, secs = s['ep']['p'][n]
-            kept = (marked or {}).get(f'{item}/{file}') if (a > 0 or b < secs - 2) and b - a <= 3600 else None
-            p.append({'i': item, 'e': f'{file}|{math.ceil(secs)}|{head}|{a:.8g}|{b:.8g}', 'due': t - s['a'], **({'by': MM.by_bytes(kept, a, b)} if kept else {})})
+            p.append({'i': item, 'e': f'{file}|{math.ceil(secs)}|{head}|{a:.8g}|{b:.8g}', 'due': t - s['a']})
         out.append({'a': zero + s['a'], 'e': zero + s['e'], 'sh': s['sh'], **({'dt': s['dt']} if s['dt'] else {}), 'p': p})
+    MM.give(out, marked or {}, 3600)
     return out
 
 
