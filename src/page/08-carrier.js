@@ -70,8 +70,9 @@ const atFileEnd = (it) => A.dur > 0 && isFinite(A.dur) && fileEnd(it, A.skip) > 
 const toLast = (it) => !!(it.by || it.rng) || atFileEnd(it);
 // Whether such a recording is left to run out by itself, whatever the player says it's at: once it has sought to a second in
 // an MP3, as it does when the listener tunes in partway, its clock can be a second or more from the sound (docs/playback.md,
-// A stretch out of a recording), and a fade by it took the end off (24 Dec 2026).
-const byItself = (it) => A.sought && !A.piece && atFileEnd(it);
+// A stretch out of a recording), and a fade by it took the end off (24 Dec 2026). Not with a phone's screen locked, where a
+// player that has stopped may not start again.
+const byItself = (it) => A.sought && !A.piece && atFileEnd(it) && !(PHONE && document.hidden);
 // cont: the next item of the station being heard, started at its slot, in a week with a load gap. piece: the sound of the
 // recording from its second piece.from to piece.to, a file of its own (src/page/08-bytes.js), which plays in its place.
 function carry(src, kind, t0, len, loop, label, it, cont, piece) {
@@ -125,13 +126,14 @@ function bridge() {
 }
 // Safari once reported a file ended the moment it began playing, after a seek into its middle (an
 // iPhone, 26 Nov: the CBS ad, 33.7 s long, "ended" at 9 s). The page knows each file's length, so an
-// end well before it is loaded again, once per slot, before the slot is filled; a second one stands.
+// end well before it is loaded again, once per slot, before the slot is filled; a second one stands. A file that's shorter
+// than it's listed at has come to its own end, which its head gave (A.dur).
 function onEnded() {
   if (!R.on) return; if (filling()) return nextFiller();
   if (A.kind === 'id' || A.kind === 'imaging' || A.kind === 'news') { const k = clip('silence'); return carry(k.url, 'silence', nowS(), k.len, true, A.kind === 'news' ? 'silence to the end of the newscast' : 'silence to the end of the break'); }
   if (A.kind === 'standby') return bridge(); // the interval signal again, until the Archive answers
   if (A.piece && !A.piece.last && BYTES.on && A.piece.key === BYTES.on.key && A.it === PLAY.seg) return moreBytes(); // the rest of it
-  const it = A.it, at = here(), len = it ? fileEnd(it, A.skip) : 0, left = PLAY.seg ? PLAY.start + PLAY.seg.d - nowS() : 0;
+  const it = A.it, at = here(), len = it ? Math.min(fileEnd(it, A.skip), (!A.piece && A.dur) || Infinity) : 0, left = PLAY.seg ? PLAY.start + PLAY.seg.d - nowS() : 0;
   if (A.kind === 'media' && it && it === PLAY.seg && at < len - 3 && left > 3 && A.endRetry !== PLAY.key) {
     A.endRetry = PLAY.key; const src = A.src;
     dlog(`file reported ended at ${at.toFixed(1)} of ${Math.round(len)} s; loading it again`);

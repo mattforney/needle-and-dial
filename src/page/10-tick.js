@@ -86,7 +86,7 @@ function finishing(now) {
   if (!(it && it.lead) || A.kind !== 'media' || it !== PLAY.seg || A.held) return false;
   const over = now - (PLAY.start + PLAY.seg.d), left = fileEnd(it, A.skip) - here();
   if (over < 0) return false; // still inside its slot: a recording being asked for again, not one running late
-  if ((left < 0.05 && !byItself(it)) || el.ended) return false;
+  if (!byItself(it) && (left < 0.05 || el.ended)) return false; // by itself, it's over when onEnded hears of it: WebKit's el.ended is true once its clock is at the file's length
   if (over > 4 || el.paused) { if (left > 0.3) dlog(`cut ${PLAY.S.call} ${it.k}${it.t ? ' “' + it.t + '”' : ''} with ${left.toFixed(1)} s of it unplayed`); return false; }
   if (!A.over) { A.over = true; dlog(`letting it finish: ${Math.max(0, left).toFixed(1)} s to go${byItself(it) ? ' by its clock' : ''}, past its slot`); }
   fadeOutNearEnd(Infinity);

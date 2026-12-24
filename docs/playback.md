@@ -85,7 +85,10 @@ middle many times a day (`src/page/08-bytes.js`; Matt's marks on KOTW's clips, 2
   up to the last half second off them all, and with it the last word off many of KOTW's shows.
 - Once the player has sought to a second in the file, as when a listener tunes in partway, its clock can be a second or
   more from the sound (above), and a fade by that clock takes the end off. So such a recording isn't faded then: it runs
-  out by itself, up to 4 s past its slot (`byItself`, `finishing`), and only then is it cut, as any late one is.
+  out by itself, up to 4 s past its slot (`byItself`, `finishing`), and only then is it cut, as any late one is. It's
+  over when the player's `ended` event comes: in WebKit `el.ended` is true as soon as its clock is at the file's length.
+- A file shorter than it's listed at runs out by itself too, and isn't taken for one that Safari says has ended when it
+  hasn't, which is loaded again (`onEnded`): that rule goes by the length the file's own head gives.
 - With a phone's screen locked (or its browser behind another app), a recording like that is still left up to half a
   second early, for the same reason. 840's shows aren't: they say their last word in that half second.
 - The playback checks play made-up recordings to their ends. `library-survey.yml`'s parts `played_13` to `played_18`
