@@ -258,6 +258,11 @@ for text, pause in (("We'll be right back. Right after this, it's Mr. Jones with
 got = [(text, over) for _, _, text, _, over in listen.sentences(said)]
 check(got == [("We'll be right back.", True), ("Right after this, it's Mr. Jones with the farm report.", True), ('And he said that', False), ('corn was up', False)], f'sentences from words: {got}')
 
+# ---- What's spelled out at an edge: a letter that lasts is one letter, two with nothing between them are two, | parts words
+letters = {0: '<pad>', 4: '|', 5: 'E', 6: 'T', 10: 'I', 11: 'H', 12: 'S'}
+got = [[round(a, 2), round(b, 2), w, round(p, 1)] for a, b, w, p in listen.spelled([0, 6, 6, 11, 0, 10, 12, 12, 0, 4, 4, 0, 6, 0, 5, 0, 5, 4], [0.9] * 10 + [0.4] + [0.8] * 7, letters)]
+check(got == [[0.02, 0.16, 'THIS', 0.9], [0.24, 0.34, 'TEE', 0.8]], f'words from letters: {got}')
+
 # ---- The pictures of the sound where a show stops: read from a round's logs with the words heard at the same second
 with tempfile.TemporaryDirectory() as folder:
     log = os.path.join(folder, 'share.log')

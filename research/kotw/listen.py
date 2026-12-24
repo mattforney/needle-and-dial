@@ -17,8 +17,10 @@ larger recognizer, a line for each run of words with no pause in it, and how lou
 edges belong, which the end of a sentence alone doesn't say; {"sides": [[442.8, "stop"]]}, the edges of what a drafted
 week plays, each heard for some seconds either side out of the bytes the radio itself loads it by (tools/mp3_marks.py):
 every word's place and how loud each fiftieth of a second is, counted from the edge, and what's heard of what plays alone,
-the last check before a week airs ("look" in place of "stop" or "return", with the loudness of four seconds either side:
-where should this one go?); {"pictures": [442.8]}, the sound for some seconds either side of each of those, drawn: where a
+the last check before a week airs ("look" in place of "stop" or "return": where should this one go?); {"spelled": [[442.8,
+"stop"]]}, the same edges spelled out: the letters heard either side of each, whole and as it airs, by a recognizer that
+knows no words, since the others write a word they can tell must be coming even when its end, or all of it, is on the
+other side of the cut (Matt heard hosts cut off at stops the others had passed, 24 Dec 2026), with how loud it is; {"pictures": [442.8]}, the sound for some seconds either side of each of those, drawn: where a
 song really ends, or a voice runs on, which the words don't say (Matt heard two songs stopped short that way, 24 Dec 2026);
 and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the first words of
 each minute, the sentences that say where a show breaks, what time it is or what's coming, and the stretches with no
@@ -52,11 +54,15 @@ UA = 'radio-program-survey/1.0'
 MODEL, REVISION = 'Systran/faster-distil-whisper-small.en', 'ef77d90526ccd62cde3808ee70626a01e5cf83e4'
 # and for the words just either side of a break, the full medium.en (MIT licence too), slower, and surer of a word's place
 FINE, FINE_REVISION = 'Systran/faster-whisper-medium.en', 'a29b04bd15381511a9af671baec01072039215e3'
+# and for whether a word at an edge is whole, HuBERT large, taught to spell what it hears from read English (Apache 2.0 licence):
+# a letter, or none, for each fiftieth of a second, and no notion of which words there are
+SPELLER, SPELLER_REVISION = 'Xenova/hubert-large-ls960-ft', '51ae75ea609cbcf2e9e6d3af4abac7a102f28656'
 SR = 16000
 OPENING, STRETCH, LATER = 150, 75, (0.35, 0.7)  # seconds of the opening, seconds of each later stretch, and how far in those start
 MINUTE = 60  # seconds of each stretch of a closer listen
 EDGE = 10  # seconds heard on either side of a stop
 SIDE, BESIDE, LOOK, ALONE = 12, 0.8, 4, 9  # and of one a drafted week has; how near it the sound's level is written down; and how much of what plays is heard alone
+SPELLED, FADE, QUICK = 8, 0.06, 0.015  # seconds spelled out either side of an edge; how long before a stop the radio starts to turn it down, and how fast (src/page/08-carrier.js)
 DRAWN, BANDS, SHADES = 15, 32, '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-'  # seconds of a picture either side, its bands of pitch, and how loud each is: -92 dB below full scale and less, then 1.2 dB a step
 CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
 CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
@@ -215,6 +221,59 @@ def side(model, x, before, kind):
             'l': [round(-20 * float(np.log10(max(1e-4, np.sqrt(np.mean(near[k:k + step] ** 2)))))) for k in range(0, len(near) - step + 1, step)]}
 
 
+class Speller:
+    """Speech put down as letters with no words to go by, so one cut short is spelled short."""
+
+    def __init__(self):
+        import onnxruntime
+        from huggingface_hub import hf_hub_download
+        with open(hf_hub_download(SPELLER, 'vocab.json', revision=SPELLER_REVISION), encoding='utf-8') as f:
+            self.letters = {n: c for c, n in json.load(f).items()}
+        self.model = onnxruntime.InferenceSession(hf_hub_download(SPELLER, 'onnx/model.onnx', revision=SPELLER_REVISION), providers=['CPUExecutionProvider'])
+
+    def spell(self, x):
+        """The words of some samples, each [when its first letter is heard, when its last is, its letters, how sure it was
+        of the one it was least sure of (0 to 1)]."""
+        import numpy as np
+        y = (x - x.mean()) / (x.std() + 1e-7)
+        given = {i.name: y[None].astype(np.float32) if i.name == 'input_values' else np.ones((1, len(y)), np.int64) for i in self.model.get_inputs()}
+        out = self.model.run(None, given)[0][0].astype(np.float64)
+        sure = np.exp(out - out.max(-1, keepdims=True))
+        return spelled(out.argmax(-1), 1 / sure.sum(-1), self.letters)
+
+
+def spelled(heard, sure, letters):
+    """Words out of the letter heard each fiftieth of a second: one that stays is one letter, and | parts two words."""
+    words, last = [[]], None
+    for k, n in enumerate(heard):
+        c = letters[int(n)]
+        if c == '|':
+            words.append([])
+        elif c == last and len(c) == 1:
+            words[-1][-1][1:] = [k, max(words[-1][-1][2], sure[k]), c]
+        elif len(c) == 1:
+            words[-1].append([k, k, sure[k], c])
+        last = c
+    return [[w[0][0] / 50, w[-1][1] / 50 + 0.02, ''.join(x[3] for x in w), min(x[2] for x in w)] for w in words if w]
+
+
+def edge_spelled(speller, x, before, kind):
+    """What's spelled out around an edge that is `before` seconds into these samples: {"s": the words either side of it, "c":
+    the same of what plays alone, turned down as the radio does it, with a second of nothing where the rest would be, "l":
+    the level of each fiftieth of a second for LOOK seconds either side}, times and levels as side() gives them."""
+    import numpy as np
+    at, beside = int(before * SR), int(LOOK * SR)
+    alone, fade, none = (x[:at] if kind == 'stop' else x[at:]).copy(), int(FADE * SR), np.zeros(SR, np.float32)
+    if kind == 'stop':
+        alone[-fade:] *= np.exp(-np.arange(fade) / SR / QUICK)
+    whole, cut = speller.spell(x), speller.spell(np.concatenate((alone, none) if kind == 'stop' else (none, alone)))
+    first = 0 if kind == 'stop' else at - SR  # where what plays alone starts, among the samples
+    put = lambda words, off: [[round(100 * (a + off - before)), round(100 * (b + off - before)), blot(w), round(100 * p)] for a, b, w, p in words]  # noqa: E731
+    near, step = np.pad(x, beside)[at:at + 2 * beside], SR // 50
+    return {'s': put(whole, 0), 'c': put(cut, first / SR),
+            'l': [round(-20 * float(np.log10(max(1e-4, np.sqrt(np.mean(near[k:k + step] ** 2)))))) for k in range(0, len(near) - step + 1, step)]}
+
+
 def picture(x):
     """The sound of some samples drawn: 20 columns a second, each its BANDS bands of pitch from 60 Hz to 7,600, low to high,
     evenly spaced as the ear has them, a character of SHADES each."""
@@ -237,7 +296,7 @@ def longest(md, named=''):
 def main(k, of):
     with open(os.path.join(HERE, 'listen.json'), encoding='utf-8') as f:
         todo = json.load(f)[-1][k - 1::of]
-    listener, fine, t0 = None, None, time.time()
+    listener, fine, speller, t0 = None, None, None, time.time()
     for what, ident, *more in todo:
         ask = more[0] if more else {}
         try:
@@ -261,6 +320,13 @@ def main(k, of):
                     for t, kind in ask['sides']:
                         start = max(0, t - SIDE)
                         print(f'[{int(t // 60)}:{t % 60:05.2f} {kind}] {json.dumps(side(fine, nearby(ident, f["name"], kept, start, min(t + SIDE, f["secs"]), folder), t - start, kind), ensure_ascii=False)}', flush=True)
+                continue
+            if ask.get('spelled'):
+                speller, kept = speller or Speller(), MM.known()[f"{ident}/{f['name']}"]
+                with tempfile.TemporaryDirectory() as folder:
+                    for t, kind in ask['spelled']:
+                        start = max(0, t - SPELLED)
+                        print(f'[{int(t // 60)}:{t % 60:05.2f} {kind} spelled] {json.dumps(edge_spelled(speller, nearby(ident, f["name"], kept, start, min(t + SPELLED, f["secs"]), folder), t - start, kind), ensure_ascii=False)}', flush=True)
                 continue
             if ask.get('pictures'):
                 kept = MM.known()[f"{ident}/{f['name']}"]
