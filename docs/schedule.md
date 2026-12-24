@@ -561,12 +561,18 @@ catalogs hold no weeks yet.
   a stretch to a tenth of a second, and how loud each half second is: a break goes in `heard.json` as `set`, from right
   after the last word before it to right before the first word after it. A round of `sides` then hears each edge of the
   week out of the very bytes the radio loads it by (`docs/playback.md`), with the words and the loudness on either side
-  of it, and an edge that clips a word or sits in a noise is moved into the quiet beside it. A morning show's local news
-  goes with its breaks where it names people in trouble with the police, in an accident or lately dead: it was that
-  week's news in that town, and they are private people. A show its station posted without its breaks isn't cut; but some
-  of Your Town's have KBND's left in, so whatever reads like one there is marked (`ask`), and a week that plays it
-  doesn't pass the test until someone has read it and settled it in `heard.json`. An interview whose guest turns out to
-  hold an office, or to be running for one, is marked too (`out`, `office()`), and the drafter passes it over.
+  of it, and an edge that clips a word or sits in a noise is moved into the quiet beside it. A recognizer of words says
+  nothing of music, though, so a round of `pictures` draws the sound 15 seconds either side of each edge, and every one
+  is looked at (Matt's marks on the second clips, 24 Dec 2026: songs and a host cut off a few seconds early, a jingle
+  split in two). A stop waits for the last note of a song or a jingle and for all its host is saying, the time of day
+  included; a return is at the start of the show's own music, or right before its first word. An edge moved is heard and
+  drawn again where it now is.
+- **What else is settled in reading them.** A morning show's local news goes with its breaks where it names people in
+  trouble with the police, in an accident or lately dead: it was that week's news in that town, and they are private
+  people. A show its station posted without its breaks isn't cut; but some of Your Town's have KBND's left in, so
+  whatever reads like one there is marked (`ask`), and a week that plays it doesn't pass the test until someone has read
+  it and settled it in `heard.json`. An interview whose guest turns out to hold an office, or to be running for one, is
+  marked too (`out`, `office()`), and the drafter passes it over.
 - **How an hour is laid out** (`tools/kotw_layout.py`). Matt's rule: the news, a minute of commercials and the weather,
   "then adding commercials and fillers as necessary so the programming fits within hour-long blocks". Every stretch of a
   show gets the second it's due (`due`, above), with the hour's news, KOTW News' own times and the breaks between them:
@@ -593,6 +599,7 @@ catalogs hold no weeks yet.
   whole weeks, which `tools/test_kotw_air.js` plays through the engine, every stretch of every show to its second.
   `research/kotw/clips.py` makes the page Matt checks a week by, in a branch preview's build at `listen/kotw.html`: the
   seconds on either side of a few of each show's stops, one clip after another, each half loaded as the radio loads it.
+  Once he has marked some, `clips.json` beside it, on the preview's branch, names the ones to hear next: those moved.
   Before he hears it, `research/kotw/aired.js` plays that page as published, and 840 itself at a few moments of the days
   ahead, in Chrome, Firefox and WebKit, from the Archive (`library-survey.yml`'s parts `aired_1` to `aired_4`).
 - **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
