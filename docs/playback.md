@@ -71,6 +71,10 @@ middle many times a day (`src/page/08-bytes.js`; Matt's marks on KOTW's clips, 2
   `library-survey.yml`'s parts `late_1` and `late_2`).
 - KOTW's ball games have no `by`: at an hour or more a stretch, they're too much for a phone to hold. Nor does a
   recording that plays from its first second to its last with nothing stopping it, which needs none.
+- Those end on their last second all the same. Many tapes are cut tight to a host's last word, so whatever 840 plays with
+  its seconds given (`rng`) fades out over the last hundredths of one, and its file runs out by itself; any other
+  recording starts to fade up to 0.4 s before its sound ends, and can be left with half a second of its file to go
+  (`fadeOutNearEnd`, `maintain`). Until 24 Dec 2026 that took the last word off many of KOTW's shows.
 
 ## Levels
 

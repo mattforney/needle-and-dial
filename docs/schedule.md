@@ -576,6 +576,12 @@ catalogs hold no weeks yet.
   someone's talk is what Matt hears as a mistake. A tape that itself cuts its host off is stopped a sentence sooner. A
   station's jingle and what the host says over its last chord are one thing: a stop waits for both or comes before them,
   and no return lands partway through a jingle or a theme.
+- **Its end.** A show plays to the last second of its recording, as measured, and its slot is as long as that takes. Until
+  24 Dec 2026 the engine stopped a slot's last stretch up to a second before the slot was over and the drafter gave it up
+  to 0.7 s short of the recording, so with the page's own fade nearly every KOTW show lost its last word or note on the
+  radio; the page of clips has a show's breaks and not its end, and said nothing of it. So the last second of each
+  recording is spelled out too. Where a tape cuts its own host off, or runs on into a commercial or another show, its end
+  is a last pair in `set`, from there to the end of the recording.
 - **What else is settled in reading them.** A morning show's local news goes with its breaks where it names people in
   trouble with the police, in an accident or lately dead: it was that week's news in that town, and they are private
   people. A show its station posted without its breaks isn't cut; but some of Your Town's have KBND's left in, so
@@ -608,12 +614,13 @@ catalogs hold no weeks yet.
   whole weeks, which `tools/test_kotw_air.js` plays through the engine, every stretch of every show to its second.
   `research/kotw/clips.py` makes the page Matt checks a week by, in a branch preview's build at `listen/kotw.html`: the
   seconds on either side of a few of each show's stops, one clip after another, each half loaded as the radio loads it.
-  Once he has marked some, `clips.json` beside it, on the preview's branch, names the ones to hear next: those moved.
+  Once he has marked some, `clips.json` beside it, on the preview's branch, names the ones to hear next: those moved, or
+  a show's end.
   Before he hears it, `research/kotw/aired.js` plays that page as published, and 840 itself at a few moments of the days
   ahead, in Chrome, Firefox and WebKit, from the Archive (`library-survey.yml`'s parts `aired_1` to `aired_4`); and
   `research/kotw/played.js` records what each half of each clip really sounds like in a browser, and the radio itself at
-  a few of its stops and returns, and finds it in the recording, to say to a twentieth of a second where it starts and
-  stops (`played_1` to `played_6`, Edge and Chrome on Windows among them).
+  a few of its stops and returns and through a few short shows, and finds it in the recording, to say to a twentieth of
+  a second where it starts and stops (`played_1` to `played_6`, Edge and Chrome on Windows among them).
 - **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
   `src/engine/06-sun.js` says which has 840 at a moment. The page's dial, seek, presets, rows and tuning see only the
   station that has it, so 840 changes hands on its own: a listener on 840 hears one station stop and the other start,
