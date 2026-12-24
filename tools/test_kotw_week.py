@@ -258,6 +258,11 @@ for text, pause in (("We'll be right back. Right after this, it's Mr. Jones with
 got = [(text, over) for _, _, text, _, over in listen.sentences(said)]
 check(got == [("We'll be right back.", True), ("Right after this, it's Mr. Jones with the farm report.", True), ('And he said that', False), ('corn was up', False)], f'sentences from words: {got}')
 
+# ---- What's spelled out at an edge: a letter that lasts is one letter, two with nothing between them are two, | parts words
+letters = {0: '<pad>', 4: '|', 5: 'E', 6: 'T', 10: 'I', 11: 'H', 12: 'S'}
+got = [[round(a, 2), round(b, 2), w, round(p, 1)] for a, b, w, p in listen.spelled([0, 6, 6, 11, 0, 10, 12, 12, 0, 4, 4, 0, 6, 0, 5, 0, 5, 4], [0.9] * 10 + [0.4] + [0.8] * 7, letters)]
+check(got == [[0.02, 0.16, 'THIS', 0.9], [0.24, 0.34, 'TEE', 0.8]], f'words from letters: {got}')
+
 # ---- The pictures of the sound where a show stops: read from a round's logs with the words heard at the same second
 with tempfile.TemporaryDirectory() as folder:
     log = os.path.join(folder, 'share.log')
@@ -381,7 +386,7 @@ check([len(x) for x in got] == [2, 0, 2] and got[0][-1]['last'] and got[0][-1]['
 # A stretch cut out of a marked recording has its bytes, unless it's over an hour (a ball game); its seconds keep their hundredths
 kept, files = [500, *[480000] * 400], [('an-item', 'marked.mp3', 12000.0), ('an-item', 'other.mp3', 900.0)]
 slot = {'a': 36000, 'e': 43200, 'sh': 'yourtown', 'dt': '2011-12-28', 'ep': {'p': files}, 'p': [(0, 0, 11999.8, 36000), (0, 10718.76, 11000.2, 36300), (0, 100, 3800, 36700), (0, 0, 200.05, 40500), (1, 20.5, 400, 40800)]}
-got = KW.write([slot], dt.date(2026, 12, 28), '2026-12-28', {}, {'an-item/marked.mp3': kept})[0]['p']
+got = KW.write([slot], dt.date(2026, 12, 28), '2026-12-28', {}, {'an-item/other.mp3': {'d': 902.4}}, {'an-item/marked.mp3': kept})[0]['p']
 check([x.get('by') for x in got] == [None, MM.by_bytes(kept, 10718.76, 11000.2), None, MM.by_bytes(kept, 0, 200.05), None], f"the bytes of a day's stretches: {[x.get('by') for x in got]}")
 check([x['e'].split('|')[3:] for x in got] == [['0', '11999.8'], ['10718.76', '11000.2'], ['100', '3800'], ['0', '200.05'], ['20.5', '400']], f"a day's stretches, from and to: {[x['e'] for x in got]}")
 

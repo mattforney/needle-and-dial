@@ -41,6 +41,7 @@ function hpCoeffs(fs, fc = HIGHPASS) { const w = 2 * Math.PI * fc / fs, c = Math
 // iPhone the page plays the file straight, as any player would.
 // A stretch of a recording that ends in its middle, at its own break (src/page/08-bytes.js), has no such quiet, only the
 // moment itself: it comes in over the last hundredths of a second before its first, and goes out over those before its last.
+// So does a recording of 840's whose last second its catalog gives (rng), whole or not: many are cut tight to a last word.
 const FADE = 0.05, QUICK = 0.015;
 // Where the fade is at time t, worked out from what was last set (A.fadeAt), not read from the gain: Firefox gives an
 // AudioParam's value as the last one set by .value, not where its automation has got to, so a fade-in starting from
@@ -53,7 +54,8 @@ const fadeIn = () => (A.piece ? fadeTo(1, Math.max(0, A.piece.at - 2 * QUICK - h
 function fadeOutNearEnd(left) {
   const it = A.it; if (!A.pre || A.fadedOut || A.kind !== 'media' || !it || A.el.paused) return;
   const to = Math.min(fileEnd(it, A.skip) - here(), it.lead ? Infinity : left);
-  if (it.by ? to < 0.6 : to < 0.4) { if (it.by) fadeTo(0, Math.max(0, to - 4 * QUICK), QUICK); else fadeTo(0); }
+  const tight = !!(it.by || it.rng);
+  if (tight ? to < 0.6 : to < 0.4) { if (tight) fadeTo(0, Math.max(0, to - 4 * QUICK), QUICK); else fadeTo(0); }
 }
 const dbOf = (it) => (!it ? 0 : LIM.on || it.gain0 == null ? it.gain || 0 : it.gain0);
 const gainOf = (it) => (dbOf(it) ? Math.pow(10, dbOf(it) / 20) : 1);
