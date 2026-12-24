@@ -60,12 +60,16 @@ const REAL = `(async ([u, by, from, to, rate]) => {
 // The end of a short recording the radio plays whole, which has no bytes given: all of it decoded, so that each sample's
 // second is known, whatever the last one it was given
 const ALL = async (page, u, to) => {
-  const r = await fetch(u, { headers: { 'user-agent': 'radio-program-survey/1.0' } }); if (!r.ok) return { error: `the recording: ${r.status}` };
+  let b = null, why = ''; for (let k = 0; k < 4 && !b; k++) { // the Archive lets a request go now and then
+    if (k) await new Promise((ok) => setTimeout(ok, 5000));
+    try { const r = await fetch(u, { headers: { 'user-agent': 'radio-program-survey/1.0' } }); if (r.ok) b = Buffer.from(await r.arrayBuffer()).toString('base64'); else why = `it answered ${r.status}`; } catch (e) { why = e.message; }
+  }
+  if (!b) return { error: `the recording didn't come: ${why}` };
   return page.evaluate(`(async ([b, to, rate]) => {
     const d = await new OfflineAudioContext(1, 1, rate).decodeAudioData(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)).buffer), at = Math.max(0, Math.round((to - 10) * rate)), m = new Float32Array(Math.max(0, d.length - at)); for (let c = 0; c < d.numberOfChannels; c++) d.getChannelData(c).subarray(at).forEach((s, k) => { m[k] += s / d.numberOfChannels; });
     const v = new Uint8Array(Int16Array.from(m, (s) => Math.max(-1, Math.min(1, s)) * 32767).buffer); let s = ''; for (let k = 0; k < v.length; k += 32768) s += String.fromCharCode(...v.subarray(k, k + 32768));
     return { from: at / rate, to: d.length / rate, pcm: btoa(s) };
-  })(${JSON.stringify([Buffer.from(await r.arrayBuffer()).toString('base64'), to, RATE])})`);
+  })(${JSON.stringify([b, to, RATE])})`);
 };
 const pcm = (b) => { const v = Buffer.from(b, 'base64'); return Float32Array.from(new Int16Array(v.buffer, v.byteOffset, v.length >> 1), (s) => s / 32768); };
 // Fewer samples a second, each the mean of those it stands for
@@ -114,7 +118,7 @@ async function onAir(browser, x, real, first) {
     await page.click('#power'); await page.evaluate(() => { window.SKY.sweepTo('AM', 840, 1); window.tap.listen(window.SKY.A.pre); });
     await until(stop ? x.t + x.d - 3 : x.t + x.lead + 8.5);
     const on = await page.evaluate(() => { const A = window.SKY.A; return { u: A.src, piece: A.piece && { url: A.piece.url, last: A.piece.last } }; });
-    if (stop) await until(x.t + x.d + 2);
+    if (stop) await until(x.t + x.d + (whole ? 5 : 2)); // a show that came late is let finish, up to 4 s past its slot (finishing, src/page/10-tick.js)
     if (!on.piece && !whole) throw new Error('not by its bytes');
     // Its events, and the first of what the player has after it, which can follow at once: a jingle's sound is in the page
     const R = taken(await page.evaluate(() => window.tap.all())), plain = (s) => { try { return decodeURIComponent(s); } catch { return s; } }, mine = R.events.filter((v) => plain(v[3]) === plain(whole ? on.u : on.piece.url)), e = stop ? mine.find((v) => v[0] === 'ended') : mine.find((v) => v[0] === 'playing'), next = R.events[R.events.lastIndexOf(mine[mine.length - 1]) + 1];
