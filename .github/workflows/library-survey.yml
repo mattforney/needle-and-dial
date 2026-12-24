@@ -93,7 +93,7 @@ jobs:
           later += [f'jumps_{n}' for n in range(1, 21)]  # a share each of research/kotw/jumps.json
           later += [f'marks_{n}' for n in range(1, 21)]  # a share each of the recordings measured and not marked (tools/mp3_marks.py)
           later += [f'aired_{n}' for n in range(1, 5)]  # 840's preview as published, in Chrome, Firefox and WebKit, on a Mac (3) and on Linux (4) (research/kotw/aired.js)
-          later += [f'played_{n}' for n in range(1, 7)]  # what the page of clips really plays, recorded: in Chromium on Linux, in Edge (2) and Chrome (3) on Windows, in Firefox and in WebKit on Linux, and in WebKit on a Mac (6) (research/kotw/played.js)
+          later += [f'played_{n}' for n in range(1, 13)]  # what the page of clips and the radio really play, recorded: in Chromium on Linux, in Edge (2) and Chrome (3) on Windows, in Firefox and in WebKit on Linux, and in WebKit on a Mac (6); 7 to 12 are the radio alone, in the same six (research/kotw/played.js)
           later += [f'late_{n}' for n in range(1, 5)]  # how late the sound comes out of Web Audio, in Safari itself on two versions of macOS, and in WebKit on a Mac and on Linux (research/kotw/late.js)
           asked = json.loads(os.environ['WEEKPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
@@ -107,7 +107,7 @@ jobs:
   survey:
     needs: parts
     if: ${{ needs.parts.outputs.parts != '[]' }} # a week with nothing new to measure
-    runs-on: ${{ (matrix.part == 'aired_3' || matrix.part == 'played_6' || matrix.part == 'late_1' || matrix.part == 'late_3') && 'macos-latest' || matrix.part == 'late_2' && 'macos-15' || (matrix.part == 'played_2' || matrix.part == 'played_3') && 'windows-latest' || 'ubuntu-latest' }} # Safari's engine as a Mac has it, with Apple's own player; Edge and Chrome as Windows has them
+    runs-on: ${{ (matrix.part == 'aired_3' || matrix.part == 'played_6' || matrix.part == 'played_12' || matrix.part == 'late_1' || matrix.part == 'late_3') && 'macos-latest' || matrix.part == 'late_2' && 'macos-15' || (matrix.part == 'played_2' || matrix.part == 'played_3' || matrix.part == 'played_8' || matrix.part == 'played_9') && 'windows-latest' || 'ubuntu-latest' }} # Safari's engine as a Mac has it, with Apple's own player; Edge and Chrome as Windows has them
     timeout-minutes: 300 # a request an item: the Gramophone's 1,200 records take about 45 minutes, Art Bell's 5,200 items about two hours
     strategy:
       fail-fast: false # one part failing keeps the others' results
@@ -153,7 +153,7 @@ jobs:
           elif [[ "$PART" == jumps_* ]]; then python3 research/kotw/jumps.py "${PART#jumps_}" "$SHARES"
           elif [[ "$PART" == marks_* ]]; then python3 tools/mp3_marks.py "${PART#marks_}" "$SHARES"
           elif [[ "$PART" == aired_* ]]; then B=$(cut -d" " -f"${PART#aired_}" <<< "chromium firefox webkit webkit"); npx playwright-core install --with-deps "$B" && node research/kotw/aired.js "$B"
-          elif [[ "$PART" == played_* ]]; then B=$(cut -d" " -f"${PART#played_}" <<< "chromium msedge chrome firefox webkit webkit"); [[ "$B" == msedge || "$B" == chrome ]] || npx playwright-core install --with-deps "$B"; [[ "$B" != firefox ]] || { sudo apt-get install -y -q pulseaudio && pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink; }; node research/kotw/played.js "$B" # Firefox's page has no clock without speakers, so it gets some that go nowhere
+          elif [[ "$PART" == played_* ]]; then N="${PART#played_}"; B=$(cut -d" " -f"$(((N - 1) % 6 + 1))" <<< "chromium msedge chrome firefox webkit webkit"); [[ "$B" == msedge || "$B" == chrome ]] || npx playwright-core install --with-deps "$B"; [[ "$B" != firefox ]] || { sudo apt-get install -y -q pulseaudio && pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink; }; if (( N > 6 )); then node research/kotw/played.js "$B" --radio; else node research/kotw/played.js "$B"; fi # Firefox's page has no clock without speakers, so it gets some that go nowhere
           elif [[ "$PART" == late_* ]]; then B=$(cut -d" " -f"${PART#late_}" <<< "safari safari webkit webkit"); if [[ "$B" == safari ]]; then sudo safaridriver --enable; else npx playwright-core install --with-deps "$B"; fi; node research/kotw/late.js "$B"
           elif [[ "$PART" == spotwords_* ]]; then python3 research/spots/listen.py "${PART#spotwords_}" 6
           elif [[ "$PART" == spotwklc_* ]]; then python3 research/spots/listen.py "${PART#spotwklc_}" 6 WKLC-WV-Radio-Spots
