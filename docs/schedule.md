@@ -570,12 +570,20 @@ catalogs hold no weeks yet.
   2026): a recognizer of words writes one it can tell must be coming, whichever side of the cut it's on, and hears little
   under music. So a round of `spelled` has every edge written down by one that knows letters and no words, whole and as
   it airs: the last letter has to be before the stop with the sound gone quiet after it, and nothing new, a commercial's
-  first sound or a sweeper's, may start before it. An edge moved is heard, spelled out and drawn again where it now is.
+  first sound or a sweeper's, may start before it. None of those says which is in front, a voice or the music, and five
+  of the fourth clips still stopped in a song or a word short (24 Dec 2026). So a round of `apart` takes the voices and
+  the instruments either side of each edge apart, with how loud each is and what each second sounds like, and every stop
+  with anything sounding at it is looked at. It's right as the host's voice ends, even with the show's own music still
+  playing under it (he passed five of the six such he heard). Where the host has named a record and it has started, the
+  stop goes before the naming; where the next thing on the tape cuts into a jingle's last chord, it goes before the
+  jingle, after the host's last word; and where the next thing cuts into a song, there's no stop there at all. An edge
+  moved is heard, spelled out and taken apart again where it now is.
 - **A host who goes on hasn't taken a break.** The forecast, a score, the time or a prize, given between two records by
   the same voice, stays in, old as it is: the show was introduced with its town and year, and cutting in and out of
-  someone's talk is what Matt hears as a mistake. A tape that itself cuts its host off is stopped a sentence sooner. A
-  station's jingle and what the host says over its last chord are one thing: a stop waits for both or comes before them,
-  and no return lands partway through a jingle or a theme.
+  someone's talk is what Matt hears as a mistake. A tape that itself cuts its host off is stopped a sentence sooner, if
+  there's a real pause there; a stop moved into talk that runs on is worse than the tape's own. A station's jingle and
+  what the host says over its last chord are one thing: a stop waits for both or comes before them, and no return lands
+  partway through a jingle or a theme.
 - **Its end.** A show plays to the last second of its recording, as measured, and its slot is as long as that takes. Until
   24 Dec 2026 the engine stopped a slot's last stretch up to a second before the slot was over and the drafter gave it up
   to 0.7 s short of the recording, so with the page's own fade nearly every KOTW show lost its last word or note on the
