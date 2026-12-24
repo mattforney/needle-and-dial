@@ -140,6 +140,13 @@ function playBytes() {
   carry(ia(seg.id, seg.f), 'media', PLAY.start, 0, false, L.what, seg, L.cont, piece);
   if (!L.cont && L.upTo == null) A.seekAt = L.since; // for the log: how long tuning in took
 }
+// The bytes came, but the player wouldn't have them: again, cut afresh, as WebKit on Linux refuses one such file in seven
+// or so for no reason and takes it when it's asked again (24 Dec 2026); after five times, the recording itself instead.
+function pieceRefused() {
+  const L = BYTES.on;
+  if (L && L.key === A.piece.key && (L.refused = (L.refused || 0) + 1) <= 5) { dlog("its bytes wouldn't play: again"); return playBytes(); }
+  BYTES.bad.add(A.piece.key); BYTES.on = null; PLAY.key = ''; dlog("its bytes won't play: the recording itself instead");
+}
 // The piece playing has ended, or is well off the schedule (again): on from where it ended, or from where the schedule is.
 function moreBytes(again) { const L = BYTES.on; L.upTo = again ? null : A.piece.to; if (again) L.cont = false; L.since = performance.now(); playBytes(); }
 // Each tick (maintain): the stretch on the air, waiting for its bytes or still getting them, and the next one, asked for

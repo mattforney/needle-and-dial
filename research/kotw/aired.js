@@ -1,7 +1,8 @@
 // 840 as a listener gets it: the page as published, the real Archive and a real browser. Matt found KOTW's first clips
 // wrong by ear (23 Dec 2026), some of them because a browser doesn't put a second of an MP3 where a measurement does, so
 // a new page of clips is checked this way before he's asked to hear it. Run it once the preview it's on is published:
-// library-survey.yml's parts aired_1 (Chrome), aired_2 (Firefox) and aired_3 (WebKit, Safari's engine).
+// library-survey.yml's parts aired_1 (Chrome), aired_2 (Firefox), aired_3 (WebKit, Safari's engine, on a Mac) and aired_4
+// (WebKit on Linux, which plays through other code).
 //
 //   node research/kotw/aired.js chromium|firefox|webkit [https://needleanddial.com/preview/dial-840/]
 //

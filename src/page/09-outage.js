@@ -72,7 +72,7 @@ function onError() {
   if (!R.on || !err) return;
   dlog(`load error ${err.code}${err.message ? ': ' + err.message : ''} (${A.kind})`);
   if (A.kind === 'silence' || A.kind === 'loading') return;
-  if (A.piece) { BYTES.bad.add(A.piece.key); BYTES.on = null; PLAY.key = ''; return; } // the bytes came, but wouldn't play: the recording itself instead
+  if (A.piece) return pieceRefused();
   if (A.kind === 'standby') return bridge();
   if (A.kind === 'media') archiveFailed(A.src);
   if (A.kind === 'media' && archiveDown()) { A.retryKey = PLAY.key; A.retryAt = nowS() + 30; FILL = null; return bridge(); } // not this file's fault: try again in 30 s

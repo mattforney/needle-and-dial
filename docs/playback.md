@@ -63,7 +63,8 @@ middle many times a day (`src/page/08-bytes.js`; Matt's marks on KOTW's clips, 2
 - Tuned in to partway, it starts once enough has come to last until the rest has, and goes on with that from the same
   frame.
 - Three requests that fail, or a server that answers with the whole file, and the recording itself plays, from where the
-  browser puts the second.
+  browser puts the second. So it does when the player won't have the sound; but WebKit on Linux refuses about one such
+  file in seven for no reason and takes it when asked again (24 Dec 2026), so it's asked up to five times more.
 - KOTW's ball games have no `by`: at an hour or more a stretch, they're too much for a phone to hold. Nor does a
   recording that plays from its first second to its last with nothing stopping it, which needs none.
 

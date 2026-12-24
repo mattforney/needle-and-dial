@@ -2206,9 +2206,10 @@ async function bytesPlay(browser, ua) {
 }
 // Tuned in partway through a stretch, on a line that takes its time: it starts once enough has come, on the schedule, and
 // goes on from the same frame with the rest. Paused by the phone a while and started again, it goes on from where the
-// schedule is. A server that answers with the whole file, or not at all: the recording itself plays, as it did before.
+// schedule is. A server that answers with the whole file, or not at all: the recording itself plays, as it did before. A
+// player that won't have its sound, twice, as WebKit on Linux now and then won't: it's asked again.
 async function bytesTuneIn(browser, how) {
-  const name = 'a stretch of a tape, tuned in to partway' + { slow: ', on a slow line: from where the schedule is, then the rest', whole: ', from a server that ignores ranges: the recording itself', gone: ', its bytes refused: the recording itself' }[how];
+  const name = 'a stretch of a tape, tuned in to partway' + { slow: ', on a slow line: from where the schedule is, then the rest', whole: ', from a server that ignores ranges: the recording itself', gone: ', its bytes refused: the recording itself', twice: ', the player refusing its sound twice: asked again' }[how];
   const seg = SPAN(312.9, how === 'slow' ? 572.9 : 1212.9); let n = 0;
   const sc = { at: end(a.c), first: a.c, lead: 30, mp3: { [TAPE_URL]: TAPE.all }, onRange: async (u, r, own) => { // own: the page's own request for the stretch's bytes, not the player's for the file
     if (u !== TAPE_URL) return 0;
@@ -2218,6 +2219,7 @@ async function bytesTuneIn(browser, how) {
     return 0;
   } };
   const t = await open(browser, sc, { strict: false, timers: 'slow' }), { page } = t, problems = [];
+  if (how === 'twice') await page.evaluate(() => { const make = URL.createObjectURL.bind(URL); let n = 0; URL.createObjectURL = (b) => { const u = make(b); if (b.type === 'audio/mpeg' && n++ < 2) URL.revokeObjectURL(u); return u; }; }); // its first two files aren't there to play
   const now = await pageNow(page);
   await putOn(page, [seg, Object.assign({}, a.c.seg, { d: 60, lead: 0, skip: 0 })], now - 200);
   await sleep(how === 'slow' ? 3500 : 9000);
@@ -2232,12 +2234,15 @@ async function bytesTuneIn(browser, how) {
       // The Mac runner's WebKit plays slow (GAP_SOUND, above): it was 1.4 s behind after 50 s of it, 24 Dec 2026.
       if (Math.abs(q.here - q.want) > (ENGINE === 'webkit' ? 3 : 1)) problems.push(`going on, it's ${(q.here - q.want).toFixed(2)} s off the schedule`);
     }
+  } else if (how === 'twice') {
+    if (!p.piece || !p.piece.last || !p.blob || p.paused || Math.abs(p.here - p.want) > 1) problems.push('its bytes should be playing, on the schedule: ' + JSON.stringify({ kind: p.kind, piece: p.piece, blob: p.blob, here: p.here, want: p.want, paused: p.paused }));
   } else if (p.piece || p.src !== TAPE_URL || p.blob || p.paused) problems.push('the recording itself should be playing: ' + JSON.stringify({ kind: p.kind, piece: p.piece, blob: p.blob, paused: p.paused }));
   if (how === 'slow') {
     await page.evaluate(() => window.SKY.A.el.pause()); await sleep(6500); await page.evaluate(() => window.SKY.A.el.play()); await sleep(2500);
     const q = await pieceNow(page);
     if (!q.piece || Math.abs(q.here - q.want) > 0.8 || q.paused) problems.push(`after a pause it should go on from where the schedule is: ${JSON.stringify({ kind: q.kind, piece: q.piece, here: q.here, want: q.want, paused: q.paused })}`);
-  } else if (!/couldn't be had \((the whole file came|HTTP 403)\): the recording itself instead/.test(p.log)) problems.push('the log should say why: ' + p.log.split('\n').slice(-6).join(' | '));
+  } else if (how === 'twice') { const n = (p.log.match(/its bytes wouldn't play: again/g) || []).length; if (n !== 2 || /the recording itself instead/.test(p.log)) problems.push(`the log should say twice that it was asked again, not ${n} times`); }
+  else if (!/couldn't be had \((the whole file came|HTTP 403)\): the recording itself instead/.test(p.log)) problems.push('the log should say why: ' + p.log.split('\n').slice(-6).join(' | '));
   return finish(t, name, problems);
 }
 
@@ -2299,7 +2304,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ["a record in parts: the card and the dial's row give the side", () => recordSides(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
     ['a stretch of a tape: loaded ahead by its bytes', () => bytesPlay(browser)], ['a stretch of a tape: loaded ahead by its bytes · iPhone', () => bytesPlay(browser, IPHONE)],
-    ['a stretch of a tape, tuned in to partway, on a slow line', () => bytesTuneIn(browser, 'slow')], ['a stretch of a tape, tuned in to partway, from a server that ignores ranges', () => bytesTuneIn(browser, 'whole')], ['a stretch of a tape, tuned in to partway, its bytes refused', () => bytesTuneIn(browser, 'gone')],
+    ['a stretch of a tape, tuned in to partway, on a slow line', () => bytesTuneIn(browser, 'slow')], ['a stretch of a tape, tuned in to partway, from a server that ignores ranges', () => bytesTuneIn(browser, 'whole')], ['a stretch of a tape, tuned in to partway, its bytes refused', () => bytesTuneIn(browser, 'gone')], ['a stretch of a tape, tuned in to partway, its sound refused twice', () => bytesTuneIn(browser, 'twice')],
     ['sleep timer: at night it fades and turns the radio off; a touch keeps it on; Always, Off, the setting kept', () => sleepTimer(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push([n, f]);
