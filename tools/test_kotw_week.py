@@ -25,6 +25,7 @@ out (kotw_layout.py) and where a recording may stop (kotw_points.py).
 
   python3 tools/test_kotw_week.py
 """
+import base64
 import collections
 import datetime as dt
 import json
@@ -33,6 +34,7 @@ import multiprocessing
 import os
 import random
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -46,6 +48,7 @@ import kotw_week as KW  # noqa: E402
 import mp3_marks as MM  # noqa: E402
 import ndlib  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'research', 'kotw'))
+import draw  # noqa: E402
 import listen  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'voices'))
 import package as VP  # noqa: E402
@@ -254,6 +257,19 @@ for text, pause in (("We'll be right back. Right after this, it's Mr. Jones with
     t = words[-1].end + pause
 got = [(text, over) for _, _, text, _, over in listen.sentences(said)]
 check(got == [("We'll be right back.", True), ("Right after this, it's Mr. Jones with the farm report.", True), ('And he said that', False), ('corn was up', False)], f'sentences from words: {got}')
+
+# ---- The pictures of the sound where a show stops: read from a round's logs with the words heard at the same second
+with tempfile.TemporaryDirectory() as folder:
+    log = os.path.join(folder, 'share.log')
+    with open(log, 'w', encoding='utf-8') as f:
+        f.write(f'2026-12-24T07:28:00.1234567Z ## Made Up, 2012-01-09 | item | A title | dir/tape.mp3 | 20:31\n2026-12-24T07:28:01.1234567Z [1:06.20 picture 2.00] {"0z" * 16 * 80}\n'
+                '2026-12-24T07:28:02.1234567Z [1:06.20 stop] {"c": "in a jiff", "w": [[-50, -10, "<jiff>"]], "l": [20]}\n[a line of something else]\n')
+    drawn, heard = draw.read([log])
+at = ('item/dir/tape.mp3', 66.2)
+check(list(drawn) == [at] and drawn[at][0] == 'Made Up, 2012-01-09' and len(drawn[at][1]) == 32 * 80 and drawn[at][2] == 2 and heard == {at: [[-50, -10, '<jiff>']]}, f'a picture from a log: {list(drawn)}, {heard}')
+shown = draw.figure(at, *drawn[at], heard[at], 1)
+sheet = base64.b64decode(re.search(r'base64,([^"]+)', shown)[1])
+check(sheet.startswith(b'\x89PNG') and struct.unpack('>II', sheet[16:24]) == (40, 32) and 'left:25.00%;top:0px">&lt;jiff&gt;' in shown and 'dir/tape.mp3, 1:06.20' in shown, f'a picture drawn: {shown[:200]}')
 
 
 # ---- The points: a break found where its words and its commercials are

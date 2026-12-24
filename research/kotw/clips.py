@@ -9,7 +9,9 @@ marks are copied out as a list to paste back.
 
 One of each show, and more of those that stop the most: where its own station's break was cut out, where whoever posted it
 had cut the break out already, between two songs of a show of records, and where a recording's own opening or end was cut.
-Which ones is chosen at random, the same each time for a week.
+Which ones is chosen at random, the same each time for a week, unless research/kotw/clips.json names them for it: {the last
+week's Monday: {a heading: [["item/file", the second it stops or, where it only starts, comes back], ...]}}, for a page of
+the places that have moved since he last heard them. It stays with the drafted weeks, on their preview's branch.
 Each half of a clip is loaded and played the way the radio does it, by its own bytes (src/page/08-bytes.js, whose loading
 is copied into the page), so what's heard is what would air: a browser sent to a second of a recording can land seconds
 away from it (Matt's marks on the first clips, 23 Dec 2026). A stretch the catalog has no bytes for has no clip.
@@ -36,6 +38,7 @@ import ndlib  # noqa: E402
 import page  # noqa: E402  (the commercials' page, whose look this has)
 
 BEFORE, AFTER = 8, 9  # seconds of a clip before the stop, and after the show's back
+NAMED = os.path.join(ROOT, 'research', 'kotw', 'clips.json')
 MOST = 40  # clips in all, about twelve minutes: one of every show, then more of those that stop the most
 PRE = 0.15  # seconds: a stretch's bytes start this long before it, as the radio's do
 ORDER = ('cut', 'gap', 'song', 'open', 'cut', 'end', 'part')  # a show's clips, the likeliest to be wrong first
@@ -62,8 +65,8 @@ const ms = (s) => (s >= 3600 ? Math.floor(s / 3600) + ':' + String(Math.floor(s 
 const STORE = 'kotw-clips-__ID__', WORDS = ['bad stop', 'bad return'];
 let marks = {};
 try { marks = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { marks = {}; }
-const shows = [...new Set(S.map((x) => x.n))];
-$('list').innerHTML = shows.map((n) => `<section><h2>${esc(n)}</h2><ul>${S.map((x, i) => (x.n !== n ? '' : `<li id="s${i}" class="four"><div><span>${esc(x.w)}</span><small>${esc(x.k)}, ${[...new Set([x.a && ms(x.a[1]), x.b && ms(x.b[0])].filter(Boolean))].join(' to ')} in <a href="${esc(x.u)}">the recording</a>${x.o ? ' · ' + esc(x.o) : ''}</small></div><button type="button" data-p="${i}">Play</button>${[x.a, x.b].map((p, j) => (p ? `<button type="button" class="no" data-x="${i}" data-j="${j}" aria-pressed="false">${j ? 'Bad return' : 'Bad stop'}</button>` : '<i></i>')).join('')}</li>`)).join('')}</ul></section>`).join('');
+const head = (x) => x.g || x.n, shows = [...new Set(S.map(head))]; // a show's name over its clips, or the heading they were given
+$('list').innerHTML = shows.map((n) => `<section><h2>${esc(n)}</h2><ul>${S.map((x, i) => (head(x) !== n ? '' : `<li id="s${i}" class="four"><div><span>${esc(x.g ? x.n + ', ' + x.w : x.w)}</span><small>${esc(x.k)}, ${[...new Set([x.a && ms(x.a[1]), x.b && ms(x.b[0])].filter(Boolean))].join(' to ')} in <a href="${esc(x.u)}">the recording</a>${x.o ? ' · ' + esc(x.o) : ''}</small></div><button type="button" data-p="${i}">Play</button>${[x.a, x.b].map((p, j) => (p ? `<button type="button" class="no" data-x="${i}" data-j="${j}" aria-pressed="false">${j ? 'Bad return' : 'Bad stop'}</button>` : '<i></i>')).join('')}</li>`)).join('')}</ul></section>`).join('');
 let on = -1, part = 0, wait = null;
 const marked = (i, j) => !!(marks[S[i].id] || [])[j];
 const show = () => {
@@ -133,10 +136,18 @@ def day(date):
     return f"{d or ''} {calendar.month_name[m]} {y}".strip()
 
 
-def clips(cat, weeks, points, marked):
+def clip(kind, x, marked):
+    """One place found by clips(), as the page has it."""
+    return {
+        'id': f"{x['f']}@{x['a'][1] if x['a'] else x['b'][0]:g}", 'n': x['n'], 'k': SAID[kind], 'w': x['at'].strftime('%A %-d %b, %-I:%M %p'), 'o': f"first aired {day(x['dt'])}" if x['dt'] else '',
+        'u': archive.download_url(x['i'], x['f']), 'f': x['f'], 'a': x['a'], 'b': x['b'],
+        **{k: MM.by_bytes(marked[f"{x['i']}/{x['f']}"], max(0, x[h][0] - PRE), x[h][1]) for k, h in (('p', 'a'), ('q', 'b')) if x[h]}}
+
+
+def clips(cat, weeks, points, marked, named=None):
     """The clips of the catalog's last weeks: {'n': show, 'k': what it is, 'w': when KOTW stops it, 'a': [from, to] before
     the stop, 'b': after the show's back, either None where the recording's own opening or end was cut, 'p' and 'q': the
-    bytes of each (tools/mp3_marks.py)}."""
+    bytes of each (tools/mp3_marks.py), 'g': its heading, where `named` gives the clips ({heading: [[recording, second]]})}."""
     found = {}
     song = lambda k, t: any(abs(t - x[0]) < 0.3 for x in points.get(k, {}).get('at', []) if x[1] in ('song', 'last'))  # noqa: E731
     near = lambda k, a, b: b > a + 3 and any(abs(a - x[0]) < 0.3 and abs(b - x[1]) < 0.3 for x in points.get(k, {}).get('cut', []))  # noqa: E731
@@ -161,6 +172,12 @@ def clips(cat, weeks, points, marked):
                     found.setdefault((s['sh'], kind), []).append({**base, 'at': at(due + b - a), 'a': [max(0, b - BEFORE), b], 'b': [to, to + AFTER]})
                 elif b < float(secs) - 5 and (not then or then[:2] != (item, file)):
                     found.setdefault((s['sh'], 'end'), []).append({**base, 'at': at(due + b - a), 'a': [max(0, b - BEFORE), b], 'b': None})
+    if named:
+        where = {(f"{x['i']}/{x['f']}", round(x['a'][1] if x['a'] else x['b'][0], 2)): (key, kind, x) for (key, kind), xs in found.items() for x in reversed(xs)}  # its first airing
+        missing = [w for ws in named.values() for w in ws if (w[0], round(w[1], 2)) not in where]
+        if missing:
+            sys.exit('clips.json names places these weeks don’t stop: ' + '; '.join(f'{k} at {t}' for k, t in missing))
+        return [{**clip(*where[w[0], round(w[1], 2)][1:], marked), 'g': head} for head, ws in named.items() for w in ws]
     out, rng, queues, stops = [], random.Random(max(cat.get('weeks', {}), default='')), {}, {}
     for (key, kind), xs in sorted(found.items()):
         stops[key] = stops.get(key, 0) + len(xs)
@@ -174,10 +191,7 @@ def clips(cat, weeks, points, marked):
         for key in shows:
             if queues[key].get(kind) and (len(out) < MOST or not any(k == key for k, _, _ in out)):
                 out.append((key, kind, queues[key][kind].pop(0)))
-    out = [(list(KS.SHOWS).index(key), x['at'], {
-        'id': f"{x['f']}@{x['a'][1] if x['a'] else x['b'][0]:g}", 'n': x['n'], 'k': SAID[kind], 'w': x['at'].strftime('%A %-d %b, %-I:%M %p'), 'o': f"first aired {day(x['dt'])}" if x['dt'] else '',
-        'u': archive.download_url(x['i'], x['f']), 'f': x['f'], 'a': x['a'], 'b': x['b'],
-        **{k: MM.by_bytes(marked[f"{x['i']}/{x['f']}"], max(0, x[h][0] - PRE), x[h][1]) for k, h in (('p', 'a'), ('q', 'b')) if x[h]}}) for key, kind, x in out]
+    out = [(list(KS.SHOWS).index(key), x['at'], clip(kind, x, marked)) for key, kind, x in out]
     return [x for _, _, x in sorted(out, key=lambda x: x[:2])]
 
 
@@ -186,10 +200,15 @@ def main():
     ap.add_argument('--out', default=os.path.join(ROOT, 'out', 'listen'))
     ap.add_argument('--catalog', default=os.path.join(ROOT, 'catalog', 'kotw.json'))
     ap.add_argument('--weeks', type=int, default=2)
+    ap.add_argument('--named', default=NAMED, help='the file that names the clips of a week')
     a = ap.parse_args()
     with open(a.catalog, encoding='utf-8') as f:
         cat = json.load(f)
-    rows = clips(cat, a.weeks, KW.read_points(), MM.known())
+    named = {}
+    if os.path.exists(a.named):
+        with open(a.named, encoding='utf-8') as f:
+            named = json.load(f)
+    rows = clips(cat, a.weeks, KW.read_points(), MM.known(), named.get(max(cat.get('weeks', {}), default='')))
     secs = sum(p[1] - p[0] for x in rows for p in (x['a'], x['b']) if p) + 2 * len(rows)
     said = f"{len(rows)} clips from {len({x['n'] for x in rows})} shows, about {round(secs / 60)} minutes in all." if rows else 'None yet: no week of KOTW’s is drafted.'
     head = page.PAGE[:page.PAGE.index('<h1>')].replace("The spots for __CALL__'s breaks", 'Where KOTW’s shows stop').replace('</style>', 'li.four{grid-template-columns:minmax(0,1fr) 64px 100px 112px}@media(max-width:560px){li.four{grid-template-columns:64px 100px 112px}}button:disabled{opacity:.45;cursor:default}\n</style>')
