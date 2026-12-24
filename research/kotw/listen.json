@@ -3001,5 +3001,10 @@
 ["wemp-imus", "kcaa-imus-20101230", {"file": "kcaa-imus-20101230.mp3", "around": [[320, 336], [1460, 1505]]}],
 ["wemp-c2c", "ultimate-ultimate-art-bell-collection", {"file": "1997-01-01 - Coast to Coast AM with Art Bell - Open Lines.mp3", "around": [[8794, 8834], [8832, 8842], [9981, 10021], [10019, 10031.8]]}],
 ["wemp-c2c", "ultimate-ultimate-art-bell-collection", {"file": "1998-01-05 - Coast to Coast AM with Art Bell - BIG UFO Disclosure Show.mp3", "around": [[11994, 12012.7]]}]
+],
+[
+["standard", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "around": [[7596, 7624], [7622, 7650], [7648, 7676]]}],
+["standard", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "around": [[7674, 7702], [7700, 7728], [7726, 7754]]}],
+["standard", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "spelled": [[7195.0, "stop"]]}]
 ]
 ]
