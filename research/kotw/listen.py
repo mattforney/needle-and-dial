@@ -18,7 +18,8 @@ edges belong, which the end of a sentence alone doesn't say; {"sides": [[442.8, 
 week plays, each heard for some seconds either side out of the bytes the radio itself loads it by (tools/mp3_marks.py):
 every word's place and how loud each fiftieth of a second is, counted from the edge, and what's heard of what plays alone,
 the last check before a week airs ("look" in place of "stop" or "return", with the loudness of four seconds either side:
-where should this one go?);
+where should this one go?); {"pictures": [442.8]}, the sound for some seconds either side of each of those, drawn: where a
+song really ends, or a voice runs on, which the words don't say (Matt heard two songs stopped short that way, 24 Dec 2026);
 and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the first words of
 each minute, the sentences that say where a show breaks, what time it is or what's coming, and the stretches with no
 words in them.
@@ -56,6 +57,7 @@ OPENING, STRETCH, LATER = 150, 75, (0.35, 0.7)  # seconds of the opening, second
 MINUTE = 60  # seconds of each stretch of a closer listen
 EDGE = 10  # seconds heard on either side of a stop
 SIDE, BESIDE, LOOK, ALONE = 12, 0.8, 4, 9  # and of one a drafted week has; how near it the sound's level is written down; and how much of what plays is heard alone
+DRAWN, BANDS, SHADES = 15, 32, '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-'  # seconds of a picture either side, its bands of pitch, and how loud each is: -92 dB below full scale and less, then 1.2 dB a step
 CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
 CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
 FULLSTOP = re.compile(r"[.?!][\"')\]\u2019\u201d]*$")
@@ -213,6 +215,19 @@ def side(model, x, before, kind):
             'l': [round(-20 * float(np.log10(max(1e-4, np.sqrt(np.mean(near[k:k + step] ** 2)))))) for k in range(0, len(near) - step + 1, step)]}
 
 
+def picture(x):
+    """The sound of some samples drawn: 20 columns a second, each its BANDS bands of pitch from 60 Hz to 7,600, low to high,
+    evenly spaced as the ear has them, a character of SHADES each."""
+    import numpy as np
+    size, step = 1024, SR // 20
+    ear, hz = lambda f: 2595 * np.log10(1 + f / 700), np.fft.rfftfreq(size, 1 / SR)
+    at = np.interp(np.linspace(ear(60), ear(7600), BANDS + 2), ear(hz), np.arange(len(hz)))
+    bands = np.array([np.interp(np.arange(len(hz)), at[k:k + 3], (0, 1, 0), 0, 0) for k in range(BANDS)])
+    y, window = np.pad(x, (size // 2, size)), np.hanning(size)
+    power = np.array([np.abs(np.fft.rfft(y[k:k + size] * window)) ** 2 for k in range(0, len(x), step)]) @ bands.T / (size / 4) ** 2
+    return ''.join(SHADES[k] for k in np.clip((10 * np.log10(power + 1e-12) + 92) / 1.2, 0, 63).astype(int).flat)
+
+
 def longest(md, named=''):
     """An item's longest recording that anyone may play, or the one of this name, or the longest of those with it in theirs."""
     can = [f for f in library.once(library.files(md)) if not f['private'] and named in f['name']]
@@ -246,6 +261,13 @@ def main(k, of):
                     for t, kind in ask['sides']:
                         start = max(0, t - SIDE)
                         print(f'[{int(t // 60)}:{t % 60:05.2f} {kind}] {json.dumps(side(fine, nearby(ident, f["name"], kept, start, min(t + SIDE, f["secs"]), folder), t - start, kind), ensure_ascii=False)}', flush=True)
+                continue
+            if ask.get('pictures'):
+                kept = MM.known()[f"{ident}/{f['name']}"]
+                with tempfile.TemporaryDirectory() as folder:
+                    for t in ask['pictures']:
+                        start = max(0, t - DRAWN)
+                        print(f'[{int(t // 60)}:{t % 60:05.2f} picture {t - start:.2f}] {picture(nearby(ident, f["name"], kept, start, min(t + DRAWN, f["secs"]), folder))}', flush=True)
                 continue
             listener = listener or Listener()
             if ask.get('edges'):
