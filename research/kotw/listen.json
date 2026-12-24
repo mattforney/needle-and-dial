@@ -1989,5 +1989,11 @@
 ["Fort Campbell Fridays", "Wjzm010314rr", {"file": "wjzm010314mwr.mp3", "pictures": [1079.85]}],
 ["Rock and Roll Memory Time", "whai-aaron-mintz-1-12-97-1-unscoped", {"file": "WHAI Aaron MIntz 1-12-97-2 Unscoped.mp3", "pictures": [4066.4, 4943.9, 4978.1, 5468.8]}],
 ["The PlayAction Sports Report, 2021-12-29", "playaction-sports-report-12-29-21", {"file": "PlayAction Sports Report.mp3", "words": [[430.6, 433.7], [428.0, 433.7]]}]
+],
+[
+["Oldies and soft hits", "chuck-mackin-wlng-fm-sag-harbor-ny-february-16-2015-unscoped", {"file": "Chuck Mackin, WLNG-FM Sag Harbor, NY February 16, 2015 Pt.1 (Unscoped).mp3", "sides": [[3003.18, "return"]]}],
+["Rock and Roll Memory Time", "whai-aaron-mintz-1-12-97-1-unscoped", {"file": "WHAI Aaron MIntz 1-12-97-2 Unscoped.mp3", "sides": [[4944.09, "stop"], [4977.86, "return"], [5469.1, "stop"]]}],
+["Oldies and soft hits", "chuck-mackin-wlng-fm-sag-harbor-ny-february-16-2015-unscoped", {"file": "Chuck Mackin, WLNG-FM Sag Harbor, NY February 16, 2015 Pt.1 (Unscoped).mp3", "pictures": [3003.18]}],
+["Rock and Roll Memory Time", "whai-aaron-mintz-1-12-97-1-unscoped", {"file": "WHAI Aaron MIntz 1-12-97-2 Unscoped.mp3", "pictures": [4944.09, 4977.86, 5469.1]}]
 ]
 ]
