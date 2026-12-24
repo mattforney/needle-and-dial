@@ -2920,5 +2920,18 @@
 ["gmc", "Wjzm010314gmc", {"file": "wjzm010314gmc.mp3", "spelled": [[8766.1, "stop"]]}],
 ["wlng", "chuck-mackin-wlng-fm-sag-harbor-ny-february-16-2015-unscoped", {"file": "Chuck Mackin, WLNG-FM Sag Harbor, NY February 16, 2015 Pt.1 (Unscoped).mp3", "spelled": [[1428.64, "stop"], [1428.64, "return"], [3429.2, "stop"], [3429.34, "return"]]}],
 ["coaches", "HSCS01052019", {"file": "HSCS 01-05-2019.mp3", "spelled": [[3611.5, "stop"]]}]
+],
+[
+["gmc", "Wjzm123013gmc", {"file": "wjzm123013gmc.mp3", "around": [[6600, 6628], [6626, 6654]]}],
+["gmc", "Wjzm123013gmc", {"file": "wjzm123013gmc.mp3", "around": [[6652, 6680], [6678, 6706]]}],
+["gmc", "Wjzm123013gmc", {"file": "wjzm123013gmc.mp3", "around": [[6704, 6732], [6730, 6752]]}],
+["standard", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "around": [[6855, 6883], [6881, 6909]]}],
+["standard", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "around": [[7140, 7168], [7166, 7194]]}],
+["standard", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "around": [[7192, 7220], [7218, 7246]]}],
+["standard", "WdwsStandardTimeJan.3rd2010", {"file": "01-03-10WDWS1400AMChampaignIllinois0559CST.MP3", "around": [[7244, 7272], [7270, 7290]]}],
+["gmc", "Wjzm010314gmc", {"file": "wjzm010314gmc.mp3", "spelled": [[10044.57, "stop"]]}],
+["dial", "Classifieds01-03-11", {"file": "Classifieds.mp3", "spelled": [[2760.38, "stop"]]}],
+["gmc", "Wjzm123013gmc", {"file": "wjzm123013gmc.mp3", "spelled": [[6749.2, "stop"]]}],
+["gmc", "Wjzm123113gmc", {"file": "wjzm123113gmc.mp3", "spelled": [[10113.3, "stop"]]}]
 ]
 ]
