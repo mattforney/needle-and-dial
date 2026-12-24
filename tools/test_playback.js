@@ -2204,6 +2204,28 @@ async function bytesPlay(browser, ua) {
   if (/resync|interval signal|file is shorter|couldn't be had|instead/.test(log)) problems.push('unexpected: ' + /.*(resync|interval signal|file is shorter|couldn't be had|instead).*/.exec(log)[0]);
   return finish(t, name, problems);
 }
+// A show of 840's played whole, whose host's last word is its last sound (24 Dec 2026: the radio left the last half second
+// off nearly every one): the page's own fade waits for its end, and the player goes on to it, though its slot has most of a
+// second to spare after that.
+async function wholePlay(browser, ua) {
+  const name = 'a whole show of 840\'s: to its last second' + (ua ? ' · iPhone' : '');
+  const show = made(20.2, { rates: [9], tag: 'Info' }), file = 'A whole show.mp3', url = api.ia(TAPE_ID, file), out = 20.2;
+  const rec = (n) => Object.assign({}, [a.n1, b.c][n - 1].seg, { d: 14 + n, lead: 0, skip: 0, out: undefined });
+  const segs = [rec(1), { k: 'prog', id: TAPE_ID, f: file, t: 'A whole show', a: 'A host', d: 2 + Math.ceil(out), lead: 2, skip: 0, out, rng: [0, out], gain: -3 }, rec(2)];
+  const t = await open(browser, { at: end(a.c), first: a.c, lead: 30, mp3: { [url]: show.all } }, { strict: !!ua, timers: 'slow', ua }), { page } = t, problems = [];
+  const t0 = (await pageNow(page)) + 1, starts = t0 + segs[0].d;
+  await putOn(page, segs, t0);
+  await page.evaluate(() => { const A = window.SKY.A; A.el.addEventListener('ended', () => { (window.__over = window.__over || []).push([A.src, A.el.currentTime]); }, true); });
+  await until(page, starts + 8);
+  const p = await pieceNow(page);
+  if (p.src !== url || p.paused || p.piece) problems.push(`the show isn't playing whole: ${JSON.stringify({ kind: p.kind, src: p.src, paused: p.paused, piece: p.piece })}`);
+  await until(page, starts + segs[1].d + 3);
+  const q = await pieceNow(page), over = (await page.evaluate(() => window.__over || [])).find((x) => x[0] === url);
+  if (!over || over[1] < show.secs - 0.1) problems.push(`the show, ${show.secs.toFixed(2)} s long, ${over ? `was over at ${over[1].toFixed(2)} s` : 'was left before its end'}`);
+  if (!ua && !(q.faded && q.faded.src === url && q.faded.at > out - 0.12 && q.faded.at <= out)) problems.push(`it should fade in its last tenth of a second, before ${out} s: ${JSON.stringify(q.faded)}`);
+  if (q.src === url) problems.push('the show was still on after its slot');
+  return finish(t, name, problems);
+}
 // Tuned in partway through a stretch, on a line that takes its time: it starts once enough has come, on the schedule, and
 // goes on from the same frame with the rest. Paused by the phone a while and started again, it goes on from where the
 // schedule is. A server that answers with the whole file, or not at all: the recording itself plays, as it did before. A
@@ -2303,6 +2325,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['a story in parts: the dial and the Radio Log name the story, the card the story and its part', () => storyInParts(browser)],
     ["a record in parts: the card and the dial's row give the side", () => recordSides(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
+    ["a whole show of 840's: to its last second", () => wholePlay(browser)], ["a whole show of 840's: to its last second · iPhone", () => wholePlay(browser, IPHONE)],
     ['a stretch of a tape: loaded ahead by its bytes', () => bytesPlay(browser)], ['a stretch of a tape: loaded ahead by its bytes · iPhone', () => bytesPlay(browser, IPHONE)],
     ['a stretch of a tape, tuned in to partway, on a slow line', () => bytesTuneIn(browser, 'slow')], ['a stretch of a tape, tuned in to partway, from a server that ignores ranges', () => bytesTuneIn(browser, 'whole')], ['a stretch of a tape, tuned in to partway, its bytes refused', () => bytesTuneIn(browser, 'gone')], ['a stretch of a tape, tuned in to partway, its sound refused twice', () => bytesTuneIn(browser, 'twice')],
     ['sleep timer: at night it fades and turns the radio off; a touch keeps it on; Always, Off, the setting kept', () => sleepTimer(browser)],

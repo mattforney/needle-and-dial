@@ -386,7 +386,7 @@ check([len(x) for x in got] == [2, 0, 2] and got[0][-1]['last'] and got[0][-1]['
 # A stretch cut out of a marked recording has its bytes, unless it's over an hour (a ball game); its seconds keep their hundredths
 kept, files = [500, *[480000] * 400], [('an-item', 'marked.mp3', 12000.0), ('an-item', 'other.mp3', 900.0)]
 slot = {'a': 36000, 'e': 43200, 'sh': 'yourtown', 'dt': '2011-12-28', 'ep': {'p': files}, 'p': [(0, 0, 11999.8, 36000), (0, 10718.76, 11000.2, 36300), (0, 100, 3800, 36700), (0, 0, 200.05, 40500), (1, 20.5, 400, 40800)]}
-got = KW.write([slot], dt.date(2026, 12, 28), '2026-12-28', {}, {'an-item/marked.mp3': kept})[0]['p']
+got = KW.write([slot], dt.date(2026, 12, 28), '2026-12-28', {}, {'an-item/other.mp3': {'d': 902.4}}, {'an-item/marked.mp3': kept})[0]['p']
 check([x.get('by') for x in got] == [None, MM.by_bytes(kept, 10718.76, 11000.2), None, MM.by_bytes(kept, 0, 200.05), None], f"the bytes of a day's stretches: {[x.get('by') for x in got]}")
 check([x['e'].split('|')[3:] for x in got] == [['0', '11999.8'], ['10718.76', '11000.2'], ['100', '3800'], ['0', '200.05'], ['20.5', '400']], f"a day's stretches, from and to: {[x['e'] for x in got]}")
 

@@ -36,7 +36,7 @@ const TAP = () => {
     const join = (k) => { const x = new Float32Array(T.blocks.length * 4096); T.blocks.forEach((b, n) => x.set(b[k], n * 4096)); return x; };
     return { rate: T.rate, events: T.events, at: T.blocks.map((b) => b[0]), before: b64(join(1)), after: b64(join(2)) };
   };
-  AudioContext.prototype.createMediaElementSource = function (el) { source = made.call(this, el); T.el = el; for (const k of ['playing', 'waiting', 'stalled', 'ended', 'pause']) el.addEventListener(k, () => T.events.push([k, this.currentTime, el.currentTime, el.src])); return source; };
+  AudioContext.prototype.createMediaElementSource = function (el) { source = made.call(this, el); T.el = el; for (const k of ['playing', 'waiting', 'stalled', 'ended', 'pause', 'emptied']) el.addEventListener(k, () => T.events.push([k, this.currentTime, el.currentTime, el.src])); return source; };
   AudioNode.prototype.connect = function (to, ...more) { if (to instanceof AudioDestinationNode && source && this !== T.end && !T.ctx) T.listen(this); return connect.call(this, to, ...more); };
 };
 // A run of clips from the i-th on, played by themselves after one press, until `halves` of them have ended
@@ -72,12 +72,17 @@ const level = (x, a, b) => { let e = 0; for (let k = Math.max(0, a); k < Math.mi
 const wav = (x) => { const h = Buffer.alloc(44); h.write('RIFF'); h.writeUInt32LE(36 + x.length * 2, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(RATE, 24); h.writeUInt32LE(RATE * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(x.length * 2, 40); return Buffer.concat([h, Buffer.from(Int16Array.from(x, (s) => Math.max(-1, Math.min(1, s)) * 32767).buffer)]); };
 
 // What was heard, against the recording: B is the player's own sound and A what the page let out of it, real the
-// recording's from its bytes, and from and to the seconds of it that they should start and end at
-function against(B, A, real, [from, to]) {
+// recording's from its bytes, and from and to the seconds of it that they should start and end at; over: the sample of B
+// at which the player ended it or went on to something else, whose sound may be in B too
+function against(B, A, real, [from, to], over = 0) {
   const X = pcm(real.pcm), place = (s) => Math.round((s - real.from) * RATE);
   // The player's sound, a second and a half of it near each end, in the recording's
   const loud = (at, dir) => { let best = at; for (let j = 0; j < 8; j++) { const p = at + dir * j * RATE / 4; if (p >= 0 && p + 1.5 * RATE <= B.length && level(B, p, p + 1.5 * RATE) > 0.004) return p; best = p; } return Math.max(0, best); };
-  let on = 0; while (on < B.length && Math.abs(B[on]) < 1e-4) on++; let off = B.length; while (off > 0 && Math.abs(B[off - 1]) < 1e-4) off--;
+  let on = 0; while (on < B.length && Math.abs(B[on]) < 1e-4) on++; let off = B.length;
+  if (over) { // it's over where the longest stretch of nothing at all starts: between two sounds the player always has some
+    let most = 0; for (let q = Math.max(0, over - 0.35 * RATE | 0), n = 0; q <= B.length; q++) { if (B[q] === 0) { n++; continue; } if (n > most) { most = n; off = q - n; } n = 0; }
+  }
+  while (off > 0 && Math.abs(B[off - 1]) < 1e-4) off--;
   const pa = loud(on + 0.3 * RATE | 0, 1), pb = loud(Math.max(0, off - 1.7 * RATE | 0), -1), [fa, ra] = find(B.subarray(pa, pa + 1.5 * RATE), X, place(from - 0.15) + pa - on), [fb, rb] = find(B.subarray(pb, pb + 1.5 * RATE), X, place(to) + pb - off);
   const sec = (p, f, q) => real.from + (f - p + q) / RATE; // the recording's second at sample q of what was heard
   // The page's sound against the player's: where it comes up to half, and goes under half
@@ -98,11 +103,13 @@ async function onAir(browser, x, real) {
     await until(stop ? x.t + x.d - 3 : x.t + x.lead + 8.5);
     const on = await page.evaluate(() => { const A = window.SKY.A; return { u: A.src, piece: A.piece && { url: A.piece.url, last: A.piece.last } }; });
     if (stop) await until(x.t + x.d + 2);
-    const R = taken(await page.evaluate(() => window.tap.all())), e = on.piece && R.events.filter((v) => v[0] === (stop ? 'ended' : 'playing') && v[3] === on.piece.url)[0];
-    if (!e || (stop && !on.piece.last)) throw new Error(on.piece ? 'its stretch ' + (stop ? 'never ended' : 'never played') : 'not by its bytes');
-    const z = R.idx(e[1]), [a, b] = stop ? [z - 8 * RATE, z + RATE / 2] : [z - RATE / 2, z + 7 * RATE], span = stop ? [x.out - 7.85, x.out] : [x.skip, x.skip + 6.85], got = await real(on.u, x.by, span);
+    if (!on.piece) throw new Error('not by its bytes');
+    // Its events, and the first of what the player has after it, which can follow at once: a jingle's sound is in the page
+    const R = taken(await page.evaluate(() => window.tap.all())), mine = R.events.filter((v) => v[3] === on.piece.url), e = stop ? mine.find((v) => v[0] === 'ended') : mine.find((v) => v[0] === 'playing'), next = R.events[R.events.lastIndexOf(mine[mine.length - 1]) + 1];
+    if (!mine.length || (stop ? !on.piece.last || !(e || next) : !e)) throw new Error('its stretch ' + (stop ? 'never ended' : 'never played'));
+    const z = R.idx((e || next)[1]), [a, b] = stop ? [Math.max(0, z - 8 * RATE), z + RATE / 2] : [Math.max(0, z - RATE / 2), z + 7 * RATE], span = stop ? [x.out - 7.85, x.out] : [x.skip, x.skip + 6.85], got = await real(on.u, x.by, span);
     if (got.error) throw new Error(got.error);
-    Object.assign(row, against(R.before.subarray(Math.max(0, a), b), R.after.subarray(Math.max(0, a), b), got, span));
+    Object.assign(row, against(R.before.subarray(a, b), R.after.subarray(a, b), got, span, stop ? z - a : 0));
   } catch (e) { row.error = e.message.split('\n')[0]; }
   await close();
   return row;

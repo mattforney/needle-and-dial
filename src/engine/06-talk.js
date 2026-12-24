@@ -252,7 +252,7 @@ function buildTalk(S, week, P) {
       const b = endOf(x);
       while (b - a >= 1 && t < E) {
         const h = (Math.floor(t / HOUR) + 1) * HOUR, X = Math.min(h, E); // the next top of the hour, or the slot's end
-        if (t + lead + Math.ceil(b - a) <= X - 1) { piece(x, a, b); break; }
+        if (t + lead + Math.ceil(b - a) <= (X === E ? E : X - 1)) { piece(x, a, b); break; } // whole to its slot's very end; a second clear of any other top of the hour
         const p = stopBefore(x, a, X);
         if (p - a >= 1) { piece(x, a, p); a = p; }
         if (X === E) break; // the slot's end: the rest doesn't air

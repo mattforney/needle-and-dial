@@ -42,7 +42,7 @@ NAMED = os.path.join(ROOT, 'research', 'kotw', 'clips.json')
 MOST = 40  # clips in all, about twelve minutes: one of every show, then more of those that stop the most
 PRE = 0.15  # seconds: a stretch's bytes start this long before it, as the radio's do
 ORDER = ('cut', 'gap', 'song', 'open', 'cut', 'end', 'part')  # a show's clips, the likeliest to be wrong first
-SAID = {'cut': 'Its own break, cut out', 'gap': 'Its own break, already cut out when it was posted', 'song': 'Between two songs', 'part': 'Its own break, with a part of the show left out after it', 'open': 'Where it starts', 'end': 'Where it’s left'}
+SAID = {'cut': 'Its own break, cut out', 'gap': 'Its own break, already cut out when it was posted', 'song': 'Between two songs', 'part': 'Its own break, with a part of the show left out after it', 'open': 'Where it starts', 'end': 'Where it’s left', 'over': 'Its end'}
 with open(os.path.join(ROOT, 'src', 'page', '08-bytes.js'), encoding='utf-8') as _f:
     LOADING = _f.read().split("// ---- the radio's own part")[0].rstrip()
 
@@ -158,15 +158,17 @@ def clips(cat, weeks, points, marked, named=None):
     for monday in sorted(cat.get('weeks', {}))[-weeks:]:
         zero = ndlib.week_start(ndlib.date_week(monday))
         for s in cat['weeks'][monday]:
-            if KS.SHOWS[s['sh']].get('nn'):
+            if KS.SHOWS[s['sh']].get('nn') and not named:
                 continue
             plays = [(p['i'], *p['e'].split('|'), p['due'], p.get('by')) for p in s['p']]
             for n, (item, file, secs, _, a, b, due, by) in enumerate(plays):
                 a, b, then = float(a), float(b), plays[n + 1] if n + 1 < len(plays) else None
-                if not by:
-                    continue  # it plays whole, or was drafted before a stretch had its bytes
                 base = {'n': KS.SHOWS[s['sh']]['n'], 'i': item, 'f': file, 'dt': s.get('dt')}
                 at = lambda x, z=zero, s0=s['a']: (z + dt.timedelta(seconds=s0 + x)).astimezone(KW.CENTRAL)  # noqa: E731
+                if named and (not then or then[:2] != (item, file)) and not (by and b < float(secs) - 5):
+                    found.setdefault((s['sh'], 'over'), []).append({**base, 'at': at(due + b - a), 'a': [max(0, b - BEFORE), b], 'b': None})  # a show's end, if it's asked for
+                if not by:
+                    continue  # it plays whole, or was drafted before a stretch had its bytes
                 if n == 0 and a > 5:
                     found.setdefault((s['sh'], 'open'), []).append({**base, 'at': at(due), 'a': None, 'b': [a, a + AFTER]})
                 if then and then[:2] == (item, file):
