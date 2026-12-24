@@ -33,9 +33,8 @@ const TAP = () => {
   };
 };
 // A run of clips from the i-th on, played by themselves after one press, until `halves` of them have ended
-const RUN = async ([i, halves]) => {
+const RUN = async (halves) => {
   const T = window.tap, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), t0 = performance.now(), ends = () => T.events.filter((e) => e[0] === 'ended').length;
-  document.querySelector(`[data-p="${i}"]`).click();
   while (ends() < halves && performance.now() - t0 < halves * 25000 + 60000) await wait(200);
   await wait(600); if (!document.getElementById('a').paused) document.getElementById('pause').click();
   const b64 = (x) => { const v = new Uint8Array(Int16Array.from(x, (s) => Math.max(-1, Math.min(1, s)) * 32767).buffer); let s = ''; for (let k = 0; k < v.length; k += 32768) s += String.fromCharCode(...v.subarray(k, k + 32768)); return btoa(s); };
@@ -71,12 +70,14 @@ const wav = (x) => { const h = Buffer.alloc(44); h.write('RIFF'); h.writeUInt32L
   if (out) fs.mkdirSync(out, { recursive: true });
   await Promise.all(Array.from({ length: Math.ceil(S.length / each) }, async (_, n) => {
     const mine = S.slice(n * each, (n + 1) * each), halves = mine.flatMap((x, k) => [['stop', x.a, x.p], ['return', x.b, x.q]].filter((h) => h[1]).map((h) => ({ x, i: n * each + k, which: h[0], span: h[1], by: h[2] })));
-    const page = await open(), R = await page.evaluate(RUN, [n * each, halves.length]), before = slower(pcm(R.before), R.rate), after = slower(pcm(R.after), R.rate);
+    const page = await open(); await page.click(`[data-p="${n * each}"]`); // a press like a listener's: no browser lets a page make a sound without one
+    const R = await page.evaluate(RUN, halves.length), before = slower(pcm(R.before), R.rate), after = slower(pcm(R.after), R.rate);
     const gap = R.at.slice(1).findIndex((t, k) => Math.abs(t - R.at[k] - 4096 / R.rate) > 0.002), zero = R.at[0], starts = R.events.filter((e) => e[0] === 'playing'), ends = R.events.filter((e) => e[0] === 'ended'), idx = (t) => Math.round((t - zero) * RATE);
     if (gap >= 0) console.log(`page ${n + 1}: the recording of it has a gap of ${(R.at[gap + 1] - R.at[gap] - 4096 / R.rate).toFixed(3)} s, ${(R.at[gap] - zero).toFixed(1)} s in`);
     for (const [k, h] of halves.entries()) {
       const row = { i: h.i, what: `${h.x.n}, ${h.x.w}, ${h.which}` }; rows.push(row);
       if (!ends[k]) { row.error = 'it never ended'; continue; }
+      if (!R.rate || ends[k][1] === 0) { row.error = 'nothing of it could be recorded'; continue; }
       const s = starts.filter((e) => e[1] < ends[k][1] && (!k || e[1] > ends[k - 1][1])), a = idx(s[0][1]) - RATE / 2, b = idx(ends[k][1]) + RATE / 2, B = before.subarray(Math.max(0, a), b), A = after.subarray(Math.max(0, a), b);
       const real = await first.evaluate(`${REAL}(${JSON.stringify([h.x.u, h.by, ...h.span, RATE])})`); if (real.error) { row.error = real.error; continue; }
       const X = pcm(real.pcm), want = h.span[1] - h.span[0];
