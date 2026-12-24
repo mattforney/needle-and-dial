@@ -13,7 +13,7 @@ const aimPos = () => Math.max(wantPos(), A.aim); // while a seek is loading, the
 // leaves it a little ahead, which is fine, and pulling it back would repeat what was just heard).
 // A recording that follows on at its slot in a week with a load gap (A.cont) loads in its lead and starts
 // from its skip point: it jumps ahead only past 4 s behind, as the resync would, and never before its skip point.
-function onMeta() { const el = A.el, want = aimPos(), d = el.currentTime - want, behind = A.cont ? 4 : 1.2; if (A.noSeek || A.piece) return; if ((want > 0.5 && (d < -behind || d > 4 + (A.cont ? A.lead : 0))) || (A.skip > 0 && el.currentTime < A.skip - 0.05)) { try { el.currentTime = Math.max(A.skip, want); } catch (e) {} } }
+function onMeta() { if (!A.dur) A.dur = A.el.duration; const el = A.el, want = aimPos(), d = el.currentTime - want, behind = A.cont ? 4 : 1.2; if (A.noSeek || A.piece) return; if ((want > 0.5 && (d < -behind || d > 4 + (A.cont ? A.lead : 0))) || (A.skip > 0 && el.currentTime < A.skip - 0.05)) { A.sought = true; try { el.currentTime = Math.max(A.skip, want); } catch (e) {} } }
 // Point the carrier at a source and keep it playing. t0 is the moment the slot starts; it, for a
 // recording, the catalog item, whose skip point (silence cut from the start) lines up with t0 and
 // whose gain the carrier applies.
@@ -41,7 +41,8 @@ function hpCoeffs(fs, fc = HIGHPASS) { const w = 2 * Math.PI * fc / fs, c = Math
 // iPhone the page plays the file straight, as any player would.
 // A stretch of a recording that ends in its middle, at its own break (src/page/08-bytes.js), has no such quiet, only the
 // moment itself: it comes in over the last hundredths of a second before its first, and goes out over those before its last.
-// So does a recording of 840's whose last second its catalog gives (rng), whole or not: many are cut tight to a last word.
+// So does a recording whose sound goes on to its file's last moment (toLast): a song cut tight, a concert's track that runs
+// on into the next, a talk show that ends on its host's last word.
 const FADE = 0.05, QUICK = 0.015;
 // Where the fade is at time t, worked out from what was last set (A.fadeAt), not read from the gain: Firefox gives an
 // AudioParam's value as the last one set by .value, not where its automation has got to, so a fade-in starting from
@@ -49,18 +50,29 @@ const FADE = 0.05, QUICK = 0.015;
 const fadeNow = (t) => { const f = A.fadeAt; return !f ? 1 : f.to + (f.from - f.to) * Math.exp(-Math.max(0, t - f.at) / f.tc); };
 function fadeTo(v, wait = 0, tc = FADE) { if (!A.pre) return; const p = A.pre.gain, t = A.ctx.currentTime, from = fadeNow(t); p.cancelScheduledValues(t); p.setValueAtTime(from, t); p.setTargetAtTime(v, t + wait, tc); A.fadeAt = { from, to: v, at: t + wait, tc }; A.fadedOut = v === 0; if (!v) A.lastFade = { src: A.src, at: here() + wait }; }
 const fadeIn = () => (A.piece ? fadeTo(1, Math.max(0, A.piece.at - 2 * QUICK - here()), QUICK) : fadeTo(1));
-// Fade out when the recording is within 0.4 s of where its sound ends (the ticks come every 0.2 s or so,
-// more slowly in the background), or of its slot's end in a week without a load gap.
+// Fade out by the moment the recording's sound ends, or its slot does in a week without a load gap: set once that is less
+// than 0.6 s away (the ticks come every 0.2 s or so, more slowly in the background), to be down by then and no sooner.
 function fadeOutNearEnd(left) {
   const it = A.it; if (!A.pre || A.fadedOut || A.kind !== 'media' || !it || A.el.paused) return;
-  const to = Math.min(fileEnd(it, A.skip) - here(), it.lead ? Infinity : left);
-  const tight = !!(it.by || it.rng);
-  if (tight ? to < 0.6 : to < 0.4) { if (tight) fadeTo(0, Math.max(0, to - 4 * QUICK), QUICK); else fadeTo(0); }
+  const to = Math.min(byItself(it) ? Infinity : fileEnd(it, A.skip) - here(), it.lead ? Infinity : left), tc = toLast(it) ? QUICK : FADE;
+  if (to < 0.6) fadeTo(0, Math.max(0, to - 4 * tc), tc);
 }
 const dbOf = (it) => (!it ? 0 : LIM.on || it.gain0 == null ? it.gain || 0 : it.gain0);
 const gainOf = (it) => (dbOf(it) ? Math.pow(10, dbOf(it) / 20) : 1);
 // Where a recording's sound ends in its file: the levels' end point, or its slot's length past the skip point.
 const fileEnd = (it, skip) => (it.out != null ? it.out : skip + it.d - (it.lead || 0));
+// Whether its sound goes on to its file's last moment, or near it: the levels keep 0.3 s of the quiet after a recording
+// (tools/levels.js), so one they end where its file does, or a moment before, has about that or less. More than a quarter
+// of what airs in a week has next to none (24 Dec 2026). A stretch of a recording, and a show whose last second its catalog
+// gives (840's rng), end on their moment too. The file's length is as its head gives it (A.dur, from onMeta): Chrome works it
+// out again when it comes to the end of a file it has sought in.
+const atFileEnd = (it) => A.dur > 0 && isFinite(A.dur) && fileEnd(it, A.skip) > A.dur - 0.3;
+const toLast = (it) => !!(it.by || it.rng) || atFileEnd(it);
+// Whether such a recording is left to run out by itself, whatever the player says it's at: once it has sought to a second in
+// an MP3, as it does when the listener tunes in partway, its clock can be a second or more from the sound (docs/playback.md,
+// A stretch out of a recording), and a fade by it took the end off (24 Dec 2026). Not with a phone's screen locked, where a
+// player that has stopped may not start again.
+const byItself = (it) => A.sought && !A.piece && atFileEnd(it) && !(PHONE && document.hidden);
 // cont: the next item of the station being heard, started at its slot, in a week with a load gap. piece: the sound of the
 // recording from its second piece.from to piece.to, a file of its own (src/page/08-bytes.js), which plays in its place.
 function carry(src, kind, t0, len, loop, label, it, cont, piece) {
@@ -68,7 +80,7 @@ function carry(src, kind, t0, len, loop, label, it, cont, piece) {
   Object.assign(A, { src, kind, t0: t0 + lead - skip, len: len || 0, loop: !!loop, skip, lead, cont: !!(cont && lead), it: it || null, lvl: gainOf(it), piece: piece || null, off: piece ? piece.from : 0 });
   el.loop = !!loop;
   if (fresh) {
-    A.swapAt = performance.now(); A.lockRetry = 0; A.lockTries = 0; A.aim = 0; A.seekAt = 0; A.over = false; A.waitAt = 0; A.progAt = 0; A.seek = null; A.seekMiss = 0; A.noSeek = false;
+    A.swapAt = performance.now(); A.lockRetry = 0; A.lockTries = 0; A.aim = 0; A.seekAt = 0; A.over = false; A.waitAt = 0; A.progAt = 0; A.seek = null; A.seekMiss = 0; A.noSeek = false; A.dur = 0;
     if (A.pre) { const p = A.pre.gain, t = A.ctx.currentTime, v = kind === 'media' ? 0 : 1; p.cancelScheduledValues(t); p.setValueAtTime(v, t); A.fadeAt = { from: v, to: v, at: t, tc: FADE }; A.fadedOut = false; }
     A.shown = ''; // not started yet, even when it is the same file loaded again
     if (A.g) ramp(A.g.gain, A.fade * A.lvl, 0.03);
@@ -78,7 +90,8 @@ function carry(src, kind, t0, len, loop, label, it, cont, piece) {
     const want = wantPos(), into = want - skip; // into: how far into the recording (below 0 in its lead)
     if (into > 0.5 && kind === 'media' && !A.cont && !piece) { A.aim = Math.max(want, Math.min(want + loadLead(), it ? fileEnd(it, skip) - 1 : Infinity)); A.seekAt = A.swapAt; }
     const pos = A.cont ? skip : Math.max(skip, want, A.aim);
-    if (!piece && (pos > 0.5 || skip > 0)) { try { el.currentTime = pos; } catch (e) {} }
+    A.sought = !piece && (pos > 0.5 || skip > 0);
+    if (A.sought) { try { el.currentTime = pos; } catch (e) {} }
     dlog('→ ' + label + (A.aim > want + 0.05 ? `, aiming ${(A.aim - want).toFixed(1)} s ahead` : '') + (piece ? `, its bytes from ${piece.at.toFixed(1)} s${piece.last ? '' : ' to ' + piece.to.toFixed(1)}` : skip ? `, from ${skip.toFixed(1)} s` : '') + (dbOf(it) ? `, ${dbOf(it) > 0 ? '+' : ''}${dbOf(it)} dB` + (LIM.on && it.gain0 != null && it.gain0 !== it.gain ? ' with the limiter' : '') : ''));
   } else onMeta();
   playCarrier(kind);
@@ -113,13 +126,14 @@ function bridge() {
 }
 // Safari once reported a file ended the moment it began playing, after a seek into its middle (an
 // iPhone, 26 Nov: the CBS ad, 33.7 s long, "ended" at 9 s). The page knows each file's length, so an
-// end well before it is loaded again, once per slot, before the slot is filled; a second one stands.
+// end well before it is loaded again, once per slot, before the slot is filled; a second one stands. A file that's shorter
+// than it's listed at has come to its own end, which its head gave (A.dur).
 function onEnded() {
   if (!R.on) return; if (filling()) return nextFiller();
   if (A.kind === 'id' || A.kind === 'imaging' || A.kind === 'news') { const k = clip('silence'); return carry(k.url, 'silence', nowS(), k.len, true, A.kind === 'news' ? 'silence to the end of the newscast' : 'silence to the end of the break'); }
   if (A.kind === 'standby') return bridge(); // the interval signal again, until the Archive answers
   if (A.piece && !A.piece.last && BYTES.on && A.piece.key === BYTES.on.key && A.it === PLAY.seg) return moreBytes(); // the rest of it
-  const it = A.it, at = here(), len = it ? fileEnd(it, A.skip) : 0, left = PLAY.seg ? PLAY.start + PLAY.seg.d - nowS() : 0;
+  const it = A.it, at = here(), len = it ? Math.min(fileEnd(it, A.skip), (!A.piece && A.dur) || Infinity) : 0, left = PLAY.seg ? PLAY.start + PLAY.seg.d - nowS() : 0;
   if (A.kind === 'media' && it && it === PLAY.seg && at < len - 3 && left > 3 && A.endRetry !== PLAY.key) {
     A.endRetry = PLAY.key; const src = A.src;
     dlog(`file reported ended at ${at.toFixed(1)} of ${Math.round(len)} s; loading it again`);
