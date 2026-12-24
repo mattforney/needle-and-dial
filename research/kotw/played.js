@@ -4,7 +4,7 @@
 // of the recording are heard, to a hundredth of a second: whether a clip stops on the second it was given, comes back on
 // its own, and has nothing missing in between (Matt's marks of 24 Dec 2026: half of 27 clips cut off "a second or two early").
 //
-//   node research/kotw/played.js chromium|firefox|webkit|msedge|chrome [https://needleanddial.com/preview/dial-840/] [--out DIR] [--radio | --others]
+//   node research/kotw/played.js chromium|firefox|webkit|msedge|chrome [https://needleanddial.com/preview/dial-840/] [--out DIR] [--clips wemp] [--radio | --others]
 //
 // It presses Play as a listener does, several pages at a time each with a run of the clips, and records what goes to the
 // speakers and what the player gives it before the page's fades (Web Audio, no microphone and no speakers needed). Then it
@@ -14,10 +14,10 @@
 // --out keeps each half as heard (WAV, 16,000 samples a second), for listen.py to say what words are in it. --radio is
 // the radio alone, without the page of clips. --others is the other stations instead: a dozen of the next two days'
 // recordings that have no quiet after them, half of them played whole and half tuned in to 25 s before their end, to hear
-// each to its last second.
+// each to its last second. --clips wemp is WEMP's page of clips instead of KOTW's, and the radio's WEMP alone.
 'use strict';
 const fs = require('fs'), path = require('path'), pw = require('playwright-core'), { radio, pick } = require('./aired.js');
-const args = process.argv.slice(2), out = args.includes('--out') ? args.splice(args.indexOf('--out'), 2)[1] : '', others = args.includes('--others') && !!args.splice(args.indexOf('--others'), 1), alone = (args.includes('--radio') && !!args.splice(args.indexOf('--radio'), 1)) || others;
+const args = process.argv.slice(2), clips = args.includes('--clips') ? args.splice(args.indexOf('--clips'), 2)[1] : 'kotw', out = args.includes('--out') ? args.splice(args.indexOf('--out'), 2)[1] : '', others = args.includes('--others') && !!args.splice(args.indexOf('--others'), 1), alone = (args.includes('--radio') && !!args.splice(args.indexOf('--radio'), 1)) || others;
 const [engine = 'chromium', SITE = 'https://needleanddial.com/preview/dial-840/'] = args;
 const PAGES = 3, RATE = 16000, LATE = 0.03, ALIKE = 0.5; // pages at a time; samples a second compared; seconds an edge may be off; and how alike the sound must be to say where it is, if it isn't where it should be
 const NEAR = 0.3, SLIP = 0.1; // seconds either side of where it should be that it's looked for first; and seconds that may go missing in a half: a machine with no sound card drops a few hundredths
@@ -152,7 +152,7 @@ async function onAir(browser, x, real, first) {
 }
 
 (async () => {
-  const browser = await pw[engine in pw ? engine : 'chromium'].launch(LAUNCH), open = async () => { const c = await browser.newContext({ bypassCSP: true }), p = await c.newPage(); await p.addInitScript(TAP); await p.goto(new URL(others ? 'about.html' : 'listen/kotw.html', SITE).href, { waitUntil: 'load' }); return p; };
+  const browser = await pw[engine in pw ? engine : 'chromium'].launch(LAUNCH), open = async () => { const c = await browser.newContext({ bypassCSP: true }), p = await c.newPage(); await p.addInitScript(TAP); await p.goto(new URL(others ? 'about.html' : `listen/${clips}.html`, SITE).href, { waitUntil: 'load' }); return p; };
   console.log(engine, browser.version(), SITE);
   const first = await open(), S = alone ? [] : await first.evaluate(() => JSON.parse(document.getElementById('data').textContent)), each = Math.ceil(S.length / PAGES), rows = [], real = (u, by, span) => first.evaluate(`${REAL}(${JSON.stringify([u, by, ...span, RATE])})`);
   if (out) fs.mkdirSync(out, { recursive: true });
@@ -173,7 +173,7 @@ async function onAir(browser, x, real, first) {
   }));
   rows.sort((x, y) => x.i - y.i);
   const now = Date.now() / 1000, jobs = [], tight = others && noQuiet();
-  for (const [key, many, whole] of others ? OTHERS.map((k) => [k]) : [['kotw', 4, 4], ['wemp', 2, 0]]) {
+  for (const [key, many, whole] of others ? OTHERS.map((k) => [k]) : clips === 'kotw' ? [['kotw', 4, 4], ['wemp', 2, 0]] : [[clips, 6, 0]]) {
     const start = await radio(browser, now, { site: SITE, key }), got = others ? (await start.page.evaluate(airing, { now, key })).filter(tight) : (await start.page.evaluate(pick, { key, now, many, whole })).filter((x) => x.what !== 'partway');
     const some = (list, k, what) => (list.length ? [{ ...list[Math.floor(k * list.length)], what }] : []);
     jobs.push(...(others ? [...some(got.filter((x) => x.d < 110), 0.3, 'over'), ...some(got.filter((x) => x.d > 60), 0.7, 'partway')] : got)); await start.close();

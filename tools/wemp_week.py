@@ -25,6 +25,10 @@ the Saturday chain's backstop for a Sunday run that never drafted it (.github/wo
 --check drafts and checks without writing anything, any week: the measuring run's plan (research/wemp/week_plan.py
 reads the drafts it keeps with --drafts DIR).
 
+A day whose recordings have been listened through, and each of the show's own breaks in them checked (research/wemp/
+breaks.json), is laid out on those, whatever it was drafted with (wemp_points.relaid()): a show stops only where it takes a
+break itself, never in the middle of a sentence or a song. The report, and the run, say which days those are.
+
 Before anything is written the week is checked: each slot within the week, none overlapping another, each with a show
 the clocks know; no show's day that aired in a week before plays again (Art Bell's nights all one show, as are
 Heather Wade's), but the Monday midnight hour, which goes on with the Sunday night before it; and that hour is the one
@@ -108,10 +112,20 @@ def checks(monday, slots, sh, history, sunday):
     return bad
 
 
-def markdown(monday, tmp, changed):
+def by_break(slots, own):
+    """The report's list of the days whose recordings' own breaks have been checked, and of those that haven't."""
+    day = lambda s: f"{(dt.date(2001, 1, 1) + dt.timedelta(seconds=s['a'])):%a} {s['a'] % 86400 // 3600:02d}:00 {s['sh']} {s.get('dt', '')}"  # noqa: E731
+    rest = [s for s in slots if s not in own]
+    return (['## On their own breaks', '',
+             "Each of these stops only where the show takes a break itself, as checked with the voice and the music taken apart (`research/wemp/breaks.json`), "
+             "whatever its draft below says: " + ('; '.join(f"{day(s)} ({len(s['p'])} stretches)" for s in own) or 'none') + '.', '']
+            + (['Not checked yet, so laid out as drafted below: ' + '; '.join(day(s) for s in rest) + '.', ''] if rest else []))
+
+
+def markdown(monday, tmp, changed, slots, own):
     parts = [f'# WEMP, the week of {monday}', '',
              'Drafted by `tools/wemp_week.py` from the weeks before it in `catalog/wemp.json`, taken as aired. '
-             + (f"The shows' clocks changed: {', '.join(changed)}." if changed else "The shows' clocks are as they were."), '']
+             + (f"The shows' clocks changed: {', '.join(changed)}." if changed else "The shows' clocks are as they were."), '', *by_break(slots, own)]
     for n in DRAFTS:
         with open(os.path.join(tmp, n + '.md'), encoding='utf-8') as f:
             parts += [f.read().strip().replace('\n# ', '\n## ').replace('# ', '## ', 1), '']
@@ -132,6 +146,7 @@ def main():
     ap.add_argument('--due', action='store_true', help='say whether the week may be drafted now: exit 0 if so, else 1')
     ap.add_argument('--force', action='store_true', help='draft a week that has its snapshot (a preview)')
     ap.add_argument('--drafts', help='keep the three drafts in this folder')
+    ap.add_argument('--breaks', default=WP.BREAKS, help="the recordings' own breaks, as checked")
     a = ap.parse_args()
     if bool(a.monday) == a.next:
         ap.error('a Monday, or --next')
@@ -177,13 +192,15 @@ def main():
             sh.update(d['sh'])
         changed = sorted(x for x in sh if cat['sh'].get(x) != sh[x])
         slots = sorted((s for d in drafts.values() for s in d['weeks'].get(monday, [])), key=lambda s: s['a'])
+        own = WP.relaid(slots, WP.load_breaks(a.breaks))
         bad = checks(monday, slots, sh, history, sunday)
         if a.drafts:
             os.makedirs(a.drafts, exist_ok=True)
             for n in DRAFTS:
                 for x in ('json', 'md'):
                     shutil.copyfile(os.path.join(tmp, f'{n}.{x}'), os.path.join(a.drafts, f'{n}.{x}'))
-        report = markdown(monday, tmp, changed)
+        report = markdown(monday, tmp, changed, slots, own)
+    print(f"  on their own breaks, as checked: {len(own)} of {len(slots)}" + ('' if len(own) == len(slots) else f"; not checked: {', '.join(sorted({s['sh'] + ' ' + s.get('dt', '') for s in slots if s not in own}))}"))
     shows = {}
     for s in slots:
         shows[s['sh']] = shows.get(s['sh'], 0) + 1
