@@ -591,13 +591,17 @@ async function stallRetry(browser) {
   return finish(t, 'a stalled first request: asked again after 6 s, then played', problems);
 }
 
+// For 1.2 s after power-on the card and the tab's title say the set is warming up, and they're drawn twice a second, so
+// a check that reads them waits for the station's own (1.2 s from here was too soon in Firefox, 24 Dec 2026).
+const cardUp = (page) => page.waitForFunction(() => document.querySelector('#card').dataset.state === 'tuned', null, { timeout: 5000 }).catch(() => {});
+
 // What assistive technology and the browser tab are told: the tab's title, the tuning knob's value, and the
 // station rows' names and descriptions.
 async function labelsCheck(browser) {
   const sc = { at: end(a.c), first: a.c, lead: 40 };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
   const { page } = t, problems = [];
-  await sleep(1200);
+  await sleep(1200); await cardUp(page);
   const st = await page.evaluate(() => ({
     title: document.title, dial: document.querySelector('#dial').getAttribute('aria-valuetext'),
     knob: document.querySelector('#tuneKnob').getAttribute('aria-valuetext'), knobNow: document.querySelector('#tuneKnob').getAttribute('aria-valuenow'),
@@ -646,7 +650,7 @@ async function licenseCard(browser) {
   const sc = { at: c.start + 60, first: c, lead: 40, tune: ['FM', KF.f] };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
   const { page } = t, problems = [];
-  await sleep(1200);
+  await sleep(1200); await cardUp(page);
   const card = await page.evaluate(() => { const r = document.querySelector('#card .prights'), l = r && r.querySelector('.plic');
     return { rights: r ? r.textContent : '', lic: l ? l.textContent : '', shown: l ? l.getBoundingClientRect().right <= r.getBoundingClientRect().right + 0.5 : false,
       links: [...document.querySelectorAll('#card .prights a')].map((a) => ({ href: a.href, rel: a.rel })) }; });
