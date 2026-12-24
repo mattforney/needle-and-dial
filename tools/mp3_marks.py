@@ -165,7 +165,7 @@ def give(slots, marked, most=math.inf):
 
 def measured(data=DATA):
     """Every recording measured for a show's clock, as it was written down."""
-    for path in sorted(glob.glob(os.path.join(data, 'clocks_*.json.gz')) + glob.glob(os.path.join(data, 'kotwclocks_*.json.gz'))):
+    for path in sorted(p for kind in ('clocks', 'kotwclocks', 'wemptalk') for p in glob.glob(os.path.join(data, kind + '_*.json.gz'))):
         with gzip.open(path, 'rt', encoding='utf-8') as f:
             yield from (x for x in json.load(f)['files'] if 'error' not in x)
 
