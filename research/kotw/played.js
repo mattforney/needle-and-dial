@@ -3,7 +3,7 @@
 // of the recording are heard, to a hundredth of a second: whether a clip stops on the second it was given, comes back on
 // its own, and has nothing missing in between (Matt's marks of 24 Dec 2026: half of 27 clips cut off "a second or two early").
 //
-//   node research/kotw/played.js chromium|firefox|webkit|msedge|chrome [https://needleanddial.com/preview/dial-840/] [--out DIR] [--radio]
+//   node research/kotw/played.js chromium|firefox|webkit|msedge|chrome [https://needleanddial.com/preview/dial-840/] [--out DIR] [--radio | --others]
 //
 // It presses Play as a listener does, several pages at a time each with a run of the clips, and records what goes to the
 // speakers and what the player gives it before the page's fades (Web Audio, no microphone and no speakers needed). Then it
@@ -11,10 +11,11 @@
 // Then the radio itself, the same way: a few of the next days' stops and returns on 840, each played as it airs, and a few
 // short shows played whole, to hear each to its last second.
 // --out keeps each half as heard (WAV, 16,000 samples a second), for listen.py to say what words are in it. --radio is
-// the radio alone, without the page of clips.
+// the radio alone, without the page of clips. --others is the other stations instead: a dozen of the next two days'
+// recordings that have no quiet after them, each from 25 s before its end, to hear it to its last second.
 'use strict';
 const fs = require('fs'), path = require('path'), pw = require('playwright-core'), { radio, pick } = require('./aired.js');
-const args = process.argv.slice(2), out = args.includes('--out') ? args.splice(args.indexOf('--out'), 2)[1] : '', alone = args.includes('--radio') && !!args.splice(args.indexOf('--radio'), 1);
+const args = process.argv.slice(2), out = args.includes('--out') ? args.splice(args.indexOf('--out'), 2)[1] : '', others = args.includes('--others') && !!args.splice(args.indexOf('--others'), 1), alone = (args.includes('--radio') && !!args.splice(args.indexOf('--radio'), 1)) || others;
 const [engine = 'chromium', SITE = 'https://needleanddial.com/preview/dial-840/'] = args;
 const PAGES = 3, RATE = 16000, LATE = 0.03, ALIKE = 0.5; // pages at a time; samples a second compared; seconds an edge may be off; and how alike the sound must be to say where it is, if it isn't where it should be
 const NEAR = 0.3, SLIP = 0.1; // seconds either side of where it should be that it's looked for first; and seconds that may go missing in a half: a machine with no sound card drops a few hundredths
@@ -111,12 +112,22 @@ function against(B, A, real, [from, to], over = 0) {
 // What a page's tap has, at RATE, with where in it a moment of its clock is
 const taken = (R) => ({ ...R, before: slower(pcm(R.before), R.rate), after: slower(pcm(R.after), R.rate), idx: (t) => Math.round((t - R.at[0]) * RATE), lost: (a, b) => R.at.slice(1).reduce((n, t, k) => { const g = t - R.at[k] - 4096 / R.rate, q = (R.at[k] - R.at[0]) * RATE; return n + (g > 0.002 && q > a - RATE / 4 && q < b ? g : 0); }, 0) }); // lost: the seconds of it that weren't recorded, from sample a to b
 
+// The other stations' recordings for --others: two each from the next two days of these, with nothing under -50 dBFS after
+// them (catalog/measurements.json), short enough to decode whole
+const OTHERS = ['gramophone', 'jukebox', 'whodunit', 'freeform', 'saddle', 'tapers'];
+const airing = ({ now, key }) => {
+  const { SCH, STATIONS } = window.SKY, S = STATIONS.find((x) => x.key === key), c = SCH.at(S, now), all = []; let t = c.start - c.segs.slice(0, c.i).reduce((s, g) => s + g.d, 0);
+  for (const g of c.segs) { if (g.f && !g.by && !g.rng && g.d > 40 && g.d < 300 && t > now + 60 && t < now + 172800) all.push({ key, band: S.band, dial: S.f, t, d: g.d, lead: g.lead || 0, skip: g.skip || 0, out: g.out, id: g.id, f: g.f, what: 'last' }); t += g.d; }
+  return all;
+};
+const noQuiet = () => { const m = new Map(JSON.parse(fs.readFileSync(path.join(__dirname, '../../catalog/measurements.json'), 'utf8')).files.map((x) => [`${x.id}/${x.f}`, x])); return (x) => { const y = m.get(`${x.id}/${x.f}`); return !!y && y.tail_silent < 0.02 && x.out > y.dur - 0.06; }; };
+
 // The radio at one of its stops or returns (aired.js's pick), or through a short show, recorded as it airs, on a page of its own
 async function onAir(browser, x, real, first) {
-  const whole = x.what === 'over', stop = whole || x.what === 'end', day = new Date(x.t * 1000).toLocaleString('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: '2-digit' }), row = { radio: true, which: stop ? 'stop' : 'return', what: `the radio, ${x.key} ${day}, ${whole ? 'whole, its end' : stop ? 'stop' : 'return'}, ${x.f}`, slack: whole ? 0.05 : 0 }; // a whole one's end is measured to a tenth of a second
-  const { page, close } = await radio(browser, stop && !whole ? x.t + x.d - 25 : x.t - 15, { site: SITE, before: TAP }), until = async (t) => { const now = await page.evaluate(() => (Date.now() + window.SKY.clock.shift) / 1000); await new Promise((ok) => setTimeout(ok, Math.max(0, t - now) * 1000)); };
+  const last = x.what === 'last', whole = last || x.what === 'over', stop = whole || x.what === 'end', day = new Date(x.t * 1000).toLocaleString('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: '2-digit' }), row = { radio: true, which: stop ? 'stop' : 'return', what: `the radio, ${x.key} ${day}, ${last ? 'its end' : whole ? 'whole, its end' : stop ? 'stop' : 'return'}, ${x.f}`, slack: whole ? 0.05 : 0 }; // a whole one's end is measured to a tenth of a second
+  const { page, close } = await radio(browser, last || (stop && !whole) ? x.t + x.d - 25 : x.t - 15, { site: SITE, before: TAP, key: x.key }), until = async (t) => { const now = await page.evaluate(() => (Date.now() + window.SKY.clock.shift) / 1000); await new Promise((ok) => setTimeout(ok, Math.max(0, t - now) * 1000)); };
   try {
-    await page.click('#power'); await page.evaluate(() => { window.SKY.sweepTo('AM', 840, 1); window.tap.listen(window.SKY.A.pre); });
+    await page.click('#power'); await page.evaluate(([band, dial]) => { window.SKY.sweepTo(band, dial, 1); window.tap.listen(window.SKY.A.pre); }, [x.band || 'AM', x.dial || 840]);
     await until(stop ? x.t + x.d - 3 : x.t + x.lead + 8.5);
     const on = await page.evaluate(() => { const A = window.SKY.A; return { u: A.src, piece: A.piece && { url: A.piece.url, last: A.piece.last } }; });
     if (stop) await until(x.t + x.d + (whole ? 5 : 2)); // a show that came late is let finish, up to 4 s past its slot (finishing, src/page/10-tick.js)
@@ -134,7 +145,7 @@ async function onAir(browser, x, real, first) {
 }
 
 (async () => {
-  const browser = await pw[engine in pw ? engine : 'chromium'].launch(LAUNCH), open = async () => { const c = await browser.newContext({ bypassCSP: true }), p = await c.newPage(); await p.addInitScript(TAP); await p.goto(new URL('listen/kotw.html', SITE).href, { waitUntil: 'load' }); return p; };
+  const browser = await pw[engine in pw ? engine : 'chromium'].launch(LAUNCH), open = async () => { const c = await browser.newContext({ bypassCSP: true }), p = await c.newPage(); await p.addInitScript(TAP); await p.goto(new URL(others ? 'about.html' : 'listen/kotw.html', SITE).href, { waitUntil: 'load' }); return p; };
   console.log(engine, browser.version(), SITE);
   const first = await open(), S = alone ? [] : await first.evaluate(() => JSON.parse(document.getElementById('data').textContent)), each = Math.ceil(S.length / PAGES), rows = [], real = (u, by, span) => first.evaluate(`${REAL}(${JSON.stringify([u, by, ...span, RATE])})`);
   if (out) fs.mkdirSync(out, { recursive: true });
@@ -154,9 +165,11 @@ async function onAir(browser, x, real, first) {
     await page.context().close();
   }));
   rows.sort((x, y) => x.i - y.i);
-  const now = Date.now() / 1000, start = await radio(browser, now, { site: SITE }), jobs = [];
-  for (const [key, many, whole] of [['kotw', 4, 4], ['wemp', 2, 0]]) jobs.push(...(await start.page.evaluate(pick, { key, now, many, whole })).filter((x) => x.what !== 'partway'));
-  await start.close();
+  const now = Date.now() / 1000, jobs = [], tight = others && noQuiet();
+  for (const [key, many, whole] of others ? OTHERS.map((k) => [k]) : [['kotw', 4, 4], ['wemp', 2, 0]]) {
+    const start = await radio(browser, now, { site: SITE, key }), got = others ? (await start.page.evaluate(airing, { now, key })).filter(tight) : (await start.page.evaluate(pick, { key, now, many, whole })).filter((x) => x.what !== 'partway');
+    jobs.push(...(others ? [0.3, 0.8].map((k) => got[Math.floor(k * got.length)]).filter(Boolean) : got)); await start.close();
+  }
   await Promise.all([0, 1, 2].map(async () => { for (let j; (j = jobs.shift());) rows.push(await onAir(browser, j, real, first)); }));
   await browser.close();
   let wrong = 0;

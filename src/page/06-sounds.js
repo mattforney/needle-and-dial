@@ -8,6 +8,7 @@
 // even mid-swap. The carrier runs through Web Audio for the tone switch and signal fading,
 // except on iPhone and iPad, where Web Audio stops when the screen locks.
 const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const PHONE = IOS || /Android/.test(navigator.userAgent); // or a tablet: a device whose screen locks over the page
 const ROUTE = QS.get('audio') === 'direct' ? false : QS.get('audio') === 'webaudio' ? true : !IOS;
 const A = { ctx: null, el: null, keep: null, g: null, src: '', kind: '', piece: null, off: 0, t0: 0, len: 0, loop: false, fade: 1, skip: 0, lead: 0, cont: false, over: false, pre: null, fadedOut: false, it: null, lvl: 1, held: false, blocked: false, swapAt: 0, nudgeAt: 0, aim: 0, seekAt: 0, waitAt: 0, progAt: 0, stalls: {}, retryAt: 0, retryKey: '', retries: {} };
 

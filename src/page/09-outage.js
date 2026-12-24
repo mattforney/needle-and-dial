@@ -144,10 +144,11 @@ function maintain(S, c) {
     if (el.readyState >= 3 && !el.seeking && Math.abs(off) > 4) { if (A.piece) { dlog(`${sched(here())}: on from where it is`); if (BYTES.on) moreBytes(true); else PLAY.key = ''; return; } resync(el, want); }
     if (seg.cut && left < 5) A.fade = 0;
     fadeOutNearEnd(left);
-    // Move on before the file runs out: a player sitting at its end is a stopped player.
-    // (a piece's length is a guess, where a browser gives one, and it goes on to its last frame: onEnded. So does a show of
-    // 840's, which can say its last word in that half second)
-    if (!A.piece && !(A.it && A.it.rng) && el.duration > 0 && isFinite(el.duration) && !el.paused && el.duration - el.currentTime < 0.5 && left > 1) { if (filling()) nextFiller(); else if (inGap()) { dlog('file ended in the gap before the next item'); bridge(); } else { dlog('file is shorter than its slot'); endedEarly(); } }
+    // Move on before the file runs out: a player sitting at its end is a stopped player. But a piece (its length is a guess,
+    // where a browser gives one) and a recording whose sound goes on to its file's last moment (toLast) run out by
+    // themselves (onEnded); the radio left the last half second off every one until 24 Dec 2026. With a phone's screen locked,
+    // a recording is still left half a second early, unless it's one of 840's shows, which can say its last word in it.
+    if (!A.piece && !(A.it && (A.it.rng || (toLast(A.it) && !(PHONE && document.hidden)))) && el.duration > 0 && isFinite(el.duration) && !el.paused && el.duration - el.currentTime < 0.5 && left > 1) { if (filling()) nextFiller(); else if (inGap()) { dlog('file ended in the gap before the next item'); bridge(); } else { dlog('file is shorter than its slot'); endedEarly(); } }
     else if (filling() && nowS() > FILL.cur.at + FILL.cur.it.d + 1) nextFiller(); // past its listed length: keep to the plan
   }
   if (el.paused && !A.held && !A.blocked && !el.ended) restartCarrier();

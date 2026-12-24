@@ -41,7 +41,8 @@ function hpCoeffs(fs, fc = HIGHPASS) { const w = 2 * Math.PI * fc / fs, c = Math
 // iPhone the page plays the file straight, as any player would.
 // A stretch of a recording that ends in its middle, at its own break (src/page/08-bytes.js), has no such quiet, only the
 // moment itself: it comes in over the last hundredths of a second before its first, and goes out over those before its last.
-// So does a recording of 840's whose last second its catalog gives (rng), whole or not: many are cut tight to a last word.
+// So does a recording whose sound goes on to its file's last moment (toLast): a song cut tight, a concert's track that runs
+// on into the next, a talk show that ends on its host's last word.
 const FADE = 0.05, QUICK = 0.015;
 // Where the fade is at time t, worked out from what was last set (A.fadeAt), not read from the gain: Firefox gives an
 // AudioParam's value as the last one set by .value, not where its automation has got to, so a fade-in starting from
@@ -49,18 +50,22 @@ const FADE = 0.05, QUICK = 0.015;
 const fadeNow = (t) => { const f = A.fadeAt; return !f ? 1 : f.to + (f.from - f.to) * Math.exp(-Math.max(0, t - f.at) / f.tc); };
 function fadeTo(v, wait = 0, tc = FADE) { if (!A.pre) return; const p = A.pre.gain, t = A.ctx.currentTime, from = fadeNow(t); p.cancelScheduledValues(t); p.setValueAtTime(from, t); p.setTargetAtTime(v, t + wait, tc); A.fadeAt = { from, to: v, at: t + wait, tc }; A.fadedOut = v === 0; if (!v) A.lastFade = { src: A.src, at: here() + wait }; }
 const fadeIn = () => (A.piece ? fadeTo(1, Math.max(0, A.piece.at - 2 * QUICK - here()), QUICK) : fadeTo(1));
-// Fade out when the recording is within 0.4 s of where its sound ends (the ticks come every 0.2 s or so,
-// more slowly in the background), or of its slot's end in a week without a load gap.
+// Fade out by the moment the recording's sound ends, or its slot does in a week without a load gap: set once that is less
+// than 0.6 s away (the ticks come every 0.2 s or so, more slowly in the background), to be down by then and no sooner.
 function fadeOutNearEnd(left) {
   const it = A.it; if (!A.pre || A.fadedOut || A.kind !== 'media' || !it || A.el.paused) return;
-  const to = Math.min(fileEnd(it, A.skip) - here(), it.lead ? Infinity : left);
-  const tight = !!(it.by || it.rng);
-  if (tight ? to < 0.6 : to < 0.4) { if (tight) fadeTo(0, Math.max(0, to - 4 * QUICK), QUICK); else fadeTo(0); }
+  const to = Math.min(fileEnd(it, A.skip) - here(), it.lead ? Infinity : left), tc = toLast(it) ? QUICK : FADE;
+  if (to < 0.6) fadeTo(0, Math.max(0, to - 4 * tc), tc);
 }
 const dbOf = (it) => (!it ? 0 : LIM.on || it.gain0 == null ? it.gain || 0 : it.gain0);
 const gainOf = (it) => (dbOf(it) ? Math.pow(10, dbOf(it) / 20) : 1);
 // Where a recording's sound ends in its file: the levels' end point, or its slot's length past the skip point.
 const fileEnd = (it, skip) => (it.out != null ? it.out : skip + it.d - (it.lead || 0));
+// Whether its sound goes on to its file's last moment, or near it: the levels keep 0.3 s of the quiet after a recording
+// (tools/levels.js), so one they end where its file does, or a moment before, has about that or less. More than a quarter
+// of what airs in a week has next to none (24 Dec 2026). A stretch of a recording, and a show whose last second its catalog
+// gives (840's rng), end on their moment too.
+const toLast = (it) => !!(it.by || it.rng) || (A.el.duration > 0 && isFinite(A.el.duration) && fileEnd(it, A.skip) > A.el.duration - 0.3);
 // cont: the next item of the station being heard, started at its slot, in a week with a load gap. piece: the sound of the
 // recording from its second piece.from to piece.to, a file of its own (src/page/08-bytes.js), which plays in its place.
 function carry(src, kind, t0, len, loop, label, it, cont, piece) {
