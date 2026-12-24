@@ -593,6 +593,8 @@ catalogs hold no weeks yet.
   whole weeks, which `tools/test_kotw_air.js` plays through the engine, every stretch of every show to its second.
   `research/kotw/clips.py` makes the page Matt checks a week by, in a branch preview's build at `listen/kotw.html`: the
   seconds on either side of a few of each show's stops, one clip after another, each half loaded as the radio loads it.
+  Before he hears it, `research/kotw/aired.js` plays that page as published, and 840 itself at a few moments of the days
+  ahead, in Chrome, Firefox and WebKit, from the Archive (`library-survey.yml`'s parts `aired_1` to `aired_3`).
 - **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
   `src/engine/06-sun.js` says which has 840 at a moment. The page's dial, seek, presets, rows and tuning see only the
   station that has it, so 840 changes hands on its own: a listener on 840 hears one station stop and the other start,

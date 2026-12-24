@@ -92,7 +92,7 @@ jobs:
           later += [f'listen_{n}' for n in range(13, 21)]  # more shares of a long listening round
           later += [f'jumps_{n}' for n in range(1, 21)]  # a share each of research/kotw/jumps.json
           later += [f'marks_{n}' for n in range(1, 21)]  # a share each of the recordings measured and not marked (tools/mp3_marks.py)
-          later += [f'aired_{n}' for n in range(1, 4)]  # 840's preview as published, in Chrome, Firefox and WebKit (research/kotw/aired.js)
+          later += [f'aired_{n}' for n in range(1, 5)]  # 840's preview as published, in Chrome, Firefox and WebKit (research/kotw/aired.js)
           asked = json.loads(os.environ['WEEKPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:
@@ -105,7 +105,7 @@ jobs:
   survey:
     needs: parts
     if: ${{ needs.parts.outputs.parts != '[]' }} # a week with nothing new to measure
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.part == 'aired_3' && 'macos-latest' || 'ubuntu-latest' }} # Safari's engine as a Mac has it, with Apple's own player
     timeout-minutes: 300 # a request an item: the Gramophone's 1,200 records take about 45 minutes, Art Bell's 5,200 items about two hours
     strategy:
       fail-fast: false # one part failing keeps the others' results
@@ -146,7 +146,7 @@ jobs:
           elif [[ "$PART" == listen_* ]]; then python3 research/kotw/listen.py "${PART#listen_}" "$SHARES"
           elif [[ "$PART" == jumps_* ]]; then python3 research/kotw/jumps.py "${PART#jumps_}" "$SHARES"
           elif [[ "$PART" == marks_* ]]; then python3 tools/mp3_marks.py "${PART#marks_}" "$SHARES"
-          elif [[ "$PART" == aired_* ]]; then B=$(cut -d" " -f"${PART#aired_}" <<< "chromium firefox webkit"); npx playwright-core install --with-deps "$B" && node research/kotw/aired.js "$B"
+          elif [[ "$PART" == aired_* ]]; then npx playwright-core install --with-deps webkit && node research/kotw/blobs.js
           elif [[ "$PART" == spotwords_* ]]; then python3 research/spots/listen.py "${PART#spotwords_}" 6
           elif [[ "$PART" == spotwklc_* ]]; then python3 research/spots/listen.py "${PART#spotwklc_}" 6 WKLC-WV-Radio-Spots
           else python3 research/library/survey.py "$PART"; fi
