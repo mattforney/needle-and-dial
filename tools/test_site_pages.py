@@ -10,7 +10,8 @@
    one, finds it; a page the site doesn't list asks not to be indexed. So does every other page the build writes (a
    preview's radio, its listening page), and none takes a style, a script or a font from another site.
 3. About lists every station on the dial, and one from the week before its first, with its date; its newscasts are among
-   what's synthetic from then too. Updates has every entry, once: what's coming soonest first, then the rest newest first.
+   what's synthetic from then too. It links the code and its license, which the radio's page names at its top. Updates
+   has every entry, once: what's coming soonest first, then the rest newest first.
 4. Credits links every upload a station on About's list plays (the Jukebox's by their collection) and every jingle's bed,
    and where an upload carries a Creative Commons license the license follows it. A talk station's line names each of its
    shows that has a host, by the host or by name; one without has where it's from in the station's list.
@@ -159,6 +160,11 @@ for s in TABLE['stations']:
         check(bool(row and '(from ' in row[0]) == ('On the air from ' in c) == (n == 1), f"{s['call']}, {n} weeks before its first: its date missing, or still there")
         if s.get('news'):
             check((f"{s['call']}'s newscasts" in a) == ('id="sounders"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its newscasts there too soon, or not in time")
+# Where the code is, and its license: linked from About, and named at the top of the radio's page, which carries the code.
+top = (DIST / 'index.html').read_text(encoding='utf-8').split('<title>')[0]
+for url in ('https://github.com/mattforney/needle-and-dial', 'https://mozilla.org/MPL/2.0/'):
+    check(f'href="{url}"' in about, f'about.html: no link to {url}')
+    check(url in top, f'index.html: no {url} at its top')
 up = texts.get('updates.html', '')
 for e in json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']:
     check(re.fullmatch(r'\d{4}-\d\d-\d\d', e['date']) and e['title'] and e['text'], f'updates.json: an entry without a date, title or text ({e.get("title")})')
