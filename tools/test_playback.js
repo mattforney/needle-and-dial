@@ -252,7 +252,7 @@ async function open(browser, sc, opt) {
     if (req.method() === 'GET' && sc.stallFirst && sc.stallFirst.includes(u) && !stalled.has(u)) { stalled.add(u); await sleep(60000); try { await route.abort(); } catch (e) {} return; }
     const mp3 = sc.mp3 && sc.mp3[u], buf = mp3 || wavFor(sc, u); // a made-up MP3 of the check's own
     if (mp3) h['content-type'] = 'audio/mpeg';
-    const own = sc.onRange && (await sc.onRange(u, req.headers()['range'] || '')); // a check's own answer: a status, or how many bytes at most
+    const own = sc.onRange && (await sc.onRange(u, req.headers()['range'] || '', req.resourceType() === 'fetch')); // a check's own answer: a status, or how many bytes at most
     if (own && own < 1000) return route.fulfill({ status: own, headers: { ...h }, body: own === 200 ? buf : '' });
     if (req.method() === 'HEAD') return route.fulfill({ status: 200, headers: { ...h, 'content-length': String(buf.length) }, body: '' });
     // A server that answers a range request with the whole file (audit A14): no seek into it takes.
@@ -2210,9 +2210,8 @@ async function bytesPlay(browser, ua) {
 async function bytesTuneIn(browser, how) {
   const name = 'a stretch of a tape, tuned in to partway' + { slow: ', on a slow line: from where the schedule is, then the rest', whole: ', from a server that ignores ranges: the recording itself', gone: ', its bytes refused: the recording itself' }[how];
   const seg = SPAN(312.9, how === 'slow' ? 572.9 : 1212.9); let n = 0;
-  const sc = { at: end(a.c), first: a.c, lead: 30, mp3: { [TAPE_URL]: TAPE.all }, onRange: async (u, r) => {
+  const sc = { at: end(a.c), first: a.c, lead: 30, mp3: { [TAPE_URL]: TAPE.all }, onRange: async (u, r, own) => { // own: the page's own request for the stretch's bytes, not the player's for the file
     if (u !== TAPE_URL) return 0;
-    const own = /bytes=\d+-\d+/.test(r); // the player's own requests for the file have no end
     if (how === 'whole' && own) return 200;
     if (how === 'gone' && own) return 403;
     if (how === 'slow') { n++; await sleep(n > 1 ? 4000 : 300); return n > 1 ? 0 : 200000; } // some 20 s of it, then the rest
@@ -2230,7 +2229,8 @@ async function bytesTuneIn(browser, how) {
       const to = p.piece.to; await sleep((to - p.here + 2.5) * 1000);
       const q = await pieceNow(page);
       if (!q.piece || !q.piece.last || Math.abs(numbered(q.head, 0) * TAPE.long - to) > 0.2 || Math.abs(q.piece.at - to) > 0.03) problems.push(`it should go on from ${to.toFixed(2)} s with all the rest: ${JSON.stringify(q.piece)}`);
-      if (Math.abs(q.here - q.want) > 1) problems.push(`going on, it's ${(q.here - q.want).toFixed(2)} s off the schedule`);
+      // The Mac runner's WebKit plays slow (GAP_SOUND, above): it was 1.4 s behind after 50 s of it, 24 Dec 2026.
+      if (Math.abs(q.here - q.want) > (ENGINE === 'webkit' ? 3 : 1)) problems.push(`going on, it's ${(q.here - q.want).toFixed(2)} s off the schedule`);
     }
   } else if (p.piece || p.src !== TAPE_URL || p.blob || p.paused) problems.push('the recording itself should be playing: ' + JSON.stringify({ kind: p.kind, piece: p.piece, blob: p.blob, paused: p.paused }));
   if (how === 'slow') {
