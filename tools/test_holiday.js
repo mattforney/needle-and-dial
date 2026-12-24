@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MPL-2.0
 // Checks of the Christmas and New Year's schedule (catalog/holiday.json; Matt's calls, 1 Dec 2026), by the page's
 // engine, on the weeks the holiday covers as tools/snapshot.py would draft them (14, 21 and 28 Dec), and the week
 // after it (4 Jan):

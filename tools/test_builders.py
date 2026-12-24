@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Tests for the code that decides what airs (audit T1, 2 Dec 2026): python3 tools/test_builders.py
 
 1. Each catalog builder, run in a scratch folder from its committed inputs, makes its committed output again, byte for

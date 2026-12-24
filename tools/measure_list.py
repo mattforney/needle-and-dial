@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The list of files a measuring run works through, for .github/workflows/measure.yml (audit M4, 4 Dec 2026).
 
     python3 tools/measure_list.py LIBRARY

@@ -1,4 +1,5 @@
 // src/page/18-events.js, part of the page's own script (audit M9): the events: keys, presses, holds, the dial, a tap, a new build, the preview.
+// SPDX-License-Identifier: MPL-2.0
 /* ---------- Events ---------- */
 $('#power').addEventListener('click', () => power());
 for (const b of BANDS) $('#b' + b).addEventListener('click', () => switchBand(b));

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Licences and credits for the cards (audit C3, 3 Dec 2026).
 
 Every Archive item the page can play (its weeks, next week's, and the stations' catalogs) is looked up on the Internet

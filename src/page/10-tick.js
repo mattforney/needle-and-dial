@@ -1,4 +1,5 @@
 // src/page/10-tick.js, part of the page's own script (audit M9): the tick every 200 ms, the heartbeat, the sleep timer, a stalled recording, a late start.
+// SPDX-License-Identifier: MPL-2.0
 // Runs every 200 ms from a timer and, while the page is hidden, from the players' own progress
 // events, which keep coming when a locked phone slows timers down or stops them.
 let lastTick = 0;

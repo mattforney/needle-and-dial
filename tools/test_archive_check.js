@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Offline tests for the Archive check: a fake archive.org stands in for every kind of answer the
 // real one gives (checked against live responses on 25 Nov 2026), so no network is needed.
 //   node tools/test_archive_check.js

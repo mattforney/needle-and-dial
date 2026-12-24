@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Drafts the frozen catalog for a coming schedule week.
 
 Each week's schedule is built from a frozen copy of the catalog, so changes made during a week

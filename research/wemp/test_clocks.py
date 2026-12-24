@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """research/wemp/clocks.py on four stand-in days of a show, made here: babble that never repeats (talk), with a station
 jingle (one of the repository's) and a spot (one of its announcements) laid in at known times, a second of silence,
 each day encoded differently and a few milliseconds out of step with the others, as a station's recordings are.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """No e-mail address in the repository (audit S2, 3 Dec 2026): python3 tools/test_privacy.py
 
 The repository is public, and the Archive's metadata names each item's uploader by e-mail address. The research

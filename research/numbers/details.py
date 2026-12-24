@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """6925's library, step 1: every candidate recording's files, looked up on the Archive.
 
 Runs on GitHub's servers (numbers-details.yml). Reads the survey (items.json.gz, sample.json) and writes

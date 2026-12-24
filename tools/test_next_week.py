@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Next week, drafted as the weekend job will draft it, then built and checked (audit T9, 8 Dec 2026).
 
 CI checks the snapshots that are committed. The weekend job drafts next week's on Saturday, commits it to main, and

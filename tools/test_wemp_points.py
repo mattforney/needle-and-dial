@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """tools/wemp_points.py: a show's recordings on its own points, Rush Limbaugh's from the stings under his voice.
   - a file's segments end where its stings end; the sting closing the file is its end, not a break; a weak match is
     no sting;

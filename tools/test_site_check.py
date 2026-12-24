@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Tests tools/site_check.py, the check that next week's schedule is on the live site, against saved pages and a
 folder of snapshots, at a fixed time: late on Sunday 6 Dec 2026 (Eastern), when next week is the one from 7 Dec.
 

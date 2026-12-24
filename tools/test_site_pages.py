@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The site's pages beside the radio (tools/site_pages.py): offline checks.
 
   python3 tools/test_site_pages.py      # after python3 tools/build.py

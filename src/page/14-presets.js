@@ -1,4 +1,5 @@
 // src/page/14-presets.js, part of the page's own script (audit M9): the presets: six keys a band, a hold to save, undo, reset, a bank shared in a link.
+// SPDX-License-Identifier: MPL-2.0
 /* ---------- Presets: a bank of six per band, as on a car radio ---------- */
 // A press tunes to the frequency a button holds; holding it (or Shift with its number key) stores the
 // frequency the dial is on. By default the AM bank runs WHOX to WGPN and leaves out WPGE.

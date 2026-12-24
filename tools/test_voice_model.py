@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """The voice model is pinned (audit D2): python3 tools/test_voice_model.py
 
 tools/voices/model.py gets Kokoro's config, weights and voices from one commit on Hugging Face, and says what made a

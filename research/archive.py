@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """The Internet Archive, as every survey and lookup script asks it (audit M4, 4 Dec 2026).
 
 Each station's scripts had their own copy of the same request and retry loop, and a fix to one never reached the

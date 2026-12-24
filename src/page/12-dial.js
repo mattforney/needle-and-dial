@@ -1,4 +1,5 @@
 // src/page/12-dial.js, part of the page's own script (audit M9): the dial: the pointer and what it is on.
+// SPDX-License-Identifier: MPL-2.0
 /* ---------- Dial ---------- */
 const PAD = 30;
 const fx = (band, f, W) => PAD + (f - RANGE[band][0]) / (RANGE[band][1] - RANGE[band][0]) * (W - 2 * PAD);

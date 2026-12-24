@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Parse NASA's audio archive tape log (tapelog_djvu.txt, the Archive's OCR of the PDF) and match each Apollo
 mission's Mission Commentary tapes to the files on the Archive (survey.json). Writes commentary.json beside itself
 and prints the coverage by mission.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """WEMP's weekday draft (tools/wemp_weekdays.py), on stand-in surveys of two shows:
   - the years sharing a calendar, nearest 1998 first; and the clock around a show's own length an hour, which for Coast
     to Coast AM's length gives its own clock's breaks;

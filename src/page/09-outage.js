@@ -1,4 +1,5 @@
 // src/page/09-outage.js, part of the page's own script (audit M9): the Archive out of reach, please stand by, a recording that won't load, a seek that doesn't take.
+// SPDX-License-Identifier: MPL-2.0
 // The Archive out of reach. A recording that won't load may be one bad file, or the Archive (or this device's
 // connection) being down: three different recordings failing within three minutes with none loading in between, a
 // quick check that can't reach the Archive, or the device being offline all mean the latter. Then the card says so,

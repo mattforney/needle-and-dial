@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """WEMP's weeknight draft (tools/wemp_draft.py), on a stand-in survey of Art Bell's nights:
   - each weeknight's block is 1 to 5 AM Eastern the morning after the night's date, in its week's seconds;
   - a night takes the show of its date in the year sharing the calendar (1998 for 2026, 1999 for 2027); else the same

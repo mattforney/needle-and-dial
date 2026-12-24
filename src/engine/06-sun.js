@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/06-sun.js, part of the schedule engine (src/engine.js): the sun over Ottumwa, Iowa, which decides who has
 // 840 on the dial.
 //

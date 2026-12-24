@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The pages to hear the commercials and announcements for 840's breaks on, WEMP's and KOTW's (their catalogs' fl, from
 build.py), each with a button that plays it as the station will, past its slate where it has one, and one that marks it
 to leave out (audit A16, 22 Dec 2026). The marks stay in the browser and are copied out as a list to paste back.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """WEMP's weeknights, 1 to 5 AM Eastern: Art Bell's Coast to Coast AM, each night the show of the same date.
 
 Matt's calls of 9 and 10 Dec 2026: WEMP, News/Talk 840, New York, is a news and talk station at night; the 1 to 5 AM
