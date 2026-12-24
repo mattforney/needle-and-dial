@@ -27,7 +27,7 @@ group n in clocks_sample.json, one station's as far as they fit, each downloaded
 The words go to the run's log and nowhere else, as listen.py's do: each sentence with a letter, and the first of each
 minute, telephone numbers blotted. Times are seconds into the file. research/library/kotwclocks_<n>.json.gz has the rest.
 
-  python3 research/kotw/measure.py N [--sample FILE] [--as NAME] [--local DIR] [--out DIR]
+  python3 research/kotw/measure.py N [--sample FILE] [--as NAME] [--more] [--local DIR] [--out DIR]
 
 WEMP's recordings are listened through by it too, for where their hosts go to a break and come back (24 Dec 2026):
 --sample research/wemp/talk_sample.json --as wemptalk, for research/library/wemptalk_<n>.json.gz. --local DIR reads each
@@ -226,6 +226,12 @@ def hear(listener, path, secs, lev, start=0, stop=None):
                    [round(pause, 1), round(100 * sure), mark(text)], line)
 
 
+def like(namer, path, secs):
+    """What each second of a file sounds like, speech, singing and music, in hundredths, a list for each."""
+    parts = [namer.seconds(listen.audio('', path, at, min(listen.CHUNK, secs - at))) for at in range(0, int(secs), listen.CHUNK)]
+    return [[round(v / COARSE['like']) * COARSE['like'] for part in parts for v in part[k]] for k in range(len(listen.KINDS))]
+
+
 def measure(files, listener=None, local=None, namer=None):
     """The group's recordings measured, and the recurrences' clusters."""
     out, fps, quiet = [], [], []
@@ -250,8 +256,7 @@ def measure(files, listener=None, local=None, namer=None):
                 fp, q = clocks.fingerprint(x)
                 del x
                 if namer:
-                    parts = [namer.seconds(listen.audio('', path, at, min(listen.CHUNK, rec['secs'] - at))) for at in range(0, int(rec['secs']), listen.CHUNK)]
-                    rec['like'] = [[round(v / COARSE['like']) * COARSE['like'] for part in parts for v in part[k]] for k in range(len(listen.KINDS))]
+                    rec['like'] = like(namer, path, rec['secs'])
                 t1, rec['say'], rec['how'] = time.time(), [], []
                 if listener:
                     for said, how, line in hear(listener, path, rec['secs'], lev, s.get('from', 0), s.get('to')):
@@ -279,6 +284,7 @@ def main():
     ap.add_argument('group', type=int, help='the group of the sample, from 1')
     ap.add_argument('--sample', default=os.path.join(HERE, 'clocks_sample.json'))
     ap.add_argument('--as', dest='name', default='kotwclocks', help="what the measurements' file is called, before the group's number")
+    ap.add_argument('--more', action='store_true', help='add to a group already heard what its measurements lack, and hear it again only if some of it was not')
     ap.add_argument('--local', help='read the files from here, not the Archive')
     ap.add_argument('--out', default=os.path.join(ROOT, 'research', 'library'))
     a = ap.parse_args()
@@ -287,9 +293,24 @@ def main():
     if not 1 <= a.group <= len(groups):
         print(f'the sample has {len(groups)} groups: nothing to measure in {a.group}')
         return
-    files, found = measure(groups[a.group - 1]['files'], listen.Listener(), a.local, listen.Namer())
+    group, path, kept = groups[a.group - 1]['files'], os.path.join(a.out, f'{a.name}_{a.group}.json.gz'), None
+    if a.more and os.path.exists(path):
+        with gzip.open(path, 'rt', encoding='utf-8') as f:
+            kept = json.load(f)
+        if [(x['i'], x['f']) for x in kept['files']] != [(x['i'], x['f']) for x in group] or any('say' not in x for x in kept['files']):
+            kept = None  # another group's, or one not all of it heard
+    if kept:
+        files, found = kept['files'], kept['clusters']
+        for x in files:
+            if 'like' not in x:
+                with tempfile.TemporaryDirectory() as tmp:
+                    clocks.download(x['i'], x['f'], os.path.join(tmp, 'f'))
+                    x['like'] = like(listen.Namer(), os.path.join(tmp, 'f'), x['secs'])
+                print(f"## {x['i']} | {x['f']}: what each second sounds like, added", flush=True)
+    else:
+        files, found = measure(group, listen.Listener(), a.local, listen.Namer())
     os.makedirs(a.out, exist_ok=True)
-    with gzip.open(os.path.join(a.out, f'{a.name}_{a.group}.json.gz'), 'wt', encoding='utf-8') as f:
+    with gzip.open(path, 'wt', encoding='utf-8') as f:
         json.dump({'group': groups[a.group - 1]['name'], 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': files, 'clusters': found}, f, ensure_ascii=False, separators=(',', ':'))
     print(f"\n{sum('error' not in x for x in files)} of {len(files)} measured, {len(found)} stretches that recur", flush=True)
 
