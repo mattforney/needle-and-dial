@@ -73,19 +73,18 @@ const wav = (x) => { const h = Buffer.alloc(44); h.write('RIFF'); h.writeUInt32L
 
 // What was heard, against the recording: B is the player's own sound and A what the page let out of it, real the
 // recording's from its bytes, and from and to the seconds of it that they should start and end at; over: the sample of B
-// by which the player has gone on to something else, if it may have
-function against(B, A, real, [from, to], over = Infinity) {
+// at which the player ended it or went on to something else, whose sound may be in B too
+function against(B, A, real, [from, to], over = 0) {
   const X = pcm(real.pcm), place = (s) => Math.round((s - real.from) * RATE);
   // The player's sound, a second and a half of it near each end, in the recording's
   const loud = (at, dir) => { let best = at; for (let j = 0; j < 8; j++) { const p = at + dir * j * RATE / 4; if (p >= 0 && p + 1.5 * RATE <= B.length && level(B, p, p + 1.5 * RATE) > 0.004) return p; best = p; } return Math.max(0, best); };
-  let on = 0; while (on < B.length && Math.abs(B[on]) < 1e-4) on++; let off = Math.min(B.length, over); while (off > 0 && Math.abs(B[off - 1]) < 1e-4) off--;
+  let on = 0; while (on < B.length && Math.abs(B[on]) < 1e-4) on++; let off = B.length;
+  if (over) { // it's over where the longest stretch of nothing at all starts: between two sounds the player always has some
+    let most = 0; for (let q = Math.max(0, over - 0.35 * RATE | 0), n = 0; q <= B.length; q++) { if (B[q] === 0) { n++; continue; } if (n > most) { most = n; off = q - n; } n = 0; }
+  }
+  while (off > 0 && Math.abs(B[off - 1]) < 1e-4) off--;
   const pa = loud(on + 0.3 * RATE | 0, 1), pb = loud(Math.max(0, off - 1.7 * RATE | 0), -1), [fa, ra] = find(B.subarray(pa, pa + 1.5 * RATE), X, place(from - 0.15) + pa - on), [fb, rb] = find(B.subarray(pb, pb + 1.5 * RATE), X, place(to) + pb - off);
   const sec = (p, f, q) => real.from + (f - p + q) / RATE; // the recording's second at sample q of what was heard
-  if (over < Infinity) { // on for as long as what's heard is the recording: the last of it can be on its way still when the player goes on, and a jingle can follow at once
-    const w = RATE / 50, same = (q) => { let xy = 0, xx = 0, yy = 0; for (let i = q; i < q + w; i++) { const x = X[i - pb + fb] || 0, y = B[i]; xy += x * y; xx += x * x; yy += y * y; } return yy < w * 1e-8 || xy > 0.6 * Math.sqrt(xx * yy); };
-    let q = pb + 1.5 * RATE; off = q; for (let odd = 0; odd < 3 && q + w <= B.length; q += w / 2) { if (same(q)) { odd = 0; off = q + w; } else odd++; }
-    while (off > 0 && Math.abs(B[off - 1]) < 1e-4) off--;
-  }
   // The page's sound against the player's: where it comes up to half, and goes under half
   const ratio = (q) => { const w = RATE / 200, x = level(B, q - w, q + w); return x < 2e-4 ? NaN : level(A, q - w, q + w) / x; };
   let up = NaN, down = NaN, met = false; for (let q = on; q < off; q += RATE / 200) { const r = ratio(q); if (isNaN(r)) continue; if (isNaN(up) && r > 0.5) up = met ? q : on; met = true; if (r > 0.5) down = q; } // up from the start, where the recording has nothing to hear there
@@ -110,7 +109,7 @@ async function onAir(browser, x, real) {
     if (!mine.length || (stop ? !on.piece.last || !(e || next) : !e)) throw new Error('its stretch ' + (stop ? 'never ended' : 'never played'));
     const z = R.idx((e || next)[1]), [a, b] = stop ? [Math.max(0, z - 8 * RATE), z + RATE / 2] : [Math.max(0, z - RATE / 2), z + 7 * RATE], span = stop ? [x.out - 7.85, x.out] : [x.skip, x.skip + 6.85], got = await real(on.u, x.by, span);
     if (got.error) throw new Error(got.error);
-    Object.assign(row, against(R.before.subarray(a, b), R.after.subarray(a, b), got, span, stop && next ? R.idx(next[1]) - a : Infinity));
+    Object.assign(row, against(R.before.subarray(a, b), R.after.subarray(a, b), got, span, stop ? z - a : 0));
   } catch (e) { row.error = e.message.split('\n')[0]; }
   await close();
   return row;

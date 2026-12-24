@@ -56,7 +56,7 @@ for (const monday of mondays) {
       const g = same.find((x) => x.s + (x.lead || 0) === at) || same[0];
       if (!g && !late) { bad(`${of}: not played`); continue; }
       if (g && g.s + (g.lead || 0) !== at) bad(`${of}: sounds at ${clock(g.s + (g.lead || 0))}`);
-      if (!show.nn && Math.abs((g || late).out - to) > 1.5) bad(`${of}: stops at ${(g || late).out} s of its recording, not ${to}`);
+      if (!show.nn && Math.abs((g || late).out - to) > 0.05) bad(`${of}: stops at ${(g || late).out} s of its recording, not ${to}`);
     }
     const first = segs.findIndex((g) => g.k === 'prog' && g.id === s.p[0].i && g.s + g.d > s.a && g.s < s.e), liner = segs[first - 1] || {}; // the break its first sound follows
     const said = JSON.stringify(liner.fr || null), want = JSON.stringify(show.fr ? [show.fr, (s.dt || '').slice(0, 4), show.af || ''] : null);
