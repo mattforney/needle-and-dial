@@ -467,5 +467,12 @@
 {"sh": "pets", "dt": "2022-09-15", "i": "furever-friends_202209", "f": "furever-friends.mp3", "d": 209},
 {"sh": "pets", "dt": "2022-09-21", "i": "furever-friends_20220921", "f": "furever-friends.mp3", "d": 196},
 {"sh": "pets", "dt": "2022-10-12", "i": "furever-frends", "f": "Furever-Frends.mp3", "d": 152},
-{"sh": "pets", "dt": "2025-07-16", "i": "furever-friends-071625", "f": "Furever Friends 071625.mp3", "d": 374}]}
-]}
+{"sh": "pets", "dt": "2025-07-16", "i": "furever-friends-071625", "f": "Furever Friends 071625.mp3", "d": 374}]},
+{"name":"KCHW in Chewelah, Washington: Swingin' with Dr. Jazz (more)","hours":1.9,"files":[
+{"sh": "drjazz", "dt": null, "i": "radio4all-113521", "f": "DJH 105 Star Jazz.mp3", "d": 3434},
+{"sh": "drjazz", "dt": null, "i": "radio4all-113522", "f": "DJH 106 Standards XIV.mp3", "d": 3547}]},
+{"name":"KCHW in Chewelah, Washington: Swingin' with Dr. Jazz (more, 2)","hours":1.9,"files":[
+{"sh": "drjazz", "dt": null, "i": "radio4all-113523", "f": "DJH 107 Stomps, Shuffles, etc..mp3", "d": 3452},
+{"sh": "drjazz", "dt": null, "i": "radio4all-113524", "f": "DJH 108 Nelson Riddle - Bandleader.mp3", "d": 3390}]},
+{"name":"WLNG in Sag Harbor, New York (more)","hours":1.3,"files":[
+{"sh": "wlng", "dt": "2015-02-16", "i": "chuck-mackin-wlng-fm-sag-harbor-ny-february-16-2015-unscoped", "f": "Chuck Mackin, WLNG-FM Sag Harbor, NY February 16, 2015 Pt.2 (Unscoped).mp3", "d": 4570}]}]}
