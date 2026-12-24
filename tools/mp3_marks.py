@@ -102,6 +102,8 @@ def frames(b):
             break  # its last frame, cut off
         starts.append(p)
         p += f[0]
+    if not starts:
+        raise ValueError('no sound of an MP3 in it')
     starts.append(min(p, len(b)) if p >= 0 else len(b))
     return starts, first[2] / first[1], -(tag[4] if tag else 0) / first[1], tag
 
@@ -112,7 +114,8 @@ def marks(b):
     starts, long, zero, tag = frames(b)
     n = len(starts) - 1
     secs = zero + n * long
-    at = [starts[min(n, max(0, round((k * MARK - zero) / long)))] for k in range(math.ceil(secs / MARK))] + [starts[n]]
+    whole = max(1, math.ceil((secs - long) / MARK))  # no mark within a frame of its end: that one is the end
+    at = [starts[min(n - 1, max(0, round((k * MARK - zero) / long)))] for k in range(whole)] + [starts[n]]
     head, size, table = starts[0], len(b), tag[1] if tag and tag[0] == 'Xing' else None  # an Info tag's is of a steady bitrate
     worst = 0.0
     for k in range(1, 100):  # the byte Chrome goes to for a hundredth of it, and the second that's really there
@@ -201,12 +204,16 @@ def checked(path, b, at):
 
 
 def marked(path):
-    """A recording's marks as they're kept, or None where they can't be right, and how they came out."""
-    with open(path, 'rb') as f:
-        b = f.read()
-    at, off = marks(b)
-    at, was, worst, secs = checked(path, b, at)
-    good, kept = worst is not None and abs(worst) <= 2 * TRUE, packed(at, max(frame(b, p)[0] for p in at[:-1]))
+    """A recording's marks as they're kept, or None where they can't be made or can't be right, and how they came out. It
+    never fails: a recording without them is measured all the same, and played from its own file."""
+    try:
+        with open(path, 'rb') as f:
+            b = f.read()
+        at, off = marks(b)
+        at, was, worst, secs = checked(path, b, at)
+        good, kept = worst is not None and abs(worst) <= 2 * TRUE, packed(at, max(frame(b, p)[0] for p in at[:-1]))
+    except Exception as e:  # noqa: BLE001  (whatever it is, the recording's clock is worth having)
+        return None, f'no marks: {type(e).__name__}: {str(e)[:200]}'
     return kept if good else None, (f'{len(at) - 1} marks{", even" if kept[1] < 0 else ""}, {secs:.0f} s; a browser\'s jump is off by up to {off} s, a mark by {worst}'
                                     f'{f", {was} before" if was != worst else ""}{"" if good else ", which is no use"}')
 

@@ -17,11 +17,12 @@ const FILES = {
   'varying, with none': made(700, { rates: [2, 4, 7], half: true }),
   'steady': made(900, { rates: [5], tag: 'Info' }),
   'with something else in it': made(700, { rates: [3, 6], junk: 9000 }),
+  'a few thousandths of a second over 27 half minutes': made(810.01, { rates: [1, 5, 9] }), // a mark there would be its end
 };
 const SPANS = [[0, 200.5], [61.4, 300.2], [312.9, 600], [89.99, 90.8], [29.9, 31.2], [640.2, 700]];
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bytes-'));
-const BY = {};
+const BY = {}; let useless;
 try {
   for (const [name, f] of Object.entries(FILES)) {
     fs.writeFileSync(path.join(dir, 'a.mp3'), f.all);
@@ -34,6 +35,11 @@ at, off = M.marks(b)
 kept = M.packed(at, max(M.frame(b, p)[0] for p in at[:-1]))
 print(json.dumps({'at': at, 'off': off, 'kept': kept, 'by': [M.by_bytes(kept, x, y) for x, y in json.loads(sys.argv[3])]}))`, __dirname, path.join(dir, 'a.mp3'), JSON.stringify(SPANS)]).toString());
   }
+  // What's no MP3, or has no sound in it: measured all the same, so its marks mustn't stop the measuring
+  useless = [Buffer.alloc(0), Buffer.from('<html>Not found</html>'), made(0.03, { rates: [5], tag: 'Info' }).all.subarray(0, 400)].map((b) => {
+    fs.writeFileSync(path.join(dir, 'a.mp3'), b);
+    return JSON.parse(execFileSync('python3', ['-c', 'import json, sys\nsys.path.insert(0, sys.argv[1])\nimport mp3_marks as M\nprint(json.dumps(M.marked(sys.argv[2])))', __dirname, path.join(dir, 'a.mp3')]).toString());
+  });
 } finally { fs.rmSync(dir, { recursive: true }); }
 
 // The page's loading, with a server of its own: answer(from, to, times asked) says what a request gets.
@@ -59,11 +65,12 @@ const rest = () => new Promise((ok) => setImmediate(() => setImmediate(ok)));
 const settled = async (ok) => { for (let i = 0; i < 2000 && !ok(); i++) await rest(); return ok(); };
 
 (async () => {
+  check(useless.every(([m, said]) => m === null && /^no marks: /.test(said)), `no MP3, no marks, and no error: ${JSON.stringify(useless)}`);
   for (const [name, f] of Object.entries(FILES)) {
     const M = BY[name], n = f.at.length;
     check(name === 'steady' || SPANS.every(([a, b], j) => JSON.stringify(byOf(f, a, b)) === JSON.stringify(M.by[j])), `${name}: the marks as made_mp3.js gives them to the playback test`);
     // The marks: each half minute's own frame, and the end
-    check(M.at.length === Math.ceil(f.secs / 30) + 1 && M.at.slice(0, -1).every((p, k) => Math.abs(f.at.indexOf(p) - k * 30 / f.long) <= 0.5) && M.at[M.at.length - 1] === f.all.length, `${name}: each half minute's mark is its frame`);
+    check(M.at.length === Math.ceil((f.secs - f.long) / 30) + 1 && M.at.slice(0, -1).every((p, k) => Math.abs(f.at.indexOf(p) - k * 30 / f.long) <= 0.5) && M.at[M.at.length - 1] === f.all.length, `${name}: each half minute's mark is its frame`);
     check(name === 'steady' ? M.off <= 0.1 && M.kept.length === 4 && M.kept[1] < 0 : M.kept.length === M.at.length && M.off > 0.3, `${name}: ${M.kept.length} numbers kept, a browser's jump off by up to ${M.off} s`);
     for (const [j, [a, b]] of SPANS.entries()) {
       const c = core(f.all), L = c.loadBytes('x', M.by[j], a, b);

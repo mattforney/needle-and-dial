@@ -28,7 +28,8 @@ function made(secs, { rates, half, tag, junk, id3 }) {
 const numbered = (b, p) => [0, 1, 2, 3, 4].reduce((n, k) => n + b[p + 24 + k] * 128 ** k, 0);
 // A stretch's marks from second a to second b, as the catalog gives them (by: tools/mp3_marks.py by_bytes).
 function byOf(f, a, b) {
-  const mark = (k) => (k * 30 >= f.secs ? f.all.length : f.at[Math.round(k * 30 / f.long)]), n = Math.floor(Math.max(0, a - 0.3) / 30), by = [n, mark(n)];
+  const nearest = (x) => (x % 1 === 0.5 ? 2 * Math.round(x / 2) : Math.round(x)); // a half to the even one, as Python has it
+  const mark = (k) => (k * 30 >= f.secs - f.long ? f.all.length : f.at[nearest(k * 30 / f.long)]), n = Math.floor(Math.max(0, a - 0.3) / 30), by = [n, mark(n)];
   for (let k = n; k * 30 < Math.min(b, f.secs); k++) by.push(mark(k + 1) - mark(k));
   return by;
 }
