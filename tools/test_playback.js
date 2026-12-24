@@ -250,7 +250,10 @@ async function open(browser, sc, opt) {
     if (req.method() === 'GET' && sc.failOnce && sc.failOnce.includes(u) && !failed.has(u)) { failed.add(u); return route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: 'not found' }); }
     // A stalled connection: the file's first request gets no answer at all (until the check is over).
     if (req.method() === 'GET' && sc.stallFirst && sc.stallFirst.includes(u) && !stalled.has(u)) { stalled.add(u); await sleep(60000); try { await route.abort(); } catch (e) {} return; }
-    const buf = wavFor(sc, u);
+    const mp3 = sc.mp3 && sc.mp3[u], buf = mp3 || wavFor(sc, u); // a made-up MP3 of the check's own
+    if (mp3) h['content-type'] = 'audio/mpeg';
+    const own = sc.onRange && (await sc.onRange(u, req.headers()['range'] || '')); // a check's own answer: a status, or how many bytes at most
+    if (own && own < 1000) return route.fulfill({ status: own, headers: { ...h }, body: own === 200 ? buf : '' });
     if (req.method() === 'HEAD') return route.fulfill({ status: 200, headers: { ...h, 'content-length': String(buf.length) }, body: '' });
     // A server that answers a range request with the whole file (audit A14): no seek into it takes.
     if (sc.noRanges && sc.noRanges.has(u)) return route.fulfill({ status: 200, headers: { ...h, 'accept-ranges': 'none' }, body: buf });
@@ -258,7 +261,7 @@ async function open(browser, sc, opt) {
     if (!m) return route.fulfill({ status: 200, headers: h, body: buf });
     // At most 512 KB an answer, as some servers do: the player asks again as it needs more. Sending whole
     // files through the test browser's control channel slowed every other check down.
-    const s = m[1] ? +m[1] : 0, e = Math.min(m[2] ? +m[2] : Infinity, buf.length - 1, s + 524287);
+    const s = m[1] ? +m[1] : 0, e = Math.min(m[2] ? +m[2] : Infinity, buf.length - 1, s + (own || 524288) - 1);
     return route.fulfill({ status: 206, headers: { ...h, 'content-range': `bytes ${s}-${e}/${buf.length}` }, body: buf.subarray(s, e + 1) });
   });
   // The page's check that the Archive can be reached at all, when a recording won't load: it can, unless the
@@ -2155,6 +2158,89 @@ async function feedJump(browser) {
   return finish(t, name, problems);
 }
 
+// A stretch of a recording played by its bytes (src/page/08-bytes.js; Matt's notes on KOTW's clips, 23 Dec 2026: 840's
+// shows came back from a break in the middle of a sentence, or of a commercial). A made-up hour on the Gramophone's
+// place on the dial: a record, a stretch of a tape, a record for the break, the tape's next stretch, a record. The tape's
+// frames carry their numbers, so the check knows which it was given.
+const { made, numbered, byOf } = require('./made_mp3.js');
+const TAPE = made(1500, { rates: [1, 3, 5, 9], tag: 'Xing' }), TAPE_ID = 'made-up-tape', TAPE_FILE = 'A tape.mp3', TAPE_URL = api.ia(TAPE_ID, TAPE_FILE);
+const SPAN = (a, b) => ({ k: 'prog', id: TAPE_ID, f: TAPE_FILE, t: 'A tape', a: 'A host', d: 2 + Math.ceil(b - a), lead: 2, skip: a, out: b, rng: [a, b], by: byOf(TAPE, a, b), gain: -3 });
+// Puts the made-up programs on, the first at t0: the page's schedule for the Gramophone is these from then on.
+const putOn = (page, segs, t0) => page.evaluate(([segs, t0]) => {
+  const { SCH, STATIONS } = window.SKY, S = STATIONS.find((x) => x.key === 'gramophone'), at = SCH.at.bind(SCH), starts = [];
+  let t = t0; for (const x of segs) { starts.push(t); t += x.d; }
+  SCH.at = (X, now) => { if (X !== S || now < t0 || now >= t) return at(X, now); let i = 0; while (i < segs.length - 1 && now >= starts[i + 1]) i++; return { seg: segs[i], segs, i, start: starts[i], off: now - starts[i], week: at(X, now).week }; };
+}, [segs, t0]);
+const pieceNow = (page) => page.evaluate(async () => {
+  const K = window.SKY, A = K.A, P = A.piece, b = P ? new Uint8Array(await window.__T.bytes(P.url)) : null;
+  return { kind: A.kind, piece: P && { from: P.from, to: P.to, at: P.at, last: P.last }, head: b ? [...b.subarray(0, 40)] : null, bytes: b ? b.length : 0, here: A.el.currentTime + A.off, want: Date.now() / 1000 - A.t0, paused: A.el.paused, blob: A.el.currentSrc.startsWith('blob:'), src: A.src, gain: A.pre ? A.pre.gain.value : 1, faded: A.lastFade || null, card: document.querySelector('#card').textContent, log: K.log() };
+});
+async function bytesPlay(browser, ua) {
+  const name = 'a stretch of a tape: loaded ahead by its bytes, on its second, and nothing after its end' + (ua ? ' · iPhone' : '');
+  const asked = [], rec = (n) => { const x = [a.n1, b.c, b.n2][n - 1]; return Object.assign({}, x.seg, { d: 14 + n, lead: 0, skip: 0, out: undefined }); };
+  const segs = [rec(1), SPAN(412.9, 432.4), rec(2), SPAN(640.2, 652.7), rec(3)], sc = { at: end(a.c), first: a.c, lead: 30, mp3: { [TAPE_URL]: TAPE.all }, onRange: (u, r) => { if (u === TAPE_URL) asked.push(r); return 0; } };
+  const t = await open(browser, sc, { strict: !!ua, timers: 'slow', ua }), { page } = t, problems = [];
+  const t0 = (await pageNow(page)) + 1, starts = []; let at = t0; for (const x of segs) { starts.push(at); at += x.d; }
+  await putOn(page, segs, t0);
+  await until(page, starts[1] - 1);
+  if (!asked.length) problems.push('the stretch was not asked for ahead of its slot');
+  for (const [k, seg] of [[1, segs[1]], [3, segs[3]]]) {
+    await until(page, starts[k] + 5);
+    const p = await pieceNow(page), first = p.head ? numbered(p.head, 0) * TAPE.long : -1;
+    if (!p.piece || !p.blob || p.paused) { problems.push(`stretch ${(k + 1) / 2}: not playing by its bytes: ${JSON.stringify({ kind: p.kind, piece: p.piece, blob: p.blob, paused: p.paused })}`); continue; }
+    if (Math.abs(first - seg.skip) > (ua ? 0.03 : 0.2) || Math.abs(first - p.piece.from) > 0.03) problems.push(`stretch ${(k + 1) / 2}: its first frame is ${first.toFixed(3)} s; it starts at ${seg.skip} s (said ${p.piece.from.toFixed(3)})`);
+    if (!p.piece.last || Math.abs(p.piece.to - seg.out) > 0.03) problems.push(`stretch ${(k + 1) / 2}: it should go to ${seg.out} s, and does to ${p.piece.to.toFixed(3)}`);
+    if (!(p.here - p.want > -0.6 && p.here - p.want < 1.6)) problems.push(`stretch ${(k + 1) / 2}: at ${p.here.toFixed(2)} s, ${(p.here - p.want).toFixed(2)} s ahead of the schedule; expected up to a second, half its load gap`);
+    if (PARAMS && !(p.gain > 0.95)) problems.push(`stretch ${(k + 1) / 2}: faded in to ${p.gain.toFixed(2)}`);
+    await until(page, starts[k + 1] + 3);
+    const q = await pieceNow(page);
+    if (q.piece || q.src === TAPE_URL) problems.push(`after stretch ${(k + 1) / 2} the tape was still on`);
+    if (!ua && !(q.faded && q.faded.src === TAPE_URL && q.faded.at > seg.out - 0.12 && q.faded.at <= seg.out)) problems.push(`stretch ${(k + 1) / 2} should fade in its last tenth of a second, before ${seg.out} s: ${JSON.stringify(q.faded)}`);
+  }
+  const log = await page.evaluate(() => window.SKY.log());
+  if (asked.length !== 2) problems.push(`the tape's two stretches should take a request each, not ${asked.length}: ${asked.join(', ')}`);
+  if (asked.length && !asked.every((r) => { const [x, y] = /(\d+)-(\d+)/.exec(r).slice(1).map(Number); return y - x < TAPE.all.length / 8; })) problems.push('a request for more than the stretch: ' + asked.join(', '));
+  if (!/file ended in the gap before the next item\n[^\n]*→ silence/.test(log)) problems.push('its end, in the gap before the next item, should be followed by silence');
+  if (/resync|interval signal|file is shorter|couldn't be had|instead/.test(log)) problems.push('unexpected: ' + /.*(resync|interval signal|file is shorter|couldn't be had|instead).*/.exec(log)[0]);
+  return finish(t, name, problems);
+}
+// Tuned in partway through a stretch, on a line that takes its time: it starts once enough has come, on the schedule, and
+// goes on from the same frame with the rest. Paused by the phone a while and started again, it goes on from where the
+// schedule is. A server that answers with the whole file, or not at all: the recording itself plays, as it did before.
+async function bytesTuneIn(browser, how) {
+  const name = 'a stretch of a tape, tuned in to partway' + { slow: ', on a slow line: from where the schedule is, then the rest', whole: ', from a server that ignores ranges: the recording itself', gone: ', its bytes refused: the recording itself' }[how];
+  const seg = SPAN(312.9, how === 'slow' ? 572.9 : 1212.9); let n = 0;
+  const sc = { at: end(a.c), first: a.c, lead: 30, mp3: { [TAPE_URL]: TAPE.all }, onRange: async (u, r) => {
+    if (u !== TAPE_URL) return 0;
+    const own = /bytes=\d+-\d+/.test(r); // the player's own requests for the file have no end
+    if (how === 'whole' && own) return 200;
+    if (how === 'gone' && own) return 403;
+    if (how === 'slow') { n++; await sleep(n > 1 ? 4000 : 300); return n > 1 ? 0 : 200000; } // some 20 s of it, then the rest
+    return 0;
+  } };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' }), { page } = t, problems = [];
+  const now = await pageNow(page);
+  await putOn(page, [seg, Object.assign({}, a.c.seg, { d: 60, lead: 0, skip: 0 })], now - 200);
+  await sleep(how === 'slow' ? 3500 : 9000);
+  const p = await pieceNow(page);
+  if (how === 'slow') {
+    if (!p.piece || p.piece.last) problems.push('it should start with what has come: ' + JSON.stringify(p.piece));
+    else {
+      if (Math.abs(p.here - p.want) > 0.8) problems.push(`tuned in ${(p.here - p.want).toFixed(2)} s off the schedule`);
+      const to = p.piece.to; await sleep((to - p.here + 2.5) * 1000);
+      const q = await pieceNow(page);
+      if (!q.piece || !q.piece.last || Math.abs(numbered(q.head, 0) * TAPE.long - to) > 0.2 || Math.abs(q.piece.at - to) > 0.03) problems.push(`it should go on from ${to.toFixed(2)} s with all the rest: ${JSON.stringify(q.piece)}`);
+      if (Math.abs(q.here - q.want) > 1) problems.push(`going on, it's ${(q.here - q.want).toFixed(2)} s off the schedule`);
+    }
+  } else if (p.piece || p.src !== TAPE_URL || p.blob || p.paused) problems.push('the recording itself should be playing: ' + JSON.stringify({ kind: p.kind, piece: p.piece, blob: p.blob, paused: p.paused }));
+  if (how === 'slow') {
+    await page.evaluate(() => window.SKY.A.el.pause()); await sleep(6500); await page.evaluate(() => window.SKY.A.el.play()); await sleep(2500);
+    const q = await pieceNow(page);
+    if (!q.piece || Math.abs(q.here - q.want) > 0.8 || q.paused) problems.push(`after a pause it should go on from where the schedule is: ${JSON.stringify({ kind: q.kind, piece: q.piece, here: q.here, want: q.want, paused: q.paused })}`);
+  } else if (!/couldn't be had \((the whole file came|HTTP 403)\): the recording itself instead/.test(p.log)) problems.push('the log should say why: ' + p.log.split('\n').slice(-6).join(' | '));
+  return finish(t, name, problems);
+}
+
 async function clockSync(browser, skewMs, slowMs = 0) {
   const ctx = await browser.newContext();
   await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
@@ -2212,6 +2298,8 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['a story in parts: the dial and the Radio Log name the story, the card the story and its part', () => storyInParts(browser)],
     ["a record in parts: the card and the dial's row give the side", () => recordSides(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
+    ['a stretch of a tape: loaded ahead by its bytes', () => bytesPlay(browser)], ['a stretch of a tape: loaded ahead by its bytes · iPhone', () => bytesPlay(browser, IPHONE)],
+    ['a stretch of a tape, tuned in to partway, on a slow line', () => bytesTuneIn(browser, 'slow')], ['a stretch of a tape, tuned in to partway, from a server that ignores ranges', () => bytesTuneIn(browser, 'whole')], ['a stretch of a tape, tuned in to partway, its bytes refused', () => bytesTuneIn(browser, 'gone')],
     ['sleep timer: at night it fades and turns the radio off; a touch keeps it on; Always, Off, the setting kept', () => sleepTimer(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push([n, f]);

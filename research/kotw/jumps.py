@@ -51,12 +51,12 @@ def pcm(raw):
     return np.frombuffer(raw[:len(raw) // 2 * 2], '<i2').astype(np.float32)
 
 
-def find(whole, x, t):
+def find(whole, x, t, widths=(NEAR, FAR)):
     """The second of the recording x was heard at, looked for around t: None where nothing there is like it."""
     x = x - x.mean() if len(x) else x
     if len(x) < SR or not np.abs(x).max():
         return None
-    for width in (NEAR, FAR):
+    for width in widths:
         a = max(0, int((t - width) * SR))
         w = whole[a:int((t + width) * SR) + len(x)]
         if len(w) <= len(x):

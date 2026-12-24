@@ -174,7 +174,7 @@ def checked(path, b, at):
     def off(k, p):
         """How much later in the recording than mark k the sound at byte p is; None where it can't be told."""
         r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'mp3', '-i', '-', '-ac', '1', '-ar', str(jumps.SR), '-f', 's16le', '-'], input=b[p:at[k + 1]], capture_output=True, check=False)
-        got = jumps.find(whole, jumps.pcm(r.stdout)[jumps.SR:9 * jumps.SR], k * MARK + 1)
+        got = jumps.find(whole, jumps.pcm(r.stdout)[jumps.SR:9 * jumps.SR], k * MARK + 1, (2, jumps.NEAR, jumps.FAR))  # right there first: a show can have the same sound twice
         return None if got is None else round(got - k * MARK - 1, 3)
 
     few = sorted({round((len(at) - 2) * x / 8) for x in range(8)})

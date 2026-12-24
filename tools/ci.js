@@ -21,6 +21,7 @@ const CHECKS = [
   ['Build', 'python3 tools/build.py --preview'],
   ['Schedule checks', 'node tools/test_engine.js'],
   ["The night station's program clocks", 'node tools/test_talk.js'],
+  ["A stretch of a recording, loaded by its bytes", 'node tools/test_bytes.js'],
   ["Ottumwa's sunrise and sunset: who has 840", 'node tools/test_sun.js'],
   ["WEMP's weeknights: Art Bell's show of the same date", 'python3 tools/test_wemp_draft.py'],
   ["WEMP's weekdays: each matched to a day of its show", 'python3 tools/test_wemp_weekdays.py'],

@@ -144,8 +144,8 @@ function initAudio() {
   el.addEventListener('playing', () => {
     A.lockRetry = 0;
     let note = '';
-    if (A.seekAt) { const s = (performance.now() - A.seekAt) / 1000, lag = wantPos() - el.currentTime; A.seekAt = 0; noteLoad(s); note = ` after ${s.toFixed(1)} s, ${Math.abs(lag).toFixed(1)} s ${lag >= 0 ? 'behind' : 'ahead of'} the schedule`; }
-    else if (A.kind === 'media' && A.shown !== A.src) note = ` from ${el.currentTime.toFixed(1)} s (start point ${A.skip.toFixed(1)} s), ${sched(el.currentTime)}`;
+    if (A.seekAt) { const s = (performance.now() - A.seekAt) / 1000, lag = wantPos() - here(); A.seekAt = 0; if (!A.piece) noteLoad(s); note = ` after ${s.toFixed(1)} s, ${Math.abs(lag).toFixed(1)} s ${lag >= 0 ? 'behind' : 'ahead of'} the schedule`; }
+    else if (A.kind === 'media' && A.shown !== A.src) note = ` from ${here().toFixed(1)} s (start point ${A.skip.toFixed(1)} s), ${sched(here())}`;
     if (A.kind === 'media' && A.shown !== A.src) { fadeIn(); archiveAnswered(A.src); }
     if (A.shown !== A.src) { A.shown = A.src; dlog('playing ' + A.kind + note); }
     else if (A.waitAt) dlog(`back after ${((performance.now() - A.waitAt) / 1000).toFixed(1)} s of buffering`); // for tools/check_log.js

@@ -37,7 +37,7 @@ function power(on) {
   } else {
     clearInterval(power.iv); softStop('the power off'); SLEEP.from = 0;
     if (A.ctx) { A.el.pause(); if (A.keep) A.keep.pause(); ramp(A.master.gain, 0, 0.05); setTimeout(() => { if (!R.on) A.ctx.suspend(); }, 300); }
-    TUNED = null; PLAY = { key: '' }; FILL = null; A.retryAt = 0; dlog('power off');
+    TUNED = null; PLAY = { key: '' }; FILL = null; A.retryAt = 0; dropBytes(); dlog('power off');
     if (UPDATE.build) { dlog('loading the newer build'); setTimeout(() => { if (!R.on) location.reload(); }, 400); } // checkBuild
   }
   setPlaybackState(); drawDial(); drawEye(0); render();
