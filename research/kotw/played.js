@@ -65,7 +65,7 @@ const REAL = `(async ([u, by, from, to, rate]) => {
 const ALL = async (page, u, to, rate) => {
   let b = null, why = ''; for (let k = 0; k < 4 && !b; k++) { // the Archive lets a request go now and then
     if (k) await new Promise((ok) => setTimeout(ok, 5000));
-    try { const r = await fetch(u, { headers: { 'user-agent': 'radio-program-survey/1.0' } }); if (r.ok) b = Buffer.from(await r.arrayBuffer()).toString('base64'); else why = `it answered ${r.status}`; } catch (e) { why = e.message; }
+    try { const r = await fetch(u, { headers: { 'user-agent': 'radio-program-survey/1.0' } }); if (r.ok) b = Buffer.from(await r.arrayBuffer()).toString('base64'); else why = `it answered ${r.status}`; } catch (e) { why = [e.message, e.cause && (e.cause.code || e.cause.message)].filter(Boolean).join(': '); }
   }
   if (!b) return { error: `the recording didn't come: ${why}` };
   const got = await page.evaluate(`(async ([b, to, rate]) => {
@@ -136,11 +136,14 @@ async function onAir(browser, x, real, first) {
     if (stop) await until(x.t + x.d + (whole ? 5 : 2)); // a show that came late is let finish, up to 4 s past its slot (finishing, src/page/10-tick.js)
     if (!on.piece && !whole) throw new Error('not by its bytes');
     // Its events, and the first of what the player has after it, which can follow at once: a jingle's sound is in the page
-    const R = taken(await page.evaluate(() => window.tap.all())), plain = (s) => { try { return decodeURIComponent(s); } catch { return s; } }, mine = R.events.filter((v) => plain(v[3]) === plain(whole ? on.u : on.piece.url)), e = stop ? mine.find((v) => v[0] === 'ended') : mine.find((v) => v[0] === 'playing'), next = R.events[R.events.lastIndexOf(mine[mine.length - 1]) + 1];
+    const R = taken(await page.evaluate(() => window.tap.all())), plain = (s) => { try { return decodeURIComponent(s); } catch { return s; } }, mine = R.events.filter((v) => (whole ? plain(v[3]).endsWith(`/${x.f}`) : plain(v[3]) === plain(on.piece.url))), e = stop ? mine.find((v) => v[0] === 'ended') : mine.find((v) => v[0] === 'playing'), next = R.events[R.events.lastIndexOf(mine[mine.length - 1]) + 1];
     if (!mine.length || (stop ? !(whole || on.piece.last) || !(e || next) : !e)) throw new Error(`its stretch ${stop ? 'never ended' : 'never played'}: ${R.events.slice(-6).map((v) => `${v[0]} at ${v[2].toFixed(2)} s of ${plain(v[3]).split('/').pop().slice(0, 40)}`).join(', ') || 'nothing came from the player'}`);
-    const z = R.idx((e || next)[1]), [a, b] = stop ? [Math.max(0, z - 8 * RATE), z + RATE / 2] : [Math.max(0, z - RATE / 2), z + 7 * RATE], span = stop ? [x.out - 7.85, x.out] : [x.skip, x.skip + 6.85], got = whole ? await ALL(first, on.u, x.out, R.rate) : await real(on.u, x.by, span);
-    if (got.error) throw new Error(got.error);
-    Object.assign(row, against(R.before.subarray(a, b), R.after.subarray(a, b), got, span, stop ? z - a : 0), { lost: R.lost(a, b) });
+    const z = R.idx((e || next)[1]), [a, b] = stop ? [Math.max(0, z - 8 * RATE), z + RATE / 2] : [Math.max(0, z - RATE / 2), z + 7 * RATE], span = stop ? [x.out - 7.85, x.out] : [x.skip, x.skip + 6.85], B = R.before.slice(a, b), A = R.after.slice(a, b), rate = R.rate;
+    row.lost = R.lost(a, b);
+    row.compare = async () => { // once every recording has been taken: seconds of work, which would hold up the others
+      const got = whole ? await ALL(first, mine[0][3], x.out, rate) : await real(on.u, x.by, span);
+      Object.assign(row, got.error ? { error: got.error } : against(B, A, got, span, stop ? z - a : 0));
+    };
   } catch (e) { row.error = e.message.split('\n')[0]; }
   row.log = (await page.evaluate(() => window.SKY.log()).catch(() => '')).split('\n').slice(-20); // shown if it's wrong
   await close();
@@ -175,6 +178,7 @@ async function onAir(browser, x, real, first) {
     jobs.push(...(others ? [...some(got.filter((x) => x.d < 110), 0.3, 'over'), ...some(got.filter((x) => x.d > 60), 0.7, 'partway')] : got)); await start.close();
   }
   await Promise.all([0, 1, 2].map(async () => { for (let j; (j = jobs.shift());) rows.push(await onAir(browser, j, real, first)); }));
+  for (const r of rows) if (r.compare) await r.compare();
   await browser.close();
   let wrong = 0;
   for (const r of rows) {
