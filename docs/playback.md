@@ -65,6 +65,10 @@ middle many times a day (`src/page/08-bytes.js`; Matt's marks on KOTW's clips, 2
 - Three requests that fail, or a server that answers with the whole file, and the recording itself plays, from where the
   browser puts the second. So it does when the player won't have the sound; but WebKit on Linux refuses about one such
   file in seven for no reason and takes it when asked again (24 Dec 2026), so it's asked up to five times more.
+- Its fade out is set once its end is less than 0.6 s away, never when it starts. Safari on a Mac says it's playing
+  0.4 to 0.9 s before any sound comes, and keeps time from there on, so a fade out set at the start came that much too
+  soon: KOTW's page of clips did that until 24 Dec 2026 (`research/kotw/late.js` measures it in Safari itself,
+  `library-survey.yml`'s parts `late_1` and `late_2`).
 - KOTW's ball games have no `by`: at an hour or more a stretch, they're too much for a phone to hold. Nor does a
   recording that plays from its first second to its last with nothing stopping it, which needs none.
 

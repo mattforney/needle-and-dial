@@ -611,9 +611,9 @@ catalogs hold no weeks yet.
   Once he has marked some, `clips.json` beside it, on the preview's branch, names the ones to hear next: those moved.
   Before he hears it, `research/kotw/aired.js` plays that page as published, and 840 itself at a few moments of the days
   ahead, in Chrome, Firefox and WebKit, from the Archive (`library-survey.yml`'s parts `aired_1` to `aired_4`); and
-  `research/kotw/played.js` records what each half of each clip really sounds like in a browser, and finds it in the
-  recording, to say to a twentieth of a second where it starts and stops (`played_1` to `played_6`, Edge and Chrome on
-  Windows among them).
+  `research/kotw/played.js` records what each half of each clip really sounds like in a browser, and the radio itself at
+  a few of its stops and returns, and finds it in the recording, to say to a twentieth of a second where it starts and
+  stops (`played_1` to `played_6`, Edge and Chrome on Windows among them).
 - **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
   `src/engine/06-sun.js` says which has 840 at a moment. The page's dial, seek, presets, rows and tuning see only the
   station that has it, so 840 changes hands on its own: a listener on 840 hears one station stop and the other start,
