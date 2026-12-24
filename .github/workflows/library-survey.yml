@@ -93,7 +93,7 @@ jobs:
           later += [f'jumps_{n}' for n in range(1, 21)]  # a share each of research/kotw/jumps.json
           later += [f'marks_{n}' for n in range(1, 21)]  # a share each of the recordings measured and not marked (tools/mp3_marks.py)
           later += [f'aired_{n}' for n in range(1, 5)]  # 840's preview as published, in Chrome, Firefox and WebKit, on a Mac (3) and on Linux (4) (research/kotw/aired.js)
-          later += [f'played_{n}' for n in range(1, 8)]  # what the page of clips really plays, recorded: in Chromium on Linux, in Edge (2) and Chrome (3) on Windows, in Firefox and in WebKit on Linux, in Firefox on Windows (6) and in WebKit on a Mac (7) (research/kotw/played.js)
+          later += [f'played_{n}' for n in range(1, 7)]  # what the page of clips really plays, recorded: in Chromium on Linux, in Edge (2) and Chrome (3) on Windows, in Firefox and in WebKit on Linux, and in WebKit on a Mac (6) (research/kotw/played.js)
           asked = json.loads(os.environ['WEEKPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:
@@ -106,7 +106,7 @@ jobs:
   survey:
     needs: parts
     if: ${{ needs.parts.outputs.parts != '[]' }} # a week with nothing new to measure
-    runs-on: ${{ (matrix.part == 'aired_3' || matrix.part == 'played_7') && 'macos-latest' || (matrix.part == 'played_2' || matrix.part == 'played_3' || matrix.part == 'played_6') && 'windows-latest' || 'ubuntu-latest' }} # Safari's engine as a Mac has it, with Apple's own player; Edge and Chrome as Windows has them
+    runs-on: ${{ (matrix.part == 'aired_3' || matrix.part == 'played_6') && 'macos-latest' || (matrix.part == 'played_2' || matrix.part == 'played_3') && 'windows-latest' || 'ubuntu-latest' }} # Safari's engine as a Mac has it, with Apple's own player; Edge and Chrome as Windows has them
     timeout-minutes: 300 # a request an item: the Gramophone's 1,200 records take about 45 minutes, Art Bell's 5,200 items about two hours
     strategy:
       fail-fast: false # one part failing keeps the others' results
@@ -125,7 +125,9 @@ jobs:
       # The seventh pass's parts measure recordings (research/wemp/clocks.py): ffmpeg to decode them, numpy to measure.
       - name: Install ffmpeg and numpy
         if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') || startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'marks_') }}
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg python3-numpy
+        run: |
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "20"; Acquire::https::Timeout "20";' | sudo tee /etc/apt/apt.conf.d/99patience >/dev/null # Ubuntu's servers left two jobs hanging for a quarter of an hour (24 Dec 2026)
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg python3-numpy
       - name: Install what drives Chrome
         if: ${{ startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'aired_') || startsWith(matrix.part, 'played_') }}
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -149,7 +151,7 @@ jobs:
           elif [[ "$PART" == jumps_* ]]; then python3 research/kotw/jumps.py "${PART#jumps_}" "$SHARES"
           elif [[ "$PART" == marks_* ]]; then python3 tools/mp3_marks.py "${PART#marks_}" "$SHARES"
           elif [[ "$PART" == aired_* ]]; then B=$(cut -d" " -f"${PART#aired_}" <<< "chromium firefox webkit webkit"); npx playwright-core install --with-deps "$B" && node research/kotw/aired.js "$B"
-          elif [[ "$PART" == played_* ]]; then B=$(cut -d" " -f"${PART#played_}" <<< "chromium msedge chrome firefox webkit firefox webkit"); [[ "$B" == msedge || "$B" == chrome ]] || npx playwright-core install --with-deps "$B"; node research/kotw/played.js "$B"
+          elif [[ "$PART" == played_* ]]; then B=$(cut -d" " -f"${PART#played_}" <<< "chromium msedge chrome firefox webkit webkit"); [[ "$B" == msedge || "$B" == chrome ]] || npx playwright-core install --with-deps "$B"; [[ "$B" != firefox ]] || { sudo apt-get install -y -q pulseaudio && pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink; }; node research/kotw/played.js "$B" # Firefox's page has no clock without speakers, so it gets some that go nowhere
           elif [[ "$PART" == spotwords_* ]]; then python3 research/spots/listen.py "${PART#spotwords_}" 6
           elif [[ "$PART" == spotwklc_* ]]; then python3 research/spots/listen.py "${PART#spotwklc_}" 6 WKLC-WV-Radio-Spots
           else python3 research/library/survey.py "$PART"; fi
