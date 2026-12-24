@@ -36,9 +36,10 @@ permissions:
 
 # One survey at a time, on any branch; WEMP's weekly run waits in a line of its own (audit O15, 21 Dec 2026). GitHub keeps
 # one run waiting in a group and cancels it when another queues, so a survey elsewhere could hold the week up or cancel it.
-# Listening to KOTW's shows or to the spots asks the Archive for little, so it has a line of its own too.
+# Listening to KOTW's shows or to the spots asks the Archive for little and writes nothing down but its log, so no such run
+# waits for another.
 concurrency:
-  group: library-survey${{ inputs.week != '' && '-week' || (startsWith(inputs.parts, 'listen_') || startsWith(inputs.parts, 'spotwords_')) && '-listen' || '' }}
+  group: library-survey${{ inputs.week != '' && '-week' || (startsWith(inputs.parts, 'listen_') || startsWith(inputs.parts, 'spotwords_') || startsWith(inputs.parts, 'jumps_')) && format('-listen-{0}', github.run_id) || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -87,7 +88,11 @@ jobs:
           import json, os, sys
           every = 'otr storytime nocturne tapers freeform gramophone'.split()
           later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice artbell nighthosts spots smalltown dayshows mornings weekends features deal imus limbaugh leykis hendrie downloads laporte clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c clocks_laporte stings_limbaugh copies christmaswriters kotw_titles kotw_names kotw_podcasts kotw_kdth kotw_korn kotw_wkac kotw_kbnd kotw_wjzm kotw_quicksie kotw_kskq kotw_music kotw_drama kotw_features kotw_sundays kotw_games kotw_airchecks kotw_offered kotw_americana listen_1 listen_2 listen_3 listen_4 listen_5 listen_6 listen_7 listen_8 listen_9 listen_10 listen_11 listen_12 spotwords_1 spotwords_2 spotwords_3 spotwords_4 spotwords_5 spotwords_6 spotwklc_1 spotwklc_2 spotwklc_3 spotwklc_4 spotwklc_5 spotwklc_6'.split()  # the second pass (5 Dec) on, only when asked
-          later += [f'kotwclocks_{n}' for n in range(1, 41)]  # the groups of research/kotw/clocks_sample.json
+          later += [f'kotwclocks_{n}' for n in range(1, 81)]  # the groups of research/kotw/clocks_sample.json
+          later += [f'listen_{n}' for n in range(13, 21)]  # more shares of a long listening round
+          later += [f'jumps_{n}' for n in range(1, 21)]  # a share each of research/kotw/jumps.json
+          later += [f'marks_{n}' for n in range(1, 21)]  # a share each of the recordings measured and not marked (tools/mp3_marks.py)
+          later += ['ranges_1']  # whether each browser can load a stretch of a recording by its bytes (research/kotw/ranges.js)
           asked = json.loads(os.environ['WEEKPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:
@@ -118,8 +123,11 @@ jobs:
           path: .
       # The seventh pass's parts measure recordings (research/wemp/clocks.py): ffmpeg to decode them, numpy to measure.
       - name: Install ffmpeg and numpy
-        if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') || startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') }}
+        if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') || startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'marks_') }}
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg python3-numpy
+      - name: Install what drives Chrome
+        if: ${{ startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'ranges_') }}
+        run: npm ci --ignore-scripts --no-audit --no-fund
       # What KOTW's shows say, a few minutes of each (research/kotw/listen.py), the spots picked for the breaks, and WKLC's,
       # to pick KOTW's from (research/spots/listen.py), and where its recordings break (research/kotw/measure.py): a speech
       # recognizer, pinned by hash.
@@ -136,6 +144,9 @@ jobs:
           elif [[ "$PART" == kotwclocks_* ]]; then python3 research/kotw/measure.py "${PART#kotwclocks_}"
           elif [[ "$PART" == kotw_* ]]; then python3 research/kotw/programs.py "${PART#kotw_}"
           elif [[ "$PART" == listen_* ]]; then python3 research/kotw/listen.py "${PART#listen_}" "$SHARES"
+          elif [[ "$PART" == jumps_* ]]; then python3 research/kotw/jumps.py "${PART#jumps_}" "$SHARES"
+          elif [[ "$PART" == marks_* ]]; then python3 tools/mp3_marks.py "${PART#marks_}" "$SHARES"
+          elif [[ "$PART" == ranges_* ]]; then npx playwright-core install --with-deps chromium firefox webkit && node research/kotw/ranges.js chromium firefox webkit
           elif [[ "$PART" == spotwords_* ]]; then python3 research/spots/listen.py "${PART#spotwords_}" 6
           elif [[ "$PART" == spotwklc_* ]]; then python3 research/spots/listen.py "${PART#spotwklc_}" 6 WKLC-WV-Radio-Spots
           else python3 research/library/survey.py "$PART"; fi
@@ -187,7 +198,7 @@ jobs:
 
   save:
     needs: [survey, levels]
-    if: ${{ !cancelled() && !startsWith(inputs.parts, 'listen_') && !startsWith(inputs.parts, 'spotw') }} # what the parts that finished found, even when one didn't; what the listening parts hear stays in the log
+    if: ${{ !cancelled() && !startsWith(inputs.parts, 'listen_') && !startsWith(inputs.parts, 'spotw') && !startsWith(inputs.parts, 'jumps_') && !startsWith(inputs.parts, 'ranges_') }} # what the parts that finished found, even when one didn't; what the listening parts hear stays in the log
     permissions:
       contents: write
     uses: ./.github/workflows/save-results.yml

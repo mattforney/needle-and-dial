@@ -7,15 +7,19 @@ marks are copied out as a list to paste back.
 
     python3 research/kotw/clips.py [--out DIR] [--weeks N]     # writes DIR/kotw.html, from catalog/kotw.json's last N weeks
 
-One of each show, and more of those that stop the most: where its own station's break was cut out, where KOTW breaks in
-at a song's or a sentence's end, and where a recording's own opening or end was cut. Which ones is chosen at random, the
-same each time for a week.
-The recordings play from the Archive, as the radio's do, so the page lives on the site (a branch preview's build writes
+One of each show, and more of those that stop the most: where its own station's break was cut out, where whoever posted it
+had cut the break out already, between two songs of a show of records, and where a recording's own opening or end was cut.
+Which ones is chosen at random, the same each time for a week.
+Each half of a clip is loaded and played the way the radio does it, by its own bytes (src/page/08-bytes.js, whose loading
+is copied into the page), so what's heard is what would air: a browser sent to a second of a recording can land seconds
+away from it (Matt's marks on the first clips, 23 Dec 2026). A stretch the catalog has no bytes for has no clip.
+The recordings come from the Archive, as the radio's do, so the page lives on the site (a branch preview's build writes
 it, tools/build.py --preview, in listen/).
 """
 import argparse
 import calendar
 import datetime as dt
+import hashlib
 import json
 import os
 import random
@@ -27,30 +31,35 @@ for d in ('research', 'research/spots', 'tools'):
 import archive  # noqa: E402
 import kotw_shows as KS  # noqa: E402
 import kotw_week as KW  # noqa: E402
+import mp3_marks as MM  # noqa: E402
 import ndlib  # noqa: E402
 import page  # noqa: E402  (the commercials' page, whose look this has)
 
 BEFORE, AFTER = 8, 9  # seconds of a clip before the stop, and after the show's back
 MOST = 40  # clips in all, about twelve minutes: one of every show, then more of those that stop the most
-ORDER = ('cut', 'stop', 'open', 'cut', 'end')  # a show's clips, the likeliest to be wrong first
-SAID = {'cut': 'Its own break, cut out', 'stop': 'KOTW breaks in here', 'open': 'Where it starts', 'end': 'Where it ends'}
+PRE = 0.15  # seconds: a stretch's bytes start this long before it, as the radio's do
+ORDER = ('cut', 'gap', 'song', 'open', 'cut', 'end', 'part')  # a show's clips, the likeliest to be wrong first
+SAID = {'cut': 'Its own break, cut out', 'gap': 'Its own break, already cut out when it was posted', 'song': 'Between two songs', 'part': 'Its own break, with a part of the show left out after it', 'open': 'Where it starts', 'end': 'Where it’s left'}
+with open(os.path.join(ROOT, 'src', 'page', '08-bytes.js'), encoding='utf-8') as _f:
+    LOADING = _f.read().split("// ---- the radio's own part")[0].rstrip()
 
 BODY = '''<h1>Where KOTW’s shows stop</h1>
 <p>__SAID__ Each clip is a place KOTW stops a show and brings it back: its last __BEFORE__ seconds, a short silence where KOTW’s commercials will be, then its first __AFTER__ seconds. <b>Play</b> starts one and goes on to the next, so you can let them run and mark only what’s wrong.</p>
-<p class="mute"><b>Bad stop</b>: it cuts someone off, or a commercial is heard before it. <b>Bad return</b>: it comes in late, or a commercial is heard after it. Your marks stay in this browser; <b>Copy my list</b> gives them to paste back.</p>
+<p class="mute"><b>Bad stop</b>: it cuts someone off, it isn’t where the show takes a break, or a commercial is heard before it. <b>Bad return</b>: it comes in late, or a commercial is heard after it. Your marks stay in this browser; <b>Copy my list</b> gives them to paste back.</p>
 <div class="tools"><button type="button" id="copy">Copy my list</button><span id="count" role="status"></span></div>
 <textarea id="out" readonly hidden aria-label="The clips marked wrong"></textarea>
 <div id="list"></div>
 </main>
-<div id="bar"><span id="now">Nothing playing</span><button type="button" id="pause">Pause</button><button type="button" id="next">Next</button><button type="button" id="m0" aria-pressed="false">Bad stop</button><button type="button" id="m1" aria-pressed="false">Bad return</button></div>
+<div id="bar"><span id="now">Nothing playing</span><button type="button" id="pause">Play</button><button type="button" id="next">Next</button><button type="button" id="m0" aria-pressed="false">Bad stop</button><button type="button" id="m1" aria-pressed="false">Bad return</button></div>
 <audio id="a" preload="none"></audio>
 <script type="application/json" id="data">__DATA__</script>
 <script>
 {
+__LOADING__
 const S = JSON.parse(document.getElementById('data').textContent), $ = (id) => document.getElementById(id), a = $('a');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ms = (s) => (s >= 3600 ? Math.floor(s / 3600) + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') : Math.floor(s / 60)) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-const STORE = 'kotw-clips-__WEEK__', WORDS = ['bad stop', 'bad return'];
+const STORE = 'kotw-clips-__ID__', WORDS = ['bad stop', 'bad return'];
 let marks = {};
 try { marks = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { marks = {}; }
 const shows = [...new Set(S.map((x) => x.n))];
@@ -65,32 +74,46 @@ const show = () => {
 };
 const mark = (i, j) => { if (i < 0) return; const m = (marks[S[i].id] || [0, 0]).slice(); m[j] = m[j] ? 0 : 1; marks[S[i].id] = m; try { localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { /* kept for this visit only */ } show(); };
 const span = () => (part ? S[on].b : S[on].a);
-const start = () => { a.currentTime = span()[0]; a.play().catch(() => { if (on >= 0 && a.paused) $('now').textContent = 'The browser kept it from playing: press Play again.'; }); };
+// The sound of a clip's half: its bytes, asked for once, and let go of when the clips have moved on
+const got = new Map(), half = (i, j) => { const x = S[i], p = x && (j ? x.b : x.a), k = i + '/' + j; if (!p) return null; if (!got.has(k)) got.set(k, loadBytes(x.u, j ? x.q : x.p, Math.max(0, p[0] - __PRE__), p[1])); return got.get(k); };
+let ctx = null, gain = null, at = 0; // at: the second of the recording that what's playing starts at
+const fades = () => { // in just before its first moment, and out just before its last, as the radio's are
+  const g = gain.gain, t = ctx.currentTime, till = (s) => t + Math.max(0, s - at - a.currentTime), [from, to] = span();
+  g.cancelScheduledValues(0); g.setValueAtTime(a.currentTime + at < from - 0.03 ? 0 : 1, t); g.setTargetAtTime(1, till(from - 0.03), 0.015); g.setTargetAtTime(0, till(to - 0.06), 0.015);
+};
+const start = () => { // this half, once its bytes are here
+  clearTimeout(wait); const i = on, j = part, L = half(i, j), [from, to] = span();
+  if (!tendBytes(L)) { got.delete(i + '/' + j); $('now').textContent = 'The Archive did not give ' + S[i].n + ' just now. Press Play to try again.'; $('pause').textContent = 'Play'; return; }
+  if (!L.done) { $('now').textContent = 'Loading ' + S[i].n + '…'; wait = setTimeout(start, 100); return; }
+  const c = cutBytes(L, Math.max(0, from - __PRE__), to); if (a.src.startsWith('blob:')) URL.revokeObjectURL(a.src);
+  if (!c) { $('now').textContent = 'No sound was found in ' + S[i].n + '.'; return; }
+  if (!ctx) { ctx = new AudioContext(); gain = ctx.createGain(); ctx.createMediaElementSource(a).connect(gain).connect(ctx.destination); }
+  ctx.resume(); gain.gain.cancelScheduledValues(0); gain.gain.setValueAtTime(0, ctx.currentTime);
+  at = c.from; a.src = c.url; $('pause').textContent = 'Pause';
+  a.play().catch(() => { if (on === i && a.paused) $('now').textContent = 'The browser kept it from playing: press Play again.'; });
+  half(i, 1); half(i + 1, 0); half(i + 1, 1); // what comes next, ahead
+  for (const [k, x] of got) if (Math.abs(parseInt(k, 10) - i) > 1) { stopBytes(x); got.delete(k); }
+};
 const play = (i) => {
-  clearTimeout(wait); on = i; show();
-  if (i < 0) { a.pause(); $('now').textContent = 'Nothing playing'; return; }
-  const x = S[i];
-  part = x.a ? 0 : 1; $('pause').textContent = 'Pause'; $('now').textContent = 'Loading ' + x.n + '…';
-  $('s' + i).scrollIntoView({ block: 'nearest' });
-  if (a.dataset.u !== x.u) { a.dataset.u = x.u; a.src = x.u; a.addEventListener('loadedmetadata', () => { if (on === i) start(); }, { once: true }); a.load(); } else start();
+  clearTimeout(wait); a.pause(); on = i; show();
+  if (i < 0) { $('now').textContent = 'Nothing playing'; $('pause').textContent = 'Play'; return; }
+  part = S[i].a ? 0 : 1; $('s' + i).scrollIntoView({ block: 'nearest' }); start();
 };
 const next = () => play(on + 1 < S.length ? on + 1 : -1);
-const over = () => { // this part is done: the silence, then the return, or the next clip
-  a.pause(); const i = on, more = part === 0 && S[on].b;
+const over = () => { // this half is done: the silence, then the return, or the next clip
+  const i = on, more = part === 0 && S[on].b;
   $('now').textContent = S[on].n + (more ? ' · KOTW’s break' : '');
   wait = setTimeout(() => { if (on !== i) return; if (more) { part = 1; start(); } else next(); }, more ? 900 : 1500);
 };
 document.addEventListener('click', (e) => { const p = e.target.closest('[data-p]'), x = e.target.closest('[data-x]'); if (p) play(+p.dataset.p); if (x) mark(+x.dataset.x, +x.dataset.j); });
-$('pause').addEventListener('click', () => { if (on < 0) { next(); return; } clearTimeout(wait); if (a.paused) { a.play(); $('pause').textContent = 'Pause'; } else { a.pause(); $('pause').textContent = 'Go on'; } });
+$('pause').addEventListener('click', () => { if (on < 0) { next(); return; } clearTimeout(wait); if (!a.paused) { a.pause(); $('pause').textContent = 'Go on'; } else if (a.src && !a.ended) { a.play(); $('pause').textContent = 'Pause'; } else start(); });
 $('next').addEventListener('click', next);
 [0, 1].forEach((j) => $('m' + j).addEventListener('click', () => mark(on, j)));
-a.addEventListener('timeupdate', () => {
-  if (on < 0 || a.paused) return;
-  if (a.currentTime >= span()[1]) { over(); return; }
-  $('now').textContent = S[on].n + ' · ' + (part ? 'back' : 'stopping in ' + Math.ceil(span()[1] - a.currentTime));
-});
+a.addEventListener('playing', fades);
+a.addEventListener('pause', () => { if (gain && !a.ended) gain.gain.cancelScheduledValues(0); });
+a.addEventListener('timeupdate', () => { if (on >= 0 && !a.paused) $('now').textContent = S[on].n + ' · ' + (part ? 'back' : 'stopping in ' + Math.max(0, Math.ceil(span()[1] - at - a.currentTime))); });
 a.addEventListener('ended', () => { if (on >= 0) over(); });
-a.addEventListener('error', () => { if (on >= 0) $('now').textContent = 'The Archive did not give ' + S[on].n + ' just now.'; });
+a.addEventListener('error', () => { if (on >= 0) $('now').textContent = S[on].n + ' would not play.'; });
 $('copy').addEventListener('click', () => {
   const list = S.flatMap((x, i) => [0, 1].filter((j) => marked(i, j)).map((j) => `${x.n}, ${x.w}: ${WORDS[j]} (${ms(j ? x.b[0] : x.a[1])} in ${x.f})`)), out = $('out');
   out.value = list.length ? 'KOTW’s clips:\\n' + list.join('\\n') : 'KOTW’s clips: none wrong.'; out.hidden = false; out.select();
@@ -110,25 +133,32 @@ def day(date):
     return f"{d or ''} {calendar.month_name[m]} {y}".strip()
 
 
-def clips(cat, weeks):
+def clips(cat, weeks, points, marked):
     """The clips of the catalog's last weeks: {'n': show, 'k': what it is, 'w': when KOTW stops it, 'a': [from, to] before
-    the stop, 'b': after the show's back, either None where the recording's own opening or end was cut}."""
+    the stop, 'b': after the show's back, either None where the recording's own opening or end was cut, 'p' and 'q': the
+    bytes of each (tools/mp3_marks.py)}."""
     found = {}
+    song = lambda k, t: any(abs(t - x[0]) < 0.3 for x in points.get(k, {}).get('at', []) if x[1] in ('song', 'last'))  # noqa: E731
+    near = lambda k, a, b: b > a + 3 and any(abs(a - x[0]) < 0.3 and abs(b - x[1]) < 0.3 for x in points.get(k, {}).get('cut', []))  # noqa: E731
     for monday in sorted(cat.get('weeks', {}))[-weeks:]:
         zero = ndlib.week_start(ndlib.date_week(monday))
         for s in cat['weeks'][monday]:
             if KS.SHOWS[s['sh']].get('nn'):
                 continue
-            plays = [(p['i'], *p['e'].split('|'), p['due']) for p in s['p']]
-            for n, (item, file, secs, _, a, b, due) in enumerate(plays):
+            plays = [(p['i'], *p['e'].split('|'), p['due'], p.get('by')) for p in s['p']]
+            for n, (item, file, secs, _, a, b, due, by) in enumerate(plays):
                 a, b, then = float(a), float(b), plays[n + 1] if n + 1 < len(plays) else None
+                if not by:
+                    continue  # it plays whole, or was drafted before a stretch had its bytes
                 base = {'n': KS.SHOWS[s['sh']]['n'], 'i': item, 'f': file, 'dt': s.get('dt')}
                 at = lambda x, z=zero, s0=s['a']: (z + dt.timedelta(seconds=s0 + x)).astimezone(KW.CENTRAL)  # noqa: E731
                 if n == 0 and a > 5:
                     found.setdefault((s['sh'], 'open'), []).append({**base, 'at': at(due), 'a': None, 'b': [a, a + AFTER]})
                 if then and then[:2] == (item, file):
                     to = float(then[4])
-                    found.setdefault((s['sh'], 'cut' if to > b + 3 else 'stop'), []).append({**base, 'at': at(due + b - a), 'a': [max(0, b - BEFORE), b], 'b': [to, to + AFTER]})
+                    key = f'{item}/{file}'
+                    kind = 'cut' if near(key, b, to) else 'part' if to > b + 3 else 'song' if song(key, b) else 'gap'
+                    found.setdefault((s['sh'], kind), []).append({**base, 'at': at(due + b - a), 'a': [max(0, b - BEFORE), b], 'b': [to, to + AFTER]})
                 elif b < float(secs) - 5 and (not then or then[:2] != (item, file)):
                     found.setdefault((s['sh'], 'end'), []).append({**base, 'at': at(due + b - a), 'a': [max(0, b - BEFORE), b], 'b': None})
     out, rng, queues, stops = [], random.Random(max(cat.get('weeks', {}), default='')), {}, {}
@@ -146,7 +176,8 @@ def clips(cat, weeks):
                 out.append((key, kind, queues[key][kind].pop(0)))
     out = [(list(KS.SHOWS).index(key), x['at'], {
         'id': f"{x['f']}@{x['a'][1] if x['a'] else x['b'][0]:g}", 'n': x['n'], 'k': SAID[kind], 'w': x['at'].strftime('%A %-d %b, %-I:%M %p'), 'o': f"first aired {day(x['dt'])}" if x['dt'] else '',
-        'u': archive.download_url(x['i'], x['f']), 'f': x['f'], 'a': x['a'], 'b': x['b']}) for key, kind, x in out]
+        'u': archive.download_url(x['i'], x['f']), 'f': x['f'], 'a': x['a'], 'b': x['b'],
+        **{k: MM.by_bytes(marked[f"{x['i']}/{x['f']}"], max(0, x[h][0] - PRE), x[h][1]) for k, h in (('p', 'a'), ('q', 'b')) if x[h]}}) for key, kind, x in out]
     return [x for _, _, x in sorted(out, key=lambda x: x[:2])]
 
 
@@ -158,11 +189,12 @@ def main():
     a = ap.parse_args()
     with open(a.catalog, encoding='utf-8') as f:
         cat = json.load(f)
-    rows = clips(cat, a.weeks)
+    rows = clips(cat, a.weeks, KW.read_points(), MM.known())
     secs = sum(p[1] - p[0] for x in rows for p in (x['a'], x['b']) if p) + 2 * len(rows)
     said = f"{len(rows)} clips from {len({x['n'] for x in rows})} shows, about {round(secs / 60)} minutes in all." if rows else 'None yet: no week of KOTW’s is drafted.'
     head = page.PAGE[:page.PAGE.index('<h1>')].replace("The spots for __CALL__'s breaks", 'Where KOTW’s shows stop').replace('</style>', 'li.four{grid-template-columns:minmax(0,1fr) 64px 100px 112px}@media(max-width:560px){li.four{grid-template-columns:64px 100px 112px}}button:disabled{opacity:.45;cursor:default}\n</style>')
-    body = BODY.replace('__SAID__', said).replace('__BEFORE__', str(BEFORE)).replace('__AFTER__', str(AFTER)).replace('__WEEK__', max(cat.get('weeks', {}), default='none'))
+    body = BODY.replace('__SAID__', said).replace('__BEFORE__', str(BEFORE)).replace('__AFTER__', str(AFTER)).replace('__PRE__', str(PRE)).replace('__LOADING__', LOADING)
+    body = body.replace('__ID__', hashlib.sha256(json.dumps(rows).encode()).hexdigest()[:10])  # new clips, no marks yet
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'kotw.html'), 'w', encoding='utf-8') as f:
         f.write(head + body.replace('__DATA__', json.dumps(rows, ensure_ascii=False).replace('<', '\\u003c')))

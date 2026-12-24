@@ -255,12 +255,13 @@ def same(p, q):
 
 def in_order(recs, part=True):
     """A day's several files as one episode, in order: by their names, or by the number `part` finds in each, those
-    without one last (or first, where no other is the first). The same file posted twice plays once; and of two sets of
-    a day, numbered alike, the longer."""
+    without one last (or first, where no other is the first). The same file posted twice plays once, and so does one posted
+    again under another name, as long to the second (but two sides of a tape are as long as each other); and of two sets
+    of a day, numbered alike, the longer."""
     stem = lambda r: re.sub(r'[\W_]+', ' ', re.sub(r'^.*/|\.\w+$', '', r[1])).strip().lower()  # noqa: E731
     out = []
     for r in sorted(recs, key=lambda r: natural(stem(r))):
-        if not any(abs(r[2] - x[2]) <= 2 and re.sub(r' \d$', '', stem(r)) == re.sub(r' \d$', '', stem(x)) for x in out):
+        if not any(abs(r[2] - x[2]) <= 2 and re.sub(r' \d$', '', stem(r)) == re.sub(r' \d$', '', stem(x)) or round(r[2]) == round(x[2]) and r[2] < 1800 for x in out):
             out.append(r)
     if part is True:
         return out

@@ -47,6 +47,26 @@
   where it is and says so once in its log, rather than seeking five times a second for the rest of the slot (audit
   A14; the playback check "a server that ignores ranges").
 
+## A stretch out of a recording
+
+840's shows stop for the station's own breaks and come back after them, so its recordings start at a second in their
+middle many times a day (`src/page/08-bytes.js`; Matt's marks on KOTW's clips, 23 Dec 2026).
+
+- A browser finds a second in an MP3 by a rough table at the file's head, or by the file's size alone. Of the 395
+  recordings 840 cuts, 108 landed more than 0.3 s off in Chrome, some by most of a minute, and the page can't tell: a
+  show came back in the middle of a sentence, or of a commercial.
+- So the catalog gives such a stretch `by`: the byte each half minute of it starts at, from `tools/mp3_marks.py`, which
+  reads a recording frame by frame on GitHub's servers (`library-survey.yml`'s `marks_` parts). The page asks the
+  Archive for those bytes alone in the three minutes before the stretch is due, finds the frame its first second is in,
+  and plays them to its last as a file of their own. It starts and stops on its second in every browser, and nothing
+  past its end can sound.
+- Tuned in to partway, it starts once enough has come to last until the rest has, and goes on with that from the same
+  frame.
+- Three requests that fail, or a server that answers with the whole file, and the recording itself plays, from where the
+  browser puts the second.
+- KOTW's ball games have no `by`: at an hour or more a stretch, they're too much for a phone to hold. Nor does a
+  recording that plays from its first second to its last with nothing stopping it, which needs none.
+
 ## Levels
 
 Each file plays from its level entry (`catalog/levels.json`, frozen into each week's snapshot), where it has one:
