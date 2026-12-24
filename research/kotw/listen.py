@@ -25,7 +25,7 @@ other side of the cut (Matt heard hosts cut off at stops the others had passed, 
 music: is the host's voice in front at a stop, or a song that hasn't ended (Matt heard five stops in the middle of one that
 the others had passed, 24 Dec 2026)? {"around": [[424, 456]]}, stretches from and to in seconds with all of that at once, for a
 break nobody has looked at yet: every word's place, the letters of the voices alone, how loud the voices and all the rest are
-each 25th of a second, and what it sounds like; {"pictures": [442.8]}, the sound for some seconds either side of each of those, drawn: where a
+each 25th of a second, what it sounds like, and the voices and the rest drawn; {"pictures": [442.8]}, the sound for some seconds either side of each of those, drawn: where a
 song really ends, or a voice runs on, which the words don't say (Matt heard two songs stopped short that way, 24 Dec 2026);
 and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the first words of
 each minute, the sentences that say where a show breaks, what time it is or what's coming, and the stretches with no
@@ -376,7 +376,8 @@ def heard_apart(model, speller, parter, x, start):
     """All that's heard in a stretch of a recording (left and right samples, HIFI a second, from `start` seconds into it),
     where a show goes to a break or comes back from one: {"w": its words, each [when it starts, when it ends, the word],
     "s": the letters of its voices alone, the same, "v" and "m": how loud the voices are, and all the rest, each 25th of a
-    second, "k": what each 0.96 s sounds like, EACH after the last, and "a": the same of the voices alone}."""
+    second, "k": what each 0.96 s sounds like, EACH after the last, and "a": the same of the voices alone}; and the voices
+    and the rest drawn, as picture() does it: where one tune is cut into another, which their levels alone may not show."""
     voices, rest = (slower(y) for y in parter.apart(x))
     mix = slower(x.mean(0)).astype(voices.dtype)
     said, _ = model.transcribe(mix.astype('float32'), language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True)
@@ -385,7 +386,7 @@ def heard_apart(model, speller, parter, x, start):
     shown = lambda w: '#' if hide and NUMERAL.search(w) else w.strip()  # noqa: E731
     return {'w': [[round(start + w.start, 2), round(start + w.end, 2), shown(w.word)] for w in words],
             's': [[round(start + a, 2), round(start + b, 2), shown(w)] for a, b, w, _sure in speller.spell(voices.astype('float32'))],
-            'v': levels(voices), 'm': levels(rest), 'k': parter.names(mix), 'a': parter.names(voices)}
+            'v': levels(voices), 'm': levels(rest), 'k': parter.names(mix), 'a': parter.names(voices)}, picture(voices), picture(rest)
 
 
 def picture(x):
@@ -456,8 +457,9 @@ def main(k, of):
                 with tempfile.TemporaryDirectory() as folder:
                     for start, end in ask['around']:
                         start, end = max(0, start), min(end, f['secs'])
-                        got = heard_apart(fine, speller, parter, nearby(ident, f['name'], kept, start, end, folder, HIFI, 2), start)
-                        print(f'[{int(start // 60)}:{start % 60:05.2f} to {int(end // 60)}:{end % 60:05.2f} apart] {json.dumps(got, ensure_ascii=False, separators=(",", ":"))}', flush=True)
+                        got, *drawn = heard_apart(fine, speller, parter, nearby(ident, f['name'], kept, start, end, folder, HIFI, 2), start)
+                        at = f'{int(start // 60)}:{start % 60:05.2f} to {int(end // 60)}:{end % 60:05.2f}'
+                        print(f'[{at} apart] {json.dumps(got, ensure_ascii=False, separators=(",", ":"))}\n[{at} voices] {drawn[0]}\n[{at} rest] {drawn[1]}', flush=True)
                 continue
             if ask.get('pictures'):
                 kept = MM.known()[f"{ident}/{f['name']}"]
