@@ -573,7 +573,9 @@ catalogs hold no weeks yet.
   first sound or a sweeper's, may start before it. An edge moved is heard, spelled out and drawn again where it now is.
 - **A host who goes on hasn't taken a break.** The forecast, a score, the time or a prize, given between two records by
   the same voice, stays in, old as it is: the show was introduced with its town and year, and cutting in and out of
-  someone's talk is what Matt hears as a mistake. A tape that itself cuts its host off is stopped a sentence sooner.
+  someone's talk is what Matt hears as a mistake. A tape that itself cuts its host off is stopped a sentence sooner. A
+  station's jingle and what the host says over its last chord are one thing: a stop waits for both or comes before them,
+  and no return lands partway through a jingle or a theme.
 - **What else is settled in reading them.** A morning show's local news goes with its breaks where it names people in
   trouble with the police, in an accident or lately dead: it was that week's news in that town, and they are private
   people. A show its station posted without its breaks isn't cut; but some of Your Town's have KBND's left in, so
