@@ -265,11 +265,11 @@ def load_breaks(path=BREAKS):
         return {(i, fn): (v['d'], v['set']) for i, fs in json.load(f).items() if i != '_' for fn, v in fs.items()}
 
 
-def dues_of(lens, half=True):
+def dues_of(lens, news=True):
     """Each segment's due in its hour, from :06 to :59, its breaks and the top of the hour's after it as near alike as they
     come with one of them at the half hour, where its news goes; whatever the talk leaves where there's no room for that, or
     where it would take a break longer than LONGEST. None is shorter than MIN_BREAK, the hour running over. An hour with
-    little talk ends sooner than :59, so that the top of the hour's break takes its share. With half False the half hour
+    little talk ends sooner than :59, so that the top of the hour's break takes its share. With news False the half hour
     isn't looked to."""
     n, talk = len(lens) - 1, sum(lens)
     if n < 1:
@@ -278,7 +278,7 @@ def dues_of(lens, half=True):
     even = max(MIN_BREAK, min((HOUR - talk - least_top) / n, (HOUR - talk) / (n + 1)))
     want = max(even, least_top)  # and of the top of the hour's
     best = (float('inf'), [even] * n)
-    for k in range(n if half else 0):  # the break after segment k at the half hour: those before it alike, and those after it
+    for k in range(n if news else 0):  # the break after segment k at the half hour: those before it alike, and those after it
         after = n - k - 1
         for before in range(MIN_BREAK, HOUR, 10) if k else (0,):
             end = TOP_BACK + sum(lens[:k + 1]) + k * before
@@ -358,7 +358,7 @@ def spaced(pieces):
     out = []
     for h in sorted({p['due'] // HOUR for p in pieces}):
         its = [(p, long) for p, long in zip(pieces, lens, strict=True) if p['due'] // HOUR == h]
-        out += [dict(p, due=h * HOUR + due) for (p, _), due in zip(its, dues_of([long for _, long in its], half=False), strict=True)]
+        out += [dict(p, due=h * HOUR + due) for (p, _), due in zip(its, dues_of([long for _, long in its], news=False), strict=True)]
     return out
 
 
