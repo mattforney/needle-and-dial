@@ -2575,5 +2575,14 @@
 ["myb", "wjzm010715MYB", {"file": "wjzm010715MYB.mp3", "spelled": [[2097.72, "stop"]]}],
 ["appalachian", "radio4all-107421", {"file": "5053-1-The_Appalachian_Sunday_Morning_12-27-2020.mp3", "spelled": [[1267.1, "stop"]]}],
 ["dial", "Classifieds01-04-11", {"file": "Classifieds.mp3", "spelled": [[1486.44, "stop"]]}]
+],
+[
+["gmc", "Wjzm123113gmc", {"file": "wjzm123113gmc.mp3", "words": [[5765, 5905]]}],
+["gmc", "Wjzm123113gmc", {"file": "wjzm123113gmc.mp3", "apart": [[5795, "look"], [5813, "look"], [5831, "look"], [5849, "look"]]}],
+["gmc", "Wjzm123113gmc", {"file": "wjzm123113gmc.mp3", "apart": [[5867, "look"], [5885, "look"]]}],
+["standard", "WdwsStandardTimeDec.27th2009", {"file": "12-27-09WDWS1400AMChampaignIllinois0559CST.MP3", "spelled": [[6309.94, "return"]]}],
+["standard", "WdwsStandardTimeDec.27th2009", {"file": "12-27-09WDWS1400AMChampaignIllinois0559CST.MP3", "apart": [[6309.94, "return"]]}],
+["frank", "ksav-pf-011706", {"file": "ksav-pf-011006.mp3", "apart": [[1958.3, "stop"]]}],
+["frank", "ksav-pf-011706", {"file": "ksav-pf-011006.mp3", "spelled": [[1958.3, "stop"]]}]
 ]
 ]
