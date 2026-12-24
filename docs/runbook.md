@@ -98,7 +98,8 @@ with no lineup for WEMP", opened on Saturday.
 1. **Sunday's run failed or never started, and Saturday is still to come:** start it again (Actions, Library survey, Run
    workflow, on `main`, with `week` the Monday it's for, the one after next). Or leave it: Saturday's Archive check drafts
    a week `catalog/wemp.json` hasn't, from what `main` holds, and measures its recordings (audit O15). It skips only
-   Sunday's search for the shows' own breaks, so a show the search had nothing on keeps WEMP's clock.
+   Sunday's search for the shows' own breaks, so a show the search had nothing on keeps WEMP's clock, and stops by it
+   ([where its shows stop](weekly.md#where-its-shows-stop)).
 2. **Saturday couldn't draft it either:** the step "WEMP's next week, if Sunday's run didn't draft it" in its log says why
    (`tools/wemp_week.py`: a slot outside the week, a day that has aired before, a show with no days left). Put that right on
    `main`, then run the Weekly Archive check by hand before the week starts, Sunday at 11 PM Central: it drafts WEMP's week,

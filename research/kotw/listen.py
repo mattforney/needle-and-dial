@@ -206,8 +206,8 @@ def closely(model, x, start, end):
 
 def nearby(ident, name, kept, start, end, folder, rate=SR, sides=1):
     """A stretch of a recording as samples, from the bytes it lies between by its marks (kept) and no others, which is how
-    the radio loads one: a mark that's wrong shows here as it would on the air. With two sides, left and right are kept
-    apart."""
+    the radio loads one: a mark that's wrong shows here as it would on the air. It goes no further than the recording does,
+    which can be half a minute past the length the Archive lists. With two sides, left and right are kept apart."""
     import numpy as np
     n, at, *on = MM.by_bytes(kept, start, end)
     size, path, zero = on[1] if on[0] < 0 else sum(on), os.path.join(folder, 'stretch'), n * MM.MARK
@@ -435,21 +435,21 @@ def main(k, of):
                 with tempfile.TemporaryDirectory() as folder:
                     for t, kind in ask['sides']:
                         start = max(0, t - SIDE)
-                        print(f'[{int(t // 60)}:{t % 60:05.2f} {kind}] {json.dumps(side(fine, nearby(ident, f["name"], kept, start, min(t + SIDE, f["secs"]), folder), t - start, kind), ensure_ascii=False)}', flush=True)
+                        print(f'[{int(t // 60)}:{t % 60:05.2f} {kind}] {json.dumps(side(fine, nearby(ident, f["name"], kept, start, t + SIDE, folder), t - start, kind), ensure_ascii=False)}', flush=True)
                 continue
             if ask.get('spelled'):
                 speller, kept = speller or Speller(), MM.known()[f"{ident}/{f['name']}"]
                 with tempfile.TemporaryDirectory() as folder:
                     for t, kind in ask['spelled']:
                         start = max(0, t - SPELLED)
-                        print(f'[{int(t // 60)}:{t % 60:05.2f} {kind} spelled] {json.dumps(edge_spelled(speller, nearby(ident, f["name"], kept, start, min(t + SPELLED, f["secs"]), folder), t - start, kind), ensure_ascii=False)}', flush=True)
+                        print(f'[{int(t // 60)}:{t % 60:05.2f} {kind} spelled] {json.dumps(edge_spelled(speller, nearby(ident, f["name"], kept, start, t + SPELLED, folder), t - start, kind), ensure_ascii=False)}', flush=True)
                 continue
             if ask.get('apart'):
                 parter, kept = parter or Parter(), MM.known()[f"{ident}/{f['name']}"]
                 with tempfile.TemporaryDirectory() as folder:
                     for t, kind in ask['apart']:
                         start = max(0, t - PARTED[0])
-                        x = nearby(ident, f['name'], kept, start, min(t + PARTED[1], f['secs']), folder, HIFI, 2)
+                        x = nearby(ident, f['name'], kept, start, t + PARTED[1], folder, HIFI, 2)
                         print(f'[{int(t // 60)}:{t % 60:05.2f} {kind} apart {t - start:.2f}] {json.dumps(edge_apart(parter, x, t - start))}', flush=True)
                 continue
             if ask.get('around'):
@@ -457,8 +457,10 @@ def main(k, of):
                 kept = MM.known()[f"{ident}/{f['name']}"]
                 with tempfile.TemporaryDirectory() as folder:
                     for start, end in ask['around']:
-                        start, end = max(0, start), min(end, f['secs'])
-                        got, *drawn = heard_apart(fine, speller, parter, nearby(ident, f['name'], kept, start, end, folder, HIFI, 2), start)
+                        start = max(0, start)
+                        x = nearby(ident, f['name'], kept, start, end, folder, HIFI, 2)
+                        got, *drawn = heard_apart(fine, speller, parter, x, start)
+                        end = start + x.shape[1] / HIFI
                         at = f'{int(start // 60)}:{start % 60:05.2f} to {int(end // 60)}:{end % 60:05.2f}'
                         print(f'[{at} apart] {json.dumps(got, ensure_ascii=False, separators=(",", ":"))}\n[{at} voices] {drawn[0]}\n[{at} rest] {drawn[1]}', flush=True)
                 continue
@@ -467,7 +469,7 @@ def main(k, of):
                 with tempfile.TemporaryDirectory() as folder:
                     for t in ask['pictures']:
                         start = max(0, t - DRAWN)
-                        print(f'[{int(t // 60)}:{t % 60:05.2f} picture {t - start:.2f}] {picture(nearby(ident, f["name"], kept, start, min(t + DRAWN, f["secs"]), folder))}', flush=True)
+                        print(f'[{int(t // 60)}:{t % 60:05.2f} picture {t - start:.2f}] {picture(nearby(ident, f["name"], kept, start, t + DRAWN, folder))}', flush=True)
                 continue
             listener = listener or Listener()
             if ask.get('edges'):
