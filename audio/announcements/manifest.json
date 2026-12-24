@@ -8762,6 +8762,1526 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-12"
+    },
+    {
+     "kind": "from",
+     "name": "wjzm",
+     "text": "From WJZM in Clarksville, Tennessee,",
+     "id": "from-wjzm",
+     "spoken": "From W J Z M in Clarksville, Tennessee,",
+     "file": "kotw/from-wjzm.mp3",
+     "seconds": 3.83,
+     "voice": [
+      0.38,
+      3.12
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wkac",
+     "text": "From WKAC in Athens, Alabama,",
+     "id": "from-wkac",
+     "spoken": "From W K [A](/ˈA/) C in Athens, Alabama,",
+     "file": "kotw/from-wkac.mp3",
+     "seconds": 3.65,
+     "voice": [
+      0.38,
+      2.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "kbnd",
+     "text": "From KBND in Bend, Oregon,",
+     "id": "from-kbnd",
+     "spoken": "From K B N D in Bend, [Oregon](/ˈɔɹəɡən/),",
+     "file": "kotw/from-kbnd.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.37,
+      2.57
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "kdth",
+     "text": "From KDTH in Dubuque, Iowa,",
+     "id": "from-kdth",
+     "spoken": "From K D T H in Dubuque, Iowa,",
+     "file": "kotw/from-kdth.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.37,
+      2.52
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "korn",
+     "text": "From KORN in Mitchell, South Dakota,",
+     "id": "from-korn",
+     "spoken": "From K O R N in Mitchell, South Dakota,",
+     "file": "kotw/from-korn.mp3",
+     "seconds": 3.62,
+     "voice": [
+      0.38,
+      2.91
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wqxe",
+     "text": "From WQXE in Elizabethtown, Kentucky,",
+     "id": "from-wqxe",
+     "spoken": "From W Q X E in [Elizabethtown](/əlˈɪzəbəθtˌWn/), Kentucky,",
+     "file": "kotw/from-wqxe.mp3",
+     "seconds": 4.0,
+     "voice": [
+      0.38,
+      3.31
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "kqad",
+     "text": "From KQAD in Luverne, Minnesota,",
+     "id": "from-kqad",
+     "spoken": "From K Q [A](/ˈA/) D in [Luverne](/luvˈɜɹn/), Minnesota,",
+     "file": "kotw/from-kqad.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.37,
+      2.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "kgal",
+     "text": "From KGAL in Lebanon, Oregon,",
+     "id": "from-kgal",
+     "spoken": "From K G [A](/ˈA/) L in [Lebanon](/lˈɛbənən/), [Oregon](/ˈɔɹəɡən/),",
+     "file": "kotw/from-kgal.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.37,
+      2.7
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "ksav",
+     "text": "From KSAV, an internet station,",
+     "id": "from-ksav",
+     "spoken": "From K S [A](/ˈA/) V, an internet station,",
+     "file": "kotw/from-ksav.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.38,
+      2.68
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "kvik",
+     "text": "From KVIK in Decorah, Iowa,",
+     "id": "from-kvik",
+     "spoken": "From K V I K in [Decorah](/dəkˈɔɹə/), Iowa,",
+     "file": "kotw/from-kvik.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.37,
+      2.53
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "kcln",
+     "text": "From KCLN in Clinton, Iowa,",
+     "id": "from-kcln",
+     "spoken": "From K C L N in Clinton, Iowa,",
+     "file": "kotw/from-kcln.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.37,
+      2.7
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wpxn",
+     "text": "From WPXN in Paxton, Illinois,",
+     "id": "from-wpxn",
+     "spoken": "From W P X N in [Paxton](/pˈækstən/), Illinois,",
+     "file": "kotw/from-wpxn.mp3",
+     "seconds": 3.6,
+     "voice": [
+      0.38,
+      2.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wnoi",
+     "text": "From WNOI in Flora, Illinois,",
+     "id": "from-wnoi",
+     "spoken": "From W N O I in Flora, Illinois,",
+     "file": "kotw/from-wnoi.mp3",
+     "seconds": 3.5,
+     "voice": [
+      0.37,
+      2.81
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wdws",
+     "text": "From WDWS in Champaign, Illinois,",
+     "id": "from-wdws",
+     "spoken": "From W D W S in [Champaign](/ʃæmpˈAn/), Illinois,",
+     "file": "kotw/from-wdws.mp3",
+     "seconds": 3.75,
+     "voice": [
+      0.38,
+      3.06
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wlng",
+     "text": "From WLNG in Sag Harbor, New York,",
+     "id": "from-wlng",
+     "spoken": "From W L N G in Sag Harbor, New York,",
+     "file": "kotw/from-wlng.mp3",
+     "seconds": 3.67,
+     "voice": [
+      0.38,
+      3.03
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wktx",
+     "text": "From WKTX in Cortland, Ohio,",
+     "id": "from-wktx",
+     "spoken": "From W K T X in Cortland, Ohio,",
+     "file": "kotw/from-wktx.mp3",
+     "seconds": 3.7,
+     "voice": [
+      0.38,
+      3.02
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wgqr",
+     "text": "From WGQR in Elizabethtown, North Carolina,",
+     "id": "from-wgqr",
+     "spoken": "From W G Q R in [Elizabethtown](/əlˈɪzəbəθtˌWn/), North Carolina,",
+     "file": "kotw/from-wgqr.mp3",
+     "seconds": 4.22,
+     "voice": [
+      0.38,
+      3.52
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wnnj",
+     "text": "From WNNJ in Newton, New Jersey,",
+     "id": "from-wnnj",
+     "spoken": "From W N N J in Newton, New Jersey,",
+     "file": "kotw/from-wnnj.mp3",
+     "seconds": 3.73,
+     "voice": [
+      0.38,
+      3.04
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "whai",
+     "text": "From WHAI in Greenfield, Massachusetts,",
+     "id": "from-whai",
+     "spoken": "From W H [A](/ˈA/) I in Greenfield, Massachusetts,",
+     "file": "kotw/from-whai.mp3",
+     "seconds": 3.98,
+     "voice": [
+      0.39,
+      3.34
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wrir",
+     "text": "From WRIR in Richmond, Virginia,",
+     "id": "from-wrir",
+     "spoken": "From W R I R in Richmond, Virginia,",
+     "file": "kotw/from-wrir.mp3",
+     "seconds": 3.62,
+     "voice": [
+      0.37,
+      2.93
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wxxq",
+     "text": "From WXXQ in Rockford, Illinois,",
+     "id": "from-wxxq",
+     "spoken": "From W X X Q in Rockford, Illinois,",
+     "file": "kotw/from-wxxq.mp3",
+     "seconds": 3.55,
+     "voice": [
+      0.38,
+      2.86
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wow",
+     "text": "From WOW in Omaha, Nebraska,",
+     "id": "from-wow",
+     "spoken": "From W O W in Omaha, Nebraska,",
+     "file": "kotw/from-wow.mp3",
+     "seconds": 3.73,
+     "voice": [
+      0.37,
+      3.02
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "krcs",
+     "text": "From KRCS in Sturgis, South Dakota,",
+     "id": "from-krcs",
+     "spoken": "From K R C S in [Sturgis](/stˈɜɹʤəs/), South Dakota,",
+     "file": "kotw/from-krcs.mp3",
+     "seconds": 3.65,
+     "voice": [
+      0.38,
+      2.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "kbcw",
+     "text": "From KBCW in Brooklyn Park, Minnesota,",
+     "id": "from-kbcw",
+     "spoken": "From K B C W in Brooklyn Park, Minnesota,",
+     "file": "kotw/from-kbcw.mp3",
+     "seconds": 3.98,
+     "voice": [
+      0.38,
+      3.26
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wolt",
+     "text": "From WOLT in Greer, South Carolina,",
+     "id": "from-wolt",
+     "spoken": "From W O L T in [Greer](/ɡɹˈɪɹ/), South Carolina,",
+     "file": "kotw/from-wolt.mp3",
+     "seconds": 3.77,
+     "voice": [
+      0.38,
+      3.06
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "kkow",
+     "text": "From KKOW in Pittsburg, Kansas,",
+     "id": "from-kkow",
+     "spoken": "From K K O W in Pittsburg, Kansas,",
+     "file": "kotw/from-kkow.mp3",
+     "seconds": 3.65,
+     "voice": [
+      0.38,
+      2.99
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "kclc",
+     "text": "From KCLC in Saint Charles, Missouri,",
+     "id": "from-kclc",
+     "spoken": "From K C L C in Saint Charles, Missouri,",
+     "file": "kotw/from-kclc.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.38,
+      2.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wlbk",
+     "text": "From WLBK in DeKalb, Illinois,",
+     "id": "from-wlbk",
+     "spoken": "From W L B K in [DeKalb](/dəkˈælb/), Illinois,",
+     "file": "kotw/from-wlbk.mp3",
+     "seconds": 3.55,
+     "voice": [
+      0.37,
+      2.86
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "wsbs",
+     "text": "From WSBS in Great Barrington, Massachusetts,",
+     "id": "from-wsbs",
+     "spoken": "From W S B S in Great [Barrington](/bˈæɹɪŋtən/), Massachusetts,",
+     "file": "kotw/from-wsbs.mp3",
+     "seconds": 4.15,
+     "voice": [
+      0.39,
+      3.51
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "kchw",
+     "text": "From KCHW in Chewelah, Washington,",
+     "id": "from-kchw",
+     "spoken": "From K C H W in [Chewelah](/ʧəwˈilə/), Washington,",
+     "file": "kotw/from-kchw.mp3",
+     "seconds": 3.83,
+     "voice": [
+      0.38,
+      3.11
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "bps",
+     "text": "From the Bluegrass Preservation Society in Gassaway, West Virginia,",
+     "id": "from-bps",
+     "spoken": "From the Bluegrass Preservation Society in [Gassaway](/ɡˈæsəwˌA/), West Virginia,",
+     "file": "kotw/from-bps.mp3",
+     "seconds": 4.75,
+     "voice": [
+      0.4,
+      4.04
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "jamboree",
+     "text": "From Out of the Woods Radio in Berkeley, California,",
+     "id": "from-jamboree",
+     "spoken": "From Out of the Woods Radio in Berkeley, California,",
+     "file": "kotw/from-jamboree.mp3",
+     "seconds": 3.85,
+     "voice": [
+      0.37,
+      3.14
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "hensley",
+     "text": "From Danny Hensley in Claxton, Tennessee,",
+     "id": "from-hensley",
+     "spoken": "From Danny [Hensley](/hˈɛnzli/) in [Claxton](/klˈækstən/), Tennessee,",
+     "file": "kotw/from-hensley.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.38,
+      2.66
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "farm",
+     "text": "Farm news from Wisconsin,",
+     "id": "from-farm",
+     "spoken": "Farm news from Wisconsin,",
+     "file": "kotw/from-farm.mp3",
+     "seconds": 2.65,
+     "voice": [
+      0.36,
+      1.99
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "from",
+     "name": "sox",
+     "text": "Chicago White Sox baseball,",
+     "id": "from-sox",
+     "spoken": "Chicago White Sox baseball,",
+     "file": "kotw/from-sox.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.37,
+      2.18
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "archive",
+     "text": "by way of the Internet Archive.",
+     "id": "aired-archive",
+     "spoken": "by way of the Internet Archive.",
+     "file": "kotw/aired-archive.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.38,
+      2.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1970",
+     "text": "as it aired in nineteen seventy.",
+     "id": "aired-1970",
+     "spoken": "as it aired in nineteen seventy.",
+     "file": "kotw/aired-1970.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.38,
+      2.25
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1971",
+     "text": "as it aired in nineteen seventy-one.",
+     "id": "aired-1971",
+     "spoken": "as it aired in nineteen seventy-one.",
+     "file": "kotw/aired-1971.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.38,
+      2.44
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1972",
+     "text": "as it aired in nineteen seventy-two.",
+     "id": "aired-1972",
+     "spoken": "as it aired in nineteen seventy-two.",
+     "file": "kotw/aired-1972.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.38,
+      2.45
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1974",
+     "text": "as it aired in nineteen seventy-four.",
+     "id": "aired-1974",
+     "spoken": "as it aired in nineteen seventy-four.",
+     "file": "kotw/aired-1974.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.38,
+      2.39
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1975",
+     "text": "as it aired in nineteen seventy-five.",
+     "id": "aired-1975",
+     "spoken": "as it aired in nineteen seventy-five.",
+     "file": "kotw/aired-1975.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.38,
+      2.55
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1976",
+     "text": "as it aired in nineteen seventy-six.",
+     "id": "aired-1976",
+     "spoken": "as it aired in nineteen seventy-six.",
+     "file": "kotw/aired-1976.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.38,
+      2.48
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1977",
+     "text": "as it aired in nineteen seventy-seven.",
+     "id": "aired-1977",
+     "spoken": "as it aired in nineteen seventy-seven.",
+     "file": "kotw/aired-1977.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.38,
+      2.48
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1978",
+     "text": "as it aired in nineteen seventy-eight.",
+     "id": "aired-1978",
+     "spoken": "as it aired in nineteen seventy-eight.",
+     "file": "kotw/aired-1978.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.38,
+      2.41
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1979",
+     "text": "as it aired in nineteen seventy-nine.",
+     "id": "aired-1979",
+     "spoken": "as it aired in nineteen seventy-nine.",
+     "file": "kotw/aired-1979.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.38,
+      2.48
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1990",
+     "text": "as it aired in nineteen ninety.",
+     "id": "aired-1990",
+     "spoken": "as it aired in nineteen ninety.",
+     "file": "kotw/aired-1990.mp3",
+     "seconds": 2.8,
+     "voice": [
+      0.38,
+      2.15
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1991",
+     "text": "as it aired in nineteen ninety-one.",
+     "id": "aired-1991",
+     "spoken": "as it aired in nineteen ninety-one.",
+     "file": "kotw/aired-1991.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.38,
+      2.31
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1992",
+     "text": "as it aired in nineteen ninety-two.",
+     "id": "aired-1992",
+     "spoken": "as it aired in nineteen ninety-two.",
+     "file": "kotw/aired-1992.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.38,
+      2.3
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1993",
+     "text": "as it aired in nineteen ninety-three.",
+     "id": "aired-1993",
+     "spoken": "as it aired in nineteen ninety-three.",
+     "file": "kotw/aired-1993.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.38,
+      2.36
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1994",
+     "text": "as it aired in nineteen ninety-four.",
+     "id": "aired-1994",
+     "spoken": "as it aired in nineteen ninety-four.",
+     "file": "kotw/aired-1994.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.38,
+      2.27
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1995",
+     "text": "as it aired in nineteen ninety-five.",
+     "id": "aired-1995",
+     "spoken": "as it aired in nineteen ninety-five.",
+     "file": "kotw/aired-1995.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.38,
+      2.41
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1996",
+     "text": "as it aired in nineteen ninety-six.",
+     "id": "aired-1996",
+     "spoken": "as it aired in nineteen ninety-six.",
+     "file": "kotw/aired-1996.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.38,
+      2.39
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1997",
+     "text": "as it aired in nineteen ninety-seven.",
+     "id": "aired-1997",
+     "spoken": "as it aired in nineteen ninety-seven.",
+     "file": "kotw/aired-1997.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.38,
+      2.4
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1998",
+     "text": "as it aired in nineteen ninety-eight.",
+     "id": "aired-1998",
+     "spoken": "as it aired in nineteen ninety-eight.",
+     "file": "kotw/aired-1998.mp3",
+     "seconds": 2.92,
+     "voice": [
+      0.38,
+      2.29
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1999",
+     "text": "as it aired in nineteen ninety-nine.",
+     "id": "aired-1999",
+     "spoken": "as it aired in nineteen ninety-nine.",
+     "file": "kotw/aired-1999.mp3",
+     "seconds": 3.1,
+     "voice": [
+      0.38,
+      2.42
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2001",
+     "text": "as it aired in two thousand one.",
+     "id": "aired-2001",
+     "spoken": "as it aired in two thousand one.",
+     "file": "kotw/aired-2001.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.38,
+      2.3
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2002",
+     "text": "as it aired in two thousand two.",
+     "id": "aired-2002",
+     "spoken": "as it aired in two thousand two.",
+     "file": "kotw/aired-2002.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.38,
+      2.3
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2004",
+     "text": "as it aired in two thousand four.",
+     "id": "aired-2004",
+     "spoken": "as it aired in two thousand four.",
+     "file": "kotw/aired-2004.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.38,
+      2.29
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2005",
+     "text": "as it aired in two thousand five.",
+     "id": "aired-2005",
+     "spoken": "as it aired in two thousand five.",
+     "file": "kotw/aired-2005.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.38,
+      2.33
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2006",
+     "text": "as it aired in two thousand six.",
+     "id": "aired-2006",
+     "spoken": "as it aired in two thousand six.",
+     "file": "kotw/aired-2006.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.38,
+      2.32
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2008",
+     "text": "as it aired in two thousand eight.",
+     "id": "aired-2008",
+     "spoken": "as it aired in two thousand eight.",
+     "file": "kotw/aired-2008.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.38,
+      2.26
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2009",
+     "text": "as it aired in two thousand nine.",
+     "id": "aired-2009",
+     "spoken": "as it aired in two thousand nine.",
+     "file": "kotw/aired-2009.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.38,
+      2.32
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2010",
+     "text": "as it aired in twenty-ten.",
+     "id": "aired-2010",
+     "spoken": "as it aired in twenty-ten.",
+     "file": "kotw/aired-2010.mp3",
+     "seconds": 2.7,
+     "voice": [
+      0.38,
+      2.04
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2011",
+     "text": "as it aired in twenty-eleven.",
+     "id": "aired-2011",
+     "spoken": "as it aired in twenty-eleven.",
+     "file": "kotw/aired-2011.mp3",
+     "seconds": 2.73,
+     "voice": [
+      0.38,
+      2.06
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2012",
+     "text": "as it aired in twenty-twelve.",
+     "id": "aired-2012",
+     "spoken": "as it aired in twenty-twelve.",
+     "file": "kotw/aired-2012.mp3",
+     "seconds": 2.7,
+     "voice": [
+      0.37,
+      2.08
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2013",
+     "text": "as it aired in twenty-thirteen.",
+     "id": "aired-2013",
+     "spoken": "as it aired in twenty-thirteen.",
+     "file": "kotw/aired-2013.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.38,
+      2.19
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2014",
+     "text": "as it aired in twenty-fourteen.",
+     "id": "aired-2014",
+     "spoken": "as it aired in twenty-fourteen.",
+     "file": "kotw/aired-2014.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.38,
+      2.19
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2015",
+     "text": "as it aired in twenty-fifteen.",
+     "id": "aired-2015",
+     "spoken": "as it aired in twenty-fifteen.",
+     "file": "kotw/aired-2015.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.38,
+      2.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2016",
+     "text": "as it aired in twenty-sixteen.",
+     "id": "aired-2016",
+     "spoken": "as it aired in twenty-sixteen.",
+     "file": "kotw/aired-2016.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.38,
+      2.19
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2017",
+     "text": "as it aired in twenty-seventeen.",
+     "id": "aired-2017",
+     "spoken": "as it aired in twenty-seventeen.",
+     "file": "kotw/aired-2017.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.38,
+      2.32
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2018",
+     "text": "as it aired in twenty-eighteen.",
+     "id": "aired-2018",
+     "spoken": "as it aired in twenty-eighteen.",
+     "file": "kotw/aired-2018.mp3",
+     "seconds": 2.75,
+     "voice": [
+      0.38,
+      2.09
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2019",
+     "text": "as it aired in twenty-nineteen.",
+     "id": "aired-2019",
+     "spoken": "as it aired in twenty-nineteen.",
+     "file": "kotw/aired-2019.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.38,
+      2.19
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2020",
+     "text": "as it aired in twenty-twenty.",
+     "id": "aired-2020",
+     "spoken": "as it aired in twenty-twenty.",
+     "file": "kotw/aired-2020.mp3",
+     "seconds": 2.75,
+     "voice": [
+      0.38,
+      2.11
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2021",
+     "text": "as it aired in twenty twenty-one.",
+     "id": "aired-2021",
+     "spoken": "as it aired in twenty twenty-one.",
+     "file": "kotw/aired-2021.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.38,
+      2.23
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2022",
+     "text": "as it aired in twenty twenty-two.",
+     "id": "aired-2022",
+     "spoken": "as it aired in twenty twenty-two.",
+     "file": "kotw/aired-2022.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.38,
+      2.22
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2023",
+     "text": "as it aired in twenty twenty-three.",
+     "id": "aired-2023",
+     "spoken": "as it aired in twenty twenty-three.",
+     "file": "kotw/aired-2023.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.38,
+      2.29
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2024",
+     "text": "as it aired in twenty twenty-four.",
+     "id": "aired-2024",
+     "spoken": "as it aired in twenty twenty-four.",
+     "file": "kotw/aired-2024.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.38,
+      2.2
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2025",
+     "text": "as it aired in twenty twenty-five.",
+     "id": "aired-2025",
+     "spoken": "as it aired in twenty twenty-five.",
+     "file": "kotw/aired-2025.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.38,
+      2.34
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "2026",
+     "text": "as it aired in twenty twenty-six.",
+     "id": "aired-2026",
+     "spoken": "as it aired in twenty twenty-six.",
+     "file": "kotw/aired-2026.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.38,
+      2.27
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
+    },
+    {
+     "kind": "after",
+     "name": "dial",
+     "text": "Those deals are long gone, so please don't call.",
+     "id": "after-dial",
+     "spoken": "Those deals are long gone, so please don't call.",
+     "file": "kotw/after-dial.mp3",
+     "seconds": 3.45,
+     "voice": [
+      0.38,
+      2.75
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-23"
     }
    ]
   },

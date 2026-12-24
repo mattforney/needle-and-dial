@@ -341,10 +341,12 @@ catalogs hold no weeks yet.
   whose line gives its newscast's times too (`newsAt`, Central, Monday to Friday) keeps a small-town station's order. At
   every top of the hour, after the legal ID: NND News Radio 2:00, about a minute of commercials, its own news 3:00 where
   the hour is one of its times (KOTW's 4 and 5 PM), its weather 1:00, and then whatever fill the program's break has room
-  for. At its other times (6:45, 7:45, 8:45 AM and 12:15 PM) its own newscast airs in the break that holds it there. A
-  show marked `nn`, a ball game, carries none of it, as a real station's games preempt the network: the legal ID on the
-  hour, and the news again once the game is over. A newscast that sign-on or sign-off would cut doesn't play. KOTW's line
-  doesn't name its newscast yet: it waits for KOTW News's recorded opens and closes and its first week of copy.
+  for. At its other times (6:45, 7:45, 8:45 AM and 12:15 PM) its own newscast airs in the break that holds it there, or
+  in the first that starts within eight minutes after: a show is stopped only where it takes a break itself (Matt's marks
+  on KOTW's first clips, 23 Dec 2026). A show marked `nn`, a ball game, carries none of it, as a real station's games
+  preempt the network: the legal ID on the hour, and the news again once the game is over. A newscast that sign-on or
+  sign-off would cut doesn't play. KOTW's line doesn't name its newscast yet: it waits for KOTW News's recorded opens and
+  closes and its first week of copy.
 
   **A show on its own points** (Matt's calls of 11 and 12 Dec 2026: real clocks can't be had for shows long off the
   air, so measure the recordings and make our own). Where a slot's pieces carry `due`, the seconds after the slot's
@@ -536,39 +538,46 @@ catalogs hold no weeks yet.
   (`strips()`). None airs again until all of its show has, and four months on. Many a recording is on the Archive two or
   more times over, under other names or in other items: `tools/kotw_shows.py` keeps one of each.
 - **Where a show stops** (Matt's calls of 11 and 18 Dec 2026: he can't hear every recording to set its breaks, so
-  they're measured, and he hears short clips). `research/kotw/measure.py` measures each recording on GitHub's servers
-  (`library-survey.yml`'s `kotwclocks_` parts): its level and its silences, how unlike the sound and the notes before
-  each second are to those after it, what in it recurs in the station's other recordings, and from a speech recognizer
-  when each sentence starts and ends, how surely it was heard and what kind of thing it says (a break coming, a price, a
-  forecast, the time, an office or an election). The words themselves aren't kept, only a mark for each sentence by
-  which the same one is known in another recording. `tools/kotw_points.py` finds from those what isn't the show (its own
-  station's commercials and the network's news) and the places where KOTW may break in, each with what stopping there
-  costs: least where the show's own breaks were, where a song gives way to the host, and between one song and the next,
-  whether there's a silence there or one fades into the other (`faded()`); more at the end of a sentence, by how long
-  the pause after it is; most after the words that bring a song on, which belong with it; and never inside a song or a
-  sentence. It tells talk from singing by how surely the recognizer heard the words, how fast they came and the quiet
-  between them (`spoken()`). Its findings are in `research/kotw/points.json`; `heard.json` beside it has the calls made
-  from the transcripts or by ear, which stand over them: a recording's breaks (`cut`, all of them, the finder's put
-  aside), where it ends (`end`), its first second's own time of day (`own`), a talk show's day of nothing but records
-  (`records`), a place to stop, or one not to (`at`: a song's spoken lines sound like a host back after it), and one to
-  leave out, with why, or to keep though the finder would leave it out (`out`). The finder takes about one place in ten
-  wrong, so a drafted week's stops are read, the words on either side of each, before it airs (a round of `edges` in
-  `research/kotw/listen.json`), and the bad ones put right there. A morning show's local news goes with its breaks where
-  it names people in trouble with the police, in an accident or lately dead: it was that week's news in that town, and
-  they are private people. A show its station posted without its breaks isn't cut; but some of Your Town's have KBND's
-  left in, so whatever reads like one there is marked (`ask`), and a week that plays it doesn't pass the test until
-  someone has read it and settled it in `heard.json`. An interview whose guest turns out to hold an office, or to be
-  running for one, is marked too (`out`, `office()`), and the drafter passes it over.
+  they're measured, and he hears short clips). Only where the show takes a break itself, never in the middle of a
+  segment (his marks on the first clips, 23 Dec 2026): at its own station's breaks, cut out; at one that whoever posted
+  the show had cut out already, its host saying "we'll be right back" and at once "welcome back"; and in a show of
+  records, at a silence between two songs with nobody talking near it. A show of records can also be left for good
+  after a song its host comes back from, since then nothing comes back in the middle (`last`); a show with no such place
+  plays whole. `research/kotw/measure.py` measures each recording on GitHub's servers (`library-survey.yml`'s
+  `kotwclocks_` parts): its level and its silences, how unlike the sound and the notes before each second are to those
+  after it, what in it recurs in the station's other recordings, and from a speech recognizer when each sentence starts
+  and ends, how surely it was heard and what kind of thing it says (a break coming, a price, a forecast, the time, an
+  office or an election). The words themselves aren't kept, only a mark for each sentence by which the same one is known
+  in another recording. `tools/kotw_points.py` finds from those what isn't the show (its own station's commercials and
+  the network's news) and the places between songs, telling talk from singing by how surely the recognizer heard the
+  words, how fast they came and the quiet between them (`spoken()`). Its findings are in `research/kotw/points.json`;
+  `heard.json` beside it has the calls made from the transcripts or by ear, which stand over them: a recording's breaks
+  (`set`, below, or `cut`, to a second or so, the finder's put aside), where it ends (`end`), its first second's own
+  time of day (`own`), a talk show's day of nothing but records (`records`), a place to stop, or one not to (`at`), and
+  one to leave out, with why, or to keep though the finder would leave it out (`out`).
+- **Its breaks, placed by the words.** The finder misses a break here and there, and puts an edge a sentence off often
+  enough to hear, so the breaks of every show in a drafted week are read before it airs, in rounds of
+  `research/kotw/listen.json` that GitHub's servers transcribe into the run's log. A round of `words` has every word of
+  a stretch to a tenth of a second, and how loud each half second is: a break goes in `heard.json` as `set`, from right
+  after the last word before it to right before the first word after it. A round of `sides` then hears each edge of the
+  week out of the very bytes the radio loads it by (`docs/playback.md`), with the words and the loudness on either side
+  of it, and an edge that clips a word or sits in a noise is moved into the quiet beside it. A morning show's local news
+  goes with its breaks where it names people in trouble with the police, in an accident or lately dead: it was that
+  week's news in that town, and they are private people. A show its station posted without its breaks isn't cut; but some
+  of Your Town's have KBND's left in, so whatever reads like one there is marked (`ask`), and a week that plays it
+  doesn't pass the test until someone has read it and settled it in `heard.json`. An interview whose guest turns out to
+  hold an office, or to be running for one, is marked too (`out`, `office()`), and the drafter passes it over.
 - **How an hour is laid out** (`tools/kotw_layout.py`). Matt's rule: the news, a minute of commercials and the weather,
   "then adding commercials and fillers as necessary so the programming fits within hour-long blocks". Every stretch of a
   show gets the second it's due (`due`, above), with the hour's news, KOTW News' own times and the breaks between them:
   no break under 44 seconds or over five and a half minutes where it can be helped, no more than six in an hour, and no
   less than a minute of a show between two. A show too long for its hour goes without a stretch between two good places
   to stop, or without its end; one too short is filled out by a feature. A morning show and an all-day tape keep their
-  own clocks, so the time a host gives is right to a few minutes. One already under way at the sign-on comes in at the
-  best place of the next few minutes, after commercials (`joined()`). A feature fills five minutes or more their own
-  breaks leave empty (one from near its own time of year, or pets for adoption from any); a ball game plays whole, the
-  legal ID alone on the hour, unless the sunset ends it.
+  own clocks, so the time a host gives is right to a few minutes (`live()`): what's between two of the tape's breaks
+  plays whole, as near its own time as the news lets it, or not at all, so one already under way at the sign-on comes in
+  after one of its breaks. A feature fills five minutes or more their breaks leave empty (one from near its own time of
+  year; pets for adoption or insects from any, where nothing else fits); a ball game plays whole, the legal ID alone on
+  the hour, unless the sunset ends it.
 - **Introductions** (Matt's call of 22 Dec 2026). Those shows say their own call letters and run their own towns' local
   commercials, so the break before each one introduces it, every time: "From WKAC in Athens, Alabama, as it aired in
   2011." It's two recordings of KOTW's announcer, joined as a promo's parts are (`introTake` in
@@ -577,13 +586,15 @@ catalogs hold no weeks yet.
   not to call (`after`, the show's `af`), as its callers gave their own phone numbers. `town()` in
   `tools/kotw_shows.py` says which shows have one: not a network's or a syndicated show, made to be heard anywhere. The
   lines are in `tools/voices/scripts.txt`, one for every town and year those shows have (`tools/test_kotw_week.py` holds
-  the two together), and `tools/review/build.py intros` makes the page Matt hears them on. Until they're approved, or
-  where one is missing, the break has its sweeper.
+  the two together), and `tools/review/build.py intros` makes the page Matt hears them on; he approved all of them on
+  23 Dec 2026. Where one is missing or not approved, as a new town's or year's is at first, the break has its sweeper.
 - **Checking it.** `python3 tools/kotw_week.py MONDAY` drafts a week into `catalog/kotw.json` and writes
   `research/kotw/week.md`, for reading. `tools/test_kotw_week.py` holds a year of days to the rules and drafts three
   whole weeks, which `tools/test_kotw_air.js` plays through the engine, every stretch of every show to its second.
   `research/kotw/clips.py` makes the page Matt checks a week by, in a branch preview's build at `listen/kotw.html`: the
-  seconds on either side of a few of each show's stops, one clip after another.
+  seconds on either side of a few of each show's stops, one clip after another, each half loaded as the radio loads it.
+  Before he hears it, `research/kotw/aired.js` plays that page as published, and 840 itself at a few moments of the days
+  ahead, in Chrome, Firefox and WebKit, from the Archive (`library-survey.yml`'s parts `aired_1` to `aired_4`).
 - **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
   `src/engine/06-sun.js` says which has 840 at a moment. The page's dial, seek, presets, rows and tuning see only the
   station that has it, so 840 changes hands on its own: a listener on 840 hears one station stop and the other start,

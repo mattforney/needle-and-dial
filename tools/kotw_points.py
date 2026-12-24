@@ -6,18 +6,26 @@ A recording is another small station's air, or a podcast of it, some with that s
 them all to mark where (his calls of 11 and 18 Dec 2026), so this reads each second for what it's likely to be: a
 commercial that ran all week recurs in the group's other recordings; a commercial's words are an address, a price, a web
 site; a host says a break is coming, and says hello after it. A break is where those add up (split()), its edges put at
-the sentences on either side of it. The places to stop in what's left are a song's end and the pauses in the talk
-(places()), each with what stopping there costs: 0 at the show's own breaks, to 10.
+the sentences on either side of it.
+
+KOTW stops a show only where the show takes a break itself, and never in the middle of a segment (Matt's marks on its
+first clips, 23 Dec 2026): at those breaks, at one that whoever posted the show cut out ("we'll be right back", and at
+once "welcome back"), and in a show of records at the silence between two songs with nobody talking near it (places()).
 
 research/kotw/points.json has what it finds, a recording a line: {"item/file": {"d": its seconds, "cut": [[from, to],
-...], the stretches that aren't the show, "at": [[seconds, cost], ...], where it may stop, "own": for a tape that keeps its
-own clock, when it started, in seconds after midnight, by the times its hosts give (own()), "ask": [[from, to], ...], in
-a show posted without its station's breaks, what reads like one left in all the same (doubts()), "out": an interview with
-someone who holds an office or is running for one (office())}}; tools/kotw_week.py lays the week out from it. heard.json
-beside it has the calls made by ear or from the transcripts, which stand over these: "cut", "own" and "out" as here,
-"end", where a tape's own show is over and it runs on into something else, "records", a talk show's day of nothing but
-records, or the other way round, and "at", places to stop in place of the finder's within ten seconds of them, or where it
-may not stop near (null for the cost).
+...], the show's own breaks: the stretches that aren't the show, or the one moment where one was already cut out, "at":
+[[seconds, kind], ...], the other places it may stop, 'song' between two songs, or 'last' after a song its host comes
+back from, where it can be left for the day but not come back to; "own": for a tape that keeps its own clock, when it
+started, in seconds after midnight, by the times its hosts give (own()), "ask": [[from, to], ...], in a show posted
+without its station's breaks, what reads like one left in all the same (doubts()), "out": an interview with someone who
+holds an office or is running for one (office()), "read": its breaks were placed by someone who read the words around
+them}}; tools/kotw_week.py lays the week out from it. heard.json beside it has the calls made by ear or from the
+transcripts, which stand over these: "set", all of a show's own breaks, each from its last word before it to its first
+after it, placed by the words themselves (research/kotw/listen.py's "words") and used as they are ("part": some of them
+are still the finder's, in a part that hasn't aired); "cut", the same read to a second or so, which go to the sentences
+nearest; "own" and "out" as here; "end", where a tape's own show is over and it runs on into something else; "records",
+a talk show's day of nothing but records, or the other way round; and "at", places to stop in place of the finder's
+within ten seconds of them, or where it may not stop near (null for the kind).
 
   python3 tools/kotw_points.py [--data DIR] [--show KEY] [--write]
 """
@@ -77,14 +85,13 @@ BOTTOM = {'turner': (1380, 1800)}  # a show whose station had the state's news b
 # the hour, and when that break's halves begin, seconds in: what's between them isn't the show either
 PAIRED, BETWEEN = 0.5, (45, 360)  # what's between "we'll be back" and "we're back", this many seconds apart, is likelier a break,
 FILLED, BARE = 0.3, 130  # where at least this much of it already looks like one, and no stretch longer than this (seconds) doesn't
+CLOSE = 10  # seconds between two places to stop, at least
 PAUSED, FEW, SUNG = 6, 6, 40  # seconds between two sentences that end a run of talk; words in one, at least; and seconds without talk that are a song
 CLEAR, MOSTLY = 3.7, 2.0  # what a run's words score as talk (spoken()) in a show of records, where a sung verse scores up to 3.6; and in any other
 SPEAKS, OPENS = 3.5, 20  # and the first sentence of someone back after a song, within this many seconds of the run's first: a sung line can come before it
 OTHER, ANOTHER = 75, 110  # how unlike the sound either side is, and its notes, together, where a song gives way to talk; and where one gives way to another with no silence
-SURELY = 100  # and where it's surely someone talking after a song, and not the song's own spoken lines
 LIKE = 0.72  # how much quiet there is between its syllables, of what the recording's surest talk has, for a sound to be talk
-MISSED = 2.5  # seconds between two sentences with some sound in them, in a recording with silences: words the recognizer missed
-FADED, UNDER = 160, 6  # and where one fades into another: that, at the greatest of it, in seconds this many decibels under the minute around them
+GAP, ENDING, SUNGLIKE = 0.7, 9, 0.9  # the shortest silence between two songs, since a singer pauses too; and so many seconds before it, whose quiet is less than this much of the talk's, are the song and not a host naming the next
 GUESTS = {'votts', 'yourtown', 'newsmakers', 'valley'}  # interviews: one with a politician stays out, as tools/kotw_shows.py's OFFICE has it by its title
 NAMED, OFTEN, AWHILE = 90, 5, 300  # an office or an election spoken of in the first so many seconds, as the guest is introduced; or this often in so many
 REJOIN = 45  # seconds from "we'll be right back" to "welcome back" where the break between was cut out of the file
@@ -300,9 +307,9 @@ def spoken(x):
     return [min(2, max(-2, (h[1] - 78) / 8)) + min(2, max(-2, (r - 1.8) / 0.5)) + min(2.5, max(-2.5, (v / usual - LIKE) / 0.1)) for v, r, h in zip(low, pace, x.get('how', []), strict=True)]
 
 
-def music(x, a, b):
+def music(x, a, b, like=LIKE):
     """Whether what's between two times, with no words heard in it, is music, and not talk the recognizer missed."""
-    return statistics.mean(x['lef'][int(a) + 1:int(b)] or [0]) < LIKE * quiets(x)[2]
+    return statistics.mean(x['lef'][max(0, int(a) + 1):max(0, int(b))] or [0]) < like * quiets(x)[2]
 
 
 def talks(x, least=MOSTLY):
@@ -345,71 +352,40 @@ def comes_back(x, p, q, was, score):
     return k
 
 
-def faded(x):
-    """Where one song gives way to another with no silence between: the second of the greatest change (unlike()), in a few
-    seconds well below how loud the minute around them is, as the first fades or the other begins."""
-    lv, change, out = x.get('lv', []), [a + b for a, b in zip(x.get('mix', []), x.get('key', []), strict=True)], []
-    for t, v in enumerate(change):
-        if v < FADED or v < max(change[max(0, t - 20):t + 21]) or (out and t - out[-1] < 20):
-            continue
-        low = [k <= statistics.median(lv[max(0, t - 60):t + 61]) - UNDER for k in lv[max(0, t - 6):t + 7]]
-        runs = [n for n in range(len(low) - 2) if all(low[n:n + 3])]
-        if runs:
-            near = min(runs, key=lambda n: abs(n + 1 - min(t, 6)))
-            out.append(max(0, t - 6) + min(max(min(t, 6), near), near + 2) + 0.5)
-    return out
-
-
 def places(x, away, records=False):
-    """Where a recording may stop outside its cuts: [[seconds, cost], ...], one at most in ten seconds, the cheapest.
-    records: it's mostly those."""
-    say, how, quiet, found = x.get('say', []), x.get('how', []), [q[:2] for q in x.get('sil', [])], []
+    """Where a recording may stop outside its cuts, by kind: [[seconds, kind], ...]. 'own', a break of its own that whoever
+    posted it cut out: "we'll be right back", and soon "welcome back" or a good morning, with or without a pause between.
+    'song', the silence between two songs, with nobody talking near it. 'last', the silence after a song its host comes back
+    from, whose next words are about that song: a show can be left there for the day, but not stopped and gone on with.
+    Nowhere else, however long the pause: that's the middle of a segment. records: it's mostly those."""
+    say, quiet, found = x.get('say', []), [q[:2] for q in x.get('sil', [])], []
     runs, score = talks(x, CLEAR if records else MOSTLY), spoken(x)
     for p, q in runs:
-        for k in range(p, q):  # a sentence's end in the talk
-            s, then = say[k], say[k + 1]
-            # where the show's own break was, cut out by whoever posted it: "we'll be right back", and soon "welcome back"
-            # or a good morning, with or without a pause between. The last such words before it: "you're listening to" the
-            # show, "we'll be right back" once more, doesn't count
-            soon = [v for v in say[k + 1:k + 24] if v[0] - s[1] < REJOIN and set(v[3]) & set('brh')] if 'b' in s[3] else []
+        for k in range(p, q):
+            # the last such words before it: "you're listening to" the show, "we'll be right back" once more, doesn't count
+            soon = [v for v in say[k + 1:k + 24] if v[0] - say[k][1] < REJOIN and set(v[3]) & set('brh')] if 'b' in say[k][3] else []
             if soon and set(soon[0][3]) & set('rh') and not any('b' in v[3] and v[0] - soon[0][1] < 15 for v in soon[1:]):
-                found.append((at_return(x, quiet, s[1], soon[0][0]), 0.5))
-                continue
-            pause = how[k][0]
-            missed = len(quiet) * 120 > x['secs'] and pause - sum(max(0, min(v, then[0]) - max(u, then[0] - pause)) for u, v in quiet) >= MISSED
-            pause = 0 if missed else pause
-            cost = 6.5 - 3 * min(1, pause / 1.2) + 1.5 * ('q' in s[3]) + 1.5 * ('c' in then[3]) - 1.5 * bool(set(then[3]) & set('rh')) + (3 if pause < 1 else 1.5) * ('u' in s[3])
-            found.append((over(x, k), cost + 1.5 * missed + (1.5 if records else 0)))
-    bounds = [(0.0, None), *((say[p][0], say[q][1]) for p, q in runs), (x['secs'], None)]
+                found.append((0, at_return(x, quiet, say[k][1], soon[0][0]), 'own'))
     for n, (p, q) in enumerate(runs):
-        a, b, was, then = say[p][0], say[q][1], bounds[n][1] or 0.0, bounds[n + 2][0]
-        if a - was >= SUNG and (records or music(x, was, a)):  # a song, and someone talking after it
+        was = say[runs[n - 1][1]][1] if n else 0.0
+        if say[p][0] - was >= SUNG and (records or music(x, was, say[p][0])):  # a song, and someone talking after it
             k = comes_back(x, p, q, was, score)
-            if k is not None:
-                change = unlike(x, say[k][0])
-                found.append((begins(x, k), 0.5 if change >= SURELY else 4.0 if change >= OTHER else 5.5))
-        if then - b >= SUNG:  # someone talking, and the song they brought on, which belongs with it, unless a break was to come first
-            found.append((b, 2.0 if 'b' in say[q][3] else 7.5))
+            t = 0 if k is None else begins(x, k)
+            if t and unlike(x, say[k][0]) >= OTHER and any(u - 0.3 <= t <= v + 0.3 for u, v in quiet):
+                found.append((2, t, 'last'))
     for a, b in quiet:  # between two songs, with nobody heard near: in a talk show, for the length of one, as a word can be missed
         before, after = max((s[1] for s in say if s[0] < a), default=0.0), min((s[0] for s in say if s[0] > a), default=x['secs'])
+        if b - a < GAP or not music(x, a - ENDING, a, SUNGLIKE):  # a singer's pause; or a host who has just said what's next
+            continue
         if before + 1 <= a and after - 1.5 >= b and (records or (after - before >= SUNG and music(x, before, after))):
             other = unlike(x, (a + b) / 2)
             if other >= ANOTHER or (b - a >= 1 and other >= OTHER):
-                found.append(((a + b) / 2, 1.0))
-            elif b - a >= 1.5:
-                found.append(((a + b) / 2, 4.0))
-    if records:  # and where one fades into another, or a segue leaves no silence, nobody heard near
-        found += [(t, 2.5) for t in faded(x) if not any(s[0] - 3 < t < s[1] + 2 and v > 0 for s, v in zip(say, score, strict=True))]
+                found.append((1, (a + b) / 2, 'song'))
     out = []
-    for t, c in sorted(found):
-        if any(a - 5 < t < b + 5 for a, b in away) or t < 20 or t > x['secs'] - 20:
-            continue
-        if out and t - out[-1][0] < 10:
-            if c < out[-1][1]:
-                out[-1] = [round(t, 1), round(c, 1)]
-        else:
-            out.append([round(t, 1), round(c, 1)])
-    return out
+    for _, t, kind in sorted(found):  # its own breaks before the others
+        if not any(a - 5 < t < b + 5 for a, b in away) and 20 <= t <= x['secs'] - 20 and all(abs(t - u) >= CLOSE for u, _ in out):
+            out.append([round(t, 1), kind])
+    return sorted(out)
 
 
 def at_quiet(quiet, a, b):
@@ -464,19 +440,26 @@ def measured(data=DATA):
 
 
 def points(x, clusters, heard=None, also=()):
-    """A recording's line: its seconds, its cuts and its places to stop. also: what of it others have (twins())."""
+    """A recording's line: its seconds, its own breaks and the other places it may stop. also: what of it others have
+    (twins()). heard: what's been settled by hand."""
     heard = heard or {}
-    away = [snapped(x, a, b) for a, b in heard['cut']] if 'cut' in heard else cuts(x['sh'], x, clusters, also)
-    if 'end' in heard:  # its tape runs on into something else
-        end, _ = snapped(x, heard['end'], x['secs'])
-        away = [[a, min(b, end)] for a, b in away if a < end] + [[end, round(x['secs'], 1)]]
+    if 'set' in heard:
+        away = [list(c) for c in heard['set']]
+    else:
+        away = [snapped(x, a, b) for a, b in heard['cut']] if 'cut' in heard else cuts(x['sh'], x, clusters, also)
+        if 'end' in heard:  # its tape runs on into something else
+            end, _ = snapped(x, heard['end'], x['secs'])
+            away = [[a, min(b, end)] for a, b in away if a < end] + [[end, round(x['secs'], 1)]]
     zero = heard.get('own', own(x) if x['sh'] in OWN else None)
-    ask = [] if 'cut' in heard else doubts(x, clusters, also)
+    ask = [] if 'set' in heard or 'cut' in heard else doubts(x, clusters, also)
     out = heard.get('out', office(x, away))
     at = places(x, away, heard.get('records', x['sh'] in RECORDS))
-    for t, cost in heard.get('at', []):
-        at = sorted([p for p in at if abs(p[0] - t) >= 10] + ([[t, cost]] if cost is not None else []))
-    return {'d': x['secs'], 'cut': away, 'at': at, **({'own': zero} if zero is not None else {}), **({'ask': ask} if ask else {}), **({'out': True} if out else {})}
+    for t, kind in heard.get('at', []):
+        at = sorted([p for p in at if abs(p[0] - t) >= CLOSE] + ([[t, kind]] if kind else []))
+    if 'set' not in heard:  # else they're there, those cut out too
+        away = sorted([*away, *([t, t] for t, kind in at if kind == 'own')])
+    at = [p for p in at if p[1] != 'own']
+    return {'d': x['secs'], 'cut': away, 'at': at, **({'own': zero} if zero is not None else {}), **({'ask': ask} if ask else {}), **({'out': True} if out else {}), **({'read': True} if 'set' in heard and 'part' not in heard else {})}
 
 
 def dumps(found):
@@ -500,7 +483,8 @@ def main():
         p = found[key] = points(x, clusters, heard.get(key), shared.get(key, ()))
         kept = p['d'] - sum(v - u for u, v in p['cut'])
         print(f"{x['sh']:11} {x.get('dt') or '':10} {x['f'][:44]:44} {hms(p['d']):>7}, {kept / p['d']:4.0%} the show; breaks " + (', '.join(f'{hms(u)}-{hms(v)}' for u, v in p['cut']) or 'none')
-              + (f"; to read: {', '.join(f'{hms(u)}-{hms(v)}' for u, v in p['ask'])}" if 'ask' in p else '') + f"; {len(p['at'])} places to stop" + ('; left out, a politician' if 'out' in p else ''))
+              + (f"; to read: {', '.join(f'{hms(u)}-{hms(v)}' for u, v in p['ask'])}" if 'ask' in p else '') + ''.join(f'; {n} {said}' for kind, said in (('song', 'silences between songs'), ('last', 'songs to leave it after'))
+                                                                                                                         if (n := sum(k == kind for _, k in p['at']))) + ('; left out, a politician' if 'out' in p else ''))
     if a.write:
         old = json.load(open(POINTS, encoding='utf-8')) if os.path.exists(POINTS) else {}
         with open(POINTS, 'w', encoding='utf-8') as f:

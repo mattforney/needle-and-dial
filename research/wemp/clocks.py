@@ -21,6 +21,8 @@ in research/wemp/clocks_sample.json, downloaded once, decoded to 8 kHz mono and 
         fingerprint (Haitsma and Kalker's: 32 bits for each frame of 0.37 s, every 50 ms, from 33 bands between 300 and
         3,400 Hz), so only the same recording heard twice matches: a station's jingles and IDs, a spot that ran all week,
         a show's theme and bumpers; never talk.
+  by    which byte each half minute of it starts at, so the radio can play a stretch by its bytes, on its second in every
+        browser (tools/mp3_marks.py)
 Times are seconds into the file. The fingerprints stay on the machine. research/library/clocks_<show>.json.gz has the
 measurements and each cluster's files and length; clocks_<show>.md summarizes them: each file's recurring stretches,
 and the minute of the hour where those and the longer silences fall, all files together.
@@ -34,6 +36,9 @@ import argparse, collections, gzip, json, os, subprocess, sys, tempfile, time, u
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(os.path.join(ROOT, 'tools'))
+import mp3_marks  # noqa: E402  (which byte each half minute starts at)
+
 SR = 8000  # decoded to 8 kHz mono: talk's band, and fast
 LV = 800  # level frames: 100 ms
 FRAME, HOP, NFFT = 2960, 400, 4096  # fingerprint frames: 0.37 s every 50 ms
@@ -348,7 +353,7 @@ def main():
                 db = levels(x)
                 lv, lef = per_second(x)
                 fp, q = fingerprint(x)
-                rec.update(secs=round(len(x) / SR, 1), lv=lv, lef=lef, sil=silences(db), chg=change(x))
+                rec.update(secs=round(len(x) / SR, 1), lv=lv, lef=lef, sil=silences(db), chg=change(x), by=mp3_marks.marked(path)[0])
                 fps.append(fp)
                 quiet.append(q)
                 del x
