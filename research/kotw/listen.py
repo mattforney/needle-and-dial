@@ -154,7 +154,7 @@ def decoded(ident, name, folder):
 
 def closely(model, x, start, end):
     """A stretch of a recording's samples to the word: its loudness each half second, in decibels below full scale, then a
-    line for each run of words, from when its first starts to when its last ends."""
+    line for each run of words, from when its first starts to when its last ends, and in it <when> the next sentence starts."""
     import numpy as np
     stamp = lambda t: f'{int(t // 60)}:{t % 60:04.1f}'  # noqa: E731
     y, half = np.array(x[int(start * SR):int(end * SR)], np.float32) / 32768, SR // 2
@@ -164,7 +164,8 @@ def closely(model, x, start, end):
     for w, then in zip(words, [*words[1:], None], strict=True):
         run.append(w)
         if then is None or then.start - w.end >= APART:
-            yield f'[{stamp(start + run[0].start)}-{stamp(start + w.end)}] {blot("".join(v.word for v in run).strip())}'
+            text = ''.join(v.word + (f' <{stamp(start + u.start)}>' if u and FULLSTOP.search(v.word) else '') for v, u in zip(run, [*run[1:], None], strict=True))
+            yield f'[{stamp(start + run[0].start)}-{stamp(start + w.end)}] {blot(text.strip())}'
             run = []
 
 
