@@ -249,9 +249,8 @@ def hour_points(item, f, secs, title, cut, joins, h):
              'due': round(h * HOUR + TOP_BACK + a - lead + share * sum(1 for j in joins if j <= a))} for a, b in pieces]
 
 
-HOLD = 2500  # seconds of a night's show an hour of the slot holds, about, where one recording is the whole night
+TALK = 2620  # seconds of a night's show an hour of the slot holds, about, as Coast to Coast AM's own clock left it
 HALF, HALF_NEEDS = (1790, 1845), 200  # a break has the half hour's news if it's on before :31 and this long from :29:50 (src/engine/06-talk.js)
-WAIT = 480  # the longest break within an hour: an hour with little talk, or few breaks, ends the sooner for it
 
 
 def load_breaks(path=BREAKS):
@@ -265,58 +264,58 @@ def load_breaks(path=BREAKS):
 
 
 def dues_of(lens):
-    """Each segment's due in its hour, from :06 to :59, the breaks between as near alike as they come with one of them at the
-    half hour, where its news goes; all alike where the talk leaves no room for that. None is longer than WAIT, the hour
-    ending the sooner for it, or shorter than MIN_BREAK, the hour running over."""
-    n = len(lens) - 1
+    """Each segment's due in its hour, from :06 to :59, its breaks and the top of the hour's after it as near alike as they
+    come with one of them at the half hour, where its news goes; whatever the talk leaves where there's no room for that.
+    None is shorter than MIN_BREAK, the hour running over. An hour with little talk ends sooner than :59, so that the top of
+    the hour's break takes its share."""
+    n, talk = len(lens) - 1, sum(lens)
     if n < 1:
         return [TOP_BACK] * len(lens)
-    spare = LAST_END - TOP_BACK - sum(lens)
-    even = min(WAIT, max(MIN_BREAK, spare / n))
+    least_top = HOUR + TOP_BACK - LAST_END
+    even = max(MIN_BREAK, min((HOUR - talk - least_top) / n, (HOUR - talk) / (n + 1)))
+    want = max(even, least_top)  # and of the top of the hour's
     best = (float('inf'), [even] * n)
     for k in range(n):  # the break after segment k at the half hour: those before it alike, and those after it
-        for before in range(MIN_BREAK, WAIT + 1, 10) if k else (0,):
+        after = n - k - 1
+        for before in range(MIN_BREAK, HOUR, 10) if k else (0,):
             end = TOP_BACK + sum(lens[:k + 1]) + k * before
-            least = max(HALF[0] - end, 0) + HALF_NEEDS
-            if end > HALF[1] or least > WAIT:
-                continue
-            for half in range(int(-(-least // 10)) * 10, WAIT + 1, 10):
-                after = min(WAIT, (spare - k * before - half) / (n - k - 1)) if n - k - 1 else 0
-                if k * before + half > spare or (n - k - 1 and after < MIN_BREAK):
+            if end > HALF[1]:
+                break
+            for half in range(int(-(-(max(HALF[0] - end, 0) + HALF_NEEDS) // 10)) * 10, HOUR, 10):
+                left = HOUR - talk - k * before - half  # for the breaks after it and the top of the hour's
+                if left < least_top + after * MIN_BREAK:
                     break
-                gaps = [before] * k + [half] + [after] * (n - k - 1)
-                best = min(best, (sum((g - even) ** 2 for g in gaps), gaps))
+                each = max(MIN_BREAK, min((even + left - want) / (1 + after), (left - least_top) / after)) if after else 0
+                cost = k * (before - even) ** 2 + (half - even) ** 2 + after * (each - even) ** 2 + (left - after * each - want) ** 2
+                best = min(best, (cost, [before] * k + [half] + [each] * after))
     due = [float(TOP_BACK)]
     for length, gap in zip(lens, best[1], strict=False):
         due.append(due[-1] + length + gap)
     return [round(d) for d in due]
 
 
-def in_hours(lens, hold=HOLD):
-    """A night's segments shared out to hours of it, each as near alike as they come and none more than an hour of the slot
-    takes with its breaks: [[index, ...], ...]. None where a segment is too long for that."""
-    total, most = sum(lens), LAST_END - TOP_BACK
-    for n in range(max(1, round(total / hold)), len(lens) + 1):
-        best = {(0, 0): (0.0, None)}  # (hours filled, segments used): (the cost, the segments used before the last hour)
-        for h in range(n):
-            for i in range(len(lens)):
-                if (h, i) not in best:
-                    continue
-                for j in range(i + 1, len(lens) + 1):
-                    talk = sum(lens[i:j])
-                    if talk + MIN_BREAK * (j - i - 1) > most:
-                        break
-                    cost = best[h, i][0] + (talk - total / n) ** 2
-                    if (h + 1, j) not in best or cost < best[h + 1, j][0]:
-                        best[h + 1, j] = (cost, i)
-        if (n, len(lens)) in best:
-            out, j = [], len(lens)
-            for h in range(n, 0, -1):
-                i = best[h, j][1]
-                out.append(list(range(i, j)))
-                j = i
-            return out[::-1]
-    return None
+def in_hours(lens, hours):
+    """A night's segments shared out to its slot's hours, in order, and again from the top once it's over: each hour as near
+    TALK as they come, none more than an hour takes with its breaks, and the night's end not lost if the hours can hold it.
+    [[index, ...], ...], an index past the last segment's one heard again. None where a segment is too long for an hour."""
+    most, n = LAST_END - TOP_BACK, len(lens)
+    again = lens * (1 + hours * (most // max(1, int(sum(lens))) + 1))
+    best = {0: (0.0, [])}  # segments used: (the cost, each hour's)
+    for _ in range(hours):
+        then = {}
+        for i, (cost, had) in best.items():
+            for j in range(i + 1, len(again) + 1):
+                talk = sum(again[i:j])
+                if talk + MIN_BREAK * (j - i - 1) > most:
+                    break
+                new = cost + (talk - TALK) ** 2
+                if j not in then or new < then[j][0]:
+                    then[j] = (new, [*had, list(range(i, j))])
+        best = then
+    if not best:
+        return None
+    lost = lambda j: min(sum(lens[j:]), TALK) if j < n else 0  # noqa: E731  (of the night's own end; a night far longer than its slot loses it anyway)
+    return min((cost + lost(j) ** 2, had) for j, (cost, had) in best.items())[1]
 
 
 def on_breaks(files, breaks, hours):
@@ -328,15 +327,17 @@ def on_breaks(files, breaks, hours):
         return None
     kept = [[(i, f, secs, t, a, b) for a, b in kept_of(cut, secs)] for i, f, t in files for secs, cut in [breaks[i, f]]]
     if len(files) == 1 and hours > 1:
-        shared = in_hours([b - a for *_, a, b in kept[0]])
+        night = kept[0]
+        shared = in_hours([b - a for *_, a, b in night], hours)
         if not shared:
             return None
-        kept = [[kept[0][k] for k in group] for group in shared]
+        plays = [[(night[k % len(night)], k >= len(night)) for k in group] for group in shared]
+    else:
+        plays = [[(x, h >= len(kept)) for x in kept[h % len(kept)]] for h in range(hours)]
     out = []
-    for h in range(hours):
-        segs, again = kept[h % len(kept)], AGAIN if h >= len(kept) else ''
-        for (i, f, secs, t, a, b), due in zip(segs, dues_of([b - a for *_, a, b in segs]), strict=True):
-            out.append({'i': i, 'e': f'{f}|{round(secs)}|{t}{again}|{exact(a)}|{exact(b)}', 'due': h * HOUR + due})
+    for h, hour in enumerate(plays):
+        for ((i, f, secs, t, a, b), again), due in zip(hour, dues_of([x[5] - x[4] for x, _ in hour]), strict=True):
+            out.append({'i': i, 'e': f"{f}|{round(secs)}|{t}{AGAIN if again else ''}|{exact(a)}|{exact(b)}", 'due': h * HOUR + due})
     return out
 
 
@@ -349,7 +350,11 @@ def relaid(slots, breaks):
     of what it was drafted with: in the slots themselves. Returns the slots so laid."""
     done = []
     for s in slots:
-        files = list(dict.fromkeys((p['i'], *(x.replace(AGAIN, '') for x in p['e'].split('|')[:3:2])) for p in s['p']))
+        titles = {}
+        for p in s['p']:
+            f, _, t, *_ = p['e'].split('|')
+            titles.setdefault((p['i'], f), t.replace(AGAIN, ''))
+        files = [(*k, t) for k, t in titles.items()]
         hours = round((s['e'] - s['a']) / HOUR)
         if s['sh'] in IN_TIME:
             (i, f, title), known = files[0], len(files) == 1 and breaks.get(files[0][:2])
