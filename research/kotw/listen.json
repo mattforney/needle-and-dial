@@ -3384,5 +3384,17 @@
 ["wemp-limbaugh", "rush-limbaugh-radio-show-2010-01-13", {"file": "rush-limbaugh-radio-show-2010-01-13-hour-3.mp3", "around": [[2190.0, 2228.0]]}],
 ["wemp-leykis", "TomLeykis", {"file": "Leykis-2005-01-12_Hr4-HotChicksGetPerks.mp3", "around": [[2129.8, 2167.8]]}],
 ["wemp-hendrie", "phskfi1998", {"file": "1998-12-31 - Rose Parade 1998 - Color Commentary by Harvey Weirman, Margaret Gray and Others.mp3", "spelled": [[6426.05, "stop"]]}]
+],
+[
+["mintz", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94- 0  Rockabilly Unscoped.mp3", "around": [[610, 638], [636, 664], [662, 684]]}],
+["mintz", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94- 0  Rockabilly Unscoped.mp3", "around": [[1206, 1234], [1232, 1260], [1258, 1286], [1284, 1312], [1310, 1314]]}],
+["mintz", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94- 0  Rockabilly Unscoped.mp3", "around": [[2276, 2304], [2302, 2330], [2328, 2354]]}],
+["mintz", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94- 0  Rockabilly Unscoped.mp3", "around": [[2882, 2910], [2908, 2936], [2934, 2962], [2960, 2988], [2986, 2991]]}],
+["mintz", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94-3  Rockabilly Unscoped.mp3", "around": [[310, 338], [336, 364], [362, 390], [388, 394]]}],
+["mintz", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94-3  Rockabilly Unscoped.mp3", "around": [[1190, 1218], [1216, 1244], [1242, 1270], [1268, 1296], [1294, 1322], [1320, 1337]]}],
+["mintz", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94-5  Rockabilly Unscoped.mp3", "around": [[752, 780], [778, 806], [804, 822]]}],
+["turner", "tennessee-valley-spotlight-12-20-21-and-122721", {"file": "Tennessee Valley Spotlight.mp3", "around": [[2316, 2344], [2342, 2370], [2368, 2396], [2394, 2400]]}],
+["turner", "tennessee-valley-spotlight-12-20-21-and-122721", {"file": "Tennessee Valley Spotlight.mp3", "around": [[2398, 2426], [2424, 2452], [2450, 2478]]}],
+["wlng", "chuck-mackin-wlng-fm-sag-harbor-ny-february-16-2015-unscoped", {"file": "Chuck Mackin, WLNG-FM Sag Harbor, NY February 16, 2015 Pt.1 (Unscoped).mp3", "around": [[1422, 1450], [1448, 1462]]}]
 ]
 ]
