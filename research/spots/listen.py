@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """What the spots picked for the breaks say, written down by a speech recognizer (audit A16, 22 Dec 2026).
 
 The survey of 10 Dec 2026 (research/library/spots.json.gz) knows a commercial or an announcement by its item and its

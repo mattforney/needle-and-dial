@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/01-basics.js, the first part of the schedule engine (src/engine.js): the week's clock, the Archive's
 // addresses, the seeded shuffles, the pool a rotation draws from, where a break falls and what fits before it, and
 // every feature's first week (FIRST).

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The sound around each place KOTW stops a show or brings it back, drawn to be looked at, from the logs of a round of
 `pictures` (research/kotw/listen.py). A transcript says nothing of music, so a stop can be right by its words and still
 cut off a song's last note, or split a jingle in two (Matt's marks on the second clips, 24 Dec 2026).

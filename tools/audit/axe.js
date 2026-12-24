@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // axe-core over the built page, in full: every WCAG 2.2 A and AA rule and the best practices, on a desktop
 // (1280 by 900) and a phone (393 by 852), light and dark, with the radio off and then playing. Gate C runs the same
 // rules in CI and fails on any violation; this lists everything, what axe left for a person to judge ("needs

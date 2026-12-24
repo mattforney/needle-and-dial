@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Gate C's keyboard and screen-reader check, on the built page in headless Chrome.
 //
 // Keyboard: tabs through every stop from the top, checking that each shows a focus ring and that the ring stands

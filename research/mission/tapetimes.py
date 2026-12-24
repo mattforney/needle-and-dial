@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Each Mission Commentary tape's mission time, from NASA's commentary transcripts.
 
 The tape log (commentary.json) gives most tapes the range of commentary numbers they hold ("Mission

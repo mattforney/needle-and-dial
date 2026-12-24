@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Phil Hendrie's breaks found without Matt hearing the night: a test of how far his calls carry, his shows from 2007 on
 (another clock than 2006's and before, his note of 18 Dec 2026).
 

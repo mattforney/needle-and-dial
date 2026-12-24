@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """A listening page for the seventh pass's measurements (research/wemp/clocks.py): a few recordings of each WEMP show,
 each a timeline of the stretches heard again on other days (a spot, a jingle, an ID, a bumper), every stretch with
 buttons that play the moments around its start and its end from the Archive. For checking by ear what the measurements

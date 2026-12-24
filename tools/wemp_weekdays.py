@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """WEMP's weekday shows: each weekday on the air matched to a day of its show, a draft.
 
 Matt's calls of 10 Dec 2026 (night). WEMP's weekdays, in Eastern time:

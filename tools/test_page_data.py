@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """What tools/build.py writes into the page's script elements (audit S5): python3 tools/test_page_data.py
 
 Every string the build writes in, an Archive title say, comes out with no '<' in it and reads back as it went in;

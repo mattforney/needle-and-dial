@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The slur screens fail closed (audit S3, 2 Dec 2026): with their private term list missing, 6925's
 research/numbers/curate.py, the Jukebox's research/jukebox/catalog.py and the library build's screened parts
 (research/library/build.py gramophone and freeform, 5 Dec; its radio and Christmas parts have no list, Matt's call)

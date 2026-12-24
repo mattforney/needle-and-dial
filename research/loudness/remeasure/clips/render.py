@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Renders the now-vs-proposed trim clips listed in manifest.json (run in GitHub Actions, which can
 reach the Archive). Each file is decoded from its start through the page's 20 Hz high-pass, so the
 filter has settled before any clip begins, then cut, given its on-air gain (Android and desktop) and

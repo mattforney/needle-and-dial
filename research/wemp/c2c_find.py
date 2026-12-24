@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Where Art Bell's breaks were in his Coast to Coast AM recordings: his clock, measured (Matt's suggestion of 18 Dec 2026).
 
 The Archive's recordings have their breaks cut out. Each break left bumper music behind, his going out and coming back,

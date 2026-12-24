@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Mission Control, third pass: which of Apollo 13's seven tracks carries the commentary, and whether the files
 play at the right speed; and a speech detector tried on tapes whose talk is known.
 

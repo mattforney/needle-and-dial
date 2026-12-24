@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Integrated loudness (ITU-R BS.1770-4, as EBU R128 uses it) of one channel of samples at any rate:
 // K-weighting (the high shelf and high-pass, designed for the given rate as libebur128 does), 400 ms
 // blocks every 100 ms, the absolute gate at -70 LUFS and the relative gate 10 LU below. Also the sample

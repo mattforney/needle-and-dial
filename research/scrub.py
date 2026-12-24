@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """E-mail addresses out of what the research scripts save (audit S2, 3 Dec 2026): the repository is public.
 
 The Archive's metadata names each item's uploader by e-mail address, and its adder, updater and curator fields do the

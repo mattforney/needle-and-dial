@@ -1,4 +1,5 @@
 // src/page/05-labels.js, part of the page's own script (audit M9): what the cards say: dates, mission time, a 78 in parts, a reading's credit, a story read in parts.
+// SPDX-License-Identifier: MPL-2.0
 // A date, or a span of years as a catalog gives it ("1961–1963").
 const yearsOf = (y) => (/^\d{4}–\d{4}$/.test(y || '') ? y : fmtDate(y));
 // Mission time as NASA wrote it, hours and minutes from liftoff (T minus before it).

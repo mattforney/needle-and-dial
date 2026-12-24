@@ -1,4 +1,5 @@
 // src/page/17-radio-log.js, part of the page's own script (audit M9): the Radio Log: the week ahead, by day and hour.
+// SPDX-License-Identifier: MPL-2.0
 /* ---------- Radio Log: the week ahead, by day and hour, like a newspaper's radio column ---------- */
 const RL = { day: 0, key: '', today: 0, early: false, later: false, turn: Infinity };
 // About this many listings show at once: Today's from what's on now, another day's from the evening. A day with no

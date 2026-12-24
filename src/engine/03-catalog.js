@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/03-catalog.js, part of the schedule engine (src/engine.js): A week's catalog, parsed: every station's lists from the snapshot (parseCatalog), the Jukebox's records.
 
 // The Jukebox's records: "Archive item|file|seconds|year|title|performer", as The Gramophone's. The page gets a week's

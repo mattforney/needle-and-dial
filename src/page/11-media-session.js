@@ -1,4 +1,5 @@
 // src/page/11-media-session.js, part of the page's own script (audit M9): the lock screen and the media controls.
+// SPDX-License-Identifier: MPL-2.0
 /* ---------- Media Session ---------- */
 // What the phone's lock screen and the media controls show: what's on, the station, and the station's picture (its call
 // letters, name and frequency on the cabinet, drawn by tools/icons.js; Matt picked this on 9 Dec 2026).

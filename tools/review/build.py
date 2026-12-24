@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Builds the pages Matt reviews before a station's voice, takes or jingles go on the air (audit M1, 3 Dec 2026).
 
 Each page is one HTML file with its data inline and its MP3s beside it, in OUT_DIR, which can be published as an

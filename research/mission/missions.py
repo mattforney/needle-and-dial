@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Mission Control, fourth pass: what it takes to add Apollo 8 to 17 beside Apollo 11.
 
 Runs on GitHub's servers (the push workflow mission-missions.yml), which can reach the Archive. Writes beside itself:

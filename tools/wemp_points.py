@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """A show on its own points: its recordings cut where its own breaks were, each piece due, in seconds after the start
 of its slot, where the show came back (src/engine/06-talk.js, "A show on its own points").
 

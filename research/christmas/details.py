@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Christmas details: turns the picks (picks.json, from curate.py, and added.json, Matt's picks of 5 Dec from the
 library survey, from research/library/build.py christmas) into catalog/holiday.json, what each station plays from 14
 Dec to New Year's Day, and lists its new files for measuring (dist/holiday-all.json).

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Kokoro's voice model, pinned (audit D2): its config, its weights and every voice come from Hugging Face at one
 commit, through the kokoro release requirements/voices.txt pins, so a line recorded again in a year sounds like the
 takes on the air. Each take records what made it (made): the model, its commit and the kokoro release.

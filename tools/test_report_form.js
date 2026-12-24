@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Checks the repository's report form, .github/ISSUE_TEMPLATE/report.yml, against GitHub's form schema as
 // documented (GitHub only reports a bad form once it is on the default branch), for anyone with a GitHub account; and
 // that the radio's Report link, which writes an email instead (7 Dec 2026: no GitHub account needed), writes it to

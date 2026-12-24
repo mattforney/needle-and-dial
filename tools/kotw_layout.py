@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """KOTW's hour, laid out: where each recording stops for the station's news, weather and commercials, and when it goes on.
 
 Matt's calls of 11 Dec 2026: every hour NND News Radio, at least a minute of commercials and a minute of weather, "then

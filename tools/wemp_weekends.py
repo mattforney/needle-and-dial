@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """WEMP's weekends, a draft: Leo Laporte in the afternoons, RM World Travel and Rush Limbaugh in the evenings, Art Bell's
 weekend shows, Heather Wade overnight, and the morning replays.
 

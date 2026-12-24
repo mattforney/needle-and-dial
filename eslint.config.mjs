@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // ESLint (audit T5): its recommended rules over the page's script and the Node tools, as the 2 Dec audit ran them.
 // Unused function arguments and caught errors are allowed, and so are empty blocks. The page's script is read from
 // the built page (tools/lint.js hands it over as page.js); src/engine.js is the page's and the tools' both.

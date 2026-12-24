@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // How far behind its player's clock a recording's sound comes out of Web Audio, in Safari itself and in the other browsers.
 // The radio fades a recording out, and moves on, by what the player says (currentTime, ended). Where the sound comes later
 // than that, as in Safari's engine on a Mac (played.js, 24 Dec 2026), every recording loses that much of its ending, unless
