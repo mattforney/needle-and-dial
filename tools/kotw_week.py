@@ -429,7 +429,7 @@ def atoms(key, ep, points, filler=False):
         item, file, secs = ep['p'][n]
         p = points.get(f'{item}/{file}') or {'d': secs - 1, 'cut': [], 'at': []}
         u, places = 0.0, p['at'] if ep['secs'] >= WHOLE else []
-        for a, b in [*p['cut'], [round(min(p['d'], secs) - 0.2, 1), None]]:  # to a tenth of a second, as the catalog has them
+        for a, b in [*p['cut'], [round(min(p['d'], secs) - 0.2, 1), None]]:
             if a - u > 1:
                 for t, kind in [*([t, kind] for t, kind in places if u + 20 < t < a - 20), [a, 'own']]:
                     # its sound can go on over a break whoever posted it had cut out, and between two songs
@@ -662,7 +662,7 @@ def write(day_slots, day, monday, titles, marked=None):
         for n, a, b, t in s['p']:
             item, file, secs = s['ep']['p'][n]
             kept = (marked or {}).get(f'{item}/{file}') if (a > 0 or b < secs - 2) and b - a <= 3600 else None
-            p.append({'i': item, 'e': f'{file}|{math.ceil(secs)}|{head}|{a:g}|{b:g}', 'due': t - s['a'], **({'by': MM.by_bytes(kept, a, b)} if kept else {})})
+            p.append({'i': item, 'e': f'{file}|{math.ceil(secs)}|{head}|{a:.8g}|{b:.8g}', 'due': t - s['a'], **({'by': MM.by_bytes(kept, a, b)} if kept else {})})
         out.append({'a': zero + s['a'], 'e': zero + s['e'], 'sh': s['sh'], **({'dt': s['dt']} if s['dt'] else {}), 'p': p})
     return out
 

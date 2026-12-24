@@ -16,7 +16,8 @@ has none); {"words": [[424, 456]]}, stretches from and to in seconds, every word
 larger recognizer, a line for each run of words with no pause in it, and how loud each half second is: where a break's
 edges belong, which the end of a sentence alone doesn't say; {"sides": [[442.8, "stop"]]}, the edges of what a drafted
 week plays, each heard for some seconds either side out of the bytes the radio itself loads it by (tools/mp3_marks.py):
-every word's place and how loud each fiftieth of a second is, counted from the edge, the last check before a week airs;
+every word's place and how loud each fiftieth of a second is, counted from the edge, the last check before a week airs
+("look" in place of "stop" or "return", with the loudness of four seconds either side: where should this one go?);
 and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the first words of
 each minute, the sentences that say where a show breaks, what time it is or what's coming, and the stretches with no
 words in them.
@@ -53,7 +54,7 @@ SR = 16000
 OPENING, STRETCH, LATER = 150, 75, (0.35, 0.7)  # seconds of the opening, seconds of each later stretch, and how far in those start
 MINUTE = 60  # seconds of each stretch of a closer listen
 EDGE = 10  # seconds heard on either side of a stop
-SIDE, BESIDE = 12, 0.8  # and of one a drafted week has, and how near it the sound's level is written down
+SIDE, BESIDE, LOOK = 12, 0.8, 4  # and of one a drafted week has, and how near it the sound's level is written down
 CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
 CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
 FULLSTOP = re.compile(r"[.?!][\"')\]\u2019\u201d]*$")
@@ -193,7 +194,7 @@ def nearby(ident, name, kept, start, end, folder):
     return np.frombuffer(r.stdout, np.int16)[int((start - zero) * SR):int((end - zero) * SR)].astype(np.float32) / 32768
 
 
-def side(model, x, before):
+def side(model, x, before, beside=BESIDE):
     """What's heard around an edge that is `before` seconds into these samples: {"w": its words, each [when it starts, when
     it ends, the word], "l": the level of each fiftieth of a second nearest it}, times in hundredths of a second from the
     edge, levels in decibels below full scale. Numbers are blotted where a telephone number is among them."""
@@ -201,7 +202,7 @@ def side(model, x, before):
     said, _ = model.transcribe(x, language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True)
     words = [w for s in said for w in s.words or ()]
     hide = blot(''.join(w.word for w in words)) != ''.join(w.word for w in words)
-    step, near = SR // 50, np.pad(x, SR)[int((before - BESIDE + 1) * SR):int((before + BESIDE + 1) * SR)]
+    step, near = SR // 50, np.pad(x, SR)[int((before - beside + 1) * SR):int((before + beside + 1) * SR)]
     return {'w': [[round(100 * (w.start - before)), round(100 * (w.end - before)), '#' if hide and NUMERAL.search(w.word) else w.word.strip()] for w in words],
             'l': [round(-20 * float(np.log10(max(1e-4, np.sqrt(np.mean(near[k:k + step] ** 2)))))) for k in range(0, len(near) - step + 1, step)]}
 
@@ -238,7 +239,7 @@ def main(k, of):
                 with tempfile.TemporaryDirectory() as folder:
                     for t, kind in ask['sides']:
                         start = max(0, t - SIDE)
-                        print(f'[{int(t // 60)}:{t % 60:04.1f} {kind}] {json.dumps(side(fine, nearby(ident, f["name"], kept, start, min(t + SIDE, f["secs"]), folder), t - start), ensure_ascii=False)}', flush=True)
+                        print(f'[{int(t // 60)}:{t % 60:04.1f} {kind}] {json.dumps(side(fine, nearby(ident, f["name"], kept, start, min(t + SIDE, f["secs"]), folder), t - start, LOOK if kind == "look" else BESIDE), ensure_ascii=False)}', flush=True)
                 continue
             listener = listener or Listener()
             if ask.get('edges'):
