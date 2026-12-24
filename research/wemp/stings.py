@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """A show's sting, found under its host's voice, in every file of the beta's days of the show.
 
 Matt's note of 12 Dec 2026: Limbaugh's going-to-commercial sting is still in his podcast hours, Rush talking over it:

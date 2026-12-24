@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Records the news: each day's pieces (news/YYYY-MM-DD.md, tools/news/newscopy.py) read by their anchors in the voices
 cast for them (tools/voices/scripts.txt's "== news" blocks: NND News Radio's and WEMP News'), with the pronunciations
 for the names in them (the scripts', news/pron.txt's and the day's own: newscopy.read).

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Branch previews (tools/pages.py, audit O2): python3 tools/test_pages.py
 
 A branch's preview folder is a safe name made from the branch's, the same each time; CI's publish keeps the previews

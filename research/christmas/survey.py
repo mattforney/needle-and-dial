@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Christmas survey: what each station could play in December, for planning its Christmas programming.
 
 Runs on GitHub's servers (the push workflow christmas-survey.yml), since the Archive isn't reachable from where the

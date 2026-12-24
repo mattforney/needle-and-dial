@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MPL-2.0
 // Which of Mission Control's tapes air when: the tapes whose slots meet each window of time, by the page's own
 // feed schedule (src/engine.js), which places every tape by the clock alone (and its breaks for a tape at
 // its own hour, FEED_BREAKS). tools/build.py asks for

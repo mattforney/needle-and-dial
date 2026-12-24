@@ -1,4 +1,5 @@
 // src/page/13-controls.js, part of the page's own script (audit M9): the controls: power, the band switch, tuning, seek.
+// SPDX-License-Identifier: MPL-2.0
 /* ---------- Controls ---------- */
 function setBand(b, force) { if (R.band === b && !force) return; if (R.band !== b) R.f[b] = fAt(b, posOf(R.band, R.f[R.band])); R.band = b; for (const x of BANDS) $('#b' + x).setAttribute('aria-pressed', b === x); applyBandNoise(); drawDial(); save(); renderPresets(); }
 function setTone(t) { R.tone = t; $('#tHi').setAttribute('aria-pressed', t === 'hifi'); $('#tAm').setAttribute('aria-pressed', t === 'am'); applyTone(); save(); }

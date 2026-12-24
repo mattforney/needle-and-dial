@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Shared by build.py and snapshot.py: the station catalog, the weekly snapshot files, and what the build writes
 into the page.
 

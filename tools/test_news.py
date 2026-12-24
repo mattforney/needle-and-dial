@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The news's copy, its recordings and what goes on the air (tools/news/, docs/news.md): python3 tools/test_news.py
 
 1. The copy: the sample day (news/2026-12-15.md, the 10 Dec doc's) reads whole; copy that's wrong says how (the date it's

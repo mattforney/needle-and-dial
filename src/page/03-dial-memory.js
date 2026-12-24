@@ -1,4 +1,5 @@
 // src/page/03-dial-memory.js, part of the page's own script (audit M9): the bands, and the dial as the listener left it.
+// SPDX-License-Identifier: MPL-2.0
 // The bands: AM and SW in kHz, FM in MHz. Shortwave runs from the 49-meter band to 10 MHz, past the pirates' 43
 // meters, 40 and 41 (the hams, more broadcasters) and 31 (the world's broadcasters).
 const BANDS = ['AM', 'FM', 'SW'];

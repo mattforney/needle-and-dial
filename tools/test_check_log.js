@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Tests for tools/check_log.js on real logs (a friend's iPhone, desktop browsers, headless Chrome) and on
 // made-up two-hour logs, good and bad.
 const fs = require('fs');

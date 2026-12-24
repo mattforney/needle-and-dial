@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Turns the survey's results.json into the figures the design decisions need:
 //   1. how far apart files are: overall, within each pool, within one Archive item vs between items
 //   2. the jumps a listener hears: the level change at each change of recording, weighted by how often

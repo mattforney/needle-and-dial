@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // The page's own script as the built page carries it: src/page/*.js joined in their names' order (audit M9, 15 Dec
 // 2026), each without its first line (its name and what it holds), and the last newline left to the template's own
 // line; and the page template with it written in where it says __PAGE__, as tools/build.py fills it (ndlib.py

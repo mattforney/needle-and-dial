@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """KOTW's week: what 840's daytimer airs each day, from sunrise to sunset in Ottumwa, drafted from its lineup.
 
 The lineup is Matt's (his calls of 9 to 12 Dec 2026, and of 22 Dec on the six questions in "KOTW's daytime lineup"): a

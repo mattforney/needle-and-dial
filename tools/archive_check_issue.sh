@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MPL-2.0
 # Files the weekly Archive check's findings in one GitHub issue, labelled archive-check.
 # The issue body always holds the latest report. The full report is also posted as a comment,
 # which emails the repository's watchers, but only when the list of problems has changed since

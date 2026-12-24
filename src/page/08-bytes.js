@@ -1,4 +1,5 @@
 // src/page/08-bytes.js, part of the page's own script (audit M9): a stretch of a recording, loaded by its bytes.
+// SPDX-License-Identifier: MPL-2.0
 /* 840's shows stop for the station's own breaks and go on after them, so its recordings start at a second in their middle
    many times a day. A browser finds that second in an MP3 by a rough table at its head, or by its size, and in many of
    these recordings lands seconds off, up to a minute, without knowing it: shows came back in the middle of a sentence, or

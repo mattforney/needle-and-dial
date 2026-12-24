@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Keeps the repository small (audit P2, 4 Dec 2026): python3 tools/test_repo.py
 
 On 3 Dec the repository was 128 MB, and three quarters of it was audio clips that experiments had committed to

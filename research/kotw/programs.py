@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """KOTW's programs: what the Internet Archive holds for a small-town, full-service radio day (the library survey's eighth
 pass, Matt's go-ahead of 21 Dec 2026).
 

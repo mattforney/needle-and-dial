@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 import json, re
 from collections import Counter
 d = json.load(open('ia_audio_survey_raw.json', encoding='utf-8'))

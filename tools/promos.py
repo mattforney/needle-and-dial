@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """When each station's promos may air (Matt's calls of 7 Dec 2026, in the doc "Sweepers for the program blocks:
 scripts"): for a week, each line's windows, worked out from that week's snapshot, so a line names only what the week
 plays. tools/build.py puts them in each week's file beside the page (the catalog's pw), and the engine (promoPass in

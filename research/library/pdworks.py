@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Which works in a concert recording are public domain in the US (published 1930 or earlier), by composer and work
 (research/library/nocturne_more.py, for the University of Chicago and DuPage symphony orchestras' concerts).
 A composer in SAFE wrote nothing still under copyright that these concerts play; one in DATED has works on both sides,

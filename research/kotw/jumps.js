@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // What Chrome plays when it's asked to jump to a second of a recording (research/kotw/jumps.py, which says where that is).
 //
 //   node research/kotw/jumps.js JOB.json      {file, ask: [seconds], rate, secs, out}: writes out/0.pcm, out/1.pcm ...

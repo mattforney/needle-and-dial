@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Everything CI runs, in CI's order (audit T7). CI's one step runs npm run ci, and npm run ci runs this list, so a
 // pass here is a pass there. npm test runs the same list without the three checks that need Chrome (the report
 // form, the playback checks and Gate C). Before either: npm ci, and Ruff (tools/lint.js says how).

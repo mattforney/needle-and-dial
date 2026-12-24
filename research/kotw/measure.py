@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """KOTW's recordings measured for its clocks: where each show took its own breaks, and where it may stop for KOTW's.
 
 KOTW plays other small stations' shows, and every hour of its own has its news, commercials and weather (Matt's calls of

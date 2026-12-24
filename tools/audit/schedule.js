@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Does every listener get the same schedule? The page's engine builds each station's week from the snapshot alone:
 // no clock but the week's start, no time zone, no locale, no randomness. This builds every station's schedule for
 // every week a built page carries, under six time zones and two locales, and compares a hash of each; it also times

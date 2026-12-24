@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 import json, statistics, re
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment

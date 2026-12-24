@@ -1,4 +1,5 @@
 // src/page/08-carrier.js, part of the page's own script (audit M9): the carrier: a recording into its slot, the gain, the limiter, the high-pass, the fades, a slot's end.
+// SPDX-License-Identifier: MPL-2.0
 /* The carrier */
 const wantPos = () => { const p = nowS() - A.t0; return A.loop && A.len ? ((p % A.len) + A.len) % A.len : Math.max(0, p); };
 // Tuning in seeks into the middle of a file, and the player starts as far behind the schedule as that

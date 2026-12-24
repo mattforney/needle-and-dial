@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The weekly measuring run's plan (Matt's go-ahead of 18 Dec 2026): which of a coming week's WEMP recordings the clocks
 survey (research/wemp/clocks.py) hasn't measured yet, added to its sample so the survey measures them before the week
 is scheduled.

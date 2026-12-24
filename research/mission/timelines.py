@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """What happens when on each Apollo mission, for titling Mission Control's tapes.
 
 From NASA's mission timelines in Apollo by the Numbers (SP-2000-4029, rev. 2004; history.nasa.gov/SP-4029,

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // The page's cost in headless Chrome: what it downloads, how soon it is usable, its memory, and the processor it
 // takes while it sits there, off and playing, on a desktop at full speed and on a phone-sized screen with the
 // processor slowed four times (a phone-class device). Then, at full speed, where idle time goes: style recalcs and

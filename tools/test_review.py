@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The review pages build (audit M1, 3 Dec 2026): python3 tools/test_review.py
 
 tools/review/build.py makes every page in presets.json from small stand-in runs (an audition render, a recording,

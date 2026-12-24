@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """research/wemp/stings.py on stand-in hours of a show, made here: babble that never repeats (the host), a sting (one
 of the repository's jingles) laid in under it at known times, the voice going on over it, as Limbaugh's did; one hour
 the reference, its stings at times given a second or so out, as heard; the others encoded differently. A different

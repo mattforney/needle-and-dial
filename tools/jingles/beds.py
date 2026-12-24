@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Music beds for the stations' jingles: public-domain recordings from the Internet Archive with the
 station's announcer over them. Runs in GitHub Actions (.github/workflows/beds.yml), which can reach
 archive.org; the results go to the bed-audition branch.

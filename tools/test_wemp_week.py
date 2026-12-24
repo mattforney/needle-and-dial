@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """WEMP's week, drafted from what aired before it (tools/wemp_week.py), on the surveys in research/library and a catalog
 of its own in a scratch folder:
   - what a catalog has aired (wemp_points.aired()): each show's days in the weeks before a Monday, and the Midnight in

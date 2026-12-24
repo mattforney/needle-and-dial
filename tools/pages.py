@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Branch previews on the site (audit O2, 4 Dec 2026).
 
 The Preview a branch workflow (.github/workflows/preview.yml) builds a branch and publishes it to preview/<slug>/ on

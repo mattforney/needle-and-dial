@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Scans the catalogs for text the page would show badly, and 6925's station names for variants.
 
 Every catalog: each field of each entry (titles, names, card lines) for characters decoded wrongly ("Boh?me",

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Library build: Matt's picks of 5 Dec 2026 (the doc "Bigger libraries for the original ten stations") made into
 catalogs, from the survey's data beside this script.
 

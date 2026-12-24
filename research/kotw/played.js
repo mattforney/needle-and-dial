@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // What a browser really plays of the page of clips (listen/kotw.html), recorded and set against the recordings
 // themselves. aired.js finds that each half comes, is as long as it should be and has sound in it; this finds which seconds
 // of the recording are heard, to a hundredth of a second: whether a clip stops on the second it was given, comes back on

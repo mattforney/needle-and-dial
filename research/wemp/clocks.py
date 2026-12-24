@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """WEMP's shows measured for their clocks: where each show's own breaks fall in its recordings, and what in them isn't
 the show (a station's local breaks, its spots), from the beta's days of each show.
 

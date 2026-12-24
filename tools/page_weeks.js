@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // The page's weeks as the page has them once every file is in (audit P5, 8 Dec 2026): each week's file beside the
 // page (dist/weeks/), its stations' records from their own files (dist/parts/), put together as the page puts them
 // (src/engine.js assembleWeek), for the checks that schedule from the built page. api: the engine's names, from

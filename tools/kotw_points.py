@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Where KOTW's recordings stop: what of each is the show and what its own station's commercials and news, and the places
 in it where KOTW can break in, found in the measurements (research/kotw/measure.py, on GitHub's servers).
 

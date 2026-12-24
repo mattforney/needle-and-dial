@@ -1,4 +1,5 @@
 // src/page/04-clock.js, part of the page's own script (audit M9): clock sync: the schedule's time, from the site's.
+// SPDX-License-Identifier: MPL-2.0
 // Clock sync: the schedule assumes every listener's clock agrees. The page reads the time from
 // the server it came from (the Date header, to the second) and corrects the device clock when it
 // is clearly off. Within 2 s the device, usually set by the network, is the better clock.

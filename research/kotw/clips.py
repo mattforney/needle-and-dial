@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The pages of short clips to check KOTW's clocks by, and WEMP's (Matt's calls of 11 and 18 Dec 2026: he can't hear every
 recording to say where its breaks are, so the breaks are measured, and he hears short clips as spot checks). Each clip is
 one place a drafted week stops a show or brings it back, as the listener has it: the last seconds before the stop, then the
