@@ -90,6 +90,12 @@ const settled = async (ok) => { for (let i = 0; i < 2000 && !ok(); i++) await re
       const till = s.bytesTill(P), true_ = f.at.filter((p) => p < P.from + P.got).length * f.long;
       check(Math.abs(till - true_) < 4, `${name}: ${P.got} bytes in, it has come to ${true_.toFixed(1)} s, said ${till.toFixed(1)}`);
     }
+    // And in the last bytes of a recording that ends well before the next half minute (24 Dec 2026: they were taken for one)
+    if (f.secs > 701) continue;
+    const [a, b] = SPANS[5], half = (f.at[Math.round(690 / f.long)] + f.all.length) / 2, s = core(f.all, (x) => ({ hangs: half - x, step: 5000 })), P = s.loadBytes('x', M.by[5], a, b);
+    await settled(() => P.from + P.got >= half);
+    const till = s.bytesTill(P), true_ = f.at.filter((p) => p < P.from + P.got).length * f.long;
+    check(Math.abs(till - true_) < 4, `${name}: halfway through its last ${(f.secs - 690).toFixed(0)} s, it has come to ${true_.toFixed(1)} s, said ${till.toFixed(1)}`);
   }
   const f = FILES['varying, with a table'], by = BY['varying, with a table'].by[1], [a, b] = SPANS[1];
   // Stops short, then fails, then comes: asked for again from where it stopped, and the same sound in the end
