@@ -11,7 +11,24 @@
   the voice, jingle-bed, Mission Control and listening jobs install come from lock files in `requirements/`, every file
   pinned by hash. To change those, edit the `.in` file and push it: the Lock the Python packages workflow compiles the
   `.txt` locks on a runner, checks that each installs, and commits them to that branch.
-- A ruleset on `main` (Settings, Rules, Rulesets) blocks force pushes and deletion.
+- A ruleset on `main` (Settings, Rules, Rulesets) blocks force pushes and deletion. Another keeps the `news-audio` branch,
+  which holds the newscasts' recordings, from being deleted.
+
+## Pull requests from forks
+
+The code is open source, so a pull request can come from anyone, with changes to the workflows themselves in it.
+
+- None of its runs starts until Matt approves it (Settings, Actions, General, "Require approval for all external
+  contributors", since 24 Dec 2026). Look at what it changes in `.github/` and `tools/` before approving.
+- A run that starts has a token that can only read, and there are no stored secrets for it to find: the workflows use
+  none.
+- It gets no preview and records no news, and its runs share no group with this repository's, so they can't cancel a
+  preview or a recording that's waiting (`preview.yml`, `news.yml`).
+- Keep it so in a new workflow: a job that writes, or a group that runs share, first checks that a pull request's branch is
+  this repository's own (`github.event.pull_request.head.repo.full_name == github.repository`), and none starts on
+  `pull_request_target`, which hands a stranger's pull request a token that writes.
+- In the fork itself, CI checks a push to `main` but doesn't publish it, or the fork's site would call itself
+  needleanddial.com (`ci.yml`, publish).
 
 ## Jobs started by hand
 
