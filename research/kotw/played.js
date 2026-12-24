@@ -38,7 +38,10 @@ const TAP = () => {
   // What was recorded, before the page's fades and after them
   T.all = () => {
     const b64 = (x) => { const v = new Uint8Array(Int16Array.from(x, (s) => Math.max(-1, Math.min(1, s)) * 32767).buffer); let s = ''; for (let k = 0; k < v.length; k += 32768) s += String.fromCharCode(...v.subarray(k, k + 32768)); return btoa(s); };
-    let n = 0; const at = T.blocks.map((b, k) => { const g = k ? b[0] - T.blocks[k - 1][0] - 4096 / T.rate : 0; n += (k ? 4096 : 0) + (g > 0.01 ? Math.round(g * T.rate) : 0); return n; }); // a block that a busy machine never handed over leaves silence
+    // A block that a busy machine never handed over leaves silence. Each is placed by its own time once it's more than 0.01 s
+    // from where the ones before it put it: counting only the gaps longer than that, a slow machine's many short ones added up
+    // over a page's 12 clips, and the last few seemed to stop at the wrong moment (24 Dec 2026).
+    let n = 0; const at = T.blocks.map((b, k) => { const want = Math.round((b[0] - T.blocks[0][0]) * T.rate); n = k ? n + 4096 : 0; if (want - n > 0.01 * T.rate) n = want; return n; });
     const join = (k) => { const x = new Float32Array(n + 4096); T.blocks.forEach((b, j) => x.set(b[k], at[j])); return x; };
     return { rate: T.rate, events: T.events, at: T.blocks.map((b) => b[0]), before: b64(join(1)), after: b64(join(2)) };
   };
