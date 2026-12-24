@@ -2281,6 +2281,29 @@ async function bytesTuneIn(browser, how) {
   else if (!/couldn't be had \((the whole file came|HTTP 403)\): the recording itself instead/.test(p.log)) problems.push('the log should say why: ' + p.log.split('\n').slice(-6).join(' | '));
   return finish(t, name, problems);
 }
+// Tuned in to as a tape ends, while its bytes are still coming: it goes on to its last second. The tape's last mark is its
+// end, 7 s after the one before it, and the page took them for 30 s, so it called what had come the whole of the rest and
+// left the last second or more off (24 Dec 2026).
+async function bytesEnding(browser) {
+  const name = 'a stretch of a tape, tuned in to as it ends, its bytes still coming: to its last second', out = 186.8;
+  const tape = made(187, { rates: [1, 3, 5, 9], tag: 'Xing' }), file = 'A tape that ends.mp3', url = api.ia(TAPE_ID, file), half = Math.round((tape.at[Math.round(180 / tape.long)] + tape.all.length) / 2); let n = 0;
+  const sc = { at: end(a.c), first: a.c, lead: 30, mp3: { [url]: tape.all }, onRange: async (u, r, own) => { // half of its last 7 s, then the rest
+    if (u !== url || !own) return 0;
+    if (n++) { await sleep(1500); return 0; }
+    return half - +/(\d+)-/.exec(r)[1];
+  } };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' }), { page } = t, problems = [];
+  const seg = Object.assign(SPAN(60, out), { f: file, by: byOf(tape, 60, out) }), t0 = (await pageNow(page)) - seg.d + 18;
+  await putOn(page, [seg, Object.assign({}, a.c.seg, { d: 60, lead: 0, skip: 0 })], t0);
+  await sleep(4000);
+  const p = await pieceNow(page);
+  if (!p.piece || p.piece.last || p.src !== url || p.paused || !(p.piece.to > 181 && p.piece.to < 185)) problems.push('it should start with what has come, and know that it isn\'t all: ' + JSON.stringify({ kind: p.kind, piece: p.piece, src: p.src, paused: p.paused }));
+  await until(page, t0 + seg.d + 2);
+  const q = await pieceNow(page), f = q.faded;
+  if (!(f && f.src === url && f.at > out - 0.12 && f.at <= out)) problems.push(`it should go on to its last tenth of a second, before ${out} s, and fade there: ${JSON.stringify(f)}`);
+  if (q.src === url) problems.push('the tape was still on after its slot');
+  return finish(t, name, problems);
+}
 
 async function clockSync(browser, skewMs, slowMs = 0) {
   const ctx = await browser.newContext();
@@ -2343,7 +2366,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['a recording with no quiet after it: to its last second', () => wholePlay(browser, 'rec')], ['a recording with no quiet after it: to its last second · iPhone', () => wholePlay(browser, 'rec', IPHONE)],
     ['a recording with no quiet after it, the screen locked · iPhone', () => wholePlay(browser, 'locked', IPHONE)], ['a recording with no quiet after it, tuned in to partway', () => wholePlay(browser, 'partway')], ['a recording with no quiet after it, tuned in to partway, the screen locked · iPhone', () => wholePlay(browser, 'partway, locked', IPHONE)],
     ['a stretch of a tape: loaded ahead by its bytes', () => bytesPlay(browser)], ['a stretch of a tape: loaded ahead by its bytes · iPhone', () => bytesPlay(browser, IPHONE)],
-    ['a stretch of a tape, tuned in to partway, on a slow line', () => bytesTuneIn(browser, 'slow')], ['a stretch of a tape, tuned in to partway, from a server that ignores ranges', () => bytesTuneIn(browser, 'whole')], ['a stretch of a tape, tuned in to partway, its bytes refused', () => bytesTuneIn(browser, 'gone')], ['a stretch of a tape, tuned in to partway, its sound refused twice', () => bytesTuneIn(browser, 'twice')],
+    ['a stretch of a tape, tuned in to as it ends', () => bytesEnding(browser)], ['a stretch of a tape, tuned in to partway, on a slow line', () => bytesTuneIn(browser, 'slow')], ['a stretch of a tape, tuned in to partway, from a server that ignores ranges', () => bytesTuneIn(browser, 'whole')], ['a stretch of a tape, tuned in to partway, its bytes refused', () => bytesTuneIn(browser, 'gone')], ['a stretch of a tape, tuned in to partway, its sound refused twice', () => bytesTuneIn(browser, 'twice')],
     ['sleep timer: at night it fades and turns the radio off; a touch keeps it on; Always, Off, the setting kept', () => sleepTimer(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push([n, f]);

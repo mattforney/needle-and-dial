@@ -61,7 +61,9 @@ middle many times a day (`src/page/08-bytes.js`; Matt's marks on KOTW's clips, 2
   and plays them to its last as a file of their own. It starts and stops on its second in every browser, and nothing
   past its end can sound.
 - Tuned in to partway, it starts once enough has come to last until the rest has, and goes on with that from the same
-  frame.
+  frame. Whether there is a rest it tells by the last frame that has come, not by the marks: a recording's last mark is
+  its end, and that can be a few seconds after the one before it. The page took any two for half a minute apart until 24
+  Dec 2026, so someone who tuned in as a tape ended could miss its last seconds.
 - Three requests that fail, or a server that answers with the whole file, and the recording itself plays, from where the
   browser puts the second. So it does when the player won't have the sound; but WebKit on Linux refuses about one such
   file in seven for no reason and takes it when asked again (24 Dec 2026), so it's asked up to five times more.

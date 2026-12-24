@@ -68,11 +68,13 @@ function tendBytes(L) {
   if (!L.ac) { if (L.tries >= 3) return false; if (!L.failed || quiet > 1500) askBytes(L); }
   return true;
 }
-// The second they've come to, about.
+// The second they've come to, about. The last mark can be the recording's end, less than half a minute after the one before
+// it: by as much as there are fewer bytes between them than in the half minute before.
 function bytesTill(L) {
-  const g = L.from + L.got, end = L.at.length - 1; let k = 0;
+  const g = L.from + L.got, end = L.at.length - 1, size = (i) => L.at[i + 1] - L.at[i]; let k = 0;
   while (k < end && L.at[k + 1] <= g) k++;
-  return (L.n + k + (k < end ? Math.max(0, g - L.at[k]) / (L.at[k + 1] - L.at[k]) : 0)) * MARK;
+  const secs = k && k === end - 1 ? MARK * Math.min(1, size(k) / size(k - 1)) : MARK;
+  return (L.n + k) * MARK + (k < end ? secs * Math.max(0, g - L.at[k]) / size(k) : 0);
 }
 // The frame that starts nearest to byte p, or (on) the first from it on: one with two more like it right behind it.
 function frameNear(L, p, on) {
@@ -136,7 +138,7 @@ function playBytes() {
   if (till < seg.out && !(L.first && t > 0.4 && till - a > 3 + 1.5 * left) && !(till - a > 10 && performance.now() - L.since > 8000)) return wait();
   const piece = cutBytes(L, a - PRE, Math.min(seg.out, till));
   if (!piece || piece.to < a) { BYTES.bad.add(L.key); BYTES.on = null; PLAY.key = ''; return dlog('no sound found in its bytes: the recording itself instead'); }
-  Object.assign(piece, { key: L.key, at: a, last: till >= seg.out });
+  Object.assign(piece, { key: L.key, at: a, last: L.done || piece.to > seg.out - 0.05 }); // by the frames that are here: till is a guess
   carry(ia(seg.id, seg.f), 'media', PLAY.start, 0, false, L.what, seg, L.cont, piece);
   if (!L.cont && L.upTo == null) A.seekAt = L.since; // for the log: how long tuning in took
 }

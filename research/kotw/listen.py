@@ -20,7 +20,10 @@ every word's place and how loud each fiftieth of a second is, counted from the e
 the last check before a week airs ("look" in place of "stop" or "return": where should this one go?); {"spelled": [[442.8,
 "stop"]]}, the same edges spelled out: the letters heard either side of each, whole and as it airs, by a recognizer that
 knows no words, since the others write a word they can tell must be coming even when its end, or all of it, is on the
-other side of the cut (Matt heard hosts cut off at stops the others had passed, 24 Dec 2026), with how loud it is; {"pictures": [442.8]}, the sound for some seconds either side of each of those, drawn: where a
+other side of the cut (Matt heard hosts cut off at stops the others had passed, 24 Dec 2026), with how loud it is; {"apart": [[442.8,
+"stop"]]}, the voices and the music there taken apart, how loud each is and what each second sounds like, speech, singing or
+music: is the host's voice in front at a stop, or a song that hasn't ended (Matt heard five stops in the middle of one that
+the others had passed, 24 Dec 2026)? {"pictures": [442.8]}, the sound for some seconds either side of each of those, drawn: where a
 song really ends, or a voice runs on, which the words don't say (Matt heard two songs stopped short that way, 24 Dec 2026);
 and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the first words of
 each minute, the sentences that say where a show breaks, what time it is or what's coming, and the stretches with no
@@ -57,12 +60,18 @@ FINE, FINE_REVISION = 'Systran/faster-whisper-medium.en', 'a29b04bd15381511a9af6
 # and for whether a word at an edge is whole, HuBERT large, taught to spell what it hears from read English (Apache 2.0 licence):
 # a letter, or none, for each fiftieth of a second, and no notion of which words there are
 SPELLER, SPELLER_REVISION = 'Xenova/hubert-large-ls960-ft', '51ae75ea609cbcf2e9e6d3af4abac7a102f28656'
+# and for whose sound it is at an edge, Hybrid Transformer Demucs (MIT licence), which takes voices and instruments apart, and
+# YAMNet (Apache 2.0 licence), which says what each second sounds like
+PARTER, PARTER_REVISION = 'StemSplitio/htdemucs-onnx', 'd54ed9eb60e258ea82131c6ee14578628816456a'
+NAMER, NAMER_REVISION = 'audiomagic/yamnet-onnx', 'f25b741c2f0bdc6d7e6db24b5fddda23347dbafd'
 SR = 16000
 OPENING, STRETCH, LATER = 150, 75, (0.35, 0.7)  # seconds of the opening, seconds of each later stretch, and how far in those start
 MINUTE = 60  # seconds of each stretch of a closer listen
 EDGE = 10  # seconds heard on either side of a stop
 SIDE, BESIDE, LOOK, ALONE = 12, 0.8, 4, 9  # and of one a drafted week has; how near it the sound's level is written down; and how much of what plays is heard alone
 SPELLED, FADE, QUICK = 8, 0.06, 0.015  # seconds spelled out either side of an edge; how long before a stop the radio starts to turn it down, and how fast (src/page/08-carrier.js)
+PARTED, HIFI, PIECE = (12, 6), 44100, 343980  # seconds taken apart before an edge and after it; and the samples a second, and how many at a time, that Demucs takes
+KINDS, NAMED, EACH = ('Speech', 'Singing', 'Music'), (5.76, 3.84), 0.24  # what a second may sound like; the seconds before an edge and after it that are named, 0.96 at a time; and how far apart those start
 DRAWN, BANDS, SHADES = 15, 32, '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-'  # seconds of a picture either side, its bands of pitch, and how loud each is: -92 dB below full scale and less, then 1.2 dB a step
 CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
 CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
@@ -192,15 +201,17 @@ def closely(model, x, start, end):
             run = []
 
 
-def nearby(ident, name, kept, start, end, folder):
+def nearby(ident, name, kept, start, end, folder, rate=SR, sides=1):
     """A stretch of a recording as samples, from the bytes it lies between by its marks (kept) and no others, which is how
-    the radio loads one: a mark that's wrong shows here as it would on the air."""
+    the radio loads one: a mark that's wrong shows here as it would on the air. With two sides, left and right are kept
+    apart."""
     import numpy as np
     n, at, *on = MM.by_bytes(kept, start, end)
     size, path, zero = on[1] if on[0] < 0 else sum(on), os.path.join(folder, 'stretch'), n * MM.MARK
     subprocess.run(['curl', '-sSfL', '--retry', '4', '--retry-all-errors', '--max-time', '300', '-A', UA, '-r', f'{at}-{at + size - 1}', '-o', path, archive.download_url(ident, name)], check=True)
-    r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'mp3', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True, timeout=300)
-    return np.frombuffer(r.stdout, np.int16)[int((start - zero) * SR):int((end - zero) * SR)].astype(np.float32) / 32768
+    r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'mp3', '-i', path, '-ac', str(sides), '-ar', str(rate), '-f', 's16le', '-'], capture_output=True, check=True, timeout=300)
+    x = np.frombuffer(r.stdout, np.int16).reshape(-1, sides)[int((start - zero) * rate):int((end - zero) * rate)].astype(np.float32) / 32768
+    return x.T if sides > 1 else x[:, 0]
 
 
 def side(model, x, before, kind):
@@ -274,6 +285,60 @@ def edge_spelled(speller, x, before, kind):
             'l': [round(-20 * float(np.log10(max(1e-4, np.sqrt(np.mean(near[k:k + step] ** 2)))))) for k in range(0, len(near) - step + 1, step)]}
 
 
+class Parter:
+    """A sound's voices and its instruments told apart, and what each second of it sounds like."""
+
+    def __init__(self):
+        import csv
+
+        import onnxruntime
+        from huggingface_hub import hf_hub_download
+        self.parter, self.namer = (onnxruntime.InferenceSession(hf_hub_download(m, f, revision=r), providers=['CPUExecutionProvider'])
+                                   for m, f, r in ((PARTER, 'htdemucs.onnx', PARTER_REVISION), (NAMER, 'yamnet.onnx', NAMER_REVISION)))
+        with open(hf_hub_download(NAMER, 'yamnet_class_map.csv', revision=NAMER_REVISION), encoding='utf-8', newline='') as f:
+            named = [r['display_name'] for r in csv.DictReader(f)]
+        self.kinds = [named.index(k) for k in KINDS]
+
+    def apart(self, x):
+        """Left and right samples as two sounds, (the voices, all the rest), taken a piece at a time, each fading into the next."""
+        import numpy as np
+        lap = PIECE // 4
+        shape = np.minimum(1, np.minimum(np.arange(1, PIECE + 1), np.arange(PIECE, 0, -1)) / lap)
+        out, weight = np.zeros((2, x.shape[1])), np.zeros(x.shape[1])
+        for at in range(0, max(1, x.shape[1] - lap), PIECE - lap):
+            piece = x[:, at:at + PIECE]
+            n = piece.shape[1]
+            *rest, voices = self.parter.run(None, {'mix': np.pad(piece, ((0, 0), (0, PIECE - n)))[None].astype(np.float32)})[0][0]  # drums, bass, everything else, voices
+            out[:, at:at + n] += np.stack([voices.mean(0), sum(rest).mean(0)])[:, :n] * shape[:n]
+            weight[at:at + n] += shape[:n]
+        return out / weight
+
+    def names(self, x):
+        """How much each 0.96 s of these samples, EACH after the last, sounds like each of KINDS, in hundredths."""
+        import numpy as np
+        two = [self.namer.run(None, {'waveform': x[int(late * SR):].astype(np.float32)})[0][:, self.kinds] for late in (0, EACH)]  # it goes 0.48 s at a time itself
+        rows = [row for pair in zip(*two, strict=False) for row in pair]
+        return [[round(100 * float(p)) for p in row] for row in rows]
+
+
+def edge_apart(parter, x, before):
+    """What's in front around an edge that is `before` seconds into these samples (left and right, HIFI a second): {"v": how
+    loud the voices are each 25th of a second, "m": the same of all the rest, "k": what each 0.96 s sounds like, EACH after
+    the last, from NAMED seconds before the edge to as many after it, "a": the same of the voices alone, "pv" and "pm": the
+    two drawn, as picture() does it}."""
+    import numpy as np
+
+    def slower(y):
+        n = round(len(y) * SR / HIFI)
+        return np.fft.irfft(np.fft.rfft(y)[:n // 2 + 1], n) * n / len(y)
+
+    parts = [slower(y) for y in parter.apart(x)]
+    step, first, last = SR // 25, int((before - NAMED[0]) * SR), int((before + NAMED[1]) * SR)
+    near = lambda y: np.pad(y, (max(0, -first), max(0, last - len(y))))[max(0, first):max(0, first) + last - first]  # noqa: E731
+    return {**{k: [round(-20 * float(np.log10(max(1e-4, np.sqrt(np.mean(y[j:j + step] ** 2)))))) for j in range(0, len(y) - step + 1, step)] for k, y in zip('vm', parts, strict=True)},
+            'k': parter.names(near(slower(x.mean(0)))), 'a': parter.names(near(parts[0])), 'pv': picture(parts[0]), 'pm': picture(parts[1])}
+
+
 def picture(x):
     """The sound of some samples drawn: 20 columns a second, each its BANDS bands of pitch from 60 Hz to 7,600, low to high,
     evenly spaced as the ear has them, a character of SHADES each."""
@@ -296,7 +361,7 @@ def longest(md, named=''):
 def main(k, of):
     with open(os.path.join(HERE, 'listen.json'), encoding='utf-8') as f:
         todo = json.load(f)[-1][k - 1::of]
-    listener, fine, speller, t0 = None, None, None, time.time()
+    listener, fine, speller, parter, t0 = None, None, None, None, time.time()
     for what, ident, *more in todo:
         ask = more[0] if more else {}
         try:
@@ -327,6 +392,14 @@ def main(k, of):
                     for t, kind in ask['spelled']:
                         start = max(0, t - SPELLED)
                         print(f'[{int(t // 60)}:{t % 60:05.2f} {kind} spelled] {json.dumps(edge_spelled(speller, nearby(ident, f["name"], kept, start, min(t + SPELLED, f["secs"]), folder), t - start, kind), ensure_ascii=False)}', flush=True)
+                continue
+            if ask.get('apart'):
+                parter, kept = parter or Parter(), MM.known()[f"{ident}/{f['name']}"]
+                with tempfile.TemporaryDirectory() as folder:
+                    for t, kind in ask['apart']:
+                        start = max(0, t - PARTED[0])
+                        x = nearby(ident, f['name'], kept, start, min(t + PARTED[1], f['secs']), folder, HIFI, 2)
+                        print(f'[{int(t // 60)}:{t % 60:05.2f} {kind} apart {t - start:.2f}] {json.dumps(edge_apart(parter, x, t - start))}', flush=True)
                 continue
             if ask.get('pictures'):
                 kept = MM.known()[f"{ident}/{f['name']}"]
