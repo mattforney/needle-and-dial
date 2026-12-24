@@ -2329,5 +2329,25 @@
 ["basketball", "hsbb01032020", {"file": "HSBB 01-03-2020.mp3", "words": [[7061.1, 7136.1]]}],
 ["edge", "radio4all-48412", {"file": "4265-1-edge_of_am_-_january_4_2011.mp3", "words": [[7096.3, 7141.3]]}],
 ["basketball", "1-3-23-hsbb", {"file": "1-3-23HSBB.mp3", "words": [[6226, 6301]]}]
+],
+[
+["mintz", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94-5  Rockabilly Unscoped.mp3", "words": [[1618.0, 1800.0]]}],
+["mintz", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94-5  Rockabilly Unscoped.mp3", "pictures": [1626.0, 1792.0]}],
+["mintz", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94- 0  Rockabilly Unscoped.mp3", "spelled": [[3461.2, "stop"]]}],
+["mintz", "whai-aaron-mintz-1-2-94-1-rockabilly-unscoped", {"file": "WHAI Aaron Mintz 1-2-94- 0  Rockabilly Unscoped.mp3", "pictures": [3461.2]}],
+["basketball", "bhsbb-12-22-2020-wahlert-vs-waterloo-east", {"file": "BHSBB 12-22-2020 Wahlert vs Waterloo East.mp3", "spelled": [[5679.2, "stop"]]}],
+["basketball", "bhsbb-12-22-2020-wahlert-vs-waterloo-east", {"file": "BHSBB 12-22-2020 Wahlert vs Waterloo East.mp3", "pictures": [5679.2]}],
+["basketball", "hsbb-12-21-21", {"file": "HSBB 12-21-21.mp3", "spelled": [[6271.6, "stop"]]}],
+["basketball", "hsbb-12-21-21", {"file": "HSBB 12-21-21.mp3", "pictures": [6271.6]}],
+["basketball", "hsbb01032020", {"file": "HSBB 01-03-2020.mp3", "spelled": [[7133.2, "stop"]]}],
+["basketball", "hsbb01032020", {"file": "HSBB 01-03-2020.mp3", "pictures": [7133.2]}],
+["basketball", "1-3-23-hsbb", {"file": "1-3-23HSBB.mp3", "spelled": [[6265.6, "stop"]]}],
+["basketball", "1-3-23-hsbb", {"file": "1-3-23HSBB.mp3", "pictures": [6265.6]}],
+["pets", "fureverfriends129040820", {"file": "FUREVER FRIENDS 129 04-08-20.mp3", "spelled": [[269.85, "stop"]]}],
+["pets", "fureverfriends129040820", {"file": "FUREVER FRIENDS 129 04-08-20.mp3", "pictures": [269.85]}],
+["votts", "vottsdecember302019", {"file": "VOTTS-DECEMBER 30, 2019.mp3", "spelled": [[1471.9, "stop"], [1480.7, "stop"]]}],
+["kornsports", "December2015KORNSports", {"file": "Sports Update Dec 31.mp3", "spelled": [[237.5, "stop"]]}],
+["votts", "votts-december-31-2020", {"file": "VOTTS-DECEMBER 31, 2020.mp3", "spelled": [[1510.3, "stop"]]}],
+["yourtown", "1110KbndYourTown11-16-12", {"file": "Yt121116Both.mp3", "spelled": [[553.5, "stop"]]}]
 ]
 ]
