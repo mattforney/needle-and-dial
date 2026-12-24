@@ -562,11 +562,11 @@ catalogs hold no weeks yet.
   after the last word before it to right before the first word after it. A round of `sides` then hears each edge of the
   week out of the very bytes the radio loads it by (`docs/playback.md`), with the words and the loudness on either side
   of it, and an edge that clips a word or sits in a noise is moved into the quiet beside it. A recognizer of words says
-  nothing of music, though, so a round of `pictures` draws the sound 15 seconds either side of each edge, and every one
-  is looked at (Matt's marks on the second clips, 24 Dec 2026: songs and a host cut off a few seconds early, a jingle
-  split in two). A stop waits for the last note of a song or a jingle and for all its host is saying, the time of day
-  included; a return is at the start of the show's own music, or right before its first word. An edge moved is heard and
-  drawn again where it now is.
+  nothing of music, though, so a round of `pictures` has the sound 15 seconds either side of each edge, which
+  `research/kotw/draw.py` draws from the run's logs, and every one is looked at (Matt's marks on the second clips, 24
+  Dec 2026: songs and a host cut off a few seconds early, a jingle split in two). A stop waits for the last note of a
+  song or a jingle and for all its host is saying, the time of day included; a return is at the start of the show's own
+  music, or right before its first word. An edge moved is heard and drawn again where it now is.
 - **What else is settled in reading them.** A morning show's local news goes with its breaks where it names people in
   trouble with the police, in an accident or lately dead: it was that week's news in that town, and they are private
   people. A show its station posted without its breaks isn't cut; but some of Your Town's have KBND's left in, so
