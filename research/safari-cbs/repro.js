@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Plays ads the way the page tunes in mid-item (set src, set currentTime before metadata, play)
 // in Playwright's WebKit, and records whether 'ended' fires long before the end.
 // node research/safari-cbs/repro.js [reps]   → research/safari-cbs/results-<os>.json

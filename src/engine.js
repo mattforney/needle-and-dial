@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // The schedule engine: each station's week, the same for every listener, built from the week's catalog snapshot.
 // Its parts, by concern, are src/engine/*.js (audit M7, 8 Dec 2026), joined in their names' order into one script:
 // the page carries them so joined (tools/build.py, with ndlib.engine_source), and the tools load them so, here, with

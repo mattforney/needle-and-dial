@@ -1,4 +1,5 @@
 // src/page/20-start.js, part of the page's own script (audit M9): the start: the stations' records waiting, and the page's names for the tests (window.SKY).
+// SPDX-License-Identifier: MPL-2.0
 if (QS.get('selftest') === '1') runSelftest();
 PARTS_LIVE = true;
 if (Object.keys(PARTS).length > PARTS_AT_START) partsSoon();

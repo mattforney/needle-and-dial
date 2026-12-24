@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Runs the page's audio self-test (?selftest=1) in another browser engine and prints what it found:
 //   node tools/selftest.js firefox|webkit|chromium [dist/index.html]
 // Exit code 0 when every check passes. Needs playwright-core and that browser

@@ -1,4 +1,5 @@
 // src/page/02-weeks.js, part of the page's own script (audit M9): the weeks the page plays: this week's and those drafted, their stations' records, the Jukebox's, a later week as it comes.
+// SPDX-License-Identifier: MPL-2.0
 // The weeks the page plays (audit A3, 4 Dec): this week's schedule and any drafted for later weeks. On the site each
 // is a file of its own beside the page (dist/weeks/, named by its content, so a browser's copy of an older week is
 // never taken for it), which the head asks for as it is read (EARLY_WEEKS), so it comes alongside the page; the radio

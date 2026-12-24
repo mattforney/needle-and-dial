@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Is next week's schedule on the live site? (audit O1, 2 Dec 2026)
 
 Each week plays from its own snapshot (snapshots/YYYY-MM-DD.json), which the weekly Archive check drafts on

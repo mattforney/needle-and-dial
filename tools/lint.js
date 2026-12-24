@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Lint (audit T5): ESLint's recommended rules over every JavaScript file in the repository and the page's own script
 // (eslint.config.mjs), and Ruff's pyflakes and bugbear rules over the Python (ruff.toml), as the 2 Dec audit ran
 // them. Each must be clean: an unused variable fails it too. The page's script is read from the built page

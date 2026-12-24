@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // The night station's week (type 'talk', src/engine/06-talk.js): each show in its slot of the grid, on its own program
 // clock (Matt's calls of 9 Dec 2026). A week built from a catalog made here, with recordings of known lengths and
 // pauses, held to the clock's rules:

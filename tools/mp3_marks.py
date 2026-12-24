@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Where each half minute of an MP3 starts, in bytes, for the recordings a browser can't find a second in.
 
 840's shows stop for the station's breaks and go on after them, so the radio starts a recording at a second in its middle.

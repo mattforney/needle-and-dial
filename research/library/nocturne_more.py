@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Nocturne's second round (Matt's picks of 5 Dec 2026 in the doc "More music for Nocturne and Free Form", every row
 marked Add): the works the picked uploads hold, each a program of its own, for research/library/build.py's nocturne
 part. Each work names its upload (i), as Nocturne's first works all came from one.

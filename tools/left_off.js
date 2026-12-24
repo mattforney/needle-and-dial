@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // node tools/left_off.js WEEK [DIR]: where each old-time radio station's series left off in week WEEK (a week number,
 // as src/engine.js counts them), the week as the page plays it from the committed snapshots (or DIR's, for a test):
 // for each station whose week came from a crate, each series' next episode, as JSON (src/engine.js crateLeftOff).

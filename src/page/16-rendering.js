@@ -1,4 +1,5 @@
 // src/page/16-rendering.js, part of the page's own script (audit M9): the tab's title, the card and the dial's rows.
+// SPDX-License-Identifier: MPL-2.0
 /* ---------- Rendering ---------- */
 // The tab's title: what's playing and where, or the site's name with the radio off.
 const BASE_TITLE = document.title;

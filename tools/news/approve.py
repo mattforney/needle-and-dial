@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Puts a week's news on the air once Matt has read it (his call of 19 Dec 2026): lists each day's recorded pieces in
 catalog/news.json, which the weekend job's snapshot of the week takes in (tools/ndlib.py news_week), and the build
 fetches the files it names from the news-audio branch (tools/news/store.py).

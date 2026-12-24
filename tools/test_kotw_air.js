@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // KOTW's drafted weeks played through the schedule engine: what tools/kotw_week.py laid out is what 840 airs.
 //
 // The drafter works out, second by second, where each show stops for KOTW's news, weather and commercials; the engine

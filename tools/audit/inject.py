@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The injection test, part one: a copy of the built site in which every string that comes from outside (the
 Archive's titles, names and notes in the page's weeks, dist/weeks/ since audit A3, in each station's records, a file of
 their own in dist/parts/ since 8 Dec (#93), and in the Jukebox's weekly records; the announcements' texts) carries

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Program blocks for the old-time radio stations (Matt's calls, 6 Dec 2026, in the plan "Program blocks for the
 spoken-word stations"), from the Monday src/stations.json names (schedule.blocks.from), in every week that carries
 no Christmas or New Year's programs. tools/ndlib.py head_catalog puts them in each week's snapshot; the page's engine

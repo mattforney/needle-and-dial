@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Mission Control survey: what NASA audio the Internet Archive has, how much of it a browser can play, and how
 much of it is dead air.
 

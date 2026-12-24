@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Promos (Matt's calls of 7 Dec 2026): python3 tools/test_promos.py
 
 tools/promos.py works out when each station's lines may air, week by week, and the engine plays them in those windows

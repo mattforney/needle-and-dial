@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // The injection test, part two: tours the copy inject.py made (every outside string carrying markup) and checks
 // that none of it became an element or ran. The tour: the page loading, the radio on, every preset on every band,
 // seeking through AM, every day of the Radio Log and each station's own list, with the folds opened.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Checks the catalogs of the stations built with a slur screen against their private word lists (audit S3, 2 Dec
 2026). Four were:
 

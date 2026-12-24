@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Builds the site into dist/.
 
 dist/index.html  the page; it fetches the schedule snapshots it needs from beside it

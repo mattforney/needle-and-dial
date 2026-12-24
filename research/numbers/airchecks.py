@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """What a pirate aircheck's name says: the station, the frequency and mode it was heard on, and when (UTC).
 
 Listeners name their recordings in a dozen ways; these are the ones in the Archive's pirate airchecks:

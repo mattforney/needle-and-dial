@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """The site's pages beside the radio (6 Dec 2026, for the beta): About, Updates, Credits and What doesn't air. Each
 is a sheet of kraft paper on the radio's dark table, as the label on the back of the set is (DESIGN.md: printed matter
 below the cabinet, in ink, never lit), and each is static: its content policy lets nothing run but, on Updates, a few

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Tests the rules that turn loudness measurements into catalog/levels.json (tools/levels.js).
 //   node tools/test_levels.js
 const { derive, gainFor, review } = require('./levels.js');

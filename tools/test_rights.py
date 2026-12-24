@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Licences and credits (tools/rights.py, audit C3): offline checks.
 
   python3 tools/test_rights.py      # after python3 tools/build.py

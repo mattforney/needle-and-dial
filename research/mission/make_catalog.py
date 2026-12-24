@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Writes catalog/mission.json, Mission Control's catalog, from the survey (survey.json: files and their lengths),
 NASA's tape log (commentary.json: each commentary tape's mission elapsed time) and the choices below.
 

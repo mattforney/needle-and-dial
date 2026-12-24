@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """What KOTW's candidate shows are: a few minutes of a few recordings of each, written down by a speech recognizer.
 
 Many of the small stations' shows are known only by a host's name or by letters (WJZM's GMC, TWT and CIR), and whether a
