@@ -11,6 +11,7 @@ group n in clocks_sample.json, one station's as far as they fit, each downloaded
     second (lv, lef), how much what's playing changes (chg), its silences (sil), and what in it recurs in the group's
     other recordings or later in itself (rec): a commercial that ran all week, a jingle, a show's theme. The seconds'
     figures are rounded (COARSE), which halves the file: a week is some 70 hours;
+  - marked, so the radio can play a stretch of it by its bytes, on its second in every browser (by: tools/mp3_marks.py);
   - for its songs, compared over a longer stretch: how unlike the 12 seconds before each second are to the 12 from it, in
     their sound (mix, chg's measure) and in their notes (key), whole percent. A song's own verses and solos are in one
     key, played by one band; the next song seldom is both;
@@ -46,8 +47,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(1, os.path.join(os.path.dirname(HERE), 'wemp'))
+sys.path.insert(2, os.path.join(ROOT, 'tools'))
 import clocks  # noqa: E402  (WEMP's measurements)
 import listen  # noqa: E402  (the recognizer)
+import mp3_marks  # noqa: E402  (which byte each half minute starts at)
 
 clocks.UA = listen.UA
 SHOWN = 16  # words of a sentence in the log
@@ -233,6 +236,7 @@ def measure(files, listener=None, local=None):
                     clocks.download(s['i'], s['f'], path)
                 x = clocks.decode(path)
                 rec['secs'] = round(len(x) / clocks.SR, 1)
+                rec['by'], marks = mp3_marks.marked(path)
                 rec['lv'], rec['lef'] = clocks.per_second(x)
                 lev = clocks.levels(x)
                 rec['chg'], rec['sil'] = clocks.change(x), clocks.silences(lev)
@@ -248,7 +252,7 @@ def measure(files, listener=None, local=None):
                         rec['how'].append(how)
                         if line:
                             print(line, flush=True)
-                print(f"-- {rec['secs']:.0f} s: measured in {t1 - t0:.0f} s, heard in {time.time() - t1:.0f} s", flush=True)
+                print(f"-- {rec['secs']:.0f} s: measured in {t1 - t0:.0f} s, heard in {time.time() - t1:.0f} s; {marks}", flush=True)
             except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired, ValueError, RuntimeError) as e:
                 rec['error'] = f'{type(e).__name__}: {str(e)[:200]}'
                 fp, q = np.zeros(0, np.uint32), np.zeros(0, bool)

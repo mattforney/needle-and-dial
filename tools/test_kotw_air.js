@@ -5,9 +5,10 @@
 // long as its slots allow or a little less, and holds what airs to the draft:
 //   - the week is whole, each segment after the last;
 //   - every stretch of a show sounds at the second the draft gives it, and stops where the draft stops it (a ball game
-//     stops for the legal ID alone; sign-on joins a show in progress);
+//     stops for the legal ID alone; sign-on joins a show in progress), within the bytes it's loaded by, where it has them;
 //   - the break before a show from another town introduces it, by its town and the year it aired;
-//   - KOTW News airs once at each of its times the sun is up for, Monday to Friday, but for one in a game;
+//   - KOTW News airs once at each of its times the sun is up for, or up to eight minutes later where that's the show's next
+//     break (LATE), Monday to Friday, but for one in a game;
 //   - no stretch of a day goes more than QUIET seconds on the interval signal, what the breaks have when nothing fits.
 //
 //   node tools/test_kotw_air.js [CATALOG [MONDAY ...]]
@@ -19,7 +20,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const { parseCatalog, buildStation, weekStart, weekLen, weekOf, HOUR, DAY, centralOffset, applyLevels, applyGap, withBreak, SKELETON } = require(path.join(ROOT, 'src', 'engine.js'));
-const GAP = 2, PB = 12, QUIET = 45;
+const GAP = 2, PB = 12, QUIET = 45, LATE = 480, MARK = 30; // MARK: seconds between two of a stretch's marks (tools/mp3_marks.py)
 const TIMES = ['06:45', '07:45', '08:45', '12:15', '16:00', '17:00']; // KOTW News (Matt's calls of 11 Dec 2026)
 let fail = 0;
 const bad = (m) => { fail++; if (fail <= 30) console.log('FAIL', m); };
@@ -44,6 +45,7 @@ for (const monday of mondays) {
   for (const g of segs) { if (g.s !== t || !(g.d > 0)) { bad(`${clock(g.s)}: a segment where the last ended at ${clock(t)}`); break; } t = g.s + g.d; }
   if (t !== L) bad(`the week of ${monday} ends at ${t} s, not ${L}`);
   const plays = segs.filter((g) => g.k === 'prog'), games = [];
+  for (const g of plays) if (g.by && !(g.by[0] * MARK <= Math.max(0, g.skip - 0.15) && (g.by[0] + (g.by[2] < 0 ? -g.by[2] : g.by.length - 2)) * MARK > g.out - MARK)) bad(`${clock(g.s)}: ${g.skip} to ${g.out} s of ${g.f}, past the bytes it has: ${g.by}`);
   for (const s of slots) {
     const show = cat.sh[s.sh] || {};
     if (show.nn) games.push([s.a, s.e]);
@@ -69,7 +71,7 @@ for (const monday of mondays) {
     for (const x of TIMES) {
       const at = zero + (+x.slice(0, 2) * 60 + +x.slice(3)) * 60;
       if (at < day[0].s + 120 || at + 200 > last.s || games.some(([p, q]) => at >= p && at < q)) continue;
-      const n = own.filter((s) => s >= at && s <= at + 205).length;
+      const n = own.filter((s) => s >= at && s <= at + LATE).length;
       if (n !== 1) bad(`${clock(at)}: KOTW News airs ${n} times`);
       newscasts += n;
     }

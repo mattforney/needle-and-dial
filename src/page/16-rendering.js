@@ -17,7 +17,8 @@ function render() {
   const d = describe(TUNED, seg), el = A.kind === 'media' && isMedia(seg) ? A.el : null;
   setTitle(TUNED.call + ' · ' + d.title);
   const nxt = SCH.upcoming(TUNED, now, 1, now + DAY)[0]; // "Next at" gives a time, so only within the day ahead
-  const buffering = !!(el && (el.readyState < 3 || el.seeking) && !warn);
+  const waiting = A.kind === 'loading' && now > c.start + (c.seg.lead || 0); // a stretch whose bytes aren't here yet (src/page/08-bytes.js)
+  const buffering = !!((waiting || (el && (el.readyState < 3 || el.seeking))) && !warn);
   const key = [TUNED.key, c.week, c.i, F ? 'filler ' + FILL.i : '', warn, buffering, nxt ? nxt.at : 0].join('|');
   if (card.dataset.key !== key) {
     card.dataset.key = key; card.dataset.state = 'tuned';
