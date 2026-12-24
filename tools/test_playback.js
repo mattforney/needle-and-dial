@@ -164,7 +164,7 @@ const SCEN = [
   tw ? { name: 'record, station ID, record at the turn of the week', at: end(tw.c), first: tw.c, log: ANN ? new RegExp(`→ ${S.call} id at 0 of ${tw.n1.seg.d} s: (jingle-\\d|legal-\\d( and the chime)?)\\n`) : null,
     checks: [[tw.n1.start + 4, (ps) => ps.some((p) => p.carrier && isClip(p) && !p.loop) || 'expected the ID clip on the carrier'], [tw.n2.start + 5, playingUrl(url(tw.n2.seg))]] }
     : { name: 'record, station ID, record at the turn of the week', at: end(b.c), first: b.c, checks: [[b.c.start + 1, () => `no turn of the week in the next four with a record, ${S.call}'s legal ID and a record`]] },
-  { name: 'record shorter than its slot', at: end(a.c), first: a.c, len: { [url(a.c.seg)]: a.c.seg.d - 6 },
+  { name: 'record shorter than its slot', at: end(a.c), first: a.c, len: { [url(a.c.seg)]: a.c.seg.d - 6 }, not: /loading it again/, // it has come to its own end
     checks: [[end(a.c) - 3, playingLoop], [a.n1.start + 5, playingUrl(url(a.n1.seg))]] },
   // after two retries, eight seconds apart, the station's own filler takes the rest of the slot
   { name: 'next record never loads', at: end(f.c), first: f.c, failAlways: [url(f.n1.seg)],
@@ -318,6 +318,7 @@ async function run(browser, sc, opt) {
   const problems = [];
   for (const [at, check] of sc.checks) { await until(t.page, at); const r = check(await players(t.page)); if (r !== true) problems.push(`at ${(at - sc.at).toFixed(0)} s: ${r}`); }
   if (sc.log && !sc.log.test(await t.page.evaluate(() => window.SKY.log()))) problems.push('the log should have ' + sc.log);
+  if (sc.not && sc.not.test(await t.page.evaluate(() => window.SKY.log()))) problems.push("the log shouldn't have " + sc.not);
   return finish(t, `${sc.name} · ${opt.label}`, problems);
 }
 
@@ -1551,7 +1552,7 @@ async function gapPlay(browser) {
   await until(page, n2.start + 1);
   const lf = await page.evaluate(() => window.SKY.A.lastFade || null), out = SKIP + GAP_SOUND;
   if (!lf || lf.src !== url(n1.seg)) problems.push('the first record never faded out: ' + JSON.stringify(lf));
-  else if (!(lf.at > out - 0.6 && lf.at < out + 0.1)) problems.push(`the first record faded out at ${lf.at.toFixed(2)} s, its sound ends at ${out} s`);
+  else if (!(lf.at > out - 0.25 && lf.at < out + 0.1)) problems.push(`the first record faded out at ${lf.at.toFixed(2)} s, its sound ends at ${out} s`);
   await until(page, n3.start + 5);
   const log = await page.evaluate(() => window.SKY.log());
   const starts = [...log.matchAll(/playing media from ([\d.]+) s \(start point ([\d.]+) s\), ([\d.]+) s (behind|ahead of) the schedule/g)].map((m) => ({ from: +m[1], sp: +m[2], lag: (m[4] === 'behind' ? 1 : -1) * +m[3] }));
@@ -2208,26 +2209,35 @@ async function bytesPlay(browser, ua) {
   if (/resync|interval signal|file is shorter|couldn't be had|instead/.test(log)) problems.push('unexpected: ' + /.*(resync|interval signal|file is shorter|couldn't be had|instead).*/.exec(log)[0]);
   return finish(t, name, problems);
 }
-// A show of 840's played whole, whose host's last word is its last sound (24 Dec 2026: the radio left the last half second
-// off nearly every one): the page's own fade waits for its end, and the player goes on to it, though its slot has most of a
-// second to spare after that.
-async function wholePlay(browser, ua) {
-  const name = 'a whole show of 840\'s: to its last second' + (ua ? ' · iPhone' : '');
-  const show = made(20.2, { rates: [9], tag: 'Info' }), file = 'A whole show.mp3', url = api.ia(TAPE_ID, file), out = 20.2;
+// A recording whose sound goes on to its file's last moment, as a quarter of them do (24 Dec 2026: the radio left up to half
+// a second off every one, and the last word off nearly every show of KOTW's): the page's own fade waits for its end, and the
+// player goes on to it, though its slot has most of a second to spare after that. One of 840's shows, which its catalog
+// gives its last second (rng), and any other station's recording. With a phone's screen locked, another station's is left
+// just before its file runs out, so the player never stops. Tuned in to partway, in a file whose second half has fewer
+// bytes to a second than its first, Chrome's clock is some 2.8 s ahead of the sound: it runs out by itself then.
+async function wholePlay(browser, how, ua) {
+  const name = { show: 'a whole show of 840\'s: to its last second', rec: 'a recording with no quiet after it: to its last second', locked: 'a recording with no quiet after it, the screen locked: left just before its file runs out', partway: 'a recording with no quiet after it, tuned in to partway: to its last second, whatever the player\'s clock says', 'partway, locked': 'a recording with no quiet after it, tuned in to partway, the screen locked: left by the player\'s clock' }[how] + (ua ? ' · iPhone' : '');
+  const partway = how.startsWith('partway'), locked = how.endsWith('locked'), show = partway ? made(90, { rates: [9], late: [7], tag: 'Xing', toc: false }) : made(20.2, { rates: [9], tag: 'Info' }), file = 'A whole show.mp3', url = api.ia(TAPE_ID, file), out = partway ? 90 : 20.2;
   const rec = (n) => Object.assign({}, [a.n1, b.c][n - 1].seg, { d: 14 + n, lead: 0, skip: 0, out: undefined });
-  const segs = [rec(1), { k: 'prog', id: TAPE_ID, f: file, t: 'A whole show', a: 'A host', d: 2 + Math.ceil(out), lead: 2, skip: 0, out, rng: [0, out], gain: -3 }, rec(2)];
+  const segs = [rec(1), Object.assign({ k: 'prog', id: TAPE_ID, f: file, t: 'A whole show', a: 'A host', d: 2 + Math.ceil(out), lead: 2, skip: 0, out, gain: -3 }, how === 'show' ? { rng: [0, out] } : {}), rec(2)];
   const t = await open(browser, { at: end(a.c), first: a.c, lead: 30, mp3: { [url]: show.all } }, { strict: !!ua, timers: 'slow', ua }), { page } = t, problems = [];
-  const t0 = (await pageNow(page)) + 1, starts = t0 + segs[0].d;
+  const t0 = (await pageNow(page)) + 1 - (partway ? segs[0].d + segs[1].d - 18 : 0), starts = t0 + segs[0].d; // partway: 17 s before its slot is over
   await putOn(page, segs, t0);
-  await page.evaluate(() => { const A = window.SKY.A; A.el.addEventListener('ended', () => { (window.__over = window.__over || []).push([A.src, A.el.currentTime]); }, true); });
-  await until(page, starts + 8);
+  await page.evaluate(() => { const A = window.SKY.A, s = window.__at = {}; window.__over = []; A.el.addEventListener('ended', () => window.__over.push([A.src, A.el.currentTime]), true); const at = () => { if (A.kind === 'media' && !A.el.seeking) s[A.src] = A.el.currentTime; }; setInterval(at, 20); A.el.addEventListener('timeupdate', at); }); // where each recording was left: a locked screen slows the timer down, not the event
+  if (how === 'partway') await page.evaluate(() => { const A = window.SKY.A, was = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'ended').get; Object.defineProperty(A.el, 'ended', { get() { return was.call(this) || (A.dur > 0 && this.currentTime >= A.dur); } }); }); // over by the clock, as WebKit has it
+  await until(page, partway ? starts + segs[1].d - 8 : starts + 8);
+  if (locked) await page.evaluate(() => window.__lock());
   const p = await pieceNow(page);
-  if (p.src !== url || p.paused || p.piece) problems.push(`the show isn't playing whole: ${JSON.stringify({ kind: p.kind, src: p.src, paused: p.paused, piece: p.piece })}`);
-  await until(page, starts + segs[1].d + 3);
-  const q = await pieceNow(page), over = (await page.evaluate(() => window.__over || [])).find((x) => x[0] === url);
-  if (!over || over[1] < show.secs - 0.1) problems.push(`the show, ${show.secs.toFixed(2)} s long, ${over ? `was over at ${over[1].toFixed(2)} s` : 'was left before its end'}`);
-  if (!ua && !(q.faded && q.faded.src === url && q.faded.at > out - 0.12 && q.faded.at <= out)) problems.push(`it should fade in its last tenth of a second, before ${out} s: ${JSON.stringify(q.faded)}`);
-  if (q.src === url) problems.push('the show was still on after its slot');
+  if (p.src !== url || p.paused || p.piece) problems.push(`the recording isn't playing whole: ${JSON.stringify({ kind: p.kind, src: p.src, paused: p.paused, piece: p.piece })}`);
+  await until(page, starts + segs[1].d + (!partway ? 3 : locked ? 2.4 : 6)); // Chrome's clock is 2.8 s ahead of its sound here
+  const q = await pieceNow(page), over = (await page.evaluate(() => window.__over)).find((x) => x[0] === url), last = await page.evaluate((u) => window.__at[u], url);
+  if (locked) {
+    if (over && !partway) problems.push(`the file ran out, at ${over[1].toFixed(2)} s, with the screen locked`);
+    if (!(last > show.secs - 1.2)) problems.push(`the recording, ${show.secs.toFixed(2)} s long, was left at ${last && last.toFixed(2)} s`);
+  } else if (!over || (!partway && over[1] < show.secs - 0.1)) problems.push(`the recording, ${show.secs.toFixed(2)} s long, ${over ? `was over at ${over[1].toFixed(2)} s` : `was left at ${last && last.toFixed(2)} s`}`);
+  if (how === 'partway' && q.faded && q.faded.src === url) problems.push(`it was faded out by the player's clock: ${JSON.stringify(q.faded)}`);
+  if (!ua && !partway && !(q.faded && q.faded.src === url && q.faded.at > out - 0.12 && q.faded.at <= out)) problems.push(`it should fade in its last tenth of a second, before ${out} s: ${JSON.stringify(q.faded)}`);
+  if (q.src === url) problems.push('the recording was still on after its slot');
   return finish(t, name, problems);
 }
 // Tuned in partway through a stretch, on a line that takes its time: it starts once enough has come, on the schedule, and
@@ -2329,7 +2339,9 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['a story in parts: the dial and the Radio Log name the story, the card the story and its part', () => storyInParts(browser)],
     ["a record in parts: the card and the dial's row give the side", () => recordSides(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
-    ["a whole show of 840's: to its last second", () => wholePlay(browser)], ["a whole show of 840's: to its last second · iPhone", () => wholePlay(browser, IPHONE)],
+    ["a whole show of 840's: to its last second", () => wholePlay(browser, 'show')], ["a whole show of 840's: to its last second · iPhone", () => wholePlay(browser, 'show', IPHONE)],
+    ['a recording with no quiet after it: to its last second', () => wholePlay(browser, 'rec')], ['a recording with no quiet after it: to its last second · iPhone', () => wholePlay(browser, 'rec', IPHONE)],
+    ['a recording with no quiet after it, the screen locked · iPhone', () => wholePlay(browser, 'locked', IPHONE)], ['a recording with no quiet after it, tuned in to partway', () => wholePlay(browser, 'partway')], ['a recording with no quiet after it, tuned in to partway, the screen locked · iPhone', () => wholePlay(browser, 'partway, locked', IPHONE)],
     ['a stretch of a tape: loaded ahead by its bytes', () => bytesPlay(browser)], ['a stretch of a tape: loaded ahead by its bytes · iPhone', () => bytesPlay(browser, IPHONE)],
     ['a stretch of a tape, tuned in to partway, on a slow line', () => bytesTuneIn(browser, 'slow')], ['a stretch of a tape, tuned in to partway, from a server that ignores ranges', () => bytesTuneIn(browser, 'whole')], ['a stretch of a tape, tuned in to partway, its bytes refused', () => bytesTuneIn(browser, 'gone')], ['a stretch of a tape, tuned in to partway, its sound refused twice', () => bytesTuneIn(browser, 'twice')],
     ['sleep timer: at night it fades and turns the radio off; a touch keeps it on; Always, Off, the setting kept', () => sleepTimer(browser)],
