@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """Where WEMP's shows take their breaks, for research/wemp/breaks.json (docs/weekly.md, "Where its shows stop"): from a
-week's recordings listened through (research/library/wemptalk_<n>.json.gz) to each stop and return, checked.
+week's recordings listened through (research/library/wemptalk_<n>.json.gz) to each stop and return, checked. And, with
+--kotw, the same for KOTW's, for research/kotw/heard.json, from research/library/kotwclocks_<n>.json.gz.
 
     python3 research/wemp/breaks.py week 2027-01-25       # the recordings WEMP plays that week, drafted ahead of time in a
                                                           # scratch copy, put in talk_sample.json to be listened through
@@ -24,6 +25,8 @@ week's recordings listened through (research/library/wemptalk_<n>.json.gz) to ea
     python3 research/wemp/breaks.py add NEW.json [DIR]    # NEW.json's recordings, put into breaks.json; and what the round in
                                                           # DIR heard of them, into what read learns from
 
+For KOTW, week names a file for the week's recordings too, which plan is given: week 2027-01-18 WEEK.json, plan WEEK.json.
+
 NEW.json has breaks.json's own form: {item: {file: {"d": its seconds, "set": [[stop, return], ...]}}}. A round runs on the
 branch (the library survey's listen_1 on, as many as it was dealt to); what's heard goes only to the run's log.
 
@@ -31,7 +34,8 @@ A line of PICKS.txt is a recording's name, a colon, and its breaks in order, a t
 leave out, 10:54.5>11:00.9 for one that comes back later, 0>0:36.5 for a start that's cut, 41:20.1>end for an end that is.
 Each time stands for the place read shows nearest it, at the seconds given there; =9:00 is that second itself. A line of
 PLACES.txt is a recording's name, or part of it, a colon, and what to hear, 18:12-18:48 and so on: a place that read has
-nothing near, or whose sound it heard only one side of. That round's logs go in the same DIR as the first's.
+nothing near, or whose sound it heard only one side of. That round's logs go in the same DIR as the first's. A recording
+of KOTW's goes by its item and its file, item/file, since some files are named the same.
 
 Where a break is likely is learned from the breaks already checked, so it gets better as weeks are added: each second of a
 recording listened through is described by how loud it and its neighbors are, its silences, what recurs, how much it sounds
@@ -55,7 +59,10 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BREAKS, SAMPLE, LEARNED = (os.path.join(ROOT, 'research', 'wemp', n) for n in ('breaks.json', 'talk_sample.json', 'edges.json.gz'))
-THROUGH, ROUNDS = os.path.join(ROOT, 'research', 'library', 'wemptalk_*.json.gz'), os.path.join(ROOT, 'research', 'kotw', 'listen.json')
+ROUNDS = os.path.join(ROOT, 'research', 'kotw', 'listen.json')
+HEARD, POINTS, GROUPS = (os.path.join(ROOT, 'research', 'kotw', n) for n in ('heard.json', 'points.json', 'clocks_sample.json'))  # KOTW's: its breaks as read, those found, and what's measured
+THROUGH = {'wemp': 'wemptalk', 'kotw': 'kotwclocks'}  # what the recordings listened through are saved as
+OURS = 'wemp'  # the station whose recordings these are (--kotw: kotw)
 SHOWS = ['c2c', 'deal', 'hendrie', 'imus', 'laporte', 'leykis', 'limbaugh', 'maxa', 'mitd', 'mitdbell', 'nye']
 SPANS = ((-30, -12), (-12, -5), (-5, -1), (0, 2), (1, 5), (5, 12), (12, 30))  # seconds from a second: what's before it and after it
 KINDS = 'brghanwcoq'  # the kinds of line the listening-through marks (research/kotw/measure.py)
@@ -67,6 +74,7 @@ PAST = 24  # seconds a recording may run past the length the Archive lists
 SHOWN, SURE, ONE = .07, .75, 5  # how likely a place has to be to be read, and to be picked unread; places this many seconds apart are one break's
 APART = 1500  # seconds of a show with no stop that read points out: an hour with one break or none makes a long one
 FEW = .25  # of the places heard that aren't a break, this many are learned from
+EACH = 5  # hours of KOTW's new recordings in a group to be listened through, at most: one part of the survey
 TWIN, OFTEN = .93, 3  # how closely two minutes of one recording's loudness has to follow another's to be the same audio, and in how many places: a local commercial or two is in several
 
 
@@ -75,14 +83,39 @@ def read(path):
         return json.load(f)
 
 
-def checked():
-    """The breaks checked so far: {(item, file): {'d', 'set'}}."""
+def checked(of=None):
+    """The breaks checked so far, this station's or the one named: {(item, file): {'d', 'set'}}."""
+    if (of or OURS) == 'kotw':
+        found = read(POINTS)
+        return {tuple(k.split('/', 1)): {'d': found[k]['d'], 'set': x['set']} for k, x in read(HEARD).items() if 'set' in x and 'part' not in x and k in found}
     return {(i, f): x for i, fs in read(BREAKS).items() if i != '_' for f, x in fs.items()}
 
 
-def through():
-    """Every recording listened through: {(item, file): what's known of each of its seconds}."""
-    return {(f['i'], f['f']): f for p in sorted(glob.glob(THROUGH)) for f in read(p)['files'] if 'like' in f}
+def through(of=None):
+    """Every recording listened through, this station's or the one named's: {(item, file): what's known of each of its seconds}."""
+    paths = sorted(glob.glob(os.path.join(ROOT, 'research', 'library', f'{THROUGH[of or OURS]}_*.json.gz')))
+    return {(f['i'], f['f']): f for p in paths for f in read(p)['files'] if 'like' in f}
+
+
+def called(k):
+    """What a recording, (item, file), goes by in the lists read and written: its file, and on KOTW its item too."""
+    return '/'.join(k) if OURS == 'kotw' else k[1]
+
+
+def tag(sh):
+    """A show's name in a round, which both stations' recordings go through."""
+    return sh if OURS == 'kotw' else f'wemp-{sh}'
+
+
+def never():
+    """What tells whether a recording, (item, file), of a show and a day never airs: a day of WEMP's that isn't the show, or
+    one KOTW leaves out."""
+    if OURS == 'kotw':
+        out = {k for k, x in read(HEARD).items() if x.get('out')}
+        return lambda k, x: called(k) in out
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    from wemp_weekdays import NOT_THE_SHOW
+    return lambda k, x: x['dt'] in NOT_THE_SHOW.get(x['sh'], ())
 
 
 def edges(x):
@@ -225,6 +258,40 @@ def week(monday):
     print('to listen through:', ' '.join(p for p in json.loads(re.search(r'parts=(.*)', told)[1]) if p.startswith('wemptalk_')) or 'nothing new')
 
 
+def kotw_week(monday, sample):
+    """The recordings KOTW plays in a week, written to the sample named, for plan; those nobody has listened through, put at the
+    end of clocks_sample.json, a station's together; and the survey's parts for them. The weeks before it that the catalog
+    hasn't yet are drafted first, and count as aired."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import ndlib
+    first, had = ndlib.date_week(ndlib.STARTS['kotw']), read(os.path.join(ROOT, 'catalog', 'kotw.json'))['weeks']
+    weeks = [ndlib.week_date(k) for k in range(max([first, *(ndlib.date_week(w) + 1 for w in had)]), ndlib.date_week(monday) + 1)]
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'kotw_week.py'), *weeks, '--sample', sample], check=True, stdout=subprocess.DEVNULL)
+    with open(GROUPS, encoding='utf-8') as f:
+        was = f.read().rstrip()
+    groups, new, parts = json.loads(was)['groups'], [], set()
+    at = {(x['i'], x['f']): n for n, g in enumerate(groups, 1) for x in g['files']}
+    done, hours = set(through()), lambda xs: sum(y.get('to', y['d']) - y.get('from', 0) for y in xs) / 3600
+    for g in read(sample)['groups']:
+        for x in g['files']:
+            k = (x['i'], x['f'])
+            if k in at and k not in done:
+                parts.add(at[k])  # measured before what each second sounds like was, or not yet
+            elif k not in at:
+                if not new or new[-1][0] != g['name'] or hours([*new[-1][1], x]) > EACH:
+                    new.append((g['name'], []))
+                new[-1][1].append(x)
+                at[k] = len(groups) + len(new)
+                parts.add(at[k])
+    if new:
+        rows = [f'{{"name":{json.dumps(name)},"hours":{round(hours(xs), 1)},"files":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in xs) + '\n]}' for name, xs in new]
+        now = was.removesuffix(']}').rstrip() + ',\n' + ',\n'.join(rows) + '\n]}\n'
+        assert json.loads(now)['groups'][:len(groups)] == groups and len(json.loads(now)['groups']) == len(groups) + len(new)
+        with open(GROUPS, 'w', encoding='utf-8') as f:
+            f.write(now)
+    print('to listen through:', ' '.join(f'kotwclocks_{n}' for n in sorted(parts)) or 'nothing new')
+
+
 def alike(one, other):
     """Where a recording listened through holds the same audio as another: [(second in the one, second in the other), ...], a
     place for each two minutes of it, five minutes apart, that rises and falls in loudness, second by second, as the other does."""
@@ -248,17 +315,15 @@ def alike(one, other):
 
 def twice():
     """Two recordings of a show that hold the same audio, one of them new: the Archive has some hours under two dates, and WEMP
-    would play them both. Days that never air (NOT_THE_SHOW) are left out."""
+    would play them both. Recordings that never air are left out."""
     import edges as E
-    sys.path.insert(0, os.path.join(ROOT, 'tools'))
-    from wemp_weekdays import NOT_THE_SHOW
-    known, heard, found = checked(), through(), False
-    its = [(k, x) for k, x in heard.items() if x['dt'] not in NOT_THE_SHOW.get(x['sh'], ())]
+    known, heard, out, found = checked(), through(), never(), False
+    its = [(k, x) for k, x in heard.items() if not out(k, x)]
     for n, (k, x) in enumerate(its):
         for j, y in its[n + 1:]:
             if x['sh'] == y['sh'] and not (k in known and j in known) and len(same := alike(x, y)) >= OFTEN:
                 found = True
-                print(f"{x['sh']} {x['dt']} {k[1]} and {y['dt']} {j[1]}: the same audio at", ', '.join(f'{E.stamp(a)} and {E.stamp(b)}' for a, b in same))
+                print(f"{x['sh']} {x['dt']} {called(k)} and {y['dt']} {called(j)}: the same audio at", ', '.join(f'{E.stamp(a)} and {E.stamp(b)}' for a, b in same))
     if not found:
         print('no two recordings of a show hold the same audio')
 
@@ -268,28 +333,34 @@ def around(k, sh, spans):
     out, cur = [], []
     for s in [*spans, None]:
         if cur and (s is None or sum(b - a for a, b in [*cur, s]) > 170):
-            out.append((LOAD + COST * sum(b - a for a, b in cur), [f'wemp-{sh}', k[0], {'file': k[1], 'around': cur}]))
+            out.append((LOAD + COST * sum(b - a for a, b in cur), [tag(sh), k[0], {'file': k[1], 'around': cur}]))
             cur = []
         cur = cur + [s]
     return out
 
 
-def plan(shares):
-    sys.path.insert(0, os.path.join(ROOT, 'tools'))
-    from wemp_weekdays import NOT_THE_SHOW  # days that never air
-    known, heard = checked(), through()
-    finder, clock = learned(heard, known), {}
+def plan(shares, sample=None):
+    """A round of the likely places in every recording listened through whose breaks aren't checked and which no round has gone
+    through yet; for KOTW, of the recordings of a week's sample, with the edges its own finder has too (points.json)."""
+    known, heard, out, clock = checked(), through(), never(), {}
+    finder = learned({**through('wemp'), **through('kotw')}, {**checked('wemp'), **checked('kotw')})
     for k, x in known.items():
         if k in heard and heard[k]['sh'] in SAME:
             clock.setdefault(heard[k]['sh'], []).extend(edges(x))
-    asked = {(e[1], e[2]['file']) for r in read(ROUNDS) for e in r if e[0].startswith('wemp-') and 'around' in e[2]}
-    entries = []
-    for (i, f), x in heard.items():
-        if (i, f) in known or (i, f) in asked or x['dt'] in NOT_THE_SHOW.get(x['sh'], ()):
+    # one gone through has been heard to its end, and past it
+    asked = {(e[1], e[2]['file']) for r in read(ROUNDS) for e in r if e[0] == tag(e[0].removeprefix('wemp-')) and any(b > heard.get((e[1], e[2]['file']), {'secs': 1e9})['secs'] + PAST / 2 for _, b in e[2].get('around', ()))}
+    week = {(x['i'], x['f']) for g in read(sample)['groups'] for x in g['files']} if sample else set(heard)
+    found, entries = read(POINTS) if OURS == 'kotw' else {}, []
+    if missing := week - set(heard) - set(known):
+        print('not listened through:', ', '.join(called(k) for k in sorted(missing)))
+    for k, x in heard.items():
+        if k not in week or k in known or k in asked or out(k, x):
             continue
-        entries += around((i, f), x['sh'], stretches(clock.get(x['sh']) or likely(finder, x, LEAST.get(x['sh'], .03)), x['secs']))
+        its = clock.get(x['sh']) or likely(finder, x, LEAST.get(x['sh'], .03))
+        its = [*its, *(t for t in edges({'d': x['secs'], 'set': found.get(called(k), {}).get('cut', [])}) if all(abs(t - u) > 4 for u in its))]
+        entries += around(k, x['sh'], stretches(its, x['secs']))
     if not entries:
-        print('nothing to hear: every recording listened through is in breaks.json, or in a round already')
+        print('nothing to hear: every recording listened through has its breaks checked, or is in a round already')
         return
     put(dealt(entries, shares))
 
@@ -301,7 +372,7 @@ def hear(path, shares):
     with open(path, encoding='utf-8') as f:
         for line in filter(None, map(str.strip, f)):
             name, _, spans = line.rpartition(': ')
-            its = [k for k in heard if name in k[1]]
+            its = [k for k in heard if name in called(k)]
             if len(its) != 1:
                 sys.exit(f'{name}: {len(its)} recordings listened through have that in their names')
             spans = [[E.clock(t) for t in s.split('-')] for s in spans.split()]
@@ -364,13 +435,13 @@ def show(folder, picks):
         sys.exit(f'{picks} is there already: name another, so that no line put right in it is lost')
     import edges as E
     rounds, heard, lines = near(folder), through(), []
-    for k, places in sorted(sure(rounds).items(), key=lambda kv: (heard[kv[0]]['sh'], heard[kv[0]]['dt'], kv[0])):
+    for k, places in sorted(sure(rounds).items(), key=lambda kv: (heard[kv[0]]['sh'], heard[kv[0]]['dt'] or '', kv[0])):
         f, taken = heard[k], []
         for g in sorted(places, key=lambda g: -max(g[2:])):  # the likeliest of each few seconds
             if max(g[2:]) >= SHOWN and not any(abs(g[0]['a'] - h[0]['a']) < ONE for h in taken):
                 taken.append(g)
         taken.sort(key=lambda g: g[0]['a'])
-        print(f"\n== {f['sh']} {f['dt']} {k[1]} {E.stamp(f['secs'])}")
+        print(f"\n== {f['sh']} {f['dt'] or ''} {called(k)} {E.stamp(f['secs'])}")
         words = [w for s, _ in rounds[k] for w in s['w']]
         print('   opens:', ' '.join(str(w[2]) for w in words[:12]), '| ends:', ' '.join(str(w[2]) for w in words[-14:]), f"@ {E.stamp(words[-1][1])}" if words else '')
         mine, last = [], 0
@@ -387,7 +458,7 @@ def show(folder, picks):
                 last = back
         if f['secs'] - last > APART:
             print(f"    ({(f['secs'] - last) / 60:.0f} minutes with no likely stop to the end)")
-        lines.append(f"{k[1]}: {' '.join(mine)}")
+        lines.append(f"{called(k)}: {' '.join(mine)}")
     with open(picks, 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines) + '\n')
     print(f'\n{len(lines)} recordings; {picks} has a line for each')
@@ -397,12 +468,12 @@ def close(folder, name, *times):
     """The words and the levels around each of these times, in the recording whose name has name in it; of a time to a time, its
     quiet spells."""
     import edges as E
-    rounds = {k: v for k, v in near(folder).items() if name in k[1]}
+    rounds = {k: v for k, v in near(folder).items() if name in called(k)}
     for k, its in rounds.items():
         for t in times:
             first, last = E.clock(t.split('-')[0]), E.clock(t.split('-')[-1])
             xs = [s for s, _ in its if s['a'] <= last and first <= s['b']]
-            print(f'\n== {k[1]} {t}' + ('' if xs else ': not heard'))
+            print(f'\n== {called(k)} {t}' + ('' if xs else ': not heard'))
             if xs and last > first:
                 print('\n'.join(dict.fromkeys(line for x in xs for line in E.spells(x, first, last))))
             elif xs:
@@ -437,7 +508,7 @@ def pick(folder, picks, path):
     with open(picks, encoding='utf-8') as f:
         lines = [re.match(r'(.*\.\w+):(?: (.*))?$', line.strip()).groups('') for line in f if line.strip()]
     for name, times in lines:
-        k = next(k for k in rounds if k[1] == name)
+        k = next(k for k in rounds if called(k) == name)
         secs = heard[k]['secs']
         try:
             its = pairs(times, [E.settle(s, p) for s, ps in rounds[k] for p in ps], secs)
@@ -478,7 +549,7 @@ def spell(path, shares):
     for i, fs in read(path).items():
         for f, x in fs.items():
             ask = [[t, k] for a, b in x['set'] for t, k in ((a, 'stop'), (b, 'return')) if (t > .05 if k == 'stop' else t < x['d'] - .05)]
-            entries.append((LOAD + 2.2 * len(ask), [f"wemp-{heard[i, f]['sh']}", i, {'file': f, 'spelled': ask}]))
+            entries.append((LOAD + 2.2 * len(ask), [tag(heard[i, f]['sh']), i, {'file': f, 'spelled': ask}]))
     put(dealt(entries, shares))
 
 
@@ -517,11 +588,24 @@ def look(paths, every=False):
 
 def add(path):
     row, num = lambda v: json.dumps(v, ensure_ascii=False, separators=(', ', ': ')), lambda t: int(t) if t == int(t) else round(t, 2)  # noqa: E731
-    all_ = read(BREAKS)
-    for i, fs in read(path).items():
+    new = read(path)
+    for fs in new.values():
         for f, x in fs.items():
             flat = [t for pair in x['set'] for t in pair]
-            assert flat == sorted(flat) and 0 <= flat[0] and flat[-1] <= x['d'], f'{f}: its breaks aren’t in order, or run past its end'
+            assert flat == sorted(flat) and (not flat or 0 <= flat[0] and flat[-1] <= x['d']), f'{f}: its breaks aren’t in order, or run past its end'
+    if OURS == 'kotw':  # what else is settled about a recording stays; its breaks as they were found, or read in part, don't
+        heard = read(HEARD)
+        for i, fs in new.items():
+            for f, x in fs.items():
+                was = {k: v for k, v in heard.get(f'{i}/{f}', {}).items() if k not in ('set', 'cut', 'part', 'end')}
+                heard[f'{i}/{f}'] = {'set': [[float(round(t, 2)) for t in pair] for pair in x['set']], **was}
+        with open(HEARD, 'w', encoding='utf-8') as f:
+            f.write('{\n' + ',\n'.join(f' {row(k)}: {row(x)}' for k, x in sorted(heard.items())) + '\n}\n')
+        print(len(heard), 'recordings in heard.json; now python3 tools/kotw_points.py --write')
+        return
+    all_ = read(BREAKS)
+    for i, fs in new.items():
+        for f, x in fs.items():
             all_.setdefault(i, {})[f] = {'d': num(x['d']), 'set': [[num(a), num(b)] for a, b in x['set']]}
     items = [f' {row(i)}: {{\n' + ',\n'.join(f'  {row(f)}: {row(x)}' for f, x in sorted(fs.items())) + '\n }' for i, fs in sorted(all_.items()) if i != '_']
     with open(BREAKS, 'w', encoding='utf-8') as f:
@@ -535,16 +619,18 @@ if __name__ == '__main__':
     ap.add_argument('files', nargs='*')
     ap.add_argument('--shares', type=int, default=14, help='survey parts to deal the round to, up to 20')
     ap.add_argument('--all', action='store_true', help='look: every stop and return, those where someone may be cut off marked')
+    ap.add_argument('--kotw', action='store_true', help="KOTW's recordings, not WEMP's")
     a = ap.parse_args()
-    wants = {'week': (1,), 'twice': (0,), 'plan': (0,), 'logs': (2,), 'read': (2,), 'close': range(3, 99), 'hear': (1,), 'pick': (3,), 'spell': (1,), 'add': (1, 2)}
+    OURS = 'kotw' if a.kotw else 'wemp'
+    wants = {'week': (1 + a.kotw,), 'twice': (0,), 'plan': (a.kotw,), 'logs': (2,), 'read': (2,), 'close': range(3, 99), 'hear': (1,), 'pick': (3,), 'spell': (1,), 'add': (1, 2)}
     if a.do in wants and len(a.files) not in wants[a.do]:
         sys.exit(f'{a.do}: see the top of this file for what to name')
     if a.do == 'week':
-        week(a.files[0])
+        (kotw_week if a.kotw else week)(*a.files)
     elif a.do == 'twice':
         twice()
     elif a.do == 'plan':
-        plan(a.shares)
+        plan(a.shares, *a.files)
     elif a.do == 'look':
         look(a.files, a.all)
     elif a.do == 'close':
