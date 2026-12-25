@@ -17,11 +17,14 @@ tools/loudness_survey.js measure, so each is measured for its level before the w
 measures only next week's, and WEMP's recordings run for hours); --days adds to F the days each show plays the week
 (leykis_days=D,D and so on), for the finders' clips. --talk SAMPLE adds the recordings nobody has listened through yet to
 that sample, in groups, and their parts to the rest: research/kotw/measure.py hears each (the survey's wemptalk_<n>
-parts), for where its host goes to a break and comes back from one.
+parts), for where its host goes to a break and comes back from one. A week before WEMP's first adds none: it never airs.
 """
-import argparse, json, os
+import argparse, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import ndlib  # noqa: E402  (WEMP's first week)
+
 SHOW = {'mitd': 'wade'}  # the catalog's show to the sample's, where they differ: Heather Wade's Midnight in the Desert
 STINGS = {'limbaugh'}  # shows whose stings research/wemp/stings.py finds (the library survey's stings_<show> parts)
 TALK_HOURS = 4.2  # hours of recordings, about, that one job listens through
@@ -127,7 +130,7 @@ def main():
     for s in sorted(new):
         print(f'{s}: {len(new[s])} new recordings')
     slots = week_slots(a.week, a.drafts)
-    if a.talk:
+    if a.talk and a.week >= ndlib.STARTS.get('wemp', a.week):
         with open(a.talk, encoding='utf-8') as f:
             heard = json.load(f)
         groups = talk(slots, heard)
