@@ -201,6 +201,9 @@ def main():
                     shutil.copyfile(os.path.join(tmp, f'{n}.{x}'), os.path.join(a.drafts, f'{n}.{x}'))
         report = markdown(monday, tmp, changed, slots, own)
     print(f"  on their own breaks, as checked: {len(own)} of {len(slots)}" + ('' if len(own) == len(slots) else f"; not checked: {', '.join(sorted({s['sh'] + ' ' + s.get('dt', '') for s in slots if s not in own}))}"))
+    for s in own:
+        for at, long in WP.long_breaks(s):
+            print(f"  a break of {long / 60:.0f} minutes, {at / 60:.0f} into {s['sh']} {s.get('dt', '')}: does that hour have no stop of the show's own? (research/wemp/breaks.json)")
     shows = {}
     for s in slots:
         shows[s['sh']] = shows.get(s['sh'], 0) + 1
