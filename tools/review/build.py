@@ -212,7 +212,11 @@ def sounders(a):
 
 
 HOUR = 7  # the hour whose takes a review plays the news between: WEMP News gives the time (7:02, 7:31)
-PIECE_NAMES = {'top': 'Top of the hour', 'bottom': 'The half hour', 'wx': 'The weather'}
+PIECE_NAMES = {'top': 'Top of the hour', 'bottom': 'The half hour', 'wx': 'The weather', 'day': "The day's newscast"}
+# The breaks a news page shows, in the order they air: what each is headed, and its pieces
+BREAKS = [('At the top of the hour, after the legal ID', ('nnd-top', 'wempnews-top', 'wempnews-wx')),
+          ('At the half hour, the weather after it again', ('nnd-bottom', 'wempnews-bottom')),
+          ("KOTW's own, while the sun is up", ('kotwnews-day', 'kotwnews-wx'))]
 
 
 @functools.lru_cache(maxsize=None)
@@ -238,7 +242,8 @@ def mixed(parts, path):
 def news(a):
     """A week's news as Matt reads and hears it before it airs (docs/news.md): each day's pieces, the copy and its sources,
     and each piece between its open and close as the page joins them (src/page/06-sounds.js newsPick), at HOUR's takes,
-    from the news-audio branch (tools/news/store.py get STORE_DIR)."""
+    from the news-audio branch (tools/news/store.py get STORE_DIR). A page shows every newscast's pieces, or the ones its
+    wording names ("newscasts"), each day with what it says of when they air ("airs")."""
     sys.path.insert(0, str(ROOT / 'tools' / 'news'))
     sys.path.insert(0, str(ROOT / 'tools' / 'voices'))
     import newscopy  # noqa: PLC0415
@@ -247,25 +252,29 @@ def news(a):
     d0, d1 = (datetime.date.fromisoformat(x) for x in (days[0], days[-1]))
     span = f'{d0.day} {d0:%B}' if d0 == d1 else f'{d0.day} to {d1.day} {d1:%B}' if d0.month == d1.month else f'{d0.day} {d0:%B} to {d1.day} {d1:%B}'
     w = {k: v.replace('{days}', span).replace('{first}', days[0]) if isinstance(v, str) else v for k, v in wording('news', a.preset, a.copy).items()}
+    only, airs = w.pop('newscasts', None), w.pop('airs', '')
     src, out = pathlib.Path(a.src), fresh(a.out)
     rec = json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['days']
     ann = {s['key']: s for s in json.loads((ROOT / 'audio/announcements/manifest.json').read_text(encoding='utf-8'))['stations']}
     snd = {}
     sp = ROOT / 'audio/sounders/manifest.json'
     for st in json.loads(sp.read_text(encoding='utf-8'))['stations'] if sp.exists() else []:
-        snd.update({(st['key'], c['id']): c for c in st['clips'] if c.get('approved')})
+        snd.update({(st['key'], c['id']): c for c in st['clips']})  # one still waiting to be approved too, to be heard with its news
     slots, join = newscopy.engine_numbers()
     take = lambda who, i: next(c for c in ann[who]['clips'] if c['id'] == i)  # noqa: E731
     ids = {'top': ('open-702', 'close-704'), 'bottom': ('open-731', 'close-732'), 'wx': ('wxopen', 'wxclose-706')}
-    order = ['nnd-top', 'wempnews-top', 'wempnews-wx', 'nnd-bottom', 'wempnews-bottom']
+    order = [k for _, keys in BREAKS for k in keys if not only or newscopy.PIECES[k][0] in only]
     out_days = []
     for day in days:
         r = rec.get(day)
         if not r:
             sys.exit(f'{day}: not on the news-audio branch: record it first (news.yml)')
         copy, bad = newscopy.read(day)
+        lost = [k for k in order if k in copy['p'] and k not in r['pieces']]
+        if lost:
+            sys.exit(f"{day}: {', '.join(lost)} not on the news-audio branch: record the day first (news.yml)")
         pieces = []
-        for key in order:
+        for key in (k for k in order if k in r['pieces']):
             p, (who, part) = r['pieces'][key], newscopy.PIECES[key]
             o, c = ids[part] if who == 'wempnews' else ('open', 'close')
             pre, post = take(who, o), take(who, c)
@@ -285,7 +294,8 @@ def news(a):
                          'problems': bad, 'pieces': pieces})
     page = fill('news.html', w)
     assert page.count('__DATA__') == 1
-    (out / 'index.html').write_text(page.replace('__DATA__', inline({'hour': HOUR, 'days': out_days})), encoding='utf-8')
+    breaks = [{'title': title, 'keys': [k for k in keys if k in order]} for title, keys in BREAKS]
+    (out / 'index.html').write_text(page.replace('__DATA__', inline({'airs': airs, 'breaks': breaks, 'days': out_days})), encoding='utf-8')
     print('wrote', out / 'index.html', sum(len(d['pieces']) for d in out_days), 'pieces for', len(out_days), 'days')
 
 

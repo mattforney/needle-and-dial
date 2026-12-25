@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """Records the news: each day's pieces (news/YYYY-MM-DD.md, tools/news/newscopy.py) read by their anchors in the voices
-cast for them (tools/voices/scripts.txt's "== news" blocks: NND News Radio's and WEMP News'), with the pronunciations
-for the names in them (the scripts', news/pron.txt's and the day's own: newscopy.read).
+cast for them (tools/voices/scripts.txt's "== news" blocks: NND News Radio's, WEMP News' and KOTW News'), with the
+pronunciations for the names in them (the scripts', news/pron.txt's and the day's own: newscopy.read).
 
 A piece's stories are read a paragraph at a time, a breath between them, levelled as the takes are (-20 LUFS, peaks
 under -2 dBTP) and kept at 64 kbit/s, which a voice alone needs. Its file is named by the day, the piece and its
@@ -78,7 +78,8 @@ def main():
 
     for day, c in copies.items():
         out = manifest['days'][day] = {'src': c['src'], 'pieces': {}}
-        for key, (who, _) in newscopy.PIECES.items():
+        for key in newscopy.pieces(c):
+            who = newscopy.PIECES[key][0]
             p, b = c['p'][key], anchors[who]
             most, speed = newscopy.budget(key, have, numbers), 1.0
             if key in kept[day]:  # as it is, with the time it takes as the takes around it now stand
