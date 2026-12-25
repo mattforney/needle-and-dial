@@ -1,0 +1,39 @@
+{
+ "note": "Each station's legal IDs over its music bed, made by tools/jingles/beds.py jingles; approved: the day a take was heard and kept.",
+ "stations": [
+  {
+   "key": "kotw",
+   "call": "KOTW",
+   "name": "Hometown Radio",
+   "bed": {
+    "identifier": "File:That's Just Me (Crazy Over You) - Silver Wings - United States Air Force Band.mp3",
+    "file": "crazy.mp3",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/That%27s_Just_Me_%28Crazy_Over_You%29_-_Silver_Wings_-_United_States_Air_Force_Band.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:That%27s_Just_Me_(Crazy_Over_You)_-_Silver_Wings_-_United_States_Air_Force_Band.mp3",
+    "title": "That's Just Me (Crazy Over You)",
+    "creator": "Silver Wings, US Air Force Band (Travis James Humphrey)",
+    "year": 2000,
+    "label": "Freedom! (2000), track 9",
+    "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The song is a band member's own, written in service.",
+    "bed": "crazy",
+    "way": "ending",
+    "picked": "2026-12-10"
+   },
+   "clips": [
+    {
+     "id": "jingle-3",
+     "legal": "legal-3",
+     "text": "This is KOTW Ottumwa, Hometown Radio, eight-forty, serving Wapello County and the Des Moines River valley.",
+     "file": "kotw/jingle-3.mp3",
+     "seconds": 8.59,
+     "voice": [
+      0.5,
+      6.59
+     ],
+     "lufs": -20.4,
+     "approved": null
+    }
+   ]
+  }
+ ]
+}
