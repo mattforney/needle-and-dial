@@ -162,8 +162,9 @@ def dealt(entries, shares):
     hands.sort(key=lambda h: -len(h[1]))
     most = len(hands[0][1])
     print(f'{sum(len(h[1]) for h in hands)} entries, about {hands[0][0] / 60:.0f} minutes a share')
-    # a hand that runs out before the last of the deal hears its first entry again, so that the order holds
-    return [(h[1] + h[1][:1] * most)[k] for k in range(most) for h in hands][:max((most - 1) * shares + sum(len(h[1]) == most for h in hands), 0)]
+    # a hand that runs out before the last of the deal hears the round's quickest entry again, so that the order holds
+    spare = [min(entries, key=lambda x: x[0])[1]] * most
+    return [(h[1] + spare)[k] for k in range(most) for h in hands][:max((most - 1) * shares + sum(len(h[1]) == most for h in hands), 0)]
 
 
 def put(entries):
