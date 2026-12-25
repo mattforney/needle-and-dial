@@ -5,6 +5,8 @@ week's recordings listened through (research/library/wemptalk_<n>.json.gz) to ea
 
     python3 research/wemp/breaks.py week 2027-01-25       # the recordings WEMP plays that week, drafted ahead of time in a
                                                           # scratch copy, put in talk_sample.json to be listened through
+    python3 research/wemp/breaks.py twice                 # any two of a show's recordings that hold the same audio, once the new
+                                                          # ones are listened through: one of them shouldn't air
     python3 research/wemp/breaks.py plan [--shares 14]    # the likely places in every recording listened through and not in
                                                           # breaks.json or an earlier round yet, as a round for the end of
                                                           # research/kotw/listen.json
@@ -16,7 +18,8 @@ week's recordings listened through (research/library/wemptalk_<n>.json.gz) to ea
     python3 research/wemp/breaks.py hear PLACES.txt       # a round of more places to hear as closely, a line a recording
     python3 research/wemp/breaks.py pick DIR PICKS.txt NEW.json   # those lines as breaks, to the hundredth of a second
     python3 research/wemp/breaks.py spell NEW.json        # a round that spells out both sides of each stop and return in NEW.json
-    python3 research/wemp/breaks.py look LOG...           # that round's logs: each place where someone may be cut off
+    python3 research/wemp/breaks.py look [--all] LOG...   # that round's logs: each place where someone may be cut off; or every
+                                                          # stop and return, to read, with those marked
     python3 research/wemp/breaks.py add NEW.json [DIR]    # NEW.json's recordings, put into breaks.json; and what the round in
                                                           # DIR heard of them, into what read learns from
 
@@ -63,6 +66,7 @@ PAST = 24  # seconds a recording may run past the length the Archive lists
 SHOWN, SURE, ONE = .07, .75, 5  # how likely a place has to be to be read, and to be picked unread; places this many seconds apart are one break's
 APART = 1500  # seconds of a show with no stop that read points out: an hour with one break or none makes a long one
 FEW = .25  # of the places heard that aren't a break, this many are learned from
+TWIN, OFTEN = .93, 3  # how closely two minutes of one recording's loudness has to follow another's to be the same audio, and in how many places: a local commercial or two is in several
 
 
 def read(path):
@@ -218,6 +222,44 @@ def week(monday):
             print(run(os.path.join(ROOT, 'tools', 'wemp_week.py'), ndlib.week_date(k), '--catalog', cat, '--report', os.path.join(tmp, 'week.md'), '--drafts', os.path.join(tmp, 'drafts')).split('\n')[1])
         told = run(os.path.join(ROOT, 'research', 'wemp', 'week_plan.py'), '--week', monday, '--drafts', os.path.join(tmp, 'drafts'), '--sample', sample, '--talk', SAMPLE)
     print('to listen through:', ' '.join(p for p in json.loads(re.search(r'parts=(.*)', told)[1]) if p.startswith('wemptalk_')) or 'nothing new')
+
+
+def alike(one, other):
+    """Where a recording listened through holds the same audio as another: [(second in the one, second in the other), ...], a
+    place for each two minutes of it, five minutes apart, that rises and falls in loudness, second by second, as the other does."""
+    import numpy as np
+
+    def shape(x):  # each second against the half minute around it
+        v = np.array(x['lv'], float)
+        return v - np.convolve(np.pad(v, 15, mode='edge'), np.ones(31) / 31, mode='valid')
+
+    a, b, out = shape(one), shape(other), []
+    size, span = 1 << (len(a) + len(b)).bit_length(), 120
+    whole, power = np.fft.rfft(b, size), np.concatenate(([0], np.cumsum(b * b)))
+    for s in range(0, len(a) - span + 1, 300):
+        piece = a[s:s + span]
+        fit = np.fft.irfft(np.conj(np.fft.rfft(piece, size)) * whole, size)[:max(0, len(b) - span + 1)]
+        fit = fit / np.sqrt(np.maximum(piece @ piece, 1e-6) * np.maximum(power[span:] - power[:-span], 1e-6)) if len(fit) else fit
+        if len(fit) and fit.max() > TWIN:
+            out.append((s, int(fit.argmax())))
+    return out
+
+
+def twice():
+    """Two recordings of a show that hold the same audio, one of them new: the Archive has some hours under two dates, and WEMP
+    would play them both. Days that never air (NOT_THE_SHOW) are left out."""
+    import edges as E
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    from wemp_weekdays import NOT_THE_SHOW
+    known, heard, found = checked(), through(), False
+    its = [(k, x) for k, x in heard.items() if x['dt'] not in NOT_THE_SHOW.get(x['sh'], ())]
+    for n, (k, x) in enumerate(its):
+        for j, y in its[n + 1:]:
+            if x['sh'] == y['sh'] and not (k in known and j in known) and len(same := alike(x, y)) >= OFTEN:
+                found = True
+                print(f"{x['sh']} {x['dt']} {k[1]} and {y['dt']} {j[1]}: the same audio at", ', '.join(f'{E.stamp(a)} and {E.stamp(b)}' for a, b in same))
+    if not found:
+        print('no two recordings of a show hold the same audio')
 
 
 def around(k, sh, spans):
@@ -435,9 +477,11 @@ def spell(path, shares):
     put(dealt(entries, shares))
 
 
-def look(paths):
-    """Each stop or return that a word seems to run through, or where the voice is up to it and past it with no fall in level."""
+def look(paths, every=False):
+    """Each stop or return that a word seems to run through, or where the voice is up to it and past it with no fall in level;
+    or every one, those marked. The words either side come with how far from it the last one ends and the next one starts."""
     word = lambda ws: ' '.join(f"{w[2]}{'' if w[3] >= 60 else '?'}" for w in ws)  # noqa: E731
+    away = lambda t: f'{t / 100:+.2f}'  # noqa: E731
     count, name, last = 0, '', None
     for p in paths:
         with open(p, encoding='utf-8', errors='replace') as f:
@@ -456,11 +500,13 @@ def look(paths):
             words = [w for w in d['s'] if len(w[2]) > 1 or w[3] >= 60]
             across = [w for w in words if w[0] < -6 and w[1] > 6 and w[3] >= 30]
             before, after = [w for w in words if w[1] <= 6], [w for w in words if w[0] >= -6]
-            if across or lull < 12 and kind == 'stop' and after and after[0][0] < 50:
+            doubt = across or lull < 12 and kind == 'stop' and after and after[0][0] < 50
+            if doubt or every:
                 if name != last:
                     print('==', name[:110])
                     last = name
-                print(f"{at:>9} {kind:6} {lull:4.0f} dB | {word(before[-7:])[-60:]:>60} || {word(after[:7])[:50]}{'  ACROSS IT: ' + word(across) if across else ''}")
+                print(f"{'*' if doubt else ' '}{at:>9} {kind:6} {lull:4.0f} dB | {word(before[-7:])[-60:]:>60} {away(before[-1][1]) if before else '':>5} || "
+                      f"{away(after[0][0]) if after else '':>5} {word(after[:7])[:50]}{'  ACROSS IT: ' + word(across) if across else ''}")
     print(count, 'stops and returns spelled out')
 
 
@@ -480,19 +526,22 @@ def add(path):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('do', choices=('week', 'plan', 'logs', 'read', 'close', 'hear', 'pick', 'spell', 'look', 'add'))
+    ap.add_argument('do', choices=('week', 'twice', 'plan', 'logs', 'read', 'close', 'hear', 'pick', 'spell', 'look', 'add'))
     ap.add_argument('files', nargs='*')
     ap.add_argument('--shares', type=int, default=14, help='survey parts to deal the round to, up to 20')
+    ap.add_argument('--all', action='store_true', help='look: every stop and return, those where someone may be cut off marked')
     a = ap.parse_args()
-    wants = {'week': (1,), 'plan': (0,), 'logs': (2,), 'read': (2,), 'close': range(3, 99), 'hear': (1,), 'pick': (3,), 'spell': (1,), 'add': (1, 2)}
+    wants = {'week': (1,), 'twice': (0,), 'plan': (0,), 'logs': (2,), 'read': (2,), 'close': range(3, 99), 'hear': (1,), 'pick': (3,), 'spell': (1,), 'add': (1, 2)}
     if a.do in wants and len(a.files) not in wants[a.do]:
         sys.exit(f'{a.do}: see the top of this file for what to name')
     if a.do == 'week':
         week(a.files[0])
+    elif a.do == 'twice':
+        twice()
     elif a.do == 'plan':
         plan(a.shares)
     elif a.do == 'look':
-        look(a.files)
+        look(a.files, a.all)
     elif a.do == 'close':
         close(*a.files)
     elif a.do in ('hear', 'spell'):
