@@ -135,11 +135,13 @@ SHOWS = {
     'kkow': dict(n='Classic country', of='KKOW in Pittsburg, Kansas', src=[('airchecks', ['Country'])], f=r'KKOW', len=(60, 70)),
     'kclc': dict(n='Bluegrass', of='KCLC in St. Charles, Missouri', src=[('airchecks', ['Country'])], f=r'KCLC', len=(175, 190),
                  on={'057-KCLC 10 June 2002 (Bluegrass Show).mp3': '2002-06-10', '058-KCLC 12 June 2002 (Bluegrass Show).mp3': '2002-06-12'}),
-    # For KOTW's first week, once it has one: tapes of two other towns' full-service stations
-    'wlbk': dict(n='Small-town radio', of='WLBK in DeKalb, Illinois', src=[('airchecks', ['Other formats, unscoped'])], f=r'(?i)wlbk', skip=r'\(SCOPED\)', len=(55, 100),
-                 on={'AIRCHECK WLBK 1360am Dekalb, IL October 1991 Partyline Show Topic Sycamore Pumpkin festival Dick Kliesch UNSCOPED.mp3': '1991-10-23',
-                     'WLBK-AM Dekalb Illinois May 1995 MIDDAYS Mark Charvat Full service AC radio .mp3': '1995-05-00'}),
-    'wsbs': dict(n='Small-town radio', of='WSBS in Great Barrington, Massachusetts', src=[('airchecks', ['Other formats, unscoped'])], f=r'^WSBS', len=(50, 90)),
+    # KOTW's first week's (tools/kotw_week.py, FIRST): tapes of two other towns' full-service stations, too few for a weekly place
+    'wlbk': dict(n='Small-town radio', of='WLBK in DeKalb, Illinois', src=[('airchecks', ['Other formats, unscoped'])], f=r'(?i)wlbk.*middays', skip=r'\(SCOPED\)', len=(55, 100),
+                 on={'WLBK-AM Dekalb Illinois May 1995 MIDDAYS Mark Charvat Full service AC radio .mp3': '1995-05-00'}),
+    'partyline': dict(n='Partyline', of='WLBK in DeKalb, Illinois', src=[('airchecks', ['Other formats, unscoped'])], f=r'(?i)wlbk.*partyline', len=(55, 100),
+                      on={'AIRCHECK WLBK 1360am Dekalb, IL October 1991 Partyline Show Topic Sycamore Pumpkin festival Dick Kliesch UNSCOPED.mp3': '1991-10-23'}),
+    'auction': dict(n='The Radio Auction', of='WLBK in DeKalb, Illinois', src=[('airchecks', ['Other formats, unscoped'])], f=r'(?i)wlbk.*radio auction', len=(55, 100)),
+    'wsbs': dict(n='Nick and Tom', of='WSBS in Great Barrington, Massachusetts', src=[('airchecks', ['Other formats, unscoped'])], f=r'^WSBS Nick', len=(50, 90)),
     # Saturday
     'clay': dict(n='Clay County Country Bluegrass', of='WNOI in Flora, Illinois', src=[('music', ['Clay County Country Bluegrass'])], f=r'.', len=(52, 68)),
     'coaches': dict(n='The Coaches Show', of=KDTH, src=[('kdth', ['Coaches Show and Key City College reports'])], f=r'(?i)^(?:HSCS|KCCS)|coach(?:es)? ?show', up=1, len=(48, 66),

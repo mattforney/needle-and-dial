@@ -76,6 +76,10 @@ CLOCKED = ('gmc', 'standard', 'wpxn')  # the shows on their own clock, which a f
 SPACED = ('chamber', 'pets', 'bugs')  # the shortest of them, the same voice every time: not twice in half an hour
 GAMES = {5: (((8, 25), (11, 10), 'football'), ((12, 1), (3, 8), 'basketball'), ((4, 1), (8, 15), 'legion')),  # Saturday's and Sunday's game, by season
          6: (((4, 1), (10, 7), 'sox'), ((10, 8), (11, 25), 'volleyball'), ((12, 1), (3, 8), 'basketball'))}
+# KOTW's first week on the air has tapes of stations much like it, too few for a weekly place (its lineup, 22 Dec 2026): by
+# weekday and hour, what the blocks that have one play.
+FIRST = {(0, 13): ('music', ['wlbk', 'wsbs', TOWNS]), (1, 11): ('hour', ['partyline']), (2, 13): ('music', ['krcs', MUSIC[2]]), (5, 13): ('game', ['basketball', 'auction', 'edge'])}
+ONE = (COUNTRY, 'wlbk', 'wsbs', 'krcs')  # among a day's records, one tape of these: there are few
 
 
 def within(day, a, b):
@@ -87,6 +91,12 @@ def within(day, a, b):
 def odd(day):
     """Whether a day is in one of the schedule's odd weeks: what takes turns, takes them by the week."""
     return ndlib.date_week((day - dt.timedelta(days=day.weekday())).isoformat()) % 2 == 1
+
+
+def first_week(day):
+    """Whether a day is in KOTW's first week on the air (src/stations.json, its "start")."""
+    start = ndlib.STARTS.get('kotw')
+    return start is not None and 0 <= (day - dt.date.fromisoformat(start)).days < 7
 
 
 def eleven(day):
@@ -148,6 +158,8 @@ def blocks(day, on, off):
              (T(9, 27), T(10), 'hour', [('gospel', 'unshackled')]), (T(10), T(13), 'music', [RECORDS])]
         b.append((T(13), T(17), 'game', [game, late]) if game else (T(13), T(17), 'music', [late]))
         b.append((T(17), T(21), 'music', ['bigbroadcast'] if within(day, (3, 1), (11, 10)) else [late]))
+    if first_week(day):
+        b = [(x, e, *FIRST.get((wd, x // 60), what)) for x, e, *what in b]
     return [x for x in b if x[1] > on and x[0] < off]
 
 
@@ -308,9 +320,9 @@ def plan(monday, air, since=None):
                         got.append((*found, False))
                         air.aired(found[0], found[1]['p'], day)
                         room -= air.secs(*found) / 60 * SPARE
-                        if want is COUNTRY:  # one tape: there are ten
+                        if want in ONE:
                             break
-                    if want is not COUNTRY:
+                    if want not in ONE:
                         going[want] = -room
                     continue
                 found = given.get((day, a, want)) or air.pick(want, day, fits(day, how, shows, want, a, e, on, off), fill=want in TIMELY)

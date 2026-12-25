@@ -216,6 +216,18 @@ for k in range(8):
                 long[key] = round(ep['secs'])
             if key in ('yourtown', 'newsmakers'):
                 check(not office.search(titles.get(first[0], '')), f'{day}: {key} has {titles.get(first[0])}')
+# KOTW's first week has its tapes of stations much like it, each once, before those blocks' own records or in place of their
+# show; no other week has any
+starts, tapes = ndlib.STARTS.pop('kotw', None), ('wlbk', 'wsbs', 'krcs', 'partyline', 'auction')
+for start in ('2027-01-11', '2027-01-18', None):  # one of either kind of week, by turns
+    if start:
+        ndlib.STARTS['kotw'] = start
+    for monday in ('2027-01-11', '2027-01-18'):
+        got = [key for _, _, eps in KW.plan(monday, KW.Airing(surveys, KW.read_points())) for key, _, _ in eps if key in tapes]
+        check(sorted(got) == (sorted(tapes) if monday == start else ['krcs'] * ('krcs' in got)), f'the week of {monday}, KOTW starting {start}: its tapes are {got}')
+    ndlib.STARTS.pop('kotw', None)
+if starts:
+    ndlib.STARTS['kotw'] = starts
 spare = KW.Airing(surveys)  # an episode there turned out to be no room for goes back
 one = spare.pick('pets', dt.date(2026, 12, 21))[1]
 spare.aired('pets', one['p'], dt.date(2026, 12, 21))
