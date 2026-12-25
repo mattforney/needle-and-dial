@@ -2,8 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 """research/wemp/breaks.py: what's heard of a recording is every likely place and its own start and end, in stretches short
 enough and overlapping; a round is dealt so that research/kotw/listen.py's shares have about as much to do each; breaks
-put into breaks.json leave the rest as it was, and ones out of order are refused; and a stop with a word across it, or one
-the voice runs on past, is shown, and one in a silence isn't.  python3 research/wemp/test_breaks.py
+put into breaks.json leave the rest as it was, and ones out of order are refused; a stop with a word across it, or one
+the voice runs on past, is shown, and one in a silence isn't; and in a stretch heard closely (research/wemp/edges.py) a
+silence between two tunes and a cut from one to another are found, at their seconds, with the words either side, and a
+time written down stands for the nearest of them.  Needs numpy.  python3 research/wemp/test_breaks.py
 """
 import contextlib
 import io
@@ -13,8 +15,11 @@ import shutil
 import sys
 import tempfile
 
+import numpy as np
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import breaks as B  # noqa: E402
+import edges as E  # noqa: E402
 
 fails = []
 
@@ -82,6 +87,48 @@ with tempfile.TemporaryDirectory() as tmp:
     shown = said(B.look, [log])
     check('2:00.00' in shown and 'KINGDOM' in shown.split('ACROSS IT:')[1].splitlines()[0], f'a word across it: {shown}')
     check('3:00.00' in shown and '1:00.00' not in shown and '4:00.00' not in shown and '4 stops and returns' in shown, f'the voice running on, and no other: {shown}')
+
+    # Heard closely: from 100 s into a recording, someone talks for 6 s, a tune plays for 3, nothing for 0.6, another tune for
+    # 5.4 until it's cut into a third, and 3 s on someone talks again over that
+    rng = np.random.default_rng(1)
+    tunes = {(6, 9): range(4, 12), (9.6, 15): range(16, 26), (15, 24): range(8, 30, 3)}
+    voices, rest = np.zeros((24 * E.COLUMNS, E.BANDS), int), np.zeros((24 * E.COLUMNS, E.BANDS), int)
+    v, m = [np.full(24 * E.FRAMES, 80) for _ in 'vm']
+    for a, b in ((0, 6), (18, 24)):
+        voices[a * E.COLUMNS:b * E.COLUMNS, 3:20] = 40 + rng.integers(0, 6, ((b - a) * E.COLUMNS, 17))
+        v[a * E.FRAMES:b * E.FRAMES] = 22 + rng.integers(0, 3, (b - a) * E.FRAMES)
+    for (a, b), bands in tunes.items():
+        rest[round(a * E.COLUMNS):b * E.COLUMNS, list(bands)] = 44 + rng.integers(0, 3, (round((b - a) * E.COLUMNS), len(bands)))
+        m[round(a * E.FRAMES):b * E.FRAMES] = 24 + rng.integers(0, 2, round((b - a) * E.FRAMES))
+    m[15 * E.FRAMES:] += 5
+    like = [[95, 0, 3] if t < 6 or t >= 18 else [0, 0, 97] for t in np.arange(0, 24, .25)]
+    word = lambda a, b, w: [100 + a, 100 + b, w]  # noqa: E731
+    drawn = lambda x: ''.join(E.SHADES[k] for k in x.flat)  # noqa: E731
+    apart = {'w': [word(1, 2, "We'll"), word(2, 3, 'be'), word(3, 4, 'right'), word(4, 5.9, 'back.'), word(18.1, 19, 'Welcome'), word(19, 20, 'back.')], 's': [], 'v': v.tolist(), 'm': m.tolist(), 'k': like, 'a': like}
+    with open(log, 'w', encoding='utf-8') as f:
+        at = '2026-12-24T23:00:00.0000000Z '
+        f.write(f"{at}## wemp-nye | item | The show | {'long name ' * 9} | 40:00\n{at}[1:40.00 to 2:04.00 apart] {json.dumps(apart)}\n{at}[1:40.00 to 2:04.00 voices] {drawn(voices)}\n{at}[1:40.00 to 2:04.00 rest] {drawn(rest)}\n")
+    got = E.heard([log])
+    check(len(got) == 1 and got[0]['sh'] == 'nye' and got[0]['key'][0] == 'item' and (got[0]['a'], got[0]['b']) == (100, 124), f"a stretch read back: {[(x['sh'], x['key'], x['a'], x['b']) for x in got]}")
+    its = E.places(got[0])
+    still = [p for p in its if p['quiet']]
+    check(len(still) == 1 and (still[0]['a'], still[0]['b']) == (109, 109.6) and E.settle(got[0], still[0]) == (109.15, 109.54), f'the silence, and where to stop and come back in it: {still}')
+    cut = [p for p in its if not p['quiet'] and abs(p['a'] - 115) <= .1]
+    check(len(cut) == 1 and E.settle(got[0], cut[0]) == (114.99, 115.01), f"the cut, to a hundredth either side: {[(p['a'], E.settle(got[0], p)) for p in its if not p['quiet']]}")
+    check(E.said(got[0], still[0]) == ("We'll be right back.", 'Welcome back.') and still[0]['gone'] > 2.5 and 8 < still[0]['next'] < 9, f'and what is said either side of it: {E.said(got[0], still[0])}, {still[0]}')
+    lines = E.closer(got[0], 118.3, .6)
+    check(lines == ['Welcome<1:58.10>', '   1:57.72 voices 80 80 22 23 22 22 22 22 23', '             rest 29 29 29 30 29 29 29 29 29'], f'one moment closer up, its words and its levels: {lines}')
+    check({len(E.measures(got[0], p, its)) for p in its} == {20 + 4 * len(E.CUES) + len(E.SHOWS)}, 'as many measures of each')
+
+    # A line of times
+    spots = [(109.15, 109.54), (114.99, 115.01), (300, 300.02)]
+    check(B.pairs('1:49.2 1:55>5:00.1', spots, 400) == [[109.15, 109.54], [114.99, 300.02]], f"a time stands for the place nearest it: {B.pairs('1:49.2 1:55>5:00.1', spots, 400)}")
+    check(B.pairs('0>1:49.5 =3:20>=3:21.5 5:00>end', spots, 400) == [[0, 109.54], [200, 201.5], [300, 400]], 'or the start, the end or a second of its own')
+    try:
+        B.pairs('2:30', spots, 400)
+        check(False, 'a time with nothing near it is refused')
+    except AssertionError:
+        pass
 
 print('breaks: ' + (f'{len(fails)} WRONG' if fails else 'all held'))
 sys.exit(1 if fails else 0)
