@@ -523,8 +523,9 @@ catalogs hold no weeks yet.
     WEMP's, unless that would leave a break that long, as on 30 Dec 2010, when KCAA ran a quarter of an hour of
     its own news at a time: then each hour's breaks are alike.
   - A day with a recording not listened through yet stays as drafted. The run and `research/wemp/week.md` name each one.
-  - Matt checks a week by a page of clips, as he does KOTW's (Checking it, below): `listen/wemp.html` in the 840 preview,
-    about 40 of its stops, or those `research/wemp/clips.json` names on the preview's branch.
+  - A week's stops can be heard on a page of clips, as KOTW's can (Checking it, below): `listen/wemp.html` in the 840
+    preview, about 40 of them, or those `research/wemp/clips.json` names on the preview's branch. Nobody has to mark it
+    (How fine is fine enough, below).
 - **KOTW's lineup** (Matt's calls of 9 to 12 Dec 2026, and of 22 Dec on the six questions in the doc "KOTW's daytime
   lineup"), Central: a small town's full-service station, made of other small towns' own shows, music for much of the
   day. `blocks()` in `tools/kotw_week.py` is the week, as the season and the sun have it, and `tools/kotw_shows.py` says
@@ -606,7 +607,11 @@ catalogs hold no weeks yet.
   after this", the station's name). Where something starts on the last word, the stop goes after it, if that ends in a
   quiet: a station's own forecast or scores and the line after them air whole, then the show stops with nothing left out
   (a pair of the same second twice in `set`). Or there's no stop there, and the tape's own commercials air. A breath
-  after the last word gives a cut away too.
+  after the last word gives a cut away too. And the last word has to be over a tenth of a second or more before the
+  stop, because the radio turns the sound down over its last 0.06 seconds: nearly every stop with less room was marked.
+- **How fine is fine enough.** Matt's marks on the sixth page of clips (24 Dec 2026) came with a doubt that being this
+  fine matters much. So those pages have ended: a stop that isn't sure by all of the above is dropped, not nudged, and
+  one that sounds wrong on the air is fixed when it's named by its show and time.
 - **A host who goes on hasn't taken a break.** The forecast, a score, the time or a prize, given between two records by
   the same voice, stays in, old as it is: the show was introduced with its town and year, and cutting in and out of
   someone's talk is what Matt hears as a mistake. A tape that itself cuts its host off is stopped a sentence sooner, if

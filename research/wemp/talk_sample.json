@@ -198,4 +198,8 @@
 {"name": "mitd, 2018-01-16", "hours": 3.2, "files": [
 {"sh": "mitd", "dt": "2018-01-16", "i": "Heather-Wade-2018-Archive", "f": "2018/20180116 - MITD - Adam Ambrose - A Life Of Contact Continues.mp3", "d": 11591}]},
 {"name": "mitdbell, 2015-12-08", "hours": 2.4, "files": [
-{"sh": "mitdbell", "dt": "2015-12-08", "i": "Art-Bell_Midnight_In_the_Desert", "f": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3", "d": 8523}]}]}
+{"sh": "mitdbell", "dt": "2015-12-08", "i": "Art-Bell_Midnight_In_the_Desert", "f": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3", "d": 8523}]},
+{"name": "hendrie, 2000-01-12", "hours": 2.0, "files": [
+{"sh": "hendrie", "dt": "2000-01-12", "i": "phil-hendrie-show-2000-02-18-hour-1", "f": "Phil Hendrie Show - 2000-01-12 - Hour 1.mp3", "d": 2512},
+{"sh": "hendrie", "dt": "2000-01-12", "i": "phil-hendrie-show-2000-02-18-hour-1", "f": "Phil Hendrie Show - 2000-01-12 - Hour 2.mp3", "d": 2328},
+{"sh": "hendrie", "dt": "2000-01-12", "i": "phil-hendrie-show-2000-02-18-hour-1", "f": "Phil Hendrie Show - 2000-01-12 - Hour 3.mp3", "d": 2300}]}]}
