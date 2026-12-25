@@ -4445,5 +4445,31 @@
 ["wemp-mitd", "Heather-Wade-2018-Archive", {"file": "2018/20180206 - MITD - Lesley Mitchell Clarke - Alien Connections.mp3", "around": [[11736, 11770.8]]}],
 ["wemp-limbaugh", "rush-limbaugh-radio-show-2010-02-04", {"file": "rush-limbaugh-radio-show-2010-02-04-hour-1.mp3", "around": [[2263, 2297.1]]}],
 ["wemp-limbaugh", "rush-limbaugh-radio-show-2010-02-05", {"file": "rush-limbaugh-radio-show-2010-02-05-hour-1.mp3", "around": [[2263, 2279.2]]}]
+],
+[
+["wemp-limbaugh", "rush-limbaugh-radio-show-2010-02-02", {"file": "rush-limbaugh-radio-show-2010-02-02-hour-1.mp3", "around": [[2158, 2177], [2192, 2211], [2234, 2268.1]]}],
+["wemp-imus", "kcaa-imus-20100205", {"file": "kcaa-imus-20100205.mp3", "around": [[2150.0, 2187.0], [2185.0, 2212.0]]}],
+["wemp-limbaugh", "rush-limbaugh-radio-show-2010-02-01", {"file": "rush-limbaugh-radio-show-2010-02-01-hour-1.mp3", "around": [[2222, 2241], [2258.2, 2296.2]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040202_Hr4.kissingTomsButt.mp3", "around": [[262.0, 299.0]]}],
+["wemp-laporte", "The_Tech_Guy_Audio_12", {"file": "20040208-1.mp3", "around": [[1298.0, 1335.0], [1333.0, 1354.0], [1612.0, 1649.0], [1647.0, 1684.0], [1682.0, 1719.0]]}],
+["wemp-limbaugh", "rush-limbaugh-radio-show-2010-02-01", {"file": "rush-limbaugh-radio-show-2010-02-01-hour-1.mp3", "around": [[0, 14], [474, 507], [584, 603], [763, 801], [799, 804], [829, 848], [1195, 1214], [1873, 1892]]}],
+["wemp-limbaugh", "rush-limbaugh-radio-show-2010-02-02", {"file": "rush-limbaugh-radio-show-2010-02-02-hour-1.mp3", "around": [[0, 14], [853, 872], [1190, 1209], [1847, 1866], [1955, 1974], [1991, 2029], [2027, 2060]]}],
+["wemp-laporte", "The_Tech_Guy_Audio_12", {"file": "20040208-1.mp3", "around": [[1717.0, 1742.0], [2172.0, 2209.0], [2207.0, 2244.0], [2242.0, 2279.0], [2277.0, 2302.0]]}],
+["wemp-limbaugh", "rush-limbaugh-radio-show-2010-02-01", {"file": "rush-limbaugh-radio-show-2010-02-01-hour-3.mp3", "around": [[0, 14], [525, 544], [656, 675], [1184, 1203], [1718, 1737], [1974, 1993], [2008, 2046]]}],
+["wemp-limbaugh", "rush-limbaugh-radio-show-2010-02-02", {"file": "rush-limbaugh-radio-show-2010-02-02-hour-3.mp3", "around": [[0, 14], [705, 724], [1180, 1199], [1931, 1950], [2017, 2036], [2150, 2169], [2181, 2216.1]]}],
+["wemp-laporte", "The_Tech_Guy_Audio_11", {"file": "20040207-2.mp3", "around": [[627.0, 664.0], [662.0, 699.0], [697.0, 734.0], [732.0, 757.0]]}],
+["wemp-laporte", "The_Tech_Guy_Audio_11", {"file": "20040207-2.mp3", "around": [[1557.0, 1594.0], [1592.0, 1629.0], [1627.0, 1664.0], [1662.0, 1687.0]]}],
+["wemp-laporte", "The_Tech_Guy_Audio_11", {"file": "20040207-3.mp3", "around": [[1061.0, 1098.0], [1096.0, 1133.0], [1131.0, 1168.0], [1166.0, 1191.0]]}],
+["wemp-laporte", "The_Tech_Guy_Audio_12", {"file": "20040208-1.mp3", "around": [[566.0, 603.0], [601.0, 638.0], [636.0, 673.0], [671.0, 696.0]]}],
+["wemp-laporte", "The_Tech_Guy_Audio_12", {"file": "20040208-2.mp3", "around": [[538.0, 575.0], [573.0, 610.0], [608.0, 645.0], [643.0, 668.0]]}],
+["wemp-laporte", "The_Tech_Guy_Audio_12", {"file": "20040208-2.mp3", "around": [[1780.0, 1817.0], [1815.0, 1852.0], [1850.0, 1887.0], [1885.0, 1910.0]]}],
+["wemp-limbaugh", "rush-limbaugh-radio-show-2010-02-01", {"file": "rush-limbaugh-radio-show-2010-02-01-hour-2.mp3", "around": [[0, 14], [615, 634], [1189, 1208], [1844, 1863], [2216, 2235], [2254.9, 2292.9]]}],
+["wemp-limbaugh", "rush-limbaugh-radio-show-2010-02-02", {"file": "rush-limbaugh-radio-show-2010-02-02-hour-2.mp3", "around": [[0, 14], [885, 904], [1191, 1210], [1962, 1981], [2220, 2239], [2251, 2285.2]]}],
+["wemp-laporte", "The_Tech_Guy_Audio_12", {"file": "20040208-3.mp3", "around": [[1906.0, 1943.0], [1941.0, 1978.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040203_Hr1.whining.mp3", "around": [[368.0, 405.0], [1898.0, 1935.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040204_Hr4.marriageWake.mp3", "around": [[813.0, 850.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040204_Hr3.unrealisticDreams.mp3", "around": [[1903.0, 1940.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040204_Hr1.singleFathers.mp3", "around": [[1078.0, 1115.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040203_Hr2.pregnancyFraud.mp3", "around": [[1872.0, 1909.0]]}]
 ]
 ]
