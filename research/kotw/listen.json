@@ -3537,5 +3537,17 @@
 ["wemp-imus", "kcaa-imus-20100112", {"file": "kcaa-imus-20100112.mp3", "spelled": [[364.76, "return"], [2938.74, "stop"]]}],
 ["wemp-imus", "kcaa-imus-20100114", {"file": "kcaa-imus-20100114.mp3", "spelled": [[364.52, "return"], [5686.32, "return"]]}],
 ["wemp-imus", "kcaa-imus-20100113", {"file": "kcaa-imus-20100113.mp3", "spelled": [[4697.4, "return"]]}]
+],
+[
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 1.mp3", "around": [[1251, 1289], [1287, 1309], [2205, 2243]]}],
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 2.mp3", "around": [[1080, 1099], [1105, 1124], [1780, 1799], [1876, 1895], [2031, 2050]]}],
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 3.mp3", "around": [[1859, 1897], [1895, 1910], [2045, 2083]]}],
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 2.mp3", "around": [[0, 14], [26, 45], [634, 672], [670, 687]]}],
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 3.mp3", "around": [[1044, 1082], [1080, 1111], [1786, 1805]]}],
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 1.mp3", "around": [[0, 14], [312, 331], [836, 874]]}],
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 3.mp3", "around": [[2081, 2092], [2182, 2201], [2298, 2335.1]]}],
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 3.mp3", "around": [[0, 14], [601, 632], [742, 761]]}],
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 1.mp3", "around": [[2241, 2255], [2505, 2543], [2541, 2547.5]]}],
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 2.mp3", "around": [[2325, 2362.9]]}]
 ]
 ]
