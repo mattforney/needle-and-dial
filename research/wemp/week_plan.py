@@ -15,13 +15,18 @@ the sample's files of his). A show's part measures all its recordings again, the
 stretches are found across every week. --levels LIST writes every recording the week plays as a list for
 tools/loudness_survey.js measure, so each is measured for its level before the week is scheduled (the Archive check
 measures only next week's, and WEMP's recordings run for hours); --days adds to F the days each show plays the week
-(leykis_days=D,D and so on), for the finders' clips. --talk SAMPLE adds the recordings nobody has listened through yet to
+(leykis_days=D,D and so on), for the finders' clips, but for those whose own breaks have been read (research/wemp/breaks.json):
+nobody has to hear clips of them. --talk SAMPLE adds the recordings nobody has listened through yet to
 that sample, in groups, and their parts to the rest: research/kotw/measure.py hears each (the survey's wemptalk_<n>
-parts), for where its host goes to a break and comes back from one.
+parts), for where its host goes to a break and comes back from one. A week before WEMP's first adds none: it never airs.
 """
-import argparse, json, os
+import argparse, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import ndlib  # noqa: E402  (WEMP's first week)
+import wemp_points as WP  # noqa: E402  (the recordings' own breaks, as checked)
+
 SHOW = {'mitd': 'wade'}  # the catalog's show to the sample's, where they differ: Heather Wade's Midnight in the Desert
 STINGS = {'limbaugh'}  # shows whose stings research/wemp/stings.py finds (the library survey's stings_<show> parts)
 TALK_HOURS = 4.2  # hours of recordings, about, that one job listens through
@@ -127,7 +132,7 @@ def main():
     for s in sorted(new):
         print(f'{s}: {len(new[s])} new recordings')
     slots = week_slots(a.week, a.drafts)
-    if a.talk:
+    if a.talk and a.week >= ndlib.STARTS.get('wemp', a.week):
         with open(a.talk, encoding='utf-8') as f:
             heard = json.load(f)
         groups = talk(slots, heard)
@@ -137,8 +142,9 @@ def main():
         print(f'to listen through: {len(groups)} groups')
     lines = ['parts=' + json.dumps(parts)]
     if a.days:
-        shows = sorted({s['sh'] for s in slots})
-        lines += [f"{sh}_days=" + ','.join(sorted({s['dt'] for s in slots if s['sh'] == sh and s.get('dt')})) for sh in shows]
+        own = WP.load_breaks()
+        unread = [s for s in slots if s.get('dt') and not all((p['i'], p['e'].split('|')[0]) in own for p in s['p'])]
+        lines += [f'{sh}_days=' + ','.join(sorted({s['dt'] for s in unread if s['sh'] == sh})) for sh in sorted({s['sh'] for s in slots})]
     if a.levels:
         lv = levels_list(a.week, slots)
         with open(a.levels, 'w', encoding='utf-8') as f:

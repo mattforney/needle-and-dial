@@ -41,9 +41,10 @@ jobs:
           python -m pip install -q --require-hashes -r requirements/review.txt
       # The news review page's checks mix a day's news with it (tools/test_review.py; audit T16, 21 Dec 2026). A pull
       # request fails without it; on main the run says so and goes on, so an outage of Ubuntu's mirrors holds no publish.
+      # On a slow evening the mirror sent its 45 MB at 150 kB a second, and five minutes weren't enough (25 Dec 2026).
       - name: Install ffmpeg
         continue-on-error: ${{ github.event_name != 'pull_request' }}
-        timeout-minutes: 5
+        timeout-minutes: 10
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
       # Everything else is one list, tools/ci.js, which npm run ci runs here and anywhere else (audit T7): each check
       # is a group in this step's log, a failure an annotation.
