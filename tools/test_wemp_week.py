@@ -92,15 +92,17 @@ try:
     got = [[r['f'] for r in g['files']] for g in heard['groups']]
     check(groups == [2, 3, 4] and got == [['heard.mp3'], ['long.mp3'], ['a.mp3', 'b.mp3', 'c.mp3', 'd.mp3'], ['e.mp3']], f'the recordings to listen through, by show and day: {groups}, {got}')
     check(week_plan.talk(slots, heard) == [] and json.loads(week_plan.talk_dumps(heard)) == heard, 'nothing new to listen through the second time, and the list written as it is')
-    # ... from WEMP's first week on: the one before it is measured, but it never airs
-    first = ndlib.STARTS['wemp']
-    for monday, parts in ((str(dt.date.fromisoformat(first) - dt.timedelta(7)), ['clocks_c2c']), (first, ['clocks_c2c', 'wemptalk_1'])):
+    # ... from WEMP's first week on: the one before it is measured, but it never airs. And clips are made for Matt to mark
+    # only of a day whose recordings' breaks haven't all been read
+    first, (item, f_) = ndlib.STARTS['wemp'], next(iter(WP.load_breaks()))
+    week = [slots[3], dict(slot(400000, 403600, 'maxa', 'd5'), p=[{'i': item, 'e': f_ + '|3600|x'}])]
+    for monday, more in ((str(dt.date.fromisoformat(first) - dt.timedelta(7)), []), (first, ['wemptalk_1', 'wemptalk_2'])):
         told = {n: os.path.join(tmp, n + '.json') for n in (*WW.DRAFTS, 'sample', 'talk')}
         for n, path in told.items():
             with open(path, 'w', encoding='utf-8') as f:
-                json.dump({'sample': {'note': '', 'shows': {}}, 'talk': {'note': '', 'groups': []}}.get(n, {'weeks': {monday: slots[3:] if n == WW.DRAFTS[0] else []}}), f)
-        ran = subprocess.run([sys.executable, week_plan.__file__, '--week', monday, '--drafts', tmp, '--sample', told['sample'], '--talk', told['talk']], capture_output=True, text=True, check=False)
-        check('parts=' + json.dumps(parts) in ran.stdout, f'what the week of {monday} gives the run to do: {ran.stdout}{ran.stderr}')
+                json.dump({'sample': {'note': '', 'shows': {}}, 'talk': {'note': '', 'groups': []}}.get(n, {'weeks': {monday: week if n == WW.DRAFTS[0] else []}}), f)
+        ran = subprocess.run([sys.executable, week_plan.__file__, '--week', monday, '--drafts', tmp, '--sample', told['sample'], '--talk', told['talk'], '--days'], capture_output=True, text=True, check=False)
+        check(ran.stdout.splitlines()[-3:] == ['parts=' + json.dumps(['clocks_c2c', 'clocks_maxa', *more]), 'c2c_days=d4', 'maxa_days='], f'what the week of {monday} gives the run to do: {ran.stdout}{ran.stderr}')
 
     # Three weeks drafted one after another, on the surveys, into a catalog of their own
     with open(os.path.join(os.path.dirname(HERE), 'catalog', 'wemp.json'), encoding='utf-8') as f:
