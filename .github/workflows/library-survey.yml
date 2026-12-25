@@ -130,8 +130,9 @@ jobs:
       - name: Install ffmpeg and numpy
         if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') || startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') || startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'marks_') }}
         run: |
-          # Ubuntu's servers left jobs hanging for a quarter of an hour (24 Dec 2026): two and a half minutes a try, and three of them
-          for try in 1 2 3; do sudo timeout 150 sh -c 'dpkg --configure -a; apt-get update -q && apt-get install -y -q ffmpeg python3-numpy' && break; done
+          # Ubuntu's servers left jobs hanging for a quarter of an hour (24 Dec 2026), so a try gets two and a half minutes. On 25 December
+          # they were only slow, and three such tries weren't enough: apt keeps what it has fetched, and the last try gets ten minutes
+          for secs in 150 150 600; do sudo timeout $secs sh -c 'dpkg --configure -a; apt-get update -q && apt-get install -y -q ffmpeg python3-numpy' && break; done
           command -v ffmpeg
       - name: Install what drives Chrome
         if: ${{ startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'aired_') || startsWith(matrix.part, 'played_') || startsWith(matrix.part, 'late_') }}
