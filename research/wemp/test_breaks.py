@@ -89,6 +89,9 @@ with tempfile.TemporaryDirectory() as tmp:
     shown = said(B.look, [log])
     check('2:00.00' in shown and 'KINGDOM' in shown.split('ACROSS IT:')[1].splitlines()[0], f'a word across it: {shown}')
     check('3:00.00' in shown and '1:00.00' not in shown and '4:00.00' not in shown and '4 stops and returns' in shown, f'the voice running on, and no other: {shown}')
+    shown = said(lambda: B.look([log], every=True)).splitlines()
+    check([line[:1] for line in shown[1:5]] == [' ', '*', '*', ' '], f'or all of them, those two marked: {shown}')
+    check('BREAK -0.10 || +0.90 HELLO' in shown[1], f'with how near the words come: {shown[1]}')
 
     # Heard closely: from 100 s into a recording, someone talks for 6 s, a tune plays for 3, nothing for 0.6, another tune for
     # 5.4 until it's cut into a third, and 3 s on someone talks again over that

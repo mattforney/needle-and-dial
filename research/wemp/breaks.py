@@ -18,7 +18,8 @@ week's recordings listened through (research/library/wemptalk_<n>.json.gz) to ea
     python3 research/wemp/breaks.py hear PLACES.txt       # a round of more places to hear as closely, a line a recording
     python3 research/wemp/breaks.py pick DIR PICKS.txt NEW.json   # those lines as breaks, to the hundredth of a second
     python3 research/wemp/breaks.py spell NEW.json        # a round that spells out both sides of each stop and return in NEW.json
-    python3 research/wemp/breaks.py look LOG...           # that round's logs: each place where someone may be cut off
+    python3 research/wemp/breaks.py look [--all] LOG...   # that round's logs: each place where someone may be cut off; or every
+                                                          # stop and return, to read, with those marked
     python3 research/wemp/breaks.py add NEW.json [DIR]    # NEW.json's recordings, put into breaks.json; and what the round in
                                                           # DIR heard of them, into what read learns from
 
@@ -476,9 +477,11 @@ def spell(path, shares):
     put(dealt(entries, shares))
 
 
-def look(paths):
-    """Each stop or return that a word seems to run through, or where the voice is up to it and past it with no fall in level."""
+def look(paths, every=False):
+    """Each stop or return that a word seems to run through, or where the voice is up to it and past it with no fall in level;
+    or every one, those marked. The words either side come with how far from it the last one ends and the next one starts."""
     word = lambda ws: ' '.join(f"{w[2]}{'' if w[3] >= 60 else '?'}" for w in ws)  # noqa: E731
+    away = lambda t: f'{t / 100:+.2f}'  # noqa: E731
     count, name, last = 0, '', None
     for p in paths:
         with open(p, encoding='utf-8', errors='replace') as f:
@@ -497,11 +500,13 @@ def look(paths):
             words = [w for w in d['s'] if len(w[2]) > 1 or w[3] >= 60]
             across = [w for w in words if w[0] < -6 and w[1] > 6 and w[3] >= 30]
             before, after = [w for w in words if w[1] <= 6], [w for w in words if w[0] >= -6]
-            if across or lull < 12 and kind == 'stop' and after and after[0][0] < 50:
+            doubt = across or lull < 12 and kind == 'stop' and after and after[0][0] < 50
+            if doubt or every:
                 if name != last:
                     print('==', name[:110])
                     last = name
-                print(f"{at:>9} {kind:6} {lull:4.0f} dB | {word(before[-7:])[-60:]:>60} || {word(after[:7])[:50]}{'  ACROSS IT: ' + word(across) if across else ''}")
+                print(f"{'*' if doubt else ' '}{at:>9} {kind:6} {lull:4.0f} dB | {word(before[-7:])[-60:]:>60} {away(before[-1][1]) if before else '':>5} || "
+                      f"{away(after[0][0]) if after else '':>5} {word(after[:7])[:50]}{'  ACROSS IT: ' + word(across) if across else ''}")
     print(count, 'stops and returns spelled out')
 
 
@@ -524,6 +529,7 @@ if __name__ == '__main__':
     ap.add_argument('do', choices=('week', 'twice', 'plan', 'logs', 'read', 'close', 'hear', 'pick', 'spell', 'look', 'add'))
     ap.add_argument('files', nargs='*')
     ap.add_argument('--shares', type=int, default=14, help='survey parts to deal the round to, up to 20')
+    ap.add_argument('--all', action='store_true', help='look: every stop and return, those where someone may be cut off marked')
     a = ap.parse_args()
     wants = {'week': (1,), 'twice': (0,), 'plan': (0,), 'logs': (2,), 'read': (2,), 'close': range(3, 99), 'hear': (1,), 'pick': (3,), 'spell': (1,), 'add': (1, 2)}
     if a.do in wants and len(a.files) not in wants[a.do]:
@@ -535,7 +541,7 @@ if __name__ == '__main__':
     elif a.do == 'plan':
         plan(a.shares)
     elif a.do == 'look':
-        look(a.files)
+        look(a.files, a.all)
     elif a.do == 'close':
         close(*a.files)
     elif a.do in ('hear', 'spell'):
