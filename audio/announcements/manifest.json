@@ -11660,6 +11660,91 @@
      "approved": "2026-12-20"
     }
    ]
+  },
+  {
+   "key": "kotwnews",
+   "call": "KOTW",
+   "name": "KOTW News",
+   "band": "",
+   "f": "",
+   "fmt": "news",
+   "voice": "am_fenrir",
+   "freq": "",
+   "city": "Ottumwa",
+   "clips": [
+    {
+     "kind": "open",
+     "text": "KOTW News, I'm Dale Ostrander. These are today's top stories.",
+     "id": "open",
+     "spoken": "K O T W News, I'm Dale Ostrander. These are today's top stories.",
+     "file": "kotwnews/open.mp3",
+     "seconds": 5.35,
+     "voice": [
+      0.37,
+      4.7
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "close",
+     "text": "I'm Dale Ostrander, Hometown Radio, eight-forty, KOTW News.",
+     "id": "close",
+     "spoken": "I'm Dale Ostrander, Hometown Radio, eight-forty, K O T W News.",
+     "file": "kotwnews/close.mp3",
+     "seconds": 5.25,
+     "voice": [
+      0.37,
+      4.59
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "wxopen",
+     "text": "The KOTW forecast for Wapello County.",
+     "id": "wxopen",
+     "spoken": "The K O T W forecast for [Wapello](/wˈɑpəlˌO/) County.",
+     "file": "kotwnews/wxopen.mp3",
+     "seconds": 4.0,
+     "voice": [
+      0.37,
+      3.31
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "wxclose",
+     "text": "That's your forecast from Hometown Radio, eight-forty, KOTW.",
+     "id": "wxclose",
+     "spoken": "That's your forecast from Hometown Radio, eight-forty, K O T W .",
+     "file": "kotwnews/wxclose.mp3",
+     "seconds": 5.1,
+     "voice": [
+      0.38,
+      4.4
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    }
+   ]
   }
  ]
 }

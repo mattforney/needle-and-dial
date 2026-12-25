@@ -342,6 +342,39 @@
      "approved": "2026-12-20"
     }
    ]
+  },
+  {
+   "key": "kotwnews",
+   "call": "KOTW",
+   "name": "KOTW News",
+   "bed": {
+    "identifier": "File:I Love What I Do - Silver Wings - United States Air Force Band.mp3",
+    "file": "love.mp3",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/I_Love_What_I_Do_-_Silver_Wings_-_United_States_Air_Force_Band.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:I_Love_What_I_Do_-_Silver_Wings_-_United_States_Air_Force_Band.mp3",
+    "title": "I Love What I Do",
+    "creator": "Silver Wings, US Air Force Band (Travis James Humphrey)",
+    "year": 2000,
+    "label": "Freedom! (2000), track 1",
+    "rights": "A recording by the US Air Force's bands, public domain as the government's work; listed on the Air Force's public-domain music page. The song is a band member's own, written in service.",
+    "bed": "love",
+    "way": "opening",
+    "picked": "2026-12-10"
+   },
+   "clips": [
+    {
+     "id": "open",
+     "text": "KOTW News, I'm Dale Ostrander. These are today's top stories.",
+     "file": "kotwnews/open.mp3",
+     "seconds": 7.88,
+     "voice": [
+      2.15,
+      6.48
+     ],
+     "lufs": -20.6,
+     "approved": null
+    }
+   ]
   }
  ]
 }
