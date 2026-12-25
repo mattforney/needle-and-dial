@@ -3,19 +3,39 @@
 """Where WEMP's shows take their breaks, for research/wemp/breaks.json (docs/weekly.md, "Where its shows stop"): from a
 week's recordings listened through (research/library/wemptalk_<n>.json.gz) to each stop and return, checked.
 
+    python3 research/wemp/breaks.py week 2027-01-25       # the recordings WEMP plays that week, drafted ahead of time in a
+                                                          # scratch copy, put in talk_sample.json to be listened through
     python3 research/wemp/breaks.py plan [--shares 14]    # the likely places in every recording listened through and not in
-                                                          # breaks.json yet, as a round for the end of research/kotw/listen.json
+                                                          # breaks.json or an earlier round yet, as a round for the end of
+                                                          # research/kotw/listen.json
+    python3 research/wemp/breaks.py logs RUN DIR          # that round's logs, once the survey has run it, a file a share
+    python3 research/wemp/breaks.py read DIR PICKS.txt    # what's likely a break in each recording it heard, to read; and a
+                                                          # line a recording to put right, the sure ones already in it
+    python3 research/wemp/breaks.py close DIR NAME TIME   # one place closer up, in the recording whose name has NAME in it: every
+                                                          # word with its time, and how loud the voices and the rest are
+    python3 research/wemp/breaks.py hear PLACES.txt       # a round of more places to hear as closely, a line a recording
+    python3 research/wemp/breaks.py pick DIR PICKS.txt NEW.json   # those lines as breaks, to the hundredth of a second
     python3 research/wemp/breaks.py spell NEW.json        # a round that spells out both sides of each stop and return in NEW.json
     python3 research/wemp/breaks.py look LOG...           # that round's logs: each place where someone may be cut off
-    python3 research/wemp/breaks.py add NEW.json          # NEW.json's recordings, put into breaks.json
+    python3 research/wemp/breaks.py add NEW.json [DIR]    # NEW.json's recordings, put into breaks.json; and what the round in
+                                                          # DIR heard of them, into what read learns from
 
 NEW.json has breaks.json's own form: {item: {file: {"d": its seconds, "set": [[stop, return], ...]}}}. A round runs on the
 branch (the library survey's listen_1 on, as many as it was dealt to); what's heard goes only to the run's log.
 
+A line of PICKS.txt is a recording's name, a colon, and its breaks in order, a time each: 14:23.2 for one with nothing to
+leave out, 10:54.5>11:00.9 for one that comes back later, 0>0:36.5 for a start that's cut, 41:20.1>end for an end that is.
+Each time stands for the place read shows nearest it, at the seconds given there; =9:00 is that second itself. A line of
+PLACES.txt is a recording's name, or part of it, a colon, and what to hear, 18:12-18:48 and so on: a place that read has
+nothing near, or whose sound it heard only one side of. That round's logs go in the same DIR as the first's.
+
 Where a break is likely is learned from the breaks already checked, so it gets better as weeks are added: each second of a
 recording listened through is described by how loud it and its neighbors are, its silences, what recurs, how much it sounds
 like talk or music, and what kind of line is said before and after it. Judged on days it hadn't learned from, the week of
-28 December 2026's, about 25 places an hour held 9 in 10 of a day's stops and returns. Needs numpy and scikit-learn.
+28 December 2026's, about 25 places an hour held 9 in 10 of a day's stops and returns. Of those, heard closely, read shows
+about 10 an hour, and they hold nearly 9 in 10 of the stops: it learns from every place heard near a checked break so far
+(edges.json.gz). It's sure only of Limbaugh's by itself, so someone has to read the words either side of the rest. Needs
+numpy and scikit-learn.
 """
 import argparse
 import glob
@@ -23,11 +43,14 @@ import gzip
 import json
 import os
 import re
+import shutil
 import statistics
+import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BREAKS, SAMPLE = (os.path.join(ROOT, 'research', 'wemp', n) for n in ('breaks.json', 'talk_sample.json'))
+BREAKS, SAMPLE, LEARNED = (os.path.join(ROOT, 'research', 'wemp', n) for n in ('breaks.json', 'talk_sample.json', 'edges.json.gz'))
 THROUGH, ROUNDS = os.path.join(ROOT, 'research', 'library', 'wemptalk_*.json.gz'), os.path.join(ROOT, 'research', 'kotw', 'listen.json')
 SHOWS = ['c2c', 'deal', 'hendrie', 'imus', 'laporte', 'leykis', 'limbaugh', 'maxa', 'mitd', 'mitdbell', 'nye']
 SPANS = ((-30, -12), (-12, -5), (-5, -1), (0, 2), (1, 5), (5, 12), (12, 30))  # seconds from a second: what's before it and after it
@@ -37,6 +60,9 @@ SAME = ('maxa',)  # the same show clock every week, to a second or two: its earl
 BEFORE, AFTER, ENDS, LONGEST, LAP = 9, 10, 14, 38, 2  # seconds heard either side of a place, and at a recording's own start and end; the longest stretch, and what two of one place share
 COST, LOAD = 1.85, 25  # seconds a second of `around` takes to hear, and an entry to begin
 PAST = 24  # seconds a recording may run past the length the Archive lists
+SHOWN, SURE, ONE = .07, .75, 5  # how likely a place has to be to be read, and to be picked unread; places this many seconds apart are one break's
+APART = 1500  # seconds of a show with no stop that read points out: an hour with one break or none makes a long one
+FEW = .25  # of the places heard that aren't a break, this many are learned from
 
 
 def read(path):
@@ -177,6 +203,34 @@ def put(entries):
         f.write(now)
 
 
+def week(monday):
+    """The recordings a week plays that nobody has listened through, put into talk_sample.json, and the survey's parts for
+    them. The week is drafted from those before it, and any the catalog hasn't yet are drafted first, all in a scratch copy."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import ndlib
+    run = lambda *a: subprocess.run([sys.executable, *a], check=True, stdout=subprocess.PIPE, text=True).stdout  # noqa: E731
+    with tempfile.TemporaryDirectory() as tmp:
+        cat, sample = os.path.join(tmp, 'wemp.json'), os.path.join(tmp, 'sample.json')
+        for a, b in ((os.path.join(ROOT, 'catalog', 'wemp.json'), cat), (os.path.join(ROOT, 'research', 'wemp', 'clocks_sample.json'), sample)):
+            shutil.copyfile(a, b)
+        first, last = ndlib.date_week(ndlib.STARTS['wemp']), ndlib.date_week(monday)
+        for k in range(max([first, *(ndlib.date_week(w) + 1 for w in read(cat)['weeks'])]), last + 1):
+            print(run(os.path.join(ROOT, 'tools', 'wemp_week.py'), ndlib.week_date(k), '--catalog', cat, '--report', os.path.join(tmp, 'week.md'), '--drafts', os.path.join(tmp, 'drafts')).split('\n')[1])
+        told = run(os.path.join(ROOT, 'research', 'wemp', 'week_plan.py'), '--week', monday, '--drafts', os.path.join(tmp, 'drafts'), '--sample', sample, '--talk', SAMPLE)
+    print('to listen through:', ' '.join(p for p in json.loads(re.search(r'parts=(.*)', told)[1]) if p.startswith('wemptalk_')) or 'nothing new')
+
+
+def around(k, sh, spans):
+    """What to hear closely of a recording as a round's entries, [(seconds it takes, entry), ...], 170 s of it in one at most."""
+    out, cur = [], []
+    for s in [*spans, None]:
+        if cur and (s is None or sum(b - a for a, b in [*cur, s]) > 170):
+            out.append((LOAD + COST * sum(b - a for a, b in cur), [f'wemp-{sh}', k[0], {'file': k[1], 'around': cur}]))
+            cur = []
+        cur = cur + [s]
+    return out
+
+
 def plan(shares):
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
     from wemp_weekdays import NOT_THE_SHOW  # days that never air
@@ -185,20 +239,191 @@ def plan(shares):
     for k, x in known.items():
         if k in heard and heard[k]['sh'] in SAME:
             clock.setdefault(heard[k]['sh'], []).extend(edges(x))
+    asked = {(e[1], e[2]['file']) for r in read(ROUNDS) for e in r if e[0].startswith('wemp-') and 'around' in e[2]}
     entries = []
     for (i, f), x in heard.items():
-        if (i, f) in known or x['dt'] in NOT_THE_SHOW.get(x['sh'], ()):
+        if (i, f) in known or (i, f) in asked or x['dt'] in NOT_THE_SHOW.get(x['sh'], ()):
             continue
-        cur = []
-        for s in [*stretches(clock.get(x['sh']) or likely(finder, x, LEAST.get(x['sh'], .03)), x['secs']), None]:
-            if cur and (s is None or sum(b - a for a, b in [*cur, s]) > 170):
-                entries.append((LOAD + COST * sum(b - a for a, b in cur), [f"wemp-{x['sh']}", i, {'file': f, 'around': cur}]))
-                cur = []
-            cur = cur + [s]
+        entries += around((i, f), x['sh'], stretches(clock.get(x['sh']) or likely(finder, x, LEAST.get(x['sh'], .03)), x['secs']))
     if not entries:
-        print('nothing to hear: every recording listened through is in breaks.json')
+        print('nothing to hear: every recording listened through is in breaks.json, or in a round already')
         return
     put(dealt(entries, shares))
+
+
+def hear(path, shares):
+    """PLACES.txt's lines as a round of their own."""
+    import edges as E
+    heard, entries = through(), []
+    with open(path, encoding='utf-8') as f:
+        for line in filter(None, map(str.strip, f)):
+            name, _, spans = line.rpartition(': ')
+            its = [k for k in heard if name in k[1]]
+            if len(its) != 1:
+                sys.exit(f'{name}: {len(its)} recordings listened through have that in their names')
+            spans = [[E.clock(t) for t in s.split('-')] for s in spans.split()]
+            if long := [s for s in spans if not 0 < s[1] - s[0] <= LONGEST]:
+                sys.exit(f'{name}: from a second to a later one, {LONGEST} s apart at most, not {long}')
+            entries += around(its[0], heard[its[0]]['sh'], spans)
+    put(dealt(entries, shares))
+
+
+def logs(run, folder):
+    """The logs of a round's finished shares, through GitHub's own tool, a file a share."""
+    import subprocess
+    ask = lambda path: subprocess.run(['gh', 'api', f'repos/{{owner}}/{{repo}}/actions/{path}'], capture_output=True, check=True, cwd=ROOT).stdout  # noqa: E731
+    os.makedirs(folder, exist_ok=True)
+    shares = [j for j in json.loads(ask(f'runs/{run}/jobs?per_page=100'))['jobs'] if 'listen_' in j['name']]
+    for j in shares:
+        if j['status'] == 'completed':
+            with open(os.path.join(folder, f"{j['id']}.log"), 'wb') as f:
+                f.write(ask(f"jobs/{j['id']}/logs"))
+    print(sum(j['conclusion'] == 'success' for j in shares), 'of', len(shares), 'shares done', *[f"{j['name']}: {j['conclusion']}" for j in shares if j['conclusion'] not in ('success', None)])
+
+
+def near(folder):
+    """What a round's logs in a folder heard of each recording listened through: {(item, file): [(stretch, its places)]}, in
+    order. A log cuts a long name short."""
+    import edges as E
+    names, out = list(through()), {}
+    for x in E.heard(sorted(glob.glob(os.path.join(folder, '*.log')))):
+        if k := next((k for k in names if k[0] == x['key'][0] and k[1].startswith(x['key'][1])), None):
+            out.setdefault(k, []).append((x, E.places(x)))
+    return {k: sorted(v, key=lambda s: s[0]['a']) for k, v in out.items()}
+
+
+def sure(rounds):
+    """How likely each place near()'s rounds heard is a stop, and a return: {(item, file): [(place, stretch, stop, return)]},
+    a place heard twice taken once, as learned from every place in edges.json.gz."""
+    import edges as E
+    import numpy as np
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    rows = read(LEARNED)['rows']
+    x, own = np.array([r[3] for r in rows], np.float32), np.array([r[1] or r[2] for r in rows], bool)
+    how = []
+    for what in (1, 2):
+        finder = HistGradientBoostingClassifier(max_iter=200, learning_rate=.06, max_leaf_nodes=15, min_samples_leaf=12, l2_regularization=1., random_state=0)
+        how.append(finder.fit(x, np.array([r[what] for r in rows], bool), sample_weight=np.where(own, 1, 1 / FEW)))
+    out = {}
+    for k, its in rounds.items():
+        got = []
+        for s, ps in its:
+            if ps:
+                stop, back = (h.predict_proba(np.array([E.measures(s, p, ps) for p in ps], np.float32))[:, 1] for h in how)
+                got += [(p, s, float(a), float(b)) for p, a, b in zip(ps, stop, back, strict=True) if not any(abs(q['a'] - p['a']) < .1 for q, *_ in got)]
+        out[k] = sorted(got, key=lambda g: g[0]['a'])
+    return out
+
+
+def show(folder, picks):
+    """Each recording's likely places to read, and picks: a line each, with the sure ones."""
+    if os.path.exists(picks):
+        sys.exit(f'{picks} is there already: name another, so that no line put right in it is lost')
+    import edges as E
+    rounds, heard, lines = near(folder), through(), []
+    for k, places in sorted(sure(rounds).items(), key=lambda kv: (heard[kv[0]]['sh'], heard[kv[0]]['dt'], kv[0])):
+        f, taken = heard[k], []
+        for g in sorted(places, key=lambda g: -max(g[2:])):  # the likeliest of each few seconds
+            if max(g[2:]) >= SHOWN and not any(abs(g[0]['a'] - h[0]['a']) < ONE for h in taken):
+                taken.append(g)
+        taken.sort(key=lambda g: g[0]['a'])
+        print(f"\n== {f['sh']} {f['dt']} {k[1]} {E.stamp(f['secs'])}")
+        words = [w for s, _ in rounds[k] for w in s['w']]
+        print('   opens:', ' '.join(str(w[2]) for w in words[:12]), '| ends:', ' '.join(str(w[2]) for w in words[-14:]), f"@ {E.stamp(words[-1][1])}" if words else '')
+        mine, last = [], 0
+        for p, s, a, b in taken:
+            stop, back = E.settle(s, p)
+            if min(a, b) >= SURE:
+                mine.append(E.stamp(stop))
+            before, after = E.said(s, p)
+            print(f"  {'*' if min(a, b) >= SURE else ' '} {a:.2f}/{b:.2f} {E.stamp(stop):>9}>{E.stamp(back)} {'quiet' if p['quiet'] else 'join '} {p['b'] - p['a']:4.1f} s, nobody for {p['gone']:.1f}+{p['next']:.1f}{' THROUGH' if p['through'] else ''}, "
+                  f"music {p['mb']}/{p['ma']} | {before[-60:]} || {after[:60]}")
+            if a >= .3:
+                if stop - last > APART:
+                    print(f'    ({(stop - last) / 60:.0f} minutes with no likely stop before this one)')
+                last = back
+        if f['secs'] - last > APART:
+            print(f"    ({(f['secs'] - last) / 60:.0f} minutes with no likely stop to the end)")
+        lines.append(f"{k[1]}: {' '.join(mine)}")
+    with open(picks, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
+    print(f'\n{len(lines)} recordings; {picks} has a line for each')
+
+
+def close(folder, name, *times):
+    """The words and the levels around each of these times, in the recording whose name has name in it."""
+    import edges as E
+    rounds = {k: v for k, v in near(folder).items() if name in k[1]}
+    for k, its in rounds.items():
+        for t in times:
+            xs = [s for s, _ in its if s['a'] <= E.clock(t) <= s['b']]
+            print(f'\n== {k[1]} {t}' + ('' if xs else ': not heard'))
+            if xs:
+                print('\n'.join(E.closer(max(xs, key=lambda x: min(E.clock(t) - x['a'], x['b'] - E.clock(t))), E.clock(t))))
+
+
+def pairs(times, places, secs):
+    """A line of PICKS.txt's times as breaks, [[stop, return], ...]: each time stands for the place nearest it, of [(stop,
+    return), ...], a stop by its stop and a return by its return; secs is how long the recording is."""
+    import edges as E
+
+    def nearest(time, side):
+        at = E.clock(time)
+        got = min(places, key=lambda p: abs(p[side] - at))
+        assert abs(got[side] - at) <= .6, f'nothing within 0.6 s of {time}'
+        return got
+
+    def one(time, side):
+        return (0, 0) if time == '0' else (secs, secs) if time == 'end' else (E.clock(time[1:]),) * 2 if time[0] == '=' else nearest(time, side)
+
+    out = []
+    for time in times.split():
+        stop, _, back = time.partition('>')
+        out.append([one(stop, 0)[0], one(back, 1)[1] if back else one(stop, 0)[1]])
+    return out
+
+
+def pick(folder, picks, path):
+    """PICKS.txt's lines as NEW.json's breaks, each at the seconds of the place nearest it."""
+    import edges as E
+    rounds, heard, out = near(folder), through(), {}
+    with open(picks, encoding='utf-8') as f:
+        lines = [re.match(r'(.*\.\w+):(?: (.*))?$', line.strip()).groups('') for line in f if line.strip()]
+    for name, times in lines:
+        k = next(k for k in rounds if k[1] == name)
+        secs = heard[k]['secs']
+        try:
+            its = pairs(times, [E.settle(s, p) for s, ps in rounds[k] for p in ps], secs)
+        except AssertionError as why:
+            sys.exit(f'{name}: {why}')
+        out.setdefault(k[0], {})[k[1]] = {'d': secs, 'set': its}
+        ends = [0, *(t for p in its for t in p), secs]
+        long = max(b - a for a, b in zip(ends[::2], ends[1::2], strict=True))
+        print(f"{name}: {len(its)} breaks{f', {long / 60:.0f} MINUTES WITH NO STOP' if long > APART else ''}")
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+
+
+def learn(folder, path):
+    """What a round heard of NEW.json's recordings, put with what read learns from: each place's measures, and whether the show
+    stops there or comes back; of the places that are neither, FEW."""
+    import edges as E
+    import numpy as np
+    heard, rng, rows = through(), np.random.default_rng(1), read(LEARNED)['rows'] if os.path.exists(LEARNED) else []
+    new = {(i, f): x for i, fs in read(path).items() if i != '_' for f, x in fs.items()}
+    for k, its in near(folder).items():
+        if k not in new:
+            continue
+        for s, ps in its:
+            for p in ps:
+                at = lambda t, p=p: p['a'] - .3 <= t <= p['b'] + .3  # noqa: E731
+                stop, back = any(a > .05 and at(a) for a, _ in new[k]['set']), any(b < new[k]['d'] - .05 and at(b) for _, b in new[k]['set'])
+                if stop or back or rng.random() < FEW:
+                    rows.append([f"{heard[k]['sh']}/{heard[k]['dt']}", int(stop), int(back), E.measures(s, p, ps)])
+    text = json.dumps({'rows': rows}, separators=(',', ':')).replace('.0,', ',').replace('.0]', ']')
+    with open(LEARNED, 'wb') as f:
+        f.write(gzip.compress(text.encode(), 9, mtime=0))
+    print(len(rows), 'places to learn from')
 
 
 def spell(path, shares):
@@ -255,17 +480,26 @@ def add(path):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('do', choices=('plan', 'spell', 'look', 'add'))
+    ap.add_argument('do', choices=('week', 'plan', 'logs', 'read', 'close', 'hear', 'pick', 'spell', 'look', 'add'))
     ap.add_argument('files', nargs='*')
     ap.add_argument('--shares', type=int, default=14, help='survey parts to deal the round to, up to 20')
     a = ap.parse_args()
-    if a.do == 'plan':
+    wants = {'week': (1,), 'plan': (0,), 'logs': (2,), 'read': (2,), 'close': range(3, 99), 'hear': (1,), 'pick': (3,), 'spell': (1,), 'add': (1, 2)}
+    if a.do in wants and len(a.files) not in wants[a.do]:
+        sys.exit(f'{a.do}: see the top of this file for what to name')
+    if a.do == 'week':
+        week(a.files[0])
+    elif a.do == 'plan':
         plan(a.shares)
     elif a.do == 'look':
         look(a.files)
-    elif len(a.files) != 1:
-        sys.exit(f'{a.do}: name one file')
-    elif a.do == 'spell':
-        spell(a.files[0], a.shares)
-    else:
+    elif a.do == 'close':
+        close(*a.files)
+    elif a.do in ('hear', 'spell'):
+        {'hear': hear, 'spell': spell}[a.do](a.files[0], a.shares)
+    elif a.do == 'add':
         add(a.files[0])
+        if a.files[1:]:
+            learn(a.files[1], a.files[0])
+    else:
+        {'logs': logs, 'read': show, 'pick': pick}[a.do](*a.files)

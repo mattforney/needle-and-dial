@@ -387,6 +387,19 @@ def relaid(slots, breaks):
     return done
 
 
+def long_breaks(slot, over=900):
+    """The breaks of a day laid out by the second that last longer than over: [(seconds into the slot, seconds long), ...]. A
+    show played straight through an hour with no stop of its own leaves one."""
+    out, end = [], None
+    for p in slot['p']:
+        _, secs, _, *cut = p['e'].split('|')
+        a, b = [float(x) if x else None for x in (*cut, '', '')[:2]]
+        if end is not None and p['due'] - end > over:
+            out.append((end, p['due'] - end))
+        end = p['due'] + (float(secs) if b is None else b) - (a or 0)
+    return out
+
+
 def exact(x):
     """A position for a piece's line to the hundredth of a second, where a break was placed to it."""
     return f'{x:.2f}'.rstrip('0').rstrip('.')
