@@ -3549,5 +3549,15 @@
 ["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 3.mp3", "around": [[0, 14], [601, 632], [742, 761]]}],
 ["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 1.mp3", "around": [[2241, 2255], [2505, 2543], [2541, 2547.5]]}],
 ["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 2.mp3", "around": [[2325, 2362.9]]}]
+],
+[
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 1.mp3", "spelled": [[863.2, "stop"], [863.23, "return"], [1271.5, "stop"], [1271.52, "return"], [2229.68, "stop"], [2229.7, "return"], [2523.46, "stop"]]}],
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 2.mp3", "spelled": [[654.48, "stop"], [660.9, "return"], [1087.02, "stop"], [1087.03, "return"], [1885.0, "stop"], [1885.02, "return"], [2338.86, "stop"]]}],
+["wemp-hendrie", "phil-hendrie-show-2000-02-18-hour-1", {"file": "Phil Hendrie Show - 2000-01-12 - Hour 3.mp3", "spelled": [[607.41, "stop"], [607.97, "return"], [1069.24, "stop"], [1069.26, "return"], [1886.33, "stop"], [1886.34, "return"], [2311.06, "stop"]]}],
+["wemp-mitd", "Heather-Wade-2018-Archive", {"file": "2018/20180110 - Christine George - Paranormal Connections.mp3", "spelled": [[7839.34, "stop"], [7839.36, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis-2005-01-11_Hr2-AbortionRegretProtest.mp3", "spelled": [[1878.13, "stop"], [1878.16, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis-2005-01-11_Hr4-DisasterVideos.mp3", "spelled": [[850.39, "stop"], [850.41, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis-2005-01-12_Hr3-FemaleLeykisHaters.mp3", "spelled": [[998.6, "stop"], [998.64, "return"]]}],
+["wemp-c2c", "ultimate-ultimate-art-bell-collection", {"file": "1999-01-12 - Coast to Coast AM with Art Bell - Stuart Rodman - Y2k Power Grid Problems.mp3", "spelled": [[5658.56, "stop"], [5658.58, "return"]]}]
 ]
 ]
