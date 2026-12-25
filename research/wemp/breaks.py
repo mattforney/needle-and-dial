@@ -14,7 +14,8 @@ week's recordings listened through (research/library/wemptalk_<n>.json.gz) to ea
     python3 research/wemp/breaks.py read DIR PICKS.txt    # what's likely a break in each recording it heard, to read; and a
                                                           # line a recording to put right, the sure ones already in it
     python3 research/wemp/breaks.py close DIR NAME TIME   # one place closer up, in the recording whose name has NAME in it: every
-                                                          # word with its time, and how loud the voices and the rest are
+                                                          # word with its time, and how loud the voices and the rest are; or, of
+                                                          # 18:12-18:48, its quiet spells, however short, after a finished line
     python3 research/wemp/breaks.py hear PLACES.txt       # a round of more places to hear as closely, a line a recording
     python3 research/wemp/breaks.py pick DIR PICKS.txt NEW.json   # those lines as breaks, to the hundredth of a second
     python3 research/wemp/breaks.py spell NEW.json        # a round that spells out both sides of each stop and return in NEW.json
@@ -393,14 +394,18 @@ def show(folder, picks):
 
 
 def close(folder, name, *times):
-    """The words and the levels around each of these times, in the recording whose name has name in it."""
+    """The words and the levels around each of these times, in the recording whose name has name in it; of a time to a time, its
+    quiet spells."""
     import edges as E
     rounds = {k: v for k, v in near(folder).items() if name in k[1]}
     for k, its in rounds.items():
         for t in times:
-            xs = [s for s, _ in its if s['a'] <= E.clock(t) <= s['b']]
+            first, last = E.clock(t.split('-')[0]), E.clock(t.split('-')[-1])
+            xs = [s for s, _ in its if s['a'] <= last and first <= s['b']]
             print(f'\n== {k[1]} {t}' + ('' if xs else ': not heard'))
-            if xs:
+            if xs and last > first:
+                print('\n'.join(dict.fromkeys(line for x in xs for line in E.spells(x, first, last))))
+            elif xs:
                 print('\n'.join(E.closer(max(xs, key=lambda x: min(E.clock(t) - x['a'], x['b'] - E.clock(t))), E.clock(t))))
 
 
