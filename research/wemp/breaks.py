@@ -6,7 +6,8 @@ week's recordings listened through (research/library/wemptalk_<n>.json.gz) to ea
     python3 research/wemp/breaks.py week 2027-01-25       # the recordings WEMP plays that week, drafted ahead of time in a
                                                           # scratch copy, put in talk_sample.json to be listened through
     python3 research/wemp/breaks.py plan [--shares 14]    # the likely places in every recording listened through and not in
-                                                          # breaks.json yet, as a round for the end of research/kotw/listen.json
+                                                          # breaks.json or an earlier round yet, as a round for the end of
+                                                          # research/kotw/listen.json
     python3 research/wemp/breaks.py logs RUN DIR          # that round's logs, once the survey has run it, a file a share
     python3 research/wemp/breaks.py read DIR PICKS.txt    # what's likely a break in each recording it heard, to read; and a
                                                           # line a recording to put right, the sure ones already in it
@@ -224,9 +225,10 @@ def plan(shares):
     for k, x in known.items():
         if k in heard and heard[k]['sh'] in SAME:
             clock.setdefault(heard[k]['sh'], []).extend(edges(x))
+    asked = {(e[1], e[2]['file']) for r in read(ROUNDS) for e in r if e[0].startswith('wemp-') and 'around' in e[2]}
     entries = []
     for (i, f), x in heard.items():
-        if (i, f) in known or x['dt'] in NOT_THE_SHOW.get(x['sh'], ()):
+        if (i, f) in known or (i, f) in asked or x['dt'] in NOT_THE_SHOW.get(x['sh'], ()):
             continue
         cur = []
         for s in [*stretches(clock.get(x['sh']) or likely(finder, x, LEAST.get(x['sh'], .03)), x['secs']), None]:
@@ -235,7 +237,7 @@ def plan(shares):
                 cur = []
             cur = cur + [s]
     if not entries:
-        print('nothing to hear: every recording listened through is in breaks.json')
+        print('nothing to hear: every recording listened through is in breaks.json, or in a round already')
         return
     put(dealt(entries, shares))
 
