@@ -345,8 +345,8 @@ catalogs hold no weeks yet.
   in the first that starts within eight minutes after: a show is stopped only where it takes a break itself (Matt's marks
   on KOTW's first clips, 23 Dec 2026). A show marked `nn`, a ball game, carries none of it, as a real station's games
   preempt the network: the legal ID on the hour, and the news again once the game is over. A newscast that sign-on or
-  sign-off would cut doesn't play. KOTW's line doesn't name its newscast yet: it waits for KOTW News's recorded opens and
-  closes and its first week of copy.
+  sign-off would cut doesn't play. KOTW's line doesn't name its newscast yet: that goes in with its start date, Monday 11
+  January 2027 (Matt's pick of 25 Dec 2026), once he's OK'd its opens, its closes and its first week of news.
 
   **A show on its own points** (Matt's calls of 11 and 12 Dec 2026: real clocks can't be had for shows long off the
   air, so measure the recordings and make our own). Where a slot's pieces carry `due`, the seconds after the slot's
