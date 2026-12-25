@@ -3745,5 +3745,24 @@
 ["wemp-leykis", "TomLeykis", {"file": "Leykis20040123_Hr4.openPhones.mp3", "around": [[1978, 1999], [2116, 2150.8]]}],
 ["wemp-limbaugh", "rush-limbaugh-radio-show-2010-01-19", {"file": "rush-limbaugh-radio-show-2010-01-19-hour-2.mp3", "around": [[2235.8, 2273.8]]}],
 ["wemp-limbaugh", "rush-limbaugh-radio-show-2010-01-18", {"file": "rush-limbaugh-radio-show-2010-01-18-hour-2.mp3", "around": [[2235.6, 2273.6]]}]
+],
+[
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040122_Hr1.deadEndMarriage.mp3", "around": [[0, 14], [499, 537], [535, 554], [907, 926], [1144, 1182], [1566, 1600]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040122_Hr2.successStories.mp3", "around": [[0, 14], [169, 188], [449, 468], [473, 492], [642, 661], [1027, 1046], [1112, 1143], [1538, 1557]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040122_Hr3.101.mp3", "around": [[0, 14], [380, 399], [699, 734], [1114, 1151], [1464, 1500], [1888, 1917]]}],
+["wemp-imus", "kcaa-imus-20100122", {"file": "kcaa-imus-20100122.mp3", "around": [[346.0, 374.0], [372.0, 400.0], [2268.0, 2294.0], [2996.0, 3024.0], [3358.0, 3386.0], [3958.0, 3986.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040122_Hr4.101.mp3", "around": [[0, 14], [700, 738], [736, 742], [1068, 1087], [1117, 1136], [1240, 1259], [1727, 1757]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040122_Hr1.deadEndMarriage.mp3", "around": [[2031, 2069], [2067, 2077], [2145, 2183]]}],
+["wemp-imus", "kcaa-imus-20100122", {"file": "kcaa-imus-20100122.mp3", "around": [[4438.0, 4466.0], [5100.0, 5128.0], [5638.0, 5656.0], [6978.0, 6994.0]]}],
+["wemp-imus", "kcaa-imus-20100119", {"file": "kcaa-imus-20100119.mp3", "around": [[1796.0, 1824.0], [1822.0, 1850.0], [2147.0, 2161.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040122_Hr4.101.mp3", "around": [[1923, 1961], [1959, 1964], [2142.9, 2180.9]]}],
+["wemp-c2c", "ultimate-ultimate-art-bell-collection", {"file": "1997-01-21 - Coast to Coast AM with Art Bell - Open Lines.mp3", "around": [[3465.0, 3478.0], [3524.0, 3552.0], [3550.0, 3578.0], [4774.0, 4802.0], [4800.0, 4818.0], [6068.0, 6096.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040122_Hr3.101.mp3", "around": [[2107, 2145], [2143, 2163.6]]}],
+["wemp-imus", "kcaa-imus-20100118", {"file": "kcaa-imus-20100118.mp3", "around": [[3236.0, 3264.0], [4766.0, 4794.0]]}],
+["wemp-deal", "bexe9pbrqz6ay2wdb81f0y1hahbbqeuc7f6mjwxp", {"file": "rxt3knzq9kksdmw-8109968.mp3", "around": [[540.0, 560.0], [754.0, 782.0], [1466.0, 1486.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040122_Hr2.successStories.mp3", "around": [[1846, 1875], [2118, 2152.1]]}],
+["wemp-imus", "kcaa-imus-20100120", {"file": "kcaa-imus-20100120.mp3", "around": [[1098.0, 1126.0], [1124.0, 1138.0]]}],
+["wemp-imus", "kcaa-imus-20100121", {"file": "kcaa-imus-20100121.mp3", "around": [[3952.0, 3978.0]]}],
+["wemp-c2c", "ultimate-ultimate-art-bell-collection", {"file": "1997-01-21 - Coast to Coast AM with Art Bell - Open Lines.mp3", "around": [[6094.0, 6122.0]]}]
 ]
 ]
