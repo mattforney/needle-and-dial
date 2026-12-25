@@ -178,6 +178,8 @@ def put(entries):
 
 
 def plan(shares):
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    from wemp_weekdays import NOT_THE_SHOW  # days that never air
     known, heard = checked(), through()
     finder, clock = learned(heard, known), {}
     for k, x in known.items():
@@ -185,7 +187,7 @@ def plan(shares):
             clock.setdefault(heard[k]['sh'], []).extend(edges(x))
     entries = []
     for (i, f), x in heard.items():
-        if (i, f) in known:
+        if (i, f) in known or x['dt'] in NOT_THE_SHOW.get(x['sh'], ()):
             continue
         cur = []
         for s in [*stretches(clock.get(x['sh']) or likely(finder, x, LEAST.get(x['sh'], .03)), x['secs']), None]:
@@ -193,6 +195,9 @@ def plan(shares):
                 entries.append((LOAD + COST * sum(b - a for a, b in cur), [f"wemp-{x['sh']}", i, {'file': f, 'around': cur}]))
                 cur = []
             cur = cur + [s]
+    if not entries:
+        print('nothing to hear: every recording listened through is in breaks.json')
+        return
     put(dealt(entries, shares))
 
 
