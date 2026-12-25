@@ -546,7 +546,8 @@ promo newyear-greeting: Happy New Year from sixty-nine twenty-five. Still no lic
 
 # 840 (Matt's calls of 9 and 10 Dec 2026): WEMP, News/Talk 840, New York, at night, and KOTW, Hometown Radio 840, a
 # daytimer in Ottumwa, Iowa, by day. Voices cast and every line kept on 10 Dec, from the voice audition
-# (tools/voices/840-draft.json). Ottumwa, Wapello and Des Moines are said as locals say them.
+# (tools/voices/840-draft.json). Ottumwa, Wapello and Des Moines are said as locals say them: Wapello is WAH-puh-lo, in the
+# University of Iowa's guide to Iowa's names and Iowa Public Radio's (it was wuh-PELL-oh until 25 Dec 2026).
 == wemp am_liam eight-forty
 legal: WEMP New York. News Talk eight-forty.
 legal: News Talk eight-forty. WEMP New York.
@@ -561,7 +562,7 @@ trouble: News Talk eight-forty, WEMP. We're experiencing technical difficulties.
 == kotw af_river eight-forty
 city: Ottumwa
 pron: Ottumwa /ətˈʌmwə/
-pron: Wapello /wəpˈɛlO/
+pron: Wapello /wˈɑpəlˌO/
 pron: Des Moines /dəmˈYn/
 legal: KOTW Ottumwa. Hometown Radio, eight-forty.
 legal: Hometown Radio, eight-forty. KOTW Ottumwa.
@@ -762,7 +763,9 @@ wxclose 1134: It's eleven thirty-four. Next news in thirty minutes. I'm Joanna S
 
 == news kotwnews am_fenrir
 city: Ottumwa
-pron: Wapello /wəpˈɛlO/
+pron: Ottumwa /ətˈʌmwə/
+pron: Wapello /wˈɑpəlˌO/
+pron: Des Moines /dəmˈYn/
 open: KOTW News, I'm Dale Ostrander. These are today's top stories.
 close: I'm Dale Ostrander, Hometown Radio, eight-forty, KOTW News.
 wxopen: The KOTW forecast for Wapello County.
