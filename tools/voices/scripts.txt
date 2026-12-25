@@ -677,10 +677,10 @@ after dial: Those deals are long gone, so please don't call.
 # "== news KEY voice", then the newscast's own lines, recorded once and reused every day, around the day's stories:
 #   open, close:      the newscast's opens and closes; a newscast that gives the time (WEMP News, Eastern) has one for
 #                     each half hour, "open 702" read "seven oh two", on a twelve-hour clock, the same at 7 AM and 7 PM
-#   wxopen, wxclose:  its weather's, after it, read by its anchor; the closes give the time too
+#   wxopen, wxclose:  its weather's, after it, read by its anchor; WEMP News's closes give the time too
 # Each newscast opens with its sounder (tools/jingles/jingles.json): NND News Radio's under Claire Whitmore's open, WEMP
-# News's before Joanna Sterling's. The renderer checks each block: an open names the service and its anchor, a time is
-# said in words, and every half hour has its lines.
+# News's before Joanna Sterling's, KOTW News's before Dale Ostrander's. The renderer checks each block: an open names the
+# service and its anchor, a weather close who signs it, a time is said in words, and every half hour has its lines.
 == news nnd af_sarah
 open: NND News Radio, I'm Claire Whitmore.
 close: This is NND News Radio.
@@ -759,3 +759,11 @@ wxclose 1106: It's eleven oh six. Next news in thirty minutes. I'm Joanna Sterli
 open 1131: WEMP News, I'm Joanna Sterling. It's eleven thirty-one, here are our top stories.
 close 1132: It's eleven thirty-two, weather next.
 wxclose 1134: It's eleven thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+
+== news kotwnews am_fenrir
+city: Ottumwa
+pron: Wapello /wəpˈɛlO/
+open: KOTW News, I'm Dale Ostrander. These are today's top stories.
+close: I'm Dale Ostrander, Hometown Radio, eight-forty, KOTW News.
+wxopen: The KOTW forecast for Wapello County.
+wxclose: That's your forecast from Hometown Radio, eight-forty, KOTW.
