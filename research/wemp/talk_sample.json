@@ -402,4 +402,9 @@
 {"name": "mitd, 2018-01-24", "hours": 3.2, "files": [
 {"sh": "mitd", "dt": "2018-01-24", "i": "Heather-Wade-2018-Archive", "f": "2018/20180124 - MITD - Luigi Sciambarella - Altered States and Lucid Dreams.mp3", "d": 11605}]},
 {"name": "mitd, 2018-01-30", "hours": 3.2, "files": [
-{"sh": "mitd", "dt": "2018-01-30", "i": "Heather-Wade-2018-Archive", "f": "2018/20180130 - MITD - Michael Cremo - Forbidden Archaeology.mp3", "d": 11531}]}]}
+{"sh": "mitd", "dt": "2018-01-30", "i": "Heather-Wade-2018-Archive", "f": "2018/20180130 - MITD - Michael Cremo - Forbidden Archaeology.mp3", "d": 11531}]},
+{"name": "leykis, 2004-01-27", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-01-27", "i": "TomLeykis", "f": "Leykis20040127_Hr1.valentines.mp3", "d": 2155},
+{"sh": "leykis", "dt": "2004-01-27", "i": "TomLeykis", "f": "Leykis20040127_Hr2.careerWomen.mp3", "d": 2118},
+{"sh": "leykis", "dt": "2004-01-27", "i": "TomLeykis", "f": "Leykis20040127_Hr3.bobbySlaten.mp3", "d": 2122},
+{"sh": "leykis", "dt": "2004-01-27", "i": "TomLeykis", "f": "Leykis20040127_Hr4.womensSports.mp3", "d": 2137}]}]}

@@ -89,7 +89,8 @@ with open(os.path.join(ROOT, 'research', 'wemp', 'cuts.json'), encoding='utf-8')
     CUTS = {k: v for k, v in json.load(_f).items() if k != '_'}
 # Days never picked, by show: their recordings aren't the show at all, or not that day's
 NOT_THE_SHOW = {'imus': {'2010-01-01': "KCAA's own programming that New Year's Day, none of it Imus (Matt heard it, 13 Dec 2026)"},
-                'hendrie': {'2010-01-13': 'its second hour is the third of the day before, the same recording second for second'}}
+                'hendrie': {'2010-01-13': 'its second hour is the third of the day before, the same recording second for second'},
+                'leykis': {'2003-01-28': 'two of its three files are the same hour, and one hour more is short of a day'}}
 MARK_SLACK = 3  # a break cut out of a recording is found again by the recurring stretch that ends at it, as long as it but for this
 JOIN_SNAP = 1.0  # a break cut out of a recording this near past the end of a cut is at it
 UNHEARD_AD = 10  # a recurring stretch this long, of a kind Matt hasn't heard, that other mornings have too: an ad not yet heard
