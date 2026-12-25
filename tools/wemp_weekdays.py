@@ -87,8 +87,9 @@ SPARE = 900  # the show again from the top runs this much past what the slot hol
 # Stretches of a recording that don't air, by item and file (a best-of's ads: Matt's call of 12 Dec 2026)
 with open(os.path.join(ROOT, 'research', 'wemp', 'cuts.json'), encoding='utf-8') as _f:
     CUTS = {k: v for k, v in json.load(_f).items() if k != '_'}
-# Days never picked, by show: their recordings aren't the show at all, or not that day's
-NOT_THE_SHOW = {'imus': {'2010-01-01': "KCAA's own programming that New Year's Day, none of it Imus (Matt heard it, 13 Dec 2026)"},
+# Days never picked, by show: their recordings aren't the show at all, or not that day's, or have lost too much of it
+NOT_THE_SHOW = {'imus': {'2010-01-01': "KCAA's own programming that New Year's Day, none of it Imus (Matt heard it, 13 Dec 2026)",
+                         '2010-02-11': 'KCAA lost him for his first 17 minutes that morning, to dead air and then music, so 23 minutes of its first hour are his'},
                 'hendrie': {'2010-01-13': 'its second hour is the third of the day before, the same recording second for second'},
                 'leykis': {'2003-01-28': 'two of its three files are the same hour, and one hour more is short of a day'}}
 MARK_SLACK = 3  # a break cut out of a recording is found again by the recurring stretch that ends at it, as long as it but for this

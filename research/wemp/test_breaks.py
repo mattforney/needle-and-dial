@@ -4,9 +4,9 @@
 enough and overlapping; a round is dealt so that research/kotw/listen.py's shares have about as much to do each; breaks
 put into breaks.json leave the rest as it was, and ones out of order are refused; a stop with a word across it, or one
 the voice runs on past, is shown, and one in a silence isn't; and in a stretch heard closely (research/wemp/edges.py) a
-silence between two tunes and a cut from one to another are found, at their seconds, with the words either side, and a
-time written down stands for the nearest of them; more places can be asked for, by a recording's name; and two recordings
-of a show that hold the same audio are named.  Needs numpy.
+silence between two tunes and a cut from one to another are found, at their seconds, with the words either side, a time
+written down stands for the nearest of them, and a pause too short to be one is listed after a finished line; more places
+can be asked for, by a recording's name; and two recordings of a show that hold the same audio are named.  Needs numpy.
 python3 research/wemp/test_breaks.py
 """
 import contextlib
@@ -123,6 +123,12 @@ with tempfile.TemporaryDirectory() as tmp:
     check(E.said(got[0], still[0]) == ("We'll be right back.", 'Welcome back.') and still[0]['gone'] > 2.5 and 8 < still[0]['next'] < 9, f'and what is said either side of it: {E.said(got[0], still[0])}, {still[0]}')
     lines = E.closer(got[0], 118.3, .6)
     check(lines == ['Welcome<1:58.10>', '   1:57.72 voices 80 80 22 23 22 22 22 22 23', '             rest 29 29 29 30 29 29 29 29 29'], f'one moment closer up, its words and its levels: {lines}')
+    faint = {**got[0], 'v': got[0]['v'].copy(), 'm': got[0]['m'].copy()}
+    for t in (19 * E.FRAMES, 20 * E.FRAMES):  # a pause of 0.12 s after a word, and one after the line it's in
+        faint['v'][t:t + 3], faint['m'][t:t + 3] = 80, 34
+    lines = E.spells(faint, 108, 124)
+    check([line.split(',')[0] + line[line.index(' |'):] for line in lines] == ["1:49.00 to 1:49.60 | We'll be right back. || Welcome back.", '2:00.00 to 2:00.12 | Welcome back. || '], f'its quiet spells, a short one only after a finished line: {lines}')
+    check([p['a'] for p in E.places(faint) if p['quiet']] == [109], 'too faint a one to be a place by itself')
     check({len(E.measures(got[0], p, its)) for p in its} == {20 + 4 * len(E.CUES) + len(E.SHOWS)}, 'as many measures of each')
 
     # The same audio under two dates: 25 minutes of the first are in the second, louder, and none of either is in the third
