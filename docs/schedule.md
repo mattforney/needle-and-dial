@@ -404,8 +404,10 @@ catalogs hold no weeks yet.
   (`research/library/<show>.json.gz`, branch `stations-survey-6`): the same date in a year sharing the calendar (1998's
   first, then 2009's and 2015's for 2026); else the same weekday within three days of the date, an original before a
   repeat, the year nearest 1998 first; else the same weekday at the nearest time of year the show has (Gordon Deal's
-  playable mornings are June and July 2022's). A day counts with at least the show's least of it and no more than its
-  slot's hours and a quarter, no guest host named, and once. A day's recordings air whole but for the stretches
+  playable mornings are June and July 2022's, 29 of them, so from the week of 15 February 2027 they start over: the same
+  weekday's that aired longest ago, at least four weeks before; Matt's call of 25 Dec 2026, `wemp_points.OVER`). A day
+  counts with at least the show's least of it and no more than its slot's hours and a quarter, no guest host named, and
+  once. A day's recordings air whole but for the stretches
   `research/wemp/cuts.json` takes out (Matt's call of 12 Dec 2026: Tom Leykis's Christmas best-of of 26 Dec 2003 keeps
   the show and loses its ads; from his notes of 19 Dec 2026, each break of its first hour, from its exact break point to
   where the recording returns to Leykis, `research/wemp/leykis_heard.json`; and on the KLSX airchecks he hasn't heard,
@@ -496,11 +498,12 @@ catalogs hold no weeks yet.
   tests the draft; `research/wemp/weekends.md` is the beta's three weekends.
 - **Each week's draft** (`tools/wemp_week.py`; Matt's go-ahead of 19 Dec 2026). From WEMP's first week (its `start` in
   the station table), each week is drafted on its own, from the weeks before it in its catalog, taken as aired: the
-  three drafts run from that Monday alone with them (`--aired`), so no show's day that aired plays again (Art Bell's
-  nights one store, Heather Wade's another), and the week's Monday midnight hour goes on with the Midnight in the Desert
-  the week before aired on its Sunday. The week goes into `catalog/wemp.json` under its Monday once it passes its checks
-  (each slot within the week, none overlapping another, each show with its clock, no day aired before), and the weeks
-  before are left as they were. A week isn't drafted again once its snapshot is, nor while a later week drafted from it
+  three drafts run from that Monday alone with them (`--aired`), so no show's day that aired plays again but Gordon
+  Deal's (Art Bell's nights one store, Heather Wade's another), and the week's Monday midnight hour goes on with the
+  Midnight in the Desert the week before aired on its Sunday. The week goes into `catalog/wemp.json` under its Monday
+  once it passes its checks (each slot within the week, none overlapping another, each show with its clock, no day aired
+  before but as above), and the weeks before are left as they were. A week isn't drafted again once its snapshot is, nor
+  while a later week drafted from it
   is in the catalog. `research/wemp/week.md` is the last week drafted, for reading. Drafted one week at a time, a week's
   choices can differ from what one run over several weeks gives: the run picks the first week's Monday midnight hour
   after its own Sundays, and a week drafted alone picks it first, so its Sundays keep clear of it.
