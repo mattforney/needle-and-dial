@@ -3,6 +3,8 @@
 """Where WEMP's shows take their breaks, for research/wemp/breaks.json (docs/weekly.md, "Where its shows stop"): from a
 week's recordings listened through (research/library/wemptalk_<n>.json.gz) to each stop and return, checked.
 
+    python3 research/wemp/breaks.py week 2027-01-25       # the recordings WEMP plays that week, drafted ahead of time in a
+                                                          # scratch copy, put in talk_sample.json to be listened through
     python3 research/wemp/breaks.py plan [--shares 14]    # the likely places in every recording listened through and not in
                                                           # breaks.json yet, as a round for the end of research/kotw/listen.json
     python3 research/wemp/breaks.py logs RUN DIR          # that round's logs, once the survey has run it, a file a share
@@ -37,8 +39,11 @@ import gzip
 import json
 import os
 import re
+import shutil
 import statistics
+import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BREAKS, SAMPLE, LEARNED = (os.path.join(ROOT, 'research', 'wemp', n) for n in ('breaks.json', 'talk_sample.json', 'edges.json.gz'))
@@ -192,6 +197,23 @@ def put(entries):
     assert json.loads(now) == [*json.loads(was), entries]
     with open(ROUNDS, 'w', encoding='utf-8') as f:
         f.write(now)
+
+
+def week(monday):
+    """The recordings a week plays that nobody has listened through, put into talk_sample.json, and the survey's parts for
+    them. The week is drafted from those before it, and any the catalog hasn't yet are drafted first, all in a scratch copy."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import ndlib
+    run = lambda *a: subprocess.run([sys.executable, *a], check=True, stdout=subprocess.PIPE, text=True).stdout  # noqa: E731
+    with tempfile.TemporaryDirectory() as tmp:
+        cat, sample = os.path.join(tmp, 'wemp.json'), os.path.join(tmp, 'sample.json')
+        for a, b in ((os.path.join(ROOT, 'catalog', 'wemp.json'), cat), (os.path.join(ROOT, 'research', 'wemp', 'clocks_sample.json'), sample)):
+            shutil.copyfile(a, b)
+        first, last = ndlib.date_week(ndlib.STARTS['wemp']), ndlib.date_week(monday)
+        for k in range(max([first, *(ndlib.date_week(w) + 1 for w in read(cat)['weeks'])]), last + 1):
+            print(run(os.path.join(ROOT, 'tools', 'wemp_week.py'), ndlib.week_date(k), '--catalog', cat, '--report', os.path.join(tmp, 'week.md'), '--drafts', os.path.join(tmp, 'drafts')).split('\n')[1])
+        told = run(os.path.join(ROOT, 'research', 'wemp', 'week_plan.py'), '--week', monday, '--drafts', os.path.join(tmp, 'drafts'), '--sample', sample, '--talk', SAMPLE)
+    print('to listen through:', ' '.join(p for p in json.loads(re.search(r'parts=(.*)', told)[1]) if p.startswith('wemptalk_')) or 'nothing new')
 
 
 def plan(shares):
@@ -428,14 +450,16 @@ def add(path):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('do', choices=('plan', 'logs', 'read', 'close', 'pick', 'spell', 'look', 'add'))
+    ap.add_argument('do', choices=('week', 'plan', 'logs', 'read', 'close', 'pick', 'spell', 'look', 'add'))
     ap.add_argument('files', nargs='*')
     ap.add_argument('--shares', type=int, default=14, help='survey parts to deal the round to, up to 20')
     a = ap.parse_args()
-    wants = {'plan': (0,), 'logs': (2,), 'read': (2,), 'close': range(3, 99), 'pick': (3,), 'spell': (1,), 'add': (1, 2)}
+    wants = {'week': (1,), 'plan': (0,), 'logs': (2,), 'read': (2,), 'close': range(3, 99), 'pick': (3,), 'spell': (1,), 'add': (1, 2)}
     if a.do in wants and len(a.files) not in wants[a.do]:
         sys.exit(f'{a.do}: see the top of this file for what to name')
-    if a.do == 'plan':
+    if a.do == 'week':
+        week(a.files[0])
+    elif a.do == 'plan':
         plan(a.shares)
     elif a.do == 'look':
         look(a.files)
