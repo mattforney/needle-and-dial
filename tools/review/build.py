@@ -276,7 +276,7 @@ def news(a):
         pieces = []
         for key in (k for k in order if k in r['pieces']):
             p, (who, part) = r['pieces'][key], newscopy.PIECES[key]
-            o, c = ids[part] if who == 'wempnews' else ('open', 'close')
+            o, c = ids[part] if who == 'wempnews' else ('wxopen', 'wxclose') if part == 'wx' else ('open', 'close')
             pre, post = take(who, o), take(who, c)
             pre_file = ROOT / 'audio/sounders' / snd[(who, o)]['file'] if (who, o) in snd else ROOT / 'audio/announcements' / pre['file']
             pre_end = snd[(who, o)]['seconds'] if (who, o) in snd else pre['voice'][1]

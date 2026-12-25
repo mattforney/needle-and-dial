@@ -211,6 +211,8 @@ with tempfile.TemporaryDirectory() as tmp:
                 for k, says in (('wempnews-top', 'seven oh two'), ('kotwnews-day', "I'm Dale Ostrander")):
                     wt = next((x for x in d['days'][0]['pieces'] if x['key'] == k), None)
                     check(wt is None or (wt['sounder'] and says in wt['open'] and wt['len'] > 12), f"news {p}: {k} opens over its sounder, \"{says}\": {(wt or {}).get('open')}")
+                for x in (x for x in d['days'][0]['pieces'] if x['key'].endswith('-wx')):
+                    check('forecast' in x['open'].lower() and not x['sounder'], f"news {p}: {x['key']} opens as the weather does, not the news: {x['open']}")
         # another town's shows as KOTW introduces them, from a stand-in recording of its lines: every town, every year and
         # what's said after them heard, a breath apart (it mixes them too)
         sys.path.insert(0, str(ROOT / 'tools' / 'voices'))

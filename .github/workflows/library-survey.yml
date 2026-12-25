@@ -151,7 +151,7 @@ jobs:
         run: |
           if [[ "$PART" == clocks_* ]]; then python3 research/wemp/clocks.py "${PART#clocks_}"
           elif [[ "$PART" == stings_* ]]; then python3 research/wemp/stings.py "${PART#stings_}"
-          elif [[ "$PART" == kotwclocks_* ]]; then python3 research/kotw/measure.py "${PART#kotwclocks_}"
+          elif [[ "$PART" == kotwclocks_* ]]; then python3 research/kotw/measure.py "${PART#kotwclocks_}" --more
           elif [[ "$PART" == wemptalk_* ]]; then python3 research/kotw/measure.py "${PART#wemptalk_}" --sample research/wemp/talk_sample.json --as wemptalk --more
           elif [[ "$PART" == kotw_* ]]; then python3 research/kotw/programs.py "${PART#kotw_}"
           elif [[ "$PART" == listen_* ]]; then python3 research/kotw/listen.py "${PART#listen_}" "$SHARES"

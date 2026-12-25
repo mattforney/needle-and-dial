@@ -61,8 +61,8 @@ records again only the pieces with that name in them, and leaves every other rec
 Each piece runs to the most its slot leaves it, its longest open and close taken off: about 1:52 for NND News Radio at
 the top of the hour, 0:52 at the half hour, 1:48 and 0:47 for WEMP News, 0:49 for the weather, and 2:46 and 0:51 for
 KOTW's newscast and weather. Written to run just under that, at the anchors' own pace (Claire Whitmore reads about 158
-words a minute, Joanna Sterling about 178, and Dale Ostrander about 165): some 290 words, 135, 310, 135 and 140, and 455
-and 140. A piece can run shorter: it takes the time it needs, and the commercials before the weather take up the rest.
+words a minute, Joanna Sterling about 178, and Dale Ostrander about 181): some 290 words, 135, 310, 135 and 140, and 500
+and 155. A piece can run shorter: it takes the time it needs, and the commercials before the weather take up the rest.
 
     python3 tools/news/newscopy.py 2027-01-11..2027-01-17
 
