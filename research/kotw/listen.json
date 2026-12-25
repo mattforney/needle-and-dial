@@ -3846,5 +3846,24 @@
 ["wemp-hendrie", "phil-hendrie-show-2010-11-16", {"file": "Phil Hendrie Show - 2010-01-22 - Hour 2.mp3", "spelled": [[836.11, "stop"], [836.26, "return"], [1235.79, "stop"], [1235.98, "return"], [1570.35, "stop"], [1570.37, "return"]]}],
 ["wemp-hendrie", "phil-hendrie-show-2010-11-16", {"file": "Phil Hendrie Show - 2010-01-22 - Hour 3.mp3", "spelled": [[697.87, "stop"], [698.5, "return"], [1239.87, "stop"], [1240.3, "return"], [2001.95, "stop"], [2002.7, "return"]]}],
 ["wemp-leykis", "TomLeykis", {"file": "Leykis20040120_Hr2.notOutOfSystem.mp3", "spelled": [[1113.52, "stop"], [1113.55, "return"], [2117.27, "stop"]]}]
+],
+[
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040122_Hr4.101.mp3", "spelled": [[705.36, "stop"], [726.78, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040120_Hr2.notOutOfSystem.mp3", "around": [[778.0, 816.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040123_Hr3.openPhones.mp3", "around": [[1472.0, 1510.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis-2005-01-19_Hr4-KeepYourPawsOffMyPlate.mp3", "around": [[1848.0, 1886.0]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis-2005-01-19_Hr2-BadToBeFat.mp3", "spelled": [[660.75, "stop"], [688.62, "return"]]}],
+["wemp-c2c", "ultimate-ultimate-art-bell-collection", {"file": "1997-01-21 - Coast to Coast AM with Art Bell - Open Lines.mp3", "spelled": [[1110.03, "stop"], [1110.34, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040123_Hr3.openPhones.mp3", "spelled": [[1519.12, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis-2005-01-19_Hr4-KeepYourPawsOffMyPlate.mp3", "spelled": [[1894.4, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis-2005-01-19_Hr3-CatholicChurchProblems.mp3", "spelled": [[361.74, "stop"], [376.1, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040123_Hr3.openPhones.mp3", "spelled": [[1519.12, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040123_Hr3.openPhones.mp3", "spelled": [[1519.12, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040123_Hr3.openPhones.mp3", "spelled": [[1519.12, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040120_Hr3.armyInconvient.mp3", "spelled": [[622.07, "stop"], [645.95, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040123_Hr3.openPhones.mp3", "spelled": [[1519.12, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040123_Hr3.openPhones.mp3", "spelled": [[1519.12, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040123_Hr3.openPhones.mp3", "spelled": [[1519.12, "return"]]}],
+["wemp-leykis", "TomLeykis", {"file": "Leykis20040122_Hr3.101.mp3", "spelled": [[1122.62, "return"]]}]
 ]
 ]
