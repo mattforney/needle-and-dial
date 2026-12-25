@@ -120,6 +120,7 @@ for lens in ([700, 500, 500, 460], [600, 500, 420, 300, 340], [500, 400, 400, 40
     check(any(a <= 1860 and b - max(a, 1790) >= 180 for a, b in gaps), f'{lens}: a break at the half hour that holds its news: {gaps}')
 due, gaps = breaks_of([1400, 900, 700])
 check(abs(gaps[0][1] - gaps[0][0] - 90) <= 1 and abs(gaps[1][1] - gaps[1][0] - 90) <= 1, f'no room for the news at the half hour: the breaks alike: {gaps}')
+check(P.dues_of([765, 909, 242, 241]) == [360, 1466, 2716, 3299], f"no break a quarter of an hour long for the half hour's news: {P.dues_of([765, 909, 242, 241])}")
 check(P.dues_of([2000]) == [360] and P.dues_of([600] * 5) == [360, 1020, 1680, 2340, 3000], 'one segment from :06; talk that fills the hour, a minute a break')
 # A night in one recording, shared out to hours of it
 halves = [[0, 1], [2, 3], [4, 5], [6, 7]]
@@ -149,6 +150,13 @@ check([s['dt'] for s in laid] == ['d0', 'd1', 'd2', 'd4', 'd5'] and slots[3]['p'
 check([x['e'].split('|')[2] for x in slots[1]['p']] == ['one'] * 3 + ['two'] * 2 + ['one (again, from the top)'] * 3, f"each file's own title: {[x['e'] for x in slots[1]['p']]}")
 check([(x['due'], x['e'].split('|')[3:]) for x in slots[2]['p'][:3]] == [(360, ['360', '1000.25']), (1200, ['1200', '3300']), (4000, ['4000', '7200'])] and slots[2]['p'][3]['due'] == 7560,
       f"a station's air keeps its place in the hour: {[(x['due'], x['e']) for x in slots[2]['p']]}")
+# ... but where that would leave a break of a quarter of an hour, each hour's breaks are shared out
+air = P.cut_pieces('k', 'k.mp3', 7200, 'air', [[0, 360], [1200, 1500], [2400, 3990], [4700, 4950], [5030, 5900]], 4)
+even, long = P.spaced(air), lambda p: [float(v) for v in p['e'].split('|')[3:5]]
+gaps = [q['due'] - p['due'] - (long(p)[1] - long(p)[0]) for p, q in zip(even, even[1:], strict=False)]
+check([x['e'] for x in even] == [x['e'] for x in air] and [x['due'] // H for x in even] == [0, 0, 1, 1, 1, 2, 2, 3, 3, 3] and [x['due'] % H for x in even[:3:2]] == [360, 360], f"the same pieces, each in its hour: {[x['due'] for x in even]}")
+check(max(gaps) < 1000 < max(q['due'] - p['due'] - (long(p)[1] - long(p)[0]) for p, q in zip(air, air[1:], strict=False)), f'and no break so long: {gaps}')
+check(P.spaced(slots[2]['p']) == slots[2]['p'] and P.spaced([]) == [], 'no break that long: the pieces as they are')
 check([x['e'].split('|')[3] for x in slots[4]['p']] == ['0', '1310', '2800', '4110'] and all(0 <= x['due'] < 2 * H for x in slots[4]['p']), f"Sunday's two hours: {[(x['due'], x['e']) for x in slots[4]['p']]}")
 check([x['due'] // H for x in slots[5]['p']] == [0, 0, 1, 1, 2, 2, 3, 3] and [x['e'].split('|')[2] for x in slots[5]['p']] == ['x (replay)'] * 6 + ['x (replay) (again, from the top)'] * 2, f"a replay whose piece from the top was titled another way: one recording all the same: {[(x['due'], x['e']) for x in slots[5]['p']]}")
 check([x['e'].split('|')[3] for x in slots[0]['p']] == ['5600', '7010'] and slots[0]['p'][0]['due'] == 360, f"and Monday's first, the night's third: {[(x['due'], x['e']) for x in slots[0]['p']]}")
