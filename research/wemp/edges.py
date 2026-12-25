@@ -165,6 +165,19 @@ def closer(x, t, reach=6):
     return out
 
 
+def spells(x, first, last):
+    """The quiet spells between two moments of a stretch, as lines to read, with the words either side: those after a finished
+    line, and any of a third of a second or more. Fainter and shorter ones than places() takes are among them, because a host's
+    pause before a jingle can be a tenth of a second and only 8 decibels down."""
+    out = []
+    for k, j, down in quiets(level(x), least=2, down=8):
+        p = {'a': x['a'] + k / FRAMES, 'b': x['a'] + j / FRAMES}
+        before, after = said(x, p)
+        if first <= p['a'] <= last and (before[-1:] in ('.', '?', '!') or p['b'] - p['a'] > .33):
+            out.append(f"{stamp(p['a'])} to {stamp(p['b'])}, {down:.0f} dB down | {' '.join(before.split()[-9:])} || {' '.join(after.split()[:9])}")
+    return out
+
+
 def measures(x, p, its):
     """A place's measures, for learning by: its own, how it compares with the stretch's others (its), what's said, the show."""
     empty = lambda q: min(q['gone'], 12) + min(q['next'], 30) + q['b'] - q['a']  # noqa: E731  (seconds with nobody talking)
