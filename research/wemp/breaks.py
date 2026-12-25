@@ -13,6 +13,7 @@ week's recordings listened through (research/library/wemptalk_<n>.json.gz) to ea
                                                           # line a recording to put right, the sure ones already in it
     python3 research/wemp/breaks.py close DIR NAME TIME   # one place closer up, in the recording whose name has NAME in it: every
                                                           # word with its time, and how loud the voices and the rest are
+    python3 research/wemp/breaks.py hear PLACES.txt       # a round of more places to hear as closely, a line a recording
     python3 research/wemp/breaks.py pick DIR PICKS.txt NEW.json   # those lines as breaks, to the hundredth of a second
     python3 research/wemp/breaks.py spell NEW.json        # a round that spells out both sides of each stop and return in NEW.json
     python3 research/wemp/breaks.py look LOG...           # that round's logs: each place where someone may be cut off
@@ -24,7 +25,9 @@ branch (the library survey's listen_1 on, as many as it was dealt to); what's he
 
 A line of PICKS.txt is a recording's name, a colon, and its breaks in order, a time each: 14:23.2 for one with nothing to
 leave out, 10:54.5>11:00.9 for one that comes back later, 0>0:36.5 for a start that's cut, 41:20.1>end for an end that is.
-Each time stands for the place read shows nearest it, at the seconds given there; =9:00 is that second itself.
+Each time stands for the place read shows nearest it, at the seconds given there; =9:00 is that second itself. A line of
+PLACES.txt is a recording's name, or part of it, a colon, and what to hear, 18:12-18:48 and so on: a place that read has
+nothing near, or whose sound it heard only one side of. That round's logs go in the same DIR as the first's.
 
 Where a break is likely is learned from the breaks already checked, so it gets better as weeks are added: each second of a
 recording listened through is described by how loud it and its neighbors are, its silences, what recurs, how much it sounds
@@ -217,6 +220,17 @@ def week(monday):
     print('to listen through:', ' '.join(p for p in json.loads(re.search(r'parts=(.*)', told)[1]) if p.startswith('wemptalk_')) or 'nothing new')
 
 
+def around(k, sh, spans):
+    """What to hear closely of a recording as a round's entries, [(seconds it takes, entry), ...], 170 s of it in one at most."""
+    out, cur = [], []
+    for s in [*spans, None]:
+        if cur and (s is None or sum(b - a for a, b in [*cur, s]) > 170):
+            out.append((LOAD + COST * sum(b - a for a, b in cur), [f'wemp-{sh}', k[0], {'file': k[1], 'around': cur}]))
+            cur = []
+        cur = cur + [s]
+    return out
+
+
 def plan(shares):
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
     from wemp_weekdays import NOT_THE_SHOW  # days that never air
@@ -230,15 +244,27 @@ def plan(shares):
     for (i, f), x in heard.items():
         if (i, f) in known or (i, f) in asked or x['dt'] in NOT_THE_SHOW.get(x['sh'], ()):
             continue
-        cur = []
-        for s in [*stretches(clock.get(x['sh']) or likely(finder, x, LEAST.get(x['sh'], .03)), x['secs']), None]:
-            if cur and (s is None or sum(b - a for a, b in [*cur, s]) > 170):
-                entries.append((LOAD + COST * sum(b - a for a, b in cur), [f"wemp-{x['sh']}", i, {'file': f, 'around': cur}]))
-                cur = []
-            cur = cur + [s]
+        entries += around((i, f), x['sh'], stretches(clock.get(x['sh']) or likely(finder, x, LEAST.get(x['sh'], .03)), x['secs']))
     if not entries:
         print('nothing to hear: every recording listened through is in breaks.json, or in a round already')
         return
+    put(dealt(entries, shares))
+
+
+def hear(path, shares):
+    """PLACES.txt's lines as a round of their own."""
+    import edges as E
+    heard, entries = through(), []
+    with open(path, encoding='utf-8') as f:
+        for line in filter(None, map(str.strip, f)):
+            name, _, spans = line.rpartition(': ')
+            its = [k for k in heard if name in k[1]]
+            if len(its) != 1:
+                sys.exit(f'{name}: {len(its)} recordings listened through have that in their names')
+            spans = [[E.clock(t) for t in s.split('-')] for s in spans.split()]
+            if long := [s for s in spans if not 0 < s[1] - s[0] <= LONGEST]:
+                sys.exit(f'{name}: from a second to a later one, {LONGEST} s apart at most, not {long}')
+            entries += around(its[0], heard[its[0]]['sh'], spans)
     put(dealt(entries, shares))
 
 
@@ -291,6 +317,8 @@ def sure(rounds):
 
 def show(folder, picks):
     """Each recording's likely places to read, and picks: a line each, with the sure ones."""
+    if os.path.exists(picks):
+        sys.exit(f'{picks} is there already: name another, so that no line put right in it is lost')
     import edges as E
     rounds, heard, lines = near(folder), through(), []
     for k, places in sorted(sure(rounds).items(), key=lambda kv: (heard[kv[0]]['sh'], heard[kv[0]]['dt'], kv[0])):
@@ -452,11 +480,11 @@ def add(path):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('do', choices=('week', 'plan', 'logs', 'read', 'close', 'pick', 'spell', 'look', 'add'))
+    ap.add_argument('do', choices=('week', 'plan', 'logs', 'read', 'close', 'hear', 'pick', 'spell', 'look', 'add'))
     ap.add_argument('files', nargs='*')
     ap.add_argument('--shares', type=int, default=14, help='survey parts to deal the round to, up to 20')
     a = ap.parse_args()
-    wants = {'week': (1,), 'plan': (0,), 'logs': (2,), 'read': (2,), 'close': range(3, 99), 'pick': (3,), 'spell': (1,), 'add': (1, 2)}
+    wants = {'week': (1,), 'plan': (0,), 'logs': (2,), 'read': (2,), 'close': range(3, 99), 'hear': (1,), 'pick': (3,), 'spell': (1,), 'add': (1, 2)}
     if a.do in wants and len(a.files) not in wants[a.do]:
         sys.exit(f'{a.do}: see the top of this file for what to name')
     if a.do == 'week':
@@ -467,8 +495,8 @@ if __name__ == '__main__':
         look(a.files)
     elif a.do == 'close':
         close(*a.files)
-    elif a.do == 'spell':
-        spell(a.files[0], a.shares)
+    elif a.do in ('hear', 'spell'):
+        {'hear': hear, 'spell': spell}[a.do](a.files[0], a.shares)
     elif a.do == 'add':
         add(a.files[0])
         if a.files[1:]:

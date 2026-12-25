@@ -5,7 +5,8 @@ enough and overlapping; a round is dealt so that research/kotw/listen.py's share
 put into breaks.json leave the rest as it was, and ones out of order are refused; a stop with a word across it, or one
 the voice runs on past, is shown, and one in a silence isn't; and in a stretch heard closely (research/wemp/edges.py) a
 silence between two tunes and a cut from one to another are found, at their seconds, with the words either side, and a
-time written down stands for the nearest of them.  Needs numpy.  python3 research/wemp/test_breaks.py
+time written down stands for the nearest of them; and more places can be asked for, by a recording's name.  Needs numpy.
+python3 research/wemp/test_breaks.py
 """
 import contextlib
 import io
@@ -119,6 +120,30 @@ with tempfile.TemporaryDirectory() as tmp:
     lines = E.closer(got[0], 118.3, .6)
     check(lines == ['Welcome<1:58.10>', '   1:57.72 voices 80 80 22 23 22 22 22 22 23', '             rest 29 29 29 30 29 29 29 29 29'], f'one moment closer up, its words and its levels: {lines}')
     check({len(E.measures(got[0], p, its)) for p in its} == {20 + 4 * len(E.CUES) + len(E.SHOWS)}, 'as many measures of each')
+
+    # More to hear
+    B.ROUNDS, places = os.path.join(tmp, 'listen.json'), os.path.join(tmp, 'places.txt')
+    B.through = lambda: {('item', f'The show, {n}.mp3'): {'sh': 'nye'} for n in ('one', 'two')}
+
+    def ask(line):
+        with open(B.ROUNDS, 'w', encoding='utf-8') as f:
+            f.write('[\n[\n["wemp-nye", "item", {"file": "The show, one.mp3", "words": [60]}]\n]\n]\n')
+        with open(places, 'w', encoding='utf-8') as f:
+            f.write(line + '\n')
+        said(B.hear, places, 1)
+        return B.read(B.ROUNDS)[1]
+
+    mine = ask('one.mp3: 1:00-1:30 10:00-10:38 20:00-20:38 30:00-30:38 40:00-40:20.5')
+    check(sorted((e[0], e[1], e[2]['file'], e[2]['around']) for e in mine) == [
+        ('wemp-nye', 'item', 'The show, one.mp3', [[60, 90], [600, 638], [1200, 1238], [1800, 1838], [2400, 2420.5]])], f'as a round of its own: {mine}')
+    mine = ask('two: 1:00-1:38 10:00-10:38 20:00-20:38 30:00-30:38 40:00-40:20')
+    check(sorted(e[2]['around'] for e in mine) == [[[60, 98], [600, 638], [1200, 1238], [1800, 1838]], [[2400, 2420]]], f'no more than an entry should hold: {mine}')
+    for wrong in ('The show: 1:00-1:30', 'three: 1:00-1:30', 'one: 1:00-1:39', 'one: 1:30-1:00'):
+        try:
+            ask(wrong)
+            check(False, f'{wrong}: refused')
+        except SystemExit:
+            pass
 
     # A line of times
     spots = [(109.15, 109.54), (114.99, 115.01), (300, 300.02)]
