@@ -60,7 +60,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BREAKS, SAMPLE, LEARNED = (os.path.join(ROOT, 'research', 'wemp', n) for n in ('breaks.json', 'talk_sample.json', 'edges.json.gz'))
 ROUNDS = os.path.join(ROOT, 'research', 'kotw', 'listen.json')
-HEARD, POINTS, GROUPS = (os.path.join(ROOT, 'research', 'kotw', n) for n in ('heard.json', 'points.json', 'clocks_sample.json'))  # KOTW's: its breaks as read, those found, and what's measured
+HEARD, POINTS = (os.path.join(ROOT, 'research', 'kotw', n) for n in ('heard.json', 'points.json'))  # KOTW's: its breaks as read, and those found
 THROUGH = {'wemp': 'wemptalk', 'kotw': 'kotwclocks'}  # what the recordings listened through are saved as
 OURS = 'wemp'  # the station whose recordings these are (--kotw: kotw)
 SHOWS = ['c2c', 'deal', 'hendrie', 'imus', 'laporte', 'leykis', 'limbaugh', 'maxa', 'mitd', 'mitdbell', 'nye']
@@ -74,7 +74,6 @@ PAST = 24  # seconds a recording may run past the length the Archive lists
 SHOWN, SURE, ONE = .07, .75, 5  # how likely a place has to be to be read, and to be picked unread; places this many seconds apart are one break's
 APART = 1500  # seconds of a show with no stop that read points out: an hour with one break or none makes a long one
 FEW = .25  # of the places heard that aren't a break, this many are learned from
-EACH = 5  # hours of KOTW's new recordings in a group to be listened through, at most: one part of the survey
 TWIN, OFTEN = .93, 3  # how closely two minutes of one recording's loudness has to follow another's to be the same audio, and in how many places: a local commercial or two is in several
 
 
@@ -260,36 +259,10 @@ def week(monday):
 
 def kotw_week(monday, sample):
     """The recordings KOTW plays in a week, written to the sample named, for plan; those nobody has listened through, put at the
-    end of clocks_sample.json, a station's together; and the survey's parts for them. The weeks before it that the catalog
-    hasn't yet are drafted first, and count as aired."""
-    sys.path.insert(0, os.path.join(ROOT, 'tools'))
-    import ndlib
-    first, had = ndlib.date_week(ndlib.STARTS['kotw']), read(os.path.join(ROOT, 'catalog', 'kotw.json'))['weeks']
-    weeks = [ndlib.week_date(k) for k in range(max([first, *(ndlib.date_week(w) + 1 for w in had)]), ndlib.date_week(monday) + 1)]
-    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'kotw_week.py'), *weeks, '--sample', sample], check=True, stdout=subprocess.DEVNULL)
-    with open(GROUPS, encoding='utf-8') as f:
-        was = f.read().rstrip()
-    groups, new, parts = json.loads(was)['groups'], [], set()
-    at = {(x['i'], x['f']): n for n, g in enumerate(groups, 1) for x in g['files']}
-    done, hours = set(through()), lambda xs: sum(y.get('to', y['d']) - y.get('from', 0) for y in xs) / 3600
-    for g in read(sample)['groups']:
-        for x in g['files']:
-            k = (x['i'], x['f'])
-            if k in at and k not in done:
-                parts.add(at[k])  # measured before what each second sounds like was, or not yet
-            elif k not in at:
-                if not new or new[-1][0] != g['name'] or hours([*new[-1][1], x]) > EACH:
-                    new.append((g['name'], []))
-                new[-1][1].append(x)
-                at[k] = len(groups) + len(new)
-                parts.add(at[k])
-    if new:
-        rows = [f'{{"name":{json.dumps(name)},"hours":{round(hours(xs), 1)},"files":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in xs) + '\n]}' for name, xs in new]
-        now = was.removesuffix(']}').rstrip() + ',\n' + ',\n'.join(rows) + '\n]}\n'
-        assert json.loads(now)['groups'][:len(groups)] == groups and len(json.loads(now)['groups']) == len(groups) + len(new)
-        with open(GROUPS, 'w', encoding='utf-8') as f:
-            f.write(now)
-    print('to listen through:', ' '.join(f'kotwclocks_{n}' for n in sorted(parts)) or 'nothing new')
+    end of clocks_sample.json, a station's together; and the survey's parts for them (research/kotw/unmeasured.py)."""
+    sys.path.insert(0, os.path.join(ROOT, 'research', 'kotw'))
+    import unmeasured
+    print('to listen through:', ' '.join(unmeasured.to_measure(monday, sample)) or 'nothing new')
 
 
 def alike(one, other):

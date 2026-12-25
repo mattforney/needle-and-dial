@@ -18,6 +18,12 @@ where the weeks before left it. An episode comes round again only once all of it
 
 writes the recordings those weeks would play, in groups, for the measuring run (research/kotw/clocks_sample.json, which
 research/kotw/measure.py reads on GitHub's servers).
+
+  python3 tools/kotw_week.py --next --missing
+
+drafts next week where the catalog hasn't it: the weekly chain's call (.github/workflows/archive-check.yml on Saturday,
+and library-survey.yml on the Sunday before with the Monday it measures, --missing). A week before KOTW's first (its
+"start" in src/stations.json), one with its snapshot, or one before a week the catalog has already is left as it is.
 """
 import argparse
 import datetime as dt
@@ -35,7 +41,7 @@ import kotw_points as KP  # noqa: E402  (which shows are records)
 import kotw_shows as KS  # noqa: E402  (the shows and their episodes)
 import mp3_marks as MM  # noqa: E402  (which bytes of a recording a stretch is)
 import ndlib  # noqa: E402  (the schedule's weeks, and Ottumwa's sun)
-from wemp_week import dumps  # noqa: E402  (840's catalogs in their own layout)
+from wemp_week import dumps, has_lineup  # noqa: E402  (840's catalogs in their own layout; whether a snapshot has a lineup)
 
 CENTRAL = ZoneInfo('America/Chicago')
 SAMPLE = os.path.join(ROOT, 'research', 'kotw', 'clocks_sample.json')
@@ -798,9 +804,27 @@ def read_points(path=POINTS):
         return json.load(f)
 
 
+def settled(monday, cat, snapshots):
+    """Why the weekly chain drafts nothing for a week, or None: it isn't KOTW's yet, or it's drafted."""
+    first, later = ndlib.STARTS.get('kotw'), sorted(w for w in cat.get('weeks', {}) if w > monday)
+    if not first:
+        return "KOTW's first week isn't set (src/stations.json, its \"start\")"
+    if monday < first:
+        return f"before KOTW's first week, {first}"
+    if monday in cat.get('weeks', {}):
+        return 'the catalog has it'
+    if has_lineup(os.path.join(snapshots, monday + '.json'), 'kotw'):
+        return 'it has its snapshot, so it is fixed'
+    return f"the catalog holds a later week, drafted from this one as it was ({', '.join(later)})" if later else None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('monday', nargs='+', help='the weeks, in order, each its Monday: YYYY-MM-DD')
+    ap.add_argument('monday', nargs='*', help='the weeks, in order, each its Monday: YYYY-MM-DD')
+    ap.add_argument('--next', action='store_true', help='next week, the Monday after this one (Eastern)')
+    ap.add_argument('--missing', action='store_true', help="draft a week only from KOTW's first on, and where the catalog hasn't it")
+    ap.add_argument('--due', action='store_true', help='say whether --missing would draft the week: exit 0 if so, else 1')
+    ap.add_argument('--snapshots', default=os.path.join(ROOT, 'snapshots'))
     ap.add_argument('--sample', nargs='?', const=SAMPLE, help='write the recordings the weeks play, for the measuring run, and draft nothing')
     ap.add_argument('--catalog', default=os.path.join(ROOT, 'catalog', 'kotw.json'))
     ap.add_argument('--points', default=POINTS, help="the recordings' breaks and stops, from tools/kotw_points.py")
@@ -808,8 +832,19 @@ def main():
     ap.add_argument('--since', type=dt.date.fromisoformat, help='a week under way: draft it again from this date on, YYYY-MM-DD, its days before as the catalog has them')
     ap.add_argument('--check', action='store_true', help='draft and check, writing nothing')
     a = ap.parse_args()
+    if bool(a.monday) == a.next:
+        ap.error('a Monday or more, or --next')
+    if a.next:
+        a.monday = [ndlib.week_date(ndlib.week_index(ndlib.now()) + 1)]
     with open(a.catalog, encoding='utf-8') as f:
         cat = json.load(f)
+    if a.missing or a.due:
+        whys = {m: settled(m, cat, a.snapshots) for m in a.monday}
+        for m, why in whys.items():
+            print(f'KOTW, the week of {m}: ' + (f'{why}; nothing drafted' if why else 'may be drafted' if a.due else "not in the catalog, so drafted"))
+        a.monday = [m for m in a.monday if not whys[m]]
+        if a.due or not a.monday:
+            sys.exit(0 if a.monday or not a.due else 1)
     if a.sample:
         air = Airing(points=read_points(a.points))
         aired(cat, a.monday[0], air)

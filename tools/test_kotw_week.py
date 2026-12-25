@@ -9,6 +9,8 @@ out (kotw_layout.py) and where a recording may stop (kotw_points.py).
     and the last ends in time. A tape that keeps its own clock is never ahead of it.
   - Over a year, each day's blocks follow one another from the sign-on to the sign-off, each show in them is one the
     survey found, and a game is in its season.
+  - The weekly chain drafts a week of KOTW's only from its first on, and where neither the catalog nor a snapshot has it;
+    what nobody has measured of it goes to the survey in groups a job takes at once (research/kotw/unmeasured.py).
   - Eight weeks in a row play no episode twice, none with a politician or a candidate in its title, a holiday's morning
     show only on that holiday, and never two weeks running a show as long to the second as the last (often the same one,
     posted again).
@@ -51,6 +53,7 @@ import ndlib  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'research', 'kotw'))
 import draw  # noqa: E402
 import listen  # noqa: E402
+import unmeasured  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'voices'))
 import package as VP  # noqa: E402
 
@@ -228,6 +231,28 @@ for start in ('2027-01-11', '2027-01-18', None):  # one of either kind of week, 
     ndlib.STARTS.pop('kotw', None)
 if starts:
     ndlib.STARTS['kotw'] = starts
+# What the weekly chain leaves alone (--missing, --next): any week before KOTW's first or with none set, one the catalog or its
+# snapshot has, and one before a week that's drafted; a snapshot from before KOTW was on doesn't count
+starts = ndlib.STARTS.pop('kotw', None)
+with tempfile.TemporaryDirectory() as folder:
+    for monday, slots in (('2027-01-18', [{'a': 1}]), ('2027-01-25', [])):
+        with open(os.path.join(folder, monday + '.json'), 'w', encoding='utf-8') as f:
+            json.dump({'catalog': {'kotw': {'sl': slots}, 'wemp': {'sl': [{'a': 1}]}}}, f)
+    why = lambda monday, *has: KW.settled(monday, {'weeks': dict.fromkeys(has, [])}, folder)  # noqa: E731
+    check("isn't set" in (why('2027-01-11') or ''), f"with no first week: {why('2027-01-11')}")
+    ndlib.STARTS['kotw'] = '2027-01-11'
+    got = [why('2027-01-04'), why('2027-01-11', '2027-01-11'), why('2027-01-18'), why('2027-02-01', '2027-02-08'), why('2027-01-11'), why('2027-01-25', '2027-01-11')]
+    check([bool(x) for x in got] == [True] * 4 + [False] * 2 and all(w in x for w, x in zip(('before', 'catalog has it', 'snapshot', '2027-02-08'), got, strict=False)), f'weeks the chain leaves alone: {got}')
+del ndlib.STARTS['kotw']
+if starts:
+    ndlib.STARTS['kotw'] = starts
+# What of a week is measured first (research/kotw/unmeasured.py): what's in no group, a station's together and five hours at most to
+# a group; and the group again of one that was never measured, or was before each second's sound was
+tape = lambda name, hours, **more: {'i': 'item', 'f': name, 'd': hours * 3600, **more}  # noqa: E731
+plays = [{'name': 'one station', 'files': [tape('a', 3), tape('b', 1), tape('c', 4), tape('d', 6, **{'from': 0, 'to': 1800}), tape('old', 1)]}, {'name': 'another', 'files': [tape('e', 1), tape('early', 1)]}]
+new, parts = unmeasured.grouped(plays, [{'files': [tape('old', 1)]}, {'files': [tape('early', 1)]}], {('item', 'old')})
+check([(name, [x['f'] for x in xs]) for name, xs in new] == [('one station', ['a', 'b']), ('one station', ['c', 'd']), ('another', ['e'])] and parts == [2, 3, 4, 5], f'to measure: {new}, the parts {parts}')
+
 spare = KW.Airing(surveys)  # an episode there turned out to be no room for goes back
 one = spare.pick('pets', dt.date(2026, 12, 21))[1]
 spare.aired('pets', one['p'], dt.date(2026, 12, 21))

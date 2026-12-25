@@ -56,12 +56,12 @@ def first_week():
     return ndlib.STARTS.get('wemp')
 
 
-def has_lineup(path):
-    """Whether a week's snapshot is there and gives WEMP any slot."""
+def has_lineup(path, station='wemp'):
+    """Whether a week's snapshot is there and gives WEMP, or another talk station, any slot."""
     if not os.path.exists(path):
         return False
     with open(path, encoding='utf-8') as f:
-        return bool((json.load(f).get('catalog', {}).get('wemp') or {}).get('sl'))
+        return bool((json.load(f).get('catalog', {}).get(station) or {}).get('sl'))
 
 
 def dumps(cat):

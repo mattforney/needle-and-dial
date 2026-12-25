@@ -25,6 +25,10 @@ on:
         # breaks found (research/wemp/leykis_find.py --cuts), the listening page's clips for the week's days where a
         # finder can't decide, the week into catalog/wemp.json from WEMP's first week on, checked as the Saturday chain
         # will draft it (tools/test_next_week.py), and saved to the branch the run is on.
+        # KOTW's week goes the same way beside it, from KOTW's first week on (Matt's pick of 25 Dec 2026: 11 January, with
+        # WEMP): its recordings nobody has measured go through the kotwclocks parts (research/kotw/unmeasured.py), and it's
+        # laid out on what they find (tools/kotw_points.py, tools/kotw_week.py), unless the catalog has it already, laid
+        # out by a session that read its breaks (docs/weekly.md).
         required: false
         default: ''
       first:
@@ -36,7 +40,7 @@ on:
 permissions:
   contents: read
 
-# One survey at a time, on any branch; WEMP's weekly run waits in a line of its own (audit O15, 21 Dec 2026). GitHub keeps
+# One survey at a time, on any branch; 840's weekly run waits in a line of its own (audit O15, 21 Dec 2026). GitHub keeps
 # one run waiting in a group and cancels it when another queues, so a survey elsewhere could hold the week up or cancel it.
 # Listening to KOTW's shows or to the spots asks the Archive for little and writes nothing down but its log, so no such run
 # waits for another.
@@ -70,6 +74,9 @@ jobs:
           mkdir -p sample/research/wemp levels
           python3 research/wemp/week_plan.py --week "$WEEK" --drafts "$d" --output "$GITHUB_OUTPUT" --days --levels levels/levels.json --talk research/wemp/talk_sample.json
           cp research/wemp/clocks_sample.json research/wemp/talk_sample.json sample/research/wemp/
+          # KOTW's, beside it: one that can't be drafted holds nothing of WEMP's up
+          python3 research/kotw/unmeasured.py "$WEEK" "$d/kotw.json" --output "$GITHUB_OUTPUT" --levels levels/levels.json || echo "::warning::KOTW's week of $WEEK couldn't be drafted, so nothing of it is measured"
+          cp --parents research/kotw/clocks_sample.json sample/
       - if: ${{ inputs.week != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -85,12 +92,13 @@ jobs:
           PARTS: ${{ inputs.parts }}
           WEEK: ${{ inputs.week }}
           WEEKPARTS: ${{ steps.week.outputs.parts }}
+          KOTWPARTS: ${{ steps.week.outputs.kotw_parts }}
         run: |
           python3 - <<'EOF'
           import json, os, sys
           every = 'otr storytime nocturne tapers freeform gramophone'.split()
           later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice artbell nighthosts spots smalltown dayshows mornings weekends features deal imus limbaugh leykis hendrie downloads laporte clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c clocks_laporte stings_limbaugh copies christmaswriters kotw_titles kotw_names kotw_podcasts kotw_kdth kotw_korn kotw_wkac kotw_kbnd kotw_wjzm kotw_quicksie kotw_kskq kotw_music kotw_drama kotw_features kotw_sundays kotw_games kotw_airchecks kotw_offered kotw_americana listen_1 listen_2 listen_3 listen_4 listen_5 listen_6 listen_7 listen_8 listen_9 listen_10 listen_11 listen_12 spotwords_1 spotwords_2 spotwords_3 spotwords_4 spotwords_5 spotwords_6 spotwklc_1 spotwklc_2 spotwklc_3 spotwklc_4 spotwklc_5 spotwklc_6'.split()  # the second pass (5 Dec) on, only when asked
-          later += [f'kotwclocks_{n}' for n in range(1, 81)]  # the groups of research/kotw/clocks_sample.json
+          later += [f'kotwclocks_{n}' for n in range(1, 401)]  # the groups of research/kotw/clocks_sample.json
           later += [f'wemptalk_{n}' for n in range(1, 401)]  # the groups of research/wemp/talk_sample.json
           later += [f'listen_{n}' for n in range(13, 21)]  # more shares of a long listening round
           later += [f'jumps_{n}' for n in range(1, 21)]  # a share each of research/kotw/jumps.json
@@ -98,7 +106,7 @@ jobs:
           later += [f'aired_{n}' for n in range(1, 9)]  # 840's preview as published, in Chrome, Firefox and WebKit, on a Mac (3) and on Linux (4); 5 to 8 are WEMP's page of clips instead of KOTW's (research/kotw/aired.js)
           later += [f'played_{n}' for n in range(1, 25)]  # what the page of clips and the radio really play, recorded: in Chromium on Linux, in Edge (2) and Chrome (3) on Windows, in Firefox and in WebKit on Linux, and in WebKit on a Mac (6); 7 to 12 are the radio alone, in the same six, and 13 to 18 other stations' recordings that have no quiet after them, on the branch's own preview; 19 to 24 are WEMP's page of clips and its radio (research/kotw/played.js)
           later += [f'late_{n}' for n in range(1, 5)]  # how late the sound comes out of Web Audio, in Safari itself on two versions of macOS, and in WebKit on a Mac and on Linux (research/kotw/late.js)
-          asked = json.loads(os.environ['WEEKPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
+          asked = json.loads(os.environ['WEEKPARTS'] or '[]') + json.loads(os.environ['KOTWPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:
               sys.exit(f'unknown part {" ".join(bad)}: one or more of {" ".join(every + later)}')
@@ -179,7 +187,7 @@ jobs:
           path: results/
           if-no-files-found: ignore
 
-  # Every recording WEMP's week plays, measured for its level (tools/loudness_survey.js: one at a time, skipping any
+  # Every recording WEMP's week plays, and KOTW's, measured for its level (tools/loudness_survey.js: one at a time, skipping any
   # measured before), into catalog/measurements.json, so the Saturday chain's Archive check finds them measured: it
   # measures what's new in next week, and a week of WEMP is some 80 hours of recordings.
   levels:
@@ -218,7 +226,7 @@ jobs:
     uses: ./.github/workflows/save-results.yml
     with:
       artifact: library-*
-      files: research/library/*.json.gz research/library/*.md research/wemp/clocks_sample.json research/wemp/talk_sample.json catalog/measurements.json
+      files: research/library/*.json.gz research/library/*.md research/wemp/clocks_sample.json research/wemp/talk_sample.json research/kotw/clocks_sample.json catalog/measurements.json
       message: 'Library survey results [skip ci]'
 
   # The week drafted for the air, from what's just been saved: Leykis's station breaks found from Matt's calls (his
@@ -259,6 +267,8 @@ jobs:
         env:
           WEEK: ${{ inputs.week }}
         run: |
+          # KOTW's week is drafted beside it there, from what's just been measured
+          python3 tools/kotw_points.py --write
           # The Saturday before the week, at noon UTC: its next week is this one
           sat=$(python3 -c 'import datetime, os; print(datetime.date.fromisoformat(os.environ["WEEK"]) - datetime.timedelta(days=2))')
           ND_NOW="${sat}T12:00:00Z" python3 tools/test_next_week.py
@@ -286,3 +296,56 @@ jobs:
       artifact: wemp-week
       files: catalog/wemp.json research/wemp/week.md research/wemp/cuts.json research/wemp/leykis_checks.json research/wemp/hendrie_checks.json
       message: "WEMP's week of ${{ inputs.week }}, drafted, and its clips [skip ci]"
+
+  # KOTW's week of the same Monday, on what's just been measured, checked and saved as WEMP's is, and after it: the check
+  # drafts every station's week, WEMP's from the catalog as saved. A week the catalog has already stays as it is.
+  kotw-week:
+    needs: [parts, save, save-week]
+    if: ${{ !cancelled() && inputs.week != '' && needs.parts.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }} # as saved just now
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Lay the week out
+        id: draft
+        env:
+          WEEK: ${{ inputs.week }}
+        run: |
+          python3 tools/kotw_week.py "$WEEK" --due || { echo "Nothing to draft."; exit 0; }
+          python3 tools/kotw_points.py --write
+          python3 tools/kotw_week.py "$WEEK" --missing
+          echo "drafted=yes" >> "$GITHUB_OUTPUT"
+      - name: Check the week as the Saturday chain will draft it
+        if: steps.draft.outputs.drafted == 'yes'
+        env:
+          WEEK: ${{ inputs.week }}
+        run: |
+          sat=$(python3 -c 'import datetime, os; print(datetime.date.fromisoformat(os.environ["WEEK"]) - datetime.timedelta(days=2))')
+          ND_NOW="${sat}T12:00:00Z" python3 tools/test_next_week.py
+      - name: Hand the week to the job that saves it
+        if: steps.draft.outputs.drafted == 'yes'
+        run: mkdir -p results && cp --parents catalog/kotw.json research/kotw/week.md research/kotw/points.json results/
+      - if: steps.draft.outputs.drafted == 'yes'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kotw-week
+          path: results/
+    outputs:
+      drafted: ${{ steps.draft.outputs.drafted }}
+
+  save-kotw-week:
+    needs: kotw-week
+    if: ${{ !cancelled() && needs.kotw-week.outputs.drafted == 'yes' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: kotw-week
+      files: catalog/kotw.json research/kotw/week.md research/kotw/points.json
+      message: "KOTW's week of ${{ inputs.week }}, laid out [skip ci]"
