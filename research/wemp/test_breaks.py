@@ -5,7 +5,8 @@ enough and overlapping; a round is dealt so that research/kotw/listen.py's share
 put into breaks.json leave the rest as it was, and ones out of order are refused; a stop with a word across it, or one
 the voice runs on past, is shown, and one in a silence isn't; and in a stretch heard closely (research/wemp/edges.py) a
 silence between two tunes and a cut from one to another are found, at their seconds, with the words either side, and a
-time written down stands for the nearest of them; and more places can be asked for, by a recording's name.  Needs numpy.
+time written down stands for the nearest of them; more places can be asked for, by a recording's name; and two recordings
+of a show that hold the same audio are named.  Needs numpy.
 python3 research/wemp/test_breaks.py
 """
 import contextlib
@@ -120,6 +121,16 @@ with tempfile.TemporaryDirectory() as tmp:
     lines = E.closer(got[0], 118.3, .6)
     check(lines == ['Welcome<1:58.10>', '   1:57.72 voices 80 80 22 23 22 22 22 22 23', '             rest 29 29 29 30 29 29 29 29 29'], f'one moment closer up, its words and its levels: {lines}')
     check({len(E.measures(got[0], p, its)) for p in its} == {20 + 4 * len(E.CUES) + len(E.SHOWS)}, 'as many measures of each')
+
+    # The same audio under two dates: 25 minutes of the first are in the second, louder, and none of either is in the third
+    loud = np.random.default_rng(2).normal(20, 4, (3, 2400))
+    loud[1, 300:1800] = loud[0, 600:2100] + 6
+    B.through = lambda: {('item', f'{n}.mp3'): {'sh': 'nye', 'dt': f'2001-01-0{n}', 'lv': x.tolist()} for n, x in enumerate(loud, 1)}
+    B.checked = dict
+    found = said(B.twice)
+    check(found.startswith('nye 2001-01-01 1.mp3 and 2001-01-02 2.mp3: the same audio at 10:00.00 and 5:00.00, 15:00.00 and 10:00.00') and len(found.splitlines()) == 1, f'the two that hold the same audio, and where: {found}')
+    B.checked = lambda: dict.fromkeys(B.through())
+    check(said(B.twice).startswith('no two'), 'and not again once both are in breaks.json')
 
     # More to hear
     B.ROUNDS, places = os.path.join(tmp, 'listen.json'), os.path.join(tmp, 'places.txt')
