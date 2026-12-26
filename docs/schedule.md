@@ -551,10 +551,12 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
     (Tuesday at 11) and a charity auction of April 1990 (after Saturday's game); Nick and Tom's morning of 2005 on WSBS,
     Great Barrington, Massachusetts, before Monday's records; and a country morning of August 1991 from KRCS in Sturgis,
     South Dakota, before Wednesday's. WLBK's midday of May 1995 isn't there: its tape has each record cut to seconds.
-  - *Left out:* interviews with politicians, candidates' debates and ballot measures, by what each recording's own
-    description says as well as its title (`OFFICE`), and by what's said in it once it's measured; Tennessee Valley
-    Spotlight's years of three hosts, mostly one-sided politics (Matt took Ali Turner's own hours, each checked first:
-    47 of 91 stay); hours argued on medical claims; and five of the 44 White Sox tapes, which aren't a whole game.
+  - *Left out:* Your Town's, Newsmakers' and Valley Talk's interviews with politicians, candidates' debates and ballot
+    measures, by what each recording's own description says as well as its title (`OFFICE`), and by what's said in it
+    once it's measured; Tennessee Valley Spotlight's years of three hosts, mostly one-sided politics (Matt took Ali
+    Turner's own hours, each checked first: 47 of 91 stay); hours argued on medical claims; and five of the 44 White Sox
+    tapes, which aren't a whole game. Voices of the Tri-States airs whoever was on that day, politicians and people with
+    something to sell too (Matt, 25 Dec 2026).
 - **Which episode airs** (`pick()`). The one dated nearest the day in the year, on its own weekday where it can be, so a
   show talks of the season it's heard in; a holiday's own shows stay with the holiday; one dated later in the month is
   kept for its own week, and one from before Christmas isn't played after it, where there's another (`apart()`); and a
@@ -634,8 +636,8 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   trouble with the police, in an accident or lately dead: it was that week's news in that town, and they are private
   people. A show its station posted without its breaks isn't cut; but some of Your Town's have KBND's left in, so
   whatever reads like one there is marked (`ask`), and a week that plays it doesn't pass the test until someone has read
-  it and settled it in `heard.json`. An interview whose guest turns out to hold an office, or to be running for one, is
-  marked too (`out`, `office()`), and the drafter passes it over.
+  it and settled it in `heard.json`. An interview of Your Town's, Newsmakers' or Valley Talk's whose guest turns out to
+  hold an office, or to be running for one, is marked too (`out`, `office()`), and the drafter passes it over.
 - **How an hour is laid out** (`tools/kotw_layout.py`). Matt's rule: the news, a minute of commercials and the weather,
   "then adding commercials and fillers as necessary so the programming fits within hour-long blocks". Every stretch of a
   show gets the second it's due (`due`, above), with the hour's news, KOTW News' own times and the breaks between them:

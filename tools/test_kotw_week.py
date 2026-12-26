@@ -410,12 +410,14 @@ check(KP.twins(days) == {'an-item/one.mp3': [[300.0, 316.0]], 'an-item/two.mp3':
 
 # An interview with a politician: an office named as the guest is introduced, as a second guest is greeted, or again and again
 # in a few minutes; not one named in passing, or now and then, or in a commercial before the show
-talk = lambda *o, greet=(): measured([[10.0 * k, 10.0 * k + 9, 20, 'o' * (k in o) + 'h' * (k in greet)] for k in range(100)], 1000, 'votts')  # noqa: E731
+talk = lambda *o, greet=(): measured([[10.0 * k, 10.0 * k + 9, 20, 'o' * (k in o) + 'h' * (k in greet)] for k in range(100)], 1000, 'yourtown')  # noqa: E731
 outs = [KP.points(x, {}, h).get('out', False) for x, h in ((talk(1), {}), (talk(50, greet=(50,)), {}), (talk(*range(50, 55)), {}), (talk(*range(10, 100, 15), greet=(0, 1)), {}),
                                                          (talk(1), {'cut': [[0, 30]]}), (talk(1), {'out': False}), (talk(), {'out': True}))]
-check(outs == [True, True, True, False, False, False, True] and 'out' not in KP.points(dict(talk(1), sh='mayor'), {}), f'interviews with politicians left out: {outs}')
-some = KS.episodes('votts', {})[0]['p'][0]
-check(all(some not in e['p'] for e in KW.Airing({}, {f'{some[0]}/{some[1]}': {'out': True}}).episodes('votts')), 'an interview marked out can air')
+check(outs == [True, True, True, False, False, False, True], f'interviews with politicians left out: {outs}')
+# but not the Mayor's own show, nor Voices of the Tri-States, which airs whoever was on (Matt, 25 Dec 2026)
+check(not any('out' in KP.points(dict(talk(1), sh=sh), {}) for sh in ('mayor', 'votts')), "a show that has politicians on is left out for them")
+some = KS.episodes('yourtown', {})[0]['p'][0]
+check(all(some not in e['p'] for e in KW.Airing({}, {f'{some[0]}/{some[1]}': {'out': True}}).episodes('yourtown')), 'an interview marked out can air')
 
 # ---- What a day's lines in the catalog say
 # An hour is about 55 minutes of show: one goes as far as a stretch that's longer, and is left there for good

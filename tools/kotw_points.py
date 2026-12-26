@@ -93,7 +93,7 @@ SPEAKS, OPENS = 3.5, 20  # and the first sentence of someone back after a song, 
 OTHER, ANOTHER = 75, 110  # how unlike the sound either side is, and its notes, together, where a song gives way to talk; and where one gives way to another with no silence
 LIKE = 0.72  # how much quiet there is between its syllables, of what the recording's surest talk has, for a sound to be talk
 GAP, ENDING, SUNGLIKE = 0.7, 9, 0.9  # the shortest silence between two songs, since a singer pauses too; and so many seconds before it, whose quiet is less than this much of the talk's, are the song and not a host naming the next
-GUESTS = {'votts', 'yourtown', 'newsmakers', 'valley'}  # interviews: one with a politician stays out, as tools/kotw_shows.py's OFFICE has it by its title
+GUESTS = {'yourtown', 'newsmakers', 'valley'}  # interviews: one with a politician stays out, as tools/kotw_shows.py's OFFICE has it by its title. Voices of the Tri-States airs whoever was on (Matt, 25 Dec 2026)
 NAMED, OFTEN, AWHILE = 90, 5, 300  # an office or an election spoken of in the first so many seconds, as the guest is introduced; or this often in so many
 REJOIN = 45  # seconds from "we'll be right back" to "welcome back" where the break between was cut out of the file
 
