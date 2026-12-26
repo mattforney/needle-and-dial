@@ -321,7 +321,7 @@ def plan(shares, sample=None):
         if k in heard and heard[k]['sh'] in SAME:
             clock.setdefault(heard[k]['sh'], []).extend(edges(x))
     # one gone through has been heard to its end, and past it
-    asked = {(e[1], e[2]['file']) for r in read(ROUNDS) for e in r if e[0] == tag(e[0].removeprefix('wemp-')) and any(b > heard.get((e[1], e[2]['file']), {'secs': 1e9})['secs'] + PAST / 2 for _, b in e[2].get('around', ()))}
+    asked = {(e[1], e[2]['file']) for r in read(ROUNDS) for e in r if len(e) > 2 and e[0] == tag(e[0].removeprefix('wemp-')) and any(b > heard.get((e[1], e[2]['file']), {'secs': 1e9})['secs'] + PAST / 2 for _, b in e[2].get('around', ()))}
     week = {(x['i'], x['f']) for g in read(sample)['groups'] for x in g['files']} if sample else set(heard)
     found, entries = read(POINTS) if OURS == 'kotw' else {}, []
     if missing := week - set(heard) - set(known):
