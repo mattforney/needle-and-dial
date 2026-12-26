@@ -710,5 +710,8 @@
 ]},
 {"name":"Danny Hensley, Claxton, Tennessee; WOLT in Greer, South Carolina","hours":2.0,"files":[
 {"sh": "appalachian", "dt": "2022-01-23", "i": "radio4all-111394", "f": "5053-1-The_Appalachian_Sunday_Morning_1-23-2022.mp3", "d": 7172}
+]},
+{"name":"WKAC in Athens, Alabama; Berkeley, California","hours":1.0,"files":[
+{"sh": "markw", "dt": "2019-01-11", "i": "MarkWhite01-11-19", "f": "Mark White.mp3", "d": 3570}
 ]}
 ]}

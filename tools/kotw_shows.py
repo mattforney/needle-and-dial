@@ -94,7 +94,7 @@ SHOWS = {
                 on={'wjzm010615myb.mp3': '2016-01-06'}),  # posted that day, last year's date in its name
     'coach': dict(n='The Cody Gross Show', of=WKAC, src=[('wkac', ['Cody Gross'])], f=r'.', up=1, len=(45, 63)),
     'markw': dict(n='Mark White', of=WKAC, src=[('wkac', ['Mark White'])], f=r'^Mark White', len=(24, 63),
-                  skip=r'MarkWhite01-12-18'),  # half of it remembers two people from town who died that week
+                  skip=r'Mark White 0?1-12-18'),  # half of it remembers two people from town who died that week
     'votts': dict(n='Voices of the Tri-States', of=KDTH, src=[('kdth', ['Voices of the Tri-States'])], f=r'.', len=(17, 27), days=range(5),
                   # posted that day or the next, under another year's date or a mistyped one
                   on={'VOTTS-APRIL 17, 20119.mp3': '2019-04-17', 'votts-january 15, 2019.mp3': '2020-01-15', 'vootts-dec24.mp3': '2021-12-24', 'votts-may42020.mp3': '2022-05-04',
