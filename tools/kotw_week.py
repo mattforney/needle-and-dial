@@ -80,6 +80,7 @@ LAST = ('pets', 'bugs')  # and one of these before minutes of nothing, heard in 
 TUNES = ('cmt',)  # and first, among the records, a quarter hour of more
 CLOCKED = ('gmc', 'standard', 'wpxn')  # the shows on their own clock, which a feature may come in the middle of
 SPACED = ('chamber', 'pets', 'bugs')  # the shortest of them, the same voice every time: not twice in half an hour
+MOST = 4  # times a day, at most, that one of those airs, unless there'd be minutes of nothing
 GAMES = {5: (((8, 25), (11, 10), 'football'), ((12, 1), (3, 8), 'basketball'), ((4, 1), (8, 15), 'legion')),  # Saturday's and Sunday's game, by season
          6: (((4, 1), (10, 7), 'sox'), ((10, 8), (11, 25), 'volleyball'), ((12, 1), (3, 8), 'basketball'))}
 # KOTW's first week on the air has tapes of stations much like it, too few for a weekly place (its lineup, 22 Dec 2026): by
@@ -218,6 +219,8 @@ class Airing:
         not heard for REST days; and failing that the one heard longest ago, but not to fill out an hour (fill)."""
         best = None
         for key in keys if isinstance(keys, tuple) else (keys,):
+            if not within(day, *KS.SHOWS.get(key, {}).get('only', ((1, 1), (12, 31)))):
+                continue
             eps, used = self.episodes(key), self.used.get(key, {})
             heard = [max((used[f[:2]] for f in e['p'] if f[:2] in used), default=None) for e in eps]
             at = max((n for n, x in enumerate(heard) if x and not eps[n]['dt']), default=-1)
@@ -511,8 +514,9 @@ class Day:
         begins = max([over + after, *(m.back(over) for m in news if m.t < over + LY.EARLY)])  # KOTW News, first in the break
         rooms = [end - begins - 15, *(m.t - begins - 1 for m in news if m.t > begins + 60)]
         near = {x['key'] for a, b, xs in self.rows if b > over - 1800 and a < end + 1800 for x in xs if x['key'] in SPACED}
+        near |= {key for key in SPACED if sum(any(x['key'] == key for x in xs) for *_, xs in self.rows) >= MOST}
         tries = [(TUNES, r, 0.6 * r, near) for r in rooms if tuned] + [(FEATURES, r, x * r, near) for r in rooms for x in (0.6, 0.3, 0)] + [(ANYTIME, r, 0, near) for r in rooms]
-        tries = [*itertools.product((True, False), tries), *((known, (LAST, r, 0, ())) for known in (True, False) for r in rooms if long)]
+        tries = [*itertools.product((True, False), tries), *((known, (LAST, r, 0, but)) for but in (near, ()) for known in (True, False) for r in rooms if long)]
         for known, (keys, room, least, spoken) in tries:  # most of it, or some; or up to the newscast
             found = air.pick(tuple(k for k in keys if k not in spoken), self.day, lambda x, a=least, b=room, k=keys, sure=known: a <= x['secs'] <= b and (k != FEATURES or in_season(self.day, x)) and (air.known(x) or not sure), fill=True)
             xs = atoms(*found, self.points) if found else []

@@ -256,6 +256,8 @@ spare.aired('pets', one['p'], dt.date(2026, 12, 21))
 two = spare.pick('pets', dt.date(2026, 12, 21))[1]
 spare.dropped('pets', one['p'])
 check(two is not one and spare.pick('pets', dt.date(2026, 12, 21))[1] is one, 'an episode its hour had no room for stays aired')
+wolt = [bool(KW.Airing(surveys).pick('wolt', dt.date(*day))) for day in ((2026, 12, 23), (2027, 1, 20))]
+check(wolt == [True, False], f"Country Earl's Christmas show can air on 23 December and 20 January: {wolt}")
 # In a gap in December, June's pets for adoption can go, and June's Chamber of Commerce notes can't
 class Only:
     def __init__(self, key):
@@ -277,6 +279,9 @@ again = KW.Day(dt.date(2026, 12, 30), [], {})
 again.rows = [(33000, 33200, [{'key': 'pets'}])]
 check(not again.feature(33600, 33940, 45, Only('pets')) and again.feature(35100, 35440, 45, Only('pets')), 'pets for adoption twice in half an hour, or not even half an hour after')
 check(again.feature(33600, 34800, 45, Only('pets')) and not again.feature(33600, 34800, 45, Only('chamber')), 'twenty minutes of nothing, when there are pets for adoption; or June\'s Chamber of Commerce notes in it')
+often = KW.Day(dt.date(2026, 12, 30), [], {})
+often.rows = [(t, t + 200, [{'key': 'pets'}]) for t in range(43200, 43200 + KW.MOST * 3600, 3600)]
+check(not often.feature(33600, 33940, 45, Only('pets')) and often.feature(33600, 34800, 45, Only('pets')), f'pets for adoption more than {KW.MOST} times in a day, or minutes of nothing in their place')
 
 for key, eps in ((k, KS.episodes(k, surveys)) for k in KS.SHOWS):
     for e in eps:

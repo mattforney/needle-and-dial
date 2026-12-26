@@ -43,7 +43,7 @@ MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oc
 # last year of it there; 'since', the first day of it that plays; 'up', its station put each up as it aired, so a file whose
 # name gives no day, or one that can't be right, is its item's day ('yymmdd' where its names say the year first, 'month' where its items are a month's: day_of()); 'on', a
 # file played as another day's, by its name or its item's too, most of them mistyped; 'days', the weekdays it aired on (0 Monday), and
-# 'months', where a date tells an episode from another show of the same name;
+# 'months', where a date tells an episode from another show of the same name; 'only', the part of a year it may air in at all;
 # 'join', a day's several files one after another (True, by name; a pattern, by the number it finds in each: in_order()),
 # or 'item', an item's; 'title', where its item's title or its file's name
 # has an episode's own (card()); 'nn', a ball game, which carries none of the hour's news (src/engine/06-talk.js); and
@@ -119,7 +119,8 @@ SHOWS = {
                 on={"1991-08-00 WOW Omaha aircheck 'Radio Ranch' Country Music (92min).mp3": '1991-08-00'}),
     'krcs': dict(n='Country music', of='KRCS in Sturgis, South Dakota', src=[('airchecks', ['Country'])], f=r'KRCS', len=(85, 100)),
     'kbcw': dict(n='Real country', of='KBCW in Brooklyn Park, Minnesota', src=[('airchecks', ['Country'])], f=r'KBCW', len=(80, 90)),
-    'wolt': dict(n='Country Earl', of='WOLT in Greer, South Carolina', src=[('airchecks', ['Country'])], f=r'WOLT', len=(75, 90), on={'WOLT Greer South Carolina - Country Earl.mp3': '2009-12-00'}),
+    'wolt': dict(n='Country Earl', of='WOLT in Greer, South Carolina', src=[('airchecks', ['Country'])], f=r'WOLT', len=(75, 90), on={'WOLT Greer South Carolina - Country Earl.mp3': '2009-12-00'},
+                 only=((12, 5), (12, 25))),  # full of Christmas from end to end
     'kkow': dict(n='Classic country', of='KKOW in Pittsburg, Kansas', src=[('airchecks', ['Country'])], f=r'KKOW', len=(60, 70)),
     'kclc': dict(n='Bluegrass', of='KCLC in St. Charles, Missouri', src=[('airchecks', ['Country'])], f=r'KCLC', len=(175, 190),
                  on={'057-KCLC 10 June 2002 (Bluegrass Show).mp3': '2002-06-10', '058-KCLC 12 June 2002 (Bluegrass Show).mp3': '2002-06-12'}),
