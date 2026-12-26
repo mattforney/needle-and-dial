@@ -276,14 +276,12 @@ places every one and every station's week ends when it should.
     order. Each show's place comes from a hash of its own Archive item and file, so a show added to the library or
     taken out of it moves the others by its length and leaves their order alone.
 
-## 840: the night station and the daytimer (being built)
+## 840: the night station and the daytimer
 
-Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what is decided and what is built. WEMP
-comes on first, by night, in the public beta's first week (Matt's call of 19 Dec 2026), and KOTW after it, once its
-grid, Matt's calls on it and its news are ready; until then 840 is static by day. Each is on the air only in the weeks
+Matt's calls of 9 Dec 2026. Both stations come on the dial on Monday 11 January 2027, the public beta's first day: WEMP by
+night and KOTW by day (Matt's calls of 19 and 25 Dec 2026). Until then 840 is static. Each is on the air only in the weeks
 drafted for it: a talk station's catalog holds its weeks (`weeks`, under each week's Monday), and a week with no draft
-carries none of the station, not even a daytimer's sign-on and sign-off (`talk_week` in `tools/ndlib.py`). Both
-catalogs hold no weeks yet.
+carries none of the station, not even a daytimer's sign-on and sign-off (`talk_week` in `tools/ndlib.py`).
 
 - **Two stations on one frequency.** By night, 840 is WEMP, a New York clear channel in news and talk. By day it is
   KOTW, a full-service daytimer licensed to Ottumwa, Iowa: a Class D station on the clear channel, as real daytimers
@@ -345,8 +343,8 @@ catalogs hold no weeks yet.
   in the first that starts within eight minutes after: a show is stopped only where it takes a break itself (Matt's marks
   on KOTW's first clips, 23 Dec 2026). A show marked `nn`, a ball game, carries none of it, as a real station's games
   preempt the network: the legal ID on the hour, and the news again once the game is over. A newscast that sign-on or
-  sign-off would cut doesn't play. KOTW's line doesn't name its newscast yet: that goes in with its start date, Monday 11
-  January 2027 (Matt's pick of 25 Dec 2026), once he's OK'd its opens, its closes and its first week of news.
+  sign-off would cut doesn't play. KOTW's line has named its newscast (`news`: `kotwnews`) since its start date went in;
+  commercials take the news' place on a day that has none written.
 
   **A show on its own points** (Matt's calls of 11 and 12 Dec 2026: real clocks can't be had for shows long off the
   air, so measure the recordings and make our own). Where a slot's pieces carry `due`, the seconds after the slot's
