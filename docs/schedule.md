@@ -519,7 +519,8 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
     hour where its recordings come an hour at a time, or else as near 43:40 of talk to each as they come, and from the top
     again where the show runs short. In each hour the first is due at :06 and the last ends by :59. The breaks between are
     a minute or more and as near alike as they can be with one at the half hour that holds its news, unless that one would
-    then last over 12 minutes.
+    then last over 12 minutes. The stretch before that break ends by :30:00 where the breaks before it can be shortened for
+    it, none to under a minute and a half (Matt heard one of Hendrie's run to :30:40 on the 840 preview, 25 Dec 2026).
   - Imus's stretches and the Kingdom of Nye's keep their own times in the hour, KCAA's breaks and Heather Wade's becoming
     WEMP's, unless that would leave a break that long, as on 30 Dec 2010, when KCAA ran a quarter of an hour of
     its own news at a time: then each hour's breaks are alike.
