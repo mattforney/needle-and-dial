@@ -84,8 +84,8 @@ GAMES = {5: (((8, 25), (11, 10), 'football'), ((12, 1), (3, 8), 'basketball'), (
          6: (((4, 1), (10, 7), 'sox'), ((10, 8), (11, 25), 'volleyball'), ((12, 1), (3, 8), 'basketball'))}
 # KOTW's first week on the air has tapes of stations much like it, too few for a weekly place (its lineup, 22 Dec 2026): by
 # weekday and hour, what the blocks that have one play.
-FIRST = {(0, 13): ('music', ['wlbk', 'wsbs', TOWNS]), (1, 11): ('hour', ['partyline']), (2, 13): ('music', ['krcs', MUSIC[2]]), (5, 13): ('game', ['basketball', 'auction', 'edge'])}
-ONE = (COUNTRY, 'wlbk', 'wsbs', 'krcs')  # among a day's records, one tape of these: there are few
+FIRST = {(0, 13): ('music', ['wsbs', TOWNS]), (1, 11): ('hour', ['partyline']), (2, 13): ('music', ['krcs', MUSIC[2]]), (5, 13): ('game', ['basketball', 'auction', 'edge'])}
+ONE = (COUNTRY, 'wsbs', 'krcs')  # among a day's records, one tape of these: there are few
 
 
 def within(day, a, b):

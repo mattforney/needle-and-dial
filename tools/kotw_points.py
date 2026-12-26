@@ -431,12 +431,12 @@ def office(x, away=()):
 
 
 def measured(data=DATA):
-    """The measured recordings, each with its group's clusters."""
+    """The measured recordings, each with its group's clusters; none of a show KOTW no longer has."""
     for path in sorted(glob.glob(os.path.join(data, 'kotwclocks_*.json.gz')), key=lambda p: int(re.search(r'_(\d+)\.', p)[1])):
         with gzip.open(path, 'rt', encoding='utf-8') as f:
             d = json.load(f)
         for x in d['files']:
-            if 'error' not in x:
+            if 'error' not in x and x['sh'] in KS.SHOWS:
                 yield x, d['clusters']
 
 

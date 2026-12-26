@@ -575,5 +575,140 @@
 {"name":"KDTH in Dubuque, Iowa; Pacific Garden Mission, Chicago","hours":0.9,"files":[
 {"sh": "votts", "dt": "2022-01-11", "i": "votts-jan11", "f": "votts-jan11.mp3", "d": 1543},
 {"sh": "votts", "dt": "2022-01-13", "i": "votts-jan-13", "f": "VOTTS-JAN13.mp3", "d": 1556}
+]},
+{"name":"WJZM in Clarksville, Tennessee; KQAD in Luverne, Minnesota","hours":0.4,"files":[
+{"sh": "campbell", "dt": "2015-01-23", "i": "wjzm012315gmc", "f": "wjzm012315mwr.mp3", "d": 1570}
+]},
+{"name":"WJZM in Clarksville, Tennessee; WQXE in Elizabethtown, Kentucky","hours":3.8,"files":[
+{"sh": "gmc", "dt": "2014-01-22", "i": "wjzm012214gmc", "f": "wjzm012214gmc.mp3", "d": 10741, "from": 4140, "to": 10741},
+{"sh": "gmc", "dt": "2015-01-19", "i": "wjzm011915gmc", "f": "wjzm011915gmc.mp3", "d": 10093, "from": 4320, "to": 10093},
+{"sh": "bugs", "dt": "2022-03-16", "i": "letstalkaboutbugsamy-031622", "f": "LETSTALKABOUTBUGSAMY031622.mp3", "d": 326},
+{"sh": "bugs", "dt": "2023-03-15", "i": "letstalkaboutbugsamy-031523", "f": "LETSTALKABOUTBUGSAMY031523.mp3", "d": 272},
+{"sh": "chamber", "dt": "2020-03-04", "i": "bradrichardson030420", "f": "Brad Richardson 030420.mp3", "d": 206},
+{"sh": "chamber", "dt": "2021-02-23", "i": "chambermatters-022321", "f": "CHAMBERMATTERS022321.mp3", "d": 192},
+{"sh": "chamber", "dt": "2022-02-22", "i": "chambermatters-022222", "f": "CHAMBERMATTERS022222.mp3", "d": 238},
+{"sh": "chamber", "dt": "2023-02-28", "i": "chambermatters-022823", "f": "CHAMBERMATTERS022823.mp3", "d": 226}
+]},
+{"name":"WJZM in Clarksville, Tennessee","hours":4.8,"files":[
+{"sh": "gmc", "dt": "2015-01-20", "i": "wjzm012015gmc", "f": "wjzm012015gmc.mp3", "d": 9990, "from": 4260, "to": 9990},
+{"sh": "gmc", "dt": "2015-01-21", "i": "WJZM012115gmc", "f": "WJZM012115gmc.mp3", "d": 10029, "from": 4200, "to": 10029},
+{"sh": "gmc", "dt": "2015-01-22", "i": "wjzm012215gmc", "f": "wjzm012215gmc.mp3", "d": 10080, "from": 4200, "to": 10080}
+]},
+{"name":"WJZM in Clarksville, Tennessee; Paul Harvey","hours":4.3,"files":[
+{"sh": "myb", "dt": "2014-01-22", "i": "wjzm012214dd", "f": "wjzm012214myb.mp3", "d": 3422},
+{"sh": "myb", "dt": "2015-01-21", "i": "wjzm012115MYB", "f": "wjzm012115MYB.mp3", "d": 3959},
+{"sh": "sportstalk", "dt": "2016-01-18", "i": "wjzm011816st", "f": "wjzm011816st.mp3", "d": 7391, "to": 3840},
+{"sh": "sportstalk", "dt": "2016-01-21", "i": "wjzm012116st", "f": "wjzm012116st.mp3", "d": 7286, "to": 4080}
+]},
+{"name":"WKAC in Athens, Alabama; Scientific American","hours":3.0,"files":[
+{"sh": "danw", "dt": "2011-01-24", "i": "DanWilliams01-24-11", "f": "MorningShow10Am.mp3", "d": 3176},
+{"sh": "dial", "dt": "2011-01-17", "i": "Classifieds01-17-11", "f": "Classifieds.mp3", "d": 3723},
+{"sh": "dial", "dt": "2011-01-19", "i": "Classifieds01-19-11", "f": "Classifieds.mp3", "d": 3458},
+{"sh": "science", "dt": "2010-01-18", "i": "sciam60s", "f": "sciam_0867.mp3", "d": 76},
+{"sh": "science", "dt": "2010-01-19", "i": "sciam60s", "f": "sciam_0868.mp3", "d": 75},
+{"sh": "science", "dt": "2010-01-20", "i": "sciam60s", "f": "sciam_0869.mp3", "d": 77},
+{"sh": "science", "dt": "2010-01-21", "i": "sciam60s", "f": "sciam_0870.mp3", "d": 76},
+{"sh": "science", "dt": "2010-01-22", "i": "sciam60s", "f": "sciam_0871.mp3", "d": 74}
+]},
+{"name":"WKAC in Athens, Alabama","hours":5.0,"files":[
+{"sh": "dial", "dt": "2011-01-20", "i": "Classifieds01-20-11", "f": "Classifieds.mp3", "d": 3527},
+{"sh": "dial", "dt": "2011-01-24", "i": "Classifieds01-24-11", "f": "Classifieds.mp3", "d": 3604},
+{"sh": "dial", "dt": "2011-01-25", "i": "Classifieds01-25-11", "f": "Classifieds.mp3", "d": 3600},
+{"sh": "dialsat", "dt": "2011-01-22", "i": "Classifieds01-22-11", "f": "SaturdayClassifieds.mp3", "d": 3566},
+{"sh": "haysmill", "dt": "2021-01-24", "i": "hays-mill-04-12-20-through-07-25-21", "f": "Hays Mill 01-24-21.mp3", "d": 1783},
+{"sh": "horses", "dt": "2016-01-18", "i": "AllAboutHorses01-18-16", "f": "All About Horses.mp3", "d": 1779}
+]},
+{"name":"WKAC in Athens, Alabama","hours":0.5,"files":[
+{"sh": "markw", "dt": "2018-01-19", "i": "MarkWhite01-19-18", "f": "Mark White.mp3", "d": 1911}
+]},
+{"name":"WKAC in Athens, Alabama; Berkeley, California; KORN in Mitchell, South Dakota","hours":3.9,"files":[
+{"sh": "playaction", "dt": "2022-01-19", "i": "playaction-sports-report-01-19-22", "f": "PlayAction Sports Report.mp3", "d": 1386},
+{"sh": "tailgate", "dt": "2014-01-25", "i": "TailgateTalk01-25-14", "f": "Tailgate Talk 01-25-14.mp3", "d": 3636},
+{"sh": "jamboree", "dt": "2019-01-31", "i": "radio4all-101444", "f": "5186-1-Country_jamboree_January_31_2019-1.mp3", "d": 1855},
+{"sh": "jamboree", "dt": "2019-01-31", "i": "radio4all-101444", "f": "5186-2-Country_jamboree_January_31_2019-2.mp3", "d": 1678},
+{"sh": "jamboree", "dt": "2019-02-14", "i": "radio4all-101452", "f": "5186-1-Country_Jamboree_Febuary_14_2019_Pt._1.mp3", "d": 1796},
+{"sh": "jamboree", "dt": "2019-02-14", "i": "radio4all-101452", "f": "5186-2-Country_Jamboree_Febuary_14_2019_Pt._2.mp3", "d": 1740},
+{"sh": "kornsports", "dt": "2016-01-18", "i": "January2016KORNSports", "f": "Sports Update Jan 18.MP3", "d": 425},
+{"sh": "kornsports", "dt": "2016-01-19", "i": "January2016KORNSports", "f": "Sports Update Jan 19.MP3", "d": 410},
+{"sh": "kornsports", "dt": "2016-01-20", "i": "January2016KORNSports", "f": "Sports Update Jan 20.MP3", "d": 395},
+{"sh": "kornsports", "dt": "2016-01-21", "i": "January2016KORNSports", "f": "Sports Update Jan 21.MP3", "d": 378},
+{"sh": "kornsports", "dt": "2016-01-22", "i": "January2016KORNSports", "f": "Sports Update Jan 22.MP3", "d": 352}
+]},
+{"name":"WHAI in Greenfield, Massachusetts","hours":4.0,"files":[
+{"sh": "mintz", "dt": "1993-01-31", "i": "whai-aaron-mintz-1-31-93-unscoped", "f": "WHAI Aaron Mintz 1 31 93-1 Unscoped.mp3", "d": 3541},
+{"sh": "mintz", "dt": "1993-01-31", "i": "whai-aaron-mintz-1-31-93-unscoped", "f": "WHAI Aaron Mintz 1 31 93-2 Unscoped.mp3", "d": 3610},
+{"sh": "mintz", "dt": "1993-01-31", "i": "whai-aaron-mintz-1-31-93-unscoped", "f": "WHAI Aaron Mintz 1 31 93-3 Unscoped.mp3", "d": 3604},
+{"sh": "mintz", "dt": "1993-01-31", "i": "whai-aaron-mintz-1-31-93-unscoped", "f": "WHAI Aaron Mintz 1 31 93-4 Unscoped.mp3", "d": 3737}
+]},
+{"name":"WHAI in Greenfield, Massachusetts; Pacific Garden Mission, Chicago","hours":4.3,"files":[
+{"sh": "mintz", "dt": "1997-01-19", "i": "whai-aaron-mintz-topic-r-b-1950s-1-19-97-1-unscoped", "f": "WHAI Aaron Mintz Topic R & B 1950's 1-19-97-1 Unscoped.mp3", "d": 5494},
+{"sh": "mintz", "dt": "1997-01-19", "i": "whai-aaron-mintz-topic-r-b-1950s-1-19-97-1-unscoped", "f": "WHAI Aaron Mintz Topic R & B 1950's 1-19-97-2 Unscoped.mp3", "d": 5426},
+{"sh": "mintz", "dt": "1997-01-19", "i": "whai-aaron-mintz-topic-r-b-1950s-1-19-97-1-unscoped", "f": "WHAI Aaron Mintz Topic R & B 1950's 1-19-97-3 Unscoped.mp3", "d": 2879},
+{"sh": "unshackled", "dt": "1978-01-22", "i": "89ae5c8a-f1ff-4e4b-9ce6-24ba0a121656", "f": "unshackled_1978-01-22_sophie_hagermann - f51b1ab5942e53c2.mp3", "d": 1765}
+]},
+{"name":"KSAV, an internet station; Matt Greene","hours":4.3,"files":[
+{"sh": "dusty", "dt": "2011-01-21", "i": "dr012111", "f": "ksav-dusty-012111.mp3", "d": 3573},
+{"sh": "frank", "dt": "2006-01-24", "i": "ksav-pf-011706", "f": "ksav-pf-012406.mp3", "d": 3624},
+{"sh": "frank", "dt": "2014-01-25", "i": "ksav-pf-012514", "f": "ksav-pf-012514.mp3", "d": 3610},
+{"sh": "frank", "dt": "2014-02-01", "i": "ksav-pf-020114", "f": "ksav-pf-020114.mp3", "d": 3587},
+{"sh": "history", "dt": "2016-01-22", "i": "TodayInHistoryFriJan222016", "f": "Today_In_History_Fri-Jan-22-2016.mp3", "d": 264},
+{"sh": "history", "dt": "2020-01-20", "i": "tihpodcastMonJan202020", "f": "today-in-history-e1680-Mon-Jan-20-2020.mp3", "d": 199},
+{"sh": "history", "dt": "2020-01-21", "i": "tihpodcastTueJan212020", "f": "today-in-history-e1681-Tue-Jan-21-2020.mp3", "d": 197},
+{"sh": "history", "dt": "2020-01-22", "i": "tihpodcastWedJan222020", "f": "today-in-history-e1682-Wed-Jan-22-2020.mp3", "d": 188},
+{"sh": "history", "dt": "2022-01-20", "i": "tihpodcastThuJan202022", "f": "today-in-history-e2407-Thu-Jan-20-2022.mp3", "d": 130}
+]},
+{"name":"KSAV, an internet station","hours":4.0,"files":[
+{"sh": "frank", "dt": "2016-01-30", "i": "ksav-pf-013016", "f": "ksav-pf-013016.mp3", "d": 3605},
+{"sh": "rhythm", "dt": "2019-01-31", "i": "RockinInRhythm", "f": "ksav-cummings-013119.mp3", "d": 3603},
+{"sh": "swing", "dt": "2014-01-25", "i": "TheSwingMuseumWithJanEberle", "f": "MillerHour-012514.mp3", "d": 3596},
+{"sh": "swing", "dt": "2014-02-01", "i": "TheSwingMuseumWithJanEberle", "f": "PianoMen-020114.mp3", "d": 3567}
+]},
+{"name":"Gassaway, West Virginia; WDWS in Champaign, Illinois","hours":5.0,"files":[
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_009.mp3", "d": 3650},
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_010.mp3", "d": 3559},
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_011.mp3", "d": 3578},
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_012.mp3", "d": 3551},
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_013.mp3", "d": 3611}
+]},
+{"name":"Gassaway, West Virginia; WDWS in Champaign, Illinois","hours":2.0,"files":[
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_014.mp3", "d": 3574},
+{"sh": "standard", "dt": "2010-01-24", "i": "WdwsStandardTimeJan.24th2010", "f": "01-24-10WDWS1400AMChampaignIllinois0559CST.MP3", "d": 12611, "from": 4140, "to": 7860}
+]},
+{"name":"KDTH in Dubuque, Iowa; Pam Jahnke, Wisconsin","hours":3.9,"files":[
+{"sh": "basketball", "dt": "2017-01-24", "i": "BHSBB01242017", "f": "BHSBB 01-24-2017.MP3", "d": 6614},
+{"sh": "basketball", "dt": "2018-01-23", "i": "HSBB01232018", "f": "HSBB 01-23-2018.mp3", "d": 7175},
+{"sh": "farm", "dt": "2012-02-16", "i": "MainIngredientWithPamJahnke-MajorAnimalCareConferenceComingToMadison", "f": "021612MI.mp3", "d": 183},
+{"sh": "farm", "dt": "2012-02-17", "i": "MainIngredientWithPamJahnke-FarmlandValuesUpUpUp", "f": "021712MI.mp3", "d": 185}
+]},
+{"name":"KDTH in Dubuque, Iowa; KRCS in Sturgis, South Dakota","hours":3.5,"files":[
+{"sh": "coaches", "dt": "2020-01-25", "i": "hscs01252020", "f": "HSCS 01-25-2020.MP3", "d": 3785},
+{"sh": "father", "dt": "2021-01-21", "i": "father-andy-jan-21", "f": "Father Andy Jan 21.mp3", "d": 657},
+{"sh": "votts", "dt": "2019-01-14", "i": "VOTTSJANUARY142019", "f": "VOTTS-JANUARY 14, 2019.mp3", "d": 1516},
+{"sh": "votts", "dt": "2021-01-19", "i": "votts-january-19-2021", "f": "VOTTS-JANUARY 19, 2021.mp3", "d": 1262},
+{"sh": "votts", "dt": "2021-01-20", "i": "votts-january-20-2021", "f": "VOTTS-JANUARY 20, 2021.mp3", "d": 1362},
+{"sh": "votts", "dt": "2021-01-21", "i": "votts-january-21-2021_202101", "f": "VOTTS-JANUARY 21, 2021.mp3", "d": 1330},
+{"sh": "votts", "dt": "2022-01-17", "i": "votts-jan17", "f": "votts-jan17.mp3", "d": 1277},
+{"sh": "votts", "dt": "2022-01-21", "i": "votts-jan212022", "f": "votts-jan212022.mp3", "d": 1572}
+]},
+{"name":"KBND in Bend, Oregon","hours":2.3,"files":[
+{"sh": "garden", "dt": "2011-01-22", "i": "GardenTalk01-22-11", "f": "1-22-2.mp3", "d": 2434},
+{"sh": "julia", "dt": "2011-01-22", "i": "CookingWithJulia01-22-11", "f": "1-22Garling.mp3", "d": 3478},
+{"sh": "julia", "dt": "2012-01-21", "i": "CookingWithJuliaTrMccrystalJamieAguirre", "f": "1-21TrAndJaime.mp3", "d": 2334}
+]},
+{"name":"KBND in Bend, Oregon; WRIR in Richmond, Virginia; WSBS in Great Barrington, Massachusetts","hours":2.2,"files":[
+{"sh": "yourtown", "dt": "2013-02-25", "i": "1110KbndYourTown022513", "f": "YourTownMonday022513SolarOvenX.mp3", "d": 560},
+{"sh": "edge", "dt": "2012-01-24", "i": "radio4all-59327", "f": "3782-1-edge_of_am_20120124.mp3", "d": 7249}
+]},
+{"name":"KCHW in Chewelah, Washington; WNOI in Flora, Illinois","hours":3.9,"files":[
+{"sh": "drjazz", "dt": null, "i": "radio4all-113525", "f": "DJH 109 Louisiana Jazz.mp3", "d": 3517},
+{"sh": "drjazz", "dt": null, "i": "radio4all-113526", "f": "DJH 110 Soulful Jazz.mp3", "d": 3489},
+{"sh": "clay", "dt": "2012-01-25", "i": "clay-county-country-bluegrass-09-20-17", "f": "2012/WNOI Bluegrass 01-25-12.mp3", "d": 3575},
+{"sh": "clay", "dt": "2013-01-23", "i": "clay-county-country-bluegrass-09-20-17", "f": "2013/WNOI Bluegrass 01-23-13.mp3", "d": 3572}
+]},
+{"name":"WRIR in Richmond, Virginia; WLBK in DeKalb, Illinois","hours":2.0,"files":[
+{"sh": "edge", "dt": "2011-01-25", "i": "radio4all-52976", "f": "4265-1-edge_of_am_-_january_25_2011.mp3", "d": 7251}
+]},
+{"name":"Danny Hensley, Claxton, Tennessee; WOLT in Greer, South Carolina","hours":2.0,"files":[
+{"sh": "appalachian", "dt": "2022-01-23", "i": "radio4all-111394", "f": "5053-1-The_Appalachian_Sunday_Morning_1-23-2022.mp3", "d": 7172}
 ]}
 ]}

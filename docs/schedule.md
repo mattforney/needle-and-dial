@@ -549,10 +549,10 @@ catalogs hold no weeks yet.
     October a White Sox broadcast of the 1970s, near the date it was played: Matt's call of 22 Dec 2026), then a
     countdown or more old records, by turns, and from March The Big Broadcast.
   - *Its first week on the air* (`FIRST`; the lineup doc, 22 Dec 2026) has tapes of stations much like it that are too
-    few for a weekly place: WLBK in DeKalb, Illinois, a full-service daytimer itself (hits, farm prices and birthdays of
-    May 1995, and Nick and Tom's morning on WSBS, Great Barrington, Massachusetts, 2005, before Monday's records; its
-    talk hour of October 1991 on Tuesday at 11; its charity auction of April 1990 after Saturday's game), and a country
-    morning of August 1991 from KRCS in Sturgis, South Dakota, before Wednesday's.
+    few for a weekly place: from WLBK in DeKalb, Illinois, a full-service daytimer itself, a talk hour of October 1991
+    (Tuesday at 11) and a charity auction of April 1990 (after Saturday's game); Nick and Tom's morning of 2005 on WSBS,
+    Great Barrington, Massachusetts, before Monday's records; and a country morning of August 1991 from KRCS in Sturgis,
+    South Dakota, before Wednesday's. WLBK's midday of May 1995 isn't there: its tape has each record cut to seconds.
   - *Left out:* interviews with politicians, candidates' debates and ballot measures, by what each recording's own
     description says as well as its title (`OFFICE`), and by what's said in it once it's measured; Tennessee Valley
     Spotlight's years of three hosts, mostly one-sided politics (Matt took Ali Turner's own hours, each checked first:
