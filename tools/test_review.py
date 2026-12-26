@@ -181,7 +181,7 @@ with tempfile.TemporaryDirectory() as tmp:
             got = [(s['key'], [t['label'] for t in s['takes']]) for s in json.loads(m.group(1))] if m else []
             check(got == [('nnd', ['Open']), ('wempnews', ['12:02', '1:31', '7:02'])], f'sounders {p}: each open by its time, twelve first: {got}')
     # a week's news, from a stand-in of the news-audio branch: the sample day's pieces in the order they air, each
-    # between its open and close (it mixes them: ffmpeg, where there is one)
+    # between its open and close (it mixes them: ffmpeg, where there is one), on KOTW's page its own two alone
     if shutil.which('ffmpeg'):
         sys.path.insert(0, str(ROOT / 'tools' / 'news'))
         import newscopy
@@ -193,19 +193,26 @@ with tempfile.TemporaryDirectory() as tmp:
             subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=2', '-ar', '24000', '-ac', '1', str(ns / f)], check=True)
             rec[k] = {'file': f, 'text': p['text'] + ' </script>', 'sources': 'older sources', 'copy': p['hash'], 'voice': [0.05, 2.0], 'took': 12.0, 'speed': 1.0}
         (ns / 'manifest.json').write_text(json.dumps({'days': {'2026-12-15': {'src': '1998-12-15', 'pieces': rec}}}), encoding='utf-8')
+        air = ['nnd-top', 'wempnews-top', 'wempnews-wx', 'nnd-bottom', 'wempnews-bottom', 'kotwnews-day', 'kotwnews-wx']
+        shows = {'sample': air[:5], 'week': air, 'kotw': air[5:]}
+        check(set(shows) == set(PRESETS['news']), f"the news pages: {sorted(PRESETS['news'])}")
         for p in PRESETS['news']:
             out = tmp / f'news-{p}'
             if run('news', ns, out, '--preset', p, '--days', '2026-12-15'):
                 m = re.search(r'<script id="data" type="application/json">(.*?)</script>', whole(out, f'news {p}', r'<script id="data" type="application/json">(.*?)</script>'), re.S)
                 d = json.loads(m.group(1)) if m else {'days': [{'pieces': []}]}
                 got = [x['key'] for x in d['days'][0]['pieces']]
-                check(got == ['nnd-top', 'wempnews-top', 'wempnews-wx', 'nnd-bottom', 'wempnews-bottom'], f'news {p}: the pieces in the order they air: {got}')
+                check(got == shows.get(p), f'news {p}: the pieces in the order they air: {got}')
+                check([k for b in d.get('breaks', []) for k in b['keys']] == got, f"news {p}: a break for each, headed: {d.get('breaks')}")
                 check(all((out / x['file']).stat().st_size > 1000 for x in d['days'][0]['pieces']), f'news {p}: each piece mixed with its open and close')
                 check(all(x['file'] == f"2026-12-15/{x['rec'][11:]}" and x['rec'] == rec[x['key']]['file'] for x in d['days'][0]['pieces']),
                       f"news {p}: each piece's mix named by its recording, so one recorded again is new to the browser and its marks start over")
                 check(all(x['sources'] == c['p'][x['key']]['sources'] for x in d['days'][0]['pieces']), f'news {p}: the sources as the copy has them now')
-                wt = next((x for x in d['days'][0]['pieces'] if x['key'] == 'wempnews-top'), {})
-                check(wt.get('sounder') and "seven oh two" in wt.get('open', '') and wt.get('len', 0) > 12, f"news {p}: WEMP News at the top of the hour opens over its sounder at 7:02: {wt.get('open')}")
+                for k, says in (('wempnews-top', 'seven oh two'), ('kotwnews-day', "I'm Dale Ostrander")):
+                    wt = next((x for x in d['days'][0]['pieces'] if x['key'] == k), None)
+                    check(wt is None or (wt['sounder'] and says in wt['open'] and wt['len'] > 12), f"news {p}: {k} opens over its sounder, \"{says}\": {(wt or {}).get('open')}")
+                for x in (x for x in d['days'][0]['pieces'] if x['key'].endswith('-wx')):
+                    check('forecast' in x['open'].lower() and not x['sounder'], f"news {p}: {x['key']} opens as the weather does, not the news: {x['open']}")
         # another town's shows as KOTW introduces them, from a stand-in recording of its lines: every town, every year and
         # what's said after them heard, a breath apart (it mixes them too)
         sys.path.insert(0, str(ROOT / 'tools' / 'voices'))

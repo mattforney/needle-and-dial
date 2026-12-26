@@ -12,8 +12,8 @@ missing:
                week's draft by its snapshot file's hash, so a week drafted a second time isn't taken for published
                while the page still has the draft before: audit O11, 14 Dec 2026)
   unreadable   the live page couldn't be loaded or read
-  silent       next week is drafted and on the site, but a station on the air by then has no lineup in it: WEMP, whose
-               weeks are drafted one at a time (tools/wemp_week.py; audit O15, 21 Dec 2026)
+  silent       next week is drafted and on the site, but a station on the air by then has no lineup in it: WEMP or KOTW,
+               whose weeks are drafted one at a time (tools/wemp_week.py, tools/kotw_week.py; audit O15, 21 Dec 2026)
   ok           next week is drafted and on the site
 
 It runs on Saturday evening, Central (.github/workflows/site-check.yml), and after the Archive check republishes, and
@@ -157,7 +157,7 @@ def main(argv):
     if status == 'undrafted':
         body += ['', 'Run the Weekly Archive check by hand (Actions, Weekly Archive check, Run workflow): it drafts the week, commits it and republishes.']
     elif status == 'silent':
-        body += ['', 'docs/runbook.md, "When WEMP has no lineup", says what to do before the week starts.']
+        body += ['', 'docs/runbook.md, "When WEMP or KOTW has no lineup", says what to do before the week starts.']
     elif status != 'ok':
         body += ['', 'Run CI on main by hand (Actions, CI, Run workflow): it republishes the site from main.']
     body += ['', f'<!-- site-check:{status} -->']

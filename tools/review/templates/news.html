@@ -12,8 +12,8 @@
    and a bar of the slot each fills, a play key and the marks.
    COLOUR and TYPE: the radio's night, as on the other review pages: walnut and brass, paper sheets, needle red for a
    change, green for playing; Limelight, Oswald, Inter, and Courier Prime for the copy.
-   LAYOUT: modest title and how to mark, then each day: the top of the hour's three sheets, the half hour's two; sheets
-   wrap, one column under 760px; the summary line sticks to the bottom. */
+   LAYOUT: modest title and how to mark, then each day, a row of sheets a break: the top of the hour's, the half hour's and
+   KOTW's own; sheets wrap, one column under 760px; the summary line sticks to the bottom. */
 :root{color-scheme:dark;--bg:#0e0a08;--ink:#f3e9d8;--muted:#b7a68c;--brass:#d2aa60;--paper:#f1e6cc;--paperink:#24170c;--red:#e2412b;--eye:#4cf28f;--line:#3a2a1f}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -108,10 +108,9 @@ __NOTES__
   const group = (d, title, keys, gi) => `<h3>${esc(title)}<button type="button" class="all" data-group="${esc(d.day)}-${gi}" aria-pressed="false">Play in turn</button></h3>
     <div class="sheets" data-g="${esc(d.day)}-${gi}">${d.pieces.filter((p) => keys.includes(p.key)).map((p) => sheet(d, p)).join('')}</div>`;
   document.getElementById('days').innerHTML = D.days.map((d) => `<section class="desk" aria-label="${esc(d.src)}">
-    <h2>${esc(d.src)}</h2><p>Airs ${esc(d.airs)}, from midnight to the 11:30 PM news, Eastern. The takes around each piece are the ${D.hour} o'clock ones.</p>
+    <h2>${esc(d.src)}</h2><p>Airs ${esc(d.airs)}${esc(D.airs)}.</p>
     ${d.problems.length ? `<p class="warn">The copy as it stands: ${esc(d.problems.join('; '))}</p>` : ''}
-    ${group(d, 'At the top of the hour, after the legal ID', ['nnd-top', 'wempnews-top', 'wempnews-wx'], 0)}
-    ${group(d, 'At the half hour, the weather after it again', ['nnd-bottom', 'wempnews-bottom'], 1)}
+    ${D.breaks.map((b, i) => (d.pieces.some((p) => b.keys.includes(p.key)) ? group(d, b.title, b.keys, i) : '')).join('')}
   </section>`).join('');
   // A mark stays with the recording it was made on: a piece recorded again comes back unmarked.
   const ALL = D.days.flatMap((d) => d.pieces.map((p) => ({ k: `${d.day}/${p.key}`, day: d.day, key: p.key, rec: p.rec })));

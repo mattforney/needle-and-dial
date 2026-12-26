@@ -156,8 +156,8 @@ def recorded(where, day, c):
 
 
 def todo(where, days):
-    """The days whose copy the store hasn't recorded as it stands: a piece missing or recorded from other copy, or the
-    day's date line changed."""
+    """The days whose copy the store hasn't recorded as it stands: a piece missing, recorded from other copy or no longer in
+    it, or the day's date line changed."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import newscopy
     sm = os.path.join(where, 'manifest.json')
@@ -167,7 +167,8 @@ def todo(where, days):
         if not os.path.exists(newscopy.path(day)):
             continue
         c, _ = newscopy.read(day, said)
-        if set(recorded(where, day, c)) != set(c['p']) or have.get(day, {}).get('src') != c['src']:
+        was = have.get(day, {})
+        if set(recorded(where, day, c)) != set(c['p']) or set(was.get('pieces', {})) - set(c['p']) or was.get('src') != c['src']:
             out.append(day)
     return out
 

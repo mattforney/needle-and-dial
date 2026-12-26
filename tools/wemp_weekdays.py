@@ -26,9 +26,12 @@ stream-only item, no private file). For a weekday on the air, the same rules for
      nearest to 1998 first: the same weekday too, and in 1998 the same date as Art Bell's night and the day's news;
   2. else the same weekday within three days of the date, in any year: an original before a day its files or title call
      a repeat ("best of"), then the year nearest to 1998 (of two as near, the later), then the nearest date;
-  3. else the same weekday at the nearest time of year the show has, for a show the Archive has only a season of.
+  3. else the same weekday at the nearest time of year the show has, for a show the Archive has only a season of;
+  4. else, for a show that starts over (wemp_points.OVER: Gordon Deal's, Matt's call of 25 Dec 2026), the day of the same
+     weekday that aired longest ago, weeks enough before.
 A day counts if the Archive gives at least the show's FULL of it and no more than its slot's hours and a quarter (more
-is several days under one date, or a set misdated), no guest host is named for it, and it isn't drafted already.
+is several days under one date, or a set misdated), no guest host is named for it, and, but for rule 4, it isn't drafted
+already.
 
 Each show keeps its own clock at full length (Matt's call of 9 Dec 2026). A show measured for its own points plays on
 them (tools/wemp_points.py: Rush Limbaugh's, from the stings under his voice, DATA/stings_limbaugh.json.gz), each hour of
@@ -168,6 +171,19 @@ def pick(day, best, full, most, used):
     return k, f'same weekday, {dt.date.fromisoformat(k):%d %b %Y}: the nearest time of year it has, {gap} days off' + (', a repeat' if rep else '')
 
 
+def start_over(day, key, best, full, most, last):
+    """The day of a show that starts over (wemp_points.OVER) for weekday day on the air, once pick() has none left: of
+    those of the same weekday, the one that aired longest ago, weeks enough before: (its date, how it matched), or None.
+    last: {date: the Monday of the last week that played it}."""
+    monday = day - dt.timedelta(days=day.weekday())
+    old = [(wk, k) for k, wk in last.items() if dt.date.fromisoformat(k).weekday() == day.weekday() and k not in NOT_THE_SHOW.get(key, ())
+           and counts(best.get(k), full, most) and monday - dt.date.fromisoformat(wk) >= dt.timedelta(weeks=WP.OVER[key])]
+    if not old:
+        return None
+    wk, k = min(old)
+    return k, f'starts over: last aired in the week of {dt.date.fromisoformat(wk):%d %b %Y}'
+
+
 def per_hour(best, h0, h1, full):
     """What an hour of the show holds in its recordings: the median of its counted days, by the hours of its slot."""
     xs = [playable(b)[1] / (h1 - h0) for b in best.values() if counts(b, full, most_of(h0, h1))]
@@ -206,8 +222,9 @@ def draft(monday, weeks, data, points=None, kcaa=None, hours=None, lengths=None,
     hours: {key: {(item, file): (cuts, joins)}}, for a day an hour a file whose every hour of the slot is among them, each
     on its own points (deal_points()'s, heard_hours()'s); lengths: {(item, file): seconds}, each file's measured length,
     which it plays to in place of the length listed (load_lengths()'s); cuts: {key: {(item, file): [[from, to], ...]}}, the
-    commercials cut from a day that plays on WEMP's clock (load_cuts()'s); history: {key: {date, ...}}, the days of each show
-    the weeks before have played (wemp_points.aired()), not drafted again."""
+    commercials cut from a day that plays on WEMP's clock (load_cuts()'s); history: {key: {date: week}}, the days of each show
+    the weeks before have played and the last week that played each (wemp_points.aired()), not drafted again but by a show
+    that starts over."""
     sh, out, rows, said, points, kcaa, hours, lengths, cuts = ({}, {}, [], {}, points or {}, kcaa or {}, hours or {}, lengths or {},
                                                               cuts or {})
     for key, name, host, h0, h1, full in SHOWS:
@@ -220,17 +237,21 @@ def draft(monday, weeks, data, points=None, kcaa=None, hours=None, lengths=None,
         room = (h1 - h0) * holds(c)
         sh[key] = {'n': name, 'a': host, 'c': c}
         said[key] = f'{ph / 60:.1f} min an hour in its recordings: floats of {c[1][1] // 60}:{c[1][1] % 60:02d}'
-        used = set(NOT_THE_SHOW.get(key, ())) | set((history or {}).get(key, ()))
+        last = dict((history or {}).get(key, {}))  # each day that has aired, and the last week that played it
+        used = set(NOT_THE_SHOW.get(key, ())) | set(last)
         for w in range(weeks):
             for n in range(5):  # Monday to Friday
                 day = monday + dt.timedelta(days=7 * w + n)
                 k = ndlib.week_index(dt.datetime.combine(monday + dt.timedelta(days=7 * w), dt.time(12), tzinfo=dt.timezone.utc))
                 got = pick(day, best, full, most_of(h0, h1), used)
+                if not got and key in WP.OVER:
+                    got = start_over(day, key, best, full, most_of(h0, h1), last)
                 if not got:
                     rows.append({'show': key, 'day': day.isoformat(), 'date': None})
                     continue
                 d, how = got
                 used.add(d)
+                last[d] = (monday + dt.timedelta(days=7 * w)).isoformat()
                 b, aired = best[d], dt.date.fromisoformat(d)
                 fs, secs = playable(b)
                 fs = [[f[0], lengths.get((b['id'], f[0]), f[1]), *f[2:]] for f in fs]  # each as long as it measured, where it was

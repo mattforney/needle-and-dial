@@ -2,11 +2,12 @@
 # SPDX-License-Identifier: MPL-2.0
 """WEMP's week, drafted from what aired before it (tools/wemp_week.py), on the surveys in research/library and a catalog
 of its own in a scratch folder:
-  - what a catalog has aired (wemp_points.aired()): each show's days in the weeks before a Monday, and the Midnight in
-    the Desert the week before played on its Sunday night ('' none, None no such week; no file, nothing);
+  - what a catalog has aired (wemp_points.aired()): each show's days in the weeks before a Monday, with the last week that
+    played each, and the Midnight in the Desert the week before played on its Sunday night ('' none, None no such week; no
+    file, nothing);
   - the checks before writing: a slot outside the week, one overlapping another, a show without a clock, a day aired in
-    a week before (Art Bell's nights all one store, Heather Wade's one), and a Monday midnight hour that isn't the third
-    hour of the Sunday before's, each said;
+    a week before (Art Bell's nights all one store, Heather Wade's one; but not Gordon Deal's, weeks enough before), and a
+    Monday midnight hour that isn't the third hour of the Sunday before's, each said;
   - three weeks drafted one after another, the third across the change to daylight time: each week's own slots, in
     time order, none of a day an earlier week played, its Monday midnight hour the Sunday before's; the weeks before
     left as they were, and the commercials and announcements for its breaks, which a drafted week carries and no other
@@ -54,13 +55,18 @@ try:
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(cat, f)
     used, sun = WP.aired(path, dt.date(2027, 3, 8), 'mitdbell')
-    check(used == {'mitdbell': {'2015-12-01', '2016-03-06'}, 'c2c': {'1999-03-01'}} and sun == '2016-03-06', f'the week before 8 Mar: {used}, {sun!r}')
+    check(used == {'mitdbell': {'2015-12-01': '2027-03-01', '2016-03-06': '2027-03-01'}, 'c2c': {'1999-03-01': '2027-03-01'}} and sun == '2016-03-06',
+          f'the week before 8 Mar: {used}, {sun!r}')
     used, sun = WP.aired(path, dt.date(2027, 3, 15), 'mitdbell')
     check('deal' in used and sun == '', f'the week before 15 Mar played no Sunday night: {sun!r}')
     used, sun = WP.aired(path, dt.date(2027, 3, 1), 'mitdbell')
     check(used == {} and sun is None, f'nothing before 1 Mar, and no week before it: {used}, {sun!r}')
     check(WP.aired(os.path.join(tmp, 'none.json'), dt.date(2027, 3, 8), 'mitdbell') == ({}, None) and WP.aired(None, dt.date(2027, 3, 8), 'mitdbell') == ({}, None),
           'no catalog, nothing aired')
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump({'weeks': {w: [slot(18000, 21600, 'deal', '2022-07-11')] for w in ('2027-02-22', '2027-01-18')}}, f)
+    used, _ = WP.aired(path, dt.date(2027, 3, 29), 'mitdbell')
+    check(used == {'deal': {'2022-07-11': '2027-02-22'}}, f'a day that aired twice, with the later week: {used}')
 
     # The checks before writing
     sh = {'c2c': {}, 'mitdbell': {}, 'deal': {}, 'nye': {}}
@@ -74,6 +80,11 @@ try:
     check(any('before the slot before it ends' in b for b in bad), f'overlapping slots: {say(bad)}')
     bad = WW.checks('2027-03-15', ok + [slot(21600, 25200, 'imus', '2010-03-15')], sh, {}, '2016-03-06')
     check(any('no clock' in b for b in bad), f'a show without a clock: {say(bad)}')
+    n = WP.OVER['deal']
+    for back, fine in ((n, True), (n - 1, False)):
+        last = (dt.date(2027, 3, 15) - dt.timedelta(weeks=back)).isoformat()
+        bad = WW.checks('2027-03-15', ok, sh, {'deal': {'2022-07-12': last}}, '2016-03-06')
+        check(not bad if fine else [b for b in bad if '2022-07-12: aired in a week before' in b] == bad != [], f"a morning of Gordon Deal's again after {back} weeks: {say(bad)}")
     bad = WW.checks('2027-03-15', ok, sh, {'mitdbell': {'1999-03-09'}}, '2016-03-06')
     check(any('1999-03-09: aired in a week before' in b for b in bad), f"a night aired as Midnight in the Desert, as Coast to Coast AM again: {say(bad)}")
     bad = WW.checks('2027-03-15', ok + [slot(25200, 39600, 'nye', '2018-03-15')], sh, {'mitd': {'2018-03-15'}}, '2016-03-06')

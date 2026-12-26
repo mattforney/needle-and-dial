@@ -8,9 +8,10 @@ week build itself").
 
 drafts the week of a Monday with tools/wemp_draft.py, tools/wemp_weekdays.py and tools/wemp_weekends.py, each from that
 Monday alone, the weeks the catalog already holds before it taken as aired (their --aired): no show's day that aired
-plays again, and the week's Monday midnight hour goes on with the Midnight in the Desert the week before aired on its
-Sunday. The week's slots, in time order, go into the catalog under its Monday, replacing a draft of it there; its other
-weeks stay as they are. The shows' clocks (sh) are the catalog's with the draft's over them, said so where they change.
+plays again, but Gordon Deal's, whose mornings start over once each has aired (wemp_points.OVER), and the week's Monday
+midnight hour goes on with the Midnight in the Desert the week before aired on its Sunday. The week's slots, in time
+order, go into the catalog under its Monday, replacing a draft of it there; its other weeks stay as they are. The shows'
+clocks (sh) are the catalog's with the draft's over them, said so where they change.
 research/wemp/week.md is the week's three drafts, for reading.
 
 A week is drafted only from WEMP's first week on (src/stations.json, its "start"; --first stands in for it, for a preview
@@ -31,10 +32,11 @@ break itself, never in the middle of a sentence or a song. The report, and the r
 
 Before anything is written the week is checked: each slot within the week, none overlapping another, each with a show
 the clocks know; no show's day that aired in a week before plays again (Art Bell's nights all one show, as are
-Heather Wade's), but the Monday midnight hour, which goes on with the Sunday night before it; and that hour is the one
-the week before aired on its Sunday, where the catalog holds that week. A week that fails isn't written, and the run
-fails, saying why. Each piece is written with the bytes it's loaded by (by, from tools/mp3_marks.py), so that it comes
-back from a break on its second; recordings not marked yet are named.
+Heather Wade's), but a day of a show that starts over, weeks enough after it last aired, and the Monday midnight hour,
+which goes on with the Sunday night before it; and that hour is the one the week before aired on its Sunday, where the
+catalog holds that week. A week that fails isn't written, and the run fails, saying why. Each piece is written with the
+bytes it's loaded by (by, from tools/mp3_marks.py), so that it comes back from a break on its second; recordings not
+marked yet are named.
 """
 import argparse, datetime as dt, json, os, shutil, subprocess, sys, tempfile
 
@@ -54,12 +56,12 @@ def first_week():
     return ndlib.STARTS.get('wemp')
 
 
-def has_lineup(path):
-    """Whether a week's snapshot is there and gives WEMP any slot."""
+def has_lineup(path, station='wemp'):
+    """Whether a week's snapshot is there and gives WEMP, or another talk station, any slot."""
     if not os.path.exists(path):
         return False
     with open(path, encoding='utf-8') as f:
-        return bool((json.load(f).get('catalog', {}).get('wemp') or {}).get('sl'))
+        return bool((json.load(f).get('catalog', {}).get(station) or {}).get('sl'))
 
 
 def dumps(cat):
@@ -85,13 +87,18 @@ def run_drafts(monday, data, catalog, out):
 
 
 def checks(monday, slots, sh, history, sunday):
-    """What's wrong with the week's slots, a line each: none if it may be written."""
+    """What's wrong with the week's slots, a line each: none if it may be written. history and sunday: wemp_points.aired()'s."""
     bad, k = [], ndlib.date_week(monday)
     length = int((ndlib.week_start(k + 1) - ndlib.week_start(k)).total_seconds())
     group = lambda s: GROUPS.get(s, s)  # noqa: E731
     before = {}
     for show, days in history.items():
         before.setdefault(group(show), set()).update(days)
+
+    def over(s):
+        """Whether the slot is a day of a show that starts over, weeks enough after the last week that played it."""
+        n = WP.OVER.get(s['sh'])
+        return bool(n) and dt.date.fromisoformat(monday) - dt.date.fromisoformat(history[s['sh']][s['dt']]) >= dt.timedelta(weeks=n)
     end = 0
     for s in slots:
         if not 0 <= s['a'] < s['e'] <= length:
@@ -102,7 +109,7 @@ def checks(monday, slots, sh, history, sunday):
         if s['sh'] not in sh:
             bad.append(f"{s['sh']}: no clock for the show")
         carried = s['a'] == 0 and s['sh'] == SUNDAY_SHOW
-        if s.get('dt') and not carried and s['dt'] in before.get(group(s['sh']), ()):
+        if s.get('dt') and not carried and s['dt'] in before.get(group(s['sh']), ()) and not over(s):
             bad.append(f"{s['sh']} {s['dt']}: aired in a week before")
     head = next((s for s in slots if s['a'] == 0 and s['sh'] == SUNDAY_SHOW), None)
     if sunday and (not head or head.get('dt') != sunday):

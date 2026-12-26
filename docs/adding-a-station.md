@@ -49,7 +49,7 @@ that branch, and commits what it made to it.
   its block in `tools/voices/scripts.txt`, with its please-stand-by (a `trouble:` line), recorded by the Voice package workflow (`tools/voices/package.py`), and the
   takes Matt approves put on the air with `python3 tools/voices/approve.py <recording> <key> --takes ...`.
 - [ ] Jingles, if it gets them: beds found and auditioned with `tools/jingles/beds.py` (the Jingle beds workflow), the
-  pick in `tools/jingles/jingles.json`, and each jingle approved in `audio/jingles/manifest.json`.
+  pick in `tools/jingles/jingles.json`, and the ones Matt approves put on the air with `python3 tools/jingles/approve.py`.
 
 ## 5. Hear it, then launch it
 

@@ -20,6 +20,10 @@ CUES = [  # what's said before a break or after it
     r"# # #|800|call|dial|e-?mail|website|dot com|\.com",
     r"good ?bye|good night|see you|talk to you|so long|bye",
     r"welcome back|good (morning|evening|afternoon)|here (i am|we are)|once again|back (now|to)|i'm (art|phil|gordon|leo|tom|heather|rush|robert|rudy)|glad (to|you)|you'?re listening"]
+OWN = 2  # which of those is the shows' own names and stations, WEMP's; and KOTW's shows have these, other towns' stations
+TOWNS = (r"clarksville|w ?j ?z ?m|athens|limestone county|w ?k ?a ?c|dubuque|k ?d ?t ?h|tri-?states|k ?b ?n ?d|\bbend\b|central oregon|greenfield|w ?h ?a ?i|champaign|w ?d ?w ?s|w ?p ?x ?n|"
+         r"sag harbor|w ?l ?n ?g|sycamore|de ?kalb|w ?l ?b ?k|sturgis|k ?r ?c ?s|great barrington|w ?s ?b ?s|mitchell|k ?o ?r ?n|flora|w ?n ?o ?i|americana|jamboree|dr\.? jazz|unshackled|"
+         r"appalachian|countdown|preservation|tailgate|garden talk|spotlight|thrifty|father time|coach(es)? show|news ?/? ?talk|am radio|you'?re listening|tuned to")
 
 
 def clock(text):
@@ -184,12 +188,13 @@ def measures(x, p, its):
     near = [q for q in its if q is not p and abs(q['a'] - p['a']) < 3]
     before, after = (t.lower() for t in said(x, p))
     texts = (' '.join(before.split()[-8:]), before, ' '.join(after.split()[:12]), after)
+    cues = CUES if x['sh'] in SHOWS else [*CUES[:OWN], TOWNS, *CUES[OWN + 1:]]
     return [round(float(v), 2) for v in (
         p['quiet'], not p['quiet'], p['s'] * p['quiet'], p['s'] * (not p['quiet']), min(p['b'] - p['a'], 8), p['through'], min(p['gone'], 12), min(p['next'], 30), empty(p),
         p['mb'], p['ma'], p['lb'], p['la'], p['la3'], p['last'],
         sum(empty(q) > empty(p) + .01 for q in its), max([q['s'] for q in near if not q['quiet']], default=0), max([q['s'] for q in near if q['quiet']], default=0),
         max(q['b'] - q['a'] for q in its) - (p['b'] - p['a']), len(near),
-        *(bool(re.search(cue, t)) for cue in CUES for t in texts), *(x['sh'] == s for s in SHOWS))]
+        *(bool(re.search(cue, t)) for cue in cues for t in texts), *(x['sh'] == s for s in SHOWS))]
 
 
 def settle(x, p):
