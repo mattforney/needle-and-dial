@@ -764,5 +764,13 @@
 {"sh": "votts", "dt": "2019-01-25", "i": "VOTTSJANUARY252019", "f": "VOTTS-JANUARY 25, 2019.mp3", "d": 1452},
 {"sh": "votts", "dt": "2020-01-24", "i": "vottsjanuary242020", "f": "VOTTS--JANUARY 24, 2020.mp3", "d": 1352},
 {"sh": "yourtown", "dt": "2013-02-12", "i": "1110KbndYourTown21213", "f": "YourTownTuesdayFeb12TerryZinkLongX.mp3", "d": 736}
+]},
+{"name":"KBND in Bend, Oregon, KQAD in Luverne, Minnesota, and WJZM in Clarksville, Tennessee","hours":1.7,"files":[
+{"sh": "yourtown", "dt": "2011-02-28", "i": "1110KbndYourTown022811JimCrowellDennisLukeTalkHistory", "f": "YourTownSeg.mp3", "d": 390},
+{"sh": "yourtown", "dt": "2013-01-22", "i": "1110KbndYourTown12213", "f": "Yt130122Whisnant.mp3", "d": 548},
+{"sh": "yourtown", "dt": "2013-03-08", "i": "1110KbndYourTown3813", "f": "Yt130308WhisnantAndFlotilla.mp3", "d": 475},
+{"sh": "newsmakers", "dt": "2015-02-19", "i": "SWCrisisCenter", "f": "SW Crisis Center.mp3", "d": 575},
+{"sh": "newsmakers", "dt": "2015-03-05", "i": "AlFrankenNewsmakers", "f": "Al Franken Newsmakers.mp3", "d": 574},
+{"sh": "maxhealth", "dt": "2014-01-22", "i": "wjzm012214dd", "f": "wjzm012214dd.mp3", "d": 3596}
 ]}
 ]}

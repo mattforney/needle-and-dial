@@ -50,7 +50,7 @@ POINTS = os.path.join(ROOT, 'research', 'kotw', 'points.json')
 # What's left of a show once its own station's commercials are cut out of it, roughly: enough to plan an hour by. The
 # measured recordings say how much, when the hour is laid out. 1 for a show not named: posted without them.
 KEEP = {'dial': 0.84, 'dialsat': 0.84, 'horses': 0.87, 'thrifty': 0.84, 'playaction': 0.75, 'mayor': 0.84, 'danw': 0.84, 'turner': 0.84, 'coach': 0.84,
-        'markw': 0.78, 'myb': 0.84, 'campbell': 0.88, 'sportstalk': 0.78, 'tailgate': 0.84, 'coaches': 0.84, 'cir': 0.84}
+        'markw': 0.78, 'myb': 0.84, 'maxhealth': 0.84, 'truehealth': 0.84, 'campbell': 0.88, 'sportstalk': 0.78, 'tailgate': 0.84, 'coaches': 0.84, 'cir': 0.84}
 # What fills out an hour its shows leave short, by the hour, each once if an episode of it fits: Bend's Your Town, an
 # interview of ten minutes to half an hour, or several, and features of a few minutes each. Your Town goes before the
 # hour's own show at 10 (its place in the lineup), the rest after.
@@ -110,11 +110,12 @@ def first_week(day):
 def eleven(day):
     """The weekday's hour at 11. Monday's is the mayor's show, and the one Dan Williams kept up after it, in turn with Ali
     Turner's; Wednesday's, Clarksville's businesses, is Tuesday's too for the half of the year Valley Talk has no shows from
-    (all of them are from a May to September); Thursday's is a football coach's in season, then the kitchen's until spring."""
+    (all of them are from a May to September), in turn with a Clarksville chiropractor's; Thursday's is a football coach's in
+    season, then the kitchen's until spring."""
     wd, summer = day.weekday(), within(day, (4, 15), (9, 30))
     if wd == 0:
         return ('turner',) if odd(day) else ('mayor', 'danw')
-    return {1: ('valley',) if summer else ('myb',), 2: ('myb',), 3: ('coach',) if within(day, (8, 20), (11, 10)) else ('valley',) if summer else ('julia',), 4: ('markw',)}[wd]
+    return {1: ('valley',) if summer else ('myb',) if odd(day) else ('maxhealth', 'truehealth'), 2: ('myb',), 3: ('coach',) if within(day, (8, 20), (11, 10)) else ('valley',) if summer else ('julia',), 4: ('markw',)}[wd]
 
 
 def music_of(day):
@@ -172,8 +173,8 @@ def blocks(day, on, off):
 
 
 class Airing:
-    """What has aired, and what airs next: each show's episodes, and those played. Not one whose recording, once measured,
-    turned out to be an interview with a politician (points: tools/kotw_points.py's 'out')."""
+    """What has aired, and what airs next: each show's episodes, and those played. Not one left out once it was heard
+    (points: tools/kotw_points.py's 'out')."""
 
     def __init__(self, surveys=None, points=None):
         self.surveys, self.eps, self.used, self.last = surveys if surveys is not None else {}, {}, {}, {}
@@ -237,14 +238,14 @@ class Airing:
 
 def apart(day, was):
     """How far an episode's date is from a day of the year, in days, a day and a half more off its weekday. A holiday's
-    show is that day's, whatever its weekday, and five days further off from any other. One whose own week is still to
+    show is that day's, whatever its weekday, and SEASON further off from any other. One whose own week is still to
     come this month is LATER more, kept for it; and so is one from the weeks before Christmas, once that's over."""
     ahead = (was.timetuple().tm_yday - day.timetuple().tm_yday) % 365
     n, holiday = min(ahead, 365 - ahead), (was.month, was.day) in HOLIDAYS
-    if holiday and not n:
+    if holiday and (was.month, was.day) == (day.month, day.day):
         return 0
     wrong = 3 <= ahead <= 30 or (within(was, (12, 5), (12, 25)) and within(day, (12, 26), (1, 31)))
-    return n + (0 if day.weekday() == was.weekday() else 1.5) + (5 if holiday else 0) + (LATER if wrong else 0)
+    return n + (0 if day.weekday() == was.weekday() else 1.5) + (SEASON if holiday else 0) + (LATER if wrong else 0)
 
 
 def in_season(day, ep):

@@ -26,7 +26,7 @@ Lengths are the typical ones in `research/library/kotw_*.md`, where the counts a
 | The Spirit | | A Christian hour with commercial gospel songs | 0:59 | Weekdays |
 | CA, AP, CHS | | Games: Clarksville Academy, Austin Peay State, Clarksville High | 2 to 3 h | |
 
-Not for KOTW: LONG (politics and hard news), Grace (a Bible call-in on one church's teaching), THT, OR and DD (a chiropractor's shows), 101 and Top Spot (a mortgage office's and a realtor's shows), TRR (a podcast with strong language).
+Not for KOTW: LONG (politics and hard news), Grace (a Bible call-in on one church's teaching), 101 and Top Spot (a mortgage office's and a realtor's shows), TRR (a podcast with strong language).
 
 ## WKAC 1080, Athens, Alabama
 
@@ -38,7 +38,7 @@ Not for KOTW: LONG (politics and hard news), Grace (a Bible call-in on one churc
 | Collin Daly, Ben Harrison | The county commission | 0:55 | Weekdays, 10 AM, about twice a month |
 | Cody Gross, Allen Creasy | A high school football coach's hour | 0:55 | Thursday, 10 AM, in season |
 | Mark White | Volunteers and good works; some hours are heavy | 0:29 to 0:59 | Friday morning |
-| Tennessee Valley Spotlight, Ali Turner's hours (2019 to 2021; some posted as WKAC Monday) | Local people, history and faith, with a guest at the half hour | 0:54 | Monday, 10 AM |
+| Tennessee Valley Spotlight, Ali Turner's hours (2019 to 2021; some posted as WKAC Monday) | Local people, history and faith, and in about half of them politics, the pandemic or cures, with a guest at the half hour | 0:54 | Monday, 10 AM |
 | All About Horses | Horses, with a local host and commercials | 0:30 | Monday |
 | Two Thrifty Sisters | Saving money | 0:29 | Tuesday |
 | PlayAction | Local athletes and coaches | 0:30 | Wednesday |
@@ -47,7 +47,7 @@ Not for KOTW: LONG (politics and hard news), Grace (a Bible call-in on one churc
 | Hays Mill, Stephen Moll, New Hope | Churches of Christ, a Bible lesson each | 0:28 to 0:30 | Sunday |
 | Jerrod Hester | Money and investing | 0:19 | Friday, about 9:45 AM |
 
-Not for KOTW: Tennessee Valley Spotlight's years with three hosts, to the spring of 2019 (party politics, most weeks); and 44 of the 91 hours Turner did alone, which argue politics, the pandemic or cures, or have a candidate or an office holder on. The other 47 are listed in `tools/kotw_shows.py`.
+Not for KOTW: Tennessee Valley Spotlight's years with three hosts, to the spring of 2019 (party politics, most weeks).
 
 ## KDTH 1370, Dubuque, Iowa
 

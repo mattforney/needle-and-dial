@@ -18,13 +18,12 @@ research/kotw/points.json has what it finds, a recording a line: {"item/file": {
 [[seconds, kind], ...], the other places it may stop, 'song' between two songs, or 'last' after a song its host comes
 back from, where it can be left for the day but not come back to; "own": for a tape that keeps its own clock, when it
 started, in seconds after midnight, by the times its hosts give (own()), "ask": [[from, to], ...], in a show posted
-without its station's breaks, what reads like one left in all the same (doubts()), "out": an interview with someone who
-holds an office or is running for one (office()), "read": its breaks were placed by someone who read the words around
-them}}; tools/kotw_week.py lays the week out from it. heard.json beside it has the calls made by ear or from the
+without its station's breaks, what reads like one left in all the same (doubts()), "out": it doesn't air,
+"read": its breaks were placed by someone who read the words around them}}; tools/kotw_week.py lays the week out from it. heard.json beside it has the calls made by ear or from the
 transcripts, which stand over these: "set", all of a show's own breaks, each from its last word before it to its first
 after it, placed by the words themselves (research/kotw/listen.py's "words") and used as they are ("part": some of them
 are still the finder's, in a part that hasn't aired); "cut", the same read to a second or so, which go to the sentences
-nearest; "own" and "out" as here; "end", where a tape's own show is over and it runs on into something else; "records",
+nearest; "own" as here; "out", why it doesn't air; "end", where a tape's own show is over and it runs on into something else; "records",
 a talk show's day of nothing but records, or the other way round; and "at", places to stop in place of the finder's
 within ten seconds of them, or where it may not stop near (null for the kind).
 
@@ -93,8 +92,6 @@ SPEAKS, OPENS = 3.5, 20  # and the first sentence of someone back after a song, 
 OTHER, ANOTHER = 75, 110  # how unlike the sound either side is, and its notes, together, where a song gives way to talk; and where one gives way to another with no silence
 LIKE = 0.72  # how much quiet there is between its syllables, of what the recording's surest talk has, for a sound to be talk
 GAP, ENDING, SUNGLIKE = 0.7, 9, 0.9  # the shortest silence between two songs, since a singer pauses too; and so many seconds before it, whose quiet is less than this much of the talk's, are the song and not a host naming the next
-GUESTS = {'yourtown', 'newsmakers', 'valley'}  # interviews: one with a politician stays out, as tools/kotw_shows.py's OFFICE has it by its title. Voices of the Tri-States airs whoever was on (Matt, 25 Dec 2026)
-NAMED, OFTEN, AWHILE = 90, 5, 300  # an office or an election spoken of in the first so many seconds, as the guest is introduced; or this often in so many
 REJOIN = 45  # seconds from "we'll be right back" to "welcome back" where the break between was cut out of the file
 
 
@@ -421,15 +418,6 @@ def own(x):
     return round(statistics.median(agree)) if len(agree) >= (3 if x['secs'] > 3600 else 2) else None
 
 
-def office(x, away=()):
-    """Whether an interview is with someone who holds an office or is running for one, by what's said in it, its cuts aside:
-    an office or an election spoken of as it opens, in a greeting later on, as a second guest comes in, or again and again
-    in a few minutes of it."""
-    says = [s for s in x.get('say', []) if not any(a <= s[0] < b for a, b in away)] if x['sh'] in GUESTS else []
-    at = [s[0] for s in says if 'o' in s[3]]
-    return bool(at) and (at[0] - says[0][0] <= NAMED or any('h' in s[3] and 'o' in s[3] for s in says) or any(b - a <= AWHILE for a, b in zip(at, at[OFTEN - 1:], strict=False)))
-
-
 def measured(data=DATA):
     """The measured recordings, each with its group's clusters; none of a show KOTW no longer has."""
     for path in sorted(glob.glob(os.path.join(data, 'kotwclocks_*.json.gz')), key=lambda p: int(re.search(r'_(\d+)\.', p)[1])):
@@ -453,14 +441,13 @@ def points(x, clusters, heard=None, also=()):
             away = [[a, min(b, end)] for a, b in away if a < end] + [[end, round(x['secs'], 1)]]
     zero = heard.get('own', own(x) if x['sh'] in OWN else None)
     ask = [] if 'set' in heard or 'cut' in heard else doubts(x, clusters, also)
-    out = heard.get('out', office(x, away))
     at = places(x, away, heard.get('records', x['sh'] in RECORDS))
     for t, kind in heard.get('at', []):
         at = sorted([p for p in at if abs(p[0] - t) >= CLOSE] + ([[t, kind]] if kind else []))
     if 'set' not in heard:  # else they're there, those cut out too
         away = sorted([*away, *([t, t] for t, kind in at if kind == 'own')])
     at = [p for p in at if p[1] != 'own']
-    return {'d': x['secs'], 'cut': away, 'at': at, **({'own': zero} if zero is not None else {}), **({'ask': ask} if ask else {}), **({'out': True} if out else {}), **({'read': True} if 'set' in heard and 'part' not in heard else {})}
+    return {'d': x['secs'], 'cut': away, 'at': at, **({'own': zero} if zero is not None else {}), **({'ask': ask} if ask else {}), **({'out': True} if heard.get('out') else {}), **({'read': True} if 'set' in heard and 'part' not in heard else {})}
 
 
 def dumps(found):
@@ -485,7 +472,7 @@ def main():
         kept = p['d'] - sum(v - u for u, v in p['cut'])
         print(f"{x['sh']:11} {x.get('dt') or '':10} {x['f'][:44]:44} {hms(p['d']):>7}, {kept / p['d']:4.0%} the show; breaks " + (', '.join(f'{hms(u)}-{hms(v)}' for u, v in p['cut']) or 'none')
               + (f"; to read: {', '.join(f'{hms(u)}-{hms(v)}' for u, v in p['ask'])}" if 'ask' in p else '') + ''.join(f'; {n} {said}' for kind, said in (('song', 'silences between songs'), ('last', 'songs to leave it after'))
-                                                                                                                         if (n := sum(k == kind for _, k in p['at']))) + ('; left out, a politician' if 'out' in p else ''))
+                                                                                                                         if (n := sum(k == kind for _, k in p['at']))) + ('; left out' if 'out' in p else ''))
     if a.write:
         old = json.load(open(POINTS, encoding='utf-8')) if os.path.exists(POINTS) else {}
         with open(POINTS, 'w', encoding='utf-8') as f:
