@@ -1,12 +1,12 @@
 {
- "made": "2026-12-22",
+ "made": "2026-12-26",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
   "cc0": 32,
-  "creative commons": 386,
-  "items": 5314,
-  "no licence stated": 2291,
-  "public domain dedication": 188,
+  "creative commons": 409,
+  "items": 5556,
+  "no licence stated": 2505,
+  "public domain dedication": 193,
   "public domain mark": 2417
  },
  "other licences": {},
@@ -938,6 +938,18 @@
    "by-sa/3.0",
    "John Harrison with the Wichita State University Chamber Players, John Harriso…"
   ],
+  "TodayInHistoryFriJan222016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryMonJan112016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryTueJan122016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
   "UNIDPirate6.955MHz31DEC132200Z": [
    "by-nc-sa/3.0",
    "SWLing.com"
@@ -1445,6 +1457,58 @@
   "qd4235": [
    "by-nc/2.5"
   ],
+  "radio4all-101426": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-101430": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-101434": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-101438": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-101444": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-113517": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113518": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113519": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113520": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113521": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113561": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113562": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-121623": [
+   "by-nc-sa/3.0",
+   "Danny Hensley"
+  ],
   "rain014": [
    "by-nc-nd/2.5",
    "Martin Dot"
@@ -1542,6 +1606,34 @@
   "the-captains-bags": [
    "by-nd/4.0",
    "Captain Ganja"
+  ],
+  "tihpodcastFriJan152021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastMonJan142019": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastMonJan202020": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastThuJan202022": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastTueJan212020": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastWedJan122022": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastWedJan222020": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
   ],
   "top.12": [
    "by-nc-nd/3.0",
