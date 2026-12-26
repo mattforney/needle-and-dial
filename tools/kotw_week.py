@@ -83,8 +83,10 @@ SPACED = ('chamber', 'pets', 'bugs')  # the shortest of them, the same voice eve
 GAMES = {5: (((8, 25), (11, 10), 'football'), ((12, 1), (3, 8), 'basketball'), ((4, 1), (8, 15), 'legion')),  # Saturday's and Sunday's game, by season
          6: (((4, 1), (10, 7), 'sox'), ((10, 8), (11, 25), 'volleyball'), ((12, 1), (3, 8), 'basketball'))}
 # KOTW's first week on the air has tapes of stations much like it, too few for a weekly place (its lineup, 22 Dec 2026): by
-# weekday and hour, what the blocks that have one play.
-FIRST = {(0, 13): ('music', ['wsbs', TOWNS]), (1, 11): ('hour', ['partyline']), (2, 13): ('music', ['krcs', MUSIC[2]]), (5, 13): ('game', ['basketball', 'auction', 'edge'])}
+# weekday and hour, what takes the place of the block that starts then, as blocks() lists them.
+FIRST = {(0, 13): [(13 * 60, 16 * 60, 'music', ['wsbs', TOWNS])], (1, 11): [(11 * 60, 12 * 60, 'hour', ['partyline'])],
+         (2, 13): [(13 * 60, 16 * 60, 'music', ['krcs', MUSIC[2]])],
+         (5, 13): [(13 * 60, 15 * 60, 'game', ['basketball']), (15 * 60, 16 * 60, 'hour', ['auction']), (16 * 60, 17 * 60, 'music', ['edge'])]}
 ONE = (COUNTRY, 'wsbs', 'krcs')  # among a day's records, one tape of these: there are few
 
 
@@ -165,7 +167,7 @@ def blocks(day, on, off):
         b.append((T(13), T(17), 'game', [game, late]) if game else (T(13), T(17), 'music', [late]))
         b.append((T(17), T(21), 'music', ['bigbroadcast'] if within(day, (3, 1), (11, 10)) else [late]))
     if first_week(day):
-        b = [(x, e, *FIRST.get((wd, x // 60), what)) for x, e, *what in b]
+        b = [y for x in b for y in FIRST.get((wd, x[0] // 60), [x])]
     return [x for x in b if x[1] > on and x[0] < off]
 
 
