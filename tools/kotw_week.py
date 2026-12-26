@@ -85,7 +85,7 @@ GAMES = {5: (((8, 25), (11, 10), 'football'), ((12, 1), (3, 8), 'basketball'), (
 # KOTW's first week on the air has tapes of stations much like it, too few for a weekly place (its lineup, 22 Dec 2026): by
 # weekday and hour, what takes the place of the block that starts then, as blocks() lists them.
 FIRST = {(0, 13): [(13 * 60, 16 * 60, 'music', ['wsbs', TOWNS])], (1, 11): [(11 * 60, 12 * 60, 'hour', ['partyline'])],
-         (2, 13): [(13 * 60, 16 * 60, 'music', ['krcs', MUSIC[2]])],
+         (2, 13): [(13 * 60, 14 * 60, 'hour', ['krcs']), (14 * 60, 16 * 60, 'music', [MUSIC[2]])],
          (5, 13): [(13 * 60, 15 * 60, 'game', ['basketball']), (15 * 60, 16 * 60, 'hour', ['auction']), (16 * 60, 17 * 60, 'music', ['edge'])]}
 ONE = (COUNTRY, 'wsbs', 'krcs')  # among a day's records, one tape of these: there are few
 
