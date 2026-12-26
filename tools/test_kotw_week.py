@@ -213,6 +213,9 @@ for k in range(8):
             seen[first] = day
             if key == 'gmc' and (int(ep['dt'][5:7]), int(ep['dt'][8:])) in KW.HOLIDAYS:
                 check(ep['dt'][5:] == f'{day:%m-%d}', f"{day}: the morning show is {ep['dt']}'s")
+            if KS.SHOWS[key].get('today'):
+                check(ep['dt'][5:] == f'{day:%m-%d}', f"{day}: {key} says it's {ep['dt'][5:]}")
+            check(not ep['dt'] or not KW.within(KS.aired_on(ep['dt']), (12, 5), (12, 25)) or not KW.within(day, (12, 26), (2, 28)), f"{day}: {key} is from before Christmas, {ep['dt']}")
             if key in ('horses', 'danw', 'markw', 'tailgate', 'julia', 'garden'):  # once a week
                 check(long.get(key) != round(ep['secs']), f"{day}: {key} {ep['dt']} is as long, to the second, as the week before's")
                 long[key] = round(ep['secs'])
