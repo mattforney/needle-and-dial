@@ -669,8 +669,8 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   `research/kotw/played.js` records what each half of each clip really sounds like in a browser, and the radio itself at
   a few of its stops and returns and through a few short shows, and finds it in the recording, to say to a twentieth of
   a second where it starts and stops (`played_1` to `played_6`, Edge and Chrome on Windows among them; `played_7` to
-  `played_12` do the radio alone). For WEMP's page and its shows it's `aired_5` to `aired_8`, and `played_19` to
-  `played_24`.
+  `played_12` do the radio alone, and `played_25` to `played_30` the same in the last week the preview has drafted, before
+  it airs). For WEMP's page and its shows it's `aired_5` to `aired_8`, and `played_19` to `played_24`.
 - **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
   `src/engine/06-sun.js` says which has 840 at a moment. The page's dial, seek, presets, rows and tuning see only the
   station that has it, so 840 changes hands on its own: a listener on 840 hears one station stop and the other start,
