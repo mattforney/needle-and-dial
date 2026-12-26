@@ -70,8 +70,7 @@ SHOWS = {
                    on={'wkac-monday-12-14-20-and-12-21-20/Tennessee Valley Spotlight.mp3': '2020-12-21', 'tennessee-valley-spotlight-03-08-21-and-03-15-21/Tennessee Valley Spotlight.mp3': '2021-03-15',
                        'tennessee-valley-spotlight-12-20-21-and-122721/Tennessee Valley Spotlight.mp3': '2021-12-27'}),  # two weeks posted together, the second under its first's day
     'valley': dict(n='Valley Talk', of='KGAL in Lebanon, Oregon', src=[('features', ['KGAL Valley Talk, Oregon'])], f=r'.', len=(45, 63), yrs=(2012, 2012),
-                   # the station's other shows, posted with it; and a talk with a school district that names one of its staff, charged with a crime
-                   skip=r'(?i)sidelines|vet ?talk|skin ?talk|real ?estate ?talk|sluggers|misconduct',
+                   skip=r'(?i)sidelines|vet ?talk|skin ?talk|real ?estate ?talk|sluggers',  # the station's other shows, posted with it
                    on={'060512KgalValleyTalkWingsOfFreedom_getInvolvedNow_evergreenHospice.mp3': '2012-06-05'}),  # its title has the day and the month the wrong way round
     'myb': dict(n='Mind Your Business', of=WJZM, src=[('wjzm', None)], f=r'(?i)myb|MindYourBusiness', len=(45, 70),
                 skip=r'123015MYB',  # Veterans Day's again
