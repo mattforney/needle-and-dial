@@ -8605,19 +8605,19 @@
      "kind": "legal",
      "text": "This is KOTW Ottumwa, Hometown Radio, eight-forty, serving Wapello County and the Des Moines River valley.",
      "id": "legal-3",
-     "spoken": "This is K O T W [Ottumwa](/ətˈʌmwə/), Hometown Radio, eight-forty, serving [Wapello](/wəpˈɛlO/) County and the [Des Moines](/dəmˈYn/) River valley.",
+     "spoken": "This is K O T W [Ottumwa](/ətˈʌmwə/), Hometown Radio, eight-forty, serving [Wapello](/wˈɑpəlˌO/) County and the [Des Moines](/dəmˈYn/) River valley.",
      "file": "kotw/legal-3.mp3",
-     "seconds": 7.15,
+     "seconds": 7.2,
      "voice": [
       0.4,
-      6.44
+      6.49
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-12"
+     "approved": "2026-12-25"
     },
     {
      "kind": "sweeper",
@@ -11688,7 +11688,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-25"
     },
     {
      "kind": "close",
@@ -11706,7 +11706,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-25"
     },
     {
      "kind": "wxopen",
@@ -11724,7 +11724,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-25"
     },
     {
      "kind": "wxclose",
@@ -11742,7 +11742,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-25"
     }
    ]
   }

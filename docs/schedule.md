@@ -688,10 +688,10 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   seconds, from full strength to about 7 dB down, and a little static comes up as it sinks: slow sums of sines on the
   page's clock, the same moment for every listener (`skyFade` in the page). The recordings themselves are clean. Web
   Audio only; a phone that plays through the plain audio element hears it steady.
-- **Still being built.** `tools/test_engine.js` lists both stations as awaiting their announcers (their breaks play
-  their own chimes) and as still being built: the hours their grids leave empty play the fill, then the interval
-  signal, past the minute the test allows other stations. Each comes off its list once it no longer applies, and the
-  test says so. The holiday greetings (`tools/promos.py`) are for stations with a voice.
+- **Still being built.** `tools/test_engine.js` lists both stations as still being built: the hours their grids leave
+  empty play the fill, then the interval signal, past the minute the test allows other stations. Each comes off the
+  list once it no longer applies, and the test says so. The holiday greetings (`tools/promos.py`) are for stations with
+  a voice.
 
 ## Promos
 

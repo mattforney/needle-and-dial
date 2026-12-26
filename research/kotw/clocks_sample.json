@@ -744,5 +744,10 @@
 {"sh": "votts", "dt": "2018-01-17", "i": "VOTTSJANUARY172018", "f": "VOTTS-JANUARY 17, 2018.mp3", "d": 1442},
 {"sh": "votts", "dt": "2018-01-19", "i": "VOTTSJANUARY192018", "f": "VOTTS-JANUARY 19, 2018.mp3", "d": 1512},
 {"sh": "votts", "dt": "2018-01-23", "i": "VOTTSJANUARY232018", "f": "VOTTS-JANUARY 23, 2018.mp3", "d": 1453}
+]},
+{"name":"KDTH in Dubuque, Iowa","hours":1.1,"files":[
+{"sh": "votts", "dt": "2020-01-20", "i": "vottsjanuary202020", "f": "VOTTS-JANUARY 20, 2020.mp3", "d": 1517},
+{"sh": "votts", "dt": "2022-01-20", "i": "votts-jan202022", "f": "votts-jan202022.mp3", "d": 1219},
+{"sh": "votts", "dt": "2023-01-20", "i": "votts-jan-202023", "f": "VOTTS-JAN202023.mp3", "d": 1198}
 ]}
 ]}
