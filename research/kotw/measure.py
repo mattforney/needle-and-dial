@@ -101,11 +101,6 @@ KINDS = {
     # A forecast's
     'w': re.compile(r"\bforecast\b|\bhighs?(?: today| tomorrow)? (?:near|of|in|around|will|about)\b|\blows?(?: tonight)? (?:near|of|in|around|about)\b"
                     r"|(?:\bpercent|%) chance\b|\bchance of (?:rain|snow|showers|thunder)|\b(?:partly|mostly) (?:cloudy|sunny)\b|\bdegrees\b|\bwind chill\b", re.I),
-    # An office or an election: interviews with politicians stay out (tools/kotw_shows.py)
-    'o': re.compile(r"\bmayor\b|\bsenat(?:e|or)\b|\bcongress|\bgovernor\b|\blawmaker|\blegislat|\bstate (?:house|rep\b|representative)|\brepresentative[- ]elect|\bsupervisors?\b(?! of)"
-                    r"|\b(?:county|city) (?:board|commission|council)|\bcommissioners?\b|\bcouncil ?(?:man|woman|member|person)|\balder(?:man|woman)|\bsheriff\b|\bcandidate|\belect(?:ed|ion|ions)\b"
-                    r"|\bcampaign(?:ed|ing| trail)|\b(?:my|his|her|your|their|political|presidential|election) campaign"
-                    r"|\brepublican|\bdemocrat|\bconservatives?\b|\bliberals?\b|\bcaucus|\bballot|\bvoters?\b|\bvote for\b|\bpolitic", re.I),
     # Goodbye
     'g': re.compile(r"\bsee you (?:next|tomorrow|monday|again|then)\b|\b(?:until|till) (?:next|tomorrow)\b|\bso long\b|\bgood ?-?bye\b|\bsigning off\b"
                     r"|\bhave a (?:great|good|wonderful|nice|blessed) (?:day|weekend|week|one|afternoon|morning)\b"
