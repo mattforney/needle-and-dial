@@ -48,6 +48,7 @@ import kotw_layout as LY  # noqa: E402
 import kotw_points as KP  # noqa: E402
 import kotw_shows as KS  # noqa: E402
 import kotw_week as KW  # noqa: E402
+import measure_list as ML  # noqa: E402
 import mp3_marks as MM  # noqa: E402
 import ndlib  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'research', 'kotw'))
@@ -525,6 +526,16 @@ for monday, slots in sorted(cat.get('weeks', {}).items()):
             file = p['e'].split('|')[0]
             check(f"{p['i']}/{file}" in known, f"catalog/kotw.json, {monday}: {s['sh']} plays {file}, which isn't measured")
             check('ask' not in known.get(f"{p['i']}/{file}", ()), f"catalog/kotw.json, {monday}: {s['sh']} plays {file}, which may have its station's commercials left in: read it, and say in research/kotw/heard.json")
+
+# ---- The recordings to measure for loudness: every one its weeks play, whatever show has been taken out since they were listed
+with tempfile.TemporaryDirectory() as tmp:
+    ML.OUT = os.path.join(tmp, 'list.json')
+    ML.write('kotw')
+    with open(ML.OUT, encoding='utf-8') as f:
+        listed = {f"{x['id']}/{x['f']}" for x in json.load(f)['files']}
+for monday, slots in sorted(cat.get('weeks', {}).items()):
+    left = sorted({f"{p['i']}/{p['e'].split('|')[0]}" for s in slots for p in s['p']} - listed)
+    check(not left, f"tools/measure_list.py kotw: {len(left)} recordings of the week of {monday} aren't in its list: {', '.join(left[:3])}")
 
 print(f'{len(fails)} failures' if fails else f"KOTW's week: all held; {laid} made-up hours laid out, {len(seen)} episodes planned over eight weeks, {len(WHOLE)} weeks drafted and played, {len(cat.get('weeks', {}))} in the catalog")
 sys.exit(1 if fails else 0)

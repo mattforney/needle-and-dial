@@ -109,7 +109,8 @@ def write(library):
         groups = json.load(open(os.path.join(ROOT, 'research', 'kotw', 'clocks_sample.json'), encoding='utf-8'))['groups']
         sys.path.insert(0, os.path.join(ROOT, 'tools'))
         from kotw_shows import SHOWS
-        files = [{'pool': 'talk_kotw', 'id': x['i'], 'f': x['f'], 'd': int(x['d']), 't': f"{SHOWS[x['sh']]['n']} {x['dt'] or ''}".strip(), **({'cm': 'spread'} if SHOWS[x['sh']].get('nn') else {})} for g in groups for x in g['files']]
+        # a show taken out of KOTW's since its recordings were listed (WLBK's midday tape, 25 Dec 2026) needs no measuring
+        files = [{'pool': 'talk_kotw', 'id': x['i'], 'f': x['f'], 'd': int(x['d']), 't': f"{SHOWS[x['sh']]['n']} {x['dt'] or ''}".strip(), **({'cm': 'spread'} if SHOWS[x['sh']].get('nn') else {})} for g in groups for x in g['files'] if x['sh'] in SHOWS]
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': 'kotw', 'seed': 0, 'pools': {'talk_kotw': {'files': len(files)}}, 'files': files}, f)
     else:
