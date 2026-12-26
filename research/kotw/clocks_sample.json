@@ -749,5 +749,38 @@
 {"sh": "votts", "dt": "2020-01-20", "i": "vottsjanuary202020", "f": "VOTTS-JANUARY 20, 2020.mp3", "d": 1517},
 {"sh": "votts", "dt": "2022-01-20", "i": "votts-jan202022", "f": "votts-jan202022.mp3", "d": 1219},
 {"sh": "votts", "dt": "2023-01-20", "i": "votts-jan-202023", "f": "VOTTS-JAN202023.mp3", "d": 1198}
+]},
+{"name":"KDTH in Dubuque, Iowa","hours":2.8,"files":[
+{"sh": "votts", "dt": "2019-01-18", "i": "VOTTSJANUARY182019", "f": "VOTTS-JANUARY 18, 2019.mp3", "d": 1563},
+{"sh": "votts", "dt": "2019-01-21", "i": "VOTTSJANUARY212019", "f": "VOTTS-JANUARY 21, 2019.mp3", "d": 1447},
+{"sh": "votts", "dt": "2019-01-23", "i": "VOTTSJANUARY232019", "f": "VOTTS-JANUARY 23, 2019.mp3", "d": 1498},
+{"sh": "votts", "dt": "2020-01-22", "i": "vottsjanuary222020", "f": "VOTTS-JANUARY 22, 2020.mp3", "d": 1497},
+{"sh": "votts", "dt": "2020-01-23", "i": "vottsjanuary232020", "f": "VOTTS-JANUARY 23, 2020.mp3", "d": 1461},
+{"sh": "votts", "dt": "2023-01-19", "i": "votts-jan-192023", "f": "VOTTS-JAN192023.mp3", "d": 1253},
+{"sh": "votts", "dt": "2023-01-23", "i": "votts-jan-232023", "f": "VOTTS-JAN232023.mp3", "d": 1213}
+]},
+{"name":"KDTH in Dubuque, Iowa, and KBND in Bend, Oregon","hours":1.4,"files":[
+{"sh": "votts", "dt": "2019-01-24", "i": "VOTTSJANUARY242019", "f": "VOTTS-JANUARY 24, 2019.mp3", "d": 1494},
+{"sh": "votts", "dt": "2019-01-25", "i": "VOTTSJANUARY252019", "f": "VOTTS-JANUARY 25, 2019.mp3", "d": 1452},
+{"sh": "votts", "dt": "2020-01-24", "i": "vottsjanuary242020", "f": "VOTTS--JANUARY 24, 2020.mp3", "d": 1352},
+{"sh": "yourtown", "dt": "2013-02-12", "i": "1110KbndYourTown21213", "f": "YourTownTuesdayFeb12TerryZinkLongX.mp3", "d": 736}
+]},
+{"name":"KBND in Bend, Oregon, KQAD in Luverne, Minnesota, and WJZM in Clarksville, Tennessee","hours":1.7,"files":[
+{"sh": "yourtown", "dt": "2011-02-28", "i": "1110KbndYourTown022811JimCrowellDennisLukeTalkHistory", "f": "YourTownSeg.mp3", "d": 390},
+{"sh": "yourtown", "dt": "2013-01-22", "i": "1110KbndYourTown12213", "f": "Yt130122Whisnant.mp3", "d": 548},
+{"sh": "yourtown", "dt": "2013-03-08", "i": "1110KbndYourTown3813", "f": "Yt130308WhisnantAndFlotilla.mp3", "d": 475},
+{"sh": "newsmakers", "dt": "2015-02-19", "i": "SWCrisisCenter", "f": "SW Crisis Center.mp3", "d": 575},
+{"sh": "newsmakers", "dt": "2015-03-05", "i": "AlFrankenNewsmakers", "f": "Al Franken Newsmakers.mp3", "d": 574},
+{"sh": "maxhealth", "dt": "2014-01-22", "i": "wjzm012214dd", "f": "wjzm012214dd.mp3", "d": 3596}
+]},
+{"name": "WQXE in Elizabethtown, Kentucky: Let's Talk About Bugs, Amy!, for the short gaps", "hours": 0.7, "files": [
+{"sh": "bugs", "dt": "2024-08-14", "i": "let-stalkaboutbugsamy-081424", "f": "LET'STALKABOUTBUGSAMY081424.mp3", "d": 236},
+{"sh": "bugs", "dt": "2021-11-03", "i": "letstalkaboutbugs-110321", "f": "LETSTALKABOUTBUGS110321.mp3", "d": 239},
+{"sh": "bugs", "dt": "2022-04-27", "i": "letstalkaboutbugsamy-042722", "f": "LETSTALKABOUTBUGSAMY042722.mp3", "d": 265},
+{"sh": "bugs", "dt": "2022-04-13", "i": "letstalkaboutbugsamy-041322", "f": "LETSTALKABOUTBUGSAMY041322.mp3", "d": 317},
+{"sh": "bugs", "dt": "2022-10-26", "i": "letstalkaboutbugsamy-102622", "f": "LETSTALKABOUTBUGSAMY102622.mp3", "d": 318},
+{"sh": "bugs", "dt": "2021-10-20", "i": "letstalkaboutbugsamy-102021", "f": "LETSTALKABOUTBUGSAMY102021.mp3", "d": 308},
+{"sh": "bugs", "dt": "2023-04-26", "i": "letstalkaboutbugsamy-042623", "f": "LETSTALKABOUTBUGSAMY042623.mp3", "d": 372},
+{"sh": "bugs", "dt": "2021-10-06", "i": "letstalkaboutbugsamy-100621", "f": "LETSTALKABOUTBUGSAMY100621.mp3", "d": 305}
 ]}
 ]}
