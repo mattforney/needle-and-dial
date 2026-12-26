@@ -983,5 +983,9 @@
 {"sh": "yourtown", "dt": "2012-03-08", "i": "1110KbndYourTown03-08-12EricKingCityOfBend", "f": "Yt120308CityOfBend.mp3", "d": 732},
 {"sh": "yourtown", "dt": "2011-03-10", "i": "1110KbndYourTown3-10BendCityManagerEricKing", "f": "AmShow110310EricKing.mp3", "d": 734},
 {"sh": "yourtown", "dt": "2013-03-11", "i": "1110KbndYourTown31113", "f": "Yt130311Schools.mp3", "d": 620}
+]},
+{"name":"Two shows no day of these weeks has had: a Miller hour and a Harvey story, late January","hours":1.1,"files":[
+{"sh": "swing", "dt": "2014-02-22", "i": "TheSwingMuseumWithJanEberle", "f": "MillerHour-022214.mp3", "d": 3568},
+{"sh": "harvey", "dt": null, "i": "whipped-cream-delight", "f": "TROTS_Albert_Einstein.mp3", "d": 226}
 ]}
 ]}
