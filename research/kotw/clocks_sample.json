@@ -973,5 +973,15 @@
 ]},
 {"name":"WJZM in Clarksville, Tennessee: Good Morning Clarksville","hours":3.0,"files":[
 {"sh": "gmc", "dt": "2014-01-31", "i": "wjzm013114gmc", "f": "wjzm013114gmc.mp3", "d": 10843}
+]},
+{"name":"KBND in Bend, Oregon: Your Town, for the short gaps of late January","hours":1.7,"files":[
+{"sh": "yourtown", "dt": "2012-02-15", "i": "1110KbndYourTown21512DennisLuke", "f": "Yt120215DennisLuke.mp3", "d": 826},
+{"sh": "yourtown", "dt": "2014-01-08", "i": "YT140108TammyBaney", "f": "YT 140108 Tammy Baney.mp3", "d": 815},
+{"sh": "yourtown", "dt": "2013-01-04", "i": "1110KbndYourTown1413", "f": "Yt130104ChrisTelfer.mp3", "d": 870},
+{"sh": "yourtown", "dt": "2012-02-27", "i": "1110KbndYourTown22712DownsSyndromeKids", "f": "Yt120123Scmc.mp3", "d": 750},
+{"sh": "yourtown", "dt": "2012-03-07", "i": "1110KbndYourTown3-7-12MidOregonCreditUnionKyleFrick", "f": "Yt120306Mid-oregonFcu.mp3", "d": 702},
+{"sh": "yourtown", "dt": "2012-03-08", "i": "1110KbndYourTown03-08-12EricKingCityOfBend", "f": "Yt120308CityOfBend.mp3", "d": 732},
+{"sh": "yourtown", "dt": "2011-03-10", "i": "1110KbndYourTown3-10BendCityManagerEricKing", "f": "AmShow110310EricKing.mp3", "d": 734},
+{"sh": "yourtown", "dt": "2013-03-11", "i": "1110KbndYourTown31113", "f": "Yt130311Schools.mp3", "d": 620}
 ]}
 ]}
