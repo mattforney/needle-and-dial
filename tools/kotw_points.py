@@ -95,6 +95,7 @@ GAP, ENDING, SUNGLIKE = 0.7, 9, 0.9  # the shortest silence between two songs, s
 REJOIN = 45  # seconds from "we'll be right back" to "welcome back" where the break between was cut out of the file
 FAINT, NOTHING = -60, -76  # a second's level, dB, that nobody hears; and one with nothing on the tape
 RUNS_OUT, HOLE = 3, 5  # the seconds in a row of the first that are dead air at either end of a tape; and, most of them the second, inside it
+DIED_AWAY = -30  # a song that's over is this faint in its last second; one a hole cuts off isn't
 
 
 def twins(recordings):
@@ -390,8 +391,9 @@ def places(x, away, records=False):
 
 def dead(x):
     """A recording's dead air: [[from, to], ...]. A tape can run on for minutes once its show is over, and have a hole in it
-    where a break was wiped or it was turned over. Not a soft song, which is faint for as long and has something in it. The
-    levels are a second's each, so whatever's heard is outside these, by a tenth of a second or more."""
+    where a break was wiped or it was turned over. Not a soft song, which is faint for as long and has something in it; nor a
+    hole in the middle of a song, which would only have the show stop there, and which someone has to read. The levels are a
+    second's each, so whatever's heard is outside these, by a tenth of a second or more."""
     out, a, level = [], None, x['lv']
     for t in range(len(level) + 1):
         if t < len(level) and level[t] <= FAINT:
@@ -400,7 +402,7 @@ def dead(x):
             if a == 0 or t == len(level):
                 if t - a >= RUNS_OUT:
                     out.append([a and a + 0.2, x['secs'] if t == len(level) else t - 0.1])
-            elif t - a >= HOLE and statistics.median(level[a:t]) <= NOTHING:
+            elif t - a >= HOLE and statistics.median(level[a:t]) <= NOTHING and (x['sh'] not in RECORDS or level[a - 1] <= DIED_AWAY):
                 out.append([a + 0.2, t - 0.1])
             a = None
     return out

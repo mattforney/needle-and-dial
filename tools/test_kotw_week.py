@@ -349,10 +349,11 @@ check(all(abs(u - v) <= 0.3 for u, v in zip(near[0], (899, 1080), strict=True)),
 read = KP.points(dict(x, sh='yourtown'), {'7': {'files': 5, 'times': 20}}, {'set': [[898.4, 1081.5], [1500.0, 1500.0]]})
 check(read['cut'] == [[898.4, 1081.5], [1500.0, 1500.0]] and read.get('read') and 'ask' not in read, f'breaks set by the words around them are used as they are: {read}')
 
-# Dead air: a tape that opens on nothing and runs on after its show, with a break wiped out of it, and a soft song that's only faint
-level = [-100] * 4 + [-20] * 296 + [-100] * 12 + [-20] * 88 + [-66] * 9 + [-20] * 391 + [-46] + [-100] * 100
-wiped = [KP.points(measured([[5.0, 9.0, 12, '']], 901, 'bps', lv=level), {}, h)['cut'] for h in ({}, {'set': [[299.9, 312.0], [800.1, 901]]}, {'set': [[600.0, 640.0]]})]
-check(wiped == [[[0, 3.9], [300.2, 311.9], [801.2, 901]], [[0, 3.9], [299.9, 312.0], [800.1, 901]], [[0, 3.9], [300.2, 311.9], [600.0, 640.0], [801.2, 901]]], f'dead air to 0:04, from 5:00 to 5:12 and from 13:21: {wiped}')
+# Dead air: a tape that opens on nothing and runs on after its show, with a break wiped out of it. Not a soft song, only
+# faint, nor a hole that cuts a song off in the middle, though in a talk show it's a break all the same
+level = [-100] * 4 + [-20] * 294 + [-28, -44] + [-100] * 12 + [-20] * 88 + [-66] * 9 + [-20] * 191 + [-100] * 11 + [-20] * 189 + [-46] + [-100] * 100
+wiped = [KP.points(measured([[5.0, 9.0, 12, '']], 901, sh, lv=level), {}, h)['cut'] for sh, h in (('bps', {'set': []}), ('bps', {'set': [[299.9, 312.0], [800.1, 901]]}), ('yourtown', {'set': [[700.0, 740.0]]}))]
+check(wiped == [[[0, 3.9], [300.2, 311.9], [801.2, 901]], [[0, 3.9], [299.9, 312.0], [800.1, 901]], [[0, 3.9], [300.2, 311.9], [600.2, 610.9], [700.0, 740.0], [801.2, 901]]], f'dead air to 0:04, from 5:00 to 5:12 and from 13:21, and a hole at 10:00: {wiped}')
 
 # "We'll be right back", and at once "welcome back": the show's own break, cut out by whoever posted it. Not where it's the
 # show's opening, which says it will be right back again
