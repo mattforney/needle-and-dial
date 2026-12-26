@@ -131,7 +131,7 @@ Tapes of small stations with the records left in, most of them posted by collect
 | KCLN 1390, Clinton, Iowa, May 2024 | Oldies, local weather and commercials, farm news | 3:56 | |
 | KWPC 860, Muscatine, Iowa, March 2024 | Older country, local news, today's national commercials | 0:17 to 0:37 a file | |
 | KWMT, Fort Dodge, Iowa, 2023 and 2025 | Older country, few breaks | 1:03 | |
-| KKOW 860, Pittsburg, Kansas, 28 November 2012 | Older country by request, feed-store commercials, a Christmas song | 1:03 | Weekdays, noon |
+| KKOW 860, Pittsburg, Kansas, 28 November 2012 | Older country by request, a farm feature, the story behind a record. It airs in eight pieces, 29 minutes in all: its network and local news, forecasts, farm markets, a football report, commercials and three Christmas records are left out (`heard.json`) | 1:03 | Weekdays, noon |
 | WXXQ 98.5, Freeport and Rockford, Illinois, 1996 and 1997 | Hot country with contests, callers' requests and local commercials: a Friday night and a countdown posted by their host, and a breakfast show with a forecast every ten minutes | 1:30 to 2:04 | Evenings, and a weekday from 7 AM |
 | WOW, Omaha, Nebraska, August 1991 | Radio Ranch: country late on a Sunday, local news at 11 | 1:33 | Sunday, 10:30 PM to midnight |
 | KBCW 1470, Brooklyn Park, Minnesota, 14 October 1991 | "Real Country": nearly all records, a feature album, a few callers' requests | 1:25 | |
