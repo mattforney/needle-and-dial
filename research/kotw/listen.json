@@ -5935,5 +5935,9 @@
 ["dial", "Classifieds01-25-11", {"file": "Classifieds.mp3", "around": [[3587, 3624.0]]}],
 ["jamboree", "radio4all-101444", {"file": "5186-1-Country_jamboree_January_31_2019-1.mp3", "around": [[1844, 1878.7]]}],
 ["frank", "ksav-pf-012514", {"file": "ksav-pf-012514.mp3", "around": [[3594, 3632], [3630, 3634.2]]}]
+],
+[
+["votts", "votts-january-19-2021", {"file": "VOTTS-JANUARY 19, 2021.mp3", "around": [[0.0, 30.0], [1238.0, 1262.0]]}],
+["votts", "votts-january-20-2021", {"file": "VOTTS-JANUARY 20, 2021.mp3", "around": [[0.0, 30.0], [1337.0, 1361.0]]}]
 ]
 ]
