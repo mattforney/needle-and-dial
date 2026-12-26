@@ -27,10 +27,12 @@ LUFS, PEAK = -20.0, -2.0
 PAD = 0.15  # seconds of silence kept before and after each recording
 SCRIPTS = os.path.join(HERE, 'scripts.txt')
 # The newscasts (Matt's calls of 10 Dec 2026, in the 840 doc), each read by its anchor in a block "== news KEY voice": not
-# stations, so not in the station table. NND News Radio is the network both 840 stations carry; WEMP News is WEMP's own,
-# and its weather is read by its anchor, closing with WEMP's name and frequency.
+# stations, so not in the station table. NND News Radio is the network both 840 stations carry; WEMP News and KOTW News are
+# the stations' own, each with its weather read by its anchor. 'signs' is what a weather's close names: WEMP's the anchor
+# and the station, KOTW's the station.
 NEWS = {'nnd': {'name': 'NND News Radio', 'call': 'NND', 'anchor': 'Claire Whitmore'},
-        'wempnews': {'name': 'WEMP News', 'call': 'WEMP', 'anchor': 'Joanna Sterling', 'says': 'News Talk eight-forty'}}
+        'wempnews': {'name': 'WEMP News', 'call': 'WEMP', 'anchor': 'Joanna Sterling', 'signs': ('Joanna Sterling', 'News Talk eight-forty')},
+        'kotwnews': {'name': 'KOTW News', 'call': 'KOTW', 'anchor': 'Dale Ostrander', 'signs': ('Hometown Radio, eight-forty, KOTW',)}}
 HOURS = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven']
 MINUTES = {'02': 'oh two', '04': 'oh four', '06': 'oh six', '31': 'thirty-one', '32': 'thirty-two', '34': 'thirty-four'}
 TIMES = {'open': ('02', '31'), 'close': ('04', '32'), 'wxclose': ('06', '34')}  # WEMP News gives the time, Eastern, at these
@@ -73,7 +75,7 @@ def said_time(at):
 def news_problems(b):
     """What's wrong with a newscast's block: each open names the service and the anchor; each line with a time says it
     in words, and a newscast that gives the time has every half hour's opens, closes and weather closes, on a twelve-hour
-    clock; its weather closes name the anchor and the station's name and frequency."""
+    clock; its weather closes name who signs them."""
     S, n, out = b['station'], NEWS[b['station']['key']], []
     timed = {}
     for L in b['lines']:
@@ -86,8 +88,9 @@ def news_problems(b):
                 out.append(f"{where}: a time on a twelve-hour clock, at :02, :04, :06, :31, :32 or :34")
             elif said_time(L['at']) not in L['text']:
                 out.append(f"{where}: doesn't say its time, \"{said_time(L['at'])}\"")
-        if L['kind'] == 'wxclose' and not (n['anchor'] in L['text'] and n.get('says', '') in L['text']):
-            out.append(f"{where}: the weather's close names the anchor and the station (\"{n['anchor']}\", \"{n.get('says')}\")")
+        missing = [x for x in n.get('signs', ()) if x not in L['text']] if L['kind'] == 'wxclose' else []
+        if missing:
+            out.append(f"{where}: the weather's close doesn't name {', '.join(missing)}")
     if timed:
         for kind, marks in TIMES.items():
             want = {f'{h}{mm}' for h in range(1, 13) for mm in marks}

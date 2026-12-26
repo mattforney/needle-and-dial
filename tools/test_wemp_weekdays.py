@@ -6,6 +6,8 @@
   - a weekday takes the show of its date in a year sharing the calendar, 1998's first; else the same weekday within three
     days of the date, an original before a repeat, then the year nearest 1998; never a day too short, with a guest host
     named, or drafted already; and only the files the Archive gives anyone;
+  - a show that starts over (wemp_points.OVER) once its days have all aired: the same weekday's, the one that aired longest
+    ago first, weeks enough after; no other show's, and never a recording that isn't the show;
   - each slot in its week's seconds, at its show's hours; a day that runs short plays again from the top, as much as the
     slot needs and no more than the show; a long one doesn't;
   - a show with no survey is left out, and said so;
@@ -80,6 +82,22 @@ check(set(cat['sh']) == {'leykis', 'hendrie', 'deal'} and 'no survey' in said['i
 # A show with only a summer: the same weekday at the nearest time of year, December's nearest being July's, then June's
 check(got[('deal', '2026-12-15')] == '2022-07-19' and got[('deal', '2026-12-22')] == '2022-06-14', f"Deal's Tuesdays: {got[('deal', '2026-12-15')]}, {got[('deal', '2026-12-22')]}")
 check(got[('deal', '2026-12-14')] == '2022-06-13' and got[('deal', '2026-12-21')] is None, f"Deal's Mondays: {got[('deal', '2026-12-14')]}, {got[('deal', '2026-12-21')]}")
+# ... and starting over, once each has aired: eight weeks of those three mornings, then on from what a catalog has aired
+_c, rows8, _s = W.draft(dt.date(2026, 12, 14), 8, {'hendrie': hendrie, 'deal': deal})
+byday = lambda rows, show, wd: [r['date'] for r in rows if r['show'] == show and dt.date.fromisoformat(r['day']).weekday() == wd]  # noqa: E731
+check(W.WP.OVER == {'deal': 4} and byday(rows8, 'deal', 0) == ['2022-06-13', None, None, None] * 2, f"Deal's one Monday, every four weeks: {byday(rows8, 'deal', 0)}")
+check(byday(rows8, 'deal', 1) == ['2022-07-19', '2022-06-14', None, None] * 2, f"Deal's two Tuesdays, each four weeks on, in the order they aired: {byday(rows8, 'deal', 1)}")
+check(byday(rows8, 'hendrie', 0) == ['1998-12-14'] + [None] * 7, f"Hendrie's one Monday, once: {byday(rows8, 'hendrie', 0)}")
+over = next(r for r in rows8 if r['show'] == 'deal' and r['day'] == '2027-01-12')
+check(over['how'] == 'starts over: last aired in the week of 14 Dec 2026', f"the row says it starts over: {over['how']}")
+for last, want in (({'2022-07-19': '2026-11-16', '2022-06-14': '2026-11-09'}, '2022-06-14'), ({'2022-07-19': '2026-11-16', '2022-06-14': '2026-11-23'}, '2022-07-19'),
+                   ({'2022-07-19': '2026-12-07', '2022-06-14': '2026-11-23'}, None), ({'2022-07-19': '2026-12-07'}, '2022-06-14')):
+    _c, r1, _s = W.draft(dt.date(2026, 12, 14), 1, {'deal': deal}, history={'deal': last})
+    check(byday(r1, 'deal', 1) == [want], f"Deal's Tuesday after {last}: {byday(r1, 'deal', 1)}")
+W.NOT_THE_SHOW['deal'] = {'2022-06-13': 'a stand-in'}
+_c, r1, _s = W.draft(dt.date(2026, 12, 14), 1, {'deal': deal}, history={'deal': {'2022-06-13': '2026-01-05'}})
+check(byday(r1, 'deal', 0) == [None], f"a recording that isn't the show doesn't start over: {byday(r1, 'deal', 0)}")
+del W.NOT_THE_SHOW['deal']
 sl = cat['weeks']['2026-12-14']
 ley = [s for s in sl if s['sh'] == 'leykis']
 check([s['a'] for s in ley] == [(n * 24 + 18) * 3600 for n in (0, 1, 2, 4)], f"Leykis's slots at {[s['a'] for s in ley]}")

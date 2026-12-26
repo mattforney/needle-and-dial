@@ -1,0 +1,24 @@
+{
+  "week": "2027-01-11",
+  "snapshot": {
+    "from": "2027-01-11",
+    "sha256": "29634b23406b006dfd4d2b5aabfa5b1ffb39d233fc175a7fc3f56d6a45a27d11"
+  },
+  "stations": {
+    "6925": "71a84dbd38fb 774",
+    "WHOX": "3c240345b1d9 1546",
+    "WGHO": "839abf3ce2dc 1572",
+    "WEMP": "8c1b1595114e 4927",
+    "KOTW": "b1ea8a997607 1877",
+    "KRCT": "f061254aa79e 1680",
+    "KRIE": "4185f9b6a6e1 1516",
+    "WJBX": "693d91be556d 3793",
+    "KAPO": "a02848b0bb28 677",
+    "WHAH": "58ded5ee5276 1388",
+    "WGPN": "ed3bbe1c362d 3780",
+    "WPGE": "fab8f1a17a18 1856",
+    "WNOT": "56fd49956b2f 2831",
+    "KFRF": "daa377878865 3095",
+    "KTPA": "7271e3ce3c2b 1869"
+  }
+}

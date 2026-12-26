@@ -210,7 +210,7 @@ function runOrder(label, segs) {
 // Stations still being built (840, Matt's calls of 9 and 10 Dec 2026): a talk station whose grid has hours with no
 // program yet plays its fill, then the interval signal, in them (src/engine/06-talk.js), so the interval signal's
 // minute (MAX_FILLER) doesn't hold for it, and a stretch of hours may list nothing. Each comes off once its grid is full.
-const BUILDING = { wemp: 'its weeknights, weekdays and weekends drafted, fill between them', kotw: 'its sign-on and sign-off alone so far' };
+const BUILDING = { wemp: 'its weeknights, weekdays and weekends drafted, fill between them', kotw: 'its weeks drafted one at a time, fill between their programs' };
 const fmtT = (s) => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = Math.round(s % 60); return `${'MTWTFSS'[d]} ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
 // A news and talk station (src/engine/06-talk.js) keeps each show's own clock, which tools/test_talk.js holds it to: here,
 // the legal ID at :00 exactly each hour it's on the air, none anywhere else, and no recording running past the end of
