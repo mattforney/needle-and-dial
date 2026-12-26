@@ -117,7 +117,13 @@ for lens in ([700, 500, 500, 460], [600, 500, 420, 300, 340], [500, 400, 400, 40
     due, gaps = breaks_of(lens)
     top = H + due[0] - due[-1] - lens[-1]
     check(due[0] == 360 and top >= 419 and all(59 <= b - a <= max(481, top + 1) for a, b in gaps), f'{lens}: from :06, over by :59, its breaks one to eight minutes, or as long as the top of the hour\'s: {due}')
-    check(any(a <= 1860 and b - max(a, 1790) >= 180 for a, b in gaps), f'{lens}: a break at the half hour that holds its news: {gaps}')
+    check(any(a <= 1801 and b - max(a, 1790) >= 180 for a, b in gaps), f'{lens}: a break at the half hour that holds its news, the talk before it over by :30: {gaps}')
+# ... the breaks before it the shorter for it (the first hour here: Hendrie's that Matt heard run 40 seconds past the half hour on
+# 25 Dec 2026), but none under a minute and a half, and nothing changed where there's no break before it to shorten
+for lens, want in (([696, 503, 810, 327], 1800), ([720, 560, 700, 300], 1800), ([720, 660, 480, 600], 1840), ([1470, 900], 1830)):
+    due, gaps = breaks_of(lens)
+    half = [(a, b) for a, b in gaps if a <= 1860 and b - max(a, 1790) >= 180]
+    check(len(half) == 1 and want - 10 < half[0][0] <= want + 1 and min(b - a for a, b in gaps) >= 89, f'{lens}: the talk before the half hour over by {want}: {gaps}')
 due, gaps = breaks_of([1400, 900, 700])
 check(abs(gaps[0][1] - gaps[0][0] - 90) <= 1 and abs(gaps[1][1] - gaps[1][0] - 90) <= 1, f'no room for the news at the half hour: the breaks alike: {gaps}')
 check(P.dues_of([765, 909, 242, 241]) == [360, 1466, 2716, 3299], f"no break a quarter of an hour long for the half hour's news: {P.dues_of([765, 909, 242, 241])}")

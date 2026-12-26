@@ -11,9 +11,8 @@ out (kotw_layout.py) and where a recording may stop (kotw_points.py).
     survey found, and a game is in its season.
   - The weekly chain drafts a week of KOTW's only from its first on, and where neither the catalog nor a snapshot has it;
     what nobody has measured of it goes to the survey in groups a job takes at once (research/kotw/unmeasured.py).
-  - Eight weeks in a row play no episode twice, none with a politician or a candidate in its title, a holiday's morning
-    show only on that holiday, and never two weeks running a show as long to the second as the last (often the same one,
-    posted again).
+  - Eight weeks in a row play no episode twice, a holiday's morning show only on that holiday, and never two weeks running a
+    show as long to the second as the last (often the same one, posted again).
   - A show stops at its own breaks and nowhere else, one of records at a silence between two songs too. A break is found
     where the evidence for it is, or is where someone who read the words set it, to the hundredth of a second; a show
     posted without its breaks has none cut, only asked about. A tape's clock is what most of the times its hosts give
@@ -205,7 +204,6 @@ surveys, air = {}, None
 for key in KS.SHOWS:
     check(len(KS.episodes(key, surveys)) > 0, f'{key}: the survey has no episode')
 air, seen, titles, long = KW.Airing(surveys, KW.read_points()), {}, KW.names(surveys), {}
-office = re.compile(KS.OFFICE)
 for k in range(8):
     monday = (dt.date(2026, 12, 21) + dt.timedelta(days=7 * k)).isoformat()
     for day, _, got in KW.plan(monday, air):
@@ -218,8 +216,6 @@ for k in range(8):
             if key in ('horses', 'danw', 'markw', 'tailgate', 'julia', 'garden'):  # once a week
                 check(long.get(key) != round(ep['secs']), f"{day}: {key} {ep['dt']} is as long, to the second, as the week before's")
                 long[key] = round(ep['secs'])
-            if key in ('yourtown', 'newsmakers'):
-                check(not office.search(titles.get(first[0], '')), f'{day}: {key} has {titles.get(first[0])}')
 # KOTW's first week has its tapes of stations much like it, each once, before those blocks' own records or in place of their
 # show; no other week has any
 starts, tapes = ndlib.STARTS.pop('kotw', None), ('wsbs', 'krcs', 'partyline', 'auction')
@@ -260,6 +256,8 @@ spare.aired('pets', one['p'], dt.date(2026, 12, 21))
 two = spare.pick('pets', dt.date(2026, 12, 21))[1]
 spare.dropped('pets', one['p'])
 check(two is not one and spare.pick('pets', dt.date(2026, 12, 21))[1] is one, 'an episode its hour had no room for stays aired')
+wolt = [bool(KW.Airing(surveys).pick('wolt', dt.date(*day))) for day in ((2026, 12, 23), (2027, 1, 20))]
+check(wolt == [True, False], f"Country Earl's Christmas show can air on 23 December and 20 January: {wolt}")
 # In a gap in December, June's pets for adoption can go, and June's Chamber of Commerce notes can't
 class Only:
     def __init__(self, key):
@@ -281,6 +279,9 @@ again = KW.Day(dt.date(2026, 12, 30), [], {})
 again.rows = [(33000, 33200, [{'key': 'pets'}])]
 check(not again.feature(33600, 33940, 45, Only('pets')) and again.feature(35100, 35440, 45, Only('pets')), 'pets for adoption twice in half an hour, or not even half an hour after')
 check(again.feature(33600, 34800, 45, Only('pets')) and not again.feature(33600, 34800, 45, Only('chamber')), 'twenty minutes of nothing, when there are pets for adoption; or June\'s Chamber of Commerce notes in it')
+often = KW.Day(dt.date(2026, 12, 30), [], {})
+often.rows = [(t, t + 200, [{'key': 'pets'}]) for t in range(43200, 43200 + KW.MOST * 3600, 3600)]
+check(not often.feature(33600, 33940, 45, Only('pets')) and often.feature(33600, 34800, 45, Only('pets')), f'pets for adoption more than {KW.MOST} times in a day, or minutes of nothing in their place')
 
 for key, eps in ((k, KS.episodes(k, surveys)) for k in KS.SHOWS):
     for e in eps:
@@ -408,14 +409,11 @@ for x in days:
         h[2] = m
 check(KP.twins(days) == {'an-item/one.mp3': [[300.0, 316.0]], 'an-item/two.mp3': [[510.0, 526.0]]}, f'a commercial that ran on two days: {KP.twins(days)}')
 
-# An interview with a politician: an office named as the guest is introduced, as a second guest is greeted, or again and again
-# in a few minutes; not one named in passing, or now and then, or in a commercial before the show
-talk = lambda *o, greet=(): measured([[10.0 * k, 10.0 * k + 9, 20, 'o' * (k in o) + 'h' * (k in greet)] for k in range(100)], 1000, 'votts')  # noqa: E731
-outs = [KP.points(x, {}, h).get('out', False) for x, h in ((talk(1), {}), (talk(50, greet=(50,)), {}), (talk(*range(50, 55)), {}), (talk(*range(10, 100, 15), greet=(0, 1)), {}),
-                                                         (talk(1), {'cut': [[0, 30]]}), (talk(1), {'out': False}), (talk(), {'out': True}))]
-check(outs == [True, True, True, False, False, False, True] and 'out' not in KP.points(dict(talk(1), sh='mayor'), {}), f'interviews with politicians left out: {outs}')
-some = KS.episodes('votts', {})[0]['p'][0]
-check(all(some not in e['p'] for e in KW.Airing({}, {f'{some[0]}/{some[1]}': {'out': True}}).episodes('votts')), 'an interview marked out can air')
+# Nobody is left out for who they are or what they talk about, but by hand, with why (Matt, 25 Dec 2026)
+talk = measured([[10.0 * k, 10.0 * k + 9, 20, 'o'] for k in range(100)], 1000, 'yourtown')  # each sentence of it marked as about an office or an election, as in the measurements made before then
+check([KP.points(talk, {}, h).get('out', False) for h in ({}, {'out': 'why'})] == [False, True], 'left out, other than by hand')
+some = KS.episodes('yourtown', {})[0]['p'][0]
+check(all(some not in e['p'] for e in KW.Airing({}, {f'{some[0]}/{some[1]}': {'out': True}}).episodes('yourtown')), 'a recording marked out can air')
 
 # ---- What a day's lines in the catalog say
 # An hour is about 55 minutes of show: one goes as far as a stretch that's longer, and is left there for good

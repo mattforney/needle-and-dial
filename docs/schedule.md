@@ -519,7 +519,8 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
     hour where its recordings come an hour at a time, or else as near 43:40 of talk to each as they come, and from the top
     again where the show runs short. In each hour the first is due at :06 and the last ends by :59. The breaks between are
     a minute or more and as near alike as they can be with one at the half hour that holds its news, unless that one would
-    then last over 12 minutes.
+    then last over 12 minutes. The stretch before that break ends by :30:00 where the breaks before it can be shortened for
+    it, none to under a minute and a half (Matt heard one of Hendrie's run to :30:40 on the 840 preview, 25 Dec 2026).
   - Imus's stretches and the Kingdom of Nye's keep their own times in the hour, KCAA's breaks and Heather Wade's becoming
     WEMP's, unless that would leave a break that long, as on 30 Dec 2010, when KCAA ran a quarter of an hour of
     its own news at a time: then each hour's breaks are alike.
@@ -534,8 +535,8 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   - *Weekdays:* Good Morning Clarksville (WJZM, Clarksville, Tennessee, 2013 to 2016) to 9 AM, joined in progress at the
     sign-on; Dial a Deal, WKAC's swap shop (Athens, Alabama, 2010 and 2011), at 9; Your Town's interviews (KBND, Bend,
     Oregon) and the day's half hour at 10; the day's local hour at 11 (Valley Talk only from mid-April to September, the
-    months all its recordings are from; till then WJZM's Mind Your Business has its Tuesdays, and a football coach or the
-    kitchen its Thursdays); a farm report, Today in History, a local feature and Voices of the Tri-States (KDTH,
+    months all its recordings are from; till then WJZM's Mind Your Business and its chiropractor's hour, Maximize Your
+    Health or True Health Talk, have its Tuesdays by turns, and a football coach or the kitchen its Thursdays); a farm report, Today in History, a local feature and Voices of the Tri-States (KDTH,
     Dubuque, Iowa) at noon; the day's records from 1 to 4, a
     kind a day (every other Monday tapes of other small towns' stations, 1993 to 2024, and every other Wednesday an old
     tape of a country station's first, 1991 to 2012); The Rest of the Story, KORN's sports (Mitchell, South Dakota) and
@@ -551,10 +552,14 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
     (Tuesday at 11) and a charity auction of April 1990 (after Saturday's game); Nick and Tom's morning of 2005 on WSBS,
     Great Barrington, Massachusetts, before Monday's records; and a country morning of August 1991 from KRCS in Sturgis,
     South Dakota, before Wednesday's. WLBK's midday of May 1995 isn't there: its tape has each record cut to seconds.
-  - *Left out:* interviews with politicians, candidates' debates and ballot measures, by what each recording's own
-    description says as well as its title (`OFFICE`), and by what's said in it once it's measured; Tennessee Valley
-    Spotlight's years of three hosts, mostly one-sided politics (Matt took Ali Turner's own hours, each checked first:
-    47 of 91 stay); hours argued on medical claims; and five of the 44 White Sox tapes, which aren't a whole game.
+  - *Left out:* little. A show airs whoever was on it, politicians, candidates and people with something to sell or a cure
+    to argue for too (Matt, 25 Dec 2026, who brought back the interviews, the mornings and the hours of Ali Turner's that
+    had been held back for that, and the chiropractor's show). Still out: Tennessee Valley Spotlight's years of three
+    hosts (Matt took the hours Ali Turner does alone, from March 2019), WJZM's hour of hard news, a Bible call-in that's
+    hard on other churches, a crude podcast, two shows that mourn someone who had just died, five of the 44 White Sox
+    tapes, which aren't a whole game, and, on an entertainment lawyer's informal advice (26 Dec 2026), American Country
+    Countdown and the Indianapolis 500. A recording is left out by a show's `skip` in `tools/kotw_shows.py`, or by `out`
+    in `research/kotw/heard.json`, each with why.
 - **Which episode airs** (`pick()`). The one dated nearest the day in the year, on its own weekday where it can be, so a
   show talks of the season it's heard in; a holiday's own shows stay with the holiday; one dated later in the month is
   kept for its own week, and one from before Christmas isn't played after it, where there's another (`apart()`); and a
@@ -574,15 +579,15 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   plays whole. `research/kotw/measure.py` measures each recording on GitHub's servers (`library-survey.yml`'s
   `kotwclocks_` parts): its level and its silences, how unlike the sound and the notes before each second are to those
   after it, what in it recurs in the station's other recordings, and from a speech recognizer when each sentence starts
-  and ends, how surely it was heard and what kind of thing it says (a break coming, a price, a forecast, the time, an
-  office or an election). The words themselves aren't kept, only a mark for each sentence by which the same one is known
+  and ends, how surely it was heard and what kind of thing it says (a break coming, a price, a forecast, the time).
+  The words themselves aren't kept, only a mark for each sentence by which the same one is known
   in another recording. `tools/kotw_points.py` finds from those what isn't the show (its own station's commercials and
   the network's news) and the places between songs, telling talk from singing by how surely the recognizer heard the
   words, how fast they came and the quiet between them (`spoken()`). Its findings are in `research/kotw/points.json`;
   `heard.json` beside it has the calls made from the transcripts or by ear, which stand over them: a recording's breaks
   (`set`, below, or `cut`, to a second or so, the finder's put aside), where it ends (`end`), its first second's own
   time of day (`own`), a talk show's day of nothing but records (`records`), a place to stop, or one not to (`at`), and
-  one to leave out, with why, or to keep though the finder would leave it out (`out`).
+  why one is left out (`out`).
 - **Its breaks, placed by the words.** The finder misses a break here and there, and puts an edge a sentence off often
   enough to hear, so the breaks of every show in a drafted week are read before it airs, in rounds of
   `research/kotw/listen.json` that GitHub's servers transcribe into the run's log. A round of `words` has every word of
@@ -630,12 +635,12 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   radio; the page of clips has a show's breaks and not its end, and said nothing of it. So the last second of each
   recording is spelled out too. Where a tape cuts its own host off, or runs on into a commercial or another show, its end
   is a last pair in `set`, from there to the end of the recording.
-- **What else is settled in reading them.** A morning show's local news goes with its breaks where it names people in
-  trouble with the police, in an accident or lately dead: it was that week's news in that town, and they are private
-  people. A show its station posted without its breaks isn't cut; but some of Your Town's have KBND's left in, so
+- **What else is settled in reading them.** A morning show's local news, forecasts and commercials go with its breaks, and
+  so does an old tape's own newscast (Matt, 25 Dec 2026): it was that week's news in that town, and some of it names private
+  people in trouble with the police, in an accident or lately dead. So does a host giving out a home phone number.
+  Whatever else is part of the show stays in it: a quarrel, a joke, a guest's appeal, a coach's funeral in the sports. A show its station posted without its breaks isn't cut; but some of Your Town's have KBND's left in, so
   whatever reads like one there is marked (`ask`), and a week that plays it doesn't pass the test until someone has read
-  it and settled it in `heard.json`. An interview whose guest turns out to hold an office, or to be running for one, is
-  marked too (`out`, `office()`), and the drafter passes it over.
+  it and settled it in `heard.json`.
 - **How an hour is laid out** (`tools/kotw_layout.py`). Matt's rule: the news, a minute of commercials and the weather,
   "then adding commercials and fillers as necessary so the programming fits within hour-long blocks". Every stretch of a
   show gets the second it's due (`due`, above), with the hour's news, KOTW News' own times and the breaks between them:
@@ -645,8 +650,9 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   own clocks, so the time a host gives is right to a few minutes (`live()`): what's between two of the tape's breaks
   plays whole, as near its own time as the news lets it, or not at all, so one already under way at the sign-on comes in
   after one of its breaks. A feature fills five minutes or more their breaks leave empty (one from near its own time of
-  year; pets for adoption or insects from any, where nothing else fits); a ball game plays whole, the legal ID alone on
-  the hour, unless the sunset ends it.
+  year; pets for adoption or insects from any, where nothing else fits, neither twice in half an hour nor over four times
+  a day unless there'd be nothing else for minutes); a ball game plays whole, the legal ID alone on the hour, unless the
+  sunset ends it.
 - **Introductions** (Matt's call of 22 Dec 2026). Those shows say their own call letters and run their own towns' local
   commercials, so the break before each one introduces it, every time: "From WKAC in Athens, Alabama, as it aired in
   2011." It's two recordings of KOTW's announcer, joined as a promo's parts are (`introTake` in
