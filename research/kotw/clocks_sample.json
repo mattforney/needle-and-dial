@@ -717,5 +717,21 @@
 {"name":"KDTH in Dubuque, Iowa","hours":0.7,"files":[
 {"sh": "votts", "dt": "2020-01-14", "i": "vottsjanuary142020", "f": "VOTTS-JANUARY 14, 2020.mp3", "d": 1266},
 {"sh": "votts", "dt": "2022-01-14", "i": "votts-jan14", "f": "votts-jan14.mp3", "d": 1412}
+]},
+{"name":"KDTH in Dubuque, Iowa","hours":3.4,"files":[
+{"sh": "votts", "dt": "2017-01-19", "i": "votts011917", "f": "votts011917.mp3", "d": 1434},
+{"sh": "votts", "dt": "2018-01-18", "i": "VOTTSJANUARY182018", "f": "VOTTS-JANUARY 18, 2018.mp3", "d": 1423},
+{"sh": "votts", "dt": "2018-01-22", "i": "VOTTSJANUARY222018", "f": "VOTTS-JANUARY 22, 2018.mp3", "d": 1130},
+{"sh": "votts", "dt": "2019-01-17", "i": "VOTTSJANUARY172019", "f": "VOTTS-JANUARY 17, 2019.mp3", "d": 1490},
+{"sh": "votts", "dt": "2019-01-22", "i": "VOTTSJANUARY222019", "f": "VOTTS-JANUARY 22, 2019.mp3", "d": 1240},
+{"sh": "votts", "dt": "2020-01-17", "i": "vottsjanuary172020", "f": "VOTTS-JANUARY 17, 2020.mp3", "d": 1546},
+{"sh": "votts", "dt": "2020-01-21", "i": "vottsjanuary212020", "f": "VOTTS-JANUARY  21, 2020.mp3", "d": 1460},
+{"sh": "votts", "dt": "2022-01-19", "i": "votts-jan192022", "f": "votts-jan192022.mp3", "d": 1392},
+{"sh": "votts", "dt": "2023-01-18", "i": "votts-jan-18", "f": "VOTTS-JAN18.mp3", "d": 1210}
+]},
+{"name":"KBND in Bend, Oregon; WQXE in Elizabethtown, Kentucky; Country Music Time","hours":0.5,"files":[
+{"sh": "yourtown", "dt": "2013-02-19", "i": "1110KbndYourTown21913", "f": "Yt130219Odot.mp3", "d": 642},
+{"sh": "chamber", "dt": "2022-03-08", "i": "chambermatters-030822", "f": "CHAMBERMATTERS030822.mp3", "d": 238},
+{"sh": "cmt", "dt": null, "i": "59967e93-4f27-4830-94bf-0135ce9e7b81", "f": "0e4d77261bad1e2593e4b111b478ab87db95878a1f44de203a9ec4f9099d6433.mp3", "d": 765}
 ]}
 ]}
