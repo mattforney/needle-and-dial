@@ -934,5 +934,35 @@
 {"name":"WRIR in Richmond, Virginia","hours":2.6,"files":[
 {"sh": "edge", "dt": "2010-01-27", "i": "radio4all-39095", "f": "3782-1-edge_of_am_-_field_recordingsd_ii.mp3", "d": 7199},
 {"sh": "edge", "dt": "2010-02-03", "i": "radio4all-39306", "f": "3782-1-edge_of_am_-_feb_2_-_duets.mp3", "d": 7183, "to": 2340}
+]},
+{"name":"KBND in Bend, Oregon: Your Town, for the short gaps","hours":2.3,"files":[
+{"sh": "yourtown", "dt": "2013-03-13", "i": "1110KbndYourTown31313", "f": "Yt130313UngerSales.mp3", "d": 561},
+{"sh": "yourtown", "dt": "2013-03-14", "i": "1110KbndYourTown31413", "f": "Yt130314EricKing.mp3", "d": 563},
+{"sh": "yourtown", "dt": "2013-01-16", "i": "1110KbndYourTown11613", "f": "Yt130116Both.mp3", "d": 916},
+{"sh": "yourtown", "dt": "2013-02-05", "i": "1110KbndYourTown2513", "f": "Yt130205Both.mp3", "d": 877},
+{"sh": "yourtown", "dt": "2012-02-16", "i": "1110KbndYourTown2-16-12ChuckArnoldDbba", "f": "Yt120216BendDowntown.mp3", "d": 724},
+{"sh": "yourtown", "dt": "2012-02-23", "i": "1110KbndYourTown2-23-12HealthyBeginnings", "f": "Yt120223HealthyBeginnings.mp3", "d": 725},
+{"sh": "yourtown", "dt": "2011-03-08", "i": "1110KbndYourTown03-08Pers", "f": "YourTownTuesday0308.mp3", "d": 596},
+{"sh": "yourtown", "dt": "2011-03-08", "i": "1110KbndYourTown-03-08-11Pers", "f": "AmShow110308ValentinePodcast.mp3", "d": 630},
+{"sh": "yourtown", "dt": "2013-02-07", "i": "1110KbndYourTown2713", "f": "Yt130207Both.mp3", "d": 908},
+{"sh": "yourtown", "dt": "2013-02-11", "i": "1110KbndYourTown21113", "f": "Yt130211Both.mp3", "d": 820},
+{"sh": "yourtown", "dt": "2013-02-13", "i": "1110KbndYourTown21313", "f": "Yt130213Both.mp3", "d": 898}
+]},
+{"name":"WQXE in Elizabethtown, Kentucky, and KQAD in Luverne, Minnesota: for the short gaps","hours":1.3,"files":[
+{"sh": "bugs", "dt": "2022-05-25", "i": "letstalkaboutbugs-052522", "f": "LETSTALKABOUTBUGS052522.mp3", "d": 251},
+{"sh": "bugs", "dt": "2021-06-02", "i": "060121_20210602", "f": "LETSTALKABOUTBUGSAMY060221.mp3", "d": 473},
+{"sh": "bugs", "dt": "2021-09-22", "i": "letstalkaboutbugsamy-092221", "f": "LETSTALKABOUTBUGSAMY092221.mp3", "d": 278},
+{"sh": "bugs", "dt": "2024-06-05", "i": "letstalkaboutbugs-060524", "f": "LETSTALKABOUTBUGS060524.mp3", "d": 305},
+{"sh": "bugs", "dt": "2023-06-07", "i": "letstalkaboutbugsamy-060723", "f": "LETSTALKABOUTBUGSAMY060723.mp3", "d": 268},
+{"sh": "bugs", "dt": "2022-06-08", "i": "LETSTALKABOUTBUGSAMY", "f": "LETSTALKABOUTBUGSAMY.mp3", "d": 259},
+{"sh": "bugs", "dt": "2024-09-11", "i": "LETSTRALKABOUTBUGSAMY", "f": "LETSTRALKABOUTBUGSAMY.mp3", "d": 336},
+{"sh": "bugs", "dt": "2021-09-08", "i": "letstalkaboutbugsamy-090821", "f": "LETSTALKABOUTBUGSAMY090821.mp3", "d": 300},
+{"sh": "bugs", "dt": "2022-08-31", "i": "letstalkaboutbugsamy-083122", "f": "LETSTALKABOUTBUGS.mp3", "d": 261},
+{"sh": "bugs", "dt": "2023-08-30", "i": "letstalkaboutbugs-amy-083023", "f": "LETSTALKABOUTBUGS AMY083023.mp3", "d": 301},
+{"sh": "chamber", "dt": "2022-03-22", "i": "chamber-matters-032222", "f": "ChamberMatters032222.mp3", "d": 177},
+{"sh": "chamber", "dt": "2021-03-23", "i": "chambermatters-032321", "f": "CHAMBERMATTERS032321.mp3", "d": 151},
+{"sh": "chamber", "dt": "2020-04-01", "i": "bradrichardson040120", "f": "Brad Richardson 040120.mp3", "d": 238},
+{"sh": "newsmakers", "dt": "2015-03-19", "i": "LuverneHomeShow", "f": "Home Show.mp3", "d": 678},
+{"sh": "newsmakers", "dt": "2015-03-26", "i": "NutritionMonth", "f": "Nutrition Month.mp3", "d": 544}
 ]}
 ]}
