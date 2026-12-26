@@ -571,4 +571,9 @@
 {"sh": "science", "dt": "2010-01-13", "i": "sciam60s", "f": "sciam_0864.mp3", "d": 74},
 {"sh": "science", "dt": "2010-01-14", "i": "sciam60s", "f": "sciam_0865.mp3", "d": 77},
 {"sh": "science", "dt": "2010-01-15", "i": "sciam60s", "f": "sciam_0866.mp3", "d": 76}
-]}]}
+]},
+{"name":"KDTH in Dubuque, Iowa; Pacific Garden Mission, Chicago","hours":0.9,"files":[
+{"sh": "votts", "dt": "2022-01-11", "i": "votts-jan11", "f": "votts-jan11.mp3", "d": 1543},
+{"sh": "votts", "dt": "2022-01-13", "i": "votts-jan-13", "f": "VOTTS-JAN13.mp3", "d": 1556}
+]}
+]}
