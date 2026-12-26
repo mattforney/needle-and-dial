@@ -733,5 +733,16 @@
 {"sh": "yourtown", "dt": "2013-02-19", "i": "1110KbndYourTown21913", "f": "Yt130219Odot.mp3", "d": 642},
 {"sh": "chamber", "dt": "2022-03-08", "i": "chambermatters-030822", "f": "CHAMBERMATTERS030822.mp3", "d": 238},
 {"sh": "cmt", "dt": null, "i": "59967e93-4f27-4830-94bf-0135ce9e7b81", "f": "0e4d77261bad1e2593e4b111b478ab87db95878a1f44de203a9ec4f9099d6433.mp3", "d": 765}
+]},
+{"name":"KBND in Bend, Oregon; KDTH in Dubuque, Iowa","hours":3.5,"files":[
+{"sh": "yourtown", "dt": "2013-01-21", "i": "1110KbndYourTown12113", "f": "Yt130121Both.mp3", "d": 1109},
+{"sh": "votts", "dt": "2017-01-16", "i": "votts-162017", "f": "votts-jan162017.mp3", "d": 1476},
+{"sh": "votts", "dt": "2017-01-17", "i": "votts-01172017", "f": "votts-01172017.mp3", "d": 1447},
+{"sh": "votts", "dt": "2017-01-20", "i": "mlee_radiodubuque_2017", "f": "2017.mp3", "d": 1399},
+{"sh": "votts", "dt": "2017-01-23", "i": "VoicesOfTheTriStatesJanuary232017", "f": "Voices of the Tri States January 23, 2017.mp3", "d": 1471},
+{"sh": "votts", "dt": "2018-01-16", "i": "VOTTSJANUARY162018", "f": "VOTTS-JANUARY 16, 2018.mp3", "d": 1435},
+{"sh": "votts", "dt": "2018-01-17", "i": "VOTTSJANUARY172018", "f": "VOTTS-JANUARY 17, 2018.mp3", "d": 1442},
+{"sh": "votts", "dt": "2018-01-19", "i": "VOTTSJANUARY192018", "f": "VOTTS-JANUARY 19, 2018.mp3", "d": 1512},
+{"sh": "votts", "dt": "2018-01-23", "i": "VOTTSJANUARY232018", "f": "VOTTS-JANUARY 23, 2018.mp3", "d": 1453}
 ]}
 ]}
