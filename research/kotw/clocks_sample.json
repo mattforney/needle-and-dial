@@ -758,5 +758,11 @@
 {"sh": "votts", "dt": "2020-01-23", "i": "vottsjanuary232020", "f": "VOTTS-JANUARY 23, 2020.mp3", "d": 1461},
 {"sh": "votts", "dt": "2023-01-19", "i": "votts-jan-192023", "f": "VOTTS-JAN192023.mp3", "d": 1253},
 {"sh": "votts", "dt": "2023-01-23", "i": "votts-jan-232023", "f": "VOTTS-JAN232023.mp3", "d": 1213}
+]},
+{"name":"KDTH in Dubuque, Iowa, and KBND in Bend, Oregon","hours":1.4,"files":[
+{"sh": "votts", "dt": "2019-01-24", "i": "VOTTSJANUARY242019", "f": "VOTTS-JANUARY 24, 2019.mp3", "d": 1494},
+{"sh": "votts", "dt": "2019-01-25", "i": "VOTTSJANUARY252019", "f": "VOTTS-JANUARY 25, 2019.mp3", "d": 1452},
+{"sh": "votts", "dt": "2020-01-24", "i": "vottsjanuary242020", "f": "VOTTS--JANUARY 24, 2020.mp3", "d": 1352},
+{"sh": "yourtown", "dt": "2013-02-12", "i": "1110KbndYourTown21213", "f": "YourTownTuesdayFeb12TerryZinkLongX.mp3", "d": 736}
 ]}
 ]}
