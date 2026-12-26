@@ -964,5 +964,14 @@
 {"sh": "chamber", "dt": "2020-04-01", "i": "bradrichardson040120", "f": "Brad Richardson 040120.mp3", "d": 238},
 {"sh": "newsmakers", "dt": "2015-03-19", "i": "LuverneHomeShow", "f": "Home Show.mp3", "d": 678},
 {"sh": "newsmakers", "dt": "2015-03-26", "i": "NutritionMonth", "f": "Nutrition Month.mp3", "d": 544}
+]},
+{"name":"WJZM in Clarksville, Tennessee: Good Morning Clarksville","hours":3.1,"files":[
+{"sh": "gmc", "dt": "2014-01-27", "i": "wjzm012114101", "f": "wjzm012714gmc.mp3", "d": 11120}
+]},
+{"name":"WJZM in Clarksville, Tennessee: Good Morning Clarksville","hours":3.1,"files":[
+{"sh": "gmc", "dt": "2014-01-28", "i": "wjzm012814soc", "f": "wjzm012814gmc.mp3", "d": 11155}
+]},
+{"name":"WJZM in Clarksville, Tennessee: Good Morning Clarksville","hours":3.0,"files":[
+{"sh": "gmc", "dt": "2014-01-31", "i": "wjzm013114gmc", "f": "wjzm013114gmc.mp3", "d": 10843}
 ]}
 ]}
