@@ -42,6 +42,8 @@ A week the catalog already has is left as it is, because the best weeks are read
 2. `--kotw plan WEEK.json --shares N` puts the likely places of the recordings nobody has read into a listening round. `logs`, `read`, `close`, `hear`, `pick`, `spell` and `look` are WEMP's steps.
 3. `--kotw add` puts each recording's breaks into `research/kotw/heard.json`, which the finder goes by from then on, as read. Then `tools/kotw_points.py --write` again, and `python3 tools/kotw_week.py <Monday>` lays the week out on them.
 
+A tape's dead air is left out by itself, at its start and end and where a break was wiped, but not a hole in the middle of a song: there, take out the song, from the end of the one before it to the first of the host's words that don't look back on it. And where a tape cuts its own host off at its end, end it at the last finished sentence: a last pair in `set`, from the quiet after that to the tape's length. `--kotw look --all` shows how each tape's last words were heard.
+
 ## Weekly snapshots
 
 Each week's schedule comes from a frozen copy of the catalog, so the program guide never shifts mid-week. `snapshots/2026-11-30.json` is the catalog in effect from Monday 30 November, 00:00 Central, until the next snapshot's Monday, which from 7 December starts at 00:00 Eastern ([schedule.md](schedule.md#the-week)); a week without a file of its own keeps the one before. Edits to `catalog/` therefore reach the air the following Monday.

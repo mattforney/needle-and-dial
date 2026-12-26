@@ -93,6 +93,9 @@ OTHER, ANOTHER = 75, 110  # how unlike the sound either side is, and its notes, 
 LIKE = 0.72  # how much quiet there is between its syllables, of what the recording's surest talk has, for a sound to be talk
 GAP, ENDING, SUNGLIKE = 0.7, 9, 0.9  # the shortest silence between two songs, since a singer pauses too; and so many seconds before it, whose quiet is less than this much of the talk's, are the song and not a host naming the next
 REJOIN = 45  # seconds from "we'll be right back" to "welcome back" where the break between was cut out of the file
+FAINT, NOTHING = -60, -76  # a second's level, dB, that nobody hears; and one with nothing on the tape
+RUNS_OUT, HOLE = 3, 5  # the seconds in a row of the first that are dead air at either end of a tape; and, most of them the second, inside it
+DIED_AWAY = -30  # a song that's over is this faint in its last second; one a hole cuts off isn't
 
 
 def twins(recordings):
@@ -386,6 +389,36 @@ def places(x, away, records=False):
     return sorted(out)
 
 
+def dead(x):
+    """A recording's dead air: [[from, to], ...]. A tape can run on for minutes once its show is over, and have a hole in it
+    where a break was wiped or it was turned over. Not a soft song, which is faint for as long and has something in it; nor a
+    hole in the middle of a song, which would only have the show stop there, and which someone has to read. The levels are a
+    second's each, so whatever's heard is outside these, by a tenth of a second or more."""
+    out, a, level = [], None, x['lv']
+    for t in range(len(level) + 1):
+        if t < len(level) and level[t] <= FAINT:
+            a = t if a is None else a
+        elif a is not None:
+            if a == 0 or t == len(level):
+                if t - a >= RUNS_OUT:
+                    out.append([a and a + 0.2, x['secs'] if t == len(level) else t - 0.1])
+            elif t - a >= HOLE and statistics.median(level[a:t]) <= NOTHING and (x['sh'] not in RECORDS or level[a - 1] <= DIED_AWAY):
+                out.append([a + 0.2, t - 0.1])
+            a = None
+    return out
+
+
+def together(away, more):
+    """A recording's breaks, and stretches that aren't the show either, those already in a break left out."""
+    out = []
+    for a, b in sorted([*away, *more]):
+        if out and a <= out[-1][1] and b > out[-1][0]:
+            out[-1][1] = max(b, out[-1][1])
+        else:
+            out.append([a, b])
+    return out
+
+
 def at_quiet(quiet, a, b):
     """The middle of the longest silence between two sentences, one ending about a and the next starting about b (the
     recognizer's times are a few tenths out); without one, just after the first."""
@@ -439,6 +472,7 @@ def points(x, clusters, heard=None, also=()):
         if 'end' in heard:  # its tape runs on into something else
             end, _ = snapped(x, heard['end'], x['secs'])
             away = [[a, min(b, end)] for a, b in away if a < end] + [[end, round(x['secs'], 1)]]
+    away = together(away, dead(x))
     zero = heard.get('own', own(x) if x['sh'] in OWN else None)
     ask = [] if 'set' in heard or 'cut' in heard else doubts(x, clusters, also)
     at = places(x, away, heard.get('records', x['sh'] in RECORDS))

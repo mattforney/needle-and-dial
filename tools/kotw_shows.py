@@ -43,7 +43,8 @@ MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oc
 # last year of it there; 'since', the first day of it that plays; 'up', its station put each up as it aired, so a file whose
 # name gives no day, or one that can't be right, is its item's day ('yymmdd' where its names say the year first, 'month' where its items are a month's: day_of()); 'on', a
 # file played as another day's, by its name or its item's too, most of them mistyped; 'days', the weekdays it aired on (0 Monday), and
-# 'months', where a date tells an episode from another show of the same name; 'only', the part of a year it may air in at all;
+# 'months', where a date tells an episode from another show of the same name; 'only', the part of a year it may air in at all; 'today', its host
+# says what day it is, so an episode airs on its own date alone;
 # 'join', a day's several files one after another (True, by name; a pattern, by the number it finds in each: in_order()),
 # or 'item', an item's; 'title', where its item's title or its file's name
 # has an episode's own (card()); 'nn', a ball game, which carries none of the hour's news (src/engine/06-talk.js); and
@@ -89,7 +90,7 @@ SHOWS = {
                        on={'wjzm0316105st.mp3': '2015-03-16', 'wjzm031616st.mp3': '2016-05-16', 'SportsTalk11316.mp3': '2016-11-03'}),  # posted that day or the next, mistyped
     'kornsports': dict(n='KORN Sports', of=KORN, src=[('korn', ['KORN Sports, a month at a time'])], f=r'.', up='month', len=(3, 11)),
     'harvey': dict(n='The Rest of the Story', of='Paul Harvey', src=[('features', ['The Rest of the Story'])], f=r'^TROTS', len=(2, 6), order='name'),
-    'history': dict(n='Today in History', of='Matt Greene', src=[('features', ['Today in History, Matt Greene'])], f=r'.', len=(2, 6), day='file', title=r'(?i)^today in history[ -]+(.+)$'),
+    'history': dict(n='Today in History', of='Matt Greene', src=[('features', ['Today in History, Matt Greene'])], f=r'.', len=(2, 6), day='file', today=True, title=r'(?i)^today in history[ -]+(.+)$'),
     'sears': dict(n='Sears Radio Theater', of='CBS', src=[('drama', ['Sears Radio Theater'])], f=r'^Sears', len=(30, 55), day='yymmdd', title=r'\(\d+\) (.+)\.mp3$'),
     'mutual': dict(n='Mutual Radio Theater', of='Mutual', src=[('drama', ['Mutual Radio Theater'])], f=r'(?i)^mutual', len=(30, 55), title=r'\d{4}-\d\d-\d\d (.+)$'),
     'mystery': dict(n='CBS Radio Mystery Theater', of='CBS', src=[('drama', ['CBS Radio Mystery Theater, the complete set'])], f=r'^CBSRMT', len=(35, 55), day='yymmdd', title=r'\(\d+\) (.+)\.mp3$'),

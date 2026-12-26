@@ -62,7 +62,7 @@ REST = 120  # days before a show's episode may air again
 HOLIDAYS = {(12, 24), (12, 25), (12, 31), (1, 1), (7, 4)}  # days whose own shows talk of nothing else
 SEASON = 45  # days, at most, between a filler's own date and the day it airs: an interview is about what's coming up
 TIMELY = ('farm', 'chamber')  # features held to that too, and to REST, though the day has a place for them: there are few
-LATER = 7  # days' distance added to an episode better kept for its own week, still to come, or one from before Christmas after it
+LATER = 7  # days' distance added to an episode better kept for its own week, still to come
 AGAIN = 21  # days' distance added to an episode as long, to the second, as one just aired: often the same show, posted again for a week off
 
 # The weekday's half hour at 10:30, its hour at 11 and its music, Monday to Friday.
@@ -241,14 +241,14 @@ class Airing:
 
 def apart(day, was):
     """How far an episode's date is from a day of the year, in days, a day and a half more off its weekday. A holiday's
-    show is that day's, whatever its weekday, and SEASON further off from any other. One whose own week is still to
-    come this month is LATER more, kept for it; and so is one from the weeks before Christmas, once that's over."""
+    show is that day's, whatever its weekday, and SEASON further off from any other; so is one from the weeks before
+    Christmas, once that's over. One whose own week is still to come this month is LATER more, kept for it."""
     ahead = (was.timetuple().tm_yday - day.timetuple().tm_yday) % 365
     n, holiday = min(ahead, 365 - ahead), (was.month, was.day) in HOLIDAYS
     if holiday and (was.month, was.day) == (day.month, day.day):
         return 0
-    wrong = 3 <= ahead <= 30 or (within(was, (12, 5), (12, 25)) and within(day, (12, 26), (1, 31)))
-    return n + (0 if day.weekday() == was.weekday() else 1.5) + (SEASON if holiday else 0) + (LATER if wrong else 0)
+    past = holiday or (within(was, (12, 5), (12, 25)) and within(day, (12, 26), (2, 28)))
+    return n + (0 if day.weekday() == was.weekday() else 1.5) + (SEASON if past else 0) + (LATER if 3 <= ahead <= 30 else 0)
 
 
 def in_season(day, ep):
@@ -269,7 +269,10 @@ def sun(day):
 
 def fits(day, how, shows, want, a, e, on, off):
     """What a day's block asks of an episode: a tape that keeps its own clock is on all through it, a show alone in less
-    than an hour is short enough, and a farm report is from near its own time of year (TIMELY)."""
+    than an hour is short enough, a farm report is from near its own time of year (TIMELY), and a show that says what day
+    it is has that date ('today')."""
+    if KS.SHOWS.get(want, {}).get('today'):
+        return lambda ep: ep['dt'][5:] == f'{day:%m-%d}'
     if how == 'live':
         return covers(want, max(a, on), min(e, off))
     if how == 'hour' and len(shows) == 1:
@@ -762,6 +765,8 @@ def checks(monday, slots):
         end = max(end, s['e'])
         if s['e'] - zero > off - ANTHEM or s['a'] - zero > off or s['e'] - zero < on:
             bad.append(f'{name}: out of the day KOTW is on the air ({hms(on)} to {hms(off)})')
+        if KS.SHOWS[s['sh']].get('today') and s['dt'][5:] != f'{day:%m-%d}':
+            bad.append(f"{name}: its host says it's another day")
         last = s['a'] - zero
         for p in s['p']:
             f = p['e'].split('|')

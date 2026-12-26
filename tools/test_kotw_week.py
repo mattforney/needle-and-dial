@@ -213,6 +213,9 @@ for k in range(8):
             seen[first] = day
             if key == 'gmc' and (int(ep['dt'][5:7]), int(ep['dt'][8:])) in KW.HOLIDAYS:
                 check(ep['dt'][5:] == f'{day:%m-%d}', f"{day}: the morning show is {ep['dt']}'s")
+            if KS.SHOWS[key].get('today'):
+                check(ep['dt'][5:] == f'{day:%m-%d}', f"{day}: {key} says it's {ep['dt'][5:]}")
+            check(not ep['dt'] or not KW.within(KS.aired_on(ep['dt']), (12, 5), (12, 25)) or not KW.within(day, (12, 26), (2, 28)), f"{day}: {key} is from before Christmas, {ep['dt']}")
             if key in ('horses', 'danw', 'markw', 'tailgate', 'julia', 'garden'):  # once a week
                 check(long.get(key) != round(ep['secs']), f"{day}: {key} {ep['dt']} is as long, to the second, as the week before's")
                 long[key] = round(ep['secs'])
@@ -321,7 +324,7 @@ check(sheet.startswith(b'\x89PNG') and struct.unpack('>II', sheet[16:24]) == (40
 def measured(say, secs, sh='mayor', **more):
     """A made-up recording as research/kotw/measure.py leaves it: talk all through, each sentence surely heard."""
     how = [[round(max(0.0, b[0] - a[1]), 1), 90, 0] for a, b in zip(say, [*say[1:], [secs]], strict=True)]
-    return {'sh': sh, 'i': 'an-item', 'f': 'a file.mp3', 'secs': secs, 'say': say, 'how': how, 'rec': [], 'sil': [], **{k: [v] * (secs + 1) for k, v in (('lef', 40), ('mix', 0), ('key', 0))}, **more}
+    return {'sh': sh, 'i': 'an-item', 'f': 'a file.mp3', 'secs': secs, 'say': say, 'how': how, 'rec': [], 'sil': [], **{k: [v] * (secs + 1) for k, v in (('lv', -20), ('lef', 40), ('mix', 0), ('key', 0))}, **more}
 
 
 say, rec, t = [], [], 0.0
@@ -345,6 +348,12 @@ near = KP.points(x, {}, {'cut': [[898.4, 1081.5]]})['cut']  # by hand, a second 
 check(all(abs(u - v) <= 0.3 for u, v in zip(near[0], (899, 1080), strict=True)), f'a break set by hand at 898.4 to 1081.5 s goes to {near}')
 read = KP.points(dict(x, sh='yourtown'), {'7': {'files': 5, 'times': 20}}, {'set': [[898.4, 1081.5], [1500.0, 1500.0]]})
 check(read['cut'] == [[898.4, 1081.5], [1500.0, 1500.0]] and read.get('read') and 'ask' not in read, f'breaks set by the words around them are used as they are: {read}')
+
+# Dead air: a tape that opens on nothing and runs on after its show, with a break wiped out of it. Not a soft song, only
+# faint, nor a hole that cuts a song off in the middle, though in a talk show it's a break all the same
+level = [-100] * 4 + [-20] * 294 + [-28, -44] + [-100] * 12 + [-20] * 88 + [-66] * 9 + [-20] * 191 + [-100] * 11 + [-20] * 189 + [-46] + [-100] * 100
+wiped = [KP.points(measured([[5.0, 9.0, 12, '']], 901, sh, lv=level), {}, h)['cut'] for sh, h in (('bps', {'set': []}), ('bps', {'set': [[299.9, 312.0], [800.1, 901]]}), ('yourtown', {'set': [[700.0, 740.0]]}))]
+check(wiped == [[[0, 3.9], [300.2, 311.9], [801.2, 901]], [[0, 3.9], [299.9, 312.0], [800.1, 901]], [[0, 3.9], [300.2, 311.9], [600.2, 610.9], [700.0, 740.0], [801.2, 901]]], f'dead air to 0:04, from 5:00 to 5:12 and from 13:21, and a hole at 10:00: {wiped}')
 
 # "We'll be right back", and at once "welcome back": the show's own break, cut out by whoever posted it. Not where it's the
 # show's opening, which says it will be right back again
