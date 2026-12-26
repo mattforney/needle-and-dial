@@ -88,7 +88,7 @@ by the Live site check on Saturday night.
 3. If Monday comes with nothing drafted, nothing goes quiet: a week without a snapshot of its own keeps the one
    before, so the stations play on from last week's catalog. Next Saturday drafts the week after as usual.
 
-## When WEMP has no lineup
+## When WEMP or KOTW has no lineup
 
 WEMP's weeks are drafted one at a time, eight days ahead, by a run of their own every Sunday
 ([weekly.md](weekly.md#wemps-week)). A week without one plays nothing on 840 at night: static on a page opened that
@@ -108,6 +108,11 @@ with no lineup for WEMP", opened on Saturday.
    `research/wemp/week.md`, the snapshot and its pin, and push.
 3. **The week has started:** its snapshot is fixed, and no tool adds a station to it. WEMP is back the Monday after, once
    that week has its lineup.
+
+KOTW is the same by day ([weekly.md](weekly.md#kotws-week)): the issue names it, Sunday's run lays its week out after
+WEMP's, and Saturday's step is "KOTW's next week, the same". Its commands are `python3 tools/kotw_week.py <Monday>`, then
+`python3 tools/snapshot.py --add kotw --week <Monday>` and the pin; commit `catalog/kotw.json`, `research/kotw/week.md`,
+the snapshot and its pin.
 
 ## When the build can't find a newscast
 

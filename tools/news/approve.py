@@ -23,13 +23,13 @@ NOTE = ("Each day's news, by the Eastern date it airs: the date it's written as 
 
 
 def problems_of(day, rec, copy):
-    """Why a day's recording can't go on the air: a piece missing or too long, or recorded from other copy."""
+    """Why a day's recording can't go on the air: a piece missing or too long, or recorded from other copy or none."""
     out = []
     if not rec:
         return ['not recorded']
     if rec['src'] != copy['src']:
         out.append(f"recorded as of {rec['src']}, the copy is as of {copy['src']}")
-    for k in newscopy.PIECES:
+    for k in newscopy.pieces(copy):
         p = rec['pieces'].get(k)
         if not p:
             out.append(f'{k}: not recorded')
@@ -37,11 +37,13 @@ def problems_of(day, rec, copy):
             out.append(f'{k}: recorded from other copy than news/{day}.md now holds: record it again')
         elif p.get('over'):
             out.append(f"{k}: {p['over']} s too long: cut it and record it again")
+    out += [f'{k}: recorded, but news/{day}.md has no copy for it: record the day again' for k in rec['pieces'] if k not in copy['p']]
     return out
 
 
 def entry(rec, date):
-    return {'src': rec['src'], 'p': {k: f"{p['file']}|{p['voice'][1]}|{p['took']}" for k, p in rec['pieces'].items()}, 'approved': date}
+    """A day's entry: each piece's time as the takes around it now stand (they may have been approved since it was recorded)."""
+    return {'src': rec['src'], 'p': {k: f"{p['file']}|{p['voice'][1]}|{newscopy.took(k, p['voice'][1])}" for k, p in rec['pieces'].items()}, 'approved': date}
 
 
 def approve(days, manifest, date, catalog=CATALOG):

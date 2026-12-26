@@ -276,14 +276,12 @@ places every one and every station's week ends when it should.
     order. Each show's place comes from a hash of its own Archive item and file, so a show added to the library or
     taken out of it moves the others by its length and leaves their order alone.
 
-## 840: the night station and the daytimer (being built)
+## 840: the night station and the daytimer
 
-Matt's calls of 9 Dec 2026. Neither station is on the dial yet; this lists what is decided and what is built. WEMP
-comes on first, by night, in the public beta's first week (Matt's call of 19 Dec 2026), and KOTW after it, once its
-grid, Matt's calls on it and its news are ready; until then 840 is static by day. Each is on the air only in the weeks
+Matt's calls of 9 Dec 2026. Both stations come on the dial on Monday 11 January 2027, the public beta's first day: WEMP by
+night and KOTW by day (Matt's calls of 19 and 25 Dec 2026). Until then 840 is static. Each is on the air only in the weeks
 drafted for it: a talk station's catalog holds its weeks (`weeks`, under each week's Monday), and a week with no draft
-carries none of the station, not even a daytimer's sign-on and sign-off (`talk_week` in `tools/ndlib.py`). Both
-catalogs hold no weeks yet.
+carries none of the station, not even a daytimer's sign-on and sign-off (`talk_week` in `tools/ndlib.py`).
 
 - **Two stations on one frequency.** By night, 840 is WEMP, a New York clear channel in news and talk. By day it is
   KOTW, a full-service daytimer licensed to Ottumwa, Iowa: a Class D station on the clear channel, as real daytimers
@@ -345,8 +343,8 @@ catalogs hold no weeks yet.
   in the first that starts within eight minutes after: a show is stopped only where it takes a break itself (Matt's marks
   on KOTW's first clips, 23 Dec 2026). A show marked `nn`, a ball game, carries none of it, as a real station's games
   preempt the network: the legal ID on the hour, and the news again once the game is over. A newscast that sign-on or
-  sign-off would cut doesn't play. KOTW's line doesn't name its newscast yet: it waits for KOTW News's recorded opens and
-  closes and its first week of copy.
+  sign-off would cut doesn't play. KOTW's line has named its newscast (`news`: `kotwnews`) since its start date went in;
+  commercials take the news' place on a day that has none written.
 
   **A show on its own points** (Matt's calls of 11 and 12 Dec 2026: real clocks can't be had for shows long off the
   air, so measure the recordings and make our own). Where a slot's pieces carry `due`, the seconds after the slot's
@@ -404,8 +402,10 @@ catalogs hold no weeks yet.
   (`research/library/<show>.json.gz`, branch `stations-survey-6`): the same date in a year sharing the calendar (1998's
   first, then 2009's and 2015's for 2026); else the same weekday within three days of the date, an original before a
   repeat, the year nearest 1998 first; else the same weekday at the nearest time of year the show has (Gordon Deal's
-  playable mornings are June and July 2022's). A day counts with at least the show's least of it and no more than its
-  slot's hours and a quarter, no guest host named, and once. A day's recordings air whole but for the stretches
+  playable mornings are June and July 2022's, 29 of them, so from the week of 15 February 2027 they start over: the same
+  weekday's that aired longest ago, at least four weeks before; Matt's call of 25 Dec 2026, `wemp_points.OVER`). A day
+  counts with at least the show's least of it and no more than its slot's hours and a quarter, no guest host named, and
+  once. A day's recordings air whole but for the stretches
   `research/wemp/cuts.json` takes out (Matt's call of 12 Dec 2026: Tom Leykis's Christmas best-of of 26 Dec 2003 keeps
   the show and loses its ads; from his notes of 19 Dec 2026, each break of its first hour, from its exact break point to
   where the recording returns to Leykis, `research/wemp/leykis_heard.json`; and on the KLSX airchecks he hasn't heard,
@@ -496,11 +496,12 @@ catalogs hold no weeks yet.
   tests the draft; `research/wemp/weekends.md` is the beta's three weekends.
 - **Each week's draft** (`tools/wemp_week.py`; Matt's go-ahead of 19 Dec 2026). From WEMP's first week (its `start` in
   the station table), each week is drafted on its own, from the weeks before it in its catalog, taken as aired: the
-  three drafts run from that Monday alone with them (`--aired`), so no show's day that aired plays again (Art Bell's
-  nights one store, Heather Wade's another), and the week's Monday midnight hour goes on with the Midnight in the Desert
-  the week before aired on its Sunday. The week goes into `catalog/wemp.json` under its Monday once it passes its checks
-  (each slot within the week, none overlapping another, each show with its clock, no day aired before), and the weeks
-  before are left as they were. A week isn't drafted again once its snapshot is, nor while a later week drafted from it
+  three drafts run from that Monday alone with them (`--aired`), so no show's day that aired plays again but Gordon
+  Deal's (Art Bell's nights one store, Heather Wade's another), and the week's Monday midnight hour goes on with the
+  Midnight in the Desert the week before aired on its Sunday. The week goes into `catalog/wemp.json` under its Monday
+  once it passes its checks (each slot within the week, none overlapping another, each show with its clock, no day aired
+  before but as above), and the weeks before are left as they were. A week isn't drafted again once its snapshot is, nor
+  while a later week drafted from it
   is in the catalog. `research/wemp/week.md` is the last week drafted, for reading. Drafted one week at a time, a week's
   choices can differ from what one run over several weeks gives: the run picks the first week's Monday midnight hour
   after its own Sundays, and a week drafted alone picks it first, so its Sundays keep clear of it.
@@ -545,6 +546,11 @@ catalogs hold no weeks yet.
     *Sunday:* Standard Time, church and gospel records from 8 to 10, old records, a game at 1 (from April to early
     October a White Sox broadcast of the 1970s, near the date it was played: Matt's call of 22 Dec 2026), then a
     countdown or more old records, by turns, and from March The Big Broadcast.
+  - *Its first week on the air* (`FIRST`; the lineup doc, 22 Dec 2026) has tapes of stations much like it that are too
+    few for a weekly place: from WLBK in DeKalb, Illinois, a full-service daytimer itself, a talk hour of October 1991
+    (Tuesday at 11) and a charity auction of April 1990 (after Saturday's game); Nick and Tom's morning of 2005 on WSBS,
+    Great Barrington, Massachusetts, before Monday's records; and a country morning of August 1991 from KRCS in Sturgis,
+    South Dakota, before Wednesday's. WLBK's midday of May 1995 isn't there: its tape has each record cut to seconds.
   - *Left out:* interviews with politicians, candidates' debates and ballot measures, by what each recording's own
     description says as well as its title (`OFFICE`), and by what's said in it once it's measured; Tennessee Valley
     Spotlight's years of three hosts, mostly one-sided politics (Matt took Ali Turner's own hours, each checked first:
@@ -663,8 +669,8 @@ catalogs hold no weeks yet.
   `research/kotw/played.js` records what each half of each clip really sounds like in a browser, and the radio itself at
   a few of its stops and returns and through a few short shows, and finds it in the recording, to say to a twentieth of
   a second where it starts and stops (`played_1` to `played_6`, Edge and Chrome on Windows among them; `played_7` to
-  `played_12` do the radio alone). For WEMP's page and its shows it's `aired_5` to `aired_8`, and `played_19` to
-  `played_24`.
+  `played_12` do the radio alone, and `played_25` to `played_30` the same in the last week the preview has drafted, before
+  it airs). For WEMP's page and its shows it's `aired_5` to `aired_8`, and `played_19` to `played_24`.
 - **840 on the page.** The station table marks KOTW `sun: "day"` and WEMP `sun: "night"`; `holds(S, t)` in
   `src/engine/06-sun.js` says which has 840 at a moment. The page's dial, seek, presets, rows and tuning see only the
   station that has it, so 840 changes hands on its own: a listener on 840 hears one station stop and the other start,
@@ -682,10 +688,10 @@ catalogs hold no weeks yet.
   seconds, from full strength to about 7 dB down, and a little static comes up as it sinks: slow sums of sines on the
   page's clock, the same moment for every listener (`skyFade` in the page). The recordings themselves are clean. Web
   Audio only; a phone that plays through the plain audio element hears it steady.
-- **Still being built.** `tools/test_engine.js` lists both stations as awaiting their announcers (their breaks play
-  their own chimes) and as still being built: the hours their grids leave empty play the fill, then the interval
-  signal, past the minute the test allows other stations. Each comes off its list once it no longer applies, and the
-  test says so. The holiday greetings (`tools/promos.py`) are for stations with a voice.
+- **Still being built.** `tools/test_engine.js` lists both stations as still being built: the hours their grids leave
+  empty play the fill, then the interval signal, past the minute the test allows other stations. Each comes off the
+  list once it no longer applies, and the test says so. The holiday greetings (`tools/promos.py`) are for stations with
+  a voice.
 
 ## Promos
 

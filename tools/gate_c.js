@@ -174,12 +174,14 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   await page.focus('#rlDays button[data-day="2"]'); await page.keyboard.press('Enter'); await sleep(300);
   check('Enter on a Radio Log day shows that day and keeps focus on it', await page.evaluate(() => document.activeElement.matches('#rlDays button[data-day="2"]') && document.activeElement.getAttribute('aria-pressed') === 'true'), await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80)));
   // Another day opens at 7 PM with about forty listings, the hours before and after folded; one talk station's day,
-  // short enough to read whole, isn't folded.
+  // short enough to read whole, isn't folded. On a Saturday the day after tomorrow is Monday, whose week isn't listed
+  // until it's drafted later that day (logUntil, src/page/17-radio-log.js): till then, tomorrow's is the log looked at.
+  if (await page.evaluate(() => !!document.querySelector('#rlBody .rl-empty'))) { await page.focus('#rlDays button[data-day="1"]'); await page.keyboard.press('Enter'); await sleep(300); }
   const dayLog = () => page.evaluate(() => { const vis = (e) => e.getClientRects().length > 0, q = (s) => document.querySelector(s), first = [...document.querySelectorAll('#rlBody .rl-hour')].find(vis);
     return { early: q('#rlBody .rl-early') ? q('#rlBody .rl-early').textContent : '', later: q('#rlBody .rl-later') ? q('#rlBody .rl-later').textContent : '', first: first ? first.querySelector('h3').textContent : '',
       shown: [...document.querySelectorAll('#rlBody li')].filter(vis).length, all: document.querySelectorAll('#rlBody li').length, folds: document.querySelectorAll('#rlBody .rl-fold').length }; });
   const d2 = await dayLog();
-  check('another day opens at 7 PM with about forty listings, the hours before and after folded', /^Show earlier on \w+ \(12 AM to 6 PM\)$/.test(d2.early) && d2.first === '7 PM' && d2.shown >= 30 && d2.shown <= 80 && /^Show later on \w+ \(\d+ PM to 11 PM\)$/.test(d2.later), JSON.stringify(d2));
+  check('another day opens at 7 PM with about forty listings, the hours before and after folded', /^Show earlier (on \w+|tomorrow) \(12 AM to 6 PM\)$/.test(d2.early) && d2.first === '7 PM' && d2.shown >= 30 && d2.shown <= 80 && /^Show later (on \w+|tomorrow) \(\d+ PM to 11 PM\)$/.test(d2.later), JSON.stringify(d2));
   await page.selectOption('#rlStation', 'whodunit'); await sleep(200);
   const d2s = await dayLog();
   check('one talk station\'s day prints whole', !d2s.folds && d2s.all > 20 && d2s.shown === d2s.all, JSON.stringify(d2s));

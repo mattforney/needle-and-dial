@@ -10,6 +10,11 @@ on:
   # Started by hand (Actions, then Run workflow, on the branch it should commit to), not by a push to a branch of
   # its name, which a stale branch could set off by accident (audit O4).
   workflow_dispatch:
+    inputs:
+      heard:
+        description: Mix the newest recording's takes too (the voice-package branch), before they're approved
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,6 +26,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: inputs.heard
+        with:
+          ref: voice-package
+          path: voice-package
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -36,10 +47,14 @@ jobs:
         run: python tools/jingles/beds.py render out
       - name: Mix every legal ID over each station's picked bed
         if: hashFiles('tools/jingles/jingles.json') != ''
-        run: python tools/jingles/beds.py jingles out
+        env:
+          TAKES: ${{ inputs.heard && 'voice-package' || '' }}
+        run: python tools/jingles/beds.py jingles out ${TAKES:+"$TAKES"}
       - name: Mix each newscast's opens over its sounder
         if: hashFiles('tools/jingles/jingles.json') != ''
-        run: python tools/jingles/beds.py sounders out
+        env:
+          TAKES: ${{ inputs.heard && 'voice-package' || '' }}
+        run: python tools/jingles/beds.py sounders out ${TAKES:+"$TAKES"}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: beds

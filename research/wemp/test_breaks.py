@@ -6,7 +6,8 @@ put into breaks.json leave the rest as it was, and ones out of order are refused
 the voice runs on past, is shown, and one in a silence isn't; and in a stretch heard closely (research/wemp/edges.py) a
 silence between two tunes and a cut from one to another are found, at their seconds, with the words either side, a time
 written down stands for the nearest of them, and a pause too short to be one is listed after a finished line; more places
-can be asked for, by a recording's name; and two recordings of a show that hold the same audio are named.  Needs numpy.
+can be asked for, by a recording's name; two recordings of a show that hold the same audio are named; and KOTW's breaks go
+into its heard.json, by item and file, and leave what else is settled there.  Needs numpy.
 python3 research/wemp/test_breaks.py
 """
 import contextlib
@@ -75,6 +76,26 @@ with tempfile.TemporaryDirectory() as tmp:
             check(False, f'{wrong}: refused')
         except AssertionError:
             pass
+
+    # And KOTW's, into its own list: what else was settled about a recording stays there
+    B.OURS, B.HEARD = 'kotw', shutil.copy(B.HEARD, tmp)
+    with open(B.HEARD, encoding='utf-8') as f:
+        text = f.read()
+    was = json.loads(text)
+    one = next(k for k, x in was.items() if 'cut' in x and '/' not in k.split('/', 1)[1])
+    was[one].update({'own': 27000, 'part': True, 'at': [[70.0, None]]})
+    with open(B.HEARD, 'w', encoding='utf-8') as f:
+        json.dump(was, f)
+    with open(new, 'w', encoding='utf-8') as f:
+        json.dump({'a-new-item': {'one.mp3': {'d': 1200.0, 'set': []}}, one.split('/')[0]: {one.split('/')[1]: {'d': 9000.0, 'set': [[0, 7.5], [600.123, 600.14]]}}}, f)
+    said(B.add, new)
+    now, rest = B.read(B.HEARD), {k: v for k, v in was.items() if k != one}
+    check(now.pop('a-new-item/one.mp3') == {'set': []}, 'one with no break of its own to stop at')
+    check(now.pop(one) == {'set': [[0.0, 7.5], [600.12, 600.14]], 'own': 27000, 'at': [[70.0, None]]} and now == rest, f'its breaks as read take the place of those found, and the rest stays: {one}')
+    with open(B.HEARD, encoding='utf-8') as f:
+        lines = f.read().split('\n')
+    check(all(line in lines or line + ',' in lines or line.removesuffix(',') in lines or line.startswith(f' {json.dumps(one, ensure_ascii=False)}') for line in text.split('\n')), 'and every other line as it was')
+    B.OURS = 'wemp'
 
     # Spelled out: levels are decibels under full scale, a fiftieth of a second each, 3 s either side
     level = lambda gap: [20] * (150 - gap) + [60] * (2 * gap) + [20] * (150 - gap)  # noqa: E731

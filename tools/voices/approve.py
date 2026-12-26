@@ -4,8 +4,13 @@
 tools/voices/package.py) into audio/announcements/, and lists them in its manifest with the day they were
 approved. Takes not named stay out. A station already in the manifest has its entry replaced.
 
+With --waiting they go in with no day, waiting to be heard: the build keeps them off the air, but a new newscast's first
+copy can be recorded and heard between its own opens and closes (tools/news/newscopy.py takes). Run it again without, once
+they're approved.
+
   python3 tools/voices/approve.py RECORDING_DIR STATION --takes legal-1,legal-2,... [--date YYYY-MM-DD]
   python3 tools/voices/approve.py RECORDING_DIR mission --takes all --date 2026-11-30
+  python3 tools/voices/approve.py RECORDING_DIR kotwnews --takes all --waiting
 """
 import argparse, datetime, json, os, shutil, sys
 
@@ -20,7 +25,10 @@ def main():
     ap.add_argument('station')
     ap.add_argument('--takes', required=True, help='comma-separated take ids, or "all"')
     ap.add_argument('--date', default=datetime.date.today().isoformat())
+    ap.add_argument('--waiting', action='store_true', help='recorded, and not approved yet')
     a = ap.parse_args()
+    if a.waiting:
+        a.date = None
     rec = json.load(open(os.path.join(a.recording, 'manifest.json'), encoding='utf-8'))
     st = next((s for s in rec['stations'] if s['key'] == a.station), None)
     if not st:
@@ -50,7 +58,7 @@ def main():
         man['stations'][at] = entry
     with open(os.path.join(DEST, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(man, f, ensure_ascii=False, indent=1)
-    print(f"{st['call']}: {len(clips)} takes approved {a.date} ({', '.join(c['id'] for c in clips)})")
+    print(f"{st['call']}: {len(clips)} takes {f'approved {a.date}' if a.date else 'waiting to be approved'} ({', '.join(c['id'] for c in clips)})")
 
 
 if __name__ == '__main__':

@@ -3,9 +3,10 @@
 """The news's copy, its recordings and what goes on the air (tools/news/, docs/news.md): python3 tools/test_news.py
 
 1. The copy: the sample day (news/2026-12-15.md, the 10 Dec doc's) reads whole; copy that's wrong says how (the date it's
-   as of, a piece missing, its sources, a piece that isn't one, a pronunciation after the first piece).
-2. Each piece's time: the most its stories can run leaves room for its longest open and close in its slot, from the
-   approved takes and the engine's numbers, and a piece read to that takes its slot and no more.
+   as of, a piece missing, its sources, a piece that isn't one, a pronunciation after the first piece). KOTW's two pieces
+   go in together, its newscast from Monday to Friday, and a day it's on the air with neither says so.
+2. Each piece's time: the most its stories can run leaves room for its longest open and close in its slot, from the takes
+   and the engine's numbers, and a piece read to that takes its slot and no more. A take waiting to be approved counts.
 3. The store (the news-audio branch): a recording replaces its days, old days go, and a file catalog/news.json names
    stays while its day might air; a pull request's run records only the days whose copy the store hasn't as it stands,
    and in them only the pieces that changed, keeping the rest as they are (record.py --keep). A newscast is fetched as
@@ -43,11 +44,14 @@ check(all(len(p['hash']) == 12 for p in c['p'].values()), 'each piece hashed')
 check(newscopy.air_src('2027-01-11') == datetime.date(1999, 1, 11) and datetime.date(1999, 1, 11).weekday() == datetime.date(2027, 1, 11).weekday(), '2027 airs 1999, the same weekdays')
 check(newscopy.days_of('2027-01-11..2027-01-13, 2027-01-20') == ['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-20'], 'days: a range and a day')
 ok = '# Monday 11 January 1999\n\n' + ''.join(f'## {k}\n\nA story.\n\nSources: AP.\n\n' for k in newscopy.PIECES)
-check(not newscopy.parse(ok, '2027-01-11')[1], f"a day's copy, five pieces: {newscopy.parse(ok, '2027-01-11')[1]}")
+check(not newscopy.parse(ok, '2027-01-11')[1], f"a day's copy, every piece: {newscopy.parse(ok, '2027-01-11')[1]}")
 for text, day, want in [
         (ok, '2027-01-12', 'as of 1999-01-11, but a day airing 2027-01-12'),
         (ok.replace('# Monday', '# Tuesday'), '2027-01-11', 'should be "# Weekday D Month YYYY"'),
         (ok.replace('## wempnews-wx', '## kotw-wx'), '2027-01-11', 'wempnews-wx: no stories'),
+        (ok.replace('## kotwnews-wx\n\nA story.\n\nSources: AP.\n\n', ''), '2027-01-11', 'kotwnews-wx: no stories'),
+        (ok.replace('## kotwnews-day\n\nA story.\n\nSources: AP.\n\n', ''), '2027-01-11', 'kotwnews-day: no stories'),
+        (ok.replace('Monday 11', 'Saturday 16'), '2027-01-16', 'kotwnews-day: KOTW News is on from Monday to Friday'),
         (ok.replace('Sources: AP.\n\n## nnd-bottom', '## nnd-bottom'), '2027-01-11', 'nnd-top: no sources'),
         (ok.replace('## nnd-bottom', '## nnd-middle'), '2027-01-11', 'a piece is one of'),
         (ok + 'pron: Erez /ˈɛɹɛz/\n', '2027-01-11', 'before the first piece'),
@@ -55,16 +59,24 @@ for text, day, want in [
         (ok.replace('# Monday 11 January 1999\n\n', ''), '2027-01-11', 'no first line "# Monday 11 January 1999"')]:
     got = newscopy.parse(text, day)[1]
     check(any(want in x for x in got), f'copy that should say "{want}" says {got}')
+# KOTW's pieces: both on a weekday, its weather alone at the weekend, or neither, which a day it's on the air says
+five = ok.split('## kotwnews-day')[0]
+for text, day, has, note in [(ok, '2027-01-11', 7, False), (ok.replace('Monday 11', 'Saturday 16').replace('## kotwnews-day\n\nA story.\n\nSources: AP.\n\n', ''), '2027-01-16', 6, False),
+                             (five, '2027-01-11', 5, True), (five.replace('Monday 11', 'Sunday 10'), '2027-01-10', 5, False)]:
+    got, bad = newscopy.parse(text, day)
+    check(not bad and len(newscopy.pieces(got)) == has and newscopy.wanted(got, day) == newscopy.pieces(got) and bool(newscopy.unwritten(got, day)) == note,
+          f"{day}: {has} pieces{', and KOTW News said to be unwritten' if note else ''}: {bad}, {newscopy.pieces(got)}, {newscopy.unwritten(got, day)}")
 pr = newscopy.parse('# Monday 11 January 1999\npron: Erez /ˈɛɹɛz/\n\n' + ok.split('\n', 2)[2], '2027-01-11')
 check(not pr[1] and pr[0]['pron'] == {'Erez': {'a': 'ˈɛɹɛz', 'b': 'ˈɛɹɛz'}}, f'a pronunciation for the day: {pr}')
 
 # 2. Each piece's time
 slots, join = newscopy.engine_numbers()
-check(slots == {'top': 120.0, 'bottom': 60.0, 'wx': 60.0} and join == 0.35, f'the engine: slots {slots}, takes joined {join} s apart')
+check(slots == {'top': 120.0, 'bottom': 60.0, 'wx': 60.0, 'day': 180.0} and join == 0.35, f'the engine: slots {slots}, takes joined {join} s apart')
 have = newscopy.takes()
 for k, (who, part) in newscopy.PIECES.items():
     opens, closes, missing = newscopy.around(k, have)
-    check(not missing and len(opens) == (12 if who == 'wempnews' and part != 'wx' else 1) and len(closes) == (24 if part == 'wx' else 12 if who == 'wempnews' else 1),
+    timed = who == 'wempnews'  # WEMP News alone gives the time: a take an hour, and two for the weather's close
+    check(not missing and len(opens) == (12 if timed and part != 'wx' else 1) and len(closes) == ((24 if part == 'wx' else 12) if timed else 1),
           f'{k}: joined between {len(opens)} opens and {len(closes)} closes{f", missing {missing}" if missing else ""}')
     most = newscopy.budget(k, have)
     check(0 < most < slots[part] - 5, f'{k}: its stories can run {most} s of its {slots[part]}')
@@ -72,6 +84,21 @@ for k, (who, part) in newscopy.PIECES.items():
     check(newscopy.took(k, 30, have) < slots[part], f'{k}: a short reading takes less than its slot')
 wemp_open = max(x['end'] for x in newscopy.around('wempnews-top', have)[0])
 check(wemp_open > 8, f"WEMP News' opens are timed with their sounders ({wemp_open} s)")
+with tempfile.TemporaryDirectory() as t:  # a new newscast's takes, not approved yet: its copy is timed between them
+    real = newscopy.ROOT
+    for f in ('announcements', 'sounders'):
+        os.makedirs(os.path.join(t, 'audio', f))
+    clip = {'id': 'open', 'kind': 'open', 'voice': [0.2, 5.0], 'seconds': 5.4, 'approved': None}
+    st = {'stations': [{'key': 'kotwnews', 'clips': [clip, {**clip, 'id': 'close', 'kind': 'close'}, {**clip, 'id': 'legal-1', 'kind': 'legal'}]}]}
+    pathlib.Path(t, 'audio/announcements/manifest.json').write_text(json.dumps(st))
+    pathlib.Path(t, 'audio/sounders/manifest.json').write_text(json.dumps({'stations': [{'key': 'kotwnews', 'clips': [{'id': 'open', 'seconds': 7.9, 'approved': None}]}]}))
+    newscopy.ROOT = t
+    try:
+        got = newscopy.takes()
+    finally:
+        newscopy.ROOT = real
+    check(got == {'kotwnews': {'open': {'v0': 0, 'end': 7.9}, 'close': {'v0': 0.2, 'end': 5.0}}}, f'takes waiting to be approved are timed too, the open over its sounder: {got}')
+    check(newscopy.around('kotwnews-day', got)[2] == [] and newscopy.around('kotwnews-wx', got)[2] == ['wxopen', 'wxclose'], "a take that isn't there is said to be missing")
 
 # 3. The store
 with tempfile.TemporaryDirectory() as t:
@@ -203,6 +230,10 @@ with tempfile.TemporaryDirectory() as t:
     check(store.todo(t, [SAMPLE]) == [SAMPLE], 'todo: a day whose copy changed is recorded again')
     check(set(newscopy.PIECES) - set(store.recorded(t, SAMPLE, c)) == {'wempnews-wx'}, 'recorded: the piece whose copy changed is the one recorded again')
     rec['days'][SAMPLE]['pieces']['wempnews-wx']['copy'] = c['p']['wempnews-wx']['hash']
+    rec['days'][SAMPLE]['pieces']['nnd-old'] = rec['days'][SAMPLE]['pieces']['nnd-top']
+    pathlib.Path(t, 'manifest.json').write_text(json.dumps(rec))
+    check(store.todo(t, [SAMPLE]) == [SAMPLE], 'todo: a day with a piece recorded that its copy no longer has is written again without it')
+    del rec['days'][SAMPLE]['pieces']['nnd-old']
     rec['days'][SAMPLE]['src'] = '1998-12-14'
     pathlib.Path(t, 'manifest.json').write_text(json.dumps(rec))
     check(store.todo(t, [SAMPLE]) == [SAMPLE], "todo: a day whose date line changed is written again (its pieces kept)")
@@ -218,11 +249,13 @@ with tempfile.TemporaryDirectory() as t:
     check(not approve.approve([SAMPLE], {'days': {SAMPLE: rec}}, '2026-12-20', cat), 'approval: a day recorded from its copy')
     got = json.load(open(cat, encoding='utf-8'))
     e = got['d'][SAMPLE]
-    check(e['src'] == '1998-12-15' and e['approved'] == '2026-12-20' and e['p']['nnd-top'] == f'{SAMPLE}-nnd-top-0123456789.mp3|40.12|49.6', f'approval: the entry {e}')
+    check(e['src'] == '1998-12-15' and e['approved'] == '2026-12-20' and e['p']['nnd-top'] == f'{SAMPLE}-nnd-top-0123456789.mp3|40.12|{newscopy.took("nnd-top", 40.12, have)}',
+          f'approval: the entry, its time worked out as the takes now stand: {e}')
     check(open(cat, encoding='utf-8').read().endswith('}\n') and 'note' in got, 'approval: catalog/news.json, its note, a newline at the end')
     for change, want in [(lambda r: r['pieces']['wempnews-wx'].update(copy='other'), 'recorded from other copy'),
                          (lambda r: r['pieces']['nnd-bottom'].update(over=2.4), '2.4 s too long'),
-                         (lambda r: r['pieces'].pop('nnd-top'), 'nnd-top: not recorded')]:
+                         (lambda r: r['pieces'].pop('nnd-top'), 'nnd-top: not recorded'),
+                         (lambda r: r['pieces'].update({'nnd-old': r['pieces']['nnd-top']}), 'nnd-old: recorded, but')]:
         r2 = json.loads(json.dumps(rec))
         change(r2)
         before = open(cat, encoding='utf-8').read()
@@ -234,7 +267,7 @@ with tempfile.TemporaryDirectory() as t:
 common, bad = newscopy.shared()
 check(not bad and {'Giuliani', 'LoBiondo'} <= set(common), f'news/pron.txt: {bad}, {sorted(common)}')
 for k, p in c['p'].items():
-    names = {'Giuliani', 'LoBiondo'} if k in ('wempnews-top', 'wempnews-bottom') else set()
+    names = {'wempnews-top': {'Giuliani', 'LoBiondo'}, 'wempnews-bottom': {'Giuliani', 'LoBiondo'}, 'kotwnews-wx': {'Ottumwa'}}.get(k, set())
     check(set(p['pron']) == names, f"the sample's {k}: said with {sorted(p['pron'])}, not {sorted(names)}")
 # A piece with no name to say keeps the hash it had before news/pron.txt (its recording stays as Matt heard it)
 check(c['p']['nnd-top']['hash'] == hashlib.sha256(json.dumps([c['p']['nnd-top']['text'], []]).encode()).hexdigest()[:12] == '088f555b89d2',
