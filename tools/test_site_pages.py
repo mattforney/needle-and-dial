@@ -7,8 +7,9 @@
 1. Each page is there, with one content policy that lets in only its own style block and fonts and pictures from the
    site, and no script but Updates' own few lines, each by hash.
 2. Each page's navigation names the four pages and marks its own; every link to a page of the site, or to a place on
-   one, finds it; a page the site doesn't list asks not to be indexed. So does every other page the build writes (a
-   preview's radio, its listening page), and none takes a style, a script or a font from another site.
+   one, finds it; a page the site doesn't list asks not to be indexed, and so does a branch preview's copy. So does
+   every other page the build writes (a preview's radio, its listening page), and none takes a style, a script or a
+   font from another site.
 3. About lists every station on the dial, and one from the week before its first, with its date; its newscasts are among
    what's synthetic from then too. It links the code and its license, which the radio's page names at its top. Updates
    has every entry, once: what's coming soonest first, then the rest newest first.
@@ -227,6 +228,16 @@ for name, text in texts.items():
     named = sorted(i for i in held if i and i in text)
     check(not named, f'{name}: names held recordings ({named[:3]})')
     check(not any(f in text for f in held_files), f'{name}: names a file held by hand')
+
+# A branch preview's pages ask not to be indexed even once the site is listed (tools/build.py passes listed=False).
+import tempfile  # noqa: E402
+from site_pages import write_pages  # noqa: E402
+with tempfile.TemporaryDirectory() as tmp:
+    write_pages(pathlib.Path(tmp), listed=False)
+    for f, _ in PAGES:
+        p = Page()
+        p.feed((pathlib.Path(tmp) / f).read_text(encoding='utf-8'))
+        check([m.get('content') for m in p.metas if m.get('name') == 'robots'] == ['noindex'], f'{f}: a preview\'s copy without its noindex tag')
 
 if problems:
     print('\n'.join(problems))
