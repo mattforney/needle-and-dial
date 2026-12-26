@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where KOTW’s shows stop</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f2,#2a201b);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5e5450,#b8aaa3);--teal:light-dark(#0d7680,#4fb3bc);--claret:light-dark(#990f3d,#e0638f);--line:light-dark(#e8c6bc,#4a3a33)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+main{max-width:1000px;margin:0 auto;padding:0 16px}
+h1{font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:28px 0 10px}
+h2{font-weight:800;font-size:22px;line-height:1.2;margin:0}
+p{max-width:70ch}.mute{color:var(--mute)}a{color:var(--teal)}
+button,input{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--teal);background:transparent;color:var(--teal)}
+button{cursor:pointer}input{font:400 16px system-ui,sans-serif;color:var(--ink);background:var(--card);flex:1 1 16em}
+button:focus-visible,input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+button.no{border-color:var(--claret);color:var(--claret)}button[aria-pressed=true]{background:var(--teal);color:var(--card)}button.no[aria-pressed=true]{background:var(--claret);color:var(--card)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+li.on{background:light-dark(#d8eef0,#1d3a3d);margin:0 -10px;padding-inline:10px}li.out span{text-decoration:line-through;color:var(--mute)}
+li small{display:block;color:var(--mute);font-size:14px}li[hidden]{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);display:flex;gap:10px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+#bar button{border-color:var(--bg);color:var(--bg)}#bar button[aria-pressed=true]{background:var(--bg);color:var(--ink)}#now{flex:1 1 14em}
+#out{display:block;width:100%;min-height:8em;font:14px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}#out[hidden]{display:none}
+@media(max-width:560px){li{grid-template-columns:auto auto minmax(0,1fr)}li>div{grid-column:1/-1}}
+li.four{grid-template-columns:minmax(0,1fr) 64px 100px 112px}@media(max-width:560px){li.four{grid-template-columns:64px 100px 112px}}button:disabled{opacity:.45;cursor:default}
+</style></head><body><main>
+<h1>Where KOTW’s shows stop</h1>
+<p>44 clips from 34 shows, about 13 minutes in all. Each clip is a place KOTW stops a show and brings it back: its last 8 seconds, a short silence where KOTW’s commercials will be, then its first 9 seconds. <b>Play</b> starts one and goes on to the next, so you can let them run and mark only what’s wrong.</p>
+<p class="mute"><b>Bad stop</b>: it cuts someone off, it isn’t where the show takes a break, or a commercial is heard before it. <b>Bad return</b>: it comes in late, or a commercial is heard after it. Your marks stay in this browser; <b>Copy my list</b> gives them to paste back.</p>
+<div class="tools"><button type="button" id="copy">Copy my list</button><span id="count" role="status"></span></div>
+<textarea id="out" readonly hidden aria-label="The clips marked wrong"></textarea>
+<div id="list"></div>
+</main>
+<div id="bar"><span id="now">Nothing playing</span><button type="button" id="pause">Play</button><button type="button" id="next">Next</button><button type="button" id="m0" aria-pressed="false">Bad stop</button><button type="button" id="m1" aria-pressed="false">Bad return</button></div>
+<audio id="a" preload="none"></audio>
+<script type="application/json" id="data">[{"id": "wjzm011215GMC.mp3@8501.5", "n": "Good Morning Clarksville", "k": "Its own break, cut out", "w": "Monday 11 Jan, 8:23 AM", "o": "first aired 12 January 2015", "u": "https://archive.org/download/wjzm011215GMC/wjzm011215GMC.mp3", "f": "wjzm011215GMC.mp3", "a": [8493.5, 8501.5], "b": [8776.7, 8785.7], "p": [283, 106254573, 384960], "q": [292, 109733985, 401132]}, {"id": "wjzm011216gmc.mp3@9368.65", "n": "Good Morning Clarksville", "k": "Its own break, already cut out when it was posted", "w": "Tuesday 12 Jan, 8:34 AM", "o": "first aired 12 January 2016", "u": "https://archive.org/download/wjzm011216gmc/wjzm011216gmc.mp3", "f": "wjzm011216gmc.mp3", "a": [9360.65, 9368.65], "b": [9369.54, 9378.54], "p": [312, 122103676, 400457], "q": [312, 122103676, 400457]}, {"id": "wjzm011415gmc.mp3@7848.02", "n": "Good Morning Clarksville", "k": "Where it starts", "w": "Wednesday 13 Jan, 8:25 AM", "o": "first aired 14 January 2015", "u": "https://archive.org/download/wjzm011415gmc/wjzm011415gmc.mp3", "f": "wjzm011415gmc.mp3", "a": null, "b": [7848.02, 7857.02], "q": [261, 97947110, 383453]}, {"id": "Classifieds.mp3@2660.15", "n": "Dial a Deal", "k": "Its own break, cut out", "w": "Monday 11 Jan, 9:49 AM", "o": "first aired 10 January 2011", "u": "https://archive.org/download/Classifieds01-10-11/Classifieds.mp3", "f": "Classifieds.mp3", "a": [2652.15, 2660.15], "b": [2839.08, 2848.08], "p": [88, 42241328, -1, 480001], "q": [94, 45121333, -1, 480001]}, {"id": "Yt120103.mp3@364.4", "n": "Your Town", "k": "Its own break, cut out", "w": "Tuesday 12 Jan, 8:49 AM", "o": "first aired 3 January 2012", "u": "https://archive.org/download/1110KbndYourTown1-3-12CerfConference1-18-21/Yt120103.mp3", "f": "Yt120103.mp3", "a": [356.4, 364.4], "b": [372.32, 381.32], "p": [11, 5280036, -2, 960003], "q": [12, 5760037, -1, 480002]}, {"id": "Yt130115Odot.mp3@23.4", "n": "Your Town", "k": "Where it starts", "w": "Wednesday 13 Jan, 10:05 AM", "o": "first aired 15 January 2013", "u": "https://archive.org/download/1110KbndYourTown11513/Yt130115Odot.mp3", "f": "Yt130115Odot.mp3", "a": null, "b": [23.4, 32.4], "q": [0, 25, -2, 960014]}, {"id": "Yt1222JaneMeyer.mp3@341.9", "n": "Your Town", "k": "Its own break, already cut out when it was posted", "w": "Thursday 14 Jan, 11:53 AM", "o": "first aired 22 December 2011", "u": "https://archive.org/download/1110KbndYourOwn12-22-11JaneMeyer/Yt1222JaneMeyer.mp3", "f": "Yt1222JaneMeyer.mp3", "a": [333.9, 341.9], "b": [343.2, 352.2], "p": [11, 5279984, -1, 479996], "q": [11, 5279984, -1, 479996]}, {"id": "JimSwanner.mp3@18.5", "n": "All About Horses", "k": "Its own break, cut out", "w": "Monday 11 Jan, 10:36 AM", "o": "first aired 9 January 2012", "u": "https://archive.org/download/AllAboutHorses01-09-12/JimSwanner.mp3", "f": "JimSwanner.mp3", "a": [10.5, 18.5], "b": [114.05, 123.05], "p": [0, 1185, -1, 479996], "q": [3, 1441174, -2, 959992]}, {"id": "PlayAction Sports Report.mp3@319.93", "n": "The PlayAction Sports Report", "k": "Its own break, cut out", "w": "Wednesday 13 Jan, 10:40 AM", "o": "first aired 12 January 2022", "u": "https://archive.org/download/playaction-sports-report-01-12-22/PlayAction%20Sports%20Report.mp3", "f": "PlayAction Sports Report.mp3", "a": [311.93, 319.93], "b": [481.9, 490.9], "p": [10, 4799992, -1, 479999], "q": [16, 7679987, -1, 479999]}, {"id": "wjzm011516mwr.mp3@713.6", "n": "Fort Campbell Fridays", "k": "Its own break, cut out", "w": "Friday 15 Jan, 10:46 AM", "o": "first aired 15 January 2016", "u": "https://archive.org/download/wjzm011516gmc/wjzm011516mwr.mp3", "f": "wjzm011516mwr.mp3", "a": [705.6, 713.6], "b": [939.42, 948.42], "p": [23, 8704694, 405240], "q": [31, 11688750, 401808]}, {"id": "Tennessee Valley Spotlight.mp3@525.07", "n": "Tennessee Valley Spotlight", "k": "Its own break, cut out", "w": "Monday 11 Jan, 11:13 AM", "o": "first aired 6 January 2020", "u": "https://archive.org/download/wkacmonday01-06-20/Tennessee%20Valley%20Spotlight.mp3", "f": "Tennessee Valley Spotlight.mp3", "a": [517.07, 525.07], "b": [698.86, 707.86], "p": [17, 8159981, -1, 479998], "q": [23, 11039974, -1, 479999]}, {"id": "wjzm011316myb.mp3@891.79", "n": "Mind Your Business", "k": "Its own break, cut out", "w": "Wednesday 13 Jan, 11:18 AM", "o": "first aired 13 January 2016", "u": "https://archive.org/download/wjzm011316Long/wjzm011316myb.mp3", "f": "wjzm011316myb.mp3", "a": [883.79, 891.79], "b": [1080.3, 1089.3], "p": [29, 11171081, 403680], "q": [35, 13501851, 374405, 399156]}, {"id": "Mark White.mp3@980.46", "n": "Mark White", "k": "Its own break, cut out", "w": "Friday 15 Jan, 11:21 AM", "o": "first aired 11 January 2019", "u": "https://archive.org/download/MarkWhite01-11-19/Mark%20White.mp3", "f": "Mark White.mp3", "a": [972.46, 980.46], "b": [2300.66, 2309.66], "p": [32, 15376569, -1, 480000], "q": [76, 36496559, -1, 480000]}, {"id": "VOTTS_01-12-16.mp3@670.47", "n": "Voices of the Tri-States", "k": "Its own break, already cut out when it was posted", "w": "Tuesday 12 Jan, 12:30 PM", "o": "first aired 12 January 2016", "u": "https://archive.org/download/VOTTS011216/VOTTS_01-12-16.mp3", "f": "VOTTS_01-12-16.mp3", "a": [662.47, 670.47], "b": [672.18, 681.18], "p": [22, 7914246, -1, 359458], "q": [22, 7914246, -1, 359458]}, {"id": "wjzm011116st.mp3@294.78", "n": "Sports Talk", "k": "Where it starts", "w": "Monday 11 Jan, 4:20 PM", "o": "first aired 11 January 2016", "u": "https://archive.org/download/wjzm011116st/wjzm011116st.mp3", "f": "wjzm011116st.mp3", "a": null, "b": [294.78, 303.78], "q": [9, 3455440, 378460, 380905]}, {"id": "wjzm011116st.mp3@1212.91", "n": "Sports Talk", "k": "Its own break, cut out", "w": "Monday 11 Jan, 4:34 PM", "o": "first aired 11 January 2016", "u": "https://archive.org/download/wjzm011116st/wjzm011116st.mp3", "f": "wjzm011116st.mp3", "a": [1204.91, 1212.91], "b": [1354.31, 1363.31], "p": [40, 15108465, 370141], "q": [45, 16944088, 433424]}, {"id": "Sports Update Jan 14.MP3@10.35", "n": "KORN Sports", "k": "Its own break, cut out", "w": "Thursday 14 Jan, 4:11 PM", "o": "first aired 14 January 2016", "u": "https://archive.org/download/January2016KORNSports/Sports%20Update%20Jan%2014.MP3", "f": "Sports Update Jan 14.MP3", "a": [2.3499999999999996, 10.35], "b": [32.22, 41.22], "p": [0, 2446, -1, 480007], "q": [1, 482453, -1, 480007]}, {"id": "Bluegrass_RadioShow_006.mp3@3211.3", "n": "The Bluegrass Preservation Society", "k": "Where it’s left", "w": "Tuesday 12 Jan, 3:58 PM", "o": "", "u": "https://archive.org/download/bluegrass-radio-show/Bluegrass_RadioShow_006.mp3", "f": "Bluegrass_RadioShow_006.mp3", "a": [3203.3, 3211.3], "b": null, "p": [106, 25440642, -2, 480000]}, {"id": "5186-1-Country_Jamboree_January_3_2019_part_1.mp3@1256.14", "n": "The Country Jamboree", "k": "Where it’s left", "w": "Wednesday 13 Jan, 3:26 PM", "o": "first aired 3 January 2019", "u": "https://archive.org/download/radio4all-101426/5186-1-Country_Jamboree_January_3_2019_part_1.mp3", "f": "5186-1-Country_Jamboree_January_3_2019_part_1.mp3", "a": [1248.14, 1256.14], "b": null, "p": [41, 19680990, -1, 479999]}, {"id": "DJH 100 Jazz Royalty.mp3@320.2", "n": "Swingin' with Dr. Jazz", "k": "Between two songs", "w": "Thursday 14 Jan, 1:56 PM", "o": "", "u": "https://archive.org/download/radio4all-113518/DJH%20100%20Jazz%20Royalty.mp3", "f": "DJH 100 Jazz Royalty.mp3", "a": [312.2, 320.2], "b": [320.2, 329.2], "p": [10, 7200025, -1, 720003], "q": [10, 7200025, -1, 720003]}, {"id": "WHAI Aaron Mintz 1-15-95-2 Winter 1959 Unscoped.mp3@1462.25", "n": "Rock and Roll Memory Time", "k": "Its own break, cut out", "w": "Friday 15 Jan, 3:28 PM", "o": "first aired 15 January 1995", "u": "https://archive.org/download/whai-aaron-mintz-1-15-95-1-winter-1959-unscoped/WHAI%20Aaron%20Mintz%201-15-95-2%20Winter%201959%20Unscoped.mp3", "f": "WHAI Aaron Mintz 1-15-95-2 Winter 1959 Unscoped.mp3", "a": [1454.25, 1462.25], "b": [1553.86, 1562.86], "p": [48, 32985779, 681462], "q": [51, 35034779, 683400, 679060]}, {"id": "WHAI Aaron MIntz 1-12-97-1 Unscoped.mp3@55.7", "n": "Rock and Roll Memory Time", "k": "Where it starts", "w": "Friday 15 Jan, 4:20 PM", "o": "first aired 12 January 1997", "u": "https://archive.org/download/whai-aaron-mintz-1-12-97-1-unscoped/WHAI%20Aaron%20MIntz%201-12-97-1%20Unscoped.mp3", "f": "WHAI Aaron MIntz 1-12-97-1 Unscoped.mp3", "a": null, "b": [55.7, 64.7], "q": [1, 702041, 691120, 670394]}, {"id": "Scotty Hart, WLNG-FM Sag Harbor, NY January 17, 2015-May 30, 2015 (Unscoped).mp3@331.38", "n": "Oldies and soft hits", "k": "Its own break, cut out", "w": "Monday 11 Jan, 1:51 PM", "o": "first aired 17 January 2015", "u": "https://archive.org/download/scotty-hart-wlng-fm-sag-harbor-ny-january-17-2015-may-30-2015-unscoped/Scotty%20Hart%2C%20WLNG-FM%20Sag%20Harbor%2C%20NY%20January%2017%2C%202015-May%2030%2C%202015%20%28Unscoped%29.mp3", "f": "Scotty Hart, WLNG-FM Sag Harbor, NY January 17, 2015-May 30, 2015 (Unscoped).mp3", "a": [323.38, 331.38], "b": [364.73, 373.73], "p": [10, 12002120, -2, 2399998], "q": [12, 14402118, -1, 1199998]}, {"id": "1991-08-09 KRCS Sturgis SD country radio [Bobby Gay] C-90.mp3@698.08", "n": "Country music", "k": "Its own break, cut out", "w": "Wednesday 13 Jan, 1:12 PM", "o": "first aired 9 August 1991", "u": "https://archive.org/download/1991-08-09-krcs-sturgis-sd-country-radio-bobby-gay-c-90/1991-08-09%20KRCS%20Sturgis%20SD%20country%20radio%20%5BBobby%20Gay%5D%20C-90.mp3", "f": "1991-08-09 KRCS Sturgis SD country radio [Bobby Gay] C-90.mp3", "a": [690.08, 698.08], "b": [869.46, 878.46], "p": [22, 10561923, -2, 960000], "q": [28, 13441924, -2, 960000]}, {"id": "AIRCHECK WLBK 1360am Dekalb, IL October 1991 Partyline Show Topic Sycamore Pumpkin festival Dick Kliesch UNSCOPED.mp3@1529.85", "n": "Partyline", "k": "Its own break, cut out", "w": "Tuesday 12 Jan, 11:26 AM", "o": "first aired 23 October 1991", "u": "https://archive.org/download/aircheck-wlbk-1360am-dekalb-il-october-1991-partyline-show-topic-sycamore-pumpki/AIRCHECK%20WLBK%201360am%20Dekalb%2C%20IL%20October%201991%20Partyline%20Show%20Topic%20Sycamore%20Pumpkin%20festival%20Dick%20Kliesch%20UNSCOPED.mp3", "f": "AIRCHECK WLBK 1360am Dekalb, IL October 1991 Partyline Show Topic Sycamore Pumpkin festival Dick Kliesch UNSCOPED.mp3", "a": [1521.85, 1529.85], "b": [1633.72, 1642.72], "p": [50, 36000078, -1, 720002], "q": [54, 38880085, -1, 720001]}, {"id": "WLBK WDEK DeKalb, IL  Silmulcast Dekalb Radio Auction April 28, 1990 Mark Baldin Charvat Ken Huske Dave bavido Mayor Greg Sparrow .mp3@1606.73", "n": "The Radio Auction", "k": "Its own break, cut out", "w": "Saturday 16 Jan, 3:29 PM", "o": "first aired 28 April 1990", "u": "https://archive.org/download/wlbk-wdek-de-kalb-il-silmulcast-dekalb-radio-auction-april-28-1990-mark-baldin-c/WLBK%20WDEK%20DeKalb%2C%20IL%20%20Silmulcast%20Dekalb%20Radio%20Auction%20April%2028%2C%201990%20Mark%20Baldin%20Charvat%20Ken%20Huske%20Dave%20bavido%20Mayor%20Greg%20Sparrow%20.mp3", "f": "WLBK WDEK DeKalb, IL  Silmulcast Dekalb Radio Auction April 28, 1990 Mark Baldin Charvat Ken Huske Dave bavido Mayor Greg Sparrow .mp3", "a": [1598.73, 1606.73], "b": [1667.68, 1676.68], "p": [53, 50880048, -1, 960001], "q": [55, 52800050, -1, 960001]}, {"id": "WSBS Nick and Tom February 2005.mp3@842.56", "n": "Nick and Tom", "k": "Where it starts", "w": "Monday 11 Jan, 1:05 PM", "o": "first aired 15 February 2005", "u": "https://archive.org/download/wsbs-nick-and-tom-february-2005/WSBS%20Nick%20and%20Tom%20February%202005.mp3", "f": "WSBS Nick and Tom February 2005.mp3", "a": null, "b": [842.56, 851.56], "q": [28, 18137840, 624426]}, {"id": "WSBS Nick and Tom February 2005.mp3@2088.62", "n": "Nick and Tom", "k": "Its own break, cut out", "w": "Monday 11 Jan, 1:22 PM", "o": "first aired 15 February 2005", "u": "https://archive.org/download/wsbs-nick-and-tom-february-2005/WSBS%20Nick%20and%20Tom%20February%202005.mp3", "f": "WSBS Nick and Tom February 2005.mp3", "a": [2080.62, 2088.62], "b": [2171.11, 2180.11], "p": [69, 44202507, 651923], "q": [72, 46150345, 645352]}, {"id": "2015/WNOI Bluegrass 01-14-15.mp3@619.35", "n": "Clay County Country Bluegrass", "k": "Its own break, cut out", "w": "Saturday 16 Jan, 7:43 AM", "o": "first aired 14 January 2015", "u": "https://archive.org/download/clay-county-country-bluegrass-09-20-17/2015/WNOI%20Bluegrass%2001-14-15.mp3", "f": "2015/WNOI Bluegrass 01-14-15.mp3", "a": [611.35, 619.35], "b": [659.7, 668.7], "p": [20, 4777483, -1, 238874], "q": [21, 5016357, -2, 477748]}, {"id": "1-15-22 COACHES SHOW.mp3@316.08", "n": "The Coaches Show", "k": "Its own break, cut out", "w": "Saturday 16 Jan, 8:10 AM", "o": "first aired 15 January 2022", "u": "https://archive.org/download/1-15-22-coaches-show/1-15-22%20COACHES%20SHOW.mp3", "f": "1-15-22 COACHES SHOW.mp3", "a": [308.08, 316.08], "b": [370.98, 379.98], "p": [10, 5838214, 550296], "q": [12, 6918050, 593062]}, {"id": "SaturdayClassifieds.mp3@1823.45", "n": "Dial a Deal", "k": "Its own break, cut out", "w": "Saturday 16 Jan, 9:33 AM", "o": "first aired 15 January 2011", "u": "https://archive.org/download/Classifieds01-15-11/SaturdayClassifieds.mp3", "f": "SaturdayClassifieds.mp3", "a": [1815.45, 1823.45], "b": [1968.12, 1977.12], "p": [60, 28800080, -1, 480001], "q": [65, 31200086, -1, 480002]}, {"id": "1-14Leslie.mp3@1195.35", "n": "Cooking with Julia", "k": "Its own break, already cut out when it was posted", "w": "Thursday 14 Jan, 11:26 AM", "o": "first aired 14 January 2012", "u": "https://archive.org/download/CookingWithJulia1-14-12AaronLesliebrand33/1-14Leslie.mp3", "f": "1-14Leslie.mp3", "a": [1187.35, 1195.35], "b": [1197.5, 1206.5], "p": [39, 18720025, -1, 480000], "q": [39, 18720025, -2, 960000]}, {"id": "GardenTalk01-15-11.mp3@3136.98", "n": "Garden Talk", "k": "Its own break, already cut out when it was posted", "w": "Saturday 16 Jan, 11:33 AM", "o": "first aired 15 January 2011", "u": "https://archive.org/download/GardenTalk01-15-11/GardenTalk01-15-11.mp3", "f": "GardenTalk01-15-11.mp3", "a": [3128.98, 3136.98], "b": [3137.06, 3146.06], "p": [104, 49919882, -1, 479999], "q": [104, 49919882, -1, 479999]}, {"id": "Tailgate Talk.mp3@17.22", "n": "Tailgate Talk", "k": "Its own break, cut out", "w": "Saturday 16 Jan, 12:05 PM", "o": "first aired 16 January 2016", "u": "https://archive.org/download/TailgateTalk01-16-16/Tailgate%20Talk.mp3", "f": "Tailgate Talk.mp3", "a": [9.219999999999999, 17.22], "b": [108.92, 117.92], "p": [0, 50826, -1, 480000], "q": [3, 1490827, -1, 480000]}, {"id": "3782-1-edge_of_am_20120117.mp3@1993.3", "n": "Edge of Americana", "k": "Its own break, already cut out when it was posted", "w": "Saturday 16 Jan, 4:40 PM", "o": "first aired 17 January 2012", "u": "https://archive.org/download/radio4all-59326/3782-1-edge_of_am_20120117.mp3", "f": "3782-1-edge_of_am_20120117.mp3", "a": [1985.3, 1993.3], "b": [1994.2, 2003.2], "p": [66, 31680014, -1, 480000], "q": [66, 31680014, -1, 480000]}, {"id": "3782-1-edge_of_am_20120117.mp3@2160", "n": "Edge of Americana", "k": "Its own break, cut out", "w": "Saturday 16 Jan, 4:46 PM", "o": "first aired 17 January 2012", "u": "https://archive.org/download/radio4all-59326/3782-1-edge_of_am_20120117.mp3", "f": "3782-1-edge_of_am_20120117.mp3", "a": [2152.0, 2160.0], "b": [2192.12, 2201.12], "p": [71, 34080015, -1, 480000], "q": [73, 35040016, -1, 480000]}, {"id": "01-17-10WDWS1400AMChampaignIllinois0600CST.MP3@6817.64", "n": "Standard Time", "k": "Its own break, cut out", "w": "Sunday 17 Jan, 7:53 AM", "o": "first aired 17 January 2010", "u": "https://archive.org/download/WdwsStandardTimeJan.17th2010/01-17-10WDWS1400AMChampaignIllinois0600CST.MP3", "f": "01-17-10WDWS1400AMChampaignIllinois0600CST.MP3", "a": [6809.64, 6817.64], "b": [6885.48, 6894.48], "p": [226, 108480029, -2, 960000], "q": [229, 109920029, -1, 480000]}, {"id": "Hays Mill 01-17-16.mp3@1797.39", "n": "Hays Mill Church of Christ", "k": "Where it’s left", "w": "Sunday 17 Jan, 8:35 AM", "o": "first aired 17 January 2016", "u": "https://archive.org/download/HaysMill01-10-16And01-17-16/Hays%20Mill%2001-17-16.mp3", "f": "Hays Mill 01-17-16.mp3", "a": [1789.39, 1797.39], "b": null, "p": [59, 28321327, -1, 480002]}, {"id": "The Appalachian Sunday Morning 1-18-2026.mp3@204.9", "n": "The Appalachian Sunday Morning", "k": "Its own break, cut out", "w": "Sunday 17 Jan, 8:39 AM", "o": "first aired 18 January 2026", "u": "https://archive.org/download/radio4all-121623/The%20Appalachian%20Sunday%20Morning%201-18-2026.mp3", "f": "The Appalachian Sunday Morning 1-18-2026.mp3", "a": [196.9, 204.9], "b": [207.95, 216.95], "p": [6, 2880003, -1, 480001], "q": [6, 2880003, -2, 960001]}, {"id": "The Appalachian Sunday Morning 1-18-2026.mp3@1133.45", "n": "The Appalachian Sunday Morning", "k": "Its own break, already cut out when it was posted", "w": "Sunday 17 Jan, 8:57 AM", "o": "first aired 18 January 2026", "u": "https://archive.org/download/radio4all-121623/The%20Appalachian%20Sunday%20Morning%201-18-2026.mp3", "f": "The Appalachian Sunday Morning 1-18-2026.mp3", "a": [1125.45, 1133.45], "b": [1133.66, 1142.66], "p": [37, 17760020, -1, 480001], "q": [37, 17760020, -2, 960001]}, {"id": "ksav-cummings-011719.mp3@411.6", "n": "Rockin' in Rhythm", "k": "Its own break, with a part of the show left out after it", "w": "Sunday 17 Jan, 10:11 AM", "o": "first aired 17 January 2019", "u": "https://archive.org/download/RockinInRhythm/ksav-cummings-011719.mp3", "f": "ksav-cummings-011719.mp3", "a": [403.6, 411.6], "b": [1353.2, 1362.2], "p": [13, 9425502, -1, 719997], "q": [45, 32465418, -1, 719998]}, {"id": "BunnyBerrigan-011412.mp3@849.1", "n": "The Swing Museum", "k": "Between two songs", "w": "Sunday 17 Jan, 11:59 AM", "o": "first aired 14 January 2012", "u": "https://archive.org/download/TheSwingMuseumWithJanEberle/BunnyBerrigan-011412.mp3", "f": "BunnyBerrigan-011412.mp3", "a": [841.1, 849.1], "b": [849.1, 858.1], "p": [28, 26881012, -1, 959999], "q": [28, 26881012, -1, 959999]}, {"id": "ksav-pf-011814.mp3@1418.55", "n": "Perfectly Frank", "k": "Between two songs", "w": "Sunday 17 Jan, 10:59 AM", "o": "first aired 18 January 2014", "u": "https://archive.org/download/ksav-pf-011814/ksav-pf-011814.mp3", "f": "ksav-pf-011814.mp3", "a": [1410.55, 1418.55], "b": [1418.55, 1427.55], "p": [47, 45128436, 959207], "q": [47, 45128436, 959207]}, {"id": "cc1966.mp3@2458.8", "n": "Classic Countdown", "k": "Between two songs", "w": "Sunday 17 Jan, 3:35 PM", "o": "", "u": "https://archive.org/download/cc1966/cc1966.mp3", "f": "cc1966.mp3", "a": [2450.8, 2458.8], "b": [2458.8, 2467.8], "p": [81, 55730570, 715955], "q": [81, 55730570, 715955, 696746]}]</script>
+<script>
+{
+// src/page/08-bytes.js, part of the page's own script (audit M9): a stretch of a recording, loaded by its bytes.
+// SPDX-License-Identifier: MPL-2.0
+/* 840's shows stop for the station's own breaks and go on after them, so its recordings start at a second in their middle
+   many times a day. A browser finds that second in an MP3 by a rough table at its head, or by its size, and in many of
+   these recordings lands seconds off, up to a minute, without knowing it: shows came back in the middle of a sentence, or
+   of a commercial (Matt's notes on KOTW's clips, 23 Dec 2026). So the catalog says which byte each half minute of such a
+   stretch starts at (by, from tools/mp3_marks.py). The page asks the Archive for the stretch's own bytes during the break
+   before it, finds the frame its second is in, and plays them from there to its last, as a file of their own: on its
+   second in every browser, with nothing after its end. Tuned in to partway, it starts once enough has come to last until
+   the rest has. What can't be had this way plays from the recording itself, as other stations' do.
+   What's above the line below is the loading alone, and KOTW's page of clips has it too (research/kotw/clips.py). */
+const MARK = 30; // seconds between two marks
+const SLACK = 2048; // bytes asked for either side: an even recording's marks are within a frame of the true ones
+const KBPS = [[0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320], [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160]]; // MPEG 1's, and MPEG 2's and 2.5's
+// The frame of an MP3 whose header is at byte p of b: how many bytes it has, and how long it lasts; or null.
+function mp3Frame(b, p) {
+  if (p < 0 || p + 4 > b.length || b[p] !== 0xff || (b[p + 1] & 0xe6) !== 0xe2) return null;
+  const v = (b[p + 1] >> 3) & 3, k = b[p + 2] >> 4, h = (b[p + 2] >> 2) & 3; // v: 3 is MPEG 1, 2 MPEG 2, 0 MPEG 2.5
+  if (v === 1 || !k || k === 15 || h === 3) return null;
+  const hz = [44100, 48000, 32000][h] / (v === 3 ? 1 : v === 2 ? 2 : 4), n = v === 3 ? 1152 : 576;
+  return { n: Math.floor(n / 8 * KBPS[v === 3 ? 0 : 1][k] * 1000 / hz) + ((b[p + 2] >> 1) & 1), secs: n / hz };
+}
+// A stretch's marks, from by: [the first one's number, its byte, how many bytes on each next one is], or, where they're
+// even, [its number, its byte, minus how many more there are, the bytes they span].
+function marksOf(by) {
+  const at = [by[1]];
+  if (by[2] < 0) for (let k = 1; k <= -by[2]; k++) at.push(by[1] + Math.round(by[3] * k / -by[2]));
+  else for (const d of by.slice(2)) at.push(at[at.length - 1] + d);
+  return { n: by[0], at };
+}
+// The bytes from second a to second b of the recording at url, on their way: from its first mark, the n-th, in buf, whose
+// first is the recording's byte from; got of them have come.
+function loadBytes(url, by, a, b) {
+  const m = marksOf(by), last = m.at.length - 1, k0 = Math.max(0, Math.min(Math.floor((a - 0.5) / MARK) - m.n, last - 1));
+  let k1 = k0 + 1; while (k1 < last && (m.n + k1) * MARK < b) k1++;
+  const from = Math.max(0, m.at[k0] - SLACK);
+  const L = { url, n: m.n + k0, at: m.at.slice(k0, k1 + 1), from, buf: new Uint8Array(m.at[k1] + SLACK - from), got: 0, done: false, ac: null, failed: '', tries: 0, heard: 0, first: 0 };
+  askBytes(L);
+  return L;
+}
+// Asks for those that haven't come.
+function askBytes(L) {
+  const ac = L.ac = new AbortController(), g0 = L.got;
+  L.heard = performance.now(); L.tries++; L.failed = '';
+  fetch(L.url, { headers: { Range: `bytes=${L.from + L.got}-${L.from + L.buf.length - 1}` }, credentials: 'omit', signal: ac.signal }).then(async (r) => {
+    if (r.status !== 206) { ac.abort(); throw new Error(r.status === 200 ? 'the whole file came' : 'HTTP ' + r.status); }
+    const body = r.body.getReader();
+    for (;;) {
+      const { done, value } = await body.read();
+      if (L.ac !== ac) return; // stopped, or asked for again
+      if (done) break;
+      const x = value.subarray(0, L.buf.length - L.got);
+      L.buf.set(x, L.got); L.got += x.length; L.heard = performance.now(); L.first = L.first || L.heard;
+      if (L.got - g0 > 262144) L.tries = 0; // it's coming
+    }
+    if (L.buf.length - L.got > 2 * SLACK) { // the end of the recording may come a little sooner
+      if (L.got > g0 && L.tries < 3) return askBytes(L); // a part of them: on to the rest
+      throw new Error(`it stopped ${L.buf.length - L.got} bytes short`);
+    }
+    L.done = true; L.ac = null;
+  }).catch((e) => { if (L.ac === ac) { L.ac = null; L.failed = (e && e.message) || String(e); } });
+}
+function stopBytes(L) { if (L && L.ac) { const ac = L.ac; L.ac = null; L.failed = ''; L.tries = 0; ac.abort(); } }
+// Now and then while they're wanted: asks again where a request failed or nothing has come for 8 s. False once three have.
+function tendBytes(L) {
+  if (L.done) return true;
+  const quiet = performance.now() - L.heard;
+  if (L.ac && quiet > 8000) { const ac = L.ac; L.ac = null; L.failed = 'nothing came for 8 s'; ac.abort(); }
+  if (!L.ac) { if (L.tries >= 3) return false; if (!L.failed || quiet > 1500) askBytes(L); }
+  return true;
+}
+// The second they've come to, about. The last mark can be the recording's end, less than half a minute after the one before
+// it: by as much as there are fewer bytes between them than in the half minute before.
+function bytesTill(L) {
+  const g = L.from + L.got, end = L.at.length - 1, size = (i) => L.at[i + 1] - L.at[i]; let k = 0;
+  while (k < end && L.at[k + 1] <= g) k++;
+  const secs = k && k === end - 1 ? MARK * Math.min(1, size(k) / size(k - 1)) : MARK;
+  return (L.n + k) * MARK + (k < end ? secs * Math.max(0, g - L.at[k]) / size(k) : 0);
+}
+// The frame that starts nearest to byte p, or (on) the first from it on: one with two more like it right behind it.
+function frameNear(L, p, on) {
+  const good = (q) => { for (let i = 0, f, g; i < 3; i++, g = f, q += f.n) { if (i && q >= L.got - 4) return true; f = q < L.got ? mp3Frame(L.buf, q) : null; if (!f || (g && f.secs !== g.secs)) return false; } return true; };
+  for (let d = 0; d < (on ? L.got - p : SLACK); d++) { if (good(p + d)) return p + d; if (!on && good(p - d)) return p - d; }
+  return L.got;
+}
+// The frame second t is nearest the start of: its place in buf (p) and its own second (s); or the end of what's come.
+function frameAt(L, t) {
+  const k = Math.max(0, Math.min(Math.floor(t / MARK) - L.n, L.at.length - 2));
+  let p = frameNear(L, L.at[k] - L.from), s = (L.n + k) * MARK;
+  while (p < L.got) {
+    const f = mp3Frame(L.buf, p);
+    if (!f) { p = frameNear(L, p, true); continue; } // something other than sound between two frames
+    if (p + f.n > L.got || s + f.secs / 2 > t) break;
+    p += f.n; s += f.secs;
+  }
+  return { p, s };
+}
+// Its sound from second a to second b, or as far as it has come, as a file of its own: its address, and the seconds it
+// starts and ends at; or null.
+function cutBytes(L, a, b) {
+  const x = frameAt(L, a), y = frameAt(L, b);
+  return y.p > x.p ? { url: URL.createObjectURL(new Blob([L.buf.subarray(x.p, y.p)], { type: 'audio/mpeg' })), from: x.s, to: y.s } : null;
+}
+const S = JSON.parse(document.getElementById('data').textContent), $ = (id) => document.getElementById(id), a = $('a');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ms = (s) => (s >= 3600 ? Math.floor(s / 3600) + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') : Math.floor(s / 60)) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const STORE = 'kotw-clips-cc55db91fc', WORDS = ['bad stop', 'bad return'];
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { marks = {}; }
+const head = (x) => x.g || x.n, shows = [...new Set(S.map(head))]; // a show's name over its clips, or the heading they were given
+$('list').innerHTML = shows.map((n) => `<section><h2>${esc(n)}</h2><ul>${S.map((x, i) => (head(x) !== n ? '' : `<li id="s${i}" class="four"><div><span>${esc(x.g ? x.n + ', ' + x.w : x.w)}</span><small>${esc(x.k)}, ${[...new Set([x.a && ms(x.a[1]), x.b && ms(x.b[0])].filter(Boolean))].join(' to ')} in <a href="${esc(x.u)}">the recording</a>${x.o ? ' · ' + esc(x.o) : ''}</small></div><button type="button" data-p="${i}">Play</button>${[x.a, x.b].map((p, j) => (p ? `<button type="button" class="no" data-x="${i}" data-j="${j}" aria-pressed="false">${j ? 'Bad return' : 'Bad stop'}</button>` : '<i></i>')).join('')}</li>`)).join('')}</ul></section>`).join('');
+let on = -1, part = 0, wait = null;
+const marked = (i, j) => !!(marks[S[i].id] || [])[j];
+const show = () => {
+  S.forEach((x, i) => { $('s' + i).classList.toggle('on', i === on); $('s' + i).querySelectorAll('[data-x]').forEach((b) => b.setAttribute('aria-pressed', String(marked(i, +b.dataset.j)))); });
+  const n = S.filter((x, i) => marked(i, 0) || marked(i, 1)).length;
+  $('count').textContent = n ? n + ' marked wrong' : 'None marked wrong';
+  [0, 1].forEach((j) => { const has = on >= 0 && !!(j ? S[on].b : S[on].a); $('m' + j).disabled = !has; $('m' + j).setAttribute('aria-pressed', String(has && marked(on, j))); });
+};
+const mark = (i, j) => { if (i < 0) return; const m = (marks[S[i].id] || [0, 0]).slice(); m[j] = m[j] ? 0 : 1; marks[S[i].id] = m; try { localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { /* kept for this visit only */ } show(); };
+const span = () => (part ? S[on].b : S[on].a);
+// The sound of a clip's half: its bytes, asked for once, and let go of when the clips have moved on
+const got = new Map(), half = (i, j) => { const x = S[i], p = x && (j ? x.b : x.a), k = i + '/' + j; if (!p) return null; if (!got.has(k)) got.set(k, loadBytes(x.u, j ? x.q : x.p, Math.max(0, p[0] - 0.15), p[1])); return got.get(k); };
+let ctx = null, gain = null, at = 0, ending = false; // at: the second of the recording that what's playing starts at; ending: its fade out is set
+const when = (s) => ctx.currentTime + Math.max(0, s - at - a.currentTime); // when the recording's second s is heard, by the player's clock
+const fadeIn = () => { // just before its first moment, as the radio's is
+  const g = gain.gain, from = span()[0]; ending = false;
+  g.cancelScheduledValues(0); g.setValueAtTime(a.currentTime + at < from - 0.03 ? 0 : 1, ctx.currentTime); g.setTargetAtTime(1, when(from - 0.03), 0.015);
+};
+// And out just before its last, set only once that's near, as the radio's is: Safari's engine on a Mac says it's playing 0.4 s
+// before any sound comes, and a fade out set then came that much too soon (24 Dec 2026)
+const fadeOut = () => { const to = span()[1]; if (ending || to - at - a.currentTime > 0.6) return; ending = true; gain.gain.setTargetAtTime(0, when(to - 0.06), 0.015); };
+const start = () => { // this half, once its bytes are here
+  clearTimeout(wait); const i = on, j = part, L = half(i, j), [from, to] = span();
+  if (!tendBytes(L)) { got.delete(i + '/' + j); $('now').textContent = 'The Archive did not give ' + S[i].n + ' just now. Press Play to try again.'; $('pause').textContent = 'Play'; return; }
+  if (!L.done) { $('now').textContent = 'Loading ' + S[i].n + '…'; wait = setTimeout(start, 100); return; }
+  const c = cutBytes(L, Math.max(0, from - 0.15), to); if (a.src.startsWith('blob:')) URL.revokeObjectURL(a.src);
+  if (!c) { $('now').textContent = 'No sound was found in ' + S[i].n + '.'; return; }
+  if (!ctx) { ctx = new AudioContext(); gain = ctx.createGain(); ctx.createMediaElementSource(a).connect(gain).connect(ctx.destination); }
+  ctx.resume(); gain.gain.cancelScheduledValues(0); gain.gain.setValueAtTime(0, ctx.currentTime);
+  at = c.from; a.src = c.url; $('pause').textContent = 'Pause';
+  a.play().catch(() => { if (on === i && a.paused) $('now').textContent = 'The browser kept it from playing: press Play again.'; });
+  half(i, 1); half(i + 1, 0); half(i + 1, 1); // what comes next, ahead
+  for (const [k, x] of got) if (Math.abs(parseInt(k, 10) - i) > 1) { stopBytes(x); got.delete(k); }
+};
+const play = (i) => {
+  clearTimeout(wait); a.pause(); on = i; show();
+  if (i < 0) { $('now').textContent = 'Nothing playing'; $('pause').textContent = 'Play'; return; }
+  part = S[i].a ? 0 : 1; $('s' + i).scrollIntoView({ block: 'nearest' }); start();
+};
+const next = () => play(on + 1 < S.length ? on + 1 : -1);
+const over = () => { // this half is done: the silence, then the return, or the next clip
+  const i = on, more = part === 0 && S[on].b;
+  $('now').textContent = S[on].n + (more ? ' · KOTW’s break' : '');
+  wait = setTimeout(() => { if (on !== i) return; if (more) { part = 1; start(); } else next(); }, more ? 900 : 1500);
+};
+document.addEventListener('click', (e) => { const p = e.target.closest('[data-p]'), x = e.target.closest('[data-x]'); if (p) play(+p.dataset.p); if (x) mark(+x.dataset.x, +x.dataset.j); });
+$('pause').addEventListener('click', () => { if (on < 0) { next(); return; } clearTimeout(wait); if (!a.paused) { a.pause(); $('pause').textContent = 'Go on'; } else if (a.src && !a.ended) { a.play(); $('pause').textContent = 'Pause'; } else start(); });
+$('next').addEventListener('click', next);
+[0, 1].forEach((j) => $('m' + j).addEventListener('click', () => mark(on, j)));
+a.addEventListener('playing', fadeIn);
+a.addEventListener('pause', () => { if (gain && !a.ended) gain.gain.cancelScheduledValues(0); });
+a.addEventListener('timeupdate', () => { if (on < 0 || a.paused) return; fadeOut(); $('now').textContent = S[on].n + ' · ' + (part ? 'back' : 'stopping in ' + Math.max(0, Math.ceil(span()[1] - at - a.currentTime))); });
+a.addEventListener('ended', () => { if (on >= 0) over(); });
+a.addEventListener('error', () => { if (on >= 0) $('now').textContent = S[on].n + ' would not play.'; });
+$('copy').addEventListener('click', () => {
+  const list = S.flatMap((x, i) => [0, 1].filter((j) => marked(i, j)).map((j) => `${x.n}, ${x.w}: ${WORDS[j]} (${ms(j ? x.b[0] : x.a[1])} in ${x.f})`)), out = $('out');
+  out.value = list.length ? 'KOTW’s clips:\n' + list.join('\n') : 'KOTW’s clips: none wrong.'; out.hidden = false; out.select();
+  const said = (m) => { $('count').textContent = m; };
+  try { navigator.clipboard.writeText(out.value).then(() => said('Copied'), () => said('Select the text and copy it')); } catch (e) { said('Select the text and copy it'); }
+});
+show();
+}
+</script>
+</body></html>

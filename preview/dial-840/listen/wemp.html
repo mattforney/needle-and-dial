@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where WEMP’s shows stop</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f2,#2a201b);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5e5450,#b8aaa3);--teal:light-dark(#0d7680,#4fb3bc);--claret:light-dark(#990f3d,#e0638f);--line:light-dark(#e8c6bc,#4a3a33)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+main{max-width:1000px;margin:0 auto;padding:0 16px}
+h1{font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:28px 0 10px}
+h2{font-weight:800;font-size:22px;line-height:1.2;margin:0}
+p{max-width:70ch}.mute{color:var(--mute)}a{color:var(--teal)}
+button,input{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--teal);background:transparent;color:var(--teal)}
+button{cursor:pointer}input{font:400 16px system-ui,sans-serif;color:var(--ink);background:var(--card);flex:1 1 16em}
+button:focus-visible,input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+button.no{border-color:var(--claret);color:var(--claret)}button[aria-pressed=true]{background:var(--teal);color:var(--card)}button.no[aria-pressed=true]{background:var(--claret);color:var(--card)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+li.on{background:light-dark(#d8eef0,#1d3a3d);margin:0 -10px;padding-inline:10px}li.out span{text-decoration:line-through;color:var(--mute)}
+li small{display:block;color:var(--mute);font-size:14px}li[hidden]{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);display:flex;gap:10px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+#bar button{border-color:var(--bg);color:var(--bg)}#bar button[aria-pressed=true]{background:var(--bg);color:var(--ink)}#now{flex:1 1 14em}
+#out{display:block;width:100%;min-height:8em;font:14px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}#out[hidden]{display:none}
+@media(max-width:560px){li{grid-template-columns:auto auto minmax(0,1fr)}li>div{grid-column:1/-1}}
+li.four{grid-template-columns:minmax(0,1fr) 64px 100px 112px}@media(max-width:560px){li.four{grid-template-columns:64px 100px 112px}}button:disabled{opacity:.45;cursor:default}
+</style></head><body><main>
+<h1>Where WEMP’s shows stop</h1>
+<p>31 clips from 9 shows, about 8 minutes in all. Each clip is a place WEMP stops a show and brings it back: its last 8 seconds, a short silence where WEMP’s commercials will be, then its first 9 seconds. <b>Play</b> starts one and goes on to the next, so you can let them run and mark only what’s wrong.</p>
+<p class="mute"><b>Bad stop</b>: it cuts someone off, it isn’t where the show takes a break, or a commercial is heard before it. <b>Bad return</b>: it comes in late, or a commercial is heard after it. Your marks stay in this browser; <b>Copy my list</b> gives them to paste back.</p>
+<div class="tools"><button type="button" id="copy">Copy my list</button><span id="count" role="status"></span></div>
+<textarea id="out" readonly hidden aria-label="The clips marked wrong"></textarea>
+<div id="list"></div>
+</main>
+<div id="bar"><span id="now">Nothing playing</span><button type="button" id="pause">Play</button><button type="button" id="next">Next</button><button type="button" id="m0" aria-pressed="false">Bad stop</button><button type="button" id="m1" aria-pressed="false">Bad return</button></div>
+<audio id="a" preload="none"></audio>
+<script type="application/json" id="data">[{"id": "1999-01-11 - Coast to Coast AM with Art Bell - Psychic Joseph DeLouise.mp3@6724.15", "n": "Coast to Coast AM", "k": "Its own break, cut out", "w": "Tuesday 12 Jan, 3:29 AM Eastern", "o": "first aired 11 January 1999", "u": "https://archive.org/download/ultimate-ultimate-art-bell-collection/1999-01-11%20-%20Coast%20to%20Coast%20AM%20with%20Art%20Bell%20-%20Psychic%20Joseph%20DeLouise.mp3", "f": "1999-01-11 - Coast to Coast AM with Art Bell - Psychic Joseph DeLouise.mp3", "a": [6716.15, 6724.15], "b": [6731.14, 6740.14], "p": [223, 26837980, -2, 240000], "q": [224, 26957980, -1, 120000]}, {"id": "1999-01-12 - Coast to Coast AM with Art Bell - Stuart Rodman - Y2k Power Grid Problems.mp3@2942.03", "n": "Coast to Coast AM", "k": "Its own break, cut out", "w": "Wednesday 13 Jan, 1:58 AM Eastern", "o": "first aired 12 January 1999", "u": "https://archive.org/download/ultimate-ultimate-art-bell-collection/1999-01-12%20-%20Coast%20to%20Coast%20AM%20with%20Art%20Bell%20-%20Stuart%20Rodman%20-%20Y2k%20Power%20Grid%20Problems.mp3", "f": "1999-01-12 - Coast to Coast AM with Art Bell - Stuart Rodman - Y2k Power Grid Problems.mp3", "a": [2934.03, 2942.03], "b": [2947.42, 2956.42], "p": [97, 11717787, -2, 240000], "q": [98, 11837787, -1, 120000]}, {"id": "1998-01-13-art_bell-gerald_celente_trends_research_steve_bassett_and_frances_barwood_phoenix_lights.mp3@2597.91", "n": "Coast to Coast AM", "k": "Where it’s left", "w": "Thursday 14 Jan, 4:57 AM Eastern", "o": "first aired 13 January 1998", "u": "https://archive.org/download/art-bell-archive/1998-01-13-art_bell-gerald_celente_trends_research_steve_bassett_and_frances_barwood_phoenix_lights.mp3", "f": "1998-01-13-art_bell-gerald_celente_trends_research_steve_bassett_and_frances_barwood_phoenix_lights.mp3", "a": [2589.91, 2597.91], "b": null, "p": [86, 10320000, -1, 120000]}, {"id": "1997-01-13 - Coast to Coast AM with Art Bell - Steven Gibbs - Time Machine Inventor.mp3@5421.07", "n": "Coast to Coast AM", "k": "Its own break, already cut out when it was posted", "w": "Saturday 16 Jan, 11:23 PM Eastern", "o": "first aired 13 January 1997", "u": "https://archive.org/download/ultimate-ultimate-art-bell-collection/1997-01-13%20-%20Coast%20to%20Coast%20AM%20with%20Art%20Bell%20-%20Steven%20Gibbs%20-%20Time%20Machine%20Inventor.mp3", "f": "1997-01-13 - Coast to Coast AM with Art Bell - Steven Gibbs - Time Machine Inventor.mp3", "a": [5413.07, 5421.07], "b": [5422.42, 5431.42], "p": [180, 21677756, -1, 120000], "q": [180, 21677756, -2, 240000]}, {"id": "rxt3knzq9kksdmw-8101963.mp3@2060.93", "n": "This Morning with Gordon Deal", "k": "Where it’s left", "w": "Tuesday 12 Jan, 5:58 AM Eastern", "o": "first aired 14 June 2022", "u": "https://archive.org/download/y7ujkc9qfruge6akxxh5cmf0w0muox03twjpdfe4/rxt3knzq9kksdmw-8101963.mp3", "f": "rxt3knzq9kksdmw-8101963.mp3", "a": [2052.93, 2060.93], "b": null, "p": [68, 32641341, -1, 479999]}, {"id": "rxt3knzq9kksdmw-8102760.mp3@1947.27", "n": "This Morning with Gordon Deal", "k": "Its own break, cut out", "w": "Wednesday 13 Jan, 5:54 AM Eastern", "o": "first aired 15 June 2022", "u": "https://archive.org/download/lpufbcknxszlrhvicaaz8dxtlvabrreihvzrphqm/rxt3knzq9kksdmw-8102760.mp3", "f": "rxt3knzq9kksdmw-8102760.mp3", "a": [1939.27, 1947.27], "b": [1976.9, 1985.9], "p": [64, 30721535, -1, 480001], "q": [65, 31201536, -2, 960003]}, {"id": "rxt3knzq9kksdmw-8103417.mp3@985.5", "n": "This Morning with Gordon Deal", "k": "Its own break, cut out", "w": "Thursday 14 Jan, 5:29 AM Eastern", "o": "first aired 16 June 2022", "u": "https://archive.org/download/iim5uyssd77x07oun48mz4z7zbplqqiar2wrpgxn/rxt3knzq9kksdmw-8103417.mp3", "f": "rxt3knzq9kksdmw-8103417.mp3", "a": [977.5, 985.5], "b": [1058.22, 1067.22], "p": [32, 15361322, -1, 479997], "q": [35, 16801313, -1, 479998]}, {"id": "rxt3knzq9kksdmw-8103417.mp3@1433.02", "n": "This Morning with Gordon Deal", "k": "Its own break, already cut out when it was posted", "w": "Thursday 14 Jan, 5:39 AM Eastern", "o": "first aired 16 June 2022", "u": "https://archive.org/download/iim5uyssd77x07oun48mz4z7zbplqqiar2wrpgxn/rxt3knzq9kksdmw-8103417.mp3", "f": "rxt3knzq9kksdmw-8103417.mp3", "a": [1425.02, 1433.02], "b": [1433.02, 1442.02], "p": [47, 22561280, -1, 479997], "q": [47, 22561280, -2, 959994]}, {"id": "kcaa-imus-20100111.mp3@6980.11", "n": "Imus in the Morning", "k": "Where it’s left", "w": "Monday 11 Jan, 7:56 AM Eastern", "o": "first aired 11 January 2010", "u": "https://archive.org/download/kcaa-imus-20100111/kcaa-imus-20100111.mp3", "f": "kcaa-imus-20100111.mp3", "a": [6972.11, 6980.11], "b": null, "p": [232, 20933305, -1, 90000]}, {"id": "kcaa-imus-20100111.mp3@2988.83", "n": "Imus in the Morning", "k": "Its own break, cut out", "w": "Monday 11 Jan, 8:49 AM Eastern", "o": "first aired 11 January 2010", "u": "https://archive.org/download/kcaa-imus-20100111/kcaa-imus-20100111.mp3", "f": "kcaa-imus-20100111.mp3", "a": [2980.83, 2988.83], "b": [3305.02, 3314.02], "p": [99, 8963302, -1, 90000], "q": [110, 9953302, -1, 90000]}, {"id": "kcaa-imus-20100112.mp3@3368.19", "n": "Imus in the Morning", "k": "Its own break, cut out", "w": "Tuesday 12 Jan, 6:56 AM Eastern", "o": "first aired 12 January 2010", "u": "https://archive.org/download/kcaa-imus-20100112/kcaa-imus-20100112.mp3", "f": "kcaa-imus-20100112.mp3", "a": [3360.19, 3368.19], "b": [3967.66, 3976.66], "p": [111, 10043302, -2, 180000], "q": [132, 11933303, -1, 90000]}, {"id": "kcaa-imus-20100114.mp3@364.52", "n": "Imus in the Morning", "k": "Where it starts", "w": "Thursday 14 Jan, 6:06 AM Eastern", "o": "first aired 14 January 2010", "u": "https://archive.org/download/kcaa-imus-20100114/kcaa-imus-20100114.mp3", "f": "kcaa-imus-20100114.mp3", "a": null, "b": [364.52, 373.52], "q": [12, 1133300, -1, 90000]}, {"id": "rush-limbaugh-radio-show-2010-01-15-hour-1.mp3@883.91", "n": "The Rush Limbaugh Show", "k": "Its own break, already cut out when it was posted", "w": "Sunday 17 Jan, 7:20 PM Eastern", "o": "first aired 15 January 2010", "u": "https://archive.org/download/rush-limbaugh-radio-show-2010-01-15/rush-limbaugh-radio-show-2010-01-15-hour-1.mp3", "f": "rush-limbaugh-radio-show-2010-01-15-hour-1.mp3", "a": [875.91, 883.91], "b": [884.42, 893.42], "p": [29, 5398569, -1, 180305], "q": [29, 5398569, -1, 180305]}, {"id": "Leykis-2005-01-11_Hr3-BiasAgainstWorkingMothers.mp3@1110.14", "n": "The Tom Leykis Show", "k": "Its own break, already cut out when it was posted", "w": "Tuesday 12 Jan, 8:24 PM Eastern", "o": "first aired 11 January 2005", "u": "https://archive.org/download/TomLeykis/Leykis-2005-01-11_Hr3-BiasAgainstWorkingMothers.mp3", "f": "Leykis-2005-01-11_Hr3-BiasAgainstWorkingMothers.mp3", "a": [1102.14, 1110.14], "b": [1110.16, 1119.16], "p": [36, 3241224, -2, 180000], "q": [36, 3241224, -2, 180000]}, {"id": "Leykis20030116_170500.MP3@358.98", "n": "The Tom Leykis Show", "k": "Where it starts", "w": "Thursday 14 Jan, 6:06 PM Eastern", "o": "first aired 16 January 2003", "u": "https://archive.org/download/tom-leykis-klsx-show-pt-3/Leykis20030116_170500.MP3", "f": "Leykis20030116_170500.MP3", "a": null, "b": [358.98, 367.98], "q": [11, 985359, -2, 179157]}, {"id": "Leykis20030116_180500.MP3@1378.13", "n": "The Tom Leykis Show", "k": "Its own break, cut out", "w": "Thursday 14 Jan, 7:29 PM Eastern", "o": "first aired 16 January 2003", "u": "https://archive.org/download/tom-leykis-klsx-show-pt-3/Leykis20030116_180500.MP3", "f": "Leykis20030116_180500.MP3", "a": [1370.13, 1378.13], "b": [1693.92, 1702.92], "p": [45, 4031048, -1, 89579], "q": [56, 5016416, -1, 89579]}, {"id": "Leykis20030116_190500.MP3@2236.75", "n": "The Tom Leykis Show", "k": "Its own break, cut out", "w": "Thursday 14 Jan, 8:42 PM Eastern", "o": "first aired 16 January 2003", "u": "https://archive.org/download/tom-leykis-klsx-show-pt-3/Leykis20030116_190500.MP3", "f": "Leykis20030116_190500.MP3", "a": [2228.75, 2236.75], "b": [2434.75, 2443.75], "p": [74, 6628810, -1, 89578], "q": [81, 7255860, -1, 89578]}, {"id": "Leykis20030116_200500.MP3@2924.03", "n": "The Tom Leykis Show", "k": "Where it’s left", "w": "Thursday 14 Jan, 9:58 PM Eastern", "o": "first aired 16 January 2003", "u": "https://archive.org/download/tom-leykis-klsx-show-pt-3/Leykis20030116_200500.MP3", "f": "Leykis20030116_200500.MP3", "a": [2916.03, 2924.03], "b": null, "p": [97, 8689116, -1, 89578]}, {"id": "Phil Hendrie Show - 2010-01-11 - Hour 1.mp3@2271.63", "n": "The Phil Hendrie Show", "k": "Its own break, already cut out when it was posted", "w": "Monday 11 Jan, 10:51 PM Eastern", "o": "first aired 11 January 2010", "u": "https://archive.org/download/phil-hendrie-show-2010-11-16/Phil%20Hendrie%20Show%20-%202010-01-11%20-%20Hour%201.mp3", "f": "Phil Hendrie Show - 2010-01-11 - Hour 1.mp3", "a": [2263.63, 2271.63], "b": [2271.86, 2280.86], "p": [75, 13500043, -1, 180001], "q": [75, 13500043, -2, 360001]}, {"id": "Phil Hendrie Show - 2000-01-12 - Hour 2.mp3@654.48", "n": "The Phil Hendrie Show", "k": "Its own break, cut out", "w": "Wednesday 13 Jan, 11:16 PM Eastern", "o": "first aired 12 January 2000", "u": "https://archive.org/download/phil-hendrie-show-2000-02-18-hour-1/Phil%20Hendrie%20Show%20-%202000-01-12%20-%20Hour%202.mp3", "f": "Phil Hendrie Show - 2000-01-12 - Hour 2.mp3", "a": [646.48, 654.48], "b": [660.9, 669.9], "p": [21, 5016403, -1, 238876], "q": [22, 5255279, -1, 238875]}, {"id": "1srce53nxgyiusy-rmaxa_sat_20250118a.mp3@1786.49", "n": "RM World Travel", "k": "Its own break, cut out", "w": "Saturday 16 Jan, 7:40 PM Eastern", "o": "first aired 18 January 2025", "u": "https://archive.org/download/6ozvksocgpbvckkjwhpltkfdsvmffwtri09iruwe/1srce53nxgyiusy-rmaxa_sat_20250118a.mp3", "f": "1srce53nxgyiusy-rmaxa_sat_20250118a.mp3", "a": [1778.49, 1786.49], "b": [1966.86, 1975.86], "p": [59, 28320917, -1, 480001], "q": [65, 31200922, -1, 480001]}, {"id": "1srce53nxgyiusy-rmaxa_sat_20250118a.mp3@2328.51", "n": "RM World Travel", "k": "Its own break, already cut out when it was posted", "w": "Saturday 16 Jan, 7:49 PM Eastern", "o": "first aired 18 January 2025", "u": "https://archive.org/download/6ozvksocgpbvckkjwhpltkfdsvmffwtri09iruwe/1srce53nxgyiusy-rmaxa_sat_20250118a.mp3", "f": "1srce53nxgyiusy-rmaxa_sat_20250118a.mp3", "a": [2320.51, 2328.51], "b": [2328.54, 2337.54], "p": [77, 36960933, -1, 480001], "q": [77, 36960933, -1, 480001]}, {"id": "1srce53nxgyiusy-rmaxa_sat_20250118b.mp3@1786.36", "n": "RM World Travel", "k": "Its own break, cut out", "w": "Saturday 16 Jan, 8:40 PM Eastern", "o": "first aired 18 January 2025", "u": "https://archive.org/download/fuqcvlttfnou7i23hdz2tuhqzgtvkplz6lqokdfz/1srce53nxgyiusy-rmaxa_sat_20250118b.mp3", "f": "1srce53nxgyiusy-rmaxa_sat_20250118b.mp3", "a": [1778.36, 1786.36], "b": [1966.7, 1975.7], "p": [59, 28320917, -1, 480001], "q": [65, 31200922, -1, 480001]}, {"id": "2018/20180110 - Christine George - Paranormal Connections.mp3@5787.03", "n": "Midnight in the Desert", "k": "Its own break, already cut out when it was posted", "w": "Monday 11 Jan, 2:58 AM Eastern", "o": "first aired 10 January 2018", "u": "https://archive.org/download/Heather-Wade-2018-Archive/2018/20180110%20-%20Christine%20George%20-%20Paranormal%20Connections.mp3", "f": "2018/20180110 - Christine George - Paranormal Connections.mp3", "a": [5779.03, 5787.03], "b": [5787.1, 5796.1], "p": [192, 34562313, -1, 180000], "q": [192, 34562313, -2, 360000]}, {"id": "20040117-1.mp3@9.55", "n": "The Tech Guy", "k": "Where it starts", "w": "Saturday 16 Jan, 4:06 PM Eastern", "o": "first aired 17 January 2004", "u": "https://archive.org/download/The_Tech_Guy_Audio_5/20040117-1.mp3", "f": "20040117-1.mp3", "a": null, "b": [9.55, 18.55], "q": [0, 256, -1, 120000]}, {"id": "20040117-2.mp3@1676.52", "n": "The Tech Guy", "k": "Its own break, cut out", "w": "Saturday 16 Jan, 5:45 PM Eastern", "o": "first aired 17 January 2004", "u": "https://archive.org/download/The_Tech_Guy_Audio_5/20040117-2.mp3", "f": "20040117-2.mp3", "a": [1668.52, 1676.52], "b": [1689.1, 1698.1], "p": [55, 6600277, -1, 120000], "q": [56, 6720277, -1, 120001]}, {"id": "20040117-3.mp3@1162.77", "n": "The Tech Guy", "k": "Its own break, cut out", "w": "Saturday 16 Jan, 6:29 PM Eastern", "o": "first aired 17 January 2004", "u": "https://archive.org/download/The_Tech_Guy_Audio_5/20040117-3.mp3", "f": "20040117-3.mp3", "a": [1154.77, 1162.77], "b": [1171.5, 1180.5], "p": [38, 4560284, -1, 120000], "q": [39, 4680284, -1, 120001]}, {"id": "20040118-3.mp3@1896.67", "n": "The Tech Guy", "k": "Where it’s left", "w": "Sunday 17 Jan, 6:58 PM Eastern", "o": "first aired 18 January 2004", "u": "https://archive.org/download/The_Tech_Guy_Audio_6/20040118-3.mp3", "f": "20040118-3.mp3", "a": [1888.67, 1896.67], "b": null, "p": [62, 7440280, -2, 240000]}, {"id": "2015-12-07 - Art Bell MITD - Neil Sanders Modern Mind Control.mp3@5709.02", "n": "Midnight in the Desert", "k": "Where it starts", "w": "Monday 11 Jan, 12:06 AM Eastern", "o": "first aired 7 December 2015", "u": "https://archive.org/download/Art-Bell_Midnight_In_the_Desert/2015-12-07%20-%20Art%20Bell%20MITD%20-%20Neil%20Sanders%20Modern%20Mind%20Control.mp3", "f": "2015-12-07 - Art Bell MITD - Neil Sanders Modern Mind Control.mp3", "a": null, "b": [5709.02, 5718.02], "q": [190, 35928466, 272760]}, {"id": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3@2739.15", "n": "Midnight in the Desert", "k": "Its own break, already cut out when it was posted", "w": "Sunday 17 Jan, 10:58 PM Eastern", "o": "first aired 8 December 2015", "u": "https://archive.org/download/Art-Bell_Midnight_In_the_Desert/2015-12-08%20-%20Art%20Bell%20MITD%20-%20Dr%20David%20Jacobs%20Alien%20Experimentation%20on%20Humans.mp3", "f": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3", "a": [2731.15, 2739.15], "b": [2739.26, 2748.26], "p": [91, 16050510, 251838], "q": [91, 16050510, 251838]}, {"id": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3@5630.75", "n": "Midnight in the Desert", "k": "Where it’s left", "w": "Sunday 17 Jan, 11:59 PM Eastern", "o": "first aired 8 December 2015", "u": "https://archive.org/download/Art-Bell_Midnight_In_the_Desert/2015-12-08%20-%20Art%20Bell%20MITD%20-%20Dr%20David%20Jacobs%20Alien%20Experimentation%20on%20Humans.mp3", "f": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3", "a": [5622.75, 5630.75], "b": null, "p": [187, 32875075, 255104]}]</script>
+<script>
+{
+// src/page/08-bytes.js, part of the page's own script (audit M9): a stretch of a recording, loaded by its bytes.
+// SPDX-License-Identifier: MPL-2.0
+/* 840's shows stop for the station's own breaks and go on after them, so its recordings start at a second in their middle
+   many times a day. A browser finds that second in an MP3 by a rough table at its head, or by its size, and in many of
+   these recordings lands seconds off, up to a minute, without knowing it: shows came back in the middle of a sentence, or
+   of a commercial (Matt's notes on KOTW's clips, 23 Dec 2026). So the catalog says which byte each half minute of such a
+   stretch starts at (by, from tools/mp3_marks.py). The page asks the Archive for the stretch's own bytes during the break
+   before it, finds the frame its second is in, and plays them from there to its last, as a file of their own: on its
+   second in every browser, with nothing after its end. Tuned in to partway, it starts once enough has come to last until
+   the rest has. What can't be had this way plays from the recording itself, as other stations' do.
+   What's above the line below is the loading alone, and KOTW's page of clips has it too (research/kotw/clips.py). */
+const MARK = 30; // seconds between two marks
+const SLACK = 2048; // bytes asked for either side: an even recording's marks are within a frame of the true ones
+const KBPS = [[0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320], [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160]]; // MPEG 1's, and MPEG 2's and 2.5's
+// The frame of an MP3 whose header is at byte p of b: how many bytes it has, and how long it lasts; or null.
+function mp3Frame(b, p) {
+  if (p < 0 || p + 4 > b.length || b[p] !== 0xff || (b[p + 1] & 0xe6) !== 0xe2) return null;
+  const v = (b[p + 1] >> 3) & 3, k = b[p + 2] >> 4, h = (b[p + 2] >> 2) & 3; // v: 3 is MPEG 1, 2 MPEG 2, 0 MPEG 2.5
+  if (v === 1 || !k || k === 15 || h === 3) return null;
+  const hz = [44100, 48000, 32000][h] / (v === 3 ? 1 : v === 2 ? 2 : 4), n = v === 3 ? 1152 : 576;
+  return { n: Math.floor(n / 8 * KBPS[v === 3 ? 0 : 1][k] * 1000 / hz) + ((b[p + 2] >> 1) & 1), secs: n / hz };
+}
+// A stretch's marks, from by: [the first one's number, its byte, how many bytes on each next one is], or, where they're
+// even, [its number, its byte, minus how many more there are, the bytes they span].
+function marksOf(by) {
+  const at = [by[1]];
+  if (by[2] < 0) for (let k = 1; k <= -by[2]; k++) at.push(by[1] + Math.round(by[3] * k / -by[2]));
+  else for (const d of by.slice(2)) at.push(at[at.length - 1] + d);
+  return { n: by[0], at };
+}
+// The bytes from second a to second b of the recording at url, on their way: from its first mark, the n-th, in buf, whose
+// first is the recording's byte from; got of them have come.
+function loadBytes(url, by, a, b) {
+  const m = marksOf(by), last = m.at.length - 1, k0 = Math.max(0, Math.min(Math.floor((a - 0.5) / MARK) - m.n, last - 1));
+  let k1 = k0 + 1; while (k1 < last && (m.n + k1) * MARK < b) k1++;
+  const from = Math.max(0, m.at[k0] - SLACK);
+  const L = { url, n: m.n + k0, at: m.at.slice(k0, k1 + 1), from, buf: new Uint8Array(m.at[k1] + SLACK - from), got: 0, done: false, ac: null, failed: '', tries: 0, heard: 0, first: 0 };
+  askBytes(L);
+  return L;
+}
+// Asks for those that haven't come.
+function askBytes(L) {
+  const ac = L.ac = new AbortController(), g0 = L.got;
+  L.heard = performance.now(); L.tries++; L.failed = '';
+  fetch(L.url, { headers: { Range: `bytes=${L.from + L.got}-${L.from + L.buf.length - 1}` }, credentials: 'omit', signal: ac.signal }).then(async (r) => {
+    if (r.status !== 206) { ac.abort(); throw new Error(r.status === 200 ? 'the whole file came' : 'HTTP ' + r.status); }
+    const body = r.body.getReader();
+    for (;;) {
+      const { done, value } = await body.read();
+      if (L.ac !== ac) return; // stopped, or asked for again
+      if (done) break;
+      const x = value.subarray(0, L.buf.length - L.got);
+      L.buf.set(x, L.got); L.got += x.length; L.heard = performance.now(); L.first = L.first || L.heard;
+      if (L.got - g0 > 262144) L.tries = 0; // it's coming
+    }
+    if (L.buf.length - L.got > 2 * SLACK) { // the end of the recording may come a little sooner
+      if (L.got > g0 && L.tries < 3) return askBytes(L); // a part of them: on to the rest
+      throw new Error(`it stopped ${L.buf.length - L.got} bytes short`);
+    }
+    L.done = true; L.ac = null;
+  }).catch((e) => { if (L.ac === ac) { L.ac = null; L.failed = (e && e.message) || String(e); } });
+}
+function stopBytes(L) { if (L && L.ac) { const ac = L.ac; L.ac = null; L.failed = ''; L.tries = 0; ac.abort(); } }
+// Now and then while they're wanted: asks again where a request failed or nothing has come for 8 s. False once three have.
+function tendBytes(L) {
+  if (L.done) return true;
+  const quiet = performance.now() - L.heard;
+  if (L.ac && quiet > 8000) { const ac = L.ac; L.ac = null; L.failed = 'nothing came for 8 s'; ac.abort(); }
+  if (!L.ac) { if (L.tries >= 3) return false; if (!L.failed || quiet > 1500) askBytes(L); }
+  return true;
+}
+// The second they've come to, about. The last mark can be the recording's end, less than half a minute after the one before
+// it: by as much as there are fewer bytes between them than in the half minute before.
+function bytesTill(L) {
+  const g = L.from + L.got, end = L.at.length - 1, size = (i) => L.at[i + 1] - L.at[i]; let k = 0;
+  while (k < end && L.at[k + 1] <= g) k++;
+  const secs = k && k === end - 1 ? MARK * Math.min(1, size(k) / size(k - 1)) : MARK;
+  return (L.n + k) * MARK + (k < end ? secs * Math.max(0, g - L.at[k]) / size(k) : 0);
+}
+// The frame that starts nearest to byte p, or (on) the first from it on: one with two more like it right behind it.
+function frameNear(L, p, on) {
+  const good = (q) => { for (let i = 0, f, g; i < 3; i++, g = f, q += f.n) { if (i && q >= L.got - 4) return true; f = q < L.got ? mp3Frame(L.buf, q) : null; if (!f || (g && f.secs !== g.secs)) return false; } return true; };
+  for (let d = 0; d < (on ? L.got - p : SLACK); d++) { if (good(p + d)) return p + d; if (!on && good(p - d)) return p - d; }
+  return L.got;
+}
+// The frame second t is nearest the start of: its place in buf (p) and its own second (s); or the end of what's come.
+function frameAt(L, t) {
+  const k = Math.max(0, Math.min(Math.floor(t / MARK) - L.n, L.at.length - 2));
+  let p = frameNear(L, L.at[k] - L.from), s = (L.n + k) * MARK;
+  while (p < L.got) {
+    const f = mp3Frame(L.buf, p);
+    if (!f) { p = frameNear(L, p, true); continue; } // something other than sound between two frames
+    if (p + f.n > L.got || s + f.secs / 2 > t) break;
+    p += f.n; s += f.secs;
+  }
+  return { p, s };
+}
+// Its sound from second a to second b, or as far as it has come, as a file of its own: its address, and the seconds it
+// starts and ends at; or null.
+function cutBytes(L, a, b) {
+  const x = frameAt(L, a), y = frameAt(L, b);
+  return y.p > x.p ? { url: URL.createObjectURL(new Blob([L.buf.subarray(x.p, y.p)], { type: 'audio/mpeg' })), from: x.s, to: y.s } : null;
+}
+const S = JSON.parse(document.getElementById('data').textContent), $ = (id) => document.getElementById(id), a = $('a');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ms = (s) => (s >= 3600 ? Math.floor(s / 3600) + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') : Math.floor(s / 60)) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const STORE = 'wemp-clips-06bf1c9d14', WORDS = ['bad stop', 'bad return'];
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { marks = {}; }
+const head = (x) => x.g || x.n, shows = [...new Set(S.map(head))]; // a show's name over its clips, or the heading they were given
+$('list').innerHTML = shows.map((n) => `<section><h2>${esc(n)}</h2><ul>${S.map((x, i) => (head(x) !== n ? '' : `<li id="s${i}" class="four"><div><span>${esc(x.g ? x.n + ', ' + x.w : x.w)}</span><small>${esc(x.k)}, ${[...new Set([x.a && ms(x.a[1]), x.b && ms(x.b[0])].filter(Boolean))].join(' to ')} in <a href="${esc(x.u)}">the recording</a>${x.o ? ' · ' + esc(x.o) : ''}</small></div><button type="button" data-p="${i}">Play</button>${[x.a, x.b].map((p, j) => (p ? `<button type="button" class="no" data-x="${i}" data-j="${j}" aria-pressed="false">${j ? 'Bad return' : 'Bad stop'}</button>` : '<i></i>')).join('')}</li>`)).join('')}</ul></section>`).join('');
+let on = -1, part = 0, wait = null;
+const marked = (i, j) => !!(marks[S[i].id] || [])[j];
+const show = () => {
+  S.forEach((x, i) => { $('s' + i).classList.toggle('on', i === on); $('s' + i).querySelectorAll('[data-x]').forEach((b) => b.setAttribute('aria-pressed', String(marked(i, +b.dataset.j)))); });
+  const n = S.filter((x, i) => marked(i, 0) || marked(i, 1)).length;
+  $('count').textContent = n ? n + ' marked wrong' : 'None marked wrong';
+  [0, 1].forEach((j) => { const has = on >= 0 && !!(j ? S[on].b : S[on].a); $('m' + j).disabled = !has; $('m' + j).setAttribute('aria-pressed', String(has && marked(on, j))); });
+};
+const mark = (i, j) => { if (i < 0) return; const m = (marks[S[i].id] || [0, 0]).slice(); m[j] = m[j] ? 0 : 1; marks[S[i].id] = m; try { localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { /* kept for this visit only */ } show(); };
+const span = () => (part ? S[on].b : S[on].a);
+// The sound of a clip's half: its bytes, asked for once, and let go of when the clips have moved on
+const got = new Map(), half = (i, j) => { const x = S[i], p = x && (j ? x.b : x.a), k = i + '/' + j; if (!p) return null; if (!got.has(k)) got.set(k, loadBytes(x.u, j ? x.q : x.p, Math.max(0, p[0] - 0.15), p[1])); return got.get(k); };
+let ctx = null, gain = null, at = 0, ending = false; // at: the second of the recording that what's playing starts at; ending: its fade out is set
+const when = (s) => ctx.currentTime + Math.max(0, s - at - a.currentTime); // when the recording's second s is heard, by the player's clock
+const fadeIn = () => { // just before its first moment, as the radio's is
+  const g = gain.gain, from = span()[0]; ending = false;
+  g.cancelScheduledValues(0); g.setValueAtTime(a.currentTime + at < from - 0.03 ? 0 : 1, ctx.currentTime); g.setTargetAtTime(1, when(from - 0.03), 0.015);
+};
+// And out just before its last, set only once that's near, as the radio's is: Safari's engine on a Mac says it's playing 0.4 s
+// before any sound comes, and a fade out set then came that much too soon (24 Dec 2026)
+const fadeOut = () => { const to = span()[1]; if (ending || to - at - a.currentTime > 0.6) return; ending = true; gain.gain.setTargetAtTime(0, when(to - 0.06), 0.015); };
+const start = () => { // this half, once its bytes are here
+  clearTimeout(wait); const i = on, j = part, L = half(i, j), [from, to] = span();
+  if (!tendBytes(L)) { got.delete(i + '/' + j); $('now').textContent = 'The Archive did not give ' + S[i].n + ' just now. Press Play to try again.'; $('pause').textContent = 'Play'; return; }
+  if (!L.done) { $('now').textContent = 'Loading ' + S[i].n + '…'; wait = setTimeout(start, 100); return; }
+  const c = cutBytes(L, Math.max(0, from - 0.15), to); if (a.src.startsWith('blob:')) URL.revokeObjectURL(a.src);
+  if (!c) { $('now').textContent = 'No sound was found in ' + S[i].n + '.'; return; }
+  if (!ctx) { ctx = new AudioContext(); gain = ctx.createGain(); ctx.createMediaElementSource(a).connect(gain).connect(ctx.destination); }
+  ctx.resume(); gain.gain.cancelScheduledValues(0); gain.gain.setValueAtTime(0, ctx.currentTime);
+  at = c.from; a.src = c.url; $('pause').textContent = 'Pause';
+  a.play().catch(() => { if (on === i && a.paused) $('now').textContent = 'The browser kept it from playing: press Play again.'; });
+  half(i, 1); half(i + 1, 0); half(i + 1, 1); // what comes next, ahead
+  for (const [k, x] of got) if (Math.abs(parseInt(k, 10) - i) > 1) { stopBytes(x); got.delete(k); }
+};
+const play = (i) => {
+  clearTimeout(wait); a.pause(); on = i; show();
+  if (i < 0) { $('now').textContent = 'Nothing playing'; $('pause').textContent = 'Play'; return; }
+  part = S[i].a ? 0 : 1; $('s' + i).scrollIntoView({ block: 'nearest' }); start();
+};
+const next = () => play(on + 1 < S.length ? on + 1 : -1);
+const over = () => { // this half is done: the silence, then the return, or the next clip
+  const i = on, more = part === 0 && S[on].b;
+  $('now').textContent = S[on].n + (more ? ' · WEMP’s break' : '');
+  wait = setTimeout(() => { if (on !== i) return; if (more) { part = 1; start(); } else next(); }, more ? 900 : 1500);
+};
+document.addEventListener('click', (e) => { const p = e.target.closest('[data-p]'), x = e.target.closest('[data-x]'); if (p) play(+p.dataset.p); if (x) mark(+x.dataset.x, +x.dataset.j); });
+$('pause').addEventListener('click', () => { if (on < 0) { next(); return; } clearTimeout(wait); if (!a.paused) { a.pause(); $('pause').textContent = 'Go on'; } else if (a.src && !a.ended) { a.play(); $('pause').textContent = 'Pause'; } else start(); });
+$('next').addEventListener('click', next);
+[0, 1].forEach((j) => $('m' + j).addEventListener('click', () => mark(on, j)));
+a.addEventListener('playing', fadeIn);
+a.addEventListener('pause', () => { if (gain && !a.ended) gain.gain.cancelScheduledValues(0); });
+a.addEventListener('timeupdate', () => { if (on < 0 || a.paused) return; fadeOut(); $('now').textContent = S[on].n + ' · ' + (part ? 'back' : 'stopping in ' + Math.max(0, Math.ceil(span()[1] - at - a.currentTime))); });
+a.addEventListener('ended', () => { if (on >= 0) over(); });
+a.addEventListener('error', () => { if (on >= 0) $('now').textContent = S[on].n + ' would not play.'; });
+$('copy').addEventListener('click', () => {
+  const list = S.flatMap((x, i) => [0, 1].filter((j) => marked(i, j)).map((j) => `${x.n}, ${x.w}: ${WORDS[j]} (${ms(j ? x.b[0] : x.a[1])} in ${x.f})`)), out = $('out');
+  out.value = list.length ? 'WEMP’s clips:\n' + list.join('\n') : 'WEMP’s clips: none wrong.'; out.hidden = false; out.select();
+  const said = (m) => { $('count').textContent = m; };
+  try { navigator.clipboard.writeText(out.value).then(() => said('Copied'), () => said('Select the text and copy it')); } catch (e) { said('Select the text and copy it'); }
+});
+show();
+}
+</script>
+</body></html>
