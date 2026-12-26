@@ -8,9 +8,12 @@ Lengths are the typical ones in `research/library/kotw_*.md`, where the counts a
 
 | Letters | Show | What it is | Length | Its own time |
 | --- | --- | --- | --- | --- |
-| GMC | Good Morning Clarksville | Two hosts with news, weather, school closings and guests, and network and state news | 2:43 | Weekdays, 6 to 9 AM |
+| GMC | Good Morning Clarksville | Two hosts with news, weather, school closings and guests, and network and state news. In 21 January 2015's, 1:26:05 to 1:36:17 is as loud with hum as with voices, and left out | 2:43 | Weekdays, 6 to 9 AM |
 | ST | Sports Talk | A host and callers on the area's teams | 2:01 | Monday and Thursday afternoons |
-| MYB | Mind Your Business | Talk with the owners and managers of local firms | 1:01 | Wednesday, the lunch hour |
+| MYB | Mind Your Business | Talk with the owners and managers of local firms. Not 21 January 2015's: a third of it is as loud with hum as with voices | 1:01 | Wednesday, the lunch hour |
+| DD, LWDD | Maximize Your Health | A Clarksville chiropractor and a co-host, 2013 and 2014 | 0:59 | Wednesday |
+| THT | True Health Talk | The same chiropractor's, 2016 | 0:55 | Saturday |
+| OR | Operation Rescue | The animal shelter and pet rescue groups | 0:28 to 0:33 | Monday, 12:30 PM |
 | CIR | Clarksville in Review | Civic guests; one file is another weekend show with live music | 1:55 | Saturday, 8 to 10 AM |
 | MWR, RER | Fort Campbell Fridays | What's on for families at the Army post | 0:29 | Friday |
 | TWT | Talk with Tara | Guests on family, food and health; some hours are Fort Campbell's recreation office | 1:57 | Friday |
@@ -133,7 +136,7 @@ Tapes of small stations with the records left in, most of them posted by collect
 | WOW, Omaha, Nebraska, August 1991 | Radio Ranch: country late on a Sunday, local news at 11 | 1:33 | Sunday, 10:30 PM to midnight |
 | KBCW 1470, Brooklyn Park, Minnesota, 14 October 1991 | "Real Country": nearly all records, a feature album, a few callers' requests | 1:25 | |
 | KCLC 89.1, St. Charles, Missouri, 10 and 12 June 2002 | Bluegrass by request from Lindenwood University's station, with a calendar of the area's festivals, weather, and a minute or two of ABC News in the Monday tape | 3:03 each | Monday and Wednesday evenings |
-| WOLT 103.3, Greer, South Carolina, December 2009 | Country Earl, who also runs a restaurant: classic country, his sponsors on the phone or in his own words. Cut (`heard.json`): two rounds of jokes, a quarrel over Christmas greetings, and the two plugs in which he gives his home number | 1:20 | A Sunday evening |
+| WOLT 103.3, Greer, South Carolina, December 2009 | Country Earl, who also runs a restaurant: classic country, his sponsors on the phone or in his own words. It's full of Christmas from end to end, so it airs from 5 to 25 December alone. Cut (`heard.json`): the two plugs in which he gives his home number | 1:20 | A Sunday evening |
 
 Not for KOTW: KYTC, Northwood, Iowa (its long file is an American Top 40 rerun), KSOU, Sioux Center, Iowa (current hits, late at night), the item called KDCQ, Coos Bay (its longest file is a Knoxville station).
 

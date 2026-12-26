@@ -649,8 +649,9 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   own clocks, so the time a host gives is right to a few minutes (`live()`): what's between two of the tape's breaks
   plays whole, as near its own time as the news lets it, or not at all, so one already under way at the sign-on comes in
   after one of its breaks. A feature fills five minutes or more their breaks leave empty (one from near its own time of
-  year; pets for adoption or insects from any, where nothing else fits); a ball game plays whole, the legal ID alone on
-  the hour, unless the sunset ends it.
+  year; pets for adoption or insects from any, where nothing else fits, neither twice in half an hour nor over four times
+  a day unless there'd be nothing else for minutes); a ball game plays whole, the legal ID alone on the hour, unless the
+  sunset ends it.
 - **Introductions** (Matt's call of 22 Dec 2026). Those shows say their own call letters and run their own towns' local
   commercials, so the break before each one introduces it, every time: "From WKAC in Athens, Alabama, as it aired in
   2011." It's two recordings of KOTW's announcer, joined as a promo's parts are (`introTake` in
