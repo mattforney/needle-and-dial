@@ -713,5 +713,9 @@
 ]},
 {"name":"WKAC in Athens, Alabama; Berkeley, California","hours":1.0,"files":[
 {"sh": "markw", "dt": "2019-01-11", "i": "MarkWhite01-11-19", "f": "Mark White.mp3", "d": 3570}
+]},
+{"name":"KDTH in Dubuque, Iowa","hours":0.7,"files":[
+{"sh": "votts", "dt": "2020-01-14", "i": "vottsjanuary142020", "f": "VOTTS-JANUARY 14, 2020.mp3", "d": 1266},
+{"sh": "votts", "dt": "2022-01-14", "i": "votts-jan14", "f": "votts-jan14.mp3", "d": 1412}
 ]}
 ]}
