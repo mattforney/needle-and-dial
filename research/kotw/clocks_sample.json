@@ -749,5 +749,14 @@
 {"sh": "votts", "dt": "2020-01-20", "i": "vottsjanuary202020", "f": "VOTTS-JANUARY 20, 2020.mp3", "d": 1517},
 {"sh": "votts", "dt": "2022-01-20", "i": "votts-jan202022", "f": "votts-jan202022.mp3", "d": 1219},
 {"sh": "votts", "dt": "2023-01-20", "i": "votts-jan-202023", "f": "VOTTS-JAN202023.mp3", "d": 1198}
+]},
+{"name":"KDTH in Dubuque, Iowa","hours":2.8,"files":[
+{"sh": "votts", "dt": "2019-01-18", "i": "VOTTSJANUARY182019", "f": "VOTTS-JANUARY 18, 2019.mp3", "d": 1563},
+{"sh": "votts", "dt": "2019-01-21", "i": "VOTTSJANUARY212019", "f": "VOTTS-JANUARY 21, 2019.mp3", "d": 1447},
+{"sh": "votts", "dt": "2019-01-23", "i": "VOTTSJANUARY232019", "f": "VOTTS-JANUARY 23, 2019.mp3", "d": 1498},
+{"sh": "votts", "dt": "2020-01-22", "i": "vottsjanuary222020", "f": "VOTTS-JANUARY 22, 2020.mp3", "d": 1497},
+{"sh": "votts", "dt": "2020-01-23", "i": "vottsjanuary232020", "f": "VOTTS-JANUARY 23, 2020.mp3", "d": 1461},
+{"sh": "votts", "dt": "2023-01-19", "i": "votts-jan-192023", "f": "VOTTS-JAN192023.mp3", "d": 1253},
+{"sh": "votts", "dt": "2023-01-23", "i": "votts-jan-232023", "f": "VOTTS-JAN232023.mp3", "d": 1213}
 ]}
 ]}
