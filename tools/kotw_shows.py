@@ -31,20 +31,6 @@ DATA = os.path.join(ROOT, 'research', 'library')
 WJZM, WKAC, KBND = 'WJZM in Clarksville, Tennessee', 'WKAC in Athens, Alabama', 'KBND in Bend, Oregon'
 KDTH, KORN, WQXE = 'KDTH in Dubuque, Iowa', 'KORN in Mitchell, South Dakota', 'WQXE in Elizabethtown, Kentucky'
 KSAV = 'KSAV, an internet station'
-# Interviews with politicians, candidates' debates, ballot measures and party politics, which the local interview shows had
-# too: they stay out. Many a file and its title give only the day, and who was on is in its item's description.
-OFFICE = (r'(?i)senat|congress|legislat|politic|democrat|republican|\b(?:obama|romney|trump)\b|governor|sheriff|\bcandidate|debate|representative(?!s? of)|treasurer'
-          r'|minority leader|ballot|ballor|measure|\belection|room ?tax|tax freedom|abortion|gun show|commissioner|mayor(?!eg)|council(?:or|man|woman)|city ?council|lt\.? ?gov|immigration'
-          r'|conger|telfer|knopp|whisnant|walden|merkley|wyden|stiegler|chapman|baney|\bunger|de ?bone|endicott|capell|dennis ?luke|dave ?hu[nt]|tom ?greene')
-# The Tennessee Valley Spotlight's hours with Ali Turner alone that are about people and places in Athens: each was read a minute
-# in seven (research/kotw/listen.py), and those on politics, the pandemic or cures stay out (Matt's call of 22 Dec 2026).
-TURNER = '''
-2019-04-29 2019-05-06 2019-05-13 2019-05-20 2019-05-27 2019-06-02 2019-06-17 2019-07-08 2019-07-22 2019-08-19
-2019-09-23 2019-11-04 2019-12-02 2019-12-09 2019-12-16 2020-01-06 2020-01-20 2020-02-03 2020-02-10 2020-02-24
-2020-03-09 2020-04-13 2020-06-22 2020-07-13 2020-07-27 2020-08-10 2020-09-21 2020-10-12 2020-12-21 2021-01-04 2021-03-29
-2021-04-12 2021-05-03 2021-05-10 2021-05-24 2021-05-31 2021-06-07 2021-06-14 2021-06-28 2021-07-12 2021-08-02
-2021-08-09 2021-11-01 2021-11-22 2021-12-13 2021-12-20 2021-12-27
-'''.split()
 # Country Music Time, posted two to five times over by several people under other names: one good copy of each show, by its number
 # or by the start of the code its file's name ends in (or is). The Navy's of 1951 and 1952, under the same name, aren't among them.
 CMT = (r'^CountryMusicTime\d+\w*\.|^country_music_time_\d+\.|^(?:c743c2|f52893|a744f5|0e4d77)'
@@ -54,10 +40,10 @@ MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oc
 # A show: its name; where it's from, as the card says it; the survey's lists its files are in (part, and the names of
 # its shows there, or None for all of them); the file names that are its own, and any to leave out by its file's name or
 # its item's title or description ('skip'), or 'id', the items it's in; the least and most minutes of an episode; 'yrs', the first and
-# last year of it there; 'only', the days of it that play; 'up', its station put each up as it aired, so a file whose
+# last year of it there; 'since', the first day of it that plays; 'up', its station put each up as it aired, so a file whose
 # name gives no day, or one that can't be right, is its item's day ('yymmdd' where its names say the year first, 'month' where its items are a month's: day_of()); 'on', a
 # file played as another day's, by its name or its item's too, most of them mistyped; 'days', the weekdays it aired on (0 Monday), and
-# 'months', where a date tells an episode from another show of the same name;
+# 'months', where a date tells an episode from another show of the same name; 'only', the part of a year it may air in at all;
 # 'join', a day's several files one after another (True, by name; a pattern, by the number it finds in each: in_order()),
 # or 'item', an item's; 'title', where its item's title or its file's name
 # has an episode's own (card()); 'nn', a ball game, which carries none of the hour's news (src/engine/06-talk.js); and
@@ -66,14 +52,11 @@ GAME = r'(?i)^(?:(?:boys |girls )?(?:high school|[bg]?hs)[^:]*: *)?(.+)$'  # a b
 SHOWS = {
     # Weekdays
     'gmc': dict(n='Good Morning Clarksville', of=WJZM, src=[('wjzm', None)], f=r'(?i)gmc', len=(90, 200), days=range(5),
-                skip=r'010214|110816gmc01',  # that day's guest argues against vaccines; and 2016's election day
                 on={'122413gmc.mp3': '2013-12-25',  # three hours of Christmas songs, and no talk: Christmas Day's
                     'wjzm092414gmc/wjzm092414gmc.mp3': '2014-03-24', 'wjzm0422116GMC.mp3': '2016-04-21', 'wjzm11913gmc.mp3': '2013-11-19',  # posted those days, mistyped
                     'wjzm110715gmc.mp3': '2015-01-07', 'wjzm010615gmc_201601/wjzm010615gmc.mp3': '2016-01-06'}),
     'dial': dict(n='Dial a Deal', of=WKAC, src=[('wkac', ['Classifieds'])], f=r'^Classifieds', len=(50, 63), days=range(5), af='dial'),
-    'yourtown': dict(n='Your Town', of=KBND, src=[('kbnd', ['Your Town'])], f=r'.', up='yymmdd', len=(4, 32), days=range(5), join=True, yrs=(2010, 2014),
-                     # one opens on the shooting in Tucson two days before, two argue over the state's pensions, and a set's listing doesn't say who's on
-                     skip=OFFICE + r'|AmShow110110|\bpers\b|Your Town Archive'),
+    'yourtown': dict(n='Your Town', of=KBND, src=[('kbnd', ['Your Town'])], f=r'.', up='yymmdd', len=(4, 32), days=range(5), join=True, yrs=(2010, 2014)),
     'horses': dict(n='All About Horses', of=WKAC, src=[('wkac', None)], f=r'Horses|Swanner', len=(24, 34), days=[0]),
     'thrifty': dict(n='Two Thrifty Sisters', of=WKAC, src=[('wkac', ['Two Thrifty Sisters'])], f=r'Thrifty|^MorningShow', len=(20, 34)),
     'playaction': dict(n='The PlayAction Sports Report', of=WKAC, src=[('wkac', ['PlayAction Sports Report'])], f=r'Report', len=(20, 38)),
@@ -83,15 +66,18 @@ SHOWS = {
                   on={'TwoThriftySisters09-07-10/MondayMorningWithTheMayor.mp3': '2010-09-06'}),  # Monday's, posted again
     'danw': dict(n='Dan Williams', of=WKAC, src=[('wkac', ['Classifieds', 'Dan Williams, Ken Creel, Ben Harrison, Jerrod Hester, Collin Daly, Jim Swanner, Allen Creasy'])],
                  f=r'Dan ?Williams|^MorningShow', len=(45, 63), days=[0]),
-    'turner': dict(n='Tennessee Valley Spotlight', of=WKAC, src=[('wkac', ['WKAC Monday', 'Tennessee Valley Spotlight'])], f=r'(?i)Spotlight', len=(42, 61), only=TURNER,
+    'turner': dict(n='Tennessee Valley Spotlight', of=WKAC, src=[('wkac', ['WKAC Monday', 'Tennessee Valley Spotlight'])], f=r'(?i)Spotlight', len=(42, 61), since='2019-03-11',  # the hours Ali Turner does alone; before them, three hosts argue party politics
                    on={'wkac-monday-12-14-20-and-12-21-20/Tennessee Valley Spotlight.mp3': '2020-12-21', 'tennessee-valley-spotlight-03-08-21-and-03-15-21/Tennessee Valley Spotlight.mp3': '2021-03-15',
                        'tennessee-valley-spotlight-12-20-21-and-122721/Tennessee Valley Spotlight.mp3': '2021-12-27'}),  # two weeks posted together, the second under its first's day
     'valley': dict(n='Valley Talk', of='KGAL in Lebanon, Oregon', src=[('features', ['KGAL Valley Talk, Oregon'])], f=r'.', len=(45, 63), yrs=(2012, 2012),
-                   skip=OFFICE + r'|capital ?watch|petunia|initiative|town ?(?:hall|meeting)|lands back|misconduct|sidelines|vet ?talk|skin ?talk|real ?estate ?talk|sluggers|olson|cordier',
+                   skip=r'(?i)sidelines|vet ?talk|skin ?talk|real ?estate ?talk|sluggers',  # the station's other shows, posted with it
                    on={'060512KgalValleyTalkWingsOfFreedom_getInvolvedNow_evergreenHospice.mp3': '2012-06-05'}),  # its title has the day and the month the wrong way round
     'myb': dict(n='Mind Your Business', of=WJZM, src=[('wjzm', None)], f=r'(?i)myb|MindYourBusiness', len=(45, 70),
                 skip=r'123015MYB',  # Veterans Day's again
                 on={'wjzm010615myb.mp3': '2016-01-06'}),  # posted that day, last year's date in its name
+    # Dr. Dale Brown, a chiropractor: a weekday lunch hour, and, three years on, a Saturday morning
+    'maxhealth': dict(n='Maximize Your Health', of=WJZM, src=[('wjzm', None)], f=r'(?i)\d(?:l(?:al)?w)?dd\.mp3$', len=(50, 68), on={'wjzm131313dd.mp3': '2013-11-13'}),
+    'truehealth': dict(n='True Health Talk', of=WJZM, src=[('wjzm', None)], f=r'(?i)tht\.mp3$', len=(50, 68), on={'wjzm1008616tht.mp3': '2016-10-08'}),
     'coach': dict(n='The Cody Gross Show', of=WKAC, src=[('wkac', ['Cody Gross'])], f=r'.', up=1, len=(45, 63)),
     'markw': dict(n='Mark White', of=WKAC, src=[('wkac', ['Mark White'])], f=r'^Mark White', len=(24, 63),
                   skip=r'Mark White 0?1-12-18'),  # half of it remembers two people from town who died that week
@@ -103,7 +89,7 @@ SHOWS = {
                        on={'wjzm0316105st.mp3': '2015-03-16', 'wjzm031616st.mp3': '2016-05-16', 'SportsTalk11316.mp3': '2016-11-03'}),  # posted that day or the next, mistyped
     'kornsports': dict(n='KORN Sports', of=KORN, src=[('korn', ['KORN Sports, a month at a time'])], f=r'.', up='month', len=(3, 11)),
     'harvey': dict(n='The Rest of the Story', of='Paul Harvey', src=[('features', ['The Rest of the Story'])], f=r'^TROTS', len=(2, 6), order='name'),
-    'history': dict(n='Today in History', of='Matt Greene', src=[('features', ['Today in History, Matt Greene'])], f=r'.', len=(2, 6), day='file', skip=r'(?i)trump|covid', title=r'(?i)^today in history[ -]+(.+)$'),
+    'history': dict(n='Today in History', of='Matt Greene', src=[('features', ['Today in History, Matt Greene'])], f=r'.', len=(2, 6), day='file', title=r'(?i)^today in history[ -]+(.+)$'),
     'sears': dict(n='Sears Radio Theater', of='CBS', src=[('drama', ['Sears Radio Theater'])], f=r'^Sears', len=(30, 55), day='yymmdd', title=r'\(\d+\) (.+)\.mp3$'),
     'mutual': dict(n='Mutual Radio Theater', of='Mutual', src=[('drama', ['Mutual Radio Theater'])], f=r'(?i)^mutual', len=(30, 55), title=r'\d{4}-\d\d-\d\d (.+)$'),
     'mystery': dict(n='CBS Radio Mystery Theater', of='CBS', src=[('drama', ['CBS Radio Mystery Theater, the complete set'])], f=r'^CBSRMT', len=(35, 55), day='yymmdd', title=r'\(\d+\) (.+)\.mp3$'),
@@ -132,7 +118,8 @@ SHOWS = {
                 on={"1991-08-00 WOW Omaha aircheck 'Radio Ranch' Country Music (92min).mp3": '1991-08-00'}),
     'krcs': dict(n='Country music', of='KRCS in Sturgis, South Dakota', src=[('airchecks', ['Country'])], f=r'KRCS', len=(85, 100)),
     'kbcw': dict(n='Real country', of='KBCW in Brooklyn Park, Minnesota', src=[('airchecks', ['Country'])], f=r'KBCW', len=(80, 90)),
-    'wolt': dict(n='Country Earl', of='WOLT in Greer, South Carolina', src=[('airchecks', ['Country'])], f=r'WOLT', len=(75, 90), on={'WOLT Greer South Carolina - Country Earl.mp3': '2009-12-00'}),
+    'wolt': dict(n='Country Earl', of='WOLT in Greer, South Carolina', src=[('airchecks', ['Country'])], f=r'WOLT', len=(75, 90), on={'WOLT Greer South Carolina - Country Earl.mp3': '2009-12-00'},
+                 only=((12, 5), (12, 25))),  # full of Christmas from end to end
     'kkow': dict(n='Classic country', of='KKOW in Pittsburg, Kansas', src=[('airchecks', ['Country'])], f=r'KKOW', len=(60, 70)),
     'kclc': dict(n='Bluegrass', of='KCLC in St. Charles, Missouri', src=[('airchecks', ['Country'])], f=r'KCLC', len=(175, 190),
                  on={'057-KCLC 10 June 2002 (Bluegrass Show).mp3': '2002-06-10', '058-KCLC 12 June 2002 (Bluegrass Show).mp3': '2002-06-12'}),
@@ -175,11 +162,11 @@ SHOWS = {
     'countdown': dict(n='Classic Countdown', of=WJZM, src=[('wjzm', None)], f=r'(?i)^cc ?\d{4,8}(?:short)?\.mp3$', len=(28, 130), order='name'),
     'bigbroadcast': dict(n='The Big Broadcast', of=KDTH, src=[('kdth', ['Big Broadcast'])], f=r'(?i)bi[g ]*broadcast', len=(290, 345), days=[6], on={'BIGBROADCAST0401920.mp3': '2020-04-19'}),
     # The noon half hour, four o'clock, and what fills out an hour
-    'farm': dict(n='The farm report', of='Pam Jahnke, Wisconsin', fr='farm', src=[('features', ["Pam Jahnke's farm reports, Wisconsin"])], f=r'.', up=1, len=(2, 11), skip=OFFICE),
+    'farm': dict(n='The farm report', of='Pam Jahnke, Wisconsin', fr='farm', src=[('features', ["Pam Jahnke's farm reports, Wisconsin"])], f=r'.', up=1, len=(2, 11)),
     'bugs': dict(n="Let's Talk About Bugs, Amy!", of=WQXE, src=[('quicksie', ["Let's Talk About Bugs, Amy!"])], f=r'.', len=(3, 9)),
     'pets': dict(n='Furever Friends', of=WQXE, src=[('quicksie', ['Furever Friends (pets to adopt)'])], f=r'(?i)furever', up=1, len=(2, 7), on={'FUREVER FRIENDS 1-16-18.mp3': '2019-01-16'}),  # posted that day
     'chamber': dict(n='Chamber Matters', of=WQXE, src=[('quicksie', ['Chamber Matters'])], f=r'.', len=(2, 7)),
-    'newsmakers': dict(n='Newsmakers', of='KQAD in Luverne, Minnesota', src=[('korn', ['Newsmakers'])], f=r'.', up=1, len=(6, 14), skip=OFFICE + r'|pipeline|violence|crisis|measles|lewis and clark'),
+    'newsmakers': dict(n='Newsmakers', of='KQAD in Luverne, Minnesota', src=[('korn', ['Newsmakers'])], f=r'.', up=1, len=(6, 14)),
     'science': dict(n='60-Second Science', of='Scientific American', src=[('science', None)], f=r'^sciam', len=(1, 2)),
     # Games. KDTH calls baseball and basketball both HSBB: the month tells which.
     'basketball': dict(n='High school basketball', of=KDTH, src=[('kdth', ['High school basketball', 'KDTH: everything else'])], f=r'(?i)hs?g?bb|gbb|wendys|gwc', len=(70, 160), months=(11, 12, 1, 2, 3), nn=1, title=GAME,
@@ -406,7 +393,7 @@ def episodes(key, surveys=None):
                     day, named = (on, True) if on else day_of(s, it, file, day)
                     if s.get('days') is not None and (not day or weekday(day) not in s['days']):
                         continue
-                    if s.get('only') and day not in s['only']:
+                    if s.get('since') and (not day or day < s['since']):
                         continue
                     if s.get('yrs') and day and not s['yrs'][0] <= int(day[:4]) <= s['yrs'][1]:
                         continue

@@ -256,6 +256,7 @@ def hour_points(item, f, secs, title, cut, joins, h):
 
 TALK = 2620  # seconds of a night's show an hour of the slot holds, about, as Coast to Coast AM's own clock left it
 HALF, HALF_NEEDS = (1790, 1845), 200  # a break has the half hour's news if it's on before :31 and this long from :29:50 (src/engine/06-talk.js)
+ON_TIME, SHORT = 1800, 90  # the talk before it ends by the half hour (Matt's note of 25 Dec 2026, on one that ran 40 seconds past it) where that leaves no break under this
 LONGEST = 720  # seconds: no break is stretched past this for the half hour's news, or left longer in a recording of a station's own air
 
 
@@ -271,17 +272,17 @@ def load_breaks(path=BREAKS):
 
 def dues_of(lens, news=True):
     """Each segment's due in its hour, from :06 to :59, its breaks and the top of the hour's after it as near alike as they
-    come with one of them at the half hour, where its news goes; whatever the talk leaves where there's no room for that, or
-    where it would take a break longer than LONGEST. None is shorter than MIN_BREAK, the hour running over. An hour with
-    little talk ends sooner than :59, so that the top of the hour's break takes its share. With news False the half hour
-    isn't looked to."""
+    come with one of them at the half hour, where its news goes, the talk before it over by ON_TIME where it can be; whatever
+    the talk leaves where there's no room for that, or where it would take a break longer than LONGEST. None is shorter than
+    MIN_BREAK, the hour running over. An hour with little talk ends sooner than :59, so that the top of the hour's break takes
+    its share. With news False the half hour isn't looked to."""
     n, talk = len(lens) - 1, sum(lens)
     if n < 1:
         return [TOP_BACK] * len(lens)
     least_top = HOUR + TOP_BACK - LAST_END
     even = max(MIN_BREAK, min((HOUR - talk - least_top) / n, (HOUR - talk) / (n + 1)))
     want = max(even, least_top)  # and of the top of the hour's
-    best = (float('inf'), [even] * n)
+    best = (True, float('inf'), [even] * n)
     for k in range(n if news else 0):  # the break after segment k at the half hour: those before it alike, and those after it
         after = n - k - 1
         for before in range(MIN_BREAK, HOUR, 10) if k else (0,):
@@ -294,9 +295,10 @@ def dues_of(lens, news=True):
                     break
                 each = max(MIN_BREAK, min((even + left - want) / (1 + after), (left - least_top) / after)) if after else 0
                 cost = k * (before - even) ** 2 + (half - even) ** 2 + after * (each - even) ** 2 + (left - after * each - want) ** 2
-                best = min(best, (cost, [before] * k + [half] + [each] * after))
+                gaps = [before] * k + [half] + [each] * after
+                best = min(best, (end > ON_TIME or min(gaps) < SHORT, cost, gaps))
     due = [float(TOP_BACK)]
-    for length, gap in zip(lens, best[1], strict=False):
+    for length, gap in zip(lens, best[2], strict=False):
         due.append(due[-1] + length + gap)
     return [round(d) for d in due]
 
