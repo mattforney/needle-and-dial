@@ -584,7 +584,9 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   The words themselves aren't kept, only a mark for each sentence by which the same one is known
   in another recording. `tools/kotw_points.py` finds from those what isn't the show (its own station's commercials and
   the network's news) and the places between songs, telling talk from singing by how surely the recognizer heard the
-  words, how fast they came and the quiet between them (`spoken()`). Its findings are in `research/kotw/points.json`;
+  words, how fast they came and the quiet between them (`spoken()`). Dead air isn't the show either (`dead()`): some tapes
+  run on with nothing on them once their show is over, a bluegrass hour for two minutes and a half, and some have a hole
+  where a break was wiped. Its findings are in `research/kotw/points.json`;
   `heard.json` beside it has the calls made from the transcripts or by ear, which stand over them: a recording's breaks
   (`set`, below, or `cut`, to a second or so, the finder's put aside), where it ends (`end`), its first second's own
   time of day (`own`), a talk show's day of nothing but records (`records`), a place to stop, or one not to (`at`), and
