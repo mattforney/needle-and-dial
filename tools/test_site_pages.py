@@ -159,7 +159,8 @@ for s in TABLE['stations']:
         check(bool(row) == (f'<h2 id="{s["key"]}"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: on About or Credits too soon, or not in time")
         check(bool(row and '(from ' in row[0]) == ('On the air from ' in c) == (n == 1), f"{s['call']}, {n} weeks before its first: its date missing, or still there")
         if s.get('news'):
-            check((f"{s['call']}'s newscasts" in a) == ('id="sounders"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its newscasts there too soon, or not in time")
+            named = bool(re.search(rf"{s['call']}'s (and [A-Z]+'s )?newscasts", a))
+            check(named == ('id="sounders"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its newscasts there too soon, or not in time")
 # Where the code is, and its license: linked from About, and named at the top of the radio's page, which carries the code.
 top = (DIST / 'index.html').read_text(encoding='utf-8').split('<title>')[0]
 for url in ('https://github.com/mattforney/needle-and-dial', 'https://mozilla.org/MPL/2.0/'):

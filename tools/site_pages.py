@@ -153,13 +153,13 @@ def page(name, title, desc, body, listed):
 # ---- About -----------------------------------------------------------------------------------------------------------
 def about(k, pd, last):
     listed, rows = stations(k), []
-    news = next((s for s in listed if s.get('news')), None)  # the station whose newscasts are written for the site
+    news = ' and '.join(f"{esc(s['call'])}'s" for s in listed if s.get('news'))  # the stations whose newscasts are written for the site
     for band, label in BANDS:
         ss = [s for s in listed if s['band'] == band]
         rows.append(f'<tr><th class="band" colspan="3" scope="colgroup">{esc(label)}</th></tr>')
         rows += [f'<tr><td class="call">{esc(s["call"])} · {esc(flabel(s))}</td><td class="nm">{esc(name_of(s))}</td>'
                  f'<td class="fmt">{esc(s["fmt"].replace("{last}", str(last)))}{f" (from {since(s, k)})" if since(s, k) else ""}</td></tr>' for s in ss]
-    written = (f" So are {esc(news['call'])}'s newscasts: each day's are written as the news stood on the same date in 1999, from the reporting of the time, "
+    written = (f" So are {news} newscasts: each day's are written as the news stood on the same date in 1999, from the reporting of the time, "
                "and the radio's card marks them as written for the site.") if news else ''
     return f"""<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its stations keeps a format, as a real station does, and you tune them on a dial by hand.</p>
 <h2>The stations</h2>

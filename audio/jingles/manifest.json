@@ -675,13 +675,13 @@
      "legal": "legal-3",
      "text": "This is KOTW Ottumwa, Hometown Radio, eight-forty, serving Wapello County and the Des Moines River valley.",
      "file": "kotw/jingle-3.mp3",
-     "seconds": 8.54,
+     "seconds": 8.59,
      "voice": [
       0.5,
-      6.54
+      6.59
      ],
      "lufs": -20.4,
-     "approved": "2026-12-20"
+     "approved": "2026-12-25"
     }
    ]
   },

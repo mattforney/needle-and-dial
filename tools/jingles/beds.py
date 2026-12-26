@@ -23,6 +23,10 @@ archive.org; the results go to the bed-audition branch.
                                             OUT/sounders/<newscast>/<open>.mp3, and OUT/sounders/manifest.json,
                                             to copy into audio/sounders once heard
 
+jingles and sounders take a recording's folder after OUT (the voice-package branch, tools/voices/package.py), to mix its
+new takes of the IDs and opens before they're approved, so each is heard over its music, as it will air. What's kept goes
+into audio/jingles and audio/sounders with tools/jingles/approve.py.
+
 A bed has to be public domain in the US, both the recording and the music on it: a recording published in
 1925 or earlier (its year on the Archive, checked against the label where the Archive has none), music
 published in 1930 or earlier, or a recording released into the public domain (a CC0 or public-domain mark
@@ -531,16 +535,31 @@ def make(x, voice, vspan, kind):
     return mix(voice, vspan, part * (10 ** ((-20 - level) / 20)), kind)
 
 
-def jingles(out):
+def takes(recording=None):
+    """The stations' takes by station key, each clip with the folder its file is in ('at'): the approved ones, in
+    audio/announcements, and over them the new ones of a recording not heard yet, where one is given ('new')."""
+    own = os.path.join(ROOT, 'audio', 'announcements')
+    stations = {}
+    for at in filter(None, (own, recording)):
+        for st in json.load(open(os.path.join(at, 'manifest.json'), encoding='utf-8'))['stations']:
+            fresh = [{**c, 'at': at, **({} if at == own else {'new': True})} for c in st['clips'] if at == own or c.get('take') == 'new']
+            before = stations.get(st['key'], {}).get('clips', [])
+            ids = {c['id'] for c in fresh}
+            stations[st['key']] = {**st, 'clips': [c for c in before if c['id'] not in ids] + fresh}
+    return stations
+
+
+def jingles(out, recording=None):
     """Every legal ID of each station in tools/jingles/jingles.json over its picked bed, but for a station
-    whose jingles are already in audio/jingles. A line too long to keep its bed's last chord inside a
-    jingle's MAX_LEN gets none: the station airs it as the voice alone, in its turn (tools/build.py)."""
+    whose jingles are already in audio/jingles, of whose IDs only a recording's new takes are mixed. A line too long to
+    keep its bed's last chord inside a jingle's MAX_LEN gets none: the station airs it as the voice alone, in its turn
+    (tools/build.py)."""
     picks = json.load(open(os.path.join(ROOT, 'tools', 'jingles', 'jingles.json'), encoding='utf-8'))
-    ann = json.load(open(os.path.join(ROOT, 'audio', 'announcements', 'manifest.json'), encoding='utf-8'))
-    stations = {s['key']: s for s in ann['stations']}
+    stations = takes(recording)
     jm = os.path.join(ROOT, 'audio', 'jingles', 'manifest.json')
     stored = {s['key'] for s in json.load(open(jm, encoding='utf-8'))['stations']} if os.path.exists(jm) else set()
-    picks = {k: v for k, v in picks.items() if k not in stored}
+    legals = {k: [c for c in st['clips'] if c['kind'] == 'legal' and (k not in stored or c.get('new'))] for k, st in stations.items()}
+    picks = {k: v for k, v in picks.items() if k not in stored or legals.get(k)}
     # A bed picked for something other than the legal IDs (a newscast's sounder, KOTW's anthem: its 'for'), or for a
     # station with no voice yet (840's two until their announcers are cast, 10 Dec 2026), waits: it is mixed once its
     # voice is recorded, by the step that makes its kind.
@@ -558,14 +577,14 @@ def jingles(out):
         st = stations[key]
         x, _ = music_of(c, fetch(c, cache))
         entry = {'key': key, 'call': st['call'], 'name': st['name'], 'bed': {k: c[k] for k in c if k != 'band78'}, 'clips': []}
-        for legal in [k for k in st['clips'] if k['kind'] == 'legal']:
+        for legal in legals[key]:
             P, L, _, _ = plan(c['way'], legal['voice'])
             whole = P + legal['voice'][1] + (OUTRO if c['way'] == 'ending' else FADE_OUT + 0.2)
             if whole > MAX_LEN + 0.005:
                 entry.setdefault('voice_only', []).append({'legal': legal['id'], 'why': f"{whole:.2f} s with its bed, over the {MAX_LEN} s a jingle may run"})
                 print(key, legal['id'], 'too long for a bed:', round(whole, 2), 's')
                 continue
-            voice = decode(os.path.join(ROOT, 'audio', 'announcements', legal['file']))
+            voice = decode(os.path.join(legal['at'], legal['file']))
             jingle, _ = make(x, voice, legal['voice'], c['way'])
             n = legal['id'].split('-')[1]
             rel = f'{key}/jingle-{n}.mp3'
@@ -579,17 +598,16 @@ def jingles(out):
         json.dump(man, f, ensure_ascii=False, indent=1)
 
 
-def sounders(out):
+def sounders(out, recording=None):
     """Each newscast's opens over its sounder (Matt's picks of 10 Dec 2026, in the 840 doc; NND News Radio's of 21 Dec,
     as nobody names who wrote the fanfare it had before: audit D5): NND News Radio's tag over the end of its march, WEMP
     News' over the start of its drum cadence, the way its pick in tools/jingles/jingles.json names. A newscast is a news
     service in audio/announcements (fmt news: nnd, wempnews), its pick under the same key with what it's 'for'; every one
     of its approved opens is mixed, as a legal ID is over its jingle's bed, and keeps the take's id, so the page plays it
-    in the take's place (tools/build.py). A newscast whose sounders are already in audio/sounders, or with no opens
-    approved yet (KOTW News), waits."""
+    in the take's place (tools/build.py). A newscast whose sounders are already in audio/sounders waits, but for a
+    recording's new takes of its opens; so does one with no opens at all."""
     picks = json.load(open(os.path.join(ROOT, 'tools', 'jingles', 'jingles.json'), encoding='utf-8'))
-    ann = json.load(open(os.path.join(ROOT, 'audio', 'announcements', 'manifest.json'), encoding='utf-8'))
-    news = {s['key']: s for s in ann['stations'] if s.get('fmt') == 'news'}
+    news = {k: s for k, s in takes(recording).items() if s.get('fmt') == 'news'}
     sm = os.path.join(ROOT, 'audio', 'sounders', 'manifest.json')
     stored = {s['key'] for s in json.load(open(sm, encoding='utf-8'))['stations']} if os.path.exists(sm) else set()
     cache = os.path.join(tempfile.gettempdir(), 'beds-src')
@@ -598,16 +616,16 @@ def sounders(out):
     for key, c in picks.items():
         if 'sounder' not in (c.get('for') or ''):
             continue
-        opens = [x for x in (news[key]['clips'] if key in news else []) if x['kind'] == 'open' and x.get('approved')]
-        if key in stored or not opens:
-            print(f"sounders: {key} waits ({'its sounders are in audio/sounders' if key in stored else 'no opens approved yet'})")
+        opens = [x for x in (news[key]['clips'] if key in news else []) if x['kind'] == 'open' and (x.get('new') or x.get('approved') and key not in stored)]
+        if not opens:
+            print(f"sounders: {key} waits ({'its sounders are in audio/sounders' if key in stored else 'no opens approved yet, nor in a recording given'})")
             continue
         st = news[key]
         x, _ = music_of(c, fetch(c, cache))
         entry = {'key': key, 'call': st['call'], 'name': st['name'], 'bed': {k: c[k] for k in c if k not in ('band78', 'for')}, 'clips': []}
         for o in opens:
             P = plan(c['way'], o['voice'])[0]
-            mixed, _ = make(x, decode(os.path.join(ROOT, 'audio', 'announcements', o['file'])), o['voice'], c['way'])
+            mixed, _ = make(x, decode(os.path.join(o['at'], o['file'])), o['voice'], c['way'])
             rel = f"{key}/{o['id']}.mp3"
             write_mp3(mixed, os.path.join(out, 'sounders', rel))
             entry['clips'].append({'id': o['id'], 'text': o['text'], 'file': rel, 'seconds': round(len(mixed) / SR, 2),
@@ -663,5 +681,5 @@ def render(out):
 
 
 if __name__ == '__main__':
-    mode, out = sys.argv[1], sys.argv[2]
-    {'search': search, 'render': render, 'jingles': jingles, 'sounders': sounders}[mode](out)
+    mode, out, *more = sys.argv[1:]  # more: a recording's folder, for jingles and sounders
+    {'search': search, 'render': render, 'jingles': jingles, 'sounders': sounders}[mode](out, *more)

@@ -201,6 +201,19 @@ def voiced(x, every=60, lap=3):
     return [round(v / listen.SR, 2) for f in found for v in f]
 
 
+def told(model, x, voices, least=30):
+    """What's said in the voiced stretches of a sound, sentence by sentence (listen.sentences). The recognizer fails outright
+    where it thinks it has heard words in a scrap too short to time them (one of WKAC's hours, 25 Dec 2026): then each half
+    is heard by itself, down to `least` seconds, and only the piece with the scrap in it goes unheard."""
+    try:
+        return listen.sentences(model.transcribe(x, language='en', beam_size=1, condition_on_previous_text=False, clip_timestamps=voices, word_timestamps=True)[0])
+    except IndexError:
+        half, middle = len(voices) // 4 * 2, round(sum(voices[:2]) / 2, 2)
+        if half:
+            return told(model, x, voices[:half]) + told(model, x, voices[half:])
+        return told(model, x, [voices[0], middle]) + told(model, x, [middle, voices[1]]) if voices[1] - voices[0] > least else []
+
+
 def hear(listener, path, secs, lev, start=0, stop=None):
     """What's said in a file from start to stop: each sentence's [from, to, words, letters, clock], how it was said, and its
     line for the log."""
@@ -211,8 +224,7 @@ def hear(listener, path, secs, lev, start=0, stop=None):
         voices = voiced(x)
         if not voices:
             continue
-        said, _ = listener.model.transcribe(x, language='en', beam_size=1, condition_on_previous_text=False, clip_timestamps=voices, word_timestamps=True)
-        said = listen.sentences(said)
+        said = told(listener.model, x, voices)
         for k, (a, b, text, sure, over) in enumerate(said):
             text, then = listen.blot(text), said[k + 1] if k + 1 < len(said) else None
             pause = min(9.9, max(0.0, then[0] - b if then else min(listen.CHUNK, end - at) - b))

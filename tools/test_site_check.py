@@ -90,11 +90,11 @@ expect('a page that doesn\'t name its drafts', run(ALL, page(['2026-11-30', '202
        1, 'unpublished', 'doesn\'t name its draft of the week from 2026-11-30, the week from 2026-12-07')
 
 
-# A station on the air with no lineup next week (audit O15, 21 Dec 2026): WEMP, from its first week (src/stations.json),
-# when no run drafted its week. Everything else is on the site, so only this says it.
-WEMP = STARTS['wemp']
-BEFORE, AFTER = (week_date(date_week(WEMP) + n) for n in (-1, 1))
-QUIET, TALKS = '{"catalog":{"wemp":{"k":"wemp","sl":[]}}}', '{"catalog":{"wemp":{"k":"wemp","sl":[{"a":0}]}}}'
+# A station on the air with no lineup next week (audit O15, 21 Dec 2026): WEMP or KOTW, from its first week
+# (src/stations.json), when no run drafted its week. Everything else is on the site, so only this says it.
+def drafted(**lineups):
+    # a week's draft with a lineup for each of the two, but for those given here
+    return json.dumps({'catalog': {key: {'k': key, 'sl': lineups.get(key, [{'a': 0}])} for key in ('wemp', 'kotw')}})
 
 
 def night(monday):
@@ -102,15 +102,18 @@ def night(monday):
     return f'{datetime.date.fromisoformat(monday) - datetime.timedelta(days=1)}T21:37:00-05:00'
 
 
-def wemp_page(monday, body):
+def talk_page(monday, body):
     before = week_date(date_week(monday) - 1)
     return run([before, monday], page([before, monday], files=True, drafts={monday: snapshot_hash(body.encode())}), night(monday), bodies={monday: body})
 
 
-expect("WEMP's first week with no lineup", wemp_page(WEMP, QUIET), 1, 'silent', f'Next week ({WEMP}) is on the site with no lineup for WEMP', 'off the air all week', 'docs/runbook.md')
-expect("WEMP's second week with no catalog of its own", wemp_page(AFTER, '{"catalog":{}}'), 1, 'silent', 'no lineup for WEMP')
-expect("WEMP's first week with its lineup", wemp_page(WEMP, TALKS), 0, 'ok')
-expect("the week before WEMP's first", wemp_page(BEFORE, QUIET), 0, 'ok')
+for KEY in ('wemp', 'kotw'):
+    CALL, FIRST = KEY.upper(), STARTS[KEY]
+    expect(f"{CALL}'s first week with no lineup", talk_page(FIRST, drafted(**{KEY: []})), 1, 'silent', f'Next week ({FIRST}) is on the site with no lineup for {CALL}', 'off the air all week', 'docs/runbook.md')
+    expect(f"{CALL}'s first week with its lineup", talk_page(FIRST, drafted()), 0, 'ok')
+BEFORE, AFTER = week_date(date_week(min(STARTS['wemp'], STARTS['kotw'])) - 1), week_date(date_week(max(STARTS['wemp'], STARTS['kotw'])) + 1)
+expect('a week with no catalog of theirs', talk_page(AFTER, '{"catalog":{}}'), 1, 'silent', 'no lineup for WEMP or KOTW')
+expect('the week before their first', talk_page(BEFORE, drafted(wemp=[], kotw=[])), 0, 'ok')
 
 
 # A timed run acts only within 48 hours of next week (audit O10, 14 Dec 2026): one GitHub started at 05:07 UTC on
