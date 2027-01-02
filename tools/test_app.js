@@ -238,8 +238,10 @@ async function pages() {
   check('Tune in on Stations does too, and the pages\' top has no App', !then.left && at640.plays && at640.dial === 640 && at640.y < 60 && ctx.pages().length === windows && ways === 'Radio, About, Updates, Stations', [then, at640, ways]);
   await foot('about'); await comes('About');
 
-  await app.evaluate(() => { window.SKY.SLEEP.touched -= 3600; window.SKY.A.held = true; window.SKY.A.el.pause(); });
-  await until('the bar to say so', async () => /Paused/.test((await over(app)).bar)).catch(() => {}); const { bar } = await over(app);
+  // A recording just told to play says that it does a moment later, and the radio takes that for a press on the phone's own
+  // play button: a pause that came in between was undone by it (CI, 2 Jan 2027). So it's paused at each look until the bar says so.
+  await app.evaluate(() => { window.SKY.SLEEP.touched -= 3600; }); const pause = () => app.evaluate(() => { window.SKY.A.held = true; window.SKY.A.el.pause(); });
+  await until('the bar to say so', async () => /Paused/.test((await over(app)).bar) || (await pause(), false)).catch(() => {}); const { bar } = await over(app);
   // Each recording here is a second long, and at its end the player stands paused until the next one starts, a moment
   // later: a look in that moment took the radio for a paused one (CI, 30 Dec 2026). So it's looked at again until it plays.
   let woke; const plays = async () => { woke = await app.evaluate(() => ({ since: Date.now() / 1000 - window.SKY.SLEEP.touched, held: window.SKY.A.held, paused: window.SKY.A.el.paused })); return !woke.held && !woke.paused; };
@@ -302,8 +304,12 @@ self.addEventListener('message', (e) => { if (e.data) for (const t = Date.now();
   await sleep(2000);
   const how = await app.evaluate(async ([takes, part]) => {
     const records = () => performance.getEntriesByType('resource').filter((r) => r.name.startsWith('https://archive.org/download/') && r.initiatorType === 'audio').length, before = records();
+    // The second has a recording on with ten seconds or more of it to go: at the top of the hour most read their call letters
+    // first, and ask the Archive for nothing until they have (CI, 2 Jan 2027). One cut from a longer tape comes by its bytes.
+    const { SCH, STATIONS, clock, TUNED } = window.SKY, on = (x) => { const t = (Date.now() + clock.off + clock.shift) / 1000, c = SCH.at(x, t); return x !== TUNED && !!c.seg.f && !c.seg.cut && c.start + c.seg.d > t + 10; };
+    let S; for (const t = performance.now(); !(S = STATIONS.find(on)) && performance.now() - t < 20000;) await new Promise((r) => setTimeout(r, 250));
     navigator.serviceWorker.controller.postMessage(6000);
-    const S = window.SKY.STATIONS.find((x) => x.key === 'gramophone'), t0 = performance.now(), out = []; window.SKY.sweepTo(S.band, S.f, 1);
+    const t0 = performance.now(), out = []; window.SKY.sweepTo(S.band, S.f, 1);
     const ask = async (url, opt) => { try { return (await fetch(url, opt)).status; } catch (e) { return 'failed'; } };
     for (const [url, opt] of [['./?t=1', { method: 'HEAD' }], ['version.json?t=1', { cache: 'no-store' }], [takes[0]], [takes[1]], [part], ['icons/stations/whodunit.jpg'], ['https://archive.org/download/a/b.mp3', { mode: 'no-cors' }], ['https://cloudflareinsights.com/cdn-cgi/rum', { method: 'POST', mode: 'no-cors' }]]) out.push(await ask(url, opt));
     while (records() === before && performance.now() - t0 < 5000) await new Promise((r) => setTimeout(r, 50));
