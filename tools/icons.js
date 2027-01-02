@@ -152,7 +152,7 @@ for name, across in (("street", 1600), ("for-light", 800), ("for-dark", 800), ("
 const POST = { w: 1200, h: 600, band: 86 };
 const ALL = { across: 7, h: 200 }; // the welcome's: seven posters across and three down, and the site's own in what the stations leave of the last row
 const allAt = (i) => ({ x: Math.round((i % ALL.across) * POST.w / ALL.across), y: Math.floor(i / ALL.across) * ALL.h });
-const allWide = (i) => (i < STATIONS.length ? allAt(i % ALL.across + 1).x || POST.w : POST.w) - allAt(i).x;
+const allWide = (i, n) => (i < n ? allAt(i % ALL.across + 1).x || POST.w : POST.w) - allAt(i).x; // the nth is the site's own
 const TALLY = 'M3 1.5L3.6 13.5M7.9 1.5L7.7 13.5M11.7 1.5L12.5 13.5M17 1.5L16.1 13.5M1 11.5L20.2 3.5M25.6 1.5L26.2 13.5M30.5 1.5L30.3 13.5'; // seven, as the ticket has them (src/page/10-company.js)
 const POSTS = {
   rss: { mark: 'rss' },
@@ -163,11 +163,12 @@ const POSTS = {
   played: { mark: 'jukebox', say: '<h1 style="top:52px;font-size:118px">What<br>was that<br>song?</h1>' },
   // The time of a program to come, as the Radio Log has it: underlined, over the leaf of a calendar that says what a press of it does
   calendar: { mark: 'midnight', say: '<h1 style="top:34px;font-size:124px;line-height:1.02">Tonight<br>at <u>8:00</u></h1><svg style="position:absolute;left:234px;top:336px" width="117" height="117" viewBox="0 0 13 13" fill="currentColor"><path fill-rule="evenodd" d="M0 2h2.5v-2h2v2h4v-2h2v2h2.5v11h-13zM1.5 5.5v6h10v-6z"/></svg>' },
-  welcome: { all: true },
+  welcome: { all: '2027-01-11' }, // its day: a station that starts after it isn't there yet
   840: { on: [['kotw', '', 'Sunrise to sunset'], ['wemp', '', 'Sunset to sunrise']], plate: '840 <i>AM</i>' },
   land: { mark: 'fm945', say: '<h1 style="top:52px;font-size:170px">Hold<br>tight.</h1>' }, // what its DJs say to whoever is listening
   american: { mark: 'fm879', say: '<h1 style="top:46px;font-size:128px;line-height:.98">Tune in<br>tonight<br>at 11.</h1>' }, // WKOV's words, Yonkers, 23 September 1970
   dutch: { mark: 'am1562', say: '<h1 style="top:52px;font-size:124px">Uw radio<br>is niet<br>kapot.</h1>' }, // "your radio isn't broken", as its announcer says
+  kmart: { mark: 'shoppers', say: '<h1 style="top:52px;font-size:112px">Attention,<br>Kmart<br>shoppers.</h1>' },
   // The weather those stations give on the day itself, 11 January (weather/): the day's high, and what the air was full of
   weather: { on: [['whodunit', 'New York, 1954', '21°', 'snow'], ['storytime', 'New York, 1915', '36°'], ['mission', 'Houston, 1971', '77°', 'fog']] },
   launch: { mark: 'logo', say: '<h1>Needle<br>&amp; Dial</h1><p>Radio from the Internet Archive</p>' },
@@ -175,6 +176,8 @@ const POSTS = {
   'easter-840': { on: [['kotw', '', '840 AM'], ['wemp', '', '840 AM']], plate: 'April 4' },
 };
 const byKey = (key) => STATIONS.find((S) => S.key === key);
+const allOn = (P) => STATIONS.filter((S) => !(S.start > P.all));
+for (const name of Object.keys(POSTS)) if (byKey(name)) throw new Error(`a post's picture needs a name that isn't a station's key, as their prints share a folder: ${name}`);
 const lifted = (ink) => '#' + [1, 3, 5].map((i) => { const [a, b] = [ink, NIGHT].map((h) => parseInt(h.slice(i, i + 2), 16)); return Math.round(a + (b - a) * LIFT).toString(16).padStart(2, '0'); }).join(''); // as ndlib.lifted
 // Snow falling across a poster, w px wide, the same flakes every time, and none on the line under its call letters, which is
 // too small to be read through them. (Fog is printed with it: tools/posters.py.)
@@ -187,11 +190,11 @@ function postCard(name, night) {
   const P = POSTS[name], end = night ? '-night' : '', paper = night ? NIGHT : PAPER, pic = (f) => `url(${data('image/png', SHEETS, f + end + '.png')})`;
   const inks = (S) => (night ? { ground: S.inks[3], call: lifted(S.inks[0]), key: lifted(S.inks[0]) } : { ground: S.inks[0], call: S.inks[S.lead || 1], key: S.inks[3] });
   const letters = (S) => `background:${inks(S).call};-webkit-mask-image:url(${data('image/svg+xml', ROOT, 'posters', S.key + '-call.svg')})`;
-  const on = P.all ? [...STATIONS.map((S) => [S.key]), ['logo']] : (P.on || []).map((x) => (Array.isArray(x) ? x : [x, '', String(byKey(x).f)])).map(([key, say, ...x]) => [key, say || (P.on && P.on.length < 4 ? nameOf(byKey(key)) : ''), ...x]);
-  const w = POST.w / on.length, few = on.length < 4, name1 = allWide(STATIONS.length) - 200; // the room beside the logo in the welcome's last tile
+  const on = P.all ? [...allOn(P).map((S) => [S.key]), ['logo']] : (P.on || []).map((x) => (Array.isArray(x) ? x : [x, '', String(byKey(x).f)])).map(([key, say, ...x]) => [key, say || (P.on && P.on.length < 4 ? nameOf(byKey(key)) : ''), ...x]);
+  const w = POST.w / on.length, few = on.length < 4, name1 = P.all ? allWide(on.length - 1, on.length - 1) - 200 : 0; // the room beside the logo in the welcome's last tile
   const one = byKey(P.mark); // whose poster it is, where it's a station's
   const body = P.mark ? `<div class="mark" style="background:${pic(name)}${one ? `;color:${inks(one).key}` : ''}">${P.say || ''}${one ? `<i class="call" style="${letters(one)}"></i>` : ''}</div>`
-    : P.all ? on.map(([key], i) => `<div class="tile" style="left:${allAt(i).x}px;top:${allAt(i).y}px;width:${allWide(i)}px;background:${pic(`${name}-${key}`)}">${key !== 'logo' ? `<i class="call" style="${letters(byKey(key))}"></i>` : name1 > 100 ? `<b style="font-size:${Math.round(name1 / 4.4)}px">Needle<br>&amp; Dial</b>` : ''}</div>`).join('')
+    : P.all ? on.map(([key], i) => `<div class="tile" style="left:${allAt(i).x}px;top:${allAt(i).y}px;width:${allWide(i, on.length - 1)}px;background:${pic(`${name}-${key}`)}">${key !== 'logo' ? `<i class="call" style="${letters(byKey(key))}"></i>` : name1 > 100 ? `<b style="font-size:${Math.round(name1 / 4.4)}px">Needle<br>&amp; Dial</b>` : ''}</div>`).join('')
       : on.map(([key, say, foot, kind], i) => { const S = byKey(key), I = inks(S); return `<div class="col" style="left:${i * w}px;color:${I.key};background:${pic(`${name}-${key}`)}">${kind === 'snow' ? snow(w, paper) : ''}<i class="call" style="${letters(S)}"></i><b>${say}</b><span style="background:${I.key};color:${I.ground}">${esc(foot)}</span></div>`; }).join('') + (P.plate ? `<div class="plate" style="background:${paper};color:${byKey(on[0][0]).inks[3]}">${P.plate}</div>` : '');
   return `<!doctype html><meta charset="utf-8"><style>${TYPE}
 body{width:${POST.w}px;height:${POST.h}px}.col,.tile{position:absolute;overflow:hidden}.call{position:absolute;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}
@@ -208,7 +211,7 @@ body{width:${POST.w}px;height:${POST.h}px}.col,.tile{position:absolute;overflow:
 function postPrints(name, night) {
   const P = POSTS[name], end = night ? '-night' : '', foot = POST.h - POST.band;
   if (P.mark) return [[name + end, P.mark, [POST.w, POST.h], P.mark === 'rss' ? [340, 40, 520] : [652, 34, 520], 8, night, false]];
-  if (P.all) return [...STATIONS.map((S) => S.key), 'logo'].map((key, i) => [`${name}-${key}${end}`, key, [allWide(i), ALL.h], key === 'logo' ? [14, 14, 172] : [7, 42, 158], 4, night, false]);
+  if (P.all) return [...allOn(P).map((S) => S.key), 'logo'].map((key, i, all) => [`${name}-${key}${end}`, key, [allWide(i, all.length - 1), ALL.h], key === 'logo' ? [14, 14, 172] : [7, 42, 158], 4, night, false]);
   const w = POST.w / P.on.length, side = Math.min(w - 8, 318); // under its two lines of lettering
   return P.on.map((x) => (Array.isArray(x) ? x : [x])).map(([key, , , sky]) => [`${name}-${key}${end}`, key, [w, POST.h], [(w - side) / 2, foot - side * .994, side], side > 300 ? 6 : 4.8, night, sky === 'fog']);
 }

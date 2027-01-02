@@ -763,9 +763,17 @@ def days_of(ds):
     return f'{ds[0]}, and {len(ds) - 1} more'
 
 
-def of_whom(show, free):
-    """What follows a talk station's show's name: whose it is, or where it's from."""
-    return ', ' + show['a'] if free else ', ' + show['of'] if 'a' not in show else '' if show['a'].split()[-1] in show['n'] else ' with ' + show['a']
+def of_whom(show, station):
+    """What follows a talk station's show's name: whose it is, or where it's from. Of a shop whose tapes play (107.9), its name
+    says enough, and a day of radio among them was somewhere."""
+    if station.get('tapes'):
+        return ', ' + show['a'] if 'a' in show and 'w' not in show else ''
+    return ', ' + show['a'] if station.get('free') else ', ' + show['of'] if 'a' not in show else '' if show['a'].split()[-1] in show['n'] else ' with ' + show['a']
+
+
+def whole(title):
+    """A tape's title without which part of it a recording is: "The May tape, part 2"."""
+    return re.sub(r', (?:part|track|side|hour) \d.*', '', title)
 
 
 def uploads(key, c):
@@ -810,18 +818,19 @@ def uploads(key, c):
             for e in x['e']:
                 add(x['i'], e.split('|')[2])
     elif 'weeks' in c:  # a talk station's (ndlib.talk_week): each show, by its name and its host or where it's from, and the days of it that air
-        days, free = {}, any(s.get('free') for s in TABLE['stations'] if s['key'] == key)  # a pirate's shows (87.9, 558) are other pirates', each with where it was
+        days, st = {}, next((s for s in TABLE['stations'] if s['key'] == key), {})  # a pirate's shows (87.9, 558) are other pirates', each with where it was
         for slot in (x for _, w in sorted(c['weeks'].items()) for x in w):
             show = c['sh'][slot['sh']]
             for p in slot['p']:
-                days.setdefault((p['i'], show['n'] + of_whom(show, free)), set()).add(p.get('dt') or slot.get('dt') or '')  # a recording may have a date of its own
+                name = show['n'] + of_whom(show, st) + (f": {whole(p['e'].split('|')[2])}" if st.get('tapes') else '')  # a shop's, by the tape's name too
+                days.setdefault((p['i'], name), set()).add(p.get('dt') or slot.get('dt') or '')  # a recording may have a date of its own
         for (i, show), ds in days.items():
             on = days_of(ds)
-            add(i, show + (': ' + on if on else ''))
+            add(i, show + ((f' ({on})' if st.get('tapes') else ': ' + on) if on else ''))
         for x in c.get('so', []) + c.get('sf', []):  # a daytimer's sign-on and sign-off
             for e in x['e']:
                 add(x['i'], e.split('|')[2])
-        for i, whose in spots(c.get('fl', []), 'short piece' if free else 'commercial'):  # and what its breaks play
+        for i, whose in spots(c.get('fl', []), 'short piece' if st.get('free') else 'announcement' if st.get('tapes') else 'commercial'):  # and what its breaks play
             add(i, whose)
     elif key == 'ads':  # the old-time radio stations' commercials
         for i, whose in spots([{'i': c['i'], 'k': 'ad', 'e': c['e']}] + c.get('fl', [])):
@@ -841,7 +850,7 @@ def spots(runs, ad='commercial'):
         ys = sorted({p[3] for p in es if len(p) > 3 and p[3]})
         when = f", {' to '.join(dict.fromkeys(taped(y) for y in (ys[0], ys[-1])))}" if ys else ''
         whose = [p[2].split(': ')[0] for p in es if len(p) > 2]
-        out.append((i, (f'{what.capitalize()}s' if len(es) > 1 else f'A {what}') + when + (f': {short(whose, 3)}' if whose else '')))
+        out.append((i, (f'{what.capitalize()}s' if len(es) > 1 else f"A{'n' if what[0] == 'a' else ''} {what}") + when + (f': {short(whose, 3)}' if whose else '')))
     return out
 
 
@@ -1010,7 +1019,7 @@ def programs(key, c, kind=None):
 def on_the_day(s, c, days, named):
     """A talk station's programs for a holiday, which are in its weeks with all its others: the shows made on the holiday, or
     named for it, that it plays within a week or so of it. In the form of programs()."""
-    recs, free = {}, s.get('free')
+    recs = {}
     for week, slots in sorted(c['weeks'].items()):
         for slot in slots:
             on = datetime.date.fromisoformat(week) + datetime.timedelta(slot['a'] // 86400)
@@ -1020,7 +1029,7 @@ def on_the_day(s, c, days, named):
             for p in slot['p']:
                 made, title = p.get('dt') or slot.get('dt') or '', p['e'].split('|')[2]
                 if re.search(named, f"{show['n']} {title}") or re.fullmatch(r'\d{4}-(?!00)\d\d-(?!00)\d\d', made) and datetime.date.fromisoformat(made) in days(int(made[:4])):
-                    recs.setdefault((show['n'] + ('' if free else of_whom(show, free)), p['i']), []).append((title, taped(made)))
+                    recs.setdefault((show['n'] + ('' if s.get('free') else of_whom(show, s)), p['i']), []).append((title, taped(made)))
     return {(name, i): told(name, rs) for (name, i), rs in recs.items()}
 
 

@@ -237,11 +237,15 @@ const fmtT = (s) => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 
 // the legal ID at :00 exactly each hour it's on the air, none anywhere else, and no recording running past the end of
 // its stretch. A daytimer (sun 'day') is off the air from sunset to sunrise, and its sign-on and sign-off stand for the
 // hour's ID when they take its top (tools/test_sun.js frames its days). A pirate (S.free: 87.9, 558) owes no legal ID, and
-// a recording runs over any top of the hour.
+// a recording runs over any top of the hour. So does a shop's tape (S.tapes: 107.9), but its station has a license: the
+// legal ID is near every hour, in an introduction or over the tape (sid), within the five minutes research/shoppers/build.py
+// looks for a pause in.
+const TAPE_ID = 300 + 15;
 function talkAudit(label, S, segs, stats) {
   const fails = [], L = lenOf(segs), at = (x) => segs.find((g) => g.s <= x && x < g.s + g.d);
   const onAir = (x) => { const g = at(Math.min(Math.max(x, 0), L - 1)); return !!g && !['off', 'signon', 'signoff'].includes(g.k); };
-  for (let H = 0; H < (S.free ? 0 : L); H += HOUR) if (onAir(H - 1) && onAir(H) && !segs.some((g) => g.k === 'id' && g.s === H)) fails.push(`no legal ID at ${fmtT(H)}`);
+  const soft = S.tapes ? segs.flatMap((g) => (g.fr ? [g.s] : []).concat((g.sid || []).map(([off]) => g.s + off))) : [];
+  for (let H = 0; H < (S.free ? 0 : L); H += HOUR) if (onAir(H - 1) && onAir(H) && !(S.tapes ? soft.some((x) => Math.abs(x - H) <= TAPE_ID) : segs.some((g) => g.k === 'id' && g.s === H))) fails.push(`no legal ID at ${fmtT(H)}`);
   segs.forEach((g) => {
     if (g.k === 'id' && g.s % HOUR) fails.push(`legal ID away from the top of the hour at ${fmtT(g.s)}`);
     if (g.f && g.out != null && Math.ceil(g.out - (g.skip || 0) + (g.lead || 0)) < g.d - 1) fails.push(`${g.f} at ${fmtT(g.s)} is given ${g.d} s for ${Math.round(g.out - (g.skip || 0))} s of sound`);
@@ -250,7 +254,7 @@ function talkAudit(label, S, segs, stats) {
     let run = 0, longest = 0, filler = 0;
     for (const g of segs) { if (g.k === 'ad' || g.k === 'psa' || g.k === 'interval') { run += g.d; filler += g.d; longest = Math.max(longest, run); } else if (g.k === 'prog') run = 0; }
     const ints = segs.filter((g) => g.k === 'interval').map((g) => g.d);
-    Object.assign(stats, { programs: segs.filter((g) => g.k === 'prog' && (!g.pi || g.joined)).length, long: 0, filler: filler / L, longest, worstID: { dev: 0, at: 0 }, intervals: ints.length, maxInterval: Math.max(0, ...ints), imaging: segs.filter((g) => g.k === 'imaging').length, soft: 0 });
+    Object.assign(stats, { programs: segs.filter((g) => g.k === 'prog' && (!g.pi || g.joined)).length, long: 0, filler: filler / L, longest, worstID: { dev: 0, at: 0 }, intervals: ints.length, maxInterval: Math.max(0, ...ints), imaging: segs.filter((g) => g.k === 'imaging').length, soft: soft.length });
   }
   for (const f of fails.slice(0, 5)) bad(`${label}: ${f}`);
   if (fails.length > 5) bad(`${label}: ${fails.length - 5} more`);
@@ -399,11 +403,11 @@ for (const S of STATIONS) {
 }
 // No filler runs past a minute: the interval signal is a station's dead air. A station still being built (BUILDING) is
 // let off, and says so; once it has none past a minute, the test says to take it off the list.
-// A pirate (S.free: 87.9, 558) has each week laid out to its own length, so a week's lineup played in November's long one, as
-// the checks below do, leaves its last hour empty (laidTo): what comes before that counts.
+// A pirate (S.free: 87.9, 558) has each week laid out to its own length, and so have the shops' tapes (S.tapes), so a week's
+// lineup played in November's long one, as the checks below do, leaves its last hour empty (laidTo): what comes before that counts.
 const MAX_FILLER = 60;
 const OWN_LEN = weekLen(weekAt((process.env.ND_NOW ? Date.parse(process.env.ND_NOW) : Date.now()) / 1000) + 1); // the length of the week the catalog's lineups are for: next week's, by the clock
-const laidTo = (S, segs) => (S.free && lenOf(segs) > OWN_LEN ? Math.max(0, ...segs.filter((g) => g.k === 'prog').map((g) => g.s + g.d)) : Infinity);
+const laidTo = (S, segs) => ((S.free || S.tapes) && lenOf(segs) > OWN_LEN ? Math.max(0, ...segs.filter((g) => g.k === 'prog').map((g) => g.s + g.d)) : Infinity);
 for (const S of STATIONS) {
   const long = [0, 1].flatMap((w) => { const segs = w ? build(S, 1, P) : all[S.key]; return segs.filter((g) => g.k === 'interval' && g.d > MAX_FILLER && g.s < laidTo(S, segs)).map((g) => ({ w, g })); });
   if (BUILDING[S.key]) { if (long.length) console.log(`NOTE ${S.call}: still being built (${BUILDING[S.key]}), so the interval signal takes the hours its grid leaves empty`); else bad(`${S.call} has no interval signal past a minute now: take it off BUILDING`); continue; }
@@ -412,16 +416,18 @@ for (const S of STATIONS) {
 // determinism
 for (const S of STATIONS) { const a = JSON.stringify(build(S, 0, P)), b = JSON.stringify(all[S.key]); if (a !== b) bad(S.key + ' not deterministic'); }
 // week-to-week variety
-const laidOut = (S) => S.free && S.type === 'talk'; // 558, 87.9, 94.5 and 1562; 6925's programs go by turns
+const laidOut = (S) => (S.free || S.tapes) && S.type === 'talk'; // 558, 87.9, 94.5 and 1562, and 107.9; 6925's programs go by turns
 for (const S of STATIONS) { if (laidOut(S)) continue; const w1 = build(S, 1, P); const same = w1.length === all[S.key].length && w1.every((g, i) => g.f === all[S.key][i].f); if (same) bad(S.key + ' week 1 identical to week 0'); }
 // Theirs is in the lineups themselves, of which this catalog has one each: played in both weeks above, it's the same tapes, and
 // where they leave nothing to fill, the same to the last piece (94.5's of 15 March 2027). So they're held to their whole year, by
 // how much of each week's time the week before had too: one of 1562's tapes can be a day of programs, on in different weeks.
+// But the shops' Christmas tapes come round every few days from Thanksgiving on, as they did in the stores.
+const SHOPS_CHRISTMAS = (S, w) => S.tapes && w.slice(5) > '11-22' && w.slice(5) <= '12-27';
 for (const S of STATIONS.filter(laidOut)) {
   const { weeks } = JSON.parse(fs.readFileSync(`${__dirname}/../catalog/${S.key}.json`, 'utf8')), mondays = Object.keys(weeks).sort();
   const airs = (w) => weeks[w].flatMap((sl) => sl.p.map((p) => { const [f, secs, , from, to] = p.e.split('|'); return { f: p.i + '/' + f, a: +(from || 0), z: +(to || secs) }; }));
   const both = (was, x) => was.reduce((n, y) => n + (y.f === x.f ? Math.max(0, Math.min(x.z, y.z) - Math.max(x.a, y.a)) : 0), 0);
-  const again = mondays.slice(1).map((w, i) => { const was = airs(mondays[i]), on = airs(w); return [w, on.reduce((n, x) => n + both(was, x), 0) / on.reduce((n, x) => n + x.z - x.a, 0)]; }).filter(([, part]) => part > 1 / 20);
+  const again = mondays.slice(1).map((w, i) => { const was = airs(mondays[i]), on = airs(w); return [w, on.reduce((n, x) => n + both(was, x), 0) / on.reduce((n, x) => n + x.z - x.a, 0)]; }).filter(([w, part]) => part > 1 / 20 && !SHOPS_CHRISTMAS(S, w));
   if (mondays.length < 2 || again.length) bad(`${S.key}: ${mondays.length} weeks laid out, and the week before had a part of these too: ${again.map(([w, part]) => `${Math.round(part * 100)}% of the week of ${w}`).join(', ')}`);
 }
 // scheduler API at a few instants
