@@ -1,0 +1,3500 @@
+{
+ "city": "New York",
+ "lufs": -20.0,
+ "speed": 1.0,
+ "stations": [
+  {
+   "key": "shoppers",
+   "call": "WSVR",
+   "name": "Aisle Seven",
+   "band": "FM",
+   "f": "107.9",
+   "fmt": "Kmart’s in-store tapes, Muzak and mall music",
+   "voice": "af_jessica",
+   "freq": "one-oh-seven point nine",
+   "city": "Garden City",
+   "clips": [
+    {
+     "kind": "legal",
+     "text": "WSVR Garden City. Aisle Seven, one-oh-seven point nine.",
+     "id": "legal-1",
+     "spoken": "W S V R Garden City. Aisle Seven, one-oh-seven point nine.",
+     "file": "shoppers/legal-1.mp3",
+     "seconds": 4.85,
+     "voice": [
+      0.41,
+      4.13
+     ],
+     "raw_lufs": -25.4,
+     "phonemes": "dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi. ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "legal",
+     "text": "Aisle Seven, one-oh-seven point nine. WSVR Garden City.",
+     "id": "legal-2",
+     "spoken": "Aisle Seven, one-oh-seven point nine. W S V R Garden City.",
+     "file": "shoppers/legal-2.mp3",
+     "seconds": 4.85,
+     "voice": [
+      0.43,
+      4.16
+     ],
+     "raw_lufs": -25.3,
+     "phonemes": "ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn. dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "legal",
+     "text": "This is WSVR Garden City, Aisle Seven, one-oh-seven point nine. Thank you for shopping with us.",
+     "id": "legal-3",
+     "spoken": "This is W S V R Garden City, Aisle Seven, one-oh-seven point nine. Thank you for shopping with us.",
+     "file": "shoppers/legal-3.mp3",
+     "seconds": 6.47,
+     "voice": [
+      0.41,
+      5.82
+     ],
+     "raw_lufs": -25.5,
+     "phonemes": "ðˌɪs ɪz dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi, ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn. θˈæŋk ju fɔɹ ʃˈɑpɪŋ wɪð ˌʌs.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "text": "The store closed years ago. The tape is still running. Aisle Seven, one-oh-seven point nine.",
+     "id": "sweeper-1",
+     "spoken": "The store closed years ago. The tape is still running. Aisle Seven, one-oh-seven point nine.",
+     "file": "shoppers/sweeper-1.mp3",
+     "seconds": 5.45,
+     "voice": [
+      0.41,
+      4.75
+     ],
+     "raw_lufs": -25.2,
+     "phonemes": "ðə stˈɔɹ klˈOzd jˈɪɹz əɡˈO. ðə tˈAp ɪz stˈɪl ɹˈʌnɪŋ. ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "text": "Cleanup on Aisle Seven, one-oh-seven point nine.",
+     "id": "sweeper-2",
+     "spoken": "Cleanup on Aisle Seven, one-oh-seven point nine.",
+     "file": "shoppers/sweeper-2.mp3",
+     "seconds": 3.62,
+     "voice": [
+      0.42,
+      2.96
+     ],
+     "raw_lufs": -25.1,
+     "phonemes": "klˈinˌʌp ˌɔn ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "text": "Would the owner of a brown station wagon please go to the parking lot? Your lights are on. Aisle Seven, one-oh-seven point nine.",
+     "id": "sweeper-3",
+     "spoken": "Would the owner of a brown station wagon please go to the parking lot? Your lights are on. Aisle Seven, one-oh-seven point nine.",
+     "file": "shoppers/sweeper-3.mp3",
+     "seconds": 7.35,
+     "voice": [
+      0.42,
+      6.64
+     ],
+     "raw_lufs": -25.4,
+     "phonemes": "wˌʊd ði ˈOnəɹ ʌv ɐ bɹˈWn stˈAʃən wˈæɡᵊn plˈiz ɡˌO tə ðə pˈɑɹkɪŋ lˈɑt? jˌʊɹ lˈIts ɑɹ ˌɔn. ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "text": "Kmart, the Gap, Muzak, and the dentist's waiting room. Aisle Seven, one-oh-seven point nine.",
+     "id": "sweeper-4",
+     "spoken": "Kmart, the Gap, Muzak, and the dentist's waiting room. Aisle Seven, one-oh-seven point nine.",
+     "file": "shoppers/sweeper-4.mp3",
+     "seconds": 5.95,
+     "voice": [
+      0.42,
+      5.25
+     ],
+     "raw_lufs": -24.9,
+     "phonemes": "kˈAmˈɑɹt, ðə ɡˈæp, mjˈuzæk, ænd ðə dˈɛntɪsts wˈATɪŋ ɹˈum. ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "text": "A lost child is waiting at the service desk. He's forty-nine, and he likes the music. Aisle Seven, one-oh-seven point nine.",
+     "id": "sweeper-5",
+     "spoken": "A lost child is waiting at the service desk. He's forty-nine, and he likes the music. Aisle Seven, one-oh-seven point nine.",
+     "file": "shoppers/sweeper-5.mp3",
+     "seconds": 7.4,
+     "voice": [
+      0.42,
+      6.7
+     ],
+     "raw_lufs": -24.9,
+     "phonemes": "ɐ lˈɔst ʧˈIld ɪz wˈATɪŋ æt ðə sˈɜɹvəs dˈɛsk. hˌiz fˈɔɹTinˌIn, ænd hi lˈIks ðə mjˈuzɪk. ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "sweeper",
+     "text": "Take your time. We never announce that we're closing. Aisle Seven, one-oh-seven point nine.",
+     "id": "sweeper-6",
+     "spoken": "Take your time. We never announce that we're closing. Aisle Seven, one-oh-seven point nine.",
+     "file": "shoppers/sweeper-6.mp3",
+     "seconds": 5.45,
+     "voice": [
+      0.43,
+      4.75
+     ],
+     "raw_lufs": -25.1,
+     "phonemes": "tˈAk jʊɹ tˈIm. wˌi nˈɛvəɹ ənˈWns ðæt wɪɹ klˈOzɪŋ. ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "promo",
+     "promo": "kmart",
+     "zone": "et",
+     "text": "Kmart's own tapes, announcements and all: every day at noon and six Eastern, and all day Saturday. Aisle Seven, one-oh-seven point nine.",
+     "id": "promo-kmart-et",
+     "spoken": "Kmart's own tapes, announcements and all: every day at noon and six Eastern, and all day Saturday. Aisle Seven, one-oh-seven point nine.",
+     "file": "shoppers/promo-kmart-et.mp3",
+     "seconds": 7.97,
+     "voice": [
+      0.41,
+      7.27
+     ],
+     "raw_lufs": -25.2,
+     "phonemes": "kˈAmˈɑɹts ˈOn tˈAps, ənˈWnsmənts ænd ˈɔl: ˈɛvəɹi dˈA æt nˈun ænd sˈɪks ˈistəɹn, ænd ˈɔl dˈA sˈæTəɹdˌA. ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "promo",
+     "promo": "kmart",
+     "zone": "ct",
+     "text": "Kmart's own tapes, announcements and all: every day at eleven and five, and all day Saturday. Aisle Seven, one-oh-seven point nine.",
+     "id": "promo-kmart-ct",
+     "spoken": "Kmart's own tapes, announcements and all: every day at eleven and five, and all day Saturday. Aisle Seven, one-oh-seven point nine.",
+     "file": "shoppers/promo-kmart-ct.mp3",
+     "seconds": 7.75,
+     "voice": [
+      0.41,
+      7.05
+     ],
+     "raw_lufs": -25.4,
+     "phonemes": "kˈAmˈɑɹts ˈOn tˈAps, ənˈWnsmənts ænd ˈɔl: ˈɛvəɹi dˈA æt əlˈɛvᵊn ænd fˈIv, ænd ˈɔl dˈA sˈæTəɹdˌA. ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "promo",
+     "promo": "kmart",
+     "zone": "mt",
+     "text": "Kmart's own tapes, announcements and all: every day at ten and four, and all day Saturday. Aisle Seven, one-oh-seven point nine.",
+     "id": "promo-kmart-mt",
+     "spoken": "Kmart's own tapes, announcements and all: every day at ten and four, and all day Saturday. Aisle Seven, one-oh-seven point nine.",
+     "file": "shoppers/promo-kmart-mt.mp3",
+     "seconds": 7.5,
+     "voice": [
+      0.41,
+      6.8
+     ],
+     "raw_lufs": -25.3,
+     "phonemes": "kˈAmˈɑɹts ˈOn tˈAps, ənˈWnsmənts ænd ˈɔl: ˈɛvəɹi dˈA æt tˈɛn ænd fˈɔɹ, ænd ˈɔl dˈA sˈæTəɹdˌA. ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "promo",
+     "promo": "kmart",
+     "zone": "pt",
+     "text": "Kmart's own tapes, announcements and all: every day at nine and three, and all day Saturday. Aisle Seven, one-oh-seven point nine.",
+     "id": "promo-kmart-pt",
+     "spoken": "Kmart's own tapes, announcements and all: every day at nine and three, and all day Saturday. Aisle Seven, one-oh-seven point nine.",
+     "file": "shoppers/promo-kmart-pt.mp3",
+     "seconds": 7.47,
+     "voice": [
+      0.41,
+      6.77
+     ],
+     "raw_lufs": -25.4,
+     "phonemes": "kˈAmˈɑɹts ˈOn tˈAps, ənˈWnsmənts ænd ˈɔl: ˈɛvəɹi dˈA æt nˈIn ænd θɹˈi, ænd ˈɔl dˈA sˈæTəɹdˌA. ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "trouble",
+     "text": "Aisle Seven, one-oh-seven point nine. We're experiencing technical difficulties. Please stand by.",
+     "id": "trouble",
+     "spoken": "Aisle Seven, one-oh-seven point nine. We're experiencing technical difficulties. Please stand by.",
+     "file": "shoppers/trouble.mp3",
+     "seconds": 6.1,
+     "voice": [
+      0.43,
+      5.4
+     ],
+     "raw_lufs": -25.5,
+     "phonemes": "ˈIl sˈɛvən, wˈʌnˌOsˈɛvən pˈYnt nˈIn. wˌɪɹ ɛkspˈiəɹiənsɪŋ tˈɛknəkᵊl dˈɪfəkəltiz. plˈiz stˈænd bˈI.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kmart",
+     "text": "From Kmart,",
+     "id": "from-kmart",
+     "spoken": "From Kmart,",
+     "file": "shoppers/from-kmart.mp3",
+     "seconds": 1.8,
+     "voice": [
+      0.37,
+      1.37
+     ],
+     "raw_lufs": -23.5,
+     "phonemes": "fɹˌʌm kˈAmˈɑɹt,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kresge",
+     "text": "From S.S. Kresge's dime stores,",
+     "id": "from-kresge",
+     "spoken": "From S.S. [Kresge's](/kɹˈɛzɡiz/) dime stores,",
+     "file": "shoppers/from-kresge.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.39,
+      2.32
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "fɹˌʌm ˌɛsˈɛs kɹˈɛzɡiz dˈIm stˈɔɹz,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kresge-xmas",
+     "text": "Christmas music from S.S. Kresge's dime stores,",
+     "id": "from-kresge-xmas",
+     "spoken": "Christmas music from S.S. [Kresge's](/kɹˈɛzɡiz/) dime stores,",
+     "file": "shoppers/from-kresge-xmas.mp3",
+     "seconds": 3.77,
+     "voice": [
+      0.42,
+      3.12
+     ],
+     "raw_lufs": -24.8,
+     "phonemes": "kɹˈɪsməs mjˈuzɪk fɹʌm ˌɛsˈɛs kɹˈɛzɡiz dˈIm stˈɔɹz,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kresge-training",
+     "text": "From S.S. Kresge's staff training,",
+     "id": "from-kresge-training",
+     "spoken": "From S.S. [Kresge's](/kɹˈɛzɡiz/) staff training,",
+     "file": "shoppers/from-kresge-training.mp3",
+     "seconds": 2.92,
+     "voice": [
+      0.38,
+      2.33
+     ],
+     "raw_lufs": -24.0,
+     "phonemes": "fɹˌʌm ˌɛsˈɛs kɹˈɛzɡiz stˈæf tɹˈAnɪŋ,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "gap",
+     "text": "From the Gap,",
+     "id": "from-gap",
+     "spoken": "From the Gap,",
+     "file": "shoppers/from-gap.mp3",
+     "seconds": 1.45,
+     "voice": [
+      0.35,
+      1.22
+     ],
+     "raw_lufs": -23.9,
+     "phonemes": "fɹˌʌm ðə ɡˈæp,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "gapkids",
+     "text": "From Gap Kids,",
+     "id": "from-gapkids",
+     "spoken": "From Gap Kids,",
+     "file": "shoppers/from-gapkids.mp3",
+     "seconds": 1.6,
+     "voice": [
+      0.36,
+      1.29
+     ],
+     "raw_lufs": -23.5,
+     "phonemes": "fɹˌʌm ɡˈæp kˈɪdz,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "babygap",
+     "text": "From Baby Gap,",
+     "id": "from-babygap",
+     "spoken": "From Baby Gap,",
+     "file": "shoppers/from-babygap.mp3",
+     "seconds": 1.82,
+     "voice": [
+      0.37,
+      1.45
+     ],
+     "raw_lufs": -23.6,
+     "phonemes": "fɹˌʌm bˈAbi ɡˈæp,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "gapbody",
+     "text": "From Gap Body,",
+     "id": "from-gapbody",
+     "spoken": "From Gap Body,",
+     "file": "shoppers/from-gapbody.mp3",
+     "seconds": 1.75,
+     "voice": [
+      0.36,
+      1.38
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "fɹˌʌm ɡˈæp bˈɑdi,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "banana",
+     "text": "From Banana Republic,",
+     "id": "from-banana",
+     "spoken": "From Banana Republic,",
+     "file": "shoppers/from-banana.mp3",
+     "seconds": 2.38,
+     "voice": [
+      0.37,
+      1.87
+     ],
+     "raw_lufs": -23.7,
+     "phonemes": "fɹˌʌm bənˈænə ɹəpˈʌblɪk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "abercrombie",
+     "text": "From Abercrombie and Fitch,",
+     "id": "from-abercrombie",
+     "spoken": "From Abercrombie and Fitch,",
+     "file": "shoppers/from-abercrombie.mp3",
+     "seconds": 2.48,
+     "voice": [
+      0.38,
+      1.94
+     ],
+     "raw_lufs": -23.7,
+     "phonemes": "fɹˌʌm ˌæbəɹkɹˈɑmbi ænd fˈɪʧ,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "abkids",
+     "text": "From Abercrombie Kids,",
+     "id": "from-abkids",
+     "spoken": "From Abercrombie Kids,",
+     "file": "shoppers/from-abkids.mp3",
+     "seconds": 2.27,
+     "voice": [
+      0.37,
+      1.81
+     ],
+     "raw_lufs": -23.8,
+     "phonemes": "fɹˌʌm ˌæbəɹkɹˈɑmbi kˈɪdz,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "talbots",
+     "text": "From Talbots,",
+     "id": "from-talbots",
+     "spoken": "From Talbots,",
+     "file": "shoppers/from-talbots.mp3",
+     "seconds": 1.8,
+     "voice": [
+      0.37,
+      1.38
+     ],
+     "raw_lufs": -23.3,
+     "phonemes": "fɹˌʌm tˈælbəts,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "mgr",
+     "text": "From Merry-Go-Round,",
+     "id": "from-mgr",
+     "spoken": "From Merry-Go-Round,",
+     "file": "shoppers/from-mgr.mp3",
+     "seconds": 2.15,
+     "voice": [
+      0.37,
+      1.65
+     ],
+     "raw_lufs": -23.7,
+     "phonemes": "fɹˌʌm mˈɛɹiɡˌOɹˈWnd,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "sunglass",
+     "text": "From Sunglass Hut,",
+     "id": "from-sunglass",
+     "spoken": "From Sunglass Hut,",
+     "file": "shoppers/from-sunglass.mp3",
+     "seconds": 2.02,
+     "voice": [
+      0.37,
+      1.57
+     ],
+     "raw_lufs": -23.8,
+     "phonemes": "fɹˌʌm sˈʌŋɡlæs hˈʌt,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "spencer",
+     "text": "From Spencer Gifts,",
+     "id": "from-spencer",
+     "spoken": "From Spencer Gifts,",
+     "file": "shoppers/from-spencer.mp3",
+     "seconds": 2.12,
+     "voice": [
+      0.38,
+      1.66
+     ],
+     "raw_lufs": -23.2,
+     "phonemes": "fɹˌʌm spˈɛnsəɹ ɡˈɪfts,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "soundwarehouse",
+     "text": "From the Sound Warehouse record stores,",
+     "id": "from-soundwarehouse",
+     "spoken": "From the Sound Warehouse record stores,",
+     "file": "shoppers/from-soundwarehouse.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.4,
+      2.58
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "fɹˌʌm ðə sˈWnd wˈɛɹhˌWs ɹˈɛkəɹd stˈɔɹz,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "walmart",
+     "text": "From Walmart,",
+     "id": "from-walmart",
+     "spoken": "From Walmart,",
+     "file": "shoppers/from-walmart.mp3",
+     "seconds": 1.68,
+     "voice": [
+      0.37,
+      1.3
+     ],
+     "raw_lufs": -23.5,
+     "phonemes": "fɹˌʌm wˈɔlmˌɑɹt,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wards",
+     "text": "From Montgomery Ward,",
+     "id": "from-wards",
+     "spoken": "From Montgomery Ward,",
+     "file": "shoppers/from-wards.mp3",
+     "seconds": 2.23,
+     "voice": [
+      0.37,
+      1.74
+     ],
+     "raw_lufs": -23.9,
+     "phonemes": "fɹˌʌm məntɡˈʌməɹi wˈɔɹd,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "debenhams",
+     "text": "From Debenhams, in Britain,",
+     "id": "from-debenhams",
+     "spoken": "From [Debenhams](/dˈɛbᵊnəmz/), in Britain,",
+     "file": "shoppers/from-debenhams.mp3",
+     "seconds": 2.5,
+     "voice": [
+      0.38,
+      1.97
+     ],
+     "raw_lufs": -23.7,
+     "phonemes": "fɹˌʌm dˈɛbᵊnəmz, ɪn bɹˈɪtᵊn,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "costplus",
+     "text": "From Cost Plus World Market,",
+     "id": "from-costplus",
+     "spoken": "From Cost Plus World Market,",
+     "file": "shoppers/from-costplus.mp3",
+     "seconds": 2.75,
+     "voice": [
+      0.38,
+      2.2
+     ],
+     "raw_lufs": -23.9,
+     "phonemes": "fɹˌʌm kˈɔst plˈʌs wˈɜɹld mˈɑɹkət,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "store",
+     "text": "From a store that left its name off the tape,",
+     "id": "from-store",
+     "spoken": "From a store that left its name off the tape,",
+     "file": "shoppers/from-store.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.38,
+      2.6
+     ],
+     "raw_lufs": -23.9,
+     "phonemes": "fɹˌʌm ɐ stˈɔɹ ðæt lˈɛft ɪts nˈAm ˈɔf ðə tˈAp,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "nrj",
+     "text": "From a store in France,",
+     "id": "from-nrj",
+     "spoken": "From a store in France,",
+     "file": "shoppers/from-nrj.mp3",
+     "seconds": 2.12,
+     "voice": [
+      0.37,
+      1.66
+     ],
+     "raw_lufs": -23.2,
+     "phonemes": "fɹˌʌm ɐ stˈɔɹ ɪn fɹˈæns,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "redlobster",
+     "text": "From Red Lobster,",
+     "id": "from-redlobster",
+     "spoken": "From Red Lobster,",
+     "file": "shoppers/from-redlobster.mp3",
+     "seconds": 1.95,
+     "voice": [
+      0.38,
+      1.55
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "fɹˌʌm ɹˈɛd lˈɑbstəɹ,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "quiznos",
+     "text": "From Quiznos,",
+     "id": "from-quiznos",
+     "spoken": "From Quiznos,",
+     "file": "shoppers/from-quiznos.mp3",
+     "seconds": 1.73,
+     "voice": [
+      0.37,
+      1.32
+     ],
+     "raw_lufs": -23.8,
+     "phonemes": "fɹˌʌm kwˈɪznOz,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "showbiz",
+     "text": "From ShowBiz Pizza Place,",
+     "id": "from-showbiz",
+     "spoken": "From [ShowBiz](/ʃˈObˌɪz/) Pizza Place,",
+     "file": "shoppers/from-showbiz.mp3",
+     "seconds": 2.42,
+     "voice": [
+      0.38,
+      1.95
+     ],
+     "raw_lufs": -23.6,
+     "phonemes": "fɹˌʌm ʃˈObˌɪz pˈitsə plˈAs,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "amc",
+     "text": "From A M C Theatres, before the movie,",
+     "id": "from-amc",
+     "spoken": "From [A](/ˈA/) M C Theatres, before the movie,",
+     "file": "shoppers/from-amc.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.39,
+      2.62
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "fɹˌʌm ˈA ˈɛm sˈi θˈiəTəɹz, bəfˈɔɹ ðə mˈuvi,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "muzak",
+     "text": "From Muzak,",
+     "id": "from-muzak",
+     "spoken": "From Muzak,",
+     "file": "shoppers/from-muzak.mp3",
+     "seconds": 1.73,
+     "voice": [
+      0.37,
+      1.35
+     ],
+     "raw_lufs": -23.2,
+     "phonemes": "fɹˌʌm mjˈuzæk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "muzak-cd",
+     "text": "From Muzak,",
+     "id": "from-muzak-cd",
+     "spoken": "From Muzak,",
+     "file": "shoppers/from-muzak-cd.mp3",
+     "seconds": 1.73,
+     "voice": [
+      0.37,
+      1.35
+     ],
+     "raw_lufs": -23.2,
+     "phonemes": "fɹˌʌm mjˈuzæk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "muzak-xmas",
+     "text": "Christmas music from Muzak,",
+     "id": "from-muzak-xmas",
+     "spoken": "Christmas music from Muzak,",
+     "file": "shoppers/from-muzak-xmas.mp3",
+     "seconds": 2.67,
+     "voice": [
+      0.4,
+      2.13
+     ],
+     "raw_lufs": -24.0,
+     "phonemes": "kɹˈɪsməs mjˈuzɪk fɹʌm mjˈuzæk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "muzak-talk",
+     "text": "From Muzak, on the subject of Muzak,",
+     "id": "from-muzak-talk",
+     "spoken": "From Muzak, on the subject of Muzak,",
+     "file": "shoppers/from-muzak-talk.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.39,
+      2.64
+     ],
+     "raw_lufs": -24.0,
+     "phonemes": "fɹˌʌm mjˈuzæk, ˌɔn ðə sˈʌbʤɛkt ʌv mjˈuzæk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "3m",
+     "text": "From Three M, background music,",
+     "id": "from-3m",
+     "spoken": "From Three M, background music,",
+     "file": "shoppers/from-3m.mp3",
+     "seconds": 2.92,
+     "voice": [
+      0.39,
+      2.36
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "fɹˌʌm θɹˈi ˈɛm, bˈækɡɹˌWnd mjˈuzɪk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "seeburg",
+     "text": "From Seeburg, background music,",
+     "id": "from-seeburg",
+     "spoken": "From Seeburg, background music,",
+     "file": "shoppers/from-seeburg.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.38,
+      2.27
+     ],
+     "raw_lufs": -23.9,
+     "phonemes": "fɹˌʌm sˈibɜɹɡ, bˈækɡɹˌWnd mjˈuzɪk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "rowe",
+     "text": "From Rowe Customusic,",
+     "id": "from-rowe",
+     "spoken": "From Rowe Customusic,",
+     "file": "shoppers/from-rowe.mp3",
+     "seconds": 2.35,
+     "voice": [
+      0.38,
+      1.85
+     ],
+     "raw_lufs": -23.1,
+     "phonemes": "fɹˌʌm ɹˈO kˌʌstəmjˈuzɪk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "tapemates",
+     "text": "From Tape-Mates, background music,",
+     "id": "from-tapemates",
+     "spoken": "From Tape-Mates, background music,",
+     "file": "shoppers/from-tapemates.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.38,
+      2.3
+     ],
+     "raw_lufs": -23.9,
+     "phonemes": "fɹˌʌm tˌApmˈAts, bˈækɡɹˌWnd mjˈuzɪk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "philips",
+     "text": "From Philips, background music,",
+     "id": "from-philips",
+     "spoken": "From Philips, background music,",
+     "file": "shoppers/from-philips.mp3",
+     "seconds": 2.77,
+     "voice": [
+      0.38,
+      2.23
+     ],
+     "raw_lufs": -23.7,
+     "phonemes": "fɹˌʌm fˈɪləps, bˈækɡɹˌWnd mjˈuzɪk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "lti",
+     "text": "From the L T I Music Bank,",
+     "id": "from-lti",
+     "spoken": "From the L T I Music Bank,",
+     "file": "shoppers/from-lti.mp3",
+     "seconds": 2.75,
+     "voice": [
+      0.38,
+      2.21
+     ],
+     "raw_lufs": -23.6,
+     "phonemes": "fɹˌʌm ði ˈɛl tˈi ˈI mjˈuzɪk bˈæŋk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "aei",
+     "text": "From A E I Music,",
+     "id": "from-aei",
+     "spoken": "From [A](/ˈA/) E I Music,",
+     "file": "shoppers/from-aei.mp3",
+     "seconds": 2.35,
+     "voice": [
+      0.37,
+      1.86
+     ],
+     "raw_lufs": -23.9,
+     "phonemes": "fɹˌʌm ˈA ˈi ˈI mjˈuzɪk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "aei-xmas",
+     "text": "Christmas music from A E I,",
+     "id": "from-aei-xmas",
+     "spoken": "Christmas music from [A](/ˈA/) E I,",
+     "file": "shoppers/from-aei-xmas.mp3",
+     "seconds": 2.65,
+     "voice": [
+      0.39,
+      2.12
+     ],
+     "raw_lufs": -24.4,
+     "phonemes": "kɹˈɪsməs mjˈuzɪk fɹʌm ˈA ˈi ˈI,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "dmx-xmas",
+     "text": "Christmas music from D M X,",
+     "id": "from-dmx-xmas",
+     "spoken": "Christmas music from D M X,",
+     "file": "shoppers/from-dmx-xmas.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.39,
+      2.36
+     ],
+     "raw_lufs": -24.0,
+     "phonemes": "kɹˈɪsməs mjˈuzɪk fɹʌm dˈi ˈɛm ˈɛks,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wger",
+     "text": "From WGER in Bay City, Michigan,",
+     "id": "from-wger",
+     "spoken": "From W G E R in Bay City, Michigan,",
+     "file": "shoppers/from-wger.mp3",
+     "seconds": 3.62,
+     "voice": [
+      0.39,
+      2.95
+     ],
+     "raw_lufs": -25.1,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ʤˈi ˈi ˈɑɹ ɪn bˈA sˈɪTi, mˈɪʃəɡᵊn,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wgmz",
+     "text": "From WGMZ in Flint, Michigan,",
+     "id": "from-wgmz",
+     "spoken": "From W G M Z in Flint, Michigan,",
+     "file": "shoppers/from-wgmz.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.39,
+      2.75
+     ],
+     "raw_lufs": -24.4,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ʤˈi ˈɛm zˈi ɪn flˈɪnt, mˈɪʃəɡᵊn,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wjoi",
+     "text": "From WJOI in Detroit,",
+     "id": "from-wjoi",
+     "spoken": "From W J O I in Detroit,",
+     "file": "shoppers/from-wjoi.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.39,
+      2.58
+     ],
+     "raw_lufs": -24.4,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ʤˈA ˈO ˌI ɪn dətɹˈYt,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wmbn",
+     "text": "From WMBN in Petoskey, Michigan,",
+     "id": "from-wmbn",
+     "spoken": "From W M B N in [Petoskey](/pətˈɑski/), Michigan,",
+     "file": "shoppers/from-wmbn.mp3",
+     "seconds": 3.7,
+     "voice": [
+      0.39,
+      3.02
+     ],
+     "raw_lufs": -25.3,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈɛm bˈi ˈɛn ɪn pətˈɑski, mˈɪʃəɡᵊn,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kalamusic",
+     "text": "From Kalamusic in Kalamazoo, Michigan,",
+     "id": "from-kalamusic",
+     "spoken": "From Kalamusic in Kalamazoo, Michigan,",
+     "file": "shoppers/from-kalamusic.mp3",
+     "seconds": 3.42,
+     "voice": [
+      0.39,
+      2.77
+     ],
+     "raw_lufs": -24.5,
+     "phonemes": "fɹˌʌm kˌæləmjˈuzɪk ɪn kˌæləməzˈu, mˈɪʃəɡᵊn,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wrfm",
+     "text": "From WRFM in New York,",
+     "id": "from-wrfm",
+     "spoken": "From W R F M in New York,",
+     "file": "shoppers/from-wrfm.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.38,
+      2.43
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈɑɹ ˈɛf ˈɛm ɪn nˈu jˈɔɹk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wtfm",
+     "text": "From WTFM in New York,",
+     "id": "from-wtfm",
+     "spoken": "From W T F M in New York,",
+     "file": "shoppers/from-wtfm.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.38,
+      2.48
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju tˈi ˈɛf ˈɛm ɪn nˈu jˈɔɹk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wpat",
+     "text": "From WPAT in Paterson, New Jersey,",
+     "id": "from-wpat",
+     "spoken": "From W P [A](/ˈA/) T in Paterson, New Jersey,",
+     "file": "shoppers/from-wpat.mp3",
+     "seconds": 3.8,
+     "voice": [
+      0.39,
+      3.14
+     ],
+     "raw_lufs": -25.1,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju pˈi ˈA tˈi ɪn pˈæTəɹsᵊn, nˈu ʤˈɜɹzi,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "whud",
+     "text": "From WHUD in Peekskill, New York,",
+     "id": "from-whud",
+     "spoken": "From W H U D in Peekskill, New York,",
+     "file": "shoppers/from-whud.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.39,
+      2.8
+     ],
+     "raw_lufs": -24.2,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈAʧ jˈu dˈi ɪn pˈikskɪl, nˈu jˈɔɹk,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wezn",
+     "text": "From WEZN in Bridgeport, Connecticut,",
+     "id": "from-wezn",
+     "spoken": "From W E Z N in Bridgeport, Connecticut,",
+     "file": "shoppers/from-wezn.mp3",
+     "seconds": 3.67,
+     "voice": [
+      0.39,
+      3.06
+     ],
+     "raw_lufs": -25.2,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈi zˈi ˈɛn ɪn bɹˈɪʤpˌɔɹt, kənˈɛTəkət,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wkci",
+     "text": "From WKCI in New Haven, Connecticut,",
+     "id": "from-wkci",
+     "spoken": "From W K C I in New Haven, Connecticut,",
+     "file": "shoppers/from-wkci.mp3",
+     "seconds": 3.73,
+     "voice": [
+      0.39,
+      3.1
+     ],
+     "raw_lufs": -25.2,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju kˈA sˈi ˌI ɪn nˈu hˈAvᵊn, kənˈɛTəkət,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wjib",
+     "text": "From WJIB in Boston,",
+     "id": "from-wjib",
+     "spoken": "From W J I B in Boston,",
+     "file": "shoppers/from-wjib.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.39,
+      2.58
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ʤˈA ˈI bˈi ɪn bˈɔstən,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wmnb",
+     "text": "From WMNB in North Adams, Massachusetts,",
+     "id": "from-wmnb",
+     "spoken": "From W M N B in North Adams, Massachusetts,",
+     "file": "shoppers/from-wmnb.mp3",
+     "seconds": 3.92,
+     "voice": [
+      0.4,
+      3.3
+     ],
+     "raw_lufs": -25.4,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈɛm ˈɛn bˈi ɪn nˈɔɹθ ˈædəmz, mˌæsəʧˈusəts,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wdvr",
+     "text": "From WDVR in Philadelphia,",
+     "id": "from-wdvr",
+     "spoken": "From W D V R in Philadelphia,",
+     "file": "shoppers/from-wdvr.mp3",
+     "seconds": 3.42,
+     "voice": [
+      0.39,
+      2.8
+     ],
+     "raw_lufs": -24.8,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju dˈi vˈi ˈɑɹ ɪn fˌɪlədˈɛlfiə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "whp",
+     "text": "From WHP in Harrisburg, Pennsylvania,",
+     "id": "from-whp",
+     "spoken": "From W H P in Harrisburg, Pennsylvania,",
+     "file": "shoppers/from-whp.mp3",
+     "seconds": 3.7,
+     "voice": [
+      0.39,
+      3.03
+     ],
+     "raw_lufs": -25.0,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈAʧ pˈi ɪn hˈɛɹəsbˌɜɹɡ, pˌɛnsəlvˈAnjə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "williamsport",
+     "text": "From the cable system in Williamsport, Pennsylvania,",
+     "id": "from-williamsport",
+     "spoken": "From the cable system in Williamsport, Pennsylvania,",
+     "file": "shoppers/from-williamsport.mp3",
+     "seconds": 3.83,
+     "voice": [
+      0.4,
+      3.16
+     ],
+     "raw_lufs": -25.1,
+     "phonemes": "fɹˌʌm ðə kˈAbᵊl sˈɪstəm ɪn wˈɪljəmzpˌɔɹt, pˌɛnsəlvˈAnjə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wjbr",
+     "text": "From WJBR in Wilmington, Delaware,",
+     "id": "from-wjbr",
+     "spoken": "From W J B R in Wilmington, Delaware,",
+     "file": "shoppers/from-wjbr.mp3",
+     "seconds": 3.65,
+     "voice": [
+      0.39,
+      2.98
+     ],
+     "raw_lufs": -25.2,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ʤˈA bˈi ˈɑɹ ɪn wˈɪlmɪŋtᵊn, dˈɛləwˌɛɹ,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wfpg",
+     "text": "From WFPG in Atlantic City, New Jersey,",
+     "id": "from-wfpg",
+     "spoken": "From W F P G in Atlantic City, New Jersey,",
+     "file": "shoppers/from-wfpg.mp3",
+     "seconds": 3.95,
+     "voice": [
+      0.39,
+      3.29
+     ],
+     "raw_lufs": -25.4,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈɛf pˈi ʤˈi ɪn ətlˈæntɪk sˈɪTi, nˈu ʤˈɜɹzi,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wdox",
+     "text": "From WDOX in Wildwood Crest, New Jersey,",
+     "id": "from-wdox",
+     "spoken": "From W D O X in Wildwood Crest, New Jersey,",
+     "file": "shoppers/from-wdox.mp3",
+     "seconds": 4.05,
+     "voice": [
+      0.39,
+      3.37
+     ],
+     "raw_lufs": -25.1,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju dˈi ˈO ˈɛks ɪn wˈIldwˌʊd kɹˈɛst, nˈu ʤˈɜɹzi,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wgay",
+     "text": "From WGAY in Washington,",
+     "id": "from-wgay",
+     "spoken": "From W G [A](/ˈA/) Y in Washington,",
+     "file": "shoppers/from-wgay.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.39,
+      2.63
+     ],
+     "raw_lufs": -24.2,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ʤˈi ˈA wˈI ɪn wˈɔʃɪŋtən,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wjmd",
+     "text": "From WJMD in Washington,",
+     "id": "from-wjmd",
+     "spoken": "From W J M D in Washington,",
+     "file": "shoppers/from-wjmd.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.39,
+      2.69
+     ],
+     "raw_lufs": -24.2,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ʤˈA ˈɛm dˈi ɪn wˈɔʃɪŋtən,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wwmd",
+     "text": "From WWMD in Hagerstown, Maryland,",
+     "id": "from-wwmd",
+     "spoken": "From W W M D in Hagerstown, Maryland,",
+     "file": "shoppers/from-wwmd.mp3",
+     "seconds": 3.95,
+     "voice": [
+      0.39,
+      3.3
+     ],
+     "raw_lufs": -25.4,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju dˈʌbᵊlju ˈɛm dˈi ɪn hˈAɡəɹztˌWn, mˈɛɹələnd,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "whbc",
+     "text": "From WHBC in Canton, Ohio,",
+     "id": "from-whbc",
+     "spoken": "From W H B C in [Canton](/kˈæntᵊn/), Ohio,",
+     "file": "shoppers/from-whbc.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.39,
+      2.75
+     ],
+     "raw_lufs": -24.5,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈAʧ bˈi sˈi ɪn kˈæntᵊn, OhˈIO,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wwez",
+     "text": "From WWEZ in Cincinnati,",
+     "id": "from-wwez",
+     "spoken": "From W W E Z in Cincinnati,",
+     "file": "shoppers/from-wwez.mp3",
+     "seconds": 3.42,
+     "voice": [
+      0.39,
+      2.8
+     ],
+     "raw_lufs": -24.6,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju dˈʌbᵊlju ˈi zˈi ɪn sˌɪntsənˈædi,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wloo",
+     "text": "From WLOO in Chicago,",
+     "id": "from-wloo",
+     "spoken": "From W L O O in Chicago,",
+     "file": "shoppers/from-wloo.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.38,
+      2.41
+     ],
+     "raw_lufs": -24.6,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈɛl ˈO ˈO ɪn ʃɪkˈɑɡO,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wlak",
+     "text": "From WLAK in Chicago,",
+     "id": "from-wlak",
+     "spoken": "From W L [A](/ˈA/) K in Chicago,",
+     "file": "shoppers/from-wlak.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.38,
+      2.43
+     ],
+     "raw_lufs": -24.5,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈɛl ˈA kˈA ɪn ʃɪkˈɑɡO,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wezw",
+     "text": "From WEZW in Milwaukee,",
+     "id": "from-wezw",
+     "spoken": "From W E Z W in Milwaukee,",
+     "file": "shoppers/from-wezw.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.39,
+      2.71
+     ],
+     "raw_lufs": -24.2,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈi zˈi dˈʌbᵊlju ɪn mɪlwˈɑki,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "ks95",
+     "text": "From K S Ninety-Five in Saint Paul, Minnesota,",
+     "id": "from-ks95",
+     "spoken": "From K S Ninety-Five in Saint Paul, Minnesota,",
+     "file": "shoppers/from-ks95.mp3",
+     "seconds": 3.77,
+     "voice": [
+      0.39,
+      3.12
+     ],
+     "raw_lufs": -25.2,
+     "phonemes": "fɹˌʌm kˈA ˈɛs nˈIndifˌIv ɪn sˈAnt pˈɔl, mˌɪnəsˈOTə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kbmr",
+     "text": "From KBMR in Bismarck, North Dakota,",
+     "id": "from-kbmr",
+     "spoken": "From K B M R in Bismarck, North Dakota,",
+     "file": "shoppers/from-kbmr.mp3",
+     "seconds": 3.52,
+     "voice": [
+      0.39,
+      2.88
+     ],
+     "raw_lufs": -25.2,
+     "phonemes": "fɹˌʌm kˈA bˈi ˈɛm ˈɑɹ ɪn bˈɪzmɑɹk, nˈɔɹθ dəkˈOTə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kwhg",
+     "text": "From KWHG in Lincoln, Nebraska,",
+     "id": "from-kwhg",
+     "spoken": "From K W H G in Lincoln, Nebraska,",
+     "file": "shoppers/from-kwhg.mp3",
+     "seconds": 3.52,
+     "voice": [
+      0.39,
+      2.89
+     ],
+     "raw_lufs": -24.8,
+     "phonemes": "fɹˌʌm kˈA dˈʌbᵊlju ˈAʧ ʤˈi ɪn lˈɪŋkən, nəbɹˈæskə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "koez",
+     "text": "From KOEZ in Newton, Kansas,",
+     "id": "from-koez",
+     "spoken": "From K O E Z in Newton, Kansas,",
+     "file": "shoppers/from-koez.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.39,
+      2.63
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "fɹˌʌm kˈA ˈO ˈi zˈi ɪn nˈutᵊn, kˈænzəs,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wtfmk",
+     "text": "From WTFM in Kingsport, Tennessee,",
+     "id": "from-wtfmk",
+     "spoken": "From W T F M in Kingsport, Tennessee,",
+     "file": "shoppers/from-wtfmk.mp3",
+     "seconds": 3.58,
+     "voice": [
+      0.39,
+      2.94
+     ],
+     "raw_lufs": -25.0,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju tˈi ˈɛf ˈɛm ɪn kˈɪŋzpˌɔɹt, tˌɛnəsˈi,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wyde",
+     "text": "From WYDE in Birmingham, Alabama,",
+     "id": "from-wyde",
+     "spoken": "From W Y D E in Birmingham, Alabama,",
+     "file": "shoppers/from-wyde.mp3",
+     "seconds": 3.65,
+     "voice": [
+      0.39,
+      2.99
+     ],
+     "raw_lufs": -25.5,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju wˈI dˈi ˈi ɪn bˈɜɹmɪŋˌæm, ˌæləbˈæmə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wrsa",
+     "text": "From WRSA in Decatur, Alabama,",
+     "id": "from-wrsa",
+     "spoken": "From W R S [A](/ˈA/) in Decatur, Alabama,",
+     "file": "shoppers/from-wrsa.mp3",
+     "seconds": 3.45,
+     "voice": [
+      0.39,
+      2.8
+     ],
+     "raw_lufs": -24.9,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈɑɹ ˈɛs ˈA ɪn dəkˈATəɹ, ˌæləbˈæmə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wpch",
+     "text": "From WPCH in Atlanta,",
+     "id": "from-wpch",
+     "spoken": "From W P C H in Atlanta,",
+     "file": "shoppers/from-wpch.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.38,
+      2.37
+     ],
+     "raw_lufs": -24.4,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju pˈi sˈi ˈAʧ ɪn ətlˈæntə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wujm",
+     "text": "From WUJM in Charleston, South Carolina,",
+     "id": "from-wujm",
+     "spoken": "From W U J M in Charleston, South Carolina,",
+     "file": "shoppers/from-wujm.mp3",
+     "seconds": 3.85,
+     "voice": [
+      0.39,
+      3.18
+     ],
+     "raw_lufs": -25.1,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju jˈu ʤˈA ˈɛm ɪn ʧˈɑɹlstən, sˈWθ kˌɛɹəlˈInə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wezv",
+     "text": "From WEZV in Myrtle Beach, South Carolina,",
+     "id": "from-wezv",
+     "spoken": "From W E Z V in Myrtle Beach, South Carolina,",
+     "file": "shoppers/from-wezv.mp3",
+     "seconds": 3.98,
+     "voice": [
+      0.39,
+      3.28
+     ],
+     "raw_lufs": -25.1,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈi zˈi vˈi ɪn mˈɜɹTᵊl bˈiʧ, sˈWθ kˌɛɹəlˈInə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wjyr",
+     "text": "From WJYR in Myrtle Beach, South Carolina,",
+     "id": "from-wjyr",
+     "spoken": "From W J Y R in Myrtle Beach, South Carolina,",
+     "file": "shoppers/from-wjyr.mp3",
+     "seconds": 3.95,
+     "voice": [
+      0.39,
+      3.27
+     ],
+     "raw_lufs": -25.2,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ʤˈA wˈI ˈɑɹ ɪn mˈɜɹTᵊl bˈiʧ, sˈWθ kˌɛɹəlˈInə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wktz",
+     "text": "From WKTZ in Jacksonville, Florida,",
+     "id": "from-wktz",
+     "spoken": "From W K T Z in Jacksonville, Florida,",
+     "file": "shoppers/from-wktz.mp3",
+     "seconds": 3.62,
+     "voice": [
+      0.39,
+      2.96
+     ],
+     "raw_lufs": -25.1,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju kˈA tˈi zˈi ɪn ʤˈæksənvˌɪl, flˈɔɹədə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wwlv",
+     "text": "From WWLV in Daytona Beach, Florida,",
+     "id": "from-wwlv",
+     "spoken": "From W W L V in Daytona Beach, Florida,",
+     "file": "shoppers/from-wwlv.mp3",
+     "seconds": 3.95,
+     "voice": [
+      0.39,
+      3.26
+     ],
+     "raw_lufs": -25.3,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju dˈʌbᵊlju ˈɛl vˈi ɪn dAtˈOnə bˈiʧ, flˈɔɹədə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "whoo",
+     "text": "From WHOO in Orlando, Florida,",
+     "id": "from-whoo",
+     "spoken": "From W H O O in Orlando, Florida,",
+     "file": "shoppers/from-whoo.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.39,
+      2.76
+     ],
+     "raw_lufs": -25.1,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈAʧ ˈO ˈO ɪn ɔɹlˈændO, flˈɔɹədə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wcvu",
+     "text": "From WCVU in Solana, Florida,",
+     "id": "from-wcvu",
+     "spoken": "From W C V U in Solana, Florida,",
+     "file": "shoppers/from-wcvu.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.39,
+      2.74
+     ],
+     "raw_lufs": -24.6,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju sˈi vˈi jˈu ɪn səlˈɑnə, flˈɔɹədə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wavv",
+     "text": "From WAVV in Marco, Florida,",
+     "id": "from-wavv",
+     "spoken": "From W [A](/ˈA/) V V in Marco, Florida,",
+     "file": "shoppers/from-wavv.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.39,
+      2.63
+     ],
+     "raw_lufs": -24.6,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈA vˈi vˈi ɪn mˈɑɹkO, flˈɔɹədə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wlyf",
+     "text": "From WLYF in Miami,",
+     "id": "from-wlyf",
+     "spoken": "From W L Y F in Miami,",
+     "file": "shoppers/from-wlyf.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.38,
+      2.4
+     ],
+     "raw_lufs": -24.6,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈɛl wˈI ˈɛf ɪn mˌIˈæmi,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "wfba",
+     "text": "From WFBA in Kendall, Florida,",
+     "id": "from-wfba",
+     "spoken": "From W F B [A](/ˈA/) in Kendall, Florida,",
+     "file": "shoppers/from-wfba.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.39,
+      2.84
+     ],
+     "raw_lufs": -25.2,
+     "phonemes": "fɹˌʌm dˈʌbᵊlju ˈɛf bˈi ˈA ɪn kˈɛndᵊl, flˈɔɹədə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "romantico",
+     "text": "From Radio Romántico in Willemstad, Curaçao,",
+     "id": "from-romantico",
+     "spoken": "From Radio [Romántico](/ɹOmˈɑntikˌO/) in Willemstad, [Curaçao](/kjˈʊɹəsˌW/),",
+     "file": "shoppers/from-romantico.mp3",
+     "seconds": 3.65,
+     "voice": [
+      0.39,
+      2.99
+     ],
+     "raw_lufs": -24.8,
+     "phonemes": "fɹˌʌm ɹˈAdiO ɹOmˈɑntikˌO ɪn vˈɪləmstɑt, kjˈʊɹəsˌW,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kynd",
+     "text": "From KYND in Pasadena, Texas,",
+     "id": "from-kynd",
+     "spoken": "From K Y N D in Pasadena, Texas,",
+     "file": "shoppers/from-kynd.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.4,
+      2.78
+     ],
+     "raw_lufs": -24.5,
+     "phonemes": "fɹˌʌm kˈA wˈI ˈɛn dˈi ɪn pˌæsədˈinə, tˈɛksəs,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kmeo",
+     "text": "From KMEO in Phoenix,",
+     "id": "from-kmeo",
+     "spoken": "From K M E O in Phoenix,",
+     "file": "shoppers/from-kmeo.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.39,
+      2.3
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "fɹˌʌm kˈA ˈɛm ˈi ˈO ɪn fˈinɪks,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kqyt",
+     "text": "From KQYT in Phoenix,",
+     "id": "from-kqyt",
+     "spoken": "From K Q Y T in Phoenix,",
+     "file": "shoppers/from-kqyt.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.38,
+      2.36
+     ],
+     "raw_lufs": -23.4,
+     "phonemes": "fɹˌʌm kˈA kjˈu wˈI tˈi ɪn fˈinɪks,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "ksfi",
+     "text": "From KSFI in Salt Lake City,",
+     "id": "from-ksfi",
+     "spoken": "From K S F I in Salt Lake City,",
+     "file": "shoppers/from-ksfi.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.38,
+      2.49
+     ],
+     "raw_lufs": -24.5,
+     "phonemes": "fɹˌʌm kˈA ˈɛs ˈɛf ˌI ɪn sˈɔlt lˈAk sˈɪTi,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kyss",
+     "text": "From KYSS in Missoula, Montana,",
+     "id": "from-kyss",
+     "spoken": "From K Y S S in Missoula, Montana,",
+     "file": "shoppers/from-kyss.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.39,
+      2.59
+     ],
+     "raw_lufs": -24.5,
+     "phonemes": "fɹˌʌm kˈA wˈI ˈɛs ˈɛs ɪn məzˈulə, mɑntˈænə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kixi",
+     "text": "From KIXI in Seattle,",
+     "id": "from-kixi",
+     "spoken": "From K I X I in Seattle,",
+     "file": "shoppers/from-kixi.mp3",
+     "seconds": 2.67,
+     "voice": [
+      0.38,
+      2.16
+     ],
+     "raw_lufs": -24.8,
+     "phonemes": "fɹˌʌm kˈA ˌI ˈɛks ˌI ɪn siˈæTᵊl,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "koit",
+     "text": "From KOIT in San Francisco,",
+     "id": "from-koit",
+     "spoken": "From K O I T in San Francisco,",
+     "file": "shoppers/from-koit.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.39,
+      2.59
+     ],
+     "raw_lufs": -24.5,
+     "phonemes": "fɹˌʌm kˈA ˈO ˈI tˈi ɪn sˈæn fɹænsˈɪskO,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "ksby",
+     "text": "From KSBY in San Luis Obispo, California,",
+     "id": "from-ksby",
+     "spoken": "From K S B Y in San Luis [Obispo](/əbˈɪspO/), California,",
+     "file": "shoppers/from-ksby.mp3",
+     "seconds": 3.92,
+     "voice": [
+      0.39,
+      3.26
+     ],
+     "raw_lufs": -25.2,
+     "phonemes": "fɹˌʌm kˈA ˈɛs bˈi wˈI ɪn sˈæn lˈuɪs əbˈɪspO, kˌæləfˈɔɹnjə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kruz",
+     "text": "From KRUZ in Santa Barbara, California,",
+     "id": "from-kruz",
+     "spoken": "From K R U Z in Santa Barbara, California,",
+     "file": "shoppers/from-kruz.mp3",
+     "seconds": 3.9,
+     "voice": [
+      0.39,
+      3.22
+     ],
+     "raw_lufs": -25.3,
+     "phonemes": "fɹˌʌm kˈA ˈɑɹ jˈu zˈi ɪn sˈæntə bˈɑɹbəɹə, kˌæləfˈɔɹnjə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "kpmj",
+     "text": "From KPMJ in Oxnard, California,",
+     "id": "from-kpmj",
+     "spoken": "From K P M J in Oxnard, California,",
+     "file": "shoppers/from-kpmj.mp3",
+     "seconds": 3.55,
+     "voice": [
+      0.39,
+      2.89
+     ],
+     "raw_lufs": -24.8,
+     "phonemes": "fɹˌʌm kˈA pˈi ˈɛm ʤˈA ɪn ˈɑksnɑɹd, kˌæləfˈɔɹnjə,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "radio-xmas",
+     "text": "Christmas on the radio,",
+     "id": "from-radio-xmas",
+     "spoken": "Christmas on the radio,",
+     "file": "shoppers/from-radio-xmas.mp3",
+     "seconds": 2.33,
+     "voice": [
+      0.4,
+      1.8
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "kɹˈɪsməs ˌɔn ðə ɹˈAdiO,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "bonneville",
+     "text": "From Bonneville's tapes for radio stations,",
+     "id": "from-bonneville",
+     "spoken": "From Bonneville's tapes for radio stations,",
+     "file": "shoppers/from-bonneville.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.4,
+      2.73
+     ],
+     "raw_lufs": -23.6,
+     "phonemes": "fɹˌʌm bˈɑnɪvˌɪlz tˈAps fɔɹ ɹˈAdiO stˈAʃənz,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "schulke",
+     "text": "From Schulke's tapes for radio stations,",
+     "id": "from-schulke",
+     "spoken": "From [Schulke's](/ʃˈʌlkiz/) tapes for radio stations,",
+     "file": "shoppers/from-schulke.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.4,
+      2.69
+     ],
+     "raw_lufs": -23.6,
+     "phonemes": "fɹˌʌm ʃˈʌlkiz tˈAps fɔɹ ɹˈAdiO stˈAʃənz,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "tm",
+     "text": "From T M Productions' tapes for radio stations,",
+     "id": "from-tm",
+     "spoken": "From T M Productions' tapes for radio stations,",
+     "file": "shoppers/from-tm.mp3",
+     "seconds": 3.8,
+     "voice": [
+      0.4,
+      3.16
+     ],
+     "raw_lufs": -24.7,
+     "phonemes": "fɹˌʌm tˈi ˈɛm pɹədˈʌkʃənz tˈAps fɔɹ ɹˈAdiO stˈAʃənz,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "format",
+     "text": "From a service that made tapes for radio stations,",
+     "id": "from-format",
+     "spoken": "From a service that made tapes for radio stations,",
+     "file": "shoppers/from-format.mp3",
+     "seconds": 3.67,
+     "voice": [
+      0.4,
+      3.04
+     ],
+     "raw_lufs": -24.6,
+     "phonemes": "fɹˌʌm ɐ sˈɜɹvəs ðæt mˌAd tˈAps fɔɹ ɹˈAdiO stˈAʃənz,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "from",
+     "name": "unknown",
+     "text": "From a radio station nobody wrote down,",
+     "id": "from-unknown",
+     "spoken": "From a radio station nobody wrote down,",
+     "file": "shoppers/from-unknown.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.39,
+      2.6
+     ],
+     "raw_lufs": -24.0,
+     "phonemes": "fɹˌʌm ɐ ɹˈAdiO stˈAʃən nˈObˌɑdi ɹˈOt dˌWn,",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "archive",
+     "text": "as it played, in a year nobody wrote down.",
+     "id": "aired-archive",
+     "spoken": "as it played, in a year nobody wrote down.",
+     "file": "shoppers/aired-archive.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.41,
+      2.63
+     ],
+     "raw_lufs": -24.6,
+     "phonemes": "æz ɪt plˈAd, ɪn ɐ jˈɪɹ nˈObˌɑdi ɹˈOt dˌWn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1947",
+     "text": "as it played in nineteen forty-seven.",
+     "id": "aired-1947",
+     "spoken": "as it played in nineteen forty-seven.",
+     "file": "shoppers/aired-1947.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.41,
+      2.51
+     ],
+     "raw_lufs": -24.2,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin fˌɔɹTisˈɛvən.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1950s",
+     "text": "as it played in the nineteen-fifties.",
+     "id": "aired-1950s",
+     "spoken": "as it played in the nineteen-fifties.",
+     "file": "shoppers/aired-1950s.mp3",
+     "seconds": 2.92,
+     "voice": [
+      0.4,
+      2.33
+     ],
+     "raw_lufs": -24.0,
+     "phonemes": "æz ɪt plˈAd ɪn ðə nˌIntˈinfˌɪftiz.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1960s",
+     "text": "as it played in the nineteen-sixties.",
+     "id": "aired-1960s",
+     "spoken": "as it played in the nineteen-sixties.",
+     "file": "shoppers/aired-1960s.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.4,
+      2.37
+     ],
+     "raw_lufs": -23.9,
+     "phonemes": "æz ɪt plˈAd ɪn ðə nˌIntˈinsˌɪkstiz.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1963",
+     "text": "as it played in nineteen sixty-three.",
+     "id": "aired-1963",
+     "spoken": "as it played in nineteen sixty-three.",
+     "file": "shoppers/aired-1963.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.4,
+      2.36
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɪkstiθɹˌi.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1965",
+     "text": "as it played in nineteen sixty-five.",
+     "id": "aired-1965",
+     "spoken": "as it played in nineteen sixty-five.",
+     "file": "shoppers/aired-1965.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.4,
+      2.39
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɪkstifˌIv.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1967",
+     "text": "as it played in nineteen sixty-seven.",
+     "id": "aired-1967",
+     "spoken": "as it played in nineteen sixty-seven.",
+     "file": "shoppers/aired-1967.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.4,
+      2.45
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɪkstisˌɛvən.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1968",
+     "text": "as it played in nineteen sixty-eight.",
+     "id": "aired-1968",
+     "spoken": "as it played in nineteen sixty-eight.",
+     "file": "shoppers/aired-1968.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.4,
+      2.3
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɪkstiˌAt.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1969",
+     "text": "as it played in nineteen sixty-nine.",
+     "id": "aired-1969",
+     "spoken": "as it played in nineteen sixty-nine.",
+     "file": "shoppers/aired-1969.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.4,
+      2.38
+     ],
+     "raw_lufs": -24.2,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˌɪkstinˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1970s",
+     "text": "as it played in the nineteen-seventies.",
+     "id": "aired-1970s",
+     "spoken": "as it played in the nineteen-seventies.",
+     "file": "shoppers/aired-1970s.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.41,
+      2.51
+     ],
+     "raw_lufs": -24.2,
+     "phonemes": "æz ɪt plˈAd ɪn ðə nIntˌinsˈɛvəntiz.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1970",
+     "text": "as it played in nineteen seventy.",
+     "id": "aired-1970",
+     "spoken": "as it played in nineteen seventy.",
+     "file": "shoppers/aired-1970.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.4,
+      2.3
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɛvənti.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1971",
+     "text": "as it played in nineteen seventy-one.",
+     "id": "aired-1971",
+     "spoken": "as it played in nineteen seventy-one.",
+     "file": "shoppers/aired-1971.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.41,
+      2.46
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɛvəntiwˌʌn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1972",
+     "text": "as it played in nineteen seventy-two.",
+     "id": "aired-1972",
+     "spoken": "as it played in nineteen seventy-two.",
+     "file": "shoppers/aired-1972.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.4,
+      2.46
+     ],
+     "raw_lufs": -24.4,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɛvəntitˌu.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1973",
+     "text": "as it played in nineteen seventy-three.",
+     "id": "aired-1973",
+     "spoken": "as it played in nineteen seventy-three.",
+     "file": "shoppers/aired-1973.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.41,
+      2.48
+     ],
+     "raw_lufs": -24.2,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɛvəntiθɹˌi.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1974",
+     "text": "as it played in nineteen seventy-four.",
+     "id": "aired-1974",
+     "spoken": "as it played in nineteen seventy-four.",
+     "file": "shoppers/aired-1974.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.41,
+      2.46
+     ],
+     "raw_lufs": -24.4,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɛvəntifˌɔɹ.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1975",
+     "text": "as it played in nineteen seventy-five.",
+     "id": "aired-1975",
+     "spoken": "as it played in nineteen seventy-five.",
+     "file": "shoppers/aired-1975.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.41,
+      2.55
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɛvəntifˌIv.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1976",
+     "text": "as it played in nineteen seventy-six.",
+     "id": "aired-1976",
+     "spoken": "as it played in nineteen seventy-six.",
+     "file": "shoppers/aired-1976.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.4,
+      2.45
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɛvəntisˌɪks.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1977",
+     "text": "as it played in nineteen seventy-seven.",
+     "id": "aired-1977",
+     "spoken": "as it played in nineteen seventy-seven.",
+     "file": "shoppers/aired-1977.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.41,
+      2.58
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɛvəntisˌɛvən.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1978",
+     "text": "as it played in nineteen seventy-eight.",
+     "id": "aired-1978",
+     "spoken": "as it played in nineteen seventy-eight.",
+     "file": "shoppers/aired-1978.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.41,
+      2.5
+     ],
+     "raw_lufs": -24.2,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˌɛvəntiˈAt.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1979",
+     "text": "as it played in nineteen seventy-nine.",
+     "id": "aired-1979",
+     "spoken": "as it played in nineteen seventy-nine.",
+     "file": "shoppers/aired-1979.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.41,
+      2.52
+     ],
+     "raw_lufs": -24.2,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin sˈɛvəntinˌIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1980s",
+     "text": "as it played in the nineteen-eighties.",
+     "id": "aired-1980s",
+     "spoken": "as it played in the nineteen-eighties.",
+     "file": "shoppers/aired-1980s.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.4,
+      2.26
+     ],
+     "raw_lufs": -23.8,
+     "phonemes": "æz ɪt plˈAd ɪn ðə nˌIntˈinˌATiz.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1980",
+     "text": "as it played in nineteen eighty.",
+     "id": "aired-1980",
+     "spoken": "as it played in nineteen eighty.",
+     "file": "shoppers/aired-1980.mp3",
+     "seconds": 2.75,
+     "voice": [
+      0.4,
+      2.19
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin ˈATi.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1981",
+     "text": "as it played in nineteen eighty-one.",
+     "id": "aired-1981",
+     "spoken": "as it played in nineteen eighty-one.",
+     "file": "shoppers/aired-1981.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.4,
+      2.31
+     ],
+     "raw_lufs": -24.4,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin ˈATiwˌʌn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1982",
+     "text": "as it played in nineteen eighty-two.",
+     "id": "aired-1982",
+     "spoken": "as it played in nineteen eighty-two.",
+     "file": "shoppers/aired-1982.mp3",
+     "seconds": 2.8,
+     "voice": [
+      0.4,
+      2.23
+     ],
+     "raw_lufs": -24.5,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin ˈATitˌu.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1983",
+     "text": "as it played in nineteen eighty-three.",
+     "id": "aired-1983",
+     "spoken": "as it played in nineteen eighty-three.",
+     "file": "shoppers/aired-1983.mp3",
+     "seconds": 2.92,
+     "voice": [
+      0.4,
+      2.34
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin ˈATiθɹˌi.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1984",
+     "text": "as it played in nineteen eighty-four.",
+     "id": "aired-1984",
+     "spoken": "as it played in nineteen eighty-four.",
+     "file": "shoppers/aired-1984.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.4,
+      2.25
+     ],
+     "raw_lufs": -24.6,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin ˈATifˌɔɹ.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1985",
+     "text": "as it played in nineteen eighty-five.",
+     "id": "aired-1985",
+     "spoken": "as it played in nineteen eighty-five.",
+     "file": "shoppers/aired-1985.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.41,
+      2.41
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin ˌATifˈIv.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1986",
+     "text": "as it played in nineteen eighty-six.",
+     "id": "aired-1986",
+     "spoken": "as it played in nineteen eighty-six.",
+     "file": "shoppers/aired-1986.mp3",
+     "seconds": 2.92,
+     "voice": [
+      0.4,
+      2.33
+     ],
+     "raw_lufs": -23.8,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin ˌATisˈɪks.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1987",
+     "text": "as it played in nineteen eighty-seven.",
+     "id": "aired-1987",
+     "spoken": "as it played in nineteen eighty-seven.",
+     "file": "shoppers/aired-1987.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.4,
+      2.4
+     ],
+     "raw_lufs": -24.2,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin ˌATisˈɛvən.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1988",
+     "text": "as it played in nineteen eighty-eight.",
+     "id": "aired-1988",
+     "spoken": "as it played in nineteen eighty-eight.",
+     "file": "shoppers/aired-1988.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.4,
+      2.31
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin ˈATiˌAt.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1989",
+     "text": "as it played in nineteen eighty-nine.",
+     "id": "aired-1989",
+     "spoken": "as it played in nineteen eighty-nine.",
+     "file": "shoppers/aired-1989.mp3",
+     "seconds": 2.92,
+     "voice": [
+      0.4,
+      2.33
+     ],
+     "raw_lufs": -24.4,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin ˌATinˈIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1990s",
+     "text": "as it played in the nineteen-nineties.",
+     "id": "aired-1990s",
+     "spoken": "as it played in the nineteen-nineties.",
+     "file": "shoppers/aired-1990s.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.4,
+      2.35
+     ],
+     "raw_lufs": -23.9,
+     "phonemes": "æz ɪt plˈAd ɪn ðə nˌIntˈinnˌIndiz.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1990",
+     "text": "as it played in nineteen ninety.",
+     "id": "aired-1990",
+     "spoken": "as it played in nineteen ninety.",
+     "file": "shoppers/aired-1990.mp3",
+     "seconds": 2.8,
+     "voice": [
+      0.41,
+      2.23
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin nˈIndi.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1991",
+     "text": "as it played in nineteen ninety-one.",
+     "id": "aired-1991",
+     "spoken": "as it played in nineteen ninety-one.",
+     "file": "shoppers/aired-1991.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.41,
+      2.36
+     ],
+     "raw_lufs": -24.4,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin nˈIndiwˌʌn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1992",
+     "text": "as it played in nineteen ninety-two.",
+     "id": "aired-1992",
+     "spoken": "as it played in nineteen ninety-two.",
+     "file": "shoppers/aired-1992.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.4,
+      2.32
+     ],
+     "raw_lufs": -24.4,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin nˈInditˌu.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1993",
+     "text": "as it played in nineteen ninety-three.",
+     "id": "aired-1993",
+     "spoken": "as it played in nineteen ninety-three.",
+     "file": "shoppers/aired-1993.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.4,
+      2.36
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin nˈIndiθɹˌi.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1994",
+     "text": "as it played in nineteen ninety-four.",
+     "id": "aired-1994",
+     "spoken": "as it played in nineteen ninety-four.",
+     "file": "shoppers/aired-1994.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.4,
+      2.27
+     ],
+     "raw_lufs": -24.7,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin nˈIndifˌɔɹ.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1995",
+     "text": "as it played in nineteen ninety-five.",
+     "id": "aired-1995",
+     "spoken": "as it played in nineteen ninety-five.",
+     "file": "shoppers/aired-1995.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.41,
+      2.4
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin nˈIndifˌIv.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1996",
+     "text": "as it played in nineteen ninety-six.",
+     "id": "aired-1996",
+     "spoken": "as it played in nineteen ninety-six.",
+     "file": "shoppers/aired-1996.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.4,
+      2.36
+     ],
+     "raw_lufs": -24.0,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin nˈIndisˌɪks.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1997",
+     "text": "as it played in nineteen ninety-seven.",
+     "id": "aired-1997",
+     "spoken": "as it played in nineteen ninety-seven.",
+     "file": "shoppers/aired-1997.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.41,
+      2.48
+     ],
+     "raw_lufs": -24.4,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin nˈIndisˌɛvən.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1998",
+     "text": "as it played in nineteen ninety-eight.",
+     "id": "aired-1998",
+     "spoken": "as it played in nineteen ninety-eight.",
+     "file": "shoppers/aired-1998.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.4,
+      2.32
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin nˈIndiˌAt.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "1999",
+     "text": "as it played in nineteen ninety-nine.",
+     "id": "aired-1999",
+     "spoken": "as it played in nineteen ninety-nine.",
+     "file": "shoppers/aired-1999.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.41,
+      2.41
+     ],
+     "raw_lufs": -24.2,
+     "phonemes": "æz ɪt plˈAd ɪn nˌIntˈin nˈIndinˌIn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "2000",
+     "text": "as it played in two thousand.",
+     "id": "aired-2000",
+     "spoken": "as it played in two thousand.",
+     "file": "shoppers/aired-2000.mp3",
+     "seconds": 2.73,
+     "voice": [
+      0.4,
+      2.16
+     ],
+     "raw_lufs": -23.9,
+     "phonemes": "æz ɪt plˈAd ɪn tˈu θˈWzᵊnd.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "2001",
+     "text": "as it played in two thousand one.",
+     "id": "aired-2001",
+     "spoken": "as it played in two thousand one.",
+     "file": "shoppers/aired-2001.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.4,
+      2.3
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn tˈu θˈWzᵊnd wˈʌn.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "2002",
+     "text": "as it played in two thousand two.",
+     "id": "aired-2002",
+     "spoken": "as it played in two thousand two.",
+     "file": "shoppers/aired-2002.mp3",
+     "seconds": 2.8,
+     "voice": [
+      0.4,
+      2.23
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "æz ɪt plˈAd ɪn tˈu θˈWzᵊnd tˈu.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "2003",
+     "text": "as it played in two thousand three.",
+     "id": "aired-2003",
+     "spoken": "as it played in two thousand three.",
+     "file": "shoppers/aired-2003.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.4,
+      2.27
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn tˈu θˈWzᵊnd θɹˈi.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "2004",
+     "text": "as it played in two thousand four.",
+     "id": "aired-2004",
+     "spoken": "as it played in two thousand four.",
+     "file": "shoppers/aired-2004.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.4,
+      2.31
+     ],
+     "raw_lufs": -24.4,
+     "phonemes": "æz ɪt plˈAd ɪn tˈu θˈWzᵊnd fˈɔɹ.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "2005",
+     "text": "as it played in two thousand five.",
+     "id": "aired-2005",
+     "spoken": "as it played in two thousand five.",
+     "file": "shoppers/aired-2005.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.4,
+      2.32
+     ],
+     "raw_lufs": -24.1,
+     "phonemes": "æz ɪt plˈAd ɪn tˈu θˈWzᵊnd fˈIv.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "2006",
+     "text": "as it played in two thousand six.",
+     "id": "aired-2006",
+     "spoken": "as it played in two thousand six.",
+     "file": "shoppers/aired-2006.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.4,
+      2.31
+     ],
+     "raw_lufs": -23.8,
+     "phonemes": "æz ɪt plˈAd ɪn tˈu θˈWzᵊnd sˈɪks.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "2007",
+     "text": "as it played in two thousand seven.",
+     "id": "aired-2007",
+     "spoken": "as it played in two thousand seven.",
+     "file": "shoppers/aired-2007.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.41,
+      2.37
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "æz ɪt plˈAd ɪn tˈu θˈWzᵊnd sˈɛvən.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    },
+    {
+     "kind": "aired",
+     "name": "2017",
+     "text": "as it played in twenty-seventeen.",
+     "id": "aired-2017",
+     "spoken": "as it played in twenty-seventeen.",
+     "file": "shoppers/aired-2017.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.41,
+      2.41
+     ],
+     "raw_lufs": -24.3,
+     "phonemes": "æz ɪt plˈAd ɪn twˌɛntisˌɛvəntˈin.",
+     "take": "new",
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     }
+    }
+   ]
+  }
+ ]
+}
