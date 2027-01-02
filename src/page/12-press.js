@@ -93,13 +93,17 @@ function takeTexture(unit, tex, from, wrap = PRESS.gl.CLAMP_TO_EDGE) {
   for (const [k, v] of [[gl.TEXTURE_WRAP_S, wrap], [gl.TEXTURE_WRAP_T, wrap], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
 }
 // With no graphics chip, a browser works WebGL out on the processor the radio keeps its time by: a second's tuning takes
-// it a second or two on every core, and the sound comes in late. Such a computer has the printed poster too.
+// it a second or two on every core, and the sound comes in late. Such a computer has the printed poster too. The browser is
+// asked not to give a slow WebGL (failIfMajorPerformanceCaveat); one that gives it all the same, as Firefox does, is known
+// by the chip's name. The name alone won't do: Brave keeps it from every page, so its listeners without a chip had the live
+// poster, and it came apart as the page was scrolled down and back up (2 Jan 2027). Brave, Chrome and Edge, drawing a page
+// without the chip, leave out the part of a WebGL canvas that mirrors what covers it, here the dial: the old page shows there.
 function onProcessor(gl) {
   let name = gl.getParameter(gl.RENDERER); if (name === 'WebKit WebGL') { const e = gl.getExtension('WEBGL_debug_renderer_info'); if (e) name = gl.getParameter(e.UNMASKED_RENDERER_WEBGL); }
   return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
 }
 function pressReady() {
-  const gl = $('#sheet').getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!gl || onProcessor(gl)) return false;
+  const gl = $('#sheet').getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }); if (!gl || onProcessor(gl)) return false;
   const p = gl.createProgram();
   for (const [t, s] of [[gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'], [gl.FRAGMENT_SHADER, PRESS_FS]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) { dlog('the press: ' + gl.getShaderInfoLog(h)); return false; } gl.attachShader(p, h); }
   gl.linkProgram(p); gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
