@@ -534,8 +534,10 @@ check(not none, f'press.html: nothing of what {none} have is counted (recordings
 check(got and 0 <= many - int(got[1].replace(',', '')) < 1000 and int(got[2]) == first and got[3] == ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][int(hours // 8766)],
       f'press.html: {many:,} recordings of {hours:,.0f} hours from {first} on, as {got and got[0]!r}')
 check(f'{sum(by.values())} in all, with {by["AM"]} on AM, {by["FM"]} on FM, and {by["SW"]} on shortwave' in text, f'press.html: doesn\'t count the stations as the dial has them, {dict(by)}')
-for key, says in (('wemp', 'share 840 AM'), ('am1562', '1562 AM is in Dutch')):
-    k = date_week(next(s['start'] for s in TABLE['stations'] if s['key'] == key))
+starts = {s['key']: s['start'] for s in TABLE['stations'] if s.get('start')}
+starts['tree'] = min(m for m, runs in json.loads((ROOT / 'catalog' / 'fm879.json').read_text(encoding='utf-8'))['weeks'].items() if any(r['sh'] == 'tree' for r in runs))  # the later of the two pirates
+for key, says in (('wemp', 'share 840 AM'), ('am1562', '1562 AM is in Dutch'), ('tree', 'up a redwood in Berkeley')):
+    k = date_week(starts[key])
     check([says in press_page(k - n) for n in (2, 1, 0)] == [False, True, True], f'press.html: “{says}” there too soon, or not in time')
 
 if problems:

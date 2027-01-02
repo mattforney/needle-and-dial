@@ -203,11 +203,11 @@ def lengths():
     return {f'{ident}/{name}': secs for ident, name, secs, *_ in listed()['tapes']}
 
 
-def measured():
+def measured(pool='talk_fm945'):
     """How long each recording really is, in seconds, and how much of that is silence at its end, by 'item/file', for those
     that have been measured for loudness. The Archive guesses at the length of one that doesn't give its own."""
     with open(os.path.join(HERE, '..', '..', 'catalog', 'measurements.json'), encoding='utf-8') as f:
-        return {f"{x['id']}/{x['f']}": (x['dur'], x['tail_silent']) for x in json.load(f)['files'] if x.get('pool') == 'talk_fm945' and x.get('dur')}
+        return {f"{x['id']}/{x['f']}": (x['dur'], x['tail_silent']) for x in json.load(f)['files'] if x.get('pool') == pool and x.get('dur')}
 
 
 def tapes():
@@ -240,12 +240,13 @@ def tapes():
     return [x for x in out if x['d'] >= SHORTEST]
 
 
-def main():
-    """Ends each tape that's been measured where its sound does. Where a program is over sooner, quiet.json has what comes after it."""
-    path, real, changed = os.path.join(HERE, 'land.json'), measured(), 0
+def true(path, pool):
+    """Ends each tape of a list (this one's, or america.py's) that's been measured where its sound does. Where a program is over
+    sooner, quiet.json has what comes after it."""
+    real, changed = measured(pool), 0
     with open(path, encoding='utf-8') as f:
         text = f.read()
-    for row in listed()['tapes']:
+    for row in json.loads(text)['tapes']:
         secs, silent = real.get('/'.join(row[:2]), (row[2], 0))
         ends = math.ceil(secs - silent + .5) if silent > 1 and not row[0].startswith(LABEL[0]) else math.floor(secs)
         if abs(ends - row[2]) > 2:
@@ -259,4 +260,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    true(os.path.join(HERE, 'land.json'), 'talk_fm945')

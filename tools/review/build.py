@@ -445,7 +445,8 @@ def intros(a):
     (src/engine/02-breaks.js introTake), from a recording of voice-package.yml (the voice-package branch): every town's
     line, every year's and every line said after them at least once, each with one that some show of the station's has: KOTW's
     by tools/kotw_shows.py, a pirate station's by the weeks in its catalog. Where the wording has a heading for them
-    ("line"), the station's other lines come first."""
+    ("line"), the station's other lines come first. Where it says "new", for a station that's on the air already, only
+    what isn't in use yet is there to hear: a new town, or a new year."""
     sys.path.insert(0, str(ROOT / 'tools'))
     import kotw_shows as shows  # noqa: PLC0415
     import ndlib  # noqa: PLC0415
@@ -454,7 +455,7 @@ def intros(a):
     takes = {(c['kind'], c['name']): c for c in s['clips'] if c['kind'] in ('from', 'aired', 'after')}
     engine = ndlib.engine_source()
     near, apart = (float(re.search(rf'\b{n} = ([\d.]+)', engine)[1]) for n in ('INTRO_JOIN', 'PROMO_JOIN'))
-    pairs, asks, surveys = set(), {}, {}
+    pairs, asks, surveys, new = set(), {}, {}, None
     if a.preset != 'kotw':
         cat = json.loads((ROOT / 'catalog' / f'{a.preset}.json').read_text(encoding='utf-8'))
         pairs = {(cat['sh'][p['sh']]['fr'], (p.get('dt') or 'archive')[:4 if p.get('dt') else None]) for week in cat['weeks'].values() for p in week if 'fr' in cat['sh'][p['sh']]}
@@ -464,7 +465,12 @@ def intros(a):
             pairs.add((town, e['dt'][:4] if e['dt'] else 'archive'))
             if after:
                 asks[after] = (town, e['dt'][:4])
+    if w.pop('new', False):
+        new = {k for k, c in takes.items() if c.get('take') != 'approved'}
+        pairs = {(t, y) for t, y in pairs if {('from', t), ('aired', y)} & new}
     towns, years = heard_once(pairs)
+    if new:
+        years = [(t, y) for t, y in years if ('aired', y) in new]
     out = fresh(a.out)
 
     def take(town, year, after=None):

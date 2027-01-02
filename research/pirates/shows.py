@@ -9,9 +9,9 @@ later, are sometimes an hour or two out. A show nobody gives the hour of took ov
 same hour: Pigs to the Blotter from the Brood of the Mau Mau, then from the Show With No Name. The file's day is right where
 the show's name isn't: "Wednesday6to8AM" was on on Tuesdays.
 
-The others: Boulder's Green Light Radio, Santa Cruz's and Olympia's free radio, Austin's KAOS, New York's holiday pirates,
-and Pirate Cat's own earlier years on 87.9. OTHERS says how each show's files are named, which day of the week it was on,
-and the hours that suit it. Nothing is left out for what is said on it (the owner, 27 Dec 2026).
+The others: Boulder's Green Light Radio, Santa Cruz's and Olympia's free radio, Austin's KAOS, and Pirate Cat's own earlier
+years on 87.9. OTHERS says how each show's files are named, which day of the week it was on, and the hours that suit it.
+Nothing is left out for what is said on it (the owner, 27 Dec 2026). The rest of the country's are in america.py.
 
 Read by plan879.py and build.py, from the items amfm.py read whole (research/library/pirates_whole_*.json.gz).
 """
@@ -35,7 +35,6 @@ SOURCES = {
     'frsc': ('Free Radio Santa Cruz', 'California'),
     'kaos': ('KAOS Radio', 'Austin, Texas'),
     'olympia': ('Free Radio Olympia', 'Washington'),
-    'ny': ('Pirates of New York', 'New York'),
 }
 
 # Pirate Cat's shows: (what it's called, the hour it was on, by San Francisco's clock). Where a show moved, the hour is by the
@@ -174,7 +173,7 @@ SAME = 90  # seconds: two files of one show and day this near in length are the 
 HOLIDAYS = [(re.compile(p, re.I), made, on) for p, made, on in (
     (r'hallow', ((10, 28), (10, 31)), ((10, 25), (11, 1))), (r'thanksgiv', ((11, 22), (11, 28)), ((11, 20), (11, 28))),
     (r'x-?mas|christmas|stockingful', ((12, 14), (12, 25)), ((12, 10), (12, 26))), (r'new.?year', ((12, 26), (1, 1)), ((12, 26), (1, 3))),
-    (r'(?:july|jul).?4(?:th)?(?!\d)|KAOS7409', ((7, 2), (7, 5)), ((7, 1), (7, 7))), (r'final show', None, ((10, 15), (10, 29))))]
+    (r'jul(?:y|)\D?4(?:th)?(?!\d)|fourth of july|KAOS7409', ((7, 2), (7, 5)), ((7, 1), (7, 7))), (r'final show', None, ((10, 15), (10, 29))))]
 
 
 EASTER = re.compile(r'easter(?!n)', re.I)  # and one named for Easter waits for it
@@ -189,6 +188,15 @@ def easter(year):
     return datetime.date(year, month, day + 1)
 
 
+def made(x):
+    """The day a broadcast was made, or None where no more than its month or its year is known."""
+    return datetime.date.fromisoformat(x['day']) if len(x['day']) == 10 else None
+
+
+def letters(title):
+    return re.sub(r'\W|_', '', title.lower())
+
+
 def within(day, days):
     """Whether a day of the year, (month, day), is one of a run of them, which may go over the new year."""
     first, last = days
@@ -196,10 +204,12 @@ def within(day, days):
 
 
 def waits(x):
-    """The days of the year a show is kept for, ((month, day), (month, day)), or None."""
-    words = ' '.join([x['t'], *(f'{p[0]} {p[1]}' for p in x['parts'][:3])])
-    made = (int(x['day'][5:7]), int(x['day'][8:])) if x['day'] else None
-    return next((on for p, _, on in HOLIDAYS if p.search(words)), None) or next((on for _, days, on in HOLIDAYS if made and days and within(made, days)), None)
+    """The days of the year a show is kept for, ((month, day), (month, day)), or None. Of the country's other pirates
+    (america.py) only what is called after a holiday is: WSQT's news of 20 December isn't about Christmas."""
+    own = x['src'] in SOURCES
+    words = ' '.join([x['t'], *(f'{p[0]} {p[1]}' for p in x['parts'][:3] if own)])
+    day = (made(x).month, made(x).day) if own and made(x) else None
+    return next((on for p, _, on in HOLIDAYS if p.search(words)), None) or next((on for _, days, on in HOLIDAYS if day and days and within(day, days)), None)
 
 
 def lasts(parts):
@@ -233,7 +243,7 @@ def others():
     for x in out:
         if x['d'] < SHORTEST:
             continue
-        twin = next((y for y in kept.get(x['show'], []) if abs(y['d'] - x['d']) <= SAME and (y['day'] == x['day'] and x['day'] or _letters(y) == _letters(x))), None)
+        twin = next((y for y in kept.get(x['show'], []) if abs(y['d'] - x['d']) <= SAME and (y['day'] == x['day'] and x['day'] or file(y) == file(x))), None)
         if twin is None:
             kept.setdefault(x['show'], []).append(x)
         elif not twin['day'] and x['day']:
@@ -241,8 +251,8 @@ def others():
     return [x for shown in kept.values() for x in shown]
 
 
-def _letters(x):
-    return re.sub(r'\W|_', '', x['parts'][0][1].split('/')[-1].lower())
+def file(x):
+    return letters(x['parts'][0][1].split('/')[-1])
 
 
 # The sessions whose names don't come out right from their uploads' titles

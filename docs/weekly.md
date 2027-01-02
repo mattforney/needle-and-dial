@@ -59,6 +59,12 @@ A recording that turns out not to be what its name says (another day, another st
 tape of 558's only ends sooner than its file does (`to` there), `--mend <Monday>` by itself fills what it leaves. Then
 `python3 research/pirates/build.py` makes the catalogs again.
 
+87.9's other Americans, those who came on 11 January 2027, are corrected in a list of their own, `research/pirates/america.json`:
+a tape's station, day, hour and title, the seconds of it that are on, or its line taken out. A new one goes in with the length
+the Archive gives: measure it (Actions, Measure a library, `america`, on the branch), put the true lengths in with
+`python3 research/pirates/america.py`, and lay the weeks out again. What's laid out by hand (`opening.json`) says which seconds
+of a recording are on, so a tape that's on by hand has to be put right there as well.
+
 94.5's tapes are corrected in their own list, `research/pirates/land.json`: a tape's station, day, hour and who's on it, or its
 line taken out. One made between 15 December and 6 January waits for Christmas by itself; any other that wishes a merry
 Christmas or a happy New Year goes into the same file's `festive` list.

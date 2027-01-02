@@ -524,7 +524,8 @@ places every one and every station's week ends when it should.
 
 The owner's calls of 27 Dec 2026: two stations, 87.9 and 558, named by their frequencies as 6925 is, on the air from Monday
 4 January 2027; and of 1 Jan 2027, two more, 94.5 and 1562, from Monday 11 January.
-87.9 FM is Pirate Cat Radio of San Francisco in its last year, with the pirates of other American cities. 558 AM is the
+87.9 FM is Pirate Cat Radio of San Francisco in its last year, with the pirates of other American cities: a few at first,
+and more than forty others since 11 January. 558 AM is the
 pirate ships and sea forts of the North Sea, 1964 to 1990, and took over the 1960s ships that 6925 had. 94.5 FM is the land
 pirates of Britain and Ireland, from 1971 to today, at the frequency that Kool FM had in east London. 1562 AM is the pirates
 who broadcast in Dutch, from 1961 to today: Radio Veronica, Radio Mi Amigo, Radio Monique and others at sea, then dozens on
@@ -558,6 +559,26 @@ station or the other"): a tape in Dutch says so in its title (`nl` in `research/
   and Pirate Cat's from other seasons, have the hours it left. A computer made its recordings at its shows' hours whether
   or not anybody was on the air: about 110 of them have next to nothing on them and aren't used, and the dead air on 220
   more is left out (`quiet.json`, which `quiet.py` reads from the Archive's own pictures of each recording's sound).
+- **87.9: the rest of America's pirates** (the owner's ask of 2 Jan 2027, on from 11 January). WSQT of Washington, D.C., and
+  WKOV and WSEX of Yonkers, New York, were left from 6925's survey, too few hours for a station. So the Archive was searched
+  for the others that the site didn't have, and `research/pirates/america.json` lists what was found, tape by tape, by hand:
+  492 programs of 42 stations, about 535 hours, from Yonkers in 1969 to Minneapolis in 2026. That's half of what a station of
+  their own would take, and three of them were on 87.9 themselves: WSEX and WXMN of Yonkers in 1971, and Radio Valencia in
+  San Francisco after Pirate Cat.
+  - They share the hours that Pirate Cat leaves with its first guests, each at the hour it was made at by its own place's
+    clock: WSQT's news from 5 PM, say. Each has a turn within the first year. Radio Valencia's two shows are on every week at
+    the hours they had, *Baghdad by the Bay* on Thursdays from 8 PM and *Radio Coyote* on Fridays from 2 PM (`WEEKLY` in
+    `plan879.py`).
+  - Some days are laid out by hand (`opening.json`). An evening each of the first week is Yonkers' (Tuesday 12 January, its
+    oldest tapes first), Detroit's and Milwaukee's. A tape of a day to remember is on on that day, or the nearest that's
+    free: Radio Newyork International's first nights at sea in July, Radio Free America's only day in September. Brooklyn's
+    WHOT has the Fourth of July and Halloween, with the marathons it ran on them, and Worcester's SBN New Year's Eve, its
+    midnight at midnight.
+  - A tape of several programs is cut where they change. Yonkers' oldest are cut out of The Pirate's Cove, a show on which
+    one of its pirates played them years later. WTPS called itself WVKR of Evanston, Illinois, for a while, not to be found:
+    those tapes are introduced as WTPS's.
+  - Left out: shortwave pirates, which are 6925's; stations that were on the web alone; licensed stations' pieces about
+    pirates; and more shows of Santa Cruz's and Olympia's, about 130 hours, since the station has both already.
 - **94.5: each night has its own sound.** Few land pirates' tapes say what hour they were made at, so the station has a week of
   its own (`WEEK` in `plan945.py`), four hours at a time by London's clock. From 1 to 5 AM there, which is 8 PM to midnight
   Eastern, it's jungle on Mondays and Fridays, grime on Tuesdays, garage on Wednesdays, free radio's rock on Thursdays, rave on

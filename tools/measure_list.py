@@ -12,6 +12,7 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
             every year's, not only those that play now (6 Dec 2026: its records of 1926 play from 1 January)
   fm945     all that 94.5 has laid out (catalog/fm945.json), not only its next weeks (pirates, below): the Archive guesses at
             the length of a recording that doesn't give its own, so a year of them is laid out on lengths that were measured
+  america   87.9's other Americans, all of them (research/pirates/america.json), for the same reason; its short pieces too
   holiday   the Christmas and New Year's programs (research/christmas/details.py --list)
   easter    Easter's programs, records and poems (research/easter/build.py --list)
   otr       the old-time radio stations' whole libraries (catalog/), not only a week's crate: every episode of
@@ -42,7 +43,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
-LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'fm945', 'holiday', 'easter', 'otr', 'storytime', 'more', 'spots', 'kotw', 'pirates')
+LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'fm945', 'america', 'holiday', 'easter', 'otr', 'storytime', 'more', 'spots', 'kotw', 'pirates')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 AHEAD = 3  # weeks of the AM and FM pirates' to have measured before they come
 
@@ -129,6 +130,13 @@ def write(library):
         files += [{'pool': 'talk_wemp', 'id': x['i'], 'f': x['f'], 'd': int(x['d']), 't': f"{x['sh']} {x['dt']}"} for x in listed('easter', 'wemp_sample.json')]
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': 'kotw', 'seed': 0, 'pools': {k: {'files': sum(x['pool'] == k for x in files)} for k in ('talk_kotw', 'talk_wemp')}, 'files': files}, f)
+    elif library == 'america':
+        with open(os.path.join(ROOT, 'research', 'pirates', 'america.json'), encoding='utf-8') as f:
+            tapes = {(ident, name): {'pool': 'talk_fm879', 'id': ident, 'f': name, 'd': int(secs), 't': title} for ident, name, secs, _, _, _, title, *_ in json.load(f)['tapes']}
+        with open(os.path.join(ROOT, 'research', 'pirates', 'pieces.json'), encoding='utf-8') as f:
+            short = [{'pool': 'talkfill_fm879', 'id': g['i'], 'f': e.split('|')[0], 'd': int(e.split('|')[1]), 't': e.split('|')[2]} for g in json.load(f)['fm879'] for e in g['e']]
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump({'made': library, 'seed': 0, 'pools': {'talk_fm879': {'files': len(tapes)}, 'talkfill_fm879': {'files': len(short)}}, 'files': [*tapes.values(), *short]}, f)
     elif library in ('pirates', 'fm945'):
         files, pools, today = {}, [], datetime.datetime.now(datetime.timezone.utc).date()
         near = {(today + datetime.timedelta(days=n)).isoformat() for n in range(-6, 7 * AHEAD + 1)}
