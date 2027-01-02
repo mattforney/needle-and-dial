@@ -76,7 +76,8 @@ NUM = re.compile(r'number|\bhm ?0?1\b|\buvb|\bmdzhb\b|\b[esvmg]\s?0?\d\d?[a-z]?\
 # left out as a duplicate.
 OWN = {'kracker-radio': 'Kracker Radio', 'the-captains-bags': None, '14march1995radio-azteca': 'Radio Azteca',
        'WkndStudioArchive': 'WKND', 'WBNY2010': 'WBNY', 'VoiceOfNextThursday': 'Voice of Next Thursday', 'NorthwoodsRadio': 'Northwoods Radio',
-       'voiceofcommunism': 'Voice of Communism', 'kirktrummelcollection': None, 'kirktrummelpiratearchivev1': None}
+       'voiceofcommunism': 'Voice of Communism', 'WponShows_345': 'WPON', 'kirktrummelcollection': None, 'kirktrummelpiratearchivev1': None}
+OWN_TITLED = {'WkndStudioArchive', 'WponShows_345'}  # whose files' titles say which show it is, and their names don't
 # Not here, though filed with the pirates: Wonderland's shows (WESU, a licensed college station in Middletown), and the
 # 1970-71 airchecks of WKOV and WSEX, Yonkers pirates on AM 1615 and FM, not shortwave.
 OWN_FROM = {'sha256:50e7281b29de'}  # a maildrop's uploads of pirates' studio audio: an item a show, its title the station
@@ -444,7 +445,7 @@ def main(no_screen=False):
         title = re.sub(r'\s+', ' ', str(r['metadata'].get('title') or '')).strip()
         for f in fs:
             single = len(fs) == 1 and title
-            base = title if single else f['title'] if ident == 'WkndStudioArchive' and f.get('title') else f['name']
+            base = title if single else f['title'].replace('\\', '') if ident in OWN_TITLED and f.get('title') else f['name']
             base = re.sub(r'^(Wonderland|Pirate.s Cove)\s*:?\s*', '', base) if single else base
             if not MIN <= f['secs'] <= MAX:
                 (report['short'] if f['secs'] < MIN else report['long']).append((ident, f['name'], round(f['secs'] / 60))); continue

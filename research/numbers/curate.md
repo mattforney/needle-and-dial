@@ -1,6 +1,6 @@
 # 6925: the library
 
-Screened: every name and title was checked against the private screen list.
+Screened: every name and title was checked against the private screen list, but for WPON's thirteen (2 January 2027), which were read by eye: "#1" to "#12", and "Snowjob".
 
 ## North American pirates, off the air: 3163 recordings, 2627 hours, 1134 Archive items
 
@@ -141,9 +141,9 @@ Screened: every name and title was checked against the private screen list.
 - WREC — Studio tape · 11th show · 1994 (53 min) `shortwave-pirate-radio-studio-recordings`
 - WREC — Studio tape · 5th show · 1994 (25 min) `shortwave-pirate-radio-studio-recordings`
 
-## The stations' own recordings: 407 recordings, 339 hours, 39 Archive items
+## The stations' own recordings: 420 recordings, 349 hours, 40 Archive items
 
-55 stations. Most: Radio Jamba International 152 · Radio Azteca 47 · Northwoods Radio 33 · Radio Free Euphoria 26 · Kracker Radio 25 · Voice of the Runaway Maharishi 17 · WKND 11 · WBNY 9 · Wild Mountain Radio 5 · Voice of Next Thursday 4 · Voice of Juliet 4 · Voice of Laryngitis 4 · Radio Time Machine 4 · 6YCAT 4 · WPUP 4 · Radio 1700 3 · Radio Doomsday 3 · CBZO 3 · Voice of Mike Gaukin 3 · Mystery Science Radio 3 · WNEC 3 · WLIS 2 · WPMR 2 · Fat Pig Radio 2 · Radiophonic Laboratory 2 · Microdot Radio 2 · WAIR 2 · WRRR 1 · KIPM 1 · KIPR 1 · KTVI 1 · 6YVOS 1 · CRSM 1 · Radio Xanax 1 · Up Against the Wall Radio 1 · Voice of Bob 1 · WBZO 1 · KBZO 1 · KRAQ 1 · Voice of the Alter Ego 1
+56 stations. Most: Radio Jamba International 152 · Radio Azteca 47 · Northwoods Radio 33 · Radio Free Euphoria 26 · Kracker Radio 25 · Voice of the Runaway Maharishi 17 · WPON 13 · WKND 11 · WBNY 9 · Wild Mountain Radio 5 · Voice of Next Thursday 4 · Voice of Juliet 4 · Voice of Laryngitis 4 · Radio Time Machine 4 · 6YCAT 4 · WPUP 4 · Radio 1700 3 · Radio Doomsday 3 · CBZO 3 · Voice of Mike Gaukin 3 · Mystery Science Radio 3 · WNEC 3 · WLIS 2 · WPMR 2 · Fat Pig Radio 2 · Radiophonic Laboratory 2 · Microdot Radio 2 · WAIR 2 · WRRR 1 · KIPM 1 · KIPR 1 · KTVI 1 · 6YVOS 1 · CRSM 1 · Radio Xanax 1 · Up Against the Wall Radio 1 · Voice of Bob 1 · WBZO 1 · KBZO 1 · KRAQ 1
 
 - Radio Azteca — #1 · Aug 1992 (18 min) `14march1995radio-azteca`
 - Radio Azteca — #10 · Jul 1994 (36 min) `14march1995radio-azteca`
@@ -250,6 +250,19 @@ Screened: every name and title was checked against the private screen list.
 - WKND — Raps With Garfield · 24 May 1993 (35 min) `WkndStudioArchive`
 - WKND — Test (15 min) `WkndStudioArchive`
 - WKND — With AJ Michaels · Nov 1994 (45 min) `WkndStudioArchive`
+- WPON — #1 (52 min) `WponShows_345`
+- WPON — #2 (58 min) `WponShows_345`
+- WPON — #3 (49 min) `WponShows_345`
+- WPON — #4 (42 min) `WponShows_345`
+- WPON — #5 (36 min) `WponShows_345`
+- WPON — #6 (46 min) `WponShows_345`
+- WPON — #7 (30 min) `WponShows_345`
+- WPON — #8 (33 min) `WponShows_345`
+- WPON — #9 (42 min) `WponShows_345`
+- WPON — #10 (55 min) `WponShows_345`
+- WPON — #11 (59 min) `WponShows_345`
+- WPON — #12 (37 min) `WponShows_345`
+- WPON — Snowjob (66 min) `WponShows_345`
 - KIPM — Alan Maxwell's Anomaly XAM 9000 (87 min) `kipm-alan-maxwells-anomaly-xam-9000-final-edit`
 - KIPR — #2 (33 min) `kipr-2`
 - KTVI — #3 Euro test (46 min) `kirktrummelcollection`

@@ -10,7 +10,11 @@ length, size, original or derived, private), by group:
             naming one, from anywhere on the Archive, that give a year from 1964 to 1969
   numbers   the survey's numbers-station items, and more found by the stations' own names (HM01, UVB-76,
             the Lincolnshire Poacher, the Swedish Rhapsody and others)
+  own       stations' own recordings found since, in none of those groups, each read by itself with --add
 Curation (curate.py) works from this file alone, so it runs anywhere.
+
+  python3 research/numbers/details.py                 read every candidate again (but for group own, which stays as it is)
+  python3 research/numbers/details.py --add ITEM...   read these items alone, and put them in group own
 """
 import concurrent.futures as cf, gzip, json, os, re, sys, time, urllib.parse, urllib.request
 
@@ -47,6 +51,25 @@ def item(ident):
     return {'identifier': ident, 'metadata': keep, 'mp3': mp3, **({'dark': True} if md.get('is_dark') else {})}
 
 
+def add(idents):
+    """Reads a few items by themselves into details.json.gz, the rest of it as it was."""
+    path = os.path.join(HERE, 'details.json.gz')
+    d = json.load(gzip.open(path, 'rt', encoding='utf-8'))
+    for i in idents:
+        r = item(i)
+        if 'error' in r or not r['mp3']:
+            sys.exit(f"details.py: nothing read of {i}: {r.get('error') or 'it has no MP3s'}")
+        d['items'][i] = r
+        print(i, len(r['mp3']), 'MP3s')
+    d['groups']['own'] = sorted({*d['groups'].get('own', []), *idents})
+    write(path, d)
+
+
+def write(path, d):
+    with gzip.open(path, 'wt', encoding='utf-8') as f:
+        json.dump(d, f, separators=(',', ':'), ensure_ascii=False)
+
+
 def main():
     t0 = time.time()
     survey = json.load(gzip.open(os.path.join(HERE, 'items.json.gz'), 'rt', encoding='utf-8'))
@@ -81,11 +104,14 @@ def main():
     errs = [i for i, r in out.items() if 'error' in r]
     if errs:  # one more pass, slowly
         for i in errs: out[i] = item(i); time.sleep(1)
-    with gzip.open(os.path.join(HERE, 'details.json.gz'), 'wt', encoding='utf-8') as f:
-        json.dump({'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'queries': {'offshore': Q_OFFSHORE, 'numbers': Q_NUMBERS}, 'groups': groups,
-                   'items': out}, f, separators=(',', ':'), ensure_ascii=False)
+    path = os.path.join(HERE, 'details.json.gz')
+    if os.path.exists(path):  # the items read by themselves (--add) stay
+        before = json.load(gzip.open(path, 'rt', encoding='utf-8'))
+        groups['own'] = before['groups'].get('own', [])
+        out = {**{i: before['items'][i] for i in groups['own']}, **out}
+    write(path, {'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'queries': {'offshore': Q_OFFSHORE, 'numbers': Q_NUMBERS}, 'groups': groups, 'items': out})
     print(f'done: {len(out)} items, {sum(1 for r in out.values() if "error" in r)} unread, {time.time() - t0:.0f} s')
 
 
 if __name__ == '__main__':
-    main()
+    add(sys.argv[2:]) if sys.argv[1:2] == ['--add'] else main()
