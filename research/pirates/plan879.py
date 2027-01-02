@@ -52,6 +52,7 @@ TAIL = 150  # seconds of a show's end that can go without a loss: the next one's
 HOLD = 21  # days before its own date that a show is held back
 OFTEN = 0.1  # how much less a minute of a show is worth for each time it has been on already
 ONCE = 0.15  # and how much less again once it has been on at all: each has its first turn before others have their second
+FIRST = 0.6  # how much more a minute of a show that hasn't been on at all is worth at the year's end than at its start: all get a turn
 BEAM, NEAR = 48, 110  # how many ways are kept at each step, and how many shows are looked at for a stretch
 # Radio Valencia's two shows are on every week at the hour they had there, before anything else is laid out: {show: (day of the
 # week, hour)}. One of them had been Pirate Cat's too.
@@ -169,6 +170,8 @@ def worth(x, when, day, yesterday, before):
         v += 0.4 if fits else -0.5
     if 'again' in x:
         v -= 0.35
+    elif not x['often'] and x['src'] != 'kaos':
+        v += FIRST * day.timetuple().tm_yday / 365
     v -= yesterday.get(x['show'], 0) + OFTEN * x['often'] + (ONCE if x['often'] else 0)
     if before and before['show'] == x['show'] and x['src'] != 'kaos':
         v -= 0.3

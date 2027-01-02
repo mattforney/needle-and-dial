@@ -206,7 +206,7 @@ def within(day, days):
 def waits(x):
     """The days of the year a show is kept for, ((month, day), (month, day)), or None. Of the country's other pirates
     (america.py) only what is called after a holiday is: WSQT's news of 20 December isn't about Christmas."""
-    own = x['src'] in SOURCES
+    own = not x.get('listed')
     words = ' '.join([x['t'], *(f'{p[0]} {p[1]}' for p in x['parts'][:3] if own)])
     day = (made(x).month, made(x).day) if own and made(x) else None
     return next((on for p, _, on in HOLIDAYS if p.search(words)), None) or next((on for _, days, on in HOLIDAYS if day and days and within(day, days)), None)

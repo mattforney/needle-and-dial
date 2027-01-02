@@ -2,13 +2,14 @@
 """87.9's other Americans, tape by tape, from the list in america.json.
 
 shows.py reads Pirate Cat Radio's last year, and the station's first guests, from uploads whose names follow a pattern. These
-follow none: WSQT's news from Washington, Milwaukee's Pirate Station, Radio Valencia, which took 87.9 up in San Francisco
-after Pirate Cat, the teenagers of Yonkers who were on it in 1971, and two dozen more with a tape or a few each. So the list
-was made by hand (2 January 2027), from a search of the Archive, and a computer heard the tapes for their dates, hours and
-DJs. Some of Yonkers' oldest are stretches of The Pirate's Cove, the show on which one of its pirates played them years
-later. Left out of it: the shortwave pirates, which are 6925's; stations that were on the web alone; licensed stations'
-programs about pirates; hours with nothing on them; and second copies, found by their sound (copies.py). Nothing is left out
-for what is said on it (the owner, 27 December 2026).
+follow none: WSQT's news from Washington, Milwaukee's Pirate Station, Radio Valencia, which took 87.9 up in San Francisco after
+Pirate Cat, the teenagers of Yonkers who were on it in 1971, and two dozen more with a tape or a few each; and the rest of Santa
+Cruz's and Olympia's shows, whose first five shows.py has. So the list was made by hand (2 January 2027), from a search of the
+Archive, and a computer heard the tapes for their dates, hours and DJs. Some of Yonkers' oldest are stretches of The Pirate's
+Cove, the show on which one of its pirates played them years later. Left out of it: the shortwave pirates, which are 6925's;
+stations that were on the web alone; licensed stations' programs about pirates; hours with nothing on them; and second copies,
+found by their sound (copies.py). Santa Cruz's DJs have put more than a thousand hours up, so its longest-running shows have a
+share each, from all their years. Nothing is left out for what is said on it (the owner, 27 December 2026).
 
 Read by plan879.py, which lays out the weeks, and build.py, which makes the catalog.
 
@@ -62,7 +63,9 @@ STATIONS = {
     'kaw': ('KAW', 'Lawrence, Kansas', EVENINGS),
     'kc': ('100.5 FM', 'Kansas City, Kansas', EVENINGS),
     'derbycon': ('Radio Free Derbycon', 'Louisville, Kentucky', range(24)),
-    # the West
+    # the West: Santa Cruz and Olympia, whose tapes say their hours more often than not, were on around the clock
+    'frsc': (*shows.SOURCES['frsc'], range(9, 24)),
+    'olympia': (*shows.SOURCES['olympia'], range(9, 24)),
     'pvr': ('Poudre Valley Radio', 'Fort Collins, Colorado', EVENINGS),
     'frb': ('Free Radio Berkeley', 'California', EVENINGS),
     'hilltop': ('Free Radio Hilltop', 'Berkeley, California', EVENINGS),
@@ -76,6 +79,9 @@ STATIONS = {
     'vine': ('The Vine-Ripened Empire', 'Seattle', EVENINGS),
     'kbutt': ('KBUTT', 'Oregon', range(12, 20)),
 }
+
+# The stations whose tapes are of several shows, each named before a colon in its title, and what's on it after
+SHOWS = {'valencia', 'frsc', 'olympia'}
 
 
 @functools.cache
@@ -123,8 +129,8 @@ def tapes():
             out[-1]['parts'] += parts
             continue
         hour = (int(at[:2]) * 60 + int(at[3:]) + 15) // 60 % 24 if at else None  # from a quarter to, it's the next hour's
-        show = title.split(':')[0] if st == 'valencia' else st  # Radio Valencia's are two shows, each with its guests' names
-        out.append({'src': st, 'show': shows.letters(show), 't': title, 'day': day, 'hour': hour, 'parts': parts})
+        show = title.split(':')[0] if st in SHOWS else st
+        out.append({'src': st, 'show': shows.letters(show), 't': title, 'day': day, 'hour': hour, 'parts': parts, 'listed': True})
     for x in out:
         made = shows.made(x)
         x['d'] = shows.lasts(x['parts'])
