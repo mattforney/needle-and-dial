@@ -1,5 +1,5 @@
 {
-"note": "What is laid out by hand: a station's first hours on the air, and the days kept for something (plan558.py, plan879.py, plan945.py). Rows as in weeks/: [seconds into the week, item, file, from, to] on 558, [seconds into the week, [[item, file, from, to], ...]] on 87.9 and 94.5. 94.5's: its first hours and first evening are Kool FM's, whose frequency it is; the weekend of Easter has the tapes of other Easters, 1973 to 2011, each on its own day; 28 November is Kool's birthday. 87.9's: its first hour; in the week of 11 January, when the country's other pirates came, an evening each of Yonkers', Detroit's and Milwaukee's; tapes on the day they were made, or the one nearest it that's free (New York's Marconi, Bob Marley's birthday, tax day, Radio Newyork International's first nights, Radio Free America's only day, the Chill Room's Thanksgiving); WHOT's marathons for the Fourth of July and Halloween, the last of each at its own hours, with Pirate Cat's shows of those nights at the nearest free ones; New Year's Eve from Worcester, its midnight at midnight; and Boulder's Easter shows.",
+"note": "What is laid out by hand: a station's first hours on the air, and the days kept for something (plan558.py, plan879.py, plan945.py). Rows as in weeks/: [seconds into the week, item, file, from, to] on 558, [seconds into the week, [[item, file, from, to], ...]] on 87.9 and 94.5. 94.5's: its first hours and first evening are Kool FM's, whose frequency it is; the weekend of Easter has the tapes of other Easters, 1973 to 2011, each on its own day; 28 November is Kool's birthday. 87.9's: its first hour; in the week of 11 January, when the country's other pirates came, an evening each of Yonkers', Detroit's and Milwaukee's, and the other hours they had that week before the rest of Santa Cruz's and Olympia's shows came; tapes on the day they were made, or the one nearest it that's free (New York's Marconi, Bob Marley's birthday, tax day, Radio Newyork International's first nights, Radio Free America's only day, the Chill Room's Thanksgiving); WHOT's marathons for the Fourth of July and Halloween, the last of each at its own hours, with Pirate Cat's shows of those nights at the nearest free ones; New Year's Eve from Worcester, its midnight at midnight; and Boulder's Easter shows.",
 "am558": {"2027-01-04": [
   [0, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0500-0501  L558 - Ric Harris - Official Opening Announcement.mp3", 0, 60],
   [75, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.23  0955-1041  L558  Continuous Music Test.mp3", 0, 1345],
@@ -68,19 +68,42 @@
   [0, [["stranger_mutiny_radio", "StrangerInAStrangeLand-20080913.mp3", 0, 7124]]]
 ],
 "2027-01-11": [
+  [3600, [["wtps-tape-1-10-1988", "WTPS Tape 1-10-1988.mp3", 0, 5481]]],
+  [32862, [["radio4all-48527", "4140-1-WSQT_Jan_10.mp3", 0, 1864]]],
+  [57637, [["2025-05-22-1300-kbutt-chef-tonberry-smooth-cuts", "2025-05-22_1300_KBUTT_ChefTonberry_SmoothCuts.mp3", 0, 3678]]],
+  [61329, [["Bigott", "radio_coyote.2012-01-06.mp3", 0, 7057]]],
+  [82800, [["new-york-int-27071987-hank-hayes-jim-nasium-2030-2200-test", "NewYorkInt27071987HankHayes-JimNasium2030-2200Test.mp3", 0, 5537]]],
+  [88351, [["stone-daves-bloch-rfb", "1-Pakasandra.mp3", 0, 224], ["stone-daves-bloch-rfb", "2-Sunday Driver.mp3", 0, 403], ["stone-daves-bloch-rfb", "3-Why You Been Gone So Long.mp3", 0, 251], ["stone-daves-bloch-rfb", "4-Minor Swing.mp3", 0, 375], ["stone-daves-bloch-rfb", "5-Well You Needn't.mp3", 0, 374]]],
+  [133299, [["RadioFreeDerbycon20182Of3", "2018-10-06[1000-1100]RadioFreeDerbycon.mp3", 0, 3600]]],
+  [158393, [["radio4all-52324", "4140-1-WSQT_June_7.mp3", 0, 3462], ["radio4all-52324", "4140-2-D_War_Update_J7.mp3", 0, 129]]],
   [169200, [["20031019Pc", "2003-10-19-pc.mp3", 1559, 1815], ["20031116Pc", "2003-11-16-pc.mp3", 1160, 1676], ["20031102Pc", "2003-11-02-pc.mp3", 1792, 2272], ["20031102Pc", "2003-11-02-pc.mp3", 1327, 1537], ["20040215Pc", "2004-02-15-pc.mp3", 3070, 3504], ["20031019Pc", "2003-10-19-pc.mp3", 2162, 2680], ["20031102Pc", "2003-11-02-pc.mp3", 2938, 3008], ["20031116Pc", "2003-11-16-pc.mp3", 2000, 2471]]],
   [172183, [["20031214Pc", "2003-12-14-pc.mp3", 709, 1955], ["20031214Pc", "2003-12-14-pc.mp3", 1980, 3386]]],
   [174851, [["20031130Pc", "2003-11-30-pc.mp3", 1109, 1455], ["20040222Pc", "2004-02-22-pc.mp3", 1226, 1829], ["20040222Pc", "2004-02-22-pc.mp3", 2427, 3533]]],
   [176924, [["19700923Wkov", "1970-09-23-wkov.mp3", 0, 3664]]],
   [180602, [["sraa-radio-free-america-circa-1973", "091973 Radio Free America (OLD).mp3", 0, 2415]]],
+  [189131, [["radio4all-761", "0515vor.mp3", 0, 1761]]],
   [191040, [["WSEX1971", "WSEX1971.mp3", 0, 1728]]],
   [208800, [["20040215Pc", "2004-02-15-pc.mp3", 1762, 2709]]],
+  [228269, [["radio4all-2146", "kantako_raid_092900.mp3", 0, 2167]]],
+  [246204, [["radio4all-65435", "4140-1-WSQT_1-9-2013.mp3", 0, 2135]]],
   [255600, [["radio.-free.-detroit-1992.01", "Radio.Free.Detroit-1992.01.mp3", 0, 4041]]],
   [259655, [["radio.-free.-detroit-1992.01", "Radio.Free.Detroit-1992.01.mp3", 4041, 5219]]],
   [260847, [["radio.-free.-detroit-1992.01", "Radio.Free.Detroit-1992.01.mp3", 5219, 10946]]],
+  [266588, [["100.5-kansas-city-kansas-pirate-november-2012", "100.5 Kansas City, Kansas pirate - November 2012.mp3", 0, 1458]]],
+  [316962, [["PillsburyHouseYouthRadioShow2011-Pumalynx", "PumaLynxShowJuly2011.mp3", 0, 3398]]],
+  [340768, [["radio4all-3356", "0717michaelfranti.mp3", 0, 1218]]],
+  [342000, [["OnBaghdadByTheBayJanuary12At8pmInterviewWithMarginalProphets", "baghdad_by_the_bay-2012-01-12.mp3", 0, 7186]]],
+  [363600, [["radio4all-57005", "4140-1-WSQT_Jan_12_Local_Playlist.mp3", 0, 1625]]],
+  [396625, [["RadioFreeDerbycon2018-1of3audio", "2018-10-05[1100-1200]RadioFreeDerbycon.mp3", 0, 3600]]],
+  [400239, [["pirate-radio-8775-1-9-2026-1230-230p", "Pirate Radio 8775 1-9-2026 1230_230p.mp3", 0, 6464]]],
+  [406800, [["LosPunsetes_673", "radio_coyote.2013-01-11.1400.mp3", 0, 7378]]],
+  [417646, [["RadioFreeDerbycon2018-1of3audio", "2018-10-05[1700-1800]RadioFreeDerbycon.mp3", 0, 3540]]],
   [428400, [["wtps-tapes-modern-rock-107-1-29-88", "WTPS Tapes - Modern Rock 107 1_29_88.mp3", 0, 5573]]],
   [433987, [["wtps-tapes-modern-rock-10-7-87", "WTPS Tapes - Modern Rock 10-7-87.mp3", 0, 5580]]],
-  [439581, [["wtps-tapes-7-18-1994-johnny-day-glo", "WTPS Tapes 7-18-1994 - Johnny Day Glo.mp3", 0, 3055]]]
+  [439581, [["wtps-tapes-7-18-1994-johnny-day-glo", "WTPS Tapes 7-18-1994 - Johnny Day Glo.mp3", 0, 3055]]],
+  [514800, [["wtps-modern-rock-7-30-88", "WTPS - Modern Rock 7-30-88.mp3", 0, 5478]]],
+  [520292, [["Radio2004", "2004.10.1697.9.mp3", 0, 1694]]],
+  [579425, [["RadioCoyote1142011", "RadioCoyote2011-01-14.mp3", 0, 3761]]]
 ],
 "2027-01-25": [
   [187680, [["MarconiOnStereo9fm-1982StateOfTheUnion", "NineFM_19820127_Marconi_Part1.mp3", 0, 7231], ["MarconiOnStereo9fm-1982StateOfTheUnion", "NineFM_19820127_Marconi_Part2.mp3", 0, 6829]]]
