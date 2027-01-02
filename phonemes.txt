@@ -1,0 +1,110 @@
+## shoppers:legal-1
+af_alloy	dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_onyx	dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:legal-2
+af_alloy	ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi.
+am_onyx	ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi.
+## shoppers:legal-3
+af_alloy	ðˌɪs ɪz dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi, ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. θˈæŋk ju fɔɹ ʃˈɑpɪŋ wɪð ˌʌs.
+am_onyx	ðˌɪs ɪz dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi, ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. θˈæŋk ju fɔɹ ʃˈɑpɪŋ wɪð ˌʌs.
+## shoppers:sweeper-1
+af_alloy	ðə stˈɔɹ klˈOzd jˈɪɹz əɡˈO. ðə tˈAp ɪz stˈɪl ɹˈʌnɪŋ. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_onyx	ðə stˈɔɹ klˈOzd jˈɪɹz əɡˈO. ðə tˈAp ɪz stˈɪl ɹˈʌnɪŋ. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-2
+af_alloy	klˈinˌʌp ˌɔn ˈIl sˈɛvən. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_onyx	klˈinˌʌp ˌɔn ˈIl sˈɛvən. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-3
+af_alloy	wˌʊd ði ˈOnəɹ ʌv ɐ bɹˈWn stˈAʃən wˈæɡᵊn plˈiz ɡˌO tə ðə pˈɑɹkɪŋ lˈɑt? jˌʊɹ lˈIts ɑɹ ˌɔn. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_onyx	wˌʊd ði ˈOnəɹ ʌv ɐ bɹˈWn stˈAʃən wˈæɡᵊn plˈiz ɡˌO tə ðə pˈɑɹkɪŋ lˈɑt? jˌʊɹ lˈIts ɑɹ ˌɔn. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-4
+af_alloy	kˈAmˈɑɹt, ðə ɡˈæp, mjˈuzæk, ænd ðə dˈɛntɪsts wˈATɪŋ ɹˈum. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_onyx	kˈAmˈɑɹt, ðə ɡˈæp, mjˈuzæk, ænd ðə dˈɛntɪsts wˈATɪŋ ɹˈum. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-5
+af_alloy	ɐ lˈɔst ʧˈIld ɪz wˈATɪŋ æt ðə sˈɜɹvəs dˈɛsk. hˌiz fˈɔɹTinˌIn, ænd hi lˈIks ðə mjˈuzɪk. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_onyx	ɐ lˈɔst ʧˈIld ɪz wˈATɪŋ æt ðə sˈɜɹvəs dˈɛsk. hˌiz fˈɔɹTinˌIn, ænd hi lˈIks ðə mjˈuzɪk. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-6
+af_alloy	tˈAk jʊɹ tˈIm. wˌi nˈɛvəɹ ənˈWns ðæt wɪɹ klˈOzɪŋ. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_onyx	tˈAk jʊɹ tˈIm. wˌi nˈɛvəɹ ənˈWns ðæt wɪɹ klˈOzɪŋ. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:promo-kmart
+af_alloy	kˈAmˈɑɹts ˈOn tˈAps, ənˈWnsmənts ænd ˈɔl: ˈɛvəɹi dˈA æt nˈun ænd sˈɪks ˈistəɹn, ænd ˈɔl dˈA sˈæTəɹdˌA. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_onyx	kˈAmˈɑɹts ˈOn tˈAps, ənˈWnsmənts ænd ˈɔl: ˈɛvəɹi dˈA æt nˈun ænd sˈɪks ˈistəɹn, ænd ˈɔl dˈA sˈæTəɹdˌA. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:trouble-1
+af_alloy	ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. wˌɪɹ ɛkspˈiəɹiənsɪŋ tˈɛknəkᵊl dˈɪfəkəltiz. plˈiz stˈænd bˈI.
+am_onyx	ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. wˌɪɹ ɛkspˈiəɹiənsɪŋ tˈɛknəkᵊl dˈɪfəkəltiz. plˈiz stˈænd bˈI.
+## shoppers:legal-1
+af_jessica	dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_puck	dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:legal-2
+af_jessica	ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi.
+am_puck	ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi.
+## shoppers:legal-3
+af_jessica	ðˌɪs ɪz dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi, ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. θˈæŋk ju fɔɹ ʃˈɑpɪŋ wɪð ˌʌs.
+am_puck	ðˌɪs ɪz dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi, ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. θˈæŋk ju fɔɹ ʃˈɑpɪŋ wɪð ˌʌs.
+## shoppers:sweeper-1
+af_jessica	ðə stˈɔɹ klˈOzd jˈɪɹz əɡˈO. ðə tˈAp ɪz stˈɪl ɹˈʌnɪŋ. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_puck	ðə stˈɔɹ klˈOzd jˈɪɹz əɡˈO. ðə tˈAp ɪz stˈɪl ɹˈʌnɪŋ. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-2
+af_jessica	klˈinˌʌp ˌɔn ˈIl sˈɛvən. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_puck	klˈinˌʌp ˌɔn ˈIl sˈɛvən. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-3
+af_jessica	wˌʊd ði ˈOnəɹ ʌv ɐ bɹˈWn stˈAʃən wˈæɡᵊn plˈiz ɡˌO tə ðə pˈɑɹkɪŋ lˈɑt? jˌʊɹ lˈIts ɑɹ ˌɔn. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_puck	wˌʊd ði ˈOnəɹ ʌv ɐ bɹˈWn stˈAʃən wˈæɡᵊn plˈiz ɡˌO tə ðə pˈɑɹkɪŋ lˈɑt? jˌʊɹ lˈIts ɑɹ ˌɔn. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-4
+af_jessica	kˈAmˈɑɹt, ðə ɡˈæp, mjˈuzæk, ænd ðə dˈɛntɪsts wˈATɪŋ ɹˈum. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_puck	kˈAmˈɑɹt, ðə ɡˈæp, mjˈuzæk, ænd ðə dˈɛntɪsts wˈATɪŋ ɹˈum. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-5
+af_jessica	ɐ lˈɔst ʧˈIld ɪz wˈATɪŋ æt ðə sˈɜɹvəs dˈɛsk. hˌiz fˈɔɹTinˌIn, ænd hi lˈIks ðə mjˈuzɪk. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_puck	ɐ lˈɔst ʧˈIld ɪz wˈATɪŋ æt ðə sˈɜɹvəs dˈɛsk. hˌiz fˈɔɹTinˌIn, ænd hi lˈIks ðə mjˈuzɪk. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-6
+af_jessica	tˈAk jʊɹ tˈIm. wˌi nˈɛvəɹ ənˈWns ðæt wɪɹ klˈOzɪŋ. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_puck	tˈAk jʊɹ tˈIm. wˌi nˈɛvəɹ ənˈWns ðæt wɪɹ klˈOzɪŋ. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:promo-kmart
+af_jessica	kˈAmˈɑɹts ˈOn tˈAps, ənˈWnsmənts ænd ˈɔl: ˈɛvəɹi dˈA æt nˈun ænd sˈɪks ˈistəɹn, ænd ˈɔl dˈA sˈæTəɹdˌA. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+am_puck	kˈAmˈɑɹts ˈOn tˈAps, ənˈWnsmənts ænd ˈɔl: ˈɛvəɹi dˈA æt nˈun ænd sˈɪks ˈistəɹn, ænd ˈɔl dˈA sˈæTəɹdˌA. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:trouble-1
+af_jessica	ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. wˌɪɹ ɛkspˈiəɹiənsɪŋ tˈɛknəkᵊl dˈɪfəkəltiz. plˈiz stˈænd bˈI.
+am_puck	ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. wˌɪɹ ɛkspˈiəɹiənsɪŋ tˈɛknəkᵊl dˈɪfəkəltiz. plˈiz stˈænd bˈI.
+## shoppers:legal-1
+af_nova	dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:legal-2
+af_nova	ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi.
+## shoppers:legal-3
+af_nova	ðˌɪs ɪz dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi, ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. θˈæŋk ju fɔɹ ʃˈɑpɪŋ wɪð ˌʌs.
+## shoppers:sweeper-1
+af_nova	ðə stˈɔɹ klˈOzd jˈɪɹz əɡˈO. ðə tˈAp ɪz stˈɪl ɹˈʌnɪŋ. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-2
+af_nova	klˈinˌʌp ˌɔn ˈIl sˈɛvən. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-3
+af_nova	wˌʊd ði ˈOnəɹ ʌv ɐ bɹˈWn stˈAʃən wˈæɡᵊn plˈiz ɡˌO tə ðə pˈɑɹkɪŋ lˈɑt? jˌʊɹ lˈIts ɑɹ ˌɔn. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-4
+af_nova	kˈAmˈɑɹt, ðə ɡˈæp, mjˈuzæk, ænd ðə dˈɛntɪsts wˈATɪŋ ɹˈum. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-5
+af_nova	ɐ lˈɔst ʧˈIld ɪz wˈATɪŋ æt ðə sˈɜɹvəs dˈɛsk. hˌiz fˈɔɹTinˌIn, ænd hi lˈIks ðə mjˈuzɪk. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-6
+af_nova	tˈAk jʊɹ tˈIm. wˌi nˈɛvəɹ ənˈWns ðæt wɪɹ klˈOzɪŋ. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:promo-kmart
+af_nova	kˈAmˈɑɹts ˈOn tˈAps, ənˈWnsmənts ænd ˈɔl: ˈɛvəɹi dˈA æt nˈun ænd sˈɪks ˈistəɹn, ænd ˈɔl dˈA sˈæTəɹdˌA. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:trouble-1
+af_nova	ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. wˌɪɹ ɛkspˈiəɹiənsɪŋ tˈɛknəkᵊl dˈɪfəkəltiz. plˈiz stˈænd bˈI.
+## shoppers:legal-1
+am_echo	dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:legal-2
+am_echo	ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi.
+## shoppers:legal-3
+am_echo	ðˌɪs ɪz dˈʌbᵊlju ˈɛs vˈi ˈɑɹ ɡˈɑɹdən sˈɪTi, ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. θˈæŋk ju fɔɹ ʃˈɑpɪŋ wɪð ˌʌs.
+## shoppers:sweeper-1
+am_echo	ðə stˈɔɹ klˈOzd jˈɪɹz əɡˈO. ðə tˈAp ɪz stˈɪl ɹˈʌnɪŋ. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-2
+am_echo	klˈinˌʌp ˌɔn ˈIl sˈɛvən. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-3
+am_echo	wˌʊd ði ˈOnəɹ ʌv ɐ bɹˈWn stˈAʃən wˈæɡᵊn plˈiz ɡˌO tə ðə pˈɑɹkɪŋ lˈɑt? jˌʊɹ lˈIts ɑɹ ˌɔn. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-4
+am_echo	kˈAmˈɑɹt, ðə ɡˈæp, mjˈuzæk, ænd ðə dˈɛntɪsts wˈATɪŋ ɹˈum. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-5
+am_echo	ɐ lˈɔst ʧˈIld ɪz wˈATɪŋ æt ðə sˈɜɹvəs dˈɛsk. hˌiz fˈɔɹTinˌIn, ænd hi lˈIks ðə mjˈuzɪk. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:sweeper-6
+am_echo	tˈAk jʊɹ tˈIm. wˌi nˈɛvəɹ ənˈWns ðæt wɪɹ klˈOzɪŋ. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:promo-kmart
+am_echo	kˈAmˈɑɹts ˈOn tˈAps, ənˈWnsmənts ænd ˈɔl: ˈɛvəɹi dˈA æt nˈun ænd sˈɪks ˈistəɹn, ænd ˈɔl dˈA sˈæTəɹdˌA. ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn.
+## shoppers:trouble-1
+am_echo	ətˈɛnʧən ʃˈɑpəɹz, wˈʌnˌOsˈɛvən pˈYnt nˈIn. wˌɪɹ ɛkspˈiəɹiənsɪŋ tˈɛknəkᵊl dˈɪfəkəltiz. plˈiz stˈænd bˈI.

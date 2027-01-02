@@ -1,0 +1,514 @@
+{
+ "stations": [
+  {
+   "key": "shoppers",
+   "band": "FM",
+   "f": "107.9",
+   "call": "WSVR",
+   "name": "Attention Shoppers",
+   "fmt": "Kmart's in-store tapes, Muzak and mall music",
+   "say": "WSVR Garden City. Attention Shoppers, one-oh-seven point nine.",
+   "city": "Garden City"
+  }
+ ],
+ "lines": [
+  {
+   "id": "shoppers:legal-1",
+   "station": "shoppers",
+   "kind": "legal",
+   "text": "W S V R Garden City. Attention Shoppers, one-oh-seven point nine."
+  },
+  {
+   "id": "shoppers:legal-2",
+   "station": "shoppers",
+   "kind": "legal",
+   "text": "Attention Shoppers, one-oh-seven point nine. W S V R Garden City."
+  },
+  {
+   "id": "shoppers:legal-3",
+   "station": "shoppers",
+   "kind": "legal",
+   "text": "This is W S V R Garden City, Attention Shoppers, one-oh-seven point nine. Thank you for shopping with us."
+  },
+  {
+   "id": "shoppers:sweeper-1",
+   "station": "shoppers",
+   "kind": "sweeper",
+   "text": "The store closed years ago. The tape is still running. Attention Shoppers, one-oh-seven point nine."
+  },
+  {
+   "id": "shoppers:sweeper-2",
+   "station": "shoppers",
+   "kind": "sweeper",
+   "text": "Cleanup on aisle seven. Attention Shoppers, one-oh-seven point nine."
+  },
+  {
+   "id": "shoppers:sweeper-3",
+   "station": "shoppers",
+   "kind": "sweeper",
+   "text": "Would the owner of a brown station wagon please go to the parking lot? Your lights are on. Attention Shoppers, one-oh-seven point nine."
+  },
+  {
+   "id": "shoppers:sweeper-4",
+   "station": "shoppers",
+   "kind": "sweeper",
+   "text": "Kmart, the Gap, Muzak, and the dentist's waiting room. Attention Shoppers, one-oh-seven point nine."
+  },
+  {
+   "id": "shoppers:sweeper-5",
+   "station": "shoppers",
+   "kind": "sweeper",
+   "text": "A lost child is waiting at the service desk. He's forty-nine, and he likes the music. Attention Shoppers, one-oh-seven point nine."
+  },
+  {
+   "id": "shoppers:sweeper-6",
+   "station": "shoppers",
+   "kind": "sweeper",
+   "text": "Take your time. We never announce that we're closing. Attention Shoppers, one-oh-seven point nine."
+  },
+  {
+   "id": "shoppers:promo-kmart",
+   "station": "shoppers",
+   "kind": "promo",
+   "text": "Kmart's own tapes, announcements and all: every day at noon and six Eastern, and all day Saturday. Attention Shoppers, one-oh-seven point nine."
+  },
+  {
+   "id": "shoppers:trouble-1",
+   "station": "shoppers",
+   "kind": "trouble",
+   "text": "Attention Shoppers, one-oh-seven point nine. We're experiencing technical difficulties. Please stand by."
+  },
+  {
+   "id": "shoppers:intro-1",
+   "station": "shoppers",
+   "kind": "intro",
+   "text": "From Kmart, as it played in nineteen ninety-two."
+  },
+  {
+   "id": "shoppers:intro-2",
+   "station": "shoppers",
+   "kind": "intro",
+   "text": "From S.S. Kresge's dime stores, as it played in the nineteen-sixties.",
+   "say": "From S.S. [Kresge's](/kɹˈɛzɡiz/) dime stores, as it played in the nineteen-sixties."
+  },
+  {
+   "id": "shoppers:intro-3",
+   "station": "shoppers",
+   "kind": "intro",
+   "text": "From W G A Y in Washington, as it played in nineteen seventy-four."
+  }
+ ],
+ "voices": [
+  {
+   "id": "af_alloy",
+   "accent": "American",
+   "gender": "female",
+   "grade": "C",
+   "traits": "🚺",
+   "file": "af_alloy.mp3",
+   "segments": [
+    [
+     0.3,
+     4.98
+    ],
+    [
+     5.58,
+     10.33
+    ],
+    [
+     10.93,
+     17.435
+    ],
+    [
+     18.035,
+     23.325
+    ],
+    [
+     23.925,
+     28.075
+    ],
+    [
+     28.675,
+     35.645
+    ],
+    [
+     36.245,
+     41.975
+    ],
+    [
+     42.575,
+     49.755
+    ],
+    [
+     50.355,
+     55.78
+    ],
+    [
+     56.38,
+     64.35
+    ],
+    [
+     64.95,
+     70.825
+    ],
+    [
+     71.425,
+     74.245
+    ],
+    [
+     74.845,
+     78.85
+    ],
+    [
+     79.45,
+     83.95
+    ]
+   ],
+   "length": 84.55
+  },
+  {
+   "id": "af_jessica",
+   "accent": "American",
+   "gender": "female",
+   "grade": "D",
+   "traits": "🚺",
+   "file": "af_jessica.mp3",
+   "segments": [
+    [
+     0.3,
+     4.305
+    ],
+    [
+     4.905,
+     8.975
+    ],
+    [
+     9.575,
+     15.455
+    ],
+    [
+     16.055,
+     20.88
+    ],
+    [
+     21.48,
+     24.865
+    ],
+    [
+     25.465,
+     32.235
+    ],
+    [
+     32.835,
+     38.055
+    ],
+    [
+     38.655,
+     45.41
+    ],
+    [
+     46.01,
+     50.885
+    ],
+    [
+     51.485,
+     58.915
+    ],
+    [
+     59.515,
+     64.73
+    ],
+    [
+     65.33,
+     67.8
+    ],
+    [
+     68.4,
+     71.815
+    ],
+    [
+     72.415,
+     76.195
+    ]
+   ],
+   "length": 76.79
+  },
+  {
+   "id": "af_nova",
+   "accent": "American",
+   "gender": "female",
+   "grade": "C",
+   "traits": "🚺",
+   "file": "af_nova.mp3",
+   "segments": [
+    [
+     0.3,
+     4.8
+    ],
+    [
+     5.4,
+     9.88
+    ],
+    [
+     10.48,
+     16.78
+    ],
+    [
+     17.38,
+     22.53
+    ],
+    [
+     23.13,
+     27.005
+    ],
+    [
+     27.605,
+     34.345
+    ],
+    [
+     34.945,
+     40.445
+    ],
+    [
+     41.045,
+     48.01
+    ],
+    [
+     48.61,
+     53.805
+    ],
+    [
+     54.405,
+     62.255
+    ],
+    [
+     62.855,
+     68.505
+    ],
+    [
+     69.105,
+     71.78
+    ],
+    [
+     72.38,
+     76.07
+    ],
+    [
+     76.67,
+     80.96
+    ]
+   ],
+   "length": 81.56
+  },
+  {
+   "id": "am_echo",
+   "accent": "American",
+   "gender": "male",
+   "grade": "D",
+   "traits": "🚹",
+   "file": "am_echo.mp3",
+   "segments": [
+    [
+     0.3,
+     4.98
+    ],
+    [
+     5.58,
+     10.16
+    ],
+    [
+     10.76,
+     17.31
+    ],
+    [
+     17.91,
+     23.16
+    ],
+    [
+     23.76,
+     27.76
+    ],
+    [
+     28.36,
+     35.485
+    ],
+    [
+     36.085,
+     41.785
+    ],
+    [
+     42.385,
+     49.57
+    ],
+    [
+     50.17,
+     55.37
+    ],
+    [
+     55.97,
+     64.145
+    ],
+    [
+     64.745,
+     70.655
+    ],
+    [
+     71.255,
+     74.23
+    ],
+    [
+     74.83,
+     78.875
+    ],
+    [
+     79.475,
+     83.99
+    ]
+   ],
+   "length": 84.59
+  },
+  {
+   "id": "am_onyx",
+   "accent": "American",
+   "gender": "male",
+   "grade": "D",
+   "traits": "🚹",
+   "file": "am_onyx.mp3",
+   "segments": [
+    [
+     0.3,
+     4.86
+    ],
+    [
+     5.46,
+     9.88
+    ],
+    [
+     10.48,
+     16.805
+    ],
+    [
+     17.405,
+     22.55
+    ],
+    [
+     23.15,
+     27.04
+    ],
+    [
+     27.64,
+     34.505
+    ],
+    [
+     35.105,
+     40.63
+    ],
+    [
+     41.23,
+     48.37
+    ],
+    [
+     48.97,
+     54.04
+    ],
+    [
+     54.64,
+     62.69
+    ],
+    [
+     63.29,
+     68.955
+    ],
+    [
+     69.555,
+     72.275
+    ],
+    [
+     72.875,
+     76.665
+    ],
+    [
+     77.265,
+     81.51
+    ]
+   ],
+   "length": 82.11
+  },
+  {
+   "id": "am_puck",
+   "accent": "American",
+   "gender": "male",
+   "grade": "C+",
+   "traits": "🚹",
+   "file": "am_puck.mp3",
+   "segments": [
+    [
+     0.3,
+     4.86
+    ],
+    [
+     5.46,
+     9.995
+    ],
+    [
+     10.595,
+     17.59
+    ],
+    [
+     18.19,
+     23.765
+    ],
+    [
+     24.365,
+     28.04
+    ],
+    [
+     28.64,
+     36.13
+    ],
+    [
+     36.73,
+     42.48
+    ],
+    [
+     43.08,
+     50.825
+    ],
+    [
+     51.425,
+     56.955
+    ],
+    [
+     57.555,
+     66.185
+    ],
+    [
+     66.785,
+     72.76
+    ],
+    [
+     73.36,
+     75.705
+    ],
+    [
+     76.305,
+     80.065
+    ],
+    [
+     80.665,
+     85.08
+    ]
+   ],
+   "length": 85.68
+  }
+ ],
+ "gap": 0.6,
+ "speed": 1.0,
+ "quindar": false,
+ "levelled": true,
+ "made": {
+  "model": "hexgrad/Kokoro-82M",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "kokoro": "0.9.4"
+ }
+}
