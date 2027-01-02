@@ -899,6 +899,12 @@ aired 1990: as it aired in nineteen ninety.
 
 == fm879 af_kore eighty-seven nine
 city:
+pron: Derbycon /dˈɜɹbikˌɑn/
+pron: Pillsbury /pˈɪlzbˌɛɹi/
+pron: Poudre /pˈudəɹ/
+pron: Brattleboro /bɹˈæTᵊlbˌɜɹO/
+pron: Valencia /vəlˈɛnsiə/
+pron: Oregon /ˈɔɹəɡən/
 legal: Eighty-seven nine. Pirate radio, from the far left of the dial.
 legal: This is eighty-seven nine, broadcasting from the back of a café in San Francisco.
 legal: You're listening to eighty-seven nine. The F C C would rather you didn't.
@@ -918,7 +924,75 @@ from frsc: From Free Radio Santa Cruz in California,
 from kaos: From KAOS Radio in Austin, Texas,
 from olympia: From Free Radio Olympia in Washington,
 from ny: From the pirates of New York,
+# The rest of the country's pirates, from 11 January 2027 (research/pirates/america.py)
+from wsqt: From W S Q T, Direct Action Radio, in Washington, D C,
+from wkov: From W K O V in Yonkers, New York,
+from wsex: From W S E X in Yonkers, New York,
+from wxmn: From W X M N in Yonkers, New York,
+from kprc: From K P R C, Pirate Radio Central, in Yonkers and northern Maine,
+from kpf: From K P F nine forty-one in Yonkers, New York,
+from nine: From Stereo Nine F M in New York,
+from whot: From W H O T in Brooklyn,
+from wrbz: From W R B Z in Brooklyn,
+from free: From Free One-Oh-Three Point Nine in Brooklyn,
+from rfa: From Radio Free America, on a ship off Cape May, New Jersey,
+from rni: From Radio New York International, on a ship off Long Island,
+from sbn: From the Stenson Broadcasting Network in Worcester, Massachusetts,
+from bigcity: From Big City Radio in Boston,
+from rfb: From Radio Free Brattleboro in Vermont,
+from mix95: From Mix Ninety-Five in Philadelphia,
+from pitt: From ninety-seven nine in Pittsburgh,
+from wtps: From W T P S, the Pirate Station, in Milwaukee,
+from btr: From B T R in Milwaukee,
+from wicked: From Wicked Radio in Wisconsin,
+from redline: From Redline Radio in Chicago,
+from hrr: From Human Rights Radio in Springfield, Illinois,
+from rfd: From Radio Free Detroit,
+from flint: From Radio Free Flint in Michigan,
+from mpls: From the pirates of Minneapolis,
+from pillsbury: From Pillsbury House in Minneapolis,
+from kaw: From K.A.W. in Lawrence, Kansas,
+from kc: From one hundred point five in Kansas City, Kansas,
+from derbycon: From Radio Free Derbycon in Louisville, Kentucky,
+from pvr: From Poudre Valley Radio in Fort Collins, Colorado,
+from frb: From Free Radio Berkeley in California,
+from hilltop: From Free Radio Hilltop in Berkeley, California,
+from tree: From Tree Radio Berkeley, up a redwood in California,
+from blr: From Berkeley Liberation Radio in California,
+from sflr: From San Francisco Liberation Radio,
+from valencia: From Radio Valencia in San Francisco,
+from kblt: From K B L T in Los Angeles,
+from mountain: From the Mountain Radio Project in Los Angeles,
+from rasd: From Radio Active San Diego,
+from vine: From the Vine-Ripened Empire in Seattle,
+from kbutt: From K Butt, at a campout in Oregon,
 aired archive: by way of the Internet Archive.
+aired 1970: as it aired in nineteen seventy.
+aired 1971: as it aired in nineteen seventy-one.
+aired 1973: as it aired in nineteen seventy-three.
+aired 1980: as it aired in nineteen eighty.
+aired 1982: as it aired in nineteen eighty-two.
+aired 1983: as it aired in nineteen eighty-three.
+aired 1984: as it aired in nineteen eighty-four.
+aired 1985: as it aired in nineteen eighty-five.
+aired 1986: as it aired in nineteen eighty-six.
+aired 1987: as it aired in nineteen eighty-seven.
+aired 1988: as it aired in nineteen eighty-eight.
+aired 1989: as it aired in nineteen eighty-nine.
+aired 1992: as it aired in nineteen ninety-two.
+aired 1993: as it aired in nineteen ninety-three.
+aired 1994: as it aired in nineteen ninety-four.
+aired 1995: as it aired in nineteen ninety-five.
+aired 1996: as it aired in nineteen ninety-six.
+aired 1997: as it aired in nineteen ninety-seven.
+aired 1998: as it aired in nineteen ninety-eight.
+aired 1999: as it aired in nineteen ninety-nine.
+aired 2000: as it aired in two thousand.
+aired 2001: as it aired in two thousand one.
+aired 2002: as it aired in two thousand two.
+aired 2003: as it aired in two thousand three.
+aired 2004: as it aired in two thousand four.
+aired 2005: as it aired in two thousand five.
 aired 2006: as it aired in two thousand six.
 aired 2007: as it aired in two thousand seven.
 aired 2008: as it aired in two thousand eight.
@@ -933,6 +1007,10 @@ aired 2016: as it aired in twenty-sixteen.
 aired 2017: as it aired in twenty-seventeen.
 aired 2018: as it aired in twenty-eighteen.
 aired 2019: as it aired in twenty-nineteen.
+aired 2020: as it aired in twenty-twenty.
+aired 2022: as it aired in twenty twenty-two.
+aired 2025: as it aired in twenty twenty-five.
+aired 2026: as it aired in twenty twenty-six.
 
 # 94.5 FM, from 11 January 2027: the pirates of Britain's and Ireland's towns. Its voice was cast and every line of the audition kept
 # on 1 Jan 2027 (tools/voices/fm945-draft.json). Named for its frequency, as 558 and 87.9 are. The names of its stations and their
