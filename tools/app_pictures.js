@@ -60,6 +60,7 @@ for p in sorted(pathlib.Path(sys.argv[1]).rglob("*.png")):
   const take = async ([name, device, key, { at, above = 24, to, night } = {}]) => {
     const ctx = await browser.newContext({ ...device, timezoneId: 'America/New_York', colorScheme: night ? 'dark' : 'light' });
     // The poster is the live one, as on a computer with a graphics chip: the page is kept from seeing that this one has none.
+    await ctx.addInitScript(() => { const C = HTMLCanvasElement.prototype, give = C.getContext; C.getContext = function (type, how) { return give.call(this, type, type === 'webgl' ? { ...how, failIfMajorPerformanceCaveat: false } : how); }; });
     await ctx.addInitScript(() => { for (const G of [WebGLRenderingContext, WebGL2RenderingContext]) { const ask = G.prototype.getParameter; G.prototype.getParameter = function (x) { const v = ask.call(this, x); return typeof v === 'string' ? v.replace(/SwiftShader/g, 'graphics') : v; }; } });
     await ctx.route('http://nd.test/**', (r) => { const p = new URL(r.request().url()).pathname, f = path.join(DIST, p === '/' ? 'index.html' : p); return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: TYPES[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: '' }); });
     await ctx.route(/^https:\/\/archive\.org\//, (r) => r.fulfill(/\/download\//.test(r.request().url()) ? { status: 200, contentType: 'audio/wav', body: SILENCE } : { status: 200, body: '{}' }));
