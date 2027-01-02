@@ -1,0 +1,20 @@
+{"note": "WSVR's draft lines, for the voice audition (tools/voices/audition.py --lines). The station of the shops' tapes: what Kmart and other stores played over their ceilings. Its legal IDs give the call letters and the city first, as the other licensed stations' do. The promo says when Kmart's tapes are on, and is recorded for each mainland zone once the lines are approved. The last three show how a tape is introduced: the store's line, then the year's. Approved, they move to scripts.txt.",
+ "station": {"key": "shoppers", "band": "FM", "f": "107.9", "call": "WSVR", "name": "Attention Shoppers", "fmt": "Kmart's in-store tapes, Muzak and mall music", "say": "WSVR Garden City. Attention Shoppers, one-oh-seven point nine.", "city": "Garden City"},
+ "calls": ["WSVR", "WGAY"],
+ "pron": {"Kresge's": "kɹˈɛzɡiz"},
+ "lines": [
+  {"id": "legal-1", "kind": "legal", "text": "WSVR Garden City. Attention Shoppers, one-oh-seven point nine."},
+  {"id": "legal-2", "kind": "legal", "text": "Attention Shoppers, one-oh-seven point nine. WSVR Garden City."},
+  {"id": "legal-3", "kind": "legal", "text": "This is WSVR Garden City, Attention Shoppers, one-oh-seven point nine. Thank you for shopping with us."},
+  {"id": "sweeper-1", "kind": "sweeper", "text": "The store closed years ago. The tape is still running. Attention Shoppers, one-oh-seven point nine."},
+  {"id": "sweeper-2", "kind": "sweeper", "text": "Cleanup on aisle seven. Attention Shoppers, one-oh-seven point nine."},
+  {"id": "sweeper-3", "kind": "sweeper", "text": "Would the owner of a brown station wagon please go to the parking lot? Your lights are on. Attention Shoppers, one-oh-seven point nine."},
+  {"id": "sweeper-4", "kind": "sweeper", "text": "Kmart, the Gap, Muzak, and the dentist's waiting room. Attention Shoppers, one-oh-seven point nine."},
+  {"id": "sweeper-5", "kind": "sweeper", "text": "A lost child is waiting at the service desk. He's forty-nine, and he likes the music. Attention Shoppers, one-oh-seven point nine."},
+  {"id": "sweeper-6", "kind": "sweeper", "text": "Take your time. We never announce that we're closing. Attention Shoppers, one-oh-seven point nine."},
+  {"id": "promo-kmart", "kind": "promo", "text": "Kmart's own tapes, announcements and all: every day at noon and six Eastern, and all day Saturday. Attention Shoppers, one-oh-seven point nine."},
+  {"id": "trouble-1", "kind": "trouble", "text": "Attention Shoppers, one-oh-seven point nine. We're experiencing technical difficulties. Please stand by."},
+  {"id": "intro-1", "kind": "intro", "text": "From Kmart, as it played in nineteen ninety-two."},
+  {"id": "intro-2", "kind": "intro", "text": "From S.S. Kresge's dime stores, as it played in the nineteen-sixties."},
+  {"id": "intro-3", "kind": "intro", "text": "From WGAY in Washington, as it played in nineteen seventy-four."}
+ ]}
