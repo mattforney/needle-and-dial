@@ -1,4 +1,4 @@
-{"made":"2027-01-02","target":-20,"peak":-1,"limit":6,"pad":0.3,"files":76227,"items":{
+{"made":"2027-01-02","target":-20,"peak":-1,"limit":6,"pad":0.3,"files":76230,"items":{
 "00-centreforce-fm-88.3-london-1989":{"00 - Centreforce FM 88.3 (London) - 12101989.mp3":[-7.8,0,2664.4],"00 - Centreforce FM 88.3 (London) - 1989 [Part 1].mp3":[-5.8,0,2781.8],"00 - Centreforce FM 88.3 (London) - 1989 [Part 2].mp3":[-6.4,0,2771.2],"00 - Centreforce FM 88.3 (London) - 1989.mp3":[-3.1,0,3550.7],"00 - Obsession FM (London) - Early 1989.mp3":[-9,0,2788.9],"00 - Sunrise FM 88.75 (London) - 1989 [Side A].mp3":[-9.4,2.3,2719.7],"00 - Sunrise FM 88.75 (London) - 1989 [Side B].mp3":[-9.5,5.3,2756.5]},
 "00091836-493f-47e3-b0a1-9b9280c1d663":{"perry_mason_19xx-xx-xx_2696_audition_for_miss_powers - 7081270ca0c91db0.mp3":[1.1,0.1,582.3]},
 "00118849-577d-4f4b-9fd8-f2f1f0a20fe9":{"OTR Commercials Commercial Mobil Grease in North Africa - 7828c070ae1f314f.mp3":[1,0,47.4]},
@@ -12427,6 +12427,7 @@
 "loc-jukebox-128141-swing-low-sweet-chariot":{"jukebox-128141_swing-low-sweet-chariot.mp3":[-4.6,0,180.3]},
 "loc-jukebox-128142-i-couldn-t-hear-nobody-pray":{"jukebox-128142_i-couldn-t-hear-nobody-pray.mp3":[-5.7,0,170.4]},
 "loc-jukebox-128146-within-a-mile-of-edinboro-town":{"jukebox-128146_within-a-mile-of-edinboro-town.mp3":[1.2,0,182.3]},
+"loc-jukebox-128150-jungle-moon":{"jukebox-128150_jungle-moon.mp3":[-6.3,0,166]},
 "loc-jukebox-128156-tobasco-waltz":{"jukebox-128156_tobasco-waltz.mp3":[-0.4,0,203.7]},
 "loc-jukebox-128157-veritas-march":{"jukebox-128157_veritas-march.mp3":[-5.1,0,147.5]},
 "loc-jukebox-128159-love-s-dream-after-the-ball":{"jukebox-128159_love-s-dream-after-the-ball.mp3":[5.9,0,197.3]},
@@ -12664,6 +12665,7 @@
 "loc-jukebox-129539-silver-bell":{"jukebox-129539_silver-bell.mp3":[-2.3,0,154.8]},
 "loc-jukebox-129543-all-that-i-ask-of-you-is-love":{"jukebox-129543_all-that-i-ask-of-you-is-love.mp3":[6,0,176.2,0]},
 "loc-jukebox-129545-gems-from-the-merry-widow":{"jukebox-129545_gems-from-the-merry-widow.mp3":[-2.8,0,262.6]},
+"loc-jukebox-129550-the-jingle-of-jungle-joe":{"jukebox-129550_the-jingle-of-jungle-joe.mp3":[9,0,162.3,3]},
 "loc-jukebox-129555-concerto-for-harp-and-flute-first-movement":{"jukebox-129555_concerto-for-harp-and-flute-first-movement.mp3":[-3.1,0,3]},
 "loc-jukebox-129558-bolero":{"jukebox-129558_bolero.mp3":[3.2,0,211.1,0]},
 "loc-jukebox-129560-the-nightingale":{"jukebox-129560_the-nightingale.mp3":[-5.2,0,244.4]},
@@ -22204,6 +22206,7 @@
 "loc-jukebox-645342-i-love-the-name-of-mary":{"jukebox-645342_i-love-the-name-of-mary.mp3":[-3.6,0,174.5]},
 "loc-jukebox-645345-the-longest-way-round-is-the-sweetest-way-home":{"jukebox-645345_the-longest-way-round-is-the-sweetest-way-home.mp3":[0.2,0,205,0]},
 "loc-jukebox-645350-cyrus-pippin-s-wedding-day":{"jukebox-645350_cyrus-pippin-s-wedding-day.mp3":[0,0,188.8]},
+"loc-jukebox-645353-the-jingle-of-jungle-joe":{"jukebox-645353_the-jingle-of-jungle-joe.mp3":[2,0,180.2,0]},
 "loc-jukebox-645362-song-without-words":{"jukebox-645362_song-without-words.mp3":[3.7,0,172.4,0]},
 "loc-jukebox-645378-the-smiler":{"jukebox-645378_the-smiler.mp3":[0.5,0.3,182.1,0]},
 "loc-jukebox-645383-mother-s-chile":{"jukebox-645383_mother-s-chile.mp3":[-4.2,0,186.5]},
