@@ -122,16 +122,16 @@ STORES = {
     'ksfi': ('KSFI', 'Salt Lake City', 'radio'),
     'kyss': ('KYSS', 'Missoula, Montana', 'radio'),
     'kixi': ('KIXI', 'Seattle', 'radio'),
+    'kxl': ('KXL-FM', 'Portland, Oregon', 'radio'),
     'koit': ('KOIT', 'San Francisco', 'radio'),
     'ksby': ('KSBY', 'San Luis Obispo, California', 'radio'),
     'kruz': ('KRUZ', 'Santa Barbara, California', 'radio'),
     'kpmj': ('KPMJ', 'Oxnard, California', 'radio'),
-    'radio-xmas': ('Christmas on the radio', '', 'xmas'),
     'bonneville': ('Bonneville', 'programs for radio stations', 'radio'),
     'schulke': ('Schulke Radio Productions', 'programs for radio stations', 'radio'),
     'tm': ('TM Productions', 'programs for radio stations', 'radio'),
     'format': ('A program service', 'programs for radio stations', 'radio'),
-    '?': ('Beautiful music', 'from who knows where', 'radio'),
+    'unknown': ('A station nobody wrote down', 'beautiful music', 'radio'),
 }
 
 

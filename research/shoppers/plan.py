@@ -10,12 +10,14 @@ Around the tapes with an hour of their own, each stretch gets, of all the ways t
 scores best (worth): tapes of the hour's kind, made at this time of the year, not heard for long or never, and from another
 store than the one before. What a week airs doesn't come back for REST weeks; Kmart's 55 tapes, 18 of which are on each week,
 for three. A Kmart tape made for one week of 1992 is on at noon on that week's Saturday. The Christmas tapes wait for the day
-after Thanksgiving, and are on more and more (ADVENT) until they're all there is, on Christmas Eve and Christmas Day.
+after Thanksgiving: Kmart's own at noon, and the others' on more and more (ADVENT) until they're all there is, on Christmas Eve
+and Christmas Day.
 
   python3 research/shoppers/plan.py FIRST LAST        lay out the weeks of these Mondays, and all between, afresh
 
 It writes research/shoppers/weeks.json, the weeks before FIRST as they stand: [seconds into the week, [[item, file, from, to],
-...]], a row a slot. build.py makes the catalog from it. What's laid out by hand is in opening.json, in the same form.
+...]], a row a slot. build.py makes the catalog from it. What's laid out by hand is in opening.json: a moment, by New York's
+clock, and the tape that's on then, as stores.py's tapes() names it.
 """
 import datetime
 import hashlib
@@ -79,7 +81,7 @@ def sources():
     for x in out:
         x['date'] = datetime.date.fromisoformat(x['day']) if len(x['day']) == 10 else None
         x['month'] = int(x['day'][5:7]) if len(x['day']) >= 7 else None
-        x['radio'] = x['kind'] == 'radio' or x['st'] == 'radio-xmas'
+        x['radio'] = stores.STORES[x['st']][2] == 'radio'
         x['tie'] = int(hashlib.sha1(x['key'].encode()).hexdigest()[:8], 16) / 2 ** 32  # settles equals, the same every time
         x['long'] = BREAK + LEAD + x['d'] + AFTER
     return out
@@ -139,7 +141,7 @@ def shorter(x, room):
     return max(fits) if fits else None
 
 
-def fill(pool, start, t0, end, hard, before, rests, aired):
+def fill(pool, start, t0, end, hard, before, rests):
     """Tapes from t0 to end, by a search that keeps the best ways so far. hard: a tape has its own hour at the end, so the last
     one is done, or cut at a pause, by then; otherwise it runs over it."""
     ways, best, looked, worths = [(0.0, t0, ())], None, {}, {}
@@ -214,23 +216,25 @@ def over(row):
     return int(row[0] + BREAK + sum(LEAD + p[3] - p[2] for p in row[1]) + 0.999)
 
 
-def anchors(tapes, start, day0, given, rests):
+def anchors(tapes, start, day0, busy, rests, put):
     """Kmart's tapes on their hours, two a day: [(second, tape), ...]. On Saturday at noon, the one made for this very week of the
-    year, if there is one; otherwise the one that's worth the most."""
-    out, busy = [], [(r[0], over(r)) for r in given]
+    year, if there is one; otherwise the one that's worth the most. From the day after Thanksgiving, noon has one of its Christmas
+    tapes, and so has any hour that's Christmas's. busy: what's laid out by hand, from when to when."""
+    out = []
     for n in range(7):
         day = day0 + datetime.timedelta(days=n)
         for hour in KMARTS[n]:
             at = seconds(start, day, hour)
             when = clock(start, at)
-            kind = 'xmas' if christmas(when) else 'kmart'
-            if any(a <= at + 600 and at < z for a, z in busy) or kind == 'xmas':
+            if any(a <= at + 600 and at < z for a, z in busy):
                 continue
-            free = [x for x in tapes if x['kind'] == 'kmart' and not any(x is y for _, y in out) and ((r := rests(x, when)) is None or r >= 2)]
+            tree = christmas(when) or advent(day) is not None and hour == 12
+            free = [x for x in tapes if x['st'] == 'kmart' and (x['kind'] == 'xmas') == tree and ((r := rests(x, when)) is None or r * 7 >= (JOY if tree else 14))]
             own = [x for x in free if x['date'] and hour == 12 and n == 5 and 0 <= (day.replace(year=2000) - x['date'].replace(year=2000)).days % 366 <= 6]
             pick = max(own or free, key=lambda x: worth(x, day, rests(x, when)) + (0.2 if x['d'] > 4200 else 0), default=None)
             if pick:
                 out.append((at, pick))
+                put(pick, at)
     return out
 
 
@@ -238,8 +242,6 @@ def week(tapes, first, on, given):
     """A week's rows, around those laid out by hand (given). on: when each tape was on, by its key."""
     start = monday(first)
     end = int((monday(first + datetime.timedelta(days=7)) - start).total_seconds())
-    by = {f'{p[0]}/{p[1]}': x for x in tapes for p in x['parts']}
-    aired = {id(x) for r in given for p in r[1] if (x := by.get(f'{p[0]}/{p[1]}'))}
 
     def rests(x, when):
         """The weeks between a moment and the nearest time the tape is on, before or after it."""
@@ -248,12 +250,9 @@ def week(tapes, first, on, given):
 
     def put(x, at):
         on.setdefault(x['key'], []).append(clock(start, at).date())
-        aired.add(id(x))
 
-    fixed = [(r[0], r, None) for r in given]
-    for at, x in anchors([x for x in tapes if id(x) not in aired], start, first, given, rests):
-        fixed.append((at, row_of(at, x, x['d']), x))
-        put(x, at)
+    fixed = [(at, row_of(at, x, x['d']), x) for at, x in given]
+    fixed += [(at, row_of(at, x, x['d']), x) for at, x in anchors(tapes, start, first, [(at, over(row)) for at, row, _ in fixed], rests, put)]
     fixed.sort(key=lambda f: f[0])
     rows, t, before = [], 0, None
     for at, row, x in [*fixed, (end, None, None)]:
@@ -261,7 +260,7 @@ def week(tapes, first, on, given):
             hard, found = at - t <= SOFT * 1.5, None
             for rest in (REST, 5, 4, 3, LEAST):
                 pool = [y for y in tapes if (r := rests(y, clock(start, t))) is None or (r * 7 >= JOY if y['kind'] == 'xmas' else r >= (min(rest, 2.5) if y['kind'] == 'kmart' else rest))]
-                if (found := fill(pool, start, t, at if hard else t + SOFT, hard, before, rests, aired)) and found[1]:
+                if (found := fill(pool, start, t, at if hard else t + SOFT, hard, before, rests)) and found[1]:
                     break
             if not found or not found[1]:
                 print(f'plan: nothing fits {clock(start, t):%a %d %b %H:%M}, {(at - t) / 60:.0f} min', file=sys.stderr)
@@ -273,8 +272,7 @@ def week(tapes, first, on, given):
             t = found[2]
         if row:
             rows.append(row)
-            before = (x or by.get(f'{row[1][0][0]}/{row[1][0][1]}') or {'st': None})['st']
-            t = over(row) + AFTER
+            before, t = x['st'], over(row) + AFTER
     return rows
 
 
@@ -285,26 +283,38 @@ def save(weeks):
         f.write('{\n' + body + '\n}\n')
 
 
+def by_hand(tapes):
+    """What opening.json lays out, by week: {the Monday: [(second, tape), ...]}."""
+    with open(OPENING, encoding='utf-8') as f:
+        times = json.load(f)['on']
+    by, out = {x['key']: x for x in tapes}, {}
+    for when, key in times.items():
+        t = datetime.datetime.fromisoformat(when)
+        first = t.date() - datetime.timedelta(days=t.weekday())
+        if key not in by:
+            sys.exit(f'plan: {key}, by hand on {when}, is no tape of the list')
+        out.setdefault(first.isoformat(), []).append((seconds(monday(first), t.date(), t.hour + t.minute / 60), by[key]))
+    return out
+
+
 def main(first, last):
-    weeks = {}
+    weeks, tapes = {}, sources()
     if os.path.exists(WEEKS):
         with open(WEEKS, encoding='utf-8') as f:
-            weeks = json.load(f)
-    given = {}
-    if os.path.exists(OPENING):
-        with open(OPENING, encoding='utf-8') as f:
-            given = json.load(f)
-    weeks, tapes, on = {k: v for k, v in weeks.items() if k < first}, sources(), {}
-    spans = {}
+            weeks = {k: v for k, v in json.load(f).items() if k < first}
+    given, spans, on = by_hand(tapes), {}, {}
     for x in tapes:
         for i, f, a, z in x['parts']:
             spans.setdefault(f'{i}/{f}', []).append((a, z, x['key']))
-    for w, rows in (weeks | {w: r for w, r in given.items() if w > first}).items():  # a tape kept by hand for a day to come rests before it too
+    for w, rows in weeks.items():
         for r in rows:
             for i, f, a, z in r[1]:
                 for b, c, key in spans.get(f'{i}/{f}', []):
                     if min(z, c) - max(a, b) > 60:
                         on.setdefault(key, []).append(clock(monday(datetime.date.fromisoformat(w)), r[0]).date())
+    for w, rows in given.items():  # a tape kept by hand for a day to come rests before it too
+        for at, x in rows if w >= first else ():
+            on.setdefault(x['key'], []).append(clock(monday(datetime.date.fromisoformat(w)), at).date())
     day = datetime.date.fromisoformat(first)
     while day.isoformat() <= last:
         weeks[day.isoformat()] = week(tapes, day, on, given.get(day.isoformat(), []))

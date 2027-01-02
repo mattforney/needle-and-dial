@@ -55,6 +55,7 @@ announcer: This is WGHO, New York. {alerts.ONLY}
 carrier
 announcer: This concludes this test of the Emergency Broadcast System.
 """
+LATER = WEEKLY.replace('WGHO, New York', 'WSVR, Garden City').replace('carrier', 'bells')  # from 1976, when the tests had tones
 NOTICE = """## notice
 airs: 2027-01-06 19:30
 title: Civil Defense notice of 1954
@@ -83,7 +84,7 @@ def read(copy, key='kotw'):
 
 
 NONE = [(WARNING.replace('2027-04-08 18:17', 'none'), 'kotw'), (WEEKLY.replace('weekly from 2027-01-05', 'none'), 'midnight')]  # kept off the air
-for copy, key in [(TEST, 'kotw'), (WARNING, 'kotw'), (WEEKLY, 'midnight'), (NOTICE, 'whodunit'), *NONE]:
+for copy, key in [(TEST, 'kotw'), (WARNING, 'kotw'), (WEEKLY, 'midnight'), (LATER, 'shoppers'), (NOTICE, 'whodunit'), *NONE]:
     check(read(copy, key) == [], f'copy as it should be: {read(copy, key)}')
 for copy, old, new, want in [
     (TEST, alerts.ONLY, 'Stand by.', 'begins with'), (TEST, 'Alert System', 'Broadcast System', 'ends with'), (TEST, '10:18', '10:00', 'on the hour'), (TEST, 'KOTW, Ottumwa', 'radio', 'name the station'),
@@ -93,10 +94,11 @@ for copy, old, new, want in [
     (WARNING, '1999. Go', '. Go', 'with the year'), (WARNING, 'of 1999', 'now', 'title'), (WARNING, 'bells', 'carrier', 'it has bells'), (WARNING, '## 1999-04-08', '## 1998-04-08', 'is of 1999'),
     (WARNING, 'of April eighth, nineteen ninety-nine', 'you just heard', 'before and after'), (WARNING, "It's Thursday, April eighth, nineteen ninety-nine.", 'Stand by.', 'before and after'), (WARNING, '## 1999-04-08', '## tornado', 'its name is'),
     (WEEKLY, 'weekly from 2027-01-05', '2027-01-05 09:30', 'are weekly'), (WEEKLY, 'carrier', 'bells', 'carrier in it'), (WEEKLY, 'Broadcast System', 'Alert System', 'ends with'),
+    (LATER, 'bells', 'carrier', 'bells in it'), (LATER, 'weekly from 2027-01-05', '2027-01-05 09:30', 'are weekly'),
     (NOTICE, 'of 1954', '', 'of 1954'), (NOTICE, 'That was the notice for nineteen fifty-four.', 'Thank you.', 'before and after'), (NOTICE, 'announcer: That', 'bells\nannouncer: That', 'nothing else in it'), (NOTICE, '## notice', '## test', 'has a notice'),
 ]:
     assert old in copy, old
-    got = read(copy.replace(old, new), {TEST: 'kotw', WARNING: 'kotw', WEEKLY: 'midnight', NOTICE: 'whodunit'}[copy])
+    got = read(copy.replace(old, new), {TEST: 'kotw', WARNING: 'kotw', WEEKLY: 'midnight', LATER: 'shoppers', NOTICE: 'whodunit'}[copy])
     check(any(want in x for x in got), f'"{new or old}" should be caught ({want}): {got}')
 
 # 2. The stations
@@ -109,7 +111,7 @@ for key, (name, year, _) in alerts.STATIONS.items():
         check((c['city'], c['year']) == (city, str(year)), f"{key}: its alerts are {city}'s of {year}, and its weather {c['city']}'s of {c['year']}")
 for path in sorted((ROOT / 'weather').glob('*.md')):  # a station whose year had a system, without alerts: alerts.md, "A new station's alerts"
     c, _ = reports.read(path.stem)
-    check(path.stem in alerts.STATIONS or not c['year'].isdigit() or int(c['year']) < min(since for since, _, _ in alerts.SYSTEMS.values()), f"{path.stem} keeps {c['year']}, and has no emergency alerts")
+    check(path.stem in alerts.STATIONS or not c['year'].isdigit() or int(c['year']) < alerts.SYSTEMS[-1][0], f"{path.stem} keeps {c['year']}, and has no emergency alerts")
 
 # 3. The air, to the end of 2027 for the weekly ones
 END = datetime.datetime(2028, 1, 1, tzinfo=alerts.CENTRAL)

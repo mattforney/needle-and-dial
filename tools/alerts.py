@@ -14,7 +14,8 @@ The copy is alerts/KEY.md: what each alert is called, when it airs (Central time
   computer: ...    a computer's voice of the time, for the Weather Service's words: espeak-ng's until 2002, and then, as the
                    Service's own machines got better ones, a Kokoro voice no station has
   bells [n]        a teletype's bulletin bells, eight of them or n, where a real alert has its tones
-  carrier          the transmitter off, on and off again, five seconds each, as a weekly test began: static, silence, static
+  carrier          the transmitter off, on and off again, five seconds each, as a weekly test began until 1976: static, silence,
+                   static
 
 "say:" lines, above the first alert, give a voice names it gets wrong: in [[ ]] for espeak-ng, in / / for Kokoro's voices.
 
@@ -44,10 +45,13 @@ STATIONS = {
     'whodunit': ('WHOX, New York', 1954, EASTERN), 'midnight': ('WGHO, New York', 1965, EASTERN), 'rocket': ('KRCT, Los Angeles', 1954, PACIFIC),
     'saddle': ('KRIE, Los Angeles', 1954, PACIFIC), 'mission': ('KAPO, Houston', 1971, CENTRAL), 'freeform': ('KFRF, Los Angeles', 2010, PACIFIC),
     'tapers': ('KTPA, Los Angeles', 2007, PACIFIC), 'kotw': ('KOTW, Ottumwa', 1999, CENTRAL), 'wemp': ('WEMP, New York', 1999, EASTERN),
+    'shoppers': ('WSVR, Garden City', 1992, EASTERN),  # no weather on it: the year most of Kmart's tapes are from
 }
-# What American stations had for emergencies: since when, what a station of those years airs here besides real warnings, and
-# what that has in it but its announcer.
-SYSTEMS = {'Emergency Alert System': (1997, 'test', 'bells'), 'Emergency Broadcast System': (1963, 'test', 'carrier'), 'CONELRAD': (1951, 'notice', None)}
+# What American stations had for emergencies, the newest first: since when, the system, what a station of those years airs here
+# besides real warnings, what that has in it but its announcer, and whether it's weekly. In 1976 the Emergency Broadcast System's
+# tests stopped taking the transmitter off and had its two tones instead, which have bells in their place.
+EBS = 'Emergency Broadcast System'
+SYSTEMS = (1997, 'Emergency Alert System', 'test', 'bells', False), (1976, EBS, 'test', 'bells', True), (1963, EBS, 'test', 'carrier', True), (1951, 'CONELRAD', 'notice', None, False)
 MOST = 100  # seconds: the longest an alert may run
 BACK, AHEAD = 8, 120  # days: how far either side of a build its page carries them (?at= goes no further ahead)
 RATE = '64k'
@@ -55,8 +59,8 @@ ONLY = 'This is only a test.'
 
 
 def system(key):
-    """The system a station's year had."""
-    return next(name for name, (since, _, _) in SYSTEMS.items() if STATIONS[key][1] >= since)
+    """The system a station's year had, and what the station airs of it: a row of SYSTEMS, but for its first year."""
+    return next(rest for since, *rest in SYSTEMS if STATIONS[key][1] >= since)
 
 
 def said_day(d):
@@ -140,8 +144,8 @@ def problems(key, a):
     year it's from, a warning the day too, so that nobody takes it for today's; and a warning airs on its own day of the
     year, naming its weekday only where that's the day's now as well."""
     (call, year, zone), told, kinds = STATIONS[key], [t for k, t in a['parts'] if k == 'announcer'], {k for k, _ in a['parts'] if k != 'announcer'}
-    _, own, sound = SYSTEMS[system(key)]
-    done = f'This concludes this test of the {system(key)}.'
+    name, own, sound, weekly = system(key)
+    done = f'This concludes this test of the {name}.'
     if a['airs'] is None or not a['title'] or len(told) < 2:
         return ['it needs its times (airs), a title, and the announcer before and after']
     out = [] if call in told[0] else [f'its first words name the station, "{call}"']
@@ -150,7 +154,7 @@ def problems(key, a):
     if a['slug'] in ('test', 'notice'):
         if a['slug'] != own or kinds != ({sound} if sound else set()):
             out.append(f"a station of {year} has a {own}, with its announcer and {sound or 'nothing else'} in it")
-        if bool(a['weekly']) != (sound == 'carrier') and (a['weekly'] or a['airs']):
+        if bool(a['weekly']) != weekly and (a['weekly'] or a['airs']):
             out.append('the Emergency Broadcast System\'s tests are weekly ("airs: weekly from 2027-01-05"), and nothing else is')
         if a['slug'] == 'test' and not (told[0].endswith(ONLY) and told[-1].endswith(done)):
             out.append(f'it begins with "{ONLY}" and ends with "{done}"')
@@ -289,7 +293,7 @@ def on_air(now, where=AUDIO):
         for t in airings(key, a, now - datetime.timedelta(BACK), now + datetime.timedelta(AHEAD)):
             files.add(e['file'])
             out.setdefault(key, []).append({'at': int(t.timestamp()), 'end': e['end'], 'f': f"audio/alerts/{e['file']}?v={e['sha256'][:10]}", 't': a['title'],
-                                            'd': said_day(day_of(key, t))[1], 's': system(key), 'l': line_of(key, a), **({'u': a['link']} if a['link'] else {})})
+                                            'd': said_day(day_of(key, t))[1], 's': system(key)[0], 'l': line_of(key, a), **({'u': a['link']} if a['link'] else {})})
     return {k: sorted(x, key=lambda x: x['at']) for k, x in out.items()}, sorted(files), waiting
 
 

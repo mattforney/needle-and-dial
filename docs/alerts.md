@@ -1,9 +1,10 @@
 # Emergency alerts
 
 The American stations break into their programs for emergency alerts, each as a station of the year it keeps would have
-(the owner's idea and calls of 29 Dec 2026: KOTW and WEMP first, then the seven others that kept such a system). A
-station's year is the one its weather goes by ([weather.md](weather.md)); 840's is 1999. The first alert is Free Form's, on
-Tuesday 5 January 2027, at 12:25 PM Central.
+(the owner's idea and calls of 29 Dec 2026: KOTW and WEMP first, then the seven others that kept such a system, and each new one
+with its station). A station's year is the one its weather goes by ([weather.md](weather.md)); 840's is 1999. Aisle Seven has no
+weather, and keeps 1992, the year most of Kmart's tapes are from. The first alert is Free Form's, on Tuesday 5 January 2027, at
+12:25 PM Central.
 
 An alert breaks into whatever is on. The program goes silent and runs on under it, unheard, and when the alert is over it
 comes back where it has got to, as on a live station. So no week's schedule, break or pin knows of the alerts, and a
@@ -33,6 +34,7 @@ The times are Central:
 | WEMP (1999) | Monthly test | the second Wednesday of February, April, June, August, October and December, 9:18 PM |
 | Midnight (1965) | Weekly test | once a week from 5 January, on a day and at an hour that change; the first, Wed 6 January, 9:30 AM |
 | Mission Control (1971) | Weekly test | the same; the first, Fri 8 January, 9:30 AM |
+| Aisle Seven (1992) | Weekly test | the same, from its first day, 11 January; the first, Sat 16 January, 10:30 AM |
 | Whodunit (1954) | Civil Defense notice | the first Wednesday of each month, 7:30 PM |
 | Rocket (1954) | Civil Defense notice | the first Thursday of each month, 7:30 PM |
 | Prairie (1954) | Civil Defense notice | the first Friday of each month, 7:30 PM (January's is the 8th) |
@@ -58,8 +60,9 @@ were from September 2002, but for January's, which is early so that it's in the 
 
 **The weekly tests** came "on an unscheduled basis between the hours of 8:30 a.m. and local sunset" (47 CFR 73.951 of 1963), so
 the day and the hour are drawn from each week's date (`airings` in `tools/alerts.py`): at the half hour, from 8:30 AM to 3:30
-PM there. Every build draws the same ones, and they never run out. The words are the FCC's own. The static before the second
-half is the transmitter going off, on and off again, which is how the test told other stations to listen.
+PM there. Every build draws the same ones, and they never run out. The words are the FCC's own. On Midnight and Mission Control
+the static before the second half is the transmitter going off, on and off again, which is how the test told other stations to
+listen. In 1976 two tones took its place, so Aisle Seven has bells there.
 
 **The notices** are in the radio's own words, since no transcript was found of the spots every station was sent in 1953. What
 they say is true of 1954: in an attack, television and FM would have left the air, and AM too but for stations at 640 and 1240. They
@@ -124,7 +127,8 @@ announcer: That was the National Weather Service's tornado warning of April eigh
 - The computer's voice reads the Weather Service's own words, shortened to under a minute, as machines read them on the
   Service's own radio from 1997. Until 2002 that's espeak-ng's, a robot's. The Service changed to voices nearer a person's
   that year, so from then on it's one of Kokoro's that no station has (`machine`).
-- `carrier` is the static of a weekly test: five seconds of it, five of silence, five of it again.
+- `carrier` is the static of a weekly test before 1976: five seconds of it, five of silence, five of it again. `SYSTEMS` in
+  `tools/alerts.py` has what each year's test has in it.
 - `say:` lines at the top of the file give the voices the names they get wrong, in `[[ ]]` for espeak-ng, and in `/ /` for
   Kokoro's, the announcer's among them.
 - `link` is the bulletin itself, at the Iowa Environmental Mesonet, and the radio's card links to it.
