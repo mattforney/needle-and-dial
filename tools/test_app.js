@@ -238,8 +238,10 @@ async function pages() {
   check('Tune in on Stations does too, and the pages\' top has no App', !then.left && at640.plays && at640.dial === 640 && at640.y < 60 && ctx.pages().length === windows && ways === 'Radio, About, Updates, Stations', [then, at640, ways]);
   await foot('about'); await comes('About');
 
-  await app.evaluate(() => { window.SKY.SLEEP.touched -= 3600; window.SKY.A.held = true; window.SKY.A.el.pause(); });
-  await until('the bar to say so', async () => /Paused/.test((await over(app)).bar)).catch(() => {}); const { bar } = await over(app);
+  // A recording just told to play says that it does a moment later, and the radio takes that for a press on the phone's own
+  // play button: a pause that came in between was undone by it (CI, 2 Jan 2027). So it's paused at each look until the bar says so.
+  await app.evaluate(() => { window.SKY.SLEEP.touched -= 3600; }); const pause = () => app.evaluate(() => { window.SKY.A.held = true; window.SKY.A.el.pause(); });
+  await until('the bar to say so', async () => /Paused/.test((await over(app)).bar) || (await pause(), false)).catch(() => {}); const { bar } = await over(app);
   // Each recording here is a second long, and at its end the player stands paused until the next one starts, a moment
   // later: a look in that moment took the radio for a paused one (CI, 30 Dec 2026). So it's looked at again until it plays.
   let woke; const plays = async () => { woke = await app.evaluate(() => ({ since: Date.now() / 1000 - window.SKY.SLEEP.touched, held: window.SKY.A.held, paused: window.SKY.A.el.paused })); return !woke.held && !woke.paused; };
