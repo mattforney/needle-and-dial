@@ -1206,11 +1206,13 @@ SENDS = """<!DOCTYPE html>
 """
 
 
-def write_pages(dist, live=True):
-    """Writes the pages into dist, and returns the bytes of each; live is False for a branch's preview, which counts no visits."""
+def write_pages(dist, live=True, listed=None):
+    """Writes the pages into dist, and returns the bytes of each; live is False for a branch's preview, which counts no visits.
+    They're listed for search engines as src/site.json says, or as `listed` says: tools/build.py keeps a branch preview's out
+    (audit C5)."""
     k = week_index(now())
     pd, last = years(k)
-    listed = SITE['listed']
+    listed = SITE['listed'] if listed is None else listed
     pages = {
         'about': page('about', 'About Needle & Dial', 'Needle & Dial is radio the way you remember it, broadcasting classic radio dramas, 78s, and more via the Internet Archive.', about(k, pd), listed, live),
         'updates': page('updates', 'Updates', "What's new on Needle & Dial.", updates(now(), read_updates()), listed, live),

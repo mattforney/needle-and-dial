@@ -437,7 +437,7 @@ if not HOST.endswith('.github.io'):
     (ROOT / 'dist' / 'CNAME').write_text(HOST + '\n', encoding='utf-8')
 (ROOT / 'dist' / 'index.html').write_text(html, encoding='utf-8')
 # Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Stations, the app's and the fine print.
-PAGE_BYTES = write_pages(ROOT / 'dist', live=not BRANCH)
+PAGE_BYTES = write_pages(ROOT / 'dist', live=not BRANCH, listed=SITE['listed'] and not BRANCH)  # a branch preview's pages: never listed, nor counted
 # And the owner's, the ratings book (tools/ratings.py), which opens with its key alone.
 write_ratings(ROOT / 'dist', live=not BRANCH)
 # And its feed, the Updates page's posts for an RSS reader (tools/feed.py).

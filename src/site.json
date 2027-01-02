@@ -1,8 +1,8 @@
 {
   "about": "The site's address, whether search engines may list it (audit C5), whether its app opens offline, its visit counter, and its accounts on other networks. tools/build.py writes the first two into the page's head: its canonical address, the address and picture a shared link shows, and the noindex tag. tools/site_check.py reads the address. Its own domain, needleanddial.com, from December 2026: tools/build.py also writes it into dist/CNAME, which GitHub Pages reads for the domain (CI replaces gh-pages whole on every publish, so the file comes with each build).",
   "url": "https://needleanddial.com/",
-  "listed": false,
-  "listedNote": "false until launch: every page carries a noindex tag, so search engines leave the site out, while a link shared by hand still shows its preview. Set it to true at launch. A robots.txt counts only at the root of a domain, so one waits for the site's own domain.",
+  "listed": true,
+  "listedNote": "true from the launch on 1 February 2027: search engines may list the live page and the pages beside it, while a branch preview and a debug copy keep their noindex tag (tools/build.py, tools/site_pages.py). Until then it was false, so every page carried one. No robots.txt: a crawler a robots.txt turns away never reads a page's noindex tag.",
   "offline": true,
   "offlineNote": "Whether the site put on a phone or computer as an app keeps a copy of itself there, to open with no connection (docs/app.md). false is the way to take that back everywhere: each app then drops its copy, and the worker that kept it, the next time it's opened.",
   "analytics": "ff0d539280f841b4a1c190748f1bb197",

@@ -10,8 +10,9 @@
    other copies of the radio; and while the site counts visits, the privacy policy, the terms and About say so, as the
    first two do of its listeners and of the radio's error reports.
 2. Each page names the site's others at its top and the fine print in its foot, and marks its own; every link to a page of
-   the site, or to a place on one, finds it; a page the site doesn't list asks not to be indexed. So does every other page the build writes (a
-   preview's radio, its listening page), and none takes a style, a script or a font from another site.
+   the site, or to a place on one, finds it; a page the site doesn't list asks not to be indexed, and so does a branch
+   preview's copy. So does every other page the build writes (a preview's radio, its listening page), and none takes a
+   style, a script or a font from another site.
 3. Stations has every station on the dial, with its frequency, its name, what it plays and the way to it, and one from the
    week before its first, with its date in place of the way; its newscasts are among what's synthetic on About from then
    too, and so are the stations' weather and the emergency alerts from the week before their first. About links the code and its license, which the radio's page names at its top. Updates
@@ -539,6 +540,16 @@ starts['tree'] = min(m for m, runs in json.loads((ROOT / 'catalog' / 'fm879.json
 for key, says in (('wemp', 'share 840 AM'), ('am1562', '1562 AM is in Dutch'), ('tree', 'up a redwood in Berkeley')):
     k = date_week(starts[key])
     check([says in press_page(k - n) for n in (2, 1, 0)] == [False, True, True], f'press.html: “{says}” there too soon, or not in time')
+
+# A branch preview's pages ask not to be indexed even once the site is listed (tools/build.py passes listed=False).
+import tempfile  # noqa: E402
+from site_pages import write_pages  # noqa: E402
+with tempfile.TemporaryDirectory() as tmp:
+    write_pages(pathlib.Path(tmp), listed=False)
+    for f, _ in PAGES:
+        p = Page()
+        p.feed((pathlib.Path(tmp) / f'{f}.html').read_text(encoding='utf-8'))
+        check([m.get('content') for m in p.metas if m.get('name') == 'robots'] == ['noindex'], f'{f}: a preview\'s copy without its noindex tag')
 
 if problems:
     print('\n'.join(problems))
