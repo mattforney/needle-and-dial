@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-OIiY3pCHPZuUQcq941SQymiJqj7CdZvx8aXfokCYzGk='; script-src 'sha256-xHAg2tX3FnvJ9iQKsYHVG+5F/fMIZGHkUSPTImNaCN8='; connect-src https://listeners-preview.needleanddial.workers.dev; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratings book · Needle &amp; Dial</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7da394" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a191c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/favicon.ico?v=503f4bd826" sizes="32x32">
+<link rel="icon" href="icons/icon.svg?v=bb9bda309b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=706a5f4648">
+<link rel="manifest" href="app.webmanifest">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>:root{color-scheme:light;--flood:#7da394;--key:#2a191c;--paper:#f2e5ca;--rim:#0000;--wave:color-mix(in srgb,#7da394 76%,#b3301f);--floor:#46606a;--logo:url(posters/mark.webp);--pic:url(posters/page-app.webp)}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--flood:#2a191c;--key:#aabaa4;--paper:color-mix(in srgb,var(--flood) 90%,var(--key));--rim:#e8dabb;--wave:color-mix(in srgb,#2a191c 70%,#b3301f);--floor:color-mix(in srgb,#2a191c 40%,#46606a);--logo:url(posters/mark-night.webp);--pic:url(posters/page-app-night.webp)}}
+:root{--stock:#f2e5ca;--stock-n:#e8dabb}
+[data-key="am558"]{--g:#e0cc7d;--k:#12243a;--l:#a8301f;--n:#e3d297;--day:url(posters/am558.webp);--night:url(posters/am558-night.webp);--sday:url(posters/am558-stamp.webp);--snight:url(posters/am558-stamp-night.webp);--cal:url(posters/am558-call.svg)}
+[data-key="whodunit"]{--g:#7da394;--k:#2a191c;--l:#8a281c;--n:#aabaa4;--day:url(posters/whodunit.webp);--night:url(posters/whodunit-night.webp);--sday:url(posters/whodunit-stamp.webp);--snight:url(posters/whodunit-stamp-night.webp);--cal:url(posters/whodunit-call.svg)}
+[data-key="midnight"]{--g:#9a9f5f;--k:#241627;--l:#5c2d45;--n:#bbb886;--day:url(posters/midnight.webp);--night:url(posters/midnight-night.webp);--sday:url(posters/midnight-stamp.webp);--snight:url(posters/midnight-stamp-night.webp);--cal:url(posters/midnight-call.svg)}
+[data-key="wemp"]{--g:#b6b5b0;--k:#152536;--l:#a23322;--n:#cbc5b5;--day:url(posters/wemp.webp);--night:url(posters/wemp-night.webp);--sday:url(posters/wemp-stamp.webp);--snight:url(posters/wemp-stamp-night.webp);--cal:url(posters/wemp-call.svg)}
+[data-key="kotw"]{--g:#9db5c6;--k:#1b2b22;--l:#9c3122;--n:#bcc5c1;--day:url(posters/kotw.webp);--night:url(posters/kotw-night.webp);--sday:url(posters/kotw-stamp.webp);--snight:url(posters/kotw-stamp-night.webp);--cal:url(posters/kotw-call.svg)}
+[data-key="rocket"]{--g:#d07c50;--k:#1c1f3a;--l:#1f4b57;--n:#daa37d;--day:url(posters/rocket.webp);--night:url(posters/rocket-night.webp);--sday:url(posters/rocket-stamp.webp);--snight:url(posters/rocket-stamp-night.webp);--cal:url(posters/rocket-call.svg)}
+[data-key="saddle"]{--g:#d9ad78;--k:#152e2e;--l:#8c3d1a;--n:#dfc094;--day:url(posters/saddle.webp);--night:url(posters/saddle-night.webp);--sday:url(posters/saddle-stamp.webp);--snight:url(posters/saddle-stamp-night.webp);--cal:url(posters/saddle-call.svg)}
+[data-key="jukebox"]{--g:#c98f7f;--k:#2c1520;--l:#22503f;--n:#d6ae98;--day:url(posters/jukebox.webp);--night:url(posters/jukebox-night.webp);--sday:url(posters/jukebox-stamp.webp);--snight:url(posters/jukebox-stamp-night.webp);--cal:url(posters/jukebox-call.svg)}
+[data-key="mission"]{--g:#cbbb93;--k:#17263a;--l:#2f566c;--n:#d7c8a4;--day:url(posters/mission.webp);--night:url(posters/mission-night.webp);--sday:url(posters/mission-stamp.webp);--snight:url(posters/mission-stamp-night.webp);--cal:url(posters/mission-call.svg)}
+[data-key="laugh"]{--g:#d6a751;--k:#3b1719;--l:#a42d1c;--n:#debc7e;--day:url(posters/laugh.webp);--night:url(posters/laugh-night.webp);--sday:url(posters/laugh-stamp.webp);--snight:url(posters/laugh-stamp-night.webp);--cal:url(posters/laugh-call.svg)}
+[data-key="gramophone"]{--g:#a9b39a;--k:#331a1a;--l:#2b5c49;--n:#c3c3a8;--day:url(posters/gramophone.webp);--night:url(posters/gramophone-night.webp);--sday:url(posters/gramophone-stamp.webp);--snight:url(posters/gramophone-stamp-night.webp);--cal:url(posters/gramophone-call.svg)}
+[data-key="storytime"]{--g:#a0c2ba;--k:#172b33;--l:#a03425;--n:#beccba;--day:url(posters/storytime.webp);--night:url(posters/storytime-night.webp);--sday:url(posters/storytime-stamp.webp);--snight:url(posters/storytime-stamp-night.webp);--cal:url(posters/storytime-call.svg)}
+[data-key="am1562"]{--g:#c7d6e4;--k:#141c33;--l:#1f4a8c;--n:#d5d8d3;--day:url(posters/am1562.webp);--night:url(posters/am1562-night.webp);--sday:url(posters/am1562-stamp.webp);--snight:url(posters/am1562-stamp-night.webp);--cal:url(posters/am1562-call.svg)}
+[data-key="fm879"]{--g:#a797bb;--k:#201529;--l:#8f2626;--n:#c2b3bb;--day:url(posters/fm879.webp);--night:url(posters/fm879-night.webp);--sday:url(posters/fm879-stamp.webp);--snight:url(posters/fm879-stamp-night.webp);--cal:url(posters/fm879-call.svg)}
+[data-key="nocturne"]{--g:#7f94a6;--k:#161c33;--l:#22395a;--n:#abb1af;--day:url(posters/nocturne.webp);--night:url(posters/nocturne-night.webp);--sday:url(posters/nocturne-stamp.webp);--snight:url(posters/nocturne-stamp-night.webp);--cal:url(posters/nocturne-call.svg)}
+[data-key="freeform"]{--g:#d5853f;--k:#311526;--l:#5a334d;--n:#dda973;--day:url(posters/freeform.webp);--night:url(posters/freeform-night.webp);--sday:url(posters/freeform-stamp.webp);--snight:url(posters/freeform-stamp-night.webp);--cal:url(posters/freeform-call.svg)}
+[data-key="fm945"]{--g:#b4c45a;--k:#1a1d14;--l:#5d3c82;--n:#cacd83;--day:url(posters/fm945.webp);--night:url(posters/fm945-night.webp);--sday:url(posters/fm945-stamp.webp);--snight:url(posters/fm945-stamp-night.webp);--cal:url(posters/fm945-call.svg)}
+[data-key="tapers"]{--g:#b39097;--k:#2a1c2a;--l:#27505a;--n:#c9afa6;--day:url(posters/tapers.webp);--night:url(posters/tapers-night.webp);--sday:url(posters/tapers-stamp.webp);--snight:url(posters/tapers-stamp-night.webp);--cal:url(posters/tapers-call.svg)}
+[data-key="numbers"]{--g:#5f9698;--k:#0f2129;--l:#78211a;--n:#99b3a7;--day:url(posters/numbers.webp);--night:url(posters/numbers-night.webp);--sday:url(posters/numbers-stamp.webp);--snight:url(posters/numbers-stamp-night.webp);--cal:url(posters/numbers-call.svg)}
+@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:400 900;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0300-0303,U+0305-0307,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-style:italic;font-weight:400 800;font-display:swap;src:url(fonts/archivo-italic-latin.woff2) format('woff2')}
+@font-face{font-family:'Archivo Fallback';src:local('Arial'),local('Helvetica');size-adjust:98%;ascent-override:89.5%;descent-override:21.4%;line-gap-override:0%}
+:root{--grain:url(posters/grain.webp);--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--rule:color-mix(in srgb,var(--key) 35%,var(--paper));--tint:color-mix(in srgb,var(--key) 12%,var(--paper));--gut:max(2.4vw,14px);--side:max(var(--gut),(100% - 1240px)/2);--sans:Archivo,'Archivo Fallback',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--flood);scrollbar-color:var(--key) var(--paper);overflow-x:clip} /* and body's: without this one a browser takes body's for the window's, which a finger drags sideways over the waves */
+body{margin:0;background:var(--grain) var(--flood);color:var(--key);font:17px/1.55 var(--sans);overflow:clip;display:flex;flex-direction:column;min-height:100svh} /* clip: on a short page the waves go on below its end, and it scrolled there */
+body>footer{flex:1 0 auto;align-content:start}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}@media(hover:hover){a:hover{text-decoration-thickness:2px}}
+:focus-visible{outline:3px solid var(--key);outline-offset:3px}
+::selection{background:var(--key);color:var(--paper)}
+/* The poster: the logo, the site's name and the pages across its top, the page's title and what it's about, and the logo's
+   building on its floor, its waves going out over all of it: a screen of dots, turned as the press turns it, that shows
+   through rings */
+.top{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:12px var(--side) 0}
+.home{--m:60px;position:relative;display:flex;align-items:center;min-height:var(--m);padding-left:calc(var(--m) + 8px);font-weight:900;font-stretch:125%;font-size:30px;line-height:1;letter-spacing:-.03em;text-decoration:none}
+.home::before{content:"";position:absolute;left:calc(var(--m)*-.075);top:0;width:var(--m);height:var(--m);background:var(--logo) center/contain no-repeat}
+nav ul{display:flex;flex-wrap:wrap;gap:0 24px;margin:0;padding:0;list-style:none}
+nav a{display:block;padding:11px 0;font-weight:700;font-size:16px;line-height:22px;text-decoration:none}
+@media(hover:hover){nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.head{--art:clamp(300px,34vw,460px);position:relative;isolation:isolate;display:grid;align-content:end;min-height:var(--art);padding:clamp(28px,5vw,56px) var(--side) calc(var(--art)*.12 + 30px)}.head>*{max-width:calc(100% - var(--art) - 12px)}
+.head::before,.head::after,.head .art{content:"";position:absolute;z-index:-1;pointer-events:none}
+.head::after{inset:auto 0 0;height:calc(var(--art)*.12);background:var(--grain) var(--floor)}
+.head .art{right:var(--side);bottom:0;z-index:0;width:var(--art);max-width:none;height:var(--art);background:var(--pic) center/contain no-repeat}
+.head::before{--r:1250px;right:calc(var(--side) + var(--art)*.5 - var(--r));bottom:calc(var(--art)*.714 - var(--r));width:calc(2*var(--r));height:calc(2*var(--r));rotate:22deg;background:radial-gradient(circle,var(--wave) 2px,#0000 2.5px) 0 0/7px 7px;--rings:repeating-radial-gradient(circle,#0000 0 16px,#000 21px 25px,#0000 30px 46px),radial-gradient(closest-side,#000 10%,#0000);-webkit-mask:var(--rings);-webkit-mask-composite:source-in;mask:var(--rings);mask-composite:intersect}
+h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:-.04em;text-wrap:balance}
+.lede{max-width:min(34em,100% - var(--art) - 12px);margin:0;font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.4;text-wrap:pretty}.asof{margin:14px 0 0;font-weight:700;font-size:15px}
+.getapp{justify-self:start;min-height:48px;margin:20px 0 0;padding:5px 18px;border:0;background:var(--key);color:var(--paper);font:800 17px/1.3 var(--sans);cursor:pointer;touch-action:manipulation}#say{margin:0;font-weight:800;font-size:18px}#say:not(:empty){margin-top:20px}
+/* Its text, on plain paper: each part's heading beside what it heads */
+.text{position:relative;background:var(--grain) var(--paper)}
+.text>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}.text>section+section{border-top:1px solid var(--rule)}.text>section[hidden]{display:none}.text>section>div{grid-column:2}#past{scroll-margin-top:56px}
+h2,.text header{align-self:start;position:sticky;top:18px}.text header h2{position:static}h2{margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:24px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}@media(min-width:1200px){h2{font-size:30px}}
+h3{margin:0 0 4px;font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}p+h3{margin-top:28px}h2[id],h3[id]{scroll-margin-top:24px}
+p{margin:0 0 14px;max-width:54ch}p,li{text-wrap:pretty}
+ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain>li{padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.42}
+.call{font-weight:800}code{font:700 .94em var(--sans)}code,a[href*="creativecommons.org/"]{white-space:nowrap}
+.rss{margin:-6px 0 0}.rss a{display:inline-flex;align-items:center;gap:9px;min-height:48px;font-weight:700}.rss svg{flex:none;width:20px;height:20px;fill:currentColor}section:not([hidden])~section .rss{display:none} /* under the first heading in sight */
+article{scroll-margin-top:20px;padding:26px 0 14px;border-top:1px solid var(--rule)}article:first-child,[hidden]+article{padding-top:0;border-top:0}article h3{max-width:526px}article h3+p{margin-top:8px}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
+picture{display:block;max-width:54ch;margin:12px 0 16px}.pic{display:block;max-width:54ch;margin:12px 0 16px}.pic picture{margin:0}@media(hover:hover){.pic:hover{translate:0 -2px}}picture img{display:block;width:100%;height:auto;outline:2px solid var(--rim);outline-offset:-2px}
+/* The way to a new station, at the end of its post: a ticket to it, notched and perforated as the radio's own is. Its stub is
+   the station's stamp, as the presets are, and past the perforation is what a press does. A frequency that two share has a
+   stub for each, on a phone one over the other */
+.tunes{display:flex;flex-wrap:wrap;gap:14px 16px;max-width:54ch;margin:20px 0 18px}.tune{--go:94px;flex:1 1 250px;max-width:362px;text-decoration:none}.tune:has(.stub+.stub){max-width:440px}
+.tk{position:relative;display:flex;height:92px;--at:calc(100% - var(--go) + 1.5px);--cut:#0000 7.5px,#000 8px;-webkit-mask:radial-gradient(circle at var(--at) 0,var(--cut)),radial-gradient(circle at var(--at) 100%,var(--cut));-webkit-mask-composite:source-in;mask:radial-gradient(circle at var(--at) 0,var(--cut)),radial-gradient(circle at var(--at) 100%,var(--cut));mask-composite:intersect}
+.tk::after{content:"";position:absolute;inset:0;z-index:3;--ring:#0000 7.5px,var(--rim) 8px 9.5px,#0000 10px;background:radial-gradient(circle at var(--at) 0,var(--ring)),radial-gradient(circle at var(--at) 100%,var(--ring));box-shadow:inset 0 0 0 2px var(--rim)} /* by night its cut edge, round the notches too */
+.stub{position:relative;flex:1 1 0;background:var(--fl);color:var(--tx)}.stub::before{content:"";position:absolute;inset:0;z-index:2;background:var(--grain)}.stub b{position:absolute;left:12px;top:11px;width:calc(100% - 82px);max-width:104px;height:28px;overflow:hidden;color:transparent;background:var(--cl);-webkit-mask:var(--cal) 0 0/contain no-repeat;mask:var(--cal) 0 0/contain no-repeat}
+.stub::after{content:"";position:absolute;right:6px;bottom:24px;width:64px;height:64px;background:var(--small) center bottom/contain no-repeat}
+.stub span{position:absolute;z-index:1;left:12px;top:44px;font-weight:800;font-size:14px;line-height:18px}.stub span+span{inset:auto 0 0;padding:0 12px;background:var(--tx);color:var(--fl);font-weight:700;font-stretch:88%;line-height:24px;white-space:nowrap}
+.go{flex:none;display:grid;place-items:center;width:var(--go);background:radial-gradient(circle,var(--fl) 1.2px,#0000 1.6px) 0 50%/3px 7px repeat-y,var(--grain) var(--tx);color:var(--fl);font-weight:800;font-size:18px}
+@media(hover:hover){.tune:hover .tk{translate:0 -2px}}.tune:active .tk{translate:0 1px}@media(max-width:543px){.tune,.tune:has(.stub+.stub){max-width:none}}
+@media(max-width:459px){.tune:has(.stub+.stub) .tk{display:grid;grid-template-columns:minmax(0,1fr) var(--go);height:auto}.tune:has(.stub+.stub) .stub{height:92px}.tune:has(.stub+.stub) .go{grid-area:1/2/3}}
+summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--grain) var(--tint);box-shadow:inset 0 0 0 2px var(--rim);font-weight:700;cursor:pointer}
+/* A holiday's list on Stations: each station's name stays in sight while its own programs go by under it */
+.day h3{position:sticky;top:0;margin:0;padding:12px 0 8px;background:var(--grain) var(--paper);box-shadow:0 1px var(--rule)}.day ul+h3{margin-top:18px}.day .plain>li{padding-right:max(0px,100% - 62ch)}.day h3+.plain>li:first-child{border-top:0}.day li a{scroll-margin-top:60px} /* an upload of many recordings in lines no longer than 80 letters, under a rule right across */
+/* On Press: what it is in a line, as large as the words on the poster; the facts, each beside its name, or under it on a
+   phone; and what there is to save, right across the sheet: the radio on a computer beside it on a phone, which come out as
+   tall as each other, and two and two after that; the logo in three pictures as tall as each other over the name on each of
+   two grounds, the page's own and the other. The link that saves one covers all of it */
+.short{font-size:21px;font-weight:500;line-height:1.4}.short+h3{margin-top:28px}
+.facts{margin:0 0 6px}.facts>div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 20px;padding:10px 0;border-top:1px solid var(--rule)}.facts>div:first-child,.plain.odd>li:first-child{padding-top:0;border:0}.facts dt{font-weight:800}.facts dd{margin:0;max-width:54ch;text-wrap:pretty}.plain.odd>li{padding-right:max(0px,100% - 60ch);font:inherit}
+.text>section:has(.shots,.logos)>h2{position:static}.shots,.logos,.each{display:grid;gap:28px 24px;margin:22px 0 6px calc(-50% - 48px)}.each{margin:14px 0 6px}
+.shots,.each{grid-template-columns:repeat(4,minmax(0,1fr))}.shots>*{grid-column:span 2}.shots>:first-child{grid-column:span 3}.shots>:nth-child(2){grid-column:auto}.shots>details{grid-column:1/-1}
+.logos{grid-template-columns:40fr 21fr 21fr}.logos>:last-child{grid-column:span 2}.logos>:nth-child(2) img{aspect-ratio:1;padding:5%;object-fit:contain}.logos>:nth-child(n+4) img{height:150px;padding:24px;object-fit:contain}.logos>:last-child img{background:var(--key)}
+.save{position:relative;margin:0}.save img{display:block;width:100%;height:auto;outline:1px solid var(--rule);outline-offset:-1px}.save figcaption{margin-top:9px;font-size:16px;line-height:1.35;text-wrap:pretty}.save a{font-weight:700}.save a::after{content:"";position:absolute;inset:0}.save span{display:block;margin-top:2px;font-size:15px;color:var(--soft)}
+.save a:focus-visible{outline:0}.save a:focus-visible::after{outline:3px solid var(--key);outline-offset:3px}@media(hover:hover){.save:hover img{translate:0 -2px}.save:hover a{text-decoration-thickness:2px}}
+/* A station on Stations: its poster, as On the dial has it, with its frequency along the foot, and beside that its name, what
+   it plays and the way to it, on the ink of that foot. Its credits are beside them, or under them where there's no room */
+[data-key]{--fl:var(--g);--tx:var(--k);--cl:var(--l);--small:var(--sday);--big:var(--day)}
+.text:has(.rp)>section{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+header[data-key]{--w:clamp(112px,14vw,184px);display:grid;grid-template-columns:var(--w) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:0 18px;align-items:start}header[data-key]>:not(.rp){grid-column:2}header[data-key] h2{margin-bottom:6px}header[data-key] p{margin-bottom:14px}
+.rp{display:grid;grid-template-columns:minmax(0,1fr);grid-area:1/1/4;background:var(--grain) var(--fl);line-height:1;text-decoration:none}.rp::before{content:"";grid-area:1/1;aspect-ratio:10/13;background:var(--grain),var(--big) center/cover no-repeat}
+.rp b{grid-area:1/1;justify-self:center;width:88%;aspect-ratio:2.9;margin-top:6.5%;overflow:hidden;color:transparent;background:var(--cl);-webkit-mask:var(--cal) center/contain no-repeat;mask:var(--cal) center/contain no-repeat}
+.rp i{padding:.5em 2px .44em;background:var(--grain) var(--tx);color:var(--fl);text-align:center;font-style:normal;font-weight:800;font-stretch:118%;font-size:max(14px,var(--w)*.098);white-space:nowrap}
+.to{justify-self:start;display:grid;align-content:center;min-height:48px;padding:5px 18px;background:var(--grain) var(--tx);box-shadow:inset 0 0 0 2px var(--rim);color:var(--fl);font-weight:800;font-size:17px;line-height:1.3;text-decoration:none}.to[hidden]{display:none}.from{font-weight:800}
+@media(hover:hover){a.rp:hover,.to:hover{translate:0 -2px}}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nb{white-space:nowrap}
+footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}.ways{flex:1 1 560px;margin-block:-11px}.ways ul{gap:0;max-width:620px;margin-left:-20px;clip-path:inset(-6px -6px -6px 14px)}.ways li{position:relative;padding-left:20px}.ways li::before{content:"·";position:absolute;left:8px;top:11px;line-height:22px} /* a dot between two links, and none at a line's start, where the clip has it. Seven are too many for one line beside the accounts, so they're in two: three, and then the fine print and Press */
+.follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0 -8px}
+.follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:32px;height:32px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
+@media(prefers-color-scheme:dark){.logos>:nth-child(4) img{background:var(--key)}.logos>:last-child img{background:none}:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--tx:var(--n);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
+@media(display-mode:standalone){.app-out{display:none}}
+@media(max-width:899px){.text>section,.text:has(.rp)>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}#past{scroll-margin-top:108px}h2,.text header{position:static}.rss{margin-bottom:10px}header[data-key]{margin-bottom:18px}.shots,.logos{margin-left:0}}
+@media(max-width:599px){.facts>div{display:block}.shots,.logos,.each{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.shots>*,.shots>:first-child,.shots>:nth-child(2),.logos>:first-child,.logos>:nth-child(4){grid-column:1/-1}.shots>:nth-child(2) img{width:min(240px,100%)}
+  .top{padding-top:8px}.home{--m:46px;font-size:21px}.top ul{gap:0 min(18px,3.9vw)}nav a{font-size:15px}.top li:first-child{position:absolute;top:9px;right:var(--side)}
+  .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}}
+@media(max-width:343px){header[data-key] h2{font-size:21px}} /* beside its poster, Gramophone is wider than what's left of the smallest phone's screen */
+@media(forced-colors:active){.follow svg{fill:CanvasText}.head::before,.head::after{display:none}.head .art,.rp::before,.tk{forced-color-adjust:none}.rp b{aspect-ratio:auto;color:inherit;background:none;-webkit-mask:none;mask:none;text-align:center}}
+.head{--art:clamp(190px,20vw,270px)}
+.text>section:not(.how){display:block;padding:30px 0 34px}.text h2{position:static}.text>section>p{margin-bottom:16px}
+#book{transition:opacity .15s}#book.waits{opacity:.5}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}.pick h2{flex:1 1 auto;align-self:center;margin:0}
+.switch{display:flex;box-shadow:inset 0 0 0 2px var(--key)}.switch button,.word,.get{min-height:48px;padding:4px 18px;border:0;background:none;color:inherit;font:700 15px/1.3 var(--sans);cursor:pointer;touch-action:manipulation}
+.switch button{min-width:48px}.switch [aria-pressed=true]{background:var(--key);color:var(--paper)}.switch :disabled{color:var(--rule);cursor:default}
+.switch svg{display:block;width:10px;height:18px;margin:auto;fill:none;stroke:currentColor;stroke-width:3}
+.word{padding:4px 0;text-decoration:underline;text-underline-offset:3px}.get{background:var(--key);color:var(--paper)}
+@media(hover:hover){.switch button:not(:disabled,[aria-pressed=true]):hover,#days button:not(:disabled,[aria-pressed=true]):hover,#each th button:not([aria-pressed=true]):hover{background:var(--tint)}}
+/* the days, in weeks */
+#days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 20px;margin:24px 0 26px}#days>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--rule)}#days>div>span{grid-column:1/-1;padding:6px 0 0;font-weight:700;font-size:14px;line-height:20px}
+#days button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:124px;padding:22px 0 4px;border:0;background:none;color:inherit;font:600 13px/18px var(--sans);cursor:pointer;touch-action:manipulation}
+#days i{position:relative;width:62%;height:calc(var(--v)*100%);background:currentColor;font-style:normal}#days .bar{min-height:2px}#days i[data-most]::before{content:attr(data-most);position:absolute;left:50%;bottom:100%;translate:-50%;font-weight:700;line-height:18px;white-space:nowrap}
+#days [aria-pressed=true]{background:var(--key);color:var(--paper)}#days [aria-pressed=true] i::before{padding:0 4px;background:var(--key)}#days :disabled{color:var(--rule);cursor:default}
+/* the sums */
+#sums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin:0}#sums div{padding-top:10px;border-top:4px solid var(--key)}dt{font-weight:700;font-size:15px;line-height:1.3}dd{margin:0;font-weight:900;font-stretch:125%;font-size:36px;line-height:1.15;letter-spacing:-.035em}dd.more{font-weight:400;font-stretch:100%;font-size:15px;line-height:1.3;letter-spacing:0;color:var(--soft)}
+/* the tables */
+.roll{overflow-x:auto;margin:0 calc(-1*var(--gut));padding:0 var(--gut) 4px;scrollbar-color:var(--key) var(--tint)}
+table{width:100%;border-spacing:0;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums}thead th{padding:0 4px 6px;vertical-align:bottom;font-weight:600;font-size:13px;line-height:16px;text-align:center}thead th:first-child{padding-left:0;text-align:left}thead .now{font-weight:900;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+tbody th{min-width:172px;padding:0;border-top:1px solid var(--rule);text-align:left;font-weight:400}tbody td{min-width:58px;padding:0 4px;border-top:1px solid var(--rule);text-align:center}tbody tr:last-child>*{border-bottom:1px solid var(--rule)}
+tbody th>span{display:block;padding:6px 8px 6px 0}tbody th b{display:block;font-weight:800;font-size:16px}tbody th span{font-size:14px;line-height:18px}
+tbody th button{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:4px 8px 4px 0;border:0;background:none;color:inherit;font:400 14px/18px var(--sans);text-align:left;cursor:pointer;touch-action:manipulation}tbody th [aria-pressed=true]{background:var(--key);color:var(--paper)}
+.stamp{flex:none;align-self:stretch;width:48px;margin:-4px 0;background:var(--logo) center/40px no-repeat}[data-key]>.stamp{background:var(--grain),var(--small) center/42px no-repeat var(--fl)}
+td.hour,th.hour{min-width:32px;width:34px;padding:0 1px}.total td{font-weight:800}.total td.hour{vertical-align:middle;font-weight:800}td.hour{height:57px;vertical-align:bottom;font-weight:600;font-size:13px;line-height:16px;cursor:default}td.hour span,td.hour i{display:block}td.hour i{width:72%;height:calc(var(--v)*34px);min-height:2px;margin:0 auto;background:var(--key)}td.not{border-top-color:#0000}tbody tr:last-child td.not{border-bottom-color:#0000}
+td.hour:hover i,td.hour:focus i{background:var(--soft)}td:focus-visible{outline-offset:-3px}
+#quiet{max-width:68ch;margin:14px 0 0}#quiet:empty{display:none}
+#tip{position:fixed;z-index:2;display:grid;margin:0;padding:8px 12px;background:var(--key);color:var(--paper);font-size:14px;line-height:18px;pointer-events:none}#tip[hidden]{display:none}#tip b{font-size:16px;line-height:20px}
+@media(max-width:899px){tbody th{position:sticky;left:calc(-1*var(--gut));z-index:1;background:var(--grain) var(--paper)}}
+@media(max-width:599px){.head{--art:36vw;padding:16px var(--side) calc(var(--art)*.12 + 16px)}.head>*{max-width:calc(100% - var(--art) - 6px)}.lede{max-width:calc(100% - var(--art) - 6px)}
+  .pick h2{flex-basis:100%}#days{grid-auto-flow:row;gap:10px}#days button{height:96px}#sums{grid-template-columns:repeat(2,minmax(0,1fr))}tbody th{min-width:124px}tbody th button{gap:8px}tbody th button,tbody th span{font-size:13px}.stamp{width:36px;background-size:30px}[data-key]>.stamp{background-size:auto,34px}}
+@media(forced-colors:active){#days i,td.hour i{background:CanvasText}.stamp{forced-color-adjust:none}[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}}</style>
+</head>
+<body>
+<header class="top"><a class="home" target="radio" href="./#radio">Needle &amp; Dial</a><nav aria-label="Pages"><ul><li><a target="radio" href="./#radio">Radio</a></li><li><a href="about">About</a></li><li><a href="updates">Updates</a></li><li><a href="stations">Stations</a></li><li class="app-out"><a href="app">App</a></li></ul></nav></header>
+<main>
+<div class="head"><h1>Ratings book</h1>
+<p class="lede" id="now" role="status">This page is private. It opens only with its owner’s own link.</p><i class="art"></i></div>
+<div class="text" id="book" hidden>
+<section aria-labelledby="when">
+<div class="pick"><h2 id="when"></h2>
+<div class="switch" role="group" aria-label="How much at a time"><button type="button" id="day">Day</button><button type="button" id="week">Week</button></div>
+<div class="switch"><button type="button" id="back"><svg aria-hidden="true" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8"/></svg></button><button type="button" id="on"><svg aria-hidden="true" viewBox="0 0 12 20"><path d="m2 2 8 8-8 8"/></svg></button></div></div>
+<div id="days" role="group" aria-label="Pick a day"></div>
+<dl id="sums"></dl>
+</section>
+<section>
+<h2>Station by station</h2>
+<p>How many were listening in each hour, on average. Press a station to see its week below.</p>
+<div class="roll"><table id="each" aria-label="Station by station"></table></div>
+<p id="quiet"></p>
+</section>
+<section>
+<h2 id="weekOf"></h2>
+<div class="roll"><table id="by" aria-labelledby="weekOf"></table></div>
+</section>
+<section class="how">
+<h2>How it counts</h2>
+<div><p>A radio counts from ten seconds after it’s tuned to a station until it leaves. One that’s on for a whole hour is one listener, and one that’s on for half of it is 0.5. A dot is less than 0.05, which is three minutes.</p>
+<p>It counts radios, not people, and it never knows whose they are. The hours are by this device’s clock.</p>
+<p><span id="own"></span> <button type="button" class="word" id="mine"></button></p>
+<p><button type="button" class="get" id="save">Save every hour as a spreadsheet</button></p></div>
+</section>
+</div>
+<p id="tip" role="tooltip" hidden></p>
+</main>
+<footer><nav class="ways" aria-label="More of Needle &amp; Dial"><ul><li><a target="radio" href="./#radio">Back to the radio</a></li><li><a href="https://archive.org/donate">Donate to the Internet Archive</a></li><li><a href="https://ko-fi.com/needleanddial">Tip Needle &amp; Dial</a></li><li><a href="privacy">Privacy policy</a></li><li><a href="terms-of-use">Terms of use</a></li><li><a href="about#takedown">Takedown requests</a></li><li><a href="press">Press</a></li></ul></nav>
+<nav class="follow" aria-labelledby="followh"><p id="followh">Follow Needle &amp; Dial</p><div><a href="feed.xml" target="_blank" rel="opener" aria-label="RSS"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415c1.814 0 3.293 1.479 3.293 3.295 0 1.813-1.485 3.29-3.301 3.29C1.47 24 0 22.526 0 20.71s1.475-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z"/></svg></a><a href="https://www.facebook.com/needleanddial" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.instagram.com/needleanddial/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://x.com/needleanddial" target="_blank" rel="noopener" aria-label="X"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a></div></nav></footer>
+<script>
+(() => {
+  const B = {"at":"https://listeners-preview.needleanddial.workers.dev/book","stations":[["am558","558","Pirate ships","558"],["whodunit","WHOX","Whodunit","Whodunit 640"],["midnight","WGHO","Midnight","Midnight 760"],["kotw","KOTW","Hometown Radio","Hometown Radio 840 KOTW"],["wemp","WEMP","News/Talk","News/Talk 840 WEMP"],["rocket","KRCT","Rocket","Rocket 900"],["saddle","KRIE","Prairie","Prairie 1070"],["jukebox","WJBX","The Jukebox","The Jukebox 1170"],["mission","KAPO","Mission Control","Mission Control 1200"],["laugh","WHAH","Laugh Line","Laugh Line 1240"],["gramophone","WGPN","The Gramophone","The Gramophone 1340"],["storytime","WPGE","Story Hour","Story Hour 1500"],["am1562","1562","Dutch pirates","1562"],["fm879","87.9","Pirate radio","87.9"],["nocturne","WNOT","Nocturne","Nocturne 89.5"],["freeform","KFRF","Free Form","Free Form 93.3"],["fm945","94.5","Land pirates","94.5"],["tapers","KTPA","The Taper’s Section","The Taper’s Section 101.9"],["numbers","6925","Pirate radio","6925"]]}, NAMED = new Map(B.stations.map(([k, call, name, both]) => [k, { k, call, name, both }]));
+  const HOUR = 3600000, KEY = 'needle-dial.ratings', OWN = 'needle-dial.own';
+  const $ = (id) => document.getElementById(id);
+  const kept = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} return null; };
+  const el = (tag, as, ...inside) => { const e = Object.assign(document.createElement(tag), as); e.append(...inside); return e; };
+
+  const midnight = (d, n = 0) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n), monday = (d, weeks = 0) => midnight(d, 7 * weeks - (d.getDay() + 6) % 7);
+  const today = () => midnight(new Date()), days = (d, n) => Array.from({ length: n }, (_, i) => midnight(d, i));
+  const hoursIn = (from, to) => { const out = []; for (let n = Math.floor(from / HOUR); n * HOUR < to; n++) out.push(n); return out; };
+  const onClock = (n) => new Date((n + .5) * HOUR).getHours(), oclock = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'AM' : 'PM'}`;
+  const during = (h) => `${(h + 1) % 12 ? h % 12 || 12 : oclock(h)} to ${oclock(h + 1)}`;
+  const date = (d, how) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', ...how });
+  const weekday = (d) => d.toLocaleDateString('en-US', { weekday: 'long' }), dated = (d) => date(d, { weekday: 'long', ...(d.getFullYear() !== today().getFullYear() && { year: 'numeric' }) });
+  const plain = (v) => (v >= 9.95 ? Math.round(v).toLocaleString('en-US') : v > 0 && v < .05 ? '<0.1' : v.toFixed(1).replace('.0', '')), many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`;
+  const listed = (x, last) => (x.length < 3 ? x.join(` ${last} `) : `${x.slice(0, -1).join(', ')}, ${last} ${x.at(-1)}`);
+
+  const WIDE = ['1000', '600'].map((w) => matchMedia(`(min-width:${w}px)`)), page = () => (WIDE[0].matches ? 5 : WIDE[1].matches ? 3 : 2), AT = { day: today(), week: false, station: '' };
+  let key = '', book = null, had = null, drawn = null, asked = 0;
+  const start = () => (book && book.first !== null ? midnight(new Date(book.first * HOUR)) : today());
+  const shown = () => {
+    const n = page(), newest = Math.max(monday(today()), book ? monday(start(), n - 1) : 0), back = Math.floor(Math.round((newest - monday(AT.day)) / (7 * 24 * HOUR)) / n), last = monday(new Date(newest), -n * back);
+    return [monday(last, 1 - n), monday(last, 1)];
+  };
+  function sum(hours, station) {
+    const t = { ms: 0, came: 0, most: 0, when: null, past: 0 };
+    for (const n of hours) {
+      const hour = book.hours[n] || {}, lines = station ? [hour[station]] : Object.entries(hour).filter(([k]) => NAMED.has(k)).map(([, x]) => x);
+      if (book.first !== null && n >= book.first) t.past += Math.max(0, Math.min(HOUR, Date.now() - n * HOUR));
+      let most = 0; for (const x of lines) if (x) { t.ms += x[0]; t.came += x[1]; most = Math.max(most, x[2]); }
+      if (!station && hour['']) most = Math.max(most, hour[''][2]);
+      if (most > t.most) { t.most = most; t.when = n; }
+    }
+    return t;
+  }
+
+  const LEDE = $('now'), tell = (words) => { if (LEDE.textContent !== words) LEDE.textContent = words; };
+  const span = () => { const [a, b] = shown(); return [Math.floor(a / HOUR), Math.min(Math.ceil(b / HOUR), Math.floor(Date.now() / HOUR) + 1)]; };
+  async function ask(from, to) {
+    try { const r = await fetch(B.at, { method: 'POST', body: JSON.stringify({ key, from, to }) }); return r.status === 403 ? null : await r.json(); } catch (e) { return undefined; }
+  }
+  async function read() {
+    const [from, to] = span(), mine = ++asked, on = had && had[0] <= from && from <= had[1], got = await ask(on ? Math.min(had[1] - 2, to) : from, to);
+    if (mine !== asked) return;
+    if (!got) { Object.assign(AT, drawn); lost(got); return; }
+    book = { ...got, hours: on ? { ...book.hours, ...got.hours } : got.hours }; had = on ? [had[0], Math.max(had[1], to)] : [from, to];
+    if (!kept(KEY)) kept(OWN, '1');
+    kept(KEY, key); draw();
+  }
+  function lost(got) {
+    if (got !== null) { tell('The ratings book can’t be reached right now. It’s tried again every minute.'); return; }
+    if (kept(KEY) === key) kept(KEY, '');
+    key = ''; $('book').hidden = true; tell('That link doesn’t open the ratings book. It’s private, and opens only with its owner’s own.');
+  }
+  async function turn(to) {
+    Object.assign(AT, to); const [from] = span();
+    if (had[0] <= from && from < had[1]) { draw(); return; }
+    $('book').classList.add('waits'); await read(); $('book').classList.remove('waits');
+  }
+
+  const at = (e, name) => { e.dataset.at = name; return e; }, find = (name) => document.querySelector(`[data-at="${name}"]`);
+  function draw() {
+    drawn = { ...AT }; const { at: focus } = (document.activeElement && document.activeElement.dataset) || {};
+    const on = Object.entries(book.now).filter(([k]) => NAMED.has(k)).sort((a, b) => b[1] - a[1]), all = on.reduce((n, [, x]) => n + x, 0);
+    const most = on.length > 5 ? on.slice(0, 4) : on, others = on.slice(most.length), where = most.map(([k, n]) => `${on.length > 1 ? `${n.toLocaleString('en-US')} ` : ''}on ${NAMED.get(k).both}`);
+    if (others.length) where.push(`${others.reduce((n, [, x]) => n + x, 0).toLocaleString('en-US')} on ${others.length} other stations`);
+    tell(!all ? `Nobody${kept(OWN) ? ' else' : ''} is listening right now.` : `${many(all, 'radio is', 'radios are')} on right now${where.length > 1 ? ':' : ','} ${listed(where, 'and')}.`);
+    $('book').hidden = false;
+    const mon = monday(AT.day), [from, to] = AT.week ? [mon, midnight(mon, 7)] : [AT.day, midnight(AT.day, 1)], hours = hoursIn(from, to), t = sum(hours, '');
+    const weekOf = `the week of ${date(mon, mon.getFullYear() !== today().getFullYear() ? { year: 'numeric' } : {})}`;
+    $('when').textContent = AT.week ? weekOf.replace('the', 'The') : dated(AT.day);
+    for (const [id, is] of [['day', !AT.week], ['week', AT.week]]) $(id).ariaPressed = is;
+    $('back').disabled = from <= start(); $('on').disabled = to > new Date();
+    $('back').ariaLabel = AT.week ? 'The week before' : 'The day before'; $('on').ariaLabel = AT.week ? 'The week after' : 'The day after';
+    drawDays(from, to);
+
+    $('sums').replaceChildren(...[
+      ['Hours listened', plain(t.ms / HOUR), ''],
+      ['Listeners on average', plain(t.past ? t.ms / t.past : 0), ''],
+      ['Most at once', t.most.toLocaleString('en-US'), t.most ? (AT.week ? `${weekday(new Date(t.when * HOUR))}, ` : '') + during(onClock(t.when)) : ''],
+      ['Times tuned in', t.came.toLocaleString('en-US'), t.came ? `${t.ms / t.came < 30000 ? 'under a minute' : many(Math.round(t.ms / t.came / 60000), 'minute')} each` : ''],
+    ].map(([what, n, more]) => el('div', {}, el('dt', { textContent: what }), el('dd', { textContent: n }), ...(more ? [el('dd', { className: 'more', textContent: more })] : []))));
+
+    const heard = [...NAMED.values()].map((s) => ({ s, t: sum(hours, s.k) })).filter((x) => x.t.ms).sort((a, b) => b.t.ms - a.t.ms), quiet = [...NAMED.values()].filter((s) => !heard.some((x) => x.s === s));
+    const pick = (k, ...inside) => { const b = at(el('button', { type: 'button', ariaPressed: AT.station === k, onclick: () => turn({ station: k }) }, ...inside), `each ${k}`); if (k) b.dataset.key = k; return b; };
+    const stamp = () => el('i', { className: 'stamp' });
+    table($('each'), 'Station', [
+      { id: '', head: pick('', stamp(), el('span', {}, el('b', { textContent: 'All' }), 'stations')), who: 'All stations', hours, station: '', share: 1, total: true },
+      ...heard.map(({ s, t: x }) => ({ id: s.k, head: pick(s.k, stamp(), el('span', {}, el('b', { textContent: s.call }), s.name)), who: s.both, hours, station: s.k, share: x.ms / t.ms })),
+    ]);
+    $('quiet').textContent = !heard.length ? 'Nobody was listening.' : quiet.length ? `Nobody listened to ${listed(quiet.map((s) => s.both), 'or')}.` : '';
+
+    $('weekOf').textContent = `${AT.station ? NAMED.get(AT.station).both : 'All stations'}, ${weekOf}`;
+    table($('by'), 'Day', days(mon, 7).filter((d) => d < new Date()).map((d) => ({ id: +d, head: el('span', {}, el('b', { textContent: weekday(d) }), date(d)), who: dated(d), hours: hoursIn(d, midnight(d, 1)), station: AT.station })));
+    $('own').textContent = kept(OWN) ? 'What you listen to in this browser is left out of the book.' : 'What you listen to in this browser is in the book, with everybody else’s.';
+    $('mine').textContent = kept(OWN) ? 'Put it in' : 'Leave it out';
+    if (focus && find(focus)) find(focus).focus({ preventScroll: true });
+  }
+
+  function drawDays(from, to) {
+    const [first] = shown(), since = start(), weeks = Array.from({ length: page() }, (_, i) => days(monday(first, i), 7)), ms = (d) => sum(hoursIn(d, midnight(d, 1)), '').ms, longest = Math.max(...weeks.flat().map(ms)), top = Math.max(HOUR, longest);
+    let marked = false;
+    $('days').replaceChildren(...weeks.map((week) => el('div', {}, el('span', { textContent: date(week[0]) }), ...week.map((d) => {
+      const n = ms(d), bar = el('i', { className: n ? 'bar' : '' }), b = at(el('button', { type: 'button', disabled: d < since || d > new Date(), ariaPressed: d >= from && d < to, ariaLabel: `${dated(d)}: ${plain(n / HOUR).replace('<', 'under ')} ${plain(n / HOUR) === '1' ? 'hour' : 'hours'} listened`, onclick: () => turn({ day: d }) }), `day ${+d}`);
+      bar.style.setProperty('--v', n / top);
+      if (n && n === longest && !marked) { marked = true; bar.dataset.most = `${plain(n / HOUR)} h`; }
+      b.append(bar, el('span', { textContent: weekday(d)[0] })); return b;
+    }))));
+  }
+
+  function table(t, what, lines) {
+    const share = lines.some((l) => l.share !== undefined), now = new Date().getHours(), stop = t.querySelector('td[tabindex="0"]');
+    for (const l of lines) { l.t = sum(l.hours, l.station); l.by = Array.from({ length: 24 }, (_, h) => sum(l.hours.filter((n) => onClock(n) === h), l.station)); }
+    const top = Math.max(1, ...lines.filter((l) => !l.total).flatMap((l) => l.by.map((x) => (x.past ? x.ms / x.past : 0)))), present = lines.some((l) => l.hours.includes(Math.floor(Date.now() / HOUR)));
+    const names = [what, 'Hours listened', ...(share ? ['Share'] : []), 'Times tuned in', 'Most at once', ...Array.from({ length: 24 }, (_, h) => (h % 12 ? String(h % 12) : oclock(h)))], own = names.length - 24;
+    t.replaceChildren(el('thead', {}, el('tr', {}, ...names.map((n, i) => { const th = el('th', { scope: 'col', textContent: n, className: i < own ? '' : present && i - own === now ? 'hour now' : 'hour' }); if (i >= own) th.ariaLabel = during(i - own); return th; }))),
+      el('tbody', {}, ...lines.map((l) => el('tr', { className: l.total ? 'total' : '' }, el('th', { scope: 'row' }, l.head), ...[plain(l.t.ms / HOUR), ...(share ? [l.t.ms ? `${Math.round(l.share * 100)}%` : ''] : []), l.t.came.toLocaleString('en-US'), l.t.most.toLocaleString('en-US')].map((textContent) => el('td', { textContent })),
+        ...l.by.map((x, h) => {
+          const v = x.past ? x.ms / x.past : 0, td = at(el('td', { className: x.past ? 'hour' : 'hour not', tabIndex: -1 }), `${t.id} ${l.id} ${h}`), bar = el('i');
+          if (v) { bar.style.setProperty('--v', v / top); td.append(el('span', { textContent: v < .05 ? '·' : plain(v) }), ...(l.total ? [] : [bar])); }
+          td.says = [x.past ? `${plain(v).replace('<', 'Under ')} on average` : '', `${l.who}, ${during(h)}`, v ? `${x.most} at most, ${x.came ? `tuned in ${x.came === 1 ? 'once' : x.came === 2 ? 'twice' : `${x.came} times`}, ` : ''}${many(Math.max(1, Math.round(x.ms / 60000)), 'minute')} in all` : ''];
+          return td;
+        })))));
+    ((stop && find(stop.dataset.at)) || t.querySelector('td.hour')).tabIndex = 0;
+  }
+
+  const TIP = $('tip');
+  function say(td) {
+    if (!td || !td.says || !td.says[0]) { TIP.hidden = true; return; }
+    TIP.replaceChildren(...td.says.filter(Boolean).map((textContent, i) => el(i ? 'span' : 'b', { textContent }))); TIP.hidden = false;
+    const b = td.getBoundingClientRect(), { offsetWidth: w, offsetHeight: h } = TIP;
+    TIP.style.left = Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, b.left + b.width / 2 - w / 2)) + 'px'; TIP.style.top = (b.top > h + 12 ? b.top - h - 4 : b.bottom + 4) + 'px';
+  }
+  const hour = (e) => e.target.closest && e.target.closest('td.hour');
+  for (const t of [$('each'), $('by')]) {
+    t.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') say(hour(e)); });
+    t.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') say(null); });
+    t.addEventListener('click', (e) => { const td = hour(e); if (td) td.focus(); });
+    t.addEventListener('focusin', (e) => { const td = hour(e); if (!td) return; for (const x of t.querySelectorAll('td[tabindex="0"]')) x.tabIndex = -1; td.tabIndex = 0; td.setAttribute('aria-describedby', 'tip'); say(td); });
+    t.addEventListener('focusout', (e) => { const td = hour(e); if (td) { td.removeAttribute('aria-describedby'); say(null); } });
+    t.addEventListener('keydown', (e) => {
+      const td = hour(e), [x, y] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key] || [];
+      if (e.key === 'Escape') say(null);
+      if (!td || x === undefined) return;
+      const row = t.rows[td.parentElement.rowIndex + y], to = row && row.cells[td.cellIndex + x]; e.preventDefault();
+      if (to && to.matches('td.hour')) to.focus();
+    });
+  }
+  addEventListener('scroll', () => say(null), { passive: true, capture: true });
+
+  $('day').onclick = () => turn({ week: false }); $('week').onclick = () => turn({ week: true });
+  for (const [id, by] of [['back', -1], ['on', 1]]) $(id).onclick = () => { const d = midnight(AT.day, AT.week ? 7 * by : by); turn({ day: d > today() ? today() : d }); };
+  for (const w of WIDE) w.addEventListener('change', () => { if (had) turn({}); });
+  $('mine').onclick = () => { kept(OWN, kept(OWN) ? '' : '1'); draw(); };
+  $('save').onclick = async () => {
+    const got = await ask(book.first || 0, Math.floor(Date.now() / HOUR) + 1), two = (n) => String(n).padStart(2, '0'); if (!got) { lost(got); return; }
+    const lines = Object.entries(got.hours).flatMap(([n, hour]) => { const d = new Date(n * HOUR), at = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:00`; return [...NAMED.values()].filter((s) => hour[s.k]).map((s) => [at, s.both, (hour[s.k][0] / HOUR).toFixed(3), (hour[s.k][0] / 60000).toFixed(1), hour[s.k][1], hour[s.k][2]].join()); });
+    const a = el('a', { href: URL.createObjectURL(new Blob([['Hour,Station,Listeners on average,Minutes listened,Times tuned in,Most at once', ...lines].join('\n') + '\n'], { type: 'text/csv' })), download: 'needle-and-dial-ratings.csv' });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  };
+
+  const link = /^#([\w-]{16,})$/.exec(location.hash);
+  key = link ? link[1] : kept(KEY) || '';
+  if (link) history.replaceState(null, '', location.pathname + location.search);
+  if (!key) return;
+  const again = () => { if (key && !document.hidden) read(); };
+  tell('Opening the book…'); read(); setInterval(again, 60000); document.addEventListener('visibilitychange', again);
+})();
+</script>
+</body>
+</html>
