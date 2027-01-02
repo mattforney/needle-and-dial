@@ -82,6 +82,8 @@ OWN_TITLED = {'WkndStudioArchive', 'WponShows_345'}  # whose files' titles say w
 # 1970-71 airchecks of WKOV and WSEX, Yonkers pirates on AM 1615 and FM, not shortwave.
 OWN_FROM = {'sha256:50e7281b29de'}  # a maildrop's uploads of pirates' studio audio: an item a show, its title the station
 TODD = 'sha256:019717aae5b1'  # a listener whose titles begin "Pirate radio:"
+NAMED = {'unid-6924.92-am-0552.49-utc-4-jul-2023-k-0-idt': 'Late Night Lunatics'}  # unidentified when it was put up, and named since in the
+# log that its item links to: hfunderground.com's topic 115635 (2 Jan 2027)
 # Where an archive holds several stations' shows, the one a file's name gives (first match wins; None: the match, in capitals)
 OWN_STATION = [(r'\brji\b|jamba', 'Radio Jamba International'), (r'\b([wkcx]bzo)\b', None), (r'mike gaukin', 'Voice of Mike Gaukin'),
                (r'\bwpmr\b', 'WPMR'), (r'\bkraq\b', 'KRAQ'), (r'fat pig', 'Fat Pig Radio'), (r'alter ego', 'Voice of the Alter Ego'),
@@ -369,6 +371,7 @@ def main(no_screen=False):
             for other in names:  # what the chosen name lacks, another may give
                 for k, v in parse(other).items(): a.setdefault(k, v)
             fill_from_item(a, ident, r)
+        if ident in NAMED: a['st'] = NAMED[ident]
         parsed.append((ident, f, how, name, a))
         if a.get('khz') and PIRATE_BAND[0] <= a['khz'] < PIRATE_BAND[1] and a.get('st'): pirate_names.add(a['st'].lower())
     for ident, f, how, name, a in parsed:

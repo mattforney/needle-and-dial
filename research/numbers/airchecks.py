@@ -99,7 +99,7 @@ def parse(text):
     elif fpos is not None and re.match(r'\d{4,5}(?:[._]\d{1,3})?u(?![a-z])|\d{4,5}lsb', t[fpos:], re.I):
         out['mode'] = 'USB'
     # Time
-    tm = (re.search(r'(?<!\d)([01]\d|2[0-3]):?([0-5]\d)\s*(?:utc|z\b|gmt)', t, re.I)
+    tm = (re.search(r'(?<!\d)([01]\d|2[0-3]):?([0-5]\d)(?:\.[0-5]\d)?\s*(?:utc|z\b|gmt)', t, re.I)  # 0124.26 UTC has its seconds
           or re.search(r'(?<!\d)([01]\d|2[0-3])([0-5]\d)z', t, re.I))
     if tm:
         out['utc'] = f'{tm.group(1)}:{tm.group(2)}'
