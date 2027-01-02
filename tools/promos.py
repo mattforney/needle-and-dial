@@ -36,6 +36,7 @@ marathon's series, the writer of the week), '' for none; opener is 1 for a line 
   weeks, EASTER_PIRATES; and every station's greeting ("easter-greeting") from 6 AM Eastern on Easter Sunday to 3 AM on
   the Monday. 840's two stations keep 1999's calendar, so theirs go by its Easter, a week later in 2027: until the program
   each one's line names (EASTER_840).
+- The shops' tapes: the line that says when Kmart's are on, all week, in a week that has them at those hours (kmarts).
 """
 import datetime
 import json
@@ -106,6 +107,16 @@ def easter_firsts(cat):
     return {key: (day, min(v)) for key, v in out.items() if v} | {key: (day, h) for key, h in EASTER_PIRATES.items()}
 
 
+def kmarts(k, slots):
+    """Whether a week of the shops' tapes has Kmart's at noon and at six every day, and all Saturday between them, as its line says."""
+    w0 = week_start(k).astimezone(EASTERN)
+
+    def on(day, hour):
+        t = (datetime.datetime.combine(w0.date() + datetime.timedelta(days=day), datetime.time(hour), EASTERN) - w0).total_seconds()
+        return any(x['sh'] == 'kmart' and x['a'] <= t + 600 and t + 1800 <= x['e'] for x in slots)
+    return all(on(day, hour) for day in range(7) for hour in ((10, 11, 12, 13, 14, 15, 16, 17, 18) if day == 5 else (12, 18)))
+
+
 def windows(k, cat):
     w0, L = week_start(k), (week_start(k + 1) - week_start(k)).total_seconds()
     sec = lambda dt: (dt - w0).total_seconds()  # noqa: E731
@@ -143,6 +154,9 @@ def windows(k, cat):
         for key in [k for k in STATION_KEYS if has_line(k, 'easter-greeting')]:
             day, _ = EASTER_840.get(key, (theirs, 0))
             add(key, sec(et(day.year, day.month, day.day, 6)), sec(et(day.year, day.month, day.day)) + 27 * 3600, 'easter-greeting')
+
+    if kmarts(k, (cat.get('shoppers') or {}).get('sl') or []):
+        add('shoppers', 0, L, 'kmart')
 
     k0 = date_week(blocks.START)
     if k == k0 - 1:  # the week before the blocks: the lines without a day of their own, after the opener

@@ -96,7 +96,7 @@ function buildTalk(S, week, P) {
   const L = weekLen(week), slots = talkSlots(S, P).slice().sort((x, y) => x.a - y.a), shows = P['talkshows_' + S.key] || {};
   if (!slots.length && S.sun !== 'day') return [{ k: 'interval', s: 0, d: L }]; // a daytimer with none yet: its IDs, the fill, the interval signal
   const pool = new Pool(talkFill(S, P), rng(hash(S.key) ^ Math.imul(week + 7, 2654435761)));
-  const segs = [], PB = P.brk || ID, ann = { id: 0, imaging: 0 };
+  const segs = [], PB = P.brk || ID, ann = { id: 0, imaging: 0, fr: 0 };
   let t = 0, noNews = false, ownAired = -1; // noNews: in a show that carries none (nn); ownAired: the last of the daytimer's own news
   const push = (o, d) => { if (d > 0) { segs.push(Object.assign({}, o, { s: t, d })); t += d; } };
   const brk = (k, d, o) => push(Object.assign({ k, n: ann[k]++ }, o), d);
@@ -247,7 +247,8 @@ function buildTalk(S, week, P) {
   const freeSlot = (sl, E) => {
     const T0 = t, sh = shows[sl.sh] || {}, fr = sh.fr ? [sh.fr, /^\d{3}0s$/.test(sl.dt) ? sl.dt : (sl.dt || '').slice(0, 4), sh.af || '', 1] : null; // its year, or "1960s"
     let pi = 0;
-    brk(fr || t % HOUR ? 'imaging' : 'id', Math.min(PB, E - t), fr ? { fr } : {});
+    if (S.tapes && fr) push({ k: 'imaging', n: ann.fr++, fr }, Math.min(PB, E - t)); // counted by themselves, as every slot of a shop's has one: its sweepers, and the legal IDs these open with, each keep their turns
+    else brk(fr || t % HOUR ? 'imaging' : 'id', Math.min(PB, E - t), fr ? { fr } : {});
     for (const x of sl.items) {
       const lead = x.lead || 0, a = x.skip || 0, b = endOf(x), left = E - t - lead;
       if (left < Math.min(TALK_EDGE, b - a)) break; // too little of the slot to start it in

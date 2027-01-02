@@ -563,13 +563,16 @@ newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
     { a: 5600, e: 11000, sh: 'kresge', dt: '1960s', p: [rec('reel.mp3', 7000, [100, 2100], [50, 1650.2]), rec('reel.mp3', 7000, [2200, 5300], [5100])] },
     { a: 11000, e: Lw, sh: 'kmart', dt: '', p: [rec('no-date.mp3', 5000)] },
   ];
-  const CS = Object.assign({ ads: { e: [] } }, SKELETON, { shops: { sh: { kmart: { n: 'Kmart', a: 'Troy, Michigan', fr: 'kmart', w: 'Played in stores' }, kresge: { n: 'Kresge', a: 'Detroit', fr: 'kresge' } }, sl, fl: [{ i: 'aisles', k: 'ad', e: spots.slice(0, 30) }] } });
-  const PS = withBreak(applyGap(applyLevels(parseCatalog(CS), LV), GAP), PB), SS = { key: 'shops', type: 'talk', call: 'WXXX', name: 'Attention Shoppers', tapes: true, fill: [] }, got = buildStation(SS, wkS, PS);
+  const CS = Object.assign({ ads: { e: [] } }, SKELETON, { shops: { sh: { kmart: { n: 'Kmart', a: 'Troy, Michigan', fr: 'kmart', w: 'Played in stores' }, kresge: { n: 'Kresge', a: 'Detroit', fr: 'kresge' } }, sl, fl: [{ i: 'aisles', k: 'ad', e: spots.slice(0, 30) }] }, pw: { from: '2027-01-18', s: { shops: [[0, Lw, 'kmart', '', 0]] } } });
+  const PS = withBreak(applyGap(applyLevels(parseCatalog(CS), LV), GAP), PB), SS = { key: 'shops', type: 'talk', call: 'WXXX', name: 'Aisle Seven', tapes: true, fill: [] }, got = buildStation(SS, wkS, PS);
   let t = 0;
   for (const g of got) { if (g.s !== t || !(g.d > 0) || g.d !== Math.round(g.d)) { bad(`the shops: a segment of ${g.d} s at ${fmt(g.s)} where the last ended at ${fmt(t)}`); break; } t = g.s + g.d; }
   if (t !== Lw) bad(`the shops: the week ends at ${t} s, not ${Lw}`);
   const intros = got.filter((g) => g.fr).map((g) => [g.s, g.k, ...g.fr]);
   if (JSON.stringify(intros) !== JSON.stringify([[0, 'imaging', 'kmart', '1992', '', 1], [5600, 'imaging', 'kresge', '1960s', '', 1], [11000, 'imaging', 'kmart', '', '', 1]])) bad(`the shops: the tapes are introduced by ${JSON.stringify(intros)}`);
+  const named = got.filter((g) => g.k === 'imaging' && !g.fr);
+  if (got.filter((g) => g.fr).some((g, i) => g.n !== i) || named.length !== 3 || named.some((g, i) => g.n !== i)) bad("the shops: the introductions' legal IDs and the sweepers don't each keep their turns");
+  if (got.filter((g) => g.pr).map((g) => [g.n, g.fr].join()).join(' ') !== '1,') bad(`the shops: every other sweeper, not counting the introductions, can be a promo: ${JSON.stringify(got.filter((g) => g.pr).map((g) => [g.s, g.n, g.fr]))}`);
   const soft = got.filter((g) => g.sid).map((g) => [g.f, g.skip, JSON.stringify(g.sid)]), want = [['tape.mp3', 0, `[[${GAP + 3588},0]]`], ['reel.mp3', 100, `[[${GAP + 1550},1]]`], ['reel.mp3', 2200, `[[${GAP + 2900},2]]`]];
   if (JSON.stringify(soft) !== JSON.stringify(want)) bad(`the shops: legal IDs over the tapes at ${JSON.stringify(soft)}`);
   if (got.some((g) => 'ids' in g)) bad('the shops: a tape takes its list of legal IDs into the schedule');

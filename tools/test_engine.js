@@ -245,7 +245,8 @@ function talkAudit(label, S, segs, stats) {
   const fails = [], L = lenOf(segs), at = (x) => segs.find((g) => g.s <= x && x < g.s + g.d);
   const onAir = (x) => { const g = at(Math.min(Math.max(x, 0), L - 1)); return !!g && !['off', 'signon', 'signoff'].includes(g.k); };
   const soft = S.tapes ? segs.flatMap((g) => (g.fr ? [g.s] : []).concat((g.sid || []).map(([off]) => g.s + off))) : [];
-  for (let H = 0; H < (S.free ? 0 : L); H += HOUR) if (onAir(H - 1) && onAir(H) && !(S.tapes ? soft.some((x) => Math.abs(x - H) <= TAPE_ID) : segs.some((g) => g.k === 'id' && g.s === H))) fails.push(`no legal ID at ${fmtT(H)}`);
+  const last = S.free ? 0 : S.tapes ? Math.max(0, ...segs.filter((g) => g.k === 'prog').map((g) => g.s + g.d)) : L; // a week of tapes in November's long one ends an hour early (laidTo)
+  for (let H = 0; H < last; H += HOUR) if (onAir(H - 1) && onAir(H) && !(S.tapes ? soft.some((x) => Math.abs(x - H) <= TAPE_ID) : segs.some((g) => g.k === 'id' && g.s === H))) fails.push(`no legal ID at ${fmtT(H)}`);
   segs.forEach((g) => {
     if (g.k === 'id' && g.s % HOUR) fails.push(`legal ID away from the top of the hour at ${fmtT(g.s)}`);
     if (g.f && g.out != null && Math.ceil(g.out - (g.skip || 0) + (g.lead || 0)) < g.d - 1) fails.push(`${g.f} at ${fmtT(g.s)} is given ${g.d} s for ${Math.round(g.out - (g.skip || 0))} s of sound`);

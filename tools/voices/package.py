@@ -48,9 +48,12 @@ TENS = [None, None, 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'e
 
 def said_year(year, lang='a'):
     """A year as an announcer says it: "nineteen seventy-seven", "two thousand five" ("two thousand and five" in Britain),
-    "twenty-eleven", "twenty twenty-one"; "negentienzevenenzeventig" on the Dutch station."""
+    "twenty-eleven", "twenty twenty-one"; "negentienzevenenzeventig" on the Dutch station; or a decade, "1960s", where that's
+    all a shop's tape is known by: "the nineteen-sixties"."""
     if lang == 'd':
         return dutch.year(year)
+    if year.endswith('s'):
+        return f'the nineteen-{TENS[int(year[2])][:-1]}ies'
     c, y = divmod(int(year), 100)
     two = ONES[y] if y < 20 else TENS[y // 10] + (f'-{ONES[y % 10]}' if y % 10 else '')
     if year[:3] == '200':
@@ -60,17 +63,20 @@ def said_year(year, lang='a'):
 
 def intro_problems(b):
     """What's wrong with a station's introductions, a town, a year and what's said after them, each recorded once and joined
-    (src/engine/02-breaks.js introTake): a town's line stops at a comma, for the year to follow; a year's says its year in
-    words and ends the sentence; and there's one for a show with no year ("aired archive")."""
+    (src/engine/02-breaks.js introTake): a town's line stops at a comma, for the year to follow; a year's, or a decade's, says
+    it in words and ends the sentence; and there's one for a show with no year ("aired archive")."""
     key, out = b['station']['key'], []
     of = {k: [L for L in b['lines'] if L['kind'] == k] for k in ('from', 'aired', 'after')}
     if any(of.values()) and not (of['from'] and any(L['name'] == 'archive' for L in of['aired'])):
         out.append(f'{key}: introductions need their towns ("from KEY:") and a line for a show with no year ("aired archive:")')
     out += [f"{key} {L['id']}: a town's line ends with a comma, for its year to follow" for L in of['from'] if not L['text'].endswith(',')]
     out += [f"{key} {L['id']}: ends the sentence, with a period" for L in of['aired'] + of['after'] if not L['text'].endswith('.')]
-    lang = b['voice'][0]
-    out += [f"{key} {L['id']}: doesn't say its year, \"{said_year(L['name'], lang)}\"" for L in of['aired']
-            if L['name'] != 'archive' and not (re.fullmatch(r'(?:19|20)\d\d', L['name']) and L['text'].endswith(f" {said_year(L['name'], lang)}."))]
+    for L in of['aired']:
+        if L['name'] == 'archive':
+            continue
+        said = said_year(L['name'], b['voice'][0]) if re.fullmatch(r'(?:19|20)\d\d|19[2-9]0s', L['name']) else None
+        if not said or not L['text'].endswith(f' {said}.'):
+            out.append(f"{key} {L['id']}: " + (f"doesn't say its year, \"{said}\"" if said else 'neither a year nor a decade of the 1900s'))
     return out
 
 

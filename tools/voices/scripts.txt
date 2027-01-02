@@ -1012,6 +1012,187 @@ aired 2022: as it aired in twenty twenty-two.
 aired 2025: as it aired in twenty twenty-five.
 aired 2026: as it aired in twenty twenty-six.
 
+# 107.9 FM, from 11 January 2027: what played in the stores. Its voice was cast and every line of the audition kept on 2 Jan 2027
+# (tools/voices/shoppers-draft.json), with the name it got that day. It has a license, so every introduction opens with its legal ID.
+== shoppers af_jessica one-oh-seven point nine
+city: Garden City
+pron: Kresge's /kɹˈɛzɡiz/
+pron: Debenhams /dˈɛbᵊnəmz/
+pron: Petoskey /pətˈɑski/
+pron: Curaçao /kjˈʊɹəsˌW/
+pron: Schulke's /ʃˈʌlkiz/
+pron: ShowBiz /ʃˈObˌɪz/
+pron: Canton /kˈæntᵊn/
+pron: Obispo /əbˈɪspO/
+pron: Romántico /ɹOmˈɑntikˌO/
+legal: WSVR Garden City. Aisle Seven, one-oh-seven point nine.
+legal: Aisle Seven, one-oh-seven point nine. WSVR Garden City.
+legal: This is WSVR Garden City, Aisle Seven, one-oh-seven point nine. Thank you for shopping with us.
+sweeper: The store closed years ago. The tape is still running. Aisle Seven, one-oh-seven point nine.
+sweeper: Cleanup on Aisle Seven, one-oh-seven point nine.
+sweeper: Would the owner of a brown station wagon please go to the parking lot? Your lights are on. Aisle Seven, one-oh-seven point nine.
+sweeper: Kmart, the Gap, Muzak, and the dentist's waiting room. Aisle Seven, one-oh-seven point nine.
+sweeper: A lost child is waiting at the service desk. He's forty-nine, and he likes the music. Aisle Seven, one-oh-seven point nine.
+sweeper: Take your time. We never announce that we're closing. Aisle Seven, one-oh-seven point nine.
+promo kmart et: Kmart's own tapes, announcements and all: every day at noon and six Eastern, and all day Saturday. Aisle Seven, one-oh-seven point nine.
+promo kmart ct: Kmart's own tapes, announcements and all: every day at eleven and five, and all day Saturday. Aisle Seven, one-oh-seven point nine.
+promo kmart mt: Kmart's own tapes, announcements and all: every day at ten and four, and all day Saturday. Aisle Seven, one-oh-seven point nine.
+promo kmart pt: Kmart's own tapes, announcements and all: every day at nine and three, and all day Saturday. Aisle Seven, one-oh-seven point nine.
+trouble: Aisle Seven, one-oh-seven point nine. We're experiencing technical difficulties. Please stand by.
+# Its introductions, before each tape: the store, or the radio station that played the same music at home (research/shoppers/stores.py)
+from kmart: From Kmart,
+from kresge: From S.S. Kresge's dime stores,
+from kresge-xmas: Christmas music from S.S. Kresge's dime stores,
+from kresge-training: From S.S. Kresge's staff training,
+from gap: From the Gap,
+from gapkids: From Gap Kids,
+from babygap: From Baby Gap,
+from gapbody: From Gap Body,
+from banana: From Banana Republic,
+from abercrombie: From Abercrombie and Fitch,
+from abkids: From Abercrombie Kids,
+from talbots: From Talbots,
+from mgr: From Merry-Go-Round,
+from sunglass: From Sunglass Hut,
+from spencer: From Spencer Gifts,
+from soundwarehouse: From the Sound Warehouse record stores,
+from walmart: From Walmart,
+from wards: From Montgomery Ward,
+from debenhams: From Debenhams, in Britain,
+from costplus: From Cost Plus World Market,
+from store: From a store that left its name off the tape,
+from nrj: From a store in France,
+from redlobster: From Red Lobster,
+from quiznos: From Quiznos,
+from showbiz: From ShowBiz Pizza Place,
+from amc: From A M C Theatres, before the movie,
+from muzak: From Muzak,
+from muzak-cd: From Muzak,
+from muzak-xmas: Christmas music from Muzak,
+from muzak-talk: From Muzak, on the subject of Muzak,
+from 3m: From Three M, background music,
+from seeburg: From Seeburg, background music,
+from rowe: From Rowe Customusic,
+from tapemates: From Tape-Mates, background music,
+from philips: From Philips, background music,
+from lti: From the L T I Music Bank,
+from aei: From A E I Music,
+from aei-xmas: Christmas music from A E I,
+from dmx-xmas: Christmas music from D M X,
+from wger: From WGER in Bay City, Michigan,
+from wgmz: From WGMZ in Flint, Michigan,
+from wjoi: From WJOI in Detroit,
+from wmbn: From WMBN in Petoskey, Michigan,
+from kalamusic: From Kalamusic in Kalamazoo, Michigan,
+from wrfm: From WRFM in New York,
+from wtfm: From WTFM in New York,
+from wpat: From WPAT in Paterson, New Jersey,
+from whud: From WHUD in Peekskill, New York,
+from wezn: From WEZN in Bridgeport, Connecticut,
+from wkci: From WKCI in New Haven, Connecticut,
+from wjib: From WJIB in Boston,
+from wmnb: From WMNB in North Adams, Massachusetts,
+from wdvr: From WDVR in Philadelphia,
+from whp: From WHP in Harrisburg, Pennsylvania,
+from williamsport: From the cable system in Williamsport, Pennsylvania,
+from wjbr: From WJBR in Wilmington, Delaware,
+from wfpg: From WFPG in Atlantic City, New Jersey,
+from wdox: From WDOX in Wildwood Crest, New Jersey,
+from wgay: From WGAY in Washington,
+from wjmd: From WJMD in Washington,
+from wwmd: From WWMD in Hagerstown, Maryland,
+from whbc: From WHBC in Canton, Ohio,
+from wwez: From WWEZ in Cincinnati,
+from wloo: From WLOO in Chicago,
+from wlak: From WLAK in Chicago,
+from wezw: From WEZW in Milwaukee,
+from ks95: From K S Ninety-Five in Saint Paul, Minnesota,
+from kbmr: From KBMR in Bismarck, North Dakota,
+from kwhg: From KWHG in Lincoln, Nebraska,
+from koez: From KOEZ in Newton, Kansas,
+from wtfmk: From WTFM in Kingsport, Tennessee,
+from wyde: From WYDE in Birmingham, Alabama,
+from wrsa: From WRSA in Decatur, Alabama,
+from wpch: From WPCH in Atlanta,
+from wujm: From WUJM in Charleston, South Carolina,
+from wezv: From WEZV in Myrtle Beach, South Carolina,
+from wjyr: From WJYR in Myrtle Beach, South Carolina,
+from wktz: From WKTZ in Jacksonville, Florida,
+from wwlv: From WWLV in Daytona Beach, Florida,
+from whoo: From WHOO in Orlando, Florida,
+from wcvu: From WCVU in Solana, Florida,
+from wavv: From WAVV in Marco, Florida,
+from wlyf: From WLYF in Miami,
+from wfba: From WFBA in Kendall, Florida,
+from romantico: From Radio Romántico in Willemstad, Curaçao,
+from kynd: From KYND in Pasadena, Texas,
+from kmeo: From KMEO in Phoenix,
+from kqyt: From KQYT in Phoenix,
+from ksfi: From KSFI in Salt Lake City,
+from kyss: From KYSS in Missoula, Montana,
+from kixi: From KIXI in Seattle,
+from koit: From KOIT in San Francisco,
+from ksby: From KSBY in San Luis Obispo, California,
+from kruz: From KRUZ in Santa Barbara, California,
+from kpmj: From KPMJ in Oxnard, California,
+from radio-xmas: Christmas on the radio,
+from bonneville: From Bonneville's tapes for radio stations,
+from schulke: From Schulke's tapes for radio stations,
+from tm: From T M Productions' tapes for radio stations,
+from format: From a service that made tapes for radio stations,
+from unknown: From a radio station nobody wrote down,
+aired archive: as it played, in a year nobody wrote down.
+aired 1947: as it played in nineteen forty-seven.
+aired 1950s: as it played in the nineteen-fifties.
+aired 1960s: as it played in the nineteen-sixties.
+aired 1963: as it played in nineteen sixty-three.
+aired 1965: as it played in nineteen sixty-five.
+aired 1967: as it played in nineteen sixty-seven.
+aired 1968: as it played in nineteen sixty-eight.
+aired 1969: as it played in nineteen sixty-nine.
+aired 1970s: as it played in the nineteen-seventies.
+aired 1970: as it played in nineteen seventy.
+aired 1971: as it played in nineteen seventy-one.
+aired 1972: as it played in nineteen seventy-two.
+aired 1973: as it played in nineteen seventy-three.
+aired 1974: as it played in nineteen seventy-four.
+aired 1975: as it played in nineteen seventy-five.
+aired 1976: as it played in nineteen seventy-six.
+aired 1977: as it played in nineteen seventy-seven.
+aired 1978: as it played in nineteen seventy-eight.
+aired 1979: as it played in nineteen seventy-nine.
+aired 1980s: as it played in the nineteen-eighties.
+aired 1980: as it played in nineteen eighty.
+aired 1981: as it played in nineteen eighty-one.
+aired 1982: as it played in nineteen eighty-two.
+aired 1983: as it played in nineteen eighty-three.
+aired 1984: as it played in nineteen eighty-four.
+aired 1985: as it played in nineteen eighty-five.
+aired 1986: as it played in nineteen eighty-six.
+aired 1987: as it played in nineteen eighty-seven.
+aired 1988: as it played in nineteen eighty-eight.
+aired 1989: as it played in nineteen eighty-nine.
+aired 1990s: as it played in the nineteen-nineties.
+aired 1990: as it played in nineteen ninety.
+aired 1991: as it played in nineteen ninety-one.
+aired 1992: as it played in nineteen ninety-two.
+aired 1993: as it played in nineteen ninety-three.
+aired 1994: as it played in nineteen ninety-four.
+aired 1995: as it played in nineteen ninety-five.
+aired 1996: as it played in nineteen ninety-six.
+aired 1997: as it played in nineteen ninety-seven.
+aired 1998: as it played in nineteen ninety-eight.
+aired 1999: as it played in nineteen ninety-nine.
+aired 2000: as it played in two thousand.
+aired 2001: as it played in two thousand one.
+aired 2002: as it played in two thousand two.
+aired 2003: as it played in two thousand three.
+aired 2004: as it played in two thousand four.
+aired 2005: as it played in two thousand five.
+aired 2006: as it played in two thousand six.
+aired 2007: as it played in two thousand seven.
+aired 2017: as it played in twenty-seventeen.
+
 # 94.5 FM, from 11 January 2027: the pirates of Britain's and Ireland's towns. Its voice was cast and every line of the audition kept
 # on 1 Jan 2027 (tools/voices/fm945-draft.json). Named for its frequency, as 558 and 87.9 are. The names of its stations and their
 # towns are said as people there say them: Carndonagh is karn-DUN-uh, Omeath oh-MEETH, with the th of "the".

@@ -168,7 +168,7 @@ const POSTS = {
   land: { mark: 'fm945', say: '<h1 style="top:52px;font-size:170px">Hold<br>tight.</h1>' }, // what its DJs say to whoever is listening
   american: { mark: 'fm879', say: '<h1 style="top:46px;font-size:128px;line-height:.98">Tune in<br>tonight<br>at 11.</h1>' }, // WKOV's words, Yonkers, 23 September 1970
   dutch: { mark: 'am1562', say: '<h1 style="top:52px;font-size:124px">Uw radio<br>is niet<br>kapot.</h1>' }, // "your radio isn't broken", as its announcer says
-  kmart: { mark: 'shoppers', say: '<h1 style="top:52px;font-size:112px">Attention,<br>Kmart<br>shoppers.</h1>' },
+  aisle: { mark: 'shoppers', say: '<h1 style="top:52px;font-size:124px">Cleanup<br>on aisle<br>seven.</h1>' }, // as its announcer says
   // The weather those stations give on the day itself, 11 January (weather/): the day's high, and what the air was full of
   weather: { on: [['whodunit', 'New York, 1954', '21°', 'snow'], ['storytime', 'New York, 1915', '36°'], ['mission', 'Houston, 1971', '77°', 'fog']] },
   launch: { mark: 'logo', say: '<h1>Needle<br>&amp; Dial</h1><p>Radio from the Internet Archive</p>' },
@@ -211,7 +211,7 @@ body{width:${POST.w}px;height:${POST.h}px}.col,.tile{position:absolute;overflow:
 function postPrints(name, night) {
   const P = POSTS[name], end = night ? '-night' : '', foot = POST.h - POST.band;
   if (P.mark) return [[name + end, P.mark, [POST.w, POST.h], P.mark === 'rss' ? [340, 40, 520] : [652, 34, 520], 8, night, false]];
-  if (P.all) return [...allOn(P).map((S) => S.key), 'logo'].map((key, i, all) => [`${name}-${key}${end}`, key, [allWide(i, all.length - 1), ALL.h], key === 'logo' ? [14, 14, 172] : [7, 42, 158], 4, night, false]);
+  if (P.all) return [...allOn(P).map((S) => S.key), 'logo'].map((key, i, all) => { const w = allWide(i, all.length - 1); return [`${name}-${key}${end}`, key, [w, ALL.h], key !== 'logo' ? [7, 42, 158] : w < 200 ? [6, 20, 160] : [14, 14, 172], 4, night, false]; });
   const w = POST.w / P.on.length, side = Math.min(w - 8, 318); // under its two lines of lettering
   return P.on.map((x) => (Array.isArray(x) ? x : [x])).map(([key, , , sky]) => [`${name}-${key}${end}`, key, [w, POST.h], [(w - side) / 2, foot - side * .994, side], side > 300 ? 6 : 4.8, night, sky === 'fog']);
 }

@@ -88,7 +88,7 @@ function promoPass(S, week, P, segs) {
   const last = new Map();
   let k = 0;
   for (const g of segs) {
-    if (g.k !== 'imaging' || k++ % 2 === 0) continue;
+    if (g.k !== 'imaging' || (S.tapes && g.fr) || k++ % 2 === 0) continue; // a shop's introductions aren't sweepers: one goes before each of its tapes
     let best = null;
     for (const w of W) {
       if (g.s < w[0] || g.s >= w[1]) continue;
