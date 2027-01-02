@@ -205,6 +205,16 @@
     "town": "Every pirate",
     "year": "The other years",
     "search": "A listening page for a radio station of Dutch pirates. Each row plays its announcer, who speaks Dutch, in either a line of the station's own or an introduction naming a pirate station and a year, with the line in English underneath, buttons to approve it or mark it for a redo with a note, and a summary to copy. A review sheet for voice-over takes."
+  },
+  "fm879": {
+   "title": "87.9's new introductions: takes to approve",
+   "lede": "<p class=\"lede\">From 11 January, 87.9 plays more than 40 other American pirates around Pirate Cat's own shows. Before each tape, the station's announcer (<b>af_kore</b>) says whose broadcast it is and the year: two recordings, joined as the radio will play them. Here is every station and every year she recorded for them, each at least once. Nothing she says already has changed, so none of that is here. Each is approved unless you mark it <b>Redo</b>, with a note on what to change.</p>",
+   "key": "nd-fm879-intros-v1",
+   "picks": "87.9's new introductions, recorded 2 Jan",
+   "new": true,
+   "town": "Every station",
+   "year": "The other years",
+   "search": "A listening page for a radio station of American pirates. Each row plays its announcer, in an introduction naming a pirate station and a year, with buttons to approve it or mark it for a redo with a note, and a summary to copy. A review sheet for voice-over takes."
   }
  },
  "sounders": {

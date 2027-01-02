@@ -79,6 +79,7 @@ ONCE, OVER = 75, 2  # the seconds of a stretch heard at once, since the speller'
 KINDS, NAMED, EACH = ('Speech', 'Singing', 'Music'), (5.76, 3.84), 0.24  # what a second may sound like; the seconds before an edge and after it that are named, 0.96 at a time; and how far apart those start
 DRAWN, BANDS, SHADES = 15, 32, '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-'  # seconds of a picture either side, its bands of pitch, and how loud each is: -92 dB below full scale and less, then 1.2 dB a step
 CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
+FEW = 2  # a recording with more stretches to hear than this is fetched whole first
 SILENT = 0.001  # the loudest sample of a stretch with nothing on it at all, of 1: 60 dB below full scale
 CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
 FULLSTOP = re.compile(r"[.?!][\"')\]\u2019\u201d]*$")
@@ -184,6 +185,14 @@ def edge(listener, ident, name, stop, back):
     sides = [None if stop is None else (max(0, stop - EDGE), min(EDGE, stop)), None if back is None else (back, EDGE)]
     heard = [listener.hear(audio(ident, name, *x)) if x else None for x in sides]
     return f"[{stamp(stop) if stop is not None else 'opens'} > {stamp(back) if back is not None else 'ends'}] " + ' || '.join(f'({x[1]:.0%}) {blot(x[0])}' if x else '-' for x in heard)
+
+
+def fetched(ident, name, folder):
+    """Where a whole recording is, once it's been fetched: asked for a stretch in the middle of an MP3 on the Archive, ffmpeg
+    reads it from the start, each time."""
+    path = os.path.join(folder, 'whole')
+    subprocess.run(['curl', '-sSfL', '--retry', '4', '--retry-all-errors', '--max-time', '1500', '-A', UA, '-o', path, archive.download_url(ident, name)], check=True)
+    return path
 
 
 def decoded(ident, name, folder):
@@ -490,9 +499,12 @@ def main(k, of, rounds=None):
                     print(edge(listener, ident, f['name'], stop, back), flush=True)
                 continue
             if ask.get('through') or ask.get('last') or ask.get('parts'):
-                for start, end in ask.get('parts') or [(0 if ask.get('through') else max(0, int(f['secs']) - ask['last']), f['secs'])]:
-                    for line in outline(listener, ident, f['name'], min(end, f['secs']), start, every=not ask.get('through')):
-                        print(line, flush=True)
+                wanted = ask.get('parts') or [(0 if ask.get('through') else max(0, int(f['secs']) - ask['last']), f['secs'])]
+                with tempfile.TemporaryDirectory() as folder:
+                    name = fetched(ident, f['name'], folder) if len(wanted) > FEW or ask.get('through') and f['secs'] > CHUNK * FEW else f['name']
+                    for start, end in wanted:
+                        for line in outline(listener, ident, name, min(end, f['secs']), start, every=not ask.get('through')):
+                            print(line, flush=True)
                 continue
             for start, secs in stretches(f['secs'], ask.get('every', 0)):
                 said, speech = listener.hear(audio(ident, f['name'], start, secs))

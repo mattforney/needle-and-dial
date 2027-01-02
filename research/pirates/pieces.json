@@ -1,5 +1,5 @@
 {
- "note": "The short pieces for what the weeks leave between recordings: the ships’ jingles, commercials and promotions for 558, Green Light Radio’s drops for 87.9, a few of the land pirates’ own for 94.5. Each run: its item (i), its kind (k), and its files (e), \"file|seconds|title|year\", or \"file|seconds|title|year|from|to\" for a stretch of one.",
+ "note": "The short pieces for what the weeks leave between recordings: the ships’ jingles, commercials and promotions for 558, Green Light Radio’s drops for 87.9, with KAW’s and a few pirates’ anti-commercials, a few of the land pirates’ own for 94.5. Each run: its item (i), its kind (k), and its files (e), \"file|seconds|title|year\", or \"file|seconds|title|year|from|to\" for a stretch of one.",
  "fm879": [
   {
    "i": "KGLRDrops",
@@ -60,6 +60,59 @@
     "Drops/KGLR Drops/Poetry/Kyra What u know.mp3|102|Green Light Radio: Kyra, What U Know|",
     "Drops/KGLR Drops/Show Drops/Qball and Sox/Intro Science 012210.mp3|58|Green Light Radio: Qball and Sox, on science|2010-01-22",
     "Drops/KGLR Drops/Show Drops/Saturday Night Special with Phenx and S.TC/Saturday Night Special with Phenx and S.T.C..mp3|54|Green Light Radio: the Saturday Night Special|"
+   ]
+  },
+  {
+   "i": "radio4all-44354",
+   "k": "ad",
+   "e": [
+    "4140-1-O_BP_Anti_Commercial_Generic_July_2010.mp3|76|WSQT: an anti-commercial for BP|2010"
+   ]
+  },
+  {
+   "i": "GobblingUpTheDreams",
+   "k": "ad",
+   "e": [
+    "02quimbytrimblekawstationId.mp3|62|KAW: Quimby Trimble|",
+    "04PompadourKAWstationID.mp3|33|KAW: Pompadour|",
+    "07MeBuccosKAWstationID.mp3|57|KAW: Me Buccos|"
+   ]
+  },
+  {
+   "i": "radio4all-252",
+   "k": "ad",
+   "e": [
+    "970623JRIRS.mp3|289|San Francisco Liberation Radio: the IRS Restaurant|1997"
+   ]
+  },
+  {
+   "i": "radio4all-389",
+   "k": "ad",
+   "e": [
+    "100997jragentroach.mp3|154|San Francisco Liberation Radio: Agent Roach|1997"
+   ]
+  },
+  {
+   "i": "radio4all-777",
+   "k": "ad",
+   "e": [
+    "0525mcdonalds.mp3|145|San Francisco Liberation Radio: an anti-commercial for McDonald’s|1998"
+   ]
+  },
+  {
+   "i": "radio4all-778",
+   "k": "ad",
+   "e": [
+    "0525tuna.mp3|97|San Francisco Liberation Radio: an anti-commercial for tuna|1998",
+    "0526coors.mp3|63|San Francisco Liberation Radio: an anti-commercial for Coors|1998",
+    "0526nike.mp3|40|San Francisco Liberation Radio: an anti-commercial for Nike|1998"
+   ]
+  },
+  {
+   "i": "radio4all-810",
+   "k": "ad",
+   "e": [
+    "0614getcoke.mp3|74|San Francisco Liberation Radio: an anti-commercial for Coca-Cola|1998"
    ]
   }
  ],

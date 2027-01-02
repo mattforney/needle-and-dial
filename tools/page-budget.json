@@ -1,5 +1,5 @@
 {
- "note": "What the page may weigh before CI asks about it, in KB compressed (tools/page_weight.py; audit P10, 29 Dec 2026): page, dist/index.html alone; station, what the station that needs the most downloads before it plays: the page, its week's file and its own. On 29 Dec 2026 the page was 148 KB, and the most was 326, the Gramophone's in a Christmas week; 289 in an ordinary one. Raise one when the weight is wanted, and say here what for.",
- "page": 165,
+ "note": "What the page may weigh before CI asks about it, in KB compressed (tools/page_weight.py; audit P10, 29 Dec 2026): page, dist/index.html alone; station, what the station that needs the most downloads before it plays: the page, its week's file and its own. On 29 Dec 2026 the page was 148 KB, and the most was 326, the Gramophone's in a Christmas week; 289 in an ordinary one. The page went from 165 to 170 on 2 Jan 2027, for 87.9's forty more pirates: their introductions, and the licenses of their tapes. Raise one when the weight is wanted, and say here what for.",
+ "page": 170,
  "station": 340
 }

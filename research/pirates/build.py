@@ -20,6 +20,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import america  # noqa: E402
 import land  # noqa: E402
 import plan558  # noqa: E402
 import plan879  # noqa: E402
@@ -56,12 +57,12 @@ def lengths():
 
 
 def slots(week, rows, of, goes, lasts):
-    """A week's slots, each to the next one's start. of(first item/file) says what it is: show key, title, day; goes(item, file,
-    start, seconds) says which stretches of a file are played, from a start in it: [[item, file, from, to], ...]; lasts(item,
-    file) is how long the file is."""
+    """A week's slots, each to the next one's start. of(item, file, start) says what it is, from where its first recording
+    starts: show key, title, day; goes(item, file, start, seconds) says which stretches of a file are played, from a start in
+    it: [[item, file, from, to], ...]; lasts(item, file) is how long the file is."""
     out = []
     for n, (at, parts) in enumerate(rows):
-        key, title, day = of(f'{parts[0][0]}/{parts[0][1]}')
+        key, title, day = of(*parts[0][:3])
         p, t, until = [], at + plan558.BREAK, rows[n + 1][0] if n + 1 < len(rows) else length(week)
         for ident, path, start, _ in parts:
             secs = lasts(ident, path)
@@ -76,8 +77,8 @@ def am558():
     """558's: a ship's tape a slot, without its dead air. A show is a station in one place."""
     known, fixed, sh, dead = ships.known(), ships.fixes('ships'), {}, shows.quiet()
 
-    def of(name):
-        x = known[name]
+    def of(ident, path, _):
+        x = known[f'{ident}/{path}']
         where = ships.place(x['st'], x['when'])
         key = x['st'] if len(ships.STATIONS[x['st']][1]) == 1 else x['st'] + '-' + re.sub(r'\W', '', where.split(' ')[-1].lower())
         sh[key] = {'n': ships.STATIONS[x['st']][0], 'a': where, 'fr': x['st']}
@@ -90,15 +91,19 @@ def am558():
 
 
 def fm879():
-    """87.9's: a show, or a band's session, a slot."""
-    known, sh, dead = {f"{x['parts'][0][0]}/{x['parts'][0][1]}": x for x in (*shows.cat(), *shows.others(), *shows.sessions())}, {}, shows.quiet()
+    """87.9's: a show, a tape, or a band's session, a slot, each stretch of it up to where its recording goes quiet or ends."""
+    known, sh, dead = {america.key(*x['parts'][0][:3]): x for x in (*shows.cat(), *shows.others(), *shows.sessions(), *america.tapes())}, {}, shows.quiet()
+    stations, whole, secs = {**shows.SOURCES, **america.STATIONS}, lengths(), america.lengths()
 
-    def of(name):
-        x = known[name]
-        n, a = shows.SOURCES[x['src']]
+    def of(*first):
+        x = known[america.key(*first)]
+        n, a, *_ = stations[x['src']]
         sh[x['src']] = {'n': n, 'a': a, **({} if x['src'] == 'cat' else {'fr': x['src']})}
         return x['src'], x['t'], x['day']
-    weeks = {w: slots(w, rows, of, lambda *x: shows.sounding(x[0], x[1], x[3], dead, x[2])[:1], lengths()) for w, rows in load('weeks/fm879.json').items()}
+
+    def goes(ident, path, start, lasts):
+        return shows.sounding(ident, path, america.until(ident, path, start, lasts), dead, start)[:1]
+    weeks = {w: slots(w, rows, of, goes, lambda *x: secs.get('/'.join(x)) or whole(*x)) for w, rows in load('weeks/fm879.json').items()}
     return {'k': 'fm879', 'sh': dict(sorted(sh.items())), 'fl': load('pieces.json')['fm879'], 'weeks': weeks}
 
 
@@ -106,8 +111,8 @@ def fm945():
     """94.5's: a land pirate's tape a slot, each stretch of it up to where its recording goes quiet or ends."""
     known, secs, sh, dead = {x['key']: x for x in land.tapes()}, land.lengths(), {}, shows.quiet()
 
-    def of(name):
-        x = known[name]
+    def of(ident, path, _):
+        x = known[f'{ident}/{path}']
         n, a, _ = land.STATIONS[x['st']]
         sh[x['st']] = {'n': n, 'a': a, 'fr': x['st']}
         return x['st'], x['t'], x['day']

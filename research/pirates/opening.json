@@ -1,5 +1,5 @@
 {
-"note": "What is laid out by hand: a station's first hours on the air, and the days kept for something (plan558.py, plan879.py, plan945.py). Rows as in weeks/: [seconds into the week, item, file, from, to] on 558, [seconds into the week, [[item, file, from, to], ...]] on 87.9 and 94.5. 94.5's: its first hours and first evening are Kool FM's, whose frequency it is; the weekend of Easter has the tapes of other Easters, 1973 to 2011, each on its own day; 28 November is Kool's birthday.",
+"note": "What is laid out by hand: a station's first hours on the air, and the days kept for something (plan558.py, plan879.py, plan945.py). Rows as in weeks/: [seconds into the week, item, file, from, to] on 558, [seconds into the week, [[item, file, from, to], ...]] on 87.9 and 94.5. 94.5's: its first hours and first evening are Kool FM's, whose frequency it is; the weekend of Easter has the tapes of other Easters, 1973 to 2011, each on its own day; 28 November is Kool's birthday. 87.9's: its first hour; in the week of 11 January, when the country's other pirates came, an evening each of Yonkers', Detroit's and Milwaukee's; tapes on the day they were made, or the one nearest it that's free (New York's Marconi, Bob Marley's birthday, tax day, Radio Newyork International's first nights, Radio Free America's only day, the Chill Room's Thanksgiving); WHOT's marathons for the Fourth of July and Halloween, the last of each at its own hours, with Pirate Cat's shows of those nights at the nearest free ones; New Year's Eve from Worcester, its midnight at midnight; and Boulder's Easter shows.",
 "am558": {"2027-01-04": [
   [0, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0500-0501  L558 - Ric Harris - Official Opening Announcement.mp3", 0, 60],
   [75, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.23  0955-1041  L558  Continuous Music Test.mp3", 0, 1345],
@@ -67,8 +67,87 @@
 "fm879": {"2027-01-04": [
   [0, [["stranger_mutiny_radio", "StrangerInAStrangeLand-20080913.mp3", 0, 7124]]]
 ],
+"2027-01-11": [
+  [169200, [["20031019Pc", "2003-10-19-pc.mp3", 1559, 1815], ["20031116Pc", "2003-11-16-pc.mp3", 1160, 1676], ["20031102Pc", "2003-11-02-pc.mp3", 1792, 2272], ["20031102Pc", "2003-11-02-pc.mp3", 1327, 1537], ["20040215Pc", "2004-02-15-pc.mp3", 3070, 3504], ["20031019Pc", "2003-10-19-pc.mp3", 2162, 2680], ["20031102Pc", "2003-11-02-pc.mp3", 2938, 3008], ["20031116Pc", "2003-11-16-pc.mp3", 2000, 2471]]],
+  [172183, [["20031214Pc", "2003-12-14-pc.mp3", 709, 1955], ["20031214Pc", "2003-12-14-pc.mp3", 1980, 3386]]],
+  [174851, [["20031130Pc", "2003-11-30-pc.mp3", 1109, 1455], ["20040222Pc", "2004-02-22-pc.mp3", 1226, 1829], ["20040222Pc", "2004-02-22-pc.mp3", 2427, 3533]]],
+  [176924, [["19700923Wkov", "1970-09-23-wkov.mp3", 0, 3664]]],
+  [180602, [["sraa-radio-free-america-circa-1973", "091973 Radio Free America (OLD).mp3", 0, 2415]]],
+  [191040, [["WSEX1971", "WSEX1971.mp3", 0, 1728]]],
+  [208800, [["20040215Pc", "2004-02-15-pc.mp3", 1762, 2709]]],
+  [255600, [["radio.-free.-detroit-1992.01", "Radio.Free.Detroit-1992.01.mp3", 0, 4041]]],
+  [259655, [["radio.-free.-detroit-1992.01", "Radio.Free.Detroit-1992.01.mp3", 4041, 5219]]],
+  [260847, [["radio.-free.-detroit-1992.01", "Radio.Free.Detroit-1992.01.mp3", 5219, 10946]]],
+  [428400, [["wtps-tapes-modern-rock-107-1-29-88", "WTPS Tapes - Modern Rock 107 1_29_88.mp3", 0, 5573]]],
+  [433987, [["wtps-tapes-modern-rock-10-7-87", "WTPS Tapes - Modern Rock 10-7-87.mp3", 0, 5580]]],
+  [439581, [["wtps-tapes-7-18-1994-johnny-day-glo", "WTPS Tapes 7-18-1994 - Johnny Day Glo.mp3", 0, 3055]]]
+],
+"2027-01-25": [
+  [187680, [["MarconiOnStereo9fm-1982StateOfTheUnion", "NineFM_19820127_Marconi_Part1.mp3", 0, 7231], ["MarconiOnStereo9fm-1982StateOfTheUnion", "NineFM_19820127_Marconi_Part2.mp3", 0, 6829]]]
+],
+"2027-02-01": [
+  [478800, [["rfbbmwbirthdayspecial262001", "rfb bmw birthday special 2-6-2001.mp3", 0, 7354]]]
+],
+"2027-03-01": [
+  [244800, [["radio4all-49860", "4140-1-WSQT_March_4.mp3", 0, 3117]]]
+],
+"2027-03-22": [
+  [568800, [["cylahseastershow", "Cylahs Shows/cylahseastershow.mp3", 0, 11208]]]
+],
 "2027-03-29": [
   [3600, [["anything_goes_04_24_11", "Anything Goes/anything_goes_04_24_11.mp3", 0, 11073]]]
+],
+"2027-04-12": [
+  [340380, [["pirates-cove", "2004-0307 pirates cove kprc 1616 pirate joe 15 april 1994.mp3", 1912, 3518]]]
+],
+"2027-06-28": [
+  [392400, [["hank-hayes-jim-nazium-pete-sayek-friends-7-4-89", "Hank Hayes, Jim Nazium, Pete Sayek & Friends - 7_4_89.mp3", 0, 7230]]],
+  [399644, [["hank-hayes-jim-nazium-pete-sayek-friends-7-4-89", "Hank Hayes, Jim Nazium, Pete Sayek & Friends - 7_4_89.mp3", 7230, 14432]]],
+  [406860, [["hank-hayes-jim-nazium-pete-sayek-friends-7-4-89", "Hank Hayes, Jim Nazium, Pete Sayek & Friends - 7_4_89.mp3", 14432, 21703]]],
+  [414145, [["hank-hayes-jim-nazium-pete-sayek-friends-7-4-89", "Hank Hayes, Jim Nazium, Pete Sayek & Friends - 7_4_89.mp3", 21703, 27394]]],
+  [457200, [["hank-hayes-jim-nazium-pete-sayek-7-4-86", "Hank Hayes, Jim Nazium & Pete Sayek - 7_4_86.mp3", 0, 7445]]],
+  [464659, [["hank-hayes-jim-nazium-pete-sayek-7-4-86", "Hank Hayes, Jim Nazium & Pete Sayek - 7_4_86.mp3", 7445, 14345]]],
+  [471573, [["hank-hayes-jim-nazium-pete-sayek-7-4-86", "Hank Hayes, Jim Nazium & Pete Sayek - 7_4_86.mp3", 14345, 21574]]],
+  [478816, [["hank-hayes-jim-nazium-pete-sayek-7-4-86", "Hank Hayes, Jim Nazium & Pete Sayek - 7_4_86.mp3", 21574, 27599]]],
+  [484855, [["hank-hayes-jim-nazium-pete-sayek-7-4-86", "Hank Hayes, Jim Nazium & Pete Sayek - 7_4_86.mp3", 27599, 31648]]],
+  [536400, [["saturdaynightspecial_kglrfm", "Saturday Night Special/sns 7 3 10.mp3", 0, 7565]]],
+  [576000, [["pirate-cat-radio-telepathicopera", "TelepathicOpera-20100704.mp3", 0, 3759], ["pirate-cat-radio-telepathicopera", "TelepathicOpera-20100704.mp3", 3903, 7211]]],
+  [594000, [["whot-fm-brooklyn-1988-07-04", "WHOT-FM Brooklyn 1988-07-04.mp3", 0, 7295]]],
+  [601309, [["whot-fm-brooklyn-1988-07-04", "WHOT-FM Brooklyn 1988-07-04.mp3", 7295, 14200]]]
+],
+"2027-07-05": [
+  [0, [["whot-fm-brooklyn-1988-07-04", "WHOT-FM Brooklyn 1988-07-04.mp3", 10772, 14200]]],
+  [3442, [["whot-fm-brooklyn-1988-07-04", "WHOT-FM Brooklyn 1988-07-04.mp3", 14200, 21803]]],
+  [11059, [["whot-fm-brooklyn-1988-07-04", "WHOT-FM Brooklyn 1988-07-04.mp3", 21803, 28669]]],
+  [17939, [["whot-fm-brooklyn-1988-07-04", "WHOT-FM Brooklyn 1988-07-04.mp3", 28669, 38236]]],
+  [82800, [["pirate-cat-radio-nocturnavolume2", "NocturnaVolume2-20100704.mp3", 0, 7184]]]
+],
+"2027-07-19": [
+  [432000, [["88.1-19870723-thu-new-york-intl-ivan-jeffries-al-weiner-first-evening-part-1", "#88.1 19870723Thu NewYorkIntl-IvanJeffries&AlWeiner-FirstEvening-part1.mp3", 0, 5024], ["88.2-19870723-thu-new-york-intl-ivan-jeffries-al-weiner-first-evening-part-2", "#88.2 19870723Thu NewYorkIntl-IvanJeffries&AlWeiner-FirstEvening-part2.mp3", 0, 3494]]],
+  [514800, [["RandiSteele-RadioNewyorkInternational-July241987", "Rado_NY_Intl_19870724.mp3", 0, 5492]]]
+],
+"2027-07-26": [
+  [169200, [["new-york-int-27071987-hank-hayes-jim-nasium-2030-2200-test", "NewYorkInt27071987HankHayes-JimNasium2030-2200Test.mp3", 0, 5537]]]
+],
+"2027-09-13": [
+  [576000, [["sraa-radio-free-america-circa-1973", "091973 Radio Free America (OLD).mp3", 0, 2415]]]
+],
+"2027-10-25": [
+  [594000, [["pirate-cat-radio-nocturnavolume2", "NocturnaVolume2-20101031.mp3", 0, 7184]]],
+  [601200, [["hank-hayes-jim-nazium-pete-sayek-10-31-86", "Hank Hayes, Jim Nazium & Pete Sayek - 10_31_86.mp3", 0, 7274]]]
+],
+"2027-11-01": [
+  [0, [["hank-hayes-jim-nazium-pete-sayek-10-31-86", "Hank Hayes, Jim Nazium & Pete Sayek - 10_31_86.mp3", 3586, 7274]]],
+  [3702, [["hank-hayes-jim-nazium-pete-sayek-10-31-86", "Hank Hayes, Jim Nazium & Pete Sayek - 10_31_86.mp3", 7274, 14615]]],
+  [11057, [["hank-hayes-jim-nazium-pete-sayek-10-31-86", "Hank Hayes, Jim Nazium & Pete Sayek - 10_31_86.mp3", 14615, 21602]]],
+  [18058, [["pirate-cat-radio-pcrinternsmonday", "PCRInternsMonday-20101101.mp3", 0, 7210]]]
+],
+"2027-11-22": [
+  [594000, [["feast-of-redemption_202310", "FeastOfRedemption.mp3", 49, 6815]]]
+],
+"2027-12-27": [
+  [431604, [["SBNNYE123197", "SBN_NYE_123197.mp3", 0, 11783]]],
+  [456720, [["pirate-cat-radio-psionic", "Psionic-20110101.mp3", 0, 7211]]]
 ]},
 "fm945": {"2027-01-11": [
   [0, [["kool-london", "1992-01_-_Brockie_&_Co-Gee_@_Kool_London-64-41751470.mp3", 0, 5218]]],
