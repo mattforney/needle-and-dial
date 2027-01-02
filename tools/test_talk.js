@@ -552,6 +552,30 @@ newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
     if (room > 300 && !left.some(isSpot)) bad(`${label}: ${room} s left, and none of the station's short pieces`);
   }
 }
+// Shops' tapes (a station marked tapes: 107.9, the owner's call of 2 Jan 2027) play straight through as a pirate's do, but it has
+// a license: the break introduces every tape with the station's name first, and each second its week gives for a legal ID
+// (ids, by the tape's own time) is carried softly where it falls in what's played, counted on through the week.
+{
+  const wkS = weekOf('2027-01-18'), Lw = weekLen(wkS);
+  const rec = (f, d, cut, ids) => ({ i: 'shops', e: `${recording('shops', f, d)}|${d}|The October tape${cut ? '|' + cut.join('|') : ''}`, ids });
+  const sl = [
+    { a: 0, e: 5600, sh: 'kmart', dt: '1992-02-02', p: [rec('tape.mp3', 5400, null, [3588.4, 5395])] }, // the second would outlast the tape
+    { a: 5600, e: 11000, sh: 'kresge', dt: '1960s', p: [rec('reel.mp3', 7000, [100, 2100], [50, 1650.2]), rec('reel.mp3', 7000, [2200, 5300], [5100])] },
+    { a: 11000, e: Lw, sh: 'kmart', dt: '', p: [rec('no-date.mp3', 5000)] },
+  ];
+  const CS = Object.assign({ ads: { e: [] } }, SKELETON, { shops: { sh: { kmart: { n: 'Kmart', a: 'Troy, Michigan', fr: 'kmart', w: 'Played in stores' }, kresge: { n: 'Kresge', a: 'Detroit', fr: 'kresge' } }, sl, fl: [{ i: 'aisles', k: 'ad', e: spots.slice(0, 30) }] } });
+  const PS = withBreak(applyGap(applyLevels(parseCatalog(CS), LV), GAP), PB), SS = { key: 'shops', type: 'talk', call: 'WXXX', name: 'Attention Shoppers', tapes: true, fill: [] }, got = buildStation(SS, wkS, PS);
+  let t = 0;
+  for (const g of got) { if (g.s !== t || !(g.d > 0) || g.d !== Math.round(g.d)) { bad(`the shops: a segment of ${g.d} s at ${fmt(g.s)} where the last ended at ${fmt(t)}`); break; } t = g.s + g.d; }
+  if (t !== Lw) bad(`the shops: the week ends at ${t} s, not ${Lw}`);
+  const intros = got.filter((g) => g.fr).map((g) => [g.s, g.k, ...g.fr]);
+  if (JSON.stringify(intros) !== JSON.stringify([[0, 'imaging', 'kmart', '1992', '', 1], [5600, 'imaging', 'kresge', '1960s', '', 1], [11000, 'imaging', 'kmart', '', '', 1]])) bad(`the shops: the tapes are introduced by ${JSON.stringify(intros)}`);
+  const soft = got.filter((g) => g.sid).map((g) => [g.f, g.skip, JSON.stringify(g.sid)]), want = [['tape.mp3', 0, `[[${GAP + 3588},0]]`], ['reel.mp3', 100, `[[${GAP + 1550},1]]`], ['reel.mp3', 2200, `[[${GAP + 2900},2]]`]];
+  if (JSON.stringify(soft) !== JSON.stringify(want)) bad(`the shops: legal IDs over the tapes at ${JSON.stringify(soft)}`);
+  if (got.some((g) => 'ids' in g)) bad('the shops: a tape takes its list of legal IDs into the schedule');
+  if (got.some((g) => g.k === 'prog' && g.did !== (g.x === 'Kmart' ? 'Played in stores' : undefined))) bad("the shops: a tape's card doesn't say what it did on its date");
+  if (got.some((g) => g.k === 'id') || !got.some((g, i) => isSpot(g) && got[i - 1].k === 'imaging')) bad('the shops: between two tapes, no name and announcements');
+}
 // A run of spots with days of its own (w, a Christmas commercial's) airs on them alone, every one of them, soon after
 // they begin; the week's other spots air as they would, and nothing of the shows moves.
 {

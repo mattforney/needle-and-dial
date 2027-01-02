@@ -53,10 +53,10 @@ EASTER = ROOT / 'catalog' / 'easter.json'
 STATION_KEYS = [x['key'] for x in json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations']]
 # The stations with a voice: a section of their own in the scripts. One still waiting for its announcer has no lines
 # to air yet, so no greetings; nor have 840's two, voiced on 10 Dec 2026, for Christmas or New Year's, or the AM and FM
-# pirates, which start in January 2027, after the holidays.
+# pirates and the shops' tapes, which start in January 2027, after the holidays.
 SCRIPTS = (ROOT / 'tools' / 'voices' / 'scripts.txt').read_text(encoding='utf-8')
 VOICED = set(re.findall(r'^== (?!news )(\w+) ', SCRIPTS, re.M))  # a station's block, not a newscast's
-NO_GREETINGS = {'wemp', 'kotw', 'am558', 'fm879', 'fm945', 'am1562'}
+NO_GREETINGS = {'wemp', 'kotw', 'am558', 'fm879', 'fm945', 'am1562', 'shoppers'}
 SEASON = ('whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'gramophone', 'nocturne')
 # The line for an evening's earlier window, of its own series: children's, or the daily quarter hours of Laugh Line and
 # Whodunit; Midnight's has one series at a time, so a line for each: Chandu's here, The Shadow's below.

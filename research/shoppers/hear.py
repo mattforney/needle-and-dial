@@ -11,7 +11,10 @@ on it: Kmart's announcements, a radio station's announcers, a store's own commer
   - where there's nothing on it for a while ('dead');
   - the pauses between its songs ('gaps'), where the station can say its name, and where a tape of half a day is cut;
   - the stretches where somebody speaks ('spoken'), which the station's name must keep clear of, and how much of it is
-    voices at all, sung or spoken ('voices').
+    voices at all, sung or spoken ('voices');
+  - how much like Christmas it sounds, every five minutes ('cheer'): December's tapes are for December;
+  - where an emergency alert's own tones are on it ('alert'), which a station may not play, not even an old test's
+    (docs/alerts.md).
 
 Voice detection finds the voices, and YAMNet, which names what a second sounds like, tells the spoken from the sung. Only the
 spoken go to the speech recognizer, and their words to the run's log, for reading, and nowhere else. Telephone numbers are
@@ -56,6 +59,11 @@ HUSH, DEEP, APART, MOST_GAPS = 0.3, 9, 15, 45  # seconds of a pause, dB it's qui
 JOIN, LEAST = 1.5, 1.2  # seconds between two voices that are one stretch, and the shortest stretch worth a name
 SPOKEN = 28  # hundredths of YAMNet's Speech, over its Singing, that a second of talk has (an announcement over music has less than one alone)
 LONG_TALK = 600  # seconds of talk the recognizer gets at once
+CHEER, GLANCE, CHEERS = ('Christmas music', 'Jingle bell'), 12, 300  # what Christmas sounds like to YAMNet, the seconds of each minute it's asked about, and how many seconds share a mark
+# The tones of an emergency alert, two at a time, in Hz, how far either side of each its sound goes (a worn tape has the buzz
+# a little off, and the codes' bursts are spread wide), and the seconds it lasts at least: the buzz, and the codes.
+ALERTS = (((853, 960), 27, 3.0), ((1562.5, 2083.3), 250, 0.8))
+THEIRS, EACH, LASTS = 0.8, 0.12, 0.2  # the share of the sound that's theirs, the share each has at least, and the seconds looked at together
 TRIED = ('kmart', 'kmart-ads', 'kresge-training', 'gap', 'nrj', 'wger', 'aei')  # the kinds a first try hears one of, and seconds it runs at least
 TRIED_LEAST = 480
 
@@ -158,6 +166,40 @@ def shape(level):
             'curve': ''.join(SHADES[max(0, min(63, int(round(v)) + 63))] for v in fives)}
 
 
+class Namer(ears.Namer):
+    """What each second of a tape is like, and how much like Christmas."""
+
+    def __init__(self):
+        import csv
+
+        from huggingface_hub import hf_hub_download
+        super().__init__()
+        with open(hf_hub_download(ears.NAMER, 'yamnet_class_map.csv', revision=ears.NAMER_REVISION), encoding='utf-8', newline='') as f:
+            self.cheer = [n for n, r in enumerate(csv.DictReader(f)) if r['display_name'] in CHEER]
+
+    def christmas(self, x):
+        """How much like Christmas each five minutes of these samples sounds, in hundredths: the most of any glance at them."""
+        import numpy as np
+        out = []
+        for at in range(0, len(x), CHEERS * SR):
+            looks = [x[a:a + GLANCE * SR] for a in range(at, min(len(x), at + CHEERS * SR), 60 * SR)]
+            out.append(max((round(100 * float(self.namer.run(None, {'waveform': y.astype(np.float32)})[0][:, self.cheer].max(axis=1).mean())) for y in looks if len(y) >= SR), default=0))
+        return out
+
+
+def alerts(x, at):
+    """Where an emergency alert's tones are in these samples, as seconds of the recording that they start 'at'."""
+    import numpy as np
+    n = int(LASTS * SR)
+    sound = np.abs(np.fft.rfft(x[:len(x) // n * n].reshape(-1, n) * np.hanning(n).astype(np.float32), axis=1)) ** 2
+    hz, out = np.fft.rfftfreq(n, 1 / SR), []
+    everything = sound[:, hz >= 100].sum(axis=1) + 1e-3
+    for (low, high), wide, least in ALERTS:
+        a, b = (sound[:, abs(hz - f) <= wide].sum(axis=1) / everything for f in (low, high))
+        out += [[round(at + c * LASTS, 1), round(at + d * LASTS, 1)] for c, d in runs((a + b >= THEIRS) & (a >= EACH) & (b >= EACH), int(least / LASTS))]
+    return sorted(out)
+
+
 def voices(x):
     """The stretches of these samples with a voice in them, speaking or singing, in samples."""
     from faster_whisper.vad import get_speech_timestamps
@@ -193,10 +235,12 @@ def words(model, x, start):
 def heard(path, model, namer):
     """One recording: what's kept of it, and its lines for the log."""
     import numpy as np
-    n, levels, voiced, talk, lines = int(FRAME * SR), [], 0.0, [], []
+    n, levels, voiced, talk, lines, cheer, alert = int(FRAME * SR), [], 0.0, [], [], [], []
     for at, x in pieces(path):
         whole = len(x) // n * n
         levels.append((x[:whole].reshape(-1, n) ** 2).mean(axis=1))
+        cheer += namer.christmas(x)
+        alert += alerts(x, at)
         for a, b in voices(x):
             voiced += (b - a) / SR
             for c, d in spoken(namer, x[a:b], at + a / SR):
@@ -211,14 +255,14 @@ def heard(path, model, namer):
                     lines += [f"  {'' if tongue == 'en' else f'({tongue}) '}{s}" for s in said]
     level = np.concatenate(levels) if levels else np.zeros(0)
     secs = len(level) * FRAME
-    return {'secs': round(secs, 1), **shape(level), 'voices': round(voiced / max(1, secs), 3), 'spoken': talk}, lines
+    return {'secs': round(secs, 1), **shape(level), 'voices': round(voiced / max(1, secs), 3), 'spoken': talk, 'cheer': cheer, 'alert': alert}, lines
 
 
 def main(todo, name):
     """Hears the files of todo, [((item, file), its row of the list)], and writes down what it found."""
     from faster_whisper import WhisperModel
     model = WhisperModel(MODEL, revision=REVISION, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
-    namer, got, t0, coming = ears.Namer(), {}, time.time(), {}
+    namer, got, t0, coming = Namer(), {}, time.time(), {}
     with tempfile.TemporaryDirectory() as folder, concurrent.futures.ThreadPoolExecutor(AHEAD) as pool:
         for n, ((item, file), x) in enumerate(todo):
             if time.time() - t0 > LONGEST:
@@ -239,7 +283,7 @@ def main(todo, name):
                 if os.path.exists(path):
                     os.unlink(path)
             got[f'{item}/{file}'] = one
-            print(f"  {stamp(one['secs'])} long, sound from {stamp(one['start'])} to {stamp(one['end'])}, {one['voices']:.0%} voices, {sum(b - a for a, b in one['spoken']):.0f} s of it spoken, {len(one['gaps'])} pauses" + ''.join(f', nothing from {stamp(a)} to {stamp(b)}' for a, b in one['dead'][:6]), flush=True)
+            print(f"  {stamp(one['secs'])} long, sound from {stamp(one['start'])} to {stamp(one['end'])}, {one['voices']:.0%} voices, {sum(b - a for a, b in one['spoken']):.0f} s of it spoken, {len(one['gaps'])} pauses, Christmas {'-'.join(map(str, one['cheer']))}" + ''.join(f', nothing from {stamp(a)} to {stamp(b)}' for a, b in one['dead'][:6]) + ''.join(f', AN ALERT\'S TONES from {stamp(a)} to {stamp(b)}' for a, b in one['alert']), flush=True)
             print('\n'.join(lines), flush=True)
         for job in coming.values():
             job.cancel()

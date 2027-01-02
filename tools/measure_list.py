@@ -12,6 +12,7 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
             every year's, not only those that play now (6 Dec 2026: its records of 1926 play from 1 January)
   fm945     all that 94.5 has laid out (catalog/fm945.json), not only its next weeks (pirates, below): the Archive guesses at
             the length of a recording that doesn't give its own, so a year of them is laid out on lengths that were measured
+  shoppers  all of 107.9's tapes (research/shoppers/tapes.json) and the announcements between them, for the same reason
   america   87.9's other Americans, all of them (research/pirates/america.json), for the same reason; its short pieces too
   holiday   the Christmas and New Year's programs (research/christmas/details.py --list)
   easter    Easter's programs, records and poems (research/easter/build.py --list)
@@ -27,10 +28,10 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
   kotw      the recordings of the weeks being drafted for KOTW (research/kotw/clocks_sample.json, tools/kotw_week.py's
             --sample), and those chosen for 840's Easter, WEMP's too (research/easter/kotw_sample.json, wemp_sample.json);
             a ball game's with its pauses, where the legal ID stops it on the hour
-  pirates   what 87.9, 558, 94.5 and 1562 play from this week to AHEAD weeks from now (catalog/fm879.json, am558.json and
-            fm945.json, from research/pirates/build.py, and am1562.json, from research/dutch/build.py), as a week of theirs
-            is more than the Archive check could measure on its Saturday: a recording longer than its slot with its pauses, to
-            stop at one; and their short pieces
+  pirates   what 87.9, 558, 94.5, 1562 and 107.9 play from this week to AHEAD weeks from now (catalog/fm879.json, am558.json
+            and fm945.json, from research/pirates/build.py, am1562.json, from research/dutch/build.py, and shoppers.json, from
+            research/shoppers/build.py), as a week of theirs is more than the Archive check could measure on its Saturday: a
+            recording longer than its slot with its pauses, to stop at one; and their short pieces
 
 Each library's list was made a different way in each of four copies of the measuring workflow; this is the one place.
 """
@@ -43,9 +44,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
-LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'fm945', 'america', 'holiday', 'easter', 'otr', 'storytime', 'more', 'spots', 'kotw', 'pirates')
+LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'fm945', 'shoppers', 'america', 'holiday', 'easter', 'otr', 'storytime', 'more', 'spots', 'kotw', 'pirates')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
-AHEAD = 3  # weeks of the AM and FM pirates' to have measured before they come
+AHEAD = 3  # weeks of the AM and FM pirates' and the shops' tapes to have measured before they come
 
 
 def run(*cmd):
@@ -137,10 +138,17 @@ def write(library):
             short = [{'pool': 'talkfill_fm879', 'id': g['i'], 'f': e.split('|')[0], 'd': int(e.split('|')[1]), 't': e.split('|')[2]} for g in json.load(f)['fm879'] for e in g['e']]
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': library, 'seed': 0, 'pools': {'talk_fm879': {'files': len(tapes)}, 'talkfill_fm879': {'files': len(short)}}, 'files': [*tapes.values(), *short]}, f)
+    elif library == 'shoppers':
+        with open(os.path.join(ROOT, 'research', 'shoppers', 'tapes.json'), encoding='utf-8') as f:
+            tapes = {(ident, name): {'pool': 'talk_shoppers', 'id': ident, 'f': name, 'd': int(secs), 't': title} for ident, name, secs, store, _, title, *_ in json.load(f)['tapes'] if store != 'kmart-ads'}
+        with open(os.path.join(ROOT, 'research', 'shoppers', 'pieces.json'), encoding='utf-8') as f:
+            short = {(g['i'], e.split('|')[0]): {'pool': 'talkfill_shoppers', 'id': g['i'], 'f': e.split('|')[0], 'd': int(e.split('|')[1]), 't': e.split('|')[2]} for g in json.load(f) for e in g['e']}
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump({'made': library, 'seed': 0, 'pools': {'talk_shoppers': {'files': len(tapes)}, 'talkfill_shoppers': {'files': len(short)}}, 'files': [*tapes.values(), *short.values()]}, f)
     elif library in ('pirates', 'fm945'):
         files, pools, today = {}, [], datetime.datetime.now(datetime.timezone.utc).date()
         near = {(today + datetime.timedelta(days=n)).isoformat() for n in range(-6, 7 * AHEAD + 1)}
-        for key in ('fm879', 'am558', 'fm945', 'am1562'):
+        for key in ('fm879', 'am558', 'fm945', 'am1562', 'shoppers'):
             lib = json.load(open(os.path.join(ROOT, 'catalog', f'{key}.json'), encoding='utf-8'))
             if library not in ('pirates', key):
                 continue  # one station's whole list, and no other's

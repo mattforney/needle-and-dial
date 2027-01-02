@@ -43,9 +43,11 @@ function described(S, seg) {
       if (S.key === 'numbers') return { kick: seg.g === 'u' ? 'Offshore radio, the 1960s' : seg.g === 's' ? 'Pirate radio · a studio tape' : seg.g === 'o' ? 'Pirate radio · the station’s own recording' : 'Pirate radio · heard off the air', title: seg.t, line: redate(seg.x) };
       if (seg.cd) return { kick: seg.a + ' · chapter ' + seg.n + ' of ' + seg.of, title: seg.t, line: 'First aired ' + fmtDate(seg.y) }; // a countdown serial's
       if (S.type === 'talk' && S.free) return { kick: [seg.x, seg.a].filter(Boolean).join(' · '), title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' }; // the pirate a recording is of, and where it was
+      if (S.type === 'talk' && S.tapes) return { kick: [seg.x, seg.a].filter(Boolean).join(' · '), title: seg.t, line: !seg.y ? 'Date unknown' : !seg.did && /-\d\d-/.test(seg.y) ? 'First aired ' + fmtDate(seg.y) : (seg.did || 'First aired') + ' ' + fmtIn(seg.y) }; // the shop a tape played in, or the station it's of
       if (S.type === 'talk') return { kick: [seg.x, seg.a].filter((v, i, a) => v && a.indexOf(v) === i).join(' with '), title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : '' }; // the night station's shows
       return { kick: seg.a, title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' };
     case 'ad': if (S.type === 'talk' && S.free) return { kick: 'Between shows', title: seg.t, line: seg.y ? fmtDate(seg.y) : '' }; // a pirate's jingles, drops and commercials
+      if (S.tapes) return { kick: 'Attention, Kmart shoppers', title: seg.t, line: seg.y ? 'Played in stores ' + fmtIn(seg.y) : 'Played in stores' }; // an announcement off one of its tapes
       return { kick: 'A word from our sponsor', title: seg.t, line: seg.y ? 'Radio commercial, ' + seg.y : 'Vintage radio commercial' };
     case 'psa': return { kick: 'Public service announcement', title: seg.t, line: seg.y ? 'Radio announcement, ' + seg.y : 'Vintage radio announcement' }; // in WEMP's breaks (research/spots)
     case 'news': return /-wx$/.test(seg.nw) ? { kick: 'Weather', title: S.call + ' weather', line: seg.ns ? 'The forecast as of ' + fmtDate(seg.ns) : '' } // src/engine/06-talk.js newsBlock

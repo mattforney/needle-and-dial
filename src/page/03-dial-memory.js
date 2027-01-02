@@ -52,5 +52,7 @@ const MUTE = !!window.__SKY_TEST_MUTE__;
 const fmtTime = (sec) => new Date(sec * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const fmtDur = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
 const fmtDate = (d) => { if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d) || /-00/.test(d)) return d && /^\d{4}/.test(d) ? d.slice(0, 4) : ''; const [y, m, dd] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, dd)).toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }); };
+/* When a shop's tape played, or was made, as a sentence has it: "in February 1992", "in 1973", "in the 1960s" */
+const fmtIn = (d) => 'in ' + (/^\d{3}0s$/.test(d) ? 'the ' + d : /^\d{4}-\d{2}/.test(d) ? new Date(d.slice(0, 7) + '-01T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' }) : d.slice(0, 4));
 /* A day inside a line, as 6925's loggers write it ("6925 kHz USB · 5 Jun 2022, 00:02 UTC"), put as the site's other dates are */
 const redate = (s) => (s || '').replace(/\b(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})\b/g, (was, d, m, y) => { const at = 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m); return at < 0 ? was : fmtDate(y + '-' + String(at / 3 + 1).padStart(2, '0') + '-' + d.padStart(2, '0')); });

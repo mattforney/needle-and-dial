@@ -18,8 +18,8 @@ function parseCatalog(C) {
   // Commercials and announcements for a station's breaks (fl), in runs from an item i: commercials, ad, and public service
   // announcements, psa, by their kind k, each "file|seconds|title|year", or "file|seconds|title|year|from|to" for a stretch of
   // its file (past the slate it opens with, say); its title opens with whose it is, then a colon, and g keeps two of one
-  // sponsor's out of a stretch of them (not two of a pirate's own: free); a run's w is the days it airs, its first and
-  // last, "MM-DD": Christmas commercials.
+  // sponsor's out of a stretch of them (not two of a pirate's own, or of a shop's: free); a run's w is the days it airs, its
+  // first and last, "MM-DD": Christmas commercials.
   const spotsOf = (fl, free) => (fl || []).flatMap((g) => g.e.map((e) => {
     const [f, d, t, y, r0, r1] = sp(e), n = t || adName(f), o = { k: g.k || 'ad', id: g.i, f, d: +d, t: n, y: y || '', g: free ? n : n.split(': ')[0], ...(Array.isArray(g.w) && { days: g.w }) };
     return +r1 > +r0 ? Object.assign(o, { rng: [+r0, +r1], skip: +r0, out: +r1, d: Math.ceil(r1 - r0) }) : o;
@@ -130,11 +130,14 @@ function parseCatalog(C) {
         if (Number.isFinite(q.due) && q.due >= 0) o.due = q.due; // a show on its own points: when its sound is due (06-talk.js)
         if (Array.isArray(q.by)) o.by = q.by; // which byte each half minute of its stretch starts at (tools/mp3_marks.py, src/page/08-bytes.js)
         if (q.cut) o.cm = 'spread'; // its slot is over before it is, on a pirate station: measured with its pauses, to stop at one
+        if (sh.w) o.did = sh.w; // a shop's tape: what it did on its date, for the card ("Played in stores")
+        if (Array.isArray(q.ids)) Object.defineProperty(o, 'ids', { value: q.ids, enumerable: false }); // and the seconds of its file where the station's legal ID is read over it (06-talk.js freeSlot), out of the segment
         return +r1 > +r0 ? Object.assign(o, { rng: [+r0, +r1], skip: +r0, out: +r1 }) : o;
       });
       return { a: x.a, e: x.e, sh: x.sh, dt: x.dt || '', items, whole: items.length };
     });
-    P['talkfill_' + key] = spotsOf(T.fl, (TABLE.stations.find((x) => x.key === key) || {}).free);
+    const st = TABLE.stations.find((x) => x.key === key) || {};
+    P['talkfill_' + key] = spotsOf(T.fl, st.free || st.tapes);
     // A daytimer's sign-on and sign-off (so, sf: its announcement, then the anthem), each "file|seconds|title" from item
     // i, n naming who reads or plays it.
     for (const [k, list] of [['signon_', T.so], ['signoff_', T.sf]]) if (Array.isArray(list)) P[k + key] = list.flatMap((g) => g.e.map((e) => { const [f, d, t] = sp(e); return { k: 'prog', id: g.i, f, d: +d, t: t || '', a: g.n || '' }; }));

@@ -37,6 +37,10 @@
 // (02-breaks.js introTake); before one of its own it's the station's ID, on the hour, or a sweeper. A recording longer than
 // its slot stops at the last pause before the slot's end. Between slots, what the week's draft left over goes to a sweeper
 // and the station's short pieces (fl: jingles, drops, a ship's commercials).
+// A station of shops' tapes (S.tapes: 107.9, the owner's call of 2 Jan 2027) plays them straight through the same way. It has a
+// license, though, and a city, so its legal ID airs near each top of the hour, "at a natural break", as the FCC has it: it opens
+// every introduction, and a tape that plays through the hour carries it softly (sid, as a program of music does on Nocturne),
+// at the pause between two songs that the week's draft found nearest the hour (ids: research/shoppers/build.py).
 // A break is the week's fill (spots, PSAs and short features), as close to its length as they come, and the station's
 // liner as it ends, where the show comes back right after it: its sweeper, or a promo (promoPass). The interval signal
 // takes any seconds left. The week's draft picks each night's episode to fit its slot (tools/ndlib.py): one that runs
@@ -164,10 +168,10 @@ function buildTalk(S, week, P) {
     fillTo(Math.min(stop, B + need + NEWS_ADS) - took(keys[2], NEWS_WX), o, false); // the weather ends on its mark
     piece(keys[2], NEWS_WX);
   };
-  // The air with no show: fill, the legal ID and the news at each top of the hour. A pirate's: a sweeper, and fill for as
-  // long as it takes, as its weeks leave no hour empty.
+  // The air with no show: fill, the legal ID and the news at each top of the hour. A pirate's, or a shop's tapes': a sweeper,
+  // and fill for as long as it takes, as its weeks leave no hour empty.
   const rest = (E) => {
-    if (S.free) { if (E - t >= 2 * PB) brk('imaging', PB); if (t < E) fillTo(E, {}, false); return; }
+    if (S.free || S.tapes) { if (E - t >= 2 * PB) brk('imaging', PB); if (t < E) fillTo(E, {}, false); return; }
     while (t < E) {
       const h = Math.ceil(t / HOUR) * HOUR;
       if (h === t) { brk('id', Math.min(PB, E - t)); newsBlock('top', Math.min(E, h + HOUR), {}, false); continue; }
@@ -239,16 +243,17 @@ function buildTalk(S, week, P) {
     const pz = (x.pz || []).filter((y) => y > a + TALK_EDGE && y < b - TALK_EDGE && w(y) <= X - 1 && w(y) >= X - within);
     return pz.length ? Math.max(...pz) : a + Math.max(0, X - 1 - t - lead);
   };
-  // A pirate's slot, from t to E: the station break, then its recordings straight through.
+  // A pirate's slot, or a shop's, from t to E: the station break, then its recordings straight through.
   const freeSlot = (sl, E) => {
-    const T0 = t, sh = shows[sl.sh] || {}, fr = sh.fr ? [sh.fr, (sl.dt || '').slice(0, 4), sh.af || '', 1] : null;
+    const T0 = t, sh = shows[sl.sh] || {}, fr = sh.fr ? [sh.fr, /^\d{3}0s$/.test(sl.dt) ? sl.dt : (sl.dt || '').slice(0, 4), sh.af || '', 1] : null; // its year, or "1960s"
     let pi = 0;
     brk(fr || t % HOUR ? 'imaging' : 'id', Math.min(PB, E - t), fr ? { fr } : {});
     for (const x of sl.items) {
       const lead = x.lead || 0, a = x.skip || 0, b = endOf(x), left = E - t - lead;
       if (left < Math.min(TALK_EDGE, b - a)) break; // too little of the slot to start it in
       const p = Math.ceil(b - a) <= left ? b : stopBefore(x, a, E, TALK_FREE);
-      push(Object.assign({}, x, { skip: a, out: p, lead, pi, s0: a, e0: b }, pi++ ? {} : { at0: T0 }), lead + Math.ceil(p - a));
+      const sid = (x.ids || []).filter((q) => q >= a && q + PB <= p).map((q) => [lead + Math.round(q - a), ann.id++]); // where its legal IDs are read over it
+      push(Object.assign({}, x, { skip: a, out: p, lead, pi, s0: a, e0: b }, sid.length ? { sid } : {}, pi++ ? {} : { at0: T0 }), lead + Math.ceil(p - a));
       if (p < b) break; // the slot is over
     }
     rest(E);
@@ -293,7 +298,7 @@ function buildTalk(S, week, P) {
     if (a >= e) continue;
     if (a > t) rest(a);
     noNews = !!(shows[sl.sh] || {}).nn;
-    if (S.free) freeSlot(sl, e);
+    if (S.free || S.tapes) freeSlot(sl, e);
     else if (sl.items.some((x) => x.due != null)) ownSlot(sl, e);
     else talkSlot(sl, e, talkClock(shows[sl.sh]));
   }

@@ -3,7 +3,7 @@
 /* ---------- Presets: a bank of six per band, as on a car radio ---------- */
 // A press tunes to the frequency a button holds; holding it (or Shift with its number key) stores the
 // frequency the dial is on. By default the AM bank runs WHOX to WGPN and leaves out WPGE.
-const BANK = 6, PRESET_KEYS = { AM: ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'gramophone'], FM: ['nocturne', 'freeform', 'tapers', 'fm879', 'fm945'], SW: ['numbers'] };
+const BANK = 6, PRESET_KEYS = { AM: ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'gramophone'], FM: ['nocturne', 'freeform', 'tapers', 'fm879', 'fm945', 'shoppers'], SW: ['numbers'] };
 const fLabelOf = (band, f) => (band === 'AM' ? Math.round(f) + ' AM' : band === 'SW' ? (f / 1000).toFixed(3) + ' MHz' : f.toFixed(1) + ' FM');
 const lettersOf = (S) => (S && S.fRest === S.fLabel ? S.call + ' ' : ''); // said before a frequency: nothing for 87.9, which is named for it
 const fqOf = (band, f) => (band === 'AM' ? String(Math.round(f)) : band === 'SW' ? (f / 1000).toFixed(3) : f.toFixed(1)); // a preset key's figure

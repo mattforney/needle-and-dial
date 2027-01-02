@@ -24,7 +24,7 @@ TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
 SITE = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))  # the site's address, whether it's listed, and its accounts on other networks
 _SCHEDULE = TABLE['schedule']
 STARTS = {st['key']: st['start'] for st in TABLE['stations'] if st.get('start')}  # a station's first week, if it starts later
-ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'am558', 'fm879', 'fm945', 'am1562', 'wemp', 'kotw', 'news', 'weather', 'holiday']
+ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'am558', 'fm879', 'fm945', 'am1562', 'shoppers', 'wemp', 'kotw', 'news', 'weather', 'holiday']
 EPOCH = datetime.datetime.fromisoformat(_SCHEDULE['epoch']['at'].replace('Z', '+00:00'))
 WEEK = datetime.timedelta(days=7)
 EASTERN = datetime.date.fromisoformat(_SCHEDULE['eastern']['from'])  # weeks from this Monday on Eastern time (audit C4)

@@ -26,16 +26,16 @@ on:
         description: >-
           catalog: every file the stations play, from catalog/ as it stands; numbers: 6925's whole library; jukebox: the
           Jukebox's whole library; gramophone: the Gramophone's whole library, its Sunday hour's records and every
-          year's; fm945: all that 94.5 has laid out; america: all of 87.9's other Americans; holiday: the Christmas and
-          New Year's programs; easter: Easter's;
+          year's; fm945: all that 94.5 has laid out; shoppers: all of 107.9's shops' tapes; america: all of 87.9's other
+          Americans; holiday: the Christmas and New Year's programs; easter: Easter's;
           otr: the old-time radio stations'
           whole libraries, not only a week's crate; storytime: Story Hour's whole library; more: every copy of the series
           the owner asked for more of (research/library/more.json); spots: the commercials and announcements for WEMP's,
           KOTW's and the old-time radio stations' breaks; kotw: the recordings of the weeks being drafted for KOTW
-          (research/kotw/clocks_sample.json), and those chosen for 840's Easter; pirates: what 87.9, 558, 94.5 and 1562 play in
-          the next three weeks
+          (research/kotw/clocks_sample.json), and those chosen for 840's Easter; pirates: what 87.9, 558, 94.5, 1562 and
+          107.9 play in the next three weeks
         type: choice
-        options: [catalog, numbers, jukebox, gramophone, fm945, america, holiday, easter, otr, storytime, more, spots, kotw, pirates]
+        options: [catalog, numbers, jukebox, gramophone, fm945, shoppers, america, holiday, easter, otr, storytime, more, spots, kotw, pirates]
         default: catalog
 
 permissions:

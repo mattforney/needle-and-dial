@@ -107,9 +107,10 @@ function thisWeek(extra) {
   for (const s of INLINE.slice(1)) { if (api.weekOf(s.from) > w) break; cat = s.partial ? Object.assign({}, cat, s.catalog) : s.catalog; ex = s.exclude || ex; }
   return [Object.assign({ from: new Date(weekStart(w) * 1000).toISOString().slice(0, 10), exclude: ex, catalog: JSON.parse(JSON.stringify(cat)) }, extra)];
 }
-// The FM presets as they come: 87.9 has the fourth key from the first week it's on the dial (4 January 2027), and 94.5 the
-// fifth (11 January); until then those keys hold no station.
-const FM_BANK = [CALL.nocturne, CALL.freeform, CALL.tapers, ...['fm879', 'fm945'].map((k, i) => (((thisWeek()[0].catalog[k] || {}).sl || []).length ? CALL[k] : 4 + i)), 6];
+// The FM presets as they come: 87.9 has the fourth key from the first week it's on the dial (4 January 2027), 94.5 the
+// fifth (11 January) and 107.9 the sixth; until then those keys hold no station.
+const FM_LATE = ['fm879', 'fm945', 'shoppers'];
+const FM_BANK = [CALL.nocturne, CALL.freeform, CALL.tapers, ...FM_LATE.map((k, i) => (((thisWeek()[0].catalog[k] || {}).sl || []).length ? CALL[k] : 4 + i))];
 // A check's own page: the built page with these weeks written in.
 const inlined = (snaps) => HTML.split('<script id="catalog" type="application/json">')[0] + '<script id="catalog" type="application/json">' + JSON.stringify(snaps).replace(/</g, '\\u003c') + '</script>' + HTML.split('<script id="catalog" type="application/json">')[1].split('</script>').slice(1).join('</script>');
 // The page's weeks, from beside it (dist/weeks/). The first `fails` requests for each file get that status (a 503,
@@ -481,7 +482,7 @@ async function bankTools(browser) {
   const names = await page.evaluate(() => ['#presetReset', '#presetShare'].map((x) => document.querySelector(x).getAttribute('aria-label')));
   if (names.join() !== 'Reset the FM presets,Share the FM presets') problems.push('Reset and Share are named ' + names.join(' / '));
   const link = await page.evaluate(() => window.SKY.bankLink('FM')), fq = (k) => api.STATIONS.find((x) => x.key === k).f.toFixed(1);
-  if (!link.endsWith(`#FM=${[...['nocturne', 'freeform', 'tapers', 'fm879', 'fm945'].map((k, i) => (FM_BANK[i] === CALL[k] ? fq(k) : '')), fq('freeform')]}`)) problems.push('the FM link is ' + link);
+  if (!link.endsWith(`#FM=${[...['nocturne', 'freeform', 'tapers', ...FM_LATE.slice(0, 2)].map((k, i) => (FM_BANK[i] === CALL[k] ? fq(k) : '')), fq('freeform')]}`)) problems.push('the FM link is ' + link);
   await page.click('#presetShare'); await sleep(400);
   const heard = () => page.evaluate(() => document.querySelector('#sr').textContent);
   if (!/Link copied|address bar/.test(await heard())) problems.push('Share did not say where the link went');
