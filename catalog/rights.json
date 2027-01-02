@@ -1,13 +1,14 @@
 {
- "made": "2027-01-01",
+ "made": "2027-01-02",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
-  "cc0": 50,
-  "creative commons": 572,
-  "items": 13065,
-  "no licence stated": 9765,
-  "public domain dedication": 330,
-  "public domain mark": 2348
+  "cc0": 54,
+  "creative commons": 654,
+  "items": 13503,
+  "no licence stated": 10106,
+  "not found": 1,
+  "public domain dedication": 336,
+  "public domain mark": 2352
  },
  "other licences": {},
  "licences": {
@@ -162,12 +163,20 @@
   "by/3.0/us": [
    "CC BY 3.0 US",
    "https://creativecommons.org/licenses/by/3.0/us/"
+  ],
+  "by/4.0": [
+   "CC BY 4.0",
+   "https://creativecommons.org/licenses/by/4.0/"
   ]
  },
  "items": {
   "001netlabel-jazz-01-recorcholis": [
    "by-nc-nd/3.0",
    "Claudio Perez P. 001 Records Netlabel"
+  ],
+  "01-elvis-goes-to-war": [
+   "by/4.0",
+   "The Vine-Ripened Empire"
   ],
   "0707TheRogueUnitNov.92006": [
    "by-nc-nd/4.0",
@@ -256,6 +265,9 @@
   "14march1995radio-azteca": [
    "by-nd/4.0"
   ],
+  "19700923Wkov": [
+   "by-nd/4.0"
+  ],
   "1997-08-09-Clarky-EruptionFM": [
    "by-nc/3.0"
   ],
@@ -270,6 +282,30 @@
   "2002-10-12SpanishNumbersStation5880Khz0521Utc": [
    "by-nc/3.0",
    "WA4CZD"
+  ],
+  "20031019Pc": [
+   "by-nd/4.0"
+  ],
+  "20031025Pc": [
+   "by-nd/4.0"
+  ],
+  "20031102Pc": [
+   "by-nd/4.0"
+  ],
+  "20031116Pc": [
+   "by-nd/4.0"
+  ],
+  "20031130Pc": [
+   "by-nd/4.0"
+  ],
+  "20031214Pc": [
+   "by-nd/4.0"
+  ],
+  "20040215Pc": [
+   "by-nd/4.0"
+  ],
+  "20040222Pc": [
+   "by-nd/4.0"
   ],
   "25.12.66-mike-a-and-dlt-part-1": [
    "by-nd/4.0",
@@ -360,6 +396,10 @@
   "Allied_Radio_Artists_radio_jingles": [
    "by-nc-nd/3.0"
   ],
+  "Armoniacida": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
   "BLUnderwood_The_Maze_of_Shadows": [
    "by-nc/2.5",
    "BLUnderwood"
@@ -415,6 +455,37 @@
   "Bach_Well-Tempered_Clavier_BOOK_TWO": [
    "by-nc-nd/2.5",
    "Mr. S D Rodrian"
+  ],
+  "BaghdadByTheBay052711": [
+   "by-nc-sa/3.0",
+   "rick abruzzo"
+  ],
+  "BaghdadByTheBay060911": [
+   "by-nc-sa/3.0",
+   "rick abruzzo"
+  ],
+  "BaghdadByTheBayJuly14th2011": [
+   "by-nc-sa/3.0",
+   "Rick Abruzzo"
+  ],
+  "BaghdadByTheBayJuly21th2011": [
+   "by-nc/3.0",
+   "Rick Abruzzo"
+  ],
+  "BaghdadByTheBay_052011": [
+   "by-nc-sa/3.0",
+   "rick abruzzo"
+  ],
+  "BaghdadByTheBay_11182010_786": [
+   "by-nc/3.0"
+  ],
+  "BaghdadByTheBay_513": [
+   "by-sa/3.0",
+   "Rick Abruzzo"
+  ],
+  "Bigott": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
   ],
   "Bizzy_B_B2B_D_Lux-Live_on_Format_FM-1993": [
    "by-nc/3.0"
@@ -541,6 +612,10 @@
    "by-nc-nd/4.0",
    "Jazz One Beats"
   ],
+  "DanLewisOnKPF94111111984": [
+   "by-nc-sa/3.0",
+   "Dan Lewis"
+  ],
   "DavidLynchSoundtracks": [
    "by-nc-nd/3.0"
   ],
@@ -549,6 +624,10 @@
   ],
   "Delta112364Track2": [
    "by/3.0"
+  ],
+  "DescartesAKant": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
   ],
   "Deta063064Track1SayWhereSayWhenSayDelta": [
    "by/3.0"
@@ -586,6 +665,10 @@
   "FolkHorror": [
    "by-nc-nd/3.0"
   ],
+  "GobblingUpTheDreams": [
+   "by-nc-nd/3.0",
+   "Turkey Makes Me Sleepy"
+  ],
   "HILIV003": [
    "by-nc-nd/3.0",
    "mccandless"
@@ -598,6 +681,10 @@
    "by-nc-nd/2.5",
    "Handel"
   ],
+  "HeladoNegro": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
   "HeroinesOfTheU.s.s.r-AMapOfLostCauses": [
    "by-nc-nd/3.0/us",
    "Heroines of the U.S.S.R"
@@ -608,6 +695,14 @@
   ],
   "HungarianRhapsodyNo.2": [
    "by-sa/2.0/uk"
+  ],
+  "InterviewWithTigerClubTheGemsAndValerieOrth": [
+   "by-nc/3.0",
+   "RICK!"
+  ],
+  "InterviewsWithMisterLovelessLilacAndViolentVickie": [
+   "by-nc/3.0",
+   "rick abruzzo"
   ],
   "JAM-008": [
    "by-nc-sa/2.5"
@@ -651,6 +746,10 @@
   "LTE_Kuzumaki_Sessions": [
    "by-nc/2.0",
    "Lonesome Tofu Expressway Rambling Stringband"
+  ],
+  "LasAmigasDeNadie": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
   ],
   "Lav47": [
    "by-nc-nd/3.0",
@@ -701,6 +800,13 @@
    "by-nc-nd/3.0",
    "Evenings"
   ],
+  "MarconiOnStereo9fm-1982StateOfTheUnion": [
+   "by-nc-nd/4.0",
+   "Marconi"
+  ],
+  "MeetTheBeastEp14": [
+   "by-nc-nd/3.0/us"
+  ],
   "MelcherTschiemerMarchToJuly1994": [
    "by-nc/3.0",
    "Melcher Tschiemer"
@@ -736,6 +842,10 @@
   "NS057": [
    "by-nc-sa/4.0",
    "Art Sonic"
+  ],
+  "NataliaLafourcade": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
   ],
   "NightRide-V100-PoliceSpying": [
    "by-nc-sa/3.0",
@@ -808,6 +918,14 @@
   "Nightride-V29-TheImpossibleReallyExists": [
    "by-sa/3.0/us",
    "Night Ride"
+  ],
+  "NinaDioz": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "NinaDioz_102": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
   ],
   "NumbersStation--6949Khz": [
    "by-nc-sa/3.0",
@@ -1150,6 +1268,34 @@
   "OTR_DICKTRACY": [
    "by-nc-nd/3.0/us"
   ],
+  "October13thInterviewWithWeBeEchoBrothersComatoseBlissesBAndLenz": [
+   "by-nc/3.0",
+   "RICK!"
+  ],
+  "October6thInterviewWithBurntOnesDandelionWarAndGeneralissimo": [
+   "by-nc/3.0",
+   "RICK!"
+  ],
+  "OnBaghdadByTheBayAugust18thInterviewWithBamBamGunAndDoll": [
+   "by-nc/3.0",
+   "rick abruzzo"
+  ],
+  "OnBaghdadByTheBayAugust3rdInterviewWithLaCordeWaldoAstoriaWet": [
+   "by-nc/3.0",
+   "rick abruzzo"
+  ],
+  "OnBaghdadByTheBayNovember9thInterviewWithITheMightyAndDear": [
+   "by-nc/3.0",
+   "RICK!"
+  ],
+  "OnBaghdadByTheBayOctober20thInterviewWithSonicLoveAffairBirds": [
+   "by-nc/3.0",
+   "RICK!"
+  ],
+  "OnBaghdadByTheBayOctober27InterviewWithPlanetBootyPleaseDoNot": [
+   "by-nc/3.0",
+   "RICK!"
+  ],
   "OtherSideOfTheTracksAcidWesterns": [
    "by-nc-nd/3.0"
   ],
@@ -1208,9 +1354,156 @@
    "by-nc-nd/3.0",
    "Poodleplay Arkestra"
   ],
+  "Radio2001": [
+   "by-nc-sa/3.0",
+   "tENTATIVELY, a cONVENIENCE"
+  ],
+  "Radio2004": [
+   "by-nc-sa/3.0",
+   "tENTATIVELY, a cONVENIENCE"
+  ],
+  "RadioCoyote102111": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote11192010": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote11262010": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote11302012": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote1142011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote12032010": [
+   "by-nc-sa/3.0"
+  ],
+  "RadioCoyote12102010": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote12142012": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote12172010": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote1222011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote1282011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote172011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote2112011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote2182011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote2252011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote3112011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote3252011_733": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote342011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote412011_208": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote4222011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote482011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote5132011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote5202011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote5272011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote6242011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote632011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote7222011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote7292011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote8192011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote8511": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote9162011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote9302011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyote992011": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
+  "RadioCoyoteBestOf2012": [
+   "by-nc-sa/3.0",
+   "Sweet Jesus"
+  ],
   "RadioRoninShortwave-Friday10-06-2012": [
    "by-nc-sa/3.0",
    "SWLing.com"
+  ],
+  "RandiSteele-RadioNewyorkInternational-July241987": [
+   "by-nc-nd/4.0",
+   "Randi Steele"
   ],
   "Ray_Garrido_-_Tropicotrip": [
    "by-nc-nd/3.0",
@@ -1241,9 +1534,17 @@
   "Starfrosch-DubLife": [
    "by-nc-nd/3.0"
   ],
+  "Stereo9FmAtThe1980DemocraticNationalConventionNyc": [
+   "by-nc-nd/3.0",
+   "Dan Lewis"
+  ],
   "ThatCroonerfromNowhere_Cummingsoon_EP": [
    "by-nc-sa/3.0",
    "Mastertoaster Recordings"
+  ],
+  "TheBestOfRadioFreeDetroitVol.2": [
+   "by-nc/3.0/us",
+   "Radio Free Detroit"
   ],
   "TheClock": [
    "by-nc-sa/2.5",
@@ -1350,6 +1651,12 @@
   "Vkrsnl039IshtarOmbre": [
    "by-nc-nd/3.0",
    "Ishtar"
+  ],
+  "WSEX1971": [
+   "by-nd/4.0"
+  ],
+  "WickedRadioLiveEpisode944": [
+   "by/3.0"
   ],
   "aa-13.12.67": [
    "by-nd/4.0",
@@ -1633,6 +1940,10 @@
    "by-nc-nd/3.0",
    "Felipe Baradit Stevenson"
   ],
+  "feast-of-redemption_202310": [
+   "by-nc-nd/4.0",
+   "Bennett Theissen"
+  ],
   "ffs06": [
    "by-nc/2.5",
    "Dsrv"
@@ -1838,6 +2149,9 @@
   "phoke41": [
    "by-nc-nd/3.0/de",
    "Christian Bjoerklund"
+  ],
+  "pirates-cove": [
+   "by-nc-nd/4.0"
   ],
   "pj007": [
    "by-nc-sa/2.5",
@@ -2158,6 +2472,10 @@
   "slc36.chuzausen-mr_default": [
    "by-nc-sa/4.0",
    "Chuzausen"
+  ],
+  "sraa-radio-free-america-circa-1973": [
+   "by-nc/3.0",
+   "Shortwave Radio Audio Archive"
   ],
   "stqk011": [
    "by-nc-sa/3.0",

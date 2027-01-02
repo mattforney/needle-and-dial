@@ -49,6 +49,10 @@
    but for the brief ones between programs. A tape with its hour is on at it, by Amsterdam's clock (the owner's call), no more
    than six minutes are left between two, and a day a pirate is remembered for has every tape of it. Those made around
    Christmas and New Year's wait for that time of the year.
+16. 87.9's weeks (2 Jan 2027) air nothing that's out of its lists. Around Pirate Cat's own year no program is on twice in a
+   week, or back in less than plan879.py's fewest weeks, but one laid out by hand. A show made for a holiday waits for it, and
+   every tape of the country's other pirates (research/pirates/america.py), who came on 11 January 2027, has its turn in
+   their first year. Of a tape that holds several programs, no two have a second of it in common.
 """
 import collections
 import gzip
@@ -522,6 +526,42 @@ check(len(soon) <= 20, f'94.5: {len(soon)} tapes are back in less than {plan945.
 apart = [w for w, _ in laid_out if len({plan945.clock(plan945.monday(plan945.datetime.date.fromisoformat(w)), at, plan945.LONDON).hour for at in (0, 6 * 86400)} | {5}) > 1]  # London isn't five hours ahead all week
 check(len(apart) >= 3 and all(c[True] >= 0.6 * sum(c.values()) for c in nights.values()), f"94.5: nights without their own sound: {[(w, dict(c)) for w, c in nights.items() if c[True] < 0.6 * sum(c.values())]}; weeks when only one place has moved its clocks: {apart}")
 print(f"94.5: {len(laid_out)} weeks by London's clock, {len(soon)} tapes back early; {len(apart)} weeks when only one place has moved its clocks")
+
+# And 87.9's (16 above).
+import america  # noqa: E402
+import plan879  # noqa: E402
+cats, guests, bands = plan879.sources()
+known = {x['key']: x for some in (*cats.values(), guests, bands) for x in some}
+whose = {f'{p[0]}/{p[1]}' for x in known.values() for p in x['parts']}
+ours = {x['key'] for x in guests if x['src'] in america.STATIONS}
+own = {x['key'] for some in cats.values() for x in some}
+by_hand = json.loads((ROOT / 'research' / 'pirates' / 'opening.json').read_text(encoding='utf-8'))['fm879']
+laid_out = sorted(json.loads((ROOT / 'research' / 'pirates' / 'weeks' / 'fm879.json').read_text(encoding='utf-8')).items())
+last, turns = {}, collections.Counter()
+for n, (week, rows) in enumerate(laid_out):
+    start, on, hands = plan879.monday(plan879.datetime.date.fromisoformat(week)), set(), [r[0] for r in by_hand.get(week, [])]
+    gone = sorted({f'{p[0]}/{p[1]}' for _, parts in rows for p in parts} - whose)
+    check(not gone, f'87.9: the week of {week} airs {len(gone)} recordings that are out of its lists: {gone[:3]}')
+    for at, parts in rows:
+        key = america.key(*parts[0][:3])
+        x = known.get(key)
+        if not x:
+            check(bool(gone), f'87.9: the week of {week} has a stretch of a tape that none of its programs is: {key}')
+            continue
+        check(key not in on or key in own, f'87.9: {key} is on twice in the week of {week}')
+        on.add(key)
+        if at in hands or key in own:  # Pirate Cat's year is on by the calendar, the dead air out of it and cut where the week turns
+            continue
+        check(n - last.get(key, -99) > plan879.REST, f'87.9: {key} is back in the week of {week}, {n - last.get(key, -99)} weeks after it was on')
+        day = plan879.clock(start, at, plan879.PACIFIC).date()
+        check(any(plan879.may(x, day + plan879.datetime.timedelta(days=d)) for d in (-1, 0, 1)), f'87.9: {key} is on out of its season, on {day:%d %B}')
+    last.update(dict.fromkeys(on, n))
+    turns.update(on)
+if laid_out[-1][0] >= '2027-12-27':
+    check(all(turns[key] for key in ours), f"87.9: tapes of the country's other pirates that are never on: {sorted(key for key in ours if not turns[key])[:5]}")
+for name, stretches in america.cuts().items():
+    check(all(a[1] <= b[0] for a, b in plan879.itertools.pairwise(stretches)), f'87.9: two programs of one tape have a stretch of it in common: {name}')
+print(f"87.9: {len(laid_out)} weeks; {len(ours)} programs of the country's other pirates, on {min(turns[key] for key in ours)} to {max(turns[key] for key in ours)} times each")
 
 # And 1562's (15 above).
 sys.path.insert(0, str(ROOT / 'research' / 'dutch'))

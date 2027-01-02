@@ -166,6 +166,7 @@ const POSTS = {
   welcome: { all: true },
   840: { on: [['kotw', '', 'Sunrise to sunset'], ['wemp', '', 'Sunset to sunrise']], plate: '840 <i>AM</i>' },
   land: { mark: 'fm945', say: '<h1 style="top:52px;font-size:170px">Hold<br>tight.</h1>' }, // what its DJs say to whoever is listening
+  american: { mark: 'fm879', say: '<h1 style="top:46px;font-size:128px;line-height:.98">Tune in<br>tonight<br>at 11.</h1>' }, // WKOV's words, Yonkers, 23 September 1970
   dutch: { mark: 'am1562', say: '<h1 style="top:52px;font-size:124px">Uw radio<br>is niet<br>kapot.</h1>' }, // "your radio isn't broken", as its announcer says
   // The weather those stations give on the day itself, 11 January (weather/): the day's high, and what the air was full of
   weather: { on: [['whodunit', 'New York, 1954', '21°', 'snow'], ['storytime', 'New York, 1915', '36°'], ['mission', 'Houston, 1971', '77°', 'fog']] },

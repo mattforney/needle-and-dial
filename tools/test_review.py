@@ -215,22 +215,27 @@ with tempfile.TemporaryDirectory() as tmp:
                     check('forecast' in x['open'].lower() and not x['sounder'], f"news {p}: {x['key']} opens as the weather does, not the news: {x['open']}")
         # another town's shows as KOTW introduces them, and the land pirates' tapes as 94.5 does, from a stand-in recording of
         # their lines: every town or pirate, every year and what's said after them heard, a breath apart (it mixes them too),
-        # and 94.5's own lines before them
+        # and 94.5's own lines before them. 87.9 was on the air when more came, so only what it hasn't said yet is there
         sys.path.insert(0, str(ROOT / 'tools' / 'voices'))
         import package
         blocks = {b['station']['key']: b['lines'] for b in package.read_scripts()[1]}
         vi = tmp / 'vi'
         vi.mkdir()
         subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=2', '-ar', '24000', '-ac', '1', str(vi / 'tone.mp3')], check=True)
-        for key in ('kotw', 'fm945'):
+        said = {'glr', 'kbfr', 'frsc', 'kaos', 'olympia', 'ny', 'archive', *map(str, range(2006, 2020))}
+        for key in ('kotw', 'fm945', 'fm879'):
             (vi / 'manifest.json').write_text(json.dumps({'stations': [{'key': key, 'call': key.upper(), 'name': 'A stand-in', 'voice': 'af_river',
-                                                                        'clips': [dict(L, file='tone.mp3', seconds=2.0, voice=[0.2, 1.8]) for L in blocks[key]]}]}), encoding='utf-8')
+                                                                        'clips': [dict(L, file='tone.mp3', seconds=2.0, voice=[0.2, 1.8], take='approved' if L.get('name') in said else 'new') for L in blocks[key]]}]}), encoding='utf-8')
             out = tmp / f'intros-{key}'
             if run('intros', vi, out, '--preset', key):
                 d = json.loads(re.search(r'const D = (.*?);\n', whole(out, f'intros {key}', r'const D = (.*?);\n'), re.S).group(1))
                 takes = {g['key']: g['takes'] for g in d['stations'][0]['groups']}
                 heard = {i for ts in takes.values() for t in ts for i in t['id'].split('+')}
                 want = {L['id'] for L in blocks[key] if key == 'fm945' or L['kind'] in ('from', 'aired', 'after')}
+                if PRESETS['intros'][key].get('new'):
+                    want = {L['id'] for L in blocks[key] if L['kind'] in ('from', 'aired') and L['name'] not in said}
+                    check(all(want & set(t['id'].split('+')) for ts in takes.values() for t in ts), f'intros {key}: nothing there that was all said before')
+                    heard &= want
                 check(heard == want, f'intros {key}: every town, year and line after them is heard: {sorted(heard ^ want)}')
                 check(len(takes['town']) == len({t['id'].split('+')[0] for t in takes['town']}), f'intros {key}: a row for each town first')
                 check(takes['town'][0]['end'] == 3.6 and all((out / t['file']).stat().st_size > 1000 for ts in takes.values() for t in ts), f"intros {key}: its parts joined, their voices a breath apart: {takes['town'][0]['end']} s")

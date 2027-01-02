@@ -442,11 +442,12 @@ def to_save(file, show, alt, caption, name=''):
 def press(k):
     """For writers who find the site by themselves (the owner, 29 Dec 2026), in schedule week k's terms, as About is. What it
     counts it counts itself, a thousand at a time. A new station, or a feature a writer would tell of, is put in by hand, its
-    line and the pictures it's in (the owner, 2 Jan 2027; docs/adding-a-station.md, "Say it's new"). What's only so once 840
-    and 1562 are on the dial is left out until they're listed (stations)."""
+    line and the pictures it's in (the owner, 2 Jan 2027; docs/adding-a-station.md, "Say it's new"). What's only so once 840,
+    1562 and 87.9's pirates from around the country are on the air is left out until the week before."""
     there = stations(k)
     on, by, (many, hours, first) = {s['key'] for s in there}, collections.Counter(s['band'] for s in there), library(k)
     news, wx = any(s.get('news') for s in there), weather_by(k)
+    pirates = {run['sh'] for monday, week in catalog('fm879')['weeks'].items() if monday <= week_date(k + 1) for run in week}  # heard on 87.9 by then
     between = serial(['commercials', 'station IDs', 'jingles', wx and 'weather', news and 'news'])
     voiced = serial(['station announcements', news and 'newscasts', wx and 'weather reports'])
     facts = [
@@ -469,6 +470,7 @@ def press(k):
         any('speech-at-gettysburg' in e for e in catalog('gramophone')['e']) and 'One of the oldest records on The Gramophone 1340 is the Gettysburg Address, read aloud in 1898.',
         'The Jukebox 1170 plays the records of 1900 to 1925, a year a week.',
         'am1562' in on and '1562 AM is in Dutch, and its announcer speaks nothing else.',
+        {'wkov', 'tree'} <= pirates and '87.9 FM has tapes of a Yonkers teenager\'s pirate station from 1970, and of one that broadcast from fifty feet up a redwood in Berkeley in 1998.',
         'Between two stations, the poster on the screen comes apart into static.',
         'Programs start on time, whether or not you\'re there, so the Radio Log can put one on your own calendar.',
         'No server runs the schedule. Your browser works out from the clock what\'s on and how far in it is.',
